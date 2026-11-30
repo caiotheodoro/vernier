@@ -3638,7 +3638,7 @@ Nine branches were cut from the same commit of `sprint/v21-v30-refinement` and m
 
 ---
 
-## D108 — Availability snapshot refreshed on the integrated branch; it now records where the checkout stands against the tag and `main`, the GitHub release assets, and DOI resolution (2026-11-30 UTC)
+## D116 — Availability snapshot refreshed on the integrated branch; it now records where the checkout stands against the tag and `main`, the GitHub release assets, and DOI resolution (2026-11-30 UTC)
 
 **What was wrong.** D106's snapshot was taken at the `paper-v2.1` tag commit and answered one question about GitHub: whether `main` contains the tag. The integration (D107) then added commits after the tag, and several of them change `paper/`. The version name, the date in `CITATION.cff` and the tag did not move. `README.md` said `make paper` "builds `paper-v2.1`", `llms.txt` said "the paper source in this repository is paper-v2.1", and `docs/REPRODUCTION.md` called it "the version this checkout builds". Each was true at the tag and is not true of this branch: the paper built here carries that name and is a different document from the tagged one. Nothing recorded this, and the gate could not see it, because the snapshot had no field for the checkout.
 

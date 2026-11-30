@@ -55,7 +55,7 @@ current.
   `CITATION.cff`, `.zenodo.json`, the paper, `README.md`, `llms.txt`, `AGENTS.md` and
   `docs/REPRODUCTION.md` to each other and to that snapshot.
 - **The integrated branch is ahead of the `paper-v2.1` tag, and its paper is not the tagged
-  one (D108).** Wave 1 added commits after the tag that change `paper/`, while the version
+  one (D116).** Wave 1 added commits after the tag that change `paper/`, while the version
   name, the date and the tag stayed where they were. So three things carry the name
   `paper-v2.1` and are different objects: the tag commit on GitHub, the paper this branch
   builds, and the deposit that does not exist. `docs/AVAILABILITY.md` has the commit counts
@@ -87,7 +87,7 @@ current.
   CI's version. `scripts/margin_analysis.py` still sums floats with `sum()`. The repo `.venv`
   on the shared machine is Python 3.15 without scipy and cannot run the suite; use a 3.11
   environment built from `constraints.txt`.
-- **Decisions run D001–D108 as of 2026-11-30 (D097–D108 appended that day; D108 is the
+- **Decisions run D001–D116 as of 2026-11-30 (D097–D116 appended that day; D116 is the
   availability refresh above).** D103 adds the
   post hoc paired test of net over-calling (`data/net_overcall_posthoc.json`,
   `make net-overcall`), D104 the exploratory H6 failure diagnostics, D105 the fresh-clone
@@ -121,7 +121,7 @@ current.
    to record the result. `CITATION.cff` and
    `.zenodo.json` already carry `paper-v2.1` and 2026-11-30; nothing is deposited under that
    version yet, and the DOI in `CITATION.cff` is still v2.0's. **Decide first which paper is
-   released (D108):** either deposit the build of the `paper-v2.1` tag commit as it stands,
+   released (D116):** either deposit the build of the `paper-v2.1` tag commit as it stands,
    or give the amended paper on this branch its own version name, date and tag and deposit
    that. Depositing this branch's build under the existing tag's name would put two different
    documents behind one version.

@@ -17,7 +17,7 @@ open, on two blockers the raw-corpus adapter did not touch.
 **As of `paper-v2.1` (2026-11-30, `docs/DECISIONS.md` D097–D102).** The paper source
 (`paper/vernier.tex`, `make paper`) is named v2.1 and is not deposited; the Zenodo DOI is still
 v2.0's (D096). This checkout is ahead of the `paper-v2.1` tag and its `paper/` differs from the
-tagged source, so the paper built here is not the tagged one (D108; `docs/AVAILABILITY.md`). H7's manipulation calibration figure is retracted (D097), the intra-rater
+tagged source, so the paper built here is not the tagged one (D116; `docs/AVAILABILITY.md`). H7's manipulation calibration figure is retracted (D097), the intra-rater
 statistics drop the retest-before-primary pair (D098), and cluster sizing counts the gold
 sample's own clustering (D099). A second registration, `docs/PREREG-V2.md` (revision 2.0.0,
 tag `prereg-v2`, which `docs/AVAILABILITY.md` did not find on GitHub), is frozen: R2-G1 (inter-rater AC1 at or above 0.70 on both tasks), R2-G2

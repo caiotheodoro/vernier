@@ -21,7 +21,7 @@ What it holds, and to what:
    `$(NOT_YET)` stub, and every repository path the release documents put in backticks exists.
 6. Where the snapshot found `paper/` different from the version tag's, every release document
    naming the version says the checkout is ahead of that tag; where git can be asked, the
-   snapshot's answer is compared with git's (D108).
+   snapshot's answer is compared with git's (D116).
 
 What it does not hold: whether the snapshot is still true. That needs the network
 (`make availability`), and a snapshot is a dated observation by design.
@@ -196,7 +196,7 @@ def _paper_differs_from_tag(root: Path, tag_commit: str) -> bool | None:
 
 
 def check_checkout_against_tag(errors: list[str], root: Path) -> None:
-    """A checkout that has moved past its version tag must say so wherever it names the version (D108)."""
+    """A checkout that has moved past its version tag must say so wherever it names the version (D116)."""
     snapshot = json.loads((root / "docs/AVAILABILITY.json").read_text())
     if snapshot.get("schema", 1) < 2:
         errors.append("docs/AVAILABILITY.json predates schema 2 and does not say where the checkout stands: run `make availability`")

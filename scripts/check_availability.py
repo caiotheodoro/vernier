@@ -20,7 +20,7 @@ deposit or a Hub upload; a stale snapshot is a dated observation, not an error.
 Read-only: every request is an anonymous GET, and `git ls-remote`. Nothing is uploaded,
 deposited or pushed.
 
-Schema 2 (D108) adds three things schema 1 could not say. Where the checkout the snapshot was
+Schema 2 (D116) adds three things schema 1 could not say. Where the checkout the snapshot was
 taken from stands against the version tag and against GitHub `main`: how many commits ahead,
 and whether the paper source is still the tagged one. Whether GitHub carries release assets
 for each tag, and whether an asset is the file Zenodo holds. And which record the concept DOI

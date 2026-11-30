@@ -61,7 +61,7 @@ can host.
 > v2.1 is built from it and is not deposited, so the DOI below is still v2.0's. This checkout
 > is ahead of the `paper-v2.1` tag: commits added after it changed `paper/`, so `make paper`
 > here builds a later document under the same version name, which no tag or deposit
-> identifies (`docs/AVAILABILITY.md` has the dated commit count and file list; D108). A second
+> identifies (`docs/AVAILABILITY.md` has the dated commit count and file list; D116). A second
 > registration, `docs/PREREG-V2.md`, is frozen at tag `prereg-v2`. It fixes three decision
 > rules and no directional prediction: R2-G1, an inter-rater gate (AC1 at or above 0.70 on
 > both tasks, a second rater blind to the first and to every judge output, on the same 153
@@ -208,7 +208,7 @@ steps that do need a network or a live judge cost, and which results they stand 
 | The draft that registration was derived from, and the vendor right of reply | `docs/DESIGN-V2.md` |
 | Where the work currently stands | `docs/HANDOFF.md` |
 | What is deposited, tagged, released and served, how far this checkout is from the tag and from `main`, and whether the Hub copies match this repository (dated, generated) | `docs/AVAILABILITY.md` |
-| The paper, deposited on Zenodo (CC BY 4.0; v2.0 D093/D094, deposit D096) | [10.5281/zenodo.24481860](https://doi.org/10.5281/zenodo.24481860) (v2.0; all versions [10.5281/zenodo.24453956](https://doi.org/10.5281/zenodo.24453956)); source `paper/vernier.tex`, `make paper`, which builds `paper-v2.1` (D100, not deposited) as amended after the tag (D108) |
+| The paper, deposited on Zenodo (CC BY 4.0; v2.0 D093/D094, deposit D096) | [10.5281/zenodo.24481860](https://doi.org/10.5281/zenodo.24481860) (v2.0; all versions [10.5281/zenodo.24453956](https://doi.org/10.5281/zenodo.24453956)); source `paper/vernier.tex`, `make paper`, which builds `paper-v2.1` (D100, not deposited) as amended after the tag (D116) |
 | The data, on the Hub (labels, membership, judge output, results; no images) | [`caiotheodoro/vernier`](https://huggingface.co/datasets/caiotheodoro/vernier) |
 | The rung-1 probe, a published negative result | [`caiotheodoro/vernier-rung1-probe`](https://huggingface.co/caiotheodoro/vernier-rung1-probe) |
 | The writeup, with the argument and the charts | [caio.theodoro.dev](https://caio.theodoro.dev/blog/vernier-judge-errors-run-one-way) |

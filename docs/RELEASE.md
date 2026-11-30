@@ -87,7 +87,7 @@ To check that a bundle really is a given commit, check that commit out and run `
 What is already published is observed, not remembered: `docs/AVAILABILITY.md` (`make
 availability`, dated) lists the files uploaded to each tag's GitHub release, whether each is
 the file Zenodo holds for that version, and how far the checkout is from the version tag.
-Read it before step 2, and re-run it after step 3 (`docs/DECISIONS.md` D108).
+Read it before step 2, and re-run it after step 3 (`docs/DECISIONS.md` D116).
 
 1. `make validate` and `make release` on the commit to be released, with a clean tree.
 2. GitHub: create the release for the tag and attach the three bundles, `RELEASE_INDEX.json`

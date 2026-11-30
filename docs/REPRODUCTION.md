@@ -15,7 +15,7 @@ estimate` step: PPI prevalence estimation runs folded into `make agreement`
 the version this checkout names, is not deposited; the Zenodo DOI in `CITATION.cff` is
 `paper-v2.0`'s. This checkout is ahead of the `paper-v2.1` tag and its `paper/` differs from
 the tagged source (`docs/AVAILABILITY.md` lists the files), so `make paper` here does not
-rebuild the tagged PDF; check out the tag for that (`docs/DECISIONS.md` D108).
+rebuild the tagged PDF; check out the tag for that (`docs/DECISIONS.md` D116).
 
 ## Fresh clone to checked results
 
