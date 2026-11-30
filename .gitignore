@@ -23,6 +23,11 @@ data/*
 !data/h6_a8_predictions.json
 # D104: aggregates only (no frame id, no label), derived offline from the committed predictions.
 !data/h6_negative_diagnostics.json
+# D108: post hoc, all 153 primary labels. The predictions extend data/h6_a8_predictions.json
+# to the 60 frames D085 added (no label stored); the second file holds aggregates only.
+!data/h6_all_labels_predictions.json
+!data/h6_all_labels_posthoc.json
+!data/h6_all_labels_refit_check.json
 # docs/PREREG-V2.md: the second-rater analysis, written by scripts/inter_rater_v2.py once R2
 # has labelled. Nothing exists at this path until then.
 !data/inter_rater_v2.json

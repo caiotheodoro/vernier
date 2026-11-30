@@ -54,6 +54,11 @@ GENERATORS: tuple[Generator, ...] = (
         ("scripts/h6_negative_diagnostics.py",),
         ("data/h6_negative_diagnostics.json", "docs/H6-NEGATIVE-DIAGNOSTICS.md"),
     ),
+    Generator(
+        "h6-all-labels",
+        ("scripts/h6_all_labels_posthoc.py",),
+        ("data/h6_all_labels_posthoc.json", "docs/H6-ALL-LABELS-POSTHOC.md"),
+    ),
     # emit_card exits 1 when the card's verdict is NOT_VERIFIED, which is the committed verdict;
     # the exit code is the verdict, not a failure to write. Both are accepted; the bytes decide.
     Generator("card", ("scripts/emit_card.py",), ("MEASUREMENT_CARD.json",), ok_exit_codes=(0, 1)),
@@ -61,6 +66,12 @@ GENERATORS: tuple[Generator, ...] = (
     Generator("space-stats", ("scripts/export_space_data.py", "--stats-only"), ("space/public/data/stats.json",)),
     # Reloads the committed probe and re-predicts; about a minute, so opt-in locally, on in CI.
     Generator("h6-a8-audit", ("scripts/h6_a8_audit.py",), ("data/h6_a8_predictions.json",), slow=True),
+    Generator(
+        "h6-all-labels-extract",
+        ("scripts/h6_all_labels_posthoc.py", "--extract"),
+        ("data/h6_all_labels_predictions.json", "data/h6_all_labels_posthoc.json", "docs/H6-ALL-LABELS-POSTHOC.md"),
+        slow=True,
+    ),
 )
 
 
