@@ -8,6 +8,7 @@ generated artifact that has drifted from its generator is worse than no artifact
 from __future__ import annotations
 
 import copy
+import hashlib
 import re
 import shutil
 import subprocess
@@ -23,6 +24,10 @@ sys.path.insert(0, str(_ROOT / "scripts"))
 
 import export_paper_tables  # noqa: E402
 from export_paper_tables import (  # noqa: E402
+    _all_sources_read,
+    _artifact_sources,
+    _float_labels,
+    _source_digests,
     _cluster_detail,
     _cluster_sensitivity,
     _confusion_per_corpus,
@@ -88,6 +93,8 @@ def data() -> dict[str, Any]:
         ("design_effect", _design_effect),
         ("sensitivity", _sensitivity),
         ("ledger", _ledger),
+        ("artifact_sources", _artifact_sources),
+        ("source_digests", _source_digests),
     ],
 )
 def test_committed_table_equals_a_fresh_build(
@@ -586,6 +593,86 @@ def test_an_r2_file_missing_the_gate_fails_instead_of_guessing(data: dict[str, A
     del r2["R2_G1"]["decidability_gate_passed"]
     with pytest.raises(KeyError, match="decidability_gate_passed"):
         build_all({**data, "r2": r2})
+
+
+# ── provenance display: the appendix that says which file is behind which table ─────────────
+
+
+def test_every_generated_input_of_the_paper_sits_in_a_labelled_float(data: dict[str, Any]) -> None:
+    """The provenance table points at floats by label, so each generated table or figure the
+    paper inputs must be in a float that has one, and each is input once."""
+    tex = data["paper_tex"]
+    inputs = re.findall(r"\\input\{generated/([A-Za-z0-9_]+)\}", tex)
+    assert len(inputs) == len(set(inputs)), "a generated file is input twice"
+    labels = _float_labels(tex)
+    assert set(inputs) - {"provenance", "macros"} == set(labels)
+    assert all(kind == ("Figure" if stem.startswith("fig_") else "Table") for stem, (kind, _) in labels.items())
+    with pytest.raises(ValueError, match="no .label"):
+        _float_labels("\\begin{table}\\input{generated/ledger}\\end{table}")
+
+
+def test_the_provenance_table_has_a_row_for_every_generated_float(data: dict[str, Any]) -> None:
+    tex = _artifact_sources(data)
+    labels = _float_labels(data["paper_tex"])
+    for stem, (kind, label) in labels.items():
+        if stem in ("artifact_sources", "source_digests"):
+            continue
+        row = next(line for line in tex.splitlines() if f"\\path{{{stem}.tex}}" in line)
+        assert row.startswith(f"{kind}~\\ref{{{label}}} & \\pageref{{{label}}}"), row
+        assert row.count("\\path{") >= 2, f"{stem}: no committed file recorded as read"
+    assert "\\path{macros.tex}" in tex and "\\path{provenance.tex}" in tex
+
+
+def test_recorded_sources_are_what_the_builders_read(data: dict[str, Any]) -> None:
+    """Spot checks against the builders' code, and a mutation: a builder that stops finding a
+    file it reads fails, so a recorded read is a real dependency."""
+    read = {
+        stem: {p.relative_to(_ROOT).as_posix() for p in paths}
+        for stem, paths in _all_sources_read(data).items()
+    }
+    assert read["replication"] == {"data/e2_full_n10000.json", "data/e2_100k_eval.json"}
+    assert read["margins"] == {"data/margin_exploratory.json"}
+    assert read["confusion_per_corpus"] == {"space/public/data/frames.json"}
+    assert "data/rung1_stored_labels.json" in read["ppi_variance"]
+    assert {f"data/membership/E10k-{arm}.json" for arm in ("ego", "epic", "ego4d")} <= read["ppi_variance"]
+    assert read["provenance"] == {"data/wave4_analysis.json", "MEASUREMENT_CARD.json"}
+    assert all(paths for paths in read.values()), [s for s, p in read.items() if not p]
+    assert export_paper_tables._disk_reads is None, "reads are logged only while being observed"
+    without = {k: v for k, v in data.items() if k != "margin"}
+    with pytest.raises(KeyError):
+        _margins(without)
+
+
+def test_printed_digests_are_the_files_on_disk(data: dict[str, Any]) -> None:
+    tex = _source_digests(data)
+    rows = re.findall(r"\\path\{([^}]+)\} & ([\d{},]+) & \\texttt\{([0-9a-f]{16})\} & (\d+) \\\\", tex)
+    assert len(rows) == tex.count("\\path{") >= 10
+    read = _all_sources_read(data)
+    for rel, size, digest, n_readers in rows:
+        raw = (_ROOT / rel).read_bytes()
+        assert int(size.replace("{,}", "")) == len(raw), rel
+        assert hashlib.sha256(raw).hexdigest()[:16] == digest, rel
+        assert int(n_readers) == sum(_ROOT / rel in paths for paths in read.values()) > 0, rel
+    listed = {rel for rel, *_ in rows}
+    assert listed == {p.relative_to(_ROOT).as_posix() for paths in read.values() for p in paths}
+
+
+def test_the_appendix_index_links_every_appendix_and_the_pdf_carries_metadata(data: dict[str, Any]) -> None:
+    tex = data["paper_tex"]
+    appendix = tex[tex.index("\\appendix") :]
+    index = appendix[: appendix.index("\\label{tab:appindex}")]
+    sections = re.findall(r"\\section\{[^}]*\}\s*\\label\{(app:[a-z]+)\}", appendix)
+    assert sections and len(sections) == len(set(sections))
+    for label in sections:
+        assert f"\\ref{{{label}}} & \\pageref{{{label}}}" in index, label
+    for table in re.findall(r"\\label\{(tab:[a-z]+)\}", appendix):
+        if table != "tab:appindex":
+            assert f"Table~\\ref{{{table}}}" in index, table
+    preamble = tex[: tex.index("\\begin{document}")]
+    for key in ("pdftitle=", "pdfauthor=", "pdfsubject=", "pdfkeywords="):
+        assert key in preamble, key
+    assert "hidelinks" not in preamble
+    assert "\\vernierGitRev" in preamble and "\\vernierCardDigest" in preamble, "the footer's build stamp"
 
 
 # ── the exporter as a program ───────────────────────────────────────────────────────────────

@@ -15,6 +15,10 @@ section 4). `macros.tex` carries every figure the prose needs as a `\\vernier...
 number in a sentence is never typed either; it is separate from `provenance.tex` because that
 file changes with every commit and this one only changes when a result does.
 
+`artifact_sources.tex` and `source_digests.tex` are the paper's provenance appendix: which
+committed files each generated table and figure reads, recorded by running its builder
+(`_sources_read`), and the size and SHA-256 of each of those files.
+
 Blocks that another script may not have produced yet (`vendor_agreement_and_h5` and
 `h6_a8_baseline` in `data/wave4_analysis.json`, and the whole of `data/inter_rater_v2.json`)
 are optional: absent, their macros and tables are not emitted; present, every expected field
@@ -24,8 +28,11 @@ must resolve or the export fails by name. Nothing is ever filled in with a defau
 from __future__ import annotations
 
 import argparse
+import functools
+import hashlib
 import json
 import math
+import re
 import subprocess
 from collections.abc import Callable, Sequence
 from decimal import ROUND_HALF_EVEN, Decimal
@@ -67,22 +74,58 @@ def _fmt_p(p: float) -> str:
     return f"{p:.4f}"
 
 
+# Every committed result file the paper reads, by the key the builders use for it.
+_SOURCES: dict[str, Path] = {
+    "r2": _INTER_RATER_V2,
+    "e2": _DATA / "e2_full_n10000.json",
+    "e100k": _DATA / "e2_100k_eval.json",
+    "e5": _DATA / "e5_full_n2000.json",
+    "wave4": _DATA / "wave4_analysis.json",
+    "rung1": _DATA / "rung1_distillation.json",
+    "margin": _DATA / "margin_exploratory.json",
+    "h2u": _DATA / "h2_design_effect.S10k-U.json",
+    "h2s": _DATA / "h2_design_effect.S10k-S.json",
+    "posthoc": _DATA / "cluster_posthoc.json",
+    "stats": _ROOT / "space" / "public" / "data" / "stats.json",
+    "card": _ROOT / "MEASUREMENT_CARD.json",
+}
+_PAPER_TEX = _ROOT / "paper" / "vernier.tex"
+_FRAMES = _ROOT / "space" / "public" / "data" / "frames.json"
+_STORED_LABELS = _DATA / "rung1_stored_labels.json"
+
+# Large files two appendix builders read straight from disk rather than through `_load`. Each
+# read is logged while `_sources_read` is watching, so the provenance table sees it.
+_disk_reads: list[Path] | None = None
+
+
+@functools.lru_cache(maxsize=None)
+def _parse_json(path: Path) -> Any:
+    return json.loads(path.read_bytes())
+
+
+def _read_committed(path: Path) -> Any:
+    """A committed file read outside `_load`. Treat the result as read-only: it is cached."""
+    if _disk_reads is not None:
+        _disk_reads.append(path)
+    return _parse_json(path)
+
+
+@functools.lru_cache(maxsize=None)
+def _digest(path: Path) -> tuple[int, str]:
+    """(bytes, SHA-256) of a committed file as it sits on disk."""
+    raw = path.read_bytes()
+    return len(raw), hashlib.sha256(raw).hexdigest()
+
+
 def _load() -> dict[str, Any]:
-    """Every committed result file the paper reads. `r2` is None until R2 has labelled."""
-    return {
-        "r2": json.loads(_INTER_RATER_V2.read_text()) if _INTER_RATER_V2.exists() else None,
-        "e2": json.loads((_DATA / "e2_full_n10000.json").read_text()),
-        "e100k": json.loads((_DATA / "e2_100k_eval.json").read_text()),
-        "e5": json.loads((_DATA / "e5_full_n2000.json").read_text()),
-        "wave4": json.loads((_DATA / "wave4_analysis.json").read_text()),
-        "rung1": json.loads((_DATA / "rung1_distillation.json").read_text()),
-        "margin": json.loads((_DATA / "margin_exploratory.json").read_text()),
-        "h2u": json.loads((_DATA / "h2_design_effect.S10k-U.json").read_text()),
-        "h2s": json.loads((_DATA / "h2_design_effect.S10k-S.json").read_text()),
-        "posthoc": json.loads((_DATA / "cluster_posthoc.json").read_text()),
-        "stats": json.loads((_ROOT / "space" / "public" / "data" / "stats.json").read_text()),
-        "card": json.loads((_ROOT / "MEASUREMENT_CARD.json").read_text()),
+    """Every committed result file the paper reads. `r2` is None until R2 has labelled.
+    `paper_tex` is the paper source, read for its float labels only."""
+    d: dict[str, Any] = {
+        key: json.loads(path.read_text()) if key != "r2" or path.exists() else None
+        for key, path in _SOURCES.items()
     }
+    d["paper_tex"] = _PAPER_TEX.read_text()
+    return d
 
 
 def _replication(d: dict[str, Any]) -> str:
@@ -420,7 +463,7 @@ def _var(xs: list[float]) -> float:
 
 def _confusion_per_corpus(d: dict[str, Any]) -> str:
     """Appendix B: per-corpus confusion matrices for both judges (n=153)."""
-    frames = json.loads((_ROOT / "space" / "public" / "data" / "frames.json").read_text())
+    frames = _read_committed(_FRAMES)
     labelled = [f for f in frames if f.get("r")]
     rows = []
     for corpus in ("egocentric-10k", "epic-kitchens-100", "ego4d"):
@@ -450,8 +493,8 @@ def _confusion_per_corpus(d: dict[str, Any]) -> str:
 
 def _ppi_variance(d: dict[str, Any]) -> str:
     """Appendix C: PPI++ variance decomposition for both open-judge and vendor full-arm pools."""
-    frames = json.loads((_ROOT / "space" / "public" / "data" / "frames.json").read_text())
-    stored = json.loads((_DATA / "rung1_stored_labels.json").read_text())
+    frames = _read_committed(_FRAMES)
+    stored = _read_committed(_STORED_LABELS)
     arm_ids: dict[str, set[str]] = {}
     for corpus, sample in (
         ("egocentric-10k", "E10k-ego"),
@@ -459,7 +502,7 @@ def _ppi_variance(d: dict[str, Any]) -> str:
         ("ego4d", "E10k-ego4d"),
     ):
         arm_ids[corpus] = {
-            r["frame_id"] for r in json.loads((_DATA / "membership" / f"{sample}.json").read_text())
+            r["frame_id"] for r in _read_committed(_DATA / "membership" / f"{sample}.json")
         }
 
     rows: list[str] = []
@@ -1230,33 +1273,156 @@ _R2_BUILDERS: dict[str, Callable[[dict[str, Any]], str | None]] = {
 }
 
 
+# ── provenance display: which result file is behind which table and figure ──────────────────
+
+
+class _Recording(dict[str, Any]):
+    """The loaded data, noting which top-level keys a builder reads."""
+
+    def __init__(self, d: dict[str, Any]) -> None:
+        super().__init__(d)
+        self.used: set[str] = set()
+
+    def __getitem__(self, key: str) -> Any:
+        self.used.add(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default: Any = None) -> Any:
+        self.used.add(key)
+        return super().get(key, default)
+
+
+def _sources_read(builder: Callable[[dict[str, Any]], str | None], d: dict[str, Any]) -> list[Path]:
+    """The committed files `builder` reads: those it takes from the loaded data, in the order
+    of `_SOURCES`, then those it reads from disk. Observed by running the builder, not
+    declared, so the list cannot fall behind the code."""
+    global _disk_reads
+    recording = _Recording(d)
+    outer, _disk_reads = _disk_reads, []
+    try:
+        builder(recording)
+        from_disk = _disk_reads
+    finally:
+        _disk_reads = outer
+    paths = [_SOURCES[k] for k in _SOURCES if k in recording.used and d.get(k) is not None]
+    return paths + [p for p in dict.fromkeys(from_disk) if p not in paths]
+
+
+def _all_sources_read(d: dict[str, Any]) -> dict[str, list[Path]]:
+    """generated stem -> files read, for every file the exporter writes from result files."""
+    builders: dict[str, Callable[[dict[str, Any]], str | None]] = {**_BUILDERS}
+    if d.get("r2") is not None:
+        builders.update(_R2_BUILDERS)
+    builders["provenance"] = _provenance
+    return {stem: _sources_read(builder, d) for stem, builder in builders.items()}
+
+
+_FLOAT = re.compile(r"\\begin\{(table|figure)\}.*?\\end\{\1\}", re.DOTALL)
+_INPUT = re.compile(r"\\input\{generated/([A-Za-z0-9_]+)\}")
+_LABEL = re.compile(r"\\label\{([^}]+)\}")
+_FLOAT_NAME = {"table": "Table", "figure": "Figure"}
+
+
+def _float_labels(paper_tex: str) -> dict[str, tuple[str, str]]:
+    r"""generated stem -> (Table|Figure, label) for every float of the paper that `\input`s a
+    generated file, in the order the floats appear. A float that inputs one without a
+    `\label` fails here: the provenance table could not point at it."""
+    found: dict[str, tuple[str, str]] = {}
+    for match in _FLOAT.finditer(paper_tex):
+        body = match.group(0)
+        label = _LABEL.search(body)
+        for stem in _INPUT.findall(body):
+            if label is None:
+                raise ValueError(f"paper/vernier.tex inputs generated/{stem} in a float with no \\label")
+            found[stem] = (_FLOAT_NAME[match.group(1)], label.group(1))
+    return found
+
+
+def _tex_path(path: Path) -> str:
+    """A repository path the `url` package may break at a slash or a dot."""
+    return f"\\path{{{path.relative_to(_ROOT).as_posix()}}}"
+
+
+def _artifact_sources(d: dict[str, Any]) -> str:
+    """Appendix: every generated table and figure, where it is, and the result files it reads."""
+    read = _all_sources_read(d)
+
+    def files(stem: str) -> str:
+        return ", ".join(_tex_path(p) for p in read[stem])
+
+    rows = [
+        f"{kind}~\\ref{{{label}}} & \\pageref{{{label}}} & \\path{{{stem}.tex}} & {files(stem)} \\\\"
+        for stem, (kind, label) in _float_labels(d["paper_tex"]).items()
+        if stem not in _PROVENANCE_BUILDERS
+    ]
+    rows.append(f"figures in running text & --- & \\path{{macros.tex}} & {files('macros')} \\\\")
+    rows.append(f"build stamp (page footer) & --- & \\path{{provenance.tex}} & {files('provenance')} \\\\")
+    return (
+        "\\begin{tabular}{@{}lrl>{\\raggedright\\arraybackslash}p{0.42\\linewidth}@{}}\n"
+        "\\toprule\n"
+        "item & page & generated file & committed files read \\\\\n"
+        "\\midrule\n" + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n"
+    )
+
+
+def _source_digests(d: dict[str, Any]) -> str:
+    """Appendix: size and SHA-256 of every file a generated file reads, as it sits on disk."""
+    readers: dict[Path, int] = {}
+    for paths in _all_sources_read(d).values():
+        for path in paths:
+            readers[path] = readers.get(path, 0) + 1
+    rows = []
+    for path, n_readers in readers.items():
+        if not path.exists():  # a result supplied in memory, as the tests do for R2
+            continue
+        size, sha = _digest(path)
+        rows.append(
+            f"{_tex_path(path)} & " + f"{size:,}".replace(",", "{,}")
+            + f" & \\texttt{{{sha[:16]}}} & {n_readers} \\\\"
+        )
+    return (
+        "\\begin{tabular}{@{}lrlr@{}}\n\\toprule\n"
+        "committed file & bytes & SHA-256 (first 16 hex digits) & generated files reading it \\\\\n"
+        "\\midrule\n" + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n"
+    )
+
+
+_BUILDERS: dict[str, Callable[[dict[str, Any]], str]] = {
+    "replication": _replication,
+    "error_direction": _error_direction,
+    "disagreement_tags": _disagreement_tags,
+    "prevalence": _prevalence,
+    "margins": _margins,
+    "design_effect": _design_effect,
+    "cluster_sensitivity": _cluster_sensitivity,
+    "ledger": _ledger,
+    "confusion_per_corpus": _confusion_per_corpus,
+    "ppi_variance": _ppi_variance,
+    "cluster_detail": _cluster_detail,
+    "fig_forest": _fig_forest,
+    "fig_error_direction": _fig_error_direction,
+    "fig_design_effect": _fig_design_effect,
+    "fig_margin_cluster": _fig_margin_cluster,
+    "vendor_prevalence": _vendor_prevalence,
+    "sensitivity": _sensitivity,
+    "macros": _macros,
+}
+# Built last: each runs the builders above to see what they read.
+_PROVENANCE_BUILDERS: dict[str, Callable[[dict[str, Any]], str]] = {
+    "artifact_sources": _artifact_sources,
+    "source_digests": _source_digests,
+}
+
+
 def build_all(d: dict[str, Any]) -> dict[str, str]:
     """Every generated file except `provenance.tex`, by stem. Pure: same data, same bytes."""
-    files = {
-        "replication": _replication(d),
-        "error_direction": _error_direction(d),
-        "disagreement_tags": _disagreement_tags(d),
-        "prevalence": _prevalence(d),
-        "margins": _margins(d),
-        "design_effect": _design_effect(d),
-        "cluster_sensitivity": _cluster_sensitivity(d),
-        "ledger": _ledger(d),
-        "confusion_per_corpus": _confusion_per_corpus(d),
-        "ppi_variance": _ppi_variance(d),
-        "cluster_detail": _cluster_detail(d),
-        "fig_forest": _fig_forest(d),
-        "fig_error_direction": _fig_error_direction(d),
-        "fig_design_effect": _fig_design_effect(d),
-        "fig_margin_cluster": _fig_margin_cluster(d),
-        "vendor_prevalence": _vendor_prevalence(d),
-        "sensitivity": _sensitivity(d),
-        "macros": _macros(d),
-    }
+    files = {name: builder(d) for name, builder in _BUILDERS.items()}
     if d.get("r2") is not None:
-        for name, builder in _R2_BUILDERS.items():
-            tex = builder(d)
+        for name, r2_builder in _R2_BUILDERS.items():
+            tex = r2_builder(d)
             if tex is not None:
                 files[name] = tex
+    files.update({name: builder(d) for name, builder in _PROVENANCE_BUILDERS.items()})
     return files
 
 
