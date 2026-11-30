@@ -10,6 +10,7 @@
 .PHONY: help effective-n survey sample replicate judge human-labels agreement prompt-sweep check-stale-prose hf-dataset hf-model space space-data space-stats space-thumbs lock \
         domain-bias distil calibrate probe card validate privacy-gate \
         test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures margin paper paper-tables install-hooks \
+        secret-scan check-frozen release-hygiene check-deterministic ci-provenance \
         cluster-posthoc inter-rater-v2
 
 NOT_YET = @echo "not yet implemented -- see docs/HANDOFF.md for which wave lands this" >&2 && exit 1
@@ -113,13 +114,28 @@ hf-dataset:    ## Build the Hugging Face dataset release under hf/dataset/ from 
 hf-model:      ## Build the Hugging Face model release (rung-1 probe + card) under hf/model/.
 	python3 scripts/export_hf_model.py
 
-validate: privacy-gate test typecheck fixtures check-stale-prose check-prose-figures  ## All gates: structure, no placeholders, internal consistency, privacy, no stale design language.
+validate: privacy-gate secret-scan check-frozen release-hygiene test typecheck fixtures check-stale-prose check-prose-figures check-deterministic  ## All gates: structure, no placeholders, internal consistency, privacy, secrets, freeze, no stale design language, reproducible artifacts.
 
-privacy-gate:  ## Fail loudly if anything under docs/private/ is stageable.
-	@if git add -A --dry-run 2>/dev/null | grep -q 'docs/private'; then \
-		echo "REFUSING: docs/private/ is stageable. Fix .gitignore before committing."; exit 1; \
-	else echo "privacy-gate: docs/private/ is not stageable."; fi
+# docs/PRIVACY-CI.md describes each of the five gates below, what it cannot see, and how CI
+# runs the history-wide forms.
+privacy-gate:  ## Fail loudly if docs/private/ is unignored, tracked, stageable, in history, symlinked, or quoted in a public file.
+	python3 scripts/privacy_gate.py
 
-install-hooks: ## Wire the privacy-gate into git: .git/hooks/pre-commit -> scripts/pre-commit.
+secret-scan:  ## Fail if a tracked file carries a credential-shaped string. `python3 scripts/secret_scan.py --history` scans every commit.
+	python3 scripts/secret_scan.py
+
+check-frozen:  ## Frozen registrations, rubric, samples and labels still match docs/FROZEN.sha256.
+	python3 scripts/check_frozen.py
+
+release-hygiene:  ## Nothing oversized, ignored-but-tracked, credential-named or image-bearing is tracked or staged under hf/ or space/dist/.
+	python3 scripts/check_release_hygiene.py
+
+check-deterministic:  ## Regenerate every deterministic artifact and compare with the committed bytes (tree restored afterwards). SLOW=1 adds the minute-long ones.
+	python3 scripts/check_deterministic_artifacts.py $(if $(SLOW),--slow,)
+
+ci-provenance:  ## Print the provenance record CI uploads: commit, interpreter, locked versions, artifact digests.
+	python3 scripts/ci_provenance.py
+
+install-hooks: ## Wire the fast gates (privacy, secrets, freeze, release hygiene) into git: .git/hooks/pre-commit -> scripts/pre-commit.
 	@ln -sf ../../scripts/pre-commit .git/hooks/pre-commit
 	@echo "installed: .git/hooks/pre-commit -> scripts/pre-commit"

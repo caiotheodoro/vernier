@@ -1,0 +1,115 @@
+# Privacy, secrets, freeze, release hygiene and reproducibility gates
+
+`AGENTS.md` rule 5 says `docs/private/` never leaves the machine, rule 1 says the
+registrations are frozen, and rule 2 says a figure is whatever the pipeline writes. Each of
+those was a convention with at most one narrow check behind it. This file says what now
+enforces each, what each gate cannot see, and how CI runs them. Counts are not quoted here:
+every gate prints its own when it runs.
+
+No decision number is claimed for this change. It adds gates and changes no measurement, sample,
+label, prompt, statistic or stopping rule; `docs/DECISIONS.md` is untouched so that the entry
+can be numbered when the branch is integrated.
+
+## What was there before
+
+`make privacy-gate` asked one question: does `git add -A --dry-run` mention `docs/private`.
+That is silent in four cases:
+
+| case | why the old gate passed |
+|---|---|
+| the ignore rule is deleted on a machine with no `docs/private/` (CI, any fresh clone) | nothing to stage, so nothing mentioned |
+| a private file is already tracked (`git add -f`) | a tracked, unmodified file is not in a dry-run add |
+| a private file was committed and later removed | history is not consulted |
+| private text is pasted into a public document | only paths are consulted |
+
+`tests/test_privacy_ci_gates.py` reproduces each of the four in a scratch repository and
+requires the new gate to fail on it.
+
+There was no secret scan, no check that a frozen file was unchanged apart from
+`docs/PREREG-V2.md`, no check that tracked or staged release files were free of frames, and no
+check that a committed result file is what its generator writes (apart from
+`data/cluster_posthoc.json`, D102 F4).
+
+## The gates
+
+All five are part of `make validate`. `make install-hooks` runs the first four before every
+commit.
+
+| target | script | fails when |
+|---|---|---|
+| `make privacy-gate` | `scripts/privacy_gate.py` | `docs/private/` is not ignored (probed by path, so the directory need not exist); a path under it is tracked, staged or stageable; any commit reachable from any ref touched it; a tracked symlink points into it; a line of a private file of 40 characters or more appears, case- and whitespace-insensitively, in a tracked file or under `hf/`, `space/dist/`, `space/public/`, `paper/generated/`; a release tree has a path component named `private` |
+| `make secret-scan` | `scripts/secret_scan.py` | a tracked text file carries a provider token shape (private-key block, AWS, GitHub, Hugging Face, OpenAI/Anthropic, Google, Slack, Modal, Vercel), a URL with inline credentials, or a literal assigned to a `*TOKEN*`/`*SECRET*`/`*API_KEY*`/`*PASSWORD*` name. `--history` scans every blob any ref reaches |
+| `make check-frozen` | `scripts/check_frozen.py` | a file listed in `docs/FROZEN.sha256` differs from its digest or is gone; a tracked file matches a frozen pattern but has no line. `--base REF` also fails if `REF...HEAD` changed a frozen path that existed at `REF`, or removed or rewrote a manifest line |
+| `make release-hygiene` | `scripts/check_release_hygiene.py` | a tracked file is ignored by `.gitignore`; is over 1 MiB and not in the allowlist; has a media, archive, weight, key or `.env` name outside the three named exceptions; *is* an image, video or Parquet file by magic bytes whatever its name; or embeds a base64 image. The same content checks run over `hf/` and `space/dist/` when they exist |
+| `make check-deterministic` | `scripts/check_deterministic_artifacts.py` | a generator, run on the committed inputs, writes different bytes from the committed output, writes a file that is not committed, or stops writing one that is. The tree is restored afterwards. `SLOW=1` adds the probe re-prediction |
+
+`make ci-provenance` prints the record CI uploads: commit and tree hash, whether the clone was
+shallow, paths that differ from `HEAD`, interpreter, the versions of the numeric libraries,
+and the SHA-256 of every tracked artifact, frozen input, lockfile and workflow. It has no
+timestamp, so two runs of one commit on one interpreter write the same bytes.
+
+## What is frozen
+
+`docs/FROZEN.sha256` is in `sha256sum` format and lists both registrations, the rubric, every
+drawn sample under `data/membership/`, the human labels under `data/labels/`, and the gold-set
+judge output under `data/gold_judged/`. It was written from the files as they stood at the
+commit that introduced it; the digests it gives for `docs/PREREG-V2.md` and the two V2
+manifests are tested equal to the ones `docs/PREREG-V2.md.sha256` and `docs/PREREG-V2.md`
+already publish.
+
+`python3 scripts/check_frozen.py --write` adds lines for new frozen files and never replaces
+one. Changing a frozen file therefore takes a hand edit to the manifest in the same diff, and
+`AGENTS.md` rule 1 requires the `docs/DECISIONS.md` entry beside it. Labels are included on
+purpose: a future labelling batch is a recorded event, as D085's was, and now also a
+one-line manifest change that a reviewer sees.
+
+The manifest proves the files have not changed *since it was written*. It says nothing about
+edits before that; `git log -- <path>` is the record for those, and each such commit names
+the `docs/DECISIONS.md` entry it was made under.
+
+## CI
+
+`.github/workflows/ci.yml`:
+
+- Runs on pushes to `main` and `sprint/**` and on every pull request.
+- `permissions: contents: read`, `persist-credentials: false`, no `pull_request_target`.
+- Every action is pinned to a commit SHA with its version in a comment. A test fails on an
+  unpinned `uses:`.
+- Full history is fetched; the privacy gate runs with `--require-history` and the secret scan
+  with `--history`, so both fail rather than pass vacuously if the clone is shallow.
+- The freeze gate runs with `--base` against the pull request's base, or the previous head
+  on a push.
+- After `make validate`, the deterministic gate runs again with the slow generators, and
+  `git diff --exit-code` requires the tree to be what was checked out.
+- The provenance record is uploaded as an artifact, on failure too.
+- The Space job runs the release-hygiene gate over the built `space/dist/`.
+
+## What these gates do not do
+
+Published as limits.
+
+- **The content-leak check needs `docs/private/` to exist.** CI does not have it and says so
+  in its log. That check protects only on the owner's machine, before a commit or a publish.
+  It matches whole lines; a paraphrase, a private sentence reflowed across lines, or a line
+  under 40 characters passes.
+- **The secret scan is pattern-based.** A credential with no recognisable prefix, outside an
+  assignment to a credential-named variable, passes. It is not a substitute for provider-side
+  push protection or for rotating a key that was ever committed.
+- **History checks cover reachable commits in this clone.** A leak on a branch that was
+  deleted locally but still exists on a remote or a fork is not seen.
+- **The deterministic gate claims Python 3.11.** D102 F4 records why other interpreters
+  differ in the last digit. On another interpreter the gate prints that it checked nothing and
+  exits 0 locally; CI passes `--require-claimed-python` and would fail instead.
+- **Not regenerated:** anything that needs a judge deployment, the gated corpora, or the
+  evaluation parquets -- the E2/E5 runs, gold-set judging, H2's responses, the samples drawn
+  under `data/membership/` other than the two V2 manifests, `data/rung1_distillation.json`
+  and the probe itself, `space/public/data/frames.json` and the atlas. Those are covered by
+  the freeze manifest or the provenance digests, which detect a change but cannot say the
+  committed bytes are right.
+- **`paper/generated/provenance.tex`** stamps the commit it was generated at; that one line is
+  excluded from the comparison and the rest of the file is not.
+- **The release-hygiene gate does not build `hf/`.** It checks the tree if an exporter has
+  already written it. Run `make hf-dataset hf-model release-hygiene` before an upload.
+- **Nothing here publishes, and nothing verifies a publish.** `AGENTS.md` rule 5's last
+  sentence -- verify the ignore rule survived the publish path -- is still a manual step
+  against whatever was uploaded.
