@@ -3635,3 +3635,17 @@ Nine branches were cut from the same commit of `sprint/v21-v30-refinement` and m
 **Open, for the owner.** Whether H6 is re-registered on all primary labels (D105, D106). The reworked CI workflow has not been observed running on GitHub. A second rater's label store, once committed, matches the `data/labels/*/*.json` freeze pattern and needs a line in `docs/FROZEN.sha256` (`scripts/check_frozen.py --write` adds it).
 
 **Reversal.** Each branch is one merge commit and can be reverted alone, except that reverting D103's leaves the paper's `\vernierNet…` macros undefined.
+
+## D108 — The paper is packaged as a standalone source archive; two layout defects fixed, no figure changed (2026-11-30 UTC)
+
+The integrated paper was built and every page read. This entry types no result: no measurement, frozen file, committed label or result file changed, and no claim in the paper was reworded.
+
+**Two layout defects.** The running header printed `\leftmark`, which is the *last* section mark on a page, so a page that opened inside one appendix and ended in the next was headed with the later one. It now prints `\rightmark`, the first. Negative figures in four generated tables (`margins`, `cluster_sensitivity`, `ledger`, and the interval columns beside them) were written as a bare `-` in text mode, which sets a hyphen; they now go through the generator's existing `_signed` helper and set a minus sign. The digits are the same: the change is in `scripts/export_paper_tables.py`, the tables were regenerated from the committed result files, and `make check-prose-figures` passes unchanged.
+
+**The archive.** `make paper-source` (`scripts/build_paper_source.py`) writes `paper/dist/`, gitignored: the tracked files under `paper/`, the compiled `vernier.bbl`, a `00README.txt` and a `MANIFEST.sha256`, with a `PAPER_SOURCE.json` record and the PDF beside it. It is compiled from a scratch directory outside the repository, so a path reaching back into the checkout fails there. It refuses a paper file that differs from HEAD, a generated table that is not what the generator writes now, a stale build stamp, an `\input` that is not a member, an undefined reference or citation, and a box more than five points too wide. Where `pdflatex` is installed the archive is also compiled with `refs.bib` withheld, so the shipped `.bbl` is exercised; where it is not, the record says so.
+
+**The build stamp.** `paper/generated/provenance.tex` names the commit the tables were generated at, which is necessarily the parent of the commit that records the stamp. The builder accepts that lag only when the named commit is an ancestor of HEAD and holds byte-identical paper sources, the stamp file aside. A stamp left behind by a later edit to `paper/` is refused.
+
+**Not done.** Nothing is uploaded and no venue is contacted; the archive has not been submitted anywhere. `make paper-source` is not part of `make validate`, because it needs a TeX engine the gate does not otherwise require; its offline checks run in `tests/test_build_paper_source.py`, which is. The two PDFs the two engines produce are compared by page count and by a clean log, not byte for byte.
+
+**Reversal.** Revert the commits; the archive is not committed and no other file depends on it.
