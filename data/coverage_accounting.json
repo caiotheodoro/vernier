@@ -1,0 +1,1292 @@
+{
+  "annotation_kinds": [
+    {
+      "found_in": {
+        "human labels": [
+          "hands_visible"
+        ],
+        "judge / vendor label records": [
+          "hands_visible"
+        ],
+        "upstream evaluation parquet columns (probe)": [
+          "hand_count"
+        ]
+      },
+      "key_pattern": "^(hands_visible|hand_count)$",
+      "kind": "hand count (per frame)",
+      "present": true,
+      "sla_axis": "quality"
+    },
+    {
+      "found_in": {
+        "human labels": [
+          "manipulation"
+        ],
+        "judge / vendor label records": [
+          "manipulation"
+        ],
+        "upstream evaluation parquet columns (probe)": [
+          "active_labor"
+        ]
+      },
+      "key_pattern": "^(manipulation|active_labor)$",
+      "kind": "active manipulation (per frame)",
+      "present": true,
+      "sla_axis": "quality"
+    },
+    {
+      "found_in": {
+        "membership manifests": [
+          "worker_id"
+        ]
+      },
+      "key_pattern": "^worker_id$",
+      "kind": "worker / participant id",
+      "present": true,
+      "sla_axis": "diversity"
+    },
+    {
+      "found_in": {
+        "membership manifests": [
+          "factory_id"
+        ]
+      },
+      "key_pattern": "^factory_id$",
+      "kind": "factory / site id",
+      "present": true,
+      "sla_axis": "diversity"
+    },
+    {
+      "found_in": {
+        "membership manifests": [
+          "clip_id",
+          "timestamp_s"
+        ]
+      },
+      "key_pattern": "^(clip_id|timestamp_s)$",
+      "kind": "clip id and in-clip timestamp",
+      "present": true,
+      "sla_axis": "diversity"
+    },
+    {
+      "found_in": {},
+      "key_pattern": "task(?!_confidences)|activity",
+      "kind": "task / activity label",
+      "present": false,
+      "sla_axis": "diversity"
+    },
+    {
+      "found_in": {},
+      "key_pattern": "object|noun",
+      "kind": "object label",
+      "present": false,
+      "sla_axis": "diversity"
+    },
+    {
+      "found_in": {},
+      "key_pattern": "action|verb",
+      "kind": "action / verb label",
+      "present": false,
+      "sla_axis": "diversity"
+    },
+    {
+      "found_in": {},
+      "key_pattern": "pose|keypoint|joint|mpjpe|skeleton",
+      "kind": "3D pose / keypoints (needed for MPJPE)",
+      "present": false,
+      "sla_axis": "3D pose MPJPE"
+    }
+  ],
+  "generated_by": "scripts/coverage_accounting.py",
+  "gold_sets": {
+    "G200-ego": {
+      "difficulty": {
+        "easy": 19,
+        "hard": 2,
+        "medium": 42
+      },
+      "edge_case_tags": {
+        "between-actions": 2,
+        "blur": 9,
+        "other-person": 2,
+        "self-contact": 2
+      },
+      "empty_classes": [],
+      "fraction_labelled": 0.315,
+      "hands_visible": {
+        "0": 5,
+        "1": 10,
+        "2": 48
+      },
+      "manipulation": {
+        "no": 9,
+        "yes": 54
+      },
+      "n_gold_drawn": 200,
+      "n_human_primary": 63,
+      "n_retest_pairs": 4,
+      "n_unlabelled": 137,
+      "source_dataset": "Egocentric (Build AI)"
+    },
+    "G200-ego4d": {
+      "difficulty": {
+        "easy": 23,
+        "hard": 1,
+        "medium": 6
+      },
+      "edge_case_tags": {
+        "between-actions": 1,
+        "blur": 5,
+        "edge": 1,
+        "other-person": 2,
+        "partial": 2,
+        "self-contact": 1
+      },
+      "empty_classes": [],
+      "fraction_labelled": 0.15,
+      "hands_visible": {
+        "0": 11,
+        "1": 6,
+        "2": 13
+      },
+      "manipulation": {
+        "no": 13,
+        "yes": 17
+      },
+      "n_gold_drawn": 200,
+      "n_human_primary": 30,
+      "n_retest_pairs": 4,
+      "n_unlabelled": 170,
+      "source_dataset": "Ego4D"
+    },
+    "G200-epic": {
+      "difficulty": {
+        "easy": 18,
+        "hard": 3,
+        "medium": 39
+      },
+      "edge_case_tags": {
+        "between-actions": 6,
+        "blur": 9,
+        "edge": 3
+      },
+      "empty_classes": [],
+      "fraction_labelled": 0.3,
+      "hands_visible": {
+        "0": 8,
+        "1": 19,
+        "2": 33
+      },
+      "manipulation": {
+        "no": 11,
+        "yes": 49
+      },
+      "n_gold_drawn": 200,
+      "n_human_primary": 60,
+      "n_retest_pairs": 27,
+      "n_unlabelled": 140,
+      "source_dataset": "EPIC-KITCHENS-100"
+    }
+  },
+  "human_labels": {
+    "n_frames_with_primary": 153,
+    "n_frames_with_two_or_more_raters": 0,
+    "n_intra_rater_pairs": 35,
+    "n_primary_outside_gold_sets": 0,
+    "n_raters": 1,
+    "per_rater": {
+      "caio": {
+        "n_primary": 153,
+        "n_retest": 60,
+        "primary_rubric_revs": [
+          "1.2.0"
+        ],
+        "retest_rubric_revs": [
+          "1.2.0"
+        ]
+      }
+    },
+    "raters": [
+      "caio"
+    ],
+    "supports_inter_rater_agreement": false,
+    "supports_intra_rater_agreement": true
+  },
+  "judge_label_files": [
+    {
+      "confidence_kinds": {
+        "logprob": 200
+      },
+      "file": "data/gold_judged/G200-ego.P0b.json",
+      "judges": [
+        "qwen3-vl"
+      ],
+      "n_distinct_frame_ids": 200,
+      "n_records": 200,
+      "prompt_variants": [
+        "P0b"
+      ],
+      "status": {
+        "ok": 200
+      },
+      "supports_calibration": true
+    },
+    {
+      "confidence_kinds": {
+        "logprob": 200
+      },
+      "file": "data/gold_judged/G200-ego4d.P0b.json",
+      "judges": [
+        "qwen3-vl"
+      ],
+      "n_distinct_frame_ids": 200,
+      "n_records": 200,
+      "prompt_variants": [
+        "P0b"
+      ],
+      "status": {
+        "ok": 200
+      },
+      "supports_calibration": true
+    },
+    {
+      "confidence_kinds": {
+        "logprob": 200
+      },
+      "file": "data/gold_judged/G200-epic.P0b.json",
+      "judges": [
+        "qwen3-vl"
+      ],
+      "n_distinct_frame_ids": 200,
+      "n_records": 200,
+      "prompt_variants": [
+        "P0b"
+      ],
+      "status": {
+        "ok": 200
+      },
+      "supports_calibration": true
+    },
+    {
+      "confidence_kinds": {
+        "logprob": 9984,
+        "none": 16
+      },
+      "file": "data/h2_design_effect.S10k-S.S10k-S.responses.jsonl",
+      "judges": [
+        "qwen3-vl",
+        "qwen3-vl-8b-instruct-fp8"
+      ],
+      "n_distinct_frame_ids": 10000,
+      "n_records": 10000,
+      "prompt_variants": [
+        "P0a"
+      ],
+      "status": {
+        "error": 16,
+        "ok": 9983,
+        "unparseable": 1
+      },
+      "supports_calibration": true
+    },
+    {
+      "confidence_kinds": {
+        "logprob": 9990,
+        "none": 10
+      },
+      "file": "data/h2_design_effect.S10k-U.S10k-U.responses.jsonl",
+      "judges": [
+        "qwen3-vl",
+        "qwen3-vl-8b-instruct-fp8"
+      ],
+      "n_distinct_frame_ids": 10000,
+      "n_records": 10000,
+      "prompt_variants": [
+        "P0a"
+      ],
+      "status": {
+        "error": 10,
+        "ok": 9989,
+        "unparseable": 1
+      },
+      "supports_calibration": true
+    },
+    {
+      "confidence_kinds": {
+        "none": 29400
+      },
+      "file": "data/rung1_stored_labels.json",
+      "judges": [
+        "gemini-2.5-flash"
+      ],
+      "n_distinct_frame_ids": 29400,
+      "n_records": 29400,
+      "prompt_variants": [
+        "P0b"
+      ],
+      "status": {
+        "ok": 29400
+      },
+      "supports_calibration": false
+    }
+  ],
+  "record_families_scanned": {
+    "human labels": [
+      "difficulty",
+      "edge_case",
+      "frame_id",
+      "hands_visible",
+      "labelled_at",
+      "manipulation",
+      "note",
+      "pass",
+      "rater",
+      "rubric_rev",
+      "seconds_spent"
+    ],
+    "judge / vendor label records": [
+      "confidence",
+      "cost_usd",
+      "frame_id",
+      "hands_visible",
+      "judge",
+      "judge_rev",
+      "latency_ms",
+      "manipulation",
+      "prompt_variant",
+      "raw",
+      "status"
+    ],
+    "membership manifests": [
+      "clip_id",
+      "codec",
+      "corpus",
+      "corpus_rev",
+      "factory_id",
+      "fps",
+      "frame_id",
+      "frame_index",
+      "height",
+      "sample",
+      "stratum",
+      "timestamp_s",
+      "why_no_provenance",
+      "width",
+      "worker_id"
+    ],
+    "upstream evaluation parquet columns (probe)": [
+      "active_labor",
+      "frame_id",
+      "hand_count",
+      "image",
+      "source_dataset"
+    ]
+  },
+  "releases": [
+    {
+      "aggregate_n_frames_drawn": {
+        "data/e2_full_n10000.json": 10000,
+        "data/e5_full_n2000.json": 2000
+      },
+      "aggregate_result_files": [
+        "data/e2_full_n10000.json",
+        "data/e5_full_n2000.json"
+      ],
+      "evidence_depth": "frame-level",
+      "gated": null,
+      "key": "egocentric-10k-evaluation",
+      "kind": "evaluation release (frames + vendor labels)",
+      "membership_manifests": [
+        "E10k-ego",
+        "E10k-ego4d",
+        "E10k-epic",
+        "G200-ego",
+        "G200-ego4d",
+        "G200-epic",
+        "P2k",
+        "R100",
+        "V2-EXTRA-117",
+        "V2-R2-153"
+      ],
+      "n_distinct_frames_in_manifests": 30000,
+      "n_frame_level_records_by_judge": {
+        "gemini-2.5-flash": 29400,
+        "qwen3-vl": 600,
+        "qwen3-vl-8b-instruct-fp8": 0
+      },
+      "n_human_primary": 153,
+      "pinned_revision": "d74b7883c998dd360e3f051830fcc792a83985e6",
+      "provenance_file": "docs/upstream/PROVENANCE.json",
+      "repo": "builddotai/Egocentric-10K-Evaluation",
+      "samples_supporting": {
+        "clip_and_temporal_position": [],
+        "factory_level_structure": [],
+        "trace_to_source_video": [],
+        "worker_clustered_interval": []
+      }
+    },
+    {
+      "aggregate_n_frames_drawn": {
+        "data/h2_design_effect.S10k-S.json": 10000,
+        "data/h2_design_effect.S10k-U.json": 10000
+      },
+      "aggregate_result_files": [
+        "data/h2_design_effect.S10k-U.json",
+        "data/h2_design_effect.S10k-S.json"
+      ],
+      "evidence_depth": "frame-level",
+      "gated": "auto",
+      "key": "egocentric-10k-raw",
+      "kind": "raw corpus (video shards + clip sidecars)",
+      "membership_manifests": [
+        "S10k-S",
+        "S10k-U"
+      ],
+      "n_distinct_frames_in_manifests": 20000,
+      "n_frame_level_records_by_judge": {
+        "gemini-2.5-flash": 0,
+        "qwen3-vl": 19974,
+        "qwen3-vl-8b-instruct-fp8": 26
+      },
+      "n_human_primary": 0,
+      "pinned_revision": "3e5f87c88c54ce8343865d8e2a8c171f18385a05",
+      "provenance_file": "docs/upstream/PROVENANCE-10k-raw.json",
+      "repo": "builddotai/Egocentric-10K",
+      "samples_supporting": {
+        "clip_and_temporal_position": [
+          "S10k-S",
+          "S10k-U"
+        ],
+        "factory_level_structure": [
+          "S10k-S",
+          "S10k-U"
+        ],
+        "trace_to_source_video": [
+          "S10k-S",
+          "S10k-U"
+        ],
+        "worker_clustered_interval": [
+          "S10k-S",
+          "S10k-U"
+        ]
+      }
+    },
+    {
+      "aggregate_n_frames_drawn": {
+        "data/e2_100k_eval.json": 10000
+      },
+      "aggregate_result_files": [
+        "data/e2_100k_eval.json"
+      ],
+      "evidence_depth": "aggregate-only",
+      "gated": null,
+      "key": "egocentric-100k-evaluation",
+      "kind": "evaluation release (frames + vendor labels)",
+      "membership_manifests": [],
+      "n_distinct_frames_in_manifests": 0,
+      "n_frame_level_records_by_judge": {
+        "gemini-2.5-flash": 0,
+        "qwen3-vl": 0,
+        "qwen3-vl-8b-instruct-fp8": 0
+      },
+      "n_human_primary": 0,
+      "pinned_revision": "d0f69a56b0525c1bead80d918dc57ef83dcac899",
+      "provenance_file": "docs/upstream/PROVENANCE-100k-eval.json",
+      "repo": "builddotai/Egocentric-100K-Evaluation",
+      "samples_supporting": {
+        "clip_and_temporal_position": [],
+        "factory_level_structure": [],
+        "trace_to_source_video": [],
+        "worker_clustered_interval": []
+      }
+    },
+    {
+      "aggregate_n_frames_drawn": {},
+      "aggregate_result_files": [],
+      "evidence_depth": "no committed artifact",
+      "gated": null,
+      "key": "egocentric-100k-raw",
+      "kind": "raw corpus",
+      "membership_manifests": [],
+      "n_distinct_frames_in_manifests": 0,
+      "n_frame_level_records_by_judge": {
+        "gemini-2.5-flash": 0,
+        "qwen3-vl": 0,
+        "qwen3-vl-8b-instruct-fp8": 0
+      },
+      "n_human_primary": 0,
+      "pinned_revision": null,
+      "provenance_file": null,
+      "repo": "builddotai/Egocentric-100K",
+      "samples_supporting": {
+        "clip_and_temporal_position": [],
+        "factory_level_structure": [],
+        "trace_to_source_video": [],
+        "worker_clustered_interval": []
+      }
+    },
+    {
+      "aggregate_n_frames_drawn": {},
+      "aggregate_result_files": [],
+      "evidence_depth": "no committed artifact",
+      "gated": null,
+      "key": "egocentric-1m",
+      "kind": "announced release (no public Hub repo found, docs/UPSTREAM-FINDINGS.md F6)",
+      "membership_manifests": [],
+      "n_distinct_frames_in_manifests": 0,
+      "n_frame_level_records_by_judge": {
+        "gemini-2.5-flash": 0,
+        "qwen3-vl": 0,
+        "qwen3-vl-8b-instruct-fp8": 0
+      },
+      "n_human_primary": 0,
+      "pinned_revision": null,
+      "provenance_file": null,
+      "repo": "builddotai/Egocentric-1M",
+      "samples_supporting": {
+        "clip_and_temporal_position": [],
+        "factory_level_structure": [],
+        "trace_to_source_video": [],
+        "worker_clustered_interval": []
+      }
+    }
+  ],
+  "samples": {
+    "E10k-ego": {
+      "corpus_field_values": [
+        "egocentric-10k"
+      ],
+      "corpus_revs": [
+        "d74b7883c998dd360e3f051830fcc792a83985e6"
+      ],
+      "file": "data/membership/E10k-ego.json",
+      "labels": {
+        "n_frame_level_records_by_judge": {
+          "gemini-2.5-flash": 9800,
+          "qwen3-vl": 200,
+          "qwen3-vl-8b-instruct-fp8": 0
+        },
+        "n_human_primary": 63,
+        "n_human_retest": 11
+      },
+      "max_frames_per_worker": null,
+      "n_clips": 0,
+      "n_distinct_frame_ids": 10000,
+      "n_factories": 0,
+      "n_frames": 10000,
+      "n_workers": 0,
+      "provenance_non_null": {
+        "clip_id": 0,
+        "codec": 0,
+        "factory_id": 0,
+        "fps": 0,
+        "timestamp_s": 0,
+        "worker_id": 0
+      },
+      "source_datasets": {
+        "Egocentric (Build AI)": 10000
+      },
+      "strata": 1,
+      "supports": {
+        "clip_and_temporal_position": false,
+        "factory_level_structure": false,
+        "trace_to_source_video": false,
+        "worker_clustered_interval": false
+      }
+    },
+    "E10k-ego4d": {
+      "corpus_field_values": [
+        "egocentric-10k"
+      ],
+      "corpus_revs": [
+        "d74b7883c998dd360e3f051830fcc792a83985e6"
+      ],
+      "file": "data/membership/E10k-ego4d.json",
+      "labels": {
+        "n_frame_level_records_by_judge": {
+          "gemini-2.5-flash": 9800,
+          "qwen3-vl": 200,
+          "qwen3-vl-8b-instruct-fp8": 0
+        },
+        "n_human_primary": 30,
+        "n_human_retest": 15
+      },
+      "max_frames_per_worker": null,
+      "n_clips": 0,
+      "n_distinct_frame_ids": 10000,
+      "n_factories": 0,
+      "n_frames": 10000,
+      "n_workers": 0,
+      "provenance_non_null": {
+        "clip_id": 0,
+        "codec": 0,
+        "factory_id": 0,
+        "fps": 0,
+        "timestamp_s": 0,
+        "worker_id": 0
+      },
+      "source_datasets": {
+        "Ego4D": 10000
+      },
+      "strata": 1,
+      "supports": {
+        "clip_and_temporal_position": false,
+        "factory_level_structure": false,
+        "trace_to_source_video": false,
+        "worker_clustered_interval": false
+      }
+    },
+    "E10k-epic": {
+      "corpus_field_values": [
+        "egocentric-10k"
+      ],
+      "corpus_revs": [
+        "d74b7883c998dd360e3f051830fcc792a83985e6"
+      ],
+      "file": "data/membership/E10k-epic.json",
+      "labels": {
+        "n_frame_level_records_by_judge": {
+          "gemini-2.5-flash": 9800,
+          "qwen3-vl": 200,
+          "qwen3-vl-8b-instruct-fp8": 0
+        },
+        "n_human_primary": 60,
+        "n_human_retest": 34
+      },
+      "max_frames_per_worker": null,
+      "n_clips": 0,
+      "n_distinct_frame_ids": 10000,
+      "n_factories": 0,
+      "n_frames": 10000,
+      "n_workers": 0,
+      "provenance_non_null": {
+        "clip_id": 0,
+        "codec": 0,
+        "factory_id": 0,
+        "fps": 0,
+        "timestamp_s": 0,
+        "worker_id": 0
+      },
+      "source_datasets": {
+        "EPIC-KITCHENS-100": 10000
+      },
+      "strata": 1,
+      "supports": {
+        "clip_and_temporal_position": false,
+        "factory_level_structure": false,
+        "trace_to_source_video": false,
+        "worker_clustered_interval": false
+      }
+    },
+    "G200-ego": {
+      "corpus_field_values": [
+        "egocentric-10k"
+      ],
+      "corpus_revs": [
+        "d74b7883c998dd360e3f051830fcc792a83985e6"
+      ],
+      "file": "data/membership/G200-ego.json",
+      "labels": {
+        "n_frame_level_records_by_judge": {
+          "gemini-2.5-flash": 0,
+          "qwen3-vl": 200,
+          "qwen3-vl-8b-instruct-fp8": 0
+        },
+        "n_human_primary": 63,
+        "n_human_retest": 11
+      },
+      "max_frames_per_worker": null,
+      "n_clips": 0,
+      "n_distinct_frame_ids": 200,
+      "n_factories": 0,
+      "n_frames": 200,
+      "n_workers": 0,
+      "provenance_non_null": {
+        "clip_id": 0,
+        "codec": 0,
+        "factory_id": 0,
+        "fps": 0,
+        "timestamp_s": 0,
+        "worker_id": 0
+      },
+      "source_datasets": {
+        "Egocentric (Build AI)": 200
+      },
+      "strata": 1,
+      "supports": {
+        "clip_and_temporal_position": false,
+        "factory_level_structure": false,
+        "trace_to_source_video": false,
+        "worker_clustered_interval": false
+      }
+    },
+    "G200-ego4d": {
+      "corpus_field_values": [
+        "egocentric-10k"
+      ],
+      "corpus_revs": [
+        "d74b7883c998dd360e3f051830fcc792a83985e6"
+      ],
+      "file": "data/membership/G200-ego4d.json",
+      "labels": {
+        "n_frame_level_records_by_judge": {
+          "gemini-2.5-flash": 0,
+          "qwen3-vl": 200,
+          "qwen3-vl-8b-instruct-fp8": 0
+        },
+        "n_human_primary": 30,
+        "n_human_retest": 15
+      },
+      "max_frames_per_worker": null,
+      "n_clips": 0,
+      "n_distinct_frame_ids": 200,
+      "n_factories": 0,
+      "n_frames": 200,
+      "n_workers": 0,
+      "provenance_non_null": {
+        "clip_id": 0,
+        "codec": 0,
+        "factory_id": 0,
+        "fps": 0,
+        "timestamp_s": 0,
+        "worker_id": 0
+      },
+      "source_datasets": {
+        "Ego4D": 200
+      },
+      "strata": 1,
+      "supports": {
+        "clip_and_temporal_position": false,
+        "factory_level_structure": false,
+        "trace_to_source_video": false,
+        "worker_clustered_interval": false
+      }
+    },
+    "G200-epic": {
+      "corpus_field_values": [
+        "egocentric-10k"
+      ],
+      "corpus_revs": [
+        "d74b7883c998dd360e3f051830fcc792a83985e6"
+      ],
+      "file": "data/membership/G200-epic.json",
+      "labels": {
+        "n_frame_level_records_by_judge": {
+          "gemini-2.5-flash": 0,
+          "qwen3-vl": 200,
+          "qwen3-vl-8b-instruct-fp8": 0
+        },
+        "n_human_primary": 60,
+        "n_human_retest": 34
+      },
+      "max_frames_per_worker": null,
+      "n_clips": 0,
+      "n_distinct_frame_ids": 200,
+      "n_factories": 0,
+      "n_frames": 200,
+      "n_workers": 0,
+      "provenance_non_null": {
+        "clip_id": 0,
+        "codec": 0,
+        "factory_id": 0,
+        "fps": 0,
+        "timestamp_s": 0,
+        "worker_id": 0
+      },
+      "source_datasets": {
+        "EPIC-KITCHENS-100": 200
+      },
+      "strata": 1,
+      "supports": {
+        "clip_and_temporal_position": false,
+        "factory_level_structure": false,
+        "trace_to_source_video": false,
+        "worker_clustered_interval": false
+      }
+    },
+    "P2k": {
+      "corpus_field_values": [
+        "egocentric-10k"
+      ],
+      "corpus_revs": [
+        "d74b7883c998dd360e3f051830fcc792a83985e6"
+      ],
+      "file": "data/membership/P2k.json",
+      "labels": {
+        "n_frame_level_records_by_judge": {
+          "gemini-2.5-flash": 1800,
+          "qwen3-vl": 200,
+          "qwen3-vl-8b-instruct-fp8": 0
+        },
+        "n_human_primary": 63,
+        "n_human_retest": 11
+      },
+      "max_frames_per_worker": null,
+      "n_clips": 0,
+      "n_distinct_frame_ids": 2000,
+      "n_factories": 0,
+      "n_frames": 2000,
+      "n_workers": 0,
+      "provenance_non_null": {
+        "clip_id": 0,
+        "codec": 0,
+        "factory_id": 0,
+        "fps": 0,
+        "timestamp_s": 0,
+        "worker_id": 0
+      },
+      "source_datasets": {
+        "Egocentric (Build AI)": 2000
+      },
+      "strata": 1,
+      "supports": {
+        "clip_and_temporal_position": false,
+        "factory_level_structure": false,
+        "trace_to_source_video": false,
+        "worker_clustered_interval": false
+      }
+    },
+    "R100": {
+      "corpus_field_values": [
+        "egocentric-10k"
+      ],
+      "corpus_revs": [
+        "d74b7883c998dd360e3f051830fcc792a83985e6"
+      ],
+      "file": "data/membership/R100.json",
+      "labels": {
+        "n_frame_level_records_by_judge": {
+          "gemini-2.5-flash": 0,
+          "qwen3-vl": 100,
+          "qwen3-vl-8b-instruct-fp8": 0
+        },
+        "n_human_primary": 20,
+        "n_human_retest": 32
+      },
+      "max_frames_per_worker": null,
+      "n_clips": 0,
+      "n_distinct_frame_ids": 100,
+      "n_factories": 0,
+      "n_frames": 100,
+      "n_workers": 0,
+      "provenance_non_null": {
+        "clip_id": 0,
+        "codec": 0,
+        "factory_id": 0,
+        "fps": 0,
+        "timestamp_s": 0,
+        "worker_id": 0
+      },
+      "source_datasets": {
+        "EPIC-KITCHENS-100": 32,
+        "Ego4D": 32,
+        "Egocentric (Build AI)": 36
+      },
+      "strata": 1,
+      "supports": {
+        "clip_and_temporal_position": false,
+        "factory_level_structure": false,
+        "trace_to_source_video": false,
+        "worker_clustered_interval": false
+      }
+    },
+    "S10k-S": {
+      "corpus_field_values": [
+        "egocentric-10k-raw"
+      ],
+      "corpus_revs": [
+        "3e5f87c88c54ce8343865d8e2a8c171f18385a05"
+      ],
+      "file": "data/membership/S10k-S.json",
+      "labels": {
+        "n_frame_level_records_by_judge": {
+          "gemini-2.5-flash": 0,
+          "qwen3-vl": 9984,
+          "qwen3-vl-8b-instruct-fp8": 16
+        },
+        "n_human_primary": 0,
+        "n_human_retest": 0
+      },
+      "max_frames_per_worker": 112,
+      "n_clips": 10000,
+      "n_distinct_frame_ids": 10000,
+      "n_factories": 85,
+      "n_frames": 10000,
+      "n_workers": 1999,
+      "provenance_non_null": {
+        "clip_id": 10000,
+        "codec": 10000,
+        "factory_id": 10000,
+        "fps": 10000,
+        "timestamp_s": 10000,
+        "worker_id": 10000
+      },
+      "source_datasets": {
+        "Egocentric (Build AI)": 10000
+      },
+      "strata": 85,
+      "supports": {
+        "clip_and_temporal_position": true,
+        "factory_level_structure": true,
+        "trace_to_source_video": true,
+        "worker_clustered_interval": true
+      }
+    },
+    "S10k-U": {
+      "corpus_field_values": [
+        "egocentric-10k-raw"
+      ],
+      "corpus_revs": [
+        "3e5f87c88c54ce8343865d8e2a8c171f18385a05"
+      ],
+      "file": "data/membership/S10k-U.json",
+      "labels": {
+        "n_frame_level_records_by_judge": {
+          "gemini-2.5-flash": 0,
+          "qwen3-vl": 9990,
+          "qwen3-vl-8b-instruct-fp8": 10
+        },
+        "n_human_primary": 0,
+        "n_human_retest": 0
+      },
+      "max_frames_per_worker": 90,
+      "n_clips": 9699,
+      "n_distinct_frame_ids": 10000,
+      "n_factories": 85,
+      "n_frames": 10000,
+      "n_workers": 1966,
+      "provenance_non_null": {
+        "clip_id": 10000,
+        "codec": 10000,
+        "factory_id": 10000,
+        "fps": 10000,
+        "timestamp_s": 10000,
+        "worker_id": 10000
+      },
+      "source_datasets": {
+        "Egocentric (Build AI)": 10000
+      },
+      "strata": 1,
+      "supports": {
+        "clip_and_temporal_position": true,
+        "factory_level_structure": true,
+        "trace_to_source_video": true,
+        "worker_clustered_interval": true
+      }
+    },
+    "V2-EXTRA-117": {
+      "corpus_field_values": [
+        "egocentric-10k"
+      ],
+      "corpus_revs": [
+        "d74b7883c998dd360e3f051830fcc792a83985e6"
+      ],
+      "file": "data/membership/V2-EXTRA-117.json",
+      "labels": {
+        "n_frame_level_records_by_judge": {
+          "gemini-2.5-flash": 0,
+          "qwen3-vl": 117,
+          "qwen3-vl-8b-instruct-fp8": 0
+        },
+        "n_human_primary": 0,
+        "n_human_retest": 5
+      },
+      "max_frames_per_worker": null,
+      "n_clips": 0,
+      "n_distinct_frame_ids": 117,
+      "n_factories": 0,
+      "n_frames": 117,
+      "n_workers": 0,
+      "provenance_non_null": {
+        "clip_id": 0,
+        "codec": 0,
+        "factory_id": 0,
+        "fps": 0,
+        "timestamp_s": 0,
+        "worker_id": 0
+      },
+      "source_datasets": {
+        "EPIC-KITCHENS-100": 60,
+        "Egocentric (Build AI)": 57
+      },
+      "strata": 1,
+      "supports": {
+        "clip_and_temporal_position": false,
+        "factory_level_structure": false,
+        "trace_to_source_video": false,
+        "worker_clustered_interval": false
+      }
+    },
+    "V2-R2-153": {
+      "corpus_field_values": [
+        "egocentric-10k"
+      ],
+      "corpus_revs": [
+        "d74b7883c998dd360e3f051830fcc792a83985e6"
+      ],
+      "file": "data/membership/V2-R2-153.json",
+      "labels": {
+        "n_frame_level_records_by_judge": {
+          "gemini-2.5-flash": 0,
+          "qwen3-vl": 153,
+          "qwen3-vl-8b-instruct-fp8": 0
+        },
+        "n_human_primary": 153,
+        "n_human_retest": 35
+      },
+      "max_frames_per_worker": null,
+      "n_clips": 0,
+      "n_distinct_frame_ids": 153,
+      "n_factories": 0,
+      "n_frames": 153,
+      "n_workers": 0,
+      "provenance_non_null": {
+        "clip_id": 0,
+        "codec": 0,
+        "factory_id": 0,
+        "fps": 0,
+        "timestamp_s": 0,
+        "worker_id": 0
+      },
+      "source_datasets": {
+        "EPIC-KITCHENS-100": 60,
+        "Ego4D": 30,
+        "Egocentric (Build AI)": 63
+      },
+      "strata": 1,
+      "supports": {
+        "clip_and_temporal_position": false,
+        "factory_level_structure": false,
+        "trace_to_source_video": false,
+        "worker_clustered_interval": false
+      }
+    }
+  },
+  "scope": "Counts over this repository's committed records only. Offline; upstream parquets are not re-read. 'No committed artifact' is a statement about this repository, not about the vendor's release.",
+  "sla_axes": [
+    {
+      "annotation_kinds_absent": [],
+      "annotation_kinds_present": [
+        "hand count (per frame)",
+        "active manipulation (per frame)"
+      ],
+      "axis": "quality",
+      "status": "all"
+    },
+    {
+      "annotation_kinds_absent": [
+        "task / activity label",
+        "object label",
+        "action / verb label"
+      ],
+      "annotation_kinds_present": [
+        "worker / participant id",
+        "factory / site id",
+        "clip id and in-clip timestamp"
+      ],
+      "axis": "diversity",
+      "status": "partial"
+    },
+    {
+      "annotation_kinds_absent": [
+        "3D pose / keypoints (needed for MPJPE)"
+      ],
+      "annotation_kinds_present": [],
+      "axis": "3D pose MPJPE",
+      "status": "none"
+    }
+  ],
+  "upstream_probe": {
+    "authenticated": false,
+    "control_unauthenticated_http_status": 401,
+    "evaluation_parquet_columns": [
+      "active_labor",
+      "frame_id",
+      "hand_count",
+      "image",
+      "source_dataset"
+    ],
+    "evaluation_parquet_schemas": [
+      {
+        "columns": [
+          "image",
+          "source_dataset",
+          "hand_count",
+          "active_labor"
+        ],
+        "file": "ego4d.parquet",
+        "has_frame_id": false,
+        "num_rows": 10000,
+        "repo": "builddotai/Egocentric-100K-Evaluation",
+        "revision": "d0f69a56b0525c1bead80d918dc57ef83dcac899"
+      },
+      {
+        "columns": [
+          "image",
+          "source_dataset",
+          "hand_count",
+          "active_labor"
+        ],
+        "file": "egocentric_100k.parquet",
+        "has_frame_id": false,
+        "num_rows": 10000,
+        "repo": "builddotai/Egocentric-100K-Evaluation",
+        "revision": "d0f69a56b0525c1bead80d918dc57ef83dcac899"
+      },
+      {
+        "columns": [
+          "image",
+          "source_dataset",
+          "hand_count",
+          "active_labor"
+        ],
+        "file": "epic_kitchens.parquet",
+        "has_frame_id": false,
+        "num_rows": 10000,
+        "repo": "builddotai/Egocentric-100K-Evaluation",
+        "revision": "d0f69a56b0525c1bead80d918dc57ef83dcac899"
+      },
+      {
+        "columns": [
+          "frame_id",
+          "image",
+          "source_dataset",
+          "hand_count",
+          "active_labor"
+        ],
+        "file": "ego4d.parquet",
+        "has_frame_id": true,
+        "num_rows": 10000,
+        "repo": "builddotai/Egocentric-10K-Evaluation",
+        "revision": "d74b7883c998dd360e3f051830fcc792a83985e6"
+      },
+      {
+        "columns": [
+          "frame_id",
+          "image",
+          "source_dataset",
+          "hand_count",
+          "active_labor"
+        ],
+        "file": "egocentric_10k.parquet",
+        "has_frame_id": true,
+        "num_rows": 10000,
+        "repo": "builddotai/Egocentric-10K-Evaluation",
+        "revision": "d74b7883c998dd360e3f051830fcc792a83985e6"
+      },
+      {
+        "columns": [
+          "frame_id",
+          "image",
+          "source_dataset",
+          "hand_count",
+          "active_labor"
+        ],
+        "file": "epic_kitchens.parquet",
+        "has_frame_id": true,
+        "num_rows": 10000,
+        "repo": "builddotai/Egocentric-10K-Evaluation",
+        "revision": "d74b7883c998dd360e3f051830fcc792a83985e6"
+      }
+    ],
+    "n_org_datasets": 5,
+    "org_datasets": [
+      "builddotai/Egocentric-100K",
+      "builddotai/Egocentric-100K-Evaluation",
+      "builddotai/Egocentric-10K",
+      "builddotai/Egocentric-10K-Evaluation",
+      "builddotai/shop.build.ai-samples"
+    ],
+    "org_datasets_not_named_in_this_project": [
+      "builddotai/shop.build.ai-samples"
+    ],
+    "raw_corpus_file_listings": {
+      "builddotai/Egocentric-100K": {
+        "files_by_suffix": {
+          "(none)": 1,
+          "json": 14229,
+          "md": 1,
+          "tar": 29966
+        },
+        "n_factories": 238,
+        "n_files": 44197,
+        "n_tar_shards": 29966,
+        "n_worker_dirs_with_intrinsics": 14228,
+        "n_worker_dirs_with_intrinsics_but_no_tar": 0,
+        "n_worker_dirs_with_tar": 14228,
+        "n_worker_dirs_with_tar_but_no_intrinsics": 0,
+        "revision": "fae604b751b25337d6fd8c4c53e595910c28f68f"
+      },
+      "builddotai/Egocentric-10K": {
+        "files_by_suffix": {
+          "(none)": 1,
+          "json": 2144,
+          "md": 1,
+          "png": 4,
+          "tar": 19495
+        },
+        "n_factories": 85,
+        "n_files": 21645,
+        "n_tar_shards": 19495,
+        "n_worker_dirs_with_intrinsics": 2144,
+        "n_worker_dirs_with_intrinsics_but_no_tar": 0,
+        "n_worker_dirs_with_tar": 2144,
+        "n_worker_dirs_with_tar_but_no_intrinsics": 0,
+        "revision": "3e5f87c88c54ce8343865d8e2a8c171f18385a05"
+      }
+    },
+    "releases": [
+      {
+        "gated": "auto",
+        "head_sha": "3e5f87c88c54ce8343865d8e2a8c171f18385a05",
+        "in_org_listing": true,
+        "pin_is_head": true,
+        "pinned_revision": "3e5f87c88c54ce8343865d8e2a8c171f18385a05",
+        "repo": "builddotai/Egocentric-10K",
+        "status_equals_control": false,
+        "unauthenticated_http_status": 200
+      },
+      {
+        "gated": "auto",
+        "head_sha": "fae604b751b25337d6fd8c4c53e595910c28f68f",
+        "in_org_listing": true,
+        "pin_is_head": null,
+        "pinned_revision": null,
+        "repo": "builddotai/Egocentric-100K",
+        "status_equals_control": false,
+        "unauthenticated_http_status": 200
+      },
+      {
+        "gated": false,
+        "head_sha": "d74b7883c998dd360e3f051830fcc792a83985e6",
+        "in_org_listing": true,
+        "pin_is_head": true,
+        "pinned_revision": "d74b7883c998dd360e3f051830fcc792a83985e6",
+        "repo": "builddotai/Egocentric-10K-Evaluation",
+        "status_equals_control": false,
+        "unauthenticated_http_status": 200
+      },
+      {
+        "gated": false,
+        "head_sha": "d0f69a56b0525c1bead80d918dc57ef83dcac899",
+        "in_org_listing": true,
+        "pin_is_head": true,
+        "pinned_revision": "d0f69a56b0525c1bead80d918dc57ef83dcac899",
+        "repo": "builddotai/Egocentric-100K-Evaluation",
+        "status_equals_control": false,
+        "unauthenticated_http_status": 200
+      },
+      {
+        "gated": null,
+        "head_sha": null,
+        "in_org_listing": false,
+        "pin_is_head": null,
+        "pinned_revision": null,
+        "repo": "builddotai/Egocentric-1M",
+        "status_equals_control": true,
+        "unauthenticated_http_status": 401
+      }
+    ],
+    "retrieved_utc": "2026-11-30T16:23:08Z"
+  }
+}

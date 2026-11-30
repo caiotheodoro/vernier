@@ -43,6 +43,11 @@ audited "the SLA" is wrong, and this table exists to make that hard to do by acc
 | **Video-level or temporal quality** | **Not tested.** Every figure here is per-frame, because the published metric is per-frame. Stability, coverage of a full task, and clip-level redundancy are untouched. |
 | **Near-duplicate and redundancy rate** | **Not tested in v1.** Cheap and plausible as a follow-up; out of scope now so the pre-registration stays honest about what was planned in advance. |
 
+The counts behind this table -- which release has frame-level records, which samples carry
+worker provenance, which label classes are thin or empty, which annotation kinds exist at all --
+are generated from the committed records in `docs/COVERAGE-ACCOUNTING.md`
+(`scripts/coverage_accounting.py`; `make coverage-accounting` fails if it goes stale).
+
 ## What a clean result would and would not license
 
 If every hypothesis fails to find a problem, the licensed conclusion is narrow: *under one
