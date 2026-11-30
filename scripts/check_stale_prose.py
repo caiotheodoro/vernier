@@ -74,6 +74,11 @@ _STALE_PATTERNS = (
     "distils it into",
     "distil the judge into an open instrument",
     "instrument anyone can re-run",
+    # D101 found the same retired promise in `docs/methodology.md` under wording none of the
+    # five phrases above matched: distillation "converts the audit into an instrument" and lets
+    # a third party "re-run the whole audit with no API keys at all". D102 forbids both.
+    "converts the audit into an",
+    "re-run the whole audit with no API keys",
 )
 
 # Historical-record files: DECISIONS.md documents what WAS true and when it changed, by design;

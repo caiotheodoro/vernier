@@ -140,3 +140,20 @@ def test_catches_the_pre_d072_two_items_blocked_claims(tmp_path: Path) -> None:
             (7, "Three judges are not three"),
         ]
     }
+
+
+def test_retired_methodology_distillation_wording_is_caught(tmp_path: Path) -> None:
+    # D101/D102: the sentence `docs/methodology.md` carried until paper-v2.1's verification pass.
+    docs = tmp_path / "docs"
+    docs.mkdir()
+    (docs / "methodology.md").write_text(
+        "Distilling the judge converts the audit into an instrument.\n"
+        "A third party can re-run the whole audit with no API keys at all.\n"
+    )
+
+    assert find_stale_prose(tmp_path) == {
+        "docs/methodology.md": [
+            (1, "converts the audit into an"),
+            (2, "re-run the whole audit with no API keys"),
+        ]
+    }
