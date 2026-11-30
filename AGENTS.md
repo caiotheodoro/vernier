@@ -121,6 +121,7 @@ real and have run for real; `replicate`, `domain-bias`, and `probe` remain unwir
 | Every record schema | `CONTRACTS.md` |
 | Reproducing all of it, including with an open judge only | `docs/REPRODUCTION.md` |
 | What is inherited, and from where | `docs/LINEAGE.md` |
+| Privacy, secret, freeze, release and reproducibility gates, and their limits | `docs/PRIVACY-CI.md` |
 | Decisions and what would reverse them | `docs/DECISIONS.md` |
 | Where the work stands | `docs/HANDOFF.md` |
 

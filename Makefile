@@ -11,7 +11,7 @@
         domain-bias distil calibrate probe card validate privacy-gate \
         test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures margin paper paper-tables install-hooks \
         cluster-posthoc inter-rater-v2 \
-        r2-audit coverage-accounting coverage-probe release release-verify check-frozen
+        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic ci-provenance
 
 NOT_YET = @echo "not yet implemented -- see docs/HANDOFF.md for which wave lands this" >&2 && exit 1
 PASS ?= primary
@@ -124,22 +124,37 @@ hf-dataset:    ## Build the Hugging Face dataset release under hf/dataset/ from 
 hf-model:      ## Build the Hugging Face model release (rung-1 probe + card) under hf/model/.
 	python3 scripts/export_hf_model.py
 
-validate: privacy-gate test typecheck fixtures check-stale-prose check-prose-figures coverage-accounting  ## Build the deterministic public bundles + RELEASE_INDEX.json + SHA256SUMS under release/dist/. Uploads nothing (docs/RELEASE.md).
+release:       ## Build the deterministic public bundles + RELEASE_INDEX.json + SHA256SUMS under release/dist/. Uploads nothing (docs/RELEASE.md).
 	python3 scripts/build_release.py
 
 release-verify: ## Re-hash release/dist/ against its own index and checksums.
 	python3 scripts/build_release.py --verify release/dist
 
-check-frozen:  ## Frozen inputs (pre-registrations, rubric, membership manifests, primary/retest labels, upstream prompts) still equal release/FROZEN-INPUTS.sha256.
+validate: privacy-gate secret-scan check-frozen release-hygiene test typecheck fixtures check-stale-prose check-prose-figures coverage-accounting check-deterministic  ## All gates: structure, no placeholders, internal consistency, privacy, secrets, freeze, no stale design language, reproducible artifacts.
+
+# docs/PRIVACY-CI.md describes each of the five gates below, what it cannot see, and how CI
+# runs the history-wide forms.
+privacy-gate:  ## Fail loudly if docs/private/ is unignored, tracked, stageable, in history, symlinked, or quoted in a public file.
+	python3 scripts/privacy_gate.py
+
+secret-scan:  ## Fail if a tracked file carries a credential-shaped string. `python3 scripts/secret_scan.py --history` scans every commit.
+	python3 scripts/secret_scan.py
+
+# Two locks, both checked: docs/FROZEN.sha256 (docs/PRIVACY-CI.md) and the release lock
+# release/FROZEN-INPUTS.sha256 (docs/RELEASE.md), which also pins the upstream prompts.
+check-frozen:  ## Frozen registrations, rubric, samples, labels and upstream prompts still match docs/FROZEN.sha256 and release/FROZEN-INPUTS.sha256.
+	python3 scripts/check_frozen.py
 	python3 scripts/build_release.py --check-frozen
 
-validate: privacy-gate check-frozen test typecheck fixtures check-stale-prose check-prose-figures  ## All gates: structure, no placeholders, internal consistency, privacy, no stale design language.
+release-hygiene:  ## Nothing oversized, ignored-but-tracked, credential-named or image-bearing is tracked or staged under hf/ or space/dist/.
+	python3 scripts/check_release_hygiene.py
 
-privacy-gate:  ## Fail loudly if anything under docs/private/ is stageable.
-	@if git add -A --dry-run 2>/dev/null | grep -q 'docs/private'; then \
-		echo "REFUSING: docs/private/ is stageable. Fix .gitignore before committing."; exit 1; \
-	else echo "privacy-gate: docs/private/ is not stageable."; fi
+check-deterministic:  ## Regenerate every deterministic artifact and compare with the committed bytes (tree restored afterwards). SLOW=1 adds the minute-long ones.
+	python3 scripts/check_deterministic_artifacts.py $(if $(SLOW),--slow,)
 
-install-hooks: ## Wire the privacy-gate into git: .git/hooks/pre-commit -> scripts/pre-commit.
+ci-provenance:  ## Print the provenance record CI uploads: commit, interpreter, locked versions, artifact digests.
+	python3 scripts/ci_provenance.py
+
+install-hooks: ## Wire the fast gates (privacy, secrets, freeze, release hygiene) into git: .git/hooks/pre-commit -> scripts/pre-commit.
 	@ln -sf ../../scripts/pre-commit .git/hooks/pre-commit
 	@echo "installed: .git/hooks/pre-commit -> scripts/pre-commit"
