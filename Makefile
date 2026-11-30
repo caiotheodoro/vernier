@@ -10,7 +10,7 @@
 .PHONY: help effective-n survey sample replicate judge human-labels agreement prompt-sweep check-stale-prose hf-dataset hf-model space space-data space-stats space-thumbs lock \
         domain-bias distil calibrate probe card validate privacy-gate \
         test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures margin paper paper-tables install-hooks \
-        cluster-posthoc inter-rater-v2 \
+        cluster-posthoc inter-rater-v2 uncertainty \
         r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata
 
 NOT_YET = @echo "not yet implemented -- see docs/HANDOFF.md for which wave lands this" >&2 && exit 1
@@ -115,6 +115,9 @@ net-overcall: ## Post hoc (D103): exact paired McNemar test of net over-calling 
 
 h6-diagnostics: ## EXPLORATORY (D104): why H6 failed and where the result stops, from committed predictions; renders docs/H6-NEGATIVE-DIAGNOSTICS.md
 	python3 scripts/h6_negative_diagnostics.py
+
+uncertainty: ## EXPLORATORY (D108): cluster-robust/jackknife design effects, prompt-variant bounds, abstention and calibration views; writes data/uncertainty_sensitivity.json and docs/UNCERTAINTY-SENSITIVITY.md
+	python3 scripts/uncertainty_sensitivity.py
 
 inter-rater-v2: ## docs/PREREG-V2.md R2-G1/R2-G2: inter-rater agreement and error direction against the second rater
 	python3 scripts/inter_rater_v2.py

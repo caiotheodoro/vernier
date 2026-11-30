@@ -78,6 +78,11 @@ STEPS: tuple[Step, ...] = (
         ("scripts/h6_negative_diagnostics.py",),
         ("data/h6_negative_diagnostics.json", "docs/H6-NEGATIVE-DIAGNOSTICS.md"),
     ),
+    Step(
+        "uncertainty",
+        ("scripts/uncertainty_sensitivity.py",),
+        ("data/uncertainty_sensitivity.json", "docs/UNCERTAINTY-SENSITIVITY.md"),
+    ),
     Step("card", ("scripts/emit_card.py",), ("MEASUREMENT_CARD.json",), _card_expected_rc),
     Step("paper-tables", ("scripts/export_paper_tables.py",), ("paper/generated",)),
     Step("space-stats", ("scripts/export_space_data.py", "--stats-only"), ("space/public/data/stats.json",)),
