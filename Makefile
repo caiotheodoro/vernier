@@ -15,7 +15,7 @@
 NOT_YET = @echo "not yet implemented -- see docs/HANDOFF.md for which wave lands this" >&2 && exit 1
 PASS ?= primary
 PYTHON311 ?= python3.11
-# The committed data/rung1_distillation.json used the first 93 primary labels (D061, D103).
+# The committed data/rung1_distillation.json used the first 93 primary labels (D061, D105).
 # `make distil DISTIL_ARGS=` runs on every label held today instead: a different run.
 DISTIL_ARGS ?= --first-n-gold 93
 

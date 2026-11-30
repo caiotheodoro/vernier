@@ -15,7 +15,7 @@ folded into `make agreement` (`docs/DECISIONS.md` D064).
 ## Fresh clone to checked results
 
 Everything in this section was run from a fresh clone on a machine with no credentials
-(`docs/DECISIONS.md` D103). It needs Python 3.11 or later (`pyproject.toml`; the pinned
+(`docs/DECISIONS.md` D105). It needs Python 3.11 or later (`pyproject.toml`; the pinned
 versions in `constraints.txt` are resolved for 3.11, the interpreter CI uses) and `make`.
 
 ```
@@ -70,7 +70,7 @@ make paper                      # needs tectonic on PATH; downloads its TeX bund
 `scripts/distill_rung1.py --first-n-gold 93`: the committed run was made when the primary
 pass held 93 labels (D061), and 60 were added afterwards (D085). `make distil DISTIL_ARGS=`
 uses every label held today, which is a different run on different gold, writes a different
-file, and is not what the card cites (D103). The probe file `data/rung1_probe.joblib` does
+file, and is not what the card cites (D105). The probe file `data/rung1_probe.joblib` does
 not come back byte for byte: the refit coefficients differ from the committed ones in the
 third decimal place, while the fidelity the result file records is reproduced exactly. Restore
 it with `git checkout data/rung1_probe.joblib` unless a new probe is what you want.

@@ -3533,7 +3533,7 @@ Not fixed, and not hidden by the rounding: `scripts/margin_analysis.py` still su
 
 ---
 
-## D103 — Fresh-clone reproduction pass: `make check-reproduction`, `make setup`, and `make distil` no longer overwrites the H6 record with a different run (2026-11-30 UTC)
+## D105 — Fresh-clone reproduction pass: `make check-reproduction`, `make setup`, and `make distil` no longer overwrites the H6 record with a different run (2026-11-30 UTC)
 
 A clone of this repository was taken on a machine with no credentials, installed from `constraints.txt` under Python 3.11, and every documented step that needs no live judge was run. No measurement changed: every committed result file is byte for byte what it was at D102. This entry records what the pass found and what it changed.
 
