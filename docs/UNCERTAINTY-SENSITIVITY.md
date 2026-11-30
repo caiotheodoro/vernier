@@ -8,7 +8,9 @@ Post hoc and exploratory (`docs/DECISIONS.md` D108). Nothing here re-decides a r
 
 Raw-corpus draws only (the evaluation release has no cluster ids). `boot` is the committed cluster bootstrap (`data/h2_design_effect.*.json`); `lin` is the Taylor-linearised cluster-robust variance; `jack` is the delete-one-cluster jackknife. `n_eff` is the sample size an independent draw would need for the same variance (from `lin`).
 
-| draw | task | rate % | worker deff boot | lin | jack | worker n_eff | factory deff lin | jack | factory n_eff | H2 threshold reached by any |
+The last column compares the three worker-level estimates with the registered H2 threshold (a design effect of at least 2, over worker id). The factory columns are post hoc and are not part of that comparison, whatever their size.
+
+| draw | task | rate % | worker deff boot | lin | jack | worker n_eff | factory deff lin | jack | factory n_eff | worker deff ≥ 2 (H2) on any of boot, lin, jack |
 |---|---|---|---|---|---|---|---|---|---|---|
 | S10k-U | hand_ge1 | 94.89 | 1.25 | 1.26 | 1.26 | 7956 | 2.40 | 2.47 | 4162 | no |
 | S10k-U | hand_eq2 | 80.80 | 1.62 | 1.61 | 1.61 | 6196 | 5.66 | 5.89 | 1764 | no |
