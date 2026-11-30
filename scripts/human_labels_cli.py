@@ -69,6 +69,18 @@ a median of 2.4 hours because nothing enforced it; this is the enforcement. Real
 
     python3 scripts/human_labels_cli.py --rater r2 --pass primary --frame-manifest data/membership/V2-R2-153.json
     python3 scripts/human_labels_cli.py --rater r2 --pass retest --frame-manifest data/membership/V2-R2-153.json --min-separation-days 7 --stop-after 50
+
+**Manifest runs are audited and resume-checked (`docs/R2-TOOLING.md`)**: every
+`--frame-manifest` run appends to `data/labels/<rater>/audit.jsonl`, a hash-chained log
+(`vernier.labels.audit`) of session starts and ends, each frame shown, and each label written
+with the SHA-256 of the pass file after the write. It never holds an answer. Before the first
+frame of a run the CLI refuses to continue if the log's chain does not verify, if a registered
+manifest's bytes are not the ones `docs/PREREG-V2.md` records, if the manifest changed since an
+earlier session of the same pass, or if the pass file is not byte-for-byte what the log last
+saw -- a label file edited outside this CLI. `--accept-store-drift` continues past the last of
+those and writes the before and after hashes into the log; it does not hide the edit. A rater
+id that names a model is refused in every mode: a judge's output is never a human label.
+`scripts/r2_audit.py` reads the log back against the label files.
 """
 
 from __future__ import annotations
@@ -87,6 +99,7 @@ from typing import Any
 
 from pydantic import TypeAdapter
 
+from vernier.labels.audit import AuditLog, AuditLogError, sha256_bytes, sha256_file
 from vernier.labels.rules import ZERO_HANDS_RULE, violates_zero_hands_rule
 from vernier.labels.store import HumanLabelStore
 from vernier.labels.tool import next_frame, record_label
@@ -168,6 +181,96 @@ def _validate_rater_id(rater: str) -> None:
     one rater and another's answers, so the id is not allowed to be a path."""
     if not rater or rater in (".", "..") or "/" in rater or "\\" in rater or rater != rater.strip():
         raise ValueError(f"rater id {rater!r} must be a plain name, not a path")
+    named = [fragment for fragment in _MODEL_NAME_FRAGMENTS if fragment in rater.lower()]
+    if named:
+        raise ValueError(
+            f"rater id {rater!r} names a model ({', '.join(named)}). A rater is a person: a judge's "
+            "or any model's output is never recorded as a human label (AGENTS.md rule 3)"
+        )
+
+
+# Substrings that mark a rater id as a model rather than a person. `adjudication`
+# (docs/PREREG-V2.md's consensus rater id) contains none of them.
+_MODEL_NAME_FRAGMENTS: tuple[str, ...] = (
+    "gemini",
+    "qwen",
+    "gpt",
+    "claude",
+    "llm",
+    "vlm",
+    "judge",
+    "model",
+    "dinov2",
+    "probe",
+)
+
+# docs/PREREG-V2.md's "Frozen inputs" table. Pinned here so a run on a registered manifest name
+# whose bytes have changed stops before a frame is shown; tests/test_r2_audit.py holds these
+# against both that table and the committed files.
+_REGISTERED_MANIFEST_SHA256: dict[str, str] = {
+    "V2-R2-153": "616b2a94ef0c1235eedb1cfd6458a44e06e64595192585691e568f787941616e",
+    "V2-EXTRA-117": "103b350d2a12f9b224d72b8c6c965c9261182e637b62a8ae2fe608a973bf23f1",
+}
+
+
+def _check_registered_manifest(manifest: Path) -> None:
+    expected = _REGISTERED_MANIFEST_SHA256.get(manifest.stem)
+    actual = sha256_bytes(manifest.read_bytes())
+    if expected is not None and actual != expected:
+        raise ValueError(
+            f"{manifest} is not the manifest docs/PREREG-V2.md registers under that name "
+            f"(sha256 {actual}, registered {expected})"
+        )
+
+
+def _pass_file(rater: str, pass_: PassType) -> Path:
+    return _LABEL_STORE_ROOT / rater / f"{pass_}.json"
+
+
+def _resume_problems(
+    events: list[dict[str, Any]], manifest: Path, pass_: PassType, rater: str
+) -> tuple[list[str], list[str]]:
+    """`(problems that always stop the run, store-drift problems --accept-store-drift waives)`,
+    from what earlier sessions wrote to the audit log against what is on disk now."""
+    fatal: list[str] = []
+    drift: list[str] = []
+    current_manifest = sha256_bytes(manifest.read_bytes())
+    for event in events:
+        if (
+            event.get("event") == "session_start"
+            and event.get("manifest") == manifest.stem
+            and event.get("pass") == pass_
+            and event.get("manifest_sha256") != current_manifest
+        ):
+            fatal.append(
+                f"{manifest} changed since the session at {event.get('at')}: an earlier part of this "
+                "pass was labelled from different bytes, so its order and frame set are not this one's"
+            )
+            break
+    seen = [e for e in events if e.get("pass") == pass_ and "store_sha256" in e]
+    if seen:
+        recorded, current = seen[-1]["store_sha256"], sha256_file(_pass_file(rater, pass_))
+        if recorded != current:
+            drift.append(
+                f"{_pass_file(rater, pass_)} is not the file the audit log last saw "
+                f"(sha256 {current}, logged {recorded} at {seen[-1].get('at')}): it was changed "
+                "outside a --frame-manifest run"
+            )
+    return fatal, drift
+
+
+def _manifest_progress(manifest: Path, pass_: PassType, rater: str) -> tuple[int, int, int]:
+    """`(frames in the manifest, labelled by this rater in this pass, still pending)`."""
+    frames = _load_frame_manifest(manifest)
+    done = {label.frame_id for label in HumanLabelStore(_LABEL_STORE_ROOT / rater).read_pass(pass_)}
+    n_done = sum(1 for frame in frames if frame.frame_id in done)
+    return len(frames), n_done, len(_manifest_pending_frames(manifest, pass_, rater))
+
+
+def _manifest_position(manifest: Path, pass_: PassType, rater: str, frame_id: str) -> int:
+    """Where `frame_id` sits in this rater's order for the manifest, counting from zero."""
+    order = _manifest_order(_load_frame_manifest(manifest), manifest, pass_, rater)
+    return [frame.frame_id for frame in order].index(frame_id)
 
 
 def _load_frame_manifest(manifest: Path) -> list[FrameRef]:
@@ -391,6 +494,19 @@ def _label_one_frame(
         return False
 
     image_bytes = image_bytes_for(frame)
+    audit: AuditLog | None = None
+    audit_fields: dict[str, Any] = {}
+    if frame_manifest is not None:
+        # Logged before the image is opened: a frame shown and then abandoned is an exposure
+        # the audit trail has to hold, even though no label follows it.
+        audit = AuditLog(_LABEL_STORE_ROOT / rater)
+        audit_fields = {
+            "frame_id": frame.frame_id,
+            "pass": pass_,
+            "manifest": frame_manifest.stem,
+            "position": _manifest_position(frame_manifest, pass_, rater, frame.frame_id),
+        }
+        audit.append("frame_presented", _now().isoformat(), **audit_fields)
     _show_frame(image_bytes)
     start = time.monotonic()
 
@@ -422,6 +538,15 @@ def _label_one_frame(
         seconds_spent=seconds_spent,
     )
     HumanLabelStore(_LABEL_STORE_ROOT / rater).write(label)
+    if audit is not None:
+        audit.append(
+            "label_recorded",
+            _now().isoformat(),
+            **audit_fields,
+            labelled_at=label.labelled_at.isoformat(),
+            seconds_spent=seconds_spent,
+            store_sha256=sha256_file(_pass_file(rater, pass_)),
+        )
     print(f"  recorded ({seconds_spent}s)")
     return True
 
@@ -468,6 +593,12 @@ def main(argv: list[str] | None = None) -> int:
         help="retest only, with --retest-from-primary or --frame-manifest: withhold a frame "
         "until this rater's own primary label for it is at least this many days old (D076)",
     )
+    parser.add_argument(
+        "--accept-store-drift",
+        action="store_true",
+        help="with --frame-manifest: continue although this rater's pass file is not what the "
+        "audit log last saw, and record both hashes in the log (docs/R2-TOOLING.md)",
+    )
     args = parser.parse_args(argv)
 
     if args.sample is not None and args.pass_ != "primary":
@@ -487,11 +618,25 @@ def main(argv: list[str] | None = None) -> int:
             parser.error("--min-separation-days needs --retest-from-primary or --frame-manifest")
         if not math.isfinite(args.min_separation_days) or args.min_separation_days < 0:
             parser.error("--min-separation-days must be a finite number of days, zero or more")
+    if args.accept_store_drift and args.frame_manifest is None:
+        parser.error("--accept-store-drift is only valid with --frame-manifest")
+    audit: AuditLog | None = None
+    drift: list[str] = []
     try:
         _validate_rater_id(args.rater)
         if args.frame_manifest is not None:
             _load_frame_manifest(args.frame_manifest)
-    except (OSError, ValueError) as exc:
+            _check_registered_manifest(args.frame_manifest)
+            audit = AuditLog(_LABEL_STORE_ROOT / args.rater)
+            fatal, drift = _resume_problems(audit.read_verified(), args.frame_manifest, args.pass_, args.rater)
+            if fatal:
+                raise ValueError("; ".join(fatal))
+            if drift and not args.accept_store_drift:
+                raise ValueError(
+                    "; ".join(drift) + ". Run scripts/r2_audit.py to see what changed; "
+                    "--accept-store-drift continues and records the change in the audit log"
+                )
+    except (OSError, ValueError, AuditLogError) as exc:
         parser.error(str(exc))
 
     v2_options: dict[str, Any] = {}
@@ -499,6 +644,46 @@ def main(argv: list[str] | None = None) -> int:
         v2_options["frame_manifest"] = args.frame_manifest
     if args.min_separation_days is not None:
         v2_options["min_separation_days"] = args.min_separation_days
+
+    if audit is not None:
+        store_sha256 = sha256_file(_pass_file(args.rater, args.pass_))
+        if drift:
+            audit.append(
+                "store_drift_accepted", _now().isoformat(), **{"pass": args.pass_}, detail=drift, store_sha256=store_sha256
+            )
+        n_frames, n_done, n_pending = _manifest_progress(args.frame_manifest, args.pass_, args.rater)
+        audit.append(
+            "session_start",
+            _now().isoformat(),
+            rater=args.rater,
+            manifest=args.frame_manifest.stem,
+            manifest_sha256=sha256_bytes(args.frame_manifest.read_bytes()),
+            manifest_n=n_frames,
+            n_done=n_done,
+            n_pending=n_pending,
+            store_sha256=store_sha256,
+            rubric_rev=_RUBRIC_REV,
+            cli_sha256=sha256_file(Path(__file__)),
+            min_separation_days=args.min_separation_days,
+            stop_after=args.stop_after,
+            **{"pass": args.pass_},
+        )
+        print(
+            f"{args.frame_manifest.stem} ({args.pass_}): {n_done} of {n_frames} labelled, {n_pending} pending"
+            + (" -- resuming" if n_done else "")
+        )
+
+    def _end(reason: str) -> None:
+        if audit is not None:
+            audit.append(
+                "session_end",
+                _now().isoformat(),
+                reason=reason,
+                n_labelled=n_labelled,
+                manifest=args.frame_manifest.stem,
+                store_sha256=sha256_file(_pass_file(args.rater, args.pass_)),
+                **{"pass": args.pass_},
+            )
 
     n_labelled = 0
     try:
@@ -512,9 +697,17 @@ def main(argv: list[str] | None = None) -> int:
                 break
             n_labelled += 1
     except KeyboardInterrupt:
+        _end("interrupted")
         print(f"\nstopped -- {n_labelled} frame(s) labelled this run, resume any time")
         return 0
+    except BaseException as exc:
+        _end(f"error:{type(exc).__name__}")
+        raise
 
+    if audit is not None:
+        remaining = _manifest_progress(args.frame_manifest, args.pass_, args.rater)[2]
+        _end("stop_after" if args.stop_after is not None and n_labelled >= args.stop_after and remaining else
+             "none_eligible" if remaining else "complete")
     print(f"\n{n_labelled} frame(s) labelled this run")
     return 0
 

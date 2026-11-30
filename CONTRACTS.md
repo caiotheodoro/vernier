@@ -156,6 +156,11 @@ must report an iid interval labelled as a lower bound, never a clustered one.
   contract record, and each of its blocks carries a `status` (`evaluated`, `not_evaluated`,
   `withheld_pending_adjudication`, `not_run`) so that an analysis that did not run is never
   an empty object.
+- **Audit log (`docs/R2-TOOLING.md`).** A `--frame-manifest` run also appends to
+  `data/labels/<rater>/audit.jsonl`: one JSON object per line with `seq`, `prev`, `hash`,
+  `event` and `at`, hash-chained (`vernier.labels.audit`). It is a process record, not a
+  contract record and not a label: it holds frame identity, times and file hashes, and no
+  answer field of `HumanLabel`. `scripts/r2_audit.py` reads it back against the pass files.
 
 ## `AgreementResult`
 
