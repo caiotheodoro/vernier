@@ -56,7 +56,7 @@ export type Frame = {
   };
   /** Build AI's own stored label for this frame. */
   g: { h: Hands; m: boolean } | null;
-  /** The human rater, on 93 of the 600. */
+  /** The human rater, on the frames with a primary label (stats.generated_from.n_rater_labels of the 600). */
   r: {
     h: Hands;
     m: boolean;
@@ -260,6 +260,11 @@ export type Stats = {
       max_days: number;
       required_days: number;
       n_pairs_meeting_requirement: number;
+      /**
+       * Pairs dropped because the retest was recorded before the primary label (D098). Optional:
+       * an export written before D098 does not carry it.
+       */
+      n_pairs_excluded_retest_before_primary?: number;
     };
     h5: {
       "egocentric-10k": { n: number; error_rate: number };

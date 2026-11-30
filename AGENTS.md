@@ -14,6 +14,16 @@ one. H2 is measured on both raw-corpus draws and does not hold as stated (design
 1.25–1.66 against 2, D071/D072). `docs/HANDOFF.md` is the resume point; Result 2 alone remains
 open, on two blockers the raw-corpus adapter did not touch.
 
+**As of `paper-v2.1` (2026-11-30, `docs/DECISIONS.md` D097–D102).** The paper source
+(`paper/vernier.tex`, `make paper`) is at v2.1 and is not deposited; the Zenodo DOI is still
+v2.0's (D096). H7's manipulation calibration figure is retracted (D097), the intra-rater
+statistics drop the retest-before-primary pair (D098), and cluster sizing counts the gold
+sample's own clustering (D099). A second registration, `docs/PREREG-V2.md` (revision 2.0.0,
+tag `prereg-v2`), is frozen: R2-G1 (inter-rater AC1 at or above 0.70 on both tasks), R2-G2
+(error direction against the second rater and against consensus), M-V2 (the confirmatory
+manipulation margin at 120 gold frames per arm). No second-rater label exists, so none has
+a verdict; `scripts/inter_rater_v2.py` reports `not_evaluated`.
+
 ## The claim
 
 A measurement is not a result until you know its uncertainty and what a wrong answer costs.
@@ -23,7 +33,9 @@ could be — and builds the thing that would tell you.
 ## Five rules, in force from the first commit
 
 **1. Pre-registration is binding.** `docs/PRE-REGISTRATION.md` is frozen before any frame is
-fetched. Sample sizes, statistics, prompt variants, hypotheses and stopping rules do not
+fetched, and `docs/PREREG-V2.md` before any second-rater label is written
+(`docs/PREREG-V2.md.sha256` checks it). Neither file is edited, and neither are
+`docs/RUBRIC.md`, the membership manifests under `data/membership/`, or a committed label. Sample sizes, statistics, prompt variants, hypotheses and stopping rules do not
 change because a result was disappointing. If one must change, it changes in the open: a
 `docs/DECISIONS.md` entry saying what changed, when, why, and what the number was before.
 A deviation recorded is a limitation; a deviation unrecorded is misconduct.
@@ -32,7 +44,10 @@ A deviation recorded is a limitation; a deviation unrecorded is misconduct.
 earlier revision of a sibling repository hardcoded its numbers and went stale the moment
 twelve claims were corrected. Prose that carries a number the pipeline no longer produces is
 a bug, and `make validate` catches it: `scripts/check_prose_figures.py` (`docs/DECISIONS.md`
-D081) pins every figure in the writeup to the file that produces it, in both directions. The same applies to a *design* the project no
+D081) pins every figure in the writeup to the file that produces it, in both directions. For
+`paper/vernier.tex` it also holds headline figures inside the words that say what they are
+(anchored phrases) and accounts for every number typed into the paper (D102); rewording an
+anchored sentence fails the gate until its anchor moves with it. The same applies to a *design* the project no
 longer has, not just a number — `docs/DECISIONS.md` D048 found thirteen files still describing
 the pre-D042 panel of three live judges after it was retired; `scripts/check_stale_prose.py`
 (`docs/DECISIONS.md` D050, `docs/REVIEW.md` R10) is `make validate`'s check for this.
@@ -83,7 +98,9 @@ worth less than the honesty of noticing.
 Then: freeze `docs/PRE-REGISTRATION.md` → `make sample` → `make replicate` → `make
 human-labels` → `make agreement` → `make prompt-sweep` → `make domain-bias` → `make distil`
 (calibration is folded into `distil`, not a separate step) → kill-gate → `make probe` →
-`make card`. `sample`, `human-labels`, `agreement`, `prompt-sweep`, `distil`, and `card` are
+`make card`. After the second rater has labelled: `make check-label-rules` → `make
+inter-rater-v2`, then a decision entry carrying the verdicts in the wording
+`docs/PREREG-V2.md` fixes. `sample`, `human-labels`, `agreement`, `prompt-sweep`, `distil`, and `card` are
 real and have run for real; `replicate`, `domain-bias`, and `probe` remain unwired
 (`probe`/Result 2 is kill-gated per D048 and does not run regardless).
 
@@ -92,6 +109,7 @@ real and have run for real; `replicate`, `domain-bias`, and `probe` remain unwir
 | | |
 |---|---|
 | What is committed before any result is seen | `docs/PRE-REGISTRATION.md` |
+| What is committed before any second-rater label is seen | `docs/PREREG-V2.md` |
 | The annotation rules their prompt still leaves undefined | `docs/RUBRIC.md` |
 | What their published artifacts actually say | `docs/UPSTREAM-FINDINGS.md` |
 | The protocol, experiment by experiment, with its cost | `docs/METHOD.md` |

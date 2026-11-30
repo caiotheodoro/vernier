@@ -80,7 +80,8 @@ must report an iid interval labelled as a lower bound, never a clustered one.
   "raw":            "<verbatim response text>",
   "status":         "ok",
   "latency_ms":     412,
-  "cost_usd":       0.00031
+  "cost_usd":       0.00031,
+  "task_confidences": null
 }
 ```
 
@@ -92,6 +93,25 @@ must report an iid interval labelled as a lower bound, never a clustered one.
   calibration is reported per judge and never pooled across kinds. Under `P0a`/`P0b` the
   published response schema exposes nothing, so `kind` is `none` and calibration is
   unmeasurable there by construction — see H7.
+- `task_confidences` is `null` or an object keyed by task, each value a `confidence`-shaped
+  record. The only keys allowed are `hand_count` and `manipulation`; any other key is
+  rejected (`src/vernier/models.py`). Added by `docs/DECISIONS.md` D097:
+
+  ```json
+  "task_confidences": {
+    "hand_count":   { "kind": "logprob", "value": 0.97 },
+    "manipulation": { "kind": "none",    "value": null }
+  }
+  ```
+
+  A judge that makes one call per task (the self-hosted Qwen3-VL adapter) puts each call's
+  own signal under that task's key, with no borrowing across tasks: a call that exposed
+  nothing is `kind: "none"`. `confidence` is unchanged and still holds one value for the
+  whole record, the hand-count call's when it exposed one, so it is not a manipulation
+  confidence. The field is optional and defaults to `null`, which means "this record carries
+  no per-task signal"; a record written before D097 has no such key and loads as `null`.
+  Every `ok` response committed under `data/gold_judged/` predates the field, which is why
+  H7's manipulation calibration is published as retracted and not as a number.
 - `prompt_variant` ∈ {`P0a`, `P0b`, `P1`…`P7`}. `P0a` is the prompt printed on Build AI's
   dataset card and `P0b` the one shipped in `prompts/`; they differ, and both are primary arms
   (`UPSTREAM-FINDINGS.md` F2). Text is pinned verbatim in `docs/upstream/`. `P1`–`P7` are the
@@ -125,6 +145,17 @@ must report an iid interval labelled as a lower bound, never a clustered one.
   `difficulty` to at least `medium`"; "set `difficulty: hard`" for the undecidable case). It is
   recorded before the judge's answer is ever displayed. The labelling tool never shows judge
   output.
+
+- **Second registration (`docs/PREREG-V2.md`).** No field changes. A second rater's labels
+  are ordinary `HumanLabel` records under `data/labels/<rater>/`, and adjudicated
+  disagreements are `HumanLabel` records under the rater id `adjudication`
+  (`data/labels/adjudication/primary.json`). The frames to label come from
+  `data/membership/V2-R2-153.json` and `data/membership/V2-EXTRA-117.json`, which are arrays
+  of `FrameRef` and carry frame identity only, no field of any label. The analysis writes
+  `data/inter_rater_v2.json` (`scripts/inter_rater_v2.py`); it is a result file, not a
+  contract record, and each of its blocks carries a `status` (`evaluated`, `not_evaluated`,
+  `withheld_pending_adjudication`, `not_run`) so that an analysis that did not run is never
+  an empty object.
 
 ## `AgreementResult`
 

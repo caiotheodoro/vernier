@@ -30,25 +30,60 @@ three things the sibling projects got for free:
 1. **Ground truth becomes an interpretation.** `RUBRIC.md` resolves nine ambiguities by
    judgement, and a different reasonable reading yields different numbers.
 2. **The oracle has a rate.** A program agrees with itself perfectly. A human does not, which
-   is why `R100` exists and why intra-rater κ is reported before anything else.
-3. **The oracle does not scale.** 600 labels, not 600,000. Every interval in this project is
-   wide because of that, and the widths are published rather than smoothed.
+   is why `R100` exists and why intra-rater κ is reported before anything else. With one
+   rater that is the only rate there is; `docs/PREREG-V2.md` registers the second rater who
+   would supply the other one (below).
+3. **The oracle does not scale.** The registration asked for 600 labels, not 600,000, and
+   153 were collected (`data/labels/caio/primary.json`; `docs/DECISIONS.md` D057, D085).
+   Every interval in this project is wide because of that, and the widths are published
+   rather than smoothed.
 
 Naming that cost is not a disclaimer. It is the reason the pre-registration is stricter here
 than in the sibling repositories: when the oracle is a person, the protocol is the only thing
 standing between a measurement and a preference.
 
-## Why distillation is part of the method, not an extra
+## Distillation: why it was in the method, and what it returned
 
 An audit that ends in a PDF measures one sample, once. The corpus it audits grows by an order
 of magnitude every few months — 10K to 100K to 1M in five months — so a one-off number is
 stale on arrival, which is the same criticism vernier makes of the published figure.
 
-Distilling the judge into a small open model converts the audit into an **instrument**: a
-buyer can run it on the batch they are actually buying, a researcher can run it on a corpus
-vernier never touched, and a third party can re-run the whole audit with no API keys at all.
-The distilled model deliberately reproduces the judge *including its errors*, because an
-instrument that quietly improved on the thing it measures would no longer measure it.
+The registered answer (H6) was to train a small open model to reproduce the judge, errors
+included, so the measurement could be repeated on a batch vernier never saw. That was
+attempted and it failed. The rung-1 probe (DINOv2 features and a linear probe, trained on
+600 of the vendor's stored labels) does not reach its registered fidelity, and its
+abstention cascade cannot hold the registered accuracy floor at any coverage above zero
+(`data/rung1_distillation.json`; `docs/DECISIONS.md` D061, D063). Against a predictor that
+always answers with the training majority it gains little
+(`data/wave4_analysis.json#h6_a8_baseline`, D099). The probe is published as a labelled
+negative result, and no document in this repository describes it as a usable instrument
+(D082).
+
+What can be repeated is the judge itself: an open-weights model (Qwen3-VL, self-hosted,
+D042) with the vendor's published prompts, which a third party can run on their own frames
+(`docs/REPRODUCTION.md`). That is a re-runnable judge, with the judge's measured errors. It
+is not a cheaper substitute for it, and it is not validated beyond the gold set here.
+
+## The second registration
+
+The first registration (`docs/PRE-REGISTRATION.md`, revision 1.3.0, H1–H7) stays frozen and
+is reported as it fell. Three things it could not settle are registered separately in
+`docs/PREREG-V2.md` (revision 2.0.0, tag `prereg-v2`, hash in `docs/PREREG-V2.md.sha256`),
+frozen before any second-rater label existed (`docs/DECISIONS.md` D100):
+
+- **R2-G1**, an inter-rater decidability gate: a second rater, blind to the first rater's
+  labels and to every judge output, labels the same 153 frames, and Gwet's AC1 must be at
+  least 0.70 on both tasks.
+- **R2-G2**, whether the judges' asymmetric over-calling replicates against the second rater
+  alone and against adjudicated consensus gold.
+- **M-V2**, the gold-corrected active-manipulation margin between Egocentric-10K and
+  EPIC-KITCHENS-100 as a confirmatory estimand, at exactly 120 gold frames per arm, with no
+  optional stopping.
+
+It registers decision rules and no directional prediction. No second-rater label has been
+recorded, so none of the three has a verdict, and `scripts/inter_rater_v2.py` reports
+`not_evaluated`. The first registration never named the margin as an estimand, so every
+margin figure published so far is exploratory (D079).
 
 ## What gets published
 

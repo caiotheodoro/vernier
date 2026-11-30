@@ -32,7 +32,8 @@ comparison rests on that assumption and nobody checked it.
 The measurement is also **closed and single-shot**: a buyer cannot re-run it on the batch they
 are actually buying.
 
-vernier measures the judge, then replaces it with something re-runnable.
+vernier measures the judge, then re-runs the measurement with an open-weights judge anyone
+can host.
 
 > **Status: results in, one item blocked.** The protocol is specified in
 > `docs/PRE-REGISTRATION.md` and froze before `src/` existed -- that ordering is the whole
@@ -51,6 +52,20 @@ vernier measures the judge, then replaces it with something re-runnable.
 > draws at the pre-registered N and does not hold as stated: 1.25–1.66 against a threshold
 > of 2, real but smaller than predicted (`docs/DECISIONS.md` D071/D072). Result 2 alone
 > remains blocked; see `docs/HANDOFF.md` for why.
+>
+> **As of `paper-v2.1` (2026-11-30, `docs/DECISIONS.md` D097–D102).** Three results were
+> corrected: H7's manipulation calibration figure is retracted, because the manipulation
+> call's logprob was never stored (D097); the intra-rater κ and AC1 interval now drop the one
+> pair whose retest preceded its primary label (D098); and the cluster-sensitivity sizing
+> counts the gold sample's own clustering (D099). The paper source is `paper/vernier.tex`;
+> v2.1 is built from it and is not deposited, so the DOI below is still v2.0's. A second
+> registration, `docs/PREREG-V2.md`, is frozen at tag `prereg-v2`. It fixes three decision
+> rules and no directional prediction: R2-G1, an inter-rater gate (AC1 at or above 0.70 on
+> both tasks, a second rater blind to the first and to every judge output, on the same 153
+> frames); R2-G2, whether the judges' asymmetric over-calling replicates against that rater;
+> and M-V2, the comparative manipulation margin as a confirmatory estimand at 120 gold
+> frames per arm. No second-rater label exists yet, so none of the three has a verdict, and
+> every margin figure published so far is exploratory (D079).
 >
 > What *has* happened is a close read of the published artifacts, which corrected several of
 > this repository's own earlier claims. Those corrections are in `docs/UPSTREAM-FINDINGS.md`,
@@ -74,9 +89,11 @@ AI — currently knows how wrong they could be.
 - **Not a claim about data collection practices.** `docs/ETHICS.md` records what is and is
   not knowable about provenance from the public release, and the limits that places on every
   conclusion here. It does not speculate beyond that.
-- **Not a better hand detector.** The distilled model reproduces *the judge*, deliberately,
-  including where the judge is wrong. An instrument that silently improved on the thing it
-  measures would be useless for measuring it.
+- **Not a better hand detector.** The rung-1 probe was trained to reproduce *the judge*,
+  including where the judge is wrong, because an instrument that silently improved on the
+  thing it measures would be useless for measuring it. It missed its registered target (H6,
+  `data/rung1_distillation.json`, D061) and is published as a negative result, not as a
+  usable instrument.
 
 ## The two results
 
@@ -146,8 +163,9 @@ $\hat{\rho}_w = 0.039\text{--}0.106$. Reviewed independently, numbers reproduced
 ## Who this is for
 
 1. **Someone about to buy or train on the corpus.** They need to know what the quality figure
-   means on the batch they are getting, not on one 10k sample from November 2025. They run
-   the instrument.
+   means on the batch they are getting, not on one 10k sample from November 2025. They can
+   re-run the open judge on that batch (`docs/REPRODUCTION.md`). The cheaper distilled
+   probe meant for this did not reach its target (H6).
 2. **A researcher comparing egocentric datasets.** They need to know whether a cross-dataset
    quality gap measures the data or the judge. That is the domain-bias experiment.
 3. **Build AI.** A vendor selling SLAs on quality cannot self-certify them. An independent,
@@ -172,9 +190,10 @@ $\hat{\rho}_w = 0.039\text{--}0.106$. Reviewed independently, numbers reproduced
 | Reproducing all of it | `docs/REPRODUCTION.md` |
 | What is inherited, and from where | `docs/LINEAGE.md` |
 | Decisions and what would reverse them | `docs/DECISIONS.md` |
-| Follow-up v2 study design (second rater, registered margin, vendor reply) | `docs/DESIGN-V2.md` |
+| The second registration: R2-G1, R2-G2, M-V2 (frozen, tag `prereg-v2`, D100) | `docs/PREREG-V2.md` |
+| The draft that registration was derived from, and the vendor right of reply | `docs/DESIGN-V2.md` |
 | Where the work currently stands | `docs/HANDOFF.md` |
-| The paper, deposited on Zenodo (CC BY 4.0; v2.0 D093/D094, deposit D096) | [10.5281/zenodo.24481860](https://doi.org/10.5281/zenodo.24481860) (v2.0; all versions [10.5281/zenodo.24453956](https://doi.org/10.5281/zenodo.24453956)); source `paper/vernier.tex`, `make paper` |
+| The paper, deposited on Zenodo (CC BY 4.0; v2.0 D093/D094, deposit D096) | [10.5281/zenodo.24481860](https://doi.org/10.5281/zenodo.24481860) (v2.0; all versions [10.5281/zenodo.24453956](https://doi.org/10.5281/zenodo.24453956)); source `paper/vernier.tex`, `make paper`, which builds `paper-v2.1` (D100, not deposited) |
 | The data, on the Hub (labels, membership, judge output, results; no images) | [`caiotheodoro/vernier`](https://huggingface.co/datasets/caiotheodoro/vernier) |
 | The rung-1 probe, a published negative result | [`caiotheodoro/vernier-rung1-probe`](https://huggingface.co/caiotheodoro/vernier-rung1-probe) |
 | The writeup, with the argument and the charts | [caio.theodoro.dev](https://caio.theodoro.dev/blog/vernier-judge-errors-run-one-way) |

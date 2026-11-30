@@ -3,8 +3,8 @@
 The resume point. A fresh session should be able to continue from this file without
 re-deriving anything.
 
-**Last updated: 2026-11-30 — paper v2.0 is deposited, `docs/PREREG-V2.md` is frozen, and the
-second rater has not started.** Everything from "Prior header (2026-09-05)" down is the record
+**Last updated: 2026-11-30 — paper v2.0 is deposited, `paper-v2.1` is built and not
+deposited (D102 closes its verification pass; `git tag -l paper-v2.1` says whether it is tagged), `docs/PREREG-V2.md` is frozen, and the second rater has not started.** Everything from "Prior header (2026-09-05)" down is the record
 of earlier states and is kept as written. Where it disagrees with this block, this block is
 current.
 
@@ -37,9 +37,33 @@ current.
 - **No second-rater label exists.** `data/labels/` holds one rater directory, `caio`.
 - **Result 2 is still the one item that could not be checked** (`MEASUREMENT_CARD.json`,
   `what_could_not_be_checked`); the verdict is still `NOT_VERIFIED`.
-- **Decisions run D001–D100 as of the Wave V2 integration (D097–D100 appended on 2026-11-30).** The sprint on branch
-  `sprint/v21-v30-refinement` appends from D097; `docs/DECISIONS.md` is the count, not this
-  line.
+- **`paper-v2.1` is built, not released.** D097–D100 corrected the analysis and the paper
+  (H7's manipulation ECE retracted; the retest-before-primary pair excluded; cluster sizing
+  with the gold-cluster term; `paper/vernier.pdf` rebuilt). A verification pass on that build
+  then found defects in the paper text, the prose-number gate, the Space's `stats.json`, the
+  regeneration of `data/cluster_posthoc.json`, the appendix layout and the collateral. D101
+  records the collateral fixes and D102 the rest, finding by finding. The tag `paper-v2.1` is
+  local, is created only on a commit where `make validate` passes, and is not pushed; `git
+  tag -l paper-v2.1` is the check, not this line. Nothing is deposited under that version.
+- **Collateral is at v2.1 (D101).** `CONTRACTS.md` documents `JudgeResponse.task_confidences`
+  (D097). `docs/methodology.md` no longer presents distillation as delivered and describes
+  the second registration. `README.md` and `AGENTS.md` name `paper-v2.1` and
+  `docs/PREREG-V2.md`.
+- **The Space typechecks and builds.** `tsc --noEmit` and `vite build` exit 0 under node
+  v24.22.2 (`cd space && npm ci && npm run build`; on this machine node is under
+  `~/.nvm/versions/node/` and is not on `PATH` by default). `space/dist/` is not committed and
+  nothing was deployed. `space/public/data/stats.json` counts the decisions in
+  `docs/DECISIONS.md`, so `make space-stats` (or `make space-data`) has to run after the last
+  decision entry of a session, not before.
+- **Still open after D102.** `make card` does not emit the same `content_digest` on Python
+  3.13 as on 3.11 (one bootstrap bound differs in its last digit, in
+  `src/vernier/estimation/agreement_ci.py`); the committed card is the 3.11 emission, which is
+  CI's version. `scripts/margin_analysis.py` still sums floats with `sum()`. The repo `.venv`
+  on the shared machine is Python 3.15 without scipy and cannot run the suite; use a 3.11
+  environment built from `constraints.txt`.
+- **Decisions run D001–D102 as of 2026-11-30 (D097–D102 appended that day).** The sprint on
+  branch `sprint/v21-v30-refinement` appends from D097; `docs/DECISIONS.md` is the count, not
+  this line.
 
 **What is next, in order.**
 
@@ -57,12 +81,12 @@ current.
    python3 scripts/human_labels_cli.py --rater caio --pass primary --frame-manifest data/membership/V2-EXTRA-117.json
    ```
 
-3. **The sprint's integration pass**, which does not wait for 1 or 2: regenerate
-   (`make agreement`, `make cluster-posthoc`, `make margin`, `make card`, `make space-data`),
-   write the decision entries for what the sprint changed, rebuild the paper as `paper-v2.1`,
-   `make validate`. `CITATION.cff` and `.zenodo.json` already carry `paper-v2.1` and
-   2026-11-30; nothing is deposited under that version yet, and the DOI in `CITATION.cff` is
-   still v2.0's.
+3. **Release `paper-v2.1`**, which does not wait for 1 or 2. The regeneration, the decision
+   entries, the v2.1 build (D097–D100) and its verification pass (D101, D102) are done, in
+   the two-commit order D100 fixes (content, then tables and PDF stamped with that commit).
+   What is left is the owner's: push the branch and the tag, and deposit. `CITATION.cff` and
+   `.zenodo.json` already carry `paper-v2.1` and 2026-11-30; nothing is deposited under that
+   version yet, and the DOI in `CITATION.cff` is still v2.0's.
 4. **When the second rater is done:** `make check-label-rules`, then `make inter-rater-v2`
    (`scripts/inter_rater_v2.py`, added in the same sprint as this header; confirm it is
    committed before relying on the target), then a decision entry with the R2-G1, R2-G2 and,
@@ -446,7 +470,7 @@ finding.
 | Reproducibility contract | `REPRODUCTION.md` |
 | Survey | `SURVEY.md`, **complete**, verdict PROCEED-narrowed |
 | Upstream facts | `UPSTREAM-FINDINGS.md`, F1–F11, with pinned snapshots in `docs/upstream/` |
-| Decisions | `DECISIONS.md`, D001–D100 as of 2026-11-30; the file is the count |
+| Decisions | `DECISIONS.md`, D001–D102 as of 2026-11-30; the file is the count |
 | Private | `docs/private/`, gitignored: outreach, country brief, email draft, self-audit log |
 | Interface | `src/vernier/` — pydantic models (`models.py`) + all 18 Wave-1 units **implemented, reviewed, committed** |
 | Infra | CI (`.github/workflows/ci.yml`), `make install-hooks`, `scripts/check_eval_parquets.py`, `scripts/power_simulation.py`, `scripts/rubric_pilot_check.py`, `sampling/revisions.py`, `cloud/modal_qwen3vl.py` (deployed, smoke-tested live for text) |

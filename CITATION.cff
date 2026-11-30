@@ -18,7 +18,7 @@ authors:
 version: "paper-v2.1"
 date-released: 2026-11-30
 # The DOI below is the deposit of paper-v2.0 (docs/DECISIONS.md D096). paper-v2.1 has no
-# deposit yet; when it has one, this field and `url` take its version DOI.
+# deposit yet (D100-D102); when it is deposited, this field and `url` take its version DOI.
 doi: 10.5281/zenodo.24481860
 url: "https://doi.org/10.5281/zenodo.24481860"
 identifiers:
