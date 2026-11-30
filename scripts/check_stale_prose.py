@@ -79,6 +79,12 @@ _STALE_PATTERNS = (
     # a third party "re-run the whole audit with no API keys at all". D102 forbids both.
     "converts the audit into an",
     "re-run the whole audit with no API keys",
+    # D113 simulated the gold-corrected intervals at the gold sizes held and found they contain
+    # the truth less often than their label says. The writeup and the blog draft went on calling
+    # the PPI++ interval valid whatever the judge's bias, with no qualification, until D118. The
+    # large-sample property is real; stated bare, at these sizes, it is a claim the project's own
+    # simulation contradicts.
+    "valid however biased",
 )
 
 # Historical-record files: DECISIONS.md documents what WAS true and when it changed, by design;

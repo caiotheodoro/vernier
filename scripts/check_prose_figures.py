@@ -71,6 +71,8 @@ _TRANSFORMS: dict[str, _Transform] = {
     "sci2_tex": lambda v: _sci_tex(float(v), 2),
     "days_to_hours1": lambda v: f"{float(v) * 24:.1f}",
     "round_int": lambda v: str(int(round(float(v)))),
+    # A bound printed with its sign in front, pinned on its digits: `-12.10`, `+10.07`.
+    "abs2": lambda v: f"{abs(float(v)):.2f}",
 }
 
 
@@ -131,6 +133,7 @@ _COV = "data/ppi_coverage_posthoc.json"
 _CV_EPIC = "margins.vendor_full_arm.egocentric-10k_minus_epic-kitchens-100"
 _CV_EGO4D = "margins.vendor_full_arm.egocentric-10k_minus_ego4d"
 _CV_EGO = "prevalence.vendor_full_arm.egocentric-10k"
+_CV_OPEN_EPIC = "margins.open_judge_gold_pool.egocentric-10k_minus_epic-kitchens-100"
 _NQ = "judges.qwen3-vl"
 _NG_EGO = f"{_NG}.per_corpus.egocentric-10k"
 _ERRDIR = "confusion.error_direction"
@@ -272,6 +275,23 @@ _PINS: tuple[tuple[str, str, str, str, str], ...] = (
     (_P, "0.32", _E2, "H1b.diff_pp", "pp2"),
     (_P, "1.25", _E5, "H3.manipulation_spread_pp", "pp2"),
     (_P, "0.25", _E5, "H3.hand_count_spread_pp", "pp2"),
+    # D118: the coverage caveat in the writeup and the blog draft. The block is rendered by
+    # scripts/render_coverage_caveat.py and compared whole by `make check-coverage-caveat`; these
+    # pins hold its headline figures a second way, from the artifact, without that script.
+    (_W, "84.2", _COV, "summary.prevalence_min_coverage", "pct1"),
+    (_W, "93.3", _COV, "summary.prevalence_max_coverage", "pct1"),
+    (_W, "91.7", _COV, "summary.margin_min_coverage", "pct1"),
+    (_W, "94.4", _COV, "summary.margin_max_coverage", "pct1"),
+    (_W, "15.5", _COV, "summary.prevalence_max_one_sided_miss_above_truth", "pct1"),
+    (_W, "5.4", _COV, "summary.prevalence_max_one_sided_miss_below_truth", "pct1"),
+    (_W, "92.9", _COV, "prevalence.open_judge_gold_pool.egocentric-10k.manipulation.min_coverage", "pct1"),
+    (_W, "12.10", _COV, f"{_CV_OPEN_EPIC}.manipulation.calibrated.ci_pp.lo", "abs2"),
+    (_W, "10.07", _COV, f"{_CV_OPEN_EPIC}.manipulation.calibrated.ci_pp.hi", "abs2"),
+    (_B, "84.2", _COV, "summary.prevalence_min_coverage", "pct1"),
+    (_B, "93.3", _COV, "summary.prevalence_max_coverage", "pct1"),
+    (_B, "94.4", _COV, "summary.margin_max_coverage", "pct1"),
+    (_B, "15.5", _COV, "summary.prevalence_max_one_sided_miss_above_truth", "pct1"),
+    (_B, "92.9", _COV, "prevalence.open_judge_gold_pool.egocentric-10k.manipulation.min_coverage", "pct1"),
 )
 
 
