@@ -4,7 +4,7 @@
 It cannot prove GitHub ran it: Actions can be disabled, a filter can be read differently from
 how this repository reads it, and a run can fail. D107 left "the reworked CI workflow has not
 been observed running on GitHub" open. This script is the observation (`docs/DECISIONS.md`
-D108):
+D110):
 
     python3 scripts/observe_ci_runs.py --branch <name> [--branch <name> ...]
     python3 scripts/observe_ci_runs.py --render      # re-render the .md from the committed .json

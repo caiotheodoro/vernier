@@ -1,7 +1,7 @@
 """Resolve the commit CI's freeze gate compares HEAD against, for every event that runs it.
 
 `scripts/check_frozen.py --base REF` fails if a commit between REF and HEAD touched a frozen
-path or removed a manifest line. Before D108 the workflow chose REF inline: the pull request's
+path or removed a manifest line. Before D110 the workflow chose REF inline: the pull request's
 base, else the previous head of the pushed branch, else nothing. "Nothing" was the first push
 of a branch and every forced push, which is how an integration branch arrives; a rerun or a
 manual run had no previous head either. Those runs checked the manifest only, so a branch that

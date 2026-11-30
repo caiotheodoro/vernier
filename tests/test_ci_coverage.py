@@ -1,4 +1,4 @@
-"""Mutation tests for the CI-coverage gate and the freeze-base resolver (docs/DECISIONS.md D108).
+"""Mutation tests for the CI-coverage gate and the freeze-base resolver (docs/DECISIONS.md D110).
 
 The committed workflow must pass `scripts/check_ci_workflow.py`; each test below then breaks
 it in one way that would stop CI covering something while leaving every gate script in place,
@@ -331,7 +331,7 @@ def test_first_push_of_an_integration_branch_is_compared_with_the_default_branch
     _git(clone, "checkout", "-q", "-b", "hillclimb/w9-integrated")
     _edit_frozen_file_and_its_manifest_line(clone)
     _commit(clone, "edit a frozen file and its manifest line together")
-    # The manifest check alone, which is all a new branch got before D108, passes.
+    # The manifest check alone, which is all a new branch got before D110, passes.
     assert check_frozen.verify(clone) == []
     found = _resolve(clone, before=_ZERO, ref_name="hillclimb/w9-integrated")
     assert (found.base, found.rule) == ("origin/main", "default-branch")

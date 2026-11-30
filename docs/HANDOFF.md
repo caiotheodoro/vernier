@@ -77,7 +77,7 @@ current.
   CI's version. `scripts/margin_analysis.py` still sums floats with `sum()`. The repo `.venv`
   on the shared machine is Python 3.15 without scipy and cannot run the suite; use a 3.11
   environment built from `constraints.txt`.
-- **CI now runs on `hillclimb/**` pushes, and its `history` job is red (D108).** The first
+- **CI now runs on `hillclimb/**` pushes, and its `history` job is red (D110).** The first
   run GitHub made for an integration-family branch is in `docs/CI-RUNS.md`. The secret scan
   refuses a blob that only `hillclimb/w1/vernier-artifact-release` reaches (D107 predicted
   it); the scan was not waived or narrowed. Until that remote branch is deleted, the
@@ -85,12 +85,12 @@ current.
   The same runs show `data/h6_a8_predictions.json` not regenerating byte for byte on
   GitHub's runner (it does on the development machine); cause not established, nothing
   relaxed. `docs/CI-COVERAGE.md` has what runs when and the limits.
-- **Decisions run D001–D108 as of 2026-11-30 (D097–D108 appended that day).** D103 adds the
+- **Decisions run D001–D110 as of 2026-11-30 (D097–D110 appended that day).** D103 adds the
   post hoc paired test of net over-calling (`data/net_overcall_posthoc.json`,
   `make net-overcall`), D104 the exploratory H6 failure diagnostics, D105 the fresh-clone
   reproduction gate, D106 the release-metadata gate and availability snapshot, and D107
   records the integration of those with the R2 audit tooling, the release builder, the
-  privacy/freeze/secret gates and the coverage ledger. D108 extends CI to integration
+  privacy/freeze/secret gates and the coverage ledger. D110 extends CI to integration
   branches and records the first run observed on GitHub. The sprint on
   branch `sprint/v21-v30-refinement` appends from D097; `docs/DECISIONS.md` is the count, not
   this line.

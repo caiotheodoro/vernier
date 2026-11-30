@@ -3638,7 +3638,7 @@ Nine branches were cut from the same commit of `sprint/v21-v30-refinement` and m
 
 ---
 
-## D108 — CI runs on integration branches without a pull request; the freeze gate always has a base; the first observed run was red and is recorded (2026-11-30 UTC)
+## D110 — CI runs on integration branches without a pull request; the freeze gate always has a base; the first observed run was red and is recorded (2026-11-30 UTC)
 
 This entry changes no measurement, sample, label, prompt, statistic, registration or stopping rule. No frozen file and no line of `docs/FROZEN.sha256` or `release/FROZEN-INPUTS.sha256` was edited. No check was removed, waived or narrowed.
 

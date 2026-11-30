@@ -73,7 +73,7 @@ the `docs/DECISIONS.md` entry it was made under.
 
 - Runs on pushes to `main`, `sprint/**`, `hillclimb/**`, `integration/**` and `release/**`,
   on every pull request, and by hand (`workflow_dispatch`). `docs/CI-COVERAGE.md` has the
-  table of what runs when (`docs/DECISIONS.md` D108).
+  table of what runs when (`docs/DECISIONS.md` D110).
 - `permissions: contents: read`, `persist-credentials: false`, no `pull_request_target`.
 - Every action is pinned to a commit SHA with its version in a comment. A test fails on an
   unpinned `uses:`.

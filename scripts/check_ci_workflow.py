@@ -2,7 +2,7 @@
 carry results, and nothing in it can turn a failing gate into a green run.
 
 `.github/workflows/ci.yml` is the only place the history-wide privacy and secret scans, the
-base-anchored freeze gate and the slow determinism gate run. Until D108 it was triggered by
+base-anchored freeze gate and the slow determinism gate run. Until D110 it was triggered by
 `main`, `sprint/**` and pull requests, so an integration branch (`hillclimb/**`) that never
 became a pull request was validated by nobody, and one test checked that six strings appear
 somewhere in the file. This reads the workflow as YAML and fails on each way coverage can be

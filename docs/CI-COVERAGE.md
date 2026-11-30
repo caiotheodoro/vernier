@@ -2,7 +2,7 @@
 
 `docs/PRIVACY-CI.md` describes the gates. This file is about whether they run: which refs
 start the workflow, which checks only exist there, what a run compares a branch with, and what
-GitHub was seen to do. `docs/DECISIONS.md` D108 is the entry. Counts are not quoted here; every
+GitHub was seen to do. `docs/DECISIONS.md` D110 is the entry. Counts are not quoted here; every
 gate prints its own, and `docs/CI-RUNS.md` is generated.
 
 ## The gap this closes
@@ -11,7 +11,7 @@ gate prints its own, and `docs/CI-RUNS.md` is generated.
 work of the hillclimb program lands on `hillclimb/**` branches that are pushed and integrated
 without a pull request. For those branches:
 
-| | before D108 | now |
+| | before D110 | now |
 |---|---|---|
 | a push starts a run | no | yes: `hillclimb/**`, `integration/**`, `release/**`, beside `main` and `sprint/**` |
 | a run can be started by hand on any other ref | no | yes: `workflow_dispatch` |
@@ -59,7 +59,7 @@ superseded run is cancelled now.
 | `validate` | the freeze gate against the resolved base, the CI-coverage gate, `make validate`, the slow deterministic generators, the clean-tree check, the provenance record | the locked environment |
 | `space` | `npm ci`, `npm run build`, the hygiene gate over `space/dist/` | node |
 
-Until D108 the two history gates were the first steps of `validate`, and a refusal there
+Until D110 the two history gates were the first steps of `validate`, and a refusal there
 skipped every later step. The first run observed on GitHub did exactly that
 (`docs/CI-RUNS.md`): the secret scan refused, and the freeze gate, `make validate` and the
 deterministic gate never ran. The scan was right to refuse. It reads every ref in the clone,

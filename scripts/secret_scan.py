@@ -176,7 +176,7 @@ def scan_history(root: Path) -> tuple[list[Finding], int]:
 def refs_reaching(root: Path, blob_prefixes: set[str]) -> dict[str, list[str]]:
     """Which refs (and HEAD) reach each blob. Run only for blobs with a finding: it changes no
     verdict, it says where the blob lives, so a refusal caused by another branch is not mistaken
-    for one caused by the commit under test (docs/DECISIONS.md D108)."""
+    for one caused by the commit under test (docs/DECISIONS.md D110)."""
     reached: dict[str, list[str]] = {prefix: [] for prefix in sorted(blob_prefixes)}
     refs = ["HEAD", *_git(root, "for-each-ref", "--format=%(refname)").decode().split()]
     for ref in refs:

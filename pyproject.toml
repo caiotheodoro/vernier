@@ -46,7 +46,7 @@ dev = [
     "pytest>=8.0",
     "mypy>=1.10",
     # scripts/check_ci_workflow.py reads .github/workflows/ci.yml as YAML (docs/DECISIONS.md
-    # D108). Already locked in constraints.txt through huggingface-hub; named here so the gate
+    # D110). Already locked in constraints.txt through huggingface-hub; named here so the gate
     # does not depend on another extra being installed.
     "pyyaml>=6.0",
 ]
