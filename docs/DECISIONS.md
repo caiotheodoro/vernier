@@ -3630,7 +3630,8 @@ Nine branches were cut from the same commit of `sprint/v21-v30-refinement` and m
 
 **One document reconciled.** D105 and D106 both rewrote `docs/REPRODUCTION.md` around the same finding, that `make distil` no longer reproduced the committed H6 record. D106 documented it; D105 fixed the command. The merged document keeps D105's fresh-clone tiers and D106's three paths, and D106's paragraph on `make distil` now states the command as D105 left it. `docs/HANDOFF.md` carries the same correction. D106's own text above is left as written.
 
+**One branch squashed.** The release-builder branch is one commit here, not a merge. Its first commit carries a private-key header line, with no key under it, in a test fixture; its second commit split the literal. `scripts/secret_scan.py --history` refuses that blob, correctly, and no waiver was added to the scan's allowlist. The squash keeps the blob out of this branch's history. The scan reads every ref, so it still refuses in a clone that has fetched `hillclimb/w1/vernier-artifact-release`, until that branch is deleted.
+
 **Open, for the owner.** Whether H6 is re-registered on all primary labels (D105, D106). The reworked CI workflow has not been observed running on GitHub. A second rater's label store, once committed, matches the `data/labels/*/*.json` freeze pattern and needs a line in `docs/FROZEN.sha256` (`scripts/check_frozen.py --write` adds it).
 
 **Reversal.** Each branch is one merge commit and can be reverted alone, except that reverting D103's leaves the paper's `\vernierNet…` macros undefined.
-
