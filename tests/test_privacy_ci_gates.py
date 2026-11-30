@@ -11,9 +11,11 @@ Credential-shaped strings are assembled at runtime so that this file does not it
 
 from __future__ import annotations
 
+import dataclasses
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -221,6 +223,106 @@ def test_secret_scan_worktree_and_history(repo: Path, capsys: pytest.CaptureFixt
     captured = capsys.readouterr()
     assert "huggingface-token: blob " in captured.err and "(cloud.sh):1" in captured.err
     assert secret not in captured.out + captured.err
+
+
+def _side_branch_fixture(repo: Path, body: str) -> str:
+    """Commit `body` as fixture.py on a side branch, return its blob id; main never holds it."""
+    _git(repo, "checkout", "-q", "-b", "side")
+    (repo / "fixture.py").write_text(body)
+    _commit(repo, "fixture")
+    blob = _git(repo, "rev-parse", "HEAD:fixture.py").strip()
+    _git(repo, "checkout", "-q", "main")
+    return blob
+
+
+def _waiver_for(body: str, line: int = 2) -> secret_scan.HistoryWaiver:
+    header = _SECRETS["private-key-block"]
+    return secret_scan.HistoryWaiver(
+        rule="private-key-block",
+        line=line,
+        digest=hashlib.sha256(header.encode()).hexdigest()[:12],
+        blob_sha256=hashlib.sha256(body.encode()).hexdigest(),
+        reason="negative fixture",
+    )
+
+
+def test_secret_scan_history_waiver_covers_one_blob_and_is_printed(
+    repo: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    header = _SECRETS["private-key-block"]
+    body = f'x = 1\nmember = b"{header}"\n'
+    blob = _side_branch_fixture(repo, body)
+    assert secret_scan.main(["--root", str(repo), "--history"]) == 1
+    monkeypatch.setattr(secret_scan, "HISTORY_WAIVERS", {blob: _waiver_for(body)})
+    capsys.readouterr()
+    assert secret_scan.main(["--root", str(repo), "--history"]) == 0
+    out = capsys.readouterr().out
+    assert f"WAIVED private-key-block: blob {blob[:12]} (fixture.py):2" in out and "negative fixture" in out
+    assert header not in out
+    # The strict form ignores the table.
+    assert secret_scan.main(["--root", str(repo), "--history", "--no-waivers"]) == 1
+    # The same header at the same path and line in a different blob is not covered.
+    _git(repo, "checkout", "-q", "side")
+    (repo / "fixture.py").write_text(body + "y = 2\n")
+    _commit(repo, "edited")
+    _git(repo, "checkout", "-q", "main")
+    capsys.readouterr()
+    assert secret_scan.main(["--root", str(repo), "--history"]) == 1
+    err = capsys.readouterr().err
+    assert "1 finding(s)" in err and blob[:12] not in err
+
+
+@pytest.mark.parametrize("wrong", ["line", "rule", "digest", "blob_sha256"])
+def test_secret_scan_history_waiver_must_match_every_field(
+    repo: Path, monkeypatch: pytest.MonkeyPatch, wrong: str
+) -> None:
+    body = f'x = 1\nmember = b"{_SECRETS["private-key-block"]}"\n'
+    blob = _side_branch_fixture(repo, body)
+    good = _waiver_for(body)
+    bad = {
+        "line": dataclasses.replace(good, line=9),
+        "rule": dataclasses.replace(good, rule="github-token"),
+        "digest": dataclasses.replace(good, digest="0" * 12),
+        "blob_sha256": dataclasses.replace(good, blob_sha256="0" * 64),
+    }[wrong]
+    monkeypatch.setattr(secret_scan, "HISTORY_WAIVERS", {blob: bad})
+    assert secret_scan.main(["--root", str(repo), "--history"]) == 1
+
+
+def test_secret_scan_history_waiver_does_not_cover_a_second_finding_or_the_work_tree(
+    repo: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    header = _SECRETS["private-key-block"]
+    body = f'x = 1\nmember = b"{header}"\nnote = "{_SECRETS["huggingface-token"]}"\n'
+    blob = _side_branch_fixture(repo, body)
+    monkeypatch.setattr(secret_scan, "HISTORY_WAIVERS", {blob: _waiver_for(body)})
+    findings, _, waived = secret_scan.scan_history(repo, secret_scan.HISTORY_WAIVERS)
+    assert [f.rule for f in waived] == ["private-key-block"]
+    assert [f.rule for f in findings] == ["huggingface-token"]
+    # The waived blob checked out into the work tree is refused: waivers are history-only.
+    _git(repo, "checkout", "-q", "side")
+    assert secret_scan.main(["--root", str(repo), "--history"]) == 1
+
+
+def test_every_history_waiver_is_pinned_and_the_blob_it_names_holds_no_key() -> None:
+    for sha, waiver in secret_scan.HISTORY_WAIVERS.items():
+        assert re.fullmatch(r"[0-9a-f]{40}", sha) and re.fullmatch(r"[0-9a-f]{64}", waiver.blob_sha256)
+        assert waiver.rule in secret_scan.RULES and waiver.line > 0 and len(waiver.reason) > 40
+        proc = subprocess.run(["git", "-C", str(_REPO), "cat-file", "blob", sha], capture_output=True, check=False)
+        if proc.returncode != 0:
+            continue  # the ref holding it is not in this clone; the pin is all that can be checked
+        assert hashlib.sha256(proc.stdout).hexdigest() == waiver.blob_sha256
+        lines = proc.stdout.decode().splitlines()
+        match = secret_scan.RULES[waiver.rule].search(lines[waiver.line - 1])
+        assert match is not None
+        # A header closed by the quote of its own literal, and no key footer anywhere.
+        assert lines[waiver.line - 1][match.end()] in "\"'"
+        assert not any("-----END " in line for line in lines)
+        # Not reachable from HEAD: the waiver is for a side ref only.
+        tree = subprocess.run(
+            ["git", "-C", str(_REPO), "rev-list", "--objects", "HEAD"], capture_output=True, text=True, check=True
+        ).stdout
+        assert sha not in tree
 
 
 def test_secret_scan_history_refuses_a_shallow_clone(repo: Path, tmp_path: Path) -> None:

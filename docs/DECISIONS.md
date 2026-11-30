@@ -3661,3 +3661,19 @@ Exploratory, post hoc, zero API spend. `scripts/uncertainty_sensitivity.py` (`ma
 **Reversal.** Delete the script, the two generated files, the test and the Makefile target; nothing else reads them. If a helper is found wrong, the artifact is regenerated under a later entry and the previous figures stay in history.
 
 **Numbering and port.** This entry was written on `hillclimb/w1/vernier-stats` (`ed52dd9`) as D103, one of the entries that took that number, and the branch was left out of the D107 integration. D103 is the paired test of net over-calling (D107), so this entry is D108 and the script, test, Makefile target, generated JSON (`decision` field) and generated report carry D108. The text above is the branch's, with the heading renumbered. The two generated files were regenerated on the integrated tree under Python 3.11, not copied; against the branch's files each differs in one line, the one naming the decision (`git diff ed52dd9 -- data/uncertainty_sensitivity.json docs/UNCERTAINTY-SENSITIVITY.md`). Both are now steps of `make check-deterministic` and `make check-reproduction`, which the branch did not have.
+
+## D109 — The all-refs history scan: one blob-pinned waiver, and no branch deleted (2026-11-30 UTC)
+
+D107 left `scripts/secret_scan.py --history` refusing in any clone that had fetched `hillclimb/w1/vernier-artifact-release`. CI checks out every branch, so its history step could not pass while that branch existed. This entry types no result; no measurement, frozen file or committed label changed.
+
+**The finding is real and is not a credential.** Blob `6369911b794d47a14b1fc47b3594b9a0767d5f87`, `tests/test_build_release.py` at commit `3b50d50`, line 219, holds an OpenSSH private-key header inside a bytes literal that closes on the same line. It is a negative fixture: the release gate must refuse a member with that content. There is no key body and no footer in the blob. Commit `6fc2a3a` split the literal. Nothing needs rotating.
+
+**What changed.** `HISTORY_WAIVERS` in `scripts/secret_scan.py` holds one entry, keyed by the full blob id and carrying the rule, the line, the match digest and the SHA-256 of the blob. `--history` moves a finding to the waived list only when all five agree, and prints each waived finding with its reason. No rule, no scope and no existing allowlist changed: the scan still reads every ref. The path allowlist stays empty; an entry there would have covered the same header at that path in any later blob, including one with a key under it.
+
+**What a waiver does not cover**, each with a test in `tests/test_privacy_ci_gates.py`: the same match at the same path and line in a different blob; a second finding in the waived blob; the waived blob checked out in the work tree; an entry whose rule, line, digest or SHA-256 is wrong. `--no-waivers` ignores the table and refuses as before. A further test reads the real blob when the clone has it, and checks its digest, that the header is closed by its own quote, that no key footer exists, and that `HEAD` does not reach it.
+
+**No branch was deleted.** The branch's content is in this history as the squash `221d51d`: `docs/RELEASE.md`, `release/FROZEN-INPUTS.sha256`, `scripts/build_release.py` and `tests/test_build_release.py` are byte-identical between `6fc2a3a` and that commit; `Makefile` and `.gitignore` were merged by hand (D107). Deleting the branch is the owner's call and `docs/PRIVACY-CI.md` gives the steps. When it is deleted the waiver entry should be removed with it; left in place it is inert, since it names one blob.
+
+**Limit.** A waiver is a published statement that a secret-shaped string is not one. This one rests on reading the blob, which the test repeats.
+
+**Reversal.** Remove the entry from `HISTORY_WAIVERS`; the scan refuses again wherever the branch is fetched.
