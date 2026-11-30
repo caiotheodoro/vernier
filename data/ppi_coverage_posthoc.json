@@ -1,5 +1,5 @@
 {
-  "decision": "D108",
+  "decision": "D113",
   "status": "post_hoc",
   "question": "how often a nominal 95% PPI++ interval contains the truth at the gold sizes held",
   "level": 0.95,

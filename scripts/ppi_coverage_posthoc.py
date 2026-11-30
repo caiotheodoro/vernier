@@ -1,4 +1,4 @@
-"""Does the gold-corrected interval hold its 95% at the gold sizes this project has? (D108)
+"""Does the gold-corrected interval hold its 95% at the gold sizes this project has? (D113)
 
 Every gold-corrected interval in the paper is `estimate +/- 1.96 * se`, with the standard error
 from the large-sample variance of PPI++ (`src/vernier/estimation/ppi.py`). That formula is exact
@@ -388,7 +388,7 @@ def build(replicates: int = REPLICATES, seed: int = SEED) -> dict[str, Any]:
         "headline_vendor_epic_hand_count_min_coverage": headline["hand_count"]["min_coverage"],
     }
     return {
-        "decision": "D108",
+        "decision": "D113",
         "status": "post_hoc",
         "question": "how often a nominal 95% PPI++ interval contains the truth at the gold sizes held",
         "level": LEVEL,

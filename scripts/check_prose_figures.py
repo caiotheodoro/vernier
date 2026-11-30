@@ -347,7 +347,7 @@ _MACRO_PINS: tuple[tuple[str, str, str, str], ...] = (
     ("NetGemSecondManipUnder", _NET, f"{_NG}.sensitivity.second_batch_60.manipulation.under", "raw_int"),
     ("NetQwenSecondManipOver", _NET, f"{_NQ}.sensitivity.second_batch_60.manipulation.over", "raw_int"),
     ("NetQwenSecondManipUnder", _NET, f"{_NQ}.sensitivity.second_batch_60.manipulation.under", "raw_int"),
-    # D108: simulated coverage of the nominal 95% PPI++ intervals, from its own artifact.
+    # D113: simulated coverage of the nominal 95% PPI++ intervals, from its own artifact.
     ("CovReplicates", _COV, "replicates", "int_tex"),
     ("CovPrevMin", _COV, "summary.prevalence_min_coverage", "pct1"),
     ("CovPrevMax", _COV, "summary.prevalence_max_coverage", "pct1"),

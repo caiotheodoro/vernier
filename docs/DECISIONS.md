@@ -3636,7 +3636,7 @@ Nine branches were cut from the same commit of `sprint/v21-v30-refinement` and m
 
 **Reversal.** Each branch is one merge commit and can be reverted alone, except that reverting D103's leaves the paper's `\vernierNet…` macros undefined.
 
-## D108 — Post hoc: simulated coverage of the gold-corrected intervals at the gold sizes held; no printed interval replaced (2026-11-30 UTC)
+## D113 — Post hoc: simulated coverage of the gold-corrected intervals at the gold sizes held; no printed interval replaced (2026-11-30 UTC)
 
 **The weakness.** Every gold-corrected interval in the paper is the PPI++ estimate plus or minus a normal critical value times a standard error from a large-sample variance (`src/vernier/estimation/ppi.py`, `cluster_by=None`). The gold arms are small, the outcome is binary, some cells of the judge-by-rater table are empty, and the tuning weight is estimated on the same gold frames and clipped. Nothing in the repository had checked that such an interval contains the truth as often as its label says. The paper's reading of the comparative margin rests on those intervals. Clustering (D071, D088) is a separate question and was already treated; this one remains with frames fully independent.
 

@@ -755,7 +755,7 @@ _COV_MARGINS = (
 
 
 def _ppi_coverage(d: dict[str, Any]) -> str:
-    """Simulated coverage of the nominal 95% PPI++ intervals at the gold sizes held (D108)."""
+    """Simulated coverage of the nominal 95% PPI++ intervals at the gold sizes held (D113)."""
     cov = d["cov"]
 
     def scen(cell: dict[str, Any]) -> str:
@@ -797,7 +797,7 @@ def _ppi_coverage(d: dict[str, Any]) -> str:
 
 
 def _cov_macros(cov: Any) -> str:
-    """The interval-coverage figures the prose quotes (D108)."""
+    """The interval-coverage figures the prose quotes (D113)."""
     s = cov["summary"]
     vendor = cov["margins"]["vendor_full_arm"]
     epic = vendor["egocentric-10k_minus_epic-kitchens-100"]

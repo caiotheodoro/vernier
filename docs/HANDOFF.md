@@ -77,12 +77,12 @@ current.
   CI's version. `scripts/margin_analysis.py` still sums floats with `sum()`. The repo `.venv`
   on the shared machine is Python 3.15 without scipy and cannot run the suite; use a 3.11
   environment built from `constraints.txt`.
-- **D108 (2026-11-30): the gold-corrected intervals undercover at these gold sizes.** A post hoc
+- **D113 (2026-11-30): the gold-corrected intervals undercover at these gold sizes.** A post hoc
   simulation (`data/ppi_coverage_posthoc.json`, `make ppi-coverage`, paper Table `tab:coverage`)
   finds the nominal intervals contain the truth less often than stated, single-corpus prevalences
   worst and erring high. No printed interval was replaced and no margin reading changes under the
   calibrated widening. A registered small-sample interval method is the open follow-up.
-- **Decisions run D001–D108 as of 2026-11-30 (D097–D108 appended that day).** D103 adds the
+- **Decisions run D001–D113 as of 2026-11-30 (D097–D113 appended that day).** D103 adds the
   post hoc paired test of net over-calling (`data/net_overcall_posthoc.json`,
   `make net-overcall`), D104 the exploratory H6 failure diagnostics, D105 the fresh-clone
   reproduction gate, D106 the release-metadata gate and availability snapshot, and D107

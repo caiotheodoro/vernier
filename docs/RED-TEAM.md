@@ -238,7 +238,7 @@ truth less often than its label says overstates what the audit knows, and the pa
 of the vendor's margin is a reading of those intervals.
 
 **Answer, measured and not repaired.** `data/ppi_coverage_posthoc.json` (`make ppi-coverage`,
-`docs/DECISIONS.md` D108) simulates the estimator at the sizes held. The attack lands: the
+`docs/DECISIONS.md` D113) simulates the estimator at the sizes held. The attack lands: the
 intervals undercover, single-corpus prevalences worst, and a prevalence interval errs above the
 truth far more often than below, which for the vendor arm is the vendor's favour. Margins
 undercover less, and widening them to restore the level in the least favourable simulated

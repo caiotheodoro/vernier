@@ -1,4 +1,4 @@
-"""Tests for `scripts/ppi_coverage_posthoc.py` (D108: simulated coverage of the PPI++ intervals)."""
+"""Tests for `scripts/ppi_coverage_posthoc.py` (D113: simulated coverage of the PPI++ intervals)."""
 
 from __future__ import annotations
 
