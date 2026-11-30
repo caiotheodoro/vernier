@@ -1,0 +1,210 @@
+"""Secret scan over every tracked file and, with `--history`, every blob any ref can reach.
+
+`.gitignore` keeps `.env` out; nothing checked that a credential was not pasted into a tracked
+script, a cloud launcher, a notebook cell or a doc. This does, with no dependency beyond git.
+
+A finding prints the rule, the location and a 12-hex digest of the match -- never the match.
+The rules are provider token shapes plus one assignment rule for the variables
+`.env.example` names; a rule that needs a waiver gets one in `ALLOWLIST` with its reason.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import re
+import subprocess
+import sys
+from collections.abc import Iterable, Iterator
+from dataclasses import dataclass
+from pathlib import Path
+
+_REPO_ROOT = Path(__file__).resolve().parent.parent
+
+RULES: dict[str, re.Pattern[str]] = {
+    "private-key-block": re.compile(r"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY(?: BLOCK)?-----"),
+    "aws-access-key-id": re.compile(r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b"),
+    "github-token": re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{40,})\b"),
+    "huggingface-token": re.compile(r"\bhf_[A-Za-z0-9]{30,}\b"),
+    "openai-or-anthropic-key": re.compile(r"\bsk-(?:ant-|proj-)?[A-Za-z0-9_-]{24,}\b"),
+    "google-api-key": re.compile(r"\bAIza[0-9A-Za-z_-]{35}\b"),
+    "slack-token": re.compile(r"\bxox[abeprs]-[A-Za-z0-9-]{10,}\b"),
+    "modal-token": re.compile(r"\ba[ks]-[A-Za-z0-9]{20,}\b"),
+    "vercel-token": re.compile(r"\bvc[a-z]_[A-Za-z0-9]{24,}\b"),
+    "url-with-credentials": re.compile(r"\b[a-z][a-z0-9+.-]*://[^\s/:@'\"]+:[^\s/:@'\"$<{]{6,}@"),
+    # KEY=value with a literal value: a shell/env/YAML line, or a quoted literal in code. A
+    # value that is a lookup (`$VAR`, `${{ secrets.X }}`, `os.environ[...]`) is not a literal.
+    "credential-assignment": re.compile(
+        r"""(?ix)
+        \b[A-Z0-9_]*(?:TOKEN|SECRET|API_KEY|APIKEY|PASSWORD|PASSWD)[A-Z0-9_]*
+        \s*[:=]\s*
+        (?: (["'])(?P<quoted>[A-Za-z0-9_\-+/=.]{12,})\1
+          | (?P<bare>[A-Za-z0-9_\-+/=]{16,})(?=\s*(?:\#.*)?$) )
+        """
+    ),
+}
+
+# The assignment rule's bare form only makes sense where `KEY=value` is the file's syntax.
+_BARE_ASSIGNMENT_SUFFIXES = (".env", ".sh", ".yml", ".yaml", ".toml", ".cfg", ".ini", ".example")
+
+# (rule, path, 12-hex digest of the match) -> reason. Empty: nothing in this repository has
+# needed a waiver. An entry is a published statement that a secret-shaped string is not one.
+ALLOWLIST: dict[tuple[str, str, str], str] = {}
+
+_BINARY_SNIFF = 8192
+
+
+@dataclass(frozen=True)
+class Finding:
+    rule: str
+    where: str  # "path:line" for the work tree, "blob <sha> (path):line" for history
+    path: str
+    digest: str
+
+    def render(self) -> str:
+        return f"{self.rule}: {self.where} (match digest {self.digest})"
+
+
+def _digest(match: str) -> str:
+    return hashlib.sha256(match.encode()).hexdigest()[:12]
+
+
+def scan_text(text: str, path: str, where: str | None = None) -> Iterator[Finding]:
+    bare_ok = path.endswith(_BARE_ASSIGNMENT_SUFFIXES) or Path(path).name.startswith(".env")
+    for number, line in enumerate(text.splitlines(), start=1):
+        for rule, pattern in RULES.items():
+            for match in pattern.finditer(line):
+                secret = match.group(0)
+                if rule == "credential-assignment":
+                    quoted, bare = match.group("quoted"), match.group("bare")
+                    if bare is not None and not bare_ok:
+                        continue
+                    secret = quoted or bare
+                    if _is_placeholder(secret):
+                        continue
+                digest = _digest(secret)
+                if (rule, path, digest) in ALLOWLIST:
+                    continue
+                yield Finding(rule, f"{where or path}:{number}", path, digest)
+
+
+def _is_placeholder(value: str) -> bool:
+    """A value with no digit-and-letter mix, or an obvious stand-in, is not a credential."""
+    lowered = value.lower()
+    if any(word in lowered for word in ("example", "placeholder", "changeme", "your", "xxxx", "dummy", "redacted")):
+        return True
+    if len(set(value)) < 6:
+        return True
+    has_digit = any(c.isdigit() for c in value)
+    has_alpha = any(c.isalpha() for c in value)
+    # An identifier (`MODAL_TOKEN_SECRET`, `hand_count`) or a dotted name is a reference.
+    return not (has_digit and has_alpha)
+
+
+def _is_binary(data: bytes) -> bool:
+    return b"\0" in data[:_BINARY_SNIFF]
+
+
+def _git(root: Path, *args: str) -> bytes:
+    proc = subprocess.run(["git", "-C", str(root), *args], capture_output=True, check=False)
+    if proc.returncode != 0:
+        raise RuntimeError(f"git {' '.join(args)} failed: {proc.stderr.decode().strip()}")
+    return proc.stdout
+
+
+def scan_worktree(root: Path) -> tuple[list[Finding], int]:
+    findings: list[Finding] = []
+    scanned = 0
+    for rel in sorted(p for p in _git(root, "ls-files", "-z").decode().split("\0") if p):
+        path = root / rel
+        if not path.is_file() or path.is_symlink():
+            continue
+        data = path.read_bytes()
+        if _is_binary(data):
+            continue
+        scanned += 1
+        findings.extend(scan_text(data.decode("utf-8", errors="replace"), rel))
+    return findings, scanned
+
+
+def _history_blobs(root: Path) -> dict[str, str]:
+    """Blob sha -> one path it was committed under, for every object any ref reaches."""
+    blobs: dict[str, str] = {}
+    for line in _git(root, "rev-list", "--objects", "--all").decode().splitlines():
+        sha, _, path = line.partition(" ")
+        if path:
+            blobs.setdefault(sha, path)
+    return blobs
+
+
+def _cat_blobs(root: Path, shas: Iterable[str]) -> Iterator[tuple[str, bytes]]:
+    proc = subprocess.Popen(
+        ["git", "-C", str(root), "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE
+    )
+    assert proc.stdin is not None and proc.stdout is not None
+    try:
+        for sha in shas:
+            proc.stdin.write(sha.encode() + b"\n")
+            proc.stdin.flush()
+            header = proc.stdout.readline().split()
+            if len(header) != 3:
+                continue
+            size = int(header[2])
+            data = proc.stdout.read(size)
+            proc.stdout.read(1)
+            if header[1] == b"blob":
+                yield sha, data
+    finally:
+        proc.stdin.close()
+        proc.wait()
+
+
+def scan_history(root: Path) -> tuple[list[Finding], int]:
+    blobs = _history_blobs(root)
+    findings: list[Finding] = []
+    scanned = 0
+    for sha, data in _cat_blobs(root, blobs):
+        if _is_binary(data):
+            continue
+        scanned += 1
+        path = blobs[sha]
+        text = data.decode("utf-8", errors="replace")
+        findings.extend(scan_text(text, path, where=f"blob {sha[:12]} ({path})"))
+    return findings, scanned
+
+
+def is_shallow(root: Path) -> bool:
+    return _git(root, "rev-parse", "--is-shallow-repository").decode().strip() == "true"
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--root", type=Path, default=_REPO_ROOT)
+    parser.add_argument("--history", action="store_true", help="also scan every blob any ref reaches")
+    args = parser.parse_args(argv)
+    root = args.root.resolve()
+    try:
+        findings, scanned = scan_worktree(root)
+        print(f"secret-scan: {scanned} tracked text files scanned against {len(RULES)} rules.")
+        if args.history:
+            if is_shallow(root):
+                print("secret-scan: REFUSING, --history in a shallow clone scans nothing it claims to.", file=sys.stderr)
+                return 2
+            past, n_blobs = scan_history(root)
+            print(f"secret-scan: {n_blobs} text blobs in history scanned.")
+            seen = {(f.rule, f.digest) for f in findings}
+            findings.extend(f for f in past if (f.rule, f.digest) not in seen)
+    except RuntimeError as exc:
+        print(f"secret-scan: REFUSING, could not run: {exc}", file=sys.stderr)
+        return 2
+    if findings:
+        for finding in findings:
+            print(f"secret-scan: {finding.render()}", file=sys.stderr)
+        print(f"secret-scan: REFUSING, {len(findings)} finding(s). Rotate the credential first; removing the line does not unpublish it.", file=sys.stderr)
+        return 1
+    print("secret-scan: no credential-shaped string found.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
