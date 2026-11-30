@@ -1,7 +1,7 @@
 {
- "built_from_commit": "8244e51aca36db4f721e8b98c305c889a3a05795",
+ "built_from_commit": "d0595e2d595e7ef46382d5461600c36e52e08671",
  "credential_present": false,
- "observed_at": "2026-11-30T19:03:02Z",
+ "observed_at": "2026-11-30T23:51:23Z",
  "repo_card_digest": "sha256:d36c0ac5d583d26499b9632da89097898356569e30217c9b1e341b026783fe6b",
  "schema": 1,
  "stale_figure_errors": [],
@@ -447,8 +447,8 @@
      "size": 229397
     },
     "data/stats.json": {
-     "git_oid": "ba13498aaf2573200f6ac37f0f71e57b9e5d05e5",
-     "sha256": "d7bd99d3ddd44887785bcd13beb3c89b7ccaa6b70536902a8ab2766745ef7e41",
+     "git_oid": "88821c7e9c9c5db494c3e1a71227c38d49218e06",
+     "sha256": "30e02006d31cd50c903f19fbf5189c18f06434b03997b1667b6bd9a967d504ad",
      "size": 41771
     },
     "fonts/GeistMono-Regular.woff2": {
