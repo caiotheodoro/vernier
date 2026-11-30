@@ -54,11 +54,13 @@ current.
   was republished in that session. `make check-release-metadata` (in `make validate`) holds
   `CITATION.cff`, `.zenodo.json`, the paper, `README.md`, `llms.txt`, `AGENTS.md` and
   `docs/REPRODUCTION.md` to each other and to that snapshot.
-- **`make distil` is not idempotent on today's labels (D106).** The committed H6 record is on
-  the first-batch gold split; a re-run reads every primary label and rewrites the record
-  with different abstention-cascade fields. Nothing cites that re-run and it was not
-  committed. Whether H6 should be re-registered and re-run on all labels is an open owner
-  decision; until then, `scripts/h6_a8_audit.py` is the check of the committed record.
+- **`make distil` reproduces the committed H6 record; the all-label run is a different run
+  (D105, D106).** The committed record is on the first-batch gold split. `make distil` now
+  passes `--first-n-gold 93` and rewrites `data/rung1_distillation.json` with the committed
+  bytes; `make distil DISTIL_ARGS=` reads every primary label and writes different
+  abstention-cascade fields. Nothing cites that second run and it was not committed. Whether
+  H6 should be re-registered and re-run on all labels is an open owner decision;
+  `scripts/h6_a8_audit.py` checks the committed record without retraining.
 - **Collateral is at v2.1 (D101).** `CONTRACTS.md` documents `JudgeResponse.task_confidences`
   (D097). `docs/methodology.md` no longer presents distillation as delivered and describes
   the second registration. `README.md` and `AGENTS.md` name `paper-v2.1` and
@@ -75,9 +77,12 @@ current.
   CI's version. `scripts/margin_analysis.py` still sums floats with `sum()`. The repo `.venv`
   on the shared machine is Python 3.15 without scipy and cannot run the suite; use a 3.11
   environment built from `constraints.txt`.
-- **Decisions run D001–D103 as of 2026-11-30 (D097–D103 appended that day).** D103 adds the
+- **Decisions run D001–D107 as of 2026-11-30 (D097–D107 appended that day).** D103 adds the
   post hoc paired test of net over-calling (`data/net_overcall_posthoc.json`,
-  `make net-overcall`); the PDF has not been rebuilt with its appendix table. The sprint on
+  `make net-overcall`), D104 the exploratory H6 failure diagnostics, D105 the fresh-clone
+  reproduction gate, D106 the release-metadata gate and availability snapshot, and D107
+  records the integration of those with the R2 audit tooling, the release builder, the
+  privacy/freeze/secret gates and the coverage ledger. The sprint on
   branch `sprint/v21-v30-refinement` appends from D097; `docs/DECISIONS.md` is the count, not
   this line.
 

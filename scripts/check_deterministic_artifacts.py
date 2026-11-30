@@ -48,6 +48,12 @@ GENERATORS: tuple[Generator, ...] = (
     Generator("agreement", ("scripts/wave4_analysis.py",), ("data/wave4_analysis.json",)),
     Generator("margin", ("scripts/margin_analysis.py",), ("data/margin_exploratory.json",)),
     Generator("cluster-posthoc", ("scripts/cluster_posthoc.py",), ("data/cluster_posthoc.json",)),
+    Generator("net-overcall", ("scripts/net_overcall_posthoc.py",), ("data/net_overcall_posthoc.json",)),
+    Generator(
+        "h6-diagnostics",
+        ("scripts/h6_negative_diagnostics.py",),
+        ("data/h6_negative_diagnostics.json", "docs/H6-NEGATIVE-DIAGNOSTICS.md"),
+    ),
     # emit_card exits 1 when the card's verdict is NOT_VERIFIED, which is the committed verdict;
     # the exit code is the verdict, not a failure to write. Both are accepted; the bytes decide.
     Generator("card", ("scripts/emit_card.py",), ("MEASUREMENT_CARD.json",), ok_exit_codes=(0, 1)),

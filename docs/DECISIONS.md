@@ -3615,3 +3615,22 @@ A clone of this repository was taken on a machine with no credentials, installed
 **Limits.** The snapshot is one observation from one machine and is stale the moment a host changes; the offline gate checks consistency with it, not its truth. The gate does not parse YAML (it reads the `CITATION.cff` fields it needs by pattern) and does not hold the dated lower sections of `docs/HANDOFF.md` or any decision entry, which say what was true when written.
 
 **What would reverse this.** If availability changes (a deposit, a republish), run `make availability` and update the documents the gate then names. If a `$(NOT_YET)` target gets a recipe, it may return to `docs/REPRODUCTION.md`.
+
+---
+
+## D107 — Integration of the nine hillclimb worker branches: decision numbers reassigned, two frozen locks kept, gates merged without removal (2026-11-30 UTC)
+
+Nine branches were cut from the same commit of `sprint/v21-v30-refinement` and merged into one. This entry records what the merge itself decided. It types no result; no measurement, frozen file or committed label changed in any of the nine or in the merge.
+
+**Decision numbers.** Four branches each appended an entry numbered D103. They are kept in merge order: D103 is the paired test of net over-calling, D104 the H6 failure diagnostics, D105 the fresh-clone reproduction pass, D106 the release-metadata gate and availability snapshot. Every reference inside the three renumbered branches was changed with the entry. Four branches added gates or tooling with no entry of their own; they are recorded here: the blind-R2 audit log and `make r2-audit` (`docs/R2-TOOLING.md`), the deterministic release builder (`docs/RELEASE.md`), the privacy, secret, freeze, release-hygiene and determinism gates with the reworked CI workflow (`docs/PRIVACY-CI.md`), and the coverage ledger (`docs/COVERAGE-ACCOUNTING.md`). The paper-layout branch changes presentation only.
+
+**Two frozen locks, both checked.** Two branches each added a SHA-256 lock over the frozen inputs and each named its target `check-frozen`: `docs/FROZEN.sha256` (`scripts/check_frozen.py`) and `release/FROZEN-INPUTS.sha256` (`scripts/build_release.py --check-frozen`). The sets differ: the first also holds the gold-set judge output, the review stores and the second registration's digest file; the second also holds the upstream prompts. Where both list a file the digests are equal. `make check-frozen` runs both, so neither set lost coverage. Merging them into one lock is left for later; it would mean rewriting a lock, which `check_frozen.py --write` refuses by design.
+
+**`make validate`.** It now runs every gate any branch added: `privacy-gate`, `secret-scan`, `check-frozen`, `release-hygiene`, `test`, `typecheck`, `fixtures`, `check-stale-prose`, `check-prose-figures`, `coverage-accounting`, `check-release-metadata`, `check-deterministic`, `check-reproduction`. The last two overlap: each re-runs the offline generators and compares bytes. Both are kept because they differ at the edges (`check-deterministic` also refuses outputs that differ from HEAD and has a slow tier; `check-reproduction` checks the card's exit code against its verdict). `net-overcall` and `h6-diagnostics`, added by other branches, were appended to both lists so the two new artifacts are held to the same rule.
+
+**One document reconciled.** D105 and D106 both rewrote `docs/REPRODUCTION.md` around the same finding, that `make distil` no longer reproduced the committed H6 record. D106 documented it; D105 fixed the command. The merged document keeps D105's fresh-clone tiers and D106's three paths, and D106's paragraph on `make distil` now states the command as D105 left it. `docs/HANDOFF.md` carries the same correction. D106's own text above is left as written.
+
+**Open, for the owner.** Whether H6 is re-registered on all primary labels (D105, D106). The reworked CI workflow has not been observed running on GitHub. A second rater's label store, once committed, matches the `data/labels/*/*.json` freeze pattern and needs a line in `docs/FROZEN.sha256` (`scripts/check_frozen.py --write` adds it).
+
+**Reversal.** Each branch is one merge commit and can be reverted alone, except that reverting D103's leaves the paper's `\vernierNet…` macros undefined.
+

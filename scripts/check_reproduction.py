@@ -72,6 +72,12 @@ STEPS: tuple[Step, ...] = (
     Step("agreement", ("scripts/wave4_analysis.py",), ("data/wave4_analysis.json",)),
     Step("cluster-posthoc", ("scripts/cluster_posthoc.py",), ("data/cluster_posthoc.json",)),
     Step("margin", ("scripts/margin_analysis.py",), ("data/margin_exploratory.json",)),
+    Step("net-overcall", ("scripts/net_overcall_posthoc.py",), ("data/net_overcall_posthoc.json",)),
+    Step(
+        "h6-diagnostics",
+        ("scripts/h6_negative_diagnostics.py",),
+        ("data/h6_negative_diagnostics.json", "docs/H6-NEGATIVE-DIAGNOSTICS.md"),
+    ),
     Step("card", ("scripts/emit_card.py",), ("MEASUREMENT_CARD.json",), _card_expected_rc),
     Step("paper-tables", ("scripts/export_paper_tables.py",), ("paper/generated",)),
     Step("space-stats", ("scripts/export_space_data.py", "--stats-only"), ("space/public/data/stats.json",)),
