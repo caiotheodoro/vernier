@@ -4,6 +4,7 @@ label store against the audit log the labelling CLI wrote (`docs/R2-TOOLING.md`)
     python3 scripts/r2_audit.py                          # frozen inputs and blinding only
     python3 scripts/r2_audit.py --rater <r2>             # ...plus that rater's store and log
     python3 scripts/r2_audit.py --rater <r2> --strict --out data/labels/<r2>/audit_export.json
+    python3 scripts/r2_audit.py --rater <r2> --strict --prior-export <earlier export> --out <later export>
 
 Read-only apart from `--out`. Deterministic: no clock, no RNG, no network; the same files give
 a byte-identical export.
@@ -404,6 +405,32 @@ def audit(root: Path = _ROOT, rater: str | None = None) -> dict[str, Any]:
     return export
 
 
+def prior_export_check(root: Path, rater: str, prior: dict[str, Any]) -> Check:
+    """The log an earlier export described is still the first part of this one.
+
+    A pass file is sealed when it is committed; the audit log keeps growing (a retest pass, the
+    extension manifest), so it cannot be sealed by a file hash. An export taken at the end of a
+    stage records how many events the log held and the hash of the last one. Because each event
+    carries the hash of the one before it, finding that hash at that position now means every
+    earlier event is the one the export saw.
+    """
+    name = "log_extends_prior_export"
+    log = (prior.get("audit_log") or {}) if isinstance(prior, dict) else {}
+    n, head = log.get("events"), log.get("head")
+    if prior.get("schema") != EXPORT_SCHEMA or prior.get("rater") != rater or not isinstance(n, int) or not head:
+        return _check(name, [f"the prior export is not a {EXPORT_SCHEMA} export of {rater!r} with a readable audit log"])
+    try:
+        events = AuditLog(root / "data" / "labels" / rater).read()
+    except AuditLogError as exc:
+        return _check(name, [str(exc)])
+    problems: list[str] = []
+    if len(events) < n:
+        problems.append(f"the log holds {len(events)} events, the prior export saw {n}")
+    elif events[n - 1].get("hash") != head:
+        problems.append(f"event {n - 1} is not the event the prior export recorded as the head of the log")
+    return _check(name, problems, detail=f"the first {n} events are the ones the prior export saw")
+
+
 def render(export: dict[str, Any]) -> str:
     return json.dumps(export, indent=2, sort_keys=True) + "\n"
 
@@ -413,9 +440,27 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--rater", default=None, help="audit data/labels/<rater>/ as well as the frozen inputs")
     parser.add_argument("--strict", action="store_true", help="exit 1 on a warn as well as on a fail")
     parser.add_argument("--out", type=Path, default=None, metavar="PATH", help="write the audit export as JSON")
+    parser.add_argument(
+        "--prior-export",
+        type=Path,
+        default=None,
+        metavar="PATH",
+        help="an earlier --out export of the same rater: also check the audit log still begins with the events it saw",
+    )
     args = parser.parse_args(argv)
+    if args.prior_export is not None and args.rater is None:
+        parser.error("--prior-export needs --rater")
 
     export = audit(_ROOT, args.rater)
+    if args.prior_export is not None:
+        try:
+            prior = json.loads(args.prior_export.read_text())
+        except (OSError, ValueError) as exc:
+            parser.error(f"--prior-export {args.prior_export}: {exc}")
+        check = prior_export_check(_ROOT, args.rater, prior)
+        export["checks"].append(check)
+        export["summary"][check["status"]] += 1
+        export["prior_export"] = {"events": (prior.get("audit_log") or {}).get("events"), "head": (prior.get("audit_log") or {}).get("head")}
     for check in export["checks"]:
         print(f"{check['status']:>14}  {check['check']}" + (f"  ({check['detail']})" if check["detail"] else ""))
         for problem in check["problems"]:

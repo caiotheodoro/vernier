@@ -94,11 +94,14 @@ every read of a judge artifact turned into an error.
 
 ## Where it goes in the sequence
 
+`docs/R2-RUNBOOK.md` is the operator's step-by-step for the whole study (input check, dry run,
+sessions, one audit export per stage, failure modes). The short form:
+
 After the second rater finishes and before `make inter-rater-v2`:
 
     make check-label-rules
     make r2-audit RATER=<r2>
-    make inter-rater-v2
+    make inter-rater-v2 RATER=<r2>
 
 `scripts/inter_rater_v2.py` is not changed and does not require the audit to have passed. That
 is a gap: the analysis will run on an unattested store. Wiring the audit in as a precondition
