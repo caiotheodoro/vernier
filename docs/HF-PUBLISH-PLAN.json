@@ -1,0 +1,470 @@
+{
+ "built_from_commit": "8244e51aca36db4f721e8b98c305c889a3a05795",
+ "credential_present": false,
+ "observed_at": "2026-11-30T19:03:02Z",
+ "repo_card_digest": "sha256:d36c0ac5d583d26499b9632da89097898356569e30217c9b1e341b026783fe6b",
+ "schema": 1,
+ "stale_figure_errors": [],
+ "targets": {
+  "dataset": {
+   "actions": {
+    "add": [
+     "results/cluster_posthoc.json",
+     "results/net_overcall_posthoc.json"
+    ],
+    "delete": [],
+    "keep": [
+     ".gitattributes"
+    ],
+    "unchanged": [
+     "PRE-REGISTRATION.md",
+     "RUBRIC.md",
+     "data/human_labels.jsonl",
+     "data/membership.jsonl",
+     "results/e2_100k_eval.json",
+     "results/e2_full_n10000.json",
+     "results/e5_full_n2000.json",
+     "results/eval_baseline_comparison.json",
+     "results/h2_design_effect.S10k-S.json",
+     "results/h2_design_effect.S10k-U.json",
+     "results/judge_test_retest.json",
+     "results/rung1_distillation.json"
+    ],
+    "update": [
+     "CONTRACTS.md",
+     "MEASUREMENT_CARD.json",
+     "README.md",
+     "data/gold_judged.jsonl",
+     "data/results.jsonl",
+     "data/stored_labels.jsonl",
+     "results/margin_exploratory.json",
+     "results/wave4_analysis.json"
+    ]
+   },
+   "check_errors": [],
+   "hub": {
+    ".gitattributes": {
+     "git_oid": "99697d89e27b8e23c098c7f6b767097fa8c2927a",
+     "sha256": null,
+     "size": 2623
+    },
+    "CONTRACTS.md": {
+     "git_oid": "bfb3834187e50fa8fb5495c791848bd6115fd736",
+     "sha256": null,
+     "size": 10114
+    },
+    "MEASUREMENT_CARD.json": {
+     "git_oid": "567f95e6de295d4bea50cf658fcf04d5587a26c4",
+     "sha256": null,
+     "size": 14496
+    },
+    "PRE-REGISTRATION.md": {
+     "git_oid": "95e9f76b428f35c15cd3910ca80390b63bbf1f63",
+     "sha256": null,
+     "size": 19872
+    },
+    "README.md": {
+     "git_oid": "ea3bab686dcf86879d5ed50d5c50d640aeda4148",
+     "sha256": null,
+     "size": 8829
+    },
+    "RUBRIC.md": {
+     "git_oid": "577cd553c1449c5f5069b12eedaddab345252ceb",
+     "sha256": null,
+     "size": 7819
+    },
+    "data/gold_judged.jsonl": {
+     "git_oid": "100603aba3f302d9acb5ef227047839f12455941",
+     "sha256": null,
+     "size": 216360
+    },
+    "data/human_labels.jsonl": {
+     "git_oid": "a9ea2965cce61facf912defb0645495b0a8d3325",
+     "sha256": null,
+     "size": 58823
+    },
+    "data/membership.jsonl": {
+     "git_oid": null,
+     "sha256": "ca7fb33c326f3d979e092f66f4a1fb6c60218e99593ca27f046597bf76576057",
+     "size": 27835899
+    },
+    "data/results.jsonl": {
+     "git_oid": "70528879ed62f69a39b666bd5bb4fde1ddc491f7",
+     "sha256": null,
+     "size": 12413
+    },
+    "data/stored_labels.jsonl": {
+     "git_oid": null,
+     "sha256": "6c4241b751b24937deca00ac6b169f0fcb569f722b9599dc9f16900668df5257",
+     "size": 10819200
+    },
+    "results/e2_100k_eval.json": {
+     "git_oid": "167f660b92ee91cd8464826d2ddb35b4ebd93f11",
+     "sha256": null,
+     "size": 2714
+    },
+    "results/e2_full_n10000.json": {
+     "git_oid": "9b6caa6be8fd19ef226aca2a02d321050c02b639",
+     "sha256": null,
+     "size": 1914
+    },
+    "results/e5_full_n2000.json": {
+     "git_oid": "5ee1fbad2125d97888c0b803258d0f2401113b70",
+     "sha256": null,
+     "size": 844
+    },
+    "results/eval_baseline_comparison.json": {
+     "git_oid": "4ded4ae18a103ccd79d29ceb5f858f04053d1e04",
+     "sha256": null,
+     "size": 362
+    },
+    "results/h2_design_effect.S10k-S.json": {
+     "git_oid": "121915ef6148bf8d7375f30cb5f53f732fbc12f4",
+     "sha256": null,
+     "size": 1994
+    },
+    "results/h2_design_effect.S10k-U.json": {
+     "git_oid": "81ca23b786b0515dc84980d3dab9f4a9b15f4bf6",
+     "sha256": null,
+     "size": 1990
+    },
+    "results/judge_test_retest.json": {
+     "git_oid": "3e19774653945394efbf53e9a5dd9f89b5164579",
+     "sha256": null,
+     "size": 7629
+    },
+    "results/margin_exploratory.json": {
+     "git_oid": "8d4160487b0a157dace4114efca447de0964975b",
+     "sha256": null,
+     "size": 15531
+    },
+    "results/rung1_distillation.json": {
+     "git_oid": "69ec9bdb5dcb6068bb529408e79a013d62ba7051",
+     "sha256": null,
+     "size": 440
+    },
+    "results/wave4_analysis.json": {
+     "git_oid": "8c4ce9559d368005ed687e0f566f00caf395e69f",
+     "sha256": null,
+     "size": 10079
+    }
+   },
+   "hub_last_modified": "2026-09-06T02:09:03.000Z",
+   "hub_revision": "31f3fc5d3566a224bbb0f37a98ec9a10af7ba400",
+   "repo_id": "caiotheodoro/vernier",
+   "repo_type": "dataset",
+   "staged": {
+    "CONTRACTS.md": {
+     "git_oid": "86b646bb2a6c1b3883f0c8b62321e41572f84f62",
+     "sha256": "863ece3dd42f671068d21cf79a7772b3de298a4b5cde55c65fb7a71f6e312902",
+     "size": 12500
+    },
+    "MEASUREMENT_CARD.json": {
+     "git_oid": "ca6c6397c191f98c4b224c7457230462ec539460",
+     "sha256": "c809dd19a1b1b349e950cd99c41308c39d6acfdfb854de8b3a2e1c90bffd6a8a",
+     "size": 16060
+    },
+    "PRE-REGISTRATION.md": {
+     "git_oid": "95e9f76b428f35c15cd3910ca80390b63bbf1f63",
+     "sha256": "c16b3c65c0581606e2e2cc10f9fdbbcaee0d1f7c240623388520a0e2402e0797",
+     "size": 19872
+    },
+    "README.md": {
+     "git_oid": "86c7cc97d5941e4de76f12c4a161b4e4e0b8c3e6",
+     "sha256": "e7a44c64d89cac1f447a8b89e567d7edc7a093f9b2969ce514b38ad6b70db392",
+     "size": 7081
+    },
+    "RUBRIC.md": {
+     "git_oid": "577cd553c1449c5f5069b12eedaddab345252ceb",
+     "sha256": "2bd3165ce6e6dc517b137bab056c03b41d659bc65808b4f8e089bf309a729603",
+     "size": 7819
+    },
+    "data/gold_judged.jsonl": {
+     "git_oid": "b246c8c81337c4dc31945efc9867dc3e45796314",
+     "sha256": "9fd1ec53be0a15c59b6c99598a07b251d328368a6a7246a135004e268dd876f5",
+     "size": 231960
+    },
+    "data/human_labels.jsonl": {
+     "git_oid": "a9ea2965cce61facf912defb0645495b0a8d3325",
+     "sha256": "ce2441c0f90d416c7d411c2d537a0aae639494143fb09b3785fbf727e7b581c6",
+     "size": 58823
+    },
+    "data/membership.jsonl": {
+     "git_oid": "e31838883cad9c1b5fa5fa7750b9322c84243575",
+     "sha256": "ca7fb33c326f3d979e092f66f4a1fb6c60218e99593ca27f046597bf76576057",
+     "size": 27835899
+    },
+    "data/results.jsonl": {
+     "git_oid": "4f02a82e19025c1ed7501916b906c18cf281cd24",
+     "sha256": "f10d97a8caa56ca8a3b4aa7f1ad09b48c862ba57bd4b40be4f69f54bbc420a42",
+     "size": 12689
+    },
+    "data/stored_labels.jsonl": {
+     "git_oid": "2ae76c7b44e0d7d624c66b7668ecc0c6d291c066",
+     "sha256": "244cbac80a1fc36403c3b0ddb23d21ed17d12434e41448ae8f571c766455e555",
+     "size": 11583600
+    },
+    "results/cluster_posthoc.json": {
+     "git_oid": "7374f44c88e1d271b0731b1f90783dddc66839c2",
+     "sha256": "4c5254acca7a795a7bff818e028debff93196a103dda27c8532fdfd624c48384",
+     "size": 50014
+    },
+    "results/e2_100k_eval.json": {
+     "git_oid": "167f660b92ee91cd8464826d2ddb35b4ebd93f11",
+     "sha256": "1c1100998cfb4ed02fee1886e854a161514a0ddc6e9535fc641550629ddd9cec",
+     "size": 2714
+    },
+    "results/e2_full_n10000.json": {
+     "git_oid": "9b6caa6be8fd19ef226aca2a02d321050c02b639",
+     "sha256": "dc550e5ef7ce09b1794cbf0dbc85044a226a9d0cc81bb6d1fb1502d3891f86bc",
+     "size": 1914
+    },
+    "results/e5_full_n2000.json": {
+     "git_oid": "5ee1fbad2125d97888c0b803258d0f2401113b70",
+     "sha256": "5a0a6adaa963317a1dfd396e5ce19b6737efaf882b79c68fe666e17f7ee4a7ee",
+     "size": 844
+    },
+    "results/eval_baseline_comparison.json": {
+     "git_oid": "4ded4ae18a103ccd79d29ceb5f858f04053d1e04",
+     "sha256": "6b97b24b0608e81b3b8c0a0706f009341ddeff3010d18a78365de0f17e78eea7",
+     "size": 362
+    },
+    "results/h2_design_effect.S10k-S.json": {
+     "git_oid": "121915ef6148bf8d7375f30cb5f53f732fbc12f4",
+     "sha256": "9269ac23dab1c9278ab9639d7f2943248154da17de4dafe2ee523a247d53c6eb",
+     "size": 1994
+    },
+    "results/h2_design_effect.S10k-U.json": {
+     "git_oid": "81ca23b786b0515dc84980d3dab9f4a9b15f4bf6",
+     "sha256": "0e469961df5a6ac2ef5c85d8f1b9c7b9047b315f70e67abf8c0b7fc1d947d0f8",
+     "size": 1990
+    },
+    "results/judge_test_retest.json": {
+     "git_oid": "3e19774653945394efbf53e9a5dd9f89b5164579",
+     "sha256": "4191d60199a4a41734d155a8e883e0f06884604ce850579b62cd5eb062f3f1a0",
+     "size": 7629
+    },
+    "results/margin_exploratory.json": {
+     "git_oid": "2a13baf2fd87ea11b80b19c99e97f304e07ba18a",
+     "sha256": "54eea61986934ac5733cda1661084c0f43ce83a79c458c49386c008f8f5ca723",
+     "size": 11434
+    },
+    "results/net_overcall_posthoc.json": {
+     "git_oid": "34a19335df28ed3dcc1103f885d3ce7093e8b911",
+     "sha256": "1e3ae6f1236719134af93541dbe6b7e84c98bf537a6a651e45ec67992db2704c",
+     "size": 12577
+    },
+    "results/rung1_distillation.json": {
+     "git_oid": "69ec9bdb5dcb6068bb529408e79a013d62ba7051",
+     "sha256": "5f810d83d940fb8dc05d61a4f1a1916f00ac559fe09d041c2adbf909607f1702",
+     "size": 440
+    },
+    "results/wave4_analysis.json": {
+     "git_oid": "5c94dc79d58563ccfad7925d3b329b9f83c704f9",
+     "sha256": "8fddcc476150125996c6fd2d58d4760f5c0028c6823375174bda4a295bcbe226",
+     "size": 15916
+    }
+   },
+   "url": "https://huggingface.co/datasets/caiotheodoro/vernier"
+  },
+  "model": {
+   "actions": {
+    "add": [],
+    "delete": [],
+    "keep": [
+     ".gitattributes"
+    ],
+    "unchanged": [
+     "README.md",
+     "rung1_distillation.json",
+     "rung1_probe.joblib"
+    ],
+    "update": []
+   },
+   "check_errors": [],
+   "hub": {
+    ".gitattributes": {
+     "git_oid": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+     "sha256": null,
+     "size": 1519
+    },
+    "README.md": {
+     "git_oid": "5dcbde7d06ad36f2b1390abdfe8b6da2a23abac0",
+     "sha256": null,
+     "size": 3217
+    },
+    "rung1_distillation.json": {
+     "git_oid": "69ec9bdb5dcb6068bb529408e79a013d62ba7051",
+     "sha256": null,
+     "size": 440
+    },
+    "rung1_probe.joblib": {
+     "git_oid": null,
+     "sha256": "16228c13a74f0bb6a1f24d9dfba88ad6797c42ebe9c596b8ffe1933db877ed41",
+     "size": 10111
+    }
+   },
+   "hub_last_modified": "2026-09-05T07:51:27.000Z",
+   "hub_revision": "e3e5a498a46a8b4c2411b76c8e61aa6673237c6d",
+   "repo_id": "caiotheodoro/vernier-rung1-probe",
+   "repo_type": "model",
+   "staged": {
+    "README.md": {
+     "git_oid": "5dcbde7d06ad36f2b1390abdfe8b6da2a23abac0",
+     "sha256": "78d5caf2ee4f1462ae6ed5ba864350fa9698e561006831769b8447edb44ca6eb",
+     "size": 3217
+    },
+    "rung1_distillation.json": {
+     "git_oid": "69ec9bdb5dcb6068bb529408e79a013d62ba7051",
+     "sha256": "5f810d83d940fb8dc05d61a4f1a1916f00ac559fe09d041c2adbf909607f1702",
+     "size": 440
+    },
+    "rung1_probe.joblib": {
+     "git_oid": "74e21daa814bacf6a5ca46d95cc3b7a8d991fa2f",
+     "sha256": "16228c13a74f0bb6a1f24d9dfba88ad6797c42ebe9c596b8ffe1933db877ed41",
+     "size": 10111
+    }
+   },
+   "url": "https://huggingface.co/caiotheodoro/vernier-rung1-probe"
+  },
+  "space": {
+   "actions": {
+    "add": [
+     "assets/index-CIJiA9hb.js"
+    ],
+    "delete": [
+     "assets/index-C-P85JSu.js",
+     "assets/index-CxvEzmUg.js",
+     "assets/index-yT0RyvUQ.js"
+    ],
+    "keep": [
+     ".gitattributes"
+    ],
+    "unchanged": [
+     "assets/index-DC8o_Aew.css",
+     "atlas/e10k-256.webp",
+     "data/frames.json",
+     "fonts/GeistMono-Regular.woff2"
+    ],
+    "update": [
+     "README.md",
+     "data/stats.json",
+     "index.html"
+    ]
+   },
+   "check_errors": [],
+   "hub": {
+    ".gitattributes": {
+     "git_oid": "0cba0f34beb241a04956afe0c4dab1d54bd6c256",
+     "sha256": null,
+     "size": 1575
+    },
+    "README.md": {
+     "git_oid": "7f01c7293f14b86bdd2e4a7fa08928d51dd8fd08",
+     "sha256": null,
+     "size": 2848
+    },
+    "assets/index-C-P85JSu.js": {
+     "git_oid": "1828a8bfe74272918e85407628a9898b9b3b8865",
+     "sha256": null,
+     "size": 589279
+    },
+    "assets/index-CxvEzmUg.js": {
+     "git_oid": "b7b1ae6b3eff4a858401e2670a071bf44121f116",
+     "sha256": null,
+     "size": 588753
+    },
+    "assets/index-DC8o_Aew.css": {
+     "git_oid": "d4328aa34349e92b7667237fda3bd717888883ef",
+     "sha256": null,
+     "size": 15098
+    },
+    "assets/index-yT0RyvUQ.js": {
+     "git_oid": "551ae9cca821cf6b5c1e1b499e634ed0965827f8",
+     "sha256": null,
+     "size": 589134
+    },
+    "atlas/e10k-256.webp": {
+     "git_oid": null,
+     "sha256": "3297533f453a9445d07b80e2f512e9d6ef70ec4ece7ffb3fedffd8063a2690d1",
+     "size": 183992
+    },
+    "data/frames.json": {
+     "git_oid": "3bd16e7224327e7ce558640f70efbdb38216f53c",
+     "sha256": null,
+     "size": 229397
+    },
+    "data/stats.json": {
+     "git_oid": "16380b3ba311fe28c16d25ddb93b9200d7bf307d",
+     "sha256": null,
+     "size": 46959
+    },
+    "fonts/GeistMono-Regular.woff2": {
+     "git_oid": "f76e55319e5a8c3b4aa663894943cee68cb1f8a2",
+     "sha256": null,
+     "size": 50356
+    },
+    "index.html": {
+     "git_oid": "701fd0ad5a9bd29c356bdcf3faa8532f9a47116b",
+     "sha256": null,
+     "size": 959
+    }
+   },
+   "hub_last_modified": "2026-09-06T05:09:06.000Z",
+   "hub_revision": "22b871346b0e670c2a93c97bdf7e491246e708a0",
+   "hub_stats": {
+    "card_digest": "sha256:9dce8aba1282caf543a99f56a605a844fbd03f9eadf7cad83cf16bf977db0473",
+    "http_status": 200,
+    "manipulation_ece": 0.0781861666892878,
+    "serves_manipulation_ece": true
+   },
+   "repo_id": "caiotheodoro/vernier",
+   "repo_type": "space",
+   "staged": {
+    "README.md": {
+     "git_oid": "684a2c94d85ae9f10239b5c99a2beead6aff3b5b",
+     "sha256": "276b342c8e6500561dfe86e34f0a0c5cf296ab566fa0e38ecb380393dc2a621a",
+     "size": 2841
+    },
+    "assets/index-CIJiA9hb.js": {
+     "git_oid": "7eb822b747fabfd788ef39ab2ced70b479a7c02f",
+     "sha256": "ba732e6326b10a72653ceaeedd0ae02928ea61f843925dfdc712553189f2cfb5",
+     "size": 589607
+    },
+    "assets/index-DC8o_Aew.css": {
+     "git_oid": "d4328aa34349e92b7667237fda3bd717888883ef",
+     "sha256": "90e92bc3f1b6cff4794c6da33be6c7134d838f49dfe2837c0008eb49c3fbef3e",
+     "size": 15098
+    },
+    "atlas/e10k-256.webp": {
+     "git_oid": "72b5b7ec206b879e3c76e5b5a07246e007314a1a",
+     "sha256": "3297533f453a9445d07b80e2f512e9d6ef70ec4ece7ffb3fedffd8063a2690d1",
+     "size": 183992
+    },
+    "data/frames.json": {
+     "git_oid": "3bd16e7224327e7ce558640f70efbdb38216f53c",
+     "sha256": "dda0ece4bbc39ce9e9067cbb5edb925fa0860bdeddfcf9ed8650dbb800c39a76",
+     "size": 229397
+    },
+    "data/stats.json": {
+     "git_oid": "ba13498aaf2573200f6ac37f0f71e57b9e5d05e5",
+     "sha256": "d7bd99d3ddd44887785bcd13beb3c89b7ccaa6b70536902a8ab2766745ef7e41",
+     "size": 41771
+    },
+    "fonts/GeistMono-Regular.woff2": {
+     "git_oid": "f76e55319e5a8c3b4aa663894943cee68cb1f8a2",
+     "sha256": "e4507fb4fb5f832fbbb6c06aea4206274ba3083007f23fa8cbc0e87a10acf95b",
+     "size": 50356
+    },
+    "index.html": {
+     "git_oid": "9e32538a2c009c2c569f67e64a09e5f87c0e2e94",
+     "sha256": "fe0b136cdfedb951fa163d9f37367b930936b6e109a892f8043a6d3236e2764c",
+     "size": 959
+    }
+   },
+   "url": "https://huggingface.co/spaces/caiotheodoro/vernier"
+  }
+ },
+ "tracked_files_differ_from_commit": false,
+ "uploaded": false
+}

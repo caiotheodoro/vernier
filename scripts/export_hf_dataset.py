@@ -50,6 +50,11 @@ _RESULT_FILES = (
     # and a reader following that citation should find the file rather than a dead path. The
     # filename carries the caveat.
     "margin_exploratory.json",
+    # D115: post hoc, back no card claim, and shipped on D079's reasoning: the writeup and the
+    # paper cite both by path, and `scripts/check_availability.py` already compares the first
+    # with the Hub and found it absent.
+    "cluster_posthoc.json",
+    "net_overcall_posthoc.json",
 )
 
 _DOC_COPIES = {
@@ -102,9 +107,16 @@ def _stored_labels() -> list[dict[str, Any]]:
 
 
 def _membership() -> list[dict[str, Any]]:
+    """One row per frame per sample. A manifest whose records name another sample is a
+    selection from that sample (the `V2-*` manifests of `docs/PREREG-V2.md` repeat `G200-*`
+    records verbatim); copying it would publish those frames twice under the `G200-*` name and
+    overstate each pool (D115)."""
     rows: list[dict[str, Any]] = []
     for path in sorted((_DATA / "membership").glob("*.json")):
-        for raw in json.loads(path.read_text()):
+        records = json.loads(path.read_text())
+        if any(raw["sample"] != path.stem for raw in records):
+            continue
+        for raw in records:
             rows.append(FrameRef.model_validate(raw).model_dump(mode="json"))
     return rows
 
