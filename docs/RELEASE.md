@@ -87,6 +87,43 @@ To check that a bundle really is a given commit, check that commit out and run `
 1. `make validate` and `make release` on the commit to be released, with a clean tree.
 2. GitHub: create the release for the tag and attach the three bundles, `RELEASE_INDEX.json`
    and `SHA256SUMS`.
-3. Hugging Face: extract the dataset and model bundles and push their contents to the
-   respective repositories. `MANIFEST.sha256` may be pushed with them.
+3. Hugging Face: `make space`, then `make hf-plan`, and read `docs/HF-PUBLISH-PLAN.md`; then
+   `HF_TOKEN=... make hf-publish`. See the next section. (The dataset and model bundles hold
+   the same files as the trees the plan stages, plus a `MANIFEST.sha256`.)
 4. Run the check in `AGENTS.md` rule 5 on what was published.
+
+## The Hugging Face repositories: plan first, then publish (D108)
+
+Three Hub repositories are published from this one: the dataset, the model and the Space.
+`scripts/hf_publish.py` stages all three, asks the Hub what each serves now, and writes the
+difference file by file.
+
+| Target | What it does | Network | Writes to the Hub |
+|---|---|---|---|
+| `make hf-plan` | stages `hf/dataset/`, `hf/model/` and reads `space/dist/` plus `space/README.md`; compares each staged file with the Hub's by content; rewrites `docs/HF-PUBLISH-PLAN.json` and its rendering | anonymous GETs | no |
+| `make check-hf-publish` | in `make validate`: the rendering is generated, and the staged dataset, the staged model and the committed Space data pass the correction checks | none | no |
+| `make hf-publish` | builds the plan again and applies it: one commit per repository holding the plan's adds, updates and deletes, then compares again and rewrites the plan | yes | yes, with `HF_TOKEN` |
+
+How a file is compared: the Hub's tree listing gives the git blob id of an ordinary file and
+the SHA-256 of an LFS file. Both are computed from the staged bytes, so nothing is downloaded
+to decide `add`, `update`, `unchanged` or `delete`. `.gitattributes` is the Hub's and is kept.
+
+The correction checks are the reason this is a script and not three `hf upload` lines. They
+refuse a staged tree in which: the manipulation calibration block carries an ECE or is not
+marked as retracted (D097); the dataset card states a manipulation ECE as a number or omits
+the retraction; a `results/` file is not the committed `data/` file; the card cites a result
+file the release omits; the Space's `stats.json` was built from another card; `space/dist/`
+holds data older than `space/public/data/` (D099 was that mistake); or `index.html` names an
+asset that is not staged. With the network, one more: the manipulation ECE the Hub serves at
+that moment must not appear in any staged card or JSON.
+
+`make hf-publish` refuses without `HF_TOKEN`, on any failing check, and when tracked files
+differ from the commit. Each commit names the Hub revision the plan observed as its parent, so
+a Hub repository that moved in between is refused by the Hub rather than overwritten.
+
+Limits. The upload path has run only against a test double (`tests/test_hf_publish.py`); it
+has not been run against the Hub. The plan is one observation and is stale once either side
+moves. The Space's JavaScript bundle is named by a content hash that depends on the node and
+dependency versions used to build it, so a rebuild elsewhere can stage a differently named
+bundle with the same data; the checks hold the data files, not the bundle. Old bundles left on
+the Hub by earlier uploads are listed under `delete`.
