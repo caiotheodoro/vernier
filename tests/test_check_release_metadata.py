@@ -136,12 +136,112 @@ def test_derive_release_reports_an_undeposited_untagged_version(monkeypatch: pyt
     fields = {"version": "paper-v3.0", "doi": "10.5281/zenodo.2"}
     monkeypatch.setattr(check_availability, "_citation_field", lambda name: fields[name])
     release = check_availability.derive_release(
-        {"tags": {"paper-v2.0": "a" * 40}, "main": "b" * 40},
-        {"records": [{"version": "paper-v2.0", "doi": "10.5281/zenodo.2"}]},
+        {
+            "tags": {"paper-v2.0": {"commit": "a" * 40}},
+            "main": "b" * 40,
+            "releases": {"latest_release_tag": "paper-v2.0", "assets": {"paper-v2.0": {"uploaded": []}}},
+        },
+        {
+            "concept_doi": "10.5281/zenodo.1",
+            "records": [{"version": "paper-v2.0", "doi": "10.5281/zenodo.2", "record_id": "2", "files": []}],
+            "doi_resolution": {"10.5281/zenodo.1": {"http_status": 200, "record_id": "2"}},
+        },
         {"dataset": {"card_digest": "x", "files": {"f": {"identical": False, "on_hub": True}}}, "repo_card_digest": "y", "space": {}},
+        {
+            "commit": "c" * 40,
+            "commits_ahead_of_version_tag": None,
+            "commits_ahead_of_github_main": None,
+            "github_branches_containing_commit": None,
+            "paper_files_changed_since_version_tag": None,
+        },
     )
+    assert release["checkout_is_version_tag"] is None
+    assert release["paper_source_is_version_tag_source"] is None
+    assert release["version_tag_has_uploaded_assets"] is None
+    assert release["concept_doi_resolves_to_version"] == "paper-v2.0"
     assert release["citation_version_is_deposited"] is False
     assert release["version_tag_on_github"] is False
     assert release["latest_deposited_version"] == "paper-v2.0"
     assert release["hub_dataset_card_is_repo_card"] is False
     assert release["hub_dataset_files_differ"] == ["f"]
+
+
+def test_snapshot_records_where_the_checkout_stands() -> None:
+    snapshot = json.loads((_ROOT / "docs/AVAILABILITY.json").read_text())
+    assert snapshot["schema"] == 2
+    assert snapshot["checkout"]["commit"] == snapshot["compared_against_commit"]
+    assert set(snapshot["zenodo"]["doi_resolution"]) == {
+        snapshot["zenodo"]["concept_doi"],
+        *(r["doi"] for r in snapshot["zenodo"]["records"]),
+    }
+    assert set(snapshot["github"]["releases"]["assets"]) == set(snapshot["github"]["tags"])
+
+
+def test_schema_1_snapshot_fails(root: Path) -> None:
+    snapshot = json.loads((root / "docs/AVAILABILITY.json").read_text())
+    snapshot["schema"] = 1
+    (root / "docs/AVAILABILITY.json").write_text(json.dumps(snapshot))
+    assert any("predates schema 2" in e for e in _errors(root, crm.check_checkout_against_tag))
+
+
+def _set_paper_same(root: Path, same: bool | None) -> None:
+    snapshot = json.loads((root / "docs/AVAILABILITY.json").read_text())
+    snapshot["release"]["paper_source_is_version_tag_source"] = same
+    (root / "docs/AVAILABILITY.json").write_text(json.dumps(snapshot))
+
+
+def test_checkout_ahead_of_tag_must_be_said(root: Path) -> None:
+    _set_paper_same(root, False)
+    assert _errors(root, crm.check_checkout_against_tag) == []
+    text = (root / "llms.txt").read_text()
+    assert crm._AHEAD_OF_TAG.search(text)
+    (root / "llms.txt").write_text(crm._AHEAD_OF_TAG.sub("level with the tag", text))
+    errors = _errors(root, crm.check_checkout_against_tag)
+    assert len(errors) == 1 and "llms.txt" in errors[0] and "ahead of" in errors[0]
+
+
+def test_ahead_of_tag_claim_fails_when_paper_is_the_tagged_one(root: Path) -> None:
+    _set_paper_same(root, True)
+    errors = _errors(root, crm.check_checkout_against_tag)
+    assert {e.split(" ", 1)[0] for e in errors} == {"README.md", "llms.txt", "AGENTS.md", "docs/REPRODUCTION.md"}
+
+
+def test_undeterminable_checkout_is_not_held(root: Path) -> None:
+    _set_paper_same(root, None)
+    assert _errors(root, crm.check_checkout_against_tag) == []
+
+
+def test_release_asset_parser_ignores_generated_archives() -> None:
+    html = (
+        '<a href="/caiotheodoro/vernier/releases/download/paper-v9.9/vernier.pdf">pdf</a>'
+        '<a href="/caiotheodoro/vernier/releases/download/paper-v9.9/SHA256SUMS">sums</a>'
+        '<a href="/caiotheodoro/vernier/archive/refs/tags/paper-v9.9.zip">zip</a>'
+        '<a href="/caiotheodoro/vernier/releases/download/paper-v1.0/other.pdf">other tag</a>'
+    )
+    assert check_availability.parse_release_assets(html, "paper-v9.9") == ["SHA256SUMS", "vernier.pdf"]
+    assert check_availability.parse_release_assets(html, "paper-v2.1") == []
+
+
+def test_assets_are_matched_to_the_deposit_of_their_own_version() -> None:
+    def asset(md5: str) -> dict[str, object]:
+        return {"uploaded": [{"name": "p.pdf", "md5": md5}]}
+
+    github = {"releases": {"assets": {"a": asset("11"), "b": asset("11"), "c": asset("33"), "d": {"uploaded": []}}}}
+    zenodo = {
+        "records": [
+            {"version": "a", "files": [{"checksum": "md5:11"}]},
+            {"version": "b", "files": [{"checksum": "md5:22"}]},
+        ]
+    }
+    assert check_availability._assets_matching_zenodo(github, zenodo) == {"a": True, "b": False, "c": None}
+
+
+def test_render_says_not_determinable_for_a_shallow_clone() -> None:
+    snapshot = json.loads((_ROOT / "docs/AVAILABILITY.json").read_text())
+    snapshot["checkout"].update(
+        shallow_clone=True, commits_ahead_of_version_tag=None, github_branches_containing_commit=None
+    )
+    snapshot["release"]["checkout_commits_ahead_of_version_tag"] = None
+    rendered = check_availability.render(snapshot)
+    assert "The clone was shallow" in rendered
+    assert "| Commits ahead of that tag | not determinable from this clone |" in rendered

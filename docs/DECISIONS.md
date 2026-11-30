@@ -3810,3 +3810,29 @@ D105 and D107 left one question for the owner: should H6 be re-run on all primar
 
 **Reversal.** `git revert`. Removing `check-hf-publish` from `validate` returns the gate to D107's. The two added result files leave the dataset release by deleting their lines from `_RESULT_FILES`.
 
+
+---
+
+## D116 — Availability snapshot refreshed on the integrated branch; it now records where the checkout stands against the tag and `main`, the GitHub release assets, and DOI resolution (2026-11-30 UTC)
+
+**What was wrong.** D106's snapshot was taken at the `paper-v2.1` tag commit and answered one question about GitHub: whether `main` contains the tag. The integration (D107) then added commits after the tag, and several of them change `paper/`. The version name, the date in `CITATION.cff` and the tag did not move. `README.md` said `make paper` "builds `paper-v2.1`", `llms.txt` said "the paper source in this repository is paper-v2.1", and `docs/REPRODUCTION.md` called it "the version this checkout builds". Each was true at the tag and is not true of this branch: the paper built here carries that name and is a different document from the tagged one. Nothing recorded this, and the gate could not see it, because the snapshot had no field for the checkout.
+
+Two smaller gaps. `docs/RELEASE.md` tells the owner to attach bundles to a GitHub release, and nothing observed what is attached to any release now. And the concept DOI was described as resolving to the latest deposit without anything checking which record that is.
+
+**What was built.** `scripts/check_availability.py` writes schema 2:
+
+1. A `checkout` block, from git alone: whether the checkout contains the version tag and GitHub `main`, how many commits it is ahead of each, which GitHub branches contain its commit, and which files under `paper/` and which of `CITATION.cff` and `.zenodo.json` differ from the tag. In a shallow clone, or where a commit GitHub names is not in the clone, the field is null and renders as not determinable; no count is taken over a truncated history.
+2. GitHub release assets per tag, read from the public release pages, each downloaded and hashed, and compared by MD5 with the file Zenodo lists for that version. Also the tag `releases/latest` resolves to.
+3. The record each DOI resolves to through `doi.org`, the concept DOI included.
+
+Branch names are not stored, only their number: the list changes with every working branch and would make the snapshot churn.
+
+`scripts/check_release_metadata.py` gains a seventh check. Where the snapshot found `paper/` different from the tag's, `README.md`, `llms.txt`, `AGENTS.md` and `docs/REPRODUCTION.md` must say the checkout is ahead of the tag wherever they name the version; where it found them identical, they must not. Where git can be asked, the snapshot's answer is compared with git's, so a paper edit after a snapshot of a clean tag fails until the snapshot is retaken. A schema 1 snapshot fails. `tests/test_check_release_metadata.py` breaks each case in a scratch copy and tests the release-page parser on fixture HTML.
+
+**What the snapshot says and this entry does not repeat.** Every value is in `docs/AVAILABILITY.md`, dated. In words: the current version is still not deposited and its tag has no uploaded release file; `releases/latest` and the concept DOI both point at the previous version; the two earlier tags each have one uploaded PDF, byte-identical to that version's Zenodo file; the checkout contains both the tag and `main` and is ahead of both; `paper/` differs from the tag; every Hub difference D106 recorded is unchanged. The three documents above and `AGENTS.md` were reworded to match, and `docs/HANDOFF.md` and `docs/RELEASE.md` point at the snapshot.
+
+**What was not done.** Nothing was deposited, tagged, released, merged to `main` or republished. The version was not renamed: that touches the paper's first line, its date and `SOURCE_DATE_EPOCH`, and it is the owner's choice between two honest options. Deposit the tag commit's build as `paper-v2.1`; or give this branch's amended paper a new version name, date and tag and deposit that. Depositing this branch's build under the existing name would leave a tag and a deposit that share a version and differ in content.
+
+**Limits.** The REST API was rate-limited for anonymous requests from the address the probe ran on, so releases are read from the HTML release pages. That shows which files are uploaded. It cannot tell a release with nothing uploaded from a bare tag, and a change in GitHub's markup would read as "no files" rather than as an error; the parser has a fixture test, not a guarantee. The Zenodo comparison is MD5 because that is the checksum Zenodo publishes. The snapshot's commit is the parent of the commit that carries it, as before.
+
+**What would reverse this.** A deposit, a release, a tag or a push to `main`: run `make availability` and reword what the gate names. If the checkout is brought back to a tag, the "ahead of the tag" sentences have to go, and the gate says so.

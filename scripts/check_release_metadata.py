@@ -19,6 +19,9 @@ What it holds, and to what:
    another version's DOI without saying so.
 5. Every `make` target in a fenced block of `docs/REPRODUCTION.md` exists and is not a
    `$(NOT_YET)` stub, and every repository path the release documents put in backticks exists.
+6. Where the snapshot found `paper/` different from the version tag's, every release document
+   naming the version says the checkout is ahead of that tag; where git can be asked, the
+   snapshot's answer is compared with git's (D116).
 
 What it does not hold: whether the snapshot is still true. That needs the network
 (`make availability`), and a snapshot is a dated observation by design.
@@ -28,6 +31,7 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
@@ -59,6 +63,7 @@ _FENCE = re.compile(r"^```[^\n]*\n(.*?)^```", re.MULTILINE | re.DOTALL)
 _MAKE_CALL = re.compile(r"^\s*make\s+([a-z0-9-]+)", re.MULTILINE)
 _TARGET = re.compile(r"^([a-z0-9-]+):[^\n]*\n((?:\t[^\n]*\n)*)", re.MULTILINE)
 _REPO_PATH = re.compile(r"`((?:data|scripts|docs|paper|src|tests|space|cloud|eval)/[A-Za-z0-9_./-]*)`")
+_AHEAD_OF_TAG = re.compile(r"ahead\s+of\s+the\s+`?paper-v[0-9.]+`?\s+tag", re.IGNORECASE)
 _NOT_DEPOSITED = re.compile(r"not\s+(?:yet\s+)?deposited|no\s+deposit", re.IGNORECASE)
 
 
@@ -175,6 +180,56 @@ def check_dois(errors: list[str], root: Path) -> None:
             errors.append(f"{rel} gives {doi} without saying it is the deposit of {by_doi[doi]}")
 
 
+def _paper_differs_from_tag(root: Path, tag_commit: str) -> bool | None:
+    """Whether `paper/` in this working tree differs from the tag commit; None if git cannot say."""
+    if not (root / ".git").exists():
+        return None
+    has = subprocess.run(
+        ["git", "cat-file", "-e", f"{tag_commit}^{{commit}}"], cwd=root, capture_output=True, check=False
+    )
+    if has.returncode != 0:
+        return None
+    done = subprocess.run(
+        ["git", "diff", "--name-only", tag_commit, "--", "paper"], cwd=root, capture_output=True, text=True, check=False
+    )
+    return bool(done.stdout.strip()) if done.returncode == 0 else None
+
+
+def check_checkout_against_tag(errors: list[str], root: Path) -> None:
+    """A checkout that has moved past its version tag must say so wherever it names the version (D116)."""
+    snapshot = json.loads((root / "docs/AVAILABILITY.json").read_text())
+    if snapshot.get("schema", 1) < 2:
+        errors.append("docs/AVAILABILITY.json predates schema 2 and does not say where the checkout stands: run `make availability`")
+        return
+    release = snapshot["release"]
+    version, same = release["citation_version"], release["paper_source_is_version_tag_source"]
+    tag_commit = release["version_tag_commit"]
+    if tag_commit and same is not None:
+        differs = _paper_differs_from_tag(root, tag_commit)
+        if differs is not None and differs == same:
+            errors.append(
+                f"docs/AVAILABILITY.json says paper/ {'is' if same else 'is not'} the {version} tag's and "
+                "git says otherwise: run `make availability`"
+            )
+    if same is None:
+        return
+    for rel in RELEASE_DOCS:
+        text = (root / rel).read_text()
+        if rel in (".zenodo.json", "CITATION.cff") or version not in text:
+            continue  # both are deposit metadata: they describe a version, not this checkout
+        said = bool(_AHEAD_OF_TAG.search(text))
+        if not same and not said:
+            errors.append(
+                f"{rel} names {version} and never says this checkout is ahead of the {version} tag "
+                "(docs/AVAILABILITY.json: paper/ differs from the tagged source)"
+            )
+        if same and said:
+            errors.append(
+                f"{rel} says this checkout is ahead of a version tag; docs/AVAILABILITY.json found paper/ "
+                f"identical to the {version} tag's"
+            )
+
+
 def make_targets(makefile: str) -> dict[str, bool]:
     """Target name -> whether its recipe does something (False for a `$(NOT_YET)` stub)."""
     return {m.group(1): "$(NOT_YET)" not in m.group(2) for m in _TARGET.finditer(makefile)}
@@ -204,6 +259,7 @@ CHECKS = (
     check_citation_matches_zenodo,
     check_paper_matches_citation,
     check_dois,
+    check_checkout_against_tag,
     check_reproduction_commands,
     check_paths,
 )

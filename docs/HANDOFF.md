@@ -128,7 +128,11 @@ current.
    reads "no" (deposit, `main`, the `prereg-v2` tag, the Hub copies), then `make availability`
    to record the result. `CITATION.cff` and
    `.zenodo.json` already carry `paper-v2.1` and 2026-11-30; nothing is deposited under that
-   version yet, and the DOI in `CITATION.cff` is still v2.0's.
+   version yet, and the DOI in `CITATION.cff` is still v2.0's. **Decide first which paper is
+   released (D116):** either deposit the build of the `paper-v2.1` tag commit as it stands,
+   or give the amended paper on this branch its own version name, date and tag and deposit
+   that. Depositing this branch's build under the existing tag's name would put two different
+   documents behind one version.
 4. **When the second rater is done:** `make check-label-rules`, then `make inter-rater-v2`
    (`scripts/inter_rater_v2.py`, added in the same sprint as this header; confirm it is
    committed before relying on the target), then a decision entry with the R2-G1, R2-G2 and,

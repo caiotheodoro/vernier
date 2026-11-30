@@ -92,6 +92,11 @@ To check that a bundle really is a given commit, check that commit out and run `
 
 ## Publishing (manual, not done by any target)
 
+What is already published is observed, not remembered: `docs/AVAILABILITY.md` (`make
+availability`, dated) lists the files uploaded to each tag's GitHub release, whether each is
+the file Zenodo holds for that version, and how far the checkout is from the version tag.
+Read it before step 2, and re-run it after step 3 (`docs/DECISIONS.md` D116).
+
 1. `make validate` and `make release` on the commit to be released, with a clean tree. That
    commit is a stamp commit: after the last content commit, run `make paper-tables` and commit
    `paper/generated/provenance.tex` alone. `make paper` may be run before `make release`.
