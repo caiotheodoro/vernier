@@ -10,7 +10,7 @@
 .PHONY: help effective-n survey sample replicate judge human-labels agreement prompt-sweep check-stale-prose hf-dataset hf-model space space-data space-stats space-thumbs lock \
         domain-bias distil calibrate probe card validate privacy-gate \
         test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures margin paper paper-tables install-hooks \
-        cluster-posthoc inter-rater-v2
+        cluster-posthoc net-overcall inter-rater-v2
 
 NOT_YET = @echo "not yet implemented -- see docs/HANDOFF.md for which wave lands this" >&2 && exit 1
 PASS ?= primary
@@ -97,6 +97,9 @@ margin: ## EXPLORATORY (D079): gold-corrected margin between corpora, vs the pub
 
 cluster-posthoc: ## Post-hoc cluster analyses (D091/D092): exact ANOVA ICCs, factory clustering, evaluation cluster sensitivity
 	python3 scripts/cluster_posthoc.py
+
+net-overcall: ## Post hoc (D103): exact paired McNemar test of net over-calling per judge, task, corpus and batch
+	python3 scripts/net_overcall_posthoc.py
 
 inter-rater-v2: ## docs/PREREG-V2.md R2-G1/R2-G2: inter-rater agreement and error direction against the second rater
 	python3 scripts/inter_rater_v2.py
