@@ -3636,7 +3636,7 @@ Nine branches were cut from the same commit of `sprint/v21-v30-refinement` and m
 
 **Reversal.** Each branch is one merge commit and can be reverted alone, except that reverting D103's leaves the paper's `\vernierNet…` macros undefined.
 
-## D108 — The paper is packaged as a standalone source archive; two layout defects fixed, no figure changed (2026-11-30 UTC)
+## D112 — The paper is packaged as a standalone source archive; two layout defects fixed, no figure changed (2026-11-30 UTC)
 
 The integrated paper was built and every page read. This entry types no result: no measurement, frozen file, committed label or result file changed, and no claim in the paper was reworded.
 

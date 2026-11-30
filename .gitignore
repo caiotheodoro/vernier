@@ -103,5 +103,5 @@ paper/*.bbl
 paper/*.blg
 paper/*.log
 paper/*.out
-# the standalone source archive and its record (scripts/build_paper_source.py, D108)
+# the standalone source archive and its record (scripts/build_paper_source.py, D112)
 paper/dist/

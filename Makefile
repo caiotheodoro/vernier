@@ -94,7 +94,7 @@ paper-tables:  ## Regenerate the paper's LaTeX tables from the committed result 
 paper: paper-tables  ## Build paper/vernier.pdf with tectonic (not part of validate; needs tectonic)
 	cd paper && SOURCE_DATE_EPOCH=1795996800 tectonic -X compile --keep-logs vernier.tex  # fixed epoch (2026-11-30 00:00 UTC, the \date): the PDF is byte-reproducible from a given source. --keep-logs leaves vernier.log for the overfull-box test (D100)
 
-paper-source:  ## Package paper/ as a standalone TeX source archive under paper/dist/ and compile it outside the repository (D108; needs tectonic). Uploads nothing.
+paper-source:  ## Package paper/ as a standalone TeX source archive under paper/dist/ and compile it outside the repository (D112; needs tectonic). Uploads nothing.
 	python3 scripts/build_paper_source.py
 
 coverage-accounting: ## Offline: docs/COVERAGE-ACCOUNTING.md and data/coverage_accounting.json still equal a fresh run over the committed records.

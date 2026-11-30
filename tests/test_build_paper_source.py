@@ -1,5 +1,5 @@
 """`scripts/build_paper_source.py` -- the standalone paper archive is closed over its own files,
-refuses a stale build stamp, and does not verify once a member is changed (D108)."""
+refuses a stale build stamp, and does not verify once a member is changed (D112)."""
 
 from __future__ import annotations
 

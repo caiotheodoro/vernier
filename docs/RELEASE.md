@@ -84,7 +84,7 @@ To check that a bundle really is a given commit, check that commit out and run `
 
 ## The paper's source archive
 
-`make paper-source` (`scripts/build_paper_source.py`, D108) packages `paper/` on its own, apart from the release bundle: the TeX source, `refs.bib`, the compiled `vernier.bbl`, the generated tables, a `00README.txt` and a `MANIFEST.sha256`, written to `paper/dist/` (gitignored) with the PDF and a `PAPER_SOURCE.json` record. It needs `tectonic`, and uses `pdflatex` as a second engine when it is installed. It refuses a dirty `paper/`, a stale generated table or build stamp, a file the source reads that is not in the archive, and a compile with an undefined reference or a box more than five points too wide. `python3 scripts/build_paper_source.py --verify FILE` unpacks an archive, re-hashes it against its manifest and record, and recompiles it. It uploads nothing.
+`make paper-source` (`scripts/build_paper_source.py`, D112) packages `paper/` on its own, apart from the release bundle: the TeX source, `refs.bib`, the compiled `vernier.bbl`, the generated tables, a `00README.txt` and a `MANIFEST.sha256`, written to `paper/dist/` (gitignored) with the PDF and a `PAPER_SOURCE.json` record. It needs `tectonic`, and uses `pdflatex` as a second engine when it is installed. It refuses a dirty `paper/`, a stale generated table or build stamp, a file the source reads that is not in the archive, and a compile with an undefined reference or a box more than five points too wide. `python3 scripts/build_paper_source.py --verify FILE` unpacks an archive, re-hashes it against its manifest and record, and recompiles it. It uploads nothing.
 
 ## Publishing (manual, not done by any target)
 
