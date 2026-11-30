@@ -51,6 +51,39 @@ _BARE_ASSIGNMENT_SUFFIXES = (".env", ".sh", ".yml", ".yaml", ".toml", ".cfg", ".
 # needed a waiver. An entry is a published statement that a secret-shaped string is not one.
 ALLOWLIST: dict[tuple[str, str, str], str] = {}
 
+
+@dataclass(frozen=True)
+class HistoryWaiver:
+    """One finding in one exact blob that is published as not being a credential.
+
+    Narrower than `ALLOWLIST` on purpose: the key is the full blob id and the entry also pins
+    the blob's SHA-256, so it covers that byte sequence and nothing else. The same string at
+    the same path in any other blob, a second finding in the waived blob, or the waived blob
+    in the work tree is still refused. `--no-waivers` ignores the table.
+    """
+
+    rule: str
+    line: int
+    digest: str
+    blob_sha256: str
+    reason: str
+
+
+# Full blob id -> waiver. Applied by `--history` only; every use is printed.
+HISTORY_WAIVERS: dict[str, HistoryWaiver] = {
+    "6369911b794d47a14b1fc47b3594b9a0767d5f87": HistoryWaiver(
+        rule="private-key-block",
+        line=219,
+        digest="03d104c669e3",
+        blob_sha256="9377338bfcb54af7ef010d0b4b0d5f49fab0beae1658e0eafef08109efd7c933",
+        reason=(
+            "tests/test_build_release.py at 3b50d50 on hillclimb/w1/vernier-artifact-release: a "
+            "key header with no key under it, a negative fixture for the release gate. Split "
+            "in 6fc2a3a; never in this branch's history (D107, D108)."
+        ),
+    ),
+}
+
 _BINARY_SNIFF = 8192
 
 
@@ -60,6 +93,7 @@ class Finding:
     where: str  # "path:line" for the work tree, "blob <sha> (path):line" for history
     path: str
     digest: str
+    line: int = 0
 
     def render(self) -> str:
         return f"{self.rule}: {self.where} (match digest {self.digest})"
@@ -85,7 +119,7 @@ def scan_text(text: str, path: str, where: str | None = None) -> Iterator[Findin
                 digest = _digest(secret)
                 if (rule, path, digest) in ALLOWLIST:
                     continue
-                yield Finding(rule, f"{where or path}:{number}", path, digest)
+                yield Finding(rule, f"{where or path}:{number}", path, digest, number)
 
 
 def _is_placeholder(value: str) -> bool:
@@ -159,9 +193,23 @@ def _cat_blobs(root: Path, shas: Iterable[str]) -> Iterator[tuple[str, bytes]]:
         proc.wait()
 
 
-def scan_history(root: Path) -> tuple[list[Finding], int]:
+def _waived(sha: str, data: bytes, finding: Finding, waivers: dict[str, HistoryWaiver]) -> bool:
+    waiver = waivers.get(sha)
+    return (
+        waiver is not None
+        and (finding.rule, finding.line, finding.digest) == (waiver.rule, waiver.line, waiver.digest)
+        and hashlib.sha256(data).hexdigest() == waiver.blob_sha256
+    )
+
+
+def scan_history(
+    root: Path, waivers: dict[str, HistoryWaiver] | None = None
+) -> tuple[list[Finding], int, list[Finding]]:
+    """Findings, text blobs scanned, and the findings a waiver in `waivers` covered."""
+    waivers = waivers or {}
     blobs = _history_blobs(root)
     findings: list[Finding] = []
+    waived: list[Finding] = []
     scanned = 0
     for sha, data in _cat_blobs(root, blobs):
         if _is_binary(data):
@@ -169,8 +217,14 @@ def scan_history(root: Path) -> tuple[list[Finding], int]:
         scanned += 1
         path = blobs[sha]
         text = data.decode("utf-8", errors="replace")
-        findings.extend(scan_text(text, path, where=f"blob {sha[:12]} ({path})"))
-    return findings, scanned
+        for finding in scan_text(text, path, where=f"blob {sha[:12]} ({path})"):
+            (waived if _waived(sha, data, finding, waivers) else findings).append(finding)
+    return findings, scanned, waived
+
+
+def _full_sha(finding: Finding) -> str:
+    prefix = finding.where.split()[1]
+    return next(sha for sha in HISTORY_WAIVERS if sha.startswith(prefix))
 
 
 def is_shallow(root: Path) -> bool:
@@ -181,6 +235,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", type=Path, default=_REPO_ROOT)
     parser.add_argument("--history", action="store_true", help="also scan every blob any ref reaches")
+    parser.add_argument("--no-waivers", action="store_true", help="ignore HISTORY_WAIVERS: report every finding")
     args = parser.parse_args(argv)
     root = args.root.resolve()
     try:
@@ -190,8 +245,10 @@ def main(argv: list[str] | None = None) -> int:
             if is_shallow(root):
                 print("secret-scan: REFUSING, --history in a shallow clone scans nothing it claims to.", file=sys.stderr)
                 return 2
-            past, n_blobs = scan_history(root)
+            past, n_blobs, waived = scan_history(root, {} if args.no_waivers else HISTORY_WAIVERS)
             print(f"secret-scan: {n_blobs} text blobs in history scanned.")
+            for finding in waived:
+                print(f"secret-scan: WAIVED {finding.render()}: {HISTORY_WAIVERS[_full_sha(finding)].reason}")
             seen = {(f.rule, f.digest) for f in findings}
             findings.extend(f for f in past if (f.rule, f.digest) not in seen)
     except RuntimeError as exc:
