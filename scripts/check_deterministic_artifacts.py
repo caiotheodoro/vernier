@@ -54,6 +54,11 @@ GENERATORS: tuple[Generator, ...] = (
         ("scripts/h6_negative_diagnostics.py",),
         ("data/h6_negative_diagnostics.json", "docs/H6-NEGATIVE-DIAGNOSTICS.md"),
     ),
+    Generator(
+        "uncertainty",
+        ("scripts/uncertainty_sensitivity.py",),
+        ("data/uncertainty_sensitivity.json", "docs/UNCERTAINTY-SENSITIVITY.md"),
+    ),
     # emit_card exits 1 when the card's verdict is NOT_VERIFIED, which is the committed verdict;
     # the exit code is the verdict, not a failure to write. Both are accepted; the bytes decide.
     Generator("card", ("scripts/emit_card.py",), ("MEASUREMENT_CARD.json",), ok_exit_codes=(0, 1)),
