@@ -42,8 +42,8 @@ def _reference(table: list[list[int]], unl_pos: int, big_n: int) -> tuple[float,
     ],
 )
 def test_count_arithmetic_is_the_estimators(table: list[list[int]], unl_pos: int, big_n: int) -> None:
-    cells = [np.array([float(v)]) for row in table for v in row]
-    theta, se = cov.ppi_from_counts(*cells, np.array([float(unl_pos)]), big_n)
+    a, b, c, d = (np.array([float(v)]) for row in table for v in row)
+    theta, se = cov.ppi_from_counts(a, b, c, d, np.array([float(unl_pos)]), big_n)
     ref_theta, ref_se = _reference(table, unl_pos, big_n)
     assert float(theta[0]) == pytest.approx(ref_theta, abs=1e-12)
     assert float(se[0]) == pytest.approx(ref_se, abs=1e-9)

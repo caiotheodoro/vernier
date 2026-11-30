@@ -73,6 +73,7 @@ import margin_analysis as ma  # noqa: E402
 from cluster_posthoc import canonicalise  # noqa: E402
 
 from vernier.agreement.core import _LABEL_FIELD, _RESPONSE_FIELD  # noqa: E402
+from vernier.sampling.membership import load_membership  # noqa: E402
 
 _OUT_PATH = _ROOT / "data" / "ppi_coverage_posthoc.json"
 _MARGIN_PATH = _ROOT / "data" / "margin_exploratory.json"
@@ -205,7 +206,7 @@ def observed_tables() -> dict[str, dict[str, dict[str, dict[str, Any]]]]:
     primary = ma._load_labels()
     out: dict[str, dict[str, dict[str, dict[str, Any]]]] = {a: {} for a in JUDGE_ARMS}
     for sample in ma._SAMPLES:
-        ids = {f.frame_id for f in ma.load_membership(sample, ma._MEMBERSHIP_ROOT)}
+        ids = {f.frame_id for f in load_membership(sample, ma._MEMBERSHIP_ROOT)}
         gold = [lab for lab in primary if lab.frame_id in ids]
         gold_ids = {lab.frame_id for lab in gold}
         pools = {"open_judge_gold_pool": ma._load_judged(sample), "vendor_full_arm": ma._vendor_full_arm(sample, gold)}
@@ -231,8 +232,8 @@ def observed_tables() -> dict[str, dict[str, dict[str, dict[str, Any]]]]:
 
 def _observed_estimate(cell: dict[str, Any]) -> tuple[float, float]:
     (n00, n01), (n10, n11) = cell["table_judge_by_rater"]
-    arr = [np.array([float(v)]) for v in (n00, n01, n10, n11)]
-    theta, se = ppi_from_counts(*arr, np.array([float(cell["unlabelled_judge_positive"])]), cell["n_unlabelled"])
+    a, b, c, d = (np.array([float(v)]) for v in (n00, n01, n10, n11))
+    theta, se = ppi_from_counts(a, b, c, d, np.array([float(cell["unlabelled_judge_positive"])]), cell["n_unlabelled"])
     return float(theta[0]), float(se[0])
 
 
