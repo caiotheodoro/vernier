@@ -119,9 +119,10 @@ committed `data/rung1_distillation.json` was produced on the first-batch gold sp
 (`docs/DECISIONS.md` D061, D099). Since D105 `make distil` passes `--first-n-gold 93` and
 rewrites that file with the committed bytes. `make distil DISTIL_ARGS=` reads every committed
 primary label, including the batch added under D085, and writes a different
-calibration/evaluation split and different abstention-cascade fields. That second run is not a
-result of this project: it is not registered, not reviewed, and not what any document cites
-(D105, D106). To check the committed H6 record without retraining, run
+calibration/evaluation split and different abstention-cascade fields. That second run is not
+registered and does not replace the record (D105, D106). What it gives is reported as a
+post-hoc diagnostic in `docs/H6-ALL-LABELS-POSTHOC.md` (`make h6-all-labels`, offline, D114),
+which reads the record and never writes it. To check the committed H6 record without retraining, run
 `python3 scripts/h6_a8_audit.py`, which reproduces the committed probe's per-frame predictions
 and refuses to write unless the reproduced fidelity equals the committed one (D099). After
 either form of `make distil`, restore `data/rung1_probe.joblib`, which does not refit byte for

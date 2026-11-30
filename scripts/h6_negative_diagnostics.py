@@ -521,8 +521,9 @@ def build(
             "Whether the pinned DINOv3 backbone, a larger backbone, more than 600 training "
             "labels or a non-linear head would do better: none was run.",
             "The manipulation task: the committed probe predicts hand count only.",
-            "The 60 gold labels added under docs/DECISIONS.md D085: no probe prediction "
-            "exists for them, and producing one needs the evaluation parquets and the backbone.",
+            "The 60 gold labels added under docs/DECISIONS.md D085: they are not part of "
+            "the registered run and are not used here. The post-hoc all-label diagnostic "
+            "is a separate file, data/h6_all_labels_posthoc.json.",
             "The teacher's own agreement with human gold on these frames: no stored vendor "
             "label exists for a gold frame in data/rung1_stored_labels.json.",
             "Cluster-robust intervals: the frames carry no participant id.",

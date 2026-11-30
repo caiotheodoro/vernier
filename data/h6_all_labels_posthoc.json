@@ -1,0 +1,476 @@
+{
+  "estimand": "post_hoc_diagnostic",
+  "registered": false,
+  "why_post_hoc": "docs/PRE-REGISTRATION.md registers H6 once, and the run that answered it used the 93 primary labels held at the time (docs/DECISIONS.md D061). The 60 labels D085 added were collected after that verdict was known, and this computation was specified after both. It is reported beside the registered record and does not replace, amend or re-test it.",
+  "registered_record": {
+    "path": "data/rung1_distillation.json",
+    "sha256": "5f810d83d940fb8dc05d61a4f1a1916f00ac559fe09d041c2adbf909607f1702",
+    "sha256_equals_pinned": true,
+    "n_gold": 93,
+    "n_calibration_gold": 46,
+    "n_eval_gold": 47,
+    "floor_reached": false,
+    "holds": false,
+    "replayed_through_abstention_cascade": true,
+    "n_registered_frames_with_identical_prediction_and_confidence": 93
+  },
+  "inputs": {
+    "predictions": "data/h6_all_labels_predictions.json",
+    "probe_path": "data/rung1_probe.joblib",
+    "probe_sha256": "16228c13a74f0bb6a1f24d9dfba88ad6797c42ebe9c596b8ffe1933db877ed41",
+    "backbone": "facebook/dinov2-small",
+    "retrained": false,
+    "why_no_retraining_is_needed": "The probe's training frames are a seeded draw from the stored vendor labels and never read human gold, so an all-label run refits on the same frames; only the gold handed to the cascade differs.",
+    "target_floor": 0.8,
+    "target_coverage": 0.7,
+    "wilson_confidence_level": 0.95,
+    "task": "hand count, ternary (0, 1, 2 hands visible)",
+    "n_primary_labels": 153,
+    "n_gold_used": 153
+  },
+  "all_labels_run": {
+    "what": "scripts/distill_rung1.py's cascade step on every primary label: the same seeded shuffle and half split, the same AbstentionCascade, the same holds rule. What `make distil DISTIL_ARGS=` computes.",
+    "n_calibration_gold": 76,
+    "n_eval_gold": 77,
+    "target_floor": 0.8,
+    "target_coverage": 0.7,
+    "coverage": 0.07792207792,
+    "agreement_floor": 1.0,
+    "floor_reached": true,
+    "holds": false,
+    "meets_floor_on_eval": true,
+    "meets_target_coverage_on_eval": false,
+    "confidence_threshold": 0.9999964472,
+    "calibration_answered": 13,
+    "calibration_answered_correct": 13,
+    "calibration_coverage": 0.1710526316,
+    "calibration_wilson_lower_bound": 0.8277332165,
+    "eval_answered": 6,
+    "eval_answered_correct": 6,
+    "eval_wilson_lower_bound": 0.6892160187,
+    "refit_check": {
+      "path": "data/h6_all_labels_refit_check.json",
+      "what": "The output of one full run of scripts/distill_rung1.py on all labels (probe refitted, features re-extracted), written in a separate checkout so the registered record was not touched.",
+      "fields_compared": [
+        "n_calibration_gold",
+        "n_eval_gold",
+        "target_floor",
+        "target_coverage",
+        "floor_reached",
+        "holds",
+        "coverage",
+        "agreement_floor"
+      ],
+      "all_equal_to_replay": true,
+      "fidelity_vs_gemini_2_5_flash_equals_registered": true
+    }
+  },
+  "first_batch_calibration_added_batch_evaluation": {
+    "what": "Threshold calibrated on the registered run's 93 labels, scored on the 60 added under D085. Not the registered split and not a random one.",
+    "n_calibration_gold": 93,
+    "n_eval_gold": 60,
+    "target_floor": 0.8,
+    "target_coverage": 0.7,
+    "coverage": 0.08333333333,
+    "agreement_floor": 1.0,
+    "floor_reached": true,
+    "holds": false,
+    "meets_floor_on_eval": true,
+    "meets_target_coverage_on_eval": false,
+    "confidence_threshold": 0.9999964472,
+    "calibration_answered": 14,
+    "calibration_answered_correct": 14,
+    "calibration_coverage": 0.1505376344,
+    "calibration_wilson_lower_bound": 0.8380451698,
+    "eval_answered": 5,
+    "eval_answered_correct": 5,
+    "eval_wilson_lower_bound": 0.6488834992
+  },
+  "accuracy_answering_everything": {
+    "first_batch": {
+      "n": 93,
+      "n_correct": 63,
+      "accuracy": 0.6774193548,
+      "wilson_lower_bound": 0.593646814,
+      "reference_class_counts": {
+        "0": 21,
+        "1": 19,
+        "2": 53
+      }
+    },
+    "added_batch": {
+      "n": 60,
+      "n_correct": 44,
+      "accuracy": 0.7333333333,
+      "wilson_lower_bound": 0.6308592945,
+      "reference_class_counts": {
+        "0": 3,
+        "1": 16,
+        "2": 41
+      }
+    },
+    "all_labels": {
+      "n": 153,
+      "n_correct": 107,
+      "accuracy": 0.6993464052,
+      "wilson_lower_bound": 0.6353391935,
+      "reference_class_counts": {
+        "0": 24,
+        "1": 35,
+        "2": 94
+      }
+    }
+  },
+  "by_sample_arm": {
+    "first_batch": {
+      "G200-ego": {
+        "n": 33,
+        "n_correct": 27,
+        "accuracy": 0.8181818182,
+        "wilson_lower_bound": 0.6851985968,
+        "reference_class_counts": {
+          "0": 3,
+          "1": 5,
+          "2": 25
+        }
+      },
+      "G200-ego4d": {
+        "n": 30,
+        "n_correct": 18,
+        "accuracy": 0.6,
+        "wilson_lower_bound": 0.4505813079,
+        "reference_class_counts": {
+          "0": 11,
+          "1": 6,
+          "2": 13
+        }
+      },
+      "G200-epic": {
+        "n": 30,
+        "n_correct": 18,
+        "accuracy": 0.6,
+        "wilson_lower_bound": 0.4505813079,
+        "reference_class_counts": {
+          "0": 7,
+          "1": 8,
+          "2": 15
+        }
+      }
+    },
+    "added_batch": {
+      "G200-ego": {
+        "n": 30,
+        "n_correct": 25,
+        "accuracy": 0.8333333333,
+        "wilson_lower_bound": 0.6950795002,
+        "reference_class_counts": {
+          "0": 2,
+          "1": 5,
+          "2": 23
+        }
+      },
+      "G200-epic": {
+        "n": 30,
+        "n_correct": 19,
+        "accuracy": 0.6333333333,
+        "wilson_lower_bound": 0.4832635697,
+        "reference_class_counts": {
+          "0": 1,
+          "1": 11,
+          "2": 18
+        }
+      }
+    },
+    "all_labels": {
+      "G200-ego": {
+        "n": 63,
+        "n_correct": 52,
+        "accuracy": 0.8253968254,
+        "wilson_lower_bound": 0.7338072389,
+        "reference_class_counts": {
+          "0": 5,
+          "1": 10,
+          "2": 48
+        }
+      },
+      "G200-ego4d": {
+        "n": 30,
+        "n_correct": 18,
+        "accuracy": 0.6,
+        "wilson_lower_bound": 0.4505813079,
+        "reference_class_counts": {
+          "0": 11,
+          "1": 6,
+          "2": 13
+        }
+      },
+      "G200-epic": {
+        "n": 60,
+        "n_correct": 37,
+        "accuracy": 0.6166666667,
+        "wilson_lower_bound": 0.510515304,
+        "reference_class_counts": {
+          "0": 8,
+          "1": 19,
+          "2": 33
+        }
+      }
+    }
+  },
+  "risk_coverage": {
+    "all_labels_calibration_half": {
+      "n": 76,
+      "n_correct": 56,
+      "accuracy_answering_everything": 0.7368421053,
+      "max_wilson_lower_bound": {
+        "value": 0.8277332165,
+        "k": 13,
+        "coverage": 0.1710526316,
+        "n_correct": 13,
+        "floor_minus_best_bound": -0.02773321649
+      },
+      "floor_reachable_with_wilson_bound": true,
+      "largest_coverage_clearing_floor_with_wilson_bound": 0.1710526316,
+      "largest_coverage_with_point_accuracy_at_floor": 0.6315789474,
+      "at_target_coverage": {
+        "k": 54,
+        "coverage": 0.7105263158,
+        "n_correct": 42,
+        "accuracy": 0.7777777778,
+        "wilson_lower_bound": 0.6727518762
+      },
+      "first_error_rank": 14
+    },
+    "all_labels_evaluation_half": {
+      "n": 77,
+      "n_correct": 51,
+      "accuracy_answering_everything": 0.6623376623,
+      "max_wilson_lower_bound": {
+        "value": 0.8025949527,
+        "k": 11,
+        "coverage": 0.1428571429,
+        "n_correct": 11,
+        "floor_minus_best_bound": -0.00259495268
+      },
+      "floor_reachable_with_wilson_bound": true,
+      "largest_coverage_clearing_floor_with_wilson_bound": 0.1428571429,
+      "largest_coverage_with_point_accuracy_at_floor": 0.3896103896,
+      "at_target_coverage": {
+        "k": 54,
+        "coverage": 0.7012987013,
+        "n_correct": 39,
+        "accuracy": 0.7222222222,
+        "wilson_lower_bound": 0.6132106839
+      },
+      "first_error_rank": 12
+    },
+    "all_labels": {
+      "n": 153,
+      "n_correct": 107,
+      "accuracy_answering_everything": 0.6993464052,
+      "max_wilson_lower_bound": {
+        "value": 0.8753524205,
+        "k": 19,
+        "coverage": 0.1241830065,
+        "n_correct": 19,
+        "floor_minus_best_bound": -0.07535242046
+      },
+      "floor_reachable_with_wilson_bound": true,
+      "largest_coverage_clearing_floor_with_wilson_bound": 0.1895424837,
+      "largest_coverage_with_point_accuracy_at_floor": 0.5555555556,
+      "at_target_coverage": {
+        "k": 108,
+        "coverage": 0.7058823529,
+        "n_correct": 81,
+        "accuracy": 0.75,
+        "wilson_lower_bound": 0.6759221457
+      },
+      "first_error_rank": 20
+    },
+    "first_batch": {
+      "n": 93,
+      "n_correct": 63,
+      "accuracy_answering_everything": 0.6774193548,
+      "max_wilson_lower_bound": {
+        "value": 0.8380451698,
+        "k": 14,
+        "coverage": 0.1505376344,
+        "n_correct": 14,
+        "floor_minus_best_bound": -0.03804516976
+      },
+      "floor_reachable_with_wilson_bound": true,
+      "largest_coverage_clearing_floor_with_wilson_bound": 0.1505376344,
+      "largest_coverage_with_point_accuracy_at_floor": 0.4408602151,
+      "at_target_coverage": {
+        "k": 66,
+        "coverage": 0.7096774194,
+        "n_correct": 50,
+        "accuracy": 0.7575757576,
+        "wilson_lower_bound": 0.6617881818
+      },
+      "first_error_rank": 15
+    },
+    "added_batch": {
+      "n": 60,
+      "n_correct": 44,
+      "accuracy_answering_everything": 0.7333333333,
+      "max_wilson_lower_bound": {
+        "value": 0.7870580299,
+        "k": 10,
+        "coverage": 0.1666666667,
+        "n_correct": 10,
+        "floor_minus_best_bound": 0.01294197008
+      },
+      "floor_reachable_with_wilson_bound": false,
+      "largest_coverage_clearing_floor_with_wilson_bound": null,
+      "largest_coverage_with_point_accuracy_at_floor": 0.6666666667,
+      "at_target_coverage": {
+        "k": 42,
+        "coverage": 0.7,
+        "n_correct": 32,
+        "accuracy": 0.7619047619,
+        "wilson_lower_bound": 0.6400838901
+      },
+      "first_error_rank": 11
+    }
+  },
+  "oracle_ordering": {
+    "all_labels_calibration_half": {
+      "n": 76,
+      "n_correct": 56,
+      "largest_coverage_clearing_floor": 0.8289473684,
+      "reaches_target_coverage": true,
+      "reading": "An upper bound for this probe's answers, not an achievable design: it ranks frames by whether they turned out correct."
+    },
+    "all_labels": {
+      "n": 153,
+      "n_correct": 107,
+      "largest_coverage_clearing_floor": 0.8104575163,
+      "reaches_target_coverage": true,
+      "reading": "An upper bound for this probe's answers, not an achievable design: it ranks frames by whether they turned out correct."
+    }
+  },
+  "confidence": {
+    "all_labels": {
+      "n": 153,
+      "accuracy": 0.6993464052,
+      "mean_confidence": 0.9434821533,
+      "overconfidence_gap": 0.2441357481,
+      "expected_calibration_error": 0.262600561,
+      "auroc_confidence_separates_correct_from_wrong": 0.6531897603,
+      "auroc_reading": "0.5 is no information; 1.0 is every correct frame ranked above every wrong one",
+      "median_confidence_when_correct": 0.9965234706,
+      "median_confidence_when_wrong": 0.9762541279,
+      "n_wrong_with_confidence_above_0_99": 17,
+      "n_wrong": 46,
+      "bins": [
+        {
+          "lo": 0.0,
+          "hi": 0.5,
+          "n": 0,
+          "mean_confidence": null,
+          "accuracy": null
+        },
+        {
+          "lo": 0.5,
+          "hi": 0.6,
+          "n": 4,
+          "mean_confidence": 0.5690073459,
+          "accuracy": 0.5
+        },
+        {
+          "lo": 0.6,
+          "hi": 0.7,
+          "n": 7,
+          "mean_confidence": 0.6553488303,
+          "accuracy": 0.8571428571
+        },
+        {
+          "lo": 0.7,
+          "hi": 0.8,
+          "n": 5,
+          "mean_confidence": 0.7582678448,
+          "accuracy": 0.6
+        },
+        {
+          "lo": 0.8,
+          "hi": 0.9,
+          "n": 9,
+          "mean_confidence": 0.862418736,
+          "accuracy": 0.6666666667
+        },
+        {
+          "lo": 0.9,
+          "hi": 0.95,
+          "n": 15,
+          "mean_confidence": 0.9241773896,
+          "accuracy": 0.4
+        },
+        {
+          "lo": 0.95,
+          "hi": 0.99,
+          "n": 31,
+          "mean_confidence": 0.9745062309,
+          "accuracy": 0.6129032258
+        },
+        {
+          "lo": 0.99,
+          "hi": 1.0,
+          "n": 82,
+          "mean_confidence": 0.9983394684,
+          "accuracy": 0.7926829268
+        }
+      ]
+    }
+  },
+  "confusion": {
+    "all_labels_vs_human": {
+      "rows_reference_columns_probe": {
+        "0": {
+          "0": 13,
+          "1": 10,
+          "2": 1
+        },
+        "1": {
+          "0": 1,
+          "1": 15,
+          "2": 19
+        },
+        "2": {
+          "0": 1,
+          "1": 14,
+          "2": 79
+        }
+      },
+      "n_wrong": 46,
+      "n_probe_counts_more_hands": 30,
+      "n_probe_counts_fewer_hands": 16,
+      "n_wrong_off_by_two": 2
+    }
+  },
+  "resplit_sensitivity": {
+    "n_resplits": 2000,
+    "seed": 777,
+    "n_calibration": 76,
+    "n_eval": 77,
+    "n_floor_reachable_on_calibration": 1073,
+    "share_floor_reachable_on_calibration": 0.5365,
+    "n_h6_would_hold": 0,
+    "share_h6_would_hold": 0.0,
+    "when_reachable": {
+      "median_eval_coverage": 0.1558441558,
+      "max_eval_coverage": 0.7922077922,
+      "median_eval_accuracy_on_answered": 0.8888888889,
+      "share_eval_accuracy_below_floor": 0.2180801491
+    },
+    "caveat": "The redraws reuse the same 153 frames, so they are not independent replications; they say how much the outcome depends on the split, not how a new gold set would behave."
+  },
+  "limits": [
+    "Post hoc. The gold set grew after the registered verdict was known, so a different outcome here is not a registered test passing or failing.",
+    "One rater labelled every frame; the added batch was labelled about three times faster than the first (docs/DECISIONS.md D085).",
+    "The added batch has no Ego4D frame, so the 153 labels are not balanced across the three arms the way the first 93 were.",
+    "The evaluation half is scored by point agreement, as the registered rule does; the Wilson bound on that half is reported beside it and is the smaller number.",
+    "The frames carry no participant id, so no interval here is cluster-robust.",
+    "Hand count only. The committed probe does not predict manipulation."
+  ]
+}

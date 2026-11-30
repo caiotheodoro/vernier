@@ -84,6 +84,11 @@ STEPS: tuple[Step, ...] = (
         ("scripts/uncertainty_sensitivity.py",),
         ("data/uncertainty_sensitivity.json", "docs/UNCERTAINTY-SENSITIVITY.md"),
     ),
+    Step(
+        "h6-all-labels",
+        ("scripts/h6_all_labels_posthoc.py",),
+        ("data/h6_all_labels_posthoc.json", "docs/H6-ALL-LABELS-POSTHOC.md"),
+    ),
     Step("card", ("scripts/emit_card.py",), ("MEASUREMENT_CARD.json",), _card_expected_rc),
     Step("paper-tables", ("scripts/export_paper_tables.py",), ("paper/generated",)),
     Step("space-stats", ("scripts/export_space_data.py", "--stats-only"), ("space/public/data/stats.json",)),

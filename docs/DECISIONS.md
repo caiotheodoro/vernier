@@ -3753,3 +3753,39 @@ The integrated paper was built and every page read. This entry types no result: 
 **Gates.** `data/ppi_coverage_posthoc.json` is in `check-deterministic` and `check-reproduction`; `tests/test_ppi_coverage_posthoc.py` checks the count arithmetic against the estimator's per-frame formula, that the simulator reaches the stated level when gold is ample, byte identity of the committed file, and the refusal above. No frozen file, label, membership or existing gate was changed.
 
 **Reversal.** Revert the commit; the paper's `\vernierCov…` macros and `generated/ppi_coverage` then have to go with it. A registered interval method with verified small-sample coverage (for example a bootstrap or exact method fixed before a second rater's labels are seen) would supersede the calibrated column.
+
+---
+
+## D114 — H6 on all 153 primary labels, as a post-hoc diagnostic beside the registered 93-label record (2026-11-30 UTC)
+
+D105 and D107 left one question for the owner: should H6 be re-run on all primary labels. This entry answers the factual half and decides the rest. `scripts/h6_all_labels_posthoc.py` (`make h6-all-labels`) writes `data/h6_all_labels_posthoc.json` and renders `docs/H6-ALL-LABELS-POSTHOC.md` from it. This entry types no result; every figure is in those two files.
+
+**Decision.** H6 is not re-registered and its record is not replaced. `data/rung1_distillation.json` stays the registered H6 result, on the 93 labels the primary pass held when it ran (D061, D063). The all-label run is reported as a post-hoc diagnostic in its own files. `make distil` still passes `--first-n-gold 93` (D105).
+
+**Why not a re-registration.** The 60 labels D085 added were collected after H6's verdict was known, and this computation was specified after both. A registration written now could not be blind to either. `docs/PRE-REGISTRATION.md` is not edited.
+
+**The registered record is unchanged, and three checks hold it.** The script reads `data/rung1_distillation.json` and never writes it. It pins that file's SHA-256 (`REGISTERED_RECORD_SHA256`) and refuses to run on a mismatch. Before computing anything on 153 labels it replays the registered run through the real `AbstentionCascade` and refuses unless `floor_reached`, `holds`, the split sizes and the error text equal the record. `tests/test_h6_all_labels_posthoc.py` also compares the file's bytes with the blob at the commit this branch was cut from.
+
+**Inputs.** `data/h6_all_labels_predictions.json` holds the committed probe's prediction and confidence for every primary-labelled gold frame (`--extract`; network, evaluation parquets and the backbone; no label stored). The script refuses to write it unless the 93 rows shared with `data/h6_a8_predictions.json` are identical. The offline half reads that file, the primary pass and the registered record.
+
+**No retraining, and one refit run as a check.** The probe's training frames are a seeded draw from the stored vendor labels and never read human gold, so an all-label run differs only in the gold handed to the cascade. A refit does not return the committed coefficients byte for byte (`docs/REPRODUCTION.md`). One full run of `scripts/distill_rung1.py` on all labels was therefore made in a separate checkout, and its output is kept as `data/h6_all_labels_refit_check.json`. The script refuses to continue unless that file's cascade fields equal the replay's (`all_labels_run.refit_check`).
+
+**What the payload holds** (field names in `data/h6_all_labels_posthoc.json`):
+
+- `registered_record`: the record's digest and verdict, copied.
+- `all_labels_run`: the cascade step of `scripts/distill_rung1.py` on all labels, same seeded half split and same `holds` rule, with the counts behind its two ratios and the Wilson bound on the evaluation half.
+- `first_batch_calibration_added_batch_evaluation`: threshold calibrated on the first 93 labels, scored on the 60 added.
+- `accuracy_answering_everything`, `by_sample_arm`: unabstained accuracy by batch and by arm.
+- `risk_coverage`, `oracle_ordering`, `confidence`, `confusion`: as in D104, on all labels.
+- `resplit_sensitivity`: 2,000 seeded reassignments of the 153 frames to the two halves.
+- `limits`.
+
+**What it found.** On all labels the H6 rule is not satisfied (`all_labels_run.holds`), as on the registered labels. One thing differs from the registered run: the floor is reachable on the calibration half (`all_labels_run.floor_reached`), at a coverage far below the target (`all_labels_run.coverage`, `risk_coverage.*.largest_coverage_clearing_floor_with_wilson_bound`). No reassignment of the frames satisfied the rule (`resplit_sensitivity.n_h6_would_hold`). The registered sentence "unreachable at any coverage" is a statement about the 93-label run and is not carried over to 153.
+
+**Limits.** One rater. The added batch has no Ego4D frame and was labelled about three times faster (D085). The frames carry no participant id. Hand count only.
+
+**Also changed.** `data/h6_negative_diagnostics.json` listed the 60 added labels under `not_measured` because no prediction existed for them; that item now points at the new file. No figure in it changed. Both new outputs are under `make check-deterministic` and `make check-reproduction`; the network half is in the slow tier of the first.
+
+**Not done.** The paper, `docs/WRITEUP.md`, the card, the Hugging Face model card and the Space are not changed, and nothing in them cites the all-label run. If it goes into the paper, its figures need pins in `scripts/check_prose_figures.py`.
+
+**Reversal.** `git revert`; nothing else reads the new files. Re-registering H6 on new labels would need a new registration document frozen before those labels exist.
