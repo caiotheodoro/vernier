@@ -765,3 +765,4 @@ public release could make the MPJPE guarantee checkable; and Ego4D/EPIC access i
 - Intervals cluster over `worker_id` wherever a grouping variable exists, and say so plainly
   where it does not.
 - `make privacy-gate` passes before any commit.
+Paper-v2.1 reproduction note: the tag message records the PDF hash for the provenance-stamped content commit. To reproduce that hash exactly, run `make paper` at the stamped content commit or run tectonic directly at the tag; running `make paper` at the tag restamps provenance to the tag commit and intentionally changes the PDF bytes.
