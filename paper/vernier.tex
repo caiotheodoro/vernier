@@ -12,14 +12,17 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{booktabs}
+\usepackage{array}  % >{\raggedright} in the generated provenance table
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 \usepackage{amsmath,amssymb}
 \usepackage{microtype}
 \usepackage{url}
-\usepackage[hidelinks]{hyperref}
+\usepackage[colorlinks=true,allcolors=linkblue,bookmarksnumbered=true,bookmarksopen=true,
+            bookmarksopenlevel=1,pagebackref=true]{hyperref}
 \usepackage[numbers,sort&compress]{natbib}
-\usepackage[font=footnotesize,skip=4pt]{caption}
+\usepackage[font=footnotesize,labelfont=bf,skip=4pt]{caption}
+\usepackage{fancyhdr}
 \usepackage{float}  % [H] for the appendix tables: each stays under its own heading
 
 \setlength{\tabcolsep}{4pt}
@@ -34,6 +37,39 @@
 
 \input{generated/provenance}
 \input{generated/macros}
+
+% Links are coloured, not boxed: a reference to a table, section or citation is visibly a link
+% on screen and prints as dark ink.
+\definecolor{linkblue}{rgb}{0.05,0.20,0.50}
+
+% Every page after the title page names the section it is in and the build it came from, so a
+% detached page can still be traced to its commit and measurement card.
+\newcommand{\paperBuildStamp}{commit \texttt{\vernierGitRev} $\cdot$ card
+  \texttt{\vernierCardDigest}}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{14pt}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\fancyhead[L]{\footnotesize\itshape When a Model Judge Certifies a Dataset}
+\fancyhead[R]{\footnotesize\nouppercase{\leftmark}}
+\fancyfoot[L]{\scriptsize\paperBuildStamp}
+\fancyfoot[R]{\footnotesize\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[L]{\scriptsize\paperBuildStamp}\fancyfoot[R]{\footnotesize\thepage}}
+
+% Each reference lists the pages that cite it.
+\renewcommand*{\backref}[1]{}
+\renewcommand*{\backrefalt}[4]{\ifcase #1\or {\footnotesize(Cited on p.~#2.)}\else
+  {\footnotesize(Cited on pp.~#2.)}\fi}
+
+\hypersetup{
+  pdftitle={When a Model Judge Certifies a Dataset: Asymmetric Over-Calling, Worker Clustering,
+    and Unresolved Margins in Egocentric-10K},
+  pdfauthor={Caio Theodoro, Jo\~{a}o Vitor Basso Sberse, Matheus Theodoro},
+  pdfsubject={Measurement audit of a vision-language-model dataset quality claim},
+  pdfkeywords={dataset auditing, vision-language model judges, prediction-powered inference,
+    design effect, egocentric video, pre-registration}}
 
 \newcommand{\orcid}[1]{\href{https://orcid.org/#1}{\texttt{#1}}}
 
@@ -130,6 +166,14 @@ corpus carrying real worker and factory identifiers. Our contributions are fourf
       pre-registered hypothesis outcome and methodological deviation is recorded in
       Appendix~\ref{app:prereg}.
 \end{enumerate}
+
+\paragraph{Reading guide.}
+\S\ref{sec:protocol} describes the releases, samples, and protocol. The three results follow in
+order: error direction (\S\ref{sec:errdir}), gold-corrected prevalences and margins
+(\S\ref{sec:prevalence}), and clustering (\S\ref{sec:cluster}). \S\ref{sec:secondary} collects the
+secondary checks and \S\ref{sec:limitations} the limitations. The appendices open with an index
+(Table~\ref{tab:appindex}), and Appendix~\ref{app:provenance} names, for every table and figure,
+the committed result file it was generated from.
 
 \section{Related work}
 \label{sec:related}
@@ -695,6 +739,34 @@ shipped alongside evaluation frames.
 \clearpage  % the appendix opens a page, so its first heading is not stranded under the conclusion
 \appendix
 
+\section*{Appendix index}
+\addcontentsline{toc}{section}{Appendix index}
+\markboth{Appendix index}{}
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabular}{@{}llp{0.50\linewidth}l@{}}
+\toprule
+appendix & page & contents & supports \\
+\midrule
+\ref{app:prereg} & \pageref{app:prereg} & Hypothesis outcomes (Table~\ref{tab:ledger}) and
+protocol deviations (Table~\ref{tab:dev}) & all sections \\
+\ref{app:confusion} & \pageref{app:confusion} & Per-corpus confusion matrices
+(Table~\ref{tab:conf}) & \S\ref{sec:errdir} \\
+\ref{app:ppivar} & \pageref{app:ppivar} & Open-judge prevalences (Table~\ref{tab:prev}) and
+PPI++ variance decomposition (Table~\ref{tab:ppivar}) & \S\ref{sec:prevalence} \\
+\ref{app:clusters} & \pageref{app:clusters} & Cluster sizes and exact ANOVA ICCs
+(Table~\ref{tab:clusterdetail}) & \S\ref{sec:cluster} \\
+\ref{app:provenance} & \pageref{app:provenance} & Result file behind every table and figure
+(Table~\ref{tab:provmap}) and the digest of each result file (Table~\ref{tab:digests}) &
+all tables and figures \\
+\bottomrule
+\end{tabular}
+\caption{Where each appendix is, what it holds, and which section of the main text it supports.
+Every entry is a link in the PDF.}
+\label{tab:appindex}
+\end{table}
+
 \section{Pre-registration outcomes and protocol deviations}
 \label{app:prereg}
 
@@ -803,6 +875,34 @@ worker and factory levels on \texttt{S10k-U} ($n = 9{,}989$) and \texttt{S10k-S}
 Because $\tilde{m}$ is nearly twice $\bar{m}$ at both levels, unequal cluster sizes account for a
 substantial share of the measured design effects.}
 \label{tab:clusterdetail}
+\end{table}
+
+\section{Provenance of tables, figures, and result files}
+\label{app:provenance}
+
+Every table of results and every figure in this paper is written by
+\path{scripts/export_paper_tables.py} from committed files into \path{paper/generated/}; only the
+appendix index (Table~\ref{tab:appindex}) and the list of deviations (Table~\ref{tab:dev}) are
+typed. Table~\ref{tab:provmap} lists, for every generated table and figure, the file it is and the
+committed files its generator read; the list is recorded while the generator runs rather than
+declared. Table~\ref{tab:digests} gives the size and digest of each such file at that moment, so
+a reader holding the repository can confirm with \texttt{sha256sum} that the files in hand are the
+ones this PDF was built from. The page footer repeats the commit and the measurement card digest.
+
+\begin{table}[H]
+\centering\footnotesize
+\input{generated/artifact_sources}
+\caption{Generated tables and figures in order of appearance, with the file under
+\texttt{paper/generated/} that holds each and the committed files its generator reads.}
+\label{tab:provmap}
+\end{table}
+
+\begin{table}[H]
+\centering\footnotesize
+\input{generated/source_digests}
+\caption{Committed files behind this paper: size, the leading digits of each file's digest, and
+how many generated files read each.}
+\label{tab:digests}
 \end{table}
 
 \bibliographystyle{plainnat}
