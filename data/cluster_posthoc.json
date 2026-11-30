@@ -9,157 +9,157 @@
       "worker_clusters": {
         "n_clusters": 1966,
         "n_observations": 9989,
-        "mean_cluster_size": 5.08087487283825,
+        "mean_cluster_size": 5.080874873,
         "min_cluster_size": 1,
         "max_cluster_size": 90
       },
       "factory_clusters": {
         "n_clusters": 85,
         "n_observations": 9989,
-        "mean_cluster_size": 117.51764705882353,
+        "mean_cluster_size": 117.5176471,
         "min_cluster_size": 2,
         "max_cluster_size": 608
       },
       "tasks": {
         "hand_ge1": {
-          "point_estimate": 0.9489438382220442,
+          "point_estimate": 0.9489438382,
           "iid_ci": {
-            "lo": 0.9445389928921814,
-            "hi": 0.9531509660626689,
+            "lo": 0.9445389929,
+            "hi": 0.9531509661,
             "method": "iid",
             "clusters": null,
             "B": null
           },
           "worker_ci": {
-            "lo": 0.9440811883658584,
-            "hi": 0.9537285865173507,
+            "lo": 0.9440811884,
+            "hi": 0.9537285865,
             "method": "cluster-bootstrap",
             "clusters": 1966,
             "B": 10000
           },
-          "worker_deff": 1.254917190211891,
-          "worker_width_excess_pct": 12.023086469347511,
+          "worker_deff": 1.25491719,
+          "worker_width_excess_pct": 12.02308647,
           "worker_anova": {
-            "icc": 0.0388728750285341,
-            "m_bar": 5.08087487283825,
-            "m0": 5.078745296671122,
-            "m_tilde": 9.26549204124537,
-            "cv_cluster_size": 0.9075250394208046,
-            "sum_p_sq": 0.000927569530608206,
-            "deff_analytic": 1.3213034391686744
+            "icc": 0.03887287503,
+            "m_bar": 5.080874873,
+            "m0": 5.078745297,
+            "m_tilde": 9.265492041,
+            "cv_cluster_size": 0.9075250394,
+            "sum_p_sq": 0.0009275695306,
+            "deff_analytic": 1.321303439
           },
           "factory_ci": {
-            "lo": 0.9420899433180003,
-            "hi": 0.955471395240909,
+            "lo": 0.9420899433,
+            "hi": 0.9554713952,
             "method": "cluster-bootstrap",
             "clusters": 85,
             "B": 10000
           },
-          "factory_deff": 2.4143550664120466,
-          "factory_deff_fresh_iid": 2.4143550664120466,
-          "factory_width_excess_pct": 55.381950895592965,
+          "factory_deff": 2.414355066,
+          "factory_deff_fresh_iid": 2.414355066,
+          "factory_width_excess_pct": 55.3819509,
           "factory_anova": {
-            "icc": 0.01406954759318781,
-            "m_bar": 117.51764705882353,
-            "m0": 115.84585186562362,
-            "m_tilde": 257.9484432876164,
-            "cv_cluster_size": 1.0931496886569245,
-            "sum_p_sq": 0.02582324990365566,
-            "deff_analytic": 4.615148351830637
+            "icc": 0.01406954759,
+            "m_bar": 117.5176471,
+            "m0": 115.8458519,
+            "m_tilde": 257.9484433,
+            "cv_cluster_size": 1.093149689,
+            "sum_p_sq": 0.0258232499,
+            "deff_analytic": 4.615148352
           }
         },
         "hand_eq2": {
-          "point_estimate": 0.8079887876664331,
+          "point_estimate": 0.8079887877,
           "iid_ci": {
-            "lo": 0.8001801982180399,
-            "hi": 0.8155971568725598,
+            "lo": 0.8001801982,
+            "hi": 0.8155971569,
             "method": "iid",
             "clusters": null,
             "B": null
           },
           "worker_ci": {
-            "lo": 0.7981902460415058,
-            "hi": 0.8178293024567629,
+            "lo": 0.798190246,
+            "hi": 0.8178293025,
             "method": "cluster-bootstrap",
             "clusters": 1966,
             "B": 10000
           },
-          "worker_deff": 1.6227208635034607,
-          "worker_width_excess_pct": 27.386061384417594,
+          "worker_deff": 1.622720864,
+          "worker_width_excess_pct": 27.38606138,
           "worker_anova": {
-            "icc": 0.10573771512368253,
-            "m_bar": 5.08087487283825,
-            "m0": 5.078745296671122,
-            "m_tilde": 9.26549204124537,
-            "cv_cluster_size": 0.9075250394208046,
-            "sum_p_sq": 0.000927569530608206,
-            "deff_analytic": 1.8739742428142683
+            "icc": 0.1057377151,
+            "m_bar": 5.080874873,
+            "m0": 5.078745297,
+            "m_tilde": 9.265492041,
+            "cv_cluster_size": 0.9075250394,
+            "sum_p_sq": 0.0009275695306,
+            "deff_analytic": 1.873974243
           },
           "factory_ci": {
-            "lo": 0.7885043193352695,
-            "hi": 0.8251383723412676,
+            "lo": 0.7885043193,
+            "hi": 0.8251383723,
             "method": "cluster-bootstrap",
             "clusters": 85,
             "B": 10000
           },
-          "factory_deff": 5.646411473622033,
-          "factory_deff_fresh_iid": 5.646411473622033,
-          "factory_width_excess_pct": 137.62178927072392,
+          "factory_deff": 5.646411474,
+          "factory_deff_fresh_iid": 5.646411474,
+          "factory_width_excess_pct": 137.6217893,
           "factory_anova": {
-            "icc": 0.027880459284923827,
-            "m_bar": 117.51764705882353,
-            "m0": 115.84585186562362,
-            "m_tilde": 257.9484432876164,
-            "cv_cluster_size": 1.0931496886569245,
-            "sum_p_sq": 0.02582324990365566,
-            "deff_analytic": 8.163840611404947
+            "icc": 0.02788045928,
+            "m_bar": 117.5176471,
+            "m0": 115.8458519,
+            "m_tilde": 257.9484433,
+            "cv_cluster_size": 1.093149689,
+            "sum_p_sq": 0.0258232499,
+            "deff_analytic": 8.163840611
           }
         },
         "active_manipulation": {
-          "point_estimate": 0.8981880068074882,
+          "point_estimate": 0.8981880068,
           "iid_ci": {
-            "lo": 0.8920812894183602,
-            "hi": 0.9041946140754831,
+            "lo": 0.8920812894,
+            "hi": 0.9041946141,
             "method": "iid",
             "clusters": null,
             "B": null
           },
           "worker_ci": {
-            "lo": 0.8912721936598443,
-            "hi": 0.904946632001388,
+            "lo": 0.8912721937,
+            "hi": 0.904946632,
             "method": "cluster-bootstrap",
             "clusters": 1966,
             "B": 10000
           },
-          "worker_deff": 1.2743604373621555,
-          "worker_width_excess_pct": 12.88757404436307,
+          "worker_deff": 1.274360437,
+          "worker_width_excess_pct": 12.88757404,
           "worker_anova": {
-            "icc": 0.0704776359764238,
-            "m_bar": 5.08087487283825,
-            "m0": 5.078745296671122,
-            "m_tilde": 9.26549204124537,
-            "cv_cluster_size": 0.9075250394208046,
-            "sum_p_sq": 0.000927569530608206,
-            "deff_analytic": 1.5825323392489192
+            "icc": 0.07047763598,
+            "m_bar": 5.080874873,
+            "m0": 5.078745297,
+            "m_tilde": 9.265492041,
+            "cv_cluster_size": 0.9075250394,
+            "sum_p_sq": 0.0009275695306,
+            "deff_analytic": 1.582532339
           },
           "factory_ci": {
-            "lo": 0.887287729385187,
-            "hi": 0.9077273442110068,
+            "lo": 0.8872877294,
+            "hi": 0.9077273442,
             "method": "cluster-bootstrap",
             "clusters": 85,
             "B": 10000
           },
-          "factory_deff": 2.8472047569139454,
-          "factory_deff_fresh_iid": 2.8472047569139454,
-          "factory_width_excess_pct": 68.73662189678757,
+          "factory_deff": 2.847204757,
+          "factory_deff_fresh_iid": 2.847204757,
+          "factory_width_excess_pct": 68.7366219,
           "factory_anova": {
-            "icc": 0.01686231203951689,
-            "m_bar": 117.51764705882353,
-            "m0": 115.84585186562362,
-            "m_tilde": 257.9484432876164,
-            "cv_cluster_size": 1.0931496886569245,
-            "sum_p_sq": 0.02582324990365566,
-            "deff_analytic": 5.3327448287838966
+            "icc": 0.01686231204,
+            "m_bar": 117.5176471,
+            "m0": 115.8458519,
+            "m_tilde": 257.9484433,
+            "cv_cluster_size": 1.093149689,
+            "sum_p_sq": 0.0258232499,
+            "deff_analytic": 5.332744829
           }
         }
       }
@@ -169,157 +169,157 @@
       "worker_clusters": {
         "n_clusters": 1999,
         "n_observations": 9983,
-        "mean_cluster_size": 4.99399699849925,
+        "mean_cluster_size": 4.993996998,
         "min_cluster_size": 1,
         "max_cluster_size": 112
       },
       "factory_clusters": {
         "n_clusters": 85,
         "n_observations": 9983,
-        "mean_cluster_size": 117.44705882352942,
+        "mean_cluster_size": 117.4470588,
         "min_cluster_size": 4,
         "max_cluster_size": 622
       },
       "tasks": {
         "hand_ge1": {
-          "point_estimate": 0.9511168987278373,
+          "point_estimate": 0.9511168987,
           "iid_ci": {
-            "lo": 0.9469097465691676,
-            "hi": 0.9553240508865071,
+            "lo": 0.9469097466,
+            "hi": 0.9553240509,
             "method": "iid",
             "clusters": null,
             "B": null
           },
           "worker_ci": {
-            "lo": 0.9461991964223844,
-            "hi": 0.9558417700398205,
+            "lo": 0.9461991964,
+            "hi": 0.95584177,
             "method": "cluster-bootstrap",
             "clusters": 1999,
             "B": 10000
           },
-          "worker_deff": 1.3132563110735354,
-          "worker_width_excess_pct": 14.59739574150607,
+          "worker_deff": 1.313256311,
+          "worker_width_excess_pct": 14.59739574,
           "worker_anova": {
-            "icc": 0.06168127574683406,
-            "m_bar": 4.99399699849925,
-            "m0": 4.991647963700453,
-            "m_tilde": 9.687368526495042,
-            "cv_cluster_size": 0.9694341818413084,
-            "sum_p_sq": 0.0009703865097160214,
-            "deff_analytic": 1.5358479735971082
+            "icc": 0.06168127575,
+            "m_bar": 4.993996998,
+            "m0": 4.991647964,
+            "m_tilde": 9.687368526,
+            "cv_cluster_size": 0.9694341818,
+            "sum_p_sq": 0.0009703865097,
+            "deff_analytic": 1.535847974
           },
           "factory_ci": {
-            "lo": 0.9446509988052283,
-            "hi": 0.9570733398703118,
+            "lo": 0.9446509988,
+            "hi": 0.9570733399,
             "method": "cluster-bootstrap",
             "clusters": 85,
             "B": 10000
           },
-          "factory_deff": 2.1795682257753115,
-          "factory_deff_fresh_iid": 2.1795682257753115,
-          "factory_width_excess_pct": 47.633608158010944,
+          "factory_deff": 2.179568226,
+          "factory_deff_fresh_iid": 2.179568226,
+          "factory_width_excess_pct": 47.63360816,
           "factory_anova": {
-            "icc": 0.014375640679318163,
-            "m_bar": 117.44705882352942,
-            "m0": 115.78020014977842,
-            "m_tilde": 257.46318741861165,
-            "cv_cluster_size": 1.091862524070543,
-            "sum_p_sq": 0.025790162017290556,
-            "deff_analytic": 4.686822629802592
+            "icc": 0.01437564068,
+            "m_bar": 117.4470588,
+            "m0": 115.7802001,
+            "m_tilde": 257.4631874,
+            "cv_cluster_size": 1.091862524,
+            "sum_p_sq": 0.02579016202,
+            "deff_analytic": 4.68682263
           }
         },
         "hand_eq2": {
-          "point_estimate": 0.8204948412300912,
+          "point_estimate": 0.8204948412,
           "iid_ci": {
-            "lo": 0.8129820695181809,
-            "hi": 0.8280076129420014,
+            "lo": 0.8129820695,
+            "hi": 0.8280076129,
             "method": "iid",
             "clusters": null,
             "B": null
           },
           "worker_ci": {
-            "lo": 0.8107638290041952,
-            "hi": 0.8300938242716644,
+            "lo": 0.810763829,
+            "hi": 0.8300938243,
             "method": "cluster-bootstrap",
             "clusters": 1999,
             "B": 10000
           },
-          "worker_deff": 1.6550195166543795,
-          "worker_width_excess_pct": 28.647561836763135,
+          "worker_deff": 1.655019517,
+          "worker_width_excess_pct": 28.64756184,
           "worker_anova": {
-            "icc": 0.10294947599870843,
-            "m_bar": 4.99399699849925,
-            "m0": 4.991647963700453,
-            "m_tilde": 9.687368526495042,
-            "cv_cluster_size": 0.9694341818413084,
-            "sum_p_sq": 0.0009703865097160214,
-            "deff_analytic": 1.8943600376103364
+            "icc": 0.102949476,
+            "m_bar": 4.993996998,
+            "m0": 4.991647964,
+            "m_tilde": 9.687368526,
+            "cv_cluster_size": 0.9694341818,
+            "sum_p_sq": 0.0009703865097,
+            "deff_analytic": 1.894360038
           },
           "factory_ci": {
-            "lo": 0.8049542954298498,
-            "hi": 0.8348054284093742,
+            "lo": 0.8049542954,
+            "hi": 0.8348054284,
             "method": "cluster-bootstrap",
             "clusters": 85,
             "B": 10000
           },
-          "factory_deff": 3.9469467063786747,
-          "factory_deff_fresh_iid": 3.9469467063786747,
-          "factory_width_excess_pct": 98.66924035639424,
+          "factory_deff": 3.946946706,
+          "factory_deff_fresh_iid": 3.946946706,
+          "factory_width_excess_pct": 98.66924036,
           "factory_anova": {
-            "icc": 0.019640925638973104,
-            "m_bar": 117.44705882352942,
-            "m0": 115.78020014977842,
-            "m_tilde": 257.46318741861165,
-            "cv_cluster_size": 1.091862524070543,
-            "sum_p_sq": 0.025790162017290556,
-            "deff_analytic": 6.037174393222974
+            "icc": 0.01964092564,
+            "m_bar": 117.4470588,
+            "m0": 115.7802001,
+            "m_tilde": 257.4631874,
+            "cv_cluster_size": 1.091862524,
+            "sum_p_sq": 0.02579016202,
+            "deff_analytic": 6.037174393
           }
         },
         "active_manipulation": {
-          "point_estimate": 0.9038365220875488,
+          "point_estimate": 0.9038365221,
           "iid_ci": {
-            "lo": 0.8980266452970049,
-            "hi": 0.9095462285886006,
+            "lo": 0.8980266453,
+            "hi": 0.9095462286,
             "method": "iid",
             "clusters": null,
             "B": null
           },
           "worker_ci": {
-            "lo": 0.8972565722802248,
-            "hi": 0.9103448797485082,
+            "lo": 0.8972565723,
+            "hi": 0.9103448797,
             "method": "cluster-bootstrap",
             "clusters": 1999,
             "B": 10000
           },
-          "worker_deff": 1.2909024919332928,
-          "worker_width_excess_pct": 13.617889961629404,
+          "worker_deff": 1.290902492,
+          "worker_width_excess_pct": 13.61788996,
           "worker_anova": {
-            "icc": 0.06768658259878745,
-            "m_bar": 4.99399699849925,
-            "m0": 4.991647963700453,
-            "m_tilde": 9.687368526495042,
-            "cv_cluster_size": 0.9694341818413084,
-            "sum_p_sq": 0.0009703865097160214,
-            "deff_analytic": 1.588018287334713
+            "icc": 0.0676865826,
+            "m_bar": 4.993996998,
+            "m0": 4.991647964,
+            "m_tilde": 9.687368526,
+            "cv_cluster_size": 0.9694341818,
+            "sum_p_sq": 0.0009703865097,
+            "deff_analytic": 1.588018287
           },
           "factory_ci": {
-            "lo": 0.8921694828510618,
-            "hi": 0.9139142167443134,
+            "lo": 0.8921694829,
+            "hi": 0.9139142167,
             "method": "cluster-bootstrap",
             "clusters": 85,
             "B": 10000
           },
-          "factory_deff": 3.5631545167478818,
-          "factory_deff_fresh_iid": 3.5631545167478818,
-          "factory_width_excess_pct": 88.76319865768014,
+          "factory_deff": 3.563154517,
+          "factory_deff_fresh_iid": 3.563154517,
+          "factory_width_excess_pct": 88.76319866,
           "factory_anova": {
-            "icc": 0.016832644485855135,
-            "m_bar": 117.44705882352942,
-            "m0": 115.78020014977842,
-            "m_tilde": 257.46318741861165,
-            "cv_cluster_size": 1.091862524070543,
-            "sum_p_sq": 0.025790162017290556,
-            "deff_analytic": 5.316953657526725
+            "icc": 0.01683264449,
+            "m_bar": 117.4470588,
+            "m0": 115.7802001,
+            "m_tilde": 257.4631874,
+            "cv_cluster_size": 1.091862524,
+            "sum_p_sq": 0.02579016202,
+            "deff_analytic": 5.316953658
           }
         }
       }
@@ -327,233 +327,233 @@
   },
   "evaluation_cluster_sensitivity": {
     "why_sensitivity_not_direct": "Build AI's evaluation parquets ship frame_id as a bare UUID4 with worker_id=null, factory_id=null, clip_id=null across all 30,000 evaluation frames (F9), so direct Cluster-Robust PPI++ (Broska & Howes, 2026, arXiv:2610.09601) cannot be computed on the evaluation arms.",
-    "ego_s10ku_sum_p_sq": 0.000927569530608206,
+    "ego_s10ku_sum_p_sq": 0.0009275695306,
     "epic_participants_K": 37,
     "arms": {
       "vendor_full_arm": {
         "egocentric_10k_prevalence": {
           "hand_count": {
-            "point_pct": 91.7152893944463,
-            "rho_ego_anova": 0.0388728750285341,
-            "deff_max_measured": 1.3132563110735354,
-            "model1_ego_deff_gold": 1.0022355522555038,
-            "model1_ego_deff_unl": 1.3533254282529228,
+            "point_pct": 91.71528939,
+            "rho_ego_anova": 0.03887287503,
+            "deff_max_measured": 1.313256311,
+            "model1_ego_deff_gold": 1.002235552,
+            "model1_ego_deff_unl": 1.353325428,
             "iid_ci_pct": {
-              "lo": 86.40734164679603,
-              "hi": 97.02323714209656,
-              "se_pp": 2.7081863695040735
+              "lo": 86.40734165,
+              "hi": 97.02323714,
+              "se_pp": 2.70818637
             },
             "model1_worker_scaled_ci_pct": {
-              "lo": 86.39741452096467,
-              "hi": 97.03316426792792,
-              "se_pp": 2.713251322691816
+              "lo": 86.39741452,
+              "hi": 97.03316427,
+              "se_pp": 2.713251323
             },
             "model2_direct_deff_ci_pct": {
-              "lo": 85.63251950831916,
-              "hi": 97.79805928057344,
-              "se_pp": 3.103511051278109
+              "lo": 85.63251951,
+              "hi": 97.79805928,
+              "se_pp": 3.103511051
             }
           },
           "manipulation": {
-            "point_pct": 84.43237634036664,
-            "rho_ego_anova": 0.0704776359764238,
-            "deff_max_measured": 1.2909024919332928,
-            "model1_ego_deff_gold": 1.0040531202787037,
-            "model1_ego_deff_unl": 1.6405891227583478,
+            "point_pct": 84.43237634,
+            "rho_ego_anova": 0.07047763598,
+            "deff_max_measured": 1.290902492,
+            "model1_ego_deff_gold": 1.00405312,
+            "model1_ego_deff_unl": 1.640589123,
             "iid_ci_pct": {
-              "lo": 76.6535875376966,
-              "hi": 92.2111651430367,
-              "se_pp": 3.968842725697076
+              "lo": 76.65358754,
+              "hi": 92.21116514,
+              "se_pp": 3.968842726
             },
             "model1_worker_scaled_ci_pct": {
-              "lo": 76.63270547508353,
-              "hi": 92.23204720564976,
-              "se_pp": 3.979497035050603
+              "lo": 76.63270548,
+              "hi": 92.23204721,
+              "se_pp": 3.979497035
             },
             "model2_direct_deff_ci_pct": {
-              "lo": 75.59428063820144,
-              "hi": 93.27047204253185,
-              "se_pp": 4.5093153608326375
+              "lo": 75.59428064,
+              "hi": 93.27047204,
+              "se_pp": 4.509315361
             }
           }
         },
         "egocentric_minus_epic_margin": {
           "hand_count": {
             "published_margin_pp": 6.05,
-            "corrected_margin_pp": 4.714533536547583,
+            "corrected_margin_pp": 4.714533537,
             "iid_ci_pp": {
-              "lo": -2.3133170879576017,
-              "hi": 11.742384161052767,
-              "se_pp": 3.5857039618788784
+              "lo": -2.313317088,
+              "hi": 11.74238416,
+              "se_pp": 3.585703962
             },
             "iid_gold_per_arm": {
               "achievable_by_labelling_alone": true,
               "gold_per_arm": 2246,
-              "floor_half_width_pp": 0.661881103296935
+              "floor_half_width_pp": 0.6618811033
             },
             "model2_direct_deff": {
-              "deff_multiplier": 1.3132563110735354,
+              "deff_multiplier": 1.313256311,
               "ci_pp": {
-                "lo": -3.3392002557385307,
-                "hi": 12.768267328833696,
-                "se_pp": 4.109123359313201
+                "lo": -3.339200256,
+                "hi": 12.76826733,
+                "se_pp": 4.109123359
               },
               "published_inside_ci": true,
               "gold_per_arm_to_exclude_published": {
                 "achievable_by_labelling_alone": true,
                 "gold_per_arm": 3285,
-                "floor_half_width_pp": 0.7584985072834352
+                "floor_half_width_pp": 0.7584985073
               }
             },
             "model1_epic_k37_grid": [
               {
                 "scenario": "low_0.02",
                 "rho_epic": 0.02,
-                "epic_deff_gold": 1.0318918918918918,
-                "epic_deff_unl": 6.296756756756757,
+                "epic_deff_gold": 1.031891892,
+                "epic_deff_unl": 6.296756757,
                 "margin_ci_pp": {
-                  "lo": -2.4856028389397253,
-                  "hi": 11.91466991203489,
-                  "se_pp": 3.6736064704663276
+                  "lo": -2.485602839,
+                  "hi": 11.91466991,
+                  "se_pp": 3.67360647
                 },
                 "published_inside_ci": true,
-                "unlabelled_plus_gold_cluster_floor_half_width_pp": 1.7034302109368582,
+                "unlabelled_plus_gold_cluster_floor_half_width_pp": 1.703430211,
                 "gold_per_arm_to_exclude_published": {
                   "achievable_by_labelling_alone": false,
                   "reason": "the unlabelled pool and the non-shrinking gold cluster term together contribute more variance than the target allows; no number of gold labels reaches it",
-                  "floor_half_width_pp": 1.469738788708356,
-                  "unlabelled_plus_gold_cluster_floor_half_width_pp": 1.7034302109368582
+                  "floor_half_width_pp": 1.469738789,
+                  "unlabelled_plus_gold_cluster_floor_half_width_pp": 1.703430211
                 }
               },
               {
                 "scenario": "matched_ego_anova",
-                "rho_epic": 0.0388728750285341,
-                "epic_deff_gold": 1.0619864763968516,
-                "epic_deff_unl": 11.29500817309745,
+                "rho_epic": 0.03887287503,
+                "epic_deff_gold": 1.061986476,
+                "epic_deff_unl": 11.29500817,
                 "margin_ci_pp": {
-                  "lo": -2.6377150402961402,
-                  "hi": 12.066782113391305,
-                  "se_pp": 3.7512161625608034
+                  "lo": -2.63771504,
+                  "hi": 12.06678211,
+                  "se_pp": 3.751216163
                 },
                 "published_inside_ci": true,
-                "unlabelled_plus_gold_cluster_floor_half_width_pp": 2.264051695347374,
+                "unlabelled_plus_gold_cluster_floor_half_width_pp": 2.264051695,
                 "gold_per_arm_to_exclude_published": {
                   "achievable_by_labelling_alone": false,
                   "reason": "the unlabelled pool and the non-shrinking gold cluster term together contribute more variance than the target allows; no number of gold labels reaches it",
-                  "floor_half_width_pp": 1.9351409683622607,
-                  "unlabelled_plus_gold_cluster_floor_half_width_pp": 2.264051695347374
+                  "floor_half_width_pp": 1.935140968,
+                  "unlabelled_plus_gold_cluster_floor_half_width_pp": 2.264051695
                 }
               },
               {
                 "scenario": "high_0.10",
                 "rho_epic": 0.1,
-                "epic_deff_gold": 1.1594594594594594,
-                "epic_deff_unl": 27.48378378378379,
+                "epic_deff_gold": 1.159459459,
+                "epic_deff_unl": 27.48378378,
                 "margin_ci_pp": {
-                  "lo": -3.1101163606528828,
-                  "hi": 12.539183433748047,
-                  "se_pp": 3.992241673275788
+                  "lo": -3.110116361,
+                  "hi": 12.53918343,
+                  "se_pp": 3.992241673
                 },
                 "published_inside_ci": true,
-                "unlabelled_plus_gold_cluster_floor_half_width_pp": 3.5114162992107985,
+                "unlabelled_plus_gold_cluster_floor_half_width_pp": 3.511416299,
                 "gold_per_arm_to_exclude_published": {
                   "achievable_by_labelling_alone": false,
                   "reason": "the unlabelled pool and the non-shrinking gold cluster term together contribute more variance than the target allows; no number of gold labels reaches it",
-                  "floor_half_width_pp": 2.979469209211014,
-                  "unlabelled_plus_gold_cluster_floor_half_width_pp": 3.5114162992107985
+                  "floor_half_width_pp": 2.979469209,
+                  "unlabelled_plus_gold_cluster_floor_half_width_pp": 3.511416299
                 }
               }
             ]
           },
           "manipulation": {
-            "published_margin_pp": 6.619999999999992,
-            "corrected_margin_pp": -1.3216627752796084,
+            "published_margin_pp": 6.62,
+            "corrected_margin_pp": -1.321662775,
             "iid_ci_pp": {
-              "lo": -10.784772011486629,
-              "hi": 8.141446460927412,
-              "se_pp": 4.828205676660806
+              "lo": -10.78477201,
+              "hi": 8.141446461,
+              "se_pp": 4.828205677
             },
             "iid_gold_per_arm": {
               "achievable_by_labelling_alone": true,
               "gold_per_arm": 89,
-              "floor_half_width_pp": 0.6746732379524902
+              "floor_half_width_pp": 0.674673238
             },
             "model2_direct_deff": {
-              "deff_multiplier": 1.2909024919332928,
+              "deff_multiplier": 1.290902492,
               "ci_pp": {
-                "lo": -12.07344781422209,
-                "hi": 9.430122263662874,
-                "se_pp": 5.485705412829619
+                "lo": -12.07344781,
+                "hi": 9.430122264,
+                "se_pp": 5.485705413
               },
               "published_inside_ci": true,
               "gold_per_arm_to_exclude_published": {
                 "achievable_by_labelling_alone": true,
                 "gold_per_arm": 115,
-                "floor_half_width_pp": 0.7665494970974225
+                "floor_half_width_pp": 0.7665494971
               }
             },
             "model1_epic_k37_grid": [
               {
                 "scenario": "low_0.02",
                 "rho_epic": 0.02,
-                "epic_deff_gold": 1.0318918918918918,
-                "epic_deff_unl": 6.296756756756757,
+                "epic_deff_gold": 1.031891892,
+                "epic_deff_unl": 6.296756757,
                 "margin_ci_pp": {
-                  "lo": -10.941238101444387,
-                  "hi": 8.29791255088517,
-                  "se_pp": 4.9080367813096375
+                  "lo": -10.9412381,
+                  "hi": 8.297912551,
+                  "se_pp": 4.908036781
                 },
                 "published_inside_ci": true,
-                "unlabelled_plus_gold_cluster_floor_half_width_pp": 1.860226919907417,
+                "unlabelled_plus_gold_cluster_floor_half_width_pp": 1.86022692,
                 "gold_per_arm_to_exclude_published": {
                   "achievable_by_labelling_alone": true,
                   "gold_per_arm": 93,
-                  "ego_deff_gold_at_gold_per_arm": 1.0060143075103345,
-                  "epic_deff_gold_at_gold_per_arm": 1.0497297297297297,
-                  "floor_half_width_pp": 1.5101560293131417,
-                  "unlabelled_plus_gold_cluster_floor_half_width_pp": 1.860226919907417
+                  "ego_deff_gold_at_gold_per_arm": 1.006014308,
+                  "epic_deff_gold_at_gold_per_arm": 1.04972973,
+                  "floor_half_width_pp": 1.510156029,
+                  "unlabelled_plus_gold_cluster_floor_half_width_pp": 1.86022692
                 }
               },
               {
                 "scenario": "matched_ego_anova",
-                "rho_epic": 0.0704776359764238,
-                "epic_deff_gold": 1.112383257367811,
-                "epic_deff_unl": 19.665144727918296,
+                "rho_epic": 0.07047763598,
+                "epic_deff_gold": 1.112383257,
+                "epic_deff_unl": 19.66514473,
                 "margin_ci_pp": {
-                  "lo": -11.28414104328885,
-                  "hi": 8.640815492729633,
-                  "se_pp": 5.082990476657734
+                  "lo": -11.28414104,
+                  "hi": 8.640815493,
+                  "se_pp": 5.082990477
                 },
                 "published_inside_ci": true,
-                "unlabelled_plus_gold_cluster_floor_half_width_pp": 3.1959909102744737,
+                "unlabelled_plus_gold_cluster_floor_half_width_pp": 3.19599091,
                 "gold_per_arm_to_exclude_published": {
                   "achievable_by_labelling_alone": true,
                   "gold_per_arm": 105,
-                  "ego_deff_gold_at_gold_per_arm": 1.006798782402987,
-                  "epic_deff_gold_at_gold_per_arm": 1.1980993011229208,
-                  "floor_half_width_pp": 2.5853993357391953,
-                  "unlabelled_plus_gold_cluster_floor_half_width_pp": 3.1959909102744737
+                  "ego_deff_gold_at_gold_per_arm": 1.006798782,
+                  "epic_deff_gold_at_gold_per_arm": 1.198099301,
+                  "floor_half_width_pp": 2.585399336,
+                  "unlabelled_plus_gold_cluster_floor_half_width_pp": 3.19599091
                 }
               },
               {
                 "scenario": "high_0.10",
                 "rho_epic": 0.1,
-                "epic_deff_gold": 1.1594594594594594,
-                "epic_deff_unl": 27.48378378378379,
+                "epic_deff_gold": 1.159459459,
+                "epic_deff_unl": 27.48378378,
                 "margin_ci_pp": {
-                  "lo": -11.479327867831117,
-                  "hi": 8.8360023172719,
-                  "se_pp": 5.18257742115359
+                  "lo": -11.47932787,
+                  "hi": 8.836002317,
+                  "se_pp": 5.182577421
                 },
                 "published_inside_ci": true,
-                "unlabelled_plus_gold_cluster_floor_half_width_pp": 3.763569279383489,
+                "unlabelled_plus_gold_cluster_floor_half_width_pp": 3.763569279,
                 "gold_per_arm_to_exclude_published": {
                   "achievable_by_labelling_alone": true,
                   "gold_per_arm": 113,
-                  "ego_deff_gold_at_gold_per_arm": 1.007321765664755,
-                  "epic_deff_gold_at_gold_per_arm": 1.3027027027027027,
-                  "floor_half_width_pp": 3.043000120056201,
-                  "unlabelled_plus_gold_cluster_floor_half_width_pp": 3.763569279383489
+                  "ego_deff_gold_at_gold_per_arm": 1.007321766,
+                  "epic_deff_gold_at_gold_per_arm": 1.302702703,
+                  "floor_half_width_pp": 3.04300012,
+                  "unlabelled_plus_gold_cluster_floor_half_width_pp": 3.763569279
                 }
               }
             ]
@@ -563,227 +563,227 @@
       "open_judge_arm": {
         "egocentric_10k_prevalence": {
           "hand_count": {
-            "point_pct": 92.4330900243309,
-            "rho_ego_anova": 0.0388728750285341,
-            "deff_max_measured": 1.3132563110735354,
-            "model1_ego_deff_gold": 1.0022355522555038,
-            "model1_ego_deff_unl": 1.004903792044331,
+            "point_pct": 92.43309002,
+            "rho_ego_anova": 0.03887287503,
+            "deff_max_measured": 1.313256311,
+            "model1_ego_deff_gold": 1.002235552,
+            "model1_ego_deff_unl": 1.004903792,
             "iid_ci_pct": {
-              "lo": 86.9497349809276,
-              "hi": 97.9164450677342,
-              "se_pp": 2.7976815322400355
+              "lo": 86.94973498,
+              "hi": 97.91644507,
+              "se_pp": 2.797681532
             },
             "model1_worker_scaled_ci_pct": {
-              "lo": 86.94092358847402,
-              "hi": 97.92525646018778,
-              "se_pp": 2.802177223244098
+              "lo": 86.94092359,
+              "hi": 97.92525646,
+              "se_pp": 2.802177223
             },
             "model2_direct_deff_ci_pct": {
-              "lo": 86.1493079453302,
-              "hi": 98.71687210333161,
-              "se_pp": 3.2060701770881437
+              "lo": 86.14930795,
+              "hi": 98.7168721,
+              "se_pp": 3.206070177
             }
           },
           "manipulation": {
-            "point_pct": 85.0557049558202,
-            "rho_ego_anova": 0.0704776359764238,
-            "deff_max_measured": 1.2909024919332928,
-            "model1_ego_deff_gold": 1.0040531202787037,
-            "model1_ego_deff_unl": 1.0088907154500597,
+            "point_pct": 85.05570496,
+            "rho_ego_anova": 0.07047763598,
+            "deff_max_measured": 1.290902492,
+            "model1_ego_deff_gold": 1.00405312,
+            "model1_ego_deff_unl": 1.008890715,
             "iid_ci_pct": {
-              "lo": 77.89957308696617,
-              "hi": 92.21183682467424,
-              "se_pp": 3.651154779016702
+              "lo": 77.89957309,
+              "hi": 92.21183682,
+              "se_pp": 3.651154779
             },
             "model1_worker_scaled_ci_pct": {
-              "lo": 77.8772440397629,
-              "hi": 92.2341658718775,
-              "se_pp": 3.6625473593801106
+              "lo": 77.87724404,
+              "hi": 92.23416587,
+              "se_pp": 3.662547359
             },
             "model2_direct_deff_ci_pct": {
-              "lo": 76.92505892355652,
-              "hi": 93.18635098808387,
-              "se_pp": 4.14836501915197
+              "lo": 76.92505892,
+              "hi": 93.18635099,
+              "se_pp": 4.148365019
             }
           }
         },
         "egocentric_minus_epic_margin": {
           "hand_count": {
             "published_margin_pp": 6.05,
-            "corrected_margin_pp": 3.01510060634147,
+            "corrected_margin_pp": 3.015100606,
             "iid_ci_pp": {
-              "lo": -5.228935292382755,
-              "hi": 11.259136505065696,
-              "se_pp": 4.206218054899033
+              "lo": -5.228935292,
+              "hi": 11.25913651,
+              "se_pp": 4.206218055
             },
             "iid_gold_per_arm": {
               "achievable_by_labelling_alone": false,
               "reason": "the unlabelled pool alone contributes more variance than the target allows; no number of gold labels reaches it without a larger judged pool",
-              "floor_half_width_pp": 5.296311384221164
+              "floor_half_width_pp": 5.296311384
             },
             "model2_direct_deff": {
-              "deff_multiplier": 1.3132563110735354,
+              "deff_multiplier": 1.313256311,
               "ci_pp": {
-                "lo": -6.4323498375913575,
-                "hi": 12.462551050274296,
-                "se_pp": 4.820216350123324
+                "lo": -6.432349838,
+                "hi": 12.46255105,
+                "se_pp": 4.82021635
               },
               "published_inside_ci": true,
               "gold_per_arm_to_exclude_published": {
                 "achievable_by_labelling_alone": false,
                 "reason": "the unlabelled pool alone contributes more variance than the target allows; no number of gold labels reaches it without a larger judged pool",
-                "floor_half_width_pp": 6.069434916678366
+                "floor_half_width_pp": 6.069434917
               }
             },
             "model1_epic_k37_grid": [
               {
                 "scenario": "low_0.02",
                 "rho_epic": 0.02,
-                "epic_deff_gold": 1.0318918918918918,
-                "epic_deff_unl": 1.075135135135135,
+                "epic_deff_gold": 1.031891892,
+                "epic_deff_unl": 1.075135135,
                 "margin_ci_pp": {
-                  "lo": -5.351767059890541,
-                  "hi": 11.38196827257348,
-                  "se_pp": 4.268888475619346
+                  "lo": -5.35176706,
+                  "hi": 11.38196827,
+                  "se_pp": 4.268888476
                 },
                 "published_inside_ci": true,
-                "unlabelled_plus_gold_cluster_floor_half_width_pp": 5.4866422747479895,
+                "unlabelled_plus_gold_cluster_floor_half_width_pp": 5.486642275,
                 "gold_per_arm_to_exclude_published": {
                   "achievable_by_labelling_alone": false,
                   "reason": "the unlabelled pool and the non-shrinking gold cluster term together contribute more variance than the target allows; no number of gold labels reaches it",
-                  "floor_half_width_pp": 5.420538259803427,
-                  "unlabelled_plus_gold_cluster_floor_half_width_pp": 5.4866422747479895
+                  "floor_half_width_pp": 5.42053826,
+                  "unlabelled_plus_gold_cluster_floor_half_width_pp": 5.486642275
                 }
               },
               {
                 "scenario": "matched_ego_anova",
-                "rho_epic": 0.0388728750285341,
-                "epic_deff_gold": 1.0619864763968516,
-                "epic_deff_unl": 1.1460359359180066,
+                "rho_epic": 0.03887287503,
+                "epic_deff_gold": 1.061986476,
+                "epic_deff_unl": 1.146035936,
                 "margin_ci_pp": {
-                  "lo": -5.460663398807822,
-                  "hi": 11.490864611490762,
-                  "se_pp": 4.32444885314477
+                  "lo": -5.460663399,
+                  "hi": 11.49086461,
+                  "se_pp": 4.324448853
                 },
                 "published_inside_ci": true,
-                "unlabelled_plus_gold_cluster_floor_half_width_pp": 5.652256599216395,
+                "unlabelled_plus_gold_cluster_floor_half_width_pp": 5.652256599,
                 "gold_per_arm_to_exclude_published": {
                   "achievable_by_labelling_alone": false,
                   "reason": "the unlabelled pool and the non-shrinking gold cluster term together contribute more variance than the target allows; no number of gold labels reaches it",
-                  "floor_half_width_pp": 5.530585782993828,
-                  "unlabelled_plus_gold_cluster_floor_half_width_pp": 5.652256599216395
+                  "floor_half_width_pp": 5.530585783,
+                  "unlabelled_plus_gold_cluster_floor_half_width_pp": 5.652256599
                 }
               },
               {
                 "scenario": "high_0.10",
                 "rho_epic": 0.1,
-                "epic_deff_gold": 1.1594594594594594,
-                "epic_deff_unl": 1.3756756756756756,
+                "epic_deff_gold": 1.159459459,
+                "epic_deff_unl": 1.375675676,
                 "margin_ci_pp": {
-                  "lo": -5.804141005885322,
-                  "hi": 11.834342218568262,
-                  "se_pp": 4.49969575042799
+                  "lo": -5.804141006,
+                  "hi": 11.83434222,
+                  "se_pp": 4.49969575
                 },
                 "published_inside_ci": true,
-                "unlabelled_plus_gold_cluster_floor_half_width_pp": 6.1581636285773405,
+                "unlabelled_plus_gold_cluster_floor_half_width_pp": 6.158163629,
                 "gold_per_arm_to_exclude_published": {
                   "achievable_by_labelling_alone": false,
                   "reason": "the unlabelled pool and the non-shrinking gold cluster term together contribute more variance than the target allows; no number of gold labels reaches it",
-                  "floor_half_width_pp": 5.872878814520655,
-                  "unlabelled_plus_gold_cluster_floor_half_width_pp": 6.1581636285773405
+                  "floor_half_width_pp": 5.872878815,
+                  "unlabelled_plus_gold_cluster_floor_half_width_pp": 6.158163629
                 }
               }
             ]
           },
           "manipulation": {
-            "published_margin_pp": 6.619999999999992,
-            "corrected_margin_pp": -1.015723615608377,
+            "published_margin_pp": 6.62,
+            "corrected_margin_pp": -1.015723616,
             "iid_ci_pp": {
-              "lo": -11.67647322780677,
-              "hi": 9.645025996590016,
-              "se_pp": 5.439257913047906
+              "lo": -11.67647323,
+              "hi": 9.645025997,
+              "se_pp": 5.439257913
             },
             "iid_gold_per_arm": {
               "achievable_by_labelling_alone": true,
               "gold_per_arm": 226,
-              "floor_half_width_pp": 6.142977322540821
+              "floor_half_width_pp": 6.142977323
             },
             "model2_direct_deff": {
-              "deff_multiplier": 1.2909024919332928,
+              "deff_multiplier": 1.290902492,
               "ci_pp": {
-                "lo": -13.12824237908078,
-                "hi": 11.096795147864027,
-                "se_pp": 6.179970070375989
+                "lo": -13.12824238,
+                "hi": 11.09679515,
+                "se_pp": 6.17997007
               },
               "published_inside_ci": true,
               "gold_per_arm_to_exclude_published": {
                 "achievable_by_labelling_alone": true,
                 "gold_per_arm": 625,
-                "floor_half_width_pp": 6.979521214692277
+                "floor_half_width_pp": 6.979521215
               }
             },
             "model1_epic_k37_grid": [
               {
                 "scenario": "low_0.02",
                 "rho_epic": 0.02,
-                "epic_deff_gold": 1.0318918918918918,
-                "epic_deff_unl": 1.075135135135135,
+                "epic_deff_gold": 1.031891892,
+                "epic_deff_unl": 1.075135135,
                 "margin_ci_pp": {
-                  "lo": -11.813366047962843,
-                  "hi": 9.781918816746089,
-                  "se_pp": 5.509102472047902
+                  "lo": -11.81336605,
+                  "hi": 9.781918817,
+                  "se_pp": 5.509102472
                 },
                 "published_inside_ci": true,
-                "unlabelled_plus_gold_cluster_floor_half_width_pp": 6.379766761335956,
+                "unlabelled_plus_gold_cluster_floor_half_width_pp": 6.379766761,
                 "gold_per_arm_to_exclude_published": {
                   "achievable_by_labelling_alone": true,
                   "gold_per_arm": 264,
-                  "ego_deff_gold_at_gold_per_arm": 1.0171930747306301,
-                  "epic_deff_gold_at_gold_per_arm": 1.1421621621621623,
-                  "floor_half_width_pp": 6.247456897108309,
-                  "unlabelled_plus_gold_cluster_floor_half_width_pp": 6.379766761335956
+                  "ego_deff_gold_at_gold_per_arm": 1.017193075,
+                  "epic_deff_gold_at_gold_per_arm": 1.142162162,
+                  "floor_half_width_pp": 6.247456897,
+                  "unlabelled_plus_gold_cluster_floor_half_width_pp": 6.379766761
                 }
               },
               {
                 "scenario": "matched_ego_anova",
-                "rho_epic": 0.0704776359764238,
-                "epic_deff_gold": 1.112383257367811,
-                "epic_deff_unl": 1.2647673351546733,
+                "rho_epic": 0.07047763598,
+                "epic_deff_gold": 1.112383257,
+                "epic_deff_unl": 1.264767335,
                 "margin_ci_pp": {
-                  "lo": -12.115054489713453,
-                  "hi": 10.083607258496698,
-                  "se_pp": 5.663027974827692
+                  "lo": -12.11505449,
+                  "hi": 10.08360726,
+                  "se_pp": 5.663027975
                 },
                 "published_inside_ci": true,
-                "unlabelled_plus_gold_cluster_floor_half_width_pp": 6.8827990702474455,
+                "unlabelled_plus_gold_cluster_floor_half_width_pp": 6.88279907,
                 "gold_per_arm_to_exclude_published": {
                   "achievable_by_labelling_alone": true,
                   "gold_per_arm": 424,
-                  "ego_deff_gold_at_gold_per_arm": 1.0276527399659947,
-                  "epic_deff_gold_at_gold_per_arm": 1.8057308112980344,
-                  "floor_half_width_pp": 6.46344299930641,
-                  "unlabelled_plus_gold_cluster_floor_half_width_pp": 6.8827990702474455
+                  "ego_deff_gold_at_gold_per_arm": 1.02765274,
+                  "epic_deff_gold_at_gold_per_arm": 1.805730811,
+                  "floor_half_width_pp": 6.463442999,
+                  "unlabelled_plus_gold_cluster_floor_half_width_pp": 6.88279907
                 }
               },
               {
                 "scenario": "high_0.10",
                 "rho_epic": 0.1,
-                "epic_deff_gold": 1.1594594594594594,
-                "epic_deff_unl": 1.3756756756756756,
+                "epic_deff_gold": 1.159459459,
+                "epic_deff_unl": 1.375675676,
                 "margin_ci_pp": {
-                  "lo": -12.287758485729237,
-                  "hi": 10.256311254512482,
-                  "se_pp": 5.751143877659607
+                  "lo": -12.28775849,
+                  "hi": 10.25631125,
+                  "se_pp": 5.751143878
                 },
                 "published_inside_ci": true,
-                "unlabelled_plus_gold_cluster_floor_half_width_pp": 7.16064367513794,
+                "unlabelled_plus_gold_cluster_floor_half_width_pp": 7.160643675,
                 "gold_per_arm_to_exclude_published": {
                   "achievable_by_labelling_alone": true,
                   "gold_per_arm": 659,
-                  "ego_deff_gold_at_gold_per_arm": 1.0430153732804361,
-                  "epic_deff_gold_at_gold_per_arm": 2.7783783783783784,
-                  "floor_half_width_pp": 6.5864829593686185,
-                  "unlabelled_plus_gold_cluster_floor_half_width_pp": 7.16064367513794
+                  "ego_deff_gold_at_gold_per_arm": 1.043015373,
+                  "epic_deff_gold_at_gold_per_arm": 2.778378378,
+                  "floor_half_width_pp": 6.586482959,
+                  "unlabelled_plus_gold_cluster_floor_half_width_pp": 7.160643675
                 }
               }
             ]
@@ -803,34 +803,34 @@
             "at_risk_over": 24,
             "over_wilson": {
               "rate_pct": 37.5,
-              "lo_pct": 21.159367559548777,
-              "hi_pct": 57.290037557325725
+              "lo_pct": 21.15936756,
+              "hi_pct": 57.29003756
             },
             "under": 0,
             "at_risk_under": 129,
             "under_wilson": {
               "rate_pct": 0.0,
               "lo_pct": 0.0,
-              "hi_pct": 2.8917619956878258
+              "hi_pct": 2.891761996
             },
-            "fisher_p": 1.3125524209489247e-08
+            "fisher_p": 1.312552421e-08
           },
           "manipulation": {
             "over": 10,
             "at_risk_over": 33,
             "over_wilson": {
-              "rate_pct": 30.303030303030305,
-              "lo_pct": 17.375531424053605,
-              "hi_pct": 47.33813514580058
+              "rate_pct": 30.3030303,
+              "lo_pct": 17.37553142,
+              "hi_pct": 47.33813515
             },
             "under": 4,
             "at_risk_under": 120,
             "under_wilson": {
-              "rate_pct": 3.3333333333333335,
-              "lo_pct": 1.30375510983506,
-              "hi_pct": 8.258033755910601
+              "rate_pct": 3.333333333,
+              "lo_pct": 1.30375511,
+              "hi_pct": 8.258033756
             },
-            "fisher_p": 3.414829921769251e-05
+            "fisher_p": 3.414829922e-05
           },
           "hand_count_ternary": {
             "over": 15,
@@ -849,34 +849,34 @@
               "at_risk_over": 5,
               "over_wilson": {
                 "rate_pct": 60.0,
-                "lo_pct": 23.07242812760128,
-                "hi_pct": 88.2379225767352
+                "lo_pct": 23.07242813,
+                "hi_pct": 88.23792258
               },
               "under": 0,
               "at_risk_under": 58,
               "under_wilson": {
                 "rate_pct": 0.0,
                 "lo_pct": 0.0,
-                "hi_pct": 6.211785578720291
+                "hi_pct": 6.211785579
               },
-              "fisher_p": 0.0002518193951298129
+              "fisher_p": 0.0002518193951
             },
             "manipulation": {
               "over": 6,
               "at_risk_over": 9,
               "over_wilson": {
-                "rate_pct": 66.66666666666666,
-                "lo_pct": 35.420213558039634,
-                "hi_pct": 87.9416181613089
+                "rate_pct": 66.66666667,
+                "lo_pct": 35.42021356,
+                "hi_pct": 87.94161816
               },
               "under": 1,
               "at_risk_under": 54,
               "under_wilson": {
-                "rate_pct": 1.8518518518518516,
-                "lo_pct": 0.3276487718229068,
-                "hi_pct": 9.771437488781931
+                "rate_pct": 1.851851852,
+                "lo_pct": 0.3276487718,
+                "hi_pct": 9.771437489
               },
-              "fisher_p": 8.263586413746484e-06
+              "fisher_p": 8.263586414e-06
             },
             "hand_count_ternary": {
               "over": 8,
@@ -894,34 +894,34 @@
               "at_risk_over": 8,
               "over_wilson": {
                 "rate_pct": 25.0,
-                "lo_pct": 7.1479212752109,
-                "hi_pct": 59.07245696898311
+                "lo_pct": 7.147921275,
+                "hi_pct": 59.07245697
               },
               "under": 0,
               "at_risk_under": 52,
               "under_wilson": {
                 "rate_pct": 0.0,
                 "lo_pct": 0.0,
-                "hi_pct": 6.879223612386235
+                "hi_pct": 6.879223612
               },
-              "fisher_p": 0.015819209039548022
+              "fisher_p": 0.01581920904
             },
             "manipulation": {
               "over": 1,
               "at_risk_over": 11,
               "over_wilson": {
-                "rate_pct": 9.090909090909092,
-                "lo_pct": 1.6232172885884855,
-                "hi_pct": 37.73584364515957
+                "rate_pct": 9.090909091,
+                "lo_pct": 1.623217289,
+                "hi_pct": 37.73584365
               },
               "under": 2,
               "at_risk_under": 49,
               "under_wilson": {
-                "rate_pct": 4.081632653061225,
-                "lo_pct": 1.1265633366185788,
-                "hi_pct": 13.713032306080065
+                "rate_pct": 4.081632653,
+                "lo_pct": 1.126563337,
+                "hi_pct": 13.71303231
               },
-              "fisher_p": 0.46160140268848615
+              "fisher_p": 0.4616014027
             },
             "hand_count_ternary": {
               "over": 3,
@@ -938,35 +938,35 @@
               "over": 4,
               "at_risk_over": 11,
               "over_wilson": {
-                "rate_pct": 36.36363636363637,
-                "lo_pct": 15.166471095367573,
-                "hi_pct": 64.6198825492151
+                "rate_pct": 36.36363636,
+                "lo_pct": 15.1664711,
+                "hi_pct": 64.61988255
               },
               "under": 0,
               "at_risk_under": 19,
               "under_wilson": {
                 "rate_pct": 0.0,
                 "lo_pct": 0.0,
-                "hi_pct": 16.817922405261626
+                "hi_pct": 16.81792241
               },
-              "fisher_p": 0.012041598248494798
+              "fisher_p": 0.01204159825
             },
             "manipulation": {
               "over": 3,
               "at_risk_over": 13,
               "over_wilson": {
-                "rate_pct": 23.076923076923077,
-                "lo_pct": 8.179528718498569,
-                "hi_pct": 50.256375946727495
+                "rate_pct": 23.07692308,
+                "lo_pct": 8.179528718,
+                "hi_pct": 50.25637595
               },
               "under": 1,
               "at_risk_under": 17,
               "under_wilson": {
-                "rate_pct": 5.88235294117647,
-                "lo_pct": 1.0460400984997564,
-                "hi_pct": 26.982030637575406
+                "rate_pct": 5.882352941,
+                "lo_pct": 1.046040098,
+                "hi_pct": 26.98203064
               },
-              "fisher_p": 0.29034847655537316
+              "fisher_p": 0.2903484766
             },
             "hand_count_ternary": {
               "over": 4,
@@ -985,35 +985,35 @@
               "over": 7,
               "at_risk_over": 21,
               "over_wilson": {
-                "rate_pct": 33.33333333333333,
-                "lo_pct": 17.194752605083476,
-                "hi_pct": 54.62654802574476
+                "rate_pct": 33.33333333,
+                "lo_pct": 17.19475261,
+                "hi_pct": 54.62654803
               },
               "under": 0,
               "at_risk_under": 72,
               "under_wilson": {
                 "rate_pct": 0.0,
                 "lo_pct": 0.0,
-                "hi_pct": 5.065117259645781
+                "hi_pct": 5.06511726
               },
-              "fisher_p": 1.2274080024546947e-05
+              "fisher_p": 1.227408002e-05
             },
             "manipulation": {
               "over": 8,
               "at_risk_over": 27,
               "over_wilson": {
-                "rate_pct": 29.629629629629626,
-                "lo_pct": 15.853040469779762,
-                "hi_pct": 48.480682964148144
+                "rate_pct": 29.62962963,
+                "lo_pct": 15.85304047,
+                "hi_pct": 48.48068296
               },
               "under": 1,
               "at_risk_under": 66,
               "under_wilson": {
-                "rate_pct": 1.5151515151515151,
-                "lo_pct": 0.26796405439821064,
-                "hi_pct": 8.095920262066398
+                "rate_pct": 1.515151515,
+                "lo_pct": 0.2679640544,
+                "hi_pct": 8.095920262
               },
-              "fisher_p": 0.00015721162553555178
+              "fisher_p": 0.0001572116255
             },
             "hand_count_ternary": {
               "over": 13,
@@ -1031,34 +1031,34 @@
               "at_risk_over": 24,
               "over_wilson": {
                 "rate_pct": 37.5,
-                "lo_pct": 21.159367559548777,
-                "hi_pct": 57.290037557325725
+                "lo_pct": 21.15936756,
+                "hi_pct": 57.29003756
               },
               "under": 0,
               "at_risk_under": 129,
               "under_wilson": {
                 "rate_pct": 0.0,
                 "lo_pct": 0.0,
-                "hi_pct": 2.8917619956878258
+                "hi_pct": 2.891761996
               },
-              "fisher_p": 1.3125524209489247e-08
+              "fisher_p": 1.312552421e-08
             },
             "manipulation": {
               "over": 10,
               "at_risk_over": 33,
               "over_wilson": {
-                "rate_pct": 30.303030303030305,
-                "lo_pct": 17.375531424053605,
-                "hi_pct": 47.33813514580058
+                "rate_pct": 30.3030303,
+                "lo_pct": 17.37553142,
+                "hi_pct": 47.33813515
               },
               "under": 4,
               "at_risk_under": 120,
               "under_wilson": {
-                "rate_pct": 3.3333333333333335,
-                "lo_pct": 1.30375510983506,
-                "hi_pct": 8.258033755910601
+                "rate_pct": 3.333333333,
+                "lo_pct": 1.30375511,
+                "hi_pct": 8.258033756
               },
-              "fisher_p": 3.414829921769251e-05
+              "fisher_p": 3.414829922e-05
             },
             "hand_count_ternary": {
               "over": 15,
@@ -1076,34 +1076,34 @@
               "at_risk_over": 24,
               "over_wilson": {
                 "rate_pct": 37.5,
-                "lo_pct": 21.159367559548777,
-                "hi_pct": 57.290037557325725
+                "lo_pct": 21.15936756,
+                "hi_pct": 57.29003756
               },
               "under": 0,
               "at_risk_under": 105,
               "under_wilson": {
                 "rate_pct": 0.0,
                 "lo_pct": 0.0,
-                "hi_pct": 3.5294076929109894
+                "hi_pct": 3.529407693
               },
-              "fisher_p": 6.380432263253846e-08
+              "fisher_p": 6.380432263e-08
             },
             "manipulation": {
               "over": 10,
               "at_risk_over": 33,
               "over_wilson": {
-                "rate_pct": 30.303030303030305,
-                "lo_pct": 17.375531424053605,
-                "hi_pct": 47.33813514580058
+                "rate_pct": 30.3030303,
+                "lo_pct": 17.37553142,
+                "hi_pct": 47.33813515
               },
               "under": 3,
               "at_risk_under": 96,
               "under_wilson": {
                 "rate_pct": 3.125,
-                "lo_pct": 1.0684070371201164,
-                "hi_pct": 8.78867932453698
+                "lo_pct": 1.068407037,
+                "hi_pct": 8.788679325
               },
-              "fisher_p": 6.0068647284651634e-05
+              "fisher_p": 6.006864728e-05
             },
             "hand_count_ternary": {
               "over": 15,
@@ -1161,34 +1161,34 @@
             "at_risk_over": 24,
             "over_wilson": {
               "rate_pct": 25.0,
-              "lo_pct": 11.999366228595004,
-              "hi_pct": 44.899444005154
+              "lo_pct": 11.99936623,
+              "hi_pct": 44.89944401
             },
             "under": 0,
             "at_risk_under": 129,
             "under_wilson": {
               "rate_pct": 0.0,
               "lo_pct": 0.0,
-              "hi_pct": 2.8917619956878258
+              "hi_pct": 2.891761996
             },
-            "fisher_p": 8.342830899650418e-06
+            "fisher_p": 8.3428309e-06
           },
           "manipulation": {
             "over": 10,
             "at_risk_over": 33,
             "over_wilson": {
-              "rate_pct": 30.303030303030305,
-              "lo_pct": 17.375531424053605,
-              "hi_pct": 47.33813514580058
+              "rate_pct": 30.3030303,
+              "lo_pct": 17.37553142,
+              "hi_pct": 47.33813515
             },
             "under": 2,
             "at_risk_under": 120,
             "under_wilson": {
-              "rate_pct": 1.6666666666666667,
-              "lo_pct": 0.4582564565921137,
-              "hi_pct": 5.87359629721589
+              "rate_pct": 1.666666667,
+              "lo_pct": 0.4582564566,
+              "hi_pct": 5.873596297
             },
-            "fisher_p": 3.101786955374222e-06
+            "fisher_p": 3.101786955e-06
           },
           "hand_count_ternary": {
             "over": 16,
@@ -1207,34 +1207,34 @@
               "at_risk_over": 5,
               "over_wilson": {
                 "rate_pct": 40.0,
-                "lo_pct": 11.762077423264783,
-                "hi_pct": 76.9275718723987
+                "lo_pct": 11.76207742,
+                "hi_pct": 76.92757187
               },
               "under": 0,
               "at_risk_under": 58,
               "under_wilson": {
                 "rate_pct": 0.0,
                 "lo_pct": 0.0,
-                "hi_pct": 6.211785578720291
+                "hi_pct": 6.211785579
               },
-              "fisher_p": 0.005120327700972863
+              "fisher_p": 0.005120327701
             },
             "manipulation": {
               "over": 3,
               "at_risk_over": 9,
               "over_wilson": {
-                "rate_pct": 33.33333333333333,
-                "lo_pct": 12.05838183869109,
-                "hi_pct": 64.57978644196037
+                "rate_pct": 33.33333333,
+                "lo_pct": 12.05838184,
+                "hi_pct": 64.57978644
               },
               "under": 0,
               "at_risk_under": 54,
               "under_wilson": {
                 "rate_pct": 0.0,
                 "lo_pct": 0.0,
-                "hi_pct": 6.64135880908964
+                "hi_pct": 6.641358809
               },
-              "fisher_p": 0.0021152829190904283
+              "fisher_p": 0.002115282919
             },
             "hand_count_ternary": {
               "over": 6,
@@ -1252,34 +1252,34 @@
               "at_risk_over": 8,
               "over_wilson": {
                 "rate_pct": 25.0,
-                "lo_pct": 7.1479212752109,
-                "hi_pct": 59.07245696898311
+                "lo_pct": 7.147921275,
+                "hi_pct": 59.07245697
               },
               "under": 0,
               "at_risk_under": 52,
               "under_wilson": {
                 "rate_pct": 0.0,
                 "lo_pct": 0.0,
-                "hi_pct": 6.879223612386235
+                "hi_pct": 6.879223612
               },
-              "fisher_p": 0.015819209039548022
+              "fisher_p": 0.01581920904
             },
             "manipulation": {
               "over": 3,
               "at_risk_over": 11,
               "over_wilson": {
-                "rate_pct": 27.27272727272727,
-                "lo_pct": 9.746059290024888,
-                "hi_pct": 56.56453011761291
+                "rate_pct": 27.27272727,
+                "lo_pct": 9.74605929,
+                "hi_pct": 56.56453012
               },
               "under": 2,
               "at_risk_under": 49,
               "under_wilson": {
-                "rate_pct": 4.081632653061225,
-                "lo_pct": 1.1265633366185788,
-                "hi_pct": 13.713032306080065
+                "rate_pct": 4.081632653,
+                "lo_pct": 1.126563337,
+                "hi_pct": 13.71303231
               },
-              "fisher_p": 0.0385739333722969
+              "fisher_p": 0.03857393337
             },
             "hand_count_ternary": {
               "over": 6,
@@ -1296,35 +1296,35 @@
               "over": 2,
               "at_risk_over": 11,
               "over_wilson": {
-                "rate_pct": 18.181818181818183,
-                "lo_pct": 5.136768974608513,
-                "hi_pct": 47.69805619608442
+                "rate_pct": 18.18181818,
+                "lo_pct": 5.136768975,
+                "hi_pct": 47.6980562
               },
               "under": 0,
               "at_risk_under": 19,
               "under_wilson": {
                 "rate_pct": 0.0,
                 "lo_pct": 0.0,
-                "hi_pct": 16.817922405261626
+                "hi_pct": 16.81792241
               },
-              "fisher_p": 0.1264367816091954
+              "fisher_p": 0.1264367816
             },
             "manipulation": {
               "over": 4,
               "at_risk_over": 13,
               "over_wilson": {
-                "rate_pct": 30.76923076923077,
-                "lo_pct": 12.680703655710515,
-                "hi_pct": 57.63065681945096
+                "rate_pct": 30.76923077,
+                "lo_pct": 12.68070366,
+                "hi_pct": 57.63065682
               },
               "under": 0,
               "at_risk_under": 17,
               "under_wilson": {
                 "rate_pct": 0.0,
                 "lo_pct": 0.0,
-                "hi_pct": 18.43181350088518
+                "hi_pct": 18.4318135
               },
-              "fisher_p": 0.026090129538405407
+              "fisher_p": 0.02609012954
             },
             "hand_count_ternary": {
               "over": 4,
@@ -1343,35 +1343,35 @@
               "over": 5,
               "at_risk_over": 21,
               "over_wilson": {
-                "rate_pct": 23.809523809523807,
-                "lo_pct": 10.628013022636464,
-                "hi_pct": 45.09117368295076
+                "rate_pct": 23.80952381,
+                "lo_pct": 10.62801302,
+                "hi_pct": 45.09117368
               },
               "under": 0,
               "at_risk_under": 72,
               "under_wilson": {
                 "rate_pct": 0.0,
                 "lo_pct": 0.0,
-                "hi_pct": 5.065117259645781
+                "hi_pct": 5.06511726
               },
-              "fisher_p": 0.0003915431527830476
+              "fisher_p": 0.0003915431528
             },
             "manipulation": {
               "over": 8,
               "at_risk_over": 27,
               "over_wilson": {
-                "rate_pct": 29.629629629629626,
-                "lo_pct": 15.853040469779762,
-                "hi_pct": 48.480682964148144
+                "rate_pct": 29.62962963,
+                "lo_pct": 15.85304047,
+                "hi_pct": 48.48068296
               },
               "under": 0,
               "at_risk_under": 66,
               "under_wilson": {
                 "rate_pct": 0.0,
                 "lo_pct": 0.0,
-                "hi_pct": 5.500255701354129
+                "hi_pct": 5.500255701
               },
-              "fisher_p": 2.1799328173771455e-05
+              "fisher_p": 2.179932817e-05
             },
             "hand_count_ternary": {
               "over": 14,
@@ -1389,34 +1389,34 @@
               "at_risk_over": 24,
               "over_wilson": {
                 "rate_pct": 25.0,
-                "lo_pct": 11.999366228595004,
-                "hi_pct": 44.899444005154
+                "lo_pct": 11.99936623,
+                "hi_pct": 44.89944401
               },
               "under": 0,
               "at_risk_under": 129,
               "under_wilson": {
                 "rate_pct": 0.0,
                 "lo_pct": 0.0,
-                "hi_pct": 2.8917619956878258
+                "hi_pct": 2.891761996
               },
-              "fisher_p": 8.342830899650418e-06
+              "fisher_p": 8.3428309e-06
             },
             "manipulation": {
               "over": 10,
               "at_risk_over": 33,
               "over_wilson": {
-                "rate_pct": 30.303030303030305,
-                "lo_pct": 17.375531424053605,
-                "hi_pct": 47.33813514580058
+                "rate_pct": 30.3030303,
+                "lo_pct": 17.37553142,
+                "hi_pct": 47.33813515
               },
               "under": 2,
               "at_risk_under": 120,
               "under_wilson": {
-                "rate_pct": 1.6666666666666667,
-                "lo_pct": 0.4582564565921137,
-                "hi_pct": 5.87359629721589
+                "rate_pct": 1.666666667,
+                "lo_pct": 0.4582564566,
+                "hi_pct": 5.873596297
               },
-              "fisher_p": 3.101786955374222e-06
+              "fisher_p": 3.101786955e-06
             },
             "hand_count_ternary": {
               "over": 16,
@@ -1434,34 +1434,34 @@
               "at_risk_over": 24,
               "over_wilson": {
                 "rate_pct": 25.0,
-                "lo_pct": 11.999366228595004,
-                "hi_pct": 44.899444005154
+                "lo_pct": 11.99936623,
+                "hi_pct": 44.89944401
               },
               "under": 0,
               "at_risk_under": 105,
               "under_wilson": {
                 "rate_pct": 0.0,
                 "lo_pct": 0.0,
-                "hi_pct": 3.5294076929109894
+                "hi_pct": 3.529407693
               },
-              "fisher_p": 2.3662411665908598e-05
+              "fisher_p": 2.366241167e-05
             },
             "manipulation": {
               "over": 10,
               "at_risk_over": 33,
               "over_wilson": {
-                "rate_pct": 30.303030303030305,
-                "lo_pct": 17.375531424053605,
-                "hi_pct": 47.33813514580058
+                "rate_pct": 30.3030303,
+                "lo_pct": 17.37553142,
+                "hi_pct": 47.33813515
               },
               "under": 1,
               "at_risk_under": 96,
               "under_wilson": {
-                "rate_pct": 1.0416666666666665,
-                "lo_pct": 0.18411702168162486,
-                "hi_pct": 5.666617622715785
+                "rate_pct": 1.041666667,
+                "lo_pct": 0.1841170217,
+                "hi_pct": 5.666617623
               },
-              "fisher_p": 3.4129391021122735e-06
+              "fisher_p": 3.412939102e-06
             },
             "hand_count_ternary": {
               "over": 16,

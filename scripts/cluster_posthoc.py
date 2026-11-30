@@ -16,6 +16,17 @@ Computes three blocks specified in D091 before this script was run:
 - `error_direction_both_judges`: exact counts, Wilson 95% CIs, two-sided Fisher's exact
   p-values, batch/pace sensitivity subsets, per-corpus cells, and rubric edge-case tag counts
   for both `gemini-2.5-flash` (vendor, stored) and `Qwen3-VL` (open, live).
+
+Regeneration is byte-stable across the Python versions the project runs on. Two things make it
+so. `anova_icc` accumulates with `math.fsum`, which is exactly rounded, where the builtin
+`sum()` on floats changed to compensated summation in Python 3.12 and gave a different last
+digit either side of that release. And every float is written at `_SIG_DIGITS` significant
+digits (`canonicalise`), because the variance components this script imports from
+`scripts/margin_analysis.py` still carry that last-digit drift (about 1e-16 to 1e-13 relative,
+measured between 3.11 and 3.13) and it must not reach the file. Rounding is applied once, to
+the finished payload; no intermediate value is rounded, and integers, booleans and strings are
+left alone. `tests/test_cluster_posthoc.py` asserts the committed file equals a fresh run
+byte for byte.
 """
 
 from __future__ import annotations
@@ -62,6 +73,35 @@ _Z = float(norm.ppf(0.975))
 _EPIC_PARTICIPANTS = 37
 _EPIC_ICC_GRID = (0.02, 0.10)
 _TASK_TO_H2 = {"hand_count": "hand_ge1", "manipulation": "active_manipulation"}
+# Significant digits every float is written at. Ten is five or more digits past anything a
+# document quotes from this file, and three past the largest cross-interpreter drift measured
+# (6.6e-14 relative), so the written value does not depend on the interpreter.
+_SIG_DIGITS = 10
+
+
+def canonicalise(value: Any) -> Any:
+    """`value` with every float rounded to `_SIG_DIGITS` significant digits, recursively.
+
+    Idempotent. Integers, booleans, strings and `None` pass through unchanged, as do key order
+    and list order. Non-finite floats are rejected: the artifact is strict JSON.
+    """
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, float):
+        if not math.isfinite(value):
+            raise ValueError(f"non-finite float in the post-hoc payload: {value!r}")
+        # `+ 0.0` turns a rounded -0.0 into 0.0, so the sign of a zero cannot differ between runs.
+        return float(f"{value:.{_SIG_DIGITS}g}") + 0.0
+    if isinstance(value, dict):
+        return {k: canonicalise(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [canonicalise(v) for v in value]
+    return value
+
+
+def render(payload: dict[str, Any]) -> str:
+    """The exact text of `data/cluster_posthoc.json` for `payload`."""
+    return json.dumps(canonicalise(payload), indent=2, allow_nan=False) + "\n"
 
 
 def anova_icc(values: list[float], cluster_ids: list[str]) -> dict[str, float]:
@@ -95,16 +135,20 @@ def anova_icc(values: list[float], cluster_ids: list[str]) -> dict[str, float]:
             "deff_analytic": 1.0,
         }
 
-    grand_mean = sum(values) / n_total
-    ssb = 0.0
-    ssw = 0.0
+    # math.fsum, not sum() or `+=`: fsum is exactly rounded on every interpreter, while float
+    # sum() became compensated in Python 3.12 and moved the last digit of the ICC across versions.
+    grand_mean = math.fsum(values) / n_total
+    ssb_terms: list[float] = []
+    ssw_terms: list[float] = []
     sum_m_sq = 0
     for grp in groups.values():
         m_i = len(grp)
         sum_m_sq += m_i * m_i
-        mean_i = sum(grp) / m_i
-        ssb += m_i * (mean_i - grand_mean) ** 2
-        ssw += sum((x - mean_i) ** 2 for x in grp)
+        mean_i = math.fsum(grp) / m_i
+        ssb_terms.append(m_i * (mean_i - grand_mean) ** 2)
+        ssw_terms.extend((x - mean_i) ** 2 for x in grp)
+    ssb = math.fsum(ssb_terms)
+    ssw = math.fsum(ssw_terms)
 
     m_bar = n_total / k
     m_tilde = sum_m_sq / n_total
@@ -624,8 +668,9 @@ def _error_direction_both_judges() -> dict[str, Any]:
 
 
 def run_posthoc(*, B: int = CLUSTER_BOOTSTRAP_B, seed: int = CLUSTER_BOOTSTRAP_SEED) -> dict[str, Any]:
+    # The evaluation block reads the unrounded clustering block; only the result is rounded.
     raw_clustering = _raw_corpus_clustering(B=B, seed=seed)
-    return {
+    payload = {
         "decision": "D091",
         "status": "post_hoc",
         "B": B,
@@ -634,11 +679,13 @@ def run_posthoc(*, B: int = CLUSTER_BOOTSTRAP_B, seed: int = CLUSTER_BOOTSTRAP_S
         "evaluation_cluster_sensitivity": _evaluation_cluster_sensitivity(raw_clustering),
         "error_direction_both_judges": _error_direction_both_judges(),
     }
+    canonical: dict[str, Any] = canonicalise(payload)
+    return canonical
 
 
 def main() -> int:
     payload = run_posthoc()
-    _OUT_PATH.write_text(json.dumps(payload, indent=2) + "\n")
+    _OUT_PATH.write_text(render(payload))
     print(f"wrote {_OUT_PATH.relative_to(_ROOT)}")
     return 0
 
