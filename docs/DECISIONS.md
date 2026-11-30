@@ -3533,7 +3533,7 @@ Not fixed, and not hidden by the rounding: `scripts/margin_analysis.py` still su
 
 ---
 
-## D103 — H6's failure diagnosed from committed predictions: risk-coverage curve, confidence quality, oracle bound, sample-size boundary, split sensitivity (exploratory; 2026-11-30 UTC)
+## D104 — H6's failure diagnosed from committed predictions: risk-coverage curve, confidence quality, oracle bound, sample-size boundary, split sensitivity (exploratory; 2026-11-30 UTC)
 
 `data/rung1_distillation.json` records that the floor was unreachable and one fidelity figure. D099 C added the constant baseline. Neither says which part failed: the probe's answers, the ordering its confidence gives, or the size of the calibration half. `scripts/h6_negative_diagnostics.py` (`make h6-diagnostics`) separates them and writes `data/h6_negative_diagnostics.json`, from which it renders `docs/H6-NEGATIVE-DIAGNOSTICS.md`. This entry types no result; every figure is in those two files.
 

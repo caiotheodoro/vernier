@@ -1,4 +1,4 @@
-"""The exploratory H6 failure diagnostics (docs/DECISIONS.md D103)."""
+"""The exploratory H6 failure diagnostics (docs/DECISIONS.md D104)."""
 
 from __future__ import annotations
 

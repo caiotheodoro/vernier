@@ -98,7 +98,7 @@ margin: ## EXPLORATORY (D079): gold-corrected margin between corpora, vs the pub
 cluster-posthoc: ## Post-hoc cluster analyses (D091/D092): exact ANOVA ICCs, factory clustering, evaluation cluster sensitivity
 	python3 scripts/cluster_posthoc.py
 
-h6-diagnostics: ## EXPLORATORY (D103): why H6 failed and where the result stops, from committed predictions; renders docs/H6-NEGATIVE-DIAGNOSTICS.md
+h6-diagnostics: ## EXPLORATORY (D104): why H6 failed and where the result stops, from committed predictions; renders docs/H6-NEGATIVE-DIAGNOSTICS.md
 	python3 scripts/h6_negative_diagnostics.py
 
 inter-rater-v2: ## docs/PREREG-V2.md R2-G1/R2-G2: inter-rater agreement and error direction against the second rater

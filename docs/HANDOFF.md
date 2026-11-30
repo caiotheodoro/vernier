@@ -339,7 +339,7 @@ real live-judge run over all three `G200-*` sets (600 frames, `P0b`,
   0.80 floor is now reported **unreachable at any coverage > 0, at 95% confidence**. Same
   overall outcome as before (H6 does not hold), reached more honestly this time; D061's original
   point-estimate result had instead reported floor 0.8421 (met) at coverage 0.4043 (not met).
-  Why it failed and what the failure does not show (exploratory, D103):
+  Why it failed and what the failure does not show (exploratory, D104):
   `docs/H6-NEGATIVE-DIAGNOSTICS.md`, generated from `data/h6_negative_diagnostics.json` by
   `make h6-diagnostics`.
   As of D064, the fitted probe is a real, loadable artifact -- `LinearProbe.save`/`.load`
