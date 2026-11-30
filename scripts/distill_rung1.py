@@ -34,6 +34,7 @@ choice in `_extract_features`, none of which travel with the weights.
 
 from __future__ import annotations
 
+import argparse
 import json
 import random
 import sys
@@ -183,7 +184,31 @@ def _extract_features(frame_ids: list[str], frame_by_id: dict[str, FrameRef]) ->
     return {fid: cache[fid] for fid in frame_ids}
 
 
-def main() -> int:
+def gold_as_of(primary: list[HumanLabel], first_n: int | None) -> list[HumanLabel]:
+    """The primary pass as it stood after its first `first_n` records, in file order.
+
+    The committed `data/rung1_distillation.json` was produced when the pass held 93 labels
+    (D061); D085 added 60 afterwards and the result was not re-run. `first_n=93` therefore
+    reproduces the committed file; `None` uses every label the pass holds today, which is a
+    different run on different gold and not the one the card cites.
+    """
+    if first_n is None:
+        return list(primary)
+    if not 0 < first_n <= len(primary):
+        raise ValueError(f"--first-n-gold must be between 1 and {len(primary)}, got {first_n}")
+    return list(primary[:first_n])
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="H6 rung 1: train the probe and calibrate its cascade.")
+    parser.add_argument(
+        "--first-n-gold",
+        type=int,
+        default=None,
+        help="use only the first N primary labels as human gold; 93 reproduces the committed run (D061)",
+    )
+    args = parser.parse_args(argv)
+
     stored_labels = json.loads(_STORED_LABELS_PATH.read_text())
     e10k_frames = _frame_by_id_from_e10k()
     gold_frames = _frame_by_id_from_gold()
@@ -206,7 +231,9 @@ def main() -> int:
     holdout_labels = [JudgeResponse.model_validate(labels_by_id[fid]) for fid in holdout_ids]
     fidelity_score = fidelity(probe, holdout_features, holdout_labels)
 
-    primary_labels = HumanLabelStore(_LABEL_STORE_ROOT / _RATER).read_pass("primary")
+    primary_labels = gold_as_of(
+        HumanLabelStore(_LABEL_STORE_ROOT / _RATER).read_pass("primary"), args.first_n_gold
+    )
     gold_ids = [label.frame_id for label in primary_labels if label.frame_id in gold_frames]
     gold_features_by_id = _extract_features(gold_ids, gold_frames)
 
