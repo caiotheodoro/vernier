@@ -11,7 +11,7 @@
         domain-bias distil calibrate probe card validate privacy-gate \
         test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures margin paper paper-tables install-hooks \
         cluster-posthoc inter-rater-v2 uncertainty \
-        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow ci-runs
+        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow ci-runs check-paper-stamp
 
 NOT_YET = @echo "not yet implemented -- see docs/HANDOFF.md for which wave lands this" >&2 && exit 1
 PASS ?= primary
@@ -166,7 +166,10 @@ availability:  ## NETWORK, read-only: observe what is deposited/tagged/served an
 check-release-metadata:  ## Offline (D106): CITATION.cff, .zenodo.json, the paper, the release docs and docs/AVAILABILITY.json agree; reproduction commands are real targets.
 	python3 scripts/check_release_metadata.py
 
-release:       ## Build the deterministic public bundles + RELEASE_INDEX.json + SHA256SUMS under release/dist/. Uploads nothing (docs/RELEASE.md).
+check-paper-stamp:  ## D111: the committed paper/generated/provenance.tex names the content commit, so `make paper` changes no tracked file.
+	python3 scripts/export_paper_tables.py --check-stamp
+
+release: check-paper-stamp  ## Build the deterministic public bundles + RELEASE_INDEX.json + SHA256SUMS under release/dist/. Uploads nothing (docs/RELEASE.md).
 	python3 scripts/build_release.py
 
 release-verify: ## Re-hash release/dist/ against its own index and checksums.

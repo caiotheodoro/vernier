@@ -7,7 +7,7 @@ file is what its generator writes from the committed inputs. Without it a result
 edited by hand, or left stale after its inputs moved, and every downstream gate agrees with it.
 
 The gate never leaves the tree changed: outputs are snapshotted first and restored afterwards,
-pass or fail. `paper/generated/provenance.tex` stamps the current commit, so its
+pass or fail. `paper/generated/provenance.tex` stamps the content commit (D111), so its
 `\\vernierGitRev` line is excluded from the comparison and nothing else is.
 
 Byte identity is claimed on Python 3.11 only (`docs/DECISIONS.md` D102 F4: `sum()` on floats is

@@ -44,6 +44,10 @@ The Hugging Face bundles are as deterministic as the two exporters. The model bu
 - Tracked files that differ from HEAD. Each file's bytes must hash to the git blob the index
   names, and the index must equal HEAD. `--allow-dirty` overrides this, marks the index
   `"dirty": true`, and suffixes every bundle name with `-dirty`.
+- Through `make release` only: a commit whose `paper/generated/provenance.tex` does not name
+  the content commit (`make check-paper-stamp`, `docs/DECISIONS.md` D111). The paper source in
+  the bundle then prints the commit it was built from, and `make paper` before `make release`
+  leaves the tree clean. `scripts/build_release.py` called directly does not run this check.
 - Any path under `docs/private/` (`AGENTS.md` rule 5), and any `.env` file other than
   `.env.example`.
 - Image, video or parquet bytes in either Hugging Face bundle (`docs/ETHICS.md` section 4).
@@ -84,7 +88,9 @@ To check that a bundle really is a given commit, check that commit out and run `
 
 ## Publishing (manual, not done by any target)
 
-1. `make validate` and `make release` on the commit to be released, with a clean tree.
+1. `make validate` and `make release` on the commit to be released, with a clean tree. That
+   commit is a stamp commit: after the last content commit, run `make paper-tables` and commit
+   `paper/generated/provenance.tex` alone. `make paper` may be run before `make release`.
 2. GitHub: create the release for the tag and attach the three bundles, `RELEASE_INDEX.json`
    and `SHA256SUMS`.
 3. Hugging Face: extract the dataset and model bundles and push their contents to the
