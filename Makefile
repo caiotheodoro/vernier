@@ -10,7 +10,7 @@
 .PHONY: help effective-n survey sample replicate judge human-labels agreement prompt-sweep check-stale-prose hf-dataset hf-model space space-data space-stats space-thumbs lock \
         domain-bias distil calibrate probe card validate privacy-gate \
         test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures margin paper paper-tables install-hooks \
-        cluster-posthoc inter-rater-v2
+        cluster-posthoc inter-rater-v2 release release-verify check-frozen
 
 NOT_YET = @echo "not yet implemented -- see docs/HANDOFF.md for which wave lands this" >&2 && exit 1
 PASS ?= primary
@@ -113,7 +113,16 @@ hf-dataset:    ## Build the Hugging Face dataset release under hf/dataset/ from 
 hf-model:      ## Build the Hugging Face model release (rung-1 probe + card) under hf/model/.
 	python3 scripts/export_hf_model.py
 
-validate: privacy-gate test typecheck fixtures check-stale-prose check-prose-figures  ## All gates: structure, no placeholders, internal consistency, privacy, no stale design language.
+release:       ## Build the deterministic public bundles + RELEASE_INDEX.json + SHA256SUMS under release/dist/. Uploads nothing (docs/RELEASE.md).
+	python3 scripts/build_release.py
+
+release-verify: ## Re-hash release/dist/ against its own index and checksums.
+	python3 scripts/build_release.py --verify release/dist
+
+check-frozen:  ## Frozen inputs (pre-registrations, rubric, gold membership, labels, upstream prompts) still equal release/FROZEN-INPUTS.sha256.
+	python3 scripts/build_release.py --check-frozen
+
+validate: privacy-gate check-frozen test typecheck fixtures check-stale-prose check-prose-figures  ## All gates: structure, no placeholders, internal consistency, privacy, no stale design language.
 
 privacy-gate:  ## Fail loudly if anything under docs/private/ is stageable.
 	@if git add -A --dry-run 2>/dev/null | grep -q 'docs/private'; then \
