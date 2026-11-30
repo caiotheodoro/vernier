@@ -92,7 +92,7 @@ To check that a bundle really is a given commit, check that commit out and run `
    the same files as the trees the plan stages, plus a `MANIFEST.sha256`.)
 4. Run the check in `AGENTS.md` rule 5 on what was published.
 
-## The Hugging Face repositories: plan first, then publish (D108)
+## The Hugging Face repositories: plan first, then publish (D115)
 
 Three Hub repositories are published from this one: the dataset, the model and the Space.
 `scripts/hf_publish.py` stages all three, asks the Hub what each serves now, and writes the

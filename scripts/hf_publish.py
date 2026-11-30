@@ -1,5 +1,5 @@
 """Stage the three Hugging Face repositories, compare each with what the Hub serves, and write
-the exact publish plan (`docs/DECISIONS.md` D108). Uploads only when asked and credentialed.
+the exact publish plan (`docs/DECISIONS.md` D115). Uploads only when asked and credentialed.
 
 `docs/AVAILABILITY.md` (D106) observed that the Hub dataset card, two result files and the
 Space's `stats.json` are older than this repository's, and that the Space still serves the

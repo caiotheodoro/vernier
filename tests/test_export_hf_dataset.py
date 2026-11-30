@@ -41,7 +41,7 @@ def test_row_counts_equal_the_committed_sources(release: tuple[Path, dict[str, i
         len(json.loads(p.read_text())) for p in (_REPO / "data" / "gold_judged").glob("G200-*.P0b.json")
     )
     n_stored = len(json.loads((_REPO / "data" / "rung1_stored_labels.json").read_text()))
-    # D108: a manifest that selects from another sample (`V2-*`) is not a sample of its own.
+    # D115: a manifest that selects from another sample (`V2-*`) is not a sample of its own.
     manifests = {p.stem: json.loads(p.read_text()) for p in (_REPO / "data" / "membership").glob("*.json")}
     n_members = sum(len(rows) for stem, rows in manifests.items() if all(r["sample"] == stem for r in rows))
     assert n_members < sum(len(rows) for rows in manifests.values())

@@ -3638,7 +3638,7 @@ Nine branches were cut from the same commit of `sprint/v21-v30-refinement` and m
 
 ---
 
-## D108 — The Hub correction is staged as a checked, file-by-file plan; nothing was uploaded (2026-11-30 UTC)
+## D115 — The Hub correction is staged as a checked, file-by-file plan; nothing was uploaded (2026-11-30 UTC)
 
 **What was wrong.** D097 retracted the manipulation ECE in this repository. D106 observed that the Hub did not follow: the Space still serves a `stats.json` carrying one, and the dataset card and result files on the Hub are older than the ones here. D106 recorded that and stopped, because republishing is the owner's. What was missing between "the Hub is stale" and "publish" was the exact change, and anything that would stop a stale tree being published again. D099 was that failure once: a `space/dist/` built before the last data regeneration was uploaded.
 

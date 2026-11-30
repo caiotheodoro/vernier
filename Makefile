@@ -144,13 +144,13 @@ hf-dataset:    ## Build the Hugging Face dataset release under hf/dataset/ from 
 hf-model:      ## Build the Hugging Face model release (rung-1 probe + card) under hf/model/.
 	python3 scripts/export_hf_model.py
 
-hf-plan:       ## NETWORK, read-only: stage the three Hub repositories, compare each with what the Hub serves, rewrite docs/HF-PUBLISH-PLAN.{json,md} (D108). Run `make space` first. Not part of validate.
+hf-plan:       ## NETWORK, read-only: stage the three Hub repositories, compare each with what the Hub serves, rewrite docs/HF-PUBLISH-PLAN.{json,md} (D115). Run `make space` first. Not part of validate.
 	python3 scripts/hf_publish.py
 
 hf-publish:    ## UPLOADS (needs HF_TOKEN): apply the plan, one commit per Hub repository, then re-compare. Refuses on a failing check or a dirty tree.
 	python3 scripts/hf_publish.py --upload
 
-check-hf-publish:  ## Offline (D108): the plan's .md is the rendering of its .json; the staged dataset, model and Space data carry the D097 retraction and consistent metadata.
+check-hf-publish:  ## Offline (D115): the plan's .md is the rendering of its .json; the staged dataset, model and Space data carry the D097 retraction and consistent metadata.
 	python3 scripts/hf_publish.py --check
 
 availability:  ## NETWORK, read-only: observe what is deposited/tagged/served and rewrite docs/AVAILABILITY.{json,md} (D106). Not part of validate.

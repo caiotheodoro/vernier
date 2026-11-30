@@ -1,4 +1,4 @@
-"""`scripts/hf_publish.py` (D108): the staged Hugging Face trees carry the D097 retraction, the
+"""`scripts/hf_publish.py` (D115): the staged Hugging Face trees carry the D097 retraction, the
 comparison with the Hub is by content, the plan's rendering is generated, and an upload issues
 exactly the plan's operations or refuses."""
 
