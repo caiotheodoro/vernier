@@ -127,6 +127,10 @@ _POSTHOC = "data/cluster_posthoc.json"
 _STATS = "space/public/data/stats.json"
 _NET = "data/net_overcall_posthoc.json"
 _NG = "judges.gemini-2.5-flash"
+_COV = "data/ppi_coverage_posthoc.json"
+_CV_EPIC = "margins.vendor_full_arm.egocentric-10k_minus_epic-kitchens-100"
+_CV_EGO4D = "margins.vendor_full_arm.egocentric-10k_minus_ego4d"
+_CV_EGO = "prevalence.vendor_full_arm.egocentric-10k"
 _NQ = "judges.qwen3-vl"
 _NG_EGO = f"{_NG}.per_corpus.egocentric-10k"
 _ERRDIR = "confusion.error_direction"
@@ -343,6 +347,26 @@ _MACRO_PINS: tuple[tuple[str, str, str, str], ...] = (
     ("NetGemSecondManipUnder", _NET, f"{_NG}.sensitivity.second_batch_60.manipulation.under", "raw_int"),
     ("NetQwenSecondManipOver", _NET, f"{_NQ}.sensitivity.second_batch_60.manipulation.over", "raw_int"),
     ("NetQwenSecondManipUnder", _NET, f"{_NQ}.sensitivity.second_batch_60.manipulation.under", "raw_int"),
+    # D113: simulated coverage of the nominal 95% PPI++ intervals, from its own artifact.
+    ("CovReplicates", _COV, "replicates", "int_tex"),
+    ("CovPrevMin", _COV, "summary.prevalence_min_coverage", "pct1"),
+    ("CovPrevMax", _COV, "summary.prevalence_max_coverage", "pct1"),
+    ("CovPrevMinT", _COV, "summary.prevalence_min_coverage_student_t", "pct1"),
+    ("CovMarginMin", _COV, "summary.margin_min_coverage", "pct1"),
+    ("CovMarginMax", _COV, "summary.margin_max_coverage", "pct1"),
+    ("CovMarginMinT", _COV, "summary.margin_min_coverage_student_t", "pct1"),
+    ("CovMissAbove", _COV, "summary.prevalence_max_one_sided_miss_above_truth", "pct1"),
+    ("CovMissBelow", _COV, "summary.prevalence_max_one_sided_miss_below_truth", "pct1"),
+    ("CovEgoHandMin", _COV, f"{_CV_EGO}.hand_count.min_coverage", "pct1"),
+    ("CovEgoManipMin", _COV, f"{_CV_EGO}.manipulation.min_coverage", "pct1"),
+    ("CovWiden", _COV, "summary.margin_max_widening_factor", "ratio2"),
+    ("CovMarginCells", _COV, "summary.n_margin_cells", "raw_int"),
+    ("CovEpicManipLo", _COV, f"{_CV_EPIC}.manipulation.calibrated.ci_pp.lo", "signed_pp2"),
+    ("CovEpicManipHi", _COV, f"{_CV_EPIC}.manipulation.calibrated.ci_pp.hi", "signed_pp2"),
+    ("CovEpicHandLo", _COV, f"{_CV_EPIC}.hand_count.calibrated.ci_pp.lo", "signed_pp2"),
+    ("CovEpicHandHi", _COV, f"{_CV_EPIC}.hand_count.calibrated.ci_pp.hi", "signed_pp2"),
+    ("CovEgoFourDHandLo", _COV, f"{_CV_EGO4D}.hand_count.calibrated.ci_pp.lo", "signed_pp2"),
+    ("CovEgoFourDManipLo", _COV, f"{_CV_EGO4D}.manipulation.calibrated.ci_pp.lo", "signed_pp2"),
 )
 
 # Macros the paper uses that are not one artifact field. Each names what does check it.

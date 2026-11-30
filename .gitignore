@@ -16,6 +16,8 @@ data/*
 # docs/DECISIONS.md D103: the paired (exact McNemar) test of net over-calling, per judge, task,
 # corpus and batch (small, deterministic, post hoc).
 !data/net_overcall_posthoc.json
+# docs/DECISIONS.md D113: simulated small-sample coverage of the PPI++ intervals (seeded, post hoc).
+!data/ppi_coverage_posthoc.json
 !data/rung1_distillation.json
 # docs/DECISIONS.md D108: post-hoc uncertainty/sensitivity views (small, deterministic).
 !data/uncertainty_sensitivity.json

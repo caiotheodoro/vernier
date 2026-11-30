@@ -44,6 +44,7 @@ _NEEDED = (
     "data/margin_exploratory.json",
     "data/cluster_posthoc.json",
     "data/net_overcall_posthoc.json",
+    "data/ppi_coverage_posthoc.json",
 )
 
 

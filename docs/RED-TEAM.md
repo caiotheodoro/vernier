@@ -228,3 +228,21 @@ memorisation signal, `docs/REVIEW.md` R5) but has not been run. Also disclosed: 
 question is unanswerable for the frozen `gemini-2.5-flash` labels -- there is no way to probe a
 model that can no longer be called. If H5 comes back null, this entry must be cited in the
 writeup as a live alternative explanation, not silently left to the reader to guess.
+
+## A16 — The intervals are large-sample intervals on thirty to sixty gold frames
+
+**Attack.** Every gold-corrected interval is an estimate plus or minus a normal critical value
+times an asymptotic standard error. The gold arms are small, the judge-by-rater tables have
+empty cells, and the tuning weight is fitted on the same frames. An interval that contains the
+truth less often than its label says overstates what the audit knows, and the paper's reading
+of the vendor's margin is a reading of those intervals.
+
+**Answer, measured and not repaired.** `data/ppi_coverage_posthoc.json` (`make ppi-coverage`,
+`docs/DECISIONS.md` D113) simulates the estimator at the sizes held. The attack lands: the
+intervals undercover, single-corpus prevalences worst, and a prevalence interval errs above the
+truth far more often than below, which for the vendor arm is the vendor's favour. Margins
+undercover less, and widening them to restore the level in the least favourable simulated
+population changes no reading. The printed intervals are unchanged and are now described as
+undercovering. Still open: the simulation covers three populations near the observed tables,
+not all; no corrected interval is offered for a prevalence; clustering and rater error are
+outside it.

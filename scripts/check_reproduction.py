@@ -73,6 +73,7 @@ STEPS: tuple[Step, ...] = (
     Step("cluster-posthoc", ("scripts/cluster_posthoc.py",), ("data/cluster_posthoc.json",)),
     Step("margin", ("scripts/margin_analysis.py",), ("data/margin_exploratory.json",)),
     Step("net-overcall", ("scripts/net_overcall_posthoc.py",), ("data/net_overcall_posthoc.json",)),
+    Step("ppi-coverage", ("scripts/ppi_coverage_posthoc.py",), ("data/ppi_coverage_posthoc.json",)),
     Step(
         "h6-diagnostics",
         ("scripts/h6_negative_diagnostics.py",),

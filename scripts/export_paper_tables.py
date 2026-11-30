@@ -88,6 +88,7 @@ _SOURCES: dict[str, Path] = {
     "h2s": _DATA / "h2_design_effect.S10k-S.json",
     "posthoc": _DATA / "cluster_posthoc.json",
     "net": _DATA / "net_overcall_posthoc.json",
+    "cov": _DATA / "ppi_coverage_posthoc.json",
     "stats": _ROOT / "space" / "public" / "data" / "stats.json",
     "card": _ROOT / "MEASUREMENT_CARD.json",
 }
@@ -809,6 +810,87 @@ def _net_macros(net: Any) -> str:
 
 
 
+_COV_ARMS = (("vendor_full_arm", "vendor"), ("open_judge_gold_pool", "open"))
+_COV_CORPORA = (("egocentric-10k", "Egocentric-10K"), ("epic-kitchens-100", "EPIC-KITCHENS-100"), ("ego4d", "Ego4D"))
+_COV_TASKS = (("hand_count", "$\\geq$1 hand"), ("manipulation", "manipulation"))
+_COV_MARGINS = (
+    ("egocentric-10k_minus_epic-kitchens-100", "lead over EPIC"),
+    ("egocentric-10k_minus_ego4d", "lead over Ego4D"),
+)
+
+
+def _ppi_coverage(d: dict[str, Any]) -> str:
+    """Simulated coverage of the nominal 95% PPI++ intervals at the gold sizes held (D113)."""
+    cov = d["cov"]
+
+    def scen(cell: dict[str, Any]) -> str:
+        return " & ".join(f"{cell['scenarios'][s]['coverage'] * 100:.1f}" for s in ("plug_in", "jeffreys", "upper_bound"))
+
+    rows: list[str] = []
+    for akey, alabel in _COV_ARMS:
+        if rows:
+            rows.append("\\midrule")
+        for ckey, clabel in _COV_CORPORA:
+            for tkey, tlabel in _COV_TASKS:
+                c = cov["prevalence"][akey][ckey][tkey]
+                ci = c["observed"]["normal_ci"]
+                rows.append(
+                    f"{alabel} & {clabel}, {tlabel} & {c['n_gold']} & {scen(c)} & "
+                    f"{c['min_coverage_student_t'] * 100:.1f} & "
+                    f"$[{ci['lo'] * 100:.1f}, {ci['hi'] * 100:.1f}]$ & --- \\\\"
+                )
+        for mkey, mlabel in _COV_MARGINS:
+            for tkey, tlabel in _COV_TASKS:
+                c = cov["margins"][akey][mkey][tkey]
+                ci, cal = c["normal"]["ci_pp"], c["calibrated"]
+                wide = "---" if cal["critical_value"] is None else (
+                    f"$[{_signed(cal['ci_pp']['lo'], 1)}, {_signed(cal['ci_pp']['hi'], 1)}]$"
+                )
+                rows.append(
+                    f"{alabel} & {mlabel}, {tlabel} & --- & {scen(c)} & "
+                    f"{c['min_coverage_student_t'] * 100:.1f} & "
+                    f"$[{_signed(ci['lo'], 1)}, {_signed(ci['hi'], 1)}]$ & {wide} \\\\"
+                )
+    body = "\n".join(rows)
+    return (
+        "\\begin{tabular}{@{}llr rrr r ll@{}}\n\\toprule\n"
+        "& & & \\multicolumn{3}{c}{coverage of the printed interval (\\%)} & & & \\\\\n"
+        "\\cmidrule(lr){4-6}\n"
+        "arm & interval & $n$ & plug-in & Jeffreys & upper & $t$, min & printed & calibrated \\\\\n"
+        f"\\midrule\n{body}\n\\bottomrule\n\\end{{tabular}}\n"
+    )
+
+
+def _cov_macros(cov: Any) -> str:
+    """The interval-coverage figures the prose quotes (D113)."""
+    s = cov["summary"]
+    vendor = cov["margins"]["vendor_full_arm"]
+    epic = vendor["egocentric-10k_minus_epic-kitchens-100"]
+    ego4d = vendor["egocentric-10k_minus_ego4d"]
+    ego_hand = cov["prevalence"]["vendor_full_arm"]["egocentric-10k"]["hand_count"]
+    ego_manip = cov["prevalence"]["vendor_full_arm"]["egocentric-10k"]["manipulation"]
+    out = _macro("CovReplicates", f"{cov['replicates']:,}".replace(",", "{,}"))
+    out += _macro("CovPrevMin", f"{s['prevalence_min_coverage'] * 100:.1f}")
+    out += _macro("CovPrevMax", f"{s['prevalence_max_coverage'] * 100:.1f}")
+    out += _macro("CovPrevMinT", f"{s['prevalence_min_coverage_student_t'] * 100:.1f}")
+    out += _macro("CovMarginMin", f"{s['margin_min_coverage'] * 100:.1f}")
+    out += _macro("CovMarginMax", f"{s['margin_max_coverage'] * 100:.1f}")
+    out += _macro("CovMarginMinT", f"{s['margin_min_coverage_student_t'] * 100:.1f}")
+    out += _macro("CovMissAbove", f"{s['prevalence_max_one_sided_miss_above_truth'] * 100:.1f}")
+    out += _macro("CovMissBelow", f"{s['prevalence_max_one_sided_miss_below_truth'] * 100:.1f}")
+    out += _macro("CovEgoHandMin", f"{ego_hand['min_coverage'] * 100:.1f}")
+    out += _macro("CovEgoManipMin", f"{ego_manip['min_coverage'] * 100:.1f}")
+    out += _macro("CovWiden", f"{s['margin_max_widening_factor']:.2f}")
+    out += _macro("CovMarginCells", s["n_margin_cells"])
+    out += _macro("CovEpicManipLo", _signed(epic["manipulation"]["calibrated"]["ci_pp"]["lo"]))
+    out += _macro("CovEpicManipHi", _signed(epic["manipulation"]["calibrated"]["ci_pp"]["hi"]))
+    out += _macro("CovEpicHandLo", _signed(epic["hand_count"]["calibrated"]["ci_pp"]["lo"]))
+    out += _macro("CovEpicHandHi", _signed(epic["hand_count"]["calibrated"]["ci_pp"]["hi"]))
+    out += _macro("CovEgoFourDHandLo", _signed(ego4d["hand_count"]["calibrated"]["ci_pp"]["lo"]))
+    out += _macro("CovEgoFourDManipLo", _signed(ego4d["manipulation"]["calibrated"]["ci_pp"]["lo"]))
+    return out
+
+
 # ── optional blocks: resolve by name or fail by name ────────────────────────────────────────
 
 Path_ = tuple[str, ...]
@@ -1022,6 +1104,7 @@ def _macros(d: dict[str, Any]) -> str:
     if "vendor_agreement_and_h5" in w:
         out += _vendor_macros(w["vendor_agreement_and_h5"])
     out += _net_macros(d["net"])
+    out += _cov_macros(d["cov"])
     if d.get("r2") is not None:
         out += _r2_macros(d["r2"])
     return out
@@ -1554,6 +1637,7 @@ _BUILDERS: dict[str, Callable[[dict[str, Any]], str]] = {
     "vendor_prevalence": _vendor_prevalence,
     "sensitivity": _sensitivity,
     "net_overcall": _net_overcall,
+    "ppi_coverage": _ppi_coverage,
     "macros": _macros,
 }
 # Built last: each runs the builders above to see what they read.
