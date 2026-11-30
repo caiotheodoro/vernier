@@ -11,7 +11,7 @@
         domain-bias distil calibrate probe card validate privacy-gate \
         test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures margin paper paper-tables install-hooks paper-source \
         cluster-posthoc inter-rater-v2 uncertainty \
-        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow ci-runs check-paper-stamp ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish
+        r2-audit r2-rehearsal check-r2-rehearsal coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow ci-runs check-paper-stamp ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish
 
 NOT_YET = @echo "not yet implemented -- see docs/HANDOFF.md for which wave lands this" >&2 && exit 1
 PASS ?= primary
@@ -147,6 +147,12 @@ r2-audit-export: ## docs/R2-RUNBOOK.md: strict audit of a finished stage, writte
 	@test ! -e "data/labels/$(RATER)/audit_export.$(STAGE).json" || { echo "r2-audit-export: data/labels/$(RATER)/audit_export.$(STAGE).json exists; an export is written once per stage. Pick a new STAGE." >&2; exit 2; }
 	python3 scripts/r2_audit.py --rater "$(RATER)" --strict $(if $(PRIOR),--prior-export "$(PRIOR)") --out "data/labels/$(RATER)/audit_export.$(STAGE).json"
 
+r2-rehearsal: ## docs/R2-RUNBOOK.md: run the whole second-rater workflow and its failure modes in a scratch checkout with nobody answering; rewrite docs/R2-REHEARSAL.{json,md}. Writes no label.
+	python3 scripts/r2_rehearsal.py
+
+check-r2-rehearsal: ## The committed docs/R2-REHEARSAL.{json,md} are what a rehearsal run writes now, and no step differs from the runbook.
+	python3 scripts/r2_rehearsal.py --check
+
 check-reproduction: ## Re-run every offline analysis step; fail unless it rewrites the committed result files byte for byte (docs/REPRODUCTION.md)
 	python3 scripts/check_reproduction.py
 
@@ -193,7 +199,7 @@ release: check-paper-stamp  ## Build the deterministic public bundles + RELEASE_
 release-verify: ## Re-hash release/dist/ against its own index and checksums.
 	python3 scripts/build_release.py --verify release/dist
 
-validate: privacy-gate secret-scan check-frozen check-ci-workflow release-hygiene test typecheck fixtures check-stale-prose check-prose-figures coverage-accounting check-release-metadata check-hf-publish check-deterministic check-reproduction  ## All gates: structure, no placeholders, internal consistency, privacy, secrets, freeze, no stale design language, reproducible artifacts, CI still covering them.
+validate: privacy-gate secret-scan check-frozen check-ci-workflow release-hygiene test typecheck fixtures check-stale-prose check-prose-figures coverage-accounting check-release-metadata check-hf-publish check-deterministic check-reproduction check-r2-rehearsal  ## All gates: structure, no placeholders, internal consistency, privacy, secrets, freeze, no stale design language, reproducible artifacts, CI still covering them.
 
 # docs/PRIVACY-CI.md describes each of the five gates below, what it cannot see, and how CI
 # runs the history-wide forms.

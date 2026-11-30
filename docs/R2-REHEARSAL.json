@@ -1,0 +1,868 @@
+{
+  "placeholder": {
+    "images_fetched_or_decoded": 0,
+    "paths_touched_inside_the_checkout": [
+      "data/labels/<rater>/audit.jsonl",
+      "data/labels/<rater>/primary.json",
+      "data/labels/<rater>/retest.json",
+      "data/membership/V2-ADJUDICATE-153.json",
+      "data/membership/V2-EXTRA-117.json",
+      "data/membership/V2-R2-153.json"
+    ],
+    "placeholder_bytes_handed_to_the_stubbed_viewer": 286,
+    "sessions_importing_a_judges_module": 0,
+    "sessions_in_which_the_driver_typed": 14,
+    "sessions_run": 36,
+    "sessions_touching_a_path_outside_their_manifest_and_own_store": 0
+  },
+  "repository_label_store": {
+    "byte_identical_before_and_after": true,
+    "rater_directories": [
+      "caio"
+    ],
+    "scratch_directory_removed": true
+  },
+  "schema": "vernier.r2_rehearsal/1",
+  "steps": [
+    {
+      "expectations": [
+        {
+          "expected": "exit 0",
+          "held": true
+        }
+      ],
+      "id": "inputs",
+      "observed": {
+        "exit": 0
+      },
+      "runbook": "Before the rater arrives",
+      "runbook_says": "make r2-verify-inputs passes on the frozen bytes",
+      "status": "as_documented"
+    },
+    {
+      "expectations": [
+        {
+          "expected": "make r2-preflight exits 0",
+          "held": true
+        },
+        {
+          "expected": "no check fails or warns",
+          "held": true
+        },
+        {
+          "expected": "cli_rehearsal, real_store_untouched and tooling_committed pass",
+          "held": true
+        },
+        {
+          "expected": "the record holds no frame id and no answer field",
+          "held": true
+        },
+        {
+          "expected": "the rater's directory still does not exist",
+          "held": true
+        },
+        {
+          "expected": "--out under data/labels/ is refused with status 2",
+          "held": true
+        }
+      ],
+      "id": "preflight",
+      "observed": {
+        "make_exit": 0,
+        "not_applicable": [
+          "frame_images"
+        ],
+        "not_passing": [],
+        "out_under_label_store_exit": 2,
+        "script_exit": 0,
+        "store_state": "fresh"
+      },
+      "runbook": "Before the rater arrives",
+      "runbook_says": "the dry run exits zero, shows no frame, writes no label, exports no frame id or answer, refuses to write under data/labels/",
+      "status": "as_documented"
+    },
+    {
+      "expectations": [
+        {
+          "expected": "image_viewer is the only check not passing, as a warn",
+          "held": true
+        },
+        {
+          "expected": "under --strict the dry run exits 1",
+          "held": true
+        }
+      ],
+      "id": "no_viewer",
+      "observed": {
+        "not_passing": [
+          "image_viewer=warn"
+        ],
+        "strict_exit": 1
+      },
+      "runbook": "Failure modes: No image viewer on PATH",
+      "runbook_says": "the dry run warns",
+      "status": "as_documented"
+    },
+    {
+      "expectations": [
+        {
+          "expected": "without RATER the target exits non-zero",
+          "held": true
+        },
+        {
+          "expected": "with an empty second-rater store it exits 0",
+          "held": true
+        },
+        {
+          "expected": "R2-G1 is not_evaluated",
+          "held": true
+        },
+        {
+          "expected": "no gate reports a pass or a fail",
+          "held": true
+        },
+        {
+          "expected": "no adjudication manifest is written",
+          "held": true
+        },
+        {
+          "expected": "it left no rater directory behind",
+          "held": true
+        }
+      ],
+      "id": "analysis_on_empty_store",
+      "observed": {
+        "disagreement_manifests_written": [],
+        "exit": 0,
+        "gate_status": {
+          "M_V2": "not_run",
+          "R2_G1": "not_evaluated",
+          "R2_G2": "not_evaluated"
+        },
+        "second_rater_records_at_the_time": 0,
+        "usage_exit": 2
+      },
+      "runbook": "Finishing a stage: make inter-rater-v2",
+      "runbook_says": "without RATER it is a usage error; with no second-rater label nothing has a verdict",
+      "status": "as_documented"
+    },
+    {
+      "expectations": [
+        {
+          "expected": "every such id is refused with status 2",
+          "held": true
+        },
+        {
+          "expected": "no directory was created for any of them",
+          "held": true
+        }
+      ],
+      "id": "rater_id_model_or_path",
+      "observed": {
+        "exit": {
+          "../caio": 2,
+          "gemini": 2,
+          "judge-1": 2,
+          "qwen3-vl": 2
+        }
+      },
+      "runbook": "Failure modes: The rater id names a model, or is a path",
+      "runbook_says": "stops",
+      "status": "as_documented"
+    },
+    {
+      "expectations": [
+        {
+          "expected": "the dry run exits 1",
+          "held": true
+        },
+        {
+          "expected": "the CLI starts a session (exit 0) and asks nothing with --stop-after 0",
+          "held": true
+        },
+        {
+          "expected": "the first rater's label files are byte-identical afterwards",
+          "held": true
+        }
+      ],
+      "id": "first_rater_id",
+      "observed": {
+        "cli_exit": 0,
+        "files_added_to_first_raters_store": [
+          "audit.jsonl"
+        ],
+        "preflight_exit": 1,
+        "prompts": 0
+      },
+      "runbook": "Failure modes: The first rater's id is used on V2-R2-153",
+      "runbook_says": "the dry run fails rater_id; the CLI does not refuse",
+      "status": "as_documented"
+    },
+    {
+      "conflict": "C1: a pass file sealed at the end of one stage is the file the next stage appends to",
+      "expectations": [
+        {
+          "expected": "the file a first-rater extension label is appended to is not a sealed file",
+          "held": false
+        }
+      ],
+      "id": "first_rater_extension_meets_the_freeze",
+      "observed": {
+        "cli_writes_first_rater_extension_labels_to_that_file": true,
+        "first_rater_primary_file_is_in_FROZEN_sha256": true
+      },
+      "runbook": "Finishing a stage (V2-EXTRA-117, labelled by both raters)",
+      "runbook_says": "the runbook gives the extension's stage commands and says nothing of the first rater's sealed pass file",
+      "status": "open_conflict"
+    },
+    {
+      "expectations": [
+        {
+          "expected": "the session exits 0 after 5 frames, ending stop_after",
+          "held": true
+        },
+        {
+          "expected": "one frame_presented and one label_recorded per frame",
+          "held": true
+        },
+        {
+          "expected": "nothing outside the manifest and the rater's own directory was opened or listed",
+          "held": true
+        },
+        {
+          "expected": "no judges module was imported",
+          "held": true
+        },
+        {
+          "expected": "make r2-audit exits 0",
+          "held": true
+        },
+        {
+          "expected": "the audit's output and export carry no answer",
+          "held": true
+        }
+      ],
+      "id": "session",
+      "observed": {
+        "audit_exit": 0,
+        "audit_not_passing": [],
+        "cli_exit": 0,
+        "events": {
+          "frame_presented": 5,
+          "label_recorded": 5,
+          "session_end": 1,
+          "session_start": 1
+        },
+        "paths_touched_inside_the_checkout": [
+          "data/labels/<rater>/audit.jsonl",
+          "data/labels/<rater>/primary.json",
+          "data/membership/V2-R2-153.json"
+        ],
+        "placeholder_records": 5,
+        "session_end": [
+          "stop_after"
+        ]
+      },
+      "runbook": "A session; after every session make r2-audit",
+      "runbook_says": "the CLI opens nothing but the manifest and the rater's own store; the audit exits zero and prints no answer",
+      "status": "as_documented"
+    },
+    {
+      "expectations": [
+        {
+          "expected": "make r2-verify-inputs fails",
+          "held": true
+        },
+        {
+          "expected": "the dry run fails",
+          "held": true
+        },
+        {
+          "expected": "the CLI exits 2, with and without --accept-store-drift",
+          "held": true
+        },
+        {
+          "expected": "the store is byte-identical: nothing was written",
+          "held": true
+        }
+      ],
+      "id": "registered_manifest_changed",
+      "observed": {
+        "cli_exit": 2,
+        "cli_exit_with_waiver": 2,
+        "preflight_exit": 2,
+        "verify_exit": 2
+      },
+      "runbook": "Failure modes: A registered manifest's bytes changed; The manifest changed between two sessions of one pass",
+      "runbook_says": "make r2-verify-inputs, the dry run and the CLI all stop; not waivable",
+      "status": "as_documented"
+    },
+    {
+      "expectations": [
+        {
+          "expected": "make r2-verify-inputs fails",
+          "held": true
+        },
+        {
+          "expected": "the dry run's frozen_lock fails",
+          "held": true
+        },
+        {
+          "expected": "the CLI starts regardless (exit 0)",
+          "held": true
+        }
+      ],
+      "id": "rubric_changed",
+      "observed": {
+        "check_frozen_exit": 2,
+        "cli_exit": 0,
+        "preflight_not_passing": [
+          "frozen_lock=fail",
+          "release_frozen_lock=fail",
+          "tooling_committed=warn"
+        ],
+        "verify_exit": 2
+      },
+      "runbook": "Failure modes: docs/RUBRIC.md or docs/PREREG-V2.md changed",
+      "runbook_says": "make r2-verify-inputs and frozen_lock fail; the CLI itself does not check the rubric",
+      "status": "as_documented"
+    },
+    {
+      "expectations": [
+        {
+          "expected": "the CLI exits 2 and leaves the edited file as it found it",
+          "held": true
+        },
+        {
+          "expected": "with the waiver it continues and writes one store_drift_accepted event",
+          "held": true
+        },
+        {
+          "expected": "the strict audit still fails afterwards: the waiver does not hide the edit",
+          "held": true
+        }
+      ],
+      "id": "pass_file_edited",
+      "observed": {
+        "audit_exit": 1,
+        "audit_not_passing": [
+          "log_matches_store=fail"
+        ],
+        "cli_exit": 2,
+        "cli_exit_with_waiver": 0,
+        "store_drift_accepted_events": 1
+      },
+      "runbook": "Failure modes: The pass file was edited, replaced or reordered outside the CLI",
+      "runbook_says": "stops; --accept-store-drift continues and logs both hashes",
+      "status": "as_documented"
+    },
+    {
+      "expectations": [
+        {
+          "expected": "the CLI exits 2, with and without the waiver",
+          "held": true
+        },
+        {
+          "expected": "the audit fails audit_chain",
+          "held": true
+        }
+      ],
+      "id": "audit_log_edited",
+      "observed": {
+        "audit_exit": 1,
+        "audit_not_passing": [
+          "audit_chain=fail"
+        ],
+        "cli_exit": 2,
+        "cli_exit_with_waiver": 2
+      },
+      "runbook": "Failure modes: The audit log was edited, truncated or deleted (edited)",
+      "runbook_says": "edited: stops, not waivable",
+      "status": "as_documented"
+    },
+    {
+      "expectations": [
+        {
+          "expected": "the CLI exits 2, with and without the waiver",
+          "held": true
+        }
+      ],
+      "id": "audit_log_cut_mid_line",
+      "observed": {
+        "cli_exit": 2,
+        "cli_exit_with_waiver": 2
+      },
+      "runbook": "Failure modes: The audit log was edited, truncated or deleted (truncated inside a line)",
+      "runbook_says": "cut inside a line: stops, not waivable",
+      "status": "as_documented"
+    },
+    {
+      "expectations": [
+        {
+          "expected": "the CLI starts (exit 0)",
+          "held": true
+        },
+        {
+          "expected": "the strict audit, given no earlier export, exits 0",
+          "held": true
+        },
+        {
+          "expected": "the strict audit given an export taken before the cut fails log_extends_prior_export",
+          "held": true
+        }
+      ],
+      "id": "audit_log_last_event_removed",
+      "observed": {
+        "audit_exit": 0,
+        "audit_exit_with_prior_export": 1,
+        "audit_not_passing": [],
+        "cli_exit": 0,
+        "with_prior_export_not_passing": [
+          "log_extends_prior_export=fail"
+        ]
+      },
+      "runbook": "Failure modes: The audit log was edited, truncated or deleted (whole final event removed)",
+      "runbook_says": "a final event that is not a label event, removed whole: neither the CLI nor the audit notices; an audit given an earlier export does",
+      "status": "as_documented"
+    },
+    {
+      "expectations": [
+        {
+          "expected": "the CLI stops (exit 2)",
+          "held": true
+        },
+        {
+          "expected": "--accept-store-drift lets it continue",
+          "held": true
+        },
+        {
+          "expected": "the strict audit exits 1 with labels_attested a warn",
+          "held": true
+        }
+      ],
+      "id": "audit_log_last_label_event_removed",
+      "observed": {
+        "audit_exit": 1,
+        "audit_not_passing": [
+          "labels_attested=warn"
+        ],
+        "cli_exit": 2,
+        "cli_exit_with_waiver": 0
+      },
+      "runbook": "Failure modes: The audit log was edited, truncated or deleted (final label_recorded removed)",
+      "runbook_says": "a final label_recorded removed whole: the CLI stops on store drift, which is waivable; the audit reports the label unattested",
+      "status": "as_documented"
+    },
+    {
+      "expectations": [
+        {
+          "expected": "the CLI runs (exit 0) and its log starts again at seq 0",
+          "held": true
+        },
+        {
+          "expected": "the strict audit exits 1 with labels_attested a warn",
+          "held": true
+        }
+      ],
+      "id": "audit_log_deleted",
+      "observed": {
+        "audit_exit": 1,
+        "audit_not_passing": [
+          "labels_attested=warn"
+        ],
+        "cli_exit": 0,
+        "new_log_first_seq": 0
+      },
+      "runbook": "Failure modes: The audit log was edited, truncated or deleted (deleted)",
+      "runbook_says": "the CLI starts a new log, and the audit then reports every earlier label as unattested",
+      "status": "as_documented"
+    },
+    {
+      "expectations": [
+        {
+          "expected": "the strict audit passes on the forged log: the chain is not a signature",
+          "held": true
+        },
+        {
+          "expected": "against an export taken before the rewrite, log_extends_prior_export fails",
+          "held": true
+        }
+      ],
+      "id": "log_rewritten_with_recomputed_hashes",
+      "observed": {
+        "audit_exit": 0,
+        "audit_exit_with_prior_export": 1,
+        "audit_not_passing": [],
+        "with_prior_export_not_passing": [
+          "log_extends_prior_export=fail"
+        ]
+      },
+      "runbook": "docs/R2-TOOLING.md: What this does not establish; Finishing a stage (the export pins the log)",
+      "runbook_says": "a rewritten log with every hash recomputed verifies; an earlier export is what pins it",
+      "status": "as_documented"
+    },
+    {
+      "expectations": [
+        {
+          "expected": "the record is in the file and its label_recorded event is not",
+          "held": true
+        },
+        {
+          "expected": "the next start exits 2",
+          "held": true
+        },
+        {
+          "expected": "with the waiver it continues",
+          "held": true
+        },
+        {
+          "expected": "the strict audit exits 1 with exactly one unattested label",
+          "held": true
+        }
+      ],
+      "id": "killed_between_label_and_log",
+      "observed": {
+        "audit_exit": 1,
+        "audit_not_passing": [
+          "labels_attested=warn"
+        ],
+        "cli_exit": 2,
+        "cli_exit_with_waiver": 0,
+        "killed_exit": 137,
+        "labels_attested_detail": "1 of 7 manifest-frame labels have no label_recorded event",
+        "last_event_after_kill": "frame_presented",
+        "records_after_kill": 6
+      },
+      "runbook": "Failure modes: The process is killed between writing a label and logging it",
+      "runbook_says": "the next start stops with a store-drift message; continue with --accept-store-drift; the audit shows one unattested label and fails under --strict",
+      "status": "as_documented"
+    },
+    {
+      "expectations": [
+        {
+          "expected": "the CLI exits non-zero",
+          "held": true
+        },
+        {
+          "expected": "the log ends session_end error:OSError",
+          "held": true
+        },
+        {
+          "expected": "no frame_presented was added and no record written",
+          "held": true
+        }
+      ],
+      "id": "image_fetch_fails",
+      "observed": {
+        "cli_exit": 1,
+        "frame_presented_added": 0,
+        "records": 5,
+        "session_end": "error:OSError"
+      },
+      "runbook": "Failure modes: An image cannot be fetched",
+      "runbook_says": "the CLI raises; session_end: error:<type>; frame_presented is not written",
+      "status": "as_documented"
+    },
+    {
+      "expectations": [
+        {
+          "expected": "the CLI does not notice (exit 0)",
+          "held": true
+        },
+        {
+          "expected": "the audit fails store_records",
+          "held": true
+        }
+      ],
+      "id": "clock_goes_backwards",
+      "observed": {
+        "audit_exit": 1,
+        "audit_not_passing": [
+          "store_records=fail"
+        ],
+        "cli_exit": 0
+      },
+      "runbook": "Failure modes: The machine's clock is wrong, or changes",
+      "runbook_says": "a clock that goes backwards fails store_records",
+      "status": "as_documented"
+    },
+    {
+      "expectations": [
+        {
+          "expected": "the CLI starts a second store from zero without complaint",
+          "held": true
+        },
+        {
+          "expected": "the second id's presentation order is a different one",
+          "held": true
+        }
+      ],
+      "id": "rater_id_changes",
+      "observed": {
+        "cli_exit": 0,
+        "orders_differ": true,
+        "second_store_n_done": 0
+      },
+      "runbook": "Failure modes: The rater id changes between sessions",
+      "runbook_says": "nothing: a second store with a different order starts from zero",
+      "status": "as_documented"
+    },
+    {
+      "expectations": [
+        {
+          "expected": "the gate passes right after the lines are added",
+          "held": true
+        },
+        {
+          "expected": "it fails once one more record is written",
+          "held": true
+        }
+      ],
+      "id": "committed_mid_pass",
+      "observed": {
+        "check_frozen_exit_after_one_more_record": 2,
+        "check_frozen_exit_when_sealed": 0,
+        "write_exit": 0
+      },
+      "runbook": "Failure modes: data/labels/<r2>/ is committed mid-pass and frozen",
+      "runbook_says": "make check-frozen fails at the next label",
+      "status": "as_documented"
+    },
+    {
+      "expectations": [
+        {
+          "expected": "make check-frozen fails on the tracked, unlisted file",
+          "held": true
+        }
+      ],
+      "id": "stray_json_in_the_store",
+      "observed": {
+        "check_frozen_exit": 2
+      },
+      "runbook": "Failure modes: A file is written into data/labels/<r2>/ as *.json by something else",
+      "runbook_says": "once tracked, check_frozen.py wants a line for it",
+      "status": "as_documented"
+    },
+    {
+      "expectations": [
+        {
+          "expected": "Ctrl-C keeps the 2 records written and ends the session interrupted",
+          "held": true
+        },
+        {
+          "expected": "the abandoned frame is on the record as presented and not labelled; the audit still exits 0",
+          "held": true
+        },
+        {
+          "expected": "the pass completes on resume",
+          "held": true
+        },
+        {
+          "expected": "the 0/y pair cost two extra prompts and no record breaks rule 12",
+          "held": true
+        },
+        {
+          "expected": "exactly one frame is listed as presented more than once, none as never labelled",
+          "held": true
+        },
+        {
+          "expected": "the strict audit exits 0 with presentation_order passing",
+          "held": true
+        },
+        {
+          "expected": "no session opened or listed anything outside its manifest and store",
+          "held": true
+        }
+      ],
+      "id": "interrupt_and_resume_to_the_end",
+      "observed": {
+        "audit_exit": 0,
+        "audit_exit_at_interrupt": 0,
+        "audit_not_passing": [],
+        "frames_in_manifest": 153,
+        "presented_more_than_once": 1,
+        "presented_never_labelled_at_interrupt": 1,
+        "prompts_in_final_session": 732,
+        "records_at_end": 153,
+        "records_at_interrupt": 7,
+        "session_end_at_interrupt": "interrupted",
+        "session_ends": [
+          "stop_after",
+          "interrupted",
+          "complete"
+        ]
+      },
+      "runbook": "A session; Failure modes: Ctrl-C with a frame on screen; A 0 hands answer with manipulation y",
+      "runbook_says": "session_end: interrupted; the frame is offered again; the export lists it under presented_more_than_once; a 0/y pair is re-asked",
+      "status": "as_documented"
+    },
+    {
+      "expectations": [
+        {
+          "expected": "make check-label-rules exits 0",
+          "held": true
+        },
+        {
+          "expected": "the export is written, holds no answer, and a second export of the stage is refused",
+          "held": true
+        },
+        {
+          "expected": "--write adds a line for the pass file and one for the export, and none for the audit log",
+          "held": true
+        },
+        {
+          "expected": "make check-frozen passes and the commit leaves a clean tree",
+          "held": true
+        }
+      ],
+      "id": "finish_stage",
+      "observed": {
+        "check_frozen_exit": 0,
+        "check_label_rules_exit": 0,
+        "commit_exit": 0,
+        "export_exit": 0,
+        "lines_added_to_FROZEN_sha256": [
+          "data/labels/<rater>/audit_export.V2-R2-153.primary.json",
+          "data/labels/<rater>/primary.json"
+        ],
+        "second_export_exit": 2,
+        "untracked_or_modified_after_commit": false
+      },
+      "runbook": "Finishing a stage",
+      "runbook_says": "check-label-rules, r2-audit-export (written once), git add, check_frozen.py --write, make check-frozen, commit",
+      "status": "as_documented"
+    },
+    {
+      "expectations": [
+        {
+          "expected": "one day after the primary pass nothing is offered and the session ends none_eligible",
+          "held": true
+        },
+        {
+          "expected": "eight days after, the retest runs",
+          "held": true
+        },
+        {
+          "expected": "the strict audit exits 0",
+          "held": true
+        },
+        {
+          "expected": "the freeze gate still passes: the retest pass has its own file",
+          "held": true
+        }
+      ],
+      "id": "retest_gap",
+      "observed": {
+        "audit_exit": 0,
+        "audit_not_passing": [],
+        "check_frozen_exit": 0,
+        "early_exit": 0,
+        "early_records": 0,
+        "early_session_end": "none_eligible",
+        "late_exit": 0,
+        "retest_records_after_the_gap": 4
+      },
+      "runbook": "Failure modes: A retest is started too early",
+      "runbook_says": "frames younger than the gap are withheld; the session ends none_eligible",
+      "status": "as_documented"
+    },
+    {
+      "conflict": "C1: a pass file sealed at the end of one stage is the file the next stage appends to",
+      "expectations": [
+        {
+          "expected": "the extension sessions run to completion",
+          "held": true
+        },
+        {
+          "expected": "the strict audit with PRIOR= exits 0 and log_extends_prior_export passes",
+          "held": true
+        },
+        {
+          "expected": "make r2-audit-export with PRIOR= exits 0",
+          "held": true
+        },
+        {
+          "expected": "make check-frozen passes at the end of the second stage",
+          "held": false
+        }
+      ],
+      "id": "second_stage_same_rater",
+      "observed": {
+        "audit_exit_with_prior": 0,
+        "audit_not_passing": [],
+        "check_frozen_exit_after_3_extension_records": 2,
+        "check_frozen_exit_at_stage_end": 2,
+        "cli_exit": [
+          0,
+          0
+        ],
+        "export_exit": 0,
+        "extension_complete": true,
+        "files_reported_changed_since_frozen": [
+          "data/labels/<rater>/primary.json"
+        ],
+        "write_exit": 0
+      },
+      "runbook": "Finishing a stage (the second export with PRIOR=); Failure modes: A session is run on the wrong manifest",
+      "runbook_says": "a session on the extension manifest runs; the later export checks the log still begins with the earlier one; the stage ends with make check-frozen and a commit",
+      "status": "open_conflict"
+    },
+    {
+      "conflict": "C2: the strict audit holds the consensus store to a registered manifest's seeded order",
+      "expectations": [
+        {
+          "expected": "the sessions run and the pass completes",
+          "held": true
+        },
+        {
+          "expected": "a manifest changed between two sessions stops the CLI, waiver or not",
+          "held": true
+        },
+        {
+          "expected": "make r2-audit RATER=adjudication exits 0",
+          "held": false
+        }
+      ],
+      "id": "consensus_pass_mechanics",
+      "observed": {
+        "audit_exit": 2,
+        "audit_not_passing": [
+          "presentation_order=warn"
+        ],
+        "cli_exit": [
+          0,
+          0
+        ],
+        "cli_exit_on_changed_manifest": 2,
+        "cli_exit_on_changed_manifest_with_waiver": 2,
+        "records": 5,
+        "stand_in_frames": 5
+      },
+      "runbook": "Adjudication; Failure modes: The manifest changed between two sessions of one pass",
+      "runbook_says": "the consensus pass runs through the same CLI under the id adjudication, then make r2-audit RATER=adjudication",
+      "status": "open_conflict"
+    }
+  ],
+  "summary": {
+    "as_documented": 25,
+    "differs": [],
+    "open_conflict": [
+      "first_rater_extension_meets_the_freeze",
+      "second_stage_same_rater",
+      "consensus_pass_mechanics"
+    ],
+    "steps": 28
+  },
+  "tooling_sha256": {
+    "docs/R2-INPUTS.sha256": "a41e4d0bd23091229284c6485fccf11f248736cf9c9cb2823fd93ebb74d369eb",
+    "scripts/check_frozen.py": "f87ebf7ff8d4163b2b7c2b490b2be283b04475d1a7395256858dd9658348fc25",
+    "scripts/human_labels_cli.py": "1e46a502f86e000ba985e46a39ebc291224edd75a6eb33ebb1fdde1d3c0c2d1a",
+    "scripts/r2_audit.py": "09d0c2a860f3dfdb12e4a63f10bffc769414454e53696baa48245baabf6d2493",
+    "scripts/r2_preflight.py": "631a4844a70603e6760a1a24a6dcb5b5ebcbca04a399d3d1e5b195158695a78a",
+    "src/vernier/labels/audit.py": "e7e242ac00423e7ecfc9b47a5eed031b042f01d5930cedb7e38456d8d7c3978b",
+    "src/vernier/labels/rules.py": "7f3eb2d2eb8f07da165ecb67a375cd5c76d1ddf0a3b1f19faf42a8cd83cba745",
+    "src/vernier/labels/store.py": "3fc5ba5597a380810a4f53de0eea40a11617712dfee97624637f09833c1a3101",
+    "src/vernier/labels/tool.py": "f3687b8d291c8d09293243d0845cd14e836048c874abfe4a4a3807daa5fcc19a"
+  },
+  "what_this_is": "A rehearsal of the operator's commands on a scratch checkout with a stubbed keyboard, viewer, image fetch and clock. No person answered, no image was read, and every record a session wrote was a placeholder that was deleted with the scratch directory. Nothing here is a label, an agreement figure, or evidence about any frame, rater or judge."
+}
