@@ -560,8 +560,10 @@ def _fig_forest(d: dict[str, Any]) -> str:
     opts = (
         "width=0.78\\linewidth,height=5.4cm,xlabel={active manipulation prevalence},"
         "xmin=0.30,xmax=1.00,ytick={1,2,3},yticklabels={" + yticks + "},"
-        "ymin=0.4,ymax=3.6,y dir=reverse,legend pos=south west,legend cell align=left,"
-        "legend style={font=\\footnotesize,draw=none,fill=none},grid=major,"
+        "ymin=0.4,ymax=3.6,y dir=reverse,legend cell align=left,"
+        # Above the axis, one entry per row: inside the axis the legend sat on the Ego4D row.
+        "legend style={at={(0.5,1.03)},anchor=south,legend columns=1,"
+        "font=\\footnotesize,draw=none,fill=none},grid=major,"
         "major grid style={dotted,gray!40},tick label style={font=\\footnotesize},"
         "label style={font=\\footnotesize}"
     )

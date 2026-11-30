@@ -3460,6 +3460,8 @@ All of this is post hoc, at zero API spend. Figures are in `data/cluster_posthoc
 
 **Added.** Three generated figures (`paper/generated/fig_error_direction.tex`, `fig_design_effect.tex`, `fig_margin_cluster.tex`), all drawn from result files, no frame embedded (`docs/ETHICS.md` §4). The design-effect figure has no interval on its bars because `data/cluster_posthoc.json` holds a point design effect per cell. Six primary-resource references are cited (the three Build AI releases, Qwen3-VL, `gemini-2.5-flash`, DINOv2) and four entries carry their published venues. The three authors' ORCID iDs are printed.
 
+**Figure fixed after rendering.** The prevalence forest plot (`paper/generated/fig_forest.tex`) drew its legend inside the axis, over the Ego4D row; this was already so in v2.0 and was found by reading the rendered page. The legend now sits above the axis. No coordinate changed.
+
 **Gates added.**
 
 - `paper/generated/macros.tex` holds prose figures as macros. `scripts/check_prose_figures.py` pins each macro the paper uses to the artifact field it must print, independently of the exporter, recomputes the derived ones, and fails if the paper uses an undefined or unpinned macro.
