@@ -54,6 +54,17 @@ def test_this_lane_and_the_integration_branch_it_was_cut_from_are_named() -> Non
     assert "hillclimb/w2/vernier-ci-coverage" in ciw.MUST_RUN_ON_PUSH
 
 
+def test_the_third_wave_lane_and_the_branch_it_was_cut_from_are_named() -> None:
+    assert "hillclimb/w2-integrated-vernier" in ciw.MUST_RUN_ON_PUSH
+    assert "hillclimb/w3/vernier-ci-green-close" in ciw.MUST_RUN_ON_PUSH
+
+
+def test_a_workflow_with_no_concurrency_block_has_no_group_to_lose_a_run_in() -> None:
+    start = _WORKFLOW.index("concurrency:\n")
+    end = _WORKFLOW.index("\n\n", start)
+    assert ciw.check(_WORKFLOW[:start] + _WORKFLOW[end + 2:]) == []
+
+
 def test_a_branch_outside_the_families_is_not_claimed_to_run_on_push() -> None:
     # Stated, not hidden: such a branch is validated by a pull request or a manual run only.
     assert not ciw.push_matches("scratch/idea", ciw.push_patterns(_WORKFLOW))
@@ -139,7 +150,7 @@ def test_removing_a_required_command_is_named(command: str) -> None:
         ("      - run: make validate\n", "      - run: make test\n", "no longer runs `make validate`"),
         ("        run: python scripts/secret_scan.py --history\n", "        run: python scripts/secret_scan.py\n", "no longer runs `python scripts/secret_scan.py --history`"),
         ("        run: python scripts/privacy_gate.py --require-history\n", "        run: python scripts/privacy_gate.py\n", "no longer runs `python scripts/privacy_gate.py --require-history`"),
-        ("--slow --require-claimed-python\n", "--slow\n", "no longer runs `python scripts/check_deterministic_artifacts.py --slow --require-claimed-python`"),
+        ("--slow --require-claimed-python --keep-drift ci-provenance/drift\n", "--slow --keep-drift ci-provenance/drift\n", "no longer runs `python scripts/check_deterministic_artifacts.py --slow --require-claimed-python`"),
         ('            python scripts/check_frozen.py --base "$base"\n', "            python scripts/check_frozen.py\n", "does not run `check_frozen.py --base"),
         ("          base=\"$(python scripts/ci_freeze_base.py)\"\n", "          set +e\n          base=\"$(python scripts/ci_freeze_base.py)\"\n", "swallows a failure"),
         ("  validate:\n    runs-on: ubuntu-24.04\n", "  validate:\n    if: github.event_name == 'pull_request'\n    runs-on: ubuntu-24.04\n", "job `validate` carries `if`"),
@@ -194,6 +205,8 @@ def test_a_deleted_job_is_named() -> None:
         ("        if: ${{ !cancelled() }}\n", "        if: ${{ github.ref == 'refs/heads/main' }}\n", "is conditional"),
         ("actions/checkout@11d5960a326750d5838078e36cf38b85af677262", "actions/checkout@v4", "is not pinned to a commit SHA"),
         ("  cancel-in-progress: ${{ github.event_name == 'pull_request' }}\n", "  cancel-in-progress: true\n", "cancels runs for pushed branches"),
+        # D118: a group shared by a branch keeps one pending run and cancels the one before it.
+        ("github.event_name == 'pull_request' && github.ref || github.sha }}", "github.ref }}", "not keyed by `github.sha`"),
     ],
 )
 def test_a_loosened_hardening_line_is_named(old: str, new: str, expected: str) -> None:
@@ -256,6 +269,47 @@ def test_the_rendering_shows_a_failed_run_an_absent_run_and_an_unanswered_query(
     assert "- run 7, job `validate`: `failure`; failed: `Run make validate`" in text
     assert "No run of the workflow exists for this branch." in text
     assert "HTTP 404: nothing was observed" in text
+
+
+_HEADS = {
+    "http_status": 200,
+    "push_filter": ["main", "hillclimb/**"],
+    "heads": [
+        {"branch": "hillclimb/green", "head_sha": "b" * 40, "push_filter_matches": True, "runs_http_status": 200,
+         "runs_for_head": [{"id": 9, "url": "https://example.invalid/9", "event": "push",
+                            "head_branch": "hillclimb/green", "status": "completed", "conclusion": "success"}]},
+        {"branch": "hillclimb/old", "head_sha": "c" * 40, "push_filter_matches": True, "runs_http_status": 200,
+         "runs_for_head": []},
+        {"branch": "hillclimb/running", "head_sha": "d" * 40, "push_filter_matches": True, "runs_http_status": 200,
+         "runs_for_head": [{"id": 10, "url": "https://example.invalid/10", "event": "push",
+                            "head_branch": "hillclimb/running", "status": "in_progress", "conclusion": None}]},
+        {"branch": "scratch/idea", "head_sha": "e" * 40, "push_filter_matches": False, "runs_http_status": 403,
+         "runs_for_head": None},
+    ],
+}
+
+
+def test_a_snapshot_without_remote_heads_renders_as_it_did_before() -> None:
+    assert "Every branch of the remote" not in observe_ci_runs.render(_SNAPSHOT)
+
+
+def test_the_head_table_tells_a_green_head_from_one_with_no_run_and_one_not_read() -> None:
+    text = observe_ci_runs.render({**_SNAPSHOT, "remote_heads": _HEADS})
+    assert "| `hillclimb/green` | `bbbbbbbbbbbb` | yes | 1 | [9](https://example.invalid/9) | `push` | `hillclimb/green` | `success` |" in text
+    # A head with no run is said to have none: it is never left out and never read as passing.
+    assert "| `hillclimb/old` | `cccccccccccc` | yes | 0 | — | — | — | `no run` |" in text
+    assert "| `hillclimb/running` | `dddddddddddd` | yes | 1 | [10](https://example.invalid/10) | `push` | `hillclimb/running` | `in_progress` |" in text
+    assert "| `scratch/idea` | `eeeeeeeeeeee` | no | not read | — | — | — | `not read` |" in text
+    assert (
+        "Branches observed: 4. Head has a run that concluded `success`: 1; `failure`: 0; "
+        "no run for the head: 1; anything else (in progress, cancelled, not read): 2. "
+        "Branches the push filter does not match: 1."
+    ) in text
+
+
+def test_a_branch_list_that_was_not_read_says_so() -> None:
+    text = observe_ci_runs.render({**_SNAPSHOT, "remote_heads": {"http_status": 403, "push_filter": None, "heads": []}})
+    assert "HTTP 403: the branch list was not read" in text
 
 
 def test_a_hand_edited_rendering_and_a_half_committed_record_fail(tmp_path: Path) -> None:

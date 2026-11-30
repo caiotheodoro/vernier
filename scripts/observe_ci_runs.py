@@ -7,7 +7,12 @@ been observed running on GitHub" open. This script is the observation (`docs/DEC
 D110):
 
     python3 scripts/observe_ci_runs.py --branch <name> [--branch <name> ...]
+    python3 scripts/observe_ci_runs.py --all-branches [--branch <name> ...]
     python3 scripts/observe_ci_runs.py --render      # re-render the .md from the committed .json
+
+`--all-branches` (D118) also asks which branches the remote has and, for the head commit of
+each, whether a run of the workflow exists and how it concluded. A branch whose head has no
+run is a pushed commit nothing validated; the table lists it as such.
 
 `docs/CI-RUNS.json` is what the API answered, with its timestamp; `docs/CI-RUNS.md` is rendered
 from it and from nothing else, so no run id, conclusion or count in it is typed. It needs the
@@ -35,6 +40,7 @@ from pathlib import Path
 from typing import Any
 
 _ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 SNAPSHOT_PATH = _ROOT / "docs" / "CI-RUNS.json"
 RENDERED_PATH = _ROOT / "docs" / "CI-RUNS.md"
 REPO = "caiotheodoro/vernier"
@@ -98,14 +104,112 @@ def observe_branch(branch: str) -> dict[str, Any]:
     return {"http_status": code, "total_runs": body.get("total_count"), "runs": runs}
 
 
-def observe(branches: list[str]) -> dict[str, Any]:
-    return {
+def observe_heads() -> dict[str, Any]:
+    """Every branch of the remote, and the runs of the workflow for the commit it points at."""
+    import check_ci_workflow
+
+    patterns = check_ci_workflow.push_patterns((_ROOT / check_ci_workflow.WORKFLOW).read_text())
+    heads: list[dict[str, Any]] = []
+    page = 1
+    while True:
+        code, body = _get_json(f"{API}/repos/{REPO}/branches?per_page=100&page={page}")
+        if code != 200 or not isinstance(body, list):
+            return {"http_status": code, "push_filter": patterns, "heads": []}
+        for branch in body:
+            name, sha = str(branch.get("name")), str((branch.get("commit") or {}).get("sha"))
+            query = urllib.parse.urlencode({"head_sha": sha, "per_page": RUNS_PER_BRANCH})
+            run_code, run_body = _get_json(f"{API}/repos/{REPO}/actions/workflows/{WORKFLOW_FILE}/runs?{query}")
+            runs = None
+            if run_code == 200 and isinstance(run_body, dict):
+                runs = [
+                    {
+                        "id": run.get("id"),
+                        "url": run.get("html_url"),
+                        "event": run.get("event"),
+                        "head_branch": run.get("head_branch"),
+                        "status": run.get("status"),
+                        "conclusion": run.get("conclusion"),
+                    }
+                    for run in run_body.get("workflow_runs") or []
+                ]
+            heads.append(
+                {
+                    "branch": name,
+                    "head_sha": sha,
+                    "push_filter_matches": check_ci_workflow.push_matches(name, patterns),
+                    "runs_http_status": run_code,
+                    "runs_for_head": runs,
+                }
+            )
+        if len(body) < 100:
+            break
+        page += 1
+    return {"http_status": 200, "push_filter": patterns, "heads": sorted(heads, key=lambda h: h["branch"])}
+
+
+def observe(branches: list[str], *, all_branches: bool = False) -> dict[str, Any]:
+    snapshot: dict[str, Any] = {
         "schema": "vernier.ci_runs/1",
         "observed_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "repository": REPO,
         "workflow": f".github/workflows/{WORKFLOW_FILE}",
         "branches": {branch: observe_branch(branch) for branch in sorted(set(branches))},
     }
+    if all_branches:
+        # Optional key: a snapshot without it renders exactly as it did before D118.
+        snapshot["remote_heads"] = observe_heads()
+    return snapshot
+
+
+def head_state(head: dict[str, Any]) -> str:
+    """One word for what the workflow said about a branch's head commit."""
+    runs = head["runs_for_head"]
+    if runs is None:
+        return "not read"
+    if not runs:
+        return "no run"
+    newest = runs[0]
+    return str(newest["conclusion"] or newest["status"])
+
+
+def _render_heads(record: dict[str, Any]) -> list[str]:
+    lines = ["## Every branch of the remote, by its head commit", ""]
+    if record["http_status"] != 200:
+        return [*lines, f"The API answered HTTP {record['http_status']}: the branch list was not read.", ""]
+    heads = record["heads"]
+    lines += [
+        "A run belongs to a commit. This table asks, for the commit each branch pointed at when it",
+        "was observed, whether the workflow ran on it. The filter column applies the push filter of",
+        f"the workflow in the checkout that made the observation (`{record['push_filter']}`); the",
+        "workflow a push actually triggers is the one in the pushed commit, so a branch cut before",
+        "the filter covered it matches here and still has no run. The same commit can be the head",
+        "of more than one branch; a run started by a push to another branch counts for the commit",
+        "and is listed with the branch that started it.",
+        "",
+        "| Branch | Head | Push filter matches | Runs for the head | Newest run | Its event | Started by a push to | Its conclusion |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for head in heads:
+        runs = head["runs_for_head"]
+        newest = runs[0] if runs else None
+        link = f"[{newest['id']}]({newest['url']})" if newest else "—"
+        event = _cell(newest["event"]) if newest else "—"
+        started_by = _cell(newest["head_branch"]) if newest else "—"
+        lines.append(
+            f"| `{head['branch']}` | `{head['head_sha'][:12]}` | {'yes' if head['push_filter_matches'] else 'no'} | "
+            f"{'not read' if runs is None else len(runs)} | {link} | {event} | {started_by} | {_cell(head_state(head))} |"
+        )
+    states = [head_state(h) for h in heads]
+    named = states.count("success") + states.count("failure") + states.count("no run")
+    lines += [
+        "",
+        f"Branches observed: {len(heads)}. Head has a run that concluded `success`: {states.count('success')}; "
+        f"`failure`: {states.count('failure')}; no run for the head: {states.count('no run')}; "
+        f"anything else (in progress, cancelled, not read): {len(heads) - named}. "
+        f"Branches the push filter does not match: {sum(1 for h in heads if not h['push_filter_matches'])}.",
+        "",
+    ]
+    return lines
 
 
 def _cell(value: object) -> str:
@@ -174,26 +278,31 @@ def render(snapshot: dict[str, Any]) -> str:
                 *(f"| {step['name']} | {_cell(step['conclusion'])} |" for step in job["steps"]),
                 "",
             ]
+    if "remote_heads" in snapshot:
+        lines += _render_heads(snapshot["remote_heads"])
     return "\n".join(lines).rstrip("\n") + "\n"
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--branch", action="append", default=[], help="a branch to observe; repeatable")
+    parser.add_argument("--all-branches", action="store_true", help="also record, for the head of every branch of the remote, the runs of the workflow")
     parser.add_argument("--render", action="store_true", help="re-render docs/CI-RUNS.md from the committed json; no network")
     args = parser.parse_args(argv)
     if args.render:
         snapshot = json.loads(SNAPSHOT_PATH.read_text())
-    elif not args.branch:
-        parser.error("name at least one --branch (or --render)")
+    elif not args.branch and not args.all_branches:
+        parser.error("name at least one --branch, or --all-branches (or --render)")
     else:
-        snapshot = observe(args.branch)
+        snapshot = observe(args.branch, all_branches=args.all_branches)
         SNAPSHOT_PATH.write_text(json.dumps(snapshot, indent=2, sort_keys=True) + "\n")
     RENDERED_PATH.write_text(render(snapshot))
     for branch, record in snapshot["branches"].items():
         newest = record["runs"][0] if record["runs"] else None
         state = f"{newest['event']} {str(newest['head_sha'])[:12]} {newest['status']}/{newest['conclusion']}" if newest else "no run"
         print(f"observe-ci-runs: {branch}: {state}")
+    for head in snapshot.get("remote_heads", {}).get("heads", []):
+        print(f"observe-ci-runs: head of {head['branch']} ({head['head_sha'][:12]}): {head_state(head)}")
     return 0
 
 
