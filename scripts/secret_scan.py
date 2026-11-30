@@ -79,7 +79,7 @@ HISTORY_WAIVERS: dict[str, HistoryWaiver] = {
         reason=(
             "tests/test_build_release.py at 3b50d50 on hillclimb/w1/vernier-artifact-release: a "
             "key header with no key under it, a negative fixture for the release gate. Split "
-            "in 6fc2a3a; never in this branch's history (D107, D108)."
+            "in 6fc2a3a; never in this branch's history (D107, D109)."
         ),
     ),
 }

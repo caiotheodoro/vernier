@@ -52,7 +52,7 @@ timestamp, so two runs of one commit on one interpreter write the same bytes.
 
 `scripts/secret_scan.py --history` reads every blob any ref reaches. One blob on
 `hillclimb/w1/vernier-artifact-release` trips the private-key rule: a key header with no key
-under it, in a test fixture (`docs/DECISIONS.md` D107, D108). `HISTORY_WAIVERS` holds one
+under it, in a test fixture (`docs/DECISIONS.md` D107, D109). `HISTORY_WAIVERS` holds one
 entry for it. An entry names the full blob id, the rule, the line, the match digest and the
 SHA-256 of the blob, and applies only when all agree. The scan prints every waiver it
 applies. `python3 scripts/secret_scan.py --history --no-waivers` ignores the table.

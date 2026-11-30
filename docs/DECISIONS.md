@@ -3636,7 +3636,7 @@ Nine branches were cut from the same commit of `sprint/v21-v30-refinement` and m
 
 **Reversal.** Each branch is one merge commit and can be reverted alone, except that reverting D103's leaves the paper's `\vernierNet…` macros undefined.
 
-## D108 — The all-refs history scan: one blob-pinned waiver, and no branch deleted (2026-11-30 UTC)
+## D109 — The all-refs history scan: one blob-pinned waiver, and no branch deleted (2026-11-30 UTC)
 
 D107 left `scripts/secret_scan.py --history` refusing in any clone that had fetched `hillclimb/w1/vernier-artifact-release`. CI checks out every branch, so its history step could not pass while that branch existed. This entry types no result; no measurement, frozen file or committed label changed.
 
