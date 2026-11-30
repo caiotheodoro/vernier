@@ -14,6 +14,8 @@ data/*
 # exact ANOVA ICCs, and per-judge error-direction asymmetry (small, deterministic).
 !data/cluster_posthoc.json
 !data/rung1_distillation.json
+# docs/DECISIONS.md D103: post-hoc uncertainty/sensitivity views (small, deterministic).
+!data/uncertainty_sensitivity.json
 # docs/DECISIONS.md D099: the committed rung-1 probe's per-frame predictions, reproduced by
 # scripts/h6_a8_audit.py without retraining. data/wave4_analysis.json#h6_a8_baseline needs them
 # for the probe's per-class accuracy and AC1/kappa (RED-TEAM A8); small and deterministic.
