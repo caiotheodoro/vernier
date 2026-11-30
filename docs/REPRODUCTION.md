@@ -56,8 +56,12 @@ is part of `make validate`. Three things a first run meets that are intended:
 - `make card` exits nonzero. `scripts/emit_card.py` returns success only for a `VERIFIED`
   card, and the card's verdict is `NOT_VERIFIED` because one item could not be checked. The
   file is still written, and it is the committed one.
-- `make paper-tables` changes `paper/generated/provenance.tex`. That file carries the short
-  git revision, so it differs at every commit; no other generated file may change.
+- `make paper-tables` changes `paper/generated/provenance.tex` on a commit that has not been
+  stamped yet. That file names the content commit: the newest commit that changed any path
+  other than the file itself (`docs/DECISIONS.md` D108). On a commit that changed only that
+  file the step rewrites it with the same bytes, which is the state `make release` requires;
+  `make check-paper-stamp` says which state a checkout is in. No other generated file may
+  change in either state.
 - Byte identity is checked on Python 3.11. `data/margin_exploratory.json`,
   `data/wave4_analysis.json` and the card digest can differ in a last digit on a later
   interpreter (`docs/DECISIONS.md` D102, F4), which `make check-reproduction` then reports as drift.
@@ -81,7 +85,8 @@ it with `git checkout data/rung1_probe.joblib` unless a new probe is what you wa
 retraining.
 
 `make paper` writes `paper/vernier.pdf`, and writes the same bytes on a second run from the
-same source. The prebuilt glibc tectonic binary needs a recent glibc; the static musl build
+same source. On a stamped commit it changes no tracked file, so `make paper` followed by
+`make release` builds from a clean tree (D108). The prebuilt glibc tectonic binary needs a recent glibc; the static musl build
 runs where that one does not.
 
 **Tier 3: your own endpoint or corpus access.** `make sample` needs your own Hugging Face access

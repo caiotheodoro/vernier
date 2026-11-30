@@ -106,7 +106,7 @@ Published as limits.
   and the probe itself, `space/public/data/frames.json` and the atlas. Those are covered by
   the freeze manifest or the provenance digests, which detect a change but cannot say the
   committed bytes are right.
-- **`paper/generated/provenance.tex`** stamps the commit it was generated at; that one line is
+- **`paper/generated/provenance.tex`** stamps the content commit (D108), which moves with every commit that is not a stamp; that one line is
   excluded from the comparison and the rest of the file is not.
 - **The release-hygiene gate does not build `hf/`.** It checks the tree if an exporter has
   already written it. Run `make hf-dataset hf-model release-hygiene` before an upload.
