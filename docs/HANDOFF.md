@@ -54,6 +54,16 @@ current.
   was republished in that session. `make check-release-metadata` (in `make validate`) holds
   `CITATION.cff`, `.zenodo.json`, the paper, `README.md`, `llms.txt`, `AGENTS.md` and
   `docs/REPRODUCTION.md` to each other and to that snapshot.
+- **The integrated branch is ahead of the `paper-v2.1` tag, and its paper is not the tagged
+  one (D108).** Wave 1 added commits after the tag that change `paper/`, while the version
+  name, the date and the tag stayed where they were. So three things carry the name
+  `paper-v2.1` and are different objects: the tag commit on GitHub, the paper this branch
+  builds, and the deposit that does not exist. `docs/AVAILABILITY.md` has the commit counts
+  against the tag and against `main`, the files that differ, the files uploaded to each
+  GitHub release and whether each is Zenodo's, and what the concept DOI resolves to; the
+  gate fails if `README.md`, `llms.txt`, `AGENTS.md` or `docs/REPRODUCTION.md` name the version without
+  saying the checkout is ahead of the tag. Nothing was deposited, tagged, released, merged
+  to `main` or republished in that session.
 - **`make distil` reproduces the committed H6 record; the all-label run is a different run
   (D105, D106).** The committed record is on the first-batch gold split. `make distil` now
   passes `--first-n-gold 93` and rewrites `data/rung1_distillation.json` with the committed
@@ -77,7 +87,8 @@ current.
   CI's version. `scripts/margin_analysis.py` still sums floats with `sum()`. The repo `.venv`
   on the shared machine is Python 3.15 without scipy and cannot run the suite; use a 3.11
   environment built from `constraints.txt`.
-- **Decisions run D001–D107 as of 2026-11-30 (D097–D107 appended that day).** D103 adds the
+- **Decisions run D001–D108 as of 2026-11-30 (D097–D108 appended that day; D108 is the
+  availability refresh above).** D103 adds the
   post hoc paired test of net over-calling (`data/net_overcall_posthoc.json`,
   `make net-overcall`), D104 the exploratory H6 failure diagnostics, D105 the fresh-clone
   reproduction gate, D106 the release-metadata gate and availability snapshot, and D107
@@ -109,7 +120,11 @@ current.
    reads "no" (deposit, `main`, the `prereg-v2` tag, the Hub copies), then `make availability`
    to record the result. `CITATION.cff` and
    `.zenodo.json` already carry `paper-v2.1` and 2026-11-30; nothing is deposited under that
-   version yet, and the DOI in `CITATION.cff` is still v2.0's.
+   version yet, and the DOI in `CITATION.cff` is still v2.0's. **Decide first which paper is
+   released (D108):** either deposit the build of the `paper-v2.1` tag commit as it stands,
+   or give the amended paper on this branch its own version name, date and tag and deposit
+   that. Depositing this branch's build under the existing tag's name would put two different
+   documents behind one version.
 4. **When the second rater is done:** `make check-label-rules`, then `make inter-rater-v2`
    (`scripts/inter_rater_v2.py`, added in the same sprint as this header; confirm it is
    committed before relying on the target), then a decision entry with the R2-G1, R2-G2 and,

@@ -19,6 +19,12 @@ deposit or a Hub upload; a stale snapshot is a dated observation, not an error.
 
 Read-only: every request is an anonymous GET, and `git ls-remote`. Nothing is uploaded,
 deposited or pushed.
+
+Schema 2 (D108) adds three things schema 1 could not say. Where the checkout the snapshot was
+taken from stands against the version tag and against GitHub `main`: how many commits ahead,
+and whether the paper source is still the tagged one. Whether GitHub carries release assets
+for each tag, and whether an asset is the file Zenodo holds. And which record the concept DOI
+and each version DOI resolve to.
 """
 
 from __future__ import annotations
@@ -86,13 +92,19 @@ _SPACE_COPIES = {
 _UA = "Mozilla/5.0 (X11; Linux x86_64) vernier-availability-probe"
 
 
-def _get(url: str, timeout: float = 60.0) -> tuple[int, bytes]:
+def _get_final(url: str, timeout: float = 60.0) -> tuple[int, bytes, str]:
+    """Status, body, and the URL the request ended at after redirects."""
     request = urllib.request.Request(url, headers={"User-Agent": _UA})
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:
-            return int(response.status), response.read()
+            return int(response.status), response.read(), str(response.geturl())
     except urllib.error.HTTPError as error:
-        return int(error.code), b""
+        return int(error.code), b"", str(error.geturl() or url)
+
+
+def _get(url: str, timeout: float = 60.0) -> tuple[int, bytes]:
+    status, body, _ = _get_final(url, timeout)
+    return status, body
 
 
 def _get_json(url: str) -> tuple[int, Any]:
@@ -104,6 +116,10 @@ def _get_json(url: str) -> tuple[int, Any]:
 
 def _sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+def _md5(data: bytes) -> str:
+    return hashlib.md5(data, usedforsecurity=False).hexdigest()
 
 
 def _git(*args: str) -> tuple[int, str]:
@@ -119,14 +135,61 @@ def _is_ancestor(ancestor: str, descendant: str) -> bool | None:
     return _git("merge-base", "--is-ancestor", ancestor, descendant)[0] == 0
 
 
+def _count(spec: str) -> int | None:
+    code, out = _git("rev-list", "--count", spec)
+    return int(out) if code == 0 else None
+
+
+def parse_release_assets(html: str, tag: str) -> list[str]:
+    """Names of the files uploaded to a tag's release, from GitHub's asset fragment.
+
+    The archives GitHub generates for every tag live under `/archive/`, not `/releases/download/`,
+    so a tag nobody attached anything to yields an empty list.
+    """
+    pattern = re.compile(rf'href="/caiotheodoro/vernier/releases/download/{re.escape(tag)}/([^"]+)"')
+    return sorted(set(pattern.findall(html)))
+
+
+def probe_github_releases(tags: list[str]) -> dict[str, Any]:
+    """Uploaded release assets per tag, read from the public pages.
+
+    The REST API would also say whether a release object exists for a tag with no assets; it
+    allows 60 anonymous requests an hour per address and is not relied on. What the pages
+    show without it is which tag `releases/latest` resolves to and which files were uploaded.
+    """
+    status, _, final = _get_final(f"{GITHUB_REPO}/releases/latest")
+    latest = final.rsplit("/releases/tag/", 1)[1] if status == 200 and "/releases/tag/" in final else None
+    assets: dict[str, Any] = {}
+    for tag in tags:
+        status, body = _get(f"{GITHUB_REPO}/releases/expanded_assets/{tag}")
+        entry: dict[str, Any] = {"http_status": status, "uploaded": [] if status == 200 else None}
+        if status == 200:
+            for name in parse_release_assets(body.decode(errors="replace"), tag):
+                file_status, data = _get(f"{GITHUB_REPO}/releases/download/{tag}/{name}")
+                entry["uploaded"].append(
+                    {
+                        "name": name,
+                        "http_status": file_status,
+                        "size": len(data) if file_status == 200 else None,
+                        "md5": _md5(data) if file_status == 200 else None,
+                        "sha256": _sha256(data) if file_status == 200 else None,
+                    }
+                )
+        assets[tag] = entry
+    return {"latest_release_tag": latest, "assets": assets}
+
+
 def probe_github() -> dict[str, Any]:
     code, out = _git("ls-remote", "--heads", "--tags", GITHUB_REPO)
     if code != 0:
         raise RuntimeError("git ls-remote failed; cannot observe the GitHub remote")
     main: str | None = None
+    heads: dict[str, str] = {}
     tags: dict[str, dict[str, str]] = {}
     for line in out.splitlines():
         sha, ref = line.split("\t")
+        if ref.startswith("refs/heads/"):
+            heads[ref.removeprefix("refs/heads/")] = sha
         if ref == "refs/heads/main":
             main = sha
         elif ref.startswith("refs/tags/"):
@@ -137,7 +200,54 @@ def probe_github() -> dict[str, Any]:
                 tags.setdefault(name, {})["ref"] = sha
     for entry in tags.values():
         entry.setdefault("commit", entry["ref"])  # a lightweight tag is its own commit
-    return {"url": GITHUB_REPO, "main": main, "tags": dict(sorted(tags.items()))}
+    tags = dict(sorted(tags.items()))
+    return {
+        "url": GITHUB_REPO,
+        "main": main,
+        "heads": dict(sorted(heads.items())),
+        "tags": tags,
+        "releases": probe_github_releases(list(tags)),
+    }
+
+
+def probe_checkout(github: dict[str, Any]) -> dict[str, Any]:
+    """Where HEAD stands against the version tag and GitHub `main`. Git only, no network.
+
+    Every count is None in a shallow clone, or where the commit GitHub names is not in this
+    clone: a count over a truncated history would be a number that means nothing.
+    """
+    _, head = _git("rev-parse", "HEAD")
+    version = _citation_field("version")
+    tag_commit = github["tags"].get(version or "", {}).get("commit")
+    main = github["main"]
+    shallow = _git("rev-parse", "--is-shallow-repository")[1] == "true"
+
+    def ahead(base: str | None) -> int | None:
+        if shallow or not base or _is_ancestor(base, head) is None:
+            return None
+        return _count(f"{base}..{head}")
+
+    def changed(*paths: str) -> list[str] | None:
+        if not tag_commit or _git("cat-file", "-e", f"{tag_commit}^{{commit}}")[0] != 0:
+            return None
+        code, out = _git("diff", "--name-only", tag_commit, head, "--", *paths)
+        return sorted(out.splitlines()) if code == 0 else None
+
+    containing = None
+    if not shallow:
+        containing = sorted(name for name, sha in github["heads"].items() if _is_ancestor(head, sha))
+    return {
+        "commit": head,
+        "shallow_clone": shallow,
+        "version_tag": version,
+        "contains_version_tag": _is_ancestor(tag_commit, head) if tag_commit else None,
+        "commits_ahead_of_version_tag": ahead(tag_commit),
+        "contains_github_main": _is_ancestor(main, head) if main else None,
+        "commits_ahead_of_github_main": ahead(main),
+        "github_branches_containing_commit": containing,
+        "paper_files_changed_since_version_tag": changed("paper"),
+        "metadata_files_changed_since_version_tag": changed("CITATION.cff", ".zenodo.json"),
+    }
 
 
 def probe_zenodo() -> dict[str, Any]:
@@ -165,7 +275,13 @@ def probe_zenodo() -> dict[str, Any]:
             }
         )
     records.sort(key=lambda r: str(r["created"]))
-    return {"concept_doi": f"10.5281/zenodo.{CONCEPT_RECID}", "records": records}
+    concept_doi = f"10.5281/zenodo.{CONCEPT_RECID}"
+    resolution = {}
+    for doi in (concept_doi, *(r["doi"] for r in records)):
+        status, _, final = _get_final(f"https://doi.org/{doi}")
+        match = re.search(r"/records/(\d+)", final)
+        resolution[doi] = {"http_status": status, "record_id": match.group(1) if match else None}
+    return {"concept_doi": concept_doi, "records": records, "doi_resolution": resolution}
 
 
 def _compare_copies(base: str, copies: dict[str, str], listed: set[str]) -> dict[str, Any]:
@@ -253,7 +369,26 @@ def _citation_field(name: str) -> str | None:
     return match.group(1).strip() if match else None
 
 
-def derive_release(github: dict[str, Any], zenodo: dict[str, Any], hub: dict[str, Any]) -> dict[str, Any]:
+def _assets_matching_zenodo(github: dict[str, Any], zenodo: dict[str, Any]) -> dict[str, bool | None]:
+    """Per tag with uploaded assets: is some asset byte-identical to a file of that version's deposit.
+
+    None where the tag has assets and Zenodo has no record of that version to compare with.
+    """
+    deposit_md5 = {
+        r["version"]: {f["checksum"].removeprefix("md5:") for f in r["files"]} for r in zenodo["records"]
+    }
+    out: dict[str, bool | None] = {}
+    for tag, entry in github["releases"]["assets"].items():
+        uploaded = entry.get("uploaded") or []
+        if not uploaded:
+            continue
+        out[tag] = any(a["md5"] in deposit_md5[tag] for a in uploaded) if tag in deposit_md5 else None
+    return out
+
+
+def derive_release(
+    github: dict[str, Any], zenodo: dict[str, Any], hub: dict[str, Any], checkout: dict[str, Any]
+) -> dict[str, Any]:
     """The handful of yes/no facts the release prose is held to."""
     version = _citation_field("version")
     deposited = [r["version"] for r in zenodo["records"]]
@@ -278,6 +413,35 @@ def derive_release(github: dict[str, Any], zenodo: dict[str, Any], hub: dict[str
         "hub_dataset_files_absent": sorted(k for k, v in files.items() if not v["on_hub"]),
         "hub_space_stats_is_repo_stats": hub["space"].get("files", {}).get("data/stats.json", {}).get("identical"),
         "hub_space_serves_retracted_manipulation_ece": hub["space"].get("serves_retracted_manipulation_ece"),
+        "checkout_is_version_tag": checkout["commit"] == tag_commit if tag_commit else None,
+        "checkout_commits_ahead_of_version_tag": checkout["commits_ahead_of_version_tag"],
+        "checkout_commits_ahead_of_github_main": checkout["commits_ahead_of_github_main"],
+        "checkout_on_a_github_branch": (
+            bool(checkout["github_branches_containing_commit"])
+            if checkout["github_branches_containing_commit"] is not None
+            else None
+        ),
+        "paper_source_is_version_tag_source": (
+            not checkout["paper_files_changed_since_version_tag"]
+            if checkout["paper_files_changed_since_version_tag"] is not None
+            else None
+        ),
+        "github_latest_release_tag": github["releases"]["latest_release_tag"],
+        "github_tags_with_uploaded_assets": sorted(
+            t for t, e in github["releases"]["assets"].items() if e.get("uploaded")
+        ),
+        "version_tag_has_uploaded_assets": (
+            bool(github["releases"]["assets"].get(version or "", {}).get("uploaded")) if tag else None
+        ),
+        "github_assets_identical_to_zenodo_file": _assets_matching_zenodo(github, zenodo),
+        "concept_doi_resolves_to_version": next(
+            (
+                r["version"]
+                for r in zenodo["records"]
+                if r["record_id"] == zenodo["doi_resolution"][zenodo["concept_doi"]]["record_id"]
+            ),
+            None,
+        ),
     }
 
 
@@ -285,12 +449,15 @@ def probe() -> dict[str, Any]:
     github = probe_github()
     zenodo = probe_zenodo()
     hub = probe_hub()
-    _, head = _git("rev-parse", "HEAD")
+    checkout = probe_checkout(github)
+    # Branch names churn with every working branch; the count and `main` are what is kept.
+    github["n_branches"] = len(github.pop("heads"))
     return {
-        "schema": 1,
+        "schema": 2,
         "observed_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "compared_against_commit": head,
-        "release": derive_release(github, zenodo, hub),
+        "compared_against_commit": checkout["commit"],
+        "release": derive_release(github, zenodo, hub, checkout),
+        "checkout": checkout,
         "github": github,
         "zenodo": zenodo,
         "hub": hub,
@@ -307,6 +474,16 @@ def _short(value: object) -> str:
     return f"`{str(value)[:12]}`" if value else "none"
 
 
+def _num(value: object) -> str:
+    return "not determinable from this clone" if value is None else str(value)
+
+
+def _names(values: list[str] | None) -> str:
+    if values is None:
+        return "not determinable from this clone"
+    return ", ".join(f"`{v}`" for v in values) if values else "none"
+
+
 def _file_rows(files: dict[str, Any]) -> list[str]:
     rows = ["| Hub file | From | On the Hub | Same bytes as this repository |", "|---|---|---|---|"]
     for hub_path, entry in files.items():
@@ -320,7 +497,9 @@ def _file_rows(files: dict[str, Any]) -> list[str]:
 def render(snapshot: dict[str, Any]) -> str:
     rel, gh, zen, hub = snapshot["release"], snapshot["github"], snapshot["zenodo"], snapshot["hub"]
     ds, model, space, vendor = hub["dataset"], hub["model"], hub["space"], snapshot["vendor"]
+    co, releases = snapshot["checkout"], gh["releases"]
     version = rel["citation_version"]
+    identical = rel["github_assets_identical_to_zenodo_file"]
     lines = [
         "# Availability",
         "",
@@ -348,6 +527,32 @@ def render(snapshot: dict[str, Any]) -> str:
         f"| Hub dataset serves this repository's `MEASUREMENT_CARD.json` | {_yn(rel['hub_dataset_card_is_repo_card'])} |",
         f"| Hub Space serves this repository's `stats.json` | {_yn(rel['hub_space_stats_is_repo_stats'])} |",
         f"| Hub Space still serves the manipulation ECE retracted by D097 | {_yn(rel['hub_space_serves_retracted_manipulation_ece'])} |",
+        f"| The compared checkout is the `{version}` tag commit | {_yn(rel['checkout_is_version_tag'])} |",
+        f"| Commits the checkout is ahead of the `{version}` tag | {_num(rel['checkout_commits_ahead_of_version_tag'])} |",
+        f"| Commits the checkout is ahead of GitHub `main` | {_num(rel['checkout_commits_ahead_of_github_main'])} |",
+        f"| `paper/` in the checkout is the `{version}` tag's | {_yn(rel['paper_source_is_version_tag_source'])} |",
+        f"| The checkout's commit is on a GitHub branch | {_yn(rel['checkout_on_a_github_branch'])} |",
+        f"| Tag GitHub's `releases/latest` resolves to | {_short(rel['github_latest_release_tag'])} |",
+        f"| Files uploaded to a GitHub release of `{version}` | {_yn(rel['version_tag_has_uploaded_assets'])} |",
+        f"| Version the concept DOI resolves to | {_short(rel['concept_doi_resolves_to_version'])} |",
+        "",
+        "## The checkout this was compared against",
+        "",
+        f"Commit {_short(co['commit'])}; `CITATION.cff` there names `{co['version_tag']}`."
+        + (" The clone was shallow, so nothing below could be counted." if co["shallow_clone"] else ""),
+        "",
+        "| Question | Observed |",
+        "|---|---|",
+        f"| Contains the `{co['version_tag']}` tag commit | {_yn(co['contains_version_tag'])} |",
+        f"| Commits ahead of that tag | {_num(co['commits_ahead_of_version_tag'])} |",
+        f"| Contains GitHub `main` | {_yn(co['contains_github_main'])} |",
+        f"| Commits ahead of GitHub `main` | {_num(co['commits_ahead_of_github_main'])} |",
+        f"| GitHub branches that contain the commit | {_names(co['github_branches_containing_commit'])} |",
+        f"| Files under `paper/` that differ from the tag | {_names(co['paper_files_changed_since_version_tag'])} |",
+        f"| Of `CITATION.cff` and `.zenodo.json`, those that differ from the tag | {_names(co['metadata_files_changed_since_version_tag'])} |",
+        "",
+        "Where files under `paper/` differ, `make paper` in the checkout builds a document that",
+        f"carries the name `{co['version_tag']}` and is not the tagged one; no tag or deposit identifies it.",
         "",
         "## Zenodo",
         "",
@@ -365,13 +570,37 @@ def render(snapshot: dict[str, Any]) -> str:
             )
     lines += [
         "",
+        "### DOI resolution",
+        "",
+        "| DOI | HTTP status | Resolves to record |",
+        "|---|---|---|",
+        *[
+            f"| `{doi}` | {entry['http_status']} | {entry['record_id'] or 'none'} |"
+            for doi, entry in zen["doi_resolution"].items()
+        ],
+        "",
         "## GitHub",
         "",
-        f"`{gh['url']}`. `main` is {_short(gh['main'])}.",
+        f"`{gh['url']}`. `main` is {_short(gh['main'])}. {gh['n_branches']} branches in all.",
         "",
-        "| Tag | Commit |",
-        "|---|---|",
-        *[f"| `{name}` | {_short(entry['commit'])} |" for name, entry in gh["tags"].items()],
+        "| Tag | Commit | Files uploaded to its release | One is byte-identical to that version's Zenodo file |",
+        "|---|---|---|---|",
+        *[
+            f"| `{name}` | {_short(entry['commit'])} | "
+            + (
+                ", ".join(f"`{a['name']}` ({_num(a['size'])} bytes)" for a in releases["assets"][name]["uploaded"])
+                or "none"
+                if releases["assets"][name]["uploaded"] is not None
+                else f"not readable (HTTP {releases['assets'][name]['http_status']})"
+            )
+            + f" | {'n/a' if name not in identical else 'no deposit of that version' if identical[name] is None else _yn(identical[name])} |"
+            for name, entry in gh["tags"].items()
+        ],
+        "",
+        f"`releases/latest` resolves to {_short(releases['latest_release_tag'])}.",
+        "Uploaded files are read from the public release pages. A release with nothing uploaded",
+        "cannot be told apart from a bare tag that way, so this says which files exist, not",
+        "whether a release entry does.",
         "",
         "## Hugging Face",
         "",

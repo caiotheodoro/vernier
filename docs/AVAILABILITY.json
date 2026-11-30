@@ -1,7 +1,64 @@
 {
- "compared_against_commit": "b08d4fa83c33b95534af2bfad3a230e0f064a9a3",
+ "checkout": {
+  "commit": "2c3876da0fa0a411f424a942e7ab5382942d85e0",
+  "commits_ahead_of_github_main": 48,
+  "commits_ahead_of_version_tag": 36,
+  "contains_github_main": true,
+  "contains_version_tag": true,
+  "github_branches_containing_commit": [
+   "hillclimb/w1-integrated-vernier"
+  ],
+  "metadata_files_changed_since_version_tag": [
+   "CITATION.cff"
+  ],
+  "paper_files_changed_since_version_tag": [
+   "paper/generated/artifact_sources.tex",
+   "paper/generated/macros.tex",
+   "paper/generated/net_overcall.tex",
+   "paper/generated/provenance.tex",
+   "paper/generated/source_digests.tex",
+   "paper/vernier.tex"
+  ],
+  "shallow_clone": false,
+  "version_tag": "paper-v2.1"
+ },
+ "compared_against_commit": "2c3876da0fa0a411f424a942e7ab5382942d85e0",
  "github": {
   "main": "2ae67d2995b4426e926432b6be148c3af548ac81",
+  "n_branches": 13,
+  "releases": {
+   "assets": {
+    "paper-v1.0": {
+     "http_status": 200,
+     "uploaded": [
+      {
+       "http_status": 200,
+       "md5": "ab9f9d366f6ddfb3815a5e2e85d0bd53",
+       "name": "vernier-paper-v1.0.pdf",
+       "sha256": "27eaff0fbf0c7583e384dbc33c5cbad01ead49bec2653d94ff9ac063391e997c",
+       "size": 134684
+      }
+     ]
+    },
+    "paper-v2.0": {
+     "http_status": 200,
+     "uploaded": [
+      {
+       "http_status": 200,
+       "md5": "249c42549d68c13e5ccd6ce9f0b37f05",
+       "name": "vernier.pdf",
+       "sha256": "dce38c7a4244182dd1936eb9d5b4e40d6e6d72e675363b406c21b58b5a75451a",
+       "size": 152517
+      }
+     ]
+    },
+    "paper-v2.1": {
+     "http_status": 200,
+     "uploaded": []
+    }
+   },
+   "latest_release_tag": "paper-v2.0"
+  },
   "tags": {
    "paper-v1.0": {
     "commit": "cc1aaa7f00472a1fdf1d720fd88ad7f6b8c3f5bf",
@@ -156,7 +213,7 @@
      "identical": false,
      "on_hub": true,
      "repo_path": "space/public/data/stats.json",
-     "repo_sha256": "edb7bd16baabefd4d867daed4684e31275f209951e7cd9357ea11e4c42cefdfe"
+     "repo_sha256": "ecb0a027ba5e6549d24f0c25f9c0b6d8eab1be7f9e31374261e84bffea30d585"
     }
    },
    "gated": false,
@@ -176,12 +233,26 @@
   "https://github.com/caiotheodoro/vernier": 200,
   "https://huggingface.co/collections/caiotheodoro/vernier-same-judge-same-6pp-on-2-hands-both-releases-6a9b1bc9fac182a7a2d9c997": 200
  },
- "observed_at": "2026-11-30T16:21:53Z",
+ "observed_at": "2026-11-30T18:54:01Z",
  "release": {
+  "checkout_commits_ahead_of_github_main": 48,
+  "checkout_commits_ahead_of_version_tag": 36,
+  "checkout_is_version_tag": false,
+  "checkout_on_a_github_branch": true,
   "citation_doi": "10.5281/zenodo.24481860",
   "citation_version": "paper-v2.1",
   "citation_version_is_deposited": false,
+  "concept_doi_resolves_to_version": "paper-v2.0",
   "deposited_versions": [
+   "paper-v1.0",
+   "paper-v2.0"
+  ],
+  "github_assets_identical_to_zenodo_file": {
+   "paper-v1.0": true,
+   "paper-v2.0": true
+  },
+  "github_latest_release_tag": "paper-v2.0",
+  "github_tags_with_uploaded_assets": [
    "paper-v1.0",
    "paper-v2.0"
   ],
@@ -209,11 +280,13 @@
   "latest_deposited_doi": "10.5281/zenodo.24481860",
   "latest_deposited_version": "paper-v2.0",
   "main_contains_version_tag": false,
+  "paper_source_is_version_tag_source": false,
   "prereg_v2_tag_on_github": false,
   "version_tag_commit": "b08d4fa83c33b95534af2bfad3a230e0f064a9a3",
+  "version_tag_has_uploaded_assets": false,
   "version_tag_on_github": true
  },
- "schema": 1,
+ "schema": 2,
  "vendor": {
   "control": "builddotai/vernier-control-probe-no-such-repository",
   "control_http_status_anonymous": 401,
@@ -230,6 +303,20 @@
  },
  "zenodo": {
   "concept_doi": "10.5281/zenodo.24453956",
+  "doi_resolution": {
+   "10.5281/zenodo.24453956": {
+    "http_status": 200,
+    "record_id": "24481860"
+   },
+   "10.5281/zenodo.24453957": {
+    "http_status": 200,
+    "record_id": "24453957"
+   },
+   "10.5281/zenodo.24481860": {
+    "http_status": 200,
+    "record_id": "24481860"
+   }
+  },
   "records": [
    {
     "created": "2026-11-23T04:00:13.286619+00:00",
