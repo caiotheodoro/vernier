@@ -55,8 +55,8 @@ The Hugging Face bundles are as deterministic as the two exporters. The model bu
 
 ## Frozen inputs
 
-`release/FROZEN-INPUTS.sha256` locks the two pre-registrations, the rubric, the three G200
-gold-set membership files, the rater's primary and retest labels, and the four upstream prompt
+`release/FROZEN-INPUTS.sha256` locks the two pre-registrations, the rubric, every membership
+manifest under `data/membership/` (the G200 gold sets among them), the rater's primary and retest labels, and the four upstream prompt
 texts. `make check-frozen` is part of `make validate` and fails if any of them changes or
 disappears.
 

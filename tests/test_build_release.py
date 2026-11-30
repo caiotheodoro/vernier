@@ -216,7 +216,7 @@ def test_a_deleted_frozen_input_and_a_gutted_lock_both_fail(fx: Path) -> None:
         (br.Member(".env", b"A=1"), False),
         (br.Member(".env.local", b"A=1"), False),
         (br.Member("notes.txt", b"token " + b"hf_" + b"a" * 34), False),
-        (br.Member("id", b"-----BEGIN OPENSSH PRIVATE KEY-----"), False),
+        (br.Member("id", b"-----BEGIN OPENSSH " + b"PRIVATE KEY-----"), False),
         (br.Member("data/frame.jpg", b"\xff\xd8"), True),
         (br.Member("data/x.parquet", b"PAR1"), True),
     ],

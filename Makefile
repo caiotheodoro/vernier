@@ -119,7 +119,7 @@ release:       ## Build the deterministic public bundles + RELEASE_INDEX.json + 
 release-verify: ## Re-hash release/dist/ against its own index and checksums.
 	python3 scripts/build_release.py --verify release/dist
 
-check-frozen:  ## Frozen inputs (pre-registrations, rubric, gold membership, labels, upstream prompts) still equal release/FROZEN-INPUTS.sha256.
+check-frozen:  ## Frozen inputs (pre-registrations, rubric, membership manifests, primary/retest labels, upstream prompts) still equal release/FROZEN-INPUTS.sha256.
 	python3 scripts/build_release.py --check-frozen
 
 validate: privacy-gate check-frozen test typecheck fixtures check-stale-prose check-prose-figures  ## All gates: structure, no placeholders, internal consistency, privacy, no stale design language.

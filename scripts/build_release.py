@@ -66,7 +66,7 @@ FROZEN_PATTERNS = (
     "docs/PRE-REGISTRATION.md",
     "docs/RUBRIC.md",
     "docs/PREREG-V2.md",
-    "data/membership/G200-*.json",
+    "data/membership/*.json",
     "data/labels/caio/primary.json",
     "data/labels/caio/retest.json",
     "docs/upstream/P0*.txt",
