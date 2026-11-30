@@ -126,7 +126,7 @@ is the evidence that it was known and skipped.
 D099 C). Why the cascade then failed, and what that failure does not show, is in
 `docs/H6-NEGATIVE-DIAGNOSTICS.md` (exploratory, `docs/DECISIONS.md` D104).
 The same probe and rule on all 153 primary labels is in `docs/H6-ALL-LABELS-POSTHOC.md`
-(post hoc, `docs/DECISIONS.md` D108); the registered 93-label record is unchanged.
+(post hoc, `docs/DECISIONS.md` D114); the registered 93-label record is unchanged.
 
 ## A9 — The domain-bias experiment has small arms
 

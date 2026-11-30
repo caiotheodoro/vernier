@@ -3638,7 +3638,7 @@ Nine branches were cut from the same commit of `sprint/v21-v30-refinement` and m
 
 ---
 
-## D108 — H6 on all 153 primary labels, as a post-hoc diagnostic beside the registered 93-label record (2026-11-30 UTC)
+## D114 — H6 on all 153 primary labels, as a post-hoc diagnostic beside the registered 93-label record (2026-11-30 UTC)
 
 D105 and D107 left one question for the owner: should H6 be re-run on all primary labels. This entry answers the factual half and decides the rest. `scripts/h6_all_labels_posthoc.py` (`make h6-all-labels`) writes `data/h6_all_labels_posthoc.json` and renders `docs/H6-ALL-LABELS-POSTHOC.md` from it. This entry types no result; every figure is in those two files.
 

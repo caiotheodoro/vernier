@@ -116,7 +116,7 @@ net-overcall: ## Post hoc (D103): exact paired McNemar test of net over-calling 
 h6-diagnostics: ## EXPLORATORY (D104): why H6 failed and where the result stops, from committed predictions; renders docs/H6-NEGATIVE-DIAGNOSTICS.md
 	python3 scripts/h6_negative_diagnostics.py
 
-h6-all-labels: ## POST HOC (D108): the committed probe and cascade rule on all 153 primary labels; never writes the registered record data/rung1_distillation.json. `H6_ALL_ARGS=--extract` re-derives the predictions (network)
+h6-all-labels: ## POST HOC (D114): the committed probe and cascade rule on all 153 primary labels; never writes the registered record data/rung1_distillation.json. `H6_ALL_ARGS=--extract` re-derives the predictions (network)
 	python3 scripts/h6_all_labels_posthoc.py $(H6_ALL_ARGS)
 
 inter-rater-v2: ## docs/PREREG-V2.md R2-G1/R2-G2: inter-rater agreement and error direction against the second rater

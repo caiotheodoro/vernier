@@ -61,7 +61,7 @@ current.
   abstention-cascade fields. Nothing cites that second run and it was not committed.
   `scripts/h6_a8_audit.py` checks the committed record without retraining.
 - **H6 on all 153 labels is a post-hoc diagnostic, and the registered record is unchanged
-  (D108).** H6 is not re-registered. `make h6-all-labels` writes
+  (D114).** H6 is not re-registered. `make h6-all-labels` writes
   `data/h6_all_labels_posthoc.json` and renders `docs/H6-ALL-LABELS-POSTHOC.md`; it pins the
   SHA-256 of `data/rung1_distillation.json`, replays the registered run first, and never
   writes that file. The H6 rule is not satisfied on all labels either
@@ -370,7 +370,7 @@ real live-judge run over all three `G200-*` sets (600 frames, `P0b`,
   Why it failed and what the failure does not show (exploratory, D104):
   `docs/H6-NEGATIVE-DIAGNOSTICS.md`, generated from `data/h6_negative_diagnostics.json` by
   `make h6-diagnostics`. The same probe and rule on all 153 primary labels, post hoc and
-  beside the registered record (D108): `docs/H6-ALL-LABELS-POSTHOC.md`.
+  beside the registered record (D114): `docs/H6-ALL-LABELS-POSTHOC.md`.
   As of D064, the fitted probe is a real, loadable artifact -- `LinearProbe.save`/`.load`
   (joblib), `data/rung1_probe.joblib`, ~5-20KB, tracked in git -- not just this metrics JSON;
   loading it back still needs the backbone name, `_preprocess`, and the pooling choice, all

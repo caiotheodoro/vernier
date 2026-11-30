@@ -116,7 +116,7 @@ rewrites that file with the committed bytes. `make distil DISTIL_ARGS=` reads ev
 primary label, including the batch added under D085, and writes a different
 calibration/evaluation split and different abstention-cascade fields. That second run is not
 registered and does not replace the record (D105, D106). What it gives is reported as a
-post-hoc diagnostic in `docs/H6-ALL-LABELS-POSTHOC.md` (`make h6-all-labels`, offline, D108),
+post-hoc diagnostic in `docs/H6-ALL-LABELS-POSTHOC.md` (`make h6-all-labels`, offline, D114),
 which reads the record and never writes it. To check the committed H6 record without retraining, run
 `python3 scripts/h6_a8_audit.py`, which reproduces the committed probe's per-frame predictions
 and refuses to write unless the reproduced fidelity equals the committed one (D099). After

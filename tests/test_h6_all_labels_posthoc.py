@@ -1,4 +1,4 @@
-"""The post-hoc all-label H6 diagnostic (docs/DECISIONS.md D108).
+"""The post-hoc all-label H6 diagnostic (docs/DECISIONS.md D114).
 
 The first group of tests is about what must not move: the registered H6 record and the
 predictions it was scored on. The second is about the diagnostic itself.
