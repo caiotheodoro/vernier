@@ -23,11 +23,14 @@ bytes. Each staged file is then `add`, `update` or `unchanged`; a Hub file with 
 counterpart is `delete`, except `.gitattributes`, which the Hub manages and the plan keeps.
 
 `docs/HF-PUBLISH-PLAN.json` is a dated observation, like `docs/AVAILABILITY.json`: true at
-`observed_at` for the commit it names, stale after either side moves. `--check` therefore does
-not compare the committed plan with the tree. It checks that the `.md` is the rendering of the
-`.json`, and it re-stages the dataset and model trees (pure Python, no network, no node) and
-runs the correction checks on them and on `space/public/data/`, so a retracted figure cannot
-return to what would be published.
+`observed_at` for the commit it names, stale after either side moves. `--check` cannot see the
+Hub move. It does see this side move (D118): it re-stages the dataset and model trees (pure
+Python, no network, no node) and fails unless every staged file has the bytes the committed
+plan recorded, the tracked Space files (`space/README.md`, `space/public/`) likewise, and the
+commit the plan names is an ancestor of HEAD (`scripts/snapshot_freshness.py`). It also checks
+that the `.md` is the rendering of the `.json`, and runs the correction checks on the staged
+trees and on `space/public/data/`, so a retracted figure cannot return to what would be
+published. The Space's bundled script and stylesheet need node to build and are not re-staged.
 
 Without `--upload` nothing is written to the Hub: every request is an anonymous GET.
 """
@@ -54,6 +57,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import export_hf_dataset  # noqa: E402
 import export_hf_model  # noqa: E402
+import snapshot_freshness  # noqa: E402
 
 PLAN_PATH = _ROOT / "docs" / "HF-PUBLISH-PLAN.json"
 RENDERED_PATH = _ROOT / "docs" / "HF-PUBLISH-PLAN.md"
@@ -538,8 +542,12 @@ def check() -> list[str]:
     elif RENDERED_PATH.read_text() != render(json.loads(PLAN_PATH.read_text())):
         errors.append("docs/HF-PUBLISH-PLAN.md is not the rendering of the .json (`--render`)")
     with tempfile.TemporaryDirectory() as tmp:
-        errors += check_dataset(stage_dataset(Path(tmp) / "dataset"))
-        errors += check_model(stage_model(Path(tmp) / "model"))
+        trees = {"dataset": stage_dataset(Path(tmp) / "dataset"), "model": stage_model(Path(tmp) / "model")}
+        errors += check_dataset(trees["dataset"])
+        errors += check_model(trees["model"])
+        if PLAN_PATH.is_file():
+            staged = {name: {path: entry["sha256"] for path, entry in manifest(tree).items()} for name, tree in trees.items()}
+            errors += snapshot_freshness.plan_errors(_ROOT, json.loads(PLAN_PATH.read_text()), staged)
     errors += check_space_data()
     return errors
 

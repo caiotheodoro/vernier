@@ -23,8 +23,13 @@ What it holds, and to what:
    naming the version says the checkout is ahead of that tag; where git can be asked, the
    snapshot's answer is compared with git's (D116).
 
-What it does not hold: whether the snapshot is still true. That needs the network
-(`make availability`), and a snapshot is a dated observation by design.
+7. The snapshot still describes this tree: the commit it names is an ancestor of HEAD, every
+   repository file it hashed has the same bytes, the files it lists as differing from the
+   version tag are the ones that differ, and no current-state document types a commit count or
+   a snapshot value the snapshot does not hold (`scripts/snapshot_freshness.py`, D118).
+
+What it does not hold: whether the hosts still serve what the snapshot observed. That needs
+the network (`make availability`); of the far side, a snapshot is a dated observation.
 """
 
 from __future__ import annotations
@@ -39,6 +44,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import snapshot_freshness  # noqa: E402
 from check_availability import render  # noqa: E402
 
 _ROOT = Path(__file__).resolve().parent.parent
@@ -230,6 +236,12 @@ def check_checkout_against_tag(errors: list[str], root: Path) -> None:
             )
 
 
+def check_snapshot_freshness(errors: list[str], root: Path) -> None:
+    """A snapshot of another tree is not evidence about this one (D118)."""
+    errors.extend(snapshot_freshness.availability_errors(root))
+    errors.extend(snapshot_freshness.prose_errors(root))
+
+
 def make_targets(makefile: str) -> dict[str, bool]:
     """Target name -> whether its recipe does something (False for a `$(NOT_YET)` stub)."""
     return {m.group(1): "$(NOT_YET)" not in m.group(2) for m in _TARGET.finditer(makefile)}
@@ -260,6 +272,7 @@ CHECKS = (
     check_paper_matches_citation,
     check_dois,
     check_checkout_against_tag,
+    check_snapshot_freshness,
     check_reproduction_commands,
     check_paths,
 )
