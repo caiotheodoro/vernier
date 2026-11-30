@@ -29,6 +29,12 @@
 \sloppy
 
 \makeatletter
+% Section headings are set ragged right: a heading that runs to a second line is otherwise
+% justified, and the first line of "Cross-model comparison, prompt stability, and secondary
+% checks" was stretched to the measure. Spacing above and below is article.cls's own.
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus .2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
 \renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
   {1.5ex \@plus .4ex \@minus .2ex}{-1em}{\normalfont\normalsize\bfseries}}
 \makeatother
@@ -1014,6 +1020,9 @@ committed files its generator read; the list is recorded while the generator run
 declared. Table~\ref{tab:digests} gives the size and digest of each such file at that moment, so
 a reader holding the repository can confirm with \texttt{sha256sum} that the files in hand are the
 ones this PDF was built from. The page footer repeats the commit and the measurement card digest.
+That digest is the card's own \texttt{content\_digest} field, taken over the card's content with
+the field itself left out, so it is not the digest of the file \path{MEASUREMENT_CARD.json} that
+Table~\ref{tab:digests} lists; the two identify the same card and are different strings.
 
 \begin{table}[H]
 \centering\footnotesize
