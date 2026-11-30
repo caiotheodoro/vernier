@@ -3857,3 +3857,23 @@ Ten branches were cut from the first integrated branch (D107) and merged into on
 
 **Reversal.** Each branch is one merge commit and can be reverted alone, with two dependencies: reverting D113's leaves the paper's `\vernierCov…` macros undefined, and reverting D111's makes D112's stamp check and the release recipe disagree with the stamp on disk.
 
+---
+
+## D118 — The blind second-rater workflow rehearsed end to end in a scratch checkout; two conflicts found and left open; no label created (2026-11-30 UTC)
+
+Written on a worker branch; the number is provisional until integration.
+
+**What was added.** `scripts/r2_rehearsal.py` (`make r2-rehearsal`, `make check-r2-rehearsal`, the latter in `make validate`) copies the working tree to a scratch checkout with its own git history and runs `docs/R2-RUNBOOK.md` as an operator would: the input check, the dry run, CLI sessions in separate processes, the audit after each, the stage export, the freeze lines and the commit, a retest under the separation gap, the extension stage with `PRIOR=`, and a consensus pass on a stand-in manifest. Between them it provokes the runbook's failure modes that a program can provoke. `docs/R2-REHEARSAL.json` is the record and `docs/R2-REHEARSAL.md` its rendering; every count is there and none is typed here.
+
+**What it is not.** No person answered and no image was fetched, decoded or shown. A driver types one fixed sequence for every frame so that the CLI writes its audit events; the records that produces carry a note saying they are placeholders, exist only in the scratch directory, and are deleted with it. They are not labels, they were compared with nothing, and the registered analysis was run once, on an empty second-rater store, where it reported no verdict. No frozen file, manifest, committed label or line of the labelling CLI changed. The driver refuses to run outside a scratch checkout.
+
+**Blinding, measured.** A Python audit hook recorded every file a session opened and every directory it listed inside the checkout. No session touched anything but its manifest and its own rater directory, and none imported a judges module. This is a runtime observation of the sessions the rehearsal ran, beside the auditor's static source check; it says nothing about what a person at the machine can open.
+
+**Conflicts found, not repaired.** C1: the CLI keeps one `primary.json` per rater, so a pass file sealed at the end of one stage is changed by the first label of that rater's next stage, and `make check-frozen` fails from then on. That stops the second rater's extension stage after a sealed first stage, and the first rater's extension stage outright, since `data/labels/caio/primary.json` is already sealed. C2: the strict audit holds the consensus store to a registered manifest's seeded order, so `make r2-audit RATER=adjudication` cannot exit zero. Both are in `docs/R2-RUNBOOK.md` ("Conflicts the rehearsal found") with what to do meanwhile. Neither is repaired because each repair changes what is sealed or what the strict audit means, and that is the owner's decision before the stage it affects. The record reports them as `open_conflict`, not as passing.
+
+**Runbook corrected.** The failure-mode row for a truncated audit log said the CLI stops and the stop cannot be waived. The rehearsal showed that holds only for a cut inside a line. Whole events removed from the end leave a chain that verifies: the loss of a `label_recorded` is a waivable store-drift stop and an unattested label, and the loss of a trailing `session_end` is noticed by nothing except an audit given an earlier export. The row now says so.
+
+**Limits.** The rehearsal exercises the tooling, not a rater: nobody read a prompt, the viewer and the fetch were stubs, and the clock was fixed. The stand-in consensus manifest is evenly spaced frames, not disagreements. The record is tied to the bytes of the files it names under `tooling_sha256`; a change to one of them makes `make check-r2-rehearsal` fail until the rehearsal is run again.
+
+**What would reverse this.** A decision on C1 or C2 that changes the tooling: the affected step then reads `DIFFERS` and the gate fails until the runbook section and the step are rewritten. Removing the gate from `make validate` returns the runbook to being checked by unit tests alone.
+
