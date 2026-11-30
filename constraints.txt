@@ -220,6 +220,7 @@ pyyaml==6.0.3
     # via
     #   huggingface-hub
     #   transformers
+    #   vernier (pyproject.toml)
 regex==2026.9.3
     # via transformers
 rich==15.0.0
