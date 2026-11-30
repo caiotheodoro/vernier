@@ -11,7 +11,7 @@
         domain-bias distil calibrate probe card validate privacy-gate \
         test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures margin paper paper-tables install-hooks paper-source \
         cluster-posthoc inter-rater-v2 uncertainty \
-        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow ci-runs check-paper-stamp ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish
+        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow ci-runs check-paper-stamp ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish waiver-cleanup-check waiver-cleanup-observe waiver-removal
 
 NOT_YET = @echo "not yet implemented -- see docs/HANDOFF.md for which wave lands this" >&2 && exit 1
 PASS ?= primary
@@ -202,6 +202,18 @@ privacy-gate:  ## Fail loudly if docs/private/ is unignored, tracked, stageable,
 
 secret-scan:  ## Fail if a tracked file carries a credential-shaped string. `python3 scripts/secret_scan.py --history` scans every commit.
 	python3 scripts/secret_scan.py
+
+# The one history waiver (D109) and its removal (D118, docs/HISTORY-WAIVER-CLEANUP.md). None of
+# these deletes a branch, pushes or changes a ref; none is part of validate, since what they
+# read is the set of refs a clone holds, not the commit under test.
+waiver-cleanup-check:  ## Offline, writes nothing: re-verify that the waived blob is integrated and recoverable, rerun the rehearsal, compare with the committed report.
+	python3 scripts/history_waiver_cleanup.py verify --check
+
+waiver-cleanup-observe:  ## NETWORK, read-only (one `git ls-remote`): recompute the evidence and rewrite docs/HISTORY-WAIVER-CLEANUP.{json,md}.
+	python3 scripts/history_waiver_cleanup.py verify --remote
+
+waiver-removal:  ## NETWORK, read-only; edits tracked files. Owner, after deleting the branch: remove the waiver. Refuses while any ref reaches the waived blob.
+	python3 scripts/history_waiver_cleanup.py apply-removal
 
 # Two locks, both checked: docs/FROZEN.sha256 (docs/PRIVACY-CI.md) and the release lock
 # release/FROZEN-INPUTS.sha256 (docs/RELEASE.md), which also pins the upstream prompts.

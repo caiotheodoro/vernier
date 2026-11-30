@@ -3857,3 +3857,23 @@ Ten branches were cut from the first integrated branch (D107) and merged into on
 
 **Reversal.** Each branch is one merge commit and can be reverted alone, with two dependencies: reverting D113's leaves the paper's `\vernierCov…` macros undefined, and reverting D111's makes D112's stamp check and the release recipe disagree with the stamp on disk.
 
+
+---
+
+## D118 — The history waiver's cleanup is verified, rehearsed and scripted; the branch is not deleted (2026-11-30 UTC)
+
+D109 pinned one waiver so the all-refs secret scan could pass, and left two things to the owner: delete `hillclimb/w1/vernier-artifact-release`, then remove the entry. This entry does neither. It types no result; no measurement, frozen file, membership manifest or committed label changed. No branch was deleted, no ref was moved, no history was rewritten, and nothing was pushed to any branch but the one this was written on.
+
+**What D109 asserted is now computed.** `scripts/history_waiver_cleanup.py verify` reads the clone and writes `docs/HISTORY-WAIVER-CLEANUP.json`; `docs/HISTORY-WAIVER-CLEANUP.md` is rendered from that file and from nothing else. For the blob the waiver names it recomputes the git object id, the SHA-256 and the scan's findings from the bytes and compares them with the pins; lists every ref that reaches the blob; checks, for each file the branch added, that the exact blob at the branch tip was committed at that path in `HEAD`'s history; lists line by line what the branch added to the files it modified and `HEAD` does not have verbatim; and computes the exact set of objects that no other ref reaches, which is what the deletion would remove, with the scan run over each of those blobs. The figures are in the report and are not repeated here.
+
+**The deletion is rehearsed, in a scratch clone.** The script clones through git's transport into a temporary directory, with every ref of the clone as a branch or tag, and does there what the owner would do: a strict scan before, a recovery bundle created and verified, the branch deleted and the clone pruned, the removal patch applied and the patched scan run, the branch restored from the bundle, and the patched scan run again, which must then refuse. Each step's expectation and observation are in the report. The repository the script runs in has the same refs and the same status afterwards, and a test holds that.
+
+**The removal is a command and a patch, both gated.** `make waiver-removal` refuses while any ref in the clone or on the remote reaches the blob, or while a remote ref points at a commit the clone lacks, or while the scan with no waiver has a finding. When none of those holds it empties `HISTORY_WAIVERS`, rewrites the section of `docs/PRIVACY-CI.md` and the item of `docs/HANDOFF.md` that describe the waiver, appends a decision entry built from what it observed, and adds that observation to the report beside the evidence taken before. `docs/patches/history-waiver-removal.patch` is the same file edit for `git apply`; a test keeps it equal to what the script generates, applies it, and checks that only the table changed in `scripts/secret_scan.py`. The order is fixed by what fails: removing the waiver first turns the `history` job red on every branch; deleting first leaves an inert entry.
+
+**What was run here.** `verify --remote` once, and `apply-removal`, which refused, as it must while the branch exists. The remote listing in the report is one `git ls-remote`, dated.
+
+**Not in `make validate`.** The evidence is a function of the refs a clone holds, not of the commit under test (D110 has the reason that matters). `make waiver-cleanup-check` recomputes it and exits 2 in a clone without the branch. The tests that are in the suite check the rendering, the pins, the patch, and the verdict functions against scratch repositories built to pass and to fail; one more recomputes the blob and integration facts when the clone holds the branch and skips when it does not.
+
+**Limits.** The report says what one clone and one listing showed. It does not show that no fork or pull-request ref holds the blob, or that GitHub stops serving the commit by id after a deletion. The lines of the hand-merged files that `HEAD` lacks are listed, not judged. `docs/PRIVACY-CI.md` no longer carries the four hand-written steps D109 added; the generated page replaces them.
+
+**Reversal.** Delete the script, its test, the three Makefile targets, the report, the patch and this entry's paragraph in `docs/PRIVACY-CI.md`. The waiver and the scan are untouched by this entry, so nothing else changes.
