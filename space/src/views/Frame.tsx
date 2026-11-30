@@ -136,7 +136,7 @@ export function Frame({ frame, stats, state, rows }: Props): JSX.Element {
           </p>
         ) : null}
         {frame.r?.note ? <p className="detail-note">“{frame.r.note}”</p> : null}
-        {!frame.r ? <p className="detail-note">Not in the 93-frame human-gold set.</p> : null}
+        {!frame.r ? <p className="detail-note">Not in the human-gold set.</p> : null}
         {frame.q.s !== "ok" ? (
           <p className="detail-note">The judge's answer could not be parsed: status {frame.q.s}.</p>
         ) : null}

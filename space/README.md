@@ -25,7 +25,7 @@ interval, no test that the judge scores a factory floor and a home kitchen the s
 
 This page is the measurement of that judge, frame by frame. Pick a task and a corpus and the
 scale shows three things at once: what was published, what an independent open judge says on
-the same frames, and what the figure becomes once 93 human labels correct it — with its 95%
+the same frames, and what the figure becomes once the human labels correct it — with its 95%
 interval. Every count on the page opens the frames behind it, because a number you cannot look
 through is the problem this project exists to fix.
 
@@ -54,7 +54,7 @@ under that rule and load live like the rest.
 - The distilled probe, published as the negative result it is: [`caiotheodoro/vernier-rung1-probe`](https://huggingface.co/caiotheodoro/vernier-rung1-probe)
 - Code, pre-registration, decision log, measurement card: [github.com/caiotheodoro/vernier](https://github.com/caiotheodoro/vernier)
 
-One rater, n = 93. Every limitation is written down in the repository's `docs/RED-TEAM.md`,
+One rater. Every limitation is written down in the repository's `docs/RED-TEAM.md`,
 which was opened before any result existed.
 
 Apache-2.0.

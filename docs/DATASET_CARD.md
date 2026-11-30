@@ -30,7 +30,7 @@ Schemas: `CONTRACTS.md`.
 | `builddotai/Egocentric-10K` | Apache-2.0, contact-gated | Primary |
 | `builddotai/Egocentric-100K` | Apache-2.0, contact-gated | Secondary |
 | `builddotai/Egocentric-10K-Evaluation` | Apache-2.0, **ungated** | **The audited artifact.** Ships the judged frames for all three corpora plus both prompts |
-| `builddotai/Egocentric-1M` | Does not exist on the Hub (404) | `UPSTREAM-FINDINGS.md` F6 |
+| `builddotai/Egocentric-1M` | Not in the org's public dataset listing (`docs/AVAILABILITY.md`) | `UPSTREAM-FINDINGS.md` F6 |
 | Ego4D | Frames arrive inside the evaluation release | Comparison arm, E6 — no separate access needed |
 | EPIC-KITCHENS-100 | Frames arrive inside the evaluation release | Comparison arm, E6 — no separate access needed |
 

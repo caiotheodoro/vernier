@@ -17,8 +17,9 @@ authors:
     orcid: "https://orcid.org/0009-0001-4061-4117"
 version: "paper-v2.1"
 date-released: 2026-11-30
-# The DOI below is the deposit of paper-v2.0 (docs/DECISIONS.md D096). paper-v2.1 has no
-# deposit yet (D100-D102); when it is deposited, this field and `url` take its version DOI.
+# The DOI below is the deposit of paper-v2.0 (docs/DECISIONS.md D096). paper-v2.1
+# is not deposited (D100-D102; docs/AVAILABILITY.md is the dated observation). When it
+# is, this field and `url` take its version DOI.
 doi: 10.5281/zenodo.24481860
 url: "https://doi.org/10.5281/zenodo.24481860"
 identifiers:
