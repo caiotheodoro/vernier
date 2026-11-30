@@ -9,11 +9,15 @@
 # path (D039) cannot structurally supply, not just an unwired one.)
 .PHONY: help effective-n survey sample replicate judge human-labels agreement prompt-sweep check-stale-prose hf-dataset hf-model space space-data space-stats space-thumbs lock \
         domain-bias distil calibrate probe card validate privacy-gate \
-        test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures margin paper paper-tables install-hooks \
+        test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures check-reproduction setup margin paper paper-tables install-hooks \
         cluster-posthoc inter-rater-v2
 
 NOT_YET = @echo "not yet implemented -- see docs/HANDOFF.md for which wave lands this" >&2 && exit 1
 PASS ?= primary
+PYTHON311 ?= python3.11
+# The committed data/rung1_distillation.json used the first 93 primary labels (D061, D103).
+# `make distil DISTIL_ARGS=` runs on every label held today instead: a different run.
+DISTIL_ARGS ?= --first-n-gold 93
 
 help:
 	@grep -E '^[a-z0-9-]+:.*?## .*$$' $(MAKEFILE_LIST) | sed 's/:.*## /\t/'
@@ -45,7 +49,7 @@ prompt-sweep:  ## Prompt-sensitivity sweep (H3) over E10k-ego. Requires QWEN3VL_
 domain-bias:   ## The decisive experiment: same panel, matched Ego4D / EPIC-KITCHENS samples.
 	$(NOT_YET)
 distil:        ## Train the rung-1 open instrument (DINOv2 features + linear probe) and calibrate its abstention cascade (D061).
-	python3 scripts/distill_rung1.py
+	python3 scripts/distill_rung1.py $(DISTIL_ARGS)
 calibrate:     ## Folded into `make distil`: AbstentionCascade.calibrate_threshold runs there, not as a separate step.
 	@echo "calibration is not a separate step -- scripts/distill_rung1.py calls AbstentionCascade.calibrate_threshold as part of 'make distil'. Run that instead." >&2
 probe:         ## Result 2: transfer probe. Kill-gated -- see docs/METHOD.md.
@@ -101,6 +105,16 @@ cluster-posthoc: ## Post-hoc cluster analyses (D091/D092): exact ANOVA ICCs, fac
 inter-rater-v2: ## docs/PREREG-V2.md R2-G1/R2-G2: inter-rater agreement and error direction against the second rater
 	python3 scripts/inter_rater_v2.py
 
+check-reproduction: ## Re-run every offline analysis step; fail unless it rewrites the committed result files byte for byte (docs/REPRODUCTION.md)
+	python3 scripts/check_reproduction.py
+
+setup: ## Fresh clone: build .venv (Python 3.11) from constraints.txt with every extra `make validate` needs. Activate it afterwards.
+	@command -v $(PYTHON311) >/dev/null || { echo "setup: $(PYTHON311) not found. vernier needs Python >= 3.11 (pyproject.toml); set PYTHON311=/path/to/python3.11" >&2; exit 1; }
+	$(PYTHON311) -m venv .venv
+	.venv/bin/python -m pip install --upgrade pip
+	.venv/bin/python -m pip install -e ".[dev,data,stats,probes,judges,cloud]" -c constraints.txt
+	@echo "setup: done. Run '. .venv/bin/activate' and then 'make validate'."
+
 check-label-rules: ## Report human labels breaking a machine-checkable RUBRIC.md rule (D078)
 	python3 scripts/check_label_rules.py
 
@@ -113,7 +127,7 @@ hf-dataset:    ## Build the Hugging Face dataset release under hf/dataset/ from 
 hf-model:      ## Build the Hugging Face model release (rung-1 probe + card) under hf/model/.
 	python3 scripts/export_hf_model.py
 
-validate: privacy-gate test typecheck fixtures check-stale-prose check-prose-figures  ## All gates: structure, no placeholders, internal consistency, privacy, no stale design language.
+validate: privacy-gate test typecheck fixtures check-stale-prose check-prose-figures check-reproduction  ## All gates: structure, no placeholders, internal consistency, privacy, no stale design language.
 
 privacy-gate:  ## Fail loudly if anything under docs/private/ is stageable.
 	@if git add -A --dry-run 2>/dev/null | grep -q 'docs/private'; then \

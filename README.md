@@ -173,6 +173,17 @@ $\hat{\rho}_w = 0.039\text{--}0.106$. Reviewed independently, numbers reproduced
    guarantee — and if the numbers hold, the outcome is their claim, confirmed, with intervals
    they did not have.
 
+## Reproducing it
+
+```
+make setup && . .venv/bin/activate   # Python 3.11 or later, pinned by constraints.txt
+make validate                        # tests, types, prose gates, check-reproduction
+make check-reproduction              # re-runs every offline analysis; committed results must come back byte for byte
+```
+
+No key, GPU or network is needed for any of that. `docs/REPRODUCTION.md` says what the
+steps that do need a network or a live judge cost, and which results they stand behind.
+
 ## Map
 
 | | |
