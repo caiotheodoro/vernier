@@ -144,13 +144,13 @@ hf-dataset:    ## Build the Hugging Face dataset release under hf/dataset/ from 
 hf-model:      ## Build the Hugging Face model release (rung-1 probe + card) under hf/model/.
 	python3 scripts/export_hf_model.py
 
-validate: privacy-gate test typecheck fixtures check-stale-prose check-prose-figures check-reproduction  ## Build the deterministic public bundles + RELEASE_INDEX.json + SHA256SUMS under release/dist/. Uploads nothing (docs/RELEASE.md).
+release:       ## Build the deterministic public bundles + RELEASE_INDEX.json + SHA256SUMS under release/dist/. Uploads nothing (docs/RELEASE.md).
 	python3 scripts/build_release.py
 
 release-verify: ## Re-hash release/dist/ against its own index and checksums.
 	python3 scripts/build_release.py --verify release/dist
 
-validate: privacy-gate secret-scan check-frozen release-hygiene test typecheck fixtures check-stale-prose check-prose-figures coverage-accounting check-deterministic  ## All gates: structure, no placeholders, internal consistency, privacy, secrets, freeze, no stale design language, reproducible artifacts.
+validate: privacy-gate secret-scan check-frozen release-hygiene test typecheck fixtures check-stale-prose check-prose-figures coverage-accounting check-deterministic check-reproduction  ## All gates: structure, no placeholders, internal consistency, privacy, secrets, freeze, no stale design language, reproducible artifacts.
 
 # docs/PRIVACY-CI.md describes each of the five gates below, what it cannot see, and how CI
 # runs the history-wide forms.
