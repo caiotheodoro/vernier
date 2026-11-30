@@ -94,14 +94,49 @@ current.
   CI's version. `scripts/margin_analysis.py` still sums floats with `sum()`. The repo `.venv`
   on the shared machine is Python 3.15 without scipy and cannot run the suite; use a 3.11
   environment built from `constraints.txt`.
-- **Decisions run D001–D109 as of 2026-11-30 (D097–D109 appended that day).** D103 adds the
+- **D113 (2026-11-30): the gold-corrected intervals undercover at these gold sizes.** A post hoc
+  simulation (`data/ppi_coverage_posthoc.json`, `make ppi-coverage`, paper Table `tab:coverage`)
+  finds the nominal intervals contain the truth less often than stated, single-corpus prevalences
+  worst and erring high. No printed interval was replaced and no margin reading changes under the
+  calibrated widening. A registered small-sample interval method is the open follow-up.
+- **CI runs on `hillclimb/**` pushes without a pull request (D110), and two gates were red in
+  the runs observed before integration.** `docs/CI-RUNS.md` has the runs of the worker
+  branch. (1) The `history` job refused the fixture blob that only
+  `hillclimb/w1/vernier-artifact-release` reaches. D110 did not waive it; D109, merged beside
+  it, pins one waiver to that exact blob, so on this branch the scan prints the waiver and
+  passes, and `--no-waivers` still refuses (D117). The waiver is removed when the owner
+  deletes that branch (`docs/PRIVACY-CI.md`). (2) `data/h6_a8_predictions.json` did not
+  regenerate byte for byte on GitHub's runner, though it does locally; cause not established,
+  nothing relaxed, still open. `docs/CI-COVERAGE.md` has what runs when and the limits.
+- **The integrated branch is ahead of the `paper-v2.1` tag, and its paper is not the tagged
+  one (D116).** Commits after the tag change `paper/`, while the version name, the date and
+  the tag stayed where they were. So three things carry the name `paper-v2.1` and are
+  different objects: the tag commit on GitHub, the paper this branch builds, and the deposit
+  that does not exist. `docs/AVAILABILITY.md` has the commit counts against the tag and
+  against `main`, the files that differ, the files uploaded to each GitHub release and
+  whether each is Zenodo's, and what the concept DOI resolves to; the gate fails if
+  `README.md`, `llms.txt`, `AGENTS.md` or `docs/REPRODUCTION.md` name the version without
+  saying the checkout is ahead of the tag. Nothing was deposited, tagged, released, merged
+  to `main` or republished.
+- **The paper's build stamp is a fixed point (D111) and the paper has a standalone source
+  archive (D112).** `paper/generated/provenance.tex` names the content commit, so the last
+  commit before a release is a stamp-only commit (`make paper-tables`, commit that file
+  alone); `make check-paper-stamp` runs first in `make release`. `make paper-source` packages
+  `paper/` under the gitignored `paper/dist/` and compiles it outside the repository.
+- **The blind-R2 operator package is in** (`docs/R2-RUNBOOK.md`, `docs/R2-RATER-SHEET.md`,
+  `docs/R2-INPUTS.sha256`, `make r2-verify-inputs`, `make r2-preflight`, `make
+  r2-audit-export`; no decision entry of its own, recorded in D117). No label was created.
+  Open for the owner: whether handing the rater sheet to the rater is inside PREREG-V2's
+  "reads `docs/RUBRIC.md` and nothing else"; the runbook lists two alternatives.
+- **Decisions run D001–D117 as of 2026-11-30 (D097–D117 appended that day).** D103 adds the
   post hoc paired test of net over-calling (`data/net_overcall_posthoc.json`,
   `make net-overcall`), D104 the exploratory H6 failure diagnostics, D105 the fresh-clone
   reproduction gate, D106 the release-metadata gate and availability snapshot, and D107
   records the integration of those with the R2 audit tooling, the release builder, the
-  privacy/freeze/secret gates and the coverage ledger. D109 pins one history waiver so the
-  all-refs secret scan passes with `hillclimb/w1/vernier-artifact-release` still present;
-  deleting that branch is left to the owner (`docs/PRIVACY-CI.md`). The sprint on
+  privacy/freeze/secret gates and the coverage ledger. D108–D116 are the second wave, one
+  entry per branch (uncertainty views, history waiver, CI coverage, build stamp, paper source
+  archive, interval coverage, H6 on all labels, Hub publish plan, availability), and D117
+  records their integration and the renumbering. The sprint on
   branch `sprint/v21-v30-refinement` appends from D097; `docs/DECISIONS.md` is the count, not
   this line.
 

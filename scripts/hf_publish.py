@@ -140,7 +140,7 @@ _MANIPULATION_ECE_FIGURE = re.compile(
 
 
 def front_matter(text: str) -> dict[str, Any]:
-    import yaml  # type: ignore[import-untyped]  # ships with huggingface_hub (the `data` extra)
+    import yaml  # ships with huggingface_hub (the `data` extra)
 
     match = _FRONT_MATTER.match(text)
     if not match:

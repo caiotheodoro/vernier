@@ -78,6 +78,13 @@ The consequence is stated plainly: **while that branch exists on the remote, the
 is red on every branch of this repository, `main` included once this workflow is there.**
 Deleting the branch is the owner's act (D107 left it to the owner) and was not done here.
 
+**After integration (D117).** The paragraphs above describe this lane's own branch. D109, a
+separate lane merged into the same integrated branch, adds one waiver pinned to that exact
+blob (`docs/PRIVACY-CI.md`). On a branch that carries both, the history scan prints the waiver
+and passes while the branch still exists; `--no-waivers` gives the refusal described above.
+The scan's rules and all-refs scope are as this lane left them. No run of the integrated
+branch on GitHub had been observed when this was written.
+
 ## What the runs on GitHub found
 
 `docs/CI-RUNS.md` has the runs. Two gates were red, neither on something this lane changed:
