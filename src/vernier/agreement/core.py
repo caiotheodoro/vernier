@@ -228,7 +228,11 @@ def intra_rater_kappa(primary: list[HumanLabel], retest: list[HumanLabel], task:
     pairs: list[tuple[object, object]] = []
     for label in primary:
         match = retest_by_frame.get(label.frame_id)
-        if match is None:
+        # D085: a "retest" written before its primary is not a re-read of an earlier answer, it
+        # is the first answer arriving second. Excluded here exactly as `_intra_rater_ac1`
+        # (`scripts/wave4_analysis.py`) excludes it, so kappa, AC1 and the AC1 interval are all
+        # computed on the same pairs.
+        if match is None or match.labelled_at < label.labelled_at:
             continue
         pairs.append((label_value(label), label_value(match)))
     return _cohens_kappa_from_pairs(pairs, categories)

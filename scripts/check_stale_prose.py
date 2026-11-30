@@ -63,6 +63,17 @@ _STALE_PATTERNS = (
     "No frame is copied into this Space",
     "No frame is redistributed anywhere",
     "never copied",
+    # D082 retired the promise that the judge is distilled into an instrument anyone can re-run:
+    # H6 missed its target and the probe ships as a labelled negative (D061). README and AGENTS
+    # were corrected then; `pyproject.toml`'s description and `llms.txt` kept the promise for
+    # three more months, `pyproject.toml` because no scope of this lint had ever read it. Each
+    # phrase below states the distillation as a thing the project does or delivers. A sentence
+    # saying it was attempted and failed uses none of them.
+    "distilling the judge into an instrument",
+    "distils the judge into",
+    "distils it into",
+    "distil the judge into an open instrument",
+    "instrument anyone can re-run",
 )
 
 # Historical-record files: DECISIONS.md documents what WAS true and when it changed, by design;
@@ -87,10 +98,12 @@ _EXEMPT_FILES = {
 
 
 def find_stale_prose(repo_root: Path) -> dict[str, list[tuple[int, str]]]:
-    """Scan every tracked `.md` file under `repo_root`, plus `Makefile` and `llms.txt` (neither
-    is `.md`, and both were previously invisible to this scan even though `llms.txt` carried
-    the literal "documentation only" claim, undetected until a scorecard review found it by
-    hand -- the same scope gap D064 already fixed once for `Makefile`), excluding
+    """Scan every tracked `.md` file under `repo_root`, plus `Makefile`, `llms.txt` and
+    `pyproject.toml` (none is `.md`; the first two were previously invisible to this scan even
+    though `llms.txt` carried the literal "documentation only" claim, undetected until a
+    scorecard review found it by hand -- the same scope gap D064 already fixed once for
+    `Makefile` -- and `pyproject.toml`'s package description carried the retired distillation
+    promise until it was read by hand), excluding
     `_EXEMPT_FILES` and anything under `docs/private/`, `docs/upstream/`, for
     `_STALE_PATTERNS`. Returns `{relative_path: [(line_number, pattern), ...]}` for every file
     with a hit."""
@@ -103,7 +116,7 @@ def find_stale_prose(repo_root: Path) -> dict[str, list[tuple[int, str]]]:
         + sorted((repo_root / "space" / "src").rglob("*.tsx"))
         + sorted((repo_root / "scripts").glob("*.py"))
         + sorted((repo_root / "paper").rglob("*.tex"))
-    + [repo_root / "Makefile", repo_root / "llms.txt"]
+        + [repo_root / "Makefile", repo_root / "llms.txt", repo_root / "pyproject.toml"]
     )
     for path in paths:
         if not path.is_file():

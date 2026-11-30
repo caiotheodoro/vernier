@@ -12,5 +12,6 @@
   "raw": "",
   "status": "error",
   "latency_ms": 412,
-  "cost_usd": 0.00031
+  "cost_usd": 0.00031,
+  "task_confidences": null
 }

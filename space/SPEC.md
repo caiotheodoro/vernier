@@ -300,7 +300,8 @@ type Stats = {
     h4: Record<Task, { ac1: number; lo: number; hi: number; kappa: number; raw: number; n: number }>;
     intra_rater: Record<Task, { ac1: number; lo: number; hi: number; kappa: number; n_pairs: number }>;
   };
-  calibration: Record<Task, { ece: number; n: number; bins: { lo: number; hi: number; n: number; mean_conf: number|null; accuracy: number|null }[] }>;
+  // a task is measured, or retracted with its reason (D097: manipulation has no stored logprob)
+  calibration: Record<Task, { ece: number; n: number; bins: { lo: number; hi: number; n: number; mean_conf: number|null; accuracy: number|null }[] } | { status: string; why_absent: string; n: 0 }>;
   coverage: Record<Corpus, { hands: [number, number, number]; manipulation: [number, number]; n: number }>;  // from stored gemini labels
   prompt_sweep: { hand_count: Record<string, number>; manipulation: Record<string, number>; n: number };     // e5_full_n2000.json
   runs: { id: string; n_requested: number; n_ok: number; status_counts: Record<string, number>; cost_usd: number; wall_ms: number; latency_ms?: number[] }[];

@@ -13,9 +13,10 @@ test that the judge scores factory floors and home kitchens on the same scale, w
 assumption the cross-dataset comparison rests on entirely. The dataset card and the shipped
 prompt file also carry two different versions of the manipulation prompt.
 
-vernier measures that judge, then distils it into a small open model so the measurement
-becomes an instrument anyone can re-run on any egocentric corpus, rather than a number
-published once.
+vernier measures that judge against human gold labels and re-runs it with an open-weights
+model (Qwen3-VL) anyone can host. Distilling the judge into a small open model was attempted
+and missed its pre-registered target; the probe is published as a negative result (H6,
+docs/DECISIONS.md D061 and D082), not as an instrument.
 
 Status: results in. The live judge has made thousands of real calls (full-N replication,
 prompt sweep, gold-set judging, and a real comparison against Build AI's CURRENT-PRODUCT

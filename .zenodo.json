@@ -19,10 +19,10 @@
       "orcid": "0009-0001-4061-4117"
     }
   ],
-  "publication_date": "2026-09-05",
+  "publication_date": "2026-11-30",
   "license": "cc-by-4.0",
   "description": "Commercial dataset vendors increasingly certify corpus quality with single-pass vision-language model statistics. Build AI reports that its Egocentric-10K corpus shows >=1 hand in 96.42% of frames and active manipulation in 91.66%, leading Ego4D and EPIC-KITCHENS-100, from 10,000 frames labelled once by gemini-2.5-flash with no human gold, no confidence interval, and no cross-domain check. Against 153 single-rater gold frames scored under a written rubric, the vendor's stored labels over-call >=1 hand on 9 of 24 at-risk frames (37.5%, 95% Wilson [21.2, 57.3]) and under-call 0 of 129 ([0.0, 2.9], p = 1.3e-8), and over-call active manipulation on 10 of 33 (30.3%) against 4 of 120 (3.3%, p = 3.4e-5). An independent open judge (Qwen3-VL-8B-Instruct-FP8) shows the same asymmetry (6/24 vs. 0/129; 10/33 vs. 2/120). Second, on two 10,000-frame raw-corpus draws, camera-wearer clustering yields design effects of 1.25 to 1.66, widening intervals by 12 to 29% over iid (post-hoc factory clustering reaches 2.18 to 5.65); because evaluation releases omit grouping IDs, direct cluster-robust inference cannot run on the published sample. Third, PPI++ gold-correction over the vendor's 9,800-frame stored arms moves the active-manipulation lead over EPIC-KITCHENS-100 from +6.62 to -1.32 pp (iid 95% CI [-10.78, +8.14]; post-hoc cluster sensitivity [-11.28, +8.64] to [-12.07, +9.43]), leaving the lead unresolved. Resolving it takes roughly 89 gold frames per arm under iid (55 more than exist) and 93 to 115 under clustering. Because all 153 labels are single-rater and the vendor's judge reverses on EPIC-KITCHENS-100 manipulation, an independent second rater is needed before generalising this asymmetry into an upper-bound claim. Not peer reviewed.",
-  "notes": "First published on 5 September 2026 (https://caio.theodoro.dev/blog/vernier-judge-errors-run-one-way; first paper source committed the same day). This version, paper-v2.0, is of 23 November 2026.",
+  "notes": "First published informally on 5 September 2026 (https://caio.theodoro.dev/blog/vernier-judge-errors-run-one-way; first paper source committed the same day). paper-v2.0 is of 23 November 2026 (Zenodo record 24481860, https://doi.org/10.5281/zenodo.24481860). This version, paper-v2.1, is of 30 November 2026; the publication date of this record is the date of this version, not of the first writeup.",
   "keywords": [
     "dataset auditing",
     "LLM-as-judge",
@@ -134,28 +134,46 @@
       "identifier": "arXiv:2006.07159",
       "resource_type": "publication-preprint",
       "scheme": "arxiv"
+    },
+    {
+      "relation": "cites",
+      "identifier": "arXiv:2511.21631",
+      "resource_type": "publication-preprint",
+      "scheme": "arxiv"
+    },
+    {
+      "relation": "cites",
+      "identifier": "arXiv:2304.07193",
+      "resource_type": "publication-preprint",
+      "scheme": "arxiv"
     }
   ],
   "references": [
-    "Angelopoulos, A. N., Bates, S., Fannjiang, C., Jordan, M. I., & Zrnic, T. (2023). Prediction-Powered Inference. arXiv preprint arXiv:2301.09633.",
+    "Angelopoulos, A. N., Bates, S., Fannjiang, C., Jordan, M. I., & Zrnic, T. (2023). Prediction-Powered Inference. Science, 382(6671), 669-674. doi:10.1126/science.adi6000. arXiv:2301.09633.",
     "Angelopoulos, A. N., Duchi, J. C., & Zrnic, T. (2023). PPI++: Efficient Prediction-Powered Inference. arXiv preprint arXiv:2311.01453.",
     "Broska, D., & Howes, M. (2026). Cluster-Robust Prediction-Powered Inference. arXiv preprint arXiv:2610.09601.",
-    "Gligorić, K., Zrnic, T., Lee, C., Candès, E. J., & Jurafsky, D. (2025). Can Unconfident LLM Annotations Be Used for Confident Conclusions? arXiv preprint arXiv:2408.15204.",
+    "Gligorić, K., Zrnic, T., Lee, C., Candès, E. J., & Jurafsky, D. (2025). Can Unconfident LLM Annotations Be Used for Confident Conclusions? Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers), 3514-3533. doi:10.18653/v1/2025.naacl-long.179. arXiv:2408.15204.",
     "Gwet, K. L. (2008). Computing inter-rater reliability and its variance in the presence of high agreement. British Journal of Mathematical and Statistical Psychology, 61(1), 29-48.",
     "Rao, D., & Callison-Burch, C. (2026). Agreement Metrics for LLM-as-Judge Evaluation: What to Report and Why. arXiv preprint arXiv:2606.00093.",
     "Miller, E. (2024). Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations. arXiv preprint arXiv:2411.00640.",
-    "Jung, J., Brahman, F., & Choi, Y. (2024). Trust or Escalate: LLM Judges with Provable Guarantees for Human Agreement. arXiv preprint arXiv:2407.18370.",
+    "Jung, J., Brahman, F., & Choi, Y. (2025). Trust or Escalate: LLM Judges with Provable Guarantees for Human Agreement. International Conference on Learning Representations (ICLR). arXiv:2407.18370.",
     "Angelopoulos, A. N., Bates, S., Candès, E. J., Jordan, M. I., & Lei, L. (2021). Learn then Test: Calibrating Predictive Algorithms to Achieve Risk Control. arXiv preprint arXiv:2110.01052.",
     "Liu, J. (2026). What Is Actually Being Annotated? Inter-Prompt Reliability as a Measurement Problem in LLM-Based Social Science Labeling. arXiv preprint arXiv:2604.16413.",
     "Divekar, A. (2026). Statistically Reliable LLM-Based Ranking Evaluation via Prediction-Powered Inference. arXiv preprint arXiv:2606.05308.",
     "Feng, C., Shen, M., Balashankar, A., Gerner-Beuerle, C., & Rodrigues, M. R. D. (2026). Noisy but Valid: Robust Statistical Evaluation of LLMs with Imperfect Judges. arXiv preprint arXiv:2601.20913.",
     "Damen, D., Doughty, H., Farinella, G. M., Furnari, A., Kazakos, E., Ma, J., Moltisanti, D., Munro, J., Perrett, T., Price, W., & Wray, M. (2022). Rescaling Egocentric Vision: Collection, Pipeline and Challenges for EPIC-KITCHENS-100. International Journal of Computer Vision, 130, 33-55.",
-    "Perrett, T., Darkhalil, A., Sinha, S., Emara, O., Pollard, S., Parida, K., Liu, K., Gatti, P., Bansal, S., Flanagan, K., Chalk, J., Zhu, Z., Guerrier, R., Abdelazim, F., Zhu, B., Moltisanti, D., Wray, M., Doughty, H., & Damen, D. (2025). HD-EPIC: A Highly-Detailed Egocentric Video Dataset. arXiv preprint arXiv:2502.04144.",
+    "Perrett, T., Darkhalil, A., Sinha, S., Emara, O., Pollard, S., Parida, K. K., Liu, K., Gatti, P., Bansal, S., Flanagan, K., Chalk, J., Zhu, Z., Guerrier, R., Abdelazim, F., Zhu, B., Moltisanti, D., Wray, M., Doughty, H., & Damen, D. (2025). HD-EPIC: A Highly-Detailed Egocentric Video Dataset. Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 23901-23913. arXiv:2502.04144.",
     "Grauman, K., Westbury, A., Byrne, E., Chavis, Z., Furnari, A., Girdhar, R., Hamburger, J., Jiang, H., Liu, M., Liu, X., Martin, M., Nagarajan, T., Radosavovic, I., Ramakrishnan, S. K., Ryan, F., et al. (2022). Ego4D: Around the World in 3,000 Hours of Egocentric Video. IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR).",
     "Beyer, L., Hénaff, O. J., Kolesnikov, A., Zhai, X., & van den Oord, A. (2020). Are we done with ImageNet? arXiv preprint arXiv:2006.07159.",
     "Northcutt, C. G., Athalye, A., & Mueller, J. (2021). Pervasive Label Errors in Test Sets Destabilize Machine Learning Benchmarks. Advances in Neural Information Processing Systems, Datasets and Benchmarks Track.",
     "Raji, I. D., & Buolamwini, J. (2019). Actionable Auditing: Investigating the Impact of Publicly Naming Biased Performance Results of Commercial AI Products. AAAI/ACM Conference on AI, Ethics, and Society (AIES).",
-    "Kish, L. (1965). Survey Sampling. John Wiley and Sons."
+    "Kish, L. (1965). Survey Sampling. John Wiley and Sons.",
+    "Build AI. (2025). Egocentric-10K. Hugging Face dataset builddotai/Egocentric-10K, revision 3e5f87c88c54ce8343865d8e2a8c171f18385a05. https://huggingface.co/datasets/builddotai/Egocentric-10K. Accessed 2026-11-30.",
+    "Build AI. (2025). Egocentric-10K-Evaluation. Hugging Face dataset builddotai/Egocentric-10K-Evaluation, revision d74b7883c998dd360e3f051830fcc792a83985e6. https://huggingface.co/datasets/builddotai/Egocentric-10K-Evaluation. Accessed 2026-11-30.",
+    "Build AI. (2025). Egocentric-100K-Evaluation. Hugging Face dataset builddotai/Egocentric-100K-Evaluation, revision d0f69a56b0525c1bead80d918dc57ef83dcac899. https://huggingface.co/datasets/builddotai/Egocentric-100K-Evaluation. Accessed 2026-11-30.",
+    "Bai, S., Cai, Y., Chen, R., Chen, K., Chen, X., Cheng, Z., Deng, L., Ding, W., Gao, C., Ge, C., et al. (2025). Qwen3-VL Technical Report. arXiv:2511.21631. Weights used: Qwen/Qwen3-VL-8B-Instruct-FP8, https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct-FP8. Accessed 2026-11-30.",
+    "Google. (2025). Gemini 2.5 Flash. Model gemini-2.5-flash, Gemini API model documentation. https://ai.google.dev/gemini-api/docs/models. Accessed 2026-11-30.",
+    "Oquab, M., Darcet, T., Moutakanni, T., Vo, H. V., Szafraniec, M., Khalidov, V., Fernandez, P., Haziza, D., Massa, F., El-Nouby, A., Assran, M., Ballas, N., Galuba, W., Howes, R., Huang, P.-Y., Li, S.-W., Misra, I., Rabbat, M., Sharma, V., Synnaeve, G., Xu, H., Jégou, H., Mairal, J., Labatut, P., Joulin, A., & Bojanowski, P. (2024). DINOv2: Learning Robust Visual Features without Supervision. Transactions on Machine Learning Research. https://openreview.net/forum?id=a68SUt6zFt. arXiv:2304.07193."
   ],
-  "version": "paper-v2.0"
+  "version": "paper-v2.1"
 }

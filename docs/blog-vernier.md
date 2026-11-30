@@ -197,7 +197,7 @@ The pattern is uncomfortable and worth stating: the measurements held up every t
 
 **Distillation missed its target.** A linear probe on frozen DINOv2 features reaches 0.6933 agreement with the teacher against a 0.90 target, and the abstention cascade cannot hold a 0.80 agreement floor at any coverage above zero at 95% confidence, on a calibration split of 46 frames. The probe is published anyway, labelled as a negative result. The cheap re-runnable instrument this project promised is the open judge at $9 per 10,000 frames, not the distilled thing.
 
-**Calibration is degenerate by construction.** Expected calibration error is 0.1043 on hand count and 0.0782 on manipulation, but almost every frame lands in a single confidence bin under greedy decoding. That number describes the decoding strategy more than the judge, and reporting it as a calibration result would be misleading.
+**Calibration is degenerate by construction.** Expected calibration error is 0.1043 on hand count, but almost every frame lands in a single confidence bin under greedy decoding. That number describes the decoding strategy more than the judge, and reporting it as a calibration result would be misleading. An earlier revision of this post also quoted a manipulation figure; it is retracted, because the judge adapter stored only the hand-count call's logprob and the manipulation answers were scored against it (`docs/DECISIONS.md` D097).
 
 ## Honest limits
 

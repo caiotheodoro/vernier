@@ -1,0 +1,10 @@
+\begin{tikzpicture}
+\begin{axis}[width=0.70\linewidth,height=5.6cm,clip=false,xmin=-14,xmax=14,ymin=0.4,ymax=5.6,y dir=reverse,xlabel={Egocentric-10K minus EPIC-KITCHENS-100, active manipulation (pp)},ytick={1,2,3,4,5},yticklabels={registered iid PPI++,M1 ($K{=}37$) $\rho{=}0.02$,M1 ($K{=}37$) $\rho{=}\hat{\rho}_{\text{ego}}{=}0.070$,M1 ($K{=}37$) $\rho{=}0.10$,M2 worker-level deff $=1.291$},ytick style={draw=none},xmajorgrids,axis line style={gray},tick label style={font=\footnotesize},label style={font=\footnotesize},legend cell align=left,legend style={font=\footnotesize,draw=none,fill=none},major grid style={dotted,gray!40}]
+\draw[black,line width=0.6pt] (axis cs:0,0.4) -- (axis cs:0,5.6);
+\draw[black,dashed,line width=0.7pt] (axis cs:6.6200,0.4) -- (axis cs:6.6200,5.6);
+\node[anchor=south west,font=\scriptsize,inner sep=2pt] at (axis cs:0,0.4) {no lead};
+\node[anchor=south west,font=\scriptsize,inner sep=2pt] at (axis cs:6.6200,0.4) {published $+6.62$\,pp};
+\addplot+[only marks,mark=*,mark size=2.2pt,black,mark options={fill=black},error bars/.cd,x dir=both,x explicit,error bar style={black,line width=0.8pt},error mark options={black,rotate=90,mark size=3pt}] coordinates {(-1.3217,1) += (9.4631,0) -= (9.4631,0) (-1.3217,2) += (9.6196,0) -= (9.6196,0) (-1.3217,3) += (9.9625,0) -= (9.9625,0) (-1.3217,4) += (10.1577,0) -= (10.1577,0) (-1.3217,5) += (10.7518,0) -= (10.7518,0)};
+\node[anchor=south east,font=\scriptsize,inner sep=2pt] at (axis cs:-1.3217,0.4) {corrected $-1.32$\,pp};
+\end{axis}
+\end{tikzpicture}

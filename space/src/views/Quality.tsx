@@ -114,15 +114,27 @@ export function Quality({ stats, frames, state, onFilter }: Props): JSX.Element 
 
         <div className="panel">
           <h3 className="panel-title">Judge confidence against being right</h3>
-          <Reliability bins={cal.bins} />
-          <p className="panel-note">
-            ECE {fixed(cal.ece, 3)} over n {int(cal.n)}, {cal.confidence_kind} confidence. Greedy decoding
-            (temperature 0) puts almost every frame in the top bin, so this is a weak curve by construction, not a
-            limitation of the estimator. Empty bins are drawn empty, never merged away.{" "}
-            <a className="footer-link" href={repoFile("docs/DECISIONS.md")}>
-              {stats.provenance.calibration?.decision}
-            </a>
-          </p>
+          {"ece" in cal ? (
+            <>
+              <Reliability bins={cal.bins} />
+              <p className="panel-note">
+                ECE {fixed(cal.ece, 3)} over n {int(cal.n)}, {cal.confidence_kind} confidence. Greedy decoding
+                (temperature 0) puts almost every frame in the top bin, so this is a weak curve by construction, not
+                a limitation of the estimator. Empty bins are drawn empty, never merged away.{" "}
+                <a className="footer-link" href={repoFile("docs/DECISIONS.md")}>
+                  {stats.provenance.calibration?.decision}
+                </a>
+              </p>
+            </>
+          ) : (
+            <p className="panel-note">
+              Retracted ({cal.status}, n {int(cal.n)}). {cal.why_absent} No curve is drawn: the figure shown here
+              before was scored against the hand-count call's confidence.{" "}
+              <a className="footer-link" href={repoFile("docs/DECISIONS.md")}>
+                D097
+              </a>
+            </p>
+          )}
         </div>
       </div>
 

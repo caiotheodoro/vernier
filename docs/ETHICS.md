@@ -103,7 +103,7 @@ argument.
 
 ## Conflict of interest
 
-The author of this repository has an interest in the vendor whose work is measured being
+The authors of this repository have an interest in the vendor whose work is measured being
 aware of it. That interest is disclosed here, and structurally contained: the protocol,
 hypotheses and stopping rules are frozen in `PRE-REGISTRATION.md` before any result is seen,
 so no finding can be shaped by how it would be received. `RED-TEAM.md` A12 states the

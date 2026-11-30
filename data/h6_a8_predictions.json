@@ -1,0 +1,1226 @@
+{
+  "what": "Per-frame predictions of the committed rung-1 probe, re-derived without retraining, for docs/RED-TEAM.md A8. No teacher label and no human label is stored here; both are joined from their own committed files.",
+  "backbone": "facebook/dinov2-small",
+  "probe_path": "data/rung1_probe.joblib",
+  "probe_sha256": "16228c13a74f0bb6a1f24d9dfba88ad6797c42ebe9c596b8ffe1933db877ed41",
+  "reproduced_fidelity": 0.6933333333333334,
+  "holdout": [
+    {
+      "frame_id": "9f82f5f6-c200-44b8-9f30-aeca1f64af3d",
+      "probe_hands_visible": 0,
+      "probe_max_proba": 0.9999333010496747
+    },
+    {
+      "frame_id": "36dd0f46-73f9-4252-845f-0af278f6a070",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9996750678150732
+    },
+    {
+      "frame_id": "402fac78-f420-486f-9e27-16706671deac",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9410313621415037
+    },
+    {
+      "frame_id": "25d04b0a-ced7-4992-bd19-ae898af2c063",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9970707900435773
+    },
+    {
+      "frame_id": "9c54ab3c-6059-4890-b67c-f511c865e1b1",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.6462586117879863
+    },
+    {
+      "frame_id": "b511aeac-1768-495c-80f2-ab507b0d6e58",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9762996780817541
+    },
+    {
+      "frame_id": "230ab9b1-4dc9-4438-a34e-536047c7030d",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.8716096883340022
+    },
+    {
+      "frame_id": "491b3380-4b59-46ac-88d1-9a6ae6035c51",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9838362368425411
+    },
+    {
+      "frame_id": "2b103beb-d751-4553-ad65-2ea1bdcbf8ec",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9526963742604213
+    },
+    {
+      "frame_id": "4258c8be-ce7c-49bc-8c46-41ea9601d940",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9713278502422217
+    },
+    {
+      "frame_id": "39470d15-032b-4fe0-a17d-7e21bcf9a8c3",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9698178130303982
+    },
+    {
+      "frame_id": "de86f5f2-b487-4605-87b9-ca1be5f34ccc",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9777733696381388
+    },
+    {
+      "frame_id": "69cb17c5-efb0-4ab7-9400-76c7f9c5517e",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9998698006633321
+    },
+    {
+      "frame_id": "c8f180c5-2841-4f7d-9768-d547c4193153",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9800995294488467
+    },
+    {
+      "frame_id": "04593dc4-def8-4876-8993-02740b9acf8d",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.669259657388043
+    },
+    {
+      "frame_id": "281c55f2-b781-44f4-a57d-692d615dd35b",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9173371536547487
+    },
+    {
+      "frame_id": "7e0d0c84-3573-4898-a30f-a61ac6f978a2",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999732336509938
+    },
+    {
+      "frame_id": "49e4223a-5a53-4a39-9c2d-5d29dc655276",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999998602480762
+    },
+    {
+      "frame_id": "6f409d5b-b907-4235-b7af-41c7dbcaa072",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.5069952223224793
+    },
+    {
+      "frame_id": "f238183e-c217-42d3-857c-25e368b70a86",
+      "probe_hands_visible": 0,
+      "probe_max_proba": 0.9991384456065953
+    },
+    {
+      "frame_id": "d6bcedad-dad5-41e6-910e-44fdda4541ab",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.977522337079431
+    },
+    {
+      "frame_id": "fba4b1ee-c2e2-4a5f-97fa-bfd813ad6074",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.999999948127563
+    },
+    {
+      "frame_id": "e9952fec-3e8f-45b0-bed4-5e1ea8e6038c",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.6322758937271389
+    },
+    {
+      "frame_id": "4145aacf-504a-4399-8cbe-e1831a332bcd",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.8833729331879095
+    },
+    {
+      "frame_id": "1028df1b-0ccd-4647-b194-7c2c2c737cf6",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.8008434885660766
+    },
+    {
+      "frame_id": "36cc8972-4b36-4205-9f78-18b74035e4bc",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.900197065712295
+    },
+    {
+      "frame_id": "6fa4fea7-fb8c-4f6d-bda3-281f41887d3f",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9311856041257485
+    },
+    {
+      "frame_id": "1698216d-7096-402f-b48f-81a0194cdbe7",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9786708838904533
+    },
+    {
+      "frame_id": "03748d6f-b907-41bd-bded-2103bb8f600a",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.6700380793639006
+    },
+    {
+      "frame_id": "42edee76-9cc0-4f22-ae38-413c0ab752a5",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9634525000370622
+    },
+    {
+      "frame_id": "6e7bc8f6-85e4-49b2-aa87-28fe35d6dad3",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9960349857334134
+    },
+    {
+      "frame_id": "625c9269-9bc3-41da-abf9-7e5f65420910",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.99982665743061
+    },
+    {
+      "frame_id": "9b47357e-e441-41c4-8bce-7ad3d5757819",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.5217404441586946
+    },
+    {
+      "frame_id": "946748f1-84aa-41d3-9412-706ecd5e452b",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.7063850929169682
+    },
+    {
+      "frame_id": "efba03dd-104f-47c5-b9ce-4f47e5005002",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9984465165030216
+    },
+    {
+      "frame_id": "4aabadd6-b7b3-430b-bf70-9902864001b4",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.8588126201834928
+    },
+    {
+      "frame_id": "50cb7304-d2e8-4040-b926-9cc50fce81fa",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999561226959918
+    },
+    {
+      "frame_id": "c0c2d07c-b498-4d11-b7ca-01b6c79454d5",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999981599168513
+    },
+    {
+      "frame_id": "8bffb5cc-9239-4428-8816-cec9ef82642d",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999949698801227
+    },
+    {
+      "frame_id": "4184fe99-6fa8-4762-8286-2cbe436b1f23",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.7862116234512946
+    },
+    {
+      "frame_id": "2f71a10b-dd49-4555-bf6d-ad90bc57d5e9",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.5405563661909799
+    },
+    {
+      "frame_id": "a96b1921-2023-4b1d-9aaf-65df6b4b78ef",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999999731734082
+    },
+    {
+      "frame_id": "de200213-43a0-46ae-9802-e9e1ae074e40",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9997459728439776
+    },
+    {
+      "frame_id": "68d79f7c-21e3-4f88-ab0d-cda286e4b229",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999939674715742
+    },
+    {
+      "frame_id": "bab8f9fe-3f4d-4b86-90d7-5fe5771d531f",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.8959193043082563
+    },
+    {
+      "frame_id": "389b321f-e23a-4d1c-b0d0-10cb57b474df",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.7875904624517978
+    },
+    {
+      "frame_id": "0909208a-3f01-4c93-b8a5-1c5d867987a8",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.6544229602156619
+    },
+    {
+      "frame_id": "783dd8c1-9fca-44fc-986f-ac6029016831",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.8380111420039849
+    },
+    {
+      "frame_id": "bf0bab5d-7eed-49b2-9d23-1ff2aabc5e2b",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9989886933127599
+    },
+    {
+      "frame_id": "d7c50f68-8546-4509-a321-0d0da52bca49",
+      "probe_hands_visible": 0,
+      "probe_max_proba": 0.9999998693489973
+    },
+    {
+      "frame_id": "c715b3a9-a583-4c3e-8a1b-9f67d1f27241",
+      "probe_hands_visible": 0,
+      "probe_max_proba": 0.5904782657263864
+    },
+    {
+      "frame_id": "3d11d5ec-d084-4019-bfb9-960224205794",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9957270292605174
+    },
+    {
+      "frame_id": "232b9508-88e0-4ce6-986c-4e913165e7f0",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9970314191742757
+    },
+    {
+      "frame_id": "a3f41723-9074-4ec2-9a73-e0d48739a26d",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.7743596151532799
+    },
+    {
+      "frame_id": "4add4be0-e325-4618-9883-00f09ebbb75c",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999999997553211
+    },
+    {
+      "frame_id": "257a6eaa-3754-40e0-9451-8b7054124285",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999982415644239
+    },
+    {
+      "frame_id": "669d3d76-8aeb-4050-87d0-c5ba286e5fcc",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.8770793478242508
+    },
+    {
+      "frame_id": "54c834c1-dfc7-4fc2-83fe-71113b2ef927",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9919038854001215
+    },
+    {
+      "frame_id": "c6bd3b7e-b039-49a8-991f-744520191c6f",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.911930925317026
+    },
+    {
+      "frame_id": "8b49f8d0-37d1-41db-b426-765440f00b79",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9461165805432303
+    },
+    {
+      "frame_id": "48a833e2-eb33-4220-b5c8-0f607140dce6",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999965021391322
+    },
+    {
+      "frame_id": "609c8d76-cd9c-43a9-a119-9c526fa5173b",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9976174013975901
+    },
+    {
+      "frame_id": "cb842234-3fd0-4c52-92c2-d73836b4c783",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999825014805552
+    },
+    {
+      "frame_id": "26d4db66-ee21-4d3b-942b-d8016464b99b",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999896062907169
+    },
+    {
+      "frame_id": "f83c997e-a160-4654-ab49-24774bc975fc",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9610041418222592
+    },
+    {
+      "frame_id": "a54c8cd3-6761-4455-9816-02e90abdc7e5",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.7055705181482589
+    },
+    {
+      "frame_id": "2cfdeaf2-56bf-461b-a7c2-d50df91d3c6c",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9999999744488086
+    },
+    {
+      "frame_id": "3e9679af-7d47-4bb6-90c8-eaee60ca9968",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9769087178278781
+    },
+    {
+      "frame_id": "df9d240d-07cc-4937-a65b-f65d9fa559f8",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9999984408935224
+    },
+    {
+      "frame_id": "7decb905-4aa0-40f1-a87e-c221f88e8102",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999544241013198
+    },
+    {
+      "frame_id": "6735017b-881d-4a10-b20e-912297a014cb",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9994445447619937
+    },
+    {
+      "frame_id": "28540239-120b-4bf9-bf96-71a66a798bf0",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.8292800430880857
+    },
+    {
+      "frame_id": "2a5e86a9-bd98-4bd9-bec2-b265f31dc80c",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.7991370091511699
+    },
+    {
+      "frame_id": "c4a8fd56-badf-44dc-94a5-518143f850c2",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9939217998377036
+    },
+    {
+      "frame_id": "c2ee0282-9118-459d-9f67-796d8de53bc7",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999994221017852
+    },
+    {
+      "frame_id": "b3c4838b-7e79-45e1-a102-fec51b40e211",
+      "probe_hands_visible": 0,
+      "probe_max_proba": 0.9419460331880674
+    },
+    {
+      "frame_id": "c3a65b8b-ebb3-4bf2-9ae5-3845b8c53a33",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9029188334918389
+    },
+    {
+      "frame_id": "6aca8d6e-f2ca-43be-b1da-68a7e719179d",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.5164018864673889
+    },
+    {
+      "frame_id": "9c3a30d0-c9d3-43f8-b67a-b66d24581567",
+      "probe_hands_visible": 0,
+      "probe_max_proba": 0.862317627309491
+    },
+    {
+      "frame_id": "032a1132-8787-415d-9025-fc06ba7bdb02",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.8910419716905389
+    },
+    {
+      "frame_id": "81fa7267-0760-4f0e-a753-94a38c6fb165",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.6477092567754618
+    },
+    {
+      "frame_id": "61c7b0a8-f34f-426c-a932-f1d46b896407",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9998438213121257
+    },
+    {
+      "frame_id": "119c1b21-efe6-4bef-9547-53507ec483a3",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9638048750831724
+    },
+    {
+      "frame_id": "e09d5437-576a-4625-8d3e-ac9c53847ade",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9302831258677695
+    },
+    {
+      "frame_id": "548dde17-a7bc-4a84-98ee-afb2c5784d77",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9996475878988826
+    },
+    {
+      "frame_id": "87d7c5e3-76b9-4c27-84d8-d131cd4f550f",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.999997454108908
+    },
+    {
+      "frame_id": "4288fb8f-3e9f-44f6-ac11-a902d4ebdc45",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.58889423411549
+    },
+    {
+      "frame_id": "b053b859-72c1-4ba4-a5b5-90b60ed6e54d",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.985389208770427
+    },
+    {
+      "frame_id": "b8a16a86-e908-46cd-90cb-b8b242479653",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9999796624655809
+    },
+    {
+      "frame_id": "910f8f99-3089-47c1-8804-ce74219653f5",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9924871040330515
+    },
+    {
+      "frame_id": "93e55a41-866d-4f59-b459-674c93955994",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9553032233585753
+    },
+    {
+      "frame_id": "c0fb8526-02af-449f-bd45-200ee94e7a5a",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9958039307925113
+    },
+    {
+      "frame_id": "3bfd87ff-6b23-443b-9cb8-477e5bc51149",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999632559777084
+    },
+    {
+      "frame_id": "b56809d4-3c9f-4e6c-b042-824927e2b062",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999996924584045
+    },
+    {
+      "frame_id": "c94492e0-608f-4a66-a88a-72b0bb195f43",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9998528854442873
+    },
+    {
+      "frame_id": "ae23749a-c6ee-4745-8ffe-09fe58a622a7",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9283681558977963
+    },
+    {
+      "frame_id": "a707eee0-79b4-44c2-a91c-23c0fffca059",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9010479951917397
+    },
+    {
+      "frame_id": "b1bf81b1-1280-4225-952e-70df031f57b9",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.8801390390912573
+    },
+    {
+      "frame_id": "a0913db2-1048-446d-9e52-b77c74dfdc60",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9262440642885805
+    },
+    {
+      "frame_id": "c71b2cba-71cb-4b6e-98dc-6fbc7b747cbd",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.995648333355809
+    },
+    {
+      "frame_id": "0659877e-f9da-4b82-a916-8613b376783e",
+      "probe_hands_visible": 0,
+      "probe_max_proba": 0.9998707120731591
+    },
+    {
+      "frame_id": "1e37fa95-b679-4044-8147-02146c64126f",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9710737719885632
+    },
+    {
+      "frame_id": "18eca794-a1bb-4bce-b7c8-1d8671d085e4",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999365152084873
+    },
+    {
+      "frame_id": "25fed85e-4437-4583-bdc9-bed465d18286",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.8081776820676938
+    },
+    {
+      "frame_id": "62f28f47-62b0-4da2-aac0-b284a15af0b7",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999337147807641
+    },
+    {
+      "frame_id": "85db15b4-08f6-42d1-9051-266ac55e8340",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9961034861846233
+    },
+    {
+      "frame_id": "ae6d5e15-9e6c-490c-9808-6aad72bb1126",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9976592545611797
+    },
+    {
+      "frame_id": "f80085d1-4d5b-496e-bc08-79099ab43dc4",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.5620948408199135
+    },
+    {
+      "frame_id": "2b302653-7b3a-4bab-a57e-1e9c75967c01",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9777845227020793
+    },
+    {
+      "frame_id": "ce2ddc39-953e-47e6-a771-21c39a88e449",
+      "probe_hands_visible": 0,
+      "probe_max_proba": 0.9998674208756293
+    },
+    {
+      "frame_id": "89f320b7-0db7-4e34-9583-9a2df4f8a261",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.998335145652459
+    },
+    {
+      "frame_id": "77244bcc-74f7-4315-8ca8-af895755c156",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9791298774580401
+    },
+    {
+      "frame_id": "0b6d6751-3e1c-4f7a-9276-2124c2b791f6",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.5066397341005627
+    },
+    {
+      "frame_id": "a668e84b-893b-4d4c-a7fe-5a9a074d6af9",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9993333214793323
+    },
+    {
+      "frame_id": "010c4f41-fd55-4245-86b2-e0dedc5f17fc",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9405225109052034
+    },
+    {
+      "frame_id": "0378addd-2a14-4f49-a25f-5f23262def64",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9963149892339604
+    },
+    {
+      "frame_id": "e9ddddfe-9534-42b5-b2c9-9148774b1e10",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.6346279913651881
+    },
+    {
+      "frame_id": "6cbd39b2-67c5-4c5a-ac50-82b9cff07ace",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999999966521125
+    },
+    {
+      "frame_id": "7644a9d0-efef-450c-9ef9-898bbd31df63",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9987321670188276
+    },
+    {
+      "frame_id": "c9e1eb30-ec82-4b54-a429-1881a5a72ba8",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.555668784915537
+    },
+    {
+      "frame_id": "c2464763-357e-4a0d-b5dc-4836f5ab6356",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.8301583183159024
+    },
+    {
+      "frame_id": "41a11d6a-692a-4c9c-862f-2f8f3d1919ca",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999999999936304
+    },
+    {
+      "frame_id": "9fc2d778-4284-4bb0-bcd1-618c7d2ef85d",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.4965152556455573
+    },
+    {
+      "frame_id": "a1fa5031-a231-46f7-90c6-d136b9b0ef9a",
+      "probe_hands_visible": 0,
+      "probe_max_proba": 0.8161291184704751
+    },
+    {
+      "frame_id": "06d103da-689e-422b-8818-d9073f2962f3",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999999898652038
+    },
+    {
+      "frame_id": "ea1f7547-b615-407e-a16e-5fbab3d0bc42",
+      "probe_hands_visible": 0,
+      "probe_max_proba": 0.949105237977936
+    },
+    {
+      "frame_id": "408907d7-bcf0-4329-9ba5-1e5e1a17f307",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999907514419787
+    },
+    {
+      "frame_id": "3434384b-3200-4780-9011-127471a18893",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.8118955773785331
+    },
+    {
+      "frame_id": "3a32fd2c-4c46-40b3-9025-6b998ffdb83d",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999822072327863
+    },
+    {
+      "frame_id": "abd9db58-7f3b-450e-84c8-bc154fdadffb",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9667488809742109
+    },
+    {
+      "frame_id": "08491f40-f2e1-4d7e-8058-390f729e6e02",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.8685810206566379
+    },
+    {
+      "frame_id": "7f6a34af-ef3b-421e-adf8-9356e2a6082e",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.964824237715195
+    },
+    {
+      "frame_id": "ec06a8fc-547a-4680-a216-fa323d975dd5",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.991651647040355
+    },
+    {
+      "frame_id": "34b450f1-81af-4de0-81e4-102a25b4307d",
+      "probe_hands_visible": 0,
+      "probe_max_proba": 0.5649049546245096
+    },
+    {
+      "frame_id": "2de35f71-feed-4b49-8d51-aab1d2977659",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9911355816247774
+    },
+    {
+      "frame_id": "79952577-cadf-4bb9-8552-85b5e9c25025",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999884724051561
+    },
+    {
+      "frame_id": "b9353d36-cf36-49d4-9523-ae1834dfa986",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999999999952298
+    },
+    {
+      "frame_id": "6fdc2a63-572d-40d0-831c-7aeaea0de5d6",
+      "probe_hands_visible": 0,
+      "probe_max_proba": 0.999990121804851
+    },
+    {
+      "frame_id": "39d56d77-ddc5-41d8-8236-8be3e44e7219",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9162931700017319
+    },
+    {
+      "frame_id": "72b7db87-ee84-4ddb-826e-75dfce3b5a33",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9229609185398859
+    },
+    {
+      "frame_id": "76d41efa-dd18-4441-8878-2e006205d68d",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.7166213887151379
+    },
+    {
+      "frame_id": "004ad9de-8ec3-4c6a-b08d-854e8fa7d951",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.999998343505615
+    },
+    {
+      "frame_id": "6b892e33-8b65-4068-b8b4-d8935512f9f3",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9342324939944749
+    },
+    {
+      "frame_id": "d2c844d1-78e3-4cee-80e6-a0ac52665e34",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9197940276820047
+    },
+    {
+      "frame_id": "a5d35092-5b77-40d9-9dd3-ebcf97de3f5b",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.8507564753979621
+    },
+    {
+      "frame_id": "28ead067-b00f-4337-93f6-dbab062519e9",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9998058530464903
+    },
+    {
+      "frame_id": "73333238-15b1-4d93-b293-c471517d6f95",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999882838053284
+    },
+    {
+      "frame_id": "8754b8f2-2295-4529-8c93-9ccb940bdb62",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9594940716328312
+    },
+    {
+      "frame_id": "6f8cab51-cb10-4638-9077-0771f6d076ed",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9554900850889307
+    },
+    {
+      "frame_id": "104f3ab4-78c8-4c51-ae0f-79219bc7b532",
+      "probe_hands_visible": 0,
+      "probe_max_proba": 0.8089734381360795
+    }
+  ],
+  "gold": [
+    {
+      "frame_id": "0291c4da-e558-48d8-a23e-e465827e8eec",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999994774134844
+    },
+    {
+      "frame_id": "05059514-1a18-4024-9b54-2b4ad733eef2",
+      "probe_hands_visible": 0,
+      "probe_max_proba": 0.9966500820722242
+    },
+    {
+      "frame_id": "0677d71f-a320-49a3-9aba-e2358dd99128",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999972725048493
+    },
+    {
+      "frame_id": "0b237fd8-1e99-467f-ae4c-94f689845b7d",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9983764513429558
+    },
+    {
+      "frame_id": "0fc24c81-ec3f-4dbf-a990-e8e6bc444877",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9486308454105745
+    },
+    {
+      "frame_id": "1655745b-a95d-4cd7-b523-ecb0d0668e8a",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9727722182064839
+    },
+    {
+      "frame_id": "17dbd724-f715-4a69-9602-881971246115",
+      "probe_hands_visible": 0,
+      "probe_max_proba": 0.9996379661090914
+    },
+    {
+      "frame_id": "1c696b5a-795b-4cb3-a9e5-2c0f4753bedb",
+      "probe_hands_visible": 0,
+      "probe_max_proba": 0.9337479113808264
+    },
+    {
+      "frame_id": "1d24c2f6-d16b-4fa0-9e29-c2007d3616d2",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9402730695932512
+    },
+    {
+      "frame_id": "1f97a520-c703-4a6b-9d79-f644826f336c",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9994844594075788
+    },
+    {
+      "frame_id": "2100ce6e-35c9-42a2-a892-8a9dca3333fb",
+      "probe_hands_visible": 0,
+      "probe_max_proba": 0.6836467315305134
+    },
+    {
+      "frame_id": "236865e2-2da9-47ed-9abd-0bec01120832",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999999999995253
+    },
+    {
+      "frame_id": "2561b3f1-0ffd-4aab-8677-633f4a15241f",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9930957595783207
+    },
+    {
+      "frame_id": "3626b5a1-e2cf-4ad3-b187-1c4ff0d652d2",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9972681773508231
+    },
+    {
+      "frame_id": "36ff84fb-27c9-41ed-9303-e4025d6b133b",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9948070870553242
+    },
+    {
+      "frame_id": "3a21acae-92bf-4884-b76e-e66a61729397",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9997509554659575
+    },
+    {
+      "frame_id": "3b24f0ea-6ee3-4615-981f-9ce7df13d4b1",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9651730739297696
+    },
+    {
+      "frame_id": "3f1bcfb6-6c36-4ccb-a39a-15917961b1e4",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9907383768032391
+    },
+    {
+      "frame_id": "4210aacb-592f-4fa4-b541-027dd271bf3c",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999401420253976
+    },
+    {
+      "frame_id": "4266c389-9ba4-43af-a292-e8595f83f7c3",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999995754604475
+    },
+    {
+      "frame_id": "43561fa5-f907-41aa-a2cd-537f59e12c55",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999931446596053
+    },
+    {
+      "frame_id": "447f60f9-72af-4ae8-84a8-b140206e903e",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9998780269515568
+    },
+    {
+      "frame_id": "48548b29-b04d-4575-9068-d3bee4176b5c",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.986290077450282
+    },
+    {
+      "frame_id": "4862973f-5be8-429d-b4e4-d9f979aa9b43",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9883267329151205
+    },
+    {
+      "frame_id": "4bd94e12-9d87-4835-9ecd-57f5bdd9c3d4",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.8836752581777577
+    },
+    {
+      "frame_id": "4da19194-18a1-4820-b781-70ceef1a8682",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9866535597144768
+    },
+    {
+      "frame_id": "4dbd2c05-b1ec-47e4-8a9a-83d3337915a7",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9984778169590455
+    },
+    {
+      "frame_id": "526df88d-a6c1-44ab-8b85-3e62ef89f018",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.7838353351762711
+    },
+    {
+      "frame_id": "54e59589-01c7-491b-af62-7520a919f8b4",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9453553364566171
+    },
+    {
+      "frame_id": "58ac6332-0fdd-46ee-8187-10cce2bbc8b5",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9737627361073526
+    },
+    {
+      "frame_id": "5985bb92-b342-4272-8583-5274c744d1a7",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.8633621037993646
+    },
+    {
+      "frame_id": "663ac8e8-4b89-4c75-8991-0cdd3912b304",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9150307527799971
+    },
+    {
+      "frame_id": "66f3d326-664c-4f1a-9c31-5e3ff61106af",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9997180762602965
+    },
+    {
+      "frame_id": "67114079-6e55-4660-8dd6-9a89b18d9bb0",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9782124604078501
+    },
+    {
+      "frame_id": "6981cee5-a7d9-4e87-8c90-d3335837b4cf",
+      "probe_hands_visible": 0,
+      "probe_max_proba": 0.6132343432669429
+    },
+    {
+      "frame_id": "6a5cc536-8a64-4b2d-92d3-f3ca66f7ef51",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.8313388535789056
+    },
+    {
+      "frame_id": "6c101b44-7b6f-4967-b3dc-bc8958c3d2a2",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.999362721146115
+    },
+    {
+      "frame_id": "6fe7ffba-fc88-4793-8f44-8221fd4ee0ef",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9878767836560564
+    },
+    {
+      "frame_id": "715f008d-46ea-429d-9a07-13f2858ebc88",
+      "probe_hands_visible": 0,
+      "probe_max_proba": 0.9066061628894823
+    },
+    {
+      "frame_id": "7801bb78-b711-4859-bf14-eb725fbda0cd",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.8729284350383318
+    },
+    {
+      "frame_id": "782c1345-7ce8-4a53-99a6-be388a424729",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999994013228137
+    },
+    {
+      "frame_id": "7b83b563-cad8-4eaf-8d30-c9792011dbda",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9999873600042766
+    },
+    {
+      "frame_id": "7d9f3379-4d7c-4189-9716-b637dd3469f6",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999999068567529
+    },
+    {
+      "frame_id": "81619a7f-37fc-491e-99c3-2de596dacdb6",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9109458647557754
+    },
+    {
+      "frame_id": "88c9d0cb-3eaa-4108-90bd-9cc77f9fb19e",
+      "probe_hands_visible": 0,
+      "probe_max_proba": 0.763793393449697
+    },
+    {
+      "frame_id": "8c867a8c-707e-46a3-a92c-583f8a1a0e55",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.995619347464739
+    },
+    {
+      "frame_id": "8e715a4b-5942-4cdd-add8-7edad86c0a85",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.999999932600585
+    },
+    {
+      "frame_id": "923b77b6-4bed-42e4-aa98-9335717a4985",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999999952583816
+    },
+    {
+      "frame_id": "9455979e-72fe-4e07-9cf8-c1bce5a8f268",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.8793489985764967
+    },
+    {
+      "frame_id": "9858d9a8-cf39-4b3a-a8c4-059abbdc9d40",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999178718257762
+    },
+    {
+      "frame_id": "98b95d40-29ff-4e33-aa90-8516a5422c86",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9959184884867478
+    },
+    {
+      "frame_id": "9b3a9889-a435-470d-ad37-a4505fe2d2a6",
+      "probe_hands_visible": 0,
+      "probe_max_proba": 0.986110689373052
+    },
+    {
+      "frame_id": "a07f0895-95ab-422b-8948-32f673bba552",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9932331139093452
+    },
+    {
+      "frame_id": "a34aa4d2-bd68-440a-ac18-616daa74cac4",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9876288160863448
+    },
+    {
+      "frame_id": "abfa63d5-976a-456a-bd27-ee1b72bf4552",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999963681684797
+    },
+    {
+      "frame_id": "ae4412dd-6081-476c-adc7-e4100e5f38df",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.988751730308882
+    },
+    {
+      "frame_id": "aed8e233-dabc-47cd-afb2-70ac22717802",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9634815118525127
+    },
+    {
+      "frame_id": "afbf17fa-7a67-44cd-bbaa-53cf5de1449f",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.7417489556722091
+    },
+    {
+      "frame_id": "b0baf213-8ff8-43ab-aa00-2ddd04e58ec3",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9519486936764672
+    },
+    {
+      "frame_id": "ba2f16e3-1038-47f0-9244-8148acad79ac",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9947746507559595
+    },
+    {
+      "frame_id": "ba8acbe6-0786-4af7-ad10-f6ef67055a5f",
+      "probe_hands_visible": 0,
+      "probe_max_proba": 0.9535459960481995
+    },
+    {
+      "frame_id": "beaffe6e-6547-47e3-8e1c-f037c3fddadb",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999822100773562
+    },
+    {
+      "frame_id": "bf411945-70e3-4019-b451-4df7b5aeff64",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9037907084447386
+    },
+    {
+      "frame_id": "c4fa24d0-f686-4b47-b430-9dab7b802e07",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9996517425275246
+    },
+    {
+      "frame_id": "c7afbcf2-cac2-4efc-b7c9-11695ca2dc04",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.8710233152722057
+    },
+    {
+      "frame_id": "c9da980c-f545-4285-a63d-302b4958c590",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.5995476138297952
+    },
+    {
+      "frame_id": "ca7e98e9-ecf4-4916-b75a-e771a3069f63",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.8191979687626806
+    },
+    {
+      "frame_id": "cffa910a-e3f0-4551-a79a-7527cf84d437",
+      "probe_hands_visible": 0,
+      "probe_max_proba": 0.9175094384386838
+    },
+    {
+      "frame_id": "d1db61b8-be44-425e-af66-e2ad64af3924",
+      "probe_hands_visible": 0,
+      "probe_max_proba": 0.6593185618181987
+    },
+    {
+      "frame_id": "d28e2e28-53d0-4e0a-a6b1-40c777b14949",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999965081024329
+    },
+    {
+      "frame_id": "d2d272e7-1aeb-43fa-9b6a-ddb3e7b15cae",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9995452617664295
+    },
+    {
+      "frame_id": "d5ba6fcf-6500-422c-b535-5e97837bab07",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9973160266951163
+    },
+    {
+      "frame_id": "d5dab101-0c11-4826-8386-a7e0e9d415ec",
+      "probe_hands_visible": 0,
+      "probe_max_proba": 0.9758374401650614
+    },
+    {
+      "frame_id": "d73ddbbf-14d3-4dd1-a2c3-cf5bd78c99d4",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9982245634903345
+    },
+    {
+      "frame_id": "d7e64dad-7436-4177-b5d9-1e890f5c697a",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9989550899575536
+    },
+    {
+      "frame_id": "d84a3ec0-21b2-45e6-aadd-ca85b1ad9eaa",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.7749986279704948
+    },
+    {
+      "frame_id": "d8876fdb-eb0a-4ae3-8fce-55f5771969be",
+      "probe_hands_visible": 0,
+      "probe_max_proba": 0.9608859813251154
+    },
+    {
+      "frame_id": "dad03b31-99e0-495a-a6c6-5d7c95abbcdd",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999902834299721
+    },
+    {
+      "frame_id": "e20587c8-af6d-4a93-858e-7b58ab5c7cb5",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.99932838461266
+    },
+    {
+      "frame_id": "e3d56192-1816-4a09-b54c-f2487ad7681a",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.971918564135835
+    },
+    {
+      "frame_id": "e7cf0a19-464a-4f35-bab2-6c393db75a41",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9999964472180909
+    },
+    {
+      "frame_id": "eb84758e-134b-4dcb-ac1b-423772124815",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999986118577702
+    },
+    {
+      "frame_id": "ebb3db47-db29-4680-b13c-20d9d40dc3bb",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999998507627866
+    },
+    {
+      "frame_id": "ee8bd2c0-ef81-4a5d-9df1-db41bd1f18c4",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9995826074797937
+    },
+    {
+      "frame_id": "f0b8f0f2-4f9e-472b-9298-ca7326537cb1",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9962584389098047
+    },
+    {
+      "frame_id": "f152de1f-f600-4015-aad4-15500c2c40b4",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9527894085586842
+    },
+    {
+      "frame_id": "f54e2f11-f304-4e00-8821-2493e067fc05",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.999999962958461
+    },
+    {
+      "frame_id": "f5d5c09d-4053-47e1-8955-2459fb3c784d",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9992891837291433
+    },
+    {
+      "frame_id": "f70b3eea-d1a1-4350-91c5-19c208df93a8",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.5258911767661865
+    },
+    {
+      "frame_id": "f9abbe12-c961-4744-8d45-0a167c2c8d0e",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9999983252949474
+    },
+    {
+      "frame_id": "fa8e4abb-5622-43a4-ac09-de12420e4b4e",
+      "probe_hands_visible": 2,
+      "probe_max_proba": 0.9873487803637027
+    },
+    {
+      "frame_id": "fe6d5e20-7ee7-4115-b982-5da6d5e8145c",
+      "probe_hands_visible": 1,
+      "probe_max_proba": 0.9919673284876
+    },
+    {
+      "frame_id": "ff727f46-3eb4-456e-a6e0-b111705b5829",
+      "probe_hands_visible": 0,
+      "probe_max_proba": 0.997619890714075
+    }
+  ]
+}

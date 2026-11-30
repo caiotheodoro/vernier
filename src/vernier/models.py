@@ -168,6 +168,9 @@ class FrameRef(Record):
 # --- JudgeResponse -------------------------------------------------------------------------
 
 
+_TASK_CONFIDENCE_KEYS: tuple[str, ...] = ("hand_count", "manipulation")
+
+
 class JudgeResponse(Record):
     """One judge, one prompt variant, one frame.
 
@@ -187,6 +190,23 @@ class JudgeResponse(Record):
     status: JudgeStatus
     latency_ms: int
     cost_usd: float
+    # Per-task confidence, keyed by task name. Optional with a null default, so every record
+    # written before the field existed still loads; a null here means "this record carries no
+    # per-task signal", and such a record dumps with an explicit `"task_confidences": null`.
+    # `confidence` above carries one value for two calls (hand-count first), which cannot
+    # represent a judge that exposes a separate signal per task.
+    task_confidences: dict[str, Confidence] | None = None
+
+    @model_validator(mode="after")
+    def _task_confidences_keyed_by_known_task(self) -> "JudgeResponse":
+        if self.task_confidences is not None:
+            unknown = sorted(set(self.task_confidences) - set(_TASK_CONFIDENCE_KEYS))
+            if unknown:
+                raise ValueError(
+                    f"task_confidences keys must be among {list(_TASK_CONFIDENCE_KEYS)}; "
+                    f"got {unknown}"
+                )
+        return self
 
     @model_validator(mode="after")
     def _hands_visible_and_manipulation_null_iff_unparseable_or_worse(self) -> "JudgeResponse":

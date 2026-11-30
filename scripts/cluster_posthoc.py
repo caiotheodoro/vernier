@@ -156,6 +156,131 @@ def expected_m_tilde(n: int, sum_p_sq: float) -> float:
     return 1.0 + (n - 1) * sum_p_sq
 
 
+def gold_cluster_factor(n: int, sum_p_sq: float, rho: float) -> float:
+    """Model 1 design effect on a gold sample of `n` frames: `1 + (m_tilde(n) - 1) * rho`.
+
+    `expected_m_tilde(n, sum_p_sq) - 1` is `(n - 1) * sum_p_sq`, so the factor grows linearly
+    in `n`: more frames over the same population of workers means more frames per worker.
+    """
+    return 1.0 + (expected_m_tilde(n, sum_p_sq) - 1.0) * max(0.0, rho)
+
+
+def model1_margin_variance(
+    n: int,
+    *,
+    ego_resid_var: float,
+    rho_ego: float,
+    ego_sum_p_sq: float,
+    epic_resid_var: float,
+    rho_epic: float,
+    epic_sum_p_sq: float,
+    unl_floor: float,
+) -> float:
+    """Model 1 variance of the margin with `n` gold frames per arm.
+
+        Var(n) = deff_ego_gold(n) * ego_resid_var / n
+                 + deff_epic_gold(n) * epic_resid_var / n
+                 + unl_floor
+
+    with `deff_arm_gold(n) = gold_cluster_factor(n, arm_sum_p_sq, rho_arm)`, the same factor the
+    Model 1 interval applies at the current gold size. `unl_floor` is the sum of both arms'
+    cluster-inflated unlabelled terms and does not depend on `n`.
+    """
+    if n < 1:
+        raise ValueError("n must be at least 1")
+    return (
+        gold_cluster_factor(n, ego_sum_p_sq, rho_ego) * ego_resid_var / n
+        + gold_cluster_factor(n, epic_sum_p_sq, rho_epic) * epic_resid_var / n
+        + unl_floor
+    )
+
+
+def _gold_needed_to_exclude_dynamic(
+    point: float,
+    published: float,
+    *,
+    ego_resid_var: float,
+    rho_ego: float,
+    ego_sum_p_sq: float,
+    epic_resid_var: float,
+    rho_epic: float,
+    epic_sum_p_sq: float,
+    unl_floor: float,
+) -> dict[str, Any]:
+    """Gold frames per arm that put `published` outside the Model 1 interval, with each arm's
+    gold cluster factor recomputed at the `n` being solved for.
+
+    `margin_analysis._gold_needed_to_exclude` takes one fixed shrinking variance, so calling it
+    with the cluster factors evaluated at the current gold size understates the answer: as `n`
+    grows the factors grow with it. Writing `c_arm = arm_sum_p_sq * max(0, rho_arm)` and
+    expanding `model1_margin_variance`,
+
+        Var(n) = [(1 - c_ego) * ego_resid_var + (1 - c_epic) * epic_resid_var] / n
+                 + c_ego * ego_resid_var + c_epic * epic_resid_var
+                 + unl_floor
+
+    so part of the gold term never shrinks. That part is a second floor on top of the
+    unlabelled one. With 37 EPIC-KITCHENS-100 participants `c_epic = rho_epic / 37` and the
+    term is material; `c_ego` is small because Egocentric-10K frames are spread over far more
+    workers, but it is the same model and is not dropped. Both floors are reported:
+    `floor_half_width_pp` keeps the meaning it has everywhere else (unlabelled pool only),
+    `unlabelled_plus_gold_cluster_floor_half_width_pp` is the half-width no amount of
+    labelling gets under.
+
+    Passing `rho_ego=0` with `ego_resid_var` pre-multiplied by a fixed factor holds the
+    Egocentric-10K arm at that factor and makes only the EPIC-KITCHENS-100 one dynamic.
+    """
+    gap = abs(published - point)
+    target_var = (gap / _Z) ** 2
+    c_ego = ego_sum_p_sq * max(0.0, rho_ego)
+    c_epic = epic_sum_p_sq * max(0.0, rho_epic)
+    cluster_floor = c_ego * ego_resid_var + c_epic * epic_resid_var
+    total_floor = unl_floor + cluster_floor
+    floors = {
+        "floor_half_width_pp": _Z * math.sqrt(unl_floor) * 100,
+        "unlabelled_plus_gold_cluster_floor_half_width_pp": _Z * math.sqrt(total_floor) * 100,
+    }
+    if target_var <= total_floor:
+        return {
+            "achievable_by_labelling_alone": False,
+            "reason": (
+                "the unlabelled pool and the non-shrinking gold cluster term together "
+                "contribute more variance than the target allows; no number of gold labels "
+                "reaches it"
+            ),
+            **floors,
+        }
+
+    def variance_at(n: int) -> float:
+        return model1_margin_variance(
+            n,
+            ego_resid_var=ego_resid_var,
+            rho_ego=rho_ego,
+            ego_sum_p_sq=ego_sum_p_sq,
+            epic_resid_var=epic_resid_var,
+            rho_epic=rho_epic,
+            epic_sum_p_sq=epic_sum_p_sq,
+            unl_floor=unl_floor,
+        )
+
+    shrinking = (1.0 - c_ego) * ego_resid_var + (1.0 - c_epic) * epic_resid_var
+    needed = max(1, math.ceil(shrinking / (target_var - total_floor)))
+    # The closed form and the variance function are the same algebra; these two loops only
+    # absorb floating-point rounding at an integer boundary, so the answer is the smallest n
+    # whose variance, computed the way the interval computes it, meets the target.
+    while variance_at(needed) > target_var:
+        needed += 1
+    while needed > 1 and variance_at(needed - 1) <= target_var:
+        needed -= 1
+    return {
+        "achievable_by_labelling_alone": True,
+        "gold_per_arm": int(needed),
+        "ego_deff_gold_at_gold_per_arm": gold_cluster_factor(needed, ego_sum_p_sq, rho_ego),
+        "epic_deff_gold_at_gold_per_arm": gold_cluster_factor(needed, epic_sum_p_sq, rho_epic),
+        **floors,
+    }
+
+
 def _load_jsonl_responses(path: Path) -> list[JudgeResponse]:
     out: list[JudgeResponse] = []
     for line in path.read_text().splitlines():
@@ -319,13 +444,22 @@ def _evaluation_cluster_sensitivity(raw_clustering: dict[str, Any]) -> dict[str,
                 var_epic_m1 = deff_epic_gold * (v_res_epic / n_epic) + deff_epic_unl * v_unl_epic
                 var_m1 = var_ego_m1 + var_epic_m1
                 ci_m1 = _ci_from_se(margin_pt, math.sqrt(var_m1))
-                # Sizing under Model 1 holds cluster-inflated unlabelled floor fixed and inflates
-                # each arm's gold residual variance by its cluster factor at current n.
-                m1_sizing = _gold_needed_to_exclude(
+                # Sizing under Model 1. Both unlabelled factors are held at their current values
+                # (the judged pools do not grow with labelling); the gold factors are not,
+                # because each grows with the number of gold frames drawn
+                # (`_gold_needed_to_exclude_dynamic`). `epic_deff_gold` and
+                # `model1_ego_deff_gold` are those factors at the current n, which is what the
+                # interval `ci_m1` uses.
+                m1_sizing = _gold_needed_to_exclude_dynamic(
                     margin_pt,
                     pub_margin,
-                    deff_ego_gold * v_res_ego + deff_epic_gold * v_res_epic,
-                    deff_ego_unl * v_unl_ego + deff_epic_unl * v_unl_epic,
+                    ego_resid_var=v_res_ego,
+                    rho_ego=rho_ego,
+                    ego_sum_p_sq=ego_sum_p_sq,
+                    epic_resid_var=v_res_epic,
+                    rho_epic=rho_epic,
+                    epic_sum_p_sq=epic_sum_p_sq,
+                    unl_floor=deff_ego_unl * v_unl_ego + deff_epic_unl * v_unl_epic,
                 )
                 epic_grid.append(
                     {
@@ -335,6 +469,9 @@ def _evaluation_cluster_sensitivity(raw_clustering: dict[str, Any]) -> dict[str,
                         "epic_deff_unl": deff_epic_unl,
                         "margin_ci_pp": ci_m1,
                         "published_inside_ci": bool(ci_m1["lo"] <= pub_margin * 100.0 <= ci_m1["hi"]),
+                        "unlabelled_plus_gold_cluster_floor_half_width_pp": m1_sizing[
+                            "unlabelled_plus_gold_cluster_floor_half_width_pp"
+                        ],
                         "gold_per_arm_to_exclude_published": m1_sizing,
                     }
                 )

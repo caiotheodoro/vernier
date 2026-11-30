@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite the paper."
+message: "If you use this work, please cite the paper. The work began, and was first published, on 2026-09-05; date-released is the date of the version named below."
 title: "When a Model Judge Certifies a Dataset: Asymmetric Over-Calling, Worker Clustering, and Unresolved Margins in Egocentric-10K"
 type: article
 authors:
@@ -15,11 +15,21 @@ authors:
     given-names: Matheus
     affiliation: "Avenza Labs"
     orcid: "https://orcid.org/0009-0001-4061-4117"
-date-released: 2026-09-05
+version: "paper-v2.1"
+date-released: 2026-11-30
+# The DOI below is the deposit of paper-v2.0 (docs/DECISIONS.md D096). paper-v2.1 has no
+# deposit yet; when it has one, this field and `url` take its version DOI.
 doi: 10.5281/zenodo.24481860
 url: "https://doi.org/10.5281/zenodo.24481860"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24453956
+    description: "All versions of the paper (Zenodo concept DOI); resolves to the latest deposit."
+  - type: doi
+    value: 10.5281/zenodo.24481860
+    description: "paper-v2.0, deposited 2026-11-23."
 repository-code: "https://github.com/caiotheodoro/vernier"
-license: Apache-2.0
+license: CC-BY-4.0
 keywords:
   - dataset auditing
   - LLM-as-judge
@@ -31,5 +41,7 @@ abstract: >-
   An audit of a commercial egocentric video dataset's VLM-derived quality claim:
   asymmetric judge over-calling against 153 single-rater gold frames, worker and
   factory clustering design effects on raw-corpus draws, and gold-corrected
-  comparative margins against EPIC-KITCHENS-100. The code and data are
-  Apache-2.0, the paper CC BY 4.0.
+  comparative margins against EPIC-KITCHENS-100. Work begun and first published
+  on 2026-09-05; paper-v2.0 is of 2026-11-23 and paper-v2.1 of 2026-11-30. The
+  paper, which this file describes, is CC BY 4.0; the code and data in the
+  repository are Apache-2.0.

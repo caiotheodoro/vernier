@@ -5,25 +5,25 @@
     "hand_count": {
       "ac1": 0.8757234236978373,
       "ac1_ci": {
-        "lo": 0.7312712199202603,
+        "lo": 0.725085901702189,
         "hi": 1.0,
         "method": "iid",
         "clusters": null,
         "B": null
       },
-      "kappa": 0.8549723756906079,
+      "kappa": 0.8479880774962741,
       "n_pairs": 34
     },
     "manipulation": {
       "ac1": 0.8994082840236687,
       "ac1_ci": {
-        "lo": 0.753694581280788,
+        "lo": 0.7433962264150943,
         "hi": 1.0,
         "method": "iid",
         "clusters": null,
         "B": null
       },
-      "kappa": 0.86,
+      "kappa": 0.8583333333333333,
       "n_pairs": 34
     }
   },
@@ -88,15 +88,15 @@
           "n": 200
         },
         "ppi": {
-          "value": 0.9243309002433091,
+          "value": 0.924330900243309,
           "ci": {
-            "lo": 0.8694973498092761,
-            "hi": 0.9791644506773421,
+            "lo": 0.869497349809276,
+            "hi": 0.979164450677342,
             "level": 0.95
           },
           "n_gold": 63,
           "n_unlabelled": 137,
-          "rectifier": 1.1102230246251565e-16,
+          "rectifier": -9.992007221626409e-16,
           "method": "ppi++",
           "clustered": false,
           "cluster_by": null,
@@ -122,7 +122,7 @@
           },
           "n_gold": 63,
           "n_unlabelled": 137,
-          "rectifier": 0.0,
+          "rectifier": 6.661338147750939e-16,
           "method": "ppi++",
           "clustered": false,
           "cluster_by": null,
@@ -150,7 +150,7 @@
           },
           "n_gold": 30,
           "n_unlabelled": 170,
-          "rectifier": 0.0,
+          "rectifier": -2.220446049250313e-16,
           "method": "ppi++",
           "clustered": false,
           "cluster_by": null,
@@ -176,7 +176,7 @@
           },
           "n_gold": 30,
           "n_unlabelled": 170,
-          "rectifier": -1.1102230246251565e-16,
+          "rectifier": 0.0,
           "method": "ppi++",
           "clustered": false,
           "cluster_by": null,
@@ -198,13 +198,13 @@
         "ppi": {
           "value": 0.8941798941798943,
           "ci": {
-            "lo": 0.8326193992440695,
-            "hi": 0.9557403891157191,
+            "lo": 0.8326193992440694,
+            "hi": 0.9557403891157192,
             "level": 0.95
           },
           "n_gold": 60,
           "n_unlabelled": 140,
-          "rectifier": 1.1102230246251565e-16,
+          "rectifier": -1.6653345369377348e-15,
           "method": "ppi++",
           "clustered": false,
           "cluster_by": null,
@@ -230,7 +230,7 @@
           },
           "n_gold": 60,
           "n_unlabelled": 140,
-          "rectifier": 0.20000000000000018,
+          "rectifier": 0.1999999999999995,
           "method": "ppi++",
           "clustered": false,
           "cluster_by": null,
@@ -246,7 +246,7 @@
       "task": "hand_count",
       "subset": "G200-primary-labelled",
       "confidence_kind": "logprob",
-      "ece": 0.10432995753896097,
+      "ece": 0.10432995753896075,
       "bins": [
         {
           "lo": 0.0,
@@ -315,7 +315,7 @@
           "lo": 0.9,
           "hi": 1.0,
           "n": 152,
-          "mean_conf": 0.9978259476999536,
+          "mean_conf": 0.9978259476999534,
           "accuracy": 0.8947368421052632
         }
       ],
@@ -323,85 +323,253 @@
       "n": 153
     },
     "manipulation": {
+      "status": "retracted_logprob_overwrite",
+      "why_absent": "Qwen3VLJudge stored hc_logprob in the shared confidence slot on all ok frames (D097); manipulation ECE cannot be computed from committed P0b responses.",
+      "n": 0,
       "judge": "qwen3-vl",
       "task": "manipulation",
-      "subset": "G200-primary-labelled",
-      "confidence_kind": "logprob",
-      "ece": 0.0781861666892878,
-      "bins": [
-        {
-          "lo": 0.0,
-          "hi": 0.1,
-          "n": 0,
-          "mean_conf": null,
-          "accuracy": null
+      "subset": "G200-primary-labelled"
+    }
+  },
+  "vendor_agreement_and_h5": {
+    "judge": "gemini-2.5-flash",
+    "status": "post_hoc",
+    "source": "space/public/data/frames.json#g, loaded as scripts/margin_analysis.py loads it",
+    "n_primary": 153,
+    "n_with_vendor_label": 153,
+    "agreement": {
+      "hand_count": {
+        "n": 153,
+        "ac1": 0.8399372302863868,
+        "ac1_ci": {
+          "lo": 0.7649317336266422,
+          "hi": 0.9052109006701591,
+          "method": "iid",
+          "clusters": null,
+          "B": null
         },
-        {
-          "lo": 0.1,
-          "hi": 0.2,
-          "n": 0,
-          "mean_conf": null,
-          "accuracy": null
+        "kappa": 0.7785639623703465,
+        "raw_agreement": 0.8823529411764706
+      },
+      "manipulation": {
+        "n": 153,
+        "ac1": 0.866367209432903,
+        "ac1_ci": {
+          "lo": 0.789069423929099,
+          "hi": 0.9306319070558231,
+          "method": "iid",
+          "clusters": null,
+          "B": null
         },
-        {
-          "lo": 0.2,
-          "hi": 0.30000000000000004,
-          "n": 0,
-          "mean_conf": null,
-          "accuracy": null
+        "kappa": 0.7104622871046229,
+        "raw_agreement": 0.9084967320261438
+      },
+      "hand_ge1": {
+        "n": 153,
+        "ac1": 0.9243510506798517,
+        "ac1_ci": {
+          "lo": 0.8691301000769823,
+          "hi": 0.96823914058851,
+          "method": "iid",
+          "clusters": null,
+          "B": null
         },
-        {
-          "lo": 0.30000000000000004,
-          "hi": 0.4,
-          "n": 0,
-          "mean_conf": null,
-          "accuracy": null
-        },
-        {
-          "lo": 0.4,
-          "hi": 0.5,
-          "n": 0,
-          "mean_conf": null,
-          "accuracy": null
-        },
-        {
-          "lo": 0.5,
-          "hi": 0.6000000000000001,
-          "n": 0,
-          "mean_conf": null,
-          "accuracy": null
-        },
-        {
-          "lo": 0.6000000000000001,
-          "hi": 0.7000000000000001,
-          "n": 0,
-          "mean_conf": null,
-          "accuracy": null
-        },
-        {
-          "lo": 0.7000000000000001,
-          "hi": 0.8,
-          "n": 1,
-          "mean_conf": 0.7070605469319159,
-          "accuracy": 1.0
-        },
-        {
-          "lo": 0.8,
-          "hi": 0.9,
-          "n": 0,
-          "mean_conf": null,
-          "accuracy": null
-        },
-        {
-          "lo": 0.9,
-          "hi": 1.0,
-          "n": 152,
-          "mean_conf": 0.9978259476999536,
-          "accuracy": 0.9210526315789473
+        "kappa": 0.7375643224699829,
+        "raw_agreement": 0.9411764705882353
+      }
+    },
+    "H5": {
+      "task": "manipulation",
+      "egocentric": {
+        "n": 63,
+        "n_errors": 7,
+        "error_rate": 0.1111111111111111,
+        "error_rate_wilson_ci": {
+          "lo": 0.05487548662383722,
+          "hi": 0.21204655750082524,
+          "level": 0.95
         }
-      ],
-      "note": "empty bins are reported as empty, never merged away",
-      "n": 153
+      },
+      "epic_kitchens": {
+        "n": 60,
+        "n_errors": 3,
+        "error_rate": 0.05,
+        "error_rate_wilson_ci": {
+          "lo": 0.01714950216439568,
+          "hi": 0.1370051647634852,
+          "level": 0.95
+        }
+      },
+      "diff_pp": -6.11111111111111,
+      "diff_ci_pp": {
+        "lo": -16.72577999239888,
+        "hi": 4.248591663097659,
+        "level": 0.95,
+        "method": "newcombe-hybrid-score"
+      },
+      "diff_is": "epic_kitchens minus egocentric, the sign convention of H5 above",
+      "epic_kitchens_higher": false,
+      "holds": false
+    }
+  },
+  "h6_a8_baseline": {
+    "red_team_entry": "docs/RED-TEAM.md A8",
+    "source": "data/rung1_distillation.json",
+    "backbone": "facebook/dinov2-small",
+    "retrained": false,
+    "teacher_fidelity_holdout": {
+      "reference": "gemini-2.5-flash P0b, stored labels (data/rung1_stored_labels.json)",
+      "n_stored_label_pool": 29400,
+      "n_train": 600,
+      "n_holdout": 150,
+      "train_class_counts": {
+        "0": 89,
+        "1": 173,
+        "2": 338
+      },
+      "constant_predictor_class": 2,
+      "constant_predictor_rule": "majority class of the training labels",
+      "committed_raw_fidelity": 0.6933333333333334,
+      "hand_count_ternary": {
+        "n": 150,
+        "raw_agreement": 0.6933333333333334,
+        "ac1": 0.5816343544890937,
+        "kappa": 0.42686269623722906,
+        "per_class": {
+          "0": {
+            "n_reference": 21,
+            "n_predicted": 13,
+            "n_correct": 11,
+            "accuracy": 0.5238095238095238
+          },
+          "1": {
+            "n_reference": 39,
+            "n_predicted": 42,
+            "n_correct": 20,
+            "accuracy": 0.5128205128205128
+          },
+          "2": {
+            "n_reference": 90,
+            "n_predicted": 95,
+            "n_correct": 73,
+            "accuracy": 0.8111111111111111
+          }
+        },
+        "constant_baseline": {
+          "always_answers": "2",
+          "raw_agreement": 0.6,
+          "ac1": 0.5185942953423998,
+          "kappa": 0.0
+        },
+        "raw_agreement_minus_constant_baseline": 0.09333333333333338,
+        "beats_constant_baseline": true
+      },
+      "hand_ge1": {
+        "n": 150,
+        "raw_agreement": 0.92,
+        "ac1": 0.8998776282122594,
+        "kappa": 0.6047430830039529,
+        "per_class": {
+          "False": {
+            "n_reference": 21,
+            "n_predicted": 13,
+            "n_correct": 11,
+            "accuracy": 0.5238095238095238
+          },
+          "True": {
+            "n_reference": 129,
+            "n_predicted": 137,
+            "n_correct": 127,
+            "accuracy": 0.9844961240310077
+          }
+        },
+        "constant_baseline": {
+          "always_answers": "True",
+          "raw_agreement": 0.86,
+          "ac1": 0.8390434582662682,
+          "kappa": 0.0
+        },
+        "raw_agreement_minus_constant_baseline": 0.06000000000000005,
+        "beats_constant_baseline": true
+      },
+      "probe": {
+        "status": "reproduced",
+        "predictions_ref": "data/h6_a8_predictions.json",
+        "probe_sha256": "16228c13a74f0bb6a1f24d9dfba88ad6797c42ebe9c596b8ffe1933db877ed41"
+      }
+    },
+    "human_gold_eval_split": {
+      "reference": "human gold, evaluation half of the split the cascade was scored on",
+      "n_gold_at_run_time": 93,
+      "n_calibration": 46,
+      "n_eval": 47,
+      "split_note": "The committed run used the first n_calibration + n_eval primary labels; labels added afterwards (docs/DECISIONS.md D085) are not part of it.",
+      "hand_count_ternary": {
+        "n": 47,
+        "raw_agreement": 0.6808510638297872,
+        "ac1": 0.5574387947269303,
+        "kappa": 0.4341894060995184,
+        "per_class": {
+          "0": {
+            "n_reference": 8,
+            "n_predicted": 6,
+            "n_correct": 4,
+            "accuracy": 0.5
+          },
+          "1": {
+            "n_reference": 9,
+            "n_predicted": 15,
+            "n_correct": 5,
+            "accuracy": 0.5555555555555556
+          },
+          "2": {
+            "n_reference": 30,
+            "n_predicted": 26,
+            "n_correct": 23,
+            "accuracy": 0.7666666666666667
+          }
+        },
+        "constant_baseline": {
+          "always_answers": "2",
+          "raw_agreement": 0.6382978723404256,
+          "ac1": 0.5712944332662643,
+          "kappa": 0.0
+        },
+        "raw_agreement_minus_constant_baseline": 0.04255319148936165,
+        "beats_constant_baseline": true
+      },
+      "hand_ge1": {
+        "n": 47,
+        "raw_agreement": 0.8723404255319149,
+        "ac1": 0.8289872650090965,
+        "kappa": 0.49822064056939497,
+        "per_class": {
+          "False": {
+            "n_reference": 8,
+            "n_predicted": 6,
+            "n_correct": 4,
+            "accuracy": 0.5
+          },
+          "True": {
+            "n_reference": 39,
+            "n_predicted": 41,
+            "n_correct": 37,
+            "accuracy": 0.9487179487179487
+          }
+        },
+        "constant_baseline": {
+          "always_answers": "True",
+          "raw_agreement": 0.8297872340425532,
+          "ac1": 0.7983914209115281,
+          "kappa": 0.0
+        },
+        "raw_agreement_minus_constant_baseline": 0.042553191489361764,
+        "beats_constant_baseline": true
+      },
+      "probe": {
+        "status": "reproduced",
+        "note": "The probe answering every frame, with no abstention. H6's claim is the cascade's floor at coverage, which the committed run found unreachable; this is the unabstained agreement that floor was searched over."
+      }
     }
   }
 }

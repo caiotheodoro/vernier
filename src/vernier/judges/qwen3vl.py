@@ -272,6 +272,14 @@ class Qwen3VLJudge(JudgeAdapter):
         # used for its P7 verbalized confidence, applied here across both calls since either may
         # expose a logprob.
         confidence = _logprob_confidence(hc_logprob if hc_logprob is not None else am_logprob)
+        # That single slot holds one call's signal, so on every frame where the hand-count call
+        # exposed a logprob the manipulation call's was dropped. Each task's own value is kept
+        # here, with no fallback across tasks: a call that exposed nothing is `kind="none"`
+        # rather than borrowing the other call's number.
+        task_confidences = {
+            "hand_count": _logprob_confidence(hc_logprob),
+            "manipulation": _logprob_confidence(am_logprob),
+        }
 
         return JudgeResponse(
             frame_id=frame.frame_id,
@@ -281,6 +289,7 @@ class Qwen3VLJudge(JudgeAdapter):
             hands_visible=hands_visible,
             manipulation=manipulation,
             confidence=confidence,
+            task_confidences=task_confidences,
             raw=f"{hc_raw}\n---\n{am_raw}",
             status=status,
             latency_ms=hc_latency + am_latency,

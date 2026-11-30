@@ -8,13 +8,26 @@ from `data/*.json` (including `data/cluster_posthoc.json`, D091/D092) and
 
 Every table is a `booktabs` `tabular` with no surrounding `table` environment, so the paper
 controls placement, captions and labels.
+
+Figures are generated the same way, as `tikzpicture` bodies (`fig_*.tex`). They plot numbers
+out of the result files and nothing else: no video frame is ever embedded (`docs/ETHICS.md`
+section 4). `macros.tex` carries every figure the prose needs as a `\\vernier...` macro, so a
+number in a sentence is never typed either; it is separate from `provenance.tex` because that
+file changes with every commit and this one only changes when a result does.
+
+Blocks that another script may not have produced yet (`vendor_agreement_and_h5` and
+`h6_a8_baseline` in `data/wave4_analysis.json`, and the whole of `data/inter_rater_v2.json`)
+are optional: absent, their macros and tables are not emitted; present, every expected field
+must resolve or the export fails by name. Nothing is ever filled in with a default.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
 import subprocess
+from collections.abc import Callable, Sequence
 from decimal import ROUND_HALF_EVEN, Decimal
 from pathlib import Path
 from typing import Any
@@ -22,6 +35,7 @@ from typing import Any
 _ROOT = Path(__file__).resolve().parent.parent
 _DATA = _ROOT / "data"
 _OUT = _ROOT / "paper" / "generated"
+_INTER_RATER_V2 = _DATA / "inter_rater_v2.json"
 
 _CORPUS_LABEL = {
     "G200-ego": "Egocentric-10K",
@@ -32,6 +46,8 @@ _CORPUS_LABEL = {
     "epic-kitchens-100": "EPIC-KITCHENS-100",
 }
 _TASK_LABEL = {"hand_count": "$\\geq$1 hand", "manipulation": "active manipulation"}
+_M1_DYNAMIC_FLOOR = "unlabelled_plus_gold_cluster_floor_half_width_pp"
+_M1_SUFFIX = {"low_0.02": "Low", "matched_ego_anova": "Matched", "high_0.10": "High"}
 
 
 def _tex_escape(s: str) -> str:
@@ -52,7 +68,9 @@ def _fmt_p(p: float) -> str:
 
 
 def _load() -> dict[str, Any]:
+    """Every committed result file the paper reads. `r2` is None until R2 has labelled."""
     return {
+        "r2": json.loads(_INTER_RATER_V2.read_text()) if _INTER_RATER_V2.exists() else None,
         "e2": json.loads((_DATA / "e2_full_n10000.json").read_text()),
         "e100k": json.loads((_DATA / "e2_100k_eval.json").read_text()),
         "e5": json.loads((_DATA / "e5_full_n2000.json").read_text()),
@@ -255,6 +273,27 @@ def _design_effect(d: dict[str, Any]) -> str:
     )
 
 
+def _m1_rho_tex(entry: dict[str, Any]) -> str:
+    """The Model 1 row's rho, printed from the file: grid points as typed, the matched one to 3 dp."""
+    if entry["scenario"] == "matched_ego_anova":
+        return f"$\\rho{{=}}\\hat{{\\rho}}_{{\\text{{ego}}}}{{=}}{entry['rho_epic']:.3f}$"
+    return f"$\\rho{{=}}{entry['rho_epic']:.2f}$"
+
+
+def _m1_floor_pp(entry: dict[str, Any]) -> float:
+    """Half-width no amount of gold labelling removes under Model 1.
+
+    Once `scripts/cluster_posthoc.py` sizes Model 1 with a gold design effect that grows with
+    n, the floor includes the gold-cluster term and is reported under its own key; that is the
+    floor the table shows. Before that, only the unlabelled-pool floor exists.
+    """
+    sz = entry["gold_per_arm_to_exclude_published"]
+    for holder in (sz, entry):
+        if _M1_DYNAMIC_FLOOR in holder:
+            return float(holder[_M1_DYNAMIC_FLOOR])
+    return float(sz["floor_half_width_pp"])
+
+
 def _cluster_sensitivity(d: dict[str, Any]) -> str:
     """Post-hoc cluster-sensitivity table for the vendor full-arm EPIC manipulation margin (D092)."""
     m = d["posthoc"]["evaluation_cluster_sensitivity"]["arms"]["vendor_full_arm"][
@@ -269,20 +308,16 @@ def _cluster_sensitivity(d: dict[str, Any]) -> str:
             str(m["iid_gold_per_arm"]["gold_per_arm"]),
         ),
     ]
-    labels = {
-        "low_0.02": "Post hoc M1: worker-scaled + EPIC $K{=}37$ ($\\rho{=}0.02$)",
-        "matched_ego_anova": "Post hoc M1: worker-scaled + EPIC $K{=}37$ ($\\rho{=}\\hat{\\rho}_{\\text{ego}}{=}0.070$)",
-        "high_0.10": "Post hoc M1: worker-scaled + EPIC $K{=}37$ ($\\rho{=}0.10$)",
-    }
+    k_epic = d["posthoc"]["evaluation_cluster_sensitivity"]["epic_participants_K"]
     for entry in m["model1_epic_k37_grid"]:
         sz = entry["gold_per_arm_to_exclude_published"]
         n_req = str(sz["gold_per_arm"]) if sz["achievable_by_labelling_alone"] else "unachievable"
         rows.append(
             (
-                labels[entry["scenario"]],
+                f"Post hoc M1: worker-scaled + EPIC $K{{=}}{k_epic}$ ({_m1_rho_tex(entry)})",
                 f"[{entry['margin_ci_pp']['lo']:+.2f}, {entry['margin_ci_pp']['hi']:+.2f}]",
                 f"{entry['margin_ci_pp']['se_pp']:.2f}",
-                f"{sz['floor_half_width_pp']:.2f}",
+                f"{_m1_floor_pp(entry):.2f}",
                 n_req,
             )
         )
@@ -300,7 +335,8 @@ def _cluster_sensitivity(d: dict[str, Any]) -> str:
     body = "\n".join(f"{a} & {b} & {c} & {e} & {f} \\\\" for a, b, c, e, f in rows)
     return (
         "\\begin{tabular}{@{}llrrr@{}}\n\\toprule\n"
-        "variance assumption (point $-1.32$\\,pp vs.\\ $+6.62$\\,pp) & 95\\% CI (pp) & SE & floor & $n$/arm \\\\\n"
+        f"variance assumption (point ${m['corrected_margin_pp']:+.2f}$\\,pp vs.\\ "
+        f"${m['published_margin_pp']:+.2f}$\\,pp) & 95\\% CI (pp) & SE & floor & $n$/arm \\\\\n"
         f"\\midrule\n{body}\n\\bottomrule\n\\end{{tabular}}\n"
     )
 
@@ -583,10 +619,618 @@ def _sensitivity(d: dict[str, Any]) -> str:
     )
 
 
-def main() -> int:
-    d = _load()
-    _OUT.mkdir(parents=True, exist_ok=True)
-    tables = {
+# ── optional blocks: resolve by name or fail by name ────────────────────────────────────────
+
+Path_ = tuple[str, ...]
+
+
+def _opt(block: Any, *paths: Path_) -> Any:
+    """First of `paths` that resolves inside `block`, else None. Never invents a value."""
+    for path in paths:
+        cur = block
+        for key in path:
+            if not isinstance(cur, dict) or key not in cur:
+                break
+            cur = cur[key]
+        else:
+            return cur
+    return None
+
+
+def _need(block: Any, what: str, *paths: Path_) -> Any:
+    """`_opt`, but a miss is an error naming the field and every path that was tried."""
+    got = _opt(block, *paths)
+    if got is None:
+        tried = ", ".join("/".join(path) for path in paths)
+        raise KeyError(f"{what}: none of [{tried}] resolves; fix the path here, do not type the number")
+    return got
+
+
+def _signed(x: float, places: int = 2) -> str:
+    """A signed figure that prints correctly in text and in math mode alike."""
+    body = f"{abs(x):.{places}f}"
+    return f"\\ensuremath{{-}}{body}" if x < 0 else f"+{body}"
+
+
+def _macro(name: str, value: object) -> str:
+    if not name.isalpha():
+        raise ValueError(f"TeX macro names are letters only: {name!r}")
+    return f"\\newcommand{{\\vernier{name}}}{{{value}}}\n"
+
+
+_AC1 = (("ac1",), ("gwet_ac1",))
+_AC1_LO = (("ac1_ci", "lo"), ("ci", "lo"), ("ac1_ci_lo",))
+_AC1_HI = (("ac1_ci", "hi"), ("ci", "hi"), ("ac1_ci_hi",))
+_KAPPA = (("kappa",), ("cohen_kappa",))
+_RAW = (("raw_agreement",), ("raw",), ("agreement",))
+_N = (("n",), ("n_frames",), ("n_matched",), ("n_pairs",))
+# The three codings of PREREG-V2 (and of the vendor agreement block), with accepted spellings.
+_CODINGS: tuple[tuple[str, str, str, tuple[Path_, ...]], ...] = (
+    ("Hand", "hand count, ternary", "ternary",
+     (("hand_count_ternary",), ("hand_count",), ("ternary",), ("hands_ternary",))),
+    ("GeOne", "$\\geq$1 hand", "$\\geq$1 hand",
+     (("hand_ge1",), ("hand_count_ge1",), ("ge1_hand",), ("hand_ge1_binary",))),
+    ("Manip", "active manipulation", "manipulation",
+     (("manipulation",), ("active_manipulation",))),
+)
+
+
+def _agreement_macros(prefix: str, block: Any, what: str) -> str:
+    """AC1, its interval, kappa and raw agreement for each coding found under `block`."""
+    out = ""
+    for suffix, _long, _short, paths in _CODINGS:
+        stat = _need(block, f"{what} {suffix}", *paths)
+        out += _macro(f"{prefix}{suffix}AcOne", f"{_need(stat, f'{what} {suffix} ac1', *_AC1):.3f}")
+        out += _macro(f"{prefix}{suffix}AcOneLo", f"{_need(stat, f'{what} {suffix} ac1 lo', *_AC1_LO):.3f}")
+        out += _macro(f"{prefix}{suffix}AcOneHi", f"{_need(stat, f'{what} {suffix} ac1 hi', *_AC1_HI):.3f}")
+        out += _macro(f"{prefix}{suffix}Kappa", f"{_need(stat, f'{what} {suffix} kappa', *_KAPPA):.3f}")
+        out += _macro(f"{prefix}{suffix}Raw", f"{_need(stat, f'{what} {suffix} raw', *_RAW):.3f}")
+    return out
+
+
+def _rate_pct(arm: Any, what: str) -> float:
+    """An error rate in percent, from a fraction or from an explicit percent field."""
+    pct = _opt(arm, ("error_rate_pct",), ("rate_pct",))
+    if pct is not None:
+        return float(pct)
+    return 100 * float(_need(arm, what, ("error_rate",), ("rate",)))
+
+
+def _vendor_macros(v: Any) -> str:
+    """Vendor (`gemini-2.5-flash`) agreement and H5, from `wave4_analysis.json`."""
+    what = "wave4 vendor_agreement_and_h5"
+    agreement = _opt(v, ("agreement",), ("H4",), ("ac1_kappa",))
+    out = _agreement_macros("Vendor", agreement if agreement is not None else v, what)
+    h5 = _need(v, f"{what} H5", ("H5",), ("h5",), ("h5_manipulation_error",), ("manipulation_error_by_corpus",))
+    for suffix, paths in (
+        ("Ego", (("egocentric",), ("G200-ego",), ("egocentric-10k",), ("ego",))),
+        ("Epic", (("epic_kitchens",), ("G200-epic",), ("epic-kitchens-100",), ("epic",))),
+    ):
+        arm = _need(h5, f"{what} H5 {suffix}", *paths)
+        out += _macro(f"Vendor{suffix}Err", f"{_rate_pct(arm, f'{what} H5 {suffix} rate'):.2f}")
+        out += _macro(f"Vendor{suffix}N", _need(arm, f"{what} H5 {suffix} n", *_N))
+        errors = _opt(arm, ("errors",), ("n_errors",), ("n_error",), ("k",))
+        if errors is not None:
+            out += _macro(f"Vendor{suffix}ErrCount", errors)
+    gap = _need(h5, f"{what} H5 gap", ("diff_pp",), ("delta_pp",), ("gap_pp",))
+    out += _macro("VendorHfiveGap", _signed(float(gap)))
+    lo = _opt(h5, ("diff_ci_pp", "lo"), ("delta_ci_pp", "lo"), ("ci_pp", "lo"), ("newcombe_ci_pp", "lo"))
+    hi = _opt(h5, ("diff_ci_pp", "hi"), ("delta_ci_pp", "hi"), ("ci_pp", "hi"), ("newcombe_ci_pp", "hi"))
+    if lo is not None and hi is not None:
+        out += _macro("VendorHfiveGapLo", _signed(float(lo)))
+        out += _macro("VendorHfiveGapHi", _signed(float(hi)))
+    holds = _opt(h5, ("holds",))
+    if holds is not None:
+        out += _macro("VendorHfiveHolds", "holds" if holds else "fails")
+    return out
+
+
+def _hsix_baseline_macros(b: Any) -> str:
+    """RED-TEAM A8 for H6: the probe against the constant majority-class answer.
+
+    Two references, as `scripts/h6_a8_audit.py` writes them: the stored vendor labels the
+    probe was trained to imitate (the holdout its fidelity is measured on) and the human gold
+    evaluation half. The constant baseline is always there. The probe's own chance-corrected
+    figures exist only when its per-frame predictions were reproduced; when they were not,
+    those macros are not defined, so a sentence citing one fails to compile instead of
+    printing a number nobody computed.
+    """
+    what = "wave4 h6_a8_baseline"
+    out = ""
+    for prefix, paths in (
+        ("Hsix", (("teacher_fidelity_holdout",), ("fidelity",))),
+        ("HsixGold", (("human_gold_eval_split",), ("human_gold",))),
+    ):
+        ref = _need(b, f"{what} {prefix}", *paths)
+        coding = _need(ref, f"{what} {prefix} ternary coding", ("hand_count_ternary",), ("hand_count",))
+        const = _need(coding, f"{what} {prefix} constant baseline", ("constant_baseline",), ("majority_baseline",))
+        out += _macro(f"{prefix}Majority", f"{_need(const, f'{what} {prefix} majority', *_RAW, ('accuracy',)):.4f}")
+        out += _macro(f"{prefix}N", _need(coding, f"{what} {prefix} n", *_N))
+        cls = _opt(const, ("always_answers",))
+        if cls is not None and prefix == "Hsix":
+            out += _macro("HsixMajorityClass", cls)
+        # Probe figures: present together or not at all.
+        if _opt(coding, *_AC1) is not None:
+            if prefix != "Hsix":
+                out += _macro(f"{prefix}Raw", f"{_need(coding, f'{what} {prefix} raw', *_RAW):.4f}")
+            out += _macro(f"{prefix}AcOne", f"{_need(coding, f'{what} {prefix} ac1', *_AC1):.3f}")
+            out += _macro(f"{prefix}Kappa", f"{_need(coding, f'{what} {prefix} kappa', *_KAPPA):.3f}")
+            margin = _opt(coding, ("raw_agreement_minus_constant_baseline",))
+            if margin is not None:
+                out += _macro(f"{prefix}OverMajority", _signed(100 * float(margin)))
+    return out
+
+
+def _m1_sizing_macros(d: dict[str, Any]) -> str:
+    """The comparative margin, its intervals, and what each variance model says it would cost."""
+    sens = d["posthoc"]["evaluation_cluster_sensitivity"]
+    m = sens["arms"]["vendor_full_arm"]["egocentric_minus_epic_margin"]["manipulation"]
+    out = _macro("MarginManip", _signed(m["corrected_margin_pp"]))
+    out += _macro("MarginManipPublished", _signed(m["published_margin_pp"]))
+    out += _macro("MarginManipIidLo", _signed(m["iid_ci_pp"]["lo"]))
+    out += _macro("MarginManipIidHi", _signed(m["iid_ci_pp"]["hi"]))
+    out += _macro("EpicParticipants", sens["epic_participants_K"])
+    needed: list[int] = []
+    iid = m["iid_gold_per_arm"]
+    if iid["achievable_by_labelling_alone"]:
+        out += _macro("IidGold", iid["gold_per_arm"])
+        needed.append(int(iid["gold_per_arm"]))
+    for entry in m["model1_epic_k37_grid"]:
+        suffix = _M1_SUFFIX[entry["scenario"]]
+        sz = entry["gold_per_arm_to_exclude_published"]
+        places = 3 if entry["scenario"] == "matched_ego_anova" else 2
+        out += _macro(f"MOneRho{suffix}", f"{entry['rho_epic']:.{places}f}")
+        out += _macro(f"MOneCiLo{suffix}", _signed(entry["margin_ci_pp"]["lo"]))
+        out += _macro(f"MOneCiHi{suffix}", _signed(entry["margin_ci_pp"]["hi"]))
+        out += _macro(f"MOneFloor{suffix}", f"{_m1_floor_pp(entry):.2f}")
+        out += _macro(f"MOneUnlFloor{suffix}", f"{sz['floor_half_width_pp']:.2f}")
+        if sz["achievable_by_labelling_alone"]:
+            out += _macro(f"MOneGold{suffix}", sz["gold_per_arm"])
+            needed.append(int(sz["gold_per_arm"]))
+        else:
+            out += _macro(f"MOneGold{suffix}", "unachievable")
+    m2 = m["model2_direct_deff"]
+    sz2 = m2["gold_per_arm_to_exclude_published"]
+    out += _macro("MTwoDeff", f"{m2['deff_multiplier']:.3f}")
+    out += _macro("MTwoCiLo", _signed(m2["ci_pp"]["lo"]))
+    out += _macro("MTwoCiHi", _signed(m2["ci_pp"]["hi"]))
+    if sz2["achievable_by_labelling_alone"]:
+        out += _macro("MTwoGold", sz2["gold_per_arm"])
+        needed.append(int(sz2["gold_per_arm"]))
+    # Additional labels beyond the gold each arm already holds, across every achievable model.
+    prev = d["margin"]["vendor_full_arm"]["prevalence"]
+    have = [prev[c]["manipulation"]["n_gold"] for c in ("egocentric-10k", "epic-kitchens-100")]
+    if needed:
+        per_arm = [max(0, n - h) for n in (min(needed), max(needed)) for h in have]
+        totals = [sum(max(0, n - h) for h in have) for n in (min(needed), max(needed))]
+        out += _macro("GoldPerArmLo", min(needed))
+        out += _macro("GoldPerArmHi", max(needed))
+        out += _macro("ExtraGoldPerArmLo", min(per_arm))
+        out += _macro("ExtraGoldPerArmHi", max(per_arm))
+        out += _macro("ExtraGoldTotalLo", totals[0])
+        out += _macro("ExtraGoldTotalHi", totals[1])
+    return out
+
+
+def _macros(d: dict[str, Any]) -> str:
+    """Every prose figure that is not provenance, as a macro. Byte-stable across commits."""
+    w, r1 = d["wave4"], d["rung1"]
+    out = "% Generated by scripts/export_paper_tables.py. Do not edit; rerun `make paper-tables`.\n"
+    out += _m1_sizing_macros(d)
+    out += _macro("HsixFidelity", f"{r1['fidelity_vs_gemini_2_5_flash']:.4f}")
+    out += _macro("HsixNTrain", r1["n_train"])
+    out += _macro("HsixNCal", r1["n_calibration_gold"])
+    out += _macro("HsixNEval", r1["n_eval_gold"])
+    out += _macro("HsixNGold", r1["n_calibration_gold"] + r1["n_eval_gold"])
+    hand_ece = _opt(w, ("H7_calibration", "hand_count", "ece"))
+    if hand_ece is not None:
+        out += _macro("HsevenHandEce", f"{hand_ece:.4f}")
+    if "h6_a8_baseline" in w:
+        out += _hsix_baseline_macros(w["h6_a8_baseline"])
+    if "vendor_agreement_and_h5" in w:
+        out += _vendor_macros(w["vendor_agreement_and_h5"])
+    if d.get("r2") is not None:
+        out += _r2_macros(d["r2"])
+    return out
+
+
+# ── figures (numbers only; no frame is ever embedded) ───────────────────────────────────────
+
+
+def _num(x: float) -> str:
+    """A plot coordinate, rounded the same way on every platform."""
+    return _fmt_fixed(float(x), 4)
+
+
+_AXIS_STYLE = (
+    "tick label style={font=\\footnotesize},label style={font=\\footnotesize},"
+    "legend cell align=left,legend style={font=\\footnotesize,draw=none,fill=none},"
+    "major grid style={dotted,gray!40}"
+)
+
+
+def _fig_error_direction(d: dict[str, Any]) -> str:
+    """Over-call against under-call, both judges, both binary tasks, with Wilson intervals.
+
+    One row per judge and task. The dark bar is the rate at which the judge says yes where the
+    rater says no; the open bar is the reverse. The fraction beside each bar is the count.
+    """
+    judges = d["posthoc"]["error_direction_both_judges"]["judges"]
+    n = d["posthoc"]["error_direction_both_judges"]["n_primary"]
+    labels: list[str] = []
+    series: dict[str, list[str]] = {"over": [], "under": []}
+    notes: list[str] = []
+    top = 0.0
+    shift = {"over": "3.6pt", "under": "-3.6pt"}
+    y = 0
+    for jkey, jlabel in (("gemini-2.5-flash", "gemini-2.5-flash"), ("qwen3-vl", "Qwen3-VL")):
+        for tkey, tlabel in (("hand_ge1", "$\\geq$1 hand"), ("manipulation", "manipulation")):
+            y += 1
+            labels.append(f"{jlabel}\\\\{tlabel}")
+            b = judges[jkey]["overall"][tkey]
+            for side in ("over", "under"):
+                wil = b[f"{side}_wilson"]
+                rate, lo, hi = wil["rate_pct"], wil["lo_pct"], wil["hi_pct"]
+                top = max(top, hi)
+                series[side].append(f"({_num(rate)},{y}) += ({_num(hi - rate)},0) -= ({_num(rate - lo)},0)")
+                notes.append(
+                    f"\\node[anchor=west,font=\\scriptsize,yshift={shift[side]}] at "
+                    f"(axis cs:{_num(hi)},{y}) {{{b[side]}/{b[f'at_risk_{side}']}}};"
+                )
+    xmax = 10 * math.ceil((top + 9) / 10)
+    opts = (
+        "xbar,width=0.74\\linewidth,height=7.0cm,bar width=5.2pt,"
+        f"xmin=0,xmax={xmax},ymin=0.45,ymax={y}.55,y dir=reverse,"
+        f"xlabel={{error rate against single-rater gold (\\%, $n={n}$)}},"
+        f"ytick={{{','.join(str(k) for k in range(1, y + 1))}}},"
+        f"yticklabels={{{','.join(labels)}}},yticklabel style={{align=right}},"
+        "ytick style={draw=none},xmajorgrids,axis line style={gray},"
+        "legend style={at={(0.5,1.03)},anchor=south,legend columns=2,column sep=6pt},"
+        "area legend," + _AXIS_STYLE
+    )
+    bar = "error bars/.cd,x dir=both,x explicit,error bar style={black,line width=0.6pt}"
+    rows = [
+        "\\begin{tikzpicture}",
+        "\\begin{axis}[" + opts + "]",
+        f"\\addplot+[xbar,bar shift={shift['over']},draw=black,fill=black!55,mark=none,{bar}] coordinates {{"
+        + " ".join(series["over"]) + "};",
+        "\\addlegendentry{over-call (judge yes, rater no)}",
+        f"\\addplot+[xbar,bar shift={shift['under']},draw=black,fill=white,mark=none,{bar}] coordinates {{"
+        + " ".join(series["under"]) + "};",
+        "\\addlegendentry{under-call (judge no, rater yes)}",
+        *notes,
+        "\\end{axis}",
+        "\\end{tikzpicture}",
+    ]
+    return "\n".join(rows) + "\n"
+
+
+def _fig_design_effect(d: dict[str, Any]) -> str:
+    """Design effect by clustering level, per draw and task, against the iid reference of 1.
+
+    The file carries a point design effect per level and no interval on it, so the bars carry
+    none either. The dotted line is the pre-registered H2 bar, read from the H2 result file.
+    """
+    rc = d["posthoc"]["raw_corpus_clustering"]
+    thresholds = {d["h2u"]["h2_threshold"], d["h2s"]["h2_threshold"]}
+    if len(thresholds) != 1:
+        raise ValueError(f"the two H2 result files disagree on the threshold: {sorted(thresholds)}")
+    h2_bar = thresholds.pop()
+    labels: list[str] = []
+    worker: list[str] = []
+    factory: list[str] = []
+    top = float(h2_bar)
+    x = 0
+    for draw in ("S10k-U", "S10k-S"):
+        for task, name in (
+            ("hand_ge1", "$\\geq$1 hand"),
+            ("hand_eq2", "2 hands"),
+            ("active_manipulation", "manipulation"),
+        ):
+            x += 1
+            t = rc[draw]["tasks"][task]
+            labels.append(f"{draw}\\\\{name}")
+            worker.append(f"({x},{_num(t['worker_deff'])})")
+            factory.append(f"({x},{_num(t['factory_deff'])})")
+            top = max(top, t["worker_deff"], t["factory_deff"])
+    ymax = math.ceil(top + 0.6)
+    left, right = "0.4", f"{x}.6"
+    near = (
+        "nodes near coords,nodes near coords style={black,font=\\scriptsize,fill=white,inner sep=1pt,yshift=1.5pt,"
+        "/pgf/number format/.cd,fixed,fixed zerofill,precision=2}"
+    )
+    opts = (
+        "ybar,width=0.92\\linewidth,height=6.4cm,bar width=9pt,"
+        f"xmin={left},xmax={right},ymin=0,ymax={ymax},"
+        "ylabel={design effect (variance ratio to iid)},"
+        f"xtick={{{','.join(str(k) for k in range(1, x + 1))}}},"
+        f"xticklabels={{{','.join(labels)}}},xticklabel style={{align=center}},"
+        "xtick style={draw=none},ymajorgrids,axis line style={gray},"
+        "legend style={at={(0.5,1.03)},anchor=south,legend columns=2,column sep=6pt},"
+        + _AXIS_STYLE
+    )
+    rows = [
+        "\\begin{tikzpicture}",
+        "\\begin{axis}[" + opts + "]",
+        # Reference rules first, so the value labels sit on top of them.
+        f"\\draw[black,dashed,line width=0.7pt] (axis cs:{left},1) -- (axis cs:{right},1);",
+        f"\\draw[black,densely dotted,line width=0.7pt] (axis cs:{left},{_num(h2_bar)}) -- "
+        f"(axis cs:{right},{_num(h2_bar)});",
+        f"\\addplot+[ybar,area legend,draw=black,fill=white,mark=none,{near}] coordinates {{"
+        + " ".join(worker) + "};",
+        "\\addlegendentry{clustered by worker}",
+        f"\\addplot+[ybar,area legend,draw=black,fill=black!55,mark=none,{near}] coordinates {{"
+        + " ".join(factory) + "};",
+        "\\addlegendentry{clustered by factory}",
+        "\\addlegendimage{line legend,black,dashed,line width=0.7pt}",
+        "\\addlegendentry{iid reference (deff $=1$)}",
+        "\\addlegendimage{line legend,black,densely dotted,line width=0.7pt}",
+        f"\\addlegendentry{{pre-registered H2 bar (deff $={h2_bar:g}$)}}",
+        "\\end{axis}",
+        "\\end{tikzpicture}",
+    ]
+    return "\n".join(rows) + "\n"
+
+
+def _fig_margin_cluster(d: dict[str, Any]) -> str:
+    """The manipulation margin against EPIC under each variance assumption, as a forest.
+
+    Same point estimate on every row; only the interval widens. The solid rule is no lead, the
+    dashed rule is the published lead.
+    """
+    sens = d["posthoc"]["evaluation_cluster_sensitivity"]
+    m = sens["arms"]["vendor_full_arm"]["egocentric_minus_epic_margin"]["manipulation"]
+    point, published = m["corrected_margin_pp"], m["published_margin_pp"]
+    k_epic = sens["epic_participants_K"]
+    intervals: list[tuple[str, float, float]] = [
+        ("registered iid PPI++", m["iid_ci_pp"]["lo"], m["iid_ci_pp"]["hi"])
+    ]
+    for entry in m["model1_epic_k37_grid"]:
+        intervals.append(
+            (f"M1 ($K{{=}}{k_epic}$) {_m1_rho_tex(entry)}", entry["margin_ci_pp"]["lo"], entry["margin_ci_pp"]["hi"])
+        )
+    m2 = m["model2_direct_deff"]
+    intervals.append(
+        (f"M2 worker-level deff $={m2['deff_multiplier']:.3f}$", m2["ci_pp"]["lo"], m2["ci_pp"]["hi"])
+    )
+    coords = " ".join(
+        f"({_num(point)},{y}) += ({_num(hi - point)},0) -= ({_num(point - lo)},0)"
+        for y, (_label, lo, hi) in enumerate(intervals, 1)
+    )
+    n_rows = len(intervals)
+    xmin = 2 * math.floor((min(lo for _l, lo, _h in intervals) - 1) / 2)
+    xmax = 2 * math.ceil((max(max(hi for _l, _lo, hi in intervals), published) + 4) / 2)
+    opts = (
+        "width=0.70\\linewidth,height=5.6cm,clip=false,"
+        f"xmin={xmin},xmax={xmax},ymin=0.4,ymax={n_rows}.6,y dir=reverse,"
+        "xlabel={Egocentric-10K minus EPIC-KITCHENS-100, active manipulation (pp)},"
+        f"ytick={{{','.join(str(k) for k in range(1, n_rows + 1))}}},"
+        f"yticklabels={{{','.join(label for label, _lo, _hi in intervals)}}},"
+        "ytick style={draw=none},xmajorgrids,axis line style={gray}," + _AXIS_STYLE
+    )
+    rows = [
+        "\\begin{tikzpicture}",
+        "\\begin{axis}[" + opts + "]",
+        f"\\draw[black,line width=0.6pt] (axis cs:0,0.4) -- (axis cs:0,{n_rows}.6);",
+        f"\\draw[black,dashed,line width=0.7pt] (axis cs:{_num(published)},0.4) -- "
+        f"(axis cs:{_num(published)},{n_rows}.6);",
+        "\\node[anchor=south west,font=\\scriptsize,inner sep=2pt] at (axis cs:0,0.4) {no lead};",
+        f"\\node[anchor=south west,font=\\scriptsize,inner sep=2pt] at (axis cs:{_num(published)},0.4) "
+        f"{{published ${published:+.2f}$\\,pp}};",
+        "\\addplot+[only marks,mark=*,mark size=2.2pt,black,mark options={fill=black},"
+        "error bars/.cd,x dir=both,x explicit,error bar style={black,line width=0.8pt},"
+        "error mark options={black,rotate=90,mark size=3pt}] coordinates {" + coords + "};",
+        f"\\node[anchor=south east,font=\\scriptsize,inner sep=2pt] at (axis cs:{_num(point)},0.4) "
+        f"{{corrected ${point:+.2f}$\\,pp}};",
+        "\\end{axis}",
+        "\\end{tikzpicture}",
+    ]
+    return "\n".join(rows) + "\n"
+
+
+# ── second rater (PREREG-V2); emitted only once data/inter_rater_v2.json exists ─────────────
+
+_R2_INTER = (("R2_G1",), ("inter_rater",), ("inter_rater_agreement",), ("agreement",), ("R2-G1",), ("r2_g1",))
+_R2_GATE = (
+    ("R2_G1", "decidability_gate_passed"), ("decidability_gate_passed",), ("inter_rater", "decidability_gate_passed"),
+    ("R2-G1", "decidability_gate_passed"), ("r2_g1", "decidability_gate_passed"),
+)
+_R2_SUBSET_LABEL = {
+    "G200-ego": "Egocentric-10K", "G200-epic": "EPIC-KITCHENS-100", "G200-ego4d": "Ego4D",
+    "egocentric-10k": "Egocentric-10K", "epic-kitchens-100": "EPIC-KITCHENS-100", "ego4d": "Ego4D",
+}
+_R2_JUDGES = (
+    ("gemini-2.5-flash", "gemini-2.5-flash", (("gemini-2.5-flash",), ("gemini",), ("vendor",))),
+    ("qwen3-vl", "Qwen3-VL", (("qwen3-vl",), ("Qwen3-VL",), ("qwen",), ("open",))),
+)
+_R2_GOLDS = (
+    ("RTwo", "R2 alone", (("against_r2_alone",), ("r2_alone",), ("r2",))),
+    ("ROne", "R1 alone", (("against_r1_alone",), ("r1_alone",), ("r1",))),
+    ("Consensus", "consensus", (("against_consensus",), ("consensus",), ("r1_r2_consensus",))),
+    ("Exact", "R1 = R2 only", (("exact_agreement_subset_descriptive",), ("exact_agreement_subset",))),
+)
+
+
+def _evaluated(block: Any) -> bool:
+    """A block `scripts/inter_rater_v2.py` actually computed, not one it withheld with a reason."""
+    return isinstance(block, dict) and block.get("status", "evaluated") == "evaluated"
+
+
+def _r2_subsets(r2: Any) -> list[tuple[str, Any]]:
+    """(label, block) for the overall comparison, each corpus, and each labelling batch."""
+    inter = _need(r2, "inter_rater_v2 inter-rater block", *_R2_INTER)
+    out: list[tuple[str, Any]] = [("all frames", _need(inter, "inter_rater_v2 overall", ("overall",), ("all",)))]
+    per_corpus = _opt(inter, ("per_corpus",), ("by_corpus",), ("corpora",))
+    for key, block in (per_corpus or {}).items():
+        out.append((_R2_SUBSET_LABEL.get(key, key.replace("_", " ")), block))
+    batches = _opt(inter, ("batches",), ("by_batch",), ("per_batch",))
+    for key, block in (batches or {}).items():
+        # `batches` also carries the batch difference and a note; only agreement tables are rows.
+        if isinstance(block, dict) and all(
+            isinstance(_opt(block, *paths), dict) for _s, _l, _sh, paths in _CODINGS
+        ):
+            out.append((key.replace("_", " "), block))
+    # A subset with no frame in it says why and has no statistic to print.
+    return [(label, block) for label, block in out if _opt(block, *_N) != 0]
+
+
+def _subset_n(block: Any, what: str) -> int:
+    """Matched frames in a subset: stated on the subset, or on its ternary coding."""
+    n = _opt(block, *_N)
+    if n is None:
+        n = _need(_need(block, what, *_CODINGS[0][3]), what, *_N)
+    return int(n)
+
+
+def _r2_macros(r2: Any) -> str:
+    inter = _need(r2, "inter_rater_v2 inter-rater block", *_R2_INTER)
+    if not _evaluated(inter):
+        return ""
+    overall = _need(inter, "inter_rater_v2 overall", ("overall",), ("all",))
+    out = _macro("RtwoN", _subset_n(overall, "inter_rater_v2 overall n"))
+    out += _agreement_macros("Rtwo", overall, "inter_rater_v2 overall")
+    gate = _need({"g": _opt(r2, *_R2_GATE)}, "inter_rater_v2 decidability_gate_passed", ("g",))
+    out += _macro("RtwoGate", "passed" if gate else "failed")
+    return out
+
+
+def _inter_rater_v2(d: dict[str, Any]) -> str | None:
+    """R1 against R2: AC1 with its interval, kappa and raw agreement, per subset and coding.
+
+    None while R2-G1 is not evaluated (a rater has not finished the manifest)."""
+    if not _evaluated(_need(d["r2"], "inter_rater_v2 inter-rater block", *_R2_INTER)):
+        return None
+    rows: list[str] = []
+    for label, block in _r2_subsets(d["r2"]):
+        if rows:
+            rows.append("\\midrule")
+        n = _subset_n(block, f"inter_rater_v2 {label} n")
+        for _suffix, long_name, _short, paths in _CODINGS:
+            what = f"inter_rater_v2 {label} {long_name}"
+            stat = _need(block, what, *paths)
+            rows.append(
+                f"{label} & {n} & {long_name} & {_need(stat, what + ' ac1', *_AC1):.3f} & "
+                f"[{_need(stat, what + ' ac1 lo', *_AC1_LO):.3f}, {_need(stat, what + ' ac1 hi', *_AC1_HI):.3f}] & "
+                f"{_need(stat, what + ' kappa', *_KAPPA):.3f} & {_need(stat, what + ' raw', *_RAW):.3f} \\\\"
+            )
+    body = "\n".join(rows)
+    return (
+        "\\begin{tabular}{@{}lrlrlrr@{}}\n\\toprule\n"
+        "subset & $n$ & coding & AC1 & 95\\% CI & $\\kappa$ & raw \\\\\n"
+        f"\\midrule\n{body}\n\\bottomrule\n\\end{{tabular}}\n"
+    )
+
+
+def _error_direction_v2(d: dict[str, Any]) -> str | None:
+    """Judge error direction against R2 alone and against the R1/R2 consensus subset."""
+    block = _opt(d["r2"], ("R2_G2",), ("error_direction",), ("r2_g2",))
+    if not _evaluated(block):
+        return None
+    rows: list[str] = []
+    for _suffix, gold_label, gold_paths in _R2_GOLDS:
+        gold = _opt(block, *gold_paths)
+        if gold is None or not _evaluated(gold):
+            continue
+        if rows:
+            rows.append("\\midrule")
+        judges = _opt(gold, ("judges",)) or gold
+        gold_label = f"{gold_label} ($n={_need(gold, 'inter_rater_v2 error direction n', *_N)}$)"
+        for _jkey, jlabel, jpaths in _R2_JUDGES:
+            what = f"inter_rater_v2 error direction, {gold_label}, {jlabel}"
+            judge = _need(judges, what, *jpaths)
+            judge = _opt(judge, ("overall",)) or judge
+            for tkey, tlabel in (("hand_ge1", "$\\geq$1 hand"), ("manipulation", "active manipulation")):
+                b = _need(judge, f"{what}, {tkey}", (tkey,))
+                ow, uw = b["over_wilson"], b["under_wilson"]
+                rows.append(
+                    f"{gold_label} & {jlabel} & {tlabel} & {b['over']}/{b['at_risk_over']} & "
+                    f"{ow['rate_pct']:.1f} [{ow['lo_pct']:.1f}, {ow['hi_pct']:.1f}] & "
+                    f"{b['under']}/{b['at_risk_under']} & "
+                    f"{uw['rate_pct']:.1f} [{uw['lo_pct']:.1f}, {uw['hi_pct']:.1f}] \\\\"
+                )
+    if not rows:
+        raise KeyError("inter_rater_v2 R2_G2 is evaluated but no gold source (against_r2_alone, ...) resolves")
+    body = "\n".join(rows)
+    return (
+        "\\begin{tabular}{@{}lllrlrl@{}}\n\\toprule\n"
+        "gold & judge & task & over & rate (95\\% CI) & under & rate (95\\% CI) \\\\\n"
+        f"\\midrule\n{body}\n\\bottomrule\n\\end{{tabular}}\n"
+    )
+
+
+def _ci_cell(block: Any, *paths: Path_) -> str:
+    ci = _opt(block, *paths)
+    if not isinstance(ci, dict) or "lo" not in ci or "hi" not in ci:
+        return "---"
+    return f"[{ci['lo']:+.2f}, {ci['hi']:+.2f}]"
+
+
+def _registered_verdict(b: Any) -> str:
+    """The PREREG-V2 sentence(s) the registered iid interval selects; none is registered for
+    the secondary margin, which prints as a dash."""
+    flags = _opt(b, ("verdict", "registered"))
+    if not isinstance(flags, dict):
+        return "---"
+    held = [name.replace("_", " ") for name, on in flags.items() if on]
+    return "; ".join(held) if held else "---"
+
+
+def _margin_v2_confirmatory(d: dict[str, Any]) -> str | None:
+    """The confirmatory margin (M-V2) per gold source and task, with its registered verdict.
+
+    None when the extension frames have not been labelled, so the block is absent or says so.
+    """
+    conf = _opt(d["r2"], ("M_V2",), ("confirmatory",), ("m_v2",))
+    if not _evaluated(conf):
+        return None
+    by_gold = _opt(conf, ("gold",), ("by_gold",)) or conf
+    rows: list[str] = []
+    for _suffix, gold_label, gold_paths in _R2_GOLDS:
+        gold = _opt(by_gold, *(p for p in gold_paths if not p[0].startswith("against_")))
+        if not _evaluated(gold):
+            continue
+        if rows:
+            rows.append("\\midrule")
+        tasks = _opt(gold, ("tasks",), ("margins",)) or gold
+        for long_name, paths in (
+            ("active manipulation", (("delta_manip",), ("manipulation",))),
+            ("$\\geq$1 hand", (("delta_ge1h",), ("hand_ge1",), ("hand_count",))),
+        ):
+            what = f"inter_rater_v2 confirmatory, {gold_label}, {long_name}"
+            b = _need(tasks, what, *paths)
+            n_arm = _opt(b, ("n_gold",), ("n_gold_per_arm",)) or _opt(gold, ("n_gold",), ("n_gold_per_arm",))
+            if isinstance(n_arm, dict):
+                n_arm = "/".join(str(v) for v in n_arm.values())
+            ivs = _need(b, what + " intervals", ("intervals_pp",))
+            rows.append(
+                f"{gold_label} & {long_name} & {n_arm if n_arm is not None else '---'} & "
+                f"{_need(b, what + ' published margin', ('published_margin_pp',)):+.2f} & "
+                f"{_need(b, what + ' corrected margin', ('delta_pp',), ('corrected_margin_pp',)):+.2f} & "
+                f"{_ci_cell(ivs, ('iid_ppi',))} & "
+                f"{_ci_cell(ivs, ('model1_matched_ego_anova',))} & "
+                f"{_ci_cell(ivs, ('model2_direct_deff',))} & "
+                f"{_registered_verdict(b)} \\\\"
+            )
+    if not rows:
+        return None
+    body = "\n".join(rows)
+    return (
+        "\\begin{tabular}{@{}llrrrllll@{}}\n\\toprule\n"
+        "gold & task & $n$/arm & pub. & corr. & iid 95\\% CI & M1 ($\\hat{\\rho}_{\\text{ego}}$) & M2 & registered verdict \\\\\n"
+        f"\\midrule\n{body}\n\\bottomrule\n\\end{{tabular}}\n"
+    )
+
+
+_R2_BUILDERS: dict[str, Callable[[dict[str, Any]], str | None]] = {
+    "inter_rater_v2": _inter_rater_v2,
+    "error_direction_v2": _error_direction_v2,
+    "margin_v2_confirmatory": _margin_v2_confirmatory,
+}
+
+
+def build_all(d: dict[str, Any]) -> dict[str, str]:
+    """Every generated file except `provenance.tex`, by stem. Pure: same data, same bytes."""
+    files = {
         "replication": _replication(d),
         "error_direction": _error_direction(d),
         "disagreement_tags": _disagreement_tags(d),
@@ -599,17 +1243,42 @@ def main() -> int:
         "ppi_variance": _ppi_variance(d),
         "cluster_detail": _cluster_detail(d),
         "fig_forest": _fig_forest(d),
+        "fig_error_direction": _fig_error_direction(d),
+        "fig_design_effect": _fig_design_effect(d),
+        "fig_margin_cluster": _fig_margin_cluster(d),
         "vendor_prevalence": _vendor_prevalence(d),
         "sensitivity": _sensitivity(d),
+        "macros": _macros(d),
     }
-    for name, tex in tables.items():
-        (_OUT / f"{name}.tex").write_text(tex)
-    (_OUT / "provenance.tex").write_text(_provenance(d))
+    if d.get("r2") is not None:
+        for name, builder in _R2_BUILDERS.items():
+            tex = builder(d)
+            if tex is not None:
+                files[name] = tex
+    return files
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument(
+        "--out", type=Path, default=_OUT,
+        help="directory to write into (default: paper/generated); use a scratch directory to preview",
+    )
+    out: Path = parser.parse_args(argv).out
+    d = _load()
+    out.mkdir(parents=True, exist_ok=True)
+    files = build_all(d)
+    for name, tex in files.items():
+        (out / f"{name}.tex").write_text(tex)
+    (out / "provenance.tex").write_text(_provenance(d))
     # Remove retired run_ledger.tex if present so paper/generated/ holds only active tables.
-    retired = _OUT / "run_ledger.tex"
-    if retired.exists():
-        retired.unlink()
-    print(f"wrote {len(tables) + 1} files to {_OUT.relative_to(_ROOT)}")
+    # An R2 table whose block is not in the data is likewise not left behind from an older run.
+    for stale in ("run_ledger", *(n for n in _R2_BUILDERS if n not in files)):
+        retired = out / f"{stale}.tex"
+        if retired.exists():
+            retired.unlink()
+    shown = out.relative_to(_ROOT) if out.is_relative_to(_ROOT) else out
+    print(f"wrote {len(files) + 1} files to {shown}")
     return 0
 
 

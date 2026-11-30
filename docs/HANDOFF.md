@@ -3,8 +3,78 @@
 The resume point. A fresh session should be able to continue from this file without
 re-deriving anything.
 
-**Last updated: 2026-09-05 — the review pass is closed, the numbers are settled, and the
-article is ready to paste.** Five entries landed today. D076: the blind re-label ran a median of
+**Last updated: 2026-11-30 — paper v2.0 is deposited, `docs/PREREG-V2.md` is frozen, and the
+second rater has not started.** Everything from "Prior header (2026-09-05)" down is the record
+of earlier states and is kept as written. Where it disagrees with this block, this block is
+current.
+
+**Where the work is.**
+
+- **Gold is 153 primary labels by one rater**, not 93: `data/labels/caio/primary.json`, 63 on
+  `G200-ego`, 60 on `G200-epic`, 30 on `G200-ego4d` (the same frames as
+  `data/membership/V2-R2-153.json`). The first 93 are D057/D058; D085 added 60.
+- **D085 moved every headline number, and two later entries corrected the analysis.** The
+  one-directional judge-error finding in the 2026-09-05 header broke at 153 (D085). The
+  gold-labels-needed figure was computed wrong and is restated (D088). The vendor's stored
+  labels are the full-size unlabelled arm (D089). The numbers in the 2026-09-05 header are
+  superseded. Read current ones from `data/wave4_analysis.json`,
+  `data/margin_exploratory.json`, `data/cluster_posthoc.json` and `MEASUREMENT_CARD.json`,
+  never from this file.
+- **The paper is published.** The article is on the author's site (D083); the Hugging Face
+  post was dropped (D084). `paper-v1.0` and `paper-v2.0` are on Zenodo (D090, D096), the
+  second as record 24481860. It has three authors (`CITATION.cff`). The "Next session:
+  publication" plan below is historical: it describes a single-author paper and a Hub
+  article, and neither is the plan any more.
+- **Post-hoc cluster analyses are in** (`data/cluster_posthoc.json`, D091/D092,
+  `make cluster-posthoc`): exact ICCs, factory-level clustering, and cluster-sensitivity
+  bounds on the evaluation arms.
+- **`docs/PREREG-V2.md` is frozen** at revision 2.0.0 by the commit tagged `prereg-v2`
+  (2026-11-30); `docs/PREREG-V2.md.sha256` checks it. It registers three rules and no
+  directional prediction: R2-G1 (inter-rater decidability, AC1 at or above 0.70 on both
+  tasks), R2-G2 (error direction against the second rater and against consensus), and M-V2
+  (the comparative manipulation margin at exactly 120 gold frames on each of `G200-ego` and
+  `G200-epic`). `docs/PRE-REGISTRATION.md` is untouched at revision 1.3.0.
+- **No second-rater label exists.** `data/labels/` holds one rater directory, `caio`.
+- **Result 2 is still the one item that could not be checked** (`MEASUREMENT_CARD.json`,
+  `what_could_not_be_checked`); the verdict is still `NOT_VERIFIED`.
+- **Decisions run D001–D100 as of the Wave V2 integration (D097–D100 appended on 2026-11-30).** The sprint on branch
+  `sprint/v21-v30-refinement` appends from D097; `docs/DECISIONS.md` is the count, not this
+  line.
+
+**What is next, in order.**
+
+1. **The second rater labels the 153 frames, blind.** They read `docs/RUBRIC.md` and nothing
+   else: no R1 labels, no judge output, no paper, no article.
+
+   ```
+   python3 scripts/human_labels_cli.py --rater <r2> --pass primary --frame-manifest data/membership/V2-R2-153.json
+   ```
+
+2. **Optional, for M-V2: both raters label the 117 extension frames**, independently.
+
+   ```
+   python3 scripts/human_labels_cli.py --rater <r2> --pass primary --frame-manifest data/membership/V2-EXTRA-117.json
+   python3 scripts/human_labels_cli.py --rater caio --pass primary --frame-manifest data/membership/V2-EXTRA-117.json
+   ```
+
+3. **The sprint's integration pass**, which does not wait for 1 or 2: regenerate
+   (`make agreement`, `make cluster-posthoc`, `make margin`, `make card`, `make space-data`),
+   write the decision entries for what the sprint changed, rebuild the paper as `paper-v2.1`,
+   `make validate`. `CITATION.cff` and `.zenodo.json` already carry `paper-v2.1` and
+   2026-11-30; nothing is deposited under that version yet, and the DOI in `CITATION.cff` is
+   still v2.0's.
+4. **When the second rater is done:** `make check-label-rules`, then `make inter-rater-v2`
+   (`scripts/inter_rater_v2.py`, added in the same sprint as this header; confirm it is
+   committed before relying on the target), then a decision entry with the R2-G1, R2-G2 and,
+   if step 2 ran, M-V2 verdicts in the wording `docs/PREREG-V2.md` fixes.
+
+**Still owed.** An outside timestamp for either registration (D090: the deposits date the
+paper, not the protocol). A retest at the registered seven-day separation (D076;
+`--min-separation-days` now enforces it in the CLI). Result 2.
+
+**Prior header (2026-09-05) — the review pass is closed, the numbers are settled, and the
+article is ready to paste.** *Historical. Its numbers are the n=93 numbers and its plan is the
+pre-D084 plan.* Five entries landed that day. D076: the blind re-label ran a median of
 2.4 hours after the primary pass, not the ">=7 days" the pre-registration specifies (0 of 34
 pairs met it); the separation is now measured into `data/wave4_analysis.json#retest_separation`
 rather than asserted. D077: D075's control arm was added *after* its labels were written, so the
@@ -44,9 +114,9 @@ README/AGENTS headline promised a distilled instrument that H6 shows does not ex
 corrected. Its third criticism, that the work is underpowered, is accurate and is not a
 reporting defect: the answer is the ~25 frames D079 prices, not more prose.
 
-Decisions now run **D001–D082**.
+Decisions ran **D001–D082** at that header.
 
-## Next session: publication
+## Next session: publication (historical, as planned on 2026-09-05; superseded by D083, D084, D090 and D096)
 
 Three steps. One is the critical path, one follows it, one runs beside it. `docs/private/`
 holds the outreach sequence and the email draft; it is gitignored and is never quoted here or in
@@ -368,7 +438,7 @@ finding.
 | | |
 |---|---|
 | Root | `README.md`, `CONTRACTS.md`, `AGENTS.md`, `Makefile`, `llms.txt`, `pyproject.toml` skeleton, `.env.example`, `.gitignore`, `LICENSE` |
-| Protocol | `PRE-REGISTRATION.md` (rev 1.3.0, **frozen by commit**), `RUBRIC.md` (rev 1.2.0), `METHOD.md` |
+| Protocol | `PRE-REGISTRATION.md` (rev 1.3.0, **frozen by commit**), `PREREG-V2.md` (rev 2.0.0, **frozen by commit**, tag `prereg-v2`), `DESIGN-V2.md` (the draft it was derived from, D095), `RUBRIC.md` (rev 1.2.0), `METHOD.md` |
 | Framing | `README.md`, `methodology.md`, `LINEAGE.md`, `COVERAGE.md`, `ETHICS.md` |
 | Self-criticism | `RED-TEAM.md`, fourteen attacks, opened before any result |
 | Design | `ARCHITECTURE.md`, `CONTRACTS.md` |
@@ -376,7 +446,7 @@ finding.
 | Reproducibility contract | `REPRODUCTION.md` |
 | Survey | `SURVEY.md`, **complete**, verdict PROCEED-narrowed |
 | Upstream facts | `UPSTREAM-FINDINGS.md`, F1–F11, with pinned snapshots in `docs/upstream/` |
-| Decisions | `DECISIONS.md`, D001–D082 |
+| Decisions | `DECISIONS.md`, D001–D100 as of 2026-11-30; the file is the count |
 | Private | `docs/private/`, gitignored: outreach, country brief, email draft, self-audit log |
 | Interface | `src/vernier/` — pydantic models (`models.py`) + all 18 Wave-1 units **implemented, reviewed, committed** |
 | Infra | CI (`.github/workflows/ci.yml`), `make install-hooks`, `scripts/check_eval_parquets.py`, `scripts/power_simulation.py`, `scripts/rubric_pilot_check.py`, `sampling/revisions.py`, `cloud/modal_qwen3vl.py` (deployed, smoke-tested live for text) |
@@ -390,7 +460,7 @@ A live E2 or E5 run now also leaves per-frame records behind, next to its checkp
 per-file negation. Forward-only -- the committed aggregates predate this and have no jsonl.
 `docs/DECISIONS.md` D069.
 
-## The next action, as it stood in Wave 2 (historical; the current one is "Next session: publication" above)
+## The next action, as it stood in Wave 2 (historical; the current one is "What is next, in order" at the top of this file)
 
 **The Qwen3-VL judge is deployed and fully smoke-tested live end to end, image + logprobs
 included — real correct output.** `cloud/modal_qwen3vl.py` is live on Modal

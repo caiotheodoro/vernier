@@ -12,5 +12,6 @@
   "raw": "probably two hands, hard to say",
   "status": "unparseable",
   "latency_ms": 412,
-  "cost_usd": 0.00031
+  "cost_usd": 0.00031,
+  "task_confidences": null
 }

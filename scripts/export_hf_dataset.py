@@ -120,6 +120,23 @@ def _results(card: dict[str, Any]) -> list[dict[str, Any]]:
     ]
 
 
+def _h7_line(ece: dict[str, Any]) -> str:
+    """H7 as the card states it: an ECE for each task that has one, and the retraction (D097)
+    for a task whose own call's logprob was never stored."""
+    measured = [f"{task} ECE {block['ece']:.3f}" for task, block in ece.items() if "ece" in block]
+    retracted = [task for task, block in ece.items() if "ece" not in block]
+    line = (
+        "; ".join(measured)
+        + "; greedy decoding puts ~all confidence in one bin, so this is a weak curve by construction."
+    )
+    if retracted:
+        line += (
+            f" The {' and '.join(retracted)} ECE is retracted: the judge adapter stored only the"
+            " hand-count call's logprob (`DECISIONS.md` D097)."
+        )
+    return line
+
+
 def _pct(x: float) -> str:
     return f"{100 * x:.1f}"
 
@@ -259,8 +276,7 @@ Against human gold (one rater, n = {n_primary} primary labels, rubric v1.2.0):
   (Egocentric, n = {h5["egocentric"]["n"]}) vs {_pct(h5["epic_kitchens"]["error_rate"])}%
   (EPIC-KITCHENS-100, n = {h5["epic_kitchens"]["n"]}). Underpowered by design at this n;
   reported, not concluded.
-- Calibration (H7): ECE {ece["hand_count"]["ece"]:.3f} / {ece["manipulation"]["ece"]:.3f};
-  greedy decoding puts ~all confidence in one bin, so this is a weak curve by construction.
+- Calibration (H7): {_h7_line(ece)}
 - Distillation (H6): DINOv2-small linear probe, teacher fidelity
   {rung1["fidelity_vs_gemini_2_5_flash"]:.3f} vs target 0.90; the 0.80 agreement floor is
   unreachable at 95% confidence on n = {rung1["n_calibration_gold"]} calibration gold.

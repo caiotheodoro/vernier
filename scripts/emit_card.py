@@ -53,12 +53,27 @@ from __future__ import annotations
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from vernier.card import build_card, emit_card, verify_and_exit
+from vernier.agreement.core import build_agreement_result
+from vernier.card import build_card, compute_digest, emit_card, verify_and_exit
+from vernier.estimation.agreement_ci import ac1_bootstrap_ci
 from vernier.estimation.disparity import participant_count_disparity
-from vernier.models import Claim, PrevalenceEstimate, UncheckedItem
+from vernier.labels.store import HumanLabelStore
+from vernier.models import (
+    AgreementResult,
+    Claim,
+    HumanLabel,
+    JudgeResponse,
+    MeasurementCard,
+    PrevalenceEstimate,
+    PromptVariant,
+    UncheckedItem,
+)
+from vernier.sampling.revisions import PINNED_REVISIONS
 
 _ROOT = Path(__file__).resolve().parent.parent
 _E2_RESULTS_PATH = _ROOT / "data" / "e2_full_n10000.json"
@@ -82,6 +97,17 @@ _E2_100K_RESULTS_REF = "data/e2_100k_eval.json"
 _DOMAIN_LABEL = {"G200-ego": "Egocentric-10K", "G200-ego4d": "Ego4D", "G200-epic": "EPIC-KITCHENS-100"}
 _WAVE4_JUDGE = "qwen3-vl"
 _WAVE4_PROMPT_VARIANT = "P0b"
+
+# The card's contract fields (CONTRACTS.md, `MeasurementCard`): judge revisions, prompt
+# variants, intervals. Each is read from the committed artifact that records it.
+_GOLD_JUDGED_DIR = _ROOT / "data" / "gold_judged"
+_STORED_LABELS_PATH = _ROOT / "data" / "rung1_stored_labels.json"
+_FRAMES_PATH = _ROOT / "space" / "public" / "data" / "frames.json"
+_PRIMARY_LABELS_DIR = _ROOT / "data" / "labels" / "caio"
+_VENDOR_JUDGE = "gemini-2.5-flash"
+_EVAL_RELEASE = "builddotai/Egocentric-10K-Evaluation"
+_AGREEMENT_SUBSET = "G200-primary-labelled"
+_AGREEMENT_TASKS = ("hand_count", "manipulation")
 
 # docs/BENCHMARK.md R0 / docs/DECISIONS.md D024's corrected counts.
 _REAL_PARTICIPANT_COUNTS = {
@@ -362,22 +388,30 @@ def _h7_claim() -> Claim:
     the 93 primary human-gold labels. No new judge calls; stated plainly, not silently swapped."""
     wave4 = json.loads(_WAVE4_RESULTS_PATH.read_text())
     calibration = wave4["H7_calibration"]
+    measured = {task: report for task, report in calibration.items() if "ece" in report}
+    retracted = {task: report for task, report in calibration.items() if "ece" not in report}
     top_bin_shares = {
         task: max((b["n"] for b in report["bins"]), default=0) / report["n"] if report["n"] else 0.0
-        for task, report in calibration.items()
+        for task, report in measured.items()
     }
     statement = (
         f"H7 (D060: calibration read from {_WAVE4_JUDGE}'s {_WAVE4_PROMPT_VARIANT} logprob "
         "confidence, a real, disclosed deviation from PRE-REGISTRATION.md's 'P7 only' scoping -- "
         "the retired closed judges needed P7 to expose any confidence at all; this self-hosted "
         "judge exposes it on every call): "
-        + "; ".join(f"{task} ECE={report['ece']:.4f} (n={report['n']})" for task, report in calibration.items())
+        + "; ".join(f"{task} ECE={report['ece']:.4f} (n={report['n']})" for task, report in measured.items())
         + ". Confidence is near-degenerate under greedy decoding (temperature=0, D053): "
         + "; ".join(f"{task} {share:.0%} of frames land in the top [0.9, 1.0] bin" for task, share in top_bin_shares.items())
         + " -- ECE here is measured almost entirely from that one bin, not a real spread across "
         "confidence levels. A real number, not a fabricated one, but a weak calibration curve by "
         "construction, not a limitation of the estimator."
     )
+    for task, report in retracted.items():
+        statement += (
+            f" RETRACTED: {task} ECE ({report['status']}, n={report['n']}). {report['why_absent']} "
+            "The figure an earlier card carried for this task scored the hand-count call's "
+            "confidence against the manipulation answer and measured nothing about it."
+        )
     return Claim(statement=statement, record_type="Calibration", record_ref=f"{_WAVE4_RESULTS_REF}#H7_calibration")
 
 
@@ -506,8 +540,111 @@ def _unmet_claims() -> list[UncheckedItem]:
     ]
 
 
+def _gold_judged() -> list[JudgeResponse]:
+    return [
+        JudgeResponse.model_validate(record)
+        for path in sorted(_GOLD_JUDGED_DIR.glob("*.json"))
+        for record in json.loads(path.read_text())
+    ]
+
+
+def _judge_revisions(judged: list[JudgeResponse], stored_labels: list[dict[str, Any]]) -> dict[str, str]:
+    """Every judge behind a claim on this card, with the revision its own records carry.
+
+    The open judge's revision is the `judge_rev` of the committed gold-set responses. The
+    vendor's judge has no revision this project can name: its labels ship inside the
+    evaluation release, so what is pinned is that release, and the stored records' own
+    statement that the API snapshot was not disclosed is carried through, not replaced.
+    """
+    revisions: dict[str, str] = {}
+    for judge in sorted({r.judge for r in judged}):
+        revs = sorted({r.judge_rev for r in judged if r.judge == judge})
+        revisions[judge] = "; ".join(revs)
+    vendor_revs = sorted({r["judge_rev"] for r in stored_labels if r["judge"] == _VENDOR_JUDGE})
+    revisions[_VENDOR_JUDGE] = (
+        f"stored labels in {_EVAL_RELEASE}@{PINNED_REVISIONS[_EVAL_RELEASE]}; "
+        f"model snapshot: {'; '.join(vendor_revs)}"
+    )
+    return revisions
+
+
+def _prompt_variants(
+    judged: list[JudgeResponse], estimates: list[PrevalenceEstimate]
+) -> tuple[PromptVariant, ...]:
+    """Every prompt variant a claim on this card was measured under, from the artifacts
+    themselves: the replication run, the prompt sweep, the gold-set run and the estimates."""
+    e2 = json.loads(_E2_RESULTS_PATH.read_text())
+    e5 = json.loads(_E5_RESULTS_PATH.read_text())
+    found: set[str] = set(e2["per_variant"])
+    found |= set(e5["hand_count_rates_by_variant"]) | set(e5["manipulation_rates_by_variant"])
+    found |= {r.prompt_variant for r in judged} | {e.prompt_variant for e in estimates}
+    return tuple(sorted(found))  # type: ignore[arg-type]
+
+
+def _vendor_gold_responses(primary: list[HumanLabel]) -> list[JudgeResponse]:
+    """The vendor's stored label for each primary-labelled frame, from the same file and in the
+    same shape `scripts/margin_analysis.py` reads them (`frames.json`, key `g`)."""
+    from margin_analysis import _vendor_response
+
+    frames = {f["id"]: f for f in json.loads(_FRAMES_PATH.read_text())}
+    return [
+        _vendor_response(lab.frame_id, frames[lab.frame_id]["g"]["h"], frames[lab.frame_id]["g"]["m"])
+        for lab in primary
+        if frames.get(lab.frame_id, {}).get("g")
+    ]
+
+
+def _agreement_results(
+    primary: list[HumanLabel], responses_by_judge: dict[str, list[JudgeResponse]]
+) -> list[AgreementResult]:
+    """One `AgreementResult` per judge and task, against the primary human labels.
+
+    The interval is the iid bootstrap on AC1. No evaluation frame carries a cluster id
+    (docs/UPSTREAM-FINDINGS.md F9), so `design_effect` is passed as 1.0, the value an iid
+    interval has against itself, and `_with_contract_fields` then reports it on the card as
+    null: not measured, which is different from measured and equal to one.
+    """
+    return [
+        build_agreement_result(
+            judge,
+            "human-gold",
+            task,
+            _AGREEMENT_SUBSET,
+            primary,
+            responses,
+            ac1_bootstrap_ci(primary, responses, task),
+            1.0,
+        )
+        for judge, responses in responses_by_judge.items()
+        for task in _AGREEMENT_TASKS
+    ]
+
+
+def _with_contract_fields(
+    card: MeasurementCard, prompt_variants: tuple[PromptVariant, ...]
+) -> MeasurementCard:
+    """`build_card` derives prompt variants from the prevalence estimates alone and copies each
+    result's design effect. This sets the full variant list and nulls the design effect of
+    every iid interval, then recomputes the digest over the card as published."""
+    intervals = tuple(
+        interval.model_copy(
+            update={
+                "label": f"{interval.label} (iid bootstrap: a lower bound on width)",
+                "design_effect": None,
+            }
+        )
+        if interval.ci.method == "iid"
+        else interval
+        for interval in card.intervals
+    )
+    updated = card.model_copy(update={"prompt_variants": prompt_variants, "intervals": intervals})
+    return updated.model_copy(update={"content_digest": compute_digest(updated)})
+
+
 def main() -> int:
     ppi_claims, ppi_estimates = _ppi_claims()
+    judged = _gold_judged()
+    primary = HumanLabelStore(_PRIMARY_LABELS_DIR).read_pass("primary")
     card = build_card(
         claims=[
             _h8_claim(),
@@ -546,10 +683,13 @@ def main() -> int:
             "H8 needs no sample at all -- public participant counts only."
         ),
         rubric_rev="1.2.0",
-        judge_revisions={},
-        agreement_results=[],
+        judge_revisions=_judge_revisions(judged, json.loads(_STORED_LABELS_PATH.read_text())),
+        agreement_results=_agreement_results(
+            primary, {_WAVE4_JUDGE: judged, _VENDOR_JUDGE: _vendor_gold_responses(primary)}
+        ),
         prevalence_estimates=ppi_estimates,
     )
+    card = _with_contract_fields(card, _prompt_variants(judged, ppi_estimates))
 
     out_path = Path(__file__).resolve().parent.parent / "MEASUREMENT_CARD.json"
     emit_card(card, out_path)

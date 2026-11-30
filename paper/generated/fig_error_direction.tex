@@ -1,0 +1,16 @@
+\begin{tikzpicture}
+\begin{axis}[xbar,width=0.74\linewidth,height=7.0cm,bar width=5.2pt,xmin=0,xmax=70,ymin=0.45,ymax=4.55,y dir=reverse,xlabel={error rate against single-rater gold (\%, $n=153$)},ytick={1,2,3,4},yticklabels={gemini-2.5-flash\\$\geq$1 hand,gemini-2.5-flash\\manipulation,Qwen3-VL\\$\geq$1 hand,Qwen3-VL\\manipulation},yticklabel style={align=right},ytick style={draw=none},xmajorgrids,axis line style={gray},legend style={at={(0.5,1.03)},anchor=south,legend columns=2,column sep=6pt},area legend,tick label style={font=\footnotesize},label style={font=\footnotesize},legend cell align=left,legend style={font=\footnotesize,draw=none,fill=none},major grid style={dotted,gray!40}]
+\addplot+[xbar,bar shift=3.6pt,draw=black,fill=black!55,mark=none,error bars/.cd,x dir=both,x explicit,error bar style={black,line width=0.6pt}] coordinates {(37.5000,1) += (19.7900,0) -= (16.3406,0) (30.3030,2) += (17.0351,0) -= (12.9275,0) (25.0000,3) += (19.8994,0) -= (13.0006,0) (30.3030,4) += (17.0351,0) -= (12.9275,0)};
+\addlegendentry{over-call (judge yes, rater no)}
+\addplot+[xbar,bar shift=-3.6pt,draw=black,fill=white,mark=none,error bars/.cd,x dir=both,x explicit,error bar style={black,line width=0.6pt}] coordinates {(0.0000,1) += (2.8918,0) -= (0.0000,0) (3.3333,2) += (4.9247,0) -= (2.0296,0) (0.0000,3) += (2.8918,0) -= (0.0000,0) (1.6667,4) += (4.2069,0) -= (1.2084,0)};
+\addlegendentry{under-call (judge no, rater yes)}
+\node[anchor=west,font=\scriptsize,yshift=3.6pt] at (axis cs:57.2900,1) {9/24};
+\node[anchor=west,font=\scriptsize,yshift=-3.6pt] at (axis cs:2.8918,1) {0/129};
+\node[anchor=west,font=\scriptsize,yshift=3.6pt] at (axis cs:47.3381,2) {10/33};
+\node[anchor=west,font=\scriptsize,yshift=-3.6pt] at (axis cs:8.2580,2) {4/120};
+\node[anchor=west,font=\scriptsize,yshift=3.6pt] at (axis cs:44.8994,3) {6/24};
+\node[anchor=west,font=\scriptsize,yshift=-3.6pt] at (axis cs:2.8918,3) {0/129};
+\node[anchor=west,font=\scriptsize,yshift=3.6pt] at (axis cs:47.3381,4) {10/33};
+\node[anchor=west,font=\scriptsize,yshift=-3.6pt] at (axis cs:5.8736,4) {2/120};
+\end{axis}
+\end{tikzpicture}

@@ -269,10 +269,9 @@ export type Stats = {
     };
   };
   confusion: { hands: number[][]; manipulation: number[][]; n: number };
-  calibration: Record<
-    "hand_count" | "manipulation",
-    { ece: number; n: number; confidence_kind: string; bins: CalibrationBin[] }
-  >;
+  // A task is either measured or retracted (D097: the manipulation call's logprob was never
+  // stored, so its ECE cannot be computed from the committed responses).
+  calibration: Record<"hand_count" | "manipulation", Calibration | RetractedCalibration>;
   coverage: Partial<
     Record<Corpus, { hands: [number, number, number]; manipulation: [number, number]; n: number; source: string }>
   >;
@@ -301,4 +300,17 @@ export const SOURCE_DATASET_URL = "https://huggingface.co/datasets/builddotai/Eg
 
 export function repoFile(path: string): string {
   return `${REPO_URL}/blob/main/${path}`;
+}
+
+export interface Calibration {
+  ece: number;
+  n: number;
+  confidence_kind: string;
+  bins: CalibrationBin[];
+}
+
+export interface RetractedCalibration {
+  status: string;
+  why_absent: string;
+  n: number;
 }

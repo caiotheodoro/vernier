@@ -607,10 +607,21 @@ def _confusion(frames: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def _calibration(wave4: dict[str, Any]) -> dict[str, Any]:
-    return {
-        task: {"ece": v["ece"], "n": v["n"], "confidence_kind": v["confidence_kind"], "bins": v["bins"]}
-        for task, v in wave4["H7_calibration"].items()
-    }
+    """H7 per task. A task whose ECE was retracted (D097: the manipulation call's logprob was
+    never stored, so the figure once shown was scored against the hand-count confidence) is
+    passed through as the retraction itself -- status, reason, `n: 0` -- never as an ECE."""
+    out: dict[str, Any] = {}
+    for task, v in wave4["H7_calibration"].items():
+        if "ece" not in v:
+            out[task] = {"status": v["status"], "why_absent": v["why_absent"], "n": v["n"]}
+            continue
+        out[task] = {
+            "ece": v["ece"],
+            "n": v["n"],
+            "confidence_kind": v["confidence_kind"],
+            "bins": v["bins"],
+        }
+    return out
 
 
 def _coverage() -> dict[str, dict[str, Any]]:

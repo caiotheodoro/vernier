@@ -9,13 +9,14 @@
 # path (D039) cannot structurally supply, not just an unwired one.)
 .PHONY: help effective-n survey sample replicate judge human-labels agreement prompt-sweep check-stale-prose hf-dataset hf-model space space-data lock \
         domain-bias distil calibrate probe card validate privacy-gate \
-        test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures margin paper paper-tables install-hooks
+        test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures margin paper paper-tables install-hooks \
+        cluster-posthoc inter-rater-v2
 
 NOT_YET = @echo "not yet implemented -- see docs/HANDOFF.md for which wave lands this" >&2 && exit 1
 PASS ?= primary
 
 help:
-	@grep -E '^[a-z-]+:.*?## .*$$' $(MAKEFILE_LIST) | sed 's/:.*## /\t/'
+	@grep -E '^[a-z0-9-]+:.*?## .*$$' $(MAKEFILE_LIST) | sed 's/:.*## /\t/'
 
 effective-n:   ## H8: participant-count precision disparity per corpus (not ICC-adjusted effective N, D031). No experiment.
 	$(NOT_YET)
@@ -83,13 +84,19 @@ paper-tables:  ## Regenerate the paper's LaTeX tables from the committed result 
 	python3 scripts/export_paper_tables.py
 
 paper: paper-tables  ## Build paper/vernier.pdf with tectonic (not part of validate; needs tectonic)
-	cd paper && SOURCE_DATE_EPOCH=1795392000 tectonic -X compile vernier.tex  # fixed epoch (2026-11-23 00:00 UTC, the \date): the PDF is byte-reproducible from a given source
+	cd paper && SOURCE_DATE_EPOCH=1795996800 tectonic -X compile --keep-logs vernier.tex  # fixed epoch (2026-11-30 00:00 UTC, the \date): the PDF is byte-reproducible from a given source. --keep-logs leaves vernier.log for the overfull-box test (D100)
 
 check-prose-figures: ## Every figure in prose still equals the file that produces it (AGENTS.md rule 2)
 	python3 scripts/check_prose_figures.py
 
 margin: ## EXPLORATORY (D079): gold-corrected margin between corpora, vs the published one
 	python3 scripts/margin_analysis.py
+
+cluster-posthoc: ## Post-hoc cluster analyses (D091/D092): exact ANOVA ICCs, factory clustering, evaluation cluster sensitivity
+	python3 scripts/cluster_posthoc.py
+
+inter-rater-v2: ## docs/PREREG-V2.md R2-G1/R2-G2: inter-rater agreement and error direction against the second rater
+	python3 scripts/inter_rater_v2.py
 
 check-label-rules: ## Report human labels breaking a machine-checkable RUBRIC.md rule (D078)
 	python3 scripts/check_label_rules.py

@@ -1,0 +1,14 @@
+\begin{tikzpicture}
+\begin{axis}[ybar,width=0.92\linewidth,height=6.4cm,bar width=9pt,xmin=0.4,xmax=6.6,ymin=0,ymax=7,ylabel={design effect (variance ratio to iid)},xtick={1,2,3,4,5,6},xticklabels={S10k-U\\$\geq$1 hand,S10k-U\\2 hands,S10k-U\\manipulation,S10k-S\\$\geq$1 hand,S10k-S\\2 hands,S10k-S\\manipulation},xticklabel style={align=center},xtick style={draw=none},ymajorgrids,axis line style={gray},legend style={at={(0.5,1.03)},anchor=south,legend columns=2,column sep=6pt},tick label style={font=\footnotesize},label style={font=\footnotesize},legend cell align=left,legend style={font=\footnotesize,draw=none,fill=none},major grid style={dotted,gray!40}]
+\draw[black,dashed,line width=0.7pt] (axis cs:0.4,1) -- (axis cs:6.6,1);
+\draw[black,densely dotted,line width=0.7pt] (axis cs:0.4,2.0000) -- (axis cs:6.6,2.0000);
+\addplot+[ybar,area legend,draw=black,fill=white,mark=none,nodes near coords,nodes near coords style={black,font=\scriptsize,fill=white,inner sep=1pt,yshift=1.5pt,/pgf/number format/.cd,fixed,fixed zerofill,precision=2}] coordinates {(1,1.2549) (2,1.6227) (3,1.2744) (4,1.3133) (5,1.6550) (6,1.2909)};
+\addlegendentry{clustered by worker}
+\addplot+[ybar,area legend,draw=black,fill=black!55,mark=none,nodes near coords,nodes near coords style={black,font=\scriptsize,fill=white,inner sep=1pt,yshift=1.5pt,/pgf/number format/.cd,fixed,fixed zerofill,precision=2}] coordinates {(1,2.4144) (2,5.6464) (3,2.8472) (4,2.1796) (5,3.9469) (6,3.5632)};
+\addlegendentry{clustered by factory}
+\addlegendimage{line legend,black,dashed,line width=0.7pt}
+\addlegendentry{iid reference (deff $=1$)}
+\addlegendimage{line legend,black,densely dotted,line width=0.7pt}
+\addlegendentry{pre-registered H2 bar (deff $=2$)}
+\end{axis}
+\end{tikzpicture}

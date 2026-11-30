@@ -234,13 +234,22 @@ def test_calibration_equals_wave4_and_keeps_empty_bins(
     committed_stats: dict[str, Any], wave4: dict[str, Any], card: dict[str, Any]
 ) -> None:
     statements = " ".join(c["statement"] for c in card["claims"])
+    measured = 0
     for task in ("hand_count", "manipulation"):
         cal = committed_stats["calibration"][task]
-        assert cal["ece"] == wave4["H7_calibration"][task]["ece"]
-        assert cal["bins"] == wave4["H7_calibration"][task]["bins"]
+        source = wave4["H7_calibration"][task]
+        if "ece" not in source:
+            # D097: a retracted task is published as its retraction, never as a number.
+            assert cal == {"status": source["status"], "why_absent": source["why_absent"], "n": 0}
+            assert "RETRACTED" in statements
+            continue
+        measured += 1
+        assert cal["ece"] == source["ece"]
+        assert cal["bins"] == source["bins"]
         assert len(cal["bins"]) == 10
         assert sum(1 for b in cal["bins"] if b["n"] == 0) == 8
         assert f"{cal['ece']:.4f}" in statements
+    assert measured >= 1  # hand count is always scored against its own call's logprob
 
 
 def test_published_comes_from_the_frozen_preregistration_table(committed_stats: dict[str, Any]) -> None:

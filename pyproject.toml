@@ -5,7 +5,7 @@
 [project]
 name = "vernier"
 version = "0.0.0"
-description = "Putting error bars on a dataset vendor's quality claim, and distilling the judge into an instrument anyone can re-run."
+description = "Putting error bars on a dataset vendor's quality claim: an audit of the judge behind it, re-run with an open-weights model, and a distillation probe published as a negative result."
 requires-python = ">=3.11"
 license = { text = "Apache-2.0" }
 dependencies = [
@@ -14,7 +14,9 @@ dependencies = [
 
 [project.optional-dependencies]
 # probes  -- frozen-feature backbones for the transfer probe
-# distil  -- LoRA training path for the open instrument
+# distil  -- LoRA training path (rung 2 of docs/MODEL_CARD.md); no rung-2 script or artifact
+#            exists in this repository. Rung 1 lives in `probes` below and missed its H6
+#            target (docs/DECISIONS.md D061, D082)
 # space   -- the demo
 judges = [
     # Qwen3-VL-8B-Instruct-FP8 (docs/DECISIONS.md D042), self-hosted via vLLM's

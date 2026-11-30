@@ -51,6 +51,10 @@ _TRANSFORMS: dict[str, _Transform] = {
     "usd2": lambda v: f"{float(v):.2f}",
     "raw_int": lambda v: str(int(v)),
     "ratio4": lambda v: f"{float(v):.4f}",
+    "int_tex": lambda v: f"{int(v):,}".replace(",", "{,}"),
+    # A signed figure as the paper's generated macros print it: usable in text and in math.
+    "signed_pp2": lambda v: (r"\ensuremath{-}" if float(v) < 0 else "+") + f"{abs(float(v)):.2f}",
+    "raw": lambda v: str(v),
 }
 
 
@@ -104,6 +108,14 @@ _ERRDIR = "confusion.error_direction"
 _EPIC_MANIP = "comparisons.egocentric-10k_minus_epic-kitchens-100.manipulation"
 _EPIC_HAND = "comparisons.egocentric-10k_minus_epic-kitchens-100.hand_count"
 _PH_VEND_MANIP = "evaluation_cluster_sensitivity.arms.vendor_full_arm.egocentric_minus_epic_margin.manipulation"
+_A8_HOLDOUT = "h6_a8_baseline.teacher_fidelity_holdout.hand_count_ternary"
+_A8_GOLD = "h6_a8_baseline.human_gold_eval_split.hand_count_ternary"
+_VENDOR = "vendor_agreement_and_h5"
+_M1 = f"{_PH_VEND_MANIP}.model1_epic_k37_grid"
+_M1_FLOOR = "unlabelled_plus_gold_cluster_floor_half_width_pp"
+_M1_SIZING = "gold_per_arm_to_exclude_published"
+_MACROS = "paper/generated/macros.tex"
+_PROVENANCE = "paper/generated/provenance.tex"
 
 _PINS: tuple[tuple[str, str, str, str, str], ...] = (
     # H1, both releases
@@ -153,7 +165,6 @@ _PINS: tuple[tuple[str, str, str, str, str], ...] = (
     (_W, "0.25", _E5, "H3.hand_count_spread_pp", "pp2"),
     (_W, "0.69", _RUNG1, "fidelity_vs_gemini_2_5_flash", "ratio2"),
     (_W, "0.10", _W4, "H7_calibration.hand_count.ece", "ratio2"),
-    (_W, "0.08", _W4, "H7_calibration.manipulation.ece", "ratio2"),
     # the exploratory margin (D079)
     (_W, "6.62", _MARGIN, f"{_EPIC_MANIP}.published_margin_pp", "pp2"),
     (_W, "-1.02", _MARGIN, f"{_EPIC_MANIP}.corrected_margin_pp", "pp2"),
@@ -178,7 +189,6 @@ _PINS: tuple[tuple[str, str, str, str, str], ...] = (
     (_B, "0.25", _E5, "H3.hand_count_spread_pp", "pp2"),
     (_B, "0.6933", _RUNG1, "fidelity_vs_gemini_2_5_flash", "ratio4"),
     (_B, "0.1043", _W4, "H7_calibration.hand_count.ece", "ratio4"),
-    (_B, "0.0782", _W4, "H7_calibration.manipulation.ece", "ratio4"),
     (_B, "-1.02", _MARGIN, f"{_EPIC_MANIP}.corrected_margin_pp", "pp2"),
     (_B, "6.62", _MARGIN, f"{_EPIC_MANIP}.published_margin_pp", "pp2"),
     (_B, "6.05", _MARGIN, f"{_EPIC_HAND}.published_margin_pp", "pp2"),
@@ -231,13 +241,166 @@ _PINS: tuple[tuple[str, str, str, str, str], ...] = (
     (_P, "0.106", _POSTHOC, "raw_corpus_clustering.S10k-U.tasks.hand_eq2.worker_anova.icc", "ratio3"),
     (_P, "4.76", _W4, "H5.egocentric.error_rate", "pct2"),
     (_P, "8.33", _W4, "H5.epic_kitchens.error_rate", "pct2"),
-    (_P, "0.6933", _RUNG1, "fidelity_vs_gemini_2_5_flash", "ratio4"),
-    (_P, "0.1043", _W4, "H7_calibration.hand_count.ece", "ratio4"),
-    (_P, "0.0782", _W4, "H7_calibration.manipulation.ece", "ratio4"),
+    # H6 against a constant answer (D099): the probe's per-class record on the fidelity holdout,
+    # and the stored-label pool it was trained from. The fidelity, the ECE and the rest of this
+    # paragraph are macros, pinned in _MACRO_PINS below.
+    (_P, "73", _W4, f"{_A8_HOLDOUT}.per_class.2.n_correct", "raw_int"),
+    (_P, "90", _W4, f"{_A8_HOLDOUT}.per_class.2.n_reference", "raw_int"),
+    (_P, "20", _W4, f"{_A8_HOLDOUT}.per_class.1.n_correct", "raw_int"),
+    (_P, "39", _W4, f"{_A8_HOLDOUT}.per_class.1.n_reference", "raw_int"),
+    (_P, "11", _W4, f"{_A8_HOLDOUT}.per_class.0.n_correct", "raw_int"),
+    (_P, "21", _W4, f"{_A8_HOLDOUT}.per_class.0.n_reference", "raw_int"),
+    (_P, "29{,}400", _W4, "h6_a8_baseline.teacher_fidelity_holdout.n_stored_label_pool", "int_tex"),
+    (_P, "3.57", _W4, "H5.diff_pp", "pp2"),
+    (_P, "0.67", _POSTHOC, f"{_PH_VEND_MANIP}.iid_gold_per_arm.floor_half_width_pp", "pp2"),
     (_P, "0.32", _E2, "H1b.diff_pp", "pp2"),
     (_P, "1.25", _E5, "H3.manipulation_spread_pp", "pp2"),
     (_P, "0.25", _E5, "H3.hand_count_spread_pp", "pp2"),
 )
+
+
+# ── macro pins ──────────────────────────────────────────────────────────────────────────────
+# (macro name without the `\vernier` prefix, source file, pointer, transform)
+# Since D100 the paper takes its newer prose figures from `paper/generated/macros.tex`, which
+# `scripts/export_paper_tables.py` writes. A macro cannot be mistyped in the prose, but it can
+# be defined from the wrong field, or stop being used. So each macro the paper uses is pinned
+# here to the artifact field it must print, independently of the exporter.
+
+_MACRO_PINS: tuple[tuple[str, str, str, str], ...] = (
+    ("EpicParticipants", _POSTHOC, "evaluation_cluster_sensitivity.epic_participants_K", "raw_int"),
+    ("MOneRhoLow", _POSTHOC, f"{_M1}.0.rho_epic", "ratio2"),
+    ("MOneRhoMatched", _POSTHOC, f"{_M1}.1.rho_epic", "ratio3"),
+    ("MOneRhoHigh", _POSTHOC, f"{_M1}.2.rho_epic", "ratio2"),
+    ("MOneUnlFloorLow", _POSTHOC, f"{_M1}.0.{_M1_SIZING}.floor_half_width_pp", "pp2"),
+    ("MOneUnlFloorHigh", _POSTHOC, f"{_M1}.2.{_M1_SIZING}.floor_half_width_pp", "pp2"),
+    ("MOneFloorLow", _POSTHOC, f"{_M1}.0.{_M1_FLOOR}", "pp2"),
+    ("MOneFloorHigh", _POSTHOC, f"{_M1}.2.{_M1_FLOOR}", "pp2"),
+    ("MOneGoldLow", _POSTHOC, f"{_M1}.0.{_M1_SIZING}.gold_per_arm", "raw_int"),
+    ("MOneGoldHigh", _POSTHOC, f"{_M1}.2.{_M1_SIZING}.gold_per_arm", "raw_int"),
+    ("HsixFidelity", _RUNG1, "fidelity_vs_gemini_2_5_flash", "ratio4"),
+    ("HsixNTrain", _RUNG1, "n_train", "raw_int"),
+    ("HsixNCal", _RUNG1, "n_calibration_gold", "raw_int"),
+    ("HsixNEval", _RUNG1, "n_eval_gold", "raw_int"),
+    ("HsixNGold", _W4, "h6_a8_baseline.human_gold_eval_split.n_gold_at_run_time", "raw_int"),
+    ("HsixN", _W4, f"{_A8_HOLDOUT}.n", "raw_int"),
+    ("HsixMajority", _W4, f"{_A8_HOLDOUT}.constant_baseline.raw_agreement", "ratio4"),
+    ("HsixAcOne", _W4, f"{_A8_HOLDOUT}.ac1", "ratio3"),
+    ("HsixKappa", _W4, f"{_A8_HOLDOUT}.kappa", "ratio3"),
+    ("HsixGoldRaw", _W4, f"{_A8_GOLD}.raw_agreement", "ratio4"),
+    ("HsixGoldMajority", _W4, f"{_A8_GOLD}.constant_baseline.raw_agreement", "ratio4"),
+    ("HsixGoldAcOne", _W4, f"{_A8_GOLD}.ac1", "ratio3"),
+    ("HsixGoldKappa", _W4, f"{_A8_GOLD}.kappa", "ratio3"),
+    ("HsevenHandEce", _W4, "H7_calibration.hand_count.ece", "ratio4"),
+    ("VendorHandAcOne", _W4, f"{_VENDOR}.agreement.hand_count.ac1", "ratio3"),
+    ("VendorHandAcOneLo", _W4, f"{_VENDOR}.agreement.hand_count.ac1_ci.lo", "ratio3"),
+    ("VendorHandAcOneHi", _W4, f"{_VENDOR}.agreement.hand_count.ac1_ci.hi", "ratio3"),
+    ("VendorHandKappa", _W4, f"{_VENDOR}.agreement.hand_count.kappa", "ratio3"),
+    ("VendorManipAcOne", _W4, f"{_VENDOR}.agreement.manipulation.ac1", "ratio3"),
+    ("VendorManipAcOneLo", _W4, f"{_VENDOR}.agreement.manipulation.ac1_ci.lo", "ratio3"),
+    ("VendorManipAcOneHi", _W4, f"{_VENDOR}.agreement.manipulation.ac1_ci.hi", "ratio3"),
+    ("VendorManipKappa", _W4, f"{_VENDOR}.agreement.manipulation.kappa", "ratio3"),
+    ("VendorEgoErr", _W4, f"{_VENDOR}.H5.egocentric.error_rate", "pct2"),
+    ("VendorEgoErrCount", _W4, f"{_VENDOR}.H5.egocentric.n_errors", "raw_int"),
+    ("VendorEgoN", _W4, f"{_VENDOR}.H5.egocentric.n", "raw_int"),
+    ("VendorEpicErr", _W4, f"{_VENDOR}.H5.epic_kitchens.error_rate", "pct2"),
+    ("VendorEpicErrCount", _W4, f"{_VENDOR}.H5.epic_kitchens.n_errors", "raw_int"),
+    ("VendorEpicN", _W4, f"{_VENDOR}.H5.epic_kitchens.n", "raw_int"),
+    ("VendorHfiveGap", _W4, f"{_VENDOR}.H5.diff_pp", "signed_pp2"),
+    ("VendorHfiveGapLo", _W4, f"{_VENDOR}.H5.diff_ci_pp.lo", "signed_pp2"),
+    ("VendorHfiveGapHi", _W4, f"{_VENDOR}.H5.diff_ci_pp.hi", "signed_pp2"),
+    ("NPrimary", _W4, "n_primary", "raw_int"),
+)
+
+# Macros the paper uses that are not one artifact field. Each names what does check it.
+_UNPINNED_MACROS: dict[str, str] = {
+    "GitRev": "provenance: the commit the tables were built from; tests/test_export_paper_tables.py "
+    "checks it is an ancestor of HEAD",
+    "CardDigest": "provenance: MEASUREMENT_CARD.json content_digest, stamped at build time",
+    "NClaims": "provenance: number of claims on the card, stamped at build time",
+    "Verdict": "provenance: the card verdict, stamped at build time",
+    "ExtraGoldPerArmLo": "derived below from the sizing fields and the gold held per arm",
+    "ExtraGoldPerArmHi": "derived below from the sizing fields and the gold held per arm",
+    "ExtraGoldTotalLo": "derived below from the sizing fields and the gold held per arm",
+    "ExtraGoldTotalHi": "derived below from the sizing fields and the gold held per arm",
+    "HsixOverMajority": "derived below: probe raw agreement minus the constant answer's, in points",
+}
+
+_MACRO_DEF = re.compile(r"\\newcommand\{\\vernier([A-Za-z]+)\}\{(.*)\}\s*$")
+_MACRO_USE = re.compile(r"\\vernier([A-Za-z]+)")
+
+
+def _macro_definitions(root: Path = _ROOT) -> dict[str, str]:
+    defined: dict[str, str] = {}
+    for path in (_MACROS, _PROVENANCE):
+        for line in (root / path).read_text().splitlines():
+            match = _MACRO_DEF.match(line.strip())
+            if match:
+                defined[match.group(1)] = match.group(2)
+    return defined
+
+
+def _derived_macros(root: Path = _ROOT) -> dict[str, str]:
+    """The macros that are arithmetic on artifact fields, recomputed here from the artifacts.
+
+    Additional gold = the per-arm sizing under each variance assumption (iid, every Model 1
+    scenario that is reachable, Model 2) minus the gold already held in that arm. The paper's
+    conclusion once gave the total as if it were per arm (D100), which is why this is checked.
+    """
+    manip = _resolve(_POSTHOC, _PH_VEND_MANIP, root)
+    sizing = [int(manip["iid_gold_per_arm"]["gold_per_arm"])]
+    sizing += [
+        int(entry[_M1_SIZING]["gold_per_arm"])
+        for entry in manip["model1_epic_k37_grid"]
+        if entry[_M1_SIZING].get("gold_per_arm") is not None
+    ]
+    sizing.append(int(manip["model2_direct_deff"][_M1_SIZING]["gold_per_arm"]))
+    held = (
+        int(_resolve(_W4, f"{_VENDOR}.H5.egocentric.n", root)),
+        int(_resolve(_W4, f"{_VENDOR}.H5.epic_kitchens.n", root)),
+    )
+    lo, hi = min(sizing), max(sizing)
+    per_arm = [max(0, n - h) for n in (lo, hi) for h in held]
+    holdout = _resolve(_W4, _A8_HOLDOUT, root)
+    over = (float(holdout["raw_agreement"]) - float(holdout["constant_baseline"]["raw_agreement"])) * 100
+    return {
+        "ExtraGoldPerArmLo": str(min(per_arm)),
+        "ExtraGoldPerArmHi": str(max(per_arm)),
+        "ExtraGoldTotalLo": str(sum(max(0, lo - h) for h in held)),
+        "ExtraGoldTotalHi": str(sum(max(0, hi - h) for h in held)),
+        "HsixOverMajority": _TRANSFORMS["signed_pp2"](over),
+    }
+
+
+def _check_macros(errors: list[str], root: Path = _ROOT) -> int:
+    """Every `\\vernier...` macro the paper uses is defined, is pinned (or exempt with a reason),
+    and prints the artifact's value; every pin is still used by the paper."""
+    defined = _macro_definitions(root)
+    used = set(_MACRO_USE.findall((root / _P).read_text()))
+    pinned = {name for name, _, _, _ in _MACRO_PINS}
+    for name in sorted(used - set(defined)):
+        errors.append(f"{_P}: uses \\vernier{name}, which no generated file defines")
+    for name in sorted(used - pinned - set(_UNPINNED_MACROS)):
+        errors.append(
+            f"{_P}: uses \\vernier{name}, which is neither in _MACRO_PINS nor in "
+            f"_UNPINNED_MACROS with a reason"
+        )
+    for name, source, pointer, transform in _MACRO_PINS:
+        expected = _TRANSFORMS[transform](_resolve(source, pointer, root))
+        if name not in defined:
+            errors.append(f"{_MACROS}: \\vernier{name} is pinned but not defined; rerun `make paper-tables`")
+        elif defined[name] != expected:
+            errors.append(
+                f"{_MACROS}: \\vernier{name} prints {defined[name]!r} but {source}#{pointer} "
+                f"reads {expected!r} -- rerun `make paper-tables`, or the exporter reads the wrong field"
+            )
+        if name not in used:
+            errors.append(f"{_P}: \\vernier{name} is pinned but the paper no longer uses it")
+    for name, expected in _derived_macros(root).items():
+        if name in defined and defined[name] != expected:
+            errors.append(
+                f"{_MACROS}: \\vernier{name} prints {defined[name]!r} but the artifacts give {expected!r}"
+            )
+    return len(_MACRO_PINS)
 
 
 def _check_pins(
@@ -307,16 +470,20 @@ def main() -> int:
     errors: list[str] = []
     n_pins = _check_pins(errors)
     n_cells = _check_table_coverage(errors)
+    n_macros = _check_macros(errors)
     for error in errors:
         print(error, file=sys.stderr)
     if errors:
         print(
-            f"\ncheck-prose-figures: {len(errors)} problem(s) across {n_pins} pins "
-            f"and {n_cells} table cells",
+            f"\ncheck-prose-figures: {len(errors)} problem(s) across {n_pins} pins, "
+            f"{n_cells} table cells and {n_macros} paper macros",
             file=sys.stderr,
         )
         return 1
-    print(f"check-prose-figures: {n_pins} pins and {n_cells} table cells agree with their sources")
+    print(
+        f"check-prose-figures: {n_pins} pins, {n_cells} table cells and {n_macros} paper macros "
+        f"agree with their sources"
+    )
     return 0
 
 

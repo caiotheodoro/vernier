@@ -152,20 +152,33 @@ def test_calibration_only_uses_frames_with_real_logprob_confidence() -> None:
     result = _calibration(primary, {"G200-ego": responses})
 
     assert result["hand_count"]["n"] == 2  # f2 excluded (no logprob confidence)
-    assert result["manipulation"]["n"] == 2
     assert result["hand_count"]["judge"] == "qwen3-vl"
     assert result["hand_count"]["confidence_kind"] == "logprob"
+    # D097: the shared slot is the hand-count call's logprob. It is never read as a
+    # manipulation confidence, so with no per-task confidences manipulation is a retraction.
+    assert result["manipulation"]["status"] == "retracted_logprob_overwrite"
+    assert result["manipulation"]["n"] == 0
+    assert "ece" not in result["manipulation"]
+    assert "bins" not in result["manipulation"]
 
 
 def test_calibration_reports_perfect_ece_when_confidence_matches_accuracy_exactly() -> None:
     # 10 frames, all correct, all confidence 1.0 -> the top bin's mean_conf == accuracy == 1.0.
     primary = [_label(f"f{i}", 1, True) for i in range(10)]
-    responses = [_response(f"f{i}", 1, True, confidence=1.0) for i in range(10)]
+    # Per-task confidences (D097), so both tasks are scored against their own call's logprob.
+    certain = Confidence(kind="logprob", value=1.0)
+    responses = [
+        _response(f"f{i}", 1, True, confidence=1.0).model_copy(
+            update={"task_confidences": {"hand_count": certain, "manipulation": certain}}
+        )
+        for i in range(10)
+    ]
 
     result = _calibration(primary, {"G200-ego": responses})
 
     assert result["hand_count"]["ece"] == pytest.approx(0.0)
     assert result["manipulation"]["ece"] == pytest.approx(0.0)
+    assert result["manipulation"]["n"] == 10
 
 
 def _label_at(frame_id: str, pass_: str, when: datetime) -> HumanLabel:

@@ -59,13 +59,13 @@
           "factory_deff_fresh_iid": 2.4143550664120466,
           "factory_width_excess_pct": 55.381950895592965,
           "factory_anova": {
-            "icc": 0.014069547593187839,
+            "icc": 0.01406954759318781,
             "m_bar": 117.51764705882353,
             "m0": 115.84585186562362,
             "m_tilde": 257.9484432876164,
             "cv_cluster_size": 1.0931496886569245,
             "sum_p_sq": 0.02582324990365566,
-            "deff_analytic": 4.615148351830645
+            "deff_analytic": 4.615148351830637
           }
         },
         "hand_eq2": {
@@ -106,13 +106,13 @@
           "factory_deff_fresh_iid": 5.646411473622033,
           "factory_width_excess_pct": 137.62178927072392,
           "factory_anova": {
-            "icc": 0.027880459284923855,
+            "icc": 0.027880459284923827,
             "m_bar": 117.51764705882353,
             "m0": 115.84585186562362,
             "m_tilde": 257.9484432876164,
             "cv_cluster_size": 1.0931496886569245,
             "sum_p_sq": 0.02582324990365566,
-            "deff_analytic": 8.163840611404954
+            "deff_analytic": 8.163840611404947
           }
         },
         "active_manipulation": {
@@ -153,13 +153,13 @@
           "factory_deff_fresh_iid": 2.8472047569139454,
           "factory_width_excess_pct": 68.73662189678757,
           "factory_anova": {
-            "icc": 0.016862312039516866,
+            "icc": 0.01686231203951689,
             "m_bar": 117.51764705882353,
             "m0": 115.84585186562362,
             "m_tilde": 257.9484432876164,
             "cv_cluster_size": 1.0931496886569245,
             "sum_p_sq": 0.02582324990365566,
-            "deff_analytic": 5.33274482878389
+            "deff_analytic": 5.3327448287838966
           }
         }
       }
@@ -219,13 +219,13 @@
           "factory_deff_fresh_iid": 2.1795682257753115,
           "factory_width_excess_pct": 47.633608158010944,
           "factory_anova": {
-            "icc": 0.014375640679318175,
+            "icc": 0.014375640679318163,
             "m_bar": 117.44705882352942,
             "m0": 115.78020014977842,
             "m_tilde": 257.46318741861165,
             "cv_cluster_size": 1.091862524070543,
             "sum_p_sq": 0.025790162017290556,
-            "deff_analytic": 4.686822629802595
+            "deff_analytic": 4.686822629802592
           }
         },
         "hand_eq2": {
@@ -313,13 +313,13 @@
           "factory_deff_fresh_iid": 3.5631545167478818,
           "factory_width_excess_pct": 88.76319865768014,
           "factory_anova": {
-            "icc": 0.016832644485855124,
+            "icc": 0.016832644485855135,
             "m_bar": 117.44705882352942,
             "m0": 115.78020014977842,
             "m_tilde": 257.46318741861165,
             "cv_cluster_size": 1.091862524070543,
             "sum_p_sq": 0.025790162017290556,
-            "deff_analytic": 5.316953657526723
+            "deff_analytic": 5.316953657526725
           }
         }
       }
@@ -341,17 +341,17 @@
             "iid_ci_pct": {
               "lo": 86.40734164679603,
               "hi": 97.02323714209656,
-              "se_pp": 2.708186369504075
+              "se_pp": 2.7081863695040735
             },
             "model1_worker_scaled_ci_pct": {
-              "lo": 86.39741452096466,
-              "hi": 97.03316426792793,
-              "se_pp": 2.713251322691818
+              "lo": 86.39741452096467,
+              "hi": 97.03316426792792,
+              "se_pp": 2.713251322691816
             },
             "model2_direct_deff_ci_pct": {
               "lo": 85.63251950831916,
               "hi": 97.79805928057344,
-              "se_pp": 3.1035110512781108
+              "se_pp": 3.103511051278109
             }
           },
           "manipulation": {
@@ -363,17 +363,17 @@
             "iid_ci_pct": {
               "lo": 76.6535875376966,
               "hi": 92.2111651430367,
-              "se_pp": 3.968842725697074
+              "se_pp": 3.968842725697076
             },
             "model1_worker_scaled_ci_pct": {
-              "lo": 76.63270547508354,
-              "hi": 92.23204720564975,
-              "se_pp": 3.9794970350506005
+              "lo": 76.63270547508353,
+              "hi": 92.23204720564976,
+              "se_pp": 3.979497035050603
             },
             "model2_direct_deff_ci_pct": {
               "lo": 75.59428063820144,
               "hi": 93.27047204253185,
-              "se_pp": 4.509315360832635
+              "se_pp": 4.5093153608326375
             }
           }
         },
@@ -389,20 +389,20 @@
             "iid_gold_per_arm": {
               "achievable_by_labelling_alone": true,
               "gold_per_arm": 2246,
-              "floor_half_width_pp": 0.6618811032969218
+              "floor_half_width_pp": 0.661881103296935
             },
             "model2_direct_deff": {
               "deff_multiplier": 1.3132563110735354,
               "ci_pp": {
-                "lo": -3.3392002557385294,
-                "hi": 12.768267328833694,
-                "se_pp": 4.1091233593132
+                "lo": -3.3392002557385307,
+                "hi": 12.768267328833696,
+                "se_pp": 4.109123359313201
               },
               "published_inside_ci": true,
               "gold_per_arm_to_exclude_published": {
                 "achievable_by_labelling_alone": true,
                 "gold_per_arm": 3285,
-                "floor_half_width_pp": 0.7584985072834202
+                "floor_half_width_pp": 0.7584985072834352
               }
             },
             "model1_epic_k37_grid": [
@@ -412,15 +412,17 @@
                 "epic_deff_gold": 1.0318918918918918,
                 "epic_deff_unl": 6.296756756756757,
                 "margin_ci_pp": {
-                  "lo": -2.4856028389397085,
-                  "hi": 11.914669912034874,
-                  "se_pp": 3.6736064704663196
+                  "lo": -2.4856028389397253,
+                  "hi": 11.91466991203489,
+                  "se_pp": 3.6736064704663276
                 },
                 "published_inside_ci": true,
+                "unlabelled_plus_gold_cluster_floor_half_width_pp": 1.7034302109368582,
                 "gold_per_arm_to_exclude_published": {
                   "achievable_by_labelling_alone": false,
-                  "reason": "the unlabelled pool alone contributes more variance than the target allows; no number of gold labels reaches it without a larger judged pool",
-                  "floor_half_width_pp": 1.4697387887082742
+                  "reason": "the unlabelled pool and the non-shrinking gold cluster term together contribute more variance than the target allows; no number of gold labels reaches it",
+                  "floor_half_width_pp": 1.469738788708356,
+                  "unlabelled_plus_gold_cluster_floor_half_width_pp": 1.7034302109368582
                 }
               },
               {
@@ -429,15 +431,17 @@
                 "epic_deff_gold": 1.0619864763968516,
                 "epic_deff_unl": 11.29500817309745,
                 "margin_ci_pp": {
-                  "lo": -2.6377150402961096,
-                  "hi": 12.066782113391275,
-                  "se_pp": 3.7512161625607874
+                  "lo": -2.6377150402961402,
+                  "hi": 12.066782113391305,
+                  "se_pp": 3.7512161625608034
                 },
                 "published_inside_ci": true,
+                "unlabelled_plus_gold_cluster_floor_half_width_pp": 2.264051695347374,
                 "gold_per_arm_to_exclude_published": {
                   "achievable_by_labelling_alone": false,
-                  "reason": "the unlabelled pool alone contributes more variance than the target allows; no number of gold labels reaches it without a larger judged pool",
-                  "floor_half_width_pp": 1.9351409683621417
+                  "reason": "the unlabelled pool and the non-shrinking gold cluster term together contribute more variance than the target allows; no number of gold labels reaches it",
+                  "floor_half_width_pp": 1.9351409683622607,
+                  "unlabelled_plus_gold_cluster_floor_half_width_pp": 2.264051695347374
                 }
               },
               {
@@ -446,15 +450,17 @@
                 "epic_deff_gold": 1.1594594594594594,
                 "epic_deff_unl": 27.48378378378379,
                 "margin_ci_pp": {
-                  "lo": -3.1101163606528077,
-                  "hi": 12.539183433747974,
-                  "se_pp": 3.9922416732757497
+                  "lo": -3.1101163606528828,
+                  "hi": 12.539183433748047,
+                  "se_pp": 3.992241673275788
                 },
                 "published_inside_ci": true,
+                "unlabelled_plus_gold_cluster_floor_half_width_pp": 3.5114162992107985,
                 "gold_per_arm_to_exclude_published": {
                   "achievable_by_labelling_alone": false,
-                  "reason": "the unlabelled pool alone contributes more variance than the target allows; no number of gold labels reaches it without a larger judged pool",
-                  "floor_half_width_pp": 2.979469209210818
+                  "reason": "the unlabelled pool and the non-shrinking gold cluster term together contribute more variance than the target allows; no number of gold labels reaches it",
+                  "floor_half_width_pp": 2.979469209211014,
+                  "unlabelled_plus_gold_cluster_floor_half_width_pp": 3.5114162992107985
                 }
               }
             ]
@@ -463,27 +469,27 @@
             "published_margin_pp": 6.619999999999992,
             "corrected_margin_pp": -1.3216627752796084,
             "iid_ci_pp": {
-              "lo": -10.784772011486627,
-              "hi": 8.14144646092741,
-              "se_pp": 4.828205676660805
+              "lo": -10.784772011486629,
+              "hi": 8.141446460927412,
+              "se_pp": 4.828205676660806
             },
             "iid_gold_per_arm": {
               "achievable_by_labelling_alone": true,
               "gold_per_arm": 89,
-              "floor_half_width_pp": 0.6746732379524762
+              "floor_half_width_pp": 0.6746732379524902
             },
             "model2_direct_deff": {
               "deff_multiplier": 1.2909024919332928,
               "ci_pp": {
-                "lo": -12.073447814222089,
-                "hi": 9.430122263662872,
-                "se_pp": 5.485705412829618
+                "lo": -12.07344781422209,
+                "hi": 9.430122263662874,
+                "se_pp": 5.485705412829619
               },
               "published_inside_ci": true,
               "gold_per_arm_to_exclude_published": {
                 "achievable_by_labelling_alone": true,
                 "gold_per_arm": 115,
-                "floor_half_width_pp": 0.7665494970974066
+                "floor_half_width_pp": 0.7665494970974225
               }
             },
             "model1_epic_k37_grid": [
@@ -495,13 +501,17 @@
                 "margin_ci_pp": {
                   "lo": -10.941238101444387,
                   "hi": 8.29791255088517,
-                  "se_pp": 4.908036781309637
+                  "se_pp": 4.9080367813096375
                 },
                 "published_inside_ci": true,
+                "unlabelled_plus_gold_cluster_floor_half_width_pp": 1.860226919907417,
                 "gold_per_arm_to_exclude_published": {
                   "achievable_by_labelling_alone": true,
                   "gold_per_arm": 93,
-                  "floor_half_width_pp": 1.5101560293131453
+                  "ego_deff_gold_at_gold_per_arm": 1.0060143075103345,
+                  "epic_deff_gold_at_gold_per_arm": 1.0497297297297297,
+                  "floor_half_width_pp": 1.5101560293131417,
+                  "unlabelled_plus_gold_cluster_floor_half_width_pp": 1.860226919907417
                 }
               },
               {
@@ -510,15 +520,19 @@
                 "epic_deff_gold": 1.112383257367811,
                 "epic_deff_unl": 19.665144727918296,
                 "margin_ci_pp": {
-                  "lo": -11.284141043288853,
-                  "hi": 8.640815492729637,
-                  "se_pp": 5.082990476657736
+                  "lo": -11.28414104328885,
+                  "hi": 8.640815492729633,
+                  "se_pp": 5.082990476657734
                 },
                 "published_inside_ci": true,
+                "unlabelled_plus_gold_cluster_floor_half_width_pp": 3.1959909102744737,
                 "gold_per_arm_to_exclude_published": {
                   "achievable_by_labelling_alone": true,
-                  "gold_per_arm": 102,
-                  "floor_half_width_pp": 2.5853993357392206
+                  "gold_per_arm": 105,
+                  "ego_deff_gold_at_gold_per_arm": 1.006798782402987,
+                  "epic_deff_gold_at_gold_per_arm": 1.1980993011229208,
+                  "floor_half_width_pp": 2.5853993357391953,
+                  "unlabelled_plus_gold_cluster_floor_half_width_pp": 3.1959909102744737
                 }
               },
               {
@@ -527,15 +541,19 @@
                 "epic_deff_gold": 1.1594594594594594,
                 "epic_deff_unl": 27.48378378378379,
                 "margin_ci_pp": {
-                  "lo": -11.479327867831126,
-                  "hi": 8.836002317271909,
-                  "se_pp": 5.182577421153595
+                  "lo": -11.479327867831117,
+                  "hi": 8.8360023172719,
+                  "se_pp": 5.18257742115359
                 },
                 "published_inside_ci": true,
+                "unlabelled_plus_gold_cluster_floor_half_width_pp": 3.763569279383489,
                 "gold_per_arm_to_exclude_published": {
                   "achievable_by_labelling_alone": true,
-                  "gold_per_arm": 109,
-                  "floor_half_width_pp": 3.043000120056234
+                  "gold_per_arm": 113,
+                  "ego_deff_gold_at_gold_per_arm": 1.007321765664755,
+                  "epic_deff_gold_at_gold_per_arm": 1.3027027027027027,
+                  "floor_half_width_pp": 3.043000120056201,
+                  "unlabelled_plus_gold_cluster_floor_half_width_pp": 3.763569279383489
                 }
               }
             ]
@@ -545,24 +563,24 @@
       "open_judge_arm": {
         "egocentric_10k_prevalence": {
           "hand_count": {
-            "point_pct": 92.43309002433091,
+            "point_pct": 92.4330900243309,
             "rho_ego_anova": 0.0388728750285341,
             "deff_max_measured": 1.3132563110735354,
             "model1_ego_deff_gold": 1.0022355522555038,
             "model1_ego_deff_unl": 1.004903792044331,
             "iid_ci_pct": {
               "lo": 86.9497349809276,
-              "hi": 97.91644506773422,
-              "se_pp": 2.797681532240035
+              "hi": 97.9164450677342,
+              "se_pp": 2.7976815322400355
             },
             "model1_worker_scaled_ci_pct": {
               "lo": 86.94092358847402,
-              "hi": 97.9252564601878,
+              "hi": 97.92525646018778,
               "se_pp": 2.802177223244098
             },
             "model2_direct_deff_ci_pct": {
-              "lo": 86.14930794533021,
-              "hi": 98.71687210333162,
+              "lo": 86.1493079453302,
+              "hi": 98.71687210333161,
               "se_pp": 3.2060701770881437
             }
           },
@@ -575,46 +593,46 @@
             "iid_ci_pct": {
               "lo": 77.89957308696617,
               "hi": 92.21183682467424,
-              "se_pp": 3.6511547790167005
+              "se_pp": 3.651154779016702
             },
             "model1_worker_scaled_ci_pct": {
               "lo": 77.8772440397629,
               "hi": 92.2341658718775,
-              "se_pp": 3.6625473593801092
+              "se_pp": 3.6625473593801106
             },
             "model2_direct_deff_ci_pct": {
-              "lo": 76.92505892355653,
-              "hi": 93.18635098808386,
-              "se_pp": 4.148365019151968
+              "lo": 76.92505892355652,
+              "hi": 93.18635098808387,
+              "se_pp": 4.14836501915197
             }
           }
         },
         "egocentric_minus_epic_margin": {
           "hand_count": {
             "published_margin_pp": 6.05,
-            "corrected_margin_pp": 3.015100606341481,
+            "corrected_margin_pp": 3.01510060634147,
             "iid_ci_pp": {
-              "lo": -5.2289352923827375,
-              "hi": 11.2591365050657,
-              "se_pp": 4.206218054899029
+              "lo": -5.228935292382755,
+              "hi": 11.259136505065696,
+              "se_pp": 4.206218054899033
             },
             "iid_gold_per_arm": {
               "achievable_by_labelling_alone": false,
               "reason": "the unlabelled pool alone contributes more variance than the target allows; no number of gold labels reaches it without a larger judged pool",
-              "floor_half_width_pp": 5.296311384221151
+              "floor_half_width_pp": 5.296311384221164
             },
             "model2_direct_deff": {
               "deff_multiplier": 1.3132563110735354,
               "ci_pp": {
-                "lo": -6.432349837591336,
-                "hi": 12.462551050274298,
-                "se_pp": 4.820216350123319
+                "lo": -6.4323498375913575,
+                "hi": 12.462551050274296,
+                "se_pp": 4.820216350123324
               },
               "published_inside_ci": true,
               "gold_per_arm_to_exclude_published": {
                 "achievable_by_labelling_alone": false,
                 "reason": "the unlabelled pool alone contributes more variance than the target allows; no number of gold labels reaches it without a larger judged pool",
-                "floor_half_width_pp": 6.06943491667835
+                "floor_half_width_pp": 6.069434916678366
               }
             },
             "model1_epic_k37_grid": [
@@ -624,15 +642,17 @@
                 "epic_deff_gold": 1.0318918918918918,
                 "epic_deff_unl": 1.075135135135135,
                 "margin_ci_pp": {
-                  "lo": -5.351767059890523,
-                  "hi": 11.381968272573486,
-                  "se_pp": 4.268888475619343
+                  "lo": -5.351767059890541,
+                  "hi": 11.38196827257348,
+                  "se_pp": 4.268888475619346
                 },
                 "published_inside_ci": true,
+                "unlabelled_plus_gold_cluster_floor_half_width_pp": 5.4866422747479895,
                 "gold_per_arm_to_exclude_published": {
                   "achievable_by_labelling_alone": false,
-                  "reason": "the unlabelled pool alone contributes more variance than the target allows; no number of gold labels reaches it without a larger judged pool",
-                  "floor_half_width_pp": 5.420538259803412
+                  "reason": "the unlabelled pool and the non-shrinking gold cluster term together contribute more variance than the target allows; no number of gold labels reaches it",
+                  "floor_half_width_pp": 5.420538259803427,
+                  "unlabelled_plus_gold_cluster_floor_half_width_pp": 5.4866422747479895
                 }
               },
               {
@@ -641,15 +661,17 @@
                 "epic_deff_gold": 1.0619864763968516,
                 "epic_deff_unl": 1.1460359359180066,
                 "margin_ci_pp": {
-                  "lo": -5.460663398807801,
+                  "lo": -5.460663398807822,
                   "hi": 11.490864611490762,
-                  "se_pp": 4.324448853144766
+                  "se_pp": 4.32444885314477
                 },
                 "published_inside_ci": true,
+                "unlabelled_plus_gold_cluster_floor_half_width_pp": 5.652256599216395,
                 "gold_per_arm_to_exclude_published": {
                   "achievable_by_labelling_alone": false,
-                  "reason": "the unlabelled pool alone contributes more variance than the target allows; no number of gold labels reaches it without a larger judged pool",
-                  "floor_half_width_pp": 5.530585782993814
+                  "reason": "the unlabelled pool and the non-shrinking gold cluster term together contribute more variance than the target allows; no number of gold labels reaches it",
+                  "floor_half_width_pp": 5.530585782993828,
+                  "unlabelled_plus_gold_cluster_floor_half_width_pp": 5.652256599216395
                 }
               },
               {
@@ -658,15 +680,17 @@
                 "epic_deff_gold": 1.1594594594594594,
                 "epic_deff_unl": 1.3756756756756756,
                 "margin_ci_pp": {
-                  "lo": -5.804141005885301,
-                  "hi": 11.834342218568263,
-                  "se_pp": 4.4996957504279855
+                  "lo": -5.804141005885322,
+                  "hi": 11.834342218568262,
+                  "se_pp": 4.49969575042799
                 },
                 "published_inside_ci": true,
+                "unlabelled_plus_gold_cluster_floor_half_width_pp": 6.1581636285773405,
                 "gold_per_arm_to_exclude_published": {
                   "achievable_by_labelling_alone": false,
-                  "reason": "the unlabelled pool alone contributes more variance than the target allows; no number of gold labels reaches it without a larger judged pool",
-                  "floor_half_width_pp": 5.8728788145206385
+                  "reason": "the unlabelled pool and the non-shrinking gold cluster term together contribute more variance than the target allows; no number of gold labels reaches it",
+                  "floor_half_width_pp": 5.872878814520655,
+                  "unlabelled_plus_gold_cluster_floor_half_width_pp": 6.1581636285773405
                 }
               }
             ]
@@ -675,9 +699,9 @@
             "published_margin_pp": 6.619999999999992,
             "corrected_margin_pp": -1.015723615608377,
             "iid_ci_pp": {
-              "lo": -11.676473227806767,
-              "hi": 9.645025996590013,
-              "se_pp": 5.439257913047904
+              "lo": -11.67647322780677,
+              "hi": 9.645025996590016,
+              "se_pp": 5.439257913047906
             },
             "iid_gold_per_arm": {
               "achievable_by_labelling_alone": true,
@@ -688,14 +712,14 @@
               "deff_multiplier": 1.2909024919332928,
               "ci_pp": {
                 "lo": -13.12824237908078,
-                "hi": 11.096795147864023,
-                "se_pp": 6.1799700703759886
+                "hi": 11.096795147864027,
+                "se_pp": 6.179970070375989
               },
               "published_inside_ci": true,
               "gold_per_arm_to_exclude_published": {
                 "achievable_by_labelling_alone": true,
                 "gold_per_arm": 625,
-                "floor_half_width_pp": 6.979521214692279
+                "floor_half_width_pp": 6.979521214692277
               }
             },
             "model1_epic_k37_grid": [
@@ -705,15 +729,19 @@
                 "epic_deff_gold": 1.0318918918918918,
                 "epic_deff_unl": 1.075135135135135,
                 "margin_ci_pp": {
-                  "lo": -11.813366047962841,
-                  "hi": 9.781918816746087,
-                  "se_pp": 5.5091024720479
+                  "lo": -11.813366047962843,
+                  "hi": 9.781918816746089,
+                  "se_pp": 5.509102472047902
                 },
                 "published_inside_ci": true,
+                "unlabelled_plus_gold_cluster_floor_half_width_pp": 6.379766761335956,
                 "gold_per_arm_to_exclude_published": {
                   "achievable_by_labelling_alone": true,
-                  "gold_per_arm": 246,
-                  "floor_half_width_pp": 6.24745689710831
+                  "gold_per_arm": 264,
+                  "ego_deff_gold_at_gold_per_arm": 1.0171930747306301,
+                  "epic_deff_gold_at_gold_per_arm": 1.1421621621621623,
+                  "floor_half_width_pp": 6.247456897108309,
+                  "unlabelled_plus_gold_cluster_floor_half_width_pp": 6.379766761335956
                 }
               },
               {
@@ -722,15 +750,19 @@
                 "epic_deff_gold": 1.112383257367811,
                 "epic_deff_unl": 1.2647673351546733,
                 "margin_ci_pp": {
-                  "lo": -12.11505448971345,
-                  "hi": 10.083607258496695,
-                  "se_pp": 5.66302797482769
+                  "lo": -12.115054489713453,
+                  "hi": 10.083607258496698,
+                  "se_pp": 5.663027974827692
                 },
                 "published_inside_ci": true,
+                "unlabelled_plus_gold_cluster_floor_half_width_pp": 6.8827990702474455,
                 "gold_per_arm_to_exclude_published": {
                   "achievable_by_labelling_alone": true,
-                  "gold_per_arm": 301,
-                  "floor_half_width_pp": 6.463442999306411
+                  "gold_per_arm": 424,
+                  "ego_deff_gold_at_gold_per_arm": 1.0276527399659947,
+                  "epic_deff_gold_at_gold_per_arm": 1.8057308112980344,
+                  "floor_half_width_pp": 6.46344299930641,
+                  "unlabelled_plus_gold_cluster_floor_half_width_pp": 6.8827990702474455
                 }
               },
               {
@@ -739,15 +771,19 @@
                 "epic_deff_gold": 1.1594594594594594,
                 "epic_deff_unl": 1.3756756756756756,
                 "margin_ci_pp": {
-                  "lo": -12.287758485729235,
-                  "hi": 10.25631125451248,
-                  "se_pp": 5.751143877659605
+                  "lo": -12.287758485729237,
+                  "hi": 10.256311254512482,
+                  "se_pp": 5.751143877659607
                 },
                 "published_inside_ci": true,
+                "unlabelled_plus_gold_cluster_floor_half_width_pp": 7.16064367513794,
                 "gold_per_arm_to_exclude_published": {
                   "achievable_by_labelling_alone": true,
-                  "gold_per_arm": 343,
-                  "floor_half_width_pp": 6.586482959368619
+                  "gold_per_arm": 659,
+                  "ego_deff_gold_at_gold_per_arm": 1.0430153732804361,
+                  "epic_deff_gold_at_gold_per_arm": 2.7783783783783784,
+                  "floor_half_width_pp": 6.5864829593686185,
+                  "unlabelled_plus_gold_cluster_floor_half_width_pp": 7.16064367513794
                 }
               }
             ]

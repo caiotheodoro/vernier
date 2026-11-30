@@ -74,7 +74,10 @@ def intra_rater_ac1_bootstrap_ci(
     pairs: list[tuple[object, object]] = []
     for label in primary:
         match = retest_by_frame.get(label.frame_id)
-        if match is None:
+        # D085: a retest written before its primary is not a re-read; excluded exactly as
+        # `intra_rater_kappa` and `_intra_rater_ac1` (`scripts/wave4_analysis.py`) exclude it, so
+        # the interval is drawn from the same pairs as the point estimate it brackets.
+        if match is None or match.labelled_at < label.labelled_at:
             continue
         pairs.append((label_value(label), label_value(match)))
     return _percentile_ci_from_pairs(pairs, categories, B=B, seed=seed)

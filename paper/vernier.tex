@@ -1,8 +1,9 @@
-% When a Model Judge Certifies a Dataset (paper-v2.0).
+% When a Model Judge Certifies a Dataset (paper-v2.1).
 %
 % Numeric tables and the forest figure are NOT hand-typed here. They are generated from the
 % committed result files by scripts/export_paper_tables.py into paper/generated/ and pulled
-% in with \input. Prose figures are pinned by scripts/check_prose_figures.py.
+% in with \input. Prose figures are either macros from paper/generated/macros.tex or literals
+% pinned by scripts/check_prose_figures.py.
 %
 % arXiv categories: primary stat.AP, cross-list cs.CV.
 \documentclass[11pt]{article}
@@ -31,11 +32,16 @@
 \setlength{\floatsep}{8pt plus 2pt minus 2pt}
 
 \input{generated/provenance}
+\input{generated/macros}
+
+\newcommand{\orcid}[1]{\href{https://orcid.org/#1}{\texttt{#1}}}
 
 \title{When a Model Judge Certifies a Dataset:\\
 Asymmetric Over-Calling, Worker Clustering, and Unresolved Margins in Egocentric-10K}
-\author{Caio Theodoro\\\small Avenza Labs (\texttt{avenza.cloud}) \and Jo\~{a}o Vitor Basso Sberse\\\small Avenza Labs (\texttt{avenza.cloud}) \and Matheus Theodoro\\\small Avenza Labs (\texttt{avenza.cloud})}
-\date{First version 5 September 2026; this version 23 November 2026}
+\author{Caio Theodoro\\\small Avenza Labs (\texttt{avenza.cloud})\\\small ORCID \orcid{0009-0005-7343-981X}
+\and Jo\~{a}o Vitor Basso Sberse\\\small Avenza Labs (\texttt{avenza.cloud})\\\small ORCID \orcid{0009-0005-7111-1474}
+\and Matheus Theodoro\\\small Avenza Labs (\texttt{avenza.cloud})\\\small ORCID \orcid{0009-0001-4061-4117}}
+\date{First version 5 September 2026; this version 30 November 2026}
 
 \begin{document}
 \maketitle
@@ -43,7 +49,7 @@ Asymmetric Over-Calling, Worker Clustering, and Unresolved Margins in Egocentric
 \begin{abstract}
 \noindent
 Commercial dataset vendors increasingly certify corpus quality with single-pass vision-language
-model statistics. Build AI reports that its Egocentric-10K corpus shows $\geq$1 hand in 96.42\%
+model statistics. Build AI reports that its Egocentric-10K corpus \citep{buildai2026ego10k} shows $\geq$1 hand in 96.42\%
 of frames and active manipulation in 91.66\%, leading Ego4D \citep{grauman2022ego4d} and
 EPIC-KITCHENS-100 \citep{damen2022epic100}, from 10{,}000 frames labelled once by
 \texttt{gemini-2.5-flash} with no human gold, no confidence interval, and no cross-domain check.
@@ -175,12 +181,12 @@ read in full, none reports a confidence interval on a headline corpus-quality st
 \label{sec:protocol}
 
 \paragraph{Audited releases and metadata structure.}
-Build AI's \texttt{Egocentric-10K-Evaluation} release ships three parquet files of 10{,}000 frames
+Build AI's \texttt{Egocentric-10K-Evaluation} release \citep{buildai2026ego10keval} ships three parquet files of 10{,}000 frames
 each---Egocentric-10K, Ego4D, and EPIC-KITCHENS-100---containing image bytes alongside the
 vendor's stored \texttt{gemini-2.5-flash} per-frame \texttt{hand\_count} and
 \texttt{active\_labor} labels. Shipping both frames and stored labels allows human gold to audit
 the exact observations behind the published headline table without sampling mismatch. The
-subsequent \texttt{Egocentric-100K-Evaluation} release also evaluates 10{,}000 frames for
+subsequent \texttt{Egocentric-100K-Evaluation} release \citep{buildai2026ego100keval} also evaluates 10{,}000 frames for
 Egocentric-100K while reusing identical Ego4D and EPIC-KITCHENS-100 baseline numbers.
 
 Three structural facts bound external verification:
@@ -202,8 +208,9 @@ Three structural facts bound external verification:
 All hypotheses, sample definitions, prompt variants, and stopping rules were frozen in
 \texttt{docs/PRE-REGISTRATION.md} before any frame was fetched (seed 777 throughout). Every
 subsequent deviation is recorded in Appendix~\ref{app:prereg} and the public decision log.
-Because \texttt{gemini-2.5-flash} is deprecated for new API keys (confirmed via live HTTP 404),
-live calls use a self-hosted open-weights model, \texttt{Qwen/Qwen3-VL-8B-Instruct-FP8}, with
+Because \texttt{gemini-2.5-flash} \citep{gemini25flash2025} is deprecated for new API keys
+(confirmed via live HTTP 404), live calls use a self-hosted open-weights model,
+\texttt{Qwen/Qwen3-VL-8B-Instruct-FP8} \citep{qwen3vl2025}, with
 temperature 0 and seed 777 pinned on every request and the vendor's prompts used verbatim.
 Comparing against Build AI's published numbers therefore uses two arms: the vendor's own stored
 \texttt{gemini-2.5-flash} labels and live \texttt{Qwen3-VL} outputs on the identical frames.
@@ -241,7 +248,7 @@ $p$-values.}
 \label{tab:errdir}
 \end{table}
 
-Table~\ref{tab:errdir} presents the audit's primary finding, starting with the vendor's own stored
+Table~\ref{tab:errdir} and Figure~\ref{fig:errdir} present the audit's primary finding, starting with the vendor's own stored
 \texttt{gemini-2.5-flash} labels that generated the published headline numbers. Separating the
 binary $\geq$1-hand indicator from the ternary hand count is essential because the advertised
 96.42\% figure reports the binary indicator; a one-against-two confusion does not affect it.
@@ -266,6 +273,16 @@ Because all \vernierNPrimary{} labels come from a single rater and one corpus ce
 direction, we report this as strong empirical asymmetry in the gold sample rather than claiming
 that VLM-derived prevalences universally form an upper bound; establishing an upper-bound
 generalisation requires a second independent rater (\S\ref{sec:limitations}).
+
+\begin{figure}[t]
+\centering
+\input{generated/fig_error_direction}
+\caption{Over-call and under-call rates of both judges against single-rater gold
+($n = \vernierNPrimary{}$) on the two binary indicators, with 95\% Wilson intervals and the
+counts behind each bar (errors over frames at risk). The data are those of
+Table~\ref{tab:errdir}.}
+\label{fig:errdir}
+\end{figure}
 
 \paragraph{What kinds of frames trigger disagreements.}
 Table~\ref{tab:tags} breaks down all binary-indicator disagreements by the rubric's closed
@@ -402,7 +419,7 @@ $\hat{\rho}_w$ and factory-level design effect ($\text{deff}_f$, 85 clusters) ar
 
 Table~\ref{tab:deff} reports the iid intervals, worker-clustered intervals, worker design effects,
 exact unequal-cluster ANOVA intra-cluster correlations $\hat{\rho}_w$, and post-hoc factory-level
-design effects. All six worker design effects exceed 1 (1.25 to 1.66), so worker-aware intervals
+design effects; Figure~\ref{fig:deff} plots the two levels of design effect side by side. All six worker design effects exceed 1 (1.25 to 1.66), so worker-aware intervals
 are \textbf{12 to 29\% wider} than iid intervals (equivalently, iid intervals understate width by
 11 to 22\%). None reaches the pre-registered H2 threshold of 2, so H2 fails as stated while
 confirming real within-worker dependence. Two post-hoc findings sharpen the picture
@@ -420,6 +437,17 @@ confirming real within-worker dependence. Two post-hoc findings sharpen the pict
       $[88.73, 90.77]$ at $\text{deff}_f = 2.85$, and 2 hands reaches $\text{deff}_f = 5.65$).
 \end{enumerate}
 
+\begin{figure}[t]
+\centering
+\input{generated/fig_design_effect}
+\caption{Design effects on the two raw-corpus draws at the worker level (pre-registered, H2) and
+the factory level (post hoc), for each of the three published figures. The dashed line marks
+independent frames ($\text{deff} = 1$) and the dotted line the pre-registered H2 threshold. The
+bars are point estimates from one cluster bootstrap per cell; no interval on the design effect
+itself was computed.}
+\label{fig:deff}
+\end{figure}
+
 \paragraph{Post-hoc cluster sensitivity for the evaluation-arm PPI++ intervals.}
 A natural criticism of Table~\ref{tab:vendorprev} and Table~\ref{tab:margins} is that our own
 evaluation-arm PPI++ intervals are iid while the paper criticises iid intervals on clustered
@@ -436,25 +464,45 @@ the registered iid interval for the primary vendor-arm active-manipulation margi
       $\text{deff}_{\text{unl}} = 1.64$. On EPIC-KITCHENS-100, however, only \textbf{37
       participants} exist (a 58.2$\times$ disparity against Egocentric-10K's 2{,}153 workers,
       pre-registered as H8). Even under equal participant weights, $N=9{,}800$ frames yield
-      $\tilde{m} = 265.8$ frames per participant, so at $\rho_{\text{epic}} \in \{0.02,
-      \hat{\rho}_{\text{ego}}=0.070, 0.10\}$ the unlabelled variance floor rises from 0.67\,pp
-      (iid) to \textbf{1.51--3.04\,pp}, widening the margin CI to $[-11.28, +8.64]$ at matched
-      $\rho$ and raising the required gold count to \textbf{93--109} frames per arm. On $\geq$1
-      hand, this $K=37$ cluster floor exceeds the gap at all three $\rho$ values, rendering
-      separation unachievable by labelling alone.
-\item \textbf{Model 2 (conservative direct $\sqrt{\text{deff}_{\max}}$ inflation).} Scaling the
-      entire iid standard error on both arms by $\sqrt{1.291} = 1.136$ widens the manipulation
-      margin CI to $[-12.07, +9.43]$ and raises the required gold count from 89 to \textbf{115}
-      frames per arm.
+      $\tilde{m} = 265.8$ frames per participant, so at $\rho_{\text{epic}} \in \{\vernierMOneRhoLow{},
+      \hat{\rho}_{\text{ego}}=\vernierMOneRhoMatched{}, \vernierMOneRhoHigh{}\}$ the half-width
+      contributed by the unlabelled pools alone rises from 0.67\,pp (iid) to
+      \vernierMOneUnlFloorLow{}--\vernierMOneUnlFloorHigh{}\,pp. Gold frames cluster within the
+      same \vernierEpicParticipants{} participants, so the gold term carries a factor
+      $1 + (n-1)\rho_{\text{epic}}/\vernierEpicParticipants{}$ that grows with the gold sample $n$ and leaves a part
+      of the gold variance that more labels do not shrink. Counting that part, the floor no
+      amount of labelling removes is \textbf{\vernierMOneFloorLow{}--\vernierMOneFloorHigh{}\,pp}.
+      The margin CI widens to $[-11.28, +8.64]$ at matched $\rho$ and the required gold count
+      rises to \textbf{\vernierMOneGoldLow{}--\vernierMOneGoldHigh{}} frames per arm. On
+      $\geq$1 hand, this $K=\vernierEpicParticipants{}$ cluster floor exceeds the gap at all three
+      $\rho$ values, rendering separation unachievable by labelling alone.
+\item \textbf{Model 2 (worker-level, non-factory clustering; direct $\sqrt{\text{deff}_{\max}}$
+      inflation).} Scaling the entire iid standard error on both arms by $\sqrt{1.291} = 1.136$,
+      the largest \emph{worker-level} active-manipulation design effect we measured, widens the
+      manipulation margin CI to $[-12.07, +9.43]$ and raises the required gold count from 89 to
+      \textbf{115} frames per arm. It is not a conservative bound: it uses no factory-level
+      design effect, and those are larger on every task (Table~\ref{tab:deff}).
 \end{itemize}
+Figure~\ref{fig:mcluster} shows the same intervals against zero and the published margin.
+
+\begin{figure}[t]
+\centering
+\input{generated/fig_margin_cluster}
+\caption{The vendor full-arm active-manipulation margin against EPIC-KITCHENS-100 under each
+variance assumption of Table~\ref{tab:csens}: point estimate and 95\% interval. The solid line is
+zero and the dashed line the published margin; every interval contains both.}
+\label{fig:mcluster}
+\end{figure}
 
 \begin{table}[t]
 \centering\footnotesize
 \input{generated/cluster_sensitivity}
 \caption{Post-hoc cluster-sensitivity analysis for the vendor full-arm ($N=9{,}800$)
 active-manipulation margin against EPIC-KITCHENS-100 (point $-1.32$\,pp vs.\ published
-$+6.62$\,pp). ``Floor'' is the 95\% half-width contributed by the unlabelled pools alone;
-``$n$/arm'' is the gold sample per arm needed to exclude $+6.62$\,pp. Model~1 ignores partially
+$+6.62$\,pp). ``Floor'' is the 95\% half-width that no number of gold labels removes: the
+unlabelled pools, plus under Model~1 the part of the gold variance that the
+$\vernierEpicParticipants{}$-participant cluster factor keeps from shrinking; ``$n$/arm'' is the
+gold sample per arm needed to exclude $+6.62$\,pp. Model~1 ignores partially
 labelled cluster covariance \citep{broska2026crppi} and is reported as a post-hoc sensitivity
 bound rather than a direct cluster-robust estimator.}
 \label{tab:csens}
@@ -488,26 +536,54 @@ outside the pre-registered $\pm 2$\,pp tolerance (H1 fails its all-three criteri
 Build AI's dataset card (\texttt{P0a}) and shipped prompt file (\texttt{P0b}) differ in four
 places, including ``ignore objects held by other people'' versus ``ignore actions performed by
 other people.'' At $N = 10{,}000$, the two wordings differ by only 0.32\,pp on Egocentric-10K
-active manipulation (0.40\,pp on 100K), well under H1b's 1\,pp threshold. Across eight prompt
-variants on 2{,}000 frames (H3), manipulation rates spread 1.25\,pp and hand-count rates 0.25\,pp
-against a pre-registered 5\,pp bar; explicitly instructing that gloved hands count (\texttt{P3})
-moves the $\geq$1-hand figure by 0.05\,pp. Both judges are thus largely insensitive to surface
-prompt wording on these tasks.
+active manipulation (0.40\,pp on 100K), well under H1b's 1\,pp threshold. Across seven prompt
+variants in eight passes over 2{,}000 frames (H3; five hand-count wordings and three manipulation
+wordings, the shipped prompt serving in both), manipulation rates spread 1.25\,pp and hand-count
+rates 0.25\,pp against a pre-registered 5\,pp bar; explicitly instructing that gloved hands count
+(\texttt{P3}) moves the $\geq$1-hand figure by 0.05\,pp. The open judge (\texttt{Qwen3-VL}) is
+thus largely insensitive to surface prompt wording on these tasks; the vendor's judge could not
+be re-prompted, so the sweep says nothing about it.
 
 \paragraph{Judge--human agreement, domain error rates, distillation, and calibration.}
 Across all \vernierNPrimary{} primary labels, \texttt{Qwen3-VL} achieves Gwet's AC1 $= 0.860$
 (95\% iid CI $[0.791, 0.921]$, $\kappa = 0.795$) on ternary hand count and $0.887$
 ($[0.815, 0.945]$, $\kappa = 0.746$) on active manipulation---reversing H4's prediction that hand
-count would exceed manipulation. On H5 (pre-registered domain error-rate difference on
+count would exceed manipulation. The vendor's stored \texttt{gemini-2.5-flash} labels, scored
+post hoc against the same gold, reach AC1 $= \vernierVendorHandAcOne{}$
+($[\vernierVendorHandAcOneLo{}, \vernierVendorHandAcOneHi{}]$, $\kappa = \vernierVendorHandKappa{}$)
+on ternary hand count and $\vernierVendorManipAcOne{}$
+($[\vernierVendorManipAcOneLo{}, \vernierVendorManipAcOneHi{}]$, $\kappa = \vernierVendorManipKappa{}$)
+on active manipulation. On H5 (pre-registered domain error-rate difference on
 manipulation), \texttt{Qwen3-VL} error is 4.76\% on Egocentric-10K ($n=63$) vs.\ 8.33\% on
 EPIC-KITCHENS-100 ($n=60$), a $+3.57$\,pp gap in the predicted direction that misses the 5\,pp bar
-and is underpowered. A rung-1 linear probe trained on frozen \texttt{facebook/dinov2-small}
-features against 29{,}400 stored vendor labels reaches 0.6933 fidelity (against a 0.90 diagnostic
-target), and its abstention cascade cannot hold a 0.80 human-agreement floor at any positive
-coverage at 95\% confidence on a 46-frame calibration split (H6 fails; the probe is published as a
-negative result). Finally, expected calibration error from \texttt{Qwen3-VL} answer-token
-logprobs is 0.1043 on hand count and 0.0782 on manipulation, but 99\% of frames fall in the single
-$[0.9, 1.0]$ bin under greedy decoding, making calibration degenerate by construction (H7).
+and is underpowered. H5 was registered on the open judge only; the same comparison on the vendor's
+stored labels, post hoc, runs the other way: \vernierVendorEgoErr{}\% on Egocentric-10K
+(\vernierVendorEgoErrCount{} of \vernierVendorEgoN{}) vs.\ \vernierVendorEpicErr{}\% on
+EPIC-KITCHENS-100 (\vernierVendorEpicErrCount{} of \vernierVendorEpicN{}), a gap of
+$\vernierVendorHfiveGap{}$\,pp (95\% Newcombe CI $[\vernierVendorHfiveGapLo{},
+\vernierVendorHfiveGapHi{}]$) that includes zero.
+
+A rung-1 linear probe on frozen \texttt{facebook/dinov2-small} features \citep{oquab2024dinov2},
+trained on \vernierHsixNTrain{} stored vendor labels sampled from the 29{,}400-label pool, reaches
+\vernierHsixFidelity{} fidelity on a \vernierHsixN{}-frame holdout (against a 0.90 diagnostic
+target). Answering the training-majority class (two hands) on every holdout frame scores
+\vernierHsixMajority{}, so the probe gains $\vernierHsixOverMajority{}$\,pp over a constant;
+chance-corrected, its fidelity is AC1 $= \vernierHsixAcOne{}$ and $\kappa = \vernierHsixKappa{}$, and
+it is right on 73 of 90 two-hand frames but only 20 of 39 one-hand and 11 of 21 no-hand frames.
+The human-gold split behind the cascade is \vernierHsixNGold{} frames (\vernierHsixNCal{}
+calibration, \vernierHsixNEval{} evaluation), drawn before the gold set grew to
+\vernierNPrimary{}; on the evaluation half the probe agrees with the rater on
+\vernierHsixGoldRaw{} of frames against \vernierHsixGoldMajority{} for the constant answer (AC1
+$= \vernierHsixGoldAcOne{}$, $\kappa = \vernierHsixGoldKappa{}$). Its abstention cascade cannot
+hold a 0.80 human-agreement floor at any positive coverage at 95\% confidence on the
+\vernierHsixNCal{}-frame calibration split (H6 fails; the probe is published as a negative
+result). Finally, expected calibration error from \texttt{Qwen3-VL} answer-token logprobs is
+\vernierHsevenHandEce{} on hand count, with 99\% of frames in the single $[0.9, 1.0]$ bin under
+greedy decoding, making calibration degenerate by construction (H7). The manipulation figure
+reported in the previous version of this paper is retracted: the judge adapter kept only the
+hand-count call's logprob, so that figure scored manipulation answers against hand-count
+confidence, and the committed responses hold no manipulation logprob from which to recompute
+it.
 
 \section{Limitations}
 \label{sec:limitations}
@@ -575,7 +651,9 @@ no per-worker result is reported, and no claim is made regarding the undisclosed
 instruments behind the corpus. Publishing without prior vendor contact was a pre-registered
 independence choice (no security or privacy exposure was found); a follow-up design
 (\texttt{docs/DESIGN-V2.md}) specifies independent second-rater validation, confirmatory margin
-registration, and vendor notification with a right of reply.
+registration, and vendor notification with a right of reply. The second-rater gates and the
+confirmatory margin are frozen in \texttt{docs/PREREG-V2.md}; no second-rater label had been
+recorded when this version was built, and nothing in this paper depends on one.
 
 \paragraph{Availability, disclosures, and licence.}
 Code, frozen pre-registration, written rubric, and decision log are public at
@@ -607,8 +685,10 @@ evaluation releases prevents anyone outside the vendor from computing cluster-ro
 the published sample. Third, correcting both sides of the active-manipulation lead over
 EPIC-KITCHENS-100 shifts it from $+6.62$ to $-1.32$\,pp ($[-10.78, +8.14]$ iid, wider under
 clustering), leaving the comparative claim unresolved. Closing that gap does not require a newer
-model judge: it requires an independent second rater on the 153 gold frames, roughly 55 to 110
-additional gold labels per arm, and worker identifiers shipped alongside evaluation frames.
+model judge: it requires an independent second rater on the \vernierNPrimary{} gold frames,
+roughly \vernierExtraGoldTotalLo{} to \vernierExtraGoldTotalHi{} additional gold labels in total
+(\vernierExtraGoldPerArmLo{} to \vernierExtraGoldPerArmHi{} per arm), and worker identifiers
+shipped alongside evaluation frames.
 
 \appendix
 
@@ -647,10 +727,25 @@ frozen rule 12) before software enforcement existed; correcting them moved manip
 and two prevalence estimates before publication. \\
 Distillation backbone & Frozen DINOv3 weights were gated without access; the negative rung-1 probe
 used ungated \texttt{facebook/dinov2-small} with a 95\% Wilson lower-bound threshold search. \\
+Multiplicity & The registered Holm--Bonferroni correction over the 21-test prompt-sweep family
+was not implemented; the sweep is reported as raw spreads against the 5\,pp bar with no
+per-test $p$-value, so no test in that family is claimed significant. \\
+Domain-bias model (E6) & The registered model of judge correctness on domain and task was never
+fitted. H5 is two raw error rates and their difference, with no interaction term. \\
+Calibration (H7) & Registered for a verbalised-confidence prompt (\texttt{P7}) only; read instead
+from answer-token logprobs under \texttt{P0b}. The registered $J$ and $\Delta J$ diagnostics were
+not computed. The judge adapter stored only the hand-count call's logprob, so the manipulation
+ECE first reported is retracted. \\
+Retest sample (R100) & The registered independent 100-frame retest draw overlapped the primary
+labels on 4 frames; the retest was redrawn from frames already labelled in the primary pass. \\
+H2 threshold & The registration states H2 as a design effect $\geq 2$ and, in the next sentence, as
+intervals ``at least twice the width'', which is a design effect of 4. We report against
+$\geq 2$; H2 fails under either reading. \\
 Exploratory \& post hoc & The comparative prevalence margin (\S\ref{sec:prevalence}), the vendor
 9{,}800-frame PPI++ arm, exact unequal-cluster ANOVA ICCs, factory-level clustering, and
-evaluation cluster-sensitivity bounds (\S\ref{sec:cluster}) were added outside the frozen
-registration and are reported as exploratory or post hoc. \\
+evaluation cluster-sensitivity bounds (\S\ref{sec:cluster}), the vendor-label agreement and
+domain error rates, and the constant-baseline check on the probe (\S\ref{sec:secondary}) were
+added outside the frozen registration and are reported as exploratory or post hoc. \\
 \bottomrule
 \end{tabular}
 \caption{Substantive methodological deviations from \texttt{docs/PRE-REGISTRATION.md}. Full dated

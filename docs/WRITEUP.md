@@ -143,8 +143,11 @@ on Egocentric frames and 8.3% on EPIC-KITCHENS frames at n = 30–63 per arm —
 direction, 3.57pp against a 5pp bar and underpowered by the project's own power analysis; not a finding either
 way. Prompt sensitivity (H3): 1.25 pp spread across manipulation prompts vs 0.25 pp across
 hand-count prompts — direction right, magnitude under the 5 pp bar
-(`data/e5_full_n2000.json#H3`). Calibration (H7): ECE 0.10 / 0.08, but 99% of frames land in
-one confidence bin under greedy decoding, so the curve is degenerate by construction.
+(`data/e5_full_n2000.json#H3`). Calibration (H7): hand-count ECE 0.10, but 99% of frames land in
+one confidence bin under greedy decoding, so the curve is degenerate by construction. The
+manipulation ECE an earlier revision quoted is retracted: the judge adapter kept only the
+hand-count call's logprob, so that figure scored manipulation answers against hand-count
+confidence (`docs/DECISIONS.md` D097; `data/wave4_analysis.json#H7_calibration`).
 Distillation (H6): a DINOv2-small linear probe reaches 0.69 fidelity to the teacher against a
 0.90 target, and the abstention cascade cannot reach a 0.80 floor at 95% confidence on 46
 calibration frames (`data/rung1_distillation.json`). The probe is published anyway, labelled
