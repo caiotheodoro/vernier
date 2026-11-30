@@ -86,6 +86,7 @@ _SOURCES: dict[str, Path] = {
     "h2u": _DATA / "h2_design_effect.S10k-U.json",
     "h2s": _DATA / "h2_design_effect.S10k-S.json",
     "posthoc": _DATA / "cluster_posthoc.json",
+    "net": _DATA / "net_overcall_posthoc.json",
     "stats": _ROOT / "space" / "public" / "data" / "stats.json",
     "card": _ROOT / "MEASUREMENT_CARD.json",
 }
@@ -664,6 +665,85 @@ def _sensitivity(d: dict[str, Any]) -> str:
     )
 
 
+def _fmt_p_plain(p: float) -> str:
+    """A p-value that is not small: three decimals, four below 0.01."""
+    return f"{p:.3f}" if p >= 0.01 else f"{p:.4f}"
+
+
+def _net_overcall(d: dict[str, Any]) -> str:
+    """Paired net over-calling per judge and scope: discordant counts, net bias, exact McNemar p (D103)."""
+    judges = d["net"]["judges"]
+    rows: list[str] = []
+    for jkey, jlabel in (("gemini-2.5-flash", "gemini-2.5-flash"), ("qwen3-vl", "Qwen3-VL")):
+        if rows:
+            rows.append("\\midrule")
+        j = judges[jkey]
+        scopes = (
+            ("pooled", j["overall"]),
+            ("Egocentric-10K", j["per_corpus"]["egocentric-10k"]),
+            ("EPIC-KITCHENS-100", j["per_corpus"]["epic-kitchens-100"]),
+            ("Ego4D", j["per_corpus"]["ego4d"]),
+            ("first batch", j["sensitivity"]["first_batch_93"]),
+            ("second batch", j["sensitivity"]["second_batch_60"]),
+            ("excl.\\ $\\leq$2\\,s", j["sensitivity"]["excluding_le_2s"]),
+        )
+        for slabel, block in scopes:
+            cells = ""
+            for task in ("hand_ge1", "manipulation"):
+                c = block[task]
+                cells += (
+                    f" & {c['over']}:{c['under']} & {_signed(c['net_bias_pp'], 1)} & "
+                    f"{_fmt_p_plain(c['mcnemar_exact_p'])}"
+                )
+            rows.append(f"{jlabel} & {slabel} & {block['hand_ge1']['n']}{cells} \\\\")
+    body = "\n".join(rows)
+    return (
+        "\\begin{tabular}{@{}llr rrr rrr@{}}\n\\toprule\n"
+        "& & & \\multicolumn{3}{c}{$\\geq$1 hand} & \\multicolumn{3}{c}{manipulation} \\\\\n"
+        "\\cmidrule(lr){4-6}\\cmidrule(lr){7-9}\n"
+        "judge & scope & $n$ & over:under & net (pp) & $p$ & over:under & net (pp) & $p$ \\\\\n"
+        f"\\midrule\n{body}\n\\bottomrule\n\\end{{tabular}}\n"
+    )
+
+
+def _net_macros(net: Any) -> str:
+    """The paired net-over-call figures the prose quotes (D103)."""
+    g, q = net["judges"]["gemini-2.5-flash"], net["judges"]["qwen3-vl"]
+    ego = g["per_corpus"]["egocentric-10k"]
+    second_g = g["sensitivity"]["second_batch_60"]["manipulation"]
+    second_q = q["sensitivity"]["second_batch_60"]["manipulation"]
+    per_corpus_p = [
+        cell["mcnemar_exact_p"]
+        for judge in (g, q)
+        for scope in judge["per_corpus"].values()
+        for cell in scope.values()
+    ]
+    out = _macro("NetAlpha", f"{net['alpha']:.2f}")
+    out += _macro("NetGemHandP", f"{g['overall']['hand_ge1']['mcnemar_exact_p']:.4f}")
+    out += _macro("NetGemHandPp", _signed(g["overall"]["hand_ge1"]["net_bias_pp"]))
+    out += _macro("NetGemManipOver", g["overall"]["manipulation"]["over"])
+    out += _macro("NetGemManipUnder", g["overall"]["manipulation"]["under"])
+    out += _macro("NetGemManipN", g["overall"]["manipulation"]["n"])
+    out += _macro("NetGemManipPp", _signed(g["overall"]["manipulation"]["net_bias_pp"]))
+    out += _macro("NetGemManipP", f"{g['overall']['manipulation']['mcnemar_exact_p']:.2f}")
+    out += _macro("NetQwenHandP", f"{q['overall']['hand_ge1']['mcnemar_exact_p']:.3f}")
+    out += _macro("NetQwenManipP", f"{q['overall']['manipulation']['mcnemar_exact_p']:.3f}")
+    out += _macro("NetGemEgoHandOver", ego["hand_ge1"]["over"])
+    out += _macro("NetGemEgoHandUnder", ego["hand_ge1"]["under"])
+    out += _macro("NetGemEgoHandP", f"{ego['hand_ge1']['mcnemar_exact_p']:.2f}")
+    out += _macro("NetGemEgoManipOver", ego["manipulation"]["over"])
+    out += _macro("NetGemEgoManipUnder", ego["manipulation"]["under"])
+    out += _macro("NetGemEgoManipP", f"{ego['manipulation']['mcnemar_exact_p']:.3f}")
+    out += _macro("NetMinCorpusP", f"{min(per_corpus_p):.3f}")
+    out += _macro("NetGemFirstManipP", f"{g['sensitivity']['first_batch_93']['manipulation']['mcnemar_exact_p']:.3f}")
+    out += _macro("NetGemSecondManipOver", second_g["over"])
+    out += _macro("NetGemSecondManipUnder", second_g["under"])
+    out += _macro("NetQwenSecondManipOver", second_q["over"])
+    out += _macro("NetQwenSecondManipUnder", second_q["under"])
+    return out
+
+
+
 # ── optional blocks: resolve by name or fail by name ────────────────────────────────────────
 
 Path_ = tuple[str, ...]
@@ -874,6 +954,7 @@ def _macros(d: dict[str, Any]) -> str:
         out += _hsix_baseline_macros(w["h6_a8_baseline"])
     if "vendor_agreement_and_h5" in w:
         out += _vendor_macros(w["vendor_agreement_and_h5"])
+    out += _net_macros(d["net"])
     if d.get("r2") is not None:
         out += _r2_macros(d["r2"])
     return out
@@ -1405,6 +1486,7 @@ _BUILDERS: dict[str, Callable[[dict[str, Any]], str]] = {
     "fig_margin_cluster": _fig_margin_cluster,
     "vendor_prevalence": _vendor_prevalence,
     "sensitivity": _sensitivity,
+    "net_overcall": _net_overcall,
     "macros": _macros,
 }
 # Built last: each runs the builders above to see what they read.

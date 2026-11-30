@@ -1,0 +1,23 @@
+\begin{tabular}{@{}llr rrr rrr@{}}
+\toprule
+& & & \multicolumn{3}{c}{$\geq$1 hand} & \multicolumn{3}{c}{manipulation} \\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}
+judge & scope & $n$ & over:under & net (pp) & $p$ & over:under & net (pp) & $p$ \\
+\midrule
+gemini-2.5-flash & pooled & 153 & 9:0 & +5.9 & 0.0039 & 10:4 & +3.9 & 0.180 \\
+gemini-2.5-flash & Egocentric-10K & 63 & 3:0 & +4.8 & 0.250 & 6:1 & +7.9 & 0.125 \\
+gemini-2.5-flash & EPIC-KITCHENS-100 & 60 & 2:0 & +3.3 & 0.500 & 1:2 & \ensuremath{-}1.7 & 1.000 \\
+gemini-2.5-flash & Ego4D & 30 & 4:0 & +13.3 & 0.125 & 3:1 & +6.7 & 0.625 \\
+gemini-2.5-flash & first batch & 93 & 7:0 & +7.5 & 0.016 & 8:1 & +7.5 & 0.039 \\
+gemini-2.5-flash & second batch & 60 & 2:0 & +3.3 & 0.500 & 2:3 & \ensuremath{-}1.7 & 1.000 \\
+gemini-2.5-flash & excl.\ $\leq$2\,s & 129 & 9:0 & +7.0 & 0.0039 & 10:3 & +5.4 & 0.092 \\
+\midrule
+Qwen3-VL & pooled & 153 & 6:0 & +3.9 & 0.031 & 10:2 & +5.2 & 0.039 \\
+Qwen3-VL & Egocentric-10K & 63 & 2:0 & +3.2 & 0.500 & 3:0 & +4.8 & 0.250 \\
+Qwen3-VL & EPIC-KITCHENS-100 & 60 & 2:0 & +3.3 & 0.500 & 3:2 & +1.7 & 1.000 \\
+Qwen3-VL & Ego4D & 30 & 2:0 & +6.7 & 0.500 & 4:0 & +13.3 & 0.125 \\
+Qwen3-VL & first batch & 93 & 5:0 & +5.4 & 0.062 & 8:0 & +8.6 & 0.0078 \\
+Qwen3-VL & second batch & 60 & 1:0 & +1.7 & 1.000 & 2:2 & +0.0 & 1.000 \\
+Qwen3-VL & excl.\ $\leq$2\,s & 129 & 6:0 & +4.7 & 0.031 & 10:1 & +7.0 & 0.012 \\
+\bottomrule
+\end{tabular}

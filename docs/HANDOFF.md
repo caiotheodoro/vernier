@@ -61,7 +61,9 @@ current.
   CI's version. `scripts/margin_analysis.py` still sums floats with `sum()`. The repo `.venv`
   on the shared machine is Python 3.15 without scipy and cannot run the suite; use a 3.11
   environment built from `constraints.txt`.
-- **Decisions run D001–D102 as of 2026-11-30 (D097–D102 appended that day).** The sprint on
+- **Decisions run D001–D103 as of 2026-11-30 (D097–D103 appended that day).** D103 adds the
+  post hoc paired test of net over-calling (`data/net_overcall_posthoc.json`,
+  `make net-overcall`); the PDF has not been rebuilt with its appendix table. The sprint on
   branch `sprint/v21-v30-refinement` appends from D097; `docs/DECISIONS.md` is the count, not
   this line.
 

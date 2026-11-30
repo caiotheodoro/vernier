@@ -95,7 +95,10 @@ stored labels over-call $\geq$1 hand on 9 of 24 at-risk frames (37.5\%, 95\% Wil
 $[21.2, 57.3]$) and under-call 0 of 129 ($[0.0, 2.9]$, $p = 1.3\times 10^{-8}$), and over-call
 active manipulation on 10 of 33 (30.3\%) against 4 of 120 (3.3\%, $p = 3.4\times 10^{-5}$). An
 independent open judge (\texttt{Qwen3-VL-8B-Instruct-FP8}) shows the same asymmetry (6/24 vs.\
-0/129; 10/33 vs.\ 2/120). Second, on two 10{,}000-frame raw-corpus draws, camera-wearer
+0/129; 10/33 vs.\ 2/120). Those $p$-values compare error rates, not prevalences: the paired
+test of net over-calling (exact McNemar) gives $p = \vernierNetGemHandP{}$ and
+$p = \vernierNetGemManipP{}$ for the vendor's labels on the two tasks, and reaches
+\vernierNetAlpha{} in no single corpus. Second, on two 10{,}000-frame raw-corpus draws, camera-wearer
 clustering yields design effects of 1.25 to 1.66, widening intervals by 12 to 29\% over iid
 (post-hoc factory clustering reaches 2.18 to 5.65); because evaluation releases omit grouping
 IDs, direct cluster-robust inference cannot run on the published sample. Third, PPI++
@@ -311,6 +314,33 @@ $p = 3.1\times 10^{-6}$) on manipulation. A further 10 \texttt{Qwen3-VL} disagre
 vendor over-calls vs.\ 3 under-calls) are one-against-two hand confusions that bear on the
 two-hands statistic rather than on $\geq$1 hand.
 
+\paragraph{A difference in error rates is not a net bias in prevalence.}
+The Fisher $p$-values above test whether the over-call rate equals the under-call rate. They do
+not test whether a judge's prevalence is too high. A prevalence moves by the difference of the
+two error \emph{counts} over all frames, and because the rater scores most frames positive, a
+small under-call rate over the large positive class can offset a large over-call rate over the
+small negative class. The test of that question is paired: each gold frame carries both labels,
+the judge's sample prevalence exceeds the rater's by (over-calls $-$ under-calls)$/n$, and under
+no net bias a discordant frame is as likely to be an over-call as an under-call (exact McNemar;
+Appendix~\ref{app:netbias}, Table~\ref{tab:netbias}). On that test the picture is weaker than
+the rates suggest. Pooled over the three corpora, the vendor's net over-call on $\geq$1 hand
+stands ($\vernierNetGemHandPp{}$\,pp, $p = \vernierNetGemHandP{}$), but on active manipulation
+\vernierNetGemManipOver{} over-calls against \vernierNetGemManipUnder{} under-calls in
+\vernierNetGemManipN{} frames is a net of $\vernierNetGemManipPp{}$\,pp with
+$p = \vernierNetGemManipP{}$: not distinguishable from no net bias. The open judge clears
+\vernierNetAlpha{} on both tasks ($p = \vernierNetQwenHandP{}$ and $\vernierNetQwenManipP{}$),
+uncorrected for multiplicity. The pooled sample is moreover not a sample of any one population,
+and the published figures are per corpus. On Egocentric-10K alone, the corpus whose headline is
+audited, the vendor's discordant frames split \vernierNetGemEgoHandOver{} to
+\vernierNetGemEgoHandUnder{} on $\geq$1 hand ($p = \vernierNetGemEgoHandP{}$) and
+\vernierNetGemEgoManipOver{} to \vernierNetGemEgoManipUnder{} on manipulation
+($p = \vernierNetGemEgoManipP{}$); across both judges, both tasks and all three corpora the
+smallest single-corpus $p$ is \vernierNetMinCorpusP{}. The direction is consistent, and the
+gold-corrected intervals of \S\ref{sec:prevalence} are the estimate of its size; what the gold
+sample does not establish at conventional significance is that the vendor's published
+Egocentric-10K rates are biased upward, which agrees with those intervals covering the
+published values.
+
 The directional skew is not uniform across every corpus cell (full per-corpus confusion matrices
 appear in Appendix~\ref{app:confusion}). On Egocentric-10K ($n=63$), the vendor's judge over-calls
 6 of 9 non-manipulation frames and under-calls 1 of 54, whereas on the EPIC-KITCHENS-100
@@ -357,8 +387,13 @@ judges across the first 93 labels, all \vernierNPrimary{}, and excluding all $\l
 ($n=129$). In both models, the $\geq$1-hand over-call rate is essentially unchanged across all
 three subsets (33.3--37.5\% for the vendor; 23.8--25.0\% for \texttt{Qwen3-VL}, with zero
 under-calls throughout), and the manipulation over-call rate stays near 30\%. Dropping the
-fastest labels removes one manipulation under-call in each model, so the reported asymmetry is
-not an artifact of the second batch.
+fastest labels removes one manipulation under-call in each model, so the reported rate asymmetry
+is not an artifact of the second batch. The net manipulation over-call, however, comes from the
+first batch: within the second batch alone the vendor's discordant frames split
+\vernierNetGemSecondManipOver{} over to \vernierNetGemSecondManipUnder{} under and the open
+judge's \vernierNetQwenSecondManipOver{} to \vernierNetQwenSecondManipUnder{}, against a
+first-batch vendor $p$ of \vernierNetGemFirstManipP{} (Table~\ref{tab:netbias}). The labels
+added after the first results were public did not reproduce the net manipulation bias.
 
 \begin{table}[t]
 \centering\footnotesize
@@ -650,6 +685,13 @@ together:
       single-rater and the vendor's stored labels reverse direction on the EPIC-KITCHENS-100
       manipulation cell (1 over-call vs.\ 2 under-calls), we do not claim that VLM-derived corpus
       prevalences universally serve as upper bounds.
+\item \textbf{Rate asymmetry is stronger than the evidence of net prevalence bias.} The
+      Fisher $p$-values compare conditional error rates on a pooled three-corpus sample. The
+      paired test of net over-calling does not reach \vernierNetAlpha{} for the vendor's labels
+      on active manipulation ($p = \vernierNetGemManipP{}$) nor in any single corpus for either
+      judge (smallest $p = \vernierNetMinCorpusP{}$), and the second batch of labels shows no
+      net manipulation over-call (Table~\ref{tab:netbias}). These tests were added post hoc and
+      carry no multiplicity correction.
 \item \textbf{Missing evaluation cluster identifiers.} Evaluation parquets ship bare UUID4 frame
       IDs with no worker, factory, or participant linkage. All evaluation-arm PPI++ intervals are
       therefore iid lower bounds on width; our cluster-sensitivity intervals
@@ -724,7 +766,10 @@ Single-pass VLM quality metrics published without intervals or human calibration
 measurement hazards that show up directly on Egocentric-10K. First, against our \vernierNPrimary{}-frame
 single-rater gold set, the vendor's own stored \texttt{gemini-2.5-flash} labels over-call $\geq$1
 hand on 9 of 24 at-risk frames while under-calling 0 of 129, and over-call active manipulation on
-10 of 33 against 4 of 120---an asymmetry corroborated by an open-weights judge across both tasks.
+10 of 33 against 4 of 120---an asymmetry of error rates corroborated by an open-weights judge
+across both tasks, though the paired test of net over-calling is significant for the vendor only
+on $\geq$1 hand pooled over corpora ($p = \vernierNetGemHandP{}$; manipulation
+$p = \vernierNetGemManipP{}$) and in no single corpus.
 Second, video frames are clustered by camera wearer and factory: worker clustering widens
 intervals by 12 to 29\% (factory clustering by 48 to 138\%), yet omitting cluster identifiers from
 evaluation releases prevents anyone outside the vendor from computing cluster-robust intervals on
@@ -819,13 +864,29 @@ $\geq 2$; H2 fails under either reading. \\
 Exploratory \& post hoc & The comparative prevalence margin (\S\ref{sec:prevalence}), the vendor
 9{,}800-frame PPI++ arm, exact unequal-cluster ANOVA ICCs, factory-level clustering, and
 evaluation cluster-sensitivity bounds (\S\ref{sec:cluster}), the vendor-label agreement and
-domain error rates, and the constant-baseline check on the probe (\S\ref{sec:secondary}) were
+domain error rates, the paired test of net over-calling (Appendix~\ref{app:netbias}), and the
+constant-baseline check on the probe (\S\ref{sec:secondary}) were
 added outside the frozen registration and are reported as exploratory or post hoc. \\
 \bottomrule
 \end{tabular}
 \caption{Substantive methodological deviations from \texttt{docs/PRE-REGISTRATION.md}. Full dated
 records appear in the repository's decision log.}
 \label{tab:dev}
+\end{table}
+
+\section{Paired test of net over-calling}
+\label{app:netbias}
+
+\begin{table}[H]
+\centering\footnotesize
+\input{generated/net_overcall}
+\caption{Net over-calling as a paired comparison of judge and rater on the same frames
+($n = \vernierNPrimary{}$ pooled). ``over:under'' are the two discordant counts; ``net'' is
+their difference over $n$, the amount by which the judge's sample prevalence exceeds the
+rater's; $p$ is the exact two-sided McNemar test (a binomial test of the over-call share of
+discordant frames against one half). Post hoc, with no multiplicity correction. Batches are the
+first 93 labels and the 60 added after the first results were public.}
+\label{tab:netbias}
 \end{table}
 
 \section{Per-corpus confusion matrices}
