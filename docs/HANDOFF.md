@@ -25,6 +25,10 @@ current.
   second as record 24481860. It has three authors (`CITATION.cff`). The "Next session:
   publication" plan below is historical: it describes a single-author paper and a Hub
   article, and neither is the plan any more.
+- **Post-hoc uncertainty/sensitivity views are in** (`data/uncertainty_sensitivity.json`,
+  generated report `docs/UNCERTAINTY-SENSITIVITY.md`, D103, `make uncertainty`): closed-form
+  cluster variance and jackknife beside the bootstrap, bounds on prompt-variant contrasts,
+  abstention and calibration views. Exploratory; no registered verdict is re-decided.
 - **Post-hoc cluster analyses are in** (`data/cluster_posthoc.json`, D091/D092,
   `make cluster-posthoc`): exact ICCs, factory-level clustering, and cluster-sensitivity
   bounds on the evaluation arms.
