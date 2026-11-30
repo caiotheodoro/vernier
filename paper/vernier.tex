@@ -20,6 +20,7 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[font=footnotesize,skip=4pt]{caption}
+\usepackage{float}  % [H] for the appendix tables: each stays under its own heading
 
 \setlength{\tabcolsep}{4pt}
 \sloppy
@@ -65,8 +66,8 @@ IDs, direct cluster-robust inference cannot run on the published sample. Third, 
 gold-correction over the vendor's 9{,}800-frame stored arms moves the active-manipulation lead
 over EPIC-KITCHENS-100 from $+6.62$ to $-1.32$\,pp (iid 95\% CI $[-10.78, +8.14]$; post-hoc
 cluster sensitivity $[-11.28, +8.64]$ to $[-12.07, +9.43]$), leaving the lead unresolved.
-Resolving it takes roughly 89 gold frames per arm under iid (55 more than exist) and 93 to 115
-under clustering. Because all \vernierNPrimary{} labels are single-rater and the vendor's judge
+Resolving it takes roughly 89 gold frames per arm under iid (55 more in total across the two
+arms than exist) and 93 to 115 per arm under clustering. Because all \vernierNPrimary{} labels are single-rater and the vendor's judge
 reverses on EPIC-KITCHENS-100 manipulation, an independent second rater is needed before
 generalising this asymmetry into an upper-bound claim.
 \end{abstract}
@@ -111,7 +112,8 @@ corpus carrying real worker and factory identifiers. Our contributions are fourf
       active-manipulation lead over EPIC-KITCHENS-100 from $+6.62$ to $-1.32$ percentage points
       (iid 95\% CI $[-10.78, +8.14]$), covering both zero and the published margin. Resolving
       whether the published margin is excluded requires roughly 89 gold frames per arm under iid
-      (about 55 more than exist) and 93 to 115 under post-hoc cluster sensitivity
+      (about 55 more in total across the two arms than exist) and 93 to 115 per arm under
+      post-hoc cluster sensitivity
       (\S\ref{sec:prevalence}).
 \item \textbf{Measured worker and factory clustering in an egocentric corpus, with cluster-robust
       sensitivity bounds.} Across two 10{,}000-frame raw-corpus draws, worker clustering yields
@@ -388,8 +390,8 @@ $+4.71$\,pp ($[-2.31, +11.74]$), likewise unresolved.
 Using the exact PPI++ variance decomposition (which holds the unlabelled pool's variance as a
 non-shrinking floor), excluding the published $+6.62$\,pp active-manipulation margin at the
 current point estimate requires about \textbf{89} gold frames per arm under iid over the vendor's
-9{,}800-frame arms---roughly \textbf{55} more labelled frames than the 63 and 60 currently
-collected (compared with 226 per arm when using only the 200-frame open-judge pool). As the next
+9{,}800-frame arms---roughly \textbf{55} more labelled frames in total across the two arms than the
+63 and 60 currently collected (compared with 226 per arm when using only the 200-frame open-judge pool). As the next
 section shows, accounting for clustering raises that requirement further. This margin estimand was
 not pre-registered and is reported as exploratory.
 
@@ -690,6 +692,7 @@ roughly \vernierExtraGoldTotalLo{} to \vernierExtraGoldTotalHi{} additional gold
 (\vernierExtraGoldPerArmLo{} to \vernierExtraGoldPerArmHi{} per arm), and worker identifiers
 shipped alongside evaluation frames.
 
+\clearpage  % the appendix opens a page, so its first heading is not stranded under the conclusion
 \appendix
 
 \section{Pre-registration outcomes and protocol deviations}
@@ -699,7 +702,7 @@ Table~\ref{tab:ledger} summarises every hypothesis pre-registered in
 \texttt{docs/PRE-REGISTRATION.md} alongside the exploratory comparative margin. Table~\ref{tab:dev}
 lists the substantive methodological deviations from the frozen protocol.
 
-\begin{table}[h]
+\begin{table}[H]
 \centering\footnotesize
 \input{generated/ledger}
 \caption{Complete slate of pre-registered hypotheses, thresholds, observed outcomes, and the
@@ -707,7 +710,7 @@ exploratory comparative margin.}
 \label{tab:ledger}
 \end{table}
 
-\begin{table}[h]
+\begin{table}[H]
 \centering\footnotesize
 \begin{tabular}{@{}lp{0.76\linewidth}@{}}
 \toprule
@@ -756,7 +759,7 @@ records appear in the repository's decision log.}
 \section{Per-corpus confusion matrices}
 \label{app:confusion}
 
-\begin{table}[h]
+\begin{table}[H]
 \centering\footnotesize
 \input{generated/confusion_per_corpus}
 \caption{Per-corpus confusion matrices ($n = \vernierNPrimary{}$) for both the vendor's stored
@@ -769,7 +772,7 @@ pooled direction.}
 \section{Open-judge prevalences and PPI++ variance decomposition}
 \label{app:ppivar}
 
-\begin{table}[h]
+\begin{table}[H]
 \centering\footnotesize
 \input{generated/prevalence}
 \caption{Gold-corrected prevalences using the live open judge (\texttt{Qwen3-VL}) over the
@@ -778,7 +781,7 @@ bounds on width.}
 \label{tab:prev}
 \end{table}
 
-\begin{table}[h]
+\begin{table}[H]
 \centering\footnotesize
 \input{generated/ppi_variance}
 \caption{PPI++ variance decomposition for both the vendor full arm ($N = 9{,}800$) and the
@@ -791,7 +794,7 @@ clustering, the cluster variance floor) as the binding constraint.}
 \section{Raw-corpus cluster structure and exact ANOVA ICCs}
 \label{app:clusters}
 
-\begin{table}[h]
+\begin{table}[H]
 \centering\footnotesize
 \input{generated/cluster_detail}
 \caption{Cluster-size distribution, Kish's unequal-cluster factor $\tilde{m} = \sum m_i^2 / N$,
@@ -803,6 +806,10 @@ substantial share of the measured design effects.}
 \end{table}
 
 \bibliographystyle{plainnat}
+\begingroup
+\interlinepenalty=10000  % no reference entry is split across a page break
+\raggedright  % long dataset paths and revision hashes otherwise stretch justified lines
 \bibliography{refs}
+\endgroup
 
 \end{document}
