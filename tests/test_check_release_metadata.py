@@ -1,4 +1,4 @@
-"""`scripts/check_release_metadata.py` and the offline half of `scripts/check_availability.py` (D103).
+"""`scripts/check_release_metadata.py` and the offline half of `scripts/check_availability.py` (D106).
 
 Each failure case copies the real release files into a scratch root and breaks one thing, so
 the test says the gate fails for that reason and passes without it. No network anywhere.

@@ -3533,7 +3533,7 @@ Not fixed, and not hidden by the rounding: `scripts/margin_analysis.py` still su
 
 ---
 
-## D103 — Release documents held to the release metadata and to a generated availability snapshot (2026-11-30 UTC)
+## D106 — Release documents held to the release metadata and to a generated availability snapshot (2026-11-30 UTC)
 
 **What was wrong.** The documents that say which version this is, where it can be obtained and how it is re-run (`README.md`, `llms.txt`, `AGENTS.md`, `CITATION.cff`, `.zenodo.json`, `docs/REPRODUCTION.md`) were checked for figures (D081, D102) and for retired designs (D050), and not for versions, DOIs, availability or commands. Checking them against the hosts and the `Makefile` found:
 

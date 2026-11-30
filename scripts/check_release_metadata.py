@@ -1,4 +1,4 @@
-"""Hold the release prose to the release metadata and to the availability snapshot (D103).
+"""Hold the release prose to the release metadata and to the availability snapshot (D106).
 
 `AGENTS.md` rule 2 says prose carrying a number the pipeline no longer produces is a bug.
 The same holds for a version, a date, a DOI or a command: `CITATION.cff`, `.zenodo.json`,

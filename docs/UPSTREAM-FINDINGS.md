@@ -118,7 +118,7 @@ Queried directly: **404, not 401.** The org hosts exactly four datasets — `Ego
 `Egocentric-100K`, and the two evaluation sets. A third-party repo `easpeeder/Egocentric-1M`
 exists and is unaffiliated as far as can be determined.
 
-*Later observation (D103).* The paragraph above is what was seen when F6 was written and is
+*Later observation (D106).* The paragraph above is what was seen when F6 was written and is
 left as written. `docs/AVAILABILITY.md` records a later anonymous query: the status code and
 the org's public listing are both different from the above, and the status is the same one
 the Hub gives for a name that was never registered, so it does not tell absent from private.

@@ -113,10 +113,10 @@ hf-dataset:    ## Build the Hugging Face dataset release under hf/dataset/ from 
 hf-model:      ## Build the Hugging Face model release (rung-1 probe + card) under hf/model/.
 	python3 scripts/export_hf_model.py
 
-availability:  ## NETWORK, read-only: observe what is deposited/tagged/served and rewrite docs/AVAILABILITY.{json,md} (D103). Not part of validate.
+availability:  ## NETWORK, read-only: observe what is deposited/tagged/served and rewrite docs/AVAILABILITY.{json,md} (D106). Not part of validate.
 	python3 scripts/check_availability.py
 
-check-release-metadata:  ## Offline (D103): CITATION.cff, .zenodo.json, the paper, the release docs and docs/AVAILABILITY.json agree; reproduction commands are real targets.
+check-release-metadata:  ## Offline (D106): CITATION.cff, .zenodo.json, the paper, the release docs and docs/AVAILABILITY.json agree; reproduction commands are real targets.
 	python3 scripts/check_release_metadata.py
 
 validate: privacy-gate test typecheck fixtures check-stale-prose check-prose-figures check-release-metadata  ## All gates: structure, no placeholders, internal consistency, privacy, no stale design language.

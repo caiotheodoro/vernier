@@ -1,7 +1,7 @@
-"""Probe what is actually published, write it down, and render it (`docs/DECISIONS.md` D103).
+"""Probe what is actually published, write it down, and render it (`docs/DECISIONS.md` D106).
 
 `README.md`, `CITATION.cff`, `llms.txt` and `docs/REPRODUCTION.md` say where the paper, the
-data, the probe and the Space can be obtained and which version each one is. Until D103 those
+data, the probe and the Space can be obtained and which version each one is. Until D106 those
 sentences were written by hand from memory of what had been pushed, and three of them were
 wrong on the day they were checked. This script asks the hosts and records the answers:
 
