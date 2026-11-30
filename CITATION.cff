@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite the paper. The work began, and was first published, on 2026-09-05; date-released is the date of the version named below."
 title: "When a Model Judge Certifies a Dataset: Asymmetric Over-Calling, Worker Clustering, and Unresolved Margins in Egocentric-10K"
-type: article
+type: software
 authors:
   - family-names: Theodoro
     given-names: Caio
