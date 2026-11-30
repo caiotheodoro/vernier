@@ -10,7 +10,8 @@
 .PHONY: help effective-n survey sample replicate judge human-labels agreement prompt-sweep check-stale-prose hf-dataset hf-model space space-data space-stats space-thumbs lock \
         domain-bias distil calibrate probe card validate privacy-gate \
         test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures margin paper paper-tables install-hooks \
-        cluster-posthoc inter-rater-v2 r2-audit
+        cluster-posthoc inter-rater-v2 \
+        r2-audit coverage-accounting coverage-probe
 
 NOT_YET = @echo "not yet implemented -- see docs/HANDOFF.md for which wave lands this" >&2 && exit 1
 PASS ?= primary
@@ -89,6 +90,13 @@ paper-tables:  ## Regenerate the paper's LaTeX tables from the committed result 
 paper: paper-tables  ## Build paper/vernier.pdf with tectonic (not part of validate; needs tectonic)
 	cd paper && SOURCE_DATE_EPOCH=1795996800 tectonic -X compile --keep-logs vernier.tex  # fixed epoch (2026-11-30 00:00 UTC, the \date): the PDF is byte-reproducible from a given source. --keep-logs leaves vernier.log for the overfull-box test (D100)
 
+coverage-accounting: ## Offline: docs/COVERAGE-ACCOUNTING.md and data/coverage_accounting.json still equal a fresh run over the committed records.
+	python3 scripts/coverage_accounting.py --check
+
+coverage-probe: ## Network, read-only: re-snapshot public Hub metadata for the builddotai releases, then regenerate the ledger.
+	python3 scripts/probe_upstream_releases.py
+	python3 scripts/coverage_accounting.py
+
 check-prose-figures: ## Every figure in prose still equals the file that produces it (AGENTS.md rule 2)
 	python3 scripts/check_prose_figures.py
 
@@ -116,7 +124,7 @@ hf-dataset:    ## Build the Hugging Face dataset release under hf/dataset/ from 
 hf-model:      ## Build the Hugging Face model release (rung-1 probe + card) under hf/model/.
 	python3 scripts/export_hf_model.py
 
-validate: privacy-gate test typecheck fixtures check-stale-prose check-prose-figures  ## All gates: structure, no placeholders, internal consistency, privacy, no stale design language.
+validate: privacy-gate test typecheck fixtures check-stale-prose check-prose-figures coverage-accounting  ## All gates: structure, no placeholders, internal consistency, privacy, no stale design language.
 
 privacy-gate:  ## Fail loudly if anything under docs/private/ is stageable.
 	@if git add -A --dry-run 2>/dev/null | grep -q 'docs/private'; then \

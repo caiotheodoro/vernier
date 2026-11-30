@@ -1,0 +1,261 @@
+{
+  "authenticated": false,
+  "control": {
+    "id": "builddotai/vernier-probe-control-no-such-dataset",
+    "note": "a name that cannot exist; its status is what 'absent' looks like unauthenticated",
+    "unauthenticated_http_status": 401
+  },
+  "evaluation_parquet_footers": {
+    "builddotai/Egocentric-100K-Evaluation": {
+      "parquets": [
+        {
+          "columns": [
+            {
+              "name": "image",
+              "type": "struct<bytes: binary, path: string>"
+            },
+            {
+              "name": "source_dataset",
+              "type": "string"
+            },
+            {
+              "name": "hand_count",
+              "type": "int32"
+            },
+            {
+              "name": "active_labor",
+              "type": "string"
+            }
+          ],
+          "file": "ego4d.parquet",
+          "num_rows": 10000
+        },
+        {
+          "columns": [
+            {
+              "name": "image",
+              "type": "struct<bytes: binary, path: string>"
+            },
+            {
+              "name": "source_dataset",
+              "type": "string"
+            },
+            {
+              "name": "hand_count",
+              "type": "int32"
+            },
+            {
+              "name": "active_labor",
+              "type": "string"
+            }
+          ],
+          "file": "egocentric_100k.parquet",
+          "num_rows": 10000
+        },
+        {
+          "columns": [
+            {
+              "name": "image",
+              "type": "struct<bytes: binary, path: string>"
+            },
+            {
+              "name": "source_dataset",
+              "type": "string"
+            },
+            {
+              "name": "hand_count",
+              "type": "int32"
+            },
+            {
+              "name": "active_labor",
+              "type": "string"
+            }
+          ],
+          "file": "epic_kitchens.parquet",
+          "num_rows": 10000
+        }
+      ],
+      "revision": "d0f69a56b0525c1bead80d918dc57ef83dcac899"
+    },
+    "builddotai/Egocentric-10K-Evaluation": {
+      "parquets": [
+        {
+          "columns": [
+            {
+              "name": "frame_id",
+              "type": "string"
+            },
+            {
+              "name": "image",
+              "type": "struct<bytes: binary, path: string>"
+            },
+            {
+              "name": "source_dataset",
+              "type": "string"
+            },
+            {
+              "name": "hand_count",
+              "type": "int32"
+            },
+            {
+              "name": "active_labor",
+              "type": "string"
+            }
+          ],
+          "file": "ego4d.parquet",
+          "num_rows": 10000
+        },
+        {
+          "columns": [
+            {
+              "name": "frame_id",
+              "type": "string"
+            },
+            {
+              "name": "image",
+              "type": "struct<bytes: binary, path: string>"
+            },
+            {
+              "name": "source_dataset",
+              "type": "string"
+            },
+            {
+              "name": "hand_count",
+              "type": "int32"
+            },
+            {
+              "name": "active_labor",
+              "type": "string"
+            }
+          ],
+          "file": "egocentric_10k.parquet",
+          "num_rows": 10000
+        },
+        {
+          "columns": [
+            {
+              "name": "frame_id",
+              "type": "string"
+            },
+            {
+              "name": "image",
+              "type": "struct<bytes: binary, path: string>"
+            },
+            {
+              "name": "source_dataset",
+              "type": "string"
+            },
+            {
+              "name": "hand_count",
+              "type": "int32"
+            },
+            {
+              "name": "active_labor",
+              "type": "string"
+            }
+          ],
+          "file": "epic_kitchens.parquet",
+          "num_rows": 10000
+        }
+      ],
+      "revision": "d74b7883c998dd360e3f051830fcc792a83985e6"
+    }
+  },
+  "generated_by": "scripts/probe_upstream_releases.py",
+  "named_releases": [
+    {
+      "id": "builddotai/Egocentric-10K",
+      "in_org_listing": true,
+      "unauthenticated_http_status": 200
+    },
+    {
+      "id": "builddotai/Egocentric-100K",
+      "in_org_listing": true,
+      "unauthenticated_http_status": 200
+    },
+    {
+      "id": "builddotai/Egocentric-10K-Evaluation",
+      "in_org_listing": true,
+      "unauthenticated_http_status": 200
+    },
+    {
+      "id": "builddotai/Egocentric-100K-Evaluation",
+      "in_org_listing": true,
+      "unauthenticated_http_status": 200
+    },
+    {
+      "id": "builddotai/Egocentric-1M",
+      "in_org_listing": false,
+      "unauthenticated_http_status": 401
+    }
+  ],
+  "org": "builddotai",
+  "org_datasets": [
+    {
+      "gated": "auto",
+      "head_sha": "fae604b751b25337d6fd8c4c53e595910c28f68f",
+      "id": "builddotai/Egocentric-100K",
+      "last_modified": "2026-02-16T05:56:56.000Z"
+    },
+    {
+      "gated": false,
+      "head_sha": "d0f69a56b0525c1bead80d918dc57ef83dcac899",
+      "id": "builddotai/Egocentric-100K-Evaluation",
+      "last_modified": "2025-12-09T21:15:49.000Z"
+    },
+    {
+      "gated": "auto",
+      "head_sha": "3e5f87c88c54ce8343865d8e2a8c171f18385a05",
+      "id": "builddotai/Egocentric-10K",
+      "last_modified": "2026-02-16T05:58:56.000Z"
+    },
+    {
+      "gated": false,
+      "head_sha": "d74b7883c998dd360e3f051830fcc792a83985e6",
+      "id": "builddotai/Egocentric-10K-Evaluation",
+      "last_modified": "2025-11-10T15:37:37.000Z"
+    },
+    {
+      "gated": "auto",
+      "head_sha": "3c3da0806e4eea8a69b5fa74adefa8c6974df653",
+      "id": "builddotai/shop.build.ai-samples",
+      "last_modified": "2026-11-24T06:17:17.000Z"
+    }
+  ],
+  "raw_corpus_file_listings": {
+    "builddotai/Egocentric-100K": {
+      "files_by_suffix": {
+        "(none)": 1,
+        "json": 14229,
+        "md": 1,
+        "tar": 29966
+      },
+      "n_factories": 238,
+      "n_files": 44197,
+      "n_tar_shards": 29966,
+      "n_worker_dirs_with_intrinsics": 14228,
+      "n_worker_dirs_with_intrinsics_but_no_tar": 0,
+      "n_worker_dirs_with_tar": 14228,
+      "n_worker_dirs_with_tar_but_no_intrinsics": 0,
+      "revision": "fae604b751b25337d6fd8c4c53e595910c28f68f"
+    },
+    "builddotai/Egocentric-10K": {
+      "files_by_suffix": {
+        "(none)": 1,
+        "json": 2144,
+        "md": 1,
+        "png": 4,
+        "tar": 19495
+      },
+      "n_factories": 85,
+      "n_files": 21645,
+      "n_tar_shards": 19495,
+      "n_worker_dirs_with_intrinsics": 2144,
+      "n_worker_dirs_with_intrinsics_but_no_tar": 0,
+      "n_worker_dirs_with_tar": 2144,
+      "n_worker_dirs_with_tar_but_no_intrinsics": 0,
+      "revision": "3e5f87c88c54ce8343865d8e2a8c171f18385a05"
+    }
+  },
+  "retrieved_utc": "2026-11-30T16:23:08Z"
+}
