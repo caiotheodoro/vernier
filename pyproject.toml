@@ -45,6 +45,10 @@ stats = [
 dev = [
     "pytest>=8.0",
     "mypy>=1.10",
+    # scripts/check_ci_workflow.py reads .github/workflows/ci.yml as YAML (docs/DECISIONS.md
+    # D110). Already locked in constraints.txt through huggingface-hub; named here so the gate
+    # does not depend on another extra being installed.
+    "pyyaml>=6.0",
 ]
 probes = [
     "scikit-learn>=1.4",
@@ -103,6 +107,10 @@ ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
 module = ["sklearn", "sklearn.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["yaml"]
 ignore_missing_imports = true
 
 [[tool.mypy.overrides]]

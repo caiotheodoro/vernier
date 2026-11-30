@@ -1,30 +1,61 @@
 name: validate
 
+# A branch that carries results is validated when it is pushed, not only when it becomes a pull
+# request: integration branches (`hillclimb/**`, `integration/**`, `release/**`) may never be
+# one. `workflow_dispatch` runs the same jobs on any other ref by hand. No `paths` filter: a
+# change that touches only prose can still break a prose gate. scripts/check_ci_workflow.py
+# (`make validate`) fails if a trigger, a gate step or a hardening line below is removed.
 on:
   push:
-    branches: [main, "sprint/**"]
+    branches: [main, "sprint/**", "hillclimb/**", "integration/**", "release/**"]
   pull_request:
+  workflow_dispatch:
 
 # Read-only token: no job here publishes, tags, comments or deploys. A step that needs more
 # must ask for it by name, in its own job.
 permissions:
   contents: read
 
+# Only a pull request's superseded run is cancelled. A cancelled push run is a commit range
+# no run reported on, so pushed branches queue instead.
 concurrency:
-  group: validate-${{ github.ref }}
-  cancel-in-progress: true
+  group: validate-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # Every action is pinned to a commit SHA (the tag it was resolved from is in the comment): a
 # moved tag cannot change what runs. tests/test_privacy_ci_gates.py fails on an unpinned `uses:`.
 jobs:
+  # The history-wide forms of the privacy gate and the secret scan, in a job of their own: a leak
+  # fails the run in seconds and is not buried under the test log, and a refusal here does not
+  # stop `validate` from reporting on the commit. Both read every ref the clone has, not only
+  # the commit under test (docs/CI-COVERAGE.md says what that means for a run). Standard
+  # library only, so nothing is installed.
+  history:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.11"
+      - name: privacy gate (work tree and full history)
+        run: python scripts/privacy_gate.py --require-history
+      # `!cancelled()`: the scan runs whether or not the privacy gate passed. Either fails the job.
+      - name: secret scan (work tree and full history)
+        if: ${{ !cancelled() }}
+        run: python scripts/secret_scan.py --history
+
   validate:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          # Full history: the privacy gate and the secret scan search every commit, and the
-          # freeze gate diffs against the base.
+          # Full history: the freeze gate diffs against the base. `make validate` repeats the
+          # work-tree forms of the privacy gate and the secret scan.
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
@@ -33,26 +64,22 @@ jobs:
       - run: python -m pip install --upgrade pip
       - run: pip install -e ".[dev,data,stats,probes,judges,cloud]" -c constraints.txt
 
-      # The history-wide forms of the gates run first and on their own, so a leak fails the
-      # run in seconds and is not buried under the test log. `make validate` repeats the
-      # work-tree forms.
-      - name: privacy gate (work tree and full history)
-        run: python scripts/privacy_gate.py --require-history
-      - name: secret scan (work tree and full history)
-        run: python scripts/secret_scan.py --history
+      # The base is the pull request's base; for any other branch than the default one, the
+      # default branch, so the first push of a branch, a forced push, a rerun and a manual run
+      # are all compared with something. scripts/ci_freeze_base.py states the rule.
       - name: freeze gate (manifest, and no frozen path changed since the base)
         env:
-          BASE_REF: ${{ github.base_ref }}
           BEFORE_SHA: ${{ github.event.before }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
-          if [ -n "$BASE_REF" ]; then
-            python scripts/check_frozen.py --base "origin/$BASE_REF"
-          elif [ -n "$BEFORE_SHA" ] && git cat-file -e "$BEFORE_SHA^{commit}" 2>/dev/null; then
-            python scripts/check_frozen.py --base "$BEFORE_SHA"
+          base="$(python scripts/ci_freeze_base.py)"
+          if [ -n "$base" ]; then
+            python scripts/check_frozen.py --base "$base"
           else
-            echo "no base commit available (new branch or forced push): manifest check only"
             python scripts/check_frozen.py
           fi
+      - name: the workflow still covers what it must (triggers, required steps, hardening)
+        run: python scripts/check_ci_workflow.py --list-branches
 
       - run: make validate
 

@@ -1,0 +1,166 @@
+# CI coverage: which pushes are validated, by what, and what was observed
+
+`docs/PRIVACY-CI.md` describes the gates. This file is about whether they run: which refs
+start the workflow, which checks only exist there, what a run compares a branch with, and what
+GitHub was seen to do. `docs/DECISIONS.md` D110 is the entry. Counts are not quoted here; every
+gate prints its own, and `docs/CI-RUNS.md` is generated.
+
+## The gap this closes
+
+`.github/workflows/ci.yml` ran on pushes to `main` and `sprint/**` and on pull requests. The
+work of the hillclimb program lands on `hillclimb/**` branches that are pushed and integrated
+without a pull request. For those branches:
+
+| | before D110 | now |
+|---|---|---|
+| a push starts a run | no | yes: `hillclimb/**`, `integration/**`, `release/**`, beside `main` and `sprint/**` |
+| a run can be started by hand on any other ref | no | yes: `workflow_dispatch` |
+| history-wide privacy gate and secret scan (`--require-history`, `--history`) | not run: `make validate` runs the work-tree forms | run, in their own job |
+| freeze gate with a base (`check_frozen.py --base`) | not run | run, against the default branch |
+| slow deterministic generators on the claimed interpreter | not run unless someone ran them locally | run |
+| the Space build and the hygiene gate over `space/dist/` | not run | run |
+
+`docs/CI-RUNS.md` records that the integration branch this work was cut from had no run of the
+workflow at the time it was observed.
+
+The freeze gate had a second gap that did not depend on triggers. Its base was the pull
+request's base, or the previous head of the pushed branch. The first push of a branch, a
+forced push, a rerun and a manual run have no usable previous head, and those runs checked the
+manifest only. A branch that edits a frozen file and rewrites its `docs/FROZEN.sha256` line in
+the same push passes a manifest-only check. `tests/test_ci_coverage.py` builds that branch in a
+scratch clone, shows the manifest check passing on it, and requires the resolved base to catch
+both the file and the rewritten line.
+
+## What runs when
+
+| Event | Starts a run | Freeze-gate base (`scripts/ci_freeze_base.py`) |
+|---|---|---|
+| pull request, any base | yes | `origin/<base branch>`; a base that is not in the clone fails the run |
+| push to `main` | yes | the previous head, if it is an ancestor of the new one |
+| push to `main` with no such head (forced push) | yes | none: manifest check only, with a warning annotation on the run |
+| push to `sprint/**`, `hillclimb/**`, `integration/**`, `release/**` | yes | `origin/main`: every commit the branch adds |
+| push to any other branch | no | — |
+| manual run (`workflow_dispatch`) on a branch other than `main` | yes | `origin/main` |
+| manual run on `main` | yes | none: manifest check only, with a warning |
+
+`check_frozen.py` diffs `base...HEAD`, so `origin/main` as base means "everything this branch
+has that `main` does not", whatever the push that delivered it and whichever earlier run was
+cancelled or never started. The default branch's name is read from the event, not typed.
+
+A push run is no longer cancelled by the next push to the same branch. Under the previous-head
+rule a cancelled run was a commit range that no run reported on. Only a pull request's
+superseded run is cancelled now.
+
+## Three jobs, none waiting on another
+
+| Job | Runs | Needs installed |
+|---|---|---|
+| `history` | the privacy gate with `--require-history`, the secret scan with `--history` | nothing: standard library |
+| `validate` | the freeze gate against the resolved base, the CI-coverage gate, `make validate`, the slow deterministic generators, the clean-tree check, the provenance record | the locked environment |
+| `space` | `npm ci`, `npm run build`, the hygiene gate over `space/dist/` | node |
+
+Until D110 the two history gates were the first steps of `validate`, and a refusal there
+skipped every later step. The first run observed on GitHub did exactly that
+(`docs/CI-RUNS.md`): the secret scan refused, and the freeze gate, `make validate` and the
+deterministic gate never ran. The scan was right to refuse. It reads every ref in the clone,
+the workflow's full-history checkout fetches every branch of the remote, and one of those
+branches, `hillclimb/w1/vernier-artifact-release`, still carries the test-fixture key header
+that D107 squashed out of the integrated branch. D107 said the scan would refuse in any clone
+that had fetched that branch, until the branch is deleted; CI is such a clone.
+
+Nothing was waived and the scan's scope was not narrowed to the commit under test. Two things
+changed instead. The history gates are a job of their own, so a refusal there still makes the
+run red and no longer hides what the other gates say about the commit. And on a history
+refusal the scan now prints, per refused blob, which refs reach it and whether `HEAD` does;
+the verdict is the same, and the log says whose history the blob is in.
+
+The consequence is stated plainly: **while that branch exists on the remote, the `history` job
+is red on every branch of this repository, `main` included once this workflow is there.**
+Deleting the branch is the owner's act (D107 left it to the owner) and was not done here.
+
+## What the runs on GitHub found
+
+`docs/CI-RUNS.md` has the runs. Two gates were red, neither on something this lane changed:
+
+- `history`: the secret scan, for the reason above.
+- `validate`: the slow deterministic gate. `data/h6_a8_predictions.json` regenerated on
+  GitHub's runner did not have the committed bytes; the other ten generators reproduced there,
+  and all eleven reproduce on the development machine. The cause and the size of the
+  difference are not established. The generator, the committed file and the gate are
+  unchanged. This gate runs only in the workflow, so before this branch family had runs
+  nothing could have shown it.
+
+The freeze gate, the CI-coverage gate and `make validate` passed on the runner in that run.
+
+## What keeps it that way
+
+`scripts/check_ci_workflow.py` (`make check-ci-workflow`, part of `make validate`, and a step
+of the workflow itself) parses the workflow and fails if:
+
+- `push`, `pull_request` or `workflow_dispatch` is gone, `pull_request_target` or
+  `workflow_run` appears, or a trigger is narrowed by `paths`, `paths-ignore`,
+  `branches-ignore`, or a `branches`/`types` filter on pull requests;
+- a branch listed in `MUST_RUN_ON_PUSH` no longer matches a push filter. The list names `main`,
+  the sprint branch, the integration branch this work was cut from, this lane's own branch,
+  and one name in each of the two reserved families. A filter using syntax the gate does not
+  implement (`!`, `?`, `+`, `[...]`) is refused, not assumed to match;
+- a required command is missing from its job, runs before a gate it must follow, sits behind
+  `if:`, or cannot fail the run (`continue-on-error`, `|| true`, `set +e`). Only the two
+  provenance steps and the history secret scan may carry `if:`, and only `always()` or
+  `!cancelled()`, which make a step run after a failure too and never less;
+- a required job (`history`, `validate`, `space`) is gone or carries `if`, `needs` or
+  `continue-on-error`;
+- the token's permissions are anything other than `contents: read`, a checkout persists
+  credentials, the checkout of `history` or `validate` is shallow, an action is not pinned to a commit SHA, a
+  job has no timeout, or `cancel-in-progress` applies to pushes.
+
+`tests/test_ci_coverage.py` applies each of those as a mutation to the committed workflow and
+requires the finding. The older assertions in `tests/test_privacy_ci_gates.py` are unchanged
+and still pass.
+
+No required check was removed, waived or narrowed. One step was added (the gate above), and
+the two history gates moved to their own job with the same commands. The freeze step still
+calls `check_frozen.py --base`; what changed is how the base is chosen.
+
+## What was observed on GitHub
+
+`scripts/observe_ci_runs.py` (`make ci-runs`, network, read-only, not in `make validate`) asks
+the GitHub API for the workflow's runs on named branches and writes `docs/CI-RUNS.json`;
+`docs/CI-RUNS.md` is its rendering, checked offline by the gate above. That file is the
+evidence, and it carries the run ids, the event, the commit, the conclusion of every step, and
+the number of pull requests open for the head.
+
+What it is evidence for: that a push to this lane's branch, with no pull request, started the
+workflow on GitHub, and what each job and step of each such run concluded, the red ones
+included. What it is not evidence for is below.
+
+## Limits
+
+- **A green `validate` job beside a red `history` job is a red run.** Splitting the jobs made
+  the rest of the validation visible; it did not make the run pass, and nothing here treats
+  it as passing.
+- **The history gates' verdict depends on which branches the remote has when the run starts**,
+  not only on the commit. The same commit can be red today and green after a branch is
+  deleted. That was already true and is now written down.
+
+- **The observation is of an earlier commit than the one that records it.** Committing
+  `docs/CI-RUNS.json` makes a new commit with its own run. The record names the commits it saw.
+- **A branch outside the listed families gets no push run.** `scratch/idea` is validated only
+  by a pull request or a manual run. A test states this so that it is not read as covered.
+- **Branch protection and required status checks are GitHub settings.** They are not in the
+  repository and nothing here reads or changes them. A red run on an integration branch does
+  not stop anyone merging it by hand.
+- **The freeze base on `main` after a forced push is still nothing.** There is no earlier
+  commit to compare with that the event vouches for. The run says so in a warning and checks
+  the manifest.
+- **The comparison is with `origin/main` as it is when the run starts.** A branch that
+  legitimately adds a recorded change to a frozen file (a new label batch under a decision
+  entry, as D085 was) is red against `main` until that change is on `main`. That is the same
+  result a pull request into `main` already gave.
+- **The gate reads the workflow; it does not execute it.** A step that runs the right command
+  in the wrong directory, or an expression that evaluates differently on GitHub, passes the
+  gate. The observed run is the check on that, for the commit observed.
+- **The branch-filter matcher implements literals, `*` and `**`.** That is all the workflow
+  uses. It was compared with GitHub's behaviour only through the runs in `docs/CI-RUNS.md`.
+- **Fork pull requests** run with a read-only token and no secrets, as before. Nothing here
+  was tested from a fork.

@@ -11,7 +11,7 @@
         domain-bias distil calibrate probe card validate privacy-gate \
         test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures margin paper paper-tables install-hooks \
         cluster-posthoc inter-rater-v2 uncertainty \
-        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export
+        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow ci-runs
 
 NOT_YET = @echo "not yet implemented -- see docs/HANDOFF.md for which wave lands this" >&2 && exit 1
 PASS ?= primary
@@ -172,7 +172,7 @@ release:       ## Build the deterministic public bundles + RELEASE_INDEX.json + 
 release-verify: ## Re-hash release/dist/ against its own index and checksums.
 	python3 scripts/build_release.py --verify release/dist
 
-validate: privacy-gate secret-scan check-frozen release-hygiene test typecheck fixtures check-stale-prose check-prose-figures coverage-accounting check-release-metadata check-deterministic check-reproduction  ## All gates: structure, no placeholders, internal consistency, privacy, secrets, freeze, no stale design language, reproducible artifacts.
+validate: privacy-gate secret-scan check-frozen check-ci-workflow release-hygiene test typecheck fixtures check-stale-prose check-prose-figures coverage-accounting check-release-metadata check-deterministic check-reproduction  ## All gates: structure, no placeholders, internal consistency, privacy, secrets, freeze, no stale design language, reproducible artifacts, CI still covering them.
 
 # docs/PRIVACY-CI.md describes each of the five gates below, what it cannot see, and how CI
 # runs the history-wide forms.
@@ -187,6 +187,13 @@ secret-scan:  ## Fail if a tracked file carries a credential-shaped string. `pyt
 check-frozen:  ## Frozen registrations, rubric, samples, labels and upstream prompts still match docs/FROZEN.sha256 and release/FROZEN-INPUTS.sha256.
 	python3 scripts/check_frozen.py
 	python3 scripts/build_release.py --check-frozen
+
+check-ci-workflow:  ## .github/workflows/ci.yml still triggers on integration branches, runs every required gate unconditionally and in order, and stays read-only and SHA-pinned (docs/CI-COVERAGE.md, D110).
+	python3 scripts/check_ci_workflow.py
+
+BRANCH ?= $(shell git rev-parse --abbrev-ref HEAD)
+ci-runs:  ## NETWORK, read-only: record which runs of the validation workflow GitHub has for BRANCH in docs/CI-RUNS.{json,md} (D110). Not part of validate.
+	python3 scripts/observe_ci_runs.py --branch "$(BRANCH)"
 
 release-hygiene:  ## Nothing oversized, ignored-but-tracked, credential-named or image-bearing is tracked or staged under hf/ or space/dist/.
 	python3 scripts/check_release_hygiene.py

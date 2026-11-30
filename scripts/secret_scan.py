@@ -227,6 +227,20 @@ def _full_sha(finding: Finding) -> str:
     return next(sha for sha in HISTORY_WAIVERS if sha.startswith(prefix))
 
 
+def refs_reaching(root: Path, blob_prefixes: set[str]) -> dict[str, list[str]]:
+    """Which refs (and HEAD) reach each blob. Run only for blobs with a finding: it changes no
+    verdict, it says where the blob lives, so a refusal caused by another branch is not mistaken
+    for one caused by the commit under test (docs/DECISIONS.md D110)."""
+    reached: dict[str, list[str]] = {prefix: [] for prefix in sorted(blob_prefixes)}
+    refs = ["HEAD", *_git(root, "for-each-ref", "--format=%(refname)").decode().split()]
+    for ref in refs:
+        objects = {line.split(" ", 1)[0] for line in _git(root, "rev-list", "--objects", ref).decode().splitlines()}
+        for prefix in reached:
+            if any(sha.startswith(prefix) for sha in objects):
+                reached[prefix].append(ref)
+    return reached
+
+
 def is_shallow(root: Path) -> bool:
     return _git(root, "rev-parse", "--is-shallow-repository").decode().strip() == "true"
 
@@ -250,7 +264,13 @@ def main(argv: list[str] | None = None) -> int:
             for finding in waived:
                 print(f"secret-scan: WAIVED {finding.render()}: {HISTORY_WAIVERS[_full_sha(finding)].reason}")
             seen = {(f.rule, f.digest) for f in findings}
-            findings.extend(f for f in past if (f.rule, f.digest) not in seen)
+            new = [f for f in past if (f.rule, f.digest) not in seen]
+            findings.extend(new)
+            blobs = {m.group(1) for f in new if (m := re.match(r"blob ([0-9a-f]+) ", f.where))}
+            for blob, refs in refs_reaching(root, blobs).items():
+                head = "HEAD reaches it" if "HEAD" in refs else "HEAD does not reach it"
+                others = [r for r in refs if r != "HEAD"]
+                print(f"secret-scan: blob {blob}: {head}; reached by {', '.join(others) or 'no ref'}", file=sys.stderr)
     except RuntimeError as exc:
         print(f"secret-scan: REFUSING, could not run: {exc}", file=sys.stderr)
         return 2
