@@ -778,7 +778,7 @@ def test_the_paper_has_no_overfull_box_beyond_five_points() -> None:
     assert not too_wide, too_wide
 
 
-# ── the build stamp is a fixed point, so `make paper` then `make release` compose (D108) ────
+# ── the build stamp is a fixed point, so `make paper` then `make release` compose (D111) ────
 
 
 def _stamp_repo(tmp_path: Path) -> Path:

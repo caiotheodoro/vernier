@@ -58,7 +58,7 @@ is part of `make validate`. Three things a first run meets that are intended:
   file is still written, and it is the committed one.
 - `make paper-tables` changes `paper/generated/provenance.tex` on a commit that has not been
   stamped yet. That file names the content commit: the newest commit that changed any path
-  other than the file itself (`docs/DECISIONS.md` D108). On a commit that changed only that
+  other than the file itself (`docs/DECISIONS.md` D111). On a commit that changed only that
   file the step rewrites it with the same bytes, which is the state `make release` requires;
   `make check-paper-stamp` says which state a checkout is in. No other generated file may
   change in either state.
@@ -86,7 +86,7 @@ retraining.
 
 `make paper` writes `paper/vernier.pdf`, and writes the same bytes on a second run from the
 same source. On a stamped commit it changes no tracked file, so `make paper` followed by
-`make release` builds from a clean tree (D108). The prebuilt glibc tectonic binary needs a recent glibc; the static musl build
+`make release` builds from a clean tree (D111). The prebuilt glibc tectonic binary needs a recent glibc; the static musl build
 runs where that one does not.
 
 **Tier 3: your own endpoint or corpus access.** `make sample` needs your own Hugging Face access

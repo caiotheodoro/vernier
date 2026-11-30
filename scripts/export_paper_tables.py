@@ -447,7 +447,7 @@ def content_revision(root: Path = _ROOT) -> str:
 
     Stamping HEAD cannot reach a fixed point, since committing the stamp makes a new HEAD, so
     every `make paper` left `provenance.tex` modified and `make release` refused the tree
-    (D108). The newest commit that touched any path other than `provenance.tex` has the same
+    (D111). The newest commit that touched any path other than `provenance.tex` has the same
     tree as HEAD everywhere outside that file, and committing the stamp does not move it.
 
     The hash is cut to a fixed length: `git rev-parse --short` grows with the object count, so

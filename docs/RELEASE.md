@@ -45,7 +45,7 @@ The Hugging Face bundles are as deterministic as the two exporters. The model bu
   names, and the index must equal HEAD. `--allow-dirty` overrides this, marks the index
   `"dirty": true`, and suffixes every bundle name with `-dirty`.
 - Through `make release` only: a commit whose `paper/generated/provenance.tex` does not name
-  the content commit (`make check-paper-stamp`, `docs/DECISIONS.md` D108). The paper source in
+  the content commit (`make check-paper-stamp`, `docs/DECISIONS.md` D111). The paper source in
   the bundle then prints the commit it was built from, and `make paper` before `make release`
   leaves the tree clean. `scripts/build_release.py` called directly does not run this check.
 - Any path under `docs/private/` (`AGENTS.md` rule 5), and any `.env` file other than

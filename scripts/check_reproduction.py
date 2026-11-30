@@ -16,7 +16,7 @@ Two expected departures, both by design and both checked rather than waved throu
   (`vernier.card.verify_and_exit`). The expected code is derived from the committed card's own
   verdict, so the step passes only if the regenerated verdict still says what the file says.
 - `paper/generated/provenance.tex` names the content commit and so changes with every
-  commit that is not a stamp commit (`scripts/export_paper_tables.py`, D108). Its `\\vernierGitRev` line is excluded from the
+  commit that is not a stamp commit (`scripts/export_paper_tables.py`, D111). Its `\\vernierGitRev` line is excluded from the
   comparison; every other line of it must match.
 
 Steps that need the network (`make distil`, `make sample`) or a live judge

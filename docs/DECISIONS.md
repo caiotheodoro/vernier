@@ -3638,7 +3638,7 @@ Nine branches were cut from the same commit of `sprint/v21-v30-refinement` and m
 
 ---
 
-## D108 — The paper's build stamp names the content commit, so `make paper` and `make release` compose (2026-11-30 UTC)
+## D111 — The paper's build stamp names the content commit, so `make paper` and `make release` compose (2026-11-30 UTC)
 
 **What was wrong.** `scripts/export_paper_tables.py` wrote `git rev-parse --short HEAD` into `paper/generated/provenance.tex`, a tracked file. The commit that holds a stamp is never the commit the stamp names, so on every checkout `make paper-tables`, and `make paper` which runs it first, left that file modified. `scripts/build_release.py` refuses a tree whose tracked files differ from HEAD, so `make paper` followed by `make release` failed on any commit, and the only way through was `git checkout` of the file or `--allow-dirty`, which labels the bundle dirty. D100 already built the paper in two commits (content, then stamp) and `docs/HANDOFF.md` records that running `make paper` at the `paper-v2.1` tag restamps the file and changes the PDF; this is the same defect. Two smaller ones sat beside it: the abbreviation length of `--short` depends on how many objects the clone holds, so the same commit could be stamped with different strings; and a build from uncommitted edits was stamped with HEAD, a commit that does not hold those edits.
 

@@ -150,7 +150,7 @@ availability:  ## NETWORK, read-only: observe what is deposited/tagged/served an
 check-release-metadata:  ## Offline (D106): CITATION.cff, .zenodo.json, the paper, the release docs and docs/AVAILABILITY.json agree; reproduction commands are real targets.
 	python3 scripts/check_release_metadata.py
 
-check-paper-stamp:  ## D108: the committed paper/generated/provenance.tex names the content commit, so `make paper` changes no tracked file.
+check-paper-stamp:  ## D111: the committed paper/generated/provenance.tex names the content commit, so `make paper` changes no tracked file.
 	python3 scripts/export_paper_tables.py --check-stamp
 
 release: check-paper-stamp  ## Build the deterministic public bundles + RELEASE_INDEX.json + SHA256SUMS under release/dist/. Uploads nothing (docs/RELEASE.md).
