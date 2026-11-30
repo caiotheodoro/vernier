@@ -776,3 +776,97 @@ def test_the_paper_has_no_overfull_box_beyond_five_points() -> None:
         if width > _OVERFULL_LIMIT_PT
     ]
     assert not too_wide, too_wide
+
+
+# ── the build stamp is a fixed point, so `make paper` then `make release` compose (D108) ────
+
+
+def _stamp_repo(tmp_path: Path) -> Path:
+    repo = tmp_path / "repo"
+    (repo / "paper" / "generated").mkdir(parents=True)
+    for args in (("init", "-q"), ("config", "user.email", "t@example.invalid"), ("config", "user.name", "t")):
+        subprocess.run(["git", *args], cwd=repo, check=True)
+    (repo / "body.tex").write_text("one\n")
+    (repo / "paper" / "generated" / "provenance.tex").write_text("\\newcommand{\\vernierGitRev}{0000000}\n")
+    _commit(repo, "content")
+    return repo
+
+
+def _commit(repo: Path, message: str) -> str:
+    subprocess.run(["git", "add", "-A"], cwd=repo, check=True)
+    subprocess.run(["git", "commit", "-q", "-m", message], cwd=repo, check=True)
+    return subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo, check=True, capture_output=True, text=True).stdout.strip()
+
+
+def _restamp(repo: Path) -> str:
+    rev = export_paper_tables.content_revision(repo)
+    (repo / "paper" / "generated" / "provenance.tex").write_text(f"\\newcommand{{\\vernierGitRev}}{{{rev}}}\n")
+    return rev
+
+
+def _tree_is_clean(repo: Path) -> bool:
+    return not subprocess.run(
+        ["git", "status", "--porcelain"], cwd=repo, check=True, capture_output=True, text=True
+    ).stdout
+
+
+def test_committing_the_stamp_does_not_move_it(tmp_path: Path) -> None:
+    """The defect: stamping HEAD meant the commit holding the stamp was never the one stamped,
+    so a rebuild always modified `provenance.tex` and the release builder refused the tree."""
+    repo = _stamp_repo(tmp_path)
+    content = subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo, check=True, capture_output=True, text=True).stdout.strip()
+    assert export_paper_tables.check_stamp(repo) == 1
+    assert _restamp(repo) == content[:12]
+    stamp_commit = _commit(repo, "stamp")
+    assert stamp_commit != content
+    assert _restamp(repo) == content[:12], "a rebuild at the stamp commit must write the same stamp"
+    assert _tree_is_clean(repo)
+    assert export_paper_tables.check_stamp(repo) == 0
+    # A second stamp-only commit (a restamp of nothing) still does not move it.
+    (repo / "paper" / "generated" / "provenance.tex").write_text("\\newcommand{\\vernierGitRev}{1111111}\n")
+    _commit(repo, "a wrong stamp")
+    assert export_paper_tables.check_stamp(repo) == 1
+    assert _restamp(repo) == content[:12]
+
+
+def test_new_content_moves_the_stamp_and_uncommitted_content_is_marked(tmp_path: Path) -> None:
+    repo = _stamp_repo(tmp_path)
+    _restamp(repo)
+    _commit(repo, "stamp")
+    (repo / "body.tex").write_text("two\n")
+    assert export_paper_tables.content_revision(repo).endswith("+uncommitted")
+    assert export_paper_tables.check_stamp(repo) == 1
+    newer = _commit(repo, "more content")
+    assert export_paper_tables.content_revision(repo) == newer[:12]
+    assert export_paper_tables.check_stamp(repo) == 1, "the old stamp is stale until restamped"
+    # An edit to the stamp file alone is not content: it is what a rebuild is expected to write.
+    _restamp(repo)
+    assert export_paper_tables.content_revision(repo) == newer[:12]
+
+
+def test_a_shallow_clone_of_a_stamp_commit_keeps_the_committed_stamp(tmp_path: Path) -> None:
+    """At depth 1 the stamp commit looks like the commit that added every file. The history that
+    would say otherwise is absent, so the committed stamp is kept and the tree stays clean."""
+    repo = _stamp_repo(tmp_path)
+    stamp = _restamp(repo)
+    _commit(repo, "stamp")
+    shallow = tmp_path / "shallow"
+    subprocess.run(["git", "clone", "-q", "--depth", "1", repo.as_uri(), str(shallow)], check=True)
+    assert export_paper_tables.content_revision(shallow) == stamp
+    assert export_paper_tables.check_stamp(shallow) == 0
+
+
+def test_the_committed_stamp_names_a_tree_equal_to_head_outside_the_stamp() -> None:
+    """Whatever commit the paper says it was built from, when that is the content commit its
+    tree is HEAD's tree apart from the stamp file. Skipped while the stamp is stale, which is
+    the state between a content commit and its stamp commit; `make check-paper-stamp` (run by
+    `make release`) is what refuses that state."""
+    if shutil.which("git") is None or _git("rev-parse", "--git-dir").returncode != 0:
+        pytest.skip("not a git checkout")
+    stamp = export_paper_tables.committed_stamp(_ROOT)
+    if stamp != export_paper_tables.content_revision(_ROOT):
+        pytest.skip(f"stamp {stamp} is not the content commit (mid-edit, or not yet restamped)")
+    if _git("cat-file", "-e", f"{stamp}^{{commit}}").returncode != 0:
+        pytest.skip("shallow clone: the stamped commit is not present")
+    same = _git("diff", "--quiet", stamp or "", "HEAD", "--", ".", ":(exclude)paper/generated/provenance.tex")
+    assert same.returncode == 0

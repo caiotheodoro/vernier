@@ -34,6 +34,7 @@ import json
 import math
 import re
 import subprocess
+import sys
 from collections.abc import Callable, Sequence
 from decimal import ROUND_HALF_EVEN, Decimal
 from pathlib import Path
@@ -424,10 +425,71 @@ def _ledger(d: dict[str, Any]) -> str:
     )
 
 
-def _provenance(d: dict[str, Any]) -> str:
-    rev = subprocess.run(
-        ["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=_ROOT
-    ).stdout.strip()
+_PROVENANCE_PATH = "paper/generated/provenance.tex"
+_REV_LENGTH = 12
+_REV_LINE = re.compile(r"\\newcommand\{\\vernierGitRev\}\{([^}]*)\}")
+
+
+def _git_out(root: Path, *args: str) -> str | None:
+    done = subprocess.run(["git", *args], capture_output=True, text=True, cwd=root)
+    return done.stdout.strip() if done.returncode == 0 else None
+
+
+def committed_stamp(root: Path = _ROOT) -> str | None:
+    """The revision HEAD's own `provenance.tex` carries, if it has one."""
+    blob = _git_out(root, "show", f"HEAD:{_PROVENANCE_PATH}")
+    match = _REV_LINE.search(blob or "")
+    return match.group(1) if match else None
+
+
+def content_revision(root: Path = _ROOT) -> str:
+    """The commit the paper is built from: the newest one that changed anything but the stamp.
+
+    Stamping HEAD cannot reach a fixed point, since committing the stamp makes a new HEAD, so
+    every `make paper` left `provenance.tex` modified and `make release` refused the tree
+    (D108). The newest commit that touched any path other than `provenance.tex` has the same
+    tree as HEAD everywhere outside that file, and committing the stamp does not move it.
+
+    The hash is cut to a fixed length: `git rev-parse --short` grows with the object count, so
+    a shallow and a full clone could stamp different strings for the same commit. Where history
+    is too shallow to tell whether the boundary commit changed only the stamp, the committed
+    stamp is kept. Uncommitted changes to tracked files are marked, since no commit holds them.
+    """
+    others = (".", f":(exclude){_PROVENANCE_PATH}")
+    rev = _git_out(root, "log", "-1", "--format=%H", "HEAD", "--", *others)
+    if not rev:
+        return ""
+    if _git_out(root, "rev-parse", "--is-shallow-repository") == "true":
+        git_dir = _git_out(root, "rev-parse", "--git-common-dir") or ".git"
+        shallow = root / git_dir / "shallow"
+        if shallow.is_file() and rev in shallow.read_text().split():
+            kept = committed_stamp(root)
+            if kept and re.fullmatch(r"[0-9a-f]{7,40}", kept):
+                return kept
+    stamp = rev[:_REV_LENGTH]
+    if subprocess.run(["git", "diff", "--quiet", "HEAD", "--", *others], cwd=root).returncode:
+        stamp += "+uncommitted"
+    return stamp
+
+
+def check_stamp(root: Path = _ROOT) -> int:
+    """0 when HEAD's `provenance.tex` names the commit `make paper` would stamp now, so that
+    building the paper leaves the tree as committed. Compares; never rewrites."""
+    have, want = committed_stamp(root), content_revision(root)
+    if have and have == want:
+        print(f"paper stamp: {have} is the content commit; `make paper` leaves the tree clean")
+        return 0
+    print(
+        f"paper stamp: {_PROVENANCE_PATH} at HEAD says {have or 'nothing'}, the content commit is "
+        f"{want or 'unknown'}.\nRun `make paper-tables` on a clean tree and commit "
+        f"{_PROVENANCE_PATH} alone, in its own commit (never amend).",
+        file=sys.stderr,
+    )
+    return 1
+
+
+def _provenance(d: dict[str, Any], root: Path = _ROOT) -> str:
+    rev = content_revision(root)
     digest = d["card"]["content_digest"].replace("sha256:", "")[:16]
     return (
         f"\\newcommand{{\\vernierGitRev}}{{{rev}}}\n"
@@ -1514,7 +1576,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         "--out", type=Path, default=_OUT,
         help="directory to write into (default: paper/generated); use a scratch directory to preview",
     )
-    out: Path = parser.parse_args(argv).out
+    parser.add_argument(
+        "--check-stamp", action="store_true",
+        help="write nothing; fail unless the committed provenance.tex already names the content commit",
+    )
+    args = parser.parse_args(argv)
+    if args.check_stamp:
+        return check_stamp()
+    out: Path = args.out
     d = _load()
     out.mkdir(parents=True, exist_ok=True)
     files = build_all(d)
