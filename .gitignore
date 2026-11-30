@@ -18,6 +18,8 @@ data/*
 # scripts/h6_a8_audit.py without retraining. data/wave4_analysis.json#h6_a8_baseline needs them
 # for the probe's per-class accuracy and AC1/kappa (RED-TEAM A8); small and deterministic.
 !data/h6_a8_predictions.json
+# D103: aggregates only (no frame id, no label), derived offline from the committed predictions.
+!data/h6_negative_diagnostics.json
 # docs/PREREG-V2.md: the second-rater analysis, written by scripts/inter_rater_v2.py once R2
 # has labelled. Nothing exists at this path until then.
 !data/inter_rater_v2.json
