@@ -49,6 +49,7 @@ GENERATORS: tuple[Generator, ...] = (
     Generator("margin", ("scripts/margin_analysis.py",), ("data/margin_exploratory.json",)),
     Generator("cluster-posthoc", ("scripts/cluster_posthoc.py",), ("data/cluster_posthoc.json",)),
     Generator("net-overcall", ("scripts/net_overcall_posthoc.py",), ("data/net_overcall_posthoc.json",)),
+    Generator("ppi-coverage", ("scripts/ppi_coverage_posthoc.py",), ("data/ppi_coverage_posthoc.json",)),
     Generator(
         "h6-diagnostics",
         ("scripts/h6_negative_diagnostics.py",),

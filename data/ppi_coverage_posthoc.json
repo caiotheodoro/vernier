@@ -1,0 +1,1737 @@
+{
+  "decision": "D108",
+  "status": "post_hoc",
+  "question": "how often a nominal 95% PPI++ interval contains the truth at the gold sizes held",
+  "level": 0.95,
+  "replicates": 200000,
+  "seed": 20261130,
+  "scenarios": {
+    "plug_in": "observed gold cell rates; empty cells stay empty",
+    "jeffreys": "each gold cell count plus one half",
+    "upper_bound": "in each judge row the rarer rater answer at its one-sided 95% Clopper-Pearson upper bound"
+  },
+  "not_covered": [
+    "clustering: frames are drawn independently (see data/cluster_posthoc.json)",
+    "rater error: the single rater is taken as the truth",
+    "populations far from the observed tables"
+  ],
+  "summary": {
+    "n_prevalence_cells": 12,
+    "n_margin_cells": 8,
+    "n_scenario_cells": 60,
+    "n_scenario_cells_below_nominal_minus_one_point": 55,
+    "min_coverage_any": 0.841765,
+    "max_coverage_any": 0.94371,
+    "prevalence_min_coverage": 0.841765,
+    "prevalence_max_coverage": 0.933475,
+    "prevalence_min_coverage_student_t": 0.85897,
+    "prevalence_max_one_sided_miss_above_truth": 0.154895,
+    "prevalence_max_one_sided_miss_below_truth": 0.0541,
+    "n_prevalence_readings_changed_student_t": 0,
+    "margin_min_coverage": 0.9173,
+    "margin_max_coverage": 0.94371,
+    "margin_min_coverage_student_t": 0.925395,
+    "margin_max_widening_factor": 1.154228366,
+    "n_margin_cells_without_finite_calibration": 0,
+    "n_margin_readings_changed_student_t": 0,
+    "n_margin_readings_changed_calibrated": 0,
+    "headline_vendor_epic_manipulation_min_coverage": 0.929615,
+    "headline_vendor_epic_hand_count_min_coverage": 0.923365
+  },
+  "prevalence": {
+    "open_judge_gold_pool": {
+      "egocentric-10k": {
+        "hand_count": {
+          "table_judge_by_rater": [
+            [
+              3,
+              0
+            ],
+            [
+              2,
+              58
+            ]
+          ],
+          "n_gold": 63,
+          "n_unlabelled": 137,
+          "unlabelled_judge_positive": 131,
+          "published": 0.9642,
+          "observed": {
+            "value": 0.9243309002,
+            "se": 0.02797681532,
+            "normal_ci": {
+              "lo": 0.8694973498,
+              "hi": 0.9791644507
+            },
+            "published_inside": true
+          },
+          "student_t": {
+            "df": 62,
+            "critical_value": 1.998971517,
+            "ci": {
+              "lo": 0.8684060433,
+              "hi": 0.9802557572
+            },
+            "published_inside": true
+          },
+          "scenarios": {
+            "plug_in": {
+              "population": {
+                "p_judge_positive": 0.955,
+                "q_given_judge_no": 0.0,
+                "q_given_judge_yes": 0.9666666667,
+                "true_prevalence": 0.9231666667
+              },
+              "coverage": 0.89314,
+              "coverage_mc_se": 0.0006908000449,
+              "coverage_student_t": 0.894055,
+              "miss_interval_above_truth": 0.101425,
+              "miss_interval_below_truth": 0.005435,
+              "share_zero_se": 0.00668,
+              "mean_se_over_sd_of_estimate": 0.9102241183,
+              "calibrated_critical_value": 3.299679805
+            },
+            "jeffreys": {
+              "population": {
+                "p_judge_positive": 0.955,
+                "q_given_judge_no": 0.125,
+                "q_given_judge_yes": 0.9590163934,
+                "true_prevalence": 0.9214856557
+              },
+              "coverage": 0.87409,
+              "coverage_mc_se": 0.000741810865,
+              "coverage_student_t": 0.887465,
+              "miss_interval_above_truth": 0.118545,
+              "miss_interval_below_truth": 0.007365,
+              "share_zero_se": 0.006235,
+              "mean_se_over_sd_of_estimate": 0.9116845615,
+              "calibrated_critical_value": 2.707138954
+            },
+            "upper_bound": {
+              "population": {
+                "p_judge_positive": 0.955,
+                "q_given_judge_no": 0.6315968501,
+                "q_given_judge_yes": 0.8987641051,
+                "true_prevalence": 0.8867415786
+              },
+              "coverage": 0.920075,
+              "coverage_mc_se": 0.0006063703257,
+              "coverage_student_t": 0.922585,
+              "miss_interval_above_truth": 0.067505,
+              "miss_interval_below_truth": 0.01242,
+              "share_zero_se": 0.000545,
+              "mean_se_over_sd_of_estimate": 0.9549531756,
+              "calibrated_critical_value": 2.426970909
+            }
+          },
+          "min_coverage": 0.87409,
+          "min_coverage_student_t": 0.887465,
+          "max_miss_interval_above_truth": 0.118545,
+          "max_miss_interval_below_truth": 0.01242
+        },
+        "manipulation": {
+          "table_judge_by_rater": [
+            [
+              6,
+              0
+            ],
+            [
+              3,
+              54
+            ]
+          ],
+          "n_gold": 63,
+          "n_unlabelled": 137,
+          "unlabelled_judge_positive": 123,
+          "published": 0.9166,
+          "observed": {
+            "value": 0.8505570496,
+            "se": 0.03651154779,
+            "normal_ci": {
+              "lo": 0.7789957309,
+              "hi": 0.9221183682
+            },
+            "published_inside": true
+          },
+          "student_t": {
+            "df": 62,
+            "critical_value": 1.998971517,
+            "ci": {
+              "lo": 0.7775715055,
+              "hi": 0.9235425936
+            },
+            "published_inside": true
+          },
+          "scenarios": {
+            "plug_in": {
+              "population": {
+                "p_judge_positive": 0.9,
+                "q_given_judge_no": 0.0,
+                "q_given_judge_yes": 0.9473684211,
+                "true_prevalence": 0.8526315789
+              },
+              "coverage": 0.931435,
+              "coverage_mc_se": 0.0005650833601,
+              "coverage_student_t": 0.933365,
+              "miss_interval_above_truth": 0.059275,
+              "miss_interval_below_truth": 0.00929,
+              "share_zero_se": 2.5e-05,
+              "mean_se_over_sd_of_estimate": 0.9846737374,
+              "calibrated_critical_value": 2.151187466
+            },
+            "jeffreys": {
+              "population": {
+                "p_judge_positive": 0.9,
+                "q_given_judge_no": 0.07142857143,
+                "q_given_judge_yes": 0.9396551724,
+                "true_prevalence": 0.8528325123
+              },
+              "coverage": 0.93054,
+              "coverage_mc_se": 0.0005684861845,
+              "coverage_student_t": 0.93414,
+              "miss_interval_above_truth": 0.058345,
+              "miss_interval_below_truth": 0.011115,
+              "share_zero_se": 4.5e-05,
+              "mean_se_over_sd_of_estimate": 0.9724989632,
+              "calibrated_critical_value": 2.150645294
+            },
+            "upper_bound": {
+              "population": {
+                "p_judge_positive": 0.9,
+                "q_given_judge_no": 0.393037769,
+                "q_given_judge_yes": 0.869551356,
+                "true_prevalence": 0.8218999973
+              },
+              "coverage": 0.92879,
+              "coverage_mc_se": 0.0005750614572,
+              "coverage_student_t": 0.933875,
+              "miss_interval_above_truth": 0.054885,
+              "miss_interval_below_truth": 0.016325,
+              "share_zero_se": 1.5e-05,
+              "mean_se_over_sd_of_estimate": 0.9646028348,
+              "calibrated_critical_value": 2.175866886
+            }
+          },
+          "min_coverage": 0.92879,
+          "min_coverage_student_t": 0.933365,
+          "max_miss_interval_above_truth": 0.059275,
+          "max_miss_interval_below_truth": 0.016325
+        }
+      },
+      "ego4d": {
+        "hand_count": {
+          "table_judge_by_rater": [
+            [
+              9,
+              0
+            ],
+            [
+              2,
+              19
+            ]
+          ],
+          "n_gold": 30,
+          "n_unlabelled": 170,
+          "unlabelled_judge_positive": 115,
+          "published": 0.6733,
+          "observed": {
+            "value": 0.6120448179,
+            "se": 0.05603576499,
+            "normal_ci": {
+              "lo": 0.5022167367,
+              "hi": 0.7218728992
+            },
+            "published_inside": true
+          },
+          "student_t": {
+            "df": 29,
+            "critical_value": 2.045229642,
+            "ci": {
+              "lo": 0.4974388104,
+              "hi": 0.7266508255
+            },
+            "published_inside": true
+          },
+          "scenarios": {
+            "plug_in": {
+              "population": {
+                "p_judge_positive": 0.68,
+                "q_given_judge_no": 0.0,
+                "q_given_judge_yes": 0.9047619048,
+                "true_prevalence": 0.6152380952
+              },
+              "coverage": 0.91883,
+              "coverage_mc_se": 0.0006106612445,
+              "coverage_student_t": 0.92408,
+              "miss_interval_above_truth": 0.070995,
+              "miss_interval_below_truth": 0.010175,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.970855456,
+              "calibrated_critical_value": 2.299198205
+            },
+            "jeffreys": {
+              "population": {
+                "p_judge_positive": 0.68,
+                "q_given_judge_no": 0.05,
+                "q_given_judge_yes": 0.8863636364,
+                "true_prevalence": 0.6187272727
+              },
+              "coverage": 0.93106,
+              "coverage_mc_se": 0.0005665124729,
+              "coverage_student_t": 0.938135,
+              "miss_interval_above_truth": 0.055155,
+              "miss_interval_below_truth": 0.013785,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9663537667,
+              "calibrated_critical_value": 2.149931259
+            },
+            "upper_bound": {
+              "population": {
+                "p_judge_positive": 0.68,
+                "q_given_judge_no": 0.2831288356,
+                "q_given_judge_yes": 0.7294483007,
+                "true_prevalence": 0.5866260719
+              },
+              "coverage": 0.930845,
+              "coverage_mc_se": 0.0005673296483,
+              "coverage_student_t": 0.94107,
+              "miss_interval_above_truth": 0.04132,
+              "miss_interval_below_truth": 0.027835,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9611366752,
+              "calibrated_critical_value": 2.130638151
+            }
+          },
+          "min_coverage": 0.91883,
+          "min_coverage_student_t": 0.92408,
+          "max_miss_interval_above_truth": 0.070995,
+          "max_miss_interval_below_truth": 0.027835
+        },
+        "manipulation": {
+          "table_judge_by_rater": [
+            [
+              9,
+              0
+            ],
+            [
+              4,
+              17
+            ]
+          ],
+          "n_gold": 30,
+          "n_unlabelled": 170,
+          "unlabelled_judge_positive": 105,
+          "published": 0.5007,
+          "observed": {
+            "value": 0.5,
+            "se": 0.06810065686,
+            "normal_ci": {
+              "lo": 0.3665251652,
+              "hi": 0.6334748348
+            },
+            "published_inside": true
+          },
+          "student_t": {
+            "df": 29,
+            "critical_value": 2.045229642,
+            "ci": {
+              "lo": 0.3607185179,
+              "hi": 0.6392814821
+            },
+            "published_inside": true
+          },
+          "scenarios": {
+            "plug_in": {
+              "population": {
+                "p_judge_positive": 0.63,
+                "q_given_judge_no": 0.0,
+                "q_given_judge_yes": 0.8095238095,
+                "true_prevalence": 0.51
+              },
+              "coverage": 0.92211,
+              "coverage_mc_se": 0.0005992626632,
+              "coverage_student_t": 0.9314,
+              "miss_interval_above_truth": 0.061255,
+              "miss_interval_below_truth": 0.016635,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9718273271,
+              "calibrated_critical_value": 2.261317831
+            },
+            "jeffreys": {
+              "population": {
+                "p_judge_positive": 0.63,
+                "q_given_judge_no": 0.05,
+                "q_given_judge_yes": 0.7954545455,
+                "true_prevalence": 0.5196363636
+              },
+              "coverage": 0.928185,
+              "coverage_mc_se": 0.000577311033,
+              "coverage_student_t": 0.938285,
+              "miss_interval_above_truth": 0.05173,
+              "miss_interval_below_truth": 0.020085,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9686741186,
+              "calibrated_critical_value": 2.165839032
+            },
+            "upper_bound": {
+              "population": {
+                "p_judge_positive": 0.63,
+                "q_given_judge_no": 0.2831288356,
+                "q_given_judge_yes": 0.6155918924,
+                "true_prevalence": 0.4925805614
+              },
+              "coverage": 0.931675,
+              "coverage_mc_se": 0.000564166174,
+              "coverage_student_t": 0.942865,
+              "miss_interval_above_truth": 0.03558,
+              "miss_interval_below_truth": 0.032745,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9657966211,
+              "calibrated_critical_value": 2.122172715
+            }
+          },
+          "min_coverage": 0.92211,
+          "min_coverage_student_t": 0.9314,
+          "max_miss_interval_above_truth": 0.061255,
+          "max_miss_interval_below_truth": 0.032745
+        }
+      },
+      "epic-kitchens-100": {
+        "hand_count": {
+          "table_judge_by_rater": [
+            [
+              6,
+              0
+            ],
+            [
+              2,
+              52
+            ]
+          ],
+          "n_gold": 60,
+          "n_unlabelled": 140,
+          "unlabelled_judge_positive": 130,
+          "published": 0.9037,
+          "observed": {
+            "value": 0.8941798942,
+            "se": 0.03140899293,
+            "normal_ci": {
+              "lo": 0.8326193992,
+              "hi": 0.9557403891
+            },
+            "published_inside": true
+          },
+          "student_t": {
+            "df": 59,
+            "critical_value": 2.000995378,
+            "ci": {
+              "lo": 0.8313306445,
+              "hi": 0.9570291439
+            },
+            "published_inside": true
+          },
+          "scenarios": {
+            "plug_in": {
+              "population": {
+                "p_judge_positive": 0.92,
+                "q_given_judge_no": 0.0,
+                "q_given_judge_yes": 0.962962963,
+                "true_prevalence": 0.8859259259
+              },
+              "coverage": 0.930315,
+              "coverage_mc_se": 0.0005693373375,
+              "coverage_student_t": 0.931365,
+              "miss_interval_above_truth": 0.061815,
+              "miss_interval_below_truth": 0.00787,
+              "share_zero_se": 0.000745,
+              "mean_se_over_sd_of_estimate": 0.9612953046,
+              "calibrated_critical_value": 2.393350764
+            },
+            "jeffreys": {
+              "population": {
+                "p_judge_positive": 0.92,
+                "q_given_judge_no": 0.07142857143,
+                "q_given_judge_yes": 0.9545454545,
+                "true_prevalence": 0.8838961039
+              },
+              "coverage": 0.91574,
+              "coverage_mc_se": 0.000621129022,
+              "coverage_student_t": 0.92245,
+              "miss_interval_above_truth": 0.07531,
+              "miss_interval_below_truth": 0.00895,
+              "share_zero_se": 0.00061,
+              "mean_se_over_sd_of_estimate": 0.9540766978,
+              "calibrated_critical_value": 2.329733573
+            },
+            "upper_bound": {
+              "population": {
+                "p_judge_positive": 0.92,
+                "q_given_judge_no": 0.393037769,
+                "q_given_judge_yes": 0.8879633084,
+                "true_prevalence": 0.8483692653
+              },
+              "coverage": 0.926595,
+              "coverage_mc_se": 0.0005831668114,
+              "coverage_student_t": 0.930975,
+              "miss_interval_above_truth": 0.058335,
+              "miss_interval_below_truth": 0.01507,
+              "share_zero_se": 6.5e-05,
+              "mean_se_over_sd_of_estimate": 0.9555031701,
+              "calibrated_critical_value": 2.23081976
+            }
+          },
+          "min_coverage": 0.91574,
+          "min_coverage_student_t": 0.92245,
+          "max_miss_interval_above_truth": 0.07531,
+          "max_miss_interval_below_truth": 0.01507
+        },
+        "manipulation": {
+          "table_judge_by_rater": [
+            [
+              8,
+              2
+            ],
+            [
+              3,
+              47
+            ]
+          ],
+          "n_gold": 60,
+          "n_unlabelled": 140,
+          "unlabelled_judge_positive": 125,
+          "published": 0.8504,
+          "observed": {
+            "value": 0.8607142857,
+            "se": 0.04031698826,
+            "normal_ci": {
+              "lo": 0.7816944408,
+              "hi": 0.9397341307
+            },
+            "published_inside": true
+          },
+          "student_t": {
+            "df": 59,
+            "critical_value": 2.000995378,
+            "ci": {
+              "lo": 0.7800401785,
+              "hi": 0.9413883929
+            },
+            "published_inside": true
+          },
+          "scenarios": {
+            "plug_in": {
+              "population": {
+                "p_judge_positive": 0.875,
+                "q_given_judge_no": 0.2,
+                "q_given_judge_yes": 0.94,
+                "true_prevalence": 0.8475
+              },
+              "coverage": 0.930295,
+              "coverage_mc_se": 0.0005694129125,
+              "coverage_student_t": 0.934925,
+              "miss_interval_above_truth": 0.05412,
+              "miss_interval_below_truth": 0.015585,
+              "share_zero_se": 3e-05,
+              "mean_se_over_sd_of_estimate": 0.9612145374,
+              "calibrated_critical_value": 2.137842868
+            },
+            "jeffreys": {
+              "population": {
+                "p_judge_positive": 0.875,
+                "q_given_judge_no": 0.2272727273,
+                "q_given_judge_yes": 0.931372549,
+                "true_prevalence": 0.8433600713
+              },
+              "coverage": 0.92872,
+              "coverage_mc_se": 0.0005753223514,
+              "coverage_student_t": 0.933165,
+              "miss_interval_above_truth": 0.05518,
+              "miss_interval_below_truth": 0.0161,
+              "share_zero_se": 1.5e-05,
+              "mean_se_over_sd_of_estimate": 0.9593661589,
+              "calibrated_critical_value": 2.164312792
+            },
+            "upper_bound": {
+              "population": {
+                "p_judge_positive": 0.875,
+                "q_given_judge_no": 0.5069013011,
+                "q_given_judge_yes": 0.8521628236,
+                "true_prevalence": 0.8090051333
+              },
+              "coverage": 0.930345,
+              "coverage_mc_se": 0.0005692239497,
+              "coverage_student_t": 0.93468,
+              "miss_interval_above_truth": 0.051335,
+              "miss_interval_below_truth": 0.01832,
+              "share_zero_se": 5e-06,
+              "mean_se_over_sd_of_estimate": 0.9654191949,
+              "calibrated_critical_value": 2.177168026
+            }
+          },
+          "min_coverage": 0.92872,
+          "min_coverage_student_t": 0.933165,
+          "max_miss_interval_above_truth": 0.05518,
+          "max_miss_interval_below_truth": 0.01832
+        }
+      }
+    },
+    "vendor_full_arm": {
+      "egocentric-10k": {
+        "hand_count": {
+          "table_judge_by_rater": [
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              58
+            ]
+          ],
+          "n_gold": 63,
+          "n_unlabelled": 9800,
+          "unlabelled_judge_positive": 9453,
+          "published": 0.9642,
+          "observed": {
+            "value": 0.9171528939,
+            "se": 0.0270818637,
+            "normal_ci": {
+              "lo": 0.8640734165,
+              "hi": 0.9702323714
+            },
+            "published_inside": true
+          },
+          "student_t": {
+            "df": 62,
+            "critical_value": 1.998971517,
+            "ci": {
+              "lo": 0.8630170198,
+              "hi": 0.9712887681
+            },
+            "published_inside": true
+          },
+          "scenarios": {
+            "plug_in": {
+              "population": {
+                "p_judge_positive": 0.9646152286,
+                "q_given_judge_no": 0.0,
+                "q_given_judge_yes": 0.9508196721,
+                "true_prevalence": 0.9171751354
+              },
+              "coverage": 0.841765,
+              "coverage_mc_se": 0.0008160780746,
+              "coverage_student_t": 0.85897,
+              "miss_interval_above_truth": 0.154895,
+              "miss_interval_below_truth": 0.00334,
+              "share_zero_se": 0.004375,
+              "mean_se_over_sd_of_estimate": 0.8849626692,
+              "calibrated_critical_value": 4.217966468
+            },
+            "jeffreys": {
+              "population": {
+                "p_judge_positive": 0.9646152286,
+                "q_given_judge_no": 0.1666666667,
+                "q_given_judge_yes": 0.9435483871,
+                "true_prevalence": 0.916058605
+              },
+              "coverage": 0.856645,
+              "coverage_mc_se": 0.0007835953802,
+              "coverage_student_t": 0.865035,
+              "miss_interval_above_truth": 0.138095,
+              "miss_interval_below_truth": 0.00526,
+              "share_zero_se": 0.003725,
+              "mean_se_over_sd_of_estimate": 0.910495138,
+              "calibrated_critical_value": 2.569306927
+            },
+            "upper_bound": {
+              "population": {
+                "p_judge_positive": 0.9646152286,
+                "q_given_judge_no": 0.7763932023,
+                "q_given_judge_yes": 0.8777685989,
+                "true_prevalence": 0.8741814536
+              },
+              "coverage": 0.9016,
+              "coverage_mc_se": 0.000666023423,
+              "coverage_student_t": 0.902315,
+              "miss_interval_above_truth": 0.08707,
+              "miss_interval_below_truth": 0.01133,
+              "share_zero_se": 0.00027,
+              "mean_se_over_sd_of_estimate": 0.9712802687,
+              "calibrated_critical_value": 2.09381037
+            }
+          },
+          "min_coverage": 0.841765,
+          "min_coverage_student_t": 0.85897,
+          "max_miss_interval_above_truth": 0.154895,
+          "max_miss_interval_below_truth": 0.01133
+        },
+        "manipulation": {
+          "table_judge_by_rater": [
+            [
+              3,
+              1
+            ],
+            [
+              6,
+              53
+            ]
+          ],
+          "n_gold": 63,
+          "n_unlabelled": 9800,
+          "unlabelled_judge_positive": 8984,
+          "published": 0.9166,
+          "observed": {
+            "value": 0.8443237634,
+            "se": 0.03968842726,
+            "normal_ci": {
+              "lo": 0.7665358754,
+              "hi": 0.9221116514
+            },
+            "published_inside": true
+          },
+          "student_t": {
+            "df": 62,
+            "critical_value": 1.998971517,
+            "ci": {
+              "lo": 0.7649877278,
+              "hi": 0.923659799
+            },
+            "published_inside": true
+          },
+          "scenarios": {
+            "plug_in": {
+              "population": {
+                "p_judge_positive": 0.9168609956,
+                "q_given_judge_no": 0.25,
+                "q_given_judge_yes": 0.8983050847,
+                "true_prevalence": 0.8444056455
+              },
+              "coverage": 0.921025,
+              "coverage_mc_se": 0.0006030669506,
+              "coverage_student_t": 0.926495,
+              "miss_interval_above_truth": 0.06605,
+              "miss_interval_below_truth": 0.012925,
+              "share_zero_se": 3.5e-05,
+              "mean_se_over_sd_of_estimate": 0.9490656391,
+              "calibrated_critical_value": 2.220542989
+            },
+            "jeffreys": {
+              "population": {
+                "p_judge_positive": 0.9168609956,
+                "q_given_judge_no": 0.3,
+                "q_given_judge_yes": 0.8916666667,
+                "true_prevalence": 0.8424760891
+              },
+              "coverage": 0.922135,
+              "coverage_mc_se": 0.0005991746063,
+              "coverage_student_t": 0.92587,
+              "miss_interval_above_truth": 0.0644,
+              "miss_interval_below_truth": 0.013465,
+              "share_zero_se": 3.5e-05,
+              "mean_se_over_sd_of_estimate": 0.9523428427,
+              "calibrated_critical_value": 2.242695894
+            },
+            "upper_bound": {
+              "population": {
+                "p_judge_positive": 0.9168609956,
+                "q_given_judge_no": 0.7513953743,
+                "q_given_judge_yes": 0.8091210769,
+                "true_prevalence": 0.8043218194
+              },
+              "coverage": 0.92937,
+              "coverage_mc_se": 0.0005728935464,
+              "coverage_student_t": 0.93041,
+              "miss_interval_above_truth": 0.053635,
+              "miss_interval_below_truth": 0.016995,
+              "share_zero_se": 5e-06,
+              "mean_se_over_sd_of_estimate": 0.9802983029,
+              "calibrated_critical_value": 2.118822821
+            }
+          },
+          "min_coverage": 0.921025,
+          "min_coverage_student_t": 0.92587,
+          "max_miss_interval_above_truth": 0.06605,
+          "max_miss_interval_below_truth": 0.016995
+        }
+      },
+      "ego4d": {
+        "hand_count": {
+          "table_judge_by_rater": [
+            [
+              7,
+              0
+            ],
+            [
+              4,
+              19
+            ]
+          ],
+          "n_gold": 30,
+          "n_unlabelled": 9800,
+          "unlabelled_judge_positive": 6594,
+          "published": 0.6733,
+          "observed": {
+            "value": 0.5558385093,
+            "se": 0.06175297987,
+            "normal_ci": {
+              "lo": 0.4348048928,
+              "hi": 0.6768721258
+            },
+            "published_inside": true
+          },
+          "student_t": {
+            "df": 29,
+            "critical_value": 2.045229642,
+            "ci": {
+              "lo": 0.4295394844,
+              "hi": 0.6821375342
+            },
+            "published_inside": true
+          },
+          "scenarios": {
+            "plug_in": {
+              "population": {
+                "p_judge_positive": 0.6731434385,
+                "q_given_judge_no": 0.0,
+                "q_given_judge_yes": 0.8260869565,
+                "true_prevalence": 0.5560750144
+              },
+              "coverage": 0.8681,
+              "coverage_mc_se": 0.0007566451943,
+              "coverage_student_t": 0.87266,
+              "miss_interval_above_truth": 0.118285,
+              "miss_interval_below_truth": 0.013615,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9537972624,
+              "calibrated_critical_value": 2.583257029
+            },
+            "jeffreys": {
+              "population": {
+                "p_judge_positive": 0.6731434385,
+                "q_given_judge_no": 0.0625,
+                "q_given_judge_yes": 0.8125,
+                "true_prevalence": 0.5673575788
+              },
+              "coverage": 0.898145,
+              "coverage_mc_se": 0.000676315603,
+              "coverage_student_t": 0.913775,
+              "miss_interval_above_truth": 0.084245,
+              "miss_interval_below_truth": 0.01761,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9526117905,
+              "calibrated_critical_value": 2.270504042
+            },
+            "upper_bound": {
+              "population": {
+                "p_judge_positive": 0.6731434385,
+                "q_given_judge_no": 0.3481636551,
+                "q_given_judge_yes": 0.6450675938,
+                "true_prevalence": 0.5480225933
+              },
+              "coverage": 0.928085,
+              "coverage_mc_se": 0.000577681715,
+              "coverage_student_t": 0.939845,
+              "miss_interval_above_truth": 0.038665,
+              "miss_interval_below_truth": 0.03325,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9613772311,
+              "calibrated_critical_value": 2.151238147
+            }
+          },
+          "min_coverage": 0.8681,
+          "min_coverage_student_t": 0.87266,
+          "max_miss_interval_above_truth": 0.118285,
+          "max_miss_interval_below_truth": 0.03325
+        },
+        "manipulation": {
+          "table_judge_by_rater": [
+            [
+              10,
+              1
+            ],
+            [
+              3,
+              16
+            ]
+          ],
+          "n_gold": 30,
+          "n_unlabelled": 9800,
+          "unlabelled_judge_positive": 4891,
+          "published": 0.5007,
+          "observed": {
+            "value": 0.465817303,
+            "se": 0.06295347528,
+            "normal_ci": {
+              "lo": 0.3424307587,
+              "hi": 0.5892038473
+            },
+            "published_inside": true
+          },
+          "student_t": {
+            "df": 29,
+            "critical_value": 2.045229642,
+            "ci": {
+              "lo": 0.3370629893,
+              "hi": 0.5945716167
+            },
+            "published_inside": true
+          },
+          "scenarios": {
+            "plug_in": {
+              "population": {
+                "p_judge_positive": 0.499491353,
+                "q_given_judge_no": 0.09090909091,
+                "q_given_judge_yes": 0.8421052632,
+                "true_prevalence": 0.4661250834
+              },
+              "coverage": 0.907495,
+              "coverage_mc_se": 0.000647872769,
+              "coverage_student_t": 0.92181,
+              "miss_interval_above_truth": 0.06986,
+              "miss_interval_below_truth": 0.022645,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9394417724,
+              "calibrated_critical_value": 2.271539764
+            },
+            "jeffreys": {
+              "population": {
+                "p_judge_positive": 0.499491353,
+                "q_given_judge_no": 0.125,
+                "q_given_judge_yes": 0.825,
+                "true_prevalence": 0.4746439471
+              },
+              "coverage": 0.92387,
+              "coverage_mc_se": 0.0005930186468,
+              "coverage_student_t": 0.936415,
+              "miss_interval_above_truth": 0.047925,
+              "miss_interval_below_truth": 0.028205,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9438280746,
+              "calibrated_critical_value": 2.156015544
+            },
+            "upper_bound": {
+              "population": {
+                "p_judge_positive": 0.499491353,
+                "q_given_judge_no": 0.3643594892,
+                "q_given_judge_yes": 0.6405743504,
+                "true_prevalence": 0.5023264239
+              },
+              "coverage": 0.932975,
+              "coverage_mc_se": 0.0005591629878,
+              "coverage_student_t": 0.942215,
+              "miss_interval_above_truth": 0.03386,
+              "miss_interval_below_truth": 0.033165,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9650139397,
+              "calibrated_critical_value": 2.130004674
+            }
+          },
+          "min_coverage": 0.907495,
+          "min_coverage_student_t": 0.92181,
+          "max_miss_interval_above_truth": 0.06986,
+          "max_miss_interval_below_truth": 0.033165
+        }
+      },
+      "epic-kitchens-100": {
+        "hand_count": {
+          "table_judge_by_rater": [
+            [
+              6,
+              0
+            ],
+            [
+              2,
+              52
+            ]
+          ],
+          "n_gold": 60,
+          "n_unlabelled": 9800,
+          "unlabelled_judge_positive": 8854,
+          "published": 0.9037,
+          "observed": {
+            "value": 0.8700075586,
+            "se": 0.02350106272,
+            "normal_ci": {
+              "lo": 0.823946322,
+              "hi": 0.9160687951
+            },
+            "published_inside": true
+          },
+          "student_t": {
+            "df": 59,
+            "critical_value": 2.000995378,
+            "ci": {
+              "lo": 0.8229820407,
+              "hi": 0.9170330765
+            },
+            "published_inside": true
+          },
+          "scenarios": {
+            "plug_in": {
+              "population": {
+                "p_judge_positive": 0.9034482759,
+                "q_given_judge_no": 0.0,
+                "q_given_judge_yes": 0.962962963,
+                "true_prevalence": 0.8699872286
+              },
+              "coverage": 0.86696,
+              "coverage_mc_se": 0.0007594088438,
+              "coverage_student_t": 0.867465,
+              "miss_interval_above_truth": 0.13042,
+              "miss_interval_below_truth": 0.00262,
+              "share_zero_se": 0.000245,
+              "mean_se_over_sd_of_estimate": 0.904410816,
+              "calibrated_critical_value": 11.58035502
+            },
+            "jeffreys": {
+              "population": {
+                "p_judge_positive": 0.9034482759,
+                "q_given_judge_no": 0.07142857143,
+                "q_given_judge_yes": 0.9545454545,
+                "true_prevalence": 0.8692789969
+              },
+              "coverage": 0.899745,
+              "coverage_mc_se": 0.000671579984,
+              "coverage_student_t": 0.902825,
+              "miss_interval_above_truth": 0.09519,
+              "miss_interval_below_truth": 0.005065,
+              "share_zero_se": 0.000245,
+              "mean_se_over_sd_of_estimate": 0.913249689,
+              "calibrated_critical_value": 9.567107297
+            },
+            "upper_bound": {
+              "population": {
+                "p_judge_positive": 0.9034482759,
+                "q_given_judge_no": 0.393037769,
+                "q_given_judge_yes": 0.8879633084,
+                "true_prevalence": 0.8401773943
+              },
+              "coverage": 0.92077,
+              "coverage_mc_se": 0.0006039561536,
+              "coverage_student_t": 0.926295,
+              "miss_interval_above_truth": 0.063415,
+              "miss_interval_below_truth": 0.015815,
+              "share_zero_se": 1e-05,
+              "mean_se_over_sd_of_estimate": 0.9505062426,
+              "calibrated_critical_value": 2.198709458
+            }
+          },
+          "min_coverage": 0.86696,
+          "min_coverage_student_t": 0.867465,
+          "max_miss_interval_above_truth": 0.13042,
+          "max_miss_interval_below_truth": 0.015815
+        },
+        "manipulation": {
+          "table_judge_by_rater": [
+            [
+              10,
+              2
+            ],
+            [
+              1,
+              47
+            ]
+          ],
+          "n_gold": 60,
+          "n_unlabelled": 9800,
+          "unlabelled_judge_positive": 8333,
+          "published": 0.8504,
+          "observed": {
+            "value": 0.8575403912,
+            "se": 0.02749519499,
+            "normal_ci": {
+              "lo": 0.8036507992,
+              "hi": 0.9114299831
+            },
+            "published_inside": true
+          },
+          "student_t": {
+            "df": 59,
+            "critical_value": 2.000995378,
+            "ci": {
+              "lo": 0.8025226331,
+              "hi": 0.9125581492
+            },
+            "published_inside": true
+          },
+          "scenarios": {
+            "plug_in": {
+              "population": {
+                "p_judge_positive": 0.85,
+                "q_given_judge_no": 0.1666666667,
+                "q_given_judge_yes": 0.9791666667,
+                "true_prevalence": 0.8572916667
+              },
+              "coverage": 0.907165,
+              "coverage_mc_se": 0.0006489093264,
+              "coverage_student_t": 0.91441,
+              "miss_interval_above_truth": 0.038735,
+              "miss_interval_below_truth": 0.0541,
+              "share_zero_se": 0.0001,
+              "mean_se_over_sd_of_estimate": 0.8884949987,
+              "calibrated_critical_value": 2.314805172
+            },
+            "jeffreys": {
+              "population": {
+                "p_judge_positive": 0.85,
+                "q_given_judge_no": 0.1923076923,
+                "q_given_judge_yes": 0.9693877551,
+                "true_prevalence": 0.8528257457
+              },
+              "coverage": 0.933475,
+              "coverage_mc_se": 0.0005572226861,
+              "coverage_student_t": 0.93931,
+              "miss_interval_above_truth": 0.046225,
+              "miss_interval_below_truth": 0.0203,
+              "share_zero_se": 5.5e-05,
+              "mean_se_over_sd_of_estimate": 0.9110393923,
+              "calibrated_critical_value": 2.092017768
+            },
+            "upper_bound": {
+              "population": {
+                "p_judge_positive": 0.85,
+                "q_given_judge_no": 0.4381054351,
+                "q_given_judge_yes": 0.9049413754,
+                "true_prevalence": 0.8349159843
+              },
+              "coverage": 0.923455,
+              "coverage_mc_se": 0.0005944992135,
+              "coverage_student_t": 0.92815,
+              "miss_interval_above_truth": 0.05735,
+              "miss_interval_below_truth": 0.019195,
+              "share_zero_se": 5e-06,
+              "mean_se_over_sd_of_estimate": 0.9537634602,
+              "calibrated_critical_value": 2.21933918
+            }
+          },
+          "min_coverage": 0.907165,
+          "min_coverage_student_t": 0.91441,
+          "max_miss_interval_above_truth": 0.05735,
+          "max_miss_interval_below_truth": 0.0541
+        }
+      }
+    }
+  },
+  "margins": {
+    "open_judge_gold_pool": {
+      "egocentric-10k_minus_epic-kitchens-100": {
+        "hand_count": {
+          "corrected_margin_pp": 3.015100606,
+          "se_pp": 4.206218055,
+          "published_margin_pp": 6.05,
+          "normal": {
+            "critical_value": 1.959963985,
+            "ci_pp": {
+              "lo": -5.228935292,
+              "hi": 11.25913651
+            },
+            "published_inside": true,
+            "excludes_zero": false
+          },
+          "student_t": {
+            "df": 120.3750305,
+            "critical_value": 1.979867581,
+            "ci_pp": {
+              "lo": -5.312654161,
+              "hi": 11.34285537
+            },
+            "published_inside": true,
+            "excludes_zero": false
+          },
+          "scenarios": {
+            "plug_in": {
+              "true_margin_pp": 3.724074074,
+              "coverage": 0.936605,
+              "coverage_mc_se": 0.0005448672957,
+              "coverage_student_t": 0.9394,
+              "miss_interval_above_truth": 0.032915,
+              "miss_interval_below_truth": 0.03048,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9493925506,
+              "calibrated_critical_value": 2.070947907
+            },
+            "jeffreys": {
+              "true_margin_pp": 3.758955184,
+              "coverage": 0.934815,
+              "coverage_mc_se": 0.000551977879,
+              "coverage_student_t": 0.93752,
+              "miss_interval_above_truth": 0.033185,
+              "miss_interval_below_truth": 0.032,
+              "share_zero_se": 5e-06,
+              "mean_se_over_sd_of_estimate": 0.9446467844,
+              "calibrated_critical_value": 2.08176791
+            },
+            "upper_bound": {
+              "true_margin_pp": 3.837231335,
+              "coverage": 0.939545,
+              "coverage_mc_se": 0.0005329174091,
+              "coverage_student_t": 0.94207,
+              "miss_interval_above_truth": 0.02931,
+              "miss_interval_below_truth": 0.031145,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9611986192,
+              "calibrated_critical_value": 2.04585964
+            }
+          },
+          "min_coverage": 0.934815,
+          "min_coverage_student_t": 0.93752,
+          "min_coverage_scenario": "jeffreys",
+          "calibrated": {
+            "critical_value": 2.08176791,
+            "widening_factor": 1.062146002,
+            "ci_pp": {
+              "lo": -5.741269161,
+              "hi": 11.77147037
+            },
+            "published_inside": true,
+            "excludes_zero": false
+          },
+          "reading_changes": {
+            "student_t": false,
+            "calibrated": false
+          }
+        },
+        "manipulation": {
+          "corrected_margin_pp": -1.015723616,
+          "se_pp": 5.439257913,
+          "published_margin_pp": 6.62,
+          "normal": {
+            "critical_value": 1.959963985,
+            "ci_pp": {
+              "lo": -11.67647323,
+              "hi": 9.645025997
+            },
+            "published_inside": true,
+            "excludes_zero": false
+          },
+          "student_t": {
+            "df": 111.702825,
+            "critical_value": 1.981429378,
+            "ci_pp": {
+              "lo": -11.79322904,
+              "hi": 9.76178181
+            },
+            "published_inside": true,
+            "excludes_zero": false
+          },
+          "scenarios": {
+            "plug_in": {
+              "true_margin_pp": 0.5131578947,
+              "coverage": 0.94371,
+              "coverage_mc_se": 0.0005153709145,
+              "coverage_student_t": 0.946345,
+              "miss_interval_above_truth": 0.028845,
+              "miss_interval_below_truth": 0.027445,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9738408914,
+              "calibrated_critical_value": 2.0127066
+            },
+            "jeffreys": {
+              "true_margin_pp": 0.9472441014,
+              "coverage": 0.942715,
+              "coverage_mc_se": 0.0005196317387,
+              "coverage_student_t": 0.94527,
+              "miss_interval_above_truth": 0.02842,
+              "miss_interval_below_truth": 0.028865,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9691542879,
+              "calibrated_critical_value": 2.022405679
+            },
+            "upper_bound": {
+              "true_margin_pp": 1.289486398,
+              "coverage": 0.940355,
+              "coverage_mc_se": 0.0005295633766,
+              "coverage_student_t": 0.94305,
+              "miss_interval_above_truth": 0.029425,
+              "miss_interval_below_truth": 0.03022,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9685283434,
+              "calibrated_critical_value": 2.03735523
+            }
+          },
+          "min_coverage": 0.940355,
+          "min_coverage_student_t": 0.94305,
+          "min_coverage_scenario": "upper_bound",
+          "calibrated": {
+            "critical_value": 2.03735523,
+            "widening_factor": 1.039486055,
+            "ci_pp": {
+              "lo": -12.09742417,
+              "hi": 10.06597694
+            },
+            "published_inside": true,
+            "excludes_zero": false
+          },
+          "reading_changes": {
+            "student_t": false,
+            "calibrated": false
+          }
+        }
+      },
+      "egocentric-10k_minus_ego4d": {
+        "hand_count": {
+          "corrected_margin_pp": 31.22860823,
+          "se_pp": 6.263153482,
+          "published_margin_pp": 29.09,
+          "normal": {
+            "critical_value": 1.959963985,
+            "ci_pp": {
+              "lo": 18.95305298,
+              "hi": 43.50416349
+            },
+            "published_inside": true,
+            "excludes_zero": true
+          },
+          "student_t": {
+            "df": 43.29788989,
+            "critical_value": 2.016291031,
+            "ci_pp": {
+              "lo": 18.60026804,
+              "hi": 43.85694842
+            },
+            "published_inside": true,
+            "excludes_zero": true
+          },
+          "scenarios": {
+            "plug_in": {
+              "true_margin_pp": 30.79285714,
+              "coverage": 0.934405,
+              "coverage_mc_se": 0.0005535896313,
+              "coverage_student_t": 0.94121,
+              "miss_interval_above_truth": 0.018275,
+              "miss_interval_below_truth": 0.04732,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9649507608,
+              "calibrated_critical_value": 2.097051551
+            },
+            "jeffreys": {
+              "true_margin_pp": 30.2758383,
+              "coverage": 0.937155,
+              "coverage_mc_se": 0.0005426578387,
+              "coverage_student_t": 0.944215,
+              "miss_interval_above_truth": 0.02237,
+              "miss_interval_below_truth": 0.040475,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9606870306,
+              "calibrated_critical_value": 2.064776251
+            },
+            "upper_bound": {
+              "true_margin_pp": 30.01155068,
+              "coverage": 0.93441,
+              "coverage_mc_se": 0.0005535700132,
+              "coverage_student_t": 0.94121,
+              "miss_interval_above_truth": 0.030205,
+              "miss_interval_below_truth": 0.035385,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9601598974,
+              "calibrated_critical_value": 2.095361837
+            }
+          },
+          "min_coverage": 0.934405,
+          "min_coverage_student_t": 0.94121,
+          "min_coverage_scenario": "plug_in",
+          "calibrated": {
+            "critical_value": 2.097051551,
+            "widening_factor": 1.069943921,
+            "ci_pp": {
+              "lo": 18.09445251,
+              "hi": 44.36276396
+            },
+            "published_inside": true,
+            "excludes_zero": true
+          },
+          "reading_changes": {
+            "student_t": false,
+            "calibrated": false
+          }
+        },
+        "manipulation": {
+          "corrected_margin_pp": 35.05570496,
+          "se_pp": 7.727090389,
+          "published_margin_pp": 41.59,
+          "normal": {
+            "critical_value": 1.959963985,
+            "ci_pp": {
+              "lo": 19.91088609,
+              "hi": 50.20052382
+            },
+            "published_inside": true,
+            "excludes_zero": true
+          },
+          "student_t": {
+            "df": 40.71918516,
+            "critical_value": 2.019964024,
+            "ci_pp": {
+              "lo": 19.44726036,
+              "hi": 50.66414955
+            },
+            "published_inside": true,
+            "excludes_zero": true
+          },
+          "scenarios": {
+            "plug_in": {
+              "true_margin_pp": 34.26315789,
+              "coverage": 0.93648,
+              "coverage_mc_se": 0.0005453678098,
+              "coverage_student_t": 0.94329,
+              "miss_interval_above_truth": 0.020445,
+              "miss_interval_below_truth": 0.043075,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9804582761,
+              "calibrated_critical_value": 2.084443751
+            },
+            "jeffreys": {
+              "true_margin_pp": 33.31961487,
+              "coverage": 0.936955,
+              "coverage_mc_se": 0.0005434626389,
+              "coverage_student_t": 0.944125,
+              "miss_interval_above_truth": 0.02444,
+              "miss_interval_below_truth": 0.038605,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9731819937,
+              "calibrated_critical_value": 2.074943753
+            },
+            "upper_bound": {
+              "true_margin_pp": 32.93194359,
+              "coverage": 0.9354,
+              "coverage_mc_se": 0.000549667354,
+              "coverage_student_t": 0.942685,
+              "miss_interval_above_truth": 0.03343,
+              "miss_interval_below_truth": 0.03117,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9651037283,
+              "calibrated_critical_value": 2.089096595
+            }
+          },
+          "min_coverage": 0.9354,
+          "min_coverage_student_t": 0.942685,
+          "min_coverage_scenario": "upper_bound",
+          "calibrated": {
+            "critical_value": 2.089096595,
+            "widening_factor": 1.065885196,
+            "ci_pp": {
+              "lo": 18.91306673,
+              "hi": 51.19834318
+            },
+            "published_inside": true,
+            "excludes_zero": true
+          },
+          "reading_changes": {
+            "student_t": false,
+            "calibrated": false
+          }
+        }
+      }
+    },
+    "vendor_full_arm": {
+      "egocentric-10k_minus_epic-kitchens-100": {
+        "hand_count": {
+          "corrected_margin_pp": 4.714533537,
+          "se_pp": 3.585703962,
+          "published_margin_pp": 6.05,
+          "normal": {
+            "critical_value": 1.959963985,
+            "ci_pp": {
+              "lo": -2.313317088,
+              "hi": 11.74238416
+            },
+            "published_inside": true,
+            "excludes_zero": false
+          },
+          "student_t": {
+            "df": 119.2430704,
+            "critical_value": 1.980058419,
+            "ci_pp": {
+              "lo": -2.385369781,
+              "hi": 11.81443685
+            },
+            "published_inside": true,
+            "excludes_zero": false
+          },
+          "scenarios": {
+            "plug_in": {
+              "true_margin_pp": 4.718790681,
+              "coverage": 0.923365,
+              "coverage_mc_se": 0.000594819623,
+              "coverage_student_t": 0.926395,
+              "miss_interval_above_truth": 0.059055,
+              "miss_interval_below_truth": 0.01758,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9293492271,
+              "calibrated_critical_value": 2.154041342
+            },
+            "jeffreys": {
+              "true_margin_pp": 4.677960817,
+              "coverage": 0.93014,
+              "coverage_mc_se": 0.0005699981596,
+              "coverage_student_t": 0.93305,
+              "miss_interval_above_truth": 0.046195,
+              "miss_interval_below_truth": 0.023665,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9353414173,
+              "calibrated_critical_value": 2.118696595
+            },
+            "upper_bound": {
+              "true_margin_pp": 3.400405938,
+              "coverage": 0.9403,
+              "coverage_mc_se": 0.0005297919875,
+              "coverage_student_t": 0.94279,
+              "miss_interval_above_truth": 0.030805,
+              "miss_interval_below_truth": 0.028895,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9669762497,
+              "calibrated_critical_value": 2.037518842
+            }
+          },
+          "min_coverage": 0.923365,
+          "min_coverage_student_t": 0.926395,
+          "min_coverage_scenario": "plug_in",
+          "calibrated": {
+            "critical_value": 2.154041342,
+            "widening_factor": 1.09902088,
+            "ci_pp": {
+              "lo": -3.009221038,
+              "hi": 12.43828811
+            },
+            "published_inside": true,
+            "excludes_zero": false
+          },
+          "reading_changes": {
+            "student_t": false,
+            "calibrated": false
+          }
+        },
+        "manipulation": {
+          "corrected_margin_pp": -1.321662775,
+          "se_pp": 4.828205677,
+          "published_margin_pp": 6.62,
+          "normal": {
+            "critical_value": 1.959963985,
+            "ci_pp": {
+              "lo": -10.78477201,
+              "hi": 8.141446461
+            },
+            "published_inside": true,
+            "excludes_zero": false
+          },
+          "student_t": {
+            "df": 109.0653732,
+            "critical_value": 1.981954156,
+            "ci_pp": {
+              "lo": -10.89094508,
+              "hi": 8.247619533
+            },
+            "published_inside": true,
+            "excludes_zero": false
+          },
+          "scenarios": {
+            "plug_in": {
+              "true_margin_pp": -1.288602119,
+              "coverage": 0.929615,
+              "coverage_mc_se": 0.000571974439,
+              "coverage_student_t": 0.932525,
+              "miss_interval_above_truth": 0.05028,
+              "miss_interval_below_truth": 0.020105,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9465830283,
+              "calibrated_critical_value": 2.139943076
+            },
+            "jeffreys": {
+              "true_margin_pp": -1.03496566,
+              "coverage": 0.93188,
+              "coverage_mc_se": 0.0005633811569,
+              "coverage_student_t": 0.934645,
+              "miss_interval_above_truth": 0.046025,
+              "miss_interval_below_truth": 0.022095,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9508631879,
+              "calibrated_critical_value": 2.119339338
+            },
+            "upper_bound": {
+              "true_margin_pp": -3.059416493,
+              "coverage": 0.941555,
+              "coverage_mc_se": 0.0005245435252,
+              "coverage_student_t": 0.94422,
+              "miss_interval_above_truth": 0.031415,
+              "miss_interval_below_truth": 0.02703,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9750007895,
+              "calibrated_critical_value": 2.03097996
+            }
+          },
+          "min_coverage": 0.929615,
+          "min_coverage_student_t": 0.932525,
+          "min_coverage_scenario": "plug_in",
+          "calibrated": {
+            "critical_value": 2.139943076,
+            "widening_factor": 1.091827754,
+            "ci_pp": {
+              "lo": -11.65374808,
+              "hi": 9.01042253
+            },
+            "published_inside": true,
+            "excludes_zero": false
+          },
+          "reading_changes": {
+            "student_t": false,
+            "calibrated": false
+          }
+        }
+      },
+      "egocentric-10k_minus_ego4d": {
+        "hand_count": {
+          "corrected_margin_pp": 36.13143846,
+          "se_pp": 6.743039274,
+          "published_margin_pp": 29.09,
+          "normal": {
+            "critical_value": 1.959963985,
+            "ci_pp": {
+              "lo": 22.91532434,
+              "hi": 49.34755259
+            },
+            "published_inside": true,
+            "excludes_zero": true
+          },
+          "student_t": {
+            "df": 40.52327245,
+            "critical_value": 2.020262745,
+            "ci_pp": {
+              "lo": 22.50872743,
+              "hi": 49.7541495
+            },
+            "published_inside": true,
+            "excludes_zero": true
+          },
+          "scenarios": {
+            "plug_in": {
+              "true_margin_pp": 36.1100121,
+              "coverage": 0.9173,
+              "coverage_mc_se": 0.0006158762457,
+              "coverage_student_t": 0.925395,
+              "miss_interval_above_truth": 0.01966,
+              "miss_interval_below_truth": 0.06304,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9531881178,
+              "calibrated_critical_value": 2.262246028
+            },
+            "jeffreys": {
+              "true_margin_pp": 34.87010262,
+              "coverage": 0.92926,
+              "coverage_mc_se": 0.0005733055573,
+              "coverage_student_t": 0.93626,
+              "miss_interval_above_truth": 0.022965,
+              "miss_interval_below_truth": 0.047775,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9550940928,
+              "calibrated_critical_value": 2.151896195
+            },
+            "upper_bound": {
+              "true_margin_pp": 32.61588604,
+              "coverage": 0.933855,
+              "coverage_mc_se": 0.0005557420219,
+              "coverage_student_t": 0.941575,
+              "miss_interval_above_truth": 0.03234,
+              "miss_interval_below_truth": 0.033805,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9660863316,
+              "calibrated_critical_value": 2.097753372
+            }
+          },
+          "min_coverage": 0.9173,
+          "min_coverage_student_t": 0.925395,
+          "min_coverage_scenario": "plug_in",
+          "calibrated": {
+            "critical_value": 2.262246028,
+            "widening_factor": 1.154228366,
+            "ci_pp": {
+              "lo": 20.87702465,
+              "hi": 51.38585228
+            },
+            "published_inside": true,
+            "excludes_zero": true
+          },
+          "reading_changes": {
+            "student_t": false,
+            "calibrated": false
+          }
+        },
+        "manipulation": {
+          "corrected_margin_pp": 37.85064604,
+          "se_pp": 7.441983142,
+          "published_margin_pp": 41.59,
+          "normal": {
+            "critical_value": 1.959963985,
+            "ci_pp": {
+              "lo": 23.26462711,
+              "hi": 52.43666497
+            },
+            "published_inside": true,
+            "excludes_zero": true
+          },
+          "student_t": {
+            "df": 52.77232519,
+            "critical_value": 2.005948017,
+            "ci_pp": {
+              "lo": 22.92241471,
+              "hi": 52.77887737
+            },
+            "published_inside": true,
+            "excludes_zero": true
+          },
+          "scenarios": {
+            "plug_in": {
+              "true_margin_pp": 37.82805621,
+              "coverage": 0.936665,
+              "coverage_mc_se": 0.0005446268345,
+              "coverage_student_t": 0.942845,
+              "miss_interval_above_truth": 0.031745,
+              "miss_interval_below_truth": 0.03159,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9539536156,
+              "calibrated_critical_value": 2.063518183
+            },
+            "jeffreys": {
+              "true_margin_pp": 36.7832142,
+              "coverage": 0.936485,
+              "coverage_mc_se": 0.0005453478008,
+              "coverage_student_t": 0.942325,
+              "miss_interval_above_truth": 0.03364,
+              "miss_interval_below_truth": 0.029875,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9545586444,
+              "calibrated_critical_value": 2.071579303
+            },
+            "upper_bound": {
+              "true_margin_pp": 30.19953955,
+              "coverage": 0.93646,
+              "coverage_mc_se": 0.0005454478362,
+              "coverage_student_t": 0.94183,
+              "miss_interval_above_truth": 0.033305,
+              "miss_interval_below_truth": 0.030235,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.970787916,
+              "calibrated_critical_value": 2.078967937
+            }
+          },
+          "min_coverage": 0.93646,
+          "min_coverage_student_t": 0.94183,
+          "min_coverage_scenario": "upper_bound",
+          "calibrated": {
+            "critical_value": 2.078967937,
+            "widening_factor": 1.060717418,
+            "ci_pp": {
+              "lo": 22.3790017,
+              "hi": 53.32229038
+            },
+            "published_inside": true,
+            "excludes_zero": true
+          },
+          "reading_changes": {
+            "student_t": false,
+            "calibrated": false
+          }
+        }
+      }
+    }
+  }
+}

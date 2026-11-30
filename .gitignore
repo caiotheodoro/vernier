@@ -16,6 +16,8 @@ data/*
 # docs/DECISIONS.md D103: the paired (exact McNemar) test of net over-calling, per judge, task,
 # corpus and batch (small, deterministic, post hoc).
 !data/net_overcall_posthoc.json
+# docs/DECISIONS.md D108: simulated small-sample coverage of the PPI++ intervals (seeded, post hoc).
+!data/ppi_coverage_posthoc.json
 !data/rung1_distillation.json
 # docs/DECISIONS.md D099: the committed rung-1 probe's per-frame predictions, reproduced by
 # scripts/h6_a8_audit.py without retraining. data/wave4_analysis.json#h6_a8_baseline needs them
