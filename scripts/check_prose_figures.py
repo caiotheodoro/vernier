@@ -125,6 +125,10 @@ _RUNG1 = "data/rung1_distillation.json"
 _MARGIN = "data/margin_exploratory.json"
 _POSTHOC = "data/cluster_posthoc.json"
 _STATS = "space/public/data/stats.json"
+_NET = "data/net_overcall_posthoc.json"
+_NG = "judges.gemini-2.5-flash"
+_NQ = "judges.qwen3-vl"
+_NG_EGO = f"{_NG}.per_corpus.egocentric-10k"
 _ERRDIR = "confusion.error_direction"
 _EPIC_MANIP = "comparisons.egocentric-10k_minus_epic-kitchens-100.manipulation"
 _EPIC_HAND = "comparisons.egocentric-10k_minus_epic-kitchens-100.hand_count"
@@ -317,6 +321,28 @@ _MACRO_PINS: tuple[tuple[str, str, str, str], ...] = (
     ("VendorHfiveGapLo", _W4, f"{_VENDOR}.H5.diff_ci_pp.lo", "signed_pp2"),
     ("VendorHfiveGapHi", _W4, f"{_VENDOR}.H5.diff_ci_pp.hi", "signed_pp2"),
     ("NPrimary", _W4, "n_primary", "raw_int"),
+    # D103: the paired test of net over-calling, from its own artifact.
+    ("NetAlpha", _NET, "alpha", "ratio2"),
+    ("NetGemHandP", _NET, f"{_NG}.overall.hand_ge1.mcnemar_exact_p", "ratio4"),
+    ("NetGemHandPp", _NET, f"{_NG}.overall.hand_ge1.net_bias_pp", "signed_pp2"),
+    ("NetGemManipOver", _NET, f"{_NG}.overall.manipulation.over", "raw_int"),
+    ("NetGemManipUnder", _NET, f"{_NG}.overall.manipulation.under", "raw_int"),
+    ("NetGemManipN", _NET, f"{_NG}.overall.manipulation.n", "raw_int"),
+    ("NetGemManipPp", _NET, f"{_NG}.overall.manipulation.net_bias_pp", "signed_pp2"),
+    ("NetGemManipP", _NET, f"{_NG}.overall.manipulation.mcnemar_exact_p", "ratio2"),
+    ("NetQwenHandP", _NET, f"{_NQ}.overall.hand_ge1.mcnemar_exact_p", "ratio3"),
+    ("NetQwenManipP", _NET, f"{_NQ}.overall.manipulation.mcnemar_exact_p", "ratio3"),
+    ("NetGemEgoHandOver", _NET, f"{_NG_EGO}.hand_ge1.over", "raw_int"),
+    ("NetGemEgoHandUnder", _NET, f"{_NG_EGO}.hand_ge1.under", "raw_int"),
+    ("NetGemEgoHandP", _NET, f"{_NG_EGO}.hand_ge1.mcnemar_exact_p", "ratio2"),
+    ("NetGemEgoManipOver", _NET, f"{_NG_EGO}.manipulation.over", "raw_int"),
+    ("NetGemEgoManipUnder", _NET, f"{_NG_EGO}.manipulation.under", "raw_int"),
+    ("NetGemEgoManipP", _NET, f"{_NG_EGO}.manipulation.mcnemar_exact_p", "ratio3"),
+    ("NetGemFirstManipP", _NET, f"{_NG}.sensitivity.first_batch_93.manipulation.mcnemar_exact_p", "ratio3"),
+    ("NetGemSecondManipOver", _NET, f"{_NG}.sensitivity.second_batch_60.manipulation.over", "raw_int"),
+    ("NetGemSecondManipUnder", _NET, f"{_NG}.sensitivity.second_batch_60.manipulation.under", "raw_int"),
+    ("NetQwenSecondManipOver", _NET, f"{_NQ}.sensitivity.second_batch_60.manipulation.over", "raw_int"),
+    ("NetQwenSecondManipUnder", _NET, f"{_NQ}.sensitivity.second_batch_60.manipulation.under", "raw_int"),
 )
 
 # Macros the paper uses that are not one artifact field. Each names what does check it.
@@ -331,6 +357,7 @@ _UNPINNED_MACROS: dict[str, str] = {
     "ExtraGoldTotalLo": "derived below from the sizing fields and the gold held per arm",
     "ExtraGoldTotalHi": "derived below from the sizing fields and the gold held per arm",
     "HsixOverMajority": "derived below: probe raw agreement minus the constant answer's, in points",
+    "NetMinCorpusP": "derived below: the smallest single-corpus McNemar p over both judges and tasks",
 }
 
 _MACRO_DEF = re.compile(r"\\newcommand\{\\vernier([A-Za-z]+)\}\{(.*)\}\s*$")
@@ -370,7 +397,15 @@ def _derived_macros(root: Path = _ROOT) -> dict[str, str]:
     per_arm = [max(0, n - h) for n in (lo, hi) for h in held]
     holdout = _resolve(_W4, _A8_HOLDOUT, root)
     over = (float(holdout["raw_agreement"]) - float(holdout["constant_baseline"]["raw_agreement"])) * 100
+    net = _resolve(_NET, "judges", root)
+    corpus_p = [
+        float(cell["mcnemar_exact_p"])
+        for judge in net.values()
+        for scope in judge["per_corpus"].values()
+        for cell in scope.values()
+    ]
     return {
+        "NetMinCorpusP": f"{min(corpus_p):.3f}",
         "ExtraGoldPerArmLo": str(min(per_arm)),
         "ExtraGoldPerArmHi": str(max(per_arm)),
         "ExtraGoldTotalLo": str(sum(max(0, lo - h) for h in held)),

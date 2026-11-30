@@ -43,6 +43,7 @@ _NEEDED = (
     "data/rung1_distillation.json",
     "data/margin_exploratory.json",
     "data/cluster_posthoc.json",
+    "data/net_overcall_posthoc.json",
 )
 
 
@@ -289,3 +290,31 @@ def test_every_census_exemption_carries_a_reason() -> None:
     assert all(reason.strip() for reason in gate._PAPER_VALUE_ALLOWLIST.values())
     for pattern, _ in gate._CONTEXT_ALLOW:
         re.compile(pattern)
+
+
+# --- D103: the paired test of net over-calling -------------------------------------------------
+
+_NET_MACRO_MUTATIONS = (
+    ("vendor manipulation p", r"(\\newcommand\{\\vernierNetGemManipP\})\{[^}]*\}", r"\1{0.04}"),
+    ("vendor manipulation under-calls", r"(\\newcommand\{\\vernierNetGemManipUnder\})\{[^}]*\}", r"\1{0}"),
+    ("smallest single-corpus p", r"(\\newcommand\{\\vernierNetMinCorpusP\})\{[^}]*\}", r"\1{0.049}"),
+    ("vendor Egocentric-10K manipulation p", r"(\\newcommand\{\\vernierNetGemEgoManipP\})\{[^}]*\}", r"\1{0.031}"),
+)
+
+
+@pytest.mark.parametrize(("what", "pattern", "replacement"), _NET_MACRO_MUTATIONS, ids=[m[0] for m in _NET_MACRO_MUTATIONS])
+def test_a_net_overcall_macro_that_leaves_its_artifact_fails(tree: Path, what: str, pattern: str, replacement: str) -> None:
+    """The non-significant cells are the finding; a macro edited towards significance must fail."""
+    path = tree / "paper/generated/macros.tex"
+    text, n = re.subn(pattern, replacement, path.read_text())
+    assert n == 1, f"macro not found: {pattern!r}"
+    path.write_text(text)
+    errors, _ = gate.check_all(tree)
+    assert errors, f"{what}: the macro was changed and the gate still passed"
+
+
+def test_the_net_overcall_artifact_moving_under_the_paper_fails(tree: Path) -> None:
+    path = tree / "data/net_overcall_posthoc.json"
+    path.write_text(path.read_text().replace('"under": 4,', '"under": 3,', 1))
+    errors, _ = gate.check_all(tree)
+    assert errors
