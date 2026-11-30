@@ -82,7 +82,7 @@ current.
   finds the nominal intervals contain the truth less often than stated, single-corpus prevalences
   worst and erring high. No printed interval was replaced and no margin reading changes under the
   calibrated widening. A registered small-sample interval method is the open follow-up.
-- **Decisions run D001–D107 as of 2026-11-30 (D097–D107 appended that day).** D103 adds the
+- **Decisions run D001–D108 as of 2026-11-30 (D097–D108 appended that day).** D103 adds the
   post hoc paired test of net over-calling (`data/net_overcall_posthoc.json`,
   `make net-overcall`), D104 the exploratory H6 failure diagnostics, D105 the fresh-clone
   reproduction gate, D106 the release-metadata gate and availability snapshot, and D107
