@@ -385,7 +385,9 @@ def build_plan(trees: dict[str, Tree]) -> dict[str, Any]:
     checks["stale_figure"] = stale_figure_errors(served, trees)
     for name in ("dataset", "model", "space"):
         targets[name]["check_errors"] = checks[name]
-    dirty = bool(_git("status", "--porcelain", "--untracked-files=no"))
+    # The two probes' own output files aside (D118): `make availability` run before this one
+    # would otherwise mark the plan as built from an uncommitted tree.
+    dirty = bool(snapshot_freshness.uncommitted_changes(_ROOT))
     return {
         "schema": 1,
         "observed_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),

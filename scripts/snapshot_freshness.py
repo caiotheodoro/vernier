@@ -17,7 +17,8 @@ not a condition that can hold. What can be held, offline and exactly, is this:
    are tracked (`space/README.md`, `space/public/`).
 3. For the availability snapshot, the files under `paper/` and the release metadata that
    differ from the version tag are the ones it listed.
-4. The publish plan was not built from a tree with uncommitted changes.
+4. The publish plan was not built from a tree with uncommitted changes (the four files the
+   two probes write aside; `make availability` refuses such a tree before probing).
 5. The current-state documents do not type what the snapshots date: no commit count, and
    beside a snapshot's name no timestamp or commit id the snapshot does not hold.
 
@@ -44,6 +45,9 @@ _ROOT = Path(__file__).resolve().parent.parent
 
 AVAILABILITY = "docs/AVAILABILITY.json"
 PLAN = "docs/HF-PUBLISH-PLAN.json"
+# What the two probes write. A run of one must not make the other see an uncommitted tree:
+# the documented order is `make hf-plan`, then `make availability`, then one commit of these.
+SNAPSHOT_FILES = (AVAILABILITY, "docs/AVAILABILITY.md", PLAN, "docs/HF-PUBLISH-PLAN.md")
 REFRESH_AVAILABILITY = "run `make availability` on the committed tree and commit the snapshot"
 REFRESH_PLAN = "run `make space` and `make hf-plan` on the committed tree and commit the plan"
 
@@ -78,6 +82,16 @@ def is_git_checkout(root: Path) -> bool:
 
 def _is_shallow(root: Path) -> bool:
     return _git(root, "rev-parse", "--is-shallow-repository")[1] == "true"
+
+
+def uncommitted_changes(root: Path = _ROOT) -> list[str]:
+    """Tracked files that differ from HEAD, the snapshots' own files aside.
+
+    A probe names HEAD and hashes files of the work tree. Where this is not empty those are two
+    different trees, and no commit holds what the snapshot compared.
+    """
+    code, out = _git(root, "diff", "--name-only", "HEAD")
+    return sorted(path for path in out.splitlines() if path not in SNAPSHOT_FILES) if code == 0 else []
 
 
 def commit_errors(root: Path, what: str, commit: str, refresh: str) -> list[str]:

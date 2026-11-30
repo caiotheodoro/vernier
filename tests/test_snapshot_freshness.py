@@ -313,3 +313,16 @@ def test_the_availability_probe_refuses_uncommitted_changes(
     (repo / "data/result.json").write_text('{"edited": true}\n')
     assert check_availability.main([]) == 2
     assert "data/result.json" in capsys.readouterr().err
+
+
+def test_the_probes_own_output_files_are_not_uncommitted_changes(repo: Path) -> None:
+    """`make hf-plan` then `make availability` is the release order; neither may block the other."""
+    (repo / "docs").mkdir()
+    for rel in sf.SNAPSHOT_FILES:
+        (repo / rel).write_text("first\n")
+    _commit(repo, "snapshots")
+    for rel in sf.SNAPSHOT_FILES:
+        (repo / rel).write_text("rewritten by a probe\n")
+    assert sf.uncommitted_changes(repo) == []
+    (repo / "space/README.md").write_text("edited\n")
+    assert sf.uncommitted_changes(repo) == ["space/README.md"]

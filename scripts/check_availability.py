@@ -45,6 +45,10 @@ from pathlib import Path
 from typing import Any
 
 _ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import snapshot_freshness  # noqa: E402
+
 SNAPSHOT_PATH = _ROOT / "docs" / "AVAILABILITY.json"
 RENDERED_PATH = _ROOT / "docs" / "AVAILABILITY.md"
 
@@ -665,12 +669,9 @@ def main(argv: list[str] | None = None) -> int:
     else:
         # The snapshot names HEAD and hashes files of the work tree. With uncommitted changes
         # to tracked files those are two different trees and no commit holds what was compared
-        # (D118). The snapshot's own two files are rewritten by this run and do not count.
-        dirty = [
-            path
-            for path in _git("diff", "--name-only", "HEAD")[1].splitlines()
-            if path not in ("docs/AVAILABILITY.json", "docs/AVAILABILITY.md")
-        ]
+        # (D118). The files the two probes write do not count: this run rewrites two of them
+        # and `make hf-plan`, which the release order runs first, the other two.
+        dirty = snapshot_freshness.uncommitted_changes(_ROOT)
         if dirty and not args.allow_uncommitted:
             print(
                 "availability: tracked files differ from HEAD, so the snapshot would name a commit that does "
