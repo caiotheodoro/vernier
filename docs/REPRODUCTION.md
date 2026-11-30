@@ -12,6 +12,81 @@ pipeline satisfies as each wave lands, not yet all wired into these exact `make`
 the target shape. There is no separate `make estimate` step: PPI prevalence estimation runs
 folded into `make agreement` (`docs/DECISIONS.md` D064).
 
+## Fresh clone to checked results
+
+Everything in this section was run from a fresh clone on a machine with no credentials
+(`docs/DECISIONS.md` D105). It needs Python 3.11 or later (`pyproject.toml`; the pinned
+versions in `constraints.txt` are resolved for 3.11, the interpreter CI uses) and `make`.
+
+```
+git clone https://github.com/caiotheodoro/vernier && cd vernier
+make setup                      # .venv from constraints.txt; PYTHON311=/path/to/python3.11 if it is not on PATH
+. .venv/bin/activate
+make install-hooks              # the privacy gate as a pre-commit hook
+make validate                   # tests, mypy, prose gates, and check-reproduction below
+```
+
+With `uv`, `uv venv --python 3.11 .venv && uv pip install -e ".[dev,data,stats,probes,judges,cloud]" -c constraints.txt`
+does what `make setup` does. An interpreter older than 3.11 is refused by the install, not by
+a test, so a bare `python3 -m pytest` on such a system fails on imports.
+
+What a clone can then re-derive falls into three tiers, by what each needs.
+
+**Tier 1: nothing but the clone.** No key, no network, no GPU.
+
+```
+make check-reproduction         # every step below, re-run and compared byte for byte
+make agreement                  # data/wave4_analysis.json
+make cluster-posthoc            # data/cluster_posthoc.json
+make margin                     # data/margin_exploratory.json
+make card                       # MEASUREMENT_CARD.json; exits 1 while the verdict is NOT_VERIFIED
+make paper-tables               # paper/generated/
+make space-stats                # space/public/data/stats.json
+make check-prose-figures        # the prose and the paper against those files
+```
+
+`make check-reproduction` (`scripts/check_reproduction.py`) is the mechanical form of "the
+cited records regenerate": it hashes each committed result file, re-runs the script that
+writes it, and fails unless every byte is the same, then puts the committed bytes back. It
+is part of `make validate`. Three things a first run meets that are intended:
+
+- `make card` exits nonzero. `scripts/emit_card.py` returns success only for a `VERIFIED`
+  card, and the card's verdict is `NOT_VERIFIED` because one item could not be checked. The
+  file is still written, and it is the committed one.
+- `make paper-tables` changes `paper/generated/provenance.tex`. That file carries the short
+  git revision, so it differs at every commit; no other generated file may change.
+- Byte identity is checked on Python 3.11. `data/margin_exploratory.json`,
+  `data/wave4_analysis.json` and the card digest can differ in a last digit on a later
+  interpreter (`docs/DECISIONS.md` D102, F4), which `make check-reproduction` then reports as drift.
+
+**Tier 2: network, no credentials.**
+
+```
+make distil                     # downloads the public evaluation parquets and facebook/dinov2-small
+make paper                      # needs tectonic on PATH; downloads its TeX bundle on first run
+```
+
+`make distil` reproduces `data/rung1_distillation.json` byte for byte. It runs
+`scripts/distill_rung1.py --first-n-gold 93`: the committed run was made when the primary
+pass held 93 labels (D061), and 60 were added afterwards (D085). `make distil DISTIL_ARGS=`
+uses every label held today, which is a different run on different gold, writes a different
+file, and is not what the card cites (D105). The probe file `data/rung1_probe.joblib` does
+not come back byte for byte: the refit coefficients differ from the committed ones in the
+third decimal place, while the fidelity the result file records is reproduced exactly. Restore
+it with `git checkout data/rung1_probe.joblib` unless a new probe is what you want.
+`scripts/h6_a8_audit.py` checks the committed probe against the committed fidelity without
+retraining.
+
+`make paper` writes `paper/vernier.pdf`, and writes the same bytes on a second run from the
+same source. The prebuilt glibc tectonic binary needs a recent glibc; the static musl build
+runs where that one does not.
+
+**Tier 3: your own endpoint or corpus access.** `make sample` needs your own Hugging Face access
+to the corpora; `make prompt-sweep`, `scripts/e2_replication.py`,
+`scripts/judge_gold_sets.py` and `scripts/h2_design_effect.py` call a live Qwen3-VL endpoint
+named by `QWEN3VL_BASE_URL`. Their committed outputs are what Tier 1 reads. The sections
+below say what must be held fixed for such a run to be commensurable.
+
 ## The open-judge-only path is the only path
 
 Per `docs/DECISIONS.md` D042, `gemini-2.5-flash` is deprecated for new API keys and Anthropic
@@ -19,9 +94,9 @@ was never re-added — there is no closed-API judge left to call live, and no pa
 needed anywhere in this reproduction path:
 
 ```
-make effective-n                # H8: no data, no keys, no compute at all
+make effective-n                # H8: no data, no keys, no compute at all (not wired; fails loudly)
 make sample                     # seed 777, no keys needed beyond HF access
-make judge JUDGES=qwen3-vl      # open weights, local or Modal
+make judge JUDGES=qwen3-vl      # open weights, local or Modal (not wired; scripts/judge_gold_sets.py)
 make agreement                  # judge-vs-human agreement AND PPI prevalence, together
 make prompt-sweep JUDGES=qwen3-vl
 make card

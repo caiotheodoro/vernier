@@ -7,6 +7,7 @@ same convention this project already uses for live judge calls.
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -135,3 +136,25 @@ def test_split_gold_is_deterministic_given_the_same_seed() -> None:
     second = split_gold_for_calibration_and_eval(gold, seed=1)
 
     assert [label.frame_id for label in first[0]] == [label.frame_id for label in second[0]]
+
+
+def test_gold_as_of_takes_the_first_n_in_file_order_and_rejects_out_of_range() -> None:
+    from distill_rung1 import gold_as_of
+
+    labels = [_label(f"f{i}") for i in range(5)]
+
+    assert gold_as_of(labels, None) == labels
+    assert gold_as_of(labels, 3) == labels[:3]
+    for bad in (0, 6, -1):
+        with pytest.raises(ValueError):
+            gold_as_of(labels, bad)
+
+
+def test_make_distil_defaults_to_the_gold_the_committed_run_used() -> None:
+    root = Path(__file__).resolve().parent.parent
+    makefile = (root / "Makefile").read_text()
+    committed = json.loads((root / "data" / "rung1_distillation.json").read_text())
+    n_gold = committed["n_calibration_gold"] + committed["n_eval_gold"]
+
+    assert f"DISTIL_ARGS ?= --first-n-gold {n_gold}\n" in makefile
+    assert "scripts/distill_rung1.py $(DISTIL_ARGS)" in makefile

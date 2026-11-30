@@ -3572,3 +3572,26 @@ An adversarial read of `paper-v2.1` found that the paper's directional claim res
 **Not done.** No new backbone, head, training-set size or task was run. No prediction exists for the 60 gold labels D085 added. The paper, `docs/WRITEUP.md`, the card and the Hugging Face model card are not changed; whether any of this belongs in the paper is the owner's call, and if it goes in, its figures need pins in `scripts/check_prose_figures.py`.
 
 **Reversal.** `git revert`; nothing else reads the new files. If `data/h6_a8_predictions.json` is regenerated for a different probe, `make h6-diagnostics` either reproduces the committed verdict or refuses.
+
+---
+
+## D105 — Fresh-clone reproduction pass: `make check-reproduction`, `make setup`, and `make distil` no longer overwrites the H6 record with a different run (2026-11-30 UTC)
+
+A clone of this repository was taken on a machine with no credentials, installed from `constraints.txt` under Python 3.11, and every documented step that needs no live judge was run. No measurement changed: every committed result file is byte for byte what it was at D102. This entry records what the pass found and what it changed.
+
+**Found: `make distil` did not reproduce `data/rung1_distillation.json`.** `scripts/distill_rung1.py` reads the whole primary pass as human gold. The committed result was produced when that pass held 93 labels (D061); D085 added 60 and the script was not re-run, so the same command now splits a larger gold set and writes a different file over the one the card's H6 claim cites. `docs/REPRODUCTION.md` named `make distil` among the steps a reader re-runs to check the committed numbers. `scripts/h6_a8_audit.py` already reproduces the split from the first records of the pass for the same reason (D099), so the cause was known and the command was not fixed.
+
+**Changed.** `scripts/distill_rung1.py` takes `--first-n-gold N` and `make distil` passes `--first-n-gold 93` through `DISTIL_ARGS`. Run that way from the fresh clone, the script rewrote `data/rung1_distillation.json` with identical bytes. The script's default, with no flag, is unchanged: every label the pass holds. `make distil DISTIL_ARGS=` runs that. Such a run was made once during this pass to find the discrepancy; its output is not committed, backs no claim, and its figures are not quoted here. Whether H6 should be re-reported on all 153 labels is a registration question this entry does not decide.
+
+**Found, not fixed: the probe file is not byte-reproducible.** Refit on another machine, `data/rung1_probe.joblib` differs from the committed file, with coefficients differing in the third decimal place, while `fidelity_vs_gemini_2_5_flash` is reproduced exactly. The committed probe stays as the artifact; `docs/REPRODUCTION.md` now says to restore it after `make distil`.
+
+**Added: `make check-reproduction`, inside `make validate`.** `scripts/check_reproduction.py` re-runs the seven steps that need only the clone (`fixtures`, `agreement`, `cluster-posthoc`, `margin`, `card`, `paper-tables`, `space-stats`), hashes the tracked files each one writes before and after, and fails on any changed byte or unexpected exit code. It holds no expected value of its own; the committed file is the reference. Two departures are checked, not waived: `scripts/emit_card.py` must exit with the code the committed card's verdict implies, and `paper/generated/provenance.tex` may differ only in its git-revision line. Until now nothing failed when a result file stopped regenerating: `make validate` ran `fixtures`, which rewrites files, and compared nothing.
+
+**Added: `make setup` and a fresh-clone section in `docs/REPRODUCTION.md`.** No file said how to install the project; the only statement of the interpreter was `requires-python` and a line in `docs/HANDOFF.md`. The section gives the install, then three tiers by what each needs (the clone alone; a network; a live endpoint or corpus access), and states the three things a first run meets that look like failures and are not: `make card` exits nonzero under a `NOT_VERIFIED` verdict, `make paper-tables` restamps `provenance.tex`, and byte identity is an interpreter-3.11 property (D102, F4). The older command block listed `make effective-n` and `make judge` with no sign that both are unwired stubs; both lines now say so, and `tests/test_check_reproduction.py` fails if a fenced `make` line in `README.md` or `docs/REPRODUCTION.md` names a missing target or an unmarked stub.
+
+**Also run, nothing to change.** `make paper` with tectonic 0.15.0 (static musl build; the glibc build did not start on this machine's libc) built `paper/vernier.pdf`, and a second run gave the same bytes.
+
+**Not checked.** Nothing that calls a live judge, and not `make sample`. Byte identity was checked on one machine and one interpreter.
+
+**Reversal.** `git revert`. Dropping `check-reproduction` from `validate` returns the gate to what it was; setting `DISTIL_ARGS ?=` empty returns `make distil` to the whole pass.
+
