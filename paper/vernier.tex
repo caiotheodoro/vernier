@@ -50,9 +50,12 @@
 \fancyhf{}
 \setlength{\headheight}{14pt}
 \renewcommand{\headrulewidth}{0.3pt}
-\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+% The header names the first section that starts on the page, or the one carried in from the
+% page before (\rightmark reads the first mark; \leftmark would name the last heading on the page,
+% so a page opening with Appendix B and ending in C was headed "C").
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{\thesection\quad #1}}
 \fancyhead[L]{\footnotesize\itshape When a Model Judge Certifies a Dataset}
-\fancyhead[R]{\footnotesize\nouppercase{\leftmark}}
+\fancyhead[R]{\footnotesize\nouppercase{\rightmark}}
 \fancyfoot[L]{\scriptsize\paperBuildStamp}
 \fancyfoot[R]{\footnotesize\thepage}
 \fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
@@ -786,7 +789,7 @@ shipped alongside evaluation frames.
 
 \section*{Appendix index}
 \addcontentsline{toc}{section}{Appendix index}
-\markboth{Appendix index}{}
+\markboth{Appendix index}{Appendix index}
 
 \begin{table}[H]
 \centering\footnotesize

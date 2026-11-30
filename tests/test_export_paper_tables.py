@@ -566,10 +566,10 @@ def test_r2_error_direction_and_confirmatory_tables_carry_each_gold_source(data:
     for gold in ("R2 alone", "R1 alone", "consensus"):
         assert margin.count(f"{gold} & ") == 2
     assert (
-        "R2 alone & active manipulation & 120/120 & +6.50 & -1.25 & [-8.50, +6.00] & [-9.00, +6.50] & "
-        "[-9.50, +7.00] & published margin excluded \\\\"
+        "R2 alone & active manipulation & 120/120 & +6.50 & \\ensuremath{-}1.25 & [\\ensuremath{-}8.50, +6.00] & [\\ensuremath{-}9.00, +6.50] & "
+        "[\\ensuremath{-}9.50, +7.00] & published margin excluded \\\\"
     ) in margin
-    assert "$\\geq$1 hand & 120/120 & +6.50 & -1.25 & [-8.50, +6.00] & [-9.00, +6.50] & [-9.50, +7.00] & --- \\\\" in margin
+    assert "$\\geq$1 hand & 120/120 & +6.50 & \\ensuremath{-}1.25 & [\\ensuremath{-}8.50, +6.00] & [\\ensuremath{-}9.00, +6.50] & [\\ensuremath{-}9.50, +7.00] & --- \\\\" in margin
     assert _margin_v2_confirmatory({**data, "r2": _r2_fixture(confirmatory=False)}) is None
 
 

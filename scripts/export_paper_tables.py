@@ -276,9 +276,9 @@ def _margins(d: dict[str, Any]) -> str:
                 sizing = m["gold_per_arm_to_exclude_published"]
                 n_req = str(sizing["gold_per_arm"]) if sizing["achievable_by_labelling_alone"] else "floor"
                 rows.append(
-                    f"{arm_label} & {other} & {short_task[task]} & {m['published_margin_pp']:+.2f} & "
-                    f"{m['corrected_margin_pp']:+.2f} & "
-                    f"[{m['ci_pp']['lo']:+.2f}, {m['ci_pp']['hi']:+.2f}] & {inside} & {n_req} \\\\"
+                    f"{arm_label} & {other} & {short_task[task]} & {_signed(m['published_margin_pp'])} & "
+                    f"{_signed(m['corrected_margin_pp'])} & "
+                    f"[{_signed(m['ci_pp']['lo'])}, {_signed(m['ci_pp']['hi'])}] & {inside} & {n_req} \\\\"
                 )
     body = "\n".join(rows)
     return (
@@ -347,7 +347,7 @@ def _cluster_sensitivity(d: dict[str, Any]) -> str:
     rows = [
         (
             "Registered iid (lower bound on width)",
-            f"[{m['iid_ci_pp']['lo']:+.2f}, {m['iid_ci_pp']['hi']:+.2f}]",
+            f"[{_signed(m['iid_ci_pp']['lo'])}, {_signed(m['iid_ci_pp']['hi'])}]",
             f"{m['iid_ci_pp']['se_pp']:.2f}",
             f"{m['iid_gold_per_arm']['floor_half_width_pp']:.2f}",
             str(m["iid_gold_per_arm"]["gold_per_arm"]),
@@ -360,7 +360,7 @@ def _cluster_sensitivity(d: dict[str, Any]) -> str:
         rows.append(
             (
                 f"Post hoc M1: worker-scaled + EPIC $K{{=}}{k_epic}$ ({_m1_rho_tex(entry)})",
-                f"[{entry['margin_ci_pp']['lo']:+.2f}, {entry['margin_ci_pp']['hi']:+.2f}]",
+                f"[{_signed(entry['margin_ci_pp']['lo'])}, {_signed(entry['margin_ci_pp']['hi'])}]",
                 f"{entry['margin_ci_pp']['se_pp']:.2f}",
                 f"{_m1_floor_pp(entry):.2f}",
                 n_req,
@@ -371,7 +371,7 @@ def _cluster_sensitivity(d: dict[str, Any]) -> str:
     rows.append(
         (
             f"Post hoc M2: direct $\\sqrt{{\\text{{deff}}_{{\\max}}}}$ scaling (deff={m2['deff_multiplier']:.2f})",
-            f"[{m2['ci_pp']['lo']:+.2f}, {m2['ci_pp']['hi']:+.2f}]",
+            f"[{_signed(m2['ci_pp']['lo'])}, {_signed(m2['ci_pp']['hi'])}]",
             f"{m2['ci_pp']['se_pp']:.2f}",
             f"{sz2['floor_half_width_pp']:.2f}",
             str(sz2["gold_per_arm"]),
@@ -404,7 +404,7 @@ def _ledger(d: dict[str, Any]) -> str:
         ("H4", "AC1 higher on hand count than manipulation", "direction",
          f"{w['H4']['hand_count']['ac1']:.3f} vs {w['H4']['manipulation']['ac1']:.3f}", "reversed"),
         ("H5", "judge error higher on EPIC by $\\geq$ 5\\,pp", "$\\geq$ 5\\,pp",
-         f"{w['H5']['diff_pp']:+.2f}\\,pp", "fails"),
+         f"{_signed(w['H5']['diff_pp'])}\\,pp", "fails"),
         ("H6", "agreement floor 0.80 at coverage $\\geq$ 0.70", "0.80 at 0.70",
          f"fidelity {r1['fidelity_vs_gemini_2_5_flash']:.3f}", "fails"),
         ("H7", "calibration not measurable on published protocol", "n/a",
@@ -415,10 +415,13 @@ def _ledger(d: dict[str, Any]) -> str:
     body += (
         "\n\\midrule\n\\multicolumn{5}{l}{\\emph{Not pre-registered, reported as exploratory:}} \\\\\n"
         f"--- & gold-corrected margin vs.\\ EPIC (vendor arm) & none & "
-        f"{vm['corrected_margin_pp']:+.2f}\\,pp & unresolved \\\\"
+        f"{_signed(vm['corrected_margin_pp'])}\\,pp & unresolved \\\\"
     )
     return (
-        "\\begin{tabular}{@{}lp{0.34\\linewidth}p{0.15\\linewidth}p{0.20\\linewidth}l@{}}\n"
+        # ragged right: a justified narrow cell stretches "computable, no bar" across its column
+        "\\begin{tabular}{@{}l>{\\raggedright\\arraybackslash}p{0.34\\linewidth}"
+        ">{\\raggedright\\arraybackslash}p{0.15\\linewidth}"
+        ">{\\raggedright\\arraybackslash}p{0.20\\linewidth}l@{}}\n"
         "\\toprule\n"
         "id & pre-registered claim & threshold & observed & outcome \\\\\n"
         f"\\midrule\n{body}\n\\bottomrule\n\\end{{tabular}}\n"
@@ -834,7 +837,9 @@ def _need(block: Any, what: str, *paths: Path_) -> Any:
 
 
 def _signed(x: float, places: int = 2) -> str:
-    """A signed figure that prints correctly in text and in math mode alike."""
+    """A signed figure that prints correctly in text and in math mode alike.
+
+    Table cells use it too: a bare `-1.32` in text mode sets a hyphen, not a minus sign."""
     body = f"{abs(x):.{places}f}"
     return f"\\ensuremath{{-}}{body}" if x < 0 else f"+{body}"
 
@@ -1350,7 +1355,7 @@ def _ci_cell(block: Any, *paths: Path_) -> str:
     ci = _opt(block, *paths)
     if not isinstance(ci, dict) or "lo" not in ci or "hi" not in ci:
         return "---"
-    return f"[{ci['lo']:+.2f}, {ci['hi']:+.2f}]"
+    return f"[{_signed(ci['lo'])}, {_signed(ci['hi'])}]"
 
 
 def _registered_verdict(b: Any) -> str:
@@ -1392,8 +1397,8 @@ def _margin_v2_confirmatory(d: dict[str, Any]) -> str | None:
             ivs = _need(b, what + " intervals", ("intervals_pp",))
             rows.append(
                 f"{gold_label} & {long_name} & {n_arm if n_arm is not None else '---'} & "
-                f"{_need(b, what + ' published margin', ('published_margin_pp',)):+.2f} & "
-                f"{_need(b, what + ' corrected margin', ('delta_pp',), ('corrected_margin_pp',)):+.2f} & "
+                f"{_signed(_need(b, what + ' published margin', ('published_margin_pp',)))} & "
+                f"{_signed(_need(b, what + ' corrected margin', ('delta_pp',), ('corrected_margin_pp',)))} & "
                 f"{_ci_cell(ivs, ('iid_ppi',))} & "
                 f"{_ci_cell(ivs, ('model1_matched_ego_anova',))} & "
                 f"{_ci_cell(ivs, ('model2_direct_deff',))} & "
