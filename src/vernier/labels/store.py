@@ -7,6 +7,7 @@ this module. The `retest` pass additionally has no read path to the `primary` pa
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 from pydantic import TypeAdapter
@@ -47,7 +48,22 @@ class HumanLabelStore:
                     f"rater={label.rater!r}, pass_={label.pass_!r}"
                 )
         existing.append(label)
-        self._pass_path(label.pass_).write_bytes(_LABEL_LIST_ADAPTER.dump_json(existing, by_alias=True))
+        self._replace(self._pass_path(label.pass_), _LABEL_LIST_ADAPTER.dump_json(existing, by_alias=True))
+
+    @staticmethod
+    def _replace(path: Path, payload: bytes) -> None:
+        """Write `payload` to a sibling file, flush it to disk, then rename it over `path`. The
+        whole pass is rewritten on every label, so a crash part-way through a plain write would
+        truncate every label collected so far; a rename leaves either the old file or the new."""
+        scratch = path.with_name(path.name + ".tmp")
+        try:
+            with scratch.open("wb") as handle:
+                handle.write(payload)
+                handle.flush()
+                os.fsync(handle.fileno())
+            os.replace(scratch, path)
+        finally:
+            scratch.unlink(missing_ok=True)
 
     def read_pass(self, pass_: PassType) -> list[HumanLabel]:
         """Return every label written for `pass_`, in the order they were written."""
