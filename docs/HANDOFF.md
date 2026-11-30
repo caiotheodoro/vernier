@@ -82,7 +82,9 @@ current.
   refuses a blob that only `hillclimb/w1/vernier-artifact-release` reaches (D107 predicted
   it); the scan was not waived or narrowed. Until that remote branch is deleted, the
   `history` job is red on every branch, `main` included once the workflow is there.
-  `docs/CI-COVERAGE.md` has what runs when and the limits.
+  The same runs show `data/h6_a8_predictions.json` not regenerating byte for byte on
+  GitHub's runner (it does on the development machine); cause not established, nothing
+  relaxed. `docs/CI-COVERAGE.md` has what runs when and the limits.
 - **Decisions run D001–D108 as of 2026-11-30 (D097–D108 appended that day).** D103 adds the
   post hoc paired test of net over-calling (`data/net_overcall_posthoc.json`,
   `make net-overcall`), D104 the exploratory H6 failure diagnostics, D105 the fresh-clone

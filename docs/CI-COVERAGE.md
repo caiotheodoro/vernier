@@ -78,6 +78,20 @@ The consequence is stated plainly: **while that branch exists on the remote, the
 is red on every branch of this repository, `main` included once this workflow is there.**
 Deleting the branch is the owner's act (D107 left it to the owner) and was not done here.
 
+## What the runs on GitHub found
+
+`docs/CI-RUNS.md` has the runs. Two gates were red, neither on something this lane changed:
+
+- `history`: the secret scan, for the reason above.
+- `validate`: the slow deterministic gate. `data/h6_a8_predictions.json` regenerated on
+  GitHub's runner did not have the committed bytes; the other ten generators reproduced there,
+  and all eleven reproduce on the development machine. The cause and the size of the
+  difference are not established. The generator, the committed file and the gate are
+  unchanged. This gate runs only in the workflow, so before this branch family had runs
+  nothing could have shown it.
+
+The freeze gate, the CI-coverage gate and `make validate` passed on the runner in that run.
+
 ## What keeps it that way
 
 `scripts/check_ci_workflow.py` (`make check-ci-workflow`, part of `make validate`, and a step
