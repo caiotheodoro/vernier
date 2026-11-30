@@ -79,7 +79,7 @@ def observe_branch(branch: str) -> dict[str, Any]:
     if code != 200 or not isinstance(body, dict):
         return {"http_status": code, "total_runs": None, "runs": []}
     runs = []
-    for index, run in enumerate(body.get("workflow_runs") or []):
+    for run in body.get("workflow_runs") or []:
         runs.append(
             {
                 "id": run.get("id"),
@@ -92,8 +92,7 @@ def observe_branch(branch: str) -> dict[str, Any]:
                 "created_at": run.get("created_at"),
                 # Empty when no pull request was open for the head: the run came from the push alone.
                 "pull_requests": len(run.get("pull_requests") or []),
-                # Jobs and steps for the newest run only: one request per branch, not per run.
-                "jobs": _jobs(int(run["id"])) if index == 0 and run.get("id") is not None else None,
+                "jobs": _jobs(int(run["id"])) if run.get("id") is not None else None,
             }
         )
     return {"http_status": code, "total_runs": body.get("total_count"), "runs": runs}
@@ -146,6 +145,20 @@ def render(snapshot: dict[str, Any]) -> str:
                 f"| [{run['id']}]({run['url']}) | {_cell(run['event'])} | {_cell(str(run['head_sha'])[:12])} | "
                 f"{run['attempt']} | {_cell(run['status'])} | {_cell(run['conclusion'])} | {run['pull_requests']} | {run['created_at']} |"
             )
+        lines.append("")
+        lines += ["Per run, each job and the steps of it that did not succeed or were skipped:", ""]
+        for run in record["runs"]:
+            for job in run["jobs"] or []:
+                failed = [s["name"] for s in job["steps"] if s["conclusion"] == "failure"]
+                skipped = [s["name"] for s in job["steps"] if s["conclusion"] == "skipped"]
+                detail = "".join(
+                    f"; {word}: {', '.join(f'`{n}`' for n in names)}"
+                    for word, names in (("failed", failed), ("skipped", skipped))
+                    if names
+                )
+                lines.append(f"- run {run['id']}, job `{job['name']}`: {_cell(job['conclusion'])}{detail}")
+            if run["jobs"] is None:
+                lines.append(f"- run {run['id']}: jobs could not be read")
         lines.append("")
         newest = record["runs"][0]
         if newest["jobs"] is None:

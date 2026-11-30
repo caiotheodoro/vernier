@@ -25,14 +25,37 @@ concurrency:
 # Every action is pinned to a commit SHA (the tag it was resolved from is in the comment): a
 # moved tag cannot change what runs. tests/test_privacy_ci_gates.py fails on an unpinned `uses:`.
 jobs:
+  # The history-wide forms of the privacy gate and the secret scan, in a job of their own: a leak
+  # fails the run in seconds and is not buried under the test log, and a refusal here does not
+  # stop `validate` from reporting on the commit. Both read every ref the clone has, not only
+  # the commit under test (docs/CI-COVERAGE.md says what that means for a run). Standard
+  # library only, so nothing is installed.
+  history:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.11"
+      - name: privacy gate (work tree and full history)
+        run: python scripts/privacy_gate.py --require-history
+      # `!cancelled()`: the scan runs whether or not the privacy gate passed. Either fails the job.
+      - name: secret scan (work tree and full history)
+        if: ${{ !cancelled() }}
+        run: python scripts/secret_scan.py --history
+
   validate:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          # Full history: the privacy gate and the secret scan search every commit, and the
-          # freeze gate diffs against the base.
+          # Full history: the freeze gate diffs against the base. `make validate` repeats the
+          # work-tree forms of the privacy gate and the secret scan.
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
@@ -41,13 +64,6 @@ jobs:
       - run: python -m pip install --upgrade pip
       - run: pip install -e ".[dev,data,stats,probes,judges,cloud]" -c constraints.txt
 
-      # The history-wide forms of the gates run first and on their own, so a leak fails the
-      # run in seconds and is not buried under the test log. `make validate` repeats the
-      # work-tree forms.
-      - name: privacy gate (work tree and full history)
-        run: python scripts/privacy_gate.py --require-history
-      - name: secret scan (work tree and full history)
-        run: python scripts/secret_scan.py --history
       # The base is the pull request's base; for any other branch than the default one, the
       # default branch, so the first push of a branch, a forced push, a rerun and a manual run
       # are all compared with something. scripts/ci_freeze_base.py states the rule.

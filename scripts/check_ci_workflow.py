@@ -52,10 +52,12 @@ NARROWING_FILTERS: tuple[str, ...] = ("paths", "paths-ignore", "branches-ignore"
 
 # job -> the commands its steps must run, in this order. A substring of the step's `run`.
 REQUIRED_STEPS: dict[str, tuple[str, ...]] = {
-    "validate": (
-        "pip install -e \".[dev,data,stats,probes,judges,cloud]\" -c constraints.txt",
+    "history": (
         "python scripts/privacy_gate.py --require-history",
         "python scripts/secret_scan.py --history",
+    ),
+    "validate": (
+        "pip install -e \".[dev,data,stats,probes,judges,cloud]\" -c constraints.txt",
         "python scripts/ci_freeze_base.py",
         "make validate",
         "python scripts/check_deterministic_artifacts.py --slow --require-claimed-python",
@@ -70,8 +72,12 @@ REQUIRED_STEPS: dict[str, tuple[str, ...]] = {
 }
 # The freeze step resolves a base and must then use it; the manifest-only form is the fallback.
 FREEZE_STEP_MUST_CONTAIN: tuple[str, ...] = ('check_frozen.py --base "$base"', "python scripts/check_frozen.py")
-# Steps that may carry `if:`, and the only value allowed: they run on failure too, never less.
-ALWAYS_STEPS: tuple[str, ...] = ("python scripts/ci_provenance.py", "actions/upload-artifact")
+# Steps that may carry `if:`, and the only values allowed: they run on failure too, never less.
+ALWAYS_STEPS: tuple[str, ...] = (
+    "python scripts/ci_provenance.py", "actions/upload-artifact", "python scripts/secret_scan.py --history",
+)
+ALWAYS_CONDITIONS: tuple[str, ...] = ("always()", "${{ always() }}", "!cancelled()", "${{ !cancelled() }}")
+FULL_HISTORY_JOBS: tuple[str, ...] = ("history", "validate")
 _NON_FATAL = re.compile(r"\|\|\s*(true|:|exit 0|echo)\b|\bset \+e\b|\bset \+o errexit\b")
 _PINNED = re.compile(r"[\w.-]+/[\w./-]+@[0-9a-f]{40}")
 
@@ -195,7 +201,7 @@ def check_hardening(doc: dict[Any, Any], text: str) -> list[str]:
                     with_: dict[str, Any] = raw_with if isinstance(raw_with, dict) else {}
                     if with_.get("persist-credentials") is not False:
                         findings.append(f"{label}: checkout persists the token (`persist-credentials: false` is missing)")
-                    if name == "validate" and with_.get("fetch-depth") != 0:
+                    if name in FULL_HISTORY_JOBS and with_.get("fetch-depth") != 0:
                         findings.append(f"{label}: checkout is shallow, so the history gates and the freeze base have nothing to read")
             swallowed = _NON_FATAL.search(run) if isinstance(run, str) else None
             if swallowed:
@@ -203,8 +209,11 @@ def check_hardening(doc: dict[Any, Any], text: str) -> list[str]:
             if "if" in step:
                 marker = uses if isinstance(uses, str) else run if isinstance(run, str) else ""
                 always = any(m in marker for m in ALWAYS_STEPS)
-                if not always or str(step["if"]).strip() != "always()":
-                    findings.append(f"{label} is conditional (`if: {step['if']}`): only the provenance steps may be, and only `always()`")
+                if not always or str(step["if"]).strip() not in ALWAYS_CONDITIONS:
+                    findings.append(
+                        f"{label} is conditional (`if: {step['if']}`): only the provenance steps and the "
+                        "history secret scan may be, and only to run after a failure too"
+                    )
     return findings
 
 
@@ -318,7 +327,7 @@ def main(argv: list[str] | None = None) -> int:
     steps = sum(len(v) for v in REQUIRED_STEPS.values())
     print(
         f"check-ci-workflow: {WORKFLOW} triggers on {', '.join(REQUIRED_EVENTS)}; "
-        f"{len(MUST_RUN_ON_PUSH)} named branches start a run on push; {steps} required steps present, in order, unconditional."
+        f"{len(MUST_RUN_ON_PUSH)} named branches start a run on push; {steps} required steps present, in order, none skippable or non-fatal."
     )
     return 0
 

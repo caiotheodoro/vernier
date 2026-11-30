@@ -158,6 +158,22 @@ def test_a_gate_moved_after_the_one_it_must_precede_is_named() -> None:
     assert "before a gate it must follow" in _findings(moved)
 
 
+def test_a_shallow_checkout_in_either_full_history_job_is_named() -> None:
+    assert _WORKFLOW.count("          fetch-depth: 0\n") == len(ciw.FULL_HISTORY_JOBS)
+    for job in ciw.FULL_HISTORY_JOBS:
+        start = _WORKFLOW.index(f"  {job}:\n")
+        broken = _WORKFLOW[:start] + _WORKFLOW[start:].replace("          fetch-depth: 0\n", "", 1)
+        assert f"job `{job}` step 1: checkout is shallow" in _findings(broken)
+
+
+def test_the_history_gates_are_their_own_job_so_a_refusal_there_does_not_skip_validation() -> None:
+    import yaml
+
+    jobs = yaml.safe_load(_WORKFLOW)["jobs"]
+    assert set(ciw.REQUIRED_STEPS) == set(jobs) == {"history", "validate", "space"}
+    assert all("needs" not in job for job in jobs.values())
+
+
 def test_a_deleted_job_is_named() -> None:
     assert "job `space` is gone" in _findings(_WORKFLOW[: _WORKFLOW.index("  # The Space is")])
 
@@ -172,9 +188,10 @@ def test_a_deleted_job_is_named() -> None:
         ("permissions:\n  contents: read\n", "permissions:\n  contents: read\n  pull-requests: write\n", "`permissions` is not exactly"),
         ("permissions:\n  contents: read\n", "", "`permissions` is not exactly"),
         ("  validate:\n    runs-on: ubuntu-24.04\n", "  validate:\n    permissions:\n      contents: write\n    runs-on: ubuntu-24.04\n", "widens the token's permissions"),
-        ("          fetch-depth: 0\n", "          fetch-depth: 1\n", "checkout is shallow"),
         ("          persist-credentials: false\n", "          persist-credentials: true\n", "persists the token"),
         ("    timeout-minutes: 45\n", "", "job `validate` has no `timeout-minutes`"),
+        ("  history:\n    runs-on: ubuntu-24.04\n", "  history:\n    continue-on-error: true\n    runs-on: ubuntu-24.04\n", "job `history` carries `continue-on-error`"),
+        ("        if: ${{ !cancelled() }}\n", "        if: ${{ github.ref == 'refs/heads/main' }}\n", "is conditional"),
         ("actions/checkout@11d5960a326750d5838078e36cf38b85af677262", "actions/checkout@v4", "is not pinned to a commit SHA"),
         ("  cancel-in-progress: ${{ github.event_name == 'pull_request' }}\n", "  cancel-in-progress: true\n", "cancels runs for pushed branches"),
     ],
@@ -236,6 +253,7 @@ def test_the_rendering_shows_a_failed_run_an_absent_run_and_an_unanswered_query(
     text = observe_ci_runs.render(_SNAPSHOT)
     assert "| [7](https://example.invalid/7) | `push` | `aaaaaaaaaaaa` | 1 | `completed` | `failure` | 0 |" in text
     assert "| Run make validate | `failure` |" in text
+    assert "- run 7, job `validate`: `failure`; failed: `Run make validate`" in text
     assert "No run of the workflow exists for this branch." in text
     assert "HTTP 404: nothing was observed" in text
 
@@ -419,3 +437,29 @@ def test_this_branch_passes_the_freeze_gate_against_the_base_ci_will_use() -> No
     if _git(_REPO, "rev-parse", "--is-shallow-repository") == "true":
         pytest.skip("shallow clone")
     assert check_frozen.verify_against_base(_REPO, "origin/main") == []
+
+
+# --- the secret scan says which refs reach a refused blob ---------------------------------------
+
+
+def test_a_history_refusal_names_the_refs_that_reach_the_blob_and_whether_head_does(
+    clone: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    import secret_scan
+
+    _git(clone, "checkout", "-q", "-b", "hillclimb/leaky")
+    header = "-----BEGIN " + "RSA PRIVATE" + " KEY-----"
+    (clone / "fixture.txt").write_text(header + "\n")
+    _commit(clone, "a key header on a sibling branch")
+    _git(clone, "checkout", "-q", "main")
+    # HEAD is clean and the work-tree scan passes; the all-refs scan still refuses, as before.
+    assert secret_scan.main(["--root", str(clone)]) == 0
+    capsys.readouterr()
+    assert secret_scan.main(["--root", str(clone), "--history"]) == 1
+    err = capsys.readouterr().err
+    assert "HEAD does not reach it; reached by refs/heads/hillclimb/leaky" in err
+    _git(clone, "checkout", "-q", "hillclimb/leaky")
+    _git(clone, "rm", "-q", "fixture.txt")
+    _commit(clone, "removed, still in this branch's history")
+    assert secret_scan.main(["--root", str(clone), "--history"]) == 1
+    assert "HEAD reaches it; reached by refs/heads/hillclimb/leaky" in capsys.readouterr().err

@@ -71,14 +71,22 @@ the `docs/DECISIONS.md` entry it was made under.
 
 `.github/workflows/ci.yml`:
 
-- Runs on pushes to `main` and `sprint/**` and on every pull request.
+- Runs on pushes to `main`, `sprint/**`, `hillclimb/**`, `integration/**` and `release/**`,
+  on every pull request, and by hand (`workflow_dispatch`). `docs/CI-COVERAGE.md` has the
+  table of what runs when (`docs/DECISIONS.md` D108).
 - `permissions: contents: read`, `persist-credentials: false`, no `pull_request_target`.
 - Every action is pinned to a commit SHA with its version in a comment. A test fails on an
   unpinned `uses:`.
 - Full history is fetched; the privacy gate runs with `--require-history` and the secret scan
-  with `--history`, so both fail rather than pass vacuously if the clone is shallow.
-- The freeze gate runs with `--base` against the pull request's base, or the previous head
-  on a push.
+  with `--history`, so both fail rather than pass vacuously if the clone is shallow. They are
+  a job of their own (`history`), so a refusal there no longer skips the other gates. On a
+  history refusal the scan prints which refs reach the blob and whether `HEAD` does.
+- The freeze gate runs with `--base` against the pull request's base; against the default
+  branch for a push or manual run on any other branch; against the previous head for a push
+  to the default branch. `scripts/ci_freeze_base.py` resolves it and fails the run if a base
+  the event names is not in the clone.
+- `scripts/check_ci_workflow.py` runs as a step and in `make validate`: a trigger, a required
+  step or one of the lines above cannot be removed without it failing.
 - After `make validate`, the deterministic gate runs again with the slow generators, and
   `git diff --exit-code` requires the tree to be what was checked out.
 - The provenance record is uploaded as an artifact, on failure too.
