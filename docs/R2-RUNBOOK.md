@@ -1,0 +1,245 @@
+# Running the blind second-rater pass: the operator's runbook
+
+`docs/PREREG-V2.md` is the specification of the second-rater study and is frozen.
+`docs/R2-TOOLING.md` says what the labelling CLI and the auditor check. This file is the order
+to do things in on the day, and what to do when one of them goes wrong. It registers nothing:
+no hypothesis, no threshold, no change to which frames are labelled, by whom, or in what order.
+Where this file and `docs/PREREG-V2.md` disagree, that file wins and this one is the bug.
+
+No second-rater label exists at the time of writing. Nothing below is a result, and no command
+below was run with a person answering. What was run is said under "What was exercised".
+
+It needs a `docs/DECISIONS.md` entry when it is merged. None is written on the worker branch,
+because entry numbers are assigned at integration.
+
+## Who does what
+
+- **The operator** prepares the machine, runs the dry run, starts each session, keeps the
+  session notes, and runs the audit. The operator may be the first rater. The operator does not
+  sit where the frames or the answers can be seen during a session, and does not discuss a
+  frame with the rater until adjudication.
+- **The rater** (`R2`) reads `docs/RUBRIC.md`, then labels. `docs/R2-RATER-SHEET.md` is the one
+  page of tool mechanics for them; see "The rater sheet is a decision" below before handing it
+  over.
+
+Pick the rater id once, before the dry run. It becomes a directory name and the seed of the
+presentation order, so changing it part-way gives a different order and a second store. It must
+be a plain name that names no model.
+
+## The package
+
+| piece | what it is |
+|---|---|
+| `make r2-verify-inputs` | `sha256sum -c docs/R2-INPUTS.sha256`: the rubric, the second registration and both manifests are the frozen bytes. Needs no Python. |
+| `make r2-preflight RATER=<r2>` | the dry run, `scripts/r2_preflight.py`. Shows no frame, asks no question, writes no label. |
+| `docs/R2-RATER-SHEET.md` | what the rater needs to know about the tool, and nothing about what to answer. |
+| `scripts/human_labels_cli.py --frame-manifest` | the labelling session. Unchanged by this package. |
+| `make r2-audit RATER=<r2>` | the strict audit, any time, read-only. |
+| `make r2-audit-export RATER=<r2> STAGE=<name>` | the strict audit written once to `data/labels/<r2>/audit_export.<STAGE>.json`. |
+| this file | order of work, session notes, failure modes. |
+
+## Before the rater arrives
+
+Run these from the repository root, on the machine the rater will label on, on a clean checkout
+of the commit you intend to label from.
+
+    make r2-verify-inputs
+    make r2-preflight RATER=<r2> IMAGES=1
+
+`make r2-preflight` exits non-zero on any failure and on any warning. Its checks:
+
+| check | passes when |
+|---|---|
+| `prereg_v2_hash`, `manifest_hashes`, `manifests_blind`, `manifests_from_frozen_pools`, `labelling_path_blind` | the auditor's frozen-input and blinding checks (`docs/R2-TOOLING.md`) |
+| `frozen_lock`, `release_frozen_lock` | both freeze locks of `make check-frozen` hold |
+| `rubric_revision` | `docs/RUBRIC.md` carries the revision the CLI stamps on every label |
+| `tooling_committed` (warn) | the labelling path, the rubric, the registration and the manifests have no uncommitted change |
+| `rater_id` | the id is a plain name, names no model, is not the first rater on the manifest the first rater already labelled, and is not the adjudication id on a registered manifest |
+| `image_viewer` (warn) | `open` or `xdg-open` is on `PATH` |
+| `scratch_writable` | the temporary directory the CLI writes each frame to is writable |
+| `existing_store:*` | only when `data/labels/<r2>/` already exists: the auditor's store checks, so a resume starts from a store that verifies |
+| `cli_rehearsal` | the real CLI passes its start-up gates and runs one session with `--stop-after 0` on a scratch copy of the store, writing a `session_start` and a `session_end` to a scratch audit log and nothing else |
+| `real_store_untouched` | `data/labels/<r2>/` is byte-identical before and after, or still does not exist |
+| `frame_images` | with `IMAGES=1`: every frame of the manifest resolves to JPEG bytes. Without it the check reads `not_applicable`, not `pass` |
+
+`IMAGES=1` reads the evaluation parquets, which are downloaded on first use and cached. Run it
+once before the session so the download does not happen with the rater waiting. It decodes
+nothing to the screen.
+
+`python3 scripts/r2_preflight.py --rater <r2> --out <path>` writes the record as JSON: the
+commit, the SHA-256 of the CLI and the rubric, a digest of this rater's presentation order, and
+the checks. It holds no frame id and no answer, and refuses a path under `data/labels/`.
+
+The dry run does not rehearse the prompts. There is no practice mode: a practice answer on a
+study frame is an exposure before the pass, and the tool has no frames set aside for practice.
+The rater's first frame is a study frame.
+
+## Blinding, which no command checks
+
+Go through this with the rater and write the answers in the session notes. A "no" to any of the
+first five is not a reason to hide it; it is a limitation to report.
+
+1. The rater has not seen the first rater's labels, in the repository or anywhere else.
+2. The rater has not seen any judge output, the Space, the paper, `docs/WRITEUP.md` or
+   `docs/blog-vernier.md`.
+3. The rater has read `docs/RUBRIC.md`, the revision the dry run reported.
+4. The rater has not been told what the first rater or a judge answered on any frame, or how
+   often either says yes.
+5. The rater has not been told what result the project expects or hopes for. None is
+   registered.
+6. Whether the rater is a co-author or otherwise connected to the project.
+7. Give the rater the rubric as a file or a printout, not the repository. A checkout holds the
+   first rater's labels, every judge output and every result.
+8. On the labelling machine, close the editor, the browser and any file manager showing
+   `data/` or `space/`. The CLI itself opens nothing but the manifest and the rater's own store.
+
+## A session
+
+    python3 scripts/human_labels_cli.py --rater <r2> --pass primary --frame-manifest data/membership/V2-R2-153.json
+
+Add `--stop-after N` to end cleanly after `N` labels. The CLI prints how many frames are
+labelled and pending, then for each frame opens the image, prints the frame id and its sample
+name, and asks five things in a fixed order. Ctrl-C at any prompt ends the session; labels
+already written stay, the frame on screen is offered again next time, and the audit log records
+that it was shown twice.
+
+After every session, with the rater away from the screen:
+
+    make r2-audit RATER=<r2>
+
+It must exit zero before the next session starts. It prints counts, times and hashes and no
+answer.
+
+Commit `data/labels/<r2>/` only at the end of a stage (below). `scripts/check_frozen.py` seals
+every tracked `data/labels/*/*.json`; a pass file committed half-way and then extended is a
+frozen file that changed.
+
+## Session notes
+
+Keep `data/labels/<r2>/SESSION-NOTES.md`, written by the operator, one entry per session. It is
+Markdown, so the freeze gate does not seal it. It holds no answer and no opinion about a frame.
+
+- date, start and end by the wall clock, and the machine's clock checked against another clock;
+- the commit, and that `make r2-preflight` passed on it;
+- viewer and screen used; anything about the room that changed between sessions;
+- the blinding answers above, at the first session; any change to them later;
+- every interruption, error, and waiver (`--accept-store-drift`), with the time;
+- anything the rater reported: a mistyped answer, a frame that did not open, a frame that
+  looked like the one before. Record the time and that it was reported. Do not record which
+  answer was intended, and do not edit the label file.
+
+## Finishing a stage
+
+A stage is one rater finishing one pass over one manifest. In order:
+
+    make check-label-rules
+    make r2-audit-export RATER=<r2> STAGE=V2-R2-153.primary
+    git add data/labels/<r2>/
+    python3 scripts/check_frozen.py --write
+    make check-frozen
+    git add docs/FROZEN.sha256 && git commit
+
+`make r2-audit-export` refuses to overwrite an export, and exits non-zero on any failure or
+warning. `check_frozen.py --write` adds a line for each new tracked JSON file under
+`data/labels/` and never replaces one. The release lock, `release/FROZEN-INPUTS.sha256`, is a
+second list with its own builder (`docs/RELEASE.md`).
+
+The audit log is not sealed by a file hash, because it keeps growing: the same rater's retest
+pass and the extension manifest append to it. The export is what pins it. It records how many
+events the log held and the hash of the last one, and a later stage checks the log still begins
+with them:
+
+    make r2-audit-export RATER=<r2> STAGE=V2-EXTRA-117.primary PRIOR=data/labels/<r2>/audit_export.V2-R2-153.primary.json
+
+Only then:
+
+    make inter-rater-v2 RATER=<r2>
+
+Without `RATER` that target exits with a usage error, as it always did; with it, it passes
+`--r1 caio --r2 <r2>` to the script.
+
+`scripts/inter_rater_v2.py` does not require the audit to have passed (`docs/R2-TOOLING.md`
+records that gap). Running the audit first is this runbook's rule, not the script's.
+
+## Adjudication
+
+`make inter-rater-v2 RATER=<r2>` computes R2-G1, writes the disagreeing frames as
+`data/membership/V2-ADJUDICATE-*.json`, and withholds every judge-against-human quantity until
+adjudication is complete or declared skipped. Both raters then label that manifest together,
+through the same CLI, under the rater id `adjudication`:
+
+    python3 scripts/human_labels_cli.py --rater adjudication --pass primary --frame-manifest data/membership/V2-ADJUDICATE-153.json
+    make r2-audit RATER=adjudication
+
+Neither rater opens a judge's label for a disagreeing frame before this is finished. The
+adjudication manifests are tracked JSON under `data/membership/` and need their own lines in
+`docs/FROZEN.sha256`. The dry run covers the two registered manifests only; it has no mode for
+an adjudication manifest, whose bytes are not known until R2-G1 has run.
+
+## Failure modes
+
+"Stops" means the CLI exits with status 2 before a frame is shown and writes nothing.
+
+| what happens | what the tooling does | what to do |
+|---|---|---|
+| A registered manifest's bytes changed | `make r2-verify-inputs`, the dry run and the CLI all stop | `git status`, `git checkout` the file. Never label from a changed manifest. |
+| `docs/RUBRIC.md` or `docs/PREREG-V2.md` changed | `make r2-verify-inputs` and `frozen_lock` fail; the CLI itself does not check the rubric | Restore the file. If the rater read a changed rubric, that is a deviation: decision entry. |
+| The rater id names a model, or is a path | stops | Pick a plain name. |
+| The first rater's id is used on `V2-R2-153` | the dry run fails `rater_id`; **the CLI does not refuse** | Do not start. The first rater does not relabel those frames. |
+| The rater id changes between sessions | nothing: a second store with a different order starts from zero | Stop at once. Both stores stay on disk and in the notes; which one is analysed is a decision entry. Frames in the second store were seen twice. |
+| The manifest changed between two sessions of one pass | stops, not waivable | Restore the manifest. |
+| The pass file was edited, replaced or reordered outside the CLI | stops; `--accept-store-drift` continues and logs both hashes | Find out what changed with `make r2-audit` and `git diff` before deciding. A waiver is on the record; say why in the notes. |
+| The audit log was edited, truncated or deleted | edited or truncated: stops, not waivable. Deleted: the CLI starts a new log, and the audit then reports every earlier label as unattested | Restore the log from a backup or the last commit. If it cannot be restored, the pass is unattested and is reported that way. |
+| The process is killed between writing a label and logging it | the next start stops with a store-drift message: the label is in the file, its `label_recorded` event is not | Continue with `--accept-store-drift`. The audit will show one unattested label; `make r2-audit` then fails under `--strict`, and that is recorded, not repaired. |
+| Ctrl-C with a frame on screen | `session_end: interrupted`; the frame is offered again; the export lists it under `presented_more_than_once` | Nothing. The second look is on the record. Its recorded seconds cover the last showing only. |
+| No image viewer on `PATH` | the dry run warns; the CLI prints the scratch file's path for each frame | Open the path by hand each frame, or fix the viewer before starting. |
+| The viewer keeps showing the previous frame | **nothing detects this.** Every frame is written to the same scratch path and the viewer is asked to open it again | Close the viewer window after each frame so the next one opens fresh. If the rater says two frames in a row looked the same, stop and note the time. |
+| An image cannot be fetched (network, cache, parquet) | the CLI raises; `session_end: error:<type>`; `frame_presented` is not written, because the fetch comes first | Run `make r2-preflight RATER=<r2> IMAGES=1` to see whether it is one frame or all. Resume when it passes. |
+| The rater mistypes an answer and submits | nothing: the label stands. There is no edit path in the CLI | Note the time and that it was reported. Do not edit the file. What to do about it is not registered; it is a decision entry made before the analysis is run. |
+| A `0` hands answer with manipulation `y` | the CLI re-asks both, without choosing | Nothing. |
+| The disk fills or the machine dies mid-write | the pass file is replaced by rename, so it is the old file or the new one, never a truncated one | Resume. If the CLI stops on store drift, see the row above. |
+| The machine's clock is wrong, or changes | **nothing detects a wrong clock.** A clock that goes backwards fails `store_records` (labels out of time order) | Check the clock before each session and note it. The retest gap of `--min-separation-days` rests on it. |
+| A retest is started too early | frames younger than the gap are withheld; the session ends `none_eligible` | Come back later. |
+| A session is run on the wrong manifest | it runs: the extension manifest is a registered manifest too | Stop. The labels stay. Stage 2 is optional as a whole and has a stopping rule; say in the decision entry what was labelled and when. |
+| `data/labels/<r2>/` is committed mid-pass and frozen | `make check-frozen` fails at the next label | Do not commit before the stage ends. If it happened, the lock line is a recorded deviation, not a line to rewrite quietly. |
+| A file is written into `data/labels/<r2>/` as `*.json` by something else | once tracked, `check_frozen.py` wants a line for it | Keep notes as Markdown. The dry run refuses to write there. |
+| Someone runs the analysis before the stage's audit | it runs | Run the audit, then re-run. The analysis is deterministic on the same stores. |
+| The operator sees an answer | nothing detects this | Note it. The operator's later adjudication is already not blind to the raters' labels; an operator who is not the first rater should not adjudicate. |
+| The rater opens the repository, the Space or the paper during the pass | nothing detects this | Stop, note what was seen and when. The labels before and after are reported separately if the decision entry says so; they are not discarded silently. |
+| The rater stops before the manifest is complete | the store holds a prefix of the seeded order; the analysis does not compute R2-G1 on a partial pass | Report the count reached. The registration does not allow a smaller sample to be substituted. |
+
+## What this package cannot do
+
+- It cannot check that the rater is a person, is one person, or is blind. Those rest on the
+  notes.
+- It cannot check the clock, the viewer, or what else was on the screen.
+- The CLI prints each frame's sample name next to its id, so the rater can tell which corpus a
+  frame is from. The registration does not ask for corpus blinding and the frames usually show
+  it anyway; it is stated here so nobody claims it.
+- The dry run exercises the CLI's start-up and shut-down, not its prompts with a person
+  answering. The first real frame is the first time the whole loop runs on that machine.
+- The audit is not required by the analysis script. Nothing stops an unaudited store from being
+  analysed except this file.
+
+## What was exercised
+
+`tests/test_r2_preflight.py` runs the dry run against a temporary copy of the frozen inputs:
+fresh rater, resumed store, each refused rater id, a changed manifest, and the refusal to write
+under `data/labels/`. Where a test needs an existing store it uses the stub of
+`tests/test_r2_audit.py`: fixed answers typed into a temporary directory under a made-up rater
+id. Those are test fixtures, not labels, and nothing is written under `data/labels/`.
+
+The dry run with `--images` was run once on each registered manifest on the machine this branch
+was written on; it is a network-dependent check and is not part of `make validate`. Run it
+again where the rater will sit; what it reported elsewhere says nothing about that machine.
+
+## The rater sheet is a decision
+
+`docs/PREREG-V2.md` says the second rater "reads `docs/RUBRIC.md` and nothing else, then
+labels". `docs/R2-RATER-SHEET.md` describes keys and prompts and says nothing about what to
+answer; `tests/test_r2_preflight.py` holds it to that mechanically (no model name, no figure,
+no result document's content). Whether handing it over is inside "nothing else" is the owner's
+call, not this branch's. The two ways that do not need a ruling: the operator reads the sheet
+aloud, or the operator sits with the rater for the mechanics of the first frame without looking
+at the image or the answers. Whichever is used goes in the session notes and in the decision
+entry that reports the result.

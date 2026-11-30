@@ -11,10 +11,11 @@
         domain-bias distil calibrate probe card validate privacy-gate \
         test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures margin paper paper-tables install-hooks \
         cluster-posthoc inter-rater-v2 \
-        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata
+        r2-audit r2-verify-inputs r2-preflight r2-audit-export coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata
 
 NOT_YET = @echo "not yet implemented -- see docs/HANDOFF.md for which wave lands this" >&2 && exit 1
 PASS ?= primary
+R1 ?= caio
 PYTHON311 ?= python3.11
 # The committed data/rung1_distillation.json used the first 93 primary labels (D061, D105).
 # `make distil DISTIL_ARGS=` runs on every label held today instead: a different run.
@@ -116,11 +117,23 @@ net-overcall: ## Post hoc (D103): exact paired McNemar test of net over-calling 
 h6-diagnostics: ## EXPLORATORY (D104): why H6 failed and where the result stops, from committed predictions; renders docs/H6-NEGATIVE-DIAGNOSTICS.md
 	python3 scripts/h6_negative_diagnostics.py
 
-inter-rater-v2: ## docs/PREREG-V2.md R2-G1/R2-G2: inter-rater agreement and error direction against the second rater
-	python3 scripts/inter_rater_v2.py
+inter-rater-v2: ## docs/PREREG-V2.md R2-G1/R2-G2: inter-rater agreement and error direction against the second rater. Usage: make inter-rater-v2 RATER=<r2> [R1=caio] [ADJUDICATION_SKIPPED=1]
+	python3 scripts/inter_rater_v2.py $(if $(RATER),--r1 "$(R1)" --r2 "$(RATER)") $(if $(ADJUDICATION_SKIPPED),--adjudication-skipped)
 
 r2-audit: ## docs/R2-TOOLING.md: frozen inputs, blinding, and one rater's store against its audit log. Usage: make r2-audit [RATER=<r2>]
 	python3 scripts/r2_audit.py $(if $(RATER),--rater "$(RATER)" --strict)
+
+r2-verify-inputs: ## docs/R2-RUNBOOK.md: the rubric, the second registration and both manifests match docs/R2-INPUTS.sha256. Needs sha256sum only, no Python.
+	sha256sum -c docs/R2-INPUTS.sha256
+
+r2-preflight: ## docs/R2-RUNBOOK.md: dry run before a rater sits down. Shows no frame, writes no label. Usage: make r2-preflight RATER=<r2> [MANIFEST=V2-R2-153|V2-EXTRA-117] [PASS=primary|retest] [IMAGES=1]
+	@test -n "$(RATER)" || { echo "r2-preflight: RATER=<rater id> is required" >&2; exit 2; }
+	python3 scripts/r2_preflight.py --rater "$(RATER)" --pass $(PASS) $(if $(MANIFEST),--manifest "$(MANIFEST)") $(if $(IMAGES),--images) --strict
+
+r2-audit-export: ## docs/R2-RUNBOOK.md: strict audit of a finished stage, written once to data/labels/<rater>/audit_export.<STAGE>.json. Usage: make r2-audit-export RATER=<r2> STAGE=<name> [PRIOR=<earlier export>]
+	@test -n "$(RATER)" -a -n "$(STAGE)" || { echo "r2-audit-export: RATER=<rater id> and STAGE=<name> are required" >&2; exit 2; }
+	@test ! -e "data/labels/$(RATER)/audit_export.$(STAGE).json" || { echo "r2-audit-export: data/labels/$(RATER)/audit_export.$(STAGE).json exists; an export is written once per stage. Pick a new STAGE." >&2; exit 2; }
+	python3 scripts/r2_audit.py --rater "$(RATER)" --strict $(if $(PRIOR),--prior-export "$(PRIOR)") --out "data/labels/$(RATER)/audit_export.$(STAGE).json"
 
 check-reproduction: ## Re-run every offline analysis step; fail unless it rewrites the committed result files byte for byte (docs/REPRODUCTION.md)
 	python3 scripts/check_reproduction.py
