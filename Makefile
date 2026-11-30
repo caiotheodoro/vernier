@@ -10,7 +10,7 @@
 .PHONY: help effective-n survey sample replicate judge human-labels agreement prompt-sweep check-stale-prose hf-dataset hf-model space space-data space-stats space-thumbs lock \
         domain-bias distil calibrate probe card validate privacy-gate \
         test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures margin paper paper-tables install-hooks \
-        cluster-posthoc inter-rater-v2
+        cluster-posthoc inter-rater-v2 availability check-release-metadata
 
 NOT_YET = @echo "not yet implemented -- see docs/HANDOFF.md for which wave lands this" >&2 && exit 1
 PASS ?= primary
@@ -113,7 +113,13 @@ hf-dataset:    ## Build the Hugging Face dataset release under hf/dataset/ from 
 hf-model:      ## Build the Hugging Face model release (rung-1 probe + card) under hf/model/.
 	python3 scripts/export_hf_model.py
 
-validate: privacy-gate test typecheck fixtures check-stale-prose check-prose-figures  ## All gates: structure, no placeholders, internal consistency, privacy, no stale design language.
+availability:  ## NETWORK, read-only: observe what is deposited/tagged/served and rewrite docs/AVAILABILITY.{json,md} (D103). Not part of validate.
+	python3 scripts/check_availability.py
+
+check-release-metadata:  ## Offline (D103): CITATION.cff, .zenodo.json, the paper, the release docs and docs/AVAILABILITY.json agree; reproduction commands are real targets.
+	python3 scripts/check_release_metadata.py
+
+validate: privacy-gate test typecheck fixtures check-stale-prose check-prose-figures check-release-metadata  ## All gates: structure, no placeholders, internal consistency, privacy, no stale design language.
 
 privacy-gate:  ## Fail loudly if anything under docs/private/ is stageable.
 	@if git add -A --dry-run 2>/dev/null | grep -q 'docs/private'; then \

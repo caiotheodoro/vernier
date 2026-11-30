@@ -1,0 +1,268 @@
+{
+ "compared_against_commit": "b08d4fa83c33b95534af2bfad3a230e0f064a9a3",
+ "github": {
+  "main": "2ae67d2995b4426e926432b6be148c3af548ac81",
+  "tags": {
+   "paper-v1.0": {
+    "commit": "cc1aaa7f00472a1fdf1d720fd88ad7f6b8c3f5bf",
+    "ref": "1e531aaa25faa84f7d4f86329c0232374f2f6385"
+   },
+   "paper-v2.0": {
+    "commit": "6b69dc1f8d97acc256dc47e883f1db34372f079a",
+    "ref": "ac41f726e120f61d2fe17c14187940a730a94380"
+   },
+   "paper-v2.1": {
+    "commit": "b08d4fa83c33b95534af2bfad3a230e0f064a9a3",
+    "ref": "9aa8f94a251c44f71016cd153ed5f63caa91f1f1"
+   }
+  },
+  "url": "https://github.com/caiotheodoro/vernier"
+ },
+ "hub": {
+  "dataset": {
+   "card_digest": "sha256:9dce8aba1282caf543a99f56a605a844fbd03f9eadf7cad83cf16bf977db0473",
+   "files": {
+    "MEASUREMENT_CARD.json": {
+     "hub_sha256": "887fda40486743be6d07a121a2deaa6b5505cfc22c2b83e616da3f58d7af675f",
+     "identical": false,
+     "on_hub": true,
+     "repo_path": "MEASUREMENT_CARD.json",
+     "repo_sha256": "c809dd19a1b1b349e950cd99c41308c39d6acfdfb854de8b3a2e1c90bffd6a8a"
+    },
+    "results/cluster_posthoc.json": {
+     "hub_sha256": null,
+     "identical": null,
+     "on_hub": false,
+     "repo_path": "data/cluster_posthoc.json",
+     "repo_sha256": "4c5254acca7a795a7bff818e028debff93196a103dda27c8532fdfd624c48384"
+    },
+    "results/e2_100k_eval.json": {
+     "hub_sha256": "1c1100998cfb4ed02fee1886e854a161514a0ddc6e9535fc641550629ddd9cec",
+     "identical": true,
+     "on_hub": true,
+     "repo_path": "data/e2_100k_eval.json",
+     "repo_sha256": "1c1100998cfb4ed02fee1886e854a161514a0ddc6e9535fc641550629ddd9cec"
+    },
+    "results/e2_full_n10000.json": {
+     "hub_sha256": "dc550e5ef7ce09b1794cbf0dbc85044a226a9d0cc81bb6d1fb1502d3891f86bc",
+     "identical": true,
+     "on_hub": true,
+     "repo_path": "data/e2_full_n10000.json",
+     "repo_sha256": "dc550e5ef7ce09b1794cbf0dbc85044a226a9d0cc81bb6d1fb1502d3891f86bc"
+    },
+    "results/e5_full_n2000.json": {
+     "hub_sha256": "5a0a6adaa963317a1dfd396e5ce19b6737efaf882b79c68fe666e17f7ee4a7ee",
+     "identical": true,
+     "on_hub": true,
+     "repo_path": "data/e5_full_n2000.json",
+     "repo_sha256": "5a0a6adaa963317a1dfd396e5ce19b6737efaf882b79c68fe666e17f7ee4a7ee"
+    },
+    "results/eval_baseline_comparison.json": {
+     "hub_sha256": "6b97b24b0608e81b3b8c0a0706f009341ddeff3010d18a78365de0f17e78eea7",
+     "identical": true,
+     "on_hub": true,
+     "repo_path": "data/eval_baseline_comparison.json",
+     "repo_sha256": "6b97b24b0608e81b3b8c0a0706f009341ddeff3010d18a78365de0f17e78eea7"
+    },
+    "results/h2_design_effect.S10k-S.json": {
+     "hub_sha256": "9269ac23dab1c9278ab9639d7f2943248154da17de4dafe2ee523a247d53c6eb",
+     "identical": true,
+     "on_hub": true,
+     "repo_path": "data/h2_design_effect.S10k-S.json",
+     "repo_sha256": "9269ac23dab1c9278ab9639d7f2943248154da17de4dafe2ee523a247d53c6eb"
+    },
+    "results/h2_design_effect.S10k-U.json": {
+     "hub_sha256": "0e469961df5a6ac2ef5c85d8f1b9c7b9047b315f70e67abf8c0b7fc1d947d0f8",
+     "identical": true,
+     "on_hub": true,
+     "repo_path": "data/h2_design_effect.S10k-U.json",
+     "repo_sha256": "0e469961df5a6ac2ef5c85d8f1b9c7b9047b315f70e67abf8c0b7fc1d947d0f8"
+    },
+    "results/judge_test_retest.json": {
+     "hub_sha256": "4191d60199a4a41734d155a8e883e0f06884604ce850579b62cd5eb062f3f1a0",
+     "identical": true,
+     "on_hub": true,
+     "repo_path": "data/judge_test_retest.json",
+     "repo_sha256": "4191d60199a4a41734d155a8e883e0f06884604ce850579b62cd5eb062f3f1a0"
+    },
+    "results/margin_exploratory.json": {
+     "hub_sha256": "51d8bde18bba71f06054c2b2a79d024aa4893d8e35993ca2ab9c172ec8c75f1d",
+     "identical": false,
+     "on_hub": true,
+     "repo_path": "data/margin_exploratory.json",
+     "repo_sha256": "54eea61986934ac5733cda1661084c0f43ce83a79c458c49386c008f8f5ca723"
+    },
+    "results/rung1_distillation.json": {
+     "hub_sha256": "5f810d83d940fb8dc05d61a4f1a1916f00ac559fe09d041c2adbf909607f1702",
+     "identical": true,
+     "on_hub": true,
+     "repo_path": "data/rung1_distillation.json",
+     "repo_sha256": "5f810d83d940fb8dc05d61a4f1a1916f00ac559fe09d041c2adbf909607f1702"
+    },
+    "results/wave4_analysis.json": {
+     "hub_sha256": "d97c1eb48ec8532962738360b14c360a0f929883ddfc50ec8ed696bc92c29976",
+     "identical": false,
+     "on_hub": true,
+     "repo_path": "data/wave4_analysis.json",
+     "repo_sha256": "8fddcc476150125996c6fd2d58d4760f5c0028c6823375174bda4a295bcbe226"
+    }
+   },
+   "gated": false,
+   "http_status": 200,
+   "last_commit_title": "ppi: PPI++ tuning parameter corrected; every interval moves (D096)",
+   "last_modified": "2026-09-06T02:09:03.000Z",
+   "n_primary_labels": 153,
+   "private": false,
+   "revision": "31f3fc5d3566a224bbb0f37a98ec9a10af7ba400",
+   "url": "https://huggingface.co/datasets/caiotheodoro/vernier"
+  },
+  "model": {
+   "files": {
+    "rung1_distillation.json": {
+     "hub_sha256": "5f810d83d940fb8dc05d61a4f1a1916f00ac559fe09d041c2adbf909607f1702",
+     "identical": true,
+     "on_hub": true,
+     "repo_path": "data/rung1_distillation.json",
+     "repo_sha256": "5f810d83d940fb8dc05d61a4f1a1916f00ac559fe09d041c2adbf909607f1702"
+    },
+    "rung1_probe.joblib": {
+     "hub_sha256": "16228c13a74f0bb6a1f24d9dfba88ad6797c42ebe9c596b8ffe1933db877ed41",
+     "identical": true,
+     "on_hub": true,
+     "repo_path": "data/rung1_probe.joblib",
+     "repo_sha256": "16228c13a74f0bb6a1f24d9dfba88ad6797c42ebe9c596b8ffe1933db877ed41"
+    }
+   },
+   "gated": false,
+   "http_status": 200,
+   "last_commit_title": "D084: link the writeup",
+   "last_modified": "2026-09-05T07:51:27.000Z",
+   "private": false,
+   "revision": "e3e5a498a46a8b4c2411b76c8e61aa6673237c6d",
+   "url": "https://huggingface.co/caiotheodoro/vernier-rung1-probe"
+  },
+  "repo_card_digest": "sha256:d36c0ac5d583d26499b9632da89097898356569e30217c9b1e341b026783fe6b",
+  "space": {
+   "files": {
+    "data/frames.json": {
+     "hub_sha256": "dda0ece4bbc39ce9e9067cbb5edb925fa0860bdeddfcf9ed8650dbb800c39a76",
+     "identical": true,
+     "on_hub": true,
+     "repo_path": "space/public/data/frames.json",
+     "repo_sha256": "dda0ece4bbc39ce9e9067cbb5edb925fa0860bdeddfcf9ed8650dbb800c39a76"
+    },
+    "data/stats.json": {
+     "hub_sha256": "c9e045d861816384c2be14281eba939b2eeb6f42a9e067b8782c2daa5ec6c09c",
+     "identical": false,
+     "on_hub": true,
+     "repo_path": "space/public/data/stats.json",
+     "repo_sha256": "edb7bd16baabefd4d867daed4684e31275f209951e7cd9357ea11e4c42cefdfe"
+    }
+   },
+   "gated": false,
+   "http_status": 200,
+   "last_commit_title": "republish: dist was built before the last data regeneration (D099)",
+   "last_modified": "2026-09-06T05:09:06.000Z",
+   "private": false,
+   "revision": "22b871346b0e670c2a93c97bdf7e491246e708a0",
+   "serves_retracted_manipulation_ece": true,
+   "stats_card_digest": "sha256:9dce8aba1282caf543a99f56a605a844fbd03f9eadf7cad83cf16bf977db0473",
+   "stats_git_rev": "0d0c6af779a2faba20c92037e5806f7de1befcde",
+   "url": "https://huggingface.co/spaces/caiotheodoro/vernier"
+  }
+ },
+ "links": {
+  "https://caio.theodoro.dev/blog/vernier-judge-errors-run-one-way": 200,
+  "https://github.com/caiotheodoro/vernier": 200,
+  "https://huggingface.co/collections/caiotheodoro/vernier-same-judge-same-6pp-on-2-hands-both-releases-6a9b1bc9fac182a7a2d9c997": 200
+ },
+ "observed_at": "2026-11-30T16:21:53Z",
+ "release": {
+  "citation_doi": "10.5281/zenodo.24481860",
+  "citation_version": "paper-v2.1",
+  "citation_version_is_deposited": false,
+  "deposited_versions": [
+   "paper-v1.0",
+   "paper-v2.0"
+  ],
+  "hub_dataset_card_is_repo_card": false,
+  "hub_dataset_files_absent": [
+   "results/cluster_posthoc.json"
+  ],
+  "hub_dataset_files_differ": [
+   "MEASUREMENT_CARD.json",
+   "results/margin_exploratory.json",
+   "results/wave4_analysis.json"
+  ],
+  "hub_dataset_files_identical": [
+   "results/e2_100k_eval.json",
+   "results/e2_full_n10000.json",
+   "results/e5_full_n2000.json",
+   "results/eval_baseline_comparison.json",
+   "results/h2_design_effect.S10k-S.json",
+   "results/h2_design_effect.S10k-U.json",
+   "results/judge_test_retest.json",
+   "results/rung1_distillation.json"
+  ],
+  "hub_space_serves_retracted_manipulation_ece": true,
+  "hub_space_stats_is_repo_stats": false,
+  "latest_deposited_doi": "10.5281/zenodo.24481860",
+  "latest_deposited_version": "paper-v2.0",
+  "main_contains_version_tag": false,
+  "prereg_v2_tag_on_github": false,
+  "version_tag_commit": "b08d4fa83c33b95534af2bfad3a230e0f064a9a3",
+  "version_tag_on_github": true
+ },
+ "schema": 1,
+ "vendor": {
+  "control": "builddotai/vernier-control-probe-no-such-repository",
+  "control_http_status_anonymous": 401,
+  "org": "builddotai",
+  "probed": "builddotai/Egocentric-1M",
+  "probed_http_status_anonymous": 401,
+  "public_datasets": [
+   "builddotai/Egocentric-100K",
+   "builddotai/Egocentric-100K-Evaluation",
+   "builddotai/Egocentric-10K",
+   "builddotai/Egocentric-10K-Evaluation",
+   "builddotai/shop.build.ai-samples"
+  ]
+ },
+ "zenodo": {
+  "concept_doi": "10.5281/zenodo.24453956",
+  "records": [
+   {
+    "created": "2026-11-23T04:00:13.286619+00:00",
+    "doi": "10.5281/zenodo.24453957",
+    "files": [
+     {
+      "checksum": "md5:ab9f9d366f6ddfb3815a5e2e85d0bd53",
+      "key": "vernier-paper-v1.0.pdf",
+      "size": 134684
+     }
+    ],
+    "license": "cc-by-4.0",
+    "n_creators": 1,
+    "publication_date": "2026-11-23",
+    "record_id": "24453957",
+    "version": "paper-v1.0"
+   },
+   {
+    "created": "2026-11-23T20:45:46.172004+00:00",
+    "doi": "10.5281/zenodo.24481860",
+    "files": [
+     {
+      "checksum": "md5:249c42549d68c13e5ccd6ce9f0b37f05",
+      "key": "vernier.pdf",
+      "size": 152517
+     }
+    ],
+    "license": "cc-by-4.0",
+    "n_creators": 3,
+    "publication_date": "2026-09-05",
+    "record_id": "24481860",
+    "version": "paper-v2.0"
+   }
+  ]
+ }
+}
