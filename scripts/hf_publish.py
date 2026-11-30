@@ -10,6 +10,9 @@ change that would correct it:
     python3 scripts/hf_publish.py --render   # re-render the .md from the committed .json
     python3 scripts/hf_publish.py --check    # offline gate, in `make validate`
     HF_TOKEN=... python3 scripts/hf_publish.py --upload   # apply the plan, then re-compare
+    python3 scripts/hf_publish.py --package DIR           # the plan, plus the exact bytes, in DIR
+    python3 scripts/hf_publish.py --verify-package DIR    # offline: re-hash and re-check DIR
+    python3 scripts/hf_publish.py --load-check            # needs `datasets`: load every config
 
 Three staged trees, each a mapping of Hub path -> local file:
 
@@ -29,6 +32,16 @@ not compare the committed plan with the tree. It checks that the `.md` is the re
 runs the correction checks on them and on `space/public/data/`, so a retracted figure cannot
 return to what would be published.
 
+D118 added what a dry run needs to be exact. The plan now holds the commit requests an upload
+would issue (`commits`), one digest over every staged file (`package_digest`), the node and npm
+that built the Space, and what the Hub's dataset viewer reports per config. `--package` writes
+the staged bytes beside the plan so they can be inspected, re-hashed and uploaded as they are
+(`--upload --from-package DIR`). The dataset checks also refuse a config the Hub could not
+load, a `size_categories` the row counts contradict, and a release that omits a committed
+result file the paper, the writeup or the README cites. `--load-check` loads every staged
+config with `datasets` and writes `docs/HF-DATASET-LOAD.json`; `--check` holds that record to
+the staged files it names.
+
 Without `--upload` nothing is written to the Hub: every request is an anonymous GET.
 """
 
@@ -36,9 +49,11 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -57,7 +72,9 @@ import export_hf_model  # noqa: E402
 
 PLAN_PATH = _ROOT / "docs" / "HF-PUBLISH-PLAN.json"
 RENDERED_PATH = _ROOT / "docs" / "HF-PUBLISH-PLAN.md"
+LOAD_PATH = _ROOT / "docs" / "HF-DATASET-LOAD.json"
 HUB = "https://huggingface.co"
+VIEWER = "https://datasets-server.huggingface.co"
 _UA = "Mozilla/5.0 (X11; Linux x86_64) vernier-hf-publish-plan"
 
 # Hub-managed; never staged here, never deleted by a plan.
@@ -163,6 +180,112 @@ def _retraction_errors(where: str, block: dict[str, Any]) -> list[str]:
     return errors
 
 
+# --- the dataset as the Hub would load it (D118) ---
+
+# `datasets` dtype -> the JSON value kinds a column declared with it may hold.
+_DTYPE_ACCEPTS = {"string": {"string"}, "int64": {"int"}, "float64": {"int", "float"}, "bool": {"bool"}}
+# Files that cite result files by path; a cited, committed `data/<name>.json` must be shipped.
+_CITING = ("README.md", "docs/WRITEUP.md", "paper/vernier.tex", "paper/generated/*.tex")
+# A cited file that is published as a config rather than copied under `results/`.
+_CONFIG_SOURCES = {"rung1_stored_labels.json": "data/stored_labels.jsonl"}
+_CITED_DATA = re.compile(r"data/([\w.\-]+?\.json)\b")
+
+
+def _leaves(value: Any, path: str) -> list[tuple[str, str | None]]:
+    """(dotted path, JSON kind) for every scalar under `value`; None is the kind of a null."""
+    if isinstance(value, dict):
+        return [leaf for k, v in value.items() for leaf in _leaves(v, f"{path}.{k}")]
+    if value is None:
+        return [(path, None)]
+    for kind, types in (("bool", bool), ("int", int), ("float", float), ("string", str), ("list", list)):
+        if isinstance(value, types):
+            return [(path, kind)]
+    raise TypeError(f"{path}: {type(value).__name__} is not a JSON value")
+
+
+def config_rows(path: Path) -> list[dict[str, Any]]:
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+
+
+def config_schema_errors(
+    name: str, rows: list[dict[str, Any]], declared: list[dict[str, Any]] | None
+) -> list[str]:
+    """Would the Hub load this config? Checked without `datasets`.
+
+    The Hub infers a JSON-lines column's type from the first rows it reads. A column that is
+    null there and filled further down is inferred as the null type and the later values
+    cannot be cast to it, so the config fails to load. Every such column must be declared
+    under `dataset_info` in the card, and a declaration must match the rows."""
+    where = f"dataset config {name}"
+    if not rows:
+        return [f"{where}: no rows"]
+    errors: list[str] = []
+    columns = list(rows[0])
+    if any(list(row) != columns for row in rows):
+        errors.append(f"{where}: rows do not all carry the same columns in the same order")
+    first: dict[str, str | None] = {}
+    kinds: dict[str, set[str]] = {}
+    for row in rows:
+        for column in columns:
+            for path, kind in _leaves(row.get(column), column):
+                first.setdefault(path, kind)
+                if kind is not None:
+                    kinds.setdefault(path, set()).add(kind)
+    for path, seen in sorted(kinds.items()):
+        if len(seen) > 1 and seen != {"int", "float"}:
+            errors.append(f"{where}: {path} mixes {sorted(seen)}")
+    declared_dtype = {f["name"]: f.get("dtype") for f in declared or []}
+    for path, seen in sorted(kinds.items()):
+        if first[path] is None and path not in declared_dtype:
+            errors.append(
+                f"{where}: {path} is null in the first row and filled later; undeclared, the Hub"
+                " infers the null type and the config does not load (declare it under dataset_info)"
+            )
+    if declared is not None:
+        if list(declared_dtype) != columns:
+            errors.append(f"{where}: dataset_info declares {list(declared_dtype)}, the rows carry {columns}")
+        for column, dtype in declared_dtype.items():
+            accepts = _DTYPE_ACCEPTS.get(str(dtype))
+            if accepts is None:
+                errors.append(f"{where}: {column} is declared {dtype!r}, which this check cannot verify")
+            elif not kinds.get(column, set()) <= accepts:
+                errors.append(f"{where}: {column} is declared {dtype} and holds {sorted(kinds[column])}")
+    return errors
+
+
+def staged_configs(tree: Tree, meta: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """Per config in the card: its file, its row count and whether its columns are declared."""
+    declared = {info["config_name"] for info in meta.get("dataset_info", [])}
+    out: dict[str, dict[str, Any]] = {}
+    for config in meta.get("configs", []):
+        data_files = config["data_files"]
+        rows = len(config_rows(tree[data_files])) if data_files in tree else None
+        out[config["config_name"]] = {
+            "data_files": data_files,
+            "rows": rows,
+            "declares_features": config["config_name"] in declared,
+        }
+    return out
+
+
+def cited_result_errors(tree: Tree, root: Path = _ROOT) -> list[str]:
+    """A committed `data/<name>.json` that the paper, the writeup or the README cites by path
+    is shipped: under `results/`, or as the config built from it."""
+    errors = []
+    cited: dict[str, str] = {}
+    for pattern in _CITING:
+        for citing in sorted(root.glob(pattern)):
+            for name in _CITED_DATA.findall(citing.read_text().replace("\\", "")):
+                cited.setdefault(name, citing.relative_to(root).as_posix())
+    for name, source in sorted(cited.items()):
+        if not (root / "data" / name).is_file():
+            continue  # not a file of this repository's data/ (e.g. the Space's data/frames.json)
+        shipped_as = _CONFIG_SOURCES.get(name, f"results/{name}")
+        if shipped_as not in tree:
+            errors.append(f"dataset: {source} cites data/{name}, which the release omits")
+    return errors
+
+
 def check_dataset(tree: Tree, root: Path = _ROOT) -> list[str]:
     errors: list[str] = []
     readme = tree["README.md"].read_text()
@@ -170,9 +293,22 @@ def check_dataset(tree: Tree, root: Path = _ROOT) -> list[str]:
         meta = front_matter(readme)
     except ValueError as error:
         return [f"dataset README.md: {error}"]
+    declared = {info["config_name"]: info.get("features") for info in meta.get("dataset_info", [])}
+    n_rows = 0
     for config in meta.get("configs", []):
         if config["data_files"] not in tree:
             errors.append(f"dataset README.md: config {config['config_name']} names a missing file")
+            continue
+        rows = config_rows(tree[config["data_files"]])
+        n_rows += len(rows)
+        errors += config_schema_errors(config["config_name"], rows, declared.get(config["config_name"]))
+    for name in sorted(set(declared) - {c["config_name"] for c in meta.get("configs", [])}):
+        errors.append(f"dataset README.md: dataset_info names {name}, which is not a config")
+    if meta.get("size_categories") != [export_hf_dataset.size_category(n_rows)]:
+        errors.append(
+            f"dataset README.md: size_categories is {meta.get('size_categories')}, the configs hold {n_rows} rows"
+        )
+    errors += cited_result_errors(tree, root)
     if meta.get("license") != "apache-2.0":
         errors.append("dataset README.md: license is not apache-2.0")
 
@@ -301,6 +437,22 @@ def observe_space_stats(target: Target, revision: str) -> dict[str, Any]:
     }
 
 
+def observe_dataset_viewer(target: Target) -> dict[str, Any]:
+    """What the Hub's dataset viewer reports: rows per config it converted, and what failed."""
+    status, body = _get_json(f"{VIEWER}/size?dataset={target.repo_id}")
+    if status != 200:
+        return {"http_status": status}
+    return {
+        "http_status": status,
+        "rows": {c["config"]: c["num_rows"] for c in sorted(body["size"]["configs"], key=lambda c: c["config"])},
+        "failed": sorted(
+            ({"kind": f["kind"], "config": f.get("config")} for f in body.get("failed", [])),
+            key=lambda f: (str(f["config"]), f["kind"]),
+        ),
+        "partial": body.get("partial"),
+    }
+
+
 def diff(local: dict[str, dict[str, Any]], remote: dict[str, dict[str, Any]]) -> dict[str, list[str]]:
     actions: dict[str, list[str]] = {"add": [], "update": [], "unchanged": [], "delete": [], "keep": []}
     for path, entry in local.items():
@@ -353,6 +505,59 @@ def stage_all(work: Path) -> dict[str, Tree]:
     }
 
 
+def commit_requests(plan: dict[str, Any]) -> list[dict[str, Any]]:
+    """The commits an upload issues, in order: one per repository with something to change."""
+    requests = []
+    for target in TARGETS:
+        entry = plan["targets"][target.name]
+        actions = entry["actions"]
+        if not (actions["add"] or actions["update"] or actions["delete"]):
+            continue
+        requests.append(
+            {
+                "target": target.name,
+                "repo_id": target.repo_id,
+                "repo_type": target.repo_type,
+                "revision": "main",
+                "parent_commit": entry["hub_revision"],
+                "commit_message": f"republish from {plan['built_from_commit'][:12]} (docs/HF-PUBLISH-PLAN.md)",
+                "add": actions["add"] + actions["update"],
+                "delete": list(actions["delete"]),
+            }
+        )
+    return requests
+
+
+def checksum_lines(plan: dict[str, Any]) -> str:
+    """`sha256sum` lines for every staged file, as `<target>/<hub path>`, sorted."""
+    return "".join(
+        f"{meta['sha256']}  {name}/{path}\n"
+        for name in sorted(plan["targets"])
+        for path, meta in sorted(plan["targets"][name]["staged"].items())
+    )
+
+
+def package_digest(plan: dict[str, Any]) -> str:
+    return "sha256:" + hashlib.sha256(checksum_lines(plan).encode()).hexdigest()
+
+
+def _tool_version(tool: str) -> str | None:
+    try:
+        return subprocess.run([tool, "--version"], capture_output=True, text=True, check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
+def space_toolchain(root: Path = _ROOT) -> dict[str, Any]:
+    """What is on PATH now and the lock the Space was installed from. The bundle's file name
+    is a content hash that follows these; they are recorded, not enforced."""
+    return {
+        "node": _tool_version("node"),
+        "npm": _tool_version("npm"),
+        "package_lock_sha256": hashlib.sha256((root / "space" / "package-lock.json").read_bytes()).hexdigest(),
+    }
+
+
 def build_plan(trees: dict[str, Tree]) -> dict[str, Any]:
     checks = {
         "dataset": check_dataset(trees["dataset"]),
@@ -374,6 +579,11 @@ def build_plan(trees: dict[str, Tree]) -> dict[str, Any]:
             "staged": local,
             "hub": remote["files"],
         }
+        if target.name == "dataset":
+            entry["hub_viewer"] = observe_dataset_viewer(target)
+            entry["staged_configs"] = staged_configs(
+                trees["dataset"], front_matter(trees["dataset"]["README.md"].read_text())
+            )
         if target.name == "space":
             entry["hub_stats"] = observe_space_stats(target, remote["revision"])
             served = entry["hub_stats"].get("manipulation_ece")
@@ -382,8 +592,8 @@ def build_plan(trees: dict[str, Tree]) -> dict[str, Any]:
     for name in ("dataset", "model", "space"):
         targets[name]["check_errors"] = checks[name]
     dirty = bool(_git("status", "--porcelain", "--untracked-files=no"))
-    return {
-        "schema": 1,
+    plan: dict[str, Any] = {
+        "schema": 2,
         "observed_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "built_from_commit": _git("rev-parse", "HEAD"),
         "tracked_files_differ_from_commit": dirty,
@@ -391,8 +601,12 @@ def build_plan(trees: dict[str, Tree]) -> dict[str, Any]:
         "credential_present": _credential() is not None,
         "repo_card_digest": json.loads((_ROOT / "MEASUREMENT_CARD.json").read_text())["content_digest"],
         "stale_figure_errors": checks["stale_figure"],
+        "space_build": space_toolchain(),
         "targets": targets,
     }
+    plan["commits"] = commit_requests(plan)
+    plan["package_digest"] = package_digest(plan)
+    return plan
 
 
 def plan_errors(plan: dict[str, Any]) -> list[str]:
@@ -452,6 +666,53 @@ def render(plan: dict[str, Any]) -> str:
             f"| Card digest the Hub Space was built from | `{stats['card_digest']}` |",
             f"| Card digest of the staged `MEASUREMENT_CARD.json` | `{plan['repo_card_digest']}` |",
         ]
+    dataset = plan["targets"]["dataset"]
+    if "staged_configs" in dataset:
+        viewer = dataset.get("hub_viewer", {})
+        failed = viewer.get("failed", [])
+        lines += [
+            "",
+            "## The dataset as the Hub loads it (D118)",
+            "",
+            "The Hub's dataset viewer (`datasets-server.huggingface.co/size`) reported, for the revision above:"
+            if viewer.get("http_status") == 200
+            else f"The Hub's dataset viewer did not answer (HTTP {viewer.get('http_status')}).",
+            "",
+            "| Config | Rows the viewer converted | Rows staged | Staged card declares its columns |",
+            "|---|---:|---:|---|",
+        ]
+        for config, staged in dataset["staged_configs"].items():
+            served = viewer.get("rows", {}).get(config)
+            lines.append(
+                f"| `{config}` | {'failed' if any(f['config'] == config for f in failed) else served if served is not None else 'not reported'}"
+                f" | {staged['rows']} | {'yes' if staged['declares_features'] else 'no'} |"
+            )
+        if failed:
+            lines += ["", "Viewer failures: " + ", ".join(f"`{f['kind']}` on `{f['config']}`" for f in failed) + "."]
+    if "commits" in plan:
+        build = plan["space_build"]
+        lines += [
+            "",
+            "## The commits a publish would create (dry run, D118)",
+            "",
+            "Nothing below was sent. These are the requests `make hf-publish` issues, in this order.",
+            "",
+        ]
+        if not plan["commits"]:
+            lines.append("None: every staged file is already what the Hub serves.")
+        for commit in plan["commits"]:
+            lines += [
+                f"- **{commit['target']}** `{commit['repo_id']}` (`repo_type={commit['repo_type']}`),"
+                f" branch `{commit['revision']}`, parent `{commit['parent_commit']}`,"
+                f" message \"{commit['commit_message']}\":"
+                f" {len(commit['add'])} file(s) written, {len(commit['delete'])} deleted.",
+            ]
+        lines += [
+            "",
+            f"- Package digest (SHA-256 over the `sha256sum` lines of every staged file): `{plan['package_digest']}`",
+            f"- Space built with node `{build['node']}`, npm `{build['npm']}`,"
+            f" `space/package-lock.json` `{build['package_lock_sha256']}`",
+        ]
     for name, entry in plan["targets"].items():
         a = entry["actions"]
         lines += [
@@ -483,8 +744,14 @@ def render(plan: dict[str, Any]) -> str:
         "    HF_TOKEN=... make hf-publish       # one commit per repository, then re-compare",
         "",
         "`make hf-publish` refuses if a correction check fails, if tracked files differ from the",
-        "commit, or if a Hub repository moved since it was observed (each commit names the observed",
-        "revision as its parent). It writes this file again with what the Hub serves afterwards.",
+        "commit, if a staged file changed after it was hashed, or if a Hub repository moved since it",
+        "was observed (each commit names the observed revision as its parent). It writes this file",
+        "again with what the Hub serves afterwards and fails if anything is still left to change.",
+        "",
+        "To hold the exact bytes first: `make hf-package` writes them with this plan to `hf/package/`,",
+        "`make hf-package-verify` re-hashes and re-checks that directory offline, and",
+        "`HF_TOKEN=... python3 scripts/hf_publish.py --upload --from-package hf/package` uploads",
+        "those bytes and no others.",
         "",
     ]
     return "\n".join(lines)
@@ -506,26 +773,181 @@ def upload(plan: dict[str, Any], trees: dict[str, Tree], api: Any, operations: A
         raise RuntimeError("refusing to upload; correction checks fail:\n  " + "\n  ".join(errors))
     if plan["tracked_files_differ_from_commit"]:
         raise RuntimeError("refusing to upload: tracked files differ from the commit the plan names")
+    requests = commit_requests(plan)
+    # Every byte about to be sent is the byte the plan hashed, checked before the first commit
+    # so a file that changed in between cannot leave one repository published and another not.
+    for request in requests:
+        staged = plan["targets"][request["target"]]["staged"]
+        for path in request["add"]:
+            local = trees[request["target"]].get(path)
+            if local is None or not local.is_file():
+                raise RuntimeError(f"refusing to upload: {request['target']} {path} is not staged on disk")
+            if hashlib.sha256(local.read_bytes()).hexdigest() != staged[path]["sha256"]:
+                raise RuntimeError(f"refusing to upload: {request['target']} {path} changed after the plan hashed it")
     done = []
-    for target in TARGETS:
-        entry = plan["targets"][target.name]
-        actions = entry["actions"]
+    for request in requests:
+        tree = trees[request["target"]]
         ops = [
-            operations.CommitOperationAdd(path_in_repo=p, path_or_fileobj=str(trees[target.name][p]))
-            for p in actions["add"] + actions["update"]
-        ] + [operations.CommitOperationDelete(path_in_repo=p) for p in actions["delete"]]
-        if not ops:
-            continue
+            operations.CommitOperationAdd(path_in_repo=p, path_or_fileobj=str(tree[p])) for p in request["add"]
+        ] + [operations.CommitOperationDelete(path_in_repo=p) for p in request["delete"]]
         api.create_commit(
-            repo_id=target.repo_id,
-            repo_type=target.repo_type,
+            repo_id=request["repo_id"],
+            repo_type=request["repo_type"],
             operations=ops,
-            commit_message=f"republish from {plan['built_from_commit'][:12]} (docs/HF-PUBLISH-PLAN.md)",
-            revision="main",
-            parent_commit=entry["hub_revision"],
+            commit_message=request["commit_message"],
+            revision=request["revision"],
+            parent_commit=request["parent_commit"],
         )
-        done.append(target.name)
+        done.append(request["target"])
     return done
+
+
+def left_to_change(plan: dict[str, Any]) -> dict[str, int]:
+    """Per repository, how many files a publish would still add, update or delete."""
+    return {
+        name: sum(len(entry["actions"][k]) for k in ("add", "update", "delete"))
+        for name, entry in plan["targets"].items()
+    }
+
+
+# --- the package: the plan and the bytes it names, in one directory (D118) ------------------
+
+_PACKAGE_PLAN = "HF-PUBLISH-PLAN.json"
+
+
+def write_package(plan: dict[str, Any], trees: dict[str, Tree], out: Path) -> None:
+    if out.exists():
+        shutil.rmtree(out)
+    for name, tree in trees.items():
+        for hub_path, local in tree.items():
+            dest = out / name / hub_path
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(local, dest)
+    (out / _PACKAGE_PLAN).write_text(json.dumps(plan, indent=1, sort_keys=True) + "\n")
+    (out / "HF-PUBLISH-PLAN.md").write_text(render(plan))
+    (out / "SHA256SUMS").write_text(checksum_lines(plan))
+
+
+def package_trees(package: Path) -> dict[str, Tree]:
+    return {target.name: _walk(package / target.name) if (package / target.name).is_dir() else {} for target in TARGETS}
+
+
+def verify_package(package: Path, root: Path = _ROOT) -> list[str]:
+    """Offline. The directory holds exactly the files its plan names, with the plan's hashes;
+    the plan's own digest, commits and checks are consistent; and the correction checks pass
+    on the packaged bytes against this checkout."""
+    if not (package / _PACKAGE_PLAN).is_file():
+        return [f"{package}: no {_PACKAGE_PLAN}"]
+    plan = json.loads((package / _PACKAGE_PLAN).read_text())
+    errors = list(plan_errors(plan))
+    if plan.get("package_digest") != package_digest(plan):
+        errors.append("package: the plan's package_digest is not the digest of its staged files")
+    if plan.get("commits") != commit_requests(plan):
+        errors.append("package: the plan's commits are not the ones its actions imply")
+    if (package / "SHA256SUMS").read_text() != checksum_lines(plan):
+        errors.append("package: SHA256SUMS is not the plan's staged files")
+    trees = package_trees(package)
+    for name, tree in trees.items():
+        if manifest(tree) != plan["targets"][name]["staged"]:
+            errors.append(f"package: {name}/ does not hold exactly the bytes the plan staged")
+    if errors:
+        return errors
+    errors += check_dataset(trees["dataset"], root)
+    errors += check_model(trees["model"], root)
+    errors += check_space(trees["space"], root)
+    return errors
+
+
+# --- loading the staged dataset with `datasets` (D118) --------------------------------------
+
+
+def _front_matter_sha256(readme: str) -> str:
+    match = _FRONT_MATTER.match(readme)
+    return hashlib.sha256((match.group(0) if match else "").encode()).hexdigest()
+
+
+def without_dataset_info(readme: str) -> str:
+    """The card with the `dataset_info` block cut out of its front matter (it is the last key)."""
+    match = _FRONT_MATTER.match(readme)
+    if not match or "\ndataset_info:\n" not in match.group(0):
+        raise ValueError("no dataset_info block in the front matter")
+    head = match.group(0)
+    return head[: head.index("\ndataset_info:\n") + 1] + "---\n" + readme[match.end() :]
+
+
+def load_inputs(tree: Tree) -> dict[str, Any]:
+    """What a load depends on: the card's front matter and each config's file."""
+    meta = front_matter(tree["README.md"].read_text())
+    return {
+        "front_matter_sha256": _front_matter_sha256(tree["README.md"].read_text()),
+        "data_files": {
+            c["data_files"]: hashlib.sha256(tree[c["data_files"]].read_bytes()).hexdigest()
+            for c in meta.get("configs", [])
+        },
+    }
+
+
+def load_check(work: Path) -> dict[str, Any]:
+    """Load every config of the staged dataset the way a reader would, from a directory laid
+    out as the Hub repository. Needs `datasets`, which is not one of this project's extras."""
+    os.environ.setdefault("HF_HUB_OFFLINE", "1")
+    os.environ.setdefault("HF_DATASETS_OFFLINE", "1")
+    # Imported by name: `datasets` is not installed where `make typecheck` runs.
+    datasets: Any = importlib.import_module("datasets")
+    pyarrow: Any = importlib.import_module("pyarrow")
+
+    tree = stage_dataset(work / "dataset")
+    staged_by_config = staged_configs(tree, front_matter(tree["README.md"].read_text()))
+
+    def load(directory: Path, name: str, cache: str) -> dict[str, Any]:
+        staged = staged_by_config[name]
+        try:
+            loaded = datasets.load_dataset(str(directory), name, split="train", cache_dir=str(work / cache))
+        except Exception as error:  # noqa: BLE001 - a failed load is the finding, recorded as one
+            return {"loaded": False, "rows_staged": staged["rows"], "error": type(error).__name__}
+        return {
+            "loaded": loaded.num_rows == staged["rows"],
+            "rows_staged": staged["rows"],
+            "rows_loaded": loaded.num_rows,
+            "features": {column: str(feature) for column, feature in loaded.features.items()},
+        }
+
+    configs = {name: load(work / "dataset", name, "cache") for name in staged_by_config}
+    # Control: the same files with the card's `dataset_info` removed, for each config that
+    # declares its columns. A control that loads means the declaration is not what makes it load.
+    shutil.copytree(work / "dataset", work / "control")
+    (work / "control" / "README.md").write_text(without_dataset_info(tree["README.md"].read_text()))
+    control = {
+        name: {k: v for k, v in load(work / "control", name, "control-cache").items() if k != "features"}
+        for name, staged in staged_by_config.items()
+        if staged["declares_features"]
+    }
+    return {
+        "schema": 1,
+        "datasets_version": datasets.__version__,
+        "pyarrow_version": pyarrow.__version__,
+        "python_version": ".".join(str(v) for v in sys.version_info[:3]),
+        "inputs": load_inputs(tree),
+        "all_loaded": all(c["loaded"] for c in configs.values()),
+        "configs": configs,
+        "control_without_declared_features": control,
+    }
+
+
+def load_record_errors(tree: Tree) -> list[str]:
+    """The committed load record says every config loaded, and is about these staged files."""
+    if not LOAD_PATH.is_file():
+        return ["docs/HF-DATASET-LOAD.json missing: run `make hf-load-check` (needs `datasets`)"]
+    record = json.loads(LOAD_PATH.read_text())
+    errors = []
+    if not record["all_loaded"] or not all(c["loaded"] for c in record["configs"].values()):
+        errors.append("docs/HF-DATASET-LOAD.json: a config did not load")
+    if record["inputs"] != load_inputs(tree):
+        errors.append(
+            "docs/HF-DATASET-LOAD.json: taken on another card front matter or other config files"
+            " (run `make hf-load-check`)"
+        )
+    return errors
 
 
 # --- offline gate --------------------------------------------------------------------------
@@ -535,10 +957,18 @@ def check() -> list[str]:
     errors: list[str] = []
     if not PLAN_PATH.is_file() or not RENDERED_PATH.is_file():
         errors.append("docs/HF-PUBLISH-PLAN.{json,md} missing: run `make hf-plan`")
-    elif RENDERED_PATH.read_text() != render(json.loads(PLAN_PATH.read_text())):
-        errors.append("docs/HF-PUBLISH-PLAN.md is not the rendering of the .json (`--render`)")
+    else:
+        plan = json.loads(PLAN_PATH.read_text())
+        if RENDERED_PATH.read_text() != render(plan):
+            errors.append("docs/HF-PUBLISH-PLAN.md is not the rendering of the .json (`--render`)")
+        if plan.get("commits") != commit_requests(plan):
+            errors.append("docs/HF-PUBLISH-PLAN.json: commits are not the ones its actions imply")
+        if plan.get("package_digest") != package_digest(plan):
+            errors.append("docs/HF-PUBLISH-PLAN.json: package_digest is not the digest of its staged files")
     with tempfile.TemporaryDirectory() as tmp:
-        errors += check_dataset(stage_dataset(Path(tmp) / "dataset"))
+        dataset = stage_dataset(Path(tmp) / "dataset")
+        errors += check_dataset(dataset)
+        errors += load_record_errors(dataset)
         errors += check_model(stage_model(Path(tmp) / "model"))
     errors += check_space_data()
     return errors
@@ -550,7 +980,13 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument("--render", action="store_true", help="re-render the .md from the committed .json; no network")
     mode.add_argument("--check", action="store_true", help="offline gate: rendering and correction checks")
     mode.add_argument("--upload", action="store_true", help="apply the plan (needs HF_TOKEN), then re-compare")
+    mode.add_argument("--package", type=Path, metavar="DIR", help="write the plan and the staged bytes to DIR")
+    mode.add_argument("--verify-package", type=Path, metavar="DIR", help="offline: re-hash and re-check DIR")
+    mode.add_argument("--load-check", action="store_true", help="load every staged config with `datasets`")
+    parser.add_argument("--from-package", type=Path, metavar="DIR", help="with --upload: send DIR's bytes")
     args = parser.parse_args(argv)
+    if args.from_package and not args.upload:
+        parser.error("--from-package is only meaningful with --upload")
 
     if args.render:
         RENDERED_PATH.write_text(render(json.loads(PLAN_PATH.read_text())))
@@ -561,13 +997,38 @@ def main(argv: list[str] | None = None) -> int:
             print(f"hf-publish: {error}", file=sys.stderr)
         print(f"hf-publish check: {'FAIL' if errors else 'ok'}")
         return 1 if errors else 0
+    if args.verify_package:
+        errors = verify_package(args.verify_package)
+        for error in errors:
+            print(f"hf-publish: {error}", file=sys.stderr)
+        print(f"hf-publish package {args.verify_package}: {'FAIL' if errors else 'ok'}")
+        return 1 if errors else 0
+    if args.load_check:
+        with tempfile.TemporaryDirectory() as tmp:
+            record = load_check(Path(tmp))
+        LOAD_PATH.write_text(json.dumps(record, indent=1, sort_keys=True) + "\n")
+        print(json.dumps({c: v["loaded"] for c, v in record["configs"].items()}))
+        return 0 if record["all_loaded"] else 1
 
     token = _credential()
     if args.upload and token is None:
         print("hf-publish: --upload needs HF_TOKEN; nothing was staged or uploaded", file=sys.stderr)
         return 2
-    trees = stage_all(_ROOT / "hf")
+    if args.from_package:
+        errors = verify_package(args.from_package)
+        packaged = json.loads((args.from_package / _PACKAGE_PLAN).read_text()) if not errors else {}
+        if not errors and packaged["built_from_commit"] != _git("rev-parse", "HEAD"):
+            errors.append("package: built from another commit than this checkout's")
+        if errors:
+            for error in errors:
+                print(f"hf-publish: {error}", file=sys.stderr)
+            print("hf-publish: the package does not verify; nothing was uploaded", file=sys.stderr)
+            return 1
+        trees = package_trees(args.from_package)
+    else:
+        trees = stage_all(_ROOT / "hf")
     plan = build_plan(trees)
+    left: dict[str, int] = {}
     if args.upload:
         import huggingface_hub
 
@@ -575,12 +1036,21 @@ def main(argv: list[str] | None = None) -> int:
         plan = build_plan(trees)
         plan["uploaded"] = bool(done)
         plan["uploaded_targets"] = done
+        left = {name: n for name, n in left_to_change(plan).items() if n}
     write_plan(plan)
+    if args.package:
+        write_package(plan, trees, args.package)
     errors = plan_errors(plan)
+    if left:
+        errors.append(f"after the upload the Hub still differs from what was staged: {left}")
     for error in errors:
         print(f"hf-publish: {error}", file=sys.stderr)
     summary = {n: {k: len(v) for k, v in e["actions"].items()} for n, e in plan["targets"].items()}
-    print(json.dumps({"plan": str(PLAN_PATH.relative_to(_ROOT)), "uploaded": plan["uploaded"], "actions": summary}, indent=1))
+    report = {"plan": str(PLAN_PATH.relative_to(_ROOT)), "uploaded": plan["uploaded"], "actions": summary}
+    if args.package:
+        report["package"] = str(args.package)
+        report["package_digest"] = plan["package_digest"]
+    print(json.dumps(report, indent=1))
     return 1 if errors else 0
 
 

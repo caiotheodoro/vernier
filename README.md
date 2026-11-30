@@ -208,7 +208,8 @@ steps that do need a network or a live judge cost, and which results they stand 
 | The draft that registration was derived from, and the vendor right of reply | `docs/DESIGN-V2.md` |
 | Where the work currently stands | `docs/HANDOFF.md` |
 | What is deposited, tagged, released and served, how far this checkout is from the tag and from `main`, and whether the Hub copies match this repository (dated, generated) | `docs/AVAILABILITY.md` |
-| What publishing this repository to the Hub would add, update and delete, file by file (dated, generated; nothing uploaded) | `docs/HF-PUBLISH-PLAN.md` |
+| What publishing this repository to the Hub would add, update and delete, file by file, with the commits it would create (dated, generated; nothing uploaded) | `docs/HF-PUBLISH-PLAN.md` |
+| Whether every config of the staged dataset loads with `datasets`, and the control that does not (generated, D118) | `docs/HF-DATASET-LOAD.json` |
 | The paper, deposited on Zenodo (CC BY 4.0; v2.0 D093/D094, deposit D096) | [10.5281/zenodo.24481860](https://doi.org/10.5281/zenodo.24481860) (v2.0; all versions [10.5281/zenodo.24453956](https://doi.org/10.5281/zenodo.24453956)); source `paper/vernier.tex`, `make paper`, which builds `paper-v2.1` (D100, not deposited) as amended after the tag (D116) |
 | The data, on the Hub (labels, membership, judge output, results; no images) | [`caiotheodoro/vernier`](https://huggingface.co/datasets/caiotheodoro/vernier) |
 | The rung-1 probe, a published negative result | [`caiotheodoro/vernier-rung1-probe`](https://huggingface.co/caiotheodoro/vernier-rung1-probe) |

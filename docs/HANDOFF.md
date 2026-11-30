@@ -63,7 +63,14 @@ current.
   model and the Space, every file a publish would add, update or delete, with its SHA-256. No
   Hub credential existed in the session that wrote it, so nothing was uploaded. To publish:
   `make space`, `make hf-plan`, read the plan, then `HF_TOKEN=... make hf-publish`, then
-  `make availability`. `make check-hf-publish` (in `make validate`) keeps a manipulation ECE
+  `make availability`. D118 rebuilt the plan at the wave-2 head and made it an exact dry run:
+  it lists the commits an upload would issue and one digest over the staged bytes, and
+  `make hf-package` / `make hf-package-verify` hold and re-check those bytes. D118 also found
+  that the Hub's dataset viewer cannot load the `membership` config (provenance columns null
+  for the first samples in the file, filled later); the staged card now declares the columns
+  and `docs/HF-DATASET-LOAD.json` records every config loading with `datasets`, with the
+  undeclared card as a failing control. After publishing, check the viewer's answer for
+  `membership` in the rebuilt plan: that the Hub accepts the fix is not yet observed. `make check-hf-publish` (in `make validate`) keeps a manipulation ECE
   out of what would be published. The manual `hf upload` lines further down this file predate
   it.
 - **`make distil` reproduces the committed H6 record; the all-label run is a different run
@@ -128,7 +135,7 @@ current.
   r2-audit-export`; no decision entry of its own, recorded in D117). No label was created.
   Open for the owner: whether handing the rater sheet to the rater is inside PREREG-V2's
   "reads `docs/RUBRIC.md` and nothing else"; the runbook lists two alternatives.
-- **Decisions run D001–D117 as of 2026-11-30 (D097–D117 appended that day).** D103 adds the
+- **Decisions run D001–D118 as of 2026-11-30 (D097–D118 appended that day).** D103 adds the
   post hoc paired test of net over-calling (`data/net_overcall_posthoc.json`,
   `make net-overcall`), D104 the exploratory H6 failure diagnostics, D105 the fresh-clone
   reproduction gate, D106 the release-metadata gate and availability snapshot, and D107

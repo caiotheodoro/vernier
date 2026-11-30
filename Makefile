@@ -11,7 +11,7 @@
         domain-bias distil calibrate probe card validate privacy-gate \
         test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures margin paper paper-tables install-hooks paper-source \
         cluster-posthoc inter-rater-v2 uncertainty \
-        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow ci-runs check-paper-stamp ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish
+        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow ci-runs check-paper-stamp ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish hf-package hf-package-verify hf-load-check
 
 NOT_YET = @echo "not yet implemented -- see docs/HANDOFF.md for which wave lands this" >&2 && exit 1
 PASS ?= primary
@@ -175,7 +175,19 @@ hf-plan:       ## NETWORK, read-only: stage the three Hub repositories, compare 
 hf-publish:    ## UPLOADS (needs HF_TOKEN): apply the plan, one commit per Hub repository, then re-compare. Refuses on a failing check or a dirty tree.
 	python3 scripts/hf_publish.py --upload
 
-check-hf-publish:  ## Offline (D115): the plan's .md is the rendering of its .json; the staged dataset, model and Space data carry the D097 retraction and consistent metadata.
+hf-package:    ## NETWORK, read-only (D118): `hf-plan`, plus the exact staged bytes, the plan and SHA256SUMS under hf/package/ (gitignored). Run `make space` first.
+	python3 scripts/hf_publish.py --package hf/package
+
+hf-package-verify:  ## Offline (D118): re-hash hf/package/ against its plan and re-run the correction checks on its bytes.
+	python3 scripts/hf_publish.py --verify-package hf/package
+
+# `datasets` is not one of this project's extras. Point DATASETS_PYTHON at an interpreter that
+# has it and this package, e.g. a scratch venv: pip install -e ".[data]" datasets pyyaml.
+DATASETS_PYTHON ?= python3
+hf-load-check: ## Needs `datasets` (D118): load every config of the staged dataset as a reader would; rewrite docs/HF-DATASET-LOAD.json.
+	$(DATASETS_PYTHON) scripts/hf_publish.py --load-check
+
+check-hf-publish:  ## Offline (D115, D118): the plan's .md is the rendering of its .json; the staged dataset, model and Space data carry the D097 retraction and consistent metadata; every dataset config is loadable as declared and matches the committed load record.
 	python3 scripts/hf_publish.py --check
 
 availability:  ## NETWORK, read-only: observe what is deposited/tagged/served and rewrite docs/AVAILABILITY.{json,md} (D106). Not part of validate.

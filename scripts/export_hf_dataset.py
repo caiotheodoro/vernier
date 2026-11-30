@@ -27,7 +27,7 @@ import json
 import shutil
 import sys
 from pathlib import Path
-from typing import Any
+from typing import Any, get_args
 
 from vernier.models import FrameRef, HumanLabel, JudgeResponse
 
@@ -55,6 +55,10 @@ _RESULT_FILES = (
     # with the Hub and found it absent.
     "cluster_posthoc.json",
     "net_overcall_posthoc.json",
+    # D118: post hoc, backs no card claim; the paper cites it by path (D113). `hf_publish.py`
+    # now refuses a release that omits a committed result file the paper, the writeup or the
+    # README cites, so this list cannot fall behind them again.
+    "ppi_coverage_posthoc.json",
 )
 
 _DOC_COPIES = {
@@ -119,6 +123,48 @@ def _membership() -> list[dict[str, Any]]:
         for raw in records:
             rows.append(FrameRef.model_validate(raw).model_dump(mode="json"))
     return rows
+
+
+# Annotation of a `FrameRef` field -> the `datasets` dtype its column is declared with.
+_HUB_DTYPES: dict[Any, str] = {str: "string", int: "int64", float: "float64", bool: "bool"}
+
+
+def membership_features() -> list[dict[str, str]]:
+    """The `membership` config's columns, declared from `FrameRef` (D118).
+
+    Without a declaration the Hub (and `datasets.load_dataset`) infers each column's type from
+    the first block of the file. The evaluation-release samples come first and carry no
+    provenance, so `factory_id`, `worker_id`, `clip_id`, `timestamp_s`, `fps` and `codec` are
+    inferred as the null type, and the corpus draws further down, which fill them, cannot be
+    cast to it: the config does not load. Declaring the columns removes the inference; the
+    `.jsonl` bytes do not change."""
+    features = []
+    for name, field in FrameRef.model_fields.items():
+        annotation = field.annotation
+        # every FrameRef field is one scalar type, optionally nullable (`str | None`)
+        (base,) = [a for a in (get_args(annotation) or (annotation,)) if a is not type(None)]
+        features.append({"name": name, "dtype": _HUB_DTYPES[base]})
+    return features
+
+
+def _features_yaml(features: list[dict[str, str]]) -> str:
+    return "\n".join(f"      - name: {f['name']}\n        dtype: {f['dtype']}" for f in features)
+
+
+_SIZE_CATEGORIES = (
+    (1_000, "n<1K"),
+    (10_000, "1K<n<10K"),
+    (100_000, "10K<n<100K"),
+    (1_000_000, "100K<n<1M"),
+)
+
+
+def size_category(n_rows: int) -> str:
+    """The Hub's `size_categories` bucket for a release of `n_rows` rows over all configs."""
+    for bound, label in _SIZE_CATEGORIES:
+        if n_rows < bound:
+            return label
+    raise ValueError(f"{n_rows} rows: no size category defined here above 1M")
 
 
 def _results(card: dict[str, Any]) -> list[dict[str, Any]]:
@@ -195,7 +241,7 @@ language:
 task_categories:
   - image-classification
 size_categories:
-  - 10K<n<100K
+  - {size_category(sum(counts.values()))}
 source_datasets:
   - builddotai/Egocentric-10K-Evaluation
   - builddotai/Egocentric-100K-Evaluation
@@ -217,6 +263,10 @@ configs:
     data_files: data/membership.jsonl
   - config_name: results
     data_files: data/results.jsonl
+dataset_info:
+  - config_name: membership
+    features:
+{_features_yaml(membership_features())}
 ---
 
 # vernier
