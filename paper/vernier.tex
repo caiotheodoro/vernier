@@ -466,6 +466,35 @@ zero and the published $+6.62$\,pp. An underpowered interval containing the null
 nor refutes the published margin. On $\geq$1 hand, the vendor-arm margin moves from $+6.05$\,pp to
 $+4.71$\,pp ($[-2.31, +11.74]$), likewise unresolved.
 
+\paragraph{The intervals are large-sample intervals on small gold samples.}
+Every interval above is the estimate plus or minus a normal critical value times a standard
+error that is exact only as the gold sample grows. Here an arm holds 30 to 63 gold frames, the
+judge and the rater disagree on a handful of them, and the tuning weight is estimated on the same
+frames. We therefore simulated the estimator at these sizes (Appendix~\ref{app:coverage},
+Table~\ref{tab:coverage}): \vernierCovReplicates{} independent redraws of each arm from three
+populations close to its observed judge-by-rater table, counting how often the interval contains
+that population's true value. The nominal 95\% confidence level does not hold. Single-corpus prevalence
+intervals cover between \vernierCovPrevMin{}\% and \vernierCovPrevMax{}\% of the time, and
+the Egocentric-10K intervals of Table~\ref{tab:vendorprev} as low as
+\vernierCovEgoHandMin{}\% ($\geq$1 hand) and \vernierCovEgoManipMin{}\% (active
+manipulation). The misses are one-sided: the interval lies wholly above the true prevalence in
+up to \vernierCovMissAbove{}\% of redraws and wholly below it in at most
+\vernierCovMissBelow{}\%, because a gold sample that happens to contain few judge errors
+yields both too high an estimate and too small a standard error. The lower limits in
+Table~\ref{tab:vendorprev} are therefore the less trustworthy ones, and the error runs in the
+vendor's favour. Margins fare better, since the two arms' errors partly offset
+(\vernierCovMarginMin{}\% to \vernierCovMarginMax{}\%). A Student-$t$ critical value recovers
+little (\vernierCovPrevMinT{}\% at worst for a prevalence, \vernierCovMarginMinT{}\% for a
+margin). Widening each margin interval by the factor that restores 95\% confidence in its least favourable
+simulated population (at most \vernierCovWiden{}) changes none of the
+\vernierCovMarginCells{} readings: the active-manipulation lead over EPIC-KITCHENS-100 becomes
+$[\vernierCovEpicManipLo{}, \vernierCovEpicManipHi{}]$\,pp and the $\geq$1-hand lead
+$[\vernierCovEpicHandLo{}, \vernierCovEpicHandHi{}]$\,pp, both still covering zero and the
+published value, and the Ego4D leads still exclude zero (lower limits
+$\vernierCovEgoFourDHandLo{}$ and $\vernierCovEgoFourDManipLo{}$\,pp). The simulation is post
+hoc, draws frames independently and takes the rater as truth; it adds to the clustering
+correction of \S\ref{sec:cluster} and does not replace it.
+
 Using the exact PPI++ variance decomposition (which holds the unlabelled pool's variance as a
 non-shrinking floor), excluding the published $+6.62$\,pp active-manipulation margin at the
 current point estimate requires about \textbf{89} gold frames per arm under iid over the vendor's
@@ -692,6 +721,14 @@ together:
       judge (smallest $p = \vernierNetMinCorpusP{}$), and the second batch of labels shows no
       net manipulation over-call (Table~\ref{tab:netbias}). These tests were added post hoc and
       carry no multiplicity correction.
+\item \textbf{The gold-corrected intervals undercover at these gold sizes.} The printed 95\%
+      intervals are large-sample intervals. In simulation at the gold sizes held they contain the
+      truth \vernierCovPrevMin{}\% to \vernierCovPrevMax{}\% of the time for a single-corpus
+      prevalence and \vernierCovMarginMin{}\% to \vernierCovMarginMax{}\% for a margin, and a
+      prevalence interval errs high far more often than low (Table~\ref{tab:coverage}). No
+      printed interval was replaced; the calibrated margins are a post hoc sensitivity check
+      under three populations near the observed tables, with independent frames and the single
+      rater taken as truth. No calibrated interval is offered for a single-corpus prevalence.
 \item \textbf{Missing evaluation cluster identifiers.} Evaluation parquets ship bare UUID4 frame
       IDs with no worker, factory, or participant linkage. All evaluation-arm PPI++ intervals are
       therefore iid lower bounds on width; our cluster-sensitivity intervals
@@ -798,6 +835,8 @@ appendix & page & contents & supports \\
 protocol deviations (Table~\ref{tab:dev}) & all sections \\
 \ref{app:netbias} & \pageref{app:netbias} & Post hoc paired test of net over-calling
 (Table~\ref{tab:netbias}) & \S\ref{sec:errdir} \\
+\ref{app:coverage} & \pageref{app:coverage} & Post hoc simulated coverage of the gold-corrected
+intervals (Table~\ref{tab:coverage}) & \S\ref{sec:prevalence} \\
 \ref{app:confusion} & \pageref{app:confusion} & Per-corpus confusion matrices
 (Table~\ref{tab:conf}) & \S\ref{sec:errdir} \\
 \ref{app:ppivar} & \pageref{app:ppivar} & Open-judge prevalences (Table~\ref{tab:prev}) and
@@ -866,7 +905,8 @@ $\geq 2$; H2 fails under either reading. \\
 Exploratory \& post hoc & The comparative prevalence margin (\S\ref{sec:prevalence}), the vendor
 9{,}800-frame PPI++ arm, exact unequal-cluster ANOVA ICCs, factory-level clustering, and
 evaluation cluster-sensitivity bounds (\S\ref{sec:cluster}), the vendor-label agreement and
-domain error rates, the paired test of net over-calling (Appendix~\ref{app:netbias}), and the
+domain error rates, the paired test of net over-calling (Appendix~\ref{app:netbias}), the
+simulated coverage of the gold-corrected intervals (Appendix~\ref{app:coverage}), and the
 constant-baseline check on the probe (\S\ref{sec:secondary}) were
 added outside the frozen registration and are reported as exploratory or post hoc. \\
 \bottomrule
@@ -889,6 +929,26 @@ rater's; $p$ is the exact two-sided McNemar test (a binomial test of the over-ca
 discordant frames against one half). Post hoc, with no multiplicity correction. Batches are the
 first 93 labels and the 60 added after the first results were public.}
 \label{tab:netbias}
+\end{table}
+
+\section{Simulated coverage of the gold-corrected intervals}
+\label{app:coverage}
+
+\begin{table}[H]
+\centering\footnotesize
+\input{generated/ppi_coverage}
+\caption{How often a nominal 95\% confidence interval from PPI++ contains the truth when the estimator is rerun
+on \vernierCovReplicates{} independent redraws at the gold and unlabelled sizes held. ``arm'' is
+the model arm (the vendor's stored labels over the full evaluation arm, or the open judge over
+the gold pool). The three populations keep the observed judge-positive rate and fill the
+rater's answer given the judge's from the gold table: as observed (plug-in), with one half added
+to every cell (Jeffreys), and with the rarer answer in each judge row at its one-sided 95\%
+confidence upper bound, Clopper--Pearson (upper). ``$t$, min'' is the lowest of the three coverages when a
+Student-$t$ critical value replaces the normal one. ``printed'' is the interval this paper
+reports (percent for a prevalence, percentage points for a margin); ``calibrated'' widens a
+margin's interval to the critical value that gives 95\% confidence in its least favourable population.
+Post hoc; frames independent; the single rater taken as truth.}
+\label{tab:coverage}
 \end{table}
 
 \section{Per-corpus confusion matrices}
