@@ -3530,3 +3530,29 @@ Not fixed, and not hidden by the rounding: `scripts/margin_analysis.py` still su
 **F6, closed.** Collateral: D101. `scripts/check_stale_prose.py` now forbids the two phrases D101 found in `docs/methodology.md` ("converts the audit into an", "re-run the whole audit with no API keys"), which D101 left open. The Space typechecks and builds (D101, repeated at this entry). The tag: `paper-v2.1` is created locally, on the commit that stamps this entry's commit into `paper/generated/provenance.tex`, and only if `make validate` passes there. It is not pushed. `git tag -l paper-v2.1` says whether it exists; D101's "no tag exists" was true when written. The PDF's hash cannot be written here, since the PDF prints the hash of the commit holding this text; it is in the tag's message.
 
 **Reversal.** The gate changes revert by `git revert`; the pins they replaced are in the previous commit. If 10 significant digits proves too few for a consumer of `data/cluster_posthoc.json`, raise `_SIG_DIGITS` and regenerate: the byte-identity test then says whether the file is still stable across interpreters. If `[H]` placement is later judged worse than floating tables, restore `[h]` and move the tables' `\input` lines instead. Tag `paper-v2.0` and Zenodo record 24481860 preserve the previous version.
+
+---
+
+## D103 — H6's failure diagnosed from committed predictions: risk-coverage curve, confidence quality, oracle bound, sample-size boundary, split sensitivity (exploratory; 2026-11-30 UTC)
+
+`data/rung1_distillation.json` records that the floor was unreachable and one fidelity figure. D099 C added the constant baseline. Neither says which part failed: the probe's answers, the ordering its confidence gives, or the size of the calibration half. `scripts/h6_negative_diagnostics.py` (`make h6-diagnostics`) separates them and writes `data/h6_negative_diagnostics.json`, from which it renders `docs/H6-NEGATIVE-DIAGNOSTICS.md`. This entry types no result; every figure is in those two files.
+
+**Exploratory.** None of it is in `docs/PRE-REGISTRATION.md`, and all of it was computed after H6's verdict was known. H6 does not hold, as before. The payload carries `estimand: "exploratory"` and a copy of the committed verdict, and a test requires the two to stay equal.
+
+**Inputs are committed files only.** `data/h6_a8_predictions.json` (D099 C), `data/rung1_stored_labels.json`, the rater's primary pass, and `data/rung1_distillation.json`. No network, model, image or retraining. Before writing, the script replays the committed per-frame predictions through the real `AbstentionCascade.calibrate_threshold` and refuses to continue unless `floor_reached` and the fidelity both equal the committed ones.
+
+**What the payload holds** (field names in `data/h6_negative_diagnostics.json`):
+
+- `risk_coverage`: for the calibration half, the evaluation half, both together, and the teacher holdout, every prefix of the confidence-sorted frames with its accuracy and Wilson lower bound; the best bound reached and its distance to the floor.
+- `confidence`: mean confidence against accuracy, expected calibration error, and the AUROC with which confidence separates correct from wrong answers.
+- `oracle_ordering`: the largest coverage clearing the floor if every correct answer were ranked above every wrong one. An upper bound on what a better confidence signal alone could buy for the same answers.
+- `sample_size_boundary`: the errors the cascade's rule allows at target coverage for several calibration-set sizes. No data enters it.
+- `resplit_sensitivity`: the cascade's rule over 2,000 seeded reassignments of the same gold frames to the two halves, predictions fixed.
+- `confusion`, `by_sample_arm`, `bootstrap`: error direction, per-arm counts, iid percentile intervals (a lower bound on width; the frames carry no participant id).
+- `not_measured`: what the result does not cover.
+
+**What it found that the earlier entries did not say.** The calibration half of the seeded split is the least favourable of the curves reported: the evaluation half and the two halves together do clear the Wilson floor, at a coverage far below target (`risk_coverage.*.largest_coverage_clearing_floor_with_wilson_bound`). "Unreachable at any coverage" is therefore a statement about the calibration half the committed run drew, which is the only half the rule is allowed to use; `resplit_sensitivity.share_floor_reachable_on_calibration` gives how often another split of the same frames would have reached it, and `share_h6_would_hold` how often H6 would then have held. Under the oracle ordering the same answers reach target coverage (`oracle_ordering.*.reaches_target_coverage`), so the answers alone do not rule H6 out and the confidence ordering is part of the failure. That is a bound from an ordering no real system can have; it is not a claim that a calibrated confidence would have passed.
+
+**Not done.** No new backbone, head, training-set size or task was run. No prediction exists for the 60 gold labels D085 added. The paper, `docs/WRITEUP.md`, the card and the Hugging Face model card are not changed; whether any of this belongs in the paper is the owner's call, and if it goes in, its figures need pins in `scripts/check_prose_figures.py`.
+
+**Reversal.** `git revert`; nothing else reads the new files. If `data/h6_a8_predictions.json` is regenerated for a different probe, `make h6-diagnostics` either reproduces the committed verdict or refuses.

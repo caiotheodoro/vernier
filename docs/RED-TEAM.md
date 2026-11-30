@@ -122,6 +122,10 @@ AC1 is primary (D022). **Both are reported**, because neither alone is trustwort
 prevalence, and any writeup quoting one without the other fails this entry. If this is not done in the eventual results, this entry
 is the evidence that it was known and skipped.
 
+**Done for the committed probe** (`data/wave4_analysis.json#h6_a8_baseline`, `docs/DECISIONS.md`
+D099 C). Why the cascade then failed, and what that failure does not show, is in
+`docs/H6-NEGATIVE-DIAGNOSTICS.md` (exploratory, `docs/DECISIONS.md` D103).
+
 ## A9 — The domain-bias experiment has small arms
 
 **Attack.** 200 human-labelled frames per comparison domain is thin for detecting a 5 pp
