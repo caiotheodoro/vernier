@@ -41,7 +41,10 @@ def test_row_counts_equal_the_committed_sources(release: tuple[Path, dict[str, i
         len(json.loads(p.read_text())) for p in (_REPO / "data" / "gold_judged").glob("G200-*.P0b.json")
     )
     n_stored = len(json.loads((_REPO / "data" / "rung1_stored_labels.json").read_text()))
-    n_members = sum(len(json.loads(p.read_text())) for p in (_REPO / "data" / "membership").glob("*.json"))
+    # D108: a manifest that selects from another sample (`V2-*`) is not a sample of its own.
+    manifests = {p.stem: json.loads(p.read_text()) for p in (_REPO / "data" / "membership").glob("*.json")}
+    n_members = sum(len(rows) for stem, rows in manifests.items() if all(r["sample"] == stem for r in rows))
+    assert n_members < sum(len(rows) for rows in manifests.values())
     n_claims = len(json.loads((_REPO / "MEASUREMENT_CARD.json").read_text())["claims"])
 
     assert counts == {
@@ -110,3 +113,17 @@ def test_nothing_private_and_no_image_bytes_leak(release: tuple[Path, dict[str, 
     for path in out.rglob("*"):
         if path.is_file():
             assert not leak.search(path.read_text()), path
+
+
+def test_membership_holds_each_frame_once_per_sample(release: tuple[Path, dict[str, int]]) -> None:
+    out, _ = release
+    rows = _jsonl(out / "data" / "membership.jsonl")
+    pairs = [(row["sample"], row["frame_id"]) for row in rows]
+    assert len(pairs) == len(set(pairs))
+    selections = {
+        p.stem
+        for p in (_REPO / "data" / "membership").glob("*.json")
+        if any(r["sample"] != p.stem for r in json.loads(p.read_text()))
+    }
+    assert selections  # the V2 manifests exist and are the case this guards
+    assert not selections & {str(row["sample"]) for row in rows}
