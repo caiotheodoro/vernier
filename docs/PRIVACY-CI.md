@@ -48,6 +48,32 @@ shallow, paths that differ from `HEAD`, interpreter, the versions of the numeric
 and the SHA-256 of every tracked artifact, frozen input, lockfile and workflow. It has no
 timestamp, so two runs of one commit on one interpreter write the same bytes.
 
+## History waivers and the branch that needs one
+
+`scripts/secret_scan.py --history` reads every blob any ref reaches. One blob on
+`hillclimb/w1/vernier-artifact-release` trips the private-key rule: a key header with no key
+under it, in a test fixture (`docs/DECISIONS.md` D107, D108). `HISTORY_WAIVERS` holds one
+entry for it. An entry names the full blob id, the rule, the line, the match digest and the
+SHA-256 of the blob, and applies only when all agree. The scan prints every waiver it
+applies. `python3 scripts/secret_scan.py --history --no-waivers` ignores the table.
+
+The waiver goes away with the branch. Deleting it is the owner's step; nothing here does it.
+
+1. Confirm the content is integrated. Each line must print nothing:
+
+   ```
+   git diff 6fc2a3a 221d51d -- docs/RELEASE.md release scripts/build_release.py tests/test_build_release.py
+   git log --oneline origin/hillclimb/w1-integrated-vernier..origin/hillclimb/w1/vernier-artifact-release -- . ':!Makefile' ':!.gitignore' ':!docs/RELEASE.md' ':!release' ':!scripts/build_release.py' ':!tests/test_build_release.py'
+   ```
+
+2. Record the tip: `6fc2a3ae0a2e11dd5d592d31b71d825fbaa20351`
+   (`git rev-parse origin/hillclimb/w1/vernier-artifact-release`).
+   GitHub keeps a deleted branch's commits for a time, and the tip can be restored with
+   `git push origin <full sha>:refs/heads/hillclimb/w1/vernier-artifact-release` from any
+   clone that still has it. Do not tag it: a tag is a ref and the scan would read it.
+3. `git push origin --delete hillclimb/w1/vernier-artifact-release`, then `git fetch --prune`.
+4. Remove the entry from `HISTORY_WAIVERS` and run `python3 scripts/secret_scan.py --history`.
+
 ## What is frozen
 
 `docs/FROZEN.sha256` is in `sha256sum` format and lists both registrations, the rubric, every

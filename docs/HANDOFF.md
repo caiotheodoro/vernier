@@ -77,12 +77,14 @@ current.
   CI's version. `scripts/margin_analysis.py` still sums floats with `sum()`. The repo `.venv`
   on the shared machine is Python 3.15 without scipy and cannot run the suite; use a 3.11
   environment built from `constraints.txt`.
-- **Decisions run D001–D107 as of 2026-11-30 (D097–D107 appended that day).** D103 adds the
+- **Decisions run D001–D108 as of 2026-11-30 (D097–D108 appended that day).** D103 adds the
   post hoc paired test of net over-calling (`data/net_overcall_posthoc.json`,
   `make net-overcall`), D104 the exploratory H6 failure diagnostics, D105 the fresh-clone
   reproduction gate, D106 the release-metadata gate and availability snapshot, and D107
   records the integration of those with the R2 audit tooling, the release builder, the
-  privacy/freeze/secret gates and the coverage ledger. The sprint on
+  privacy/freeze/secret gates and the coverage ledger. D108 pins one history waiver so the
+  all-refs secret scan passes with `hillclimb/w1/vernier-artifact-release` still present;
+  deleting that branch is left to the owner (`docs/PRIVACY-CI.md`). The sprint on
   branch `sprint/v21-v30-refinement` appends from D097; `docs/DECISIONS.md` is the count, not
   this line.
 
