@@ -7,7 +7,7 @@
 # `agreement` -- see that target's recipe. `docs/DECISIONS.md` D064 removed the standalone
 # stub, since its own help text promised a design-effect column this repo's non-clustered PPI
 # path (D039) cannot structurally supply, not just an unwired one.)
-.PHONY: help effective-n survey sample replicate judge human-labels agreement prompt-sweep check-stale-prose hf-dataset hf-model space space-data lock \
+.PHONY: help effective-n survey sample replicate judge human-labels agreement prompt-sweep check-stale-prose hf-dataset hf-model space space-data space-stats space-thumbs lock \
         domain-bias distil calibrate probe card validate privacy-gate \
         test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures margin paper paper-tables install-hooks \
         cluster-posthoc inter-rater-v2
@@ -58,6 +58,9 @@ space-thumbs:  ## Build the Space's thumbnail atlas from the cached eval parquet
 
 space-data:    ## Build the Space's precomputed JSON (space/public/data/) from committed data/.
 	python3 scripts/export_space_data.py
+
+space-stats:   ## Rebuild space/public/data/stats.json alone from the committed frames.json (no parquet scan). Run after the last decision entry and test of a session (D102).
+	python3 scripts/export_space_data.py --stats-only
 
 space:         ## Build the static Space into space/dist/ (needs node; run space-data first).
 	cd space && npm ci && npm run build

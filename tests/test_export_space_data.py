@@ -11,6 +11,8 @@ with a stated reason, only where the scan itself is impossible.
 from __future__ import annotations
 
 import json
+import re
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -22,8 +24,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import export_space_data  # noqa: E402
 from export_space_data import (  # noqa: E402
     _ROWS_API_FILE_ORDER,
+    REV_UNCOMMITTED,
+    REV_UNKNOWN,
     build_frames,
     build_stats,
+    count_decisions,
+    is_commit_hash,
     load_parquet_index,
     parse_prereg_published,
     row_base,
@@ -124,13 +130,20 @@ def test_committed_stats_equal_a_fresh_build(
     committed_frames: list[dict[str, Any]], committed_stats: dict[str, Any]
 ) -> None:
     fresh = build_stats(committed_frames)
-    # git_rev is the last commit touching MEASUREMENT_CARD.json; history rewrites move it.
-    fresh["generated_from"]["git_rev"] = committed_stats["generated_from"]["git_rev"]
-    # `repo` is a count of test functions and DECISIONS.md entries, not a result: it moves on
-    # every commit that adds a test or a decision, and holding it to strict equality broke CI on
-    # four of five consecutive pushes without any number the Space shows having changed. It is
-    # checked for shape and monotonicity below, not equality -- every result-derived field
-    # (ppi, published, runs, generated_from minus git_rev) is still strict.
+    # git_rev is the last commit that changed MEASUREMENT_CARD.json. Where this checkout can
+    # name that commit, the committed file must name the same one. Where it cannot -- a shallow
+    # clone (CI), no git, or a card edited and not yet committed -- the field is carried over
+    # here and `test_git_rev_names_a_commit_holding_the_card_this_file_was_built_from` is the
+    # check.
+    if not is_commit_hash(fresh["generated_from"]["git_rev"]):
+        fresh["generated_from"]["git_rev"] = committed_stats["generated_from"]["git_rev"]
+    # `repo.n_tests` counts test functions, not a result: it moves on every commit that adds a
+    # test, and holding it to strict equality broke CI on four of five consecutive pushes
+    # without any number the Space shows having changed. It is checked for shape and
+    # monotonicity below, not equality. `repo.n_decisions` had the same allowance and the page
+    # read "96 logged decisions" beside a log of 100; a decision entry is a deliberate edit, so
+    # that one is strict (`test_n_decisions_equals_the_decision_log`). Every result-derived
+    # field (ppi, published, runs, generated_from) is strict.
     # Copy before popping: `committed_stats` is module-scoped, so popping from it would
     # empty the key for every later test in this file.
     committed = dict(committed_stats)
@@ -138,12 +151,153 @@ def test_committed_stats_equal_a_fresh_build(
     committed_repo = committed.pop("repo")
     assert fresh == committed
     assert set(fresh_repo) == set(committed_repo) == {"n_tests", "n_decisions"}
-    for key in ("n_tests", "n_decisions"):
-        assert isinstance(fresh_repo[key], int) and fresh_repo[key] > 0
-        assert committed_repo[key] <= fresh_repo[key], (
-            f"committed repo.{key}={committed_repo[key]} exceeds a fresh count of "
-            f"{fresh_repo[key]}: tests or decisions were removed; rerun `make space-data`"
-        )
+    assert isinstance(fresh_repo["n_tests"], int) and fresh_repo["n_tests"] > 0
+    assert committed_repo["n_tests"] <= fresh_repo["n_tests"], (
+        f"committed repo.n_tests={committed_repo['n_tests']} exceeds a fresh count of "
+        f"{fresh_repo['n_tests']}: tests were removed; rerun `make space-data`"
+    )
+
+
+def test_n_decisions_equals_the_decision_log(committed_stats: dict[str, Any]) -> None:
+    """The footer prints this number as "N logged decisions"."""
+    text = (_ROOT / "docs" / "DECISIONS.md").read_text()
+    n = count_decisions(text)
+    highest = max(int(m) for m in re.findall(r"^## D(\d+)\b", text, flags=re.MULTILINE))
+    assert n == highest
+    assert committed_stats["repo"]["n_decisions"] == n, (
+        f"stats.json says {committed_stats['repo']['n_decisions']} decisions, docs/DECISIONS.md "
+        f"logs {n}; rerun `make space-data`"
+    )
+
+
+def test_count_decisions_rejects_a_repeated_or_skipped_entry() -> None:
+    def log(*ids: int) -> str:
+        return "# Decisions\n" + "".join(f"\n## D{i:03d} — entry\n\nbody mentioning D{i + 50:03d}\n" for i in ids)
+
+    assert count_decisions(log(1, 2, 3)) == 3
+    assert count_decisions("no entries") == 0
+    with pytest.raises(ValueError, match="repeated \\[2\\]"):
+        count_decisions(log(1, 2, 2))
+    with pytest.raises(ValueError, match="missing \\[2\\]"):
+        count_decisions(log(1, 3))
+
+
+def _git(*args: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(["git", *args], capture_output=True, text=True, cwd=_ROOT)
+
+
+def test_git_rev_names_a_commit_holding_the_card_this_file_was_built_from(
+    committed_stats: dict[str, Any],
+) -> None:
+    """`generated_from` pairs a card digest with a commit. They have to be the same card.
+
+    The committed file once named `6a55b81` beside the digest of the card committed in
+    `ef25c89`: `git log -1 -- MEASUREMENT_CARD.json` was asked while the new card was still
+    uncommitted, and the test substituted the committed hash before comparing, so nothing saw
+    it. Commit the card first; rerun `make space-data`; commit that second.
+    """
+    generated = committed_stats["generated_from"]
+    rev = generated["git_rev"]
+    assert is_commit_hash(rev), (
+        f"git_rev is {rev!r}, not a commit: stats.json was built with the card uncommitted or "
+        "without git history. Rerun `make space-data` in a full clone after committing the card."
+    )
+    try:
+        in_git = _git("rev-parse", "--git-dir").returncode == 0
+    except OSError:
+        in_git = False
+    if not in_git:
+        pytest.skip("not a git checkout")
+    if _git("cat-file", "-e", f"{rev}^{{commit}}").returncode != 0:
+        if _git("rev-parse", "--is-shallow-repository").stdout.strip() == "true":
+            pytest.skip(f"shallow clone: {rev[:12]} is beyond the fetched history")
+        pytest.fail(f"git_rev {rev} is not a commit in this repository")
+    assert _git("merge-base", "--is-ancestor", rev, "HEAD").returncode == 0, (
+        f"git_rev {rev} is not an ancestor of HEAD: it was amended or rebased away"
+    )
+    shown = _git("show", f"{rev}:MEASUREMENT_CARD.json")
+    assert shown.returncode == 0, f"{rev} has no MEASUREMENT_CARD.json"
+    assert json.loads(shown.stdout)["content_digest"] == generated["card_digest"], (
+        f"the card in {rev[:12]} is not the card stats.json was built from"
+    )
+    touched = _git("diff-tree", "--no-commit-id", "--name-only", "-r", "--root", rev).stdout.split()
+    assert "MEASUREMENT_CARD.json" in touched, f"{rev[:12]} did not change the card"
+
+
+def test_card_rev_is_a_word_not_a_stale_hash_when_no_commit_can_be_named(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    calls: dict[tuple[str, ...], str | None] = {
+        ("rev-parse", "--git-dir"): ".git\n",
+        ("rev-parse", "--is-shallow-repository"): "false\n",
+        ("status", "--porcelain", "--", "MEASUREMENT_CARD.json"): "",
+        ("log", "-1", "--format=%H", "--", "MEASUREMENT_CARD.json"): "a" * 40 + "\n",
+    }
+    monkeypatch.setattr(export_space_data, "_git", lambda *args: calls[args])
+    assert export_space_data._card_rev() == "a" * 40
+
+    # The card is edited (or staged) and not committed: the last commit is not its commit.
+    calls[("status", "--porcelain", "--", "MEASUREMENT_CARD.json")] = " M MEASUREMENT_CARD.json\n"
+    assert export_space_data._card_rev() == REV_UNCOMMITTED
+    calls[("status", "--porcelain", "--", "MEASUREMENT_CARD.json")] = ""
+
+    # A shallow clone: `git log -- <path>` would name the graft commit.
+    calls[("rev-parse", "--is-shallow-repository")] = "true\n"
+    assert export_space_data._card_rev() == REV_UNKNOWN
+    calls[("rev-parse", "--is-shallow-repository")] = "false\n"
+
+    # No git at all.
+    calls[("rev-parse", "--git-dir")] = None
+    assert export_space_data._card_rev() == REV_UNKNOWN
+
+
+def test_a_rebuild_without_history_keeps_the_hash_only_for_the_same_card(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    good = "b" * 40
+    previous = {"generated_from": {"card_digest": "sha256:same", "git_rev": good}}
+    resolve = export_space_data.resolve_card_rev
+
+    monkeypatch.setattr(export_space_data, "_card_rev", lambda: REV_UNKNOWN)
+    assert resolve("sha256:same", previous) == good
+    assert resolve("sha256:other", previous) == REV_UNKNOWN
+    assert resolve("sha256:same", None) == REV_UNKNOWN
+    assert resolve("sha256:same", {"generated_from": {"card_digest": "sha256:same", "git_rev": "unknown"}}) == REV_UNKNOWN
+
+    # An uncommitted card never inherits a hash, even when the digest did not move.
+    monkeypatch.setattr(export_space_data, "_card_rev", lambda: REV_UNCOMMITTED)
+    assert resolve("sha256:same", previous) == REV_UNCOMMITTED
+
+    # A real hash always wins over what was on disk.
+    monkeypatch.setattr(export_space_data, "_card_rev", lambda: "c" * 40)
+    assert resolve("sha256:same", previous) == "c" * 40
+
+
+def test_stats_only_rewrites_stats_and_never_frames(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, committed_stats: dict[str, Any]
+) -> None:
+    """`--stats-only` reproduces the committed stats.json byte for byte from the committed
+    frames.json, twice, without scanning a parquet or touching frames.json."""
+    frames_bytes = (_OUT / "frames.json").read_bytes()
+    (tmp_path / "frames.json").write_bytes(frames_bytes)
+    (tmp_path / "stats.json").write_bytes((_OUT / "stats.json").read_bytes())
+    monkeypatch.setattr(export_space_data, "_OUT_DIR", tmp_path)
+
+    def no_scan() -> None:
+        raise AssertionError("--stats-only must not scan the parquets")
+
+    monkeypatch.setattr(export_space_data, "load_parquet_index", no_scan)
+    # Pin the two fields that describe the checkout, not the data, to the committed values.
+    monkeypatch.setattr(export_space_data, "_card_rev", lambda: committed_stats["generated_from"]["git_rev"])
+    monkeypatch.setattr(export_space_data, "_repo_counts", lambda: dict(committed_stats["repo"]))
+
+    assert export_space_data.main(["--stats-only"]) == 0
+    first = (tmp_path / "stats.json").read_bytes()
+    assert export_space_data.main(["--stats-only"]) == 0
+    assert (tmp_path / "stats.json").read_bytes() == first
+    assert first == (_OUT / "stats.json").read_bytes(), "stats.json is stale; rerun `make space-data`"
+    assert (tmp_path / "frames.json").read_bytes() == frames_bytes
+    assert export_space_data.main(["--frames-only"]) == 2
 
 
 def test_ppi_equals_wave4_and_the_card(

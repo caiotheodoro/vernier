@@ -7,6 +7,14 @@ is a no-op diff (`tests/test_export_space_data.py` asserts the committed output 
 build, and that every figure equals `MEASUREMENT_CARD.json`'s / `data/wave4_analysis.json`'s --
 the same rule as `tests/test_emit_card.py`, AGENTS.md rule 2).
 
+Two fields describe the repository rather than a result, and each has its own rule.
+`generated_from.git_rev` is the commit that last changed the card this file was built from
+(`_card_rev`, `resolve_card_rev`): it can only be written after that commit exists, so the card
+is committed first and this script is rerun and committed second, never both in one commit.
+`repo.n_decisions` is the number of `docs/DECISIONS.md` entries and is held to equality with
+the file; `repo.n_tests` moves with every test added and is held to "not more than exist".
+`--stats-only` rebuilds `stats.json` alone, from the committed `frames.json`.
+
 **This script writes no image bytes** (`docs/ETHICS.md` section 4; the 24 frames the Space
 ships are packed by `scripts/export_space_thumbnails.py`, D073): `frames.json` carries identifiers,
 labels and one integer per frame -- `row`, the frame's offset in the datasets-server `train`
@@ -36,6 +44,7 @@ import re
 import statistics
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 from typing import Any, Literal, TypedDict
 
@@ -801,31 +810,100 @@ def _provenance() -> dict[str, dict[str, str]]:
     }
 
 
+def count_decisions(text: str) -> int:
+    """How many entries `docs/DECISIONS.md` logs: its `## D<nnn>` headings.
+
+    The entries are numbered D001..D<n> with no gap and no repeat, so the count is also the
+    highest id. Both are checked: a duplicated or skipped heading would otherwise put a number
+    on the Space's footer that is not the number of decisions.
+    """
+    ids = [int(m) for m in re.findall(r"^## D(\d+)\b", text, flags=re.MULTILINE)]
+    if sorted(ids) != list(range(1, len(ids) + 1)):
+        repeated = sorted(i for i, n in Counter(ids).items() if n > 1)
+        missing = sorted(set(range(1, max(ids, default=0) + 1)) - set(ids))
+        raise ValueError(
+            f"docs/DECISIONS.md headings are not D001..D{len(ids):03d}: "
+            f"repeated {repeated}, missing {missing}"
+        )
+    return len(ids)
+
+
 def _repo_counts() -> dict[str, int]:
     n_tests = 0
     # rglob, not glob: tests/{agreement,calibration,distil,estimation}/ hold 97 more tests
     # that a non-recursive scan silently dropped, so the footer under-reported for months.
     for path in sorted(_TESTS_ROOT.rglob("test_*.py")):
         n_tests += len(re.findall(r"^def test_", path.read_text(), flags=re.MULTILINE))
-    n_decisions = len(re.findall(r"^## D\d+", _DECISIONS_PATH.read_text(), flags=re.MULTILINE))
-    return {"n_tests": n_tests, "n_decisions": n_decisions}
+    return {"n_tests": n_tests, "n_decisions": count_decisions(_DECISIONS_PATH.read_text())}
+
+
+_CARD_NAME = "MEASUREMENT_CARD.json"
+# What `git_rev` holds when no commit can be named, and why.
+REV_UNKNOWN = "unknown"  # not a git checkout, or a shallow one whose history stops short
+REV_UNCOMMITTED = "uncommitted"  # the card on disk is not the card in HEAD
+_HEX40 = re.compile(r"[0-9a-f]{40}")
+
+
+def is_commit_hash(rev: object) -> bool:
+    return isinstance(rev, str) and _HEX40.fullmatch(rev) is not None
+
+
+def _git(*args: str) -> str | None:
+    """stdout of `git <args>` at the repository root, or None if git is absent or fails."""
+    try:
+        done = subprocess.run(["git", *args], cwd=_ROOT, capture_output=True, text=True, check=True)
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return done.stdout
 
 
 def _card_rev() -> str:
-    try:
-        rev = subprocess.run(
-            ["git", "log", "-1", "--format=%H", "--", "MEASUREMENT_CARD.json"],
-            cwd=_ROOT,
-            capture_output=True,
-            text=True,
-            check=True,
-        ).stdout.strip()
-    except (OSError, subprocess.CalledProcessError):
-        return "unknown"
-    return rev or "unknown"
+    """The commit that last changed `MEASUREMENT_CARD.json`, when that can be said truthfully.
+
+    `git log -1 -- <card>` answers a different question in two situations, and in both this
+    returns a word instead of a hash:
+
+    - the card on disk differs from HEAD's (staged or not). `git log` would name the commit
+      before the edit, which does not contain the card `card_digest` describes. This is how
+      the committed file came to name `6a55b81` while carrying the digest of the card
+      committed in `ef25c89`: stats and card were regenerated together and committed together.
+      -> `REV_UNCOMMITTED`. Commit the card, then rerun `make space-data`.
+    - the clone is shallow. History stops at the graft, so `git log` names the graft commit
+      whether or not it touched the card. -> `REV_UNKNOWN`.
+    """
+    if _git("rev-parse", "--git-dir") is None:
+        return REV_UNKNOWN
+    if (_git("rev-parse", "--is-shallow-repository") or "").strip() != "false":
+        return REV_UNKNOWN
+    dirty = _git("status", "--porcelain", "--", _CARD_NAME)
+    if dirty is None:
+        return REV_UNKNOWN
+    if dirty.strip():
+        return REV_UNCOMMITTED
+    rev = (_git("log", "-1", "--format=%H", "--", _CARD_NAME) or "").strip()
+    return rev if is_commit_hash(rev) else REV_UNKNOWN
 
 
-def build_stats(frames: list[dict[str, Any]]) -> dict[str, Any]:
+def resolve_card_rev(card_digest: str, previous: dict[str, Any] | None) -> str:
+    """`git_rev` for a stats file built from the card with `card_digest`.
+
+    A hash from `_card_rev()` is used as is. When none can be named here (shallow clone, no
+    git) and the stats file already on disk was built from this same card, its hash is kept:
+    a rebuild in CI's shallow checkout must not replace a correct commit with `unknown`. An
+    uncommitted card never keeps the old hash -- the old hash is not that card's commit.
+    """
+    rev = _card_rev()
+    if is_commit_hash(rev) or rev == REV_UNCOMMITTED or previous is None:
+        return rev
+    prior = previous.get("generated_from", {})
+    if prior.get("card_digest") == card_digest and is_commit_hash(prior.get("git_rev")):
+        return str(prior["git_rev"])
+    return rev
+
+
+def build_stats(frames: list[dict[str, Any]], previous: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Every number the Space shows. `previous` is the stats file being replaced, if any; it is
+    consulted for one thing only, `resolve_card_rev`."""
     wave4 = json.loads(_WAVE4_PATH.read_text())
     e2 = json.loads(_E2_PATH.read_text())
     e5 = json.loads(_E5_PATH.read_text())
@@ -837,7 +915,7 @@ def build_stats(frames: list[dict[str, Any]]) -> dict[str, Any]:
     return {
         "generated_from": {
             "card_digest": card["content_digest"],
-            "git_rev": _card_rev(),
+            "git_rev": resolve_card_rev(card["content_digest"], previous),
             "judge": _JUDGE,
             "judge_rev": next(iter(_load_judged("G200-ego"))).judge_rev,
             "prompt_variant": _VARIANT,
@@ -877,16 +955,47 @@ def _dump(path: Path, payload: object) -> None:
     path.write_text(json.dumps(payload, indent=1, sort_keys=True, ensure_ascii=False) + "\n")
 
 
-def main() -> int:
-    index = load_parquet_index()
-    frames = build_frames(index)
-    stats = build_stats(frames)
+def _previous_stats() -> dict[str, Any] | None:
+    path = _OUT_DIR / "stats.json"
+    if not path.is_file():
+        return None
+    try:
+        payload = json.loads(path.read_text())
+    except json.JSONDecodeError:
+        return None
+    return payload if isinstance(payload, dict) else None
+
+
+def main(argv: list[str] | None = None) -> int:
+    """`--stats-only` rebuilds `stats.json` from the committed `frames.json` and leaves
+    `frames.json` alone: no parquet scan, so it runs anywhere and cannot degrade the grid."""
+    args = sys.argv[1:] if argv is None else argv
+    unknown = [a for a in args if a != "--stats-only"]
+    if unknown:
+        print(f"usage: export_space_data.py [--stats-only] (unrecognised: {' '.join(unknown)})", file=sys.stderr)
+        return 2
+    stats_only = "--stats-only" in args
     _OUT_DIR.mkdir(parents=True, exist_ok=True)
-    _dump(_OUT_DIR / "frames.json", frames)
+    if stats_only:
+        frames: list[dict[str, Any]] = json.loads((_OUT_DIR / "frames.json").read_text())
+    else:
+        index = load_parquet_index()
+        frames = build_frames(index)
+    stats = build_stats(frames, _previous_stats())
+    if not stats_only:
+        _dump(_OUT_DIR / "frames.json", frames)
+        source = "parquet scan" if index is not None else "membership frame_index FALLBACK (g is null)"
+        print(f"wrote {_OUT_DIR / 'frames.json'} ({len(frames)} frames, row from {source})")
     _dump(_OUT_DIR / "stats.json", stats)
-    source = "parquet scan" if index is not None else "membership frame_index FALLBACK (g is null)"
-    print(f"wrote {_OUT_DIR / 'frames.json'} ({len(frames)} frames, row from {source})")
     print(f"wrote {_OUT_DIR / 'stats.json'} (corpora {stats['corpora']})")
+    rev = stats["generated_from"]["git_rev"]
+    if not is_commit_hash(rev):
+        why = (
+            f"{_CARD_NAME} differs from HEAD; commit it, then rerun `make space-data`"
+            if rev == REV_UNCOMMITTED
+            else "no git history to read the card's commit from (not a checkout, or a shallow clone)"
+        )
+        print(f"NOTICE: generated_from.git_rev is '{rev}': {why}.", file=sys.stderr)
     return 0
 
 
