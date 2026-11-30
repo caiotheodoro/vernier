@@ -11,7 +11,7 @@
         domain-bias distil calibrate probe card validate privacy-gate \
         test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures margin paper paper-tables install-hooks \
         cluster-posthoc inter-rater-v2 \
-        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic ci-provenance net-overcall h6-diagnostics check-reproduction setup
+        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata
 
 NOT_YET = @echo "not yet implemented -- see docs/HANDOFF.md for which wave lands this" >&2 && exit 1
 PASS ?= primary
@@ -144,13 +144,19 @@ hf-dataset:    ## Build the Hugging Face dataset release under hf/dataset/ from 
 hf-model:      ## Build the Hugging Face model release (rung-1 probe + card) under hf/model/.
 	python3 scripts/export_hf_model.py
 
+availability:  ## NETWORK, read-only: observe what is deposited/tagged/served and rewrite docs/AVAILABILITY.{json,md} (D106). Not part of validate.
+	python3 scripts/check_availability.py
+
+check-release-metadata:  ## Offline (D106): CITATION.cff, .zenodo.json, the paper, the release docs and docs/AVAILABILITY.json agree; reproduction commands are real targets.
+	python3 scripts/check_release_metadata.py
+
 release:       ## Build the deterministic public bundles + RELEASE_INDEX.json + SHA256SUMS under release/dist/. Uploads nothing (docs/RELEASE.md).
 	python3 scripts/build_release.py
 
 release-verify: ## Re-hash release/dist/ against its own index and checksums.
 	python3 scripts/build_release.py --verify release/dist
 
-validate: privacy-gate secret-scan check-frozen release-hygiene test typecheck fixtures check-stale-prose check-prose-figures coverage-accounting check-deterministic check-reproduction  ## All gates: structure, no placeholders, internal consistency, privacy, secrets, freeze, no stale design language, reproducible artifacts.
+validate: privacy-gate secret-scan check-frozen release-hygiene test typecheck fixtures check-stale-prose check-prose-figures coverage-accounting check-release-metadata check-deterministic check-reproduction  ## All gates: structure, no placeholders, internal consistency, privacy, secrets, freeze, no stale design language, reproducible artifacts.
 
 # docs/PRIVACY-CI.md describes each of the five gates below, what it cannot see, and how CI
 # runs the history-wide forms.

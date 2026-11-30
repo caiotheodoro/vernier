@@ -28,6 +28,11 @@ transfer probe (see docs/HANDOFF.md).
 The writeup, with the argument, the charts and what broke while auditing this project's own
 claims: https://caio.theodoro.dev/blog/vernier-judge-errors-run-one-way
 
+Release state: the paper source in this repository is paper-v2.1, which is not deposited; the
+Zenodo DOI 10.5281/zenodo.24481860 is paper-v2.0. docs/AVAILABILITY.md is the dated,
+generated record of what is deposited, tagged and served, and of which Hugging Face files
+differ from this repository. Do not cite a figure from the Hub copy without checking it there.
+
 Start at README.md. Then docs/PRE-REGISTRATION.md (what is committed before any result
 is seen), docs/RUBRIC.md (the annotation rules Build AI's prompt leaves undefined), and
 docs/COVERAGE.md (what this does not measure).

@@ -19,7 +19,7 @@ open, on two blockers the raw-corpus adapter did not touch.
 v2.0's (D096). H7's manipulation calibration figure is retracted (D097), the intra-rater
 statistics drop the retest-before-primary pair (D098), and cluster sizing counts the gold
 sample's own clustering (D099). A second registration, `docs/PREREG-V2.md` (revision 2.0.0,
-tag `prereg-v2`), is frozen: R2-G1 (inter-rater AC1 at or above 0.70 on both tasks), R2-G2
+tag `prereg-v2`, which `docs/AVAILABILITY.md` did not find on GitHub), is frozen: R2-G1 (inter-rater AC1 at or above 0.70 on both tasks), R2-G2
 (error direction against the second rater and against consensus), M-V2 (the confirmatory
 manipulation margin at 120 gold frames per arm). No second-rater label exists, so none has
 a verdict; `scripts/inter_rater_v2.py` reports `not_evaluated`.
@@ -85,8 +85,9 @@ Written down now, before it can be softened by results:
   reliability, not a measure of it.
 - **MPJPE is not checkable.** Half of Build AI's advertised SLA needs pose annotations the
   public release does not ship. `docs/COVERAGE.md` states the uncovered half.
-- **There is no public `builddotai/Egocentric-1M`.** The Hub returns 404 and the org hosts
-  four datasets. Everything runs on the 10K/100K releases, and every claim names which
+- **There is no public `builddotai/Egocentric-1M`.** It is not among the datasets the vendor's
+  org lists publicly; `docs/AVAILABILITY.md` records the listing and the anonymous status,
+  which does not tell an absent repository from a private one. Everything runs on the 10K/100K releases, and every claim names which
   release it was measured on. `docs/UPSTREAM-FINDINGS.md` F6.
 
 ## Order of work
