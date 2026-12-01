@@ -30,6 +30,26 @@ lands harder, not softer.
 
 **Status: unmitigated.** It is a real limitation and stays on the front page of any writeup.
 
+**Unmitigated, and now measured for the claims that lean on it most (D140).** The only second
+reading this project holds of frames a judge disputes is the same rater's blind review pass
+(D075/D077), which D080 declined to fold into any number. Declining to fold it had also meant
+never computing what the direction-of-error tests read under it.
+`data/rater_review_sensitivity_posthoc.json` (`make rater-review-sensitivity`) does that, as a
+sensitivity only, and gives each pooled test the number of over-call frames on which the rater
+would have to be wrong for it to stop clearing its level. The attack lands on the paired tests
+of net over-calling (D103): the open judge's manipulation reading does not survive the review
+labels (`summary.cells_where_net_overcall_reading_changes`), and the least robust paired
+reading rests on very few frames
+(`summary.min_mcnemar_reversals_to_lose_alpha_among_significant_pooled_cells`). It lands less
+on the Fisher tests of error rates, which need most of their over-call frames reversed
+(`summary.min_fisher_reversals_to_lose_alpha_pooled`). It also breaks a sentence of this
+project's own: D080 said folding the review "can only move human gold toward the judge", and
+the review moved some labels away from a judge and created an over-call on ≥1 hand
+(`review_pass`, `summary.n_new_overcalls_from_review`). Still open: the review labels are the
+same rater's, on a set selected by disagreement with one judge and confined to the first
+batch; most of the vendor's ≥1-hand over-call frames were never re-read; nothing here stands
+in for a second rater.
+
 ## A2 — The rater is anchored on the thing being audited
 
 **Attack.** `RUBRIC.md` was written after reading Build AI's prompt. The rubric's nine
