@@ -1,0 +1,245 @@
+"""The committed CI reports are held to the run record, to their commits and to the tolerances.
+
+`scripts/check_ci_observations.py`, `docs/DECISIONS.md` D130. Each test builds the smallest
+repository that has the property and shows the gate naming it; the last ones run the gate on
+this repository.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+_REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(_REPO / "scripts"))
+
+import check_ci_observations as cio  # noqa: E402
+
+_RUN = "77"
+_SOURCE = "FEATURE_ABS_TOL = {feature}\nPROBA_ABS_TOL = {proba}\nREPLAY_ABS_TOL = 1e-9\n"
+
+
+def _git(root: Path, *args: str) -> str:
+    env = {
+        **os.environ,
+        "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.invalid",
+        "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@example.invalid",
+        "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_SYSTEM": os.devnull,
+    }
+    return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True, check=True, env=env).stdout
+
+
+def _write(path: Path, value: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(value if isinstance(value, str) else json.dumps(value))
+
+
+def _block(diff: float, changed: int = 0) -> dict[str, Any]:
+    return {"n": 3, "n_class_changed": changed, "max_abs_confidence_diff": diff}
+
+
+def _build(
+    root: Path,
+    *,
+    feature_tol: str = "5e-4",
+    proba_tol: str = "2e-4",
+    feature_diff: float = 5e-5,
+    fresh_diff: float = 2e-5,
+    replay_diff: float = 3e-15,
+) -> str:
+    """A repository with one artifact, one validated commit, and that run's three reports."""
+    _git(root, "init", "-q", "-b", "main")
+    _write(root / "data" / "artifact.json", '{"x": 1}\n')
+    _write(root / cio.TOLERANCE_SOURCE, _SOURCE.format(feature=feature_tol, proba=proba_tol))
+    _git(root, "add", "-A")
+    _git(root, "commit", "-q", "-m", "validated")
+    commit = _git(root, "rev-parse", "HEAD").strip()
+    env = {"github_run_id": _RUN, "github_sha": commit, "cpu": {"model_name": "cpu-a"}}
+    directory = root / cio.RUNS_DIR / _RUN
+    _write(directory / cio.PROVENANCE, {
+        "git": {"commit": commit},
+        "artifacts": {"data/artifact.json": hashlib.sha256(b'{"x": 1}\n').hexdigest()},
+    })
+    _write(directory / cio.REEXTRACTION, {
+        "environment": env,
+        "features": {"max_abs_diff": feature_diff},
+        "predictions_from_frozen_features": {"gold": _block(replay_diff)},
+        "predictions_from_fresh_features": {"gold": _block(fresh_diff)},
+    })
+    _write(directory / cio.REPLAY, {"environment": env, "predictions_from_frozen_features": {"gold": _block(replay_diff)}})
+    _write(root / cio.SNAPSHOT, {"branches": {"main": {"runs": [{"id": int(_RUN), "head_sha": commit, "conclusion": "success"}]}}})
+    return commit
+
+
+def _findings(root: Path) -> list[str]:
+    return cio.check(root)[0]
+
+
+def test_a_consistent_record_passes_and_says_what_it_measured(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    _build(tmp_path)
+    assert cio.main(["--root", str(tmp_path)]) == 0
+    out = capsys.readouterr().out
+    assert "recorded conclusion success; runner CPU cpu-a; artifact digests 1 of 1 match" in out
+    assert "FEATURE_ABS_TOL = 0.0005; largest committed runner measurement 5.000e-05 (1 value(s)); ratio 10" in out
+
+
+def test_a_report_of_a_run_github_was_not_seen_to_have_is_refused(tmp_path: Path) -> None:
+    _build(tmp_path)
+    _write(tmp_path / cio.SNAPSHOT, {"branches": {}})
+    assert any("not in docs/CI-RUNS.json" in f for f in _findings(tmp_path))
+    (tmp_path / cio.SNAPSHOT).unlink()
+    assert any("not in docs/CI-RUNS.json" in f for f in _findings(tmp_path))
+
+
+def test_a_run_recorded_only_as_the_run_of_a_branch_head_counts(tmp_path: Path) -> None:
+    commit = _build(tmp_path)
+    _write(tmp_path / cio.SNAPSHOT, {"branches": {}, "remote_heads": {"heads": [
+        {"branch": "main", "head_sha": commit, "runs_for_head": [{"id": int(_RUN), "conclusion": "success"}]}]}})
+    assert _findings(tmp_path) == []
+
+
+def test_reports_filed_under_another_commit_than_the_run_s_are_refused(tmp_path: Path) -> None:
+    commit = _build(tmp_path)
+    _write(tmp_path / cio.SNAPSHOT, {"branches": {"main": {"runs": [{"id": int(_RUN), "head_sha": "0" * 40, "conclusion": "success"}]}}})
+    assert any(f"its provenance record names {commit[:12]}" in f for f in _findings(tmp_path))
+
+
+def test_a_report_copied_from_another_run_is_refused(tmp_path: Path) -> None:
+    _build(tmp_path)
+    path = tmp_path / cio.RUNS_DIR / _RUN / cio.REPLAY
+    report = json.loads(path.read_text())
+    report["environment"]["github_run_id"] = "78"
+    _write(path, report)
+    assert any(f"{cio.REPLAY} names run 78" in f for f in _findings(tmp_path))
+
+
+def test_a_digest_that_is_not_the_commit_s_is_refused(tmp_path: Path) -> None:
+    _build(tmp_path)
+    path = tmp_path / cio.RUNS_DIR / _RUN / cio.PROVENANCE
+    record = json.loads(path.read_text())
+    record["artifacts"]["data/artifact.json"] = "0" * 64
+    record["artifacts"]["data/never-committed.json"] = "0" * 64
+    _write(path, record)
+    findings = _findings(tmp_path)
+    assert any("data/artifact.json at" in f and "does not have the digest the run recorded" in f for f in findings)
+    assert any("data/never-committed.json is in the provenance record and not in commit" in f for f in findings)
+
+
+def test_the_digests_are_the_commit_s_not_the_work_tree_s(tmp_path: Path) -> None:
+    _build(tmp_path)
+    _write(tmp_path / "data" / "artifact.json", '{"x": 2}\n')
+    _git(tmp_path, "commit", "-q", "-am", "the artifact moved on after the run")
+    assert _findings(tmp_path) == []
+
+
+def test_a_commit_missing_from_a_full_clone_is_refused(tmp_path: Path) -> None:
+    _build(tmp_path)
+    path = tmp_path / cio.RUNS_DIR / _RUN / cio.PROVENANCE
+    record = json.loads(path.read_text())
+    record["git"]["commit"] = "1" * 40
+    _write(path, record)
+    assert any("is not in this clone, though the clone has full history" in f for f in _findings(tmp_path))
+
+
+def test_without_git_history_the_digest_check_is_reported_as_not_run(tmp_path: Path) -> None:
+    source = tmp_path / "source"
+    source.mkdir()
+    _build(source)
+    exported = tmp_path / "exported"
+    subprocess.run(["cp", "-r", str(source), str(exported)], check=True)
+    subprocess.run(["rm", "-rf", str(exported / ".git")], check=True)
+    findings, notes = cio.check(exported)
+    assert findings == []
+    assert any("artifact digests NOT checked against their commits" in n for n in notes)
+    assert any("artifact digests not checked" in n for n in notes)
+
+
+@pytest.mark.parametrize(
+    ("kwargs", "expected"),
+    [
+        # Loosened with no measurement behind it.
+        ({"feature_tol": "1e-3"}, "FEATURE_ABS_TOL = 0.001 is 20.00x the largest runner measurement 5.000e-05, over 10x"),
+        ({"proba_tol": "1e-3"}, "PROBA_ABS_TOL = 0.001 is 50.00x the largest runner measurement 2.000e-05, over 10x"),
+        # A measurement that has come too near the tolerance.
+        ({"feature_diff": 4e-4}, "FEATURE_ABS_TOL = 0.0005 is 1.25x the largest runner measurement 4.000e-04, under 2x"),
+        ({"fresh_diff": 1.5e-4}, "PROBA_ABS_TOL = 0.0002 is 1.33x the largest runner measurement 1.500e-04, under 2x"),
+        # D129's reopening condition.
+        ({"replay_diff": 2e-11}, "within 0.01 of REPLAY_ABS_TOL = 1e-09: D129 is to be reopened, not the bound raised"),
+    ],
+)
+def test_a_tolerance_the_measurements_do_not_support_is_named(tmp_path: Path, kwargs: dict[str, Any], expected: str) -> None:
+    _build(tmp_path, **kwargs)
+    assert any(expected in f for f in _findings(tmp_path)), _findings(tmp_path)
+
+
+def test_a_kept_drift_report_counts_as_a_confidence_measurement(tmp_path: Path) -> None:
+    _build(tmp_path)
+    _write(tmp_path / cio.DRIFT_DIR / "ci-run-5-drift.json", {"files": {"data/p.json": {"size": {"largest_float_difference": 1.5e-4}}}})
+    assert any("PROBA_ABS_TOL = 0.0002 is 1.33x" in f for f in _findings(tmp_path))
+
+
+def test_a_changed_class_in_any_report_is_refused(tmp_path: Path) -> None:
+    _build(tmp_path)
+    path = tmp_path / cio.RUNS_DIR / _RUN / cio.REEXTRACTION
+    report = json.loads(path.read_text())
+    report["predictions_from_fresh_features"]["gold"]["n_class_changed"] = 1
+    _write(path, report)
+    assert any("1 predicted class(es) changed in gold" in f for f in _findings(tmp_path))
+
+
+def test_no_committed_run_and_a_stray_file_are_refused(tmp_path: Path) -> None:
+    _build(tmp_path)
+    _write(tmp_path / cio.RUNS_DIR / _RUN / "notes.txt", "typed by hand")
+    assert any("unexpected file(s) notes.txt" in f for f in _findings(tmp_path))
+    subprocess.run(["rm", "-rf", str(tmp_path / cio.RUNS_DIR)], check=True)
+    assert any("holds no run" in f for f in _findings(tmp_path))
+
+
+def test_a_tolerance_that_is_no_longer_a_literal_fails_closed(tmp_path: Path) -> None:
+    _build(tmp_path)
+    _write(tmp_path / cio.TOLERANCE_SOURCE, "PROBA_ABS_TOL = 2e-4\nREPLAY_ABS_TOL = 1e-9\n")
+    with pytest.raises(ValueError, match="FEATURE_ABS_TOL"):
+        cio.check(tmp_path)
+
+
+# --- this repository ------------------------------------------------------------------------------
+
+
+def test_this_repository_s_committed_reports_pass() -> None:
+    findings, _ = cio.check(_REPO)
+    assert findings == []
+
+
+def test_the_gate_reads_the_tolerances_the_reextraction_check_uses() -> None:
+    import check_dinov2_reextraction as rex
+
+    assert cio.tolerances(_REPO) == {
+        "FEATURE_ABS_TOL": rex.FEATURE_ABS_TOL,
+        "PROBA_ABS_TOL": rex.PROBA_ABS_TOL,
+        "REPLAY_ABS_TOL": rex.REPLAY_ABS_TOL,
+    }
+
+
+def test_the_committed_reports_are_the_bytes_the_runs_uploaded_for_a_passing_run() -> None:
+    """A run recorded as `success` whose re-extraction report does not say `pass` is not that run's."""
+    runs = cio.observed_runs(json.loads((_REPO / cio.SNAPSHOT).read_text()))
+    directories = sorted(p for p in (_REPO / cio.RUNS_DIR).iterdir() if p.is_dir())
+    assert directories
+    for directory in directories:
+        report = json.loads((directory / cio.REEXTRACTION).read_text())
+        if runs[directory.name]["conclusion"] == "success":
+            assert report["verdict"] == "pass" and report["failures"] == []
+
+
+def test_makefile_wires_the_gate_into_validate() -> None:
+    makefile = (_REPO / "Makefile").read_text()
+    validate = next(line for line in makefile.splitlines() if line.startswith("validate:"))
+    assert " check-ci-observations" in validate
+    assert "\tpython3 scripts/check_ci_observations.py\n" in makefile

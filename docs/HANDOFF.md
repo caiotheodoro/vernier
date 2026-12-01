@@ -165,8 +165,20 @@ current.
   deletes that branch: `docs/HISTORY-WAIVER-CLEANUP.md` has the evidence, the steps and the
   removal patch (D123).
   (2) `data/h6_a8_predictions.json` did not
-  regenerate byte for byte on GitHub's runner, though it does locally; cause not established,
-  nothing relaxed, still open. `docs/CI-COVERAGE.md` has what runs when and the limits.
+  regenerate byte for byte on GitHub's runner, though it does locally. That is no longer
+  open: D126 measured it (confidences only, no class), D127 took the backbone out of the byte
+  gate by committing the features, and D129 replaced the byte comparison of the two prediction
+  files with a numeric replay, because the probe's own arithmetic also differs across CPUs in
+  the last digits. That is a gate comparing less than it did, and D129 says so.
+  `docs/CI-COVERAGE.md` has what runs when and the limits.
+- **The third integrated branch's head has a green run, recorded with its reports (D130).**
+  `docs/CI-RUNS.md` has the runs and, for every branch of the remote, the head's run, the
+  steps a failed run failed at, and whether the head is an ancestor of the integrated head.
+  The worker branches' own runs are red and stay recorded as red; the table says which of
+  them are contained in the green head. `docs/observations/ci-runs/` holds the green run's
+  uploaded reports, and `make check-ci-observations` (in `make validate`) holds them to the
+  run record, to the digests of their commit, and to the two DINOv2 tolerances, which D130
+  reset from the runner measurements. Measured on two runner CPU models only.
 - **The integrated branch is ahead of the `paper-v2.1` tag, and its paper is not the tagged
   one (D116).** Commits after the tag change `paper/`, while the version name, the date and
   the tag stayed where they were. So three things carry the name `paper-v2.1` and are
@@ -192,7 +204,7 @@ current.
   r2-audit-export`; no decision entry of its own, recorded in D117). No label was created.
   Open for the owner: whether handing the rater sheet to the rater is inside PREREG-V2's
   "reads `docs/RUBRIC.md` and nothing else"; the runbook lists two alternatives.
-- **Decisions run D001–D129 as of 2026-12-01 (D097–D125 appended 2026-11-30, D126–D129 the day after).** D126 keeps a determinism drift on GitHub's runner as measured evidence, D127 regenerates the probe's prediction files from committed, pinned DINOv2 features (`data/dinov2_features_frozen.json`) and makes a fresh extraction a separate numeric check in CI, and D128 records the integration of the ten third-wave branches. D129 records that GitHub's runner did not return the two prediction files byte for byte even from the committed features (last-digit differences in the confidences, classes identical); the two files left the byte gate for an offline numeric replay, classes exactly and confidences within 1e-9. `FEATURE_ABS_TOL` in `scripts/check_dinov2_reextraction.py` is provisional until a runner's report resets it. D103 adds the
+- **Decisions run D001–D130 as of 2026-12-01 (D097–D125 appended 2026-11-30, D126–D130 the day after).** D126 keeps a determinism drift on GitHub's runner as measured evidence, D127 regenerates the probe's prediction files from committed, pinned DINOv2 features (`data/dinov2_features_frozen.json`) and makes a fresh extraction a separate numeric check in CI, and D128 records the integration of the ten third-wave branches. D129 records that GitHub's runner did not return the two prediction files byte for byte even from the committed features (last-digit differences in the confidences, classes identical); the two files left the byte gate for an offline numeric replay, classes exactly and confidences within 1e-9. `FEATURE_ABS_TOL` in `scripts/check_dinov2_reextraction.py` was provisional until a runner's report reset it, which D130 did. D103 adds the
   post hoc paired test of net over-calling (`data/net_overcall_posthoc.json`,
   `make net-overcall`), D104 the exploratory H6 failure diagnostics, D105 the fresh-clone
   reproduction gate, D106 the release-metadata gate and availability snapshot, and D107
