@@ -17,7 +17,6 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 import emit_card  # noqa: E402
-import render_coverage_caveat as coverage_caveat  # noqa: E402
 from emit_card import (  # noqa: E402
     _e100k_ego_claims,
     _h1_h1b_claims,
@@ -477,26 +476,8 @@ def test_ppi_claims_produce_prevalence_estimate_typed_claims_with_the_real_natur
     _write_wave4_fixture(path)
     monkeypatch.setattr(emit_card, "_WAVE4_RESULTS_PATH", path)
 
-    # D134: each statement also says how its interval covered in simulation, and the emitter
-    # refuses an interval the simulation was not run on -- which the fixture's are.
-    with pytest.raises(coverage_caveat.CaveatError, match="not the one the simulation was run on"):
-        _ppi_claims()
-    looked_up: list[tuple[str, str, float, float]] = []
-
-    def cell(corpus: str, task: str, lo: float, hi: float) -> object:
-        looked_up.append((corpus, task, lo, hi))
-        return coverage_caveat.CellCoverage(
-            corpus=corpus, task=task, level=0.95, n_gold=1, n_populations=4, replicates=1,
-            min_coverage=0.5, min_coverage_population="lower_bound",
-            max_miss_above_truth=0.25, max_miss_below_truth=0.125,
-        )  # fmt: skip
-
-    monkeypatch.setattr(coverage_caveat, "open_judge_cell", cell)
     claims, estimates = _ppi_claims()
 
-    assert [(c, t) for c, t, _, _ in looked_up] == [(e.corpus, e.task) for e in estimates]
-    assert [(lo, hi) for _, _, lo, hi in looked_up] == [(e.ppi.ci.lo, e.ppi.ci.hi) for e in estimates]
-    assert all("50.0% of the time" in c.statement and "not a measured coverage" in c.statement for c in claims)
     assert len(claims) == 2  # one per fixture domain in _write_wave4_fixture's "ppi" block
     assert len(estimates) == 2
     refs = {c.record_ref for c in claims}

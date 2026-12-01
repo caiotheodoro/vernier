@@ -257,10 +257,10 @@
   }
  },
  "generated_from": {
-  "card_digest": "sha256:24d9c40f90ad3d7c43d00227367d6d73a973f3d8575669c563b2dc6ce0ca1e20",
+  "card_digest": "sha256:d36c0ac5d583d26499b9632da89097898356569e30217c9b1e341b026783fe6b",
   "dataset": "builddotai/Egocentric-10K-Evaluation",
   "dataset_rev": "d74b7883c998dd360e3f051830fcc792a83985e6",
-  "git_rev": "6f1419cf3c73ac4aa571244f3e19bd3df3d75af6",
+  "git_rev": "ef25c89a6a938446b2e890d9b066deaeeee97df0",
   "judge": "qwen3-vl",
   "judge_rev": "Qwen/Qwen3-VL-8B-Instruct-FP8",
   "n_gold_frames": 600,
@@ -1173,15 +1173,6 @@
   "ego4d": {
    "hand_count": {
     "clustered": false,
-    "coverage_posthoc": {
-     "max_miss_above_truth": 0.070995,
-     "max_miss_below_truth": 0.027835,
-     "min_coverage": 0.91883,
-     "min_coverage_population": "plug_in",
-     "n_populations": 4,
-     "replicates": 200000,
-     "status": "post_hoc"
-    },
     "hi": 0.72187289915295,
     "judge": "qwen3-vl",
     "level": 0.95,
@@ -1197,15 +1188,6 @@
    },
    "manipulation": {
     "clustered": false,
-    "coverage_posthoc": {
-     "max_miss_above_truth": 0.0688,
-     "max_miss_below_truth": 0.032745,
-     "min_coverage": 0.92085,
-     "min_coverage_population": "lower_bound",
-     "n_populations": 4,
-     "replicates": 200000,
-     "status": "post_hoc"
-    },
     "hi": 0.6334748347766352,
     "judge": "qwen3-vl",
     "level": 0.95,
@@ -1223,15 +1205,6 @@
   "egocentric-10k": {
    "hand_count": {
     "clustered": false,
-    "coverage_posthoc": {
-     "max_miss_above_truth": 0.13819,
-     "max_miss_below_truth": 0.01242,
-     "min_coverage": 0.85604,
-     "min_coverage_population": "lower_bound",
-     "n_populations": 4,
-     "replicates": 200000,
-     "status": "post_hoc"
-    },
     "hi": 0.979164450677342,
     "judge": "qwen3-vl",
     "level": 0.95,
@@ -1247,15 +1220,6 @@
    },
    "manipulation": {
     "clustered": false,
-    "coverage_posthoc": {
-     "max_miss_above_truth": 0.059275,
-     "max_miss_below_truth": 0.016325,
-     "min_coverage": 0.92879,
-     "min_coverage_population": "upper_bound",
-     "n_populations": 4,
-     "replicates": 200000,
-     "status": "post_hoc"
-    },
     "hi": 0.9221183682467423,
     "judge": "qwen3-vl",
     "level": 0.95,
@@ -1273,15 +1237,6 @@
   "epic-kitchens-100": {
    "hand_count": {
     "clustered": false,
-    "coverage_posthoc": {
-     "max_miss_above_truth": 0.07531,
-     "max_miss_below_truth": 0.01507,
-     "min_coverage": 0.91574,
-     "min_coverage_population": "jeffreys",
-     "n_populations": 4,
-     "replicates": 200000,
-     "status": "post_hoc"
-    },
     "hi": 0.9557403891157192,
     "judge": "qwen3-vl",
     "level": 0.95,
@@ -1297,15 +1252,6 @@
    },
    "manipulation": {
     "clustered": false,
-    "coverage_posthoc": {
-     "max_miss_above_truth": 0.05533,
-     "max_miss_below_truth": 0.01832,
-     "min_coverage": 0.92872,
-     "min_coverage_population": "jeffreys",
-     "n_populations": 4,
-     "replicates": 200000,
-     "status": "post_hoc"
-    },
     "hi": 0.939734130670828,
     "judge": "qwen3-vl",
     "level": 0.95,
@@ -1395,10 +1341,6 @@
    "claim_ref": "data/wave4_analysis.json#ppi",
    "decision": "D059"
   },
-  "ppi_coverage": {
-   "claim_ref": "data/ppi_coverage_posthoc.json#prevalence",
-   "decision": "D119"
-  },
   "prompt_sweep": {
    "claim_ref": "data/e5_full_n2000.json#H3",
    "decision": "D055"
@@ -1444,7 +1386,7 @@
  },
  "repo": {
   "n_decisions": 130,
-  "n_tests": 1130
+  "n_tests": 1143
  },
  "rows_api": {
   "config": "default",
