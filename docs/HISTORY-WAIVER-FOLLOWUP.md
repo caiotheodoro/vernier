@@ -45,14 +45,14 @@ Held to the checkout, in part: what GitHub answered cannot be asked again offlin
 
 ## 3. The whole post-delete path, rehearsed
 
-Run at 2026-12-01T07:52:08Z on commit `af09baa4ce4344d408c0e4e19e9ed2c8c9e30e43` (work tree clean: yes), Python 3.11.18, by `scripts/history_waiver_followup.py rehearse-removal --validate`. A scratch bare repository stood for the remote, with 68 refs: every ref of the clone, and one more for the commit under test. A clone of it stood for the owner's. Deleted, on the scratch remote only: `hillclimb/w1/vernier-artifact-release`. The steps are the runbook's 3 to 5.
+Run at 2026-12-01T12:22:13Z on commit `15c0b505a6412796a721755991908a94f0105c53` (work tree clean: yes), Python 3.11.18, by `scripts/history_waiver_followup.py rehearse-removal --validate`. A scratch bare repository stood for the remote, with 77 refs: every ref of the clone, and one more for the commit under test. A clone of it stood for the owner's. Deleted, on the scratch remote only: `hillclimb/w1/vernier-artifact-release`. The steps are the runbook's 3 to 5.
 
 | Step | Expected | Observed | OK |
 |---|---|---|---|
 | apply-removal while the branch exists | exit 1, REFUSING, no file changed | `{"exit": 1, "changed": []}` | yes |
 | branch deleted on the scratch remote, scratch clone fetched with --prune | no ref of the clone reaches a waived blob | `[]` | yes |
 | apply-removal after the deletion | exit 0; exactly the seven files it names change | `{"exit": 0, "changed": ["docs/DECISIONS.md", "docs/HANDOFF.md", "docs/HISTORY-WAIVER-CLEANUP.json", "docs/HISTORY-WAIVER-CLEANUP.md", "docs/PRIVACY-CI.md", "docs/patches/history-waiver-removal.patch", "scripts/secret_scan.py"]}` | yes |
-| docs/DECISIONS.md | the text before is a prefix of the text after; one entry appended, numbered next | `{"appended": ["D150"]}` | yes |
+| docs/DECISIONS.md | the text before is a prefix of the text after; one entry appended, numbered next | `{"appended": ["D158"]}` | yes |
 | scripts/secret_scan.py and the cleanup report | the table is empty; the report gains post_delete and keeps the evidence taken before | `{"table_empty": true, "post_delete": true, "evidence_kept": true}` | yes |
 | the three files the patch covers | byte-identical to what docs/patches/history-waiver-removal.patch produces | `true` | yes |
 | scripts/secret_scan.py --history | exit 0, no WAIVED line | `{"exit": 0, "waived_lines": 0}` | yes |
@@ -61,11 +61,11 @@ Run at 2026-12-01T07:52:08Z on commit `af09baa4ce4344d408c0e4e19e9ed2c8c9e30e43`
 | make space-stats | exit 0 | `{"exit": 0, "also_changed": ["space/public/data/stats.json"]}` | yes |
 | scripts/snapshot_freshness.py after make space-stats | exit 1, naming space/public/data/stats.json alone: the new decision entry changes the Space's statistics, which both dated snapshots hash (D125) | `{"exit": 1, "files_named": ["space/public/data/stats.json"]}` | yes |
 | commit in the scratch clone | the tree is clean afterwards | `{"exit": 0, "clean": true}` | yes |
-| make -k validate on the committed tree the removal leaves | the only targets that fail are the two snapshot gates and the test suite, and the only test files with a failure are the four that hold the snapshots; no tracked file is written | `{"exit": 2, "pytest": ["9 failed, 1811 passed, 11 skipped"], "targets_failed": ["check-hf-publish", "check-release-metadata", "test"], "test_files_failed": ["tests/test_check_release_metadata.py", "tests/test_hf_dry_run.py", "tests/test_hf_publish.py", "tests/test_snapshot_freshness.py"], "also_changed": [], "log_sha256": "e66590ba5df515028c41050b58c3af57726912b8d905d2b5dfb9c82e793e9eb7"}` | yes |
+| make -k validate on the committed tree the removal leaves | the only targets that fail are the two snapshot gates and the test suite, and the only test files with a failure are the four that hold the snapshots; no tracked file is written | `{"exit": 2, "pytest": ["10 failed, 1889 passed, 12 skipped"], "targets_failed": ["check-hf-publish", "check-release-metadata", "test"], "test_files_failed": ["tests/test_check_release_metadata.py", "tests/test_hf_dry_run.py", "tests/test_hf_publish.py", "tests/test_snapshot_freshness.py"], "also_changed": [], "log_sha256": "ae97fc2b71bc979e34ffd6175d3516e0c1f5ca4a531c25d7f41e1abfa97d5df7"}` | yes |
 
 Every step as expected: yes.
 
-The removal edit this rehearsed has SHA-256 `f48db68d1829bfaec3a869fd58c3f825174189502d46ebc62916cf9478f7d542` (the text of `docs/patches/history-waiver-removal.patch`). `make validate` fails if the patch changes and this record does not.
+The removal edit this rehearsed has SHA-256 `ff29f1bbf2609378ba665c4c2ef2dbdde80c6f522d0852233e39e56cc4ce4dc3` (the text of `docs/patches/history-waiver-removal.patch`). `make validate` fails if the patch changes and this record does not.
 
 What this found. The runbook used to end with `make validate` straight after `make space-stats`. That fails: the decision entry `make waiver-removal` appends changes `space/public/data/stats.json`, and `docs/AVAILABILITY.json` and `docs/HF-PUBLISH-PLAN.json` both hash that file (D125). The runbook in `docs/HISTORY-WAIVER-CLEANUP.md` now commits and pushes first, retakes the two snapshots, and validates after. The rehearsal cannot retake them, since that needs the network and a commit GitHub has, so what it holds is narrower: after the commit, those two gates and the tests that hold the same snapshots are all that fails, and the snapshot check names that file alone. A first rehearsal validated before committing and two more things failed, `check-deterministic` and two tests that read the list of tracked files, both because the removal deletes a tracked file; that is why step 5 commits first.
 
