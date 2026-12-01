@@ -282,7 +282,14 @@ SPACE_STATS = "space/public/data/stats.json"
 # The gates that hold docs/AVAILABILITY.json and docs/HF-PUBLISH-PLAN.json to the tree (D125).
 # Retaking those snapshots needs the network and a pushed commit, which a scratch remote is not.
 SNAPSHOT_GATES = ("check-hf-publish", "check-release-metadata")
-SNAPSHOT_TESTS = ("tests/test_check_release_metadata.py", "tests/test_hf_publish.py", "tests/test_snapshot_freshness.py")
+# D149: `tests/test_hf_dry_run.py` holds the publish plan's derived half to the checkout (D145),
+# so it is the fourth file that fails when the removal's new entry makes the plan stale.
+SNAPSHOT_TESTS = (
+    "tests/test_check_release_metadata.py",
+    "tests/test_hf_dry_run.py",
+    "tests/test_hf_publish.py",
+    "tests/test_snapshot_freshness.py",
+)
 _MAKE_FAILED = re.compile(r"^make(?:\[\d+\])?: \*\*\* \[[^\]]*?:\d+: ([\w.-]+)\] Error", re.M)
 _PYTEST_SUMMARY = re.compile(r"^=+ (\d[^=]*?) in [\d.]+s(?: \([\d:]+\))? =+$", re.M)
 
@@ -410,7 +417,7 @@ def rehearse_removal(root: Path, *, validate: bool, keep_log: Path | None = None
             written = sorted(line[3:] for line in hwc._git(work, "status", "--porcelain").splitlines())
             step(
                 "make -k validate on the committed tree the removal leaves",
-                "the only targets that fail are the two snapshot gates and the test suite, and the only test files with a failure are the three that hold the snapshots; no tracked file is written",
+                "the only targets that fail are the two snapshot gates and the test suite, and the only test files with a failure are the four that hold the snapshots; no tracked file is written",
                 {"exit": run.returncode, "pytest": summaries, "targets_failed": failed, "test_files_failed": tests_failed, "also_changed": written, "log_sha256": _sha256(log)},
                 failed == sorted((*SNAPSHOT_GATES, "test")) and tests_failed == list(SNAPSHOT_TESTS) and not written,
             )
