@@ -211,11 +211,12 @@ an adjudication manifest, whose bytes are not known until R2-G1 has run.
 
 ## Conflicts the rehearsal found
 
-`make r2-rehearsal` runs this file's commands in order. Two of them do not end the way this
-file's order of work needs, and neither is repaired here: each repair changes what is sealed or
-what the strict audit means, which is a `docs/DECISIONS.md` entry made by the owner before the
-stage it affects. `docs/R2-REHEARSAL.md` reports both as `open_conflict`, and the rehearsal
-fails the day either starts passing without this section being rewritten.
+`make r2-rehearsal` runs this file's commands in order. Three of them do not end the way this
+file's order of work needs, and none is repaired here: each repair changes what is sealed, what
+the strict audit means, or what the registered analysis script writes, which is a
+`docs/DECISIONS.md` entry made by the owner before the stage it affects.
+`docs/R2-REHEARSAL.md` reports each as `open_conflict`, and the rehearsal fails the day one
+starts passing without this section being rewritten.
 
 **C1. A pass file sealed at the end of one stage is the file the next stage appends to.** The
 CLI keeps one `primary.json` per rater, whatever the manifest. "Finishing a stage" seals it in
@@ -236,6 +237,22 @@ order seeded for its own manifest, so `presentation_order` warns and `--strict` 
 other checks on that store pass in the rehearsal. Until the auditor is changed by a decision
 entry, run `python3 scripts/r2_audit.py --rater adjudication` without `--strict`, and record
 that `presentation_order` is the only check not passing.
+
+**C3. Run before the second rater has finished, the analysis already names the disagreeing
+frames.** `docs/PREREG-V2.md` computes R2-G1 first, over the whole manifest, and says that is
+what identifies the disagreeing frames. `scripts/inter_rater_v2.py` reports R2-G1 as
+`not_evaluated` while the second rater's pass is incomplete, and withholds R2-G2 and M-V2, but
+the same run lists every frame the two stores already differ on in its report and writes them
+as `data/membership/V2-ADJUDICATE-153.json`. Two things follow. Whoever runs it mid-pass learns
+which frames differ while the second rater is still labelling; the rater is blind only if that
+person says nothing. And the file is not the adjudication manifest: the run after the pass is
+complete writes a longer one over it, and a consensus session started on the first is refused
+on the second, waiver or not ("The manifest changed between two sessions of one pass"). No
+judge-against-human quantity is released by any of this; the rehearsal checks that separately
+and it holds. Until the script is changed by a decision entry: run `make inter-rater-v2` only
+after `make r2-audit` reports the second rater's pass over the manifest complete and the stage
+is sealed, and if it was run earlier, say so in the session notes and delete the
+`V2-ADJUDICATE-*.json` it wrote before anyone opens it.
 
 ## What this package cannot do
 
@@ -266,9 +283,18 @@ freeze lines and the commit, a retest under the gap, the extension with `PRIOR=`
 consensus pass on a stand-in manifest. Between them it provokes the failure modes above that a
 program can provoke. A driver types one fixed sequence for every frame; no image is fetched or
 shown; the placeholder records exist only in the scratch directory and are deleted with it;
-the registered analysis is run once, on an empty second-rater store. `docs/R2-REHEARSAL.md` is
-the step-by-step record, including the two open conflicts above. It is not a labelling pass
-and nothing in it is a result.
+the registered analysis is run on an empty second-rater store.
+
+Its last part (D130) rehearses the order of the analysis. Two placeholder raters type answers
+that are a function of a hash of the frame id, the second differing from the first on a planted
+subset, so the frames that must go to adjudication are known before the analysis runs. The
+analysis is run on those two stores, never on the first rater's real one: before the second
+placeholder pass is complete (C3), after it, with the consensus pass partial, with adjudication
+declared skipped, and with it complete. The consensus pass runs on the manifest the analysis
+wrote. Only statuses, key names and counts of placeholders are kept; what the scratch analysis
+computed from placeholders is deleted unread. `docs/R2-REHEARSAL.md` is the step-by-step
+record, including the three open conflicts above. It is not a labelling pass and nothing in it
+is a result.
 
 The dry run with `--images` was run once on each registered manifest on the machine this branch
 was written on; it is a network-dependent check and is not part of `make validate`. Run it

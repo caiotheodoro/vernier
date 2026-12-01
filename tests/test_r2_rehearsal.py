@@ -19,7 +19,13 @@ import r2_audit as audit_mod  # noqa: E402
 import r2_rehearsal as mod  # noqa: E402
 
 _RECORD = json.loads((_REPO / mod.RECORD_JSON).read_text())
-_OPEN = {"first_rater_extension_meets_the_freeze", "second_stage_same_rater", "consensus_pass_mechanics"}
+_OPEN = {
+    "first_rater_extension_meets_the_freeze",
+    "second_stage_same_rater",
+    "consensus_pass_mechanics",
+    "analysis_before_the_second_rater_has_finished",
+}
+_STEPS = {step["id"]: step for step in _RECORD["steps"]}
 
 
 def test_reading_copy_is_the_rendering_of_the_record() -> None:
@@ -96,3 +102,90 @@ def test_an_open_conflict_that_starts_to_hold_is_reported_as_differing() -> None
     run.step("b", "r", "s", {}, ("x", True), conflict="C9: x")
     run.step("c", "r", "s", {}, ("x", False))
     assert [s["status"] for s in run.steps] == ["open_conflict", "DIFFERS", "DIFFERS"]
+
+
+# --- the analysis order on two placeholder stores (D130) ---------------------------------------
+
+
+def _held(step_id: str) -> dict[str, bool]:
+    return {e["expected"]: e["held"] for e in _STEPS[step_id]["expectations"]}
+
+
+def test_patterns_are_a_function_of_the_frame_id_alone_and_differ_only_where_planted() -> None:
+    ids = [f"frame-{i}" for i in range(400)]
+    planted = mod.planted_frame_ids(ids)
+    assert 0 < len(planted) < len(ids) / 2
+    for frame_id in ids:
+        base, other = mod.pattern_for(frame_id, "base"), mod.pattern_for(frame_id, "planted")
+        assert base == mod.pattern_for(frame_id, "base")
+        assert (base != other) == (frame_id in planted)
+        for hands, moving in (base, other):
+            assert hands in ("0", "1", "2") and moving in ("y", "n")
+            assert not (hands == "0" and moving == "y")  # rule 12: never typed, so never re-asked
+        if frame_id in planted:
+            assert sum(a != b for a, b in zip(base, other, strict=True)) == 1
+
+
+def test_analysis_never_ran_on_a_real_raters_store() -> None:
+    source = (_REPO / "scripts" / "r2_rehearsal.py").read_text()
+    body = source.split("def _analysis(", 1)[1].split("def _gates(", 1)[0]
+    assert '{"RATER": A2_RATER, "R1": A1_RATER}' in body
+    assert mod.R1_RATER not in (mod.A1_RATER, mod.A2_RATER)
+    assert mod.A1_RATER.startswith("rehearsal-") and mod.A2_RATER.startswith("rehearsal-")
+    for rater in (mod.A1_RATER, mod.A2_RATER):
+        getattr(audit_mod, "cli_mod")._validate_rater_id(rater)  # noqa: B009
+
+
+def test_mid_pass_analysis_is_the_open_conflict_and_releases_no_gate() -> None:
+    step = _STEPS["analysis_before_the_second_rater_has_finished"]
+    assert step["status"] == "open_conflict" and step["conflict"].startswith("C3:")
+    failed = {text for text, ok in _held(step["id"]).items() if not ok}
+    assert failed == {"the report lists no disagreeing frame", "no adjudication manifest is written"}
+    seen = step["observed"]
+    assert seen["gate_status"] == {"R2_G1": "not_evaluated", "R2_G2": "not_evaluated", "M_V2": "not_run"}
+    assert 0 < seen["second_placeholder_rater_records"] < seen["first_placeholder_rater_records"]
+    assert seen["disagreeing_frames_listed_in_the_report"] == seen["planted_differences_among_frames_typed_so_far"] > 0
+
+
+def test_judge_tables_are_withheld_until_adjudication_is_complete_or_declared_skipped() -> None:
+    after = _STEPS["analysis_after_the_first_stage"]
+    assert after["status"] == "as_documented"
+    assert after["observed"]["gate_status"]["R2_G1"] == "evaluated"
+    assert after["observed"]["gate_status"]["R2_G2"] == "withheld_pending_adjudication"
+    assert after["observed"]["keys_under_R2_G2"] == ["consensus", "status"]
+    planted = after["observed"]["planted_differences"]
+    assert after["observed"]["adjudication_manifests_written"] == {f"{mod.STAND_IN}.json": planted}
+    assert after["observed"]["awaiting_adjudication"] == planted > 0
+    consensus = _STEPS["consensus_pass_on_the_manifest_the_analysis_wrote"]
+    assert consensus["status"] == "as_documented"
+    seen = consensus["observed"]
+    assert seen["partial"]["gate_status"]["R2_G2"] == "withheld_pending_adjudication"
+    assert seen["partial"]["keys_under_R2_G2"] == ["consensus", "status"]
+    assert seen["declared_skipped_while_partial"]["against_consensus_status"] == "not_evaluated"
+    assert seen["complete"]["gate_status"]["R2_G2"] == "evaluated"
+    assert seen["complete"]["awaiting_adjudication"] == 0
+    assert seen["consensus_placeholder_records"] == planted
+    assert seen["sessions_touching_a_path_outside_their_manifest_and_own_store"] == 0
+    for stage in ("partial", "declared_skipped_while_partial", "complete"):
+        assert seen[stage]["gate_status"]["M_V2"] != "evaluated"
+
+
+def test_record_keeps_no_figure_the_scratch_analysis_computed() -> None:
+    """Statuses, key names and counts of placeholders only: no AC1, kappa, interval, p or rate."""
+
+    def numbers(value: object) -> list[float]:
+        if isinstance(value, bool):
+            return []
+        if isinstance(value, (int, float)):
+            return [float(value)]
+        if isinstance(value, dict):
+            return [n for v in value.values() for n in numbers(v)]
+        if isinstance(value, list):
+            return [n for v in value for n in numbers(v)]
+        return []
+
+    for step_id in ("analysis_before_the_second_rater_has_finished", "analysis_after_the_first_stage", "consensus_pass_on_the_manifest_the_analysis_wrote"):
+        text = json.dumps(_STEPS[step_id]["observed"]).lower()
+        for word in ("ac1", "kappa", "ci", "p_value", "fisher", "verdict", "passed", "rate", "gemini", "qwen"):
+            assert f'"{word}' not in text, (step_id, word)
+        assert all(n == int(n) and n >= 0 for n in numbers(_STEPS[step_id]["observed"])), step_id
