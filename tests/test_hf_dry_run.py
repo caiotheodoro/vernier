@@ -20,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import hf_publish  # noqa: E402
 import snapshot_freshness  # noqa: E402
-from test_hf_rebuild_package import _committed, _space_tree  # noqa: E402
+from tests.test_hf_rebuild_package import _committed, _space_tree  # noqa: E402
 
 _REPO = Path(__file__).resolve().parent.parent
 
