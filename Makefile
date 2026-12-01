@@ -345,10 +345,10 @@ ci-runs-status:  ## Offline (D140): write into docs/HANDOFF.md which branch head
 check-ci-runs-status:  ## Offline, in validate (D140): docs/HANDOFF.md says of the CI run record what the history supports. A record behind an integration passes; a handoff that does not say it is behind fails.
 	python3 scripts/ci_runs_status.py --check
 
-# Commits a worker pushed after the commit an integration merged (D151). Not part of validate,
+# Commits a worker pushed after the commit an integration merged (D152). Not part of validate,
 # for the reason the waiver targets are not: what it reads is the set of commits a clone holds.
 # The page's agreement with its record and the record's invariants are in the test suite.
-check-branch-reconcile:  ## Offline, writes nothing (D151): recompute every record under docs/observations/branch-reconcile/ from its three commits. Says so, and passes, when a clone lacks them; REQUIRE=1 fails instead.
+check-branch-reconcile:  ## Offline, writes nothing (D152): recompute every record under docs/observations/branch-reconcile/ from its three commits. Says so, and passes, when a clone lacks them; REQUIRE=1 fails instead.
 	python3 scripts/reconcile_worker_branch.py check $(if $(REQUIRE),--require-commits,)
 
 release-hygiene:  ## Nothing oversized, ignored-but-tracked, credential-named or image-bearing is tracked or staged under hf/ or space/dist/.

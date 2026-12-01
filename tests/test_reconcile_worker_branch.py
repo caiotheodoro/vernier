@@ -1,4 +1,4 @@
-"""`scripts/reconcile_worker_branch.py`: commits a worker pushed after its merge (D151).
+"""`scripts/reconcile_worker_branch.py`: commits a worker pushed after its merge (D152).
 
 The rules are exercised on scratch repositories built here, so they run in any checkout. The
 committed record is held to its page and to its own invariants offline, and recomputed from
