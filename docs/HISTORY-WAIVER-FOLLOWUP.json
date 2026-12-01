@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "clone": {
+    "generated_by": "scripts/history_waiver_followup.py clone",
+    "head_commit": "e2ad2bdb0324c6302e3da5dfd64195595ece38fd",
+    "blob_in_clone": true,
+    "makefiles": [
+      {
+        "ref": "hillclimb/w1/vernier-artifact-release",
+        "tip": "6fc2a3ae0a2e11dd5d592d31b71d825fbaa20351",
+        "path": "Makefile",
+        "targets_the_branch_defined": [
+          "check-frozen",
+          "release",
+          "release-verify"
+        ],
+        "targets_not_defined_at_head": [],
+        "prerequisites_the_branch_added": [
+          [
+            ".PHONY",
+            "check-frozen"
+          ],
+          [
+            ".PHONY",
+            "release"
+          ],
+          [
+            ".PHONY",
+            "release-verify"
+          ],
+          [
+            "validate",
+            "check-frozen"
+          ]
+        ],
+        "prerequisites_not_at_head": [],
+        "holds": true
+      }
+    ],
+    "holds": true
+  },
+  "github": null,
+  "removal_rehearsal": null
+}

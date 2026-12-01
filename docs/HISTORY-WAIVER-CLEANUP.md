@@ -133,13 +133,25 @@ Order matters. If the waiver is removed while the branch exists, the `history` j
    make waiver-removal
    ```
 
-5. Validate and commit on a branch CI runs on. `make space-stats` comes first because step 4 added a decision entry and the Space's statistics count them.
+5. Rebuild the Space's statistics and commit on a branch CI runs on. Step 4 added a decision entry and the Space's statistics count them. Do not expect `make validate` to pass yet: `docs/AVAILABILITY.json` and `docs/HF-PUBLISH-PLAN.json` hash `space/public/data/stats.json`, so `check-release-metadata` and `check-hf-publish` fail until step 6 (D125; `docs/HISTORY-WAIVER-FOLLOWUP.md` has the rehearsal that showed it).
 
    ```
    python3 scripts/secret_scan.py --history   # no WAIVED line, exit 0
    make space-stats
-   make validate
    git add -A && git commit -m 'secret-scan: remove the history waiver; its branch is deleted'
+   git push
+   ```
+
+6. Retake the two dated snapshots on the pushed commit (network, read-only; `make space` needs node), commit the four files alone, then validate.
+
+   ```
+   make space
+   make availability
+   make hf-plan
+   git add docs/AVAILABILITY.json docs/AVAILABILITY.md docs/HF-PUBLISH-PLAN.json docs/HF-PUBLISH-PLAN.md
+   git commit -m 'snapshots: retaken after the waiver removal (D125)'
+   make validate
+   git push
    ```
 
 Without `make`: `git apply docs/patches/history-waiver-removal.patch` makes the same three file edits as step 4, checks nothing, and writes no decision entry or observation. Use it only after step 3, write the entry by hand, and delete the patch file in the same commit.
@@ -159,3 +171,5 @@ Or, from any clone that still has the commit: `git push origin 6fc2a3ae0a2e11dd5
 - That no pull-request ref holds it. `git ls-remote` lists `refs/pull/*` when they exist; the listing above is what it returned through the access this clone had.
 - That the hand-merged lines listed as absent are unimportant. They are shown so the owner can read them.
 - Anything about a clone other than the one this ran in. A stale clone keeps its tracking ref, and its scan keeps printing the waiver or, after the removal, refusing, until `git fetch --prune`.
+
+`docs/HISTORY-WAIVER-FOLLOWUP.md` (`docs/DECISIONS.md` D130) takes the first three further: what GitHub's API says about forks and pull requests, the hand-merged Makefile judged rule by rule, and the steps after the deletion run to the end against a scratch remote.

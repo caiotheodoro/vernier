@@ -1,0 +1,270 @@
+"""What the waiver cleanup left open, observed (`docs/DECISIONS.md` D130).
+
+The three sections of `docs/HISTORY-WAIVER-FOLLOWUP.json` are each exercised both ways against
+scratch repositories: the Makefile judgement with a rule `HEAD` kept and one it dropped, the
+GitHub reading against a stand-in for the API that is clean and then is not, and the post-delete
+rehearsal end to end on a scratch remote. The committed record is held to its rendering and to
+the removal edit as it stands. Nothing here reaches the network or deletes a branch of this
+repository.
+"""
+
+from __future__ import annotations
+
+import json
+import shutil
+import sys
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+_REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(_REPO / "scripts"))
+
+import history_waiver_cleanup as hwc  # noqa: E402
+import history_waiver_followup as hwf  # noqa: E402
+import secret_scan  # noqa: E402
+
+from tests.test_history_waiver_cleanup import _blob_id, _commit, _git, _waiver, _with_docs, repo  # noqa: E402, F401
+
+# --- the Makefile, by rule ------------------------------------------------------------------------
+
+_BASE = ".PHONY: validate test\nvalidate: test  ## gates\n\ntest:\n\tpytest\n"
+_TIP = ".PHONY: validate test \\\n        release\nvalidate: test release  ## gates\n\ntest:\n\tpytest\n\nrelease:  ## build\n\tpython3 build.py\n"
+
+
+def test_make_rules_reads_targets_prerequisites_and_continuations_and_not_recipes() -> None:
+    rules = hwf.make_rules(_TIP + "X := a:b\n\techo not: a rule\n# comment: no\n")
+    assert rules == {".PHONY": {"validate", "test", "release"}, "validate": {"test", "release"}, "test": set(), "release": set()}
+
+
+def test_a_reworded_rule_is_judged_present_and_a_dropped_one_is_not() -> None:
+    kept = _TIP.replace("validate: test release  ## gates", "validate: lint test release  ## all gates").replace("## build", "## build it")
+    judged = hwf.makefile_judgement(_BASE, _TIP, kept)
+    assert judged["targets_the_branch_defined"] == ["release"] and judged["holds"]
+    assert judged["prerequisites_the_branch_added"] == [[".PHONY", "release"], ["validate", "release"]]
+    dropped_prerequisite = hwf.makefile_judgement(_BASE, _TIP, kept.replace("lint test release", "lint test"))
+    assert dropped_prerequisite["prerequisites_not_at_head"] == [["validate", "release"]] and not dropped_prerequisite["holds"]
+    dropped_target = hwf.makefile_judgement(_BASE, _TIP, _BASE)
+    assert dropped_target["targets_not_defined_at_head"] == ["release"] and not dropped_target["holds"]
+
+
+def test_clone_section_judges_the_hand_merged_makefile_of_the_waived_branch(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:  # noqa: F811
+    monkeypatch.setattr(secret_scan, "HISTORY_WAIVERS", {_blob_id(repo): _waiver()})
+    section = hwf.clone_section(repo)
+    assert section["holds"] and [j["path"] for j in section["makefiles"]] == ["Makefile"]
+    assert section["makefiles"][0]["targets_the_branch_defined"] == ["release"]
+    # main drops the target the branch added: the judgement must say so.
+    (repo / "Makefile").write_text("validate: lint test\n\ntest:\n\tpytest\n")
+    _commit(repo, "main: drop release")
+    assert not hwf.clone_section(repo)["holds"]
+
+
+# --- GitHub, through a stand-in --------------------------------------------------------------------
+
+
+def _api(repo_root: Path, **override: Any) -> hwf.Fetch:
+    """Answers as GitHub would for a repository with no fork, no pull request and one side branch."""
+    side, main = _git(repo_root, "rev-parse", "side").strip(), _git(repo_root, "rev-parse", "HEAD").strip()
+    local = hwc.integration(repo_root, side)
+    answers: dict[str, tuple[int, Any]] = {
+        "": (200, {"visibility": "public", "fork": False, "default_branch": "main", "forks_count": 0}),
+        "/forks": (200, []),
+        "/pulls": (200, []),
+        "/branches/side": (200, {"name": "side", "protected": False, "commit": {"sha": side}}),
+        f"/commits/{side}/branches-where-head": (200, [{"name": "side"}]),
+        f"/commits/{side}/pulls": (200, []),
+        f"/git/blobs/{_blob_id(repo_root)}": (200, {"size": len(hwc._blob(repo_root, _blob_id(repo_root)) or b"")}),
+        f"/compare/{main}...{side}": (
+            200,
+            {
+                "ahead_by": 2,
+                "behind_by": 1,
+                "merge_base_commit": {"sha": local["merge_base_with_head"]},
+                "commits": [{"sha": c["commit"]} for c in local["commits_not_in_head"]],
+                "files": [{"filename": p["path"], "sha": p["blob_at_tip"]} for p in local["paths"]],
+            },
+        ),
+    }
+    answers |= override
+
+    def fetch(path: str) -> tuple[int, Any]:
+        return answers.get(path.split("?")[0], (404, None))
+
+    return fetch
+
+
+@pytest.fixture
+def with_remote(repo: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:  # noqa: F811
+    bare = tmp_path / "remote.git"
+    _git(repo, "clone", "-q", "--bare", str(repo), str(bare))
+    _git(repo, "remote", "add", "origin", str(bare))
+    monkeypatch.setattr(secret_scan, "HISTORY_WAIVERS", {_blob_id(repo): _waiver()})
+    return repo
+
+
+def test_github_section_holds_on_a_clean_repository_and_agrees_with_the_clone(with_remote: Path) -> None:
+    section = hwf.github_section(with_remote, "origin", _api(with_remote), authenticated=False)
+    assert all(section["verdict"].values()), section["verdict"]
+    assert section["branches"][0]["compare_ahead_by"] == 2 and section["pull_refs_in_ls_remote"] == 0
+    assert "token" not in json.dumps(section).lower()
+    assert "github" in hwf.render({"schema": 1, "clone": None, "github": section, "removal_rehearsal": None}).lower()
+
+
+@pytest.mark.parametrize(
+    ("path", "answer", "failing"),
+    [
+        ("/forks", (200, [{"full_name": "someone/vernier"}]), "no_fork"),
+        ("/pulls", (200, [{"number": 1}]), "no_pull_request"),
+        ("/branches/side", (200, {"protected": True, "commit": {"sha": "SIDE"}}), "branch_is_not_protected"),
+        ("/branches/side", (200, {"protected": False, "commit": {"sha": "1" * 40}}), "branch_tip_is_the_one_verified"),
+        ("/commits/SIDE/branches-where-head", (200, [{"name": "side"}, {"name": "copy"}]), "tip_is_head_of_no_other_branch"),
+        ("/compare/MAIN...SIDE", (404, None), "github_compare_agrees_with_clone"),
+        ("/forks", (403, None), "api_answered"),
+    ],
+)
+def test_github_section_says_so_when_github_differs(with_remote: Path, path: str, answer: tuple[int, Any], failing: str) -> None:
+    side, main = _git(with_remote, "rev-parse", "side").strip(), _git(with_remote, "rev-parse", "HEAD").strip()
+    path = path.replace("SIDE", side).replace("MAIN", main)
+    answer = json.loads(json.dumps(answer).replace("SIDE", side))
+    section = hwf.github_section(with_remote, "origin", _api(with_remote, **{path: tuple(answer)}), authenticated=True)
+    assert section["verdict"][failing] is False
+
+
+def test_a_file_github_holds_under_another_blob_id_breaks_the_agreement(with_remote: Path) -> None:
+    side, main = _git(with_remote, "rev-parse", "side").strip(), _git(with_remote, "rev-parse", "HEAD").strip()
+    status, body = _api(with_remote)(f"/compare/{main}...{side}")
+    body["files"][0]["sha"] = "2" * 40
+    section = hwf.github_section(with_remote, "origin", _api(with_remote, **{f"/compare/{main}...{side}": (status, body)}), authenticated=False)
+    assert section["verdict"]["github_compare_agrees_with_clone"] is False
+
+
+# --- the post-delete path, end to end on a scratch remote -------------------------------------------
+
+
+def _removal_ready(root: Path) -> None:
+    """Make the scratch repository one `apply-removal` can run in: the cleanup script, a waiver
+    table naming this repository's blob, the docs and report the removal edits, a stats target."""
+    _with_docs(root)
+    real_sha, real = next(iter(secret_scan.HISTORY_WAIVERS.items()))
+    fixture = _waiver()
+    scan = (root / hwc.SCAN_PATH).read_text()
+    for old, new in (
+        (real_sha, _blob_id(root)),
+        (f"line={real.line},", f"line={fixture.line},"),
+        (real.digest, fixture.digest),
+        (real.blob_sha256, fixture.blob_sha256),
+    ):
+        assert scan.count(old) == 1
+        scan = scan.replace(old, new)
+    (root / hwc.SCAN_PATH).write_text(scan)
+    shutil.copy(_REPO / "scripts" / "history_waiver_cleanup.py", root / "scripts" / "history_waiver_cleanup.py")
+    (root / hwc.DECISIONS_DOC).write_text("# Decisions\n\n## D001 — first (2026-01-01 UTC)\n\nText.\n")
+    (root / "Makefile").write_text((root / "Makefile").read_text() + "\nspace-stats:\n\t@true\n")
+    (root / ".gitignore").write_text("__pycache__/\n")
+    # Stands for the D125 gate: the removal's decision entry makes the two dated snapshots stale.
+    (root / "scripts" / "snapshot_freshness.py").write_text(
+        "import sys\nprint('  docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space) as it was; changed')\nsys.exit(1)\n"
+    )
+    waivers = {_blob_id(root): fixture}
+    evidence: dict[str, Any] = {"schema": 1, "generated_by": "test", "head_commit": "0" * 40, "remote_observation": None, "post_delete": None}
+    evidence["clone"] = hwc.clone_evidence(root, waivers, with_rehearsal=False)
+    (root / hwc.REPORT_JSON).write_text(json.dumps(evidence))
+    (root / hwc.REPORT_MD).write_text(hwc.render(evidence))
+    (root / hwc.PATCH_PATH).parent.mkdir()
+    (root / hwc.PATCH_PATH).write_text(hwc.build_patch(root, waivers))
+    _commit(root, "ready for the removal")
+
+
+def test_the_post_delete_path_runs_end_to_end_on_a_scratch_remote_and_leaves_the_repository_alone(
+    repo: Path, monkeypatch: pytest.MonkeyPatch  # noqa: F811
+) -> None:
+    if not secret_scan.HISTORY_WAIVERS:
+        pytest.skip("the waiver is removed: there is no removal left to rehearse")
+    _removal_ready(repo)
+    monkeypatch.setattr(secret_scan, "HISTORY_WAIVERS", {_blob_id(repo): _waiver()})
+    refs_before, status_before = _git(repo, "for-each-ref"), _git(repo, "status", "--porcelain")
+    record = hwf.rehearse_removal(repo, validate=False)
+    assert [s for s in record["steps"] if not s["ok"]] == []
+    assert record["all_ok"] and len(record["steps"]) == 11 and record["validate_ran"] is False
+    assert record["refs_deleted_on_the_scratch_remote"] == ["side"] and record["worktree_clean"]
+    assert _git(repo, "for-each-ref") == refs_before and _git(repo, "status", "--porcelain") == status_before
+    assert not hwc.waiver_table_is_empty((repo / hwc.SCAN_PATH).read_text())
+    assert "tmp" not in json.dumps(record) and str(repo) not in json.dumps(record)
+    rendered = hwf.render({"schema": 1, "clone": None, "github": None, "removal_rehearsal": record})
+    assert "`make validate` was not part of this run." in rendered
+
+
+def test_a_removal_that_leaves_the_tree_wrong_is_reported_not_passed(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:  # noqa: F811
+    if not secret_scan.HISTORY_WAIVERS:
+        pytest.skip("the waiver is removed: there is no removal left to rehearse")
+    _removal_ready(repo)
+    # A stats target that fails stands for any gate the removal would break.
+    (repo / "Makefile").write_text((repo / "Makefile").read_text().replace("\t@true\n", "\t@false\n"))
+    _commit(repo, "a gate that fails")
+    monkeypatch.setattr(secret_scan, "HISTORY_WAIVERS", {_blob_id(repo): _waiver()})
+    record = hwf.rehearse_removal(repo, validate=False)
+    assert not record["all_ok"] and [s["step"] for s in record["steps"] if not s["ok"]] == ["make space-stats"]
+
+
+# --- the committed record ---------------------------------------------------------------------------
+
+
+def _record() -> dict[str, Any]:
+    return hwf.load(_REPO)
+
+
+def test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes() -> None:
+    assert (_REPO / hwf.REPORT_MD).read_text() == hwf.render(_record())
+    assert hwf.check(_REPO) == 0
+
+
+def test_no_recorded_check_failed_and_the_rehearsal_is_of_the_removal_as_it_stands() -> None:
+    record = _record()
+    assert record["clone"] and record["clone"]["holds"]
+    if record["github"]:
+        assert all(record["github"]["verdict"].values())
+    rehearsal = record["removal_rehearsal"]
+    if rehearsal:
+        assert rehearsal["all_ok"] and all(s["ok"] for s in rehearsal["steps"])
+        if secret_scan.HISTORY_WAIVERS:
+            assert rehearsal["removal_inputs_sha256"] == hwf.removal_inputs_digest(_REPO), "run `make waiver-followup-rehearse`"
+
+
+def test_a_stale_or_failed_record_fails_the_offline_check(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    for path in (hwc.SCAN_PATH, hwc.PRIVACY_DOC, hwc.HANDOFF_DOC):
+        (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(_REPO / path, tmp_path / path)
+    rehearsal: dict[str, Any] = {
+        "observed_at": "x", "head_commit": "0" * 40, "worktree_clean": True, "python": "3", "generated_by": "t",
+        "scratch_remote_refs": 1, "refs_deleted_on_the_scratch_remote": ["side"], "validate_ran": True, "all_ok": True,
+        "steps": [{"step": "s", "expect": "e", "observed": 1, "ok": True}],
+        "removal_inputs_sha256": hwf.removal_inputs_digest(tmp_path),
+    }  # fmt: skip
+    record: dict[str, Any] = {"schema": 1, "clone": None, "github": None, "removal_rehearsal": rehearsal}
+    hwf.write(tmp_path, record)
+    assert hwf.check(tmp_path) == 0
+    if secret_scan.HISTORY_WAIVERS:
+        rehearsal["removal_inputs_sha256"] = "0" * 64
+        hwf.write(tmp_path, record)
+        assert hwf.check(tmp_path) == 1 and "changed since it was rehearsed" in capsys.readouterr().err
+        rehearsal["removal_inputs_sha256"] = hwf.removal_inputs_digest(tmp_path)
+    rehearsal["steps"][0]["ok"] = False
+    hwf.write(tmp_path, record)
+    assert hwf.check(tmp_path) == 1
+    rehearsal["steps"][0]["ok"] = True
+    hwf.write(tmp_path, record)
+    (tmp_path / hwf.REPORT_MD).write_text("edited by hand\n")
+    assert hwf.check(tmp_path) == 1
+
+
+def test_the_script_changes_no_ref_outside_its_scratch_remote_and_clone() -> None:
+    source = (_REPO / "scripts" / "history_waiver_followup.py").read_text()
+    calls = [ln for ln in source.splitlines() if "_git(" in ln or "_sh(" in ln or "subprocess.run(" in ln]
+    assert calls
+    for line in calls:
+        assert '"push"' not in line and '"filter-branch"' not in line and '"rebase"' not in line, line
+        if any(word in line for word in ('"update-ref"', '"gc"', '"reflog"', '"commit"', '"add"', '"symbolic-ref"')):
+            assert "_git(bare," in line or "_git(work," in line or "_sh(work," in line, f"outside the scratch: {line}"
+    assert "urlopen" in source and source.count("https://") == 2  # the API host and the public repository prefix
+    assert "method=" not in source and "data=" not in source  # GET only
