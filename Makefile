@@ -11,7 +11,7 @@
         domain-bias distil calibrate probe card validate privacy-gate \
         test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures margin paper paper-tables install-hooks paper-source \
         cluster-posthoc inter-rater-v2 uncertainty \
-        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic freeze-dinov2-features ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow check-ci-observations ci-runs ci-runs-all check-paper-stamp paper-rc check-paper-rc ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish coverage-caveat check-coverage-caveat check-registered-boundaries h2-replay r2-rehearsal check-r2-rehearsal waiver-cleanup-check waiver-cleanup-observe waiver-removal hf-package hf-package-verify hf-load-check snapshot-status ppi-coverage-profile hf-package-offline check-space-build waiver-followup-check waiver-followup-clone waiver-followup-github waiver-followup-rehearse
+        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic freeze-dinov2-features ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow check-ci-observations ci-runs ci-runs-all check-paper-stamp paper-rc check-paper-rc ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish coverage-caveat check-coverage-caveat check-registered-boundaries h2-replay r2-rehearsal check-r2-rehearsal waiver-cleanup-check waiver-cleanup-observe waiver-removal hf-package hf-package-verify hf-load-check snapshot-status ppi-coverage-profile hf-package-offline check-space-build waiver-followup-check waiver-followup-clone waiver-followup-github waiver-followup-rehearse paper-rc-status check-paper-rc-status
 
 NOT_YET = @echo "not yet implemented -- see docs/HANDOFF.md for which wave lands this" >&2 && exit 1
 PASS ?= primary
@@ -100,8 +100,14 @@ paper: paper-tables  ## Build paper/vernier.pdf with tectonic (not part of valid
 paper-source:  ## Package paper/ as a standalone TeX source archive under paper/dist/ and compile it outside the repository (D112; needs tectonic). Uploads nothing.
 	python3 scripts/build_paper_source.py
 
-paper-rc: paper-source  ## Read the PDF `make paper-source` built at HEAD page by page (stamps, page references, printed digests, fonts, metadata) and write docs/PAPER-RC.{json,md} (D118; needs tectonic and poppler). Tags, deposits and uploads nothing.
-	python3 scripts/paper_release_candidate.py
+paper-rc: paper-source  ## Read the PDF `make paper-source` built at HEAD page by page (stamps, page references, printed digests, fonts, metadata) and write docs/PAPER-RC.{json,md} and the status block in docs/HANDOFF.md (D118, D139; needs tectonic and poppler). READ=Dnnn names the decision entry that records a read of the pages by eye. Tags, deposits and uploads nothing.
+	python3 scripts/paper_release_candidate.py $(if $(READ),--read-entry $(READ))
+
+paper-rc-status:  ## Offline (D139): write into docs/HANDOFF.md whether docs/PAPER-RC.md still describes the paper at HEAD, and which files moved if not. Run after a paper edit that does not rebuild the candidate.
+	python3 scripts/paper_release_candidate.py --status
+
+check-paper-rc-status:  ## Offline, in validate (D139): docs/HANDOFF.md says of the candidate record what is true of it at HEAD, current or stale. A stale record passes; a handoff that does not call it stale fails.
+	python3 scripts/paper_release_candidate.py --check-status
 
 check-paper-rc:  ## Offline (D118): docs/PAPER-RC.md is the rendering of its .json, and the paper sources at HEAD are still the candidate's, the build stamp aside. Not in validate: a paper edit fails it until the candidate is rebuilt.
 	python3 scripts/paper_release_candidate.py --check
@@ -237,7 +243,7 @@ release: check-paper-stamp  ## Build the deterministic public bundles + RELEASE_
 release-verify: ## Re-hash release/dist/ against its own index and checksums.
 	python3 scripts/build_release.py --verify release/dist
 
-validate: privacy-gate secret-scan check-frozen check-ci-workflow check-ci-observations release-hygiene test typecheck fixtures check-stale-prose check-prose-figures check-coverage-caveat coverage-accounting check-release-metadata check-hf-publish check-deterministic check-reproduction check-r2-rehearsal check-registered-boundaries  ## All gates: structure, no placeholders, internal consistency, privacy, secrets, freeze, no stale design language, reproducible artifacts, CI still covering them.
+validate: privacy-gate secret-scan check-frozen check-ci-workflow check-ci-observations release-hygiene test typecheck fixtures check-stale-prose check-prose-figures check-coverage-caveat coverage-accounting check-release-metadata check-paper-rc-status check-hf-publish check-deterministic check-reproduction check-r2-rehearsal check-registered-boundaries  ## All gates: structure, no placeholders, internal consistency, privacy, secrets, freeze, no stale design language, reproducible artifacts, CI still covering them.
 
 # docs/PRIVACY-CI.md describes each of the five gates below, what it cannot see, and how CI
 # runs the history-wide forms.
