@@ -2,7 +2,7 @@
   "schema": 1,
   "clone": {
     "generated_by": "scripts/history_waiver_followup.py clone",
-    "head_commit": "2eec0dde5234224f85d7d5c6379794fdabab4066",
+    "head_commit": "1d0506193f992199d44956d33ca5f75cd8bfdec5",
     "blob_in_clone": true,
     "makefiles": [
       {
@@ -41,10 +41,10 @@
   },
   "github": {
     "generated_by": "scripts/history_waiver_followup.py github",
-    "observed_at": "2026-12-01T03:07:14Z",
+    "observed_at": "2026-12-01T11:37:52Z",
     "repository": "https://github.com/caiotheodoro/vernier",
     "authenticated": true,
-    "head_commit": "2eec0dde5234224f85d7d5c6379794fdabab4066",
+    "head_commit": "1d0506193f992199d44956d33ca5f75cd8bfdec5",
     "repository_status": 200,
     "visibility": "public",
     "is_fork": false,
@@ -53,7 +53,7 @@
     "forks_listed": 0,
     "pull_requests_listed_any_state": 0,
     "pull_refs_in_ls_remote": 0,
-    "refs_in_ls_remote": 48,
+    "refs_in_ls_remote": 68,
     "blobs": [
       {
         "blob": "6369911b794d47a14b1fc47b3594b9a0767d5f87",
@@ -74,7 +74,7 @@
         "pull_requests_holding_tip": 0,
         "compare_status": 200,
         "compare_ahead_by": 2,
-        "compare_behind_by": 145,
+        "compare_behind_by": 286,
         "compare_merge_base": "b08d4fa83c33b95534af2bfad3a230e0f064a9a3",
         "compare_commits": [
           "3b50d5047b264ac683359734994cc1649c9ff1f7",
