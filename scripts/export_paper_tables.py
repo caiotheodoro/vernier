@@ -824,7 +824,9 @@ def _ppi_coverage(d: dict[str, Any]) -> str:
     cov = d["cov"]
 
     def scen(cell: dict[str, Any]) -> str:
-        return " & ".join(f"{cell['scenarios'][s]['coverage'] * 100:.1f}" for s in ("plug_in", "jeffreys", "upper_bound"))
+        return " & ".join(
+            f"{cell['scenarios'][s]['coverage'] * 100:.1f}" for s in ("plug_in", "jeffreys", "upper_bound", "lower_bound")
+        )
 
     rows: list[str] = []
     for akey, alabel in _COV_ARMS:
@@ -853,41 +855,49 @@ def _ppi_coverage(d: dict[str, Any]) -> str:
                 )
     body = "\n".join(rows)
     return (
-        "\\begin{tabular}{@{}llr rrr r ll@{}}\n\\toprule\n"
-        "& & & \\multicolumn{3}{c}{coverage of the printed interval (\\%)} & & & \\\\\n"
-        "\\cmidrule(lr){4-6}\n"
-        "arm & interval & $n$ & plug-in & Jeffreys & upper & $t$, min & printed & calibrated \\\\\n"
+        "\\begin{tabular}{@{}llr rrrr r ll@{}}\n\\toprule\n"
+        "& & & \\multicolumn{4}{c}{coverage of the printed interval (\\%)} & & & \\\\\n"
+        "\\cmidrule(lr){4-7}\n"
+        "arm & interval & $n$ & plug-in & Jeffreys & upper & lower & $t$, min & printed & tuned \\\\\n"
         f"\\midrule\n{body}\n\\bottomrule\n\\end{{tabular}}\n"
     )
 
 
 def _cov_macros(cov: Any) -> str:
-    """The interval-coverage figures the prose quotes (D113)."""
+    """The interval-coverage figures the prose quotes (D113, extended by D119)."""
     s = cov["summary"]
-    vendor = cov["margins"]["vendor_full_arm"]
-    epic = vendor["egocentric-10k_minus_epic-kitchens-100"]
-    ego4d = vendor["egocentric-10k_minus_ego4d"]
+    three = s["d113_three_populations"]
+    ego4d = cov["margins"]["vendor_full_arm"]["egocentric-10k_minus_ego4d"]
     ego_hand = cov["prevalence"]["vendor_full_arm"]["egocentric-10k"]["hand_count"]
     ego_manip = cov["prevalence"]["vendor_full_arm"]["egocentric-10k"]["manipulation"]
+    exact = cov["gold_only_exact"]["comparisons"]["egocentric-10k_minus_ego4d"]
+    dep = cov["dependence"]["by_scenario"]["plug_in"]
     out = _macro("CovReplicates", f"{cov['replicates']:,}".replace(",", "{,}"))
     out += _macro("CovPrevMin", f"{s['prevalence_min_coverage'] * 100:.1f}")
     out += _macro("CovPrevMax", f"{s['prevalence_max_coverage'] * 100:.1f}")
     out += _macro("CovPrevMinT", f"{s['prevalence_min_coverage_student_t'] * 100:.1f}")
+    out += _macro("CovPrevMinThree", f"{three['prevalence_min_coverage'] * 100:.1f}")
     out += _macro("CovMarginMin", f"{s['margin_min_coverage'] * 100:.1f}")
     out += _macro("CovMarginMax", f"{s['margin_max_coverage'] * 100:.1f}")
     out += _macro("CovMarginMinT", f"{s['margin_min_coverage_student_t'] * 100:.1f}")
+    out += _macro("CovMarginMinThree", f"{three['margin_min_coverage'] * 100:.1f}")
     out += _macro("CovMissAbove", f"{s['prevalence_max_one_sided_miss_above_truth'] * 100:.1f}")
     out += _macro("CovMissBelow", f"{s['prevalence_max_one_sided_miss_below_truth'] * 100:.1f}")
     out += _macro("CovEgoHandMin", f"{ego_hand['min_coverage'] * 100:.1f}")
     out += _macro("CovEgoManipMin", f"{ego_manip['min_coverage'] * 100:.1f}")
     out += _macro("CovWiden", f"{s['margin_max_widening_factor']:.2f}")
+    out += _macro("CovWidenThree", f"{three['margin_max_widening_factor']:.2f}")
+    out += _macro("CovThreeCalLower", f"{three['calibrated_min_coverage_in_lower_bound'] * 100:.1f}")
     out += _macro("CovMarginCells", s["n_margin_cells"])
-    out += _macro("CovEpicManipLo", _signed(epic["manipulation"]["calibrated"]["ci_pp"]["lo"]))
-    out += _macro("CovEpicManipHi", _signed(epic["manipulation"]["calibrated"]["ci_pp"]["hi"]))
-    out += _macro("CovEpicHandLo", _signed(epic["hand_count"]["calibrated"]["ci_pp"]["lo"]))
-    out += _macro("CovEpicHandHi", _signed(epic["hand_count"]["calibrated"]["ci_pp"]["hi"]))
-    out += _macro("CovEgoFourDHandLo", _signed(ego4d["hand_count"]["calibrated"]["ci_pp"]["lo"]))
-    out += _macro("CovEgoFourDManipLo", _signed(ego4d["manipulation"]["calibrated"]["ci_pp"]["lo"]))
+    out += _macro("CovReadingsChanged", s["n_margin_readings_changed_calibrated"])
+    out += _macro("CovEgoFourDHandDist", f"{ego4d['hand_count']['distance_from_zero_in_se']:.2f}")
+    out += _macro("CovEgoFourDHandCrit", f"{ego4d['hand_count']['calibrated']['critical_value']:.2f}")
+    out += _macro("CovExactHandP", f"{exact['hand_count']['holm_adjusted_p']:.3f}")
+    out += _macro("CovExactManipP", f"{exact['manipulation']['holm_adjusted_p']:.3f}")
+    out += _macro("CovExactTests", s["gold_only_exact_n_tests"])
+    out += _macro("CovDepMarginDrop", f"{dep['margin_max_coverage_drop'] * 100:.1f}")
+    out += _macro("CovDepPrevDrop", f"{dep['prevalence_max_coverage_drop'] * 100:.1f}")
+    out += _macro("CovDepMin", f"{s['dependence_min_coverage'] * 100:.1f}")
     return out
 
 

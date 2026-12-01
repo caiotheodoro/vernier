@@ -480,29 +480,49 @@ Every interval above is the estimate plus or minus a normal critical value times
 error that is exact only as the gold sample grows. Here an arm holds 30 to 63 gold frames, the
 judge and the rater disagree on a handful of them, and the tuning weight is estimated on the same
 frames. We therefore simulated the estimator at these sizes (Appendix~\ref{app:coverage},
-Table~\ref{tab:coverage}): \vernierCovReplicates{} independent redraws of each arm from three
+Table~\ref{tab:coverage}): \vernierCovReplicates{} independent redraws of each arm from four
 populations close to its observed judge-by-rater table, counting how often the interval contains
 that population's true value. The nominal 95\% confidence level does not hold. Single-corpus prevalence
 intervals cover between \vernierCovPrevMin{}\% and \vernierCovPrevMax{}\% of the time, and
 the Egocentric-10K intervals of Table~\ref{tab:vendorprev} as low as
 \vernierCovEgoHandMin{}\% ($\geq$1 hand) and \vernierCovEgoManipMin{}\% (active
-manipulation). The misses are one-sided: the interval lies wholly above the true prevalence in
-up to \vernierCovMissAbove{}\% of redraws and wholly below it in at most
-\vernierCovMissBelow{}\%, because a gold sample that happens to contain few judge errors
-yields both too high an estimate and too small a standard error. The lower limits in
+manipulation). The worst cases come from the population in which the judge errs less often
+than it did on the gold frames. In the other populations, which hold as many judge errors as
+observed or more, no prevalence interval falls below \vernierCovPrevMinThree{}\%; that
+figure alone would understate the problem. A gold sample that happens to contain few judge errors
+yields both too high an estimate and too small a standard error, so the interval lies wholly
+above the true prevalence in up to \vernierCovMissAbove{}\% of redraws and wholly below it in
+at most \vernierCovMissBelow{}\%. The lower limits in
 Table~\ref{tab:vendorprev} are therefore the less trustworthy ones, and the error runs in the
-vendor's favour. Margins fare better, since the two arms' errors partly offset
-(\vernierCovMarginMin{}\% to \vernierCovMarginMax{}\%). A Student-$t$ critical value recovers
+vendor's favour. Margins fare better where the two arms' errors offset, but not uniformly
+(\vernierCovMarginMin{}\% to \vernierCovMarginMax{}\%; \vernierCovMarginMinThree{}\% at worst
+when the fewer-errors population is left out). A Student-$t$ critical value recovers
 little (\vernierCovPrevMinT{}\% at worst for a prevalence, \vernierCovMarginMinT{}\% for a
-margin). Widening each margin interval by the factor that restores 95\% confidence in its least favourable
-simulated population (at most \vernierCovWiden{}) changes none of the
-\vernierCovMarginCells{} readings: the active-manipulation lead over EPIC-KITCHENS-100 becomes
-$[\vernierCovEpicManipLo{}, \vernierCovEpicManipHi{}]$\,pp and the $\geq$1-hand lead
-$[\vernierCovEpicHandLo{}, \vernierCovEpicHandHi{}]$\,pp, both still covering zero and the
-published value, and the Ego4D leads still exclude zero (lower limits
-$\vernierCovEgoFourDHandLo{}$ and $\vernierCovEgoFourDManipLo{}$\,pp). The simulation is post
-hoc, draws frames independently and takes the rater as truth; it adds to the clustering
-correction of \S\ref{sec:cluster} and does not replace it.
+margin).
+
+No single widening factor repairs the margins. The factor tuned to restore 95\% confidence in the
+three populations with at least the observed errors (at most \vernierCovWidenThree{}) covers
+only \vernierCovThreeCalLower{}\% in the fourth, and the factor tuned over all four, with the two
+corpora allowed to sit in different populations, reaches \vernierCovWiden{}. At that width
+\vernierCovReadingsChanged{} of the \vernierCovMarginCells{} margin readings changes: the vendor-arm
+$\geq$1-hand lead over Ego4D lies \vernierCovEgoFourDHandDist{} standard errors from zero, its tuned
+critical value is \vernierCovEgoFourDHandCrit{}, and the widened interval covers zero. The tuned
+value is set by redraws in which the gold sample shows no judge error and the standard error
+collapses, so it measures how fragile the method is and is not a repaired interval. The leads over
+Ego4D do not depend on it. On the gold frames alone, with no judge output and no large-sample
+variance, Fisher's exact test rejects equal rater-positive rates between Egocentric-10K and Ego4D
+on $\geq$1 hand ($p = \vernierCovExactHandP{}$) and on active manipulation
+($p = \vernierCovExactManipP{}$), Holm-adjusted over the \vernierCovExactTests{} corpus-by-task
+tests; the same test does not separate Egocentric-10K from EPIC-KITCHENS-100 on either task,
+which agrees with the unresolved margins above.
+
+Dependence adds to this. When the unlabelled judge count is overdispersed by the design
+effects of \S\ref{sec:cluster}, coverage of the printed interval falls by up to
+\vernierCovDepPrevDrop{} points for a prevalence and \vernierCovDepMarginDrop{} points for the
+lead over EPIC-KITCHENS-100 in the plug-in population, and to \vernierCovDepMin{}\% at worst
+in the fewer-errors population. The simulation is post hoc and takes the rater as truth; its
+four populations are points near the observed tables and not a bound, so a worse one may exist;
+gold frames are drawn independently throughout.
 
 Using the exact PPI++ variance decomposition (which holds the unlabelled pool's variance as a
 non-shrinking floor), excluding the published $+6.62$\,pp active-manipulation margin at the
@@ -735,9 +755,11 @@ together:
       truth \vernierCovPrevMin{}\% to \vernierCovPrevMax{}\% of the time for a single-corpus
       prevalence and \vernierCovMarginMin{}\% to \vernierCovMarginMax{}\% for a margin, and a
       prevalence interval errs high far more often than low (Table~\ref{tab:coverage}). No
-      printed interval was replaced; the calibrated margins are a post hoc sensitivity check
-      under three populations near the observed tables, with independent frames and the single
-      rater taken as truth. No calibrated interval is offered for a single-corpus prevalence.
+      printed interval was replaced. No widening factor is offered as a repair: the one that
+      restores the level depends on which population it is tuned on, and at its largest it
+      changes \vernierCovReadingsChanged{} margin reading. The simulation is post hoc, covers
+      four populations near the observed tables and not all populations, and takes the single
+      rater as truth. No corrected interval is offered for a single-corpus prevalence.
 \item \textbf{Missing evaluation cluster identifiers.} Evaluation parquets ship bare UUID4 frame
       IDs with no worker, factory, or participant linkage. All evaluation-arm PPI++ intervals are
       therefore iid lower bounds on width; our cluster-sensitivity intervals
@@ -949,13 +971,15 @@ first 93 labels and the 60 added after the first results were public.}
 \caption{How often a nominal 95\% confidence interval from PPI++ contains the truth when the estimator is rerun
 on \vernierCovReplicates{} independent redraws at the gold and unlabelled sizes held. ``arm'' is
 the model arm (the vendor's stored labels over the full evaluation arm, or the open judge over
-the gold pool). The three populations keep the observed judge-positive rate and fill the
+the gold pool). The four populations keep the observed judge-positive rate and fill the
 rater's answer given the judge's from the gold table: as observed (plug-in), with one half added
 to every cell (Jeffreys), and with the rarer answer in each judge row at its one-sided 95\%
-confidence upper bound, Clopper--Pearson (upper). ``$t$, min'' is the lowest of the three coverages when a
+confidence upper bound (upper) or lower bound (lower, the population with fewer judge errors
+than observed), both Clopper--Pearson. For a margin both corpora sit in the same population. ``$t$, min'' is the lowest of the coverages when a
 Student-$t$ critical value replaces the normal one. ``printed'' is the interval this paper
-reports (percent for a prevalence, percentage points for a margin); ``calibrated'' widens a
-margin's interval to the critical value that gives 95\% confidence in its least favourable population.
+reports (percent for a prevalence, percentage points for a margin); ``tuned'' widens a
+margin's interval to the critical value that gives 95\% confidence in its least favourable pairing of
+populations, shown to make the size of that factor visible and not as a corrected interval.
 Post hoc; frames independent; the single rater taken as truth.}
 \label{tab:coverage}
 \end{table}

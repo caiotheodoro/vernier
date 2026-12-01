@@ -1,42 +1,73 @@
 {
-  "decision": "D113",
+  "decision": "D113, extended by D119",
   "status": "post_hoc",
   "question": "how often a nominal 95% PPI++ interval contains the truth at the gold sizes held",
   "level": 0.95,
   "replicates": 200000,
   "seed": 20261130,
+  "seeds": {
+    "d113_scenarios": 20261130,
+    "lower_bound": 20261131,
+    "dependence": 20261132
+  },
   "scenarios": {
     "plug_in": "observed gold cell rates; empty cells stay empty",
     "jeffreys": "each gold cell count plus one half",
-    "upper_bound": "in each judge row the rarer rater answer at its one-sided 95% Clopper-Pearson upper bound"
+    "upper_bound": "in each judge row the rarer rater answer at its one-sided 95% Clopper-Pearson upper bound",
+    "lower_bound": "in each judge row the rarer rater answer at its one-sided 95% Clopper-Pearson lower bound (D119)"
   },
   "not_covered": [
-    "clustering: frames are drawn independently (see data/cluster_posthoc.json)",
+    "clustering of gold frames; `dependence` overdisperses the unlabelled count only (see data/cluster_posthoc.json)",
     "rater error: the single rater is taken as the truth",
-    "populations far from the observed tables"
+    "populations far from the observed tables, and populations between the four tried"
   ],
   "summary": {
     "n_prevalence_cells": 12,
     "n_margin_cells": 8,
-    "n_scenario_cells": 60,
-    "n_scenario_cells_below_nominal_minus_one_point": 55,
-    "min_coverage_any": 0.841765,
-    "max_coverage_any": 0.94371,
-    "prevalence_min_coverage": 0.841765,
-    "prevalence_max_coverage": 0.933475,
-    "prevalence_min_coverage_student_t": 0.85897,
-    "prevalence_max_one_sided_miss_above_truth": 0.154895,
-    "prevalence_max_one_sided_miss_below_truth": 0.0541,
+    "n_scenario_cells": 80,
+    "n_scenario_cells_below_nominal_minus_one_point": 71,
+    "min_coverage_any": 0.524315,
+    "max_coverage_any": 0.94649,
+    "prevalence_min_coverage": 0.524315,
+    "prevalence_max_coverage": 0.940895,
+    "prevalence_min_coverage_student_t": 0.524515,
+    "prevalence_max_one_sided_miss_above_truth": 0.475145,
+    "prevalence_max_one_sided_miss_below_truth": 0.118755,
     "n_prevalence_readings_changed_student_t": 0,
-    "margin_min_coverage": 0.9173,
-    "margin_max_coverage": 0.94371,
-    "margin_min_coverage_student_t": 0.925395,
-    "margin_max_widening_factor": 1.154228366,
+    "n_prevalence_cells_worst_in_lower_bound": 8,
+    "margin_min_coverage": 0.73743,
+    "margin_max_coverage": 0.94649,
+    "margin_min_coverage_any_pair": 0.73743,
+    "margin_min_coverage_student_t": 0.740245,
+    "margin_max_widening_factor": 2.909649933,
     "n_margin_cells_without_finite_calibration": 0,
     "n_margin_readings_changed_student_t": 0,
-    "n_margin_readings_changed_calibrated": 0,
-    "headline_vendor_epic_manipulation_min_coverage": 0.929615,
-    "headline_vendor_epic_hand_count_min_coverage": 0.923365
+    "n_margin_readings_changed_calibrated": 1,
+    "margin_readings_changed_calibrated": [
+      "vendor_full_arm:egocentric-10k_minus_ego4d:hand_count"
+    ],
+    "headline_vendor_epic_manipulation_min_coverage": 0.90371,
+    "headline_vendor_epic_hand_count_min_coverage": 0.801985,
+    "gold_only_exact_n_tests": 4,
+    "gold_only_exact_n_rejecting_equal_rates": 2,
+    "dependence_min_coverage": 0.4423,
+    "dependence_max_coverage_drop": 0.430295,
+    "d113_three_populations": {
+      "n_scenario_cells": 60,
+      "n_scenario_cells_below_nominal_minus_one_point": 55,
+      "prevalence_min_coverage": 0.841765,
+      "prevalence_max_coverage": 0.933475,
+      "prevalence_min_coverage_student_t": 0.85897,
+      "prevalence_max_one_sided_miss_above_truth": 0.154895,
+      "prevalence_max_one_sided_miss_below_truth": 0.0541,
+      "margin_min_coverage": 0.9173,
+      "margin_max_coverage": 0.94371,
+      "margin_min_coverage_student_t": 0.925395,
+      "margin_max_widening_factor": 1.154228366,
+      "n_margin_readings_changed_calibrated": 0,
+      "calibrated_min_coverage_in_lower_bound": 0.753775,
+      "calibrated_min_coverage_any_pair": 0.753775
+    }
   },
   "prevalence": {
     "open_judge_gold_pool": {
@@ -122,12 +153,35 @@
               "share_zero_se": 0.000545,
               "mean_se_over_sd_of_estimate": 0.9549531756,
               "calibrated_critical_value": 2.426970909
+            },
+            "lower_bound": {
+              "population": {
+                "p_judge_positive": 0.955,
+                "q_given_judge_no": 0.0,
+                "q_given_judge_yes": 0.9940451029,
+                "true_prevalence": 0.9493130732
+              },
+              "coverage": 0.85604,
+              "coverage_mc_se": 0.0007849698032,
+              "coverage_student_t": 0.85752,
+              "miss_interval_above_truth": 0.13819,
+              "miss_interval_below_truth": 0.00577,
+              "share_zero_se": 0.038365,
+              "mean_se_over_sd_of_estimate": 0.8459627578,
+              "calibrated_critical_value": 3.508937283
             }
           },
-          "min_coverage": 0.87409,
-          "min_coverage_student_t": 0.887465,
-          "max_miss_interval_above_truth": 0.118545,
-          "max_miss_interval_below_truth": 0.01242
+          "min_coverage": 0.85604,
+          "min_coverage_scenario": "lower_bound",
+          "min_coverage_student_t": 0.85752,
+          "max_miss_interval_above_truth": 0.13819,
+          "max_miss_interval_below_truth": 0.01242,
+          "d113_three_populations": {
+            "min_coverage": 0.87409,
+            "min_coverage_student_t": 0.887465,
+            "max_miss_interval_above_truth": 0.118545,
+            "max_miss_interval_below_truth": 0.01242
+          }
         },
         "manipulation": {
           "table_judge_by_rater": [
@@ -210,12 +264,35 @@
               "share_zero_se": 1.5e-05,
               "mean_se_over_sd_of_estimate": 0.9646028348,
               "calibrated_critical_value": 2.175866886
+            },
+            "lower_bound": {
+              "population": {
+                "p_judge_positive": 0.9,
+                "q_given_judge_no": 0.0,
+                "q_given_judge_yes": 0.9855026112,
+                "true_prevalence": 0.8869523501
+              },
+              "coverage": 0.934995,
+              "coverage_mc_se": 0.0005512683102,
+              "coverage_student_t": 0.936595,
+              "miss_interval_above_truth": 0.05522,
+              "miss_interval_below_truth": 0.009785,
+              "share_zero_se": 0.00055,
+              "mean_se_over_sd_of_estimate": 0.979707286,
+              "calibrated_critical_value": 2.229063612
             }
           },
           "min_coverage": 0.92879,
+          "min_coverage_scenario": "upper_bound",
           "min_coverage_student_t": 0.933365,
           "max_miss_interval_above_truth": 0.059275,
-          "max_miss_interval_below_truth": 0.016325
+          "max_miss_interval_below_truth": 0.016325,
+          "d113_three_populations": {
+            "min_coverage": 0.92879,
+            "min_coverage_student_t": 0.933365,
+            "max_miss_interval_above_truth": 0.059275,
+            "max_miss_interval_below_truth": 0.016325
+          }
         }
       },
       "ego4d": {
@@ -300,12 +377,35 @@
               "share_zero_se": 0.0,
               "mean_se_over_sd_of_estimate": 0.9611366752,
               "calibrated_critical_value": 2.130638151
+            },
+            "lower_bound": {
+              "population": {
+                "p_judge_positive": 0.68,
+                "q_given_judge_no": 0.0,
+                "q_given_judge_yes": 0.9828090034,
+                "true_prevalence": 0.6683101223
+              },
+              "coverage": 0.93569,
+              "coverage_mc_se": 0.0005485172007,
+              "coverage_student_t": 0.95442,
+              "miss_interval_above_truth": 0.049095,
+              "miss_interval_below_truth": 0.015215,
+              "share_zero_se": 2.5e-05,
+              "mean_se_over_sd_of_estimate": 0.9829928578,
+              "calibrated_critical_value": 1.973795063
             }
           },
           "min_coverage": 0.91883,
+          "min_coverage_scenario": "plug_in",
           "min_coverage_student_t": 0.92408,
           "max_miss_interval_above_truth": 0.070995,
-          "max_miss_interval_below_truth": 0.027835
+          "max_miss_interval_below_truth": 0.027835,
+          "d113_three_populations": {
+            "min_coverage": 0.91883,
+            "min_coverage_student_t": 0.92408,
+            "max_miss_interval_above_truth": 0.070995,
+            "max_miss_interval_below_truth": 0.027835
+          }
         },
         "manipulation": {
           "table_judge_by_rater": [
@@ -388,12 +488,35 @@
               "share_zero_se": 0.0,
               "mean_se_over_sd_of_estimate": 0.9657966211,
               "calibrated_critical_value": 2.122172715
+            },
+            "lower_bound": {
+              "population": {
+                "p_judge_positive": 0.63,
+                "q_given_judge_no": 0.0,
+                "q_given_judge_yes": 0.9321935271,
+                "true_prevalence": 0.587281922
+              },
+              "coverage": 0.92085,
+              "coverage_mc_se": 0.0006036773869,
+              "coverage_student_t": 0.93707,
+              "miss_interval_above_truth": 0.0688,
+              "miss_interval_below_truth": 0.01035,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9728932391,
+              "calibrated_critical_value": 2.132018683
             }
           },
-          "min_coverage": 0.92211,
+          "min_coverage": 0.92085,
+          "min_coverage_scenario": "lower_bound",
           "min_coverage_student_t": 0.9314,
-          "max_miss_interval_above_truth": 0.061255,
-          "max_miss_interval_below_truth": 0.032745
+          "max_miss_interval_above_truth": 0.0688,
+          "max_miss_interval_below_truth": 0.032745,
+          "d113_three_populations": {
+            "min_coverage": 0.92211,
+            "min_coverage_student_t": 0.9314,
+            "max_miss_interval_above_truth": 0.061255,
+            "max_miss_interval_below_truth": 0.032745
+          }
         }
       },
       "epic-kitchens-100": {
@@ -478,12 +601,35 @@
               "share_zero_se": 6.5e-05,
               "mean_se_over_sd_of_estimate": 0.9555031701,
               "calibrated_critical_value": 2.23081976
+            },
+            "lower_bound": {
+              "population": {
+                "p_judge_positive": 0.92,
+                "q_given_judge_no": 0.0,
+                "q_given_judge_yes": 0.9933794176,
+                "true_prevalence": 0.9139090642
+              },
+              "coverage": 0.940895,
+              "coverage_mc_se": 0.000527312047,
+              "coverage_student_t": 0.94283,
+              "miss_interval_above_truth": 0.05025,
+              "miss_interval_below_truth": 0.008855,
+              "share_zero_se": 0.004605,
+              "mean_se_over_sd_of_estimate": 0.9516975687,
+              "calibrated_critical_value": 2.506729928
             }
           },
           "min_coverage": 0.91574,
+          "min_coverage_scenario": "jeffreys",
           "min_coverage_student_t": 0.92245,
           "max_miss_interval_above_truth": 0.07531,
-          "max_miss_interval_below_truth": 0.01507
+          "max_miss_interval_below_truth": 0.01507,
+          "d113_three_populations": {
+            "min_coverage": 0.91574,
+            "min_coverage_student_t": 0.92245,
+            "max_miss_interval_above_truth": 0.07531,
+            "max_miss_interval_below_truth": 0.01507
+          }
         },
         "manipulation": {
           "table_judge_by_rater": [
@@ -566,12 +712,35 @@
               "share_zero_se": 5e-06,
               "mean_se_over_sd_of_estimate": 0.9654191949,
               "calibrated_critical_value": 2.177168026
+            },
+            "lower_bound": {
+              "population": {
+                "p_judge_positive": 0.875,
+                "q_given_judge_no": 0.03677143789,
+                "q_given_judge_yes": 0.9834481408,
+                "true_prevalence": 0.8651135529
+              },
+              "coverage": 0.932225,
+              "coverage_mc_se": 0.0005620567114,
+              "coverage_student_t": 0.936575,
+              "miss_interval_above_truth": 0.05533,
+              "miss_interval_below_truth": 0.012445,
+              "share_zero_se": 0.00015,
+              "mean_se_over_sd_of_estimate": 0.9802419026,
+              "calibrated_critical_value": 2.070899989
             }
           },
           "min_coverage": 0.92872,
+          "min_coverage_scenario": "jeffreys",
           "min_coverage_student_t": 0.933165,
-          "max_miss_interval_above_truth": 0.05518,
-          "max_miss_interval_below_truth": 0.01832
+          "max_miss_interval_above_truth": 0.05533,
+          "max_miss_interval_below_truth": 0.01832,
+          "d113_three_populations": {
+            "min_coverage": 0.92872,
+            "min_coverage_student_t": 0.933165,
+            "max_miss_interval_above_truth": 0.05518,
+            "max_miss_interval_below_truth": 0.01832
+          }
         }
       }
     },
@@ -658,12 +827,35 @@
               "share_zero_se": 0.00027,
               "mean_se_over_sd_of_estimate": 0.9712802687,
               "calibrated_critical_value": 2.09381037
+            },
+            "lower_bound": {
+              "population": {
+                "p_judge_positive": 0.9646152286,
+                "q_given_judge_no": 0.0,
+                "q_given_judge_yes": 0.986462753,
+                "true_prevalence": 0.951556994
+              },
+              "coverage": 0.524315,
+              "coverage_mc_se": 0.0011167112,
+              "coverage_student_t": 0.524515,
+              "miss_interval_above_truth": 0.475145,
+              "miss_interval_below_truth": 0.00054,
+              "share_zero_se": 0.04297,
+              "mean_se_over_sd_of_estimate": 0.6288105168,
+              "calibrated_critical_value": 9.580469845
             }
           },
-          "min_coverage": 0.841765,
-          "min_coverage_student_t": 0.85897,
-          "max_miss_interval_above_truth": 0.154895,
-          "max_miss_interval_below_truth": 0.01133
+          "min_coverage": 0.524315,
+          "min_coverage_scenario": "lower_bound",
+          "min_coverage_student_t": 0.524515,
+          "max_miss_interval_above_truth": 0.475145,
+          "max_miss_interval_below_truth": 0.01133,
+          "d113_three_populations": {
+            "min_coverage": 0.841765,
+            "min_coverage_student_t": 0.85897,
+            "max_miss_interval_above_truth": 0.154895,
+            "max_miss_interval_below_truth": 0.01133
+          }
         },
         "manipulation": {
           "table_judge_by_rater": [
@@ -746,12 +938,35 @@
               "share_zero_se": 5e-06,
               "mean_se_over_sd_of_estimate": 0.9802983029,
               "calibrated_critical_value": 2.118822821
+            },
+            "lower_bound": {
+              "population": {
+                "p_judge_positive": 0.9168609956,
+                "q_given_judge_no": 0.0127414551,
+                "q_given_judge_yes": 0.9547773583,
+                "true_prevalence": 0.8764574312
+              },
+              "coverage": 0.91859,
+              "coverage_mc_se": 0.0006114834908,
+              "coverage_student_t": 0.920085,
+              "miss_interval_above_truth": 0.077415,
+              "miss_interval_below_truth": 0.003995,
+              "share_zero_se": 0.000295,
+              "mean_se_over_sd_of_estimate": 0.9168612739,
+              "calibrated_critical_value": 13.59357041
             }
           },
-          "min_coverage": 0.921025,
-          "min_coverage_student_t": 0.92587,
-          "max_miss_interval_above_truth": 0.06605,
-          "max_miss_interval_below_truth": 0.016995
+          "min_coverage": 0.91859,
+          "min_coverage_scenario": "lower_bound",
+          "min_coverage_student_t": 0.920085,
+          "max_miss_interval_above_truth": 0.077415,
+          "max_miss_interval_below_truth": 0.016995,
+          "d113_three_populations": {
+            "min_coverage": 0.921025,
+            "min_coverage_student_t": 0.92587,
+            "max_miss_interval_above_truth": 0.06605,
+            "max_miss_interval_below_truth": 0.016995
+          }
         }
       },
       "ego4d": {
@@ -836,12 +1051,35 @@
               "share_zero_se": 0.0,
               "mean_se_over_sd_of_estimate": 0.9613772311,
               "calibrated_critical_value": 2.151238147
+            },
+            "lower_bound": {
+              "population": {
+                "p_judge_positive": 0.6731434385,
+                "q_given_judge_no": 0.0,
+                "q_given_judge_yes": 0.9383244826,
+                "true_prevalence": 0.6316269686
+              },
+              "coverage": 0.716425,
+              "coverage_mc_se": 0.001007869583,
+              "coverage_student_t": 0.71757,
+              "miss_interval_above_truth": 0.27962,
+              "miss_interval_below_truth": 0.003955,
+              "share_zero_se": 5e-06,
+              "mean_se_over_sd_of_estimate": 0.8510031324,
+              "calibrated_critical_value": 9.703480056
             }
           },
-          "min_coverage": 0.8681,
-          "min_coverage_student_t": 0.87266,
-          "max_miss_interval_above_truth": 0.118285,
-          "max_miss_interval_below_truth": 0.03325
+          "min_coverage": 0.716425,
+          "min_coverage_scenario": "lower_bound",
+          "min_coverage_student_t": 0.71757,
+          "max_miss_interval_above_truth": 0.27962,
+          "max_miss_interval_below_truth": 0.03325,
+          "d113_three_populations": {
+            "min_coverage": 0.8681,
+            "min_coverage_student_t": 0.87266,
+            "max_miss_interval_above_truth": 0.118285,
+            "max_miss_interval_below_truth": 0.03325
+          }
         },
         "manipulation": {
           "table_judge_by_rater": [
@@ -924,12 +1162,35 @@
               "share_zero_se": 0.0,
               "mean_se_over_sd_of_estimate": 0.9650139397,
               "calibrated_critical_value": 2.130004674
+            },
+            "lower_bound": {
+              "population": {
+                "p_judge_positive": 0.499491353,
+                "q_given_judge_no": 0.004652171732,
+                "q_given_judge_yes": 0.9555351576,
+                "true_prevalence": 0.4796100009
+              },
+              "coverage": 0.530955,
+              "coverage_mc_se": 0.001115889304,
+              "coverage_student_t": 0.535225,
+              "miss_interval_above_truth": 0.46498,
+              "miss_interval_below_truth": 0.004065,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.7662735275,
+              "calibrated_critical_value": 5.188674108
             }
           },
-          "min_coverage": 0.907495,
-          "min_coverage_student_t": 0.92181,
-          "max_miss_interval_above_truth": 0.06986,
-          "max_miss_interval_below_truth": 0.033165
+          "min_coverage": 0.530955,
+          "min_coverage_scenario": "lower_bound",
+          "min_coverage_student_t": 0.535225,
+          "max_miss_interval_above_truth": 0.46498,
+          "max_miss_interval_below_truth": 0.033165,
+          "d113_three_populations": {
+            "min_coverage": 0.907495,
+            "min_coverage_student_t": 0.92181,
+            "max_miss_interval_above_truth": 0.06986,
+            "max_miss_interval_below_truth": 0.033165
+          }
         }
       },
       "epic-kitchens-100": {
@@ -1014,12 +1275,35 @@
               "share_zero_se": 1e-05,
               "mean_se_over_sd_of_estimate": 0.9505062426,
               "calibrated_critical_value": 2.198709458
+            },
+            "lower_bound": {
+              "population": {
+                "p_judge_positive": 0.9034482759,
+                "q_given_judge_no": 0.0,
+                "q_given_judge_yes": 0.9933794176,
+                "true_prevalence": 0.8974669221
+              },
+              "coverage": 0.63593,
+              "coverage_mc_se": 0.001075925265,
+              "coverage_student_t": 0.6453,
+              "miss_interval_above_truth": 0.36394,
+              "miss_interval_below_truth": 0.00013,
+              "share_zero_se": 0.00158,
+              "mean_se_over_sd_of_estimate": 0.6643876792,
+              "calibrated_critical_value": 3.55611715
             }
           },
-          "min_coverage": 0.86696,
-          "min_coverage_student_t": 0.867465,
-          "max_miss_interval_above_truth": 0.13042,
-          "max_miss_interval_below_truth": 0.015815
+          "min_coverage": 0.63593,
+          "min_coverage_scenario": "lower_bound",
+          "min_coverage_student_t": 0.6453,
+          "max_miss_interval_above_truth": 0.36394,
+          "max_miss_interval_below_truth": 0.015815,
+          "d113_three_populations": {
+            "min_coverage": 0.86696,
+            "min_coverage_student_t": 0.867465,
+            "max_miss_interval_above_truth": 0.13042,
+            "max_miss_interval_below_truth": 0.015815
+          }
         },
         "manipulation": {
           "table_judge_by_rater": [
@@ -1102,12 +1386,35 @@
               "share_zero_se": 5e-06,
               "mean_se_over_sd_of_estimate": 0.9537634602,
               "calibrated_critical_value": 2.21933918
+            },
+            "lower_bound": {
+              "population": {
+                "p_judge_positive": 0.85,
+                "q_given_judge_no": 0.03046016566,
+                "q_given_judge_yes": 0.9989319605,
+                "true_prevalence": 0.8536611912
+              },
+              "coverage": 0.872595,
+              "coverage_mc_se": 0.0007455634312,
+              "coverage_student_t": 0.87824,
+              "miss_interval_above_truth": 0.00865,
+              "miss_interval_below_truth": 0.118755,
+              "share_zero_se": 7.5e-05,
+              "mean_se_over_sd_of_estimate": 0.7047593685,
+              "calibrated_critical_value": 2.47803196
             }
           },
-          "min_coverage": 0.907165,
-          "min_coverage_student_t": 0.91441,
+          "min_coverage": 0.872595,
+          "min_coverage_scenario": "lower_bound",
+          "min_coverage_student_t": 0.87824,
           "max_miss_interval_above_truth": 0.05735,
-          "max_miss_interval_below_truth": 0.0541
+          "max_miss_interval_below_truth": 0.118755,
+          "d113_three_populations": {
+            "min_coverage": 0.907165,
+            "min_coverage_student_t": 0.91441,
+            "max_miss_interval_above_truth": 0.05735,
+            "max_miss_interval_below_truth": 0.0541
+          }
         }
       }
     }
@@ -1119,6 +1426,7 @@
           "corrected_margin_pp": 3.015100606,
           "se_pp": 4.206218055,
           "published_margin_pp": 6.05,
+          "distance_from_zero_in_se": 0.7168198527,
           "normal": {
             "critical_value": 1.959963985,
             "ci_pp": {
@@ -1171,20 +1479,132 @@
               "share_zero_se": 0.0,
               "mean_se_over_sd_of_estimate": 0.9611986192,
               "calibrated_critical_value": 2.04585964
+            },
+            "lower_bound": {
+              "true_margin_pp": 3.540400907,
+              "coverage": 0.926215,
+              "coverage_mc_se": 0.0005845544191,
+              "coverage_student_t": 0.927545,
+              "miss_interval_above_truth": 0.04025,
+              "miss_interval_below_truth": 0.033535,
+              "share_zero_se": 0.00018,
+              "mean_se_over_sd_of_estimate": 0.9245317757,
+              "calibrated_critical_value": 2.16697219
             }
           },
-          "min_coverage": 0.934815,
-          "min_coverage_student_t": 0.93752,
-          "min_coverage_scenario": "jeffreys",
+          "scenario_pairs": {
+            "plug_in|plug_in": {
+              "coverage": 0.936605,
+              "calibrated_critical_value": 2.070947907,
+              "true_margin_pp": 3.724074074
+            },
+            "plug_in|jeffreys": {
+              "coverage": 0.935515,
+              "calibrated_critical_value": 2.07800035,
+              "true_margin_pp": 3.927056277
+            },
+            "plug_in|upper_bound": {
+              "coverage": 0.935095,
+              "calibrated_critical_value": 2.087774876,
+              "true_margin_pp": 7.479740141
+            },
+            "plug_in|lower_bound": {
+              "coverage": 0.929015,
+              "calibrated_critical_value": 2.142802557,
+              "true_margin_pp": 0.9257602496
+            },
+            "jeffreys|plug_in": {
+              "coverage": 0.9368,
+              "calibrated_critical_value": 2.071579641,
+              "true_margin_pp": 3.555972981
+            },
+            "jeffreys|jeffreys": {
+              "coverage": 0.934815,
+              "calibrated_critical_value": 2.08176791,
+              "true_margin_pp": 3.758955184
+            },
+            "jeffreys|upper_bound": {
+              "coverage": 0.935225,
+              "calibrated_critical_value": 2.083527759,
+              "true_margin_pp": 7.311639048
+            },
+            "jeffreys|lower_bound": {
+              "coverage": 0.927545,
+              "calibrated_critical_value": 2.15181299,
+              "true_margin_pp": 0.7576591567
+            },
+            "upper_bound|plug_in": {
+              "coverage": 0.94046,
+              "calibrated_critical_value": 2.040470819,
+              "true_margin_pp": 0.08156526776
+            },
+            "upper_bound|jeffreys": {
+              "coverage": 0.938995,
+              "calibrated_critical_value": 2.051191323,
+              "true_margin_pp": 0.2845474707
+            },
+            "upper_bound|upper_bound": {
+              "coverage": 0.939545,
+              "calibrated_critical_value": 2.04585964,
+              "true_margin_pp": 3.837231335
+            },
+            "upper_bound|lower_bound": {
+              "coverage": 0.93299,
+              "calibrated_critical_value": 2.114503496,
+              "true_margin_pp": -2.716748557
+            },
+            "lower_bound|plug_in": {
+              "coverage": 0.930335,
+              "calibrated_critical_value": 2.120308237,
+              "true_margin_pp": 6.338714731
+            },
+            "lower_bound|jeffreys": {
+              "coverage": 0.92988,
+              "calibrated_critical_value": 2.130526264,
+              "true_margin_pp": 6.541696934
+            },
+            "lower_bound|upper_bound": {
+              "coverage": 0.930635,
+              "calibrated_critical_value": 2.132486755,
+              "true_margin_pp": 10.0943808
+            },
+            "lower_bound|lower_bound": {
+              "coverage": 0.926215,
+              "calibrated_critical_value": 2.16697219,
+              "true_margin_pp": 3.540400907
+            }
+          },
+          "min_coverage": 0.926215,
+          "min_coverage_student_t": 0.927545,
+          "min_coverage_scenario": "lower_bound",
+          "min_coverage_any_pair": 0.926215,
+          "min_coverage_pair": "lower_bound|lower_bound",
           "calibrated": {
-            "critical_value": 2.08176791,
-            "widening_factor": 1.062146002,
+            "critical_value": 2.16697219,
+            "widening_factor": 1.105618372,
             "ci_pp": {
-              "lo": -5.741269161,
-              "hi": 11.77147037
+              "lo": -6.099656944,
+              "hi": 12.12985816
             },
             "published_inside": true,
             "excludes_zero": false
+          },
+          "d113_three_populations": {
+            "min_coverage": 0.934815,
+            "min_coverage_student_t": 0.93752,
+            "calibrated": {
+              "critical_value": 2.08176791,
+              "widening_factor": 1.062146002,
+              "ci_pp": {
+                "lo": -5.741269161,
+                "hi": 11.77147037
+              },
+              "published_inside": true,
+              "excludes_zero": false,
+              "coverage_in_lower_bound": 0.939215,
+              "min_coverage_any_pair": 0.939215
+            },
+            "reading_changes_calibrated": false
           },
           "reading_changes": {
             "student_t": false,
@@ -1195,6 +1615,7 @@
           "corrected_margin_pp": -1.015723616,
           "se_pp": 5.439257913,
           "published_margin_pp": 6.62,
+          "distance_from_zero_in_se": 0.1867393736,
           "normal": {
             "critical_value": 1.959963985,
             "ci_pp": {
@@ -1247,20 +1668,132 @@
               "share_zero_se": 0.0,
               "mean_se_over_sd_of_estimate": 0.9685283434,
               "calibrated_critical_value": 2.03735523
+            },
+            "lower_bound": {
+              "true_margin_pp": 2.183879716,
+              "coverage": 0.94649,
+              "coverage_mc_se": 0.0005032230117,
+              "coverage_student_t": 0.949335,
+              "miss_interval_above_truth": 0.02681,
+              "miss_interval_below_truth": 0.0267,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9841661508,
+              "calibrated_critical_value": 1.987754133
+            }
+          },
+          "scenario_pairs": {
+            "plug_in|plug_in": {
+              "coverage": 0.94371,
+              "calibrated_critical_value": 2.0127066,
+              "true_margin_pp": 0.5131578947
+            },
+            "plug_in|jeffreys": {
+              "coverage": 0.94355,
+              "calibrated_critical_value": 2.012591909,
+              "true_margin_pp": 0.9271507646
+            },
+            "plug_in|upper_bound": {
+              "coverage": 0.94147,
+              "calibrated_critical_value": 2.034797561,
+              "true_margin_pp": 4.362644563
+            },
+            "plug_in|lower_bound": {
+              "coverage": 0.946115,
+              "calibrated_critical_value": 1.993041847,
+              "true_margin_pp": -1.2481974
+            },
+            "jeffreys|plug_in": {
+              "coverage": 0.9423,
+              "calibrated_critical_value": 2.02459864,
+              "true_margin_pp": 0.5332512315
+            },
+            "jeffreys|jeffreys": {
+              "coverage": 0.942715,
+              "calibrated_critical_value": 2.022405679,
+              "true_margin_pp": 0.9472441014
+            },
+            "jeffreys|upper_bound": {
+              "coverage": 0.94064,
+              "calibrated_critical_value": 2.037621779,
+              "true_margin_pp": 4.3827379
+            },
+            "jeffreys|lower_bound": {
+              "coverage": 0.94534,
+              "calibrated_critical_value": 1.99806282,
+              "true_margin_pp": -1.228104063
+            },
+            "upper_bound|plug_in": {
+              "coverage": 0.94042,
+              "calibrated_critical_value": 2.038262156,
+              "true_margin_pp": -2.560000271
+            },
+            "upper_bound|jeffreys": {
+              "coverage": 0.94081,
+              "calibrated_critical_value": 2.039161172,
+              "true_margin_pp": -2.146007401
+            },
+            "upper_bound|upper_bound": {
+              "coverage": 0.940355,
+              "calibrated_critical_value": 2.03735523,
+              "true_margin_pp": 1.289486398
+            },
+            "upper_bound|lower_bound": {
+              "coverage": 0.94063,
+              "calibrated_critical_value": 2.039007309,
+              "true_margin_pp": -4.321355565
+            },
+            "lower_bound|plug_in": {
+              "coverage": 0.941595,
+              "calibrated_critical_value": 2.030090206,
+              "true_margin_pp": 3.945235011
+            },
+            "lower_bound|jeffreys": {
+              "coverage": 0.94132,
+              "calibrated_critical_value": 2.029272748,
+              "true_margin_pp": 4.359227881
+            },
+            "lower_bound|upper_bound": {
+              "coverage": 0.93924,
+              "calibrated_critical_value": 2.052861849,
+              "true_margin_pp": 7.794721679
+            },
+            "lower_bound|lower_bound": {
+              "coverage": 0.94649,
+              "calibrated_critical_value": 1.987754133,
+              "true_margin_pp": 2.183879716
             }
           },
           "min_coverage": 0.940355,
           "min_coverage_student_t": 0.94305,
           "min_coverage_scenario": "upper_bound",
+          "min_coverage_any_pair": 0.93924,
+          "min_coverage_pair": "lower_bound|upper_bound",
           "calibrated": {
-            "critical_value": 2.03735523,
-            "widening_factor": 1.039486055,
+            "critical_value": 2.052861849,
+            "widening_factor": 1.04739774,
             "ci_pp": {
-              "lo": -12.09742417,
-              "hi": 10.06597694
+              "lo": -12.18176867,
+              "hi": 10.15032144
             },
             "published_inside": true,
             "excludes_zero": false
+          },
+          "d113_three_populations": {
+            "min_coverage": 0.940355,
+            "min_coverage_student_t": 0.94305,
+            "calibrated": {
+              "critical_value": 2.03735523,
+              "widening_factor": 1.039486055,
+              "ci_pp": {
+                "lo": -12.09742417,
+                "hi": 10.06597694
+              },
+              "published_inside": true,
+              "excludes_zero": false,
+              "coverage_in_lower_bound": 0.955865,
+              "min_coverage_any_pair": 0.948085
+            },
+            "reading_changes_calibrated": false
           },
           "reading_changes": {
             "student_t": false,
@@ -1273,6 +1806,7 @@
           "corrected_margin_pp": 31.22860823,
           "se_pp": 6.263153482,
           "published_margin_pp": 29.09,
+          "distance_from_zero_in_se": 4.986083819,
           "normal": {
             "critical_value": 1.959963985,
             "ci_pp": {
@@ -1325,20 +1859,132 @@
               "share_zero_se": 0.0,
               "mean_se_over_sd_of_estimate": 0.9601598974,
               "calibrated_critical_value": 2.095361837
+            },
+            "lower_bound": {
+              "true_margin_pp": 28.1002951,
+              "coverage": 0.942765,
+              "coverage_mc_se": 0.0005194186884,
+              "coverage_student_t": 0.94877,
+              "miss_interval_above_truth": 0.02579,
+              "miss_interval_below_truth": 0.031445,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9609873087,
+              "calibrated_critical_value": 2.038299295
+            }
+          },
+          "scenario_pairs": {
+            "plug_in|plug_in": {
+              "coverage": 0.934405,
+              "calibrated_critical_value": 2.097051551,
+              "true_margin_pp": 30.79285714
+            },
+            "plug_in|jeffreys": {
+              "coverage": 0.937755,
+              "calibrated_critical_value": 2.064941769,
+              "true_margin_pp": 30.44393939
+            },
+            "plug_in|upper_bound": {
+              "coverage": 0.93265,
+              "calibrated_critical_value": 2.109957082,
+              "true_margin_pp": 33.65405948
+            },
+            "plug_in|lower_bound": {
+              "coverage": 0.94395,
+              "calibrated_critical_value": 2.010917836,
+              "true_margin_pp": 25.48565444
+            },
+            "jeffreys|plug_in": {
+              "coverage": 0.93543,
+              "calibrated_critical_value": 2.081655647,
+              "true_margin_pp": 30.62475605
+            },
+            "jeffreys|jeffreys": {
+              "coverage": 0.937155,
+              "calibrated_critical_value": 2.064776251,
+              "true_margin_pp": 30.2758383
+            },
+            "jeffreys|upper_bound": {
+              "coverage": 0.932025,
+              "calibrated_critical_value": 2.11136892,
+              "true_margin_pp": 33.48595839
+            },
+            "jeffreys|lower_bound": {
+              "coverage": 0.942795,
+              "calibrated_critical_value": 2.020552927,
+              "true_margin_pp": 25.31755334
+            },
+            "upper_bound|plug_in": {
+              "coverage": 0.94101,
+              "calibrated_critical_value": 2.035361657,
+              "true_margin_pp": 27.15034834
+            },
+            "upper_bound|jeffreys": {
+              "coverage": 0.940345,
+              "calibrated_critical_value": 2.040241472,
+              "true_margin_pp": 26.80143059
+            },
+            "upper_bound|upper_bound": {
+              "coverage": 0.93441,
+              "calibrated_critical_value": 2.095361837,
+              "true_margin_pp": 30.01155068
+            },
+            "upper_bound|lower_bound": {
+              "coverage": 0.94451,
+              "calibrated_critical_value": 2.005450954,
+              "true_margin_pp": 21.84314563
+            },
+            "lower_bound|plug_in": {
+              "coverage": 0.92682,
+              "calibrated_critical_value": 2.156954522,
+              "true_margin_pp": 33.4074978
+            },
+            "lower_bound|jeffreys": {
+              "coverage": 0.933025,
+              "calibrated_critical_value": 2.11738716,
+              "true_margin_pp": 33.05858005
+            },
+            "lower_bound|upper_bound": {
+              "coverage": 0.93098,
+              "calibrated_critical_value": 2.127483508,
+              "true_margin_pp": 36.26870014
+            },
+            "lower_bound|lower_bound": {
+              "coverage": 0.942765,
+              "calibrated_critical_value": 2.038299295,
+              "true_margin_pp": 28.1002951
             }
           },
           "min_coverage": 0.934405,
           "min_coverage_student_t": 0.94121,
           "min_coverage_scenario": "plug_in",
+          "min_coverage_any_pair": 0.92682,
+          "min_coverage_pair": "lower_bound|plug_in",
           "calibrated": {
-            "critical_value": 2.097051551,
-            "widening_factor": 1.069943921,
+            "critical_value": 2.156954522,
+            "widening_factor": 1.100507223,
             "ci_pp": {
-              "lo": 18.09445251,
-              "hi": 44.36276396
+              "lo": 17.71927101,
+              "hi": 44.73794545
             },
             "published_inside": true,
             "excludes_zero": true
+          },
+          "d113_three_populations": {
+            "min_coverage": 0.934405,
+            "min_coverage_student_t": 0.94121,
+            "calibrated": {
+              "critical_value": 2.097051551,
+              "widening_factor": 1.069943921,
+              "ci_pp": {
+                "lo": 18.09445251,
+                "hi": 44.36276396
+              },
+              "published_inside": true,
+              "excludes_zero": true,
+              "coverage_in_lower_bound": 0.957785,
+              "min_coverage_any_pair": 0.94287
+            },
+            "reading_changes_calibrated": false
           },
           "reading_changes": {
             "student_t": false,
@@ -1349,6 +1995,7 @@
           "corrected_margin_pp": 35.05570496,
           "se_pp": 7.727090389,
           "published_margin_pp": 41.59,
+          "distance_from_zero_in_se": 4.536727693,
           "normal": {
             "critical_value": 1.959963985,
             "ci_pp": {
@@ -1401,20 +2048,132 @@
               "share_zero_se": 0.0,
               "mean_se_over_sd_of_estimate": 0.9651037283,
               "calibrated_critical_value": 2.089096595
+            },
+            "lower_bound": {
+              "true_margin_pp": 29.96704281,
+              "coverage": 0.9412,
+              "coverage_mc_se": 0.0005260349798,
+              "coverage_student_t": 0.94803,
+              "miss_interval_above_truth": 0.01701,
+              "miss_interval_below_truth": 0.04179,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9787977476,
+              "calibrated_critical_value": 2.038412304
+            }
+          },
+          "scenario_pairs": {
+            "plug_in|plug_in": {
+              "coverage": 0.93648,
+              "calibrated_critical_value": 2.084443751,
+              "true_margin_pp": 34.26315789
+            },
+            "plug_in|jeffreys": {
+              "coverage": 0.937705,
+              "calibrated_critical_value": 2.068763523,
+              "true_margin_pp": 33.29952153
+            },
+            "plug_in|upper_bound": {
+              "coverage": 0.93558,
+              "calibrated_critical_value": 2.085153719,
+              "true_margin_pp": 36.00510176
+            },
+            "plug_in|lower_bound": {
+              "coverage": 0.9453,
+              "calibrated_critical_value": 2.00115688,
+              "true_margin_pp": 26.53496569
+            },
+            "jeffreys|plug_in": {
+              "coverage": 0.93478,
+              "calibrated_critical_value": 2.096033419,
+              "true_margin_pp": 34.28325123
+            },
+            "jeffreys|jeffreys": {
+              "coverage": 0.936955,
+              "calibrated_critical_value": 2.074943753,
+              "true_margin_pp": 33.31961487
+            },
+            "jeffreys|upper_bound": {
+              "coverage": 0.93494,
+              "calibrated_critical_value": 2.093853856,
+              "true_margin_pp": 36.0251951
+            },
+            "jeffreys|lower_bound": {
+              "coverage": 0.943305,
+              "calibrated_critical_value": 2.015306003,
+              "true_margin_pp": 26.55505903
+            },
+            "upper_bound|plug_in": {
+              "coverage": 0.937685,
+              "calibrated_critical_value": 2.06672423,
+              "true_margin_pp": 31.18999973
+            },
+            "upper_bound|jeffreys": {
+              "coverage": 0.938075,
+              "calibrated_critical_value": 2.060738895,
+              "true_margin_pp": 30.22636337
+            },
+            "upper_bound|upper_bound": {
+              "coverage": 0.9354,
+              "calibrated_critical_value": 2.089096595,
+              "true_margin_pp": 32.93194359
+            },
+            "upper_bound|lower_bound": {
+              "coverage": 0.94317,
+              "calibrated_critical_value": 2.017423311,
+              "true_margin_pp": 23.46180752
+            },
+            "lower_bound|plug_in": {
+              "coverage": 0.931565,
+              "calibrated_critical_value": 2.132611376,
+              "true_margin_pp": 37.69523501
+            },
+            "lower_bound|jeffreys": {
+              "coverage": 0.935525,
+              "calibrated_critical_value": 2.09558228,
+              "true_margin_pp": 36.73159865
+            },
+            "lower_bound|upper_bound": {
+              "coverage": 0.933955,
+              "calibrated_critical_value": 2.097640877,
+              "true_margin_pp": 39.43717888
+            },
+            "lower_bound|lower_bound": {
+              "coverage": 0.9412,
+              "calibrated_critical_value": 2.038412304,
+              "true_margin_pp": 29.96704281
             }
           },
           "min_coverage": 0.9354,
           "min_coverage_student_t": 0.942685,
           "min_coverage_scenario": "upper_bound",
+          "min_coverage_any_pair": 0.931565,
+          "min_coverage_pair": "lower_bound|plug_in",
           "calibrated": {
-            "critical_value": 2.089096595,
-            "widening_factor": 1.065885196,
+            "critical_value": 2.132611376,
+            "widening_factor": 1.088087023,
             "ci_pp": {
-              "lo": 18.91306673,
-              "hi": 51.19834318
+              "lo": 18.57682409,
+              "hi": 51.53458582
             },
             "published_inside": true,
             "excludes_zero": true
+          },
+          "d113_three_populations": {
+            "min_coverage": 0.9354,
+            "min_coverage_student_t": 0.942685,
+            "calibrated": {
+              "critical_value": 2.089096595,
+              "widening_factor": 1.065885196,
+              "ci_pp": {
+                "lo": 18.91306673,
+                "hi": 51.19834318
+              },
+              "published_inside": true,
+              "excludes_zero": true,
+              "coverage_in_lower_bound": 0.95562,
+              "min_coverage_any_pair": 0.945615
+            },
+            "reading_changes_calibrated": false
           },
           "reading_changes": {
             "student_t": false,
@@ -1429,6 +2188,7 @@
           "corrected_margin_pp": 4.714533537,
           "se_pp": 3.585703962,
           "published_margin_pp": 6.05,
+          "distance_from_zero_in_se": 1.314813935,
           "normal": {
             "critical_value": 1.959963985,
             "ci_pp": {
@@ -1481,20 +2241,132 @@
               "share_zero_se": 0.0,
               "mean_se_over_sd_of_estimate": 0.9669762497,
               "calibrated_critical_value": 2.037518842
+            },
+            "lower_bound": {
+              "true_margin_pp": 5.409007196,
+              "coverage": 0.801985,
+              "coverage_mc_se": 0.0008910809721,
+              "coverage_student_t": 0.80549,
+              "miss_interval_above_truth": 0.1943,
+              "miss_interval_below_truth": 0.003715,
+              "share_zero_se": 6.5e-05,
+              "mean_se_over_sd_of_estimate": 0.724231517,
+              "calibrated_critical_value": 3.589055309
             }
           },
-          "min_coverage": 0.923365,
-          "min_coverage_student_t": 0.926395,
-          "min_coverage_scenario": "plug_in",
+          "scenario_pairs": {
+            "plug_in|plug_in": {
+              "coverage": 0.923365,
+              "calibrated_critical_value": 2.154041342,
+              "true_margin_pp": 4.718790681
+            },
+            "plug_in|jeffreys": {
+              "coverage": 0.92755,
+              "calibrated_critical_value": 2.127316087,
+              "true_margin_pp": 4.789613856
+            },
+            "plug_in|upper_bound": {
+              "coverage": 0.93271,
+              "calibrated_critical_value": 2.105260621,
+              "true_margin_pp": 7.699774116
+            },
+            "plug_in|lower_bound": {
+              "coverage": 0.90045,
+              "calibrated_critical_value": 3.46991292,
+              "true_margin_pp": 1.970821333
+            },
+            "jeffreys|plug_in": {
+              "coverage": 0.92906,
+              "calibrated_critical_value": 2.131139658,
+              "true_margin_pp": 4.607137643
+            },
+            "jeffreys|jeffreys": {
+              "coverage": 0.93014,
+              "calibrated_critical_value": 2.118696595,
+              "true_margin_pp": 4.677960817
+            },
+            "jeffreys|upper_bound": {
+              "coverage": 0.934795,
+              "calibrated_critical_value": 2.083458545,
+              "true_margin_pp": 7.588121078
+            },
+            "jeffreys|lower_bound": {
+              "coverage": 0.899785,
+              "calibrated_critical_value": 2.421804995,
+              "true_margin_pp": 1.859168295
+            },
+            "upper_bound|plug_in": {
+              "coverage": 0.938775,
+              "calibrated_critical_value": 2.057835121,
+              "true_margin_pp": 0.419422503
+            },
+            "upper_bound|jeffreys": {
+              "coverage": 0.93902,
+              "calibrated_critical_value": 2.059323579,
+              "true_margin_pp": 0.4902456772
+            },
+            "upper_bound|upper_bound": {
+              "coverage": 0.9403,
+              "calibrated_critical_value": 2.037518842,
+              "true_margin_pp": 3.400405938
+            },
+            "upper_bound|lower_bound": {
+              "coverage": 0.92918,
+              "calibrated_critical_value": 2.162379768,
+              "true_margin_pp": -2.328546845
+            },
+            "lower_bound|plug_in": {
+              "coverage": 0.84617,
+              "calibrated_critical_value": 4.56981544,
+              "true_margin_pp": 8.156976544
+            },
+            "lower_bound|jeffreys": {
+              "coverage": 0.8877,
+              "calibrated_critical_value": 2.477427472,
+              "true_margin_pp": 8.227799718
+            },
+            "lower_bound|upper_bound": {
+              "coverage": 0.925065,
+              "calibrated_critical_value": 2.175650112,
+              "true_margin_pp": 11.13795998
+            },
+            "lower_bound|lower_bound": {
+              "coverage": 0.801985,
+              "calibrated_critical_value": 3.589055309,
+              "true_margin_pp": 5.409007196
+            }
+          },
+          "min_coverage": 0.801985,
+          "min_coverage_student_t": 0.80549,
+          "min_coverage_scenario": "lower_bound",
+          "min_coverage_any_pair": 0.801985,
+          "min_coverage_pair": "lower_bound|lower_bound",
           "calibrated": {
-            "critical_value": 2.154041342,
-            "widening_factor": 1.09902088,
+            "critical_value": 4.56981544,
+            "widening_factor": 2.331581333,
             "ci_pp": {
-              "lo": -3.009221038,
-              "hi": 12.43828811
+              "lo": -11.67147179,
+              "hi": 21.10053887
             },
             "published_inside": true,
             "excludes_zero": false
+          },
+          "d113_three_populations": {
+            "min_coverage": 0.923365,
+            "min_coverage_student_t": 0.926395,
+            "calibrated": {
+              "critical_value": 2.154041342,
+              "widening_factor": 1.09902088,
+              "ci_pp": {
+                "lo": -3.009221038,
+                "hi": 12.43828811
+              },
+              "published_inside": true,
+              "excludes_zero": false,
+              "coverage_in_lower_bound": 0.830905,
+              "min_coverage_any_pair": 0.830905
+            },
+            "reading_changes_calibrated": false
           },
           "reading_changes": {
             "student_t": false,
@@ -1505,6 +2377,7 @@
           "corrected_margin_pp": -1.321662775,
           "se_pp": 4.828205677,
           "published_margin_pp": 6.62,
+          "distance_from_zero_in_se": 0.2737378778,
           "normal": {
             "critical_value": 1.959963985,
             "ci_pp": {
@@ -1557,20 +2430,132 @@
               "share_zero_se": 0.0,
               "mean_se_over_sd_of_estimate": 0.9750007895,
               "calibrated_critical_value": 2.03097996
+            },
+            "lower_bound": {
+              "true_margin_pp": 2.279623999,
+              "coverage": 0.90371,
+              "coverage_mc_se": 0.0006596144173,
+              "coverage_student_t": 0.90751,
+              "miss_interval_above_truth": 0.090105,
+              "miss_interval_below_truth": 0.006185,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9203282131,
+              "calibrated_critical_value": 3.886841917
             }
           },
-          "min_coverage": 0.929615,
-          "min_coverage_student_t": 0.932525,
-          "min_coverage_scenario": "plug_in",
+          "scenario_pairs": {
+            "plug_in|plug_in": {
+              "coverage": 0.929615,
+              "calibrated_critical_value": 2.139943076,
+              "true_margin_pp": -1.288602119
+            },
+            "plug_in|jeffreys": {
+              "coverage": 0.931355,
+              "calibrated_critical_value": 2.122591071,
+              "true_margin_pp": -0.8420100204
+            },
+            "plug_in|upper_bound": {
+              "coverage": 0.93705,
+              "calibrated_critical_value": 2.066067036,
+              "true_margin_pp": 0.9489661142
+            },
+            "plug_in|lower_bound": {
+              "coverage": 0.922105,
+              "calibrated_critical_value": 2.239768178,
+              "true_margin_pp": -0.9255545762
+            },
+            "jeffreys|plug_in": {
+              "coverage": 0.929445,
+              "calibrated_critical_value": 2.146888864,
+              "true_margin_pp": -1.481557758
+            },
+            "jeffreys|jeffreys": {
+              "coverage": 0.93188,
+              "calibrated_critical_value": 2.119339338,
+              "true_margin_pp": -1.03496566
+            },
+            "jeffreys|upper_bound": {
+              "coverage": 0.93758,
+              "calibrated_critical_value": 2.06643076,
+              "true_margin_pp": 0.756010475
+            },
+            "jeffreys|lower_bound": {
+              "coverage": 0.92345,
+              "calibrated_critical_value": 2.23913608,
+              "true_margin_pp": -1.118510215
+            },
+            "upper_bound|plug_in": {
+              "coverage": 0.93613,
+              "calibrated_critical_value": 2.086962916,
+              "true_margin_pp": -5.296984726
+            },
+            "upper_bound|jeffreys": {
+              "coverage": 0.937885,
+              "calibrated_critical_value": 2.062411075,
+              "true_margin_pp": -4.850392627
+            },
+            "upper_bound|upper_bound": {
+              "coverage": 0.941555,
+              "calibrated_critical_value": 2.03097996,
+              "true_margin_pp": -3.059416493
+            },
+            "upper_bound|lower_bound": {
+              "coverage": 0.93398,
+              "calibrated_critical_value": 2.140587817,
+              "true_margin_pp": -4.933937183
+            },
+            "lower_bound|plug_in": {
+              "coverage": 0.91711,
+              "calibrated_critical_value": 2.209795132,
+              "true_margin_pp": 1.916576457
+            },
+            "lower_bound|jeffreys": {
+              "coverage": 0.92848,
+              "calibrated_critical_value": 2.130661743,
+              "true_margin_pp": 2.363168555
+            },
+            "lower_bound|upper_bound": {
+              "coverage": 0.93574,
+              "calibrated_critical_value": 2.082270533,
+              "true_margin_pp": 4.15414469
+            },
+            "lower_bound|lower_bound": {
+              "coverage": 0.90371,
+              "calibrated_critical_value": 3.886841917,
+              "true_margin_pp": 2.279623999
+            }
+          },
+          "min_coverage": 0.90371,
+          "min_coverage_student_t": 0.90751,
+          "min_coverage_scenario": "lower_bound",
+          "min_coverage_any_pair": 0.90371,
+          "min_coverage_pair": "lower_bound|lower_bound",
           "calibrated": {
-            "critical_value": 2.139943076,
-            "widening_factor": 1.091827754,
+            "critical_value": 3.886841917,
+            "widening_factor": 1.983119051,
             "ci_pp": {
-              "lo": -11.65374808,
-              "hi": 9.01042253
+              "lo": -20.08813498,
+              "hi": 17.44480943
             },
             "published_inside": true,
             "excludes_zero": false
+          },
+          "d113_three_populations": {
+            "min_coverage": 0.929615,
+            "min_coverage_student_t": 0.932525,
+            "calibrated": {
+              "critical_value": 2.139943076,
+              "widening_factor": 1.091827754,
+              "ci_pp": {
+                "lo": -11.65374808,
+                "hi": 9.01042253
+              },
+              "published_inside": true,
+              "excludes_zero": false,
+              "coverage_in_lower_bound": 0.928425,
+              "min_coverage_any_pair": 0.928425
+            },
+            "reading_changes_calibrated": false
           },
           "reading_changes": {
             "student_t": false,
@@ -1583,6 +2568,7 @@
           "corrected_margin_pp": 36.13143846,
           "se_pp": 6.743039274,
           "published_margin_pp": 29.09,
+          "distance_from_zero_in_se": 5.35833131,
           "normal": {
             "critical_value": 1.959963985,
             "ci_pp": {
@@ -1635,30 +2621,143 @@
               "share_zero_se": 0.0,
               "mean_se_over_sd_of_estimate": 0.9660863316,
               "calibrated_critical_value": 2.097753372
+            },
+            "lower_bound": {
+              "true_margin_pp": 31.99300255,
+              "coverage": 0.73743,
+              "coverage_mc_se": 0.0009839385019,
+              "coverage_student_t": 0.740245,
+              "miss_interval_above_truth": 0.012675,
+              "miss_interval_below_truth": 0.249895,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.8655848099,
+              "calibrated_critical_value": 5.702809076
             }
           },
-          "min_coverage": 0.9173,
-          "min_coverage_student_t": 0.925395,
-          "min_coverage_scenario": "plug_in",
+          "scenario_pairs": {
+            "plug_in|plug_in": {
+              "coverage": 0.9173,
+              "calibrated_critical_value": 2.262246028,
+              "true_margin_pp": 36.1100121
+            },
+            "plug_in|jeffreys": {
+              "coverage": 0.92832,
+              "calibrated_critical_value": 2.155597436,
+              "true_margin_pp": 34.98175566
+            },
+            "plug_in|upper_bound": {
+              "coverage": 0.93074,
+              "calibrated_critical_value": 2.130315853,
+              "true_margin_pp": 36.91525421
+            },
+            "plug_in|lower_bound": {
+              "coverage": 0.92804,
+              "calibrated_critical_value": 2.099056855,
+              "true_margin_pp": 28.55481668
+            },
+            "jeffreys|plug_in": {
+              "coverage": 0.920055,
+              "calibrated_critical_value": 2.258028462,
+              "true_margin_pp": 35.99835907
+            },
+            "jeffreys|jeffreys": {
+              "coverage": 0.92926,
+              "calibrated_critical_value": 2.151896195,
+              "true_margin_pp": 34.87010262
+            },
+            "jeffreys|upper_bound": {
+              "coverage": 0.931085,
+              "calibrated_critical_value": 2.127094608,
+              "true_margin_pp": 36.80360118
+            },
+            "jeffreys|lower_bound": {
+              "coverage": 0.929135,
+              "calibrated_critical_value": 2.097002742,
+              "true_margin_pp": 28.44316365
+            },
+            "upper_bound|plug_in": {
+              "coverage": 0.92929,
+              "calibrated_critical_value": 2.156012504,
+              "true_margin_pp": 31.81064393
+            },
+            "upper_bound|jeffreys": {
+              "coverage": 0.93585,
+              "calibrated_critical_value": 2.091012424,
+              "true_margin_pp": 30.68238748
+            },
+            "upper_bound|upper_bound": {
+              "coverage": 0.933855,
+              "calibrated_critical_value": 2.097753372,
+              "true_margin_pp": 32.61588604
+            },
+            "upper_bound|lower_bound": {
+              "coverage": 0.94293,
+              "calibrated_critical_value": 2.021868193,
+              "true_margin_pp": 24.2554485
+            },
+            "lower_bound|plug_in": {
+              "coverage": 0.884865,
+              "calibrated_critical_value": 2.42262774,
+              "true_margin_pp": 39.54819797
+            },
+            "lower_bound|jeffreys": {
+              "coverage": 0.91772,
+              "calibrated_critical_value": 2.207593093,
+              "true_margin_pp": 38.41994152
+            },
+            "lower_bound|upper_bound": {
+              "coverage": 0.928835,
+              "calibrated_critical_value": 2.153206785,
+              "true_margin_pp": 40.35344008
+            },
+            "lower_bound|lower_bound": {
+              "coverage": 0.73743,
+              "calibrated_critical_value": 5.702809076,
+              "true_margin_pp": 31.99300255
+            }
+          },
+          "min_coverage": 0.73743,
+          "min_coverage_student_t": 0.740245,
+          "min_coverage_scenario": "lower_bound",
+          "min_coverage_any_pair": 0.73743,
+          "min_coverage_pair": "lower_bound|lower_bound",
           "calibrated": {
-            "critical_value": 2.262246028,
-            "widening_factor": 1.154228366,
+            "critical_value": 5.702809076,
+            "widening_factor": 2.909649933,
             "ci_pp": {
-              "lo": 20.87702465,
-              "hi": 51.38585228
+              "lo": -2.322827104,
+              "hi": 74.58570403
             },
             "published_inside": true,
-            "excludes_zero": true
+            "excludes_zero": false
+          },
+          "d113_three_populations": {
+            "min_coverage": 0.9173,
+            "min_coverage_student_t": 0.925395,
+            "calibrated": {
+              "critical_value": 2.262246028,
+              "widening_factor": 1.154228366,
+              "ci_pp": {
+                "lo": 20.87702465,
+                "hi": 51.38585228
+              },
+              "published_inside": true,
+              "excludes_zero": true,
+              "coverage_in_lower_bound": 0.753775,
+              "min_coverage_any_pair": 0.753775
+            },
+            "reading_changes_calibrated": false
           },
           "reading_changes": {
             "student_t": false,
-            "calibrated": false
+            "calibrated": true
           }
         },
         "manipulation": {
           "corrected_margin_pp": 37.85064604,
           "se_pp": 7.441983142,
           "published_margin_pp": 41.59,
+          "distance_from_zero_in_se": 5.086096719,
           "normal": {
             "critical_value": 1.959963985,
             "ci_pp": {
@@ -1711,25 +2810,629 @@
               "share_zero_se": 0.0,
               "mean_se_over_sd_of_estimate": 0.970787916,
               "calibrated_critical_value": 2.078967937
+            },
+            "lower_bound": {
+              "true_margin_pp": 39.68474304,
+              "coverage": 0.933815,
+              "coverage_mc_se": 0.0005558981281,
+              "coverage_student_t": 0.93912,
+              "miss_interval_above_truth": 0.04641,
+              "miss_interval_below_truth": 0.019775,
+              "share_zero_se": 0.0,
+              "mean_se_over_sd_of_estimate": 0.9107367922,
+              "calibrated_critical_value": 2.124648012
             }
           },
-          "min_coverage": 0.93646,
-          "min_coverage_student_t": 0.94183,
-          "min_coverage_scenario": "upper_bound",
+          "scenario_pairs": {
+            "plug_in|plug_in": {
+              "coverage": 0.936665,
+              "calibrated_critical_value": 2.063518183,
+              "true_margin_pp": 37.82805621
+            },
+            "plug_in|jeffreys": {
+              "coverage": 0.936215,
+              "calibrated_critical_value": 2.071121134,
+              "true_margin_pp": 36.97616984
+            },
+            "plug_in|upper_bound": {
+              "coverage": 0.93337,
+              "calibrated_critical_value": 2.103712944,
+              "true_margin_pp": 34.20792215
+            },
+            "plug_in|lower_bound": {
+              "coverage": 0.93885,
+              "calibrated_critical_value": 2.053578152,
+              "true_margin_pp": 36.47956446
+            },
+            "jeffreys|plug_in": {
+              "coverage": 0.93692,
+              "calibrated_critical_value": 2.064611494,
+              "true_margin_pp": 37.63510057
+            },
+            "jeffreys|jeffreys": {
+              "coverage": 0.936485,
+              "calibrated_critical_value": 2.071579303,
+              "true_margin_pp": 36.7832142
+            },
+            "jeffreys|upper_bound": {
+              "coverage": 0.93399,
+              "calibrated_critical_value": 2.092596075,
+              "true_margin_pp": 34.01496651
+            },
+            "jeffreys|lower_bound": {
+              "coverage": 0.938875,
+              "calibrated_critical_value": 2.050949353,
+              "true_margin_pp": 36.28660882
+            },
+            "upper_bound|plug_in": {
+              "coverage": 0.94018,
+              "calibrated_critical_value": 2.038466429,
+              "true_margin_pp": 33.81967361
+            },
+            "upper_bound|jeffreys": {
+              "coverage": 0.93854,
+              "calibrated_critical_value": 2.054921958,
+              "true_margin_pp": 32.96778723
+            },
+            "upper_bound|upper_bound": {
+              "coverage": 0.93646,
+              "calibrated_critical_value": 2.078967937,
+              "true_margin_pp": 30.19953955
+            },
+            "upper_bound|lower_bound": {
+              "coverage": 0.94155,
+              "calibrated_critical_value": 2.03460247,
+              "true_margin_pp": 32.47118185
+            },
+            "lower_bound|plug_in": {
+              "coverage": 0.935625,
+              "calibrated_critical_value": 2.069024553,
+              "true_margin_pp": 41.03323479
+            },
+            "lower_bound|jeffreys": {
+              "coverage": 0.935585,
+              "calibrated_critical_value": 2.068346878,
+              "true_margin_pp": 40.18134841
+            },
+            "lower_bound|upper_bound": {
+              "coverage": 0.93236,
+              "calibrated_critical_value": 2.11429206,
+              "true_margin_pp": 37.41310073
+            },
+            "lower_bound|lower_bound": {
+              "coverage": 0.933815,
+              "calibrated_critical_value": 2.124648012,
+              "true_margin_pp": 39.68474304
+            }
+          },
+          "min_coverage": 0.933815,
+          "min_coverage_student_t": 0.93912,
+          "min_coverage_scenario": "lower_bound",
+          "min_coverage_any_pair": 0.93236,
+          "min_coverage_pair": "lower_bound|upper_bound",
           "calibrated": {
-            "critical_value": 2.078967937,
-            "widening_factor": 1.060717418,
+            "critical_value": 2.124648012,
+            "widening_factor": 1.084024007,
             "ci_pp": {
-              "lo": 22.3790017,
-              "hi": 53.32229038
+              "lo": 22.03905135,
+              "hi": 53.66224073
             },
             "published_inside": true,
             "excludes_zero": true
+          },
+          "d113_three_populations": {
+            "min_coverage": 0.93646,
+            "min_coverage_student_t": 0.94183,
+            "calibrated": {
+              "critical_value": 2.078967937,
+              "widening_factor": 1.060717418,
+              "ci_pp": {
+                "lo": 22.3790017,
+                "hi": 53.32229038
+              },
+              "published_inside": true,
+              "excludes_zero": true,
+              "coverage_in_lower_bound": 0.94619,
+              "min_coverage_any_pair": 0.94619
+            },
+            "reading_changes_calibrated": false
           },
           "reading_changes": {
             "student_t": false,
             "calibrated": false
           }
+        }
+      }
+    }
+  },
+  "gold_only_exact": {
+    "what": "rater-positive rate on the gold frames of two corpora; no judge output, no large-sample variance",
+    "family": "the four comparison-by-task tests, Holm-adjusted",
+    "alpha": 0.05,
+    "comparisons": {
+      "egocentric-10k_minus_epic-kitchens-100": {
+        "hand_count": {
+          "left": {
+            "rater_positive": 58,
+            "n_gold": 63
+          },
+          "right": {
+            "rater_positive": 52,
+            "n_gold": 60
+          },
+          "difference_pp": 5.396825397,
+          "fisher_exact_p_two_sided": 0.3885709544,
+          "holm_adjusted_p": 0.7771419088,
+          "rejects_equal_rates": false
+        },
+        "manipulation": {
+          "left": {
+            "rater_positive": 54,
+            "n_gold": 63
+          },
+          "right": {
+            "rater_positive": 49,
+            "n_gold": 60
+          },
+          "difference_pp": 4.047619048,
+          "fisher_exact_p_two_sided": 0.6283010415,
+          "holm_adjusted_p": 0.7771419088,
+          "rejects_equal_rates": false
+        }
+      },
+      "egocentric-10k_minus_ego4d": {
+        "hand_count": {
+          "left": {
+            "rater_positive": 58,
+            "n_gold": 63
+          },
+          "right": {
+            "rater_positive": 19,
+            "n_gold": 30
+          },
+          "difference_pp": 28.73015873,
+          "fisher_exact_p_two_sided": 0.002118971253,
+          "holm_adjusted_p": 0.008475885012,
+          "rejects_equal_rates": true
+        },
+        "manipulation": {
+          "left": {
+            "rater_positive": 54,
+            "n_gold": 63
+          },
+          "right": {
+            "rater_positive": 17,
+            "n_gold": 30
+          },
+          "difference_pp": 29.04761905,
+          "fisher_exact_p_two_sided": 0.003615889698,
+          "holm_adjusted_p": 0.01084766909,
+          "rejects_equal_rates": true
+        }
+      }
+    }
+  },
+  "dependence": {
+    "model": "unlabelled judge-positive count beta-binomial with the committed design effect times the binomial variance; gold frames independent; coverage is of the printed interval, whose standard error assumes independent frames",
+    "design_effects_from": "data/cluster_posthoc.json#evaluation_cluster_sensitivity",
+    "scenarios": [
+      "plug_in",
+      "lower_bound"
+    ],
+    "not_covered": [
+      "gold frames sharing a cluster (committed gold factors are in gold_deff_not_simulated)",
+      "Ego4D: no design effect is committed for it",
+      "dependence between an arm's gold frames and its unlabelled frames"
+    ],
+    "by_scenario": {
+      "plug_in": {
+        "n_prevalence_cells": 16,
+        "prevalence_min_coverage": 0.82173,
+        "prevalence_max_coverage_drop": 0.085435,
+        "n_margin_cells": 12,
+        "margin_min_coverage": 0.9024,
+        "margin_max_coverage_drop": 0.020965
+      },
+      "lower_bound": {
+        "n_prevalence_cells": 16,
+        "prevalence_min_coverage": 0.4423,
+        "prevalence_max_coverage_drop": 0.430295,
+        "n_margin_cells": 12,
+        "margin_min_coverage": 0.68366,
+        "margin_max_coverage_drop": 0.118325
+      }
+    },
+    "arms": {
+      "open_judge_gold_pool": {
+        "hand_count": {
+          "egocentric_10k_prevalence": {
+            "unlabelled_deff": 1.004903792,
+            "gold_deff_not_simulated": 1.002235552,
+            "scenarios": {
+              "plug_in": {
+                "coverage": 0.894215,
+                "coverage_independent_frames": 0.89314
+              },
+              "lower_bound": {
+                "coverage": 0.8553,
+                "coverage_independent_frames": 0.85604
+              }
+            }
+          },
+          "epic_grid": [
+            {
+              "scenario": "low_0.02",
+              "rho_epic": 0.02,
+              "unlabelled_deff": 1.075135135,
+              "gold_deff_not_simulated": 1.031891892,
+              "epic_prevalence": {
+                "plug_in": {
+                  "coverage": 0.927115,
+                  "coverage_independent_frames": 0.930315
+                },
+                "lower_bound": {
+                  "coverage": 0.933685,
+                  "coverage_independent_frames": 0.940895
+                }
+              },
+              "margin": {
+                "plug_in": {
+                  "coverage": 0.93407,
+                  "coverage_independent_frames": 0.936605
+                },
+                "lower_bound": {
+                  "coverage": 0.92163,
+                  "coverage_independent_frames": 0.926215
+                }
+              }
+            },
+            {
+              "scenario": "matched_ego_anova",
+              "rho_epic": 0.03887287503,
+              "unlabelled_deff": 1.146035936,
+              "gold_deff_not_simulated": 1.061986476,
+              "epic_prevalence": {
+                "plug_in": {
+                  "coverage": 0.923745,
+                  "coverage_independent_frames": 0.930315
+                },
+                "lower_bound": {
+                  "coverage": 0.927505,
+                  "coverage_independent_frames": 0.940895
+                }
+              },
+              "margin": {
+                "plug_in": {
+                  "coverage": 0.93252,
+                  "coverage_independent_frames": 0.936605
+                },
+                "lower_bound": {
+                  "coverage": 0.91827,
+                  "coverage_independent_frames": 0.926215
+                }
+              }
+            },
+            {
+              "scenario": "high_0.10",
+              "rho_epic": 0.1,
+              "unlabelled_deff": 1.375675676,
+              "gold_deff_not_simulated": 1.159459459,
+              "epic_prevalence": {
+                "plug_in": {
+                  "coverage": 0.909945,
+                  "coverage_independent_frames": 0.930315
+                },
+                "lower_bound": {
+                  "coverage": 0.904675,
+                  "coverage_independent_frames": 0.940895
+                }
+              },
+              "margin": {
+                "plug_in": {
+                  "coverage": 0.92373,
+                  "coverage_independent_frames": 0.936605
+                },
+                "lower_bound": {
+                  "coverage": 0.90333,
+                  "coverage_independent_frames": 0.926215
+                }
+              }
+            }
+          ],
+          "egocentric-10k_minus_epic-kitchens-100": "see epic_grid[].margin"
+        },
+        "manipulation": {
+          "egocentric_10k_prevalence": {
+            "unlabelled_deff": 1.008890715,
+            "gold_deff_not_simulated": 1.00405312,
+            "scenarios": {
+              "plug_in": {
+                "coverage": 0.93109,
+                "coverage_independent_frames": 0.931435
+              },
+              "lower_bound": {
+                "coverage": 0.93534,
+                "coverage_independent_frames": 0.934995
+              }
+            }
+          },
+          "epic_grid": [
+            {
+              "scenario": "low_0.02",
+              "rho_epic": 0.02,
+              "unlabelled_deff": 1.075135135,
+              "gold_deff_not_simulated": 1.031891892,
+              "epic_prevalence": {
+                "plug_in": {
+                  "coverage": 0.9279,
+                  "coverage_independent_frames": 0.930295
+                },
+                "lower_bound": {
+                  "coverage": 0.92549,
+                  "coverage_independent_frames": 0.932225
+                }
+              },
+              "margin": {
+                "plug_in": {
+                  "coverage": 0.942385,
+                  "coverage_independent_frames": 0.94371
+                },
+                "lower_bound": {
+                  "coverage": 0.943445,
+                  "coverage_independent_frames": 0.94649
+                }
+              }
+            },
+            {
+              "scenario": "matched_ego_anova",
+              "rho_epic": 0.07047763598,
+              "unlabelled_deff": 1.264767335,
+              "gold_deff_not_simulated": 1.112383257,
+              "epic_prevalence": {
+                "plug_in": {
+                  "coverage": 0.920095,
+                  "coverage_independent_frames": 0.930295
+                },
+                "lower_bound": {
+                  "coverage": 0.907785,
+                  "coverage_independent_frames": 0.932225
+                }
+              },
+              "margin": {
+                "plug_in": {
+                  "coverage": 0.939065,
+                  "coverage_independent_frames": 0.94371
+                },
+                "lower_bound": {
+                  "coverage": 0.93421,
+                  "coverage_independent_frames": 0.94649
+                }
+              }
+            },
+            {
+              "scenario": "high_0.10",
+              "rho_epic": 0.1,
+              "unlabelled_deff": 1.375675676,
+              "gold_deff_not_simulated": 1.159459459,
+              "epic_prevalence": {
+                "plug_in": {
+                  "coverage": 0.916165,
+                  "coverage_independent_frames": 0.930295
+                },
+                "lower_bound": {
+                  "coverage": 0.896635,
+                  "coverage_independent_frames": 0.932225
+                }
+              },
+              "margin": {
+                "plug_in": {
+                  "coverage": 0.9358,
+                  "coverage_independent_frames": 0.94371
+                },
+                "lower_bound": {
+                  "coverage": 0.9285,
+                  "coverage_independent_frames": 0.94649
+                }
+              }
+            }
+          ],
+          "egocentric-10k_minus_epic-kitchens-100": "see epic_grid[].margin"
+        }
+      },
+      "vendor_full_arm": {
+        "hand_count": {
+          "egocentric_10k_prevalence": {
+            "unlabelled_deff": 1.353325428,
+            "gold_deff_not_simulated": 1.002235552,
+            "scenarios": {
+              "plug_in": {
+                "coverage": 0.84252,
+                "coverage_independent_frames": 0.841765
+              },
+              "lower_bound": {
+                "coverage": 0.52533,
+                "coverage_independent_frames": 0.524315
+              }
+            }
+          },
+          "epic_grid": [
+            {
+              "scenario": "low_0.02",
+              "rho_epic": 0.02,
+              "unlabelled_deff": 6.296756757,
+              "gold_deff_not_simulated": 1.031891892,
+              "epic_prevalence": {
+                "plug_in": {
+                  "coverage": 0.8627,
+                  "coverage_independent_frames": 0.86696
+                },
+                "lower_bound": {
+                  "coverage": 0.598065,
+                  "coverage_independent_frames": 0.63593
+                }
+              },
+              "margin": {
+                "plug_in": {
+                  "coverage": 0.922345,
+                  "coverage_independent_frames": 0.923365
+                },
+                "lower_bound": {
+                  "coverage": 0.775935,
+                  "coverage_independent_frames": 0.801985
+                }
+              }
+            },
+            {
+              "scenario": "matched_ego_anova",
+              "rho_epic": 0.03887287503,
+              "unlabelled_deff": 11.29500817,
+              "gold_deff_not_simulated": 1.061986476,
+              "epic_prevalence": {
+                "plug_in": {
+                  "coverage": 0.851985,
+                  "coverage_independent_frames": 0.86696
+                },
+                "lower_bound": {
+                  "coverage": 0.551625,
+                  "coverage_independent_frames": 0.63593
+                }
+              },
+              "margin": {
+                "plug_in": {
+                  "coverage": 0.91764,
+                  "coverage_independent_frames": 0.923365
+                },
+                "lower_bound": {
+                  "coverage": 0.749515,
+                  "coverage_independent_frames": 0.801985
+                }
+              }
+            },
+            {
+              "scenario": "high_0.10",
+              "rho_epic": 0.1,
+              "unlabelled_deff": 27.48378378,
+              "gold_deff_not_simulated": 1.159459459,
+              "epic_prevalence": {
+                "plug_in": {
+                  "coverage": 0.82444,
+                  "coverage_independent_frames": 0.86696
+                },
+                "lower_bound": {
+                  "coverage": 0.461495,
+                  "coverage_independent_frames": 0.63593
+                }
+              },
+              "margin": {
+                "plug_in": {
+                  "coverage": 0.9024,
+                  "coverage_independent_frames": 0.923365
+                },
+                "lower_bound": {
+                  "coverage": 0.68366,
+                  "coverage_independent_frames": 0.801985
+                }
+              }
+            }
+          ],
+          "egocentric-10k_minus_epic-kitchens-100": "see epic_grid[].margin"
+        },
+        "manipulation": {
+          "egocentric_10k_prevalence": {
+            "unlabelled_deff": 1.640589123,
+            "gold_deff_not_simulated": 1.00405312,
+            "scenarios": {
+              "plug_in": {
+                "coverage": 0.92002,
+                "coverage_independent_frames": 0.921025
+              },
+              "lower_bound": {
+                "coverage": 0.914755,
+                "coverage_independent_frames": 0.91859
+              }
+            }
+          },
+          "epic_grid": [
+            {
+              "scenario": "low_0.02",
+              "rho_epic": 0.02,
+              "unlabelled_deff": 6.296756757,
+              "gold_deff_not_simulated": 1.031891892,
+              "epic_prevalence": {
+                "plug_in": {
+                  "coverage": 0.879735,
+                  "coverage_independent_frames": 0.907165
+                },
+                "lower_bound": {
+                  "coverage": 0.651015,
+                  "coverage_independent_frames": 0.872595
+                }
+              },
+              "margin": {
+                "plug_in": {
+                  "coverage": 0.92689,
+                  "coverage_independent_frames": 0.929615
+                },
+                "lower_bound": {
+                  "coverage": 0.87969,
+                  "coverage_independent_frames": 0.90371
+                }
+              }
+            },
+            {
+              "scenario": "matched_ego_anova",
+              "rho_epic": 0.07047763598,
+              "unlabelled_deff": 19.66514473,
+              "gold_deff_not_simulated": 1.112383257,
+              "epic_prevalence": {
+                "plug_in": {
+                  "coverage": 0.84082,
+                  "coverage_independent_frames": 0.907165
+                },
+                "lower_bound": {
+                  "coverage": 0.48483,
+                  "coverage_independent_frames": 0.872595
+                }
+              },
+              "margin": {
+                "plug_in": {
+                  "coverage": 0.920495,
+                  "coverage_independent_frames": 0.929615
+                },
+                "lower_bound": {
+                  "coverage": 0.85886,
+                  "coverage_independent_frames": 0.90371
+                }
+              }
+            },
+            {
+              "scenario": "high_0.10",
+              "rho_epic": 0.1,
+              "unlabelled_deff": 27.48378378,
+              "gold_deff_not_simulated": 1.159459459,
+              "epic_prevalence": {
+                "plug_in": {
+                  "coverage": 0.82173,
+                  "coverage_independent_frames": 0.907165
+                },
+                "lower_bound": {
+                  "coverage": 0.4423,
+                  "coverage_independent_frames": 0.872595
+                }
+              },
+              "margin": {
+                "plug_in": {
+                  "coverage": 0.916465,
+                  "coverage_independent_frames": 0.929615
+                },
+                "lower_bound": {
+                  "coverage": 0.84706,
+                  "coverage_independent_frames": 0.90371
+                }
+              }
+            }
+          ],
+          "egocentric-10k_minus_epic-kitchens-100": "see epic_grid[].margin"
         }
       }
     }
