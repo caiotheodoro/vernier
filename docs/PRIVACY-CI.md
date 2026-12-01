@@ -89,7 +89,7 @@ only gates that fail.
 
 | Target | What it does | Changes |
 |---|---|---|
-| `make waiver-followup-check` | offline: the page is the rendering of its record, no recorded check failed, the rehearsal is of the removal edit as it stands; runs inside the test suite | nothing |
+| `make waiver-followup-check` | offline: the page is the rendering of its record, no recorded check failed, the rehearsal is of the removal edit as it stands and appended the entry number that is still the next free one in `docs/DECISIONS.md`; in a clone that holds the branch, each section names a commit in `HEAD`'s history and the clone's half of GitHub's comparison is recomputed and equal (D151); runs inside the test suite | nothing |
 | `make waiver-followup-clone` | the Makefile judgement, from this clone | the two follow-up files |
 | `make waiver-followup-github` | read-only requests to GitHub's REST API; `HEAD` must be pushed for the comparison | the two follow-up files |
 | `make waiver-followup-rehearse` | the post-delete path in a temporary scratch remote and clone, `make -k validate` included | the two follow-up files |
