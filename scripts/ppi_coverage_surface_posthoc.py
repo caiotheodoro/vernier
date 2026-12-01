@@ -1,4 +1,4 @@
-"""Three attacks on D133's profile, each left open in D133's own text. (D140, post hoc)
+"""Three attacks on D133's profile, each left open in D133's own text. (D143, post hoc)
 
 D133 (`scripts/ppi_coverage_profile_posthoc.py`, `data/ppi_coverage_profile_posthoc.json`) walked
 the printed PPI++ interval's coverage along one path of populations and wrote, under "what it does
@@ -680,7 +680,7 @@ def build(surface_replicates: int = SURFACE_REPLICATES, rater_replicates: int = 
     rater = _rater_error(tables, d119, rater_replicates, np.random.default_rng(seed + _RATER_SEED_OFFSET))
     exact = _exact_overdispersed(d119, d133)
     return {
-        "decision": "D140",
+        "decision": "D143",
         "status": "post_hoc",
         "question": (
             "what D133's path minimum owes to moving both judge rows together, what the printed interval covers "

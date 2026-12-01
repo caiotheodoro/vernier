@@ -137,7 +137,7 @@ ppi-coverage: ## Post hoc (D113, D119): simulated coverage of the nominal 95% PP
 ppi-coverage-profile: ## Post hoc (D133): D119's coverage along the whole Clopper-Pearson bound path, with clustered gold frames, and its exact test under a common design effect. Run after `make ppi-coverage`.
 	python3 scripts/ppi_coverage_profile_posthoc.py
 
-ppi-coverage-surface: ## Post hoc (D140): D133's coverage over the two-row surface of bound populations, the interval's coverage of the truth under rater error, and D119's exact test with overdispersed counts and no rounding. Run after `make ppi-coverage-profile`.
+ppi-coverage-surface: ## Post hoc (D143): D133's coverage over the two-row surface of bound populations, the interval's coverage of the truth under rater error, and D119's exact test with overdispersed counts and no rounding. Run after `make ppi-coverage-profile`.
 	python3 scripts/ppi_coverage_surface_posthoc.py
 
 coverage-caveat: ## D120: rewrite the PPI++ coverage caveat in README, WRITEUP, the blog draft and HANDOFF from data/ppi_coverage_posthoc.json. Run after `make ppi-coverage`.

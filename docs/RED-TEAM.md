@@ -272,7 +272,7 @@ every gold design effect the project has committed, and none is committed for Eg
 open: the path is one line through a two-parameter family; rater error; Ego4D's clustering; no
 corrected interval.
 
-**The third answer was attacked in turn (D140).** D133 named three things it left open and
+**The third answer was attacked in turn (D143).** D133 named three things it left open and
 `data/ppi_coverage_surface_posthoc.json` (`make ppi-coverage-surface`) commits a figure for each.
 Moving the two judge rows separately finds populations in which the printed interval covers far
 less than anywhere on D133's path, in most cells; they pair missed positives where the judge

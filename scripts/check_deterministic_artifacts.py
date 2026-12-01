@@ -76,7 +76,7 @@ GENERATORS: tuple[Generator, ...] = (
     Generator("ppi-coverage", ("scripts/ppi_coverage_posthoc.py",), ("data/ppi_coverage_posthoc.json",)),
     # D133: reads the artifact above, so it runs after it.
     Generator("ppi-coverage-profile", ("scripts/ppi_coverage_profile_posthoc.py",), ("data/ppi_coverage_profile_posthoc.json",)),
-    # D140: reads both artifacts above, so it runs after them.
+    # D143: reads both artifacts above, so it runs after them.
     Generator("ppi-coverage-surface", ("scripts/ppi_coverage_surface_posthoc.py",), ("data/ppi_coverage_surface_posthoc.json",)),
     # D120: the caveat blocks in four documents are written from the artifact above. The whole
     # file is compared, so the generator must also leave everything outside its markers alone.

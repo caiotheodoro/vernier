@@ -1,5 +1,5 @@
 {
-  "decision": "D140",
+  "decision": "D143",
   "status": "post_hoc",
   "question": "what D133's path minimum owes to moving both judge rows together, what the printed interval covers when the rater errs, and what the exact test owes to rounding and to a common design effect",
   "extends": "data/ppi_coverage_profile_posthoc.json and data/ppi_coverage_posthoc.json (read, not written)",

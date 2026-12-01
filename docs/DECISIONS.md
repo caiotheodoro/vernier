@@ -4456,7 +4456,7 @@ The record also names the decision entry that holds the read by eye (`page_read_
 
 ---
 
-## D140 — Hostile re-read of D133: its path minimum was one line of a surface, the rater was still the truth, and its tipping point owed something to rounding; all three are now artifacts (2026-12-01 UTC)
+## D143 — Hostile re-read of D133: its path minimum was one line of a surface, the rater was still the truth, and its tipping point owed something to rounding; all three are now artifacts (2026-12-01 UTC)
 
 **What was wrong with D133.** Three things, each in D133's own "what it does not show".
 

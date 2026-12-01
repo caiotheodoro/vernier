@@ -149,7 +149,7 @@
       "sha256_locked": null
     },
     {
-      "decision": "D140",
+      "decision": "D143",
       "generator": "scripts/ppi_coverage_surface_posthoc.py",
       "kind": "post_hoc",
       "lookalike_of_registered_record": false,
