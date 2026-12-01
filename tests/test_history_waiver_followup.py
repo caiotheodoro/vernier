@@ -254,7 +254,7 @@ def test_a_stale_or_failed_record_fails_the_offline_check(tmp_path: Path, capsys
     assert hwf.check(tmp_path) == 1
 
 
-# --- the record held to the checkout it is read in (D151) -------------------------------------------
+# --- the record held to the checkout it is read in (D156) -------------------------------------------
 
 _DECISIONS = "# Decisions\n\n## D001 — first (2026-01-01 UTC)\n\nText.\n\n---\n\n## D002 — second (2026-01-02 UTC)\n\nText.\n"
 

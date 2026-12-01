@@ -24,7 +24,7 @@ two dated snapshots to the tree (D125), which the new decision entry makes stale
 
 `docs/HISTORY-WAIVER-FOLLOWUP.json` is the observation; `docs/HISTORY-WAIVER-FOLLOWUP.md` is
 rendered from it and from nothing else. Each command rewrites its own section and keeps the
-others. `check` holds each section to the checkout it is read in (D151): the commit a section
+others. `check` holds each section to the checkout it is read in (D156): the commit a section
 names is in `HEAD`'s history, the clone's half of the GitHub comparison is what this clone
 still computes, and the entry the rehearsed removal appended is the next free one in
 `docs/DECISIONS.md` as it stands. No ref of the repository this runs in, and no ref of the remote, is changed: every
@@ -499,7 +499,7 @@ def render(report: dict[str, Any]) -> str:  # noqa: C901, PLR0912, PLR0915 - one
         w(
             "Held to the checkout: `make validate` judges the Makefile again in a clone that holds the branch and "
             "fails if the table above is not what it finds, or if the commit named above is not in `HEAD`'s "
-            "history (D151).\n"
+            "history (D156).\n"
         )
 
     gh = report.get("github")
@@ -562,7 +562,7 @@ def render(report: dict[str, Any]) -> str:  # noqa: C901, PLR0912, PLR0915 - one
             "Held to the checkout, in part: what GitHub answered cannot be asked again offline. The clone's half of "
             "the comparison can: `make validate`, in a clone that holds the branch, fails if the merge base, the "
             "commits `HEAD` lacks or the number of paths is no longer what is written above, or if the commit "
-            "named above is not in `HEAD`'s history (D151).\n"
+            "named above is not in `HEAD`'s history (D156).\n"
         )
 
     reh = report.get("removal_rehearsal")
@@ -612,7 +612,7 @@ def render(report: dict[str, Any]) -> str:  # noqa: C901, PLR0912, PLR0915 - one
             "The entry number in the table is the next free one in `docs/DECISIONS.md` at the commit rehearsed. "
             "The removal numbers its entry when it runs, so an entry appended since then would move it; "
             "`make validate` fails when the number above is no longer the next free one, or when the commit "
-            "rehearsed is not in `HEAD`'s history, until this is run again (D151).\n"
+            "rehearsed is not in `HEAD`'s history, until this is run again (D156).\n"
         )
     return "\n".join(o)
 
@@ -627,7 +627,7 @@ def rehearsed_entry(rehearsal: dict[str, Any]) -> list[str] | None:
 
 
 def rehearsed_entry_problems(root: Path, rehearsal: dict[str, Any]) -> list[str]:
-    """D151. The removal numbers its entry when it runs. The record names the number it took at
+    """D156. The removal numbers its entry when it runs. The record names the number it took at
     the commit rehearsed, and that is the number a reader takes the removal to append, so it has
     to be the next free one in `docs/DECISIONS.md` as it stands: equality, as for the patch."""
     appended = rehearsed_entry(rehearsal)
@@ -646,7 +646,7 @@ def rehearsed_entry_problems(root: Path, rehearsal: dict[str, Any]) -> list[str]
 
 
 def github_clone_half_problems(root: Path, gh: dict[str, Any]) -> list[str]:
-    """D151. GitHub's comparison was found equal to the clone's when it was read. The clone's
+    """D156. GitHub's comparison was found equal to the clone's when it was read. The clone's
     half is recomputed here, so the agreement recorded is with what this checkout still shows."""
     problems: list[str] = []
     for b in gh["branches"]:
@@ -673,7 +673,7 @@ _RETAKE = {"clone": "waiver-followup-clone", "github": "waiver-followup-github",
 
 
 def not_in_history_problems(root: Path, report: dict[str, Any]) -> list[str]:
-    """D151. Each section names the commit it was observed on. A section observed on a commit
+    """D156. Each section names the commit it was observed on. A section observed on a commit
     that `HEAD` does not descend from (a worker's commit that was not merged, a branch since
     rebased) describes another tree. Only asked in a clone that holds the waived branch, which
     is a clone with history."""

@@ -4788,7 +4788,7 @@ No tolerance was added and the artifact was not moved from the byte gate to a nu
 
 ---
 
-## D151 — The waiver follow-up is held to the checkout it is read in: the entry number the removal would take, the clone's half of GitHub's comparison, and the commit each section names (2026-12-01 UTC)
+## D156 — The waiver follow-up is held to the checkout it is read in: the entry number the removal would take, the clone's half of GitHub's comparison, and the commit each section names (2026-12-01 UTC)
 
 The fifth-wave verifier's nonblocking item 4, and the fourth-wave verifier's item 6 that D148 and D149 carried. This entry types no result: no measurement, frozen file, membership manifest, label, registered record or card claim changed. No branch was deleted, no ref was moved and no history was rewritten. The waiver and the scan are as D109 left them.
 
