@@ -145,6 +145,38 @@ property this repository's gates recheck. The tolerances rest on two runner CPU 
 says what happens when a third exceeds them. And as before, the record cannot contain the run
 of the commit that commits it.
 
+## Which commit the run record is about (D140)
+
+The record is a file in the tree, and a file is carried through a merge unchanged. D134 said
+the record had been retaken on the merged tree when it was still a worker branch's and held no
+run of the integrated branch; D140 corrects that and retakes it. The gates above hold the
+record's form and the reports beside it. They do not ask whether the record is about the tree
+it sits in, and "taken at `HEAD`" cannot be asked: the commit that commits a record has a run
+the record cannot contain.
+
+What can be decided offline is whether an integration came after it. A record taken with
+`CONTAINED_IN` names the branch head it was taken for. `scripts/ci_runs_status.py` reads that
+head and the history between it and `HEAD`, and `make ci-runs-status` writes one of three
+statements into `docs/HANDOFF.md`:
+
+| Between the recorded head and `HEAD` | The statement | What to do |
+|---|---|---|
+| no merge commit | the record is of this line of history | nothing; later commits have runs it does not show |
+| at least one merge commit | the record predates an integration | push, `make ci-runs-all`, `make ci-runs-status` |
+| the recorded head is not an ancestor | the record is of another history | the same |
+
+`make check-ci-runs-status` is part of `make validate` and fails when the handoff does not
+carry the statement the history supports. A record behind an integration passes when the
+handoff says it is behind: the first push of an integrated head cannot have its own run
+recorded yet. `make ci-runs-all` takes `ALSO="branch ..."` for further branches to list run by
+run.
+
+**Limits.** No gate reads a decision entry, so a false sentence in one is contradicted by the
+handoff of the same commit and not refused. An integration without a merge commit is not seen.
+Without git history, in a shallow clone, or without the recorded commit, nothing is compared
+and the gate prints that. Under a `pull_request` event the status is computed for the pull
+request's head, not for the merge commit GitHub checks out.
+
 ## What keeps it that way
 
 `scripts/check_ci_workflow.py` (`make check-ci-workflow`, part of `make validate`, and a step
