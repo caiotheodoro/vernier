@@ -3859,7 +3859,7 @@ Ten branches were cut from the first integrated branch (D107) and merged into on
 
 ---
 
-## D118 — The Hub's dataset viewer cannot load the `membership` config; the staged release declares its columns, ships the result file the paper cites, and the plan is an exact dry run (2026-11-30 UTC)
+## D124 — The Hub's dataset viewer cannot load the `membership` config; the staged release declares its columns, ships the result file the paper cites, and the plan is an exact dry run (2026-11-30 UTC)
 
 **What was wrong.** D115 compared what would be published with what the Hub holds, file by file, and checked the retraction. It did not ask whether a reader could load what would be published. Three things were found when that was asked at the head D117 left.
 

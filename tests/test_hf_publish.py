@@ -1,6 +1,6 @@
 """`scripts/hf_publish.py` (D115): the staged Hugging Face trees carry the D097 retraction, the
 comparison with the Hub is by content, the plan's rendering is generated, and an upload issues
-exactly the plan's operations or refuses. D118: every dataset config is loadable as declared,
+exactly the plan's operations or refuses. D124: every dataset config is loadable as declared,
 the plan carries the commits it would create and one digest over its bytes, and a package of
 those bytes verifies offline or says what is wrong with it."""
 
@@ -218,7 +218,7 @@ def test_offline_gate_passes_on_the_committed_tree() -> None:
     assert hf_publish.check() == []
 
 
-# --- D118 ----------------------------------------------------------------------------------
+# --- D124 ----------------------------------------------------------------------------------
 
 
 def test_upload_refuses_a_file_that_changed_after_the_plan_hashed_it(tmp_path: Path) -> None:
@@ -286,7 +286,7 @@ def test_mixed_types_ragged_rows_and_nested_nulls_are_refused() -> None:
 def test_the_staged_membership_config_loads_only_because_its_columns_are_declared(
     dataset: hf_publish.Tree, tmp_path: Path
 ) -> None:
-    """The defect D118 found on the Hub: the provenance columns are null for the samples that
+    """The defect D124 found on the Hub: the provenance columns are null for the samples that
     come first and filled for the corpus draws, so an undeclared `membership` does not load."""
     meta = hf_publish.front_matter(dataset["README.md"].read_text())
     (info,) = meta["dataset_info"]
@@ -323,7 +323,7 @@ def test_size_categories_follow_the_row_counts(dataset: hf_publish.Tree, tmp_pat
 
 def test_a_cited_result_file_the_release_omits_is_refused(dataset: hf_publish.Tree) -> None:
     assert hf_publish.cited_result_errors(dataset) == []
-    # D118 found this one: the paper cites it (D113) and the release did not ship it.
+    # D124 found this one: the paper cites it (D113) and the release did not ship it.
     assert "results/ppi_coverage_posthoc.json" in dataset
     short = {k: v for k, v in dataset.items() if k != "results/ppi_coverage_posthoc.json"}
     (error,) = hf_publish.cited_result_errors(short)

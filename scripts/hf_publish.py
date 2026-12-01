@@ -32,7 +32,7 @@ not compare the committed plan with the tree. It checks that the `.md` is the re
 runs the correction checks on them and on `space/public/data/`, so a retracted figure cannot
 return to what would be published.
 
-D118 added what a dry run needs to be exact. The plan now holds the commit requests an upload
+D124 added what a dry run needs to be exact. The plan now holds the commit requests an upload
 would issue (`commits`), one digest over every staged file (`package_digest`), the node and npm
 that built the Space, and what the Hub's dataset viewer reports per config. `--package` writes
 the staged bytes beside the plan so they can be inspected, re-hashed and uploaded as they are
@@ -180,7 +180,7 @@ def _retraction_errors(where: str, block: dict[str, Any]) -> list[str]:
     return errors
 
 
-# --- the dataset as the Hub would load it (D118) ---
+# --- the dataset as the Hub would load it (D124) ---
 
 # `datasets` dtype -> the JSON value kinds a column declared with it may hold.
 _DTYPE_ACCEPTS = {"string": {"string"}, "int64": {"int"}, "float64": {"int", "float"}, "bool": {"bool"}}
@@ -672,7 +672,7 @@ def render(plan: dict[str, Any]) -> str:
         failed = viewer.get("failed", [])
         lines += [
             "",
-            "## The dataset as the Hub loads it (D118)",
+            "## The dataset as the Hub loads it (D124)",
             "",
             "The Hub's dataset viewer (`datasets-server.huggingface.co/size`) reported, for the revision above:"
             if viewer.get("http_status") == 200
@@ -693,7 +693,7 @@ def render(plan: dict[str, Any]) -> str:
         build = plan["space_build"]
         lines += [
             "",
-            "## The commits a publish would create (dry run, D118)",
+            "## The commits a publish would create (dry run, D124)",
             "",
             "Nothing below was sent. These are the requests `make hf-publish` issues, in this order.",
             "",
@@ -810,7 +810,7 @@ def left_to_change(plan: dict[str, Any]) -> dict[str, int]:
     }
 
 
-# --- the package: the plan and the bytes it names, in one directory (D118) ------------------
+# --- the package: the plan and the bytes it names, in one directory (D124) ------------------
 
 _PACKAGE_PLAN = "HF-PUBLISH-PLAN.json"
 
@@ -858,7 +858,7 @@ def verify_package(package: Path, root: Path = _ROOT) -> list[str]:
     return errors
 
 
-# --- loading the staged dataset with `datasets` (D118) --------------------------------------
+# --- loading the staged dataset with `datasets` (D124) --------------------------------------
 
 
 def _front_matter_sha256(readme: str) -> str:

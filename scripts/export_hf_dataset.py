@@ -55,7 +55,7 @@ _RESULT_FILES = (
     # with the Hub and found it absent.
     "cluster_posthoc.json",
     "net_overcall_posthoc.json",
-    # D118: post hoc, backs no card claim; the paper cites it by path (D113). `hf_publish.py`
+    # D124: post hoc, backs no card claim; the paper cites it by path (D113). `hf_publish.py`
     # now refuses a release that omits a committed result file the paper, the writeup or the
     # README cites, so this list cannot fall behind them again.
     "ppi_coverage_posthoc.json",
@@ -130,7 +130,7 @@ _HUB_DTYPES: dict[Any, str] = {str: "string", int: "int64", float: "float64", bo
 
 
 def membership_features() -> list[dict[str, str]]:
-    """The `membership` config's columns, declared from `FrameRef` (D118).
+    """The `membership` config's columns, declared from `FrameRef` (D124).
 
     Without a declaration the Hub (and `datasets.load_dataset`) infers each column's type from
     the first block of the file. The evaluation-release samples come first and carry no

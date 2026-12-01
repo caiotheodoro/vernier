@@ -45,7 +45,7 @@ ALLOWED_PATHS: tuple[str, ...] = (
     # the same two, where the exporters and the Space build copy them
     "space/dist/atlas/*.webp",
     "hf/model/*.joblib",
-    # and where `make hf-package` copies those two again, byte for byte (D118)
+    # and where `make hf-package` copies those two again, byte for byte (D124)
     "hf/package/model/*.joblib",
     "hf/package/space/atlas/*.webp",
 )

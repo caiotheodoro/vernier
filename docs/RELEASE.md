@@ -117,9 +117,9 @@ difference file by file.
 |---|---|---|---|
 | `make hf-plan` | stages `hf/dataset/`, `hf/model/` and reads `space/dist/` plus `space/README.md`; compares each staged file with the Hub's by content; rewrites `docs/HF-PUBLISH-PLAN.json` and its rendering | anonymous GETs | no |
 | `make check-hf-publish` | in `make validate`: the rendering is generated, and the staged dataset, the staged model and the committed Space data pass the correction checks | none | no |
-| `make hf-package` | `make hf-plan`, and also writes the staged bytes, the plan and `SHA256SUMS` to `hf/package/` (gitignored) (D118) | anonymous GETs | no |
-| `make hf-package-verify` | re-hashes `hf/package/` against its plan and re-runs the correction checks on its bytes (D118) | none | no |
-| `make hf-load-check` | loads every staged dataset config with `datasets` and rewrites `docs/HF-DATASET-LOAD.json`; needs an interpreter with `datasets` (`DATASETS_PYTHON=...`), which is not one of this project's extras (D118) | none | no |
+| `make hf-package` | `make hf-plan`, and also writes the staged bytes, the plan and `SHA256SUMS` to `hf/package/` (gitignored) (D124) | anonymous GETs | no |
+| `make hf-package-verify` | re-hashes `hf/package/` against its plan and re-runs the correction checks on its bytes (D124) | none | no |
+| `make hf-load-check` | loads every staged dataset config with `datasets` and rewrites `docs/HF-DATASET-LOAD.json`; needs an interpreter with `datasets` (`DATASETS_PYTHON=...`), which is not one of this project's extras (D124) | none | no |
 | `make hf-publish` | builds the plan again and applies it: one commit per repository holding the plan's adds, updates and deletes, then compares again and rewrites the plan | yes | yes, with `HF_TOKEN` |
 
 How a file is compared: the Hub's tree listing gives the git blob id of an ordinary file and
@@ -135,7 +135,7 @@ holds data older than `space/public/data/` (D099 was that mistake); or `index.ht
 asset that is not staged. With the network, one more: the manipulation ECE the Hub serves at
 that moment must not appear in any staged card or JSON.
 
-Since D118 the dataset checks also ask whether a reader could load what would be published:
+Since D124 the dataset checks also ask whether a reader could load what would be published:
 every config carries the same columns in every row and one type per column; a column that is
 null in its first row and filled later is declared under `dataset_info` in the card, because
 the Hub otherwise infers the null type and the config does not load (the `membership` config
@@ -145,7 +145,7 @@ or the README cites by path is shipped. `docs/HF-DATASET-LOAD.json` is the recor
 every staged config with `datasets`, with a control that removes the declaration;
 `make check-hf-publish` fails when that record is about other files than the ones staged.
 
-The plan is a dry run that can be executed as written (D118). It lists the commits an upload
+The plan is a dry run that can be executed as written (D124). It lists the commits an upload
 would issue (repository, branch, parent revision, message, files written and deleted) and one
 digest over every staged file. `make hf-package` puts those bytes in `hf/package/` with the
 plan; `HF_TOKEN=... python3 scripts/hf_publish.py --upload --from-package hf/package` uploads

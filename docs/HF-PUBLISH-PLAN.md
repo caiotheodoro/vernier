@@ -31,7 +31,7 @@ once this repository or a Hub repository moves. Rebuild it before acting on it.
 | Card digest the Hub Space was built from | `sha256:9dce8aba1282caf543a99f56a605a844fbd03f9eadf7cad83cf16bf977db0473` |
 | Card digest of the staged `MEASUREMENT_CARD.json` | `sha256:d36c0ac5d583d26499b9632da89097898356569e30217c9b1e341b026783fe6b` |
 
-## The dataset as the Hub loads it (D118)
+## The dataset as the Hub loads it (D124)
 
 The Hub's dataset viewer (`datasets-server.huggingface.co/size`) reported, for the revision above:
 
@@ -45,7 +45,7 @@ The Hub's dataset viewer (`datasets-server.huggingface.co/size`) reported, for t
 
 Viewer failures: `config-size` on `membership`.
 
-## The commits a publish would create (dry run, D118)
+## The commits a publish would create (dry run, D124)
 
 Nothing below was sent. These are the requests `make hf-publish` issues, in this order.
 
