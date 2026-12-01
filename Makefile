@@ -11,7 +11,7 @@
         domain-bias distil calibrate probe card validate privacy-gate \
         test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures margin paper paper-tables install-hooks paper-source \
         cluster-posthoc inter-rater-v2 uncertainty \
-        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic freeze-dinov2-features ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow check-ci-observations ci-runs ci-runs-all ci-runs-status check-ci-runs-status check-paper-stamp paper-rc check-paper-rc ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish coverage-caveat check-coverage-caveat check-registered-boundaries h2-replay r2-rehearsal check-r2-rehearsal waiver-cleanup-check waiver-cleanup-observe waiver-removal hf-package hf-package-verify hf-load-check snapshot-status ppi-coverage-profile hf-package-offline check-space-build waiver-followup-check waiver-followup-clone waiver-followup-github waiver-followup-rehearse paper-rc-status check-paper-rc-status rater-review-sensitivity hf-publish-dry-run hf-load-verify hf-ready hf-publish-package paper-rc-read posthoc-companion check-posthoc-companion
+        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic freeze-dinov2-features ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow check-ci-observations ci-runs ci-runs-all ci-runs-status check-ci-runs-status check-paper-stamp paper-rc check-paper-rc ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish coverage-caveat check-coverage-caveat check-registered-boundaries h2-replay r2-rehearsal check-r2-rehearsal waiver-cleanup-check waiver-cleanup-observe waiver-removal hf-package hf-package-verify hf-load-check snapshot-status ppi-coverage-profile hf-package-offline check-space-build waiver-followup-check waiver-followup-clone waiver-followup-github waiver-followup-rehearse paper-rc-status check-paper-rc-status rater-review-sensitivity hf-publish-dry-run hf-load-verify hf-ready hf-publish-package paper-rc-read posthoc-companion check-posthoc-companion check-branch-reconcile
 
 NOT_YET = @echo "not yet implemented -- see docs/HANDOFF.md for which wave lands this" >&2 && exit 1
 PASS ?= primary
@@ -344,6 +344,12 @@ ci-runs-status:  ## Offline (D140): write into docs/HANDOFF.md which branch head
 
 check-ci-runs-status:  ## Offline, in validate (D140): docs/HANDOFF.md says of the CI run record what the history supports. A record behind an integration passes; a handoff that does not say it is behind fails.
 	python3 scripts/ci_runs_status.py --check
+
+# Commits a worker pushed after the commit an integration merged (D151). Not part of validate,
+# for the reason the waiver targets are not: what it reads is the set of commits a clone holds.
+# The page's agreement with its record and the record's invariants are in the test suite.
+check-branch-reconcile:  ## Offline, writes nothing (D151): recompute every record under docs/observations/branch-reconcile/ from its three commits. Says so, and passes, when a clone lacks them; REQUIRE=1 fails instead.
+	python3 scripts/reconcile_worker_branch.py check $(if $(REQUIRE),--require-commits,)
 
 release-hygiene:  ## Nothing oversized, ignored-but-tracked, credential-named or image-bearing is tracked or staged under hf/ or space/dist/.
 	python3 scripts/check_release_hygiene.py

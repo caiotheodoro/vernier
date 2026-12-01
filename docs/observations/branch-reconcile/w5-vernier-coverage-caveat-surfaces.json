@@ -1,0 +1,120 @@
+{
+ "ancestry": {
+  "integrated_line_commits_after_merge": 57,
+  "merged_is_ancestor_of_integrated": true,
+  "merged_is_ancestor_of_worker_head": true,
+  "worker_head_is_ancestor_of_integrated": false
+ },
+ "branch": "hillclimb/w5/vernier-coverage-caveat-surfaces",
+ "files": {
+  "docs/AVAILABILITY.json": {
+   "blob": {
+    "integrated": "0855793a88a1d99d0857269c28132d08724e59ba",
+    "merged": "e6f52c3ded308fa8e6bd36be0eb20e5727414ef4",
+    "worker": "727cdac80f5e3650093c1dd46000330af7545c42"
+   },
+   "compared_against_commit": {
+    "integrated": "baf0258841bee8334dbb0ef11d31791054b05175",
+    "worker": "91e1439e0aea22328cfda91f4bc85ed58f5e9549"
+   },
+   "integrated_line_commits_rewriting_it_after_merge": 4,
+   "last_integrated_line_commit_rewriting_it": "9c274ebcc402d4a31db7258e5ac8ebb5c182aae1",
+   "leaves_integrated_holds_as_worker_wrote": [],
+   "leaves_integrated_retook": [
+    "/checkout/commit",
+    "/checkout/commits_ahead_of_github_main",
+    "/checkout/commits_ahead_of_version_tag",
+    "/checkout/github_branches_containing_commit/0",
+    "/compared_against_commit",
+    "/github/n_branches",
+    "/hub/space/files/data/stats.json/repo_sha256",
+    "/observed_at",
+    "/release/checkout_commits_ahead_of_github_main",
+    "/release/checkout_commits_ahead_of_version_tag"
+   ],
+   "leaves_missing_from_integrated": [],
+   "leaves_worker_changed": [
+    "/checkout/commit",
+    "/checkout/commits_ahead_of_github_main",
+    "/checkout/commits_ahead_of_version_tag",
+    "/checkout/github_branches_containing_commit/0",
+    "/compared_against_commit",
+    "/github/n_branches",
+    "/hub/space/files/data/stats.json/repo_sha256",
+    "/observed_at",
+    "/release/checkout_commits_ahead_of_github_main",
+    "/release/checkout_commits_ahead_of_version_tag"
+   ],
+   "observed_at": {
+    "integrated": "2026-12-01T08:55:39Z",
+    "worker": "2026-12-01T07:13:44Z"
+   },
+   "reasons": [],
+   "rule": "snapshot-json",
+   "superseded": true
+  },
+  "docs/AVAILABILITY.md": {
+   "blob": {
+    "integrated": "b2e7db426080b429296503a8ecb8e49d3f6902be",
+    "merged": "707aa5937bfb882d9e48c6127a170a66b17ba60b",
+    "worker": "1f4347f9a3700536fe19fa2853c0a9ea2d036d61"
+   },
+   "integrated_line_commits_rewriting_it_after_merge": 4,
+   "last_integrated_line_commit_rewriting_it": "9c274ebcc402d4a31db7258e5ac8ebb5c182aae1",
+   "reasons": [],
+   "rendering_of": "docs/AVAILABILITY.json",
+   "rule": "rendering",
+   "superseded": true
+  },
+  "paper/generated/provenance.tex": {
+   "blob": {
+    "integrated": "61f6f30a5f82352f59e08deb356c3cc7efc0057d",
+    "merged": "b72c573c3c6fe19a498da6780d99946fe8cd40ea",
+    "worker": "82d0c7ced102b0e8652be72e7fae4211071be0e5"
+   },
+   "integrated_line_commits_rewriting_it_after_merge": 6,
+   "integrated_stamp": [
+    "9c274ebcc402"
+   ],
+   "last_integrated_line_commit_rewriting_it": "fdcdbc8366c04e8bf7588632831a3e9494dc8b32",
+   "non_stamp_lines_integrated_differs_from_worker_in": 0,
+   "non_stamp_lines_worker_changed": 0,
+   "reasons": [],
+   "rule": "stamp",
+   "superseded": true,
+   "worker_stamped": [
+    {
+     "ancestor_of_integrated": false,
+     "commit": "e1efe6f874b6eb070aa041a31c8d830854adb139",
+     "stamp": "e1efe6f874b6"
+    }
+   ]
+  }
+ },
+ "files_not_superseded": [],
+ "integrated_commit": "fdcdbc8366c04e8bf7588632831a3e9494dc8b32",
+ "merged_commit": "91e1439e0aea22328cfda91f4bc85ed58f5e9549",
+ "problems": [],
+ "schema": "vernier.branch_reconcile.v1",
+ "verdict": "reject: nothing to incorporate",
+ "worker_commits_after_merge": [
+  {
+   "commit": "e1efe6f874b6eb070aa041a31c8d830854adb139",
+   "files": [
+    "docs/AVAILABILITY.json",
+    "docs/AVAILABILITY.md"
+   ],
+   "same_patch_on_integrated_line": false,
+   "subject": "snapshots: availability retaken on the pushed tree (D125)"
+  },
+  {
+   "commit": "950521721f7db01aabdac7f4ce8451d3c243142a",
+   "files": [
+    "paper/generated/provenance.tex"
+   ],
+   "same_patch_on_integrated_line": false,
+   "subject": "paper: build stamp for the content commit (D111, stamp-only)"
+  }
+ ],
+ "worker_head": "950521721f7db01aabdac7f4ce8451d3c243142a"
+}
