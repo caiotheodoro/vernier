@@ -1,4 +1,4 @@
-"""The history-waiver cleanup: evidence, rehearsal, removal patch (`docs/DECISIONS.md` D118).
+"""The history-waiver cleanup: evidence, rehearsal, removal patch (`docs/DECISIONS.md` D123).
 
 Three kinds of test. The committed report and patch are what the script generates and agree
 with `scripts/secret_scan.py`. The evidence functions are run against scratch repositories

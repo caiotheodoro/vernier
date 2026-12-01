@@ -3860,7 +3860,7 @@ Ten branches were cut from the first integrated branch (D107) and merged into on
 
 ---
 
-## D118 — The history waiver's cleanup is verified, rehearsed and scripted; the branch is not deleted (2026-11-30 UTC)
+## D123 — The history waiver's cleanup is verified, rehearsed and scripted; the branch is not deleted (2026-11-30 UTC)
 
 D109 pinned one waiver so the all-refs secret scan could pass, and left two things to the owner: delete `hillclimb/w1/vernier-artifact-release`, then remove the entry. This entry does neither. It types no result; no measurement, frozen file, membership manifest or committed label changed. No branch was deleted, no ref was moved, no history was rewritten, and nothing was pushed to any branch but the one this was written on.
 

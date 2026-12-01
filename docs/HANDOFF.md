@@ -106,7 +106,7 @@ current.
   it, pins one waiver to that exact blob, so on this branch the scan prints the waiver and
   passes, and `--no-waivers` still refuses (D117). The waiver is removed when the owner
   deletes that branch: `docs/HISTORY-WAIVER-CLEANUP.md` has the evidence, the steps and the
-  removal patch (D118).
+  removal patch (D123).
   (2) `data/h6_a8_predictions.json` did not
   regenerate byte for byte on GitHub's runner, though it does locally; cause not established,
   nothing relaxed, still open. `docs/CI-COVERAGE.md` has what runs when and the limits.

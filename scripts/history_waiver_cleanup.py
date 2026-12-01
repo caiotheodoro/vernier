@@ -1,4 +1,4 @@
-"""Evidence, runbook and removal patch for the one history waiver (`docs/DECISIONS.md` D109, D118).
+"""Evidence, runbook and removal patch for the one history waiver (`docs/DECISIONS.md` D109, D123).
 
 `scripts/secret_scan.py --history` passes only because `HISTORY_WAIVERS` names one blob that a
 single side branch reaches. D109 said the branch's content is integrated and that the waiver
@@ -488,13 +488,13 @@ _HANDOFF_BEFORE = (
     "so on this branch the scan prints the waiver and\n"
     "  passes, and `--no-waivers` still refuses (D117). The waiver is removed when the owner\n"
     "  deletes that branch: `docs/HISTORY-WAIVER-CLEANUP.md` has the evidence, the steps and the\n"
-    "  removal patch (D118).\n"
+    "  removal patch (D123).\n"
 )
 _HANDOFF_AFTER = (
     "so while that branch existed the scan printed the\n"
     "  waiver and passed, and `--no-waivers` still refused (D117). The owner has since deleted\n"
     "  the branch and the waiver is removed: `docs/HISTORY-WAIVER-CLEANUP.md` has the evidence\n"
-    "  taken before and what was observed after (D118).\n"
+    "  taken before and what was observed after (D123).\n"
 )
 
 

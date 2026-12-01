@@ -203,7 +203,7 @@ privacy-gate:  ## Fail loudly if docs/private/ is unignored, tracked, stageable,
 secret-scan:  ## Fail if a tracked file carries a credential-shaped string. `python3 scripts/secret_scan.py --history` scans every commit.
 	python3 scripts/secret_scan.py
 
-# The one history waiver (D109) and its removal (D118, docs/HISTORY-WAIVER-CLEANUP.md). None of
+# The one history waiver (D109) and its removal (D123, docs/HISTORY-WAIVER-CLEANUP.md). None of
 # these deletes a branch, pushes or changes a ref; none is part of validate, since what they
 # read is the set of refs a clone holds, not the commit under test.
 waiver-cleanup-check:  ## Offline, writes nothing: re-verify that the waived blob is integrated and recoverable, rerun the rehearsal, compare with the committed report.
