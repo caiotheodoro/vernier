@@ -1,7 +1,7 @@
 diff --git a/docs/HANDOFF.md b/docs/HANDOFF.md
 --- a/docs/HANDOFF.md
 +++ b/docs/HANDOFF.md
-@@ -103,10 +103,10 @@
+@@ -160,10 +160,10 @@
    the runs observed before integration.** `docs/CI-RUNS.md` has the runs of the worker
    branch. (1) The `history` job refused the fixture blob that only
    `hillclimb/w1/vernier-artifact-release` reaches. D110 did not waive it; D109, merged beside
@@ -19,7 +19,7 @@ diff --git a/docs/HANDOFF.md b/docs/HANDOFF.md
 diff --git a/docs/PRIVACY-CI.md b/docs/PRIVACY-CI.md
 --- a/docs/PRIVACY-CI.md
 +++ b/docs/PRIVACY-CI.md
-@@ -48,31 +48,17 @@
+@@ -49,31 +49,17 @@
  and the SHA-256 of every tracked artifact, frozen input, lockfile and workflow. It has no
  timestamp, so two runs of one commit on one interpreter write the same bytes.
  
