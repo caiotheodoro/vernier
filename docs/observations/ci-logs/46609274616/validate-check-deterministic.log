@@ -1,0 +1,30 @@
+2026-12-01T08:51:38.5175451Z python3 scripts/check_deterministic_artifacts.py 
+2026-12-01T08:52:41.7544526Z deterministic-artifacts: DRIFT data/ppi_coverage_surface_posthoc.json: committed 639d09854c7e, regenerated ae60b9bc23a5
+2026-12-01T08:52:41.7545667Z deterministic-artifacts: DRIFT-SIZE data/ppi_coverage_surface_posthoc.json: of 14729 values on both sides, 14 float(s) differ (largest difference 2.600e-01), 0 non-float value(s) differ, 0 path(s) are on one side only
+2026-12-01T08:53:06.4381618Z deterministic-artifacts: fixtures: regenerates byte for byte
+2026-12-01T08:53:06.4382537Z deterministic-artifacts: v2-manifests: regenerates byte for byte
+2026-12-01T08:53:06.4383018Z deterministic-artifacts: agreement: regenerates byte for byte
+2026-12-01T08:53:06.4383514Z deterministic-artifacts: margin: regenerates byte for byte
+2026-12-01T08:53:06.4384038Z deterministic-artifacts: cluster-posthoc: regenerates byte for byte
+2026-12-01T08:53:06.4384423Z deterministic-artifacts: net-overcall: regenerates byte for byte
+2026-12-01T08:53:06.4384870Z deterministic-artifacts: rater-review-sensitivity: regenerates byte for byte
+2026-12-01T08:53:06.4385353Z deterministic-artifacts: ppi-coverage: regenerates byte for byte
+2026-12-01T08:53:06.4385768Z deterministic-artifacts: ppi-coverage-profile: regenerates byte for byte
+2026-12-01T08:53:06.4386399Z deterministic-artifacts: coverage-caveat: regenerates byte for byte
+2026-12-01T08:53:06.4386777Z deterministic-artifacts: h6-diagnostics: regenerates byte for byte
+2026-12-01T08:53:06.4387186Z deterministic-artifacts: uncertainty: regenerates byte for byte
+2026-12-01T08:53:06.4387564Z deterministic-artifacts: h6-all-labels: regenerates byte for byte
+2026-12-01T08:53:06.4387930Z deterministic-artifacts: card: regenerates byte for byte
+2026-12-01T08:53:06.4388336Z deterministic-artifacts: posthoc-companion: regenerates byte for byte
+2026-12-01T08:53:06.4388764Z deterministic-artifacts: paper-tables: regenerates byte for byte
+2026-12-01T08:53:06.4389159Z deterministic-artifacts: space-stats: regenerates byte for byte
+2026-12-01T08:53:06.4389560Z deterministic-artifacts: registered-boundaries: regenerates byte for byte
+2026-12-01T08:53:07.3906110Z h6-predictions-replay: h6_a8_predictions.holdout: 150 frames, 0 class change(s), 86 confidence(s) bit-identical, max abs confidence diff 2.887e-15 (tolerance 1e-09)
+2026-12-01T08:53:07.3907156Z h6-predictions-replay: h6_a8_predictions.gold: 93 frames, 0 class change(s), 61 confidence(s) bit-identical, max abs confidence diff 1.665e-15 (tolerance 1e-09)
+2026-12-01T08:53:07.3907980Z h6-predictions-replay: h6_all_labels_predictions.gold: 153 frames, 0 class change(s), 102 confidence(s) bit-identical, max abs confidence diff 1.665e-15 (tolerance 1e-09)
+2026-12-01T08:53:07.3908648Z h6-predictions-replay: the committed predictions are the committed probe's on the committed features.
+2026-12-01T08:53:07.4847472Z deterministic-artifacts: REFUSING, 1 of 19 generator(s) drifted and 0 of 1 numeric check(s) disagreed.
+2026-12-01T08:53:07.4848237Z deterministic-artifacts: h6-predictions-replay: agrees within its stated tolerances
+2026-12-01T08:53:07.4849522Z deterministic-artifacts: not run: ['h2-replay-S10k-U', 'h2-replay-S10k-S', 'dinov2-reextraction']
+2026-12-01T08:53:07.4956999Z make: *** [Makefile:355: check-deterministic] Error 1
+2026-12-01T08:53:07.4980731Z ##[error]Process completed with exit code 2.

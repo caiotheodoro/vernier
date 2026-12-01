@@ -287,3 +287,72 @@ def test_makefile_wires_the_gate_into_validate() -> None:
     validate = next(line for line in makefile.splitlines() if line.startswith("validate:"))
     assert " check-ci-observations" in validate
     assert "\tpython3 scripts/check_ci_observations.py\n" in makefile
+
+
+# --- job-log excerpts (D151) ---------------------------------------------------------------
+
+_LOG_LINES = b"2000-01-01T00:00:00.0000000Z gate: REFUSING\n2000-01-01T00:00:01.0000000Z make: *** Error 1\n"
+
+
+def _excerpt(root: Path, commit: str, *, run: str = _RUN, data: bytes = _LOG_LINES) -> Path:
+    directory = root / cio.LOGS_DIR / run
+    directory.mkdir(parents=True, exist_ok=True)
+    (directory / "validate-step.log").write_bytes(data)
+    _write(directory / cio.EXCERPT_RECORD, {
+        "run_id": int(run), "job": "validate", "head_sha": commit,
+        "excerpt": {"file": "validate-step.log", "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()},
+    })
+    return directory
+
+
+def test_an_excerpt_of_a_recorded_run_passes_and_is_named(tmp_path: Path) -> None:
+    commit = _build(tmp_path)
+    _excerpt(tmp_path, commit)
+    findings, notes = cio.check(tmp_path)
+    assert findings == []
+    assert any(f"log excerpt of run {_RUN}, job validate" in n and "2 line(s)" in n for n in notes)
+
+
+def test_an_excerpt_of_a_run_the_record_does_not_list_is_refused(tmp_path: Path) -> None:
+    commit = _build(tmp_path)
+    _excerpt(tmp_path, commit, run="78")
+    assert any(f"run 78 is not in {cio.SNAPSHOT}" in f for f in _findings(tmp_path))
+
+
+def test_an_excerpt_filed_for_another_commit_than_the_run_s_is_refused(tmp_path: Path) -> None:
+    _build(tmp_path)
+    _excerpt(tmp_path, "0" * 40)
+    assert any("names 000000000000" in f for f in _findings(tmp_path))
+
+
+def test_an_edited_excerpt_is_refused(tmp_path: Path) -> None:
+    commit = _build(tmp_path)
+    directory = _excerpt(tmp_path, commit)
+    (directory / "validate-step.log").write_bytes(_LOG_LINES.replace(b"REFUSING", b"passing"))
+    assert any("is not the bytes its excerpt.json records" in f for f in _findings(tmp_path))
+
+
+def test_an_excerpt_with_no_record_a_wrong_run_or_a_stray_file_is_refused(tmp_path: Path) -> None:
+    commit = _build(tmp_path)
+    directory = _excerpt(tmp_path, commit)
+    (directory / "notes.txt").write_text("typed by hand\n")
+    assert any("holds notes.txt, which its excerpt.json does not name" in f for f in _findings(tmp_path))
+    (directory / "notes.txt").unlink()
+    record = json.loads((directory / cio.EXCERPT_RECORD).read_text())
+    _write(directory / cio.EXCERPT_RECORD, {**record, "run_id": 78})
+    assert any("names run 78, not the run it is filed under" in f for f in _findings(tmp_path))
+    (directory / cio.EXCERPT_RECORD).unlink()
+    assert any(f"has no {cio.EXCERPT_RECORD}" in f for f in _findings(tmp_path))
+
+
+def test_this_repository_s_excerpt_holds_the_lines_d150_quotes() -> None:
+    """D150 typed the gate's figures from a log; the lines are now a file (D151)."""
+    directory = _REPO / cio.LOGS_DIR / "46609274616"
+    text = (directory / "validate-check-deterministic.log").read_text()
+    assert "data/ppi_coverage_surface_posthoc.json: of 14729 values on both sides, 14 float(s) differ (largest difference 2.600e-01)" in text
+    assert "0 non-float value(s) differ, 0 path(s) are on one side only" in text
+    assert text.count(": regenerates byte for byte") == 18
+    assert "REFUSING, 1 of 19 generator(s) drifted and 0 of 1 numeric check(s) disagreed" in text
+    record = json.loads((directory / cio.EXCERPT_RECORD).read_text())
+    runs = cio.observed_runs(json.loads((_REPO / cio.SNAPSHOT).read_text()))
+    assert runs[str(record["run_id"])] == {"head_sha": record["head_sha"], "conclusion": "failure"}
