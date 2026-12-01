@@ -4763,3 +4763,5 @@ D148 lists the edits the integration made to merged work. Two more were needed a
 **Gates.** None removed or made conditional. The rehearsal's expected set grew by one named file, for the reason above.
 
 **Reversal.** Revert the commit: the bare import returns and `make typecheck` fails; the rehearsal expects three files again and cannot hold while `tests/test_hf_dry_run.py` holds the plan to the checkout.
+
+*Correction to the paragraph on the first pushed heads, added the same day and before any later entry: the test files with a failure on the integration commit were five, not six (`tests/test_check_release_metadata.py`, `tests/test_hf_dry_run.py`, `tests/test_hf_publish.py`, `tests/test_history_waiver_followup.py`, `tests/test_snapshot_freshness.py`). The sentence above is left as it was written.*
