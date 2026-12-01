@@ -1,4 +1,4 @@
-"""Tests for `scripts/ppi_coverage_profile_posthoc.py` (D130: three attacks on D119's simulation)."""
+"""Tests for `scripts/ppi_coverage_profile_posthoc.py` (D133: three attacks on D119's simulation)."""
 
 from __future__ import annotations
 
@@ -105,7 +105,7 @@ def test_exact_test_at_design_effect_one_is_d119s_and_counts_shrink(d119: dict[s
 
 def test_artifact_is_post_hoc_and_copies_d119_unchanged(artifact: dict[str, Any], d119: dict[str, Any]) -> None:
     assert artifact["status"] == "post_hoc"
-    assert artifact["decision"] == "D130"
+    assert artifact["decision"] == "D133"
     assert artifact["replicates"] == d119["replicates"]
     assert set(artifact["seeds"].values()).isdisjoint(d119["seeds"].values())
     s = artifact["summary"]

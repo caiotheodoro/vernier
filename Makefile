@@ -128,7 +128,7 @@ net-overcall: ## Post hoc (D103): exact paired McNemar test of net over-calling 
 ppi-coverage: ## Post hoc (D113, D119): simulated coverage of the nominal 95% PPI++ intervals at the gold sizes held, in four populations and under overdispersion, with a judge-free exact test of the margins
 	python3 scripts/ppi_coverage_posthoc.py
 
-ppi-coverage-profile: ## Post hoc (D130): D119's coverage along the whole Clopper-Pearson bound path, with clustered gold frames, and its exact test under a common design effect. Run after `make ppi-coverage`.
+ppi-coverage-profile: ## Post hoc (D133): D119's coverage along the whole Clopper-Pearson bound path, with clustered gold frames, and its exact test under a common design effect. Run after `make ppi-coverage`.
 	python3 scripts/ppi_coverage_profile_posthoc.py
 
 coverage-caveat: ## D120: rewrite the PPI++ coverage caveat in README, WRITEUP, the blog draft and HANDOFF from data/ppi_coverage_posthoc.json. Run after `make ppi-coverage`.

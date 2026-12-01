@@ -258,7 +258,7 @@ the committed design effects lowers coverage further. Still open: four populatio
 all, and the fourth is not the worst on its side; no corrected interval is offered; gold-frame
 clustering and rater error are outside the simulation.
 
-**The second answer was attacked in turn (D130).** D119 reported that worse populations than
+**The second answer was attacked in turn (D133).** D119 reported that worse populations than
 its fourth exist, from a run it did not commit, and its exact test assumes independent gold
 frames. `data/ppi_coverage_profile_posthoc.json` (`make ppi-coverage-profile`) commits the run:
 coverage along the whole path of Clopper–Pearson bounds that D119's fourth population sits on.

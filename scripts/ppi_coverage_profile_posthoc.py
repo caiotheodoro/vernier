@@ -1,4 +1,4 @@
-"""Three attacks on D119's coverage simulation, each left open in D119's own text. (D130, post hoc)
+"""Three attacks on D119's coverage simulation, each left open in D119's own text. (D133, post hoc)
 
 D119 (`scripts/ppi_coverage_posthoc.py`, `data/ppi_coverage_posthoc.json`) added a fourth
 population on the fewer-judge-errors side and reported the four-population minimum coverage. It
@@ -446,7 +446,7 @@ def build(replicates: int = REPLICATES, seed: int = SEED) -> dict[str, Any]:
         "exact_all_rejections_survive_max_committed_gold_deff": exact["all_rejections_survive_max_committed_gold_deff"],
     }
     return {
-        "decision": "D130",
+        "decision": "D133",
         "status": "post_hoc",
         "question": "what D119's coverage floor owes to its choice of bound, to independent gold frames, and what its exact test owes to independent frames",
         "extends": "data/ppi_coverage_posthoc.json (read, not written)",

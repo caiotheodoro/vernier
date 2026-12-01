@@ -4159,7 +4159,7 @@ D127 committed the DINOv2 features and put the two prediction files in the offli
 
 ---
 
-## D130 — Hostile re-read of D119: its coverage floor rested on one choice of bound and on an uncommitted run; the path is now an artifact, gold clustering is simulated, and the exact test is given a design-effect tipping point (2026-12-01 UTC)
+## D133 — Hostile re-read of D119: its coverage floor rested on one choice of bound and on an uncommitted run; the path is now an artifact, gold clustering is simulated, and the exact test is given a design-effect tipping point (2026-12-01 UTC)
 
 **What was wrong with D119.** Three things, each in D119's own text.
 

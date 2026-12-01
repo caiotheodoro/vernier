@@ -69,7 +69,7 @@
       "sha256_locked": null
     },
     {
-      "decision": "D130",
+      "decision": "D133",
       "generator": "scripts/ppi_coverage_profile_posthoc.py",
       "kind": "post_hoc",
       "lookalike_of_registered_record": false,

@@ -156,7 +156,7 @@ current.
   now rest on a judge-free exact test on the gold frames (`gold_only_exact` in the same
   artifact); the EPIC-KITCHENS-100 leads stay unresolved. The registered follow-up has to show
   coverage in a fewer-errors population, not only near the observed tables.
-- **D130 (2026-12-01): D119's floor was one point on a path.** `data/ppi_coverage_profile_posthoc.json`
+- **D133 (2026-12-01): D119's floor was one point on a path.** `data/ppi_coverage_profile_posthoc.json`
   (`make ppi-coverage-profile`) commits the worse populations D119 only mentioned: coverage
   along the whole path of Clopper–Pearson bounds its fourth population sits on, with each
   population marked by how strongly the observed gold rows reject it. It also simulates
