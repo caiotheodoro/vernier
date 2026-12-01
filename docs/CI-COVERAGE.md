@@ -107,7 +107,7 @@ two files are replayed numerically, classes exactly and confidences within 1e-9,
 longer compared by bytes (D129). A push is
 in a concurrency group of its own, so no pending run is displaced (D126).
 
-## The integrated head's green run, and the red heads around it (D130)
+## The integrated head's green run, and the red heads around it (D131)
 
 `docs/CI-RUNS.md` now includes the third integrated branch: its head's run passed in all three
 jobs, after three failed runs on earlier heads of the same branch. Three things follow from
@@ -136,11 +136,11 @@ green without pushing to it or deleting it:
   workflow passed. What passed is the containing head's tree, so a change a later commit
   reverted is not vouched for by it;
 - a head that is not contained and has no passing run carries commits nothing here is known
-  to have validated. D130 names the two there are and the earlier entries that account for
+  to have validated. D131 names the two there are and the earlier entries that account for
   them.
 
 **Limits.** The ancestry answer is GitHub's comparison at the time of the observation, not a
-property this repository's gates recheck. The tolerances rest on two runner CPU models; D130
+property this repository's gates recheck. The tolerances rest on two runner CPU models; D131
 says what happens when a third exceeds them. And as before, the record cannot contain the run
 of the commit that commits it.
 

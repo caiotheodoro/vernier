@@ -313,7 +313,7 @@ def test_the_head_table_tells_a_green_head_from_one_with_no_run_and_one_not_read
     ) in text
 
 
-# D130: the same heads, with the containing branch and the failed steps recorded.
+# D131: the same heads, with the containing branch and the failed steps recorded.
 _CONTAINED = {
     **_HEADS,
     "contained_in": {"branch": "hillclimb/green", "head_sha": "b" * 40},

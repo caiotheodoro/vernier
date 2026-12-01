@@ -268,7 +268,7 @@ h2-replay:  ## D121, offline, minutes: recompute both registered H2 records from
 check-ci-workflow:  ## .github/workflows/ci.yml still triggers on integration branches, runs every required gate unconditionally and in order, and stays read-only and SHA-pinned (docs/CI-COVERAGE.md, D110).
 	python3 scripts/check_ci_workflow.py
 
-check-ci-observations:  ## The CI reports committed under docs/observations/ci-runs/ are of runs docs/CI-RUNS.json lists, their artifact digests are their commits', and the DINOv2 tolerances sit within 2-10x of what the runners measured (D130).
+check-ci-observations:  ## The CI reports committed under docs/observations/ci-runs/ are of runs docs/CI-RUNS.json lists, their artifact digests are their commits', and the DINOv2 tolerances sit within 2-10x of what the runners measured (D131).
 	python3 scripts/check_ci_observations.py
 
 BRANCH ?= $(shell git rev-parse --abbrev-ref HEAD)
@@ -276,7 +276,7 @@ CONTAINED_IN ?= $(BRANCH)
 ci-runs:  ## NETWORK, read-only: record which runs of the validation workflow GitHub has for BRANCH in docs/CI-RUNS.{json,md} (D110). Not part of validate.
 	python3 scripts/observe_ci_runs.py --branch "$(BRANCH)"
 
-ci-runs-all:  ## NETWORK, read-only: as ci-runs, plus every remote branch's head: its run, the steps a failed run failed at, and whether the head is an ancestor of CONTAINED_IN (D126, D130). Not part of validate.
+ci-runs-all:  ## NETWORK, read-only: as ci-runs, plus every remote branch's head: its run, the steps a failed run failed at, and whether the head is an ancestor of CONTAINED_IN (D126, D131). Not part of validate.
 	python3 scripts/observe_ci_runs.py --branch "$(BRANCH)" --all-branches --contained-in "$(CONTAINED_IN)"
 
 release-hygiene:  ## Nothing oversized, ignored-but-tracked, credential-named or image-bearing is tracked or staged under hf/ or space/dist/.

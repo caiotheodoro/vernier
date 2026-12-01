@@ -5,7 +5,7 @@ run measured: the runner's CPU, the largest float difference the DINOv2 checks s
 of every artifact in the tree the run validated. Those are in the `ci-provenance` artifact a
 run uploads, which GitHub deletes after its retention period. A run whose reports are cited as
 evidence has them committed here, unedited, and this gate (`make check-ci-observations`, in
-`make validate`; `docs/DECISIONS.md` D130) holds them to what else is committed:
+`make validate`; `docs/DECISIONS.md` D131) holds them to what else is committed:
 
 1. **The run is one GitHub was seen to have.** The directory's run id is in
    `docs/CI-RUNS.json`, for the commit `provenance.json` names; every report in the directory

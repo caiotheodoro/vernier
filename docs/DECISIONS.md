@@ -4159,7 +4159,7 @@ D127 committed the DINOv2 features and put the two prediction files in the offli
 
 ---
 
-## D130 — The integrated branch's green run is recorded with its reports, the two provisional tolerances are reset from runner measurements and held to them by a gate, and every red worker head is said to be inside the green head or not (2026-12-01 UTC)
+## D131 — The integrated branch's green run is recorded with its reports, the two provisional tolerances are reset from runner measurements and held to them by a gate, and every red worker head is said to be inside the green head or not (2026-12-01 UTC)
 
 D128 and D129 both ended on "whether the run is green is an observation: `docs/CI-RUNS.md` records what GitHub ran". `docs/CI-RUNS.md` did not: it was last taken before the third integrated branch existed. D127 said `FEATURE_ABS_TOL` was provisional and "is to be reset from [the first run's report] in a dated entry". This is that observation and that entry. Written on `hillclimb/w4/vernier-ci-green-close`, cut from `hillclimb/w3-integrated-vernier`.
 

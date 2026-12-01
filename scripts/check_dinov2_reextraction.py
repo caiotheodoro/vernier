@@ -58,7 +58,7 @@ from distill_rung1 import (  # noqa: E402
 
 # Absolute tolerances for a re-extraction against the frozen features. Classes are compared
 # exactly and have no tolerance. D127 set both to 1e-3 provisionally, before any runner had
-# measured a feature difference. D130 reset them from the runner reports committed under
+# measured a feature difference. D131 reset them from the runner reports committed under
 # docs/observations/: scripts/check_ci_observations.py (`make validate`) fails unless each is
 # between two and ten times the largest difference those reports show, so neither value can be
 # changed here without a measurement that supports it.

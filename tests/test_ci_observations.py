@@ -1,6 +1,6 @@
 """The committed CI reports are held to the run record, to their commits and to the tolerances.
 
-`scripts/check_ci_observations.py`, `docs/DECISIONS.md` D130. Each test builds the smallest
+`scripts/check_ci_observations.py`, `docs/DECISIONS.md` D131. Each test builds the smallest
 repository that has the property and shows the gate naming it; the last ones run the gate on
 this repository.
 """

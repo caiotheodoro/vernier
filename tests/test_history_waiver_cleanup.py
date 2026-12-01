@@ -200,7 +200,7 @@ def test_rehearsal_deletes_and_restores_in_a_scratch_clone_and_leaves_the_reposi
 
 
 def test_the_scratch_clone_starts_no_detached_maintenance(tmp_path: Path) -> None:
-    """Run 46542515439 failed removing the scratch clone: `Directory not empty: 'pack'` (D130).
+    """Run 46542515439 failed removing the scratch clone: `Directory not empty: 'pack'` (D131).
 
     A fetch ends by starting detached maintenance, which can outlive the rehearsal. The clone
     is configured so that git starts none; the rehearsal's explicit `gc` does not depend on it.

@@ -270,7 +270,7 @@ def _strict(root: Path) -> list[tuple[str, str]]:
 # A fetch ends by starting `git maintenance run --auto --detach`. In a clone that is about to
 # be deleted, that detached process can still be writing under `objects/pack` when the
 # temporary directory is removed, and the removal then fails with "Directory not empty: 'pack'"
-# (run 46542515439 on GitHub, D130). The rehearsal's own `git gc --prune=now` is explicit and
+# (run 46542515439 on GitHub, D131). The rehearsal's own `git gc --prune=now` is explicit and
 # is not affected by these settings.
 BACKGROUND_MAINTENANCE_OFF: tuple[tuple[str, str], ...] = (
     ("maintenance.auto", "false"),

@@ -14,7 +14,7 @@ D110):
 each, whether a run of the workflow exists and how it concluded. A branch whose head has no
 run is a pushed commit nothing validated; the table lists it as such.
 
-`--contained-in <branch>` (D130, with `--all-branches`) also asks, for every head, whether the
+`--contained-in <branch>` (D131, with `--all-branches`) also asks, for every head, whether the
 commit is an ancestor of that branch's head, and for a head whose newest run failed, which
 steps failed. A worker branch that was merged keeps its red run for ever: nothing is pushed to
 it again, and deleting it is the owner's act. What can be said about it is whether the commits
@@ -180,7 +180,7 @@ def observe_heads(contained_in: str | None = None) -> dict[str, Any]:
         page += 1
     record: dict[str, Any] = {"http_status": 200, "push_filter": patterns, "heads": sorted(heads, key=lambda h: h["branch"])}
     if contained_in is not None:
-        # Optional keys: a snapshot without them renders exactly as it did before D130.
+        # Optional keys: a snapshot without them renders exactly as it did before D131.
         target = next((h for h in heads if h["branch"] == contained_in), None)
         record["contained_in"] = {"branch": contained_in, "head_sha": target["head_sha"] if target else None}
         for head in heads:
