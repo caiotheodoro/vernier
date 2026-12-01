@@ -17,7 +17,7 @@ No second-rater label exists. The registered analysis was run on an empty second
 
 ## Steps
 
-31 steps; 27 behaved as `docs/R2-RUNBOOK.md` says. **4 hit a conflict the runbook records as open** ("Conflicts the rehearsal found"): `first_rater_extension_meets_the_freeze`, `second_stage_same_rater`, `consensus_pass_mechanics`, `analysis_before_the_second_rater_has_finished`.
+31 steps; 28 behaved as `docs/R2-RUNBOOK.md` says. **3 hit a conflict the runbook records as open** ("Conflicts the rehearsal found"): `first_rater_extension_meets_the_freeze`, `second_stage_same_rater`, `consensus_pass_mechanics`.
 
 | step | runbook section | status |
 |---|---|---|
@@ -49,7 +49,7 @@ No second-rater label exists. The registered analysis was run on an empty second
 | `retest_gap` | Failure modes: A retest is started too early | as_documented |
 | `second_stage_same_rater` | Finishing a stage (the second export with PRIOR=); Failure modes: A session is run on the wrong manifest | open_conflict |
 | `consensus_pass_mechanics` | Adjudication; Failure modes: The manifest changed between two sessions of one pass | open_conflict |
-| `analysis_before_the_second_rater_has_finished` | Adjudication; docs/PREREG-V2.md: Consensus gold and adjudication (R2-G1 is computed first; it is what identifies the disagreeing frames) | open_conflict |
+| `analysis_before_the_second_rater_has_finished` | Adjudication; docs/PREREG-V2.md: Consensus gold and adjudication (R2-G1 is computed first; it is what identifies the disagreeing frames) | as_documented |
 | `analysis_after_the_first_stage` | Adjudication | as_documented |
 | `consensus_pass_on_the_manifest_the_analysis_wrote` | Adjudication; docs/PREREG-V2.md: Consensus gold and adjudication | as_documented |
 
@@ -341,19 +341,19 @@ Open conflict C2: the strict audit holds the consensus store to a registered man
 
 Observed: `{"audit_exit": 2, "audit_not_passing": ["presentation_order=warn"], "cli_exit": [0, 0], "cli_exit_on_changed_manifest": 2, "cli_exit_on_changed_manifest_with_waiver": 2, "records": 5, "stand_in_frames": 5}`
 
-### `analysis_before_the_second_rater_has_finished`: open_conflict
+### `analysis_before_the_second_rater_has_finished`: as_documented
 
-Runbook: Adjudication; docs/PREREG-V2.md: Consensus gold and adjudication (R2-G1 is computed first; it is what identifies the disagreeing frames). It says: make inter-rater-v2 computes R2-G1 and then writes the disagreeing frames; before the second rater has finished the manifest nothing has a verdict and nothing identifies a disagreeing frame.
-
-Open conflict C3: run before the second rater has finished, the analysis already names the disagreeing frames and writes an adjudication manifest.
+Runbook: Adjudication; docs/PREREG-V2.md: Consensus gold and adjudication (R2-G1 is computed first; it is what identifies the disagreeing frames). It says: make inter-rater-v2 computes R2-G1 and then writes the disagreeing frames; before the second rater has finished the manifest nothing has a verdict, the two stores are not compared, and nothing identifies a disagreeing frame (C3, closed by D140).
 
 - held: both placeholder sessions ran
 - held: some planted difference is among the frames typed so far, so the check can bite
 - held: the analysis exits 0 with R2-G1 not_evaluated and no other gate evaluated
-- **did not hold**: the report lists no disagreeing frame
-- **did not hold**: no adjudication manifest is written
+- held: the report lists no disagreeing frame, names no frame of the manifest and counts none as awaiting adjudication
+- held: the report says the disagreeing frames of both manifests are withheld until R2-G1 is evaluated
+- held: no adjudication manifest is written
+- held: an adjudication manifest already on disk mid-pass makes the analysis exit 2 and name it, without rewriting or removing it
 
-Observed: `{"adjudication_manifests_written": {"V2-ADJUDICATE-153.json": 7}, "disagreeing_frames_listed_in_the_report": 7, "exit": 0, "first_placeholder_rater_records": 153, "gate_status": {"M_V2": "not_run", "R2_G1": "not_evaluated", "R2_G2": "not_evaluated"}, "planted_differences_among_frames_typed_so_far": 7, "second_placeholder_rater_records": 60}`
+Observed: `{"adjudication_manifests_written": {}, "awaiting_adjudication": 0, "disagreeing_frames_listed_in_the_report": 0, "exit": 0, "first_placeholder_rater_records": 153, "frames_of_the_manifest_named_anywhere_in_the_report": 0, "gate_status": {"M_V2": "not_run", "R2_G1": "not_evaluated", "R2_G2": "not_evaluated"}, "identification_status": {"V2-EXTRA-117": "withheld_until_R2_G1_is_evaluated", "V2-R2-153": "withheld_until_R2_G1_is_evaluated"}, "planted_differences_among_frames_typed_so_far": 7, "second_placeholder_rater_records": 60, "with_a_manifest_left_by_an_earlier_run": {"exit": 2, "left_as_it_was": true, "manifests_written": 0, "premature_manifests_reported": 1}}`
 
 ### `analysis_after_the_first_stage`: as_documented
 
@@ -361,6 +361,7 @@ Runbook: Adjudication. It says: make inter-rater-v2 computes R2-G1, writes the d
 
 - held: the second placeholder pass completes and its strict audit exits 0
 - held: the analysis exits 0 with R2-G1 evaluated
+- held: the first stage's disagreeing frames are identified; the extension's are withheld until both raters finish it
 - held: R2-G2 is withheld_pending_adjudication and carries no judge-against-placeholder table
 - held: M-V2 is not evaluated: nobody labelled the extension
 - held: one manifest is written, for the first stage only
@@ -368,7 +369,7 @@ Runbook: Adjudication. It says: make inter-rater-v2 computes R2-G1, writes the d
 - held: every record in it is the registered manifest's record for that frame: identity, no answer
 - held: check_frozen.py --write adds a line for the adjudication manifest
 
-Observed: `{"adjudication_manifests_written": {"V2-ADJUDICATE-153.json": 25}, "audit_exit": 0, "audit_not_passing": [], "awaiting_adjudication": 25, "exit": 0, "gate_status": {"M_V2": "not_run", "R2_G1": "evaluated", "R2_G2": "withheld_pending_adjudication"}, "keys_under_R2_G2": ["consensus", "status"], "lines_added_to_FROZEN_sha256": ["data/membership/V2-ADJUDICATE-153.json"], "manifest_differs_from_the_one_written_mid_pass": {"V2-ADJUDICATE-153.json": true}, "planted_differences": 25, "second_placeholder_rater_records": 153, "write_exit": 0}`
+Observed: `{"adjudication_manifests_written": {"V2-ADJUDICATE-153.json": 25}, "audit_exit": 0, "audit_not_passing": [], "awaiting_adjudication": 25, "exit": 0, "gate_status": {"M_V2": "not_run", "R2_G1": "evaluated", "R2_G2": "withheld_pending_adjudication"}, "identification_status": {"V2-EXTRA-117": "withheld_until_both_raters_finish_the_manifest", "V2-R2-153": "identified"}, "keys_under_R2_G2": ["consensus", "status"], "lines_added_to_FROZEN_sha256": ["data/membership/V2-ADJUDICATE-153.json"], "planted_differences": 25, "second_placeholder_rater_records": 153, "write_exit": 0}`
 
 ### `consensus_pass_on_the_manifest_the_analysis_wrote`: as_documented
 
@@ -391,5 +392,5 @@ Observed: `{"cli_exit": [0, 0], "complete": {"awaiting_adjudication": 0, "disagr
 - That the rater is blind outside the tool, that the clock is right, or that the id names one person.
 - Anything about agreement, the rubric, or a judge. No answer a person gave was compared with anything, and no figure the analysis computed from placeholders was kept.
 - Adjudication on real disagreements: the consensus pass ran once on a stand-in manifest of evenly spaced frames and once on the manifest the analysis wrote from planted placeholder differences. Neither is a set of frames two people disagreed on, and nobody adjudicated anything.
-- That the analysis computes the right numbers. The analysis-order steps check when it withholds and what it writes; `tests/test_inter_rater_v2.py` is where its arithmetic is tested.
+- That the analysis computes the right numbers. The analysis-order steps check when it withholds and what it writes; `tests/test_inter_rater_v2.py` is where its arithmetic is tested, and `tests/test_inter_rater_v2_blinding.py` is where a mid-pass report is held to not depending on any answer.
 - The tooling's behaviour on another commit. `tooling_sha256` in the JSON names the bytes this describes.

@@ -23,7 +23,6 @@ _OPEN = {
     "first_rater_extension_meets_the_freeze",
     "second_stage_same_rater",
     "consensus_pass_mechanics",
-    "analysis_before_the_second_rater_has_finished",
 }
 _STEPS = {step["id"]: step for step in _RECORD["steps"]}
 
@@ -136,15 +135,29 @@ def test_analysis_never_ran_on_a_real_raters_store() -> None:
         getattr(audit_mod, "cli_mod")._validate_rater_id(rater)  # noqa: B009
 
 
-def test_mid_pass_analysis_is_the_open_conflict_and_releases_no_gate() -> None:
+def test_mid_pass_analysis_identifies_nothing_and_releases_no_gate() -> None:
+    """C3 (D135) is closed by D140: the step is no longer a recorded conflict, and it can bite,
+    since planted differences are among the frames typed so far."""
     step = _STEPS["analysis_before_the_second_rater_has_finished"]
-    assert step["status"] == "open_conflict" and step["conflict"].startswith("C3:")
-    failed = {text for text, ok in _held(step["id"]).items() if not ok}
-    assert failed == {"the report lists no disagreeing frame", "no adjudication manifest is written"}
+    assert step["status"] == "as_documented" and "conflict" not in step
+    assert all(_held(step["id"]).values())
     seen = step["observed"]
     assert seen["gate_status"] == {"R2_G1": "not_evaluated", "R2_G2": "not_evaluated", "M_V2": "not_run"}
     assert 0 < seen["second_placeholder_rater_records"] < seen["first_placeholder_rater_records"]
-    assert seen["disagreeing_frames_listed_in_the_report"] == seen["planted_differences_among_frames_typed_so_far"] > 0
+    assert seen["planted_differences_among_frames_typed_so_far"] > 0
+    assert seen["disagreeing_frames_listed_in_the_report"] == 0
+    assert seen["frames_of_the_manifest_named_anywhere_in_the_report"] == 0
+    assert seen["awaiting_adjudication"] == 0
+    assert seen["adjudication_manifests_written"] == {}
+    assert set(seen["identification_status"].values()) == {"withheld_until_R2_G1_is_evaluated"}
+    leftover = seen["with_a_manifest_left_by_an_earlier_run"]
+    assert leftover == {"exit": 2, "premature_manifests_reported": 1, "manifests_written": 0, "left_as_it_was": True}
+
+
+def test_no_step_is_the_C3_conflict_any_more() -> None:
+    assert not [s for s in _RECORD["steps"] if str(s.get("conflict", "")).startswith("C3")]
+    source = (_REPO / "scripts" / "r2_rehearsal.py").read_text()
+    assert 'conflict="C3' not in source
 
 
 def test_judge_tables_are_withheld_until_adjudication_is_complete_or_declared_skipped() -> None:
@@ -156,6 +169,10 @@ def test_judge_tables_are_withheld_until_adjudication_is_complete_or_declared_sk
     planted = after["observed"]["planted_differences"]
     assert after["observed"]["adjudication_manifests_written"] == {f"{mod.STAND_IN}.json": planted}
     assert after["observed"]["awaiting_adjudication"] == planted > 0
+    assert after["observed"]["identification_status"] == {
+        mod.STAGE_1: "identified",
+        mod.STAGE_2: "withheld_until_both_raters_finish_the_manifest",
+    }
     consensus = _STEPS["consensus_pass_on_the_manifest_the_analysis_wrote"]
     assert consensus["status"] == "as_documented"
     seen = consensus["observed"]
