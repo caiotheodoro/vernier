@@ -479,8 +479,7 @@ def _handoff(f: Facts) -> str:
     body = _wrap(
         f"**D113, D119 (2026-11-30): the gold-corrected intervals undercover at these gold sizes; D120 "
         f"carries that into `README.md`, `docs/WRITEUP.md` and `docs/blog-vernier.md` as a "
-        f"generated block; D140 puts it on the Hub dataset card and, as post-hoc files of their own, "
-        f"beside the measurement card (`MEASUREMENT_CARD.POSTHOC.json`) and the Space's data.** They are large-sample PPI++ intervals on {f.gold_min}–{f.gold_max} "
+        f"generated block.** They are large-sample PPI++ intervals on {f.gold_min}–{f.gold_max} "
         f"gold frames per arm. {_simulated(f)} {_one_sided(f)} {_calibrated(f)} {_limits(f)} "
         f"{_SOURCES} A registered interval method with checked small-sample coverage is the open "
         f"follow-up. The block in each document is written by `make coverage-caveat` and held by "
