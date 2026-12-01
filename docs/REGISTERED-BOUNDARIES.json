@@ -125,7 +125,7 @@
       "sha256_locked": null
     },
     {
-      "decision": "D140",
+      "decision": "D142",
       "generator": "scripts/rater_review_sensitivity_posthoc.py",
       "kind": "post_hoc",
       "lookalike_of_registered_record": false,

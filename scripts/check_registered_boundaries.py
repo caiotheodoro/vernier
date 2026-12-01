@@ -144,7 +144,7 @@ DERIVED: tuple[Derived, ...] = (
     Derived("data/cluster_posthoc.json", "post_hoc", "D091", "scripts/cluster_posthoc.py", ("status", "post_hoc")),
     Derived("data/net_overcall_posthoc.json", "post_hoc", "D103", "scripts/net_overcall_posthoc.py", ("status", "post_hoc")),
     Derived(
-        "data/rater_review_sensitivity_posthoc.json", "post_hoc", "D140",
+        "data/rater_review_sensitivity_posthoc.json", "post_hoc", "D142",
         "scripts/rater_review_sensitivity_posthoc.py", ("status", "post_hoc"),
     ),
     Derived("data/ppi_coverage_posthoc.json", "post_hoc", "D113", "scripts/ppi_coverage_posthoc.py", ("status", "post_hoc")),

@@ -28,7 +28,7 @@ Evidence locked with them:
 |---|---|---|---|---|
 | `data/cluster_posthoc.json` | post hoc | `status: "post_hoc"` | D091 | `scripts/cluster_posthoc.py` |
 | `data/net_overcall_posthoc.json` | post hoc | `status: "post_hoc"` | D103 | `scripts/net_overcall_posthoc.py` |
-| `data/rater_review_sensitivity_posthoc.json` | post hoc | `status: "post_hoc"` | D140 | `scripts/rater_review_sensitivity_posthoc.py` |
+| `data/rater_review_sensitivity_posthoc.json` | post hoc | `status: "post_hoc"` | D142 | `scripts/rater_review_sensitivity_posthoc.py` |
 | `data/ppi_coverage_posthoc.json` | post hoc | `status: "post_hoc"` | D113 | `scripts/ppi_coverage_posthoc.py` |
 | `data/ppi_coverage_profile_posthoc.json` | post hoc | `status: "post_hoc"` | D133 | `scripts/ppi_coverage_profile_posthoc.py` |
 | `data/margin_exploratory.json` | post hoc | `estimand: "exploratory"` | D079 | `scripts/margin_analysis.py` |

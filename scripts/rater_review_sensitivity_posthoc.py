@@ -1,5 +1,5 @@
 """The direction-of-error tests under the rater's own blind review labels, and how many rater
-reversals they tolerate. (D140, post hoc)
+reversals they tolerate. (D142, post hoc)
 
 Every direction-of-error figure the paper leads with (`data/cluster_posthoc.json`
 `error_direction_both_judges`, `data/net_overcall_posthoc.json`) takes the primary pass of one
@@ -331,7 +331,7 @@ def run() -> dict[str, Any]:
         },
     }
     payload = {
-        "decision": "D140",
+        "decision": "D142",
         "status": "post_hoc",
         "alpha": ALPHA,
         "multiplicity": "none applied; every p-value is raw",

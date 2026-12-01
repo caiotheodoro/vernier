@@ -1,4 +1,4 @@
-"""Tests for `scripts/rater_review_sensitivity_posthoc.py` (D140: the review pass as a sensitivity)."""
+"""Tests for `scripts/rater_review_sensitivity_posthoc.py` (D142: the review pass as a sensitivity)."""
 
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ def payload() -> dict[str, Any]:
 def test_committed_artifact_is_what_the_script_writes(payload: dict[str, Any]) -> None:
     assert _ARTIFACT.read_text() == rrs.render(payload)
     assert payload["status"] == "post_hoc"
-    assert payload["decision"] == "D140"
+    assert payload["decision"] == "D142"
 
 
 def test_primary_side_equals_the_committed_direction_figures(payload: dict[str, Any]) -> None:

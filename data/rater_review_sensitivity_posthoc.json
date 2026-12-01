@@ -1,5 +1,5 @@
 {
-  "decision": "D140",
+  "decision": "D142",
   "status": "post_hoc",
   "alpha": 0.05,
   "multiplicity": "none applied; every p-value is raw",

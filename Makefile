@@ -131,7 +131,7 @@ cluster-posthoc: ## Post-hoc cluster analyses (D091/D092): exact ANOVA ICCs, fac
 net-overcall: ## Post hoc (D103): exact paired McNemar test of net over-calling per judge, task, corpus and batch
 	python3 scripts/net_overcall_posthoc.py
 
-rater-review-sensitivity: ## Post hoc (D140): the direction-of-error tests with the blind review labels standing in for the primary ones on the 36 reviewed frames, and how many rater reversals each pooled test tolerates. No label or published figure changes.
+rater-review-sensitivity: ## Post hoc (D142): the direction-of-error tests with the blind review labels standing in for the primary ones on the 36 reviewed frames, and how many rater reversals each pooled test tolerates. No label or published figure changes.
 	python3 scripts/rater_review_sensitivity_posthoc.py
 
 ppi-coverage: ## Post hoc (D113, D119): simulated coverage of the nominal 95% PPI++ intervals at the gold sizes held, in four populations and under overdispersion, with a judge-free exact test of the margins

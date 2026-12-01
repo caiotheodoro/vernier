@@ -4456,7 +4456,7 @@ The record also names the decision entry that holds the read by eye (`page_read_
 
 ---
 
-## D140 — Hostile re-read of D080 and D103: the review pass was never run as a sensitivity, one of D080's reasons is false as written, and the paired tests are given a rater-reversal tipping point (2026-12-01 UTC)
+## D142 — Hostile re-read of D080 and D103: the review pass was never run as a sensitivity, one of D080's reasons is false as written, and the paired tests are given a rater-reversal tipping point (2026-12-01 UTC)
 
 **What was wrong.** Three things, in the direction-of-error results the abstract opens with (`data/cluster_posthoc.json#error_direction_both_judges`, D091; `data/net_overcall_posthoc.json`, D103) and in D080.
 

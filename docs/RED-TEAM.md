@@ -30,7 +30,7 @@ lands harder, not softer.
 
 **Status: unmitigated.** It is a real limitation and stays on the front page of any writeup.
 
-**Unmitigated, and now measured for the claims that lean on it most (D140).** The only second
+**Unmitigated, and now measured for the claims that lean on it most (D142).** The only second
 reading this project holds of frames a judge disputes is the same rater's blind review pass
 (D075/D077), which D080 declined to fold into any number. Declining to fold it had also meant
 never computing what the direction-of-error tests read under it.
