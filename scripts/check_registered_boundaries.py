@@ -121,6 +121,10 @@ DERIVED: tuple[Derived, ...] = (
     Derived("data/cluster_posthoc.json", "post_hoc", "D091", "scripts/cluster_posthoc.py", ("status", "post_hoc")),
     Derived("data/net_overcall_posthoc.json", "post_hoc", "D103", "scripts/net_overcall_posthoc.py", ("status", "post_hoc")),
     Derived("data/ppi_coverage_posthoc.json", "post_hoc", "D113", "scripts/ppi_coverage_posthoc.py", ("status", "post_hoc")),
+    Derived(
+        "data/ppi_coverage_profile_posthoc.json", "post_hoc", "D130", "scripts/ppi_coverage_profile_posthoc.py",
+        ("status", "post_hoc"),
+    ),
     Derived("data/margin_exploratory.json", "post_hoc", "D079", "scripts/margin_analysis.py", ("estimand", "exploratory")),
     Derived(
         "data/uncertainty_sensitivity.json", "post_hoc", "D108", "scripts/uncertainty_sensitivity.py",
