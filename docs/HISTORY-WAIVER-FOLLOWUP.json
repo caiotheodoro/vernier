@@ -34,10 +34,10 @@
           ]
         ],
         "prerequisites_not_at_head": [],
-        "holds": true
+        "rules_at_head": true
       }
     ],
-    "holds": true
+    "rules_at_head": true
   },
   "github": {
     "generated_by": "scripts/history_waiver_followup.py github",

@@ -41,23 +41,23 @@ def test_make_rules_reads_targets_prerequisites_and_continuations_and_not_recipe
 def test_a_reworded_rule_is_judged_present_and_a_dropped_one_is_not() -> None:
     kept = _TIP.replace("validate: test release  ## gates", "validate: lint test release  ## all gates").replace("## build", "## build it")
     judged = hwf.makefile_judgement(_BASE, _TIP, kept)
-    assert judged["targets_the_branch_defined"] == ["release"] and judged["holds"]
+    assert judged["targets_the_branch_defined"] == ["release"] and judged["rules_at_head"]
     assert judged["prerequisites_the_branch_added"] == [[".PHONY", "release"], ["validate", "release"]]
     dropped_prerequisite = hwf.makefile_judgement(_BASE, _TIP, kept.replace("lint test release", "lint test"))
-    assert dropped_prerequisite["prerequisites_not_at_head"] == [["validate", "release"]] and not dropped_prerequisite["holds"]
+    assert dropped_prerequisite["prerequisites_not_at_head"] == [["validate", "release"]] and not dropped_prerequisite["rules_at_head"]
     dropped_target = hwf.makefile_judgement(_BASE, _TIP, _BASE)
-    assert dropped_target["targets_not_defined_at_head"] == ["release"] and not dropped_target["holds"]
+    assert dropped_target["targets_not_defined_at_head"] == ["release"] and not dropped_target["rules_at_head"]
 
 
 def test_clone_section_judges_the_hand_merged_makefile_of_the_waived_branch(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:  # noqa: F811
     monkeypatch.setattr(secret_scan, "HISTORY_WAIVERS", {_blob_id(repo): _waiver()})
     section = hwf.clone_section(repo)
-    assert section["holds"] and [j["path"] for j in section["makefiles"]] == ["Makefile"]
+    assert section["rules_at_head"] and [j["path"] for j in section["makefiles"]] == ["Makefile"]
     assert section["makefiles"][0]["targets_the_branch_defined"] == ["release"]
     # main drops the target the branch added: the judgement must say so.
     (repo / "Makefile").write_text("validate: lint test\n\ntest:\n\tpytest\n")
     _commit(repo, "main: drop release")
-    assert not hwf.clone_section(repo)["holds"]
+    assert not hwf.clone_section(repo)["rules_at_head"]
 
 
 # --- GitHub, through a stand-in --------------------------------------------------------------------
@@ -221,7 +221,7 @@ def test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes() 
 
 def test_no_recorded_check_failed_and_the_rehearsal_is_of_the_removal_as_it_stands() -> None:
     record = _record()
-    assert record["clone"] and record["clone"]["holds"]
+    assert record["clone"] and record["clone"]["rules_at_head"]
     if record["github"]:
         assert all(record["github"]["verdict"].values())
     rehearsal = record["removal_rehearsal"]

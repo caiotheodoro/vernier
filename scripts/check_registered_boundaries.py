@@ -295,6 +295,10 @@ KNOWN_BOOLEANS: dict[str, str] = {
     "manipulation_observed_spread_exceeds_hand_count_upper_bound": "H3",
     "net_overcall_significant": "error direction",
     "rejects_equal_rates": "corpus difference",
+    # data/ppi_coverage_profile_posthoc.json (D133), classified at integration (D134): whether the
+    # judge-free exact test's rejections outlast the largest committed gold design effect.
+    "all_rejections_survive_max_committed_gold_deff": "corpus difference",
+    "exact_all_rejections_survive_max_committed_gold_deff": "corpus difference",
     "floor_reachable_with_wilson_bound": "H6",
     "reaches_target_coverage": "H6",
     "optimistic_search_reaches_target_coverage": "H6",
@@ -317,6 +321,8 @@ KNOWN_BOOLEANS: dict[str, str] = {
     "trace_to_source_video": "", "worker_clustered_interval": "", "authenticated": "",
     "has_frame_id": "", "in_org_listing": "", "pin_is_head": "", "status_equals_control": "",
     "gated": "",
+    # D133's artifact against D119's: one post-hoc simulation compared with another's minimum.
+    "covers_less_than_d119_min_somewhere": "", "covers_less_than_d119_min_where_not_rejected": "",
     "manipulation": "",  # data/rung1_stored_labels.json: a label, one per frame
 }
 

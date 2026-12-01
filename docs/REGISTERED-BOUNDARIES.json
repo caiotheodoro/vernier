@@ -561,6 +561,1002 @@
       "value": true
     },
     {
+      "bears_on": "corpus difference",
+      "field": "summary.exact_all_rejections_survive_max_committed_gold_deff",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.all_rejections_survive_max_committed_gold_deff",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[0].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[0].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[0].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[0].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[1].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[1].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[1].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[1].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[2].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[2].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[2].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[2].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[3].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[3].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[3].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[3].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[4].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[4].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[4].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[4].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[5].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[5].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[5].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[5].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[6].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[6].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[6].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[6].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[7].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[7].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[7].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[7].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[8].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[8].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[8].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[8].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[9].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[9].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[9].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[9].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[10].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[10].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[10].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[10].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[11].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[11].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[11].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[11].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[12].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[12].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[12].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[12].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[13].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[13].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[13].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[13].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[14].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[14].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[14].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[14].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[15].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[15].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[15].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[15].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[16].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[16].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[16].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[16].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[17].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[17].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[17].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[17].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[18].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[18].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[18].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[18].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[19].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[19].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[19].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[19].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[20].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[20].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[20].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[20].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[21].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[21].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[21].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[21].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[22].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[22].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[22].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[22].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[23].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[23].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[23].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[23].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[24].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[24].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[24].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[24].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[25].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[25].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[25].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[25].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[26].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[26].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[26].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[26].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[27].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[27].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[27].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[27].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[28].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[28].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[28].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[28].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[29].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[29].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[29].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[29].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[30].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[30].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[30].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[30].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[31].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[31].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[31].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[31].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[32].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[32].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[32].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[32].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[33].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[33].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[33].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[33].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[34].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[34].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[34].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[34].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[35].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[35].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[35].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[35].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[36].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[36].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[36].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[36].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[37].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[37].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[37].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[37].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[38].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[38].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[38].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[38].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[39].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[39].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[39].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[39].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[40].tests.egocentric-10k_minus_epic-kitchens-100:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[40].tests.egocentric-10k_minus_epic-kitchens-100:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[40].tests.egocentric-10k_minus_ego4d:hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact_design_effect.by_design_effect[40].tests.egocentric-10k_minus_ego4d:manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_profile_posthoc.json",
+      "value": false
+    },
+    {
       "bears_on": "H2",
       "field": "clustering.arms.S10k-U.tasks.hand_ge1.worker_deff_reaches_h2_threshold_any_estimator",
       "file": "data/uncertainty_sensitivity.json",
@@ -971,6 +1967,7 @@
     "docs/HF-DATASET-LOAD.json",
     "docs/HF-PUBLISH-PLAN.json",
     "docs/HISTORY-WAIVER-CLEANUP.json",
+    "docs/HISTORY-WAIVER-FOLLOWUP.json",
     "docs/PAPER-RC.json",
     "docs/R2-REHEARSAL.json",
     "space/public/data/frames.json",

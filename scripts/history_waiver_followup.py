@@ -106,7 +106,7 @@ def makefile_judgement(base: str, tip: str, head: str) -> dict[str, Any]:
         "targets_not_defined_at_head": missing_targets,
         "prerequisites_the_branch_added": [[name, dep] for name, dep in prerequisites],
         "prerequisites_not_at_head": missing_prerequisites,
-        "holds": not missing_targets and not missing_prerequisites,
+        "rules_at_head": not missing_targets and not missing_prerequisites,
     }
 
 
@@ -130,7 +130,7 @@ def clone_section(root: Path) -> dict[str, Any]:
         "head_commit": head,
         "blob_in_clone": present,
         "makefiles": judged,
-        "holds": present and bool(judged) and all(j["holds"] for j in judged),
+        "rules_at_head": present and bool(judged) and all(j["rules_at_head"] for j in judged),
     }
 
 
@@ -480,7 +480,7 @@ def render(report: dict[str, Any]) -> str:  # noqa: C901, PLR0912, PLR0915 - one
                 f"{len(j['prerequisites_the_branch_added'])} | {', '.join(f'`{t}: {d}`' for t, d in j['prerequisites_not_at_head']) or 'none'} |"
             )
             w("")
-        w(f"Every rule the branch added to a hand-merged Makefile is at `HEAD`: {_yes(clone['holds'])}.\n")
+        w(f"Every rule the branch added to a hand-merged Makefile is at `HEAD`: {_yes(clone['rules_at_head'])}.\n")
         w(
             "Limit: rules only. Help text after `##` and comments are not compared, and a recipe is compared by the "
             "cleanup report's line check, not here.\n"
@@ -599,7 +599,7 @@ def check(root: Path) -> int:
         problems.append(f"{REPORT_MD} is not the rendering of {REPORT_JSON}")
     waivers = secret_scan.HISTORY_WAIVERS
     clone, gh, reh = (report.get(k) for k in SECTIONS)
-    if clone and not clone["holds"]:
+    if clone and not clone["rules_at_head"]:
         problems.append("clone: a rule the branch added is not at HEAD")
     if gh:
         problems.extend(f"github: {k} does not hold" for k, val in gh["verdict"].items() if not val)
@@ -646,7 +646,7 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == "clone":
             report["clone"] = clone_section(root)
-            ok = report["clone"]["holds"]
+            ok = report["clone"]["rules_at_head"]
         elif args.command == "github":
             report["github"] = github_section(root, args.remote)
             ok = all(report["github"]["verdict"].values())
