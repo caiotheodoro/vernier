@@ -10,7 +10,12 @@ Order of work, which the registration fixes:
 
 1. **R2-G1**, the two raters against each other. Computed first, and computed only once `R2`
    has labelled every frame of `V2-R2-153`. It is what identifies the disagreeing frames, which
-   are written out as a manifest of frame identities for the adjudication pass.
+   are written out as a manifest of frame identities for the adjudication pass. Until R2-G1 is
+   evaluated the two raters' answers are not compared at all: the report names no frame, counts
+   no difference and no manifest is written, so a run in the middle of a pass tells whoever ran
+   it how many frames each rater has labelled and nothing about what they answered (D140, which
+   closes conflict C3 of `docs/R2-RUNBOOK.md`). Adjudication is per manifest, so the same holds
+   for `V2-EXTRA-117` until both raters have finished it.
 2. **Adjudication** happens outside this script, through the labelling CLI with rater id
    `adjudication`. The registration puts it before any judge-against-human number on those
    frames, against any reference. So while adjudication is incomplete this script stops after
@@ -193,6 +198,45 @@ def r2_g1(
 
 
 # ── consensus gold ───────────────────────────────────────────────────────────────────────
+
+IDENTIFIED = "identified"
+WITHHELD_UNTIL_COMPLETE = "withheld_until_both_raters_finish_the_manifest"
+WITHHELD_UNTIL_G1 = "withheld_until_R2_G1_is_evaluated"
+
+
+def identification(
+    r1: dict[str, HumanLabel],
+    r2: dict[str, HumanLabel],
+    manifests: dict[str, list[FrameRef]],
+    *,
+    g1_evaluated: bool,
+) -> dict[str, Any]:
+    """Which frames go to adjudication, per manifest, and only when the registration allows it.
+
+    `docs/PREREG-V2.md`: "Adjudication is per manifest. For the frames of a manifest it happens
+    after both raters have finished that manifest", and R2-G1 "is computed first; it is what
+    identifies the disagreeing frames". So a manifest's disagreeing frames are identified only
+    when R2-G1 has been evaluated and both raters have labelled every frame of that manifest.
+    Before that the two raters' answers on it are not compared: the block below then depends on
+    how many frames each rater has labelled and on nothing either of them answered, which
+    `tests/test_inter_rater_v2_blinding.py` holds it to.
+    """
+    out: dict[str, Any] = {"identification": {}}
+    for stem, frames in manifests.items():
+        ids = {f.frame_id for f in frames}
+        counts = {"n_manifest": len(ids), "n_r1": len(ids & set(r1)), "n_r2": len(ids & set(r2))}
+        if not g1_evaluated:
+            status = WITHHELD_UNTIL_G1
+        elif counts["n_r1"] != len(ids) or counts["n_r2"] != len(ids):
+            status = WITHHELD_UNTIL_COMPLETE
+        else:
+            status = IDENTIFIED
+        out["identification"][stem] = {"status": status, **counts}
+        out[stem] = (
+            disagreeing_frames({f: r1[f] for f in ids}, {f: r2[f] for f in ids}) if status == IDENTIFIED else []
+        )
+    return out
+
 
 
 def disagreeing_frames(r1: dict[str, HumanLabel], r2: dict[str, HumanLabel]) -> list[str]:
@@ -500,14 +544,21 @@ def analyse(
     }
     g1 = r2_g1(r1_primary, r2_primary, manifest_153)
     out["R2_G1"] = g1
-    dual = sorted(set(r1) & set(r2))
-    if len(dual) > len(ids_153) and g1["status"] == "evaluated":
-        g1["all_dual_labelled_descriptive"] = agreement_table(r1, r2, dual)
-    disagreements = disagreeing_frames(r1, r2)
+    # Nothing below compares the two raters' answers on a manifest one of them has not finished
+    # (D140). The first stage is R2-G1's own condition; the extension has the same one.
+    found = identification(
+        r1,
+        r2,
+        {"V2-R2-153": manifest_153, "V2-EXTRA-117": manifest_117},
+        g1_evaluated=g1["status"] == "evaluated",
+    )
+    if all(block["status"] == IDENTIFIED for block in found["identification"].values()):
+        g1["all_dual_labelled_descriptive"] = agreement_table(r1, r2, sorted(all_ids))
     out["disagreements"] = {
-        "V2-R2-153": [fid for fid in disagreements if fid in ids_153],
-        "V2-EXTRA-117": [fid for fid in disagreements if fid not in ids_153],
-        "n_awaiting_adjudication": sum(1 for fid in disagreements if fid not in adjudicated),
+        **found,
+        "n_awaiting_adjudication": sum(
+            1 for stem in ("V2-R2-153", "V2-EXTRA-117") for fid in found[stem] if fid not in adjudicated
+        ),
     }
     if g1["status"] != "evaluated":
         why = {"status": "not_evaluated", "why": "R2-G1 has not been evaluated"}
@@ -544,18 +595,44 @@ def analyse(
     return out
 
 
+def adjudication_manifest_path(stem: str, out_dir: Path) -> Path:
+    return out_dir / f"V2-ADJUDICATE-{stem.split('-')[-1]}.json"
+
+
 def write_disagreement_manifests(report: dict[str, Any], manifests: dict[str, list[FrameRef]], out_dir: Path) -> list[str]:
-    """Frame identity only, one file per source manifest, for the adjudication pass."""
+    """Frame identity only, one file per source manifest, for the adjudication pass.
+
+    A manifest whose disagreeing frames are not identified yet is never written, whatever the
+    report's lists hold: the status is read here as well, so a caller cannot write one early.
+    """
     written: list[str] = []
     for stem, frames in manifests.items():
+        if report["disagreements"]["identification"][stem]["status"] != IDENTIFIED:
+            continue
         wanted = set(report["disagreements"][stem])
         if not wanted:
             continue
-        path = out_dir / f"V2-ADJUDICATE-{stem.split('-')[-1]}.json"
+        path = adjudication_manifest_path(stem, out_dir)
         records = [f.model_dump(mode="json") for f in sorted(frames, key=lambda f: f.frame_id) if f.frame_id in wanted]
         path.write_text(json.dumps(records, indent=2) + "\n")
         written.append(str(path))
     return written
+
+
+def premature_adjudication_manifests(report: dict[str, Any], out_dir: Path) -> list[str]:
+    """Adjudication manifests on disk for a source manifest whose frames are not identified.
+
+    No run of this script writes one in that state, so such a file is left over from a run of
+    the script as it was before D140, or was put there by hand. It is not the adjudication
+    manifest: the run after the pass is complete writes a different one over it, and a consensus
+    session begun on the first is refused on the second. It is reported and the run fails; it
+    is not deleted, since this script does not remove files under `data/membership/`.
+    """
+    return sorted(
+        str(adjudication_manifest_path(stem, out_dir))
+        for stem, block in report["disagreements"]["identification"].items()
+        if block["status"] != IDENTIFIED and adjudication_manifest_path(stem, out_dir).exists()
+    )
 
 
 def _check_prereg() -> str:
@@ -609,10 +686,23 @@ def main(argv: list[str] | None = None) -> int:
         if report["disagreements"]["n_awaiting_adjudication"]
         else []
     )
+    premature = premature_adjudication_manifests(report, args.disagreement_manifest_dir)
+    report["premature_adjudication_manifests"] = premature
     args.out.write_text(json.dumps(report, indent=2) + "\n")
     for key in ("R2_G1", "R2_G2", "M_V2"):
         print(f"{key}: {report[key]['status']}")
+    for stem, block in report["disagreements"]["identification"].items():
+        print(f"disagreeing frames of {stem}: {block['status']}")
     print(f"wrote {args.out}")
+    if premature:
+        print(
+            "an adjudication manifest exists for a manifest whose disagreeing frames are not identified yet: "
+            + ", ".join(premature)
+            + ". It was not written by this run and is not the adjudication manifest. Do not open it or start "
+            "a consensus session on it; record it in the session notes and remove it (docs/R2-RUNBOOK.md).",
+            file=sys.stderr,
+        )
+        return 2
     return 0
 
 
