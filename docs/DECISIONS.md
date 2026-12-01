@@ -4156,3 +4156,35 @@ D127 committed the DINOv2 features and put the two prediction files in the offli
 **Not established.** Whether the run is green with this change: `docs/CI-RUNS.md` records what GitHub ran. The largest difference on the runner, until a replay report from it exists.
 
 **Reversal.** Restore the two generators and the two tests this entry replaced in `tests/test_dinov2_reextraction.py`; CI is then red on any CPU whose arithmetic differs from the freezing machine's. If a runner's replay report shows a difference near the bound, or any class change, the bound is wrong and this entry is reopened, not the bound raised.
+
+---
+
+## D130 — A sentence that says what a snapshot observed is now held to the snapshot; the wave-3 verifier found D117's blocker closed, and this closes the same defect in the other direction (2026-12-01 UTC)
+
+**Where the lane stood.** The task was the wave-2 verifier's blocker: D117 said the availability snapshot and the Hub plan had been retaken on the integrated tree, and they had not. D125 corrected that and added `scripts/snapshot_freshness.py`; the wave-3 verifier reran it and reported the blocker closed. Nothing of D125 is redone here.
+
+**What D125 left open.** D125 holds a snapshot to the tree: the commit it names, the files it hashed, and no copied value in prose. It does not read a sentence. The current-state documents say in words what the snapshots found: the version `CITATION.cff` names is not deposited, the DOI is an earlier version's, the tag `prereg-v2` was not on GitHub, the Hub is still stale, nothing was uploaded, the vendor's `Egocentric-1M` is not in its public listing. Each is a yes/no that `docs/AVAILABILITY.json` or `docs/HF-PUBLISH-PLAN.json` holds. If the owner pushes the tag, deposits the paper or publishes to the Hub and the probe is rerun, the snapshot changes and every one of those sentences stays, with `make validate` green. In D117 the snapshot was obsolete and the prose was current; here the prose would be obsolete and the snapshot current. Only two such sentences were checked before this entry, by `scripts/check_release_metadata.py`: that a document naming the version says it is not deposited, and that it says the checkout is ahead of the tag.
+
+Three narrower gaps in D125's rule 5 were found by trying to get past it: a commit id typed without backticks, a date written as the day something was observed instead of a full timestamp, and commit counts worded "N commits beyond", "N commits on top of" or "ahead of the tag by N". And rule 5 read six named documents; three more tracked files cite a snapshot in prose (`CITATION.cff`, `docs/DATASET_CARD.md`, `docs/UPSTREAM-FINDINGS.md`), and a new one would have been read by nothing.
+
+**What was built.** `scripts/snapshot_claims.py`, called from `scripts/check_release_metadata.py`, so `make validate` runs it with no new target:
+
+- A. `CLAIMS` lists six observations and the wordings the documents use for each. Wherever a wording occurs and the committed snapshot says otherwise, the gate fails and names the file and line. The DOI sentence is held to the version it names, not only to there being a borrowed DOI.
+- B. Each claim names the documents that make it today. While the snapshot still says what the claim says, each must still contain a known wording. A reworded sentence fails until its wording is added, which is the arrangement D102 uses for the paper's anchored phrases. Once the snapshot says the opposite, the anchor asks for nothing.
+- C. Every tracked `.md`, `.txt`, `.cff` and `.tex` file that names a snapshot is either read by these rules or listed in `NOT_HELD` with its reason (the two renderings, `docs/DECISIONS.md`, `docs/PAPER-RC.md`).
+
+Rule 5 of `scripts/snapshot_freshness.py` now also reads the three documents above and catches the three forms above. `make snapshot-status` prints, for each claim, the documents that make it.
+
+**How it is tested.** `tests/test_snapshot_claims.py`. For each of the six claims, the committed snapshot is copied in memory, the one observation is reversed (a deposit, the tag appearing, the Hub catching up, an upload, the vendor listing the dataset, the DOI's record changing version), and the test requires an error at every anchor document of the committed tree. Scratch roots cover a reworded anchor for each claim, a sentence wrapped across lines, the DOI sentence naming the wrong version, the anchor going quiet once the observation reverses, an unclassified new document, and what must not fail (a DOI number, a file name with hex in it, a digest, a word made of hex letters, the snapshot's own commit and date).
+
+On the tree as integrated, the new rules reported nothing: every sentence they read agrees with the committed snapshots. That is a statement about today's tree, checked, and no error was found by this entry.
+
+**What this does not hold.** Rule A reads patterns, not meaning. A sentence in a wording `CLAIMS` does not list, in a document that is not an anchor for that claim, is not read. The dated lower sections of `docs/HANDOFF.md` and every decision entry are not read: they say what was true when written. `paper/vernier.tex` does not name a snapshot and is not read by these rules; its version, date and DOI are held by `scripts/check_release_metadata.py` as before. Whether a host still serves what was observed needs the network, as in D125.
+
+**The snapshots.** This entry changes `space/public/data/stats.json` (it counts entries and tests), so by D125 both snapshots had to be retaken. They were, in D125's order, on a pushed commit of this branch that holds this entry, and committed as those four files alone. The values are in the files.
+
+**What was not done.** Nothing was uploaded, deposited, tagged, released or merged to `main`. No frozen file, membership manifest or label changed. No check was removed or narrowed; the changes to rule 5 make it match more, and the two existing sentence checks in `scripts/check_release_metadata.py` are untouched.
+
+**Cost.** When an observation reverses, `make validate` is red until each sentence that states the old one is rewritten. That is the purpose. A sentence that is reworded while still true is also red until `CLAIMS` learns the wording; that is a real annoyance and the price of rule A having something to read.
+
+**Reversal.** Remove the two `snapshot_claims` calls in `check_snapshot_freshness` (`scripts/check_release_metadata.py`) and the two in `scripts/snapshot_freshness.py` `main`; rule 5's wider patterns and document list are in `scripts/snapshot_freshness.py` and revert independently. If rule B proves too brittle, drop a claim's `anchors` and keep rule A.
