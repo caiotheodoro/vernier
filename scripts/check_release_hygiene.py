@@ -22,8 +22,9 @@ _REPO_ROOT = Path(__file__).resolve().parent.parent
 
 MAX_TRACKED_BYTES = 1 << 20  # 1 MiB
 # Tracked files allowed past the cap: each backs a claim and is named in `.gitignore` with the
-# decision that tracked it (D062, D069, D072).
+# decision that tracked it (D062, D069, D072, D127).
 LARGE_ALLOWED: tuple[str, ...] = (
+    "data/dinov2_features_frozen.json",
     "data/membership/*.json",
     "data/rung1_stored_labels.json",
     "data/h2_design_effect.S10k-*.responses.jsonl",

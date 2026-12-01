@@ -155,6 +155,9 @@ DERIVED: tuple[Derived, ...] = (
             note="per-frame predictions of the committed probe; input to the D114 diagnostic"),
     Derived("data/h6_a8_predictions.json", "supporting", "D099", "scripts/h6_a8_audit.py",
             note="per-frame predictions of the committed probe; input to the D099 and D104 checks"),
+    Derived("data/dinov2_features_frozen.json", "supporting", "D127", "scripts/check_dinov2_reextraction.py",
+            note="DINOv2 features of the frames the two prediction files above cover, pinned by digest in "
+                 "scripts/distill_rung1.py; holds no label and no verdict"),
     Derived("data/e2_100k_eval.json", "supporting", "D066", "scripts/e2_replication.py",
             note="additional check, not pre-registered; the card says so in the claim"),
     Derived("data/judge_test_retest.json", "supporting", "D059", "scripts/judge_test_retest.py"),

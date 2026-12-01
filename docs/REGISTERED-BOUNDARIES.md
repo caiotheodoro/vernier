@@ -37,6 +37,7 @@ Evidence locked with them:
 | `data/h6_all_labels_refit_check.json` | post hoc | nothing: same schema as the registered H6 record; pinned by digest, one reader | D114 | `scripts/distill_rung1.py` |
 | `data/h6_all_labels_predictions.json` | supporting | per-frame predictions of the committed probe; input to the D114 diagnostic | D114 | `scripts/h6_all_labels_posthoc.py` |
 | `data/h6_a8_predictions.json` | supporting | per-frame predictions of the committed probe; input to the D099 and D104 checks | D099 | `scripts/h6_a8_audit.py` |
+| `data/dinov2_features_frozen.json` | supporting | DINOv2 features of the frames the two prediction files above cover, pinned by digest in scripts/distill_rung1.py; holds no label and no verdict | D127 | `scripts/check_dinov2_reextraction.py` |
 | `data/e2_100k_eval.json` | supporting | additional check, not pre-registered; the card says so in the claim | D066 | `scripts/e2_replication.py` |
 | `data/judge_test_retest.json` | supporting | not applicable | D059 | `scripts/judge_test_retest.py` |
 | `data/eval_baseline_comparison.json` | supporting | not applicable | D016 | `scripts/compare_eval_baseline_parquets.py` |

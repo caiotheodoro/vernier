@@ -131,7 +131,10 @@ holds every registered record to `docs/REGISTERED-RECORDS.sha256`. What it gives
 post-hoc diagnostic in `docs/H6-ALL-LABELS-POSTHOC.md` (`make h6-all-labels`, offline, D114),
 which reads the record and never writes it. To check the committed H6 record without retraining, run
 `python3 scripts/h6_a8_audit.py`, which reproduces the committed probe's per-frame predictions
-and refuses to write unless the reproduced fidelity equals the committed one (D099). After
+and refuses to write unless the reproduced fidelity equals the committed one (D099). Since D127 it
+reads the committed features in `data/dinov2_features_frozen.json` and is offline;
+`python3 scripts/check_dinov2_reextraction.py` re-runs the backbone over the network and compares
+with them numerically. After
 either form of `make distil`, restore `data/rung1_probe.joblib`, which does not refit byte for
 byte.
 

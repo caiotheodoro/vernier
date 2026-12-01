@@ -17,7 +17,7 @@ without a pull request. For those branches:
 | a run can be started by hand on any other ref | no | yes: `workflow_dispatch` |
 | history-wide privacy gate and secret scan (`--require-history`, `--history`) | not run: `make validate` runs the work-tree forms | run, in their own job |
 | freeze gate with a base (`check_frozen.py --base`) | not run | run, against the default branch |
-| slow deterministic generators on the claimed interpreter | not run unless someone ran them locally | run |
+| slow deterministic generators on the claimed interpreter | not run unless someone ran them locally | run; since D127 with the DINOv2 re-extraction as a numeric check |
 | the Space build and the hygiene gate over `space/dist/` | not run | run |
 
 `docs/CI-RUNS.md` records that the integration branch this work was cut from had no run of the
@@ -98,6 +98,11 @@ branch on GitHub had been observed when this was written.
   nothing could have shown it.
 
 The freeze gate, the CI-coverage gate and `make validate` passed on the runner in that run.
+
+Since then the difference has been measured (D126: probabilities only, no class;
+`docs/observations/dinov2-reextraction/`) and the two prediction files are regenerated from
+committed features, with the backbone re-run as a separate numeric check (D127). A push is
+in a concurrency group of its own, so no pending run is displaced (D126).
 
 ## What keeps it that way
 

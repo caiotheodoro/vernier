@@ -192,7 +192,7 @@ current.
   r2-audit-export`; no decision entry of its own, recorded in D117). No label was created.
   Open for the owner: whether handing the rater sheet to the rater is inside PREREG-V2's
   "reads `docs/RUBRIC.md` and nothing else"; the runbook lists two alternatives.
-- **Decisions run D001–D125 as of 2026-11-30 (D097–D125 appended that day).** D103 adds the
+- **Decisions run D001–D128 as of 2026-12-01 (D097–D125 appended 2026-11-30, D126–D128 the day after).** D126 keeps a determinism drift on GitHub's runner as measured evidence, D127 regenerates the probe's prediction files from committed, pinned DINOv2 features (`data/dinov2_features_frozen.json`) and makes a fresh extraction a separate numeric check in CI, and D128 records the integration of the ten third-wave branches. `FEATURE_ABS_TOL` in `scripts/check_dinov2_reextraction.py` is provisional until a runner's report resets it. D103 adds the
   post hoc paired test of net over-calling (`data/net_overcall_posthoc.json`,
   `make net-overcall`), D104 the exploratory H6 failure diagnostics, D105 the fresh-clone
   reproduction gate, D106 the release-metadata gate and availability snapshot, and D107

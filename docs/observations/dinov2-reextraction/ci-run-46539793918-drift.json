@@ -1,0 +1,72 @@
+{
+  "environment": {
+    "cpu_count": 4,
+    "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+    "cpu_simd_flags": [
+      "avx",
+      "avx2",
+      "avx512_bf16",
+      "avx512_bitalg",
+      "avx512_fp16",
+      "avx512_vbmi2",
+      "avx512_vnni",
+      "avx512_vpopcntdq",
+      "avx512bw",
+      "avx512cd",
+      "avx512dq",
+      "avx512f",
+      "avx512ifma",
+      "avx512vbmi",
+      "avx512vl",
+      "avx_vnni",
+      "f16c",
+      "fma",
+      "sse4_1",
+      "sse4_2"
+    ],
+    "distributions": {
+      "joblib": "1.5.3",
+      "numpy": "2.4.3",
+      "pillow": "12.3.0",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.17.1",
+      "torch": "2.14.0",
+      "transformers": "5.16.1"
+    },
+    "machine": "x86_64",
+    "python": "3.11.18",
+    "system": "Linux",
+    "thread_environment": {
+      "ATEN_CPU_CAPABILITY": null,
+      "MKL_CBWR": null,
+      "MKL_NUM_THREADS": null,
+      "OMP_NUM_THREADS": null,
+      "OPENBLAS_CORETYPE": null,
+      "OPENBLAS_NUM_THREADS": null
+    }
+  },
+  "files": {
+    "data/h6_a8_predictions.json": {
+      "committed_sha256": "8eb9764511b5deb22c8df776238cc55dc06d926a3e32c310dacb954d8183a454",
+      "generator": "h6-a8-audit",
+      "regenerated_sha256": "eb4ae714fd750ade9882ab37af71f75526dadbdbc595a77bbd7e44eb40064aa6",
+      "size": {
+        "floats_differing": 241,
+        "largest_float_difference": 2.0812875035303158e-05,
+        "largest_float_difference_at": "$.holdout[18].probe_max_proba",
+        "non_float_examples": [],
+        "non_float_values_differing": 0,
+        "paths_only_committed": 0,
+        "paths_only_regenerated": 0,
+        "structure_examples": [],
+        "values_compared": 734
+      }
+    }
+  },
+  "generators_refused": [
+    "h6-a8-audit",
+    "h6-all-labels-extract"
+  ],
+  "schema": "vernier.deterministic_drift/1",
+  "what": "Written by scripts/check_deterministic_artifacts.py --keep-drift on a run that refused. Evidence about a refusal: the gate's verdict does not read this file."
+}

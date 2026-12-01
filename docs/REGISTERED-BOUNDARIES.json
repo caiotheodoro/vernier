@@ -157,6 +157,16 @@
       "sha256_locked": null
     },
     {
+      "decision": "D127",
+      "generator": "scripts/check_dinov2_reextraction.py",
+      "kind": "supporting",
+      "lookalike_of_registered_record": false,
+      "note": "DINOv2 features of the frames the two prediction files above cover, pinned by digest in scripts/distill_rung1.py; holds no label and no verdict",
+      "path": "data/dinov2_features_frozen.json",
+      "self_label": null,
+      "sha256_locked": null
+    },
+    {
       "decision": "D066",
       "generator": "scripts/e2_replication.py",
       "kind": "supporting",

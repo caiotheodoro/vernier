@@ -235,7 +235,7 @@ def environment() -> dict[str, Any]:
         "cpu": _cpu(),
         "torch": torch.__version__,
         "torch_num_threads": torch.get_num_threads(),
-        "torch_mkldnn_available": bool(torch.backends.mkldnn.is_available()),
+        "torch_mkldnn_available": bool(torch.backends.mkldnn.is_available()),  # type: ignore[no-untyped-call]
         "numpy": numpy.__version__,
         "scikit_learn": sklearn.__version__,
         "transformers": transformers.__version__,
