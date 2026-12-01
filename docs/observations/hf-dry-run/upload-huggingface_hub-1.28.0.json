@@ -1,0 +1,142 @@
+{
+ "commits": [
+  {
+   "commit_message": "republish from 893f574c0bf0 (docs/HF-PUBLISH-PLAN.md)",
+   "files_deleted": 0,
+   "files_written": 11,
+   "operations": [
+    {
+     "op": "add",
+     "path": "results/cluster_posthoc.json",
+     "sha256": "4c5254acca7a795a7bff818e028debff93196a103dda27c8532fdfd624c48384",
+     "size": 50014
+    },
+    {
+     "op": "add",
+     "path": "results/net_overcall_posthoc.json",
+     "sha256": "1e3ae6f1236719134af93541dbe6b7e84c98bf537a6a651e45ec67992db2704c",
+     "size": 12577
+    },
+    {
+     "op": "add",
+     "path": "results/ppi_coverage_posthoc.json",
+     "sha256": "74aa1f1f89323e2d83788e6252205d5ae505d41d2f894e6c6fd168bdedd7c602",
+     "size": 123808
+    },
+    {
+     "op": "add",
+     "path": "CONTRACTS.md",
+     "sha256": "863ece3dd42f671068d21cf79a7772b3de298a4b5cde55c65fb7a71f6e312902",
+     "size": 12500
+    },
+    {
+     "op": "add",
+     "path": "MEASUREMENT_CARD.json",
+     "sha256": "c809dd19a1b1b349e950cd99c41308c39d6acfdfb854de8b3a2e1c90bffd6a8a",
+     "size": 16060
+    },
+    {
+     "op": "add",
+     "path": "README.md",
+     "sha256": "7ed2a8d0cba7c28ff5848e721210eeda524fa3fd626951258773133a204b7214",
+     "size": 7812
+    },
+    {
+     "op": "add",
+     "path": "data/gold_judged.jsonl",
+     "sha256": "9fd1ec53be0a15c59b6c99598a07b251d328368a6a7246a135004e268dd876f5",
+     "size": 231960
+    },
+    {
+     "op": "add",
+     "path": "data/results.jsonl",
+     "sha256": "f10d97a8caa56ca8a3b4aa7f1ad09b48c862ba57bd4b40be4f69f54bbc420a42",
+     "size": 12689
+    },
+    {
+     "op": "add",
+     "path": "data/stored_labels.jsonl",
+     "sha256": "244cbac80a1fc36403c3b0ddb23d21ed17d12434e41448ae8f571c766455e555",
+     "size": 11583600
+    },
+    {
+     "op": "add",
+     "path": "results/margin_exploratory.json",
+     "sha256": "54eea61986934ac5733cda1661084c0f43ce83a79c458c49386c008f8f5ca723",
+     "size": 11434
+    },
+    {
+     "op": "add",
+     "path": "results/wave4_analysis.json",
+     "sha256": "8fddcc476150125996c6fd2d58d4760f5c0028c6823375174bda4a295bcbe226",
+     "size": 15916
+    }
+   ],
+   "parent_commit": "31f3fc5d3566a224bbb0f37a98ec9a10af7ba400",
+   "repo_id": "caiotheodoro/vernier",
+   "repo_type": "dataset",
+   "revision": "main"
+  },
+  {
+   "commit_message": "republish from 893f574c0bf0 (docs/HF-PUBLISH-PLAN.md)",
+   "files_deleted": 3,
+   "files_written": 4,
+   "operations": [
+    {
+     "op": "add",
+     "path": "assets/index-CIJiA9hb.js",
+     "sha256": "ba732e6326b10a72653ceaeedd0ae02928ea61f843925dfdc712553189f2cfb5",
+     "size": 589607
+    },
+    {
+     "op": "add",
+     "path": "README.md",
+     "sha256": "276b342c8e6500561dfe86e34f0a0c5cf296ab566fa0e38ecb380393dc2a621a",
+     "size": 2841
+    },
+    {
+     "op": "add",
+     "path": "data/stats.json",
+     "sha256": "64d94870d9dc07e49329447d3401cee41577831fd6bd3969b454a66f16aa4630",
+     "size": 41772
+    },
+    {
+     "op": "add",
+     "path": "index.html",
+     "sha256": "fe0b136cdfedb951fa163d9f37367b930936b6e109a892f8043a6d3236e2764c",
+     "size": 959
+    },
+    {
+     "op": "delete",
+     "path": "assets/index-C-P85JSu.js"
+    },
+    {
+     "op": "delete",
+     "path": "assets/index-CxvEzmUg.js"
+    },
+    {
+     "op": "delete",
+     "path": "assets/index-yT0RyvUQ.js"
+    }
+   ],
+   "parent_commit": "22b871346b0e670c2a93c97bdf7e491246e708a0",
+   "repo_id": "caiotheodoro/vernier",
+   "repo_type": "space",
+   "revision": "main"
+  }
+ ],
+ "credential_present": false,
+ "errors": [],
+ "observed_at": "2026-12-01T06:20:37Z",
+ "operations_from": "huggingface_hub 1.28.0",
+ "package": "hf/package",
+ "package_digest": "sha256:8973423f695d51cc4f54280937319141541e8aafa5c27f9e6209d3c43774a175",
+ "plan_built_from_commit": "893f574c0bf0b1f05761480afad89a29b1ca76aa",
+ "plan_observed_at": "2026-12-01T04:19:45Z",
+ "requests_made": 0,
+ "schema": 1,
+ "targets_committed": [
+  "dataset",
+  "space"
+ ]
+}
