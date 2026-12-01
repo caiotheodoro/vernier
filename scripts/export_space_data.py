@@ -52,6 +52,7 @@ _ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_ROOT / "src"))
 sys.path.insert(0, str(_ROOT / "scripts"))
 
+import render_coverage_caveat as coverage_caveat  # noqa: E402
 from wave4_analysis import _PUBLISHED as _WAVE4_PUBLISHED  # noqa: E402
 
 from vernier.models import FrameRef, HumanLabel, JudgeResponse, PrevalenceEstimate  # noqa: E402
@@ -486,8 +487,25 @@ def _ppi(wave4: dict[str, Any]) -> dict[str, dict[str, Any]]:
                 "why_not_clustered": est.ppi.why_not_clustered,
                 "judge": est.judge,
                 "prompt_variant": est.prompt_variant,
+                "coverage_posthoc": _coverage_posthoc(est),
             }
     return out
+
+
+def _coverage_posthoc(est: PrevalenceEstimate) -> dict[str, Any]:
+    """D134: what the post-hoc simulation (D113, D119) found for this interval, so the page can
+    say it beside the interval it draws. `open_judge_cell` refuses unless the simulated cell was
+    run on exactly this interval, and unless the artifact still supports the caveat at all."""
+    cell = coverage_caveat.open_judge_cell(est.corpus, est.task, est.ppi.ci.lo, est.ppi.ci.hi)
+    return {
+        "status": "post_hoc",
+        "min_coverage": cell.min_coverage,
+        "min_coverage_population": cell.min_coverage_population,
+        "max_miss_above_truth": cell.max_miss_above_truth,
+        "max_miss_below_truth": cell.max_miss_below_truth,
+        "n_populations": cell.n_populations,
+        "replicates": cell.replicates,
+    }
 
 
 def _judge_alone(frames: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
@@ -788,6 +806,7 @@ def _provenance() -> dict[str, dict[str, str]]:
     return {
         "published": {"claim_ref": "docs/PRE-REGISTRATION.md#headline-table", "decision": "D001"},
         "ppi": {"claim_ref": "data/wave4_analysis.json#ppi", "decision": "D059"},
+        "ppi_coverage": {"claim_ref": "data/ppi_coverage_posthoc.json#prevalence", "decision": "D119"},
         "h4": {"claim_ref": "data/wave4_analysis.json#H4", "decision": "D059"},
         "h5": {"claim_ref": "data/wave4_analysis.json#H5", "decision": "D059"},
         "intra_rater": {"claim_ref": "data/wave4_analysis.json#intra_rater", "decision": "D058"},

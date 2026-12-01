@@ -102,6 +102,17 @@ export type PpiEntry = {
   why_not_clustered: string | null;
   judge: string;
   prompt_variant: string;
+  // Post hoc (D113, D119): how often an interval so labelled held the truth when this arm was
+  // redrawn at its gold size. `min_coverage` is the lowest of the populations tried, not a floor.
+  coverage_posthoc: {
+    status: "post_hoc";
+    min_coverage: number;
+    min_coverage_population: string;
+    max_miss_above_truth: number;
+    max_miss_below_truth: number;
+    n_populations: number;
+    replicates: number;
+  };
 };
 
 export type JudgeAlone = {

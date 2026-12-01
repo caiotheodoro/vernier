@@ -77,6 +77,8 @@ from vernier.models import (
 )
 from vernier.sampling.revisions import PINNED_REVISIONS
 
+import render_coverage_caveat as coverage_caveat  # noqa: E402  (scripts/, beside this file)
+
 _ROOT = Path(__file__).resolve().parent.parent
 _E2_RESULTS_PATH = _ROOT / "data" / "e2_full_n10000.json"
 _E5_RESULTS_PATH = _ROOT / "data" / "e5_full_n2000.json"
@@ -377,9 +379,29 @@ def _ppi_claims() -> tuple[list[Claim], list[PrevalenceEstimate]]:
                 f"{estimate.published:.4f}. Not clustered: HumanLabel carries no shared "
                 "participant/cluster id with FrameRef (docs/DECISIONS.md D039, unfixed) -- this "
                 "interval is a lower bound on true width, not the full cluster-aware one."
+            ) + coverage_caveat.card_interval_suffix(
+                # D134: refuses unless the simulated cell is this interval's.
+                coverage_caveat.open_judge_cell(estimate.corpus, task, estimate.ppi.ci.lo, estimate.ppi.ci.hi)
             )
             claims.append(Claim(statement=statement, record_type="PrevalenceEstimate", record_ref=ref))
     return claims, estimates
+
+
+_COVERAGE_RECORD_TYPE = "IntervalCoverageSimulation"
+_COVERAGE_RECORD_REF = "data/ppi_coverage_posthoc.json#summary"
+
+
+def _ppi_coverage_claim() -> Claim:
+    """D134: what the post-hoc simulation (D113, D119) found about the intervals the six
+    `PrevalenceEstimate` claims print. The wording and every figure come from
+    `scripts/render_coverage_caveat.py`, which refuses when `data/ppi_coverage_posthoc.json`
+    stops supporting it. `record_type` is a descriptive tag, never `"PrevalenceEstimate"`: the
+    simulation tests no hypothesis and `_derive_verdict` does not match it against an estimate."""
+    return Claim(
+        statement=coverage_caveat.card_summary_statement(coverage_caveat.facts()),
+        record_type=_COVERAGE_RECORD_TYPE,
+        record_ref=_COVERAGE_RECORD_REF,
+    )
 
 
 def _h7_claim() -> Claim:
@@ -659,6 +681,7 @@ def main() -> int:
             _h6_claim(),
             _h2_claim(),
             *ppi_claims,
+            _ppi_coverage_claim(),
             _h7_claim(),
         ],
         what_could_not_be_checked=_unmet_claims(),
