@@ -31,7 +31,6 @@ Evidence locked with them:
 | `data/rater_review_sensitivity_posthoc.json` | post hoc | `status: "post_hoc"` | D142 | `scripts/rater_review_sensitivity_posthoc.py` |
 | `data/ppi_coverage_posthoc.json` | post hoc | `status: "post_hoc"` | D113 | `scripts/ppi_coverage_posthoc.py` |
 | `data/ppi_coverage_profile_posthoc.json` | post hoc | `status: "post_hoc"` | D133 | `scripts/ppi_coverage_profile_posthoc.py` |
-| `data/ppi_coverage_surface_posthoc.json` | post hoc | `status: "post_hoc"` | D143 | `scripts/ppi_coverage_surface_posthoc.py` |
 | `data/margin_exploratory.json` | post hoc | `estimand: "exploratory"` | D079 | `scripts/margin_analysis.py` |
 | `data/uncertainty_sensitivity.json` | post hoc | `status: "post_hoc_exploratory"` | D108 | `scripts/uncertainty_sensitivity.py` |
 | `data/h6_negative_diagnostics.json` | post hoc | `estimand: "exploratory"` | D104 | `scripts/h6_negative_diagnostics.py` |

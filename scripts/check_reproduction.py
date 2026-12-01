@@ -80,7 +80,6 @@ STEPS: tuple[Step, ...] = (
     ),
     Step("ppi-coverage", ("scripts/ppi_coverage_posthoc.py",), ("data/ppi_coverage_posthoc.json",)),
     Step("ppi-coverage-profile", ("scripts/ppi_coverage_profile_posthoc.py",), ("data/ppi_coverage_profile_posthoc.json",)),
-    Step("ppi-coverage-surface", ("scripts/ppi_coverage_surface_posthoc.py",), ("data/ppi_coverage_surface_posthoc.json",)),
     Step(
         "h6-diagnostics",
         ("scripts/h6_negative_diagnostics.py",),

@@ -24,9 +24,6 @@ data/*
 # docs/DECISIONS.md D133: D119's coverage along the whole bound path, with clustered gold frames,
 # and its exact test under a common design effect (seeded, post hoc).
 !data/ppi_coverage_profile_posthoc.json
-# docs/DECISIONS.md D143: D133's coverage over the two-row surface, under rater error, and its
-# exact test with overdispersed counts and no rounding (seeded, post hoc).
-!data/ppi_coverage_surface_posthoc.json
 !data/rung1_distillation.json
 # docs/DECISIONS.md D108: post-hoc uncertainty/sensitivity views (small, deterministic).
 !data/uncertainty_sensitivity.json
