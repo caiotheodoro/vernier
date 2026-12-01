@@ -1,0 +1,14 @@
+# Registered result records, the evidence they were computed from, and post-hoc files with a
+# registered record's schema, with their SHA-256. Verify: `make check-registered-boundaries` or
+# `sha256sum -c --quiet` after stripping these comment lines. Written by
+# scripts/check_registered_boundaries.py --write, which only adds lines. Editing a line means a
+# registered record changed: docs/DECISIONS.md, AGENTS.md rule 1.
+dc550e5ef7ce09b1794cbf0dbc85044a226a9d0cc81bb6d1fb1502d3891f86bc  data/e2_full_n10000.json
+5a0a6adaa963317a1dfd396e5ce19b6737efaf882b79c68fe666e17f7ee4a7ee  data/e5_full_n2000.json
+5891144f556eb215f9db778d24a277be6275a18f5e41ec648ddafe0d76e2eefc  data/h2_design_effect.S10k-S.S10k-S.responses.jsonl
+9269ac23dab1c9278ab9639d7f2943248154da17de4dafe2ee523a247d53c6eb  data/h2_design_effect.S10k-S.json
+a6526d0a67c12d694e5ffff4a2dddb1f451d9fda9e386d890eff3ca74e8f8252  data/h2_design_effect.S10k-U.S10k-U.responses.jsonl
+0e469961df5a6ac2ef5c85d8f1b9c7b9047b315f70e67abf8c0b7fc1d947d0f8  data/h2_design_effect.S10k-U.json
+dbd737e76a617eef4e71a4b665d99f90a8518a9c565e637a4b13a9c42aacd0af  data/h6_all_labels_refit_check.json
+5f810d83d940fb8dc05d61a4f1a1916f00ac559fe09d041c2adbf909607f1702  data/rung1_distillation.json
+16228c13a74f0bb6a1f24d9dfba88ad6797c42ebe9c596b8ffe1933db877ed41  data/rung1_probe.joblib

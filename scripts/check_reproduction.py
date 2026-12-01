@@ -92,6 +92,25 @@ STEPS: tuple[Step, ...] = (
     Step("card", ("scripts/emit_card.py",), ("MEASUREMENT_CARD.json",), _card_expected_rc),
     Step("paper-tables", ("scripts/export_paper_tables.py",), ("paper/generated",)),
     Step("space-stats", ("scripts/export_space_data.py", "--stats-only"), ("space/public/data/stats.json",)),
+    Step(
+        "registered-boundaries",
+        ("scripts/check_registered_boundaries.py", "--write"),
+        ("docs/REGISTERED-BOUNDARIES.json", "docs/REGISTERED-BOUNDARIES.md", "docs/REGISTERED-RECORDS.sha256"),
+    ),
+)
+
+# Registered records and their evidence (docs/REGISTERED-RECORDS.sha256, D118). No offline step
+# may rewrite one, whether or not it lists the file among its outputs: a post-hoc generator
+# that did would change a registered verdict and every later step would agree with it.
+PROTECTED: tuple[str, ...] = (
+    "data/e2_full_n10000.json",
+    "data/e5_full_n2000.json",
+    "data/h2_design_effect.S10k-S.S10k-S.responses.jsonl",
+    "data/h2_design_effect.S10k-S.json",
+    "data/h2_design_effect.S10k-U.S10k-U.responses.jsonl",
+    "data/h2_design_effect.S10k-U.json",
+    "data/rung1_distillation.json",
+    "data/rung1_probe.joblib",
 )
 
 
@@ -140,12 +159,15 @@ def restore(root: Path, before: dict[str, bytes], after: dict[str, bytes]) -> No
         (root / rel).unlink()
 
 
-def run_step(step: Step, root: Path, *, keep: bool = False) -> StepResult:
+def run_step(
+    step: Step, root: Path, *, keep: bool = False, protected: Sequence[str] = PROTECTED
+) -> StepResult:
     missing = [rel for rel in step.outputs if not (root / rel).exists()]
     if missing:
         return StepResult(step.name, -1, 0, tuple(missing), "committed output missing before the run")
     expected = step.expected_rc(root)
     before = snapshot(root, step.outputs)
+    guarded = snapshot(root, protected)
     env = {**os.environ, "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1"}
     proc = subprocess.run(
         [sys.executable, *step.argv], cwd=root, env=env, capture_output=True, text=True, check=False
@@ -154,6 +176,15 @@ def run_step(step: Step, root: Path, *, keep: bool = False) -> StepResult:
     drifted = drifted_paths(before, after)
     if not keep:
         restore(root, before, after)
+    # Always put back, `--keep` or not: a rewritten registered record is never left for a diff.
+    guarded_after = snapshot(root, protected)
+    rewritten = tuple(
+        f"{rel} (a registered record or its evidence, which no offline step may rewrite)"
+        for rel in drifted_paths(guarded, guarded_after)
+        if rel not in drifted
+    )
+    restore(root, guarded, guarded_after)
+    drifted = drifted + rewritten
     tail = "\n".join((proc.stdout + proc.stderr).strip().splitlines()[-15:])
     return StepResult(step.name, proc.returncode, expected, drifted, tail)
 

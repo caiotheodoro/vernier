@@ -193,3 +193,48 @@ def test_an_unextractable_frame_becomes_a_recorded_error_not_a_crash() -> None:
     outcomes, kept = outcomes_from_responses([response])
     assert kept == []
     assert outcomes["hand_ge1"] == []
+
+
+def test_replay_recomputes_a_record_from_committed_evidence_alone(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """`--replay` (D118): no draw and no judge. A truncated prefix of the committed responses
+    replayed twice gives the same bytes, with the registered rule fields and the membership
+    file's own cluster ids. The full-size replay against the committed records is
+    `make check-deterministic SLOW=1`."""
+    import json
+
+    import h2_design_effect
+    from judge_responses_io import read_responses
+
+    root = Path(__file__).resolve().parent.parent
+    monkeypatch.chdir(root)
+    monkeypatch.setattr(h2_design_effect, "_judge_all", lambda *a, **k: pytest.fail("replay called the judge"))
+    committed = json.loads((root / "data/h2_design_effect.S10k-U.json").read_text())
+    n = 300
+    lines = (root / "data/h2_design_effect.S10k-U.S10k-U.responses.jsonl").read_text().splitlines(keepends=True)
+    outputs = []
+    for name in ("a", "b"):
+        out = tmp_path / name / "h2.json"
+        out.parent.mkdir()
+        out.with_suffix(".S10k-U.responses.jsonl").write_text("".join(lines[:n]))
+        assert h2_design_effect.main(["--replay", "--sample", "S10k-U", "--n", str(committed["n_frames_drawn"]), "--B", str(_B), "--out", str(out)]) == 0
+        outputs.append(out.read_bytes())
+    assert outputs[0] == outputs[1]
+    record = json.loads(outputs[0])
+    for key in ("sample", "prompt_variant", "seed", "cluster_by", "h2_threshold"):
+        assert record[key] == committed[key]
+    assert list(record) == list(committed)
+    assert record["n_responses"] == n  # the judge wrote responses as they finished, not in draw order
+    frames = h2_design_effect.load_membership("S10k-U")
+    kept = outcomes_from_responses(read_responses(tmp_path / "a" / "h2.S10k-U.responses.jsonl"))[1]
+    workers = {f.frame_id: f.worker_id for f in frames}
+    assert record["clusters"]["n_clusters"] == len({workers[fid] for fid in kept})
+
+
+def test_replay_refuses_without_the_committed_responses(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import h2_design_effect
+
+    monkeypatch.chdir(Path(__file__).resolve().parent.parent)
+    with pytest.raises(SystemExit):
+        h2_design_effect.main(["--replay", "--sample", "S10k-U", "--out", str(tmp_path / "h2.json")])

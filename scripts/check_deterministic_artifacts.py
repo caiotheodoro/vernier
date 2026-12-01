@@ -70,6 +70,26 @@ GENERATORS: tuple[Generator, ...] = (
     Generator("card", ("scripts/emit_card.py",), ("MEASUREMENT_CARD.json",), ok_exit_codes=(0, 1)),
     Generator("paper-tables", ("scripts/export_paper_tables.py",), ("paper/generated",)),
     Generator("space-stats", ("scripts/export_space_data.py", "--stats-only"), ("space/public/data/stats.json",)),
+    Generator(
+        "registered-boundaries",
+        ("scripts/check_registered_boundaries.py", "--write"),
+        ("docs/REGISTERED-BOUNDARIES.json", "docs/REGISTERED-BOUNDARIES.md", "docs/REGISTERED-RECORDS.sha256"),
+    ),
+    # The registered H2 records, recomputed offline from the committed judge responses and the
+    # frozen membership files (D118). B = 10,000 cluster resamples of ~10,000 frames per task:
+    # minutes per arm, so slow.
+    Generator(
+        "h2-replay-S10k-U",
+        ("scripts/h2_design_effect.py", "--replay", "--sample", "S10k-U", "--n", "10000", "--out", "data/h2_design_effect.S10k-U.json"),
+        ("data/h2_design_effect.S10k-U.json",),
+        slow=True,
+    ),
+    Generator(
+        "h2-replay-S10k-S",
+        ("scripts/h2_design_effect.py", "--replay", "--sample", "S10k-S", "--n", "10000", "--out", "data/h2_design_effect.S10k-S.json"),
+        ("data/h2_design_effect.S10k-S.json",),
+        slow=True,
+    ),
     # Reloads the committed probe and re-predicts; about a minute, so opt-in locally, on in CI.
     Generator("h6-a8-audit", ("scripts/h6_a8_audit.py",), ("data/h6_a8_predictions.json",), slow=True),
     Generator(

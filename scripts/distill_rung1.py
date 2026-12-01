@@ -199,8 +199,43 @@ def gold_as_of(primary: list[HumanLabel], first_n: int | None) -> list[HumanLabe
     return list(primary[:first_n])
 
 
+REGISTERED_RECORD_PATH = Path("data/rung1_distillation.json")
+
+
+def refusal_to_replace_registered_record(
+    out_path: Path, n_calibration_gold: int, n_eval_gold: int, registered_path: Path = REGISTERED_RECORD_PATH
+) -> str | None:
+    """Why this run may not write `out_path`, or `None` if it may.
+
+    `data/rung1_distillation.json` is the registered H6 record (D061, D114). A run on gold other
+    than the gold that record was computed on is a different, post-hoc run, and until D118 it
+    overwrote the record and the committed probe by default. It now has to name another file.
+    The registered split sizes are read from the record itself, so nothing is typed here.
+    """
+    if out_path.resolve() != registered_path.resolve() or not registered_path.is_file():
+        return None
+    record = json.loads(registered_path.read_text())
+    registered = (record["n_calibration_gold"], record["n_eval_gold"])
+    if (n_calibration_gold, n_eval_gold) == registered:
+        return None
+    return (
+        f"refusing to write {out_path}: it is the registered H6 record, computed on a "
+        f"{registered[0]}/{registered[1]} calibration/evaluation split, and this run's split is "
+        f"{n_calibration_gold}/{n_eval_gold}. Pass --first-n-gold {sum(registered)} to reproduce "
+        "the registered run, or --out <another file> for a post-hoc run (docs/DECISIONS.md D114, D118)."
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="H6 rung 1: train the probe and calibrate its cascade.")
+    parser.add_argument(
+        "--out",
+        type=Path,
+        default=REGISTERED_RECORD_PATH,
+        help="where the result is written. The default is the registered H6 record, which only a "
+        "run on the registered gold may write; any other run must name another file, and its "
+        "probe is then saved beside that file, not over the committed one",
+    )
     parser.add_argument(
         "--first-n-gold",
         type=int,
@@ -218,6 +253,21 @@ def main(argv: list[str] | None = None) -> int:
     )
     labels_by_id = {rec["frame_id"]: rec for rec in stored_labels}
 
+    # Decided from the labels alone, before anything is downloaded, fitted or saved: a run on
+    # other gold must not replace the registered record or the committed probe (D118).
+    primary_labels = gold_as_of(
+        HumanLabelStore(_LABEL_STORE_ROOT / _RATER).read_pass("primary"), args.first_n_gold
+    )
+    planned_calibration, planned_eval = split_gold_for_calibration_and_eval(
+        [label for label in primary_labels if label.frame_id in gold_frames]
+    )
+    refusal = refusal_to_replace_registered_record(args.out, len(planned_calibration), len(planned_eval))
+    if refusal is not None:
+        print(refusal, file=sys.stderr)
+        return 2
+    post_hoc_run = args.out.resolve() != REGISTERED_RECORD_PATH.resolve()
+    probe_path = args.out.with_suffix(".probe.joblib") if post_hoc_run else _PROBE_PATH
+
     all_ids = train_ids + holdout_ids
     features_by_id = _extract_features(all_ids, e10k_frames)
 
@@ -225,15 +275,12 @@ def main(argv: list[str] | None = None) -> int:
     train_labels = [JudgeResponse.model_validate(labels_by_id[fid]) for fid in train_ids]
     probe = LinearProbe()
     probe.fit(train_features, train_labels)
-    probe.save(_PROBE_PATH)
+    probe.save(probe_path)
 
     holdout_features = [features_by_id[fid] for fid in holdout_ids]
     holdout_labels = [JudgeResponse.model_validate(labels_by_id[fid]) for fid in holdout_ids]
     fidelity_score = fidelity(probe, holdout_features, holdout_labels)
 
-    primary_labels = gold_as_of(
-        HumanLabelStore(_LABEL_STORE_ROOT / _RATER).read_pass("primary"), args.first_n_gold
-    )
     gold_ids = [label.frame_id for label in primary_labels if label.frame_id in gold_frames]
     gold_features_by_id = _extract_features(gold_ids, gold_frames)
 
@@ -246,7 +293,7 @@ def main(argv: list[str] | None = None) -> int:
 
     output: dict[str, Any] = {
         "backbone": _BACKBONE,
-        "probe_path": str(_PROBE_PATH),
+        "probe_path": str(probe_path),
         "n_train": len(train_ids),
         "n_fidelity_holdout": len(holdout_ids),
         "fidelity_vs_gemini_2_5_flash": fidelity_score,
@@ -267,7 +314,11 @@ def main(argv: list[str] | None = None) -> int:
         output["holds"] = False
         output["error"] = str(exc)
 
-    out_path = Path("data/rung1_distillation.json")
+    out_path = args.out
+    refusal = refusal_to_replace_registered_record(out_path, len(calibration_gold), len(eval_gold))
+    if refusal is not None:
+        print(refusal, file=sys.stderr)
+        return 2
     out_path.write_text(json.dumps(output, indent=2))
     print(json.dumps(output, indent=2))
     print(f"\nwrote {out_path}")

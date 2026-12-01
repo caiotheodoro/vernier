@@ -124,6 +124,7 @@ real and have run for real; `replicate`, `domain-bias`, and `probe` remain unwir
 | Reproducing all of it, including with an open judge only | `docs/REPRODUCTION.md` |
 | What is inherited, and from where | `docs/LINEAGE.md` |
 | Privacy, secret, freeze, release and reproducibility gates, and their limits | `docs/PRIVACY-CI.md` |
+| Which files state a registered verdict, which are post hoc, and where they meet | `docs/REGISTERED-BOUNDARIES.md` (generated; lock: `docs/REGISTERED-RECORDS.sha256`) |
 | Which pushes CI validates, against what base, and what GitHub was seen to run | `docs/CI-COVERAGE.md` |
 | Decisions and what would reverse them | `docs/DECISIONS.md` |
 | Where the work stands | `docs/HANDOFF.md` |

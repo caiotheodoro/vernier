@@ -1,0 +1,421 @@
+{
+  "copies_of_registered_verdicts": [
+    {
+      "fields": [
+        "floor_reached",
+        "holds"
+      ],
+      "file": "data/uncertainty_sensitivity.json",
+      "hypothesis": "H6",
+      "path": "abstention_calibration.probe_abstention.registered_result"
+    },
+    {
+      "fields": [
+        "floor_reached",
+        "holds"
+      ],
+      "file": "data/h6_negative_diagnostics.json",
+      "hypothesis": "H6",
+      "path": "h6_verdict_unchanged"
+    },
+    {
+      "fields": [
+        "floor_reached",
+        "holds",
+        "n_calibration_gold",
+        "n_eval_gold"
+      ],
+      "file": "data/h6_all_labels_posthoc.json",
+      "hypothesis": "H6",
+      "path": "registered_record"
+    }
+  ],
+  "decision": "D118",
+  "derived": [
+    {
+      "decision": "D091",
+      "generator": "scripts/cluster_posthoc.py",
+      "kind": "post_hoc",
+      "lookalike_of_registered_record": false,
+      "note": null,
+      "path": "data/cluster_posthoc.json",
+      "self_label": {
+        "status": "post_hoc"
+      },
+      "sha256_locked": null
+    },
+    {
+      "decision": "D103",
+      "generator": "scripts/net_overcall_posthoc.py",
+      "kind": "post_hoc",
+      "lookalike_of_registered_record": false,
+      "note": null,
+      "path": "data/net_overcall_posthoc.json",
+      "self_label": {
+        "status": "post_hoc"
+      },
+      "sha256_locked": null
+    },
+    {
+      "decision": "D113",
+      "generator": "scripts/ppi_coverage_posthoc.py",
+      "kind": "post_hoc",
+      "lookalike_of_registered_record": false,
+      "note": null,
+      "path": "data/ppi_coverage_posthoc.json",
+      "self_label": {
+        "status": "post_hoc"
+      },
+      "sha256_locked": null
+    },
+    {
+      "decision": "D079",
+      "generator": "scripts/margin_analysis.py",
+      "kind": "post_hoc",
+      "lookalike_of_registered_record": false,
+      "note": null,
+      "path": "data/margin_exploratory.json",
+      "self_label": {
+        "estimand": "exploratory"
+      },
+      "sha256_locked": null
+    },
+    {
+      "decision": "D108",
+      "generator": "scripts/uncertainty_sensitivity.py",
+      "kind": "post_hoc",
+      "lookalike_of_registered_record": false,
+      "note": null,
+      "path": "data/uncertainty_sensitivity.json",
+      "self_label": {
+        "status": "post_hoc_exploratory"
+      },
+      "sha256_locked": null
+    },
+    {
+      "decision": "D104",
+      "generator": "scripts/h6_negative_diagnostics.py",
+      "kind": "post_hoc",
+      "lookalike_of_registered_record": false,
+      "note": null,
+      "path": "data/h6_negative_diagnostics.json",
+      "self_label": {
+        "estimand": "exploratory"
+      },
+      "sha256_locked": null
+    },
+    {
+      "decision": "D114",
+      "generator": "scripts/h6_all_labels_posthoc.py",
+      "kind": "post_hoc",
+      "lookalike_of_registered_record": false,
+      "note": null,
+      "path": "data/h6_all_labels_posthoc.json",
+      "self_label": {
+        "estimand": "post_hoc_diagnostic"
+      },
+      "sha256_locked": null
+    },
+    {
+      "decision": "D059",
+      "generator": "scripts/wave4_analysis.py",
+      "kind": "mixed",
+      "lookalike_of_registered_record": false,
+      "note": "H4, H5, the intra-rater gate, PPI prevalence and H7 are registered analyses; `vendor_agreement_and_h5` and `h6_a8_baseline` were added post hoc (D099).",
+      "path": "data/wave4_analysis.json",
+      "self_label": null,
+      "sha256_locked": null
+    },
+    {
+      "decision": "D114",
+      "generator": "scripts/distill_rung1.py",
+      "kind": "post_hoc",
+      "lookalike_of_registered_record": true,
+      "note": "see LOOKALIKES",
+      "path": "data/h6_all_labels_refit_check.json",
+      "self_label": null,
+      "sha256_locked": "dbd737e76a617eef4e71a4b665d99f90a8518a9c565e637a4b13a9c42aacd0af"
+    },
+    {
+      "decision": "D114",
+      "generator": "scripts/h6_all_labels_posthoc.py",
+      "kind": "supporting",
+      "lookalike_of_registered_record": false,
+      "note": "per-frame predictions of the committed probe; input to the D114 diagnostic",
+      "path": "data/h6_all_labels_predictions.json",
+      "self_label": null,
+      "sha256_locked": null
+    },
+    {
+      "decision": "D099",
+      "generator": "scripts/h6_a8_audit.py",
+      "kind": "supporting",
+      "lookalike_of_registered_record": false,
+      "note": "per-frame predictions of the committed probe; input to the D099 and D104 checks",
+      "path": "data/h6_a8_predictions.json",
+      "self_label": null,
+      "sha256_locked": null
+    },
+    {
+      "decision": "D066",
+      "generator": "scripts/e2_replication.py",
+      "kind": "supporting",
+      "lookalike_of_registered_record": false,
+      "note": "additional check, not pre-registered; the card says so in the claim",
+      "path": "data/e2_100k_eval.json",
+      "self_label": null,
+      "sha256_locked": null
+    },
+    {
+      "decision": "D059",
+      "generator": "scripts/judge_test_retest.py",
+      "kind": "supporting",
+      "lookalike_of_registered_record": false,
+      "note": null,
+      "path": "data/judge_test_retest.json",
+      "self_label": null,
+      "sha256_locked": null
+    },
+    {
+      "decision": "D016",
+      "generator": "scripts/compare_eval_baseline_parquets.py",
+      "kind": "supporting",
+      "lookalike_of_registered_record": false,
+      "note": null,
+      "path": "data/eval_baseline_comparison.json",
+      "self_label": null,
+      "sha256_locked": null
+    },
+    {
+      "decision": "D107",
+      "generator": "scripts/coverage_accounting.py",
+      "kind": "supporting",
+      "lookalike_of_registered_record": false,
+      "note": null,
+      "path": "data/coverage_accounting.json",
+      "self_label": null,
+      "sha256_locked": null
+    },
+    {
+      "decision": "D107",
+      "generator": "scripts/probe_upstream_releases.py",
+      "kind": "supporting",
+      "lookalike_of_registered_record": false,
+      "note": null,
+      "path": "data/coverage_upstream_probe.json",
+      "self_label": null,
+      "sha256_locked": null
+    },
+    {
+      "decision": "D047",
+      "generator": "scripts/generate_rung1_labels.py",
+      "kind": "supporting",
+      "lookalike_of_registered_record": false,
+      "note": "the vendor's stored labels: the probe's training target, an input to H6",
+      "path": "data/rung1_stored_labels.json",
+      "self_label": null,
+      "sha256_locked": null
+    },
+    {
+      "decision": "D073",
+      "generator": "scripts/export_space_thumbnails.py",
+      "kind": "supporting",
+      "lookalike_of_registered_record": false,
+      "note": null,
+      "path": "data/space_thumbnails.json",
+      "self_label": null,
+      "sha256_locked": null
+    }
+  ],
+  "findings": [],
+  "lock": "docs/REGISTERED-RECORDS.sha256",
+  "n_findings": 0,
+  "post_hoc_alternatives": [
+    {
+      "acknowledged_by": "D114",
+      "differs_from_registered": true,
+      "field": "all_labels_run.floor_reached",
+      "file": "data/h6_all_labels_posthoc.json",
+      "hypothesis": "H6",
+      "registered_value": false,
+      "value": true
+    },
+    {
+      "acknowledged_by": null,
+      "differs_from_registered": false,
+      "field": "all_labels_run.holds",
+      "file": "data/h6_all_labels_posthoc.json",
+      "hypothesis": "H6",
+      "registered_value": false,
+      "value": false
+    },
+    {
+      "acknowledged_by": "D114",
+      "differs_from_registered": true,
+      "field": "first_batch_calibration_added_batch_evaluation.floor_reached",
+      "file": "data/h6_all_labels_posthoc.json",
+      "hypothesis": "H6",
+      "registered_value": false,
+      "value": true
+    },
+    {
+      "acknowledged_by": null,
+      "differs_from_registered": false,
+      "field": "first_batch_calibration_added_batch_evaluation.holds",
+      "file": "data/h6_all_labels_posthoc.json",
+      "hypothesis": "H6",
+      "registered_value": false,
+      "value": false
+    },
+    {
+      "acknowledged_by": null,
+      "differs_from_registered": false,
+      "field": "vendor_agreement_and_h5.H5.holds",
+      "file": "data/wave4_analysis.json",
+      "hypothesis": "H5",
+      "registered_value": false,
+      "value": false
+    }
+  ],
+  "registered": [
+    {
+      "evidence": [],
+      "hypothesis": "H1, H1b",
+      "records": [
+        {
+          "path": "data/e2_full_n10000.json",
+          "sha256": "dc550e5ef7ce09b1794cbf0dbc85044a226a9d0cc81bb6d1fb1502d3891f86bc"
+        }
+      ],
+      "runner": "scripts/e2_replication.py",
+      "verdict": {}
+    },
+    {
+      "evidence": [],
+      "hypothesis": "H3",
+      "records": [
+        {
+          "path": "data/e5_full_n2000.json",
+          "sha256": "5a0a6adaa963317a1dfd396e5ce19b6737efaf882b79c68fe666e17f7ee4a7ee"
+        }
+      ],
+      "runner": "scripts/e5_prompt_sweep.py",
+      "verdict": {}
+    },
+    {
+      "evidence": [
+        {
+          "path": "data/h2_design_effect.S10k-U.S10k-U.responses.jsonl",
+          "sha256": "a6526d0a67c12d694e5ffff4a2dddb1f451d9fda9e386d890eff3ca74e8f8252"
+        },
+        {
+          "path": "data/h2_design_effect.S10k-S.S10k-S.responses.jsonl",
+          "sha256": "5891144f556eb215f9db778d24a277be6275a18f5e41ec648ddafe0d76e2eefc"
+        }
+      ],
+      "hypothesis": "H2",
+      "records": [
+        {
+          "path": "data/h2_design_effect.S10k-U.json",
+          "sha256": "0e469961df5a6ac2ef5c85d8f1b9c7b9047b315f70e67abf8c0b7fc1d947d0f8"
+        },
+        {
+          "path": "data/h2_design_effect.S10k-S.json",
+          "sha256": "9269ac23dab1c9278ab9639d7f2943248154da17de4dafe2ee523a247d53c6eb"
+        }
+      ],
+      "runner": "scripts/h2_design_effect.py",
+      "verdict": {
+        "B": 10000,
+        "cluster_by": "worker_id",
+        "h2_holds": false,
+        "h2_threshold": 2.0,
+        "prompt_variant": "P0a",
+        "seed": 777
+      }
+    },
+    {
+      "evidence": [
+        {
+          "path": "data/rung1_probe.joblib",
+          "sha256": "16228c13a74f0bb6a1f24d9dfba88ad6797c42ebe9c596b8ffe1933db877ed41"
+        }
+      ],
+      "hypothesis": "H6",
+      "records": [
+        {
+          "path": "data/rung1_distillation.json",
+          "sha256": "5f810d83d940fb8dc05d61a4f1a1916f00ac559fe09d041c2adbf909607f1702"
+        }
+      ],
+      "runner": "scripts/distill_rung1.py",
+      "verdict": {
+        "floor_reached": false,
+        "holds": false,
+        "n_calibration_gold": 46,
+        "n_eval_gold": 47,
+        "target_coverage": 0.7,
+        "target_floor": 0.8
+      }
+    }
+  ],
+  "registered_sections_of_mixed_files": [
+    {
+      "file": "data/wave4_analysis.json",
+      "hypothesis": "H4",
+      "path": "H4",
+      "verdict": {
+        "holds": false
+      }
+    },
+    {
+      "file": "data/wave4_analysis.json",
+      "hypothesis": "H5",
+      "path": "H5",
+      "verdict": {
+        "holds": false
+      }
+    }
+  ],
+  "verdict_path_sources": [
+    "scripts/distill_rung1.py",
+    "scripts/e2_replication.py",
+    "scripts/e5_prompt_sweep.py",
+    "scripts/emit_card.py",
+    "scripts/export_hf_model.py",
+    "scripts/export_space_data.py",
+    "scripts/h2_design_effect.py",
+    "src/vernier/__init__.py",
+    "src/vernier/agreement/__init__.py",
+    "src/vernier/agreement/core.py",
+    "src/vernier/agreement/dependence.py",
+    "src/vernier/calibration/__init__.py",
+    "src/vernier/card/__init__.py",
+    "src/vernier/distil/__init__.py",
+    "src/vernier/distil/cascade.py",
+    "src/vernier/distil/linear_probe.py",
+    "src/vernier/distil/lora.py",
+    "src/vernier/estimation/__init__.py",
+    "src/vernier/estimation/agreement_ci.py",
+    "src/vernier/estimation/bootstrap.py",
+    "src/vernier/estimation/disparity.py",
+    "src/vernier/estimation/ppi.py",
+    "src/vernier/judges/__init__.py",
+    "src/vernier/judges/base.py",
+    "src/vernier/judges/prompts.py",
+    "src/vernier/judges/qwen3vl.py",
+    "src/vernier/labels/__init__.py",
+    "src/vernier/labels/audit.py",
+    "src/vernier/labels/rules.py",
+    "src/vernier/labels/store.py",
+    "src/vernier/labels/tool.py",
+    "src/vernier/models.py",
+    "src/vernier/probe/__init__.py",
+    "src/vernier/sampling/__init__.py",
+    "src/vernier/sampling/corpus_frames.py",
+    "src/vernier/sampling/draw.py",
+    "src/vernier/sampling/membership.py",
+    "src/vernier/sampling/revisions.py"
+  ],
+  "what": "Which committed files state a registered verdict, which are post hoc, and where the two meet. Written by scripts/check_registered_boundaries.py --write; every value is read from the files named."
+}

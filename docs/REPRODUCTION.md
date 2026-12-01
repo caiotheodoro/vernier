@@ -120,9 +120,14 @@ every platform.
 committed `data/rung1_distillation.json` was produced on the first-batch gold split
 (`docs/DECISIONS.md` D061, D099). Since D105 `make distil` passes `--first-n-gold 93` and
 rewrites that file with the committed bytes. `make distil DISTIL_ARGS=` reads every committed
-primary label, including the batch added under D085, and writes a different
+primary label, including the batch added under D085, and would give a different
 calibration/evaluation split and different abstention-cascade fields. That second run is not
-registered and does not replace the record (D105, D106). What it gives is reported as a
+registered, and since D118 the script refuses to write it over the record: it exits before
+fitting anything unless `--out` names another file (`make distil DISTIL_ARGS="--out <file>"`),
+and it saves that run's probe beside the file rather than over the committed probe (D105,
+D106, D118). The registered H2 records can be recomputed offline from their committed judge
+responses with `make h2-replay` (minutes per arm), and `make check-registered-boundaries`
+holds every registered record to `docs/REGISTERED-RECORDS.sha256`. What it gives is reported as a
 post-hoc diagnostic in `docs/H6-ALL-LABELS-POSTHOC.md` (`make h6-all-labels`, offline, D114),
 which reads the record and never writes it. To check the committed H6 record without retraining, run
 `python3 scripts/h6_a8_audit.py`, which reproduces the committed probe's per-frame predictions
