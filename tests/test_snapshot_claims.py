@@ -17,6 +17,7 @@ import pytest
 _ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_ROOT / "scripts"))
 
+import evidence_archive  # noqa: E402
 import snapshot_claims as sc  # noqa: E402
 import snapshot_freshness as sf  # noqa: E402
 
@@ -237,7 +238,10 @@ def test_a_new_document_that_names_a_snapshot_must_be_classified(root: Path) -> 
 def test_no_document_is_both_held_and_exempt() -> None:
     assert not set(sc.CLAIM_DOCS) & set(sc.NOT_HELD)
     assert all((_ROOT / rel).is_file() for rel in sc.NOT_HELD), "an exemption for a file that no longer exists"
-    assert set(sc.named_in()) <= set(sc.CLAIM_DOCS) | set(sc.NOT_HELD)
+    # D151: an object of the evidence archive is classified by being its own digest, not by a list.
+    archived = {rel for rel in sc.named_in() if evidence_archive.is_object(_ROOT, rel)}
+    assert set(sc.named_in()) <= set(sc.CLAIM_DOCS) | set(sc.NOT_HELD) | archived
+    assert not archived & (set(sc.CLAIM_DOCS) | set(sc.NOT_HELD))
 
 
 def test_the_gate_in_make_validate_runs_these_rules(root: Path, monkeypatch: pytest.MonkeyPatch) -> None:

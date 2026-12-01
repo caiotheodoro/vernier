@@ -22,7 +22,12 @@ B. **The wording is anchored.** Each claim names the documents that make it toda
 C. **A document that names a snapshot is classified.** Every tracked `.md`, `.txt`, `.cff`
    and `.tex` file that names `AVAILABILITY` or `HF-PUBLISH-PLAN` is either held by rules A
    and B and by D125's rule 5, or listed in `NOT_HELD` with the reason. A new document citing a
-   snapshot cannot stay outside the gate by not being on a list.
+   snapshot cannot stay outside the gate by not being on a list. One class is not listed file
+   by file (D151): an object of the evidence archive, a file under `docs/archive/objects/`
+   whose name is the SHA-256 of its bytes. It is a report about one earlier commit, kept
+   unedited, and `scripts/evidence_archive.py` holds it to its digest and to that commit. The
+   exemption is the digest, not the directory: a file there that is not its own digest is
+   reported here like any other unclassified document.
 
 What this does not hold. A sentence in a wording `CLAIMS` does not list, in a document that
 is not an anchor for it: rule A reads patterns, not meaning. A decision entry or a dated
@@ -42,6 +47,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+import evidence_archive
 import snapshot_freshness
 
 _ROOT = Path(__file__).resolve().parent.parent
@@ -62,6 +68,11 @@ NOT_HELD = {
     "docs/CI-COVERAGE.md": "names the plan as the file a CI job compares the built Space with (D137); states nothing the plan observed",
     "paper/vernier.tex": "names the snapshot in a comment only; its sentence that the Hub copies are behind is held to docs/AVAILABILITY.json, in both directions, by tests/test_paper_release_candidate.py (D139)",
 }
+# Rule C's one class (D151): why an archived object is not held to the snapshots it names.
+ARCHIVED_OBJECT = (
+    "a report written about one earlier commit and kept byte for byte under the SHA-256 of its bytes; "
+    "it says what was true of that commit, and `make check-evidence-archive` holds it to its digest and to the commit"
+)
 _TEXT_SUFFIXES = (".md", ".txt", ".cff", ".tex")
 _SNAPSHOT_NAME = re.compile(r"AVAILABILITY|HF-PUBLISH-PLAN")
 
@@ -218,7 +229,7 @@ def classification_errors(root: Path = _ROOT) -> list[str]:
         f"{rel} names a dated snapshot and is neither held to it nor exempted with a reason: "
         f"add it to CLAIM_DOCS or NOT_HELD in scripts/snapshot_claims.py"
         for rel in named_in(root)
-        if rel not in CLAIM_DOCS and rel not in NOT_HELD
+        if rel not in CLAIM_DOCS and rel not in NOT_HELD and not evidence_archive.is_object(root, rel)
     ]
     both = sorted(set(CLAIM_DOCS) & set(NOT_HELD))
     return errors + [f"{rel} is in both CLAIM_DOCS and NOT_HELD in scripts/snapshot_claims.py" for rel in both]
