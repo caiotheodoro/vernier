@@ -129,6 +129,10 @@ _POSTHOC = "data/cluster_posthoc.json"
 _STATS = "space/public/data/stats.json"
 _NET = "data/net_overcall_posthoc.json"
 _NG = "judges.gemini-2.5-flash"
+_REV = "data/rater_review_sensitivity_posthoc.json"
+_RQ = "judges.qwen3-vl"
+_RQ_SUB = f"{_RQ}.review_substituted.overall.manipulation.review_substituted"
+_TIP = "primary.mcnemar_min_overcall_reversals_to_lose_alpha"
 _COV = "data/ppi_coverage_posthoc.json"
 _CV_THREE = "summary.d113_three_populations"
 _CV_EXACT = "gold_only_exact.comparisons.egocentric-10k_minus_ego4d"
@@ -381,6 +385,17 @@ _MACRO_PINS: tuple[tuple[str, str, str, str], ...] = (
     ("NetGemSecondManipUnder", _NET, f"{_NG}.sensitivity.second_batch_60.manipulation.under", "raw_int"),
     ("NetQwenSecondManipOver", _NET, f"{_NQ}.sensitivity.second_batch_60.manipulation.over", "raw_int"),
     ("NetQwenSecondManipUnder", _NET, f"{_NQ}.sensitivity.second_batch_60.manipulation.under", "raw_int"),
+    # D142: the same paired readings with the rater's review labels substituted, and the
+    # number of reversed over-call frames at which each stops clearing the level.
+    ("RevNReviewed", _REV, "review_pass.n_reviewed", "raw_int"),
+    ("RevNDisagreement", _REV, "review_pass.n_by_arm.disagreement", "raw_int"),
+    ("RevQwenManipReversed", _REV, f"{_RQ}.tipping.manipulation.review_reach.overcall_frames_reversed_by_review", "raw_int"),
+    ("RevQwenManipOver", _REV, f"{_RQ_SUB}.over", "raw_int"),
+    ("RevQwenManipUnder", _REV, f"{_RQ_SUB}.under", "raw_int"),
+    ("RevQwenManipP", _REV, f"{_RQ_SUB}.mcnemar_exact_p", "ratio3"),
+    ("RevQwenHandTip", _REV, f"{_RQ}.tipping.hand_ge1.{_TIP}", "raw_int"),
+    ("RevQwenManipTip", _REV, f"{_RQ}.tipping.manipulation.{_TIP}", "raw_int"),
+    ("RevGemHandTip", _REV, f"judges.gemini-2.5-flash.tipping.hand_ge1.{_TIP}", "raw_int"),
     # D113: simulated coverage of the nominal 95% PPI++ intervals, from its own artifact. Since
     # D119 the unqualified figures are over four populations; `...Three` are D113's three.
     ("CovReplicates", _COV, "replicates", "int_tex"),

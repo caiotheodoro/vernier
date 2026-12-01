@@ -45,6 +45,7 @@ _NEEDED = (
     "data/cluster_posthoc.json",
     "data/net_overcall_posthoc.json",
     "data/ppi_coverage_posthoc.json",
+    "data/rater_review_sensitivity_posthoc.json",
 )
 
 
@@ -312,6 +313,46 @@ def test_a_net_overcall_macro_that_leaves_its_artifact_fails(tree: Path, what: s
     path.write_text(text)
     errors, _ = gate.check_all(tree)
     assert errors, f"{what}: the macro was changed and the gate still passed"
+
+
+# --- D154: the paired readings under the rater's review labels (D142's artifact) ----------------
+
+_REV_MACRO_MUTATIONS = (
+    ("open judge manipulation p under review labels, made significant", "RevQwenManipP", "0.039"),
+    ("open judge manipulation over-calls under review labels", "RevQwenManipOver", "10"),
+    ("open judge >=1-hand tipping point", "RevQwenHandTip", "3"),
+    ("open judge manipulation tipping point", "RevQwenManipTip", "4"),
+    ("vendor >=1-hand tipping point", "RevGemHandTip", "8"),
+    ("frames reviewed", "RevNReviewed", "153"),
+)
+
+
+@pytest.mark.parametrize(("what", "macro", "value"), _REV_MACRO_MUTATIONS, ids=[m[0] for m in _REV_MACRO_MUTATIONS])
+def test_a_review_sensitivity_macro_that_leaves_its_artifact_fails(tree: Path, what: str, macro: str, value: str) -> None:
+    """The reading that is lost, and how few frames the others rest on, are the finding; a
+    macro edited towards a sturdier result must fail."""
+    path = tree / "paper/generated/macros.tex"
+    text, n = re.subn(rf"(\\newcommand\{{\\vernier{macro}\}})\{{[^}}]*\}}", rf"\1{{{value}}}", path.read_text())
+    assert n == 1, f"macro not found: {macro}"
+    path.write_text(text)
+    errors, _ = gate.check_all(tree)
+    assert errors, f"{what}: the macro was changed and the gate still passed"
+
+
+def test_the_review_sensitivity_artifact_moving_under_the_paper_fails(tree: Path) -> None:
+    path = tree / "data/rater_review_sensitivity_posthoc.json"
+    text = path.read_text()
+    assert text.count('"mcnemar_exact_p": 0.109375') >= 1
+    path.write_text(text.replace('"mcnemar_exact_p": 0.109375', '"mcnemar_exact_p": 0.0386', 1))
+    errors, _ = gate.check_all(tree)
+    assert errors
+
+
+def test_the_paper_dropping_a_review_sensitivity_figure_fails(tree: Path) -> None:
+    """A pinned macro the paper no longer uses is a claim that was dropped unannounced."""
+    _mutate(tree, r"\\vernierRevGemHandTip\{\}", "several")
+    errors, _ = gate.check_all(tree)
+    assert any("RevGemHandTip" in e for e in errors)
 
 
 def test_the_net_overcall_artifact_moving_under_the_paper_fails(tree: Path) -> None:

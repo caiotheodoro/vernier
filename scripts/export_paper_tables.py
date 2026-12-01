@@ -88,6 +88,7 @@ _SOURCES: dict[str, Path] = {
     "h2s": _DATA / "h2_design_effect.S10k-S.json",
     "posthoc": _DATA / "cluster_posthoc.json",
     "net": _DATA / "net_overcall_posthoc.json",
+    "rev": _DATA / "rater_review_sensitivity_posthoc.json",
     "cov": _DATA / "ppi_coverage_posthoc.json",
     "stats": _ROOT / "space" / "public" / "data" / "stats.json",
     "card": _ROOT / "MEASUREMENT_CARD.json",
@@ -863,6 +864,25 @@ def _ppi_coverage(d: dict[str, Any]) -> str:
     )
 
 
+def _rev_macros(rev: Any) -> str:
+    """The paired readings under the rater's own review labels, and their tipping points (D142).
+
+    The paper's sentences that the open judge clears the level on both tasks hold on the primary
+    labels only; these are the figures that say so. Every one is a field of the artifact."""
+    q, g = rev["judges"]["qwen3-vl"], rev["judges"]["gemini-2.5-flash"]
+    sub = q["review_substituted"]["overall"]["manipulation"]["review_substituted"]
+    out = _macro("RevNReviewed", rev["review_pass"]["n_reviewed"])
+    out += _macro("RevNDisagreement", rev["review_pass"]["n_by_arm"]["disagreement"])
+    out += _macro("RevQwenManipReversed", q["tipping"]["manipulation"]["review_reach"]["overcall_frames_reversed_by_review"])
+    out += _macro("RevQwenManipOver", sub["over"])
+    out += _macro("RevQwenManipUnder", sub["under"])
+    out += _macro("RevQwenManipP", f"{sub['mcnemar_exact_p']:.3f}")
+    out += _macro("RevQwenHandTip", q["tipping"]["hand_ge1"]["primary"]["mcnemar_min_overcall_reversals_to_lose_alpha"])
+    out += _macro("RevQwenManipTip", q["tipping"]["manipulation"]["primary"]["mcnemar_min_overcall_reversals_to_lose_alpha"])
+    out += _macro("RevGemHandTip", g["tipping"]["hand_ge1"]["primary"]["mcnemar_min_overcall_reversals_to_lose_alpha"])
+    return out
+
+
 def _cov_macros(cov: Any) -> str:
     """The interval-coverage figures the prose quotes (D113, extended by D119)."""
     s = cov["summary"]
@@ -1114,6 +1134,7 @@ def _macros(d: dict[str, Any]) -> str:
     if "vendor_agreement_and_h5" in w:
         out += _vendor_macros(w["vendor_agreement_and_h5"])
     out += _net_macros(d["net"])
+    out += _rev_macros(d["rev"])
     out += _cov_macros(d["cov"])
     if d.get("r2") is not None:
         out += _r2_macros(d["r2"])
@@ -1623,7 +1644,7 @@ def _source_digests(d: dict[str, Any]) -> str:
         )
     return (
         "\\begin{tabular}{@{}lrlr@{}}\n\\toprule\n"
-        "committed file & bytes & SHA-256 (first 16 hex digits) & generated files reading it \\\\\n"
+        "committed file & bytes & SHA-256 (first 16 hex digits) & read by \\\\\n"
         "\\midrule\n" + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n"
     )
 
