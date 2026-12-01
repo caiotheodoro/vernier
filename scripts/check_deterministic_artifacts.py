@@ -66,6 +66,8 @@ class Generator:
     ok_exit_codes: tuple[int, ...] = (0,)
 
 
+KEEP_DRIFT_ENV = "VERNIER_KEEP_DRIFT"
+
 GENERATORS: tuple[Generator, ...] = (
     Generator("fixtures", ("scripts/generate_fixtures.py",), ("tests/fixtures/valid", "tests/fixtures/malformed")),
     Generator("v2-manifests", ("scripts/build_v2_r2_manifests.py", "--check"), ("data/membership/V2-R2-153.json", "data/membership/V2-EXTRA-117.json")),
@@ -81,6 +83,10 @@ GENERATORS: tuple[Generator, ...] = (
     Generator("ppi-coverage", ("scripts/ppi_coverage_posthoc.py",), ("data/ppi_coverage_posthoc.json",)),
     # D133: reads the artifact above, so it runs after it.
     Generator("ppi-coverage-profile", ("scripts/ppi_coverage_profile_posthoc.py",), ("data/ppi_coverage_profile_posthoc.json",)),
+    # D155 (first written as D143, withdrawn by D150): reads both artifacts above, so it runs after
+    # them. Byte for byte, with no tolerance: its exact block is built from operations IEEE 754
+    # fixes, and its simulated blocks are the code of the two generators above.
+    Generator("ppi-coverage-surface", ("scripts/ppi_coverage_surface_posthoc.py",), ("data/ppi_coverage_surface_posthoc.json",)),
     # D120: the caveat blocks in four documents are written from the artifact above. The whole
     # file is compared, so the generator must also leave everything outside its markers alone.
     Generator(
@@ -407,9 +413,18 @@ def main(argv: list[str] | None = None) -> int:
         "--keep-drift",
         type=Path,
         metavar="DIR",
-        help="on a drift, also write the regenerated files and a drift.json under DIR (CI uploads it); the verdict is unchanged",
+        help=(
+            "on a drift, also write the regenerated files and a drift.json under DIR (CI uploads it); the verdict "
+            f"is unchanged. Defaults to ${KEEP_DRIFT_ENV} when that is set"
+        ),
     )
     args = parser.parse_args(argv)
+    # D155: `make validate` runs this gate with no arguments, and in CI it runs before the step
+    # that passes `--keep-drift`. A refusal there used to end the job with the size of the drift
+    # in the log and the regenerated values nowhere (D150). The workflow sets this variable for
+    # the whole job, so the first refusal already leaves its evidence where the upload finds it.
+    if args.keep_drift is None and os.environ.get(KEEP_DRIFT_ENV):
+        args.keep_drift = Path(os.environ[KEEP_DRIFT_ENV])
     root = args.root.resolve()
     if sys.version_info[:2] != _CLAIMED_PYTHON:
         found = ".".join(map(str, sys.version_info[:2]))

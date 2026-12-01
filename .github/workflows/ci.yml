@@ -53,6 +53,11 @@ jobs:
   validate:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    # D155: the deterministic-artifact gate inside `make validate` keeps what it regenerated when
+    # it refuses, under the directory the last step uploads. Without this a refusal there left
+    # only the size of the difference in the log (D150). It changes no verdict.
+    env:
+      VERNIER_KEEP_DRIFT: ci-provenance/drift
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
