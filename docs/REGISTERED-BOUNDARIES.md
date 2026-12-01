@@ -28,6 +28,7 @@ Evidence locked with them:
 |---|---|---|---|---|
 | `data/cluster_posthoc.json` | post hoc | `status: "post_hoc"` | D091 | `scripts/cluster_posthoc.py` |
 | `data/net_overcall_posthoc.json` | post hoc | `status: "post_hoc"` | D103 | `scripts/net_overcall_posthoc.py` |
+| `data/rater_review_sensitivity_posthoc.json` | post hoc | `status: "post_hoc"` | D140 | `scripts/rater_review_sensitivity_posthoc.py` |
 | `data/ppi_coverage_posthoc.json` | post hoc | `status: "post_hoc"` | D113 | `scripts/ppi_coverage_posthoc.py` |
 | `data/ppi_coverage_profile_posthoc.json` | post hoc | `status: "post_hoc"` | D133 | `scripts/ppi_coverage_profile_posthoc.py` |
 | `data/margin_exploratory.json` | post hoc | `estimand: "exploratory"` | D079 | `scripts/margin_analysis.py` |
@@ -178,6 +179,46 @@ None of these is a verdict, and none is the registered rule. They are printed so
 | `data/net_overcall_posthoc.json#judges.qwen3-vl.sensitivity.second_batch_60.manipulation.net_overcall_significant` | error direction | false |
 | `data/net_overcall_posthoc.json#judges.qwen3-vl.sensitivity.excluding_le_2s.hand_ge1.net_overcall_significant` | error direction | true |
 | `data/net_overcall_posthoc.json#judges.qwen3-vl.sensitivity.excluding_le_2s.manipulation.net_overcall_significant` | error direction | true |
+| `data/rater_review_sensitivity_posthoc.json#judges.gemini-2.5-flash.review_substituted.overall.hand_ge1.primary.net_overcall_significant` | error direction | true |
+| `data/rater_review_sensitivity_posthoc.json#judges.gemini-2.5-flash.review_substituted.overall.hand_ge1.review_substituted.net_overcall_significant` | error direction | true |
+| `data/rater_review_sensitivity_posthoc.json#judges.gemini-2.5-flash.review_substituted.overall.manipulation.primary.net_overcall_significant` | error direction | false |
+| `data/rater_review_sensitivity_posthoc.json#judges.gemini-2.5-flash.review_substituted.overall.manipulation.review_substituted.net_overcall_significant` | error direction | false |
+| `data/rater_review_sensitivity_posthoc.json#judges.gemini-2.5-flash.review_substituted.egocentric-10k.hand_ge1.primary.net_overcall_significant` | error direction | false |
+| `data/rater_review_sensitivity_posthoc.json#judges.gemini-2.5-flash.review_substituted.egocentric-10k.hand_ge1.review_substituted.net_overcall_significant` | error direction | false |
+| `data/rater_review_sensitivity_posthoc.json#judges.gemini-2.5-flash.review_substituted.egocentric-10k.manipulation.primary.net_overcall_significant` | error direction | false |
+| `data/rater_review_sensitivity_posthoc.json#judges.gemini-2.5-flash.review_substituted.egocentric-10k.manipulation.review_substituted.net_overcall_significant` | error direction | false |
+| `data/rater_review_sensitivity_posthoc.json#judges.gemini-2.5-flash.review_substituted.epic-kitchens-100.hand_ge1.primary.net_overcall_significant` | error direction | false |
+| `data/rater_review_sensitivity_posthoc.json#judges.gemini-2.5-flash.review_substituted.epic-kitchens-100.hand_ge1.review_substituted.net_overcall_significant` | error direction | false |
+| `data/rater_review_sensitivity_posthoc.json#judges.gemini-2.5-flash.review_substituted.epic-kitchens-100.manipulation.primary.net_overcall_significant` | error direction | false |
+| `data/rater_review_sensitivity_posthoc.json#judges.gemini-2.5-flash.review_substituted.epic-kitchens-100.manipulation.review_substituted.net_overcall_significant` | error direction | false |
+| `data/rater_review_sensitivity_posthoc.json#judges.gemini-2.5-flash.review_substituted.ego4d.hand_ge1.primary.net_overcall_significant` | error direction | false |
+| `data/rater_review_sensitivity_posthoc.json#judges.gemini-2.5-flash.review_substituted.ego4d.hand_ge1.review_substituted.net_overcall_significant` | error direction | false |
+| `data/rater_review_sensitivity_posthoc.json#judges.gemini-2.5-flash.review_substituted.ego4d.manipulation.primary.net_overcall_significant` | error direction | false |
+| `data/rater_review_sensitivity_posthoc.json#judges.gemini-2.5-flash.review_substituted.ego4d.manipulation.review_substituted.net_overcall_significant` | error direction | false |
+| `data/rater_review_sensitivity_posthoc.json#judges.gemini-2.5-flash.review_substituted.first_batch_93.hand_ge1.primary.net_overcall_significant` | error direction | true |
+| `data/rater_review_sensitivity_posthoc.json#judges.gemini-2.5-flash.review_substituted.first_batch_93.hand_ge1.review_substituted.net_overcall_significant` | error direction | true |
+| `data/rater_review_sensitivity_posthoc.json#judges.gemini-2.5-flash.review_substituted.first_batch_93.manipulation.primary.net_overcall_significant` | error direction | true |
+| `data/rater_review_sensitivity_posthoc.json#judges.gemini-2.5-flash.review_substituted.first_batch_93.manipulation.review_substituted.net_overcall_significant` | error direction | false |
+| `data/rater_review_sensitivity_posthoc.json#judges.qwen3-vl.review_substituted.overall.hand_ge1.primary.net_overcall_significant` | error direction | true |
+| `data/rater_review_sensitivity_posthoc.json#judges.qwen3-vl.review_substituted.overall.hand_ge1.review_substituted.net_overcall_significant` | error direction | true |
+| `data/rater_review_sensitivity_posthoc.json#judges.qwen3-vl.review_substituted.overall.manipulation.primary.net_overcall_significant` | error direction | true |
+| `data/rater_review_sensitivity_posthoc.json#judges.qwen3-vl.review_substituted.overall.manipulation.review_substituted.net_overcall_significant` | error direction | false |
+| `data/rater_review_sensitivity_posthoc.json#judges.qwen3-vl.review_substituted.egocentric-10k.hand_ge1.primary.net_overcall_significant` | error direction | false |
+| `data/rater_review_sensitivity_posthoc.json#judges.qwen3-vl.review_substituted.egocentric-10k.hand_ge1.review_substituted.net_overcall_significant` | error direction | false |
+| `data/rater_review_sensitivity_posthoc.json#judges.qwen3-vl.review_substituted.egocentric-10k.manipulation.primary.net_overcall_significant` | error direction | false |
+| `data/rater_review_sensitivity_posthoc.json#judges.qwen3-vl.review_substituted.egocentric-10k.manipulation.review_substituted.net_overcall_significant` | error direction | false |
+| `data/rater_review_sensitivity_posthoc.json#judges.qwen3-vl.review_substituted.epic-kitchens-100.hand_ge1.primary.net_overcall_significant` | error direction | false |
+| `data/rater_review_sensitivity_posthoc.json#judges.qwen3-vl.review_substituted.epic-kitchens-100.hand_ge1.review_substituted.net_overcall_significant` | error direction | false |
+| `data/rater_review_sensitivity_posthoc.json#judges.qwen3-vl.review_substituted.epic-kitchens-100.manipulation.primary.net_overcall_significant` | error direction | false |
+| `data/rater_review_sensitivity_posthoc.json#judges.qwen3-vl.review_substituted.epic-kitchens-100.manipulation.review_substituted.net_overcall_significant` | error direction | false |
+| `data/rater_review_sensitivity_posthoc.json#judges.qwen3-vl.review_substituted.ego4d.hand_ge1.primary.net_overcall_significant` | error direction | false |
+| `data/rater_review_sensitivity_posthoc.json#judges.qwen3-vl.review_substituted.ego4d.hand_ge1.review_substituted.net_overcall_significant` | error direction | false |
+| `data/rater_review_sensitivity_posthoc.json#judges.qwen3-vl.review_substituted.ego4d.manipulation.primary.net_overcall_significant` | error direction | false |
+| `data/rater_review_sensitivity_posthoc.json#judges.qwen3-vl.review_substituted.ego4d.manipulation.review_substituted.net_overcall_significant` | error direction | false |
+| `data/rater_review_sensitivity_posthoc.json#judges.qwen3-vl.review_substituted.first_batch_93.hand_ge1.primary.net_overcall_significant` | error direction | false |
+| `data/rater_review_sensitivity_posthoc.json#judges.qwen3-vl.review_substituted.first_batch_93.hand_ge1.review_substituted.net_overcall_significant` | error direction | true |
+| `data/rater_review_sensitivity_posthoc.json#judges.qwen3-vl.review_substituted.first_batch_93.manipulation.primary.net_overcall_significant` | error direction | true |
+| `data/rater_review_sensitivity_posthoc.json#judges.qwen3-vl.review_substituted.first_batch_93.manipulation.review_substituted.net_overcall_significant` | error direction | true |
 | `data/ppi_coverage_posthoc.json#gold_only_exact.comparisons.egocentric-10k_minus_epic-kitchens-100.hand_count.rejects_equal_rates` | corpus difference | false |
 | `data/ppi_coverage_posthoc.json#gold_only_exact.comparisons.egocentric-10k_minus_epic-kitchens-100.manipulation.rejects_equal_rates` | corpus difference | false |
 | `data/ppi_coverage_posthoc.json#gold_only_exact.comparisons.egocentric-10k_minus_ego4d.hand_count.rejects_equal_rates` | corpus difference | true |
