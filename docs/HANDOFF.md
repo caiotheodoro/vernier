@@ -97,8 +97,15 @@ current.
 - **D113 (2026-11-30): the gold-corrected intervals undercover at these gold sizes.** A post hoc
   simulation (`data/ppi_coverage_posthoc.json`, `make ppi-coverage`, paper Table `tab:coverage`)
   finds the nominal intervals contain the truth less often than stated, single-corpus prevalences
-  worst and erring high. No printed interval was replaced and no margin reading changes under the
-  calibrated widening. A registered small-sample interval method is the open follow-up.
+  worst and erring high. No printed interval was replaced. A registered small-sample interval
+  method is the open follow-up.
+- **D118 (2026-11-30): D113's range was the favourable side.** A fourth population with fewer
+  judge errors than observed lowers the vendor arm's simulated coverage well below D113's
+  figures; the calibrated multiplier depends on the populations it is tuned on and, tuned over
+  all four, changes one margin reading, so it is no longer offered as a repair. The Ego4D leads
+  now rest on a judge-free exact test on the gold frames (`gold_only_exact` in the same
+  artifact); the EPIC-KITCHENS-100 leads stay unresolved. The registered follow-up has to show
+  coverage in a fewer-errors population, not only near the observed tables.
 - **CI runs on `hillclimb/**` pushes without a pull request (D110), and two gates were red in
   the runs observed before integration.** `docs/CI-RUNS.md` has the runs of the worker
   branch. (1) The `history` job refused the fixture blob that only

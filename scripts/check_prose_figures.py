@@ -128,7 +128,8 @@ _STATS = "space/public/data/stats.json"
 _NET = "data/net_overcall_posthoc.json"
 _NG = "judges.gemini-2.5-flash"
 _COV = "data/ppi_coverage_posthoc.json"
-_CV_EPIC = "margins.vendor_full_arm.egocentric-10k_minus_epic-kitchens-100"
+_CV_THREE = "summary.d113_three_populations"
+_CV_EXACT = "gold_only_exact.comparisons.egocentric-10k_minus_ego4d"
 _CV_EGO4D = "margins.vendor_full_arm.egocentric-10k_minus_ego4d"
 _CV_EGO = "prevalence.vendor_full_arm.egocentric-10k"
 _NQ = "judges.qwen3-vl"
@@ -347,7 +348,8 @@ _MACRO_PINS: tuple[tuple[str, str, str, str], ...] = (
     ("NetGemSecondManipUnder", _NET, f"{_NG}.sensitivity.second_batch_60.manipulation.under", "raw_int"),
     ("NetQwenSecondManipOver", _NET, f"{_NQ}.sensitivity.second_batch_60.manipulation.over", "raw_int"),
     ("NetQwenSecondManipUnder", _NET, f"{_NQ}.sensitivity.second_batch_60.manipulation.under", "raw_int"),
-    # D113: simulated coverage of the nominal 95% PPI++ intervals, from its own artifact.
+    # D113: simulated coverage of the nominal 95% PPI++ intervals, from its own artifact. Since
+    # D118 the unqualified figures are over four populations; `...Three` are D113's three.
     ("CovReplicates", _COV, "replicates", "int_tex"),
     ("CovPrevMin", _COV, "summary.prevalence_min_coverage", "pct1"),
     ("CovPrevMax", _COV, "summary.prevalence_max_coverage", "pct1"),
@@ -361,12 +363,21 @@ _MACRO_PINS: tuple[tuple[str, str, str, str], ...] = (
     ("CovEgoManipMin", _COV, f"{_CV_EGO}.manipulation.min_coverage", "pct1"),
     ("CovWiden", _COV, "summary.margin_max_widening_factor", "ratio2"),
     ("CovMarginCells", _COV, "summary.n_margin_cells", "raw_int"),
-    ("CovEpicManipLo", _COV, f"{_CV_EPIC}.manipulation.calibrated.ci_pp.lo", "signed_pp2"),
-    ("CovEpicManipHi", _COV, f"{_CV_EPIC}.manipulation.calibrated.ci_pp.hi", "signed_pp2"),
-    ("CovEpicHandLo", _COV, f"{_CV_EPIC}.hand_count.calibrated.ci_pp.lo", "signed_pp2"),
-    ("CovEpicHandHi", _COV, f"{_CV_EPIC}.hand_count.calibrated.ci_pp.hi", "signed_pp2"),
-    ("CovEgoFourDHandLo", _COV, f"{_CV_EGO4D}.hand_count.calibrated.ci_pp.lo", "signed_pp2"),
-    ("CovEgoFourDManipLo", _COV, f"{_CV_EGO4D}.manipulation.calibrated.ci_pp.lo", "signed_pp2"),
+    # D118: the fourth population, the tuned multiplier's instability, the judge-free exact
+    # test and the overdispersed unlabelled count.
+    ("CovPrevMinThree", _COV, f"{_CV_THREE}.prevalence_min_coverage", "pct1"),
+    ("CovMarginMinThree", _COV, f"{_CV_THREE}.margin_min_coverage", "pct1"),
+    ("CovWidenThree", _COV, f"{_CV_THREE}.margin_max_widening_factor", "ratio2"),
+    ("CovThreeCalLower", _COV, f"{_CV_THREE}.calibrated_min_coverage_in_lower_bound", "pct1"),
+    ("CovReadingsChanged", _COV, "summary.n_margin_readings_changed_calibrated", "raw_int"),
+    ("CovEgoFourDHandDist", _COV, f"{_CV_EGO4D}.hand_count.distance_from_zero_in_se", "ratio2"),
+    ("CovEgoFourDHandCrit", _COV, f"{_CV_EGO4D}.hand_count.calibrated.critical_value", "ratio2"),
+    ("CovExactHandP", _COV, f"{_CV_EXACT}.hand_count.holm_adjusted_p", "ratio3"),
+    ("CovExactManipP", _COV, f"{_CV_EXACT}.manipulation.holm_adjusted_p", "ratio3"),
+    ("CovExactTests", _COV, "summary.gold_only_exact_n_tests", "raw_int"),
+    ("CovDepMarginDrop", _COV, "dependence.by_scenario.plug_in.margin_max_coverage_drop", "pct1"),
+    ("CovDepPrevDrop", _COV, "dependence.by_scenario.plug_in.prevalence_max_coverage_drop", "pct1"),
+    ("CovDepMin", _COV, "summary.dependence_min_coverage", "pct1"),
 )
 
 # Macros the paper uses that are not one artifact field. Each names what does check it.

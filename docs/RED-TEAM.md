@@ -240,11 +240,20 @@ truth less often than its label says overstates what the audit knows, and the pa
 of the vendor's margin is a reading of those intervals.
 
 **Answer, measured and not repaired.** `data/ppi_coverage_posthoc.json` (`make ppi-coverage`,
-`docs/DECISIONS.md` D113) simulates the estimator at the sizes held. The attack lands: the
-intervals undercover, single-corpus prevalences worst, and a prevalence interval errs above the
-truth far more often than below, which for the vendor arm is the vendor's favour. Margins
-undercover less, and widening them to restore the level in the least favourable simulated
-population changes no reading. The printed intervals are unchanged and are now described as
-undercovering. Still open: the simulation covers three populations near the observed tables,
-not all; no corrected interval is offered for a prevalence; clustering and rater error are
-outside it.
+`docs/DECISIONS.md` D113, extended by D118) simulates the estimator at the sizes held. The
+attack lands: the intervals undercover, single-corpus prevalences worst, and a prevalence
+interval errs above the truth far more often than below, which for the vendor arm is the
+vendor's favour. The printed intervals are unchanged and are described as undercovering.
+
+**The first answer was itself attacked (D118).** D113 simulated three populations, all with the
+observed judge error rates or more, and reported the range over them. The unfavourable side
+for this kind of interval is fewer errors than observed. A fourth population on that side
+lowers the vendor arm's coverage far below D113's range. D113 also said that widening each
+margin to restore the level "changes no reading"; with the multiplier tuned over all four
+populations one reading changes, so the multiplier is withdrawn as a repair and kept only to
+show how much it moves. The leads over Ego4D are now supported by Fisher's exact test on the
+gold frames alone, which needs neither the judge nor the interval; the leads over
+EPIC-KITCHENS-100 stay unresolved under it too. Overdispersing the unlabelled judge count by
+the committed design effects lowers coverage further. Still open: four populations are not
+all, and the fourth is not the worst on its side; no corrected interval is offered; gold-frame
+clustering and rater error are outside the simulation.
