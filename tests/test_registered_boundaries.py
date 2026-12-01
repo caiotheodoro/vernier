@@ -160,9 +160,10 @@ def _replace(rel: str, old: str, new: str) -> Callable[[Path], None]:
 
 
 def _drop_lines(rel: str, needle: str) -> Callable[[Path], None]:
-    return lambda root: (root / rel).write_text(
-        "".join(line for line in (root / rel).read_text().splitlines(keepends=True) if needle not in line)
-    )
+    def apply(root: Path) -> None:
+        lines = (root / rel).read_text().splitlines(keepends=True)
+        (root / rel).write_text("".join(line for line in lines if needle not in line))
+    return apply
 
 
 # D130: what rules 1 to 6 let through. Each of these passed the gate as D121 left it.
