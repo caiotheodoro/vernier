@@ -1,0 +1,1159 @@
+{
+ "what": "One machine, the same inputs and library versions; each condition is a fresh process with the named environment variables added. The exact-test block of data/ppi_coverage_surface_posthoc.json is computed under D143's rule (scipy pmfs, a BLAS product, first strict maximum) and under D151's (the generator as committed), rounded as the file is, and compared with the first condition leaf by leaf. scripts/ppi_surface_kernel_experiment.py, D151. Not a gate.",
+ "observed_at": "2026-12-01T11:27:36Z",
+ "environment": {
+  "platform": "Linux-6.8.0-1060-aws-x86_64-with-glibc2.35",
+  "python": "3.11.18",
+  "cpu_model": "Intel(R) Xeon(R) Processor",
+  "logical_cpus": 8,
+  "flags_of_interest": {
+   "sse4_2": true,
+   "avx": true,
+   "avx2": true,
+   "fma": true,
+   "avx512f": false,
+   "avx512bw": false,
+   "avx512vl": false
+  },
+  "distributions": {
+   "numpy": "2.4.3",
+   "scipy": "1.17.1"
+  },
+  "github_actions": false,
+  "github_run_id": null,
+  "github_sha": null
+ },
+ "d143_commit": "b206979c030bd15bbad3f2b5db510eb17b4f40f9",
+ "full_artifact_built_per_condition": true,
+ "conditions_requested": [
+  "as_is",
+  "as_is_again",
+  "threads_1",
+  "threads_2",
+  "openblas_nehalem",
+  "openblas_sandybridge",
+  "openblas_haswell",
+  "openblas_zen",
+  "numpy_dispatch_off",
+  "all_lowered"
+ ],
+ "summary": {
+  "n_conditions": 10,
+  "n_conditions_failed": 0,
+  "d143_rule_distinct_outputs": 3,
+  "d143_rule_conditions_differing_from_first": [
+   "all_lowered",
+   "openblas_nehalem",
+   "openblas_sandybridge"
+  ],
+  "d143_rule_keys_differing": [
+   "common_rate_attaining_it"
+  ],
+  "d143_rule_largest_float_difference": 0.24,
+  "d143_rule_most_floats_differing": 15,
+  "d143_rule_every_difference_is_a_rate_and_its_mirror": true,
+  "d151_rule_distinct_outputs": 1,
+  "full_artifact_distinct_outputs": 1
+ },
+ "conditions": {
+  "as_is": {
+   "varies": "none",
+   "environment_added": {},
+   "blas_loaded": [
+    {
+     "internal_api": "openblas",
+     "version": "0.3.31.dev",
+     "architecture": "Haswell",
+     "num_threads": 8
+    },
+    {
+     "internal_api": "openblas",
+     "version": "0.3.30",
+     "architecture": "Haswell",
+     "num_threads": 8
+    }
+   ],
+   "d143_rule": {
+    "sha256": "c6c623c810e377edf2cc13b82cbafe5ce580e820d82aab4dffb7ea1c34ea9a57",
+    "identical_to_first_condition": true,
+    "difference_from_first_condition": {
+     "values_compared": 2378,
+     "paths_on_one_side_only": 0,
+     "values_differing": 0,
+     "floats_differing": 0,
+     "largest_float_difference": null,
+     "keys_differing": [],
+     "every_differing_pair_is_a_rate_and_its_mirror": null,
+     "differing": []
+    },
+    "margins": {
+     "what": "relative gap between the largest tail probability over the common rate and the others, as D143's arithmetic computed them here: the mirror-image rate (a tie on paper) and every other rate",
+     "n_maxima_with_a_mirror_rate": 93,
+     "largest_gap_to_the_mirror_rate": 3.41239371e-14,
+     "n_mirror_rates_exactly_equal": 20,
+     "n_mirror_rates_strictly_below": 73,
+     "n_mirror_rates_strictly_above": 0,
+     "smallest_gap_to_any_other_rate": 2.412253234e-06
+    },
+    "difference_from_the_file_d143_committed": {
+     "values_compared": 2378,
+     "paths_on_one_side_only": 0,
+     "values_differing": 0,
+     "floats_differing": 0,
+     "largest_float_difference": null,
+     "keys_differing": [],
+     "every_differing_pair_is_a_rate_and_its_mirror": null,
+     "differing": []
+    }
+   },
+   "d151_rule": {
+    "sha256": "b3da4ac7f6a35b4cbcf5204657d4f2b6a74d459453cc12a5b7bdb3e9a9fdacc1",
+    "identical_to_first_condition": true,
+    "difference_from_first_condition": {
+     "values_compared": 2824,
+     "paths_on_one_side_only": 0,
+     "values_differing": 0,
+     "floats_differing": 0,
+     "largest_float_difference": null,
+     "keys_differing": [],
+     "every_differing_pair_is_a_rate_and_its_mirror": null,
+     "differing": []
+    },
+    "equals_committed_artifact_block": true
+   },
+   "full_artifact_sha256": "b5f71994f198355f9707a2af88c08b50680a0f3ea5d9025712ba07ecef3c4e16",
+   "full_artifact_identical_to_first_condition": true,
+   "full_artifact_equals_committed": true
+  },
+  "as_is_again": {
+   "varies": "none",
+   "environment_added": {},
+   "blas_loaded": [
+    {
+     "internal_api": "openblas",
+     "version": "0.3.31.dev",
+     "architecture": "Haswell",
+     "num_threads": 8
+    },
+    {
+     "internal_api": "openblas",
+     "version": "0.3.30",
+     "architecture": "Haswell",
+     "num_threads": 8
+    }
+   ],
+   "d143_rule": {
+    "sha256": "c6c623c810e377edf2cc13b82cbafe5ce580e820d82aab4dffb7ea1c34ea9a57",
+    "identical_to_first_condition": true,
+    "difference_from_first_condition": {
+     "values_compared": 2378,
+     "paths_on_one_side_only": 0,
+     "values_differing": 0,
+     "floats_differing": 0,
+     "largest_float_difference": null,
+     "keys_differing": [],
+     "every_differing_pair_is_a_rate_and_its_mirror": null,
+     "differing": []
+    },
+    "margins": {
+     "what": "relative gap between the largest tail probability over the common rate and the others, as D143's arithmetic computed them here: the mirror-image rate (a tie on paper) and every other rate",
+     "n_maxima_with_a_mirror_rate": 93,
+     "largest_gap_to_the_mirror_rate": 3.41239371e-14,
+     "n_mirror_rates_exactly_equal": 20,
+     "n_mirror_rates_strictly_below": 73,
+     "n_mirror_rates_strictly_above": 0,
+     "smallest_gap_to_any_other_rate": 2.412253234e-06
+    },
+    "difference_from_the_file_d143_committed": {
+     "values_compared": 2378,
+     "paths_on_one_side_only": 0,
+     "values_differing": 0,
+     "floats_differing": 0,
+     "largest_float_difference": null,
+     "keys_differing": [],
+     "every_differing_pair_is_a_rate_and_its_mirror": null,
+     "differing": []
+    }
+   },
+   "d151_rule": {
+    "sha256": "b3da4ac7f6a35b4cbcf5204657d4f2b6a74d459453cc12a5b7bdb3e9a9fdacc1",
+    "identical_to_first_condition": true,
+    "difference_from_first_condition": {
+     "values_compared": 2824,
+     "paths_on_one_side_only": 0,
+     "values_differing": 0,
+     "floats_differing": 0,
+     "largest_float_difference": null,
+     "keys_differing": [],
+     "every_differing_pair_is_a_rate_and_its_mirror": null,
+     "differing": []
+    },
+    "equals_committed_artifact_block": true
+   },
+   "full_artifact_sha256": "b5f71994f198355f9707a2af88c08b50680a0f3ea5d9025712ba07ecef3c4e16",
+   "full_artifact_identical_to_first_condition": true,
+   "full_artifact_equals_committed": true
+  },
+  "threads_1": {
+   "varies": "threads",
+   "environment_added": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+   },
+   "blas_loaded": [
+    {
+     "internal_api": "openblas",
+     "version": "0.3.31.dev",
+     "architecture": "Haswell",
+     "num_threads": 1
+    },
+    {
+     "internal_api": "openblas",
+     "version": "0.3.30",
+     "architecture": "Haswell",
+     "num_threads": 1
+    }
+   ],
+   "d143_rule": {
+    "sha256": "c6c623c810e377edf2cc13b82cbafe5ce580e820d82aab4dffb7ea1c34ea9a57",
+    "identical_to_first_condition": true,
+    "difference_from_first_condition": {
+     "values_compared": 2378,
+     "paths_on_one_side_only": 0,
+     "values_differing": 0,
+     "floats_differing": 0,
+     "largest_float_difference": null,
+     "keys_differing": [],
+     "every_differing_pair_is_a_rate_and_its_mirror": null,
+     "differing": []
+    },
+    "margins": {
+     "what": "relative gap between the largest tail probability over the common rate and the others, as D143's arithmetic computed them here: the mirror-image rate (a tie on paper) and every other rate",
+     "n_maxima_with_a_mirror_rate": 93,
+     "largest_gap_to_the_mirror_rate": 3.41239371e-14,
+     "n_mirror_rates_exactly_equal": 20,
+     "n_mirror_rates_strictly_below": 73,
+     "n_mirror_rates_strictly_above": 0,
+     "smallest_gap_to_any_other_rate": 2.412253234e-06
+    },
+    "difference_from_the_file_d143_committed": {
+     "values_compared": 2378,
+     "paths_on_one_side_only": 0,
+     "values_differing": 0,
+     "floats_differing": 0,
+     "largest_float_difference": null,
+     "keys_differing": [],
+     "every_differing_pair_is_a_rate_and_its_mirror": null,
+     "differing": []
+    }
+   },
+   "d151_rule": {
+    "sha256": "b3da4ac7f6a35b4cbcf5204657d4f2b6a74d459453cc12a5b7bdb3e9a9fdacc1",
+    "identical_to_first_condition": true,
+    "difference_from_first_condition": {
+     "values_compared": 2824,
+     "paths_on_one_side_only": 0,
+     "values_differing": 0,
+     "floats_differing": 0,
+     "largest_float_difference": null,
+     "keys_differing": [],
+     "every_differing_pair_is_a_rate_and_its_mirror": null,
+     "differing": []
+    },
+    "equals_committed_artifact_block": true
+   },
+   "full_artifact_sha256": "b5f71994f198355f9707a2af88c08b50680a0f3ea5d9025712ba07ecef3c4e16",
+   "full_artifact_identical_to_first_condition": true,
+   "full_artifact_equals_committed": true
+  },
+  "threads_2": {
+   "varies": "threads",
+   "environment_added": {
+    "OPENBLAS_NUM_THREADS": "2",
+    "OMP_NUM_THREADS": "2"
+   },
+   "blas_loaded": [
+    {
+     "internal_api": "openblas",
+     "version": "0.3.31.dev",
+     "architecture": "Haswell",
+     "num_threads": 2
+    },
+    {
+     "internal_api": "openblas",
+     "version": "0.3.30",
+     "architecture": "Haswell",
+     "num_threads": 2
+    }
+   ],
+   "d143_rule": {
+    "sha256": "c6c623c810e377edf2cc13b82cbafe5ce580e820d82aab4dffb7ea1c34ea9a57",
+    "identical_to_first_condition": true,
+    "difference_from_first_condition": {
+     "values_compared": 2378,
+     "paths_on_one_side_only": 0,
+     "values_differing": 0,
+     "floats_differing": 0,
+     "largest_float_difference": null,
+     "keys_differing": [],
+     "every_differing_pair_is_a_rate_and_its_mirror": null,
+     "differing": []
+    },
+    "margins": {
+     "what": "relative gap between the largest tail probability over the common rate and the others, as D143's arithmetic computed them here: the mirror-image rate (a tie on paper) and every other rate",
+     "n_maxima_with_a_mirror_rate": 93,
+     "largest_gap_to_the_mirror_rate": 3.41239371e-14,
+     "n_mirror_rates_exactly_equal": 20,
+     "n_mirror_rates_strictly_below": 73,
+     "n_mirror_rates_strictly_above": 0,
+     "smallest_gap_to_any_other_rate": 2.412253234e-06
+    },
+    "difference_from_the_file_d143_committed": {
+     "values_compared": 2378,
+     "paths_on_one_side_only": 0,
+     "values_differing": 0,
+     "floats_differing": 0,
+     "largest_float_difference": null,
+     "keys_differing": [],
+     "every_differing_pair_is_a_rate_and_its_mirror": null,
+     "differing": []
+    }
+   },
+   "d151_rule": {
+    "sha256": "b3da4ac7f6a35b4cbcf5204657d4f2b6a74d459453cc12a5b7bdb3e9a9fdacc1",
+    "identical_to_first_condition": true,
+    "difference_from_first_condition": {
+     "values_compared": 2824,
+     "paths_on_one_side_only": 0,
+     "values_differing": 0,
+     "floats_differing": 0,
+     "largest_float_difference": null,
+     "keys_differing": [],
+     "every_differing_pair_is_a_rate_and_its_mirror": null,
+     "differing": []
+    },
+    "equals_committed_artifact_block": true
+   },
+   "full_artifact_sha256": "b5f71994f198355f9707a2af88c08b50680a0f3ea5d9025712ba07ecef3c4e16",
+   "full_artifact_identical_to_first_condition": true,
+   "full_artifact_equals_committed": true
+  },
+  "openblas_nehalem": {
+   "varies": "blas_kernel",
+   "environment_added": {
+    "OPENBLAS_CORETYPE": "Nehalem"
+   },
+   "blas_loaded": [
+    {
+     "internal_api": "openblas",
+     "version": "0.3.31.dev",
+     "architecture": "Nehalem",
+     "num_threads": 8
+    },
+    {
+     "internal_api": "openblas",
+     "version": "0.3.30",
+     "architecture": "Nehalem",
+     "num_threads": 8
+    }
+   ],
+   "d143_rule": {
+    "sha256": "735b6bfa40c3c9fb0e4a040485c8e26318409301db384cee89f21ed6c2ead55b",
+    "identical_to_first_condition": false,
+    "difference_from_first_condition": {
+     "values_compared": 2378,
+     "paths_on_one_side_only": 0,
+     "values_differing": 11,
+     "floats_differing": 11,
+     "largest_float_difference": 0.24,
+     "keys_differing": [
+      "common_rate_attaining_it"
+     ],
+     "every_differing_pair_is_a_rate_and_its_mirror": true,
+     "differing": [
+      {
+       "path": "$.common.by_design_effect[11].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.39,
+       "here": 0.61
+      },
+      {
+       "path": "$.common.by_design_effect[12].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.61,
+       "here": 0.39
+      },
+      {
+       "path": "$.common.by_design_effect[15].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.39,
+       "here": 0.61
+      },
+      {
+       "path": "$.common.by_design_effect[16].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.39,
+       "here": 0.61
+      },
+      {
+       "path": "$.common.by_design_effect[20].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.61,
+       "here": 0.39
+      },
+      {
+       "path": "$.common.by_design_effect[25].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.39,
+       "here": 0.61
+      },
+      {
+       "path": "$.common.by_design_effect[34].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.4,
+       "here": 0.6
+      },
+      {
+       "path": "$.common.by_design_effect[35].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.4,
+       "here": 0.6
+      },
+      {
+       "path": "$.common.by_design_effect[8].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.39,
+       "here": 0.61
+      },
+      {
+       "path": "$.right_only.by_design_effect[15].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.62,
+       "here": 0.38
+      },
+      {
+       "path": "$.right_only.by_design_effect[33].tests.egocentric-10k_minus_ego4d:hand_count.common_rate_attaining_it",
+       "reference": 0.57,
+       "here": 0.43
+      }
+     ]
+    },
+    "margins": {
+     "what": "relative gap between the largest tail probability over the common rate and the others, as D143's arithmetic computed them here: the mirror-image rate (a tie on paper) and every other rate",
+     "n_maxima_with_a_mirror_rate": 93,
+     "largest_gap_to_the_mirror_rate": 3.41239371e-14,
+     "n_mirror_rates_exactly_equal": 20,
+     "n_mirror_rates_strictly_below": 73,
+     "n_mirror_rates_strictly_above": 0,
+     "smallest_gap_to_any_other_rate": 2.412253234e-06
+    },
+    "difference_from_the_file_d143_committed": {
+     "values_compared": 2378,
+     "paths_on_one_side_only": 0,
+     "values_differing": 11,
+     "floats_differing": 11,
+     "largest_float_difference": 0.24,
+     "keys_differing": [
+      "common_rate_attaining_it"
+     ],
+     "every_differing_pair_is_a_rate_and_its_mirror": true,
+     "differing": [
+      {
+       "path": "$.common.by_design_effect[11].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.39,
+       "here": 0.61
+      },
+      {
+       "path": "$.common.by_design_effect[12].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.61,
+       "here": 0.39
+      },
+      {
+       "path": "$.common.by_design_effect[15].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.39,
+       "here": 0.61
+      },
+      {
+       "path": "$.common.by_design_effect[16].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.39,
+       "here": 0.61
+      },
+      {
+       "path": "$.common.by_design_effect[20].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.61,
+       "here": 0.39
+      },
+      {
+       "path": "$.common.by_design_effect[25].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.39,
+       "here": 0.61
+      },
+      {
+       "path": "$.common.by_design_effect[34].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.4,
+       "here": 0.6
+      },
+      {
+       "path": "$.common.by_design_effect[35].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.4,
+       "here": 0.6
+      },
+      {
+       "path": "$.common.by_design_effect[8].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.39,
+       "here": 0.61
+      },
+      {
+       "path": "$.right_only.by_design_effect[15].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.62,
+       "here": 0.38
+      },
+      {
+       "path": "$.right_only.by_design_effect[33].tests.egocentric-10k_minus_ego4d:hand_count.common_rate_attaining_it",
+       "reference": 0.57,
+       "here": 0.43
+      }
+     ]
+    }
+   },
+   "d151_rule": {
+    "sha256": "b3da4ac7f6a35b4cbcf5204657d4f2b6a74d459453cc12a5b7bdb3e9a9fdacc1",
+    "identical_to_first_condition": true,
+    "difference_from_first_condition": {
+     "values_compared": 2824,
+     "paths_on_one_side_only": 0,
+     "values_differing": 0,
+     "floats_differing": 0,
+     "largest_float_difference": null,
+     "keys_differing": [],
+     "every_differing_pair_is_a_rate_and_its_mirror": null,
+     "differing": []
+    },
+    "equals_committed_artifact_block": true
+   },
+   "full_artifact_sha256": "b5f71994f198355f9707a2af88c08b50680a0f3ea5d9025712ba07ecef3c4e16",
+   "full_artifact_identical_to_first_condition": true,
+   "full_artifact_equals_committed": true
+  },
+  "openblas_sandybridge": {
+   "varies": "blas_kernel",
+   "environment_added": {
+    "OPENBLAS_CORETYPE": "Sandybridge"
+   },
+   "blas_loaded": [
+    {
+     "internal_api": "openblas",
+     "version": "0.3.31.dev",
+     "architecture": "Sandybridge",
+     "num_threads": 8
+    },
+    {
+     "internal_api": "openblas",
+     "version": "0.3.30",
+     "architecture": "Sandybridge",
+     "num_threads": 8
+    }
+   ],
+   "d143_rule": {
+    "sha256": "e23e73bfec525ad30abc8b9accdfdd51b2d6e13e3cdbc2a0109e74a9a2d9acdf",
+    "identical_to_first_condition": false,
+    "difference_from_first_condition": {
+     "values_compared": 2378,
+     "paths_on_one_side_only": 0,
+     "values_differing": 15,
+     "floats_differing": 15,
+     "largest_float_difference": 0.24,
+     "keys_differing": [
+      "common_rate_attaining_it"
+     ],
+     "every_differing_pair_is_a_rate_and_its_mirror": true,
+     "differing": [
+      {
+       "path": "$.common.by_design_effect[10].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.61,
+       "here": 0.39
+      },
+      {
+       "path": "$.common.by_design_effect[11].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.39,
+       "here": 0.61
+      },
+      {
+       "path": "$.common.by_design_effect[15].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.39,
+       "here": 0.61
+      },
+      {
+       "path": "$.common.by_design_effect[25].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.39,
+       "here": 0.61
+      },
+      {
+       "path": "$.common.by_design_effect[29].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.39,
+       "here": 0.61
+      },
+      {
+       "path": "$.common.by_design_effect[2].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.4,
+       "here": 0.6
+      },
+      {
+       "path": "$.common.by_design_effect[34].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.4,
+       "here": 0.6
+      },
+      {
+       "path": "$.common.by_design_effect[35].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.4,
+       "here": 0.6
+      },
+      {
+       "path": "$.common.by_design_effect[4].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.39,
+       "here": 0.61
+      },
+      {
+       "path": "$.right_only.by_design_effect[12].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.38,
+       "here": 0.62
+      },
+      {
+       "path": "$.right_only.by_design_effect[1].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.6,
+       "here": 0.4
+      },
+      {
+       "path": "$.right_only.by_design_effect[20].tests.egocentric-10k_minus_ego4d:hand_count.common_rate_attaining_it",
+       "reference": 0.45,
+       "here": 0.55
+      },
+      {
+       "path": "$.right_only.by_design_effect[24].tests.egocentric-10k_minus_ego4d:hand_count.common_rate_attaining_it",
+       "reference": 0.44,
+       "here": 0.56
+      },
+      {
+       "path": "$.right_only.by_design_effect[33].tests.egocentric-10k_minus_ego4d:hand_count.common_rate_attaining_it",
+       "reference": 0.57,
+       "here": 0.43
+      },
+      {
+       "path": "$.right_only.by_design_effect[4].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.39,
+       "here": 0.61
+      }
+     ]
+    },
+    "margins": {
+     "what": "relative gap between the largest tail probability over the common rate and the others, as D143's arithmetic computed them here: the mirror-image rate (a tie on paper) and every other rate",
+     "n_maxima_with_a_mirror_rate": 93,
+     "largest_gap_to_the_mirror_rate": 3.396066467e-14,
+     "n_mirror_rates_exactly_equal": 17,
+     "n_mirror_rates_strictly_below": 76,
+     "n_mirror_rates_strictly_above": 0,
+     "smallest_gap_to_any_other_rate": 2.412253234e-06
+    },
+    "difference_from_the_file_d143_committed": {
+     "values_compared": 2378,
+     "paths_on_one_side_only": 0,
+     "values_differing": 15,
+     "floats_differing": 15,
+     "largest_float_difference": 0.24,
+     "keys_differing": [
+      "common_rate_attaining_it"
+     ],
+     "every_differing_pair_is_a_rate_and_its_mirror": true,
+     "differing": [
+      {
+       "path": "$.common.by_design_effect[10].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.61,
+       "here": 0.39
+      },
+      {
+       "path": "$.common.by_design_effect[11].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.39,
+       "here": 0.61
+      },
+      {
+       "path": "$.common.by_design_effect[15].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.39,
+       "here": 0.61
+      },
+      {
+       "path": "$.common.by_design_effect[25].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.39,
+       "here": 0.61
+      },
+      {
+       "path": "$.common.by_design_effect[29].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.39,
+       "here": 0.61
+      },
+      {
+       "path": "$.common.by_design_effect[2].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.4,
+       "here": 0.6
+      },
+      {
+       "path": "$.common.by_design_effect[34].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.4,
+       "here": 0.6
+      },
+      {
+       "path": "$.common.by_design_effect[35].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.4,
+       "here": 0.6
+      },
+      {
+       "path": "$.common.by_design_effect[4].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.39,
+       "here": 0.61
+      },
+      {
+       "path": "$.right_only.by_design_effect[12].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.38,
+       "here": 0.62
+      },
+      {
+       "path": "$.right_only.by_design_effect[1].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.6,
+       "here": 0.4
+      },
+      {
+       "path": "$.right_only.by_design_effect[20].tests.egocentric-10k_minus_ego4d:hand_count.common_rate_attaining_it",
+       "reference": 0.45,
+       "here": 0.55
+      },
+      {
+       "path": "$.right_only.by_design_effect[24].tests.egocentric-10k_minus_ego4d:hand_count.common_rate_attaining_it",
+       "reference": 0.44,
+       "here": 0.56
+      },
+      {
+       "path": "$.right_only.by_design_effect[33].tests.egocentric-10k_minus_ego4d:hand_count.common_rate_attaining_it",
+       "reference": 0.57,
+       "here": 0.43
+      },
+      {
+       "path": "$.right_only.by_design_effect[4].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.39,
+       "here": 0.61
+      }
+     ]
+    }
+   },
+   "d151_rule": {
+    "sha256": "b3da4ac7f6a35b4cbcf5204657d4f2b6a74d459453cc12a5b7bdb3e9a9fdacc1",
+    "identical_to_first_condition": true,
+    "difference_from_first_condition": {
+     "values_compared": 2824,
+     "paths_on_one_side_only": 0,
+     "values_differing": 0,
+     "floats_differing": 0,
+     "largest_float_difference": null,
+     "keys_differing": [],
+     "every_differing_pair_is_a_rate_and_its_mirror": null,
+     "differing": []
+    },
+    "equals_committed_artifact_block": true
+   },
+   "full_artifact_sha256": "b5f71994f198355f9707a2af88c08b50680a0f3ea5d9025712ba07ecef3c4e16",
+   "full_artifact_identical_to_first_condition": true,
+   "full_artifact_equals_committed": true
+  },
+  "openblas_haswell": {
+   "varies": "blas_kernel",
+   "environment_added": {
+    "OPENBLAS_CORETYPE": "Haswell"
+   },
+   "blas_loaded": [
+    {
+     "internal_api": "openblas",
+     "version": "0.3.31.dev",
+     "architecture": "Haswell",
+     "num_threads": 8
+    },
+    {
+     "internal_api": "openblas",
+     "version": "0.3.30",
+     "architecture": "Haswell",
+     "num_threads": 8
+    }
+   ],
+   "d143_rule": {
+    "sha256": "c6c623c810e377edf2cc13b82cbafe5ce580e820d82aab4dffb7ea1c34ea9a57",
+    "identical_to_first_condition": true,
+    "difference_from_first_condition": {
+     "values_compared": 2378,
+     "paths_on_one_side_only": 0,
+     "values_differing": 0,
+     "floats_differing": 0,
+     "largest_float_difference": null,
+     "keys_differing": [],
+     "every_differing_pair_is_a_rate_and_its_mirror": null,
+     "differing": []
+    },
+    "margins": {
+     "what": "relative gap between the largest tail probability over the common rate and the others, as D143's arithmetic computed them here: the mirror-image rate (a tie on paper) and every other rate",
+     "n_maxima_with_a_mirror_rate": 93,
+     "largest_gap_to_the_mirror_rate": 3.41239371e-14,
+     "n_mirror_rates_exactly_equal": 20,
+     "n_mirror_rates_strictly_below": 73,
+     "n_mirror_rates_strictly_above": 0,
+     "smallest_gap_to_any_other_rate": 2.412253234e-06
+    },
+    "difference_from_the_file_d143_committed": {
+     "values_compared": 2378,
+     "paths_on_one_side_only": 0,
+     "values_differing": 0,
+     "floats_differing": 0,
+     "largest_float_difference": null,
+     "keys_differing": [],
+     "every_differing_pair_is_a_rate_and_its_mirror": null,
+     "differing": []
+    }
+   },
+   "d151_rule": {
+    "sha256": "b3da4ac7f6a35b4cbcf5204657d4f2b6a74d459453cc12a5b7bdb3e9a9fdacc1",
+    "identical_to_first_condition": true,
+    "difference_from_first_condition": {
+     "values_compared": 2824,
+     "paths_on_one_side_only": 0,
+     "values_differing": 0,
+     "floats_differing": 0,
+     "largest_float_difference": null,
+     "keys_differing": [],
+     "every_differing_pair_is_a_rate_and_its_mirror": null,
+     "differing": []
+    },
+    "equals_committed_artifact_block": true
+   },
+   "full_artifact_sha256": "b5f71994f198355f9707a2af88c08b50680a0f3ea5d9025712ba07ecef3c4e16",
+   "full_artifact_identical_to_first_condition": true,
+   "full_artifact_equals_committed": true
+  },
+  "openblas_zen": {
+   "varies": "blas_kernel",
+   "environment_added": {
+    "OPENBLAS_CORETYPE": "Zen"
+   },
+   "blas_loaded": [
+    {
+     "internal_api": "openblas",
+     "version": "0.3.31.dev",
+     "architecture": "Haswell",
+     "num_threads": 8
+    },
+    {
+     "internal_api": "openblas",
+     "version": "0.3.30",
+     "architecture": "Haswell",
+     "num_threads": 8
+    }
+   ],
+   "d143_rule": {
+    "sha256": "c6c623c810e377edf2cc13b82cbafe5ce580e820d82aab4dffb7ea1c34ea9a57",
+    "identical_to_first_condition": true,
+    "difference_from_first_condition": {
+     "values_compared": 2378,
+     "paths_on_one_side_only": 0,
+     "values_differing": 0,
+     "floats_differing": 0,
+     "largest_float_difference": null,
+     "keys_differing": [],
+     "every_differing_pair_is_a_rate_and_its_mirror": null,
+     "differing": []
+    },
+    "margins": {
+     "what": "relative gap between the largest tail probability over the common rate and the others, as D143's arithmetic computed them here: the mirror-image rate (a tie on paper) and every other rate",
+     "n_maxima_with_a_mirror_rate": 93,
+     "largest_gap_to_the_mirror_rate": 3.41239371e-14,
+     "n_mirror_rates_exactly_equal": 20,
+     "n_mirror_rates_strictly_below": 73,
+     "n_mirror_rates_strictly_above": 0,
+     "smallest_gap_to_any_other_rate": 2.412253234e-06
+    },
+    "difference_from_the_file_d143_committed": {
+     "values_compared": 2378,
+     "paths_on_one_side_only": 0,
+     "values_differing": 0,
+     "floats_differing": 0,
+     "largest_float_difference": null,
+     "keys_differing": [],
+     "every_differing_pair_is_a_rate_and_its_mirror": null,
+     "differing": []
+    }
+   },
+   "d151_rule": {
+    "sha256": "b3da4ac7f6a35b4cbcf5204657d4f2b6a74d459453cc12a5b7bdb3e9a9fdacc1",
+    "identical_to_first_condition": true,
+    "difference_from_first_condition": {
+     "values_compared": 2824,
+     "paths_on_one_side_only": 0,
+     "values_differing": 0,
+     "floats_differing": 0,
+     "largest_float_difference": null,
+     "keys_differing": [],
+     "every_differing_pair_is_a_rate_and_its_mirror": null,
+     "differing": []
+    },
+    "equals_committed_artifact_block": true
+   },
+   "full_artifact_sha256": "b5f71994f198355f9707a2af88c08b50680a0f3ea5d9025712ba07ecef3c4e16",
+   "full_artifact_identical_to_first_condition": true,
+   "full_artifact_equals_committed": true
+  },
+  "numpy_dispatch_off": {
+   "varies": "numpy_dispatch",
+   "environment_added": {
+    "NPY_DISABLE_CPU_FEATURES": "X86_V3 X86_V4 AVX512_ICL AVX512_SPR"
+   },
+   "blas_loaded": [
+    {
+     "internal_api": "openblas",
+     "version": "0.3.31.dev",
+     "architecture": "Haswell",
+     "num_threads": 8
+    },
+    {
+     "internal_api": "openblas",
+     "version": "0.3.30",
+     "architecture": "Haswell",
+     "num_threads": 8
+    }
+   ],
+   "d143_rule": {
+    "sha256": "c6c623c810e377edf2cc13b82cbafe5ce580e820d82aab4dffb7ea1c34ea9a57",
+    "identical_to_first_condition": true,
+    "difference_from_first_condition": {
+     "values_compared": 2378,
+     "paths_on_one_side_only": 0,
+     "values_differing": 0,
+     "floats_differing": 0,
+     "largest_float_difference": null,
+     "keys_differing": [],
+     "every_differing_pair_is_a_rate_and_its_mirror": null,
+     "differing": []
+    },
+    "margins": {
+     "what": "relative gap between the largest tail probability over the common rate and the others, as D143's arithmetic computed them here: the mirror-image rate (a tie on paper) and every other rate",
+     "n_maxima_with_a_mirror_rate": 93,
+     "largest_gap_to_the_mirror_rate": 3.41239371e-14,
+     "n_mirror_rates_exactly_equal": 20,
+     "n_mirror_rates_strictly_below": 73,
+     "n_mirror_rates_strictly_above": 0,
+     "smallest_gap_to_any_other_rate": 2.412253234e-06
+    },
+    "difference_from_the_file_d143_committed": {
+     "values_compared": 2378,
+     "paths_on_one_side_only": 0,
+     "values_differing": 0,
+     "floats_differing": 0,
+     "largest_float_difference": null,
+     "keys_differing": [],
+     "every_differing_pair_is_a_rate_and_its_mirror": null,
+     "differing": []
+    }
+   },
+   "d151_rule": {
+    "sha256": "b3da4ac7f6a35b4cbcf5204657d4f2b6a74d459453cc12a5b7bdb3e9a9fdacc1",
+    "identical_to_first_condition": true,
+    "difference_from_first_condition": {
+     "values_compared": 2824,
+     "paths_on_one_side_only": 0,
+     "values_differing": 0,
+     "floats_differing": 0,
+     "largest_float_difference": null,
+     "keys_differing": [],
+     "every_differing_pair_is_a_rate_and_its_mirror": null,
+     "differing": []
+    },
+    "equals_committed_artifact_block": true
+   },
+   "full_artifact_sha256": "b5f71994f198355f9707a2af88c08b50680a0f3ea5d9025712ba07ecef3c4e16",
+   "full_artifact_identical_to_first_condition": true,
+   "full_artifact_equals_committed": true
+  },
+  "all_lowered": {
+   "varies": "blas_kernel+numpy_dispatch+threads",
+   "environment_added": {
+    "OPENBLAS_CORETYPE": "Nehalem",
+    "NPY_DISABLE_CPU_FEATURES": "X86_V3 X86_V4 AVX512_ICL AVX512_SPR",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+   },
+   "blas_loaded": [
+    {
+     "internal_api": "openblas",
+     "version": "0.3.31.dev",
+     "architecture": "Nehalem",
+     "num_threads": 1
+    },
+    {
+     "internal_api": "openblas",
+     "version": "0.3.30",
+     "architecture": "Nehalem",
+     "num_threads": 1
+    }
+   ],
+   "d143_rule": {
+    "sha256": "735b6bfa40c3c9fb0e4a040485c8e26318409301db384cee89f21ed6c2ead55b",
+    "identical_to_first_condition": false,
+    "difference_from_first_condition": {
+     "values_compared": 2378,
+     "paths_on_one_side_only": 0,
+     "values_differing": 11,
+     "floats_differing": 11,
+     "largest_float_difference": 0.24,
+     "keys_differing": [
+      "common_rate_attaining_it"
+     ],
+     "every_differing_pair_is_a_rate_and_its_mirror": true,
+     "differing": [
+      {
+       "path": "$.common.by_design_effect[11].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.39,
+       "here": 0.61
+      },
+      {
+       "path": "$.common.by_design_effect[12].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.61,
+       "here": 0.39
+      },
+      {
+       "path": "$.common.by_design_effect[15].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.39,
+       "here": 0.61
+      },
+      {
+       "path": "$.common.by_design_effect[16].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.39,
+       "here": 0.61
+      },
+      {
+       "path": "$.common.by_design_effect[20].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.61,
+       "here": 0.39
+      },
+      {
+       "path": "$.common.by_design_effect[25].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.39,
+       "here": 0.61
+      },
+      {
+       "path": "$.common.by_design_effect[34].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.4,
+       "here": 0.6
+      },
+      {
+       "path": "$.common.by_design_effect[35].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.4,
+       "here": 0.6
+      },
+      {
+       "path": "$.common.by_design_effect[8].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.39,
+       "here": 0.61
+      },
+      {
+       "path": "$.right_only.by_design_effect[15].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.62,
+       "here": 0.38
+      },
+      {
+       "path": "$.right_only.by_design_effect[33].tests.egocentric-10k_minus_ego4d:hand_count.common_rate_attaining_it",
+       "reference": 0.57,
+       "here": 0.43
+      }
+     ]
+    },
+    "margins": {
+     "what": "relative gap between the largest tail probability over the common rate and the others, as D143's arithmetic computed them here: the mirror-image rate (a tie on paper) and every other rate",
+     "n_maxima_with_a_mirror_rate": 93,
+     "largest_gap_to_the_mirror_rate": 3.41239371e-14,
+     "n_mirror_rates_exactly_equal": 20,
+     "n_mirror_rates_strictly_below": 73,
+     "n_mirror_rates_strictly_above": 0,
+     "smallest_gap_to_any_other_rate": 2.412253234e-06
+    },
+    "difference_from_the_file_d143_committed": {
+     "values_compared": 2378,
+     "paths_on_one_side_only": 0,
+     "values_differing": 11,
+     "floats_differing": 11,
+     "largest_float_difference": 0.24,
+     "keys_differing": [
+      "common_rate_attaining_it"
+     ],
+     "every_differing_pair_is_a_rate_and_its_mirror": true,
+     "differing": [
+      {
+       "path": "$.common.by_design_effect[11].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.39,
+       "here": 0.61
+      },
+      {
+       "path": "$.common.by_design_effect[12].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.61,
+       "here": 0.39
+      },
+      {
+       "path": "$.common.by_design_effect[15].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.39,
+       "here": 0.61
+      },
+      {
+       "path": "$.common.by_design_effect[16].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.39,
+       "here": 0.61
+      },
+      {
+       "path": "$.common.by_design_effect[20].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.61,
+       "here": 0.39
+      },
+      {
+       "path": "$.common.by_design_effect[25].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.39,
+       "here": 0.61
+      },
+      {
+       "path": "$.common.by_design_effect[34].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.4,
+       "here": 0.6
+      },
+      {
+       "path": "$.common.by_design_effect[35].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.4,
+       "here": 0.6
+      },
+      {
+       "path": "$.common.by_design_effect[8].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.39,
+       "here": 0.61
+      },
+      {
+       "path": "$.right_only.by_design_effect[15].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it",
+       "reference": 0.62,
+       "here": 0.38
+      },
+      {
+       "path": "$.right_only.by_design_effect[33].tests.egocentric-10k_minus_ego4d:hand_count.common_rate_attaining_it",
+       "reference": 0.57,
+       "here": 0.43
+      }
+     ]
+    }
+   },
+   "d151_rule": {
+    "sha256": "b3da4ac7f6a35b4cbcf5204657d4f2b6a74d459453cc12a5b7bdb3e9a9fdacc1",
+    "identical_to_first_condition": true,
+    "difference_from_first_condition": {
+     "values_compared": 2824,
+     "paths_on_one_side_only": 0,
+     "values_differing": 0,
+     "floats_differing": 0,
+     "largest_float_difference": null,
+     "keys_differing": [],
+     "every_differing_pair_is_a_rate_and_its_mirror": null,
+     "differing": []
+    },
+    "equals_committed_artifact_block": true
+   },
+   "full_artifact_sha256": "b5f71994f198355f9707a2af88c08b50680a0f3ea5d9025712ba07ecef3c4e16",
+   "full_artifact_identical_to_first_condition": true,
+   "full_artifact_equals_committed": true
+  }
+ }
+}
