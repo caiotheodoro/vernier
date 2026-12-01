@@ -276,7 +276,7 @@ _PINS: tuple[tuple[str, str, str, str, str], ...] = (
     (_P, "0.32", _E2, "H1b.diff_pp", "pp2"),
     (_P, "1.25", _E5, "H3.manipulation_spread_pp", "pp2"),
     (_P, "0.25", _E5, "H3.hand_count_spread_pp", "pp2"),
-    # D130: the writeup's gold-set size. It said the first batch's count in two places after
+    # D134: the writeup's gold-set size. It said the first batch's count in two places after
     # D085 had added the second; tests/test_coverage_surfaces.py holds the per-corpus counts.
     (_W, "153", _W4, "n_primary", "raw_int"),
     (_W, "34", _W4, "intra_rater.manipulation.n_pairs", "raw_int"),

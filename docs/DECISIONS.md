@@ -4159,7 +4159,7 @@ D127 committed the DINOv2 features and put the two prediction files in the offli
 
 ---
 
-## D130 — The coverage caveat reaches the three generated surfaces D120 left out: the measurement card, the Hub dataset card and the Space, beside each interval they print; the writeup's gold count is the current one (2026-12-01 UTC)
+## D134 — The coverage caveat reaches the three generated surfaces D120 left out: the measurement card, the Hub dataset card and the Space, beside each interval they print; the writeup's gold count is the current one (2026-12-01 UTC)
 
 **The weakness.** D120 put the PPI++ coverage finding (D113, D119) into `README.md`, `docs/WRITEUP.md`, `docs/blog-vernier.md` and `docs/HANDOFF.md`, and said what it did not touch: `MEASUREMENT_CARD.json`, the Hub dataset card and the Space "do not carry the caveat". Those three are the surfaces a reader meets without opening the repository, and each prints the open judge's gold-corrected intervals as 95% intervals. The card's six `PrevalenceEstimate` statements qualified them only as not clustered, "a lower bound on true width", which is a statement about width under dependence and says nothing about the label failing with independent frames. The Space drew the same six intervals with "95% CI" under them. The Hub card printed one prevalence interval and one margin interval the same way. D120 also named two places where `docs/WRITEUP.md` still gave the first batch's gold count, and left them.
 

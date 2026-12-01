@@ -1,5 +1,5 @@
 """The PPI++ coverage caveat on the generated surfaces D120 did not reach: the measurement
-card, the Hub dataset card and the Space (`docs/DECISIONS.md` D130).
+card, the Hub dataset card and the Space (`docs/DECISIONS.md` D134).
 
 Each test recomputes what a surface should say from `data/ppi_coverage_posthoc.json` directly,
 without going through `scripts/render_coverage_caveat.py`'s own per-cell fields where it can.
@@ -86,7 +86,7 @@ def test_every_prevalence_claim_on_the_card_says_how_its_own_interval_covered() 
         assert f"wholly below it in up to {_pct1(below)}%" in statement
         assert "large-sample label, not a measured coverage" in statement
         assert "which is not a floor" in statement and "post hoc" in statement
-        # what the statement said before D130 is still there, word for word
+        # what the statement said before D134 is still there, word for word
         assert "this interval is a lower bound on true width, not the full cluster-aware one." in statement
 
 

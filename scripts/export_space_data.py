@@ -493,7 +493,7 @@ def _ppi(wave4: dict[str, Any]) -> dict[str, dict[str, Any]]:
 
 
 def _coverage_posthoc(est: PrevalenceEstimate) -> dict[str, Any]:
-    """D130: what the post-hoc simulation (D113, D119) found for this interval, so the page can
+    """D134: what the post-hoc simulation (D113, D119) found for this interval, so the page can
     say it beside the interval it draws. `open_judge_cell` refuses unless the simulated cell was
     run on exactly this interval, and unless the artifact still supports the caveat at all."""
     cell = coverage_caveat.open_judge_cell(est.corpus, est.task, est.ppi.ci.lo, est.ppi.ci.hi)

@@ -380,7 +380,7 @@ def _ppi_claims() -> tuple[list[Claim], list[PrevalenceEstimate]]:
                 "participant/cluster id with FrameRef (docs/DECISIONS.md D039, unfixed) -- this "
                 "interval is a lower bound on true width, not the full cluster-aware one."
             ) + coverage_caveat.card_interval_suffix(
-                # D130: refuses unless the simulated cell is this interval's.
+                # D134: refuses unless the simulated cell is this interval's.
                 coverage_caveat.open_judge_cell(estimate.corpus, task, estimate.ppi.ci.lo, estimate.ppi.ci.hi)
             )
             claims.append(Claim(statement=statement, record_type="PrevalenceEstimate", record_ref=ref))
@@ -392,7 +392,7 @@ _COVERAGE_RECORD_REF = "data/ppi_coverage_posthoc.json#summary"
 
 
 def _ppi_coverage_claim() -> Claim:
-    """D130: what the post-hoc simulation (D113, D119) found about the intervals the six
+    """D134: what the post-hoc simulation (D113, D119) found about the intervals the six
     `PrevalenceEstimate` claims print. The wording and every figure come from
     `scripts/render_coverage_caveat.py`, which refuses when `data/ppi_coverage_posthoc.json`
     stops supporting it. `record_type` is a descriptive tag, never `"PrevalenceEstimate"`: the

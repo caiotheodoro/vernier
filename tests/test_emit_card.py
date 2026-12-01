@@ -477,7 +477,7 @@ def test_ppi_claims_produce_prevalence_estimate_typed_claims_with_the_real_natur
     _write_wave4_fixture(path)
     monkeypatch.setattr(emit_card, "_WAVE4_RESULTS_PATH", path)
 
-    # D130: each statement also says how its interval covered in simulation, and the emitter
+    # D134: each statement also says how its interval covered in simulation, and the emitter
     # refuses an interval the simulation was not run on -- which the fixture's are.
     with pytest.raises(coverage_caveat.CaveatError, match="not the one the simulation was run on"):
         _ppi_claims()

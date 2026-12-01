@@ -295,7 +295,7 @@ type Stats = {
     naive: number; n_judged: number;
     value: number; lo: number; hi: number; n_gold: number; n_unlabelled: number;
     method: "ppi++"; clustered: boolean; why_not_clustered: string|null;
-    coverage_posthoc: {                                         // data/ppi_coverage_posthoc.json (D130)
+    coverage_posthoc: {                                         // data/ppi_coverage_posthoc.json (D134)
       status: "post_hoc"; min_coverage: number; min_coverage_population: string;
       max_miss_above_truth: number; max_miss_below_truth: number;
       n_populations: number; replicates: number;
