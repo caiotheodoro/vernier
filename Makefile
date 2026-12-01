@@ -11,7 +11,7 @@
         domain-bias distil calibrate probe card validate privacy-gate \
         test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures margin paper paper-tables install-hooks paper-source \
         cluster-posthoc inter-rater-v2 uncertainty \
-        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic freeze-dinov2-features ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow check-ci-observations ci-runs ci-runs-all ci-runs-status check-ci-runs-status check-paper-stamp paper-rc check-paper-rc ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish coverage-caveat check-coverage-caveat check-registered-boundaries h2-replay r2-rehearsal check-r2-rehearsal waiver-cleanup-check waiver-cleanup-observe waiver-removal hf-package hf-package-verify hf-load-check snapshot-status ppi-coverage-profile hf-package-offline check-space-build waiver-followup-check waiver-followup-clone waiver-followup-github waiver-followup-rehearse paper-rc-status check-paper-rc-status rater-review-sensitivity hf-publish-dry-run hf-load-verify hf-ready hf-publish-package paper-rc-read posthoc-companion check-posthoc-companion
+        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic freeze-dinov2-features ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow check-ci-observations ci-runs ci-runs-all ci-runs-status check-ci-runs-status check-paper-stamp paper-rc check-paper-rc ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish coverage-caveat check-coverage-caveat check-registered-boundaries h2-replay r2-rehearsal check-r2-rehearsal waiver-cleanup-check waiver-cleanup-observe waiver-removal hf-package hf-package-verify hf-load-check snapshot-status ppi-coverage-profile hf-package-offline check-space-build waiver-followup-check waiver-followup-clone waiver-followup-github waiver-followup-rehearse paper-rc-status check-paper-rc-status rater-review-sensitivity ppi-coverage-surface ppi-surface-kernel-experiment hf-publish-dry-run hf-load-verify hf-ready hf-publish-package paper-rc-read posthoc-companion check-posthoc-companion
 
 NOT_YET = @echo "not yet implemented -- see docs/HANDOFF.md for which wave lands this" >&2 && exit 1
 PASS ?= primary
@@ -142,6 +142,12 @@ ppi-coverage: ## Post hoc (D113, D119): simulated coverage of the nominal 95% PP
 
 ppi-coverage-profile: ## Post hoc (D133): D119's coverage along the whole Clopper-Pearson bound path, with clustered gold frames, and its exact test under a common design effect. Run after `make ppi-coverage`.
 	python3 scripts/ppi_coverage_profile_posthoc.py
+
+ppi-coverage-surface: ## Post hoc (D143, rebuilt as D151): D133's coverage over the two-row surface of bound populations, the interval's coverage of the truth under rater error, and D119's exact test with overdispersed counts and no rounding. Run after `make ppi-coverage-profile`.
+	python3 scripts/ppi_coverage_surface_posthoc.py
+
+ppi-surface-kernel-experiment: ## Not a gate (D151): the exact block of the file above under D143's rule and D151's, across the BLAS kernels, numpy dispatch and thread counts this CPU offers. FULL=1 also builds the whole file per condition.
+	python3 scripts/ppi_surface_kernel_experiment.py $(if $(FULL),--full,) --out docs/observations/ppi-surface/kernel-experiment.json
 
 coverage-caveat: ## D120: rewrite the PPI++ coverage caveat in README, WRITEUP, the blog draft and HANDOFF from data/ppi_coverage_posthoc.json. Run after `make ppi-coverage`.
 	python3 scripts/render_coverage_caveat.py
