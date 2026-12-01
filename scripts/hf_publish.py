@@ -13,6 +13,7 @@ change that would correct it:
     python3 scripts/hf_publish.py --package DIR           # the plan, plus the exact bytes, in DIR
     python3 scripts/hf_publish.py --verify-package DIR    # offline: re-hash and re-check DIR
     python3 scripts/hf_publish.py --load-check            # needs `datasets`: load every config
+    python3 scripts/hf_publish.py --rebuild-package DIR   # offline: the committed plan's bytes, rebuilt
 
 Three staged trees, each a mapping of Hub path -> local file:
 
@@ -45,7 +46,16 @@ result file the paper, the writeup or the README cites. `--load-check` loads eve
 config with `datasets` and writes `docs/HF-DATASET-LOAD.json`; `--check` holds that record to
 the staged files it names.
 
-Without `--upload` nothing is written to the Hub: every request is an anonymous GET.
+D130 closed two things D125 left open. The Space's built files are compared with the plan's
+hashes by `scripts/check_space_build.py`, which the CI job that builds the Space runs. And the
+package no longer needs the network or the machine that planned it: `--rebuild-package DIR`
+stages all three trees from this checkout, refuses unless every file has the bytes the
+committed plan names, and writes those bytes beside that plan. It observes nothing, so the
+plan it carries is the committed one, as old as that is. `--upload --from-package` accepts
+such a package where the checkout still stages what it holds.
+
+Without `--upload` nothing is written to the Hub: every request is an anonymous GET, and
+`--render`, `--check`, `--verify-package`, `--rebuild-package` and `--load-check` make none.
 """
 
 from __future__ import annotations
@@ -70,6 +80,7 @@ from typing import Any
 _ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import check_space_build  # noqa: E402
 import export_hf_dataset  # noqa: E402
 import export_hf_model  # noqa: E402
 import snapshot_freshness  # noqa: E402
@@ -759,6 +770,10 @@ def render(plan: dict[str, Any]) -> str:
         "`HF_TOKEN=... python3 scripts/hf_publish.py --upload --from-package hf/package` uploads",
         "those bytes and no others.",
         "",
+        "From a clone with no network: `make space hf-package-offline` stages the three trees,",
+        "refuses unless every file has the SHA-256 this file lists, and writes the same package",
+        "with this plan unchanged (D130). It observes nothing: what the Hub serves is as dated above.",
+        "",
     ]
     return "\n".join(lines)
 
@@ -832,6 +847,59 @@ def write_package(plan: dict[str, Any], trees: dict[str, Tree], out: Path) -> No
     (out / _PACKAGE_PLAN).write_text(json.dumps(plan, indent=1, sort_keys=True) + "\n")
     (out / "HF-PUBLISH-PLAN.md").write_text(render(plan))
     (out / "SHA256SUMS").write_text(checksum_lines(plan))
+
+
+def rebuild_errors(plan: dict[str, Any], trees: dict[str, Tree]) -> list[str]:
+    """Offline (D130). Every file staged from this checkout, the built Space included, has the
+    bytes `plan` names, and nothing is staged that it does not name."""
+    errors: list[str] = []
+    for target in TARGETS:
+        now = {path: entry["sha256"] for path, entry in manifest(trees[target.name]).items()}
+        errors += check_space_build.staged_differences(target.name, plan["targets"][target.name]["staged"], now)
+    return errors
+
+
+def rebuild_package(out: Path, work: Path) -> tuple[dict[str, Any] | None, list[str]]:
+    """Write the committed plan and the bytes it names to `out`, from this checkout alone.
+
+    No request is made, so nothing about the Hub is refreshed: the plan in the package is
+    `docs/HF-PUBLISH-PLAN.json` as committed. Nothing is written unless every staged file has
+    the bytes that plan names; the package is then held to `verify_package` like any other."""
+    if not PLAN_PATH.is_file():
+        return None, ["docs/HF-PUBLISH-PLAN.json missing: run `make hf-plan`"]
+    plan = json.loads(PLAN_PATH.read_text())
+    try:
+        trees = stage_all(work)
+    except FileNotFoundError as error:
+        return plan, [str(error)]
+    errors = rebuild_errors(plan, trees)
+    if errors:
+        return plan, errors
+    write_package(plan, trees, out)
+    return plan, verify_package(out)
+
+
+def package_commit_errors(packaged: dict[str, Any], work: Path) -> list[str]:
+    """Is a package's content what this checkout would publish? (D124, D130)
+
+    A package built at HEAD is. So is one that carries the committed plan while this checkout
+    still stages, the built Space included, exactly the bytes that plan names: that is what
+    `--rebuild-package` writes, and the commit the plan names is by then behind HEAD."""
+    if packaged["built_from_commit"] == _git("rev-parse", "HEAD"):
+        return []
+    if not PLAN_PATH.is_file() or packaged != json.loads(PLAN_PATH.read_text()):
+        return [
+            "package: built from another commit than this checkout's,"
+            " and its plan is not the committed docs/HF-PUBLISH-PLAN.json"
+        ]
+    errors = snapshot_freshness.commit_errors(
+        _ROOT, snapshot_freshness.PLAN, packaged["built_from_commit"], snapshot_freshness.REFRESH_PLAN
+    )
+    try:
+        errors += rebuild_errors(packaged, stage_all(work))
+    except FileNotFoundError as error:
+        errors.append(str(error))
+    return [f"package: {error}" for error in errors]
 
 
 def package_trees(package: Path) -> dict[str, Tree]:
@@ -993,6 +1061,12 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument("--package", type=Path, metavar="DIR", help="write the plan and the staged bytes to DIR")
     mode.add_argument("--verify-package", type=Path, metavar="DIR", help="offline: re-hash and re-check DIR")
     mode.add_argument("--load-check", action="store_true", help="load every staged config with `datasets`")
+    mode.add_argument(
+        "--rebuild-package",
+        type=Path,
+        metavar="DIR",
+        help="offline: stage from this checkout, require the committed plan's bytes, write them with that plan to DIR",
+    )
     parser.add_argument("--from-package", type=Path, metavar="DIR", help="with --upload: send DIR's bytes")
     args = parser.parse_args(argv)
     if args.from_package and not args.upload:
@@ -1013,6 +1087,23 @@ def main(argv: list[str] | None = None) -> int:
             print(f"hf-publish: {error}", file=sys.stderr)
         print(f"hf-publish package {args.verify_package}: {'FAIL' if errors else 'ok'}")
         return 1 if errors else 0
+    if args.rebuild_package:
+        committed, errors = rebuild_package(args.rebuild_package, _ROOT / "hf")
+        for error in errors:
+            print(f"hf-publish: {error}", file=sys.stderr)
+        if errors:
+            print("hf-publish: this checkout does not rebuild the committed plan's bytes", file=sys.stderr)
+            return 1
+        assert committed is not None
+        report = {
+            "package": str(args.rebuild_package),
+            "package_digest": committed["package_digest"],
+            "plan_built_from_commit": committed["built_from_commit"],
+            "plan_observed_at": committed["observed_at"],
+            "files": sum(len(entry["staged"]) for entry in committed["targets"].values()),
+        }
+        print(json.dumps(report, indent=1))
+        return 0
     if args.load_check:
         with tempfile.TemporaryDirectory() as tmp:
             record = load_check(Path(tmp))
@@ -1027,8 +1118,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.from_package:
         errors = verify_package(args.from_package)
         packaged = json.loads((args.from_package / _PACKAGE_PLAN).read_text()) if not errors else {}
-        if not errors and packaged["built_from_commit"] != _git("rev-parse", "HEAD"):
-            errors.append("package: built from another commit than this checkout's")
+        if not errors:
+            errors += package_commit_errors(packaged, _ROOT / "hf")
         if errors:
             for error in errors:
                 print(f"hf-publish: {error}", file=sys.stderr)

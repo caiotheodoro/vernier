@@ -133,3 +133,8 @@ jobs:
       # The built site is what gets published: check it, not only the sources it came from.
       - name: release hygiene on the built Space
         run: python scripts/check_release_hygiene.py
+      # D130: the bundle this runner built is, byte for byte, the one the committed publish plan
+      # names. Standard library only. Red here means the Space sources or the toolchain moved
+      # and the plan was not retaken (`make space hf-plan`), or the build is not reproducible.
+      - name: the built Space is the bytes the publish plan names
+        run: python scripts/check_space_build.py
