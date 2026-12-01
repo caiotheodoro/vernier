@@ -27,6 +27,11 @@ What it holds, and to what:
    repository file it hashed has the same bytes, the files it lists as differing from the
    version tag are the ones that differ, and no current-state document types a commit count or
    a snapshot value the snapshot does not hold (`scripts/snapshot_freshness.py`, D125).
+8. A sentence that states what a snapshot observed (not deposited, the DOI is an earlier
+   version's, the `prereg-v2` tag is not on GitHub, the Hub is stale, nothing uploaded, the
+   vendor's listing) agrees with the committed snapshot; the documents that make each such
+   claim still make it in a known wording; and every tracked document naming a snapshot is
+   either held or exempted with a reason (`scripts/snapshot_claims.py`, D136).
 
 What it does not hold: whether the hosts still serve what the snapshot observed. That needs
 the network (`make availability`); of the far side, a snapshot is a dated observation.
@@ -44,6 +49,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import snapshot_claims  # noqa: E402
 import snapshot_freshness  # noqa: E402
 from check_availability import render  # noqa: E402
 
@@ -240,6 +246,8 @@ def check_snapshot_freshness(errors: list[str], root: Path) -> None:
     """A snapshot of another tree is not evidence about this one (D125)."""
     errors.extend(snapshot_freshness.availability_errors(root))
     errors.extend(snapshot_freshness.prose_errors(root))
+    errors.extend(snapshot_claims.claim_errors(root))
+    errors.extend(snapshot_claims.classification_errors(root))
 
 
 def make_targets(makefile: str) -> dict[str, bool]:

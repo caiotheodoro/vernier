@@ -216,10 +216,10 @@ check-hf-publish:  ## Offline (D115, D124): the plan's .md is the rendering of i
 availability:  ## NETWORK, read-only: observe what is deposited/tagged/served and rewrite docs/AVAILABILITY.{json,md} (D106). Run on a committed, pushed tree. Not part of validate; validate fails when the snapshot no longer describes the tree (D125).
 	python3 scripts/check_availability.py
 
-snapshot-status:  ## Offline (D125): print the commit and time of each dated snapshot, how far HEAD is past it, and whether every repository file it hashed is unchanged.
+snapshot-status:  ## Offline (D125, D136): print the commit and time of each dated snapshot, how far HEAD is past it, whether every repository file it hashed is unchanged, and which document states which observation.
 	python3 scripts/snapshot_freshness.py
 
-check-release-metadata:  ## Offline (D106, D125): CITATION.cff, .zenodo.json, the paper, the release docs and docs/AVAILABILITY.json agree, and the snapshot still describes this tree; reproduction commands are real targets.
+check-release-metadata:  ## Offline (D106, D125, D136): CITATION.cff, .zenodo.json, the paper, the release docs and docs/AVAILABILITY.json agree, the snapshot still describes this tree, and each sentence saying what a snapshot observed agrees with it; reproduction commands are real targets.
 	python3 scripts/check_release_metadata.py
 
 check-paper-stamp:  ## D111: the committed paper/generated/provenance.tex names the content commit, so `make paper` changes no tracked file.

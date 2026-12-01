@@ -206,6 +206,11 @@ def test_upload_without_a_credential_uploads_nothing(monkeypatch: pytest.MonkeyP
 def test_committed_plan_is_rendered_and_claims_no_upload() -> None:
     plan = json.loads(hf_publish.PLAN_PATH.read_text())
     assert hf_publish.RENDERED_PATH.read_text() == hf_publish.render(plan)
+    # the rendering does not depend on the order a run held the configs in (D136)
+    shuffled = json.loads(hf_publish.PLAN_PATH.read_text())
+    configs = shuffled["targets"]["dataset"]["staged_configs"]
+    shuffled["targets"]["dataset"]["staged_configs"] = dict(reversed(list(configs.items())))
+    assert hf_publish.render(shuffled) == hf_publish.render(plan)
     assert plan["uploaded"] is False
     assert hf_publish.plan_errors(plan) == []
     for entry in plan["targets"].values():
