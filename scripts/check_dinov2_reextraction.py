@@ -1,7 +1,7 @@
 """Re-extract the DINOv2 features behind the committed probe predictions and compare them,
-numerically, with the committed ones (`docs/DECISIONS.md` D118).
+numerically, with the committed ones (`docs/DECISIONS.md` D127).
 
-Two claims were folded into one byte comparison before D118, and only one of them can hold on
+Two claims were folded into one byte comparison before D127, and only one of them can hold on
 every machine:
 
 1. *The prediction files are what the committed probe gives on the committed features.* That
@@ -19,7 +19,7 @@ every machine:
 Needs the network (the evaluation parquets and the backbone weights). Writes nothing in the
 tree unless asked: `--report PATH` saves what was measured, including what a fixed-precision
 artifact would have needed (how many confidences change when rounded to each number of
-decimals), which is the evidence D118 chose between the two designs on.
+decimals), which is the evidence D127 chose between the two designs on.
 
 `--freeze` rewrites the frozen file. It refuses unless the features it is about to commit
 reproduce both committed prediction files byte for byte on the machine running it, so the
@@ -54,7 +54,7 @@ from distill_rung1 import (  # noqa: E402
 
 # Absolute tolerances for a re-extraction against the frozen features. Classes are compared
 # exactly and have no tolerance. The values and the observations they were set from are in
-# docs/DECISIONS.md D118 and docs/observations/dinov2-reextraction/.
+# docs/DECISIONS.md D127 and docs/observations/dinov2-reextraction/.
 FEATURE_ABS_TOL = 1e-3
 PROBA_ABS_TOL = 1e-3
 _ROUNDING_DECIMALS = tuple(range(1, 16))
@@ -106,7 +106,7 @@ def render_frozen(features: dict[str, list[float]], input_sha256: dict[str, str]
             "DINOv2 features of the frames data/h6_a8_predictions.json and "
             "data/h6_all_labels_predictions.json cover: the mean over the last hidden state's "
             "tokens, as scripts/distill_rung1.py extracts them. Committed input since "
-            "docs/DECISIONS.md D118; written only by scripts/check_dinov2_reextraction.py "
+            "docs/DECISIONS.md D127; written only by scripts/check_dinov2_reextraction.py "
             "--freeze. input_sha256 is the digest of the preprocessed float32 tensor per frame. "
             "No label is stored here."
         ),
@@ -283,7 +283,7 @@ def build_report(
         "what": (
             "A fresh DINOv2 extraction (no cache) of every frame in the frozen feature file, "
             "compared with the frozen features and, through the committed probe, with the "
-            "committed per-frame predictions. scripts/check_dinov2_reextraction.py, D118."
+            "committed per-frame predictions. scripts/check_dinov2_reextraction.py, D127."
         ),
         "backbone": _BACKBONE,
         "frozen_features": {"path": str(FROZEN_FEATURES_PATH), "sha256": FROZEN_FEATURES_SHA256},

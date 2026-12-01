@@ -11,7 +11,7 @@ pass or fail. `paper/generated/provenance.tex` stamps the content commit (D111),
 `\\vernierGitRev` line is excluded from the comparison and nothing else is.
 
 One thing a byte comparison cannot cover is a float32 forward pass of a vision backbone: it
-is not bit-identical across CPUs (`docs/DECISIONS.md` D118 has the measurement). The two
+is not bit-identical across CPUs (`docs/DECISIONS.md` D127 has the measurement). The two
 prediction files that depend on one are therefore regenerated here from committed, pinned
 features, byte for byte and offline like everything else, and `--slow` adds the other half:
 `scripts/check_dinov2_reextraction.py` re-runs the backbone over the network and requires
@@ -78,7 +78,7 @@ GENERATORS: tuple[Generator, ...] = (
     Generator("card", ("scripts/emit_card.py",), ("MEASUREMENT_CARD.json",), ok_exit_codes=(0, 1)),
     Generator("paper-tables", ("scripts/export_paper_tables.py",), ("paper/generated",)),
     Generator("space-stats", ("scripts/export_space_data.py", "--stats-only"), ("space/public/data/stats.json",)),
-    # The committed probe on the committed features (D118): offline, a few seconds.
+    # The committed probe on the committed features (D127): offline, a few seconds.
     Generator("h6-a8-audit", ("scripts/h6_a8_audit.py",), ("data/h6_a8_predictions.json",)),
     Generator(
         "h6-all-labels-extract",

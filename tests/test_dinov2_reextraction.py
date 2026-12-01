@@ -1,4 +1,4 @@
-"""D118: the prediction files are derived from committed, pinned DINOv2 features, and the
+"""D127: the prediction files are derived from committed, pinned DINOv2 features, and the
 re-extraction check compares numerically, with classes and preprocessed inputs exact.
 
 Nothing here touches the network: the backbone is never loaded. The pure halves are tested on

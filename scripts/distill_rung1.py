@@ -62,7 +62,7 @@ _PROBE_PATH = Path("data/rung1_probe.joblib")
 
 _STORED_LABELS_PATH = Path("data/rung1_stored_labels.json")
 _FEATURES_CACHE_PATH = Path("data/dinov2_features.json")
-# docs/DECISIONS.md D118: the committed features of the frames the gated prediction files
+# docs/DECISIONS.md D127: the committed features of the frames the gated prediction files
 # cover, and the digest that pins them. Written only by
 # `scripts/check_dinov2_reextraction.py --freeze`.
 FROZEN_FEATURES_PATH = Path("data/dinov2_features_frozen.json")
@@ -165,7 +165,7 @@ def _embed_frames(
     now: no cache is read or written. `on_frame(i, frame_id, embedding, input_sha256)` is called
     after each frame; `input_sha256` is the digest of the preprocessed float32 tensor the model
     was given, which lets a caller tell a difference in decoding or resizing from a difference
-    in the forward pass (`scripts/check_dinov2_reextraction.py`, `docs/DECISIONS.md` D118).
+    in the forward pass (`scripts/check_dinov2_reextraction.py`, `docs/DECISIONS.md` D127).
 
     Imports are local to this function -- real, already-declared `probes` extra dependencies
     (D051), but no reason to pay their import cost for callers that only use this module's pure
@@ -199,7 +199,7 @@ def _extract_features(frame_ids: list[str], frame_by_id: dict[str, FrameRef]) ->
     """`_embed_frames`, cached to `_FEATURES_CACHE_PATH` so a re-run resumes rather than
     re-extracting. The cache is a gitignored working file of whichever machine ran this; the
     committed, pinned features the gated artifacts are derived from are
-    `FROZEN_FEATURES_PATH` (`load_frozen_features`, D118)."""
+    `FROZEN_FEATURES_PATH` (`load_frozen_features`, D127)."""
     cache: dict[str, list[float]] = {}
     if _FEATURES_CACHE_PATH.is_file():
         cache = json.loads(_FEATURES_CACHE_PATH.read_text())
@@ -217,7 +217,7 @@ def _extract_features(frame_ids: list[str], frame_by_id: dict[str, FrameRef]) ->
 
 
 def load_frozen_features(frame_ids: list[str], *, path: Path | None = None) -> dict[str, list[float]]:
-    """The committed DINOv2 features for `frame_ids`, offline (`docs/DECISIONS.md` D118).
+    """The committed DINOv2 features for `frame_ids`, offline (`docs/DECISIONS.md` D127).
 
     `FROZEN_FEATURES_PATH` holds the embeddings the committed per-frame prediction files were
     derived from. A float32 forward pass is not bit-identical across CPUs, so those files can
@@ -231,7 +231,7 @@ def load_frozen_features(frame_ids: list[str], *, path: Path | None = None) -> d
 
     frozen_path = FROZEN_FEATURES_PATH if path is None else path
     if not frozen_path.is_file():
-        raise FileNotFoundError(f"{frozen_path} is not on disk; it is a committed input (D118)")
+        raise FileNotFoundError(f"{frozen_path} is not on disk; it is a committed input (D127)")
     raw = frozen_path.read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
     if path is None and digest != FROZEN_FEATURES_SHA256:

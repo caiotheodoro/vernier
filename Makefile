@@ -219,10 +219,10 @@ ci-runs:  ## NETWORK, read-only: record which runs of the validation workflow Gi
 release-hygiene:  ## Nothing oversized, ignored-but-tracked, credential-named or image-bearing is tracked or staged under hf/ or space/dist/.
 	python3 scripts/check_release_hygiene.py
 
-check-deterministic:  ## Regenerate every deterministic artifact and compare with the committed bytes (tree restored afterwards). SLOW=1 adds the network half: the DINOv2 re-extraction, compared numerically (D118).
+check-deterministic:  ## Regenerate every deterministic artifact and compare with the committed bytes (tree restored afterwards). SLOW=1 adds the network half: the DINOv2 re-extraction, compared numerically (D127).
 	python3 scripts/check_deterministic_artifacts.py $(if $(SLOW),--slow,)
 
-freeze-dinov2-features:  ## Network. Rewrite data/dinov2_features_frozen.json from a fresh extraction; refused unless it reproduces the committed predictions exactly (D118). Re-pin the digest it prints by hand.
+freeze-dinov2-features:  ## Network. Rewrite data/dinov2_features_frozen.json from a fresh extraction; refused unless it reproduces the committed predictions exactly (D127). Re-pin the digest it prints by hand.
 	python3 scripts/check_dinov2_reextraction.py --freeze
 
 ci-provenance:  ## Print the provenance record CI uploads: commit, interpreter, locked versions, artifact digests.

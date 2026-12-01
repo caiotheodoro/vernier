@@ -28,7 +28,7 @@ Two halves, as in `scripts/h6_a8_audit.py`:
 
 - `--extract` loads the committed probe and the committed DINOv2 features
   (`data/dinov2_features_frozen.json`) of every primary-labelled gold frame and writes
-  `data/h6_all_labels_predictions.json`. Offline since `docs/DECISIONS.md` D118; the
+  `data/h6_all_labels_predictions.json`. Offline since `docs/DECISIONS.md` D127; the
   re-extraction over the network is `scripts/check_dinov2_reextraction.py`.
 - The default run is offline: committed files in, `data/h6_all_labels_posthoc.json` and the
   rendered `docs/H6-ALL-LABELS-POSTHOC.md` out. The document carries no typed number.
@@ -621,7 +621,7 @@ def extract_frame_ids() -> list[str]:
 
 def extract() -> int:
     """The committed probe's prediction for every primary-labelled gold frame, from the
-    committed features (offline since D118; `scripts/check_dinov2_reextraction.py` re-extracts)."""
+    committed features (offline since D127; `scripts/check_dinov2_reextraction.py` re-extracts)."""
     from distill_rung1 import _BACKBONE, _PROBE_PATH, load_frozen_features
     from h6_a8_audit import prediction_rows
 

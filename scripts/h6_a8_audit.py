@@ -14,7 +14,7 @@ Two halves, kept apart on purpose:
   probe's per-frame predictions to `data/h6_a8_predictions.json`. It refuses to write unless
   the fidelity it reproduces equals the committed one, so the predictions file cannot
   silently describe a different probe or a different split. It is offline since
-  `docs/DECISIONS.md` D118: a float32 forward pass is not bit-identical across CPUs, so the
+  `docs/DECISIONS.md` D127: a float32 forward pass is not bit-identical across CPUs, so the
   features are a committed input, and `scripts/check_dinov2_reextraction.py` is the part that
   touches the network, re-extracting them and comparing numerically.
 - `baseline_report()` is pure and offline. `scripts/wave4_analysis.py` calls it to build the

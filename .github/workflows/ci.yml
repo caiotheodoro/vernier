@@ -85,7 +85,7 @@ jobs:
 
       # `--slow` adds the check that needs the network: the DINOv2 features are re-extracted on
       # this runner and compared with the committed ones (bit-identical inputs, identical
-      # classes, values within tolerance; D118). What it measured is uploaded below.
+      # classes, values within tolerance; D127). What it measured is uploaded below.
       - name: deterministic artifacts, and the DINOv2 re-extraction against the committed features
         run: python scripts/check_deterministic_artifacts.py --slow --require-claimed-python --numeric-report ci-provenance/dinov2-reextraction.json
       - name: nothing the gates ran left the tree changed
