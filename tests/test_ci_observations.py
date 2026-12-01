@@ -1,6 +1,6 @@
 """The committed CI reports are held to the run record, to their commits and to the tolerances.
 
-`scripts/check_ci_observations.py`, `docs/DECISIONS.md` D131 and D140. Each test builds the smallest
+`scripts/check_ci_observations.py`, `docs/DECISIONS.md` D131 and D141. Each test builds the smallest
 repository that has the property and shows the gate naming it; the last ones run the gate on
 this repository.
 """
@@ -174,7 +174,7 @@ def test_without_git_history_the_digest_check_is_reported_as_not_run(tmp_path: P
         # A measurement that has come too near the tolerance.
         ({"feature_diff": 4e-4}, ("FEATURE_ABS_TOL = 0.0005 is 1.25x the largest committed measurement 4.000e-04", "under 5x")),
         ({"fresh_diff": 1.5e-4}, ("PROBA_ABS_TOL = 0.0002 is 1.33x the largest committed measurement 1.500e-04", "under 5x")),
-        # Between two and five times: D131's gate alone let these through, D130's test did not (D140).
+        # Between two and five times: D131's gate alone let these through, D130's test did not (D141).
         ({"feature_diff": 1.5e-4}, ("FEATURE_ABS_TOL = 0.0005 is 3.33x", "under 5x")),
         ({"fresh_diff": 5e-5}, ("PROBA_ABS_TOL = 0.0002 is 4.00x", "under 5x")),
         # D129's reopening condition, at D130's four orders; the second passed the gate's two.
@@ -189,7 +189,7 @@ def test_a_tolerance_the_measurements_do_not_support_is_named(tmp_path: Path, kw
 
 
 def test_the_gate_and_the_test_apply_one_rule() -> None:
-    """D140: the factors and the observation list exist once, in dinov2_observations.py."""
+    """D141: the factors and the observation list exist once, in dinov2_observations.py."""
     import dinov2_observations as obs
 
     assert (cio.HEADROOM_MIN, cio.HEADROOM_MAX) == (obs.HEADROOM_MIN, obs.HEADROOM_MAX)

@@ -60,7 +60,7 @@ from distill_rung1 import (  # noqa: E402
 # Absolute tolerances for a re-extraction against the frozen features. Classes are compared
 # exactly and have no tolerance. D127 set both to 1e-3 provisionally, before any runner had
 # measured a feature difference. Two wave-4 lanes reset them independently, from the same green
-# run's reports, to the same values (D130, D131). One rule holds them (D140), written once in
+# run's reports, to the same values (D130, D131). One rule holds them (D141), written once in
 # scripts/dinov2_observations.py and applied by both tests/test_dinov2_tolerances.py and
 # scripts/check_ci_observations.py (`make validate`): each is between 5 and 10 times the
 # largest difference of its kind in any committed observation, under

@@ -19,7 +19,7 @@ evidence has them committed here, unedited, and this gate (`make check-ci-observ
    `HEADROOM_MAX` times the largest difference any committed observation shows, and
    `REPLAY_ABS_TOL` (D129's, not reset here) between the replay differences and the backbone
    drifts. The rule, its factors and the list of observations are
-   `scripts/dinov2_observations.py`'s and are written nowhere else (D140):
+   `scripts/dinov2_observations.py`'s and are written nowhere else (D141):
    `tests/test_dinov2_tolerances.py` calls the same functions. A measurement committed later
    that comes within `HEADROOM_MIN` of a tolerance fails this gate until a dated entry resets
    the value; a tolerance loosened without a measurement fails it too; a replay difference

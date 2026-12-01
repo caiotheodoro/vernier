@@ -1,9 +1,9 @@
-"""D130, D140: the re-extraction tolerances are held to the committed observations, in both directions.
+"""D130, D141: the re-extraction tolerances are held to the committed observations, in both directions.
 
 `FEATURE_ABS_TOL` and `PROBA_ABS_TOL` were provisional (D127): one runner measurement existed
 for the confidences and none for the features. D130 reset them from committed reports. These
 tests keep that link, through the one rule in `scripts/dinov2_observations.py` that
-`make check-ci-observations` also applies (D140): a tolerance may not sit closer than
+`make check-ci-observations` also applies (D141): a tolerance may not sit closer than
 `HEADROOM_MIN` to the largest difference any committed observation shows, nor further than
 `HEADROOM_MAX` from it. Adding an observation with a larger difference therefore fails here
 until the tolerance is reset in a dated entry; so does loosening a tolerance with no
@@ -33,7 +33,7 @@ _OBS = _REPO / obs.DRIFT_DIR
 _GREEN_RUN = _REPO / obs.RUNS_DIR / "46551917799"
 # Every file here is evidence downloaded from a CI run or written by a script, committed
 # unedited. A new observation is a new line; an edited one fails. The green run's two reports
-# were committed twice until D140; the copy kept is the one beside the run's provenance record,
+# were committed twice until D141; the copy kept is the one beside the run's provenance record,
 # and the digests are the ones D130 pinned for the copy removed.
 _PINNED = {
     "docs/observations/ci-runs/46551917799/dinov2-reextraction.json": "40b016fd24530c33c03890a308bf11c2cdaa42b3c6b49860b447b40058ce5eca",
@@ -80,7 +80,7 @@ def test_the_observations_are_the_committed_bytes_and_none_is_unpinned() -> None
 
 
 def test_no_observation_is_committed_twice() -> None:
-    """D140: the green run's reports were in two directories, byte for byte. They are in one."""
+    """D141: the green run's reports were in two directories, byte for byte. They are in one."""
     assert obs.duplicates(_REPO) == []
     assert obs.misfiled(_REPO) == []
     assert sorted(p.name for p in _GREEN_RUN.iterdir()) == ["dinov2-reextraction.json", "h6-predictions-replay.json", "provenance.json"]

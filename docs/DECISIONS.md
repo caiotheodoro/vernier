@@ -4456,7 +4456,7 @@ The record also names the decision entry that holds the read by eye (`page_read_
 
 ---
 
-## D140 — One headroom rule for the DINOv2 tolerances, written once and applied by both the test and the gate; the green run's reports are committed once (2026-12-01 UTC)
+## D141 — One headroom rule for the DINOv2 tolerances, written once and applied by both the test and the gate; the green run's reports are committed once (2026-12-01 UTC)
 
 Post hoc tooling, on no path to a verdict. No tolerance changed value. No frozen file, membership manifest, label, prediction file, frozen feature or committed observation changed content. The fourth wave's verifier listed this as its nonblocking item 3.
 

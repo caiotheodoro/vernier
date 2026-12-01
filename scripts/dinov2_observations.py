@@ -1,6 +1,6 @@
 """One reading of the committed DINOv2 observations, and the one rule the tolerances are held to.
 
-Before `docs/DECISIONS.md` D140 two checks held `FEATURE_ABS_TOL` and `PROBA_ABS_TOL` in
+Before `docs/DECISIONS.md` D141 two checks held `FEATURE_ABS_TOL` and `PROBA_ABS_TOL` in
 `scripts/check_dinov2_reextraction.py` to the committed measurements, each with its own list of
 files and its own factors: `tests/test_dinov2_tolerances.py` (D130) asked for 5 to 20 times the
 largest difference under `docs/observations/dinov2-reextraction/`, and
@@ -46,7 +46,7 @@ REEXTRACTION = "dinov2-reextraction.json"
 REPLAY = "h6-predictions-replay.json"
 KERNEL_EXPERIMENT = "kernel-experiment.json"
 
-# The one headroom rule (D140): tolerance / largest committed difference, both ends inclusive.
+# The one headroom rule (D141): tolerance / largest committed difference, both ends inclusive.
 HEADROOM_MIN = 5.0
 HEADROOM_MAX = 10.0
 # D129's bound sits at least this many times above the largest replay difference on file ...
