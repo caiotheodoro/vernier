@@ -323,7 +323,8 @@ def rehearse_removal(root: Path, *, validate: bool, keep_log: Path | None = None
             dest = ref if ref.startswith("refs/tags/") else f"refs/heads/{hwc.short_ref(ref)}"
             specs.setdefault(dest, ref)
         hwc._git(bare, "fetch", "-q", "--no-tags", root.resolve().as_uri(), *[f"+{src}:{dest}" for dest, src in sorted(specs.items())])
-        hwc._git(bare, "update-ref", "refs/heads/under-test", head)
+        # HEAD is fetched by name: an unpushed commit is on no remote-tracking ref.
+        hwc._git(bare, "fetch", "-q", "--no-tags", root.resolve().as_uri(), "+HEAD:refs/heads/under-test")
         hwc._git(bare, "symbolic-ref", "HEAD", "refs/heads/under-test")
         doomed = sorted(ref for ref, tip in hwc._refs(bare).items() if any(sha in hwc._objects(bare, tip) for sha in waivers))
         record["scratch_remote_refs"] = len(hwc._refs(bare))
