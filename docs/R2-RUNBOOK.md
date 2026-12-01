@@ -162,11 +162,21 @@ Without `RATER` that target exits with a usage error, as it always did; with it,
 `scripts/inter_rater_v2.py` does not require the audit to have passed (`docs/R2-TOOLING.md`
 records that gap). Running the audit first is this runbook's rule, not the script's.
 
+Run before either rater has finished `V2-R2-153`, the analysis exits 0, reports R2-G1 as
+`not_evaluated`, and compares nothing: its report gives how many frames each rater has
+labelled, names no frame, counts no difference and writes no adjudication manifest
+(`disagreements.identification` reads `withheld_until_R2_G1_is_evaluated`; D144). The same
+holds for `V2-EXTRA-117` until both raters have finished it
+(`withheld_until_both_raters_finish_the_manifest`). It is still not a step of this order of
+work: run it after the audit.
+
 ## Adjudication
 
 `make inter-rater-v2 RATER=<r2>` computes R2-G1, writes the disagreeing frames as
 `data/membership/V2-ADJUDICATE-*.json`, and withholds every judge-against-human quantity until
-adjudication is complete or declared skipped. Both raters then label that manifest together,
+adjudication is complete or declared skipped. A manifest's disagreeing frames are written only
+once R2-G1 is evaluated and both raters have finished that manifest, so the file it writes is
+the adjudication manifest and not a part of it. Both raters then label that manifest together,
 through the same CLI, under the rater id `adjudication`:
 
     python3 scripts/human_labels_cli.py --rater adjudication --pass primary --frame-manifest data/membership/V2-ADJUDICATE-153.json
@@ -205,15 +215,18 @@ an adjudication manifest, whose bytes are not known until R2-G1 has run.
 | `data/labels/<r2>/` is committed mid-pass and frozen | `make check-frozen` fails at the next label | Do not commit before the stage ends. If it happened, the lock line is a recorded deviation, not a line to rewrite quietly. |
 | A file is written into `data/labels/<r2>/` as `*.json` by something else | once tracked, `check_frozen.py` wants a line for it | Keep notes as Markdown. The dry run refuses to write there. |
 | Someone runs the analysis before the stage's audit | it runs | Run the audit, then re-run. The analysis is deterministic on the same stores. |
+| Someone runs the analysis before a rater has finished the manifest | it exits 0 with R2-G1 `not_evaluated`; the report holds each rater's count of labelled frames and nothing either of them answered; no adjudication manifest is written (D144) | Note that it was run and when. Nothing about the raters' agreement was shown. |
+| A `V2-ADJUDICATE-*.json` is on disk for a manifest a rater has not finished | the analysis exits 2 and names the file; it does not read, rewrite or remove it. No run of the script as it is now writes one in that state: it is left from the script as it was before D144, or put there by hand | Do not open it and do not start a consensus session on it. Note where it came from, remove it, re-run. |
 | The operator sees an answer | nothing detects this | Note it. The operator's later adjudication is already not blind to the raters' labels; an operator who is not the first rater should not adjudicate. |
 | The rater opens the repository, the Space or the paper during the pass | nothing detects this | Stop, note what was seen and when. The labels before and after are reported separately if the decision entry says so; they are not discarded silently. |
 | The rater stops before the manifest is complete | the store holds a prefix of the seeded order; the analysis does not compute R2-G1 on a partial pass | Report the count reached. The registration does not allow a smaller sample to be substituted. |
 
 ## Conflicts the rehearsal found
 
-`make r2-rehearsal` runs this file's commands in order. Three of them do not end the way this
-file's order of work needs, and none is repaired here: each repair changes what is sealed, what
-the strict audit means, or what the registered analysis script writes, which is a
+`make r2-rehearsal` runs this file's commands in order. Three of them did not end the way this
+file's order of work needs. C1 and C2 are open and are not repaired here; C3 was closed by
+D144 and is kept below as what was found and what changed. For the two that are open: each repair changes what is sealed or what
+the strict audit means, which is a
 `docs/DECISIONS.md` entry made by the owner before the stage it affects.
 `docs/R2-REHEARSAL.md` reports each as `open_conflict`, and the rehearsal fails the day one
 starts passing without this section being rewritten.
@@ -238,21 +251,32 @@ other checks on that store pass in the rehearsal. Until the auditor is changed b
 entry, run `python3 scripts/r2_audit.py --rater adjudication` without `--strict`, and record
 that `presentation_order` is the only check not passing.
 
-**C3. Run before the second rater has finished, the analysis already names the disagreeing
-frames.** `docs/PREREG-V2.md` computes R2-G1 first, over the whole manifest, and says that is
-what identifies the disagreeing frames. `scripts/inter_rater_v2.py` reports R2-G1 as
-`not_evaluated` while the second rater's pass is incomplete, and withholds R2-G2 and M-V2, but
-the same run lists every frame the two stores already differ on in its report and writes them
-as `data/membership/V2-ADJUDICATE-153.json`. Two things follow. Whoever runs it mid-pass learns
-which frames differ while the second rater is still labelling; the rater is blind only if that
-person says nothing. And the file is not the adjudication manifest: the run after the pass is
-complete writes a longer one over it, and a consensus session started on the first is refused
-on the second, waiver or not ("The manifest changed between two sessions of one pass"). No
-judge-against-human quantity is released by any of this; the rehearsal checks that separately
-and it holds. Until the script is changed by a decision entry: run `make inter-rater-v2` only
-after `make r2-audit` reports the second rater's pass over the manifest complete and the stage
-is sealed, and if it was run earlier, say so in the session notes and delete the
-`V2-ADJUDICATE-*.json` it wrote before anyone opens it.
+**C3 (closed, D144). Run before the second rater had finished, the analysis already named the
+disagreeing frames.** `docs/PREREG-V2.md` computes R2-G1 first, over the whole manifest, and
+says that is what identifies the disagreeing frames. Until D144 `scripts/inter_rater_v2.py`
+reported R2-G1 as `not_evaluated` while the second rater's pass was incomplete, and withheld
+R2-G2 and M-V2, but the same run listed every frame the two stores already differed on in its
+report and wrote them as `data/membership/V2-ADJUDICATE-153.json`. Whoever ran it mid-pass
+learned which frames differed while the second rater was still labelling, and the file was not
+the adjudication manifest: the run after the pass was complete wrote a longer one over it, and
+a consensus session started on the first was refused on the second, waiver or not. The
+extension had the same fault, found by reading the source rather than by the rehearsal: with
+the first stage complete, a partly labelled `V2-EXTRA-117` had its differing frames listed and
+written, and an agreement table over a partial extension was put under R2-G1.
+
+What changed (D144), before any second-rater label existed: the script compares the two
+raters' answers on a manifest only once R2-G1 is evaluated and both raters have finished that
+manifest. Before that its report is a function of which frames each rater has labelled and of
+nothing either of them answered; `tests/test_inter_rater_v2_blinding.py` holds it to that by
+running stores that differ only in their answers and requiring the same bytes. An adjudication
+manifest found on disk in that state makes the run exit 2. No registered quantity, threshold or
+estimator changed: what a complete run computes and writes is what it computed and wrote
+before, apart from the descriptive table over all 270 frames, which is now computed only when
+all 270 are dual-labelled.
+
+What it does not do. It does not make an early run a step of this order of work, it does not
+require the audit, and it cannot stop a person from opening two stores and comparing them by
+hand. The count of frames each rater has labelled is still reported mid-pass.
 
 ## What this package cannot do
 
@@ -289,11 +313,12 @@ Its last part (D135) rehearses the order of the analysis. Two placeholder raters
 that are a function of a hash of the frame id, the second differing from the first on a planted
 subset, so the frames that must go to adjudication are known before the analysis runs. The
 analysis is run on those two stores, never on the first rater's real one: before the second
-placeholder pass is complete (C3), after it, with the consensus pass partial, with adjudication
+placeholder pass is complete (where C3 was found; the step now checks that the run names no
+frame, writes no manifest and refuses one left on disk), after it, with the consensus pass partial, with adjudication
 declared skipped, and with it complete. The consensus pass runs on the manifest the analysis
 wrote. Only statuses, key names and counts of placeholders are kept; what the scratch analysis
 computed from placeholders is deleted unread. `docs/R2-REHEARSAL.md` is the step-by-step
-record, including the three open conflicts above. It is not a labelling pass and nothing in it
+record, including the two open conflicts above. It is not a labelling pass and nothing in it
 is a result.
 
 The dry run with `--images` was run once on each registered manifest on the machine this branch

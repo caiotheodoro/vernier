@@ -844,7 +844,6 @@
       "status": "open_conflict"
     },
     {
-      "conflict": "C3: run before the second rater has finished, the analysis already names the disagreeing frames and writes an adjudication manifest",
       "expectations": [
         {
           "expected": "both placeholder sessions ran",
@@ -859,33 +858,51 @@
           "held": true
         },
         {
-          "expected": "the report lists no disagreeing frame",
-          "held": false
+          "expected": "the report lists no disagreeing frame, names no frame of the manifest and counts none as awaiting adjudication",
+          "held": true
+        },
+        {
+          "expected": "the report says the disagreeing frames of both manifests are withheld until R2-G1 is evaluated",
+          "held": true
         },
         {
           "expected": "no adjudication manifest is written",
-          "held": false
+          "held": true
+        },
+        {
+          "expected": "an adjudication manifest already on disk mid-pass makes the analysis exit 2 and name it, without rewriting or removing it",
+          "held": true
         }
       ],
       "id": "analysis_before_the_second_rater_has_finished",
       "observed": {
-        "adjudication_manifests_written": {
-          "V2-ADJUDICATE-153.json": 7
-        },
-        "disagreeing_frames_listed_in_the_report": 7,
+        "adjudication_manifests_written": {},
+        "awaiting_adjudication": 0,
+        "disagreeing_frames_listed_in_the_report": 0,
         "exit": 0,
         "first_placeholder_rater_records": 153,
+        "frames_of_the_manifest_named_anywhere_in_the_report": 0,
         "gate_status": {
           "M_V2": "not_run",
           "R2_G1": "not_evaluated",
           "R2_G2": "not_evaluated"
         },
+        "identification_status": {
+          "V2-EXTRA-117": "withheld_until_R2_G1_is_evaluated",
+          "V2-R2-153": "withheld_until_R2_G1_is_evaluated"
+        },
         "planted_differences_among_frames_typed_so_far": 7,
-        "second_placeholder_rater_records": 60
+        "second_placeholder_rater_records": 60,
+        "with_a_manifest_left_by_an_earlier_run": {
+          "exit": 2,
+          "left_as_it_was": true,
+          "manifests_written": 0,
+          "premature_manifests_reported": 1
+        }
       },
       "runbook": "Adjudication; docs/PREREG-V2.md: Consensus gold and adjudication (R2-G1 is computed first; it is what identifies the disagreeing frames)",
-      "runbook_says": "make inter-rater-v2 computes R2-G1 and then writes the disagreeing frames; before the second rater has finished the manifest nothing has a verdict and nothing identifies a disagreeing frame",
-      "status": "open_conflict"
+      "runbook_says": "make inter-rater-v2 computes R2-G1 and then writes the disagreeing frames; before the second rater has finished the manifest nothing has a verdict, the two stores are not compared, and nothing identifies a disagreeing frame (C3, closed by D144)",
+      "status": "as_documented"
     },
     {
       "expectations": [
@@ -895,6 +912,10 @@
         },
         {
           "expected": "the analysis exits 0 with R2-G1 evaluated",
+          "held": true
+        },
+        {
+          "expected": "the first stage's disagreeing frames are identified; the extension's are withheld until both raters finish it",
           "held": true
         },
         {
@@ -936,6 +957,10 @@
           "R2_G1": "evaluated",
           "R2_G2": "withheld_pending_adjudication"
         },
+        "identification_status": {
+          "V2-EXTRA-117": "withheld_until_both_raters_finish_the_manifest",
+          "V2-R2-153": "identified"
+        },
         "keys_under_R2_G2": [
           "consensus",
           "status"
@@ -943,9 +968,6 @@
         "lines_added_to_FROZEN_sha256": [
           "data/membership/V2-ADJUDICATE-153.json"
         ],
-        "manifest_differs_from_the_one_written_mid_pass": {
-          "V2-ADJUDICATE-153.json": true
-        },
         "planted_differences": 25,
         "second_placeholder_rater_records": 153,
         "write_exit": 0
@@ -1037,13 +1059,12 @@
     }
   ],
   "summary": {
-    "as_documented": 27,
+    "as_documented": 28,
     "differs": [],
     "open_conflict": [
       "first_rater_extension_meets_the_freeze",
       "second_stage_same_rater",
-      "consensus_pass_mechanics",
-      "analysis_before_the_second_rater_has_finished"
+      "consensus_pass_mechanics"
     ],
     "steps": 31
   },

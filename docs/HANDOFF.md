@@ -289,9 +289,17 @@ The pages, digests and page numbers in the record are not this commit's until
 - **The rehearsal now reaches the analysis (D135).** `make r2-rehearsal` runs
   `make inter-rater-v2` on two placeholder stores in the scratch checkout, never on the first
   rater's, and the consensus pass on the manifest that run writes. The registered order held
-  there. One more conflict is open for the owner beside C1 and C2: C3, the analysis run before
-  the second rater has finished already lists the differing frames and writes an adjudication
+  there. It found one more conflict beside C1 and C2: C3, the analysis run before
+  the second rater has finished already listed the differing frames and wrote an adjudication
   manifest (`docs/R2-RUNBOOK.md`, "Conflicts the rehearsal found"). No label was created.
+- **C3 is closed in the script, before any second-rater label exists (D144).**
+  `scripts/inter_rater_v2.py` now compares the two raters' answers on a manifest only once
+  R2-G1 is evaluated and both raters have finished that manifest. A run in the middle of a pass
+  reports how many frames each rater has labelled and nothing either answered, writes no
+  adjudication manifest, and exits 2 if one is already on disk.
+  `tests/test_inter_rater_v2_blinding.py` holds the report to being the same bytes for stores
+  that differ only in their answers. No registered quantity changed. C1 and C2 are still the
+  owner's.
 - **The waiver removal is rehearsed to the end, and its runbook gained a step (D138).**
   `docs/HISTORY-WAIVER-FOLLOWUP.md` has what GitHub's API says about forks and pull requests,
   the hand-merged Makefile judged by rule, and the post-delete path run against a scratch
@@ -341,7 +349,7 @@ The pages, digests and page numbers in the record are not this commit's until
    or give the amended paper on this branch its own version name, date and tag and deposit
    that. Depositing this branch's build under the existing tag's name would put two different
    documents behind one version.
-4. **When the second rater is done, and not before (C3, D135):** `make check-label-rules`, then `make inter-rater-v2`
+4. **When the second rater is done (an earlier run names no frame and has no verdict; D144):** `make check-label-rules`, then `make inter-rater-v2`
    (`scripts/inter_rater_v2.py`, added in the same sprint as this header; confirm it is
    committed before relying on the target), then a decision entry with the R2-G1, R2-G2 and,
    if step 2 ran, M-V2 verdicts in the wording `docs/PREREG-V2.md` fixes.
