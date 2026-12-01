@@ -244,16 +244,24 @@ The pages, digests and page numbers in the record are not this commit's until
 - **The rehearsal now reaches the analysis (D135).** `make r2-rehearsal` runs
   `make inter-rater-v2` on two placeholder stores in the scratch checkout, never on the first
   rater's, and the consensus pass on the manifest that run writes. The registered order held
-  there. One more conflict is open for the owner beside C1 and C2: C3, the analysis run before
-  the second rater has finished already lists the differing frames and writes an adjudication
+  there. It found one more conflict beside C1 and C2: C3, the analysis run before
+  the second rater has finished already listed the differing frames and wrote an adjudication
   manifest (`docs/R2-RUNBOOK.md`, "Conflicts the rehearsal found"). No label was created.
+- **C3 is closed in the script, before any second-rater label exists (D140).**
+  `scripts/inter_rater_v2.py` now compares the two raters' answers on a manifest only once
+  R2-G1 is evaluated and both raters have finished that manifest. A run in the middle of a pass
+  reports how many frames each rater has labelled and nothing either answered, writes no
+  adjudication manifest, and exits 2 if one is already on disk.
+  `tests/test_inter_rater_v2_blinding.py` holds the report to being the same bytes for stores
+  that differ only in their answers. No registered quantity changed. C1 and C2 are still the
+  owner's.
 - **The waiver removal is rehearsed to the end, and its runbook gained a step (D138).**
   `docs/HISTORY-WAIVER-FOLLOWUP.md` has what GitHub's API says about forks and pull requests,
   the hand-merged Makefile judged by rule, and the post-delete path run against a scratch
   remote. That run showed the old last step failing: the decision entry the removal appends
   makes the two dated snapshots stale (D125), so the owner commits, pushes, retakes them and
   validates after. The branch is still not deleted and the waiver is still in place.
-- **Decisions run D001–D139 as of 2026-12-01 (D097–D125 appended 2026-11-30, D126–D139 the day after).** D126 keeps a determinism drift on GitHub's runner as measured evidence, D127 regenerates the probe's prediction files from committed, pinned DINOv2 features (`data/dinov2_features_frozen.json`) and makes a fresh extraction a separate numeric check in CI, and D128 records the integration of the ten third-wave branches. D129 records that GitHub's runner did not return the two prediction files byte for byte even from the committed features (last-digit differences in the confidences, classes identical); the two files left the byte gate for an offline numeric replay, classes exactly and confidences within 1e-9. `FEATURE_ABS_TOL` and `PROBA_ABS_TOL` in `scripts/check_dinov2_reextraction.py` were provisional; D130 and D131 each reset both from the runner reports committed under `docs/observations/`, and a test and a gate hold them there. D130–D139 are the fourth wave, one entry per accepted branch and D134 for their integration: D130 the tolerances and a controlled experiment on the cause of the drift, D131 the CI run record with its reports, D132 the registered-boundary audit (`docs/REGISTERED-SECTIONS.sha256`), D133 the hostile re-read of D119 (`data/ppi_coverage_profile_posthoc.json`), D135 the rehearsal reaching the analysis, D136 snapshot sentences held to the snapshots, D137 the offline publish package and the Space bundle check, D138 the waiver follow-up, D139 the paper release candidate. D134 also records the one branch not accepted: the coverage caveat on the card, the Hub card and the Space fails D121's gate, so D120's residual stands. D103 adds the
+- **Decisions run D001–D140 as of 2026-12-01 (D097–D125 appended 2026-11-30, D126–D140 the day after; D140, on a fifth-wave worker branch, closes R2 conflict C3 in the analysis script).** D126 keeps a determinism drift on GitHub's runner as measured evidence, D127 regenerates the probe's prediction files from committed, pinned DINOv2 features (`data/dinov2_features_frozen.json`) and makes a fresh extraction a separate numeric check in CI, and D128 records the integration of the ten third-wave branches. D129 records that GitHub's runner did not return the two prediction files byte for byte even from the committed features (last-digit differences in the confidences, classes identical); the two files left the byte gate for an offline numeric replay, classes exactly and confidences within 1e-9. `FEATURE_ABS_TOL` and `PROBA_ABS_TOL` in `scripts/check_dinov2_reextraction.py` were provisional; D130 and D131 each reset both from the runner reports committed under `docs/observations/`, and a test and a gate hold them there. D130–D139 are the fourth wave, one entry per accepted branch and D134 for their integration: D130 the tolerances and a controlled experiment on the cause of the drift, D131 the CI run record with its reports, D132 the registered-boundary audit (`docs/REGISTERED-SECTIONS.sha256`), D133 the hostile re-read of D119 (`data/ppi_coverage_profile_posthoc.json`), D135 the rehearsal reaching the analysis, D136 snapshot sentences held to the snapshots, D137 the offline publish package and the Space bundle check, D138 the waiver follow-up, D139 the paper release candidate. D134 also records the one branch not accepted: the coverage caveat on the card, the Hub card and the Space fails D121's gate, so D120's residual stands. D103 adds the
   post hoc paired test of net over-calling (`data/net_overcall_posthoc.json`,
   `make net-overcall`), D104 the exploratory H6 failure diagnostics, D105 the fresh-clone
   reproduction gate, D106 the release-metadata gate and availability snapshot, and D107
@@ -296,7 +304,7 @@ The pages, digests and page numbers in the record are not this commit's until
    or give the amended paper on this branch its own version name, date and tag and deposit
    that. Depositing this branch's build under the existing tag's name would put two different
    documents behind one version.
-4. **When the second rater is done, and not before (C3, D135):** `make check-label-rules`, then `make inter-rater-v2`
+4. **When the second rater is done (an earlier run names no frame and has no verdict; D140):** `make check-label-rules`, then `make inter-rater-v2`
    (`scripts/inter_rater_v2.py`, added in the same sprint as this header; confirm it is
    committed before relying on the target), then a decision entry with the R2-G1, R2-G2 and,
    if step 2 ran, M-V2 verdicts in the wording `docs/PREREG-V2.md` fixes.

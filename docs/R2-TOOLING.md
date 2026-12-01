@@ -103,9 +103,13 @@ After the second rater finishes and before `make inter-rater-v2`:
     make r2-audit RATER=<r2>
     make inter-rater-v2 RATER=<r2>
 
-`scripts/inter_rater_v2.py` is not changed and does not require the audit to have passed. That
+`scripts/inter_rater_v2.py` does not require the audit to have passed. That
 is a gap: the analysis will run on an unattested store. Wiring the audit in as a precondition
-changes what the registered analysis script does and is left for a decision entry.
+changes what the registered analysis script does and is left for a decision entry. The audit
+tooling did not change the script; D140 later did, for one thing only: before both raters have
+finished a manifest it no longer compares their answers on it, so a run in the middle of a pass
+names no differing frame and writes no adjudication manifest
+(`tests/test_inter_rater_v2_blinding.py`).
 
 ## What the first rater's store looks like under the audit
 
