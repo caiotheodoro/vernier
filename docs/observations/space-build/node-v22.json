@@ -1,0 +1,51 @@
+{
+ "errors": [],
+ "files": {
+  "README.md": {
+   "built_sha256": "276b342c8e6500561dfe86e34f0a0c5cf296ab566fa0e38ecb380393dc2a621a",
+   "plan_sha256": "276b342c8e6500561dfe86e34f0a0c5cf296ab566fa0e38ecb380393dc2a621a"
+  },
+  "assets/index-CIJiA9hb.js": {
+   "built_sha256": "ba732e6326b10a72653ceaeedd0ae02928ea61f843925dfdc712553189f2cfb5",
+   "plan_sha256": "ba732e6326b10a72653ceaeedd0ae02928ea61f843925dfdc712553189f2cfb5"
+  },
+  "assets/index-DC8o_Aew.css": {
+   "built_sha256": "90e92bc3f1b6cff4794c6da33be6c7134d838f49dfe2837c0008eb49c3fbef3e",
+   "plan_sha256": "90e92bc3f1b6cff4794c6da33be6c7134d838f49dfe2837c0008eb49c3fbef3e"
+  },
+  "atlas/e10k-256.webp": {
+   "built_sha256": "3297533f453a9445d07b80e2f512e9d6ef70ec4ece7ffb3fedffd8063a2690d1",
+   "plan_sha256": "3297533f453a9445d07b80e2f512e9d6ef70ec4ece7ffb3fedffd8063a2690d1"
+  },
+  "data/frames.json": {
+   "built_sha256": "dda0ece4bbc39ce9e9067cbb5edb925fa0860bdeddfcf9ed8650dbb800c39a76",
+   "plan_sha256": "dda0ece4bbc39ce9e9067cbb5edb925fa0860bdeddfcf9ed8650dbb800c39a76"
+  },
+  "data/stats.json": {
+   "built_sha256": "3e57ee50123904ff29c939017fc0852e43368fc7b5b58808ceb7d8fed2a018b7",
+   "plan_sha256": "3e57ee50123904ff29c939017fc0852e43368fc7b5b58808ceb7d8fed2a018b7"
+  },
+  "fonts/GeistMono-Regular.woff2": {
+   "built_sha256": "e4507fb4fb5f832fbbb6c06aea4206274ba3083007f23fa8cbc0e87a10acf95b",
+   "plan_sha256": "e4507fb4fb5f832fbbb6c06aea4206274ba3083007f23fa8cbc0e87a10acf95b"
+  },
+  "index.html": {
+   "built_sha256": "fe0b136cdfedb951fa163d9f37367b930936b6e109a892f8043a6d3236e2764c",
+   "plan_sha256": "fe0b136cdfedb951fa163d9f37367b930936b6e109a892f8043a6d3236e2764c"
+  }
+ },
+ "identical": true,
+ "node": "v22.23.5",
+ "npm": "10.9.9",
+ "observed_at": "2026-12-01T02:57:25Z",
+ "package_lock_sha256": "0c623afdd621e5277040a8ddbd4e191466dffb2851faaf9e85739a174f487679",
+ "plan_built_from_commit": "da8680c5cfb522ce431722255bca002f1971d285",
+ "plan_package_digest": "sha256:8261ac4eae0eb728e44f38c76282fa0837c67b0ff336413c9de45a2e93ca8bc5",
+ "plan_space_build": {
+  "node": "v24.22.2",
+  "npm": "10.8.3",
+  "package_lock_sha256": "0c623afdd621e5277040a8ddbd4e191466dffb2851faaf9e85739a174f487679"
+ },
+ "platform": "Linux-6.8.0-1060-aws-x86_64-with-glibc2.35",
+ "schema": 1
+}
