@@ -3859,7 +3859,7 @@ Ten branches were cut from the first integrated branch (D107) and merged into on
 
 ---
 
-## D118 — The blind second-rater workflow rehearsed end to end in a scratch checkout; two conflicts found and left open; no label created (2026-11-30 UTC)
+## D122 — The blind second-rater workflow rehearsed end to end in a scratch checkout; two conflicts found and left open; no label created (2026-11-30 UTC)
 
 Written on a worker branch; the number is provisional until integration.
 
