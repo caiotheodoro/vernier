@@ -102,13 +102,13 @@
   },
   "removal_rehearsal": {
     "generated_by": "scripts/history_waiver_followup.py rehearse-removal --validate",
-    "observed_at": "2026-12-01T03:48:53Z",
-    "head_commit": "8cb3747d5ea48075c8a8485393bd719c02620b5a",
-    "worktree_clean": false,
-    "removal_inputs_sha256": "a70ef53d4f2117f4f84cee2c77edeea3cdce32f754af71c735ed6ad116ac3efe",
+    "observed_at": "2026-12-01T04:37:07Z",
+    "head_commit": "dce33dcbd4d0862905486c23cb8a02a7f3536496",
+    "worktree_clean": true,
+    "removal_inputs_sha256": "e15758c3b46ea899d84d35b816cca2eeee8590add4c89f0e7c58500b40f3b9b8",
     "python": "3.11.18",
     "validate_requested": true,
-    "scratch_remote_refs": 49,
+    "scratch_remote_refs": 50,
     "refs_deleted_on_the_scratch_remote": [
       "hillclimb/w1/vernier-artifact-release"
     ],
@@ -150,7 +150,7 @@
         "expect": "the text before is a prefix of the text after; one entry appended, numbered next",
         "observed": {
           "appended": [
-            "D131"
+            "D140"
           ]
         },
         "ok": true
@@ -233,7 +233,7 @@
         "observed": {
           "exit": 2,
           "pytest": [
-            "5 failed, 1484 passed, 8 skipped"
+            "5 failed, 1652 passed, 9 skipped"
           ],
           "targets_failed": [
             "check-hf-publish",
@@ -246,7 +246,7 @@
             "tests/test_snapshot_freshness.py"
           ],
           "also_changed": [],
-          "log_sha256": "708d36549bbb69cd0a117b7315893c6a09d5e6b89d2badb924d079c8617a4ed4"
+          "log_sha256": "25a2b9baf2a32ea0b281c918bd3b581a2062949cfa6150cc3df22193920d9d91"
         },
         "ok": true
       }
