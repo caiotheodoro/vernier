@@ -11,7 +11,7 @@
         domain-bias distil calibrate probe card validate privacy-gate \
         test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures margin paper paper-tables install-hooks paper-source \
         cluster-posthoc inter-rater-v2 uncertainty \
-        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic freeze-dinov2-features ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow check-ci-observations ci-runs ci-runs-all check-paper-stamp paper-rc check-paper-rc ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish coverage-caveat check-coverage-caveat check-registered-boundaries h2-replay r2-rehearsal check-r2-rehearsal waiver-cleanup-check waiver-cleanup-observe waiver-removal hf-package hf-package-verify hf-load-check snapshot-status ppi-coverage-profile hf-package-offline check-space-build waiver-followup-check waiver-followup-clone waiver-followup-github waiver-followup-rehearse paper-rc-status check-paper-rc-status
+        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic freeze-dinov2-features ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow check-ci-observations ci-runs ci-runs-all check-paper-stamp paper-rc check-paper-rc ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish coverage-caveat check-coverage-caveat check-registered-boundaries h2-replay r2-rehearsal check-r2-rehearsal waiver-cleanup-check waiver-cleanup-observe waiver-removal hf-package hf-package-verify hf-load-check snapshot-status ppi-coverage-profile hf-package-offline check-space-build waiver-followup-check waiver-followup-clone waiver-followup-github waiver-followup-rehearse paper-rc-status check-paper-rc-status hf-publish-dry-run hf-load-verify hf-ready hf-publish-package
 
 NOT_YET = @echo "not yet implemented -- see docs/HANDOFF.md for which wave lands this" >&2 && exit 1
 PASS ?= primary
@@ -221,6 +221,24 @@ check-space-build:  ## Offline (D137; run `make space` first): the built Space i
 
 hf-load-check: ## Needs `datasets` (D124): load every config of the staged dataset as a reader would; rewrite docs/HF-DATASET-LOAD.json.
 	$(DATASETS_PYTHON) scripts/hf_publish.py --load-check
+
+hf-publish-dry-run:  ## Offline, no credential (D140): run the upload path on hf/package/ with huggingface_hub's own operations and a recording stand-in for the API; print the commits it would send. Sends nothing.
+	python3 scripts/hf_publish.py --dry-run-upload hf/package
+
+hf-load-verify:  ## Needs `datasets` (D140): load every config from hf/package/dataset/ and compare with docs/HF-DATASET-LOAD.json. Writes nothing.
+	$(DATASETS_PYTHON) scripts/hf_publish.py --load-check --verify --from-package hf/package
+
+hf-ready:      ## ONE COMMAND, offline, no credential, uploads nothing (D140; needs node): build the Space, hold it to the plan, rebuild hf/package/ from this checkout, verify it, dry-run the upload, and load the dataset where DATASETS_PYTHON has `datasets`.
+	$(MAKE) space
+	$(MAKE) check-space-build hf-package-offline hf-package-verify hf-publish-dry-run
+	@if $(DATASETS_PYTHON) -c "import datasets" 2>/dev/null; then $(MAKE) hf-load-verify; \
+	else echo "hf-ready: NOT RUN: the dataset load check ($(DATASETS_PYTHON) has no datasets; set DATASETS_PYTHON)"; fi
+	@echo "hf-ready: hf/package/ is the committed plan's bytes. To publish them: HF_TOKEN=... make hf-publish-package"
+
+hf-publish-package:  ## UPLOADS (needs HF_TOKEN; D140): `hf-ready`, then send exactly hf/package/, one commit per Hub repository, after observing the Hub again. Refuses before building anything when no token is set.
+	@test -n "$$HF_TOKEN$$HUGGING_FACE_HUB_TOKEN" || { echo "hf-publish-package: needs HF_TOKEN; nothing was built or uploaded" >&2; exit 2; }
+	$(MAKE) hf-ready
+	python3 scripts/hf_publish.py --upload --from-package hf/package
 
 check-hf-publish:  ## Offline (D115, D124): the plan's .md is the rendering of its .json and its staged files are still this tree's (D125); the staged dataset, model and Space data carry the D097 retraction and consistent metadata; every dataset config is loadable as declared and matches the committed load record.
 	python3 scripts/hf_publish.py --check

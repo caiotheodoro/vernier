@@ -138,3 +138,23 @@ jobs:
       # and the plan was not retaken (`make space hf-plan`), or the build is not reproducible.
       - name: the built Space is the bytes the publish plan names
         run: python scripts/check_space_build.py
+      # D140: the whole publish package, not only the Space. From this runner's checkout and
+      # build, with no credential and no request to the Hub: every staged file is the byte the
+      # committed plan names, the package verifies, and the upload path, run on it with
+      # huggingface_hub's own operations against a recording stand-in, issues the plan's commits.
+      # `datasets` is not one of the project's extras and needs a newer huggingface_hub than
+      # constraints.txt pins, so this job installs the two versions docs/HF-DATASET-LOAD.json
+      # was taken with and nothing else of the project's.
+      - name: install what staging and loading the package need
+        run: |
+          python -m pip install --no-deps -e .
+          python -m pip install pydantic pyyaml -c constraints.txt
+          python -m pip install "datasets==5.2.0" "pyarrow==26.0.1"
+      - name: the publish package rebuilds offline as the plan's bytes
+        run: python scripts/hf_publish.py --rebuild-package hf/package
+      - name: the rebuilt package verifies
+        run: python scripts/hf_publish.py --verify-package hf/package
+      - name: the upload path, dry, issues the plan's commits and sends nothing
+        run: python scripts/hf_publish.py --dry-run-upload hf/package
+      - name: every dataset config in the package loads as the committed record says
+        run: python scripts/hf_publish.py --load-check --verify --from-package hf/package
