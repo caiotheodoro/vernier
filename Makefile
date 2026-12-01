@@ -11,7 +11,7 @@
         domain-bias distil calibrate probe card validate privacy-gate \
         test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures margin paper paper-tables install-hooks paper-source \
         cluster-posthoc inter-rater-v2 uncertainty \
-        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic freeze-dinov2-features ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow check-ci-observations ci-runs ci-runs-all check-paper-stamp paper-rc check-paper-rc ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish coverage-caveat check-coverage-caveat check-registered-boundaries h2-replay r2-rehearsal check-r2-rehearsal waiver-cleanup-check waiver-cleanup-observe waiver-removal hf-package hf-package-verify hf-load-check snapshot-status ppi-coverage-profile hf-package-offline check-space-build waiver-followup-check waiver-followup-clone waiver-followup-github waiver-followup-rehearse paper-rc-status check-paper-rc-status
+        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic freeze-dinov2-features ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow check-ci-observations ci-runs ci-runs-all check-paper-stamp paper-rc check-paper-rc ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish coverage-caveat check-coverage-caveat posthoc-companion check-posthoc-companion check-registered-boundaries h2-replay r2-rehearsal check-r2-rehearsal waiver-cleanup-check waiver-cleanup-observe waiver-removal hf-package hf-package-verify hf-load-check snapshot-status ppi-coverage-profile hf-package-offline check-space-build waiver-followup-check waiver-followup-clone waiver-followup-github waiver-followup-rehearse paper-rc-status check-paper-rc-status
 
 NOT_YET = @echo "not yet implemented -- see docs/HANDOFF.md for which wave lands this" >&2 && exit 1
 PASS ?= primary
@@ -143,6 +143,12 @@ coverage-caveat: ## D120: rewrite the PPI++ coverage caveat in README, WRITEUP, 
 check-coverage-caveat: ## D120: fail if a document's coverage caveat is not what data/ppi_coverage_posthoc.json renders, or the artifact no longer supports its wording.
 	python3 scripts/render_coverage_caveat.py --check
 
+posthoc-companion: ## D140: write the post-hoc companions MEASUREMENT_CARD.POSTHOC.json and space/public/data/posthoc_caveats.json from the committed card and data/ppi_coverage_posthoc.json. Run after `make card`. Writes no registered surface.
+	python3 scripts/emit_posthoc_companion.py
+
+check-posthoc-companion: ## D140: fail if a post-hoc companion is missing, stale against the card or the simulation, or no longer supported by the artifact.
+	python3 scripts/emit_posthoc_companion.py --check
+
 h6-diagnostics: ## EXPLORATORY (D104): why H6 failed and where the result stops, from committed predictions; renders docs/H6-NEGATIVE-DIAGNOSTICS.md
 	python3 scripts/h6_negative_diagnostics.py
 
@@ -243,7 +249,7 @@ release: check-paper-stamp  ## Build the deterministic public bundles + RELEASE_
 release-verify: ## Re-hash release/dist/ against its own index and checksums.
 	python3 scripts/build_release.py --verify release/dist
 
-validate: privacy-gate secret-scan check-frozen check-ci-workflow check-ci-observations release-hygiene test typecheck fixtures check-stale-prose check-prose-figures check-coverage-caveat coverage-accounting check-release-metadata check-paper-rc-status check-hf-publish check-deterministic check-reproduction check-r2-rehearsal check-registered-boundaries  ## All gates: structure, no placeholders, internal consistency, privacy, secrets, freeze, no stale design language, reproducible artifacts, CI still covering them.
+validate: privacy-gate secret-scan check-frozen check-ci-workflow check-ci-observations release-hygiene test typecheck fixtures check-stale-prose check-prose-figures check-coverage-caveat check-posthoc-companion coverage-accounting check-release-metadata check-paper-rc-status check-hf-publish check-deterministic check-reproduction check-r2-rehearsal check-registered-boundaries  ## All gates: structure, no placeholders, internal consistency, privacy, secrets, freeze, no stale design language, reproducible artifacts, CI still covering them.
 
 # docs/PRIVACY-CI.md describes each of the five gates below, what it cannot see, and how CI
 # runs the history-wide forms.

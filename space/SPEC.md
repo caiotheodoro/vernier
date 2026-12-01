@@ -313,6 +313,15 @@ type Stats = {
 Task labels for the UI live in one map in `types.ts`:
 `hand_count → "at least one hand"`, `hand_eq2 → "both hands"`, `manipulation → "active manipulation"`.
 
+### `posthoc_caveats.json` (post hoc, D140)
+
+Written by `scripts/emit_posthoc_companion.py`, not by the export above, from
+`data/ppi_coverage_posthoc.json`. `stats.json` neither holds nor names it; the page fetches it
+separately (`loadPosthoc`) and renders unchanged if it is missing. It carries, for each
+gold-corrected interval in `stats.ppi`, the simulated coverage of an interval so labelled, and
+the ranges over all cells. Views show a cell only when its `lo`/`hi` equal the interval printed,
+and every sentence drawn from it opens "Post hoc, not pre-registered". No boolean, no verdict.
+
 ## Rows API client — `src/data/rows.ts`
 
 Endpoint: `https://datasets-server.huggingface.co/rows?dataset=builddotai/Egocentric-10K-Evaluation&config=default&split=train&offset=<row>&length=<n>`.

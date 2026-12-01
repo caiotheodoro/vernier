@@ -55,6 +55,18 @@ Added by D132, after an audit of what rules 1 to 6 could not see:
 11. **Prose.** The reader-facing files do not say that a hypothesis holds when its record
     says it does not, or the reverse, in the fixed phrasings `PROSE_AFFIRM` and `PROSE_DENY`.
 
+Added by D140, after a branch that wrote a post-hoc caveat into the card and the Space's
+`stats.json` was refused by rules 5 and 6 (D134):
+
+12. **Post-hoc companions.** A post-hoc statement about a registered surface lives in a file of
+    its own (`POSTHOC_COMPANIONS`), written by a script that is not on a registered verdict's
+    path. Such a file says `status: post_hoc`; holds no boolean, no verdict key and no
+    hypothesis name; and names the content digest of the card it stands beside, so a stale one
+    is a finding. The reference runs one way: no registered surface and no source on a
+    registered verdict's path names a companion, and a companion's writer names no registered
+    surface as an output. Every JSON file under `space/public/data/` is a registered surface
+    or a declared companion.
+
 What this still cannot see: a verdict stated as a string or a number rather than a boolean
 (a new key such as `"verdict": "holds"` in a post-hoc file passes rule 9); prose that
 misreports a verdict in words other than the fixed phrasings; whether a diagnostic's
@@ -333,6 +345,29 @@ SURFACE_COPIES: dict[tuple[str, str], tuple[str, str]] = {
     ("space/public/data/stats.json", "h2.holds"): ("H2", "h2_holds"),
     ("space/public/data/stats.json", "agreement.h5.holds"): ("H5", "holds"),
 }
+
+
+
+# --- D140 -------------------------------------------------------------------------------------
+@dataclass(frozen=True)
+class Companion:
+    """A post-hoc file published beside a registered surface, which that surface never reads."""
+
+    path: str
+    beside: str  # the registered surface it qualifies
+    writer: str
+    decision: str
+
+
+POSTHOC_COMPANIONS: tuple[Companion, ...] = (
+    Companion("MEASUREMENT_CARD.POSTHOC.json", CARD, "scripts/emit_posthoc_companion.py", "D140"),
+    Companion("space/public/data/posthoc_caveats.json", SPACE_STATS, "scripts/emit_posthoc_companion.py", "D140"),
+)
+COMPANION_LABEL: tuple[str, str] = ("status", "post_hoc")
+SPACE_DATA_GLOB = "space/public/data/*.json"
+# A hypothesis or gate named in a companion's text. A companion qualifies an interval's label;
+# it has no business naming what a registration tests.
+HYPOTHESIS_NAME = re.compile(r"\b(?:H[1-7]b?|R2-G[12]|M-V2)\b")
 
 PROSE_SURFACES: tuple[str, ...] = (
     "README.md", "docs/WRITEUP.md", "docs/HANDOFF.md", "docs/MODEL_CARD.md", "docs/EVALS_CARD.md",
@@ -706,6 +741,96 @@ def check_read_graph(root: Path, tracked: list[str]) -> list[str]:
     return findings
 
 
+def _strings(obj: Any, prefix: str = "") -> list[tuple[str, str]]:
+    """(dotted path, text) for every key and every string value, at any depth."""
+    found: list[tuple[str, str]] = []
+    if isinstance(obj, dict):
+        for key, value in obj.items():
+            path = f"{prefix}.{key}" if prefix else key
+            found.append((path, key))
+            found.extend(_strings(value, path))
+    elif isinstance(obj, list):
+        for index, value in enumerate(obj):
+            found.extend(_strings(value, f"{prefix}[{index}]"))
+    elif isinstance(obj, str):
+        found.append((prefix, obj))
+    return found
+
+
+def check_companions(
+    root: Path, tracked: list[str], booleans: dict[str, dict[str, bool]]
+) -> tuple[list[str], list[dict[str, Any]]]:
+    """Rule 12: a post-hoc companion is labelled, verdict-free, current, and referenced by nothing registered."""
+    findings: list[str] = []
+    seen: list[dict[str, Any]] = []
+    declared = {c.path for c in POSTHOC_COMPANIONS}
+    verdict_keys = VERDICT_KEYS | {path.rpartition(".")[2] for name in booleans for path in booleans[name]} | {
+        key for key, bears_on in KNOWN_BOOLEANS.items() if bears_on
+    }
+    path_sources = _expand(root, tracked, VERDICT_PATH_SOURCES)
+    card_digest = _load(root, CARD).get("content_digest") if (root / CARD).is_file() else None
+    for rel in tracked:
+        if fnmatch.fnmatchcase(rel, SPACE_DATA_GLOB) and rel not in SURFACE_JSON and rel not in declared:
+            findings.append(f"{rel}: a file the Space loads that is neither a registered surface nor a declared post-hoc companion")
+    for companion in POSTHOC_COMPANIONS:
+        rel = companion.path
+        if rel in SURFACE_JSON or any(rel == d.path for d in DERIVED):
+            findings.append(f"{rel}: a post-hoc companion cannot also be a registered surface or a data artifact")
+        if companion.beside not in SURFACE_JSON:
+            findings.append(f"{rel}: stands beside {companion.beside}, which is not a registered surface")
+        if companion.writer in path_sources:
+            findings.append(f"{rel}: its writer {companion.writer} is on the path of a registered verdict")
+        if not (root / companion.writer).is_file():
+            findings.append(f"{rel}: its writer {companion.writer} is gone")
+        else:
+            writer_text = (root / companion.writer).read_text(errors="replace")
+            outputs = re.search(r"^OUTPUTS\b[^=]*=\s*\(([^)]*)\)", writer_text, re.M)
+            if outputs is None:
+                findings.append(f"{companion.writer}: a companion writer declares its outputs in one `OUTPUTS` tuple; none found")
+            else:
+                constants = dict(re.findall(r'^([A-Z_]+)\s*=\s*"([^"]+)"', writer_text, re.M))
+                names = re.findall(r"[A-Z_]+", outputs.group(1))
+                if not names or any(constants.get(name) not in declared for name in names):
+                    findings.append(f"{companion.writer}: `OUTPUTS` names a file that is not a declared post-hoc companion")
+        basename = Path(rel).name
+        for source in path_sources:
+            if basename in (root / source).read_text(errors="replace"):
+                findings.append(f"{source}: on the path of a registered verdict, and names the post-hoc companion {basename}")
+        for surface in SURFACE_JSON:
+            if (root / surface).is_file() and basename in (root / surface).read_text(errors="replace"):
+                findings.append(f"{surface}: a registered surface names the post-hoc companion {basename}")
+        if not (root / rel).is_file():
+            findings.append(f"{rel}: a declared post-hoc companion is missing")
+            continue
+        try:
+            payload = _load(root, rel)
+        except json.JSONDecodeError:
+            findings.append(f"{rel}: a post-hoc companion that does not parse")
+            continue
+        key, value = COMPANION_LABEL
+        if not isinstance(payload, dict) or payload.get(key) != value:
+            findings.append(f"{rel}: a post-hoc companion must say `{key}: {value}` at its top level")
+            continue
+        for dotted, _key, _value in _boolean_paths(payload):
+            findings.append(f"{rel}: `{dotted}` is a boolean; a post-hoc companion states none")
+        for dotted, text in _strings(payload):
+            if text in verdict_keys:
+                findings.append(f"{rel}: `{dotted}` carries the verdict or diagnostic key `{text}`")
+            elif (match := HYPOTHESIS_NAME.search(text)) is not None:
+                findings.append(f"{rel}: `{dotted}` names {match.group(0)}; a post-hoc companion names no hypothesis")
+        named_digest = None
+        for dotted, text in _strings(payload):
+            if dotted.rpartition(".")[2] == "content_digest":
+                named_digest = text
+        if rel == "MEASUREMENT_CARD.POSTHOC.json" and named_digest != card_digest:
+            findings.append(f"{rel}: qualifies a card with content digest {named_digest}; {CARD} has {card_digest}")
+        seen.append({
+            "path": rel, "beside": companion.beside, "writer": companion.writer, "decision": companion.decision,
+            "self_label": {key: value}, "sha256": sha256(root / rel),
+        })
+    return findings, seen
+
+
 def check_downstream(root: Path, verdicts: dict[str, dict[str, Any]], lock: dict[str, str]) -> list[str]:
     findings = []
     post_hoc_paths = [d.path for d in DERIVED if d.kind == "post_hoc"]
@@ -1015,6 +1140,8 @@ def audit(root: Path, tracked: list[str]) -> tuple[dict[str, Any], list[str]]:
     findings.extend(surface_findings)
     prose_findings, prose_scanned = check_prose(root, tracked, booleans)
     findings.extend(prose_findings)
+    companion_findings, companions = check_companions(root, tracked, booleans)
+    findings.extend(companion_findings)
     payload: dict[str, Any] = {
         "decision": DECISION,
         "what": "Which committed files state a registered verdict, which are post hoc, and where the two meet. "
@@ -1062,6 +1189,7 @@ def audit(root: Path, tracked: list[str]) -> tuple[dict[str, Any], list[str]]:
         "surfaces_scanned": surface_files(tracked),
         "surface_copies_of_registered_verdicts": surface_copies,
         "prose_scanned": prose_scanned,
+        "post_hoc_companions": companions,
         "added_by": "D132",
         "n_findings": len(findings),
         "findings": findings,
@@ -1178,6 +1306,19 @@ def render_md(payload: dict[str, Any]) -> str:
         lines.append(f"- `{copy['file']}#{copy['path']}` copies {copy['section']} `{copy['field']}`")
     lines += ["", "Scanned: " + ", ".join(f"`{rel}`" for rel in payload["surfaces_scanned"]) + "."]
     lines += ["", "Prose scanned for a verdict stated against its record: " + ", ".join(f"`{rel}`" for rel in payload["prose_scanned"]) + "."]
+    lines += [
+        "",
+        "## Post-hoc companions (D140)",
+        "",
+        "A post-hoc statement about a registered surface, in a file of its own. Each says `status: post_hoc`, holds no",
+        "boolean, verdict key or hypothesis name, and is named by no registered surface and no source on a registered",
+        "verdict's path.",
+        "",
+        "| File | Stands beside | Written by | Decision | SHA-256 |",
+        "|---|---|---|---|---|",
+    ]
+    for item in payload["post_hoc_companions"]:
+        lines.append(f"| `{item['path']}` | `{item['beside']}` | `{item['writer']}` | {item['decision']} | `{item['sha256']}` |")
     lines += ["", "## Findings", ""]
     lines += [f"- {finding}" for finding in payload["findings"]] or ["None."]
     return "\n".join(lines) + "\n"
@@ -1263,7 +1404,8 @@ def main(argv: list[str] | None = None) -> int:
         f"{len(REGISTERED_SECTIONS)} registered sections match {SECTION_LOCK}; "
         f"{n_post_hoc} post-hoc artifacts are labelled, their verdict copies equal the records, every "
         "boolean in a derived artifact is accounted for, no surface or prose file states a verdict "
-        "against its record, and no source on a registered verdict's path names a post-hoc artifact."
+        f"against its record, {len(POSTHOC_COMPANIONS)} post-hoc companions are labelled, verdict-free and named by no "
+        "registered surface, and no source on a registered verdict's path names a post-hoc artifact."
     )
     return 0
 

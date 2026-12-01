@@ -319,3 +319,37 @@ export interface RetractedCalibration {
   why_absent: string;
   n: number;
 }
+
+// Post hoc (docs/DECISIONS.md D113, D119, D140). `data/posthoc_caveats.json` is a file of its
+// own: `stats.json` does not hold or name it, and the page renders without it. For each
+// gold-corrected interval, how often an interval so labelled held the truth when its arm was
+// redrawn at its gold size. `min_coverage` is the lowest of the populations tried, not a floor.
+export type CoveragePosthoc = {
+  status: "post_hoc";
+  stated_level: number;
+  n_gold: number;
+  n_populations: number;
+  replicates: number;
+  min_coverage: number;
+  min_coverage_population: string;
+  max_miss_above_truth: number;
+  max_miss_below_truth: number;
+  lo: number;
+  hi: number;
+};
+
+export type PosthocCaveats = {
+  status: "post_hoc";
+  decision: string;
+  decisions: string[];
+  standing: string;
+  claim_ref: string;
+  card_companion: string;
+  level: number;
+  replicates: number;
+  n_populations: number;
+  gold_per_arm: { min: number; max: number };
+  prevalence_coverage: { min: number; max: number };
+  margin_coverage: { min: number; max: number };
+  ppi_coverage: Partial<Record<string, Partial<Record<string, CoveragePosthoc>>>>;
+};

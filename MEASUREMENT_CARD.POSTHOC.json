@@ -1,0 +1,149 @@
+{
+  "decision": "D140",
+  "intervals": [
+    {
+      "corpus": "egocentric-10k",
+      "coverage_posthoc": {
+        "max_miss_above_truth": 0.13819,
+        "max_miss_below_truth": 0.01242,
+        "min_coverage": 0.85604,
+        "min_coverage_population": "lower_bound",
+        "n_gold": 63,
+        "n_populations": 4,
+        "replicates": 200000,
+        "stated_level": 0.95,
+        "status": "post_hoc"
+      },
+      "interval_qualified": {
+        "hi": 0.979164450677342,
+        "lo": 0.869497349809276
+      },
+      "record_ref": "egocentric-10k/hand_count/P0b/qwen3-vl",
+      "statement": "The 95% is a large-sample label, not a measured coverage: simulated post hoc at this gold size, an interval so labelled contained the truth 85.6% of the time in the least favourable of the four populations tried, which is not a floor; it lay wholly above the truth in up to 13.8% of redraws and wholly below it in up to 1.2% (data/ppi_coverage_posthoc.json; docs/DECISIONS.md D113, D119).",
+      "task": "hand_count"
+    },
+    {
+      "corpus": "egocentric-10k",
+      "coverage_posthoc": {
+        "max_miss_above_truth": 0.059275,
+        "max_miss_below_truth": 0.016325,
+        "min_coverage": 0.92879,
+        "min_coverage_population": "upper_bound",
+        "n_gold": 63,
+        "n_populations": 4,
+        "replicates": 200000,
+        "stated_level": 0.95,
+        "status": "post_hoc"
+      },
+      "interval_qualified": {
+        "hi": 0.9221183682467423,
+        "lo": 0.7789957308696617
+      },
+      "record_ref": "egocentric-10k/manipulation/P0b/qwen3-vl",
+      "statement": "The 95% is a large-sample label, not a measured coverage: simulated post hoc at this gold size, an interval so labelled contained the truth 92.9% of the time in the least favourable of the four populations tried, which is not a floor; it lay wholly above the truth in up to 5.9% of redraws and wholly below it in up to 1.6% (data/ppi_coverage_posthoc.json; docs/DECISIONS.md D113, D119).",
+      "task": "manipulation"
+    },
+    {
+      "corpus": "ego4d",
+      "coverage_posthoc": {
+        "max_miss_above_truth": 0.070995,
+        "max_miss_below_truth": 0.027835,
+        "min_coverage": 0.91883,
+        "min_coverage_population": "plug_in",
+        "n_gold": 30,
+        "n_populations": 4,
+        "replicates": 200000,
+        "stated_level": 0.95,
+        "status": "post_hoc"
+      },
+      "interval_qualified": {
+        "hi": 0.72187289915295,
+        "lo": 0.5022167367013918
+      },
+      "record_ref": "ego4d/hand_count/P0b/qwen3-vl",
+      "statement": "The 95% is a large-sample label, not a measured coverage: simulated post hoc at this gold size, an interval so labelled contained the truth 91.9% of the time in the least favourable of the four populations tried, which is not a floor; it lay wholly above the truth in up to 7.1% of redraws and wholly below it in up to 2.8% (data/ppi_coverage_posthoc.json; docs/DECISIONS.md D113, D119).",
+      "task": "hand_count"
+    },
+    {
+      "corpus": "ego4d",
+      "coverage_posthoc": {
+        "max_miss_above_truth": 0.0688,
+        "max_miss_below_truth": 0.032745,
+        "min_coverage": 0.92085,
+        "min_coverage_population": "lower_bound",
+        "n_gold": 30,
+        "n_populations": 4,
+        "replicates": 200000,
+        "stated_level": 0.95,
+        "status": "post_hoc"
+      },
+      "interval_qualified": {
+        "hi": 0.6334748347766352,
+        "lo": 0.36652516522336476
+      },
+      "record_ref": "ego4d/manipulation/P0b/qwen3-vl",
+      "statement": "The 95% is a large-sample label, not a measured coverage: simulated post hoc at this gold size, an interval so labelled contained the truth 92.1% of the time in the least favourable of the four populations tried, which is not a floor; it lay wholly above the truth in up to 6.9% of redraws and wholly below it in up to 3.3% (data/ppi_coverage_posthoc.json; docs/DECISIONS.md D113, D119).",
+      "task": "manipulation"
+    },
+    {
+      "corpus": "epic-kitchens-100",
+      "coverage_posthoc": {
+        "max_miss_above_truth": 0.07531,
+        "max_miss_below_truth": 0.01507,
+        "min_coverage": 0.91574,
+        "min_coverage_population": "jeffreys",
+        "n_gold": 60,
+        "n_populations": 4,
+        "replicates": 200000,
+        "stated_level": 0.95,
+        "status": "post_hoc"
+      },
+      "interval_qualified": {
+        "hi": 0.9557403891157192,
+        "lo": 0.8326193992440694
+      },
+      "record_ref": "epic-kitchens-100/hand_count/P0b/qwen3-vl",
+      "statement": "The 95% is a large-sample label, not a measured coverage: simulated post hoc at this gold size, an interval so labelled contained the truth 91.6% of the time in the least favourable of the four populations tried, which is not a floor; it lay wholly above the truth in up to 7.5% of redraws and wholly below it in up to 1.5% (data/ppi_coverage_posthoc.json; docs/DECISIONS.md D113, D119).",
+      "task": "hand_count"
+    },
+    {
+      "corpus": "epic-kitchens-100",
+      "coverage_posthoc": {
+        "max_miss_above_truth": 0.05533,
+        "max_miss_below_truth": 0.01832,
+        "min_coverage": 0.92872,
+        "min_coverage_population": "jeffreys",
+        "n_gold": 60,
+        "n_populations": 4,
+        "replicates": 200000,
+        "stated_level": 0.95,
+        "status": "post_hoc"
+      },
+      "interval_qualified": {
+        "hi": 0.939734130670828,
+        "lo": 0.7816944407577435
+      },
+      "record_ref": "epic-kitchens-100/manipulation/P0b/qwen3-vl",
+      "statement": "The 95% is a large-sample label, not a measured coverage: simulated post hoc at this gold size, an interval so labelled contained the truth 92.9% of the time in the least favourable of the four populations tried, which is not a floor; it lay wholly above the truth in up to 5.5% of redraws and wholly below it in up to 1.8% (data/ppi_coverage_posthoc.json; docs/DECISIONS.md D113, D119).",
+      "task": "manipulation"
+    }
+  ],
+  "qualifies": {
+    "content_digest": "sha256:d36c0ac5d583d26499b9632da89097898356569e30217c9b1e341b026783fe6b",
+    "file": "MEASUREMENT_CARD.json",
+    "n_claims_qualified": 6,
+    "record_type": "PrevalenceEstimate"
+  },
+  "source": {
+    "decisions": [
+      "D113",
+      "D119"
+    ],
+    "file": "data/ppi_coverage_posthoc.json",
+    "sha256": "74aa1f1f89323e2d83788e6252205d5ae505d41d2f894e6c6fd168bdedd7c602"
+  },
+  "standing": "Post hoc and not pre-registered. Nothing here is a claim of the measurement card, changes a claim, an interval or a verdict of it, or is read by the script that writes it. It says how far the label on the card's gold-corrected intervals can be trusted at the gold sizes held.",
+  "status": "post_hoc",
+  "summary": "Interval coverage, post hoc and NOT pre-registered (docs/DECISIONS.md D113, D119): every gold-corrected prevalence and margin interval this project reports is a large-sample PPI++ interval on 30–63 gold frames per arm. Simulated at those sizes (200,000 redraws of each arm from each of four populations near its observed judge-by-rater table), an interval labelled 95% contains the truth 52.4–94.1% of the time for a single-corpus prevalence and 73.7–94.6% for a margin between corpora; 71 of the 80 simulated cells fall more than one point short of the label. The worst cases come from the population in which the judge errs less often than it did on the gold frames (the worst of the four in 8 of the 12 prevalence cells). The first version of this check (D113) left that population out and reported 84.2% and 91.7% as the lowest figures, which understated the problem (D119). The prevalence misses are one-sided: the interval lies wholly above the truth in up to 47.5% of redraws (Egocentric-10K ≥1 hand under the vendor's stored labels) and wholly below it in at most 11.9%. The lower limits are the less trustworthy ones, and the error runs in the vendor's favour. No widening factor repairs the margins. The factor that restores 95% in the three populations with at least the observed errors (at most 1.15) covers only 75.4% in the fourth; tuned over all four it reaches 2.91 and changes 1 of the 8 margin readings (the ≥1-hand lead over Ego4D under the vendor's stored labels no longer excludes zero). The leads over Ego4D do not depend on it: on the gold frames alone, with no judge output, Fisher's exact test rejects equal rater-positive rates between Egocentric-10K and Ego4D (Holm-adjusted over 4 tests, p = 0.008 on ≥1 hand and 0.011 on active manipulation) and does not separate Egocentric-10K from EPIC-KITCHENS-100 on either task. No printed interval was replaced and no corrected interval is offered, for a prevalence or for a margin: a one-sided miss is not repaired by widening both sides, and the tuned factor shows how fragile the method is, not a repaired interval. The simulation is post hoc and unregistered, covers four populations rather than every one (a worse one may exist), draws gold frames independently and takes the single rater's label as the truth; overdispersing the unlabelled judge count by the committed design effects lowers coverage further, to 44.2% at worst.",
+  "written_by": "scripts/emit_posthoc_companion.py"
+}

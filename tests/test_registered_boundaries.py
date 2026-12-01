@@ -48,6 +48,7 @@ def _mirror(tmp: Path, tracked: list[str]) -> list[str]:
         or p in (gate.CARD, gate.SPACE_STATS, gate.LOCK, gate.SECTION_LOCK, gate.REPORT_JSON, gate.REPORT_MD, "Makefile")
         or p in gate.PROSE_SURFACES
         or p in gate.surface_files(tracked)
+        or p in {c.path for c in gate.POSTHOC_COMPANIONS}  # D140
         or p.startswith(("scripts/", "src/vernier/", "cloud/"))
     ]
     wanted += [p for p in (gate.LOCK, gate.SECTION_LOCK, gate.REPORT_JSON, gate.REPORT_MD) if p not in wanted]
