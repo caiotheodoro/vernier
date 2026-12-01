@@ -301,7 +301,8 @@ def test_an_entry_number_taken_since_the_rehearsal_fails_the_offline_check(tmp_p
         hwf.write(tmp_path, record)
         assert hwf.check(tmp_path) == 1, wrong
     # Two entries, none, or no such step: none of them is "the next free one".
-    for observed in ({"appended": ["D003", "D004"]}, {"appended": []}, {}):
+    shapes: list[dict[str, Any]] = [{"appended": ["D003", "D004"]}, {"appended": []}, {}]
+    for observed in shapes:
         rehearsal["steps"][1]["observed"] = observed
         hwf.write(tmp_path, record)
         assert hwf.check(tmp_path) == 1, observed
