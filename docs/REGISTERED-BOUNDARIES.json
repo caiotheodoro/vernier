@@ -137,6 +137,18 @@
       "sha256_locked": null
     },
     {
+      "decision": "D133",
+      "generator": "scripts/ppi_coverage_profile_posthoc.py",
+      "kind": "post_hoc",
+      "lookalike_of_registered_record": false,
+      "note": null,
+      "path": "data/ppi_coverage_profile_posthoc.json",
+      "self_label": {
+        "status": "post_hoc"
+      },
+      "sha256_locked": null
+    },
+    {
       "decision": "D079",
       "generator": "scripts/margin_analysis.py",
       "kind": "post_hoc",
