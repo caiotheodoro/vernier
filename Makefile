@@ -258,7 +258,7 @@ check-frozen:  ## Frozen registrations, rubric, samples, labels and upstream pro
 
 # Last in `validate`, after the generators have run: a registered record a generator rewrote is
 # then a digest mismatch here (D121).
-check-registered-boundaries:  ## D121: registered records match docs/REGISTERED-RECORDS.sha256; every data/ artifact is classified registered or post hoc; post-hoc files say so, their verdict copies equal the records, and nothing on a registered verdict's path reads one.
+check-registered-boundaries:  ## D121: registered records match docs/REGISTERED-RECORDS.sha256; every data/ artifact is classified registered or post hoc; post-hoc files say so, their verdict copies equal the records, and nothing on a registered verdict's path reads one; D132: registered sections of mixed files match docs/REGISTERED-SECTIONS.sha256, every boolean in a derived artifact is accounted for, and no JSON surface or prose file states a verdict against its record.
 	python3 scripts/check_registered_boundaries.py
 
 h2-replay:  ## D121, offline, minutes: recompute both registered H2 records from the committed responses and the frozen membership files; `make check-deterministic SLOW=1` compares the bytes.

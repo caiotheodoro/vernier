@@ -109,6 +109,124 @@ None of these may name a post-hoc artifact.
 - `src/vernier/sampling/membership.py`
 - `src/vernier/sampling/revisions.py`
 
+## Registered sections, locked by content (D132)
+
+Each is one dotted path in a committed record. `docs/REGISTERED-SECTIONS.sha256` holds the SHA-256 of its canonical JSON
+(sorted keys, no whitespace); a line there is added once and never replaced by the tool.
+
+| Analysis | Section | Booleans the section states |
+|---|---|---|
+| H1 | `data/e2_full_n10000.json#H1` | `hand_ge1_rate.within_2pp_tolerance`: true, `hand_eq2_rate.within_2pp_tolerance`: false, `active_manipulation_rate.within_2pp_tolerance`: true |
+| H1b | `data/e2_full_n10000.json#H1b` | `p0_variants_disagree`: false |
+| H3 | `data/e5_full_n2000.json#H3` | `manipulation_spread_at_least_5pp`: false, `manipulation_spread_exceeds_hand_count_spread`: true, `p3_glove_moves_hand_count_by_at_least_2pp`: false |
+| H4 | `data/wave4_analysis.json#H4` | `holds`: false |
+| H5 | `data/wave4_analysis.json#H5` | `epic_kitchens_higher`: true, `holds`: false |
+| intra-rater gate | `data/wave4_analysis.json#intra_rater` | none |
+| PPI prevalence | `data/wave4_analysis.json#ppi` | none |
+| H7 | `data/wave4_analysis.json#H7_calibration` | none |
+
+## Copies of a registered boolean under another name (D132)
+
+Each must equal the record.
+
+- `data/uncertainty_sensitivity.json#prompt_variants.sweep.H3_sensitivity.committed_manipulation_spread_at_least_5pp` copies H3 `manipulation_spread_at_least_5pp`
+- `data/uncertainty_sensitivity.json#prompt_variants.sweep.H3_sensitivity.committed_p3_glove_moves_hand_count_by_at_least_2pp` copies H3 `p3_glove_moves_hand_count_by_at_least_2pp`
+- `data/uncertainty_sensitivity.json#prompt_variants.sweep.H3_sensitivity.spread_ordering.committed_manipulation_spread_exceeds_hand_count_spread` copies H3 `manipulation_spread_exceeds_hand_count_spread`
+
+## A registered section's booleans, recomputed on other inputs (D132)
+
+| Field | Repeats | Value | Registered value | Differs | Acknowledged by |
+|---|---|---|---|---|---|
+| `data/wave4_analysis.json#vendor_agreement_and_h5.H5.epic_kitchens_higher` | H5 | false | true | yes | D099 |
+| `data/e2_100k_eval.json#published_comparison.hand_ge1_rate.within_2pp_tolerance` | H1 | true | true | no |  |
+| `data/e2_100k_eval.json#published_comparison.hand_eq2_rate.within_2pp_tolerance` | H1 | false | false | no |  |
+| `data/e2_100k_eval.json#published_comparison.active_manipulation_rate.within_2pp_tolerance` | H1 | true | true | no |  |
+| `data/e2_100k_eval.json#prompt_variant_comparison.p0_variants_disagree` | H1b | false | false | no |  |
+
+## Post-hoc diagnostic booleans that bear on a hypothesis (D132)
+
+None of these is a verdict, and none is the registered rule. They are printed so that a changed one is a diff here.
+
+| Field | Bears on | Value |
+|---|---|---|
+| `data/net_overcall_posthoc.json#judges.gemini-2.5-flash.overall.hand_ge1.net_overcall_significant` | error direction | true |
+| `data/net_overcall_posthoc.json#judges.gemini-2.5-flash.overall.manipulation.net_overcall_significant` | error direction | false |
+| `data/net_overcall_posthoc.json#judges.gemini-2.5-flash.per_corpus.egocentric-10k.hand_ge1.net_overcall_significant` | error direction | false |
+| `data/net_overcall_posthoc.json#judges.gemini-2.5-flash.per_corpus.egocentric-10k.manipulation.net_overcall_significant` | error direction | false |
+| `data/net_overcall_posthoc.json#judges.gemini-2.5-flash.per_corpus.epic-kitchens-100.hand_ge1.net_overcall_significant` | error direction | false |
+| `data/net_overcall_posthoc.json#judges.gemini-2.5-flash.per_corpus.epic-kitchens-100.manipulation.net_overcall_significant` | error direction | false |
+| `data/net_overcall_posthoc.json#judges.gemini-2.5-flash.per_corpus.ego4d.hand_ge1.net_overcall_significant` | error direction | false |
+| `data/net_overcall_posthoc.json#judges.gemini-2.5-flash.per_corpus.ego4d.manipulation.net_overcall_significant` | error direction | false |
+| `data/net_overcall_posthoc.json#judges.gemini-2.5-flash.sensitivity.first_batch_93.hand_ge1.net_overcall_significant` | error direction | true |
+| `data/net_overcall_posthoc.json#judges.gemini-2.5-flash.sensitivity.first_batch_93.manipulation.net_overcall_significant` | error direction | true |
+| `data/net_overcall_posthoc.json#judges.gemini-2.5-flash.sensitivity.second_batch_60.hand_ge1.net_overcall_significant` | error direction | false |
+| `data/net_overcall_posthoc.json#judges.gemini-2.5-flash.sensitivity.second_batch_60.manipulation.net_overcall_significant` | error direction | false |
+| `data/net_overcall_posthoc.json#judges.gemini-2.5-flash.sensitivity.excluding_le_2s.hand_ge1.net_overcall_significant` | error direction | true |
+| `data/net_overcall_posthoc.json#judges.gemini-2.5-flash.sensitivity.excluding_le_2s.manipulation.net_overcall_significant` | error direction | false |
+| `data/net_overcall_posthoc.json#judges.qwen3-vl.overall.hand_ge1.net_overcall_significant` | error direction | true |
+| `data/net_overcall_posthoc.json#judges.qwen3-vl.overall.manipulation.net_overcall_significant` | error direction | true |
+| `data/net_overcall_posthoc.json#judges.qwen3-vl.per_corpus.egocentric-10k.hand_ge1.net_overcall_significant` | error direction | false |
+| `data/net_overcall_posthoc.json#judges.qwen3-vl.per_corpus.egocentric-10k.manipulation.net_overcall_significant` | error direction | false |
+| `data/net_overcall_posthoc.json#judges.qwen3-vl.per_corpus.epic-kitchens-100.hand_ge1.net_overcall_significant` | error direction | false |
+| `data/net_overcall_posthoc.json#judges.qwen3-vl.per_corpus.epic-kitchens-100.manipulation.net_overcall_significant` | error direction | false |
+| `data/net_overcall_posthoc.json#judges.qwen3-vl.per_corpus.ego4d.hand_ge1.net_overcall_significant` | error direction | false |
+| `data/net_overcall_posthoc.json#judges.qwen3-vl.per_corpus.ego4d.manipulation.net_overcall_significant` | error direction | false |
+| `data/net_overcall_posthoc.json#judges.qwen3-vl.sensitivity.first_batch_93.hand_ge1.net_overcall_significant` | error direction | false |
+| `data/net_overcall_posthoc.json#judges.qwen3-vl.sensitivity.first_batch_93.manipulation.net_overcall_significant` | error direction | true |
+| `data/net_overcall_posthoc.json#judges.qwen3-vl.sensitivity.second_batch_60.hand_ge1.net_overcall_significant` | error direction | false |
+| `data/net_overcall_posthoc.json#judges.qwen3-vl.sensitivity.second_batch_60.manipulation.net_overcall_significant` | error direction | false |
+| `data/net_overcall_posthoc.json#judges.qwen3-vl.sensitivity.excluding_le_2s.hand_ge1.net_overcall_significant` | error direction | true |
+| `data/net_overcall_posthoc.json#judges.qwen3-vl.sensitivity.excluding_le_2s.manipulation.net_overcall_significant` | error direction | true |
+| `data/ppi_coverage_posthoc.json#gold_only_exact.comparisons.egocentric-10k_minus_epic-kitchens-100.hand_count.rejects_equal_rates` | corpus difference | false |
+| `data/ppi_coverage_posthoc.json#gold_only_exact.comparisons.egocentric-10k_minus_epic-kitchens-100.manipulation.rejects_equal_rates` | corpus difference | false |
+| `data/ppi_coverage_posthoc.json#gold_only_exact.comparisons.egocentric-10k_minus_ego4d.hand_count.rejects_equal_rates` | corpus difference | true |
+| `data/ppi_coverage_posthoc.json#gold_only_exact.comparisons.egocentric-10k_minus_ego4d.manipulation.rejects_equal_rates` | corpus difference | true |
+| `data/uncertainty_sensitivity.json#clustering.arms.S10k-U.tasks.hand_ge1.worker_deff_reaches_h2_threshold_any_estimator` | H2 | false |
+| `data/uncertainty_sensitivity.json#clustering.arms.S10k-U.tasks.hand_eq2.worker_deff_reaches_h2_threshold_any_estimator` | H2 | false |
+| `data/uncertainty_sensitivity.json#clustering.arms.S10k-U.tasks.active_manipulation.worker_deff_reaches_h2_threshold_any_estimator` | H2 | false |
+| `data/uncertainty_sensitivity.json#clustering.arms.S10k-S.tasks.hand_ge1.worker_deff_reaches_h2_threshold_any_estimator` | H2 | false |
+| `data/uncertainty_sensitivity.json#clustering.arms.S10k-S.tasks.hand_eq2.worker_deff_reaches_h2_threshold_any_estimator` | H2 | false |
+| `data/uncertainty_sensitivity.json#clustering.arms.S10k-S.tasks.active_manipulation.worker_deff_reaches_h2_threshold_any_estimator` | H2 | false |
+| `data/uncertainty_sensitivity.json#prompt_variants.sweep.H3_sensitivity.manipulation_spread_upper_bound_below_threshold` | H3 | true |
+| `data/uncertainty_sensitivity.json#prompt_variants.sweep.H3_sensitivity.glove_abs_shift_upper_bound_below_threshold` | H3 | true |
+| `data/uncertainty_sensitivity.json#prompt_variants.sweep.H3_sensitivity.spread_ordering.manipulation_observed_spread_exceeds_hand_count_upper_bound` | H3 | true |
+| `data/uncertainty_sensitivity.json#abstention_calibration.probe_abstention.human_gold_evaluation_half.optimistic_search_reaches_target_coverage` | H6 | false |
+| `data/uncertainty_sensitivity.json#abstention_calibration.probe_abstention.human_gold_calibration_half.optimistic_search_reaches_target_coverage` | H6 | false |
+| `data/uncertainty_sensitivity.json#abstention_calibration.probe_abstention.human_gold_both_halves.optimistic_search_reaches_target_coverage` | H6 | false |
+| `data/uncertainty_sensitivity.json#abstention_calibration.probe_abstention.teacher_fidelity_holdout.optimistic_search_reaches_target_coverage` | H6 | false |
+| `data/h6_negative_diagnostics.json#risk_coverage.calibration_gold.floor_reachable_with_wilson_bound` | H6 | false |
+| `data/h6_negative_diagnostics.json#risk_coverage.eval_gold.floor_reachable_with_wilson_bound` | H6 | true |
+| `data/h6_negative_diagnostics.json#risk_coverage.all_gold_at_run_time.floor_reachable_with_wilson_bound` | H6 | true |
+| `data/h6_negative_diagnostics.json#risk_coverage.teacher_holdout.floor_reachable_with_wilson_bound` | H6 | true |
+| `data/h6_negative_diagnostics.json#oracle_ordering.calibration_gold.reaches_target_coverage` | H6 | true |
+| `data/h6_negative_diagnostics.json#oracle_ordering.all_gold_at_run_time.reaches_target_coverage` | H6 | true |
+| `data/h6_all_labels_posthoc.json#all_labels_run.meets_floor_on_eval` | H6 | true |
+| `data/h6_all_labels_posthoc.json#all_labels_run.meets_target_coverage_on_eval` | H6 | false |
+| `data/h6_all_labels_posthoc.json#first_batch_calibration_added_batch_evaluation.meets_floor_on_eval` | H6 | true |
+| `data/h6_all_labels_posthoc.json#first_batch_calibration_added_batch_evaluation.meets_target_coverage_on_eval` | H6 | false |
+| `data/h6_all_labels_posthoc.json#risk_coverage.all_labels_calibration_half.floor_reachable_with_wilson_bound` | H6 | true |
+| `data/h6_all_labels_posthoc.json#risk_coverage.all_labels_evaluation_half.floor_reachable_with_wilson_bound` | H6 | true |
+| `data/h6_all_labels_posthoc.json#risk_coverage.all_labels.floor_reachable_with_wilson_bound` | H6 | true |
+| `data/h6_all_labels_posthoc.json#risk_coverage.first_batch.floor_reachable_with_wilson_bound` | H6 | true |
+| `data/h6_all_labels_posthoc.json#risk_coverage.added_batch.floor_reachable_with_wilson_bound` | H6 | false |
+| `data/h6_all_labels_posthoc.json#oracle_ordering.all_labels_calibration_half.reaches_target_coverage` | H6 | true |
+| `data/h6_all_labels_posthoc.json#oracle_ordering.all_labels.reaches_target_coverage` | H6 | true |
+| `data/wave4_analysis.json#h6_a8_baseline.teacher_fidelity_holdout.hand_count_ternary.beats_constant_baseline` | H6 | true |
+| `data/wave4_analysis.json#h6_a8_baseline.teacher_fidelity_holdout.hand_ge1.beats_constant_baseline` | H6 | true |
+| `data/wave4_analysis.json#h6_a8_baseline.human_gold_eval_split.hand_count_ternary.beats_constant_baseline` | H6 | true |
+| `data/wave4_analysis.json#h6_a8_baseline.human_gold_eval_split.hand_ge1.beats_constant_baseline` | H6 | true |
+
+## Surfaces (D132)
+
+JSON a reader or a page loads. A registered boolean key in one is a declared copy that equals the record:
+
+- `space/public/data/stats.json#agreement.h5.holds` copies H5 `holds`
+- `space/public/data/stats.json#h2.holds` copies H2 `h2_holds`
+
+Scanned: `MEASUREMENT_CARD.json`, `docs/AVAILABILITY.json`, `docs/CI-RUNS.json`, `docs/HF-DATASET-LOAD.json`, `docs/HF-PUBLISH-PLAN.json`, `docs/HISTORY-WAIVER-CLEANUP.json`, `docs/PAPER-RC.json`, `docs/R2-REHEARSAL.json`, `space/public/data/frames.json`, `space/public/data/stats.json`.
+
+Prose scanned for a verdict stated against its record: `README.md`, `docs/WRITEUP.md`, `docs/HANDOFF.md`, `docs/MODEL_CARD.md`, `docs/EVALS_CARD.md`, `docs/DATASET_CARD.md`, `docs/blog-vernier.md`, `docs/methodology.md`, `paper/vernier.tex`.
+
 ## Findings
 
 None.
