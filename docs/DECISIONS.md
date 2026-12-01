@@ -4785,3 +4785,30 @@ No tolerance was added and the artifact was not moved from the byte gate to a nu
 **Not retaken with this entry.** The waiver follow-up's rehearsal (D138) is of the removal edit, which this entry does not change; the handoff paragraph was rewritten in the same number of lines so that the patch's line numbers hold. Its record names the entry number the removal would have appended at the time it ran, which is now this one's; the next rehearsal corrects it. The two snapshots, the stamp and the run record are retaken after this commit is pushed, as D148 describes for itself.
 
 **Reversal.** Cut the branch again from this head, find the values that differ between two machines, and either make the generator's choices robust to last-digit differences or state a numeric gate for it with the measurement behind the tolerance; then merge it under the next free number, citing D143 and this entry.
+
+---
+
+## D151 — The paper says which paired readings hold on the primary labels only (D142's wording, from generated macros), and the release candidate is rebuilt on that paper (2026-12-01 UTC)
+
+D142 found that one of D103's readings does not survive the rater's own review labels and left two paper sentences for "the next revision": the abstract's paired-test sentence and the judge-error section's sentence that the open judge clears the level on both tasks. The fifth-wave verifier carried it as nonblocking item 6, with the stale candidate record (D146, which did not finish the rebuild). This entry is that revision and that rebuild. It types no result. This number is the branch's own and may be renumbered at integration; `make paper-rc-read READ=<new number>` then repoints the record.
+
+**Was a rebuild justified.** Yes, for a reason a reader can see this time: the pages change. The record was of a paper whose abstract did not carry D142's qualification.
+
+**What the paper says now.** Every figure is a macro written by `scripts/export_paper_tables.py` from `data/rater_review_sensitivity_posthoc.json` (`_rev_macros`); none is typed, and none is repeated here.
+
+- *Abstract.* After the vendor's paired figures: the open judge's pooled paired readings reach the level on both tasks on the primary labels only; under the review labels its manipulation reading does not; and the count of reversed over-call frames that would undo each of its two readings.
+- *Judge-error section.* The sentence that the open judge clears the level on both tasks now ends "and on the primary labels only", followed by what the review pass was (how many frames, how many chosen by disagreement with the open judge, the rest controls, not folded into gold), what substitution does to the open judge's manipulation cell, that the vendor's two pooled readings keep their side of the level, the tipping points of the three pooled readings that clear it, and that this is a sensitivity, post hoc, on a set selected by disagreement with one judge.
+- *Limitations.* The bullet on rate asymmetry gains one sentence pointing at the same result. *Deviations table.* The post hoc row names the reading under the review labels.
+- The paper had never described the review pass; the section sentence is its first mention, and is as short as naming it allows.
+
+**What holds the wording.** `scripts/check_prose_figures.py` pins the nine new macros to their artifact fields, independently of the exporter, and fails if the paper stops using one. `tests/test_prose_gate_mutations.py` moves each headline macro and the artifact under the paper and expects the gate to fail. Macros cannot hold words, so `tests/test_paper_review_sensitivity_wording.py` holds each reading ("on the primary labels only", "no longer clears", the vendor's readings staying, "thin against rater error", the limitation sentence) to the artifact fields it rests on, in both directions: the sentence must be there while the artifact supports it and must go when it does not.
+
+**What followed from the paper reading a new file.** The provenance and digest tables are generated from what the builders read, so they gained the file. `scripts/hf_publish.py` refuses a dataset release that omits a result file the paper cites, so `scripts/export_hf_dataset.py` now ships it under `results/`, and the publish plan and the availability snapshot were retaken on the committed tree (D125). Nothing was uploaded. The digest table's last column heading was shortened ("read by") because the new path made the table overfull; the caption already says what the column counts.
+
+**What did not change.** No label, membership file, frozen or registered file, registered verdict, card (`MEASUREMENT_CARD.json` is byte for byte what it was), `CITATION.cff`, `.zenodo.json`, or result artifact. `data/rater_review_sensitivity_posthoc.json` is read, not rewritten. D080, D103 and D142 are not edited. The conclusion's sentence on the paired test speaks of the vendor only and holds on both label sets, so it is untouched. No tag, deposit, upload, pull request or version rename; D116's choice is still the owner's.
+
+**What a read of the pages found.** In the paragraph *The record*, added with it.
+
+**Limits.** The qualification is as weak as its source: the review labels are not better truth than the primary ones (D142's own limits apply unchanged), and the tipping points are counts with no probability attached. The abstract is longer by one clause. The wording tests hold sentences by exact phrase; a rewording fails them until the phrase moves, which is the intent, and they cannot tell a fair paraphrase from an unfair one.
+
+**Reversal.** Revert the commits: the macros, pins, tests, the shipped file and the sentences go, and the record is stale again against whatever paper stands. A second rater's labels (R2-G2) supersede the substitution; the sentences then go with the artifact, and the wording tests fail until they do.
