@@ -19,8 +19,9 @@ head of any other branch, and whether GitHub's own comparison of `HEAD` with the
 with the clone's. `rehearse-removal` builds a scratch remote holding every ref of this clone,
 clones it, runs `apply-removal` where it must refuse, deletes the branch on the scratch remote
 only, runs `apply-removal` again, and then runs `make space-stats` and `make -k validate` on
-the tree that leaves. Two gates are expected to fail there and no other: the ones that hold the
-two dated snapshots to the tree (D125), which the new decision entry makes stale.
+the tree that leaves. Two gates must fail there, the ones that hold the two dated snapshots to
+the tree (D125), which the new decision entry makes stale; and whatever fails must pass once
+the snapshots' record of the stale file is rewritten to the tree in the scratch clone (D151).
 
 `docs/HISTORY-WAIVER-FOLLOWUP.json` is the observation; `docs/HISTORY-WAIVER-FOLLOWUP.md` is
 rendered from it and from nothing else. Each command rewrites its own section and keeps the
@@ -282,8 +283,13 @@ SPACE_STATS = "space/public/data/stats.json"
 # The gates that hold docs/AVAILABILITY.json and docs/HF-PUBLISH-PLAN.json to the tree (D125).
 # Retaking those snapshots needs the network and a pushed commit, which a scratch remote is not.
 SNAPSHOT_GATES = ("check-hf-publish", "check-release-metadata")
-# D149: `tests/test_hf_dry_run.py` holds the publish plan's derived half to the checkout (D145),
-# so it is the fourth file that fails when the removal's new entry makes the plan stale.
+# D151. Until D151 this tuple was compared for equality with the test files that failed, so a
+# fifth test file that held a snapshot to the tree meant an edit here that made the rehearsal
+# accept more (D149 was that edit, for `tests/test_hf_dry_run.py`). It is now a floor and no
+# longer a ceiling: each file named here must fail, and what else may fail is not typed
+# anywhere. It is decided by `snapshot_counterfactual`: whatever failed has to pass once the
+# snapshots' record of the stale files, and nothing else, is brought up to the tree. Adding a
+# name here can only make the rehearsal refuse more.
 SNAPSHOT_TESTS = (
     "tests/test_check_release_metadata.py",
     "tests/test_hf_dry_run.py",
@@ -292,6 +298,121 @@ SNAPSHOT_TESTS = (
 )
 _MAKE_FAILED = re.compile(r"^make(?:\[\d+\])?: \*\*\* \[[^\]]*?:\d+: ([\w.-]+)\] Error", re.M)
 _PYTEST_SUMMARY = re.compile(r"^=+ (\d[^=]*?) in [\d.]+s(?: \([\d:]+\))? =+$", re.M)
+_TEST_FAILED = re.compile(r"^(?:FAILED|ERROR) (tests/[\w./-]+\.py)(?:::(\S+))?", re.M)
+
+
+def failed_tests(log: str) -> tuple[list[str], list[str]]:
+    """The test files with a failure or an error in pytest's short summary, and the test ids.
+    An id that holds a space is cut at it; the files are what the rehearsal decides on."""
+    found = _TEST_FAILED.findall(log)
+    return sorted({path for path, _ in found}), sorted({f"{path}::{test}" if test else path for path, test in found})
+
+
+_JSON_STYLES: tuple[dict[str, Any], ...] = (
+    {"indent": 1, "sort_keys": True},
+    {"indent": 1, "sort_keys": True, "ensure_ascii": False},
+)
+
+
+def _restate(node: Any, old: dict[str, Any], new: dict[str, Any]) -> int:
+    """Rewrite, in place, each JSON object that records the file `old` describes: one that holds
+    its SHA-256 under any key. The digest, and the blob id and size where the same object holds
+    the old ones, become the new file's. Returns how many objects were rewritten."""
+    count = 0
+    if isinstance(node, dict):
+        if old["sha256"] in node.values():
+            count += 1
+            for key, value in list(node.items()):
+                if value == old["sha256"]:
+                    node[key] = new["sha256"]
+                elif (key, value) in (("git_oid", old["git_oid"]), ("size", old["size"])):
+                    node[key] = new[key]
+        count += sum(_restate(child, old, new) for child in node.values())
+    elif isinstance(node, list):
+        count += sum(_restate(child, old, new) for child in node)
+    return count
+
+
+def snapshot_counterfactual(work: Path, stale: list[str], test_files: list[str], targets: list[str], env: dict[str, str]) -> dict[str, Any]:
+    """Would what failed pass if the snapshots described the tree? Asked in the scratch clone.
+
+    `stale` are the files `scripts/snapshot_freshness.py` named: files both snapshots hashed and
+    the removal changed. For each, the snapshots' record of it (digest, blob id, size) is
+    rewritten to the file as committed in the scratch clone, in the two `.json` files by
+    structure and in their two renderings by text. Nothing else in the tree is touched. The
+    failed test files are then run whole, and the failed targets other than `test` are made.
+    The four snapshot files are restored afterwards.
+
+    This is not a retake. A retake asks the hosts, and names a new commit and time; here the
+    far side of each comparison stays as it was observed. What it shows is narrower and is the
+    thing the rehearsal needs: each failure depends on the snapshots' record of those files and
+    on nothing else the removal did. A failure with another cause is still a failure here.
+    """
+    import snapshot_freshness as sf  # noqa: PLC0415 - the scratch clone's paths, this checkout's module
+
+    rewritten: dict[str, int] = {}
+    for path in stale:
+        was = subprocess.run(["git", "show", f"HEAD~1:{path}"], cwd=work, capture_output=True, check=True).stdout
+        now = (work / path).read_bytes()
+        old: dict[str, Any] = {"sha256": hashlib.sha256(was).hexdigest(), "git_oid": hwc._git(work, "rev-parse", f"HEAD~1:{path}").strip(), "size": len(was)}
+        new: dict[str, Any] = {"sha256": hashlib.sha256(now).hexdigest(), "git_oid": hwc._git(work, "rev-parse", f"HEAD:{path}").strip(), "size": len(now)}
+        for name in sf.SNAPSHOT_FILES:
+            target = work / name
+            if name.endswith(".json"):
+                text = target.read_text()
+                document = json.loads(text)
+                style = next((k for k in _JSON_STYLES if json.dumps(document, **k) + "\n" == text), None)
+                if style is None:
+                    raise RuntimeError(f"{name} is not serialised in a way this rehearsal knows how to write back")
+                n = _restate(document, old, new)
+                if n:
+                    target.write_text(json.dumps(document, **style) + "\n")
+            else:
+                text = target.read_text()
+                n = text.count(old["sha256"]) + text.count(old["git_oid"])
+                if n:
+                    target.write_text(text.replace(old["sha256"], new["sha256"]).replace(old["git_oid"], new["git_oid"]))
+            rewritten[name] = rewritten.get(name, 0) + n
+    touched = sorted(line[3:] for line in hwc._git(work, "status", "--porcelain").splitlines())
+    fresh = _sh(work, sys.executable, str(work / "scripts" / "snapshot_freshness.py"), env=env)
+    tests = _sh(work, sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", *test_files, env=env) if test_files else None
+    gates = _sh(work, "make", "-k", *targets, env=env) if targets else None
+    observed: dict[str, Any] = {
+        "records_rewritten": rewritten,
+        "files_touched": touched,
+        "snapshot_freshness_exit": fresh.returncode,
+        "pytest_exit": tests.returncode if tests else None,
+        "pytest": _PYTEST_SUMMARY.findall(tests.stdout) if tests else [],
+        "test_files_still_failing": failed_tests(tests.stdout + tests.stderr)[0] if tests else [],
+        "make_exit": gates.returncode if gates else None,
+        "targets_still_failing": sorted(set(_MAKE_FAILED.findall(gates.stdout + gates.stderr))) if gates else [],
+    }
+    hwc._git(work, "checkout", "--", *sf.SNAPSHOT_FILES)
+    observed["restored"] = hwc._git(work, "status", "--porcelain").strip() == ""
+    observed["holds"] = bool(
+        stale
+        and set(touched) <= set(sf.SNAPSHOT_FILES)
+        and fresh.returncode == 0
+        and tests is not None and tests.returncode == 0
+        and gates is not None and gates.returncode == 0
+        and observed["restored"]
+    )  # fmt: skip
+    return observed
+
+
+def validate_verdict(targets_failed: list[str], test_files_failed: list[str], written: list[str], counterfactual: dict[str, Any] | None) -> dict[str, bool]:
+    """The rule for the `make -k validate` step, as four statements that must all hold (D151).
+
+    No list of failures that are allowed is typed. `SNAPSHOT_GATES` and `SNAPSHOT_TESTS` say
+    what must fail, because each holds a snapshot to the tree and the removal makes the
+    snapshots stale; one of them passing is a gate that stopped looking. Whether anything else
+    that failed is the same kind of failure is the counterfactual's answer, not a name's."""
+    return {
+        "every_snapshot_gate_failed": set(SNAPSHOT_GATES) <= set(targets_failed) and "test" in targets_failed,
+        "every_named_snapshot_test_file_failed": set(SNAPSHOT_TESTS) <= set(test_files_failed),
+        "every_failure_passes_once_the_snapshots_describe_the_tree": bool(counterfactual and counterfactual["holds"]),
+        "no_tracked_file_written": not written,
+    }
 
 
 def rehearse_removal(root: Path, *, validate: bool, keep_log: Path | None = None) -> dict[str, Any]:  # noqa: PLR0915
@@ -413,13 +534,23 @@ def rehearse_removal(root: Path, *, validate: bool, keep_log: Path | None = None
                 keep_log.write_text(log)
             summaries = _PYTEST_SUMMARY.findall(run.stdout)
             failed = sorted(set(_MAKE_FAILED.findall(log)))
-            tests_failed = sorted(set(re.findall(r"^FAILED (tests/[\w.]+)::", log, re.M)))
+            tests_failed, test_ids = failed_tests(log)
             written = sorted(line[3:] for line in hwc._git(work, "status", "--porcelain").splitlines())
+            other_targets = [t for t in failed if t != "test"]
+            counterfactual = None if written else snapshot_counterfactual(work, named, tests_failed, other_targets, env)
+            verdict = validate_verdict(failed, tests_failed, written, counterfactual)
             step(
                 "make -k validate on the committed tree the removal leaves",
-                "the only targets that fail are the two snapshot gates and the test suite, and the only test files with a failure are the four that hold the snapshots; no tracked file is written",
-                {"exit": run.returncode, "pytest": summaries, "targets_failed": failed, "test_files_failed": tests_failed, "also_changed": written, "log_sha256": _sha256(log)},
-                failed == sorted((*SNAPSHOT_GATES, "test")) and tests_failed == list(SNAPSHOT_TESTS) and not written,
+                "the two snapshot gates and the test suite fail, and each test file named as holding a snapshot has a failure; "
+                "whatever failed, named or not, passes when the snapshots' record of the files the snapshot check named is "
+                "rewritten to the tree and nothing else is changed (D151); no tracked file is written",
+                {
+                    "exit": run.returncode, "pytest": summaries, "targets_failed": failed, "test_files_failed": tests_failed,
+                    "tests_failed": test_ids, "must_fail": {"targets": sorted((*SNAPSHOT_GATES, "test")), "test_files": list(SNAPSHOT_TESTS)},
+                    "not_named_and_failed": sorted((set(failed) - {*SNAPSHOT_GATES, "test"}) | (set(tests_failed) - set(SNAPSHOT_TESTS))),
+                    "counterfactual": counterfactual, "verdict": verdict, "also_changed": written, "log_sha256": _sha256(log),
+                },  # fmt: skip
+                all(verdict.values()),
             )
     record["steps"] = steps
     record["all_ok"] = all(s["ok"] for s in steps)
@@ -582,7 +713,11 @@ def render(report: dict[str, Any]) -> str:  # noqa: C901, PLR0912, PLR0915 - one
             "`docs/HISTORY-WAIVER-CLEANUP.md` now commits and pushes first, retakes the two snapshots, and "
             "validates after. The rehearsal cannot retake them, since that needs the network and a commit GitHub "
             "has, so what it holds is narrower: after the commit, those two gates and the tests that hold the same "
-            "snapshots are all that fails, and the snapshot check names that file alone. A first rehearsal validated "
+            "snapshots fail, the snapshot check names that file alone, and everything that failed passes once the "
+            "snapshots' record of that file is rewritten to the tree in the scratch clone (D151). No list of test "
+            "files that may fail is typed: the named ones must fail, and a failure the rewrite does not cure fails "
+            "the rehearsal whatever file it is in. The rewrite is not a retake and proves nothing about the hosts. "
+            "A first rehearsal validated "
             "before committing and two more things failed, `check-deterministic` and two tests that read the list "
             "of tracked files, both because the removal deletes a tracked file; that is why step 5 commits first.\n"
         )
