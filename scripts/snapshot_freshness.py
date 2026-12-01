@@ -20,7 +20,10 @@ not a condition that can hold. What can be held, offline and exactly, is this:
 4. The publish plan was not built from a tree with uncommitted changes (the four files the
    two probes write aside; `make availability` refuses such a tree before probing).
 5. The current-state documents do not type what the snapshots date: no commit count, and
-   beside a snapshot's name no timestamp or commit id the snapshot does not hold.
+   beside a snapshot's name no timestamp or commit id the snapshot does not hold. D130 widened
+   this to a commit id typed without backticks and to a date said to be when it was observed,
+   and added `scripts/snapshot_claims.py`, which holds the sentences that state in words what
+   a snapshot observed.
 
 What this does not hold: whether the hosts still serve what was observed. That needs the
 network; a snapshot is a dated observation of the far side. It also does not hold the commit
@@ -53,15 +56,25 @@ REFRESH_PLAN = "run `make space` and `make hf-plan` on the committed tree and co
 
 # Documents that say what is true now. `docs/HANDOFF.md` is held down to its first dated
 # section; below that it is a record of earlier sessions, like `docs/DECISIONS.md`.
-PROSE_DOCS = ("README.md", "llms.txt", "AGENTS.md", "docs/REPRODUCTION.md", "docs/RELEASE.md", "docs/HANDOFF.md")
+PROSE_DOCS = (
+    "README.md", "llms.txt", "AGENTS.md", "docs/REPRODUCTION.md", "docs/RELEASE.md", "docs/HANDOFF.md",
+    # Added by D130: the other tracked documents that cite a snapshot in prose.
+    "CITATION.cff", "docs/DATASET_CARD.md", "docs/UPSTREAM-FINDINGS.md",
+)  # fmt: skip
 _HISTORICAL_FROM = {"docs/HANDOFF.md": "\n## "}
 
 _COMMIT_COUNT = re.compile(
-    r"\b\d+\s+commits?\s+(?:ahead|behind|past|after|since)\b|\b(?:ahead|behind)\s+(?:of\s+\S+\s+)?by\s+\d+\s+commits?\b",
+    r"\b\d+\s+commits?\s+(?:ahead|behind|past|after|since|beyond|later|newer|on\s+top)\b"
+    r"|\b(?:ahead|behind)\s+(?:of\s+[^.;,]{1,40}?\s+)?by\s+\d+(?:\s+commits?)?\b",
     re.IGNORECASE,
 )
 _TIMESTAMP = re.compile(r"\b\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?Z\b")
 _HEX_ID = re.compile(r"`([0-9a-f]{7,40})`")
+# D130. A commit id typed without backticks: 7 to 40 hex characters holding a digit and a
+# letter, so neither a word nor a number. And a date said to be when something was observed,
+# which rule 5 as first written missed because it is not a full timestamp.
+_BARE_HEX_ID = re.compile(r"(?<![0-9A-Za-z_/.:`-])(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])([0-9a-f]{7,40})(?![0-9A-Za-z_/`-])")
+_OBSERVED_ON = re.compile(r"\b(?:observed|taken|retaken|probed|built|regenerated)\s+(?:on\s+|at\s+)?(\d{4}-\d{2}-\d{2})(?!T)\b", re.IGNORECASE)
 _SNAPSHOT_NAMES = {AVAILABILITY: "AVAILABILITY", PLAN: "HF-PUBLISH-PLAN"}
 
 
@@ -69,19 +82,19 @@ def sha256_file(path: Path) -> str | None:
     return hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
 
 
-def _git(root: Path, *args: str) -> tuple[int, str]:
+def git(root: Path, *args: str) -> tuple[int, str]:
     done = subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, check=False)
     return done.returncode, done.stdout.strip()
 
 
 def is_git_checkout(root: Path) -> bool:
     """True only where `root` is the top of a work tree, so a scratch copy asks git nothing."""
-    code, top = _git(root, "rev-parse", "--show-toplevel")
+    code, top = git(root, "rev-parse", "--show-toplevel")
     return code == 0 and Path(top).resolve() == root.resolve()
 
 
 def _is_shallow(root: Path) -> bool:
-    return _git(root, "rev-parse", "--is-shallow-repository")[1] == "true"
+    return git(root, "rev-parse", "--is-shallow-repository")[1] == "true"
 
 
 def uncommitted_changes(root: Path = _ROOT) -> list[str]:
@@ -90,7 +103,7 @@ def uncommitted_changes(root: Path = _ROOT) -> list[str]:
     A probe names HEAD and hashes files of the work tree. Where this is not empty those are two
     different trees, and no commit holds what the snapshot compared.
     """
-    code, out = _git(root, "diff", "--name-only", "HEAD")
+    code, out = git(root, "diff", "--name-only", "HEAD")
     return sorted(path for path in out.splitlines() if path not in SNAPSHOT_FILES) if code == 0 else []
 
 
@@ -98,11 +111,11 @@ def commit_errors(root: Path, what: str, commit: str, refresh: str) -> list[str]
     """Rule 1. Nothing is said outside a git checkout, or where a shallow clone lacks the commit."""
     if not is_git_checkout(root):
         return []
-    if _git(root, "cat-file", "-e", f"{commit}^{{commit}}")[0] != 0:
+    if git(root, "cat-file", "-e", f"{commit}^{{commit}}")[0] != 0:
         if _is_shallow(root):
             return []
         return [f"{what} names commit {commit[:12]}, which is not in this history: {refresh}"]
-    if _git(root, "merge-base", "--is-ancestor", commit, "HEAD")[0] != 0:
+    if git(root, "merge-base", "--is-ancestor", commit, "HEAD")[0] != 0:
         return [f"{what} was taken at commit {commit[:12]}, which HEAD does not descend from: {refresh}"]
     return []
 
@@ -110,14 +123,14 @@ def commit_errors(root: Path, what: str, commit: str, refresh: str) -> list[str]
 def commits_behind(root: Path, commit: str) -> int | None:
     if not is_git_checkout(root) or _is_shallow(root):
         return None
-    code, out = _git(root, "rev-list", "--count", f"{commit}..HEAD")
+    code, out = git(root, "rev-list", "--count", f"{commit}..HEAD")
     return int(out) if code == 0 else None
 
 
 def _changed_since(root: Path, base: str, *paths: str) -> list[str] | None:
-    if not is_git_checkout(root) or _git(root, "cat-file", "-e", f"{base}^{{commit}}")[0] != 0:
+    if not is_git_checkout(root) or git(root, "cat-file", "-e", f"{base}^{{commit}}")[0] != 0:
         return None
-    code, out = _git(root, "diff", "--name-only", base, "--", *paths)
+    code, out = git(root, "diff", "--name-only", base, "--", *paths)
     return sorted(out.splitlines()) if code == 0 else None
 
 
@@ -197,7 +210,7 @@ def plan_errors(
     return errors
 
 
-def _current_text(root: Path, rel: str) -> str:
+def current_text(root: Path, rel: str) -> str:
     text = (root / rel).read_text()
     marker = _HISTORICAL_FROM.get(rel)
     return text.split(marker, 1)[0] if marker else text
@@ -210,7 +223,7 @@ def prose_errors(root: Path = _ROOT) -> list[str]:
     for rel in PROSE_DOCS:
         if not (root / rel).is_file():
             continue
-        for paragraph in re.split(r"\n\s*\n", _current_text(root, rel)):
+        for paragraph in re.split(r"\n\s*\n", current_text(root, rel)):
             flat = " ".join(paragraph.split())
             for match in _COMMIT_COUNT.finditer(flat):
                 errors.append(
@@ -220,7 +233,8 @@ def prose_errors(root: Path = _ROOT) -> list[str]:
             cited = [body for name, body in ((_SNAPSHOT_NAMES[r], b) for r, b in snapshots.items()) if name in flat]
             if not cited:
                 continue
-            for value in sorted(set(_TIMESTAMP.findall(flat)) | set(_HEX_ID.findall(flat))):
+            copied = set(_TIMESTAMP.findall(flat)) | set(_HEX_ID.findall(flat)) | set(_BARE_HEX_ID.findall(flat))
+            for value in sorted(copied | set(_OBSERVED_ON.findall(flat))):
                 if not any(value in body for body in cited):
                     errors.append(
                         f"{rel} writes `{value}` beside a snapshot it names, and the committed snapshot does not hold "
@@ -238,7 +252,12 @@ def main() -> int:
             + ("" if behind is None else f"; HEAD is {behind} commit(s) past it")
         )
     print("the publish plan's staged files are checked by `make check-hf-publish`; here only its commit and tracked Space files")
+    import snapshot_claims  # here, not at the top: that module imports this one
+
+    print("what the current-state documents say the snapshots observed (scripts/snapshot_claims.py):")
+    print("\n".join(snapshot_claims.status()))
     errors = availability_errors() + plan_errors() + prose_errors()
+    errors += snapshot_claims.claim_errors() + snapshot_claims.classification_errors()
     for error in errors:
         print(f"  {error}", file=sys.stderr)
     print(f"snapshot freshness: {'STALE' if errors else 'every hashed repository file is unchanged since each snapshot'}")
