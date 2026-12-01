@@ -182,7 +182,7 @@ current.
   commit before a release is a stamp-only commit (`make paper-tables`, commit that file
   alone); `make check-paper-stamp` runs first in `make release`. `make paper-source` packages
   `paper/` under the gitignored `paper/dist/` and compiles it outside the repository.
-- **There is a paper release candidate, and it is only a candidate (D118, D130).**
+- **There is a paper release candidate, and it is only a candidate (D118, D139).**
   The record holds the commit, digests, per-page checks, release metadata and bundle digests
   of one build that was read page by page. It names a commit, so a later paper edit leaves
   it describing an older paper; the first record did that unannounced after D119. The
@@ -202,7 +202,7 @@ current.
   r2-audit-export`; no decision entry of its own, recorded in D117). No label was created.
   Open for the owner: whether handing the rater sheet to the rater is inside PREREG-V2's
   "reads `docs/RUBRIC.md` and nothing else"; the runbook lists two alternatives.
-- **Decisions run D001–D130 as of 2026-12-01 (D097–D125 appended 2026-11-30, D126–D130 the day after).** D130 rebuilds the paper release candidate after D119, makes this file say whether that record is current (gated), and has the paper say the Hub copies are behind. D126 keeps a determinism drift on GitHub's runner as measured evidence, D127 regenerates the probe's prediction files from committed, pinned DINOv2 features (`data/dinov2_features_frozen.json`) and makes a fresh extraction a separate numeric check in CI, and D128 records the integration of the ten third-wave branches. D129 records that GitHub's runner did not return the two prediction files byte for byte even from the committed features (last-digit differences in the confidences, classes identical); the two files left the byte gate for an offline numeric replay, classes exactly and confidences within 1e-9. `FEATURE_ABS_TOL` in `scripts/check_dinov2_reextraction.py` is provisional until a runner's report resets it. D103 adds the
+- **Decisions run D001–D139 as of 2026-12-01 (D097–D125 appended 2026-11-30, D126–D139 the day after).** D139 rebuilds the paper release candidate after D119, makes this file say whether that record is current (gated), and has the paper say the Hub copies are behind. D126 keeps a determinism drift on GitHub's runner as measured evidence, D127 regenerates the probe's prediction files from committed, pinned DINOv2 features (`data/dinov2_features_frozen.json`) and makes a fresh extraction a separate numeric check in CI, and D128 records the integration of the ten third-wave branches. D129 records that GitHub's runner did not return the two prediction files byte for byte even from the committed features (last-digit differences in the confidences, classes identical); the two files left the byte gate for an offline numeric replay, classes exactly and confidences within 1e-9. `FEATURE_ABS_TOL` in `scripts/check_dinov2_reextraction.py` is provisional until a runner's report resets it. D103 adds the
   post hoc paired test of net over-calling (`data/net_overcall_posthoc.json`,
   `make net-overcall`), D104 the exploratory H6 failure diagnostics, D105 the fresh-clone
   reproduction gate, D106 the release-metadata gate and availability snapshot, and D107

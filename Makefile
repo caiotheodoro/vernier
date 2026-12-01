@@ -100,13 +100,13 @@ paper: paper-tables  ## Build paper/vernier.pdf with tectonic (not part of valid
 paper-source:  ## Package paper/ as a standalone TeX source archive under paper/dist/ and compile it outside the repository (D112; needs tectonic). Uploads nothing.
 	python3 scripts/build_paper_source.py
 
-paper-rc: paper-source  ## Read the PDF `make paper-source` built at HEAD page by page (stamps, page references, printed digests, fonts, metadata) and write docs/PAPER-RC.{json,md} and the status block in docs/HANDOFF.md (D118, D130; needs tectonic and poppler). READ=Dnnn names the decision entry that records a read of the pages by eye. Tags, deposits and uploads nothing.
+paper-rc: paper-source  ## Read the PDF `make paper-source` built at HEAD page by page (stamps, page references, printed digests, fonts, metadata) and write docs/PAPER-RC.{json,md} and the status block in docs/HANDOFF.md (D118, D139; needs tectonic and poppler). READ=Dnnn names the decision entry that records a read of the pages by eye. Tags, deposits and uploads nothing.
 	python3 scripts/paper_release_candidate.py $(if $(READ),--read-entry $(READ))
 
-paper-rc-status:  ## Offline (D130): write into docs/HANDOFF.md whether docs/PAPER-RC.md still describes the paper at HEAD, and which files moved if not. Run after a paper edit that does not rebuild the candidate.
+paper-rc-status:  ## Offline (D139): write into docs/HANDOFF.md whether docs/PAPER-RC.md still describes the paper at HEAD, and which files moved if not. Run after a paper edit that does not rebuild the candidate.
 	python3 scripts/paper_release_candidate.py --status
 
-check-paper-rc-status:  ## Offline, in validate (D130): docs/HANDOFF.md says of the candidate record what is true of it at HEAD, current or stale. A stale record passes; a handoff that does not call it stale fails.
+check-paper-rc-status:  ## Offline, in validate (D139): docs/HANDOFF.md says of the candidate record what is true of it at HEAD, current or stale. A stale record passes; a handoff that does not call it stale fails.
 	python3 scripts/paper_release_candidate.py --check-status
 
 check-paper-rc:  ## Offline (D118): docs/PAPER-RC.md is the rendering of its .json, and the paper sources at HEAD are still the candidate's, the build stamp aside. Not in validate: a paper edit fails it until the candidate is rebuilt.

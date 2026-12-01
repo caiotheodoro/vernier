@@ -4159,7 +4159,7 @@ D127 committed the DINOv2 features and put the two prediction files in the offli
 
 ---
 
-## D130 — Paper release candidate rebuilt after D119; the record's staleness is now stated by the handoff and gated; the paper says the Hub copies are behind (2026-12-01 UTC)
+## D139 — Paper release candidate rebuilt after D119; the record's staleness is now stated by the handoff and gated; the paper says the Hub copies are behind (2026-12-01 UTC)
 
 D118 recorded a build of the paper and said a later paper edit would make `make check-paper-rc` fail. D119 edited the paper in the same wave. The check did fail, it is not in `make validate`, and `docs/HANDOFF.md` went on describing the record as the build of the integrated paper. The verifier of the third wave found it (its nonblocking item 4). This entry rebuilds the candidate, removes the way it went stale unannounced, and records a second read of every page. It types no result: no measurement, frozen file, membership manifest, label, registered record or card claim changed, and `MEASUREMENT_CARD.json` is byte for byte what it was.
 
@@ -4178,7 +4178,7 @@ The record also names the decision entry that holds the read by eye (`page_read_
 - *Left, cosmetic, as in D118.* Legend markers close to their labels in the forest plot.
 - *Not a layout matter, unchanged.* The title page carries the `paper-v2.1` date and name on a document that differs from the tag (D116).
 
-**What was built.** `make paper-source`, `make release` and `make paper-rc READ=D130` at a stamp-only commit after this entry. The commit, digests, page count, engines, per-page table, release metadata and bundle digests are in `docs/PAPER-RC.json` and its rendering and are not repeated here. `python3 scripts/build_paper_source.py --verify` recompiles the archive to the recorded PDF.
+**What was built.** `make paper-source`, `make release` and `make paper-rc READ=D139` at a stamp-only commit after this entry. The commit, digests, page count, engines, per-page table, release metadata and bundle digests are in `docs/PAPER-RC.json` and its rendering and are not repeated here. `python3 scripts/build_paper_source.py --verify` recompiles the archive to the recorded PDF.
 
 **What was not done.** No tag, deposit, upload, pull request, version rename, or change to `CITATION.cff` or `.zenodo.json`. D116's choice is still the owner's. Nothing was republished to the Hub.
 

@@ -29,7 +29,7 @@ sources at HEAD are still that commit's, the build stamp aside. No wall-clock ti
 recorded: the same commit and the same engines give the same record.
 
 A record of an older paper is allowed to exist; what is not allowed is a handoff that does
-not say so (D130). `--status` writes, between two markers in `docs/HANDOFF.md`, whether the
+not say so (D139). `--status` writes, between two markers in `docs/HANDOFF.md`, whether the
 paper at HEAD is the recorded one and, if not, which files moved. `--check-status` is in
 `make validate` and fails when that block is not what `--status` would write now. So a paper
 edit does not have to rebuild the candidate, which needs a TeX engine, but it does have to

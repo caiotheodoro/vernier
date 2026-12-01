@@ -235,7 +235,7 @@ def test_check_refuses_an_edited_rendering_and_an_unrelated_candidate(tmp_path: 
         prc.check(tmp_path)
 
 
-# ── D130: the handoff says whether the record is current, and the paper says the Hub is behind ──
+# ── D139: the handoff says whether the record is current, and the paper says the Hub is behind ──
 
 _HUB_SENTENCE = "The Hugging Face copies were published with an earlier version and have not been republished"
 
