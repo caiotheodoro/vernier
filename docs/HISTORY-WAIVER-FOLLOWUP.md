@@ -19,7 +19,7 @@ Every rule the branch added to a hand-merged Makefile is at `HEAD`: yes.
 
 Limit: rules only. Help text after `##` and comments are not compared, and a recipe is compared by the cleanup report's line check, not here.
 
-Held to the checkout: `make validate` judges the Makefile again in a clone that holds the branch and fails if the table above is not what it finds, or if the commit named above is not in `HEAD`'s history (D151).
+Held to the checkout: `make validate` judges the Makefile again in a clone that holds the branch and fails if the table above is not what it finds, or if the commit named above is not in `HEAD`'s history (D156).
 
 ## 2. GitHub, beyond the ref listing
 
@@ -41,7 +41,7 @@ Blob `6369911b794d47a14b1fc47b3594b9a0767d5f87`: served by the API now: yes (118
 
 Limits. The API lists public forks and the pull requests of this repository. It does not list a clone on someone's disk, a mirror on another host, or a private copy. It says nothing about how long GitHub serves an unreferenced commit by id after a branch is deleted. One reading, dated; a fork or a pull request opened afterwards is not in it, so step 1 of the runbook reads it again.
 
-Held to the checkout, in part: what GitHub answered cannot be asked again offline. The clone's half of the comparison can: `make validate`, in a clone that holds the branch, fails if the merge base, the commits `HEAD` lacks or the number of paths is no longer what is written above, or if the commit named above is not in `HEAD`'s history (D151).
+Held to the checkout, in part: what GitHub answered cannot be asked again offline. The clone's half of the comparison can: `make validate`, in a clone that holds the branch, fails if the merge base, the commits `HEAD` lacks or the number of paths is no longer what is written above, or if the commit named above is not in `HEAD`'s history (D156).
 
 ## 3. The whole post-delete path, rehearsed
 
@@ -71,4 +71,4 @@ What this found. The runbook used to end with `make validate` straight after `ma
 
 Limits. The scratch remote is a local repository, not GitHub: branch protection, the push itself, the snapshot retake and CI are not exercised. The decision entry the rehearsal wrote names the scratch remote and is discarded with it. The run is of one commit; a later commit that changes a gate, or adds a file that cites the waiver, is not covered until this is run again. `make validate` in the scratch clone reads the same installed dependencies as the checkout it was started from.
 
-The entry number in the table is the next free one in `docs/DECISIONS.md` at the commit rehearsed. The removal numbers its entry when it runs, so an entry appended since then would move it; `make validate` fails when the number above is no longer the next free one, or when the commit rehearsed is not in `HEAD`'s history, until this is run again (D151).
+The entry number in the table is the next free one in `docs/DECISIONS.md` at the commit rehearsed. The removal numbers its entry when it runs, so an entry appended since then would move it; `make validate` fails when the number above is no longer the next free one, or when the commit rehearsed is not in `HEAD`'s history, until this is run again (D156).
