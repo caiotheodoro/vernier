@@ -46,6 +46,8 @@ MUST_RUN_ON_PUSH: tuple[str, ...] = (
     "hillclimb/w2-integrated-vernier",
     "hillclimb/w3/vernier-ci-green-close",
     "hillclimb/w3-integrated-vernier",
+    "hillclimb/w4/vernier-ci-green-close",
+    "hillclimb/w4-integrated-vernier",
     "integration/next",
     "release/paper-v2.1",
 )

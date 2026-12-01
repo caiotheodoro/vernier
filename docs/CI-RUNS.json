@@ -1,23 +1,18 @@
 {
   "branches": {
-    "hillclimb/w1-integrated-vernier": {
-      "http_status": 200,
-      "runs": [],
-      "total_runs": 0
-    },
-    "hillclimb/w2/vernier-ci-coverage": {
+    "hillclimb/w2-integrated-vernier": {
       "http_status": 200,
       "runs": [
         {
           "attempt": 1,
           "conclusion": "failure",
-          "created_at": "2026-11-30T19:20:35Z",
+          "created_at": "2026-11-30T20:21:22Z",
           "event": "push",
-          "head_sha": "c7a0a9b54ec72878b0ccbccdde107a5bbefeffc1",
-          "id": 46494153684,
+          "head_sha": "31602859aa0e6e9258f8a1184493fdf4ea94d257",
+          "id": 46505198819,
           "jobs": [
             {
-              "conclusion": "failure",
+              "conclusion": "success",
               "name": "history",
               "status": "completed",
               "steps": [
@@ -38,11 +33,11 @@
                   "name": "privacy gate (work tree and full history)"
                 },
                 {
-                  "conclusion": "failure",
+                  "conclusion": "success",
                   "name": "secret scan (work tree and full history)"
                 },
                 {
-                  "conclusion": "skipped",
+                  "conclusion": "success",
                   "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
                 },
                 {
@@ -176,70 +171,25 @@
           ],
           "pull_requests": 0,
           "status": "completed",
-          "url": "https://github.com/caiotheodoro/vernier/actions/runs/46494153684"
-        },
+          "url": "https://github.com/caiotheodoro/vernier/actions/runs/46505198819"
+        }
+      ],
+      "total_runs": 1
+    },
+    "hillclimb/w3-integrated-vernier": {
+      "http_status": 200,
+      "runs": [
         {
           "attempt": 1,
-          "conclusion": "failure",
-          "created_at": "2026-11-30T19:04:22Z",
+          "conclusion": "success",
+          "created_at": "2026-12-01T01:15:44Z",
           "event": "push",
-          "head_sha": "44792c9ce84d0a2c0dbfab94176d8ece6fe68199",
-          "id": 46491181303,
+          "head_sha": "e2ad2bdb0324c6302e3da5dfd64195595ece38fd",
+          "id": 46551917799,
           "jobs": [
             {
               "conclusion": "success",
-              "name": "space",
-              "status": "completed",
-              "steps": [
-                {
-                  "conclusion": "success",
-                  "name": "Set up job"
-                },
-                {
-                  "conclusion": "success",
-                  "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
-                },
-                {
-                  "conclusion": "success",
-                  "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020"
-                },
-                {
-                  "conclusion": "success",
-                  "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
-                },
-                {
-                  "conclusion": "success",
-                  "name": "Run npm ci"
-                },
-                {
-                  "conclusion": "success",
-                  "name": "Run npm run build"
-                },
-                {
-                  "conclusion": "success",
-                  "name": "release hygiene on the built Space"
-                },
-                {
-                  "conclusion": "success",
-                  "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
-                },
-                {
-                  "conclusion": "success",
-                  "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020"
-                },
-                {
-                  "conclusion": "success",
-                  "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
-                },
-                {
-                  "conclusion": "success",
-                  "name": "Complete job"
-                }
-              ]
-            },
-            {
-              "conclusion": "failure",
-              "name": "validate",
+              "name": "history",
               "status": "completed",
               "steps": [
                 {
@@ -253,38 +203,290 @@
                 {
                   "conclusion": "success",
                   "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
-                },
-                {
-                  "conclusion": "success",
-                  "name": "Run python -m pip install --upgrade pip"
-                },
-                {
-                  "conclusion": "success",
-                  "name": "Run pip install -e \".[dev,data,stats,probes,judges,cloud]\" -c constraints.txt"
                 },
                 {
                   "conclusion": "success",
                   "name": "privacy gate (work tree and full history)"
                 },
                 {
-                  "conclusion": "failure",
+                  "conclusion": "success",
                   "name": "secret scan (work tree and full history)"
                 },
                 {
-                  "conclusion": "skipped",
-                  "name": "freeze gate (manifest, and no frozen path changed since the base)"
+                  "conclusion": "success",
+                  "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
                 },
                 {
-                  "conclusion": "skipped",
+                  "conclusion": "success",
+                  "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Complete job"
+                }
+              ]
+            },
+            {
+              "conclusion": "success",
+              "name": "space",
+              "status": "completed",
+              "steps": [
+                {
+                  "conclusion": "success",
+                  "name": "Set up job"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run npm ci"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run npm run build"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "release hygiene on the built Space"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Complete job"
+                }
+              ]
+            },
+            {
+              "conclusion": "success",
+              "name": "validate",
+              "status": "completed",
+              "steps": [
+                {
+                  "conclusion": "success",
+                  "name": "Set up job"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run python -m pip install --upgrade pip"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run pip install -e \".[dev,data,stats,probes,judges,cloud]\" -c constraints.txt"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "freeze gate (manifest, and no frozen path or registered record changed since the base)"
+                },
+                {
+                  "conclusion": "success",
                   "name": "the workflow still covers what it must (triggers, required steps, hardening)"
                 },
                 {
-                  "conclusion": "skipped",
+                  "conclusion": "success",
+                  "name": "Run make validate"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "deterministic artifacts, and the DINOv2 re-extraction against the committed features"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "nothing the gates ran left the tree changed"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "provenance record"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Complete job"
+                }
+              ]
+            }
+          ],
+          "pull_requests": 0,
+          "status": "completed",
+          "url": "https://github.com/caiotheodoro/vernier/actions/runs/46551917799"
+        },
+        {
+          "attempt": 1,
+          "conclusion": "failure",
+          "created_at": "2026-12-01T01:14:57Z",
+          "event": "push",
+          "head_sha": "94d94a38ea5124695f5766b9b879c651344002f2",
+          "id": 46551805728,
+          "jobs": [
+            {
+              "conclusion": "success",
+              "name": "history",
+              "status": "completed",
+              "steps": [
+                {
+                  "conclusion": "success",
+                  "name": "Set up job"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "privacy gate (work tree and full history)"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "secret scan (work tree and full history)"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Complete job"
+                }
+              ]
+            },
+            {
+              "conclusion": "success",
+              "name": "space",
+              "status": "completed",
+              "steps": [
+                {
+                  "conclusion": "success",
+                  "name": "Set up job"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run npm ci"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run npm run build"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "release hygiene on the built Space"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Complete job"
+                }
+              ]
+            },
+            {
+              "conclusion": "failure",
+              "name": "validate",
+              "status": "completed",
+              "steps": [
+                {
+                  "conclusion": "success",
+                  "name": "Set up job"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run python -m pip install --upgrade pip"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run pip install -e \".[dev,data,stats,probes,judges,cloud]\" -c constraints.txt"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "freeze gate (manifest, and no frozen path or registered record changed since the base)"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "the workflow still covers what it must (triggers, required steps, hardening)"
+                },
+                {
+                  "conclusion": "failure",
                   "name": "Run make validate"
                 },
                 {
                   "conclusion": "skipped",
-                  "name": "deterministic artifacts, including the slow generators"
+                  "name": "deterministic artifacts, and the DINOv2 re-extraction against the committed features"
                 },
                 {
                   "conclusion": "skipped",
@@ -315,10 +517,350 @@
           ],
           "pull_requests": 0,
           "status": "completed",
-          "url": "https://github.com/caiotheodoro/vernier/actions/runs/46491181303"
+          "url": "https://github.com/caiotheodoro/vernier/actions/runs/46551805728"
+        },
+        {
+          "attempt": 1,
+          "conclusion": "failure",
+          "created_at": "2026-12-01T00:49:28Z",
+          "event": "push",
+          "head_sha": "f23ae28ad81e23607b7678405052a9a8540e1303",
+          "id": 46548351427,
+          "jobs": [
+            {
+              "conclusion": "success",
+              "name": "history",
+              "status": "completed",
+              "steps": [
+                {
+                  "conclusion": "success",
+                  "name": "Set up job"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "privacy gate (work tree and full history)"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "secret scan (work tree and full history)"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Complete job"
+                }
+              ]
+            },
+            {
+              "conclusion": "success",
+              "name": "space",
+              "status": "completed",
+              "steps": [
+                {
+                  "conclusion": "success",
+                  "name": "Set up job"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run npm ci"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run npm run build"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "release hygiene on the built Space"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Complete job"
+                }
+              ]
+            },
+            {
+              "conclusion": "failure",
+              "name": "validate",
+              "status": "completed",
+              "steps": [
+                {
+                  "conclusion": "success",
+                  "name": "Set up job"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run python -m pip install --upgrade pip"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run pip install -e \".[dev,data,stats,probes,judges,cloud]\" -c constraints.txt"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "freeze gate (manifest, and no frozen path or registered record changed since the base)"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "the workflow still covers what it must (triggers, required steps, hardening)"
+                },
+                {
+                  "conclusion": "failure",
+                  "name": "Run make validate"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "deterministic artifacts, and the DINOv2 re-extraction against the committed features"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "nothing the gates ran left the tree changed"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "provenance record"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Complete job"
+                }
+              ]
+            }
+          ],
+          "pull_requests": 0,
+          "status": "completed",
+          "url": "https://github.com/caiotheodoro/vernier/actions/runs/46548351427"
+        },
+        {
+          "attempt": 1,
+          "conclusion": "failure",
+          "created_at": "2026-12-01T00:48:06Z",
+          "event": "push",
+          "head_sha": "4aec94cdef57047c5ff990e69a6608bdf31cbd70",
+          "id": 46548165817,
+          "jobs": [
+            {
+              "conclusion": "success",
+              "name": "history",
+              "status": "completed",
+              "steps": [
+                {
+                  "conclusion": "success",
+                  "name": "Set up job"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "privacy gate (work tree and full history)"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "secret scan (work tree and full history)"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Complete job"
+                }
+              ]
+            },
+            {
+              "conclusion": "success",
+              "name": "space",
+              "status": "completed",
+              "steps": [
+                {
+                  "conclusion": "success",
+                  "name": "Set up job"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run npm ci"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run npm run build"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "release hygiene on the built Space"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Complete job"
+                }
+              ]
+            },
+            {
+              "conclusion": "failure",
+              "name": "validate",
+              "status": "completed",
+              "steps": [
+                {
+                  "conclusion": "success",
+                  "name": "Set up job"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run python -m pip install --upgrade pip"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run pip install -e \".[dev,data,stats,probes,judges,cloud]\" -c constraints.txt"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "freeze gate (manifest, and no frozen path or registered record changed since the base)"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "the workflow still covers what it must (triggers, required steps, hardening)"
+                },
+                {
+                  "conclusion": "failure",
+                  "name": "Run make validate"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "deterministic artifacts, and the DINOv2 re-extraction against the committed features"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "nothing the gates ran left the tree changed"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "provenance record"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Complete job"
+                }
+              ]
+            }
+          ],
+          "pull_requests": 0,
+          "status": "completed",
+          "url": "https://github.com/caiotheodoro/vernier/actions/runs/46548165817"
         }
       ],
-      "total_runs": 2
+      "total_runs": 4
     },
     "main": {
       "http_status": 200,
@@ -802,7 +1344,466 @@
       "total_runs": 39
     }
   },
-  "observed_at": "2026-11-30T19:36:50Z",
+  "observed_at": "2026-12-01T02:12:47Z",
+  "remote_heads": {
+    "contained_in": {
+      "branch": "hillclimb/w3-integrated-vernier",
+      "head_sha": "e2ad2bdb0324c6302e3da5dfd64195595ece38fd"
+    },
+    "heads": [
+      {
+        "ancestor_of_containing_head": true,
+        "branch": "hillclimb/w1-integrated-vernier",
+        "head_sha": "2c3876da0fa0a411f424a942e7ab5382942d85e0",
+        "push_filter_matches": true,
+        "runs_for_head": [],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": true,
+        "branch": "hillclimb/w1/vernier-adversarial",
+        "head_sha": "92fc4bc5a9441fe864cbabdf2c8cacc51008f704",
+        "push_filter_matches": true,
+        "runs_for_head": [],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": false,
+        "branch": "hillclimb/w1/vernier-artifact-release",
+        "head_sha": "6fc2a3ae0a2e11dd5d592d31b71d825fbaa20351",
+        "push_filter_matches": true,
+        "runs_for_head": [],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": true,
+        "branch": "hillclimb/w1/vernier-coverage",
+        "head_sha": "dc146a4b0db04c8603b056b45a674f2be93444a7",
+        "push_filter_matches": true,
+        "runs_for_head": [],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": true,
+        "branch": "hillclimb/w1/vernier-docs-release",
+        "head_sha": "a191256c8f6a0f3544e99a89f5b903789697db72",
+        "push_filter_matches": true,
+        "runs_for_head": [],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": true,
+        "branch": "hillclimb/w1/vernier-negative-result",
+        "head_sha": "2c581fd4697cde8866a71e7fa84aa6972ee78b94",
+        "push_filter_matches": true,
+        "runs_for_head": [],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": true,
+        "branch": "hillclimb/w1/vernier-paper-layout",
+        "head_sha": "840f9d35ad71fc25e176ecd2953de5599ab5e46f",
+        "push_filter_matches": true,
+        "runs_for_head": [],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": true,
+        "branch": "hillclimb/w1/vernier-privacy-ci",
+        "head_sha": "c9747f887b24f5cfc0fbe61b0f9a2b546ec80bfd",
+        "push_filter_matches": true,
+        "runs_for_head": [],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": true,
+        "branch": "hillclimb/w1/vernier-r2-tooling",
+        "head_sha": "fbfa60ef2cea565699e315e257676471fec8482d",
+        "push_filter_matches": true,
+        "runs_for_head": [],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": true,
+        "branch": "hillclimb/w1/vernier-repro",
+        "head_sha": "c4b078d74e6027ec466609416f35b1c5d32b32eb",
+        "push_filter_matches": true,
+        "runs_for_head": [],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": false,
+        "branch": "hillclimb/w1/vernier-stats",
+        "head_sha": "ed52dd93b6e4398edea20e674b64eb259c17c55d",
+        "push_filter_matches": true,
+        "runs_for_head": [],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": true,
+        "branch": "hillclimb/w2-integrated-vernier",
+        "head_sha": "31602859aa0e6e9258f8a1184493fdf4ea94d257",
+        "push_filter_matches": true,
+        "runs_for_head": [
+          {
+            "conclusion": "failure",
+            "event": "push",
+            "failed_steps": [
+              "validate: deterministic artifacts, including the slow generators"
+            ],
+            "head_branch": "hillclimb/w2-integrated-vernier",
+            "id": 46505198819,
+            "status": "completed",
+            "url": "https://github.com/caiotheodoro/vernier/actions/runs/46505198819"
+          }
+        ],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": true,
+        "branch": "hillclimb/w2/vernier-adversarial",
+        "head_sha": "5079f26d73f0dd2839a3f5b2d8c665d9d0492f09",
+        "push_filter_matches": true,
+        "runs_for_head": [],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": true,
+        "branch": "hillclimb/w2/vernier-artifact-scan",
+        "head_sha": "afd4c8a21b07c49d83f3ac099a07b507f4a686af",
+        "push_filter_matches": true,
+        "runs_for_head": [],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": true,
+        "branch": "hillclimb/w2/vernier-availability",
+        "head_sha": "7ea92c8db9c7005430f2506d3a2fb266ea1b6bf2",
+        "push_filter_matches": true,
+        "runs_for_head": [],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": true,
+        "branch": "hillclimb/w2/vernier-ci-coverage",
+        "head_sha": "d2bd4eaad97d3ea3d83b672e9fe0b65beb8c7e2e",
+        "push_filter_matches": true,
+        "runs_for_head": [
+          {
+            "conclusion": "failure",
+            "event": "push",
+            "failed_steps": [
+              "history: secret scan (work tree and full history)",
+              "validate: deterministic artifacts, including the slow generators"
+            ],
+            "head_branch": "hillclimb/w2/vernier-ci-coverage",
+            "id": 46498255085,
+            "status": "completed",
+            "url": "https://github.com/caiotheodoro/vernier/actions/runs/46498255085"
+          }
+        ],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": true,
+        "branch": "hillclimb/w2/vernier-h6-153",
+        "head_sha": "8baac03fa67af3b98805e547a197e269edae7173",
+        "push_filter_matches": true,
+        "runs_for_head": [],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": true,
+        "branch": "hillclimb/w2/vernier-paper-final",
+        "head_sha": "f468b69747219eb849302aaf5033f11fbd560853",
+        "push_filter_matches": true,
+        "runs_for_head": [],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": true,
+        "branch": "hillclimb/w2/vernier-provenance-release",
+        "head_sha": "656e94cdb3af1782759a64f90c576f822df9995c",
+        "push_filter_matches": true,
+        "runs_for_head": [],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": true,
+        "branch": "hillclimb/w2/vernier-r2-readiness",
+        "head_sha": "b9f1c197738c936ac74a1d2661e80a422a0419fa",
+        "push_filter_matches": true,
+        "runs_for_head": [],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": true,
+        "branch": "hillclimb/w2/vernier-space-hf-release",
+        "head_sha": "f8efefe201add0790b6d57ff797c5f3d67b9d801",
+        "push_filter_matches": true,
+        "runs_for_head": [],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": true,
+        "branch": "hillclimb/w2/vernier-stats-integration",
+        "head_sha": "6610009c4c5cc0d89b4ef166d15ed2b58b88cef0",
+        "push_filter_matches": true,
+        "runs_for_head": [],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": true,
+        "branch": "hillclimb/w3-integrated-vernier",
+        "head_sha": "e2ad2bdb0324c6302e3da5dfd64195595ece38fd",
+        "push_filter_matches": true,
+        "runs_for_head": [
+          {
+            "conclusion": "success",
+            "event": "push",
+            "head_branch": "hillclimb/w3-integrated-vernier",
+            "id": 46551917799,
+            "status": "completed",
+            "url": "https://github.com/caiotheodoro/vernier/actions/runs/46551917799"
+          }
+        ],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": true,
+        "branch": "hillclimb/w3/vernier-adversarial-ppi",
+        "head_sha": "2945b5400ea57767bfbb9171780d960979959853",
+        "push_filter_matches": true,
+        "runs_for_head": [
+          {
+            "conclusion": "failure",
+            "event": "push",
+            "failed_steps": [
+              "validate: deterministic artifacts, including the slow generators"
+            ],
+            "head_branch": "hillclimb/w3/vernier-adversarial-ppi",
+            "id": 46541947125,
+            "status": "completed",
+            "url": "https://github.com/caiotheodoro/vernier/actions/runs/46541947125"
+          }
+        ],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": true,
+        "branch": "hillclimb/w3/vernier-artifact-branch-cleanup",
+        "head_sha": "fd8e8a3e037bc4220603685dfb6907e038cdd206",
+        "push_filter_matches": true,
+        "runs_for_head": [
+          {
+            "conclusion": "failure",
+            "event": "push",
+            "failed_steps": [
+              "validate: Run make validate"
+            ],
+            "head_branch": "hillclimb/w3/vernier-artifact-branch-cleanup",
+            "id": 46542515439,
+            "status": "completed",
+            "url": "https://github.com/caiotheodoro/vernier/actions/runs/46542515439"
+          }
+        ],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": true,
+        "branch": "hillclimb/w3/vernier-availability-refresh",
+        "head_sha": "9d47d6a3e3b65415f9360b78e18e0353ca12b443",
+        "push_filter_matches": true,
+        "runs_for_head": [
+          {
+            "conclusion": "failure",
+            "event": "push",
+            "failed_steps": [
+              "validate: Run make validate"
+            ],
+            "head_branch": "hillclimb/w3/vernier-availability-refresh",
+            "id": 46540870226,
+            "status": "completed",
+            "url": "https://github.com/caiotheodoro/vernier/actions/runs/46540870226"
+          }
+        ],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": true,
+        "branch": "hillclimb/w3/vernier-ci-green-close",
+        "head_sha": "daa420d6f400584f3130abdafa03730171edad8a",
+        "push_filter_matches": true,
+        "runs_for_head": [
+          {
+            "conclusion": "failure",
+            "event": "push",
+            "failed_steps": [
+              "validate: deterministic artifacts, including the slow generators"
+            ],
+            "head_branch": "hillclimb/w3/vernier-ci-green-close",
+            "id": 46539793918,
+            "status": "completed",
+            "url": "https://github.com/caiotheodoro/vernier/actions/runs/46539793918"
+          }
+        ],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": true,
+        "branch": "hillclimb/w3/vernier-coverage-communication",
+        "head_sha": "63f4c2cdbfd6180163d0e551cf529d5371b14198",
+        "push_filter_matches": true,
+        "runs_for_head": [
+          {
+            "conclusion": "failure",
+            "event": "push",
+            "failed_steps": [
+              "validate: deterministic artifacts, including the slow generators"
+            ],
+            "head_branch": "hillclimb/w3/vernier-coverage-communication",
+            "id": 46541765758,
+            "status": "completed",
+            "url": "https://github.com/caiotheodoro/vernier/actions/runs/46541765758"
+          }
+        ],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": true,
+        "branch": "hillclimb/w3/vernier-dinov2-determinism",
+        "head_sha": "439726541aa8c4a8a219fd6425878b0ed97008ed",
+        "push_filter_matches": true,
+        "runs_for_head": [
+          {
+            "conclusion": "failure",
+            "event": "push",
+            "failed_steps": [
+              "validate: Run make validate"
+            ],
+            "head_branch": "hillclimb/w3/vernier-dinov2-determinism",
+            "id": 46542155789,
+            "status": "completed",
+            "url": "https://github.com/caiotheodoro/vernier/actions/runs/46542155789"
+          }
+        ],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": true,
+        "branch": "hillclimb/w3/vernier-hf-publication",
+        "head_sha": "762e9e70a8c565975d82ac6ef94d78a771a62c05",
+        "push_filter_matches": true,
+        "runs_for_head": [
+          {
+            "conclusion": "failure",
+            "event": "push",
+            "failed_steps": [
+              "validate: Run make validate"
+            ],
+            "head_branch": "hillclimb/w3/vernier-hf-publication",
+            "id": 46541940527,
+            "status": "completed",
+            "url": "https://github.com/caiotheodoro/vernier/actions/runs/46541940527"
+          }
+        ],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": true,
+        "branch": "hillclimb/w3/vernier-paper-release-candidate",
+        "head_sha": "46576a3722b9b535dd50f3e32d2e9ca9ba7616ff",
+        "push_filter_matches": true,
+        "runs_for_head": [
+          {
+            "conclusion": "failure",
+            "event": "push",
+            "failed_steps": [
+              "validate: deterministic artifacts, including the slow generators"
+            ],
+            "head_branch": "hillclimb/w3/vernier-paper-release-candidate",
+            "id": 46541873243,
+            "status": "completed",
+            "url": "https://github.com/caiotheodoro/vernier/actions/runs/46541873243"
+          }
+        ],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": true,
+        "branch": "hillclimb/w3/vernier-r2-rehearsal",
+        "head_sha": "6805a3c5fab1400788b0f3e4132be2ece633d8c8",
+        "push_filter_matches": true,
+        "runs_for_head": [
+          {
+            "conclusion": "failure",
+            "event": "push",
+            "failed_steps": [
+              "validate: Run make validate"
+            ],
+            "head_branch": "hillclimb/w3/vernier-r2-rehearsal",
+            "id": 46541857976,
+            "status": "completed",
+            "url": "https://github.com/caiotheodoro/vernier/actions/runs/46541857976"
+          }
+        ],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": true,
+        "branch": "hillclimb/w3/vernier-registered-boundaries",
+        "head_sha": "251e22b59e5aaebbe6071cae24d06eea6818387b",
+        "push_filter_matches": true,
+        "runs_for_head": [
+          {
+            "conclusion": "failure",
+            "event": "push",
+            "failed_steps": [
+              "validate: deterministic artifacts, including the slow generators"
+            ],
+            "head_branch": "hillclimb/w3/vernier-registered-boundaries",
+            "id": 46542015708,
+            "status": "completed",
+            "url": "https://github.com/caiotheodoro/vernier/actions/runs/46542015708"
+          }
+        ],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": true,
+        "branch": "main",
+        "head_sha": "2ae67d2995b4426e926432b6be148c3af548ac81",
+        "push_filter_matches": true,
+        "runs_for_head": [
+          {
+            "conclusion": "success",
+            "event": "push",
+            "head_branch": "main",
+            "id": 45262841663,
+            "status": "completed",
+            "url": "https://github.com/caiotheodoro/vernier/actions/runs/45262841663"
+          }
+        ],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": true,
+        "branch": "sprint/v21-v30-refinement",
+        "head_sha": "b08d4fa83c33b95534af2bfad3a230e0f064a9a3",
+        "push_filter_matches": true,
+        "runs_for_head": [],
+        "runs_http_status": 200
+      }
+    ],
+    "http_status": 200,
+    "push_filter": [
+      "main",
+      "sprint/**",
+      "hillclimb/**",
+      "integration/**",
+      "release/**"
+    ]
+  },
   "repository": "caiotheodoro/vernier",
   "schema": "vernier.ci_runs/1",
   "workflow": ".github/workflows/ci.yml"

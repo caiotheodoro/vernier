@@ -14,6 +14,13 @@ D110):
 each, whether a run of the workflow exists and how it concluded. A branch whose head has no
 run is a pushed commit nothing validated; the table lists it as such.
 
+`--contained-in <branch>` (D130, with `--all-branches`) also asks, for every head, whether the
+commit is an ancestor of that branch's head, and for a head whose newest run failed, which
+steps failed. A worker branch that was merged keeps its red run for ever: nothing is pushed to
+it again, and deleting it is the owner's act. What can be said about it is whether the commits
+it carries are in a branch whose head the workflow passed, and that is what the extra columns
+and the closing sentence say. A red head that is *not* contained is listed by name.
+
 `docs/CI-RUNS.json` is what the API answered, with its timestamp; `docs/CI-RUNS.md` is rendered
 from it and from nothing else, so no run id, conclusion or count in it is typed. It needs the
 network and is **not** part of `make validate`; `scripts/check_ci_workflow.py` checks offline
@@ -104,7 +111,32 @@ def observe_branch(branch: str) -> dict[str, Any]:
     return {"http_status": code, "total_runs": body.get("total_count"), "runs": runs}
 
 
-def observe_heads() -> dict[str, Any]:
+def _failed_steps(run_id: int) -> list[str] | None:
+    """`job: step` for every failed step of a run; a failed job with no failed step is named alone."""
+    jobs = _jobs(run_id)
+    if jobs is None:
+        return None
+    failed: list[str] = []
+    for job in jobs:
+        if job["conclusion"] != "failure":
+            continue
+        steps = [str(s["name"]) for s in job["steps"] if s["conclusion"] == "failure"]
+        failed += [f"{job['name']}: {name}" for name in steps] or [str(job["name"])]
+    return failed
+
+
+def _is_ancestor(sha: str, of_sha: str) -> bool | None:
+    """Whether `sha` is `of_sha` or an ancestor of it, by GitHub's comparison; None if not answered."""
+    if sha == of_sha:
+        return True
+    code, body = _get_json(f"{API}/repos/{REPO}/compare/{of_sha}...{sha}")
+    if code != 200 or not isinstance(body, dict) or "ahead_by" not in body:
+        return None
+    # base...head: `ahead_by` counts commits `sha` has that `of_sha` lacks.
+    return bool(body["ahead_by"] == 0)
+
+
+def observe_heads(contained_in: str | None = None) -> dict[str, Any]:
     """Every branch of the remote, and the runs of the workflow for the commit it points at."""
     import check_ci_workflow
 
@@ -132,6 +164,8 @@ def observe_heads() -> dict[str, Any]:
                     }
                     for run in run_body.get("workflow_runs") or []
                 ]
+                if contained_in is not None and runs and runs[0]["conclusion"] == "failure" and runs[0]["id"] is not None:
+                    runs[0]["failed_steps"] = _failed_steps(int(runs[0]["id"]))
             heads.append(
                 {
                     "branch": name,
@@ -144,10 +178,17 @@ def observe_heads() -> dict[str, Any]:
         if len(body) < 100:
             break
         page += 1
-    return {"http_status": 200, "push_filter": patterns, "heads": sorted(heads, key=lambda h: h["branch"])}
+    record: dict[str, Any] = {"http_status": 200, "push_filter": patterns, "heads": sorted(heads, key=lambda h: h["branch"])}
+    if contained_in is not None:
+        # Optional keys: a snapshot without them renders exactly as it did before D130.
+        target = next((h for h in heads if h["branch"] == contained_in), None)
+        record["contained_in"] = {"branch": contained_in, "head_sha": target["head_sha"] if target else None}
+        for head in heads:
+            head["ancestor_of_containing_head"] = _is_ancestor(head["head_sha"], target["head_sha"]) if target else None
+    return record
 
 
-def observe(branches: list[str], *, all_branches: bool = False) -> dict[str, Any]:
+def observe(branches: list[str], *, all_branches: bool = False, contained_in: str | None = None) -> dict[str, Any]:
     snapshot: dict[str, Any] = {
         "schema": "vernier.ci_runs/1",
         "observed_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -157,7 +198,7 @@ def observe(branches: list[str], *, all_branches: bool = False) -> dict[str, Any
     }
     if all_branches:
         # Optional key: a snapshot without it renders exactly as it did before D126.
-        snapshot["remote_heads"] = observe_heads()
+        snapshot["remote_heads"] = observe_heads(contained_in)
     return snapshot
 
 
@@ -177,6 +218,7 @@ def _render_heads(record: dict[str, Any]) -> list[str]:
     if record["http_status"] != 200:
         return [*lines, f"The API answered HTTP {record['http_status']}: the branch list was not read.", ""]
     heads = record["heads"]
+    containing = record.get("contained_in")
     lines += [
         "A run belongs to a commit. This table asks, for the commit each branch pointed at when it",
         "was observed, whether the workflow ran on it. The filter column applies the push filter of",
@@ -186,8 +228,9 @@ def _render_heads(record: dict[str, Any]) -> list[str]:
         "of more than one branch; a run started by a push to another branch counts for the commit",
         "and is listed with the branch that started it.",
         "",
-        "| Branch | Head | Push filter matches | Runs for the head | Newest run | Its event | Started by a push to | Its conclusion |",
-        "|---|---|---|---|---|---|---|---|",
+        "| Branch | Head | Push filter matches | Runs for the head | Newest run | Its event | Started by a push to | Its conclusion |"
+        + (" Failed at | Head is in the containing branch |" if containing else ""),
+        "|---|---|---|---|---|---|---|---|" + ("---|---|" if containing else ""),
     ]
     for head in heads:
         runs = head["runs_for_head"]
@@ -195,9 +238,17 @@ def _render_heads(record: dict[str, Any]) -> list[str]:
         link = f"[{newest['id']}]({newest['url']})" if newest else "—"
         event = _cell(newest["event"]) if newest else "—"
         started_by = _cell(newest["head_branch"]) if newest else "—"
+        extra = ""
+        if containing:
+            failed = newest.get("failed_steps") if newest else None
+            if newest and newest["conclusion"] == "failure":
+                failed_cell = "not read" if failed is None else "; ".join(f"`{name}`" for name in failed) or "no failed step listed"
+            else:
+                failed_cell = "—"
+            extra = f" {failed_cell} | {_contained_word(head.get('ancestor_of_containing_head'))} |"
         lines.append(
             f"| `{head['branch']}` | `{head['head_sha'][:12]}` | {'yes' if head['push_filter_matches'] else 'no'} | "
-            f"{'not read' if runs is None else len(runs)} | {link} | {event} | {started_by} | {_cell(head_state(head))} |"
+            f"{'not read' if runs is None else len(runs)} | {link} | {event} | {started_by} | {_cell(head_state(head))} |{extra}"
         )
     states = [head_state(h) for h in heads]
     named = states.count("success") + states.count("failure") + states.count("no run")
@@ -209,6 +260,53 @@ def _render_heads(record: dict[str, Any]) -> list[str]:
         f"Branches the push filter does not match: {sum(1 for h in heads if not h['push_filter_matches'])}.",
         "",
     ]
+    if containing:
+        lines += _render_containment(containing, heads)
+    return lines
+
+
+def _contained_word(value: object) -> str:
+    if value is True:
+        return "yes"
+    return "no" if value is False else "not read"
+
+
+def _render_containment(containing: dict[str, Any], heads: list[dict[str, Any]]) -> list[str]:
+    """What the workflow said about the commits of the heads it did not pass.
+
+    A head that is an ancestor of the containing branch's head has every one of its commits in
+    that branch's history. If the workflow passed the containing head, the tree those commits
+    led to passed the gates; the head's own run stays what it was, and is not restated as green.
+    """
+    branch = containing["branch"]
+    target = next((h for h in heads if h["branch"] == branch), None)
+    if target is None or containing.get("head_sha") is None:
+        return [f"Containing branch `{branch}`: not among the branches observed, so no head was compared with it.", ""]
+    target_state = head_state(target)
+    not_green = [h for h in heads if head_state(h) != "success"]
+    inside = [h for h in not_green if h.get("ancestor_of_containing_head") is True]
+    outside = [h for h in not_green if h.get("ancestor_of_containing_head") is False]
+    unread = [h for h in not_green if h.get("ancestor_of_containing_head") is None]
+    lines = [
+        f"Containing branch: `{branch}` at `{str(containing['head_sha'])[:12]}`, whose own newest run concluded "
+        f"{_cell(target_state)}. Heads whose newest run is not `success` (failed, absent, unfinished or not read): "
+        f"{len(not_green)}. Of those, ancestors of the containing head: {len(inside)}; not ancestors: {len(outside)}; "
+        f"comparison not answered: {len(unread)}.",
+        "",
+    ]
+    if target_state == "success":
+        lines += [
+            "For an ancestor, every commit the branch carries is in the history of a commit the workflow passed.",
+            "What that run validated is the containing head's tree, not the branch's. The branch's own run is",
+            "unchanged: it is a record of that commit before the merge, and nothing here reruns or relabels it.",
+            "",
+        ]
+    else:
+        lines += ["The containing head has no passing run, so containment says nothing about validation here.", ""]
+    if outside:
+        lines += ["Not `success` and not contained, so carrying commits no passing run is known to cover:", ""]
+        lines += [f"- `{h['branch']}` at `{h['head_sha'][:12]}`: {_cell(head_state(h))}" for h in outside]
+        lines.append("")
     return lines
 
 
@@ -287,14 +385,17 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--branch", action="append", default=[], help="a branch to observe; repeatable")
     parser.add_argument("--all-branches", action="store_true", help="also record, for the head of every branch of the remote, the runs of the workflow")
+    parser.add_argument("--contained-in", metavar="BRANCH", help="with --all-branches: for every head, whether it is an ancestor of this branch's head, and the failed steps of a failed newest run")
     parser.add_argument("--render", action="store_true", help="re-render docs/CI-RUNS.md from the committed json; no network")
     args = parser.parse_args(argv)
+    if args.contained_in and not args.all_branches:
+        parser.error("--contained-in needs --all-branches")
     if args.render:
         snapshot = json.loads(SNAPSHOT_PATH.read_text())
     elif not args.branch and not args.all_branches:
         parser.error("name at least one --branch, or --all-branches (or --render)")
     else:
-        snapshot = observe(args.branch, all_branches=args.all_branches)
+        snapshot = observe(args.branch, all_branches=args.all_branches, contained_in=args.contained_in)
         SNAPSHOT_PATH.write_text(json.dumps(snapshot, indent=2, sort_keys=True) + "\n")
     RENDERED_PATH.write_text(render(snapshot))
     for branch, record in snapshot["branches"].items():

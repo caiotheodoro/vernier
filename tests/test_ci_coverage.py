@@ -59,6 +59,12 @@ def test_the_third_wave_lane_and_the_branch_it_was_cut_from_are_named() -> None:
     assert "hillclimb/w3/vernier-ci-green-close" in ciw.MUST_RUN_ON_PUSH
 
 
+def test_the_fourth_wave_lane_and_the_branch_it_was_cut_from_are_named() -> None:
+    assert "hillclimb/w3-integrated-vernier" in ciw.MUST_RUN_ON_PUSH
+    assert "hillclimb/w4/vernier-ci-green-close" in ciw.MUST_RUN_ON_PUSH
+    assert "hillclimb/w4-integrated-vernier" in ciw.MUST_RUN_ON_PUSH
+
+
 def test_a_workflow_with_no_concurrency_block_has_no_group_to_lose_a_run_in() -> None:
     start = _WORKFLOW.index("concurrency:\n")
     end = _WORKFLOW.index("\n\n", start)
@@ -305,6 +311,91 @@ def test_the_head_table_tells_a_green_head_from_one_with_no_run_and_one_not_read
         "no run for the head: 1; anything else (in progress, cancelled, not read): 2. "
         "Branches the push filter does not match: 1."
     ) in text
+
+
+# D130: the same heads, with the containing branch and the failed steps recorded.
+_CONTAINED = {
+    **_HEADS,
+    "contained_in": {"branch": "hillclimb/green", "head_sha": "b" * 40},
+    "heads": [
+        {**_HEADS["heads"][0], "ancestor_of_containing_head": True},  # type: ignore[index]
+        {**_HEADS["heads"][1], "ancestor_of_containing_head": True},  # type: ignore[index]
+        {**_HEADS["heads"][2], "ancestor_of_containing_head": False},  # type: ignore[index]
+        {**_HEADS["heads"][3], "ancestor_of_containing_head": None},  # type: ignore[index]
+        {"branch": "hillclimb/red", "head_sha": "f" * 40, "push_filter_matches": True, "runs_http_status": 200,
+         "ancestor_of_containing_head": True,
+         "runs_for_head": [{"id": 11, "url": "https://example.invalid/11", "event": "push",
+                            "head_branch": "hillclimb/red", "status": "completed", "conclusion": "failure",
+                            "failed_steps": ["validate: Run make validate"]}]},
+        {"branch": "hillclimb/stray", "head_sha": "9" * 40, "push_filter_matches": True, "runs_http_status": 200,
+         "ancestor_of_containing_head": False,
+         "runs_for_head": [{"id": 12, "url": "https://example.invalid/12", "event": "push",
+                            "head_branch": "hillclimb/stray", "status": "completed", "conclusion": "failure",
+                            "failed_steps": None}]},
+    ],
+}
+
+
+def test_a_red_head_is_said_to_be_contained_or_not_and_is_never_relabelled() -> None:
+    text = observe_ci_runs.render({**_SNAPSHOT, "remote_heads": _CONTAINED})
+    # The red branch keeps `failure`, names the step, and is said to be inside the green head.
+    assert "| `hillclimb/red` | `ffffffffffff` | yes | 1 | [11](https://example.invalid/11) | `push` | `hillclimb/red` | `failure` | `validate: Run make validate` | yes |" in text
+    # A red branch outside it, whose failed steps were not read, says both.
+    assert "| `hillclimb/stray` | `999999999999` | yes | 1 | [12](https://example.invalid/12) | `push` | `hillclimb/stray` | `failure` | not read | no |" in text
+    assert "| `hillclimb/old` | `cccccccccccc` | yes | 0 | — | — | — | `no run` | — | yes |" in text
+    assert "| `scratch/idea` | `eeeeeeeeeeee` | no | not read | — | — | — | `not read` | — | not read |" in text
+    assert (
+        "Containing branch: `hillclimb/green` at `bbbbbbbbbbbb`, whose own newest run concluded `success`. "
+        "Heads whose newest run is not `success` (failed, absent, unfinished or not read): 5. "
+        "Of those, ancestors of the containing head: 2; not ancestors: 2; comparison not answered: 1."
+    ) in text
+    listed = text.split("Not `success` and not contained", 1)[1]
+    assert "- `hillclimb/stray` at `999999999999`: `failure`" in listed
+    assert "- `hillclimb/running` at `dddddddddddd`: `in_progress`" in listed
+    assert "hillclimb/red" not in listed and "hillclimb/old" not in listed
+    # The count of failures is the count of failures: containment moves nothing into `success`.
+    assert "Head has a run that concluded `success`: 1; `failure`: 2;" in text
+
+
+def test_containment_in_a_head_that_did_not_pass_is_said_to_show_nothing() -> None:
+    red_target = {**_CONTAINED, "contained_in": {"branch": "hillclimb/red", "head_sha": "f" * 40}}
+    text = observe_ci_runs.render({**_SNAPSHOT, "remote_heads": red_target})
+    assert "whose own newest run concluded `failure`" in text
+    assert "containment says nothing about validation here" in text
+    assert "in the history of a commit the workflow passed" not in text
+    absent = {**_CONTAINED, "contained_in": {"branch": "hillclimb/gone", "head_sha": None}}
+    assert "not among the branches observed" in observe_ci_runs.render({**_SNAPSHOT, "remote_heads": absent})
+
+
+def test_heads_recorded_before_containment_render_without_the_two_columns() -> None:
+    text = observe_ci_runs.render({**_SNAPSHOT, "remote_heads": _HEADS})
+    assert "Failed at" not in text and "Containing branch" not in text
+
+
+def test_ancestry_is_read_from_the_comparison_and_an_unanswered_one_is_not_a_no(monkeypatch: pytest.MonkeyPatch) -> None:
+    answers: dict[str, tuple[int, object]] = {
+        "b...a": (200, {"ahead_by": 0, "behind_by": 3}),
+        "b...c": (200, {"ahead_by": 2, "behind_by": 0}),
+        "b...d": (404, None),
+    }
+    monkeypatch.setattr(observe_ci_runs, "_get_json", lambda url: answers[url.rsplit("/", 1)[1]])
+    assert observe_ci_runs._is_ancestor("b", "b") is True
+    assert observe_ci_runs._is_ancestor("a", "b") is True
+    assert observe_ci_runs._is_ancestor("c", "b") is False
+    assert observe_ci_runs._is_ancestor("d", "b") is None
+
+
+def test_failed_steps_name_the_job_and_a_job_that_failed_without_a_failed_step(monkeypatch: pytest.MonkeyPatch) -> None:
+    jobs = {"jobs": [
+        {"name": "validate", "status": "completed", "conclusion": "failure",
+         "steps": [{"name": "Run make validate", "conclusion": "failure"}, {"name": "later", "conclusion": "skipped"}]},
+        {"name": "history", "status": "completed", "conclusion": "failure", "steps": []},
+        {"name": "space", "status": "completed", "conclusion": "success", "steps": [{"name": "build", "conclusion": "success"}]},
+    ]}
+    monkeypatch.setattr(observe_ci_runs, "_get_json", lambda url: (200, jobs))
+    assert observe_ci_runs._failed_steps(1) == ["history", "validate: Run make validate"]
+    monkeypatch.setattr(observe_ci_runs, "_get_json", lambda url: (500, None))
+    assert observe_ci_runs._failed_steps(1) is None
 
 
 def test_a_branch_list_that_was_not_read_says_so() -> None:
