@@ -23,7 +23,8 @@ every machine:
 Needs the network (the evaluation parquets and the backbone weights). Writes nothing in the
 tree unless asked: `--report PATH` saves what was measured, including what a fixed-precision
 artifact would have needed (how many confidences change when rounded to each number of
-decimals), which is the evidence D127 chose between the two designs on.
+decimals), which is the evidence D127 chose between the two designs on and D130 read on the
+runner's own report.
 
 `--freeze` rewrites the frozen file. It refuses unless the features it is about to commit
 reproduce both committed prediction files byte for byte on the machine running it, so the
@@ -57,12 +58,17 @@ from distill_rung1 import (  # noqa: E402
 )
 
 # Absolute tolerances for a re-extraction against the frozen features. Classes are compared
-# exactly and have no tolerance. The values and the observations they were set from are in
-# docs/DECISIONS.md D127 and docs/observations/dinov2-reextraction/.
-FEATURE_ABS_TOL = 1e-3
-PROBA_ABS_TOL = 1e-3
+# exactly and have no tolerance. D127 set both to 1e-3 provisionally, before any runner had
+# measured a feature difference; D130 reset them from the reports committed under
+# docs/observations/dinov2-reextraction/, and tests/test_dinov2_tolerances.py holds each to
+# between 5 and 20 times the largest difference any of those reports shows. A larger
+# difference on a new machine is a new committed observation and a dated entry, not a new
+# number typed here.
+FEATURE_ABS_TOL = 5e-4
+PROBA_ABS_TOL = 2e-4
 # D129: the committed probe on the committed features, on another CPU than the one that froze
-# them. Classes have no tolerance.
+# them. Classes have no tolerance. D130: the largest such difference a runner has reported is
+# now on file, and the same test holds this bound four orders above it.
 REPLAY_ABS_TOL = 1e-9
 _ROUNDING_DECIMALS = tuple(range(1, 16))
 _CPU_FLAGS_OF_INTEREST = ("sse4_2", "avx", "avx2", "fma", "avx512f", "avx512bw", "avx512vl", "avx512_vnni", "amx_tile")

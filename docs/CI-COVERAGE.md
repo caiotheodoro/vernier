@@ -104,7 +104,8 @@ Since then the difference has been measured (D126: probabilities only, no class;
 committed features, with the backbone re-run as a separate numeric check (D127). On the
 runner the committed features still gave confidences differing in the last digits, so those
 two files are replayed numerically, classes exactly and confidences within 1e-9, and are no
-longer compared by bytes (D129). A push is
+longer compared by bytes (D129). The first green run's two reports are committed beside the
+earlier evidence, and the re-extraction tolerances are set from them (D130). A push is
 in a concurrency group of its own, so no pending run is displaced (D126).
 
 ## What keeps it that way
