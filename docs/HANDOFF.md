@@ -93,7 +93,10 @@ current.
   `make hf-package` / `make hf-package-verify` hold and re-check those bytes. Since D137 a
   clone with node and no network rebuilds that package (`make space hf-package-offline`) or
   is told which file differs, and CI's `space` job compares the bundle it builds with the
-  plan's hashes, so a Space source change now needs the plan retaken as a data change does. D124 also found
+  plan's hashes, so a Space source change now needs the plan retaken as a data change does.
+  Since D145 `make hf-ready` is the one command that does all of it offline and runs the
+  upload path dry, `HF_TOKEN=... make hf-publish-package` is the one command that then
+  uploads the package, and the values a plan derives from the tree are held to the tree. D124 also found
   that the Hub's dataset viewer cannot load the `membership` config (provenance columns null
   for the first samples in the file, filled later); the staged card now declares the columns
   and `docs/HF-DATASET-LOAD.json` records every config loading with `datasets`, with the

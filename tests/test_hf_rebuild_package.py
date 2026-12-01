@@ -177,11 +177,16 @@ def _committed(
             "hub_revision": "f" * 40, "hub_last_modified": "t", "actions": hf_publish.diff(staged, {}),
             "staged": staged, "hub": {}, "check_errors": [],
         }
+    # D145: a rebuild also holds what the plan derived from the bytes, so the stand-in carries
+    # what this checkout derives for these trees.
+    derived = hf_publish.local_plan(trees)
+    for name, entry in derived["targets"].items():
+        targets[name] |= {key: value for key, value in entry.items() if key != "staged"}
     plan: dict[str, Any] = {
         "schema": 2, "observed_at": "2000-01-01T00:00:00Z", "built_from_commit": "a" * 40,
         "tracked_files_differ_from_commit": False, "uploaded": False, "credential_present": False,
-        "repo_card_digest": "sha256:0", "stale_figure_errors": [], "targets": targets,
-        "space_build": {"node": None, "npm": None, "package_lock_sha256": "0"},
+        "repo_card_digest": derived["repo_card_digest"], "stale_figure_errors": [], "targets": targets,
+        "space_build": {"node": None, "npm": None, "package_lock_sha256": derived["package_lock_sha256"]},
     }
     plan["commits"] = hf_publish.commit_requests(plan)
     plan["package_digest"] = hf_publish.package_digest(plan)

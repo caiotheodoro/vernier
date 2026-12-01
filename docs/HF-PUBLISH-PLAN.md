@@ -141,3 +141,8 @@ those bytes and no others.
 From a clone with no network: `make space hf-package-offline` stages the three trees,
 refuses unless every file has the SHA-256 this file lists, and writes the same package
 with this plan unchanged (D137). It observes nothing: what the Hub serves is as dated above.
+
+In one command, with no credential and nothing sent (D140): `make hf-ready` builds the
+Space, holds it to the hashes above, rebuilds and verifies `hf/package/`, and runs the upload
+path on it against a recording stand-in for the Hub. `HF_TOKEN=... make hf-publish-package`
+does the same and then uploads that package.

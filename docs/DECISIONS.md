@@ -4617,3 +4617,52 @@ Written on a worker branch (`hillclimb/w5/vernier-r2-c3-boundary-decision`); the
 **Limits.** A mid-pass run still shows how many frames each rater has labelled. The script still does not require the audit to have passed, and nothing stops a person from opening two stores and comparing them; blinding of the rater still rests on the notes, as `docs/R2-RUNBOOK.md` says. Completeness is counted over the registered manifest's frame ids in a rater's primary pass, as R2-G1 always counted it; a rater who labels every frame and whose store is later found invalid by the audit is not this check's business. The non-interference tests cover the report of `analyse` and the command line with no retest file; the optional retest block compares a rater with themselves and is not held to it. The leftover check sees only the directory the run writes manifests to. C1 and C2 are unchanged and still the owner's.
 
 **What would reverse this.** A reading of `docs/PREREG-V2.md` under which the differing frames may be listed before a manifest is finished: revert the script and the two test files, restore the C3 paragraph and the `conflict=` argument of the rehearsal step, and rerun `make r2-rehearsal`; the record then reports the conflict as open again. If the owner prefers the script to refuse to run mid-pass rather than run and say nothing, change the early return to a nonzero exit and the rehearsal step's expectation with it; the blinding tests hold either way.
+
+---
+
+## D145 — The publish plan's derived half is held to the checkout, its page no longer depends on build order, and the upload path runs to its last step in one command with no credential (2026-12-01 UTC)
+
+No measurement, frozen file, membership manifest or committed label changed. Nothing was uploaded, and no Hub credential was present in this session. `docs/HF-PUBLISH-PLAN.json` was not retaken and is byte for byte what it was; its page was re-rendered from it because the page's closing section gained four lines.
+
+**What was open.** Four things in the publish tooling, each found by reading `scripts/hf_publish.py` against what D124, D125 and D137 say it does.
+
+1. *The page's order.* D134 records that four branches repaired the row order of `docs/HF-PUBLISH-PLAN.md` in two ways: one loop sorts, and `write_plan` re-reads the file it wrote. Both repairs are local. `write_package` still rendered the plan as held in memory, and `render` had other loops that follow mapping order and were right only because the run happens to build those mappings in sorted order.
+2. *What a plan derives.* A plan holds two kinds of value. Some are observed: the Hub's revisions and files, the date, the commit, whether a credential was set, the node and npm on the path. The rest are computed from the checkout: the staged hashes, the dataset's configs and row counts, the results of the correction checks, the card digest, the lock file's digest, the package digest. D125 and D137 hold the staged hashes to a fresh staging, and D125 holds the card digest. Nothing held the other derived values, so a committed plan could state row counts, check results or a lock digest the tree does not produce while every gate passed.
+3. *The package directory.* `verify_package` re-hashed the three trees and `SHA256SUMS`. The page in the package was compared with nothing, the plan file's form was not checked, and a file added beside them was not seen.
+4. *The upload path.* D137 ran `upload` in a test with the library's own operations. Outside the tests the path could be reached only with a credential set, and then it uploads. An owner had no way to run it on the real package and see what it would send. Publishing from the package was a sequence of four commands in `docs/RELEASE.md`.
+
+The load record had a fifth gap: `make hf-load-check` rewrites `docs/HF-DATASET-LOAD.json`, so the only way to ask whether another environment loads the same thing was to overwrite the record and read the diff.
+
+**What was built.**
+
+- `render` puts every mapping in key order before it reads the plan, and `plan_text` is the one place a plan is serialised. A plan in memory, the same plan read back, and the same plan with its keys in any other order give one page and one file. The two earlier repairs are kept; they are now redundant.
+- `local_part` names the derived half of a plan; `local_plan` computes it from staged trees with no request. `make check-hf-publish` (in `make validate`) compares the two for the dataset and the model, and `--rebuild-package` for all three trees and the package digest. The gate also refuses a plan file that is not in the script's own form.
+- A plan rebuild prints `changed_since_previous_plan`: the keys that differ from the plan it replaced, the date aside. An empty list means the run saw the same tree and the same Hub.
+- `verify_package` now also requires the page to be the rendering of the plan beside it, the plan file to be in the script's form, and nothing else in the directory.
+- `--dry-run-upload DIR` (`make hf-publish-dry-run`) verifies a package, holds it to the checkout by the rule an upload uses, and runs `upload` on the package's own plan and bytes with a stand-in that records `create_commit` calls. Where `huggingface_hub` is installed the operations are the library's, so the size and SHA-256 recorded for each file are the ones it computed; the run fails unless they are the plan's and the commits issued are the plan's. It needs no credential and makes no request.
+- `--load-check --verify` (`make hf-load-verify`) loads every config and compares with the committed record, the three version keys aside, and writes nothing. With `--from-package` the files loaded are the package's.
+- `make hf-ready` is the one command: build the Space, hold it to the plan, rebuild the package from the checkout, verify it, dry-run the upload, and load the dataset where `DATASETS_PYTHON` has `datasets`. When it does not, the target prints that the load check was not run. `HF_TOKEN=... make hf-publish-package` runs the same and then `--upload --from-package hf/package`; with no token it stops before building anything.
+- CI's `space` job now rebuilds the package on the bundle it built, verifies it, dry-runs the upload and loads the dataset against the record. `scripts/check_ci_workflow.py` lists the four steps as required. The job installs this package without its dependencies, `pydantic` and `pyyaml` at the constrained versions, and the `datasets` and `pyarrow` versions `docs/HF-DATASET-LOAD.json` names; `datasets` at that version needs a newer `huggingface_hub` than `constraints.txt` pins, which is why it is not installed in the `validate` job.
+
+**What was observed.** On one machine, in this session, on the committed plan:
+
+- `make hf-ready` passed end to end, and `make hf-publish-package` with no token exited before building.
+- The dry run passed under two releases of `huggingface_hub`, the one `constraints.txt` pins and the one `datasets` brought in. Both reports are in `docs/observations/hf-dry-run/` (`upload-*.json`): the library version, the commits, and every operation with its size and SHA-256.
+- The dataset in the package loaded to the committed record's rows and column types under two releases of `datasets` and `pyarrow`, one of them not the record's (`load-*.json`, same directory). A plain `make hf-load-check` under the record's own versions rewrote `docs/HF-DATASET-LOAD.json` to the same bytes.
+- Two plan builds a few seconds apart against the live Hub (anonymous GETs, written to scratch, not committed) differed in `observed_at` and in nothing else. Against the committed plan they differed in the date, the commit and the commit message that quotes it. So the Hub had not moved since the committed plan and no retake was needed for it.
+
+The versions and counts are in the reports and are not repeated here.
+
+**Not done.** Nothing was uploaded. The upload path has still made no request to the Hub: `create_commit` is a stand-in in the dry run as in the tests. Whether the Hub's viewer converts `membership` once its columns are declared remains unobserved (D124).
+
+**Limits.**
+
+- The dry run uses the parent revisions the package's plan observed. A real upload observes the Hub again and names what it then sees; if the Hub moved, the commits differ from the dry run's. The dry run does not test authentication, permissions, LFS negotiation or anything else that needs the Hub to answer.
+- The reports are dated and each names the plan it ran on. A plan retaken later is not held to them. The CI steps are the check that follows the plan.
+- `make validate` still does not build the Space, so the derived half is held there for the dataset and the model only; the package digest and the Space's values are held where the Space is built: `make hf-ready`, `--rebuild-package`, and CI's `space` job.
+- `local_part` leaves `space_build.node` and `space_build.npm` on the observed side. They are whatever was on the path when the plan was taken, which need not be what built `space/dist/`.
+- Whether the new CI steps are green on GitHub's runner is an observation; `docs/CI-RUNS.md` is where a run is recorded, and this entry does not say the job is green.
+- Cost: the `space` job now installs Python packages from the index and is slower. A release of `datasets` that prints a column type differently would turn the load step red; the versions are pinned in the workflow for that reason, and moving them means retaking the record.
+- This number may collide with other branches cut from the same head; an integration renumbers, as D134 did.
+
+**What would reverse this.** Remove the four steps from `.github/workflows/ci.yml` and from `REQUIRED_STEPS` to return the `space` job to D137's. Remove the `local_part_errors` call in `check` if a derived value is ever legitimately environment-dependent; say which one in an entry and move it to the observed side instead of dropping the comparison. If a release of `huggingface_hub` stops hashing a file when the operation is constructed, `_operation_record` hashes it here and the report's `operations_from` still names the library: narrow that wording then.

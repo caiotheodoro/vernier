@@ -74,6 +74,11 @@ REQUIRED_STEPS: dict[str, tuple[str, ...]] = {
         "npm run build",
         "python scripts/check_release_hygiene.py",
         "python scripts/check_space_build.py",
+        # D145: the package is rebuilt, verified, dry-run and loaded on the runner's own build.
+        "python scripts/hf_publish.py --rebuild-package hf/package",
+        "python scripts/hf_publish.py --verify-package hf/package",
+        "python scripts/hf_publish.py --dry-run-upload hf/package",
+        "python scripts/hf_publish.py --load-check --verify --from-package hf/package",
     ),
 }
 # The freeze step resolves a base and must then use it; the manifest-only form is the fallback.
