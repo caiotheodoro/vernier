@@ -102,20 +102,21 @@ Remote refs whose tip the clone lacked, and so could not be checked: 1. Tracking
 
 Order matters. If the waiver is removed while the branch exists, the `history` job in CI fails on every branch. If the branch is deleted and the waiver stays, nothing fails: the entry names one blob and is inert. So: delete first, remove second.
 
-1. Refresh and re-verify. The check must exit 0 and the tip must still be the one this page was computed for.
+1. Refresh and re-verify. The preflight must end in GO and the tip must still be the one this page was computed for. The preflight reruns `make waiver-cleanup-check`, reads the remote and GitHub's API again, and writes nothing (`docs/HISTORY-WAIVER-OWNER-CHECK.md`).
 
    ```
    git fetch origin --prune
-   make waiver-cleanup-check
+   make waiver-owner-preflight
    git rev-parse origin/hillclimb/w1/vernier-artifact-release   # expect 6fc2a3ae0a2e11dd5d592d31b71d825fbaa20351
    ```
 
-2. Keep a copy outside the repository. A bundle is a file, not a ref, so no scan reads it. Do not tag the tip: a tag is a ref.
+2. Keep a copy outside the repository. A bundle is a file, not a ref, so no scan reads it. Do not tag the tip: a tag is a ref. The last command fetches the bundle into a scratch repository that lacks the branch and checks the blob it gets back.
 
    ```
    git bundle create ../vernier-artifact-release-6fc2a3a.bundle origin/hillclimb/w1/vernier-artifact-release ^b08d4fa83c33b95534af2bfad3a230e0f064a9a3
    git bundle verify ../vernier-artifact-release-6fc2a3a.bundle
    sha256sum ../vernier-artifact-release-6fc2a3a.bundle
+   python3 scripts/history_waiver_owner.py bundle ../vernier-artifact-release-6fc2a3a.bundle
    ```
 
 3. Delete the branch. This is the only step that changes the remote, and the only one that is the owner's alone. `--force-with-lease` makes it fail if the branch moved since step 1.
@@ -125,10 +126,11 @@ Order matters. If the waiver is removed while the branch exists, the `history` j
    git fetch origin --prune
    ```
 
-4. Remove the waiver. The command refuses unless no ref here or on the remote reaches the blob and the scan passes with no waiver. It empties `HISTORY_WAIVERS`, updates `docs/PRIVACY-CI.md` and `docs/HANDOFF.md`, appends a decision entry holding what it observed, and records the observation in this page's JSON.
+4. Remove the waiver. The command refuses unless no ref here or on the remote reaches the blob and the scan passes with no waiver. It empties `HISTORY_WAIVERS`, updates `docs/PRIVACY-CI.md` and `docs/HANDOFF.md`, appends a decision entry holding what it observed, and records the observation in this page's JSON. The second command writes nothing: it checks that the removal is whole and prints which steps are left.
 
    ```
    make waiver-removal
+   make waiver-owner-postdelete
    ```
 
 5. Rebuild the Space's statistics and commit on a branch CI runs on. Step 4 added a decision entry and the Space's statistics count them. Do not expect `make validate` to pass yet: `docs/AVAILABILITY.json` and `docs/HF-PUBLISH-PLAN.json` hash `space/public/data/stats.json`, so `check-release-metadata` and `check-hf-publish` fail until step 6 (D125; `docs/HISTORY-WAIVER-FOLLOWUP.md` has the rehearsal that showed it).
