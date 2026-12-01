@@ -4,6 +4,7 @@
     python3 scripts/paper_release_candidate.py --check   # offline: is the committed record still this paper's?
     python3 scripts/paper_release_candidate.py --status         # offline: write that answer into docs/HANDOFF.md
     python3 scripts/paper_release_candidate.py --check-status   # offline, in `make validate`: is it the answer written there?
+    python3 scripts/paper_release_candidate.py --set-read-entry Dnnn   # offline: the read's entry was renumbered
 
 `scripts/build_paper_source.py` proves the source archive is closed, fresh and compiles alone.
 It does not open the PDF. This does, with poppler (`pdfinfo`, `pdftotext`, `pdffonts`), and
@@ -34,6 +35,25 @@ paper at HEAD is the recorded one and, if not, which files moved. `--check-statu
 `make validate` and fails when that block is not what `--status` would write now. So a paper
 edit does not have to rebuild the candidate, which needs a TeX engine, but it does have to
 rerun an offline command that makes the handoff call the record stale.
+
+Three things a rebuilt record could still get wrong without any gate seeing it (D146):
+
+- The record prints `CITATION.cff`'s and `.zenodo.json`'s version, date and DOI and holds the
+  PDF's title and authors to them, so an edit to either file leaves it stale as a paper edit
+  does. Both files are compared with the candidate commit's.
+- The record names the decision entry that holds a read of the pages by eye. A heading with
+  that number existing is not enough: entries are renumbered when branches merge, and a
+  renumbered heading would leave the record pointing at an unrelated entry. The entry has to
+  name the candidate commit, which only an entry written for that build does. `--check`,
+  `--check-status` and the test suite hold it; `--set-read-entry` repoints the record offline.
+- "The pages read the same as the last candidate's" was a sentence in a decision entry. Each
+  page's text, the footer stamp and the build commit aside, now has a digest in the record,
+  and the record says which pages differ from the previous record's: from the previous
+  record's own digests when it carries them, or from the previous PDF when `--previous-pdf`
+  hands over a file with the digest that record names. Extracted text does not show a
+  figure that changed without its text changing, so with that file on hand both PDFs are
+  also drawn and compared pixel by pixel, and the record keeps the box each page's
+  differences fall in.
 """
 
 from __future__ import annotations
@@ -45,6 +65,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import unicodedata
 from pathlib import Path
 from typing import Any
@@ -56,7 +77,11 @@ import build_release as br  # noqa: E402
 
 _ROOT = Path(__file__).resolve().parent.parent
 
-SCHEMA = "vernier-paper-rc/1"
+SCHEMA = "vernier-paper-rc/2"
+# a record written before D146: no page text digests, and its read entry was held only to
+# existing. Still readable, so the commit that brings the new rules in does not have to carry a
+# rebuilt record; `build` writes SCHEMA only.
+LEGACY_SCHEMA = "vernier-paper-rc/1"
 RECORD = "docs/PAPER-RC.json"
 RENDERED = "docs/PAPER-RC.md"
 POPPLER = ("pdfinfo", "pdftotext", "pdffonts")
@@ -71,6 +96,10 @@ _INDEX_ROW = re.compile(r"^\s*([A-Z])\s+(\d+)\s{2,}\S")
 _PROV_ROW = re.compile(r"^\s*(Table|Figure) (\d+)\s+(\d+)\s+\S+\.tex\b")
 _CAPTION = re.compile(r"^\s*(Table|Figure) (\d+):")
 _FOOTER = re.compile(r"commit (\S+) · card (\S+)\s+(\d+)\s*$")
+# what the record repeats from outside paper/: a change to any of these leaves it stale too
+RECORDED_OUTSIDE_PAPER = ("MEASUREMENT_CARD.json", "CITATION.cff", ".zenodo.json")
+REV_PLACEHOLDER = "<content-commit>"
+RASTER_DPI = 100
 
 
 class CandidateError(RuntimeError):
@@ -107,6 +136,77 @@ def pdf_pages(pdf: Path) -> list[str]:
     text = _run("pdftotext", "-layout", str(pdf), "-")
     pages = text.split("\f")
     return [_plain(p) for p in (pages[:-1] if pages and not pages[-1].strip() else pages)]
+
+
+def poppler_version() -> str:
+    """`pdftotext -v` prints its version on stderr. Text digests are comparable within one."""
+    out = subprocess.run(["pdftotext", "-v"], capture_output=True, text=True)
+    first = (out.stderr or out.stdout).splitlines()
+    return first[0].strip() if first else "unknown"
+
+
+def page_text_digest(text: str, rev: str) -> str:
+    """SHA-256 of a page's extracted text with what every rebuild changes taken out: the footer
+    stamp line, and the content commit wherever the page prints it. Runs of white space are
+    folded, since `pdftotext -layout` pads columns. Two builds whose pages read the same get
+    the same digest; a changed word, number or page break does not."""
+    lines = [re.sub(r"\s+", " ", ln.strip()) for ln in text.splitlines() if ln.strip()]
+    if lines and _FOOTER.search(lines[-1]):
+        lines = lines[:-1]
+    body = "\n".join(lines)
+    if rev:
+        body = body.replace(rev, REV_PLACEHOLDER)
+    return hashlib.sha256(body.encode()).hexdigest()
+
+
+def _read_pgm(path: Path) -> tuple[int, int, bytes]:
+    """A binary greyscale PGM as `pdftoppm -gray` writes it: width, height, one byte a pixel."""
+    data = path.read_bytes()
+    m = re.match(rb"P5\s+(\d+)\s+(\d+)\s+(\d+)\s", data)
+    if not m or int(m.group(3)) != 255:
+        raise CandidateError(f"{path.name}: not an 8-bit binary PGM")
+    width, height = int(m.group(1)), int(m.group(2))
+    pixels = data[m.end():]
+    if len(pixels) != width * height:
+        raise CandidateError(f"{path.name}: {len(pixels)} pixel bytes for {width} x {height}")
+    return width, height, pixels
+
+
+def pixel_difference_box(a: tuple[int, int, bytes], b: tuple[int, int, bytes]) -> list[int] | None:
+    """The smallest box [left, top, right, bottom) holding every pixel that differs between two
+    pages of one size, None when none does. Pure: takes (width, height, pixels)."""
+    if a[:2] != b[:2]:
+        raise CandidateError(f"page rasters differ in size: {a[0]} x {a[1]} and {b[0]} x {b[1]}")
+    width, height = a[0], a[1]
+    left, top, right, bottom = width, height, 0, 0
+    for y in range(height):
+        ra, rb = a[2][y * width:(y + 1) * width], b[2][y * width:(y + 1) * width]
+        if ra == rb:
+            continue
+        cols = [x for x in range(width) if ra[x] != rb[x]]
+        left, right = min(left, cols[0]), max(right, cols[-1] + 1)
+        top, bottom = min(top, y), y + 1
+    return [left, top, right, bottom] if bottom else None
+
+
+def raster_differences(ours: Path, theirs: Path) -> dict[str, Any]:
+    """Both PDFs drawn by `pdftoppm` at one resolution and compared pixel by pixel. For each
+    page that differs, the box that holds every differing pixel. Sees what the text comparison
+    cannot: a figure or a rule that moved. It does not say what is in a box."""
+    with tempfile.TemporaryDirectory() as tmp:
+        boxes: dict[str, list[int]] = {}
+        counts = []
+        for name, pdf in (("a", ours), ("b", theirs)):
+            _run("pdftoppm", "-r", str(RASTER_DPI), "-gray", str(pdf), str(Path(tmp) / name))
+            counts.append(len(list(Path(tmp).glob(f"{name}-*.pgm"))))
+        if counts[0] != counts[1]:
+            return {"dpi": RASTER_DPI, "not_compared": f"{counts[0]} pages against {counts[1]}"}
+        for mine in sorted(Path(tmp).glob("a-*.pgm")):
+            n = int(mine.stem.split("-")[1])
+            box = pixel_difference_box(_read_pgm(mine), _read_pgm(mine.with_name("b-" + mine.name[2:])))
+            if box:
+                boxes[str(n)] = box
+    return {"dpi": RASTER_DPI, "pages": counts[0], "difference_boxes": boxes}
 
 
 def pdf_info(pdf: Path) -> dict[str, str]:
@@ -183,6 +283,7 @@ def inspect_pages(pages: list[str], *, rev: str, digest: str, appendices: dict[s
                 # the right-hand running header: the section the page is filed under
                 "header": re.sub(r"\s{2,}", " ", re.split(r"\s{3,}", lines[0].strip())[-1]) if n > 1 and lines else "",
                 "characters": sum(len(ln.strip()) for ln in lines),
+                "text_sha256": page_text_digest(text, rev),
                 "captions": sorted(
                     (k for k, v in captions.items() if v == n),
                     key=lambda k: (k.split()[0], int(k.split()[1])),
@@ -314,7 +415,106 @@ def read_entry_exists(repo: Path, entry: str) -> bool:
     return bool(re.search(rf"^## {re.escape(entry)} ", (repo / "docs" / "DECISIONS.md").read_text(), re.M))
 
 
-def build(repo: Path, dist: Path, read_entry: str | None = None) -> dict[str, Any]:
+def read_entry_text(repo: Path, entry: str) -> str | None:
+    """The entry from its heading to the next entry's heading, or None when there is none."""
+    path = repo / "docs" / "DECISIONS.md"
+    if not path.exists():
+        return None
+    m = re.search(rf"^## {re.escape(entry)} .*?(?=^## D\d{{3}} |\Z)", path.read_text(), re.M | re.S)
+    return m.group(0) if m else None
+
+
+def read_entry_problem(repo: Path, rec: dict[str, Any]) -> str | None:
+    """What is wrong with the read the record names, or None. A record that names no read is
+    not wrong: it renders as having none. A named entry has to exist and to name the candidate
+    commit, so that a heading renumbered at a merge cannot leave the record pointing at an
+    entry about something else (D146)."""
+    entry = rec.get("page_read_entry")
+    if entry is None:
+        return None
+    text = read_entry_text(repo, entry)
+    if text is None:
+        return f"{RECORD} names {entry} as the read of its pages; docs/DECISIONS.md has no such entry"
+    commit = rec["candidate"]["commit"][:12]
+    if rec.get("schema") != LEGACY_SCHEMA and commit not in text:
+        return (
+            f"{RECORD} names {entry} as the read of the pages built at {commit}; that entry does not "
+            f"name {commit}. If the entry was renumbered, run "
+            "`python3 scripts/paper_release_candidate.py --set-read-entry Dnnn`"
+        )
+    return None
+
+
+def set_read_entry(repo: Path, entry: str) -> dict[str, Any]:
+    """Offline. Repoint the committed record at a renumbered entry and re-render it. Nothing
+    else in the record moves, and the entry has to be the one written for this candidate."""
+    if not re.fullmatch(r"D\d{3}", entry):
+        raise CandidateError(f"--set-read-entry {entry}: not an entry number")
+    rec: dict[str, Any] = json.loads((repo / RECORD).read_text())
+    rec["page_read_entry"] = entry
+    if rec.get("schema") == LEGACY_SCHEMA:
+        raise CandidateError(f"{RECORD} is a {LEGACY_SCHEMA} record; rebuild it with `make paper-rc READ={entry}`")
+    problem = read_entry_problem(repo, rec)
+    if problem:
+        raise CandidateError(problem)
+    (repo / RECORD).write_text(json.dumps(rec, indent=2, sort_keys=True) + "\n")
+    (repo / RENDERED).write_text(render(rec))
+    return rec
+
+
+# ── against the previous candidate ──────────────────────────────────────────────────────────
+
+
+def compare_with_previous(
+    previous: dict[str, Any] | None, pages: list[dict[str, Any]], *, commit: str, poppler: str,
+    previous_pdf: Path | None = None, pdf: Path | None = None,
+) -> dict[str, Any] | None:
+    """Which pages' text differs from the previous record's candidate, the stamp aside.
+
+    The previous record's per-page digests are used when it carries them and was read with the
+    same poppler. A record from before D146 carries none; then `previous_pdf` has to be that
+    record's PDF, by digest, and its pages are read here. With neither, the comparison is
+    recorded as not made and why. A rerun at the commit the committed record already describes
+    keeps that record's comparison: its previous candidate is the same one."""
+    if previous is None:
+        return None
+    if previous["candidate"]["commit"] == commit:
+        if previous_pdf is None:
+            kept: dict[str, Any] | None = previous.get("compared_with_previous")
+            return kept
+        raise CandidateError("--previous-pdf: the committed record is already of this commit; its comparison stands")
+    prev_commit = previous["candidate"]["commit"]
+    out: dict[str, Any] = {"commit": prev_commit, "pdf_sha256": previous["pdf"]["sha256"]}
+    if previous_pdf is not None:
+        if br._sha256(previous_pdf.read_bytes()) != previous["pdf"]["sha256"]:
+            raise CandidateError(
+                f"--previous-pdf {previous_pdf}: not the PDF the committed record of {prev_commit[:12]} names "
+                f"({previous['pdf']['sha256'][:16]}...)"
+            )
+        rev = previous["candidate"]["stamp_printed"]
+        theirs = [page_text_digest(t, rev) for t in pdf_pages(previous_pdf)]
+        out["source"] = "the previous candidate's PDF, matched to the previous record by SHA-256 and read here"
+        if pdf is not None:
+            out["raster"] = raster_differences(pdf, previous_pdf)
+    else:
+        theirs = [r.get("text_sha256") for r in previous["inspection"]["pages"]]
+        if any(d is None for d in theirs):
+            return {**out, "source": None, "not_compared": "the previous record carries no page text digests and its PDF was not given"}
+        if previous.get("poppler") != poppler:
+            return {**out, "source": None, "not_compared": f"the previous record was read with {previous.get('poppler')}, this one with {poppler}"}
+        out["source"] = "the page text digests in the previous record"
+    ours = [r["text_sha256"] for r in pages]
+    out["pages"] = len(theirs)
+    out["pages_whose_text_differs"] = [
+        n + 1 for n in range(max(len(ours), len(theirs)))
+        if n >= len(ours) or n >= len(theirs) or ours[n] != theirs[n]
+    ]
+    return out
+
+
+def build(
+    repo: Path, dist: Path, read_entry: str | None = None, previous_pdf: Path | None = None
+) -> dict[str, Any]:
     if read_entry is not None and not (re.fullmatch(r"D\d{3}", read_entry) and read_entry_exists(repo, read_entry)):
         raise CandidateError(f"--read-entry {read_entry}: no such entry heading in docs/DECISIONS.md")
     missing = [t for t in POPPLER if not shutil.which(t)]
@@ -376,6 +576,12 @@ def build(repo: Path, dist: Path, read_entry: str | None = None) -> dict[str, An
         problems.append("pdflatex and tectonic disagree on the page count")
     if problems:
         raise CandidateError("the build is not a candidate:\n  " + "\n  ".join(problems))
+    poppler = poppler_version()
+    committed = repo / RECORD
+    previous = json.loads(committed.read_text()) if committed.exists() else None
+    compared = compare_with_previous(
+        previous, inspected["pages"], commit=commit, poppler=poppler, previous_pdf=previous_pdf, pdf=pdf
+    )
 
     return {
         "schema": SCHEMA,
@@ -413,10 +619,73 @@ def build(repo: Path, dist: Path, read_entry: str | None = None) -> dict[str, An
         },
         # the decision entry that records a read of this candidate's pages by eye, if one was named
         "page_read_entry": read_entry,
+        "poppler": poppler,
+        "compared_with_previous": compared,
         "release_metadata": meta,
         "release_bundles": release_bundles(repo, commit),
         "actions_taken": {"tagged": False, "deposited": False, "uploaded": False, "version_renamed": False},
     }
+
+
+def _render_raster(raster: dict[str, Any] | None) -> list[str]:
+    if raster is None:
+        return ["", "The two PDFs were not compared as drawn pages: the previous PDF was not on hand."]
+    if raster.get("not_compared"):
+        return ["", f"The two PDFs were not compared as drawn pages: {raster['not_compared']}."]
+    boxes: dict[str, list[int]] = raster["difference_boxes"]
+    out = [
+        "",
+        f"Both PDFs were also drawn at {raster['dpi']} dpi and compared pixel by pixel. "
+        + (
+            f"{len(boxes)} of {raster['pages']} pages differ somewhere; every differing pixel of a page is inside its box"
+            if boxes
+            else f"No pixel differs on any of the {raster['pages']} pages."
+        ),
+    ]
+    if boxes:
+        out += ["(left, top, right, bottom, in pixels from the top left corner):", ""]
+        by_box: dict[tuple[int, ...], list[str]] = {}
+        for page, box in sorted(boxes.items(), key=lambda kv: int(kv[0])):
+            by_box.setdefault(tuple(box), []).append(page)
+        out += ["| Box | Pages |", "|---|---|"]
+        out += [f"| {', '.join(map(str, box))} | {', '.join(pages)} |" for box, pages in by_box.items()]
+        out += ["", "A box says where the two builds differ, not what is there. The footer stamp is on every page."]
+    return out
+
+
+def _render_text_comparison(rec: dict[str, Any]) -> list[str]:
+    """The page text digests and what they say against the previous candidate (D146)."""
+    out: list[str] = [""]
+    if all("text_sha256" in r for r in rec["inspection"]["pages"]):
+        out += [
+            "Each page's text has a digest in the `.json` (`inspection.pages[].text_sha256`): the",
+            "SHA-256 of the text with the footer stamp and the content commit taken out and white",
+            f"space folded, as {rec.get('poppler')} extracts it.",
+        ]
+    else:
+        out += ["This record carries no page text digests."]
+    out += ["", "## Against the previous candidate", ""]
+    cmp_ = rec.get("compared_with_previous")
+    if not cmp_:
+        out += ["No earlier record was on disk when this one was written."]
+    elif cmp_.get("not_compared"):
+        out += [f"The previous record is of `{cmp_['commit'][:12]}`. Not compared: {cmp_['not_compared']}."]
+    else:
+        differ = cmp_["pages_whose_text_differs"]
+        out += [
+            f"The previous record is of `{cmp_['commit'][:12]}` (PDF SHA-256 `{cmp_['pdf_sha256']}`,",
+            f"{cmp_['pages']} pages). Compared with: {cmp_['source']}.",
+            "",
+            (
+                f"Pages whose text differs, the footer stamp and the content commit aside: {', '.join(map(str, differ))}."
+                if differ
+                else "No page's text differs, the footer stamp and the content commit aside."
+            ),
+            "The comparison is of extracted text. It does not see a figure whose drawing changed and",
+            "whose text did not, or a change in spacing alone.",
+        ]
+        out += _render_raster(cmp_.get("raster"))
+    return out
 
 
 def render(rec: dict[str, Any]) -> str:
@@ -480,6 +749,8 @@ def render(rec: dict[str, Any]) -> str:
         out.append(
             f"| {row['page']} | {row['header'] or '(title page)'} | {', '.join(row['captions']) or '-'} | {row['characters']} |"
         )
+    if rec["schema"] != LEGACY_SCHEMA:
+        out += _render_text_comparison(rec)
     out += [
         "",
         "## Release metadata as it stands",
@@ -546,12 +817,16 @@ def check(repo: Path) -> dict[str, Any]:
     if not record_path.exists():
         raise CandidateError(f"{RECORD} does not exist; run `make paper-rc`")
     rec = json.loads(record_path.read_text())
-    if rec.get("schema") != SCHEMA:
+    if rec.get("schema") not in (SCHEMA, LEGACY_SCHEMA):
         raise CandidateError(f"{RECORD}: schema {rec.get('schema')!r}, expected {SCHEMA!r}")
     if not rendered_path.exists() or rendered_path.read_text() != render(rec):
         raise CandidateError(f"{RENDERED} is not the rendering of {RECORD}; run `make paper-rc`")
     commit = rec["candidate"]["commit"]
     result: dict[str, Any] = {"candidate": commit[:12], "rendering": "ok"}
+    problem = read_entry_problem(repo, rec)
+    if problem:
+        raise CandidateError(problem)
+    result["page_read_entry"] = rec.get("page_read_entry") or "none recorded"
     changed = changed_since(repo, commit)
     if changed is None:
         result["history"] = "the candidate commit is not in this clone; not compared"
@@ -567,8 +842,9 @@ def check(repo: Path) -> dict[str, Any]:
 
 
 def changed_since(repo: Path, commit: str) -> list[str] | None:
-    """Paper sources and the card that differ between the candidate commit and HEAD, the build
-    stamp aside. None when this clone does not hold the candidate commit."""
+    """Paper sources, the card and the release metadata files that differ between the candidate
+    commit and HEAD, the build stamp aside. None when this clone does not hold the candidate
+    commit. The metadata files count because the record repeats them (D146)."""
     if not _git_ok(repo, "rev-parse", "--verify", "--quiet", f"{commit}^{{commit}}"):
         return None
     if not _git_ok(repo, "merge-base", "--is-ancestor", commit, "HEAD"):
@@ -577,8 +853,9 @@ def changed_since(repo: Path, commit: str) -> list[str] | None:
         f for f in _git(repo, "diff", "--name-only", commit, "HEAD", "--", "paper").splitlines()
         if f != f"paper/{bps.STAMP}"
     ]
-    if _git(repo, "diff", "--name-only", commit, "HEAD", "--", "MEASUREMENT_CARD.json"):
-        changed.append("MEASUREMENT_CARD.json")
+    for rel in RECORDED_OUTSIDE_PAPER:
+        if _git(repo, "diff", "--name-only", commit, "HEAD", "--", rel):
+            changed.append(rel)
     return changed
 
 
@@ -597,9 +874,9 @@ def status_block(repo: Path) -> str | None:
     head = f"`docs/PAPER-RC.md` records the paper built at `{commit[:12]}`."
     if not changed:
         body = [
-            f"{head} **The record is current:** `paper/` and",
-            "`MEASUREMENT_CARD.json` at this commit are that commit's, the build stamp aside",
-            "(`make check-paper-rc`).",
+            f"{head} **The record is current:** `paper/`,",
+            "`MEASUREMENT_CARD.json`, `CITATION.cff` and `.zenodo.json` at this commit are that",
+            "commit's, the build stamp aside (`make check-paper-rc`).",
         ]
     else:
         body = [
@@ -631,6 +908,9 @@ def write_status(repo: Path) -> str:
 def check_status(repo: Path) -> str:
     """Fails when the handoff's statement about the record is not the one the tree supports."""
     _, have, _ = _split_handoff((repo / HANDOFF).read_text())
+    problem = read_entry_problem(repo, json.loads((repo / RECORD).read_text()))
+    if problem:
+        raise CandidateError(problem)
     want = status_block(repo)
     if want is None:
         return "the candidate commit is not in this clone; the handoff's statement was not compared"
@@ -651,6 +931,14 @@ def main(argv: list[str] | None = None) -> int:
         "--read-entry", metavar="Dnnn", default=None,
         help="the docs/DECISIONS.md entry that records a read of every page of this build by eye",
     )
+    parser.add_argument(
+        "--set-read-entry", metavar="Dnnn", default=None,
+        help="offline; repoint the committed record at the read's entry after it was renumbered",
+    )
+    parser.add_argument(
+        "--previous-pdf", type=Path, default=None,
+        help="the PDF of the candidate the committed record describes, to compare page texts with",
+    )
     parser.add_argument("--dist", type=Path, default=_ROOT / "paper" / "dist")
     args = parser.parse_args(argv)
     try:
@@ -663,7 +951,11 @@ def main(argv: list[str] | None = None) -> int:
         if args.check_status:
             print(f"paper release candidate record: {check_status(_ROOT)}")
             return 0
-        rec = build(_ROOT, args.dist, args.read_entry)
+        if args.set_read_entry:
+            rec = set_read_entry(_ROOT, args.set_read_entry)
+            print(f"{RECORD}: the read of {rec['candidate']['commit'][:12]} is {args.set_read_entry}")
+            return 0
+        rec = build(_ROOT, args.dist, args.read_entry, args.previous_pdf)
     except (CandidateError, bps.PaperSourceError, br.ReleaseError) as exc:
         print(f"paper_release_candidate: {exc}", file=sys.stderr)
         return 1

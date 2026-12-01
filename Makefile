@@ -11,7 +11,7 @@
         domain-bias distil calibrate probe card validate privacy-gate \
         test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures margin paper paper-tables install-hooks paper-source \
         cluster-posthoc inter-rater-v2 uncertainty \
-        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic freeze-dinov2-features ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow check-ci-observations ci-runs ci-runs-all ci-runs-status check-ci-runs-status check-paper-stamp paper-rc check-paper-rc ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish coverage-caveat check-coverage-caveat check-registered-boundaries h2-replay r2-rehearsal check-r2-rehearsal waiver-cleanup-check waiver-cleanup-observe waiver-removal hf-package hf-package-verify hf-load-check snapshot-status ppi-coverage-profile hf-package-offline check-space-build waiver-followup-check waiver-followup-clone waiver-followup-github waiver-followup-rehearse paper-rc-status check-paper-rc-status rater-review-sensitivity ppi-coverage-surface hf-publish-dry-run hf-load-verify hf-ready hf-publish-package
+        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic freeze-dinov2-features ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow check-ci-observations ci-runs ci-runs-all ci-runs-status check-ci-runs-status check-paper-stamp paper-rc check-paper-rc ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish coverage-caveat check-coverage-caveat check-registered-boundaries h2-replay r2-rehearsal check-r2-rehearsal waiver-cleanup-check waiver-cleanup-observe waiver-removal hf-package hf-package-verify hf-load-check snapshot-status ppi-coverage-profile hf-package-offline check-space-build waiver-followup-check waiver-followup-clone waiver-followup-github waiver-followup-rehearse paper-rc-status check-paper-rc-status rater-review-sensitivity ppi-coverage-surface hf-publish-dry-run hf-load-verify hf-ready hf-publish-package paper-rc-read
 
 NOT_YET = @echo "not yet implemented -- see docs/HANDOFF.md for which wave lands this" >&2 && exit 1
 PASS ?= primary
@@ -100,16 +100,19 @@ paper: paper-tables  ## Build paper/vernier.pdf with tectonic (not part of valid
 paper-source:  ## Package paper/ as a standalone TeX source archive under paper/dist/ and compile it outside the repository (D112; needs tectonic). Uploads nothing.
 	python3 scripts/build_paper_source.py
 
-paper-rc: paper-source  ## Read the PDF `make paper-source` built at HEAD page by page (stamps, page references, printed digests, fonts, metadata) and write docs/PAPER-RC.{json,md} and the status block in docs/HANDOFF.md (D118, D139; needs tectonic and poppler). READ=Dnnn names the decision entry that records a read of the pages by eye. Tags, deposits and uploads nothing.
-	python3 scripts/paper_release_candidate.py $(if $(READ),--read-entry $(READ))
+paper-rc: paper-source  ## Read the PDF `make paper-source` built at HEAD page by page (stamps, page references, printed digests, fonts, metadata) and write docs/PAPER-RC.{json,md} and the status block in docs/HANDOFF.md (D118, D139, D146; needs tectonic and poppler). READ=Dnnn names the decision entry that records a read of the pages by eye. PREV=path is the previous candidate's PDF, needed only when the committed record carries no page text digests to compare with. Tags, deposits and uploads nothing.
+	python3 scripts/paper_release_candidate.py $(if $(READ),--read-entry $(READ)) $(if $(PREV),--previous-pdf $(PREV))
+
+paper-rc-read:  ## Offline (D146): READ=Dnnn repoints docs/PAPER-RC.{json,md} at the entry that holds the read of its pages, after a merge renumbered it. Refused unless that entry names the candidate commit.
+	python3 scripts/paper_release_candidate.py --set-read-entry $(READ)
 
 paper-rc-status:  ## Offline (D139): write into docs/HANDOFF.md whether docs/PAPER-RC.md still describes the paper at HEAD, and which files moved if not. Run after a paper edit that does not rebuild the candidate.
 	python3 scripts/paper_release_candidate.py --status
 
-check-paper-rc-status:  ## Offline, in validate (D139): docs/HANDOFF.md says of the candidate record what is true of it at HEAD, current or stale. A stale record passes; a handoff that does not call it stale fails.
+check-paper-rc-status:  ## Offline, in validate (D139, D146): docs/HANDOFF.md says of the candidate record what is true of it at HEAD, current or stale, and the entry the record names as the read of its pages names the candidate commit. A stale record passes; a handoff that does not call it stale fails.
 	python3 scripts/paper_release_candidate.py --check-status
 
-check-paper-rc:  ## Offline (D118): docs/PAPER-RC.md is the rendering of its .json, and the paper sources at HEAD are still the candidate's, the build stamp aside. Not in validate: a paper edit fails it until the candidate is rebuilt.
+check-paper-rc:  ## Offline (D118, D146): docs/PAPER-RC.md is the rendering of its .json, and the paper sources, the card, CITATION.cff and .zenodo.json at HEAD are still the candidate's, the build stamp aside. Not in validate: a paper edit fails it until the candidate is rebuilt.
 	python3 scripts/paper_release_candidate.py --check
 
 coverage-accounting: ## Offline: docs/COVERAGE-ACCOUNTING.md and data/coverage_accounting.json still equal a fresh run over the committed records.

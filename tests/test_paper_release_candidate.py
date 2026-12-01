@@ -128,7 +128,7 @@ def test_the_committed_record_renders_to_the_committed_document() -> None:
     if not record.exists():
         pytest.skip("no candidate recorded")
     rec = json.loads(record.read_text())
-    assert rec["schema"] == prc.SCHEMA
+    assert rec["schema"] in (prc.SCHEMA, prc.LEGACY_SCHEMA)
     assert (_REPO / prc.RENDERED).read_text() == prc.render(rec)
     assert rec["inspection"]["problems"] == []
     assert rec["inspection"]["pages_stamped"] == rec["pdf"]["pages"] == len(rec["inspection"]["pages"])
@@ -215,7 +215,7 @@ def test_check_passes_after_the_record_and_after_a_stamp_only_commit(tmp_path: P
     assert prc.check(tmp_path)["rendering"] == "ok"
 
 
-@pytest.mark.parametrize("rel", ["paper/vernier.tex", "MEASUREMENT_CARD.json"])
+@pytest.mark.parametrize("rel", ["paper/vernier.tex", "MEASUREMENT_CARD.json", "CITATION.cff", ".zenodo.json"])
 def test_check_refuses_a_record_of_an_older_paper(tmp_path: Path, rel: str) -> None:
     _recorded_repo(tmp_path)
     _commit(tmp_path, rel, "two\n")
@@ -346,7 +346,209 @@ def test_the_committed_record_names_a_read_entry_that_exists() -> None:
     record = _REPO / prc.RECORD
     if not record.exists():
         pytest.skip("no candidate recorded")
-    entry = json.loads(record.read_text()).get("page_read_entry")
+    rec = json.loads(record.read_text())
+    entry = rec.get("page_read_entry")
     if entry is None:
         pytest.skip("the record names no read")
     assert prc.read_entry_exists(_REPO, entry)
+    assert prc.read_entry_problem(_REPO, rec) is None
+
+
+# ── D146: the read is the candidate's own, the metadata files count, page texts are compared ──
+
+
+def _decisions(root: Path, text: str) -> None:
+    (root / "docs" / "DECISIONS.md").write_text(text)
+
+
+def test_a_read_entry_has_to_name_the_candidate_commit(tmp_path: Path) -> None:
+    """A merge renumbers entries. The heading the record names can then be another entry's, and
+    `read_entry_exists` would still pass. The entry has to name the commit that was read."""
+    rec = _recorded_repo(tmp_path)
+    commit = str(rec["candidate"]["commit"])[:12]  # type: ignore[index]
+    named = {**rec, "page_read_entry": "D777"}
+    assert prc.read_entry_problem(tmp_path, rec) is None  # no read named: nothing to hold
+    _decisions(tmp_path, "## D776 — other\n\ntext\n")
+    assert "no such entry" in (prc.read_entry_problem(tmp_path, named) or "")
+    _decisions(tmp_path, f"## D777 — a read\n\nabout something else\n\n## D778 — next\n\nnames {commit}\n")
+    assert "does not name" in (prc.read_entry_problem(tmp_path, named) or "")  # the next entry's text is not D777's
+    _decisions(tmp_path, f"## D777 — a read\n\nthe pages built at `{commit}` were read\n\n## D778 — next\n")
+    assert prc.read_entry_problem(tmp_path, named) is None
+    # a record from before the rule is held to the heading alone, as it was
+    legacy = {**named, "schema": prc.LEGACY_SCHEMA}
+    _decisions(tmp_path, "## D777 — a read\n\nno commit named\n")
+    assert prc.read_entry_problem(tmp_path, legacy) is None
+
+
+def test_a_renumbered_read_fails_every_gate_until_the_record_is_repointed(tmp_path: Path) -> None:
+    rec = _recorded_repo(tmp_path)
+    commit = str(rec["candidate"]["commit"])[:12]  # type: ignore[index]
+    _with_handoff(tmp_path)
+    prc.write_status(tmp_path)
+    (tmp_path / prc.RECORD).write_text(json.dumps({**rec, "page_read_entry": "D777"}))
+    (tmp_path / prc.RENDERED).write_text(prc.render({**rec, "page_read_entry": "D777"}))
+    _decisions(tmp_path, f"## D777 — the read\n\nof `{commit}`\n")
+    assert prc.check(tmp_path)["page_read_entry"] == "D777"
+    assert prc.check_status(tmp_path) == "current"
+
+    # the merge gives the number to another entry and moves the read to D779
+    _decisions(tmp_path, f"## D777 — something else\n\ntext\n\n## D779 — the read\n\nof `{commit}`\n")
+    with pytest.raises(prc.CandidateError, match="does not name"):
+        prc.check(tmp_path)
+    with pytest.raises(prc.CandidateError, match="does not name"):
+        prc.check_status(tmp_path)
+    with pytest.raises(prc.CandidateError, match="does not name"):
+        prc.set_read_entry(tmp_path, "D777")
+    with pytest.raises(prc.CandidateError, match="no such entry"):
+        prc.set_read_entry(tmp_path, "D780")
+    before = json.loads((tmp_path / prc.RECORD).read_text())
+    after = prc.set_read_entry(tmp_path, "D779")
+    assert {**before, "page_read_entry": "D779"} == after  # nothing else moved
+    assert (tmp_path / prc.RENDERED).read_text() == prc.render(after)
+    assert prc.check(tmp_path)["page_read_entry"] == "D779"
+    assert prc.check_status(tmp_path) == "current"
+
+
+def test_the_status_block_names_a_changed_metadata_file(tmp_path: Path) -> None:
+    _recorded_repo(tmp_path)
+    _with_handoff(tmp_path)
+    assert "`CITATION.cff` and `.zenodo.json`" in prc.write_status(tmp_path)
+    _commit(tmp_path, "CITATION.cff", "version: other\n")
+    with pytest.raises(prc.CandidateError, match="does not say what is true"):
+        prc.check_status(tmp_path)
+    assert "The record is stale" in prc.write_status(tmp_path)
+    assert "`CITATION.cff`" in (tmp_path / prc.HANDOFF).read_text()
+
+
+def test_a_page_text_digest_ignores_the_stamp_and_nothing_else() -> None:
+    one = _page(3, "A sentence with   a number 0.42.\nBuilt from commit abc123 against the card.")
+    same = _page(3, "A sentence with a number 0.42.\n\n  Built from commit fff999 against the card.", rev="fff999")
+    assert prc.page_text_digest(one, "abc123") == prc.page_text_digest(same, "fff999")
+    for other in (
+        _page(3, "A sentence with a number 0.43.\nBuilt from commit abc123 against the card."),
+        _page(3, "A sentence with a number 0.42.\nBuilt from commit abc123 against the card.\nOne more line."),
+        _page(3, "A sentence with a number 0.42.\nBuilt from commit abc123 against the card.", card="eee"),
+    ):
+        if "card eee" in other:  # the card digest in the footer is stamp, and the footer is dropped
+            assert prc.page_text_digest(other, "abc123") == prc.page_text_digest(one, "abc123")
+        else:
+            assert prc.page_text_digest(other, "abc123") != prc.page_text_digest(one, "abc123")
+    inspected = prc.inspect_pages(_good(), rev="abc123", digest="ddd", appendices=_APP)
+    assert [r["text_sha256"] for r in inspected["pages"]] == [prc.page_text_digest(t, "abc123") for t in _good()]
+
+
+def _pages(*digests: str) -> list[dict[str, object]]:
+    return [{"page": n, "text_sha256": d} for n, d in enumerate(digests, start=1)]
+
+
+def _previous(commit: str, *digests: str | None, poppler: str | None = "pdftotext 1") -> dict[str, object]:
+    return {
+        "candidate": {"commit": commit, "stamp_printed": "abc123"},
+        "pdf": {"sha256": "prev-pdf"},
+        "poppler": poppler,
+        "inspection": {"pages": [{"page": n} | ({"text_sha256": d} if d else {}) for n, d in enumerate(digests, start=1)]},
+    }
+
+
+def test_the_comparison_with_the_previous_candidate_says_which_pages_differ_or_why_not() -> None:
+    cmp_ = prc.compare_with_previous
+    assert cmp_(None, _pages("a"), commit="new", poppler="pdftotext 1") is None
+    same = cmp_(_previous("old", "a", "b"), _pages("a", "b"), commit="new", poppler="pdftotext 1")
+    assert same is not None and same["pages_whose_text_differs"] == [] and same["commit"] == "old"
+    assert same["pdf_sha256"] == "prev-pdf" and same["pages"] == 2
+    one = cmp_(_previous("old", "a", "b"), _pages("a", "c"), commit="new", poppler="pdftotext 1")
+    assert one is not None and one["pages_whose_text_differs"] == [2]
+    longer = cmp_(_previous("old", "a"), _pages("a", "b", "c"), commit="new", poppler="pdftotext 1")
+    assert longer is not None and longer["pages_whose_text_differs"] == [2, 3]
+    shorter = cmp_(_previous("old", "a", "b"), _pages("a"), commit="new", poppler="pdftotext 1")
+    assert shorter is not None and shorter["pages_whose_text_differs"] == [2]
+
+    # no digests in the previous record and no PDF: not compared, and it says so rather than "none differ"
+    legacy = cmp_(_previous("old", None, None, poppler=None), _pages("a", "b"), commit="new", poppler="pdftotext 1")
+    assert legacy is not None and "pages_whose_text_differs" not in legacy and "no page text digests" in legacy["not_compared"]
+    other = cmp_(_previous("old", "a", "b", poppler="pdftotext 0"), _pages("a", "b"), commit="new", poppler="pdftotext 1")
+    assert other is not None and "pages_whose_text_differs" not in other and "pdftotext 0" in other["not_compared"]
+
+    # a rerun at the recorded commit keeps what that record found against its own predecessor
+    kept = {**_previous("new", "a"), "compared_with_previous": {"commit": "older", "pages_whose_text_differs": [4]}}
+    assert cmp_(kept, _pages("a"), commit="new", poppler="pdftotext 1") == kept["compared_with_previous"]
+
+
+def test_a_previous_pdf_has_to_be_the_one_the_record_names(tmp_path: Path) -> None:
+    pdf = tmp_path / "other.pdf"
+    pdf.write_bytes(b"%PDF not that one")
+    with pytest.raises(prc.CandidateError, match="not the PDF the committed record"):
+        prc.compare_with_previous(
+            _previous("old", None), _pages("a"), commit="new", poppler="pdftotext 1", previous_pdf=pdf
+        )
+    with pytest.raises(prc.CandidateError, match="already of this commit"):
+        prc.compare_with_previous(
+            _previous("new", "a"), _pages("a"), commit="new", poppler="pdftotext 1", previous_pdf=pdf
+        )
+
+
+def test_the_rendering_says_what_the_comparison_found(tmp_path: Path) -> None:
+    rec = _recorded_repo(tmp_path)
+    assert "No earlier record was on disk" in prc.render(rec)
+    assert "This record carries no page text digests" in prc.render(rec)
+    base = {"commit": "c" * 40, "pdf_sha256": "p" * 64, "pages": 3, "source": "the page text digests in the previous record"}
+    assert "No page's text differs" in prc.render({**rec, "compared_with_previous": {**base, "pages_whose_text_differs": []}})
+    assert "Pages whose text differs, the footer stamp and the content commit aside: 2, 3." in prc.render(
+        {**rec, "compared_with_previous": {**base, "pages_whose_text_differs": [2, 3]}}
+    )
+    not_made = prc.render({**rec, "compared_with_previous": {"commit": "c" * 40, "pdf_sha256": "p", "source": None, "not_compared": "why"}})
+    assert "Not compared: why." in not_made and "No page's text differs" not in not_made
+    # a record from before D146 renders as it always did
+    assert "Against the previous candidate" not in prc.render({**rec, "schema": prc.LEGACY_SCHEMA})
+
+
+def test_the_committed_record_carries_what_its_schema_promises() -> None:
+    record = _REPO / prc.RECORD
+    if not record.exists():
+        pytest.skip("no candidate recorded")
+    rec = json.loads(record.read_text())
+    if rec["schema"] == prc.LEGACY_SCHEMA:
+        pytest.skip("a record from before D146")
+    assert all(len(r["text_sha256"]) == 64 for r in rec["inspection"]["pages"])
+    assert rec["poppler"]
+    cmp_ = rec["compared_with_previous"]
+    if cmp_ is not None and "not_compared" not in cmp_:
+        assert all(1 <= n <= max(cmp_["pages"], rec["pdf"]["pages"]) for n in cmp_["pages_whose_text_differs"])
+
+
+def test_the_pixel_box_holds_every_differing_pixel_and_nothing_when_none_differs() -> None:
+    blank = (4, 3, bytes(12))
+    assert prc.pixel_difference_box(blank, blank) is None
+    one = (4, 3, bytes([0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0]))
+    assert prc.pixel_difference_box(blank, one) == [1, 1, 2, 2]
+    two = (4, 3, bytes([0, 0, 0, 7, 0, 9, 0, 0, 0, 0, 0, 0]))
+    assert prc.pixel_difference_box(blank, two) == [1, 0, 4, 2]
+    with pytest.raises(prc.CandidateError, match="differ in size"):
+        prc.pixel_difference_box(blank, (3, 4, bytes(12)))
+
+
+def test_a_pgm_is_read_or_refused(tmp_path: Path) -> None:
+    good = tmp_path / "a-1.pgm"
+    good.write_bytes(b"P5\n2 2\n255\n" + bytes([1, 2, 3, 4]))
+    assert prc._read_pgm(good) == (2, 2, bytes([1, 2, 3, 4]))
+    good.write_bytes(b"P5\n2 2\n255\n" + bytes([1, 2, 3]))
+    with pytest.raises(prc.CandidateError, match="pixel bytes"):
+        prc._read_pgm(good)
+    good.write_bytes(b"P6\n2 2\n255\n" + bytes(12))
+    with pytest.raises(prc.CandidateError, match="not an 8-bit binary PGM"):
+        prc._read_pgm(good)
+
+
+def test_the_rendering_of_the_drawn_comparison_groups_pages_by_box(tmp_path: Path) -> None:
+    rec = _recorded_repo(tmp_path)
+    base = {
+        "commit": "c" * 40, "pdf_sha256": "p" * 64, "pages": 3, "pages_whose_text_differs": [],
+        "source": "the previous candidate's PDF, matched to the previous record by SHA-256 and read here",
+    }
+    raster = {"dpi": 100, "pages": 3, "difference_boxes": {"1": [1, 2, 3, 4], "2": [1, 2, 3, 4], "3": [1, 2, 9, 9]}}
+    text = prc.render({**rec, "compared_with_previous": {**base, "raster": raster}})
+    assert "3 of 3 pages differ somewhere" in text
+    assert "| 1, 2, 3, 4 | 1, 2 |" in text and "| 1, 2, 9, 9 | 3 |" in text
+    none = prc.render({**rec, "compared_with_previous": {**base, "raster": {"dpi": 100, "pages": 3, "difference_boxes": {}}}})
+    assert "No pixel differs on any of the 3 pages." in none
+    assert "previous PDF was not on hand" in prc.render({**rec, "compared_with_previous": base})
