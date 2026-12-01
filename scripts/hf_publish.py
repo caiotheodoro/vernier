@@ -46,7 +46,7 @@ result file the paper, the writeup or the README cites. `--load-check` loads eve
 config with `datasets` and writes `docs/HF-DATASET-LOAD.json`; `--check` holds that record to
 the staged files it names.
 
-D130 closed two things D125 left open. The Space's built files are compared with the plan's
+D137 closed two things D125 left open. The Space's built files are compared with the plan's
 hashes by `scripts/check_space_build.py`, which the CI job that builds the Space runs. And the
 package no longer needs the network or the machine that planned it: `--rebuild-package DIR`
 stages all three trees from this checkout, refuses unless every file has the bytes the
@@ -772,7 +772,7 @@ def render(plan: dict[str, Any]) -> str:
         "",
         "From a clone with no network: `make space hf-package-offline` stages the three trees,",
         "refuses unless every file has the SHA-256 this file lists, and writes the same package",
-        "with this plan unchanged (D130). It observes nothing: what the Hub serves is as dated above.",
+        "with this plan unchanged (D137). It observes nothing: what the Hub serves is as dated above.",
         "",
     ]
     return "\n".join(lines)
@@ -850,7 +850,7 @@ def write_package(plan: dict[str, Any], trees: dict[str, Tree], out: Path) -> No
 
 
 def rebuild_errors(plan: dict[str, Any], trees: dict[str, Tree]) -> list[str]:
-    """Offline (D130). Every file staged from this checkout, the built Space included, has the
+    """Offline (D137). Every file staged from this checkout, the built Space included, has the
     bytes `plan` names, and nothing is staged that it does not name."""
     errors: list[str] = []
     for target in TARGETS:
@@ -880,7 +880,7 @@ def rebuild_package(out: Path, work: Path) -> tuple[dict[str, Any] | None, list[
 
 
 def package_commit_errors(packaged: dict[str, Any], work: Path) -> list[str]:
-    """Is a package's content what this checkout would publish? (D124, D130)
+    """Is a package's content what this checkout would publish? (D124, D137)
 
     A package built at HEAD is. So is one that carries the committed plan while this checkout
     still stages, the built Space included, exactly the bytes that plan names: that is what

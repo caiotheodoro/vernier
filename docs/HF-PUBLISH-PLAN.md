@@ -140,4 +140,4 @@ those bytes and no others.
 
 From a clone with no network: `make space hf-package-offline` stages the three trees,
 refuses unless every file has the SHA-256 this file lists, and writes the same package
-with this plan unchanged (D130). It observes nothing: what the Hub serves is as dated above.
+with this plan unchanged (D137). It observes nothing: what the Hub serves is as dated above.

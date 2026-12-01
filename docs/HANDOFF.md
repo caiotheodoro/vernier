@@ -78,7 +78,7 @@ current.
   `make space`, `make hf-plan`, read the plan, then `HF_TOKEN=... make hf-publish`, then
   `make availability`. D124 rebuilt the plan at the wave-2 head and made it an exact dry run:
   it lists the commits an upload would issue and one digest over the staged bytes, and
-  `make hf-package` / `make hf-package-verify` hold and re-check those bytes. Since D130 a
+  `make hf-package` / `make hf-package-verify` hold and re-check those bytes. Since D137 a
   clone with node and no network rebuilds that package (`make space hf-package-offline`) or
   is told which file differs, and CI's `space` job compares the bundle it builds with the
   plan's hashes, so a Space source change now needs the plan retaken as a data change does. D124 also found
@@ -195,7 +195,7 @@ current.
   r2-audit-export`; no decision entry of its own, recorded in D117). No label was created.
   Open for the owner: whether handing the rater sheet to the rater is inside PREREG-V2's
   "reads `docs/RUBRIC.md` and nothing else"; the runbook lists two alternatives.
-- **Decisions run D001–D130 as of 2026-12-01 (D097–D125 appended 2026-11-30, D126–D130 the day after).** D130 makes the Hub publish package rebuildable offline from a clone and has CI's `space` job compare the bundle it builds with the plan's hashes; nothing was uploaded. D126 keeps a determinism drift on GitHub's runner as measured evidence, D127 regenerates the probe's prediction files from committed, pinned DINOv2 features (`data/dinov2_features_frozen.json`) and makes a fresh extraction a separate numeric check in CI, and D128 records the integration of the ten third-wave branches. D129 records that GitHub's runner did not return the two prediction files byte for byte even from the committed features (last-digit differences in the confidences, classes identical); the two files left the byte gate for an offline numeric replay, classes exactly and confidences within 1e-9. `FEATURE_ABS_TOL` in `scripts/check_dinov2_reextraction.py` is provisional until a runner's report resets it. D103 adds the
+- **Decisions run D001–D137 as of 2026-12-01 (D097–D125 appended 2026-11-30, D126–D137 the day after).** D137 makes the Hub publish package rebuildable offline from a clone and has CI's `space` job compare the bundle it builds with the plan's hashes; nothing was uploaded. D126 keeps a determinism drift on GitHub's runner as measured evidence, D127 regenerates the probe's prediction files from committed, pinned DINOv2 features (`data/dinov2_features_frozen.json`) and makes a fresh extraction a separate numeric check in CI, and D128 records the integration of the ten third-wave branches. D129 records that GitHub's runner did not return the two prediction files byte for byte even from the committed features (last-digit differences in the confidences, classes identical); the two files left the byte gate for an offline numeric replay, classes exactly and confidences within 1e-9. `FEATURE_ABS_TOL` in `scripts/check_dinov2_reextraction.py` is provisional until a runner's report resets it. D103 adds the
   post hoc paired test of net over-calling (`data/net_overcall_posthoc.json`,
   `make net-overcall`), D104 the exploratory H6 failure diagnostics, D105 the fresh-clone
   reproduction gate, D106 the release-metadata gate and availability snapshot, and D107

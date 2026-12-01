@@ -1,4 +1,4 @@
-"""Hold the Space as built here to the bytes the committed publish plan names (D130).
+"""Hold the Space as built here to the bytes the committed publish plan names (D137).
 
 `docs/HF-PUBLISH-PLAN.json` records a SHA-256 for every file a publish would send. The offline
 gate (`scripts/hf_publish.py --check`, D125) re-stages the dataset and the model and rechecks
@@ -19,7 +19,7 @@ the bytes agree, whatever built them.
 `--report FILE` also writes what was compared: the toolchain here, the plan's commit and
 package digest, the lock file's digest, and each file's hash on both sides. A report is a
 dated observation of one build on one machine; `docs/observations/space-build/` holds the
-ones D130 cites.
+ones D137 cites.
 
 Standard library only, so the CI job that builds the Space runs it with nothing installed.
 It reads the committed plan and a local build and asks the network nothing.

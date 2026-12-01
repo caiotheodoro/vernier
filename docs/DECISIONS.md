@@ -4159,7 +4159,7 @@ D127 committed the DINOv2 features and put the two prediction files in the offli
 
 ---
 
-## D130 — The publish package can be rebuilt offline from a clone, and the Space bundle is held to the plan's hashes by the job that builds it (2026-12-01 UTC)
+## D137 — The publish package can be rebuilt offline from a clone, and the Space bundle is held to the plan's hashes by the job that builds it (2026-12-01 UTC)
 
 **What was open.** Two things, both written down by the entries that left them.
 

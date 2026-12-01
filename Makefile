@@ -204,10 +204,10 @@ hf-package-verify:  ## Offline (D124): re-hash hf/package/ against its plan and 
 # `datasets` is not one of this project's extras. Point DATASETS_PYTHON at an interpreter that
 # has it and this package, e.g. a scratch venv: pip install -e ".[data]" datasets pyyaml.
 DATASETS_PYTHON ?= python3
-hf-package-offline:  ## Offline (D130; needs node via `make space` first): stage the three trees from this checkout, refuse unless every file has the bytes the committed plan names, write them with that plan to hf/package/. Observes nothing on the Hub.
+hf-package-offline:  ## Offline (D137; needs node via `make space` first): stage the three trees from this checkout, refuse unless every file has the bytes the committed plan names, write them with that plan to hf/package/. Observes nothing on the Hub.
 	python3 scripts/hf_publish.py --rebuild-package hf/package
 
-check-space-build:  ## Offline (D130; run `make space` first): the built Space is, file for file, the bytes docs/HF-PUBLISH-PLAN.json names. Standard library only; CI's `space` job runs it.
+check-space-build:  ## Offline (D137; run `make space` first): the built Space is, file for file, the bytes docs/HF-PUBLISH-PLAN.json names. Standard library only; CI's `space` job runs it.
 	python3 scripts/check_space_build.py
 
 hf-load-check: ## Needs `datasets` (D124): load every config of the staged dataset as a reader would; rewrite docs/HF-DATASET-LOAD.json.

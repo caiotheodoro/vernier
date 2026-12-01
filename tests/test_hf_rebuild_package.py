@@ -1,4 +1,4 @@
-"""D130: the committed publish plan's bytes can be rebuilt and held with no network.
+"""D137: the committed publish plan's bytes can be rebuilt and held with no network.
 
 `scripts/check_space_build.py` compares a built Space with the plan's hashes, both ways, using
 the standard library alone. `scripts/hf_publish.py --rebuild-package` writes the committed plan
@@ -116,7 +116,7 @@ def test_committed_space_build_reports_are_what_d130_says_they_are() -> None:
     under more than one node major version. They are not held to the plan committed now; a
     retaken plan is checked against a build by CI's `space` job, not by an old report."""
     reports = sorted((_REPO / "docs" / "observations" / "space-build").glob("*.json"))
-    assert reports, "D130 cites reports under docs/observations/space-build/"
+    assert reports, "D137 cites reports under docs/observations/space-build/"
     records = [json.loads(path.read_text()) for path in reports]
     for path, record in zip(reports, records, strict=True):
         assert record["identical"] is True and record["errors"] == [], path.name
