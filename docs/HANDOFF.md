@@ -197,6 +197,16 @@ current.
   gate to committed features and a numeric replay, and D130 commits the first green run's
   reports, resets the two provisional tolerances from them and records a controlled
   experiment on the cause. `docs/CI-COVERAGE.md` has what runs when and the limits.
+- **D142 (2026-12-01): the direction-of-error tests under the rater's own review labels.**
+  `data/rater_review_sensitivity_posthoc.json` (`make rater-review-sensitivity`) substitutes the
+  blind review pass (D075/D077) for the primary label on the reviewed frames, as a sensitivity;
+  D080 stands and nothing is folded. One paired reading changes
+  (`summary.cells_where_net_overcall_reading_changes`: the open judge's pooled manipulation
+  net over-call), the vendor-label readings do not, and the Fisher tests of error rates are
+  robust (`judges.*.tipping`). D080's sentence that folding "can only move human gold toward
+  the judge" is false as written (`review_pass`). The paper, the README and the writeup do not
+  cite this file; the paper sentence that the open judge clears the level on both tasks holds
+  on the primary labels only, and saying so through generated macros is for the next revision.
 - **The third integrated branch's head has a green run, recorded with its reports (D131).**
   `docs/CI-RUNS.md` has the runs and, for every branch of the remote, the head's run, the
   steps a failed run failed at, and whether the head is an ancestor of the integrated head.

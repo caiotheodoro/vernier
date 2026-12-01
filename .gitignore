@@ -16,6 +16,9 @@ data/*
 # docs/DECISIONS.md D103: the paired (exact McNemar) test of net over-calling, per judge, task,
 # corpus and batch (small, deterministic, post hoc).
 !data/net_overcall_posthoc.json
+# docs/DECISIONS.md D142: the direction-of-error tests under the blind review labels, and the
+# number of rater reversals each tolerates (small, deterministic, post hoc).
+!data/rater_review_sensitivity_posthoc.json
 # docs/DECISIONS.md D113: simulated small-sample coverage of the PPI++ intervals (seeded, post hoc).
 !data/ppi_coverage_posthoc.json
 # docs/DECISIONS.md D133: D119's coverage along the whole bound path, with clustered gold frames,

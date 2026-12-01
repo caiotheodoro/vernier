@@ -125,6 +125,18 @@
       "sha256_locked": null
     },
     {
+      "decision": "D142",
+      "generator": "scripts/rater_review_sensitivity_posthoc.py",
+      "kind": "post_hoc",
+      "lookalike_of_registered_record": false,
+      "note": null,
+      "path": "data/rater_review_sensitivity_posthoc.json",
+      "self_label": {
+        "status": "post_hoc"
+      },
+      "sha256_locked": null
+    },
+    {
       "decision": "D113",
       "generator": "scripts/ppi_coverage_posthoc.py",
       "kind": "post_hoc",
@@ -534,6 +546,246 @@
       "bears_on": "error direction",
       "field": "judges.qwen3-vl.sensitivity.excluding_le_2s.manipulation.net_overcall_significant",
       "file": "data/net_overcall_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.gemini-2.5-flash.review_substituted.overall.hand_ge1.primary.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.gemini-2.5-flash.review_substituted.overall.hand_ge1.review_substituted.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.gemini-2.5-flash.review_substituted.overall.manipulation.primary.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.gemini-2.5-flash.review_substituted.overall.manipulation.review_substituted.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.gemini-2.5-flash.review_substituted.egocentric-10k.hand_ge1.primary.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.gemini-2.5-flash.review_substituted.egocentric-10k.hand_ge1.review_substituted.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.gemini-2.5-flash.review_substituted.egocentric-10k.manipulation.primary.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.gemini-2.5-flash.review_substituted.egocentric-10k.manipulation.review_substituted.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.gemini-2.5-flash.review_substituted.epic-kitchens-100.hand_ge1.primary.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.gemini-2.5-flash.review_substituted.epic-kitchens-100.hand_ge1.review_substituted.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.gemini-2.5-flash.review_substituted.epic-kitchens-100.manipulation.primary.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.gemini-2.5-flash.review_substituted.epic-kitchens-100.manipulation.review_substituted.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.gemini-2.5-flash.review_substituted.ego4d.hand_ge1.primary.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.gemini-2.5-flash.review_substituted.ego4d.hand_ge1.review_substituted.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.gemini-2.5-flash.review_substituted.ego4d.manipulation.primary.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.gemini-2.5-flash.review_substituted.ego4d.manipulation.review_substituted.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.gemini-2.5-flash.review_substituted.first_batch_93.hand_ge1.primary.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.gemini-2.5-flash.review_substituted.first_batch_93.hand_ge1.review_substituted.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.gemini-2.5-flash.review_substituted.first_batch_93.manipulation.primary.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.gemini-2.5-flash.review_substituted.first_batch_93.manipulation.review_substituted.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.qwen3-vl.review_substituted.overall.hand_ge1.primary.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.qwen3-vl.review_substituted.overall.hand_ge1.review_substituted.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.qwen3-vl.review_substituted.overall.manipulation.primary.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.qwen3-vl.review_substituted.overall.manipulation.review_substituted.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.qwen3-vl.review_substituted.egocentric-10k.hand_ge1.primary.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.qwen3-vl.review_substituted.egocentric-10k.hand_ge1.review_substituted.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.qwen3-vl.review_substituted.egocentric-10k.manipulation.primary.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.qwen3-vl.review_substituted.egocentric-10k.manipulation.review_substituted.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.qwen3-vl.review_substituted.epic-kitchens-100.hand_ge1.primary.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.qwen3-vl.review_substituted.epic-kitchens-100.hand_ge1.review_substituted.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.qwen3-vl.review_substituted.epic-kitchens-100.manipulation.primary.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.qwen3-vl.review_substituted.epic-kitchens-100.manipulation.review_substituted.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.qwen3-vl.review_substituted.ego4d.hand_ge1.primary.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.qwen3-vl.review_substituted.ego4d.hand_ge1.review_substituted.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.qwen3-vl.review_substituted.ego4d.manipulation.primary.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.qwen3-vl.review_substituted.ego4d.manipulation.review_substituted.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.qwen3-vl.review_substituted.first_batch_93.hand_ge1.primary.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.qwen3-vl.review_substituted.first_batch_93.hand_ge1.review_substituted.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.qwen3-vl.review_substituted.first_batch_93.manipulation.primary.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.qwen3-vl.review_substituted.first_batch_93.manipulation.review_substituted.net_overcall_significant",
+      "file": "data/rater_review_sensitivity_posthoc.json",
       "value": true
     },
     {
