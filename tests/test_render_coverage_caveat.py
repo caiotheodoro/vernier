@@ -75,9 +75,26 @@ def test_every_block_states_the_summary_figures_as_the_artifact_holds_them(doc: 
     short, cells = summary["n_scenario_cells_below_nominal_minus_one_point"], summary["n_scenario_cells"]
     assert f"{short} of the {cells} simulated cells" in flat
     assert f"{_artifact()['replicates']:,} redraws" in flat
-    assert f"none of the {summary['n_margin_cells']} margin readings" in flat
+    changed = summary["n_margin_readings_changed_calibrated"]
+    assert f"changes {changed} of the {summary['n_margin_cells']} margin readings" in flat
+    # D119: the fewer-errors population, the three-population figures it supersedes, the factor
+    # that does not carry over, the judge-free test and the overdispersed worst case.
+    three = summary["d113_three_populations"]
+    assert f"reported {three['prevalence_min_coverage'] * 100:.1f}% and {three['margin_min_coverage'] * 100:.1f}%" in flat
+    assert f"at most {three['margin_max_widening_factor']:.2f}) covers only {three['calibrated_min_coverage_in_lower_bound'] * 100:.1f}%" in flat
+    assert f"it reaches {summary['margin_max_widening_factor']:.2f}" in flat
+    worst, cells_p = summary["n_prevalence_cells_worst_in_lower_bound"], summary["n_prevalence_cells"]
+    assert f"the worst of the four in {worst} of the {cells_p} prevalence cells" in flat
+    exact = _artifact()["gold_only_exact"]["comparisons"]["egocentric-10k_minus_ego4d"]
+    assert (
+        f"Holm-adjusted over {summary['gold_only_exact_n_tests']} tests, p = "
+        f"{exact['hand_count']['holm_adjusted_p']:.3f} on ≥1 hand and "
+        f"{exact['manipulation']['holm_adjusted_p']:.3f} on active manipulation"
+    ) in flat
+    assert f"to {summary['dependence_min_coverage'] * 100:.1f}% at worst" in flat
+    assert "No widening factor repairs the margins" in flat and "changes none" not in flat
     # What the simulation does not cover is said wherever its figures are.
-    for limit in ("post hoc and unregistered", "draws frames independently", "single rater", "No printed interval was replaced"):
+    for limit in ("post hoc and unregistered", "draws gold frames independently", "single rater", "No printed interval was replaced", "a worse one may exist"):
         assert limit in flat, limit
 
 
@@ -119,12 +136,12 @@ def test_hard_wrapped_blocks_keep_the_line_length_and_never_split_a_code_span() 
 
 
 def test_the_sentences_type_no_figure_of_their_own() -> None:
-    """Rendered from placeholder facts, the only digits left are decision ids, a date and two corpus names."""
+    """Rendered from placeholder facts, the only digits left are decision ids, a date, corpus names and the task name "≥1 hand"."""
     fields = {f.name: (0 if f.type == "int" else "«x»") for f in dataclasses.fields(caveat.Facts)}
     placeholder = caveat.Facts(**fields)  # type: ignore[arg-type]
     for doc, render in caveat.DOCUMENTS.items():
         text = render(placeholder)
-        text = re.sub(r"\bD\d{3}\b|\(2026-11-30\)|\b0\b|Egocentric-10K|EPIC-KITCHENS-100", "", text)
+        text = re.sub(r"\bD\d{3}\b|\(2026-11-30\)|\b0\b|Egocentric-10K|EPIC-KITCHENS-100|Ego4D|≥1[ -]hand", "", text)
         assert not re.search(r"\d", text), (doc, re.findall(r"\S*\d\S*", text))
 
 
@@ -170,8 +187,29 @@ def test_missing_repeated_or_reversed_markers_are_refused(tree: Path, damage: st
 # --- the wording is refused when the artifact stops supporting it --------------------------------
 
 
-def _reading_changes(d: Any) -> None:
-    d["summary"]["n_margin_readings_changed_calibrated"] = 1
+def _no_reading_changes(d: Any) -> None:
+    d["summary"]["n_margin_readings_changed_calibrated"] = 0
+    d["summary"]["margin_readings_changed_calibrated"] = []
+
+
+def _another_reading_changes(d: Any) -> None:
+    d["summary"]["margin_readings_changed_calibrated"] = ["vendor_full_arm:egocentric-10k_minus_ego4d:manipulation"]
+
+
+def _fewer_errors_no_longer_worst(d: Any) -> None:
+    d["summary"]["prevalence_min_coverage"] = d["summary"]["d113_three_populations"]["prevalence_min_coverage"]
+
+
+def _three_population_factor_holds_in_the_fourth(d: Any) -> None:
+    d["summary"]["d113_three_populations"]["calibrated_min_coverage_in_lower_bound"] = 0.96
+
+
+def _exact_test_stops_rejecting(d: Any) -> None:
+    d["gold_only_exact"]["comparisons"]["egocentric-10k_minus_ego4d"]["hand_count"]["rejects_equal_rates"] = False
+
+
+def _exact_test_separates_epic(d: Any) -> None:
+    d["gold_only_exact"]["comparisons"]["egocentric-10k_minus_epic-kitchens-100"]["manipulation"]["rejects_equal_rates"] = True
 
 
 def _reaches_level(d: Any) -> None:
@@ -190,13 +228,30 @@ def _margin_excludes_zero(d: Any) -> None:
     d[_OPEN_EPIC[0]][_OPEN_EPIC[1]][_OPEN_EPIC[2]]["manipulation"]["calibrated"]["excludes_zero"] = True
 
 
-def _fourth_population(d: Any) -> None:
-    d["scenarios"]["another"] = "a fourth population"
+def _fifth_population(d: Any) -> None:
+    d["scenarios"]["another"] = "a fifth population"
+
+
+def _three_populations(d: Any) -> None:
+    del d["scenarios"]["lower_bound"]
 
 
 @pytest.mark.parametrize(
     "change",
-    [_reading_changes, _reaches_level, _two_sided, _registered, _margin_excludes_zero, _fourth_population],
+    [
+        _no_reading_changes,
+        _another_reading_changes,
+        _fewer_errors_no_longer_worst,
+        _three_population_factor_holds_in_the_fourth,
+        _exact_test_stops_rejecting,
+        _exact_test_separates_epic,
+        _reaches_level,
+        _two_sided,
+        _registered,
+        _margin_excludes_zero,
+        _fifth_population,
+        _three_populations,
+    ],
 )
 def test_refuses_to_render_wording_the_artifact_no_longer_supports(tree: Path, change: Callable[[Any], None]) -> None:
     _edit(tree, _COVERAGE, change)

@@ -1,5 +1,6 @@
-"""Carry the PPI++ coverage caveat (`docs/DECISIONS.md` D113) into the reader-facing documents,
-from the artifact, with no figure typed by hand (`docs/DECISIONS.md` D120).
+"""Carry the PPI++ coverage caveat (`docs/DECISIONS.md` D113, as re-read by D119) into the
+reader-facing documents, from the artifact, with no figure typed by hand (`docs/DECISIONS.md`
+D120).
 
 D113 found that the gold-corrected intervals this project prints contain the truth less often
 than their label says at the gold sizes held. The finding reached the paper through generated
@@ -15,10 +16,17 @@ outside the markers would change.
 
 The sentences are fixed and only the figures move, so a sentence can outlive what it says. The
 script therefore refuses to render when the artifact no longer supports the wording: if any
-simulated coverage reaches the stated level, if the misses stop being one-sided, if a margin
-reading changes under the calibrated critical value, or if an interval a document quotes beside
-the block is no longer the one the simulation was run on. A refusal means the prose has to be
-rewritten by a person, not regenerated.
+simulated coverage reaches the stated level, if the misses stop being one-sided, if the
+fewer-errors population stops being where the worst cases are, if the margin readings that
+change under the tuned critical value are not the one the block names, if the judge-free exact
+test stops separating Egocentric-10K from Ego4D or starts separating it from EPIC-KITCHENS-100,
+or if an interval a document quotes beside the block is no longer the one the simulation was run
+on. A refusal means the prose has to be rewritten by a person, not regenerated.
+
+That happened once, at integration: the block was first written against D113's artifact, which
+held three populations and in which widening changed no margin reading. D119 added a fourth
+population and withdrew that reading; this script refused, as designed, and the sentences below
+were rewritten to say what D119 found (`docs/DECISIONS.md` D127).
 """
 
 from __future__ import annotations
@@ -48,6 +56,11 @@ _WRAP = 95
 _OPEN = "open_judge_gold_pool"
 _EGO = "egocentric-10k"
 _EPIC_MARGIN = "egocentric-10k_minus_epic-kitchens-100"
+_EGO4D_MARGIN = "egocentric-10k_minus_ego4d"
+_FEWER_ERRORS = "lower_bound"
+# The one margin reading the block names as changing under the tuned critical value (D119).
+_CHANGED_READING = "vendor_full_arm:egocentric-10k_minus_ego4d:hand_count"
+_CHANGED_LABEL = "the ≥1-hand lead over Ego4D under the vendor's stored labels"
 _ARM_LABEL = {"vendor_full_arm": "the vendor's stored labels", _OPEN: "the open judge"}
 _CORPUS_LABEL = {_EGO: "Egocentric-10K", "ego4d": "Ego4D", "epic-kitchens-100": "EPIC-KITCHENS-100"}
 _TASK_LABEL = {"hand_count": "≥1 hand", "manipulation": "active manipulation"}
@@ -67,6 +80,10 @@ def _pct1(value: float) -> str:
 
 def _pct2(value: float) -> str:
     return f"{float(value) * 100:.2f}"
+
+
+def _p3(value: float) -> str:
+    return f"{float(value):.3f}"
 
 
 def _signed2(value: float) -> str:
@@ -100,6 +117,17 @@ class Facts:
     worst_miss_cell: str
     widen: str
     n_margins: int
+    prev_min_three: str
+    margin_min_three: str
+    worst_in_fewer: int
+    prev_cells: int
+    widen_three: str
+    three_cover_fourth: str
+    readings_changed: int
+    exact_tests: int
+    exact_ego4d_hand_p: str
+    exact_ego4d_manip_p: str
+    dependence_min: str
     open_ego_manip_ci1: str
     open_ego_manip_ci2: str
     open_ego_manip_coverage: str
@@ -116,7 +144,11 @@ def facts(root: Path = _ROOT) -> Facts:
     summary = cov["summary"]
     level = float(cov["level"])
     _require(cov["status"] == "post_hoc", f"status is {cov['status']!r}, and the caveat calls the simulation post hoc")
-    _require(len(cov["scenarios"]) == 3, "the caveat counts three simulated populations")
+    _require(
+        len(cov["scenarios"]) == 4 and _FEWER_ERRORS in cov["scenarios"],
+        "the caveat counts four simulated populations, one of them with fewer judge errors than observed",
+    )
+    three = summary["d113_three_populations"]
 
     prevalence = [
         (arm, corpus, task, cell)
@@ -141,8 +173,34 @@ def facts(root: Path = _ROOT) -> Facts:
     below = float(summary["prevalence_max_one_sided_miss_below_truth"])
     _require(above > 2 * below, "the prevalence misses are no longer clearly one-sided (above the truth)")
     _require(
-        summary["n_margin_readings_changed_calibrated"] == 0,
-        "a margin reading changes under the calibrated critical value",
+        list(summary["margin_readings_changed_calibrated"]) == [_CHANGED_READING]
+        and summary["n_margin_readings_changed_calibrated"] == 1,
+        "the margin readings that change under the tuned critical value are not the one the caveat names",
+    )
+    _require(
+        float(summary["prevalence_min_coverage"]) < float(three["prevalence_min_coverage"])
+        and float(summary["margin_min_coverage"]) < float(three["margin_min_coverage"])
+        and 2 * int(summary["n_prevalence_cells_worst_in_lower_bound"]) > int(summary["n_prevalence_cells"]),
+        "the fewer-errors population is no longer where the worst coverage is",
+    )
+    _require(
+        float(three["calibrated_min_coverage_in_lower_bound"]) < level
+        and float(three["margin_max_widening_factor"]) < float(summary["margin_max_widening_factor"]),
+        "the factor tuned on three populations now holds its level in the fourth",
+    )
+    exact = cov["gold_only_exact"]["comparisons"]
+    _require(
+        all(exact[_EGO4D_MARGIN][task]["rejects_equal_rates"] is True for task in _TASK_LABEL)
+        and all(exact[_EPIC_MARGIN][task]["rejects_equal_rates"] is False for task in _TASK_LABEL),
+        "the exact test on the gold frames no longer separates Egocentric-10K from Ego4D only",
+    )
+    _require(
+        int(summary["gold_only_exact_n_tests"]) == sum(len(tasks) for tasks in exact.values()),
+        "the exact tests do not match the summary count",
+    )
+    _require(
+        float(summary["dependence_min_coverage"]) < float(summary["prevalence_min_coverage"]),
+        "overdispersion no longer lowers the worst coverage",
     )
     _require(
         summary["n_margin_cells_without_finite_calibration"] == 0,
@@ -198,6 +256,17 @@ def facts(root: Path = _ROOT) -> Facts:
         worst_miss_cell=f"{_CORPUS_LABEL[worst[1]]} {_TASK_LABEL[worst[2]]} under {_ARM_LABEL[worst[0]]}",
         widen=f"{float(summary['margin_max_widening_factor']):.2f}",
         n_margins=int(summary["n_margin_cells"]),
+        prev_min_three=_pct1(three["prevalence_min_coverage"]),
+        margin_min_three=_pct1(three["margin_min_coverage"]),
+        worst_in_fewer=int(summary["n_prevalence_cells_worst_in_lower_bound"]),
+        prev_cells=int(summary["n_prevalence_cells"]),
+        widen_three=f"{float(three['margin_max_widening_factor']):.2f}",
+        three_cover_fourth=_pct1(three["calibrated_min_coverage_in_lower_bound"]),
+        readings_changed=int(summary["n_margin_readings_changed_calibrated"]),
+        exact_tests=int(summary["gold_only_exact_n_tests"]),
+        exact_ego4d_hand_p=_p3(exact[_EGO4D_MARGIN]["hand_count"]["holm_adjusted_p"]),
+        exact_ego4d_manip_p=_p3(exact[_EGO4D_MARGIN]["manipulation"]["holm_adjusted_p"]),
+        dependence_min=_pct1(summary["dependence_min_coverage"]),
         open_ego_manip_ci1=_interval(_pct1(ci["lo"]), _pct1(ci["hi"])),
         open_ego_manip_ci2=_interval(_pct2(ci["lo"]), _pct2(ci["hi"])),
         open_ego_manip_coverage=_pct1(ego["min_coverage"]),
@@ -212,11 +281,16 @@ def facts(root: Path = _ROOT) -> Facts:
 
 def _simulated(f: Facts) -> str:
     return (
-        f"Simulated at those sizes ({f.replicates} redraws of each arm from each of three "
+        f"Simulated at those sizes ({f.replicates} redraws of each arm from each of four "
         f"populations near its observed judge-by-rater table), an interval labelled {f.level}% "
         f"contains the truth {f.prev_min}–{f.prev_max}% of the time for a single-corpus prevalence "
         f"and {f.margin_min}–{f.margin_max}% for a margin between corpora; {f.cells_short} of the "
-        f"{f.cells} simulated cells fall more than one point short of the label."
+        f"{f.cells} simulated cells fall more than one point short of the label. The worst cases "
+        f"come from the population in which the judge errs less often than it did on the gold "
+        f"frames (the worst of the four in {f.worst_in_fewer} of the {f.prev_cells} prevalence "
+        f"cells). The first version of this check (D113) left that population out and reported "
+        f"{f.prev_min_three}% and {f.margin_min_three}% as the lowest figures, which understated "
+        f"the problem (D119)."
     )
 
 
@@ -231,21 +305,32 @@ def _one_sided(f: Facts) -> str:
 
 def _calibrated(f: Facts) -> str:
     return (
-        f"Widening each margin to the critical value that restores {f.level}% in its least "
-        f"favourable simulated population (a factor of at most {f.widen}) changes none of the "
-        f"{f.n_margins} margin readings."
+        f"No widening factor repairs the margins. The factor that restores {f.level}% in the three "
+        f"populations with at least the observed errors (at most {f.widen_three}) covers only "
+        f"{f.three_cover_fourth}% in the fourth; tuned over all four it reaches {f.widen} and "
+        f"changes {f.readings_changed} of the {f.n_margins} margin readings ({_CHANGED_LABEL} no "
+        f"longer excludes zero). The leads over Ego4D do not depend on it: on the gold frames "
+        f"alone, with no judge output, Fisher's exact test rejects equal rater-positive rates "
+        f"between Egocentric-10K and Ego4D (Holm-adjusted over {f.exact_tests} tests, p = "
+        f"{f.exact_ego4d_hand_p} on ≥1 hand and {f.exact_ego4d_manip_p} on active manipulation) "
+        f"and does not separate Egocentric-10K from EPIC-KITCHENS-100 on either task."
     )
 
 
-_LIMITS = (
-    "No printed interval was replaced, and no calibrated interval is offered for a single-corpus "
-    "prevalence, because a one-sided miss is not repaired by widening both sides. The simulation "
-    "is post hoc and unregistered, covers three populations rather than every one, draws frames "
-    "independently and takes the single rater's label as the truth, so clustering and rater error "
-    "come on top of it."
-)
+def _limits(f: Facts) -> str:
+    return (
+        f"No printed interval was replaced and no corrected interval is offered, for a prevalence "
+        f"or for a margin: a one-sided miss is not repaired by widening both sides, and the tuned "
+        f"factor shows how fragile the method is, not a repaired interval. The simulation is post "
+        f"hoc and unregistered, covers four populations rather than every one (a worse one may "
+        f"exist), draws gold frames independently and takes the single rater's label as the truth; "
+        f"overdispersing the unlabelled judge count by the committed design effects lowers "
+        f"coverage further, to {f.dependence_min}% at worst."
+    )
+
+
 _SOURCES = (
-    f"`{_COVERAGE}`, `make ppi-coverage`; `docs/DECISIONS.md` D113, D120; the paper's Table "
+    f"`{_COVERAGE}`, `make ppi-coverage`; `docs/DECISIONS.md` D113, D119, D120; the paper's Table "
     f"`tab:coverage` has every cell."
 )
 
@@ -253,23 +338,24 @@ _SOURCES = (
 def _readme(f: Facts) -> str:
     return _wrap(
         f"**The gold-corrected intervals contain the truth less often than they say (post hoc, "
-        f"D113).** Every gold-corrected prevalence and margin interval this project reports is a "
+        f"D113, D119).** Every gold-corrected prevalence and margin interval this project reports is a "
         f"large-sample PPI++ interval on {f.gold_min}–{f.gold_max} gold frames per arm. "
-        f"{_simulated(f)} {_one_sided(f)} {_calibrated(f)} {_LIMITS} {_SOURCES}"
+        f"{_simulated(f)} {_one_sided(f)} {_calibrated(f)} {_limits(f)} {_SOURCES}"
     )
 
 
 def _writeup(f: Facts) -> str:
     return _wrap(
         f"**The intervals in the two findings above are labelled {f.level}% and deliver less (post "
-        f"hoc, D113).** They are large-sample PPI++ intervals on {f.gold_min}–{f.gold_max} gold "
+        f"hoc, D113, D119).** They are large-sample PPI++ intervals on {f.gold_min}–{f.gold_max} gold "
         f"frames per arm. {_simulated(f)} The Egocentric-10K active-manipulation interval quoted "
         f"above, {f.open_ego_manip_ci1}, contains the truth {f.open_ego_manip_coverage}% of the "
-        f"time in its least favourable population. {_one_sided(f)} {_calibrated(f)} The two leads "
-        f"over EPIC-KITCHENS-100 quoted above widen to {f.open_epic_manip_calibrated} pp (active "
+        f"time in its least favourable population. {_one_sided(f)} {_calibrated(f)} At the "
+        f"tuned width the two leads "
+        f"over EPIC-KITCHENS-100 quoted above read {f.open_epic_manip_calibrated} pp (active "
         f"manipulation) and {f.open_epic_hand_calibrated} pp (hand visibility); both still cover "
         f"zero and the published lead, so neither is refuted and neither is confirmed, as before. "
-        f"{_LIMITS} {_SOURCES}"
+        f"{_limits(f)} {_SOURCES}"
     )
 
 
@@ -277,24 +363,24 @@ def _blog(f: Facts) -> str:
     # The blog is written one paragraph to a line.
     return (
         f"**Every interval in this post so far is labelled {f.level}% and delivers less.** This "
-        f"was checked after the results above were written (post hoc, decision D113). They "
+        f"was checked after the results above were written (post hoc, decisions D113 and D119). They "
         f"are large-sample PPI++ intervals on {f.gold_min} to {f.gold_max} gold frames per arm. "
         f"{_simulated(f)} The Egocentric manipulation interval above, {f.open_ego_manip_ci2}, "
         f"contains the truth {f.open_ego_manip_coverage}% of the time in its least favourable "
-        f"population. {_one_sided(f)} {_calibrated(f)} The two leads over EPIC-KITCHENS-100 widen to "
+        f"population. {_one_sided(f)} {_calibrated(f)} At the tuned width the two leads over EPIC-KITCHENS-100 read "
         f"{f.open_epic_manip_calibrated} pp on active manipulation and "
         f"{f.open_epic_hand_calibrated} pp on hand visibility; both still cover zero and the "
-        f"published lead, so the reading above stands: not refuted, not confirmed. {_LIMITS} "
+        f"published lead, so the reading above stands: not refuted, not confirmed. {_limits(f)} "
         f"The file is `{_COVERAGE}` in the repository."
     )
 
 
 def _handoff(f: Facts) -> str:
     body = _wrap(
-        f"**D113 (2026-11-30): the gold-corrected intervals undercover at these gold sizes; D120 "
+        f"**D113, D119 (2026-11-30): the gold-corrected intervals undercover at these gold sizes; D120 "
         f"carries that into `README.md`, `docs/WRITEUP.md` and `docs/blog-vernier.md` as a "
         f"generated block.** They are large-sample PPI++ intervals on {f.gold_min}–{f.gold_max} "
-        f"gold frames per arm. {_simulated(f)} {_one_sided(f)} {_calibrated(f)} {_LIMITS} "
+        f"gold frames per arm. {_simulated(f)} {_one_sided(f)} {_calibrated(f)} {_limits(f)} "
         f"{_SOURCES} A registered interval method with checked small-sample coverage is the open "
         f"follow-up. The block in each document is written by `make coverage-caveat` and held by "
         f"`make check-coverage-caveat`; after `make ppi-coverage` changes the artifact, rerun the "

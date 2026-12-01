@@ -279,19 +279,28 @@ _PINS: tuple[tuple[str, str, str, str, str], ...] = (
     # D120: the coverage caveat in the writeup and the blog draft. The block is rendered by
     # scripts/render_coverage_caveat.py and compared whole by `make check-coverage-caveat`; these
     # pins hold its headline figures a second way, from the artifact, without that script.
-    (_W, "84.2", _COV, "summary.prevalence_min_coverage", "pct1"),
-    (_W, "93.3", _COV, "summary.prevalence_max_coverage", "pct1"),
-    (_W, "91.7", _COV, "summary.margin_min_coverage", "pct1"),
-    (_W, "94.4", _COV, "summary.margin_max_coverage", "pct1"),
-    (_W, "15.5", _COV, "summary.prevalence_max_one_sided_miss_above_truth", "pct1"),
-    (_W, "5.4", _COV, "summary.prevalence_max_one_sided_miss_below_truth", "pct1"),
+    (_W, "52.4", _COV, "summary.prevalence_min_coverage", "pct1"),
+    (_W, "94.1", _COV, "summary.prevalence_max_coverage", "pct1"),
+    (_W, "73.7", _COV, "summary.margin_min_coverage", "pct1"),
+    (_W, "94.6", _COV, "summary.margin_max_coverage", "pct1"),
+    (_W, "47.5", _COV, "summary.prevalence_max_one_sided_miss_above_truth", "pct1"),
+    (_W, "11.9", _COV, "summary.prevalence_max_one_sided_miss_below_truth", "pct1"),
     (_W, "92.9", _COV, "prevalence.open_judge_gold_pool.egocentric-10k.manipulation.min_coverage", "pct1"),
-    (_W, "12.10", _COV, f"{_CV_OPEN_EPIC}.manipulation.calibrated.ci_pp.lo", "abs2"),
-    (_W, "10.07", _COV, f"{_CV_OPEN_EPIC}.manipulation.calibrated.ci_pp.hi", "abs2"),
-    (_B, "84.2", _COV, "summary.prevalence_min_coverage", "pct1"),
-    (_B, "93.3", _COV, "summary.prevalence_max_coverage", "pct1"),
-    (_B, "94.4", _COV, "summary.margin_max_coverage", "pct1"),
-    (_B, "15.5", _COV, "summary.prevalence_max_one_sided_miss_above_truth", "pct1"),
+    # D119's figures in the same block: the three-population floor it supersedes, the factor
+    # that does not carry over to the fourth population, and the overdispersed worst case.
+    (_W, "84.2", _COV, "summary.d113_three_populations.prevalence_min_coverage", "pct1"),
+    (_W, "91.7", _COV, "summary.d113_three_populations.margin_min_coverage", "pct1"),
+    (_W, "75.4", _COV, "summary.d113_three_populations.calibrated_min_coverage_in_lower_bound", "pct1"),
+    (_W, "44.2", _COV, "summary.dependence_min_coverage", "pct1"),
+    (_B, "84.2", _COV, "summary.d113_three_populations.prevalence_min_coverage", "pct1"),
+    (_B, "75.4", _COV, "summary.d113_three_populations.calibrated_min_coverage_in_lower_bound", "pct1"),
+    (_B, "44.2", _COV, "summary.dependence_min_coverage", "pct1"),
+    (_W, "12.18", _COV, f"{_CV_OPEN_EPIC}.manipulation.calibrated.ci_pp.lo", "abs2"),
+    (_W, "10.15", _COV, f"{_CV_OPEN_EPIC}.manipulation.calibrated.ci_pp.hi", "abs2"),
+    (_B, "52.4", _COV, "summary.prevalence_min_coverage", "pct1"),
+    (_B, "94.1", _COV, "summary.prevalence_max_coverage", "pct1"),
+    (_B, "94.6", _COV, "summary.margin_max_coverage", "pct1"),
+    (_B, "47.5", _COV, "summary.prevalence_max_one_sided_miss_above_truth", "pct1"),
     (_B, "92.9", _COV, "prevalence.open_judge_gold_pool.egocentric-10k.manipulation.min_coverage", "pct1"),
 )
 
