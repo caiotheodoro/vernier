@@ -99,7 +99,10 @@ STEPS: tuple[Step, ...] = (
     Step(
         "registered-boundaries",
         ("scripts/check_registered_boundaries.py", "--write"),
-        ("docs/REGISTERED-BOUNDARIES.json", "docs/REGISTERED-BOUNDARIES.md", "docs/REGISTERED-RECORDS.sha256"),
+        (
+            "docs/REGISTERED-BOUNDARIES.json", "docs/REGISTERED-BOUNDARIES.md", "docs/REGISTERED-RECORDS.sha256",
+            "docs/REGISTERED-SECTIONS.sha256",
+        ),
     ),
 )
 

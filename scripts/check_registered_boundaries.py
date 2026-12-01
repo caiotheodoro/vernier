@@ -33,9 +33,32 @@ the records. Nothing held the two apart except each script's own care. This gate
 The findings and everything read are written to `docs/REGISTERED-BOUNDARIES.json`, rendered
 as `docs/REGISTERED-BOUNDARIES.md`; without `--write` both must equal a fresh run.
 
-What this cannot see: a script that computes a verdict under a key not listed in
-`VERDICT_KEYS`; prose that misreports a verdict (the prose gates own that); H1, H1b and H3,
-whose records are locked by digest but carry no boolean verdict field to compare.
+Added by D130, after an audit of what rules 1 to 6 could not see:
+
+7. **Section lock.** `data/wave4_analysis.json` is a mixed file and has no file digest, so
+   nothing held its registered sections (H4, H5, the intra-rater gate, PPI prevalence, H7).
+   Each registered section is now locked by the digest of its canonical JSON in
+   `docs/REGISTERED-SECTIONS.sha256`, on the same terms as rule 1: `--write` only adds a line,
+   and `--base REF` fails on a removed or rewritten one.
+8. **Every registered boolean.** H1, H1b and H3 state their verdicts in booleans under their
+   own names (`within_2pp_tolerance`, `p0_variants_disagree`, ...), and H5 carries
+   `epic_kitchens_higher` beside `holds`. Every boolean a registered section carries is now a
+   verdict key. Outside its section, such a key is a declared copy, which must equal the
+   record, or a declared alternative, whose disagreement must be acknowledged by a decision.
+9. **Every other boolean.** A boolean in a derived artifact under a name not listed in
+   `KNOWN_BOOLEANS` fails the gate until it is listed, as bookkeeping or as a diagnostic that
+   bears on a named hypothesis. The second kind is printed in the report with its value, so
+   a flipped diagnostic is a diff in a generated file.
+10. **Surfaces.** In the card, the Space's data and the JSON snapshots under `docs/`, a
+    registered boolean key is a declared copy that equals the record, and no diagnostic
+    boolean appears at all.
+11. **Prose.** The reader-facing files do not say that a hypothesis holds when its record
+    says it does not, or the reverse, in the fixed phrasings `PROSE_AFFIRM` and `PROSE_DENY`.
+
+What this still cannot see: a verdict stated as a string or a number rather than a boolean
+(a new key such as `"verdict": "holds"` in a post-hoc file passes rule 9); prose that
+misreports a verdict in words other than the fixed phrasings; whether a diagnostic's
+hypothesis tag in `KNOWN_BOOLEANS` is the right one, which is a reader's judgement.
 """
 
 from __future__ import annotations
@@ -206,6 +229,113 @@ PROBE = "data/rung1_probe.joblib"
 PROBE_DIGEST_HOLDERS: tuple[str, ...] = ("data/h6_a8_predictions.json", "data/h6_all_labels_predictions.json")
 
 
+# --- D130 -------------------------------------------------------------------------------------
+SECTION_LOCK = "docs/REGISTERED-SECTIONS.sha256"
+
+
+@dataclass(frozen=True)
+class Section:
+    """One registered analysis as a dotted path inside a committed record."""
+
+    name: str
+    file: str
+    path: str
+
+
+REGISTERED_SECTIONS: tuple[Section, ...] = (
+    Section("H1", "data/e2_full_n10000.json", "H1"),
+    Section("H1b", "data/e2_full_n10000.json", "H1b"),
+    Section("H3", "data/e5_full_n2000.json", "H3"),
+    Section("H4", "data/wave4_analysis.json", "H4"),
+    Section("H5", "data/wave4_analysis.json", "H5"),
+    Section("intra-rater gate", "data/wave4_analysis.json", "intra_rater"),
+    Section("PPI prevalence", "data/wave4_analysis.json", "ppi"),
+    Section("H7", "data/wave4_analysis.json", "H7_calibration"),
+)
+
+# Booleans inside a registered section that describe how an interval was computed and state no
+# outcome. The section lock holds them; they are not verdict keys.
+SECTION_BOOKKEEPING: frozenset[str] = frozenset({"clustered"})
+
+# (file, dotted path of one boolean) -> (registered section, path of the boolean inside it).
+BOOLEAN_COPIES: dict[tuple[str, str], tuple[str, str]] = {
+    ("data/uncertainty_sensitivity.json", "prompt_variants.sweep.H3_sensitivity.committed_manipulation_spread_at_least_5pp"):
+        ("H3", "manipulation_spread_at_least_5pp"),
+    ("data/uncertainty_sensitivity.json", "prompt_variants.sweep.H3_sensitivity.committed_p3_glove_moves_hand_count_by_at_least_2pp"):
+        ("H3", "p3_glove_moves_hand_count_by_at_least_2pp"),
+    ("data/uncertainty_sensitivity.json", "prompt_variants.sweep.H3_sensitivity.spread_ordering.committed_manipulation_spread_exceeds_hand_count_spread"):
+        ("H3", "manipulation_spread_exceeds_hand_count_spread"),
+}
+
+# (file, dotted path of a section) -> the registered section whose rule it repeats on other
+# inputs. Its booleans are compared with the registered ones at the same relative path.
+SECTION_ALTERNATIVES: dict[tuple[str, str], str] = {
+    ("data/e2_100k_eval.json", "published_comparison"): "H1",  # D066: the 100K release, not pre-registered
+    ("data/e2_100k_eval.json", "prompt_variant_comparison"): "H1b",
+    ("data/wave4_analysis.json", "vendor_agreement_and_h5.H5"): "H5",  # D099: the vendor's stored labels
+}
+
+# (file, dotted path of the boolean) -> the decision that reports the disagreement.
+ACKNOWLEDGED_BOOLEAN_DIVERGENCES: dict[tuple[str, str], str] = {
+    ("data/wave4_analysis.json", "vendor_agreement_and_h5.H5.epic_kitchens_higher"): "D099",
+}
+
+# Every other boolean key in a derived artifact. "" is bookkeeping: it describes an input, a
+# method or a reproduction check. A hypothesis name marks a post-hoc diagnostic that bears on
+# that hypothesis without being its rule; those are printed in the report with their values.
+KNOWN_BOOLEANS: dict[str, str] = {
+    # diagnostics
+    "worker_deff_reaches_h2_threshold_any_estimator": "H2",
+    "manipulation_spread_upper_bound_below_threshold": "H3",
+    "glove_abs_shift_upper_bound_below_threshold": "H3",
+    "manipulation_observed_spread_exceeds_hand_count_upper_bound": "H3",
+    "net_overcall_significant": "error direction",
+    "rejects_equal_rates": "corpus difference",
+    "floor_reachable_with_wilson_bound": "H6",
+    "reaches_target_coverage": "H6",
+    "optimistic_search_reaches_target_coverage": "H6",
+    "meets_floor_on_eval": "H6",
+    "meets_target_coverage_on_eval": "H6",
+    "beats_constant_baseline": "H6",
+    # bookkeeping
+    "achievable_by_labelling_alone": "", "published_inside_ci": "", "published_inside": "",
+    "published_inside_corrected_ci": "", "excludes_zero": "", "interval_excludes_zero": "",
+    "conservative_ci_excludes_zero": "", "familywise_conservative_ci_excludes_zero": "",
+    "any_contrast_distinguishable_from_zero_familywise": "", "reading_changes_calibrated": "",
+    "student_t": "", "calibrated": "", "sign_flipped": "", "clustered": "", "reproduced": "",
+    "threshold_selected_in_sample": "", "reproduced_through_abstention_cascade": "",
+    "replayed_through_abstention_cascade": "", "retrained": "", "registered": "",
+    "sha256_equals_pinned": "", "all_equal_to_replay": "",
+    "fidelity_vs_gemini_2_5_flash_equals_registered": "", "hand_count_unanimous": "",
+    "manipulation_unanimous": "", "identical_multiset": "", "present": "",
+    "supports_inter_rater_agreement": "", "supports_intra_rater_agreement": "",
+    "supports_calibration": "", "clip_and_temporal_position": "", "factory_level_structure": "",
+    "trace_to_source_video": "", "worker_clustered_interval": "", "authenticated": "",
+    "has_frame_id": "", "in_org_listing": "", "pin_is_head": "", "status_equals_control": "",
+    "gated": "",
+    "manipulation": "",  # data/rung1_stored_labels.json: a label, one per frame
+}
+
+# JSON a reader or a page loads. docs/*.json is added from the tracked files at run time.
+SURFACE_JSON: tuple[str, ...] = ("MEASUREMENT_CARD.json", "space/public/data/stats.json", "space/public/data/frames.json")
+# (surface, dotted path) -> (registered section or hypothesis, path of the boolean in it).
+SURFACE_COPIES: dict[tuple[str, str], tuple[str, str]] = {
+    ("space/public/data/stats.json", "h2.holds"): ("H2", "h2_holds"),
+    ("space/public/data/stats.json", "agreement.h5.holds"): ("H5", "holds"),
+}
+
+PROSE_SURFACES: tuple[str, ...] = (
+    "README.md", "docs/WRITEUP.md", "docs/HANDOFF.md", "docs/MODEL_CARD.md", "docs/EVALS_CARD.md",
+    "docs/DATASET_CARD.md", "docs/blog-vernier.md", "docs/methodology.md", "paper/vernier.tex",
+)
+# The hypotheses whose record states one boolean for the whole hypothesis, and that boolean.
+PROSE_VERDICTS: dict[str, tuple[str, str]] = {"H2": ("H2", "h2_holds"), "H4": ("H4", "holds"), "H5": ("H5", "holds"), "H6": ("H6", "holds")}
+PROSE_AFFIRM = r"\b{h}\b(?:\s*\([^)]{{0,80}}\))?\s+(?:holds|held|is met|was met|is confirmed|was confirmed|is supported|was supported|passes|passed)\b"
+PROSE_DENY = r"\b{h}\b(?:\s*\([^)]{{0,80}}\))?\s+(?:does not hold|did not hold|does NOT hold|is not met|was not met|fails|failed)\b"
+# A sentence with one of these before the match is a condition or a question, not a statement.
+PROSE_HEDGES = re.compile(r"\b(?:if|whether|would|unless|had|were|could|should|might|until|before)\b", re.I)
+
+
 def sha256(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as handle:
@@ -360,12 +490,14 @@ def check_against_base(root: Path, base: str) -> list[str]:
     for name in locked_paths():
         if name in at_base and name in changed:
             findings.append(f"{name}: a registered record or its evidence, and changed between {base} and HEAD")
-    if LOCK in at_base and LOCK in changed:
-        proc = subprocess.run(["git", "-C", str(root), "show", f"{base}:{LOCK}"], capture_output=True, text=True, check=True)
+    for lock_file in (LOCK, SECTION_LOCK):
+        if lock_file not in at_base or lock_file not in changed:
+            continue
+        proc = subprocess.run(["git", "-C", str(root), "show", f"{base}:{lock_file}"], capture_output=True, text=True, check=True)
         before = {line for line in proc.stdout.splitlines() if line.strip() and not line.startswith("#")}
-        now = {line for line in (root / LOCK).read_text().splitlines() if line.strip()}
+        now = {line for line in (root / lock_file).read_text().splitlines() if line.strip()} if (root / lock_file).is_file() else set()
         for line in sorted(before - now):
-            findings.append(f"{LOCK}: line removed or rewritten since {base}: {line[:12]}…  {line[66:]}")
+            findings.append(f"{lock_file}: line removed or rewritten since {base}: {line[:12]}…  {line[66:]}")
     return findings
 
 
@@ -619,6 +751,238 @@ def check_downstream(root: Path, verdicts: dict[str, dict[str, Any]], lock: dict
     return findings
 
 
+def _boolean_paths(obj: Any, prefix: str = "") -> list[tuple[str, str, bool]]:
+    """(dotted path, key, value) of every boolean leaf, at any depth, lists included."""
+    found: list[tuple[str, str, bool]] = []
+    if isinstance(obj, dict):
+        for key, value in obj.items():
+            path = f"{prefix}.{key}" if prefix else key
+            if isinstance(value, bool):
+                found.append((path, key, value))
+            else:
+                found.extend(_boolean_paths(value, path))
+    elif isinstance(obj, list):
+        for index, value in enumerate(obj):
+            found.extend(_boolean_paths(value, f"{prefix}[{index}]"))
+    return found
+
+
+def section_digest(section: Any) -> str:
+    """SHA-256 of the section as canonical JSON: sorted keys, no whitespace, ASCII."""
+    return hashlib.sha256(json.dumps(section, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def _section_name(section: Section) -> str:
+    return f"{section.file}#{section.path}"
+
+
+def read_section_lock(path: Path) -> dict[str, str]:
+    entries: dict[str, str] = {}
+    for number, line in enumerate(path.read_text().splitlines(), start=1):
+        if not line.strip() or line.startswith("#"):
+            continue
+        digest, sep, name = line.partition("  ")
+        if not sep or not re.fullmatch(r"[0-9a-f]{64}", digest) or "#" not in name or name in entries:
+            raise ValueError(f"{SECTION_LOCK}:{number}: not a unique `<sha256>  <file>#<path>` line")
+        entries[name] = digest
+    return entries
+
+
+def registered_sections(root: Path, findings: list[str]) -> dict[str, Any]:
+    """The content of each registered section, by section name; a missing one is a finding."""
+    sections: dict[str, Any] = {}
+    for section in REGISTERED_SECTIONS:
+        if not (root / section.file).is_file():
+            continue  # the classification and lock checks report the missing file
+        try:
+            sections[section.name] = _at(_load(root, section.file), section.path)
+        except KeyError:
+            findings.append(f"{section.file}: registered section `{section.path}` ({section.name}) is missing")
+    return sections
+
+
+def registered_booleans(sections: dict[str, Any], verdicts: dict[str, dict[str, Any]]) -> dict[str, dict[str, bool]]:
+    """Per registered section or whole-record hypothesis: every boolean it states, by path."""
+    booleans = {
+        name: {path: value for path, key, value in _boolean_paths(content) if key not in SECTION_BOOKKEEPING}
+        for name, content in sections.items()
+    }
+    for reg in REGISTERED:
+        if reg.verdict_fields:
+            booleans[reg.hypothesis] = {k: v for k, v in verdicts.get(reg.hypothesis, {}).items() if isinstance(v, bool)}
+    return booleans
+
+
+def check_section_lock(root: Path, sections: dict[str, Any]) -> tuple[list[str], dict[str, str]]:
+    lock_path = root / SECTION_LOCK
+    if not lock_path.is_file():
+        return [f"{SECTION_LOCK} is missing: no registered section of a mixed file is locked without it"], {}
+    try:
+        lock = read_section_lock(lock_path)
+    except ValueError as exc:
+        return [str(exc)], {}
+    findings = []
+    wanted = {_section_name(section): section for section in REGISTERED_SECTIONS}
+    for name, section in sorted(wanted.items()):
+        if name not in lock:
+            findings.append(f"{name}: a registered section, but has no line in {SECTION_LOCK}")
+        elif section.name in sections and (actual := section_digest(sections[section.name])) != lock[name]:
+            findings.append(
+                f"{name}: locked at {lock[name][:12]}, now {actual[:12]}. A registered section changes "
+                "only with a docs/DECISIONS.md entry and a hand-edited lock line"
+            )
+    for name in sorted(set(lock) - set(wanted)):
+        findings.append(f"{name}: has a line in {SECTION_LOCK} but is not a registered section here")
+    return findings, lock
+
+
+def check_booleans(
+    root: Path, booleans: dict[str, dict[str, bool]]
+) -> tuple[list[str], list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
+    """Rules 8 and 9: every boolean outside a registered section is accounted for."""
+    findings: list[str] = []
+    copies: list[dict[str, Any]] = []
+    alternatives: list[dict[str, Any]] = []
+    diagnostics: list[dict[str, Any]] = []
+    registered_keys = {path.rpartition(".")[2] for name in booleans for path in booleans[name]} - VERDICT_KEYS
+    inside: dict[str, list[str]] = {}
+    for section in REGISTERED_SECTIONS:
+        inside.setdefault(section.file, []).append(section.path)
+    divergent: set[tuple[str, str]] = set()
+    seen_copies: set[tuple[str, str]] = set()
+    seen_alternatives: set[tuple[str, str]] = set()
+    for derived in DERIVED:
+        path = root / derived.path
+        if not path.is_file() or path.suffix != ".json":
+            continue
+        for dotted, key, value in _boolean_paths(_load(root, derived.path)):
+            if key in VERDICT_KEYS:
+                continue  # rule 4
+            if any(dotted.startswith(f"{prefix}.") for prefix in inside.get(derived.path, [])):
+                continue  # inside a registered section of a mixed file: rule 7 locks it
+            if (derived.path, dotted) in BOOLEAN_COPIES:
+                name, rel = BOOLEAN_COPIES[(derived.path, dotted)]
+                seen_copies.add((derived.path, dotted))
+                if rel not in booleans.get(name, {}):
+                    findings.append(f"{derived.path}: `{dotted}` is declared a copy of {name}'s `{rel}`, which the record does not state")
+                elif booleans[name][rel] != value:
+                    findings.append(f"{derived.path}: `{dotted}` is {value!r}; the registered {name} record says {booleans[name][rel]!r}")
+                copies.append({"file": derived.path, "path": dotted, "section": name, "field": rel})
+                continue
+            parent = next((p for (f, p) in SECTION_ALTERNATIVES if f == derived.path and dotted.startswith(f"{p}.")), None)
+            if parent is not None:
+                name = SECTION_ALTERNATIVES[(derived.path, parent)]
+                seen_alternatives.add((derived.path, parent))
+                rel = dotted[len(parent) + 1:]
+                registered = booleans.get(name, {}).get(rel)
+                differs = registered is not None and registered != value
+                acknowledged = ACKNOWLEDGED_BOOLEAN_DIVERGENCES.get((derived.path, dotted))
+                if differs:
+                    divergent.add((derived.path, dotted))
+                    if acknowledged is None:
+                        findings.append(
+                            f"{derived.path}: post-hoc `{dotted}` is {value!r} where the registered {name} record "
+                            f"says {registered!r}, and no decision acknowledges it in ACKNOWLEDGED_BOOLEAN_DIVERGENCES"
+                        )
+                alternatives.append({
+                    "file": derived.path, "field": dotted, "section": name, "value": value, "registered_value": registered,
+                    "differs_from_registered": differs, "acknowledged_by": acknowledged if differs else None,
+                })
+                continue
+            if key in registered_keys:
+                findings.append(
+                    f"{derived.path}: `{dotted}` carries a registered record's verdict key and is neither a "
+                    "declared copy (BOOLEAN_COPIES) nor inside a declared alternative (SECTION_ALTERNATIVES)"
+                )
+            elif key not in KNOWN_BOOLEANS:
+                findings.append(
+                    f"{derived.path}: boolean `{dotted}` is under a key not listed in KNOWN_BOOLEANS. Say whether "
+                    "it is bookkeeping or a diagnostic that bears on a hypothesis"
+                )
+            elif KNOWN_BOOLEANS[key]:
+                diagnostics.append({"file": derived.path, "field": dotted, "bears_on": KNOWN_BOOLEANS[key], "value": value})
+    for (name, dotted) in sorted(set(BOOLEAN_COPIES) - seen_copies):
+        if (root / name).is_file():
+            findings.append(f"{name}: declared copy `{dotted}` is missing")
+    for (name, dotted) in sorted(set(SECTION_ALTERNATIVES) - seen_alternatives):
+        if (root / name).is_file():
+            findings.append(f"{name}: declared alternative section `{dotted}` is missing or states no boolean")
+    for (name, dotted), decision in sorted(ACKNOWLEDGED_BOOLEAN_DIVERGENCES.items()):
+        if (name, dotted) not in divergent:
+            findings.append(
+                f"{name}: `{dotted}` is acknowledged ({decision}) as differing from the registered record, "
+                "but it no longer does; remove the acknowledgement"
+            )
+    for key in sorted(registered_keys & set(KNOWN_BOOLEANS)):
+        findings.append(f"KNOWN_BOOLEANS lists `{key}`, which is a registered record's verdict key")
+    return findings, copies, alternatives, diagnostics
+
+
+def surface_files(tracked: list[str]) -> list[str]:
+    own = {REPORT_JSON}
+    docs = [p for p in tracked if fnmatch.fnmatchcase(p, "docs/*.json") and "/" not in p[len("docs/"):] and p not in own]
+    return sorted({*(p for p in SURFACE_JSON if p in tracked), *docs})
+
+
+def check_surfaces(root: Path, tracked: list[str], booleans: dict[str, dict[str, bool]]) -> tuple[list[str], list[dict[str, Any]]]:
+    """Rule 10: on a surface, a registered boolean key is a declared, equal copy; no diagnostic appears."""
+    findings: list[str] = []
+    seen: list[dict[str, Any]] = []
+    verdict_keys = VERDICT_KEYS | {path.rpartition(".")[2] for name in booleans for path in booleans[name]}
+    diagnostic_keys = {key for key, bears_on in KNOWN_BOOLEANS.items() if bears_on}
+    for rel in surface_files(tracked):
+        if not (root / rel).is_file():
+            continue
+        try:
+            payload = _load(root, rel)
+        except json.JSONDecodeError:
+            findings.append(f"{rel}: a JSON surface that does not parse")
+            continue
+        for dotted, key, value in _boolean_paths(payload):
+            if key in diagnostic_keys:
+                findings.append(f"{rel}: `{dotted}` is a post-hoc diagnostic boolean on a surface that states registered verdicts")
+            elif key in verdict_keys:
+                declared = SURFACE_COPIES.get((rel, dotted))
+                if declared is None:
+                    findings.append(f"{rel}: verdict-shaped boolean `{dotted}` is not declared in SURFACE_COPIES")
+                    continue
+                name, field = declared
+                if field not in booleans.get(name, {}):
+                    findings.append(f"{rel}: `{dotted}` is declared a copy of {name}'s `{field}`, which the record does not state")
+                elif booleans[name][field] != value:
+                    findings.append(f"{rel}: `{dotted}` is {value!r}; the registered {name} record says {booleans[name][field]!r}")
+                seen.append({"file": rel, "path": dotted, "section": name, "field": field})
+    declared_seen = {(item["file"], item["path"]) for item in seen}
+    for (rel, dotted) in sorted(set(SURFACE_COPIES) - declared_seen):
+        if (root / rel).is_file():
+            findings.append(f"{rel}: declared copy `{dotted}` of a registered verdict is missing")
+    return findings, seen
+
+
+def check_prose(root: Path, tracked: list[str], booleans: dict[str, dict[str, bool]]) -> tuple[list[str], list[str]]:
+    """Rule 11: no reader-facing file states a verdict the record contradicts, in the fixed phrasings."""
+    findings: list[str] = []
+    scanned = [rel for rel in PROSE_SURFACES if rel in tracked and (root / rel).is_file()]
+    for rel in scanned:
+        text = (root / rel).read_text(errors="replace")
+        for hypothesis, (name, field) in sorted(PROSE_VERDICTS.items()):
+            holds = booleans.get(name, {}).get(field)
+            if holds is None:
+                continue
+            pattern = (PROSE_DENY if holds else PROSE_AFFIRM).format(h=re.escape(hypothesis))
+            for match in re.finditer(pattern, text):
+                start = max(text.rfind(".", 0, match.start()), text.rfind("\n\n", 0, match.start())) + 1
+                if PROSE_HEDGES.search(text[start:match.start()]):
+                    continue
+                line = text.count("\n", 0, match.start()) + 1
+                said = " ".join(match.group(0).split())
+                findings.append(
+                    f"{rel}:{line}: says `{said}`; the registered {hypothesis} record says "
+                    f"`{field}` is {str(holds).lower()}"
+                )
+    return findings, scanned
+
+
 def audit(root: Path, tracked: list[str]) -> tuple[dict[str, Any], list[str]]:
     findings: list[str] = []
     lock_findings, lock = check_lock(root)
@@ -631,6 +995,16 @@ def audit(root: Path, tracked: list[str]) -> tuple[dict[str, Any], list[str]]:
     findings.extend(field_findings)
     findings.extend(check_read_graph(root, tracked))
     findings.extend(check_downstream(root, verdicts, lock))
+    sections = registered_sections(root, findings)
+    section_findings, section_lock = check_section_lock(root, sections)
+    findings.extend(section_findings)
+    booleans = registered_booleans(sections, verdicts)
+    boolean_findings, boolean_copies, boolean_alternatives, diagnostics = check_booleans(root, booleans)
+    findings.extend(boolean_findings)
+    surface_findings, surface_copies = check_surfaces(root, tracked, booleans)
+    findings.extend(surface_findings)
+    prose_findings, prose_scanned = check_prose(root, tracked, booleans)
+    findings.extend(prose_findings)
     payload: dict[str, Any] = {
         "decision": DECISION,
         "what": "Which committed files state a registered verdict, which are post hoc, and where the two meet. "
@@ -663,6 +1037,22 @@ def audit(root: Path, tracked: list[str]) -> tuple[dict[str, Any], list[str]]:
         "copies_of_registered_verdicts": copies,
         "post_hoc_alternatives": alternatives,
         "verdict_path_sources": _expand(root, tracked, VERDICT_PATH_SOURCES),
+        "section_lock": SECTION_LOCK,
+        "registered_sections": [
+            {
+                "name": section.name, "file": section.file, "path": section.path,
+                "canonical_json_sha256": section_lock.get(_section_name(section)),
+                "booleans": booleans.get(section.name, {}),
+            }
+            for section in REGISTERED_SECTIONS
+        ],
+        "boolean_copies_of_registered_verdicts": boolean_copies,
+        "boolean_alternatives": boolean_alternatives,
+        "post_hoc_diagnostic_booleans": diagnostics,
+        "surfaces_scanned": surface_files(tracked),
+        "surface_copies_of_registered_verdicts": surface_copies,
+        "prose_scanned": prose_scanned,
+        "added_by": "D130",
         "n_findings": len(findings),
         "findings": findings,
     }
@@ -733,6 +1123,51 @@ def render_md(payload: dict[str, Any]) -> str:
         )
     lines += ["", "## Sources on the path of a registered verdict", "", "None of these may name a post-hoc artifact.", ""]
     lines += [f"- `{source}`" for source in payload["verdict_path_sources"]]
+    lines += [
+        "",
+        "## Registered sections, locked by content (D130)",
+        "",
+        f"Each is one dotted path in a committed record. `{payload['section_lock']}` holds the SHA-256 of its canonical JSON",
+        "(sorted keys, no whitespace); a line there is added once and never replaced by the tool.",
+        "",
+        "| Analysis | Section | Booleans the section states |",
+        "|---|---|---|",
+    ]
+    for section in payload["registered_sections"]:
+        stated = ", ".join(f"`{k}`: {json.dumps(v)}" for k, v in section["booleans"].items()) or "none"
+        lines.append(f"| {section['name']} | `{section['file']}#{section['path']}` | {stated} |")
+    lines += ["", "## Copies of a registered boolean under another name (D130)", "", "Each must equal the record.", ""]
+    for copy in payload["boolean_copies_of_registered_verdicts"]:
+        lines.append(f"- `{copy['file']}#{copy['path']}` copies {copy['section']} `{copy['field']}`")
+    lines += [
+        "",
+        "## A registered section's booleans, recomputed on other inputs (D130)",
+        "",
+        "| Field | Repeats | Value | Registered value | Differs | Acknowledged by |",
+        "|---|---|---|---|---|---|",
+    ]
+    for alt in payload["boolean_alternatives"]:
+        lines.append(
+            f"| `{alt['file']}#{alt['field']}` | {alt['section']} | {json.dumps(alt['value'])} | "
+            f"{json.dumps(alt['registered_value'])} | {'yes' if alt['differs_from_registered'] else 'no'} | "
+            f"{alt['acknowledged_by'] or ''} |"
+        )
+    lines += [
+        "",
+        "## Post-hoc diagnostic booleans that bear on a hypothesis (D130)",
+        "",
+        "None of these is a verdict, and none is the registered rule. They are printed so that a changed one is a diff here.",
+        "",
+        "| Field | Bears on | Value |",
+        "|---|---|---|",
+    ]
+    for item in payload["post_hoc_diagnostic_booleans"]:
+        lines.append(f"| `{item['file']}#{item['field']}` | {item['bears_on']} | {json.dumps(item['value'])} |")
+    lines += ["", "## Surfaces (D130)", "", "JSON a reader or a page loads. A registered boolean key in one is a declared copy that equals the record:", ""]
+    for copy in payload["surface_copies_of_registered_verdicts"]:
+        lines.append(f"- `{copy['file']}#{copy['path']}` copies {copy['section']} `{copy['field']}`")
+    lines += ["", "Scanned: " + ", ".join(f"`{rel}`" for rel in payload["surfaces_scanned"]) + "."]
+    lines += ["", "Prose scanned for a verdict stated against its record: " + ", ".join(f"`{rel}`" for rel in payload["prose_scanned"]) + "."]
     lines += ["", "## Findings", ""]
     lines += [f"- {finding}" for finding in payload["findings"]] or ["None."]
     return "\n".join(lines) + "\n"
@@ -757,6 +1192,27 @@ def write_lock(root: Path) -> int:
     return added
 
 
+def write_section_lock(root: Path) -> int:
+    lock_path = root / SECTION_LOCK
+    lock = read_section_lock(lock_path) if lock_path.is_file() else {}
+    sections = registered_sections(root, [])
+    added = 0
+    for section in REGISTERED_SECTIONS:
+        name = _section_name(section)
+        if name not in lock and section.name in sections:
+            lock[name] = section_digest(sections[section.name])
+            added += 1
+    header = (
+        "# Registered sections of committed records, each as `<file>#<dotted path>`, with the SHA-256 of the\n"
+        "# section as canonical JSON: json.dumps(section, sort_keys=True, separators=(',', ':')). Verify:\n"
+        "# `make check-registered-boundaries`. Written by scripts/check_registered_boundaries.py --write,\n"
+        "# which only adds lines. Editing a line means a registered analysis changed: docs/DECISIONS.md,\n"
+        "# AGENTS.md rule 1 (D130).\n"
+    )
+    lock_path.write_text(header + "".join(f"{digest}  {name}\n" for name, digest in sorted(lock.items())))
+    return added
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     parser.add_argument("--root", type=Path, default=_REPO_ROOT)
@@ -769,6 +1225,8 @@ def main(argv: list[str] | None = None) -> int:
         if args.write:
             added = write_lock(root)
             print(f"check-registered-boundaries: {LOCK}: {added} line(s) added, none replaced.")
+            added = write_section_lock(root)
+            print(f"check-registered-boundaries: {SECTION_LOCK}: {added} line(s) added, none replaced.")
         payload, findings = audit(root, tracked)
         if args.base:
             findings.extend(check_against_base(root, args.base))
@@ -792,8 +1250,10 @@ def main(argv: list[str] | None = None) -> int:
     suffix = f", and none changed since {args.base}" if args.base else ""
     print(
         f"check-registered-boundaries: {len(locked_paths())} locked files match {LOCK}{suffix}; "
-        f"{n_post_hoc} post-hoc artifacts are labelled, their verdict copies equal the records, and "
-        "no source on a registered verdict's path names one."
+        f"{len(REGISTERED_SECTIONS)} registered sections match {SECTION_LOCK}; "
+        f"{n_post_hoc} post-hoc artifacts are labelled, their verdict copies equal the records, every "
+        "boolean in a derived artifact is accounted for, no surface or prose file states a verdict "
+        "against its record, and no source on a registered verdict's path names a post-hoc artifact."
     )
     return 0
 

@@ -1,4 +1,72 @@
 {
+  "added_by": "D130",
+  "boolean_alternatives": [
+    {
+      "acknowledged_by": "D099",
+      "differs_from_registered": true,
+      "field": "vendor_agreement_and_h5.H5.epic_kitchens_higher",
+      "file": "data/wave4_analysis.json",
+      "registered_value": true,
+      "section": "H5",
+      "value": false
+    },
+    {
+      "acknowledged_by": null,
+      "differs_from_registered": false,
+      "field": "published_comparison.hand_ge1_rate.within_2pp_tolerance",
+      "file": "data/e2_100k_eval.json",
+      "registered_value": true,
+      "section": "H1",
+      "value": true
+    },
+    {
+      "acknowledged_by": null,
+      "differs_from_registered": false,
+      "field": "published_comparison.hand_eq2_rate.within_2pp_tolerance",
+      "file": "data/e2_100k_eval.json",
+      "registered_value": false,
+      "section": "H1",
+      "value": false
+    },
+    {
+      "acknowledged_by": null,
+      "differs_from_registered": false,
+      "field": "published_comparison.active_manipulation_rate.within_2pp_tolerance",
+      "file": "data/e2_100k_eval.json",
+      "registered_value": true,
+      "section": "H1",
+      "value": true
+    },
+    {
+      "acknowledged_by": null,
+      "differs_from_registered": false,
+      "field": "prompt_variant_comparison.p0_variants_disagree",
+      "file": "data/e2_100k_eval.json",
+      "registered_value": false,
+      "section": "H1b",
+      "value": false
+    }
+  ],
+  "boolean_copies_of_registered_verdicts": [
+    {
+      "field": "manipulation_spread_at_least_5pp",
+      "file": "data/uncertainty_sensitivity.json",
+      "path": "prompt_variants.sweep.H3_sensitivity.committed_manipulation_spread_at_least_5pp",
+      "section": "H3"
+    },
+    {
+      "field": "p3_glove_moves_hand_count_by_at_least_2pp",
+      "file": "data/uncertainty_sensitivity.json",
+      "path": "prompt_variants.sweep.H3_sensitivity.committed_p3_glove_moves_hand_count_by_at_least_2pp",
+      "section": "H3"
+    },
+    {
+      "field": "manipulation_spread_exceeds_hand_count_spread",
+      "file": "data/uncertainty_sensitivity.json",
+      "path": "prompt_variants.sweep.H3_sensitivity.spread_ordering.committed_manipulation_spread_exceeds_hand_count_spread",
+      "section": "H3"
+    }
+  ],
   "copies_of_registered_verdicts": [
     {
       "fields": [
@@ -287,6 +355,415 @@
       "value": false
     }
   ],
+  "post_hoc_diagnostic_booleans": [
+    {
+      "bears_on": "error direction",
+      "field": "judges.gemini-2.5-flash.overall.hand_ge1.net_overcall_significant",
+      "file": "data/net_overcall_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.gemini-2.5-flash.overall.manipulation.net_overcall_significant",
+      "file": "data/net_overcall_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.gemini-2.5-flash.per_corpus.egocentric-10k.hand_ge1.net_overcall_significant",
+      "file": "data/net_overcall_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.gemini-2.5-flash.per_corpus.egocentric-10k.manipulation.net_overcall_significant",
+      "file": "data/net_overcall_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.gemini-2.5-flash.per_corpus.epic-kitchens-100.hand_ge1.net_overcall_significant",
+      "file": "data/net_overcall_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.gemini-2.5-flash.per_corpus.epic-kitchens-100.manipulation.net_overcall_significant",
+      "file": "data/net_overcall_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.gemini-2.5-flash.per_corpus.ego4d.hand_ge1.net_overcall_significant",
+      "file": "data/net_overcall_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.gemini-2.5-flash.per_corpus.ego4d.manipulation.net_overcall_significant",
+      "file": "data/net_overcall_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.gemini-2.5-flash.sensitivity.first_batch_93.hand_ge1.net_overcall_significant",
+      "file": "data/net_overcall_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.gemini-2.5-flash.sensitivity.first_batch_93.manipulation.net_overcall_significant",
+      "file": "data/net_overcall_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.gemini-2.5-flash.sensitivity.second_batch_60.hand_ge1.net_overcall_significant",
+      "file": "data/net_overcall_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.gemini-2.5-flash.sensitivity.second_batch_60.manipulation.net_overcall_significant",
+      "file": "data/net_overcall_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.gemini-2.5-flash.sensitivity.excluding_le_2s.hand_ge1.net_overcall_significant",
+      "file": "data/net_overcall_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.gemini-2.5-flash.sensitivity.excluding_le_2s.manipulation.net_overcall_significant",
+      "file": "data/net_overcall_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.qwen3-vl.overall.hand_ge1.net_overcall_significant",
+      "file": "data/net_overcall_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.qwen3-vl.overall.manipulation.net_overcall_significant",
+      "file": "data/net_overcall_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.qwen3-vl.per_corpus.egocentric-10k.hand_ge1.net_overcall_significant",
+      "file": "data/net_overcall_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.qwen3-vl.per_corpus.egocentric-10k.manipulation.net_overcall_significant",
+      "file": "data/net_overcall_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.qwen3-vl.per_corpus.epic-kitchens-100.hand_ge1.net_overcall_significant",
+      "file": "data/net_overcall_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.qwen3-vl.per_corpus.epic-kitchens-100.manipulation.net_overcall_significant",
+      "file": "data/net_overcall_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.qwen3-vl.per_corpus.ego4d.hand_ge1.net_overcall_significant",
+      "file": "data/net_overcall_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.qwen3-vl.per_corpus.ego4d.manipulation.net_overcall_significant",
+      "file": "data/net_overcall_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.qwen3-vl.sensitivity.first_batch_93.hand_ge1.net_overcall_significant",
+      "file": "data/net_overcall_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.qwen3-vl.sensitivity.first_batch_93.manipulation.net_overcall_significant",
+      "file": "data/net_overcall_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.qwen3-vl.sensitivity.second_batch_60.hand_ge1.net_overcall_significant",
+      "file": "data/net_overcall_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.qwen3-vl.sensitivity.second_batch_60.manipulation.net_overcall_significant",
+      "file": "data/net_overcall_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.qwen3-vl.sensitivity.excluding_le_2s.hand_ge1.net_overcall_significant",
+      "file": "data/net_overcall_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "error direction",
+      "field": "judges.qwen3-vl.sensitivity.excluding_le_2s.manipulation.net_overcall_significant",
+      "file": "data/net_overcall_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact.comparisons.egocentric-10k_minus_epic-kitchens-100.hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact.comparisons.egocentric-10k_minus_epic-kitchens-100.manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact.comparisons.egocentric-10k_minus_ego4d.hand_count.rejects_equal_rates",
+      "file": "data/ppi_coverage_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "corpus difference",
+      "field": "gold_only_exact.comparisons.egocentric-10k_minus_ego4d.manipulation.rejects_equal_rates",
+      "file": "data/ppi_coverage_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "H2",
+      "field": "clustering.arms.S10k-U.tasks.hand_ge1.worker_deff_reaches_h2_threshold_any_estimator",
+      "file": "data/uncertainty_sensitivity.json",
+      "value": false
+    },
+    {
+      "bears_on": "H2",
+      "field": "clustering.arms.S10k-U.tasks.hand_eq2.worker_deff_reaches_h2_threshold_any_estimator",
+      "file": "data/uncertainty_sensitivity.json",
+      "value": false
+    },
+    {
+      "bears_on": "H2",
+      "field": "clustering.arms.S10k-U.tasks.active_manipulation.worker_deff_reaches_h2_threshold_any_estimator",
+      "file": "data/uncertainty_sensitivity.json",
+      "value": false
+    },
+    {
+      "bears_on": "H2",
+      "field": "clustering.arms.S10k-S.tasks.hand_ge1.worker_deff_reaches_h2_threshold_any_estimator",
+      "file": "data/uncertainty_sensitivity.json",
+      "value": false
+    },
+    {
+      "bears_on": "H2",
+      "field": "clustering.arms.S10k-S.tasks.hand_eq2.worker_deff_reaches_h2_threshold_any_estimator",
+      "file": "data/uncertainty_sensitivity.json",
+      "value": false
+    },
+    {
+      "bears_on": "H2",
+      "field": "clustering.arms.S10k-S.tasks.active_manipulation.worker_deff_reaches_h2_threshold_any_estimator",
+      "file": "data/uncertainty_sensitivity.json",
+      "value": false
+    },
+    {
+      "bears_on": "H3",
+      "field": "prompt_variants.sweep.H3_sensitivity.manipulation_spread_upper_bound_below_threshold",
+      "file": "data/uncertainty_sensitivity.json",
+      "value": true
+    },
+    {
+      "bears_on": "H3",
+      "field": "prompt_variants.sweep.H3_sensitivity.glove_abs_shift_upper_bound_below_threshold",
+      "file": "data/uncertainty_sensitivity.json",
+      "value": true
+    },
+    {
+      "bears_on": "H3",
+      "field": "prompt_variants.sweep.H3_sensitivity.spread_ordering.manipulation_observed_spread_exceeds_hand_count_upper_bound",
+      "file": "data/uncertainty_sensitivity.json",
+      "value": true
+    },
+    {
+      "bears_on": "H6",
+      "field": "abstention_calibration.probe_abstention.human_gold_evaluation_half.optimistic_search_reaches_target_coverage",
+      "file": "data/uncertainty_sensitivity.json",
+      "value": false
+    },
+    {
+      "bears_on": "H6",
+      "field": "abstention_calibration.probe_abstention.human_gold_calibration_half.optimistic_search_reaches_target_coverage",
+      "file": "data/uncertainty_sensitivity.json",
+      "value": false
+    },
+    {
+      "bears_on": "H6",
+      "field": "abstention_calibration.probe_abstention.human_gold_both_halves.optimistic_search_reaches_target_coverage",
+      "file": "data/uncertainty_sensitivity.json",
+      "value": false
+    },
+    {
+      "bears_on": "H6",
+      "field": "abstention_calibration.probe_abstention.teacher_fidelity_holdout.optimistic_search_reaches_target_coverage",
+      "file": "data/uncertainty_sensitivity.json",
+      "value": false
+    },
+    {
+      "bears_on": "H6",
+      "field": "risk_coverage.calibration_gold.floor_reachable_with_wilson_bound",
+      "file": "data/h6_negative_diagnostics.json",
+      "value": false
+    },
+    {
+      "bears_on": "H6",
+      "field": "risk_coverage.eval_gold.floor_reachable_with_wilson_bound",
+      "file": "data/h6_negative_diagnostics.json",
+      "value": true
+    },
+    {
+      "bears_on": "H6",
+      "field": "risk_coverage.all_gold_at_run_time.floor_reachable_with_wilson_bound",
+      "file": "data/h6_negative_diagnostics.json",
+      "value": true
+    },
+    {
+      "bears_on": "H6",
+      "field": "risk_coverage.teacher_holdout.floor_reachable_with_wilson_bound",
+      "file": "data/h6_negative_diagnostics.json",
+      "value": true
+    },
+    {
+      "bears_on": "H6",
+      "field": "oracle_ordering.calibration_gold.reaches_target_coverage",
+      "file": "data/h6_negative_diagnostics.json",
+      "value": true
+    },
+    {
+      "bears_on": "H6",
+      "field": "oracle_ordering.all_gold_at_run_time.reaches_target_coverage",
+      "file": "data/h6_negative_diagnostics.json",
+      "value": true
+    },
+    {
+      "bears_on": "H6",
+      "field": "all_labels_run.meets_floor_on_eval",
+      "file": "data/h6_all_labels_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "H6",
+      "field": "all_labels_run.meets_target_coverage_on_eval",
+      "file": "data/h6_all_labels_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "H6",
+      "field": "first_batch_calibration_added_batch_evaluation.meets_floor_on_eval",
+      "file": "data/h6_all_labels_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "H6",
+      "field": "first_batch_calibration_added_batch_evaluation.meets_target_coverage_on_eval",
+      "file": "data/h6_all_labels_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "H6",
+      "field": "risk_coverage.all_labels_calibration_half.floor_reachable_with_wilson_bound",
+      "file": "data/h6_all_labels_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "H6",
+      "field": "risk_coverage.all_labels_evaluation_half.floor_reachable_with_wilson_bound",
+      "file": "data/h6_all_labels_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "H6",
+      "field": "risk_coverage.all_labels.floor_reachable_with_wilson_bound",
+      "file": "data/h6_all_labels_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "H6",
+      "field": "risk_coverage.first_batch.floor_reachable_with_wilson_bound",
+      "file": "data/h6_all_labels_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "H6",
+      "field": "risk_coverage.added_batch.floor_reachable_with_wilson_bound",
+      "file": "data/h6_all_labels_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "H6",
+      "field": "oracle_ordering.all_labels_calibration_half.reaches_target_coverage",
+      "file": "data/h6_all_labels_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "H6",
+      "field": "oracle_ordering.all_labels.reaches_target_coverage",
+      "file": "data/h6_all_labels_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "H6",
+      "field": "h6_a8_baseline.teacher_fidelity_holdout.hand_count_ternary.beats_constant_baseline",
+      "file": "data/wave4_analysis.json",
+      "value": true
+    },
+    {
+      "bears_on": "H6",
+      "field": "h6_a8_baseline.teacher_fidelity_holdout.hand_ge1.beats_constant_baseline",
+      "file": "data/wave4_analysis.json",
+      "value": true
+    },
+    {
+      "bears_on": "H6",
+      "field": "h6_a8_baseline.human_gold_eval_split.hand_count_ternary.beats_constant_baseline",
+      "file": "data/wave4_analysis.json",
+      "value": true
+    },
+    {
+      "bears_on": "H6",
+      "field": "h6_a8_baseline.human_gold_eval_split.hand_ge1.beats_constant_baseline",
+      "file": "data/wave4_analysis.json",
+      "value": true
+    }
+  ],
+  "prose_scanned": [
+    "README.md",
+    "docs/WRITEUP.md",
+    "docs/HANDOFF.md",
+    "docs/MODEL_CARD.md",
+    "docs/EVALS_CARD.md",
+    "docs/DATASET_CARD.md",
+    "docs/blog-vernier.md",
+    "docs/methodology.md",
+    "paper/vernier.tex"
+  ],
   "registered": [
     {
       "evidence": [],
@@ -369,6 +846,79 @@
       }
     }
   ],
+  "registered_sections": [
+    {
+      "booleans": {
+        "active_manipulation_rate.within_2pp_tolerance": true,
+        "hand_eq2_rate.within_2pp_tolerance": false,
+        "hand_ge1_rate.within_2pp_tolerance": true
+      },
+      "canonical_json_sha256": "a2ffac7eff15af13042ebf0609f3f15637d428606d6dc5f400e6b7918a8eb749",
+      "file": "data/e2_full_n10000.json",
+      "name": "H1",
+      "path": "H1"
+    },
+    {
+      "booleans": {
+        "p0_variants_disagree": false
+      },
+      "canonical_json_sha256": "da1118c04a4f38bc6037a443fdb0855ad4fe85abb6e890906b6582bb45aaaeaa",
+      "file": "data/e2_full_n10000.json",
+      "name": "H1b",
+      "path": "H1b"
+    },
+    {
+      "booleans": {
+        "manipulation_spread_at_least_5pp": false,
+        "manipulation_spread_exceeds_hand_count_spread": true,
+        "p3_glove_moves_hand_count_by_at_least_2pp": false
+      },
+      "canonical_json_sha256": "3b9a9e14aea29038b0d5af645d4730685b4b092b08b007f027aa89e8965d104a",
+      "file": "data/e5_full_n2000.json",
+      "name": "H3",
+      "path": "H3"
+    },
+    {
+      "booleans": {
+        "holds": false
+      },
+      "canonical_json_sha256": "f23d7b13bbb18e24e197a08d8997bbd78478f515d6c342eef72fea23d74d9fe3",
+      "file": "data/wave4_analysis.json",
+      "name": "H4",
+      "path": "H4"
+    },
+    {
+      "booleans": {
+        "epic_kitchens_higher": true,
+        "holds": false
+      },
+      "canonical_json_sha256": "47a652c5e23662a09e4b5260106d258c2957e9cd7f35b0f97f736a0d77230021",
+      "file": "data/wave4_analysis.json",
+      "name": "H5",
+      "path": "H5"
+    },
+    {
+      "booleans": {},
+      "canonical_json_sha256": "e67078c97afd715247bcbbc83d31eedecc3b5f0595c32bca8a51ea3d18883b79",
+      "file": "data/wave4_analysis.json",
+      "name": "intra-rater gate",
+      "path": "intra_rater"
+    },
+    {
+      "booleans": {},
+      "canonical_json_sha256": "ac32dc693bb3bcaabc78c0b7714b32892dfd7444d737a45b61cc57ed66ab85b6",
+      "file": "data/wave4_analysis.json",
+      "name": "PPI prevalence",
+      "path": "ppi"
+    },
+    {
+      "booleans": {},
+      "canonical_json_sha256": "10b59d80d1ce5aaabe59bc1bd43b886cd2c2bdc355064eee790786bc86c5711f",
+      "file": "data/wave4_analysis.json",
+      "name": "H7",
+      "path": "H7_calibration"
+    }
+  ],
   "registered_sections_of_mixed_files": [
     {
       "file": "data/wave4_analysis.json",
@@ -386,6 +936,33 @@
         "holds": false
       }
     }
+  ],
+  "section_lock": "docs/REGISTERED-SECTIONS.sha256",
+  "surface_copies_of_registered_verdicts": [
+    {
+      "field": "holds",
+      "file": "space/public/data/stats.json",
+      "path": "agreement.h5.holds",
+      "section": "H5"
+    },
+    {
+      "field": "h2_holds",
+      "file": "space/public/data/stats.json",
+      "path": "h2.holds",
+      "section": "H2"
+    }
+  ],
+  "surfaces_scanned": [
+    "MEASUREMENT_CARD.json",
+    "docs/AVAILABILITY.json",
+    "docs/CI-RUNS.json",
+    "docs/HF-DATASET-LOAD.json",
+    "docs/HF-PUBLISH-PLAN.json",
+    "docs/HISTORY-WAIVER-CLEANUP.json",
+    "docs/PAPER-RC.json",
+    "docs/R2-REHEARSAL.json",
+    "space/public/data/frames.json",
+    "space/public/data/stats.json"
   ],
   "verdict_path_sources": [
     "scripts/distill_rung1.py",

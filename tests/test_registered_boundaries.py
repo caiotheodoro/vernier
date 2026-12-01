@@ -1,4 +1,4 @@
-"""`scripts/check_registered_boundaries.py` (D121): the committed tree passes, and each way a
+"""`scripts/check_registered_boundaries.py` (D121, D130): the committed tree passes, and each way a
 post-hoc diagnostic could change a registered verdict unseen is refused.
 
 Every mutation is made in a copy of the files the gate reads; the committed tree is not touched.
@@ -45,10 +45,12 @@ def _mirror(tmp: Path, tracked: list[str]) -> list[str]:
     wanted = [
         p for p in tracked
         if (p.startswith("data/") and not gate._is_frozen_data(p))
-        or p in (gate.CARD, gate.SPACE_STATS, gate.LOCK, gate.REPORT_JSON, gate.REPORT_MD, "Makefile")
+        or p in (gate.CARD, gate.SPACE_STATS, gate.LOCK, gate.SECTION_LOCK, gate.REPORT_JSON, gate.REPORT_MD, "Makefile")
+        or p in gate.PROSE_SURFACES
+        or p in gate.surface_files(tracked)
         or p.startswith(("scripts/", "src/vernier/", "cloud/"))
     ]
-    wanted += [p for p in (gate.LOCK, gate.REPORT_JSON, gate.REPORT_MD) if p not in wanted]
+    wanted += [p for p in (gate.LOCK, gate.SECTION_LOCK, gate.REPORT_JSON, gate.REPORT_MD) if p not in wanted]
     for rel in wanted:
         (tmp / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(_ROOT / rel, tmp / rel)
@@ -144,13 +146,71 @@ _MUTATIONS: list[Mutation] = [
     ("lock line deleted", lambda root: (root / gate.LOCK).write_text("".join(line for line in (root / gate.LOCK).read_text().splitlines(keepends=True) if _H6 not in line)), "registered, but has no line"),
 ]
 
+_W4 = "data/wave4_analysis.json"
+_US = "data/uncertainty_sensitivity.json"
+_H3S = "prompt_variants.sweep.H3_sensitivity"
+
+
+def _replace(rel: str, old: str, new: str) -> Callable[[Path], None]:
+    def apply(root: Path) -> None:
+        text = (root / rel).read_text()
+        assert old in text, (rel, old)
+        (root / rel).write_text(text.replace(old, new, 1))
+    return apply
+
+
+def _drop_lines(rel: str, needle: str) -> Callable[[Path], None]:
+    return lambda root: (root / rel).write_text(
+        "".join(line for line in (root / rel).read_text().splitlines(keepends=True) if needle not in line)
+    )
+
+
+# D130: what rules 1 to 6 let through. Each of these passed the gate as D121 left it.
+_MUTATIONS += [
+    ("h4 verdict flipped in the mixed file", _json(_W4, _set("H4.holds", True)), "data/wave4_analysis.json#H4: locked at"),
+    ("h5 error rate edited, verdict untouched", _json(_W4, _set("H5.egocentric.error_rate", 0.5)), "data/wave4_analysis.json#H5: locked at"),
+    ("h5 direction flipped", _json(_W4, _set("H5.epic_kitchens_higher", False)), "data/wave4_analysis.json#H5: locked at"),
+    ("intra-rater statistic edited", _json(_W4, _set("intra_rater.hand_count.ac1", 0.99)), "data/wave4_analysis.json#intra_rater: locked at"),
+    ("ppi estimate edited", _json(_W4, lambda p: p["ppi"].update(extra=1)), "data/wave4_analysis.json#ppi: locked at"),
+    ("h7 calibration edited", _json(_W4, _set("H7_calibration.hand_count.ece", 0.0)), "data/wave4_analysis.json#H7_calibration: locked at"),
+    ("registered section removed", _json(_W4, lambda p: p.pop("H4")), "registered section `H4` (H4) is missing"),
+    ("section lock line deleted", _drop_lines(gate.SECTION_LOCK, "wave4_analysis.json#H5"), "a registered section, but has no line"),
+    ("section lock deleted", lambda root: (root / gate.SECTION_LOCK).unlink(), "docs/REGISTERED-SECTIONS.sha256 is missing"),
+    ("copy of an H3 boolean altered", _json(_US, _set(f"{_H3S}.committed_manipulation_spread_at_least_5pp", True)), "the registered H3 record says False"),
+    ("copy of an H3 boolean dropped", _json(_US, lambda p: p["prompt_variants"]["sweep"]["H3_sensitivity"].pop("committed_p3_glove_moves_hand_count_by_at_least_2pp")), "declared copy `prompt_variants.sweep.H3_sensitivity.committed_p3_glove"),
+    ("post-hoc file restates an H3 boolean", _json("data/cluster_posthoc.json", _set("rerun.manipulation_spread_at_least_5pp", True)), "carries a registered record's verdict key"),
+    ("post-hoc file restates an H1 boolean", _json("data/margin_exploratory.json", _set("rerun.within_2pp_tolerance", True)), "carries a registered record's verdict key"),
+    ("the 100K check disagrees with H1 unacknowledged", _json("data/e2_100k_eval.json", _set("published_comparison.hand_eq2_rate.within_2pp_tolerance", True)), "no decision acknowledges it in ACKNOWLEDGED_BOOLEAN_DIVERGENCES"),
+    ("the 100K check disagrees with H1b unacknowledged", _json("data/e2_100k_eval.json", _set("prompt_variant_comparison.p0_variants_disagree", True)), "no decision acknowledges it in ACKNOWLEDGED_BOOLEAN_DIVERGENCES"),
+    ("acknowledged direction divergence gone", _json(_W4, _set("vendor_agreement_and_h5.H5.epic_kitchens_higher", True)), "it no longer does; remove the acknowledgement"),
+    ("verdict under a new boolean name", _json("data/cluster_posthoc.json", _set("rerun.h2_supported", True)), "is under a key not listed in KNOWN_BOOLEANS"),
+    ("verdict under a new boolean name in a list", _json("data/net_overcall_posthoc.json", lambda p: p.update(runs=[{"h4_confirmed": True}])), "boolean `runs[0].h4_confirmed` is under a key not listed"),
+    ("a diagnostic flips", _json(_US, _set("clustering.arms.S10k-U.tasks.hand_ge1.worker_deff_reaches_h2_threshold_any_estimator", True)), "__report__"),
+    ("space says H5 holds", _json(gate.SPACE_STATS, _set("agreement.h5.holds", True)), "`agreement.h5.holds` is True; the registered H5 record says False"),
+    ("space drops its H5 verdict", _json(gate.SPACE_STATS, lambda p: p["agreement"]["h5"].pop("holds")), "declared copy `agreement.h5.holds` of a registered verdict is missing"),
+    ("space gains an undeclared verdict", _json(gate.SPACE_STATS, _set("h6.holds", True)), "verdict-shaped boolean `h6.holds` is not declared in SURFACE_COPIES"),
+    ("space gains an H3 verdict", _json(gate.SPACE_STATS, _set("prompt_sweep.manipulation_spread_at_least_5pp", True)), "is not declared in SURFACE_COPIES"),
+    ("space shows a post-hoc diagnostic", _json(gate.SPACE_STATS, _set("h6.floor_reachable_with_wilson_bound", True)), "is a post-hoc diagnostic boolean on a surface"),
+    ("card gains a diagnostic boolean", _json(gate.CARD, _set("extra.meets_floor_on_eval", True)), "MEASUREMENT_CARD.json: `extra.meets_floor_on_eval` is a post-hoc diagnostic"),
+    ("a docs snapshot gains a verdict", _json("docs/PAPER-RC.json", _set("candidate.holds", True)), "docs/PAPER-RC.json: verdict-shaped boolean"),
+    ("readme says H6 holds", _append("README.md", "\nOn all 153 labels H6 holds.\n"), "README.md:"),
+    ("writeup says H2 is confirmed", _append("docs/WRITEUP.md", "\nH2 (the factor of two) is confirmed.\n"), "docs/WRITEUP.md:"),
+    ("paper says H5 was supported", _append("paper/vernier.tex", "\nH5 was supported.\n"), "paper/vernier.tex:"),
+    ("handoff says H4 passes", _append("docs/HANDOFF.md", "\nH4 passes.\n"), "docs/HANDOFF.md:"),
+]
+
 
 @pytest.mark.parametrize("mutation", _MUTATIONS, ids=[m[0] for m in _MUTATIONS])
 def test_each_mutation_is_refused(tmp_path: Path, tracked: list[str], mutation: Mutation) -> None:
     _name, apply, expected = mutation
     mirrored = _mirror(tmp_path, tracked)
     apply(tmp_path)
-    findings = _findings(tmp_path, mirrored)
+    payload, findings = gate.audit(tmp_path, mirrored)
+    if expected == "__report__":  # not a finding: the committed report stops being a fresh run
+        assert findings == []
+        assert gate.render_md(payload) != (tmp_path / gate.REPORT_MD).read_text()
+        assert gate.render_json(payload) != (tmp_path / gate.REPORT_JSON).read_text()
+        return
     assert any(expected in finding for finding in findings), findings
 
 
@@ -171,6 +231,84 @@ def test_write_adds_a_line_but_never_replaces_one(tmp_path: Path, tracked: list[
     (tmp_path / gate.LOCK).write_text("".join(line for line in before.splitlines(keepends=True) if "e5_full" not in line))
     assert gate.write_lock(tmp_path) == 1
     assert (tmp_path / gate.LOCK).read_text() == before
+
+
+def test_write_adds_a_section_line_but_never_replaces_one(tmp_path: Path, tracked: list[str]) -> None:
+    mirrored = _mirror(tmp_path, tracked)
+    before = (tmp_path / gate.SECTION_LOCK).read_text()
+    _edit(tmp_path, _W4, _set("H4.holds", True))
+    assert gate.write_section_lock(tmp_path) == 0
+    assert (tmp_path / gate.SECTION_LOCK).read_text() == before
+    assert any("wave4_analysis.json#H4: locked at" in f for f in _findings(tmp_path, mirrored))
+    _drop_lines(gate.SECTION_LOCK, "e5_full")(tmp_path)
+    assert gate.write_section_lock(tmp_path) == 1
+    assert (tmp_path / gate.SECTION_LOCK).read_text() == before
+
+
+def test_the_section_lock_is_the_canonical_json_digest_and_ignores_formatting(tmp_path: Path, tracked: list[str]) -> None:
+    import hashlib
+
+    lock = gate.read_section_lock(_ROOT / gate.SECTION_LOCK)
+    assert set(lock) == {f"{s.file}#{s.path}" for s in gate.REGISTERED_SECTIONS}
+    for section in gate.REGISTERED_SECTIONS:
+        content = json.loads((_ROOT / section.file).read_text())
+        for part in section.path.split("."):
+            content = content[part]
+        canonical = json.dumps(content, sort_keys=True, separators=(",", ":")).encode()
+        assert lock[f"{section.file}#{section.path}"] == hashlib.sha256(canonical).hexdigest()
+    # Adding a post-hoc section beside the registered ones, or re-indenting, moves no digest.
+    mirrored = _mirror(tmp_path, tracked)
+    payload = json.loads((tmp_path / _W4).read_text())
+    payload["a_later_post_hoc_section"] = {"status": "post_hoc", "n": 1}
+    (tmp_path / _W4).write_text(json.dumps(payload, indent=4, sort_keys=True))
+    assert not any("locked at" in f for f in _findings(tmp_path, mirrored))
+
+
+def test_base_check_refuses_a_changed_section_even_with_a_rewritten_section_lock(tmp_path: Path, tracked: list[str]) -> None:
+    _mirror(tmp_path, tracked)
+    _git(tmp_path, "init", "-q")
+    _git(tmp_path, "add", "-A")
+    _git(tmp_path, "commit", "-q", "-m", "base")
+    _git(tmp_path, "tag", "base")
+    _edit(tmp_path, _W4, _set("H5.holds", True))
+    name = f"{_W4}#H5"
+    digest = gate.section_digest(json.loads((tmp_path / _W4).read_text())["H5"])
+    lock = tmp_path / gate.SECTION_LOCK
+    lock.write_text("".join(
+        f"{digest}  {name}\n" if line.endswith(f"  {name}\n") else line
+        for line in lock.read_text().splitlines(keepends=True)
+    ))
+    _git(tmp_path, "commit", "-qam", "flip H5 and rewrite the section lock")
+    sections = gate.registered_sections(tmp_path, [])
+    assert gate.check_section_lock(tmp_path, sections)[0] == []  # the work-tree check alone is satisfied
+    findings = gate.check_against_base(tmp_path, "base")
+    assert any(f.startswith(f"{gate.SECTION_LOCK}: line removed or rewritten since base") for f in findings), findings
+
+
+@pytest.mark.parametrize(
+    "sentence",
+    [
+        "H6 does not hold.",
+        "If the second rater agrees, H4 holds on both tasks.",
+        "Whether H2 holds is decided by the registered records.",
+        "The run would show that H6 holds only at a lower floor.",
+        "H60 holds.",
+        "The registered verdict is unchanged (H6 does not hold): on all labels the floor is reached.",
+    ],
+)
+def test_prose_rule_lets_negations_conditions_and_other_names_through(tmp_path: Path, tracked: list[str], sentence: str) -> None:
+    mirrored = _mirror(tmp_path, tracked)
+    _append("README.md", f"\n\n{sentence}\n")(tmp_path)
+    assert _findings(tmp_path, mirrored) == []
+
+
+def test_every_registered_boolean_is_reported_and_none_is_called_bookkeeping() -> None:
+    payload, _ = gate.audit(_ROOT, _tracked())
+    stated = {s["name"]: s["booleans"] for s in payload["registered_sections"]}
+    assert stated["H1"] and stated["H1b"] and stated["H3"] and stated["H4"] and stated["H5"]
+    keys = {path.rpartition(".")[2] for booleans in stated.values() for path in booleans}
+    assert not keys & set(gate.KNOWN_BOOLEANS)
+    assert not keys & gate.SECTION_BOOKKEEPING
 
 
 def _git(root: Path, *args: str) -> None:
@@ -234,7 +372,7 @@ def test_the_gate_is_the_last_step_of_validate_and_in_the_ci_freeze_step() -> No
 
 
 def _copy_repository(tmp: Path, tracked: list[str]) -> None:
-    for rel in [*tracked, gate.LOCK, gate.REPORT_JSON, gate.REPORT_MD]:
+    for rel in [*tracked, gate.LOCK, gate.SECTION_LOCK, gate.REPORT_JSON, gate.REPORT_MD]:
         if rel.startswith(("space/public/thumbs", "space/src", "docs/upstream", ".github")):
             continue
         (tmp / rel).parent.mkdir(parents=True, exist_ok=True)

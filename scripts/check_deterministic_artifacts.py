@@ -104,7 +104,10 @@ GENERATORS: tuple[Generator, ...] = (
     Generator(
         "registered-boundaries",
         ("scripts/check_registered_boundaries.py", "--write"),
-        ("docs/REGISTERED-BOUNDARIES.json", "docs/REGISTERED-BOUNDARIES.md", "docs/REGISTERED-RECORDS.sha256"),
+        (
+            "docs/REGISTERED-BOUNDARIES.json", "docs/REGISTERED-BOUNDARIES.md", "docs/REGISTERED-RECORDS.sha256",
+            "docs/REGISTERED-SECTIONS.sha256",
+        ),
     ),
     # The registered H2 records, recomputed offline from the committed judge responses and the
     # frozen membership files (D121). B = 10,000 cluster resamples of ~10,000 frames per task:
