@@ -292,7 +292,7 @@ every gold design effect the project has committed, and none is committed for Eg
 open: the path is one line through a two-parameter family; rater error; Ego4D's clustering; no
 corrected interval.
 
-**The third answer was attacked in turn (D143, rebuilt as D151).** D133 named three things it left open and
+**The third answer was attacked in turn (D143, rebuilt as D155).** D133 named three things it left open and
 `data/ppi_coverage_surface_posthoc.json` (`make ppi-coverage-surface`) commits a figure for each.
 Moving the two judge rows separately finds populations in which the printed interval covers far
 less than anywhere on D133's path, in most cells; they pair missed positives where the judge
@@ -310,7 +310,7 @@ nobody has measured. The figures are in the file's `summary`. Still open: the su
 with its minima at the edge; rater error is assumed, not measured, until a second rater labels;
 Ego4D's clustering; no corrected interval.
 
-**And the attack's own file broke first (D150, D151).** D143's file did not regenerate on a
+**And the attack's own file broke first (D150, D155).** D143's file did not regenerate on a
 second GitHub runner and was withdrawn. The cause found on one machine
 (`docs/observations/ppi-surface/kernel-experiment.json`): the exact test's worst-case common
 rate is tied on paper with its mirror image, and D143 let a numeric library's last digit pick

@@ -1,4 +1,4 @@
-"""Tests for `scripts/ppi_coverage_surface_posthoc.py` (D143, rebuilt as D151: three attacks on D133's profile)."""
+"""Tests for `scripts/ppi_coverage_surface_posthoc.py` (D143, rebuilt as D155: three attacks on D133's profile)."""
 
 from __future__ import annotations
 
@@ -297,7 +297,7 @@ def test_exact_block_reproduces_d119_at_independence_and_reads_the_tipping_point
 
 def test_artifact_is_labelled_post_hoc_and_carries_no_verdict(artifact: dict[str, Any]) -> None:
     assert artifact["status"] == "post_hoc"
-    assert artifact["decision"] == "D151"
+    assert artifact["decision"] == "D155"
 
     def keys(value: Any) -> set[str]:
         if isinstance(value, dict):

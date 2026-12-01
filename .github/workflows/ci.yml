@@ -53,7 +53,7 @@ jobs:
   validate:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
-    # D151: the deterministic-artifact gate inside `make validate` keeps what it regenerated when
+    # D155: the deterministic-artifact gate inside `make validate` keeps what it regenerated when
     # it refuses, under the directory the last step uploads. Without this a refusal there left
     # only the size of the difference in the log (D150). It changes no verdict.
     env:

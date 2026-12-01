@@ -1,5 +1,5 @@
 """A controlled experiment on one machine: which library settings move
-`data/ppi_coverage_surface_posthoc.json`, under D143's rule and under D151's (`docs/DECISIONS.md` D151).
+`data/ppi_coverage_surface_posthoc.json`, under D143's rule and under D155's (`docs/DECISIONS.md` D155).
 
 D150 withdrew D143's file because `make check-deterministic` refused it on a second GitHub
 runner: 14 floats of 14729 differed, the largest by 0.26, and nothing else. That run stopped
@@ -12,14 +12,14 @@ Each condition computes the exact-test block twice:
 
 - `d143_rule`: D143's code, kept here verbatim for this purpose only (`scipy` pmfs, a BLAS
   product, the first strict maximum over the common rate);
-- `d151_rule`: the generator as it stands (`scripts/ppi_coverage_surface_posthoc.py`).
+- `d155_rule`: the generator as it stands (`scripts/ppi_coverage_surface_posthoc.py`).
 
 and, with `--full`, the whole file as the generator would write it. The parent compares every
 condition with the first, leaf by leaf, after the same rounding the file gets.
 
 A machine can only select kernels its CPU can run, so a CPU without AVX-512 cannot run the
 SkylakeX kernels a GitHub runner may select. `tests/test_ppi_surface_crossmachine.py` repeats
-the `d151_rule` half on whatever CPU runs the tests, so every CI run is one more machine.
+the `d155_rule` half on whatever CPU runs the tests, so every CI run is one more machine.
 
 Not a gate: nothing reads its output for a verdict. `--out` writes the report;
 `tests/test_ppi_surface_crossmachine.py` reads the committed one.
@@ -209,11 +209,11 @@ def child(full: bool) -> dict[str, Any]:
     d143, margins = _d143_block()
     d119 = json.loads(surf._D119_PATH.read_text())
     d133 = json.loads(surf._D133_PATH.read_text())
-    d151 = surf._exact_overdispersed(d119, d133)
+    d155 = surf._exact_overdispersed(d119, d133)
     out: dict[str, Any] = {
         "blas_loaded": blas,
         "d143_rule": {"sha256": _digest(d143), "margins": canonicalise(margins), "block": canonicalise(d143)},
-        "d151_rule": {"sha256": _digest(d151), "block": canonicalise(d151)},
+        "d155_rule": {"sha256": _digest(d155), "block": canonicalise(d155)},
     }
     if full:
         out["full_artifact_sha256"] = hashlib.sha256(surf.render(surf.build()).encode()).hexdigest()
@@ -302,7 +302,7 @@ def d143_committed_block() -> dict[str, Any] | None:
 
 
 def _d143_rows(block: dict[str, Any]) -> dict[str, Any]:
-    """The part of an exact block D143's rule decided: the per-test rows, without D151's added key."""
+    """The part of an exact block D143's rule decided: the per-test rows, without D155's added key."""
     return {
         variant: {"by_design_effect": [
             {"design_effect": row["design_effect"],
@@ -328,7 +328,7 @@ def experiment(names: list[str], full: bool, jobs: int) -> dict[str, Any]:
             out[name] = {**row, "error": r.get("error", "the reference condition failed")}
             continue
         row["blas_loaded"] = r["blas_loaded"]
-        for rule in ("d143_rule", "d151_rule"):
+        for rule in ("d143_rule", "d155_rule"):
             diff = difference(reference[rule]["block"], r[rule]["block"])
             row[rule] = {
                 "sha256": r[rule]["sha256"],
@@ -339,7 +339,7 @@ def experiment(names: list[str], full: bool, jobs: int) -> dict[str, Any]:
         if committed_d143 is not None:
             row["d143_rule"]["difference_from_the_file_d143_committed"] = difference(_d143_rows(committed_d143), r["d143_rule"]["block"])
         if committed_now is not None:
-            row["d151_rule"]["equals_committed_artifact_block"] = r["d151_rule"]["block"] == committed_now["exact_overdispersed"]
+            row["d155_rule"]["equals_committed_artifact_block"] = r["d155_rule"]["block"] == committed_now["exact_overdispersed"]
         if full:
             row["full_artifact_sha256"] = r["full_artifact_sha256"]
             row["full_artifact_identical_to_first_condition"] = r["full_artifact_sha256"] == reference["full_artifact_sha256"]
@@ -351,9 +351,9 @@ def experiment(names: list[str], full: bool, jobs: int) -> dict[str, Any]:
         "what": (
             "One machine, the same inputs and library versions; each condition is a fresh process with the named "
             "environment variables added. The exact-test block of data/ppi_coverage_surface_posthoc.json is computed "
-            "under D143's rule (scipy pmfs, a BLAS product, first strict maximum) and under D151's (the generator as "
+            "under D143's rule (scipy pmfs, a BLAS product, first strict maximum) and under D155's (the generator as "
             "committed), rounded as the file is, and compared with the first condition leaf by leaf. "
-            "scripts/ppi_surface_kernel_experiment.py, D151. Not a gate."
+            "scripts/ppi_surface_kernel_experiment.py, D155. Not a gate."
         ),
         "observed_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "environment": environment(),
@@ -373,7 +373,7 @@ def experiment(names: list[str], full: bool, jobs: int) -> dict[str, Any]:
             "d143_rule_every_difference_is_a_rate_and_its_mirror": all(
                 r["d143_rule"]["difference_from_first_condition"]["every_differing_pair_is_a_rate_and_its_mirror"] is not False for r in ok
             ),
-            "d151_rule_distinct_outputs": len({r["d151_rule"]["sha256"] for r in ok}),
+            "d155_rule_distinct_outputs": len({r["d155_rule"]["sha256"] for r in ok}),
             "full_artifact_distinct_outputs": len({r["full_artifact_sha256"] for r in ok}) if full else None,
         },
         "conditions": out,

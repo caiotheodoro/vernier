@@ -1,5 +1,5 @@
 {
- "what": "One machine, the same inputs and library versions; each condition is a fresh process with the named environment variables added. The exact-test block of data/ppi_coverage_surface_posthoc.json is computed under D143's rule (scipy pmfs, a BLAS product, first strict maximum) and under D151's (the generator as committed), rounded as the file is, and compared with the first condition leaf by leaf. scripts/ppi_surface_kernel_experiment.py, D151. Not a gate.",
+ "what": "One machine, the same inputs and library versions; each condition is a fresh process with the named environment variables added. The exact-test block of data/ppi_coverage_surface_posthoc.json is computed under D143's rule (scipy pmfs, a BLAS product, first strict maximum) and under D155's (the generator as committed), rounded as the file is, and compared with the first condition leaf by leaf. scripts/ppi_surface_kernel_experiment.py, D155. Not a gate.",
  "observed_at": "2026-12-01T11:27:36Z",
  "environment": {
   "platform": "Linux-6.8.0-1060-aws-x86_64-with-glibc2.35",
@@ -52,7 +52,7 @@
   "d143_rule_largest_float_difference": 0.24,
   "d143_rule_most_floats_differing": 15,
   "d143_rule_every_difference_is_a_rate_and_its_mirror": true,
-  "d151_rule_distinct_outputs": 1,
+  "d155_rule_distinct_outputs": 1,
   "full_artifact_distinct_outputs": 1
  },
  "conditions": {
@@ -106,7 +106,7 @@
      "differing": []
     }
    },
-   "d151_rule": {
+   "d155_rule": {
     "sha256": "b3da4ac7f6a35b4cbcf5204657d4f2b6a74d459453cc12a5b7bdb3e9a9fdacc1",
     "identical_to_first_condition": true,
     "difference_from_first_condition": {
@@ -175,7 +175,7 @@
      "differing": []
     }
    },
-   "d151_rule": {
+   "d155_rule": {
     "sha256": "b3da4ac7f6a35b4cbcf5204657d4f2b6a74d459453cc12a5b7bdb3e9a9fdacc1",
     "identical_to_first_condition": true,
     "difference_from_first_condition": {
@@ -247,7 +247,7 @@
      "differing": []
     }
    },
-   "d151_rule": {
+   "d155_rule": {
     "sha256": "b3da4ac7f6a35b4cbcf5204657d4f2b6a74d459453cc12a5b7bdb3e9a9fdacc1",
     "identical_to_first_condition": true,
     "difference_from_first_condition": {
@@ -319,7 +319,7 @@
      "differing": []
     }
    },
-   "d151_rule": {
+   "d155_rule": {
     "sha256": "b3da4ac7f6a35b4cbcf5204657d4f2b6a74d459453cc12a5b7bdb3e9a9fdacc1",
     "identical_to_first_condition": true,
     "difference_from_first_condition": {
@@ -506,7 +506,7 @@
      ]
     }
    },
-   "d151_rule": {
+   "d155_rule": {
     "sha256": "b3da4ac7f6a35b4cbcf5204657d4f2b6a74d459453cc12a5b7bdb3e9a9fdacc1",
     "identical_to_first_condition": true,
     "difference_from_first_condition": {
@@ -733,7 +733,7 @@
      ]
     }
    },
-   "d151_rule": {
+   "d155_rule": {
     "sha256": "b3da4ac7f6a35b4cbcf5204657d4f2b6a74d459453cc12a5b7bdb3e9a9fdacc1",
     "identical_to_first_condition": true,
     "difference_from_first_condition": {
@@ -804,7 +804,7 @@
      "differing": []
     }
    },
-   "d151_rule": {
+   "d155_rule": {
     "sha256": "b3da4ac7f6a35b4cbcf5204657d4f2b6a74d459453cc12a5b7bdb3e9a9fdacc1",
     "identical_to_first_condition": true,
     "difference_from_first_condition": {
@@ -875,7 +875,7 @@
      "differing": []
     }
    },
-   "d151_rule": {
+   "d155_rule": {
     "sha256": "b3da4ac7f6a35b4cbcf5204657d4f2b6a74d459453cc12a5b7bdb3e9a9fdacc1",
     "identical_to_first_condition": true,
     "difference_from_first_condition": {
@@ -946,7 +946,7 @@
      "differing": []
     }
    },
-   "d151_rule": {
+   "d155_rule": {
     "sha256": "b3da4ac7f6a35b4cbcf5204657d4f2b6a74d459453cc12a5b7bdb3e9a9fdacc1",
     "identical_to_first_condition": true,
     "difference_from_first_condition": {
@@ -1136,7 +1136,7 @@
      ]
     }
    },
-   "d151_rule": {
+   "d155_rule": {
     "sha256": "b3da4ac7f6a35b4cbcf5204657d4f2b6a74d459453cc12a5b7bdb3e9a9fdacc1",
     "identical_to_first_condition": true,
     "difference_from_first_condition": {

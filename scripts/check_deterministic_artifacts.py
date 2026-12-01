@@ -83,7 +83,7 @@ GENERATORS: tuple[Generator, ...] = (
     Generator("ppi-coverage", ("scripts/ppi_coverage_posthoc.py",), ("data/ppi_coverage_posthoc.json",)),
     # D133: reads the artifact above, so it runs after it.
     Generator("ppi-coverage-profile", ("scripts/ppi_coverage_profile_posthoc.py",), ("data/ppi_coverage_profile_posthoc.json",)),
-    # D151 (first written as D143, withdrawn by D150): reads both artifacts above, so it runs after
+    # D155 (first written as D143, withdrawn by D150): reads both artifacts above, so it runs after
     # them. Byte for byte, with no tolerance: its exact block is built from operations IEEE 754
     # fixes, and its simulated blocks are the code of the two generators above.
     Generator("ppi-coverage-surface", ("scripts/ppi_coverage_surface_posthoc.py",), ("data/ppi_coverage_surface_posthoc.json",)),
@@ -419,7 +419,7 @@ def main(argv: list[str] | None = None) -> int:
         ),
     )
     args = parser.parse_args(argv)
-    # D151: `make validate` runs this gate with no arguments, and in CI it runs before the step
+    # D155: `make validate` runs this gate with no arguments, and in CI it runs before the step
     # that passes `--keep-drift`. A refusal there used to end the job with the size of the drift
     # in the log and the regenerated values nowhere (D150). The workflow sets this variable for
     # the whole job, so the first refusal already leaves its evidence where the upload finds it.

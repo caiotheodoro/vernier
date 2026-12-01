@@ -24,7 +24,7 @@ data/*
 # docs/DECISIONS.md D133: D119's coverage along the whole bound path, with clustered gold frames,
 # and its exact test under a common design effect (seeded, post hoc).
 !data/ppi_coverage_profile_posthoc.json
-# docs/DECISIONS.md D143, rebuilt as D151: D133's coverage over the two-row surface, under rater
+# docs/DECISIONS.md D143, rebuilt as D155: D133's coverage over the two-row surface, under rater
 # error, and its exact test with overdispersed counts and no rounding (seeded, post hoc).
 !data/ppi_coverage_surface_posthoc.json
 !data/rung1_distillation.json

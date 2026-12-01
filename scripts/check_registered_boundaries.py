@@ -165,7 +165,7 @@ DERIVED: tuple[Derived, ...] = (
         ("status", "post_hoc"),
     ),
     Derived(
-        "data/ppi_coverage_surface_posthoc.json", "post_hoc", "D151", "scripts/ppi_coverage_surface_posthoc.py",
+        "data/ppi_coverage_surface_posthoc.json", "post_hoc", "D155", "scripts/ppi_coverage_surface_posthoc.py",
         ("status", "post_hoc"),
     ),
     Derived("data/margin_exploratory.json", "post_hoc", "D079", "scripts/margin_analysis.py", ("estimand", "exploratory")),
@@ -341,7 +341,7 @@ KNOWN_BOOLEANS: dict[str, str] = {
     "trace_to_source_video": "", "worker_clustered_interval": "", "authenticated": "",
     "has_frame_id": "", "in_org_listing": "", "pin_is_head": "", "status_equals_control": "",
     "gated": "",
-    # data/ppi_coverage_surface_posthoc.json (D143, D151): where on the grid a cell's lowest simulated
+    # data/ppi_coverage_surface_posthoc.json (D143, D155): where on the grid a cell's lowest simulated
     # coverage lies. They describe the grid, not a hypothesis.
     "surface_min_rows_differ": "", "surface_min_on_grid_edge": "",
     # D133's artifact against D119's: one post-hoc simulation compared with another's minimum.

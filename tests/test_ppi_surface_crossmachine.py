@@ -1,4 +1,4 @@
-"""D151: `data/ppi_coverage_surface_posthoc.json` does not depend on the machine that writes it.
+"""D155: `data/ppi_coverage_surface_posthoc.json` does not depend on the machine that writes it.
 
 D150 withdrew D143's file after one GitHub runner regenerated it differently. Three kinds of
 check here: the arithmetic of the exact block against `scipy` (same numbers, different route);
@@ -75,10 +75,10 @@ def test_tail_probability_is_the_bilinear_form() -> None:
 
 
 def test_the_exact_block_uses_no_blas_and_no_transcendental() -> None:
-    """The code between the D151 comment and the build section (comments and docstrings aside)
+    """The code between the D155 comment and the build section (comments and docstrings aside)
     calls nothing whose rounding or order of operations a library chooses."""
     source = (_ROOT / "scripts" / "ppi_coverage_surface_posthoc.py").read_text()
-    block = source[source.index("# How this block is computed (D151)"):source.index("# ── build ─")]
+    block = source[source.index("# How this block is computed (D155)"):source.index("# ── build ─")]
     tree = ast.parse(block)
     assert not [n for n in ast.walk(tree) if isinstance(n, ast.MatMult)]
     called = {ast.unparse(n.func) for n in ast.walk(tree) if isinstance(n, ast.Call)}
@@ -156,7 +156,7 @@ def test_every_tie_set_in_the_artifact_is_mirror_symmetric_and_led_by_its_smalle
 # ── the committed experiment ─────────────────────────────────────────────────────────────────
 
 
-def test_committed_experiment_shows_d143s_rule_moving_and_d151s_not(report: dict[str, Any]) -> None:
+def test_committed_experiment_shows_d143s_rule_moving_and_d155s_not(report: dict[str, Any]) -> None:
     summary = report["summary"]
     assert summary["n_conditions_failed"] == 0
     assert summary["n_conditions"] >= 6
@@ -167,12 +167,12 @@ def test_committed_experiment_shows_d143s_rule_moving_and_d151s_not(report: dict
     assert {report["conditions"][n]["varies"] for n in summary["d143_rule_conditions_differing_from_first"]} <= {
         "blas_kernel", "blas_kernel+numpy_dispatch+threads"
     }
-    # D151's rule: one output, the committed one, whole file included
-    assert summary["d151_rule_distinct_outputs"] == 1
+    # D155's rule: one output, the committed one, whole file included
+    assert summary["d155_rule_distinct_outputs"] == 1
     assert report["full_artifact_built_per_condition"] is True
     assert summary["full_artifact_distinct_outputs"] == 1
     for name, row in report["conditions"].items():
-        assert row["d151_rule"]["equals_committed_artifact_block"] is True, name
+        assert row["d155_rule"]["equals_committed_artifact_block"] is True, name
         assert row["full_artifact_equals_committed"] is True, name
         assert row["d143_rule"]["margins"]["largest_gap_to_the_mirror_rate"] < surf.TIE_CLEAR_BELOW, name
         assert row["d143_rule"]["margins"]["smallest_gap_to_any_other_rate"] > surf.TIE_CLEAR_ABOVE, name

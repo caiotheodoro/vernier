@@ -143,10 +143,10 @@ ppi-coverage: ## Post hoc (D113, D119): simulated coverage of the nominal 95% PP
 ppi-coverage-profile: ## Post hoc (D133): D119's coverage along the whole Clopper-Pearson bound path, with clustered gold frames, and its exact test under a common design effect. Run after `make ppi-coverage`.
 	python3 scripts/ppi_coverage_profile_posthoc.py
 
-ppi-coverage-surface: ## Post hoc (D143, rebuilt as D151): D133's coverage over the two-row surface of bound populations, the interval's coverage of the truth under rater error, and D119's exact test with overdispersed counts and no rounding. Run after `make ppi-coverage-profile`.
+ppi-coverage-surface: ## Post hoc (D143, rebuilt as D155): D133's coverage over the two-row surface of bound populations, the interval's coverage of the truth under rater error, and D119's exact test with overdispersed counts and no rounding. Run after `make ppi-coverage-profile`.
 	python3 scripts/ppi_coverage_surface_posthoc.py
 
-ppi-surface-kernel-experiment: ## Not a gate (D151): the exact block of the file above under D143's rule and D151's, across the BLAS kernels, numpy dispatch and thread counts this CPU offers. FULL=1 also builds the whole file per condition.
+ppi-surface-kernel-experiment: ## Not a gate (D155): the exact block of the file above under D143's rule and D155's, across the BLAS kernels, numpy dispatch and thread counts this CPU offers. FULL=1 also builds the whole file per condition.
 	python3 scripts/ppi_surface_kernel_experiment.py $(if $(FULL),--full,) --out docs/observations/ppi-surface/kernel-experiment.json
 
 coverage-caveat: ## D120: rewrite the PPI++ coverage caveat in README, WRITEUP, the blog draft and HANDOFF from data/ppi_coverage_posthoc.json. Run after `make ppi-coverage`.

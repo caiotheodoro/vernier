@@ -1,7 +1,7 @@
-"""Three attacks on D133's profile, each left open in D133's own text. (D143, rebuilt as D151; post hoc)
+"""Three attacks on D133's profile, each left open in D133's own text. (D143, rebuilt as D155; post hoc)
 
 D143 first wrote this file; D150 withdrew it because it did not regenerate on a second GitHub
-runner. D151 found the cause (an exact tie between a common rate and its mirror image, broken by
+runner. D155 found the cause (an exact tie between a common rate and its mirror image, broken by
 the last digit of a BLAS product), rebuilt the third block so that no figure in it depends on
 the machine, and wrote the file again. The first two blocks are D143's code unchanged.
 
@@ -504,7 +504,7 @@ def _rater_error(tables: dict[str, Any], d119: dict[str, Any], replicates: int, 
 # ── 3. the exact test with overdispersed counts, no rounding ─────────────────────────────────
 
 
-# How this block is computed (D151). D143's version of it took its probabilities from scipy and
+# How this block is computed (D155). D143's version of it took its probabilities from scipy and
 # summed them with a BLAS product, then kept the first strict maximum over the common rate. The
 # probability is the same at a rate `r` and at `1 - r` (mirror both counts and Fisher's table is
 # unchanged), so two grid rates tie exactly on paper and differ in the last digit or not at all
@@ -534,7 +534,7 @@ def _refuse_if_ambiguous(relative_gaps: Floats, what: str) -> None:
     if bool(band.any()):
         raise SystemExit(
             f"{what}: a relative gap of {float(relative_gaps[band].min())!r} is between {TIE_CLEAR_BELOW:g} "
-            f"(a tie) and {TIE_CLEAR_ABOVE:g} (clear of one); refusing to choose on it (D151)"
+            f"(a tie) and {TIE_CLEAR_ABOVE:g} (clear of one); refusing to choose on it (D155)"
         )
 
 
@@ -661,7 +661,7 @@ def _exact_overdispersed(d119: dict[str, Any], d133: dict[str, Any]) -> dict[str
                 }
             for name, adj in zip(rows, base.holm(raw), strict=True):
                 if abs(adj - ALPHA) <= ALPHA_CLEARANCE:
-                    raise SystemExit(f"{variant} d={d} {name}: adjusted p {adj!r} is within {ALPHA_CLEARANCE:g} of alpha; refusing to call it (D151)")
+                    raise SystemExit(f"{variant} d={d} {name}: adjusted p {adj!r} is within {ALPHA_CLEARANCE:g} of alpha; refusing to call it (D155)")
                 rows[name]["holm_adjusted_p"] = adj
             grid.append({"design_effect": d, "tests": rows})
         at_one = grid[0]["tests"]
@@ -773,7 +773,7 @@ def build(surface_replicates: int = SURFACE_REPLICATES, rater_replicates: int = 
     rater = _rater_error(tables, d119, rater_replicates, np.random.default_rng(seed + _RATER_SEED_OFFSET))
     exact = _exact_overdispersed(d119, d133)
     return {
-        "decision": "D151",
+        "decision": "D155",
         "status": "post_hoc",
         "question": (
             "what D133's path minimum owes to moving both judge rows together, what the printed interval covers "
