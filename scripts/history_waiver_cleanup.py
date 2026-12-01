@@ -821,7 +821,7 @@ def render(report: dict[str, Any]) -> str:  # noqa: C901, PLR0912, PLR0915 - one
     for e in report["clone"]["waivers"]:
         for i in e["integration"]:
             ref, tip, base = i["ref"], i["tip"], e.get("rehearsal", {}).get("bundle_prerequisite", i["merge_base_with_head"])
-            bundle = f"../vernier-{ref.rsplit('/', 1)[-1]}-{tip[:7]}.bundle"
+            bundle = f"../{ref.rsplit('/', 1)[-1]}-{tip[:7]}.bundle"
             steps = [
                 (
                     "Refresh and re-verify. The check must exit 0 and the tip must still be the one this page was computed for.",
@@ -843,8 +843,8 @@ def render(report: dict[str, Any]) -> str:  # noqa: C901, PLR0912, PLR0915 - one
                     "make waiver-removal",
                 ),
                 (
-                    "Validate and commit on a branch CI runs on.",
-                    "python3 scripts/secret_scan.py --history   # no WAIVED line, exit 0\nmake validate\ngit add -A && git commit -m 'secret-scan: remove the history waiver; its branch is deleted'",
+                    "Validate and commit on a branch CI runs on. `make space-stats` comes first because step 4 added a decision entry and the Space's statistics count them.",
+                    "python3 scripts/secret_scan.py --history   # no WAIVED line, exit 0\nmake space-stats\nmake validate\ngit add -A && git commit -m 'secret-scan: remove the history waiver; its branch is deleted'",
                 ),
             ]
             for text, cmd in steps:

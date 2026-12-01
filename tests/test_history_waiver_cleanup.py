@@ -16,6 +16,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import importlib.util
 import shutil
 import subprocess
 import sys
@@ -307,11 +308,17 @@ def test_the_committed_patch_is_the_generated_one_applies_and_empties_only_the_t
     # Only the table went: every rule, the allowlist and the scanning code are the same lines.
     kept = [ln for ln in (_REPO / hwc.SCAN_PATH).read_text().splitlines() if ln not in patched.splitlines()]
     start = kept.index("HISTORY_WAIVERS: dict[str, HistoryWaiver] = {")
-    assert kept[start - 1].startswith("# Full blob id -> waiver.") and start == 1 and kept[-1] == "    ),"
-    namespace: dict[str, object] = {}
-    exec(compile(patched.replace("from __future__ import annotations", ""), "patched_secret_scan", "exec"), namespace)  # noqa: S102
-    assert namespace["HISTORY_WAIVERS"] == {} and namespace["RULES"] == secret_scan.RULES
-    assert namespace["ALLOWLIST"] == secret_scan.ALLOWLIST
+    assert kept[start - 1].startswith("# Full blob id -> waiver.") and start == 1 and kept[-1].strip() == "),"
+    spec = importlib.util.spec_from_file_location("patched_secret_scan", tmp_path / hwc.SCAN_PATH)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    sys.modules["patched_secret_scan"] = module
+    try:
+        spec.loader.exec_module(module)
+    finally:
+        del sys.modules["patched_secret_scan"]
+    assert module.HISTORY_WAIVERS == {} and module.RULES == secret_scan.RULES
+    assert module.ALLOWLIST == secret_scan.ALLOWLIST
     # Applying it a second time is a no-op for the generator: the patch is spent, not repeated.
     assert hwc.build_patch(tmp_path, {}) == ""
     for doc in (hwc.PRIVACY_DOC, hwc.HANDOFF_DOC):
