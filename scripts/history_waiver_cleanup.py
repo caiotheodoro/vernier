@@ -846,12 +846,16 @@ def render(report: dict[str, Any]) -> str:  # noqa: C901, PLR0912, PLR0915 - one
             bundle = f"../{ref.rsplit('/', 1)[-1]}-{tip[:7]}.bundle"
             steps = [
                 (
-                    "Refresh and re-verify. The check must exit 0 and the tip must still be the one this page was computed for.",
-                    f"git fetch origin --prune\nmake waiver-cleanup-check\ngit rev-parse origin/{ref}   # expect {tip}",
+                    "Refresh and re-verify. The preflight must end in GO and the tip must still be the one this page was computed for. "
+                    "The preflight reruns `make waiver-cleanup-check`, reads the remote and GitHub's API again, and writes nothing "
+                    "(`docs/HISTORY-WAIVER-OWNER-CHECK.md`).",
+                    f"git fetch origin --prune\nmake waiver-owner-preflight\ngit rev-parse origin/{ref}   # expect {tip}",
                 ),
                 (
-                    "Keep a copy outside the repository. A bundle is a file, not a ref, so no scan reads it. Do not tag the tip: a tag is a ref.",
-                    f"git bundle create {bundle} origin/{ref} ^{base}\ngit bundle verify {bundle}\nsha256sum {bundle}",
+                    "Keep a copy outside the repository. A bundle is a file, not a ref, so no scan reads it. Do not tag the tip: a tag is a ref. "
+                    "The last command fetches the bundle into a scratch repository that lacks the branch and checks the blob it gets back.",
+                    f"git bundle create {bundle} origin/{ref} ^{base}\ngit bundle verify {bundle}\nsha256sum {bundle}\n"
+                    f"python3 scripts/history_waiver_owner.py bundle {bundle}",
                 ),
                 (
                     "Delete the branch. This is the only step that changes the remote, and the only one that is the owner's alone. "
@@ -861,8 +865,9 @@ def render(report: dict[str, Any]) -> str:  # noqa: C901, PLR0912, PLR0915 - one
                 (
                     "Remove the waiver. The command refuses unless no ref here or on the remote reaches the blob and the scan passes with no waiver. "
                     "It empties `HISTORY_WAIVERS`, updates `docs/PRIVACY-CI.md` and `docs/HANDOFF.md`, appends a decision entry holding what it observed, "
-                    "and records the observation in this page's JSON.",
-                    "make waiver-removal",
+                    "and records the observation in this page's JSON. The second command writes nothing: it checks that the removal is whole "
+                    "and prints which steps are left.",
+                    "make waiver-removal\nmake waiver-owner-postdelete",
                 ),
                 (
                     "Rebuild the Space's statistics and commit on a branch CI runs on. Step 4 added a decision entry and the Space's statistics count them. "
