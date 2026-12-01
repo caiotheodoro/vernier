@@ -1,0 +1,24 @@
+{
+  "excerpt": {
+    "bytes": 3431,
+    "edited": false,
+    "file": "validate-check-deterministic.log",
+    "first_line": 856,
+    "last_line": 885,
+    "sha256": "fcd3096efc6e533c47e09d3de832090228c447754ac9fbc853bddd43a2cf6dcd"
+  },
+  "full_log": {
+    "bytes": 102107,
+    "committed": false,
+    "lines": 941,
+    "sha256": "bdee52de8210910fb2d202c41ad8aff16cad00a2e6276448359eb45b00d10a04"
+  },
+  "head_sha": "e750efb67683f9ca60284c1d2bdfcd72fc8d75b0",
+  "job": "validate",
+  "job_id": 142510005889,
+  "note": "The excerpt is a contiguous run of lines of the job log as GitHub served it: the check-deterministic step, from its command to the error that ended the job. The full log is not committed.",
+  "repository": "caiotheodoro/vernier",
+  "run_id": 46609274616,
+  "schema": "vernier.ci_log_excerpt/1",
+  "source": "GET /repos/caiotheodoro/vernier/actions/jobs/142510005889/logs"
+}

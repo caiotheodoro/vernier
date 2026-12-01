@@ -21,6 +21,10 @@ it again, and deleting it is the owner's act. What can be said about it is wheth
 it carries are in a branch whose head the workflow passed, and that is what the extra columns
 and the closing sentence say. A red head that is *not* contained is listed by name.
 
+`--runs N` (D153) records the N newest runs of each named branch and not the default five, and
+writes N into the snapshot so the rendering states the limit it was taken with. A branch pushed
+more than five times loses its older runs from a default record each time it is retaken.
+
 `docs/CI-RUNS.json` is what the API answered, with its timestamp; `docs/CI-RUNS.md` is rendered
 from it and from nothing else, so no run id, conclusion or count in it is typed. It needs the
 network and is **not** part of `make validate`; `scripts/check_ci_workflow.py` checks offline
@@ -86,8 +90,8 @@ def _jobs(run_id: int) -> list[dict[str, Any]] | None:
     ]
 
 
-def observe_branch(branch: str) -> dict[str, Any]:
-    query = urllib.parse.urlencode({"branch": branch, "per_page": RUNS_PER_BRANCH})
+def observe_branch(branch: str, limit: int = RUNS_PER_BRANCH) -> dict[str, Any]:
+    query = urllib.parse.urlencode({"branch": branch, "per_page": limit})
     code, body = _get_json(f"{API}/repos/{REPO}/actions/workflows/{WORKFLOW_FILE}/runs?{query}")
     if code != 200 or not isinstance(body, dict):
         return {"http_status": code, "total_runs": None, "runs": []}
@@ -188,14 +192,20 @@ def observe_heads(contained_in: str | None = None) -> dict[str, Any]:
     return record
 
 
-def observe(branches: list[str], *, all_branches: bool = False, contained_in: str | None = None) -> dict[str, Any]:
+def observe(
+    branches: list[str], *, all_branches: bool = False, contained_in: str | None = None, runs: int = RUNS_PER_BRANCH
+) -> dict[str, Any]:
     snapshot: dict[str, Any] = {
         "schema": "vernier.ci_runs/1",
         "observed_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "repository": REPO,
         "workflow": f".github/workflows/{WORKFLOW_FILE}",
-        "branches": {branch: observe_branch(branch) for branch in sorted(set(branches))},
+        "branches": {branch: observe_branch(branch, runs) for branch in sorted(set(branches))},
     }
+    if runs != RUNS_PER_BRANCH:
+        # Optional key: a snapshot without it was taken with RUNS_PER_BRANCH and renders as it always did.
+        # It bounds the per-branch tables only; a head's own runs are still read RUNS_PER_BRANCH at a time.
+        snapshot["runs_per_branch"] = runs
     if all_branches:
         # Optional key: a snapshot without it renders exactly as it did before D126.
         snapshot["remote_heads"] = observe_heads(contained_in)
@@ -337,7 +347,7 @@ def render(snapshot: dict[str, Any]) -> str:
             lines += ["No run of the workflow exists for this branch.", ""]
             continue
         lines += [
-            f"Runs of the workflow for this branch, in total: {record['total_runs']}. Newest first, at most {RUNS_PER_BRANCH}:",
+            f"Runs of the workflow for this branch, in total: {record['total_runs']}. Newest first, at most {snapshot.get('runs_per_branch', RUNS_PER_BRANCH)}:",
             "",
             "| Run | Event | Commit | Attempt | Status | Conclusion | Open pull requests for the head | Created |",
             "|---|---|---|---|---|---|---|---|",
@@ -386,16 +396,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--branch", action="append", default=[], help="a branch to observe; repeatable")
     parser.add_argument("--all-branches", action="store_true", help="also record, for the head of every branch of the remote, the runs of the workflow")
     parser.add_argument("--contained-in", metavar="BRANCH", help="with --all-branches: for every head, whether it is an ancestor of this branch's head, and the failed steps of a failed newest run")
+    parser.add_argument("--runs", type=int, default=RUNS_PER_BRANCH, metavar="N", help=f"how many of a named branch's newest runs to record, 1 to 100 (default {RUNS_PER_BRANCH}); recorded in the snapshot when it is not the default")
     parser.add_argument("--render", action="store_true", help="re-render docs/CI-RUNS.md from the committed json; no network")
     args = parser.parse_args(argv)
     if args.contained_in and not args.all_branches:
         parser.error("--contained-in needs --all-branches")
+    if not 1 <= args.runs <= 100:
+        parser.error("--runs is 1 to 100: one page of the API")
     if args.render:
         snapshot = json.loads(SNAPSHOT_PATH.read_text())
     elif not args.branch and not args.all_branches:
         parser.error("name at least one --branch, or --all-branches (or --render)")
     else:
-        snapshot = observe(args.branch, all_branches=args.all_branches, contained_in=args.contained_in)
+        snapshot = observe(args.branch, all_branches=args.all_branches, contained_in=args.contained_in, runs=args.runs)
         SNAPSHOT_PATH.write_text(json.dumps(snapshot, indent=2, sort_keys=True) + "\n")
     RENDERED_PATH.write_text(render(snapshot))
     for branch, record in snapshot["branches"].items():

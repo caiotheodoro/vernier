@@ -333,11 +333,12 @@ check-ci-observations:  ## The CI reports committed under docs/observations/ci-r
 BRANCH ?= $(shell git rev-parse --abbrev-ref HEAD)
 CONTAINED_IN ?= $(BRANCH)
 ALSO ?=
+RUNS ?= 5
 ci-runs:  ## NETWORK, read-only: record which runs of the validation workflow GitHub has for BRANCH in docs/CI-RUNS.{json,md} (D110). Not part of validate.
 	python3 scripts/observe_ci_runs.py --branch "$(BRANCH)"
 
-ci-runs-all:  ## NETWORK, read-only: as ci-runs, plus every remote branch's head: its run, the steps a failed run failed at, and whether the head is an ancestor of CONTAINED_IN (D126, D131). ALSO="b1 b2" lists the runs of further branches (D140). Not part of validate.
-	python3 scripts/observe_ci_runs.py --branch "$(BRANCH)" $(foreach b,$(ALSO),--branch "$(b)") --all-branches --contained-in "$(CONTAINED_IN)"
+ci-runs-all:  ## NETWORK, read-only: as ci-runs, plus every remote branch's head: its run, the steps a failed run failed at, and whether the head is an ancestor of CONTAINED_IN (D126, D131). ALSO="b1 b2" lists the runs of further branches (D140). RUNS=n records each named branch's n newest runs and not 5 (D153). Not part of validate.
+	python3 scripts/observe_ci_runs.py --branch "$(BRANCH)" $(foreach b,$(ALSO),--branch "$(b)") --runs $(RUNS) --all-branches --contained-in "$(CONTAINED_IN)"
 
 ci-runs-status:  ## Offline (D140): write into docs/HANDOFF.md which branch head docs/CI-RUNS.md was taken for and whether a merge commit lies between it and HEAD. Run after a merge, and after ci-runs-all.
 	python3 scripts/ci_runs_status.py --write

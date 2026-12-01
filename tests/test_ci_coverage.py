@@ -299,6 +299,35 @@ def test_a_snapshot_without_remote_heads_renders_as_it_did_before() -> None:
     assert "Every branch of the remote" not in observe_ci_runs.render(_SNAPSHOT)
 
 
+def test_the_rendering_states_the_limit_the_snapshot_was_taken_with() -> None:
+    # A snapshot without the key was taken with the default and renders as it always did (D153).
+    default = observe_ci_runs.render(_SNAPSHOT)
+    assert f"Newest first, at most {observe_ci_runs.RUNS_PER_BRANCH}:" in default
+    wider = observe_ci_runs.render({**_SNAPSHOT, "runs_per_branch": 10})
+    assert "Newest first, at most 10:" in wider
+    assert wider.replace("at most 10:", f"at most {observe_ci_runs.RUNS_PER_BRANCH}:") == default
+
+
+def test_the_limit_is_asked_of_the_api_and_recorded_only_when_it_is_not_the_default(monkeypatch: pytest.MonkeyPatch) -> None:
+    asked: list[str] = []
+
+    def fake(url: str) -> tuple[int, dict[str, object]]:
+        asked.append(url)
+        return 200, {"total_count": 0, "workflow_runs": []}
+
+    monkeypatch.setattr(observe_ci_runs, "_get_json", fake)
+    assert "runs_per_branch" not in observe_ci_runs.observe(["hillclimb/a"])
+    assert f"per_page={observe_ci_runs.RUNS_PER_BRANCH}" in asked[-1]
+    assert observe_ci_runs.observe(["hillclimb/a"], runs=10)["runs_per_branch"] == 10
+    assert "per_page=10" in asked[-1]
+
+
+@pytest.mark.parametrize("runs", ["0", "101"])
+def test_a_limit_outside_one_page_of_the_api_is_refused(runs: str) -> None:
+    with pytest.raises(SystemExit):
+        observe_ci_runs.main(["--branch", "hillclimb/a", "--runs", runs])
+
+
 def test_the_head_table_tells_a_green_head_from_one_with_no_run_and_one_not_read() -> None:
     text = observe_ci_runs.render({**_SNAPSHOT, "remote_heads": _HEADS})
     assert "| `hillclimb/green` | `bbbbbbbbbbbb` | yes | 1 | [9](https://example.invalid/9) | `push` | `hillclimb/green` | `success` |" in text
