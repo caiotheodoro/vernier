@@ -169,7 +169,14 @@ current.
   r2-audit-export`; no decision entry of its own, recorded in D117). No label was created.
   Open for the owner: whether handing the rater sheet to the rater is inside PREREG-V2's
   "reads `docs/RUBRIC.md` and nothing else"; the runbook lists two alternatives.
-- **Decisions run D001–D121 as of 2026-11-30 (D097–D121 appended that day).** D121 locks the registered H1/H1b, H2, H3 and H6 records and their evidence (`docs/REGISTERED-RECORDS.sha256`, `make check-registered-boundaries`), classifies every post-hoc artifact, and recomputes H2 offline from its committed responses (`make h2-replay`, slow tier of `check-deterministic`). D103 adds the
+- **The R2 workflow has been rehearsed end to end, with nobody answering (D122, provisional
+  number).** `make r2-rehearsal` writes `docs/R2-REHEARSAL.{json,md}`; `make
+  check-r2-rehearsal` is in `make validate`. No label was created and the record is not a
+  result. It found two conflicts the owner has to decide before a stage on `V2-EXTRA-117` or
+  an adjudication audit: a sealed pass file is the file the next stage appends to (C1), and
+  the strict audit cannot pass on the consensus store (C2). `docs/R2-RUNBOOK.md`, "Conflicts
+  the rehearsal found".
+- **Decisions run D001–D117 as of 2026-11-30 (D097–D117 appended that day).** D103 adds the
   post hoc paired test of net over-calling (`data/net_overcall_posthoc.json`,
   `make net-overcall`), D104 the exploratory H6 failure diagnostics, D105 the fresh-clone
   reproduction gate, D106 the release-metadata gate and availability snapshot, and D107

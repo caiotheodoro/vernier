@@ -36,6 +36,7 @@ be a plain name that names no model.
 | `scripts/human_labels_cli.py --frame-manifest` | the labelling session. Unchanged by this package. |
 | `make r2-audit RATER=<r2>` | the strict audit, any time, read-only. |
 | `make r2-audit-export RATER=<r2> STAGE=<name>` | the strict audit written once to `data/labels/<r2>/audit_export.<STAGE>.json`. |
+| `make r2-rehearsal` | `scripts/r2_rehearsal.py`: every command above and every failure mode it can provoke, in a scratch checkout with nobody answering. Writes `docs/R2-REHEARSAL.{json,md}` and no label. |
 | this file | order of work, session notes, failure modes. |
 
 ## Before the rater arrives
@@ -189,7 +190,7 @@ an adjudication manifest, whose bytes are not known until R2-G1 has run.
 | The rater id changes between sessions | nothing: a second store with a different order starts from zero | Stop at once. Both stores stay on disk and in the notes; which one is analysed is a decision entry. Frames in the second store were seen twice. |
 | The manifest changed between two sessions of one pass | stops, not waivable | Restore the manifest. |
 | The pass file was edited, replaced or reordered outside the CLI | stops; `--accept-store-drift` continues and logs both hashes | Find out what changed with `make r2-audit` and `git diff` before deciding. A waiver is on the record; say why in the notes. |
-| The audit log was edited, truncated or deleted | edited or truncated: stops, not waivable. Deleted: the CLI starts a new log, and the audit then reports every earlier label as unattested | Restore the log from a backup or the last commit. If it cannot be restored, the pass is unattested and is reported that way. |
+| The audit log was edited, truncated or deleted | edited, or cut inside a line: stops, not waivable. Whole events removed from the end: the chain of what is left still verifies. If a `label_recorded` went with them the CLI stops on store drift, which `--accept-store-drift` waives, and the audit reports that label unattested; if only a `session_end` went, **neither the CLI nor the audit notices**, unless the audit is given an export taken before the cut (`--prior-export`, `PRIOR=`), which then fails `log_extends_prior_export`. Deleted: the CLI starts a new log, and the audit then reports every earlier label as unattested | Restore the log from a backup or the last commit. If it cannot be restored, the pass is unattested and is reported that way. Take an export at the end of every stage: it is the only thing that pins the end of the log. |
 | The process is killed between writing a label and logging it | the next start stops with a store-drift message: the label is in the file, its `label_recorded` event is not | Continue with `--accept-store-drift`. The audit will show one unattested label; `make r2-audit` then fails under `--strict`, and that is recorded, not repaired. |
 | Ctrl-C with a frame on screen | `session_end: interrupted`; the frame is offered again; the export lists it under `presented_more_than_once` | Nothing. The second look is on the record. Its recorded seconds cover the last showing only. |
 | No image viewer on `PATH` | the dry run warns; the CLI prints the scratch file's path for each frame | Open the path by hand each frame, or fix the viewer before starting. |
@@ -207,6 +208,34 @@ an adjudication manifest, whose bytes are not known until R2-G1 has run.
 | The operator sees an answer | nothing detects this | Note it. The operator's later adjudication is already not blind to the raters' labels; an operator who is not the first rater should not adjudicate. |
 | The rater opens the repository, the Space or the paper during the pass | nothing detects this | Stop, note what was seen and when. The labels before and after are reported separately if the decision entry says so; they are not discarded silently. |
 | The rater stops before the manifest is complete | the store holds a prefix of the seeded order; the analysis does not compute R2-G1 on a partial pass | Report the count reached. The registration does not allow a smaller sample to be substituted. |
+
+## Conflicts the rehearsal found
+
+`make r2-rehearsal` runs this file's commands in order. Two of them do not end the way this
+file's order of work needs, and neither is repaired here: each repair changes what is sealed or
+what the strict audit means, which is a `docs/DECISIONS.md` entry made by the owner before the
+stage it affects. `docs/R2-REHEARSAL.md` reports both as `open_conflict`, and the rehearsal
+fails the day either starts passing without this section being rewritten.
+
+**C1. A pass file sealed at the end of one stage is the file the next stage appends to.** The
+CLI keeps one `primary.json` per rater, whatever the manifest. "Finishing a stage" seals it in
+`docs/FROZEN.sha256`. The same rater's first label on `V2-EXTRA-117` then changes a sealed
+file, `make check-frozen` fails from that label on, and `check_frozen.py --write` will not
+replace the line. It bites twice: the second rater's extension stage after a sealed first stage,
+and the first rater's extension stage at all, because `data/labels/caio/primary.json` has been
+sealed since before the second registration. A retest is not affected; it has its own file.
+Until there is a decision, do not start a stage on `V2-EXTRA-117`. The choices the tooling
+leaves open are the owner's: seal a rater's pass file only after that rater's last stage and
+let the stage exports carry the intermediate state; or record each extension as a dated
+re-sealing of a file that only grew, with the earlier digest kept in the entry.
+
+**C2. `make r2-audit RATER=adjudication` cannot exit zero.** The strict audit checks that a
+rater's primary labels on a registered manifest's frames are a prefix of that rater's seeded
+order for the registered manifest. The consensus pass labels a subset of those frames in the
+order seeded for its own manifest, so `presentation_order` warns and `--strict` fails. The
+other checks on that store pass in the rehearsal. Until the auditor is changed by a decision
+entry, run `python3 scripts/r2_audit.py --rater adjudication` without `--strict`, and record
+that `presentation_order` is the only check not passing.
 
 ## What this package cannot do
 
@@ -228,6 +257,18 @@ fresh rater, resumed store, each refused rater id, a changed manifest, and the r
 under `data/labels/`. Where a test needs an existing store it uses the stub of
 `tests/test_r2_audit.py`: fixed answers typed into a temporary directory under a made-up rater
 id. Those are test fixtures, not labels, and nothing is written under `data/labels/`.
+
+`make r2-rehearsal` (`scripts/r2_rehearsal.py`) goes further than the tests and is part of
+`make validate` as `make check-r2-rehearsal`. It copies the working tree to a scratch checkout
+with its own git history and runs the commands of this file as an operator would: the input
+check, the dry run, sessions in separate processes, the audit after each, the stage export, the
+freeze lines and the commit, a retest under the gap, the extension with `PRIOR=`, and a
+consensus pass on a stand-in manifest. Between them it provokes the failure modes above that a
+program can provoke. A driver types one fixed sequence for every frame; no image is fetched or
+shown; the placeholder records exist only in the scratch directory and are deleted with it;
+the registered analysis is run once, on an empty second-rater store. `docs/R2-REHEARSAL.md` is
+the step-by-step record, including the two open conflicts above. It is not a labelling pass
+and nothing in it is a result.
 
 The dry run with `--images` was run once on each registered manifest on the machine this branch
 was written on; it is a network-dependent check and is not part of `make validate`. Run it
