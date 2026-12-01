@@ -1,0 +1,115 @@
+{
+ "all_loaded": true,
+ "configs": {
+  "gold_judged": {
+   "features": {
+    "confidence": "{'kind': Value('string'), 'value': Value('float64')}",
+    "cost_usd": "Value('float64')",
+    "frame_id": "Value('string')",
+    "hands_visible": "Value('int64')",
+    "judge": "Value('string')",
+    "judge_rev": "Value('string')",
+    "latency_ms": "Value('int64')",
+    "manipulation": "Value('bool')",
+    "prompt_variant": "Value('string')",
+    "raw": "Value('string')",
+    "sample": "Value('string')",
+    "status": "Value('string')",
+    "task_confidences": "Value('null')"
+   },
+   "loaded": true,
+   "rows_loaded": 600,
+   "rows_staged": 600
+  },
+  "human_labels": {
+   "features": {
+    "difficulty": "Value('string')",
+    "edge_case": "List(Value('string'))",
+    "frame_id": "Value('string')",
+    "hands_visible": "Value('int64')",
+    "labelled_at": "Value('string')",
+    "manipulation": "Value('bool')",
+    "note": "Value('string')",
+    "pass": "Value('string')",
+    "rater": "Value('string')",
+    "rubric_rev": "Value('string')",
+    "seconds_spent": "Value('int64')"
+   },
+   "loaded": true,
+   "rows_loaded": 213,
+   "rows_staged": 213
+  },
+  "membership": {
+   "features": {
+    "clip_id": "Value('string')",
+    "codec": "Value('string')",
+    "corpus": "Value('string')",
+    "corpus_rev": "Value('string')",
+    "factory_id": "Value('string')",
+    "fps": "Value('float64')",
+    "frame_id": "Value('string')",
+    "frame_index": "Value('int64')",
+    "height": "Value('int64')",
+    "sample": "Value('string')",
+    "stratum": "Value('string')",
+    "timestamp_s": "Value('float64')",
+    "why_no_provenance": "Value('string')",
+    "width": "Value('int64')",
+    "worker_id": "Value('string')"
+   },
+   "loaded": true,
+   "rows_loaded": 52700,
+   "rows_staged": 52700
+  },
+  "results": {
+   "features": {
+    "record_ref": "Value('string')",
+    "record_type": "Value('string')",
+    "statement": "Value('string')"
+   },
+   "loaded": true,
+   "rows_loaded": 18,
+   "rows_staged": 18
+  },
+  "stored_labels": {
+   "features": {
+    "confidence": "{'kind': Value('string'), 'value': Value('null')}",
+    "cost_usd": "Value('float64')",
+    "frame_id": "Value('string')",
+    "hands_visible": "Value('int64')",
+    "judge": "Value('string')",
+    "judge_rev": "Value('string')",
+    "latency_ms": "Value('int64')",
+    "manipulation": "Value('bool')",
+    "prompt_variant": "Value('string')",
+    "raw": "Value('string')",
+    "status": "Value('string')",
+    "task_confidences": "Value('null')"
+   },
+   "loaded": true,
+   "rows_loaded": 29400,
+   "rows_staged": 29400
+  }
+ },
+ "control_without_declared_features": {
+  "membership": {
+   "error": "DatasetGenerationError",
+   "loaded": false,
+   "rows_staged": 52700
+  }
+ },
+ "datasets_version": "5.2.0",
+ "inputs": {
+  "data_files": {
+   "data/gold_judged.jsonl": "9fd1ec53be0a15c59b6c99598a07b251d328368a6a7246a135004e268dd876f5",
+   "data/human_labels.jsonl": "ce2441c0f90d416c7d411c2d537a0aae639494143fb09b3785fbf727e7b581c6",
+   "data/membership.jsonl": "ca7fb33c326f3d979e092f66f4a1fb6c60218e99593ca27f046597bf76576057",
+   "data/results.jsonl": "f10d97a8caa56ca8a3b4aa7f1ad09b48c862ba57bd4b40be4f69f54bbc420a42",
+   "data/stored_labels.jsonl": "244cbac80a1fc36403c3b0ddb23d21ed17d12434e41448ae8f571c766455e555"
+  },
+  "front_matter_sha256": "9c4ae9b6fab9c3823757d00c0a98f1255e9759bb40ead9987634ffcc6b02e734"
+ },
+ "pyarrow_version": "26.0.1",
+ "python_version": "3.11.18",
+ "schema": 1
+}

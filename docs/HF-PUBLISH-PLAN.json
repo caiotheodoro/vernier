@@ -1,16 +1,66 @@
 {
- "built_from_commit": "8244e51aca36db4f721e8b98c305c889a3a05795",
+ "built_from_commit": "b9dbd4353dbf42f7815646cdeb5183dc9f45fef6",
+ "commits": [
+  {
+   "add": [
+    "results/cluster_posthoc.json",
+    "results/net_overcall_posthoc.json",
+    "results/ppi_coverage_posthoc.json",
+    "CONTRACTS.md",
+    "MEASUREMENT_CARD.json",
+    "README.md",
+    "data/gold_judged.jsonl",
+    "data/results.jsonl",
+    "data/stored_labels.jsonl",
+    "results/margin_exploratory.json",
+    "results/wave4_analysis.json"
+   ],
+   "commit_message": "republish from b9dbd4353dbf (docs/HF-PUBLISH-PLAN.md)",
+   "delete": [],
+   "parent_commit": "31f3fc5d3566a224bbb0f37a98ec9a10af7ba400",
+   "repo_id": "caiotheodoro/vernier",
+   "repo_type": "dataset",
+   "revision": "main",
+   "target": "dataset"
+  },
+  {
+   "add": [
+    "assets/index-CIJiA9hb.js",
+    "README.md",
+    "data/stats.json",
+    "index.html"
+   ],
+   "commit_message": "republish from b9dbd4353dbf (docs/HF-PUBLISH-PLAN.md)",
+   "delete": [
+    "assets/index-C-P85JSu.js",
+    "assets/index-CxvEzmUg.js",
+    "assets/index-yT0RyvUQ.js"
+   ],
+   "parent_commit": "22b871346b0e670c2a93c97bdf7e491246e708a0",
+   "repo_id": "caiotheodoro/vernier",
+   "repo_type": "space",
+   "revision": "main",
+   "target": "space"
+  }
+ ],
  "credential_present": false,
- "observed_at": "2026-11-30T19:03:02Z",
+ "observed_at": "2026-11-30T23:56:10Z",
+ "package_digest": "sha256:d9a895e923166e875ae80cd29c0cf086dce4ed4e207dce8a055737d206dcffe3",
  "repo_card_digest": "sha256:d36c0ac5d583d26499b9632da89097898356569e30217c9b1e341b026783fe6b",
- "schema": 1,
+ "schema": 2,
+ "space_build": {
+  "node": "v24.22.2",
+  "npm": "10.8.3",
+  "package_lock_sha256": "0c623afdd621e5277040a8ddbd4e191466dffb2851faaf9e85739a174f487679"
+ },
  "stale_figure_errors": [],
  "targets": {
   "dataset": {
    "actions": {
     "add": [
      "results/cluster_posthoc.json",
-     "results/net_overcall_posthoc.json"
+     "results/net_overcall_posthoc.json",
+     "results/ppi_coverage_posthoc.json"
     ],
     "delete": [],
     "keep": [
@@ -151,6 +201,22 @@
    },
    "hub_last_modified": "2026-09-06T02:09:03.000Z",
    "hub_revision": "31f3fc5d3566a224bbb0f37a98ec9a10af7ba400",
+   "hub_viewer": {
+    "failed": [
+     {
+      "config": "membership",
+      "kind": "config-size"
+     }
+    ],
+    "http_status": 200,
+    "partial": false,
+    "rows": {
+     "gold_judged": 600,
+     "human_labels": 213,
+     "results": 18,
+     "stored_labels": 29400
+    }
+   },
    "repo_id": "caiotheodoro/vernier",
    "repo_type": "dataset",
    "staged": {
@@ -170,9 +236,9 @@
      "size": 19872
     },
     "README.md": {
-     "git_oid": "86c7cc97d5941e4de76f12c4a161b4e4e0b8c3e6",
-     "sha256": "e7a44c64d89cac1f447a8b89e567d7edc7a093f9b2969ce514b38ad6b70db392",
-     "size": 7081
+     "git_oid": "280941c4f4236c307b96845496e981d78ea946a0",
+     "sha256": "7ed2a8d0cba7c28ff5848e721210eeda524fa3fd626951258773133a204b7214",
+     "size": 7812
     },
     "RUBRIC.md": {
      "git_oid": "577cd553c1449c5f5069b12eedaddab345252ceb",
@@ -254,6 +320,11 @@
      "sha256": "1e3ae6f1236719134af93541dbe6b7e84c98bf537a6a651e45ec67992db2704c",
      "size": 12577
     },
+    "results/ppi_coverage_posthoc.json": {
+     "git_oid": "13888de2c4d952c42ce30ed21623c8065e037ab6",
+     "sha256": "1785448bd6f55ed6fd4cd39e3cc242f97dfb64f8c672068fd3e57e46cdb2ecf2",
+     "size": 60277
+    },
     "results/rung1_distillation.json": {
      "git_oid": "69ec9bdb5dcb6068bb529408e79a013d62ba7051",
      "sha256": "5f810d83d940fb8dc05d61a4f1a1916f00ac559fe09d041c2adbf909607f1702",
@@ -263,6 +334,33 @@
      "git_oid": "5c94dc79d58563ccfad7925d3b329b9f83c704f9",
      "sha256": "8fddcc476150125996c6fd2d58d4760f5c0028c6823375174bda4a295bcbe226",
      "size": 15916
+    }
+   },
+   "staged_configs": {
+    "gold_judged": {
+     "data_files": "data/gold_judged.jsonl",
+     "declares_features": false,
+     "rows": 600
+    },
+    "human_labels": {
+     "data_files": "data/human_labels.jsonl",
+     "declares_features": false,
+     "rows": 213
+    },
+    "membership": {
+     "data_files": "data/membership.jsonl",
+     "declares_features": true,
+     "rows": 52700
+    },
+    "results": {
+     "data_files": "data/results.jsonl",
+     "declares_features": false,
+     "rows": 18
+    },
+    "stored_labels": {
+     "data_files": "data/stored_labels.jsonl",
+     "declares_features": false,
+     "rows": 29400
     }
    },
    "url": "https://huggingface.co/datasets/caiotheodoro/vernier"
@@ -447,8 +545,8 @@
      "size": 229397
     },
     "data/stats.json": {
-     "git_oid": "ba13498aaf2573200f6ac37f0f71e57b9e5d05e5",
-     "sha256": "d7bd99d3ddd44887785bcd13beb3c89b7ccaa6b70536902a8ab2766745ef7e41",
+     "git_oid": "c81d6e46e503f64ef415408e37013dc35620d9d4",
+     "sha256": "819ce5e17d0bf161a74be10a3ee25f11055fb4d00d8b0a0b7dcd59a4df12a9b3",
      "size": 41771
     },
     "fonts/GeistMono-Regular.woff2": {
