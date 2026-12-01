@@ -120,10 +120,10 @@ net-overcall: ## Post hoc (D103): exact paired McNemar test of net over-calling 
 ppi-coverage: ## Post hoc (D113): simulated coverage of the nominal 95% PPI++ intervals at the gold sizes held, and calibrated margins
 	python3 scripts/ppi_coverage_posthoc.py
 
-coverage-caveat: ## D118: rewrite the PPI++ coverage caveat in README, WRITEUP, the blog draft and HANDOFF from data/ppi_coverage_posthoc.json. Run after `make ppi-coverage`.
+coverage-caveat: ## D120: rewrite the PPI++ coverage caveat in README, WRITEUP, the blog draft and HANDOFF from data/ppi_coverage_posthoc.json. Run after `make ppi-coverage`.
 	python3 scripts/render_coverage_caveat.py
 
-check-coverage-caveat: ## D118: fail if a document's coverage caveat is not what data/ppi_coverage_posthoc.json renders, or the artifact no longer supports its wording.
+check-coverage-caveat: ## D120: fail if a document's coverage caveat is not what data/ppi_coverage_posthoc.json renders, or the artifact no longer supports its wording.
 	python3 scripts/render_coverage_caveat.py --check
 
 h6-diagnostics: ## EXPLORATORY (D104): why H6 failed and where the result stops, from committed predictions; renders docs/H6-NEGATIVE-DIAGNOSTICS.md

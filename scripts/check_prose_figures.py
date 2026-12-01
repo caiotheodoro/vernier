@@ -275,7 +275,7 @@ _PINS: tuple[tuple[str, str, str, str, str], ...] = (
     (_P, "0.32", _E2, "H1b.diff_pp", "pp2"),
     (_P, "1.25", _E5, "H3.manipulation_spread_pp", "pp2"),
     (_P, "0.25", _E5, "H3.hand_count_spread_pp", "pp2"),
-    # D118: the coverage caveat in the writeup and the blog draft. The block is rendered by
+    # D120: the coverage caveat in the writeup and the blog draft. The block is rendered by
     # scripts/render_coverage_caveat.py and compared whole by `make check-coverage-caveat`; these
     # pins hold its headline figures a second way, from the artifact, without that script.
     (_W, "84.2", _COV, "summary.prevalence_min_coverage", "pct1"),

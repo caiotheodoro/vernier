@@ -180,7 +180,7 @@ single-corpus prevalence, because a one-sided miss is not repaired by widening b
 simulation is post hoc and unregistered, covers three populations rather than every one, draws
 frames independently and takes the single rater's label as the truth, so clustering and rater
 error come on top of it. `data/ppi_coverage_posthoc.json`, `make ppi-coverage`;
-`docs/DECISIONS.md` D113, D118; the paper's Table `tab:coverage` has every cell.
+`docs/DECISIONS.md` D113, D120; the paper's Table `tab:coverage` has every cell.
 <!-- ppi-coverage-caveat:end -->
 
 ## Who this is for

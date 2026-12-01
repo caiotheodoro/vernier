@@ -3860,7 +3860,7 @@ Ten branches were cut from the first integrated branch (D107) and merged into on
 
 ---
 
-## D118 — The interval-coverage caveat (D113) reaches the README, the writeup, the blog draft and the handoff as a generated block; one table header said "any" without saying of what (2026-11-30 UTC)
+## D120 — The interval-coverage caveat (D113) reaches the README, the writeup, the blog draft and the handoff as a generated block; one table header said "any" without saying of what (2026-11-30 UTC)
 
 **The weakness.** D113 found that the gold-corrected intervals contain the truth less often than their label says at the gold sizes held, and put that in the paper through generated macros. Outside the paper it reached only `docs/HANDOFF.md`, in one sentence with no figure. `README.md` did not mention it. `docs/WRITEUP.md` and `docs/blog-vernier.md` went on quoting the same intervals as 95% intervals, and both still said the PPI++ interval is valid however biased the judge is, with no qualification. That is a large-sample property, and the project's own simulation says it does not hold at these sizes. A reader who met the writeup or the blog draft and not the paper was told less than the project knew.
 

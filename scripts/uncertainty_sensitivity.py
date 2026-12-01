@@ -942,7 +942,7 @@ def render_report(p: dict[str, Any]) -> str:
         raise ValueError(f"the draws disagree on the H2 threshold: {sorted(thresholds)}")
     h2_bar = _num(thresholds.pop(), 0)
     # The last column once read "H2 threshold reached by any", beside factory design effects
-    # that do exceed the threshold: "any" of what was left to the reader (D118). It is the
+    # that do exceed the threshold: "any" of what was left to the reader (D120). It is the
     # worker level only, which is the level H2 registers.
     w(
         f"The last column compares the three worker-level estimates with the registered H2 threshold "

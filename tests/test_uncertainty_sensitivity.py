@@ -298,7 +298,7 @@ def test_report_is_marked_generated_and_carries_the_negative_results(committed: 
 
 def test_the_h2_column_says_which_level_and_which_threshold_it_compares(committed: dict[str, Any]) -> None:
     """The column once read "H2 threshold reached by any" beside factory design effects above
-    the threshold, with "no" in every row (D118). It is the worker level, and it now says so."""
+    the threshold, with "no" in every row (D120). It is the worker level, and it now says so."""
     text = _REPORT.read_text()
     assert "H2 threshold reached by any" not in text
     tasks = [t for a in committed["clustering"]["arms"].values() for t in a["tasks"].values()]

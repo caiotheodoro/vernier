@@ -103,7 +103,7 @@ no calibrated interval is offered for a single-corpus prevalence, because a one-
 not repaired by widening both sides. The simulation is post hoc and unregistered, covers three
 populations rather than every one, draws frames independently and takes the single rater's
 label as the truth, so clustering and rater error come on top of it.
-`data/ppi_coverage_posthoc.json`, `make ppi-coverage`; `docs/DECISIONS.md` D113, D118; the
+`data/ppi_coverage_posthoc.json`, `make ppi-coverage`; `docs/DECISIONS.md` D113, D120; the
 paper's Table `tab:coverage` has every cell.
 <!-- ppi-coverage-caveat:end -->
 

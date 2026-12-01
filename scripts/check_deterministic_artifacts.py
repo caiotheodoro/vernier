@@ -50,7 +50,7 @@ GENERATORS: tuple[Generator, ...] = (
     Generator("cluster-posthoc", ("scripts/cluster_posthoc.py",), ("data/cluster_posthoc.json",)),
     Generator("net-overcall", ("scripts/net_overcall_posthoc.py",), ("data/net_overcall_posthoc.json",)),
     Generator("ppi-coverage", ("scripts/ppi_coverage_posthoc.py",), ("data/ppi_coverage_posthoc.json",)),
-    # D118: the caveat blocks in four documents are written from the artifact above. The whole
+    # D120: the caveat blocks in four documents are written from the artifact above. The whole
     # file is compared, so the generator must also leave everything outside its markers alone.
     Generator(
         "coverage-caveat",

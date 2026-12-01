@@ -1,4 +1,4 @@
-"""Tests for `scripts/render_coverage_caveat.py` (D118): the PPI++ coverage caveat (D113) in the
+"""Tests for `scripts/render_coverage_caveat.py` (D120): the PPI++ coverage caveat (D113) in the
 reader-facing documents is written from the artifact, and refuses when its wording stops holding."""
 
 from __future__ import annotations

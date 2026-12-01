@@ -1,5 +1,5 @@
 """Carry the PPI++ coverage caveat (`docs/DECISIONS.md` D113) into the reader-facing documents,
-from the artifact, with no figure typed by hand (`docs/DECISIONS.md` D118).
+from the artifact, with no figure typed by hand (`docs/DECISIONS.md` D120).
 
 D113 found that the gold-corrected intervals this project prints contain the truth less often
 than their label says at the gold sizes held. The finding reached the paper through generated
@@ -245,7 +245,7 @@ _LIMITS = (
     "come on top of it."
 )
 _SOURCES = (
-    f"`{_COVERAGE}`, `make ppi-coverage`; `docs/DECISIONS.md` D113, D118; the paper's Table "
+    f"`{_COVERAGE}`, `make ppi-coverage`; `docs/DECISIONS.md` D113, D120; the paper's Table "
     f"`tab:coverage` has every cell."
 )
 
@@ -291,7 +291,7 @@ def _blog(f: Facts) -> str:
 
 def _handoff(f: Facts) -> str:
     body = _wrap(
-        f"**D113 (2026-11-30): the gold-corrected intervals undercover at these gold sizes; D118 "
+        f"**D113 (2026-11-30): the gold-corrected intervals undercover at these gold sizes; D120 "
         f"carries that into `README.md`, `docs/WRITEUP.md` and `docs/blog-vernier.md` as a "
         f"generated block.** They are large-sample PPI++ intervals on {f.gold_min}–{f.gold_max} "
         f"gold frames per arm. {_simulated(f)} {_one_sided(f)} {_calibrated(f)} {_LIMITS} "
