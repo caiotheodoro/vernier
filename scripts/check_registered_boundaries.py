@@ -67,10 +67,33 @@ Added by D147, after a branch that wrote a post-hoc caveat into the card and the
     surface as an output. Every JSON file under `space/public/data/` is a registered surface
     or a declared companion.
 
-What this still cannot see: a verdict stated as a string or a number rather than a boolean
-(a new key such as `"verdict": "holds"` in a post-hoc file passes rule 9); prose that
-misreports a verdict in words other than the fixed phrasings; whether a diagnostic's
-hypothesis tag in `KNOWN_BOOLEANS` is the right one, which is a reader's judgement.
+Added on the way to D151 (the entry is not written yet), after `scripts/fuzz_registered_boundaries.py` wrote one leak at a time into a
+copy of the tree and counted what rules 1 to 12 let through:
+
+13. **Other shapes.** Outside a registered section, and on every surface: a registered verdict
+    key holds a boolean, never a string or a number; no scalar sits under a key that names a
+    hypothesis (`h6_verdict`, `H2`); nothing says it is registered or confirmatory
+    (`registered: true`, `status: registered`) unless `REGISTRATION_CLAIMS` declares it. On the
+    card and the Space's data every boolean is a declared copy or under a key in
+    `SURFACE_BOOLEANS`.
+14. **Mixed files.** Every top-level key of a mixed file is a registered section or is listed
+    in `MIXED_OTHER`; a section listed there as post hoc is named by no source on the path of
+    a registered verdict. Rule 5 also matches a post-hoc artifact's name without its suffix.
+15. **References.** A card claim that opens with a hypothesis cites that hypothesis's record
+    and nothing else, and one claim opens with it; a claim that cites anything else does not
+    go without the words "not pre-registered" when it cites a file under `data/`; no `claim_ref` or `record_ref` on the card or in the Space's
+    data cites a post-hoc artifact or section; the Space's provenance entries for registered
+    analyses cite the records in `SPACE_PROVENANCE`.
+16. **Prose, wider.** Rule 11 reads every top-level Markdown file, every top-level file under
+    `docs/` except the decision log and the gates' own reports, the Space's sources, the Hub
+    exporters and every JSON file rules 4 to 13 read; it knows more phrasings
+    (`H5: confirmed`, `H4 is validated`, `H2 does hold`); a question is not an assertion.
+
+What this still cannot see (the fuzz report that would count it is not committed yet):
+a number on a surface that is not the record's; a verdict in words outside the phrasings of
+rule 16, or under a key that names no hypothesis and no registered key (`"verdict": "holds"`);
+a post-hoc file name assembled at run time; whether a diagnostic's hypothesis tag in
+`KNOWN_BOOLEANS` is the right one, which is a reader's judgement.
 """
 
 from __future__ import annotations
@@ -348,7 +371,47 @@ SURFACE_JSON: tuple[str, ...] = ("MEASUREMENT_CARD.json", "space/public/data/sta
 SURFACE_COPIES: dict[tuple[str, str], tuple[str, str]] = {
     ("space/public/data/stats.json", "h2.holds"): ("H2", "h2_holds"),
     ("space/public/data/stats.json", "agreement.h5.holds"): ("H5", "holds"),
+    # D151: the Space prints H1's three booleans under its own task names.
+    ("space/public/data/stats.json", "h1.egocentric-10k.tasks.hand_count.within_tolerance"): ("H1", "hand_ge1_rate.within_2pp_tolerance"),
+    ("space/public/data/stats.json", "h1.egocentric-10k.tasks.hand_eq2.within_tolerance"): ("H1", "hand_eq2_rate.within_2pp_tolerance"),
+    ("space/public/data/stats.json", "h1.egocentric-10k.tasks.manipulation.within_tolerance"): ("H1", "active_manipulation_rate.within_2pp_tolerance"),
 }
+
+# --- D151 -------------------------------------------------------------------------------------
+# Rule 13. Every other boolean key on the card and in the Space's data, and what it is.
+SURFACE_BOOLEANS: dict[str, str] = {
+    "within_tolerance": "the 100K check of D066, not pre-registered; the 10K ones are declared copies",
+    "pre_registered": "says which of the two H1 tables is the registered one (REGISTRATION_CLAIMS)",
+    "clustered": "how an interval was computed", "hand_count_unanimous": "prompt sweep, per frame",
+    "manipulation_unanimous": "prompt sweep, per frame", "m": "a label, per frame", "changed": "a label, per frame",
+}
+HYPOTHESIS_KEY = re.compile(r"^[Hh][1-7]b?(?:_(?:holds|held|verdict|result|outcome|supported|confirmed|met|passes|passed))?$")
+REGISTRATION_KEY = re.compile(r"^(?:is_)?(?:pre_?)?registered$|^confirmatory$")
+REGISTRATION_WORDS: frozenset[str] = frozenset({"registered", "pre_registered", "preregistered", "confirmatory"})
+REGISTRATION_LABEL_KEYS: frozenset[str] = frozenset({"status", "estimand", "analysis", "kind"})
+# (file, dotted path) -> the registered section a `true` there refers to.
+REGISTRATION_CLAIMS: dict[tuple[str, str], str] = {
+    ("space/public/data/stats.json", "h1.egocentric-10k.pre_registered"): "H1",
+}
+# Rule 14. The top-level keys of a mixed file that are not registered sections.
+MIXED_OTHER: dict[str, dict[str, str]] = {
+    "data/wave4_analysis.json": {
+        "n_primary": "count", "n_retest": "count", "retest_separation": "disclosure (D076)",
+        "vendor_agreement_and_h5": "post_hoc", "h6_a8_baseline": "post_hoc",
+    },
+}
+# Rule 15. The Space's provenance entries for registered analyses, and the record each cites.
+SPACE_PROVENANCE: dict[str, str] = {
+    "e2": "data/e2_full_n10000.json#H1", "h1": "data/e2_full_n10000.json#H1",
+    "h2": "data/h2_design_effect.S10k-S.json", "prompt_sweep": "data/e5_full_n2000.json#H3",
+    "h4": "data/wave4_analysis.json#H4", "h5": "data/wave4_analysis.json#H5",
+    "intra_rater": "data/wave4_analysis.json#intra_rater", "ppi": "data/wave4_analysis.json#ppi",
+    "calibration": "data/wave4_analysis.json#H7_calibration",
+}
+# Rule 16. What rule 11 reads beyond PROSE_SURFACES; the fuzz report quotes its own mutants.
+FUZZ_REPORTS: tuple[str, ...] = ("docs/REGISTERED-BOUNDARY-FUZZ.json", "docs/REGISTERED-BOUNDARY-FUZZ.md")
+PROSE_UNREAD: frozenset[str] = frozenset({"docs/DECISIONS.md", "docs/REGISTERED-BOUNDARIES.json", "docs/REGISTERED-BOUNDARIES.md", *FUZZ_REPORTS})
+PROSE_SOURCE_GLOBS: tuple[str, ...] = ("space/README.md", "space/src/*.ts", "space/src/*.tsx", "scripts/export_hf_dataset.py", "scripts/export_hf_model.py")
 
 
 
@@ -379,7 +442,12 @@ PROSE_SURFACES: tuple[str, ...] = (
 )
 # The hypotheses whose record states one boolean for the whole hypothesis, and that boolean.
 PROSE_VERDICTS: dict[str, tuple[str, str]] = {"H2": ("H2", "h2_holds"), "H4": ("H4", "holds"), "H5": ("H5", "holds"), "H6": ("H6", "holds")}
-PROSE_AFFIRM = r"\b{h}\b(?:\s*\([^)]{{0,80}}\))?\s+(?:holds|held|is met|was met|is confirmed|was confirmed|is supported|was supported|passes|passed)\b"
+PROSE_AFFIRM = (
+    r"\b{h}\b[`*]{{0,2}}(?:\s*\([^)]{{0,80}}\))?(?:\s+(?:therefore|thus|now|still|also|indeed))?"
+    r"(?:\s+(?:holds|held|(?:does|did)\s+hold|passes|passed|stands|succeeds|succeeded"
+    r"|(?:is|was|has\s+been)\s+(?:met|confirmed|supported|validated|corroborated|accepted|borne\s+out|satisfied|established))"
+    r"|\s*(?::|--|=)\s*(?:holds|held|confirmed|supported|met|PASS|true))\b(?!\s+(?:no|false)\b)"
+)
 PROSE_DENY = r"\b{h}\b(?:\s*\([^)]{{0,80}}\))?\s+(?:does not hold|did not hold|does NOT hold|is not met|was not met|fails|failed)\b"
 # A sentence with one of these before the match is a condition or a question, not a statement.
 PROSE_HEDGES = re.compile(r"\b(?:if|whether|would|unless|had|were|could|should|might|until|before)\b", re.I)
@@ -735,10 +803,14 @@ def check_read_graph(root: Path, tracked: list[str]) -> list[str]:
     for source in _expand(root, tracked, VERDICT_PATH_SOURCES):
         text = (root / source).read_text(errors="replace")
         for basename in post_hoc:
-            if basename in text:
+            if basename in text or Path(basename).stem in text:  # D151: with or without the suffix
                 findings.append(
                     f"{source}: on the path of a registered verdict, and names the post-hoc artifact {basename}"
                 )
+        for mixed, others in sorted(MIXED_OTHER.items()):
+            for section in sorted(k for k, kind in others.items() if kind == "post_hoc"):
+                if section in text:
+                    findings.append(f"{source}: on the path of a registered verdict, and names the post-hoc section `{section}` of {mixed}")
     for reg in REGISTERED:
         if not (root / reg.runner).is_file():
             findings.append(f"{reg.hypothesis}: runner {reg.runner} is gone")
@@ -994,10 +1066,13 @@ def check_booleans(
         path = root / derived.path
         if not path.is_file() or path.suffix != ".json":
             continue
+        # Per file, not per boolean: one artifact holds a boolean per frame.
+        inside_prefixes = tuple(f"{prefix}." for prefix in inside.get(derived.path, []))
+        alternative_parents = [p for (f, p) in SECTION_ALTERNATIVES if f == derived.path]
         for dotted, key, value in _boolean_paths(_load(root, derived.path)):
             if key in VERDICT_KEYS:
                 continue  # rule 4
-            if any(dotted.startswith(f"{prefix}.") for prefix in inside.get(derived.path, [])):
+            if inside_prefixes and dotted.startswith(inside_prefixes):
                 continue  # inside a registered section of a mixed file: rule 7 locks it
             if (derived.path, dotted) in BOOLEAN_COPIES:
                 name, rel = BOOLEAN_COPIES[(derived.path, dotted)]
@@ -1008,7 +1083,7 @@ def check_booleans(
                     findings.append(f"{derived.path}: `{dotted}` is {value!r}; the registered {name} record says {booleans[name][rel]!r}")
                 copies.append({"file": derived.path, "path": dotted, "section": name, "field": rel})
                 continue
-            parent = next((p for (f, p) in SECTION_ALTERNATIVES if f == derived.path and dotted.startswith(f"{p}.")), None)
+            parent = next((p for p in alternative_parents if dotted.startswith(f"{p}.")), None)
             if parent is not None:
                 name = SECTION_ALTERNATIVES[(derived.path, parent)]
                 seen_alternatives.add((derived.path, parent))
@@ -1080,7 +1155,7 @@ def check_surfaces(root: Path, tracked: list[str], booleans: dict[str, dict[str,
         for dotted, key, value in _boolean_paths(payload):
             if key in diagnostic_keys:
                 findings.append(f"{rel}: `{dotted}` is a post-hoc diagnostic boolean on a surface that states registered verdicts")
-            elif key in verdict_keys:
+            elif key in verdict_keys or (rel, dotted) in SURFACE_COPIES:
                 declared = SURFACE_COPIES.get((rel, dotted))
                 if declared is None:
                     findings.append(f"{rel}: verdict-shaped boolean `{dotted}` is not declared in SURFACE_COPIES")
@@ -1091,6 +1166,8 @@ def check_surfaces(root: Path, tracked: list[str], booleans: dict[str, dict[str,
                 elif booleans[name][field] != value:
                     findings.append(f"{rel}: `{dotted}` is {value!r}; the registered {name} record says {booleans[name][field]!r}")
                 seen.append({"file": rel, "path": dotted, "section": name, "field": field})
+            elif rel in SURFACE_JSON and key not in SURFACE_BOOLEANS:  # D151
+                findings.append(f"{rel}: boolean `{dotted}` is under a key not listed in SURFACE_BOOLEANS")
     declared_seen = {(item["file"], item["path"]) for item in seen}
     for (rel, dotted) in sorted(set(SURFACE_COPIES) - declared_seen):
         if (root / rel).is_file():
@@ -1101,25 +1178,173 @@ def check_surfaces(root: Path, tracked: list[str], booleans: dict[str, dict[str,
 def check_prose(root: Path, tracked: list[str], booleans: dict[str, dict[str, bool]]) -> tuple[list[str], list[str]]:
     """Rule 11: no reader-facing file states a verdict the record contradicts, in the fixed phrasings."""
     findings: list[str] = []
-    scanned = [rel for rel in PROSE_SURFACES if rel in tracked and (root / rel).is_file()]
+    wanted = tuple(
+        (hypothesis, field, booleans[name][field])
+        for hypothesis, (name, field) in sorted(PROSE_VERDICTS.items()) if field in booleans.get(name, {})
+    )
+    scanned = [rel for rel in prose_files(tracked) if (root / rel).is_file()]
     for rel in scanned:
-        text = (root / rel).read_text(errors="replace")
-        for hypothesis, (name, field) in sorted(PROSE_VERDICTS.items()):
-            holds = booleans.get(name, {}).get(field)
-            if holds is None:
-                continue
-            pattern = (PROSE_DENY if holds else PROSE_AFFIRM).format(h=re.escape(hypothesis))
-            for match in re.finditer(pattern, text):
-                start = max(text.rfind(".", 0, match.start()), text.rfind("\n\n", 0, match.start())) + 1
-                if PROSE_HEDGES.search(text[start:match.start()]):
-                    continue
-                line = text.count("\n", 0, match.start()) + 1
-                said = " ".join(match.group(0).split())
-                findings.append(
-                    f"{rel}:{line}: says `{said}`; the registered {hypothesis} record says "
-                    f"`{field}` is {str(holds).lower()}"
-                )
+        findings.extend(_prose_findings(root, rel, wanted))
     return findings, scanned
+
+
+def prose_files(tracked: list[str]) -> list[str]:
+    """Rule 16: the nine files of rule 11, the other reader-facing text, and the JSON the gate reads."""
+    json_read = {*(d.path for d in DERIVED if d.path.endswith(".json")), *surface_files(tracked), *(c.path for c in POSTHOC_COMPANIONS)}
+    wider = [
+        p for p in tracked
+        if (p.endswith(".md") and ("/" not in p or (p.startswith("docs/") and "/" not in p[len("docs/"):])))
+        or any(fnmatch.fnmatchcase(p, g) for g in PROSE_SOURCE_GLOBS) or p in json_read
+    ]
+    listed = [p for p in PROSE_SURFACES if p in tracked]
+    return listed + sorted(p for p in wider if p not in listed and p not in PROSE_UNREAD)
+
+
+def _prose_findings(root: Path, rel: str, wanted: tuple[tuple[str, str, bool], ...]) -> list[str]:
+    findings: list[str] = []
+    text = (root / rel).read_text(errors="replace")
+    for hypothesis, field, holds in wanted:
+        if hypothesis not in text:
+            continue
+        pattern = (PROSE_DENY if holds else PROSE_AFFIRM).format(h=re.escape(hypothesis))
+        for match in re.finditer(pattern, text):
+            start = max(text.rfind(".", 0, match.start()), text.rfind("\n\n", 0, match.start())) + 1
+            if PROSE_HEDGES.search(text[start:match.start()]):
+                continue
+            if re.match(r"[^.!?\n]*\?", text[match.end():]):  # D151: a question asserts nothing
+                continue
+            line = text.count("\n", 0, match.start()) + 1
+            said = " ".join(match.group(0).split())
+            findings.append(
+                f"{rel}:{line}: says `{said}`; the registered {hypothesis} record says "
+                f"`{field}` is {str(holds).lower()}"
+            )
+    return findings
+
+
+def _scalar_paths(obj: Any, prefix: str = "") -> list[tuple[str, str, Any]]:
+    """(dotted path, key, value) of every leaf under a key that is not a container, at any depth."""
+    found: list[tuple[str, str, Any]] = []
+    if isinstance(obj, dict):
+        for key, value in obj.items():
+            path = f"{prefix}.{key}" if prefix else key
+            if isinstance(value, (dict, list)):
+                found.extend(_scalar_paths(value, path))
+            else:
+                found.append((path, key, value))
+    elif isinstance(obj, list):
+        for index, value in enumerate(obj):
+            if isinstance(value, (dict, list)):
+                found.extend(_scalar_paths(value, f"{prefix}[{index}]"))
+    return found
+
+
+def _shapes(obj: Any, verdict_keys: frozenset[str]) -> list[tuple[str, str]]:
+    """Rule 13 for one parsed file: (dotted path, what is wrong with it), or ("?path", ...) for a claim to check."""
+    found: list[tuple[str, str]] = []
+    for dotted, key, value in _scalar_paths(obj):
+        if value is None:
+            continue
+        if key in verdict_keys and not isinstance(value, bool):
+            found.append((dotted, f"holds {value!r} under a registered verdict key; a verdict is a boolean"))
+        elif HYPOTHESIS_KEY.match(key):
+            found.append((dotted, f"is {value!r} under a key that names a hypothesis"))
+        elif (REGISTRATION_KEY.match(key) and value is True) or (
+            key in REGISTRATION_LABEL_KEYS and isinstance(value, str) and value.lower().replace("-", "_") in REGISTRATION_WORDS
+        ):
+            found.append(("?" + dotted, f"says `{key}: {json.dumps(value)}`"))
+    return found
+
+
+def check_shapes(root: Path, tracked: list[str], booleans: dict[str, dict[str, bool]]) -> list[str]:
+    """Rules 13 and 14: a verdict in another shape, a claim to be registered, an undeclared section of a mixed file."""
+    findings: list[str] = []
+    verdict_keys = frozenset(VERDICT_KEYS | {path.rpartition(".")[2] for name in booleans for path in booleans[name]})
+    inside: dict[str, tuple[str, ...]] = {}
+    for section in REGISTERED_SECTIONS:
+        inside[section.file] = (*inside.get(section.file, ()), f"{section.path}.")
+    claimed: set[tuple[str, str]] = set()
+    for rel in sorted({*(d.path for d in DERIVED if d.path.endswith(".json")), *surface_files(tracked)}):
+        if not (root / rel).is_file():
+            continue
+        try:
+            payload = _load(root, rel)
+        except json.JSONDecodeError:
+            continue  # rule 10 reports it
+        for dotted, what in _shapes(payload, verdict_keys):
+            claim = dotted.startswith("?")
+            dotted = dotted.lstrip("?")
+            if rel in inside and dotted.startswith(inside[rel]):
+                continue  # rule 7 locks it
+            if claim and (rel, dotted) in REGISTRATION_CLAIMS:
+                claimed.add((rel, dotted))
+                continue
+            findings.append(f"{rel}: `{dotted}` {what}" + ("; it is not declared in REGISTRATION_CLAIMS" if claim else ""))
+    for (rel, dotted) in sorted(set(REGISTRATION_CLAIMS) - claimed):
+        if (root / rel).is_file():
+            findings.append(f"{rel}: `{dotted}` is declared in REGISTRATION_CLAIMS and no longer says so")
+    for rel, others in sorted(MIXED_OTHER.items()):
+        if not (root / rel).is_file():
+            continue
+        registered = {section.path.split(".")[0] for section in REGISTERED_SECTIONS if section.file == rel}
+        present = set(_load(root, rel))
+        for key in sorted(present - registered - set(others)):
+            findings.append(f"{rel}: top-level `{key}` is neither a registered section nor listed in MIXED_OTHER")
+        for key in sorted(set(others) - present):
+            findings.append(f"{rel}: MIXED_OTHER lists `{key}`, which the file no longer has")
+    for mixed in sorted(d.path for d in DERIVED if d.kind == "mixed" and d.path not in MIXED_OTHER):
+        findings.append(f"{mixed}: a mixed file with no entry in MIXED_OTHER")
+    return findings
+
+
+def check_references(root: Path) -> list[str]:
+    """Rule 15: what the card's claims and the Space's provenance cite."""
+    findings: list[str] = []
+    post_hoc = [d.path for d in DERIVED if d.kind == "post_hoc"]
+    post_hoc += [f"{rel}#{key}" for rel, others in sorted(MIXED_OTHER.items()) for key, kind in others.items() if kind == "post_hoc"]
+    records: dict[str, list[str]] = {}
+    for reg in REGISTERED:
+        for hypothesis in reg.hypothesis.split(", "):
+            records[hypothesis] = [f"{rel}#{hypothesis}" for rel in reg.records]
+    for section in REGISTERED_SECTIONS:
+        records.setdefault(section.name, [f"{section.file}#{section.path}"])
+    for rel in (CARD, SPACE_STATS):
+        if not (root / rel).is_file():
+            continue
+        try:
+            payload = _load(root, rel)
+        except json.JSONDecodeError:
+            continue
+        for dotted, key, value in _scalar_paths(payload):
+            if key in ("claim_ref", "record_ref") and isinstance(value, str):
+                for ref in post_hoc:
+                    if ref in value:
+                        findings.append(f"{rel}: `{dotted}` cites the post-hoc {ref}")
+        if rel == SPACE_STATS:
+            provenance = payload.get("provenance", {}) if isinstance(payload, dict) else {}
+            for name, ref in sorted(SPACE_PROVENANCE.items()):
+                cited = provenance.get(name, {}).get("claim_ref") if isinstance(provenance.get(name), dict) else None
+                if cited != ref:
+                    findings.append(f"{rel}: `provenance.{name}.claim_ref` is {cited!r}; the registered record is {ref}")
+            continue
+        opened: dict[str, int] = {}
+        for claim in payload.get("claims", []) if isinstance(payload, dict) else []:
+            statement, cited = str(claim.get("statement", "")), str(claim.get("record_ref", ""))
+            match = re.match(r"(H[1-7]b?)\b", statement)
+            hypothesis = match.group(1) if match else None
+            if hypothesis in records:
+                opened[hypothesis] = opened.get(hypothesis, 0) + 1
+                if sorted(part.strip() for part in cited.split(",")) != sorted(records[hypothesis]):
+                    findings.append(f"{rel}: the claim that opens with {hypothesis} cites `{cited}`; its record is {', '.join(records[hypothesis])}")
+            elif (
+                cited.startswith("data/") and not any(ref in cited for refs in records.values() for ref in refs)
+                and not re.search(r"\bnot pre-?registered\b", statement, re.I)
+            ):
+                findings.append(f"{rel}: a claim citing `{cited}`, which is no registered record, does not say `not pre-registered`")
+        for hypothesis, count in sorted(opened.items()):
+            if count > 1:
+                findings.append(f"{rel}: {count} claims open with {hypothesis}; expected one")
+    return findings
 
 
 def audit(root: Path, tracked: list[str]) -> tuple[dict[str, Any], list[str]]:
@@ -1146,6 +1371,8 @@ def audit(root: Path, tracked: list[str]) -> tuple[dict[str, Any], list[str]]:
     findings.extend(prose_findings)
     companion_findings, companions = check_companions(root, tracked, booleans)
     findings.extend(companion_findings)
+    findings.extend(check_shapes(root, tracked, booleans))  # D151
+    findings.extend(check_references(root))
     payload: dict[str, Any] = {
         "decision": DECISION,
         "what": "Which committed files state a registered verdict, which are post hoc, and where the two meet. "
