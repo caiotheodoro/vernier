@@ -21,7 +21,7 @@ it again, and deleting it is the owner's act. What can be said about it is wheth
 it carries are in a branch whose head the workflow passed, and that is what the extra columns
 and the closing sentence say. A red head that is *not* contained is listed by name.
 
-`--runs N` (D151) records the N newest runs of each named branch and not the default five, and
+`--runs N` (D153) records the N newest runs of each named branch and not the default five, and
 writes N into the snapshot so the rendering states the limit it was taken with. A branch pushed
 more than five times loses its older runs from a default record each time it is retaken.
 

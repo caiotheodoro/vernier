@@ -289,7 +289,7 @@ def test_makefile_wires_the_gate_into_validate() -> None:
     assert "\tpython3 scripts/check_ci_observations.py\n" in makefile
 
 
-# --- job-log excerpts (D151) ---------------------------------------------------------------
+# --- job-log excerpts (D153) ---------------------------------------------------------------
 
 _LOG_LINES = b"2000-01-01T00:00:00.0000000Z gate: REFUSING\n2000-01-01T00:00:01.0000000Z make: *** Error 1\n"
 
@@ -346,7 +346,7 @@ def test_an_excerpt_with_no_record_a_wrong_run_or_a_stray_file_is_refused(tmp_pa
 
 
 def test_this_repository_s_excerpt_holds_the_lines_d150_quotes() -> None:
-    """D150 typed the gate's figures from a log; the lines are now a file (D151)."""
+    """D150 typed the gate's figures from a log; the lines are now a file (D153)."""
     directory = _REPO / cio.LOGS_DIR / "46609274616"
     text = (directory / "validate-check-deterministic.log").read_text()
     assert "data/ppi_coverage_surface_posthoc.json: of 14729 values on both sides, 14 float(s) differ (largest difference 2.600e-01)" in text

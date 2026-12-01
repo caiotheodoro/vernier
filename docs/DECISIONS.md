@@ -4788,7 +4788,7 @@ No tolerance was added and the artifact was not moved from the byte gate to a nu
 
 ---
 
-## D151 — The run record is retaken at the fifth integrated head, with every run of that branch; the lines D150 quoted from a log are committed (2026-12-01 UTC)
+## D153 — The run record is retaken at the fifth integrated head, with every run of that branch; the lines D150 quoted from a log are committed (2026-12-01 UTC)
 
 The wave-5 independent verifier's first nonblocking item. Written on `hillclimb/w6/vernier-ci-runs-final-retake`, cut from the head of `hillclimb/w5-integrated-vernier`. No earlier entry is edited.
 

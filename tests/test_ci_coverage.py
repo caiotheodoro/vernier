@@ -300,7 +300,7 @@ def test_a_snapshot_without_remote_heads_renders_as_it_did_before() -> None:
 
 
 def test_the_rendering_states_the_limit_the_snapshot_was_taken_with() -> None:
-    # A snapshot without the key was taken with the default and renders as it always did (D151).
+    # A snapshot without the key was taken with the default and renders as it always did (D153).
     default = observe_ci_runs.render(_SNAPSHOT)
     assert f"Newest first, at most {observe_ci_runs.RUNS_PER_BRANCH}:" in default
     wider = observe_ci_runs.render({**_SNAPSHOT, "runs_per_branch": 10})

@@ -28,7 +28,7 @@ evidence has them committed here, unedited, and this gate (`make check-ci-observ
 4. **An observation is committed once.** No two files under `docs/observations/` have the same
    bytes, and a run's uploaded report is not filed under
    `docs/observations/dinov2-reextraction/`, where no provenance record ties it to a commit.
-5. **A committed log excerpt is of a run the record lists** (D151). Each directory under
+5. **A committed log excerpt is of a run the record lists** (D153). Each directory under
    `docs/observations/ci-logs/<run id>/` holds `excerpt.json` and the file it names. The run id
    is the directory's and is in `docs/CI-RUNS.json` for the commit the record names, and the
    excerpt's bytes have the SHA-256 the record gives. It does not show that the lines are
