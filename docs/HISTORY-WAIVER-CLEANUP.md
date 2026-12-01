@@ -6,7 +6,7 @@
 
 ## State: branch not deleted, waiver in place
 
-Evidence computed against commit `46d98d0f9f019162482a11cfee368ae2d18cf7d8` by `scripts/history_waiver_cleanup.py verify --remote`.
+Evidence computed against commit `2eec0dde5234224f85d7d5c6379794fdabab4066` by `scripts/history_waiver_cleanup.py verify --remote`.
 
 ## Verdict
 
@@ -26,7 +26,7 @@ Lines the branch added to files it modified, and that `HEAD` does not have verba
 
 11851 bytes, 277 lines, SHA-256 `9377338bfcb54af7ef010d0b4b0d5f49fab0beae1658e0eafef08109efd7c933`. Findings by the scan's own rules: `private-key-block` at line 219 (match digest `03d104c669e3`). Key footer lines: 0. Lines that look like key body: 0.
 
-Refs in the clone: 29. Reaching the blob:
+Refs in the clone: 50. Reaching the blob:
 
 - `hillclimb/w1/vernier-artifact-release` at `6fc2a3ae0a2e11dd5d592d31b71d825fbaa20351`
 
@@ -90,15 +90,13 @@ Run in a throwaway clone made through git's transport, holding every ref of the 
 
 ## The remote
 
-`git ls-remote` on https://github.com/caiotheodoro/vernier at 2026-12-01T00:01:13Z: 30 refs (27 under `refs/heads`, 3 under `refs/tags`); listing SHA-256 `7f25b5e40488646fe93b1238539678f80a7c6b4ff9561f648c1be1998fb36981`. Reaching a waived blob:
+`git ls-remote` on https://github.com/caiotheodoro/vernier at 2026-12-01T03:13:20Z: 48 refs (45 under `refs/heads`, 3 under `refs/tags`); listing SHA-256 `9e36098e7b5fd50d6ff2541a36b424cc63dc6e1b153b9ee49301d6886d132086`. Reaching a waived blob:
 
 - `refs/heads/hillclimb/w1/vernier-artifact-release` at `6fc2a3ae0a2e11dd5d592d31b71d825fbaa20351`
 
-Remote refs whose tip the clone lacked, and so could not be checked: 3. Tracking refs that did not match the remote: 0.
+Remote refs whose tip the clone lacked, and so could not be checked: 1. Tracking refs that did not match the remote: 1.
 
-- not checked: `refs/heads/hillclimb/w3/vernier-availability-refresh`
-- not checked: `refs/heads/hillclimb/w3/vernier-ci-green-close`
-- not checked: `refs/heads/hillclimb/w3/vernier-hf-publication`
+- not checked: `refs/heads/hillclimb/w4/vernier-coverage-communication`
 
 ## Owner runbook
 
@@ -133,13 +131,25 @@ Order matters. If the waiver is removed while the branch exists, the `history` j
    make waiver-removal
    ```
 
-5. Validate and commit on a branch CI runs on. `make space-stats` comes first because step 4 added a decision entry and the Space's statistics count them.
+5. Rebuild the Space's statistics and commit on a branch CI runs on. Step 4 added a decision entry and the Space's statistics count them. Do not expect `make validate` to pass yet: `docs/AVAILABILITY.json` and `docs/HF-PUBLISH-PLAN.json` hash `space/public/data/stats.json`, so `check-release-metadata` and `check-hf-publish` fail until step 6 (D125; `docs/HISTORY-WAIVER-FOLLOWUP.md` has the rehearsal that showed it).
 
    ```
    python3 scripts/secret_scan.py --history   # no WAIVED line, exit 0
    make space-stats
-   make validate
    git add -A && git commit -m 'secret-scan: remove the history waiver; its branch is deleted'
+   git push
+   ```
+
+6. Retake the two dated snapshots on the pushed commit (network, read-only; `make space` needs node), commit the four files alone, then validate.
+
+   ```
+   make space
+   make availability
+   make hf-plan
+   git add docs/AVAILABILITY.json docs/AVAILABILITY.md docs/HF-PUBLISH-PLAN.json docs/HF-PUBLISH-PLAN.md
+   git commit -m 'snapshots: retaken after the waiver removal (D125)'
+   make validate
+   git push
    ```
 
 Without `make`: `git apply docs/patches/history-waiver-removal.patch` makes the same three file edits as step 4, checks nothing, and writes no decision entry or observation. Use it only after step 3, write the entry by hand, and delete the patch file in the same commit.
@@ -159,3 +169,5 @@ Or, from any clone that still has the commit: `git push origin 6fc2a3ae0a2e11dd5
 - That no pull-request ref holds it. `git ls-remote` lists `refs/pull/*` when they exist; the listing above is what it returned through the access this clone had.
 - That the hand-merged lines listed as absent are unimportant. They are shown so the owner can read them.
 - Anything about a clone other than the one this ran in. A stale clone keeps its tracking ref, and its scan keeps printing the waiver or, after the removal, refusing, until `git fetch --prune`.
+
+`docs/HISTORY-WAIVER-FOLLOWUP.md` (`docs/DECISIONS.md` D138) takes the first three further: what GitHub's API says about forks and pull requests, the hand-merged Makefile judged rule by rule, and the steps after the deletion run to the end against a scratch remote.

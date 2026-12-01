@@ -11,7 +11,7 @@
         domain-bias distil calibrate probe card validate privacy-gate \
         test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures margin paper paper-tables install-hooks paper-source \
         cluster-posthoc inter-rater-v2 uncertainty \
-        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic freeze-dinov2-features ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow check-ci-observations ci-runs ci-runs-all check-paper-stamp paper-rc check-paper-rc ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish coverage-caveat check-coverage-caveat check-registered-boundaries h2-replay r2-rehearsal check-r2-rehearsal waiver-cleanup-check waiver-cleanup-observe waiver-removal hf-package hf-package-verify hf-load-check snapshot-status ppi-coverage-profile hf-package-offline check-space-build
+        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic freeze-dinov2-features ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow check-ci-observations ci-runs ci-runs-all check-paper-stamp paper-rc check-paper-rc ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish coverage-caveat check-coverage-caveat check-registered-boundaries h2-replay r2-rehearsal check-r2-rehearsal waiver-cleanup-check waiver-cleanup-observe waiver-removal hf-package hf-package-verify hf-load-check snapshot-status ppi-coverage-profile hf-package-offline check-space-build waiver-followup-check waiver-followup-clone waiver-followup-github waiver-followup-rehearse
 
 NOT_YET = @echo "not yet implemented -- see docs/HANDOFF.md for which wave lands this" >&2 && exit 1
 PASS ?= primary
@@ -258,6 +258,20 @@ waiver-cleanup-observe:  ## NETWORK, read-only (one `git ls-remote`): recompute 
 
 waiver-removal:  ## NETWORK, read-only; edits tracked files. Owner, after deleting the branch: remove the waiver. Refuses while any ref reaches the waived blob.
 	python3 scripts/history_waiver_cleanup.py apply-removal
+
+# What D123's report left open (D138, docs/HISTORY-WAIVER-FOLLOWUP.md). The check is offline and
+# also runs inside the test suite; the other three write the two follow-up files and nothing else.
+waiver-followup-check:  ## Offline, writes nothing: the follow-up page is the rendering of its record and no recorded check failed.
+	python3 scripts/history_waiver_followup.py check
+
+waiver-followup-clone:  ## Offline: judge the hand-merged Makefile of the waived branch rule by rule.
+	python3 scripts/history_waiver_followup.py clone
+
+waiver-followup-github:  ## NETWORK, read-only: forks, pull requests, branch protection and GitHub's compare for the waived branch. HEAD must be pushed.
+	python3 scripts/history_waiver_followup.py github
+
+waiver-followup-rehearse:  ## Offline, slow: the whole post-delete path (waiver-removal, space-stats, validate -k) in a scratch remote and clone. Deletes nothing here.
+	python3 scripts/history_waiver_followup.py rehearse-removal --validate
 
 # Two locks, both checked: docs/FROZEN.sha256 (docs/PRIVACY-CI.md) and the release lock
 # release/FROZEN-INPUTS.sha256 (docs/RELEASE.md), which also pins the upstream prompts.

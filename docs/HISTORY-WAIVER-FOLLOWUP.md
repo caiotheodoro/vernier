@@ -1,0 +1,68 @@
+# History waiver: what the cleanup report left open, observed
+
+<!-- Rendered by scripts/history_waiver_followup.py from docs/HISTORY-WAIVER-FOLLOWUP.json. Do not edit: tests/test_history_waiver_followup.py fails if this file is not that rendering. -->
+
+`docs/HISTORY-WAIVER-CLEANUP.md` ends with what it does not establish. This page takes three of those items: the hand-merged lines it listed and did not judge, what GitHub says beyond a ref listing, and what `make validate` says about the tree that `make waiver-removal` leaves. No branch was deleted and no history was rewritten to produce it; the deletion is still the owner's (`docs/HISTORY-WAIVER-CLEANUP.md`, step 3).
+
+## 1. The hand-merged Makefile, judged by rule
+
+Computed against commit `2eec0dde5234224f85d7d5c6379794fdabab4066`. The cleanup report compares lines; a line that was reworded at `HEAD` counts there as absent. This compares rules: a target the branch defined must be defined at `HEAD`, and a prerequisite the branch gave a target must still be one of that target's.
+
+`Makefile` on `hillclimb/w1/vernier-artifact-release` (`6fc2a3ae0a2e`):
+
+| | Count | Missing at `HEAD` |
+|---|---|---|
+| Targets the branch defined: `check-frozen`, `release`, `release-verify` | 3 | none |
+| Prerequisites the branch added: `.PHONY: check-frozen`, `.PHONY: release`, `.PHONY: release-verify`, `validate: check-frozen` | 4 | none |
+
+Every rule the branch added to a hand-merged Makefile is at `HEAD`: yes.
+
+Limit: rules only. Help text after `##` and comments are not compared, and a recipe is compared by the cleanup report's line check, not here.
+
+## 2. GitHub, beyond the ref listing
+
+GitHub's REST API for https://github.com/caiotheodoro/vernier at 2026-12-01T03:07:14Z (authenticated), compared with the clone at commit `2eec0dde5234224f85d7d5c6379794fdabab4066`. The repository is public; its default branch is `main`.
+
+| Check | Holds | Observed |
+|---|---|---|
+| The API answered every repository-level request | yes | status 200 |
+| No fork | yes | 0 listed; `forks_count` 0 |
+| No pull request, open or closed, and no `refs/pull/*` | yes | 0 listed; 0 of 48 refs in `git ls-remote` |
+| The branch's tip on GitHub is the tip the evidence was computed for | yes | `6fc2a3ae0a2e11dd5d592d31b71d825fbaa20351` |
+| That tip is the head of no other branch | yes | `hillclimb/w1/vernier-artifact-release` |
+| The branch is not protected, so the deletion in step 3 is not refused for that | yes | protected: false |
+| GitHub's comparison of `HEAD` with the branch agrees with the clone's | yes | below |
+
+`compare/2eec0dde5234...6fc2a3ae0a2e`: ahead by 2, behind by 145, merge base `b08d4fa83c33b95534af2bfad3a230e0f064a9a3`, 6 files. The clone: 2 commits `HEAD` lacks, merge base `b08d4fa83c33b95534af2bfad3a230e0f064a9a3`, 6 paths. Commit ids, merge base, and the blob id of every file are the same in both. Pull requests holding the tip: 0.
+
+Blob `6369911b794d47a14b1fc47b3594b9a0767d5f87`: served by the API now: yes (11851 bytes reported, 11851 in the clone). It is expected to be served while the branch exists; ask again after the deletion.
+
+Limits. The API lists public forks and the pull requests of this repository. It does not list a clone on someone's disk, a mirror on another host, or a private copy. It says nothing about how long GitHub serves an unreferenced commit by id after a branch is deleted. One reading, dated; a fork or a pull request opened afterwards is not in it, so step 1 of the runbook reads it again.
+
+## 3. The whole post-delete path, rehearsed
+
+Run at 2026-12-01T03:48:53Z on commit `8cb3747d5ea48075c8a8485393bd719c02620b5a` (work tree clean: no), Python 3.11.18, by `scripts/history_waiver_followup.py rehearse-removal --validate`. A scratch bare repository stood for the remote, with 49 refs: every ref of the clone, and one more for the commit under test. A clone of it stood for the owner's. Deleted, on the scratch remote only: `hillclimb/w1/vernier-artifact-release`. The steps are the runbook's 3 to 5.
+
+| Step | Expected | Observed | OK |
+|---|---|---|---|
+| apply-removal while the branch exists | exit 1, REFUSING, no file changed | `{"exit": 1, "changed": []}` | yes |
+| branch deleted on the scratch remote, scratch clone fetched with --prune | no ref of the clone reaches a waived blob | `[]` | yes |
+| apply-removal after the deletion | exit 0; exactly the seven files it names change | `{"exit": 0, "changed": ["docs/DECISIONS.md", "docs/HANDOFF.md", "docs/HISTORY-WAIVER-CLEANUP.json", "docs/HISTORY-WAIVER-CLEANUP.md", "docs/PRIVACY-CI.md", "docs/patches/history-waiver-removal.patch", "scripts/secret_scan.py"]}` | yes |
+| docs/DECISIONS.md | the text before is a prefix of the text after; one entry appended, numbered next | `{"appended": ["D131"]}` | yes |
+| scripts/secret_scan.py and the cleanup report | the table is empty; the report gains post_delete and keeps the evidence taken before | `{"table_empty": true, "post_delete": true, "evidence_kept": true}` | yes |
+| the three files the patch covers | byte-identical to what docs/patches/history-waiver-removal.patch produces | `true` | yes |
+| scripts/secret_scan.py --history | exit 0, no WAIVED line | `{"exit": 0, "waived_lines": 0}` | yes |
+| history_waiver_cleanup.py verify --check | exit 0: the report is the record of the removal | `{"exit": 0}` | yes |
+| apply-removal a second time | exit 0, nothing written twice | `{"exit": 0}` | yes |
+| make space-stats | exit 0 | `{"exit": 0, "also_changed": ["space/public/data/stats.json"]}` | yes |
+| scripts/snapshot_freshness.py after make space-stats | exit 1, naming space/public/data/stats.json alone: the new decision entry changes the Space's statistics, which both dated snapshots hash (D125) | `{"exit": 1, "files_named": ["space/public/data/stats.json"]}` | yes |
+| commit in the scratch clone | the tree is clean afterwards | `{"exit": 0, "clean": true}` | yes |
+| make -k validate on the committed tree the removal leaves | the only targets that fail are the two snapshot gates and the test suite, and the only test files with a failure are the three that hold the snapshots; no tracked file is written | `{"exit": 2, "pytest": ["5 failed, 1484 passed, 8 skipped"], "targets_failed": ["check-hf-publish", "check-release-metadata", "test"], "test_files_failed": ["tests/test_check_release_metadata.py", "tests/test_hf_publish.py", "tests/test_snapshot_freshness.py"], "also_changed": [], "log_sha256": "708d36549bbb69cd0a117b7315893c6a09d5e6b89d2badb924d079c8617a4ed4"}` | yes |
+
+Every step as expected: yes.
+
+The removal edit this rehearsed has SHA-256 `a70ef53d4f2117f4f84cee2c77edeea3cdce32f754af71c735ed6ad116ac3efe` (the text of `docs/patches/history-waiver-removal.patch`). `make validate` fails if the patch changes and this record does not.
+
+What this found. The runbook used to end with `make validate` straight after `make space-stats`. That fails: the decision entry `make waiver-removal` appends changes `space/public/data/stats.json`, and `docs/AVAILABILITY.json` and `docs/HF-PUBLISH-PLAN.json` both hash that file (D125). The runbook in `docs/HISTORY-WAIVER-CLEANUP.md` now commits and pushes first, retakes the two snapshots, and validates after. The rehearsal cannot retake them, since that needs the network and a commit GitHub has, so what it holds is narrower: after the commit, those two gates and the tests that hold the same snapshots are all that fails, and the snapshot check names that file alone. A first rehearsal validated before committing and two more things failed, `check-deterministic` and two tests that read the list of tracked files, both because the removal deletes a tracked file; that is why step 5 commits first.
+
+Limits. The scratch remote is a local repository, not GitHub: branch protection, the push itself, the snapshot retake and CI are not exercised. The decision entry the rehearsal wrote names the scratch remote and is discarded with it. The run is of one commit; a later commit that changes a gate, or adds a file that cites the waiver, is not covered until this is run again. `make validate` in the scratch clone reads the same installed dependencies as the checkout it was started from.

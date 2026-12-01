@@ -498,7 +498,9 @@ _PRIVACY_AFTER = """## History waivers
 empty. It held one entry, for a key header with no key under it in a test fixture that only
 `hillclimb/w1/vernier-artifact-release` reached (`docs/DECISIONS.md` D107, D109); the entry
 was removed after the owner deleted that branch. `docs/HISTORY-WAIVER-CLEANUP.md` has what was
-verified before the deletion, what was observed after it, and how to restore the branch.
+verified before the deletion, what was observed after it, and how to restore the branch;
+`docs/HISTORY-WAIVER-FOLLOWUP.md` has what GitHub's API showed and the rehearsal of the removal
+(D138).
 
 An entry names the full blob id, the rule, the line, the match digest and the SHA-256 of the
 blob, and applies only when all agree. The scan prints every waiver it applies.
@@ -666,7 +668,7 @@ def apply_removal(root: Path, waivers: Waivers, remote: str | None, *, dry_run: 
     spent = root / PATCH_PATH
     if spent.exists():
         spent.unlink()
-    print(f"history-waiver-cleanup: waiver removed; {post['decision']} appended. Run `make validate`, then commit.")
+    print(f"history-waiver-cleanup: waiver removed; {post['decision']} appended. Next: steps 5 and 6 of {REPORT_MD}.")
     return 0
 
 
@@ -863,8 +865,17 @@ def render(report: dict[str, Any]) -> str:  # noqa: C901, PLR0912, PLR0915 - one
                     "make waiver-removal",
                 ),
                 (
-                    "Validate and commit on a branch CI runs on. `make space-stats` comes first because step 4 added a decision entry and the Space's statistics count them.",
-                    "python3 scripts/secret_scan.py --history   # no WAIVED line, exit 0\nmake space-stats\nmake validate\ngit add -A && git commit -m 'secret-scan: remove the history waiver; its branch is deleted'",
+                    "Rebuild the Space's statistics and commit on a branch CI runs on. Step 4 added a decision entry and the Space's statistics count them. "
+                    "Do not expect `make validate` to pass yet: `docs/AVAILABILITY.json` and `docs/HF-PUBLISH-PLAN.json` hash `space/public/data/stats.json`, "
+                    "so `check-release-metadata` and `check-hf-publish` fail until step 6 (D125; `docs/HISTORY-WAIVER-FOLLOWUP.md` has the rehearsal that showed it).",
+                    "python3 scripts/secret_scan.py --history   # no WAIVED line, exit 0\nmake space-stats\n"
+                    "git add -A && git commit -m 'secret-scan: remove the history waiver; its branch is deleted'\ngit push",
+                ),
+                (
+                    "Retake the two dated snapshots on the pushed commit (network, read-only; `make space` needs node), commit the four files alone, then validate.",
+                    "make space\nmake availability\nmake hf-plan\n"
+                    "git add docs/AVAILABILITY.json docs/AVAILABILITY.md docs/HF-PUBLISH-PLAN.json docs/HF-PUBLISH-PLAN.md\n"
+                    "git commit -m 'snapshots: retaken after the waiver removal (D125)'\nmake validate\ngit push",
                 ),
             ]
             for text, cmd in steps:
@@ -898,6 +909,11 @@ def render(report: dict[str, Any]) -> str:  # noqa: C901, PLR0912, PLR0915 - one
         "- That the hand-merged lines listed as absent are unimportant. They are shown so the owner can read them.\n"
         "- Anything about a clone other than the one this ran in. A stale clone keeps its tracking ref, and its "
         "scan keeps printing the waiver or, after the removal, refusing, until `git fetch --prune`.\n"
+    )
+    w(
+        "`docs/HISTORY-WAIVER-FOLLOWUP.md` (`docs/DECISIONS.md` D138) takes the first three further: what "
+        "GitHub's API says about forks and pull requests, the hand-merged Makefile judged rule by rule, and the "
+        "steps after the deletion run to the end against a scratch remote.\n"
     )
     return "\n".join(o)
 
