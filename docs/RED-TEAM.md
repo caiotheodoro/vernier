@@ -271,3 +271,21 @@ design effect given in `summary.exact_first_design_effect_losing_any_rejection`;
 every gold design effect the project has committed, and none is committed for Ego4D. Still
 open: the path is one line through a two-parameter family; rater error; Ego4D's clustering; no
 corrected interval.
+
+**The third answer was attacked in turn (D140).** D133 named three things it left open and
+`data/ppi_coverage_surface_posthoc.json` (`make ppi-coverage-surface`) commits a figure for each.
+Moving the two judge rows separately finds populations in which the printed interval covers far
+less than anywhere on D133's path, in most cells; they pair missed positives where the judge
+said no with no over-call where it said yes. As in D133, the deepest falls are in populations
+the observed rows reject and sit at the edge of the grid, the overall minimum among populations
+they do not reject moves little, and single cells there fall further. Rater error is the larger
+finding: at flip rates read from the committed blind re-label, and more so at the upper bound
+that re-label leaves open, the prevalence intervals cover the true prevalence much less often
+than they cover the rater's answer, and the re-label can only put a floor under that error. A
+margin is hurt less when both corpora share the error. The exact test behind the Ego4D leads
+is untouched by error shared across corpora and would need a one-corpus error several times the
+re-label's upper bound to be explained away; without D133's rounding it also tolerates more
+dependence than D133 reported, though still not much, and still against an Ego4D design effect
+nobody has measured. The figures are in the file's `summary`. Still open: the surface is a grid
+with its minima at the edge; rater error is assumed, not measured, until a second rater labels;
+Ego4D's clustering; no corrected interval.
