@@ -37,11 +37,11 @@ The Hub's dataset viewer (`datasets-server.huggingface.co/size`) reported, for t
 
 | Config | Rows the viewer converted | Rows staged | Staged card declares its columns |
 |---|---:|---:|---|
-| `human_labels` | 213 | 213 | no |
 | `gold_judged` | 600 | 600 | no |
-| `stored_labels` | 29400 | 29400 | no |
+| `human_labels` | 213 | 213 | no |
 | `membership` | failed | 52700 | yes |
 | `results` | 18 | 18 | no |
+| `stored_labels` | 29400 | 29400 | no |
 
 Viewer failures: `config-size` on `membership`.
 
