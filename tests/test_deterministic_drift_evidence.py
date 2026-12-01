@@ -98,6 +98,7 @@ def _scratch(tmp_path: Path, regenerated: dict[str, Any]) -> Path:
 @pytest.fixture
 def one_generator(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(cda, "GENERATORS", (cda.Generator("scratch", ("gen.py",), ("data/out.json",)),))
+    monkeypatch.setattr(cda, "NUMERIC_CHECKS", ())  # the scratch tree has no probe to replay (D129)
     monkeypatch.setattr(cda, "_CLAIMED_PYTHON", sys.version_info[:2])
 
 

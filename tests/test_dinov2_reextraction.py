@@ -104,11 +104,41 @@ def test_frozen_file_stores_no_label(frozen_file: dict[str, Any]) -> None:
         assert field not in text
 
 
-def test_frozen_features_reproduce_both_committed_prediction_files_exactly(
+def test_frozen_features_reproduce_both_committed_prediction_files(
     frozen_file: dict[str, Any], blocks: dict[str, list[str]], committed: dict[str, list[dict[str, Any]]]
 ) -> None:
-    """The reason these features, and no others, are the frozen ones."""
-    assert rex.predictions_from(frozen_file["features"], blocks) == committed
+    """The reason these features, and no others, are the frozen ones. Classes exactly; the
+    confidences exactly on the machine that froze them and within D129's bound on any other
+    (GitHub's runner differed in the last digits, run 46548351427)."""
+    replay = rex.predictions_from(frozen_file["features"], blocks)
+    for name in blocks:
+        out = rex.compare_predictions(committed[name], replay[name])
+        assert out["n_class_changed"] == 0
+        assert out["max_abs_confidence_diff"] <= rex.REPLAY_ABS_TOL
+
+
+def test_the_replay_bound_is_far_below_the_drift_a_fresh_extraction_showed() -> None:
+    """D129: 1e-9 sits between last-digit arithmetic and the runner's backbone drift (D126)."""
+    drift = json.loads((_REPO / "docs/observations/dinov2-reextraction/ci-run-46539793918-drift.json").read_text())
+    (size,) = [f["size"] for f in drift["files"].values()]
+    assert rex.REPLAY_ABS_TOL == 1e-9
+    assert rex.REPLAY_ABS_TOL * 1e4 < size["largest_float_difference"] < rex.PROBA_ABS_TOL
+
+
+def test_a_replay_that_moves_a_confidence_past_the_bound_or_flips_a_class_fails(
+    frozen_file: dict[str, Any], blocks: dict[str, list[str]], committed: dict[str, list[dict[str, Any]]]
+) -> None:
+    name = sorted(blocks)[0]
+    first = committed[name][0]
+    for change in (
+        {"probe_max_proba": first["probe_max_proba"] - 1e-8},
+        {"probe_hands_visible": (first["probe_hands_visible"] + 1) % 3},
+    ):
+        moved = {k: [dict(r) for r in rows] for k, rows in committed.items()}
+        moved[name][0].update(change)
+        report = _report(frozen_file, blocks, moved, frozen_file["features"])
+        assert report["verdict"] == "fail"
+        assert any("on the frozen features" in f for f in report["failures"])
 
 
 def test_generators_read_the_frozen_features_and_never_the_backbone() -> None:
@@ -209,10 +239,11 @@ def test_identical_reextraction_passes(
     report = _report(frozen_file, blocks, committed, frozen_file["features"])
     assert report["verdict"] == "pass" and report["failures"] == []
     assert report["features"]["n_frames_bit_identical"] == frozen_file["n_frames"]
-    assert all(report["frozen_features_reproduce_committed_predictions_exactly"].values())
-    for block in report["predictions_from_fresh_features"].values():
-        assert block["n_confidence_bit_identical"] == block["n"]
-        assert set(block["n_confidence_changed_if_rounded_to_decimals"].values()) == {0}
+    assert set(report["frozen_features_reproduce_committed_predictions_exactly"]) == set(blocks)
+    for key in ("predictions_from_fresh_features", "predictions_from_frozen_features"):
+        for block in report[key].values():
+            assert block["n_class_changed"] == 0
+            assert block["max_abs_confidence_diff"] <= rex.REPLAY_ABS_TOL
 
 
 def test_reextraction_within_tolerance_passes_and_is_not_bit_identical(
@@ -275,14 +306,43 @@ def test_tolerances_are_far_below_the_nearest_class_boundary_is_reported(
 # --- the gate ------------------------------------------------------------------------------------
 
 
-def test_prediction_files_are_in_the_fast_byte_gate_and_the_reextraction_is_the_slow_check() -> None:
-    by_name = {g.name: g for g in det.GENERATORS}
-    assert not by_name["h6-a8-audit"].slow and not by_name["h6-all-labels-extract"].slow
-    assert str(h6_a8_audit.PREDICTIONS_PATH) in by_name["h6-a8-audit"].outputs
-    assert "data/h6_all_labels_predictions.json" in by_name["h6-all-labels-extract"].outputs
-    (numeric,) = det.NUMERIC_CHECKS
-    assert numeric.name == "dinov2-reextraction"
-    assert (_REPO / numeric.argv[0]).is_file()
+def test_prediction_files_are_replayed_offline_on_every_run_and_reextracted_on_the_slow_one() -> None:
+    """D129: neither file is a generator output any more; both numeric checks cover them."""
+    written = {out for g in det.GENERATORS for out in g.outputs}
+    assert str(h6_a8_audit.PREDICTIONS_PATH) not in written
+    assert "data/h6_all_labels_predictions.json" not in written
+    replay, fresh = det.NUMERIC_CHECKS
+    assert replay.name == "h6-predictions-replay" and not replay.slow and replay.argv[-1] == "--replay"
+    assert fresh.name == "dinov2-reextraction" and fresh.slow
+    assert (_REPO / replay.argv[0]).is_file() and replay.argv[0] == fresh.argv[0]
+    report = Path("ci-provenance/dinov2-reextraction.json")
+    assert det.numeric_report_path(fresh, report) == report
+    assert det.numeric_report_path(replay, report) == Path("ci-provenance/h6-predictions-replay.json")
+    assert det.numeric_report_path(replay, None) is None
+
+
+def test_the_reproduction_gate_replays_the_predictions_too() -> None:
+    import check_reproduction as repro
+
+    (step,) = [s for s in repro.STEPS if s.name == "h6-predictions-replay"]
+    assert step.argv == ("scripts/check_dinov2_reextraction.py", "--replay") and step.outputs == ()
+
+
+def test_the_replay_passes_on_the_committed_files_and_writes_only_its_report(tmp_path: Path) -> None:
+    report = tmp_path / "replay.json"
+    assert rex.main(["--replay", "--report", str(report)]) == 0
+    measured = json.loads(report.read_text())
+    assert measured["verdict"] == "pass" and measured["tolerances"] == {"replay_abs": 1e-9, "predicted_class": "exact"}
+    assert set(measured["predictions_from_frozen_features"]) == {
+        "h6_a8_predictions.holdout", "h6_a8_predictions.gold", "h6_all_labels_predictions.gold"
+    }
+
+
+def test_replay_failures_name_a_class_change_and_a_confidence_past_the_bound() -> None:
+    fine = {"n_class_changed": 0, "max_abs_confidence_diff": 4e-16}
+    assert rex.replay_failures({"a": fine}) == []
+    assert len(rex.replay_failures({"a": {**fine, "n_class_changed": 1}})) == 1
+    assert len(rex.replay_failures({"a": {**fine, "max_abs_confidence_diff": 2e-9}})) == 1
 
 
 def test_the_byte_gate_was_not_given_a_tolerance() -> None:

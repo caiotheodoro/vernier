@@ -101,7 +101,10 @@ The freeze gate, the CI-coverage gate and `make validate` passed on the runner i
 
 Since then the difference has been measured (D126: probabilities only, no class;
 `docs/observations/dinov2-reextraction/`) and the two prediction files are regenerated from
-committed features, with the backbone re-run as a separate numeric check (D127). A push is
+committed features, with the backbone re-run as a separate numeric check (D127). On the
+runner the committed features still gave confidences differing in the last digits, so those
+two files are replayed numerically, classes exactly and confidences within 1e-9, and are no
+longer compared by bytes (D129). A push is
 in a concurrency group of its own, so no pending run is displaced (D126).
 
 ## What keeps it that way

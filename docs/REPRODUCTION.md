@@ -134,7 +134,9 @@ which reads the record and never writes it. To check the committed H6 record wit
 and refuses to write unless the reproduced fidelity equals the committed one (D099). Since D127 it
 reads the committed features in `data/dinov2_features_frozen.json` and is offline;
 `python3 scripts/check_dinov2_reextraction.py` re-runs the backbone over the network and compares
-with them numerically. After
+with them numerically. On another CPU the offline form can differ from the committed
+confidences in the last digits, so the gates run `python3 scripts/check_dinov2_reextraction.py
+--replay` instead of rewriting the file: classes exactly, confidences within 1e-9 (D129). After
 either form of `make distil`, restore `data/rung1_probe.joblib`, which does not refit byte for
 byte.
 

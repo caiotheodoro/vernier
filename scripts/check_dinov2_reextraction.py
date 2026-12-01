@@ -5,10 +5,14 @@ Two claims were folded into one byte comparison before D127, and only one of the
 every machine:
 
 1. *The prediction files are what the committed probe gives on the committed features.* That
-   is arithmetic on committed inputs and is checked byte for byte, offline, by
-   `scripts/check_deterministic_artifacts.py` (`h6-a8-audit`, `h6-all-labels-extract`). The
-   features are `data/dinov2_features_frozen.json`, pinned by digest in
-   `scripts/distill_rung1.py`.
+   is arithmetic on committed inputs, offline: `--replay`, which
+   `scripts/check_deterministic_artifacts.py` and `scripts/check_reproduction.py` run on every
+   validate. Every predicted class must be identical and every confidence within
+   `REPLAY_ABS_TOL` of the committed one. It is not a byte comparison: on the machine that
+   froze the features the bytes are identical, and on GitHub's runner the confidences differed
+   in the last digits (`docs/DECISIONS.md` D129), because a float64 matrix product and an
+   exponential are not bit-identical across CPUs either. The features are
+   `data/dinov2_features_frozen.json`, pinned by digest in `scripts/distill_rung1.py`.
 2. *Anyone who re-runs the backbone on the same frames gets the same predictions.* A float32
    forward pass is not bit-identical across CPUs, so this cannot be a byte comparison. This
    script is that check, at the strength the arithmetic allows: every frame is re-extracted
@@ -57,6 +61,9 @@ from distill_rung1 import (  # noqa: E402
 # docs/DECISIONS.md D127 and docs/observations/dinov2-reextraction/.
 FEATURE_ABS_TOL = 1e-3
 PROBA_ABS_TOL = 1e-3
+# D129: the committed probe on the committed features, on another CPU than the one that froze
+# them. Classes have no tolerance.
+REPLAY_ABS_TOL = 1e-9
 _ROUNDING_DECIMALS = tuple(range(1, 16))
 _CPU_FLAGS_OF_INTEREST = ("sse4_2", "avx", "avx2", "fma", "avx512f", "avx512bw", "avx512vl", "avx512_vnni", "amx_tile")
 _FORMAT = 1
@@ -265,7 +272,8 @@ def build_report(
     replay = predictions_from(frozen, blocks)
     fresh_predictions = predictions_from(fresh, blocks)
     prediction_blocks = {name: compare_predictions(committed[name], fresh_predictions[name]) for name in blocks}
-    failures: list[str] = []
+    replay_blocks = {name: compare_predictions(committed[name], replay[name]) for name in blocks}
+    failures: list[str] = replay_failures(replay_blocks)
     if inputs_differing:
         failures.append(
             f"{len(inputs_differing)} frame(s) were preprocessed to a different tensor than the frozen run's"
@@ -290,6 +298,7 @@ def build_report(
         "tolerances": {
             "feature_abs": feature_abs_tol,
             "confidence_abs": proba_abs_tol,
+            "replay_abs": REPLAY_ABS_TOL,
             "predicted_class": "exact",
             "preprocessed_input": "exact (sha256 of the float32 tensor)",
         },
@@ -300,10 +309,12 @@ def build_report(
         },
         "features": features,
         # Whether this machine's arithmetic, given the frozen features, returns the committed
-        # predictions exactly. This is what the offline byte gate relies on.
+        # predictions exactly, and how far off it is when it does not (D129: a runner's was
+        # off in the last digits). `--replay` holds these files to `replay_abs`.
         "frozen_features_reproduce_committed_predictions_exactly": {
             name: replay[name] == committed[name] for name in blocks
         },
+        "predictions_from_frozen_features": replay_blocks,
         "predictions_from_fresh_features": prediction_blocks,
         "smallest_top2_probability_gap_on_frozen_features": {
             name: _top2_gap(frozen, ids) for name, ids in blocks.items()
@@ -392,6 +403,62 @@ def check(report_path: Path | None) -> int:
     return 0
 
 
+def replay_failures(blocks: dict[str, dict[str, Any]]) -> list[str]:
+    failures = []
+    for name, block in blocks.items():
+        if block["n_class_changed"]:
+            failures.append(f"{name}: on the frozen features, {block['n_class_changed']} predicted class(es) changed")
+        if block["max_abs_confidence_diff"] > REPLAY_ABS_TOL:
+            failures.append(
+                f"{name}: on the frozen features, a confidence differs by "
+                f"{block['max_abs_confidence_diff']}, more than {REPLAY_ABS_TOL}"
+            )
+    return failures
+
+
+def replay(report_path: Path | None) -> int:
+    """Offline: the committed probe on the committed features against the committed
+    prediction files. Classes exactly, confidences within `REPLAY_ABS_TOL`. Writes nothing in
+    the tree."""
+    blocks = needed_frames()
+    frozen = load_frozen_features(all_frame_ids(blocks))
+    committed = committed_rows()
+    fresh = predictions_from(frozen, blocks)
+    measured = {name: compare_predictions(committed[name], fresh[name]) for name in blocks}
+    failures = replay_failures(measured)
+    if report_path is not None:
+        report = {
+            "what": (
+                "The committed probe applied to the committed DINOv2 features, compared with the "
+                "committed per-frame predictions. Offline. scripts/check_dinov2_reextraction.py "
+                "--replay, D129."
+            ),
+            "observed_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "environment": environment(),
+            "frozen_features": {"path": str(FROZEN_FEATURES_PATH), "sha256": FROZEN_FEATURES_SHA256},
+            "tolerances": {"replay_abs": REPLAY_ABS_TOL, "predicted_class": "exact"},
+            "predictions_from_frozen_features": measured,
+            "failures": failures,
+            "verdict": "pass" if not failures else "fail",
+        }
+        report_path.parent.mkdir(parents=True, exist_ok=True)
+        report_path.write_text(json.dumps(report, indent=2) + "\n")
+        print(f"h6-predictions-replay: report written to {report_path}")
+    for name, block in measured.items():
+        print(
+            f"h6-predictions-replay: {name}: {block['n']} frames, {block['n_class_changed']} class change(s), "
+            f"{block['n_confidence_bit_identical']} confidence(s) bit-identical, max abs confidence diff "
+            f"{block['max_abs_confidence_diff']:.3e} (tolerance {REPLAY_ABS_TOL:.0e})"
+        )
+    if failures:
+        for failure in failures:
+            print(f"h6-predictions-replay: FAIL {failure}", file=sys.stderr)
+        print("h6-predictions-replay: REFUSING, the committed predictions are not the probe's on the committed features.", file=sys.stderr)
+        return 1
+    print("h6-predictions-replay: the committed predictions are the committed probe's on the committed features.")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--report", type=Path, default=None, help="write what was measured to this JSON file")
@@ -400,7 +467,14 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="rewrite the frozen feature file from a fresh extraction (refused unless it reproduces the committed predictions)",
     )
+    parser.add_argument(
+        "--replay",
+        action="store_true",
+        help="offline: the committed probe on the committed features against the committed predictions (D129)",
+    )
     args = parser.parse_args(argv)
+    if args.replay:
+        return replay(args.report)
     if args.freeze:
         return freeze()
     return check(args.report)

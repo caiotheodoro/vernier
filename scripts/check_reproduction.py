@@ -89,13 +89,10 @@ STEPS: tuple[Step, ...] = (
         ("scripts/h6_all_labels_posthoc.py",),
         ("data/h6_all_labels_posthoc.json", "docs/H6-ALL-LABELS-POSTHOC.md"),
     ),
-    # D127: the committed probe on the committed, pinned DINOv2 features. Offline.
-    Step("h6-a8-audit", ("scripts/h6_a8_audit.py",), ("data/h6_a8_predictions.json",)),
-    Step(
-        "h6-all-labels-extract",
-        ("scripts/h6_all_labels_posthoc.py", "--extract"),
-        ("data/h6_all_labels_predictions.json", "data/h6_all_labels_posthoc.json", "docs/H6-ALL-LABELS-POSTHOC.md"),
-    ),
+    # D127, D129: the committed probe on the committed, pinned DINOv2 features, against the two
+    # committed prediction files. Offline. Numeric (classes exactly, confidences within 1e-9),
+    # not bytes: it writes nothing, and exits nonzero on disagreement.
+    Step("h6-predictions-replay", ("scripts/check_dinov2_reextraction.py", "--replay"), ()),
     Step("card", ("scripts/emit_card.py",), ("MEASUREMENT_CARD.json",), _card_expected_rc),
     Step("paper-tables", ("scripts/export_paper_tables.py",), ("paper/generated",)),
     Step("space-stats", ("scripts/export_space_data.py", "--stats-only"), ("space/public/data/stats.json",)),
@@ -208,7 +205,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         result = run_step(step, _ROOT, keep=args.keep)
         n_files = len(_files(_ROOT, step.outputs))
         if result.ok:
-            print(f"ok     {step.name}: exit {result.returncode} as expected, {n_files} file(s) byte-identical")
+            how = f"{n_files} file(s) byte-identical" if step.outputs else "a check that writes nothing"
+            print(f"ok     {step.name}: exit {result.returncode} as expected, {how}")
             continue
         failed += 1
         print(f"FAILED {step.name}: exit {result.returncode} (expected {result.expected_returncode})")
