@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useRef } from "react";
 import { useData } from "./data/load";
 import { RowsClient } from "./data/rows";
-import { HF_DATASET_URL, REPO_URL, SOURCE_DATASET_URL, repoFile, type Stats } from "./data/types";
+import { HF_DATASET_URL, REPO_URL, SOURCE_DATASET_URL, repoFile, type PosthocCaveats, type Stats } from "./data/types";
 import { int } from "./lib/format";
 import { useFadeIn } from "./lib/hooks";
 import { applySlice } from "./state/slice";
@@ -46,19 +46,20 @@ export function App(): JSX.Element {
     );
   }
 
-  const { stats, frames } = data;
-  return <Loaded stats={stats} frames={frames} state={state} gridRef={gridRef} scrollToGrid={scrollToGrid} />;
+  const { stats, frames, posthoc } = data;
+  return <Loaded stats={stats} frames={frames} posthoc={posthoc} state={state} gridRef={gridRef} scrollToGrid={scrollToGrid} />;
 }
 
 type LoadedProps = {
   stats: Stats;
+  posthoc: PosthocCaveats | null;
   frames: import("./data/types").Frame[];
   state: SliceState;
   gridRef: React.RefObject<HTMLDivElement>;
   scrollToGrid: () => void;
 };
 
-function Loaded({ stats, frames, state, gridRef, scrollToGrid }: LoadedProps): JSX.Element {
+function Loaded({ stats, frames, posthoc, state, gridRef, scrollToGrid }: LoadedProps): JSX.Element {
   const rows = useMemo(
     () => new RowsClient(stats.rows_api.dataset, stats.rows_api.config, stats.rows_api.split),
     [stats.rows_api.dataset, stats.rows_api.config, stats.rows_api.split],
@@ -84,7 +85,7 @@ function Loaded({ stats, frames, state, gridRef, scrollToGrid }: LoadedProps): J
         </header>
 
 
-        <Hero stats={stats} frames={frames} state={state} onReason={scrollToGrid} />
+        <Hero stats={stats} frames={frames} posthoc={posthoc} state={state} onReason={scrollToGrid} />
 
         <Filters stats={stats} state={state} shown={shown.length} total={frames.length} />
 
@@ -100,7 +101,7 @@ function Loaded({ stats, frames, state, gridRef, scrollToGrid }: LoadedProps): J
 
         <Replication stats={stats} />
         <Quality stats={stats} frames={frames} state={state} onFilter={scrollToGrid} />
-        <Coverage stats={stats} state={state} />
+        <Coverage stats={stats} posthoc={posthoc} state={state} />
         <Health stats={stats} />
 
         <footer className="footer">

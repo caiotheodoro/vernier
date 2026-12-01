@@ -391,6 +391,28 @@
       "value": false
     }
   ],
+  "post_hoc_companions": [
+    {
+      "beside": "MEASUREMENT_CARD.json",
+      "decision": "D147",
+      "path": "MEASUREMENT_CARD.POSTHOC.json",
+      "self_label": {
+        "status": "post_hoc"
+      },
+      "sha256": "00656080ac968e4846f7c9aea845f29748db987e4c897eebe4de040ebb615bca",
+      "writer": "scripts/emit_posthoc_companion.py"
+    },
+    {
+      "beside": "space/public/data/stats.json",
+      "decision": "D147",
+      "path": "space/public/data/posthoc_caveats.json",
+      "self_label": {
+        "status": "post_hoc"
+      },
+      "sha256": "9ec0100d0f445b2da379116e389a98b054fa01fbbff48600c3385e1d0cf19440",
+      "writer": "scripts/emit_posthoc_companion.py"
+    }
+  ],
   "post_hoc_diagnostic_booleans": [
     {
       "bears_on": "error direction",

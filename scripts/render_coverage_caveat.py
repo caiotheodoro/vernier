@@ -27,6 +27,17 @@ That happened once, at integration: the block was first written against D113's a
 held three populations and in which widening changed no margin reading. D119 added a fourth
 population and withdrew that reading; this script refused, as designed, and the sentences below
 were rewritten to say what D119 found (`docs/DECISIONS.md` D128).
+
+D120 left three published surfaces printing the same intervals with no caveat: the measurement
+card, the Hub dataset card and the Space. The card and the Space's `stats.json` are written by
+scripts on the path of a registered verdict, which may not name a post-hoc artifact (D121), so
+neither imports this module. `scripts/emit_posthoc_companion.py` writes the caveat into two
+post-hoc files beside them instead, and `scripts/export_hf_dataset.py` prints it on the Hub
+dataset card (`docs/DECISIONS.md` D147). Both take their sentences and per-interval figures from
+here: `open_judge_cell` ties one printed interval to the simulated cell it was run on and
+refuses if they are not the same interval, and `card_interval_suffix`,
+`card_summary_statement`, `hub_interval_sentence`, `hub_margin_sentence` and `hub_limitations`
+hold the wording, under the same refusals as the four blocks.
 """
 
 from __future__ import annotations
@@ -275,6 +286,95 @@ def facts(root: Path = _ROOT) -> Facts:
     )
 
 
+@dataclass(frozen=True)
+class CellCoverage:
+    """What the simulation found for one printed open-judge interval. Raw values, so a consumer
+    that stores numbers (the Space's `posthoc_caveats.json`) and one that prints them use the same ones."""
+
+    corpus: str
+    task: str
+    level: float
+    n_gold: int
+    n_populations: int
+    replicates: int
+    min_coverage: float
+    min_coverage_population: str
+    max_miss_above_truth: float
+    max_miss_below_truth: float
+
+
+def open_judge_cell(corpus: str, task: str, lo: float, hi: float, root: Path = _ROOT) -> CellCoverage:
+    """The simulated cell for the open judge's interval `[lo, hi]` on `corpus`/`task`.
+
+    Refuses if the artifact's cell was not simulated around that interval, or if the cell
+    reaches its stated level: a sentence saying an interval falls short must be about the
+    interval printed beside it."""
+    cov = _load(root, _COVERAGE)
+    facts(root)  # every refusal that guards the blocks guards a per-interval sentence too
+    try:
+        cell = cov["prevalence"][_OPEN][corpus][task]
+    except KeyError:
+        raise CaveatError(f"{_COVERAGE} holds no open-judge cell for {corpus}/{task}") from None
+    ci = cell["observed"]["normal_ci"]
+    _require(
+        abs(float(ci["lo"]) - float(lo)) < 1e-9 and abs(float(ci["hi"]) - float(hi)) < 1e-9,
+        f"the {corpus} {task} interval printed is not the one the simulation was run on",
+    )
+    level = float(cov["level"])
+    populations = cell["scenarios"]
+    lowest = min(float(block["coverage"]) for block in populations.values())
+    _require(
+        float(cell["min_coverage"]) == lowest and float(cell["min_coverage"]) < level,
+        f"the {corpus} {task} cell's lowest coverage is not below the stated level",
+    )
+    _require(
+        float(cell["max_miss_interval_above_truth"])
+        == max(float(block["miss_interval_above_truth"]) for block in populations.values())
+        and float(cell["max_miss_interval_below_truth"])
+        == max(float(block["miss_interval_below_truth"]) for block in populations.values()),
+        f"the {corpus} {task} cell's one-sided misses are not its populations' largest",
+    )
+    return CellCoverage(
+        corpus=corpus,
+        task=task,
+        level=level,
+        n_gold=int(cell["n_gold"]),
+        n_populations=len(populations),
+        replicates=int(cov["replicates"]),
+        min_coverage=float(cell["min_coverage"]),
+        min_coverage_population=str(cell["min_coverage_scenario"]),
+        max_miss_above_truth=float(cell["max_miss_interval_above_truth"]),
+        max_miss_below_truth=float(cell["max_miss_interval_below_truth"]),
+    )
+
+
+@dataclass(frozen=True)
+class MarginCoverage:
+    level: float
+    min_coverage_any_pair: float
+    n_pairings: int
+
+
+def open_judge_epic_margin(task: str, lo_pp: float, hi_pp: float, root: Path = _ROOT) -> MarginCoverage:
+    """The simulated cell for the open judge's Egocentric-10K minus EPIC-KITCHENS-100 margin
+    interval, under the same refusal as `open_judge_cell`."""
+    cov = _load(root, _COVERAGE)
+    facts(root)
+    cell = cov["margins"][_OPEN][_EPIC_MARGIN][task]
+    ci = cell["normal"]["ci_pp"]
+    _require(
+        abs(float(ci["lo"]) - float(lo_pp)) < 1e-6 and abs(float(ci["hi"]) - float(hi_pp)) < 1e-6,
+        f"the {task} margin interval printed is not the one the simulation was run on",
+    )
+    level = float(cov["level"])
+    pairs = cell["scenario_pairs"]
+    _require(
+        float(cell["min_coverage_any_pair"]) < level and float(cell["min_coverage_any_pair"]) <= float(cell["min_coverage"]),
+        f"the {task} margin's lowest coverage is not below the stated level",
+    )
+    return MarginCoverage(level=level, min_coverage_any_pair=float(cell["min_coverage_any_pair"]), n_pairings=len(pairs))
+
+
 # ── the sentences ───────────────────────────────────────────────────────────────────────────
 # Fixed wording, figures from `Facts`. No digit that states a result is typed below.
 
@@ -389,6 +489,71 @@ def _handoff(f: Facts) -> str:
     )
     lines = body.split("\n")
     return "\n".join(["- " + lines[0], *("  " + line for line in lines[1:])])
+
+
+# ── the generated surfaces D120 did not reach (D147) ───────────────────────────────────────
+
+
+def _cell_clause(c: CellCoverage) -> str:
+    return (
+        f"simulated post hoc at this gold size, an interval so labelled contained the truth "
+        f"{_pct1(c.min_coverage)}% of the time in the least favourable of the {_COUNT[c.n_populations]} "
+        f"populations tried, which is not a floor; it lay wholly above the truth in up to "
+        f"{_pct1(c.max_miss_above_truth)}% of redraws and wholly below it in up to "
+        f"{_pct1(c.max_miss_below_truth)}%"
+    )
+
+
+_COUNT = {4: "four"}
+
+
+def card_interval_suffix(c: CellCoverage) -> str:
+    """Beside one `PrevalenceEstimate` claim of the card, in `MEASUREMENT_CARD.POSTHOC.json`."""
+    return (
+        f" The {c.level * 100:.0f}% is a large-sample label, not a measured coverage: "
+        f"{_cell_clause(c)} ({_COVERAGE}; docs/DECISIONS.md D113, D119)."
+    )
+
+
+def card_summary_statement(f: Facts) -> str:
+    """The summary of `MEASUREMENT_CARD.POSTHOC.json`, over every gold-corrected interval of both arms."""
+    return (
+        f"Interval coverage, post hoc and NOT pre-registered (docs/DECISIONS.md D113, D119): every "
+        f"gold-corrected prevalence and margin interval this project reports is a large-sample "
+        f"PPI++ interval on {f.gold_min}–{f.gold_max} gold frames per arm. {_simulated(f)} "
+        f"{_one_sided(f)} {_calibrated(f)} {_limits(f)}"
+    )
+
+
+def hub_interval_sentence(c: CellCoverage) -> str:
+    """Beside the one prevalence interval the Hub dataset card prints."""
+    return (
+        f"The {c.level * 100:.0f}% is a large-sample label: {_cell_clause(c)} "
+        f"(`results/ppi_coverage_posthoc.json`, `DECISIONS.md` D113, D119)."
+    )
+
+
+def hub_margin_sentence(m: MarginCoverage) -> str:
+    """Beside the one margin interval the Hub dataset card prints."""
+    return (
+        f"Simulated post hoc, an interval so labelled on this margin contained the truth "
+        f"{_pct1(m.min_coverage_any_pair)}% of the time at worst over the {m.n_pairings} pairings of "
+        f"populations tried, against the {m.level * 100:.0f}% it states."
+    )
+
+
+def hub_limitations(f: Facts) -> str:
+    """The paragraph in the Hub dataset card's limitations."""
+    return _wrap(
+        f"**The gold-corrected intervals contain the truth less often than they say (post hoc, "
+        f"`DECISIONS.md` D113, D119).** Every gold-corrected prevalence and margin interval in "
+        f"this release is a large-sample PPI++ interval on {f.gold_min}–{f.gold_max} gold frames "
+        f"per arm. {_simulated(f)} {_one_sided(f)} {_calibrated(f)} {_limits(f)} Every cell is in "
+        f"`results/ppi_coverage_posthoc.json`; `MEASUREMENT_CARD.POSTHOC.json` in this release puts "
+        f"the figure for each of the card's intervals beside that interval's claim, in a file of "
+        f"its own, so that `MEASUREMENT_CARD.json` and the `results` config stay what the "
+        f"registered analyses wrote."
+    )
 
 
 _CODE_SPAN = re.compile(r"`[^`]*`")

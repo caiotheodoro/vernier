@@ -101,6 +101,17 @@ STEPS: tuple[Step, ...] = (
     # not bytes: it writes nothing, and exits nonzero on disagreement.
     Step("h6-predictions-replay", ("scripts/check_dinov2_reextraction.py", "--replay"), ()),
     Step("card", ("scripts/emit_card.py",), ("MEASUREMENT_CARD.json",), _card_expected_rc),
+    # D147: the post-hoc companions, written from the card above and the coverage simulation.
+    # The card and the Space's stats are listed as outputs so that a companion run that touched
+    # either would fail here: this step must leave both as committed.
+    Step(
+        "posthoc-companion",
+        ("scripts/emit_posthoc_companion.py",),
+        (
+            "MEASUREMENT_CARD.POSTHOC.json", "space/public/data/posthoc_caveats.json",
+            "MEASUREMENT_CARD.json", "space/public/data/stats.json",
+        ),
+    ),
     Step("paper-tables", ("scripts/export_paper_tables.py",), ("paper/generated",)),
     Step("space-stats", ("scripts/export_space_data.py", "--stats-only"), ("space/public/data/stats.json",)),
     Step(

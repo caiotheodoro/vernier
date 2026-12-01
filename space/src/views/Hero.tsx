@@ -8,25 +8,27 @@ import { useMemo } from "react";
 import { Forest, type ForestRow } from "../charts/Forest";
 import { ChartFrame } from "../charts/Chart";
 import { JUDGE, MEASURED, PUBLISHED } from "../charts/theme";
-import type { Corpus, Frame, Stats, Task } from "../data/types";
+import type { Corpus, Frame, PosthocCaveats, Stats, Task } from "../data/types";
 import { CORPUS_LABEL, TASKS, TASK_LABEL, repoFile } from "../data/types";
 import { fixed, int, pct, pctSpan } from "../lib/format";
 import { reasonCounts } from "../state/slice";
 import { update, type SliceState } from "../state/url";
+import { cellFor } from "./Coverage";
 
-type Props = { stats: Stats; frames: Frame[]; state: SliceState; onReason: () => void };
+type Props = { stats: Stats; frames: Frame[]; posthoc: PosthocCaveats | null; state: SliceState; onReason: () => void };
 
 export function heroCorpus(state: SliceState): Corpus {
   return state.corpus === "all" ? "egocentric-10k" : state.corpus;
 }
 
-export function Hero({ stats, frames, state, onReason }: Props): JSX.Element {
+export function Hero({ stats, frames, posthoc, state, onReason }: Props): JSX.Element {
   const corpus = heroCorpus(state);
   const task = state.task;
   const published = stats.published[corpus]?.[task];
   const alone = stats.judge_alone[corpus];
   const naive = alone ? alone[task] : undefined;
   const ppi = stats.ppi[corpus]?.[task];
+  const cell = ppi ? cellFor(posthoc, corpus, task, ppi.lo, ppi.hi) : null;
   // The replication: same protocol, 10,000 frames, no human correction. It is the best-powered
   // comparison on the page, so it is the one the headline makes -- not the PPI estimate, which
   // rests on 33 human labels and carries a 21-point interval.
@@ -127,6 +129,20 @@ export function Hero({ stats, frames, state, onReason }: Props): JSX.Element {
                 {stats.provenance["ppi"]?.decision}
               </a>
               . The published figure has no whisker because it was never given one.
+              {cell ? (
+                <>
+                  {" "}
+                  Post hoc, not pre-registered: the {fixed(cell.stated_level * 100, 0)}% is a large-sample label.
+                  Redrawn at this gold size, an interval so labelled held the truth {pct(cell.min_coverage)}% of
+                  the time in the least favourable of {int(cell.n_populations)} populations tried (not a floor),
+                  lying wholly above the truth in up to {pct(cell.max_miss_above_truth)}% of redraws and wholly
+                  below it in up to {pct(cell.max_miss_below_truth)}% (
+                  <a className="footer-link" href={repoFile(posthoc?.claim_ref ?? "")}>
+                    {posthoc?.decisions.join(", ")}
+                  </a>
+                  ).
+                </>
+              ) : null}
             </>
           ) : (
             <>

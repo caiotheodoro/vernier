@@ -22,8 +22,9 @@ unless every claim is backed by a record.
   seed pinned, prompts verbatim from Build AI's own dataset card. Their original judge is
   retired for new API keys; their per-frame labels ship in the evaluation parquet, so the
   comparison runs against those.
-- **Human gold**: 93 frames labelled by one rater against a written rubric, balanced across
-  the three corpora, plus a blind re-label of 34 of them. The protocol asked for seven days
+- **Human gold**: 153 frames labelled by one rater against a written rubric (63 Egocentric-10K,
+  30 Ego4D, 60 EPIC-KITCHENS-100; part of it was added after the first results had been seen,
+  `docs/DECISIONS.md` D085), plus a blind re-label of 34 of them. The protocol asked for seven days
   between the two passes; the re-label actually ran a median of 2.4 hours after the first, so it
   measures whether the rubric is applied consistently within a session and does not rule out the
   rater remembering the frame (`docs/DECISIONS.md` D076).
@@ -213,5 +214,5 @@ cannot produce alone, and the dataset release is set up to receive it.
 
 The dataset and model releases above redistribute no frame; the 20,000 corpus frames are
 identified by clip and frame index only. The Space ships 24 downscaled Egocentric-10K stills,
-and `docs/ETHICS.md` §4 says which and why (D073). One rater. n = 93. Every limitation is in
+and `docs/ETHICS.md` §4 says which and why (D073). One rater. n = 153. Every limitation is in
 `docs/RED-TEAM.md`, written before the results existed.
