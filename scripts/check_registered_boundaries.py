@@ -33,7 +33,7 @@ the records. Nothing held the two apart except each script's own care. This gate
 The findings and everything read are written to `docs/REGISTERED-BOUNDARIES.json`, rendered
 as `docs/REGISTERED-BOUNDARIES.md`; without `--write` both must equal a fresh run.
 
-Added by D130, after an audit of what rules 1 to 6 could not see:
+Added by D132, after an audit of what rules 1 to 6 could not see:
 
 7. **Section lock.** `data/wave4_analysis.json` is a mixed file and has no file digest, so
    nothing held its registered sections (H4, H5, the intra-rater gate, PPI prevalence, H7).
@@ -229,7 +229,7 @@ PROBE = "data/rung1_probe.joblib"
 PROBE_DIGEST_HOLDERS: tuple[str, ...] = ("data/h6_a8_predictions.json", "data/h6_all_labels_predictions.json")
 
 
-# --- D130 -------------------------------------------------------------------------------------
+# --- D132 -------------------------------------------------------------------------------------
 SECTION_LOCK = "docs/REGISTERED-SECTIONS.sha256"
 
 
@@ -1052,7 +1052,7 @@ def audit(root: Path, tracked: list[str]) -> tuple[dict[str, Any], list[str]]:
         "surfaces_scanned": surface_files(tracked),
         "surface_copies_of_registered_verdicts": surface_copies,
         "prose_scanned": prose_scanned,
-        "added_by": "D130",
+        "added_by": "D132",
         "n_findings": len(findings),
         "findings": findings,
     }
@@ -1125,7 +1125,7 @@ def render_md(payload: dict[str, Any]) -> str:
     lines += [f"- `{source}`" for source in payload["verdict_path_sources"]]
     lines += [
         "",
-        "## Registered sections, locked by content (D130)",
+        "## Registered sections, locked by content (D132)",
         "",
         f"Each is one dotted path in a committed record. `{payload['section_lock']}` holds the SHA-256 of its canonical JSON",
         "(sorted keys, no whitespace); a line there is added once and never replaced by the tool.",
@@ -1136,12 +1136,12 @@ def render_md(payload: dict[str, Any]) -> str:
     for section in payload["registered_sections"]:
         stated = ", ".join(f"`{k}`: {json.dumps(v)}" for k, v in section["booleans"].items()) or "none"
         lines.append(f"| {section['name']} | `{section['file']}#{section['path']}` | {stated} |")
-    lines += ["", "## Copies of a registered boolean under another name (D130)", "", "Each must equal the record.", ""]
+    lines += ["", "## Copies of a registered boolean under another name (D132)", "", "Each must equal the record.", ""]
     for copy in payload["boolean_copies_of_registered_verdicts"]:
         lines.append(f"- `{copy['file']}#{copy['path']}` copies {copy['section']} `{copy['field']}`")
     lines += [
         "",
-        "## A registered section's booleans, recomputed on other inputs (D130)",
+        "## A registered section's booleans, recomputed on other inputs (D132)",
         "",
         "| Field | Repeats | Value | Registered value | Differs | Acknowledged by |",
         "|---|---|---|---|---|---|",
@@ -1154,7 +1154,7 @@ def render_md(payload: dict[str, Any]) -> str:
         )
     lines += [
         "",
-        "## Post-hoc diagnostic booleans that bear on a hypothesis (D130)",
+        "## Post-hoc diagnostic booleans that bear on a hypothesis (D132)",
         "",
         "None of these is a verdict, and none is the registered rule. They are printed so that a changed one is a diff here.",
         "",
@@ -1163,7 +1163,7 @@ def render_md(payload: dict[str, Any]) -> str:
     ]
     for item in payload["post_hoc_diagnostic_booleans"]:
         lines.append(f"| `{item['file']}#{item['field']}` | {item['bears_on']} | {json.dumps(item['value'])} |")
-    lines += ["", "## Surfaces (D130)", "", "JSON a reader or a page loads. A registered boolean key in one is a declared copy that equals the record:", ""]
+    lines += ["", "## Surfaces (D132)", "", "JSON a reader or a page loads. A registered boolean key in one is a declared copy that equals the record:", ""]
     for copy in payload["surface_copies_of_registered_verdicts"]:
         lines.append(f"- `{copy['file']}#{copy['path']}` copies {copy['section']} `{copy['field']}`")
     lines += ["", "Scanned: " + ", ".join(f"`{rel}`" for rel in payload["surfaces_scanned"]) + "."]
@@ -1207,7 +1207,7 @@ def write_section_lock(root: Path) -> int:
         "# section as canonical JSON: json.dumps(section, sort_keys=True, separators=(',', ':')). Verify:\n"
         "# `make check-registered-boundaries`. Written by scripts/check_registered_boundaries.py --write,\n"
         "# which only adds lines. Editing a line means a registered analysis changed: docs/DECISIONS.md,\n"
-        "# AGENTS.md rule 1 (D130).\n"
+        "# AGENTS.md rule 1 (D132).\n"
     )
     lock_path.write_text(header + "".join(f"{digest}  {name}\n" for name, digest in sorted(lock.items())))
     return added

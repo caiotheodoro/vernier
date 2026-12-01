@@ -2,7 +2,7 @@
 # section as canonical JSON: json.dumps(section, sort_keys=True, separators=(',', ':')). Verify:
 # `make check-registered-boundaries`. Written by scripts/check_registered_boundaries.py --write,
 # which only adds lines. Editing a line means a registered analysis changed: docs/DECISIONS.md,
-# AGENTS.md rule 1 (D130).
+# AGENTS.md rule 1 (D132).
 a2ffac7eff15af13042ebf0609f3f15637d428606d6dc5f400e6b7918a8eb749  data/e2_full_n10000.json#H1
 da1118c04a4f38bc6037a443fdb0855ad4fe85abb6e890906b6582bb45aaaeaa  data/e2_full_n10000.json#H1b
 3b9a9e14aea29038b0d5af645d4730685b4b092b08b007f027aa89e8965d104a  data/e5_full_n2000.json#H3

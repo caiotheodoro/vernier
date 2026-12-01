@@ -4159,7 +4159,7 @@ D127 committed the DINOv2 features and put the two prediction files in the offli
 
 ---
 
-## D130 — The registered-boundary gate audited against its own blind spots: registered sections of the mixed file locked by content, every boolean accounted for, surfaces and prose held to the records (2026-12-01 UTC)
+## D132 — The registered-boundary gate audited against its own blind spots: registered sections of the mixed file locked by content, every boolean accounted for, surfaces and prose held to the records (2026-12-01 UTC)
 
 D121 listed what its gate could not see. This entry is an audit of that list against the tree after the third wave (D118–D129), and the rules that close what the audit found. It types no result and changes no registered value; every count below is in `docs/REGISTERED-BOUNDARIES.json`, which the gate regenerates.
 

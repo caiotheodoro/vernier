@@ -109,7 +109,7 @@ None of these may name a post-hoc artifact.
 - `src/vernier/sampling/membership.py`
 - `src/vernier/sampling/revisions.py`
 
-## Registered sections, locked by content (D130)
+## Registered sections, locked by content (D132)
 
 Each is one dotted path in a committed record. `docs/REGISTERED-SECTIONS.sha256` holds the SHA-256 of its canonical JSON
 (sorted keys, no whitespace); a line there is added once and never replaced by the tool.
@@ -125,7 +125,7 @@ Each is one dotted path in a committed record. `docs/REGISTERED-SECTIONS.sha256`
 | PPI prevalence | `data/wave4_analysis.json#ppi` | none |
 | H7 | `data/wave4_analysis.json#H7_calibration` | none |
 
-## Copies of a registered boolean under another name (D130)
+## Copies of a registered boolean under another name (D132)
 
 Each must equal the record.
 
@@ -133,7 +133,7 @@ Each must equal the record.
 - `data/uncertainty_sensitivity.json#prompt_variants.sweep.H3_sensitivity.committed_p3_glove_moves_hand_count_by_at_least_2pp` copies H3 `p3_glove_moves_hand_count_by_at_least_2pp`
 - `data/uncertainty_sensitivity.json#prompt_variants.sweep.H3_sensitivity.spread_ordering.committed_manipulation_spread_exceeds_hand_count_spread` copies H3 `manipulation_spread_exceeds_hand_count_spread`
 
-## A registered section's booleans, recomputed on other inputs (D130)
+## A registered section's booleans, recomputed on other inputs (D132)
 
 | Field | Repeats | Value | Registered value | Differs | Acknowledged by |
 |---|---|---|---|---|---|
@@ -143,7 +143,7 @@ Each must equal the record.
 | `data/e2_100k_eval.json#published_comparison.active_manipulation_rate.within_2pp_tolerance` | H1 | true | true | no |  |
 | `data/e2_100k_eval.json#prompt_variant_comparison.p0_variants_disagree` | H1b | false | false | no |  |
 
-## Post-hoc diagnostic booleans that bear on a hypothesis (D130)
+## Post-hoc diagnostic booleans that bear on a hypothesis (D132)
 
 None of these is a verdict, and none is the registered rule. They are printed so that a changed one is a diff here.
 
@@ -216,7 +216,7 @@ None of these is a verdict, and none is the registered rule. They are printed so
 | `data/wave4_analysis.json#h6_a8_baseline.human_gold_eval_split.hand_count_ternary.beats_constant_baseline` | H6 | true |
 | `data/wave4_analysis.json#h6_a8_baseline.human_gold_eval_split.hand_ge1.beats_constant_baseline` | H6 | true |
 
-## Surfaces (D130)
+## Surfaces (D132)
 
 JSON a reader or a page loads. A registered boolean key in one is a declared copy that equals the record:
 

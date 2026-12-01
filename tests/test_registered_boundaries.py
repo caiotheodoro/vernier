@@ -1,4 +1,4 @@
-"""`scripts/check_registered_boundaries.py` (D121, D130): the committed tree passes, and each way a
+"""`scripts/check_registered_boundaries.py` (D121, D132): the committed tree passes, and each way a
 post-hoc diagnostic could change a registered verdict unseen is refused.
 
 Every mutation is made in a copy of the files the gate reads; the committed tree is not touched.
@@ -166,7 +166,7 @@ def _drop_lines(rel: str, needle: str) -> Callable[[Path], None]:
     return apply
 
 
-# D130: what rules 1 to 6 let through. Each of these passed the gate as D121 left it.
+# D132: what rules 1 to 6 let through. Each of these passed the gate as D121 left it.
 _MUTATIONS += [
     ("h4 verdict flipped in the mixed file", _json(_W4, _set("H4.holds", True)), "data/wave4_analysis.json#H4: locked at"),
     ("h5 error rate edited, verdict untouched", _json(_W4, _set("H5.egocentric.error_rate", 0.5)), "data/wave4_analysis.json#H5: locked at"),
