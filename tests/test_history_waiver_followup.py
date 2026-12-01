@@ -1,4 +1,4 @@
-"""What the waiver cleanup left open, observed (`docs/DECISIONS.md` D130).
+"""What the waiver cleanup left open, observed (`docs/DECISIONS.md` D138).
 
 The three sections of `docs/HISTORY-WAIVER-FOLLOWUP.json` are each exercised both ways against
 scratch repositories: the Makefile judgement with a rule `HEAD` kept and one it dropped, the

@@ -4159,7 +4159,7 @@ D127 committed the DINOv2 features and put the two prediction files in the offli
 
 ---
 
-## D130 — The waiver cleanup's three open items are observed; the runbook's last step was wrong and is corrected (2026-12-01 UTC)
+## D138 — The waiver cleanup's three open items are observed; the runbook's last step was wrong and is corrected (2026-12-01 UTC)
 
 D123 verified from a clone that the blob D109 waives is integrated and recoverable, rehearsed the deletion, and scripted the removal. Its report ends with what it does not establish. This entry takes three of those items. It types no result; no measurement, frozen file, membership manifest or committed label changed. No branch was deleted, no ref was moved, no history was rewritten, and nothing was pushed to any branch but the one this was written on. The waiver and the scan are as D109 left them.
 

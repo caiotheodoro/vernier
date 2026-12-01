@@ -170,4 +170,4 @@ Or, from any clone that still has the commit: `git push origin 6fc2a3ae0a2e11dd5
 - That the hand-merged lines listed as absent are unimportant. They are shown so the owner can read them.
 - Anything about a clone other than the one this ran in. A stale clone keeps its tracking ref, and its scan keeps printing the waiver or, after the removal, refusing, until `git fetch --prune`.
 
-`docs/HISTORY-WAIVER-FOLLOWUP.md` (`docs/DECISIONS.md` D130) takes the first three further: what GitHub's API says about forks and pull requests, the hand-merged Makefile judged rule by rule, and the steps after the deletion run to the end against a scratch remote.
+`docs/HISTORY-WAIVER-FOLLOWUP.md` (`docs/DECISIONS.md` D138) takes the first three further: what GitHub's API says about forks and pull requests, the hand-merged Makefile judged rule by rule, and the steps after the deletion run to the end against a scratch remote.

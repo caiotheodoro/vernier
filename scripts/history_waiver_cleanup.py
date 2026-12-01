@@ -480,7 +480,7 @@ empty. It held one entry, for a key header with no key under it in a test fixtur
 was removed after the owner deleted that branch. `docs/HISTORY-WAIVER-CLEANUP.md` has what was
 verified before the deletion, what was observed after it, and how to restore the branch;
 `docs/HISTORY-WAIVER-FOLLOWUP.md` has what GitHub's API showed and the rehearsal of the removal
-(D130).
+(D138).
 
 An entry names the full blob id, the rule, the line, the match digest and the SHA-256 of the
 blob, and applies only when all agree. The scan prints every waiver it applies.
@@ -891,7 +891,7 @@ def render(report: dict[str, Any]) -> str:  # noqa: C901, PLR0912, PLR0915 - one
         "scan keeps printing the waiver or, after the removal, refusing, until `git fetch --prune`.\n"
     )
     w(
-        "`docs/HISTORY-WAIVER-FOLLOWUP.md` (`docs/DECISIONS.md` D130) takes the first three further: what "
+        "`docs/HISTORY-WAIVER-FOLLOWUP.md` (`docs/DECISIONS.md` D138) takes the first three further: what "
         "GitHub's API says about forks and pull requests, the hand-merged Makefile judged rule by rule, and the "
         "steps after the deletion run to the end against a scratch remote.\n"
     )

@@ -766,7 +766,7 @@ def render(plan: dict[str, Any]) -> str:
 def write_plan(plan: dict[str, Any]) -> None:
     PLAN_PATH.write_text(json.dumps(plan, indent=1, sort_keys=True) + "\n")
     # Render what was written, not what is in memory: the file sorts its keys, and the viewer
-    # table follows key order, so the in-memory rendering is one `--check` refuses (D130).
+    # table follows key order, so the in-memory rendering is one `--check` refuses (D138).
     RENDERED_PATH.write_text(render(json.loads(PLAN_PATH.read_text())))
 
 

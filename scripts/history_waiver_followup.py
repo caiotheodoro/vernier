@@ -1,4 +1,4 @@
-"""What D123 left open about the one history waiver, observed (`docs/DECISIONS.md` D123, D130).
+"""What D123 left open about the one history waiver, observed (`docs/DECISIONS.md` D123, D138).
 
 `scripts/history_waiver_cleanup.py` verified from a clone that the waived blob is integrated
 and recoverable, and prepared the removal. Its report names three things it did not show. This

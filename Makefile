@@ -250,7 +250,7 @@ waiver-cleanup-observe:  ## NETWORK, read-only (one `git ls-remote`): recompute 
 waiver-removal:  ## NETWORK, read-only; edits tracked files. Owner, after deleting the branch: remove the waiver. Refuses while any ref reaches the waived blob.
 	python3 scripts/history_waiver_cleanup.py apply-removal
 
-# What D123's report left open (D130, docs/HISTORY-WAIVER-FOLLOWUP.md). The check is offline and
+# What D123's report left open (D138, docs/HISTORY-WAIVER-FOLLOWUP.md). The check is offline and
 # also runs inside the test suite; the other three write the two follow-up files and nothing else.
 waiver-followup-check:  ## Offline, writes nothing: the follow-up page is the rendering of its record and no recorded check failed.
 	python3 scripts/history_waiver_followup.py check
