@@ -38,8 +38,8 @@ the zlib build, and the PDF bytes on the engine and its bundle (`docs/RELEASE.md
 - 17 result-file sizes and digests printed in the paper equal the committed files'.
 - The PDF's title and author list are `CITATION.cff`'s, and its creation date is the release date.
 
-These are the checks a program can make. Whether a page reads well is not one of them;
-`docs/DECISIONS.md` D118 records what a read of every page found.
+These are the checks a program can make. Whether a page reads well is not one of them.
+No read of this candidate's pages by eye was recorded when the record was written.
 
 | Page | Running header | Tables and figures captioned | Characters |
 |---|---|---|---|

@@ -233,3 +233,120 @@ def test_check_refuses_an_edited_rendering_and_an_unrelated_candidate(tmp_path: 
     _git(tmp_path, "commit", "-q", "-m", "unrelated root")
     with pytest.raises(prc.CandidateError, match="not an ancestor"):
         prc.check(tmp_path)
+
+
+# ── D130: the handoff says whether the record is current, and the paper says the Hub is behind ──
+
+_HUB_SENTENCE = "The Hugging Face copies were published with an earlier version and have not been republished"
+
+
+def test_the_paper_says_the_hub_copies_are_behind_exactly_while_the_snapshot_says_so() -> None:
+    """The availability paragraph sends the reader to three Hub repositories. While the committed
+    snapshot says they hold another card, lack a result file the paper reads, or serve the
+    retracted figure, the paper has to say so; once none of that holds, the sentence has to go.
+    Each clause of the sentence is checked against the snapshot field it rests on."""
+    hub = json.loads((_REPO / "docs" / "AVAILABILITY.json").read_text())["hub"]
+    other_card = hub["dataset"]["card_digest"] != hub["repo_card_digest"]
+    table = (_REPO / "paper" / "generated" / "source_digests.tex").read_text()
+    paper_reads = {path for path, _, _ in prc._DIGEST_ROW.findall(table)}
+    missing = sorted(
+        f["repo_path"] for f in hub["dataset"]["files"].values()
+        if not f["on_hub"] and f["repo_path"] in paper_reads
+    )
+    retracted = hub["space"]["serves_retracted_manipulation_ece"]
+    tex = " ".join((_REPO / "paper" / "vernier.tex").read_text().split())
+    if other_card and missing and retracted:
+        assert _HUB_SENTENCE in tex
+        assert "their measurement card is not the one this PDF is built against" in tex
+        assert "they lack result files added since" in tex
+        assert "the viewer still shows the manipulation calibration figure retracted" in tex
+    else:
+        assert _HUB_SENTENCE not in tex, (
+            "docs/AVAILABILITY.json no longer supports every clause of the paper's sentence about "
+            "the Hub copies; reword or remove it"
+        )
+
+
+def _with_handoff(root: Path) -> None:
+    (root / prc.HANDOFF).write_text(f"before\n{prc.STATUS_BEGIN}\n{prc.STATUS_END}\nafter\n")
+    _git(root, "add", "-A")
+    _git(root, "commit", "-q", "-m", "handoff")
+
+
+def test_the_status_block_is_current_then_stale_and_the_check_follows_the_tree(tmp_path: Path) -> None:
+    _recorded_repo(tmp_path)
+    _with_handoff(tmp_path)
+    with pytest.raises(prc.CandidateError, match="does not say what is true"):
+        prc.check_status(tmp_path)  # an empty block says nothing
+    assert "The record is current" in prc.write_status(tmp_path)
+    assert prc.check_status(tmp_path) == "current"
+    text = (tmp_path / prc.HANDOFF).read_text()
+    assert text.startswith("before\n") and text.endswith("\nafter\n")
+
+    _commit(tmp_path, f"paper/{bps.STAMP}", "stamp 1\n")
+    assert prc.check_status(tmp_path) == "current"  # a stamp-only commit changes nothing
+
+    _commit(tmp_path, "paper/vernier.tex", "two\n")
+    with pytest.raises(prc.CandidateError, match="does not say what is true"):
+        prc.check_status(tmp_path)  # the handoff still says current
+    block = prc.write_status(tmp_path)
+    assert "The record is stale" in block and "`paper/vernier.tex`" in block
+    assert prc.check_status(tmp_path) == "stale, and the handoff says so"
+
+    _commit(tmp_path, "MEASUREMENT_CARD.json", "{ }\n")
+    with pytest.raises(prc.CandidateError, match="does not say what is true"):
+        prc.check_status(tmp_path)  # stale for one file is not stale for two
+    assert "`MEASUREMENT_CARD.json`" in prc.write_status(tmp_path)
+
+
+def test_a_hand_edit_inside_the_block_and_a_missing_block_are_refused(tmp_path: Path) -> None:
+    _recorded_repo(tmp_path)
+    _with_handoff(tmp_path)
+    prc.write_status(tmp_path)
+    handoff = tmp_path / prc.HANDOFF
+    handoff.write_text(handoff.read_text().replace("The record is current", "The record is final"))
+    with pytest.raises(prc.CandidateError, match="does not say what is true"):
+        prc.check_status(tmp_path)
+    handoff.write_text("no block here\n")
+    with pytest.raises(prc.CandidateError, match="exactly one paper-rc-status block"):
+        prc.check_status(tmp_path)
+
+
+def test_the_block_does_not_depend_on_which_commit_is_head(tmp_path: Path) -> None:
+    _recorded_repo(tmp_path)
+    _with_handoff(tmp_path)
+    first = prc.write_status(tmp_path)
+    _commit(tmp_path, "docs/other.md", "unrelated\n")
+    assert prc.status_block(tmp_path) == first
+
+
+def test_the_committed_handoff_says_what_is_true_of_the_committed_record() -> None:
+    record = _REPO / prc.RECORD
+    if not record.exists():
+        pytest.skip("no candidate recorded")
+    if prc.status_block(_REPO) is None:
+        pytest.skip("the candidate commit is not in this clone")
+    prc.check_status(_REPO)
+
+
+def test_a_read_entry_has_to_be_a_decision_heading_and_is_rendered(tmp_path: Path) -> None:
+    rec = _recorded_repo(tmp_path)
+    assert "No read of this candidate's pages by eye was recorded" in prc.render(rec)
+    assert "D777 records what a read of every page of this candidate found" in prc.render(
+        {**rec, "page_read_entry": "D777"}
+    )
+    (tmp_path / "docs" / "DECISIONS.md").write_text("## D777 — a read\n\ntext mentioning D778\n")
+    assert prc.read_entry_exists(tmp_path, "D777")
+    assert not prc.read_entry_exists(tmp_path, "D778")
+    with pytest.raises(prc.CandidateError, match="no such entry heading"):
+        prc.build(tmp_path, tmp_path / "dist", "D778")
+
+
+def test_the_committed_record_names_a_read_entry_that_exists() -> None:
+    record = _REPO / prc.RECORD
+    if not record.exists():
+        pytest.skip("no candidate recorded")
+    entry = json.loads(record.read_text()).get("page_read_entry")
+    if entry is None:
+        pytest.skip("the record names no read")
+    assert prc.read_entry_exists(_REPO, entry)
