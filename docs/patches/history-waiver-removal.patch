@@ -1,7 +1,7 @@
 diff --git a/docs/HANDOFF.md b/docs/HANDOFF.md
 --- a/docs/HANDOFF.md
 +++ b/docs/HANDOFF.md
-@@ -160,10 +160,10 @@
+@@ -172,10 +172,10 @@
    the runs observed before integration.** `docs/CI-RUNS.md` has the runs of the worker
    branch. (1) The `history` job refused the fixture blob that only
    `hillclimb/w1/vernier-artifact-release` reaches. D110 did not waive it; D109, merged beside
