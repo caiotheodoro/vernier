@@ -315,7 +315,7 @@ def test_a_net_overcall_macro_that_leaves_its_artifact_fails(tree: Path, what: s
     assert errors, f"{what}: the macro was changed and the gate still passed"
 
 
-# --- D151: the paired readings under the rater's review labels (D142's artifact) ----------------
+# --- D154: the paired readings under the rater's review labels (D142's artifact) ----------------
 
 _REV_MACRO_MUTATIONS = (
     ("open judge manipulation p under review labels, made significant", "RevQwenManipP", "0.039"),

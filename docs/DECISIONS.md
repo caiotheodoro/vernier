@@ -4788,7 +4788,7 @@ No tolerance was added and the artifact was not moved from the byte gate to a nu
 
 ---
 
-## D151 — The paper says which paired readings hold on the primary labels only (D142's wording, from generated macros), and the release candidate is rebuilt on that paper (2026-12-01 UTC)
+## D154 — The paper says which paired readings hold on the primary labels only (D142's wording, from generated macros), and the release candidate is rebuilt on that paper (2026-12-01 UTC)
 
 D142 found that one of D103's readings does not survive the rater's own review labels and left two paper sentences for "the next revision": the abstract's paired-test sentence and the judge-error section's sentence that the open judge clears the level on both tasks. The fifth-wave verifier carried it as nonblocking item 6, with the stale candidate record (D146, which did not finish the rebuild). This entry is that revision and that rebuild. It types no result. This number is the branch's own and may be renumbered at integration; `make paper-rc-read READ=<new number>` then repoints the record.
 

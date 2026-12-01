@@ -62,7 +62,7 @@ _RESULT_FILES = (
     # now refuses a release that omits a committed result file the paper, the writeup or the
     # README cites, so this list cannot fall behind them again.
     "ppi_coverage_posthoc.json",
-    # D151: post hoc, backs no card claim; the paper now reads it (the paired readings under
+    # D154: post hoc, backs no card claim; the paper now reads it (the paired readings under
     # the rater's review labels, D142) and prints its path and digest, so `hf_publish.py`
     # refuses a release without it.
     "rater_review_sensitivity_posthoc.json",

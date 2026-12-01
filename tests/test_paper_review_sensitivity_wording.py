@@ -1,4 +1,4 @@
-"""The paper's sentences about the paired readings under the rater's review labels (D142, D151).
+"""The paper's sentences about the paired readings under the rater's review labels (D142, D154).
 
 The figures in those sentences are generated macros and `scripts/check_prose_figures.py` pins
 each to its artifact field. A macro cannot hold the *words* around it: "on the primary labels
