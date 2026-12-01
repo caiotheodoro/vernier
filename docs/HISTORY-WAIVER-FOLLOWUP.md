@@ -6,7 +6,7 @@
 
 ## 1. The hand-merged Makefile, judged by rule
 
-Computed against commit `2eec0dde5234224f85d7d5c6379794fdabab4066`. The cleanup report compares lines; a line that was reworded at `HEAD` counts there as absent. This compares rules: a target the branch defined must be defined at `HEAD`, and a prerequisite the branch gave a target must still be one of that target's.
+Computed against commit `e7bf5abe771c53d6a00af395e0b2fed525a3d386`. The cleanup report compares lines; a line that was reworded at `HEAD` counts there as absent. This compares rules: a target the branch defined must be defined at `HEAD`, and a prerequisite the branch gave a target must still be one of that target's.
 
 `Makefile` on `hillclimb/w1/vernier-artifact-release` (`6fc2a3ae0a2e`):
 
@@ -21,19 +21,19 @@ Limit: rules only. Help text after `##` and comments are not compared, and a rec
 
 ## 2. GitHub, beyond the ref listing
 
-GitHub's REST API for https://github.com/caiotheodoro/vernier at 2026-12-01T03:07:14Z (authenticated), compared with the clone at commit `2eec0dde5234224f85d7d5c6379794fdabab4066`. The repository is public; its default branch is `main`.
+GitHub's REST API for https://github.com/caiotheodoro/vernier at 2026-12-01T06:30:46Z (authenticated), compared with the clone at commit `e7bf5abe771c53d6a00af395e0b2fed525a3d386`. The repository is public; its default branch is `main`.
 
 | Check | Holds | Observed |
 |---|---|---|
 | The API answered every repository-level request | yes | status 200 |
 | No fork | yes | 0 listed; `forks_count` 0 |
-| No pull request, open or closed, and no `refs/pull/*` | yes | 0 listed; 0 of 48 refs in `git ls-remote` |
+| No pull request, open or closed, and no `refs/pull/*` | yes | 0 listed; 0 of 51 refs in `git ls-remote` |
 | The branch's tip on GitHub is the tip the evidence was computed for | yes | `6fc2a3ae0a2e11dd5d592d31b71d825fbaa20351` |
 | That tip is the head of no other branch | yes | `hillclimb/w1/vernier-artifact-release` |
 | The branch is not protected, so the deletion in step 3 is not refused for that | yes | protected: false |
 | GitHub's comparison of `HEAD` with the branch agrees with the clone's | yes | below |
 
-`compare/2eec0dde5234...6fc2a3ae0a2e`: ahead by 2, behind by 145, merge base `b08d4fa83c33b95534af2bfad3a230e0f064a9a3`, 6 files. The clone: 2 commits `HEAD` lacks, merge base `b08d4fa83c33b95534af2bfad3a230e0f064a9a3`, 6 paths. Commit ids, merge base, and the blob id of every file are the same in both. Pull requests holding the tip: 0.
+`compare/e7bf5abe771c...6fc2a3ae0a2e`: ahead by 2, behind by 225, merge base `b08d4fa83c33b95534af2bfad3a230e0f064a9a3`, 6 files. The clone: 2 commits `HEAD` lacks, merge base `b08d4fa83c33b95534af2bfad3a230e0f064a9a3`, 6 paths. Commit ids, merge base, and the blob id of every file are the same in both. Pull requests holding the tip: 0.
 
 Blob `6369911b794d47a14b1fc47b3594b9a0767d5f87`: served by the API now: yes (11851 bytes reported, 11851 in the clone). It is expected to be served while the branch exists; ask again after the deletion.
 

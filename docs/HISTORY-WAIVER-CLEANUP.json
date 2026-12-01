@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "generated_by": "scripts/history_waiver_cleanup.py verify --remote",
-  "head_commit": "2eec0dde5234224f85d7d5c6379794fdabab4066",
+  "head_commit": "e7bf5abe771c53d6a00af395e0b2fed525a3d386",
   "clone": {
     "waivers": [
       {
@@ -40,7 +40,7 @@
               ]
             }
           ],
-          "refs_in_clone": 50,
+          "refs_in_clone": 53,
           "objects_only_these_refs_reach": [
             {
               "object": "3b50d5047b264ac683359734994cc1649c9ff1f7",
@@ -328,14 +328,14 @@
     }
   },
   "remote_observation": {
-    "observed_at": "2026-12-01T03:13:20Z",
+    "observed_at": "2026-12-01T06:50:17Z",
     "repository": "https://github.com/caiotheodoro/vernier",
-    "refs_listed": 48,
+    "refs_listed": 52,
     "refs_by_kind": {
-      "heads": 45,
+      "heads": 49,
       "tags": 3
     },
-    "listing_sha256": "9e36098e7b5fd50d6ff2541a36b424cc63dc6e1b153b9ee49301d6886d132086",
+    "listing_sha256": "0e0022f1d344b0b0afec18aa09f5040ca9877e806b15e1a8b21cb77ed1fdc4f9",
     "refs_reaching_a_waived_blob": [
       {
         "ref": "refs/heads/hillclimb/w1/vernier-artifact-release",
@@ -343,11 +343,9 @@
       }
     ],
     "refs_whose_tip_this_clone_lacks": [
-      "refs/heads/hillclimb/w4/vernier-coverage-communication"
+      "refs/heads/hillclimb/w5/vernier-headroom-dedup-reports"
     ],
-    "tracking_refs_not_matching_remote": [
-      "refs/remotes/origin/hillclimb/w4/vernier-coverage-communication"
-    ]
+    "tracking_refs_not_matching_remote": []
   },
   "post_delete": null
 }

@@ -6,7 +6,7 @@
 
 ## State: branch not deleted, waiver in place
 
-Evidence computed against commit `2eec0dde5234224f85d7d5c6379794fdabab4066` by `scripts/history_waiver_cleanup.py verify --remote`.
+Evidence computed against commit `e7bf5abe771c53d6a00af395e0b2fed525a3d386` by `scripts/history_waiver_cleanup.py verify --remote`.
 
 ## Verdict
 
@@ -26,7 +26,7 @@ Lines the branch added to files it modified, and that `HEAD` does not have verba
 
 11851 bytes, 277 lines, SHA-256 `9377338bfcb54af7ef010d0b4b0d5f49fab0beae1658e0eafef08109efd7c933`. Findings by the scan's own rules: `private-key-block` at line 219 (match digest `03d104c669e3`). Key footer lines: 0. Lines that look like key body: 0.
 
-Refs in the clone: 50. Reaching the blob:
+Refs in the clone: 53. Reaching the blob:
 
 - `hillclimb/w1/vernier-artifact-release` at `6fc2a3ae0a2e11dd5d592d31b71d825fbaa20351`
 
@@ -90,13 +90,13 @@ Run in a throwaway clone made through git's transport, holding every ref of the 
 
 ## The remote
 
-`git ls-remote` on https://github.com/caiotheodoro/vernier at 2026-12-01T03:13:20Z: 48 refs (45 under `refs/heads`, 3 under `refs/tags`); listing SHA-256 `9e36098e7b5fd50d6ff2541a36b424cc63dc6e1b153b9ee49301d6886d132086`. Reaching a waived blob:
+`git ls-remote` on https://github.com/caiotheodoro/vernier at 2026-12-01T06:50:17Z: 52 refs (49 under `refs/heads`, 3 under `refs/tags`); listing SHA-256 `0e0022f1d344b0b0afec18aa09f5040ca9877e806b15e1a8b21cb77ed1fdc4f9`. Reaching a waived blob:
 
 - `refs/heads/hillclimb/w1/vernier-artifact-release` at `6fc2a3ae0a2e11dd5d592d31b71d825fbaa20351`
 
-Remote refs whose tip the clone lacked, and so could not be checked: 1. Tracking refs that did not match the remote: 1.
+Remote refs whose tip the clone lacked, and so could not be checked: 1. Tracking refs that did not match the remote: 0.
 
-- not checked: `refs/heads/hillclimb/w4/vernier-coverage-communication`
+- not checked: `refs/heads/hillclimb/w5/vernier-headroom-dedup-reports`
 
 ## Owner runbook
 
