@@ -41,7 +41,7 @@ a real rung-1 linear probe, and a real `AbstentionCascade` calibrated/evaluated 
 split of Wave 3's human gold. **Does not hold.** The statement is built from the record's own
 fields and types no figure here: an earlier revision of this docstring quoted the pre-D063
 point-estimate run (floor met, coverage not), which the committed record superseded when the
-cascade's rule became a Wilson lower bound (D063, D118). Reported as a real, checked negative
+cascade's rule became a Wilson lower bound (D063, D121). Reported as a real, checked negative
 finding, not reframed.
 
 H2 and Result 2 remain named as unmet, each with a `"BLOCKER:"`-prefixed reason

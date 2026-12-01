@@ -99,7 +99,7 @@ STEPS: tuple[Step, ...] = (
     ),
 )
 
-# Registered records and their evidence (docs/REGISTERED-RECORDS.sha256, D118). No offline step
+# Registered records and their evidence (docs/REGISTERED-RECORDS.sha256, D121). No offline step
 # may rewrite one, whether or not it lists the file among its outputs: a post-hoc generator
 # that did would change a registered verdict and every later step would agree with it.
 PROTECTED: tuple[str, ...] = (

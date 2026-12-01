@@ -1,4 +1,4 @@
-"""`scripts/check_registered_boundaries.py` (D118): the committed tree passes, and each way a
+"""`scripts/check_registered_boundaries.py` (D121): the committed tree passes, and each way a
 post-hoc diagnostic could change a registered verdict unseen is refused.
 
 Every mutation is made in a copy of the files the gate reads; the committed tree is not touched.

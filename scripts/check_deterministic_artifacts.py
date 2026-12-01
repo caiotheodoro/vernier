@@ -76,7 +76,7 @@ GENERATORS: tuple[Generator, ...] = (
         ("docs/REGISTERED-BOUNDARIES.json", "docs/REGISTERED-BOUNDARIES.md", "docs/REGISTERED-RECORDS.sha256"),
     ),
     # The registered H2 records, recomputed offline from the committed judge responses and the
-    # frozen membership files (D118). B = 10,000 cluster resamples of ~10,000 frames per task:
+    # frozen membership files (D121). B = 10,000 cluster resamples of ~10,000 frames per task:
     # minutes per arm, so slow.
     Generator(
         "h2-replay-S10k-U",

@@ -3860,7 +3860,7 @@ Ten branches were cut from the first integrated branch (D107) and merged into on
 
 ---
 
-## D118 — Registered records locked apart from post-hoc diagnostics; H2 recomputed offline from its committed responses; a run on other gold can no longer replace the H6 record (2026-11-30 UTC)
+## D121 — Registered records locked apart from post-hoc diagnostics; H2 recomputed offline from its committed responses; a run on other gold can no longer replace the H6 record (2026-11-30 UTC)
 
 **The weakness.** Wave 2 added post-hoc artifacts that recompute registered quantities on other inputs or by other methods: H6 on all 153 labels (D114), whose `all_labels_run` carries the same `holds` and `floor_reached` fields as the registered record and, for `floor_reached`, the opposite value; a file with the registered record's exact schema (`data/h6_all_labels_refit_check.json`); closed-form worker and factory design effects beside H2's bootstrap (D108). The registered H6 record was protected by one digest pin inside the D114 script and one test. Nothing protected H2's records, nothing classified a new file under `data/` as registered or post hoc, and `scripts/distill_rung1.py` still wrote `data/rung1_distillation.json` and `data/rung1_probe.joblib` by default on whatever gold it was given (D105 changed only the Makefile's default arguments). H2's records came from a live judge and had no offline check at all.
 

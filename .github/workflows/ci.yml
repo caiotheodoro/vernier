@@ -67,7 +67,7 @@ jobs:
       # The base is the pull request's base; for any other branch than the default one, the
       # default branch, so the first push of a branch, a forced push, a rerun and a manual run
       # are all compared with something. scripts/ci_freeze_base.py states the rule.
-      # The same base holds the registered result records: docs/REGISTERED-RECORDS.sha256 (D118).
+      # The same base holds the registered result records: docs/REGISTERED-RECORDS.sha256 (D121).
       - name: freeze gate (manifest, and no frozen path or registered record changed since the base)
         env:
           BEFORE_SHA: ${{ github.event.before }}

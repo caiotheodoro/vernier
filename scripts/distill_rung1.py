@@ -208,7 +208,7 @@ def refusal_to_replace_registered_record(
     """Why this run may not write `out_path`, or `None` if it may.
 
     `data/rung1_distillation.json` is the registered H6 record (D061, D114). A run on gold other
-    than the gold that record was computed on is a different, post-hoc run, and until D118 it
+    than the gold that record was computed on is a different, post-hoc run, and until D121 it
     overwrote the record and the committed probe by default. It now has to name another file.
     The registered split sizes are read from the record itself, so nothing is typed here.
     """
@@ -222,7 +222,7 @@ def refusal_to_replace_registered_record(
         f"refusing to write {out_path}: it is the registered H6 record, computed on a "
         f"{registered[0]}/{registered[1]} calibration/evaluation split, and this run's split is "
         f"{n_calibration_gold}/{n_eval_gold}. Pass --first-n-gold {sum(registered)} to reproduce "
-        "the registered run, or --out <another file> for a post-hoc run (docs/DECISIONS.md D114, D118)."
+        "the registered run, or --out <another file> for a post-hoc run (docs/DECISIONS.md D114, D121)."
     )
 
 
@@ -254,7 +254,7 @@ def main(argv: list[str] | None = None) -> int:
     labels_by_id = {rec["frame_id"]: rec for rec in stored_labels}
 
     # Decided from the labels alone, before anything is downloaded, fitted or saved: a run on
-    # other gold must not replace the registered record or the committed probe (D118).
+    # other gold must not replace the registered record or the committed probe (D121).
     primary_labels = gold_as_of(
         HumanLabelStore(_LABEL_STORE_ROOT / _RATER).read_pass("primary"), args.first_n_gold
     )

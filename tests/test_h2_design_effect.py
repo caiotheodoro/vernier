@@ -198,7 +198,7 @@ def test_an_unextractable_frame_becomes_a_recorded_error_not_a_crash() -> None:
 def test_replay_recomputes_a_record_from_committed_evidence_alone(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """`--replay` (D118): no draw and no judge. A truncated prefix of the committed responses
+    """`--replay` (D121): no draw and no judge. A truncated prefix of the committed responses
     replayed twice gives the same bytes, with the registered rule fields and the membership
     file's own cluster ids. The full-size replay against the committed records is
     `make check-deterministic SLOW=1`."""

@@ -19,7 +19,7 @@ R1 ?= caio
 PYTHON311 ?= python3.11
 # The committed data/rung1_distillation.json used the first 93 primary labels (D061, D105).
 # `make distil DISTIL_ARGS=` would run on every label held today instead: a different, post-hoc
-# run. Since D118 the script refuses to write it over the registered record; give it another
+# run. Since D121 the script refuses to write it over the registered record; give it another
 # file with `DISTIL_ARGS="--out <file>"`.
 DISTIL_ARGS ?= --first-n-gold 93
 
@@ -212,11 +212,11 @@ check-frozen:  ## Frozen registrations, rubric, samples, labels and upstream pro
 	python3 scripts/build_release.py --check-frozen
 
 # Last in `validate`, after the generators have run: a registered record a generator rewrote is
-# then a digest mismatch here (D118).
-check-registered-boundaries:  ## D118: registered records match docs/REGISTERED-RECORDS.sha256; every data/ artifact is classified registered or post hoc; post-hoc files say so, their verdict copies equal the records, and nothing on a registered verdict's path reads one.
+# then a digest mismatch here (D121).
+check-registered-boundaries:  ## D121: registered records match docs/REGISTERED-RECORDS.sha256; every data/ artifact is classified registered or post hoc; post-hoc files say so, their verdict copies equal the records, and nothing on a registered verdict's path reads one.
 	python3 scripts/check_registered_boundaries.py
 
-h2-replay:  ## D118, offline, minutes: recompute both registered H2 records from the committed responses and the frozen membership files; `make check-deterministic SLOW=1` compares the bytes.
+h2-replay:  ## D121, offline, minutes: recompute both registered H2 records from the committed responses and the frozen membership files; `make check-deterministic SLOW=1` compares the bytes.
 	python3 scripts/h2_design_effect.py --replay --sample S10k-U --n 10000 --out data/h2_design_effect.S10k-U.json
 	python3 scripts/h2_design_effect.py --replay --sample S10k-S --n 10000 --out data/h2_design_effect.S10k-S.json
 

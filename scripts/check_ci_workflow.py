@@ -74,7 +74,7 @@ REQUIRED_STEPS: dict[str, tuple[str, ...]] = {
 FREEZE_STEP_MUST_CONTAIN: tuple[str, ...] = (
     'check_frozen.py --base "$base"',
     "python scripts/check_frozen.py",
-    # D118: registered result records are held against the same base as the frozen inputs.
+    # D121: registered result records are held against the same base as the frozen inputs.
     'check_registered_boundaries.py --base "$base"',
     "python scripts/check_registered_boundaries.py",
 )

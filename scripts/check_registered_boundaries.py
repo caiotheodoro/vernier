@@ -5,7 +5,7 @@
 then the repository has gained post-hoc and exploratory artifacts that recompute the same
 quantities on other inputs or by other methods, and some of them carry the same field names as
 the records. Nothing held the two apart except each script's own care. This gate does
-(`docs/DECISIONS.md` D118). It checks, from committed files only:
+(`docs/DECISIONS.md` D121). It checks, from committed files only:
 
 1. **Lock.** Every registered record, and the evidence it was computed from, matches
    `docs/REGISTERED-RECORDS.sha256`. `--write` only adds a missing line; it never replaces a
@@ -55,7 +55,7 @@ _REPO_ROOT = Path(__file__).resolve().parent.parent
 LOCK = "docs/REGISTERED-RECORDS.sha256"
 REPORT_JSON = "docs/REGISTERED-BOUNDARIES.json"
 REPORT_MD = "docs/REGISTERED-BOUNDARIES.md"
-DECISION = "D118"
+DECISION = "D121"
 
 # Sealed inputs, held by scripts/check_frozen.py; not classified again here.
 FROZEN_DATA_GLOBS: tuple[str, ...] = ("data/membership/*", "data/labels/*", "data/gold_judged/*")
