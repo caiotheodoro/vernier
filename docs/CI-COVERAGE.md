@@ -57,7 +57,7 @@ superseded run is cancelled now.
 |---|---|---|
 | `history` | the privacy gate with `--require-history`, the secret scan with `--history` | nothing: standard library |
 | `validate` | the freeze gate against the resolved base, the CI-coverage gate, `make validate`, the slow deterministic generators, the clean-tree check, the provenance record | the locked environment |
-| `space` | `npm ci`, `npm run build`, the hygiene gate over `space/dist/` | node |
+| `space` | `npm ci`, `npm run build`, the hygiene gate over `space/dist/`, and the built files against the hashes in `docs/HF-PUBLISH-PLAN.json` (D137) | node |
 
 Until D110 the two history gates were the first steps of `validate`, and a refusal there
 skipped every later step. The first run observed on GitHub did exactly that

@@ -127,6 +127,8 @@ difference file by file.
 | `make check-hf-publish` | in `make validate`: the rendering is generated; the staged dataset, the staged model and the committed Space data pass the correction checks; and every file the committed plan staged from tracked sources still has the bytes it recorded (D125) | none | no |
 | `make hf-package` | `make hf-plan`, and also writes the staged bytes, the plan and `SHA256SUMS` to `hf/package/` (gitignored) (D124) | anonymous GETs | no |
 | `make hf-package-verify` | re-hashes `hf/package/` against its plan and re-runs the correction checks on its bytes (D124) | none | no |
+| `make hf-package-offline` | after `make space`: stages the three trees from the checkout, refuses unless every file has the bytes the committed plan names, and writes them with that plan to `hf/package/`; observes nothing on the Hub (D137) | none | no |
+| `make check-space-build` | after `make space`: the built Space is, file for file, the bytes the committed plan names; standard library only; CI's `space` job runs it (D137) | none | no |
 | `make hf-load-check` | loads every staged dataset config with `datasets` and rewrites `docs/HF-DATASET-LOAD.json`; needs an interpreter with `datasets` (`DATASETS_PYTHON=...`), which is not one of this project's extras (D124) | none | no |
 | `make hf-publish` | builds the plan again and applies it: one commit per repository holding the plan's adds, updates and deletes, then compares again and rewrites the plan | yes | yes, with `HF_TOKEN` |
 
@@ -157,7 +159,17 @@ The plan is a dry run that can be executed as written (D124). It lists the commi
 would issue (repository, branch, parent revision, message, files written and deleted) and one
 digest over every staged file. `make hf-package` puts those bytes in `hf/package/` with the
 plan; `HF_TOKEN=... python3 scripts/hf_publish.py --upload --from-package hf/package` uploads
-them and refuses a package that does not verify or was built from another commit.
+them and refuses a package that does not verify. A package must also be this checkout's: built
+at its HEAD, or carrying the committed plan while the checkout still stages every byte that
+plan names, the built Space included (D137).
+
+The same package can be rebuilt with no network (D137). In a clone, `make space
+hf-package-offline` stages the three trees and compares every file with the SHA-256 the
+committed plan lists; if all agree it writes `hf/package/` with that plan unchanged, and
+`make hf-package-verify` then passes. A reader can check the plan's package digest this way
+without trusting the machine that planned it. What the Hub served is not re-observed: the
+package's plan is as old as the committed one, and an upload from it observes the Hub again
+before it sends anything.
 
 `make hf-publish` refuses without `HF_TOKEN`, on any failing check, when tracked files
 differ from the commit, and when a staged file is no longer the file the plan hashed. After
@@ -167,7 +179,10 @@ a Hub repository that moved in between is refused by the Hub rather than overwri
 Limits. The upload path has run only against a test double (`tests/test_hf_publish.py`); it
 has not been run against the Hub. Whether the Hub's viewer converts `membership` once its
 columns are declared is not observed until someone publishes; the local load is. The plan is one observation and is stale once either side
-moves. The Space's JavaScript bundle is named by a content hash that depends on the node and
-dependency versions used to build it, so a rebuild elsewhere can stage a differently named
-bundle with the same data; the checks hold the data files, not the bundle. Old bundles left on
+moves. The Space's JavaScript bundle is named by a content hash of what the build produced.
+Since D137 the bundle is held too: `scripts/check_space_build.py` compares every built file
+with the plan's hash, and CI's `space` job runs it on its own build, so a change to the Space
+sources, to `space/package-lock.json` or to the toolchain that moves the bundle turns that job
+red until the plan is retaken. `make validate` does not build the Space and does not run that
+check. Which node versions have been seen to build the same bundle is in D137, not here. Old bundles left on
 the Hub by earlier uploads are listed under `delete`.

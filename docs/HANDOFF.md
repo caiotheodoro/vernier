@@ -90,7 +90,10 @@ current.
   `make space`, `make hf-plan`, read the plan, then `HF_TOKEN=... make hf-publish`, then
   `make availability`. D124 rebuilt the plan at the wave-2 head and made it an exact dry run:
   it lists the commits an upload would issue and one digest over the staged bytes, and
-  `make hf-package` / `make hf-package-verify` hold and re-check those bytes. D124 also found
+  `make hf-package` / `make hf-package-verify` hold and re-check those bytes. Since D137 a
+  clone with node and no network rebuilds that package (`make space hf-package-offline`) or
+  is told which file differs, and CI's `space` job compares the bundle it builds with the
+  plan's hashes, so a Space source change now needs the plan retaken as a data change does. D124 also found
   that the Hub's dataset viewer cannot load the `membership` config (provenance columns null
   for the first samples in the file, filled later); the staged card now declares the columns
   and `docs/HF-DATASET-LOAD.json` records every config loading with `datasets`, with the

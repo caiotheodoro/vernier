@@ -4356,3 +4356,37 @@ Retaking them showed a defect in `make hf-plan` that the third wave had met and 
 **Cost.** When an observation reverses, `make validate` is red until each sentence that states the old one is rewritten. That is the purpose. A sentence that is reworded while still true is also red until `CLAIMS` learns the wording; that is a real annoyance and the price of rule A having something to read.
 
 **Reversal.** Remove the two `snapshot_claims` calls in `check_snapshot_freshness` (`scripts/check_release_metadata.py`) and the two in `scripts/snapshot_freshness.py` `main`; rule 5's wider patterns and document list are in `scripts/snapshot_freshness.py` and revert independently. If rule B proves too brittle, drop a claim's `anchors` and keep rule A.
+
+---
+
+## D137 — The publish package can be rebuilt offline from a clone, and the Space bundle is held to the plan's hashes by the job that builds it (2026-12-01 UTC)
+
+**What was open.** Two things, both written down by the entries that left them.
+
+D125, under "What this does not hold": "The Space's bundled script and stylesheet: they need node to build and have no tracked counterpart, so the plan's hashes of them are not rechecked offline." `docs/RELEASE.md` said the same as a limit: the checks held the Space's data files, not the bundle. So three of the hashes in `docs/HF-PUBLISH-PLAN.md` (`index.html`, the script, the stylesheet) were compared with nothing after the run that wrote them. A change to `space/src/` or to `space/package-lock.json` left `make validate` and CI green while the plan named a bundle the tree no longer built.
+
+D124, under "Limits": "The package directory is not committed; its digest is, in the plan." The only way to obtain the package was `make hf-package`, which asks the Hub what it serves and rewrites the plan. A reader with a clone therefore could not check the committed digest: running the target produced a different plan with a different date, and without the network it produced nothing. The wave-3 verifier's report records the consequence: `make hf-package-verify` fails in a fresh clone because `hf/package/` does not exist.
+
+**What was built.**
+
+- `scripts/check_space_build.py` (`make check-space-build`). After `make space` it hashes `space/dist/` and `space/README.md`, the tree `hf_publish.stage_space` stages, and compares it both ways with `targets.space.staged` in the committed plan. A file the plan names and the build lacks, a file the build wrote and the plan does not name, and a file with other bytes are each an error. It imports the standard library only, and a test holds it to that.
+- CI's `space` job runs it after `npm run build`, on the bundle that runner built. `scripts/check_ci_workflow.py` lists the step as required, so removing it fails `make validate`.
+- `scripts/hf_publish.py --rebuild-package DIR` (`make hf-package-offline`). It stages the dataset, the model and the built Space from the checkout, compares every file with the committed plan the same way, and writes nothing unless all agree. It then writes the bytes, `SHA256SUMS` and the committed plan, unchanged, to `DIR`, and runs `verify_package` on the result. It makes no request; a test replaces `urllib.request.urlopen` with a failure and runs it.
+- `--upload --from-package` accepted only a package built at HEAD. A rebuilt package names the commit the plan was taken at, which is behind HEAD by construction. The rule is now: built at HEAD, or carrying a plan equal to the committed `docs/HF-PUBLISH-PLAN.json` whose commit HEAD descends from, in a checkout that at that moment stages every byte that plan names, the built Space included. Any other package from another commit is refused as before. The upload still observes the Hub again, builds a new plan against the package's bytes and names the revision it observed as each commit's parent.
+- The upload path is run in a test with `huggingface_hub`'s own `CommitOperationAdd` and `CommitOperationDelete` in place of the double, over the real staged dataset and model. The size and SHA-256 the library computes for each file are the plan's. `create_commit` is still a double: no request is made.
+
+**What was observed.** The Space was built twice in this session on one machine from the same `space/package-lock.json`, once with the node the plan records and once with a release of the major version CI's `space` job installs. Both builds are, file for file, the bytes the plan names. The two reports are `docs/observations/space-build/`: each holds the node and npm versions, the platform, the plan's commit and package digest, and both hashes of every file. The versions are in the reports and are not repeated here. `make hf-package-offline` followed by `make hf-package-verify` passed on the same tree.
+
+Both snapshots were retaken on the pushed commit that holds this entry, as D125 requires after any entry (`make space`, `make hf-package`, `make availability`). What the Hub serves, and what a publish would add, update and delete, is in `docs/HF-PUBLISH-PLAN.md` at the time that file states. `docs/HF-DATASET-LOAD.json` was not rewritten: `make check-hf-publish` holds it to the card front matter and config files staged now, and passes.
+
+**Not done.** Nothing was uploaded. No Hub credential was present in this session; the plan records that. The upload path has still not run against the Hub. Whether the Hub's viewer converts `membership` once its columns are declared remains unobserved (D124).
+
+**Limits.**
+
+- Two builds on one machine are not evidence about another CPU or operating system. What GitHub's runner builds is checked by the `space` job from now on, and `docs/CI-RUNS.md` is where a run is recorded; this entry does not say that job is green.
+- The reports are dated. Each names the plan it was compared with; a plan retaken later is not held to them and they are not regenerated with it. The check that follows the plan is the CI step.
+- `make validate` does not build the Space and does not run the new check. A machine without node sees the bundle hashes exactly as before this entry. The `validate` job and the `space` job are separate, so a red `space` job does not stop `validate` reporting.
+- The rebuilt package proves the committed digest is reproducible from the commit under it. It says nothing newer about the Hub than the plan's own date.
+- Cost: a change under `space/src/`, to `space/package-lock.json`, or to the build's dependencies now turns the `space` job red until `make space`, `make hf-plan` are rerun with the network and the plan is committed. Before this entry only a data change did that (D125).
+
+**Reversal.** Delete the `check_space_build.py` step from `.github/workflows/ci.yml` and its line from `REQUIRED_STEPS` in `scripts/check_ci_workflow.py`; the bundle hashes go back to being recorded and unchecked. To restore D124's upload rule, replace the call to `package_commit_errors` in `main` with the equality test on `built_from_commit`. If a runner's build ever differs from the plan with the lock file unchanged, the bundle is not reproducible across machines; that is a finding to record with the differing report, and the step is then narrowed to the files with a tracked source by a new entry, not removed silently.

@@ -73,6 +73,7 @@ REQUIRED_STEPS: dict[str, tuple[str, ...]] = {
         "npm ci",
         "npm run build",
         "python scripts/check_release_hygiene.py",
+        "python scripts/check_space_build.py",
     ),
 }
 # The freeze step resolves a base and must then use it; the manifest-only form is the fallback.
