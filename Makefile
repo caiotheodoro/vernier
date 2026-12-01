@@ -297,7 +297,7 @@ h2-replay:  ## D121, offline, minutes: recompute both registered H2 records from
 check-ci-workflow:  ## .github/workflows/ci.yml still triggers on integration branches, runs every required gate unconditionally and in order, and stays read-only and SHA-pinned (docs/CI-COVERAGE.md, D110).
 	python3 scripts/check_ci_workflow.py
 
-check-ci-observations:  ## The CI reports committed under docs/observations/ci-runs/ are of runs docs/CI-RUNS.json lists, their artifact digests are their commits', and the DINOv2 tolerances sit within 2-10x of what the runners measured (D131).
+check-ci-observations:  ## The CI reports committed under docs/observations/ci-runs/ are of runs docs/CI-RUNS.json lists, their artifact digests are their commits', no observation is committed twice, and the DINOv2 tolerances sit within 5-10x of the largest committed measurement, by the one rule in scripts/dinov2_observations.py (D131, D141).
 	python3 scripts/check_ci_observations.py
 
 BRANCH ?= $(shell git rev-parse --abbrev-ref HEAD)

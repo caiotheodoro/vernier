@@ -224,6 +224,12 @@ current.
 The commits made after it, this one included, have runs the record does not show.
 <!-- ci-runs-status:end -->
 
+- **The two tolerances are held by one rule, and the green run's reports are committed once
+  (D141).** D130's test and D131's gate each had their own factors and their own copy of the
+  reports. `scripts/dinov2_observations.py` now holds the only list of observations and the
+  only factors, the intersection of the two former bands, and both the test and the gate call
+  it. Neither tolerance changed. `make check-ci-observations` prints the ratios and the file
+  each rests on.
 - **The integrated branch is ahead of the `paper-v2.1` tag, and its paper is not the tagged
   one (D116).** Commits after the tag change `paper/`, while the version name, the date and
   the tag stayed where they were. So three things carry the name `paper-v2.1` and are

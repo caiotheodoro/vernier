@@ -119,10 +119,17 @@ artifacts expire.
 |---|---|---|
 | the run, its jobs and steps | `docs/CI-RUNS.{json,md}` | `check-ci-workflow`: the `.md` is the rendering of the `.json` |
 | what the run uploaded: provenance, the fresh DINOv2 extraction, the offline replay | `docs/observations/ci-runs/<run id>/` | `check-ci-observations`: the run is in the record for the commit the reports name, and every artifact digest in the provenance record is that path's at that commit |
-| the two tolerances of the re-extraction check | `FEATURE_ABS_TOL`, `PROBA_ABS_TOL` in `scripts/check_dinov2_reextraction.py` | `check-ci-observations`: each is two to ten times the largest difference a committed runner report shows |
+| the two tolerances of the re-extraction check | `FEATURE_ABS_TOL`, `PROBA_ABS_TOL` in `scripts/check_dinov2_reextraction.py` | `check-ci-observations`: each is five to ten times the largest difference any committed observation shows, by the one rule in `scripts/dinov2_observations.py` that `tests/test_dinov2_tolerances.py` also applies (D141; D131's gate alone asked for two to ten) |
 
 `make check-ci-observations` is part of `make validate` and prints, per run, the runner's CPU
 model and how many digests matched, and per tolerance the measurement and the ratio.
+
+Since D141 a run's uploaded reports are committed once, under `docs/observations/ci-runs/<run id>/`
+beside the run's provenance record; `docs/observations/dinov2-reextraction/` holds what did not
+come out of a run's provenance artifact (the kept drift report, the freezing machine's own
+re-extraction, the kernel experiment). The same gate refuses two files under
+`docs/observations/` with the same bytes, and prints, per tolerance, which file holds the
+largest measurement and by what factor the machines on file differ from each other.
 
 **Every other branch.** `make ci-runs-all CONTAINED_IN=<branch>` records, for the head of every
 branch of the remote, its newest run, the steps a failed run failed at, and whether the head
