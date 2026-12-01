@@ -28,7 +28,8 @@ ARTIFACT_PREFIXES: tuple[str, ...] = (
     "constraints.txt", "pyproject.toml", "space/package-lock.json", ".github/workflows/",
 )
 # Distributions whose version can move a committed number (D102 F4 for the interpreter itself).
-_DISTRIBUTIONS = ("numpy", "scipy", "scikit-learn", "pydantic", "joblib", "pyarrow")
+# torch, transformers and pillow produce the DINOv2 features behind the two slow generators.
+_DISTRIBUTIONS = ("numpy", "scipy", "scikit-learn", "pydantic", "joblib", "pyarrow", "torch", "transformers", "pillow")
 
 
 def _git(root: Path, *args: str) -> str:

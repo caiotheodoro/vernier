@@ -43,6 +43,8 @@ MUST_RUN_ON_PUSH: tuple[str, ...] = (
     "sprint/v21-v30-refinement",
     "hillclimb/w1-integrated-vernier",
     "hillclimb/w2/vernier-ci-coverage",
+    "hillclimb/w2-integrated-vernier",
+    "hillclimb/w3/vernier-ci-green-close",
     "integration/next",
     "release/paper-v2.1",
 )
@@ -255,10 +257,24 @@ def check_concurrency(doc: dict[Any, Any]) -> list[str]:
         return []
     cancel = concurrency.get("cancel-in-progress") if isinstance(concurrency, dict) else None
     if cancel in (None, False):
-        return []
+        return _check_concurrency_group(concurrency)
+    findings = []
     # A push whose run is cancelled is a commit range no run ever reported on.
     if cancel is True or "pull_request" not in str(cancel):
-        return ["`concurrency.cancel-in-progress` cancels runs for pushed branches: only a pull request's superseded run may be cancelled"]
+        findings.append("`concurrency.cancel-in-progress` cancels runs for pushed branches: only a pull request's superseded run may be cancelled")
+    return [*findings, *_check_concurrency_group(concurrency)]
+
+
+def _check_concurrency_group(concurrency: Any) -> list[str]:
+    """A group shared by every push to a branch drops runs without `cancel-in-progress`.
+
+    GitHub holds at most one pending run per concurrency group: a third run arriving while one
+    runs and one waits cancels the waiting one. Keyed by commit, a push is alone in its group
+    and nothing displaces it. A workflow with no `concurrency` at all has no such group.
+    """
+    group = concurrency.get("group") if isinstance(concurrency, dict) else concurrency
+    if "github.sha" not in str(group):
+        return ["`concurrency.group` is not keyed by `github.sha` for pushes: a pending run is cancelled when a newer push to the same branch queues behind it"]
     return []
 
 

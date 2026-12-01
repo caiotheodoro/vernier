@@ -16,10 +16,12 @@ on:
 permissions:
   contents: read
 
-# Only a pull request's superseded run is cancelled. A cancelled push run is a commit range
-# no run reported on, so pushed branches queue instead.
+# Only a pull request's superseded run is cancelled. A push or a manual run is in a group of
+# its own, keyed by its commit: GitHub keeps one pending run per group and cancels an older
+# pending one when a newer arrives, so a group shared by a branch loses the middle of three
+# quick pushes even with `cancel-in-progress` off. Every pushed head gets a run that reports.
 concurrency:
-  group: validate-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  group: validate-${{ github.workflow }}-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # Every action is pinned to a commit SHA (the tag it was resolved from is in the comment): a
@@ -86,8 +88,10 @@ jobs:
 
       - run: make validate
 
+      # `--keep-drift` changes no verdict: on a refusal it also writes what was regenerated and
+      # how far it is from the committed bytes, and the upload below carries it off the runner.
       - name: deterministic artifacts, including the slow generators
-        run: python scripts/check_deterministic_artifacts.py --slow --require-claimed-python
+        run: python scripts/check_deterministic_artifacts.py --slow --require-claimed-python --keep-drift ci-provenance/drift
       - name: nothing the gates ran left the tree changed
         run: git diff --exit-code -- . ':(exclude)paper/generated/provenance.tex'
 
@@ -98,7 +102,7 @@ jobs:
         if: always()
         with:
           name: ci-provenance-${{ github.sha }}
-          path: ci-provenance/provenance.json
+          path: ci-provenance/
           if-no-files-found: error
 
   # The Space is ~2,000 lines of TypeScript that no gate touched until D073's rebuild.
