@@ -137,3 +137,7 @@ To hold the exact bytes first: `make hf-package` writes them with this plan to `
 `make hf-package-verify` re-hashes and re-checks that directory offline, and
 `HF_TOKEN=... python3 scripts/hf_publish.py --upload --from-package hf/package` uploads
 those bytes and no others.
+
+From a clone with no network: `make space hf-package-offline` stages the three trees,
+refuses unless every file has the SHA-256 this file lists, and writes the same package
+with this plan unchanged (D130). It observes nothing: what the Hub serves is as dated above.
