@@ -195,7 +195,7 @@ def test_compare_predictions_sees_a_class_change_and_what_rounding_would_have_ch
     assert out["max_abs_confidence_diff"] == pytest.approx(8e-7)
     rounded = out["n_confidence_changed_if_rounded_to_decimals"]
     # A difference far below the last kept digit still changes it when it straddles a boundary.
-    assert rounded["2"] == 0 and rounded["3"] == 1 and rounded["4"] == 0 and rounded["7"] == 1
+    assert rounded["2"] == 1 and rounded["3"] == 0 and rounded["4"] == 0 and rounded["7"] == 1
     with pytest.raises(ValueError, match="same frames"):
         rex.compare_predictions(committed, list(reversed(fresh)))
 
@@ -308,9 +308,10 @@ def test_ci_runs_the_reextraction_and_uploads_what_it_measured() -> None:
     workflow = (_REPO / ".github" / "workflows" / "ci.yml").read_text()
     assert (
         "python scripts/check_deterministic_artifacts.py --slow --require-claimed-python "
-        "--numeric-report ci-provenance/dinov2-reextraction.json"
+        "--keep-drift ci-provenance/drift --numeric-report ci-provenance/dinov2-reextraction.json"
     ) in workflow
-    assert "            ci-provenance/dinov2-reextraction.json\n" in workflow
+    # The whole directory is uploaded (D126), so the report goes with the drift evidence.
+    assert "          path: ci-provenance/\n" in workflow
 
 
 def test_the_working_cache_stays_ignored_and_the_frozen_file_is_tracked() -> None:

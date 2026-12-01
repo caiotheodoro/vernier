@@ -144,6 +144,6 @@ def test_a_run_that_reproduces_writes_no_evidence(tmp_path: Path, capsys: pytest
 
 def test_the_workflow_keeps_the_drift_where_the_upload_reads_it() -> None:
     workflow = (_REPO / ".github" / "workflows" / "ci.yml").read_text()
-    assert "check_deterministic_artifacts.py --slow --require-claimed-python --keep-drift ci-provenance/drift\n" in workflow
+    assert "check_deterministic_artifacts.py --slow --require-claimed-python --keep-drift ci-provenance/drift " in workflow
     assert "          path: ci-provenance/\n" in workflow
     assert "ci_provenance.py --out ci-provenance/provenance.json" in workflow

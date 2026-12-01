@@ -66,7 +66,7 @@ _FEATURES_CACHE_PATH = Path("data/dinov2_features.json")
 # cover, and the digest that pins them. Written only by
 # `scripts/check_dinov2_reextraction.py --freeze`.
 FROZEN_FEATURES_PATH = Path("data/dinov2_features_frozen.json")
-FROZEN_FEATURES_SHA256 = "UNPINNED"
+FROZEN_FEATURES_SHA256 = "45d01aea7f4db7494504bbb07fa587ba8dbb2b29f2f41c35c643474c26e94b2b"
 _LABEL_STORE_ROOT = Path("data/labels")
 _MEMBERSHIP_ROOT = Path("data/membership")
 _RATER = "caio"

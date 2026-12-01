@@ -26,7 +26,7 @@ on. A refusal means the prose has to be rewritten by a person, not regenerated.
 That happened once, at integration: the block was first written against D113's artifact, which
 held three populations and in which widening changed no margin reading. D119 added a fourth
 population and withdrew that reading; this script refused, as designed, and the sentences below
-were rewritten to say what D119 found (`docs/DECISIONS.md` D127).
+were rewritten to say what D119 found (`docs/DECISIONS.md` D128).
 """
 
 from __future__ import annotations
