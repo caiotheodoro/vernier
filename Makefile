@@ -100,19 +100,19 @@ paper: paper-tables  ## Build paper/vernier.pdf with tectonic (not part of valid
 paper-source:  ## Package paper/ as a standalone TeX source archive under paper/dist/ and compile it outside the repository (D112; needs tectonic). Uploads nothing.
 	python3 scripts/build_paper_source.py
 
-paper-rc: paper-source  ## Read the PDF `make paper-source` built at HEAD page by page (stamps, page references, printed digests, fonts, metadata) and write docs/PAPER-RC.{json,md} and the status block in docs/HANDOFF.md (D118, D139, D140; needs tectonic and poppler). READ=Dnnn names the decision entry that records a read of the pages by eye. PREV=path is the previous candidate's PDF, needed only when the committed record carries no page text digests to compare with. Tags, deposits and uploads nothing.
+paper-rc: paper-source  ## Read the PDF `make paper-source` built at HEAD page by page (stamps, page references, printed digests, fonts, metadata) and write docs/PAPER-RC.{json,md} and the status block in docs/HANDOFF.md (D118, D139, D146; needs tectonic and poppler). READ=Dnnn names the decision entry that records a read of the pages by eye. PREV=path is the previous candidate's PDF, needed only when the committed record carries no page text digests to compare with. Tags, deposits and uploads nothing.
 	python3 scripts/paper_release_candidate.py $(if $(READ),--read-entry $(READ)) $(if $(PREV),--previous-pdf $(PREV))
 
-paper-rc-read:  ## Offline (D140): READ=Dnnn repoints docs/PAPER-RC.{json,md} at the entry that holds the read of its pages, after a merge renumbered it. Refused unless that entry names the candidate commit.
+paper-rc-read:  ## Offline (D146): READ=Dnnn repoints docs/PAPER-RC.{json,md} at the entry that holds the read of its pages, after a merge renumbered it. Refused unless that entry names the candidate commit.
 	python3 scripts/paper_release_candidate.py --set-read-entry $(READ)
 
 paper-rc-status:  ## Offline (D139): write into docs/HANDOFF.md whether docs/PAPER-RC.md still describes the paper at HEAD, and which files moved if not. Run after a paper edit that does not rebuild the candidate.
 	python3 scripts/paper_release_candidate.py --status
 
-check-paper-rc-status:  ## Offline, in validate (D139, D140): docs/HANDOFF.md says of the candidate record what is true of it at HEAD, current or stale, and the entry the record names as the read of its pages names the candidate commit. A stale record passes; a handoff that does not call it stale fails.
+check-paper-rc-status:  ## Offline, in validate (D139, D146): docs/HANDOFF.md says of the candidate record what is true of it at HEAD, current or stale, and the entry the record names as the read of its pages names the candidate commit. A stale record passes; a handoff that does not call it stale fails.
 	python3 scripts/paper_release_candidate.py --check-status
 
-check-paper-rc:  ## Offline (D118, D140): docs/PAPER-RC.md is the rendering of its .json, and the paper sources, the card, CITATION.cff and .zenodo.json at HEAD are still the candidate's, the build stamp aside. Not in validate: a paper edit fails it until the candidate is rebuilt.
+check-paper-rc:  ## Offline (D118, D146): docs/PAPER-RC.md is the rendering of its .json, and the paper sources, the card, CITATION.cff and .zenodo.json at HEAD are still the candidate's, the build stamp aside. Not in validate: a paper edit fails it until the candidate is rebuilt.
 	python3 scripts/paper_release_candidate.py --check
 
 coverage-accounting: ## Offline: docs/COVERAGE-ACCOUNTING.md and data/coverage_accounting.json still equal a fresh run over the committed records.

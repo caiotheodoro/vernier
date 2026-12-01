@@ -354,7 +354,7 @@ def test_the_committed_record_names_a_read_entry_that_exists() -> None:
     assert prc.read_entry_problem(_REPO, rec) is None
 
 
-# ── D140: the read is the candidate's own, the metadata files count, page texts are compared ──
+# ── D146: the read is the candidate's own, the metadata files count, page texts are compared ──
 
 
 def _decisions(root: Path, text: str) -> None:
@@ -498,7 +498,7 @@ def test_the_rendering_says_what_the_comparison_found(tmp_path: Path) -> None:
     )
     not_made = prc.render({**rec, "compared_with_previous": {"commit": "c" * 40, "pdf_sha256": "p", "source": None, "not_compared": "why"}})
     assert "Not compared: why." in not_made and "No page's text differs" not in not_made
-    # a record from before D140 renders as it always did
+    # a record from before D146 renders as it always did
     assert "Against the previous candidate" not in prc.render({**rec, "schema": prc.LEGACY_SCHEMA})
 
 
@@ -508,7 +508,7 @@ def test_the_committed_record_carries_what_its_schema_promises() -> None:
         pytest.skip("no candidate recorded")
     rec = json.loads(record.read_text())
     if rec["schema"] == prc.LEGACY_SCHEMA:
-        pytest.skip("a record from before D140")
+        pytest.skip("a record from before D146")
     assert all(len(r["text_sha256"]) == 64 for r in rec["inspection"]["pages"])
     assert rec["poppler"]
     cmp_ = rec["compared_with_previous"]

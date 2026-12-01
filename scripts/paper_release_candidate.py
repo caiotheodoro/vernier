@@ -36,7 +36,7 @@ paper at HEAD is the recorded one and, if not, which files moved. `--check-statu
 edit does not have to rebuild the candidate, which needs a TeX engine, but it does have to
 rerun an offline command that makes the handoff call the record stale.
 
-Three things a rebuilt record could still get wrong without any gate seeing it (D140):
+Three things a rebuilt record could still get wrong without any gate seeing it (D146):
 
 - The record prints `CITATION.cff`'s and `.zenodo.json`'s version, date and DOI and holds the
   PDF's title and authors to them, so an edit to either file leaves it stale as a paper edit
@@ -78,7 +78,7 @@ import build_release as br  # noqa: E402
 _ROOT = Path(__file__).resolve().parent.parent
 
 SCHEMA = "vernier-paper-rc/2"
-# a record written before D140: no page text digests, and its read entry was held only to
+# a record written before D146: no page text digests, and its read entry was held only to
 # existing. Still readable, so the commit that brings the new rules in does not have to carry a
 # rebuilt record; `build` writes SCHEMA only.
 LEGACY_SCHEMA = "vernier-paper-rc/1"
@@ -428,7 +428,7 @@ def read_entry_problem(repo: Path, rec: dict[str, Any]) -> str | None:
     """What is wrong with the read the record names, or None. A record that names no read is
     not wrong: it renders as having none. A named entry has to exist and to name the candidate
     commit, so that a heading renumbered at a merge cannot leave the record pointing at an
-    entry about something else (D140)."""
+    entry about something else (D146)."""
     entry = rec.get("page_read_entry")
     if entry is None:
         return None
@@ -472,7 +472,7 @@ def compare_with_previous(
     """Which pages' text differs from the previous record's candidate, the stamp aside.
 
     The previous record's per-page digests are used when it carries them and was read with the
-    same poppler. A record from before D140 carries none; then `previous_pdf` has to be that
+    same poppler. A record from before D146 carries none; then `previous_pdf` has to be that
     record's PDF, by digest, and its pages are read here. With neither, the comparison is
     recorded as not made and why. A rerun at the commit the committed record already describes
     keeps that record's comparison: its previous candidate is the same one."""
@@ -654,7 +654,7 @@ def _render_raster(raster: dict[str, Any] | None) -> list[str]:
 
 
 def _render_text_comparison(rec: dict[str, Any]) -> list[str]:
-    """The page text digests and what they say against the previous candidate (D140)."""
+    """The page text digests and what they say against the previous candidate (D146)."""
     out: list[str] = [""]
     if all("text_sha256" in r for r in rec["inspection"]["pages"]):
         out += [
@@ -844,7 +844,7 @@ def check(repo: Path) -> dict[str, Any]:
 def changed_since(repo: Path, commit: str) -> list[str] | None:
     """Paper sources, the card and the release metadata files that differ between the candidate
     commit and HEAD, the build stamp aside. None when this clone does not hold the candidate
-    commit. The metadata files count because the record repeats them (D140)."""
+    commit. The metadata files count because the record repeats them (D146)."""
     if not _git_ok(repo, "rev-parse", "--verify", "--quiet", f"{commit}^{{commit}}"):
         return None
     if not _git_ok(repo, "merge-base", "--is-ancestor", commit, "HEAD"):
