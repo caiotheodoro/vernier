@@ -235,12 +235,8 @@ def test_a_stale_or_failed_record_fails_the_offline_check(tmp_path: Path, capsys
     for path in (hwc.SCAN_PATH, hwc.PRIVACY_DOC, hwc.HANDOFF_DOC):
         (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(_REPO / path, tmp_path / path)
-    rehearsal: dict[str, Any] = {
-        "observed_at": "x", "head_commit": "0" * 40, "worktree_clean": True, "python": "3", "generated_by": "t",
-        "scratch_remote_refs": 1, "refs_deleted_on_the_scratch_remote": ["side"], "validate_ran": True, "all_ok": True,
-        "steps": [{"step": "s", "expect": "e", "observed": 1, "ok": True}],
-        "removal_inputs_sha256": hwf.removal_inputs_digest(tmp_path),
-    }  # fmt: skip
+    (tmp_path / hwc.DECISIONS_DOC).write_text(_DECISIONS)
+    rehearsal = _rehearsal_record(tmp_path)
     record: dict[str, Any] = {"schema": 1, "clone": None, "github": None, "removal_rehearsal": rehearsal}
     hwf.write(tmp_path, record)
     assert hwf.check(tmp_path) == 0
@@ -256,6 +252,157 @@ def test_a_stale_or_failed_record_fails_the_offline_check(tmp_path: Path, capsys
     hwf.write(tmp_path, record)
     (tmp_path / hwf.REPORT_MD).write_text("edited by hand\n")
     assert hwf.check(tmp_path) == 1
+
+
+# --- the record held to the checkout it is read in (D156) -------------------------------------------
+
+_DECISIONS = "# Decisions\n\n## D001 — first (2026-01-01 UTC)\n\nText.\n\n---\n\n## D002 — second (2026-01-02 UTC)\n\nText.\n"
+
+
+def _rehearsal_record(root: Path, appended: str = "D003") -> dict[str, Any]:
+    """A rehearsal record with one step that holds and the step that names the entry appended."""
+    return {
+        "observed_at": "x", "head_commit": "0" * 40, "worktree_clean": True, "python": "3", "generated_by": "t",
+        "scratch_remote_refs": 1, "refs_deleted_on_the_scratch_remote": ["side"], "validate_ran": True, "all_ok": True,
+        "steps": [
+            {"step": "s", "expect": "e", "observed": 1, "ok": True},
+            {"step": hwf.DECISIONS_STEP, "expect": "one entry appended, numbered next", "observed": {"appended": [appended]}, "ok": True},
+        ],
+        "removal_inputs_sha256": hwf.removal_inputs_digest(root),
+    }  # fmt: skip
+
+
+def _checkout_for_the_check(root: Path) -> None:
+    for path in (hwc.SCAN_PATH, hwc.PRIVACY_DOC, hwc.HANDOFF_DOC):
+        (root / path).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(_REPO / path, root / path)
+    (root / hwc.DECISIONS_DOC).write_text(_DECISIONS)
+
+
+def test_an_entry_number_taken_since_the_rehearsal_fails_the_offline_check(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """The collision D150 names: the rehearsal appended the number a later entry then took."""
+    if not secret_scan.HISTORY_WAIVERS:
+        pytest.skip("the waiver is removed: the record is what was observed before it")
+    _checkout_for_the_check(tmp_path)
+    rehearsal = _rehearsal_record(tmp_path)
+    record: dict[str, Any] = {"schema": 1, "clone": None, "github": None, "removal_rehearsal": rehearsal}
+    hwf.write(tmp_path, record)
+    assert hwf.check(tmp_path) == 0
+    capsys.readouterr()
+    # An entry is appended and takes D003: the record now names a number that is not free.
+    (tmp_path / hwc.DECISIONS_DOC).write_text(_DECISIONS + "\n---\n\n## D003 — third (2026-01-03 UTC)\n\nText.\n")
+    assert hwf.check(tmp_path) == 1
+    err = capsys.readouterr().err
+    assert "it appended D003" in err and "is now D004" in err and "waiver-followup-rehearse" in err
+    # Equality, both ways: a number ahead of the next free one is refused as well.
+    (tmp_path / hwc.DECISIONS_DOC).write_text(_DECISIONS)
+    for wrong in ("D004", "D002"):
+        rehearsal["steps"][1]["observed"] = {"appended": [wrong]}
+        hwf.write(tmp_path, record)
+        assert hwf.check(tmp_path) == 1, wrong
+    # Two entries, none, or no such step: none of them is "the next free one".
+    shapes: list[dict[str, Any]] = [{"appended": ["D003", "D004"]}, {"appended": []}, {}]
+    for observed in shapes:
+        rehearsal["steps"][1]["observed"] = observed
+        hwf.write(tmp_path, record)
+        assert hwf.check(tmp_path) == 1, observed
+    del rehearsal["steps"][1]
+    hwf.write(tmp_path, record)
+    capsys.readouterr()
+    assert hwf.check(tmp_path) == 1 and "no step" in capsys.readouterr().err
+    rehearsal["steps"].append({"step": hwf.DECISIONS_STEP, "expect": "e", "observed": {"appended": ["D003"]}, "ok": True})
+    hwf.write(tmp_path, record)
+    (tmp_path / hwc.DECISIONS_DOC).unlink()
+    assert hwf.check(tmp_path) == 1 and "is missing" in capsys.readouterr().err
+
+
+def test_the_rehearsal_records_the_entry_under_the_step_name_the_check_reads() -> None:
+    source = (_REPO / "scripts" / "history_waiver_followup.py").read_text()
+    assert source.count("DECISIONS_STEP,\n") == 1 and '{"appended": entry}' in source
+    assert hwf.rehearsed_entry({"steps": [{"step": hwf.DECISIONS_STEP, "observed": {"appended": ["D009"]}}]}) == ["D009"]
+    assert hwf.rehearsed_entry({"steps": [{"step": "another", "observed": {"appended": ["D009"]}}]}) is None
+
+
+def _sections_of(root: Path) -> dict[str, Any]:
+    """The clone and github sections as the commands write them, with the record on disk."""
+    record: dict[str, Any] = {
+        "schema": 1,
+        "clone": hwf.clone_section(root),
+        "github": hwf.github_section(root, "origin", _api(root), authenticated=False),
+        "removal_rehearsal": None,
+    }
+    hwf.write(root, record)
+    return record
+
+
+def test_sections_taken_in_this_clone_pass_and_stay_passing_on_a_later_commit(with_remote: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    record = _sections_of(with_remote)
+    assert all(record["github"]["verdict"].values()) and record["clone"]["rules_at_head"]
+    assert hwf.check(with_remote) == 0
+    # A later commit that leaves the branch and the Makefile alone: the record still describes it.
+    (with_remote / "docs" / "note.md").write_text("later\n")
+    _commit(with_remote, "a later commit")
+    assert hwf.check(with_remote) == 0
+    assert "not compared" not in capsys.readouterr().out
+
+
+def test_a_github_section_whose_clone_half_moved_fails_the_offline_check(with_remote: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    record = _sections_of(with_remote)
+    branch = record["github"]["branches"][0]
+    for key, wrong in (
+        ("clone_merge_base", "3" * 40),
+        ("clone_commits_not_in_head", branch["clone_commits_not_in_head"][:1]),
+        ("clone_paths", branch["clone_paths"] + 1),
+    ):
+        kept = branch[key]
+        branch[key] = wrong
+        hwf.write(with_remote, record)
+        assert hwf.check(with_remote) == 1, key
+        err = capsys.readouterr().err
+        assert f"{key} is recorded as" in err and "waiver-followup-github" in err
+        branch[key] = kept
+    hwf.write(with_remote, record)
+    assert hwf.check(with_remote) == 0
+
+
+@pytest.mark.parametrize("section", ["clone", "github"])
+def test_a_section_observed_on_a_commit_outside_heads_history_fails_the_offline_check(
+    with_remote: Path, section: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """The fourth-wave verifier's item 6: sections left describing a commit of another line of work."""
+    record = _sections_of(with_remote)
+    # A worker's commit that the integration did not take: on a branch HEAD does not descend from.
+    _git(with_remote, "checkout", "-q", "-b", "worker")
+    (with_remote / "docs" / "worker.md").write_text("not merged\n")
+    _commit(with_remote, "worker: not merged")
+    stray = _git(with_remote, "rev-parse", "HEAD").strip()
+    _git(with_remote, "checkout", "-q", "main")
+    record[section]["head_commit"] = stray
+    hwf.write(with_remote, record)
+    assert hwf.check(with_remote) == 1
+    assert f"{section}: it was observed on `{stray[:12]}`, which is not in HEAD's history" in capsys.readouterr().err
+    # A commit this clone does not have at all is refused the same way.
+    record[section]["head_commit"] = "4" * 40
+    hwf.write(with_remote, record)
+    assert hwf.check(with_remote) == 1
+
+
+def test_the_committed_record_names_the_next_free_entry_and_commits_in_this_history() -> None:
+    record = _record()
+    if not secret_scan.HISTORY_WAIVERS:
+        pytest.skip("the waiver is removed: the record is what was observed before it")
+    rehearsal = record["removal_rehearsal"]
+    if rehearsal:
+        expected = f"D{hwc._next_decision((_REPO / hwc.DECISIONS_DOC).read_text()):03d}"
+        assert hwf.rehearsed_entry(rehearsal) == [expected], "run `make waiver-followup-rehearse`"
+    if not all(hwc._exists(_REPO, sha) for sha in secret_scan.HISTORY_WAIVERS):
+        pytest.skip("this clone does not hold the waived branch")
+    assert hwf.not_in_history_problems(_REPO, record) == []
+    assert hwf.github_clone_half_problems(_REPO, record["github"] or {"branches": []}) == []
+    page = (_REPO / hwf.REPORT_MD).read_text()
+    for name in hwf.SECTIONS:
+        if record[name]:
+            assert f"`{record[name]['head_commit']}`" in page
 
 
 def test_the_script_changes_no_ref_outside_its_scratch_remote_and_clone() -> None:

@@ -6,7 +6,7 @@
 
 ## 1. The hand-merged Makefile, judged by rule
 
-Computed against commit `2eec0dde5234224f85d7d5c6379794fdabab4066`. The cleanup report compares lines; a line that was reworded at `HEAD` counts there as absent. This compares rules: a target the branch defined must be defined at `HEAD`, and a prerequisite the branch gave a target must still be one of that target's.
+Computed against commit `1d0506193f992199d44956d33ca5f75cd8bfdec5`. The cleanup report compares lines; a line that was reworded at `HEAD` counts there as absent. This compares rules: a target the branch defined must be defined at `HEAD`, and a prerequisite the branch gave a target must still be one of that target's.
 
 `Makefile` on `hillclimb/w1/vernier-artifact-release` (`6fc2a3ae0a2e`):
 
@@ -19,25 +19,29 @@ Every rule the branch added to a hand-merged Makefile is at `HEAD`: yes.
 
 Limit: rules only. Help text after `##` and comments are not compared, and a recipe is compared by the cleanup report's line check, not here.
 
+Held to the checkout: `make validate` judges the Makefile again in a clone that holds the branch and fails if the table above is not what it finds, or if the commit named above is not in `HEAD`'s history (D151).
+
 ## 2. GitHub, beyond the ref listing
 
-GitHub's REST API for https://github.com/caiotheodoro/vernier at 2026-12-01T03:07:14Z (authenticated), compared with the clone at commit `2eec0dde5234224f85d7d5c6379794fdabab4066`. The repository is public; its default branch is `main`.
+GitHub's REST API for https://github.com/caiotheodoro/vernier at 2026-12-01T11:37:52Z (authenticated), compared with the clone at commit `1d0506193f992199d44956d33ca5f75cd8bfdec5`. The repository is public; its default branch is `main`.
 
 | Check | Holds | Observed |
 |---|---|---|
 | The API answered every repository-level request | yes | status 200 |
 | No fork | yes | 0 listed; `forks_count` 0 |
-| No pull request, open or closed, and no `refs/pull/*` | yes | 0 listed; 0 of 48 refs in `git ls-remote` |
+| No pull request, open or closed, and no `refs/pull/*` | yes | 0 listed; 0 of 68 refs in `git ls-remote` |
 | The branch's tip on GitHub is the tip the evidence was computed for | yes | `6fc2a3ae0a2e11dd5d592d31b71d825fbaa20351` |
 | That tip is the head of no other branch | yes | `hillclimb/w1/vernier-artifact-release` |
 | The branch is not protected, so the deletion in step 3 is not refused for that | yes | protected: false |
 | GitHub's comparison of `HEAD` with the branch agrees with the clone's | yes | below |
 
-`compare/2eec0dde5234...6fc2a3ae0a2e`: ahead by 2, behind by 145, merge base `b08d4fa83c33b95534af2bfad3a230e0f064a9a3`, 6 files. The clone: 2 commits `HEAD` lacks, merge base `b08d4fa83c33b95534af2bfad3a230e0f064a9a3`, 6 paths. Commit ids, merge base, and the blob id of every file are the same in both. Pull requests holding the tip: 0.
+`compare/1d0506193f99...6fc2a3ae0a2e`: ahead by 2, behind by 286, merge base `b08d4fa83c33b95534af2bfad3a230e0f064a9a3`, 6 files. The clone: 2 commits `HEAD` lacks, merge base `b08d4fa83c33b95534af2bfad3a230e0f064a9a3`, 6 paths. Commit ids, merge base, and the blob id of every file are the same in both. Pull requests holding the tip: 0.
 
 Blob `6369911b794d47a14b1fc47b3594b9a0767d5f87`: served by the API now: yes (11851 bytes reported, 11851 in the clone). It is expected to be served while the branch exists; ask again after the deletion.
 
 Limits. The API lists public forks and the pull requests of this repository. It does not list a clone on someone's disk, a mirror on another host, or a private copy. It says nothing about how long GitHub serves an unreferenced commit by id after a branch is deleted. One reading, dated; a fork or a pull request opened afterwards is not in it, so step 1 of the runbook reads it again.
+
+Held to the checkout, in part: what GitHub answered cannot be asked again offline. The clone's half of the comparison can: `make validate`, in a clone that holds the branch, fails if the merge base, the commits `HEAD` lacks or the number of paths is no longer what is written above, or if the commit named above is not in `HEAD`'s history (D151).
 
 ## 3. The whole post-delete path, rehearsed
 
@@ -66,3 +70,5 @@ The removal edit this rehearsed has SHA-256 `f48db68d1829bfaec3a869fd58c3f825174
 What this found. The runbook used to end with `make validate` straight after `make space-stats`. That fails: the decision entry `make waiver-removal` appends changes `space/public/data/stats.json`, and `docs/AVAILABILITY.json` and `docs/HF-PUBLISH-PLAN.json` both hash that file (D125). The runbook in `docs/HISTORY-WAIVER-CLEANUP.md` now commits and pushes first, retakes the two snapshots, and validates after. The rehearsal cannot retake them, since that needs the network and a commit GitHub has, so what it holds is narrower: after the commit, those two gates and the tests that hold the same snapshots are all that fails, and the snapshot check names that file alone. A first rehearsal validated before committing and two more things failed, `check-deterministic` and two tests that read the list of tracked files, both because the removal deletes a tracked file; that is why step 5 commits first.
 
 Limits. The scratch remote is a local repository, not GitHub: branch protection, the push itself, the snapshot retake and CI are not exercised. The decision entry the rehearsal wrote names the scratch remote and is discarded with it. The run is of one commit; a later commit that changes a gate, or adds a file that cites the waiver, is not covered until this is run again. `make validate` in the scratch clone reads the same installed dependencies as the checkout it was started from.
+
+The entry number in the table is the next free one in `docs/DECISIONS.md` at the commit rehearsed. The removal numbers its entry when it runs, so an entry appended since then would move it; `make validate` fails when the number above is no longer the next free one, or when the commit rehearsed is not in `HEAD`'s history, until this is run again (D151).

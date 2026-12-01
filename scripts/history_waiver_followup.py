@@ -24,7 +24,10 @@ two dated snapshots to the tree (D125), which the new decision entry makes stale
 
 `docs/HISTORY-WAIVER-FOLLOWUP.json` is the observation; `docs/HISTORY-WAIVER-FOLLOWUP.md` is
 rendered from it and from nothing else. Each command rewrites its own section and keeps the
-others. No ref of the repository this runs in, and no ref of the remote, is changed: every
+others. `check` holds each section to the checkout it is read in (D156): the commit a section
+names is in `HEAD`'s history, the clone's half of the GitHub comparison is what this clone
+still computes, and the entry the rehearsed removal appended is the next free one in
+`docs/DECISIONS.md` as it stands. No ref of the repository this runs in, and no ref of the remote, is changed: every
 ref-changing command below has the scratch remote or the scratch clone as its target.
 """
 
@@ -279,6 +282,7 @@ def _sh(cwd: Path, *argv: str, env: dict[str, str] | None = None) -> subprocess.
 
 
 SPACE_STATS = "space/public/data/stats.json"
+DECISIONS_STEP = "docs/DECISIONS.md"
 # The gates that hold docs/AVAILABILITY.json and docs/HF-PUBLISH-PLAN.json to the tree (D125).
 # Retaking those snapshots needs the network and a pushed commit, which a scratch remote is not.
 SNAPSHOT_GATES = ("check-hf-publish", "check-release-metadata")
@@ -362,7 +366,7 @@ def rehearse_removal(root: Path, *, validate: bool, keep_log: Path | None = None
         decisions = (work / hwc.DECISIONS_DOC).read_text()
         entry = re.findall(r"^## (D\d{3}) — The history waiver is removed", decisions, re.M)
         step(
-            "docs/DECISIONS.md",
+            DECISIONS_STEP,
             "the text before is a prefix of the text after; one entry appended, numbered next",
             {"appended": entry},
             decisions.startswith(before[hwc.DECISIONS_DOC].rstrip("\n"))
@@ -492,6 +496,11 @@ def render(report: dict[str, Any]) -> str:  # noqa: C901, PLR0912, PLR0915 - one
             "Limit: rules only. Help text after `##` and comments are not compared, and a recipe is compared by the "
             "cleanup report's line check, not here.\n"
         )
+        w(
+            "Held to the checkout: `make validate` judges the Makefile again in a clone that holds the branch and "
+            "fails if the table above is not what it finds, or if the commit named above is not in `HEAD`'s "
+            "history (D156).\n"
+        )
 
     gh = report.get("github")
     w("## 2. GitHub, beyond the ref listing\n")
@@ -549,6 +558,12 @@ def render(report: dict[str, Any]) -> str:  # noqa: C901, PLR0912, PLR0915 - one
             "serves an unreferenced commit by id after a branch is deleted. One reading, dated; a fork or a pull "
             "request opened afterwards is not in it, so step 1 of the runbook reads it again.\n"
         )
+        w(
+            "Held to the checkout, in part: what GitHub answered cannot be asked again offline. The clone's half of "
+            "the comparison can: `make validate`, in a clone that holds the branch, fails if the merge base, the "
+            "commits `HEAD` lacks or the number of paths is no longer what is written above, or if the commit "
+            "named above is not in `HEAD`'s history (D156).\n"
+        )
 
     reh = report.get("removal_rehearsal")
     w("## 3. The whole post-delete path, rehearsed\n")
@@ -593,13 +608,91 @@ def render(report: dict[str, Any]) -> str:  # noqa: C901, PLR0912, PLR0915 - one
             "adds a file that cites the waiver, is not covered until this is run again. `make validate` in the "
             "scratch clone reads the same installed dependencies as the checkout it was started from.\n"
         )
+        w(
+            "The entry number in the table is the next free one in `docs/DECISIONS.md` at the commit rehearsed. "
+            "The removal numbers its entry when it runs, so an entry appended since then would move it; "
+            "`make validate` fails when the number above is no longer the next free one, or when the commit "
+            "rehearsed is not in `HEAD`'s history, until this is run again (D156).\n"
+        )
     return "\n".join(o)
+
+
+def rehearsed_entry(rehearsal: dict[str, Any]) -> list[str] | None:
+    """The decision entries the rehearsed removal appended, as its step recorded them."""
+    for s in rehearsal["steps"]:
+        if s["step"] == DECISIONS_STEP and isinstance(s["observed"], dict):
+            appended = s["observed"].get("appended")
+            return list(appended) if isinstance(appended, list) else None
+    return None
+
+
+def rehearsed_entry_problems(root: Path, rehearsal: dict[str, Any]) -> list[str]:
+    """D156. The removal numbers its entry when it runs. The record names the number it took at
+    the commit rehearsed, and that is the number a reader takes the removal to append, so it has
+    to be the next free one in `docs/DECISIONS.md` as it stands: equality, as for the patch."""
+    appended = rehearsed_entry(rehearsal)
+    if appended is None:
+        return [f"removal rehearsal: no step '{DECISIONS_STEP}' recording the entry the removal appended"]
+    path = root / hwc.DECISIONS_DOC
+    if not path.exists():
+        return [f"removal rehearsal: {hwc.DECISIONS_DOC} is missing, so the entry the removal appended ({', '.join(appended) or 'none'}) cannot be compared"]
+    expected = [f"D{hwc._next_decision(path.read_text()):03d}"]
+    if appended != expected:
+        return [
+            f"removal rehearsal: it appended {', '.join(appended) or 'no entry'}, and the next free entry in "
+            f"{hwc.DECISIONS_DOC} is now {expected[0]}; run `make waiver-followup-rehearse`"
+        ]
+    return []
+
+
+def github_clone_half_problems(root: Path, gh: dict[str, Any]) -> list[str]:
+    """D156. GitHub's comparison was found equal to the clone's when it was read. The clone's
+    half is recomputed here, so the agreement recorded is with what this checkout still shows."""
+    problems: list[str] = []
+    for b in gh["branches"]:
+        if b.get("compare_status") != 200:
+            continue
+        if not hwc._exists(root, b["tip"]):
+            problems.append(f"github: the tip `{b['tip'][:12]}` of `{b['ref']}` is not in this clone")
+            continue
+        fresh = hwc.integration(root, b["tip"])
+        now = {
+            "clone_merge_base": fresh["merge_base_with_head"],
+            "clone_commits_not_in_head": [c["commit"] for c in fresh["commits_not_in_head"]],
+            "clone_paths": len(fresh["paths"]),
+        }
+        problems.extend(
+            f"github: `{b['ref']}`: {key} is recorded as {json.dumps(b.get(key))} and this clone computes {json.dumps(value)}; run `make waiver-followup-github`"
+            for key, value in now.items()
+            if b.get(key) != value
+        )
+    return problems
+
+
+_RETAKE = {"clone": "waiver-followup-clone", "github": "waiver-followup-github", "removal_rehearsal": "waiver-followup-rehearse"}
+
+
+def not_in_history_problems(root: Path, report: dict[str, Any]) -> list[str]:
+    """D156. Each section names the commit it was observed on. A section observed on a commit
+    that `HEAD` does not descend from (a worker's commit that was not merged, a branch since
+    rebased) describes another tree. Only asked in a clone that holds the waived branch, which
+    is a clone with history."""
+    problems: list[str] = []
+    for key in SECTIONS:
+        section = report.get(key)
+        if not section:
+            continue
+        commit = section["head_commit"]
+        if hwc._run(root, "merge-base", "--is-ancestor", commit, "HEAD").returncode != 0:
+            problems.append(f"{key}: it was observed on `{commit[:12]}`, which is not in HEAD's history; run `make {_RETAKE[key]}`")
+    return problems
 
 
 def check(root: Path) -> int:
     """Offline. The page is the rendering; no recorded check failed; the rehearsal is of the
-    removal edit as it stands; a section that needs the branch agrees with a recomputation
-    where the clone holds it."""
+    removal edit as it stands and appended the entry number that is still the next free one; a
+    section that needs the branch agrees with a recomputation where the clone holds it, and
+    was observed on a commit in `HEAD`'s history."""
     report = load(root)
     problems: list[str] = []
     if not (root / REPORT_MD).exists() or (root / REPORT_MD).read_text() != render(report):
@@ -614,16 +707,27 @@ def check(root: Path) -> int:
         problems.extend(f"removal rehearsal: step '{s['step']}' was not as expected" for s in reh["steps"] if not s["ok"])
         if waivers and reh["removal_inputs_sha256"] != removal_inputs_digest(root):
             problems.append("removal rehearsal: the removal edit changed since it was rehearsed; run `make waiver-followup-rehearse`")
-    if waivers and clone and all(hwc._exists(root, sha) for sha in waivers):
+        if waivers:
+            problems.extend(rehearsed_entry_problems(root, reh))
+    holds_branch = bool(waivers) and all(hwc._exists(root, sha) for sha in waivers)
+    if holds_branch and clone:
         fresh = clone_section(root)
         if fresh["makefiles"] != clone["makefiles"]:
             problems.append("clone: the committed judgement is not what this clone shows")
+    if holds_branch and gh:
+        problems.extend(github_clone_half_problems(root, gh))
+    if holds_branch:
+        problems.extend(not_in_history_problems(root, report))
     for p in problems:
         print(f"history-waiver-followup: {p}", file=sys.stderr)
     if problems:
         return 1
     have = [k for k in SECTIONS if report.get(k)]
     print(f"history-waiver-followup: {len(have)} of {len(SECTIONS)} sections recorded ({', '.join(have) or 'none'}); none has a failed check.")
+    if not waivers:
+        print("history-waiver-followup: HISTORY_WAIVERS is empty, so the record is not compared with this checkout: it is what was observed before the removal.")
+    elif not holds_branch:
+        print("history-waiver-followup: this clone does not hold the waived branch, so the clone and github sections were not compared with it.")
     return 0
 
 
