@@ -1,4 +1,4 @@
-"""D130, D141: the re-extraction tolerances are held to the committed observations, in both directions.
+"""D130, D141, D151: the re-extraction tolerances are held to the committed observations, in both directions.
 
 `FEATURE_ABS_TOL` and `PROBA_ABS_TOL` were provisional (D127): one runner measurement existed
 for the confidences and none for the features. D130 reset them from committed reports. These
@@ -38,6 +38,11 @@ _GREEN_RUN = _REPO / obs.RUNS_DIR / "46551917799"
 _PINNED = {
     "docs/observations/ci-runs/46551917799/dinov2-reextraction.json": "40b016fd24530c33c03890a308bf11c2cdaa42b3c6b49860b447b40058ce5eca",
     "docs/observations/ci-runs/46551917799/h6-predictions-replay.json": "c20d3f3e4dab2dfd436fe4f83027d29bed1256d8aa3a4d6e341bfbdcfc067dcf",
+    # D151: the two green runs of the fifth integrated branch, as their artifacts were downloaded.
+    "docs/observations/ci-runs/46605091535/dinov2-reextraction.json": "87d4448fbd37ee81356d4953d79badd6325cb2edfa1b4fe18802049ebf75dd02",
+    "docs/observations/ci-runs/46605091535/h6-predictions-replay.json": "6b17cc9786a35ba7e8564da3965523a18fcd1c7d093d98fd66b29b264eed94b6",
+    "docs/observations/ci-runs/46611510692/dinov2-reextraction.json": "d14e68c3b0426c1d3e2ea04be1c1bc73729446ccdcc2d64ceb6656f989ddfe0e",
+    "docs/observations/ci-runs/46611510692/h6-predictions-replay.json": "cdaceaf7b6e3b12928972c6e138c1da9b351fa3efdbf8faee3d43f446a1237ad",
     "docs/observations/dinov2-reextraction/ci-run-46539793918-drift.json": "7816cc1b00a14d1e414f639e3a92a1a8d4b65764d3cc73ac2bf8d40903e81ac0",
     "docs/observations/dinov2-reextraction/freeze-machine-reextraction.json": "a55bec7be4aae0cb2eba092d3584a11aa67ebfb0a621e4e74eb70bff36a87e04",
     "docs/observations/dinov2-reextraction/kernel-experiment.json": "a2bde79650d49ff17a1a74ba59e58ef1f5e70b15695c0c8e46f99130f2cad909",
@@ -177,16 +182,43 @@ def test_each_tolerance_is_the_tightest_round_value_the_rule_allows(tolerance: s
     assert math.isclose(value, _one_two_five_at_or_above(top.value * obs.HEADROOM_MIN), rel_tol=1e-9), (tolerance, value, top)
 
 
-def test_the_headroom_covers_the_spread_between_the_machines_on_file() -> None:
-    """Two runner CPU models gave a confidence difference over all frames; they differ from each
-    other by less than the factor kept for a machine not yet measured. One runner model has
-    reported a feature difference, so for features that comparison does not exist yet."""
+def test_the_headroom_covers_the_step_any_machine_on_file_makes_above_the_others() -> None:
+    """D151. With each machine on file left out in turn, none lies further above the largest
+    difference the others show than the factor kept for a machine not yet measured. That holds
+    for both kinds, on more than two machines each.
+
+    D141 held the largest machine over the smallest to the same factor. For the features that
+    ratio is over the factor on the committed reports, because one runner came closer to the
+    freezing machine than any before it; the first assertion below is that this is so, and the
+    entry that reopened the rule rests on it. Reports can only be added, so it stays so."""
     observed = obs.collect(_REPO)
-    spread = obs.machine_spread(observed, "confidence")
-    assert spread is not None and spread[1] >= 2
-    assert 1.0 < spread[0] < obs.HEADROOM_MIN
-    machines = {o.machine for o in obs.of_kind(observed, "feature") if o.full_set and o.value > 0}
-    assert (obs.machine_spread(observed, "feature") is None) == (len(machines) < 2)
+    feature_spread = obs.machine_spread(observed, "feature")
+    assert feature_spread is not None and feature_spread[0] > obs.HEADROOM_MIN
+    for kind in ("feature", "confidence"):
+        step = obs.record_step(observed, kind)
+        spread = obs.machine_spread(observed, kind)
+        assert step is not None and spread is not None and step[1] == spread[1] > 2
+        assert 1.0 <= step[0] <= spread[0]
+        assert step[0] < obs.HEADROOM_MIN, (kind, step)
+
+
+def test_the_tolerance_set_without_a_machine_would_have_passed_that_machine() -> None:
+    """D151, the same evidence read as a held-out check. Leave each machine out, set the
+    tolerance from the rest as the rule does (the tightest 1-2-5 value at `HEADROOM_MIN` times
+    their largest difference), and the machine left out is inside it."""
+    observed = obs.collect(_REPO)
+    for kind in ("feature", "confidence"):
+        full = [o for o in obs.of_kind(observed, kind) if o.full_set and o.machine and o.value > 0]
+        machines = sorted({o.machine for o in full})
+        assert len(machines) > 2
+        for left_out in machines:
+            rest = max(o.value for o in full if o.machine != left_out)
+            own = max(o.value for o in full if o.machine == left_out)
+            assert own < _one_two_five_at_or_above(rest * obs.HEADROOM_MIN), (kind, left_out)
+
+
+def _describe(observations: list[obs.Observation]) -> list[str]:
+    return obs.describe(_REPO, observations)
 
 
 def _synthetic(feature: float, confidences: dict[str, float], replay: float = 3e-15) -> list[obs.Observation]:
@@ -205,10 +237,21 @@ def test_the_rule_names_each_way_of_breaking_it() -> None:
     assert "is 4.00x" in under and "under 5x" in under
     (over,) = obs.check_headroom("FEATURE_ABS_TOL", 7.5e-4, ok, "feature")
     assert "is 15.00x" in over and "over 10x" in over
-    # Machines further apart than the headroom: the rule is reopened, not the constant moved.
+    # A machine further above the others than the headroom: the rule is reopened, not the constant moved.
     apart = _synthetic(5e-5, {"cpu-a": 2e-5, "cpu-b": 2e-6})
     (reopened,) = obs.check_headroom("PROBA_ABS_TOL", 2e-4, apart, "confidence")
-    assert "the 2 machines on file differ from each other by 10.00x" in reopened
+    assert "of the 2 machines on file, one lies 10.00x above" in reopened and "reopened in a dated entry" in reopened
+    # D151: with a third machine it is the step above the rest that refuses, not largest over smallest.
+    (still,) = obs.check_headroom("PROBA_ABS_TOL", 2e-4, _synthetic(5e-5, {"cpu-a": 2e-5, "cpu-b": 3e-6, "cpu-c": 2e-6}), "confidence")
+    assert "of the 3 machines on file, one lies 6.67x above" in still
+    below = _synthetic(5e-5, {"cpu-a": 2e-5, "cpu-b": 1.5e-5, "cpu-c": 2e-6})
+    assert obs.check_headroom("PROBA_ABS_TOL", 2e-4, below, "confidence") == []
+    spread, step = obs.machine_spread(below, "confidence"), obs.record_step(below, "confidence")
+    assert spread is not None and step is not None and spread[1] == step[1] == 3
+    assert math.isclose(spread[0], 10.0) and math.isclose(step[0], 4 / 3)
+    # ... and what D141 refused is still said, in the line the gate prints.
+    (line,) = [text for text in _describe(below) if text.startswith("PROBA_ABS_TOL")]
+    assert "largest over smallest 10x, over the 5x D141 held it to, printed and no longer refused" in line
     assert obs.check_headroom("PROBA_ABS_TOL", 2e-4, [], "confidence") == ["PROBA_ABS_TOL = 0.0002 rests on no committed measurement"]
     (zero,) = obs.check_headroom("FEATURE_ABS_TOL", 5e-4, _synthetic(0.0, {}), "feature")
     assert "a tolerance cannot be set from it" in zero

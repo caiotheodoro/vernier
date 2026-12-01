@@ -24,6 +24,12 @@ This module is the only place either is now written down:
   differences and the backbone drifts, as D130's test did. The gate's own, weaker, reading of
   "near the bound" (two orders) is gone.
 - `duplicates` and `misfiled` refuse the same report committed twice.
+- `record_step` is what the lower factor is compared with since D151: with each machine on file
+  left out in turn, how far it lies above the largest difference the others show. D141 compared
+  the factor with `machine_spread`, the largest machine over the smallest. That ratio grows
+  when a machine reports a *smaller* difference than any before it, which says nothing about
+  how far above the tolerance an unmeasured machine may land, and it refused on exactly that.
+  `machine_spread` is still computed and printed; it no longer refuses.
 
 It reads files. It imports neither torch nor the re-extraction check.
 """
@@ -177,8 +183,12 @@ def machine_spread(observations: list[Observation], kind: str) -> tuple[float, i
     """Largest over smallest of the per-machine maxima, over full-set observations that differ
     from the frozen values, and how many machines that is. None with fewer than two machines.
 
-    It is what the headroom has to cover at the least: if two measured machines differ from
-    each other by this factor, one nobody measured may differ by as much again."""
+    D141 refused when this exceeded `HEADROOM_MIN`: if two measured machines differ from each
+    other by this factor, one nobody measured may differ by as much again. Since D151 it is
+    printed and does not refuse; `record_step` is what refuses. The ratio has the smallest
+    machine in its denominator, so a runner closer to the freezing machine than any before it
+    raises it, and the freezing machine itself is out of it only because its difference is
+    exactly zero."""
     per_machine: dict[str, float] = {}
     for o in of_kind(observations, kind):
         if o.full_set and o.machine and o.value > 0:
@@ -186,6 +196,24 @@ def machine_spread(observations: list[Observation], kind: str) -> tuple[float, i
     if len(per_machine) < 2:
         return None
     return max(per_machine.values()) / min(per_machine.values()), len(per_machine)
+
+
+def record_step(observations: list[Observation], kind: str) -> tuple[float, int] | None:
+    """Leave one machine out: the largest factor by which any machine on file exceeds the largest
+    difference the other machines show, and how many machines that is. None with fewer than two.
+
+    It is the largest per-machine maximum over the second largest, and never under 1. The
+    tolerance is one-sided, so what the headroom has to cover is a machine landing *above* the
+    record. Each machine on file was once the unmeasured one; this is the worst any of them
+    would have done against a record set by the rest (D151)."""
+    per_machine: dict[str, float] = {}
+    for o in of_kind(observations, kind):
+        if o.full_set and o.machine and o.value > 0:
+            per_machine[o.machine] = max(per_machine.get(o.machine, 0.0), o.value)
+    if len(per_machine) < 2:
+        return None
+    ranked = sorted(per_machine.values(), reverse=True)
+    return ranked[0] / ranked[1], len(per_machine)
 
 
 def check_headroom(name: str, tolerance: float, observations: list[Observation], kind: str) -> list[str]:
@@ -207,11 +235,12 @@ def check_headroom(name: str, tolerance: float, observations: list[Observation],
             f"{name} = {tolerance:g} is {ratio:.2f}x the largest committed measurement {top.value:.3e} ({top.source}), "
             f"over {HEADROOM_MAX:g}x: it is looser than the measurements support"
         )
-    spread = machine_spread(observations, kind)
-    if spread is not None and spread[0] > HEADROOM_MIN:
+    step = record_step(observations, kind)
+    if step is not None and step[0] > HEADROOM_MIN:
         findings.append(
-            f"{name}: the {spread[1]} machines on file differ from each other by {spread[0]:.2f}x, more than the "
-            f"{HEADROOM_MIN:g}x kept for the machines that are not: the rule itself is to be reopened in a dated entry"
+            f"{name}: of the {step[1]} machines on file, one lies {step[0]:.2f}x above the largest difference the others "
+            f"show, more than the {HEADROOM_MIN:g}x kept for the machines that are not on file: the rule itself is to be "
+            "reopened in a dated entry"
         )
     return findings
 
@@ -263,11 +292,16 @@ def describe(root: Path, observations: list[Observation] | None = None) -> list[
         if kind != "replay":
             line += f", held to {HEADROOM_MIN:g}-{HEADROOM_MAX:g}x"
             spread = machine_spread(observed, kind)
-            line += (
-                f"; {spread[1]} machines on file differ by {spread[0]:.3g}x"
-                if spread is not None
-                else "; fewer than two machines on file show a difference of this kind over the full frame set"
-            )
+            step = record_step(observed, kind)
+            if spread is None or step is None:
+                line += "; fewer than two machines on file show a difference of this kind over the full frame set"
+            else:
+                line += (
+                    f"; of {step[1]} machines on file, the largest lies {step[0]:.3g}x above the rest, held to at most "
+                    f"{HEADROOM_MIN:g}x (D151); largest over smallest {spread[0]:.3g}x, "
+                    + ("over" if spread[0] > HEADROOM_MIN else "within")
+                    + f" the {HEADROOM_MIN:g}x D141 held it to, printed and no longer refused"
+                )
         else:
             line += f", held above {REPLAY_FLOOR:g}x"
         lines.append(line)

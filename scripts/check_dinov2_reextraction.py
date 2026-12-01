@@ -66,6 +66,7 @@ from distill_rung1 import (  # noqa: E402
 # largest difference of its kind in any committed observation, under
 # docs/observations/ci-runs/ or docs/observations/dinov2-reextraction/. A larger difference on
 # a new machine is a new committed observation and a dated entry, not a new number typed here.
+# D151 committed two further runs' reports; both values stayed, the feature ratio fell.
 FEATURE_ABS_TOL = 5e-4
 PROBA_ABS_TOL = 2e-4
 # D129: the committed probe on the committed features, on another CPU than the one that froze

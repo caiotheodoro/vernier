@@ -24,7 +24,9 @@ evidence has them committed here, unedited, and this gate (`make check-ci-observ
    that comes within `HEADROOM_MIN` of a tolerance fails this gate until a dated entry resets
    the value; a tolerance loosened without a measurement fails it too; a replay difference
    near D129's bound, or any class change in any report, fails, which is D129's own condition
-   for reopening.
+   for reopening. So does a machine on file that lies more than `HEADROOM_MIN` above the
+   largest difference the other machines show (D151, which replaced D141's comparison of the
+   largest machine with the smallest; that ratio is still printed).
 4. **An observation is committed once.** No two files under `docs/observations/` have the same
    bytes, and a run's uploaded report is not filed under
    `docs/observations/dinov2-reextraction/`, where no provenance record ties it to a commit.
