@@ -102,7 +102,7 @@ a committed tree and names that commit; `make validate` fails once a file it has
 changed (`scripts/snapshot_freshness.py`, D125), so it cannot be carried across a change to
 the files it compares. After a deposit, a tag push or a Hub publish, rerunning it changes what it
 observed, and `make validate` then fails at every sentence in the current-state documents
-that still states the earlier observation (`scripts/snapshot_claims.py`, D130); rewriting
+that still states the earlier observation (`scripts/snapshot_claims.py`, D136); rewriting
 those sentences is part of the release step, not a follow-up.
 
 1. `make validate` and `make release` on the commit to be released, with a clean tree. That

@@ -31,7 +31,7 @@ What it holds, and to what:
    version's, the `prereg-v2` tag is not on GitHub, the Hub is stale, nothing uploaded, the
    vendor's listing) agrees with the committed snapshot; the documents that make each such
    claim still make it in a known wording; and every tracked document naming a snapshot is
-   either held or exempted with a reason (`scripts/snapshot_claims.py`, D130).
+   either held or exempted with a reason (`scripts/snapshot_claims.py`, D136).
 
 What it does not hold: whether the hosts still serve what the snapshot observed. That needs
 the network (`make availability`); of the far side, a snapshot is a dated observation.

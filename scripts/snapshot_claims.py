@@ -1,4 +1,4 @@
-"""Hold what the current-state documents say the snapshots observed to the snapshots (D130).
+"""Hold what the current-state documents say the snapshots observed to the snapshots (D136).
 
 `scripts/snapshot_freshness.py` (D125) keeps a snapshot's *values* out of prose: no commit
 count, no timestamp or commit id the snapshot does not hold. It does not read a sentence. A

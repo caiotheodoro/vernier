@@ -1,4 +1,4 @@
-"""`scripts/snapshot_claims.py` (D130): a sentence that says what a snapshot observed is held
+"""`scripts/snapshot_claims.py` (D136): a sentence that says what a snapshot observed is held
 to the snapshot. Each case flips one observation or rewords one sentence and says the gate
 fails for that reason and passes without it. No network; the committed tree is read, never written.
 """
@@ -251,7 +251,7 @@ def test_the_gate_in_make_validate_runs_these_rules(root: Path, monkeypatch: pyt
     assert len(errors) == 2
 
 
-# --- D125's rule 5, as D130 widened it -----------------------------------------------------
+# --- D125's rule 5, as D136 widened it -----------------------------------------------------
 
 
 @pytest.mark.parametrize(

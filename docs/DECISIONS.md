@@ -4159,7 +4159,7 @@ D127 committed the DINOv2 features and put the two prediction files in the offli
 
 ---
 
-## D130 — A sentence that says what a snapshot observed is now held to the snapshot; the wave-3 verifier found D117's blocker closed, and this closes the same defect in the other direction (2026-12-01 UTC)
+## D136 — A sentence that says what a snapshot observed is now held to the snapshot; the wave-3 verifier found D117's blocker closed, and this closes the same defect in the other direction (2026-12-01 UTC)
 
 **Where the lane stood.** The task was the wave-2 verifier's blocker: D117 said the availability snapshot and the Hub plan had been retaken on the integrated tree, and they had not. D125 corrected that and added `scripts/snapshot_freshness.py`; the wave-3 verifier reran it and reported the blocker closed. Nothing of D125 is redone here.
 

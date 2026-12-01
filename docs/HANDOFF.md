@@ -71,7 +71,7 @@ current.
   space`, `make hf-plan` and `make availability` with the network, a commit of the four
   snapshot files alone, and the stamp-only commit last. Offline, the gate stays red; do not
   edit a snapshot to quiet it.
-- **What these documents say a snapshot observed is checked too (D130).** D125 kept snapshot
+- **What these documents say a snapshot observed is checked too (D136).** D125 kept snapshot
   values out of prose; it did not read sentences. `scripts/snapshot_claims.py`, inside `make
   check-release-metadata`, lists six observations (the cited version has no deposit, the DOI
   belongs to an earlier version, the `prereg-v2` tag, the Hub copies, the upload, the vendor's

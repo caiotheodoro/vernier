@@ -20,7 +20,7 @@ not a condition that can hold. What can be held, offline and exactly, is this:
 4. The publish plan was not built from a tree with uncommitted changes (the four files the
    two probes write aside; `make availability` refuses such a tree before probing).
 5. The current-state documents do not type what the snapshots date: no commit count, and
-   beside a snapshot's name no timestamp or commit id the snapshot does not hold. D130 widened
+   beside a snapshot's name no timestamp or commit id the snapshot does not hold. D136 widened
    this to a commit id typed without backticks and to a date said to be when it was observed,
    and added `scripts/snapshot_claims.py`, which holds the sentences that state in words what
    a snapshot observed.
@@ -58,7 +58,7 @@ REFRESH_PLAN = "run `make space` and `make hf-plan` on the committed tree and co
 # section; below that it is a record of earlier sessions, like `docs/DECISIONS.md`.
 PROSE_DOCS = (
     "README.md", "llms.txt", "AGENTS.md", "docs/REPRODUCTION.md", "docs/RELEASE.md", "docs/HANDOFF.md",
-    # Added by D130: the other tracked documents that cite a snapshot in prose.
+    # Added by D136: the other tracked documents that cite a snapshot in prose.
     "CITATION.cff", "docs/DATASET_CARD.md", "docs/UPSTREAM-FINDINGS.md",
 )  # fmt: skip
 _HISTORICAL_FROM = {"docs/HANDOFF.md": "\n## "}
@@ -70,7 +70,7 @@ _COMMIT_COUNT = re.compile(
 )
 _TIMESTAMP = re.compile(r"\b\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?Z\b")
 _HEX_ID = re.compile(r"`([0-9a-f]{7,40})`")
-# D130. A commit id typed without backticks: 7 to 40 hex characters holding a digit and a
+# D136. A commit id typed without backticks: 7 to 40 hex characters holding a digit and a
 # letter, so neither a word nor a number. And a date said to be when something was observed,
 # which rule 5 as first written missed because it is not a full timestamp.
 _BARE_HEX_ID = re.compile(r"(?<![0-9A-Za-z_/.:`-])(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])([0-9a-f]{7,40})(?![0-9A-Za-z_/`-])")

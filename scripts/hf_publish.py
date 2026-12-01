@@ -688,7 +688,7 @@ def render(plan: dict[str, Any]) -> str:
             "|---|---:|---:|---|",
         ]
         # Sorted, as the .json is written: a run holds this dict in staging order, and its .md
-        # then differed from what `--render` and the gate make of the committed .json (D130).
+        # then differed from what `--render` and the gate make of the committed .json (D136).
         for config, staged in sorted(dataset["staged_configs"].items()):
             served = viewer.get("rows", {}).get(config)
             lines.append(
