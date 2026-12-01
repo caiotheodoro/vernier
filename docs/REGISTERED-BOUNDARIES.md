@@ -125,6 +125,9 @@ Each is one dotted path in a committed record. `docs/REGISTERED-SECTIONS.sha256`
 | intra-rater gate | `data/wave4_analysis.json#intra_rater` | none |
 | PPI prevalence | `data/wave4_analysis.json#ppi` | none |
 | H7 | `data/wave4_analysis.json#H7_calibration` | none |
+| retest separation (D076) | `data/wave4_analysis.json#retest_separation` | none |
+| primary label count | `data/wave4_analysis.json#n_primary` | none |
+| retest label count | `data/wave4_analysis.json#n_retest` | none |
 
 ## Copies of a registered boolean under another name (D132)
 
@@ -392,7 +395,15 @@ JSON a reader or a page loads. A registered boolean key in one is a declared cop
 
 Scanned: `MEASUREMENT_CARD.json`, `docs/AVAILABILITY.json`, `docs/CI-RUNS.json`, `docs/HF-DATASET-LOAD.json`, `docs/HF-PUBLISH-PLAN.json`, `docs/HISTORY-WAIVER-CLEANUP.json`, `docs/HISTORY-WAIVER-FOLLOWUP.json`, `docs/PAPER-RC.json`, `docs/R2-REHEARSAL.json`, `space/public/data/frames.json`, `space/public/data/stats.json`.
 
-Prose scanned for a verdict stated against its record: `README.md`, `docs/WRITEUP.md`, `docs/HANDOFF.md`, `docs/MODEL_CARD.md`, `docs/EVALS_CARD.md`, `docs/DATASET_CARD.md`, `docs/blog-vernier.md`, `docs/methodology.md`, `paper/vernier.tex`.
+Prose scanned for a verdict stated against its record: `README.md`, `docs/WRITEUP.md`, `docs/HANDOFF.md`, `docs/MODEL_CARD.md`, `docs/EVALS_CARD.md`, `docs/DATASET_CARD.md`, `docs/blog-vernier.md`, `docs/methodology.md`, `paper/vernier.tex`, `AGENTS.md`, `CONTRACTS.md`, `docs/COVERAGE.md`, `docs/RED-TEAM.md`, `docs/REPRODUCTION.md`, `docs/METHOD.md`, `space/README.md`, `scripts/export_hf_dataset.py`, `scripts/export_hf_model.py`, `space/src/App.tsx`, `space/src/charts/Bars.tsx`, `space/src/charts/Chart.tsx`, `space/src/charts/Forest.tsx`, `space/src/charts/theme.ts`, `space/src/data/load.ts`, `space/src/data/rows.ts`, `space/src/data/types.ts`, `space/src/lib/format.ts`, `space/src/lib/hooks.ts`, `space/src/lib/wilson.ts`, `space/src/main.tsx`, `space/src/state/slice.ts`, `space/src/state/url.ts`, `space/src/views/Coverage.tsx`, `space/src/views/Filters.tsx`, `space/src/views/Frame.tsx`, `space/src/views/Grid.tsx`, `space/src/views/Health.tsx`, `space/src/views/Hero.tsx`, `space/src/views/Quality.tsx`, `space/src/views/Replication.tsx`.
+
+## Added by D140
+
+- 49 values in `space/public/data/stats.json` must equal the record they restate; H2's design-effect range must be the two arms'.
+- Registration flags, true exactly when the file described is a registered record: `space/public/data/stats.json#h1.egocentric-100k.pre_registered` (data/e2_100k_eval.json), `space/public/data/stats.json#h1.egocentric-10k.pre_registered` (data/e2_full_n10000.json).
+- Top-level keys of a mixed file that are neither registered nor labelled post hoc: `data/wave4_analysis.json`: `h6_a8_baseline` (D099).
+- The Hub dataset export ships under `results/`: `cluster_posthoc.json`, `e2_100k_eval.json`, `e2_full_n10000.json`, `e5_full_n2000.json`, `eval_baseline_comparison.json`, `h2_design_effect.S10k-S.json`, `h2_design_effect.S10k-U.json`, `judge_test_retest.json`, `margin_exploratory.json`, `net_overcall_posthoc.json`, `ppi_coverage_posthoc.json`, `rung1_distillation.json`, `wave4_analysis.json`.
+- The card's top-level `verdict` is `NOT_VERIFIED`.
 
 ## Findings
 

@@ -1,5 +1,238 @@
 {
   "added_by": "D132",
+  "added_by_d140": {
+    "card_verdict": "NOT_VERIFIED",
+    "hub_result_files": [
+      "cluster_posthoc.json",
+      "e2_100k_eval.json",
+      "e2_full_n10000.json",
+      "e5_full_n2000.json",
+      "eval_baseline_comparison.json",
+      "h2_design_effect.S10k-S.json",
+      "h2_design_effect.S10k-U.json",
+      "judge_test_retest.json",
+      "margin_exploratory.json",
+      "net_overcall_posthoc.json",
+      "ppi_coverage_posthoc.json",
+      "rung1_distillation.json",
+      "wave4_analysis.json"
+    ],
+    "mixed_file_supporting_keys": {
+      "data/wave4_analysis.json": {
+        "h6_a8_baseline": "D099"
+      }
+    },
+    "registration_flags": [
+      {
+        "describes": "data/e2_100k_eval.json",
+        "file": "space/public/data/stats.json",
+        "path": "h1.egocentric-100k.pre_registered"
+      },
+      {
+        "describes": "data/e2_full_n10000.json",
+        "file": "space/public/data/stats.json",
+        "path": "h1.egocentric-10k.pre_registered"
+      }
+    ],
+    "space_values_bound_to_records": [
+      {
+        "record": "data/wave4_analysis.json#H4.hand_count.ac1",
+        "stats": "agreement.h4.hand_count.ac1"
+      },
+      {
+        "record": "data/wave4_analysis.json#H4.hand_count.ac1_ci.hi",
+        "stats": "agreement.h4.hand_count.hi"
+      },
+      {
+        "record": "data/wave4_analysis.json#H4.hand_count.kappa",
+        "stats": "agreement.h4.hand_count.kappa"
+      },
+      {
+        "record": "data/wave4_analysis.json#H4.hand_count.ac1_ci.lo",
+        "stats": "agreement.h4.hand_count.lo"
+      },
+      {
+        "record": "data/wave4_analysis.json#H4.manipulation.ac1",
+        "stats": "agreement.h4.manipulation.ac1"
+      },
+      {
+        "record": "data/wave4_analysis.json#H4.manipulation.ac1_ci.hi",
+        "stats": "agreement.h4.manipulation.hi"
+      },
+      {
+        "record": "data/wave4_analysis.json#H4.manipulation.kappa",
+        "stats": "agreement.h4.manipulation.kappa"
+      },
+      {
+        "record": "data/wave4_analysis.json#H4.manipulation.ac1_ci.lo",
+        "stats": "agreement.h4.manipulation.lo"
+      },
+      {
+        "record": "data/wave4_analysis.json#H5.diff_pp",
+        "stats": "agreement.h5.diff_pp"
+      },
+      {
+        "record": "data/wave4_analysis.json#H5.egocentric.error_rate",
+        "stats": "agreement.h5.egocentric-10k.error_rate"
+      },
+      {
+        "record": "data/wave4_analysis.json#H5.egocentric.n",
+        "stats": "agreement.h5.egocentric-10k.n"
+      },
+      {
+        "record": "data/wave4_analysis.json#H5.epic_kitchens.error_rate",
+        "stats": "agreement.h5.epic-kitchens-100.error_rate"
+      },
+      {
+        "record": "data/wave4_analysis.json#H5.epic_kitchens.n",
+        "stats": "agreement.h5.epic-kitchens-100.n"
+      },
+      {
+        "record": "data/wave4_analysis.json#intra_rater.hand_count.ac1",
+        "stats": "agreement.intra_rater.hand_count.ac1"
+      },
+      {
+        "record": "data/wave4_analysis.json#intra_rater.hand_count.ac1_ci.hi",
+        "stats": "agreement.intra_rater.hand_count.hi"
+      },
+      {
+        "record": "data/wave4_analysis.json#intra_rater.hand_count.kappa",
+        "stats": "agreement.intra_rater.hand_count.kappa"
+      },
+      {
+        "record": "data/wave4_analysis.json#intra_rater.hand_count.ac1_ci.lo",
+        "stats": "agreement.intra_rater.hand_count.lo"
+      },
+      {
+        "record": "data/wave4_analysis.json#intra_rater.manipulation.ac1",
+        "stats": "agreement.intra_rater.manipulation.ac1"
+      },
+      {
+        "record": "data/wave4_analysis.json#intra_rater.manipulation.ac1_ci.hi",
+        "stats": "agreement.intra_rater.manipulation.hi"
+      },
+      {
+        "record": "data/wave4_analysis.json#intra_rater.manipulation.kappa",
+        "stats": "agreement.intra_rater.manipulation.kappa"
+      },
+      {
+        "record": "data/wave4_analysis.json#intra_rater.manipulation.ac1_ci.lo",
+        "stats": "agreement.intra_rater.manipulation.lo"
+      },
+      {
+        "record": "data/wave4_analysis.json#retest_separation",
+        "stats": "agreement.retest_separation"
+      },
+      {
+        "record": "data/wave4_analysis.json#H7_calibration.hand_count.ece",
+        "stats": "calibration.hand_count.ece"
+      },
+      {
+        "record": "data/e2_100k_eval.json#published_comparison.hand_ge1_rate.diff_pp",
+        "stats": "h1.egocentric-100k.tasks.hand_count.diff_pp"
+      },
+      {
+        "record": "data/e2_100k_eval.json#published_comparison.hand_ge1_rate.observed_P0a",
+        "stats": "h1.egocentric-100k.tasks.hand_count.observed"
+      },
+      {
+        "record": "data/e2_100k_eval.json#published_comparison.hand_ge1_rate.published",
+        "stats": "h1.egocentric-100k.tasks.hand_count.published"
+      },
+      {
+        "record": "data/e2_100k_eval.json#published_comparison.hand_ge1_rate.within_2pp_tolerance",
+        "stats": "h1.egocentric-100k.tasks.hand_count.within_tolerance"
+      },
+      {
+        "record": "data/e2_100k_eval.json#published_comparison.hand_eq2_rate.diff_pp",
+        "stats": "h1.egocentric-100k.tasks.hand_eq2.diff_pp"
+      },
+      {
+        "record": "data/e2_100k_eval.json#published_comparison.hand_eq2_rate.observed_P0a",
+        "stats": "h1.egocentric-100k.tasks.hand_eq2.observed"
+      },
+      {
+        "record": "data/e2_100k_eval.json#published_comparison.hand_eq2_rate.published",
+        "stats": "h1.egocentric-100k.tasks.hand_eq2.published"
+      },
+      {
+        "record": "data/e2_100k_eval.json#published_comparison.hand_eq2_rate.within_2pp_tolerance",
+        "stats": "h1.egocentric-100k.tasks.hand_eq2.within_tolerance"
+      },
+      {
+        "record": "data/e2_100k_eval.json#published_comparison.active_manipulation_rate.diff_pp",
+        "stats": "h1.egocentric-100k.tasks.manipulation.diff_pp"
+      },
+      {
+        "record": "data/e2_100k_eval.json#published_comparison.active_manipulation_rate.observed_P0a",
+        "stats": "h1.egocentric-100k.tasks.manipulation.observed"
+      },
+      {
+        "record": "data/e2_100k_eval.json#published_comparison.active_manipulation_rate.published",
+        "stats": "h1.egocentric-100k.tasks.manipulation.published"
+      },
+      {
+        "record": "data/e2_100k_eval.json#published_comparison.active_manipulation_rate.within_2pp_tolerance",
+        "stats": "h1.egocentric-100k.tasks.manipulation.within_tolerance"
+      },
+      {
+        "record": "data/e2_full_n10000.json#H1.hand_ge1_rate.diff_pp",
+        "stats": "h1.egocentric-10k.tasks.hand_count.diff_pp"
+      },
+      {
+        "record": "data/e2_full_n10000.json#H1.hand_ge1_rate.observed_P0a",
+        "stats": "h1.egocentric-10k.tasks.hand_count.observed"
+      },
+      {
+        "record": "data/e2_full_n10000.json#H1.hand_ge1_rate.published",
+        "stats": "h1.egocentric-10k.tasks.hand_count.published"
+      },
+      {
+        "record": "data/e2_full_n10000.json#H1.hand_ge1_rate.within_2pp_tolerance",
+        "stats": "h1.egocentric-10k.tasks.hand_count.within_tolerance"
+      },
+      {
+        "record": "data/e2_full_n10000.json#H1.hand_eq2_rate.diff_pp",
+        "stats": "h1.egocentric-10k.tasks.hand_eq2.diff_pp"
+      },
+      {
+        "record": "data/e2_full_n10000.json#H1.hand_eq2_rate.observed_P0a",
+        "stats": "h1.egocentric-10k.tasks.hand_eq2.observed"
+      },
+      {
+        "record": "data/e2_full_n10000.json#H1.hand_eq2_rate.published",
+        "stats": "h1.egocentric-10k.tasks.hand_eq2.published"
+      },
+      {
+        "record": "data/e2_full_n10000.json#H1.hand_eq2_rate.within_2pp_tolerance",
+        "stats": "h1.egocentric-10k.tasks.hand_eq2.within_tolerance"
+      },
+      {
+        "record": "data/e2_full_n10000.json#H1.active_manipulation_rate.diff_pp",
+        "stats": "h1.egocentric-10k.tasks.manipulation.diff_pp"
+      },
+      {
+        "record": "data/e2_full_n10000.json#H1.active_manipulation_rate.observed_P0a",
+        "stats": "h1.egocentric-10k.tasks.manipulation.observed"
+      },
+      {
+        "record": "data/e2_full_n10000.json#H1.active_manipulation_rate.published",
+        "stats": "h1.egocentric-10k.tasks.manipulation.published"
+      },
+      {
+        "record": "data/e2_full_n10000.json#H1.active_manipulation_rate.within_2pp_tolerance",
+        "stats": "h1.egocentric-10k.tasks.manipulation.within_tolerance"
+      },
+      {
+        "record": "data/e5_full_n2000.json#H3.hand_count_spread_pp",
+        "stats": "prompt_sweep.hand_count_spread_pp"
+      },
+      {
+        "record": "data/e5_full_n2000.json#H3.manipulation_spread_pp",
+        "stats": "prompt_sweep.manipulation_spread_pp"
+      }
+    ]
+  },
   "boolean_alternatives": [
     {
       "acknowledged_by": "D099",
@@ -1770,7 +2003,38 @@
     "docs/DATASET_CARD.md",
     "docs/blog-vernier.md",
     "docs/methodology.md",
-    "paper/vernier.tex"
+    "paper/vernier.tex",
+    "AGENTS.md",
+    "CONTRACTS.md",
+    "docs/COVERAGE.md",
+    "docs/RED-TEAM.md",
+    "docs/REPRODUCTION.md",
+    "docs/METHOD.md",
+    "space/README.md",
+    "scripts/export_hf_dataset.py",
+    "scripts/export_hf_model.py",
+    "space/src/App.tsx",
+    "space/src/charts/Bars.tsx",
+    "space/src/charts/Chart.tsx",
+    "space/src/charts/Forest.tsx",
+    "space/src/charts/theme.ts",
+    "space/src/data/load.ts",
+    "space/src/data/rows.ts",
+    "space/src/data/types.ts",
+    "space/src/lib/format.ts",
+    "space/src/lib/hooks.ts",
+    "space/src/lib/wilson.ts",
+    "space/src/main.tsx",
+    "space/src/state/slice.ts",
+    "space/src/state/url.ts",
+    "space/src/views/Coverage.tsx",
+    "space/src/views/Filters.tsx",
+    "space/src/views/Frame.tsx",
+    "space/src/views/Grid.tsx",
+    "space/src/views/Health.tsx",
+    "space/src/views/Hero.tsx",
+    "space/src/views/Quality.tsx",
+    "space/src/views/Replication.tsx"
   ],
   "registered": [
     {
@@ -1925,6 +2189,27 @@
       "file": "data/wave4_analysis.json",
       "name": "H7",
       "path": "H7_calibration"
+    },
+    {
+      "booleans": {},
+      "canonical_json_sha256": "e9d4a9b51e584d365b00b44c756796da851390f34a46efbfecc3e8ed6f6145b2",
+      "file": "data/wave4_analysis.json",
+      "name": "retest separation (D076)",
+      "path": "retest_separation"
+    },
+    {
+      "booleans": {},
+      "canonical_json_sha256": "620c9c332101a5bae955c66ae72268fbcd3972766179522c8deede6a249addb7",
+      "file": "data/wave4_analysis.json",
+      "name": "primary label count",
+      "path": "n_primary"
+    },
+    {
+      "booleans": {},
+      "canonical_json_sha256": "39fa9ec190eee7b6f4dff1100d6343e10918d044c75eac8f9e9a2596173f80c9",
+      "file": "data/wave4_analysis.json",
+      "name": "retest label count",
+      "path": "n_retest"
     }
   ],
   "registered_sections_of_mixed_files": [
