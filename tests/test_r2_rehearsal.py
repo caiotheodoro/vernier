@@ -104,7 +104,7 @@ def test_an_open_conflict_that_starts_to_hold_is_reported_as_differing() -> None
     assert [s["status"] for s in run.steps] == ["open_conflict", "DIFFERS", "DIFFERS"]
 
 
-# --- the analysis order on two placeholder stores (D130) ---------------------------------------
+# --- the analysis order on two placeholder stores (D135) ---------------------------------------
 
 
 def _held(step_id: str) -> dict[str, bool]:

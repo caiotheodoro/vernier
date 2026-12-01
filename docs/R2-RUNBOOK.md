@@ -285,7 +285,7 @@ program can provoke. A driver types one fixed sequence for every frame; no image
 shown; the placeholder records exist only in the scratch directory and are deleted with it;
 the registered analysis is run on an empty second-rater store.
 
-Its last part (D130) rehearses the order of the analysis. Two placeholder raters type answers
+Its last part (D135) rehearses the order of the analysis. Two placeholder raters type answers
 that are a function of a hash of the frame id, the second differing from the first on a planted
 subset, so the frames that must go to adjudication are known before the analysis runs. The
 analysis is run on those two stores, never on the first rater's real one: before the second

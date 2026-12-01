@@ -192,7 +192,7 @@ current.
   r2-audit-export`; no decision entry of its own, recorded in D117). No label was created.
   Open for the owner: whether handing the rater sheet to the rater is inside PREREG-V2's
   "reads `docs/RUBRIC.md` and nothing else"; the runbook lists two alternatives.
-- **The rehearsal now reaches the analysis (D130).** `make r2-rehearsal` runs
+- **The rehearsal now reaches the analysis (D135).** `make r2-rehearsal` runs
   `make inter-rater-v2` on two placeholder stores in the scratch checkout, never on the first
   rater's, and the consensus pass on the manifest that run writes. The registered order held
   there. One more conflict is open for the owner beside C1 and C2: C3, the analysis run before
@@ -241,7 +241,7 @@ current.
    or give the amended paper on this branch its own version name, date and tag and deposit
    that. Depositing this branch's build under the existing tag's name would put two different
    documents behind one version.
-4. **When the second rater is done, and not before (C3, D130):** `make check-label-rules`, then `make inter-rater-v2`
+4. **When the second rater is done, and not before (C3, D135):** `make check-label-rules`, then `make inter-rater-v2`
    (`scripts/inter_rater_v2.py`, added in the same sprint as this header; confirm it is
    committed before relying on the target), then a decision entry with the R2-G1, R2-G2 and,
    if step 2 ran, M-V2 verdicts in the wording `docs/PREREG-V2.md` fixes.

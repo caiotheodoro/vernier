@@ -18,7 +18,7 @@ under this repository's `data/labels/` and never compared with a person's label.
 script writes holds exit codes, check names, statuses and counts. It holds no answer field and
 no frame id, and the script raises rather than write one.
 
-**The analysis order (D130).** The registered analysis script is run on an *empty* second-rater
+**The analysis order (D135).** The registered analysis script is run on an *empty* second-rater
 store, and then, in the last part of the rehearsal, on two placeholder stores and nothing else:
 `rehearsal-a1` stands where the first rater would and `rehearsal-a2` where the second would. Their
 keystrokes are a function of a hash of the frame id (`pattern_for`), and `rehearsal-a2` differs
@@ -975,7 +975,7 @@ class Rehearsal:
             conflict="C2: the strict audit holds the consensus store to a registered manifest's seeded order",
         )
 
-    # -- the analysis order, on two placeholder stores (D130) --
+    # -- the analysis order, on two placeholder stores (D135) --
 
     def _analysis(self, *flags: str) -> tuple[int, dict[str, Any]]:
         """`make inter-rater-v2` on the two placeholder raters. The report is read, then removed."""

@@ -4160,7 +4160,7 @@ D127 committed the DINOv2 features and put the two prediction files in the offli
 
 ---
 
-## D130 — The rehearsal reaches the analysis: its order holds on two placeholder stores, the consensus pass runs on the manifest the analysis wrote, and a third conflict is found and left open; no label created (2026-12-01 UTC)
+## D135 — The rehearsal reaches the analysis: its order holds on two placeholder stores, the consensus pass runs on the manifest the analysis wrote, and a third conflict is found and left open; no label created (2026-12-01 UTC)
 
 Written on a worker branch (`hillclimb/w4/vernier-r2-rehearsal`); the number is this branch's and may change at integration.
 
