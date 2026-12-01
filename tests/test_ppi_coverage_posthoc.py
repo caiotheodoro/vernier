@@ -104,7 +104,7 @@ def test_refuses_an_interval_it_cannot_reproduce(monkeypatch: pytest.MonkeyPatch
         cov.build(replicates=200)
 
 
-# ── D118: the fourth population, pairings, the exact test, overdispersion ────────────────────
+# ── D119: the fourth population, pairings, the exact test, overdispersion ────────────────────
 
 
 @pytest.mark.parametrize("table", [[[2, 0], [3, 58]], [[10, 2], [1, 47]], [[9, 0], [4, 17]], [[3, 9], [20, 4]]])

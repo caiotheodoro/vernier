@@ -3859,7 +3859,7 @@ Ten branches were cut from the first integrated branch (D107) and merged into on
 
 ---
 
-## D118 — Hostile re-read of D113: its three populations were the favourable side; a fourth is added, the calibrated margins are withdrawn as a repair, and the Ego4D leads are re-based on an exact test (2026-11-30 UTC)
+## D119 — Hostile re-read of D113: its three populations were the favourable side; a fourth is added, the calibrated margins are withdrawn as a repair, and the Ego4D leads are re-based on an exact test (2026-11-30 UTC)
 
 **What was wrong with D113.** Four things, all in `scripts/ppi_coverage_posthoc.py` and the prose built on it.
 

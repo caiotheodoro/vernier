@@ -117,7 +117,7 @@ cluster-posthoc: ## Post-hoc cluster analyses (D091/D092): exact ANOVA ICCs, fac
 net-overcall: ## Post hoc (D103): exact paired McNemar test of net over-calling per judge, task, corpus and batch
 	python3 scripts/net_overcall_posthoc.py
 
-ppi-coverage: ## Post hoc (D113, D118): simulated coverage of the nominal 95% PPI++ intervals at the gold sizes held, in four populations and under overdispersion, with a judge-free exact test of the margins
+ppi-coverage: ## Post hoc (D113, D119): simulated coverage of the nominal 95% PPI++ intervals at the gold sizes held, in four populations and under overdispersion, with a judge-free exact test of the margins
 	python3 scripts/ppi_coverage_posthoc.py
 
 h6-diagnostics: ## EXPLORATORY (D104): why H6 failed and where the result stops, from committed predictions; renders docs/H6-NEGATIVE-DIAGNOSTICS.md

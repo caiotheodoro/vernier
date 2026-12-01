@@ -1,5 +1,5 @@
 {
-  "decision": "D113, extended by D118",
+  "decision": "D113, extended by D119",
   "status": "post_hoc",
   "question": "how often a nominal 95% PPI++ interval contains the truth at the gold sizes held",
   "level": 0.95,
@@ -14,7 +14,7 @@
     "plug_in": "observed gold cell rates; empty cells stay empty",
     "jeffreys": "each gold cell count plus one half",
     "upper_bound": "in each judge row the rarer rater answer at its one-sided 95% Clopper-Pearson upper bound",
-    "lower_bound": "in each judge row the rarer rater answer at its one-sided 95% Clopper-Pearson lower bound (D118)"
+    "lower_bound": "in each judge row the rarer rater answer at its one-sided 95% Clopper-Pearson lower bound (D119)"
   },
   "not_covered": [
     "clustering of gold frames; `dependence` overdisperses the unlabelled count only (see data/cluster_posthoc.json)",

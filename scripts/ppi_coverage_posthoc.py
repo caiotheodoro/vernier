@@ -42,7 +42,7 @@ any reading of the paper changes under them:
   have a zero standard error and a wrong estimate, no finite multiplier exists and the cell says
   so instead of printing one.
 
-D118 (a hostile re-read of D113) adds four things, each on its own random stream so that every
+D119 (a hostile re-read of D113) adds four things, each on its own random stream so that every
 figure D113 wrote is reproduced bit for bit:
 
 - `lower_bound`, a fourth population: the mirror of `upper_bound`, with the rarer rater answer in
@@ -107,7 +107,7 @@ REPLICATES = 200_000
 SEED = 20261130
 D113_SCENARIOS = ("plug_in", "jeffreys", "upper_bound")
 SCENARIOS = (*D113_SCENARIOS, "lower_bound")
-# D118 draws come from their own generators, so D113's stream and figures are untouched.
+# D119 draws come from their own generators, so D113's stream and figures are untouched.
 _LOWER_BOUND_SEED_OFFSET = 1
 _DEPENDENCE_SEED_OFFSET = 2
 _DEPENDENCE_SCENARIOS = ("plug_in", "lower_bound")
@@ -212,7 +212,7 @@ def simulate_arm(
     """`replicates` independent (estimate, se) pairs from one population.
 
     `unl_deff > 1` overdisperses the unlabelled judge-positive count: beta-binomial with the
-    same mean and `unl_deff` times the binomial variance (D118, `dependence`). The gold table
+    same mean and `unl_deff` times the binomial variance (D119, `dependence`). The gold table
     stays multinomial."""
     p_f, q0, q1 = pop["p_judge_positive"], pop["q_given_judge_no"], pop["q_given_judge_yes"]
     cells = [(1 - p_f) * (1 - q0), (1 - p_f) * q0, p_f * (1 - q1), p_f * q1]
@@ -494,7 +494,7 @@ def build(replicates: int = REPLICATES, seed: int = SEED) -> dict[str, Any]:
     tables = observed_tables()
     committed = _committed_margins()
     rng = np.random.default_rng(seed)
-    # D118: separate streams, so the three D113 populations draw exactly what they drew before.
+    # D119: separate streams, so the three D113 populations draw exactly what they drew before.
     rng_lower = np.random.default_rng(seed + _LOWER_BOUND_SEED_OFFSET)
     rng_dep = np.random.default_rng(seed + _DEPENDENCE_SEED_OFFSET)
 
@@ -670,7 +670,7 @@ def build(replicates: int = REPLICATES, seed: int = SEED) -> dict[str, Any]:
         "dependence_max_coverage_drop": max(
             max(b["prevalence_max_coverage_drop"], b["margin_max_coverage_drop"]) for b in dependence["by_scenario"].values()
         ),
-        # what D113 reported, over its three populations; unchanged by D118
+        # what D113 reported, over its three populations; unchanged by D119
         "d113_three_populations": {
             "n_scenario_cells": len(three_cov),
             "n_scenario_cells_below_nominal_minus_one_point": sum(1 for v in three_cov if v < LEVEL - 0.01),
@@ -691,7 +691,7 @@ def build(replicates: int = REPLICATES, seed: int = SEED) -> dict[str, Any]:
         },
     }
     return {
-        "decision": "D113, extended by D118",
+        "decision": "D113, extended by D119",
         "status": "post_hoc",
         "question": "how often a nominal 95% PPI++ interval contains the truth at the gold sizes held",
         "level": LEVEL,
@@ -706,7 +706,7 @@ def build(replicates: int = REPLICATES, seed: int = SEED) -> dict[str, Any]:
             "plug_in": "observed gold cell rates; empty cells stay empty",
             "jeffreys": "each gold cell count plus one half",
             "upper_bound": "in each judge row the rarer rater answer at its one-sided 95% Clopper-Pearson upper bound",
-            "lower_bound": "in each judge row the rarer rater answer at its one-sided 95% Clopper-Pearson lower bound (D118)",
+            "lower_bound": "in each judge row the rarer rater answer at its one-sided 95% Clopper-Pearson lower bound (D119)",
         },
         "not_covered": [
             "clustering of gold frames; `dependence` overdisperses the unlabelled count only (see data/cluster_posthoc.json)",

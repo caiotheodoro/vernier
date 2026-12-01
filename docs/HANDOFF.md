@@ -99,7 +99,7 @@ current.
   finds the nominal intervals contain the truth less often than stated, single-corpus prevalences
   worst and erring high. No printed interval was replaced. A registered small-sample interval
   method is the open follow-up.
-- **D118 (2026-11-30): D113's range was the favourable side.** A fourth population with fewer
+- **D119 (2026-11-30): D113's range was the favourable side.** A fourth population with fewer
   judge errors than observed lowers the vendor arm's simulated coverage well below D113's
   figures; the calibrated multiplier depends on the populations it is tuned on and, tuned over
   all four, changes one margin reading, so it is no longer offered as a repair. The Ego4D leads

@@ -349,7 +349,7 @@ _MACRO_PINS: tuple[tuple[str, str, str, str], ...] = (
     ("NetQwenSecondManipOver", _NET, f"{_NQ}.sensitivity.second_batch_60.manipulation.over", "raw_int"),
     ("NetQwenSecondManipUnder", _NET, f"{_NQ}.sensitivity.second_batch_60.manipulation.under", "raw_int"),
     # D113: simulated coverage of the nominal 95% PPI++ intervals, from its own artifact. Since
-    # D118 the unqualified figures are over four populations; `...Three` are D113's three.
+    # D119 the unqualified figures are over four populations; `...Three` are D113's three.
     ("CovReplicates", _COV, "replicates", "int_tex"),
     ("CovPrevMin", _COV, "summary.prevalence_min_coverage", "pct1"),
     ("CovPrevMax", _COV, "summary.prevalence_max_coverage", "pct1"),
@@ -363,7 +363,7 @@ _MACRO_PINS: tuple[tuple[str, str, str, str], ...] = (
     ("CovEgoManipMin", _COV, f"{_CV_EGO}.manipulation.min_coverage", "pct1"),
     ("CovWiden", _COV, "summary.margin_max_widening_factor", "ratio2"),
     ("CovMarginCells", _COV, "summary.n_margin_cells", "raw_int"),
-    # D118: the fourth population, the tuned multiplier's instability, the judge-free exact
+    # D119: the fourth population, the tuned multiplier's instability, the judge-free exact
     # test and the overdispersed unlabelled count.
     ("CovPrevMinThree", _COV, f"{_CV_THREE}.prevalence_min_coverage", "pct1"),
     ("CovMarginMinThree", _COV, f"{_CV_THREE}.margin_min_coverage", "pct1"),

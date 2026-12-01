@@ -864,7 +864,7 @@ def _ppi_coverage(d: dict[str, Any]) -> str:
 
 
 def _cov_macros(cov: Any) -> str:
-    """The interval-coverage figures the prose quotes (D113, extended by D118)."""
+    """The interval-coverage figures the prose quotes (D113, extended by D119)."""
     s = cov["summary"]
     three = s["d113_three_populations"]
     ego4d = cov["margins"]["vendor_full_arm"]["egocentric-10k_minus_ego4d"]
