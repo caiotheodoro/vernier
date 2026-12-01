@@ -260,7 +260,7 @@
   "card_digest": "sha256:24d9c40f90ad3d7c43d00227367d6d73a973f3d8575669c563b2dc6ce0ca1e20",
   "dataset": "builddotai/Egocentric-10K-Evaluation",
   "dataset_rev": "d74b7883c998dd360e3f051830fcc792a83985e6",
-  "git_rev": "uncommitted",
+  "git_rev": "6f1419cf3c73ac4aa571244f3e19bd3df3d75af6",
   "judge": "qwen3-vl",
   "judge_rev": "Qwen/Qwen3-VL-8B-Instruct-FP8",
   "n_gold_frames": 600,
@@ -1443,8 +1443,8 @@
   }
  },
  "repo": {
-  "n_decisions": 129,
-  "n_tests": 1118
+  "n_decisions": 130,
+  "n_tests": 1130
  },
  "rows_api": {
   "config": "default",
