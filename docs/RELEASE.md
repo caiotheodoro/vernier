@@ -97,7 +97,10 @@ To check that a bundle really is a given commit, check that commit out and run `
 What is already published is observed, not remembered: `docs/AVAILABILITY.md` (`make
 availability`, dated) lists the files uploaded to each tag's GitHub release, whether each is
 the file Zenodo holds for that version, and how far the checkout is from the version tag.
-Read it before step 2, and re-run it after step 3 (`docs/DECISIONS.md` D116).
+Read it before step 2, and re-run it after step 3 (`docs/DECISIONS.md` D116). It is taken on
+a committed tree and names that commit; `make validate` fails once a file it hashed has
+changed (`scripts/snapshot_freshness.py`, D125), so it cannot be carried across a change to
+the files it compares.
 
 1. `make validate` and `make release` on the commit to be released, with a clean tree. That
    commit is a stamp commit: after the last content commit, run `make paper-tables` and commit
@@ -118,7 +121,7 @@ difference file by file.
 | Target | What it does | Network | Writes to the Hub |
 |---|---|---|---|
 | `make hf-plan` | stages `hf/dataset/`, `hf/model/` and reads `space/dist/` plus `space/README.md`; compares each staged file with the Hub's by content; rewrites `docs/HF-PUBLISH-PLAN.json` and its rendering | anonymous GETs | no |
-| `make check-hf-publish` | in `make validate`: the rendering is generated, and the staged dataset, the staged model and the committed Space data pass the correction checks | none | no |
+| `make check-hf-publish` | in `make validate`: the rendering is generated; the staged dataset, the staged model and the committed Space data pass the correction checks; and every file the committed plan staged from tracked sources still has the bytes it recorded (D125) | none | no |
 | `make hf-package` | `make hf-plan`, and also writes the staged bytes, the plan and `SHA256SUMS` to `hf/package/` (gitignored) (D124) | anonymous GETs | no |
 | `make hf-package-verify` | re-hashes `hf/package/` against its plan and re-runs the correction checks on its bytes (D124) | none | no |
 | `make hf-load-check` | loads every staged dataset config with `datasets` and rewrites `docs/HF-DATASET-LOAD.json`; needs an interpreter with `datasets` (`DATASETS_PYTHON=...`), which is not one of this project's extras (D124) | none | no |

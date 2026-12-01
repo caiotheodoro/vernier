@@ -26,11 +26,14 @@ bytes. Each staged file is then `add`, `update` or `unchanged`; a Hub file with 
 counterpart is `delete`, except `.gitattributes`, which the Hub manages and the plan keeps.
 
 `docs/HF-PUBLISH-PLAN.json` is a dated observation, like `docs/AVAILABILITY.json`: true at
-`observed_at` for the commit it names, stale after either side moves. `--check` therefore does
-not compare the committed plan with the tree. It checks that the `.md` is the rendering of the
-`.json`, and it re-stages the dataset and model trees (pure Python, no network, no node) and
-runs the correction checks on them and on `space/public/data/`, so a retracted figure cannot
-return to what would be published.
+`observed_at` for the commit it names, stale after either side moves. `--check` cannot see the
+Hub move. It does see this side move (D125): it re-stages the dataset and model trees (pure
+Python, no network, no node) and fails unless every staged file has the bytes the committed
+plan recorded, the tracked Space files (`space/README.md`, `space/public/`) likewise, and the
+commit the plan names is an ancestor of HEAD (`scripts/snapshot_freshness.py`). It also checks
+that the `.md` is the rendering of the `.json`, and runs the correction checks on the staged
+trees and on `space/public/data/`, so a retracted figure cannot return to what would be
+published. The Space's bundled script and stylesheet need node to build and are not re-staged.
 
 D124 added what a dry run needs to be exact. The plan now holds the commit requests an upload
 would issue (`commits`), one digest over every staged file (`package_digest`), the node and npm
@@ -69,6 +72,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import export_hf_dataset  # noqa: E402
 import export_hf_model  # noqa: E402
+import snapshot_freshness  # noqa: E402
 
 PLAN_PATH = _ROOT / "docs" / "HF-PUBLISH-PLAN.json"
 RENDERED_PATH = _ROOT / "docs" / "HF-PUBLISH-PLAN.md"
@@ -591,7 +595,9 @@ def build_plan(trees: dict[str, Tree]) -> dict[str, Any]:
     checks["stale_figure"] = stale_figure_errors(served, trees)
     for name in ("dataset", "model", "space"):
         targets[name]["check_errors"] = checks[name]
-    dirty = bool(_git("status", "--porcelain", "--untracked-files=no"))
+    # The two probes' own output files aside (D125): `make availability` run before this one
+    # would otherwise mark the plan as built from an uncommitted tree.
+    dirty = bool(snapshot_freshness.uncommitted_changes(_ROOT))
     plan: dict[str, Any] = {
         "schema": 2,
         "observed_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -967,9 +973,13 @@ def check() -> list[str]:
             errors.append("docs/HF-PUBLISH-PLAN.json: package_digest is not the digest of its staged files")
     with tempfile.TemporaryDirectory() as tmp:
         dataset = stage_dataset(Path(tmp) / "dataset")
+        trees = {"dataset": dataset, "model": stage_model(Path(tmp) / "model")}
         errors += check_dataset(dataset)
         errors += load_record_errors(dataset)
-        errors += check_model(stage_model(Path(tmp) / "model"))
+        errors += check_model(trees["model"])
+        if PLAN_PATH.is_file():
+            staged = {name: {path: entry["sha256"] for path, entry in manifest(tree).items()} for name, tree in trees.items()}
+            errors += snapshot_freshness.plan_errors(_ROOT, json.loads(PLAN_PATH.read_text()), staged)
     errors += check_space_data()
     return errors
 

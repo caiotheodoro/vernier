@@ -11,7 +11,7 @@
         domain-bias distil calibrate probe card validate privacy-gate \
         test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures margin paper paper-tables install-hooks paper-source \
         cluster-posthoc inter-rater-v2 uncertainty \
-        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow ci-runs check-paper-stamp paper-rc check-paper-rc ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish coverage-caveat check-coverage-caveat check-registered-boundaries h2-replay r2-rehearsal check-r2-rehearsal waiver-cleanup-check waiver-cleanup-observe waiver-removal hf-package hf-package-verify hf-load-check
+        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow ci-runs check-paper-stamp paper-rc check-paper-rc ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish coverage-caveat check-coverage-caveat check-registered-boundaries h2-replay r2-rehearsal check-r2-rehearsal waiver-cleanup-check waiver-cleanup-observe waiver-removal hf-package hf-package-verify hf-load-check snapshot-status
 
 NOT_YET = @echo "not yet implemented -- see docs/HANDOFF.md for which wave lands this" >&2 && exit 1
 PASS ?= primary
@@ -189,7 +189,7 @@ hf-dataset:    ## Build the Hugging Face dataset release under hf/dataset/ from 
 hf-model:      ## Build the Hugging Face model release (rung-1 probe + card) under hf/model/.
 	python3 scripts/export_hf_model.py
 
-hf-plan:       ## NETWORK, read-only: stage the three Hub repositories, compare each with what the Hub serves, rewrite docs/HF-PUBLISH-PLAN.{json,md} (D115). Run `make space` first. Not part of validate.
+hf-plan:       ## NETWORK, read-only: stage the three Hub repositories, compare each with what the Hub serves, rewrite docs/HF-PUBLISH-PLAN.{json,md} (D115). Run `make space` first, on a committed tree. Not part of validate; validate fails when the plan no longer describes the tree (D125).
 	python3 scripts/hf_publish.py
 
 hf-publish:    ## UPLOADS (needs HF_TOKEN): apply the plan, one commit per Hub repository, then re-compare. Refuses on a failing check or a dirty tree.
@@ -207,13 +207,16 @@ DATASETS_PYTHON ?= python3
 hf-load-check: ## Needs `datasets` (D124): load every config of the staged dataset as a reader would; rewrite docs/HF-DATASET-LOAD.json.
 	$(DATASETS_PYTHON) scripts/hf_publish.py --load-check
 
-check-hf-publish:  ## Offline (D115, D124): the plan's .md is the rendering of its .json; the staged dataset, model and Space data carry the D097 retraction and consistent metadata; every dataset config is loadable as declared and matches the committed load record.
+check-hf-publish:  ## Offline (D115, D124): the plan's .md is the rendering of its .json and its staged files are still this tree's (D125); the staged dataset, model and Space data carry the D097 retraction and consistent metadata; every dataset config is loadable as declared and matches the committed load record.
 	python3 scripts/hf_publish.py --check
 
-availability:  ## NETWORK, read-only: observe what is deposited/tagged/served and rewrite docs/AVAILABILITY.{json,md} (D106). Not part of validate.
+availability:  ## NETWORK, read-only: observe what is deposited/tagged/served and rewrite docs/AVAILABILITY.{json,md} (D106). Run on a committed, pushed tree. Not part of validate; validate fails when the snapshot no longer describes the tree (D125).
 	python3 scripts/check_availability.py
 
-check-release-metadata:  ## Offline (D106): CITATION.cff, .zenodo.json, the paper, the release docs and docs/AVAILABILITY.json agree; reproduction commands are real targets.
+snapshot-status:  ## Offline (D125): print the commit and time of each dated snapshot, how far HEAD is past it, and whether every repository file it hashed is unchanged.
+	python3 scripts/snapshot_freshness.py
+
+check-release-metadata:  ## Offline (D106, D125): CITATION.cff, .zenodo.json, the paper, the release docs and docs/AVAILABILITY.json agree, and the snapshot still describes this tree; reproduction commands are real targets.
 	python3 scripts/check_release_metadata.py
 
 check-paper-stamp:  ## D111: the committed paper/generated/provenance.tex names the content commit, so `make paper` changes no tracked file.

@@ -19,12 +19,21 @@ sys.path.insert(0, str(_ROOT / "scripts"))
 import check_availability  # noqa: E402
 import check_release_metadata as crm  # noqa: E402
 
+_SNAPSHOT = json.loads((_ROOT / "docs/AVAILABILITY.json").read_text())
 _FILES = (
     *crm.RELEASE_DOCS,
     "Makefile",
     "paper/vernier.tex",
     "docs/AVAILABILITY.json",
     "docs/AVAILABILITY.md",
+    # What the snapshot hashed, so the freshness check (D125) has the files to compare.
+    "MEASUREMENT_CARD.json",
+    "docs/HF-PUBLISH-PLAN.json",
+    "docs/HANDOFF.md",
+    "docs/RELEASE.md",
+    *sorted(
+        {e["repo_path"] for repo in ("dataset", "model", "space") for e in _SNAPSHOT["hub"][repo]["files"].values()}
+    ),
 )
 
 
@@ -245,3 +254,17 @@ def test_render_says_not_determinable_for_a_shallow_clone() -> None:
     rendered = check_availability.render(snapshot)
     assert "The clone was shallow" in rendered
     assert "| Commits ahead of that tag | not determinable from this clone |" in rendered
+
+
+def test_a_hashed_file_changed_since_the_snapshot_fails(root: Path) -> None:
+    """D125: the snapshot must describe the files beside it, not another commit's."""
+    path = root / "space/public/data/stats.json"
+    path.write_text(path.read_text() + "\n")
+    errors = _errors(root, crm.check_snapshot_freshness)
+    assert any("space/public/data/stats.json" in e and "make availability" in e for e in errors)
+
+
+def test_a_typed_commit_count_in_a_release_document_fails(root: Path) -> None:
+    (root / "README.md").write_text((root / "README.md").read_text() + "\nThis checkout is 37 commits ahead of the tag.\n")
+    assert any("commit count" in e for e in _errors(root, crm.check_snapshot_freshness))
+

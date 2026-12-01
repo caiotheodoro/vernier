@@ -4025,3 +4025,44 @@ D109 pinned one waiver so the all-refs secret scan could pass, and left two thin
 **Limits.** The first-row rule is narrower than the loader's behaviour: the loader infers from a first block, so a column filled in the first row and null for the rest of a long first block is not something this check models, and a column null in the first row but filled within the first block would load undeclared and is refused here anyway. The check errs toward requiring a declaration. Only top-level scalar columns can be declared and verified here; a nested column that needed one would be refused, and none does. The load record depends on the `datasets` and `pyarrow` versions it names. The package directory is not committed; its digest is, in the plan.
 
 **Reversal.** `git revert`. Removing the `dataset_info` block returns the card to D115's and `make check-hf-publish` then fails on the six columns, which is the point of the gate; to reverse the gate too, delete the `config_schema_errors` call in `check_dataset`. `ppi_coverage_posthoc.json` leaves the release by deleting its line from `_RESULT_FILES` and its citation check with it.
+
+---
+
+## D125 — D117's sentence about the two snapshots was false; both retaken on the integrated tree, and `make validate` now fails when a snapshot no longer describes the tree (2026-11-30 UTC)
+
+**What was wrong.** D117 says of `docs/AVAILABILITY.{json,md}` and `docs/HF-PUBLISH-PLAN.{json,md}`: "Both were retaken on the merged tree rather than carried over; each names the commit it was taken at, which is an ancestor of the commit that records it." The second half is true and the first is not. At the integrated tip the availability snapshot names commit `0cfb9b8ed715` and the publish plan names `8244e51aca36`. Each is a commit of the worker branch that produced the file (`hillclimb/w2/vernier-availability`, `hillclimb/w2/vernier-space-hf-release`), reached through that branch's merge. Neither file was rewritten after the merges. D117's text is left as written; this entry is the correction.
+
+It mattered because the tree moved under both. The integration regenerated `space/public/data/stats.json` and the paper tables, so on the integrated tip:
+
+- the availability snapshot's hash of `space/public/data/stats.json`, and the publish plan's, are of a file that is no longer there;
+- the snapshot's list of files under `paper/` that differ from the version tag omits four generated tables the merged branches added or changed (`cluster_sensitivity.tex`, `ledger.tex`, `margins.tex`, `ppi_coverage.tex`);
+- the commit counts against the tag and against `main`, and the GitHub branch said to contain the commit, are those of the worker branch, not of the integrated one.
+
+No yes/no row of the release table changed when the probe was rerun: the Hub copies were older than the repository before and are older now, and nothing was deposited, tagged or released in between. The error was in what the snapshot said about this repository's side, and in D117 saying it had been redone.
+
+**Why no gate saw it.** `make check-release-metadata` and `make check-hf-publish` checked that each `.md` is the rendering of its `.json`. `scripts/hf_publish.py` said in its docstring that `--check` "does not compare the committed plan with the tree", on the ground that a snapshot is a dated observation. That is right about the hosts and wrong about the repository: what the snapshot hashed here can be recomputed offline, exactly.
+
+**What was built.** `scripts/snapshot_freshness.py`, called from both gates, so `make validate` runs it with no new target to wire:
+
+1. The commit a snapshot names must be in the history, and HEAD must descend from it.
+2. Every repository file the snapshot hashed must have the same bytes now. For the availability snapshot: each file it compared with the Hub, and the measurement card digest. For the plan: every file the dataset and model exports stage, re-staged offline, and the Space files that are tracked (`space/README.md`, `space/public/`). A file staged now and absent from the plan, or the reverse, fails too.
+3. The availability snapshot's lists of `paper/` files and release metadata files that differ from the version tag must be the lists git gives now.
+4. A plan built from a tree with uncommitted changes fails. `make availability` now refuses such a tree before probing (`--allow-uncommitted` overrides, and the result is still held to 2).
+5. In `README.md`, `llms.txt`, `AGENTS.md`, `docs/REPRODUCTION.md`, `docs/RELEASE.md` and `docs/HANDOFF.md` above its first dated section: no typed commit count ("N commits ahead"), and, in a paragraph that names a snapshot, no timestamp or backticked commit id that the committed snapshot does not hold.
+
+`make snapshot-status` prints each snapshot's commit and time, how far HEAD is past it, and the result of the checks it can run without re-staging. `tests/test_snapshot_freshness.py` builds scratch git repositories and breaks each rule in turn, including the D117 case (a snapshot from a merged branch, then a hashed file regenerated on the merged tree).
+
+Run on the integrated tip before the snapshots were retaken, the new check reported exactly the three defects above and nothing else: the `stats.json` hash in each snapshot, and the `paper/` list.
+
+**What was done with the snapshots.** Both were retaken (`make space`, `make hf-plan`, `make availability`) on one pushed commit of this branch that already held this entry and the check, with no uncommitted change to a tracked file. They are committed together in a later commit that changes those four files and nothing else. Which commit each was taken at is in the file, and rule 1 checks it against the history; this entry does not name it, because an entry cannot name a commit made after it. A snapshot cannot name the commit that holds it either; rule 2 is what makes that distance harmless, and it is checked, not asserted. The values are in the two generated files and are not repeated here.
+
+The first attempt showed a defect in the refusal as first written: `make hf-plan` rewrites the plan, and `make availability`, run next as `docs/RELEASE.md` orders, then refused the tree as uncommitted. The four files the two probes write are now exempt from that test in both scripts, and from nothing else.
+
+**What this does not hold.** Whether Zenodo, GitHub or the Hub still serve what was observed: that needs the network, and of the far side a snapshot stays a dated observation. The Space's bundled script and stylesheet: they need node to build and have no tracked counterpart, so the plan's hashes of them are not rechecked offline. The commit counts in `docs/AVAILABILITY.md`: they are counts at the commit the report names, one commit old at the least, and rule 5 keeps them out of prose instead. A decision entry is not parsed, so a future entry can still say in words that a snapshot was retaken; what it can no longer do is leave `make validate` green while the snapshot describes other files.
+
+**Cost.** A commit that changes a hashed file (any result file the Hub dataset carries, the card, the probe, the Space data, the set of `paper/` files that differ from the tag) now turns `make validate` red until both network probes are rerun and committed. `space/public/data/stats.json` counts decision entries and tests, so every new decision entry does this. That is the intended behaviour and it is a real cost: an offline session cannot close such a change. It should then leave the gate red and say so, not regenerate the snapshot by hand.
+
+**What was not done.** Nothing was uploaded, deposited, tagged, released or merged to `main`. No frozen file, membership manifest or label changed. No gate was removed or narrowed.
+
+**Reversal.** Remove the two calls (`check_snapshot_freshness` in `scripts/check_release_metadata.py`, `snapshot_freshness.plan_errors` in `scripts/hf_publish.py`) and the refusal in `scripts/check_availability.py`. The snapshots then go back to being checked for rendering only. If the red-after-every-entry cost proves too high, the narrower change is to drop `stats.json` from what the Space comparison hashes, which would need the Space comparison itself to be redefined, not this check.
+

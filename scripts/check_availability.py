@@ -15,7 +15,10 @@ offline, is that the committed `.md` is the rendering of the committed `.json` a
 release prose agrees with it (`scripts/check_release_metadata.py`).
 
 A snapshot is true at `observed_at` and says nothing about later. Re-run it after a push, a
-deposit or a Hub upload; a stale snapshot is a dated observation, not an error.
+deposit or a Hub upload. Of the hosts, a stale snapshot is a dated observation, not an error.
+Of this repository it is an error (D125): `make validate` fails once a file the snapshot hashed
+has changed or HEAD no longer descends from the commit it names
+(`scripts/snapshot_freshness.py`), and the probe refuses a tree with uncommitted changes.
 
 Read-only: every request is an anonymous GET, and `git ls-remote`. Nothing is uploaded,
 deposited or pushed.
@@ -42,6 +45,10 @@ from pathlib import Path
 from typing import Any
 
 _ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import snapshot_freshness  # noqa: E402
+
 SNAPSHOT_PATH = _ROOT / "docs" / "AVAILABILITY.json"
 RENDERED_PATH = _ROOT / "docs" / "AVAILABILITY.md"
 
@@ -651,10 +658,27 @@ def render(snapshot: dict[str, Any]) -> str:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--render", action="store_true", help="re-render the .md from the committed .json; no network")
+    parser.add_argument(
+        "--allow-uncommitted",
+        action="store_true",
+        help="probe although tracked files differ from HEAD; `make validate` will refuse the result unless the hashed files match",
+    )
     args = parser.parse_args(argv)
     if args.render:
         snapshot = json.loads(SNAPSHOT_PATH.read_text())
     else:
+        # The snapshot names HEAD and hashes files of the work tree. With uncommitted changes
+        # to tracked files those are two different trees and no commit holds what was compared
+        # (D125). The files the two probes write do not count: this run rewrites two of them
+        # and `make hf-plan`, which the release order runs first, the other two.
+        dirty = snapshot_freshness.uncommitted_changes(_ROOT)
+        if dirty and not args.allow_uncommitted:
+            print(
+                "availability: tracked files differ from HEAD, so the snapshot would name a commit that does "
+                "not hold what it compared. Commit first. Nothing was probed or written.\n  " + "\n  ".join(dirty),
+                file=sys.stderr,
+            )
+            return 2
         snapshot = probe()
         SNAPSHOT_PATH.write_text(json.dumps(snapshot, indent=1, sort_keys=True, ensure_ascii=False) + "\n")
         snapshot = json.loads(SNAPSHOT_PATH.read_text())  # render what was written, in its key order
