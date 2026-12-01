@@ -4183,6 +4183,8 @@ On the tree as integrated, the new rules reported nothing: every sentence they r
 
 **The snapshots.** This entry changes `space/public/data/stats.json` (it counts entries and tests), so by D125 both snapshots had to be retaken. They were, in D125's order, on a pushed commit of this branch that holds this entry, and committed as those four files alone. The values are in the files.
 
+Retaking them showed a defect in `make hf-plan` that the third wave had met and patched by hand (the commit "the plan's .md as --render writes it from the .json"). A run wrote the viewer table of `docs/HF-PUBLISH-PLAN.md` in the order it staged the configs, while the `.json` is written with sorted keys and the gate renders from the `.json`. So every run produced a `.md` the gate refused until it was re-rendered. `scripts/hf_publish.py` now sorts those rows, so a run writes what the gate expects; the committed `.md` is the `--render` output and no value in it differs from what the run observed. The fix is in a commit after the snapshot commit and changes no file either snapshot hashed.
+
 **What was not done.** Nothing was uploaded, deposited, tagged, released or merged to `main`. No frozen file, membership manifest or label changed. No check was removed or narrowed; the changes to rule 5 make it match more, and the two existing sentence checks in `scripts/check_release_metadata.py` are untouched.
 
 **Cost.** When an observation reverses, `make validate` is red until each sentence that states the old one is rewritten. That is the purpose. A sentence that is reworded while still true is also red until `CLAIMS` learns the wording; that is a real annoyance and the price of rule A having something to read.

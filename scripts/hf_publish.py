@@ -687,7 +687,9 @@ def render(plan: dict[str, Any]) -> str:
             "| Config | Rows the viewer converted | Rows staged | Staged card declares its columns |",
             "|---|---:|---:|---|",
         ]
-        for config, staged in dataset["staged_configs"].items():
+        # Sorted, as the .json is written: a run holds this dict in staging order, and its .md
+        # then differed from what `--render` and the gate make of the committed .json (D130).
+        for config, staged in sorted(dataset["staged_configs"].items()):
             served = viewer.get("rows", {}).get(config)
             lines.append(
                 f"| `{config}` | {'failed' if any(f['config'] == config for f in failed) else served if served is not None else 'not reported'}"
