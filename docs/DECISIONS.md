@@ -4456,7 +4456,7 @@ The record also names the decision entry that holds the read by eye (`page_read_
 
 ---
 
-## D140 — Before both raters have finished a manifest, the second-rater analysis compares nothing on it: conflict C3 closed in the script, with the extension's instance of it (2026-12-01 UTC)
+## D144 — Before both raters have finished a manifest, the second-rater analysis compares nothing on it: conflict C3 closed in the script, with the extension's instance of it (2026-12-01 UTC)
 
 Written on a worker branch (`hillclimb/w5/vernier-r2-c3-boundary-decision`); the number is this branch's and may change at integration. The number also appears in `scripts/inter_rater_v2.py`, `scripts/r2_rehearsal.py`, `tests/test_inter_rater_v2_blinding.py`, `tests/test_r2_rehearsal.py`, `docs/R2-RUNBOOK.md`, `docs/R2-TOOLING.md` and `docs/HANDOFF.md`, and moves with it.
 

@@ -27,7 +27,7 @@ known before it runs. The first rater's real store is never passed to the analys
 checks when the script withholds, what it writes and when, and that the consensus pass runs on
 the manifest the analysis itself wrote. The run before the second placeholder pass is complete
 is where the rehearsal first found conflict C3 (the script then named the frames the two stores
-already differed on); D140 changed the script, and that step now holds it to comparing nothing
+already differed on); D144 changed the script, and that step now holds it to comparing nothing
 until the pass is complete, and to refusing an adjudication manifest left on disk by an earlier
 run. In its last two runs the scratch copy of the script does
 compare the stored judge output with the placeholders, because that is what the script does once
@@ -1026,7 +1026,7 @@ class Rehearsal:
         counted = (report.get("disagreements") or {}).get("n_awaiting_adjudication")
         mid_text = json.dumps(report)
         named = sum(1 for frame_id in ids if frame_id in mid_text)
-        # What the script wrote mid-pass before D140, put back by hand: the run must refuse it.
+        # What the script wrote mid-pass before D144, put back by hand: the run must refuse it.
         leftover = s.manifest(STAND_IN)
         leftover.write_text(json.dumps([by_id[f] for f in planted_so_far], indent=2) + "\n")
         leftover_bytes = leftover.read_bytes()
@@ -1036,7 +1036,7 @@ class Rehearsal:
         self.step(
             "analysis_before_the_second_rater_has_finished",
             "Adjudication; docs/PREREG-V2.md: Consensus gold and adjudication (R2-G1 is computed first; it is what identifies the disagreeing frames)",
-            "make inter-rater-v2 computes R2-G1 and then writes the disagreeing frames; before the second rater has finished the manifest nothing has a verdict, the two stores are not compared, and nothing identifies a disagreeing frame (C3, closed by D140)",
+            "make inter-rater-v2 computes R2-G1 and then writes the disagreeing frames; before the second rater has finished the manifest nothing has a verdict, the two stores are not compared, and nothing identifies a disagreeing frame (C3, closed by D144)",
             {
                 "first_placeholder_rater_records": s.n_records(A1_RATER),
                 "second_placeholder_rater_records": s.n_records(A2_RATER),

@@ -13,7 +13,7 @@ Order of work, which the registration fixes:
    are written out as a manifest of frame identities for the adjudication pass. Until R2-G1 is
    evaluated the two raters' answers are not compared at all: the report names no frame, counts
    no difference and no manifest is written, so a run in the middle of a pass tells whoever ran
-   it how many frames each rater has labelled and nothing about what they answered (D140, which
+   it how many frames each rater has labelled and nothing about what they answered (D144, which
    closes conflict C3 of `docs/R2-RUNBOOK.md`). Adjudication is per manifest, so the same holds
    for `V2-EXTRA-117` until both raters have finished it.
 2. **Adjudication** happens outside this script, through the labelling CLI with rater id
@@ -545,7 +545,7 @@ def analyse(
     g1 = r2_g1(r1_primary, r2_primary, manifest_153)
     out["R2_G1"] = g1
     # Nothing below compares the two raters' answers on a manifest one of them has not finished
-    # (D140). The first stage is R2-G1's own condition; the extension has the same one.
+    # (D144). The first stage is R2-G1's own condition; the extension has the same one.
     found = identification(
         r1,
         r2,
@@ -623,7 +623,7 @@ def premature_adjudication_manifests(report: dict[str, Any], out_dir: Path) -> l
     """Adjudication manifests on disk for a source manifest whose frames are not identified.
 
     No run of this script writes one in that state, so such a file is left over from a run of
-    the script as it was before D140, or was put there by hand. It is not the adjudication
+    the script as it was before D144, or was put there by hand. It is not the adjudication
     manifest: the run after the pass is complete writes a different one over it, and a consensus
     session begun on the first is refused on the second. It is reported and the run fails; it
     is not deleted, since this script does not remove files under `data/membership/`.

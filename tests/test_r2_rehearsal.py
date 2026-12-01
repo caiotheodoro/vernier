@@ -136,7 +136,7 @@ def test_analysis_never_ran_on_a_real_raters_store() -> None:
 
 
 def test_mid_pass_analysis_identifies_nothing_and_releases_no_gate() -> None:
-    """C3 (D135) is closed by D140: the step is no longer a recorded conflict, and it can bite,
+    """C3 (D135) is closed by D144: the step is no longer a recorded conflict, and it can bite,
     since planted differences are among the frames typed so far."""
     step = _STEPS["analysis_before_the_second_rater_has_finished"]
     assert step["status"] == "as_documented" and "conflict" not in step

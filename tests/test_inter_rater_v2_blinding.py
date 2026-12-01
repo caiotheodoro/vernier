@@ -1,4 +1,4 @@
-"""Before a manifest is finished, `scripts/inter_rater_v2.py` compares nothing on it (D140).
+"""Before a manifest is finished, `scripts/inter_rater_v2.py` compares nothing on it (D144).
 
 `docs/PREREG-V2.md` computes R2-G1 first, over the whole manifest, says that is what identifies
 the disagreeing frames, and puts adjudication of a manifest after both raters have finished it.
@@ -319,7 +319,7 @@ def test_cli_mid_pass_writes_no_manifest_and_prints_no_frame(world: dict[str, An
 
 
 def test_cli_fails_on_an_adjudication_manifest_left_from_a_mid_pass_run(world: dict[str, Any], tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
-    """What the script wrote before D140 when run early. It is reported, the run fails, and the
+    """What the script wrote before D144 when run early. It is reported, the run fails, and the
     file is neither read, rewritten nor removed."""
     r1 = _answers(world["order_153"], "r1", 1)
     _write_store(tmp_path, "r1", r1)

@@ -343,7 +343,7 @@ Observed: `{"audit_exit": 2, "audit_not_passing": ["presentation_order=warn"], "
 
 ### `analysis_before_the_second_rater_has_finished`: as_documented
 
-Runbook: Adjudication; docs/PREREG-V2.md: Consensus gold and adjudication (R2-G1 is computed first; it is what identifies the disagreeing frames). It says: make inter-rater-v2 computes R2-G1 and then writes the disagreeing frames; before the second rater has finished the manifest nothing has a verdict, the two stores are not compared, and nothing identifies a disagreeing frame (C3, closed by D140).
+Runbook: Adjudication; docs/PREREG-V2.md: Consensus gold and adjudication (R2-G1 is computed first; it is what identifies the disagreeing frames). It says: make inter-rater-v2 computes R2-G1 and then writes the disagreeing frames; before the second rater has finished the manifest nothing has a verdict, the two stores are not compared, and nothing identifies a disagreeing frame (C3, closed by D144).
 
 - held: both placeholder sessions ran
 - held: some planted difference is among the frames typed so far, so the check can bite
