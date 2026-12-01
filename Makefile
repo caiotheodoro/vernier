@@ -302,11 +302,12 @@ check-ci-observations:  ## The CI reports committed under docs/observations/ci-r
 
 BRANCH ?= $(shell git rev-parse --abbrev-ref HEAD)
 CONTAINED_IN ?= $(BRANCH)
+ALSO ?=
 ci-runs:  ## NETWORK, read-only: record which runs of the validation workflow GitHub has for BRANCH in docs/CI-RUNS.{json,md} (D110). Not part of validate.
 	python3 scripts/observe_ci_runs.py --branch "$(BRANCH)"
 
-ci-runs-all:  ## NETWORK, read-only: as ci-runs, plus every remote branch's head: its run, the steps a failed run failed at, and whether the head is an ancestor of CONTAINED_IN (D126, D131). Not part of validate.
-	python3 scripts/observe_ci_runs.py --branch "$(BRANCH)" --all-branches --contained-in "$(CONTAINED_IN)"
+ci-runs-all:  ## NETWORK, read-only: as ci-runs, plus every remote branch's head: its run, the steps a failed run failed at, and whether the head is an ancestor of CONTAINED_IN (D126, D131). ALSO="b1 b2" lists the runs of further branches (D140). Not part of validate.
+	python3 scripts/observe_ci_runs.py --branch "$(BRANCH)" $(foreach b,$(ALSO),--branch "$(b)") --all-branches --contained-in "$(CONTAINED_IN)"
 
 release-hygiene:  ## Nothing oversized, ignored-but-tracked, credential-named or image-bearing is tracked or staged under hf/ or space/dist/.
 	python3 scripts/check_release_hygiene.py

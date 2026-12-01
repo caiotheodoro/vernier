@@ -1,0 +1,222 @@
+{
+  "observed_at": "2026-12-01T05:08:02Z",
+  "environment": {
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "python": "3.11.18",
+    "cpu": {
+      "model_name": "AMD EPYC 9V45 96-Core Processor",
+      "machine": "x86_64",
+      "logical_cpus": 4,
+      "flags_of_interest": {
+        "sse4_2": true,
+        "avx": true,
+        "avx2": true,
+        "fma": true,
+        "avx512f": true,
+        "avx512bw": true,
+        "avx512vl": true,
+        "avx512_vnni": true,
+        "amx_tile": false
+      }
+    },
+    "torch": "2.14.0+cu130",
+    "torch_num_threads": 2,
+    "torch_mkldnn_available": true,
+    "numpy": "2.4.3",
+    "scikit_learn": "1.8.0",
+    "transformers": "5.16.1",
+    "pillow": "12.3.0",
+    "github_actions": true,
+    "github_run_id": "46579251759",
+    "github_sha": "a6693f4818f8cc3fb3ce149d5de0e0a0acc75aa8",
+    "runner_image": "ubuntu24",
+    "runner_image_version": "20261122.23.1"
+  },
+  "what": "A fresh DINOv2 extraction (no cache) of every frame in the frozen feature file, compared with the frozen features and, through the committed probe, with the committed per-frame predictions. scripts/check_dinov2_reextraction.py, D127.",
+  "backbone": "facebook/dinov2-small",
+  "frozen_features": {
+    "path": "data/dinov2_features_frozen.json",
+    "sha256": "45d01aea7f4db7494504bbb07fa587ba8dbb2b29f2f41c35c643474c26e94b2b"
+  },
+  "tolerances": {
+    "feature_abs": 0.0005,
+    "confidence_abs": 0.0002,
+    "replay_abs": 1e-09,
+    "predicted_class": "exact",
+    "preprocessed_input": "exact (sha256 of the float32 tensor)"
+  },
+  "preprocessed_inputs": {
+    "n_frames": 303,
+    "n_frames_bit_identical": 303,
+    "frames_differing": []
+  },
+  "features": {
+    "n_frames": 303,
+    "n_frames_bit_identical": 0,
+    "n_values": 116352,
+    "n_values_differing": 114928,
+    "max_abs_diff": 5.221366882324219e-05,
+    "mean_abs_diff": 2.5782590999022044e-06,
+    "frame_with_max_abs_diff": "ff727f46-3eb4-456e-a6e0-b111705b5829"
+  },
+  "frozen_features_reproduce_committed_predictions_exactly": {
+    "h6_a8_predictions.holdout": false,
+    "h6_a8_predictions.gold": false,
+    "h6_all_labels_predictions.gold": false
+  },
+  "predictions_from_frozen_features": {
+    "h6_a8_predictions.holdout": {
+      "n": 150,
+      "n_class_changed": 0,
+      "frames_with_class_changed": [],
+      "n_confidence_bit_identical": 86,
+      "max_abs_confidence_diff": 2.886579864025407e-15,
+      "n_confidence_changed_if_rounded_to_decimals": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 3,
+        "15": 36
+      }
+    },
+    "h6_a8_predictions.gold": {
+      "n": 93,
+      "n_class_changed": 0,
+      "frames_with_class_changed": [],
+      "n_confidence_bit_identical": 61,
+      "max_abs_confidence_diff": 1.6653345369377348e-15,
+      "n_confidence_changed_if_rounded_to_decimals": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 0,
+        "15": 14
+      }
+    },
+    "h6_all_labels_predictions.gold": {
+      "n": 153,
+      "n_class_changed": 0,
+      "frames_with_class_changed": [],
+      "n_confidence_bit_identical": 102,
+      "max_abs_confidence_diff": 1.6653345369377348e-15,
+      "n_confidence_changed_if_rounded_to_decimals": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 1,
+        "15": 23
+      }
+    }
+  },
+  "predictions_from_fresh_features": {
+    "h6_a8_predictions.holdout": {
+      "n": 150,
+      "n_class_changed": 0,
+      "frames_with_class_changed": [],
+      "n_confidence_bit_identical": 1,
+      "max_abs_confidence_diff": 9.386859420756899e-06,
+      "n_confidence_changed_if_rounded_to_decimals": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 1,
+        "5": 21,
+        "6": 66,
+        "7": 88,
+        "8": 107,
+        "9": 121,
+        "10": 133,
+        "11": 140,
+        "12": 145,
+        "13": 146,
+        "14": 147,
+        "15": 148
+      }
+    },
+    "h6_a8_predictions.gold": {
+      "n": 93,
+      "n_class_changed": 0,
+      "frames_with_class_changed": [],
+      "n_confidence_bit_identical": 1,
+      "max_abs_confidence_diff": 1.1858473783710188e-05,
+      "n_confidence_changed_if_rounded_to_decimals": {
+        "1": 0,
+        "2": 1,
+        "3": 0,
+        "4": 3,
+        "5": 6,
+        "6": 31,
+        "7": 55,
+        "8": 69,
+        "9": 75,
+        "10": 79,
+        "11": 86,
+        "12": 90,
+        "13": 92,
+        "14": 92,
+        "15": 92
+      }
+    },
+    "h6_all_labels_predictions.gold": {
+      "n": 153,
+      "n_class_changed": 0,
+      "frames_with_class_changed": [],
+      "n_confidence_bit_identical": 1,
+      "max_abs_confidence_diff": 1.1926198811185174e-05,
+      "n_confidence_changed_if_rounded_to_decimals": {
+        "1": 0,
+        "2": 1,
+        "3": 0,
+        "4": 3,
+        "5": 12,
+        "6": 51,
+        "7": 87,
+        "8": 117,
+        "9": 127,
+        "10": 136,
+        "11": 143,
+        "12": 149,
+        "13": 151,
+        "14": 151,
+        "15": 152
+      }
+    }
+  },
+  "smallest_top2_probability_gap_on_frozen_features": {
+    "h6_a8_predictions.holdout": 0.01444851745821868,
+    "h6_a8_predictions.gold": 0.1990952277733094,
+    "h6_all_labels_predictions.gold": 0.11793281618149515
+  },
+  "failures": [],
+  "verdict": "pass"
+}
