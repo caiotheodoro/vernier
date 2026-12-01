@@ -937,7 +937,23 @@ def render_report(p: dict[str, Any]) -> str:
         "sample size an independent draw would need for the same variance (from `lin`)."
     )
     w("")
-    w("| draw | task | rate % | worker deff boot | lin | jack | worker n_eff | factory deff lin | jack | factory n_eff | H2 threshold reached by any |")
+    thresholds = {t["h2_threshold"] for a in p["clustering"]["arms"].values() for t in a["tasks"].values()}
+    if len(thresholds) != 1:
+        raise ValueError(f"the draws disagree on the H2 threshold: {sorted(thresholds)}")
+    h2_bar = _num(thresholds.pop(), 0)
+    # The last column once read "H2 threshold reached by any", beside factory design effects
+    # that do exceed the threshold: "any" of what was left to the reader (D120). It is the
+    # worker level only, which is the level H2 registers.
+    w(
+        f"The last column compares the three worker-level estimates with the registered H2 threshold "
+        f"(a design effect of at least {h2_bar}, over worker id). The factory columns are post hoc and "
+        f"are not part of that comparison, whatever their size."
+    )
+    w("")
+    w(
+        "| draw | task | rate % | worker deff boot | lin | jack | worker n_eff | factory deff lin | jack "
+        f"| factory n_eff | worker deff ≥ {h2_bar} (H2) on any of boot, lin, jack |"
+    )
     w("|---|---|---|---|---|---|---|---|---|---|---|")
     for arm, a in p["clustering"]["arms"].items():
         for task, t in a["tasks"].items():
