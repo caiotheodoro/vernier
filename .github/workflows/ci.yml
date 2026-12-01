@@ -138,7 +138,7 @@ jobs:
       # and the plan was not retaken (`make space hf-plan`), or the build is not reproducible.
       - name: the built Space is the bytes the publish plan names
         run: python scripts/check_space_build.py
-      # D140: the whole publish package, not only the Space. From this runner's checkout and
+      # D145: the whole publish package, not only the Space. From this runner's checkout and
       # build, with no credential and no request to the Hub: every staged file is the byte the
       # committed plan names, the package verifies, and the upload path, run on it with
       # huggingface_hub's own operations against a recording stand-in, issues the plan's commits.

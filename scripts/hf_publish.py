@@ -56,7 +56,7 @@ committed plan names, and writes those bytes beside that plan. It observes nothi
 plan it carries is the committed one, as old as that is. `--upload --from-package` accepts
 such a package where the checkout still stages what it holds.
 
-D140 separates what a plan observes from what it derives. `local_part` is the half that is a
+D145 separates what a plan observes from what it derives. `local_part` is the half that is a
 function of the checkout (staged bytes, configs, check results, the digests); the rest is what
 one run saw of the Hub, the clock and its environment. `--check` and `--rebuild-package` hold
 the first half to a fresh staging, so a committed plan cannot carry a derived value this tree
@@ -647,13 +647,13 @@ def plan_text(plan: dict[str, Any]) -> str:
 
 
 def canonical(plan: dict[str, Any]) -> dict[str, Any]:
-    """The plan as its file reads back: every mapping in key order (D140)."""
+    """The plan as its file reads back: every mapping in key order (D145)."""
     loaded: dict[str, Any] = json.loads(json.dumps(plan, sort_keys=True))
     return loaded
 
 
 def local_part(plan: dict[str, Any]) -> dict[str, Any]:
-    """The half of a plan that is a function of the checkout alone (D140).
+    """The half of a plan that is a function of the checkout alone (D145).
 
     Everything else in a plan is an observation: of the Hub (`hub*`, `actions`, `commits`), of
     the clock, of the commit and of the environment the run had (`credential_present`, the node
@@ -745,7 +745,7 @@ def _files(paths: list[str]) -> str:
 def render(plan: dict[str, Any]) -> str:
     """The page for a plan. A function of the plan's content: the mappings are put in key
     order first, so a plan in memory and the same plan read back from its file render alike
-    (D140; the sort below and `write_plan`'s re-read were the two earlier repairs, D134)."""
+    (D145; the sort below and `write_plan`'s re-read were the two earlier repairs, D134)."""
     plan = canonical(plan)
     lines = [
         "# Hugging Face publish plan",
@@ -885,7 +885,7 @@ def render(plan: dict[str, Any]) -> str:
         "refuses unless every file has the SHA-256 this file lists, and writes the same package",
         "with this plan unchanged (D137). It observes nothing: what the Hub serves is as dated above.",
         "",
-        "In one command, with no credential and nothing sent (D140): `make hf-ready` builds the",
+        "In one command, with no credential and nothing sent (D145): `make hf-ready` builds the",
         "Space, holds it to the hashes above, rebuilds and verifies `hf/package/`, and runs the upload",
         "path on it against a recording stand-in for the Hub. `HF_TOKEN=... make hf-publish-package`",
         "does the same and then uploads that package.",
@@ -949,7 +949,7 @@ def left_to_change(plan: dict[str, Any]) -> dict[str, int]:
     }
 
 
-# --- the upload path, run to the last step before a request (D140) --------------------------
+# --- the upload path, run to the last step before a request (D145) --------------------------
 
 
 class _RecordingApi:
@@ -1147,7 +1147,7 @@ def verify_package(package: Path, root: Path = _ROOT) -> list[str]:
     sums = package / _PACKAGE_SUMS
     if not sums.is_file() or sums.read_text() != checksum_lines(plan):
         errors.append("package: SHA256SUMS is not the plan's staged files")
-    # D140: everything in the directory is accounted for, the page included.
+    # D145: everything in the directory is accounted for, the page included.
     if (package / _PACKAGE_PLAN).read_text() != plan_text(plan):
         errors.append(f"package: {_PACKAGE_PLAN} is not written as this script writes a plan")
     page = package / _PACKAGE_RENDERED
@@ -1310,7 +1310,7 @@ def check() -> list[str]:
             staged = {name: {path: entry["sha256"] for path, entry in manifest(tree).items()} for name, tree in trees.items()}
             committed = json.loads(PLAN_PATH.read_text())
             errors += snapshot_freshness.plan_errors(_ROOT, committed, staged)
-            # D140: not only the bytes. What the plan derived from them (the configs, the check
+            # D145: not only the bytes. What the plan derived from them (the configs, the check
             # results, the card digest, the lock digest) is what this tree derives now.
             errors += [f"docs/HF-PUBLISH-PLAN.json: {e}" for e in local_part_errors(committed, local_plan(trees))]
             if PLAN_PATH.read_text() != plan_text(committed):
@@ -1474,7 +1474,7 @@ def main(argv: list[str] | None = None) -> int:
     summary = {n: {k: len(v) for k, v in e["actions"].items()} for n, e in plan["targets"].items()}
     report = {"plan": str(PLAN_PATH.relative_to(_ROOT)), "uploaded": plan["uploaded"], "actions": summary}
     if previous is not None:
-        # D140: what this run changed in the plan besides the date it was observed.
+        # D145: what this run changed in the plan besides the date it was observed.
         report["changed_since_previous_plan"] = observed_changes(previous, plan)
     if args.package:
         report["package"] = str(args.package)

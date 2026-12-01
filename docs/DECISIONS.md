@@ -4456,7 +4456,7 @@ The record also names the decision entry that holds the read by eye (`page_read_
 
 ---
 
-## D140 — The publish plan's derived half is held to the checkout, its page no longer depends on build order, and the upload path runs to its last step in one command with no credential (2026-12-01 UTC)
+## D145 — The publish plan's derived half is held to the checkout, its page no longer depends on build order, and the upload path runs to its last step in one command with no credential (2026-12-01 UTC)
 
 No measurement, frozen file, membership manifest or committed label changed. Nothing was uploaded, and no Hub credential was present in this session. `docs/HF-PUBLISH-PLAN.json` was not retaken and is byte for byte what it was; its page was re-rendered from it because the page's closing section gained four lines.
 

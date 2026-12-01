@@ -177,7 +177,7 @@ def _committed(
             "hub_revision": "f" * 40, "hub_last_modified": "t", "actions": hf_publish.diff(staged, {}),
             "staged": staged, "hub": {}, "check_errors": [],
         }
-    # D140: a rebuild also holds what the plan derived from the bytes, so the stand-in carries
+    # D145: a rebuild also holds what the plan derived from the bytes, so the stand-in carries
     # what this checkout derives for these trees.
     derived = hf_publish.local_plan(trees)
     for name, entry in derived["targets"].items():

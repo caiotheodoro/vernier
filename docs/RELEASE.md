@@ -130,10 +130,10 @@ difference file by file.
 | `make hf-package-offline` | after `make space`: stages the three trees from the checkout, refuses unless every file has the bytes the committed plan names, and writes them with that plan to `hf/package/`; observes nothing on the Hub (D137) | none | no |
 | `make check-space-build` | after `make space`: the built Space is, file for file, the bytes the committed plan names; standard library only; CI's `space` job runs it (D137) | none | no |
 | `make hf-load-check` | loads every staged dataset config with `datasets` and rewrites `docs/HF-DATASET-LOAD.json`; needs an interpreter with `datasets` (`DATASETS_PYTHON=...`), which is not one of this project's extras (D124) | none | no |
-| `make hf-publish-dry-run` | verifies `hf/package/`, holds it to the checkout as an upload does, and runs the upload path on it with `huggingface_hub`'s own operations and a recording stand-in for the API; prints the commits it would send (D140) | none | no |
-| `make hf-load-verify` | loads every config from `hf/package/dataset/` and compares with `docs/HF-DATASET-LOAD.json`, versions aside; writes nothing; needs `DATASETS_PYTHON` as above (D140) | none | no |
-| `make hf-ready` | one command: `make space`, `check-space-build`, `hf-package-offline`, `hf-package-verify`, `hf-publish-dry-run`, and `hf-load-verify` where `datasets` is available (it says so when it is not) (D140) | none | no |
-| `make hf-publish-package` | `make hf-ready`, then uploads exactly `hf/package/` after observing the Hub again; with no token it stops before building anything (D140) | yes | yes, with `HF_TOKEN` |
+| `make hf-publish-dry-run` | verifies `hf/package/`, holds it to the checkout as an upload does, and runs the upload path on it with `huggingface_hub`'s own operations and a recording stand-in for the API; prints the commits it would send (D145) | none | no |
+| `make hf-load-verify` | loads every config from `hf/package/dataset/` and compares with `docs/HF-DATASET-LOAD.json`, versions aside; writes nothing; needs `DATASETS_PYTHON` as above (D145) | none | no |
+| `make hf-ready` | one command: `make space`, `check-space-build`, `hf-package-offline`, `hf-package-verify`, `hf-publish-dry-run`, and `hf-load-verify` where `datasets` is available (it says so when it is not) (D145) | none | no |
+| `make hf-publish-package` | `make hf-ready`, then uploads exactly `hf/package/` after observing the Hub again; with no token it stops before building anything (D145) | yes | yes, with `HF_TOKEN` |
 | `make hf-publish` | builds the plan again and applies it: one commit per repository holding the plan's adds, updates and deletes, then compares again and rewrites the plan | yes | yes, with `HF_TOKEN` |
 
 How a file is compared: the Hub's tree listing gives the git blob id of an ordinary file and
@@ -175,15 +175,15 @@ without trusting the machine that planned it. What the Hub served is not re-obse
 package's plan is as old as the committed one, and an upload from it observes the Hub again
 before it sends anything.
 
-In one command (D140): `make hf-ready` does all of the above offline and then runs the upload
+In one command (D145): `make hf-ready` does all of the above offline and then runs the upload
 path on the package without sending anything. It needs node and no credential. The commits it
 prints are the plan's, with the size and SHA-256 `huggingface_hub` computed for each file.
 `HF_TOKEN=... make hf-publish-package` does the same and then uploads that package. The dry
 run names the Hub revisions the committed plan observed as parents; the upload observes the
-Hub again first. `docs/observations/hf-dry-run/` holds the dry runs and dataset loads D140
+Hub again first. `docs/observations/hf-dry-run/` holds the dry runs and dataset loads D145
 cites.
 
-The plan has an observed half and a derived half (D140). The derived half (staged hashes,
+The plan has an observed half and a derived half (D145). The derived half (staged hashes,
 configs, check results, the card, lock and package digests) is recomputed from the checkout
 by `make check-hf-publish` for the dataset and the model, and by `make hf-package-offline`
 for all three; a plan that states a derived value the tree does not produce is refused. A
@@ -195,7 +195,7 @@ the upload it compares again and fails if anything is still left to change. Each
 a Hub repository that moved in between is refused by the Hub rather than overwritten.
 
 Limits. The upload path has run only against a stand-in for the API (the tests, and since
-D140 `make hf-publish-dry-run` on the real package); it
+D145 `make hf-publish-dry-run` on the real package); it
 has not been run against the Hub. Whether the Hub's viewer converts `membership` once its
 columns are declared is not observed until someone publishes; the local load is. The plan is one observation and is stale once either side
 moves. The Space's JavaScript bundle is named by a content hash of what the build produced.

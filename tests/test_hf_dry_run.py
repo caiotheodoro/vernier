@@ -1,4 +1,4 @@
-"""D140: a plan's page and file do not depend on the order a run built it in, the half of a
+"""D145: a plan's page and file do not depend on the order a run built it in, the half of a
 plan that the checkout determines is held to the checkout, a package accounts for every file
 in it, and the upload path can be run to its last step with no credential and no request."""
 
@@ -307,7 +307,7 @@ def test_a_dry_run_of_a_plan_built_on_a_dirty_tree_is_refused(
 
 
 def test_the_committed_dry_run_reports_are_whole_and_sent_nothing() -> None:
-    """Dated observations (D140): each names the plan it ran on and is not held to a later one."""
+    """Dated observations (D145): each names the plan it ran on and is not held to a later one."""
     reports = sorted((_REPO / "docs" / "observations" / "hf-dry-run").glob("upload-*.json"))
     assert reports
     for path in reports:
