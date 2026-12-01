@@ -11,7 +11,7 @@
         domain-bias distil calibrate probe card validate privacy-gate \
         test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures margin paper paper-tables install-hooks paper-source \
         cluster-posthoc inter-rater-v2 uncertainty \
-        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic freeze-dinov2-features ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow check-ci-observations ci-runs ci-runs-all check-paper-stamp paper-rc check-paper-rc ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish coverage-caveat check-coverage-caveat check-registered-boundaries h2-replay r2-rehearsal check-r2-rehearsal waiver-cleanup-check waiver-cleanup-observe waiver-removal hf-package hf-package-verify hf-load-check snapshot-status ppi-coverage-profile hf-package-offline check-space-build waiver-followup-check waiver-followup-clone waiver-followup-github waiver-followup-rehearse paper-rc-status check-paper-rc-status
+        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic freeze-dinov2-features ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow check-ci-observations ci-runs ci-runs-all ci-runs-status check-ci-runs-status check-paper-stamp paper-rc check-paper-rc ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish coverage-caveat check-coverage-caveat check-registered-boundaries h2-replay r2-rehearsal check-r2-rehearsal waiver-cleanup-check waiver-cleanup-observe waiver-removal hf-package hf-package-verify hf-load-check snapshot-status ppi-coverage-profile hf-package-offline check-space-build waiver-followup-check waiver-followup-clone waiver-followup-github waiver-followup-rehearse paper-rc-status check-paper-rc-status
 
 NOT_YET = @echo "not yet implemented -- see docs/HANDOFF.md for which wave lands this" >&2 && exit 1
 PASS ?= primary
@@ -243,7 +243,7 @@ release: check-paper-stamp  ## Build the deterministic public bundles + RELEASE_
 release-verify: ## Re-hash release/dist/ against its own index and checksums.
 	python3 scripts/build_release.py --verify release/dist
 
-validate: privacy-gate secret-scan check-frozen check-ci-workflow check-ci-observations release-hygiene test typecheck fixtures check-stale-prose check-prose-figures check-coverage-caveat coverage-accounting check-release-metadata check-paper-rc-status check-hf-publish check-deterministic check-reproduction check-r2-rehearsal check-registered-boundaries  ## All gates: structure, no placeholders, internal consistency, privacy, secrets, freeze, no stale design language, reproducible artifacts, CI still covering them.
+validate: privacy-gate secret-scan check-frozen check-ci-workflow check-ci-observations check-ci-runs-status release-hygiene test typecheck fixtures check-stale-prose check-prose-figures check-coverage-caveat coverage-accounting check-release-metadata check-paper-rc-status check-hf-publish check-deterministic check-reproduction check-r2-rehearsal check-registered-boundaries  ## All gates: structure, no placeholders, internal consistency, privacy, secrets, freeze, no stale design language, reproducible artifacts, CI still covering them.
 
 # docs/PRIVACY-CI.md describes each of the five gates below, what it cannot see, and how CI
 # runs the history-wide forms.
@@ -308,6 +308,12 @@ ci-runs:  ## NETWORK, read-only: record which runs of the validation workflow Gi
 
 ci-runs-all:  ## NETWORK, read-only: as ci-runs, plus every remote branch's head: its run, the steps a failed run failed at, and whether the head is an ancestor of CONTAINED_IN (D126, D131). ALSO="b1 b2" lists the runs of further branches (D140). Not part of validate.
 	python3 scripts/observe_ci_runs.py --branch "$(BRANCH)" $(foreach b,$(ALSO),--branch "$(b)") --all-branches --contained-in "$(CONTAINED_IN)"
+
+ci-runs-status:  ## Offline (D140): write into docs/HANDOFF.md which branch head docs/CI-RUNS.md was taken for and whether a merge commit lies between it and HEAD. Run after a merge, and after ci-runs-all.
+	python3 scripts/ci_runs_status.py --write
+
+check-ci-runs-status:  ## Offline, in validate (D140): docs/HANDOFF.md says of the CI run record what the history supports. A record behind an integration passes; a handoff that does not say it is behind fails.
+	python3 scripts/ci_runs_status.py --check
 
 release-hygiene:  ## Nothing oversized, ignored-but-tracked, credential-named or image-bearing is tracked or staged under hf/ or space/dist/.
 	python3 scripts/check_release_hygiene.py
