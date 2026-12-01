@@ -171,6 +171,14 @@ current.
   gate to committed features and a numeric replay, and D130 commits the first green run's
   reports, resets the two provisional tolerances from them and records a controlled
   experiment on the cause. `docs/CI-COVERAGE.md` has what runs when and the limits.
+- **The third integrated branch's head has a green run, recorded with its reports (D131).**
+  `docs/CI-RUNS.md` has the runs and, for every branch of the remote, the head's run, the
+  steps a failed run failed at, and whether the head is an ancestor of the integrated head.
+  The worker branches' own runs are red and stay recorded as red; the table says which of
+  them are contained in the green head. `docs/observations/ci-runs/` holds the green run's
+  uploaded reports, and `make check-ci-observations` (in `make validate`) holds them to the
+  run record, to the digests of their commit, and to the two DINOv2 tolerances, which D131
+  reset from the runner measurements. Measured on two runner CPU models only.
 - **The integrated branch is ahead of the `paper-v2.1` tag, and its paper is not the tagged
   one (D116).** Commits after the tag change `paper/`, while the version name, the date and
   the tag stayed where they were. So three things carry the name `paper-v2.1` and are

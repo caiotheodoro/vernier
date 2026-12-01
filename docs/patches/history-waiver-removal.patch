@@ -14,12 +14,12 @@ diff --git a/docs/HANDOFF.md b/docs/HANDOFF.md
 +  the branch and the waiver is removed: `docs/HISTORY-WAIVER-CLEANUP.md` has the evidence
 +  taken before and what was observed after (D123).
    (2) `data/h6_a8_predictions.json` did not
-   regenerate byte for byte on GitHub's runner, though it does locally; cause not established,
-   nothing relaxed, still open. `docs/CI-COVERAGE.md` has what runs when and the limits.
+   regenerate byte for byte on GitHub's runner, though it does locally. That is no longer
+   open: D126 measured it (confidences only, no class), D127 took the backbone out of the byte
 diff --git a/docs/PRIVACY-CI.md b/docs/PRIVACY-CI.md
 --- a/docs/PRIVACY-CI.md
 +++ b/docs/PRIVACY-CI.md
-@@ -49,31 +49,17 @@
+@@ -50,31 +50,17 @@
  and the SHA-256 of every tracked artifact, frozen input, lockfile and workflow. It has no
  timestamp, so two runs of one commit on one interpreter write the same bytes.
  

@@ -267,6 +267,25 @@ def _strict(root: Path) -> list[tuple[str, str]]:
     return sorted((f.rule, f.where.split()[1]) for f in findings)
 
 
+# A fetch ends by starting `git maintenance run --auto --detach`. In a clone that is about to
+# be deleted, that detached process can still be writing under `objects/pack` when the
+# temporary directory is removed, and the removal then fails with "Directory not empty: 'pack'"
+# (run 46542515439 on GitHub, D131). The rehearsal's own `git gc --prune=now` is explicit and
+# is not affected by these settings.
+BACKGROUND_MAINTENANCE_OFF: tuple[tuple[str, str], ...] = (
+    ("maintenance.auto", "false"),
+    ("gc.auto", "0"),
+    ("gc.autoDetach", "false"),
+    ("maintenance.autoDetach", "false"),
+)
+
+
+def quiet_background_maintenance(clone: Path) -> None:
+    """Stop git from starting detached maintenance in a throwaway clone."""
+    for key, value in BACKGROUND_MAINTENANCE_OFF:
+        _git(clone, "config", key, value)
+
+
 def rehearse(root: Path, sha: str, waiver: secret_scan.HistoryWaiver, reach: dict[str, Any]) -> dict[str, Any]:
     """Do the owner's steps in a scratch clone and record what each one showed.
 
@@ -282,6 +301,7 @@ def rehearse(root: Path, sha: str, waiver: secret_scan.HistoryWaiver, reach: dic
     with tempfile.TemporaryDirectory(prefix="vernier-waiver-rehearsal-") as tmp:
         scratch = Path(tmp) / "clone"
         subprocess.run(["git", "init", "-q", "-b", "scratch-unused", str(scratch)], check=True, capture_output=True)
+        quiet_background_maintenance(scratch)
         # Every ref of `root` as a branch or tag of the scratch clone: the remote, as the owner
         # sees it. A tracking ref whose name a local branch already has at another commit is
         # kept beside it rather than dropped.

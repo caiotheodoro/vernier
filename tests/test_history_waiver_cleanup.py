@@ -199,6 +199,24 @@ def test_rehearsal_deletes_and_restores_in_a_scratch_clone_and_leaves_the_reposi
     assert "tmp" not in json.dumps(result) and str(repo) not in json.dumps(result)
 
 
+def test_the_scratch_clone_starts_no_detached_maintenance(tmp_path: Path) -> None:
+    """Run 46542515439 failed removing the scratch clone: `Directory not empty: 'pack'` (D131).
+
+    A fetch ends by starting detached maintenance, which can outlive the rehearsal. The clone
+    is configured so that git starts none; the rehearsal's explicit `gc` does not depend on it.
+    """
+    clone = tmp_path / "clone"
+    subprocess.run(["git", "init", "-q", str(clone)], check=True, capture_output=True)
+    hwc.quiet_background_maintenance(clone)
+    assert _git(clone, "config", "--get", "maintenance.auto").strip() == "false"
+    assert _git(clone, "config", "--get", "gc.auto").strip() == "0"
+    assert _git(clone, "config", "--get", "gc.autoDetach").strip() == "false"
+    # And `rehearse` applies it to the clone it makes, before the first fetch.
+    source = Path(hwc.__file__).read_text()
+    body = source.split("def rehearse(", 1)[1]
+    assert body.index("quiet_background_maintenance(scratch)") < body.index('_git(scratch, "fetch"')
+
+
 def test_removal_is_blocked_until_no_ref_here_or_on_the_remote_reaches_the_blob(repo: Path) -> None:
     blob = _blob_id(repo)
     waivers = {blob: _waiver()}

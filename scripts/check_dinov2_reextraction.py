@@ -59,11 +59,13 @@ from distill_rung1 import (  # noqa: E402
 
 # Absolute tolerances for a re-extraction against the frozen features. Classes are compared
 # exactly and have no tolerance. D127 set both to 1e-3 provisionally, before any runner had
-# measured a feature difference; D130 reset them from the reports committed under
-# docs/observations/dinov2-reextraction/, and tests/test_dinov2_tolerances.py holds each to
-# between 5 and 20 times the largest difference any of those reports shows. A larger
-# difference on a new machine is a new committed observation and a dated entry, not a new
-# number typed here.
+# measured a feature difference. Two wave-4 lanes reset them independently, from the same green
+# run's reports, to the same values (D130, D131). Two checks hold them, and both must pass:
+# tests/test_dinov2_tolerances.py holds each to between 5 and 20 times the largest difference
+# any report under docs/observations/dinov2-reextraction/ shows, and
+# scripts/check_ci_observations.py (`make validate`) to between two and ten times the largest
+# difference the reports under docs/observations/ci-runs/ show. A larger difference on a new
+# machine is a new committed observation and a dated entry, not a new number typed here.
 FEATURE_ABS_TOL = 5e-4
 PROBA_ABS_TOL = 2e-4
 # D129: the committed probe on the committed features, on another CPU than the one that froze

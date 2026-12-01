@@ -108,6 +108,43 @@ longer compared by bytes (D129). The first green run's two reports are committed
 earlier evidence, and the re-extraction tolerances are set from them (D130). A push is
 in a concurrency group of its own, so no pending run is displaced (D126).
 
+## The integrated head's green run, and the red heads around it (D131)
+
+`docs/CI-RUNS.md` now includes the third integrated branch: its head's run passed in all three
+jobs, after three failed runs on earlier heads of the same branch. Three things follow from
+that run and are kept in the tree, because a run's page is not a durable citation and its
+artifacts expire.
+
+| What | Where | What holds it |
+|---|---|---|
+| the run, its jobs and steps | `docs/CI-RUNS.{json,md}` | `check-ci-workflow`: the `.md` is the rendering of the `.json` |
+| what the run uploaded: provenance, the fresh DINOv2 extraction, the offline replay | `docs/observations/ci-runs/<run id>/` | `check-ci-observations`: the run is in the record for the commit the reports name, and every artifact digest in the provenance record is that path's at that commit |
+| the two tolerances of the re-extraction check | `FEATURE_ABS_TOL`, `PROBA_ABS_TOL` in `scripts/check_dinov2_reextraction.py` | `check-ci-observations`: each is two to ten times the largest difference a committed runner report shows |
+
+`make check-ci-observations` is part of `make validate` and prints, per run, the runner's CPU
+model and how many digests matched, and per tolerance the measurement and the ratio.
+
+**Every other branch.** `make ci-runs-all CONTAINED_IN=<branch>` records, for the head of every
+branch of the remote, its newest run, the steps a failed run failed at, and whether the head
+is an ancestor of the named branch's head. The closing lines of `docs/CI-RUNS.md` count the
+heads that are not green and are contained in the green head, and list by name those that are
+not. This is the answer available for a merged worker branch, whose own run cannot be made
+green without pushing to it or deleting it:
+
+- it does **not** turn a red run green. The table's conclusion column is the run's, and the
+  count of failures is unchanged;
+- it does say that every commit of a contained branch is in the history of a commit the
+  workflow passed. What passed is the containing head's tree, so a change a later commit
+  reverted is not vouched for by it;
+- a head that is not contained and has no passing run carries commits nothing here is known
+  to have validated. D131 names the two there are and the earlier entries that account for
+  them.
+
+**Limits.** The ancestry answer is GitHub's comparison at the time of the observation, not a
+property this repository's gates recheck. The tolerances rest on two runner CPU models; D131
+says what happens when a third exceeds them. And as before, the record cannot contain the run
+of the commit that commits it.
+
 ## What keeps it that way
 
 `scripts/check_ci_workflow.py` (`make check-ci-workflow`, part of `make validate`, and a step
@@ -117,8 +154,8 @@ of the workflow itself) parses the workflow and fails if:
   `workflow_run` appears, or a trigger is narrowed by `paths`, `paths-ignore`,
   `branches-ignore`, or a `branches`/`types` filter on pull requests;
 - a branch listed in `MUST_RUN_ON_PUSH` no longer matches a push filter. The list names `main`,
-  the sprint branch, the integration branch this work was cut from, this lane's own branch,
-  and one name in each of the two reserved families. A filter using syntax the gate does not
+  the sprint branch, each integration branch a CI lane was cut from and each such lane's own
+  branch, the next integration branch, and one name in each of the two reserved families. A filter using syntax the gate does not
   implement (`!`, `?`, `+`, `[...]`) is refused, not assumed to match;
 - a required command is missing from its job, runs before a gate it must follow, sits behind
   `if:`, or cannot fail the run (`continue-on-error`, `|| true`, `set +e`). Only the two
