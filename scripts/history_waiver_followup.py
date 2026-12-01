@@ -282,6 +282,7 @@ SPACE_STATS = "space/public/data/stats.json"
 # The gates that hold docs/AVAILABILITY.json and docs/HF-PUBLISH-PLAN.json to the tree (D125).
 # Retaking those snapshots needs the network and a pushed commit, which a scratch remote is not.
 SNAPSHOT_GATES = ("check-hf-publish", "check-release-metadata")
+SNAPSHOT_TESTS = ("tests/test_check_release_metadata.py", "tests/test_hf_publish.py", "tests/test_snapshot_freshness.py")
 _MAKE_FAILED = re.compile(r"^make(?:\[\d+\])?: \*\*\* \[[^\]]*?:\d+: ([\w.-]+)\] Error", re.M)
 _PYTEST_SUMMARY = re.compile(r"^=+ (\d[^=]*?) in [\d.]+s(?: \([\d:]+\))? =+$", re.M)
 
@@ -392,23 +393,26 @@ def rehearse_removal(root: Path, *, validate: bool, keep_log: Path | None = None
             stale.returncode == 1 and named == [SPACE_STATS],
         )
         if validate:
+            # The runbook commits before it validates: two gates compare the work tree with HEAD
+            # and read the list of tracked files, and the removal deletes a tracked file.
+            hwc._git(work, "add", "-A")
+            commit = _sh(work, "git", "commit", "-q", "-m", "secret-scan: remove the history waiver; its branch is deleted", env=env)
+            clean = hwc._git(work, "status", "--porcelain").strip() == ""
+            step("commit in the scratch clone", "the tree is clean afterwards", {"exit": commit.returncode, "clean": clean}, commit.returncode == 0 and clean)
             run = _sh(work, "make", "-k", "validate", env=env)
             log = run.stdout + run.stderr
             if keep_log is not None:
                 keep_log.write_text(log)
             summaries = _PYTEST_SUMMARY.findall(run.stdout)
             failed = sorted(set(_MAKE_FAILED.findall(log)))
-            written = sorted(set(line[3:] for line in hwc._git(work, "status", "--porcelain").splitlines()) - set(after_stats))
+            tests_failed = sorted(set(re.findall(r"^FAILED (tests/[\w.]+)::", log, re.M)))
+            written = sorted(line[3:] for line in hwc._git(work, "status", "--porcelain").splitlines())
             step(
-                "make -k validate on the tree the removal leaves",
-                "every gate passes but the two that hold the dated snapshots to the tree; no tracked file is written",
-                {"exit": run.returncode, "pytest": summaries, "targets_failed": failed, "also_changed": written, "log_sha256": _sha256(log)},
-                failed == list(SNAPSHOT_GATES) and bool(summaries) and "failed" not in " ".join(summaries) and not written,
+                "make -k validate on the committed tree the removal leaves",
+                "the only targets that fail are the two snapshot gates and the test suite, and the only test files with a failure are the three that hold the snapshots; no tracked file is written",
+                {"exit": run.returncode, "pytest": summaries, "targets_failed": failed, "test_files_failed": tests_failed, "also_changed": written, "log_sha256": _sha256(log)},
+                failed == sorted((*SNAPSHOT_GATES, "test")) and tests_failed == list(SNAPSHOT_TESTS) and not written,
             )
-            hwc._git(work, "add", "-A")
-            commit = _sh(work, "git", "commit", "-q", "-m", "secret-scan: remove the history waiver; its branch is deleted", env=env)
-            clean = hwc._git(work, "status", "--porcelain").strip() == ""
-            step("commit in the scratch clone", "the tree is clean afterwards", {"exit": commit.returncode, "clean": clean}, commit.returncode == 0 and clean)
     record["steps"] = steps
     record["all_ok"] = all(s["ok"] for s in steps)
     record["validate_ran"] = validate
@@ -569,8 +573,10 @@ def render(report: dict[str, Any]) -> str:  # noqa: C901, PLR0912, PLR0915 - one
             "`docs/AVAILABILITY.json` and `docs/HF-PUBLISH-PLAN.json` both hash that file (D125). The runbook in "
             "`docs/HISTORY-WAIVER-CLEANUP.md` now commits and pushes first, retakes the two snapshots, and "
             "validates after. The rehearsal cannot retake them, since that needs the network and a commit GitHub "
-            "has, so what it holds is that those two gates are the only ones that fail and that they fail for that "
-            "file alone.\n"
+            "has, so what it holds is narrower: after the commit, those two gates and the tests that hold the same "
+            "snapshots are all that fails, and the snapshot check names that file alone. A first rehearsal validated "
+            "before committing and two more things failed, `check-deterministic` and two tests that read the list "
+            "of tracked files, both because the removal deletes a tracked file; that is why step 5 commits first.\n"
         )
         w(
             "Limits. The scratch remote is a local repository, not GitHub: branch protection, the push itself, the "
