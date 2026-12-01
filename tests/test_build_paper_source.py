@@ -189,3 +189,36 @@ def test_the_committed_paper_is_closed_and_its_tables_are_fresh() -> None:
     bps.check_closed(members)
     bps.check_generated_fresh(_REPO, members)
     assert bps.paper_version(_REPO).startswith("paper-v")
+
+
+def _fake_kpsewhich(tmp_path: Path, have: set[str]) -> str:
+    """A stand-in for `kpsewhich`: finds the named files and nothing else."""
+    exe = tmp_path / "kpsewhich"
+    known = " ".join(sorted(have))
+    exe.write_text(f'#!/bin/sh\nfor f in {known}; do [ "$1" = "$f" ] && echo "/tex/$f" && exit 0; done\nexit 1\n')
+    exe.chmod(0o755)
+    return str(exe)
+
+
+def test_a_package_the_tex_installation_lacks_is_named_and_one_the_archive_ships_is_not(tmp_path: Path) -> None:
+    tex = (
+        "\\documentclass{article}\n\\usepackage[T1]{fontenc}\n\\usepackage{lmodern}\n"
+        "\\usepackage{amsmath,amssymb}\n% \\usepackage{commented}\n\\usepackage{local}\n"
+    )
+    members = [br.Member("vernier.tex", tex.encode()), br.Member("local.sty", b"")]
+    full = _fake_kpsewhich(tmp_path, {"fontenc.sty", "lmodern.sty", "amsmath.sty", "amssymb.sty"})
+    assert bps.packages_not_installed(members, kpsewhich=full) == []
+    partial = _fake_kpsewhich(tmp_path, {"fontenc.sty", "amsmath.sty"})
+    assert bps.packages_not_installed(members, kpsewhich=partial) == ["lmodern.sty", "amssymb.sty"]
+
+
+def test_the_second_engine_is_recorded_as_not_run_and_not_as_a_failure_of_the_archive(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    members = [br.Member("vernier.tex", b"\\documentclass{article}\n\\usepackage{lmodern}\n")]
+    monkeypatch.setattr("shutil.which", lambda name: None)
+    assert bps.pdflatex_from_bbl(members) == "not run: pdflatex is not on PATH"
+    monkeypatch.setattr("shutil.which", lambda name: f"/usr/bin/{name}")
+    monkeypatch.setattr(bps, "packages_not_installed", lambda members: ["lmodern.sty"])
+    said = bps.pdflatex_from_bbl(members)
+    assert isinstance(said, str) and said.startswith("not run:") and "lmodern.sty" in said

@@ -11,7 +11,7 @@
         domain-bias distil calibrate probe card validate privacy-gate \
         test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures margin paper paper-tables install-hooks paper-source \
         cluster-posthoc inter-rater-v2 uncertainty \
-        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow ci-runs check-paper-stamp ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish
+        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow ci-runs check-paper-stamp paper-rc check-paper-rc ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish
 
 NOT_YET = @echo "not yet implemented -- see docs/HANDOFF.md for which wave lands this" >&2 && exit 1
 PASS ?= primary
@@ -97,6 +97,12 @@ paper: paper-tables  ## Build paper/vernier.pdf with tectonic (not part of valid
 
 paper-source:  ## Package paper/ as a standalone TeX source archive under paper/dist/ and compile it outside the repository (D112; needs tectonic). Uploads nothing.
 	python3 scripts/build_paper_source.py
+
+paper-rc: paper-source  ## Read the PDF `make paper-source` built at HEAD page by page (stamps, page references, printed digests, fonts, metadata) and write docs/PAPER-RC.{json,md} (D118; needs tectonic and poppler). Tags, deposits and uploads nothing.
+	python3 scripts/paper_release_candidate.py
+
+check-paper-rc:  ## Offline (D118): docs/PAPER-RC.md is the rendering of its .json, and the paper sources at HEAD are still the candidate's, the build stamp aside. Not in validate: a paper edit fails it until the candidate is rebuilt.
+	python3 scripts/paper_release_candidate.py --check
 
 coverage-accounting: ## Offline: docs/COVERAGE-ACCOUNTING.md and data/coverage_accounting.json still equal a fresh run over the committed records.
 	python3 scripts/coverage_accounting.py --check

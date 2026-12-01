@@ -25,6 +25,11 @@ It refuses to package, by default:
 - a compile that leaves an undefined reference or citation, or a horizontal box more than five
   points too wide.
 
+The second engine: where `pdflatex` is installed the archive is compiled again with `refs.bib`
+withheld, so the shipped `.bbl` is what resolves the citations. Where it is not installed, or
+where its TeX installation lacks a package the paper loads, the record says which, and the
+archive is still written: that is a gap in the machine, not a finding about the archive.
+
 Nothing here uploads. No venue is contacted. Deterministic in the same sense as
 `scripts/build_release.py`, whose tar and gzip writers it uses: `tar_sha256` depends only on
 the commit; the gzip bytes also depend on the zlib build.
@@ -194,12 +199,51 @@ def compile_scratch(members: list[br.Member], *, tectonic: str) -> dict[str, byt
     return out
 
 
-def pdflatex_from_bbl(members: list[br.Member]) -> dict[str, Any] | None:
+_USEPACKAGE = re.compile(r"\\usepackage(?:\[[^\]]*\])?\{([^}]+)\}")
+
+
+def packages_not_installed(members: list[br.Member], *, kpsewhich: str | None = None) -> list[str]:
+    """The packages `vernier.tex` loads that the TeX installation on PATH does not hold.
+
+    A TeX Live without, say, `lmodern` cannot say anything about the archive: the failure is
+    the machine's. It is told apart from a failure of the archive here, by asking `kpsewhich`
+    for each package before pdflatex runs, and only for packages the archive does not ship
+    itself. Empty when `kpsewhich` is not installed: then pdflatex runs and its own error
+    stands."""
+    exe = kpsewhich or shutil.which("kpsewhich")
+    if not exe:
+        return []
+    main = next(m for m in members if m.path == f"{MAIN}.tex")
+    shipped = {m.path for m in members}
+    names = [
+        n.strip()
+        for group in _USEPACKAGE.findall(_strip_comments(main.data.decode()))
+        for n in group.split(",")
+    ]
+    missing = []
+    for name in dict.fromkeys(names):
+        if f"{name}.sty" in shipped:
+            continue
+        found = subprocess.run([exe, f"{name}.sty"], capture_output=True, text=True)
+        if found.returncode or not found.stdout.strip():
+            missing.append(f"{name}.sty")
+    return missing
+
+
+def pdflatex_from_bbl(members: list[br.Member]) -> dict[str, Any] | str:
     """Three pdflatex passes over the archive without `refs.bib`: the shipped `.bbl` must be
-    enough. None when pdflatex is not installed."""
+    enough. A string saying why when the check could not run on this machine: pdflatex is not
+    installed, or its TeX installation lacks a package the paper loads. Either is recorded,
+    and neither is a statement about the archive."""
     exe = shutil.which("pdflatex")
     if not exe:
-        return None
+        return "not run: pdflatex is not on PATH"
+    missing = packages_not_installed(members)
+    if missing:
+        return (
+            "not run: the TeX installation pdflatex uses on this machine lacks "
+            + ", ".join(missing)
+        )
     with tempfile.TemporaryDirectory(prefix="vernier-paper-source-") as tmp:
         root = Path(tmp)
         for m in members:
@@ -312,7 +356,7 @@ def build(
     # refs.bib withheld, when one is installed. Its absence is recorded, not hidden.
     second = pdflatex_from_bbl(members)
     pages = log_pages(built["log"].decode(errors="replace"))
-    if second and pages and second["pages"] != pages:
+    if isinstance(second, dict) and pages and second["pages"] != pages:
         raise PaperSourceError(
             f"pdflatex from the shipped .bbl gives {second['pages']} pages, tectonic {pages}"
         )
@@ -336,7 +380,7 @@ def build(
                 "pages": pages, "source_date_epoch": SOURCE_DATE_EPOCH,
                 "engine": version,
             },
-            "pdflatex_from_bbl": second or "not run: pdflatex is not on PATH",
+            "pdflatex_from_bbl": second,
         }
     )
     out.mkdir(parents=True, exist_ok=True)
@@ -409,7 +453,7 @@ def main(argv: list[str] | None = None) -> int:
             result = build(_REPO_ROOT, args.out, allow_dirty=args.allow_dirty, compile_=False)
         else:
             result = build(_REPO_ROOT, args.out, allow_dirty=args.allow_dirty, tectonic=args.tectonic)
-            result = {k: result[k] for k in ("version", "commit", "dirty", "stamp", "archive", "pdf")}
+            result = {k: result[k] for k in ("version", "commit", "dirty", "stamp", "archive", "pdf", "pdflatex_from_bbl")}
     except (PaperSourceError, br.ReleaseError) as exc:
         print(f"build_paper_source: {exc}", file=sys.stderr)
         return 1

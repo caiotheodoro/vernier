@@ -123,6 +123,11 @@ current.
   commit before a release is a stamp-only commit (`make paper-tables`, commit that file
   alone); `make check-paper-stamp` runs first in `make release`. `make paper-source` packages
   `paper/` under the gitignored `paper/dist/` and compiles it outside the repository.
+- **There is a paper release candidate, and it is only a candidate (D118).**
+  `docs/PAPER-RC.md` records the build of the integrated paper that was read page by page:
+  commit, digests, per-page checks, release metadata, bundle digests. `make paper-rc`
+  rebuilds the record; `make check-paper-rc` says whether the paper at HEAD is still the
+  one recorded. Nothing was tagged, deposited or renamed; D116's choice is still open.
 - **The blind-R2 operator package is in** (`docs/R2-RUNBOOK.md`, `docs/R2-RATER-SHEET.md`,
   `docs/R2-INPUTS.sha256`, `make r2-verify-inputs`, `make r2-preflight`, `make
   r2-audit-export`; no decision entry of its own, recorded in D117). No label was created.

@@ -1,0 +1,355 @@
+{
+  "actions_taken": {
+    "deposited": false,
+    "tagged": false,
+    "uploaded": false,
+    "version_renamed": false
+  },
+  "archive": {
+    "bytes": 40322,
+    "file": "vernier-paper-source-paper-v2.1-a2f305807f4e.tar.gz",
+    "prefix": "vernier-paper-source-paper-v2.1-a2f305807f4e",
+    "sha256": "0ccafadeb29e32276c8e1139782d32a370c5b22665e983b6348d03e706cb94ac",
+    "tar_sha256": "4c5f73bab2ec8186349a1d8c59be2679882547bb500727a0593a2a7cf32f70c6"
+  },
+  "archive_files": 28,
+  "candidate": {
+    "card_digest_printed": "d36c0ac5d583d264",
+    "card_verdict": "NOT_VERIFIED",
+    "claims": 18,
+    "commit": "a2f305807f4e24b7b5dfaa1dcc11101a76256425",
+    "commit_date": "2026-11-30T23:32:48Z",
+    "stamp_commit": "88e1e2b9f26d7b62fe9f56ac269c8e0027981c20",
+    "stamp_printed": "88e1e2b9f26d"
+  },
+  "inspection": {
+    "appendix_index": {
+      "A": {
+        "heading_on": 16,
+        "printed": 16
+      },
+      "B": {
+        "heading_on": 18,
+        "printed": 18
+      },
+      "C": {
+        "heading_on": 19,
+        "printed": 19
+      },
+      "D": {
+        "heading_on": 19,
+        "printed": 19
+      },
+      "E": {
+        "heading_on": 20,
+        "printed": 20
+      },
+      "F": {
+        "heading_on": 20,
+        "printed": 20
+      },
+      "G": {
+        "heading_on": 20,
+        "printed": 20
+      }
+    },
+    "captions_found": 23,
+    "pages": [
+      {
+        "captions": [],
+        "characters": 3259,
+        "header": "",
+        "page": 1,
+        "stamped": true
+      },
+      {
+        "captions": [],
+        "characters": 3803,
+        "header": "Introduction",
+        "page": 2,
+        "stamped": true
+      },
+      {
+        "captions": [],
+        "characters": 4019,
+        "header": "Related work",
+        "page": 3,
+        "stamped": true
+      },
+      {
+        "captions": [],
+        "characters": 3886,
+        "header": "Asymmetric judge error against human gold",
+        "page": 4,
+        "stamped": true
+      },
+      {
+        "captions": [
+          "Table 1"
+        ],
+        "characters": 4793,
+        "header": "Asymmetric judge error against human gold",
+        "page": 5,
+        "stamped": true
+      },
+      {
+        "captions": [
+          "Figure 1",
+          "Table 2"
+        ],
+        "characters": 3483,
+        "header": "Asymmetric judge error against human gold",
+        "page": 6,
+        "stamped": true
+      },
+      {
+        "captions": [
+          "Table 3",
+          "Table 4"
+        ],
+        "characters": 4175,
+        "header": "Gold-corrected prevalence and comparative margins",
+        "page": 7,
+        "stamped": true
+      },
+      {
+        "captions": [
+          "Figure 2",
+          "Table 5"
+        ],
+        "characters": 3976,
+        "header": "Gold-corrected prevalence and comparative margins",
+        "page": 8,
+        "stamped": true
+      },
+      {
+        "captions": [
+          "Table 6"
+        ],
+        "characters": 3936,
+        "header": "Worker and factory clustering",
+        "page": 9,
+        "stamped": true
+      },
+      {
+        "captions": [
+          "Figure 3"
+        ],
+        "characters": 3545,
+        "header": "Worker and factory clustering",
+        "page": 10,
+        "stamped": true
+      },
+      {
+        "captions": [
+          "Figure 4",
+          "Table 7"
+        ],
+        "characters": 3500,
+        "header": "Cross-model comparison, prompt stability, and secondary checks",
+        "page": 11,
+        "stamped": true
+      },
+      {
+        "captions": [
+          "Table 8"
+        ],
+        "characters": 4099,
+        "header": "Limitations",
+        "page": 12,
+        "stamped": true
+      },
+      {
+        "captions": [],
+        "characters": 3637,
+        "header": "Limitations",
+        "page": 13,
+        "stamped": true
+      },
+      {
+        "captions": [],
+        "characters": 3944,
+        "header": "Recommendations, ethics, and reproducibility",
+        "page": 14,
+        "stamped": true
+      },
+      {
+        "captions": [],
+        "characters": 1308,
+        "header": "Conclusion",
+        "page": 15,
+        "stamped": true
+      },
+      {
+        "captions": [
+          "Table 9",
+          "Table 10"
+        ],
+        "characters": 2846,
+        "header": "Appendix index",
+        "page": 16,
+        "stamped": true
+      },
+      {
+        "captions": [
+          "Table 11"
+        ],
+        "characters": 3266,
+        "header": "Pre-registration outcomes and protocol deviations",
+        "page": 17,
+        "stamped": true
+      },
+      {
+        "captions": [
+          "Table 12"
+        ],
+        "characters": 2440,
+        "header": "Paired test of net over-calling",
+        "page": 18,
+        "stamped": true
+      },
+      {
+        "captions": [
+          "Table 13",
+          "Table 14"
+        ],
+        "characters": 5141,
+        "header": "Simulated coverage of the gold-corrected intervals",
+        "page": 19,
+        "stamped": true
+      },
+      {
+        "captions": [
+          "Table 15",
+          "Table 16",
+          "Table 17"
+        ],
+        "characters": 4482,
+        "header": "Open-judge prevalences and PPI++ variance decomposition",
+        "page": 20,
+        "stamped": true
+      },
+      {
+        "captions": [
+          "Table 18"
+        ],
+        "characters": 3354,
+        "header": "Provenance of tables, figures, and result files",
+        "page": 21,
+        "stamped": true
+      },
+      {
+        "captions": [
+          "Table 19"
+        ],
+        "characters": 3823,
+        "header": "References",
+        "page": 22,
+        "stamped": true
+      },
+      {
+        "captions": [],
+        "characters": 3169,
+        "header": "References",
+        "page": 23,
+        "stamped": true
+      },
+      {
+        "captions": [],
+        "characters": 2096,
+        "header": "References",
+        "page": 24,
+        "stamped": true
+      }
+    ],
+    "pages_stamped": 24,
+    "problems": [],
+    "provenance_page_entries_checked": 18,
+    "result_file_digests_checked": 17
+  },
+  "pdf": {
+    "authors": "Caio Theodoro, Jo\u00e3o Vitor Basso Sberse, Matheus Theodoro",
+    "bytes": 209146,
+    "creation_date": "2026-11-30T00:00:00Z",
+    "engine": "tectonic 0.15.0",
+    "file": "vernier-paper-source-paper-v2.1-a2f305807f4e.pdf",
+    "font_types": [
+      "Type 1C"
+    ],
+    "fonts": 30,
+    "fonts_embedded": 30,
+    "page_size": "612 x 792 pts (letter)",
+    "pages": 24,
+    "sha256": "840e231c34314c84bc8543ef11201548a89a665155d69f3c945aa2fa2e3c812c",
+    "source_date_epoch": 1795996800,
+    "title": "When a Model Judge Certifies a Dataset: Asymmetric Over-Calling, Worker Clustering, and Unresolved Margins in Egocentric-10K"
+  },
+  "pdflatex_from_bbl": {
+    "engine": "pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian)",
+    "pages": 24
+  },
+  "release_bundles": {
+    "artifacts": [
+      {
+        "bytes": 4029270,
+        "filename": "vernier-source-0.0.0-a2f305807f4e.tar.gz",
+        "n_files": 384,
+        "sha256": "94ff6d8a04709fedf49e1736b6900697d32298add17bd05b9ace121f98189d2b",
+        "tar_sha256": "bcd45a3d6d2f5c9ac910cf9d3f5079ad0b75bd72b4f6b9bf1168682202188da1"
+      },
+      {
+        "bytes": 2260472,
+        "filename": "vernier-hf-dataset-0.0.0-a2f305807f4e.tar.gz",
+        "n_files": 22,
+        "sha256": "6f6557677fa03537fa59785850bca95874a47f81adfd153ccb5520133412f2b5",
+        "tar_sha256": "a0bbd33bd01c6dfcb497750bd35f0f911a66f982670463e28f20067f3f29bde6"
+      },
+      {
+        "bytes": 12012,
+        "filename": "vernier-hf-model-0.0.0-a2f305807f4e.tar.gz",
+        "n_files": 3,
+        "sha256": "bd0fbac8649072903d1ed2b5b6f721bcb3e296387002c423efd992e0946ce7e9",
+        "tar_sha256": "555c04f4130e8fdf7b1a6e96599e771f10657a56158af5fb50d351efcd330fc4"
+      }
+    ],
+    "index_sha256": "e74b2a539d31977b48e3c2f57fa5027aa0e98b2b8b2754160615b6595f77e294",
+    "uploaded": false
+  },
+  "release_metadata": {
+    "check_release_metadata": "pass",
+    "citation_cff": {
+      "authors": [
+        "Caio Theodoro",
+        "Jo\u00e3o Vitor Basso Sberse",
+        "Matheus Theodoro"
+      ],
+      "date_released": "2026-11-30",
+      "doi": "10.5281/zenodo.24481860",
+      "title": "When a Model Judge Certifies a Dataset: Asymmetric Over-Calling, Worker Clustering, and Unresolved Margins in Egocentric-10K",
+      "version": "paper-v2.1"
+    },
+    "version_tag": {
+      "commit": "b08d4fa83c33b95534af2bfad3a230e0f064a9a3",
+      "commits_candidate_is_ahead": 89,
+      "is_ancestor_of_candidate": true,
+      "name": "paper-v2.1",
+      "paper_files_differing_from_tag": [
+        "paper/generated/artifact_sources.tex",
+        "paper/generated/cluster_sensitivity.tex",
+        "paper/generated/ledger.tex",
+        "paper/generated/macros.tex",
+        "paper/generated/margins.tex",
+        "paper/generated/net_overcall.tex",
+        "paper/generated/ppi_coverage.tex",
+        "paper/generated/provenance.tex",
+        "paper/generated/source_digests.tex",
+        "paper/vernier.tex"
+      ]
+    },
+    "zenodo_json": {
+      "publication_date": "2026-11-30",
+      "version": "paper-v2.1"
+    }
+  },
+  "schema": "vernier-paper-rc/1"
+}
