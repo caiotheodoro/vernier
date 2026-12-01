@@ -257,3 +257,17 @@ EPIC-KITCHENS-100 stay unresolved under it too. Overdispersing the unlabelled ju
 the committed design effects lowers coverage further. Still open: four populations are not
 all, and the fourth is not the worst on its side; no corrected interval is offered; gold-frame
 clustering and rater error are outside the simulation.
+
+**The second answer was attacked in turn (D130).** D119 reported that worse populations than
+its fourth exist, from a run it did not commit, and its exact test assumes independent gold
+frames. `data/ppi_coverage_profile_posthoc.json` (`make ppi-coverage-profile`) commits the run:
+coverage along the whole path of Clopper–Pearson bounds that D119's fourth population sits on.
+It falls below D119's minimum in most vendor-arm cells. The largest falls are in populations
+the observed gold rows reject at D119's level; in populations they do not reject the overall
+minimum moves little, though single cells fall further. The split between the two is in the
+file's `summary`. Simulating gold-frame clustering at the committed design effects
+moves coverage little. The exact test behind the Ego4D leads loses both rejections at a common
+design effect given in `summary.exact_first_design_effect_losing_any_rejection`; that is above
+every gold design effect the project has committed, and none is committed for Ego4D. Still
+open: the path is one line through a two-parameter family; rater error; Ego4D's clustering; no
+corrected interval.

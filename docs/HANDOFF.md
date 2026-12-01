@@ -156,6 +156,17 @@ current.
   now rest on a judge-free exact test on the gold frames (`gold_only_exact` in the same
   artifact); the EPIC-KITCHENS-100 leads stay unresolved. The registered follow-up has to show
   coverage in a fewer-errors population, not only near the observed tables.
+- **D130 (2026-12-01): D119's floor was one point on a path.** `data/ppi_coverage_profile_posthoc.json`
+  (`make ppi-coverage-profile`) commits the worse populations D119 only mentioned: coverage
+  along the whole path of Clopper–Pearson bounds its fourth population sits on, with each
+  population marked by how strongly the observed gold rows reject it. It also simulates
+  gold-frame clustering at the committed design effects (little effect) and gives the common
+  design effect at which the exact test behind the Ego4D leads stops rejecting
+  (`summary.exact_first_design_effect_losing_any_rejection`; no design effect is committed for
+  Ego4D). The paper, the README and the generated caveat still print D119's four-population
+  range and do not cite this file; bringing it in through generated macros is for the next
+  paper revision. The registered follow-up has to show coverage along the path, not at four
+  points.
 - **CI runs on `hillclimb/**` pushes without a pull request (D110), and two gates were red in
   the runs observed before integration.** `docs/CI-RUNS.md` has the runs of the worker
   branch. (1) The `history` job refused the fixture blob that only
