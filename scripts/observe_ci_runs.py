@@ -10,7 +10,7 @@ D110):
     python3 scripts/observe_ci_runs.py --all-branches [--branch <name> ...]
     python3 scripts/observe_ci_runs.py --render      # re-render the .md from the committed .json
 
-`--all-branches` (D118) also asks which branches the remote has and, for the head commit of
+`--all-branches` (D126) also asks which branches the remote has and, for the head commit of
 each, whether a run of the workflow exists and how it concluded. A branch whose head has no
 run is a pushed commit nothing validated; the table lists it as such.
 
@@ -156,7 +156,7 @@ def observe(branches: list[str], *, all_branches: bool = False) -> dict[str, Any
         "branches": {branch: observe_branch(branch) for branch in sorted(set(branches))},
     }
     if all_branches:
-        # Optional key: a snapshot without it renders exactly as it did before D118.
+        # Optional key: a snapshot without it renders exactly as it did before D126.
         snapshot["remote_heads"] = observe_heads()
     return snapshot
 

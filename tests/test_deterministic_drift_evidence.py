@@ -1,4 +1,4 @@
-"""The determinism gate measures a drift and keeps it; it never forgives one (docs/DECISIONS.md D118).
+"""The determinism gate measures a drift and keeps it; it never forgives one (docs/DECISIONS.md D126).
 
 The first drift GitHub's runner reported was two digests. These tests pin what the gate now
 adds on a refusal (how many values moved, whether any of them is not a float, the regenerated

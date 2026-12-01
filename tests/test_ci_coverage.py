@@ -205,7 +205,7 @@ def test_a_deleted_job_is_named() -> None:
         ("        if: ${{ !cancelled() }}\n", "        if: ${{ github.ref == 'refs/heads/main' }}\n", "is conditional"),
         ("actions/checkout@11d5960a326750d5838078e36cf38b85af677262", "actions/checkout@v4", "is not pinned to a commit SHA"),
         ("  cancel-in-progress: ${{ github.event_name == 'pull_request' }}\n", "  cancel-in-progress: true\n", "cancels runs for pushed branches"),
-        # D118: a group shared by a branch keeps one pending run and cancels the one before it.
+        # D126: a group shared by a branch keeps one pending run and cancels the one before it.
         ("github.event_name == 'pull_request' && github.ref || github.sha }}", "github.ref }}", "not keyed by `github.sha`"),
     ],
 )
