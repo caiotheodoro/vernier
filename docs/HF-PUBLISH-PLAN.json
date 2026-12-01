@@ -1,5 +1,5 @@
 {
- "built_from_commit": "961f9363ee7143371772aae7099f1429b7d1962b",
+ "built_from_commit": "c4d9dd7c5f66d13c0495c248a69cf159394cd2f1",
  "commits": [
   {
    "add": [
@@ -7,6 +7,7 @@
     "results/cluster_posthoc.json",
     "results/net_overcall_posthoc.json",
     "results/ppi_coverage_posthoc.json",
+    "results/rater_review_sensitivity_posthoc.json",
     "CONTRACTS.md",
     "MEASUREMENT_CARD.json",
     "README.md",
@@ -16,7 +17,7 @@
     "results/margin_exploratory.json",
     "results/wave4_analysis.json"
    ],
-   "commit_message": "republish from 961f9363ee71 (docs/HF-PUBLISH-PLAN.md)",
+   "commit_message": "republish from c4d9dd7c5f66 (docs/HF-PUBLISH-PLAN.md)",
    "delete": [],
    "parent_commit": "31f3fc5d3566a224bbb0f37a98ec9a10af7ba400",
    "repo_id": "caiotheodoro/vernier",
@@ -32,7 +33,7 @@
     "data/stats.json",
     "index.html"
    ],
-   "commit_message": "republish from 961f9363ee71 (docs/HF-PUBLISH-PLAN.md)",
+   "commit_message": "republish from c4d9dd7c5f66 (docs/HF-PUBLISH-PLAN.md)",
    "delete": [
     "assets/index-C-P85JSu.js",
     "assets/index-CxvEzmUg.js",
@@ -46,8 +47,8 @@
   }
  ],
  "credential_present": false,
- "observed_at": "2026-12-01T10:58:38Z",
- "package_digest": "sha256:d2a9c5dbf487252017ab4910d986433f8c95f6bae13995469d4154a001c6d398",
+ "observed_at": "2026-12-01T12:46:50Z",
+ "package_digest": "sha256:957ec6874d9a2f655f2689bc6058a6ec060034a05d8bc4b30681b0d2d53098a3",
  "repo_card_digest": "sha256:d36c0ac5d583d26499b9632da89097898356569e30217c9b1e341b026783fe6b",
  "schema": 2,
  "space_build": {
@@ -63,7 +64,8 @@
      "MEASUREMENT_CARD.POSTHOC.json",
      "results/cluster_posthoc.json",
      "results/net_overcall_posthoc.json",
-     "results/ppi_coverage_posthoc.json"
+     "results/ppi_coverage_posthoc.json",
+     "results/rater_review_sensitivity_posthoc.json"
     ],
     "delete": [],
     "keep": [
@@ -333,6 +335,11 @@
      "sha256": "74aa1f1f89323e2d83788e6252205d5ae505d41d2f894e6c6fd168bdedd7c602",
      "size": 123808
     },
+    "results/rater_review_sensitivity_posthoc.json": {
+     "git_oid": "03af60535b0d533c431339fa3e63d0034c32fb6d",
+     "sha256": "08cf7b6b96007056c800ea5ddf80e1e6d2d89e4a06619b90db44463d956efe03",
+     "size": 30952
+    },
     "results/rung1_distillation.json": {
      "git_oid": "69ec9bdb5dcb6068bb529408e79a013d62ba7051",
      "sha256": "5f810d83d940fb8dc05d61a4f1a1916f00ac559fe09d041c2adbf909607f1702",
@@ -559,8 +566,8 @@
      "size": 3019
     },
     "data/stats.json": {
-     "git_oid": "d8f9acf53ed2259eb63ea34a5f8a712d578a618d",
-     "sha256": "39f8810402a003373632318d86fc6d1de02ee4184a91b889f1b73ae6dc046ea4",
+     "git_oid": "c84be48f5b37c18f09dced9f7bfebe6527af05c6",
+     "sha256": "d379224930ce065486a7e506ccc798fbcaf8483a17604e521fc2c571deacbc7f",
      "size": 41772
     },
     "fonts/GeistMono-Regular.woff2": {
