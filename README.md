@@ -207,7 +207,7 @@ steps that do need a network or a live judge cost, and which results they stand 
 | The second registration: R2-G1, R2-G2, M-V2 (frozen, D100; `docs/PREREG-V2.md.sha256` checks it; the tag `prereg-v2` was not on GitHub when `docs/AVAILABILITY.md` was observed) | `docs/PREREG-V2.md` |
 | The draft that registration was derived from, and the vendor right of reply | `docs/DESIGN-V2.md` |
 | Where the work currently stands | `docs/HANDOFF.md` |
-| What is deposited, tagged, released and served, how far this checkout is from the tag and from `main`, and whether the Hub copies match this repository (dated, generated; `make validate` fails once a repository file it hashed has changed, D118) | `docs/AVAILABILITY.md` |
+| What is deposited, tagged, released and served, how far this checkout is from the tag and from `main`, and whether the Hub copies match this repository (dated, generated; `make validate` fails once a repository file it hashed has changed, D125) | `docs/AVAILABILITY.md` |
 | What publishing this repository to the Hub would add, update and delete, file by file (dated, generated, held to the tree the same way; nothing uploaded) | `docs/HF-PUBLISH-PLAN.md` |
 | The paper, deposited on Zenodo (CC BY 4.0; v2.0 D093/D094, deposit D096) | [10.5281/zenodo.24481860](https://doi.org/10.5281/zenodo.24481860) (v2.0; all versions [10.5281/zenodo.24453956](https://doi.org/10.5281/zenodo.24453956)); source `paper/vernier.tex`, `make paper`, which builds `paper-v2.1` (D100, not deposited) as amended after the tag (D116) |
 | The data, on the Hub (labels, membership, judge output, results; no images) | [`caiotheodoro/vernier`](https://huggingface.co/datasets/caiotheodoro/vernier) |

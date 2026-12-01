@@ -26,7 +26,7 @@ _FILES = (
     "paper/vernier.tex",
     "docs/AVAILABILITY.json",
     "docs/AVAILABILITY.md",
-    # What the snapshot hashed, so the freshness check (D118) has the files to compare.
+    # What the snapshot hashed, so the freshness check (D125) has the files to compare.
     "MEASUREMENT_CARD.json",
     "docs/HF-PUBLISH-PLAN.json",
     "docs/HANDOFF.md",
@@ -257,7 +257,7 @@ def test_render_says_not_determinable_for_a_shallow_clone() -> None:
 
 
 def test_a_hashed_file_changed_since_the_snapshot_fails(root: Path) -> None:
-    """D118: the snapshot must describe the files beside it, not another commit's."""
+    """D125: the snapshot must describe the files beside it, not another commit's."""
     path = root / "space/public/data/stats.json"
     path.write_text(path.read_text() + "\n")
     errors = _errors(root, crm.check_snapshot_freshness)

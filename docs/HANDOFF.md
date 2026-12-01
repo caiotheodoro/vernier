@@ -58,7 +58,7 @@ current.
   was republished in that session. `make check-release-metadata` (in `make validate`) holds
   `CITATION.cff`, `.zenodo.json`, the paper, `README.md`, `llms.txt`, `AGENTS.md` and
   `docs/REPRODUCTION.md` to each other and to that snapshot.
-- **A snapshot must describe this tree, and the gate now checks it (D118).** D117 said the
+- **A snapshot must describe this tree, and the gate now checks it (D125).** D117 said the
   availability snapshot and the Hub publish plan had been retaken on the integrated tree.
   They had not: each still named a commit of the worker branch it came from, and the Space's
   `stats.json` and the list of `paper/` files that differ from the tag had changed since.
@@ -78,7 +78,7 @@ current.
   `make space`, `make hf-plan`, read the plan, then `HF_TOKEN=... make hf-publish`, then
   `make availability`. `make check-hf-publish` (in `make validate`) keeps a manipulation ECE
   out of what would be published, and fails when a staged file no longer has the bytes the
-  committed plan recorded (D118). The manual `hf upload` lines further down this file predate
+  committed plan recorded (D125). The manual `hf upload` lines further down this file predate
   it.
 - **`make distil` reproduces the committed H6 record; the all-label run is a different run
   (D105, D106).** The committed record is on the first-batch gold split. `make distil` now
@@ -142,7 +142,7 @@ current.
   r2-audit-export`; no decision entry of its own, recorded in D117). No label was created.
   Open for the owner: whether handing the rater sheet to the rater is inside PREREG-V2's
   "reads `docs/RUBRIC.md` and nothing else"; the runbook lists two alternatives.
-- **Decisions run D001–D118 as of 2026-11-30 (D097–D118 appended that day).** D103 adds the
+- **Decisions run D001–D125 as of 2026-11-30 (D097–D125 appended that day).** D103 adds the
   post hoc paired test of net over-calling (`data/net_overcall_posthoc.json`,
   `make net-overcall`), D104 the exploratory H6 failure diagnostics, D105 the fresh-clone
   reproduction gate, D106 the release-metadata gate and availability snapshot, and D107
@@ -150,7 +150,7 @@ current.
   privacy/freeze/secret gates and the coverage ledger. D108–D116 are the second wave, one
   entry per branch (uncertainty views, history waiver, CI coverage, build stamp, paper source
   archive, interval coverage, H6 on all labels, Hub publish plan, availability), and D117
-  records their integration and the renumbering. D118 corrects D117's sentence about the two
+  records their integration and the renumbering. D125 corrects D117's sentence about the two
   snapshots and adds the gate that holds them to the tree. The sprint on
   branch `sprint/v21-v30-refinement` appends from D097; `docs/DECISIONS.md` is the count, not
   this line.

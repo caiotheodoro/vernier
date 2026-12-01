@@ -97,7 +97,7 @@ availability`, dated) lists the files uploaded to each tag's GitHub release, whe
 the file Zenodo holds for that version, and how far the checkout is from the version tag.
 Read it before step 2, and re-run it after step 3 (`docs/DECISIONS.md` D116). It is taken on
 a committed tree and names that commit; `make validate` fails once a file it hashed has
-changed (`scripts/snapshot_freshness.py`, D118), so it cannot be carried across a change to
+changed (`scripts/snapshot_freshness.py`, D125), so it cannot be carried across a change to
 the files it compares.
 
 1. `make validate` and `make release` on the commit to be released, with a clean tree. That
@@ -119,7 +119,7 @@ difference file by file.
 | Target | What it does | Network | Writes to the Hub |
 |---|---|---|---|
 | `make hf-plan` | stages `hf/dataset/`, `hf/model/` and reads `space/dist/` plus `space/README.md`; compares each staged file with the Hub's by content; rewrites `docs/HF-PUBLISH-PLAN.json` and its rendering | anonymous GETs | no |
-| `make check-hf-publish` | in `make validate`: the rendering is generated; the staged dataset, the staged model and the committed Space data pass the correction checks; and every file the committed plan staged from tracked sources still has the bytes it recorded (D118) | none | no |
+| `make check-hf-publish` | in `make validate`: the rendering is generated; the staged dataset, the staged model and the committed Space data pass the correction checks; and every file the committed plan staged from tracked sources still has the bytes it recorded (D125) | none | no |
 | `make hf-publish` | builds the plan again and applies it: one commit per repository holding the plan's adds, updates and deletes, then compares again and rewrites the plan | yes | yes, with `HF_TOKEN` |
 
 How a file is compared: the Hub's tree listing gives the git blob id of an ordinary file and

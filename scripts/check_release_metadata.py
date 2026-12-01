@@ -26,7 +26,7 @@ What it holds, and to what:
 7. The snapshot still describes this tree: the commit it names is an ancestor of HEAD, every
    repository file it hashed has the same bytes, the files it lists as differing from the
    version tag are the ones that differ, and no current-state document types a commit count or
-   a snapshot value the snapshot does not hold (`scripts/snapshot_freshness.py`, D118).
+   a snapshot value the snapshot does not hold (`scripts/snapshot_freshness.py`, D125).
 
 What it does not hold: whether the hosts still serve what the snapshot observed. That needs
 the network (`make availability`); of the far side, a snapshot is a dated observation.
@@ -237,7 +237,7 @@ def check_checkout_against_tag(errors: list[str], root: Path) -> None:
 
 
 def check_snapshot_freshness(errors: list[str], root: Path) -> None:
-    """A snapshot of another tree is not evidence about this one (D118)."""
+    """A snapshot of another tree is not evidence about this one (D125)."""
     errors.extend(snapshot_freshness.availability_errors(root))
     errors.extend(snapshot_freshness.prose_errors(root))
 

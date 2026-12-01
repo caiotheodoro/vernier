@@ -1,8 +1,8 @@
-"""Hold the two dated snapshots to the tree that cites them (`docs/DECISIONS.md` D118).
+"""Hold the two dated snapshots to the tree that cites them (`docs/DECISIONS.md` D125).
 
 `docs/AVAILABILITY.json` (`make availability`) and `docs/HF-PUBLISH-PLAN.json` (`make hf-plan`)
 each compare files of this repository with what a host serves, and each names the commit it was
-taken at. Until D118 nothing compared that commit's files with the files beside the snapshot:
+taken at. Until D125 nothing compared that commit's files with the files beside the snapshot:
 D117 said both had been retaken on the merged tree when both still named a commit of the branch
 they came from, and `space/public/data/stats.json` had changed since. The offline gates could
 not see it, because they checked only that each `.md` was the rendering of its `.json`.

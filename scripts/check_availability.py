@@ -16,7 +16,7 @@ release prose agrees with it (`scripts/check_release_metadata.py`).
 
 A snapshot is true at `observed_at` and says nothing about later. Re-run it after a push, a
 deposit or a Hub upload. Of the hosts, a stale snapshot is a dated observation, not an error.
-Of this repository it is an error (D118): `make validate` fails once a file the snapshot hashed
+Of this repository it is an error (D125): `make validate` fails once a file the snapshot hashed
 has changed or HEAD no longer descends from the commit it names
 (`scripts/snapshot_freshness.py`), and the probe refuses a tree with uncommitted changes.
 
@@ -669,7 +669,7 @@ def main(argv: list[str] | None = None) -> int:
     else:
         # The snapshot names HEAD and hashes files of the work tree. With uncommitted changes
         # to tracked files those are two different trees and no commit holds what was compared
-        # (D118). The files the two probes write do not count: this run rewrites two of them
+        # (D125). The files the two probes write do not count: this run rewrites two of them
         # and `make hf-plan`, which the release order runs first, the other two.
         dirty = snapshot_freshness.uncommitted_changes(_ROOT)
         if dirty and not args.allow_uncommitted:

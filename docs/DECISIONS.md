@@ -3859,7 +3859,7 @@ Ten branches were cut from the first integrated branch (D107) and merged into on
 
 ---
 
-## D118 — D117's sentence about the two snapshots was false; both retaken on the integrated tree, and `make validate` now fails when a snapshot no longer describes the tree (2026-11-30 UTC)
+## D125 — D117's sentence about the two snapshots was false; both retaken on the integrated tree, and `make validate` now fails when a snapshot no longer describes the tree (2026-11-30 UTC)
 
 **What was wrong.** D117 says of `docs/AVAILABILITY.{json,md}` and `docs/HF-PUBLISH-PLAN.{json,md}`: "Both were retaken on the merged tree rather than carried over; each names the commit it was taken at, which is an ancestor of the commit that records it." The second half is true and the first is not. At the integrated tip the availability snapshot names commit `0cfb9b8ed715` and the publish plan names `8244e51aca36`. Each is a commit of the worker branch that produced the file (`hillclimb/w2/vernier-availability`, `hillclimb/w2/vernier-space-hf-release`), reached through that branch's merge. Neither file was rewritten after the merges. D117's text is left as written; this entry is the correction.
 

@@ -24,7 +24,7 @@ counterpart is `delete`, except `.gitattributes`, which the Hub manages and the 
 
 `docs/HF-PUBLISH-PLAN.json` is a dated observation, like `docs/AVAILABILITY.json`: true at
 `observed_at` for the commit it names, stale after either side moves. `--check` cannot see the
-Hub move. It does see this side move (D118): it re-stages the dataset and model trees (pure
+Hub move. It does see this side move (D125): it re-stages the dataset and model trees (pure
 Python, no network, no node) and fails unless every staged file has the bytes the committed
 plan recorded, the tracked Space files (`space/README.md`, `space/public/`) likewise, and the
 commit the plan names is an ancestor of HEAD (`scripts/snapshot_freshness.py`). It also checks
@@ -385,7 +385,7 @@ def build_plan(trees: dict[str, Tree]) -> dict[str, Any]:
     checks["stale_figure"] = stale_figure_errors(served, trees)
     for name in ("dataset", "model", "space"):
         targets[name]["check_errors"] = checks[name]
-    # The two probes' own output files aside (D118): `make availability` run before this one
+    # The two probes' own output files aside (D125): `make availability` run before this one
     # would otherwise mark the plan as built from an uncommitted tree.
     dirty = bool(snapshot_freshness.uncommitted_changes(_ROOT))
     return {

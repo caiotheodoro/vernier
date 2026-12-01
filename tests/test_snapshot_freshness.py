@@ -1,4 +1,4 @@
-"""`scripts/snapshot_freshness.py` (D118): a dated snapshot must still describe the tree that
+"""`scripts/snapshot_freshness.py` (D125): a dated snapshot must still describe the tree that
 cites it. Each case builds a scratch root, breaks one thing, and says the gate fails for that
 reason and passes without it. No network anywhere; git runs only inside scratch repositories.
 """
