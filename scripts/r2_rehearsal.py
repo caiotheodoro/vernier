@@ -14,10 +14,22 @@ nothing a session writes is a label. To make the CLI write its audit events at a
 types one fixed sequence of keystrokes for every frame; the records that produces are
 placeholders that say so in their own note field, are the same for every frame, and exist only
 inside a temporary directory that is deleted before this script returns. They are never written
-under this repository's `data/labels/`, never compared with a rater or a judge, and never read
-by an analysis: the registered analysis script is run here once, on an *empty* second-rater
-store, and not again. The record this script writes holds exit codes, check names, statuses and
-counts. It holds no answer field and no frame id, and the script raises rather than write one.
+under this repository's `data/labels/` and never compared with a person's label. The record this
+script writes holds exit codes, check names, statuses and counts. It holds no answer field and
+no frame id, and the script raises rather than write one.
+
+**The analysis order (D135).** The registered analysis script is run on an *empty* second-rater
+store, and then, in the last part of the rehearsal, on two placeholder stores and nothing else:
+`rehearsal-a1` stands where the first rater would and `rehearsal-a2` where the second would. Their
+keystrokes are a function of a hash of the frame id (`pattern_for`), and `rehearsal-a2` differs
+from `rehearsal-a1` on a planted subset, so the frames the analysis must send to adjudication are
+known before it runs. The first rater's real store is never passed to the analysis. That part
+checks when the script withholds, what it writes and when, and that the consensus pass runs on
+the manifest the analysis itself wrote. In its last two runs the scratch copy of the script does
+compare the stored judge output with the placeholders, because that is what the script does once
+adjudication is complete; the report it writes is read for its status fields and the names of
+its keys, then deleted with the scratch directory. No agreement figure, interval or verdict from
+it is kept, printed or true of anything.
 
 **How it is kept honest.** The scratch checkout is a copy of this working tree's tracked and
 untracked-unignored files with its own throwaway git history, so the freeze gate and the
@@ -60,6 +72,10 @@ R1_RATER = "caio"
 ADJUDICATION = "adjudication"
 STAGE_1, STAGE_2 = "V2-R2-153", "V2-EXTRA-117"
 STAND_IN = "V2-ADJUDICATE-153"
+# The analysis-order part: two placeholder raters and nothing else. Never the real first rater.
+A1_RATER, A2_RATER = "rehearsal-a1", "rehearsal-a2"
+PLANT_ONE_IN = 8
+MID_PASS_FRAMES = 60
 PLACEHOLDER_NOTE = "REHEARSAL PLACEHOLDER - typed by scripts/r2_rehearsal.py, not a label"
 PLACEHOLDER_IMAGE = b"\xff\xd8\xff rehearsal placeholder bytes, not a frame"
 # One sequence for every frame. It is not a judgement about anything: no image exists to judge.
@@ -86,6 +102,31 @@ def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def pattern_for(frame_id: str, variant: str) -> tuple[str, str]:
+    """The two keystrokes a pattern session types for a frame: hand count, then y/n.
+
+    A function of a hash of the frame id and of nothing else: no image, no label and no judge
+    output enters it. `planted` differs from `base` on the frames whose hash says so (about one
+    in `PLANT_ONE_IN`), on exactly one of the two answers, and never types the 0-hands/y pair.
+    """
+    digest = hashlib.sha256(f"r2-rehearsal-pattern:{frame_id}".encode()).digest()
+    hands = digest[0] % 3
+    moving = hands > 0 and digest[1] % 2 == 1
+    if variant == "planted" and digest[2] % PLANT_ONE_IN == 0:
+        if hands == 0:
+            hands = 1
+        else:
+            moving = not moving
+    elif variant not in ("base", "planted"):
+        raise ValueError(f"unknown pattern {variant!r}")
+    return str(hands), "y" if moving else "n"
+
+
+def planted_frame_ids(frame_ids: list[str]) -> list[str]:
+    """The frames on which the two patterns differ, worked out without running anything."""
+    return sorted(f for f in frame_ids if pattern_for(f, "base") != pattern_for(f, "planted"))
+
+
 # --- the session driver: runs inside the scratch checkout, one process per session -------------
 
 
@@ -108,6 +149,7 @@ def drive(spec: dict[str, Any]) -> int:
     manifest = Path(argv[argv.index("--frame-manifest") + 1]).resolve()
     clock = {"t": datetime.fromisoformat(spec["clock"]), "mono": 0.0}
     state: dict[str, int] = {"prompts": 0, "fetched": 0, "shown": 0, "label_logs": 0}
+    current: dict[str, str] = {}
     queue: list[str] = ["0", "y"] if spec.get("zero_hands_first") else []
 
     def _now(*_args: object) -> datetime:
@@ -128,11 +170,17 @@ def drive(spec: dict[str, Any]) -> int:
         state["prompts"] += 1
         if queue:
             return queue.pop(0)
+        if spec.get("pattern"):
+            slot = (state["prompts"] - 1) % len(KEYSTROKES)
+            if slot < 2:
+                return pattern_for(current["frame_id"], spec["pattern"])[slot]
+            return KEYSTROKES[slot]
         return KEYSTROKES[(state["prompts"] - 1 - (2 if spec.get("zero_hands_first") else 0)) % len(KEYSTROKES)]
 
     def _fetch(_frame: object) -> bytes:
         if spec.get("fetch_error"):
             raise OSError("rehearsal: the image fetch was made to fail")
+        current["frame_id"] = str(getattr(_frame, "frame_id", ""))
         state["fetched"] += 1
         return PLACEHOLDER_IMAGE
 
@@ -927,6 +975,152 @@ class Rehearsal:
             conflict="C2: the strict audit holds the consensus store to a registered manifest's seeded order",
         )
 
+    # -- the analysis order, on two placeholder stores (D135) --
+
+    def _analysis(self, *flags: str) -> tuple[int, dict[str, Any]]:
+        """`make inter-rater-v2` on the two placeholder raters. The report is read, then removed."""
+        s = self.s
+        path = s.root / "data" / "inter_rater_v2.json"
+        path.unlink(missing_ok=True)
+        variables = {"RATER": A2_RATER, "R1": A1_RATER}
+        if "skipped" in flags:
+            variables["ADJUDICATION_SKIPPED"] = "1"
+        proc = s.make("inter-rater-v2", **variables)
+        report: dict[str, Any] = json.loads(path.read_text()) if path.is_file() else {}
+        path.unlink(missing_ok=True)
+        return proc.returncode, report
+
+    @staticmethod
+    def _gates(report: dict[str, Any]) -> dict[str, Any]:
+        return {key: (report.get(key) or {}).get("status") for key in ("R2_G1", "R2_G2", "M_V2")}
+
+    def _adjudication_manifests(self) -> dict[str, list[dict[str, Any]]]:
+        return {p.name: json.loads(p.read_text()) for p in sorted((self.s.root / "data" / "membership").glob("V2-ADJUDICATE-*.json"))}
+
+    def analysis_order(self) -> None:  # noqa: PLR0915
+        s = self.s
+        # The stand-in consensus store and manifest of the step before are scratch; start clean.
+        shutil.rmtree(s.store(ADJUDICATION), ignore_errors=True)
+        s.manifest(STAND_IN).unlink(missing_ok=True)
+        stage = json.loads(s.manifest(STAGE_1).read_text())
+        ids = [str(f["frame_id"]) for f in stage]
+        planted = planted_frame_ids(ids)
+        by_id = {str(f["frame_id"]): f for f in stage}
+
+        first = s.session(rater=A1_RATER, pattern="base")
+        part = s.session("--stop-after", str(MID_PASS_FRAMES), rater=A2_RATER, pattern="planted")
+        done_by_a2 = {str(r["frame_id"]) for r in json.loads((s.store(A2_RATER) / "primary.json").read_text())}
+        planted_so_far = [f for f in planted if f in done_by_a2]
+        code, report = self._analysis()
+        mid = self._adjudication_manifests()
+        mid_bytes = {name: json.dumps(v, sort_keys=True) for name, v in mid.items()}
+        listed = (report.get("disagreements") or {}).get(STAGE_1, [])
+        self.step(
+            "analysis_before_the_second_rater_has_finished",
+            "Adjudication; docs/PREREG-V2.md: Consensus gold and adjudication (R2-G1 is computed first; it is what identifies the disagreeing frames)",
+            "make inter-rater-v2 computes R2-G1 and then writes the disagreeing frames; before the second rater has finished the manifest nothing has a verdict and nothing identifies a disagreeing frame",
+            {
+                "first_placeholder_rater_records": s.n_records(A1_RATER),
+                "second_placeholder_rater_records": s.n_records(A2_RATER),
+                "planted_differences_among_frames_typed_so_far": len(planted_so_far),
+                "exit": code,
+                "gate_status": self._gates(report),
+                "disagreeing_frames_listed_in_the_report": len(listed),
+                "adjudication_manifests_written": {name: len(v) for name, v in mid.items()},
+            },
+            ("both placeholder sessions ran", first["exit"] == part["exit"] == 0 and s.n_records(A1_RATER) == len(ids) and s.n_records(A2_RATER) == MID_PASS_FRAMES),
+            ("some planted difference is among the frames typed so far, so the check can bite", len(planted_so_far) > 0),
+            ("the analysis exits 0 with R2-G1 not_evaluated and no other gate evaluated", code == 0 and self._gates(report) == {"R2_G1": "not_evaluated", "R2_G2": "not_evaluated", "M_V2": "not_run"}),
+            ("the report lists no disagreeing frame", len(listed) == 0),
+            ("no adjudication manifest is written", mid == {}),
+            conflict="C3: run before the second rater has finished, the analysis already names the disagreeing frames and writes an adjudication manifest",
+        )
+
+        rest = s.session(rater=A2_RATER, pattern="planted")
+        audit_code, statuses, _ = s.audit(A2_RATER)
+        code, report = self._analysis()
+        full = self._adjudication_manifests()
+        records = full.get(f"{STAND_IN}.json", [])
+        written_ids = [str(r.get("frame_id")) for r in records]
+        g2 = report.get("R2_G2") or {}
+        judge_keys = sorted(k for k in g2 if k not in ("status", "consensus"))
+        s.git("add", "data/membership/")
+        frozen_before = (s.root / "docs" / "FROZEN.sha256").read_text()
+        wrote = s.py("check_frozen.py", "--write")
+        frozen_lines = [line.split()[-1] for line in (s.root / "docs" / "FROZEN.sha256").read_text().splitlines() if line not in frozen_before.splitlines()]
+        self.step(
+            "analysis_after_the_first_stage",
+            "Adjudication",
+            "make inter-rater-v2 computes R2-G1, writes the disagreeing frames as data/membership/V2-ADJUDICATE-*.json, and withholds every judge-against-human quantity; the manifests need their own lines in docs/FROZEN.sha256",
+            {
+                "second_placeholder_rater_records": s.n_records(A2_RATER),
+                "audit_exit": audit_code,
+                "audit_not_passing": _not_passing(statuses),
+                "exit": code,
+                "gate_status": self._gates(report),
+                "keys_under_R2_G2": sorted(g2),
+                "planted_differences": len(planted),
+                "adjudication_manifests_written": {name: len(v) for name, v in full.items()},
+                "manifest_differs_from_the_one_written_mid_pass": {name: mid_bytes.get(name) != json.dumps(v, sort_keys=True) for name, v in full.items() if name in mid_bytes},
+                "awaiting_adjudication": (report.get("disagreements") or {}).get("n_awaiting_adjudication"),
+                "write_exit": wrote.returncode,
+                "lines_added_to_FROZEN_sha256": sorted(frozen_lines),
+            },
+            ("the second placeholder pass completes and its strict audit exits 0", rest["exit"] == 0 and s.n_records(A2_RATER) == len(ids) and audit_code == 0),
+            ("the analysis exits 0 with R2-G1 evaluated", code == 0 and self._gates(report)["R2_G1"] == "evaluated"),
+            ("R2-G2 is withheld_pending_adjudication and carries no judge-against-placeholder table", g2.get("status") == "withheld_pending_adjudication" and judge_keys == []),
+            ("M-V2 is not evaluated: nobody labelled the extension", self._gates(report)["M_V2"] != "evaluated"),
+            ("one manifest is written, for the first stage only", sorted(full) == [f"{STAND_IN}.json"]),
+            ("its frames are exactly the planted differences, each once", sorted(written_ids) == planted and len(planted) > 0),
+            ("every record in it is the registered manifest's record for that frame: identity, no answer", all(by_id.get(str(r.get("frame_id"))) == r for r in records) and not _answer_keys(records)),
+            ("check_frozen.py --write adds a line for the adjudication manifest", wrote.returncode == 0 and f"data/membership/{STAND_IN}.json" in frozen_lines),
+        )
+
+        sealed_manifest = s.manifest(STAND_IN).read_bytes()
+        some = s.session("--stop-after", "2", rater=ADJUDICATION, stem=STAND_IN, pattern="base")
+        code_part, report_part = self._analysis()
+        g2_part = report_part.get("R2_G2") or {}
+        waiting_part = (report_part.get("disagreements") or {}).get("n_awaiting_adjudication")
+        s.save("analysis-order-adjudication-partial", ADJUDICATION)
+        code_skip, report_skip = self._analysis("skipped")
+        g2_skip = report_skip.get("R2_G2") or {}
+        rest_adj = s.session(rater=ADJUDICATION, stem=STAND_IN, pattern="base")
+        code_done, report_done = self._analysis()
+        g2_done = report_done.get("R2_G2") or {}
+        consensus_sessions = [some, rest_adj]
+        self.step(
+            "consensus_pass_on_the_manifest_the_analysis_wrote",
+            "Adjudication; docs/PREREG-V2.md: Consensus gold and adjudication",
+            "the consensus pass runs through the same CLI on the manifest the analysis wrote; every judge-against-human quantity stays withheld until adjudication is complete or declared skipped",
+            {
+                "cli_exit": [some["exit"], rest_adj["exit"]],
+                "consensus_placeholder_records": s.n_records(ADJUDICATION),
+                "partial": {"exit": code_part, "gate_status": self._gates(report_part), "awaiting_adjudication": waiting_part, "keys_under_R2_G2": sorted(g2_part)},
+                "declared_skipped_while_partial": {
+                    "exit": code_skip,
+                    "gate_status": self._gates(report_skip),
+                    "against_consensus_status": (g2_skip.get("against_consensus") or {}).get("status"),
+                },
+                "complete": {
+                    "exit": code_done,
+                    "gate_status": self._gates(report_done),
+                    "awaiting_adjudication": (report_done.get("disagreements") or {}).get("n_awaiting_adjudication"),
+                    "tables_present_under_R2_G2": sorted(k for k in g2_done if k.startswith(("against_", "exact_"))),
+                    "disagreement_manifests_written": len(report_done.get("disagreement_manifests_written") or []),
+                },
+                "sessions_touching_a_path_outside_their_manifest_and_own_store": sum(1 for x in consensus_sessions if x.get("outside_own_store_and_manifest")),
+            },
+            ("the consensus sessions run on the analysis-written manifest and the pass completes", some["exit"] == rest_adj["exit"] == 0 and s.n_records(ADJUDICATION) == len(planted)),
+            ("no consensus session opened either rater's store, the analysis report or a judges module", not any(x.get("outside_own_store_and_manifest") or x.get("judges_imported") for x in consensus_sessions)),
+            ("with adjudication partial, R2-G2 stays withheld, with no judge table, and the count awaiting falls by the records written", code_part == 0 and g2_part.get("status") == "withheld_pending_adjudication" and sorted(g2_part) == ["consensus", "status"] and waiting_part == len(planted) - 2),
+            ("declared skipped, R2-G2 is evaluated with the consensus table not_evaluated", code_skip == 0 and g2_skip.get("status") == "evaluated" and (g2_skip.get("against_consensus") or {}).get("status") == "not_evaluated"),
+            ("with adjudication complete, R2-G2 is evaluated and nothing awaits", code_done == 0 and g2_done.get("status") == "evaluated" and (report_done.get("disagreements") or {}).get("n_awaiting_adjudication") == 0),
+            ("the analysis left the adjudication manifest's bytes as they were when the pass began", s.manifest(STAND_IN).read_bytes() == sealed_manifest),
+            ("M-V2 is never evaluated: nobody labelled the extension", all(self._gates(r)["M_V2"] != "evaluated" for r in (report_part, report_skip, report_done))),
+        )
+        for rater in (A1_RATER, A2_RATER, ADJUDICATION):
+            shutil.rmtree(s.store(rater), ignore_errors=True)
+
 
 def _counts(kinds: list[str]) -> dict[str, int]:
     return {kind: kinds.count(kind) for kind in sorted(set(kinds))}
@@ -960,6 +1154,7 @@ def rehearse(scratch_parent: Path | None = None) -> dict[str, Any]:
         run.retest()
         run.extension()
         run.consensus_pass_mechanics()
+        run.analysis_order()
         typed = [x for x in scratch.sessions if x.get("prompts")]
         placeholder = {
             "sessions_run": len(scratch.sessions),
@@ -980,6 +1175,14 @@ def rehearse(scratch_parent: Path | None = None) -> dict[str, Any]:
             "fetch and clock. No person answered, no image was read, and every record a session wrote was a "
             "placeholder that was deleted with the scratch directory. Nothing here is a label, an agreement "
             "figure, or evidence about any frame, rater or judge."
+        ),
+        "analysis_order": (
+            "The registered analysis was run on an empty second-rater store, and then on two placeholder stores "
+            "whose keystrokes are a function of a hash of the frame id, the second differing from the first on a "
+            "planted subset. The first rater's real labels were never passed to it. Its last runs compare stored "
+            "judge output with those placeholders inside the scratch checkout, because that is what the script "
+            "does once adjudication is complete; only status fields, key names and counts of placeholder records "
+            "were kept, and the reports were deleted with the scratch directory."
         ),
         "tooling_sha256": {name: _sha256(_ROOT / name) for name in TOOLING},
         "placeholder": placeholder,
@@ -1015,8 +1218,7 @@ def render_md(record: dict[str, Any]) -> str:
         "`make check-r2-rehearsal` and `tests/test_r2_rehearsal.py` fail if either file is not what a run writes.",
         "",
         "**This is not a labelling pass and holds no result.** " + record["what_this_is"],
-        "No second-rater label exists. The registered analysis was run once, on an empty second-rater store,",
-        "and reported no verdict.",
+        "No second-rater label exists. " + record["analysis_order"],
         "",
         "## What ran",
         "",
@@ -1049,8 +1251,9 @@ def render_md(record: dict[str, Any]) -> str:
         "- That a person can use the tool: nobody read a prompt, and the first real frame is still the first time a person answers one.",
         "- That images resolve or display: the fetch and the viewer were replaced. `make r2-preflight IMAGES=1` on the rater's machine checks the fetch; nothing checks the display.",
         "- That the rater is blind outside the tool, that the clock is right, or that the id names one person.",
-        "- Anything about agreement, the rubric, or a judge. No answer was compared with anything.",
-        "- Adjudication on real disagreements: the consensus step ran on a stand-in manifest of evenly spaced frames, because the real one is written by an analysis that needs second-rater labels.",
+        "- Anything about agreement, the rubric, or a judge. No answer a person gave was compared with anything, and no figure the analysis computed from placeholders was kept.",
+        "- Adjudication on real disagreements: the consensus pass ran once on a stand-in manifest of evenly spaced frames and once on the manifest the analysis wrote from planted placeholder differences. Neither is a set of frames two people disagreed on, and nobody adjudicated anything.",
+        "- That the analysis computes the right numbers. The analysis-order steps check when it withholds and what it writes; `tests/test_inter_rater_v2.py` is where its arithmetic is tested.",
         "- The tooling's behaviour on another commit. `tooling_sha256` in the JSON names the bytes this describes.",
         "",
     ]

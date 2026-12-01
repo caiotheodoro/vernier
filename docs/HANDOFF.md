@@ -216,6 +216,12 @@ current.
   r2-audit-export`; no decision entry of its own, recorded in D117). No label was created.
   Open for the owner: whether handing the rater sheet to the rater is inside PREREG-V2's
   "reads `docs/RUBRIC.md` and nothing else"; the runbook lists two alternatives.
+- **The rehearsal now reaches the analysis (D135).** `make r2-rehearsal` runs
+  `make inter-rater-v2` on two placeholder stores in the scratch checkout, never on the first
+  rater's, and the consensus pass on the manifest that run writes. The registered order held
+  there. One more conflict is open for the owner beside C1 and C2: C3, the analysis run before
+  the second rater has finished already lists the differing frames and writes an adjudication
+  manifest (`docs/R2-RUNBOOK.md`, "Conflicts the rehearsal found"). No label was created.
 - **Decisions run D001–D130 as of 2026-12-01 (D097–D125 appended 2026-11-30, D126–D130 the day after).** D126 keeps a determinism drift on GitHub's runner as measured evidence, D127 regenerates the probe's prediction files from committed, pinned DINOv2 features (`data/dinov2_features_frozen.json`) and makes a fresh extraction a separate numeric check in CI, and D128 records the integration of the ten third-wave branches. D129 records that GitHub's runner did not return the two prediction files byte for byte even from the committed features (last-digit differences in the confidences, classes identical); the two files left the byte gate for an offline numeric replay, classes exactly and confidences within 1e-9. `FEATURE_ABS_TOL` and `PROBA_ABS_TOL` in `scripts/check_dinov2_reextraction.py` were provisional; D130 resets both from the runner reports committed under `docs/observations/dinov2-reextraction/`, with `tests/test_dinov2_tolerances.py` holding each tolerance to those files, and records what `scripts/dinov2_kernel_experiment.py` found about the cause. D103 adds the
   post hoc paired test of net over-calling (`data/net_overcall_posthoc.json`,
   `make net-overcall`), D104 the exploratory H6 failure diagnostics, D105 the fresh-clone
@@ -259,7 +265,7 @@ current.
    or give the amended paper on this branch its own version name, date and tag and deposit
    that. Depositing this branch's build under the existing tag's name would put two different
    documents behind one version.
-4. **When the second rater is done:** `make check-label-rules`, then `make inter-rater-v2`
+4. **When the second rater is done, and not before (C3, D135):** `make check-label-rules`, then `make inter-rater-v2`
    (`scripts/inter_rater_v2.py`, added in the same sprint as this header; confirm it is
    committed before relying on the target), then a decision entry with the R2-G1, R2-G2 and,
    if step 2 ran, M-V2 verdicts in the wording `docs/PREREG-V2.md` fixes.

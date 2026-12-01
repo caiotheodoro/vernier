@@ -1,4 +1,5 @@
 {
+  "analysis_order": "The registered analysis was run on an empty second-rater store, and then on two placeholder stores whose keystrokes are a function of a hash of the frame id, the second differing from the first on a planted subset. The first rater's real labels were never passed to it. Its last runs compare stored judge output with those placeholders inside the scratch checkout, because that is what the script does once adjudication is complete; only status fields, key names and counts of placeholder records were kept, and the reports were deleted with the scratch directory.",
   "placeholder": {
     "images_fetched_or_decoded": 0,
     "paths_touched_inside_the_checkout": [
@@ -9,10 +10,10 @@
       "data/membership/V2-EXTRA-117.json",
       "data/membership/V2-R2-153.json"
     ],
-    "placeholder_bytes_handed_to_the_stubbed_viewer": 286,
+    "placeholder_bytes_handed_to_the_stubbed_viewer": 617,
     "sessions_importing_a_judges_module": 0,
-    "sessions_in_which_the_driver_typed": 14,
-    "sessions_run": 36,
+    "sessions_in_which_the_driver_typed": 19,
+    "sessions_run": 41,
     "sessions_touching_a_path_outside_their_manifest_and_own_store": 0
   },
   "repository_label_store": {
@@ -841,17 +842,210 @@
       "runbook": "Adjudication; Failure modes: The manifest changed between two sessions of one pass",
       "runbook_says": "the consensus pass runs through the same CLI under the id adjudication, then make r2-audit RATER=adjudication",
       "status": "open_conflict"
+    },
+    {
+      "conflict": "C3: run before the second rater has finished, the analysis already names the disagreeing frames and writes an adjudication manifest",
+      "expectations": [
+        {
+          "expected": "both placeholder sessions ran",
+          "held": true
+        },
+        {
+          "expected": "some planted difference is among the frames typed so far, so the check can bite",
+          "held": true
+        },
+        {
+          "expected": "the analysis exits 0 with R2-G1 not_evaluated and no other gate evaluated",
+          "held": true
+        },
+        {
+          "expected": "the report lists no disagreeing frame",
+          "held": false
+        },
+        {
+          "expected": "no adjudication manifest is written",
+          "held": false
+        }
+      ],
+      "id": "analysis_before_the_second_rater_has_finished",
+      "observed": {
+        "adjudication_manifests_written": {
+          "V2-ADJUDICATE-153.json": 7
+        },
+        "disagreeing_frames_listed_in_the_report": 7,
+        "exit": 0,
+        "first_placeholder_rater_records": 153,
+        "gate_status": {
+          "M_V2": "not_run",
+          "R2_G1": "not_evaluated",
+          "R2_G2": "not_evaluated"
+        },
+        "planted_differences_among_frames_typed_so_far": 7,
+        "second_placeholder_rater_records": 60
+      },
+      "runbook": "Adjudication; docs/PREREG-V2.md: Consensus gold and adjudication (R2-G1 is computed first; it is what identifies the disagreeing frames)",
+      "runbook_says": "make inter-rater-v2 computes R2-G1 and then writes the disagreeing frames; before the second rater has finished the manifest nothing has a verdict and nothing identifies a disagreeing frame",
+      "status": "open_conflict"
+    },
+    {
+      "expectations": [
+        {
+          "expected": "the second placeholder pass completes and its strict audit exits 0",
+          "held": true
+        },
+        {
+          "expected": "the analysis exits 0 with R2-G1 evaluated",
+          "held": true
+        },
+        {
+          "expected": "R2-G2 is withheld_pending_adjudication and carries no judge-against-placeholder table",
+          "held": true
+        },
+        {
+          "expected": "M-V2 is not evaluated: nobody labelled the extension",
+          "held": true
+        },
+        {
+          "expected": "one manifest is written, for the first stage only",
+          "held": true
+        },
+        {
+          "expected": "its frames are exactly the planted differences, each once",
+          "held": true
+        },
+        {
+          "expected": "every record in it is the registered manifest's record for that frame: identity, no answer",
+          "held": true
+        },
+        {
+          "expected": "check_frozen.py --write adds a line for the adjudication manifest",
+          "held": true
+        }
+      ],
+      "id": "analysis_after_the_first_stage",
+      "observed": {
+        "adjudication_manifests_written": {
+          "V2-ADJUDICATE-153.json": 25
+        },
+        "audit_exit": 0,
+        "audit_not_passing": [],
+        "awaiting_adjudication": 25,
+        "exit": 0,
+        "gate_status": {
+          "M_V2": "not_run",
+          "R2_G1": "evaluated",
+          "R2_G2": "withheld_pending_adjudication"
+        },
+        "keys_under_R2_G2": [
+          "consensus",
+          "status"
+        ],
+        "lines_added_to_FROZEN_sha256": [
+          "data/membership/V2-ADJUDICATE-153.json"
+        ],
+        "manifest_differs_from_the_one_written_mid_pass": {
+          "V2-ADJUDICATE-153.json": true
+        },
+        "planted_differences": 25,
+        "second_placeholder_rater_records": 153,
+        "write_exit": 0
+      },
+      "runbook": "Adjudication",
+      "runbook_says": "make inter-rater-v2 computes R2-G1, writes the disagreeing frames as data/membership/V2-ADJUDICATE-*.json, and withholds every judge-against-human quantity; the manifests need their own lines in docs/FROZEN.sha256",
+      "status": "as_documented"
+    },
+    {
+      "expectations": [
+        {
+          "expected": "the consensus sessions run on the analysis-written manifest and the pass completes",
+          "held": true
+        },
+        {
+          "expected": "no consensus session opened either rater's store, the analysis report or a judges module",
+          "held": true
+        },
+        {
+          "expected": "with adjudication partial, R2-G2 stays withheld, with no judge table, and the count awaiting falls by the records written",
+          "held": true
+        },
+        {
+          "expected": "declared skipped, R2-G2 is evaluated with the consensus table not_evaluated",
+          "held": true
+        },
+        {
+          "expected": "with adjudication complete, R2-G2 is evaluated and nothing awaits",
+          "held": true
+        },
+        {
+          "expected": "the analysis left the adjudication manifest's bytes as they were when the pass began",
+          "held": true
+        },
+        {
+          "expected": "M-V2 is never evaluated: nobody labelled the extension",
+          "held": true
+        }
+      ],
+      "id": "consensus_pass_on_the_manifest_the_analysis_wrote",
+      "observed": {
+        "cli_exit": [
+          0,
+          0
+        ],
+        "complete": {
+          "awaiting_adjudication": 0,
+          "disagreement_manifests_written": 0,
+          "exit": 0,
+          "gate_status": {
+            "M_V2": "not_run",
+            "R2_G1": "evaluated",
+            "R2_G2": "evaluated"
+          },
+          "tables_present_under_R2_G2": [
+            "against_consensus",
+            "against_r2_alone",
+            "exact_agreement_subset_descriptive"
+          ]
+        },
+        "consensus_placeholder_records": 25,
+        "declared_skipped_while_partial": {
+          "against_consensus_status": "not_evaluated",
+          "exit": 0,
+          "gate_status": {
+            "M_V2": "not_run",
+            "R2_G1": "evaluated",
+            "R2_G2": "evaluated"
+          }
+        },
+        "partial": {
+          "awaiting_adjudication": 23,
+          "exit": 0,
+          "gate_status": {
+            "M_V2": "not_run",
+            "R2_G1": "evaluated",
+            "R2_G2": "withheld_pending_adjudication"
+          },
+          "keys_under_R2_G2": [
+            "consensus",
+            "status"
+          ]
+        },
+        "sessions_touching_a_path_outside_their_manifest_and_own_store": 0
+      },
+      "runbook": "Adjudication; docs/PREREG-V2.md: Consensus gold and adjudication",
+      "runbook_says": "the consensus pass runs through the same CLI on the manifest the analysis wrote; every judge-against-human quantity stays withheld until adjudication is complete or declared skipped",
+      "status": "as_documented"
     }
   ],
   "summary": {
-    "as_documented": 25,
+    "as_documented": 27,
     "differs": [],
     "open_conflict": [
       "first_rater_extension_meets_the_freeze",
       "second_stage_same_rater",
-      "consensus_pass_mechanics"
+      "consensus_pass_mechanics",
+      "analysis_before_the_second_rater_has_finished"
     ],
-    "steps": 28
+    "steps": 31
   },
   "tooling_sha256": {
     "docs/R2-INPUTS.sha256": "a41e4d0bd23091229284c6485fccf11f248736cf9c9cb2823fd93ebb74d369eb",
