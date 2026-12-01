@@ -444,8 +444,8 @@ verdict's path.
 
 | File | Stands beside | Written by | Decision | SHA-256 |
 |---|---|---|---|---|
-| `MEASUREMENT_CARD.POSTHOC.json` | `MEASUREMENT_CARD.json` | `scripts/emit_posthoc_companion.py` | D147 | `00656080ac968e4846f7c9aea845f29748db987e4c897eebe4de040ebb615bca` |
-| `space/public/data/posthoc_caveats.json` | `space/public/data/stats.json` | `scripts/emit_posthoc_companion.py` | D147 | `9ec0100d0f445b2da379116e389a98b054fa01fbbff48600c3385e1d0cf19440` |
+| `MEASUREMENT_CARD.POSTHOC.json` | `MEASUREMENT_CARD.json` | `scripts/emit_posthoc_companion.py` | D147 | `65103dab557a964b6b422732ea15cc188fcb6b139cdb44f3d6899d922438261b` |
+| `space/public/data/posthoc_caveats.json` | `space/public/data/stats.json` | `scripts/emit_posthoc_companion.py` | D147 | `7dd7b4c827f7002cabe1f0e1e09a727e8ba36fb61b0a7cc28e5634be7cc9233c` |
 
 ## Findings
 

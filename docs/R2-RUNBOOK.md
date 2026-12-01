@@ -274,7 +274,7 @@ estimator changed: what a complete run computes and writes is what it computed a
 before, apart from the descriptive table over all 270 frames, which is now computed only when
 all 270 are dual-labelled.
 
-What it does not do. It does not make an early run a step of this order of work, it does not
+What it does not do. It does not turn an early run into a step of this order of work, it does not
 require the audit, and it cannot stop a person from opening two stores and comparing them by
 hand. The count of frames each rater has labelled is still reported mid-pass.
 
