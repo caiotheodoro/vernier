@@ -1,5 +1,5 @@
 {
- "built_from_commit": "b9dbd4353dbf42f7815646cdeb5183dc9f45fef6",
+ "built_from_commit": "4aec94cdef57047c5ff990e69a6608bdf31cbd70",
  "commits": [
   {
    "add": [
@@ -15,7 +15,7 @@
     "results/margin_exploratory.json",
     "results/wave4_analysis.json"
    ],
-   "commit_message": "republish from b9dbd4353dbf (docs/HF-PUBLISH-PLAN.md)",
+   "commit_message": "republish from 4aec94cdef57 (docs/HF-PUBLISH-PLAN.md)",
    "delete": [],
    "parent_commit": "31f3fc5d3566a224bbb0f37a98ec9a10af7ba400",
    "repo_id": "caiotheodoro/vernier",
@@ -30,7 +30,7 @@
     "data/stats.json",
     "index.html"
    ],
-   "commit_message": "republish from b9dbd4353dbf (docs/HF-PUBLISH-PLAN.md)",
+   "commit_message": "republish from 4aec94cdef57 (docs/HF-PUBLISH-PLAN.md)",
    "delete": [
     "assets/index-C-P85JSu.js",
     "assets/index-CxvEzmUg.js",
@@ -44,8 +44,8 @@
   }
  ],
  "credential_present": false,
- "observed_at": "2026-11-30T23:56:10Z",
- "package_digest": "sha256:d9a895e923166e875ae80cd29c0cf086dce4ed4e207dce8a055737d206dcffe3",
+ "observed_at": "2026-12-01T00:48:26Z",
+ "package_digest": "sha256:bd6a0ce553df42c111ecab78c5ea2552ec0b55e1baa537da3be134d84ebae5b6",
  "repo_card_digest": "sha256:d36c0ac5d583d26499b9632da89097898356569e30217c9b1e341b026783fe6b",
  "schema": 2,
  "space_build": {
@@ -321,9 +321,9 @@
      "size": 12577
     },
     "results/ppi_coverage_posthoc.json": {
-     "git_oid": "13888de2c4d952c42ce30ed21623c8065e037ab6",
-     "sha256": "1785448bd6f55ed6fd4cd39e3cc242f97dfb64f8c672068fd3e57e46cdb2ecf2",
-     "size": 60277
+     "git_oid": "84f6106dd8c6328daf21770a0d63936cfd52cec1",
+     "sha256": "74aa1f1f89323e2d83788e6252205d5ae505d41d2f894e6c6fd168bdedd7c602",
+     "size": 123808
     },
     "results/rung1_distillation.json": {
      "git_oid": "69ec9bdb5dcb6068bb529408e79a013d62ba7051",
@@ -545,9 +545,9 @@
      "size": 229397
     },
     "data/stats.json": {
-     "git_oid": "c81d6e46e503f64ef415408e37013dc35620d9d4",
-     "sha256": "819ce5e17d0bf161a74be10a3ee25f11055fb4d00d8b0a0b7dcd59a4df12a9b3",
-     "size": 41771
+     "git_oid": "484ab84b58c901c1601c3e3a95a73063810710f0",
+     "sha256": "e2b5d4b143a9cb14f43824c96d291728010163d5f2e18908c66f212bfad4ea63",
+     "size": 41772
     },
     "fonts/GeistMono-Regular.woff2": {
      "git_oid": "f76e55319e5a8c3b4aa663894943cee68cb1f8a2",
