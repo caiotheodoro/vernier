@@ -24,6 +24,8 @@ emitted alongside every figure precisely so the number can be read rather than j
 Usage:
     python3 scripts/h2_design_effect.py --sample S10k-U --n 20     # smoke, the default
     python3 scripts/h2_design_effect.py --sample S10k-U --n 10000  # only on an explicit call
+    python3 scripts/h2_design_effect.py --replay --sample S10k-U --n 10000 \
+        --out data/h2_design_effect.S10k-U.json                    # offline, no judge call
 """
 
 from __future__ import annotations
@@ -244,6 +246,57 @@ def _judge_all(
     return responses
 
 
+def load_membership(sample: str) -> list[FrameRef]:
+    """The drawn sample as committed under `data/membership/` (frozen, `docs/FROZEN.sha256`)."""
+    path = Path("data/membership") / f"{sample}.json"
+    return [FrameRef.model_validate(record) for record in json.loads(path.read_text())]
+
+
+def build_result(
+    sample: str, frames: list[FrameRef], responses: list[JudgeResponse], *, B: int
+) -> dict[str, Any]:
+    """The H2 record for one arm, from the frames drawn and the judge's responses to them.
+
+    The live run and `--replay` both end here, so the replay recomputes the registered verdict
+    with the code that produced it and nothing else.
+    """
+    by_id = {f.frame_id: f for f in frames}
+    outcomes, kept = outcomes_from_responses(responses)
+    # Cluster ids are aligned to `kept`, not to `frames`: a refused response drops its frame
+    # from every task, and a misaligned cluster id would attribute an outcome to the wrong
+    # worker -- silently, and in the direction that changes the answer.
+    cluster_ids = [str(by_id[fid].worker_id) for fid in kept]
+
+    result: dict[str, Any] = {
+        "sample": sample,
+        "prompt_variant": "P0a",
+        "n_frames_drawn": len(frames),
+        "n_responses": len(responses),
+        "n_ok": len(kept),
+        # Absence is explicit (CONTRACTS.md rule 2): a frame whose video could not be decoded
+        # is excluded from every denominator here, with its reason kept verbatim in the jsonl.
+        "n_extraction_failed": sum(
+            1 for r in responses if r.judge_rev == "extraction-failed"
+        ),
+        "n_excluded_other": sum(
+            1 for r in responses if r.status != "ok" and r.judge_rev != "extraction-failed"
+        ),
+        "B": B,
+        "seed": CLUSTER_BOOTSTRAP_SEED,
+        "cluster_by": "worker_id",
+        "clusters": cluster_size_summary(cluster_ids),
+        "h2_threshold": H2_THRESHOLD,
+        "tasks": design_effects(outcomes, cluster_ids, B=B, seed=CLUSTER_BOOTSTRAP_SEED),
+    }
+    effects = [t["design_effect"] for t in result["tasks"].values() if t["design_effect"] is not None]
+    # H2 is a claim about the design effect being >= 2. Recorded as computed, whichever way it
+    # lands -- AGENTS.md rule 1: a result is reported, not investigated until it goes away.
+    result["h2_holds"] = bool(effects) and all(e >= H2_THRESHOLD for e in effects)
+    result["design_effect_min"] = min(effects) if effects else None
+    result["design_effect_max"] = max(effects) if effects else None
+    return result
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sample", default="S10k-U", choices=["S10k-U", "S10k-S"])
@@ -264,52 +317,36 @@ def main(argv: list[str] | None = None) -> int:
         help="concurrent extract+judge workers. Frame extraction, not the judge, is the "
         "bottleneck (smoke: 5.2s vs 1.2s per frame) and it is network-bound.",
     )
+    parser.add_argument(
+        "--replay",
+        action="store_true",
+        help="offline: recompute the record from the committed membership file and the committed "
+        "responses next to --out, with no draw and no judge call. `make check-deterministic "
+        "SLOW=1` runs this for both arms and compares the bytes with the committed records.",
+    )
     args = parser.parse_args(argv)
 
-    from vernier.sampling.draw import draw_sample
+    if args.replay:
+        # No draw, no judge, no network: the frozen membership file and the committed responses.
+        frames = load_membership(args.sample)[: args.n]
+        responses_path = args.out.with_suffix(f".{args.sample}.responses.jsonl")
+        if not responses_path.is_file():
+            parser.error(f"--replay needs the committed responses at {responses_path}")
+        from judge_responses_io import read_responses
 
-    frames = draw_sample(args.sample)[: args.n]
-    by_id = {f.frame_id: f for f in frames}
-    print(f"{args.sample}: {len(frames)} frames, {len({f.worker_id for f in frames})} workers", flush=True)
+        responses = read_responses(responses_path)
+        print(f"{args.sample}: replaying {len(responses)} committed responses, no judge call", flush=True)
+    else:
+        from vernier.sampling.draw import draw_sample
 
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    responses_path = args.out.with_suffix(f".{args.sample}.responses.jsonl")
-    responses = _judge_all(frames, responses_path, max_workers=args.max_workers)
+        frames = draw_sample(args.sample)[: args.n]
+        print(f"{args.sample}: {len(frames)} frames, {len({f.worker_id for f in frames})} workers", flush=True)
 
-    outcomes, kept = outcomes_from_responses(responses)
-    # Cluster ids are aligned to `kept`, not to `frames`: a refused response drops its frame
-    # from every task, and a misaligned cluster id would attribute an outcome to the wrong
-    # worker -- silently, and in the direction that changes the answer.
-    cluster_ids = [str(by_id[fid].worker_id) for fid in kept]
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        responses_path = args.out.with_suffix(f".{args.sample}.responses.jsonl")
+        responses = _judge_all(frames, responses_path, max_workers=args.max_workers)
 
-    result: dict[str, Any] = {
-        "sample": args.sample,
-        "prompt_variant": "P0a",
-        "n_frames_drawn": len(frames),
-        "n_responses": len(responses),
-        "n_ok": len(kept),
-        # Absence is explicit (CONTRACTS.md rule 2): a frame whose video could not be decoded
-        # is excluded from every denominator here, with its reason kept verbatim in the jsonl.
-        "n_extraction_failed": sum(
-            1 for r in responses if r.judge_rev == "extraction-failed"
-        ),
-        "n_excluded_other": sum(
-            1 for r in responses if r.status != "ok" and r.judge_rev != "extraction-failed"
-        ),
-        "B": args.B,
-        "seed": CLUSTER_BOOTSTRAP_SEED,
-        "cluster_by": "worker_id",
-        "clusters": cluster_size_summary(cluster_ids),
-        "h2_threshold": H2_THRESHOLD,
-        "tasks": design_effects(outcomes, cluster_ids, B=args.B, seed=CLUSTER_BOOTSTRAP_SEED),
-    }
-    effects = [t["design_effect"] for t in result["tasks"].values() if t["design_effect"] is not None]
-    # H2 is a claim about the design effect being >= 2. Recorded as computed, whichever way it
-    # lands -- AGENTS.md rule 1: a result is reported, not investigated until it goes away.
-    result["h2_holds"] = bool(effects) and all(e >= H2_THRESHOLD for e in effects)
-    result["design_effect_min"] = min(effects) if effects else None
-    result["design_effect_max"] = max(effects) if effects else None
-
+    result = build_result(args.sample, frames, responses, B=args.B)
     args.out.write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps({k: v for k, v in result.items() if k != "tasks"}, indent=2))
     for task, block in result["tasks"].items():

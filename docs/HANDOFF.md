@@ -169,7 +169,7 @@ current.
   r2-audit-export`; no decision entry of its own, recorded in D117). No label was created.
   Open for the owner: whether handing the rater sheet to the rater is inside PREREG-V2's
   "reads `docs/RUBRIC.md` and nothing else"; the runbook lists two alternatives.
-- **Decisions run D001–D120 as of 2026-11-30 (D097–D120 appended that day).** D103 adds the
+- **Decisions run D001–D121 as of 2026-11-30 (D097–D121 appended that day).** D121 locks the registered H1/H1b, H2, H3 and H6 records and their evidence (`docs/REGISTERED-RECORDS.sha256`, `make check-registered-boundaries`), classifies every post-hoc artifact, and recomputes H2 offline from its committed responses (`make h2-replay`, slow tier of `check-deterministic`). D103 adds the
   post hoc paired test of net over-calling (`data/net_overcall_posthoc.json`,
   `make net-overcall`), D104 the exploratory H6 failure diagnostics, D105 the fresh-clone
   reproduction gate, D106 the release-metadata gate and availability snapshot, and D107

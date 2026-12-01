@@ -11,14 +11,16 @@
         domain-bias distil calibrate probe card validate privacy-gate \
         test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures margin paper paper-tables install-hooks paper-source \
         cluster-posthoc inter-rater-v2 uncertainty \
-        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow ci-runs check-paper-stamp paper-rc check-paper-rc ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish coverage-caveat check-coverage-caveat
+        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow ci-runs check-paper-stamp paper-rc check-paper-rc ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish coverage-caveat check-coverage-caveat check-registered-boundaries h2-replay
 
 NOT_YET = @echo "not yet implemented -- see docs/HANDOFF.md for which wave lands this" >&2 && exit 1
 PASS ?= primary
 R1 ?= caio
 PYTHON311 ?= python3.11
 # The committed data/rung1_distillation.json used the first 93 primary labels (D061, D105).
-# `make distil DISTIL_ARGS=` runs on every label held today instead: a different run.
+# `make distil DISTIL_ARGS=` would run on every label held today instead: a different, post-hoc
+# run. Since D121 the script refuses to write it over the registered record; give it another
+# file with `DISTIL_ARGS="--out <file>"`.
 DISTIL_ARGS ?= --first-n-gold 93
 
 help:
@@ -205,7 +207,7 @@ release: check-paper-stamp  ## Build the deterministic public bundles + RELEASE_
 release-verify: ## Re-hash release/dist/ against its own index and checksums.
 	python3 scripts/build_release.py --verify release/dist
 
-validate: privacy-gate secret-scan check-frozen check-ci-workflow release-hygiene test typecheck fixtures check-stale-prose check-prose-figures check-coverage-caveat coverage-accounting check-release-metadata check-hf-publish check-deterministic check-reproduction  ## All gates: structure, no placeholders, internal consistency, privacy, secrets, freeze, no stale design language, reproducible artifacts, CI still covering them.
+validate: privacy-gate secret-scan check-frozen check-ci-workflow release-hygiene test typecheck fixtures check-stale-prose check-prose-figures check-coverage-caveat coverage-accounting check-release-metadata check-hf-publish check-deterministic check-reproduction check-registered-boundaries  ## All gates: structure, no placeholders, internal consistency, privacy, secrets, freeze, no stale design language, reproducible artifacts, CI still covering them.
 
 # docs/PRIVACY-CI.md describes each of the five gates below, what it cannot see, and how CI
 # runs the history-wide forms.
@@ -220,6 +222,15 @@ secret-scan:  ## Fail if a tracked file carries a credential-shaped string. `pyt
 check-frozen:  ## Frozen registrations, rubric, samples, labels and upstream prompts still match docs/FROZEN.sha256 and release/FROZEN-INPUTS.sha256.
 	python3 scripts/check_frozen.py
 	python3 scripts/build_release.py --check-frozen
+
+# Last in `validate`, after the generators have run: a registered record a generator rewrote is
+# then a digest mismatch here (D121).
+check-registered-boundaries:  ## D121: registered records match docs/REGISTERED-RECORDS.sha256; every data/ artifact is classified registered or post hoc; post-hoc files say so, their verdict copies equal the records, and nothing on a registered verdict's path reads one.
+	python3 scripts/check_registered_boundaries.py
+
+h2-replay:  ## D121, offline, minutes: recompute both registered H2 records from the committed responses and the frozen membership files; `make check-deterministic SLOW=1` compares the bytes.
+	python3 scripts/h2_design_effect.py --replay --sample S10k-U --n 10000 --out data/h2_design_effect.S10k-U.json
+	python3 scripts/h2_design_effect.py --replay --sample S10k-S --n 10000 --out data/h2_design_effect.S10k-S.json
 
 check-ci-workflow:  ## .github/workflows/ci.yml still triggers on integration branches, runs every required gate unconditionally and in order, and stays read-only and SHA-pinned (docs/CI-COVERAGE.md, D110).
 	python3 scripts/check_ci_workflow.py

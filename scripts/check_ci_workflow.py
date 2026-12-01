@@ -71,7 +71,13 @@ REQUIRED_STEPS: dict[str, tuple[str, ...]] = {
     ),
 }
 # The freeze step resolves a base and must then use it; the manifest-only form is the fallback.
-FREEZE_STEP_MUST_CONTAIN: tuple[str, ...] = ('check_frozen.py --base "$base"', "python scripts/check_frozen.py")
+FREEZE_STEP_MUST_CONTAIN: tuple[str, ...] = (
+    'check_frozen.py --base "$base"',
+    "python scripts/check_frozen.py",
+    # D121: registered result records are held against the same base as the frozen inputs.
+    'check_registered_boundaries.py --base "$base"',
+    "python scripts/check_registered_boundaries.py",
+)
 # Steps that may carry `if:`, and the only values allowed: they run on failure too, never less.
 ALWAYS_STEPS: tuple[str, ...] = (
     "python scripts/ci_provenance.py", "actions/upload-artifact", "python scripts/secret_scan.py --history",

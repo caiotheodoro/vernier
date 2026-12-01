@@ -38,9 +38,11 @@ confidence on every call, not just P7).
 (`scripts/distill_rung1.py`'s real output): a real, disclosed backbone substitution
 (`facebook/dinov2-small` for the gated `facebook/dinov3-vits16-pretrain-lvd1689m`, D034/D051),
 a real rung-1 linear probe, and a real `AbstentionCascade` calibrated/evaluated on a disjoint
-split of Wave 3's human gold. **Does not hold**: agreement floor (0.842) clears the
-pre-registered >=0.80 target, but coverage (0.404) falls well short of >=0.70 -- reported as a
-real, checked, mixed/negative finding, not reframed.
+split of Wave 3's human gold. **Does not hold.** The statement is built from the record's own
+fields and types no figure here: an earlier revision of this docstring quoted the pre-D063
+point-estimate run (floor met, coverage not), which the committed record superseded when the
+cascade's rule became a Wilson lower bound (D063, D121). Reported as a real, checked negative
+finding, not reframed.
 
 H2 and Result 2 remain named as unmet, each with a `"BLOCKER:"`-prefixed reason
 (`docs/DECISIONS.md` D038) describing the REAL current blocker, not a stale one -- ensuring
