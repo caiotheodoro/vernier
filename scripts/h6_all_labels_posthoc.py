@@ -26,8 +26,10 @@ does not return the committed coefficients byte for byte (`docs/REPRODUCTION.md`
 all labels, and `build` refuses to continue unless its cascade fields equal the replay's.
 Two halves, as in `scripts/h6_a8_audit.py`:
 
-- `--extract` touches the network: it loads the committed probe, extracts DINOv2 features for
-  every primary-labelled gold frame and writes `data/h6_all_labels_predictions.json`.
+- `--extract` loads the committed probe and the committed DINOv2 features
+  (`data/dinov2_features_frozen.json`) of every primary-labelled gold frame and writes
+  `data/h6_all_labels_predictions.json`. Offline since `docs/DECISIONS.md` D127; the
+  re-extraction over the network is `scripts/check_dinov2_reextraction.py`.
 - The default run is offline: committed files in, `data/h6_all_labels_posthoc.json` and the
   rendered `docs/H6-ALL-LABELS-POSTHOC.md` out. The document carries no typed number.
 """
@@ -610,29 +612,26 @@ def compute() -> dict[str, Any]:
     return rounded
 
 
-def extract() -> int:
-    """Network half: the committed probe's prediction for every primary-labelled gold frame."""
-    from distill_rung1 import _BACKBONE, _PROBE_PATH, _extract_features
+def extract_frame_ids() -> list[str]:
+    """Every primary-labelled gold frame, in the order `data/h6_all_labels_predictions.json` uses."""
+    gold_frames = _membership_by_id(_GOLD_SAMPLES)
+    primary = HumanLabelStore(_LABELS_DIR).read_pass("primary")
+    return sorted(lab.frame_id for lab in primary if lab.frame_id in gold_frames)
 
-    from vernier.distil.linear_probe import LinearProbe
+
+def extract() -> int:
+    """The committed probe's prediction for every primary-labelled gold frame, from the
+    committed features (offline since D127; `scripts/check_dinov2_reextraction.py` re-extracts)."""
+    from distill_rung1 import _BACKBONE, _PROBE_PATH, load_frozen_features
+    from h6_a8_audit import prediction_rows
 
     committed = json.loads(_REGISTERED_PREDICTIONS_PATH.read_text())
     probe_sha = sha256(_PROBE_PATH)
     if probe_sha != committed["probe_sha256"]:
         print(f"REFUSING: {_PROBE_PATH} is not the probe {_REGISTERED_PREDICTIONS_PATH} scored", file=sys.stderr)
         return 1
-    gold_frames = _membership_by_id(_GOLD_SAMPLES)
-    primary = HumanLabelStore(_LABELS_DIR).read_pass("primary")
-    ids = sorted(lab.frame_id for lab in primary if lab.frame_id in gold_frames)
-    features = _extract_features(ids, gold_frames)
-    probe = LinearProbe.load(_PROBE_PATH)
-    matrix = [features[fid] for fid in ids]
-    rows = [
-        {"frame_id": fid, "probe_hands_visible": int(pred), "probe_max_proba": float(proba)}
-        for fid, pred, proba in zip(
-            ids, probe.predict(matrix), probe.predict_proba(matrix), strict=True
-        )
-    ]
+    ids = extract_frame_ids()
+    rows = prediction_rows(ids, load_frozen_features(ids))
     by_id = {r["frame_id"]: r for r in rows}
     differing = [r["frame_id"] for r in committed["gold"] if by_id.get(r["frame_id"]) != r]
     if differing:
@@ -666,7 +665,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--extract",
         action="store_true",
-        help="network: re-derive the per-frame predictions before the offline analysis",
+        help="re-derive the per-frame predictions from the committed features before the analysis",
     )
     args = parser.parse_args(argv)
     if args.extract:

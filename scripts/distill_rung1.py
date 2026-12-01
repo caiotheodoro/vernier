@@ -38,6 +38,7 @@ import argparse
 import json
 import random
 import sys
+from collections.abc import Callable
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -61,6 +62,11 @@ _PROBE_PATH = Path("data/rung1_probe.joblib")
 
 _STORED_LABELS_PATH = Path("data/rung1_stored_labels.json")
 _FEATURES_CACHE_PATH = Path("data/dinov2_features.json")
+# docs/DECISIONS.md D127: the committed features of the frames the gated prediction files
+# cover, and the digest that pins them. Written only by
+# `scripts/check_dinov2_reextraction.py --freeze`.
+FROZEN_FEATURES_PATH = Path("data/dinov2_features_frozen.json")
+FROZEN_FEATURES_SHA256 = "UNPINNED"
 _LABEL_STORE_ROOT = Path("data/labels")
 _MEMBERSHIP_ROOT = Path("data/membership")
 _RATER = "caio"
@@ -149,39 +155,98 @@ def _preprocess(image: "Image.Image", torch_module: Any) -> Any:
     return tensor
 
 
-def _extract_features(frame_ids: list[str], frame_by_id: dict[str, FrameRef]) -> dict[str, list[float]]:
-    """Real DINOv2-small embeddings (mean-pooled patch tokens), one per `frame_id`, cached to
-    `_FEATURES_CACHE_PATH` so a re-run resumes rather than re-extracting. Imports are local to
-    this function -- real, already-declared `probes` extra dependencies (D051), but no reason
-    to pay their import cost for callers that only use this module's pure sampling/splitting
-    functions (tested without either)."""
+def _embed_frames(
+    frame_ids: list[str],
+    frame_by_id: dict[str, FrameRef],
+    *,
+    on_frame: Callable[[int, str, list[float], str], None] | None = None,
+) -> dict[str, list[float]]:
+    """Real DINOv2-small embeddings (mean-pooled patch tokens), one per `frame_id`, computed
+    now: no cache is read or written. `on_frame(i, frame_id, embedding, input_sha256)` is called
+    after each frame; `input_sha256` is the digest of the preprocessed float32 tensor the model
+    was given, which lets a caller tell a difference in decoding or resizing from a difference
+    in the forward pass (`scripts/check_dinov2_reextraction.py`, `docs/DECISIONS.md` D127).
+
+    Imports are local to this function -- real, already-declared `probes` extra dependencies
+    (D051), but no reason to pay their import cost for callers that only use this module's pure
+    sampling/splitting functions (tested without either)."""
+    import hashlib
     import io
 
     import torch
     from PIL import Image
     from transformers import AutoModel
 
+    embeddings: dict[str, list[float]] = {}
+    if not frame_ids:
+        return embeddings
+    model = AutoModel.from_pretrained(_BACKBONE)
+    model.eval()
+    for i, frame_id in enumerate(frame_ids, start=1):
+        frame = frame_by_id[frame_id]
+        image = Image.open(io.BytesIO(image_bytes_for(frame))).convert("RGB")
+        inputs = _preprocess(image, torch)
+        with torch.no_grad():
+            output = model(pixel_values=inputs)
+        embedding: list[float] = output.last_hidden_state.mean(dim=1).squeeze(0).tolist()
+        embeddings[frame_id] = embedding
+        if on_frame is not None:
+            on_frame(i, frame_id, embedding, hashlib.sha256(inputs.numpy().tobytes()).hexdigest())
+    return embeddings
+
+
+def _extract_features(frame_ids: list[str], frame_by_id: dict[str, FrameRef]) -> dict[str, list[float]]:
+    """`_embed_frames`, cached to `_FEATURES_CACHE_PATH` so a re-run resumes rather than
+    re-extracting. The cache is a gitignored working file of whichever machine ran this; the
+    committed, pinned features the gated artifacts are derived from are
+    `FROZEN_FEATURES_PATH` (`load_frozen_features`, D127)."""
     cache: dict[str, list[float]] = {}
     if _FEATURES_CACHE_PATH.is_file():
         cache = json.loads(_FEATURES_CACHE_PATH.read_text())
 
     pending = [fid for fid in frame_ids if fid not in cache]
-    if pending:
-        model = AutoModel.from_pretrained(_BACKBONE)
-        model.eval()
-        for i, frame_id in enumerate(pending, start=1):
-            frame = frame_by_id[frame_id]
-            image = Image.open(io.BytesIO(image_bytes_for(frame))).convert("RGB")
-            inputs = _preprocess(image, torch)
-            with torch.no_grad():
-                output = model(pixel_values=inputs)
-            embedding = output.last_hidden_state.mean(dim=1).squeeze(0).tolist()
-            cache[frame_id] = embedding
-            if i % 50 == 0 or i == len(pending):
-                _FEATURES_CACHE_PATH.write_text(json.dumps(cache))
-                print(f"[dinov2] {i}/{len(pending)} extracted", flush=True)
 
+    def _checkpoint(i: int, frame_id: str, embedding: list[float], _input_sha256: str) -> None:
+        cache[frame_id] = embedding
+        if i % 50 == 0 or i == len(pending):
+            _FEATURES_CACHE_PATH.write_text(json.dumps(cache))
+            print(f"[dinov2] {i}/{len(pending)} extracted", flush=True)
+
+    _embed_frames(pending, frame_by_id, on_frame=_checkpoint)
     return {fid: cache[fid] for fid in frame_ids}
+
+
+def load_frozen_features(frame_ids: list[str], *, path: Path | None = None) -> dict[str, list[float]]:
+    """The committed DINOv2 features for `frame_ids`, offline (`docs/DECISIONS.md` D127).
+
+    `FROZEN_FEATURES_PATH` holds the embeddings the committed per-frame prediction files were
+    derived from. A float32 forward pass is not bit-identical across CPUs, so those files can
+    be regenerated byte for byte only from features that are themselves committed. The file is
+    pinned by `FROZEN_FEATURES_SHA256`: an edited or regenerated file is refused here, and
+    replacing it means changing the constant in the same commit, on purpose. Whether a fresh
+    extraction still agrees with the frozen one, and how closely, is a separate check that
+    needs the network: `scripts/check_dinov2_reextraction.py`.
+    """
+    import hashlib
+
+    frozen_path = FROZEN_FEATURES_PATH if path is None else path
+    if not frozen_path.is_file():
+        raise FileNotFoundError(f"{frozen_path} is not on disk; it is a committed input (D127)")
+    raw = frozen_path.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    if path is None and digest != FROZEN_FEATURES_SHA256:
+        raise ValueError(
+            f"{frozen_path} has sha256 {digest}, not the pinned {FROZEN_FEATURES_SHA256}: "
+            "the frozen features were edited or regenerated without re-pinning them"
+        )
+    payload = json.loads(raw)
+    if payload["backbone"] != _BACKBONE:
+        raise ValueError(f"{frozen_path} holds {payload['backbone']} features, not {_BACKBONE}")
+    features: dict[str, list[float]] = payload["features"]
+    missing = [fid for fid in frame_ids if fid not in features]
+    if missing:
+        raise KeyError(f"{frozen_path} lacks {len(missing)} of the {len(frame_ids)} frames asked for")
+    return {fid: features[fid] for fid in frame_ids}
 
 
 def gold_as_of(primary: list[HumanLabel], first_n: int | None) -> list[HumanLabel]:

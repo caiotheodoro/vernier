@@ -89,6 +89,13 @@ STEPS: tuple[Step, ...] = (
         ("scripts/h6_all_labels_posthoc.py",),
         ("data/h6_all_labels_posthoc.json", "docs/H6-ALL-LABELS-POSTHOC.md"),
     ),
+    # D127: the committed probe on the committed, pinned DINOv2 features. Offline.
+    Step("h6-a8-audit", ("scripts/h6_a8_audit.py",), ("data/h6_a8_predictions.json",)),
+    Step(
+        "h6-all-labels-extract",
+        ("scripts/h6_all_labels_posthoc.py", "--extract"),
+        ("data/h6_all_labels_predictions.json", "data/h6_all_labels_posthoc.json", "docs/H6-ALL-LABELS-POSTHOC.md"),
+    ),
     Step("card", ("scripts/emit_card.py",), ("MEASUREMENT_CARD.json",), _card_expected_rc),
     Step("paper-tables", ("scripts/export_paper_tables.py",), ("paper/generated",)),
     Step("space-stats", ("scripts/export_space_data.py", "--stats-only"), ("space/public/data/stats.json",)),

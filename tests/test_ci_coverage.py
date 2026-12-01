@@ -150,7 +150,7 @@ def test_removing_a_required_command_is_named(command: str) -> None:
         ("      - run: make validate\n", "      - run: make test\n", "no longer runs `make validate`"),
         ("        run: python scripts/secret_scan.py --history\n", "        run: python scripts/secret_scan.py\n", "no longer runs `python scripts/secret_scan.py --history`"),
         ("        run: python scripts/privacy_gate.py --require-history\n", "        run: python scripts/privacy_gate.py\n", "no longer runs `python scripts/privacy_gate.py --require-history`"),
-        ("--slow --require-claimed-python --keep-drift ci-provenance/drift\n", "--slow --keep-drift ci-provenance/drift\n", "no longer runs `python scripts/check_deterministic_artifacts.py --slow --require-claimed-python`"),
+        ("--slow --require-claimed-python ", "--slow ", "no longer runs `python scripts/check_deterministic_artifacts.py --slow --require-claimed-python`"),
         ('            python scripts/check_frozen.py --base "$base"\n', "            python scripts/check_frozen.py\n", "does not run `check_frozen.py --base"),
         ("          base=\"$(python scripts/ci_freeze_base.py)\"\n", "          set +e\n          base=\"$(python scripts/ci_freeze_base.py)\"\n", "swallows a failure"),
         ("  validate:\n    runs-on: ubuntu-24.04\n", "  validate:\n    if: github.event_name == 'pull_request'\n    runs-on: ubuntu-24.04\n", "job `validate` carries `if`"),

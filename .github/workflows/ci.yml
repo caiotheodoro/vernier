@@ -88,10 +88,13 @@ jobs:
 
       - run: make validate
 
+      # `--slow` adds the check that needs the network: the DINOv2 features are re-extracted on
+      # this runner and compared with the committed ones (bit-identical inputs, identical
+      # classes, values within tolerance; D127). What it measured is uploaded below.
       # `--keep-drift` changes no verdict: on a refusal it also writes what was regenerated and
       # how far it is from the committed bytes, and the upload below carries it off the runner.
-      - name: deterministic artifacts, including the slow generators
-        run: python scripts/check_deterministic_artifacts.py --slow --require-claimed-python --keep-drift ci-provenance/drift
+      - name: deterministic artifacts, and the DINOv2 re-extraction against the committed features
+        run: python scripts/check_deterministic_artifacts.py --slow --require-claimed-python --keep-drift ci-provenance/drift --numeric-report ci-provenance/dinov2-reextraction.json
       - name: nothing the gates ran left the tree changed
         run: git diff --exit-code -- . ':(exclude)paper/generated/provenance.tex'
 
@@ -102,6 +105,7 @@ jobs:
         if: always()
         with:
           name: ci-provenance-${{ github.sha }}
+          # The drift directory and the re-extraction report exist only if that step wrote them.
           path: ci-provenance/
           if-no-files-found: error
 
