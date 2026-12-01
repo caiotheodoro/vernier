@@ -1,0 +1,353 @@
+{
+  "schema": 1,
+  "generated_by": "scripts/history_waiver_cleanup.py verify --remote",
+  "head_commit": "46d98d0f9f019162482a11cfee368ae2d18cf7d8",
+  "clone": {
+    "waivers": [
+      {
+        "blob": "6369911b794d47a14b1fc47b3594b9a0767d5f87",
+        "waiver": {
+          "rule": "private-key-block",
+          "line": 219,
+          "digest": "03d104c669e3",
+          "blob_sha256": "9377338bfcb54af7ef010d0b4b0d5f49fab0beae1658e0eafef08109efd7c933"
+        },
+        "blob_facts": {
+          "present": true,
+          "bytes": 11851,
+          "lines": 277,
+          "git_blob_id_recomputed": "6369911b794d47a14b1fc47b3594b9a0767d5f87",
+          "sha256": "9377338bfcb54af7ef010d0b4b0d5f49fab0beae1658e0eafef08109efd7c933",
+          "findings": [
+            {
+              "rule": "private-key-block",
+              "line": 219,
+              "digest": "03d104c669e3"
+            }
+          ],
+          "header_closed_by_its_own_quote": true,
+          "key_footer_lines": 0,
+          "key_body_lines": 0,
+          "pins_hold": true
+        },
+        "reachability": {
+          "head_reaches_blob": false,
+          "refs_reaching_blob": [
+            {
+              "ref": "hillclimb/w1/vernier-artifact-release",
+              "tips": [
+                "6fc2a3ae0a2e11dd5d592d31b71d825fbaa20351"
+              ]
+            }
+          ],
+          "refs_in_clone": 29,
+          "objects_only_these_refs_reach": [
+            {
+              "object": "3b50d5047b264ac683359734994cc1649c9ff1f7",
+              "type": "commit"
+            },
+            {
+              "object": "6fc2a3ae0a2e11dd5d592d31b71d825fbaa20351",
+              "type": "commit"
+            },
+            {
+              "object": "d1ae986271e74b5ffba6829879ea50edceee05bd",
+              "type": "blob",
+              "path": ".gitignore",
+              "bytes": 3392,
+              "sha256": "f8245a231b7c6373fb9b8e803bf1cbe58d7559e53371fce921956a51e08f561e",
+              "scan_findings": []
+            },
+            {
+              "object": "9a0200310bfdaf6f0ac999be4b7043efd9028a99",
+              "type": "blob",
+              "path": "Makefile",
+              "bytes": 8317,
+              "sha256": "9924a953db2fbd1827a4c1bce78bd4a4005d031690489b8f8694178438bde37d",
+              "scan_findings": []
+            },
+            {
+              "object": "dad0e5d4553887397e9a72d5dfa269d6aca0da1d",
+              "type": "blob",
+              "path": "Makefile",
+              "bytes": 8297,
+              "sha256": "a09ec8373a2c5ff42564525d4903dcff950064083d7b3aae3e89f1c6a19610df",
+              "scan_findings": []
+            },
+            {
+              "object": "13c2e73773d705a2f9c37340d64b5bb6203cb55f",
+              "type": "blob",
+              "path": "docs/RELEASE.md",
+              "bytes": 5014,
+              "sha256": "6778afd4c5b485d26226323d43dda2249ffc8131525b75ff3924c2b77b4f61bd",
+              "scan_findings": []
+            },
+            {
+              "object": "1ee1e45dc6b3e6255a4794470de1033d0e6a45e1",
+              "type": "blob",
+              "path": "release/FROZEN-INPUTS.sha256",
+              "bytes": 1152,
+              "sha256": "0a392366b2c566732220b9a886c3801d47af94cf3570d414679b1317287c3b24",
+              "scan_findings": []
+            },
+            {
+              "object": "fa6c60bc39b40976afa2982d6052e879daa49d3a",
+              "type": "blob",
+              "path": "scripts/build_release.py",
+              "bytes": 19336,
+              "sha256": "b61a4553483c8c38975c620ff85b415428a2a29e4a762daa7814c3bb1ab15c57",
+              "scan_findings": []
+            },
+            {
+              "object": "6369911b794d47a14b1fc47b3594b9a0767d5f87",
+              "type": "blob",
+              "path": "tests/test_build_release.py",
+              "bytes": 11851,
+              "sha256": "9377338bfcb54af7ef010d0b4b0d5f49fab0beae1658e0eafef08109efd7c933",
+              "scan_findings": [
+                "private-key-block"
+              ]
+            },
+            {
+              "object": "3995ca123bd3f6aafc27a867b2bd4aa91b63d857",
+              "type": "tree",
+              "path": "."
+            },
+            {
+              "object": "508db202f8f5ad2563e77f654047b6153be1ddc1",
+              "type": "tree",
+              "path": "."
+            },
+            {
+              "object": "24375d7e896ebf9e81794a1d0207d6d47165efe9",
+              "type": "tree",
+              "path": "docs"
+            },
+            {
+              "object": "3f7bf77c358aea2e173188331238c9f52b1c44b4",
+              "type": "tree",
+              "path": "docs"
+            },
+            {
+              "object": "6affcc92114ee1104ce4d03071c0be65630fe488",
+              "type": "tree",
+              "path": "release"
+            },
+            {
+              "object": "6966dafad97949a86853a6dcfc2c5644df2e72bd",
+              "type": "tree",
+              "path": "scripts"
+            },
+            {
+              "object": "e3500b34bc88b1cc8808b1b7ebce71b8fb7b2c6a",
+              "type": "tree",
+              "path": "scripts"
+            },
+            {
+              "object": "beefe3745a853bfec86a4af3cc8243844dc41e34",
+              "type": "tree",
+              "path": "tests"
+            },
+            {
+              "object": "d0b127b94ad87cc28b3f219859c4dd71f2648d0d",
+              "type": "tree",
+              "path": "tests"
+            }
+          ],
+          "only_reached_counts": {
+            "blob": 7,
+            "commit": 2,
+            "tree": 9
+          },
+          "findings_among_only_reached_blobs": 1
+        },
+        "integration": [
+          {
+            "ref": "hillclimb/w1/vernier-artifact-release",
+            "tip": "6fc2a3ae0a2e11dd5d592d31b71d825fbaa20351",
+            "merge_base_with_head": "b08d4fa83c33b95534af2bfad3a230e0f064a9a3",
+            "commits_not_in_head": [
+              {
+                "commit": "6fc2a3ae0a2e11dd5d592d31b71d825fbaa20351",
+                "subject": "release: lock every membership manifest; keep the test's key marker out of the credential scan"
+              },
+              {
+                "commit": "3b50d5047b264ac683359734994cc1649c9ff1f7",
+                "subject": "release: deterministic public bundles, checksum index and frozen-input lock"
+              }
+            ],
+            "carrying_commit": "221d51d09521f38eadeac4ad2029c7fde1fd8d2d",
+            "paths": [
+              {
+                "path": ".gitignore",
+                "status": "M",
+                "blob_at_tip": "d1ae986271e74b5ffba6829879ea50edceee05bd",
+                "byte_identical_in_head_history": false,
+                "byte_identical_at_head": false,
+                "lines_added_by_branch": 2,
+                "lines_added_present_at_head": 2,
+                "lines_added_absent_at_head": []
+              },
+              {
+                "path": "Makefile",
+                "status": "M",
+                "blob_at_tip": "9a0200310bfdaf6f0ac999be4b7043efd9028a99",
+                "byte_identical_in_head_history": false,
+                "byte_identical_at_head": false,
+                "lines_added_by_branch": 8,
+                "lines_added_present_at_head": 4,
+                "lines_added_absent_at_head": [
+                  "cluster-posthoc inter-rater-v2 release release-verify check-frozen",
+                  "release:       ## Build the deterministic public bundles + RELEASE_INDEX.json + SHA256SUMS under release/dist/. Uploads nothing (docs/RELEASE.md).",
+                  "check-frozen:  ## Frozen inputs (pre-registrations, rubric, membership manifests, primary/retest labels, upstream prompts) still equal release/FROZEN-INPUTS.sha256.",
+                  "validate: privacy-gate check-frozen test typecheck fixtures check-stale-prose check-prose-figures  ## All gates: structure, no placeholders, internal consistency, privacy, no stale design language."
+                ]
+              },
+              {
+                "path": "docs/RELEASE.md",
+                "status": "A",
+                "blob_at_tip": "fa5aa71412fa0b981a8c9a882cd851419fc75775",
+                "byte_identical_in_head_history": true,
+                "first_commit_in_head_history": "221d51d09521f38eadeac4ad2029c7fde1fd8d2d",
+                "byte_identical_at_head": false
+              },
+              {
+                "path": "release/FROZEN-INPUTS.sha256",
+                "status": "A",
+                "blob_at_tip": "dc00ec39108faa47a4bd0be3c7a2168e4f4f4a41",
+                "byte_identical_in_head_history": true,
+                "first_commit_in_head_history": "221d51d09521f38eadeac4ad2029c7fde1fd8d2d",
+                "byte_identical_at_head": true
+              },
+              {
+                "path": "scripts/build_release.py",
+                "status": "A",
+                "blob_at_tip": "e758355a5f3521992e499254ef9054d5e36e1ade",
+                "byte_identical_in_head_history": true,
+                "first_commit_in_head_history": "221d51d09521f38eadeac4ad2029c7fde1fd8d2d",
+                "byte_identical_at_head": true
+              },
+              {
+                "path": "tests/test_build_release.py",
+                "status": "A",
+                "blob_at_tip": "4692b11107e39ff5f4e740420a07fe19c146a472",
+                "byte_identical_in_head_history": true,
+                "first_commit_in_head_history": "221d51d09521f38eadeac4ad2029c7fde1fd8d2d",
+                "byte_identical_at_head": true
+              }
+            ],
+            "added_paths": 4,
+            "added_paths_byte_identical_in_head_history": 4,
+            "hand_merged_paths": [
+              ".gitignore",
+              "Makefile"
+            ],
+            "every_added_path_is_in_head_history": true
+          }
+        ],
+        "rehearsal": {
+          "bundle_prerequisite": "b08d4fa83c33b95534af2bfad3a230e0f064a9a3",
+          "steps": [
+            {
+              "step": "strict scan before deletion",
+              "expect": "exactly the waived finding",
+              "observed": [
+                [
+                  "private-key-block",
+                  "6369911b794d"
+                ]
+              ],
+              "ok": true
+            },
+            {
+              "step": "recovery bundle created and verified",
+              "expect": "git bundle verify exits 0",
+              "observed": [
+                "6fc2a3ae0a2e11dd5d592d31b71d825fbaa20351 refs/heads/hillclimb/w1/vernier-artifact-release"
+              ],
+              "ok": true
+            },
+            {
+              "step": "branch deleted, clone pruned",
+              "expect": "the waived blob is no longer in the clone",
+              "observed": false,
+              "ok": true
+            },
+            {
+              "step": "objects only that branch reached",
+              "expect": "none survives the prune",
+              "observed": 0,
+              "ok": true
+            },
+            {
+              "step": "removal patch applies to HEAD",
+              "expect": "git apply exits 0",
+              "observed": true,
+              "ok": true
+            },
+            {
+              "step": "patched scripts/secret_scan.py --history (no waiver left, so a strict scan)",
+              "expect": "exit 0, no finding, no WAIVED line",
+              "observed": {
+                "exit": 0,
+                "waived_lines": 0
+              },
+              "ok": true
+            },
+            {
+              "step": "branch restored from the bundle",
+              "expect": "same tip, same blob bytes",
+              "observed": {
+                "hillclimb/w1/vernier-artifact-release": "6fc2a3ae0a2e11dd5d592d31b71d825fbaa20351"
+              },
+              "ok": true
+            },
+            {
+              "step": "patched scan once the branch is back",
+              "expect": "exit 1: with the waiver gone the scan refuses the blob again",
+              "observed": {
+                "exit": 1
+              },
+              "ok": true
+            }
+          ],
+          "all_ok": true
+        }
+      }
+    ],
+    "verdict": {
+      "blob_in_clone": true,
+      "pins_hold": true,
+      "no_key_material": true,
+      "head_does_not_reach_blob": true,
+      "single_ref_reaches_blob": true,
+      "every_added_path_is_in_head_history": true,
+      "hand_merged_lines_absent_at_head": 4,
+      "waived_finding_is_the_only_finding_deletion_removes": true,
+      "rehearsal_all_ok": true
+    }
+  },
+  "remote_observation": {
+    "observed_at": "2026-12-01T00:01:13Z",
+    "repository": "https://github.com/caiotheodoro/vernier",
+    "refs_listed": 30,
+    "refs_by_kind": {
+      "heads": 27,
+      "tags": 3
+    },
+    "listing_sha256": "7f25b5e40488646fe93b1238539678f80a7c6b4ff9561f648c1be1998fb36981",
+    "refs_reaching_a_waived_blob": [
+      {
+        "ref": "refs/heads/hillclimb/w1/vernier-artifact-release",
+        "tip": "6fc2a3ae0a2e11dd5d592d31b71d825fbaa20351"
+      }
+    ],
+    "refs_whose_tip_this_clone_lacks": [
+      "refs/heads/hillclimb/w3/vernier-availability-refresh",
+      "refs/heads/hillclimb/w3/vernier-ci-green-close",
+      "refs/heads/hillclimb/w3/vernier-hf-publication"
+    ],
+    "tracking_refs_not_matching_remote": []
+  },
+  "post_delete": null
+}
