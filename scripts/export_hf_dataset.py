@@ -69,7 +69,7 @@ _DOC_COPIES = {
     "docs/PRE-REGISTRATION.md": "PRE-REGISTRATION.md",
     "CONTRACTS.md": "CONTRACTS.md",
     "MEASUREMENT_CARD.json": "MEASUREMENT_CARD.json",
-    # D140: the post-hoc companion that says how far the card's interval labels can be trusted.
+    # D147: the post-hoc companion that says how far the card's interval labels can be trusted.
     # A separate file: the card and the `results` config built from it are unchanged.
     "MEASUREMENT_CARD.POSTHOC.json": "MEASUREMENT_CARD.POSTHOC.json",
 }
@@ -230,7 +230,7 @@ def _readme(card: dict[str, Any], counts: dict[str, int]) -> str:
     margin = margins["comparisons"]["egocentric-10k_minus_epic-kitchens-100"]["manipulation"]
     n_claims = len(card["claims"])
     n_unchecked = len(card["what_could_not_be_checked"])
-    # D140: the two intervals this card prints, each tied to the simulated cell it was run on;
+    # D147: the two intervals this card prints, each tied to the simulated cell it was run on;
     # the wording lives in scripts/render_coverage_caveat.py and refuses on a changed artifact.
     ego_ci = ppi_ego_m["ppi"]["ci"]
     ego_coverage = coverage_caveat.hub_interval_sentence(

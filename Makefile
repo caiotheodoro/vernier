@@ -143,10 +143,10 @@ coverage-caveat: ## D120: rewrite the PPI++ coverage caveat in README, WRITEUP, 
 check-coverage-caveat: ## D120: fail if a document's coverage caveat is not what data/ppi_coverage_posthoc.json renders, or the artifact no longer supports its wording.
 	python3 scripts/render_coverage_caveat.py --check
 
-posthoc-companion: ## D140: write the post-hoc companions MEASUREMENT_CARD.POSTHOC.json and space/public/data/posthoc_caveats.json from the committed card and data/ppi_coverage_posthoc.json. Run after `make card`. Writes no registered surface.
+posthoc-companion: ## D147: write the post-hoc companions MEASUREMENT_CARD.POSTHOC.json and space/public/data/posthoc_caveats.json from the committed card and data/ppi_coverage_posthoc.json. Run after `make card`. Writes no registered surface.
 	python3 scripts/emit_posthoc_companion.py
 
-check-posthoc-companion: ## D140: fail if a post-hoc companion is missing, stale against the card or the simulation, or no longer supported by the artifact.
+check-posthoc-companion: ## D147: fail if a post-hoc companion is missing, stale against the card or the simulation, or no longer supported by the artifact.
 	python3 scripts/emit_posthoc_companion.py --check
 
 h6-diagnostics: ## EXPLORATORY (D104): why H6 failed and where the result stops, from committed predictions; renders docs/H6-NEGATIVE-DIAGNOSTICS.md

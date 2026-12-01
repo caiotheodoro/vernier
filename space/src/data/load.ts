@@ -27,7 +27,7 @@ export function loadFrames(): Promise<Frame[]> {
   return framesPromise;
 }
 
-// Post hoc, and kept apart (D140): a failed or missing file is `null`, never an error, so the
+// Post hoc, and kept apart (D147): a failed or missing file is `null`, never an error, so the
 // registered figures render with or without it.
 let posthocPromise: Promise<PosthocCaveats | null> | null = null;
 

@@ -197,7 +197,7 @@ D120; the paper's Table `tab:coverage` has every cell.
 `MEASUREMENT_CARD.json` prints these intervals without this caveat, because nothing post hoc
 may be written into it (`docs/DECISIONS.md` D121). The figure for each of the card's intervals
 is in `MEASUREMENT_CARD.POSTHOC.json`, a post-hoc file beside the card that the card does not
-read (D140).
+read (D147).
 
 ## Who this is for
 

@@ -320,7 +320,7 @@ export interface RetractedCalibration {
   n: number;
 }
 
-// Post hoc (docs/DECISIONS.md D113, D119, D140). `data/posthoc_caveats.json` is a file of its
+// Post hoc (docs/DECISIONS.md D113, D119, D147). `data/posthoc_caveats.json` is a file of its
 // own: `stats.json` does not hold or name it, and the page renders without it. For each
 // gold-corrected interval, how often an interval so labelled held the truth when its arm was
 // redrawn at its gold size. `min_coverage` is the lowest of the populations tried, not a floor.

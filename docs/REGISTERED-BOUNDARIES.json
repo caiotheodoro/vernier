@@ -370,7 +370,7 @@
   "post_hoc_companions": [
     {
       "beside": "MEASUREMENT_CARD.json",
-      "decision": "D140",
+      "decision": "D147",
       "path": "MEASUREMENT_CARD.POSTHOC.json",
       "self_label": {
         "status": "post_hoc"
@@ -380,7 +380,7 @@
     },
     {
       "beside": "space/public/data/stats.json",
-      "decision": "D140",
+      "decision": "D147",
       "path": "space/public/data/posthoc_caveats.json",
       "self_label": {
         "status": "post_hoc"

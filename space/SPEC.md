@@ -313,7 +313,7 @@ type Stats = {
 Task labels for the UI live in one map in `types.ts`:
 `hand_count → "at least one hand"`, `hand_eq2 → "both hands"`, `manipulation → "active manipulation"`.
 
-### `posthoc_caveats.json` (post hoc, D140)
+### `posthoc_caveats.json` (post hoc, D147)
 
 Written by `scripts/emit_posthoc_companion.py`, not by the export above, from
 `data/ppi_coverage_posthoc.json`. `stats.json` neither holds nor names it; the page fetches it

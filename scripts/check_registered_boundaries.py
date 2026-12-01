@@ -55,7 +55,7 @@ Added by D132, after an audit of what rules 1 to 6 could not see:
 11. **Prose.** The reader-facing files do not say that a hypothesis holds when its record
     says it does not, or the reverse, in the fixed phrasings `PROSE_AFFIRM` and `PROSE_DENY`.
 
-Added by D140, after a branch that wrote a post-hoc caveat into the card and the Space's
+Added by D147, after a branch that wrote a post-hoc caveat into the card and the Space's
 `stats.json` was refused by rules 5 and 6 (D134):
 
 12. **Post-hoc companions.** A post-hoc statement about a registered surface lives in a file of
@@ -348,7 +348,7 @@ SURFACE_COPIES: dict[tuple[str, str], tuple[str, str]] = {
 
 
 
-# --- D140 -------------------------------------------------------------------------------------
+# --- D147 -------------------------------------------------------------------------------------
 @dataclass(frozen=True)
 class Companion:
     """A post-hoc file published beside a registered surface, which that surface never reads."""
@@ -360,8 +360,8 @@ class Companion:
 
 
 POSTHOC_COMPANIONS: tuple[Companion, ...] = (
-    Companion("MEASUREMENT_CARD.POSTHOC.json", CARD, "scripts/emit_posthoc_companion.py", "D140"),
-    Companion("space/public/data/posthoc_caveats.json", SPACE_STATS, "scripts/emit_posthoc_companion.py", "D140"),
+    Companion("MEASUREMENT_CARD.POSTHOC.json", CARD, "scripts/emit_posthoc_companion.py", "D147"),
+    Companion("space/public/data/posthoc_caveats.json", SPACE_STATS, "scripts/emit_posthoc_companion.py", "D147"),
 )
 COMPANION_LABEL: tuple[str, str] = ("status", "post_hoc")
 SPACE_DATA_GLOB = "space/public/data/*.json"
@@ -1308,7 +1308,7 @@ def render_md(payload: dict[str, Any]) -> str:
     lines += ["", "Prose scanned for a verdict stated against its record: " + ", ".join(f"`{rel}`" for rel in payload["prose_scanned"]) + "."]
     lines += [
         "",
-        "## Post-hoc companions (D140)",
+        "## Post-hoc companions (D147)",
         "",
         "A post-hoc statement about a registered surface, in a file of its own. Each says `status: post_hoc`, holds no",
         "boolean, verdict key or hypothesis name, and is named by no registered surface and no source on a registered",

@@ -4456,7 +4456,7 @@ The record also names the decision entry that holds the read by eye (`page_read_
 
 ---
 
-## D140 — The coverage caveat reaches the Hub dataset card, and stands beside the measurement card and the Space's data in post-hoc files that no registered surface reads; the gate gains a rule for such files (2026-12-01 UTC)
+## D147 — The coverage caveat reaches the Hub dataset card, and stands beside the measurement card and the Space's data in post-hoc files that no registered surface reads; the gate gains a rule for such files (2026-12-01 UTC)
 
 **The weakness.** D120's residual, restated by D134 and by the fourth-wave verifier: the gold-corrected intervals are printed on `MEASUREMENT_CARD.json`, the Hub dataset card and the Space with a stated level and no word that the level is not reached at these gold sizes (D113, D119). A fourth-wave branch wrote the caveat into the card's claims and into `space/public/data/stats.json`, through `scripts/emit_card.py` and `scripts/export_space_data.py`. D121's gate refused it and D134 reverted it: both scripts are on the path of a registered verdict and may not name a post-hoc artifact. D134 left the placement to the owner, as either a redesign or an exception to D121.
 

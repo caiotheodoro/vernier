@@ -1,5 +1,5 @@
 """Post-hoc companions: the PPI++ coverage caveat beside the measurement card and beside the
-Space's data, in files of their own that no registered surface reads (`docs/DECISIONS.md` D140).
+Space's data, in files of their own that no registered surface reads (`docs/DECISIONS.md` D147).
 
 D120 put the caveat (D113, D119) into the README, the writeup, the blog draft and the handoff.
 The measurement card and the Space were left without it. A fourth-wave branch wrote it into
@@ -43,7 +43,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import render_coverage_caveat as caveat  # noqa: E402
 
 _ROOT = Path(__file__).resolve().parent.parent
-DECISION = "D140"
+DECISION = "D147"
 CARD = "MEASUREMENT_CARD.json"
 WAVE4 = "data/wave4_analysis.json"
 COVERAGE = "data/ppi_coverage_posthoc.json"

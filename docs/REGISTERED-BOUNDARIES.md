@@ -394,7 +394,7 @@ Scanned: `MEASUREMENT_CARD.json`, `docs/AVAILABILITY.json`, `docs/CI-RUNS.json`,
 
 Prose scanned for a verdict stated against its record: `README.md`, `docs/WRITEUP.md`, `docs/HANDOFF.md`, `docs/MODEL_CARD.md`, `docs/EVALS_CARD.md`, `docs/DATASET_CARD.md`, `docs/blog-vernier.md`, `docs/methodology.md`, `paper/vernier.tex`.
 
-## Post-hoc companions (D140)
+## Post-hoc companions (D147)
 
 A post-hoc statement about a registered surface, in a file of its own. Each says `status: post_hoc`, holds no
 boolean, verdict key or hypothesis name, and is named by no registered surface and no source on a registered
@@ -402,8 +402,8 @@ verdict's path.
 
 | File | Stands beside | Written by | Decision | SHA-256 |
 |---|---|---|---|---|
-| `MEASUREMENT_CARD.POSTHOC.json` | `MEASUREMENT_CARD.json` | `scripts/emit_posthoc_companion.py` | D140 | `00656080ac968e4846f7c9aea845f29748db987e4c897eebe4de040ebb615bca` |
-| `space/public/data/posthoc_caveats.json` | `space/public/data/stats.json` | `scripts/emit_posthoc_companion.py` | D140 | `9ec0100d0f445b2da379116e389a98b054fa01fbbff48600c3385e1d0cf19440` |
+| `MEASUREMENT_CARD.POSTHOC.json` | `MEASUREMENT_CARD.json` | `scripts/emit_posthoc_companion.py` | D147 | `00656080ac968e4846f7c9aea845f29748db987e4c897eebe4de040ebb615bca` |
+| `space/public/data/posthoc_caveats.json` | `space/public/data/stats.json` | `scripts/emit_posthoc_companion.py` | D147 | `9ec0100d0f445b2da379116e389a98b054fa01fbbff48600c3385e1d0cf19440` |
 
 ## Findings
 

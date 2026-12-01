@@ -33,7 +33,7 @@ card, the Hub dataset card and the Space. The card and the Space's `stats.json` 
 scripts on the path of a registered verdict, which may not name a post-hoc artifact (D121), so
 neither imports this module. `scripts/emit_posthoc_companion.py` writes the caveat into two
 post-hoc files beside them instead, and `scripts/export_hf_dataset.py` prints it on the Hub
-dataset card (`docs/DECISIONS.md` D140). Both take their sentences and per-interval figures from
+dataset card (`docs/DECISIONS.md` D147). Both take their sentences and per-interval figures from
 here: `open_judge_cell` ties one printed interval to the simulated cell it was run on and
 refuses if they are not the same interval, and `card_interval_suffix`,
 `card_summary_statement`, `hub_interval_sentence`, `hub_margin_sentence` and `hub_limitations`
@@ -491,7 +491,7 @@ def _handoff(f: Facts) -> str:
     return "\n".join(["- " + lines[0], *("  " + line for line in lines[1:])])
 
 
-# ── the generated surfaces D120 did not reach (D140) ───────────────────────────────────────
+# ── the generated surfaces D120 did not reach (D147) ───────────────────────────────────────
 
 
 def _cell_clause(c: CellCoverage) -> str:

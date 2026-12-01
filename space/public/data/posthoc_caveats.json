@@ -1,7 +1,7 @@
 {
  "card_companion": "MEASUREMENT_CARD.POSTHOC.json",
  "claim_ref": "data/ppi_coverage_posthoc.json#prevalence",
- "decision": "D140",
+ "decision": "D147",
  "decisions": [
   "D113",
   "D119"

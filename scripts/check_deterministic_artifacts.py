@@ -101,7 +101,7 @@ GENERATORS: tuple[Generator, ...] = (
     # emit_card exits 1 when the card's verdict is NOT_VERIFIED, which is the committed verdict;
     # the exit code is the verdict, not a failure to write. Both are accepted; the bytes decide.
     Generator("card", ("scripts/emit_card.py",), ("MEASUREMENT_CARD.json",), ok_exit_codes=(0, 1)),
-    # D140: the post-hoc companions, written from the card above and the coverage simulation.
+    # D147: the post-hoc companions, written from the card above and the coverage simulation.
     # The card and the Space's stats are listed as outputs so that a companion run that touched
     # either would fail here: this step must leave both as committed.
     Generator(

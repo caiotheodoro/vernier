@@ -1,4 +1,4 @@
-"""D140: the PPI++ coverage caveat beside the card and the Space, in post-hoc files of their own.
+"""D147: the PPI++ coverage caveat beside the card and the Space, in post-hoc files of their own.
 
 Three things are held. The companions are what the committed card and the committed simulation
 render, figure by figure. The registered surfaces do not know the companions exist. And rule 12
@@ -247,7 +247,7 @@ def test_gate_passes_on_the_mirror_and_lists_both_companions(tmp_path: Path) -> 
     payload, findings = gate.audit(tmp_path, tracked)
     assert findings == []
     assert [c["path"] for c in payload["post_hoc_companions"]] == [_CARD_COMPANION, _SPACE_COMPANION]
-    assert "## Post-hoc companions (D140)" in (_ROOT / gate.REPORT_MD).read_text()
+    assert "## Post-hoc companions (D147)" in (_ROOT / gate.REPORT_MD).read_text()
 
 
 @pytest.mark.parametrize(
