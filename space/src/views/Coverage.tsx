@@ -1,5 +1,5 @@
 import type { Corpus, Stats, Task } from "../data/types";
-import { CORPUS_LABEL } from "../data/types";
+import { CORPUS_LABEL, repoFile } from "../data/types";
 import { fixed, int, pct } from "../lib/format";
 import type { SliceState } from "../state/url";
 
@@ -100,6 +100,7 @@ export function Coverage({ stats, state }: Props): JSX.Element {
             <th className="table-th">published</th>
             <th className="table-th">judge alone</th>
             <th className="table-th">measured (95% CI)</th>
+            <th className="table-th">simulated coverage of that CI</th>
             <th className="table-th">n judged</th>
           </tr>
         </thead>
@@ -116,6 +117,7 @@ export function Coverage({ stats, state }: Props): JSX.Element {
                 <td className="table-td">
                   {ppi ? `${pct(ppi.value)}% (${pct(ppi.lo)}–${pct(ppi.hi)})` : "no human gold"}
                 </td>
+                <td className="table-td">{ppi ? `${pct(ppi.coverage_posthoc.min_coverage)}% at worst` : "—"}</td>
                 <td className="table-td">{alone ? int(alone[task].n) : "—"}</td>
               </tr>
             );
@@ -128,7 +130,13 @@ export function Coverage({ stats, state }: Props): JSX.Element {
         here is clustered and each is a lower bound on its true width. How much of one is now measured rather than
         guessed: on vernier's own draws from the same corpus, clustering by worker widens an interval by{" "}
         {fixed(stats.h2.cluster_width_excess_pct.lo, 0)}–{fixed(stats.h2.cluster_width_excess_pct.hi, 0)}% (see
-        below). Prompt sensitivity over{" "}
+        below). The 95% is itself a large-sample label: the column beside it is how often an interval so
+        labelled held the truth when each arm was redrawn at its gold size, in the least favourable of the
+        populations tried, which is not a floor (post hoc,{" "}
+        <a className="footer-link" href={repoFile(stats.provenance["ppi_coverage"]?.claim_ref ?? "")}>
+          {stats.provenance["ppi_coverage"]?.decision}
+        </a>
+        ). No corrected interval is offered. Prompt sensitivity over{" "}
         {int(stats.prompt_sweep.n)} frames: hand count moves {fixed(stats.prompt_sweep.hand_count_spread_pp, 2)} pp
         across {Object.keys(stats.prompt_sweep.hand_count).length} prompt variants, manipulation{" "}
         {fixed(stats.prompt_sweep.manipulation_spread_pp, 2)} pp across{" "}

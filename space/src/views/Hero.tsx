@@ -29,7 +29,7 @@ export function Hero({ stats, frames, state, onReason }: Props): JSX.Element {
   const ppi = stats.ppi[corpus]?.[task];
   // The replication: same protocol, 10,000 frames, no human correction. It is the best-powered
   // comparison on the page, so it is the one the headline makes -- not the PPI estimate, which
-  // rests on 33 human labels and carries a 21-point interval.
+  // rests on a few dozen human labels and carries a wide interval (both printed in the caption).
   const rep = stats.h1[corpus]?.tasks[task];
   const tol = stats.h1[corpus]?.tolerance_pp;
   const repN = stats.h1[corpus]?.n;
@@ -126,7 +126,17 @@ export function Hero({ stats, frames, state, onReason }: Props): JSX.Element {
               <a className="footer-link" href={repoFile(stats.provenance["ppi"]?.claim_ref ?? "")}>
                 {stats.provenance["ppi"]?.decision}
               </a>
-              . The published figure has no whisker because it was never given one.
+              . The published figure has no whisker because it was never given one. The{" "}
+              {fixed(ppi.level * 100, 0)}% is a large-sample label, not a measured coverage: redrawn at
+              this gold size, an interval so labelled held the truth {pct(ppi.coverage_posthoc.min_coverage)}%
+              of the time in the least favourable of {int(ppi.coverage_posthoc.n_populations)} populations
+              tried (not a floor), lying wholly above the truth in up to{" "}
+              {pct(ppi.coverage_posthoc.max_miss_above_truth)}% of redraws and wholly below it in up to{" "}
+              {pct(ppi.coverage_posthoc.max_miss_below_truth)}% — post hoc,{" "}
+              <a className="footer-link" href={repoFile(stats.provenance["ppi_coverage"]?.claim_ref ?? "")}>
+                {stats.provenance["ppi_coverage"]?.decision}
+              </a>
+              .
             </>
           ) : (
             <>

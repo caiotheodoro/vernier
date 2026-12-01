@@ -31,6 +31,9 @@ from typing import Any, get_args
 
 from vernier.models import FrameRef, HumanLabel, JudgeResponse
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import render_coverage_caveat as coverage_caveat  # noqa: E402
+
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 _DATA = _REPO_ROOT / "data"
 
@@ -224,6 +227,16 @@ def _readme(card: dict[str, Any], counts: dict[str, int]) -> str:
     margin = margins["comparisons"]["egocentric-10k_minus_epic-kitchens-100"]["manipulation"]
     n_claims = len(card["claims"])
     n_unchecked = len(card["what_could_not_be_checked"])
+    # D130: the two intervals this card prints, each tied to the simulated cell it was run on;
+    # the wording lives in scripts/render_coverage_caveat.py and refuses on a changed artifact.
+    ego_ci = ppi_ego_m["ppi"]["ci"]
+    ego_coverage = coverage_caveat.hub_interval_sentence(
+        coverage_caveat.open_judge_cell("egocentric-10k", "manipulation", ego_ci["lo"], ego_ci["hi"])
+    )
+    margin_coverage = coverage_caveat.hub_margin_sentence(
+        coverage_caveat.open_judge_epic_margin("manipulation", margin["ci_pp"]["lo"], margin["ci_pp"]["hi"])
+    )
+    coverage_limitations = coverage_caveat.hub_limitations(coverage_caveat.facts())
 
     def h1_row(name: str, block: dict[str, Any], label: str) -> str:
         b = block[name]
@@ -317,6 +330,7 @@ Against human gold (one rater, n = {n_primary} primary labels, rubric v1.2.0):
   {_pct(ppi_ego_m["ppi"]["ci"]["hi"])}]) vs published {_pct(ppi_ego_m["published"])}%;
   judge alone {_pct(ppi_ego_m["naive"]["value"])}%. Not clustered by worker (no worker id on
   these frames) -- a lower bound on the true width.
+  {ego_coverage}
 - **Every judge error in the gold set inflates the statistic.** {err["total_errors"]} errors
   across {conf["n"]} frames: hand count {err["hand_count"]["over"]} over-counts out of
   {err["hand_count"]["at_risk_over"]} frames that could be over-counted and
@@ -330,7 +344,7 @@ Against human gold (one rater, n = {n_primary} primary labels, rubric v1.2.0):
   published {margin["published_margin_pp"]:+.2f}pp to {margin["corrected_margin_pp"]:+.2f}pp
   (95% CI [{margin["ci_pp"]["lo"]:.2f}, {margin["ci_pp"]["hi"]:.2f}]). The sign flips and the
   interval still covers the published value, so this fails to resolve the margin rather than
-  refuting it. About {margin["gold_per_arm_to_exclude_published"]["gold_per_arm"]} gold frames per
+  refuting it. {margin_coverage} About {margin["gold_per_arm_to_exclude_published"]["gold_per_arm"]} gold frames per
   arm would settle it, against the {ppi_ego_m["ppi"]["n_gold"]} and 60 that exist; an earlier
   revision of this card said 59, on a calculation that wrongly scaled the whole standard error
   with the gold sample (`DECISIONS.md` D088).
@@ -370,6 +384,8 @@ read the audited prompt before writing the rubric. Human gold is n = {n_primary}
 the pre-registered 600; every interval is correspondingly wide and every negative result is
 ambiguous between "no effect" and "cannot see one". No cluster-robust interval exists yet: the
 evaluation release ships no worker id. All of this is in the repo's `docs/RED-TEAM.md`.
+
+{coverage_limitations}
 
 ## Contributing a second rater
 
