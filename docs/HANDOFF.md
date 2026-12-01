@@ -165,8 +165,12 @@ current.
   deletes that branch: `docs/HISTORY-WAIVER-CLEANUP.md` has the evidence, the steps and the
   removal patch (D123).
   (2) `data/h6_a8_predictions.json` did not
-  regenerate byte for byte on GitHub's runner, though it does locally; cause not established,
-  nothing relaxed, still open. `docs/CI-COVERAGE.md` has what runs when and the limits.
+  regenerate byte for byte on GitHub's runner, though it does locally. That was the state
+  when D110 and D117 were written and it is no longer open: D126 measured the difference
+  (probabilities only, no class), D127 and D129 moved the two prediction files from the byte
+  gate to committed features and a numeric replay, and D130 commits the first green run's
+  reports, resets the two provisional tolerances from them and records a controlled
+  experiment on the cause. `docs/CI-COVERAGE.md` has what runs when and the limits.
 - **The integrated branch is ahead of the `paper-v2.1` tag, and its paper is not the tagged
   one (D116).** Commits after the tag change `paper/`, while the version name, the date and
   the tag stayed where they were. So three things carry the name `paper-v2.1` and are
@@ -192,7 +196,7 @@ current.
   r2-audit-export`; no decision entry of its own, recorded in D117). No label was created.
   Open for the owner: whether handing the rater sheet to the rater is inside PREREG-V2's
   "reads `docs/RUBRIC.md` and nothing else"; the runbook lists two alternatives.
-- **Decisions run D001–D129 as of 2026-12-01 (D097–D125 appended 2026-11-30, D126–D129 the day after).** D126 keeps a determinism drift on GitHub's runner as measured evidence, D127 regenerates the probe's prediction files from committed, pinned DINOv2 features (`data/dinov2_features_frozen.json`) and makes a fresh extraction a separate numeric check in CI, and D128 records the integration of the ten third-wave branches. D129 records that GitHub's runner did not return the two prediction files byte for byte even from the committed features (last-digit differences in the confidences, classes identical); the two files left the byte gate for an offline numeric replay, classes exactly and confidences within 1e-9. `FEATURE_ABS_TOL` in `scripts/check_dinov2_reextraction.py` is provisional until a runner's report resets it. D103 adds the
+- **Decisions run D001–D130 as of 2026-12-01 (D097–D125 appended 2026-11-30, D126–D130 the day after).** D126 keeps a determinism drift on GitHub's runner as measured evidence, D127 regenerates the probe's prediction files from committed, pinned DINOv2 features (`data/dinov2_features_frozen.json`) and makes a fresh extraction a separate numeric check in CI, and D128 records the integration of the ten third-wave branches. D129 records that GitHub's runner did not return the two prediction files byte for byte even from the committed features (last-digit differences in the confidences, classes identical); the two files left the byte gate for an offline numeric replay, classes exactly and confidences within 1e-9. `FEATURE_ABS_TOL` and `PROBA_ABS_TOL` in `scripts/check_dinov2_reextraction.py` were provisional; D130 resets both from the runner reports committed under `docs/observations/dinov2-reextraction/`, with `tests/test_dinov2_tolerances.py` holding each tolerance to those files, and records what `scripts/dinov2_kernel_experiment.py` found about the cause. D103 adds the
   post hoc paired test of net over-calling (`data/net_overcall_posthoc.json`,
   `make net-overcall`), D104 the exploratory H6 failure diagnostics, D105 the fresh-clone
   reproduction gate, D106 the release-metadata gate and availability snapshot, and D107

@@ -1,0 +1,166 @@
+{
+  "what": "One machine, the same frames, weights and library versions; each condition is a fresh process with the named environment variables added. Fresh DINOv2 features and the committed probe's confidences are compared with the committed ones. scripts/dinov2_kernel_experiment.py, D130. Not a gate.",
+  "observed_at": "2026-12-01T03:02:21Z",
+  "environment": {
+    "platform": "Linux-6.8.0-1060-aws-x86_64-with-glibc2.35",
+    "python": "3.11.18",
+    "cpu": {
+      "model_name": "Intel(R) Xeon(R) Processor",
+      "machine": "x86_64",
+      "logical_cpus": 8,
+      "flags_of_interest": {
+        "sse4_2": true,
+        "avx": true,
+        "avx2": true,
+        "fma": true,
+        "avx512f": false,
+        "avx512bw": false,
+        "avx512vl": false,
+        "avx512_vnni": false,
+        "amx_tile": false
+      }
+    },
+    "torch": "2.14.0+cu130",
+    "torch_num_threads": 8,
+    "torch_mkldnn_available": true,
+    "numpy": "2.4.3",
+    "scikit_learn": "1.8.0",
+    "transformers": "5.16.1",
+    "pillow": "12.3.0",
+    "github_actions": false,
+    "github_run_id": null,
+    "github_sha": null,
+    "runner_image": null,
+    "runner_image_version": null
+  },
+  "frozen_features": {
+    "path": "data/dinov2_features_frozen.json",
+    "sha256": "45d01aea7f4db7494504bbb07fa587ba8dbb2b29f2f41c35c643474c26e94b2b"
+  },
+  "frames_extracted_per_condition": "the first 8 of the 303 frozen frame ids in sorted order",
+  "conditions_requested": [
+    "all_torch_isa_lowered",
+    "threads_2",
+    "as_is",
+    "numpy_both_lowered",
+    "numpy_openblas_nehalem",
+    "numpy_no_avx2_fma",
+    "aten_default",
+    "mkl_sse42",
+    "onednn_sse41",
+    "threads_1",
+    "as_is_again"
+  ],
+  "conditions": {
+    "all_torch_isa_lowered": {
+      "factor": "instruction_set",
+      "environment_added": {
+        "ATEN_CPU_CAPABILITY": "default",
+        "ONEDNN_MAX_CPU_ISA": "SSE41",
+        "MKL_ENABLE_INSTRUCTIONS": "SSE4_2"
+      },
+      "replay_on_frozen_features": {
+        "n_class_changed": 0,
+        "n_confidences": 396,
+        "n_confidence_bit_identical": 396,
+        "max_abs_confidence_diff": 0.0
+      },
+      "torch_num_threads": 8,
+      "torch_cpu_capability": "DEFAULT",
+      "fresh_extraction": {
+        "n_inputs_differing": 0,
+        "n_frames": 8,
+        "n_frames_bit_identical": 0,
+        "max_abs_feature_diff": 9.834766387939453e-06,
+        "mean_abs_feature_diff": 1.5230267536026076e-06,
+        "n_confidences": 9,
+        "n_class_changed": 0,
+        "max_abs_confidence_diff": 1.7318766322160783e-06
+      }
+    },
+    "threads_2": {
+      "factor": "threads",
+      "environment_added": {
+        "OMP_NUM_THREADS": "2",
+        "MKL_NUM_THREADS": "2"
+      },
+      "replay_on_frozen_features": {
+        "n_class_changed": 0,
+        "n_confidences": 396,
+        "n_confidence_bit_identical": 396,
+        "max_abs_confidence_diff": 0.0
+      },
+      "torch_num_threads": 2,
+      "torch_cpu_capability": "AVX2",
+      "fresh_extraction": {
+        "n_inputs_differing": 0,
+        "n_frames": 8,
+        "n_frames_bit_identical": 8,
+        "max_abs_feature_diff": 0.0,
+        "mean_abs_feature_diff": 0.0,
+        "n_confidences": 9,
+        "n_class_changed": 0,
+        "max_abs_confidence_diff": 0.0
+      }
+    },
+    "as_is": {
+      "factor": "none",
+      "environment_added": {},
+      "replay_on_frozen_features": {
+        "n_class_changed": 0,
+        "n_confidences": 396,
+        "n_confidence_bit_identical": 396,
+        "max_abs_confidence_diff": 0.0
+      },
+      "torch_num_threads": 8,
+      "torch_cpu_capability": "AVX2",
+      "fresh_extraction": {
+        "n_inputs_differing": 0,
+        "n_frames": 8,
+        "n_frames_bit_identical": 8,
+        "max_abs_feature_diff": 0.0,
+        "mean_abs_feature_diff": 0.0,
+        "n_confidences": 9,
+        "n_class_changed": 0,
+        "max_abs_confidence_diff": 0.0
+      }
+    },
+    "numpy_both_lowered": {
+      "factor": "instruction_set_numpy",
+      "environment_added": {
+        "OPENBLAS_CORETYPE": "NEHALEM",
+        "NPY_DISABLE_CPU_FEATURES": "AVX2 FMA3"
+      },
+      "replay_on_frozen_features": {
+        "n_class_changed": 0,
+        "n_confidences": 396,
+        "n_confidence_bit_identical": 282,
+        "max_abs_confidence_diff": 1.887379141862766e-15
+      }
+    },
+    "numpy_openblas_nehalem": {
+      "factor": "instruction_set_numpy",
+      "environment_added": {
+        "OPENBLAS_CORETYPE": "NEHALEM"
+      },
+      "replay_on_frozen_features": {
+        "n_class_changed": 0,
+        "n_confidences": 396,
+        "n_confidence_bit_identical": 282,
+        "max_abs_confidence_diff": 1.887379141862766e-15
+      }
+    },
+    "numpy_no_avx2_fma": {
+      "factor": "instruction_set_numpy",
+      "environment_added": {
+        "NPY_DISABLE_CPU_FEATURES": "AVX2 FMA3"
+      },
+      "replay_on_frozen_features": {
+        "n_class_changed": 0,
+        "n_confidences": 396,
+        "n_confidence_bit_identical": 396,
+        "max_abs_confidence_diff": 0.0
+      }
+    }
+  }
+}
