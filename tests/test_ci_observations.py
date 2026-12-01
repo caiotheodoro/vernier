@@ -1,6 +1,6 @@
 """The committed CI reports are held to the run record, to their commits and to the tolerances.
 
-`scripts/check_ci_observations.py`, `docs/DECISIONS.md` D131. Each test builds the smallest
+`scripts/check_ci_observations.py`, `docs/DECISIONS.md` D131 and D140. Each test builds the smallest
 repository that has the property and shows the gate naming it; the last ones run the gate on
 this repository.
 """
@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -87,7 +88,10 @@ def test_a_consistent_record_passes_and_says_what_it_measured(tmp_path: Path, ca
     assert cio.main(["--root", str(tmp_path)]) == 0
     out = capsys.readouterr().out
     assert "recorded conclusion success; runner CPU cpu-a; artifact digests 1 of 1 match" in out
-    assert "FEATURE_ABS_TOL = 0.0005; largest committed runner measurement 5.000e-05 (1 value(s)); ratio 10" in out
+    assert (
+        "FEATURE_ABS_TOL = 0.0005; largest committed measurement 5.000e-05 "
+        "(1 value(s), largest in docs/observations/ci-runs/77/dinov2-reextraction.json); ratio 10, held to 5-10x"
+    ) in out
 
 
 def test_a_report_of_a_run_github_was_not_seen_to_have_is_refused(tmp_path: Path) -> None:
@@ -165,18 +169,58 @@ def test_without_git_history_the_digest_check_is_reported_as_not_run(tmp_path: P
     ("kwargs", "expected"),
     [
         # Loosened with no measurement behind it.
-        ({"feature_tol": "1e-3"}, "FEATURE_ABS_TOL = 0.001 is 20.00x the largest runner measurement 5.000e-05, over 10x"),
-        ({"proba_tol": "1e-3"}, "PROBA_ABS_TOL = 0.001 is 50.00x the largest runner measurement 2.000e-05, over 10x"),
+        ({"feature_tol": "1e-3"}, ("FEATURE_ABS_TOL = 0.001 is 20.00x the largest committed measurement 5.000e-05", "over 10x")),
+        ({"proba_tol": "1e-3"}, ("PROBA_ABS_TOL = 0.001 is 50.00x the largest committed measurement 2.000e-05", "over 10x")),
         # A measurement that has come too near the tolerance.
-        ({"feature_diff": 4e-4}, "FEATURE_ABS_TOL = 0.0005 is 1.25x the largest runner measurement 4.000e-04, under 2x"),
-        ({"fresh_diff": 1.5e-4}, "PROBA_ABS_TOL = 0.0002 is 1.33x the largest runner measurement 1.500e-04, under 2x"),
-        # D129's reopening condition.
-        ({"replay_diff": 2e-11}, "within 0.01 of REPLAY_ABS_TOL = 1e-09: D129 is to be reopened, not the bound raised"),
+        ({"feature_diff": 4e-4}, ("FEATURE_ABS_TOL = 0.0005 is 1.25x the largest committed measurement 4.000e-04", "under 5x")),
+        ({"fresh_diff": 1.5e-4}, ("PROBA_ABS_TOL = 0.0002 is 1.33x the largest committed measurement 1.500e-04", "under 5x")),
+        # Between two and five times: D131's gate alone let these through, D130's test did not (D140).
+        ({"feature_diff": 1.5e-4}, ("FEATURE_ABS_TOL = 0.0005 is 3.33x", "under 5x")),
+        ({"fresh_diff": 5e-5}, ("PROBA_ABS_TOL = 0.0002 is 4.00x", "under 5x")),
+        # D129's reopening condition, at D130's four orders; the second passed the gate's two.
+        ({"replay_diff": 2e-11}, ("within 0.0001 of REPLAY_ABS_TOL = 1e-09: D129 is to be reopened, not the bound raised",)),
+        ({"replay_diff": 5e-13}, ("within 0.0001 of REPLAY_ABS_TOL = 1e-09: D129 is to be reopened, not the bound raised",)),
     ],
 )
-def test_a_tolerance_the_measurements_do_not_support_is_named(tmp_path: Path, kwargs: dict[str, Any], expected: str) -> None:
+def test_a_tolerance_the_measurements_do_not_support_is_named(tmp_path: Path, kwargs: dict[str, Any], expected: tuple[str, ...]) -> None:
     _build(tmp_path, **kwargs)
-    assert any(expected in f for f in _findings(tmp_path)), _findings(tmp_path)
+    findings = _findings(tmp_path)
+    assert any(all(part in f for part in expected) for f in findings), findings
+
+
+def test_the_gate_and_the_test_apply_one_rule() -> None:
+    """D140: the factors and the observation list exist once, in dinov2_observations.py."""
+    import dinov2_observations as obs
+
+    assert (cio.HEADROOM_MIN, cio.HEADROOM_MAX) == (obs.HEADROOM_MIN, obs.HEADROOM_MAX)
+    assert cio.tolerances is obs.tolerances
+    gate_source = (_REPO / "scripts" / "check_ci_observations.py").read_text()
+    test_source = (_REPO / "tests" / "test_dinov2_tolerances.py").read_text()
+    for source in (gate_source, test_source):
+        assert not re.search(r"^\w*HEADROOM\w* *= *[\d.]", source, flags=re.MULTILINE)
+
+
+def test_an_observation_outside_a_run_directory_counts_too(tmp_path: Path) -> None:
+    """The experiment and the freezing machine's report were read by the test only; the gate reads them now."""
+    _build(tmp_path)
+    _write(tmp_path / cio.DRIFT_DIR / "kernel-experiment.json", {
+        "frames_extracted_per_condition": "the first 8 of the 303 frozen frame ids in sorted order",
+        "conditions": {"lowered": {
+            "fresh_extraction": {"max_abs_feature_diff": 2e-4, "max_abs_confidence_diff": 1e-6},
+            "replay_on_frozen_features": {"max_abs_confidence_diff": 0.0},
+        }},
+    })
+    findings = _findings(tmp_path)
+    assert any("FEATURE_ABS_TOL = 0.0005 is 2.50x" in f and "kernel-experiment.json#lowered" in f for f in findings), findings
+
+
+def test_the_same_report_committed_twice_is_refused(tmp_path: Path) -> None:
+    _build(tmp_path)
+    source = tmp_path / cio.RUNS_DIR / _RUN / cio.REPLAY
+    _write(tmp_path / cio.DRIFT_DIR / f"ci-run-{_RUN}-replay.json", source.read_text())
+    findings = _findings(tmp_path)
+    assert any("are the same bytes" in f for f in findings), findings
+    assert any(f"ci-run-{_RUN}-replay.json is a run's uploaded report" in f for f in findings), findings
 
 
 def test_a_kept_drift_report_counts_as_a_confidence_measurement(tmp_path: Path) -> None:

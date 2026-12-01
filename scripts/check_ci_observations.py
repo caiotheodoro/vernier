@@ -16,12 +16,18 @@ evidence has them committed here, unedited, and this gate (`make check-ci-observ
    git history (an exported archive) or a shallow one, this check cannot run and says so.
 3. **The tolerances come from the measurements.** `FEATURE_ABS_TOL` and `PROBA_ABS_TOL` in
    `scripts/check_dinov2_reextraction.py` must each sit between `HEADROOM_MIN` and
-   `HEADROOM_MAX` times the largest difference any committed runner report shows. A
-   measurement committed later that comes within `HEADROOM_MIN` of a tolerance fails this gate
-   until a dated entry resets the value; a tolerance loosened without a measurement fails it
-   too. `REPLAY_ABS_TOL` is D129's and is not reset here: a replay difference within
-   `REPLAY_NEAR` of it, or any class change in any report, fails, which is D129's own
-   condition for reopening.
+   `HEADROOM_MAX` times the largest difference any committed observation shows, and
+   `REPLAY_ABS_TOL` (D129's, not reset here) between the replay differences and the backbone
+   drifts. The rule, its factors and the list of observations are
+   `scripts/dinov2_observations.py`'s and are written nowhere else (D140):
+   `tests/test_dinov2_tolerances.py` calls the same functions. A measurement committed later
+   that comes within `HEADROOM_MIN` of a tolerance fails this gate until a dated entry resets
+   the value; a tolerance loosened without a measurement fails it too; a replay difference
+   near D129's bound, or any class change in any report, fails, which is D129's own condition
+   for reopening.
+4. **An observation is committed once.** No two files under `docs/observations/` have the same
+   bytes, and a run's uploaded report is not filed under
+   `docs/observations/dinov2-reextraction/`, where no provenance record ties it to a commit.
 
 It reads files and git objects. It never contacts GitHub; `scripts/observe_ci_runs.py` does.
 """
@@ -29,7 +35,6 @@ It reads files and git objects. It never contacts GitHub; `scripts/observe_ci_ru
 from __future__ import annotations
 
 import argparse
-import ast
 import hashlib
 import json
 import subprocess
@@ -38,36 +43,22 @@ from pathlib import Path
 from typing import Any
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
-RUNS_DIR = "docs/observations/ci-runs"
-DRIFT_DIR = "docs/observations/dinov2-reextraction"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import dinov2_observations as obs  # noqa: E402
+
+# The gate's callers name these here; each is the shared module's, not a second definition.
+RUNS_DIR = obs.RUNS_DIR
+DRIFT_DIR = obs.DRIFT_DIR
+TOLERANCE_SOURCE = obs.TOLERANCE_SOURCE
+REEXTRACTION = obs.REEXTRACTION
+REPLAY = obs.REPLAY
+HEADROOM_MIN = obs.HEADROOM_MIN
+HEADROOM_MAX = obs.HEADROOM_MAX
+tolerances = obs.tolerances
 SNAPSHOT = "docs/CI-RUNS.json"
-TOLERANCE_SOURCE = "scripts/check_dinov2_reextraction.py"
 PROVENANCE = "provenance.json"
-REEXTRACTION = "dinov2-reextraction.json"
-REPLAY = "h6-predictions-replay.json"
 KNOWN_REPORTS = (PROVENANCE, REEXTRACTION, REPLAY)
-# A tolerance is at least twice and at most ten times the largest difference measured on a runner.
-HEADROOM_MIN = 2.0
-HEADROOM_MAX = 10.0
-# D129: "a difference near the bound" reopens the entry. Near is within two orders of magnitude.
-REPLAY_NEAR = 1e-2
-
-
-def tolerances(root: Path) -> dict[str, float]:
-    """The three module-level constants, read from the source without importing torch."""
-    wanted = {"FEATURE_ABS_TOL", "PROBA_ABS_TOL", "REPLAY_ABS_TOL"}
-    found: dict[str, float] = {}
-    for node in ast.parse((root / TOLERANCE_SOURCE).read_text()).body:
-        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
-            name = node.targets[0].id
-            if name in wanted:
-                found[name] = float(ast.literal_eval(node.value))
-    missing = sorted(wanted - set(found))
-    if missing:
-        raise ValueError(f"{TOLERANCE_SOURCE} no longer defines {', '.join(missing)} as a literal")
-    return found
-
-
 def observed_runs(snapshot: dict[str, Any]) -> dict[str, dict[str, Any]]:
     """run id -> {head_sha, conclusion}, from every place the snapshot lists a run."""
     runs: dict[str, dict[str, Any]] = {}
@@ -123,7 +114,7 @@ def _prediction_blocks(report: dict[str, Any], key: str) -> list[tuple[str, dict
 def check_run(root: Path, directory: Path, runs: dict[str, dict[str, Any]], *, with_history: bool) -> tuple[list[str], dict[str, Any]]:
     run_id = directory.name
     findings: list[str] = []
-    facts: dict[str, Any] = {"run": run_id, "feature": [], "confidence": [], "replay": [], "digests_checked": None}
+    facts: dict[str, Any] = {"run": run_id, "digests_checked": None}
     unknown = sorted(p.name for p in directory.iterdir() if p.name not in KNOWN_REPORTS)
     if unknown:
         findings.append(f"run {run_id}: unexpected file(s) {', '.join(unknown)}")
@@ -156,38 +147,7 @@ def check_run(root: Path, directory: Path, runs: dict[str, dict[str, Any]], *, w
         for label, block in [*_prediction_blocks(report, "predictions_from_frozen_features"), *_prediction_blocks(report, "predictions_from_fresh_features")]:
             if block.get("n_class_changed"):
                 findings.append(f"run {run_id}: {name} shows {block['n_class_changed']} predicted class(es) changed in {label}")
-        for _, block in _prediction_blocks(report, "predictions_from_frozen_features"):
-            facts["replay"].append(float(block["max_abs_confidence_diff"]))
-        if name == REEXTRACTION:
-            facts["feature"].append(float(report["features"]["max_abs_diff"]))
-            for _, block in _prediction_blocks(report, "predictions_from_fresh_features"):
-                facts["confidence"].append(float(block["max_abs_confidence_diff"]))
     return findings, facts
-
-
-def drift_confidences(root: Path) -> list[float]:
-    """D126's kept drift reports: a runner's fresh extraction against the committed confidences."""
-    values: list[float] = []
-    for path in sorted((root / DRIFT_DIR).glob("ci-run-*-drift.json")):
-        for entry in json.loads(path.read_text()).get("files", {}).values():
-            largest = entry.get("size", {}).get("largest_float_difference")
-            if largest is not None:
-                values.append(float(largest))
-    return values
-
-
-def check_headroom(name: str, tolerance: float, measured: list[float]) -> list[str]:
-    if not measured:
-        return [f"{name} = {tolerance:g} rests on no committed runner measurement"]
-    largest = max(measured)
-    if largest <= 0:
-        return [f"{name}: the largest committed runner measurement is {largest:g}; a tolerance cannot be set from it"]
-    ratio = tolerance / largest
-    if ratio < HEADROOM_MIN:
-        return [f"{name} = {tolerance:g} is {ratio:.2f}x the largest runner measurement {largest:.3e}, under {HEADROOM_MIN:g}x: reset it in a dated entry"]
-    if ratio > HEADROOM_MAX:
-        return [f"{name} = {tolerance:g} is {ratio:.2f}x the largest runner measurement {largest:.3e}, over {HEADROOM_MAX:g}x: it is looser than the measurements support"]
-    return []
 
 
 def check(root: Path) -> tuple[list[str], list[str]]:
@@ -203,30 +163,19 @@ def check(root: Path) -> tuple[list[str], list[str]]:
     why_not = history_available(root)
     if why_not:
         notes.append(f"artifact digests NOT checked against their commits: {why_not}")
-    feature: list[float] = []
-    confidence: list[float] = drift_confidences(root)
-    replay: list[float] = []
     for directory in directories:
         run_findings, facts = check_run(root, directory, runs, with_history=why_not is None)
         findings += run_findings
-        feature += facts["feature"]
-        confidence += facts["confidence"]
-        replay += facts["replay"]
         digests = facts["digests_checked"] or "not checked"
         notes.append(
             f"run {facts['run']} on {str(facts.get('commit'))[:12]}: recorded conclusion {facts.get('conclusion')}; "
             f"runner CPU {facts.get('cpu')}; artifact digests {digests}"
         )
-    tol = tolerances(root)
-    findings += check_headroom("FEATURE_ABS_TOL", tol["FEATURE_ABS_TOL"], feature)
-    findings += check_headroom("PROBA_ABS_TOL", tol["PROBA_ABS_TOL"], confidence)
-    if replay and max(replay) > tol["REPLAY_ABS_TOL"] * REPLAY_NEAR:
-        findings.append(
-            f"a committed replay report shows {max(replay):.3e}, within {REPLAY_NEAR:g} of REPLAY_ABS_TOL = {tol['REPLAY_ABS_TOL']:g}: D129 is to be reopened, not the bound raised"
-        )
-    for name, measured in (("FEATURE_ABS_TOL", feature), ("PROBA_ABS_TOL", confidence), ("REPLAY_ABS_TOL", replay)):
-        if measured and max(measured) > 0:
-            notes.append(f"{name} = {tol[name]:g}; largest committed runner measurement {max(measured):.3e} ({len(measured)} value(s)); ratio {tol[name] / max(measured):.3g}")
+    observed = obs.collect(root)
+    findings += obs.check_tolerances(root, observed)
+    findings += obs.duplicates(root)
+    findings += obs.misfiled(root)
+    notes += obs.describe(root, observed)
     return findings, notes
 
 
