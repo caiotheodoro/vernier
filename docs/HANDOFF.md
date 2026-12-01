@@ -182,6 +182,16 @@ current.
   range and do not cite this file; bringing it in through generated macros is for the next
   paper revision. The registered follow-up has to show coverage along the path, not at four
   points.
+- **D143 (2026-12-01): D133's path was one line of a surface, and the rater was still the truth.**
+  `data/ppi_coverage_surface_posthoc.json` (`make ppi-coverage-surface`) moves the two judge rows
+  separately (coverage far below D133's path minimum in most cells, deepest in populations the
+  gold rows reject), asks what the intervals cover when the rater errs at rates read from the
+  blind re-label (much less, for a prevalence; a margin with the error in both corpora holds up
+  better), and repeats the exact test with overdispersed counts and no rounding (it tolerates
+  more dependence than D133's rounded figure, and no rater error shared by both corpora touches
+  it). Figures are in the file's `summary`. Nothing printed anywhere cites it yet, for the same
+  reason as D133. The registered follow-up has to show coverage on the surface and say what it
+  covers under rater error; only the second rater (R2-G1) can measure the latter.
 - **CI runs on `hillclimb/**` pushes without a pull request (D110), and two gates were red in
   the runs observed before integration.** `docs/CI-RUNS.md` has the runs of the worker
   branch. (1) The `history` job refused the fixture blob that only

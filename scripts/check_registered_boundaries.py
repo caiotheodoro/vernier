@@ -152,6 +152,10 @@ DERIVED: tuple[Derived, ...] = (
         "data/ppi_coverage_profile_posthoc.json", "post_hoc", "D133", "scripts/ppi_coverage_profile_posthoc.py",
         ("status", "post_hoc"),
     ),
+    Derived(
+        "data/ppi_coverage_surface_posthoc.json", "post_hoc", "D143", "scripts/ppi_coverage_surface_posthoc.py",
+        ("status", "post_hoc"),
+    ),
     Derived("data/margin_exploratory.json", "post_hoc", "D079", "scripts/margin_analysis.py", ("estimand", "exploratory")),
     Derived(
         "data/uncertainty_sensitivity.json", "post_hoc", "D108", "scripts/uncertainty_sensitivity.py",
@@ -325,6 +329,9 @@ KNOWN_BOOLEANS: dict[str, str] = {
     "trace_to_source_video": "", "worker_clustered_interval": "", "authenticated": "",
     "has_frame_id": "", "in_org_listing": "", "pin_is_head": "", "status_equals_control": "",
     "gated": "",
+    # data/ppi_coverage_surface_posthoc.json (D143): where on the grid a cell's lowest simulated
+    # coverage lies. They describe the grid, not a hypothesis.
+    "surface_min_rows_differ": "", "surface_min_on_grid_edge": "",
     # D133's artifact against D119's: one post-hoc simulation compared with another's minimum.
     "covers_less_than_d119_min_somewhere": "", "covers_less_than_d119_min_where_not_rejected": "",
     "manipulation": "",  # data/rung1_stored_labels.json: a label, one per frame
