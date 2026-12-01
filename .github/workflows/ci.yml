@@ -83,8 +83,11 @@ jobs:
 
       - run: make validate
 
-      - name: deterministic artifacts, including the slow generators
-        run: python scripts/check_deterministic_artifacts.py --slow --require-claimed-python
+      # `--slow` adds the check that needs the network: the DINOv2 features are re-extracted on
+      # this runner and compared with the committed ones (bit-identical inputs, identical
+      # classes, values within tolerance; D118). What it measured is uploaded below.
+      - name: deterministic artifacts, and the DINOv2 re-extraction against the committed features
+        run: python scripts/check_deterministic_artifacts.py --slow --require-claimed-python --numeric-report ci-provenance/dinov2-reextraction.json
       - name: nothing the gates ran left the tree changed
         run: git diff --exit-code -- . ':(exclude)paper/generated/provenance.tex'
 
@@ -95,7 +98,10 @@ jobs:
         if: always()
         with:
           name: ci-provenance-${{ github.sha }}
-          path: ci-provenance/provenance.json
+          # The re-extraction report exists only if that step got as far as measuring.
+          path: |
+            ci-provenance/provenance.json
+            ci-provenance/dinov2-reextraction.json
           if-no-files-found: error
 
   # The Space is ~2,000 lines of TypeScript that no gate touched until D073's rebuild.

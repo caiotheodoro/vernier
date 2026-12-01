@@ -11,7 +11,7 @@
         domain-bias distil calibrate probe card validate privacy-gate \
         test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures margin paper paper-tables install-hooks paper-source \
         cluster-posthoc inter-rater-v2 uncertainty \
-        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow ci-runs check-paper-stamp ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish
+        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic freeze-dinov2-features ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow ci-runs check-paper-stamp ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish
 
 NOT_YET = @echo "not yet implemented -- see docs/HANDOFF.md for which wave lands this" >&2 && exit 1
 PASS ?= primary
@@ -219,8 +219,11 @@ ci-runs:  ## NETWORK, read-only: record which runs of the validation workflow Gi
 release-hygiene:  ## Nothing oversized, ignored-but-tracked, credential-named or image-bearing is tracked or staged under hf/ or space/dist/.
 	python3 scripts/check_release_hygiene.py
 
-check-deterministic:  ## Regenerate every deterministic artifact and compare with the committed bytes (tree restored afterwards). SLOW=1 adds the minute-long ones.
+check-deterministic:  ## Regenerate every deterministic artifact and compare with the committed bytes (tree restored afterwards). SLOW=1 adds the network half: the DINOv2 re-extraction, compared numerically (D118).
 	python3 scripts/check_deterministic_artifacts.py $(if $(SLOW),--slow,)
+
+freeze-dinov2-features:  ## Network. Rewrite data/dinov2_features_frozen.json from a fresh extraction; refused unless it reproduces the committed predictions exactly (D118). Re-pin the digest it prints by hand.
+	python3 scripts/check_dinov2_reextraction.py --freeze
 
 ci-provenance:  ## Print the provenance record CI uploads: commit, interpreter, locked versions, artifact digests.
 	python3 scripts/ci_provenance.py

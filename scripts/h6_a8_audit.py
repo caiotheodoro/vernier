@@ -8,12 +8,15 @@ of the three could be read off a committed file. This module supplies them witho
 
 Two halves, kept apart on purpose:
 
-- `main()` is the only part that touches the network. It loads the committed probe
-  (`data/rung1_probe.joblib`), re-extracts DINOv2 features for the exact held-out frames
-  `scripts/distill_rung1.py` scored (same seed, same selection function, same feature code),
-  and writes the probe's per-frame predictions to `data/h6_a8_predictions.json`. It refuses to
-  write unless the fidelity it reproduces equals the committed one, so the predictions file
-  cannot silently describe a different probe or a different split.
+- `main()` loads the committed probe (`data/rung1_probe.joblib`) and the committed DINOv2
+  features of the exact held-out frames `scripts/distill_rung1.py` scored (same seed, same
+  selection function; `data/dinov2_features_frozen.json`, pinned by digest), and writes the
+  probe's per-frame predictions to `data/h6_a8_predictions.json`. It refuses to write unless
+  the fidelity it reproduces equals the committed one, so the predictions file cannot
+  silently describe a different probe or a different split. It is offline since
+  `docs/DECISIONS.md` D118: a float32 forward pass is not bit-identical across CPUs, so the
+  features are a committed input, and `scripts/check_dinov2_reextraction.py` is the part that
+  touches the network, re-extracting them and comparing numerically.
 - `baseline_report()` is pure and offline. `scripts/wave4_analysis.py` calls it to build the
   `h6_a8_baseline` block from committed files. The constant baseline needs no features at
   all; the probe's per-class and chance-corrected figures need the predictions file, and are
@@ -48,8 +51,8 @@ _GOLD_SAMPLES = ("G200-ego", "G200-ego4d", "G200-epic")
 _TERNARY: tuple[object, ...] = (0, 1, 2)
 _BINARY: tuple[object, ...] = (False, True)
 _WHY_PREDICTIONS_ABSENT = (
-    "data/h6_a8_predictions.json is not on disk. It is written by scripts/h6_a8_audit.py, "
-    "which needs the evaluation parquets and the DINOv2 backbone; the constant baseline "
+    "data/h6_a8_predictions.json is not on disk. It is written by scripts/h6_a8_audit.py "
+    "from the committed probe and the committed DINOv2 features; the constant baseline "
     "above needs neither and is reported regardless."
 )
 
@@ -268,38 +271,48 @@ def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def main() -> int:
-    from distill_rung1 import _BACKBONE, _PROBE_PATH, _extract_features
-
-    from vernier.distil.linear_probe import LinearProbe
+def scored_frame_ids() -> tuple[list[str], list[str]]:
+    """`(holdout_ids, gold_ids)`: the frames `data/h6_a8_predictions.json` covers, in its order."""
     from vernier.labels.store import HumanLabelStore
 
     rung1 = json.loads(_RUNG1_PATH.read_text())
-    stored_labels = json.loads(_STORED_LABELS_PATH.read_text())
-    by_id = {rec["frame_id"]: rec for rec in stored_labels}
     _, holdout_ids = reproduce_stored_split(
-        stored_labels, n_train=rung1["n_train"], n_holdout=rung1["n_fidelity_holdout"]
+        json.loads(_STORED_LABELS_PATH.read_text()),
+        n_train=rung1["n_train"],
+        n_holdout=rung1["n_fidelity_holdout"],
     )
     primary = HumanLabelStore(Path("data/labels") / "caio").read_pass("primary")
     calibration, evaluation = reproduce_gold_split(
         primary, n_calibration=rung1["n_calibration_gold"], n_eval=rung1["n_eval_gold"]
     )
-    gold_ids = sorted(lab.frame_id for lab in calibration + evaluation)
+    return holdout_ids, sorted(lab.frame_id for lab in calibration + evaluation)
+
+
+def prediction_rows(ids: list[str], features: dict[str, list[float]]) -> list[dict[str, Any]]:
+    """The committed probe's class and confidence for `ids`, from already-extracted features."""
+    from distill_rung1 import _PROBE_PATH
+
+    from vernier.distil.linear_probe import LinearProbe
 
     probe = LinearProbe.load(_PROBE_PATH)
-    holdout_features = _extract_features(holdout_ids, _membership_by_id(_E10K_SAMPLES))
-    gold_features = _extract_features(gold_ids, _membership_by_id(_GOLD_SAMPLES))
+    matrix = [features[fid] for fid in ids]
+    return [
+        {"frame_id": fid, "probe_hands_visible": pred, "probe_max_proba": proba}
+        for fid, pred, proba in zip(
+            ids, probe.predict(matrix), probe.predict_proba(matrix), strict=True
+        )
+    ]
 
-    def _rows(ids: list[str], features: dict[str, list[float]]) -> list[dict[str, Any]]:
-        matrix = [features[fid] for fid in ids]
-        return [
-            {"frame_id": fid, "probe_hands_visible": pred, "probe_max_proba": proba}
-            for fid, pred, proba in zip(
-                ids, probe.predict(matrix), probe.predict_proba(matrix), strict=True
-            )
-        ]
 
-    holdout_rows = _rows(holdout_ids, holdout_features)
+def main() -> int:
+    from distill_rung1 import _BACKBONE, _PROBE_PATH, load_frozen_features
+
+    rung1 = json.loads(_RUNG1_PATH.read_text())
+    by_id = {rec["frame_id"]: rec for rec in json.loads(_STORED_LABELS_PATH.read_text())}
+    holdout_ids, gold_ids = scored_frame_ids()
+    features = load_frozen_features(holdout_ids + gold_ids)
+
+    holdout_rows = prediction_rows(holdout_ids, features)
     matches = sum(
         1 for row in holdout_rows if row["probe_hands_visible"] == by_id[row["frame_id"]]["hands_visible"]
     )
@@ -324,7 +337,7 @@ def main() -> int:
         "probe_sha256": _sha256(_PROBE_PATH),
         "reproduced_fidelity": reproduced,
         "holdout": holdout_rows,
-        "gold": _rows(gold_ids, gold_features),
+        "gold": prediction_rows(gold_ids, features),
     }
     PREDICTIONS_PATH.write_text(json.dumps(payload, indent=2) + "\n")
     print(f"reproduced fidelity {reproduced} ({matches}/{len(holdout_rows)}), matches {_RUNG1_PATH}")

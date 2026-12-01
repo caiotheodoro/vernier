@@ -10,6 +10,14 @@ The gate never leaves the tree changed: outputs are snapshotted first and restor
 pass or fail. `paper/generated/provenance.tex` stamps the content commit (D111), so its
 `\\vernierGitRev` line is excluded from the comparison and nothing else is.
 
+One thing a byte comparison cannot cover is a float32 forward pass of a vision backbone: it
+is not bit-identical across CPUs (`docs/DECISIONS.md` D118 has the measurement). The two
+prediction files that depend on one are therefore regenerated here from committed, pinned
+features, byte for byte and offline like everything else, and `--slow` adds the other half:
+`scripts/check_dinov2_reextraction.py` re-runs the backbone over the network and requires
+bit-identical preprocessed inputs, identical predicted classes, and features and confidences
+within a stated tolerance of the committed ones. It writes nothing in the tree.
+
 Byte identity is claimed on Python 3.11 only (`docs/DECISIONS.md` D102 F4: `sum()` on floats is
 compensated from 3.12, and the card digest differs on 3.13). On another interpreter the gate
 says it checked nothing and exits 0, or refuses with `--require-claimed-python` (CI), rather
@@ -70,15 +78,40 @@ GENERATORS: tuple[Generator, ...] = (
     Generator("card", ("scripts/emit_card.py",), ("MEASUREMENT_CARD.json",), ok_exit_codes=(0, 1)),
     Generator("paper-tables", ("scripts/export_paper_tables.py",), ("paper/generated",)),
     Generator("space-stats", ("scripts/export_space_data.py", "--stats-only"), ("space/public/data/stats.json",)),
-    # Reloads the committed probe and re-predicts; about a minute, so opt-in locally, on in CI.
-    Generator("h6-a8-audit", ("scripts/h6_a8_audit.py",), ("data/h6_a8_predictions.json",), slow=True),
+    # The committed probe on the committed features (D118): offline, a few seconds.
+    Generator("h6-a8-audit", ("scripts/h6_a8_audit.py",), ("data/h6_a8_predictions.json",)),
     Generator(
         "h6-all-labels-extract",
         ("scripts/h6_all_labels_posthoc.py", "--extract"),
         ("data/h6_all_labels_predictions.json", "data/h6_all_labels_posthoc.json", "docs/H6-ALL-LABELS-POSTHOC.md"),
-        slow=True,
     ),
 )
+
+
+@dataclass(frozen=True)
+class NumericCheck:
+    """A slow check that compares numerically instead of by bytes, and says why it must."""
+
+    name: str
+    argv: tuple[str, ...]
+    report_flag: str  # passed with a path when the caller wants what was measured saved
+
+
+# Run with `--slow`: they need the network and minutes. Each exits nonzero on disagreement.
+NUMERIC_CHECKS: tuple[NumericCheck, ...] = (
+    NumericCheck("dinov2-reextraction", ("scripts/check_dinov2_reextraction.py",), "--report"),
+)
+
+
+def run_numeric_check(root: Path, numeric: NumericCheck, report: Path | None) -> list[str]:
+    """Run one numeric check, its output passed through. Returns the reasons it failed."""
+    argv = [sys.executable, *numeric.argv]
+    if report is not None:
+        argv += [numeric.report_flag, str(report)]
+    proc = subprocess.run(argv, cwd=root, check=False)
+    if proc.returncode != 0:
+        return [f"{numeric.name}: exited {proc.returncode}"]
+    return []
 
 
 def _files(root: Path, outputs: tuple[str, ...]) -> list[Path]:
@@ -154,7 +187,17 @@ def uncommitted(root: Path, generator: Generator) -> list[str]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", type=Path, default=_REPO_ROOT)
-    parser.add_argument("--slow", action="store_true", help="include generators marked slow")
+    parser.add_argument(
+        "--slow",
+        action="store_true",
+        help="include generators marked slow, and the numeric checks that need the network",
+    )
+    parser.add_argument(
+        "--numeric-report",
+        type=Path,
+        default=None,
+        help="with --slow: save what the numeric check measured to this JSON file",
+    )
     parser.add_argument(
         "--require-claimed-python",
         action="store_true",
@@ -172,13 +215,14 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         print(f"deterministic-artifacts: SKIPPED, NOTHING WAS CHECKED: {message}.", file=sys.stderr)
         return 0
-    known = {g.name for g in GENERATORS}
+    known = {g.name for g in GENERATORS} | {n.name for n in NUMERIC_CHECKS}
     unknown = sorted(set(args.only) - known)
     if unknown:
         print(f"deterministic-artifacts: unknown generator(s) {unknown}; known: {sorted(known)}", file=sys.stderr)
         return 2
     selected = [g for g in GENERATORS if (g.name in args.only if args.only else args.slow or not g.slow)]
-    skipped = [g.name for g in GENERATORS if g not in selected]
+    numeric = [n for n in NUMERIC_CHECKS if (n.name in args.only if args.only else args.slow)]
+    skipped = [g.name for g in GENERATORS if g not in selected] + [n.name for n in NUMERIC_CHECKS if n not in numeric]
     failures = 0
     for generator in selected:
         dirty = uncommitted(root, generator)
@@ -191,12 +235,29 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"deterministic-artifacts: DRIFT {line}", file=sys.stderr)
         else:
             print(f"deterministic-artifacts: {generator.name}: regenerates byte for byte")
+    numeric_failures = 0
+    for check_ in numeric:
+        sys.stdout.flush()
+        problems = run_numeric_check(root, check_, args.numeric_report)
+        if problems:
+            numeric_failures += 1
+            for line in problems:
+                print(f"deterministic-artifacts: DISAGREES {line}", file=sys.stderr)
+        else:
+            print(f"deterministic-artifacts: {check_.name}: agrees within its stated tolerances")
     if skipped:
         print(f"deterministic-artifacts: not run: {skipped}")
-    if failures:
-        print(f"deterministic-artifacts: REFUSING, {failures} of {len(selected)} generator(s) drifted.", file=sys.stderr)
+    if failures or numeric_failures:
+        print(
+            f"deterministic-artifacts: REFUSING, {failures} of {len(selected)} generator(s) drifted"
+            f" and {numeric_failures} of {len(numeric)} numeric check(s) disagreed.",
+            file=sys.stderr,
+        )
         return 1
-    print(f"deterministic-artifacts: {len(selected)} generator(s) reproduce the committed bytes.")
+    print(
+        f"deterministic-artifacts: {len(selected)} generator(s) reproduce the committed bytes"
+        + (f"; {len(numeric)} numeric check(s) agree." if numeric else ".")
+    )
     return 0
 
 
