@@ -5363,7 +5363,7 @@ Written on `hillclimb/w8-integrated-vernier` after D169, by the integration. No 
 
 ---
 
-## D171 — The owner's decision on D141's comparison between machines gets a package that can be run: the evidence, which way the spread moved, and every alternative on record applied to the same reports; nothing is decided and no rule changed (2026-12-02 UTC)
+## D173 — The owner's decision on D141's comparison between machines gets a package that can be run: the evidence, which way the spread moved, and every alternative on record applied to the same reports; nothing is decided and no rule changed (2026-12-02 UTC)
 
 Post hoc tooling, on no path to a verdict. No tolerance changed value. No factor, function or reading of D141's rule changed, and `scripts/dinov2_observations.py`, `scripts/check_ci_observations.py` and `scripts/check_dinov2_reextraction.py` are byte for byte what they were. No frozen file, membership manifest, label, prediction file, frozen feature or committed observation changed content. The held run is still held and `make check-ci-observations` still ends with `NOT CLOSED`. The eighth verifier's nonblocking item 2 says the rule decision is the owner's; this entry is not that decision and does not close the item.
 

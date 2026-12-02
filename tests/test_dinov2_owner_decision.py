@@ -141,7 +141,7 @@ def test_the_reference_bounds_contain_the_spread_as_frozen_and_obey_the_triangle
 
 
 def test_what_d171_reads_from_the_record_is_in_the_record(record: dict[str, Any]) -> None:
-    """D171 states these in words and types no figure; if a report changes one, the entry needs a later one."""
+    """D173 states these in words and types no figure; if a report changes one, the entry needs a later one."""
     feature = record["direction"]["feature"]
     assert feature["share_of_log_spread_from_lowering_the_smallest"] > 0.5
     assert feature["refuses_from_raising_alone"] is False and feature["refuses_from_lowering_alone"] is False
