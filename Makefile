@@ -12,7 +12,6 @@
         test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures margin paper paper-tables install-hooks paper-source \
         cluster-posthoc inter-rater-v2 uncertainty \
         r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic freeze-dinov2-features ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow check-ci-observations check-ci-observations-admit-held ci-runs ci-runs-all ci-runs-status check-ci-runs-status check-paper-stamp paper-rc check-paper-rc ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish coverage-caveat check-coverage-caveat check-registered-boundaries h2-replay r2-rehearsal check-r2-rehearsal waiver-cleanup-check waiver-cleanup-observe waiver-removal hf-package hf-package-verify hf-load-check snapshot-status ppi-coverage-profile hf-package-offline check-space-build waiver-followup-check waiver-followup-clone waiver-followup-github waiver-followup-rehearse paper-rc-status check-paper-rc-status rater-review-sensitivity hf-publish-dry-run hf-load-verify hf-ready hf-publish-package paper-rc-read posthoc-companion check-posthoc-companion check-evidence-archive evidence-archive-index evidence-archive-wave evidence-archive-pending evidence-archive-close evidence-archive-status check-branch-reconcile ppi-coverage-surface ppi-surface-kernel-experiment waiver-owner-preflight waiver-owner-postdelete waiver-runbook-rehearse waiver-owner-check waiver-rehearsal-order waiver-chain-status waiver-chain-run waiver-chain-narrow registered-boundary-fuzz check-registered-boundary-fuzz registered-boundary-fuzz-baseline ppi-surface-independence-audit ppi-surface-drift-reconstruction ci-record-close check-ci-record-close ci-record-close-plan
-.PHONY: evidence-archive-settle ci-record-previous-close
 
 NOT_YET = @echo "not yet implemented -- see docs/HANDOFF.md for which wave lands this" >&2 && exit 1
 PASS ?= primary
@@ -410,6 +409,8 @@ ci-record-close:  ## NETWORK, read-only, and two local commits; pushes nothing. 
 
 check-ci-record-close:  ## Offline, strict, NOT in validate: the record names a head with a green run in every job, no merge lies between that head and HEAD, and the tree at HEAD is that head's apart from the record, the handoff's status block and the paper stamp's revision line. Fails on a stale record even when the handoff says it is stale. The gate for a final head; the first push of an integrated head cannot pass it (D139, D140).
 	python3 scripts/ci_record_close.py --check
+
+.PHONY: evidence-archive-settle ci-record-previous-close
 
 ci-record-previous-close:  ## Offline: which commit the close before this one left as the head (the commits after the recorded head that changed the record alone), and whether the committed record lists a run of it. The next `make ci-record-close` must find that run in its retake and writes how it ended under `previous_close`, with the date the head was committed and the date it was observed, or refuses; `make check-ci-record-close` rederives the account and fails when it was edited or is absent.
 	python3 scripts/ci_record_close.py --previous-close
