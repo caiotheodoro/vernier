@@ -45,7 +45,7 @@ What is stale is recomputed from the checkout at every step, so there is no stat
 - reads the remote and `--network` was not given, or no remote-tracking ref of the clone holds `HEAD` (push first; `run` never pushes);
 - reads `HEAD` as committed and the work tree has changes (commit them, or give `--commit`, which commits each step's declared files and nothing else).
 
-Before it starts a rehearsal it runs four cheap gates of `make validate` that a merge or an entry leaves stale (`CHEAP_GATES`), and does not start while one fails: the post-delete rehearsal would report the same failure at its end.
+Before it starts a rehearsal it runs four cheap gates of `make validate` that a merge or an entry leaves stale (`CHEAP_GATES`), and does not start while one fails. Before the post-delete rehearsal alone it also runs the narrow probe below, and does not start it while the probe fails. In both cases the post-delete rehearsal would report the same failure at its end.
 
 The journal under `.tmp/waiver-rehearsal-chain/` is not committed and is not what resuming rests on. It answers the one question the checkout cannot: whether a step started earlier is still running. If its process is alive, `run` starts nothing and exits 4. The seventh wave's integration began by finding a rehearsal already running from an interrupted session; this is that check as a program. Each step's output is kept beside the journal.
 

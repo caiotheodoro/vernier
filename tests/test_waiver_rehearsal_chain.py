@@ -19,8 +19,10 @@ import pytest
 _REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_REPO / "scripts"))
 
+import history_waiver_cleanup as hwc  # noqa: E402
 import history_waiver_followup as hwf  # noqa: E402
 import history_waiver_owner as hwo  # noqa: E402
+import secret_scan  # noqa: E402
 import waiver_rehearsal_chain as chain  # noqa: E402
 
 POST, RUN = chain.POST_DELETE, chain.RUNBOOK
@@ -40,7 +42,9 @@ def test_every_step_comes_after_the_steps_it_names_and_runs_a_real_target_on_tra
             assert step.command.split()[1] in rules, step.command
         else:
             assert (_REPO / step.command.split()[1]).exists(), step.command
-        assert step.writes and set(step.writes) <= tracked, step.key
+        # The removal deletes its own patch: on the tree it leaves, that one file is rightly gone.
+        gone = {str(hwc.PATCH_PATH)} if not secret_scan.HISTORY_WAIVERS else set()
+        assert step.writes and set(step.writes) - gone <= tracked, step.key
     assert all(gate in rules.get("validate", set()) for gate in chain.CHEAP_GATES)
     assert all(key in keys and need in keys for key, need in chain.NEEDS_USABLE.items())
     assert all((_REPO / t).exists() for t in chain.NARROW_TESTS)
@@ -132,6 +136,7 @@ class World:
         self.interrupt_at: str | None = None
         self.stray: str | None = None
         self.sticky: set[str] = set()
+        self.probed = 0
         _git(root, "init", "-q", "-b", "main")
         _git(root, "config", "user.email", "t@example.invalid")
         _git(root, "config", "user.name", "t")
@@ -151,6 +156,9 @@ class World:
         log.write_text(command + "\n")
         if command.startswith("make check-"):
             return 1 if command.split()[1] in self.failing_gates else 0
+        if command == chain.NARROW_COMMAND:
+            self.probed += 1
+            return 1 if "narrow" in self.failing_gates else 0
         step = next(s for s in chain.STEPS if s.command == command)
         self.ran.append(step.key)
         if step.key == self.interrupt_at:
@@ -217,6 +225,16 @@ def test_a_slow_step_is_not_started_while_a_cheap_gate_fails(world: World) -> No
     world.failing_gates = {"check-paper-rc-status"}
     assert world.run(commit=True, slow=True) == 1
     assert world.ran == ["space-stats"] and "make check-paper-rc-status" in world.said[-1]
+
+
+def test_the_long_rehearsal_is_not_started_while_the_narrow_probe_fails_and_the_probe_runs_before_it_alone(world: World) -> None:
+    world.failing_gates = {"narrow"}
+    assert world.run(commit=True, slow=True) == 1
+    assert world.ran == ["space-stats"] and world.probed == 1 and chain.NARROW_COMMAND in world.said[-1]
+    world.failing_gates = set()
+    world.stale.add(RUN)
+    assert world.run(commit=True, slow=True) == 0
+    assert world.ran == ["space-stats", POST, RUN, "paper-stamp"] and world.probed == 2
 
 
 def test_a_step_that_writes_a_file_it_does_not_declare_stops_the_run_uncommitted(world: World) -> None:

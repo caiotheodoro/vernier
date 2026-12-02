@@ -322,7 +322,9 @@ def test_the_suite_asks_less_of_the_runbook_record_once_the_table_is_empty_which
     if secret_scan.HISTORY_WAIVERS:
         assert hwo.check(tmp_path) == 1  # with the waiver in place, stale digests are refused
         assert hwo.runbook_rehearsal_problems(tmp_path)[:2] == _STALE_RUNBOOK
-    emptied = hwc.removal_edits(lambda p: (tmp_path / p).read_text())[hwc.SCAN_PATH][1]
+    # On the tree the removal leaves there is no edit left to make: the scan is already the emptied one.
+    edits = hwc.removal_edits(lambda p: (tmp_path / p).read_text())
+    emptied = edits[hwc.SCAN_PATH][1] if hwc.SCAN_PATH in edits else (tmp_path / hwc.SCAN_PATH).read_text()
     (tmp_path / hwc.SCAN_PATH).write_text(emptied)
     assert hwc.waiver_table_is_empty(emptied)
     monkeypatch.setattr(secret_scan, "HISTORY_WAIVERS", {})

@@ -11,7 +11,7 @@ of them, and holds the order as data:
     python3 scripts/waiver_rehearsal_chain.py status [--deep] [--json]   # offline, writes nothing
     python3 scripts/waiver_rehearsal_chain.py plan [--deep]              # offline, writes nothing
     python3 scripts/waiver_rehearsal_chain.py run [--slow] [--network] [--commit] [--only KEY]
-    python3 scripts/waiver_rehearsal_chain.py narrow                     # offline, minutes, writes nothing here
+    python3 scripts/waiver_rehearsal_chain.py narrow                     # offline, minutes, writes no tracked file
 
 `status` exits 0 when nothing is stale, 1 when something is, 2 when no order exists. `plan`
 prints what `run` would do. `run` executes the first stale step whose prerequisites are of this
@@ -95,6 +95,7 @@ NEEDS_USABLE = {POST_DELETE: RUNBOOK}
 # Validate gates a decision entry or a merge leaves stale and one command retakes. The long
 # rehearsal fails at its end on any gate but the snapshots', so `run` asks these first.
 CHEAP_GATES = ("check-ci-runs-status", "check-paper-rc-status", "check-registered-boundaries", "check-evidence-archive")
+NARROW_COMMAND = "python3 scripts/waiver_rehearsal_chain.py narrow"
 NARROW_TESTS = ("tests/test_history_waiver_cleanup.py", "tests/test_history_waiver_followup.py", "tests/test_history_waiver_owner.py", "tests/test_waiver_rehearsal_chain.py")
 
 # A reason that starts with this is not a stale record: the question could not be put (a module
@@ -366,6 +367,9 @@ def run(  # noqa: C901, PLR0911, PLR0912, PLR0913 - one loop, one reason per sto
             if failing:
                 say(f"waiver-chain: before `{step.command}`: {', '.join(f'`make {g}`' for g in failing)} fail(s) on this tree, and the rehearsal's `make validate` would fail on the same. Not started. Logs under {JOURNAL.parent}.")
                 return 1
+        if step.key == POST_DELETE and runner(root, NARROW_COMMAND, logs / "gate-narrow.log") != 0:
+            say(f"waiver-chain: before `{step.command}`: `{NARROW_COMMAND}` fails: a waiver test does not pass on the tree the removal leaves, and the rehearsal would report it at its end. Not started. See {JOURNAL.parent}/gate-narrow.log.")
+            return 1
         log = logs / f"{len(events):03d}-{step.key}.log"
         head = hwc._git(root, "rev-parse", "HEAD").strip()
         events.append({"step": step.key, "command": step.command, "head": head, "started_at": _now(), "pid": os.getpid(), "log": str(log.relative_to(root)), "exit": None})
@@ -397,7 +401,8 @@ def narrow(root: Path, tests: tuple[str, ...] = NARROW_TESTS) -> dict[str, Any]:
     """The post-delete path as far as the commit, in a scratch remote and clone, and then only
     `tests`. What it can find: a waiver test that fails on the tree the removal leaves, which the
     post-delete rehearsal would report after its whole `make validate`. What it cannot: any other
-    gate. Deletes a branch of the scratch remote only; writes nothing in `root`."""
+    gate. Deletes a branch of the scratch remote only; in `root` it writes the suite's output
+    under the ignored `.tmp/` and nothing else."""
     waivers = secret_scan.HISTORY_WAIVERS
     env = hwo._scratch_env()
     with tempfile.TemporaryDirectory(prefix="vernier-waiver-narrow-") as tmp:
@@ -423,9 +428,16 @@ def narrow(root: Path, tests: tuple[str, ...] = NARROW_TESTS) -> dict[str, Any]:
         subprocess.run(["git", "add", "-A"], cwd=work, check=True, capture_output=True, env=env)
         committed = subprocess.run(["git", "commit", "-q", "-m", "narrow probe: the tree the removal leaves"], cwd=work, capture_output=True, text=True, check=False, env=env)
         present = [t for t in tests if (work / t).exists()]
-        suite = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", *present], cwd=work, capture_output=True, text=True, check=False, env=env)
+        # The package under test is the scratch clone's, whatever the interpreter has installed.
+        suite = subprocess.run(
+            [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", *present],
+            cwd=work, capture_output=True, text=True, check=False, env=env | {"PYTHONPATH": str(work / "src")},
+        )  # fmt: skip
         failed = sorted(set(re.findall(r"^FAILED (tests/[\w./]+::\w+)", suite.stdout, re.M)))
-        summary = hwf._PYTEST_SUMMARY.findall(suite.stdout)
+        summary = re.findall(r"^=*\s*(\d+ (?:passed|failed|skipped|error)[^=\n]*?) in [\d.]+s", suite.stdout, re.M)
+        log = root / JOURNAL.parent / "narrow-pytest.log"
+        log.parent.mkdir(parents=True, exist_ok=True)
+        log.write_text(suite.stdout + suite.stderr)
     return {
         "head_commit": hwc._git(root, "rev-parse", "HEAD").strip(),
         "refs_deleted_on_the_scratch_remote": [hwc.short_ref(r) for r in doomed],
@@ -436,7 +448,7 @@ def narrow(root: Path, tests: tuple[str, ...] = NARROW_TESTS) -> dict[str, Any]:
         "pytest_exit": suite.returncode,
         "pytest": summary,
         "failed": failed,
-        "tail": suite.stdout[-1500:] if suite.returncode else "",
+        "log": str(JOURNAL.parent / "narrow-pytest.log"),
         "ok": removal.returncode == 0 and stats.returncode == 0 and committed.returncode == 0 and suite.returncode == 0,
     }
 

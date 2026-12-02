@@ -345,7 +345,7 @@ waiver-chain-status:  ## Offline, writes nothing: which record is not of this ch
 waiver-chain-run:  ## Retake what is stale, in order, stopping where a flag, a commit or a push is needed; run it again to resume. FLAGS="--slow --network --commit" allow the rehearsals, the remote reads, and a commit of each step's own files.
 	python3 scripts/waiver_rehearsal_chain.py run $(FLAGS)
 
-waiver-chain-narrow:  ## Offline, minutes, writes nothing here: the removal in a scratch remote and clone, then the waiver's own test files alone. A probe before the long rehearsal, not a rehearsal.
+waiver-chain-narrow:  ## Offline, minutes, writes no tracked file: the removal in a scratch remote and clone, then the waiver's own test files alone. A probe before the long rehearsal, not a rehearsal.
 	python3 scripts/waiver_rehearsal_chain.py narrow
 
 # Two locks, both checked: docs/FROZEN.sha256 (docs/PRIVACY-CI.md) and the release lock
