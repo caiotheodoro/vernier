@@ -11,7 +11,7 @@
         domain-bias distil calibrate probe card validate privacy-gate \
         test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures margin paper paper-tables install-hooks paper-source \
         cluster-posthoc inter-rater-v2 uncertainty \
-        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic freeze-dinov2-features ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow check-ci-observations ci-runs ci-runs-all ci-runs-status check-ci-runs-status check-paper-stamp paper-rc check-paper-rc ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish coverage-caveat check-coverage-caveat check-registered-boundaries h2-replay r2-rehearsal check-r2-rehearsal waiver-cleanup-check waiver-cleanup-observe waiver-removal hf-package hf-package-verify hf-load-check snapshot-status ppi-coverage-profile hf-package-offline check-space-build waiver-followup-check waiver-followup-clone waiver-followup-github waiver-followup-rehearse paper-rc-status check-paper-rc-status rater-review-sensitivity hf-publish-dry-run hf-load-verify hf-ready hf-publish-package paper-rc-read posthoc-companion check-posthoc-companion check-evidence-archive evidence-archive-index evidence-archive-wave evidence-archive-pending check-branch-reconcile ppi-coverage-surface ppi-surface-kernel-experiment
+        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic freeze-dinov2-features ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow check-ci-observations ci-runs ci-runs-all ci-runs-status check-ci-runs-status check-paper-stamp paper-rc check-paper-rc ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish coverage-caveat check-coverage-caveat check-registered-boundaries h2-replay r2-rehearsal check-r2-rehearsal waiver-cleanup-check waiver-cleanup-observe waiver-removal hf-package hf-package-verify hf-load-check snapshot-status ppi-coverage-profile hf-package-offline check-space-build waiver-followup-check waiver-followup-clone waiver-followup-github waiver-followup-rehearse paper-rc-status check-paper-rc-status rater-review-sensitivity hf-publish-dry-run hf-load-verify hf-ready hf-publish-package paper-rc-read posthoc-companion check-posthoc-companion check-evidence-archive evidence-archive-index evidence-archive-wave evidence-archive-pending check-branch-reconcile ppi-coverage-surface ppi-surface-kernel-experiment ci-record-close check-ci-record-close ci-record-close-plan
 
 NOT_YET = @echo "not yet implemented -- see docs/HANDOFF.md for which wave lands this" >&2 && exit 1
 PASS ?= primary
@@ -354,6 +354,16 @@ ci-runs-status:  ## Offline (D140): write into docs/HANDOFF.md which branch head
 
 check-ci-runs-status:  ## Offline, in validate (D140): docs/HANDOFF.md says of the CI run record what the history supports. A record behind an integration passes; a handoff that does not say it is behind fails.
 	python3 scripts/ci_runs_status.py --check
+
+WAIT ?= 0
+ci-record-close:  ## NETWORK, read-only, and two local commits; pushes nothing. On the pushed head of BRANCH whose run concluded success in every job: retake docs/CI-RUNS.{json,md} for it (the branches the record names plus ALSO, never fewer RUNS than it had), rewrite the handoff's status block, commit those three files, then retake the paper stamp and commit it alone. Refuses with nothing written when the head is not the pushed one, its run is absent, unfinished (WAIT=minutes polls) or not green, or the retake would drop a run committed reports are filed under. Run by the integration on its final head, not on a worker branch.
+	python3 scripts/ci_record_close.py --close --wait $(WAIT) $(foreach b,$(ALSO),--also "$(b)") $(if $(filter-out 5,$(RUNS)),--runs $(RUNS))
+
+check-ci-record-close:  ## Offline, strict, NOT in validate: the record names a head with a green run in every job, no merge lies between that head and HEAD, and the tree at HEAD is that head's apart from the record, the handoff's status block and the paper stamp's revision line. Fails on a stale record even when the handoff says it is stale. The gate for a final head; the first push of an integrated head cannot pass it (D139, D140).
+	python3 scripts/ci_record_close.py --check
+
+ci-record-close-plan:  ## Offline: where the run record stands for this head, and what ci-record-close would observe and commit.
+	python3 scripts/ci_record_close.py
 
 check-evidence-archive:  ## Offline, in validate (D151): every report archived under docs/archive/objects/ is named by the SHA-256 of its bytes, is about a commit of this history, and has an archived observation of every workflow run it names; docs/archive/README.md is the rendering of the manifest.
 	python3 scripts/evidence_archive.py --check
