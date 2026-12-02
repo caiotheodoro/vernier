@@ -5529,3 +5529,45 @@ Written on `hillclimb/w9/vernier-paper-rc-current-eye-read`, cut from the head o
 
 **Reversal.** Revert the content commit `1b5cd17` and the commits after it on this branch; the record of `d90dbcc` then stands, stale, as the handoff said before.
 
+
+---
+
+## D176 — The ninth integration: nine branches merged, four of them without an entry of their own and entered here; four entries renumbered; one branch not merged; the paper candidate record left stale and said to be (2026-12-02 UTC)
+
+**Status.** Post hoc, and bookkeeping. No registered analysis, label, membership file, frozen or registered file or result artifact is changed by the integration's own commits. Base `7a4da8d` (`hillclimb/w8-integrated-vernier`); branch `hillclimb/w9-integrated-vernier`.
+
+**Merged, in this order.** The first four branches carried no entry, by design, so that numbers would not collide; this entry is theirs.
+
+1. `hillclimb/w9/vernier-final-ci-record-automation` (`76474f4`). `make ci-record-close` now also records the head the previous close pushed and could not record itself (`previous_close` in the snapshot, `make ci-record-previous-close`), a settlement plan for an archived wave is a file that is run (`scripts/settlement_plan.py`, `scripts/settlement_plans/wave-8.json`, `make evidence-archive-settle`), and the close refuses to count a run of its own two commits as the run of the head it records. `docs/CI-COVERAGE.md` has the order for this integration.
+2. `hillclimb/w9/vernier-evidence-archive-wave8` (`1cf9183`). The eighth wave's integration report and verifier report are archived under `docs/archive/` with the run observations they name and the files they cite; the wave's record is closed. Rules 10 and 11 of `make check-evidence-archive` are new: rule 11 refuses an integration of wave N whose archive lacks a closed record of each wave from the fifth to N−1.
+3. `hillclimb/w9/vernier-privacy-receipt-attestation` (`7f6eaed`). A machine without `docs/private/` can now record that absence as what it is (`docs/PRIVACY-ABSENCE.json`, `make privacy-record-absence`), which is not a receipt and is refused as one; a receipt made where the directory exists is imported and checked (`make privacy-import-receipt`, `make check-privacy-receipt`, `make privacy-receipt-controls`). No comparison against private content ran in this wave or in its integration: the directory is on neither machine.
+4. `hillclimb/w9/vernier-r2-conflict-decision-tooling` (`3085be3`). The packet, the session sheet, the import check and the consistency check for the second rater's conflicts (`make r2-conflicts-status`, `make r2-stage-packet`, `make r2-import-check`, `make r2-consistency`). No conflict was decided: that is the two raters'.
+5. `hillclimb/w9/vernier-adversarial-statistical-release-audit` (`a19c515`), D171, under its own number.
+6. `hillclimb/w9/vernier-boundary-survivor-hardening` (`cfcca74`), D172.
+7. `hillclimb/w9/vernier-dinov2-owner-rule-decision` (`0824825`), D173.
+8. `hillclimb/w9/vernier-independent-judge-qualified-wording` (`e7cd6c7`), D174.
+9. `hillclimb/w9/vernier-paper-rc-current-eye-read` (`9039f31`), D175.
+
+**Renumbered.** Five branches each wrote D171. The audit keeps it, being first merged of the five; the other four were renumbered on a local copy of each branch, one commit each, before the merge, wherever the branch's own changed files cite the number and nowhere else: D172, D173, D174, D175 as listed. `docs/HISTORY-WAIVER-FOLLOWUP.{json,md}` name D171 as the then-next entry in a dated record and were left alone. `docs/PAPER-RC.{json,md}` name D175 as the read of the candidate's pages, and `make check-paper-rc-status` accepts the pointer.
+
+**Not merged.** `hillclimb/w9/vernier-snapshot-d149-rehearsal-decision` (`b8ba8f8`). It replaces D149's equality on the rehearsal's expected failures with a rule of its own, and its worker reports no completed rehearsal that holds under that rule and says the branch is not to be merged without one. D149's equality stands, as it did after the eighth integration.
+
+**What the integration edited, beyond resolving conflicts.**
+
+- `scripts/check_registered_boundaries.py`: rule 19 of D172 refuses a boolean in a dated record under a key not in `DATED_BOOLEANS`. Two dated records arrived on other branches than the rule: the fifteen keys of `docs/PRIVACY-ABSENCE.json` and the keys of `docs/DINOV2-OWNER-DECISION.json` are listed, the latter by name where a key is fixed and by the pattern `DATED_BOOLEAN_RUN_KEY` where it carries a workflow run id. Two of the listed keys, `refuses` and `closes_the_held_run`, read like outcomes; they are what D141's tolerance rule gives on a set of committed reports, and no hypothesis's verdict. Listing a key takes it out of rule 19 for every dated record, so each key added is a place the gate reads less: that is the cost, and the names are in the list with their file.
+- `scripts/check_judge_independence_wording.py`: one entry in `_ALLOWED`, for the sentence of D171's design-effect block in `scripts/cluster_posthoc.py` that calls the clusters an independent sample and names the judge only as the source of the answers. D174's gate and D171's sentence first met in the merge.
+- `paper/vernier.tex`: the figure caption D171 extended cited its file with `\path` unprotected, and the paper did not build (tectonic stopped at that line with an undefined control sequence). The audit branch had no TeX engine and says so. `\protect` was added; no word of the caption changed.
+- `docs/archive/`: the eighth wave's settlement plan was run on the merged archive (`make evidence-archive-settle WAVE=8`); it recorded the one pairing the archive branch had not and skipped the two it had.
+- The generated pages and dated snapshots the merges made stale were retaken with their commands, each in its own commit, in the order `make waiver-chain-status` gives.
+
+**The merge commit `0268854` was refused by a gate.** The merge of the boundary branch was committed while `make check-registered-boundaries` refused the merged tree: rule 19 met the privacy record's booleans. The next commit lists them and the gate passes from there. A bisect that lands on `0268854` finds that gate red.
+
+**The paper candidate record is stale, and is left stale.** D175's read is of `2995d29`. After it, D171's sentences and the caption fix changed `paper/vernier.tex` and its generated macros and digests, and D174 changed the description in `.zenodo.json`. The integration rebuilt the PDF of `2995d29` (its SHA-256 equals `pdf.sha256` in `docs/PAPER-RC.json`) and the PDF of the merged tree, and compared the extracted text page by page: every page differs in the build stamp, and pages 6 to 16 and 23 differ in more than the stamp. Those twelve pages were not read again here. The record is rebuilt only with a read behind it (D146), so `docs/PAPER-RC.{json,md}` still describe `2995d29`, `docs/HANDOFF.md` says the record is stale, `make check-paper-rc-status` passes and `make check-paper-rc` fails, as its own description says it will until the candidate is rebuilt. `docs/PAPER-READ.md`, case B of the second read's runbook, is what the next read follows.
+
+**`make check-judge-wording` is not added to `make validate`.** It runs through its test inside `make test`; adding the target would change what `docs/CI-COVERAGE.md` and the workflow check describe, and that is a change for a branch of its own.
+
+**What did not change.** `docs/PRE-REGISTRATION.md`, `docs/PREREG-V2.md`, `docs/RUBRIC.md`, the membership files, the labels, the registered records and sections, `MEASUREMENT_CARD.json` and `CITATION.cff`. No tag, deposit, upload, pull request, version rename or arXiv action. D141's rule is unchanged and no option of D173 is chosen; D149's equality is unchanged; no conflict between the raters is decided; the wording of D174 remains the owner's to set.
+
+**Limits.** The integrator is one program reading nine diffs once. The audit's numbers were checked by the gates that recompute them and by the branch's tests, not by a second derivation. The privacy protocol is exercised only by its controls in scratch repositories. The full `make validate` at the integrated head and the runs GitHub made of it are recorded where they belong, in the integration report and in `docs/CI-RUNS.md`, and not here, since this entry is written before them.
+
+**Reversal.** Each merge is one merge commit and reverts alone, in reverse order; a reverted branch's renumbered entry goes with it and the later numbers stay. Reverting the boundary merge also requires reverting the two `DATED_BOOLEANS` additions; reverting the wording merge, the `_ALLOWED` entry; reverting the audit merge, the caption fix. If the owner reads the twelve pages, `make paper-rc PREV=<the PDF of 2995d29>` with the entry of that read replaces the stale record.
