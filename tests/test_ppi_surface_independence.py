@@ -345,3 +345,54 @@ def test_the_emulator_route_runs_a_prefixed_command() -> None:
     assert "error" not in result, result
     rates = [k for k in ke._leaves(result["block"]) if k.endswith(".common_rate_attaining_it")]
     assert len(rates) == json.loads(_DRIFT_REPORT.read_text())["rate_keys_in_the_block"]
+
+
+# ── a GitHub runner's records (D163) ─────────────────────────────────────────────────────────
+
+_RUNNER_DRIFT = _ROOT / "docs" / "observations" / "ppi-surface" / "ci-run-46835168854-drift-reconstruction.json"
+_RUNNER_STAGES = sorted((_ROOT / "docs" / "observations" / "ppi-surface").glob("ci-run-*-stages.json"))
+
+
+def test_the_runner_drift_record_is_the_committed_scripts_and_fits_the_logged_line(drift_report: dict[str, Any]) -> None:
+    """The statements D163 makes from the record one GitHub runner uploaded, each held to it.
+    The record is as uploaded; it was written on the runner by the script whose digest it carries."""
+    rec: dict[str, Any] = json.loads(_RUNNER_DRIFT.read_text())
+    assert rec["written_by"] == drift_report["written_by"] and rec["schema"] == drift.SCHEMA
+    env = rec["environment"]
+    assert env["github_actions"] is True and env["github_run_id"] == "46835168854"
+    assert env["flags_of_interest"]["avx512f"] is True
+    assert rec["logged"] == drift.logged_difference() and rec["d143_commit"] == ke.D143_COMMIT
+    summary = rec["summary"]
+    assert summary["n_conditions_failed"] == 0 and summary["conditions_on_an_emulated_cpu"] == []
+    # the runner as it was loads the kernel family the committed machine cannot, and fits the line
+    assert summary["conditions_by_kernel_family_loaded"]["SkylakeX"] == ["as_is", "openblas_skylakex"]
+    assert summary["conditions_fitting_the_log_line"] == ["as_is", "openblas_nehalem", "openblas_skylakex"]
+    assert summary["n_distinct_differing_sets_among_those"] == 2
+    assert summary["conditions_reproducing_d143s_file"] == []
+    assert summary["keys_differing"] == ["common_rate_attaining_it"]
+    assert summary["every_difference_is_a_rate_and_its_mirror"] is True
+    # the summary is its conditions: the fit is recomputed from each condition's own difference
+    for name, c in rec["conditions"].items():
+        assert c["cpu"] == "this machine's"
+        assert c["fits_the_log_line"] == drift.fits_the_log(c["difference_from_the_file_d143_committed"], rec["logged"]), name
+        assert (name in summary["conditions_fitting_the_log_line"]) == c["fits_the_log_line"]
+        assert c["differing_set_sha256"] == ke._digest(c["differing_values"])
+    assert rec["conditions"]["as_is"]["differing_set_sha256"] == rec["conditions"]["openblas_skylakex"]["differing_set_sha256"]
+
+
+def test_the_runner_stage_records_agree_with_the_committed_report_at_every_stage_but_the_probe(report: dict[str, Any]) -> None:
+    """Two runners, two CPUs with wider vectors: the C library's probe differs from the committed
+    machine's, and no stage of the small build does. Observation on two machines, nothing more."""
+    assert [p.name for p in _RUNNER_STAGES] == ["ci-run-46833007091-stages.json", "ci-run-46835168854-stages.json"]
+    cpus = set()
+    for path in _RUNNER_STAGES:
+        rec: dict[str, Any] = json.loads(path.read_text())
+        assert rec["written_by"] == report["written_by"] == rec["committed_report_written_by"]
+        assert rec["environment"]["github_run_id"] in path.name and rec["environment"]["flags_of_interest"]["avx512f"] is True
+        assert rec["committed_artifact_sha256"] == report["committed_artifact_sha256"]
+        against = rec["against_the_committed_report"]
+        assert against.pop("libm_probe_identical") is False
+        assert against and all(against.values()), against
+        assert rec["library_inputs_against_the_committed_report"]["bounds_differing"] == 0
+        cpus.add(rec["environment"]["cpu_model"])
+    assert len(cpus) == 2
