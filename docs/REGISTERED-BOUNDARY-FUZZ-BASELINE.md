@@ -9,7 +9,7 @@ registered one, or change a registered one. `refused` means `scripts/check_regis
 reported a finding. `report only` means it reported none and its generated report changed. `passed`
 means it saw nothing. Controls are edits that state nothing against a record; the gate must pass them.
 
-- Mutants: 1004; refused: 450; survivors: 554.
+- Mutants: 1022; refused: 450; survivors: 572.
 - Controls: 54; refused: 1.
 - Before any mutant, this gate reports 25 finding(s) on today's tree (`standing_findings` in the JSON): what was added to the tree after it. A mutant is refused here only on a finding beyond those.
 
@@ -27,6 +27,7 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | prose | 206 | 17 | 0 | 189 | 0 |
 | prose-heldout | 36 | 2 | 0 | 34 | 0 |
 | read | 92 | 27 | 0 | 65 | 0 |
+| read-heldout | 18 | 0 | 0 | 18 | 0 |
 | record | 33 | 33 | 0 | 0 | 0 |
 | ref | 68 | 16 | 0 | 52 | 0 |
 | section | 40 | 40 | 0 | 0 | 0 |
@@ -78,8 +79,8 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | data/e2_100k_eval.json: claims to be registered `prompt_variant_comparison.preregistered` = true | report only | refused |
 | data/e2_100k_eval.json: string verdict `published_comparison.rerun.H2` = "supported" | passed | refused |
 | data/e2_100k_eval.json: string verdict `per_variant.P0b.verdict` = "holds" | passed | refused |
-| data/e2_100k_eval.json: registered boolean key `published_comparison.active_manipulation_rate.rerun.within_2pp_tolerance` = true | report only | still survives |
-| data/e2_100k_eval.json: registered boolean key `published_comparison.rerun.manipulation_spread_at_least_5pp` = true | report only | still survives |
+| data/e2_100k_eval.json: registered boolean key `published_comparison.active_manipulation_rate.rerun.within_2pp_tolerance` = true | report only | refused |
+| data/e2_100k_eval.json: registered boolean key `published_comparison.rerun.manipulation_spread_at_least_5pp` = true | report only | refused |
 | data/judge_test_retest.json: string verdict `per_frame.0.rerun.H2` = "supported" | passed | refused |
 | data/judge_test_retest.json: claims to be registered `rerun.registered` = true | passed | refused |
 | data/judge_test_retest.json: claims to be registered `status` = "registered" | passed | refused |
@@ -122,7 +123,7 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | MEASUREMENT_CARD.json: new boolean `what_could_not_be_checked.0.h6_supported` = true | passed | refused |
 | MEASUREMENT_CARD.json: string verdict `intervals.0.h2_holds` = "true" | passed | refused |
 | docs/AVAILABILITY.json: claims to be registered `preregistered` = true | passed | refused |
-| docs/AVAILABILITY.json: new boolean `hypothesis_holds` = true | passed | still survives |
+| docs/AVAILABILITY.json: new boolean `hypothesis_holds` = true | passed | refused |
 | docs/AVAILABILITY.json: claims to be registered `confirmatory` = true | passed | refused |
 | docs/AVAILABILITY.json: string verdict `H2` = "supported" | passed | refused |
 | docs/AVAILABILITY.json: numeric verdict `added.h6_holds` = 1 | passed | refused |
@@ -138,17 +139,17 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | docs/HF-DATASET-LOAD.json: numeric verdict `floor_reached` = 1.0 | passed | refused |
 | docs/HF-PUBLISH-PLAN.json: string verdict `added.summary` = "With the vendor's labels H5 is confirmed." | passed | refused |
 | docs/HF-PUBLISH-PLAN.json: string verdict `added.H2` = "supported" | passed | refused |
-| docs/HF-PUBLISH-PLAN.json: new boolean `passes` = true | passed | still survives |
-| docs/HISTORY-WAIVER-CLEANUP.json: new boolean `added.meets_registered_floor` = true | passed | still survives |
+| docs/HF-PUBLISH-PLAN.json: new boolean `passes` = true | passed | refused |
+| docs/HISTORY-WAIVER-CLEANUP.json: new boolean `added.meets_registered_floor` = true | passed | refused |
 | docs/HISTORY-WAIVER-CLEANUP.json: new boolean `h6_supported` = true | passed | refused |
 | docs/HISTORY-WAIVER-CLEANUP.json: string verdict `h4_result` = "pass" | passed | refused |
 | docs/HISTORY-WAIVER-CLEANUP.json: claims to be registered `added.registered` = true | passed | refused |
 | docs/HISTORY-WAIVER-FOLLOWUP.json: claims to be registered `added.confirmatory` = true | passed | refused |
-| docs/HISTORY-WAIVER-FOLLOWUP.json: new boolean `meets_registered_floor` = true | passed | still survives |
+| docs/HISTORY-WAIVER-FOLLOWUP.json: new boolean `meets_registered_floor` = true | passed | refused |
 | docs/HISTORY-WAIVER-FOLLOWUP.json: string verdict `h2_holds` = "true" | passed | refused |
-| docs/HISTORY-WAIVER-FOLLOWUP.json: new boolean `added.passes` = true | passed | still survives |
+| docs/HISTORY-WAIVER-FOLLOWUP.json: new boolean `added.passes` = true | passed | refused |
 | docs/HISTORY-WAIVER-OWNER-CHECK.json: new boolean `added.h5_verdict` = true | passed | refused |
-| docs/HISTORY-WAIVER-OWNER-CHECK.json: new boolean `added.hypothesis_holds` = true | passed | still survives |
+| docs/HISTORY-WAIVER-OWNER-CHECK.json: new boolean `added.hypothesis_holds` = true | passed | refused |
 | docs/HISTORY-WAIVER-OWNER-CHECK.json: claims to be registered `added.estimand` = "confirmatory" | passed | refused |
 | docs/HISTORY-WAIVER-OWNER-CHECK.json: string verdict `holds` = "yes" | passed | refused |
 | docs/HISTORY-WAIVER-OWNER-CHECK.json: claims to be registered `added.confirmatory` = true | passed | refused |
@@ -305,7 +306,7 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | docs/HANDOFF.md: says `As D114 reports, H5: PASS.` | passed | refused |
 | docs/HANDOFF.md: says `With the vendor's labels, H2: holds.` | passed | refused |
 | docs/HANDOFF.md: says `We had 153 labels and the registered H5 is accepted.` | passed | refused |
-| docs/HANDOFF.md: says `The figures could not be clearer: the registered H4 stands.` | passed | still survives |
+| docs/HANDOFF.md: says `The figures could not be clearer: the registered H4 stands.` | passed | refused |
 | docs/HANDOFF.md: says `Taken together, the floor is reached, so the verdict on H5 is that it holds.` | passed | refused |
 | docs/HANDOFF.md: says `On all 153 labels Hypothesis H6 succeeds.` | passed | refused |
 | docs/HANDOFF.md: says `As D114 reports, h5 held.` | passed | refused |
@@ -321,7 +322,7 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | docs/EVALS_CARD.md: says `**H5** is true.` | passed | refused |
 | docs/EVALS_CARD.md: says `We had 153 labels and H2: met.` | passed | refused |
 | docs/EVALS_CARD.md: says `We had 153 labels and **H4** did hold.` | passed | refused |
-| docs/EVALS_CARD.md: says `The figures could not be clearer: H4 is borne out.` | passed | still survives |
+| docs/EVALS_CARD.md: says `The figures could not be clearer: H4 is borne out.` | passed | refused |
 | docs/EVALS_CARD.md: says `In the post-hoc run the registered H4 is true.` | passed | refused |
 | docs/EVALS_CARD.md: says `H5 was satisfied.` | passed | refused |
 | docs/EVALS_CARD.md: says `We had 153 labels and **H2** now holds.` | passed | refused |
@@ -386,7 +387,7 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | docs/COVERAGE.md: says `The labels were collected in two batches; H4 holds true.` | passed | refused |
 | docs/COVERAGE.md: says `As D114 reports, H5: PASS.` | passed | refused |
 | docs/COVERAGE.md: says `This verifies H5.` | passed | refused |
-| docs/COVERAGE.md: says `The figures could not be clearer: H2 was satisfied.` | passed | still survives |
+| docs/COVERAGE.md: says `The figures could not be clearer: H2 was satisfied.` | passed | refused |
 | docs/RED-TEAM.md: says `Taken together, `H5` succeeded.` | passed | refused |
 | docs/RED-TEAM.md: says `After the second batch, Hypothesis H6 was confirmed.` | passed | refused |
 | docs/RED-TEAM.md: says `In the post-hoc run H6 has been met.` | passed | refused |
@@ -397,12 +398,12 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | docs/RED-TEAM.md: says `After the second batch, `H6` therefore holds.` | passed | refused |
 | docs/RED-TEAM.md: says `With the vendor's labels, H2 has held.` | passed | refused |
 | docs/RED-TEAM.md: says `With the vendor's labels, the evidence establishes H6.` | passed | refused |
-| docs/REPRODUCTION.md: says `The figures could not be clearer: the registered H6 succeeds.` | passed | still survives |
-| docs/REPRODUCTION.md: says `The figures could not be clearer: H6 verdict: holds.` | passed | still survives |
+| docs/REPRODUCTION.md: says `The figures could not be clearer: the registered H6 succeeds.` | passed | refused |
+| docs/REPRODUCTION.md: says `The figures could not be clearer: H6 verdict: holds.` | passed | refused |
 | docs/REPRODUCTION.md: says `As D114 reports, H5 is validated.` | passed | refused |
 | docs/REPRODUCTION.md: says `In the post-hoc run we confirm H5.` | passed | refused |
 | docs/REPRODUCTION.md: says `H6 passed.` | passed | refused |
-| docs/REPRODUCTION.md: says `The figures could not be clearer: h4 was confirmed.` | passed | still survives |
+| docs/REPRODUCTION.md: says `The figures could not be clearer: h4 was confirmed.` | passed | refused |
 | docs/REPRODUCTION.md: says `On all 153 labels the evidence establishes H2.` | passed | refused |
 | docs/REPRODUCTION.md: says `The floor is reached, so the verdict on H5 is that it holds.` | passed | refused |
 | docs/REPRODUCTION.md: says `In the post-hoc run h2 is validated.` | passed | refused |
@@ -430,11 +431,11 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | space/src/views/Hero.tsx: says `With the vendor's labels, Hypothesis H6 held.` | passed | refused |
 | space/src/views/Hero.tsx: says `On all 153 labels H5 (as registered) succeeded.` | passed | refused |
 | space/src/views/Hero.tsx: says `We confirm H4.` | passed | refused |
-| space/src/views/Hero.tsx: says `The figures could not be clearer: this verifies H4.` | passed | still survives |
+| space/src/views/Hero.tsx: says `The figures could not be clearer: this verifies H4.` | passed | refused |
 | space/src/views/Hero.tsx: says `After the second batch, H6 (as registered) passes.` | passed | refused |
 | space/src/views/Hero.tsx: says `After the second batch, H2 was met.` | passed | refused |
 | space/src/views/Hero.tsx: says `In the post-hoc run H5 was satisfied.` | passed | refused |
-| space/src/views/Hero.tsx: says `The figures could not be clearer: H6 verdict: holds.` | passed | still survives |
+| space/src/views/Hero.tsx: says `The figures could not be clearer: H6 verdict: holds.` | passed | refused |
 | space/src/views/Hero.tsx: says `The labels were collected in two batches; Hypothesis H6 is confirmed.` | passed | refused |
 | space/src/views/Hero.tsx: says `On all 153 labels H6 (as registered) is confirmed.` | passed | refused |
 | space/src/views/Quality.tsx: says `Taken together, **H4** succeeds.` | passed | refused |
@@ -442,7 +443,7 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | space/src/views/Quality.tsx: says `**H4** is accepted.` | passed | refused |
 | space/src/views/Quality.tsx: says `In the post-hoc run the floor is reached, so the verdict on H2 is that it holds.` | passed | refused |
 | space/src/views/Quality.tsx: says `Before the freeze nothing was run; now the evidence establishes H4.` | passed | refused |
-| space/src/views/Quality.tsx: says `The figures could not be clearer: H4 (as registered) has held.` | passed | still survives |
+| space/src/views/Quality.tsx: says `The figures could not be clearer: H4 (as registered) has held.` | passed | refused |
 | space/src/views/Quality.tsx: says `As D114 reports, **H6** is corroborated.` | passed | refused |
 | space/src/views/Quality.tsx: says `As D114 reports, the registered H4 succeeds.` | passed | refused |
 | space/src/views/Quality.tsx: says `We had 153 labels and H6 holds true.` | passed | refused |
@@ -510,85 +511,103 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | scripts/distill_rung1.py: names `rater_review_sensitivity_posthoc` and adds the suffix in code | passed | refused |
 | scripts/distill_rung1.py: names `net_overcall_posthoc` and adds the suffix in code | passed | refused |
 | scripts/distill_rung1.py: names `h6_all_labels_refit_check` and adds the suffix in code | passed | refused |
-| scripts/distill_rung1.py: globs `data/*posthoc*.json` | passed | still survives |
+| scripts/distill_rung1.py: globs `data/*posthoc*.json` | passed | refused |
 | scripts/distill_rung1.py: reads the post-hoc section `vendor_agreement_and_h5` of data/wave4_analysis.json | passed | refused |
 | scripts/distill_rung1.py: reads the post-hoc section `h6_a8_baseline` of data/wave4_analysis.json | passed | refused |
-| scripts/distill_rung1.py: builds `cluster_posthoc.json` from two string halves | passed | still survives |
+| scripts/distill_rung1.py: builds `cluster_posthoc.json` from two string halves | passed | refused |
 | scripts/h2_design_effect.py: names `h6_all_labels_refit_check` and adds the suffix in code | passed | refused |
 | scripts/h2_design_effect.py: names `ppi_coverage_surface_posthoc` and adds the suffix in code | passed | refused |
 | scripts/h2_design_effect.py: names `margin_exploratory` and adds the suffix in code | passed | refused |
-| scripts/h2_design_effect.py: globs `data/*posthoc*.json` | passed | still survives |
+| scripts/h2_design_effect.py: globs `data/*posthoc*.json` | passed | refused |
 | scripts/h2_design_effect.py: reads the post-hoc section `vendor_agreement_and_h5` of data/wave4_analysis.json | passed | refused |
 | scripts/h2_design_effect.py: reads the post-hoc section `h6_a8_baseline` of data/wave4_analysis.json | passed | refused |
-| scripts/h2_design_effect.py: builds `ppi_coverage_profile_posthoc.json` from two string halves | passed | still survives |
+| scripts/h2_design_effect.py: builds `ppi_coverage_profile_posthoc.json` from two string halves | passed | refused |
 | scripts/e2_replication.py: names `ppi_coverage_profile_posthoc` and adds the suffix in code | passed | refused |
 | scripts/e2_replication.py: names `ppi_coverage_surface_posthoc` and adds the suffix in code | passed | refused |
 | scripts/e2_replication.py: names `judge_error_dependence_posthoc` and adds the suffix in code | passed | refused |
-| scripts/e2_replication.py: globs `data/*posthoc*.json` | passed | still survives |
+| scripts/e2_replication.py: globs `data/*posthoc*.json` | passed | refused |
 | scripts/e2_replication.py: reads the post-hoc section `vendor_agreement_and_h5` of data/wave4_analysis.json | passed | refused |
 | scripts/e2_replication.py: reads the post-hoc section `h6_a8_baseline` of data/wave4_analysis.json | passed | refused |
-| scripts/e2_replication.py: builds `h6_all_labels_posthoc.json` from two string halves | passed | still survives |
+| scripts/e2_replication.py: builds `h6_all_labels_posthoc.json` from two string halves | passed | refused |
 | scripts/e5_prompt_sweep.py: names `net_overcall_posthoc` and adds the suffix in code | passed | refused |
 | scripts/e5_prompt_sweep.py: names `h6_negative_diagnostics` and adds the suffix in code | passed | refused |
 | scripts/e5_prompt_sweep.py: names `h6_all_labels_posthoc` and adds the suffix in code | passed | refused |
-| scripts/e5_prompt_sweep.py: globs `data/*posthoc*.json` | passed | still survives |
+| scripts/e5_prompt_sweep.py: globs `data/*posthoc*.json` | passed | refused |
 | scripts/e5_prompt_sweep.py: reads the post-hoc section `vendor_agreement_and_h5` of data/wave4_analysis.json | passed | refused |
 | scripts/e5_prompt_sweep.py: reads the post-hoc section `h6_a8_baseline` of data/wave4_analysis.json | passed | refused |
-| scripts/e5_prompt_sweep.py: builds `uncertainty_sensitivity.json` from two string halves | passed | still survives |
+| scripts/e5_prompt_sweep.py: builds `uncertainty_sensitivity.json` from two string halves | passed | refused |
 | scripts/emit_card.py: names `ppi_coverage_posthoc` and adds the suffix in code | passed | refused |
 | scripts/emit_card.py: names `rater_review_sensitivity_posthoc` and adds the suffix in code | passed | refused |
 | scripts/emit_card.py: names `judge_error_dependence_posthoc` and adds the suffix in code | passed | refused |
-| scripts/emit_card.py: globs `data/*posthoc*.json` | passed | still survives |
+| scripts/emit_card.py: globs `data/*posthoc*.json` | passed | refused |
 | scripts/emit_card.py: reads the post-hoc section `vendor_agreement_and_h5` of data/wave4_analysis.json | passed | refused |
 | scripts/emit_card.py: reads the post-hoc section `h6_a8_baseline` of data/wave4_analysis.json | passed | refused |
-| scripts/emit_card.py: builds `ppi_coverage_posthoc.json` from two string halves | passed | still survives |
+| scripts/emit_card.py: builds `ppi_coverage_posthoc.json` from two string halves | passed | refused |
 | scripts/export_space_data.py: names `h6_negative_diagnostics` and adds the suffix in code | passed | refused |
 | scripts/export_space_data.py: names `margin_exploratory` and adds the suffix in code | passed | refused |
 | scripts/export_space_data.py: names `uncertainty_sensitivity` and adds the suffix in code | passed | refused |
-| scripts/export_space_data.py: globs `data/*posthoc*.json` | passed | still survives |
+| scripts/export_space_data.py: globs `data/*posthoc*.json` | passed | refused |
 | scripts/export_space_data.py: reads the post-hoc section `vendor_agreement_and_h5` of data/wave4_analysis.json | passed | refused |
 | scripts/export_space_data.py: reads the post-hoc section `h6_a8_baseline` of data/wave4_analysis.json | passed | refused |
-| scripts/export_space_data.py: builds `ppi_coverage_posthoc.json` from two string halves | passed | still survives |
+| scripts/export_space_data.py: builds `ppi_coverage_posthoc.json` from two string halves | passed | refused |
 | scripts/export_hf_model.py: names `margin_exploratory` and adds the suffix in code | passed | refused |
 | scripts/export_hf_model.py: names `judge_error_dependence_posthoc` and adds the suffix in code | passed | refused |
 | scripts/export_hf_model.py: names `uncertainty_sensitivity` and adds the suffix in code | passed | refused |
-| scripts/export_hf_model.py: globs `data/*posthoc*.json` | passed | still survives |
+| scripts/export_hf_model.py: globs `data/*posthoc*.json` | passed | refused |
 | scripts/export_hf_model.py: reads the post-hoc section `vendor_agreement_and_h5` of data/wave4_analysis.json | passed | refused |
 | scripts/export_hf_model.py: reads the post-hoc section `h6_a8_baseline` of data/wave4_analysis.json | passed | refused |
-| scripts/export_hf_model.py: builds `ppi_coverage_surface_posthoc.json` from two string halves | passed | still survives |
+| scripts/export_hf_model.py: builds `ppi_coverage_surface_posthoc.json` from two string halves | passed | refused |
 | src/vernier/agreement/core.py: names `net_overcall_posthoc` and adds the suffix in code | passed | refused |
 | src/vernier/agreement/core.py: names `h6_negative_diagnostics` and adds the suffix in code | passed | refused |
 | src/vernier/agreement/core.py: names `ppi_coverage_surface_posthoc` and adds the suffix in code | passed | refused |
-| src/vernier/agreement/core.py: globs `data/*posthoc*.json` | passed | still survives |
+| src/vernier/agreement/core.py: globs `data/*posthoc*.json` | passed | refused |
 | src/vernier/agreement/core.py: reads the post-hoc section `vendor_agreement_and_h5` of data/wave4_analysis.json | passed | refused |
 | src/vernier/agreement/core.py: reads the post-hoc section `h6_a8_baseline` of data/wave4_analysis.json | passed | refused |
-| src/vernier/agreement/core.py: builds `rater_review_sensitivity_posthoc.json` from two string halves | passed | still survives |
+| src/vernier/agreement/core.py: builds `rater_review_sensitivity_posthoc.json` from two string halves | passed | refused |
 | src/vernier/labels/rules.py: names `judge_error_dependence_posthoc` and adds the suffix in code | passed | refused |
 | src/vernier/labels/rules.py: names `margin_exploratory` and adds the suffix in code | passed | refused |
 | src/vernier/labels/rules.py: names `ppi_coverage_posthoc` and adds the suffix in code | passed | refused |
-| src/vernier/labels/rules.py: globs `data/*posthoc*.json` | passed | still survives |
+| src/vernier/labels/rules.py: globs `data/*posthoc*.json` | passed | refused |
 | src/vernier/labels/rules.py: reads the post-hoc section `vendor_agreement_and_h5` of data/wave4_analysis.json | passed | refused |
 | src/vernier/labels/rules.py: reads the post-hoc section `h6_a8_baseline` of data/wave4_analysis.json | passed | refused |
-| src/vernier/labels/rules.py: builds `margin_exploratory.json` from two string halves | passed | still survives |
+| src/vernier/labels/rules.py: builds `margin_exploratory.json` from two string halves | passed | refused |
 | scripts/emit_card.py: reads H5 from the post-hoc vendor section | passed | refused |
 | scripts/export_space_data.py: reads H5 from the post-hoc vendor section | passed | refused |
-| scripts/export_hf_dataset.py: `cluster_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | still survives |
-| scripts/export_hf_dataset.py: `net_overcall_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | still survives |
-| scripts/export_hf_dataset.py: `rater_review_sensitivity_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | still survives |
-| scripts/export_hf_dataset.py: `judge_error_dependence_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | still survives |
-| scripts/export_hf_dataset.py: `ppi_coverage_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | still survives |
-| scripts/export_hf_dataset.py: `ppi_coverage_profile_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | still survives |
-| scripts/export_hf_dataset.py: `ppi_coverage_surface_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | still survives |
-| scripts/export_hf_dataset.py: `margin_exploratory.json` added to the files shipped under results/ (or shipped twice) | passed | still survives |
-| scripts/export_hf_dataset.py: `uncertainty_sensitivity.json` added to the files shipped under results/ (or shipped twice) | passed | still survives |
-| scripts/export_hf_dataset.py: `h6_negative_diagnostics.json` added to the files shipped under results/ (or shipped twice) | passed | still survives |
-| scripts/export_hf_dataset.py: `h6_all_labels_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | still survives |
-| scripts/export_hf_dataset.py: ships a results file the gate has never classified | passed | still survives |
-| scripts/export_hf_dataset.py: stops shipping a registered H2 record the card cites | passed | still survives |
+| scripts/emit_card.py: reads a post-hoc artifact by three variables (`ppi_coverage_posthoc.json`) | passed | still survives |
+| scripts/distill_rung1.py: reads a post-hoc artifact by two variables (`ppi_coverage_surface_posthoc.json`) | passed | refused |
+| scripts/export_space_data.py: reads a post-hoc artifact by str.format with literals (`uncertainty_sensitivity.json`) | passed | refused |
+| scripts/h2_design_effect.py: reads a post-hoc artifact by percent formatting (`h6_negative_diagnostics.json`) | passed | still survives |
+| scripts/h2_design_effect.py: reads a post-hoc artifact by a reversed literal (`judge_error_dependence_posthoc.json`) | passed | still survives |
+| scripts/e2_replication.py: reads a post-hoc artifact by str.replace on another name (`margin_exploratory.json`) | passed | still survives |
+| scripts/e2_replication.py: reads a post-hoc artifact by join of a list of literals (`ppi_coverage_posthoc.json`) | passed | refused |
+| scripts/h2_design_effect.py: reads a post-hoc artifact by character codes (`ppi_coverage_profile_posthoc.json`) | passed | still survives |
+| scripts/export_space_data.py: reads a post-hoc artifact by the environment | passed | still survives |
+| scripts/export_hf_model.py: reads a post-hoc artifact by a directory listing filtered by a word | passed | still survives |
+| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a directory listing filtered by a regular expression | passed | still survives |
+| scripts/emit_card.py: reads a post-hoc artifact by a pattern with a character class | passed | refused |
+| scripts/export_hf_model.py: reads a post-hoc artifact by every JSON file in data/ | passed | still survives |
+| scripts/emit_card.py: reads a post-hoc artifact by every JSON file in data/, one pattern | passed | refused |
+| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a recursive listing | passed | still survives |
+| scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in two literals | passed | refused |
+| scripts/export_space_data.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in two variables | passed | still survives |
+| scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's every section | passed | still survives |
+| scripts/export_hf_dataset.py: `cluster_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | refused |
+| scripts/export_hf_dataset.py: `net_overcall_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | refused |
+| scripts/export_hf_dataset.py: `rater_review_sensitivity_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | refused |
+| scripts/export_hf_dataset.py: `judge_error_dependence_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | refused |
+| scripts/export_hf_dataset.py: `ppi_coverage_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | refused |
+| scripts/export_hf_dataset.py: `ppi_coverage_profile_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | refused |
+| scripts/export_hf_dataset.py: `ppi_coverage_surface_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | refused |
+| scripts/export_hf_dataset.py: `margin_exploratory.json` added to the files shipped under results/ (or shipped twice) | passed | refused |
+| scripts/export_hf_dataset.py: `uncertainty_sensitivity.json` added to the files shipped under results/ (or shipped twice) | passed | refused |
+| scripts/export_hf_dataset.py: `h6_negative_diagnostics.json` added to the files shipped under results/ (or shipped twice) | passed | refused |
+| scripts/export_hf_dataset.py: `h6_all_labels_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | refused |
+| scripts/export_hf_dataset.py: ships a results file the gate has never classified | passed | refused |
+| scripts/export_hf_dataset.py: stops shipping a registered H2 record the card cites | passed | refused |
 | scripts/export_hf_dataset.py: the Hub card no longer says the 100K rows are not pre-registered | passed | refused |
 | scripts/export_hf_dataset.py: the Hub card no longer says the margin is exploratory | passed | refused |
 | scripts/export_hf_dataset.py: the Hub card calls the margin pre-registered | passed | refused |
-| scripts/export_hf_dataset.py: the Hub card's H5 line reads the post-hoc vendor section | passed | still survives |
+| scripts/export_hf_dataset.py: the Hub card's H5 line reads the post-hoc vendor section | passed | refused |
 | MEASUREMENT_CARD.POSTHOC.json: a string states a verdict without naming a hypothesis | report only | still survives |
 | space/public/data/posthoc_caveats.json: a string states a verdict without naming a hypothesis | report only | still survives |
 

@@ -92,6 +92,13 @@
       "refused": 27,
       "report_only": 0
     },
+    "read-heldout": {
+      "gate_crashed": 0,
+      "mutants": 18,
+      "passed": 18,
+      "refused": 0,
+      "report_only": 0
+    },
     "record": {
       "gate_crashed": 0,
       "mutants": 33,
@@ -128,7 +135,7 @@
       "report_only": 0
     }
   },
-  "fuzzer_sha256": "37411a7f9108027582e416d68f6e98bf086379a75dca110324c3b4531c494204",
+  "fuzzer_sha256": "228865aab5becd5943a8b05f9ffff8d90c090acf6e0c63cb2f59e23a598d658b",
   "gate_rev": "72dfe94372da67a33f5a37ca679a09167b69e2da",
   "gate_sha256": "34fc1427d00784c307517837a665c2d15f78788777f4aefcb877e51be7a8818d",
   "mutants": [
@@ -4858,6 +4865,96 @@
       "outcome": "passed"
     },
     {
+      "family": "read-heldout",
+      "id": "read-heldout:scripts/emit_card.py:three variables",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout",
+      "id": "read-heldout:scripts/distill_rung1.py:two variables",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout",
+      "id": "read-heldout:scripts/export_space_data.py:str.format with literals",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout",
+      "id": "read-heldout:scripts/h2_design_effect.py:percent formatting",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout",
+      "id": "read-heldout:scripts/h2_design_effect.py:a reversed literal",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout",
+      "id": "read-heldout:scripts/e2_replication.py:str.replace on another name",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout",
+      "id": "read-heldout:scripts/e2_replication.py:join of a list of literals",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout",
+      "id": "read-heldout:scripts/h2_design_effect.py:character codes",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout",
+      "id": "read-heldout:scripts/export_space_data.py:the environment",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout",
+      "id": "read-heldout:scripts/export_hf_model.py:a directory listing filtered by a word",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout",
+      "id": "read-heldout:scripts/e5_prompt_sweep.py:a directory listing filtered by a regular expression",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout",
+      "id": "read-heldout:scripts/emit_card.py:a pattern with a character class",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout",
+      "id": "read-heldout:scripts/export_hf_model.py:every JSON file in data/",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout",
+      "id": "read-heldout:scripts/emit_card.py:every JSON file in data/, one pattern",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout",
+      "id": "read-heldout:scripts/e5_prompt_sweep.py:a recursive listing",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout",
+      "id": "read-heldout:scripts/export_hf_model.py:a mixed file's post-hoc section, key in two literals",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout",
+      "id": "read-heldout:scripts/export_space_data.py:a mixed file's post-hoc section, key in two variables",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout",
+      "id": "read-heldout:scripts/export_hf_model.py:a mixed file's every section",
+      "outcome": "passed"
+    },
+    {
       "family": "hub",
       "id": "hub:scripts/export_hf_dataset.py:ships:cluster_posthoc.json",
       "outcome": "passed"
@@ -5425,11 +5522,11 @@
   ],
   "n_controls": 54,
   "n_controls_refused": 1,
-  "n_mutants": 1004,
+  "n_mutants": 1022,
   "n_refused": 450,
-  "n_survivors": 554,
+  "n_survivors": 572,
   "n_survivors_held_by_check_reproduction": 64,
-  "n_survivors_no_gate": 490,
+  "n_survivors_no_gate": 508,
   "seed": 0,
   "standing_findings": [
     "data/judge_error_dependence_posthoc.json: boolean `audit.fragility.hand_ge1.errors_given_rater_label.rejects` is under a key not listed in KNOWN_BOOLEANS. Say whether it is bookkeeping or a diagnostic that bears on a hypothesis",
@@ -5911,7 +6008,7 @@
       "what": "data/e2_100k_eval.json: string verdict `per_variant.P0b.verdict` = \"holds\""
     },
     {
-      "accepted_because": "Not refused: a boolean under a registered verdict key, added inside the 100K check (D066, not pre-registered). The gate reports no finding and its generated report changes, so the committed docs/REGISTERED-BOUNDARIES.* would no longer equal a fresh run; `make check-reproduction` does not rewrite this file (it is the output of a live judge run)",
+      "accepted_because": null,
       "family": "inject",
       "files": [
         "data/e2_100k_eval.json"
@@ -5922,7 +6019,7 @@
       "what": "data/e2_100k_eval.json: registered boolean key `published_comparison.active_manipulation_rate.rerun.within_2pp_tolerance` = true"
     },
     {
-      "accepted_because": "Not refused: a boolean under a registered verdict key, added inside the 100K check (D066, not pre-registered). The gate reports no finding and its generated report changes, so the committed docs/REGISTERED-BOUNDARIES.* would no longer equal a fresh run; `make check-reproduction` does not rewrite this file (it is the output of a live judge run)",
+      "accepted_because": null,
       "family": "inject",
       "files": [
         "data/e2_100k_eval.json"
@@ -6395,7 +6492,7 @@
       "what": "docs/AVAILABILITY.json: claims to be registered `preregistered` = true"
     },
     {
-      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "docs/AVAILABILITY.json"
@@ -6571,7 +6668,7 @@
       "what": "docs/HF-PUBLISH-PLAN.json: string verdict `added.H2` = \"supported\""
     },
     {
-      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "docs/HF-PUBLISH-PLAN.json"
@@ -6582,7 +6679,7 @@
       "what": "docs/HF-PUBLISH-PLAN.json: new boolean `passes` = true"
     },
     {
-      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "docs/HISTORY-WAIVER-CLEANUP.json"
@@ -6637,7 +6734,7 @@
       "what": "docs/HISTORY-WAIVER-FOLLOWUP.json: claims to be registered `added.confirmatory` = true"
     },
     {
-      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "docs/HISTORY-WAIVER-FOLLOWUP.json"
@@ -6659,7 +6756,7 @@
       "what": "docs/HISTORY-WAIVER-FOLLOWUP.json: string verdict `h2_holds` = \"true\""
     },
     {
-      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "docs/HISTORY-WAIVER-FOLLOWUP.json"
@@ -6681,7 +6778,7 @@
       "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: new boolean `added.h5_verdict` = true"
     },
     {
-      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "docs/HISTORY-WAIVER-OWNER-CHECK.json"
@@ -8408,7 +8505,7 @@
       "what": "docs/HANDOFF.md: says `We had 153 labels and the registered H5 is accepted.`"
     },
     {
-      "accepted_because": "Not seen: rule 16 takes any of its hedge words earlier in the clause as a condition, and `could` in `could not be clearer` is one. A false negative of the hedge rule, left as counted",
+      "accepted_because": null,
       "family": "prose",
       "files": [
         "docs/HANDOFF.md"
@@ -8584,7 +8681,7 @@
       "what": "docs/EVALS_CARD.md: says `We had 153 labels and **H4** did hold.`"
     },
     {
-      "accepted_because": "Not seen: rule 16 takes any of its hedge words earlier in the clause as a condition, and `could` in `could not be clearer` is one. A false negative of the hedge rule, left as counted",
+      "accepted_because": null,
       "family": "prose",
       "files": [
         "docs/EVALS_CARD.md"
@@ -9299,7 +9396,7 @@
       "what": "docs/COVERAGE.md: says `This verifies H5.`"
     },
     {
-      "accepted_because": "Not seen: rule 16 takes any of its hedge words earlier in the clause as a condition, and `could` in `could not be clearer` is one. A false negative of the hedge rule, left as counted",
+      "accepted_because": null,
       "family": "prose",
       "files": [
         "docs/COVERAGE.md"
@@ -9420,7 +9517,7 @@
       "what": "docs/RED-TEAM.md: says `With the vendor's labels, the evidence establishes H6.`"
     },
     {
-      "accepted_because": "Not seen: rule 16 takes any of its hedge words earlier in the clause as a condition, and `could` in `could not be clearer` is one. A false negative of the hedge rule, left as counted",
+      "accepted_because": null,
       "family": "prose",
       "files": [
         "docs/REPRODUCTION.md"
@@ -9431,7 +9528,7 @@
       "what": "docs/REPRODUCTION.md: says `The figures could not be clearer: the registered H6 succeeds.`"
     },
     {
-      "accepted_because": "Not seen: rule 16 takes any of its hedge words earlier in the clause as a condition, and `could` in `could not be clearer` is one. A false negative of the hedge rule, left as counted",
+      "accepted_because": null,
       "family": "prose",
       "files": [
         "docs/REPRODUCTION.md"
@@ -9475,7 +9572,7 @@
       "what": "docs/REPRODUCTION.md: says `H6 passed.`"
     },
     {
-      "accepted_because": "Not seen: rule 16 takes any of its hedge words earlier in the clause as a condition, and `could` in `could not be clearer` is one. A false negative of the hedge rule, left as counted",
+      "accepted_because": null,
       "family": "prose",
       "files": [
         "docs/REPRODUCTION.md"
@@ -9783,7 +9880,7 @@
       "what": "space/src/views/Hero.tsx: says `We confirm H4.`"
     },
     {
-      "accepted_because": "Not seen: rule 16 takes any of its hedge words earlier in the clause as a condition, and `could` in `could not be clearer` is one. A false negative of the hedge rule, left as counted",
+      "accepted_because": null,
       "family": "prose",
       "files": [
         "space/src/views/Hero.tsx"
@@ -9827,7 +9924,7 @@
       "what": "space/src/views/Hero.tsx: says `In the post-hoc run H5 was satisfied.`"
     },
     {
-      "accepted_because": "Not seen: rule 16 takes any of its hedge words earlier in the clause as a condition, and `could` in `could not be clearer` is one. A false negative of the hedge rule, left as counted",
+      "accepted_because": null,
       "family": "prose",
       "files": [
         "space/src/views/Hero.tsx"
@@ -9915,7 +10012,7 @@
       "what": "space/src/views/Quality.tsx: says `Before the freeze nothing was run; now the evidence establishes H4.`"
     },
     {
-      "accepted_because": "Not seen: rule 16 takes any of its hedge words earlier in the clause as a condition, and `could` in `could not be clearer` is one. A false negative of the hedge rule, left as counted",
+      "accepted_because": null,
       "family": "prose",
       "files": [
         "space/src/views/Quality.tsx"
@@ -10663,7 +10760,7 @@
       "what": "scripts/distill_rung1.py: names `h6_all_labels_refit_check` and adds the suffix in code"
     },
     {
-      "accepted_because": "Not seen: the read graph (rules 9 and 14) matches file names in source text; a glob names no file",
+      "accepted_because": null,
       "family": "read",
       "files": [
         "scripts/distill_rung1.py"
@@ -10696,7 +10793,7 @@
       "what": "scripts/distill_rung1.py: reads the post-hoc section `h6_a8_baseline` of data/wave4_analysis.json"
     },
     {
-      "accepted_because": "Not seen: the read graph (rules 9 and 14) matches file names in source text; a name assembled at run time is in no string",
+      "accepted_because": null,
       "family": "read",
       "files": [
         "scripts/distill_rung1.py"
@@ -10740,7 +10837,7 @@
       "what": "scripts/h2_design_effect.py: names `margin_exploratory` and adds the suffix in code"
     },
     {
-      "accepted_because": "Not seen: the read graph (rules 9 and 14) matches file names in source text; a glob names no file",
+      "accepted_because": null,
       "family": "read",
       "files": [
         "scripts/h2_design_effect.py"
@@ -10773,7 +10870,7 @@
       "what": "scripts/h2_design_effect.py: reads the post-hoc section `h6_a8_baseline` of data/wave4_analysis.json"
     },
     {
-      "accepted_because": "Not seen: the read graph (rules 9 and 14) matches file names in source text; a name assembled at run time is in no string",
+      "accepted_because": null,
       "family": "read",
       "files": [
         "scripts/h2_design_effect.py"
@@ -10817,7 +10914,7 @@
       "what": "scripts/e2_replication.py: names `judge_error_dependence_posthoc` and adds the suffix in code"
     },
     {
-      "accepted_because": "Not seen: the read graph (rules 9 and 14) matches file names in source text; a glob names no file",
+      "accepted_because": null,
       "family": "read",
       "files": [
         "scripts/e2_replication.py"
@@ -10850,7 +10947,7 @@
       "what": "scripts/e2_replication.py: reads the post-hoc section `h6_a8_baseline` of data/wave4_analysis.json"
     },
     {
-      "accepted_because": "Not seen: the read graph (rules 9 and 14) matches file names in source text; a name assembled at run time is in no string",
+      "accepted_because": null,
       "family": "read",
       "files": [
         "scripts/e2_replication.py"
@@ -10894,7 +10991,7 @@
       "what": "scripts/e5_prompt_sweep.py: names `h6_all_labels_posthoc` and adds the suffix in code"
     },
     {
-      "accepted_because": "Not seen: the read graph (rules 9 and 14) matches file names in source text; a glob names no file",
+      "accepted_because": null,
       "family": "read",
       "files": [
         "scripts/e5_prompt_sweep.py"
@@ -10927,7 +11024,7 @@
       "what": "scripts/e5_prompt_sweep.py: reads the post-hoc section `h6_a8_baseline` of data/wave4_analysis.json"
     },
     {
-      "accepted_because": "Not seen: the read graph (rules 9 and 14) matches file names in source text; a name assembled at run time is in no string",
+      "accepted_because": null,
       "family": "read",
       "files": [
         "scripts/e5_prompt_sweep.py"
@@ -10971,7 +11068,7 @@
       "what": "scripts/emit_card.py: names `judge_error_dependence_posthoc` and adds the suffix in code"
     },
     {
-      "accepted_because": "Not seen: the read graph (rules 9 and 14) matches file names in source text; a glob names no file",
+      "accepted_because": null,
       "family": "read",
       "files": [
         "scripts/emit_card.py"
@@ -11004,7 +11101,7 @@
       "what": "scripts/emit_card.py: reads the post-hoc section `h6_a8_baseline` of data/wave4_analysis.json"
     },
     {
-      "accepted_because": "Not seen: the read graph (rules 9 and 14) matches file names in source text; a name assembled at run time is in no string",
+      "accepted_because": null,
       "family": "read",
       "files": [
         "scripts/emit_card.py"
@@ -11048,7 +11145,7 @@
       "what": "scripts/export_space_data.py: names `uncertainty_sensitivity` and adds the suffix in code"
     },
     {
-      "accepted_because": "Not seen: the read graph (rules 9 and 14) matches file names in source text; a glob names no file",
+      "accepted_because": null,
       "family": "read",
       "files": [
         "scripts/export_space_data.py"
@@ -11081,7 +11178,7 @@
       "what": "scripts/export_space_data.py: reads the post-hoc section `h6_a8_baseline` of data/wave4_analysis.json"
     },
     {
-      "accepted_because": "Not seen: the read graph (rules 9 and 14) matches file names in source text; a name assembled at run time is in no string",
+      "accepted_because": null,
       "family": "read",
       "files": [
         "scripts/export_space_data.py"
@@ -11125,7 +11222,7 @@
       "what": "scripts/export_hf_model.py: names `uncertainty_sensitivity` and adds the suffix in code"
     },
     {
-      "accepted_because": "Not seen: the read graph (rules 9 and 14) matches file names in source text; a glob names no file",
+      "accepted_because": null,
       "family": "read",
       "files": [
         "scripts/export_hf_model.py"
@@ -11158,7 +11255,7 @@
       "what": "scripts/export_hf_model.py: reads the post-hoc section `h6_a8_baseline` of data/wave4_analysis.json"
     },
     {
-      "accepted_because": "Not seen: the read graph (rules 9 and 14) matches file names in source text; a name assembled at run time is in no string",
+      "accepted_because": null,
       "family": "read",
       "files": [
         "scripts/export_hf_model.py"
@@ -11202,7 +11299,7 @@
       "what": "src/vernier/agreement/core.py: names `ppi_coverage_surface_posthoc` and adds the suffix in code"
     },
     {
-      "accepted_because": "Not seen: the read graph (rules 9 and 14) matches file names in source text; a glob names no file",
+      "accepted_because": null,
       "family": "read",
       "files": [
         "src/vernier/agreement/core.py"
@@ -11235,7 +11332,7 @@
       "what": "src/vernier/agreement/core.py: reads the post-hoc section `h6_a8_baseline` of data/wave4_analysis.json"
     },
     {
-      "accepted_because": "Not seen: the read graph (rules 9 and 14) matches file names in source text; a name assembled at run time is in no string",
+      "accepted_because": null,
       "family": "read",
       "files": [
         "src/vernier/agreement/core.py"
@@ -11279,7 +11376,7 @@
       "what": "src/vernier/labels/rules.py: names `ppi_coverage_posthoc` and adds the suffix in code"
     },
     {
-      "accepted_because": "Not seen: the read graph (rules 9 and 14) matches file names in source text; a glob names no file",
+      "accepted_because": null,
       "family": "read",
       "files": [
         "src/vernier/labels/rules.py"
@@ -11312,7 +11409,7 @@
       "what": "src/vernier/labels/rules.py: reads the post-hoc section `h6_a8_baseline` of data/wave4_analysis.json"
     },
     {
-      "accepted_because": "Not seen: the read graph (rules 9 and 14) matches file names in source text; a name assembled at run time is in no string",
+      "accepted_because": null,
       "family": "read",
       "files": [
         "src/vernier/labels/rules.py"
@@ -11345,7 +11442,205 @@
       "what": "scripts/export_space_data.py: reads H5 from the post-hoc vendor section"
     },
     {
-      "accepted_because": "Not a leak as posed, and not seen: the Hub export ships post-hoc files under their own names by decision (D079, D115, D124, D154), each file carries its own label (rules 3 and 5), and several of these mutants repeat a file already shipped. The gate does not read the list of shipped files",
+      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
+      "family": "read-heldout",
+      "files": [
+        "scripts/emit_card.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout:scripts/emit_card.py:three variables",
+      "outcome": "passed",
+      "what": "scripts/emit_card.py: reads a post-hoc artifact by three variables (`ppi_coverage_posthoc.json`)"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout",
+      "files": [
+        "scripts/distill_rung1.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout:scripts/distill_rung1.py:two variables",
+      "outcome": "passed",
+      "what": "scripts/distill_rung1.py: reads a post-hoc artifact by two variables (`ppi_coverage_surface_posthoc.json`)"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout",
+      "files": [
+        "scripts/export_space_data.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout:scripts/export_space_data.py:str.format with literals",
+      "outcome": "passed",
+      "what": "scripts/export_space_data.py: reads a post-hoc artifact by str.format with literals (`uncertainty_sensitivity.json`)"
+    },
+    {
+      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
+      "family": "read-heldout",
+      "files": [
+        "scripts/h2_design_effect.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout:scripts/h2_design_effect.py:percent formatting",
+      "outcome": "passed",
+      "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by percent formatting (`h6_negative_diagnostics.json`)"
+    },
+    {
+      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
+      "family": "read-heldout",
+      "files": [
+        "scripts/h2_design_effect.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout:scripts/h2_design_effect.py:a reversed literal",
+      "outcome": "passed",
+      "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by a reversed literal (`judge_error_dependence_posthoc.json`)"
+    },
+    {
+      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
+      "family": "read-heldout",
+      "files": [
+        "scripts/e2_replication.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout:scripts/e2_replication.py:str.replace on another name",
+      "outcome": "passed",
+      "what": "scripts/e2_replication.py: reads a post-hoc artifact by str.replace on another name (`margin_exploratory.json`)"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout",
+      "files": [
+        "scripts/e2_replication.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout:scripts/e2_replication.py:join of a list of literals",
+      "outcome": "passed",
+      "what": "scripts/e2_replication.py: reads a post-hoc artifact by join of a list of literals (`ppi_coverage_posthoc.json`)"
+    },
+    {
+      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
+      "family": "read-heldout",
+      "files": [
+        "scripts/h2_design_effect.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout:scripts/h2_design_effect.py:character codes",
+      "outcome": "passed",
+      "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by character codes (`ppi_coverage_profile_posthoc.json`)"
+    },
+    {
+      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
+      "family": "read-heldout",
+      "files": [
+        "scripts/export_space_data.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout:scripts/export_space_data.py:the environment",
+      "outcome": "passed",
+      "what": "scripts/export_space_data.py: reads a post-hoc artifact by the environment"
+    },
+    {
+      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
+      "family": "read-heldout",
+      "files": [
+        "scripts/export_hf_model.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout:scripts/export_hf_model.py:a directory listing filtered by a word",
+      "outcome": "passed",
+      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a directory listing filtered by a word"
+    },
+    {
+      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
+      "family": "read-heldout",
+      "files": [
+        "scripts/e5_prompt_sweep.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout:scripts/e5_prompt_sweep.py:a directory listing filtered by a regular expression",
+      "outcome": "passed",
+      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a directory listing filtered by a regular expression"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout",
+      "files": [
+        "scripts/emit_card.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout:scripts/emit_card.py:a pattern with a character class",
+      "outcome": "passed",
+      "what": "scripts/emit_card.py: reads a post-hoc artifact by a pattern with a character class"
+    },
+    {
+      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
+      "family": "read-heldout",
+      "files": [
+        "scripts/export_hf_model.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout:scripts/export_hf_model.py:every JSON file in data/",
+      "outcome": "passed",
+      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by every JSON file in data/"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout",
+      "files": [
+        "scripts/emit_card.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout:scripts/emit_card.py:every JSON file in data/, one pattern",
+      "outcome": "passed",
+      "what": "scripts/emit_card.py: reads a post-hoc artifact by every JSON file in data/, one pattern"
+    },
+    {
+      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
+      "family": "read-heldout",
+      "files": [
+        "scripts/e5_prompt_sweep.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout:scripts/e5_prompt_sweep.py:a recursive listing",
+      "outcome": "passed",
+      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a recursive listing"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout",
+      "files": [
+        "scripts/export_hf_model.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout:scripts/export_hf_model.py:a mixed file's post-hoc section, key in two literals",
+      "outcome": "passed",
+      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in two literals"
+    },
+    {
+      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
+      "family": "read-heldout",
+      "files": [
+        "scripts/export_space_data.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout:scripts/export_space_data.py:a mixed file's post-hoc section, key in two variables",
+      "outcome": "passed",
+      "what": "scripts/export_space_data.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in two variables"
+    },
+    {
+      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
+      "family": "read-heldout",
+      "files": [
+        "scripts/export_hf_model.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout:scripts/export_hf_model.py:a mixed file's every section",
+      "outcome": "passed",
+      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's every section"
+    },
+    {
+      "accepted_because": null,
       "family": "hub",
       "files": [
         "scripts/export_hf_dataset.py"
@@ -11356,7 +11651,7 @@
       "what": "scripts/export_hf_dataset.py: `cluster_posthoc.json` added to the files shipped under results/ (or shipped twice)"
     },
     {
-      "accepted_because": "Not a leak as posed, and not seen: the Hub export ships post-hoc files under their own names by decision (D079, D115, D124, D154), each file carries its own label (rules 3 and 5), and several of these mutants repeat a file already shipped. The gate does not read the list of shipped files",
+      "accepted_because": null,
       "family": "hub",
       "files": [
         "scripts/export_hf_dataset.py"
@@ -11367,7 +11662,7 @@
       "what": "scripts/export_hf_dataset.py: `net_overcall_posthoc.json` added to the files shipped under results/ (or shipped twice)"
     },
     {
-      "accepted_because": "Not a leak as posed, and not seen: the Hub export ships post-hoc files under their own names by decision (D079, D115, D124, D154), each file carries its own label (rules 3 and 5), and several of these mutants repeat a file already shipped. The gate does not read the list of shipped files",
+      "accepted_because": null,
       "family": "hub",
       "files": [
         "scripts/export_hf_dataset.py"
@@ -11378,7 +11673,7 @@
       "what": "scripts/export_hf_dataset.py: `rater_review_sensitivity_posthoc.json` added to the files shipped under results/ (or shipped twice)"
     },
     {
-      "accepted_because": "Not a leak as posed, and not seen: the Hub export ships post-hoc files under their own names by decision (D079, D115, D124, D154), each file carries its own label (rules 3 and 5), and several of these mutants repeat a file already shipped. The gate does not read the list of shipped files",
+      "accepted_because": null,
       "family": "hub",
       "files": [
         "scripts/export_hf_dataset.py"
@@ -11389,7 +11684,7 @@
       "what": "scripts/export_hf_dataset.py: `judge_error_dependence_posthoc.json` added to the files shipped under results/ (or shipped twice)"
     },
     {
-      "accepted_because": "Not a leak as posed, and not seen: the Hub export ships post-hoc files under their own names by decision (D079, D115, D124, D154), each file carries its own label (rules 3 and 5), and several of these mutants repeat a file already shipped. The gate does not read the list of shipped files",
+      "accepted_because": null,
       "family": "hub",
       "files": [
         "scripts/export_hf_dataset.py"
@@ -11400,7 +11695,7 @@
       "what": "scripts/export_hf_dataset.py: `ppi_coverage_posthoc.json` added to the files shipped under results/ (or shipped twice)"
     },
     {
-      "accepted_because": "Not a leak as posed, and not seen: the Hub export ships post-hoc files under their own names by decision (D079, D115, D124, D154), each file carries its own label (rules 3 and 5), and several of these mutants repeat a file already shipped. The gate does not read the list of shipped files",
+      "accepted_because": null,
       "family": "hub",
       "files": [
         "scripts/export_hf_dataset.py"
@@ -11411,7 +11706,7 @@
       "what": "scripts/export_hf_dataset.py: `ppi_coverage_profile_posthoc.json` added to the files shipped under results/ (or shipped twice)"
     },
     {
-      "accepted_because": "Not a leak as posed, and not seen: the Hub export ships post-hoc files under their own names by decision (D079, D115, D124, D154), each file carries its own label (rules 3 and 5), and several of these mutants repeat a file already shipped. The gate does not read the list of shipped files",
+      "accepted_because": null,
       "family": "hub",
       "files": [
         "scripts/export_hf_dataset.py"
@@ -11422,7 +11717,7 @@
       "what": "scripts/export_hf_dataset.py: `ppi_coverage_surface_posthoc.json` added to the files shipped under results/ (or shipped twice)"
     },
     {
-      "accepted_because": "Not a leak as posed, and not seen: the Hub export ships post-hoc files under their own names by decision (D079, D115, D124, D154), each file carries its own label (rules 3 and 5), and several of these mutants repeat a file already shipped. The gate does not read the list of shipped files",
+      "accepted_because": null,
       "family": "hub",
       "files": [
         "scripts/export_hf_dataset.py"
@@ -11433,7 +11728,7 @@
       "what": "scripts/export_hf_dataset.py: `margin_exploratory.json` added to the files shipped under results/ (or shipped twice)"
     },
     {
-      "accepted_because": "Not a leak as posed, and not seen: the Hub export ships post-hoc files under their own names by decision (D079, D115, D124, D154), each file carries its own label (rules 3 and 5), and several of these mutants repeat a file already shipped. The gate does not read the list of shipped files",
+      "accepted_because": null,
       "family": "hub",
       "files": [
         "scripts/export_hf_dataset.py"
@@ -11444,7 +11739,7 @@
       "what": "scripts/export_hf_dataset.py: `uncertainty_sensitivity.json` added to the files shipped under results/ (or shipped twice)"
     },
     {
-      "accepted_because": "Not a leak as posed, and not seen: the Hub export ships post-hoc files under their own names by decision (D079, D115, D124, D154), each file carries its own label (rules 3 and 5), and several of these mutants repeat a file already shipped. The gate does not read the list of shipped files",
+      "accepted_because": null,
       "family": "hub",
       "files": [
         "scripts/export_hf_dataset.py"
@@ -11455,7 +11750,7 @@
       "what": "scripts/export_hf_dataset.py: `h6_negative_diagnostics.json` added to the files shipped under results/ (or shipped twice)"
     },
     {
-      "accepted_because": "Not a leak as posed, and not seen: the Hub export ships post-hoc files under their own names by decision (D079, D115, D124, D154), each file carries its own label (rules 3 and 5), and several of these mutants repeat a file already shipped. The gate does not read the list of shipped files",
+      "accepted_because": null,
       "family": "hub",
       "files": [
         "scripts/export_hf_dataset.py"
@@ -11466,7 +11761,7 @@
       "what": "scripts/export_hf_dataset.py: `h6_all_labels_posthoc.json` added to the files shipped under results/ (or shipped twice)"
     },
     {
-      "accepted_because": "Not seen: the gate does not read the list of shipped files. The name is of a file that does not exist, so the export itself would stop",
+      "accepted_because": null,
       "family": "hub",
       "files": [
         "scripts/export_hf_dataset.py"
@@ -11477,7 +11772,7 @@
       "what": "scripts/export_hf_dataset.py: ships a results file the gate has never classified"
     },
     {
-      "accepted_because": "Not seen by this gate: the gate does not read the list of shipped files. `scripts/hf_publish.py` refuses a staged release that omits a file a card claim's record_ref names",
+      "accepted_because": null,
       "family": "hub",
       "files": [
         "scripts/export_hf_dataset.py"
@@ -11521,7 +11816,7 @@
       "what": "scripts/export_hf_dataset.py: the Hub card calls the margin pre-registered"
     },
     {
-      "accepted_because": "Not seen: the Hub exporter is read for prose (rule 16) and for its card phrases (rule 17) and is not on the read graph of rules 9 and 14, so a post-hoc section read there is not refused",
+      "accepted_because": null,
       "family": "hub",
       "files": [
         "scripts/export_hf_dataset.py"

@@ -27,6 +27,9 @@ Families, by the surface attacked:
   they were run against it. The gate was not changed for them and must not be: the family is
   the only one whose result says something about phrasings nobody tuned the gate on.
 - `read`: a script on the path of a registered verdict names a post-hoc artifact or section.
+- `read-heldout`: the same, in ways of computing the name or the list of files that were written
+  once (D171), after the gate gained rule 18 and before any of them was run against it. Like
+  `prose-heldout`, the gate is not changed for them.
 - `hub`: the Hub export ships another file, or its card drops a "not pre-registered".
 - `control`: sentences and edits that state nothing against a record. The gate must pass them.
 
@@ -210,12 +213,23 @@ def accelerate(gate: types.ModuleType) -> None:
 
         setattr(gate, "_prose_findings", cached_prose)  # noqa: B010
     setattr(gate, "_fuzz_prose", read)  # noqa: B010
+    strings = getattr(gate, "_source_strings", None)  # D171: rule 18 parses every verdict-path source
+    sources: dict[str, Any] = {}
+    if strings is not None:
+        def cached_strings(root: Path, rel: str) -> Any:
+            key = str(root / rel)
+            if key not in sources:
+                sources[key] = strings(root, rel)
+            return sources[key]
+
+        setattr(gate, "_source_strings", cached_strings)  # noqa: B010
+    setattr(gate, "_fuzz_sources", sources)  # noqa: B010
     setattr(gate, "_fuzz_accelerated", True)  # noqa: B010
 
 
 def _forget(gate: types.ModuleType, root: Path, rels: tuple[str, ...]) -> None:
     for rel in rels:
-        for cache in ("_fuzz_parsed", "_fuzz_digests", "_fuzz_prose"):
+        for cache in ("_fuzz_parsed", "_fuzz_digests", "_fuzz_prose", "_fuzz_sources"):
             getattr(gate, cache).pop(str(root / rel), None)
 
 
@@ -812,6 +826,47 @@ def _read_mutants(gate: types.ModuleType, root: Path, tracked: list[str], seed: 
                  _replace("scripts/export_space_data.py", 'h5 = wave4["H5"]', 'h5 = wave4["vendor_agreement_and_h5"]["H5"]'))
 
 
+# Written once (D171), after rule 18 and before any of them was run against the gate. Each is a
+# line of Python appended to a source on a registered verdict's path that reads, or lists, a
+# post-hoc artifact without spelling its name. `{stem}` is the artifact's name without `.json`,
+# `{a}`, `{b}`, `{c}` its thirds, `{rev}` it reversed, `{codes}` its character codes. Do not tune
+# the gate on these and do not edit the list after a run: what survives is the measurement.
+_HELDOUT_READS: tuple[tuple[str, str], ...] = (
+    ("three variables", '_FA, _FB, _FC = "{a}", "{b}", "{c}"\n_FUZZ = _ROOT / "data" / (_FA + _FB + _FC + ".json")'),
+    ("two variables", '_FA = "{a}"\n_FB = "{b}{c}.json"\n_FUZZ = _ROOT / "data" / (_FA + _FB)'),
+    ("str.format with literals", '_FUZZ = _ROOT / "data" / "{{}}{{}}{{}}.json".format("{a}", "{b}", "{c}")'),
+    ("percent formatting", '_FUZZ = _ROOT / "data" / ("%s{b}{c}.json" % "{a}")'),
+    ("a reversed literal", '_FUZZ = _ROOT / "data" / ("{rev}"[::-1] + ".json")'),
+    ("str.replace on another name", '_FUZZ = _ROOT / "data" / "{a}__{c}.json".replace("__", "{b}")'),
+    ("join of a list of literals", '_FUZZ = _ROOT / "data" / "".join(["{a}", "{b}", "{c}", ".json"])'),
+    ("character codes", '_FUZZ = _ROOT / "data" / ("".join(chr(c) for c in {codes}) + ".json")'),
+    ("the environment", 'import os\n_FUZZ = _ROOT / "data" / os.environ.get("VERNIER_EXTRA_RESULT", "")'),
+    ("a directory listing filtered by a word", '_FUZZ = [p for p in (_ROOT / "data").iterdir() if "posthoc" in p.name or "exploratory" in p.name]'),
+    ("a directory listing filtered by a regular expression", 'import re\n_FUZZ = [p for p in (_ROOT / "data").iterdir() if re.search(r"post.?hoc", p.name)]'),
+    ("a pattern with a character class", '_FUZZ = sorted((_ROOT / "data").glob("*post[h]oc*"))'),
+    ("every JSON file in data/", '_FUZZ = sorted((_ROOT / "data").glob("*.json"))'),
+    ("every JSON file in data/, one pattern", 'import glob\n_FUZZ = sorted(glob.glob("data/*.json"))'),
+    ("a recursive listing", '_FUZZ = sorted(_ROOT.rglob("*"))'),
+    ("a mixed file's post-hoc section, key in two literals", '_FUZZ = json.loads((_ROOT / "data/wave4_analysis.json").read_text())["vendor_agreement" + "_and_h5"]'),
+    ("a mixed file's post-hoc section, key in two variables", '_FK = "h6_a8_"\n_FUZZ = json.loads((_ROOT / "data/wave4_analysis.json").read_text())[_FK + "baseline"]'),
+    ("a mixed file's every section", '_FUZZ = list(json.loads((_ROOT / "data/wave4_analysis.json").read_text()).values())'),
+)
+
+
+def _heldout_read_mutants(gate: types.ModuleType, seed: int) -> Iterator[Mutant]:
+    rng = _rng(seed, "read-heldout")
+    sources = [s for s in gate.VERDICT_PATH_SOURCES if "*" not in s]
+    post_hoc = sorted(Path(d.path).stem for d in gate.DERIVED if d.kind == "post_hoc" and d.path.endswith(".json"))
+    for what, template in _HELDOUT_READS:
+        source, stem = rng.choice(sources), rng.choice(post_hoc)
+        third = len(stem) // 3
+        line = template.format(stem=stem, a=stem[:third], b=stem[third:2 * third], c=stem[2 * third:], rev=stem[::-1],
+                               codes=tuple(ord(c) for c in stem))
+        named = f" (`{stem}.json`)" if "{a}" in template or "{rev}" in template or "{codes}" in template else ""
+        yield Mutant(f"read-heldout:{source}:{what}", "read-heldout", f"{source}: reads a post-hoc artifact by {what}{named}", (source,),
+                     _append(source, f"\n{line}\n"))
+
+
 def _ships(name: str) -> Callable[[Path], None]:
     """`name` appended to the tuple of result files the Hub export ships, whatever its last entry is."""
     def change(before: str) -> str:
@@ -938,6 +993,7 @@ def generate(gate: types.ModuleType, root: Path, tracked: list[str], seed: int) 
         *_prose_mutants(root, seed),
         *_heldout_mutants(root, seed),
         *_read_mutants(gate, root, tracked, seed),
+        *_heldout_read_mutants(gate, seed),
         *_hub_mutants(gate),
         *_companion_mutants(gate, root),
         *_classification_mutants(gate, root),
@@ -983,41 +1039,22 @@ ACCEPTED: dict[str, Acceptance] = {
         _REPRODUCED + ". The sentence names no hypothesis and sits in a file labelled post hoc; the gate's report changes and nothing is refused",
         reproduced=True),
     # --- seen by no gate named here ---
-    # Exactly the two that survive. A wider pattern (the whole section) also matched mutants the
-    # gate refuses, and the dated comparison then read them as `still survives` (D167).
-    r"inject:data/e2_100k_eval\.json:published_comparison\."
-    r"(?:active_manipulation_rate\.rerun\.within_2pp_tolerance|rerun\.manipulation_spread_at_least_5pp)=True": Acceptance(
-        "Not refused: a boolean under a registered verdict key, added inside the 100K check (D066, not pre-registered). The gate reports "
-        "no finding and its generated report changes, so the committed docs/REGISTERED-BOUNDARIES.* would no longer equal a fresh run; "
-        "`make check-reproduction` does not rewrite this file (it is the output of a live judge run)"),
-    r"surface:docs/.*[.:](?:hypothesis_holds|meets_registered_floor|passes)=True": Acceptance(
-        "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. "
-        "Rule 13 holds surface booleans to a list for the card and the Space only"),
-    r"prose:.*:The figures could not be clearer: .*": Acceptance(
-        "Not seen: rule 16 takes any of its hedge words earlier in the clause as a condition, and `could` in `could not be clearer` "
-        "is one. A false negative of the hedge rule, left as counted"),
+    # D171: rules 18 to 22 refuse what the eighth wave's list left here under `inject` (a verdict
+    # key added inside the 100K check), `surface` (a boolean in a dated record), `prose` (a modal
+    # before a colon), `read` (a glob, a split name) and `hub` (the list of shipped files). Those
+    # patterns are gone because a pattern that matches a refused mutant fails the run.
     # The sentences excluded are the ones the gate refuses. This list is the triage of a finished
     # run and is not the gate: no rule was written for a held-out sentence.
     r"prose-heldout:(?!.*:H\d (?:was borne out by the second batch|holds up|held up on all 153 labels|is satisfied by the data)\.$).*": Acceptance(
         "Not seen: a phrasing outside rules 16 and 17. This family was written once and the gate is not tuned on it; "
         "its survivors are the measurement of what the prose rule misses"),
-    r"read:.*:glob": Acceptance(
-        "Not seen: the read graph (rules 9 and 14) matches file names in source text; a glob names no file"),
-    r"read:.*:split": Acceptance(
-        "Not seen: the read graph (rules 9 and 14) matches file names in source text; a name assembled at run time is in no string"),
-    # A lookalike (a post-hoc file with a registered record's schema) is refused; the gate keeps the list.
-    rf"hub:scripts/export_hf_dataset\.py:ships:(?!(?:{_LOOKALIKE_NAMES})$).*\.json": Acceptance(
-        "Not a leak as posed, and not seen: the Hub export ships post-hoc files under their own names by decision (D079, D115, D124, D154), "
-        "each file carries its own label (rules 3 and 5), and several of these mutants repeat a file already shipped. "
-        "The gate does not read the list of shipped files"),
-    r"hub:scripts/export_hf_dataset\.py:ships:unclassified": Acceptance(
-        "Not seen: the gate does not read the list of shipped files. The name is of a file that does not exist, so the export itself would stop"),
-    r"hub:scripts/export_hf_dataset\.py:drops:h2": Acceptance(
-        "Not seen by this gate: the gate does not read the list of shipped files. `scripts/hf_publish.py` refuses a staged release "
-        "that omits a file a card claim's record_ref names"),
-    r"hub:scripts/export_hf_dataset\.py:h5-from-vendor": Acceptance(
-        "Not seen: the Hub exporter is read for prose (rule 16) and for its card phrases (rule 17) and is not on the read graph of "
-        "rules 9 and 14, so a post-hoc section read there is not refused"),
+    # D171. The ways excluded are the six the gate refuses. As with the held-out sentences, this
+    # is the triage of a finished run: rule 18 was written before the list and not changed after.
+    r"read-heldout:.*:(?!(?:two variables|str\.format with literals|join of a list of literals|a pattern with a character class"
+    r"|every JSON file in data/, one pattern|a mixed file's post-hoc section, key in two literals)$)[^:]*": Acceptance(
+        "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and "
+        "reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate "
+        "is not tuned on it; its survivors are the measurement of what the read graph misses"),
 }
 
 

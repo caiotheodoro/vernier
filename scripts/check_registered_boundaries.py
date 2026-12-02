@@ -97,18 +97,45 @@ copy of the tree and counted what rules 1 to 12 let through:
     `had` or `were` for one, and knows the inverted forms (`the data confirm H4`, `in favour
     of H6`, `the verdict on H5 is that it holds`) unless the clause negates them.
 
+Added by D171, from the survivors D167's report left to no gate. None of the five was written
+from the `prose-heldout` family, whose sentences this gate is not tuned on:
+
+18. **Read graph, computed names.** Rule 5 matched file names in source text. A Python source
+    on a registered verdict's path is now also parsed: a string its expressions build from
+    literals alone (`"a" + "b"`, an f-string, `"".join((...))`, `Path(...).with_suffix(...)`)
+    is held to rule 5 as if it were written out; two literals that end and begin a post-hoc
+    artifact's name are a finding wherever they stand; and a file pattern (`*`, `?`, `[`) is a
+    finding when it names a directory and matches a post-hoc artifact, or names none and
+    matches post-hoc artifacts only.
+19. **Dated snapshots.** Rule 13 held every boolean on the card and in the Space's data to a
+    list. The JSON records under `docs/` get the same: every boolean in one, at any depth, is
+    under a key in `DATED_BOOLEANS` (what the record's writer emits) or is a finding.
+20. **What the Hub export ships.** `scripts/export_hf_dataset.py`'s tuple of result files is
+    read: every name is a file this gate classifies; none is listed twice; every registered
+    record is shipped; a post-hoc artifact is shipped only with an entry in
+    `HUB_POSTHOC_SHIPPED` naming the decision, and an entry that no longer applies is a
+    finding. The exporter names no post-hoc section of a mixed file.
+21. **An alternative has the record's shape.** Inside a declared alternative
+    (`SECTION_ALTERNATIVES`) a boolean under a registered verdict key sits at a path the
+    registered section also states, or is a finding: it would be compared with nothing.
+22. **A modal does not reach across a colon.** Rule 16 took any hedge word earlier in the
+    clause as a condition. `would`, `could`, `should` and `might` now hedge only what follows
+    them up to a colon or a dash; `if`, `whether`, `unless`, `until` and `before` still hedge
+    the whole clause. A negation before an inverted form (rule 17) reaches as far as a modal.
+
 What this still cannot see is counted in `docs/REGISTERED-BOUNDARY-FUZZ.md`, one line per
 surviving mutant with the reason it is left: a number on a surface that is not the record's
 (`make check-reproduction` holds those, not this gate); a verdict in words outside the
-phrasings of rules 16 and 17; a boolean under a name that names no hypothesis and no
-registered key in a dated snapshot under `docs/`; a post-hoc file name assembled at run time;
-whether a diagnostic's hypothesis tag in `KNOWN_BOOLEANS` is the right one, which is a
-reader's judgement.
+phrasings of rules 16, 17 and 22; a post-hoc file name that exists only when the program runs
+(read from the environment, built in a loop, split three ways across variables); whether a
+diagnostic's hypothesis tag in `KNOWN_BOOLEANS` is the right one, which is a reader's
+judgement.
 """
 
 from __future__ import annotations
 
 import argparse
+import ast
 import fnmatch
 import hashlib
 import json
@@ -465,6 +492,61 @@ HUB_CARD_PHRASES: tuple[str, ...] = (
 )
 
 
+# --- D171 -------------------------------------------------------------------------------------
+# Rule 19. Every boolean key the dated records under docs/ carry. Each is what a command recorded
+# about a run, a clone, a remote or a file (did the step pass, is the tree clean, does the Hub
+# serve the file); none states an outcome of a registered analysis. A record's writer that gains
+# a boolean adds its key here, which is the point: someone says what it is.
+DATED_BOOLEANS: frozenset[str] = frozenset({
+    # docs/AVAILABILITY.json, docs/HF-PUBLISH-PLAN.json, docs/HF-DATASET-LOAD.json: what is published where
+    "all_loaded", "api_answered", "authenticated", "checkout_is_version_tag", "checkout_on_a_github_branch",
+    "citation_version_is_deposited", "contains_github_main", "contains_version_tag", "credential_present",
+    "declares_features", "deposited", "gated", "hub_dataset_card_is_repo_card",
+    "hub_space_serves_retracted_manipulation_ece", "hub_space_stats_is_repo_stats", "identical", "loaded",
+    "main_contains_version_tag", "on_hub", "orders_differ", "paper_source_is_version_tag_source", "partial",
+    "prereg_v2_tag_on_github", "present", "private", "served_by_api", "serves_manipulation_ece",
+    "serves_retracted_manipulation_ece", "shallow_clone", "tracked_files_differ_from_commit", "uploaded",
+    "version_renamed", "version_tag_has_uploaded_assets", "version_tag_on_github",
+    # docs/CI-RUNS.json, docs/PAPER-RC.json: which commit a run or a build is of
+    "is_ancestor_of_candidate", "is_fork", "said_stale", "snapshots_stale", "stamped", "tagged",
+    "untracked_or_modified_after_commit",
+    # docs/HISTORY-WAIVER-{CLEANUP,FOLLOWUP,OWNER-CHECK}.json: the waived blob, the clone, the rehearsals
+    "all_ok", "ancestor_of_containing_head", "blob_as_pinned", "blob_in_clone", "branch_is_not_protected",
+    "branch_still_on_the_scratch_remote", "branch_tip_is_the_one_verified", "byte_identical_at_head",
+    "byte_identical_before_and_after", "byte_identical_in_head_history", "clean", "compare_agrees_with_clone",
+    "every_added_path_is_in_head_history", "evidence_kept", "github_compare_agrees_with_clone",
+    "head_does_not_reach_blob", "head_reaches_blob", "left_as_it_was", "no_fork", "no_key_material",
+    "no_pull_request", "observed", "ok", "post_delete", "protected", "push_filter_matches", "pushed",
+    "rehearsal_all_ok", "removal_whole", "rules_at_head", "same_tip", "scratch_directory_removed",
+    "single_ref_reaches_blob", "table_empty", "tip_as_expected", "tip_is_head_of_no_other_branch",
+    "validate_ran", "validate_requested", "waived", "waived_finding_is_the_only_finding_deletion_removes",
+    "worktree_clean",
+    # docs/R2-REHEARSAL.json: the second rater's tool, rehearsed on synthetic labels
+    "cli_writes_first_rater_extension_labels_to_that_file", "extension_complete",
+    "first_rater_primary_file_is_in_FROZEN_sha256", "header_closed_by_its_own_quote", "held", "pins_hold",
+    # docs/REGISTERED-BOUNDARY-FUZZ*.json: which other gate holds a surviving mutant's file
+    "held_by_check_reproduction",
+})
+# docs/AVAILABILITY.json keys one boolean per release tag (`paper-v1.0`): is the GitHub asset the Zenodo file.
+DATED_BOOLEAN_TAG_KEY = re.compile(r"^paper-v\d+\.\d+$")
+# Rule 20. Post-hoc artifacts the Hub export ships under their own names, and the decision that says why.
+HUB_RESULT_FILES = "_RESULT_FILES"
+HUB_POSTHOC_SHIPPED: dict[str, str] = {
+    "data/margin_exploratory.json": "D079",
+    "data/cluster_posthoc.json": "D115",
+    "data/net_overcall_posthoc.json": "D115",
+    "data/ppi_coverage_posthoc.json": "D124",
+    "data/rater_review_sensitivity_posthoc.json": "D154",
+    "data/judge_error_dependence_posthoc.json": "D158",
+}
+# Rule 22. A modal hedges its own clause; a colon or a dash ends that clause.
+PROSE_MODALS = re.compile(r"\b(?:would|could|should|might)\b", re.I)
+PROSE_SUBORDINATORS = re.compile(r"\b(?:if|whether|unless|until|before)\b", re.I)
+_MODAL_SCOPE_END = re.compile(r":(?=\s)|\s--\s|\s?[\u2013\u2014]\s?")
+# Rule 18. The least a half of a split name is taken for; shorter halves match by accident.
+_MIN_HALF = 3
+
+
 # --- D147 -------------------------------------------------------------------------------------
 @dataclass(frozen=True)
 class Companion:
@@ -509,7 +591,7 @@ PROSE_AFFIRM_INVERTED = (
 PROSE_DENY = r"\b{h}\b(?:\s*\([^)]{{0,80}}\))?\s+(?:does not hold|did not hold|does NOT hold|is not met|was not met|fails|failed)\b"
 # A clause with one of these before the match is a condition or a question, not a statement.
 # D167: `had` and `were` are gone (`We had 153 labels and H2 holds` is a statement).
-PROSE_HEDGES = re.compile(r"\b(?:if|whether|would|unless|could|should|might|until|before)\b", re.I)
+# D171: the words are in PROSE_SUBORDINATORS and PROSE_MODALS, which differ in how far they reach (rule 22).
 PROSE_NEGATIONS = re.compile(r"\b(?:not|no|nothing|never|neither|nor|cannot|none|without)\b|n't\b", re.I)
 
 
@@ -857,11 +939,131 @@ def _expand(root: Path, tracked: list[str], globs: tuple[str, ...]) -> list[str]
     return sorted(p for p in tracked if any(fnmatch.fnmatchcase(p, g) for g in globs) and (root / p).is_file())
 
 
+def _fold(node: ast.AST) -> str | None:
+    """The string an expression evaluates to when literals alone decide it; None otherwise."""
+    if isinstance(node, ast.Constant):
+        return node.value if isinstance(node.value, str) else None
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
+        left, right = _fold(node.left), _fold(node.right)
+        return None if left is None or right is None else left + right
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):  # pathlib: the last literal parts of a path
+        right = _fold(node.right)
+        if right is None:
+            return None
+        left = _fold(node.left)
+        return right if left is None else f"{left}/{right}"
+    if isinstance(node, ast.JoinedStr):
+        parts = [_fold(v.value) if isinstance(v, ast.FormattedValue) and v.conversion == -1 and v.format_spec is None else _fold(v) for v in node.values]
+        return None if any(part is None for part in parts) else "".join(part for part in parts if part is not None)
+    if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and not node.keywords:
+        owner, args = node.func.value, [_fold(arg) for arg in node.args]
+        if node.func.attr == "join" and len(node.args) == 1 and isinstance(node.args[0], (ast.Tuple, ast.List)):
+            sep, items = _fold(owner), [_fold(item) for item in node.args[0].elts]
+            if sep is not None and all(item is not None for item in items):
+                return sep.join(item for item in items if item is not None)
+        if node.func.attr in ("with_suffix", "with_name") and len(args) == 1 and args[0] is not None:
+            base = _fold(owner)
+            if node.func.attr == "with_name":
+                return args[0]
+            return None if base is None else base + args[0]
+        if node.func.attr == "format" and all(arg is not None for arg in args):
+            template = _fold(owner)
+            try:
+                return None if template is None else template.format(*args)
+            except (IndexError, KeyError, ValueError):
+                return None
+    if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in ("Path", "PurePath", "str") and not node.keywords:
+        parts = [_fold(arg) for arg in node.args]
+        return None if not parts or any(part is None for part in parts) else "/".join(part for part in parts if part is not None)
+    return None
+
+
+def _source_strings(root: Path, rel: str) -> tuple[tuple[str, ...], tuple[str, ...]] | None:
+    """Rule 18 for one Python source: (its string literals, what its expressions build from them).
+
+    None when the file does not parse. A literal is every `str` constant, docstrings included;
+    a built string is one `_fold` computes from an expression that is not itself a literal.
+    """
+    try:
+        tree = ast.parse((root / rel).read_text(errors="replace"))
+    except SyntaxError:
+        return None
+    literals: list[str] = []
+    built: list[str] = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Constant):
+            if isinstance(node.value, str):
+                literals.append(node.value)
+        elif isinstance(node, (ast.BinOp, ast.JoinedStr, ast.Call)):
+            folded = _fold(node)
+            if folded is not None:
+                built.append(folded)
+    return tuple(literals), tuple(built)
+
+
+def _is_pattern(text: str) -> bool:
+    return len(text) <= 200 and "\n" not in text and " " not in text and any(c in text for c in "*?[")
+
+
+def _pattern_selects(pattern: str, post_hoc: list[str], others: list[str]) -> list[str]:
+    """The post-hoc artifacts a file pattern selects, by rule 18's reading."""
+    try:
+        if "/" in pattern:
+            anchored = pattern.lstrip("./")
+            return [p for p in post_hoc if fnmatch.fnmatchcase(p, anchored) or fnmatch.fnmatchcase(p, f"*/{anchored}")]
+        hits = [p for p in post_hoc if fnmatch.fnmatchcase(Path(p).name, pattern)]
+        return hits if hits and not any(fnmatch.fnmatchcase(Path(p).name, pattern) for p in others) else []
+    except re.error:
+        return []
+
+
+def _computed_reads(root: Path, source: str, post_hoc: list[str], others: list[str], sections: list[tuple[str, str]]) -> list[str]:
+    """Rule 18: names a verdict-path source computes rather than spells, and the patterns it globs."""
+    if not source.endswith(".py"):
+        return []
+    strings = _source_strings(root, source)
+    if strings is None:
+        return [f"{source}: on the path of a registered verdict, and does not parse as Python; rule 18 cannot read it"]
+    literals, built = strings
+    text = (root / source).read_text(errors="replace")
+    findings = []
+    for path in post_hoc:
+        name, stem = Path(path).name, Path(path).stem
+        if name in text or stem in text:
+            continue  # rule 5 reports it
+        if any(stem in value for value in built):
+            findings.append(f"{source}: on the path of a registered verdict, and builds the name of the post-hoc artifact {name} from parts")
+            continue
+        for cut in range(_MIN_HALF, len(stem) - _MIN_HALF + 1):
+            head, tail = stem[:cut], stem[cut:]
+            if any(v.endswith(head) for v in literals) and any(v.startswith(tail) for v in literals):
+                findings.append(
+                    f"{source}: on the path of a registered verdict, and holds the two halves `{head}` and `{tail}` "
+                    f"of the post-hoc artifact {name}"
+                )
+                break
+    for mixed, section in sections:
+        if section not in text and any(section in value for value in built):
+            findings.append(f"{source}: on the path of a registered verdict, and builds the name of the post-hoc section `{section}` of {mixed} from parts")
+    for pattern in sorted({v for v in (*literals, *built) if _is_pattern(v)}):
+        selected = _pattern_selects(pattern, post_hoc, others)
+        if selected:
+            findings.append(
+                f"{source}: on the path of a registered verdict, and the file pattern `{pattern}` selects "
+                f"{len(selected)} post-hoc artifact(s), {Path(selected[0]).name} among them"
+            )
+    return findings
+
+
 def check_read_graph(root: Path, tracked: list[str]) -> list[str]:
     findings = []
     post_hoc = sorted({Path(d.path).name for d in DERIVED if d.kind == "post_hoc"})
+    post_hoc_paths = sorted(d.path for d in DERIVED if d.kind == "post_hoc")
+    other_paths = sorted({*locked_paths(), *(d.path for d in DERIVED if d.kind != "post_hoc")})
+    post_hoc_sections = [(mixed, k) for mixed, others in sorted(MIXED_OTHER.items()) for k, kind in sorted(others.items()) if kind == "post_hoc"]
     for source in _expand(root, tracked, VERDICT_PATH_SOURCES):
         text = (root / source).read_text(errors="replace")
+        findings.extend(_computed_reads(root, source, post_hoc_paths, other_paths, post_hoc_sections))  # rule 18
         for basename in post_hoc:
             if basename in text or Path(basename).stem in text:  # D167: with or without the suffix
                 findings.append(
@@ -1151,6 +1353,11 @@ def check_booleans(
                 registered = booleans.get(name, {}).get(rel)
                 differs = registered is not None and registered != value
                 acknowledged = ACKNOWLEDGED_BOOLEAN_DIVERGENCES.get((derived.path, dotted))
+                if registered is None and key in registered_keys:  # rule 21
+                    findings.append(
+                        f"{derived.path}: `{dotted}` is under a registered verdict key inside the declared alternative "
+                        f"`{parent}`, at a path the registered {name} section does not state; it is compared with nothing"
+                    )
                 if differs:
                     divergent.add((derived.path, dotted))
                     if acknowledged is None:
@@ -1228,6 +1435,11 @@ def check_surfaces(root: Path, tracked: list[str], booleans: dict[str, dict[str,
                 seen.append({"file": rel, "path": dotted, "section": name, "field": field})
             elif rel in SURFACE_JSON and key not in SURFACE_BOOLEANS:  # D167
                 findings.append(f"{rel}: boolean `{dotted}` is under a key not listed in SURFACE_BOOLEANS")
+            elif rel not in SURFACE_JSON and key not in DATED_BOOLEANS and not DATED_BOOLEAN_TAG_KEY.match(key):  # rule 19
+                findings.append(
+                    f"{rel}: boolean `{dotted}` is under a key not listed in DATED_BOOLEANS. A dated record states what "
+                    "a command observed; if that is what this is, add the key to the list in scripts/check_registered_boundaries.py"
+                )
     declared_seen = {(item["file"], item["path"]) for item in seen}
     for (rel, dotted) in sorted(set(SURFACE_COPIES) - declared_seen):
         if (root / rel).is_file():
@@ -1265,6 +1477,19 @@ def _clause_start(text: str, at: int) -> int:
     return max(text.rfind(".", 0, at), text.rfind(";", 0, at), text.rfind("\n\n", 0, at)) + 1
 
 
+def _modal_scope(before: str) -> str:
+    """Rule 22: the part of `before` after its last colon or dash, which is as far back as a modal or a negation reaches."""
+    ends = [m.end() for m in _MODAL_SCOPE_END.finditer(before)]
+    return before[ends[-1]:] if ends else before
+
+
+def _hedged(before: str) -> bool:
+    """Rule 22: is a statement that follows `before` in its clause conditional on it?"""
+    if PROSE_SUBORDINATORS.search(before):
+        return True
+    return PROSE_MODALS.search(_modal_scope(before)) is not None
+
+
 def _prose_findings(root: Path, rel: str, wanted: tuple[tuple[str, str, bool], ...]) -> list[str]:
     findings: list[str] = []
     text = (root / rel).read_text(errors="replace")
@@ -1279,7 +1504,7 @@ def _prose_findings(root: Path, rel: str, wanted: tuple[tuple[str, str, bool], .
         for pattern, inverted in patterns:
             for match in re.finditer(pattern, text):
                 before = text[_clause_start(text, match.start()):match.start()]
-                if PROSE_HEDGES.search(before) or (inverted and PROSE_NEGATIONS.search(before)):
+                if _hedged(before) or (inverted and PROSE_NEGATIONS.search(_modal_scope(before))):
                     continue
                 if re.match(r"[^.!?\n]*\?", text[match.end():]):  # D167: a question asserts nothing
                     continue
@@ -1374,6 +1599,72 @@ def check_shapes(root: Path, tracked: list[str], booleans: dict[str, dict[str, b
     return findings
 
 
+def hub_result_files(root: Path) -> list[str] | None:
+    """The names in the Hub exporter's tuple of shipped result files; None if it is not a tuple of literals."""
+    try:
+        tree = ast.parse((root / HUB_EXPORT).read_text(errors="replace"))
+    except SyntaxError:
+        return None
+    for node in tree.body:
+        targets: list[ast.expr]
+        value: ast.expr | None
+        if isinstance(node, ast.Assign):
+            targets, value = node.targets, node.value
+        elif isinstance(node, ast.AnnAssign):
+            targets, value = [node.target], node.value
+        else:
+            continue
+        if not any(isinstance(t, ast.Name) and t.id == HUB_RESULT_FILES for t in targets):
+            continue
+        if not isinstance(value, (ast.Tuple, ast.List)):
+            return None
+        names = [_fold(item) for item in value.elts]
+        return None if any(name is None for name in names) else [name for name in names if name is not None]
+    return None
+
+
+def check_hub_export(root: Path) -> tuple[list[str], list[dict[str, Any]]]:
+    """Rule 20: what the Hub export ships under results/, held to this gate's classification."""
+    findings: list[str] = []
+    if not (root / HUB_EXPORT).is_file():
+        return findings, []
+    names = hub_result_files(root)
+    if names is None:
+        return [f"{HUB_EXPORT}: `{HUB_RESULT_FILES}` is not a tuple of string literals; rule 20 cannot read what the export ships"], []
+    registered = {p for reg in REGISTERED for p in reg.records} | {section.file for section in REGISTERED_SECTIONS}
+    kinds = {**{d.path: d.kind for d in DERIVED}, **{p: "registered" for p in registered}}
+    shipped: list[dict[str, Any]] = []
+    for name in names:
+        rel = f"data/{name}"
+        if names.count(name) > 1:
+            if rel not in {item["path"] for item in shipped}:
+                findings.append(f"{HUB_EXPORT}: ships `{name}` {names.count(name)} times")
+            else:
+                continue
+        kind = "registered" if rel in registered else kinds.get(rel)
+        if kind is None:
+            findings.append(f"{HUB_EXPORT}: ships `{name}`, which is not a file this gate classifies under data/")
+        elif kind == "post_hoc" and rel not in HUB_POSTHOC_SHIPPED:
+            findings.append(
+                f"{HUB_EXPORT}: ships the post-hoc artifact `{name}` with no entry in HUB_POSTHOC_SHIPPED. "
+                "Name the decision that ships it"
+            )
+        shipped.append({"path": rel, "kind": kind, "decision": HUB_POSTHOC_SHIPPED.get(rel) if kind == "post_hoc" else None})
+    for rel in sorted(registered - {item["path"] for item in shipped}):
+        findings.append(f"{HUB_EXPORT}: does not ship the registered record {rel}")
+    for rel in sorted(set(HUB_POSTHOC_SHIPPED) - {item["path"] for item in shipped}):
+        findings.append(f"HUB_POSTHOC_SHIPPED lists {rel}, which {HUB_EXPORT} does not ship")
+    for rel in sorted(HUB_POSTHOC_SHIPPED):
+        if kinds.get(rel) != "post_hoc":
+            findings.append(f"HUB_POSTHOC_SHIPPED lists {rel}, which is not classified post hoc")
+    text = (root / HUB_EXPORT).read_text(errors="replace")
+    for mixed, others in sorted(MIXED_OTHER.items()):
+        for section in sorted(k for k, kind in others.items() if kind == "post_hoc"):
+            if section in text:
+                findings.append(f"{HUB_EXPORT}: names the post-hoc section `{section}` of {mixed}")
+    return findings, shipped
+
+
 def check_references(root: Path) -> list[str]:
     """Rule 15: what the card's claims and the Space's provenance cite."""
     findings: list[str] = []
@@ -1450,6 +1741,8 @@ def audit(root: Path, tracked: list[str]) -> tuple[dict[str, Any], list[str]]:
     findings.extend(companion_findings)
     findings.extend(check_shapes(root, tracked, booleans))  # D167
     findings.extend(check_references(root))
+    hub_findings, hub_shipped = check_hub_export(root)  # D171
+    findings.extend(hub_findings)
     payload: dict[str, Any] = {
         "decision": DECISION,
         "what": "Which committed files state a registered verdict, which are post hoc, and where the two meet. "
@@ -1498,6 +1791,7 @@ def audit(root: Path, tracked: list[str]) -> tuple[dict[str, Any], list[str]]:
         "surface_copies_of_registered_verdicts": surface_copies,
         "prose_scanned": prose_scanned,
         "post_hoc_companions": companions,
+        "hub_export_ships": hub_shipped,
         "added_by": "D132",
         "n_findings": len(findings),
         "findings": findings,
@@ -1627,6 +1921,18 @@ def render_md(payload: dict[str, Any]) -> str:
     ]
     for item in payload["post_hoc_companions"]:
         lines.append(f"| `{item['path']}` | `{item['beside']}` | `{item['writer']}` | {item['decision']} | `{item['sha256']}` |")
+    lines += [
+        "",
+        "## What the Hub export ships under `results/` (D171)",
+        "",
+        "Read from `scripts/export_hf_dataset.py`. Every registered record is shipped; a post-hoc artifact is shipped",
+        "under its own name only with the decision named here.",
+        "",
+        "| File | Kind | Decision |",
+        "|---|---|---|",
+    ]
+    for item in payload["hub_export_ships"]:
+        lines.append(f"| `{item['path']}` | {str(item['kind']).replace('_', ' ')} | {item['decision'] or ''} |")
     lines += ["", "## Findings", ""]
     lines += [f"- {finding}" for finding in payload["findings"]] or ["None."]
     return "\n".join(lines) + "\n"
