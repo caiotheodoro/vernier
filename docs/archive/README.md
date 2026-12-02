@@ -165,6 +165,56 @@ The gate refuses a pairing whose words are not in the objects, a run that neithe
 quoted words nor ran on the commit the report is about, and a report about another commit. The
 later object is evidence of what it observed, at its own date; it is not a statement about this tree.
 
+**wave 8 integration report** [`7878119dec0a`](objects/7878119dec0a7eab7726197b6518800be80f5643ee3b0c067fa1ab798703b9fe.md), line 89, said:
+
+```
+(the verifier's report does not exist yet)
+```
+
+- The wave 8 independent verifier report [`a5ac974c0e1a`](objects/a5ac974c0e1a52b1047d98aa2839da1aeacca6b76fc28f9e56d75864ba387893.md), about the same commit, line 1, says:
+
+  ```
+  # vernier wave-8 integration: independent verification
+  ```
+
+**wave 8 integration report** [`7878119dec0a`](objects/7878119dec0a7eab7726197b6518800be80f5643ee3b0c067fa1ab798703b9fe.md), line 68, said:
+
+```
+**Not run on 7a4da8d: a full `make validate` and the full suite.**
+```
+
+- The wave 8 independent verifier report [`a5ac974c0e1a`](objects/a5ac974c0e1a52b1047d98aa2839da1aeacca6b76fc28f9e56d75864ba387893.md), about the same commit, line 21, says:
+
+  ```
+  `make -k validate` on 7a4da8d: completed, `RC=0`, 27m37s, no `make: ***` line, last target
+  ```
+- The wave 8 independent verifier report [`a5ac974c0e1a`](objects/a5ac974c0e1a52b1047d98aa2839da1aeacca6b76fc28f9e56d75864ba387893.md), about the same commit, line 22, says:
+
+  ```
+  check-registered-boundaries. pytest 2188 passed, 4 skipped (20:19). This closes the integrator's declared
+  ```
+
+**wave 8 integration report** [`7878119dec0a`](objects/7878119dec0a7eab7726197b6518800be80f5643ee3b0c067fa1ab798703b9fe.md), line 70, said:
+
+```
+of 7a4da8d was not awaited.
+```
+
+- The wave 8 independent verifier report [`a5ac974c0e1a`](objects/a5ac974c0e1a52b1047d98aa2839da1aeacca6b76fc28f9e56d75864ba387893.md), about the same commit, line 24, says:
+
+  ```
+  GitHub run 46870554235 on 7a4da8d: history, space, validate all `completed success` (saved API read
+  ```
+- Run 46870554235 on `7a4da8d5ff00` (`hillclimb/w8-integrated-vernier`): completed / success; failed steps: none. Observation [`9d735fdd4e98`](objects/9d735fdd4e98e406012ee1c2c68e38204db5b7d4c535a04178e826834f61cd65.json), taken 2026-12-02T12:55:32Z.
+
+**wave 8 independent verifier report** [`a5ac974c0e1a`](objects/a5ac974c0e1a52b1047d98aa2839da1aeacca6b76fc28f9e56d75864ba387893.md), line 72, said:
+
+```
+7. Integration report status is out of date: full validate and a green GitHub run on 7a4da8d now exist.
+```
+
+- Run 46870554235 on `7a4da8d5ff00` (`hillclimb/w8-integrated-vernier`): completed / success; failed steps: none. Observation [`9d735fdd4e98`](objects/9d735fdd4e98e406012ee1c2c68e38204db5b7d4c535a04178e826834f61cd65.json), taken 2026-12-02T12:55:32Z.
+
 **wave 7 integration report** [`bca7aa0ed2f1`](objects/bca7aa0ed2f1d8f4ae0106d5bce8de751de787b15af2d1474121827c6836da37.md), line 37, said:
 
 ```

@@ -783,6 +783,70 @@
   "schema": "vernier.evidence_archive.v1",
   "settlements": [
     {
+      "by": "docs/archive/objects/a5ac974c0e1a52b1047d98aa2839da1aeacca6b76fc28f9e56d75864ba387893.md",
+      "by_quote": "# vernier wave-8 integration: independent verification",
+      "kind": "report",
+      "quote": "(the verifier's report does not exist yet)",
+      "recorded": {
+        "at_commit": "99d10eb521563acc39c793801fa1d808a822a7f0",
+        "utc": "2026-12-02T12:57:04Z"
+      },
+      "report": "docs/archive/objects/7878119dec0a7eab7726197b6518800be80f5643ee3b0c067fa1ab798703b9fe.md"
+    },
+    {
+      "by": "docs/archive/objects/a5ac974c0e1a52b1047d98aa2839da1aeacca6b76fc28f9e56d75864ba387893.md",
+      "by_quote": "`make -k validate` on 7a4da8d: completed, `RC=0`, 27m37s, no `make: ***` line, last target",
+      "kind": "report",
+      "quote": "**Not run on 7a4da8d: a full `make validate` and the full suite.**",
+      "recorded": {
+        "at_commit": "99d10eb521563acc39c793801fa1d808a822a7f0",
+        "utc": "2026-12-02T12:57:04Z"
+      },
+      "report": "docs/archive/objects/7878119dec0a7eab7726197b6518800be80f5643ee3b0c067fa1ab798703b9fe.md"
+    },
+    {
+      "by": "docs/archive/objects/a5ac974c0e1a52b1047d98aa2839da1aeacca6b76fc28f9e56d75864ba387893.md",
+      "by_quote": "check-registered-boundaries. pytest 2188 passed, 4 skipped (20:19). This closes the integrator's declared",
+      "kind": "report",
+      "quote": "**Not run on 7a4da8d: a full `make validate` and the full suite.**",
+      "recorded": {
+        "at_commit": "99d10eb521563acc39c793801fa1d808a822a7f0",
+        "utc": "2026-12-02T12:57:04Z"
+      },
+      "report": "docs/archive/objects/7878119dec0a7eab7726197b6518800be80f5643ee3b0c067fa1ab798703b9fe.md"
+    },
+    {
+      "by": "docs/archive/objects/a5ac974c0e1a52b1047d98aa2839da1aeacca6b76fc28f9e56d75864ba387893.md",
+      "by_quote": "GitHub run 46870554235 on 7a4da8d: history, space, validate all `completed success` (saved API read",
+      "kind": "report",
+      "quote": "of 7a4da8d was not awaited.",
+      "recorded": {
+        "at_commit": "99d10eb521563acc39c793801fa1d808a822a7f0",
+        "utc": "2026-12-02T12:57:04Z"
+      },
+      "report": "docs/archive/objects/7878119dec0a7eab7726197b6518800be80f5643ee3b0c067fa1ab798703b9fe.md"
+    },
+    {
+      "by": "docs/archive/objects/9d735fdd4e98e406012ee1c2c68e38204db5b7d4c535a04178e826834f61cd65.json",
+      "kind": "run",
+      "quote": "of 7a4da8d was not awaited.",
+      "recorded": {
+        "at_commit": "99d10eb521563acc39c793801fa1d808a822a7f0",
+        "utc": "2026-12-02T12:57:04Z"
+      },
+      "report": "docs/archive/objects/7878119dec0a7eab7726197b6518800be80f5643ee3b0c067fa1ab798703b9fe.md"
+    },
+    {
+      "by": "docs/archive/objects/9d735fdd4e98e406012ee1c2c68e38204db5b7d4c535a04178e826834f61cd65.json",
+      "kind": "run",
+      "quote": "7. Integration report status is out of date: full validate and a green GitHub run on 7a4da8d now exist.",
+      "recorded": {
+        "at_commit": "99d10eb521563acc39c793801fa1d808a822a7f0",
+        "utc": "2026-12-02T12:57:04Z"
+      },
+      "report": "docs/archive/objects/a5ac974c0e1a52b1047d98aa2839da1aeacca6b76fc28f9e56d75864ba387893.md"
+    },
+    {
       "by": "docs/archive/objects/56ca49616bae693cf90d45d8e498778684fd4d1e65138ec81f8689a3f8f5edf4.md",
       "by_quote": "**GitHub run 46823591312 on 72dfe94: success** in history, space and validate (1969 passed, 7 skipped",
       "kind": "report",
