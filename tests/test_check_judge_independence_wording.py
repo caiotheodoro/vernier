@@ -1,4 +1,4 @@
-"""Tests for `scripts/check_judge_independence_wording.py` (D171).
+"""Tests for `scripts/check_judge_independence_wording.py` (D174).
 
 D158 took "independent" off the open judge in three sentences of the paper and D162 off a
 fourth. The seventh and eighth waves' verifiers found the word still in `docs/WRITEUP.md`,

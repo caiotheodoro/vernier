@@ -1,4 +1,4 @@
-"""Wording gate (`docs/DECISIONS.md` D171): no public sentence offers a model judge as
+"""Wording gate (`docs/DECISIONS.md` D174): no public sentence offers a model judge as
 "independent" without saying, in that sentence, what it is not independent of.
 
 D158 measured that the open judge and the vendor's judge err on overlapping frames of the gold
@@ -286,7 +286,7 @@ def main() -> int:
     if findings or stale:
         print(
             f"check-judge-wording: {len(findings)} sentence(s) call a model judge independent without "
-            f"qualification, {len(stale)} stale list entr(ies) (docs/DECISIONS.md D171)",
+            f"qualification, {len(stale)} stale list entr(ies) (docs/DECISIONS.md D174)",
             file=sys.stderr,
         )
         return 1

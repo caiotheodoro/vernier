@@ -451,7 +451,7 @@ def test_the_papers_d162_sentences_hold_for_the_committed_counts(payload: dict[s
 
 def test_independent_judge_is_gone_from_the_documents_that_carried_it() -> None:
     """D158 and D161 left "independent judge" in four files to the owner and this test capped
-    the count there (D162). D171 qualified those sentences, so the cap is nought everywhere;
+    the count there (D162). D174 qualified those sentences, so the cap is nought everywhere;
     `tests/test_check_judge_independence_wording.py` holds every other phrasing."""
     pattern = re.compile(r"independent(?: open)?(?:-weights)? judge", re.IGNORECASE)
     for name in ("docs/WRITEUP.md", "docs/blog-vernier.md", "space/README.md", ".zenodo.json",
