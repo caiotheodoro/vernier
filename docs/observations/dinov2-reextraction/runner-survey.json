@@ -1,17 +1,17 @@
 {
   "n_runs_by_conclusion": {
-    "None": 1,
-    "failure": 85,
-    "success": 52
+    "None": 2,
+    "failure": 86,
+    "success": 53
   },
-  "n_runs_listed": 138,
+  "n_runs_listed": 141,
   "n_runs_without_a_report": {
-    "artifact holds no dinov2-reextraction.json: the run stopped before the re-extraction step (failure)": 77,
-    "no ci-provenance artifact retained (None)": 1,
+    "artifact holds no dinov2-reextraction.json: the run stopped before the re-extraction step (failure)": 78,
+    "no ci-provenance artifact retained (None)": 2,
     "no ci-provenance artifact retained (failure)": 8,
     "no ci-provenance artifact retained (success)": 31
   },
-  "observed_at": "2026-12-02T04:13:45Z",
+  "observed_at": "2026-12-02T04:45:57Z",
   "repository": "caiotheodoro/vernier",
   "runs": [
     {
@@ -1293,6 +1293,67 @@
       "n_preprocessed_inputs_differing": 0,
       "report_names_this_run": true,
       "run_id": "46638263611",
+      "verdict": "pass"
+    },
+    {
+      "artifact": {
+        "archive_digest_per_github": "sha256:d22417687a01f7385cc2bc7f2989f5094e44c9b5795533e1a9900306ed3d6149",
+        "archive_sha256_as_downloaded": "d22417687a01f7385cc2bc7f2989f5094e44c9b5795533e1a9900306ed3d6149",
+        "id": 15571135090,
+        "name": "ci-provenance-fa385ad7c64fe3d682244b71d788285f61c4b95d"
+      },
+      "conclusion": "success",
+      "created_at": "2026-12-02T04:06:55Z",
+      "environment": {
+        "cpu": {
+          "flags_of_interest": {
+            "amx_tile": false,
+            "avx": true,
+            "avx2": true,
+            "avx512_vnni": true,
+            "avx512bw": true,
+            "avx512f": true,
+            "avx512vl": true,
+            "fma": true,
+            "sse4_2": true
+          },
+          "logical_cpus": 4,
+          "machine": "x86_64",
+          "model_name": "AMD EPYC 9V74 80-Core Processor"
+        },
+        "numpy": "2.4.3",
+        "pillow": "12.3.0",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "python": "3.11.18",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261122.23.1",
+        "scikit_learn": "1.8.0",
+        "torch": "2.14.0+cu130",
+        "torch_mkldnn_available": true,
+        "torch_num_threads": 2,
+        "transformers": "5.16.1"
+      },
+      "features": {
+        "max_abs_diff": 5.221366882324219e-05,
+        "mean_abs_diff": 2.5782590999022044e-06,
+        "n_frames": 303,
+        "n_frames_bit_identical": 0,
+        "n_values": 116352,
+        "n_values_differing": 114928
+      },
+      "files_sha256": {
+        "dinov2-reextraction.json": "51d8c760c862f33160954947d4aaea6ae292e7f903568791a0efdbd1f0bc10d7",
+        "h6-predictions-replay.json": "aa9dcd21c5a60b68573b243c5c2dbe705ad6f7ef85475e81e3523ec366216480",
+        "provenance.json": "6bb953b848a590e0f95636d1bbf997c26325e0db44059821852383ac3b84371a"
+      },
+      "head_branch": "hillclimb/w7/vernier-availability-paper-stamp-green-close",
+      "head_sha": "fa385ad7c64fe3d682244b71d788285f61c4b95d",
+      "max_abs_confidence_diff": 1.1926198811185174e-05,
+      "max_abs_replay_confidence_diff": 2.886579864025407e-15,
+      "n_class_changed": 0,
+      "n_preprocessed_inputs_differing": 0,
+      "report_names_this_run": true,
+      "run_id": "46807497136",
       "verdict": "pass"
     }
   ],

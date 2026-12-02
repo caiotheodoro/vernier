@@ -48,7 +48,7 @@ _PINNED = {
     "docs/observations/dinov2-reextraction/kernel-experiment.json": "a2bde79650d49ff17a1a74ba59e58ef1f5e70b15695c0c8e46f99130f2cad909",
     # D158: what every run GitHub still served had measured. A retake keeps every record (`merge`
     # in scripts/observe_dinov2_runs.py) and is a new digest here, in the commit that retakes it.
-    "docs/observations/dinov2-reextraction/runner-survey.json": "84750ef344be951b9ae79bc7e26e07b6ebc728925b4985d139fe064b20c09fb3",
+    "docs/observations/dinov2-reextraction/runner-survey.json": "67b7acb0b8b004f507db4bdd4388af0981e8168892f16635b3d26de037ad2b2c",
 }
 _GREEN_REEXTRACTION = "docs/observations/ci-runs/46551917799/dinov2-reextraction.json"
 _GREEN_REPLAY = "docs/observations/ci-runs/46551917799/h6-predictions-replay.json"
@@ -56,6 +56,8 @@ _FREEZE = "docs/observations/dinov2-reextraction/freeze-machine-reextraction.jso
 _DRIFT = "docs/observations/dinov2-reextraction/ci-run-46539793918-drift.json"
 _KERNEL = "docs/observations/dinov2-reextraction/kernel-experiment.json"
 _SURVEY = "docs/observations/dinov2-reextraction/runner-survey.json"
+# The run `make dinov2-survey` added when it was taken a second time, after D158's rule was committed.
+_RUN_ADDED_BY_THE_RETAKE = "46807497136"
 _AVX2_RUN = "docs/observations/ci-runs/46605091535/dinov2-reextraction.json"
 _LARGEST_RUN = "docs/observations/ci-runs/46611510692/dinov2-reextraction.json"
 
@@ -341,6 +343,24 @@ def test_the_committed_survey_is_what_the_committed_run_directories_say() -> Non
     # Not selected by outcome: runs that failed are counted, and none of them reached the step.
     assert sum(survey["n_runs_by_conclusion"].values()) == survey["n_runs_listed"]
     assert survey["n_runs_listed"] == len(survey["runs"]) + sum(survey["n_runs_without_a_report"].values())
+
+
+def test_the_run_the_retake_added_repeated_its_environment_s_figures() -> None:
+    """D158's premise met a report it was not written from. The survey was retaken after the
+    rule was committed; the one run the retake added is of an environment already on file, and
+    it states that environment's figures bit for bit. `merge` had already required every record
+    of the first take to be read again unchanged, or it would not have written the file."""
+    survey = _load(_SURVEY)
+    measured = obs.measurements(_REPO)
+    added = [m for m in measured if m.source.endswith("#" + _RUN_ADDED_BY_THE_RETAKE)]
+    assert len(added) == 1
+    record = next(r for r in survey["runs"] if str(r["run_id"]) == _RUN_ADDED_BY_THE_RETAKE)
+    assert record["report_names_this_run"] is True
+    assert all(record["created_at"] >= r["created_at"] for r in survey["runs"])
+    earlier = [m for m in measured if m.environment == added[0].environment and m is not added[0]]
+    assert earlier, "the added run is of an environment no earlier report is of: it tests nothing"
+    assert {m.figures for m in earlier} == {added[0].figures}
+    assert not any(r.get("not_read_again_at_the_last_retake") for r in survey["runs"])
 
 
 def test_a_retaken_survey_keeps_every_record_and_edits_none() -> None:
