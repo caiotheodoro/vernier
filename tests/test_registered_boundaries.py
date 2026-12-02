@@ -664,11 +664,15 @@ def test_every_dated_boolean_key_is_in_its_own_committed_record_or_written_by_a_
     """Rule 19's list holds no key that nothing emits, record by record (D179): a name left behind
     would admit it forever, and a name listed under the wrong record would admit it there."""
     dated = [rel for rel in gate.surface_files(tracked) if rel not in gate.SURFACE_JSON]
-    assert set(gate.DATED_BOOLEANS) == set(dated), "DATED_BOOLEANS has an entry for each dated record under docs/ and for nothing else"
+    # D185: three dated records that arrived in the tenth wave carry no boolean and have no entry; a record
+    # without an entry is one in which rule 19 refuses every boolean, and the next test writes every listed key
+    # into them too.
+    carrying = {rel for rel in dated if _dated_keys(rel)}
+    assert set(gate.DATED_BOOLEANS) == carrying, "DATED_BOOLEANS has an entry for each dated record under docs/ that carries a boolean and for nothing else"
     assert set(gate.DATED_BOOLEAN_PATTERNS) <= set(gate.DATED_BOOLEANS)
     sources = "".join((_ROOT / rel).read_text(errors="replace") for rel in tracked if rel.startswith("scripts/") and rel.endswith(".py") and rel != "scripts/check_registered_boundaries.py")
     refused = gate.VERDICT_KEYS | {k for k, bears_on in gate.KNOWN_BOOLEANS.items() if bears_on}
-    for rel in dated:
+    for rel in sorted(carrying):
         seen = _dated_keys(rel)
         assert all(gate.dated_boolean_admitted(rel, key) for key in seen), rel
         assert gate.DATED_BOOLEANS[rel], f"{rel}: an empty entry; a record with no boolean needs none"
@@ -704,7 +708,7 @@ def test_a_boolean_key_listed_for_one_dated_record_is_refused_in_every_other(tmp
     for rel in dated:
         original = json.loads((_ROOT / rel).read_text())
         assert _rule_19(tmp_path, rel, original) == [], rel  # the record as committed
-        foreign = [key for key in listed if key not in gate.DATED_BOOLEANS[rel]]
+        foreign = [key for key in listed if key not in gate.DATED_BOOLEANS.get(rel, frozenset())]
         assert foreign, rel
         for value in (True, False):
             payload = json.loads(json.dumps(original))
@@ -716,7 +720,7 @@ def test_a_boolean_key_listed_for_one_dated_record_is_refused_in_every_other(tmp
             found = _rule_19(tmp_path, rel, payload)
             assert len(found) == 2 * len(foreign), rel
             for key in foreign:
-                homes = sorted(other for other in dated if key in gate.DATED_BOOLEANS[other])
+                homes = sorted(other for other in dated if key in gate.DATED_BOOLEANS.get(other, frozenset()))
                 for dotted in (key, f"added.{key}"):
                     (mine,) = [f for f in found if f"boolean `{dotted}` is under a key not listed in DATED_BOOLEANS for this record" in f]
                     assert f"(it is listed for {', '.join(homes)}, and a key is admitted only in its own record)" in mine
@@ -726,10 +730,10 @@ def test_a_boolean_key_listed_for_one_dated_record_is_refused_in_every_other(tmp
         for key in ("refuses", "closes_the_held_run", "held", "ok"):
             payload = json.loads(json.dumps(original))
             payload[key] = True
-            assert bool(_rule_19(tmp_path, rel, payload)) is (key not in gate.DATED_BOOLEANS[rel]), (rel, key)
+            assert bool(_rule_19(tmp_path, rel, payload)) is (key not in gate.DATED_BOOLEANS.get(rel, frozenset())), (rel, key)
     assert probed >= 2 * 2 * len(dated) * 50
-    assert {rel for rel in dated if "refuses" in gate.DATED_BOOLEANS[rel]} == {"docs/DINOV2-OWNER-DECISION.json"}
-    assert {rel for rel in dated if "held" in gate.DATED_BOOLEANS[rel]} == {"docs/R2-REHEARSAL.json"}
+    assert {rel for rel in dated if "refuses" in gate.DATED_BOOLEANS.get(rel, frozenset())} == {"docs/DINOV2-OWNER-DECISION.json"}
+    assert {rel for rel in dated if "held" in gate.DATED_BOOLEANS.get(rel, frozenset())} == {"docs/R2-REHEARSAL.json"}
 
 
 def test_a_key_made_from_an_observed_name_is_admitted_in_its_own_record_and_whole(tmp_path: Path, tracked: list[str]) -> None:
