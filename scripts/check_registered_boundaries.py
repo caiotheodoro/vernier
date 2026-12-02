@@ -582,6 +582,17 @@ DATED_BOOLEANS: dict[str, frozenset[str]] = {
         "all_ok", "blob_as_pinned", "branch_still_on_the_scratch_remote", "clean", "ok", "pushed", "removal_whole",
         "said_stale", "same_tip", "snapshots_stale", "table_empty", "tip_as_expected", "waived", "worktree_clean"
     }),
+    # D183: which page of the paper candidate a recorded read covers, what a program measured on the
+    # candidate PDF (headers, floats, reference notes, whether the printed cells of two tables follow from
+    # each other), and whether a listed defect of wording or layout is still in the tree. Each is about the
+    # typeset paper or the reads of it; none states an outcome of a registered analysis
+    "docs/PAPER-READ-COVERAGE.json": frozenset({
+        "a_program_can_decide_it", "agree", "by_a_person", "by_a_program", "discordant_counts_agree",
+        "hand_cells_sum_to_n", "header_is_the_only_section_on_the_page", "in_main_text",
+        "manipulation_cells_sum_to_n", "measured_only", "measurements_are_of_the_candidate_record",
+        "net_is_the_difference_over_n", "p_is_the_exact_test_of_the_counts", "parts_sum_to_pooled", "still_there",
+        "table_12_row_found"
+    }),
     # which commit the release-candidate build is of
     "docs/PAPER-RC.json": frozenset({
         "deposited", "is_ancestor_of_candidate", "stamped", "tagged", "uploaded", "version_renamed"

@@ -205,7 +205,7 @@ model-labelled pool to construct valid confidence intervals without assuming an 
 Confidence-driven inference \citep{gligoric2025cdi} concentrates human annotation where model
 uncertainty is highest. Recent work adapts these tools to LLM evaluation:
 \citet{divekar2026ranking} extends PPI to ranking metrics such as Precision@$K$, and
-\citet{feng2026noisybutvalid} estimates judge true- and false-positive rates from a calibration
+\citet{feng2026noisybutvalid} estimate judge true- and false-positive rates from a calibration
 set to certify failure-rate bounds. Most closely related methodologically,
 \citet{broska2026crppi} introduce Cluster-Robust PPI++, deriving closed-form standard errors and
 cluster-aware power tuning for clustered and partially labelled data where standard iid PPI++
@@ -679,7 +679,8 @@ is a ratio of two bootstrap widths and differs from the linearised value by at m
       time, lie above 1 in
       \vernierDeffFactoryAboveOne{} of the \vernierDeffNCells{} cells, above 2 in
       \vernierDeffFactoryAboveThreshold{}, and wholly above the worker interval in
-      \vernierDeffFactoryAboveWorker{} (lowest limit \vernierDeffFactoryLoMin{}). In the
+      \vernierDeffFactoryAboveWorker{}; the lowest factory limit over the \vernierDeffNCells{} cells is
+      \vernierDeffFactoryLoMin{}. In the
       simulation above they contain the truth in \vernierDjcFactoryBootCovMin{} to
       \vernierDjcFactoryBootCovMax{}\% of replicates when the observed factories are redrawn and
       in as few as \vernierDjcFactoryCovMin{}\% under the heavy-tailed model, again missing low
@@ -862,7 +863,7 @@ together:
       judge (smallest $p = \vernierNetMinCorpusP{}$), and the second batch of labels shows no
       net manipulation over-call (Table~\ref{tab:netbias}). The open judge's pooled
       manipulation reading does not survive the rater's own review labels
-      (\S\ref{sec:errdir}). These tests were added post hoc and
+      (\S\ref{sec:errdir}). These paired tests were added post hoc and
       carry no multiplicity correction.
 \item \textbf{The gold-corrected intervals undercover at these gold sizes.} The printed 95\%
       intervals are large-sample intervals. In simulation at the gold sizes held they contain the
@@ -1065,7 +1066,8 @@ intervals ``at least twice the width'', which is a design effect of 4. We report
 $\geq 2$; H2 fails under either reading. \\
 Exploratory \& post hoc & The comparative prevalence margin (\S\ref{sec:prevalence}), the vendor
 9{,}800-frame PPI++ arm, exact unequal-cluster ANOVA ICCs, factory-level clustering, and
-evaluation cluster-sensitivity bounds (\S\ref{sec:cluster}), the vendor-label agreement and
+evaluation cluster-sensitivity bounds and the jackknife intervals for the design effects
+(\S\ref{sec:cluster}), the vendor-label agreement and
 domain error rates, the paired test of net over-calling (Appendix~\ref{app:netbias}) and its
 reading under the rater's review labels (\S\ref{sec:errdir}), the
 simulated coverage of the gold-corrected intervals (Appendix~\ref{app:coverage}), and the

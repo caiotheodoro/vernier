@@ -75,3 +75,37 @@ def test_no_sentence_says_the_file_before_a_file_is_named() -> None:
     named = paragraph.index("\\path{data/judge_error_dependence_posthoc.json}")
     for m in re.finditer(r"\bthe file\b", paragraph):
         assert m.start() > named, paragraph[m.start() - 60 : m.start() + 40]
+
+
+def test_the_limitation_says_which_tests_carry_no_correction() -> None:
+    """L16: "These tests ... carry no multiplicity correction" stood two sections after a Holm
+    correction reported for other tests. The sentence names the paired tests of net over-calling."""
+    prose = _prose()
+    assert "These paired tests were added post hoc and carry no multiplicity correction." in prose
+    assert "These tests were added post hoc" not in prose
+
+
+def test_the_lowest_factory_limit_is_said_to_be_over_every_cell() -> None:
+    """L19: the lowest factory limit, which is over every cell, stood in brackets after the
+    count of cells above the worker interval."""
+    prose = _prose()
+    assert (
+        "\\vernierDeffFactoryAboveWorker{}; the lowest factory limit over the \\vernierDeffNCells{} cells is "
+        "\\vernierDeffFactoryLoMin{}."
+    ) in prose
+
+
+def test_the_table_of_deviations_names_the_jackknife_intervals_as_post_hoc() -> None:
+    """The fourth read: the row listing what was added outside the registration left out the
+    jackknife intervals that the clustering section itself calls post hoc."""
+    prose = _prose()
+    row = prose[prose.index("Exploratory \\& post hoc &") :]
+    row = row[: row.index("\\\\")]
+    assert "the jackknife intervals for the design effects (\\S\\ref{sec:cluster})" in row
+
+
+def test_a_work_with_several_authors_takes_a_plural_verb_and_two_titles_keep_their_capitals() -> None:
+    assert "\\citet{feng2026noisybutvalid} estimate judge" in _prose()
+    bib = (_ROOT / "paper" / "refs.bib").read_text()
+    assert "{{Ego4D}: Around the World" in bib
+    assert "Annotated? {I}nter-Prompt Reliability" in bib
