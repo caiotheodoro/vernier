@@ -30,6 +30,18 @@ from it and from nothing else, so no run id, conclusion or count in it is typed.
 network and is **not** part of `make validate`; `scripts/check_ci_workflow.py` checks offline
 that the committed `.md` is the rendering of the committed `.json`.
 
+The filtered listings lag (D178). The runs of a branch are asked with `?branch=` and the runs
+of a head with `?head_sha=`. GitHub has been seen to leave a finished run out of both answers
+for most of an hour while the workflow's listing asked without a filter, and the run's own URL,
+showed it. So the listing is also read without a filter, newest first, and a run it holds for
+the branch or the commit asked about that the filtered answer lacks is added to that answer,
+read again from the run's own URL. Nothing is ever taken out of a filtered answer, a filtered
+listing that was not answered is not replaced, and the same reading is made of an added run as
+of any other: a newer red run the filter had not caught up with is added exactly as a green one
+is. The snapshot says under `unfiltered_listing` how much was read and names every run added
+and where; a run that could not be read from its own URL is added as the listing gave it and
+marked, and `scripts/ci_record_close.py` refuses a record that holds one.
+
 A run is recorded for the commit it ran on. Committing this record makes a new commit, whose
 own run is by construction not in the record: the snapshot says which commits it saw.
 
@@ -58,6 +70,9 @@ REPO = "caiotheodoro/vernier"
 WORKFLOW_FILE = "ci.yml"
 API = "https://api.github.com"
 RUNS_PER_BRANCH = 5
+UNFILTERED_KEY = "unfiltered_listing"
+UNFILTERED_PAGES = 3  # of 100 runs each, newest first: what the unfiltered reading covers
+OWN_URL, LISTING_ONLY = "the run's own URL", "the unfiltered listing only"
 _UA = "vernier-observe-ci-runs (read-only)"
 
 
@@ -90,13 +105,89 @@ def _jobs(run_id: int) -> list[dict[str, Any]] | None:
     ]
 
 
-def observe_branch(branch: str, limit: int = RUNS_PER_BRANCH) -> dict[str, Any]:
+class Unfiltered:
+    """The workflow's runs asked without a filter, and what was added from them to a filtered answer.
+
+    The filtered listings (`?branch=`, `?head_sha=`) are served from an index that has been seen
+    to lag a finished run; the unfiltered listing and a run's own URL did not (D178). `merge`
+    only ever adds a run to a filtered answer, and an answer that was not given stays not given."""
+
+    def __init__(self, pages: int = UNFILTERED_PAGES) -> None:
+        self.http_status: int | None = None
+        self.total: int | None = None
+        self.pages_read = 0
+        self.runs: list[dict[str, Any]] = []
+        self.added: list[dict[str, Any]] = []
+        self._direct: dict[Any, tuple[int, Any]] = {}
+        for page in range(1, pages + 1):
+            code, body = _get_json(f"{API}/repos/{REPO}/actions/workflows/{WORKFLOW_FILE}/runs?per_page=100&page={page}")
+            self.http_status = code
+            if code != 200 or not isinstance(body, dict):
+                break
+            self.pages_read, self.total = page, body.get("total_count")
+            found = body.get("workflow_runs") or []
+            self.runs += found
+            if len(found) < 100:
+                break
+
+    def merge(self, filtered: list[dict[str, Any]], key: str, value: str, to: str, limit: int) -> list[dict[str, Any]]:
+        """`filtered` (raw runs, as the API listed them) plus every run read here whose `key` is
+        `value` and that `filtered` lacks, newest first, at most `limit`."""
+        have = {run.get("id") for run in filtered}
+        missing = {
+            run["id"]: run for run in self.runs if run.get(key) == value and run.get("id") is not None and run.get("id") not in have
+        }
+        if not missing:
+            return filtered
+        # Ranked as the listings gave them, cut to the limit, and only then read one by one: a run
+        # older than the filtered answer's window is not a run the filter left out.
+        ranked = sorted([*filtered, *missing.values()], key=lambda r: (str(r.get("created_at") or ""), int(r.get("id") or 0)), reverse=True)
+        merged: list[dict[str, Any]] = []
+        for run in ranked[:limit]:
+            if run.get("id") not in missing:
+                merged.append(run)
+                continue
+            if run["id"] not in self._direct:
+                self._direct[run["id"]] = _get_json(f"{API}/repos/{REPO}/actions/runs/{run['id']}")
+            code, body = self._direct[run["id"]]
+            # The run's own answer is taken only when it is of the run the listing named: same id, commit and branch.
+            own = code == 200 and isinstance(body, dict) and all(body.get(k) == run.get(k) for k in ("id", "head_sha", "head_branch"))
+            chosen = body if own else run
+            merged.append(chosen)
+            self.added.append(
+                {
+                    "id": chosen.get("id"),
+                    "head_sha": chosen.get("head_sha"),
+                    "head_branch": chosen.get("head_branch"),
+                    "status": chosen.get("status"),
+                    "conclusion": chosen.get("conclusion"),
+                    "to": to,
+                    "read_from": OWN_URL if own else LISTING_ONLY,
+                    "direct_http_status": code,
+                }
+            )
+        return merged
+
+    def record(self) -> dict[str, Any]:
+        return {
+            "http_status": self.http_status,
+            "pages_read": self.pages_read,
+            "runs_read": len(self.runs),
+            "total_runs": self.total,
+            "added": sorted(self.added, key=lambda a: (str(a["to"]), -int(a["id"] or 0))),
+        }
+
+
+def observe_branch(branch: str, limit: int = RUNS_PER_BRANCH, unfiltered: Unfiltered | None = None) -> dict[str, Any]:
     query = urllib.parse.urlencode({"branch": branch, "per_page": limit})
     code, body = _get_json(f"{API}/repos/{REPO}/actions/workflows/{WORKFLOW_FILE}/runs?{query}")
     if code != 200 or not isinstance(body, dict):
         return {"http_status": code, "total_runs": None, "runs": []}
+    listed = body.get("workflow_runs") or []
+    if unfiltered is not None:
+        listed = unfiltered.merge(listed, "head_branch", branch, f"the runs of `{branch}`", limit)
     runs = []
-    for run in body.get("workflow_runs") or []:
+    for run in listed:
         runs.append(
             {
                 "id": run.get("id"),
@@ -140,7 +231,7 @@ def _is_ancestor(sha: str, of_sha: str) -> bool | None:
     return bool(body["ahead_by"] == 0)
 
 
-def observe_heads(contained_in: str | None = None) -> dict[str, Any]:
+def observe_heads(contained_in: str | None = None, unfiltered: Unfiltered | None = None) -> dict[str, Any]:
     """Every branch of the remote, and the runs of the workflow for the commit it points at."""
     import check_ci_workflow
 
@@ -157,6 +248,9 @@ def observe_heads(contained_in: str | None = None) -> dict[str, Any]:
             run_code, run_body = _get_json(f"{API}/repos/{REPO}/actions/workflows/{WORKFLOW_FILE}/runs?{query}")
             runs = None
             if run_code == 200 and isinstance(run_body, dict):
+                listed = run_body.get("workflow_runs") or []
+                if unfiltered is not None:
+                    listed = unfiltered.merge(listed, "head_sha", sha, f"the head of `{name}`", RUNS_PER_BRANCH)
                 runs = [
                     {
                         "id": run.get("id"),
@@ -166,7 +260,7 @@ def observe_heads(contained_in: str | None = None) -> dict[str, Any]:
                         "status": run.get("status"),
                         "conclusion": run.get("conclusion"),
                     }
-                    for run in run_body.get("workflow_runs") or []
+                    for run in listed
                 ]
                 if contained_in is not None and runs and runs[0]["conclusion"] == "failure" and runs[0]["id"] is not None:
                     runs[0]["failed_steps"] = _failed_steps(int(runs[0]["id"]))
@@ -195,12 +289,14 @@ def observe_heads(contained_in: str | None = None) -> dict[str, Any]:
 def observe(
     branches: list[str], *, all_branches: bool = False, contained_in: str | None = None, runs: int = RUNS_PER_BRANCH
 ) -> dict[str, Any]:
+    # Read first, so that a run that starts during the observation is at worst missing from it.
+    unfiltered = Unfiltered()
     snapshot: dict[str, Any] = {
         "schema": "vernier.ci_runs/1",
         "observed_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "repository": REPO,
         "workflow": f".github/workflows/{WORKFLOW_FILE}",
-        "branches": {branch: observe_branch(branch, runs) for branch in sorted(set(branches))},
+        "branches": {branch: observe_branch(branch, runs, unfiltered) for branch in sorted(set(branches))},
     }
     if runs != RUNS_PER_BRANCH:
         # Optional key: a snapshot without it was taken with RUNS_PER_BRANCH and renders as it always did.
@@ -208,8 +304,56 @@ def observe(
         snapshot["runs_per_branch"] = runs
     if all_branches:
         # Optional key: a snapshot without it renders exactly as it did before D126.
-        snapshot["remote_heads"] = observe_heads(contained_in)
+        snapshot["remote_heads"] = observe_heads(contained_in, unfiltered)
+    # Optional key (D178): a snapshot without it was taken from the filtered listings alone and renders as it always did.
+    snapshot[UNFILTERED_KEY] = unfiltered.record()
     return snapshot
+
+
+def unfiltered_reasons(snapshot: dict[str, Any]) -> list[str]:
+    """Why a snapshot's unfiltered reading cannot be relied on. Empty for a snapshot taken before D178."""
+    record = snapshot.get(UNFILTERED_KEY)
+    if record is None:
+        return []
+    if not isinstance(record, dict) or record.get("http_status") != 200:
+        status = record.get("http_status") if isinstance(record, dict) else None
+        return [f"the workflow's runs were not read without a filter (HTTP {status}): a run the filtered listings lag on cannot be ruled out"]
+    return [
+        f"run {added.get('id')}, added to {added.get('to')} from the unfiltered listing, was not read from its own URL (HTTP {added.get('direct_http_status')})"
+        for added in record.get("added") or []
+        if added.get("read_from") != OWN_URL
+    ]
+
+
+def _render_unfiltered(record: dict[str, Any]) -> list[str]:
+    lines = [
+        "## The listing without a filter",
+        "",
+        "The tables above are GitHub's listings filtered by branch and by commit. Those have been seen to",
+        "leave out a finished run for a time (`docs/DECISIONS.md` D178), so the workflow's runs were also",
+        "read without a filter and a run found there for a branch or a head above, and missing from its",
+        "filtered answer, was added to it. Nothing was removed from a filtered answer.",
+        "",
+    ]
+    if record.get("http_status") != 200:
+        return [*lines, f"The API answered HTTP {record.get('http_status')}: **the unfiltered listing was not read**, and the tables are the filtered answers alone.", ""]
+    lines += [f"Read: {record.get('runs_read')} runs on {record.get('pages_read')} page(s), newest first; the workflow has {record.get('total_runs')} in total.", ""]
+    added = record.get("added") or []
+    if not added:
+        return [*lines, "No run among those read was missing from a filtered answer.", ""]
+    lines += [
+        "Runs the filtered answers did not hold, added:",
+        "",
+        "| Run | Commit | Run for | Status | Conclusion | Added to | Read from |",
+        "|---|---|---|---|---|---|---|",
+        *(
+            f"| {a.get('id')} | {_cell(str(a.get('head_sha'))[:12])} | {_cell(a.get('head_branch'))} | {_cell(a.get('status'))} | "
+            f"{_cell(a.get('conclusion'))} | {a.get('to')} | {a.get('read_from')} (HTTP {a.get('direct_http_status')}) |"
+            for a in added
+        ),
+        "",
+    ]
+    return lines
 
 
 def head_state(head: dict[str, Any]) -> str:
@@ -441,6 +585,8 @@ def render(snapshot: dict[str, Any]) -> str:
             ]
     if "remote_heads" in snapshot:
         lines += _render_heads(snapshot["remote_heads"])
+    if isinstance(snapshot.get(UNFILTERED_KEY), dict):
+        lines += _render_unfiltered(snapshot[UNFILTERED_KEY])
     if snapshot.get("previous_close"):
         # Optional key, written by scripts/ci_record_close.py: a snapshot without it renders as it always did.
         lines += _render_previous_close(snapshot["previous_close"], str(snapshot["observed_at"]))

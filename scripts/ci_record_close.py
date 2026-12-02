@@ -17,7 +17,9 @@ refusal where a step's precondition does not hold:
 What `--close` does, and where it stops:
 
 1. Refuses a tree with uncommitted changes to tracked files, a detached HEAD, a shallow clone.
-2. Asks GitHub for the head of the branch and the workflow's runs on it. Refuses unless the
+2. Asks GitHub for the head of the branch and the workflow's runs on it (the listing filtered by
+   commit, plus any run of the commit that only the unfiltered listing shows yet, read from the
+   run's own URL: D178; a red run found that way refuses as any red run does). Refuses unless the
    head is this commit (so: pushed, and nothing pushed after it), its newest run is completed
    and concluded `success`. `--wait MINUTES` polls a run that has not finished; nothing else
    is retried.
@@ -139,9 +141,16 @@ def green_run_reasons(snapshot: dict[str, Any], branch: str, head_sha: str) -> l
     Empty when it is. Pure: the same judgement is applied to an observation before it is
     written and to the committed record afterwards.
     """
+    import observe_ci_runs as ocr
+
     heads_record = snapshot.get("remote_heads")
     if not isinstance(heads_record, dict):
         return ["the record was taken without --all-branches: it names no branch head"]
+    # D178: a record that says it read the unfiltered listing must have read it, and every run it
+    # added from there must have been read from the run's own URL. A record without the key is older.
+    unread = ocr.unfiltered_reasons(snapshot)
+    if unread:
+        return unread
     if heads_record.get("http_status") != 200:
         return [f"the branch list was not read (HTTP {heads_record.get('http_status')})"]
     containing = heads_record.get("contained_in") or {}
@@ -508,7 +517,9 @@ def previous_close_sentence(block: dict[str, Any] | None) -> str:
 
 
 def probe_github(branch: str) -> dict[str, Any]:
-    """The branch's head on GitHub and the workflow's runs on that commit. Two read-only GETs."""
+    """The branch's head on GitHub and the workflow's runs on that commit. Read-only GETs: the
+    head, the runs filtered by commit, one page of the runs without a filter, and the own URL of
+    each run the filter did not list (D178)."""
     import observe_ci_runs as ocr
 
     code, body = ocr._get_json(f"{ocr.API}/repos/{ocr.REPO}/branches/{urllib.parse.quote(branch, safe='')}")
@@ -517,10 +528,12 @@ def probe_github(branch: str) -> dict[str, Any]:
     sha = str((body.get("commit") or {}).get("sha"))
     query = urllib.parse.urlencode({"head_sha": sha, "per_page": ocr.RUNS_PER_BRANCH})
     run_code, run_body = ocr._get_json(f"{ocr.API}/repos/{ocr.REPO}/actions/workflows/{ocr.WORKFLOW_FILE}/runs?{query}")
-    runs = None
-    if run_code == 200 and isinstance(run_body, dict):
-        runs = [{"id": r.get("id"), "status": r.get("status"), "conclusion": r.get("conclusion")} for r in run_body.get("workflow_runs") or []]
-    return {"http_status": code, "head_sha": sha, "runs": runs}
+    if run_code != 200 or not isinstance(run_body, dict):
+        return {"http_status": code, "head_sha": sha, "runs": None}
+    unfiltered = ocr.Unfiltered(pages=1)
+    listed = unfiltered.merge(run_body.get("workflow_runs") or [], "head_sha", sha, f"the head of `{branch}`", ocr.RUNS_PER_BRANCH)
+    runs = [{"id": r.get("id"), "status": r.get("status"), "conclusion": r.get("conclusion")} for r in listed]
+    return {"http_status": code, "head_sha": sha, "runs": runs, ocr.UNFILTERED_KEY: unfiltered.record()}
 
 
 def observe_github(branches: list[str], contained_in: str, runs: int) -> dict[str, Any]:
@@ -538,6 +551,11 @@ def probe_reasons(probe: dict[str, Any], branch: str, head_sha: str) -> tuple[li
     runs = probe.get("runs")
     if runs is None:
         return [f"the runs of {head_sha[:12]} were not read"], False
+    import observe_ci_runs as ocr
+
+    unread = ocr.unfiltered_reasons(probe)
+    if unread:
+        return unread, False
     if not runs:
         return [f"GitHub has no run of the workflow on {head_sha[:12]} yet"], True
     newest = runs[0]
@@ -637,7 +655,10 @@ def close(
 
     deadline = time.monotonic() + wait_minutes * 60
     while True:
-        blocked, may_change = probe_reasons(prober(branch), branch, head_sha)
+        probed = prober(branch)
+        blocked, may_change = probe_reasons(probed, branch, head_sha)
+        for added in (probed.get(ocr.UNFILTERED_KEY) or {}).get("added") or []:
+            say(f"probe: run {added.get('id')} of {str(added.get('head_sha'))[:12]} was not in the listing filtered by commit; read from {added.get('read_from')} as `{added.get('conclusion') or added.get('status')}`")
         if not blocked:
             break
         if not may_change or time.monotonic() >= deadline:
