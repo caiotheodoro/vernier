@@ -521,7 +521,7 @@ DATED_BOOLEANS: frozenset[str] = frozenset({
     "single_ref_reaches_blob", "table_empty", "tip_as_expected", "tip_is_head_of_no_other_branch",
     "validate_ran", "validate_requested", "waived", "waived_finding_is_the_only_finding_deletion_removes",
     "worktree_clean",
-    # docs/PAPER-READ-COVERAGE.json (D178): which page of the paper candidate a recorded read covers, what a
+    # docs/PAPER-READ-COVERAGE.json (D183): which page of the paper candidate a recorded read covers, what a
     # program measured on the candidate PDF (headers, floats, reference notes, whether the printed cells of two
     # tables follow from each other), and whether a listed defect of wording or layout is still in the tree.
     # Each is about the typeset paper or the reads of it; none states an outcome of a registered analysis.

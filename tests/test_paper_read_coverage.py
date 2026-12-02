@@ -1,4 +1,4 @@
-"""Who has read which page of the paper candidate, and what a program can decide (D178).
+"""Who has read which page of the paper candidate, and what a program can decide (D183).
 
 None of these builds a PDF or needs poppler: the measurements are read as stored, and the
 functions that take page text are given page text.

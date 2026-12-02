@@ -23,11 +23,11 @@ the same words on the same page (`page_text_digest`; the footer stamp is left ou
 
 | Page | Read at reading size by |
 |---|---|
-| 1 | D178 (program, on `71bfbc1`) |
-| 2 | D178 (program, on `71bfbc1`) |
-| 3 | D178 (program, on `71bfbc1`) |
-| 4 | D178 (program, on `71bfbc1`) |
-| 5 | D178 (program, on `71bfbc1`) |
+| 1 | D183 (program, on `71bfbc1`) |
+| 2 | D183 (program, on `71bfbc1`) |
+| 3 | D183 (program, on `71bfbc1`) |
+| 4 | D183 (program, on `71bfbc1`) |
+| 5 | D183 (program, on `71bfbc1`) |
 | 6 | D177 (program, on `71bfbc1`) |
 | 7 | D177 (program, on `71bfbc1`) |
 | 8 | D177 (program, on `71bfbc1`) |
@@ -39,21 +39,21 @@ the same words on the same page (`page_text_digest`; the footer stamp is left ou
 | 14 | D177 (program, on `71bfbc1`) |
 | 15 | D177 (program, on `71bfbc1`) |
 | 16 | D177 (program, on `71bfbc1`) |
-| 17 | D178 (program, on `71bfbc1`) |
-| 18 | D178 (program, on `71bfbc1`) |
-| 19 | D178 (program, on `71bfbc1`) |
-| 20 | D178 (program, on `71bfbc1`) |
-| 21 | D163 (program, on `d90dbcc`), D178 (program, on `71bfbc1`) |
-| 22 | D175 (program, on `2995d29`), D178 (program, on `71bfbc1`) |
+| 17 | D183 (program, on `71bfbc1`) |
+| 18 | D183 (program, on `71bfbc1`) |
+| 19 | D183 (program, on `71bfbc1`) |
+| 20 | D183 (program, on `71bfbc1`) |
+| 21 | D163 (program, on `d90dbcc`), D183 (program, on `71bfbc1`) |
+| 22 | D175 (program, on `2995d29`), D183 (program, on `71bfbc1`) |
 | 23 | D177 (program, on `71bfbc1`) |
-| 24 | D178 (program, on `71bfbc1`) |
-| 25 | D178 (program, on `71bfbc1`) |
+| 24 | D183 (program, on `71bfbc1`) |
+| 25 | D183 (program, on `71bfbc1`) |
 
 D163 (program) read page(s) 6, 7, 12, 15, 16 of the build at `d90dbcc`, which is not the record's and whose words on those pages the record does not hold. It counts for nothing above; it will count for a page of a later record that prints the same words.
 
 D175 (program) read page(s) 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 23 of the build at `2995d29`, which is not the record's and whose words on those pages the record does not hold. It counts for nothing above; it will count for a page of a later record that prints the same words.
 
-D179 (program) read page(s) 3, 11, 14, 18, 24 of the build at `c7ef255`, which is not the record's and whose words on those pages the record does not hold. It counts for nothing above; it will count for a page of a later record that prints the same words.
+D184 (program) read page(s) 3, 11, 14, 18, 24 of the build at `c7ef255`, which is not the record's and whose words on those pages the record does not hold. It counts for nothing above; it will count for a page of a later record that prints the same words.
 
 ## The listed defects: which a program can decide
 
@@ -78,10 +78,10 @@ of them is the author's in every row. The others (L2, L5, L8, L14, L21, L23, L25
 | L13 | "by sqrt(1.291) = 1.136, the largest worker-level ... design effect": the apposition is to 1.291 and stands next to 1.136 | yes | yes (tree at HEAD) | in: `"paper/vernier.tex"`; looked_for: `"by $\\sqrt{1.291} = 1.136$, the largest \\emph{worker-level} active-manipulation design effect we measured"` |
 | L14 | Figure 4: the label "no lead" is set lower than the labels beside it | no | a person's question | a person looking at the printed page |
 | L15 | running header on pages that hold several appendices | yes | yes (measured PDF) | pages_whose_header_is_not_the_only_section: `[20, 21]` |
-| L16 | Limitations: "These tests were added post hoc and carry no multiplicity correction" does not say which tests, and section 4 reports a Holm correction for others | yes | no (tree at HEAD) | corrected by D179. in: `"paper/vernier.tex"`; looked_for: `"These tests were added post hoc and carry no multiplicity correction."` |
+| L16 | Limitations: "These tests were added post hoc and carry no multiplicity correction" does not say which tests, and section 4 reports a Holm correction for others | yes | no (tree at HEAD) | corrected by D184. in: `"paper/vernier.tex"`; looked_for: `"These tests were added post hoc and carry no multiplicity correction."` |
 | L17 | "below the level in 2 of them": no level has been named in the section | yes | yes (tree at HEAD) | in: `"paper/vernier.tex"`; looked_for: `"below the level in \\vernierDepFamRejects{} of them"` |
 | L18 | "lie above 1 in 6 and below 2 in 6 of the 6 cells" reads as two different sixes | yes | yes (tree at HEAD) | in: `"paper/vernier.tex"`; looked_for: `"lie above 1 in \\vernierDeffWorkerAboveOne{} and below 2 in \\vernierDeffWorkerBelow{} of the \\vernierDeffNCells{} cells"` |
-| L19 | "wholly above the worker interval in 5 (lowest limit 1.32)": the limit is over all six cells and stands next to the 5 | yes | no (tree at HEAD) | corrected by D179. in: `"paper/vernier.tex"`; looked_for: `"\\vernierDeffFactoryAboveWorker{} (lowest limit \\vernierDeffFactoryLoMin{})"` |
+| L19 | "wholly above the worker interval in 5 (lowest limit 1.32)": the limit is over all six cells and stands next to the 5 | yes | no (tree at HEAD) | corrected by D184. in: `"paper/vernier.tex"`; looked_for: `"\\vernierDeffFactoryAboveWorker{} (lowest limit \\vernierDeffFactoryLoMin{})"` |
 | L20 | Table 8 is set above the heading of the section that introduces it | yes | measured, not judged (measured PDF) | items: `[{"caption_page": 13, "first_reference_page": 13, "in_main_text": true, "item": "Table 8", "pages_after_first_reference": 0}]` |
 | L21 | factory design effects are printed from the bootstrap beside sentences about the linearised values | no | a person's question | the author: whether to print the linearised factory values |
 | L22 | the caption of Table 15 says about 140 unlabelled frames per corpus and Table 16 labels every open row so; Table 16 prints 170 for Ego4D | yes | yes (tree at HEAD) | in: `"paper/vernier.tex"`; looked_for: `"($N \\approx 140$ unlabelled frames per corpus)"` |

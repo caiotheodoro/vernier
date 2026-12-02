@@ -115,10 +115,10 @@ check-paper-rc-status:  ## Offline, in validate (D139, D146): docs/HANDOFF.md sa
 check-paper-rc:  ## Offline (D118, D146): docs/PAPER-RC.md is the rendering of its .json, and the paper sources, the card, CITATION.cff and .zenodo.json at HEAD are still the candidate's, the build stamp aside. Not in validate: a paper edit fails it until the candidate is rebuilt.
 	python3 scripts/paper_release_candidate.py --check
 
-paper-read-coverage:  ## (D178) Write docs/PAPER-READ-COVERAGE.{json,md}: which page of the candidate has been read at reading size by which read and by what kind of reader, and which listed defects a program can decide. PDF=path measures the candidate's PDF (refused unless its SHA-256 is the record's; needs poppler); without PDF it rerenders offline from the ledger and the stored measurements.
+paper-read-coverage:  ## (D183) Write docs/PAPER-READ-COVERAGE.{json,md}: which page of the candidate has been read at reading size by which read and by what kind of reader, and which listed defects a program can decide. PDF=path measures the candidate's PDF (refused unless its SHA-256 is the record's; needs poppler); without PDF it rerenders offline from the ledger and the stored measurements.
 	python3 scripts/paper_read_coverage.py $(if $(PDF),--measure $(PDF),--render)
 
-check-paper-read-coverage:  ## Offline (D178): docs/PAPER-READ-COVERAGE.{json,md} are what docs/PAPER-READ-LEDGER.json, the candidate record and the tree give, and the ledger claims no person's read without an attestation. Not in validate; tests/test_paper_read_coverage.py runs it in `make test`.
+check-paper-read-coverage:  ## Offline (D183): docs/PAPER-READ-COVERAGE.{json,md} are what docs/PAPER-READ-LEDGER.json, the candidate record and the tree give, and the ledger claims no person's read without an attestation. Not in validate; tests/test_paper_read_coverage.py runs it in `make test`.
 	python3 scripts/paper_read_coverage.py --check
 
 coverage-accounting: ## Offline: docs/COVERAGE-ACCOUNTING.md and data/coverage_accounting.json still equal a fresh run over the committed records.

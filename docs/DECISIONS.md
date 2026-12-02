@@ -5595,7 +5595,7 @@ Written by the ninth integration on `hillclimb/w9-integrated-vernier`, after D17
 
 **Reversal.** Revert this entry's commit; the record of `2995d29` then stands, stale, as D176 says. If any later commit changes the paper, the card, `CITATION.cff` or `.zenodo.json`, the record goes stale again and `docs/PAPER-READ.md` case B applies with `71bfbc1` as the previous candidate.
 
-## D178 — The thirteen pages of the candidate `71bfbc1` that no read had taken at reading size are read by a program; a ledger says who has read which page and which listed defects a program can decide; no person has read any (2026-12-02 UTC)
+## D183 — The thirteen pages of the candidate `71bfbc1` that no read had taken at reading size are read by a program; a ledger says who has read which page and which listed defects a program can decide; no person has read any (2026-12-02 UTC)
 
 Written on `hillclimb/w10/vernier-paper-rc-eye-read-completion`, after D177. No earlier entry is edited. It answers the ninth-wave verifier's nonblocking item 3 (`docs/archive/` holds the report once the tenth integration archives it): D177's read is a program's, on twelve pages of twenty-five; pages 19, 20, 24 and 25 had no read at reading size; L1 to L21 are open. This entry types no result.
 
@@ -5619,9 +5619,9 @@ Written on `hillclimb/w10/vernier-paper-rc-eye-read-completion`, after D177. No 
 
 **Reversal.** Revert this entry's commit; the ledger, the script, its test and the generated files go with it and D177 stands as it was. If integration renumbers this entry: change the heading, the `entry` of the fourth read in `docs/PAPER-READ-LEDGER.json` and the number where `docs/PAPER-READ.md` names it, then `make paper-read-coverage` (no PDF needed: it rerenders from the stored measurements).
 
-## D179 — Five small corrections from the fourth read; the five pages they changed are read on the build at `c7ef255`; the candidate record is stale and says so (2026-12-02 UTC)
+## D184 — Five small corrections from the fourth read; the five pages they changed are read on the build at `c7ef255`; the candidate record is stale and says so (2026-12-02 UTC)
 
-Written on `hillclimb/w10/vernier-paper-rc-eye-read-completion`, after D178, in commits of its own so that D178 can be taken without it. No earlier entry is edited. This entry types no result.
+Written on `hillclimb/w10/vernier-paper-rc-eye-read-completion`, after D183, in commits of its own so that D183 can be taken without it. No earlier entry is edited. This entry types no result.
 
 **Corrected.** `docs/PAPER-READ.md`, "The corrections after the fourth read", K1 to K5: a plural verb (page 3); "These paired tests" in the Limitations, so the sentence about no multiplicity correction cannot be read as covering the tests of §4 that carry a Holm correction (L16, page 14); the lowest factory limit said to be over all the cells and no longer bracketed after a count of some of them (L19, page 11); the jackknife intervals of §6 named in Table 11's row of what was added outside the registration (page 18), which adds a disclosure and removes none; two reference titles keep their capitals (page 24). The content commit is `f50f182`, the stamp commit `c7ef255`. `tests/test_paper_eye_read_wording.py` holds each. No macro, number, generated table or result file changed; `scripts/check_prose_figures.py` passes with its anchors as they were.
 
@@ -5633,6 +5633,6 @@ Written on `hillclimb/w10/vernier-paper-rc-eye-read-completion`, after D178, in 
 
 **What did not change.** No label, membership file, frozen or registered file, result artifact, generated table other than the build stamp, card, `CITATION.cff` or `.zenodo.json`. No gate removed or loosened. No tag, deposit, upload, pull request or arXiv action.
 
-**Limits.** As D178's. The five digests carry this read to a later record only where the words are unchanged; a lane that edits the same pages voids it for them, and the coverage file will then show those pages as read by nobody.
+**Limits.** As D183's. The five digests carry this read to a later record only where the words are unchanged; a lane that edits the same pages voids it for them, and the coverage file will then show those pages as read by nobody.
 
 **Reversal.** Revert the content commit and the stamp commit and this entry's commit; the candidate record is then current again without a rebuild.

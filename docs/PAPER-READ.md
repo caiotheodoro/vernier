@@ -334,7 +334,7 @@ The record is current while nothing under `paper/` other than
 `.zenodo.json`, changes. Cases A and B above apply to the next integration with `71bfbc1` in
 place of `2995d29`.
 
-## Fourth read (D178): the thirteen pages of `71bfbc1` not yet read at reading size
+## Fourth read (D183): the thirteen pages of `71bfbc1` not yet read at reading size
 
 The ninth-wave verifier's nonblocking item 3: the third read took twelve pages of twenty-five,
 pages 19, 20, 24 and 25 had no read at reading size, and L1 to L21 were open. The candidate is
@@ -395,9 +395,9 @@ on page 3 where the next such sentence has a plural verb; Table 11's last row li
 added outside the registration and does not name the jackknife intervals of §6, which the text
 of §6 itself calls post hoc.
 
-## The corrections after the fourth read (D179): five pages of the build at `c7ef255`
+## The corrections after the fourth read (D184): five pages of the build at `c7ef255`
 
-Made after D178, in a commit of their own (`f50f182`; the stamp commit is `c7ef255`). Each has
+Made after D183, in a commit of their own (`f50f182`; the stamp commit is `c7ef255`). Each has
 a test in `tests/test_paper_eye_read_wording.py`; no number, macro or generated file changed.
 
 | # | Page | Was | Now |

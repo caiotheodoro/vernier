@@ -101,7 +101,7 @@
       }
     },
     {
-      "entry": "D178",
+      "entry": "D183",
       "candidate": "71bfbc16076de8178504842b98839aaed421694f",
       "pdf_sha256": "495d61b3468f3f4c125aaad254d62fd939c86eb514c022031cb7639da4aeed73",
       "reader_kind": "program",
@@ -138,7 +138,7 @@
       }
     },
     {
-      "entry": "D179",
+      "entry": "D184",
       "candidate": "c7ef255408ef3113bac9dcd6f7ef2b3bff0a7cd7",
       "pdf_sha256": "e9e613b44779f74aef25533e50f1c09f2eafac524d908b64f67656eaecc8a174",
       "reader_kind": "program",
@@ -342,7 +342,7 @@
         "file": "paper/vernier.tex",
         "phrase": "These tests were added post hoc and carry no multiplicity correction."
       },
-      "corrected_by": "D179"
+      "corrected_by": "D184"
     },
     {
       "id": "L17",
@@ -376,7 +376,7 @@
         "file": "paper/vernier.tex",
         "phrase": "\\vernierDeffFactoryAboveWorker{} (lowest limit \\vernierDeffFactoryLoMin{})"
       },
-      "corrected_by": "D179"
+      "corrected_by": "D184"
     },
     {
       "id": "L20",
