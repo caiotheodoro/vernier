@@ -379,3 +379,24 @@ ci-provenance:  ## Print the provenance record CI uploads: commit, interpreter, 
 install-hooks: ## Wire the fast gates (privacy, secrets, freeze, release hygiene) into git: .git/hooks/pre-commit -> scripts/pre-commit.
 	@ln -sf ../../scripts/pre-commit .git/hooks/pre-commit
 	@echo "installed: .git/hooks/pre-commit -> scripts/pre-commit"
+
+# docs/PRIVACY-COMPARE.md: the privacy gate's content comparison runs only where docs/private/
+# exists. These carry its result, and nothing private, to every other clone. `check-privacy-compare`
+# also runs inside the test suite (tests/test_privacy_compare.py), so `make validate` refuses a
+# canary or an invalid receipt without a new prerequisite.
+.PHONY: privacy-plant privacy-attest check-privacy-compare privacy-compare-self-test privacy-scan-tree
+privacy-plant:  ## Operator's machine only: write random canary tokens under docs/private/ (PER_FILE=1 appends one to every .md/.txt there). Refuses where docs/private/ is absent or not ignored.
+	python3 scripts/privacy_compare.py plant $(if $(PER_FILE),--per-file,)
+
+privacy-attest:  ## Operator's machine only: compare docs/private/ with every tracked file, release tree and reachable blob (whole lines and word runs); if nothing is found, write docs/PRIVACY-COMPARE.json for HEAD. Commit it alone.
+	python3 scripts/privacy_compare.py attest
+
+check-privacy-compare:  ## Any clone, writes nothing: refuse a canary in the tree, a release tree or history, and a receipt `attest` could not have written; print UNATTESTED, STALE or CURRENT. REQUIRE=1 fails unless CURRENT (before a publish).
+	python3 scripts/privacy_compare.py check $(if $(REQUIRE),--require-current,)
+
+privacy-compare-self-test:  ## Any clone: plant a synthetic leak four ways in a scratch repository and show each detector finding its own.
+	python3 scripts/privacy_compare.py self-test
+
+privacy-scan-tree:  ## Any machine, writes nothing: search DIR=<path> (a download of what was published; need not be a checkout) for canaries; where docs/private/ exists, compare its text with every file too.
+	@test -n "$(DIR)" || { echo "usage: make privacy-scan-tree DIR=<path>" >&2; exit 2; }
+	python3 scripts/privacy_compare.py scan-tree "$(DIR)"
