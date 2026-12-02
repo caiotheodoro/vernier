@@ -133,6 +133,63 @@ The gate refuses a pairing whose words are not in the objects, a run that neithe
 quoted words nor ran on the commit the report is about, and a report about another commit. The
 later object is evidence of what it observed, at its own date; it is not a statement about this tree.
 
+**wave 7 integration report** [`bca7aa0ed2f1`](objects/bca7aa0ed2f1d8f4ae0106d5bce8de751de787b15af2d1474121827c6836da37.md), line 37, said:
+
+```
+72dfe94 is expected green but unobserved.
+```
+
+- The wave 7 independent verifier report [`56ca49616bae`](objects/56ca49616bae693cf90d45d8e498778684fd4d1e65138ec81f8689a3f8f5edf4.md), about the same commit, line 30, says:
+
+  ```
+  **GitHub run 46823591312 on 72dfe94: success** in history, space and validate (1969 passed, 7 skipped
+  ```
+- Run 46823591312 on `72dfe94372da` (`hillclimb/w7-integrated-vernier`): completed / success; failed steps: none. Observation [`f2389b572dbd`](objects/f2389b572dbd1439f83a0e0619c6f1eeede68ca22b4997fa42887c8f8b9abbe7.json), taken 2026-12-02T07:05:36Z.
+
+**wave 7 integration report** [`bca7aa0ed2f1`](objects/bca7aa0ed2f1d8f4ae0106d5bce8de751de787b15af2d1474121827c6836da37.md), line 36, said:
+
+```
+NOT done: a single full `make validate` on the final head 72dfe94
+```
+
+- The wave 7 independent verifier report [`56ca49616bae`](objects/56ca49616bae693cf90d45d8e498778684fd4d1e65138ec81f8689a3f8f5edf4.md), about the same commit, line 29, says:
+
+  ```
+  **`make -k validate` (`logs/validate.log`): every target passed, no `make: ***` line.** pytest 1972 passed, 4 skipped (15:19)
+  ```
+
+**wave 7 integration report** [`bca7aa0ed2f1`](objects/bca7aa0ed2f1d8f4ae0106d5bce8de751de787b15af2d1474121827c6836da37.md), line 43, said:
+
+```
+Read run 46823591312
+```
+
+- Run 46823591312 on `72dfe94372da` (`hillclimb/w7-integrated-vernier`): completed / success; failed steps: none. Observation [`f2389b572dbd`](objects/f2389b572dbd1439f83a0e0619c6f1eeede68ca22b4997fa42887c8f8b9abbe7.json), taken 2026-12-02T07:05:36Z.
+
+**wave 7 integration report** [`bca7aa0ed2f1`](objects/bca7aa0ed2f1d8f4ae0106d5bce8de751de787b15af2d1474121827c6836da37.md), line 36, said:
+
+```
+The claim "validate is green at head" is therefore composed from validate1 + the narrow reruns, not observed in one run.
+```
+
+- The wave 7 independent verifier report [`56ca49616bae`](objects/56ca49616bae693cf90d45d8e498778684fd4d1e65138ec81f8689a3f8f5edf4.md), about the same commit, line 49, says:
+
+  ```
+  The integration report's status is out of date: run 46823591312 is success, and a full validate on the head now exists (this one).
+  ```
+
+**wave 7 integration report** [`bca7aa0ed2f1`](objects/bca7aa0ed2f1d8f4ae0106d5bce8de751de787b15af2d1474121827c6836da37.md), line 37, said:
+
+```
+dbeb797/0894b31 are expected to fail (stale snapshots)
+```
+
+- The wave 7 independent verifier report [`56ca49616bae`](objects/56ca49616bae693cf90d45d8e498778684fd4d1e65138ec81f8689a3f8f5edf4.md), about the same commit, line 30, says:
+
+  ```
+  Runs on dbeb797, 0894b31, 6ca4220 failed, as the integrator expected of commits with stale snapshots.
+  ```
+
 **wave 6 integration report** [`edd1b789545d`](objects/edd1b789545d19d0ffce18eac1d2e54d61f2235c1c9c951d902c0592fd090128.md), line 64, said:
 
 ```
