@@ -1,6 +1,6 @@
 # The waiver's records: what goes stale, in which order it is retaken, and how a run is resumed
 
-`docs/DECISIONS.md` D162. Written by hand; it holds no measurement. The order below is the table `STEPS` in `scripts/waiver_rehearsal_chain.py`, and `tests/test_waiver_rehearsal_chain.py` holds that table to the Makefile and to the tracked files.
+`docs/DECISIONS.md` D168. Written by hand; it holds no measurement. The order below is the table `STEPS` in `scripts/waiver_rehearsal_chain.py`, and `tests/test_waiver_rehearsal_chain.py` holds that table to the Makefile and to the tracked files.
 
 ## Why this exists
 
@@ -34,7 +34,7 @@ make waiver-chain-narrow            # offline, minutes: a probe before the long 
 - Both rehearsals carry the digest of the removal patch, so the patch is settled first.
 - The runbook's step 1 is the preflight, and a GO needs the cleanup evidence, all three sections of the follow-up record and a post-delete rehearsal of this checkout. So the runbook rehearsal is the last of the waiver's own records.
 - The post-delete rehearsal runs the test suite on the tree the removal leaves. There the waiver table is empty, and the suite asks of the runbook record only that it exists and holds no failed step. A runbook record that is merely stale therefore does not block it, and the post-delete rehearsal goes first whenever both are stale.
-- The one state with no order: a stale post-delete record and no usable runbook record. `status` exits 2 and says to go back to a commit where the post-delete record was current, run the runbook rehearsal there, and bring the later commits on top. That is the order this branch itself was built in: the runbook rehearsal was run on the merge commit, before D162 was appended.
+- The one state with no order: a stale post-delete record and no usable runbook record. `status` exits 2 and says to go back to a commit where the post-delete record was current, run the runbook rehearsal there, and bring the later commits on top. That is the order this branch itself was built in: the runbook rehearsal was run on the merge commit, before D168 was appended.
 - The snapshots and the stamp are asked of the tree as it stands. They are of this checkout until a step before them is committed, so `status` lists them under "then ask again" and `run` asks again after every step.
 
 ## Resuming
@@ -53,7 +53,7 @@ The journal under `.tmp/waiver-rehearsal-chain/` is not committed and is not wha
 
 `make waiver-chain-narrow` builds the scratch remote and clone the post-delete rehearsal builds, deletes the waived branch there, applies the removal, rebuilds the Space's statistics, commits, and runs the waiver's four test files and nothing else. It finds a waiver test that fails on the tree the removal leaves before the long rehearsal is spent finding it. It is not a rehearsal: it writes no record, and every other gate of `make validate` is outside it. The suite's output is kept under the ignored `.tmp/waiver-rehearsal-chain/`.
 
-Its first run on this branch failed, on two tests the long rehearsal would have reported at its end: this script's own table test required the removal patch to be tracked on a tree where the removal has deleted it, and a test of `tests/test_history_waiver_owner.py` asked for the removal's edit of the scan on a tree where no edit is left to make. Both were corrected to hold on either tree, and the probe then passed. Neither run is a committed record; D162 says the same and no more.
+Its first run on this branch failed, on two tests the long rehearsal would have reported at its end: this script's own table test required the removal patch to be tracked on a tree where the removal has deleted it, and a test of `tests/test_history_waiver_owner.py` asked for the removal's edit of the scan on a tree where no edit is left to make. Both were corrected to hold on either tree, and the probe then passed. Neither run is a committed record; D168 says the same and no more.
 
 ## Limits
 

@@ -1,4 +1,4 @@
-"""The order the waiver's records are retaken in, and a run that can be resumed (`docs/DECISIONS.md` D162).
+"""The order the waiver's records are retaken in, and a run that can be resumed (`docs/DECISIONS.md` D168).
 
 The order and the stops are tested on a scratch repository with a detector and a runner that
 are functions of this file: no rehearsal is run here. Two tests read the checkout.

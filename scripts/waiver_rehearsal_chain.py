@@ -1,5 +1,5 @@
 """The records a waiver change makes stale, the order to retake them in, and a run that can be
-resumed (`docs/DECISIONS.md` D138, D156, D162; `docs/WAIVER-REHEARSAL-CHAIN.md`).
+resumed (`docs/DECISIONS.md` D138, D156, D168; `docs/WAIVER-REHEARSAL-CHAIN.md`).
 
 An entry appended to `docs/DECISIONS.md` makes the post-delete rehearsal stale (D156), the
 Space's counts stale, and through them the two dated snapshots and the paper's stamp (D125,

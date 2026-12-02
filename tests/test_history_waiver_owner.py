@@ -1,4 +1,4 @@
-"""The owner's side of the waiver removal, checked by a program (`docs/DECISIONS.md` D162).
+"""The owner's side of the waiver removal, checked by a program (`docs/DECISIONS.md` D168).
 
 The preflight is seen answering GO on a scratch repository and NO-GO for each reason it has.
 The bundle check is seen passing on a bundle that holds the branch and failing on one that does
@@ -281,7 +281,7 @@ def test_no_recorded_step_failed_and_the_rehearsal_is_of_the_runbook_as_it_print
         assert preflight["go"] and preflight["remote_read"] and not preflight["checks_failed"]
 
 
-# --- the order the two rehearsals can be retaken in (D162) -------------------------------------------
+# --- the order the two rehearsals can be retaken in (D168) -------------------------------------------
 
 _STALE_RUNBOOK = ["the runbook prints other command lines than the ones rehearsed", "the removal edit changed since it was rehearsed"]
 _STALE_POST_DELETE = ["the removal edit changed since it was rehearsed"]

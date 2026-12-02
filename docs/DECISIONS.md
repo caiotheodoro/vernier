@@ -5103,7 +5103,7 @@ Written on `hillclimb/w7-integrated-vernier`, cut from the head of `hillclimb/w6
 
 **Reversal.** Each merge is one merge commit and reverts alone (`git revert -m 1`); D158–D160 keep their numbers if one is reverted, and a later entry says which. If a branch not merged is completed, it is cut again from this head and takes the next free number. If the owner accepts the DINOv2 rule change, that branch is merged under the owner's entry, not under this one.
 
-## D162 — The waiver's records get an order held as data and a run that resumes; the runbook rehearsal D161 found missing is recorded; the post-delete rehearsal is not retaken here (2026-12-02 UTC)
+## D168 — The waiver's records get an order held as data and a run that resumes; the runbook rehearsal D161 found missing is recorded; the post-delete rehearsal is not retaken here (2026-12-02 UTC)
 
 Written on `hillclimb/w8/vernier-waiver-rehearsal-chain-automation`, cut from `hillclimb/w7-integrated-vernier`. No earlier entry is edited. This number is the one the seventh wave's `waiver-runbook-rehearsal-completion` branch cites in its code; D161 did not merge that branch because it had no runbook rehearsal record, one test failed for that reason, and no entry was written. The branch is merged here in one merge commit, `6ec8963`, with its entry number moved from D158, which was taken, to this one; this is its entry and the entry of what was added on top.
 

@@ -1,4 +1,4 @@
-"""The owner's side of the waiver removal, checked by a program (`docs/DECISIONS.md` D123, D138, D162).
+"""The owner's side of the waiver removal, checked by a program (`docs/DECISIONS.md` D123, D138, D168).
 
 `docs/HISTORY-WAIVER-CLEANUP.md` ends in a runbook whose third step deletes a branch and is the
 owner's alone. D123 verified the evidence and D138 rehearsed the steps after the deletion by
@@ -638,7 +638,7 @@ def runbook_rehearsal_problems(root: Path) -> list[str]:
 
 
 def retake_order(post_delete: list[str], runbook: list[str]) -> dict[str, Any]:
-    """Which rehearsal to rerun, and in which order (D162).
+    """Which rehearsal to rerun, and in which order (D168).
 
     Each rehearsal reads the other's record, and they do not read it the same way. The runbook
     rehearsal pastes step 1, the preflight, whose GO needs the post-delete rehearsal to be of the

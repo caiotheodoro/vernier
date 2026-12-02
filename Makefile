@@ -318,7 +318,7 @@ waiver-followup-github:  ## NETWORK, read-only: forks, pull requests, branch pro
 waiver-followup-rehearse:  ## Offline, slow: the whole post-delete path (waiver-removal, space-stats, validate -k) in a scratch remote and clone. Deletes nothing here.
 	python3 scripts/history_waiver_followup.py rehearse-removal --validate
 
-# The owner's side, checked by a program (D162, docs/HISTORY-WAIVER-OWNER-CHECK.md). None of these
+# The owner's side, checked by a program (D168, docs/HISTORY-WAIVER-OWNER-CHECK.md). None of these
 # deletes a branch, pushes to the remote or changes one of its refs; the rehearsal's one delete is
 # of a branch of a scratch repository it makes.
 waiver-owner-preflight:  ## NETWORK, read-only, writes nothing. Owner, before deleting the branch (runbook step 1): every precondition asked again; ends in GO or NO-GO.
@@ -337,7 +337,7 @@ waiver-owner-check:  ## Offline, writes nothing: the owner-check page is the ren
 	python3 scripts/history_waiver_owner.py check
 
 # Every record a waiver change or a decision entry makes stale, the order to retake them in, and
-# a run that can be resumed (D162, docs/WAIVER-REHEARSAL-CHAIN.md). None is in validate; none
+# a run that can be resumed (D168, docs/WAIVER-REHEARSAL-CHAIN.md). None is in validate; none
 # pushes, deletes a ref or runs `make validate` itself.
 waiver-chain-status:  ## Offline, writes nothing: which record is not of this checkout, and the order to retake them in (exit 0 none, 1 some, 2 no order exists). DEEP=1 also reruns waiver-cleanup-check.
 	python3 scripts/waiver_rehearsal_chain.py status $(if $(DEEP),--deep,)
