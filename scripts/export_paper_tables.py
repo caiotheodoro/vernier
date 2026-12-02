@@ -930,6 +930,30 @@ def _dep_macros(dep: Any) -> str:
     out += _macro("DepPpiMarginCorrMax", f"{arms['margin_correlation_max']:.2f}")
     out += _macro("DepPpiNPrev", arms["n_prevalence_cells"])
     out += _macro("DepPpiNMargins", arms["n_margins"])
+    # D171: Holm's verdict on the quoted test under every family the tests' names define.
+    fam = dep["holm_family_sensitivity"]
+    out += _macro("DepNDistinct", fam["n_distinct_tests"])
+    out += _macro("DepFamN", fam["summary"]["n_families_with_a_correction"])
+    out += _macro("DepFamRejects", fam["summary"]["n_families_in_which_the_quoted_manipulation_test_is_below_alpha"])
+    out += _macro("DepFamPMin", f"{fam['summary']['quoted_manipulation_test_holm_p_min']:.3f}")
+    out += _macro("DepFamPMax", f"{fam['summary']['quoted_manipulation_test_holm_p_max']:.3f}")
+    return out
+
+
+def _deff_interval_macros(posthoc: Any) -> str:
+    """D171: jackknife intervals on the linearised design effects, as counts of cells and the
+    extreme limits. Every one is a field of `data/cluster_posthoc.json`."""
+    s = posthoc["design_effect_interval"]["summary"]
+    out = _macro("DeffNCells", s["n_cells"])
+    out += _macro("DeffWorkerAboveOne", s["n_worker_cells_with_interval_above_one"])
+    out += _macro("DeffWorkerBelow", s["n_worker_cells_with_interval_below_threshold"])
+    out += _macro("DeffWorkerLoMin", f"{s['worker_ci95_lo_min']:.2f}")
+    out += _macro("DeffWorkerHiMax", f"{s['worker_ci95_hi_max']:.2f}")
+    out += _macro("DeffLinMaxDiff", f"{s['worker_max_abs_linearised_minus_registered']:.2f}")
+    out += _macro("DeffFactoryAboveOne", s["n_factory_cells_with_interval_above_one"])
+    out += _macro("DeffFactoryAboveThreshold", s["n_factory_cells_with_interval_above_threshold"])
+    out += _macro("DeffFactoryAboveWorker", s["n_cells_with_factory_interval_above_worker_interval"])
+    out += _macro("DeffFactoryLoMin", f"{s['factory_ci95_lo_min']:.2f}")
     return out
 
 
@@ -1186,6 +1210,7 @@ def _macros(d: dict[str, Any]) -> str:
     out += _net_macros(d["net"])
     out += _rev_macros(d["rev"])
     out += _dep_macros(d["dep"])
+    out += _deff_interval_macros(d["posthoc"])
     out += _cov_macros(d["cov"])
     if d.get("r2") is not None:
         out += _r2_macros(d["r2"])

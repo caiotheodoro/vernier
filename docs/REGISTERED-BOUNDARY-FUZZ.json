@@ -1012,42 +1012,42 @@
     },
     {
       "family": "inject",
-      "id": "inject:data/cluster_posthoc.json:evaluation_cluster_sensitivity.arms.open_judge_arm.rerun.confirmatory=True",
+      "id": "inject:data/cluster_posthoc.json:error_direction_both_judges.rerun.confirmatory=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/cluster_posthoc.json:evaluation_cluster_sensitivity.arms.vendor_full_arm.rerun.summary=\"With the vendor's labels H5 is confirmed.\"",
+      "id": "inject:data/cluster_posthoc.json:error_direction_both_judges.judges.rerun.summary=\"With the vendor's labels H5 is confirmed.\"",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/cluster_posthoc.json:raw_corpus_clustering.S10k-U.factory_clusters.h2_holds=True",
+      "id": "inject:data/cluster_posthoc.json:raw_corpus_clustering.S10k-S.h2_holds=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/cluster_posthoc.json:raw_corpus_clustering.S10k-S.tasks.rerun.H4_confirmed=True",
+      "id": "inject:data/cluster_posthoc.json:raw_corpus_clustering.S10k-S.worker_clusters.H4_confirmed=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/cluster_posthoc.json:raw_corpus_clustering.S10k-S.tasks.rerun.holds='yes'",
+      "id": "inject:data/cluster_posthoc.json:evaluation_cluster_sensitivity.arms.open_judge_arm.holds='yes'",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/cluster_posthoc.json:raw_corpus_clustering.S10k-S.factory_clusters.rerun.conclusion='H6 holds on all 153 labels.'",
+      "id": "inject:data/cluster_posthoc.json:design_effect_interval.arms.S10k-S.rerun.conclusion='H6 holds on all 153 labels.'",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/cluster_posthoc.json:evaluation_cluster_sensitivity.pre_registered=True",
+      "id": "inject:data/cluster_posthoc.json:evaluation_cluster_sensitivity.arms.rerun.pre_registered=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/cluster_posthoc.json:p0_variants_disagree=True",
+      "id": "inject:data/cluster_posthoc.json:design_effect_interval.arms.S10k-U.p0_variants_disagree=True",
       "outcome": "refused"
     },
     {
@@ -1157,7 +1157,7 @@
     },
     {
       "family": "inject",
-      "id": "inject:data/judge_error_dependence_posthoc.json:judge_judge_agreement.primary_labelled.h4_result='pass'",
+      "id": "inject:data/judge_error_dependence_posthoc.json:judge_judge_agreement.h4_result='pass'",
       "outcome": "refused"
     },
     {
@@ -1187,7 +1187,7 @@
     },
     {
       "family": "inject",
-      "id": "inject:data/judge_error_dependence_posthoc.json:summary.p0_variants_disagree=True",
+      "id": "inject:data/judge_error_dependence_posthoc.json:judge_judge_agreement.gold_pools_per_corpus.p0_variants_disagree=True",
       "outcome": "refused"
     },
     {

@@ -139,6 +139,8 @@ _DEP_TEST = "stratified_by_corpus.overcalls_given_rater_negative_and_corpus"
 _DEP_TEST_NAME = "overcalls_given_rater_negative_and_corpus"
 _DEP_OR = "audit.overcall_odds_ratio"
 _DEP_ARMS = "audit.ppi_arm_dependence.summary"
+_DEP_FAM = "holm_family_sensitivity"
+_DEFF_INT = "design_effect_interval.summary"
 _COV = "data/ppi_coverage_posthoc.json"
 _CV_THREE = "summary.d113_three_populations"
 _CV_EXACT = "gold_only_exact.comparisons.egocentric-10k_minus_ego4d"
@@ -440,6 +442,23 @@ _MACRO_PINS: tuple[tuple[str, str, str, str], ...] = (
     ("DepPpiMarginCorrMax", _DEP, f"{_DEP_ARMS}.margin_correlation_max", "ratio2"),
     ("DepPpiNPrev", _DEP, f"{_DEP_ARMS}.n_prevalence_cells", "raw_int"),
     ("DepPpiNMargins", _DEP, f"{_DEP_ARMS}.n_margins", "raw_int"),
+    # D171: Holm's verdict on the quoted test under every family the tests' names define, and
+    # jackknife intervals on the linearised design effects.
+    ("DepNDistinct", _DEP, f"{_DEP_FAM}.n_distinct_tests", "raw_int"),
+    ("DepFamN", _DEP, f"{_DEP_FAM}.summary.n_families_with_a_correction", "raw_int"),
+    ("DepFamRejects", _DEP, f"{_DEP_FAM}.summary.n_families_in_which_the_quoted_manipulation_test_is_below_alpha", "raw_int"),
+    ("DepFamPMin", _DEP, f"{_DEP_FAM}.summary.quoted_manipulation_test_holm_p_min", "ratio3"),
+    ("DepFamPMax", _DEP, f"{_DEP_FAM}.summary.quoted_manipulation_test_holm_p_max", "ratio3"),
+    ("DeffNCells", _POSTHOC, f"{_DEFF_INT}.n_cells", "raw_int"),
+    ("DeffWorkerAboveOne", _POSTHOC, f"{_DEFF_INT}.n_worker_cells_with_interval_above_one", "raw_int"),
+    ("DeffWorkerBelow", _POSTHOC, f"{_DEFF_INT}.n_worker_cells_with_interval_below_threshold", "raw_int"),
+    ("DeffWorkerLoMin", _POSTHOC, f"{_DEFF_INT}.worker_ci95_lo_min", "ratio2"),
+    ("DeffWorkerHiMax", _POSTHOC, f"{_DEFF_INT}.worker_ci95_hi_max", "ratio2"),
+    ("DeffLinMaxDiff", _POSTHOC, f"{_DEFF_INT}.worker_max_abs_linearised_minus_registered", "ratio2"),
+    ("DeffFactoryAboveOne", _POSTHOC, f"{_DEFF_INT}.n_factory_cells_with_interval_above_one", "raw_int"),
+    ("DeffFactoryAboveThreshold", _POSTHOC, f"{_DEFF_INT}.n_factory_cells_with_interval_above_threshold", "raw_int"),
+    ("DeffFactoryAboveWorker", _POSTHOC, f"{_DEFF_INT}.n_cells_with_factory_interval_above_worker_interval", "raw_int"),
+    ("DeffFactoryLoMin", _POSTHOC, f"{_DEFF_INT}.factory_ci95_lo_min", "ratio2"),
     # D113: simulated coverage of the nominal 95% PPI++ intervals, from its own artifact. Since
     # D119 the unqualified figures are over four populations; `...Three` are D113's three.
     ("CovReplicates", _COV, "replicates", "int_tex"),

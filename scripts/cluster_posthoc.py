@@ -35,6 +35,7 @@ import json
 import math
 import sys
 from collections import Counter
+from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
@@ -667,6 +668,140 @@ def _error_direction_both_judges() -> dict[str, Any]:
     }
 
 
+def linearised_deff(totals: list[tuple[int, int]]) -> Fraction:
+    """The design effect of a proportion over clusters, by linearisation, exact.
+
+    `totals` holds one `(positives, frames)` pair per cluster. With `p` the pooled proportion
+    and `n` the frames, the ratio estimator's cluster variance is
+    `G/(G-1) * sum((y_c - p*m_c)**2) / n**2` and the variance under independent frames is
+    `p*(1-p)/n`; the design effect is the first over the second. It is the quantity the
+    registered statistic (the squared ratio of two bootstrap percentile widths) estimates, with
+    no resampling in it.
+    """
+    g = len(totals)
+    n = sum(m for _, m in totals)
+    p = Fraction(sum(y for y, _ in totals), n)
+    ss = sum(((y - p * m) ** 2 for y, m in totals), Fraction(0))
+    return (Fraction(g, g - 1) * ss / n**2) / (p * (1 - p) / n)
+
+
+def jackknife_deff(totals: list[tuple[int, int]]) -> tuple[Fraction, Fraction]:
+    """`linearised_deff` and its delete-one-cluster jackknife variance, both exact.
+
+    Each leave-one-out value is `linearised_deff` of the other clusters, computed from the
+    running sums instead of a second pass; `tests/test_cluster_posthoc.py` holds the two to
+    each other. The variance is `(G-1)/G * sum((d_c - mean(d))**2)`.
+    """
+    g = len(totals)
+    n = sum(m for _, m in totals)
+    y_sum = sum(y for y, _ in totals)
+    s_yy = sum(y * y for y, _ in totals)
+    s_ym = sum(y * m for y, m in totals)
+    s_mm = sum(m * m for _, m in totals)
+    left_out: list[Fraction] = []
+    for y, m in totals:
+        n1 = n - m
+        p = Fraction(y_sum - y, n1)
+        ss = (s_yy - y * y) - 2 * p * (s_ym - y * m) + p * p * (s_mm - m * m)
+        left_out.append((Fraction(g - 1, g - 2) * ss / n1**2) / (p * (1 - p) / n1))
+    mean = sum(left_out, Fraction(0)) / g
+    variance = Fraction(g - 1, g) * sum(((d - mean) ** 2 for d in left_out), Fraction(0))
+    return linearised_deff(totals), variance
+
+
+def _design_effect_interval() -> dict[str, Any]:
+    """D171: an interval on each design effect, which the paper printed as a bare point.
+
+    The registered H2 statistic is one cluster bootstrap's width over one iid bootstrap's, squared
+    (`data/h2_design_effect.*.json`); no file said how far a design effect of that size could
+    be from the threshold it is compared with by sampling alone. This block gives the
+    linearised design effect of every cell at both cluster levels, its delete-one-cluster
+    jackknife standard error and a normal 95% interval, and counts the cells whose interval
+    lies on one side of one and of the registered threshold. It reads the committed responses
+    and the frozen membership files, draws no random number and writes no verdict: the
+    registered records are not read for anything but the point value and the threshold they
+    hold, and are not changed.
+    """
+    arms: dict[str, Any] = {}
+    threshold: float | None = None
+    for arm in ("S10k-U", "S10k-S"):
+        h2 = json.loads((_DATA / f"h2_design_effect.{arm}.json").read_text())
+        if threshold is None:
+            threshold = float(h2["h2_threshold"])
+        elif threshold != float(h2["h2_threshold"]):
+            raise SystemExit("the two registered records disagree on the threshold")
+        by_id = {
+            r["frame_id"]: r for r in json.loads((_DATA / "membership" / f"{arm}.json").read_text())
+        }
+        responses = _load_jsonl_responses(_DATA / f"h2_design_effect.{arm}.{arm}.responses.jsonl")
+        outcomes, kept = outcomes_from_responses(responses)
+        tasks_out: dict[str, Any] = {}
+        for task in HEADLINE_TASKS:
+            cell: dict[str, Any] = {}
+            for level, field in (("worker", "worker_id"), ("factory", "factory_id")):
+                totals: dict[str, list[int]] = {}
+                for value, fid in zip(outcomes[task], kept, strict=True):
+                    pair = totals.setdefault(str(by_id[fid][field]), [0, 0])
+                    pair[0] += int(value)
+                    pair[1] += 1
+                deff, variance = jackknife_deff([(y, m) for y, m in totals.values()])
+                se = math.sqrt(float(variance))
+                cell[level] = {
+                    "n_clusters": len(totals),
+                    "deff_linearised": float(deff),
+                    "jackknife_se": se,
+                    "ci95": {"lo": float(deff) - _Z * se, "hi": float(deff) + _Z * se},
+                }
+            registered = float(h2["tasks"][task]["design_effect"])
+            cell["worker"]["deff_registered_statistic"] = registered
+            cell["worker"]["linearised_minus_registered"] = cell["worker"]["deff_linearised"] - registered
+            cell["worker"]["linearised_minus_registered_in_se"] = (
+                cell["worker"]["deff_linearised"] - registered
+            ) / cell["worker"]["jackknife_se"]
+            tasks_out[task] = cell
+        arms[arm] = tasks_out
+
+    assert threshold is not None
+    cells = [arms[a][t] for a in arms for t in HEADLINE_TASKS]
+    workers = [c["worker"] for c in cells]
+    factories = [c["factory"] for c in cells]
+    return {
+        "decision": "D171",
+        "status": "post_hoc",
+        "what": (
+            "linearised design effect of each cell with a delete-one-cluster jackknife standard error "
+            "and a normal 95% interval; the registered statistic is a ratio of bootstrap percentile "
+            "widths and is given beside it at the worker level"
+        ),
+        "assumes": (
+            "clusters an independent sample of clusters; the judge's answers as given; a normal "
+            "interval on a variance ratio, which at 85 factories is rough"
+        ),
+        "threshold": threshold,
+        "arms": arms,
+        "summary": {
+            "n_cells": len(cells),
+            "worker_ci95_lo_min": min(w["ci95"]["lo"] for w in workers),
+            "worker_ci95_hi_max": max(w["ci95"]["hi"] for w in workers),
+            "n_worker_cells_with_interval_above_one": sum(1 for w in workers if w["ci95"]["lo"] > 1.0),
+            "n_worker_cells_with_interval_below_threshold": sum(1 for w in workers if w["ci95"]["hi"] < threshold),
+            "worker_max_abs_linearised_minus_registered": max(
+                abs(w["linearised_minus_registered"]) for w in workers
+            ),
+            "worker_max_abs_linearised_minus_registered_in_se": max(
+                abs(w["linearised_minus_registered_in_se"]) for w in workers
+            ),
+            "factory_ci95_lo_min": min(f["ci95"]["lo"] for f in factories),
+            "factory_ci95_hi_max": max(f["ci95"]["hi"] for f in factories),
+            "n_factory_cells_with_interval_above_one": sum(1 for f in factories if f["ci95"]["lo"] > 1.0),
+            "n_factory_cells_with_interval_above_threshold": sum(1 for f in factories if f["ci95"]["lo"] > threshold),
+            "n_cells_with_factory_interval_above_worker_interval": sum(
+                1 for c in cells if c["factory"]["ci95"]["lo"] > c["worker"]["ci95"]["hi"]
+            ),
+        },
+    }
+
+
 def run_posthoc(*, B: int = CLUSTER_BOOTSTRAP_B, seed: int = CLUSTER_BOOTSTRAP_SEED) -> dict[str, Any]:
     # The evaluation block reads the unrounded clustering block; only the result is rounded.
     raw_clustering = _raw_corpus_clustering(B=B, seed=seed)
@@ -678,6 +813,7 @@ def run_posthoc(*, B: int = CLUSTER_BOOTSTRAP_B, seed: int = CLUSTER_BOOTSTRAP_S
         "raw_corpus_clustering": raw_clustering,
         "evaluation_cluster_sensitivity": _evaluation_cluster_sensitivity(raw_clustering),
         "error_direction_both_judges": _error_direction_both_judges(),
+        "design_effect_interval": _design_effect_interval(),
     }
     canonical: dict[str, Any] = canonicalise(payload)
     return canonical

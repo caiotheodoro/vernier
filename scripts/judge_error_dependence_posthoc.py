@@ -632,6 +632,122 @@ def review_label_sensitivity(
     }
 
 
+_QUOTED_TEST = "overcalls_given_rater_negative_and_corpus"
+
+
+def _holm(tails: dict[str, Fraction]) -> dict[str, Fraction]:
+    """Holm's step-down adjusted p-values over `tails`, exact."""
+    m = len(tails)
+    out: dict[str, Fraction] = {}
+    running = Fraction(0)
+    for i, name in enumerate(sorted(tails, key=lambda k: (tails[k], k))):
+        running = max(running, min(Fraction(1), (m - i) * tails[name]))
+        out[name] = running
+    return out
+
+
+def _informative(strata: list[tuple[int, int, int, int]]) -> tuple[tuple[int, int, int, int], ...]:
+    """The strata in which the shared count can take more than one value, in a fixed order.
+
+    A stratum in which either judge errs on no frame or on every frame fixes the shared count,
+    multiplies the null distribution by one and leaves the test what it was without it. Two
+    tests with the same informative strata are one test under two names.
+    """
+    kept = []
+    for both, a_only, b_only, neither in strata:
+        n, a, b = both + a_only + b_only + neither, both + a_only, both + b_only
+        if n and max(0, a + b - n) < min(a, b):
+            kept.append((both, a_only, b_only, neither))
+    return tuple(sorted(kept))
+
+
+def family_sensitivity_block(
+    strata: dict[str, list[tuple[int, int, int, int]]], tails: dict[str, Fraction], alpha: Fraction
+) -> dict[str, Any]:
+    """D171: Holm's verdict on the test the paper quotes, under every family a reader could name.
+
+    D162 applied Holm over all the tests of the file and the paper printed that one adjusted
+    value. No family was registered, and the size of the family decides the verdict here. The
+    families below are fixed by the names of the tests, not by their p-values; they were still
+    written down after every p-value was known, and the block says so.
+    """
+    quoted = f"manipulation.{_QUOTED_TEST}"
+    quoted_hand = f"hand_ge1.{_QUOTED_TEST}"
+    # One name per distinct test, the quoted name kept where it is one of the duplicates.
+    by_signature: dict[tuple[str, tuple[tuple[int, int, int, int], ...]], list[str]] = {}
+    for name in strata:
+        by_signature.setdefault((name.split(".")[0], _informative(strata[name])), []).append(name)
+    groups = sorted(sorted(g, key=lambda k: (not k.endswith(_QUOTED_TEST), k)) for g in by_signature.values())
+    for group in groups:
+        if len({tails[k] for k in group}) != 1:
+            raise SystemExit(f"{group}: tests with the same informative strata differ in p-value")
+    distinct = sorted(g[0] for g in groups)
+    families: dict[str, tuple[str, list[str]]] = {
+        "all_tests_both_tasks": ("every exact test of the file, both tasks: the family D162 used", sorted(tails)),
+        "distinct_tests_both_tasks": (
+            "the same with tests that are identical at these counts taken once",
+            distinct,
+        ),
+        "overcall_tests_both_tasks": (
+            "the tests of shared over-calls, pooled and with the corpus in the strata, both tasks",
+            sorted(k for k in tails if ".overcalls_" in k),
+        ),
+        "tests_of_manipulation": (
+            "the four tests of the manipulation task",
+            sorted(k for k in tails if k.startswith("manipulation.")),
+        ),
+        "quoted_test_both_tasks": ("the test the paper quotes, on each of the two tasks", [quoted_hand, quoted]),
+        "quoted_test_alone": ("the one test the paper quotes on manipulation: the raw p-value", [quoted]),
+    }
+    out: dict[str, Any] = {}
+    for name, (what, members) in families.items():
+        holm = _holm({k: tails[k] for k in members})
+        out[name] = {
+            "what": what,
+            "n_tests": len(members),
+            "members": members,
+            "holm_p": {k: float(holm[k]) for k in members},
+            "below_alpha_after_holm": sorted(k for k in members if holm[k] < alpha),
+            "quoted_manipulation_test_holm_p": float(holm[quoted]),
+        }
+    corrected = [n for n in out if out[n]["n_tests"] > 1]
+    rejecting = [n for n in corrected if quoted in out[n]["below_alpha_after_holm"]]
+    return {
+        "decision": "D171",
+        "status": "post_hoc",
+        "scope": (
+            "added to the D158 file by a second hostile reading, of D162's Holm correction; no field "
+            "outside this block changed"
+        ),
+        "how_the_families_were_chosen": (
+            "by the names of the tests, after every p-value was known; none was registered, and D162's, "
+            "the largest, was chosen after the results too"
+        ),
+        "identical_tests": [g for g in groups if len(g) > 1],
+        "n_distinct_tests": len(distinct),
+        "families": out,
+        "summary": {
+            "n_families_with_a_correction": len(corrected),
+            "families_in_which_the_quoted_manipulation_test_is_below_alpha": rejecting,
+            "n_families_in_which_the_quoted_manipulation_test_is_below_alpha": len(rejecting),
+            "largest_family_in_which_it_is_below_alpha": max((out[n]["n_tests"] for n in rejecting), default=0),
+            "smallest_family_in_which_it_is_not": min(
+                (out[n]["n_tests"] for n in corrected if n not in rejecting), default=0
+            ),
+            "quoted_manipulation_test_holm_p_min": min(out[n]["quoted_manipulation_test_holm_p"] for n in corrected),
+            "quoted_manipulation_test_holm_p_max": max(out[n]["quoted_manipulation_test_holm_p"] for n in corrected),
+            "n_families_in_which_the_quoted_hand_test_is_below_alpha": sum(
+                1 for n in out if quoted_hand in out[n]["below_alpha_after_holm"]
+            ),
+            "n_tests_below_alpha_in_every_family_they_are_in": sum(
+                1
+                for k in tails
+                if all(k in out[n]["below_alpha_after_holm"] for n in out if k in out[n]["members"])
+            ),
+        },
+    }
+
+
 def audit_block(
     pool: list[dict[str, Any]],
     labelled: list[dict[str, Any]],
@@ -742,6 +858,20 @@ def review_by_overcall_cell(
     return out
 
 
+def holm_family_sensitivity(labelled: list[dict[str, Any]], tests: dict[str, float]) -> dict[str, Any]:
+    """The D171 block, from the same strata as the tests of the file."""
+    strata = {
+        f"{task}.{name}": cells for task in _BINARY_TASKS for name, cells in test_strata(labelled, task).items()
+    }
+    tails: dict[str, Fraction] = {}
+    for name, cells in strata.items():
+        observed, _, dist = _shared_distribution(cells)
+        tails[name] = _tail(dist, observed)
+        if float(tails[name]) != tests[name]:
+            raise SystemExit(f"{name}: the family block's strata do not reproduce the file's p-value")
+    return family_sensitivity_block(strata, tails, Fraction(str(ALPHA)))
+
+
 def run() -> dict[str, Any]:
     pool, labelled, review = load()
 
@@ -833,6 +963,7 @@ def run() -> dict[str, Any]:
         "exact_tests_one_sided_p": tests,
         "summary": summary,
         "audit": audit_block(pool, labelled, review, tests),
+        "holm_family_sensitivity": holm_family_sensitivity(labelled, tests),
     }
 
 

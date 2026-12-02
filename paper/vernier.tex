@@ -387,7 +387,11 @@ $p = \vernierDepHandP{}$), which at these counts is weak evidence of anything. N
 secure. The $p$-values are raw and the file holds \vernierDepNTests{} such tests: under Holm's
 correction over all of them the manipulation over-call test no longer rejects
 ($p = \vernierDepManipHolmP{}$), and the \vernierDepHolmSurvivors{} that still do are those that
-also count the shared under-calls. The $\geq$1 hand count is \vernierDepHandShort{} shared frame
+also count the shared under-calls. That verdict belongs to the family as much as to the data. No
+family was registered, only \vernierDepNDistinct{} of the \vernierDepNTests{} tests are distinct
+at these counts, and over the \vernierDepFamN{} families we could name from the tests' definitions
+the Holm-adjusted value runs from \vernierDepFamPMin{} to \vernierDepFamPMax{}, below the level in
+\vernierDepFamRejects{} of them; the family of all \vernierDepNTests{} is the largest. The $\geq$1 hand count is \vernierDepHandShort{} shared frame
 short of rejecting and the manipulation count \vernierDepManipSlack{} above not rejecting, and
 the exact 95\% intervals for the odds ratio between the two judges' over-calls,
 $[\vernierDepHandOrLo{}, \vernierDepHandOrHi{}]$ on $\geq$1 hand and
@@ -626,7 +630,13 @@ exact unequal-cluster ANOVA intra-cluster correlations $\hat{\rho}_w$, and post-
 design effects; Figure~\ref{fig:deff} plots the two levels of design effect side by side. All six worker design effects exceed 1 (1.25 to 1.66), so worker-aware intervals
 are \textbf{12 to 29\% wider} than iid intervals (equivalently, iid intervals understate width by
 11 to 22\%). None reaches the pre-registered H2 threshold of 2, so H2 fails as stated while
-confirming real within-worker dependence. Two post-hoc findings sharpen the picture
+confirming real within-worker dependence. Both halves hold beyond the point estimates: a
+delete-one-worker jackknife on the linearised design effect gives 95\% intervals that lie above 1
+in \vernierDeffWorkerAboveOne{} and below 2 in \vernierDeffWorkerBelow{} of the
+\vernierDeffNCells{} cells (lowest limit \vernierDeffWorkerLoMin{}, highest
+\vernierDeffWorkerHiMax{}; post hoc, \path{data/cluster_posthoc.json}). The registered statistic
+is a ratio of two bootstrap widths and differs from the linearised value by at most
+\vernierDeffLinMaxDiff{}. Two post-hoc findings sharpen the picture
 (Appendix~\ref{app:clusters}):
 \begin{enumerate}
 \item \emph{Unequal worker-hour skew drives roughly half of the worker design effect.} Worker
@@ -639,6 +649,10 @@ confirming real within-worker dependence. Two post-hoc findings sharpen the pict
       design effects of \textbf{2.18 to 5.65} across all six cells, widening intervals by 48 to
       138\% over iid (e.g., on \texttt{S10k-U} active manipulation, iid $[89.21, 90.42]$ widens to
       $[88.73, 90.77]$ at $\text{deff}_f = 2.85$, and 2 hands reaches $\text{deff}_f = 5.65$).
+      With 85 clusters these are imprecise: the same jackknife intervals lie above 1 in
+      \vernierDeffFactoryAboveOne{} of the \vernierDeffNCells{} cells, above 2 in
+      \vernierDeffFactoryAboveThreshold{}, and wholly above the worker interval in
+      \vernierDeffFactoryAboveWorker{} (lowest limit \vernierDeffFactoryLoMin{}).
 \end{enumerate}
 
 \begin{figure}[t]
@@ -647,8 +661,8 @@ confirming real within-worker dependence. Two post-hoc findings sharpen the pict
 \caption{Design effects on the two raw-corpus draws at the worker level (pre-registered, H2) and
 the factory level (post hoc), for each of the three published figures. The dashed line marks
 independent frames ($\text{deff} = 1$) and the dotted line the pre-registered H2 threshold. The
-bars are point estimates from one cluster bootstrap per cell; no interval on the design effect
-itself was computed.}
+bars are point estimates from one cluster bootstrap per cell; the post-hoc jackknife intervals
+on the linearised design effect (\path{data/cluster_posthoc.json}) are not drawn.}
 \label{fig:deff}
 \end{figure}
 

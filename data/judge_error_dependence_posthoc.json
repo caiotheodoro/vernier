@@ -899,5 +899,163 @@
       "quoted_manipulation_test_p_under_review_labels": 0.03905185723,
       "tests_below_alpha_under_review_labels": 3
     }
+  },
+  "holm_family_sensitivity": {
+    "decision": "D171",
+    "status": "post_hoc",
+    "scope": "added to the D158 file by a second hostile reading, of D162's Holm correction; no field outside this block changed",
+    "how_the_families_were_chosen": "by the names of the tests, after every p-value was known; none was registered, and D162's, the largest, was chosen after the results too",
+    "identical_tests": [
+      [
+        "hand_ge1.errors_given_rater_label",
+        "hand_ge1.overcalls_given_rater_negative"
+      ],
+      [
+        "hand_ge1.overcalls_given_rater_negative_and_corpus",
+        "hand_ge1.errors_given_rater_label_and_corpus"
+      ]
+    ],
+    "n_distinct_tests": 6,
+    "families": {
+      "all_tests_both_tasks": {
+        "what": "every exact test of the file, both tasks: the family D162 used",
+        "n_tests": 8,
+        "members": [
+          "hand_ge1.errors_given_rater_label",
+          "hand_ge1.errors_given_rater_label_and_corpus",
+          "hand_ge1.overcalls_given_rater_negative",
+          "hand_ge1.overcalls_given_rater_negative_and_corpus",
+          "manipulation.errors_given_rater_label",
+          "manipulation.errors_given_rater_label_and_corpus",
+          "manipulation.overcalls_given_rater_negative",
+          "manipulation.overcalls_given_rater_negative_and_corpus"
+        ],
+        "holm_p": {
+          "hand_ge1.errors_given_rater_label": 0.4518410651,
+          "hand_ge1.errors_given_rater_label_and_corpus": 0.4518410651,
+          "hand_ge1.overcalls_given_rater_negative": 0.4518410651,
+          "hand_ge1.overcalls_given_rater_negative_and_corpus": 0.4518410651,
+          "manipulation.errors_given_rater_label": 0.002054605391,
+          "manipulation.errors_given_rater_label_and_corpus": 0.0007007010718,
+          "manipulation.overcalls_given_rater_negative": 0.1125574,
+          "manipulation.overcalls_given_rater_negative_and_corpus": 0.1058032876
+        },
+        "below_alpha_after_holm": [
+          "manipulation.errors_given_rater_label",
+          "manipulation.errors_given_rater_label_and_corpus"
+        ],
+        "quoted_manipulation_test_holm_p": 0.1058032876
+      },
+      "distinct_tests_both_tasks": {
+        "what": "the same with tests that are identical at these counts taken once",
+        "n_tests": 6,
+        "members": [
+          "hand_ge1.errors_given_rater_label",
+          "hand_ge1.overcalls_given_rater_negative_and_corpus",
+          "manipulation.errors_given_rater_label",
+          "manipulation.errors_given_rater_label_and_corpus",
+          "manipulation.overcalls_given_rater_negative",
+          "manipulation.overcalls_given_rater_negative_and_corpus"
+        ],
+        "holm_p": {
+          "hand_ge1.errors_given_rater_label": 0.2259205326,
+          "hand_ge1.overcalls_given_rater_negative_and_corpus": 0.2259205326,
+          "manipulation.errors_given_rater_label": 0.001467575279,
+          "manipulation.errors_given_rater_label_and_corpus": 0.0005255258038,
+          "manipulation.overcalls_given_rater_negative": 0.07053552508,
+          "manipulation.overcalls_given_rater_negative_and_corpus": 0.07053552508
+        },
+        "below_alpha_after_holm": [
+          "manipulation.errors_given_rater_label",
+          "manipulation.errors_given_rater_label_and_corpus"
+        ],
+        "quoted_manipulation_test_holm_p": 0.07053552508
+      },
+      "overcall_tests_both_tasks": {
+        "what": "the tests of shared over-calls, pooled and with the corpus in the strata, both tasks",
+        "n_tests": 4,
+        "members": [
+          "hand_ge1.overcalls_given_rater_negative",
+          "hand_ge1.overcalls_given_rater_negative_and_corpus",
+          "manipulation.overcalls_given_rater_negative",
+          "manipulation.overcalls_given_rater_negative_and_corpus"
+        ],
+        "holm_p": {
+          "hand_ge1.overcalls_given_rater_negative": 0.2259205326,
+          "hand_ge1.overcalls_given_rater_negative_and_corpus": 0.2259205326,
+          "manipulation.overcalls_given_rater_negative": 0.07053552508,
+          "manipulation.overcalls_given_rater_negative_and_corpus": 0.07053552508
+        },
+        "below_alpha_after_holm": [],
+        "quoted_manipulation_test_holm_p": 0.07053552508
+      },
+      "tests_of_manipulation": {
+        "what": "the four tests of the manipulation task",
+        "n_tests": 4,
+        "members": [
+          "manipulation.errors_given_rater_label",
+          "manipulation.errors_given_rater_label_and_corpus",
+          "manipulation.overcalls_given_rater_negative",
+          "manipulation.overcalls_given_rater_negative_and_corpus"
+        ],
+        "holm_p": {
+          "manipulation.errors_given_rater_label": 0.0008805451675,
+          "manipulation.errors_given_rater_label_and_corpus": 0.0003503505359,
+          "manipulation.overcalls_given_rater_negative": 0.03526776254,
+          "manipulation.overcalls_given_rater_negative_and_corpus": 0.03526776254
+        },
+        "below_alpha_after_holm": [
+          "manipulation.errors_given_rater_label",
+          "manipulation.errors_given_rater_label_and_corpus",
+          "manipulation.overcalls_given_rater_negative",
+          "manipulation.overcalls_given_rater_negative_and_corpus"
+        ],
+        "quoted_manipulation_test_holm_p": 0.03526776254
+      },
+      "quoted_test_both_tasks": {
+        "what": "the test the paper quotes, on each of the two tasks",
+        "n_tests": 2,
+        "members": [
+          "hand_ge1.overcalls_given_rater_negative_and_corpus",
+          "manipulation.overcalls_given_rater_negative_and_corpus"
+        ],
+        "holm_p": {
+          "hand_ge1.overcalls_given_rater_negative_and_corpus": 0.1494155844,
+          "manipulation.overcalls_given_rater_negative_and_corpus": 0.03526776254
+        },
+        "below_alpha_after_holm": [
+          "manipulation.overcalls_given_rater_negative_and_corpus"
+        ],
+        "quoted_manipulation_test_holm_p": 0.03526776254
+      },
+      "quoted_test_alone": {
+        "what": "the one test the paper quotes on manipulation: the raw p-value",
+        "n_tests": 1,
+        "members": [
+          "manipulation.overcalls_given_rater_negative_and_corpus"
+        ],
+        "holm_p": {
+          "manipulation.overcalls_given_rater_negative_and_corpus": 0.01763388127
+        },
+        "below_alpha_after_holm": [
+          "manipulation.overcalls_given_rater_negative_and_corpus"
+        ],
+        "quoted_manipulation_test_holm_p": 0.01763388127
+      }
+    },
+    "summary": {
+      "n_families_with_a_correction": 5,
+      "families_in_which_the_quoted_manipulation_test_is_below_alpha": [
+        "tests_of_manipulation",
+        "quoted_test_both_tasks"
+      ],
+      "n_families_in_which_the_quoted_manipulation_test_is_below_alpha": 2,
+      "largest_family_in_which_it_is_below_alpha": 4,
+      "smallest_family_in_which_it_is_not": 4,
+      "quoted_manipulation_test_holm_p_min": 0.03526776254,
+      "quoted_manipulation_test_holm_p_max": 0.1058032876,
+      "n_families_in_which_the_quoted_hand_test_is_below_alpha": 0,
+      "n_tests_below_alpha_in_every_family_they_are_in": 2
+    }
   }
 }
