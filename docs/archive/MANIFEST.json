@@ -475,6 +475,93 @@
       "title": "run 46649749234"
     },
     {
+      "backs": [
+        "docs/archive/objects/56ca49616bae693cf90d45d8e498778684fd4d1e65138ec81f8689a3f8f5edf4.md",
+        "docs/archive/objects/bca7aa0ed2f1d8f4ae0106d5bce8de751de787b15af2d1474121827c6836da37.md"
+      ],
+      "bytes": 6790,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/9f05535c71fab40c3d0e04fa9d19f839d7df2967d338948a6fcff93612e6689d.json",
+      "sha256": "9f05535c71fab40c3d0e04fa9d19f839d7df2967d338948a6fcff93612e6689d",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/46807497136",
+        "retrieved_utc": "2026-12-02T07:05:26Z"
+      },
+      "title": "run 46807497136"
+    },
+    {
+      "backs": [
+        "docs/archive/objects/56ca49616bae693cf90d45d8e498778684fd4d1e65138ec81f8689a3f8f5edf4.md",
+        "docs/archive/objects/bca7aa0ed2f1d8f4ae0106d5bce8de751de787b15af2d1474121827c6836da37.md"
+      ],
+      "bytes": 6790,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/21747daf7eea1c45d6479b6fe2eeda942e6a415658af13b04d88c98cbb689d63.json",
+      "sha256": "21747daf7eea1c45d6479b6fe2eeda942e6a415658af13b04d88c98cbb689d63",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/46810898182",
+        "retrieved_utc": "2026-12-02T07:05:27Z"
+      },
+      "title": "run 46810898182"
+    },
+    {
+      "backs": [
+        "docs/archive/objects/bca7aa0ed2f1d8f4ae0106d5bce8de751de787b15af2d1474121827c6836da37.md"
+      ],
+      "bytes": 11101,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/3c3efd6db642e443e71872f9dd0e452af16e2c7cdcfa94fcad213048d472563b.json",
+      "sha256": "3c3efd6db642e443e71872f9dd0e452af16e2c7cdcfa94fcad213048d472563b",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/46822923123",
+        "retrieved_utc": "2026-12-02T07:05:28Z"
+      },
+      "title": "run 46822923123"
+    },
+    {
+      "backs": [
+        "docs/archive/objects/bca7aa0ed2f1d8f4ae0106d5bce8de751de787b15af2d1474121827c6836da37.md"
+      ],
+      "bytes": 10581,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/fe66645f9eb91af85f2d547e1123ce4092d3d4156814dc459a5a8e7adc22e9c4.json",
+      "sha256": "fe66645f9eb91af85f2d547e1123ce4092d3d4156814dc459a5a8e7adc22e9c4",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/46823393021",
+        "retrieved_utc": "2026-12-02T07:05:31Z"
+      },
+      "title": "run 46823393021"
+    },
+    {
+      "backs": [
+        "docs/archive/objects/bca7aa0ed2f1d8f4ae0106d5bce8de751de787b15af2d1474121827c6836da37.md"
+      ],
+      "bytes": 8167,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/4e40cbf1500ec39bc3de8d3d206a2e4009f89a7a4f393aa8d1a52c6d5df6e526.json",
+      "sha256": "4e40cbf1500ec39bc3de8d3d206a2e4009f89a7a4f393aa8d1a52c6d5df6e526",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/46823498277",
+        "retrieved_utc": "2026-12-02T07:05:34Z"
+      },
+      "title": "run 46823498277"
+    },
+    {
+      "backs": [
+        "docs/archive/objects/56ca49616bae693cf90d45d8e498778684fd4d1e65138ec81f8689a3f8f5edf4.md",
+        "docs/archive/objects/bca7aa0ed2f1d8f4ae0106d5bce8de751de787b15af2d1474121827c6836da37.md"
+      ],
+      "bytes": 6764,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/f2389b572dbd1439f83a0e0619c6f1eeede68ca22b4997fa42887c8f8b9abbe7.json",
+      "sha256": "f2389b572dbd1439f83a0e0619c6f1eeede68ca22b4997fa42887c8f8b9abbe7",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/46823591312",
+        "retrieved_utc": "2026-12-02T07:05:36Z"
+      },
+      "title": "run 46823591312"
+    },
+    {
       "archived": {
         "at_commit": "fdcdbc8366c04e8bf7588632831a3e9494dc8b32",
         "utc": "2026-12-01T10:44:00Z"
@@ -578,10 +665,116 @@
       },
       "title": "wave 6 integration report",
       "wave": 6
+    },
+    {
+      "archived": {
+        "at_commit": "72dfe94372da67a33f5a37ca679a09167b69e2da",
+        "utc": "2026-12-02T07:05:25Z"
+      },
+      "bytes": 7381,
+      "describes": {
+        "branch": "hillclimb/w7-integrated-vernier",
+        "commit": "72dfe94372da67a33f5a37ca679a09167b69e2da"
+      },
+      "kind": "report",
+      "object": "docs/archive/objects/56ca49616bae693cf90d45d8e498778684fd4d1e65138ec81f8689a3f8f5edf4.md",
+      "role": "independent-verifier-report",
+      "sha256": "56ca49616bae693cf90d45d8e498778684fd4d1e65138ec81f8689a3f8f5edf4",
+      "source": {
+        "file_name": "vernier-verifier.md",
+        "written": "outside the repository, about the commit named; not generated from the tree and held to nothing in it"
+      },
+      "title": "wave 7 independent verifier report",
+      "wave": 7
+    },
+    {
+      "archived": {
+        "at_commit": "72dfe94372da67a33f5a37ca679a09167b69e2da",
+        "utc": "2026-12-02T07:05:25Z"
+      },
+      "bytes": 5651,
+      "describes": {
+        "branch": "hillclimb/w7-integrated-vernier",
+        "commit": "72dfe94372da67a33f5a37ca679a09167b69e2da"
+      },
+      "kind": "report",
+      "object": "docs/archive/objects/bca7aa0ed2f1d8f4ae0106d5bce8de751de787b15af2d1474121827c6836da37.md",
+      "role": "integration-report",
+      "sha256": "bca7aa0ed2f1d8f4ae0106d5bce8de751de787b15af2d1474121827c6836da37",
+      "source": {
+        "file_name": "vernier-integration.md",
+        "written": "outside the repository, about the commit named; not generated from the tree and held to nothing in it"
+      },
+      "title": "wave 7 integration report",
+      "wave": 7
     }
   ],
   "schema": "vernier.evidence_archive.v1",
   "settlements": [
+    {
+      "by": "docs/archive/objects/56ca49616bae693cf90d45d8e498778684fd4d1e65138ec81f8689a3f8f5edf4.md",
+      "by_quote": "**GitHub run 46823591312 on 72dfe94: success** in history, space and validate (1969 passed, 7 skipped",
+      "kind": "report",
+      "quote": "72dfe94 is expected green but unobserved.",
+      "recorded": {
+        "at_commit": "000fe51f749e64f6c48e5a7a1f672f050c513720",
+        "utc": "2026-12-02T07:07:41Z"
+      },
+      "report": "docs/archive/objects/bca7aa0ed2f1d8f4ae0106d5bce8de751de787b15af2d1474121827c6836da37.md"
+    },
+    {
+      "by": "docs/archive/objects/f2389b572dbd1439f83a0e0619c6f1eeede68ca22b4997fa42887c8f8b9abbe7.json",
+      "kind": "run",
+      "quote": "72dfe94 is expected green but unobserved.",
+      "recorded": {
+        "at_commit": "000fe51f749e64f6c48e5a7a1f672f050c513720",
+        "utc": "2026-12-02T07:07:41Z"
+      },
+      "report": "docs/archive/objects/bca7aa0ed2f1d8f4ae0106d5bce8de751de787b15af2d1474121827c6836da37.md"
+    },
+    {
+      "by": "docs/archive/objects/56ca49616bae693cf90d45d8e498778684fd4d1e65138ec81f8689a3f8f5edf4.md",
+      "by_quote": "**`make -k validate` (`logs/validate.log`): every target passed, no `make: ***` line.** pytest 1972 passed, 4 skipped (15:19)",
+      "kind": "report",
+      "quote": "NOT done: a single full `make validate` on the final head 72dfe94",
+      "recorded": {
+        "at_commit": "000fe51f749e64f6c48e5a7a1f672f050c513720",
+        "utc": "2026-12-02T07:07:41Z"
+      },
+      "report": "docs/archive/objects/bca7aa0ed2f1d8f4ae0106d5bce8de751de787b15af2d1474121827c6836da37.md"
+    },
+    {
+      "by": "docs/archive/objects/f2389b572dbd1439f83a0e0619c6f1eeede68ca22b4997fa42887c8f8b9abbe7.json",
+      "kind": "run",
+      "quote": "Read run 46823591312",
+      "recorded": {
+        "at_commit": "000fe51f749e64f6c48e5a7a1f672f050c513720",
+        "utc": "2026-12-02T07:07:42Z"
+      },
+      "report": "docs/archive/objects/bca7aa0ed2f1d8f4ae0106d5bce8de751de787b15af2d1474121827c6836da37.md"
+    },
+    {
+      "by": "docs/archive/objects/56ca49616bae693cf90d45d8e498778684fd4d1e65138ec81f8689a3f8f5edf4.md",
+      "by_quote": "The integration report's status is out of date: run 46823591312 is success, and a full validate on the head now exists (this one).",
+      "kind": "report",
+      "quote": "The claim \"validate is green at head\" is therefore composed from validate1 + the narrow reruns, not observed in one run.",
+      "recorded": {
+        "at_commit": "000fe51f749e64f6c48e5a7a1f672f050c513720",
+        "utc": "2026-12-02T07:07:41Z"
+      },
+      "report": "docs/archive/objects/bca7aa0ed2f1d8f4ae0106d5bce8de751de787b15af2d1474121827c6836da37.md"
+    },
+    {
+      "by": "docs/archive/objects/56ca49616bae693cf90d45d8e498778684fd4d1e65138ec81f8689a3f8f5edf4.md",
+      "by_quote": "Runs on dbeb797, 0894b31, 6ca4220 failed, as the integrator expected of commits with stale snapshots.",
+      "kind": "report",
+      "quote": "dbeb797/0894b31 are expected to fail (stale snapshots)",
+      "recorded": {
+        "at_commit": "000fe51f749e64f6c48e5a7a1f672f050c513720",
+        "utc": "2026-12-02T07:07:42Z"
+      },
+      "report": "docs/archive/objects/bca7aa0ed2f1d8f4ae0106d5bce8de751de787b15af2d1474121827c6836da37.md"
+    },
     {
       "by": "docs/archive/objects/6dee0bc96fcddd27409ee4252e696682f071231ead82592a66729c839c8f6aa2.md",
       "by_quote": "**check-hf-publish (ok; the integrator had not rerun it)**",
