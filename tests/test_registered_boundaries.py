@@ -242,7 +242,7 @@ _MUTATIONS += [
 ]
 
 # D162, rule 17: what the fuzz run against rules 1 to 16 still let through
-# (`docs/REGISTERED-BOUNDARY-FUZZ-RULES-13-16.md`), one mutation per clause.
+# (that intermediate run is not committed), one mutation per clause.
 _MUTATIONS += [
     ("a post-hoc file says verdict holds", _json(_ALL, _set("rerun.verdict", "holds")), "`rerun.verdict` is 'holds' under a key that says it is a verdict"),
     ("the card gains an overall verdict in a word", _json(gate.CARD, _set("overall_verdict", "confirmed")), "`overall_verdict` is 'confirmed' under a key that says it is a verdict"),
