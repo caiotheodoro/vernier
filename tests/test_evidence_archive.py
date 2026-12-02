@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -532,6 +533,43 @@ def test_the_run_the_fifth_integration_report_left_open_is_concluded_by_an_obser
     assert body["run"]["head_sha"] == report["describes"]["commit"]
     assert body["run"]["status"] == "completed" and body["run"]["conclusion"] in ("success", "failure")
     assert f"| {run_id} |" in (_REPO / ea.INDEX).read_text()
+
+
+def test_the_narrowed_run_id_pattern_reads_from_every_archived_report_the_ids_d151_s_read() -> None:
+    former = re.compile(r"(?<![\d.])\d{11}(?![\d.])")  # D151's pattern, before D158
+    reports = [e for e in _manifest(_REPO)["objects"] if e["kind"] == ea.REPORT]
+    assert reports
+    for report in reports:
+        text = (_REPO / report["object"]).read_text()
+        assert ea._run_ids(text) == sorted(set(former.findall(text))), report["title"]
+
+
+def test_the_sixth_wave_s_reports_are_held_and_the_integration_report_s_status_is_answered_from_objects() -> None:
+    manifest = _manifest(_REPO)
+    by_role = {e["role"]: e for e in manifest["objects"] if e["kind"] == ea.REPORT and e["wave"] == 6}
+    assert set(by_role) == {"integration-report", "independent-verifier-report"}
+    integration, verifier = by_role["integration-report"], by_role["independent-verifier-report"]
+    assert integration["describes"]["commit"] == verifier["describes"]["commit"]
+    observations = ea._observations(_REPO, manifest)
+    # the run it called in progress is concluded, by derivation
+    unfinished = [(line, named) for entry, _, line, named in ea.unfinished_lines(_REPO, manifest) if entry["object"] == integration["object"]]
+    assert unfinished
+    for _, named in unfinished:
+        for run_id in named:
+            assert observations[run_id][1]["run"]["status"] == "completed"
+    # the run on its head, which it does not name, is listed under it, by derivation
+    unnamed = [runs for entry, runs in ea.unnamed_runs_on_commit(_REPO, manifest) if entry["object"] == integration["object"]]
+    assert unnamed and all(observations[run_id][1]["run"]["head_sha"] == integration["describes"]["commit"] for runs in unnamed for run_id in runs)
+    # and the pairings a person recorded quote both objects and nothing else
+    settlements = [s for s in manifest["settlements"] if s["report"] == integration["object"]]
+    assert settlements and ea.settlement_errors(_REPO, manifest) == []
+    assert {s["kind"] for s in settlements} == set(ea.SETTLEMENT_KINDS)
+    assert any(s["by"] == verifier["object"] for s in settlements)
+    index = (_REPO / ea.INDEX).read_text()
+    for settlement in settlements:
+        assert settlement["quote"] in index
+        assert settlement.get("by_quote", "") in index
+    assert ea.missing_observations(_REPO, manifest) == []
 
 
 def test_makefile_wires_the_gate_into_validate() -> None:
