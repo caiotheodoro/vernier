@@ -141,6 +141,11 @@ line. `make check-ci-observations-admit-held` applies the rule to everything com
 fails for as long as a run is held. One run is held; `held.json` says which, why, and what the
 rule says with it admitted.
 
+Since D171 `docs/DINOV2-OWNER-DECISION.{json,md}` hold what the owner's entry can be chosen
+from: the evidence, the direction of the spread, and D141's comparison beside each
+alternative on record. `tests/test_dinov2_owner_decision.py` holds the two files to what
+`scripts/dinov2_owner_decision.py` computes; it adds no check to the rule and removes none.
+
 **Every other branch.** `make ci-runs-all CONTAINED_IN=<branch>` records, for the head of every
 branch of the remote, its newest run, the steps a failed run failed at, and whether the head
 is an ancestor of the named branch's head. The closing lines of `docs/CI-RUNS.md` count the

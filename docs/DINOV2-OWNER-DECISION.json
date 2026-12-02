@@ -1,0 +1,1191 @@
+{
+ "affirm_and_refit": {
+  "fits_under_the_present_upper_factor": false,
+  "kinds": {
+   "confidence": {
+    "now": 0.0002,
+    "over_largest": 9.60943645031052,
+    "tightest_round_value": 0.0002,
+    "times_the_present_tolerance": 1.0,
+    "tolerance": "PROBA_ABS_TOL"
+   },
+   "feature": {
+    "now": 0.0005,
+    "over_largest": 13.025788819875777,
+    "tightest_round_value": 0.001,
+    "times_the_present_tolerance": 2.0,
+    "tolerance": "FEATURE_ABS_TOL"
+   }
+  },
+  "lower_factor_needed": 6.778947368421052,
+  "upper_factor_needed": 13.025788819875777,
+  "upper_factor_now": 10.0
+ },
+ "after_the_owner_step": {
+  "options": {
+   "affirm-d141": {
+    "comparison": {
+     "confidence": {
+      "refused_above": 5.0,
+      "refuses": false,
+      "statistic": 2.63089897700448
+     },
+     "feature": {
+      "refused_above": 5.0,
+      "refuses": true,
+      "statistic": 6.778947368421052
+     }
+    },
+    "findings": [
+     "FEATURE_ABS_TOL: the 4 machines on file differ from each other by 6.78x, more than the 5x kept for the machines that are not: the rule itself is to be reopened in a dated entry"
+    ],
+    "refuses": true
+   },
+   "implied-machine-within-tolerance": {
+    "comparison": {
+     "confidence": {
+      "refused_above": 9.60943645031052,
+      "refuses": false,
+      "statistic": 2.63089897700448
+     },
+     "feature": {
+      "refused_above": 6.512894409937888,
+      "refuses": true,
+      "statistic": 6.778947368421052
+     }
+    },
+    "findings": [
+     "FEATURE_ABS_TOL: implied-machine-within-tolerance: 6.78 is over 6.51: the rule itself is to be reopened in a dated entry"
+    ],
+    "refuses": true
+   },
+   "no-comparison": {
+    "comparison": {
+     "confidence": null,
+     "feature": null
+    },
+    "findings": [],
+    "refuses": false
+   },
+   "record-step-cpu-models": {
+    "comparison": {
+     "confidence": {
+      "refused_above": 5.0,
+      "refuses": false,
+      "statistic": 1.7451390308690373
+     },
+     "feature": {
+      "refused_above": 5.0,
+      "refuses": false,
+      "statistic": 1.4703196347031964
+     }
+    },
+    "findings": [],
+    "refuses": false
+   },
+   "record-step-distinct-values": {
+    "comparison": {
+     "confidence": {
+      "refused_above": 5.0,
+      "refuses": false,
+      "statistic": 1.7451390308690373
+     },
+     "feature": {
+      "refused_above": 5.0,
+      "refuses": false,
+      "statistic": 1.4703196347031964
+     }
+    },
+    "findings": [],
+    "refuses": false
+   }
+  },
+  "runs_moved": [
+   "46605091535"
+  ],
+  "unchanged_gate": {
+   "findings": [
+    "FEATURE_ABS_TOL: the 4 machines on file differ from each other by 6.78x, more than the 5x kept for the machines that are not: the rule itself is to be reopened in a dated entry"
+   ],
+   "refuses": true
+  },
+  "what": "a scratch copy of docs/observations/, docs/CI-RUNS.json and scripts/check_dinov2_reextraction.py; the held run(s) moved to docs/observations/ci-runs/ and docs/observations/ci-runs-held/ removed, which is the step D164 leaves to the owner. The copy has no git history, so the gate does not check artifact digests against their commits there; the committed tree's gate does"
+ },
+ "d141_refuses": {
+  "admitted_only": false,
+  "everything_committed": true,
+  "everything_less_run_46551917799": true,
+  "everything_less_run_46579251759": true,
+  "everything_less_run_46605091535": false,
+  "everything_less_run_46611510692": false,
+  "through_run_46551917799": false,
+  "through_run_46579251759": false,
+  "through_run_46605091535": false,
+  "through_run_46611510692": true
+ },
+ "direction": {
+  "confidence": {
+   "from_lowering_the_smallest": 2.63089897700448,
+   "from_raising_the_largest": 1.0,
+   "refuses_from_lowering_alone": false,
+   "refuses_from_raising_alone": false,
+   "share_of_log_spread_from_lowering_the_smallest": 1.0,
+   "spread": 2.63089897700448,
+   "steps": [
+    {
+     "filed_under": "docs/observations/ci-runs",
+     "largest_raised_by": 1.0,
+     "machines_after": 2,
+     "run": "46551917799",
+     "smallest_lowered_by": 1.7451390308690373,
+     "spread_after": 1.7451390308690373
+    },
+    {
+     "filed_under": "docs/observations/ci-runs",
+     "largest_raised_by": 1.0,
+     "machines_after": 3,
+     "run": "46579251759",
+     "smallest_lowered_by": 1.0,
+     "spread_after": 1.7451390308690373
+    },
+    {
+     "filed_under": "docs/observations/ci-runs-held",
+     "largest_raised_by": 1.0,
+     "machines_after": 4,
+     "run": "46605091535",
+     "smallest_lowered_by": 1.5075583838694822,
+     "spread_after": 2.63089897700448
+    },
+    {
+     "filed_under": "docs/observations/ci-runs",
+     "largest_raised_by": 1.0,
+     "machines_after": 4,
+     "run": "46611510692",
+     "smallest_lowered_by": 1.0,
+     "spread_after": 2.63089897700448
+    }
+   ]
+  },
+  "feature": {
+   "from_lowering_the_smallest": 4.610526315789474,
+   "from_raising_the_largest": 1.4703196347031964,
+   "refuses_from_lowering_alone": false,
+   "refuses_from_raising_alone": false,
+   "share_of_log_spread_from_lowering_the_smallest": 0.7985811381298987,
+   "spread": 6.778947368421052,
+   "steps": [
+    {
+     "filed_under": "docs/observations/ci-runs",
+     "machines_after": 1,
+     "run": "46551917799",
+     "spread_after": null
+    },
+    {
+     "filed_under": "docs/observations/ci-runs",
+     "largest_raised_by": 1.0,
+     "machines_after": 2,
+     "run": "46579251759",
+     "smallest_lowered_by": 1.0,
+     "spread_after": 1.0
+    },
+    {
+     "filed_under": "docs/observations/ci-runs-held",
+     "largest_raised_by": 1.0,
+     "machines_after": 3,
+     "run": "46605091535",
+     "smallest_lowered_by": 4.610526315789474,
+     "spread_after": 4.610526315789474
+    },
+    {
+     "filed_under": "docs/observations/ci-runs",
+     "largest_raised_by": 1.4703196347031964,
+     "machines_after": 4,
+     "run": "46611510692",
+     "smallest_lowered_by": 1.0,
+     "spread_after": 6.778947368421052
+    }
+   ]
+  }
+ },
+ "evidence": {
+  "freezing_machine": {
+   "feature_largest": 0.0,
+   "flags_of_interest": {
+    "amx_tile": false,
+    "avx": true,
+    "avx2": true,
+    "avx512_vnni": false,
+    "avx512bw": false,
+    "avx512f": false,
+    "avx512vl": false,
+    "fma": true,
+    "sse4_2": true
+   },
+   "in_the_comparison": false,
+   "machine": "Intel(R) Xeon(R) Processor",
+   "source": "docs/observations/dinov2-reextraction/freeze-machine-reextraction.json",
+   "why": "machine_spread reads differences above zero; the freezing machine reproduces its own features exactly"
+  },
+  "per_machine_largest": {
+   "confidence": {
+    "AMD EPYC 7763 64-Core Processor": 7.910936610344699e-06,
+    "AMD EPYC 9V45 96-Core Processor": 1.1926198811185174e-05,
+    "AMD EPYC 9V74 80-Core Processor": 1.1926198811185174e-05,
+    "Intel(R) Xeon(R) 6975P-C": 2.0812875035303158e-05
+   },
+   "feature": {
+    "AMD EPYC 7763 64-Core Processor": 1.1324882507324219e-05,
+    "AMD EPYC 9V45 96-Core Processor": 5.221366882324219e-05,
+    "AMD EPYC 9V74 80-Core Processor": 5.221366882324219e-05,
+    "Intel(R) Xeon(R) 6975P-C": 7.677078247070312e-05
+   }
+  },
+  "runs": {
+   "46551917799": {
+    "confidence": {
+     "largest": 1.1926198811185174e-05,
+     "tolerance_over_it": 16.7698026140925
+    },
+    "feature": {
+     "largest": 5.221366882324219e-05,
+     "tolerance_over_it": 9.576036529680366
+    },
+    "filed_under": "docs/observations/ci-runs",
+    "flags_equal_the_freezing_machines": false,
+    "flags_of_interest": {
+     "amx_tile": false,
+     "avx": true,
+     "avx2": true,
+     "avx512_vnni": true,
+     "avx512bw": true,
+     "avx512f": true,
+     "avx512vl": true,
+     "fma": true,
+     "sse4_2": true
+    },
+    "machine": "AMD EPYC 9V74 80-Core Processor",
+    "observed_at": "2026-12-01T01:29:40Z",
+    "torch_num_threads": 2,
+    "verdict": "pass"
+   },
+   "46579251759": {
+    "confidence": {
+     "largest": 1.1926198811185174e-05,
+     "tolerance_over_it": 16.7698026140925
+    },
+    "feature": {
+     "largest": 5.221366882324219e-05,
+     "tolerance_over_it": 9.576036529680366
+    },
+    "filed_under": "docs/observations/ci-runs",
+    "flags_equal_the_freezing_machines": false,
+    "flags_of_interest": {
+     "amx_tile": false,
+     "avx": true,
+     "avx2": true,
+     "avx512_vnni": true,
+     "avx512bw": true,
+     "avx512f": true,
+     "avx512vl": true,
+     "fma": true,
+     "sse4_2": true
+    },
+    "machine": "AMD EPYC 9V45 96-Core Processor",
+    "observed_at": "2026-12-01T05:08:02Z",
+    "torch_num_threads": 2,
+    "verdict": "pass"
+   },
+   "46605091535": {
+    "confidence": {
+     "largest": 7.910936610344699e-06,
+     "tolerance_over_it": 25.28145652671151
+    },
+    "feature": {
+     "largest": 1.1324882507324219e-05,
+     "tolerance_over_it": 44.15056842105263
+    },
+    "filed_under": "docs/observations/ci-runs-held",
+    "flags_equal_the_freezing_machines": true,
+    "flags_of_interest": {
+     "amx_tile": false,
+     "avx": true,
+     "avx2": true,
+     "avx512_vnni": false,
+     "avx512bw": false,
+     "avx512f": false,
+     "avx512vl": false,
+     "fma": true,
+     "sse4_2": true
+    },
+    "machine": "AMD EPYC 7763 64-Core Processor",
+    "observed_at": "2026-12-01T08:39:26Z",
+    "torch_num_threads": 2,
+    "verdict": "pass"
+   },
+   "46611510692": {
+    "confidence": {
+     "largest": 2.0812875035303158e-05,
+     "tolerance_over_it": 9.60943645031052
+    },
+    "feature": {
+     "largest": 7.677078247070312e-05,
+     "tolerance_over_it": 6.512894409937888
+    },
+    "filed_under": "docs/observations/ci-runs",
+    "flags_equal_the_freezing_machines": false,
+    "flags_of_interest": {
+     "amx_tile": true,
+     "avx": true,
+     "avx2": true,
+     "avx512_vnni": true,
+     "avx512bw": true,
+     "avx512f": true,
+     "avx512vl": true,
+     "fma": true,
+     "sse4_2": true
+    },
+    "machine": "Intel(R) Xeon(R) 6975P-C",
+    "observed_at": "2026-12-01T09:11:22Z",
+    "torch_num_threads": 2,
+    "verdict": "pass"
+   }
+  },
+  "tolerances": {
+   "FEATURE_ABS_TOL": 0.0005,
+   "PROBA_ABS_TOL": 0.0002
+  }
+ },
+ "generated_by": "python3 scripts/dinov2_owner_decision.py --write",
+ "held_runs": [
+  "46605091535"
+ ],
+ "next_machine": {
+  "admitted_only": {
+   "confidence": {
+    "affirm-d141": [
+     [
+      4.168693834703355e-06,
+      3.9810717055349695e-05
+     ]
+    ],
+    "implied-machine-within-tolerance": [
+     [
+      2.1877616239495517e-06,
+      3.9810717055349695e-05
+     ]
+    ],
+    "no-comparison": [
+     [
+      1.0232929922807536e-07,
+      3.9810717055349695e-05
+     ]
+    ],
+    "record-step-cpu-models": [
+     [
+      1.0232929922807536e-07,
+      3.9810717055349695e-05
+     ]
+    ],
+    "record-step-distinct-values": [
+     [
+      1.0232929922807536e-07,
+      3.9810717055349695e-05
+     ]
+    ]
+   },
+   "feature": {
+    "affirm-d141": [
+     [
+      1.5488166189124828e-05,
+      0.0001
+     ]
+    ],
+    "implied-machine-within-tolerance": [
+     [
+      1.2022644346174132e-05,
+      0.0001
+     ]
+    ],
+    "no-comparison": [
+     [
+      1e-09,
+      0.0001
+     ]
+    ],
+    "record-step-cpu-models": [
+     [
+      1e-09,
+      0.0001
+     ]
+    ],
+    "record-step-distinct-values": [
+     [
+      1e-09,
+      0.0001
+     ]
+    ]
+   }
+  },
+  "everything_committed": {
+   "confidence": {
+    "affirm-d141": [],
+    "implied-machine-within-tolerance": [],
+    "no-comparison": [
+     [
+      1.0232929922807536e-07,
+      3.9810717055349695e-05
+     ]
+    ],
+    "record-step-cpu-models": [
+     [
+      1.0232929922807536e-07,
+      3.9810717055349695e-05
+     ]
+    ],
+    "record-step-distinct-values": [
+     [
+      1.0232929922807536e-07,
+      3.9810717055349695e-05
+     ]
+    ]
+   },
+   "feature": {
+    "affirm-d141": [],
+    "implied-machine-within-tolerance": [],
+    "no-comparison": [
+     [
+      1e-09,
+      0.0001
+     ]
+    ],
+    "record-step-cpu-models": [
+     [
+      1e-09,
+      0.0001
+     ]
+    ],
+    "record-step-distinct-values": [
+     [
+      1e-09,
+      0.0001
+     ]
+    ]
+   }
+  },
+  "what": "one more machine reporting a largest difference of one kind, on a grid of 100 values per decade from 1e-9 to 1e-2; each interval is the grid values at which the rule with that option raises nothing. An empty list means the rule already refuses, or refuses whatever the machine reports"
+ },
+ "options": {
+  "affirm-d141": {
+   "closes_the_held_run": false,
+   "compares": "largest per-machine difference over the smallest, refused above HEADROOM_MIN",
+   "edits_the_rule": false,
+   "origin": "D141, as committed; the finding is evaluated by dinov2_observations.check_headroom itself",
+   "owner_steps": [
+    "write the dated entry in docs/DECISIONS.md (`python3 scripts/dinov2_owner_decision.py --template affirm-d141` prints its skeleton), saying which of the two follows from the refusal:",
+    "(a) the run stays held: no file moves, `make check-ci-observations` keeps ending with NOT CLOSED, and the entry says that is the accepted state; or",
+    "(b) the constants are reset so the unchanged comparison holds: HEADROOM_MIN, HEADROOM_MAX and the tolerances in scripts/check_dinov2_reextraction.py to the values under `affirm_and_refit`, then:",
+    "git mv docs/observations/ci-runs-held/46605091535 docs/observations/ci-runs/46605091535",
+    "git rm docs/observations/ci-runs-held/held.json",
+    "tests/test_dinov2_tolerances.py: move the held run's pins from _HELD_PINNED to _PINNED under their new paths, and remove the tests that name a held run",
+    "python3 scripts/dinov2_owner_decision.py --write",
+    "make check-ci-observations",
+    "python3 -m pytest tests/test_dinov2_tolerances.py tests/test_ci_observations.py tests/test_dinov2_owner_decision.py"
+   ],
+   "passes_where_d141_refuses": [],
+   "refused_no_hypothetical_machine_d141_accepts": true,
+   "refuses_in_arrival_order": {
+    "through_run_46551917799": false,
+    "through_run_46579251759": false,
+    "through_run_46605091535": false,
+    "through_run_46611510692": true
+   },
+   "refuses_where_d141_passes": [],
+   "verdicts": {
+    "admitted_only": {
+     "comparison": {
+      "confidence": {
+       "refused_above": 5.0,
+       "refuses": false,
+       "statistic": 1.7451390308690373
+      },
+      "feature": {
+       "refused_above": 5.0,
+       "refuses": false,
+       "statistic": 1.4703196347031964
+      }
+     },
+     "findings": [],
+     "refuses": false
+    },
+    "everything_committed": {
+     "comparison": {
+      "confidence": {
+       "refused_above": 5.0,
+       "refuses": false,
+       "statistic": 2.63089897700448
+      },
+      "feature": {
+       "refused_above": 5.0,
+       "refuses": true,
+       "statistic": 6.778947368421052
+      }
+     },
+     "findings": [
+      "FEATURE_ABS_TOL: the 4 machines on file differ from each other by 6.78x, more than the 5x kept for the machines that are not: the rule itself is to be reopened in a dated entry"
+     ],
+     "refuses": true
+    },
+    "everything_less_run_46551917799": {
+     "comparison": {
+      "confidence": {
+       "refused_above": 5.0,
+       "refuses": false,
+       "statistic": 2.63089897700448
+      },
+      "feature": {
+       "refused_above": 5.0,
+       "refuses": true,
+       "statistic": 6.778947368421052
+      }
+     },
+     "findings": [
+      "FEATURE_ABS_TOL: the 3 machines on file differ from each other by 6.78x, more than the 5x kept for the machines that are not: the rule itself is to be reopened in a dated entry"
+     ],
+     "refuses": true
+    },
+    "everything_less_run_46579251759": {
+     "comparison": {
+      "confidence": {
+       "refused_above": 5.0,
+       "refuses": false,
+       "statistic": 2.63089897700448
+      },
+      "feature": {
+       "refused_above": 5.0,
+       "refuses": true,
+       "statistic": 6.778947368421052
+      }
+     },
+     "findings": [
+      "FEATURE_ABS_TOL: the 3 machines on file differ from each other by 6.78x, more than the 5x kept for the machines that are not: the rule itself is to be reopened in a dated entry"
+     ],
+     "refuses": true
+    },
+    "everything_less_run_46605091535": {
+     "comparison": {
+      "confidence": {
+       "refused_above": 5.0,
+       "refuses": false,
+       "statistic": 1.7451390308690373
+      },
+      "feature": {
+       "refused_above": 5.0,
+       "refuses": false,
+       "statistic": 1.4703196347031964
+      }
+     },
+     "findings": [],
+     "refuses": false
+    },
+    "everything_less_run_46611510692": {
+     "comparison": {
+      "confidence": {
+       "refused_above": 5.0,
+       "refuses": false,
+       "statistic": 2.63089897700448
+      },
+      "feature": {
+       "refused_above": 5.0,
+       "refuses": false,
+       "statistic": 4.610526315789474
+      }
+     },
+     "findings": [],
+     "refuses": false
+    }
+   },
+   "weaker_than_d141_on_the_committed_evidence": false
+  },
+  "implied-machine-within-tolerance": {
+   "closes_the_held_run": false,
+   "compares": "the same largest-over-smallest ratio, refused above tolerance over largest: a machine as far above the largest on file as the largest is above the smallest would exceed the tolerance",
+   "edits_the_rule": true,
+   "origin": "this package: D141's stated reason ('one nobody measured may differ by as much again') in the tolerance's units",
+   "owner_steps": [
+    "write the dated entry in docs/DECISIONS.md (`python3 scripts/dinov2_owner_decision.py --template implied-machine-within-tolerance` prints its skeleton)",
+    "scripts/dinov2_observations.py::check_headroom: replace the comparison of machine_spread with HEADROOM_MIN by this option's (scripts/dinov2_owner_decision.py::OPTIONS['implied-machine-within-tolerance'] is the same arithmetic), keeping machine_spread printed by describe()",
+    "tests/test_dinov2_tolerances.py::test_the_headroom_covers_the_spread_between_the_machines_on_file: assert the new comparison",
+    "git mv docs/observations/ci-runs-held/46605091535 docs/observations/ci-runs/46605091535",
+    "git rm docs/observations/ci-runs-held/held.json",
+    "tests/test_dinov2_tolerances.py: move the held run's pins from _HELD_PINNED to _PINNED under their new paths, and remove the tests that name a held run",
+    "python3 scripts/dinov2_owner_decision.py --write",
+    "make check-ci-observations",
+    "python3 -m pytest tests/test_dinov2_tolerances.py tests/test_ci_observations.py tests/test_dinov2_owner_decision.py"
+   ],
+   "passes_where_d141_refuses": [],
+   "refused_no_hypothetical_machine_d141_accepts": true,
+   "refuses_in_arrival_order": {
+    "through_run_46551917799": false,
+    "through_run_46579251759": false,
+    "through_run_46605091535": false,
+    "through_run_46611510692": true
+   },
+   "refuses_where_d141_passes": [],
+   "verdicts": {
+    "admitted_only": {
+     "comparison": {
+      "confidence": {
+       "refused_above": 9.60943645031052,
+       "refuses": false,
+       "statistic": 1.7451390308690373
+      },
+      "feature": {
+       "refused_above": 6.512894409937888,
+       "refuses": false,
+       "statistic": 1.4703196347031964
+      }
+     },
+     "findings": [],
+     "refuses": false
+    },
+    "everything_committed": {
+     "comparison": {
+      "confidence": {
+       "refused_above": 9.60943645031052,
+       "refuses": false,
+       "statistic": 2.63089897700448
+      },
+      "feature": {
+       "refused_above": 6.512894409937888,
+       "refuses": true,
+       "statistic": 6.778947368421052
+      }
+     },
+     "findings": [
+      "FEATURE_ABS_TOL: implied-machine-within-tolerance: 6.78 is over 6.51: the rule itself is to be reopened in a dated entry"
+     ],
+     "refuses": true
+    },
+    "everything_less_run_46551917799": {
+     "comparison": {
+      "confidence": {
+       "refused_above": 9.60943645031052,
+       "refuses": false,
+       "statistic": 2.63089897700448
+      },
+      "feature": {
+       "refused_above": 6.512894409937888,
+       "refuses": true,
+       "statistic": 6.778947368421052
+      }
+     },
+     "findings": [
+      "FEATURE_ABS_TOL: implied-machine-within-tolerance: 6.78 is over 6.51: the rule itself is to be reopened in a dated entry"
+     ],
+     "refuses": true
+    },
+    "everything_less_run_46579251759": {
+     "comparison": {
+      "confidence": {
+       "refused_above": 9.60943645031052,
+       "refuses": false,
+       "statistic": 2.63089897700448
+      },
+      "feature": {
+       "refused_above": 6.512894409937888,
+       "refuses": true,
+       "statistic": 6.778947368421052
+      }
+     },
+     "findings": [
+      "FEATURE_ABS_TOL: implied-machine-within-tolerance: 6.78 is over 6.51: the rule itself is to be reopened in a dated entry"
+     ],
+     "refuses": true
+    },
+    "everything_less_run_46605091535": {
+     "comparison": {
+      "confidence": {
+       "refused_above": 9.60943645031052,
+       "refuses": false,
+       "statistic": 1.7451390308690373
+      },
+      "feature": {
+       "refused_above": 6.512894409937888,
+       "refuses": false,
+       "statistic": 1.4703196347031964
+      }
+     },
+     "findings": [],
+     "refuses": false
+    },
+    "everything_less_run_46611510692": {
+     "comparison": {
+      "confidence": {
+       "refused_above": 9.60943645031052,
+       "refuses": false,
+       "statistic": 2.63089897700448
+      },
+      "feature": {
+       "refused_above": 9.576036529680366,
+       "refuses": false,
+       "statistic": 4.610526315789474
+      }
+     },
+     "findings": [],
+     "refuses": false
+    }
+   },
+   "weaker_than_d141_on_the_committed_evidence": false
+  },
+  "no-comparison": {
+   "closes_the_held_run": true,
+   "compares": "no comparison between machines; the two band checks alone",
+   "edits_the_rule": true,
+   "origin": "this package: the floor every other option is at least as strict as, listed so that the weakest choice is named",
+   "owner_steps": [
+    "write the dated entry in docs/DECISIONS.md (`python3 scripts/dinov2_owner_decision.py --template no-comparison` prints its skeleton)",
+    "scripts/dinov2_observations.py::check_headroom: replace the comparison of machine_spread with HEADROOM_MIN by this option's (scripts/dinov2_owner_decision.py::OPTIONS['no-comparison'] is the same arithmetic), keeping machine_spread printed by describe()",
+    "tests/test_dinov2_tolerances.py::test_the_headroom_covers_the_spread_between_the_machines_on_file: assert the new comparison",
+    "git mv docs/observations/ci-runs-held/46605091535 docs/observations/ci-runs/46605091535",
+    "git rm docs/observations/ci-runs-held/held.json",
+    "tests/test_dinov2_tolerances.py: move the held run's pins from _HELD_PINNED to _PINNED under their new paths, and remove the tests that name a held run",
+    "python3 scripts/dinov2_owner_decision.py --write",
+    "make check-ci-observations",
+    "python3 -m pytest tests/test_dinov2_tolerances.py tests/test_ci_observations.py tests/test_dinov2_owner_decision.py"
+   ],
+   "passes_where_d141_refuses": [
+    "everything_committed",
+    "everything_less_run_46551917799",
+    "everything_less_run_46579251759",
+    "through_run_46611510692"
+   ],
+   "refused_no_hypothetical_machine_d141_accepts": true,
+   "refuses_in_arrival_order": {
+    "through_run_46551917799": false,
+    "through_run_46579251759": false,
+    "through_run_46605091535": false,
+    "through_run_46611510692": false
+   },
+   "refuses_where_d141_passes": [],
+   "verdicts": {
+    "admitted_only": {
+     "comparison": {
+      "confidence": null,
+      "feature": null
+     },
+     "findings": [],
+     "refuses": false
+    },
+    "everything_committed": {
+     "comparison": {
+      "confidence": null,
+      "feature": null
+     },
+     "findings": [],
+     "refuses": false
+    },
+    "everything_less_run_46551917799": {
+     "comparison": {
+      "confidence": null,
+      "feature": null
+     },
+     "findings": [],
+     "refuses": false
+    },
+    "everything_less_run_46579251759": {
+     "comparison": {
+      "confidence": null,
+      "feature": null
+     },
+     "findings": [],
+     "refuses": false
+    },
+    "everything_less_run_46605091535": {
+     "comparison": {
+      "confidence": null,
+      "feature": null
+     },
+     "findings": [],
+     "refuses": false
+    },
+    "everything_less_run_46611510692": {
+     "comparison": {
+      "confidence": null,
+      "feature": null
+     },
+     "findings": [],
+     "refuses": false
+    }
+   },
+   "weaker_than_d141_on_the_committed_evidence": true
+  },
+  "record-step-cpu-models": {
+   "closes_the_held_run": true,
+   "compares": "largest per-machine difference over the second largest, by CPU model string, refused above HEADROOM_MIN",
+   "edits_the_rule": true,
+   "origin": "branch hillclimb/w6/vernier-dinov2-green-run-reports, commit d6cf82d; not merged (D157)",
+   "owner_steps": [
+    "write the dated entry in docs/DECISIONS.md (`python3 scripts/dinov2_owner_decision.py --template record-step-cpu-models` prints its skeleton)",
+    "scripts/dinov2_observations.py::check_headroom: replace the comparison of machine_spread with HEADROOM_MIN by this option's (scripts/dinov2_owner_decision.py::OPTIONS['record-step-cpu-models'] is the same arithmetic), keeping machine_spread printed by describe()",
+    "tests/test_dinov2_tolerances.py::test_the_headroom_covers_the_spread_between_the_machines_on_file: assert the new comparison",
+    "git mv docs/observations/ci-runs-held/46605091535 docs/observations/ci-runs/46605091535",
+    "git rm docs/observations/ci-runs-held/held.json",
+    "tests/test_dinov2_tolerances.py: move the held run's pins from _HELD_PINNED to _PINNED under their new paths, and remove the tests that name a held run",
+    "python3 scripts/dinov2_owner_decision.py --write",
+    "make check-ci-observations",
+    "python3 -m pytest tests/test_dinov2_tolerances.py tests/test_ci_observations.py tests/test_dinov2_owner_decision.py"
+   ],
+   "passes_where_d141_refuses": [
+    "everything_committed",
+    "everything_less_run_46551917799",
+    "everything_less_run_46579251759",
+    "through_run_46611510692"
+   ],
+   "refused_no_hypothetical_machine_d141_accepts": true,
+   "refuses_in_arrival_order": {
+    "through_run_46551917799": false,
+    "through_run_46579251759": false,
+    "through_run_46605091535": false,
+    "through_run_46611510692": false
+   },
+   "refuses_where_d141_passes": [],
+   "verdicts": {
+    "admitted_only": {
+     "comparison": {
+      "confidence": {
+       "refused_above": 5.0,
+       "refuses": false,
+       "statistic": 1.7451390308690373
+      },
+      "feature": {
+       "refused_above": 5.0,
+       "refuses": false,
+       "statistic": 1.4703196347031964
+      }
+     },
+     "findings": [],
+     "refuses": false
+    },
+    "everything_committed": {
+     "comparison": {
+      "confidence": {
+       "refused_above": 5.0,
+       "refuses": false,
+       "statistic": 1.7451390308690373
+      },
+      "feature": {
+       "refused_above": 5.0,
+       "refuses": false,
+       "statistic": 1.4703196347031964
+      }
+     },
+     "findings": [],
+     "refuses": false
+    },
+    "everything_less_run_46551917799": {
+     "comparison": {
+      "confidence": {
+       "refused_above": 5.0,
+       "refuses": false,
+       "statistic": 1.7451390308690373
+      },
+      "feature": {
+       "refused_above": 5.0,
+       "refuses": false,
+       "statistic": 1.4703196347031964
+      }
+     },
+     "findings": [],
+     "refuses": false
+    },
+    "everything_less_run_46579251759": {
+     "comparison": {
+      "confidence": {
+       "refused_above": 5.0,
+       "refuses": false,
+       "statistic": 1.7451390308690373
+      },
+      "feature": {
+       "refused_above": 5.0,
+       "refuses": false,
+       "statistic": 1.4703196347031964
+      }
+     },
+     "findings": [],
+     "refuses": false
+    },
+    "everything_less_run_46605091535": {
+     "comparison": {
+      "confidence": {
+       "refused_above": 5.0,
+       "refuses": false,
+       "statistic": 1.7451390308690373
+      },
+      "feature": {
+       "refused_above": 5.0,
+       "refuses": false,
+       "statistic": 1.4703196347031964
+      }
+     },
+     "findings": [],
+     "refuses": false
+    },
+    "everything_less_run_46611510692": {
+     "comparison": {
+      "confidence": {
+       "refused_above": 5.0,
+       "refuses": false,
+       "statistic": 1.7451390308690373
+      },
+      "feature": {
+       "refused_above": 5.0,
+       "refuses": false,
+       "statistic": 1.0
+      }
+     },
+     "findings": [],
+     "refuses": false
+    }
+   },
+   "weaker_than_d141_on_the_committed_evidence": true
+  },
+  "record-step-distinct-values": {
+   "closes_the_held_run": true,
+   "compares": "largest per-machine difference over the next distinct value, refused above HEADROOM_MIN",
+   "edits_the_rule": true,
+   "origin": "branch hillclimb/w7/vernier-dinov2-reports-owner-decision, commit d6179b8; not merged (D161). That branch also adds an equality between reports of one environment and a survey of uncommitted runs; neither is in this tree and neither is evaluated here",
+   "owner_steps": [
+    "write the dated entry in docs/DECISIONS.md (`python3 scripts/dinov2_owner_decision.py --template record-step-distinct-values` prints its skeleton)",
+    "scripts/dinov2_observations.py::check_headroom: replace the comparison of machine_spread with HEADROOM_MIN by this option's (scripts/dinov2_owner_decision.py::OPTIONS['record-step-distinct-values'] is the same arithmetic), keeping machine_spread printed by describe()",
+    "tests/test_dinov2_tolerances.py::test_the_headroom_covers_the_spread_between_the_machines_on_file: assert the new comparison",
+    "git mv docs/observations/ci-runs-held/46605091535 docs/observations/ci-runs/46605091535",
+    "git rm docs/observations/ci-runs-held/held.json",
+    "tests/test_dinov2_tolerances.py: move the held run's pins from _HELD_PINNED to _PINNED under their new paths, and remove the tests that name a held run",
+    "python3 scripts/dinov2_owner_decision.py --write",
+    "make check-ci-observations",
+    "python3 -m pytest tests/test_dinov2_tolerances.py tests/test_ci_observations.py tests/test_dinov2_owner_decision.py"
+   ],
+   "passes_where_d141_refuses": [
+    "everything_committed",
+    "everything_less_run_46551917799",
+    "everything_less_run_46579251759",
+    "through_run_46611510692"
+   ],
+   "refused_no_hypothetical_machine_d141_accepts": true,
+   "refuses_in_arrival_order": {
+    "through_run_46551917799": false,
+    "through_run_46579251759": false,
+    "through_run_46605091535": false,
+    "through_run_46611510692": false
+   },
+   "refuses_where_d141_passes": [],
+   "verdicts": {
+    "admitted_only": {
+     "comparison": {
+      "confidence": {
+       "refused_above": 5.0,
+       "refuses": false,
+       "statistic": 1.7451390308690373
+      },
+      "feature": {
+       "refused_above": 5.0,
+       "refuses": false,
+       "statistic": 1.4703196347031964
+      }
+     },
+     "findings": [],
+     "refuses": false
+    },
+    "everything_committed": {
+     "comparison": {
+      "confidence": {
+       "refused_above": 5.0,
+       "refuses": false,
+       "statistic": 1.7451390308690373
+      },
+      "feature": {
+       "refused_above": 5.0,
+       "refuses": false,
+       "statistic": 1.4703196347031964
+      }
+     },
+     "findings": [],
+     "refuses": false
+    },
+    "everything_less_run_46551917799": {
+     "comparison": {
+      "confidence": {
+       "refused_above": 5.0,
+       "refuses": false,
+       "statistic": 1.7451390308690373
+      },
+      "feature": {
+       "refused_above": 5.0,
+       "refuses": false,
+       "statistic": 1.4703196347031964
+      }
+     },
+     "findings": [],
+     "refuses": false
+    },
+    "everything_less_run_46579251759": {
+     "comparison": {
+      "confidence": {
+       "refused_above": 5.0,
+       "refuses": false,
+       "statistic": 1.7451390308690373
+      },
+      "feature": {
+       "refused_above": 5.0,
+       "refuses": false,
+       "statistic": 1.4703196347031964
+      }
+     },
+     "findings": [],
+     "refuses": false
+    },
+    "everything_less_run_46605091535": {
+     "comparison": {
+      "confidence": {
+       "refused_above": 5.0,
+       "refuses": false,
+       "statistic": 1.7451390308690373
+      },
+      "feature": {
+       "refused_above": 5.0,
+       "refuses": false,
+       "statistic": 1.4703196347031964
+      }
+     },
+     "findings": [],
+     "refuses": false
+    },
+    "everything_less_run_46611510692": {
+     "comparison": {
+      "confidence": {
+       "refused_above": 5.0,
+       "refuses": false,
+       "statistic": 1.7451390308690373
+      },
+      "feature": {
+       "refused_above": 5.0,
+       "refuses": false,
+       "statistic": 4.610526315789474
+      }
+     },
+     "findings": [],
+     "refuses": false
+    }
+   },
+   "weaker_than_d141_on_the_committed_evidence": true
+  }
+ },
+ "reference": {
+  "as_frozen": {
+   "d141_would": "refuse",
+   "spread": 6.778947368421052
+  },
+  "had_this_machine_frozen_the_features": {
+   "AMD EPYC 7763 64-Core Processor": {
+    "d141_would": "refuse",
+    "distance_bounds": {
+     "AMD EPYC 9V45 96-Core Processor": [
+      4.088878631591797e-05,
+      6.35385513305664e-05
+     ],
+     "AMD EPYC 9V74 80-Core Processor": [
+      4.088878631591797e-05,
+      6.35385513305664e-05
+     ],
+     "Intel(R) Xeon(R) 6975P-C": [
+      6.54458999633789e-05,
+      8.809566497802734e-05
+     ],
+     "Intel(R) Xeon(R) Processor (froze the features)": [
+      1.1324882507324219e-05,
+      1.1324882507324219e-05
+     ]
+    },
+    "spread_at_least": 5.778947368421052,
+    "spread_at_most": 7.778947368421052
+   },
+   "AMD EPYC 9V45 96-Core Processor": {
+    "d141_would": "not determined by the reports",
+    "distance_bounds": {
+     "AMD EPYC 7763 64-Core Processor": [
+      4.088878631591797e-05,
+      6.35385513305664e-05
+     ],
+     "AMD EPYC 9V74 80-Core Processor": [
+      0.0,
+      0.00010442733764648438
+     ],
+     "Intel(R) Xeon(R) 6975P-C": [
+      2.4557113647460938e-05,
+      0.0001289844512939453
+     ],
+     "Intel(R) Xeon(R) Processor (froze the features)": [
+      5.221366882324219e-05,
+      5.221366882324219e-05
+     ]
+    },
+    "spread_at_least": 1.0,
+    "spread_at_most": null
+   },
+   "AMD EPYC 9V74 80-Core Processor": {
+    "d141_would": "not determined by the reports",
+    "distance_bounds": {
+     "AMD EPYC 7763 64-Core Processor": [
+      4.088878631591797e-05,
+      6.35385513305664e-05
+     ],
+     "AMD EPYC 9V45 96-Core Processor": [
+      0.0,
+      0.00010442733764648438
+     ],
+     "Intel(R) Xeon(R) 6975P-C": [
+      2.4557113647460938e-05,
+      0.0001289844512939453
+     ],
+     "Intel(R) Xeon(R) Processor (froze the features)": [
+      5.221366882324219e-05,
+      5.221366882324219e-05
+     ]
+    },
+    "spread_at_least": 1.0,
+    "spread_at_most": null
+   },
+   "Intel(R) Xeon(R) 6975P-C": {
+    "d141_would": "not determined by the reports",
+    "distance_bounds": {
+     "AMD EPYC 7763 64-Core Processor": [
+      6.54458999633789e-05,
+      8.809566497802734e-05
+     ],
+     "AMD EPYC 9V45 96-Core Processor": [
+      2.4557113647460938e-05,
+      0.0001289844512939453
+     ],
+     "AMD EPYC 9V74 80-Core Processor": [
+      2.4557113647460938e-05,
+      0.0001289844512939453
+     ],
+     "Intel(R) Xeon(R) Processor (froze the features)": [
+      7.677078247070312e-05,
+      7.677078247070312e-05
+     ]
+    },
+    "spread_at_least": 1.0,
+    "spread_at_most": 5.252427184466019
+   }
+  },
+  "what": "bounds from the triangle inequality on the largest absolute feature difference; the reports do not keep the features"
+ },
+ "rule": {
+  "headroom_max": 10.0,
+  "headroom_min": 5.0,
+  "source": "scripts/dinov2_observations.py"
+ },
+ "schema": "vernier.dinov2-owner-decision-package.v1",
+ "what_this_is": "What the owner's decision on D141's comparison between machines can be read from, computed from the committed reports and the committed rule. It decides nothing: the rule, its factors and the tolerances are as committed, the held run is held, and `make check-ci-observations` ends with NOT CLOSED until a dated entry of the owner's says which option holds. No option is recommended here."
+}
