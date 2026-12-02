@@ -766,5 +766,8 @@ def test_makefile_wires_the_closure_commands() -> None:
     makefile = (_REPO / "Makefile").read_text()
     assert "\tpython3 scripts/evidence_archive.py close-wave --wave $(WAVE) $(if $(REPORTS),--reports-dir $(REPORTS)) " in makefile
     assert "\tpython3 scripts/evidence_archive.py status --write\n" in makefile
+    # BRANCH has a default in this Makefile (the checked-out branch): the closing command must not take it for the wave's
+    close = next(line for line in makefile.splitlines() if "evidence_archive.py close-wave" in line)
+    assert "$(BRANCH)" not in close and "--describes-branch $(ABOUT_BRANCH)" in close and "--describes-commit $(ABOUT_COMMIT)" in close
     phony = next(line for line in makefile.splitlines() if "check-evidence-archive evidence-archive-index" in line)
     assert " evidence-archive-close evidence-archive-status " in phony
