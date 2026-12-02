@@ -268,6 +268,16 @@ The commits made after it, this one included, have runs the record does not show
   generated block below is held by the gate, so a handoff that does not say an integration
   has been merged since the last archived wave fails `make validate`
   (`make evidence-archive-status`, offline). The closure tooling and the rule are recorded in D169.
+  The eighth wave's two reports are in and its record is closed, with the logs both reports
+  rest on and the failed rehearsal record the integration report says it kept uncommitted:
+  a file a report cites is archived under the report's own words for it
+  (`make evidence-archive-cite`, rule 10), copied after the report was written, which the
+  index says. The gate was green through the whole of that wave with its reports in no
+  commit; it now fails (rule 11) when the tree of wave N's integration, read from
+  `docs/CI-RUNS.json`, the workflow's branch or the checkout, does not hold the closed record
+  of every wave from the fifth to N-1. Rules 10 and 11 have no decision entry yet; the
+  docstring of `scripts/evidence_archive.py` states them and the integration that merges
+  them numbers the entry.
   A report is never edited, so a status line of one that went out of date is answered in the
   index: it lists every report line that calls a run unfinished beside how the run ended,
   every observed run on a report's commit that the report does not name, and the sentences a

@@ -1,0 +1,307 @@
+........................................................................ [  3%]
+........................................................................ [  6%]
+......................................FF................................ [  9%]
+........................................................................ [ 13%]
+........................................................................ [ 16%]
+........................................................................ [ 19%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+....s...s............................................................... [ 36%]
+.........................................................FFFFF.........s [ 39%]
+...............F..................s......s.............................. [ 42%]
+.......F........F....................................................... [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 59%]
+........................................................................ [ 62%]
+........................................................................ [ 65%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+........................................................................ [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 82%]
+........................................................................ [ 85%]
+........................................................................ [ 88%]
+........................................................................ [ 92%]
+.....................FF................................................. [ 95%]
+........................................................................ [ 98%]
+...............................                                          [100%]
+=================================== FAILURES ===================================
+____________________________ test_repository_passes ____________________________
+
+    def test_repository_passes() -> None:
+>       assert crm.run() == []
+E       AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+E         
+E         Left contains one more item: 'docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at 6ca4220a393e; the file has changed since: run `make availability` on the committed tree and commit the snapshot'
+E         Use -v to get more diff
+
+tests/test_check_release_metadata.py:62: AssertionError
+___________________________ test_scratch_copy_passes ___________________________
+
+root = PosixPath('/tmp/pytest-of-ubuntu/pytest-3939/test_scratch_copy_passes0')
+
+    def test_scratch_copy_passes(root: Path) -> None:
+>       assert _errors(root) == []
+E       AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+E         
+E         Left contains one more item: 'docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at 6ca4220a393e; the file has changed since: run `make availability` on the committed tree and commit the snapshot'
+E         Use -v to get more diff
+
+tests/test_check_release_metadata.py:66: AssertionError
+_____ test_the_committed_plans_derived_half_is_what_this_checkout_derives ______
+
+dataset = {'CONTRACTS.md': PosixPath('/tmp/pytest-of-ubuntu/pytest-3939/ds0/CONTRACTS.md'), 'MEASUREMENT_CARD.POSTHOC.json': Pos...REMENT_CARD.json'), 'PRE-REGISTRATION.md': PosixPath('/tmp/pytest-of-ubuntu/pytest-3939/ds0/PRE-REGISTRATION.md'), ...}
+model = {'README.md': PosixPath('/tmp/pytest-of-ubuntu/pytest-3939/model0/README.md'), 'rung1_distillation.json': PosixPath('/...g1_distillation.json'), 'rung1_probe.joblib': PosixPath('/tmp/pytest-of-ubuntu/pytest-3939/model0/rung1_probe.joblib')}
+
+    def test_the_committed_plans_derived_half_is_what_this_checkout_derives(
+        dataset: hf_publish.Tree, model: hf_publish.Tree
+    ) -> None:
+        plan = json.loads(hf_publish.PLAN_PATH.read_text())
+        now = hf_publish.local_plan({"dataset": dataset, "model": model})
+        assert now["package_digest"] is None  # no Space staged: the digest over all three is not claimed
+        assert hf_publish.local_part_errors(plan, now) == []
+        then = hf_publish.local_part(plan)
+        for name in ("dataset", "model"):
+>           assert then["targets"][name] == now["targets"][name]
+E           AssertionError: assert {'check_error...s': 18}, ...}} == {'check_error...s': 18}, ...}}
+E             
+E             Omitting 2 identical items, use -vv to show
+E             Differing items:
+E             {'staged': {'CONTRACTS.md': {'git_oid': '86b646bb2a6c1b3883f0c8b62321e41572f84f62', 'sha256': '863ece3dd42f671068d21cf...ca80390b63bbf1f63', 'sha256': 'c16b3c65c0581606e2e2cc10f9fdbbcaee0d1f7c240623388520a0e2402e0797', 'size': 19872}, ...}} != {'staged': {'CONTRACTS.md': {'git_oid': '86b646bb2a6c1b3883f0c8b62321e41572f84f62', 'sha256': '863ece3dd42f671068d21cf...ca80390b63bbf1f63', 'sha256': 'c16b3c65c0581606e2e2cc10f9fdbbcaee0d1f7c240623388520a0e2402e0797', 'size': 19872}, ...}}
+E             Use -v to get more diff
+
+tests/test_hf_dry_run.py:156: AssertionError
+_ test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.dataset.staged_configs` is not what this checkout derives] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5213a23d10>
+dataset = {'CONTRACTS.md': PosixPath('/tmp/pytest-of-ubuntu/pytest-3939/ds0/CONTRACTS.md'), 'MEASUREMENT_CARD.POSTHOC.json': Pos...REMENT_CARD.json'), 'PRE-REGISTRATION.md': PosixPath('/tmp/pytest-of-ubuntu/pytest-3939/ds0/PRE-REGISTRATION.md'), ...}
+model = {'README.md': PosixPath('/tmp/pytest-of-ubuntu/pytest-3939/model0/README.md'), 'rung1_distillation.json': PosixPath('/...g1_distillation.json'), 'rung1_probe.joblib': PosixPath('/tmp/pytest-of-ubuntu/pytest-3939/model0/rung1_probe.joblib')}
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-3939/test_a_plan_whose_derived_valu0')
+edit = <function <lambda> at 0x7f52207e2ac0>
+message = 'plan `targets.dataset.staged_configs` is not what this checkout derives'
+
+    @pytest.mark.parametrize(
+        ("edit", "message"),
+        [
+            (lambda p: p["targets"]["dataset"]["staged_configs"]["membership"].update(rows=1), "plan `targets.dataset.staged_configs` is not what this checkout derives"),
+            (lambda p: p["targets"]["model"]["check_errors"].append("x"), "plan `targets.model.check_errors` is not what this checkout derives"),
+            (lambda p: p.update(repo_card_digest="sha256:0"), "plan `repo_card_digest` is sha256:0; this checkout gives "),
+            (lambda p: p["space_build"].update(package_lock_sha256="0"), "plan `package_lock_sha256` is 0; this checkout gives "),
+        ],
+    )
+    def test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused(
+        monkeypatch: pytest.MonkeyPatch, dataset: hf_publish.Tree, model: hf_publish.Tree, tmp_path: Path, edit: Any, message: str
+    ) -> None:
+        plan = json.loads(hf_publish.PLAN_PATH.read_text())
+        edit(plan)
+        (error,) = hf_publish.local_part_errors(plan, hf_publish.local_plan({"dataset": dataset, "model": model}))
+        assert error.startswith(message)
+        # ...and the offline gate says so. The staged bytes are untouched, so D125's rules pass,
+        # except for the card digest, which D125 already holds in its own words.
+        monkeypatch.setattr(hf_publish, "PLAN_PATH", tmp_path / "plan.json")
+        monkeypatch.setattr(hf_publish, "RENDERED_PATH", tmp_path / "plan.md")
+        hf_publish.write_plan(plan)
+        found = [e for e in hf_publish.check() if "HF-PUBLISH-PLAN" in e]
+        assert f"docs/HF-PUBLISH-PLAN.json: {error}" in found
+>       assert len(found) == (2 if "repo_card_digest" in message else 1)
+E       AssertionError: assert 3 == 1
+E        +  where 3 = len(['docs/HF-PUBLISH-PLAN.json staged dataset `results/judge_error_dependence_posthoc.json` at 0894b31f704a; it has chang...commit the plan', 'docs/HF-PUBLISH-PLAN.json: plan `targets.dataset.staged_configs` is not what this checkout derives'])
+
+tests/test_hf_dry_run.py:186: AssertionError
+_ test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.model.check_errors` is not what this checkout derives] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f52114f0b10>
+dataset = {'CONTRACTS.md': PosixPath('/tmp/pytest-of-ubuntu/pytest-3939/ds0/CONTRACTS.md'), 'MEASUREMENT_CARD.POSTHOC.json': Pos...REMENT_CARD.json'), 'PRE-REGISTRATION.md': PosixPath('/tmp/pytest-of-ubuntu/pytest-3939/ds0/PRE-REGISTRATION.md'), ...}
+model = {'README.md': PosixPath('/tmp/pytest-of-ubuntu/pytest-3939/model0/README.md'), 'rung1_distillation.json': PosixPath('/...g1_distillation.json'), 'rung1_probe.joblib': PosixPath('/tmp/pytest-of-ubuntu/pytest-3939/model0/rung1_probe.joblib')}
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-3939/test_a_plan_whose_derived_valu1')
+edit = <function <lambda> at 0x7f52207e2b60>
+message = 'plan `targets.model.check_errors` is not what this checkout derives'
+
+    @pytest.mark.parametrize(
+        ("edit", "message"),
+        [
+            (lambda p: p["targets"]["dataset"]["staged_configs"]["membership"].update(rows=1), "plan `targets.dataset.staged_configs` is not what this checkout derives"),
+            (lambda p: p["targets"]["model"]["check_errors"].append("x"), "plan `targets.model.check_errors` is not what this checkout derives"),
+            (lambda p: p.update(repo_card_digest="sha256:0"), "plan `repo_card_digest` is sha256:0; this checkout gives "),
+            (lambda p: p["space_build"].update(package_lock_sha256="0"), "plan `package_lock_sha256` is 0; this checkout gives "),
+        ],
+    )
+    def test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused(
+        monkeypatch: pytest.MonkeyPatch, dataset: hf_publish.Tree, model: hf_publish.Tree, tmp_path: Path, edit: Any, message: str
+    ) -> None:
+        plan = json.loads(hf_publish.PLAN_PATH.read_text())
+        edit(plan)
+        (error,) = hf_publish.local_part_errors(plan, hf_publish.local_plan({"dataset": dataset, "model": model}))
+        assert error.startswith(message)
+        # ...and the offline gate says so. The staged bytes are untouched, so D125's rules pass,
+        # except for the card digest, which D125 already holds in its own words.
+        monkeypatch.setattr(hf_publish, "PLAN_PATH", tmp_path / "plan.json")
+        monkeypatch.setattr(hf_publish, "RENDERED_PATH", tmp_path / "plan.md")
+        hf_publish.write_plan(plan)
+        found = [e for e in hf_publish.check() if "HF-PUBLISH-PLAN" in e]
+        assert f"docs/HF-PUBLISH-PLAN.json: {error}" in found
+>       assert len(found) == (2 if "repo_card_digest" in message else 1)
+E       AssertionError: assert 3 == 1
+E        +  where 3 = len(['docs/HF-PUBLISH-PLAN.json staged dataset `results/judge_error_dependence_posthoc.json` at 0894b31f704a; it has chang...and commit the plan', 'docs/HF-PUBLISH-PLAN.json: plan `targets.model.check_errors` is not what this checkout derives'])
+
+tests/test_hf_dry_run.py:186: AssertionError
+_ test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `repo_card_digest` is sha256:0; this checkout gives ] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f52125dd0d0>
+dataset = {'CONTRACTS.md': PosixPath('/tmp/pytest-of-ubuntu/pytest-3939/ds0/CONTRACTS.md'), 'MEASUREMENT_CARD.POSTHOC.json': Pos...REMENT_CARD.json'), 'PRE-REGISTRATION.md': PosixPath('/tmp/pytest-of-ubuntu/pytest-3939/ds0/PRE-REGISTRATION.md'), ...}
+model = {'README.md': PosixPath('/tmp/pytest-of-ubuntu/pytest-3939/model0/README.md'), 'rung1_distillation.json': PosixPath('/...g1_distillation.json'), 'rung1_probe.joblib': PosixPath('/tmp/pytest-of-ubuntu/pytest-3939/model0/rung1_probe.joblib')}
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-3939/test_a_plan_whose_derived_valu2')
+edit = <function <lambda> at 0x7f52207e2c00>
+message = 'plan `repo_card_digest` is sha256:0; this checkout gives '
+
+    @pytest.mark.parametrize(
+        ("edit", "message"),
+        [
+            (lambda p: p["targets"]["dataset"]["staged_configs"]["membership"].update(rows=1), "plan `targets.dataset.staged_configs` is not what this checkout derives"),
+            (lambda p: p["targets"]["model"]["check_errors"].append("x"), "plan `targets.model.check_errors` is not what this checkout derives"),
+            (lambda p: p.update(repo_card_digest="sha256:0"), "plan `repo_card_digest` is sha256:0; this checkout gives "),
+            (lambda p: p["space_build"].update(package_lock_sha256="0"), "plan `package_lock_sha256` is 0; this checkout gives "),
+        ],
+    )
+    def test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused(
+        monkeypatch: pytest.MonkeyPatch, dataset: hf_publish.Tree, model: hf_publish.Tree, tmp_path: Path, edit: Any, message: str
+    ) -> None:
+        plan = json.loads(hf_publish.PLAN_PATH.read_text())
+        edit(plan)
+        (error,) = hf_publish.local_part_errors(plan, hf_publish.local_plan({"dataset": dataset, "model": model}))
+        assert error.startswith(message)
+        # ...and the offline gate says so. The staged bytes are untouched, so D125's rules pass,
+        # except for the card digest, which D125 already holds in its own words.
+        monkeypatch.setattr(hf_publish, "PLAN_PATH", tmp_path / "plan.json")
+        monkeypatch.setattr(hf_publish, "RENDERED_PATH", tmp_path / "plan.md")
+        hf_publish.write_plan(plan)
+        found = [e for e in hf_publish.check() if "HF-PUBLISH-PLAN" in e]
+        assert f"docs/HF-PUBLISH-PLAN.json: {error}" in found
+>       assert len(found) == (2 if "repo_card_digest" in message else 1)
+E       AssertionError: assert 4 == 2
+E        +  where 4 = len(['docs/HF-PUBLISH-PLAN.json was built from the measurement card as it was at 0894b31f704a; its digest has changed sinc...card_digest` is sha256:0; this checkout gives sha256:d36c0ac5d583d26499b9632da89097898356569e30217c9b1e341b026783fe6b'])
+
+tests/test_hf_dry_run.py:186: AssertionError
+_ test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `package_lock_sha256` is 0; this checkout gives ] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f51d00ddc10>
+dataset = {'CONTRACTS.md': PosixPath('/tmp/pytest-of-ubuntu/pytest-3939/ds0/CONTRACTS.md'), 'MEASUREMENT_CARD.POSTHOC.json': Pos...REMENT_CARD.json'), 'PRE-REGISTRATION.md': PosixPath('/tmp/pytest-of-ubuntu/pytest-3939/ds0/PRE-REGISTRATION.md'), ...}
+model = {'README.md': PosixPath('/tmp/pytest-of-ubuntu/pytest-3939/model0/README.md'), 'rung1_distillation.json': PosixPath('/...g1_distillation.json'), 'rung1_probe.joblib': PosixPath('/tmp/pytest-of-ubuntu/pytest-3939/model0/rung1_probe.joblib')}
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-3939/test_a_plan_whose_derived_valu3')
+edit = <function <lambda> at 0x7f52207e2ca0>
+message = 'plan `package_lock_sha256` is 0; this checkout gives '
+
+    @pytest.mark.parametrize(
+        ("edit", "message"),
+        [
+            (lambda p: p["targets"]["dataset"]["staged_configs"]["membership"].update(rows=1), "plan `targets.dataset.staged_configs` is not what this checkout derives"),
+            (lambda p: p["targets"]["model"]["check_errors"].append("x"), "plan `targets.model.check_errors` is not what this checkout derives"),
+            (lambda p: p.update(repo_card_digest="sha256:0"), "plan `repo_card_digest` is sha256:0; this checkout gives "),
+            (lambda p: p["space_build"].update(package_lock_sha256="0"), "plan `package_lock_sha256` is 0; this checkout gives "),
+        ],
+    )
+    def test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused(
+        monkeypatch: pytest.MonkeyPatch, dataset: hf_publish.Tree, model: hf_publish.Tree, tmp_path: Path, edit: Any, message: str
+    ) -> None:
+        plan = json.loads(hf_publish.PLAN_PATH.read_text())
+        edit(plan)
+        (error,) = hf_publish.local_part_errors(plan, hf_publish.local_plan({"dataset": dataset, "model": model}))
+        assert error.startswith(message)
+        # ...and the offline gate says so. The staged bytes are untouched, so D125's rules pass,
+        # except for the card digest, which D125 already holds in its own words.
+        monkeypatch.setattr(hf_publish, "PLAN_PATH", tmp_path / "plan.json")
+        monkeypatch.setattr(hf_publish, "RENDERED_PATH", tmp_path / "plan.md")
+        hf_publish.write_plan(plan)
+        found = [e for e in hf_publish.check() if "HF-PUBLISH-PLAN" in e]
+        assert f"docs/HF-PUBLISH-PLAN.json: {error}" in found
+>       assert len(found) == (2 if "repo_card_digest" in message else 1)
+E       AssertionError: assert 3 == 1
+E        +  where 3 = len(['docs/HF-PUBLISH-PLAN.json staged dataset `results/judge_error_dependence_posthoc.json` at 0894b31f704a; it has chang...plan `package_lock_sha256` is 0; this checkout gives 0c623afdd621e5277040a8ddbd4e191466dffb2851faaf9e85739a174f487679'])
+
+tests/test_hf_dry_run.py:186: AssertionError
+________________ test_offline_gate_passes_on_the_committed_tree ________________
+
+    def test_offline_gate_passes_on_the_committed_tree() -> None:
+>       assert hf_publish.check() == []
+E       AssertionError: assert ['docs/HF-PUB...mit the plan'] == []
+E         
+E         Left contains 2 more items, first extra item: 'docs/HF-PUBLISH-PLAN.json staged dataset `results/judge_error_dependence_posthoc.json` at 0894b31f704a; it has changed since: run `make space` and `make hf-plan` on the committed tree and commit the plan'
+E         Use -v to get more diff
+
+tests/test_hf_publish.py:223: AssertionError
+__ test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes ___
+
+    def test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes() -> None:
+        assert (_REPO / hwf.REPORT_MD).read_text() == hwf.render(_record())
+>       assert hwf.check(_REPO) == 0
+E       AssertionError: assert 1 == 0
+E        +  where 1 = <function check at 0x7f522072cea0>(PosixPath('/home/ubuntu/repos/w8-shared-work/vernier-integrator'))
+E        +    where <function check at 0x7f522072cea0> = hwf.check
+
+tests/test_history_waiver_followup.py:219: AssertionError
+----------------------------- Captured stderr call -----------------------------
+history-waiver-followup: removal rehearsal: it appended D162, and the next free entry in docs/DECISIONS.md is now D170; run `make waiver-followup-rehearse`
+_ test_the_committed_record_names_the_next_free_entry_and_commits_in_this_history _
+
+    def test_the_committed_record_names_the_next_free_entry_and_commits_in_this_history() -> None:
+        record = _record()
+        if not secret_scan.HISTORY_WAIVERS:
+            pytest.skip("the waiver is removed: the record is what was observed before it")
+        rehearsal = record["removal_rehearsal"]
+        if rehearsal:
+            expected = f"D{hwc._next_decision((_REPO / hwc.DECISIONS_DOC).read_text()):03d}"
+>           assert hwf.rehearsed_entry(rehearsal) == [expected], "run `make waiver-followup-rehearse`"
+E           AssertionError: run `make waiver-followup-rehearse`
+E           assert ['D162'] == ['D170']
+E             
+E             At index 0 diff: 'D162' != 'D170'
+E             Use -v to get more diff
+
+tests/test_history_waiver_followup.py:397: AssertionError
+_______________ test_the_committed_snapshots_describe_this_tree ________________
+
+    def test_the_committed_snapshots_describe_this_tree() -> None:
+>       assert sf.availability_errors() == []
+E       AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+E         
+E         Left contains one more item: 'docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at 6ca4220a393e; the file has changed since: run `make availability` on the committed tree and commit the snapshot'
+E         Use -v to get more diff
+
+tests/test_snapshot_freshness.py:113: AssertionError
+____ test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages _____
+
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-3939/test_the_committed_plan_staged0')
+
+    def test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages(tmp_path: Path) -> None:
+        trees = {"dataset": hf_publish.stage_dataset(tmp_path / "ds"), "model": hf_publish.stage_model(tmp_path / "m")}
+        staged = {n: {p: e["sha256"] for p, e in hf_publish.manifest(t).items()} for n, t in trees.items()}
+>       assert sf.plan_errors(_ROOT, None, staged) == []
+E       AssertionError: assert ['docs/HF-PUB...mit the plan'] == []
+E         
+E         Left contains 2 more items, first extra item: 'docs/HF-PUBLISH-PLAN.json staged dataset `results/judge_error_dependence_posthoc.json` at 0894b31f704a; it has changed since: run `make space` and `make hf-plan` on the committed tree and commit the plan'
+E         Use -v to get more diff
+
+tests/test_snapshot_freshness.py:121: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_check_release_metadata.py::test_repository_passes - Asserti...
+FAILED tests/test_check_release_metadata.py::test_scratch_copy_passes - Asser...
+FAILED tests/test_hf_dry_run.py::test_the_committed_plans_derived_half_is_what_this_checkout_derives
+FAILED tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.dataset.staged_configs` is not what this checkout derives]
+FAILED tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.model.check_errors` is not what this checkout derives]
+FAILED tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `repo_card_digest` is sha256:0; this checkout gives ]
+FAILED tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `package_lock_sha256` is 0; this checkout gives ]
+FAILED tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree
+FAILED tests/test_history_waiver_followup.py::test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes
+FAILED tests/test_history_waiver_followup.py::test_the_committed_record_names_the_next_free_entry_and_commits_in_this_history
+FAILED tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree
+FAILED tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages
+12 failed, 2174 passed, 5 skipped in 1392.03s (0:23:12)
+
+real	23m13.796s
+user	20m22.577s
+sys	1m10.982s
+rc=1

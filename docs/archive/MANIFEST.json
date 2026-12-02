@@ -592,6 +592,125 @@
     },
     {
       "archived": {
+        "at_commit": "6840bd37b17856b80acb9e2a54101e010173158f",
+        "utc": "2026-12-02T12:59:56Z"
+      },
+      "bytes": 7882,
+      "cited_as": ".git/w8-scratch/rehearsal-1-does-not-hold/",
+      "cited_by": "docs/archive/objects/7878119dec0a7eab7726197b6518800be80f5643ee3b0c067fa1ab798703b9fe.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/ea349cd1a135eb93e72b3be18554acd926146649801a5e661a8f37ead256af49.json",
+      "sha256": "ea349cd1a135eb93e72b3be18554acd926146649801a5e661a8f37ead256af49",
+      "source": {
+        "file_name": "HISTORY-WAIVER-FOLLOWUP.json",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "HISTORY-WAIVER-FOLLOWUP.json, cited by the wave 8 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "6840bd37b17856b80acb9e2a54101e010173158f",
+        "utc": "2026-12-02T12:59:56Z"
+      },
+      "bytes": 9172,
+      "cited_as": ".git/w8-scratch/rehearsal-1-does-not-hold/",
+      "cited_by": "docs/archive/objects/7878119dec0a7eab7726197b6518800be80f5643ee3b0c067fa1ab798703b9fe.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/3cfff4973d4aa0b80b11ff19ab32967d4a1dd2bb802a693b893a69a872766527.md",
+      "sha256": "3cfff4973d4aa0b80b11ff19ab32967d4a1dd2bb802a693b893a69a872766527",
+      "source": {
+        "file_name": "HISTORY-WAIVER-FOLLOWUP.md",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "HISTORY-WAIVER-FOLLOWUP.md, cited by the wave 8 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "6840bd37b17856b80acb9e2a54101e010173158f",
+        "utc": "2026-12-02T12:59:55Z"
+      },
+      "bytes": 187,
+      "cited_as": "fuzz-check.log",
+      "cited_by": "docs/archive/objects/a5ac974c0e1a52b1047d98aa2839da1aeacca6b76fc28f9e56d75864ba387893.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/b95a5ecef1d7a7ddb5e04b179697f8e4782091582adec946952b424c585e0f24.log",
+      "sha256": "b95a5ecef1d7a7ddb5e04b179697f8e4782091582adec946952b424c585e0f24",
+      "source": {
+        "file_name": "fuzz-check.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "fuzz-check.log, cited by the wave 8 independent verifier report"
+    },
+    {
+      "archived": {
+        "at_commit": "6840bd37b17856b80acb9e2a54101e010173158f",
+        "utc": "2026-12-02T12:59:57Z"
+      },
+      "bytes": 326,
+      "cited_as": ".git/w8-scratch/rehearsal-1-does-not-hold/",
+      "cited_by": "docs/archive/objects/7878119dec0a7eab7726197b6518800be80f5643ee3b0c067fa1ab798703b9fe.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/9d571c6bdd9244763d3905f1bc4c64a156e2c781052b41f50d81daeaab2a2a51.json",
+      "sha256": "9d571c6bdd9244763d3905f1bc4c64a156e2c781052b41f50d81daeaab2a2a51",
+      "source": {
+        "file_name": "journal.json",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "journal.json, cited by the wave 8 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "6840bd37b17856b80acb9e2a54101e010173158f",
+        "utc": "2026-12-02T12:59:56Z"
+      },
+      "bytes": 23372,
+      "cited_as": "pytest-full-1.log",
+      "cited_by": "docs/archive/objects/7878119dec0a7eab7726197b6518800be80f5643ee3b0c067fa1ab798703b9fe.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/4a9f24a50749f20ce1a73c03e6bad875c0693126bd737a89780ffcb0223e5117.log",
+      "sha256": "4a9f24a50749f20ce1a73c03e6bad875c0693126bd737a89780ffcb0223e5117",
+      "source": {
+        "file_name": "pytest-full-1.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "pytest-full-1.log, cited by the wave 8 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "6840bd37b17856b80acb9e2a54101e010173158f",
+        "utc": "2026-12-02T12:59:56Z"
+      },
+      "bytes": 24333,
+      "cited_as": ".git/w8-scratch/validate-final-1.log",
+      "cited_by": "docs/archive/objects/7878119dec0a7eab7726197b6518800be80f5643ee3b0c067fa1ab798703b9fe.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/514e0c892cb8aa4a7f0f2b7b10b0c68f885eb1b76a82063f94e9b1f34a20510f.log",
+      "sha256": "514e0c892cb8aa4a7f0f2b7b10b0c68f885eb1b76a82063f94e9b1f34a20510f",
+      "source": {
+        "file_name": "validate-final-1.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "validate-final-1.log, cited by the wave 8 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "6840bd37b17856b80acb9e2a54101e010173158f",
+        "utc": "2026-12-02T12:59:55Z"
+      },
+      "bytes": 24220,
+      "cited_as": "validate.log",
+      "cited_by": "docs/archive/objects/a5ac974c0e1a52b1047d98aa2839da1aeacca6b76fc28f9e56d75864ba387893.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/4e586c871cfafd3721774acb85f9eb7d4bbee39f97ee3d0f6d481cd6940b2d48.log",
+      "sha256": "4e586c871cfafd3721774acb85f9eb7d4bbee39f97ee3d0f6d481cd6940b2d48",
+      "source": {
+        "file_name": "validate.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "validate.log, cited by the wave 8 independent verifier report"
+    },
+    {
+      "archived": {
         "at_commit": "fdcdbc8366c04e8bf7588632831a3e9494dc8b32",
         "utc": "2026-12-01T10:44:00Z"
       },

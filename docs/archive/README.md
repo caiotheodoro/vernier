@@ -51,6 +51,23 @@ Closed says the record is complete; how the run ended is in its own column.
 - **wave 8 independent verifier report**, [`a5ac974c0e1a`](objects/a5ac974c0e1a52b1047d98aa2839da1aeacca6b76fc28f9e56d75864ba387893.md): SHA-256 `a5ac974c0e1a52b1047d98aa2839da1aeacca6b76fc28f9e56d75864ba387893`, source file name `vernier-verifier.md`, written outside the repository, about the commit named; not generated from the tree and held to nothing in it. It names 3 workflow run(s); 3 have an observation below.
 - **wave 8 integration report**, [`7878119dec0a`](objects/7878119dec0a7eab7726197b6518800be80f5643ee3b0c067fa1ab798703b9fe.md): SHA-256 `7878119dec0a7eab7726197b6518800be80f5643ee3b0c067fa1ab798703b9fe`, source file name `vernier-integration.md`, written outside the repository, about the commit named; not generated from the tree and held to nothing in it. It names 2 workflow run(s); 2 have an observation below.
 
+## Files a report cites, as found on the machine that wrote it
+
+Each was copied byte for byte from the work directory of the report's author, under the name the
+report gives it, when it was archived: after the report was written. The object is what the file held
+then. That the author read these bytes is not shown; that the report has the words in the second
+column on one line is held by the gate.
+
+| Cited by | As (the report's words) | Line | File name | Object | Bytes | Archived (UTC) |
+|---|---|---|---|---|---|---|
+| wave 8 integration report [`7878119dec0a`](objects/7878119dec0a7eab7726197b6518800be80f5643ee3b0c067fa1ab798703b9fe.md) | `.git/w8-scratch/rehearsal-1-does-not-hold/` | 51 | `HISTORY-WAIVER-FOLLOWUP.json` | [`ea349cd1a135`](objects/ea349cd1a135eb93e72b3be18554acd926146649801a5e661a8f37ead256af49.json) | 7882 | 2026-12-02T12:59:56Z |
+| wave 8 integration report [`7878119dec0a`](objects/7878119dec0a7eab7726197b6518800be80f5643ee3b0c067fa1ab798703b9fe.md) | `.git/w8-scratch/rehearsal-1-does-not-hold/` | 51 | `HISTORY-WAIVER-FOLLOWUP.md` | [`3cfff4973d4a`](objects/3cfff4973d4aa0b80b11ff19ab32967d4a1dd2bb802a693b893a69a872766527.md) | 9172 | 2026-12-02T12:59:56Z |
+| wave 8 integration report [`7878119dec0a`](objects/7878119dec0a7eab7726197b6518800be80f5643ee3b0c067fa1ab798703b9fe.md) | `.git/w8-scratch/rehearsal-1-does-not-hold/` | 51 | `journal.json` | [`9d571c6bdd92`](objects/9d571c6bdd9244763d3905f1bc4c64a156e2c781052b41f50d81daeaab2a2a51.json) | 326 | 2026-12-02T12:59:57Z |
+| wave 8 integration report [`7878119dec0a`](objects/7878119dec0a7eab7726197b6518800be80f5643ee3b0c067fa1ab798703b9fe.md) | `.git/w8-scratch/validate-final-1.log` | 59 | `validate-final-1.log` | [`514e0c892cb8`](objects/514e0c892cb8aa4a7f0f2b7b10b0c68f885eb1b76a82063f94e9b1f34a20510f.log) | 24333 | 2026-12-02T12:59:56Z |
+| wave 8 integration report [`7878119dec0a`](objects/7878119dec0a7eab7726197b6518800be80f5643ee3b0c067fa1ab798703b9fe.md) | `pytest-full-1.log` | 72 | `pytest-full-1.log` | [`4a9f24a50749`](objects/4a9f24a50749f20ce1a73c03e6bad875c0693126bd737a89780ffcb0223e5117.log) | 23372 | 2026-12-02T12:59:56Z |
+| wave 8 independent verifier report [`a5ac974c0e1a`](objects/a5ac974c0e1a52b1047d98aa2839da1aeacca6b76fc28f9e56d75864ba387893.md) | `fuzz-check.log` | 9 | `fuzz-check.log` | [`b95a5ecef1d7`](objects/b95a5ecef1d7a7ddb5e04b179697f8e4782091582adec946952b424c585e0f24.log) | 187 | 2026-12-02T12:59:55Z |
+| wave 8 independent verifier report [`a5ac974c0e1a`](objects/a5ac974c0e1a52b1047d98aa2839da1aeacca6b76fc28f9e56d75864ba387893.md) | `validate.log` | 9 | `validate.log` | [`4e586c871cfa`](objects/4e586c871cfafd3721774acb85f9eb7d4bbee39f97ee3d0f6d481cd6940b2d48.log) | 24220 | 2026-12-02T12:59:55Z |
+
 ## Runs, as GitHub reported them once finished
 
 One object per run: the run, its jobs and steps, and its artifacts' names and digests, as the API

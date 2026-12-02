@@ -1,0 +1,6 @@
+fuzz-registered-boundaries: 1004 mutants, 859 refused, 145 survivors; 54 controls, 0 refused; every survivor is accepted with its reason.
+
+real	0m47.739s
+user	0m43.709s
+sys	0m4.027s
+rc=0

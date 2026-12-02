@@ -1,0 +1,12 @@
+[
+ {
+  "step": "post-delete-rehearsal",
+  "command": "make waiver-followup-rehearse",
+  "head": "da769a1f179ce40e3653368a972a710b814906fe",
+  "started_at": "2026-12-02T09:26:09Z",
+  "pid": 4151088,
+  "log": ".tmp/waiver-rehearsal-chain/000-post-delete-rehearsal.log",
+  "exit": 2,
+  "finished_at": "2026-12-02T09:58:59Z"
+ }
+]
