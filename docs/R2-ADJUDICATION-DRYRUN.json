@@ -1,0 +1,195 @@
+{
+  "placeholder": {
+    "adjudication_manifest": "a stand-in: the first 6 records of V2-R2-153 by frame id; no pair of raters disagreed on anything to produce it",
+    "first_rater_labels_read": 0,
+    "judge_outputs_read": 0,
+    "keystrokes_per_frame": "the same five for every frame, so the two placeholder raters differ on no frame",
+    "placeholder_records_typed": 433,
+    "rater_ids": [
+      "sim-r1",
+      "sim-r2",
+      "adjudication"
+    ]
+  },
+  "repository_label_store_rater_directories": [
+    "caio"
+  ],
+  "schema": "vernier.r2_adjudication_dryrun/1",
+  "steps": [
+    {
+      "expected": "exit 0, exit 0",
+      "observed": "exit 0, exit 0",
+      "scenario": "C1-B extension stage",
+      "status": "as_expected",
+      "step": "both placeholder raters type every frame of V2-R2-153; data/labels/sim-r2/primary.json gets a lock line"
+    },
+    {
+      "expected": "C1 applies, C2 does not",
+      "observed": "C1 applies, C2 does not",
+      "scenario": "C1-B extension stage",
+      "status": "as_expected",
+      "step": "make r2-stage-packet RATER=sim-r2 MANIFEST=V2-EXTRA-117"
+    },
+    {
+      "expected": "stands; failed: none; options reversed: none",
+      "observed": "stands; failed: none; options reversed: none",
+      "scenario": "C1-B extension stage",
+      "status": "as_expected",
+      "step": "make r2-stage-chain before the first label"
+    },
+    {
+      "expected": "fails: complete",
+      "observed": "fails: complete",
+      "scenario": "C1-B extension stage",
+      "status": "as_expected",
+      "step": "after a first session of 40: make r2-import-check COMPLETE=1"
+    },
+    {
+      "expected": "stands; failed: none; options reversed: none",
+      "observed": "stands; failed: none; options reversed: none",
+      "scenario": "C1-B extension stage",
+      "status": "as_expected",
+      "step": "make r2-stage-chain mid-stage, no report saved"
+    },
+    {
+      "expected": "ok",
+      "observed": "ok",
+      "scenario": "C1-B extension stage",
+      "status": "as_expected",
+      "step": "after the last session: make r2-import-check COMPLETE=1 OUT=import.json"
+    },
+    {
+      "expected": "stands; failed: none; options reversed: none",
+      "observed": "stands; failed: none; options reversed: none",
+      "scenario": "C1-B extension stage",
+      "status": "as_expected",
+      "step": "make r2-stage-chain before the lock line is replaced"
+    },
+    {
+      "expected": "sealed_at_packet, 153, 270",
+      "observed": "sealed_at_packet, 153, 270",
+      "scenario": "C1-B extension stage",
+      "status": "as_expected",
+      "step": "the lock still names the digest sealed at the packet; records went from 153 to 270"
+    },
+    {
+      "expected": "stands; failed: none; options reversed: none",
+      "observed": "stands; failed: none; options reversed: none",
+      "scenario": "C1-B extension stage",
+      "status": "as_expected",
+      "step": "the owner replaces the lock line; make r2-stage-chain again"
+    },
+    {
+      "expected": "resealed_to_the_file_now",
+      "observed": "resealed_to_the_file_now",
+      "scenario": "C1-B extension stage",
+      "status": "as_expected",
+      "step": "the lock now names the file as it is"
+    },
+    {
+      "expected": "refused: manifest_sealed",
+      "observed": "refused: manifest_sealed",
+      "scenario": "C2-B consensus stage",
+      "status": "as_expected",
+      "step": "make r2-adjudication-packet before the manifest has its lock line"
+    },
+    {
+      "expected": "refused",
+      "observed": "refused",
+      "scenario": "C2-B consensus stage",
+      "status": "as_expected",
+      "step": "make r2-adjudication-packet C2=C2-C, an option that is not implemented"
+    },
+    {
+      "expected": "issued, every check passing, C2 applies",
+      "observed": "issued, every check passing, C2 applies",
+      "scenario": "C2-B consensus stage",
+      "status": "as_expected",
+      "step": "make r2-adjudication-packet R1=sim-r1 R2=sim-r2 C2=C2-B"
+    },
+    {
+      "expected": "ok",
+      "observed": "ok",
+      "scenario": "C2-B consensus stage",
+      "status": "as_expected",
+      "step": "the consensus pass, then make r2-import-check COMPLETE=1 OUT=import.json"
+    },
+    {
+      "expected": "stands; failed: none; options reversed: none",
+      "observed": "stands; failed: none; options reversed: none",
+      "scenario": "C2-B consensus stage",
+      "status": "as_expected",
+      "step": "make r2-stage-chain"
+    },
+    {
+      "expected": "reversed; failed: grew_only,report_reproduces; options reversed: C1-B",
+      "observed": "reversed; failed: grew_only,report_reproduces; options reversed: C1-B",
+      "scenario": "reversal",
+      "status": "as_expected",
+      "step": "C1-B: a record sealed at the packet is changed"
+    },
+    {
+      "expected": "reversed; failed: added_records,added_records_attested,lock_line_is_a_known_digest,report_reproduces; options reversed: C1-B",
+      "observed": "reversed; failed: added_records,added_records_attested,lock_line_is_a_known_digest,report_reproduces; options reversed: C1-B",
+      "scenario": "reversal",
+      "status": "as_expected",
+      "step": "C1-B: a record is appended without the labelling CLI"
+    },
+    {
+      "expected": "reversed; failed: log_extends_packet,report_reproduces; options reversed: C1-B",
+      "observed": "reversed; failed: log_extends_packet,report_reproduces; options reversed: C1-B",
+      "scenario": "reversal",
+      "status": "as_expected",
+      "step": "C1-B: an event is cut from the audit log"
+    },
+    {
+      "expected": "reversed; failed: lock_line_is_a_known_digest; options reversed: C1-B",
+      "observed": "reversed; failed: lock_line_is_a_known_digest; options reversed: C1-B",
+      "scenario": "reversal",
+      "status": "as_expected",
+      "step": "C1-B: the lock line is replaced with a digest of something else"
+    },
+    {
+      "expected": "reversed; failed: added_records,added_records_attested,report_reproduces,seeded_order; options reversed: C2-B",
+      "observed": "reversed; failed: added_records,added_records_attested,report_reproduces,seeded_order; options reversed: C2-B",
+      "scenario": "reversal",
+      "status": "as_expected",
+      "step": "C2-B: two consensus records change places"
+    },
+    {
+      "expected": "reversed; failed: raters_as_identified; options reversed: C2-B",
+      "observed": "reversed; failed: raters_as_identified; options reversed: C2-B",
+      "scenario": "reversal",
+      "status": "as_expected",
+      "step": "C2-B: a rater's pass file changes after the frames were identified"
+    },
+    {
+      "expected": "void; failed: inputs_unchanged; options reversed: none",
+      "observed": "void; failed: inputs_unchanged; options reversed: none",
+      "scenario": "reversal",
+      "status": "as_expected",
+      "step": "C2-B: the adjudication manifest loses a frame"
+    },
+    {
+      "expected": "reversed; failed: added_records,added_records_attested,report_reproduces,seeded_order; options reversed: none",
+      "observed": "reversed; failed: added_records,added_records_attested,report_reproduces,seeded_order; options reversed: none",
+      "scenario": "reversal",
+      "status": "as_expected",
+      "step": "C2-A declared instead: the same swap reverses no declared option"
+    },
+    {
+      "expected": "unfinished; failed: complete; options reversed: none",
+      "observed": "unfinished; failed: complete; options reversed: none",
+      "scenario": "reversal",
+      "status": "as_expected",
+      "step": "C2-B: the pass stops 2 frames short and a report is saved"
+    }
+  ],
+  "summary": {
+    "as_expected": 24,
+    "differs": 0,
+    "steps": 24
+  },
+  "what": "the owner's order of work for C1-B and C2-B and each reversal, executed in a scratch directory by the labelling CLI with a stub typing fixed placeholder answers under made-up rater ids. No person answered; a placeholder record is not a label; nothing here is a result, and nothing was decided",
+  "written_by": "scripts/r2_adjudication.py dry-run"
+}

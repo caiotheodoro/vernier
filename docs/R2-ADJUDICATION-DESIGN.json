@@ -1,0 +1,1250 @@
+{
+  "decides": "nothing",
+  "r2_g1_design": {
+    "bar": "AC1 >= 0.70 on the point estimate, on ternary hand count and on manipulation, over all frames of V2-R2-153 (docs/PREREG-V2.md, R2-G1)",
+    "both_tasks": "the gate needs both; with p and r the two tasks' probabilities, P(both) lies between max(0, p + r - 1) and min(p, r), whatever links the tasks. No joint model is assumed here",
+    "consensus_workload": {
+      "at_the_largest_grid_shares_where_each_task_meets_the_bar_with_probability_0.95": {
+        "active_manipulation": 12,
+        "ternary_hand_count": 16
+      },
+      "by_equal_share_on_both_tasks": [
+        {
+          "expected_frames_between": [
+            7.6,
+            15.3
+          ],
+          "share_percent": 5
+        },
+        {
+          "expected_frames_between": [
+            15.3,
+            30.6
+          ],
+          "share_percent": 10
+        },
+        {
+          "expected_frames_between": [
+            23.0,
+            45.9
+          ],
+          "share_percent": 15
+        },
+        {
+          "expected_frames_between": [
+            30.6,
+            61.2
+          ],
+          "share_percent": 20
+        },
+        {
+          "expected_frames_between": [
+            38.2,
+            76.5
+          ],
+          "share_percent": 25
+        },
+        {
+          "expected_frames_between": [
+            45.9,
+            91.8
+          ],
+          "share_percent": 30
+        }
+      ],
+      "expected_frames_to_adjudicate_between": [
+        24.5,
+        42.8
+      ],
+      "n": 153
+    },
+    "curves": {
+      "active_manipulation": {
+        "only_first_rater_no_differs": [
+          {
+            "expected_share_differing_percent": 0,
+            "p_bar_met": 1.0
+          },
+          {
+            "expected_share_differing_percent": 2,
+            "p_bar_met": 1.0
+          },
+          {
+            "expected_share_differing_percent": 4,
+            "p_bar_met": 1.0
+          },
+          {
+            "expected_share_differing_percent": 6,
+            "p_bar_met": 1.0
+          },
+          {
+            "expected_share_differing_percent": 8,
+            "p_bar_met": 1.0
+          },
+          {
+            "expected_share_differing_percent": 10,
+            "p_bar_met": 1.0
+          },
+          {
+            "expected_share_differing_percent": 12,
+            "p_bar_met": 1.0
+          },
+          {
+            "expected_share_differing_percent": 14,
+            "p_bar_met": 1.0
+          },
+          {
+            "expected_share_differing_percent": 16,
+            "p_bar_met": 1.0
+          },
+          {
+            "expected_share_differing_percent": 18,
+            "p_bar_met": 1.0
+          },
+          {
+            "expected_share_differing_percent": 20,
+            "p_bar_met": 1.0
+          },
+          {
+            "expected_share_differing_percent": 22,
+            "p_bar_met": null,
+            "why_absent": "the rate exceeds one on the frames that can differ"
+          },
+          {
+            "expected_share_differing_percent": 24,
+            "p_bar_met": null,
+            "why_absent": "the rate exceeds one on the frames that can differ"
+          },
+          {
+            "expected_share_differing_percent": 26,
+            "p_bar_met": null,
+            "why_absent": "the rate exceeds one on the frames that can differ"
+          },
+          {
+            "expected_share_differing_percent": 28,
+            "p_bar_met": null,
+            "why_absent": "the rate exceeds one on the frames that can differ"
+          },
+          {
+            "expected_share_differing_percent": 30,
+            "p_bar_met": null,
+            "why_absent": "the rate exceeds one on the frames that can differ"
+          },
+          {
+            "expected_share_differing_percent": 32,
+            "p_bar_met": null,
+            "why_absent": "the rate exceeds one on the frames that can differ"
+          },
+          {
+            "expected_share_differing_percent": 34,
+            "p_bar_met": null,
+            "why_absent": "the rate exceeds one on the frames that can differ"
+          },
+          {
+            "expected_share_differing_percent": 36,
+            "p_bar_met": null,
+            "why_absent": "the rate exceeds one on the frames that can differ"
+          },
+          {
+            "expected_share_differing_percent": 38,
+            "p_bar_met": null,
+            "why_absent": "the rate exceeds one on the frames that can differ"
+          },
+          {
+            "expected_share_differing_percent": 40,
+            "p_bar_met": null,
+            "why_absent": "the rate exceeds one on the frames that can differ"
+          }
+        ],
+        "only_first_rater_yes_differs": [
+          {
+            "expected_share_differing_percent": 0,
+            "p_bar_met": 1.0
+          },
+          {
+            "expected_share_differing_percent": 2,
+            "p_bar_met": 1.0
+          },
+          {
+            "expected_share_differing_percent": 4,
+            "p_bar_met": 1.0
+          },
+          {
+            "expected_share_differing_percent": 6,
+            "p_bar_met": 1.0
+          },
+          {
+            "expected_share_differing_percent": 8,
+            "p_bar_met": 0.999935
+          },
+          {
+            "expected_share_differing_percent": 10,
+            "p_bar_met": 0.997816
+          },
+          {
+            "expected_share_differing_percent": 12,
+            "p_bar_met": 0.976492
+          },
+          {
+            "expected_share_differing_percent": 14,
+            "p_bar_met": 0.885199
+          },
+          {
+            "expected_share_differing_percent": 16,
+            "p_bar_met": 0.68262
+          },
+          {
+            "expected_share_differing_percent": 18,
+            "p_bar_met": 0.418062
+          },
+          {
+            "expected_share_differing_percent": 20,
+            "p_bar_met": 0.1965
+          },
+          {
+            "expected_share_differing_percent": 22,
+            "p_bar_met": 0.070199
+          },
+          {
+            "expected_share_differing_percent": 24,
+            "p_bar_met": 0.019092
+          },
+          {
+            "expected_share_differing_percent": 26,
+            "p_bar_met": 0.003973
+          },
+          {
+            "expected_share_differing_percent": 28,
+            "p_bar_met": 0.000635
+          },
+          {
+            "expected_share_differing_percent": 30,
+            "p_bar_met": 7.8e-05
+          },
+          {
+            "expected_share_differing_percent": 32,
+            "p_bar_met": 7e-06
+          },
+          {
+            "expected_share_differing_percent": 34,
+            "p_bar_met": 1e-06
+          },
+          {
+            "expected_share_differing_percent": 36,
+            "p_bar_met": 0.0
+          },
+          {
+            "expected_share_differing_percent": 38,
+            "p_bar_met": 0.0
+          },
+          {
+            "expected_share_differing_percent": 40,
+            "p_bar_met": 0.0
+          }
+        ],
+        "symmetric": [
+          {
+            "expected_share_differing_percent": 0,
+            "p_bar_met": 1.0
+          },
+          {
+            "expected_share_differing_percent": 2,
+            "p_bar_met": 1.0
+          },
+          {
+            "expected_share_differing_percent": 4,
+            "p_bar_met": 1.0
+          },
+          {
+            "expected_share_differing_percent": 6,
+            "p_bar_met": 1.0
+          },
+          {
+            "expected_share_differing_percent": 8,
+            "p_bar_met": 0.999975
+          },
+          {
+            "expected_share_differing_percent": 10,
+            "p_bar_met": 0.998981
+          },
+          {
+            "expected_share_differing_percent": 12,
+            "p_bar_met": 0.987231
+          },
+          {
+            "expected_share_differing_percent": 14,
+            "p_bar_met": 0.928336
+          },
+          {
+            "expected_share_differing_percent": 16,
+            "p_bar_met": 0.774804
+          },
+          {
+            "expected_share_differing_percent": 18,
+            "p_bar_met": 0.537061
+          },
+          {
+            "expected_share_differing_percent": 20,
+            "p_bar_met": 0.297548
+          },
+          {
+            "expected_share_differing_percent": 22,
+            "p_bar_met": 0.130098
+          },
+          {
+            "expected_share_differing_percent": 24,
+            "p_bar_met": 0.04496
+          },
+          {
+            "expected_share_differing_percent": 26,
+            "p_bar_met": 0.01237
+          },
+          {
+            "expected_share_differing_percent": 28,
+            "p_bar_met": 0.002733
+          },
+          {
+            "expected_share_differing_percent": 30,
+            "p_bar_met": 0.000489
+          },
+          {
+            "expected_share_differing_percent": 32,
+            "p_bar_met": 7.1e-05
+          },
+          {
+            "expected_share_differing_percent": 34,
+            "p_bar_met": 8e-06
+          },
+          {
+            "expected_share_differing_percent": 36,
+            "p_bar_met": 1e-06
+          },
+          {
+            "expected_share_differing_percent": 38,
+            "p_bar_met": 0.0
+          },
+          {
+            "expected_share_differing_percent": 40,
+            "p_bar_met": 0.0
+          }
+        ]
+      },
+      "ternary_hand_count": {
+        "adjacent": [
+          {
+            "ac1_5th_50th_95th": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "expected_share_differing_percent": 0,
+            "p_bar_met": 1.0,
+            "simulations": 4000,
+            "simulations_bar_met": 4000
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.9457,
+              0.973,
+              0.991
+            ],
+            "expected_share_differing_percent": 2,
+            "p_bar_met": 1.0,
+            "simulations": 4000,
+            "simulations_bar_met": 4000
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.909,
+              0.9458,
+              0.982
+            ],
+            "expected_share_differing_percent": 4,
+            "p_bar_met": 1.0,
+            "simulations": 4000,
+            "simulations_bar_met": 4000
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.8725,
+              0.9185,
+              0.9551
+            ],
+            "expected_share_differing_percent": 6,
+            "p_bar_met": 1.0,
+            "simulations": 4000,
+            "simulations_bar_met": 4000
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.8361,
+              0.8911,
+              0.9368
+            ],
+            "expected_share_differing_percent": 8,
+            "p_bar_met": 1.0,
+            "simulations": 4000,
+            "simulations_bar_met": 4000
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.7991,
+              0.8634,
+              0.9105
+            ],
+            "expected_share_differing_percent": 10,
+            "p_bar_met": 1.0,
+            "simulations": 4000,
+            "simulations_bar_met": 4000
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.7698,
+              0.835,
+              0.8911
+            ],
+            "expected_share_differing_percent": 12,
+            "p_bar_met": 0.999,
+            "simulations": 4000,
+            "simulations_bar_met": 3996
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.742,
+              0.8077,
+              0.865
+            ],
+            "expected_share_differing_percent": 14,
+            "p_bar_met": 0.993,
+            "simulations": 4000,
+            "simulations_bar_met": 3972
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.705,
+              0.7786,
+              0.8447
+            ],
+            "expected_share_differing_percent": 16,
+            "p_bar_met": 0.9578,
+            "simulations": 4000,
+            "simulations_bar_met": 3831
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.6761,
+              0.7455,
+              0.8177
+            ],
+            "expected_share_differing_percent": 18,
+            "p_bar_met": 0.8498,
+            "simulations": 4000,
+            "simulations_bar_met": 3399
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.641,
+              0.7227,
+              0.791
+            ],
+            "expected_share_differing_percent": 20,
+            "p_bar_met": 0.6698,
+            "simulations": 4000,
+            "simulations_bar_met": 2679
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.6087,
+              0.6897,
+              0.7693
+            ],
+            "expected_share_differing_percent": 22,
+            "p_bar_met": 0.421,
+            "simulations": 4000,
+            "simulations_bar_met": 1684
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.5755,
+              0.6626,
+              0.7428
+            ],
+            "expected_share_differing_percent": 24,
+            "p_bar_met": 0.2208,
+            "simulations": 4000,
+            "simulations_bar_met": 883
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.5471,
+              0.6303,
+              0.714
+            ],
+            "expected_share_differing_percent": 26,
+            "p_bar_met": 0.083,
+            "simulations": 4000,
+            "simulations_bar_met": 332
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.5146,
+              0.6029,
+              0.6869
+            ],
+            "expected_share_differing_percent": 28,
+            "p_bar_met": 0.026,
+            "simulations": 4000,
+            "simulations_bar_met": 104
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.4802,
+              0.5737,
+              0.6599
+            ],
+            "expected_share_differing_percent": 30,
+            "p_bar_met": 0.007,
+            "simulations": 4000,
+            "simulations_bar_met": 28
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.4568,
+              0.5454,
+              0.6314
+            ],
+            "expected_share_differing_percent": 32,
+            "p_bar_met": 0.0008,
+            "simulations": 4000,
+            "simulations_bar_met": 3
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.4228,
+              0.5171,
+              0.6095
+            ],
+            "expected_share_differing_percent": 34,
+            "p_bar_met": 0.0,
+            "simulations": 4000,
+            "simulations_bar_met": 0
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.3925,
+              0.4879,
+              0.5803
+            ],
+            "expected_share_differing_percent": 36,
+            "p_bar_met": 0.0,
+            "simulations": 4000,
+            "simulations_bar_met": 0
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.3653,
+              0.459,
+              0.5515
+            ],
+            "expected_share_differing_percent": 38,
+            "p_bar_met": 0.0,
+            "simulations": 4000,
+            "simulations_bar_met": 0
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.3333,
+              0.4291,
+              0.5244
+            ],
+            "expected_share_differing_percent": 40,
+            "p_bar_met": 0.0,
+            "simulations": 4000,
+            "simulations_bar_met": 0
+          }
+        ],
+        "uniform": [
+          {
+            "ac1_5th_50th_95th": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "expected_share_differing_percent": 0,
+            "p_bar_met": 1.0,
+            "simulations": 4000,
+            "simulations_bar_met": 4000
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.9457,
+              0.973,
+              0.991
+            ],
+            "expected_share_differing_percent": 2,
+            "p_bar_met": 1.0,
+            "simulations": 4000,
+            "simulations_bar_met": 4000
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.9087,
+              0.9459,
+              0.982
+            ],
+            "expected_share_differing_percent": 4,
+            "p_bar_met": 1.0,
+            "simulations": 4000,
+            "simulations_bar_met": 4000
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.8722,
+              0.9185,
+              0.9638
+            ],
+            "expected_share_differing_percent": 6,
+            "p_bar_met": 1.0,
+            "simulations": 4000,
+            "simulations_bar_met": 4000
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.836,
+              0.8909,
+              0.9367
+            ],
+            "expected_share_differing_percent": 8,
+            "p_bar_met": 1.0,
+            "simulations": 4000,
+            "simulations_bar_met": 4000
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.8068,
+              0.8633,
+              0.918
+            ],
+            "expected_share_differing_percent": 10,
+            "p_bar_met": 0.9998,
+            "simulations": 4000,
+            "simulations_bar_met": 3999
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.7696,
+              0.8355,
+              0.8912
+            ],
+            "expected_share_differing_percent": 12,
+            "p_bar_met": 0.9995,
+            "simulations": 4000,
+            "simulations_bar_met": 3998
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.7394,
+              0.8066,
+              0.8658
+            ],
+            "expected_share_differing_percent": 14,
+            "p_bar_met": 0.9938,
+            "simulations": 4000,
+            "simulations_bar_met": 3975
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.7045,
+              0.7788,
+              0.8448
+            ],
+            "expected_share_differing_percent": 16,
+            "p_bar_met": 0.9588,
+            "simulations": 4000,
+            "simulations_bar_met": 3835
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.6736,
+              0.7509,
+              0.817
+            ],
+            "expected_share_differing_percent": 18,
+            "p_bar_met": 0.854,
+            "simulations": 4000,
+            "simulations_bar_met": 3416
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.6413,
+              0.7185,
+              0.7904
+            ],
+            "expected_share_differing_percent": 20,
+            "p_bar_met": 0.661,
+            "simulations": 4000,
+            "simulations_bar_met": 2644
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.607,
+              0.689,
+              0.7696
+            ],
+            "expected_share_differing_percent": 22,
+            "p_bar_met": 0.4185,
+            "simulations": 4000,
+            "simulations_bar_met": 1674
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.5784,
+              0.6614,
+              0.7422
+            ],
+            "expected_share_differing_percent": 24,
+            "p_bar_met": 0.2182,
+            "simulations": 4000,
+            "simulations_bar_met": 873
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.5453,
+              0.6311,
+              0.7138
+            ],
+            "expected_share_differing_percent": 26,
+            "p_bar_met": 0.0822,
+            "simulations": 4000,
+            "simulations_bar_met": 329
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.5159,
+              0.6028,
+              0.6878
+            ],
+            "expected_share_differing_percent": 28,
+            "p_bar_met": 0.0272,
+            "simulations": 4000,
+            "simulations_bar_met": 109
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.4846,
+              0.5733,
+              0.661
+            ],
+            "expected_share_differing_percent": 30,
+            "p_bar_met": 0.0078,
+            "simulations": 4000,
+            "simulations_bar_met": 31
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.4488,
+              0.5441,
+              0.6376
+            ],
+            "expected_share_differing_percent": 32,
+            "p_bar_met": 0.002,
+            "simulations": 4000,
+            "simulations_bar_met": 8
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.4182,
+              0.5155,
+              0.6059
+            ],
+            "expected_share_differing_percent": 34,
+            "p_bar_met": 0.0,
+            "simulations": 4000,
+            "simulations_bar_met": 0
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.3915,
+              0.4855,
+              0.5758
+            ],
+            "expected_share_differing_percent": 36,
+            "p_bar_met": 0.0,
+            "simulations": 4000,
+            "simulations_bar_met": 0
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.3584,
+              0.4563,
+              0.5525
+            ],
+            "expected_share_differing_percent": 38,
+            "p_bar_met": 0.0,
+            "simulations": 4000,
+            "simulations_bar_met": 0
+          },
+          {
+            "ac1_5th_50th_95th": [
+              0.3294,
+              0.4266,
+              0.5191
+            ],
+            "expected_share_differing_percent": 40,
+            "p_bar_met": 0.0,
+            "simulations": 4000,
+            "simulations_bar_met": 0
+          }
+        ]
+      }
+    },
+    "first_rater_category_counts": {
+      "active_no_yes": [
+        33,
+        120
+      ],
+      "hands_0_1_2": [
+        24,
+        35,
+        94
+      ]
+    },
+    "models": {
+      "active_manipulation": {
+        "only_first_rater_no_differs": "only frames the first rater answered no differ, at that rate",
+        "only_first_rater_yes_differs": "only frames the first rater answered yes differ, at the rate that gives the same expected number of differing frames",
+        "symmetric": "each frame differs with the same probability, whatever the first rater answered"
+      },
+      "ternary_hand_count": {
+        "adjacent": "a differing frame moves one hand count up or down (from one hand, either way with equal probability)",
+        "uniform": "a differing frame takes either other hand count with equal probability"
+      }
+    },
+    "not": "an estimate, a prediction or a result: no second-rater label exists, and docs/PREREG-V2.md registers no directional prediction",
+    "not_computed": [
+      "the 95% bootstrap interval of AC1 and how often it reaches below the bar when the point estimate meets it",
+      "any model of why two raters differ: frame difficulty, a rubric rule read two ways, rule 12 linking the two answers",
+      "R2-G2's Fisher tests and M-V2's interval width at 120 gold frames per arm",
+      "tight ternary bounds: the hand-count tolerance is an outer bound"
+    ],
+    "reads": "category counts of data/labels/caio/primary.json on V2-R2-153, held fixed as the registration holds them; no judge output; no frame-level record is written",
+    "seed": 777,
+    "separation": {
+      "active_manipulation": {
+        "only_first_rater_no_differs": {
+          "largest_grid_share_with_p_bar_met_at_least_0.95": 20,
+          "smallest_grid_share_with_p_bar_met_at_most_0.05": null
+        },
+        "only_first_rater_yes_differs": {
+          "largest_grid_share_with_p_bar_met_at_least_0.95": 12,
+          "smallest_grid_share_with_p_bar_met_at_most_0.05": 24
+        },
+        "symmetric": {
+          "largest_grid_share_with_p_bar_met_at_least_0.95": 12,
+          "smallest_grid_share_with_p_bar_met_at_most_0.05": 24
+        }
+      },
+      "ternary_hand_count": {
+        "adjacent": {
+          "largest_grid_share_with_p_bar_met_at_least_0.95": 16,
+          "smallest_grid_share_with_p_bar_met_at_most_0.05": 28
+        },
+        "uniform": {
+          "largest_grid_share_with_p_bar_met_at_least_0.95": 16,
+          "smallest_grid_share_with_p_bar_met_at_most_0.05": 28
+        }
+      }
+    },
+    "status": "design_arithmetic_on_hypothetical_second_raters",
+    "tolerance": {
+      "active_manipulation": {
+        "ac1_range_at_those": [
+          [
+            0.7067,
+            0.7801
+          ],
+          [
+            0.563,
+            0.6929
+          ]
+        ],
+        "bar_met_by_every_answer_vector_up_to_disagreeing_frames": 26,
+        "bar_met_by_no_answer_vector_from_disagreeing_frames": 37,
+        "method": "exact over every answer vector",
+        "n": 153,
+        "raw_agreement_at_those": [
+          0.8301,
+          0.7582
+        ]
+      },
+      "ternary_hand_count": {
+        "ac1_range_at_those": [
+          [
+            0.7067,
+            0.7404
+          ],
+          [
+            0.6474,
+            0.6942
+          ]
+        ],
+        "bar_met_by_every_answer_vector_up_to_disagreeing_frames": 31,
+        "bar_met_by_no_answer_vector_from_disagreeing_frames": 37,
+        "method": "outer bounds over every category count reachable with at most that many changed frames",
+        "n": 153,
+        "raw_agreement_at_those": [
+          0.7974,
+          0.7582
+        ]
+      }
+    }
+  },
+  "schema": "vernier.r2_adjudication_design/1",
+  "taxonomy": {
+    "check_kind": {
+      "added_records": "K-BAD-RECORD",
+      "added_records_attested": "K-UNATTESTED",
+      "adjudication_packet_intact": "K-PACKET-VOID",
+      "complete": "K-INCOMPLETE",
+      "grew_only": "K-REWRITE",
+      "inputs_unchanged": "K-INPUT-DRIFT",
+      "issued_before_first_label": "K-LATE-PACKET",
+      "lock_line_is_a_known_digest": "K-LOCK-ELSEWHERE",
+      "log_extends_packet": "K-LOG-BROKEN",
+      "manifest_as_written": "K-MANIFEST-FORM",
+      "manifest_sealed": "K-MANIFEST-UNSEALED",
+      "packet_intact": "K-PACKET-VOID",
+      "raters_as_identified": "K-RATERS-MOVED",
+      "raters_complete_on_parent": "K-RATERS-INCOMPLETE",
+      "report_reproduces": "K-REPORT-STALE",
+      "seeded_order": "K-ORDER",
+      "sessions_on_packet_stage": "K-WRONG-SESSION",
+      "stage_packet_is_the_one_named": "K-PACKET-VOID",
+      "stage_still_valid": "K-PACKET-VOID",
+      "stage_valid": "K-PACKET-VOID",
+      "store_parses": "K-UNPARSEABLE"
+    },
+    "conflicts": {
+      "C1": {
+        "options": [
+          "C1-A",
+          "C1-B",
+          "C1-C"
+        ],
+        "statement": "a pass file sealed at the end of one stage is the file the next stage appends to",
+        "status": "open"
+      },
+      "C2": {
+        "options": [
+          "C2-A",
+          "C2-B",
+          "C2-C"
+        ],
+        "statement": "the strict audit cannot pass the consensus store",
+        "status": "open"
+      },
+      "C3": {
+        "options": [],
+        "statement": "run before the second rater had finished, the analysis already named the disagreeing frames",
+        "status": "closed by D144"
+      }
+    },
+    "kinds": {
+      "K-BAD-RECORD": {
+        "class": "integrity",
+        "conflict": "C1,C2",
+        "what": "an added record is on the wrong rater, pass, manifest or rubric revision, repeats a frame, runs backwards in time, or breaks rubric rule 12"
+      },
+      "K-INCOMPLETE": {
+        "class": "progress",
+        "conflict": "C1,C2",
+        "what": "not every frame of the manifest is labelled"
+      },
+      "K-INPUT-DRIFT": {
+        "class": "void",
+        "conflict": "C1,C2",
+        "what": "the rubric, the registration, the manifest or the labelling path is not the bytes the packet saw"
+      },
+      "K-LATE-PACKET": {
+        "class": "integrity",
+        "conflict": "C2",
+        "what": "the consensus store already held a label on this manifest when the packet was taken"
+      },
+      "K-LOCK-ELSEWHERE": {
+        "class": "integrity",
+        "conflict": "C1",
+        "what": "a lock names the pass file with a digest that is neither the one sealed at the packet nor the file now"
+      },
+      "K-LOG-BROKEN": {
+        "class": "integrity",
+        "conflict": "C1,C2",
+        "what": "the audit log's hash chain does not verify or no longer begins with what the packet saw"
+      },
+      "K-MANIFEST-FORM": {
+        "class": "void",
+        "conflict": "C2",
+        "what": "the adjudication manifest is not the bytes the analysis writes: unsorted, repeated, reformatted or empty"
+      },
+      "K-MANIFEST-UNSEALED": {
+        "class": "progress",
+        "conflict": "C2",
+        "what": "the adjudication manifest has no line in the lock, or the line is for other bytes"
+      },
+      "K-ORDER": {
+        "class": "integrity",
+        "conflict": "C2",
+        "what": "the labels are not the first labels of the order seeded for the packet's own manifest"
+      },
+      "K-PACKET-VOID": {
+        "class": "void",
+        "conflict": "C1,C2",
+        "what": "the packet was edited, or the stage it names is no longer one the registration has"
+      },
+      "K-RATERS-INCOMPLETE": {
+        "class": "void",
+        "conflict": "C2",
+        "what": "a rater has no record on some frame of the registered manifest, so the disagreeing frames are not identified"
+      },
+      "K-RATERS-MOVED": {
+        "class": "integrity",
+        "conflict": "C2",
+        "what": "a rater's pass file is not the bytes it was when the adjudication packet was taken, so the manifest may no longer be the disagreeing frames"
+      },
+      "K-REPORT-STALE": {
+        "class": "integrity",
+        "conflict": "C1,C2",
+        "what": "the import report on disk is not what the import check says of the store now"
+      },
+      "K-REWRITE": {
+        "class": "integrity",
+        "conflict": "C1",
+        "what": "a record the packet saw was changed, removed or reordered, or another pass file changed"
+      },
+      "K-SEALED-APPEND": {
+        "class": "structural",
+        "conflict": "C1",
+        "what": "the stage appends to a pass file a lock names; the freeze gate fails from the first label"
+      },
+      "K-STRICT-ORDER": {
+        "class": "structural",
+        "conflict": "C2",
+        "what": "the strict audit holds the consensus store to a registered manifest's order and cannot exit zero"
+      },
+      "K-UNATTESTED": {
+        "class": "integrity",
+        "conflict": "C1,C2",
+        "what": "an added record has no single label_recorded event from the labelling CLI: it reached the file another way"
+      },
+      "K-UNPARSEABLE": {
+        "class": "integrity",
+        "conflict": "C1,C2",
+        "what": "the pass file is not an array of label records"
+      },
+      "K-WRONG-SESSION": {
+        "class": "integrity",
+        "conflict": "C1,C2",
+        "what": "a session since the packet ran another stage, other manifest bytes, another CLI, or used the store-drift waiver"
+      }
+    },
+    "options": {
+      "C1-A": {
+        "also_reversed_by": "sealing the file between the rater's stages: the next stage is then C1-B's",
+        "available_for": [
+          "R2",
+          "adjudication"
+        ],
+        "conflict": "C1",
+        "consequence": "the stage's labels are reported as unattested, with the report; nothing was sealed, so no lock line changes",
+        "consequence_source": "docs/R2-CONFLICTS.md for C1-B, carried over here; the owner's entry has to adopt it",
+        "departs_from_registration": "no",
+        "exit_condition": "make r2-import-check PACKET=<dir>/packet.json COMPLETE=1 OUT=<dir>/import.json after each stage; check_frozen.py --write after the last",
+        "implemented": "yes: no code path; the import report written with OUT records the intermediate digest",
+        "rests_on": [
+          "grew_only",
+          "added_records_attested",
+          "sessions_on_packet_stage"
+        ],
+        "reversed_by": [
+          "K-BAD-RECORD",
+          "K-LOCK-ELSEWHERE",
+          "K-LOG-BROKEN",
+          "K-REPORT-STALE",
+          "K-REWRITE",
+          "K-UNATTESTED",
+          "K-UNPARSEABLE",
+          "K-WRONG-SESSION"
+        ],
+        "summary": "seal a rater's pass file only after that rater's last stage"
+      },
+      "C1-B": {
+        "also_reversed_by": "nothing else on record",
+        "available_for": [
+          "R1",
+          "R2",
+          "adjudication"
+        ],
+        "conflict": "C1",
+        "consequence": "the stage's labels are reported as unattested, with the report, and the sealed digest stays the one in the lock",
+        "consequence_source": "docs/R2-CONFLICTS.md, 'What would reverse it'",
+        "departs_from_registration": "no; it replaces a lock line, which is a deviation of AGENTS.md rule 1 recorded by the entry",
+        "exit_condition": "make r2-import-check PACKET=<dir>/packet.json COMPLETE=1 OUT=<dir>/import.json, then make r2-stage-chain DIR=<dir> before and after the lock line is replaced",
+        "implemented": "yes: the checks; the lock line is replaced by the owner by hand",
+        "rests_on": [
+          "grew_only",
+          "added_records_attested",
+          "sessions_on_packet_stage",
+          "lock_line_is_a_known_digest"
+        ],
+        "reversed_by": [
+          "K-BAD-RECORD",
+          "K-LOCK-ELSEWHERE",
+          "K-LOG-BROKEN",
+          "K-REPORT-STALE",
+          "K-REWRITE",
+          "K-UNATTESTED",
+          "K-UNPARSEABLE",
+          "K-WRONG-SESSION"
+        ],
+        "summary": "re-seal a file that only grew, as a dated entry holding the earlier digest"
+      },
+      "C1-C": {
+        "also_reversed_by": "not applicable",
+        "available_for": [],
+        "conflict": "C1",
+        "consequence": "not applicable",
+        "consequence_source": "docs/R2-CONFLICTS.md lists it so that it is ruled out in writing",
+        "departs_from_registration": "yes: docs/PREREG-V2.md fixes the tool and both commands",
+        "exit_condition": "none",
+        "implemented": "no",
+        "rests_on": [],
+        "reversed_by": [],
+        "summary": "a separate pass file or rater id for the extension"
+      },
+      "C2-A": {
+        "also_reversed_by": "choosing C2-B or C2-C",
+        "available_for": [
+          "adjudication"
+        ],
+        "conflict": "C2",
+        "consequence": "nothing checks the order the consensus frames were shown in, so no order failure can reverse it; make r2-audit-export cannot write the stage's export",
+        "consequence_source": "docs/R2-CONFLICTS.md",
+        "departs_from_registration": "no",
+        "exit_condition": "python3 scripts/r2_audit.py --rater adjudication, every check but presentation_order passing",
+        "implemented": "yes: the runbook as it stands",
+        "rests_on": [],
+        "reversed_by": [],
+        "summary": "leave the auditor; run it without --strict and record presentation_order as the one check not passing"
+      },
+      "C2-B": {
+        "also_reversed_by": "choosing C2-C: the strict audit is the exit condition again and this check is redundant for the consensus stage",
+        "available_for": [
+          "adjudication"
+        ],
+        "conflict": "C2",
+        "consequence": "the consensus stage's exit condition is not met and the entry says so with the report; whether the consensus labels are then used, or every quantity on consensus gold is reported as not evaluated, is the owner's to state in that entry and is not decided by this tooling",
+        "consequence_source": "proposed here for the owner's entry; docs/R2-CONFLICTS.md gives only 'choosing C2-C' as what reverses C2-B",
+        "departs_from_registration": "no",
+        "exit_condition": "make r2-import-check PACKET=<dir>/packet.json COMPLETE=1 OUT=<dir>/import.json, then make r2-stage-chain DIR=<dir>",
+        "implemented": "yes",
+        "rests_on": [
+          "seeded_order",
+          "added_records_attested",
+          "sessions_on_packet_stage",
+          "complete",
+          "raters_as_identified",
+          "manifest_sealed"
+        ],
+        "reversed_by": [
+          "K-BAD-RECORD",
+          "K-LATE-PACKET",
+          "K-LOG-BROKEN",
+          "K-ORDER",
+          "K-RATERS-MOVED",
+          "K-REPORT-STALE",
+          "K-UNATTESTED",
+          "K-UNPARSEABLE",
+          "K-WRONG-SESSION"
+        ],
+        "summary": "leave the auditor; make the complete import check the consensus stage's exit condition beside the non-strict audit"
+      },
+      "C2-C": {
+        "also_reversed_by": "not applicable",
+        "available_for": [
+          "adjudication"
+        ],
+        "conflict": "C2",
+        "consequence": "not implemented; no reversal is defined until it is",
+        "consequence_source": "docs/R2-CONFLICTS.md",
+        "departs_from_registration": "no; it changes what --strict means for one id, so make r2-rehearsal has to be retaken and the runbook's section rewritten in the same change",
+        "exit_condition": "make r2-audit RATER=adjudication, once the auditor is changed",
+        "implemented": "no",
+        "rests_on": [],
+        "reversed_by": [],
+        "summary": "change scripts/r2_audit.py so the consensus id is held to its own manifest's order"
+      }
+    },
+    "precedence": [
+      "void",
+      "reversed",
+      "unfinished",
+      "stands"
+    ],
+    "stages": [
+      {
+        "C1": "reached only if the file is sealed before S3",
+        "C2": "no",
+        "id": "S1",
+        "manifest": "V2-R2-153",
+        "pass": "primary",
+        "rater": "R2"
+      },
+      {
+        "C1": "no: first stage of this store",
+        "C2": "yes",
+        "id": "S2",
+        "manifest": "V2-ADJUDICATE-153",
+        "pass": "primary",
+        "rater": "adjudication"
+      },
+      {
+        "C1": "yes if S1's file was sealed (not under C1-A)",
+        "C2": "no",
+        "id": "S3",
+        "manifest": "V2-EXTRA-117",
+        "pass": "primary",
+        "rater": "R2"
+      },
+      {
+        "C1": "yes: the file has been sealed since before the second registration",
+        "C2": "no",
+        "id": "S4",
+        "manifest": "V2-EXTRA-117",
+        "pass": "primary",
+        "rater": "R1"
+      },
+      {
+        "C1": "yes if S2's file was sealed",
+        "C2": "yes",
+        "id": "S5",
+        "manifest": "V2-ADJUDICATE-117",
+        "pass": "primary",
+        "rater": "adjudication"
+      },
+      {
+        "C1": "no: a retest has its own file",
+        "C2": "no",
+        "id": "S6",
+        "manifest": "V2-R2-153",
+        "pass": "retest",
+        "rater": "R1 or R2"
+      }
+    ],
+    "states": {
+      "reversed": "an integrity check fails; each declared option that lists its kind under reversed_by is reversed, with the consequence the option states",
+      "stands": "no check fails; what the declared options rest on holds for this stage as the checkout is now",
+      "unfinished": "only progress checks fail; nothing is reversed and nothing is finished",
+      "void": "the packet no longer describes the stage; nothing can be said from it, and the stage's labels are not attested by this packet"
+    }
+  },
+  "written_by": "scripts/r2_adjudication.py design"
+}

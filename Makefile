@@ -221,6 +221,27 @@ r2-consistency: ## docs/R2-CONFLICTS.md: one rater's own files against each othe
 	@test -n "$(RATER)" || { echo "r2-consistency: RATER=<rater id> is required" >&2; exit 2; }
 	python3 scripts/r2_conflicts.py consistency --rater "$(RATER)" $(if $(GAP_DAYS),--min-separation-days $(GAP_DAYS)) $(if $(OUT),--out "$(OUT)")
 
+.PHONY: r2-adjudication-design check-r2-adjudication-design r2-adjudication-packet r2-stage-chain r2-adjudication-dry-run check-r2-adjudication-dry-run
+r2-adjudication-design: ## docs/R2-ADJUDICATION.md: rewrite docs/R2-ADJUDICATION-DESIGN.json, the C1/C2 taxonomy and the design arithmetic of R2-G1 on hypothetical second raters. Reads the first rater's labels as category counts only; no judge output. Decides nothing.
+	python3 scripts/r2_adjudication.py design
+
+check-r2-adjudication-design: ## The committed docs/R2-ADJUDICATION-DESIGN.json is what the command writes now.
+	python3 scripts/r2_adjudication.py design --check
+
+r2-adjudication-packet: ## docs/R2-ADJUDICATION.md: before the consensus pass, the stage packet plus what it does not hold: the manifest's form and lock line, both raters complete, their files' digests, the options the owner declares; and a skeleton of the decision entry. Compares no answers. Usage: make r2-adjudication-packet RATER=<r2> MANIFEST=V2-ADJUDICATE-153 OUT=<dir outside data/labels> [R1=caio] [C1=C1-A|C1-B] [C2=C2-A|C2-B]
+	@test -n "$(RATER)" -a -n "$(MANIFEST)" -a -n "$(OUT)" || { echo "r2-adjudication-packet: RATER=<second rater id>, MANIFEST=<stem> and OUT=<dir> are required" >&2; exit 2; }
+	python3 scripts/r2_adjudication.py packet --r1 "$(R1)" --r2 "$(RATER)" --manifest "$(MANIFEST)" --out "$(OUT)" $(if $(C1),--c1 "$(C1)") $(if $(C2),--c2 "$(C2)")
+
+r2-stage-chain: ## docs/R2-ADJUDICATION.md: a stage directory (packet, adjudication packet, import report) against the checkout now; prints the stage's state under the taxonomy (stands, unfinished, reversed, void) and which declared option a failure reverses. Usage: make r2-stage-chain DIR=<dir> [OPTION=C1-B] [OUT=<file>]
+	@test -n "$(DIR)" || { echo "r2-stage-chain: DIR=<stage directory> is required" >&2; exit 2; }
+	python3 scripts/r2_adjudication.py verify-chain --dir "$(DIR)" $(if $(OPTION),--option "$(OPTION)") $(if $(OUT),--out "$(OUT)")
+
+r2-adjudication-dry-run: ## docs/R2-ADJUDICATION.md: execute the owner's order of work for C1-B and C2-B and each reversal in a scratch directory with a stub typing placeholders; rewrite docs/R2-ADJUDICATION-DRYRUN.json. Writes no label.
+	python3 scripts/r2_adjudication.py dry-run
+
+check-r2-adjudication-dry-run: ## The committed docs/R2-ADJUDICATION-DRYRUN.json is what a dry run writes now, with no step differing.
+	python3 scripts/r2_adjudication.py dry-run --check
+
 check-reproduction: ## Re-run every offline analysis step; fail unless it rewrites the committed result files byte for byte (docs/REPRODUCTION.md)
 	python3 scripts/check_reproduction.py
 
