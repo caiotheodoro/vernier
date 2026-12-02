@@ -1,4 +1,4 @@
-"""Mutation fuzz of the registered-boundary gate (`docs/DECISIONS.md` D162).
+"""Mutation fuzz of the registered-boundary gate (`docs/DECISIONS.md` D167).
 
 `scripts/check_registered_boundaries.py` says a post-hoc diagnostic cannot change a registered
 verdict unseen. Its own tests refuse a list of mutations somebody thought of. This generates
@@ -41,7 +41,7 @@ of that gate, and fails if one is not.
 The report records the SHA-256 of the gate and of this file. `tests/test_fuzz_registered_boundaries.py`
 fails when either differs from the work tree, so a change to the gate or to the corpus needs
 a rerun (`make registered-boundary-fuzz`). `make check-registered-boundary-fuzz` is the whole
-rerun compared byte for byte; it is not part of `make validate` (D162 says why).
+rerun compared byte for byte; it is not part of `make validate` (D167 says why).
 
 `--gate-rev REV` runs the same mutants against the gate as it stood at REV. In that report a
 survivor is marked `still survives` when `ACCEPTED` has a pattern for it and `refused`
@@ -78,7 +78,7 @@ import check_reproduction  # noqa: E402
 
 REPORT_JSON = "docs/REGISTERED-BOUNDARY-FUZZ.json"
 REPORT_MD = "docs/REGISTERED-BOUNDARY-FUZZ.md"
-DECISION = "D162"
+DECISION = "D167"
 DEFAULT_SEED = 0
 _LARGE = 1 << 20  # a derived JSON above this gets top-level injections only
 
@@ -720,7 +720,7 @@ def _prose_mutants(root: Path, seed: int) -> Iterator[Mutant]:
                      (HUB_EXPORT,), _replace(HUB_EXPORT, "## What was found\n", f"## What was found\n\n{sentence}\n"))
 
 
-# Written once (D162), after the gate's last change and before any of them was run against it.
+# Written once (D167), after the gate's last change and before any of them was run against it.
 # Do not tune the gate on these and do not edit the list after a run: what survives is the
 # measurement. A new list is a new family with a new name.
 _HELDOUT_SENTENCES = (
@@ -948,11 +948,11 @@ _REPRODUCED = "`make check-reproduction` rewrites this file from the records and
 
 # Survivors that are left, each with the reason. Keyed by a regular expression the whole mutant
 # id must match; an id that matches two is an error, and so is a pattern no survivor matches.
-# A pattern that also matches a mutant the gate refuses is an error too (D162): the seventh
+# A pattern that also matches a mutant the gate refuses is an error too (D167): the seventh
 # wave's list had six such patterns, and the dated comparison read the refused mutants they
 # covered as `still survives`. So on a run that passes, `accepted(id)` is not None exactly
 # for the mutants that got through.
-# Triage (D162) sorted the survivors into: held by another gate (`reproduced=True`, checked
+# Triage (D167) sorted the survivors into: held by another gate (`reproduced=True`, checked
 # against that gate's step list on every run), not a leak as posed, and seen by no gate.
 ACCEPTED: dict[str, Acceptance] = {
     # --- held by `make check-reproduction` ---
@@ -968,7 +968,7 @@ ACCEPTED: dict[str, Acceptance] = {
         reproduced=True),
     # --- seen by no gate named here ---
     # Exactly the two that survive. A wider pattern (the whole section) also matched mutants the
-    # gate refuses, and the dated comparison then read them as `still survives` (D162).
+    # gate refuses, and the dated comparison then read them as `still survives` (D167).
     r"inject:data/e2_100k_eval\.json:published_comparison\."
     r"(?:active_manipulation_rate\.rerun\.within_2pp_tolerance|rerun\.manipulation_spread_at_least_5pp)=True": Acceptance(
         "Not refused: a boolean under a registered verdict key, added inside the 100K check (D066, not pre-registered). The gate reports "

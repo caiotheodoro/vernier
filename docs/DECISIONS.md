@@ -5103,7 +5103,7 @@ Written on `hillclimb/w7-integrated-vernier`, cut from the head of `hillclimb/w6
 
 **Reversal.** Each merge is one merge commit and reverts alone (`git revert -m 1`); D158–D160 keep their numbers if one is reverted, and a later entry says which. If a branch not merged is completed, it is cut again from this head and takes the next free number. If the owner accepts the DINOv2 rule change, that branch is merged under the owner's entry, not under this one.
 
-## D162 — The registered-boundary gate gains rules 13 to 17 and a seeded mutation fuzzer; the acceptance list is held to exactly what got through, and the expected failure is removed (2026-12-02 UTC)
+## D167 — The registered-boundary gate gains rules 13 to 17 and a seeded mutation fuzzer; the acceptance list is held to exactly what got through, and the expected failure is removed (2026-12-02 UTC)
 
 Written on `hillclimb/w8/vernier-boundary-fuzz-green-completion`, cut from the head of `hillclimb/w7-integrated-vernier` (`72dfe94`), with `hillclimb/w7/vernier-boundary-fuzz-completion` merged into it. No earlier entry is edited. D148, D157 and D161 each left a version of this work unmerged; D161's reasons were that the gate's test file had not been run on the final tree, one of its tests had failed with the cause not established, the type check and two slow tests had not been run, one acceptance pattern was too wide, and the committed boundary pages differed from a fresh run. The seventh wave's branch wrote an entry numbered D158; that number went to another entry on the integrated line, the branch's entry was never part of this file, and the code and tests of the branch cite this entry instead. No frozen file, registered record, registered section or lock file is touched.
 

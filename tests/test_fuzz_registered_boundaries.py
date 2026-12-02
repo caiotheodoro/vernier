@@ -1,4 +1,4 @@
-"""`scripts/fuzz_registered_boundaries.py` and its committed reports (D162).
+"""`scripts/fuzz_registered_boundaries.py` and its committed reports (D167).
 
 The whole fuzz run takes minutes and is `make check-registered-boundary-fuzz`. What runs here:
 the committed report is held to the digests of the gate and of the fuzzer in the work tree, to
@@ -193,7 +193,7 @@ def test_a_pattern_no_survivor_matches_fails_the_run(monkeypatch: pytest.MonkeyP
 
 
 def test_a_pattern_that_also_matches_a_refused_mutant_fails_the_run(monkeypatch: pytest.MonkeyPatch) -> None:
-    """D162. The seventh wave's list had patterns covering a whole section or family, refused mutants included."""
+    """D167. The seventh wave's list had patterns covering a whole section or family, refused mutants included."""
     monkeypatch.setattr(fuzz, "ACCEPTED", {r"mixed:data/x\.json:.*": fuzz.Acceptance("because")})
     made_up = _made_up([_survivor("mixed:data/x.json:n_primary", ["data/x.json"])])
     made_up["mutants"] = [
@@ -268,7 +268,7 @@ def test_the_baseline_is_the_same_corpus_against_an_earlier_gate(report: dict[st
 
 
 def test_the_baseline_page_reads_each_survivor_the_way_the_main_report_does(report: dict[str, Any], baseline: dict[str, Any]) -> None:
-    """Was a strict expected failure while one pattern of `ACCEPTED` covered a whole section (D162)."""
+    """Was a strict expected failure while one pattern of `ACCEPTED` covered a whole section (D167)."""
     now = {m["id"]: m["outcome"] for m in report["mutants"]}
     assert any(now[s["id"]] == "refused" for s in baseline["survivors"]) and any(now[s["id"]] != "refused" for s in baseline["survivors"])
     for survivor in baseline["survivors"]:

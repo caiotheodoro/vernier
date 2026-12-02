@@ -329,13 +329,13 @@ check-frozen:  ## Frozen registrations, rubric, samples, labels and upstream pro
 check-registered-boundaries:  ## D121: registered records match docs/REGISTERED-RECORDS.sha256; every data/ artifact is classified registered or post hoc; post-hoc files say so, their verdict copies equal the records, and nothing on a registered verdict's path reads one; D132: registered sections of mixed files match docs/REGISTERED-SECTIONS.sha256, every boolean in a derived artifact is accounted for, and no JSON surface or prose file states a verdict against its record.
 	python3 scripts/check_registered_boundaries.py
 
-registered-boundary-fuzz:  ## D162: write one leak at a time into a copy of the files the registered-boundary gate reads, run the gate on each, and rewrite docs/REGISTERED-BOUNDARY-FUZZ.{json,md}. Fails on a survivor nobody triaged, a refused control, or a stale acceptance. Seeded; a minute or two.
+registered-boundary-fuzz:  ## D167: write one leak at a time into a copy of the files the registered-boundary gate reads, run the gate on each, and rewrite docs/REGISTERED-BOUNDARY-FUZZ.{json,md}. Fails on a survivor nobody triaged, a refused control, or a stale acceptance. Seeded; a minute or two.
 	python3 scripts/fuzz_registered_boundaries.py --write
 
-check-registered-boundary-fuzz:  ## D162: the same run, compared byte for byte with the committed report. Not part of `validate` (the corpus is drawn from dated snapshots too); `test` holds the report to the gate's and the fuzzer's digests.
+check-registered-boundary-fuzz:  ## D167: the same run, compared byte for byte with the committed report. Not part of `validate` (the corpus is drawn from dated snapshots too); `test` holds the report to the gate's and the fuzzer's digests.
 	python3 scripts/fuzz_registered_boundaries.py
 
-registered-boundary-fuzz-baseline:  ## D162: today's mutants against the gate as committed at REV (default: the seventh integrated head, which D162 started from; rules 1 to 12), written to docs/REGISTERED-BOUNDARY-FUZZ-BASELINE.{json,md}. A dated comparison, held by no gate.
+registered-boundary-fuzz-baseline:  ## D167: today's mutants against the gate as committed at REV (default: the seventh integrated head, which D167 started from; rules 1 to 12), written to docs/REGISTERED-BOUNDARY-FUZZ-BASELINE.{json,md}. A dated comparison, held by no gate.
 	python3 scripts/fuzz_registered_boundaries.py --gate-rev $(or $(REV),72dfe94372da67a33f5a37ca679a09167b69e2da) --out docs/REGISTERED-BOUNDARY-FUZZ-BASELINE.json
 
 h2-replay:  ## D121, offline, minutes: recompute both registered H2 records from the committed responses and the frozen membership files; `make check-deterministic SLOW=1` compares the bytes.

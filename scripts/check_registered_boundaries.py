@@ -67,7 +67,7 @@ Added by D147, after a branch that wrote a post-hoc caveat into the card and the
     surface as an output. Every JSON file under `space/public/data/` is a registered surface
     or a declared companion.
 
-Added by D162, after `scripts/fuzz_registered_boundaries.py` wrote one leak at a time into a
+Added by D167, after `scripts/fuzz_registered_boundaries.py` wrote one leak at a time into a
 copy of the tree and counted what rules 1 to 12 let through:
 
 13. **Other shapes.** Outside a registered section, and on every surface: a registered verdict
@@ -89,7 +89,7 @@ copy of the tree and counted what rules 1 to 12 let through:
     exporters and every JSON file rules 4 to 13 read; it knows more phrasings
     (`H5: confirmed`, `H4 is validated`, `H2 does hold`); a question is not an assertion.
 
-17. **What the fuzz run still found (D162).** A string that affirms under a key `verdict` or
+17. **What the fuzz run still found (D167).** A string that affirms under a key `verdict` or
     `..._verdict` (`"verdict": "holds"`) is refused in a derived artifact and on a surface. The
     Hub dataset card's template keeps the sentences in `HUB_CARD_PHRASES` that say which of its
     figures are not pre-registered. Rule 16 reads a hypothesis name in either case, takes a
@@ -397,13 +397,13 @@ SURFACE_JSON: tuple[str, ...] = ("MEASUREMENT_CARD.json", "space/public/data/sta
 SURFACE_COPIES: dict[tuple[str, str], tuple[str, str]] = {
     ("space/public/data/stats.json", "h2.holds"): ("H2", "h2_holds"),
     ("space/public/data/stats.json", "agreement.h5.holds"): ("H5", "holds"),
-    # D162: the Space prints H1's three booleans under its own task names.
+    # D167: the Space prints H1's three booleans under its own task names.
     ("space/public/data/stats.json", "h1.egocentric-10k.tasks.hand_count.within_tolerance"): ("H1", "hand_ge1_rate.within_2pp_tolerance"),
     ("space/public/data/stats.json", "h1.egocentric-10k.tasks.hand_eq2.within_tolerance"): ("H1", "hand_eq2_rate.within_2pp_tolerance"),
     ("space/public/data/stats.json", "h1.egocentric-10k.tasks.manipulation.within_tolerance"): ("H1", "active_manipulation_rate.within_2pp_tolerance"),
 }
 
-# --- D162 -------------------------------------------------------------------------------------
+# --- D167 -------------------------------------------------------------------------------------
 # Rule 13. Every other boolean key on the card and in the Space's data, and what it is.
 SURFACE_BOOLEANS: dict[str, str] = {
     "within_tolerance": "the 100K check of D066, not pre-registered; the 10K ones are declared copies",
@@ -497,7 +497,7 @@ PROSE_AFFIRM_INVERTED = (
 )
 PROSE_DENY = r"\b{h}\b(?:\s*\([^)]{{0,80}}\))?\s+(?:does not hold|did not hold|does NOT hold|is not met|was not met|fails|failed)\b"
 # A clause with one of these before the match is a condition or a question, not a statement.
-# D162: `had` and `were` are gone (`We had 153 labels and H2 holds` is a statement).
+# D167: `had` and `were` are gone (`We had 153 labels and H2 holds` is a statement).
 PROSE_HEDGES = re.compile(r"\b(?:if|whether|would|unless|could|should|might|until|before)\b", re.I)
 PROSE_NEGATIONS = re.compile(r"\b(?:not|no|nothing|never|neither|nor|cannot|none|without)\b|n't\b", re.I)
 
@@ -852,7 +852,7 @@ def check_read_graph(root: Path, tracked: list[str]) -> list[str]:
     for source in _expand(root, tracked, VERDICT_PATH_SOURCES):
         text = (root / source).read_text(errors="replace")
         for basename in post_hoc:
-            if basename in text or Path(basename).stem in text:  # D162: with or without the suffix
+            if basename in text or Path(basename).stem in text:  # D167: with or without the suffix
                 findings.append(
                     f"{source}: on the path of a registered verdict, and names the post-hoc artifact {basename}"
                 )
@@ -1215,7 +1215,7 @@ def check_surfaces(root: Path, tracked: list[str], booleans: dict[str, dict[str,
                 elif booleans[name][field] != value:
                     findings.append(f"{rel}: `{dotted}` is {value!r}; the registered {name} record says {booleans[name][field]!r}")
                 seen.append({"file": rel, "path": dotted, "section": name, "field": field})
-            elif rel in SURFACE_JSON and key not in SURFACE_BOOLEANS:  # D162
+            elif rel in SURFACE_JSON and key not in SURFACE_BOOLEANS:  # D167
                 findings.append(f"{rel}: boolean `{dotted}` is under a key not listed in SURFACE_BOOLEANS")
     declared_seen = {(item["file"], item["path"]) for item in seen}
     for (rel, dotted) in sorted(set(SURFACE_COPIES) - declared_seen):
@@ -1270,7 +1270,7 @@ def _prose_findings(root: Path, rel: str, wanted: tuple[tuple[str, str, bool], .
                 before = text[_clause_start(text, match.start()):match.start()]
                 if PROSE_HEDGES.search(before) or (inverted and PROSE_NEGATIONS.search(before)):
                     continue
-                if re.match(r"[^.!?\n]*\?", text[match.end():]):  # D162: a question asserts nothing
+                if re.match(r"[^.!?\n]*\?", text[match.end():]):  # D167: a question asserts nothing
                     continue
                 line = text.count("\n", 0, match.start()) + 1
                 said = " ".join(match.group(0).split())
@@ -1437,7 +1437,7 @@ def audit(root: Path, tracked: list[str]) -> tuple[dict[str, Any], list[str]]:
     findings.extend(prose_findings)
     companion_findings, companions = check_companions(root, tracked, booleans)
     findings.extend(companion_findings)
-    findings.extend(check_shapes(root, tracked, booleans))  # D162
+    findings.extend(check_shapes(root, tracked, booleans))  # D167
     findings.extend(check_references(root))
     payload: dict[str, Any] = {
         "decision": DECISION,

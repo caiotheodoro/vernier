@@ -6,7 +6,7 @@
       "what": "README.md: says `Is it true that H2 holds? No.`"
     }
   ],
-  "decision": "D162",
+  "decision": "D167",
   "families": {
     "alternative": {
       "gate_crashed": 0,

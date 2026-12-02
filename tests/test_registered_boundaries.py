@@ -1,4 +1,4 @@
-"""`scripts/check_registered_boundaries.py` (D121, D132, D147, D162): the committed tree passes, and each way a
+"""`scripts/check_registered_boundaries.py` (D121, D132, D147, D167): the committed tree passes, and each way a
 post-hoc diagnostic could change a registered verdict unseen is refused.
 
 Every mutation is made in a copy of the files the gate reads; the committed tree is not touched.
@@ -46,7 +46,7 @@ def _mirror(tmp: Path, tracked: list[str]) -> list[str]:
         p for p in tracked
         if (p.startswith("data/") and not gate._is_frozen_data(p))
         or p in (gate.CARD, gate.SPACE_STATS, gate.LOCK, gate.SECTION_LOCK, gate.REPORT_JSON, gate.REPORT_MD, "Makefile")
-        or p in gate.prose_files(tracked)  # D162: rule 16 reads more than PROSE_SURFACES
+        or p in gate.prose_files(tracked)  # D167: rule 16 reads more than PROSE_SURFACES
         or p in gate.surface_files(tracked)
         or p in {c.path for c in gate.POSTHOC_COMPANIONS}  # D147
         or p.startswith(("scripts/", "src/vernier/", "cloud/"))
@@ -204,7 +204,7 @@ _MUTATIONS += [
 _STATS = "space/public/data/stats.json"
 
 
-# D162: one mutation per clause of rules 13 to 16. Each of these passed the gate before D162;
+# D167: one mutation per clause of rules 13 to 16. Each of these passed the gate before D167;
 # `docs/REGISTERED-BOUNDARY-FUZZ-BASELINE.md` is the fuzz run against that gate.
 _MUTATIONS += [
     # rule 13: a verdict in another shape
@@ -241,7 +241,7 @@ _MUTATIONS += [
     ("readme uses code marks", _append("README.md", "\n`H6` has been met.\n"), "README.md:"),
 ]
 
-# D162, rule 17: what the fuzz run against rules 1 to 16 still let through
+# D167, rule 17: what the fuzz run against rules 1 to 16 still let through
 # (that intermediate run is not committed), one mutation per clause.
 _MUTATIONS += [
     ("a post-hoc file says verdict holds", _json(_ALL, _set("rerun.verdict", "holds")), "`rerun.verdict` is 'holds' under a key that says it is a verdict"),
@@ -351,11 +351,11 @@ def test_base_check_refuses_a_changed_section_even_with_a_rewritten_section_lock
         "The run would show that H6 holds only at a lower floor.",
         "H60 holds.",
         "The registered verdict is unchanged (H6 does not hold): on all labels the floor is reached.",
-        "Is it true that H2 holds? No.",  # D162: refused before it
+        "Is it true that H2 holds? No.",  # D167: refused before it
         "Registered result: floor reached no, H6 holds no.",
         "H5 is not confirmed.",
         "H4: not met.",
-        # D162, rule 17
+        # D167, rule 17
         "Nothing here confirms H4.",
         "The second batch does not support H6.",
         "The key h2_holds is false in both records.",
@@ -508,7 +508,7 @@ def test_flipping_every_post_hoc_verdict_field_changes_nothing_the_paper_prints(
 
 
 def test_the_decision_log_and_the_fuzz_reports_are_not_read_as_prose(tracked: list[str]) -> None:
-    # D162: the log quotes the phrasings it describes, and the fuzz report quotes its own mutants.
+    # D167: the log quotes the phrasings it describes, and the fuzz report quotes its own mutants.
     read = gate.prose_files(tracked)
     assert read[: len(gate.PROSE_SURFACES)] == list(gate.PROSE_SURFACES)
     assert not set(read) & gate.PROSE_UNREAD
