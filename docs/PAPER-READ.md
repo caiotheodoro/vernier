@@ -9,7 +9,7 @@ judge") are what this answers.
 No number in this file is a result. Two reads are recorded. Down to the runbook, the file is
 the first read (D163): its page numbers are PDF pages of the candidate `d90dbcc`, which
 `docs/PAPER-RC.md` recorded then, and its line numbers are of `paper/vernier.tex` at that
-candidate. The last section is the second read (D171), of the candidate `2995d29` that
+candidate. The last section is the second read (D175), of the candidate `2995d29` that
 `docs/PAPER-RC.md` records now, with its own page numbers and what integration has to retake.
 
 ## What was read, and how
@@ -142,7 +142,7 @@ What the rebuild does not do: tag, deposit, upload, rename the version, or retak
 `docs/AVAILABILITY.{json,md}`, `docs/CI-RUNS.{json,md}` or the waiver rehearsal. Those are
 dated observations of a pushed head and are the integration's to retake on the final one.
 
-## Second read (D171): the candidate `2995d29`
+## Second read (D175): the candidate `2995d29`
 
 The eighth integration merged D162's paragraphs into the paper after the first read, so the
 record of `d90dbcc` went stale (the eighth-wave verifier's nonblocking item 1). This is the
