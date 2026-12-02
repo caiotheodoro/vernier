@@ -1,5 +1,207 @@
 {
   "schema": 1,
   "preflight": null,
-  "runbook_rehearsal": null
+  "runbook_rehearsal": {
+    "generated_by": "scripts/history_waiver_owner.py rehearse-runbook",
+    "observed_at": "2026-12-02T07:13:19Z",
+    "head_commit": "6ec89633b5f19a5b2da1545a07b8692a58abafe5",
+    "worktree_clean": true,
+    "removal_inputs_sha256": "ff29f1bbf2609378ba665c4c2ef2dbdde80c6f522d0852233e39e56cc4ce4dc3",
+    "runbook_sha256": "1239221336cbd0765c2e77ae780f0393db8c7baff4c3c8b6d39c9784825a1054",
+    "commands": {
+      "1": [
+        "git fetch origin --prune",
+        "make waiver-owner-preflight",
+        "git rev-parse origin/hillclimb/w1/vernier-artifact-release   # expect 6fc2a3ae0a2e11dd5d592d31b71d825fbaa20351"
+      ],
+      "2": [
+        "git bundle create ../vernier-artifact-release-6fc2a3a.bundle origin/hillclimb/w1/vernier-artifact-release ^b08d4fa83c33b95534af2bfad3a230e0f064a9a3",
+        "git bundle verify ../vernier-artifact-release-6fc2a3a.bundle",
+        "sha256sum ../vernier-artifact-release-6fc2a3a.bundle",
+        "python3 scripts/history_waiver_owner.py bundle ../vernier-artifact-release-6fc2a3a.bundle"
+      ],
+      "3": [
+        "git push origin --delete --force-with-lease=refs/heads/hillclimb/w1/vernier-artifact-release:6fc2a3ae0a2e11dd5d592d31b71d825fbaa20351 refs/heads/hillclimb/w1/vernier-artifact-release",
+        "git fetch origin --prune"
+      ],
+      "4": [
+        "make waiver-removal",
+        "make waiver-owner-postdelete"
+      ],
+      "5": [
+        "python3 scripts/secret_scan.py --history   # no WAIVED line, exit 0",
+        "make space-stats",
+        "git add -A && git commit -m 'secret-scan: remove the history waiver; its branch is deleted'",
+        "git push"
+      ],
+      "restore": [
+        "git fetch ../vernier-artifact-release-6fc2a3a.bundle refs/remotes/origin/hillclimb/w1/vernier-artifact-release:refs/heads/hillclimb/w1/vernier-artifact-release",
+        "git push origin refs/heads/hillclimb/w1/vernier-artifact-release"
+      ]
+    },
+    "python": "3.11.18",
+    "git": "2.56.0",
+    "scratch_remote_refs": 84,
+    "refs_reaching_the_blob_on_the_scratch_remote": [
+      "hillclimb/w1/vernier-artifact-release"
+    ],
+    "steps": [
+      {
+        "step": "step 1 as printed",
+        "expect": "every line exits 0 and the last prints the tip the page expects",
+        "observed": {
+          "exits": [
+            0,
+            0,
+            0
+          ],
+          "tip_as_expected": true
+        },
+        "ok": true
+      },
+      {
+        "step": "step 2 as printed",
+        "expect": "every line exits 0; one bundle file beside the clone, holding the tip under the name the way back fetches",
+        "observed": {
+          "exits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "bundle": [
+            "vernier-artifact-release-6fc2a3a.bundle"
+          ],
+          "heads": [
+            "6fc2a3ae0a2e11dd5d592d31b71d825fbaa20351",
+            "refs/remotes/origin/hillclimb/w1/vernier-artifact-release"
+          ]
+        },
+        "ok": true
+      },
+      {
+        "step": "step 4 pasted before step 3",
+        "expect": "refused: a non-zero exit and no file changed",
+        "observed": {
+          "exits": [
+            2,
+            2
+          ],
+          "changed": []
+        },
+        "ok": true
+      },
+      {
+        "step": "step 3's delete, pasted after the branch moved on the scratch remote",
+        "expect": "refused by the lease: a non-zero exit and the branch still there",
+        "observed": {
+          "exit": 1,
+          "branch_still_on_the_scratch_remote": true,
+          "said_stale": true
+        },
+        "ok": true
+      },
+      {
+        "step": "step 3 as printed",
+        "expect": "every line exits 0; no ref of the scratch remote or of the scratch clone reaches the blob",
+        "observed": {
+          "exits": [
+            0,
+            0
+          ],
+          "scratch_remote": [],
+          "scratch_clone": []
+        },
+        "ok": true
+      },
+      {
+        "step": "step 4 as printed",
+        "expect": "every line exits 0; exactly the seven files the removal names change; the postdelete check, which the step runs, passes on the tree it leaves",
+        "observed": {
+          "exits": [
+            0,
+            0
+          ],
+          "changed": [
+            "docs/DECISIONS.md",
+            "docs/HANDOFF.md",
+            "docs/HISTORY-WAIVER-CLEANUP.json",
+            "docs/HISTORY-WAIVER-CLEANUP.md",
+            "docs/PRIVACY-CI.md",
+            "docs/patches/history-waiver-removal.patch",
+            "scripts/secret_scan.py"
+          ],
+          "table_empty": true
+        },
+        "ok": true
+      },
+      {
+        "step": "postdelete, called on the tree step 4 leaves",
+        "expect": "the removal is whole; steps 5 and 6 are listed as still to do",
+        "observed": {
+          "removal_whole": true,
+          "checks_failed": [],
+          "steps_left": 2
+        },
+        "ok": true
+      },
+      {
+        "step": "step 5 as printed",
+        "expect": "every line exits 0; the scan prints no WAIVED line; the work tree is clean and the scratch remote has the commit",
+        "observed": {
+          "exits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "waived_lines": 0,
+          "clean": true,
+          "pushed": true
+        },
+        "ok": true
+      },
+      {
+        "step": "postdelete, called after step 5",
+        "expect": "the removal is whole; only step 6 is left, because the dated snapshots no longer describe the tree",
+        "observed": {
+          "removal_whole": true,
+          "snapshots_stale": true,
+          "steps_left": 1
+        },
+        "ok": true
+      },
+      {
+        "step": "\"Putting the branch back\" as printed, from the bundle step 2 wrote",
+        "expect": "every line exits 0; the scratch remote has the branch at the same tip and the blob with the pinned SHA-256",
+        "observed": {
+          "exits": [
+            0,
+            0
+          ],
+          "same_tip": true,
+          "blob_as_pinned": true
+        },
+        "ok": true
+      },
+      {
+        "step": "the scan once the branch is back and the table is empty",
+        "expect": "exit 1: it refuses the blob again",
+        "observed": {
+          "exit": 1
+        },
+        "ok": true
+      },
+      {
+        "step": "the scan with the table restored from the commit before the removal",
+        "expect": "exit 0, the waived finding printed as WAIVED",
+        "observed": {
+          "exit": 0,
+          "waived": true
+        },
+        "ok": true
+      }
+    ],
+    "all_ok": true
+  }
 }
