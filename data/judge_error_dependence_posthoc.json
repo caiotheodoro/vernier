@@ -450,5 +450,454 @@
     "overcall_frames_sum_over_judges_and_tasks": 35,
     "overcall_frames_distinct_per_task_summed": 25,
     "registered_unit_statistic_manipulation_phi": 0.5819589088
+  },
+  "audit": {
+    "decision": "D162",
+    "status": "post_hoc",
+    "scope": "added to the D158 file by a later hostile reading; no field outside this block changed",
+    "multiplicity": {
+      "n_tests": 8,
+      "family": "every exact one-sided test this file reports, both tasks",
+      "bonferroni_p": {
+        "hand_ge1.overcalls_given_rater_negative": 0.9036821302,
+        "hand_ge1.errors_given_rater_label": 0.9036821302,
+        "hand_ge1.overcalls_given_rater_negative_and_corpus": 1.0,
+        "hand_ge1.errors_given_rater_label_and_corpus": 1.0,
+        "manipulation.overcalls_given_rater_negative": 0.1800918399,
+        "manipulation.errors_given_rater_label": 0.002348120447,
+        "manipulation.overcalls_given_rater_negative_and_corpus": 0.1410710502,
+        "manipulation.errors_given_rater_label_and_corpus": 0.0007007010718
+      },
+      "holm_p": {
+        "hand_ge1.overcalls_given_rater_negative": 0.4518410651,
+        "hand_ge1.errors_given_rater_label": 0.4518410651,
+        "hand_ge1.overcalls_given_rater_negative_and_corpus": 0.4518410651,
+        "hand_ge1.errors_given_rater_label_and_corpus": 0.4518410651,
+        "manipulation.overcalls_given_rater_negative": 0.1125574,
+        "manipulation.errors_given_rater_label": 0.002054605391,
+        "manipulation.overcalls_given_rater_negative_and_corpus": 0.1058032876,
+        "manipulation.errors_given_rater_label_and_corpus": 0.0007007010718
+      },
+      "below_alpha_after_holm": [
+        "manipulation.errors_given_rater_label",
+        "manipulation.errors_given_rater_label_and_corpus"
+      ],
+      "below_alpha_raw_and_not_after_holm": [
+        "manipulation.overcalls_given_rater_negative",
+        "manipulation.overcalls_given_rater_negative_and_corpus"
+      ]
+    },
+    "fragility": {
+      "hand_ge1.overcalls_given_rater_negative": {
+        "shared_observed": 4,
+        "shared_possible": {
+          "min": 0,
+          "max": 6
+        },
+        "smallest_p_attainable": 0.0006240898689,
+        "smallest_shared_count_that_rejects": 5,
+        "rejects": false,
+        "p_with_one_more_shared_frame": 0.01466611192,
+        "p_with_one_fewer_shared_frame": 0.3969211566,
+        "shared_frames_from_the_other_verdict": 1
+      },
+      "hand_ge1.errors_given_rater_label": {
+        "shared_observed": 4,
+        "shared_possible": {
+          "min": 0,
+          "max": 6
+        },
+        "smallest_p_attainable": 0.0006240898689,
+        "smallest_shared_count_that_rejects": 5,
+        "rejects": false,
+        "p_with_one_more_shared_frame": 0.01466611192,
+        "p_with_one_fewer_shared_frame": 0.3969211566,
+        "shared_frames_from_the_other_verdict": 1
+      },
+      "hand_ge1.overcalls_given_rater_negative_and_corpus": {
+        "shared_observed": 4,
+        "shared_possible": {
+          "min": 0,
+          "max": 6
+        },
+        "smallest_p_attainable": 0.001168831169,
+        "smallest_shared_count_that_rejects": 5,
+        "rejects": false,
+        "p_with_one_more_shared_frame": 0.02298701299,
+        "p_with_one_fewer_shared_frame": 0.460974026,
+        "shared_frames_from_the_other_verdict": 1
+      },
+      "hand_ge1.errors_given_rater_label_and_corpus": {
+        "shared_observed": 4,
+        "shared_possible": {
+          "min": 0,
+          "max": 6
+        },
+        "smallest_p_attainable": 0.001168831169,
+        "smallest_shared_count_that_rejects": 5,
+        "rejects": false,
+        "p_with_one_more_shared_frame": 0.02298701299,
+        "p_with_one_fewer_shared_frame": 0.460974026,
+        "shared_frames_from_the_other_verdict": 1
+      },
+      "manipulation.overcalls_given_rater_negative": {
+        "shared_observed": 6,
+        "shared_possible": {
+          "min": 0,
+          "max": 10
+        },
+        "smallest_p_attainable": 1.080368155e-08,
+        "smallest_shared_count_that_rejects": 6,
+        "rejects": true,
+        "p_with_one_more_shared_frame": 0.002421493968,
+        "p_with_one_fewer_shared_frame": 0.1141218163,
+        "shared_frames_from_the_other_verdict": 1
+      },
+      "manipulation.errors_given_rater_label": {
+        "shared_observed": 8,
+        "shared_possible": {
+          "min": 0,
+          "max": 12
+        },
+        "smallest_p_attainable": 9.078723991e-12,
+        "smallest_shared_count_that_rejects": 6,
+        "rejects": true,
+        "p_with_one_more_shared_frame": 1.252169388e-05,
+        "p_with_one_fewer_shared_frame": 0.003820927504,
+        "shared_frames_from_the_other_verdict": 3
+      },
+      "manipulation.overcalls_given_rater_negative_and_corpus": {
+        "shared_observed": 6,
+        "shared_possible": {
+          "min": 0,
+          "max": 7
+        },
+        "smallest_p_attainable": 0.0009081827264,
+        "smallest_shared_count_that_rejects": 6,
+        "rejects": true,
+        "p_with_one_more_shared_frame": 0.0009081827264,
+        "p_with_one_fewer_shared_frame": 0.1168755487,
+        "shared_frames_from_the_other_verdict": 1
+      },
+      "manipulation.errors_given_rater_label_and_corpus": {
+        "shared_observed": 8,
+        "shared_possible": {
+          "min": 0,
+          "max": 9
+        },
+        "smallest_p_attainable": 7.722642231e-07,
+        "smallest_shared_count_that_rejects": 6,
+        "rejects": true,
+        "p_with_one_more_shared_frame": 7.722642231e-07,
+        "p_with_one_fewer_shared_frame": 0.002343712513,
+        "shared_frames_from_the_other_verdict": 3
+      }
+    },
+    "overcall_odds_ratio": {
+      "what": "exact conditional 95% interval for the odds ratio between the two judges' over-calls on rater-negative frames; one common ratio across corpora in the stratified version",
+      "grid_step": 9.094947018e-13,
+      "hand_ge1": {
+        "overcalls_given_rater_negative": {
+          "n_strata": 1,
+          "shared_observed": 4,
+          "ci95": {
+            "lo": 0.5054059071,
+            "hi": 69.55191439
+          },
+          "sample_odds_ratio": 5.2,
+          "excludes_one": false
+        },
+        "overcalls_given_rater_negative_and_corpus": {
+          "n_strata": 3,
+          "shared_observed": 4,
+          "ci95": {
+            "lo": 0.4304792344,
+            "hi": 57.66991438
+          },
+          "excludes_one": false
+        }
+      },
+      "manipulation": {
+        "overcalls_given_rater_negative": {
+          "n_strata": 1,
+          "shared_observed": 6,
+          "ci95": {
+            "lo": 1.03487226,
+            "hi": 51.41605201
+          },
+          "sample_odds_ratio": 7.125,
+          "excludes_one": true
+        },
+        "overcalls_given_rater_negative_and_corpus": {
+          "n_strata": 3,
+          "shared_observed": 6,
+          "ci95": {
+            "lo": 1.133716771,
+            "hi": 724.1569593
+          },
+          "excludes_one": true
+        }
+      },
+      "task_intervals_overlap": {
+        "pooled_intervals_overlap": true,
+        "corpus_stratified_intervals_overlap": true
+      }
+    },
+    "review_label_sensitivity": {
+      "labels": "the review label where the review pass read the frame, the primary label elsewhere",
+      "n_frames_with_a_review_label": 36,
+      "selection": "review frames were chosen by disagreement with the open judge (D142); the substitution is one-sided by construction and is a sensitivity reading, not a second truth",
+      "tests": {
+        "hand_ge1.overcalls_given_rater_negative": {
+          "shared_observed": 5,
+          "shared_expected_if_independent": 2.8,
+          "p_one_sided_at_least_observed": 0.06184730601,
+          "below_alpha": false
+        },
+        "hand_ge1.errors_given_rater_label": {
+          "shared_observed": 5,
+          "shared_expected_if_independent": 2.8,
+          "p_one_sided_at_least_observed": 0.06184730601,
+          "below_alpha": false
+        },
+        "hand_ge1.overcalls_given_rater_negative_and_corpus": {
+          "shared_observed": 5,
+          "shared_expected_if_independent": 3.227272727,
+          "p_one_sided_at_least_observed": 0.1138961039,
+          "below_alpha": false
+        },
+        "hand_ge1.errors_given_rater_label_and_corpus": {
+          "shared_observed": 5,
+          "shared_expected_if_independent": 3.227272727,
+          "p_one_sided_at_least_observed": 0.1138961039,
+          "below_alpha": false
+        },
+        "manipulation.overcalls_given_rater_negative": {
+          "shared_observed": 4,
+          "shared_expected_if_independent": 2.064516129,
+          "p_one_sided_at_least_observed": 0.09206747605,
+          "below_alpha": false
+        },
+        "manipulation.errors_given_rater_label": {
+          "shared_observed": 6,
+          "shared_expected_if_independent": 2.1300899,
+          "p_one_sided_at_least_observed": 0.001799479524,
+          "below_alpha": true
+        },
+        "manipulation.overcalls_given_rater_negative_and_corpus": {
+          "shared_observed": 4,
+          "shared_expected_if_independent": 1.767232767,
+          "p_one_sided_at_least_observed": 0.03905185723,
+          "below_alpha": true
+        },
+        "manipulation.errors_given_rater_label_and_corpus": {
+          "shared_observed": 6,
+          "shared_expected_if_independent": 1.84886542,
+          "p_one_sided_at_least_observed": 0.0002074301703,
+          "below_alpha": true
+        }
+      },
+      "below_alpha": [
+        "manipulation.errors_given_rater_label",
+        "manipulation.errors_given_rater_label_and_corpus",
+        "manipulation.overcalls_given_rater_negative_and_corpus"
+      ]
+    },
+    "ppi_arm_dependence": {
+      "what": "correlation between the gold-corrected estimate with the vendor's stored labels as the model arm and the one with the open judge as the model arm, through the gold frames and rater labels both are rectified on",
+      "assumes": "gold frames an independent sample, as every printed interval assumes; the tuning weights held at their plug-in values, as the printed variances hold them; the rater as truth. Each recomputed value and standard error matched data/margin_exploratory.json to 1e-09 before this was written.",
+      "prevalence": {
+        "egocentric-10k": {
+          "hand_ge1": {
+            "n_gold_shared": 63,
+            "vendor_arm": {
+              "value": 0.9171528939,
+              "se": 0.0270818637,
+              "lambda": 0.9508196721,
+              "n_unlabelled": 9800,
+              "gold_share_of_variance": 0.9957036026
+            },
+            "open_arm": {
+              "value": 0.9243309002,
+              "se": 0.02797681532,
+              "lambda": 0.9666666667,
+              "n_unlabelled": 137,
+              "gold_share_of_variance": 0.6323797402
+            },
+            "correlation_of_the_two_estimates": 0.3427029314,
+            "vendor_minus_open_pp": -0.7178006299,
+            "se_of_vendor_minus_open_pp": 3.157248777,
+            "se_of_vendor_minus_open_if_independent_pp": 3.89375081
+          },
+          "manipulation": {
+            "n_gold_shared": 63,
+            "vendor_arm": {
+              "value": 0.8443237634,
+              "se": 0.03968842726,
+              "lambda": 0.6483050847,
+              "n_unlabelled": 9800,
+              "gold_share_of_variance": 0.9979214663
+            },
+            "open_arm": {
+              "value": 0.8505570496,
+              "se": 0.03651154779,
+              "lambda": 0.9473684211,
+              "n_unlabelled": 137,
+              "gold_share_of_variance": 0.5458174702
+            },
+            "correlation_of_the_two_estimates": 0.5081556091,
+            "vendor_minus_open_pp": -0.6233286155,
+            "se_of_vendor_minus_open_pp": 3.78885486,
+            "se_of_vendor_minus_open_if_independent_pp": 5.392832632
+          }
+        },
+        "epic-kitchens-100": {
+          "hand_ge1": {
+            "n_gold_shared": 60,
+            "vendor_arm": {
+              "value": 0.8700075586,
+              "se": 0.02350106272,
+              "lambda": 0.962962963,
+              "n_unlabelled": 9800,
+              "gold_share_of_variance": 0.9850568929
+            },
+            "open_arm": {
+              "value": 0.8941798942,
+              "se": 0.03140899293,
+              "lambda": 0.962962963,
+              "n_unlabelled": 140,
+              "gold_share_of_variance": 0.5514781294
+            },
+            "correlation_of_the_two_estimates": 0.7370463572,
+            "vendor_minus_open_pp": -2.41723356,
+            "se_of_vendor_minus_open_pp": 2.123042728,
+            "se_of_vendor_minus_open_if_independent_pp": 3.922785727
+          },
+          "manipulation": {
+            "n_gold_shared": 60,
+            "vendor_arm": {
+              "value": 0.8575403912,
+              "se": 0.02749519499,
+              "lambda": 0.8125,
+              "n_unlabelled": 9800,
+              "gold_share_of_variance": 0.9886569272
+            },
+            "open_arm": {
+              "value": 0.8607142857,
+              "se": 0.04031698826,
+              "lambda": 0.74,
+              "n_unlabelled": 140,
+              "gold_share_of_variance": 0.7681443543
+            },
+            "correlation_of_the_two_estimates": 0.7370979773,
+            "vendor_minus_open_pp": -0.3173894558,
+            "se_of_vendor_minus_open_pp": 2.733613906,
+            "se_of_vendor_minus_open_if_independent_pp": 4.88000542
+          }
+        },
+        "ego4d": {
+          "hand_ge1": {
+            "n_gold_shared": 30,
+            "vendor_arm": {
+              "value": 0.5558385093,
+              "se": 0.06175297987,
+              "lambda": 0.8260869565,
+              "n_unlabelled": 9800,
+              "gold_share_of_variance": 0.9959801093
+            },
+            "open_arm": {
+              "value": 0.6120448179,
+              "se": 0.05603576499,
+              "lambda": 0.9047619048,
+              "n_unlabelled": 170,
+              "gold_share_of_variance": 0.6623910242
+            },
+            "correlation_of_the_two_estimates": 0.3527993346,
+            "vendor_minus_open_pp": -5.620630861,
+            "se_of_vendor_minus_open_pp": 6.716994236,
+            "se_of_vendor_minus_open_if_independent_pp": 8.33872741
+          },
+          "manipulation": {
+            "n_gold_shared": 30,
+            "vendor_arm": {
+              "value": 0.465817303,
+              "se": 0.06295347528,
+              "lambda": 0.7511961722,
+              "n_unlabelled": 9800,
+              "gold_share_of_variance": 0.9963673455
+            },
+            "open_arm": {
+              "value": 0.5,
+              "se": 0.06810065686,
+              "lambda": 0.8095238095,
+              "n_unlabelled": 170,
+              "gold_share_of_variance": 0.8025419882
+            },
+            "correlation_of_the_two_estimates": 0.5804424704,
+            "vendor_minus_open_pp": -3.4182697,
+            "se_of_vendor_minus_open_pp": 6.019904418,
+            "se_of_vendor_minus_open_if_independent_pp": 9.274071121
+          }
+        }
+      },
+      "margins": {
+        "egocentric-10k_minus_epic-kitchens-100": {
+          "hand_ge1": {
+            "vendor_arm_margin_pp": 4.714533537,
+            "open_arm_margin_pp": 3.015100606,
+            "correlation_of_the_two_margins": 0.5328783847,
+            "vendor_minus_open_pp": 1.69943293,
+            "se_of_vendor_minus_open_pp": 3.804672163,
+            "se_of_vendor_minus_open_if_independent_pp": 5.527164122
+          },
+          "manipulation": {
+            "vendor_arm_margin_pp": -1.321662775,
+            "open_arm_margin_pp": -1.015723616,
+            "correlation_of_the_two_margins": 0.5915238938,
+            "vendor_minus_open_pp": -0.3059391597,
+            "se_of_vendor_minus_open_pp": 4.672051599,
+            "se_of_vendor_minus_open_if_independent_pp": 7.273039028
+          }
+        },
+        "egocentric-10k_minus_ego4d": {
+          "hand_ge1": {
+            "vendor_arm_margin_pp": 36.13143846,
+            "open_arm_margin_pp": 31.22860823,
+            "correlation_of_the_two_margins": 0.3505511825,
+            "vendor_minus_open_pp": 4.902830231,
+            "se_of_vendor_minus_open_pp": 7.42200993,
+            "se_of_vendor_minus_open_if_independent_pp": 9.203025056
+          },
+          "manipulation": {
+            "vendor_arm_margin_pp": 37.85064604,
+            "open_arm_margin_pp": 35.05570496,
+            "correlation_of_the_two_margins": 0.5607904289,
+            "vendor_minus_open_pp": 2.794941085,
+            "se_of_vendor_minus_open_pp": 7.112993066,
+            "se_of_vendor_minus_open_if_independent_pp": 10.72804917
+          }
+        }
+      },
+      "summary": {
+        "prevalence_correlation_min": 0.3427029314,
+        "prevalence_correlation_max": 0.7370979773,
+        "margin_correlation_min": 0.3505511825,
+        "margin_correlation_max": 0.5915238938,
+        "n_prevalence_cells": 6,
+        "n_margins": 4
+      }
+    },
+    "summary": {
+      "test_the_paper_quotes": "overcalls_given_rater_negative_and_corpus",
+      "quoted_manipulation_test_below_alpha_after_holm": false,
+      "quoted_manipulation_test_holm_p": 0.1058032876,
+      "n_tests_below_alpha_after_holm": 2,
+      "quoted_hand_test_shared_frames_short_of_rejecting": 1,
+      "quoted_manipulation_test_shared_frames_above_not_rejecting": 1,
+      "tasks_differ_in_overcall_dependence": false,
+      "quoted_manipulation_test_below_alpha_under_review_labels": true,
+      "quoted_manipulation_test_p_under_review_labels": 0.03905185723,
+      "tests_below_alpha_under_review_labels": 3
+    }
   }
 }

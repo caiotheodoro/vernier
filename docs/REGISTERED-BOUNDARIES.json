@@ -847,6 +847,156 @@
       "value": false
     },
     {
+      "bears_on": "judge independence",
+      "field": "audit.fragility.hand_ge1.overcalls_given_rater_negative.rejects",
+      "file": "data/judge_error_dependence_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "judge independence",
+      "field": "audit.fragility.hand_ge1.errors_given_rater_label.rejects",
+      "file": "data/judge_error_dependence_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "judge independence",
+      "field": "audit.fragility.hand_ge1.overcalls_given_rater_negative_and_corpus.rejects",
+      "file": "data/judge_error_dependence_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "judge independence",
+      "field": "audit.fragility.hand_ge1.errors_given_rater_label_and_corpus.rejects",
+      "file": "data/judge_error_dependence_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "judge independence",
+      "field": "audit.fragility.manipulation.overcalls_given_rater_negative.rejects",
+      "file": "data/judge_error_dependence_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "judge independence",
+      "field": "audit.fragility.manipulation.errors_given_rater_label.rejects",
+      "file": "data/judge_error_dependence_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "judge independence",
+      "field": "audit.fragility.manipulation.overcalls_given_rater_negative_and_corpus.rejects",
+      "file": "data/judge_error_dependence_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "judge independence",
+      "field": "audit.fragility.manipulation.errors_given_rater_label_and_corpus.rejects",
+      "file": "data/judge_error_dependence_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "judge independence",
+      "field": "audit.overcall_odds_ratio.hand_ge1.overcalls_given_rater_negative.excludes_one",
+      "file": "data/judge_error_dependence_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "judge independence",
+      "field": "audit.overcall_odds_ratio.hand_ge1.overcalls_given_rater_negative_and_corpus.excludes_one",
+      "file": "data/judge_error_dependence_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "judge independence",
+      "field": "audit.overcall_odds_ratio.manipulation.overcalls_given_rater_negative.excludes_one",
+      "file": "data/judge_error_dependence_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "judge independence",
+      "field": "audit.overcall_odds_ratio.manipulation.overcalls_given_rater_negative_and_corpus.excludes_one",
+      "file": "data/judge_error_dependence_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "judge independence",
+      "field": "audit.overcall_odds_ratio.task_intervals_overlap.pooled_intervals_overlap",
+      "file": "data/judge_error_dependence_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "judge independence",
+      "field": "audit.overcall_odds_ratio.task_intervals_overlap.corpus_stratified_intervals_overlap",
+      "file": "data/judge_error_dependence_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "judge independence",
+      "field": "audit.review_label_sensitivity.tests.hand_ge1.overcalls_given_rater_negative.below_alpha",
+      "file": "data/judge_error_dependence_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "judge independence",
+      "field": "audit.review_label_sensitivity.tests.hand_ge1.errors_given_rater_label.below_alpha",
+      "file": "data/judge_error_dependence_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "judge independence",
+      "field": "audit.review_label_sensitivity.tests.hand_ge1.overcalls_given_rater_negative_and_corpus.below_alpha",
+      "file": "data/judge_error_dependence_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "judge independence",
+      "field": "audit.review_label_sensitivity.tests.hand_ge1.errors_given_rater_label_and_corpus.below_alpha",
+      "file": "data/judge_error_dependence_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "judge independence",
+      "field": "audit.review_label_sensitivity.tests.manipulation.overcalls_given_rater_negative.below_alpha",
+      "file": "data/judge_error_dependence_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "judge independence",
+      "field": "audit.review_label_sensitivity.tests.manipulation.errors_given_rater_label.below_alpha",
+      "file": "data/judge_error_dependence_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "judge independence",
+      "field": "audit.review_label_sensitivity.tests.manipulation.overcalls_given_rater_negative_and_corpus.below_alpha",
+      "file": "data/judge_error_dependence_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "judge independence",
+      "field": "audit.review_label_sensitivity.tests.manipulation.errors_given_rater_label_and_corpus.below_alpha",
+      "file": "data/judge_error_dependence_posthoc.json",
+      "value": true
+    },
+    {
+      "bears_on": "judge independence",
+      "field": "audit.summary.quoted_manipulation_test_below_alpha_after_holm",
+      "file": "data/judge_error_dependence_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "judge independence",
+      "field": "audit.summary.tasks_differ_in_overcall_dependence",
+      "file": "data/judge_error_dependence_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "judge independence",
+      "field": "audit.summary.quoted_manipulation_test_below_alpha_under_review_labels",
+      "file": "data/judge_error_dependence_posthoc.json",
+      "value": true
+    },
+    {
       "bears_on": "corpus difference",
       "field": "gold_only_exact.comparisons.egocentric-10k_minus_epic-kitchens-100.hand_count.rejects_equal_rates",
       "file": "data/ppi_coverage_posthoc.json",

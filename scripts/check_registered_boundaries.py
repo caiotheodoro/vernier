@@ -334,6 +334,17 @@ KNOWN_BOOLEANS: dict[str, str] = {
     # judge-error-dependence row; the registration pins no statistic, so no hypothesis rule).
     "independence_rejected_on_every_test": "judge independence",
     "independence_rejected_on_no_test": "judge independence",
+    # The same file's `audit` block (D162): each exact test's verdict raw, after Holm and under
+    # the review labels, whether an odds-ratio interval excludes one, and whether the two tasks'
+    # intervals overlap. Same row of the registration, same standing: no hypothesis rule.
+    "rejects": "judge independence",
+    "below_alpha": "judge independence",
+    "excludes_one": "judge independence",
+    "quoted_manipulation_test_below_alpha_after_holm": "judge independence",
+    "quoted_manipulation_test_below_alpha_under_review_labels": "judge independence",
+    "tasks_differ_in_overcall_dependence": "judge independence",
+    "pooled_intervals_overlap": "judge independence",
+    "corpus_stratified_intervals_overlap": "judge independence",
     # bookkeeping
     "achievable_by_labelling_alone": "", "published_inside_ci": "", "published_inside": "",
     "published_inside_corrected_ci": "", "excludes_zero": "", "interval_excludes_zero": "",
