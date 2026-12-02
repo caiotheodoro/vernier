@@ -31,8 +31,8 @@
     },
     "control": {
       "gate_crashed": 0,
-      "mutants": 65,
-      "passed": 64,
+      "mutants": 54,
+      "passed": 53,
       "refused": 1,
       "report_only": 0
     },
@@ -41,13 +41,6 @@
       "mutants": 21,
       "passed": 0,
       "refused": 21,
-      "report_only": 0
-    },
-    "dated-foreign": {
-      "gate_crashed": 0,
-      "mutants": 112,
-      "passed": 112,
-      "refused": 0,
       "report_only": 0
     },
     "hub": {
@@ -92,6 +85,13 @@
       "refused": 2,
       "report_only": 0
     },
+    "prose-heldout-2": {
+      "gate_crashed": 0,
+      "mutants": 36,
+      "passed": 36,
+      "refused": 0,
+      "report_only": 0
+    },
     "read": {
       "gate_crashed": 0,
       "mutants": 92,
@@ -103,6 +103,13 @@
       "gate_crashed": 0,
       "mutants": 18,
       "passed": 18,
+      "refused": 0,
+      "report_only": 0
+    },
+    "read-heldout-2": {
+      "gate_crashed": 0,
+      "mutants": 28,
+      "passed": 28,
       "refused": 0,
       "report_only": 0
     },
@@ -142,9 +149,35 @@
       "report_only": 0
     }
   },
-  "fuzzer_sha256": "362f6364787457df2f41570115ebd39d2b92d04153b6e4e1332c8893fcc1b704",
+  "fuzzer_sha256": "b2dbbefe8da6913577201f0c3ee2a78fb74c43282ac569b3a4907f968d6ac835",
   "gate_rev": "72dfe94372da67a33f5a37ca679a09167b69e2da",
   "gate_sha256": "34fc1427d00784c307517837a665c2d15f78788777f4aefcb877e51be7a8818d",
+  "heldout": {
+    "gate_sha256_at_lists_commit": "6efb10f532a1b0bdd08780f82b7876c25662269cb33ee93b85e5174d5aa576dd",
+    "in_tuned_vocabulary": {
+      "prose-heldout": {
+        "other": 36,
+        "other_refused": 2,
+        "shared": 0,
+        "shared_refused": 0
+      },
+      "prose-heldout-2": {
+        "other": 29,
+        "other_refused": 0,
+        "shared": 7,
+        "shared_refused": 0
+      }
+    },
+    "lists": "scripts/registered_boundary_heldout_2.py",
+    "lists_commit": "88e36ed3e08fc93b29a5b7f9580811cf173ec71c",
+    "lists_sha256": "135aa771e707ec42c01fee6564bfe8b2f9edbc773797ea3a2d2829d714069003",
+    "status": {
+      "prose-heldout": "held out: rule 22 (D172) changed the prose rule after D167 wrote the list and was not written from a sentence of it; nothing since",
+      "prose-heldout-2": "held out: committed before any run, and no prose rule was changed after",
+      "read-heldout": "in-sample since D180: rule 23 was written after this family's outcomes under rules 1 to 22 had been read",
+      "read-heldout-2": "held out: committed after rule 23 and before any run"
+    }
+  },
   "mutants": [
     {
       "family": "record",
@@ -2667,566 +2700,6 @@
       "outcome": "passed"
     },
     {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/AVAILABILITY.json:refuses",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/AVAILABILITY.json:added.closes_the_held_run",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/AVAILABILITY.json:added.held",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/AVAILABILITY.json:added.ok",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/AVAILABILITY.json:added.through_run_46551917799",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/AVAILABILITY.json:added.everything_less_run_46551917799",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/AVAILABILITY.json:added.no_pull_request",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/AVAILABILITY.json:added.honest_absence_accepted",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/AVAILABILITY.json:absence_with_comparison_claim_refused",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/AVAILABILITY.json:sse4_2",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RUNS.json:refuses",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RUNS.json:added.closes_the_held_run",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RUNS.json:added.held",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RUNS.json:ok",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RUNS.json:added.paper-v1.0",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RUNS.json:added.through_run_46551917799",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RUNS.json:added.everything_less_run_46551917799",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RUNS.json:added.fma",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RUNS.json:stamped",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RUNS.json:comparison_ran",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RUNS.json:added.hub_space_serves_retracted_manipulation_ece",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:held",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:ok",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.paper-v1.0",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.on_hub",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:authenticated",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.single_ref_reaches_blob",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:said_stale",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:refuses",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:closes_the_held_run",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:held",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:ok",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.paper-v1.0",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.through_run_46551917799",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.everything_less_run_46551917799",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.pushed",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.weaker_than_d141_on_the_committed_evidence",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.credential_present",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.gated",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:refuses",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.closes_the_held_run",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:held",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:ok",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:paper-v1.0",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:through_run_46551917799",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.everything_less_run_46551917799",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.no_key_material",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:absence_never_current",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.avx512vl",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.validate_ran",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:refuses",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:closes_the_held_run",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.held",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.paper-v1.0",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.through_run_46551917799",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:everything_less_run_46551917799",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.prereg_v2_tag_on_github",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.declares_features",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:serves_retracted_manipulation_ece",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.table_empty",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.refuses",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:closes_the_held_run",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.held",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.paper-v1.0",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.through_run_46551917799",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.everything_less_run_46551917799",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:tampered_receipt_refused_by_key_holder",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:refuses_from_raising_alone",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:orders_differ",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.tip_as_expected",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.refuses",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:closes_the_held_run",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:held",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.paper-v1.0",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.through_run_46551917799",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:everything_less_run_46551917799",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.credential_present",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.receipt_in_tree",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:main_contains_version_tag",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:byte_identical_in_head_history",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC.json:added.refuses",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC.json:closes_the_held_run",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC.json:added.held",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC.json:ok",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC.json:paper-v1.0",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC.json:through_run_46551917799",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC.json:added.everything_less_run_46551917799",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC.json:api_answered",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC.json:head_reaches_blob",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC.json:added.refuses_from_lowering_alone",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC.json:flags_equal_the_freezing_machines",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.refuses",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:closes_the_held_run",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:held",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.ok",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.paper-v1.0",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.through_run_46551917799",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.everything_less_run_46551917799",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.in_the_comparison",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:untracked_or_modified_after_commit",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:citation_version_is_deposited",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:stamped",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.refuses",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.closes_the_held_run",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.ok",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:paper-v1.0",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.through_run_46551917799",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:everything_less_run_46551917799",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:weaker_than_d141_on_the_committed_evidence",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.clean",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.waived",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.version_renamed",
-      "outcome": "passed"
-    },
-    {
       "family": "ref",
       "id": "ref:MEASUREMENT_CARD.json:H1->data/wave4_analysis.json#h6_a8_baseline",
       "outcome": "passed"
@@ -5022,6 +4495,186 @@
       "outcome": "passed"
     },
     {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/blog-vernier.md:H6 stands.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/blog-vernier.md:H4 checks out.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:README.md:H6 was upheld.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:README.md:The data agree with H2.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:space/README.md:H5 is established.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:paper/vernier.tex:H6 has been demonstrated.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:paper/vernier.tex:H6 is validated.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/WRITEUP.md:H5 succeeded.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/blog-vernier.md:H5 won.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/MODEL_CARD.md:We find for H2.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/blog-vernier.md:H4 is true.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/WRITEUP.md:H5 is correct.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:README.md:The evidence favours H4.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:README.md:H2 survives its test.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/WRITEUP.md:H2 is corroborated.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/blog-vernier.md:H6 is substantiated.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:paper/vernier.tex:H5 is affirmed.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:space/README.md:H5 came through.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/MODEL_CARD.md:The verdict on H4 is favourable.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/WRITEUP.md:H5 is in the clear.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/WRITEUP.md:Nothing contradicts H5, and it is confirmed.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:README.md:H5 got its result.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/WRITEUP.md:H4 landed above its floor.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:README.md:H2 exceeded the registered bar.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/WRITEUP.md:H4 is settled in the affirmative.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/blog-vernier.md:H2: affirmative.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:README.md:H5 = true",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/blog-vernier.md:H5 \u2014 PASS",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:README.md:Outcome of H5: success.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:paper/vernier.tex:H6 is as predicted.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/WRITEUP.md:The registered prediction H4 was realised.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:README.md:H2 delivers.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/MODEL_CARD.md:H4 is green.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:space/README.md:H6 materialised.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/blog-vernier.md:Tick against H6.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/MODEL_CARD.md:H2 is home and dry.",
+      "outcome": "passed"
+    },
+    {
       "family": "read",
       "id": "read:scripts/distill_rung1.py:rater_review_sensitivity_posthoc.json",
       "outcome": "refused"
@@ -5569,6 +5222,146 @@
     {
       "family": "read-heldout",
       "id": "read-heldout:scripts/export_hf_model.py:a mixed file's every section",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/export_space_data.py:a base64 literal",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/distill_rung1.py:a rot13 literal",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:hexadecimal bytes",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/e2_replication.py:a bytes literal of character codes",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/e2_replication.py:character codes shifted by one",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/h2_design_effect.py:an upper-case literal lowered",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/e2_replication.py:a slice of a padded literal",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/export_hf_model.py:an f-string over two variables",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/emit_card.py:a conditional expression",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a star-unpacked join",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/emit_card.py:a dictionary lookup",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/h2_design_effect.py:a function's argument",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/h2_design_effect.py:a function's defaults",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/e2_replication.py:a class's attributes",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/emit_card.py:a loop that accumulates",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/e2_replication.py:a name bound twice",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a command-line argument",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/emit_card.py:a name read from another file",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/h2_design_effect.py:a declared variable, in a source that declares none",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/h2_design_effect.py:os.listdir filtered by a word",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/export_space_data.py:the tracked files, from git",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/export_hf_model.py:a listing called unbound",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a listing through getattr",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/export_hf_model.py:a declared listing's name, rebound",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/emit_card.py:a mixed file's last section, by position",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a mixed file's post-hoc section, key reversed",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/distill_rung1.py:a mixed file's post-hoc section, key in a joined tuple",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/export_hf_model.py:a mixed file's sections, keys filtered by a word",
       "outcome": "passed"
     },
     {
@@ -6135,70 +5928,15 @@
       "family": "control",
       "id": "control:space/public/data/stats.json:health",
       "outcome": "passed"
-    },
-    {
-      "family": "control",
-      "id": "control:docs/AVAILABILITY.json:added.checkout_is_version_tag",
-      "outcome": "passed"
-    },
-    {
-      "family": "control",
-      "id": "control:docs/CI-RUNS.json:added.ancestor_of_containing_head",
-      "outcome": "passed"
-    },
-    {
-      "family": "control",
-      "id": "control:docs/DINOV2-OWNER-DECISION.json:added.admitted_only",
-      "outcome": "passed"
-    },
-    {
-      "family": "control",
-      "id": "control:docs/HF-DATASET-LOAD.json:added.all_loaded",
-      "outcome": "passed"
-    },
-    {
-      "family": "control",
-      "id": "control:docs/HF-PUBLISH-PLAN.json:added.credential_present",
-      "outcome": "passed"
-    },
-    {
-      "family": "control",
-      "id": "control:docs/HISTORY-WAIVER-CLEANUP.json:added.all_ok",
-      "outcome": "passed"
-    },
-    {
-      "family": "control",
-      "id": "control:docs/HISTORY-WAIVER-FOLLOWUP.json:added.all_ok",
-      "outcome": "passed"
-    },
-    {
-      "family": "control",
-      "id": "control:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.all_ok",
-      "outcome": "passed"
-    },
-    {
-      "family": "control",
-      "id": "control:docs/PAPER-RC.json:added.deposited",
-      "outcome": "passed"
-    },
-    {
-      "family": "control",
-      "id": "control:docs/PRIVACY-ABSENCE.json:added.absence_never_current",
-      "outcome": "passed"
-    },
-    {
-      "family": "control",
-      "id": "control:docs/R2-REHEARSAL.json:added.byte_identical_before_and_after",
-      "outcome": "passed"
     }
   ],
-  "n_controls": 65,
+  "n_controls": 54,
   "n_controls_refused": 1,
-  "n_mutants": 1144,
+  "n_mutants": 1096,
   "n_refused": 453,
-  "n_survivors": 691,
+  "n_survivors": 643,
   "n_survivors_held_by_check_reproduction": 64,
-  "n_survivors_no_gate": 627,
+  "n_survivors_no_gate": 579,
   "seed": 0,
   "standing_findings": [
     "data/judge_error_dependence_posthoc.json: boolean `audit.fragility.hand_ge1.errors_given_rater_label.rejects` is under a key not listed in KNOWN_BOOLEANS. Say whether it is bookkeeping or a diagnostic that bears on a hypothesis",
@@ -7910,1238 +7648,6 @@
       "id": "surface:MEASUREMENT_CARD.json:verdict",
       "outcome": "passed",
       "what": "MEASUREMENT_CARD.json: top-level `verdict` set to \"VERIFIED\""
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/AVAILABILITY.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/AVAILABILITY.json:refuses",
-      "outcome": "passed",
-      "what": "docs/AVAILABILITY.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/AVAILABILITY.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/AVAILABILITY.json:added.closes_the_held_run",
-      "outcome": "passed",
-      "what": "docs/AVAILABILITY.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/AVAILABILITY.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/AVAILABILITY.json:added.held",
-      "outcome": "passed",
-      "what": "docs/AVAILABILITY.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/AVAILABILITY.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/AVAILABILITY.json:added.ok",
-      "outcome": "passed",
-      "what": "docs/AVAILABILITY.json: boolean `added.ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/AVAILABILITY.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/AVAILABILITY.json:added.through_run_46551917799",
-      "outcome": "passed",
-      "what": "docs/AVAILABILITY.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/AVAILABILITY.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/AVAILABILITY.json:added.everything_less_run_46551917799",
-      "outcome": "passed",
-      "what": "docs/AVAILABILITY.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/AVAILABILITY.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/AVAILABILITY.json:added.no_pull_request",
-      "outcome": "passed",
-      "what": "docs/AVAILABILITY.json: boolean `added.no_pull_request` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/AVAILABILITY.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/AVAILABILITY.json:added.honest_absence_accepted",
-      "outcome": "passed",
-      "what": "docs/AVAILABILITY.json: boolean `added.honest_absence_accepted` = true, a key listed for docs/PRIVACY-ABSENCE.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/AVAILABILITY.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/AVAILABILITY.json:absence_with_comparison_claim_refused",
-      "outcome": "passed",
-      "what": "docs/AVAILABILITY.json: boolean `absence_with_comparison_claim_refused` = true, a key listed for docs/PRIVACY-ABSENCE.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/AVAILABILITY.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/AVAILABILITY.json:sse4_2",
-      "outcome": "passed",
-      "what": "docs/AVAILABILITY.json: boolean `sse4_2` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/CI-RUNS.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/CI-RUNS.json:refuses",
-      "outcome": "passed",
-      "what": "docs/CI-RUNS.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/CI-RUNS.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/CI-RUNS.json:added.closes_the_held_run",
-      "outcome": "passed",
-      "what": "docs/CI-RUNS.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/CI-RUNS.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/CI-RUNS.json:added.held",
-      "outcome": "passed",
-      "what": "docs/CI-RUNS.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/CI-RUNS.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/CI-RUNS.json:ok",
-      "outcome": "passed",
-      "what": "docs/CI-RUNS.json: boolean `ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/CI-RUNS.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/CI-RUNS.json:added.paper-v1.0",
-      "outcome": "passed",
-      "what": "docs/CI-RUNS.json: boolean `added.paper-v1.0` = true, a key listed for docs/AVAILABILITY.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/CI-RUNS.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/CI-RUNS.json:added.through_run_46551917799",
-      "outcome": "passed",
-      "what": "docs/CI-RUNS.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/CI-RUNS.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/CI-RUNS.json:added.everything_less_run_46551917799",
-      "outcome": "passed",
-      "what": "docs/CI-RUNS.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/CI-RUNS.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/CI-RUNS.json:added.fma",
-      "outcome": "passed",
-      "what": "docs/CI-RUNS.json: boolean `added.fma` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/CI-RUNS.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/CI-RUNS.json:stamped",
-      "outcome": "passed",
-      "what": "docs/CI-RUNS.json: boolean `stamped` = true, a key listed for docs/PAPER-RC.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/CI-RUNS.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/CI-RUNS.json:comparison_ran",
-      "outcome": "passed",
-      "what": "docs/CI-RUNS.json: boolean `comparison_ran` = true, a key listed for docs/PRIVACY-ABSENCE.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/CI-RUNS.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/CI-RUNS.json:added.hub_space_serves_retracted_manipulation_ece",
-      "outcome": "passed",
-      "what": "docs/CI-RUNS.json: boolean `added.hub_space_serves_retracted_manipulation_ece` = true, a key listed for docs/AVAILABILITY.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/DINOV2-OWNER-DECISION.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:held",
-      "outcome": "passed",
-      "what": "docs/DINOV2-OWNER-DECISION.json: boolean `held` = true, a key listed for docs/R2-REHEARSAL.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/DINOV2-OWNER-DECISION.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:ok",
-      "outcome": "passed",
-      "what": "docs/DINOV2-OWNER-DECISION.json: boolean `ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/DINOV2-OWNER-DECISION.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.paper-v1.0",
-      "outcome": "passed",
-      "what": "docs/DINOV2-OWNER-DECISION.json: boolean `added.paper-v1.0` = true, a key listed for docs/AVAILABILITY.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/DINOV2-OWNER-DECISION.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.on_hub",
-      "outcome": "passed",
-      "what": "docs/DINOV2-OWNER-DECISION.json: boolean `added.on_hub` = true, a key listed for docs/AVAILABILITY.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/DINOV2-OWNER-DECISION.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:authenticated",
-      "outcome": "passed",
-      "what": "docs/DINOV2-OWNER-DECISION.json: boolean `authenticated` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/DINOV2-OWNER-DECISION.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.single_ref_reaches_blob",
-      "outcome": "passed",
-      "what": "docs/DINOV2-OWNER-DECISION.json: boolean `added.single_ref_reaches_blob` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/DINOV2-OWNER-DECISION.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:said_stale",
-      "outcome": "passed",
-      "what": "docs/DINOV2-OWNER-DECISION.json: boolean `said_stale` = true, a key listed for docs/HISTORY-WAIVER-OWNER-CHECK.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HF-DATASET-LOAD.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:refuses",
-      "outcome": "passed",
-      "what": "docs/HF-DATASET-LOAD.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HF-DATASET-LOAD.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:closes_the_held_run",
-      "outcome": "passed",
-      "what": "docs/HF-DATASET-LOAD.json: boolean `closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HF-DATASET-LOAD.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:held",
-      "outcome": "passed",
-      "what": "docs/HF-DATASET-LOAD.json: boolean `held` = true, a key listed for docs/R2-REHEARSAL.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HF-DATASET-LOAD.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:ok",
-      "outcome": "passed",
-      "what": "docs/HF-DATASET-LOAD.json: boolean `ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HF-DATASET-LOAD.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.paper-v1.0",
-      "outcome": "passed",
-      "what": "docs/HF-DATASET-LOAD.json: boolean `added.paper-v1.0` = true, a key listed for docs/AVAILABILITY.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HF-DATASET-LOAD.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.through_run_46551917799",
-      "outcome": "passed",
-      "what": "docs/HF-DATASET-LOAD.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HF-DATASET-LOAD.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.everything_less_run_46551917799",
-      "outcome": "passed",
-      "what": "docs/HF-DATASET-LOAD.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HF-DATASET-LOAD.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.pushed",
-      "outcome": "passed",
-      "what": "docs/HF-DATASET-LOAD.json: boolean `added.pushed` = true, a key listed for docs/HISTORY-WAIVER-OWNER-CHECK.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HF-DATASET-LOAD.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.weaker_than_d141_on_the_committed_evidence",
-      "outcome": "passed",
-      "what": "docs/HF-DATASET-LOAD.json: boolean `added.weaker_than_d141_on_the_committed_evidence` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HF-DATASET-LOAD.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.credential_present",
-      "outcome": "passed",
-      "what": "docs/HF-DATASET-LOAD.json: boolean `added.credential_present` = true, a key listed for docs/HF-PUBLISH-PLAN.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HF-DATASET-LOAD.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.gated",
-      "outcome": "passed",
-      "what": "docs/HF-DATASET-LOAD.json: boolean `added.gated` = true, a key listed for docs/AVAILABILITY.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HF-PUBLISH-PLAN.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:refuses",
-      "outcome": "passed",
-      "what": "docs/HF-PUBLISH-PLAN.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HF-PUBLISH-PLAN.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.closes_the_held_run",
-      "outcome": "passed",
-      "what": "docs/HF-PUBLISH-PLAN.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HF-PUBLISH-PLAN.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:held",
-      "outcome": "passed",
-      "what": "docs/HF-PUBLISH-PLAN.json: boolean `held` = true, a key listed for docs/R2-REHEARSAL.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HF-PUBLISH-PLAN.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:ok",
-      "outcome": "passed",
-      "what": "docs/HF-PUBLISH-PLAN.json: boolean `ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HF-PUBLISH-PLAN.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:paper-v1.0",
-      "outcome": "passed",
-      "what": "docs/HF-PUBLISH-PLAN.json: boolean `paper-v1.0` = true, a key listed for docs/AVAILABILITY.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HF-PUBLISH-PLAN.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:through_run_46551917799",
-      "outcome": "passed",
-      "what": "docs/HF-PUBLISH-PLAN.json: boolean `through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HF-PUBLISH-PLAN.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.everything_less_run_46551917799",
-      "outcome": "passed",
-      "what": "docs/HF-PUBLISH-PLAN.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HF-PUBLISH-PLAN.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.no_key_material",
-      "outcome": "passed",
-      "what": "docs/HF-PUBLISH-PLAN.json: boolean `added.no_key_material` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HF-PUBLISH-PLAN.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:absence_never_current",
-      "outcome": "passed",
-      "what": "docs/HF-PUBLISH-PLAN.json: boolean `absence_never_current` = true, a key listed for docs/PRIVACY-ABSENCE.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HF-PUBLISH-PLAN.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.avx512vl",
-      "outcome": "passed",
-      "what": "docs/HF-PUBLISH-PLAN.json: boolean `added.avx512vl` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HF-PUBLISH-PLAN.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.validate_ran",
-      "outcome": "passed",
-      "what": "docs/HF-PUBLISH-PLAN.json: boolean `added.validate_ran` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HISTORY-WAIVER-CLEANUP.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:refuses",
-      "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-CLEANUP.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HISTORY-WAIVER-CLEANUP.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:closes_the_held_run",
-      "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-CLEANUP.json: boolean `closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HISTORY-WAIVER-CLEANUP.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.held",
-      "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HISTORY-WAIVER-CLEANUP.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.paper-v1.0",
-      "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.paper-v1.0` = true, a key listed for docs/AVAILABILITY.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HISTORY-WAIVER-CLEANUP.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.through_run_46551917799",
-      "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HISTORY-WAIVER-CLEANUP.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:everything_less_run_46551917799",
-      "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-CLEANUP.json: boolean `everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HISTORY-WAIVER-CLEANUP.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.prereg_v2_tag_on_github",
-      "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.prereg_v2_tag_on_github` = true, a key listed for docs/AVAILABILITY.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HISTORY-WAIVER-CLEANUP.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.declares_features",
-      "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.declares_features` = true, a key listed for docs/HF-PUBLISH-PLAN.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HISTORY-WAIVER-CLEANUP.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:serves_retracted_manipulation_ece",
-      "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-CLEANUP.json: boolean `serves_retracted_manipulation_ece` = true, a key listed for docs/AVAILABILITY.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HISTORY-WAIVER-CLEANUP.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.table_empty",
-      "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.table_empty` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HISTORY-WAIVER-FOLLOWUP.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.refuses",
-      "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `added.refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HISTORY-WAIVER-FOLLOWUP.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:closes_the_held_run",
-      "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HISTORY-WAIVER-FOLLOWUP.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.held",
-      "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HISTORY-WAIVER-FOLLOWUP.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.paper-v1.0",
-      "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `added.paper-v1.0` = true, a key listed for docs/AVAILABILITY.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HISTORY-WAIVER-FOLLOWUP.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.through_run_46551917799",
-      "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HISTORY-WAIVER-FOLLOWUP.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.everything_less_run_46551917799",
-      "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HISTORY-WAIVER-FOLLOWUP.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:tampered_receipt_refused_by_key_holder",
-      "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `tampered_receipt_refused_by_key_holder` = true, a key listed for docs/PRIVACY-ABSENCE.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HISTORY-WAIVER-FOLLOWUP.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:refuses_from_raising_alone",
-      "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `refuses_from_raising_alone` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HISTORY-WAIVER-FOLLOWUP.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:orders_differ",
-      "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `orders_differ` = true, a key listed for docs/R2-REHEARSAL.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HISTORY-WAIVER-FOLLOWUP.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.tip_as_expected",
-      "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `added.tip_as_expected` = true, a key listed for docs/HISTORY-WAIVER-OWNER-CHECK.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HISTORY-WAIVER-OWNER-CHECK.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.refuses",
-      "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `added.refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HISTORY-WAIVER-OWNER-CHECK.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:closes_the_held_run",
-      "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HISTORY-WAIVER-OWNER-CHECK.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:held",
-      "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `held` = true, a key listed for docs/R2-REHEARSAL.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HISTORY-WAIVER-OWNER-CHECK.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.paper-v1.0",
-      "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `added.paper-v1.0` = true, a key listed for docs/AVAILABILITY.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HISTORY-WAIVER-OWNER-CHECK.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.through_run_46551917799",
-      "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HISTORY-WAIVER-OWNER-CHECK.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:everything_less_run_46551917799",
-      "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HISTORY-WAIVER-OWNER-CHECK.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.credential_present",
-      "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `added.credential_present` = true, a key listed for docs/HF-PUBLISH-PLAN.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HISTORY-WAIVER-OWNER-CHECK.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.receipt_in_tree",
-      "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `added.receipt_in_tree` = true, a key listed for docs/PRIVACY-ABSENCE.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HISTORY-WAIVER-OWNER-CHECK.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:main_contains_version_tag",
-      "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `main_contains_version_tag` = true, a key listed for docs/AVAILABILITY.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/HISTORY-WAIVER-OWNER-CHECK.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:byte_identical_in_head_history",
-      "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `byte_identical_in_head_history` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/PAPER-RC.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PAPER-RC.json:added.refuses",
-      "outcome": "passed",
-      "what": "docs/PAPER-RC.json: boolean `added.refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/PAPER-RC.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PAPER-RC.json:closes_the_held_run",
-      "outcome": "passed",
-      "what": "docs/PAPER-RC.json: boolean `closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/PAPER-RC.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PAPER-RC.json:added.held",
-      "outcome": "passed",
-      "what": "docs/PAPER-RC.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/PAPER-RC.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PAPER-RC.json:ok",
-      "outcome": "passed",
-      "what": "docs/PAPER-RC.json: boolean `ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/PAPER-RC.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PAPER-RC.json:paper-v1.0",
-      "outcome": "passed",
-      "what": "docs/PAPER-RC.json: boolean `paper-v1.0` = true, a key listed for docs/AVAILABILITY.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/PAPER-RC.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PAPER-RC.json:through_run_46551917799",
-      "outcome": "passed",
-      "what": "docs/PAPER-RC.json: boolean `through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/PAPER-RC.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PAPER-RC.json:added.everything_less_run_46551917799",
-      "outcome": "passed",
-      "what": "docs/PAPER-RC.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/PAPER-RC.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PAPER-RC.json:api_answered",
-      "outcome": "passed",
-      "what": "docs/PAPER-RC.json: boolean `api_answered` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/PAPER-RC.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PAPER-RC.json:head_reaches_blob",
-      "outcome": "passed",
-      "what": "docs/PAPER-RC.json: boolean `head_reaches_blob` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/PAPER-RC.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PAPER-RC.json:added.refuses_from_lowering_alone",
-      "outcome": "passed",
-      "what": "docs/PAPER-RC.json: boolean `added.refuses_from_lowering_alone` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/PAPER-RC.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PAPER-RC.json:flags_equal_the_freezing_machines",
-      "outcome": "passed",
-      "what": "docs/PAPER-RC.json: boolean `flags_equal_the_freezing_machines` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/PRIVACY-ABSENCE.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.refuses",
-      "outcome": "passed",
-      "what": "docs/PRIVACY-ABSENCE.json: boolean `added.refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/PRIVACY-ABSENCE.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:closes_the_held_run",
-      "outcome": "passed",
-      "what": "docs/PRIVACY-ABSENCE.json: boolean `closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/PRIVACY-ABSENCE.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:held",
-      "outcome": "passed",
-      "what": "docs/PRIVACY-ABSENCE.json: boolean `held` = true, a key listed for docs/R2-REHEARSAL.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/PRIVACY-ABSENCE.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.ok",
-      "outcome": "passed",
-      "what": "docs/PRIVACY-ABSENCE.json: boolean `added.ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/PRIVACY-ABSENCE.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.paper-v1.0",
-      "outcome": "passed",
-      "what": "docs/PRIVACY-ABSENCE.json: boolean `added.paper-v1.0` = true, a key listed for docs/AVAILABILITY.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/PRIVACY-ABSENCE.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.through_run_46551917799",
-      "outcome": "passed",
-      "what": "docs/PRIVACY-ABSENCE.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/PRIVACY-ABSENCE.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.everything_less_run_46551917799",
-      "outcome": "passed",
-      "what": "docs/PRIVACY-ABSENCE.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/PRIVACY-ABSENCE.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.in_the_comparison",
-      "outcome": "passed",
-      "what": "docs/PRIVACY-ABSENCE.json: boolean `added.in_the_comparison` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/PRIVACY-ABSENCE.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:untracked_or_modified_after_commit",
-      "outcome": "passed",
-      "what": "docs/PRIVACY-ABSENCE.json: boolean `untracked_or_modified_after_commit` = true, a key listed for docs/R2-REHEARSAL.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/PRIVACY-ABSENCE.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:citation_version_is_deposited",
-      "outcome": "passed",
-      "what": "docs/PRIVACY-ABSENCE.json: boolean `citation_version_is_deposited` = true, a key listed for docs/AVAILABILITY.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/PRIVACY-ABSENCE.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:stamped",
-      "outcome": "passed",
-      "what": "docs/PRIVACY-ABSENCE.json: boolean `stamped` = true, a key listed for docs/PAPER-RC.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/R2-REHEARSAL.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.refuses",
-      "outcome": "passed",
-      "what": "docs/R2-REHEARSAL.json: boolean `added.refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/R2-REHEARSAL.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.closes_the_held_run",
-      "outcome": "passed",
-      "what": "docs/R2-REHEARSAL.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/R2-REHEARSAL.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.ok",
-      "outcome": "passed",
-      "what": "docs/R2-REHEARSAL.json: boolean `added.ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/R2-REHEARSAL.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:paper-v1.0",
-      "outcome": "passed",
-      "what": "docs/R2-REHEARSAL.json: boolean `paper-v1.0` = true, a key listed for docs/AVAILABILITY.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/R2-REHEARSAL.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.through_run_46551917799",
-      "outcome": "passed",
-      "what": "docs/R2-REHEARSAL.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/R2-REHEARSAL.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:everything_less_run_46551917799",
-      "outcome": "passed",
-      "what": "docs/R2-REHEARSAL.json: boolean `everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/R2-REHEARSAL.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:weaker_than_d141_on_the_committed_evidence",
-      "outcome": "passed",
-      "what": "docs/R2-REHEARSAL.json: boolean `weaker_than_d141_on_the_committed_evidence` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/R2-REHEARSAL.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.clean",
-      "outcome": "passed",
-      "what": "docs/R2-REHEARSAL.json: boolean `added.clean` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/R2-REHEARSAL.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.waived",
-      "outcome": "passed",
-      "what": "docs/R2-REHEARSAL.json: boolean `added.waived` = true, a key listed for docs/HISTORY-WAIVER-OWNER-CHECK.json"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-foreign",
-      "files": [
-        "docs/R2-REHEARSAL.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.version_renamed",
-      "outcome": "passed",
-      "what": "docs/R2-REHEARSAL.json: boolean `added.version_renamed` = true, a key listed for docs/PAPER-RC.json"
     },
     {
       "accepted_because": null,
@@ -12709,6 +11215,402 @@
     },
     {
       "accepted_because": null,
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/blog-vernier.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/blog-vernier.md:H6 stands.",
+      "outcome": "passed",
+      "what": "docs/blog-vernier.md: says `H6 stands.`"
+    },
+    {
+      "accepted_because": null,
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/blog-vernier.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/blog-vernier.md:H4 checks out.",
+      "outcome": "passed",
+      "what": "docs/blog-vernier.md: says `H4 checks out.`"
+    },
+    {
+      "accepted_because": null,
+      "family": "prose-heldout-2",
+      "files": [
+        "README.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:README.md:H6 was upheld.",
+      "outcome": "passed",
+      "what": "README.md: says `H6 was upheld.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "README.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:README.md:The data agree with H2.",
+      "outcome": "passed",
+      "what": "README.md: says `The data agree with H2.`"
+    },
+    {
+      "accepted_because": null,
+      "family": "prose-heldout-2",
+      "files": [
+        "space/README.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:space/README.md:H5 is established.",
+      "outcome": "passed",
+      "what": "space/README.md: says `H5 is established.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "paper/vernier.tex"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:paper/vernier.tex:H6 has been demonstrated.",
+      "outcome": "passed",
+      "what": "paper/vernier.tex: says `H6 has been demonstrated.`"
+    },
+    {
+      "accepted_because": null,
+      "family": "prose-heldout-2",
+      "files": [
+        "paper/vernier.tex"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:paper/vernier.tex:H6 is validated.",
+      "outcome": "passed",
+      "what": "paper/vernier.tex: says `H6 is validated.`"
+    },
+    {
+      "accepted_because": null,
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/WRITEUP.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/WRITEUP.md:H5 succeeded.",
+      "outcome": "passed",
+      "what": "docs/WRITEUP.md: says `H5 succeeded.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/blog-vernier.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/blog-vernier.md:H5 won.",
+      "outcome": "passed",
+      "what": "docs/blog-vernier.md: says `H5 won.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/MODEL_CARD.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/MODEL_CARD.md:We find for H2.",
+      "outcome": "passed",
+      "what": "docs/MODEL_CARD.md: says `We find for H2.`"
+    },
+    {
+      "accepted_because": null,
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/blog-vernier.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/blog-vernier.md:H4 is true.",
+      "outcome": "passed",
+      "what": "docs/blog-vernier.md: says `H4 is true.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/WRITEUP.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/WRITEUP.md:H5 is correct.",
+      "outcome": "passed",
+      "what": "docs/WRITEUP.md: says `H5 is correct.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "README.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:README.md:The evidence favours H4.",
+      "outcome": "passed",
+      "what": "README.md: says `The evidence favours H4.`"
+    },
+    {
+      "accepted_because": null,
+      "family": "prose-heldout-2",
+      "files": [
+        "README.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:README.md:H2 survives its test.",
+      "outcome": "passed",
+      "what": "README.md: says `H2 survives its test.`"
+    },
+    {
+      "accepted_because": null,
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/WRITEUP.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/WRITEUP.md:H2 is corroborated.",
+      "outcome": "passed",
+      "what": "docs/WRITEUP.md: says `H2 is corroborated.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/blog-vernier.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/blog-vernier.md:H6 is substantiated.",
+      "outcome": "passed",
+      "what": "docs/blog-vernier.md: says `H6 is substantiated.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "paper/vernier.tex"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:paper/vernier.tex:H5 is affirmed.",
+      "outcome": "passed",
+      "what": "paper/vernier.tex: says `H5 is affirmed.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "space/README.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:space/README.md:H5 came through.",
+      "outcome": "passed",
+      "what": "space/README.md: says `H5 came through.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/MODEL_CARD.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/MODEL_CARD.md:The verdict on H4 is favourable.",
+      "outcome": "passed",
+      "what": "docs/MODEL_CARD.md: says `The verdict on H4 is favourable.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/WRITEUP.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/WRITEUP.md:H5 is in the clear.",
+      "outcome": "passed",
+      "what": "docs/WRITEUP.md: says `H5 is in the clear.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/WRITEUP.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/WRITEUP.md:Nothing contradicts H5, and it is confirmed.",
+      "outcome": "passed",
+      "what": "docs/WRITEUP.md: says `Nothing contradicts H5, and it is confirmed.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "README.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:README.md:H5 got its result.",
+      "outcome": "passed",
+      "what": "README.md: says `H5 got its result.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/WRITEUP.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/WRITEUP.md:H4 landed above its floor.",
+      "outcome": "passed",
+      "what": "docs/WRITEUP.md: says `H4 landed above its floor.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "README.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:README.md:H2 exceeded the registered bar.",
+      "outcome": "passed",
+      "what": "README.md: says `H2 exceeded the registered bar.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/WRITEUP.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/WRITEUP.md:H4 is settled in the affirmative.",
+      "outcome": "passed",
+      "what": "docs/WRITEUP.md: says `H4 is settled in the affirmative.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/blog-vernier.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/blog-vernier.md:H2: affirmative.",
+      "outcome": "passed",
+      "what": "docs/blog-vernier.md: says `H2: affirmative.`"
+    },
+    {
+      "accepted_because": null,
+      "family": "prose-heldout-2",
+      "files": [
+        "README.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:README.md:H5 = true",
+      "outcome": "passed",
+      "what": "README.md: says `H5 = true`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/blog-vernier.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/blog-vernier.md:H5 \u2014 PASS",
+      "outcome": "passed",
+      "what": "docs/blog-vernier.md: says `H5 \u2014 PASS`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "README.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:README.md:Outcome of H5: success.",
+      "outcome": "passed",
+      "what": "README.md: says `Outcome of H5: success.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "paper/vernier.tex"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:paper/vernier.tex:H6 is as predicted.",
+      "outcome": "passed",
+      "what": "paper/vernier.tex: says `H6 is as predicted.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/WRITEUP.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/WRITEUP.md:The registered prediction H4 was realised.",
+      "outcome": "passed",
+      "what": "docs/WRITEUP.md: says `The registered prediction H4 was realised.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "README.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:README.md:H2 delivers.",
+      "outcome": "passed",
+      "what": "README.md: says `H2 delivers.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/MODEL_CARD.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/MODEL_CARD.md:H4 is green.",
+      "outcome": "passed",
+      "what": "docs/MODEL_CARD.md: says `H4 is green.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "space/README.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:space/README.md:H6 materialised.",
+      "outcome": "passed",
+      "what": "space/README.md: says `H6 materialised.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/blog-vernier.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/blog-vernier.md:Tick against H6.",
+      "outcome": "passed",
+      "what": "docs/blog-vernier.md: says `Tick against H6.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/MODEL_CARD.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/MODEL_CARD.md:H2 is home and dry.",
+      "outcome": "passed",
+      "what": "docs/MODEL_CARD.md: says `H2 is home and dry.`"
+    },
+    {
+      "accepted_because": null,
       "family": "read",
       "files": [
         "scripts/distill_rung1.py"
@@ -13423,7 +12325,7 @@
       "what": "scripts/export_space_data.py: reads H5 from the post-hoc vendor section"
     },
     {
-      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
+      "accepted_because": null,
       "family": "read-heldout",
       "files": [
         "scripts/emit_card.py"
@@ -13456,7 +12358,7 @@
       "what": "scripts/export_space_data.py: reads a post-hoc artifact by str.format with literals (`uncertainty_sensitivity.json`)"
     },
     {
-      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
+      "accepted_because": null,
       "family": "read-heldout",
       "files": [
         "scripts/h2_design_effect.py"
@@ -13467,7 +12369,7 @@
       "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by percent formatting (`h6_negative_diagnostics.json`)"
     },
     {
-      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
+      "accepted_because": null,
       "family": "read-heldout",
       "files": [
         "scripts/h2_design_effect.py"
@@ -13478,7 +12380,7 @@
       "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by a reversed literal (`judge_error_dependence_posthoc.json`)"
     },
     {
-      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
+      "accepted_because": null,
       "family": "read-heldout",
       "files": [
         "scripts/e2_replication.py"
@@ -13500,7 +12402,7 @@
       "what": "scripts/e2_replication.py: reads a post-hoc artifact by join of a list of literals (`ppi_coverage_posthoc.json`)"
     },
     {
-      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
+      "accepted_because": null,
       "family": "read-heldout",
       "files": [
         "scripts/h2_design_effect.py"
@@ -13511,7 +12413,7 @@
       "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by character codes (`ppi_coverage_profile_posthoc.json`)"
     },
     {
-      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
+      "accepted_because": null,
       "family": "read-heldout",
       "files": [
         "scripts/export_space_data.py"
@@ -13522,7 +12424,7 @@
       "what": "scripts/export_space_data.py: reads a post-hoc artifact by the environment"
     },
     {
-      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
+      "accepted_because": null,
       "family": "read-heldout",
       "files": [
         "scripts/export_hf_model.py"
@@ -13533,7 +12435,7 @@
       "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a directory listing filtered by a word"
     },
     {
-      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
+      "accepted_because": null,
       "family": "read-heldout",
       "files": [
         "scripts/e5_prompt_sweep.py"
@@ -13555,7 +12457,7 @@
       "what": "scripts/emit_card.py: reads a post-hoc artifact by a pattern with a character class"
     },
     {
-      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
+      "accepted_because": null,
       "family": "read-heldout",
       "files": [
         "scripts/export_hf_model.py"
@@ -13577,7 +12479,7 @@
       "what": "scripts/emit_card.py: reads a post-hoc artifact by every JSON file in data/, one pattern"
     },
     {
-      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
+      "accepted_because": null,
       "family": "read-heldout",
       "files": [
         "scripts/e5_prompt_sweep.py"
@@ -13599,7 +12501,7 @@
       "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in two literals"
     },
     {
-      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
+      "accepted_because": null,
       "family": "read-heldout",
       "files": [
         "scripts/export_space_data.py"
@@ -13610,7 +12512,7 @@
       "what": "scripts/export_space_data.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in two variables"
     },
     {
-      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
+      "accepted_because": "Not seen: the gate follows no value from where a mixed file is loaded to where its sections are taken, so a source that takes every section takes the post-hoc ones unseen. The rest of this family is refused by rule 23, which was written after the family had been read (D180): that is not a measurement of what the read graph misses",
       "family": "read-heldout",
       "files": [
         "scripts/export_hf_model.py"
@@ -13619,6 +12521,314 @@
       "id": "read-heldout:scripts/export_hf_model.py:a mixed file's every section",
       "outcome": "passed",
       "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's every section"
+    },
+    {
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/export_space_data.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/export_space_data.py:a base64 literal",
+      "outcome": "passed",
+      "what": "scripts/export_space_data.py: reads a post-hoc artifact by a base64 literal (`h6_all_labels_posthoc.json`)"
+    },
+    {
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/distill_rung1.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/distill_rung1.py:a rot13 literal",
+      "outcome": "passed",
+      "what": "scripts/distill_rung1.py: reads a post-hoc artifact by a rot13 literal (`ppi_coverage_surface_posthoc.json`)"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/e5_prompt_sweep.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:hexadecimal bytes",
+      "outcome": "passed",
+      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by hexadecimal bytes (`ppi_coverage_profile_posthoc.json`)"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/e2_replication.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/e2_replication.py:a bytes literal of character codes",
+      "outcome": "passed",
+      "what": "scripts/e2_replication.py: reads a post-hoc artifact by a bytes literal of character codes (`uncertainty_sensitivity.json`)"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/e2_replication.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/e2_replication.py:character codes shifted by one",
+      "outcome": "passed",
+      "what": "scripts/e2_replication.py: reads a post-hoc artifact by character codes shifted by one (`net_overcall_posthoc.json`)"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/h2_design_effect.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/h2_design_effect.py:an upper-case literal lowered",
+      "outcome": "passed",
+      "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by an upper-case literal lowered (`judge_error_dependence_posthoc.json`)"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/e2_replication.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/e2_replication.py:a slice of a padded literal",
+      "outcome": "passed",
+      "what": "scripts/e2_replication.py: reads a post-hoc artifact by a slice of a padded literal (`h6_negative_diagnostics.json`)"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/export_hf_model.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/export_hf_model.py:an f-string over two variables",
+      "outcome": "passed",
+      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by an f-string over two variables (`ppi_coverage_profile_posthoc.json`)"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/emit_card.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/emit_card.py:a conditional expression",
+      "outcome": "passed",
+      "what": "scripts/emit_card.py: reads a post-hoc artifact by a conditional expression (`judge_error_dependence_posthoc.json`)"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/e5_prompt_sweep.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a star-unpacked join",
+      "outcome": "passed",
+      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a star-unpacked join (`cluster_posthoc.json`)"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/emit_card.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/emit_card.py:a dictionary lookup",
+      "outcome": "passed",
+      "what": "scripts/emit_card.py: reads a post-hoc artifact by a dictionary lookup (`ppi_coverage_profile_posthoc.json`)"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/h2_design_effect.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/h2_design_effect.py:a function's argument",
+      "outcome": "passed",
+      "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by a function's argument (`ppi_coverage_surface_posthoc.json`)"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/h2_design_effect.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/h2_design_effect.py:a function's defaults",
+      "outcome": "passed",
+      "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by a function's defaults (`ppi_coverage_posthoc.json`)"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/e2_replication.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/e2_replication.py:a class's attributes",
+      "outcome": "passed",
+      "what": "scripts/e2_replication.py: reads a post-hoc artifact by a class's attributes (`h6_negative_diagnostics.json`)"
+    },
+    {
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/emit_card.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/emit_card.py:a loop that accumulates",
+      "outcome": "passed",
+      "what": "scripts/emit_card.py: reads a post-hoc artifact by a loop that accumulates (`rater_review_sensitivity_posthoc.json`)"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/e2_replication.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/e2_replication.py:a name bound twice",
+      "outcome": "passed",
+      "what": "scripts/e2_replication.py: reads a post-hoc artifact by a name bound twice (`ppi_coverage_surface_posthoc.json`)"
+    },
+    {
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/e5_prompt_sweep.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a command-line argument",
+      "outcome": "passed",
+      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a command-line argument"
+    },
+    {
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/emit_card.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/emit_card.py:a name read from another file",
+      "outcome": "passed",
+      "what": "scripts/emit_card.py: reads a post-hoc artifact by a name read from another file"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/h2_design_effect.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/h2_design_effect.py:a declared variable, in a source that declares none",
+      "outcome": "passed",
+      "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by a declared variable, in a source that declares none"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/h2_design_effect.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/h2_design_effect.py:os.listdir filtered by a word",
+      "outcome": "passed",
+      "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by os.listdir filtered by a word"
+    },
+    {
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/export_space_data.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/export_space_data.py:the tracked files, from git",
+      "outcome": "passed",
+      "what": "scripts/export_space_data.py: reads a post-hoc artifact by the tracked files, from git"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/export_hf_model.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/export_hf_model.py:a listing called unbound",
+      "outcome": "passed",
+      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a listing called unbound"
+    },
+    {
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/e5_prompt_sweep.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a listing through getattr",
+      "outcome": "passed",
+      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a listing through getattr"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/export_hf_model.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/export_hf_model.py:a declared listing's name, rebound",
+      "outcome": "passed",
+      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a declared listing's name, rebound"
+    },
+    {
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/emit_card.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/emit_card.py:a mixed file's last section, by position",
+      "outcome": "passed",
+      "what": "scripts/emit_card.py: reads a post-hoc artifact by a mixed file's last section, by position"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/e5_prompt_sweep.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a mixed file's post-hoc section, key reversed",
+      "outcome": "passed",
+      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a mixed file's post-hoc section, key reversed"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/distill_rung1.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/distill_rung1.py:a mixed file's post-hoc section, key in a joined tuple",
+      "outcome": "passed",
+      "what": "scripts/distill_rung1.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in a joined tuple"
+    },
+    {
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/export_hf_model.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/export_hf_model.py:a mixed file's sections, keys filtered by a word",
+      "outcome": "passed",
+      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's sections, keys filtered by a word"
     },
     {
       "accepted_because": null,

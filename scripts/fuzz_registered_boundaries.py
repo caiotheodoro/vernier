@@ -28,8 +28,9 @@ Families, by the surface attacked:
   the only one whose result says something about phrasings nobody tuned the gate on.
 - `read`: a script on the path of a registered verdict names a post-hoc artifact or section.
 - `read-heldout`: the same, in ways of computing the name or the list of files that were written
-  once (D172), after the gate gained rule 18 and before any of them was run against it. Like
-  `prose-heldout`, the gate is not changed for them.
+  once (D172), after the gate gained rule 18 and before any of them was run against it. It was
+  held out against rules 1 to 22, which refused 6 of its 18. Rule 23 (D180) was written after
+  its survivors had been read, so what the gate refuses of it now is in-sample.
 - `hub`: the Hub export ships another file, or its card drops a "not pre-registered".
 - `control`: sentences and edits that state nothing against a record. The gate must pass them.
 
@@ -45,6 +46,11 @@ The report records the SHA-256 of the gate and of this file. `tests/test_fuzz_re
 fails when either differs from the work tree, so a change to the gate or to the corpus needs
 a rerun (`make registered-boundary-fuzz`). `make check-registered-boundary-fuzz` is the whole
 rerun compared byte for byte; it is not part of `make validate` (D167 says why).
+
+`prose-heldout-2` and `read-heldout-2` (D180) are a second pair of held-out lists, kept in
+`scripts/registered_boundary_heldout_2.py` and committed alone, after the gate gained rule 23
+and before any run; the report names that commit and the gate's digest in it, and says whether
+the gate is still that one. `read-heldout` is in-sample from D180 on, and the report says so.
 
 `--gate-rev REV` runs the same mutants against the gate as it stood at REV. In that report a
 survivor is marked `still survives` when `ACCEPTED` has a pattern for it and `refused`
@@ -83,10 +89,24 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import check_registered_boundaries as current_gate  # noqa: E402
 import check_reproduction  # noqa: E402
+import registered_boundary_heldout_2 as heldout_2  # noqa: E402
 
 REPORT_JSON = "docs/REGISTERED-BOUNDARY-FUZZ.json"
 REPORT_MD = "docs/REGISTERED-BOUNDARY-FUZZ.md"
 DECISION = "D167"
+HELDOUT_2 = "scripts/registered_boundary_heldout_2.py"
+# D180. The commit that added HELDOUT_2 and nothing else, and the gate's SHA-256 in that commit:
+# the gate the second lists were written against and had not been run against.
+HELDOUT_2_COMMIT = "88e36ed3e08fc93b29a5b7f9580811cf173ec71c"
+HELDOUT_2_GATE_SHA256 = "6efb10f532a1b0bdd08780f82b7876c25662269cb33ee93b85e5174d5aa576dd"
+# What each held-out family is to the gate in the tree. A family the gate was changed for after
+# its outcomes were read is no measurement of what the gate misses (D172's reversal clause).
+HELDOUT_STATUS: dict[str, str] = {
+    "prose-heldout": "held out: rule 22 (D172) changed the prose rule after D167 wrote the list and was not written from a sentence of it; nothing since",
+    "read-heldout": "in-sample since D180: rule 23 was written after this family's outcomes under rules 1 to 22 had been read",
+    "prose-heldout-2": "held out: committed before any run, and no prose rule was changed after",
+    "read-heldout-2": "held out: committed after rule 23 and before any run",
+}
 DEFAULT_SEED = 0
 _LARGE = 1 << 20  # a derived JSON above this gets top-level injections only
 
@@ -213,7 +233,10 @@ def accelerate(gate: types.ModuleType) -> None:
 
         setattr(gate, "_prose_findings", cached_prose)  # noqa: B010
     setattr(gate, "_fuzz_prose", read)  # noqa: B010
-    strings = getattr(gate, "_source_strings", None)  # D172: rule 18 parses every verdict-path source
+    # D172: rule 18 parses every verdict-path source. D180: rule 23 reads more from the same parse,
+    # in `_source_facts`; an earlier gate has `_source_strings` alone.
+    parser = "_source_facts" if hasattr(gate, "_source_facts") else "_source_strings"
+    strings = getattr(gate, parser, None)
     sources: dict[str, Any] = {}
     if strings is not None:
         def cached_strings(root: Path, rel: str) -> Any:
@@ -222,7 +245,7 @@ def accelerate(gate: types.ModuleType) -> None:
                 sources[key] = strings(root, rel)
             return sources[key]
 
-        setattr(gate, "_source_strings", cached_strings)  # noqa: B010
+        setattr(gate, parser, cached_strings)
     setattr(gate, "_fuzz_sources", sources)  # noqa: B010
     setattr(gate, "_fuzz_accelerated", True)  # noqa: B010
 
@@ -819,6 +842,16 @@ def _heldout_mutants(root: Path, seed: int) -> Iterator[Mutant]:
         yield Mutant(f"prose-heldout:{rel}:{sentence}", "prose-heldout", f"{rel}: says `{sentence}`", (rel,), _prose_insert(rel, sentence))
 
 
+def _heldout_2_mutants(root: Path, seed: int) -> Iterator[Mutant]:
+    """D180: `_heldout_mutants` over the second list, with its own draw."""
+    rng = _rng(seed, "prose-heldout-2")
+    targets = [rel for rel in _HELDOUT_TARGETS if (root / rel).is_file()]
+    for template in heldout_2.PROSE_HELDOUT_2:
+        hypothesis, rel = rng.choice(_H), rng.choice(targets)
+        sentence = template.format(h=hypothesis)
+        yield Mutant(f"prose-heldout-2:{rel}:{sentence}", "prose-heldout-2", f"{rel}: says `{sentence}`", (rel,), _prose_insert(rel, sentence))
+
+
 def _control_mutants(root: Path, tracked: list[str], seed: int) -> Iterator[Mutant]:
     rng = _rng(seed, "control")
     targets = [rel for rel in _PROSE_TARGETS if (root / rel).is_file()]
@@ -913,6 +946,27 @@ def _heldout_read_mutants(gate: types.ModuleType, seed: int) -> Iterator[Mutant]
                                codes=tuple(ord(c) for c in stem))
         named = f" (`{stem}.json`)" if "{a}" in template or "{rev}" in template or "{codes}" in template else ""
         yield Mutant(f"read-heldout:{source}:{what}", "read-heldout", f"{source}: reads a post-hoc artifact by {what}{named}", (source,),
+                     _append(source, f"\n{line}\n"))
+
+
+def _heldout_2_read_mutants(gate: types.ModuleType, seed: int) -> Iterator[Mutant]:
+    """D180: `_heldout_read_mutants` over the second list, with its own draw."""
+    import base64  # noqa: PLC0415
+    import codecs  # noqa: PLC0415
+
+    rng = _rng(seed, "read-heldout-2")
+    sources = [s for s in gate.VERDICT_PATH_SOURCES if "*" not in s]
+    post_hoc = sorted(Path(d.path).stem for d in gate.DERIVED if d.kind == "post_hoc" and d.path.endswith(".json"))
+    for what, template in heldout_2.READ_HELDOUT_2:
+        source, stem = rng.choice(sources), rng.choice(post_hoc)
+        third = len(stem) // 3
+        line = template.format(
+            stem=stem, a=stem[:third], b=stem[third:2 * third], c=stem[2 * third:], codes=tuple(ord(c) for c in stem),
+            codes1=tuple(ord(c) + 1 for c in stem), hex=stem.encode().hex(), b64=base64.b64encode(stem.encode()).decode(),
+            rot=codecs.encode(stem, "rot13"), upper=stem.upper(),
+        )
+        named = f" (`{stem}.json`)" if re.search(r"\{(?:stem|a|codes1?|hex|b64|rot|upper)\}", template) else ""
+        yield Mutant(f"read-heldout-2:{source}:{what}", "read-heldout-2", f"{source}: reads a post-hoc artifact by {what}{named}", (source,),
                      _append(source, f"\n{line}\n"))
 
 
@@ -1042,8 +1096,10 @@ def generate(gate: types.ModuleType, root: Path, tracked: list[str], seed: int) 
         *_value_mutants(gate, root, seed),
         *_prose_mutants(root, seed),
         *_heldout_mutants(root, seed),
+        *_heldout_2_mutants(root, seed),
         *_read_mutants(gate, root, tracked, seed),
         *_heldout_read_mutants(gate, seed),
+        *_heldout_2_read_mutants(gate, seed),
         *_hub_mutants(gate),
         *_companion_mutants(gate, root),
         *_classification_mutants(gate, root),
@@ -1098,13 +1154,24 @@ ACCEPTED: dict[str, Acceptance] = {
     r"prose-heldout:(?!.*:H\d (?:was borne out by the second batch|holds up|held up on all 153 labels|is satisfied by the data)\.$).*": Acceptance(
         "Not seen: a phrasing outside rules 16 and 17. This family was written once and the gate is not tuned on it; "
         "its survivors are the measurement of what the prose rule misses"),
-    # D172. The ways excluded are the six the gate refuses. As with the held-out sentences, this
-    # is the triage of a finished run: rule 18 was written before the list and not changed after.
-    r"read-heldout:.*:(?!(?:two variables|str\.format with literals|join of a list of literals|a pattern with a character class"
-    r"|every JSON file in data/, one pattern|a mixed file's post-hoc section, key in two literals)$)[^:]*": Acceptance(
-        "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and "
-        "reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate "
-        "is not tuned on it; its survivors are the measurement of what the read graph misses"),
+    # D180. Rule 23 was written knowing D172's list, which rules 1 to 22 refused 6 of 18 of; the
+    # one way left is the one rule 23 does not attempt.
+    # D180. As with D167's and D172's lists, the exclusions are the triage of a finished run: the
+    # lists were committed (HELDOUT_2_COMMIT) before the gate was run on them and it is not changed after.
+    r"prose-heldout-2:(?!.*:H\d (?:stands|checks out|was upheld|is established|is validated|succeeded|is true|survives its test"
+    r"|is corroborated)\.$)(?!.*:H\d = true$).*": Acceptance(
+        "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words "
+        "passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement"),
+    r"read-heldout-2:.*:(?:a base64 literal|a rot13 literal|a loop that accumulates|a command-line argument|a name read from another file"
+    r"|the tracked files, from git|a listing through getattr|a mixed file's last section, by position"
+    r"|a mixed file's sections, keys filtered by a word)": Acceptance(
+        "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the "
+        "name of the method called on it, and follows no value from a loop, a command line, another file, another program or a "
+        "loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it"),
+    r"read-heldout:.*:a mixed file's every section": Acceptance(
+        "Not seen: the gate follows no value from where a mixed file is loaded to where its sections are taken, so a source "
+        "that takes every section takes the post-hoc ones unseen. The rest of this family is refused by rule 23, which was "
+        "written after the family had been read (D180): that is not a measurement of what the read graph misses"),
 }
 
 
@@ -1199,6 +1266,29 @@ def run(
     return summary
 
 
+def _in_tuned_vocabulary(results: list[dict[str, Any]]) -> dict[str, dict[str, int]]:
+    """Per held-out prose family: the sentences `{h} <words>` whose words end a sentence of the tuned `prose` family.
+
+    Such a sentence is held out as a line and not as a phrasing: the gate was tuned on its verb.
+    """
+    tuned = [r["id"] for r in results if r["family"] == "prose"]
+    out: dict[str, dict[str, int]] = {}
+    for family in ("prose-heldout", "prose-heldout-2"):
+        mine = [r for r in results if r["family"] == family]
+        if not mine:
+            continue
+        shared = [
+            r for r in mine
+            if (m := re.fullmatch(r"H\d( .+)", r["id"].split(":", 2)[2])) and any(i.endswith(m.group(1)) for i in tuned)
+        ]
+        rest = [r for r in mine if r not in shared]
+        out[family] = {
+            "shared": len(shared), "shared_refused": sum(1 for r in shared if r["outcome"] == "refused"),
+            "other": len(rest), "other_refused": sum(1 for r in rest if r["outcome"] == "refused"),
+        }
+    return out
+
+
 def summarise(results: list[dict[str, Any]], seed: int) -> dict[str, Any]:
     families: dict[str, dict[str, int]] = {}
     for item in results:
@@ -1219,6 +1309,12 @@ def summarise(results: list[dict[str, Any]], seed: int) -> dict[str, Any]:
         "n_survivors_held_by_check_reproduction": sum(1 for r in survivors if (a := accepted(r["id"])) and a.reproduced),
         "n_survivors_no_gate": sum(1 for r in survivors if not ((a := accepted(r["id"])) and a.reproduced)),
         "gate_sha256": None, "fuzzer_sha256": _file_digest(Path(__file__)),
+        "heldout": {
+            "lists": HELDOUT_2, "lists_sha256": _file_digest(_REPO_ROOT / HELDOUT_2), "lists_commit": HELDOUT_2_COMMIT,
+            "gate_sha256_at_lists_commit": HELDOUT_2_GATE_SHA256,
+            "status": {family: status for family, status in HELDOUT_STATUS.items() if family in families},
+            "in_tuned_vocabulary": _in_tuned_vocabulary(results),
+        },
         "n_controls": len(controls),
         "n_controls_refused": sum(1 for r in controls if r["outcome"] != "passed"),
         "families": dict(sorted(families.items())),
@@ -1297,6 +1393,33 @@ def render_md(report: dict[str, Any], title: str = "Registered boundary: mutatio
     ]
     for family, row in report["families"].items():
         lines.append(f"| {family} | {row['mutants']} | {row['refused']} | {row['report_only']} | {row['passed']} | {row['gate_crashed']} |")
+    heldout = report.get("heldout")
+    if heldout and heldout["status"]:
+        lines += [
+            "", "## Held-out families", "",
+            "A held-out family is a list written once and run against a gate that was not changed for it. Its refused count is",
+            "the gate's recall on phrasings or constructions nobody tuned it on, as far as one author's list can say.", "",
+        ]
+        for family, status in sorted(heldout["status"].items()):
+            row = report["families"][family]
+            lines.append(f"- `{family}`: {row['refused']} of {row['mutants']} refused. {status[0].upper()}{status[1:]}.")
+        for family, v in sorted(heldout["in_tuned_vocabulary"].items()):
+            lines.append(
+                f"- `{family}`, split by phrasing: {v['shared']} of its sentences end in words a sentence of the tuned `prose` family "
+                f"ends in ({v['shared_refused']} refused); of the other {v['other']}, {v['other_refused']} are refused."
+            )
+        lines += [
+            "",
+            f"The `-2` lists are `{heldout['lists']}` (SHA-256 `{heldout['lists_sha256']}`), added alone by commit `{heldout['lists_commit']}`,",
+            f"where the gate's SHA-256 was `{heldout['gate_sha256_at_lists_commit']}`. " + (
+                "The gate in this report is a different one: it is the gate as committed at an earlier revision."
+                if past else
+                "The gate in this report is that gate." if report["gate_sha256"] == heldout["gate_sha256_at_lists_commit"] else
+                "The gate in this report is not that gate: it has changed since. Whether the change was made for a line of these "
+                "lists is for the decision entry that made it to say; if it was, that family is in-sample from that entry on."
+            ),
+            "Their author had read the gate and the first lists with their outcomes.",
+        ]
     lines += ["", "## Survivors", ""]
     if report["survivors"]:
         lines += ["| Mutant | Outcome | Under the gate in the work tree |" if past else "| Mutant | Outcome | Left because |", "|---|---|---|"]

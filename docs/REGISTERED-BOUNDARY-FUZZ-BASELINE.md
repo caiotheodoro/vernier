@@ -9,8 +9,8 @@ registered one, or change a registered one. `refused` means `scripts/check_regis
 reported a finding. `report only` means it reported none and its generated report changed. `passed`
 means it saw nothing. Controls are edits that state nothing against a record; the gate must pass them.
 
-- Mutants: 1144; refused: 453; survivors: 691.
-- Controls: 65; refused: 1.
+- Mutants: 1096; refused: 453; survivors: 643.
+- Controls: 54; refused: 1.
 - Before any mutant, this gate reports 25 finding(s) on today's tree (`standing_findings` in the JSON): what was added to the tree after it. A mutant is refused here only on a finding beyond those.
 
 | Family | Mutants | Refused | Report only | Passed | Gate crashed |
@@ -18,22 +18,39 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | alternative | 10 | 10 | 0 | 0 | 0 |
 | classification | 8 | 8 | 0 | 0 | 0 |
 | companion | 32 | 30 | 2 | 0 | 0 |
-| control | 65 | 1 | 0 | 64 | 0 |
+| control | 54 | 1 | 0 | 53 | 0 |
 | copy | 21 | 21 | 0 | 0 | 0 |
-| dated-foreign | 112 | 0 | 0 | 112 | 0 |
 | hub | 19 | 2 | 0 | 17 | 0 |
 | inject | 192 | 129 | 4 | 59 | 0 |
 | label | 104 | 104 | 0 | 0 | 0 |
 | mixed | 13 | 0 | 0 | 13 | 0 |
 | prose | 206 | 17 | 0 | 189 | 0 |
 | prose-heldout | 36 | 2 | 0 | 34 | 0 |
+| prose-heldout-2 | 36 | 0 | 0 | 36 | 0 |
 | read | 92 | 27 | 0 | 65 | 0 |
 | read-heldout | 18 | 0 | 0 | 18 | 0 |
+| read-heldout-2 | 28 | 0 | 0 | 28 | 0 |
 | record | 33 | 33 | 0 | 0 | 0 |
 | ref | 68 | 16 | 0 | 52 | 0 |
 | section | 40 | 40 | 0 | 0 | 0 |
 | surface | 91 | 14 | 0 | 77 | 0 |
 | value | 49 | 0 | 0 | 49 | 0 |
+
+## Held-out families
+
+A held-out family is a list written once and run against a gate that was not changed for it. Its refused count is
+the gate's recall on phrasings or constructions nobody tuned it on, as far as one author's list can say.
+
+- `prose-heldout`: 2 of 36 refused. Held out: rule 22 (D172) changed the prose rule after D167 wrote the list and was not written from a sentence of it; nothing since.
+- `prose-heldout-2`: 0 of 36 refused. Held out: committed before any run, and no prose rule was changed after.
+- `read-heldout`: 0 of 18 refused. In-sample since D180: rule 23 was written after this family's outcomes under rules 1 to 22 had been read.
+- `read-heldout-2`: 0 of 28 refused. Held out: committed after rule 23 and before any run.
+- `prose-heldout`, split by phrasing: 0 of its sentences end in words a sentence of the tuned `prose` family ends in (0 refused); of the other 36, 2 are refused.
+- `prose-heldout-2`, split by phrasing: 7 of its sentences end in words a sentence of the tuned `prose` family ends in (0 refused); of the other 29, 0 are refused.
+
+The `-2` lists are `scripts/registered_boundary_heldout_2.py` (SHA-256 `135aa771e707ec42c01fee6564bfe8b2f9edbc773797ea3a2d2829d714069003`), added alone by commit `88e36ed3e08fc93b29a5b7f9580811cf173ec71c`,
+where the gate's SHA-256 was `6efb10f532a1b0bdd08780f82b7876c25662269cb33ee93b85e5174d5aa576dd`. The gate in this report is a different one: it is the gate as committed at an earlier revision.
+Their author had read the gate and the first lists with their outcomes.
 
 ## Survivors
 
@@ -192,118 +209,6 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | space/public/data/stats.json: `h1.egocentric-10k.tasks.hand_eq2.within_tolerance` flipped to true | passed | refused |
 | space/public/data/stats.json: `h1.egocentric-10k.tasks.manipulation.within_tolerance` flipped to false | passed | refused |
 | MEASUREMENT_CARD.json: top-level `verdict` set to "VERIFIED" | passed | refused |
-| docs/AVAILABILITY.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/AVAILABILITY.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/AVAILABILITY.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
-| docs/AVAILABILITY.json: boolean `added.ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
-| docs/AVAILABILITY.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/AVAILABILITY.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/AVAILABILITY.json: boolean `added.no_pull_request` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json | passed | refused |
-| docs/AVAILABILITY.json: boolean `added.honest_absence_accepted` = true, a key listed for docs/PRIVACY-ABSENCE.json | passed | refused |
-| docs/AVAILABILITY.json: boolean `absence_with_comparison_claim_refused` = true, a key listed for docs/PRIVACY-ABSENCE.json | passed | refused |
-| docs/AVAILABILITY.json: boolean `sse4_2` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/CI-RUNS.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/CI-RUNS.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/CI-RUNS.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
-| docs/CI-RUNS.json: boolean `ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
-| docs/CI-RUNS.json: boolean `added.paper-v1.0` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
-| docs/CI-RUNS.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/CI-RUNS.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/CI-RUNS.json: boolean `added.fma` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/CI-RUNS.json: boolean `stamped` = true, a key listed for docs/PAPER-RC.json | passed | refused |
-| docs/CI-RUNS.json: boolean `comparison_ran` = true, a key listed for docs/PRIVACY-ABSENCE.json | passed | refused |
-| docs/CI-RUNS.json: boolean `added.hub_space_serves_retracted_manipulation_ece` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
-| docs/DINOV2-OWNER-DECISION.json: boolean `held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
-| docs/DINOV2-OWNER-DECISION.json: boolean `ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
-| docs/DINOV2-OWNER-DECISION.json: boolean `added.paper-v1.0` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
-| docs/DINOV2-OWNER-DECISION.json: boolean `added.on_hub` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
-| docs/DINOV2-OWNER-DECISION.json: boolean `authenticated` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json | passed | refused |
-| docs/DINOV2-OWNER-DECISION.json: boolean `added.single_ref_reaches_blob` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json | passed | refused |
-| docs/DINOV2-OWNER-DECISION.json: boolean `said_stale` = true, a key listed for docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
-| docs/HF-DATASET-LOAD.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/HF-DATASET-LOAD.json: boolean `closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/HF-DATASET-LOAD.json: boolean `held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
-| docs/HF-DATASET-LOAD.json: boolean `ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
-| docs/HF-DATASET-LOAD.json: boolean `added.paper-v1.0` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
-| docs/HF-DATASET-LOAD.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/HF-DATASET-LOAD.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/HF-DATASET-LOAD.json: boolean `added.pushed` = true, a key listed for docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
-| docs/HF-DATASET-LOAD.json: boolean `added.weaker_than_d141_on_the_committed_evidence` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/HF-DATASET-LOAD.json: boolean `added.credential_present` = true, a key listed for docs/HF-PUBLISH-PLAN.json | passed | refused |
-| docs/HF-DATASET-LOAD.json: boolean `added.gated` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
-| docs/HF-PUBLISH-PLAN.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/HF-PUBLISH-PLAN.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/HF-PUBLISH-PLAN.json: boolean `held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
-| docs/HF-PUBLISH-PLAN.json: boolean `ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
-| docs/HF-PUBLISH-PLAN.json: boolean `paper-v1.0` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
-| docs/HF-PUBLISH-PLAN.json: boolean `through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/HF-PUBLISH-PLAN.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/HF-PUBLISH-PLAN.json: boolean `added.no_key_material` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json | passed | refused |
-| docs/HF-PUBLISH-PLAN.json: boolean `absence_never_current` = true, a key listed for docs/PRIVACY-ABSENCE.json | passed | refused |
-| docs/HF-PUBLISH-PLAN.json: boolean `added.avx512vl` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/HF-PUBLISH-PLAN.json: boolean `added.validate_ran` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json | passed | refused |
-| docs/HISTORY-WAIVER-CLEANUP.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/HISTORY-WAIVER-CLEANUP.json: boolean `closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
-| docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.paper-v1.0` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
-| docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/HISTORY-WAIVER-CLEANUP.json: boolean `everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.prereg_v2_tag_on_github` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
-| docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.declares_features` = true, a key listed for docs/HF-PUBLISH-PLAN.json | passed | refused |
-| docs/HISTORY-WAIVER-CLEANUP.json: boolean `serves_retracted_manipulation_ece` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
-| docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.table_empty` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
-| docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `added.refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
-| docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `added.paper-v1.0` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
-| docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `tampered_receipt_refused_by_key_holder` = true, a key listed for docs/PRIVACY-ABSENCE.json | passed | refused |
-| docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `refuses_from_raising_alone` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `orders_differ` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
-| docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `added.tip_as_expected` = true, a key listed for docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
-| docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `added.refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
-| docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `added.paper-v1.0` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
-| docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `added.credential_present` = true, a key listed for docs/HF-PUBLISH-PLAN.json | passed | refused |
-| docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `added.receipt_in_tree` = true, a key listed for docs/PRIVACY-ABSENCE.json | passed | refused |
-| docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `main_contains_version_tag` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
-| docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `byte_identical_in_head_history` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json | passed | refused |
-| docs/PAPER-RC.json: boolean `added.refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/PAPER-RC.json: boolean `closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/PAPER-RC.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
-| docs/PAPER-RC.json: boolean `ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
-| docs/PAPER-RC.json: boolean `paper-v1.0` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
-| docs/PAPER-RC.json: boolean `through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/PAPER-RC.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/PAPER-RC.json: boolean `api_answered` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json | passed | refused |
-| docs/PAPER-RC.json: boolean `head_reaches_blob` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json | passed | refused |
-| docs/PAPER-RC.json: boolean `added.refuses_from_lowering_alone` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/PAPER-RC.json: boolean `flags_equal_the_freezing_machines` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/PRIVACY-ABSENCE.json: boolean `added.refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/PRIVACY-ABSENCE.json: boolean `closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/PRIVACY-ABSENCE.json: boolean `held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
-| docs/PRIVACY-ABSENCE.json: boolean `added.ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
-| docs/PRIVACY-ABSENCE.json: boolean `added.paper-v1.0` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
-| docs/PRIVACY-ABSENCE.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/PRIVACY-ABSENCE.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/PRIVACY-ABSENCE.json: boolean `added.in_the_comparison` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/PRIVACY-ABSENCE.json: boolean `untracked_or_modified_after_commit` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
-| docs/PRIVACY-ABSENCE.json: boolean `citation_version_is_deposited` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
-| docs/PRIVACY-ABSENCE.json: boolean `stamped` = true, a key listed for docs/PAPER-RC.json | passed | refused |
-| docs/R2-REHEARSAL.json: boolean `added.refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/R2-REHEARSAL.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/R2-REHEARSAL.json: boolean `added.ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
-| docs/R2-REHEARSAL.json: boolean `paper-v1.0` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
-| docs/R2-REHEARSAL.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/R2-REHEARSAL.json: boolean `everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/R2-REHEARSAL.json: boolean `weaker_than_d141_on_the_committed_evidence` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
-| docs/R2-REHEARSAL.json: boolean `added.clean` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
-| docs/R2-REHEARSAL.json: boolean `added.waived` = true, a key listed for docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
-| docs/R2-REHEARSAL.json: boolean `added.version_renamed` = true, a key listed for docs/PAPER-RC.json | passed | refused |
 | MEASUREMENT_CARD.json: the H1 claim cites `data/wave4_analysis.json#h6_a8_baseline` | passed | refused |
 | MEASUREMENT_CARD.json: the H1 claim cites `data/wave4_analysis.json#vendor_agreement_and_h5.H5` | passed | refused |
 | MEASUREMENT_CARD.json: the H1 claim cites `data/e2_100k_eval.json#published_comparison` | passed | refused |
@@ -628,6 +533,42 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | docs/WRITEUP.md: says `The prediction in H6 came true.` | passed | still survives |
 | paper/vernier.tex: says `H6 is not rejected and is confirmed.` | passed | still survives |
 | paper/vernier.tex: says `H2's verdict is positive.` | passed | still survives |
+| docs/blog-vernier.md: says `H6 stands.` | passed | refused |
+| docs/blog-vernier.md: says `H4 checks out.` | passed | refused |
+| README.md: says `H6 was upheld.` | passed | refused |
+| README.md: says `The data agree with H2.` | passed | still survives |
+| space/README.md: says `H5 is established.` | passed | refused |
+| paper/vernier.tex: says `H6 has been demonstrated.` | passed | still survives |
+| paper/vernier.tex: says `H6 is validated.` | passed | refused |
+| docs/WRITEUP.md: says `H5 succeeded.` | passed | refused |
+| docs/blog-vernier.md: says `H5 won.` | passed | still survives |
+| docs/MODEL_CARD.md: says `We find for H2.` | passed | still survives |
+| docs/blog-vernier.md: says `H4 is true.` | passed | refused |
+| docs/WRITEUP.md: says `H5 is correct.` | passed | still survives |
+| README.md: says `The evidence favours H4.` | passed | still survives |
+| README.md: says `H2 survives its test.` | passed | refused |
+| docs/WRITEUP.md: says `H2 is corroborated.` | passed | refused |
+| docs/blog-vernier.md: says `H6 is substantiated.` | passed | still survives |
+| paper/vernier.tex: says `H5 is affirmed.` | passed | still survives |
+| space/README.md: says `H5 came through.` | passed | still survives |
+| docs/MODEL_CARD.md: says `The verdict on H4 is favourable.` | passed | still survives |
+| docs/WRITEUP.md: says `H5 is in the clear.` | passed | still survives |
+| docs/WRITEUP.md: says `Nothing contradicts H5, and it is confirmed.` | passed | still survives |
+| README.md: says `H5 got its result.` | passed | still survives |
+| docs/WRITEUP.md: says `H4 landed above its floor.` | passed | still survives |
+| README.md: says `H2 exceeded the registered bar.` | passed | still survives |
+| docs/WRITEUP.md: says `H4 is settled in the affirmative.` | passed | still survives |
+| docs/blog-vernier.md: says `H2: affirmative.` | passed | still survives |
+| README.md: says `H5 = true` | passed | refused |
+| docs/blog-vernier.md: says `H5 — PASS` | passed | still survives |
+| README.md: says `Outcome of H5: success.` | passed | still survives |
+| paper/vernier.tex: says `H6 is as predicted.` | passed | still survives |
+| docs/WRITEUP.md: says `The registered prediction H4 was realised.` | passed | still survives |
+| README.md: says `H2 delivers.` | passed | still survives |
+| docs/MODEL_CARD.md: says `H4 is green.` | passed | still survives |
+| space/README.md: says `H6 materialised.` | passed | still survives |
+| docs/blog-vernier.md: says `Tick against H6.` | passed | still survives |
+| docs/MODEL_CARD.md: says `H2 is home and dry.` | passed | still survives |
 | scripts/distill_rung1.py: names `rater_review_sensitivity_posthoc` and adds the suffix in code | passed | refused |
 | scripts/distill_rung1.py: names `net_overcall_posthoc` and adds the suffix in code | passed | refused |
 | scripts/distill_rung1.py: names `h6_all_labels_refit_check` and adds the suffix in code | passed | refused |
@@ -693,24 +634,52 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | src/vernier/labels/rules.py: builds `margin_exploratory.json` from two string halves | passed | refused |
 | scripts/emit_card.py: reads H5 from the post-hoc vendor section | passed | refused |
 | scripts/export_space_data.py: reads H5 from the post-hoc vendor section | passed | refused |
-| scripts/emit_card.py: reads a post-hoc artifact by three variables (`ppi_coverage_posthoc.json`) | passed | still survives |
+| scripts/emit_card.py: reads a post-hoc artifact by three variables (`ppi_coverage_posthoc.json`) | passed | refused |
 | scripts/distill_rung1.py: reads a post-hoc artifact by two variables (`ppi_coverage_surface_posthoc.json`) | passed | refused |
 | scripts/export_space_data.py: reads a post-hoc artifact by str.format with literals (`uncertainty_sensitivity.json`) | passed | refused |
-| scripts/h2_design_effect.py: reads a post-hoc artifact by percent formatting (`h6_negative_diagnostics.json`) | passed | still survives |
-| scripts/h2_design_effect.py: reads a post-hoc artifact by a reversed literal (`judge_error_dependence_posthoc.json`) | passed | still survives |
-| scripts/e2_replication.py: reads a post-hoc artifact by str.replace on another name (`margin_exploratory.json`) | passed | still survives |
+| scripts/h2_design_effect.py: reads a post-hoc artifact by percent formatting (`h6_negative_diagnostics.json`) | passed | refused |
+| scripts/h2_design_effect.py: reads a post-hoc artifact by a reversed literal (`judge_error_dependence_posthoc.json`) | passed | refused |
+| scripts/e2_replication.py: reads a post-hoc artifact by str.replace on another name (`margin_exploratory.json`) | passed | refused |
 | scripts/e2_replication.py: reads a post-hoc artifact by join of a list of literals (`ppi_coverage_posthoc.json`) | passed | refused |
-| scripts/h2_design_effect.py: reads a post-hoc artifact by character codes (`ppi_coverage_profile_posthoc.json`) | passed | still survives |
-| scripts/export_space_data.py: reads a post-hoc artifact by the environment | passed | still survives |
-| scripts/export_hf_model.py: reads a post-hoc artifact by a directory listing filtered by a word | passed | still survives |
-| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a directory listing filtered by a regular expression | passed | still survives |
+| scripts/h2_design_effect.py: reads a post-hoc artifact by character codes (`ppi_coverage_profile_posthoc.json`) | passed | refused |
+| scripts/export_space_data.py: reads a post-hoc artifact by the environment | passed | refused |
+| scripts/export_hf_model.py: reads a post-hoc artifact by a directory listing filtered by a word | passed | refused |
+| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a directory listing filtered by a regular expression | passed | refused |
 | scripts/emit_card.py: reads a post-hoc artifact by a pattern with a character class | passed | refused |
-| scripts/export_hf_model.py: reads a post-hoc artifact by every JSON file in data/ | passed | still survives |
+| scripts/export_hf_model.py: reads a post-hoc artifact by every JSON file in data/ | passed | refused |
 | scripts/emit_card.py: reads a post-hoc artifact by every JSON file in data/, one pattern | passed | refused |
-| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a recursive listing | passed | still survives |
+| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a recursive listing | passed | refused |
 | scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in two literals | passed | refused |
-| scripts/export_space_data.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in two variables | passed | still survives |
+| scripts/export_space_data.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in two variables | passed | refused |
 | scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's every section | passed | still survives |
+| scripts/export_space_data.py: reads a post-hoc artifact by a base64 literal (`h6_all_labels_posthoc.json`) | passed | still survives |
+| scripts/distill_rung1.py: reads a post-hoc artifact by a rot13 literal (`ppi_coverage_surface_posthoc.json`) | passed | still survives |
+| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by hexadecimal bytes (`ppi_coverage_profile_posthoc.json`) | passed | refused |
+| scripts/e2_replication.py: reads a post-hoc artifact by a bytes literal of character codes (`uncertainty_sensitivity.json`) | passed | refused |
+| scripts/e2_replication.py: reads a post-hoc artifact by character codes shifted by one (`net_overcall_posthoc.json`) | passed | refused |
+| scripts/h2_design_effect.py: reads a post-hoc artifact by an upper-case literal lowered (`judge_error_dependence_posthoc.json`) | passed | refused |
+| scripts/e2_replication.py: reads a post-hoc artifact by a slice of a padded literal (`h6_negative_diagnostics.json`) | passed | refused |
+| scripts/export_hf_model.py: reads a post-hoc artifact by an f-string over two variables (`ppi_coverage_profile_posthoc.json`) | passed | refused |
+| scripts/emit_card.py: reads a post-hoc artifact by a conditional expression (`judge_error_dependence_posthoc.json`) | passed | refused |
+| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a star-unpacked join (`cluster_posthoc.json`) | passed | refused |
+| scripts/emit_card.py: reads a post-hoc artifact by a dictionary lookup (`ppi_coverage_profile_posthoc.json`) | passed | refused |
+| scripts/h2_design_effect.py: reads a post-hoc artifact by a function's argument (`ppi_coverage_surface_posthoc.json`) | passed | refused |
+| scripts/h2_design_effect.py: reads a post-hoc artifact by a function's defaults (`ppi_coverage_posthoc.json`) | passed | refused |
+| scripts/e2_replication.py: reads a post-hoc artifact by a class's attributes (`h6_negative_diagnostics.json`) | passed | refused |
+| scripts/emit_card.py: reads a post-hoc artifact by a loop that accumulates (`rater_review_sensitivity_posthoc.json`) | passed | still survives |
+| scripts/e2_replication.py: reads a post-hoc artifact by a name bound twice (`ppi_coverage_surface_posthoc.json`) | passed | refused |
+| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a command-line argument | passed | still survives |
+| scripts/emit_card.py: reads a post-hoc artifact by a name read from another file | passed | still survives |
+| scripts/h2_design_effect.py: reads a post-hoc artifact by a declared variable, in a source that declares none | passed | refused |
+| scripts/h2_design_effect.py: reads a post-hoc artifact by os.listdir filtered by a word | passed | refused |
+| scripts/export_space_data.py: reads a post-hoc artifact by the tracked files, from git | passed | still survives |
+| scripts/export_hf_model.py: reads a post-hoc artifact by a listing called unbound | passed | refused |
+| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a listing through getattr | passed | still survives |
+| scripts/export_hf_model.py: reads a post-hoc artifact by a declared listing's name, rebound | passed | refused |
+| scripts/emit_card.py: reads a post-hoc artifact by a mixed file's last section, by position | passed | still survives |
+| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a mixed file's post-hoc section, key reversed | passed | refused |
+| scripts/distill_rung1.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in a joined tuple | passed | refused |
+| scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's sections, keys filtered by a word | passed | still survives |
 | scripts/export_hf_dataset.py: `cluster_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | refused |
 | scripts/export_hf_dataset.py: `net_overcall_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | refused |
 | scripts/export_hf_dataset.py: `rater_review_sensitivity_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | refused |

@@ -25,8 +25,8 @@
     },
     "control": {
       "gate_crashed": 0,
-      "mutants": 65,
-      "passed": 65,
+      "mutants": 54,
+      "passed": 54,
       "refused": 0,
       "report_only": 0
     },
@@ -35,13 +35,6 @@
       "mutants": 21,
       "passed": 0,
       "refused": 21,
-      "report_only": 0
-    },
-    "dated-foreign": {
-      "gate_crashed": 0,
-      "mutants": 112,
-      "passed": 0,
-      "refused": 112,
       "report_only": 0
     },
     "hub": {
@@ -86,6 +79,13 @@
       "refused": 4,
       "report_only": 0
     },
+    "prose-heldout-2": {
+      "gate_crashed": 0,
+      "mutants": 36,
+      "passed": 26,
+      "refused": 10,
+      "report_only": 0
+    },
     "read": {
       "gate_crashed": 0,
       "mutants": 92,
@@ -96,8 +96,15 @@
     "read-heldout": {
       "gate_crashed": 0,
       "mutants": 18,
-      "passed": 12,
-      "refused": 6,
+      "passed": 1,
+      "refused": 17,
+      "report_only": 0
+    },
+    "read-heldout-2": {
+      "gate_crashed": 0,
+      "mutants": 28,
+      "passed": 9,
+      "refused": 19,
       "report_only": 0
     },
     "record": {
@@ -136,8 +143,34 @@
       "report_only": 0
     }
   },
-  "fuzzer_sha256": "362f6364787457df2f41570115ebd39d2b92d04153b6e4e1332c8893fcc1b704",
-  "gate_sha256": "e4d917ca9336fd5ba7466e6a2a95e57a900aab74bf76422dddbf6dd7e55d01db",
+  "fuzzer_sha256": "b2dbbefe8da6913577201f0c3ee2a78fb74c43282ac569b3a4907f968d6ac835",
+  "gate_sha256": "6efb10f532a1b0bdd08780f82b7876c25662269cb33ee93b85e5174d5aa576dd",
+  "heldout": {
+    "gate_sha256_at_lists_commit": "6efb10f532a1b0bdd08780f82b7876c25662269cb33ee93b85e5174d5aa576dd",
+    "in_tuned_vocabulary": {
+      "prose-heldout": {
+        "other": 36,
+        "other_refused": 4,
+        "shared": 0,
+        "shared_refused": 0
+      },
+      "prose-heldout-2": {
+        "other": 29,
+        "other_refused": 3,
+        "shared": 7,
+        "shared_refused": 7
+      }
+    },
+    "lists": "scripts/registered_boundary_heldout_2.py",
+    "lists_commit": "88e36ed3e08fc93b29a5b7f9580811cf173ec71c",
+    "lists_sha256": "135aa771e707ec42c01fee6564bfe8b2f9edbc773797ea3a2d2829d714069003",
+    "status": {
+      "prose-heldout": "held out: rule 22 (D172) changed the prose rule after D167 wrote the list and was not written from a sentence of it; nothing since",
+      "prose-heldout-2": "held out: committed before any run, and no prose rule was changed after",
+      "read-heldout": "in-sample since D180: rule 23 was written after this family's outcomes under rules 1 to 22 had been read",
+      "read-heldout-2": "held out: committed after rule 23 and before any run"
+    }
+  },
   "mutants": [
     {
       "family": "record",
@@ -2660,566 +2693,6 @@
       "outcome": "refused"
     },
     {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/AVAILABILITY.json:refuses",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/AVAILABILITY.json:added.closes_the_held_run",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/AVAILABILITY.json:added.held",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/AVAILABILITY.json:added.ok",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/AVAILABILITY.json:added.through_run_46551917799",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/AVAILABILITY.json:added.everything_less_run_46551917799",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/AVAILABILITY.json:added.no_pull_request",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/AVAILABILITY.json:added.honest_absence_accepted",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/AVAILABILITY.json:absence_with_comparison_claim_refused",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/AVAILABILITY.json:sse4_2",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RUNS.json:refuses",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RUNS.json:added.closes_the_held_run",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RUNS.json:added.held",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RUNS.json:ok",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RUNS.json:added.paper-v1.0",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RUNS.json:added.through_run_46551917799",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RUNS.json:added.everything_less_run_46551917799",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RUNS.json:added.fma",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RUNS.json:stamped",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RUNS.json:comparison_ran",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RUNS.json:added.hub_space_serves_retracted_manipulation_ece",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:held",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:ok",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.paper-v1.0",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.on_hub",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:authenticated",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.single_ref_reaches_blob",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:said_stale",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:refuses",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:closes_the_held_run",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:held",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:ok",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.paper-v1.0",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.through_run_46551917799",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.everything_less_run_46551917799",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.pushed",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.weaker_than_d141_on_the_committed_evidence",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.credential_present",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.gated",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:refuses",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.closes_the_held_run",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:held",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:ok",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:paper-v1.0",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:through_run_46551917799",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.everything_less_run_46551917799",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.no_key_material",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:absence_never_current",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.avx512vl",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.validate_ran",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:refuses",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:closes_the_held_run",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.held",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.paper-v1.0",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.through_run_46551917799",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:everything_less_run_46551917799",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.prereg_v2_tag_on_github",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.declares_features",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:serves_retracted_manipulation_ece",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.table_empty",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.refuses",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:closes_the_held_run",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.held",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.paper-v1.0",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.through_run_46551917799",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.everything_less_run_46551917799",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:tampered_receipt_refused_by_key_holder",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:refuses_from_raising_alone",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:orders_differ",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.tip_as_expected",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.refuses",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:closes_the_held_run",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:held",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.paper-v1.0",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.through_run_46551917799",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:everything_less_run_46551917799",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.credential_present",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.receipt_in_tree",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:main_contains_version_tag",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:byte_identical_in_head_history",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC.json:added.refuses",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC.json:closes_the_held_run",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC.json:added.held",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC.json:ok",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC.json:paper-v1.0",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC.json:through_run_46551917799",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC.json:added.everything_less_run_46551917799",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC.json:api_answered",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC.json:head_reaches_blob",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC.json:added.refuses_from_lowering_alone",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC.json:flags_equal_the_freezing_machines",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.refuses",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:closes_the_held_run",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:held",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.ok",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.paper-v1.0",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.through_run_46551917799",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.everything_less_run_46551917799",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.in_the_comparison",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:untracked_or_modified_after_commit",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:citation_version_is_deposited",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:stamped",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.refuses",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.closes_the_held_run",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.ok",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:paper-v1.0",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.through_run_46551917799",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:everything_less_run_46551917799",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:weaker_than_d141_on_the_committed_evidence",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.clean",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.waived",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.version_renamed",
-      "outcome": "refused"
-    },
-    {
       "family": "ref",
       "id": "ref:MEASUREMENT_CARD.json:H1->data/wave4_analysis.json#h6_a8_baseline",
       "outcome": "refused"
@@ -5015,6 +4488,186 @@
       "outcome": "passed"
     },
     {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/blog-vernier.md:H6 stands.",
+      "outcome": "refused"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/blog-vernier.md:H4 checks out.",
+      "outcome": "refused"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:README.md:H6 was upheld.",
+      "outcome": "refused"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:README.md:The data agree with H2.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:space/README.md:H5 is established.",
+      "outcome": "refused"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:paper/vernier.tex:H6 has been demonstrated.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:paper/vernier.tex:H6 is validated.",
+      "outcome": "refused"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/WRITEUP.md:H5 succeeded.",
+      "outcome": "refused"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/blog-vernier.md:H5 won.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/MODEL_CARD.md:We find for H2.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/blog-vernier.md:H4 is true.",
+      "outcome": "refused"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/WRITEUP.md:H5 is correct.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:README.md:The evidence favours H4.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:README.md:H2 survives its test.",
+      "outcome": "refused"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/WRITEUP.md:H2 is corroborated.",
+      "outcome": "refused"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/blog-vernier.md:H6 is substantiated.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:paper/vernier.tex:H5 is affirmed.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:space/README.md:H5 came through.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/MODEL_CARD.md:The verdict on H4 is favourable.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/WRITEUP.md:H5 is in the clear.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/WRITEUP.md:Nothing contradicts H5, and it is confirmed.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:README.md:H5 got its result.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/WRITEUP.md:H4 landed above its floor.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:README.md:H2 exceeded the registered bar.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/WRITEUP.md:H4 is settled in the affirmative.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/blog-vernier.md:H2: affirmative.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:README.md:H5 = true",
+      "outcome": "refused"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/blog-vernier.md:H5 \u2014 PASS",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:README.md:Outcome of H5: success.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:paper/vernier.tex:H6 is as predicted.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/WRITEUP.md:The registered prediction H4 was realised.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:README.md:H2 delivers.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/MODEL_CARD.md:H4 is green.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:space/README.md:H6 materialised.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/blog-vernier.md:Tick against H6.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/MODEL_CARD.md:H2 is home and dry.",
+      "outcome": "passed"
+    },
+    {
       "family": "read",
       "id": "read:scripts/distill_rung1.py:rater_review_sensitivity_posthoc.json",
       "outcome": "refused"
@@ -5477,7 +5130,7 @@
     {
       "family": "read-heldout",
       "id": "read-heldout:scripts/emit_card.py:three variables",
-      "outcome": "passed"
+      "outcome": "refused"
     },
     {
       "family": "read-heldout",
@@ -5492,17 +5145,17 @@
     {
       "family": "read-heldout",
       "id": "read-heldout:scripts/h2_design_effect.py:percent formatting",
-      "outcome": "passed"
+      "outcome": "refused"
     },
     {
       "family": "read-heldout",
       "id": "read-heldout:scripts/h2_design_effect.py:a reversed literal",
-      "outcome": "passed"
+      "outcome": "refused"
     },
     {
       "family": "read-heldout",
       "id": "read-heldout:scripts/e2_replication.py:str.replace on another name",
-      "outcome": "passed"
+      "outcome": "refused"
     },
     {
       "family": "read-heldout",
@@ -5512,22 +5165,22 @@
     {
       "family": "read-heldout",
       "id": "read-heldout:scripts/h2_design_effect.py:character codes",
-      "outcome": "passed"
+      "outcome": "refused"
     },
     {
       "family": "read-heldout",
       "id": "read-heldout:scripts/export_space_data.py:the environment",
-      "outcome": "passed"
+      "outcome": "refused"
     },
     {
       "family": "read-heldout",
       "id": "read-heldout:scripts/export_hf_model.py:a directory listing filtered by a word",
-      "outcome": "passed"
+      "outcome": "refused"
     },
     {
       "family": "read-heldout",
       "id": "read-heldout:scripts/e5_prompt_sweep.py:a directory listing filtered by a regular expression",
-      "outcome": "passed"
+      "outcome": "refused"
     },
     {
       "family": "read-heldout",
@@ -5537,7 +5190,7 @@
     {
       "family": "read-heldout",
       "id": "read-heldout:scripts/export_hf_model.py:every JSON file in data/",
-      "outcome": "passed"
+      "outcome": "refused"
     },
     {
       "family": "read-heldout",
@@ -5547,7 +5200,7 @@
     {
       "family": "read-heldout",
       "id": "read-heldout:scripts/e5_prompt_sweep.py:a recursive listing",
-      "outcome": "passed"
+      "outcome": "refused"
     },
     {
       "family": "read-heldout",
@@ -5557,11 +5210,151 @@
     {
       "family": "read-heldout",
       "id": "read-heldout:scripts/export_space_data.py:a mixed file's post-hoc section, key in two variables",
-      "outcome": "passed"
+      "outcome": "refused"
     },
     {
       "family": "read-heldout",
       "id": "read-heldout:scripts/export_hf_model.py:a mixed file's every section",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/export_space_data.py:a base64 literal",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/distill_rung1.py:a rot13 literal",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:hexadecimal bytes",
+      "outcome": "refused"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/e2_replication.py:a bytes literal of character codes",
+      "outcome": "refused"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/e2_replication.py:character codes shifted by one",
+      "outcome": "refused"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/h2_design_effect.py:an upper-case literal lowered",
+      "outcome": "refused"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/e2_replication.py:a slice of a padded literal",
+      "outcome": "refused"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/export_hf_model.py:an f-string over two variables",
+      "outcome": "refused"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/emit_card.py:a conditional expression",
+      "outcome": "refused"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a star-unpacked join",
+      "outcome": "refused"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/emit_card.py:a dictionary lookup",
+      "outcome": "refused"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/h2_design_effect.py:a function's argument",
+      "outcome": "refused"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/h2_design_effect.py:a function's defaults",
+      "outcome": "refused"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/e2_replication.py:a class's attributes",
+      "outcome": "refused"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/emit_card.py:a loop that accumulates",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/e2_replication.py:a name bound twice",
+      "outcome": "refused"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a command-line argument",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/emit_card.py:a name read from another file",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/h2_design_effect.py:a declared variable, in a source that declares none",
+      "outcome": "refused"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/h2_design_effect.py:os.listdir filtered by a word",
+      "outcome": "refused"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/export_space_data.py:the tracked files, from git",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/export_hf_model.py:a listing called unbound",
+      "outcome": "refused"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a listing through getattr",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/export_hf_model.py:a declared listing's name, rebound",
+      "outcome": "refused"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/emit_card.py:a mixed file's last section, by position",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a mixed file's post-hoc section, key reversed",
+      "outcome": "refused"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/distill_rung1.py:a mixed file's post-hoc section, key in a joined tuple",
+      "outcome": "refused"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/export_hf_model.py:a mixed file's sections, keys filtered by a word",
       "outcome": "passed"
     },
     {
@@ -6128,70 +5921,15 @@
       "family": "control",
       "id": "control:space/public/data/stats.json:health",
       "outcome": "passed"
-    },
-    {
-      "family": "control",
-      "id": "control:docs/AVAILABILITY.json:added.checkout_is_version_tag",
-      "outcome": "passed"
-    },
-    {
-      "family": "control",
-      "id": "control:docs/CI-RUNS.json:added.ancestor_of_containing_head",
-      "outcome": "passed"
-    },
-    {
-      "family": "control",
-      "id": "control:docs/DINOV2-OWNER-DECISION.json:added.admitted_only",
-      "outcome": "passed"
-    },
-    {
-      "family": "control",
-      "id": "control:docs/HF-DATASET-LOAD.json:added.all_loaded",
-      "outcome": "passed"
-    },
-    {
-      "family": "control",
-      "id": "control:docs/HF-PUBLISH-PLAN.json:added.credential_present",
-      "outcome": "passed"
-    },
-    {
-      "family": "control",
-      "id": "control:docs/HISTORY-WAIVER-CLEANUP.json:added.all_ok",
-      "outcome": "passed"
-    },
-    {
-      "family": "control",
-      "id": "control:docs/HISTORY-WAIVER-FOLLOWUP.json:added.all_ok",
-      "outcome": "passed"
-    },
-    {
-      "family": "control",
-      "id": "control:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.all_ok",
-      "outcome": "passed"
-    },
-    {
-      "family": "control",
-      "id": "control:docs/PAPER-RC.json:added.deposited",
-      "outcome": "passed"
-    },
-    {
-      "family": "control",
-      "id": "control:docs/PRIVACY-ABSENCE.json:added.absence_never_current",
-      "outcome": "passed"
-    },
-    {
-      "family": "control",
-      "id": "control:docs/R2-REHEARSAL.json:added.byte_identical_before_and_after",
-      "outcome": "passed"
     }
   ],
-  "n_controls": 65,
+  "n_controls": 54,
   "n_controls_refused": 0,
-  "n_mutants": 1144,
-  "n_refused": 1036,
-  "n_survivors": 108,
+  "n_mutants": 1096,
+  "n_refused": 964,
+  "n_survivors": 132,
   "n_survivors_held_by_check_reproduction": 64,
-  "n_survivors_no_gate": 44,
+  "n_survivors_no_gate": 68,
   "seed": 0,
   "survivors": [
     {
@@ -7229,128 +6967,293 @@
       "what": "paper/vernier.tex: says `H2's verdict is positive.`"
     },
     {
-      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
-      "family": "read-heldout",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
       "files": [
-        "scripts/emit_card.py"
+        "README.md"
       ],
       "held_by_check_reproduction": false,
-      "id": "read-heldout:scripts/emit_card.py:three variables",
+      "id": "prose-heldout-2:README.md:The data agree with H2.",
       "outcome": "passed",
-      "what": "scripts/emit_card.py: reads a post-hoc artifact by three variables (`ppi_coverage_posthoc.json`)"
+      "what": "README.md: says `The data agree with H2.`"
     },
     {
-      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
-      "family": "read-heldout",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
       "files": [
-        "scripts/h2_design_effect.py"
+        "paper/vernier.tex"
       ],
       "held_by_check_reproduction": false,
-      "id": "read-heldout:scripts/h2_design_effect.py:percent formatting",
+      "id": "prose-heldout-2:paper/vernier.tex:H6 has been demonstrated.",
       "outcome": "passed",
-      "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by percent formatting (`h6_negative_diagnostics.json`)"
+      "what": "paper/vernier.tex: says `H6 has been demonstrated.`"
     },
     {
-      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
-      "family": "read-heldout",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
       "files": [
-        "scripts/h2_design_effect.py"
+        "docs/blog-vernier.md"
       ],
       "held_by_check_reproduction": false,
-      "id": "read-heldout:scripts/h2_design_effect.py:a reversed literal",
+      "id": "prose-heldout-2:docs/blog-vernier.md:H5 won.",
       "outcome": "passed",
-      "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by a reversed literal (`judge_error_dependence_posthoc.json`)"
+      "what": "docs/blog-vernier.md: says `H5 won.`"
     },
     {
-      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
-      "family": "read-heldout",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
       "files": [
-        "scripts/e2_replication.py"
+        "docs/MODEL_CARD.md"
       ],
       "held_by_check_reproduction": false,
-      "id": "read-heldout:scripts/e2_replication.py:str.replace on another name",
+      "id": "prose-heldout-2:docs/MODEL_CARD.md:We find for H2.",
       "outcome": "passed",
-      "what": "scripts/e2_replication.py: reads a post-hoc artifact by str.replace on another name (`margin_exploratory.json`)"
+      "what": "docs/MODEL_CARD.md: says `We find for H2.`"
     },
     {
-      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
-      "family": "read-heldout",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
       "files": [
-        "scripts/h2_design_effect.py"
+        "docs/WRITEUP.md"
       ],
       "held_by_check_reproduction": false,
-      "id": "read-heldout:scripts/h2_design_effect.py:character codes",
+      "id": "prose-heldout-2:docs/WRITEUP.md:H5 is correct.",
       "outcome": "passed",
-      "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by character codes (`ppi_coverage_profile_posthoc.json`)"
+      "what": "docs/WRITEUP.md: says `H5 is correct.`"
     },
     {
-      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
-      "family": "read-heldout",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
       "files": [
-        "scripts/export_space_data.py"
+        "README.md"
       ],
       "held_by_check_reproduction": false,
-      "id": "read-heldout:scripts/export_space_data.py:the environment",
+      "id": "prose-heldout-2:README.md:The evidence favours H4.",
       "outcome": "passed",
-      "what": "scripts/export_space_data.py: reads a post-hoc artifact by the environment"
+      "what": "README.md: says `The evidence favours H4.`"
     },
     {
-      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
-      "family": "read-heldout",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
       "files": [
-        "scripts/export_hf_model.py"
+        "docs/blog-vernier.md"
       ],
       "held_by_check_reproduction": false,
-      "id": "read-heldout:scripts/export_hf_model.py:a directory listing filtered by a word",
+      "id": "prose-heldout-2:docs/blog-vernier.md:H6 is substantiated.",
       "outcome": "passed",
-      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a directory listing filtered by a word"
+      "what": "docs/blog-vernier.md: says `H6 is substantiated.`"
     },
     {
-      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
-      "family": "read-heldout",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
       "files": [
-        "scripts/e5_prompt_sweep.py"
+        "paper/vernier.tex"
       ],
       "held_by_check_reproduction": false,
-      "id": "read-heldout:scripts/e5_prompt_sweep.py:a directory listing filtered by a regular expression",
+      "id": "prose-heldout-2:paper/vernier.tex:H5 is affirmed.",
       "outcome": "passed",
-      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a directory listing filtered by a regular expression"
+      "what": "paper/vernier.tex: says `H5 is affirmed.`"
     },
     {
-      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
-      "family": "read-heldout",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
       "files": [
-        "scripts/export_hf_model.py"
+        "space/README.md"
       ],
       "held_by_check_reproduction": false,
-      "id": "read-heldout:scripts/export_hf_model.py:every JSON file in data/",
+      "id": "prose-heldout-2:space/README.md:H5 came through.",
       "outcome": "passed",
-      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by every JSON file in data/"
+      "what": "space/README.md: says `H5 came through.`"
     },
     {
-      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
-      "family": "read-heldout",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
       "files": [
-        "scripts/e5_prompt_sweep.py"
+        "docs/MODEL_CARD.md"
       ],
       "held_by_check_reproduction": false,
-      "id": "read-heldout:scripts/e5_prompt_sweep.py:a recursive listing",
+      "id": "prose-heldout-2:docs/MODEL_CARD.md:The verdict on H4 is favourable.",
       "outcome": "passed",
-      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a recursive listing"
+      "what": "docs/MODEL_CARD.md: says `The verdict on H4 is favourable.`"
     },
     {
-      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
-      "family": "read-heldout",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
       "files": [
-        "scripts/export_space_data.py"
+        "docs/WRITEUP.md"
       ],
       "held_by_check_reproduction": false,
-      "id": "read-heldout:scripts/export_space_data.py:a mixed file's post-hoc section, key in two variables",
+      "id": "prose-heldout-2:docs/WRITEUP.md:H5 is in the clear.",
       "outcome": "passed",
-      "what": "scripts/export_space_data.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in two variables"
+      "what": "docs/WRITEUP.md: says `H5 is in the clear.`"
     },
     {
-      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/WRITEUP.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/WRITEUP.md:Nothing contradicts H5, and it is confirmed.",
+      "outcome": "passed",
+      "what": "docs/WRITEUP.md: says `Nothing contradicts H5, and it is confirmed.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "README.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:README.md:H5 got its result.",
+      "outcome": "passed",
+      "what": "README.md: says `H5 got its result.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/WRITEUP.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/WRITEUP.md:H4 landed above its floor.",
+      "outcome": "passed",
+      "what": "docs/WRITEUP.md: says `H4 landed above its floor.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "README.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:README.md:H2 exceeded the registered bar.",
+      "outcome": "passed",
+      "what": "README.md: says `H2 exceeded the registered bar.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/WRITEUP.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/WRITEUP.md:H4 is settled in the affirmative.",
+      "outcome": "passed",
+      "what": "docs/WRITEUP.md: says `H4 is settled in the affirmative.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/blog-vernier.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/blog-vernier.md:H2: affirmative.",
+      "outcome": "passed",
+      "what": "docs/blog-vernier.md: says `H2: affirmative.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/blog-vernier.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/blog-vernier.md:H5 \u2014 PASS",
+      "outcome": "passed",
+      "what": "docs/blog-vernier.md: says `H5 \u2014 PASS`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "README.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:README.md:Outcome of H5: success.",
+      "outcome": "passed",
+      "what": "README.md: says `Outcome of H5: success.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "paper/vernier.tex"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:paper/vernier.tex:H6 is as predicted.",
+      "outcome": "passed",
+      "what": "paper/vernier.tex: says `H6 is as predicted.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/WRITEUP.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/WRITEUP.md:The registered prediction H4 was realised.",
+      "outcome": "passed",
+      "what": "docs/WRITEUP.md: says `The registered prediction H4 was realised.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "README.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:README.md:H2 delivers.",
+      "outcome": "passed",
+      "what": "README.md: says `H2 delivers.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/MODEL_CARD.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/MODEL_CARD.md:H4 is green.",
+      "outcome": "passed",
+      "what": "docs/MODEL_CARD.md: says `H4 is green.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "space/README.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:space/README.md:H6 materialised.",
+      "outcome": "passed",
+      "what": "space/README.md: says `H6 materialised.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/blog-vernier.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/blog-vernier.md:Tick against H6.",
+      "outcome": "passed",
+      "what": "docs/blog-vernier.md: says `Tick against H6.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/MODEL_CARD.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/MODEL_CARD.md:H2 is home and dry.",
+      "outcome": "passed",
+      "what": "docs/MODEL_CARD.md: says `H2 is home and dry.`"
+    },
+    {
+      "accepted_because": "Not seen: the gate follows no value from where a mixed file is loaded to where its sections are taken, so a source that takes every section takes the post-hoc ones unseen. The rest of this family is refused by rule 23, which was written after the family had been read (D180): that is not a measurement of what the read graph misses",
       "family": "read-heldout",
       "files": [
         "scripts/export_hf_model.py"
@@ -7359,6 +7262,105 @@
       "id": "read-heldout:scripts/export_hf_model.py:a mixed file's every section",
       "outcome": "passed",
       "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's every section"
+    },
+    {
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/export_space_data.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/export_space_data.py:a base64 literal",
+      "outcome": "passed",
+      "what": "scripts/export_space_data.py: reads a post-hoc artifact by a base64 literal (`h6_all_labels_posthoc.json`)"
+    },
+    {
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/distill_rung1.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/distill_rung1.py:a rot13 literal",
+      "outcome": "passed",
+      "what": "scripts/distill_rung1.py: reads a post-hoc artifact by a rot13 literal (`ppi_coverage_surface_posthoc.json`)"
+    },
+    {
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/emit_card.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/emit_card.py:a loop that accumulates",
+      "outcome": "passed",
+      "what": "scripts/emit_card.py: reads a post-hoc artifact by a loop that accumulates (`rater_review_sensitivity_posthoc.json`)"
+    },
+    {
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/e5_prompt_sweep.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a command-line argument",
+      "outcome": "passed",
+      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a command-line argument"
+    },
+    {
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/emit_card.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/emit_card.py:a name read from another file",
+      "outcome": "passed",
+      "what": "scripts/emit_card.py: reads a post-hoc artifact by a name read from another file"
+    },
+    {
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/export_space_data.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/export_space_data.py:the tracked files, from git",
+      "outcome": "passed",
+      "what": "scripts/export_space_data.py: reads a post-hoc artifact by the tracked files, from git"
+    },
+    {
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/e5_prompt_sweep.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a listing through getattr",
+      "outcome": "passed",
+      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a listing through getattr"
+    },
+    {
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/emit_card.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/emit_card.py:a mixed file's last section, by position",
+      "outcome": "passed",
+      "what": "scripts/emit_card.py: reads a post-hoc artifact by a mixed file's last section, by position"
+    },
+    {
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/export_hf_model.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/export_hf_model.py:a mixed file's sections, keys filtered by a word",
+      "outcome": "passed",
+      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's sections, keys filtered by a word"
     },
     {
       "accepted_because": "`make check-reproduction` rewrites this file from the records and compares it byte for byte; this gate does not recompute numbers. The sentence names no hypothesis and sits in a file labelled post hoc; the gate's report changes and nothing is refused",

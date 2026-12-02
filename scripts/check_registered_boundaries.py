@@ -125,13 +125,35 @@ from the `prose-heldout` family, whose sentences this gate is not tuned on:
     them up to a colon or a dash; `if`, `whether`, `unless`, `until` and `before` still hedge
     the whole clause. A negation before an inverted form (rule 17) reaches as far as a modal.
 
+Added by D180, after the `read-heldout` family of the fuzz report (18 ways of computing a
+post-hoc file's name, of which rules 1 to 22 refused 6) had been read. That family was the
+measurement of what the read graph misses; this rule was written knowing it, so its count
+under this rule is in-sample and a new family, `read-heldout-2`, takes its place. No prose rule
+is changed and no sentence of `prose-heldout` was used:
+
+23. **Read graph, evaluated.** In a Python source on a registered verdict's path:
+    (a) an expression decided by literals and by names the module binds exactly once to such
+    an expression is evaluated, with operators and a fixed list of pure builtins and string
+    methods (`%`, slices, `replace`, `chr`, a comprehension), and every string in its value is
+    held to rules 5 and 18 as if it were written out;
+    (b) every call that lists a directory (`glob`, `rglob`, `iterdir`, `listdir`, `scandir`,
+    `walk`) is an entry of `DECLARED_LISTINGS` naming the directory, which holds no post-hoc
+    artifact and is the directory the gate computes for the call where it can compute one; the
+    gate does not evaluate what a listing is filtered to, so an undeclared listing is a finding
+    whatever follows it;
+    (c) every environment variable read is an entry of `DECLARED_ENVIRONMENT`, and the
+    environment read whole or under a name the gate cannot compute is a finding. A name given
+    on a command line is not covered: it is in the Makefile or a workflow, which rule 5 does
+    not read as a verdict-path source.
+    An entry of either list that no longer applies is a finding.
+
 What this still cannot see is counted in `docs/REGISTERED-BOUNDARY-FUZZ.md`, one line per
 surviving mutant with the reason it is left: a number on a surface that is not the record's
 (`make check-reproduction` holds those, not this gate); a verdict in words outside the
 phrasings of rules 16, 17 and 22; a post-hoc file name that exists only when the program runs
-(read from the environment, built in a loop, split three ways across variables); whether a
-diagnostic's hypothesis tag in `KNOWN_BOOLEANS` is the right one, which is a reader's
-judgement.
+(passed in, returned by a function, read from another file, built in a loop); a mixed file read
+whole; whether a diagnostic's hypothesis tag in `KNOWN_BOOLEANS` is the right one, which is a
+reader's judgement.
 """
 
 from __future__ import annotations
@@ -478,6 +500,8 @@ SPACE_PROVENANCE: dict[str, str] = {
 FUZZ_REPORTS: tuple[str, ...] = (
     "docs/REGISTERED-BOUNDARY-FUZZ.json", "docs/REGISTERED-BOUNDARY-FUZZ.md",
     "docs/REGISTERED-BOUNDARY-FUZZ-BASELINE.json", "docs/REGISTERED-BOUNDARY-FUZZ-BASELINE.md",
+    # D180: the same mutants under the gate as it stood before rule 23.
+    "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json", "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.md",
 )
 PROSE_UNREAD: frozenset[str] = frozenset({"docs/DECISIONS.md", "docs/REGISTERED-BOUNDARIES.json", "docs/REGISTERED-BOUNDARIES.md", *FUZZ_REPORTS})
 PROSE_SOURCE_GLOBS: tuple[str, ...] = ("space/README.md", "space/src/*.ts", "space/src/*.tsx", "scripts/export_hf_dataset.py", "scripts/export_hf_model.py")
@@ -587,6 +611,10 @@ DATED_BOOLEANS: dict[str, frozenset[str]] = {
     "docs/REGISTERED-BOUNDARY-FUZZ.json": frozenset({
         "held_by_check_reproduction"
     }),
+    # the same mutants under the gate before rule 23 (D180): which other gate holds a surviving mutant's file
+    "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json": frozenset({
+        "held_by_check_reproduction"
+    }),
 }
 # Rule 19. Keys a record makes from a name it observed, by record; the whole key must match.
 DATED_BOOLEAN_PATTERNS: dict[str, re.Pattern[str]] = {
@@ -628,6 +656,55 @@ PROSE_SUBORDINATORS = re.compile(r"\b(?:if|whether|unless|until|before)\b", re.I
 _MODAL_SCOPE_END = re.compile(r":(?=\s)|\s--\s|\s?[\u2013\u2014]\s?")
 # Rule 18. The least a half of a split name is taken for; shorter halves match by accident.
 _MIN_HALF = 3
+
+
+# --- D180 -------------------------------------------------------------------------------------
+@dataclass(frozen=True)
+class Listing:
+    """Rule 23: one place where a source on a registered verdict's path lists a directory."""
+
+    source: str
+    call: str  # the call as `ast.unparse` writes it
+    directory: str | None  # relative to the repository; None when the program is handed it at run time
+    why: str
+
+
+# Every directory listing in a verdict-path source. The gate does not evaluate what a listing is
+# filtered to, so each one is declared with the directory it lists; a declared directory holds no
+# post-hoc artifact, and where the gate can compute the receiver it must be that directory.
+DECLARED_LISTINGS: tuple[Listing, ...] = (
+    Listing("scripts/emit_card.py", "_GOLD_JUDGED_DIR.glob('*.json')", "data/gold_judged",
+            "the judge's responses on the gold frames, sealed by scripts/check_frozen.py"),
+    Listing("scripts/export_space_data.py", "_TESTS_ROOT.rglob('test_*.py')", "tests",
+            "counts test functions for the Space's footer; reads no result"),
+    Listing("scripts/export_hf_model.py", "args.out.iterdir()", None,
+            "prints the names of the files the export has just written to its own output directory"),
+)
+# Every environment variable a verdict-path source reads, with what it carries. `*` is the
+# environment read whole or under a name the gate cannot compute.
+DECLARED_ENVIRONMENT: dict[tuple[str, str], str] = {
+    ("src/vernier/judges/qwen3vl.py", "QWEN3VL_BASE_URL"): "the address of the judge's endpoint",
+    ("src/vernier/sampling/corpus_frames.py", "HF_TOKEN"): "the Hub credential for fetching frames",
+}
+_LISTING_ATTRS: frozenset[str] = frozenset({"glob", "rglob", "iterdir", "iglob", "listdir", "scandir", "walk", "fwalk"})
+_ENVIRON_NAMES: frozenset[str] = frozenset({"environ", "environb", "getenv", "getenvb"})
+# What rule 23 evaluates: operators, and calls of these builtins and methods, on literals and on
+# names the module binds once to such an expression. All are pure; none reaches an attribute
+# that is not called, so nothing outside the expression is read.
+_PURE_BUILTINS: dict[str, Any] = {
+    "chr": chr, "ord": ord, "str": str, "int": int, "len": len, "reversed": reversed, "sorted": sorted, "tuple": tuple,
+    "list": list, "bytes": bytes, "bytearray": bytearray, "zip": zip, "enumerate": enumerate, "min": min, "max": max,
+    "repr": repr, "hex": hex, "format": format, "range": lambda *a: range(*a) if len(range(*a)) <= _PURE_MAX_RANGE else range(0),
+}
+_PURE_METHODS: frozenset[str] = frozenset({
+    "join", "format", "replace", "lower", "upper", "strip", "lstrip", "rstrip", "removeprefix", "removesuffix", "title",
+    "capitalize", "swapcase", "casefold", "zfill", "center", "ljust", "rjust", "split", "rsplit", "partition", "rpartition",
+    "splitlines", "decode", "encode", "translate", "maketrans", "fromhex", "hex", "expandtabs", "format_map", "index", "find", "count",
+})
+_PURE_MAX_RANGE = 1024
+_PURE_MAX_INT = 65536
+_PURE_MAX_NODES = 400
+_PURE_MAX_LEN = 1 << 16
 
 
 # --- D147 -------------------------------------------------------------------------------------
@@ -1022,66 +1099,289 @@ def _expand(root: Path, tracked: list[str], globs: tuple[str, ...]) -> list[str]
     return sorted(p for p in tracked if any(fnmatch.fnmatchcase(p, g) for g in globs) and (root / p).is_file())
 
 
-def _fold(node: ast.AST) -> str | None:
-    """The string an expression evaluates to when literals alone decide it; None otherwise."""
+_PURE_NODES = (
+    ast.Constant, ast.Name, ast.Load, ast.BinOp, ast.Add, ast.Sub, ast.Mod, ast.Mult, ast.UnaryOp, ast.USub, ast.JoinedStr,
+    ast.FormattedValue, ast.Tuple, ast.List, ast.Dict, ast.Subscript, ast.Slice, ast.Call, ast.Attribute, ast.Starred, ast.keyword,
+    ast.GeneratorExp, ast.ListComp, ast.comprehension, ast.Store, ast.IfExp, ast.Compare, ast.Eq, ast.NotEq, ast.In, ast.NotIn,
+    ast.Lt, ast.Gt, ast.LtE, ast.GtE, ast.BoolOp, ast.And, ast.Or, ast.Not,
+)
+_PURE_TYPES = {"str": str, "bytes": bytes}  # `str.maketrans`, `bytes.fromhex`, `str.join`
+_MISSING: Any = object()
+
+
+def _pure(node: ast.AST, env: dict[str, Any]) -> Any:
+    """Rule 23: the value of an expression that literals and `env` alone decide; `_MISSING` otherwise.
+
+    The expression is checked node by node first: literals, names in `env` or bound by its own
+    comprehensions, the operators and calls listed above. Then Python evaluates it with no
+    builtins but those. Sizes are bounded so a source cannot make the gate run long.
+    """
+    nodes = list(ast.walk(node))
+    if len(nodes) > _PURE_MAX_NODES or sum(isinstance(n, ast.Mult) for n in nodes) > 1:
+        return _MISSING
+    if sum(isinstance(n, ast.comprehension) for n in nodes) > 2:
+        return _MISSING
+    bound = {n.id for n in nodes if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)}
+    callees = {id(n.func) for n in nodes if isinstance(n, ast.Call)}
+    for n in nodes:
+        if not isinstance(n, _PURE_NODES):
+            return _MISSING
+        if isinstance(n, ast.Constant) and not (
+            n.value is None or isinstance(n.value, (str, bytes, bool)) or (isinstance(n.value, int) and abs(n.value) <= _PURE_MAX_INT)
+        ):
+            return _MISSING
+        if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load):
+            if id(n) in callees:
+                if n.id not in _PURE_BUILTINS or n.id in env or n.id in bound:
+                    return _MISSING
+            elif n.id not in env and n.id not in bound and n.id not in _PURE_TYPES:
+                return _MISSING
+            elif n.id in _PURE_TYPES and (n.id in env or n.id in bound):
+                return _MISSING
+        if isinstance(n, ast.Attribute) and (id(n) not in callees or n.attr not in _PURE_METHODS):
+            return _MISSING
+        if isinstance(n, ast.comprehension) and n.is_async:
+            return _MISSING
+    try:
+        code = compile(ast.fix_missing_locations(ast.Expression(body=node)), "<rule 23>", "eval")  # type: ignore[arg-type]
+        value = eval(code, {"__builtins__": {}, **_PURE_BUILTINS, **_PURE_TYPES}, dict(env))  # noqa: S307 -- checked above
+    except Exception:  # noqa: BLE001 -- an expression that raises names nothing
+        return _MISSING
+    return value if _pure_ok(value) else _MISSING
+
+
+def _pure_ok(value: Any, depth: int = 0) -> bool:
+    if isinstance(value, (str, bytes)):
+        return len(value) <= _PURE_MAX_LEN
+    if isinstance(value, (bool, int)) or value is None:
+        return True
+    if isinstance(value, (tuple, list)) and depth < 3 and len(value) <= _PURE_MAX_RANGE:
+        return all(_pure_ok(item, depth + 1) for item in value)
+    if isinstance(value, dict) and depth < 3 and len(value) <= _PURE_MAX_RANGE:
+        return all(_pure_ok(k, depth + 1) and _pure_ok(v, depth + 1) for k, v in value.items())
+    return False
+
+
+def _pure_strings(value: Any) -> list[str]:
+    """Every string inside an evaluated value."""
+    if isinstance(value, str):
+        return [value]
+    if isinstance(value, bytes):
+        return [value.decode("utf-8", errors="replace")]
+    if isinstance(value, (tuple, list)):
+        return [text for item in value for text in _pure_strings(item)]
+    if isinstance(value, dict):
+        return [text for pair in value.items() for item in pair for text in _pure_strings(item)]
+    return []
+
+
+_PATHS = "<paths>"  # in an environment: the names bound once to a path whose last parts `_fold` computes
+
+
+def _constant_names(tree: ast.AST) -> dict[str, Any]:
+    """Rule 23: the names a module binds exactly once, anywhere in it, to an expression `_pure` evaluates.
+
+    Under the key `_PATHS`, which is no identifier, the names bound once to a path `_fold`
+    computes the last parts of (`_DIR = _ROOT / "data" / "gold_judged"`).
+
+    A name bound twice, or bound by anything but a plain assignment (an argument, a loop, an
+    import, a `with`, a `def`), is left out: which value a use sees would be a guess.
+    """
+    stores: dict[str, int] = {}
+    for n in ast.walk(tree):
+        names: list[str] = []
+        if isinstance(n, ast.Name) and isinstance(n.ctx, (ast.Store, ast.Del)):
+            names = [n.id]
+        elif isinstance(n, ast.arg):
+            names = [n.arg, n.arg]  # an argument is bound at every call
+        elif isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            names = [n.name, n.name]
+        elif isinstance(n, ast.alias):
+            names = [(n.asname or n.name).split(".")[0]] * 2
+        elif isinstance(n, (ast.Global, ast.Nonlocal)):
+            names = [name for name in n.names for _ in (0, 1)]
+        elif isinstance(n, ast.ExceptHandler) and n.name:
+            names = [n.name, n.name]
+        for name in names:
+            stores[name] = stores.get(name, 0) + 1
+    candidates: list[tuple[str, ast.AST, int | None]] = []
+    target: ast.AST
+    value: ast.AST
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Assign) and len(n.targets) == 1:
+            target, value = n.targets[0], n.value
+        elif isinstance(n, ast.AnnAssign) and n.value is not None:
+            target, value = n.target, n.value
+        else:
+            continue
+        if isinstance(target, ast.Name):
+            candidates.append((target.id, value, None))
+        elif isinstance(target, (ast.Tuple, ast.List)) and all(isinstance(e, ast.Name) for e in target.elts):
+            candidates += [(e.id, value, i) for i, e in enumerate(target.elts) if isinstance(e, ast.Name)]
+    env: dict[str, Any] = {}
+    pending = [c for c in candidates if stores.get(c[0]) == 1]
+    while pending:
+        left = []
+        for name, bound_to, index in pending:
+            got = _pure(bound_to, env)
+            if got is not _MISSING and index is not None:
+                got = got[index] if isinstance(got, (tuple, list)) and index < len(got) else _MISSING
+            if got is _MISSING:
+                left.append((name, bound_to, index))
+            else:
+                env[name] = got
+        if len(left) == len(pending):
+            break
+        pending = left
+    paths: dict[str, str] = {}
+    for _ in range(4):  # a path built on a path, a few deep
+        scope = {**env, _PATHS: paths}
+        for name, bound_to, index in pending:
+            folded = _fold(bound_to, scope) if index is None and name not in paths else None
+            if folded is not None:
+                paths[name] = folded
+    env[_PATHS] = paths
+    return env
+
+
+def _fold(node: ast.AST, env: dict[str, Any] | None = None) -> str | None:
+    """The string an expression evaluates to when literals alone decide it; None otherwise.
+
+    With `env` (rule 23), also when literals and the module's constant names decide it.
+    """
     if isinstance(node, ast.Constant):
         return node.value if isinstance(node.value, str) else None
+    if env is not None:
+        if isinstance(node, ast.Name):
+            known = env.get(node.id)
+            path: str | None = env.get(_PATHS, {}).get(node.id)
+            return known if isinstance(known, str) else path
+        value = _pure(node, env)
+        if isinstance(value, str):
+            return value
     if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
-        left, right = _fold(node.left), _fold(node.right)
+        left, right = _fold(node.left, env), _fold(node.right, env)
         return None if left is None or right is None else left + right
     if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):  # pathlib: the last literal parts of a path
-        right = _fold(node.right)
+        right = _fold(node.right, env)
         if right is None:
             return None
-        left = _fold(node.left)
+        left = _fold(node.left, env)
         return right if left is None else f"{left}/{right}"
     if isinstance(node, ast.JoinedStr):
-        parts = [_fold(v.value) if isinstance(v, ast.FormattedValue) and v.conversion == -1 and v.format_spec is None else _fold(v) for v in node.values]
+        parts = [_fold(v.value, env) if isinstance(v, ast.FormattedValue) and v.conversion == -1 and v.format_spec is None else _fold(v, env) for v in node.values]
         return None if any(part is None for part in parts) else "".join(part for part in parts if part is not None)
     if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and not node.keywords:
-        owner, args = node.func.value, [_fold(arg) for arg in node.args]
+        owner, args = node.func.value, [_fold(arg, env) for arg in node.args]
         if node.func.attr == "join" and len(node.args) == 1 and isinstance(node.args[0], (ast.Tuple, ast.List)):
-            sep, items = _fold(owner), [_fold(item) for item in node.args[0].elts]
+            sep, items = _fold(owner, env), [_fold(item, env) for item in node.args[0].elts]
             if sep is not None and all(item is not None for item in items):
                 return sep.join(item for item in items if item is not None)
         if node.func.attr in ("with_suffix", "with_name") and len(args) == 1 and args[0] is not None:
-            base = _fold(owner)
+            base = _fold(owner, env)
             if node.func.attr == "with_name":
                 return args[0]
             return None if base is None else base + args[0]
         if node.func.attr == "format" and all(arg is not None for arg in args):
-            template = _fold(owner)
+            template = _fold(owner, env)
             try:
                 return None if template is None else template.format(*args)
             except (IndexError, KeyError, ValueError):
                 return None
     if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in ("Path", "PurePath", "str") and not node.keywords:
-        parts = [_fold(arg) for arg in node.args]
+        parts = [_fold(arg, env) for arg in node.args]
         return None if not parts or any(part is None for part in parts) else "/".join(part for part in parts if part is not None)
     return None
 
 
-def _source_strings(root: Path, rel: str) -> tuple[tuple[str, ...], tuple[str, ...]] | None:
-    """Rule 18 for one Python source: (its string literals, what its expressions build from them).
+@dataclass(frozen=True)
+class SourceFacts:
+    """What rules 18 and 23 read from one Python source."""
 
-    None when the file does not parse. A literal is every `str` constant, docstrings included;
-    a built string is one `_fold` computes from an expression that is not itself a literal.
+    literals: tuple[str, ...]
+    built: tuple[str, ...]
+    listings: tuple[tuple[str, str | None, str | None], ...]  # (the call, its directory where computable, its pattern likewise)
+    environment: tuple[str, ...]  # variable names read; `*` where the name is not a literal
+
+
+def _listing_calls(tree: ast.AST, env: dict[str, Any]) -> list[tuple[str, str | None, str | None]]:
+    """Rule 23: every call that lists a directory, with the directory and the pattern where they can be computed."""
+    found = []
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call):
+            continue
+        func = node.func
+        attr = func.attr if isinstance(func, ast.Attribute) else func.id if isinstance(func, ast.Name) else None
+        if attr not in _LISTING_ATTRS:
+            continue
+        module_call = isinstance(func, ast.Name) or (isinstance(func, ast.Attribute) and isinstance(func.value, ast.Name) and func.value.id in ("os", "glob"))
+        if isinstance(func, ast.Attribute) and isinstance(func.value, ast.Name) and func.value.id == "ast":
+            continue  # `ast.walk` walks a syntax tree
+        first = _fold(node.args[0], env) if node.args else None
+        if module_call:  # os.listdir(d), glob.glob(pattern)
+            directory, pattern = (None, first) if attr in ("glob", "iglob") else (first, None)
+        else:  # Path(d).glob(pattern), Path(d).iterdir()
+            assert isinstance(func, ast.Attribute)
+            directory, pattern = _fold(func.value, env), first if attr in ("glob", "rglob") else None
+        found.append((ast.unparse(node), directory, pattern))
+    return found
+
+
+def _environment_reads(tree: ast.AST, env: dict[str, Any]) -> list[str]:
+    """Rule 23: the environment variables a source reads, `*` for one it does not name by a computable string."""
+    def is_environ(node: ast.AST) -> bool:
+        return (isinstance(node, ast.Attribute) and node.attr in _ENVIRON_NAMES) or (isinstance(node, ast.Name) and node.id in _ENVIRON_NAMES)
+
+    named: dict[int, str] = {}
+    for node in ast.walk(tree):
+        key: ast.AST | None = None
+        holder: ast.AST | None = None
+        if isinstance(node, ast.Subscript) and is_environ(node.value):
+            holder, key = node.value, node.slice
+        elif isinstance(node, ast.Call) and node.args:
+            if is_environ(node.func):  # os.getenv("X")
+                holder, key = node.func, node.args[0]
+            elif isinstance(node.func, ast.Attribute) and node.func.attr in ("get", "pop", "setdefault") and is_environ(node.func.value):
+                holder, key = node.func.value, node.args[0]
+        if holder is not None and key is not None:
+            named[id(holder)] = _fold(key, env) or "*"
+    return sorted({named.get(id(node), "*") for node in ast.walk(tree) if is_environ(node)})
+
+
+def _source_facts(root: Path, rel: str) -> SourceFacts | None:
+    """Rules 18 and 23 for one Python source. None when the file does not parse.
+
+    A literal is every `str` constant, docstrings included; a built string is one `_fold`
+    computes from an expression that is not itself a literal, or (rule 23) one inside the
+    value `_pure` gives an expression or a constant name.
     """
     try:
         tree = ast.parse((root / rel).read_text(errors="replace"))
     except SyntaxError:
         return None
+    env = _constant_names(tree)
     literals: list[str] = []
     built: list[str] = []
     for node in ast.walk(tree):
         if isinstance(node, ast.Constant):
             if isinstance(node.value, str):
                 literals.append(node.value)
-        elif isinstance(node, (ast.BinOp, ast.JoinedStr, ast.Call)):
-            folded = _fold(node)
+        elif isinstance(node, (ast.BinOp, ast.JoinedStr, ast.Call, ast.Subscript, ast.ListComp, ast.Tuple, ast.List, ast.IfExp)):
+            folded = _fold(node, env)
             if folded is not None:
                 built.append(folded)
-    return tuple(literals), tuple(built)
+            elif not isinstance(node, (ast.Tuple, ast.List)):
+                value = _pure(node, env)
+                built.extend(_pure_strings(value) if value is not _MISSING else [])
+    for name, bound in env.items():
+        built.extend(_pure_strings(bound) if name != _PATHS else bound.values())
+    return SourceFacts(tuple(literals), tuple(built), tuple(_listing_calls(tree, env)), tuple(_environment_reads(tree, env)))
+
+
+def _source_strings(root: Path, rel: str) -> tuple[tuple[str, ...], tuple[str, ...]] | None:
+    """Rule 18 for one Python source: (its string literals, what its expressions build from them)."""
+    facts = _source_facts(root, rel)
+    return None if facts is None else (facts.literals, facts.built)
 
 
 def _is_pattern(text: str) -> bool:
@@ -1108,6 +1408,7 @@ def _computed_reads(root: Path, source: str, post_hoc: list[str], others: list[s
     if strings is None:
         return [f"{source}: on the path of a registered verdict, and does not parse as Python; rule 18 cannot read it"]
     literals, built = strings
+    built = tuple(dict.fromkeys(built))
     text = (root / source).read_text(errors="replace")
     findings = []
     for path in post_hoc:
@@ -1135,6 +1436,61 @@ def _computed_reads(root: Path, source: str, post_hoc: list[str], others: list[s
                 f"{source}: on the path of a registered verdict, and the file pattern `{pattern}` selects "
                 f"{len(selected)} post-hoc artifact(s), {Path(selected[0]).name} among them"
             )
+    facts = _source_facts(root, source)
+    if facts is not None:
+        findings.extend(_listing_findings(source, facts, post_hoc))
+        findings.extend(_environment_findings(source, facts))
+    return findings
+
+
+def _listing_findings(source: str, facts: SourceFacts, post_hoc: list[str]) -> list[str]:
+    """Rule 23: every directory listing is declared, lists the declared directory, and that directory holds nothing post hoc."""
+    findings = []
+    declared = {entry.call: entry for entry in DECLARED_LISTINGS if entry.source == source}
+    for call, directory, pattern in facts.listings:
+        entry = declared.get(call)
+        if entry is None:
+            findings.append(
+                f"{source}: on the path of a registered verdict, and lists a directory (`{call}`) with no entry in "
+                "DECLARED_LISTINGS; the gate does not evaluate what a listing is filtered to"
+            )
+            continue
+        # A pattern may carry the directory (`glob.glob("data/*.json")`); rule 18 reads those.
+        if pattern is not None and "/" in pattern:
+            directory = pattern.rsplit("/", 1)[0] if directory is None else f"{directory}/{pattern.rsplit('/', 1)[0]}"
+        computed = None if directory is None else directory.strip("/")
+        if computed != entry.directory and not (computed and entry.directory and computed.endswith("/" + entry.directory)):
+            findings.append(
+                f"{source}: `{call}` lists " + ("a directory the gate cannot compute" if computed is None else f"`{computed}`")
+                + ", and DECLARED_LISTINGS says " + ("it is handed over at run time" if entry.directory is None else f"`{entry.directory}`")
+            )
+    for entry in DECLARED_LISTINGS:
+        if entry.source != source:
+            continue
+        if entry.call not in {call for call, _, _ in facts.listings}:
+            findings.append(f"DECLARED_LISTINGS names `{entry.call}` in {source}, which no longer holds it; remove the entry")
+        inside = [p for p in post_hoc if entry.directory is not None and (entry.directory in ("", ".") or p.startswith(entry.directory.rstrip("/") + "/"))]
+        if inside:
+            findings.append(
+                f"{source}: `{entry.call}` lists `{entry.directory}`, which holds {len(inside)} post-hoc artifact(s), "
+                f"{Path(inside[0]).name} among them"
+            )
+    return findings
+
+
+def _environment_findings(source: str, facts: SourceFacts) -> list[str]:
+    """Rule 23: every environment variable a verdict-path source reads is declared."""
+    findings = []
+    for name in facts.environment:
+        if (source, name) not in DECLARED_ENVIRONMENT:
+            what = "the environment under a name the gate cannot compute" if name == "*" else f"the environment variable `{name}`"
+            findings.append(
+                f"{source}: on the path of a registered verdict, and reads {what} with no entry in DECLARED_ENVIRONMENT; "
+                "what it holds is in no committed file"
+            )
+    for (declared_source, name) in sorted(DECLARED_ENVIRONMENT):
+        if declared_source == source and name not in facts.environment:
+            findings.append(f"DECLARED_ENVIRONMENT names `{name}` in {source}, which no longer reads it; remove the entry")
     return findings
 
 
@@ -1861,6 +2217,12 @@ def audit(root: Path, tracked: list[str]) -> tuple[dict[str, Any], list[str]]:
         "copies_of_registered_verdicts": copies,
         "post_hoc_alternatives": alternatives,
         "verdict_path_sources": _expand(root, tracked, VERDICT_PATH_SOURCES),
+        "declared_listings": [
+            {"source": entry.source, "call": entry.call, "directory": entry.directory, "why": entry.why} for entry in DECLARED_LISTINGS
+        ],
+        "declared_environment": [
+            {"source": source, "variable": name, "why": why} for (source, name), why in sorted(DECLARED_ENVIRONMENT.items())
+        ],
         "section_lock": SECTION_LOCK,
         "registered_sections": [
             {
@@ -1949,6 +2311,14 @@ def render_md(payload: dict[str, Any]) -> str:
         )
     lines += ["", "## Sources on the path of a registered verdict", "", "None of these may name a post-hoc artifact.", ""]
     lines += [f"- `{source}`" for source in payload["verdict_path_sources"]]
+    lines += ["", "Directory listings in those sources (rule 23; each is declared, and its directory holds no post-hoc artifact):", ""]
+    lines += [
+        f"- `{entry['source']}`: `{entry['call']}` lists "
+        + (f"`{entry['directory']}`" if entry["directory"] else "a directory it is handed at run time") + f" ({entry['why']})"
+        for entry in payload["declared_listings"]
+    ]
+    lines += ["", "Environment variables those sources read (rule 23):", ""]
+    lines += [f"- `{entry['source']}`: `{entry['variable']}` ({entry['why']})" for entry in payload["declared_environment"]]
     lines += [
         "",
         "## Registered sections, locked by content (D132)",
