@@ -91,6 +91,7 @@ _SOURCES: dict[str, Path] = {
     "rev": _DATA / "rater_review_sensitivity_posthoc.json",
     "dep": _DATA / "judge_error_dependence_posthoc.json",
     "cov": _DATA / "ppi_coverage_posthoc.json",
+    "djc": _DATA / "deff_jackknife_coverage_posthoc.json",
     "stats": _ROOT / "space" / "public" / "data" / "stats.json",
     "card": _ROOT / "MEASUREMENT_CARD.json",
 }
@@ -957,6 +958,30 @@ def _deff_interval_macros(posthoc: Any) -> str:
     return out
 
 
+def _deff_coverage_macros(djc: Any) -> str:
+    """D178: simulated coverage of D171's jackknife intervals and the paper's counts under the
+    alternative intervals. Every one is a field of `data/deff_jackknife_coverage_posthoc.json`."""
+    s = djc["summary"]
+    out = _macro("DjcReplicates", f"{djc['replicates']:,}".replace(",", "{,}"))
+    out += _macro("DjcNPopulations", s["n_populations"])
+    for level, name in (("worker", "Worker"), ("factory", "Factory")):
+        normal = s["coverage"][level]["normal"]
+        boot = normal["by_population"]["cluster_bootstrap"]
+        out += _macro(f"Djc{name}CovMin", f"{normal['coverage_min'] * 100:.1f}")
+        out += _macro(f"Djc{name}BootCovMin", f"{boot['coverage_min'] * 100:.1f}")
+        out += _macro(f"Djc{name}BootCovMax", f"{boot['coverage_max'] * 100:.1f}")
+        out += _macro(f"Djc{name}AboveMax", f"{normal['rate_wholly_above_truth_max'] * 100:.1f}")
+    alt = s["alternatives"]
+    out += _macro("DjcNAlt", s["n_alternative_intervals"])
+    out += _macro("DjcAltWorkerAboveOneMin", alt["fewest_worker_cells_with_interval_above_one"])
+    out += _macro("DjcAltAllBelow", alt["n_alternatives_with_every_worker_cell_below_threshold"])
+    out += _macro("DjcAltWorkerBelowMin", alt["fewest_worker_cells_with_interval_below_threshold"])
+    out += _macro("DjcAltWorkerHiMax", f"{alt['worker_hi_max']:.2f}")
+    out += _macro("DjcAltFactoryAboveThresholdMin", alt["fewest_factory_cells_with_interval_above_threshold"])
+    out += _macro("DjcAltFactoryAboveThresholdMax", alt["most_factory_cells_with_interval_above_threshold"])
+    return out
+
+
 def _cov_macros(cov: Any) -> str:
     """The interval-coverage figures the prose quotes (D113, extended by D119)."""
     s = cov["summary"]
@@ -1211,6 +1236,7 @@ def _macros(d: dict[str, Any]) -> str:
     out += _rev_macros(d["rev"])
     out += _dep_macros(d["dep"])
     out += _deff_interval_macros(d["posthoc"])
+    out += _deff_coverage_macros(d["djc"])
     out += _cov_macros(d["cov"])
     if d.get("r2") is not None:
         out += _r2_macros(d["r2"])

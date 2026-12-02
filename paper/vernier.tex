@@ -631,11 +631,24 @@ exact unequal-cluster ANOVA intra-cluster correlations $\hat{\rho}_w$, and post-
 design effects; Figure~\ref{fig:deff} plots the two levels of design effect side by side. All six worker design effects exceed 1 (1.25 to 1.66), so worker-aware intervals
 are \textbf{12 to 29\% wider} than iid intervals (equivalently, iid intervals understate width by
 11 to 22\%). None reaches the pre-registered H2 threshold of 2, so H2 fails as stated while
-confirming real within-worker dependence. Both halves hold beyond the point estimates: a
-delete-one-worker jackknife on the linearised design effect gives 95\% intervals that lie above 1
+confirming real within-worker dependence. A
+delete-one-worker jackknife on the linearised design effect gives nominal 95\% intervals that lie above 1
 in \vernierDeffWorkerAboveOne{} and below 2 in \vernierDeffWorkerBelow{} of the
 \vernierDeffNCells{} cells (lowest limit \vernierDeffWorkerLoMin{}, highest
-\vernierDeffWorkerHiMax{}; post hoc, \path{data/cluster_posthoc.json}). The registered statistic
+\vernierDeffWorkerHiMax{}; post hoc, \path{data/cluster_posthoc.json}). Those intervals do not
+hold their level in simulation (post hoc, \path{data/deff_jackknife_coverage_posthoc.json};
+\vernierDjcReplicates{} replicates in each of \vernierDjcNPopulations{} populations built on
+each cell's own clusters). They contain the true design effect in \vernierDjcWorkerBootCovMin{}
+to \vernierDjcWorkerBootCovMax{}\% of replicates when the observed workers are redrawn, and in
+as few as \vernierDjcWorkerCovMin{}\% under a heavy-tailed model with the same design effect.
+The misses are on one side. An interval lies wholly above the truth in at most
+\vernierDjcWorkerAboveMax{}\% of replicates in any population, so the reading above 1 is
+conservative, and it stands in \vernierDjcAltWorkerAboveOneMin{} of the \vernierDeffNCells{}
+cells under each of the \vernierDjcNAlt{} alternative intervals computed. The upper limits are
+too low: the reading below 2 stands in every cell under \vernierDjcAltAllBelow{} of those
+alternatives and in as few as \vernierDjcAltWorkerBelowMin{} cells under the others (highest
+limit \vernierDjcAltWorkerHiMax{}). That the worker design effects lie below the threshold is
+shown by the points and by most of the intervals, not by all of them. The registered statistic
 is a ratio of two bootstrap widths and differs from the linearised value by at most
 \vernierDeffLinMaxDiff{}. Two post-hoc findings sharpen the picture
 (Appendix~\ref{app:clusters}):
@@ -653,7 +666,13 @@ is a ratio of two bootstrap widths and differs from the linearised value by at m
       With 85 clusters these are imprecise: the same jackknife intervals lie above 1 in
       \vernierDeffFactoryAboveOne{} of the \vernierDeffNCells{} cells, above 2 in
       \vernierDeffFactoryAboveThreshold{}, and wholly above the worker interval in
-      \vernierDeffFactoryAboveWorker{} (lowest limit \vernierDeffFactoryLoMin{}).
+      \vernierDeffFactoryAboveWorker{} (lowest limit \vernierDeffFactoryLoMin{}). In the
+      simulation above they contain the truth in \vernierDjcFactoryBootCovMin{} to
+      \vernierDjcFactoryBootCovMax{}\% of replicates when the observed factories are redrawn and
+      in as few as \vernierDjcFactoryCovMin{}\% under the heavy-tailed model, again missing low
+      (wholly above the truth in at most \vernierDjcFactoryAboveMax{}\%); under the alternative
+      intervals the count above 2 is \vernierDjcAltFactoryAboveThresholdMin{} to
+      \vernierDjcAltFactoryAboveThresholdMax{}.
 \end{enumerate}
 
 \begin{figure}[t]
