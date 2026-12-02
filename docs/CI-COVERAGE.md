@@ -311,6 +311,41 @@ came after the report and by how much. `scripts/settlement_plans/wave-8.json` pa
 integration report's sentences that its final head had no full `make validate` and no awaited
 run with the run of `7a4da8d` and the eighth verifier's lines.
 
+### A filtered listing that is behind (D178)
+
+The runs of a branch are asked of GitHub with `?branch=` and the runs of a commit with
+`?head_sha=`. The ninth integration's close refused while both answers left out a run that
+the workflow's listing without a filter, and the run's own URL, showed as finished. The
+observation now reads that unfiltered listing as well, newest first and a bounded number of
+pages, and adds to each filtered answer the runs of that branch or commit it lacks, each read
+again from its own URL. `docs/CI-RUNS.md` ends with what was read and which runs were added.
+
+| | |
+|---|---|
+| a run only the unfiltered listing shows, green in every job | added; the close goes through without waiting for the filter |
+| a run only the unfiltered listing shows, red, unfinished, or with a job that did not succeed | added; the close refuses or waits exactly as for any such run |
+| a filtered listing that did not answer | not replaced: the runs were not read, and the close refuses |
+| the unfiltered listing did not answer | recorded as not read; `make ci-runs-all` still writes the filtered answers, and the close refuses |
+| a run added that its own URL did not confirm (other status, other commit or branch) | kept as the listing gave it, marked, and the close refuses |
+| a run older than the filtered answer's window | not added |
+
+Nothing is taken out of a filtered answer, and the gate (`make check-ci-record-close`) reads
+the committed record as before, with the two refusals in the fourth and fifth rows added.
+`tests/test_ci_indexing_lag.py` holds each row.
+
+### The order, for the integration of the tenth wave
+
+1. Merge. `make evidence-archive-close WAVE=9 REPORTS=<dir>` if the merged tree does not hold
+   the ninth wave's reports; settle and commit `docs/archive/`, `make check-evidence-archive`.
+   As before, this comes before the close.
+2. Push the head and let its run finish. `make ci-record-previous-close` names `d649a6c`,
+   the head the ninth close left.
+3. `make ci-record-close WAIT=40`. The record already names `hillclimb/w9-integrated-vernier`,
+   so the retake lists that branch and writes how the run of `d649a6c` ended under
+   `previous_close`. If the filter is behind, the output says which run was read from its own
+   URL. Two local commits.
+4. `make check-ci-record-close`, then push. The run of what is pushed is the eleventh close's to record.
+
 ### The order, for the integration of the ninth wave
 
 1. Merge. `make evidence-archive-close WAVE=8 REPORTS=<dir>` if the merged tree does not hold
