@@ -473,3 +473,21 @@ privacy-compare-self-test:  ## Any clone: plant a synthetic leak four ways in a 
 privacy-scan-tree:  ## Any machine, writes nothing: search DIR=<path> (a download of what was published; need not be a checkout) for canaries; where docs/private/ exists, compare its text with every file too.
 	@test -n "$(DIR)" || { echo "usage: make privacy-scan-tree DIR=<path>" >&2; exit 2; }
 	python3 scripts/privacy_compare.py scan-tree "$(DIR)"
+
+# docs/PRIVACY-COMPARE.md, "Before the first receipt": what a machine without docs/private/ may
+# record (that the comparison did NOT run there), and how a receipt taken on the operator's
+# machine enters this tree. `check-privacy-receipt` also runs inside the test suite
+# (tests/test_privacy_receipt.py). None of these reads a file under docs/private/.
+.PHONY: privacy-record-absence privacy-import-receipt check-privacy-receipt privacy-receipt-controls
+privacy-record-absence:  ## A machine WITHOUT docs/private/ only: run the gate, the canary search and the protocol's controls on a clean checkout and, if nothing is found, write docs/PRIVACY-ABSENCE.json for this commit. It records that no content comparison ran; it is not a receipt. Refuses where anything sits at docs/private.
+	python3 scripts/privacy_receipt.py record-absence
+
+privacy-import-receipt:  ## Any clone: hold RECEIPT=<file> (a receipt `make privacy-attest` wrote on the operator's machine) to this history and, if it holds, write it to docs/PRIVACY-COMPARE.json. Refuses an absence record, a receipt for a commit HEAD does not include, and one older than the receipt in the tree. DRY=1 writes nothing.
+	@test -n "$(RECEIPT)" || { echo "usage: make privacy-import-receipt RECEIPT=<file> [DRY=1]" >&2; exit 2; }
+	python3 scripts/privacy_receipt.py import "$(RECEIPT)" $(if $(DRY),--dry-run,)
+
+check-privacy-receipt:  ## Any clone, writes nothing: `check-privacy-compare`, plus the absence record held to this history; print UNATTESTED, ABSENCE-RECORDED, STALE or CURRENT. REQUIRE=1 fails unless CURRENT, which an absence record never is.
+	python3 scripts/privacy_receipt.py status $(if $(REQUIRE),--require-current,)
+
+privacy-receipt-controls:  ## Any clone: in scratch repositories, show each refusal of the protocol firing (absence where the directory exists, a receipt where it does not, an absence record offered as a receipt, a forged, foreign or older receipt) next to the honest case.
+	python3 scripts/privacy_receipt.py controls

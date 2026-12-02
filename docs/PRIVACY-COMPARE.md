@@ -15,6 +15,13 @@ measurement, sample, label, prompt, statistic or stopping rule, and it does not 
 `scripts/privacy_gate.py` or the prerequisites of `make validate`. `docs/DECISIONS.md` was
 untouched on the branch so that the entry could be numbered when it was integrated: it is D160.
 
+Section 4 was added later, on `hillclimb/w9/vernier-privacy-receipt-attestation`, under the same
+arrangement: `scripts/privacy_receipt.py`, `tests/test_privacy_receipt.py`, four make targets and
+this text. It edits neither `scripts/privacy_compare.py` nor `scripts/privacy_gate.py`, so the
+receipt's schema and the tools a receipt hashes are what they were, and it adds no prerequisite to
+`make validate`. It claimed no decision number and left `docs/DECISIONS.md` untouched; the entry
+is the integration's to number.
+
 ## State of this tree
 
 No receipt is committed. `make check-privacy-compare` prints `UNATTESTED`: no comparison of
@@ -130,6 +137,115 @@ refuses a directory with no file in it rather than report an empty scan as clean
 a location and a digest. It produces no receipt: what was scanned is a directory on one
 machine, and nothing binds it to what a host serves.
 
+## 4. Before the first receipt: the absence record, and importing a receipt
+
+Until the owner takes a receipt, every machine that runs the gate reports the same gap in a
+sentence of its own. Two things were missing: a fixed form for that sentence, which cannot be
+read as a comparison, and a checked way for a receipt taken on the owner's machine to enter a
+tree that has moved on. `scripts/privacy_receipt.py` adds both. It reads no file under
+`docs/private/`.
+
+### The absence record
+
+`make privacy-record-absence` (a machine without `docs/private/`, on a clean full clone):
+
+1. Refuses if anything sits at `docs/private`: a directory, an empty directory, a file or a
+   dangling symlink. A machine that can run the comparison may not record that it could not.
+   It also refuses a shallow clone, a tracked file that differs from `HEAD`, and a `HEAD` at
+   which one of the four scripts is not committed.
+2. Runs the privacy gate with history required and the canary search of section 1 over the
+   tree, the release trees and every reachable blob.
+3. Runs the controls below.
+
+If the gate or the search found anything, or a control did not hold, it prints the findings and
+writes nothing. Otherwise it writes `docs/PRIVACY-ABSENCE.json`. It is not a receipt.
+
+| field | what it is |
+|---|---|
+| `commit`, `tree` | the commit the search ran on and its tree |
+| `tools` | SHA-256 of the receipt's three scripts and of `scripts/privacy_receipt.py` at that commit |
+| `private` | `present` and `comparison_ran`, both the constant `false` |
+| `receipt_in_tree` | whether a receipt file was in the tree at the time |
+| `searched` | public files and blobs the canary search read; blobs reachable from the commit |
+| `findings` | two counts, the gate's and the canary search's, both zero in any record that exists |
+| `controls` | one boolean per control, all true in any record that exists |
+
+The schema is closed in the way the receipt's is. It has no `compared`, `parameters`,
+`self_test` or `commitments` block and no count of line or word-run findings, so there is no key
+under which the result of a content comparison could be written. `check-privacy-receipt` refuses
+a record with `comparison_ran` or `present` true, with a key or a value outside the schema, not
+in the bytes the command writes, for a commit that is not an ancestor of `HEAD`, or whose tool
+digests, tree or blob count are not this clone's. The receipt's own validator refuses the record
+as a receipt, and `make check-privacy-compare` does not read it: with a record and no receipt
+that command still prints `UNATTESTED`.
+
+`make check-privacy-receipt` (any clone, writes nothing) runs `check-privacy-compare` and then
+holds the record. It prints one of four states:
+
+| state | meaning | exit |
+|---|---|---|
+| `UNATTESTED` | no receipt and no record placed in this history | 0; 1 with `REQUIRE=1` |
+| `ABSENCE-RECORDED` | no receipt; a valid record says the comparison did not run on the machine that searched the named commit, and how many public paths changed since | 0; 1 with `REQUIRE=1` |
+| `STALE`, `CURRENT` | a receipt is in the tree and governs, as in section 2; a record beside it is reported as superseded when the receipt's commit includes the record's, and otherwise as of a commit the receipt does not cover | as in section 2 |
+
+`ABSENCE-RECORDED` is `UNATTESTED` with a date and a commit. It is weaker than a receipt in
+every respect and stronger than nothing in one: the sentence "nothing to compare" becomes a
+file a test can hold to the history, instead of prose each integration retypes. No keyed
+commitment covers it, since a machine without `docs/private/` holds no key. Anyone who can push
+can type one, and what they would be typing is an admission.
+
+In a shallow clone the record's form is checked and it is not placed in history; the state
+stays `UNATTESTED` and a note says so. On the machine that holds `docs/private/`, a record in
+the tree is reported as another machine's statement.
+
+### Importing a receipt
+
+The owner's steps below assume the receipt is committed on the owner's machine. When it is
+taken there and carried to another clone as a file, `make privacy-import-receipt RECEIPT=<file>`
+places it. Before anything is written it requires:
+
+- a regular file, not a symlink, not under `docs/private/`, no larger than `MAX_IMPORT_BYTES`,
+  UTF-8 JSON, with no string of the canary's shape;
+- not an absence record;
+- the receipt's schema and the exact bytes `attest` writes;
+- everything `check-privacy-compare` requires of a receipt in the tree (section 2), including a
+  commit this clone holds that is an ancestor of `HEAD`; where the operator's key is present,
+  the keyed commitment;
+- if the tree already holds a receipt: that it is valid, that the new receipt's commit includes
+  its commit, and for the same commit that the new one is not earlier. A receipt is never
+  replaced by one for an earlier commit.
+
+A refusal writes nothing and leaves the receipt in the tree as it was. An import prints how
+many public paths changed since the receipt's commit; `check-privacy-receipt` then lists them
+under `STALE`. `DRY=1` validates and writes nothing. The import does not edit this document: the
+paragraph "State of this tree" is rewritten by hand in the commit that carries the receipt, and
+the test that pins it fails until it is.
+
+### Controls
+
+`make privacy-receipt-controls` (any clone) builds two scratch repositories, an operator with a
+`docs/private/` holding one synthetic sentence and a full clone without it, and requires each
+of these. `record-absence` runs them and writes their results into the record.
+
+| control | what must happen |
+|---|---|
+| `attest_refused_where_private_absent` | the clone cannot take a receipt |
+| `absence_refused_where_private_exists` | the operator cannot record absence |
+| `honest_absence_accepted` | the clone's record is valid and the state is `ABSENCE-RECORDED` |
+| `absence_never_current` | that state fails `REQUIRE=1` |
+| `absence_with_comparison_claim_refused` | the same record with `comparison_ran` true is refused |
+| `absence_offered_as_receipt_refused` | the record is refused by the import |
+| `honest_receipt_imported` | the operator's receipt is imported on the clone, the state is `CURRENT`, and the clone says the keyed commitment was not verified |
+| `vacuous_receipt_refused` | the receipt edited to say the directory was absent is refused |
+| `foreign_commit_receipt_refused` | the receipt edited to name a commit the clone does not hold is refused |
+| `tampered_receipt_refused_by_key_holder` | the receipt with one count changed is refused on the operator's machine |
+| `rollback_refused` | after a second receipt for a later commit is imported, the first is refused and the second stays |
+| `no_content_printed` | no message printed along the way carries a word of the synthetic sentence |
+
+The synthetic sentence is built at run time with a random suffix on each word. The scratch
+repositories carry the scripts, and a sentence typed in one of them is found there by the
+comparison under test; the first draft of the controls failed for that reason.
+
 ## The two commitments, and what a clone cannot know
 
 A receipt is the statement of whoever held `docs/private/`. A clone without the directory can
@@ -149,6 +265,12 @@ text by the same key.
 
 ## What stays open
 
+- **An absence record is not evidence about the private text.** It says a machine without the
+  directory searched for canaries and ran the gate's structural checks. It cannot be verified
+  beyond its form and its binding to a commit, and the machine that wrote it is not identified.
+- **The import was exercised on scratch receipts only.** No real receipt exists to import. A
+  receipt typed by someone without the key passes the import on a clone without the key, as it
+  passes `check`; one test shows this and shows the operator's machine refusing the same file.
 - **No receipt exists yet.** Everything above is tested on scratch repositories with synthetic
   private text. The real directory has not been compared under this protocol. Until the owner
   runs it, the state is `UNATTESTED`, and the sentence "the content comparison had nothing to
@@ -183,6 +305,16 @@ make privacy-plant PER_FILE=1        # once; again after adding notes
 make privacy-attest                  # refuses and lists locations, or writes the receipt
 git add docs/PRIVACY-COMPARE.json && git commit -m "privacy comparison receipt"
 make check-privacy-compare REQUIRE=1 # CURRENT, keyed commitment verified
+```
+
+If the receipt is carried to another clone instead of being pushed from the owner's machine,
+that clone runs, at a `HEAD` that includes the receipt's commit:
+
+```bash
+make privacy-import-receipt RECEIPT=<file> DRY=1   # what would be refused, and what is uncompared
+make privacy-import-receipt RECEIPT=<file>
+git add docs/PRIVACY-COMPARE.json docs/PRIVACY-COMPARE.md && git commit -m "privacy comparison receipt (imported)"
+make check-privacy-receipt                         # STALE or CURRENT; keyed commitment not verified here
 ```
 
 After the first receipt is committed, the paragraph "State of this tree" above is rewritten in
