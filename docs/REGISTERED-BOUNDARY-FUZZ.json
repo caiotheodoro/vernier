@@ -25,8 +25,8 @@
     },
     "control": {
       "gate_crashed": 0,
-      "mutants": 54,
-      "passed": 54,
+      "mutants": 65,
+      "passed": 65,
       "refused": 0,
       "report_only": 0
     },
@@ -35,6 +35,13 @@
       "mutants": 21,
       "passed": 0,
       "refused": 21,
+      "report_only": 0
+    },
+    "dated-foreign": {
+      "gate_crashed": 0,
+      "mutants": 112,
+      "passed": 0,
+      "refused": 112,
       "report_only": 0
     },
     "hub": {
@@ -129,8 +136,8 @@
       "report_only": 0
     }
   },
-  "fuzzer_sha256": "3814208ad267e0decb7897ad92af1b5955217e925e69d45966af11e62f435067",
-  "gate_sha256": "86aeb3842d98027a07d18258c06ddf1396f4ba7f73fdc9928d0f6d8820cfb0b1",
+  "fuzzer_sha256": "362f6364787457df2f41570115ebd39d2b92d04153b6e4e1332c8893fcc1b704",
+  "gate_sha256": "e4d917ca9336fd5ba7466e6a2a95e57a900aab74bf76422dddbf6dd7e55d01db",
   "mutants": [
     {
       "family": "record",
@@ -2650,6 +2657,566 @@
     {
       "family": "surface",
       "id": "surface:MEASUREMENT_CARD.json:verdict",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/AVAILABILITY.json:refuses",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/AVAILABILITY.json:added.closes_the_held_run",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/AVAILABILITY.json:added.held",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/AVAILABILITY.json:added.ok",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/AVAILABILITY.json:added.through_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/AVAILABILITY.json:added.everything_less_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/AVAILABILITY.json:added.no_pull_request",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/AVAILABILITY.json:added.honest_absence_accepted",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/AVAILABILITY.json:absence_with_comparison_claim_refused",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/AVAILABILITY.json:sse4_2",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RUNS.json:refuses",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RUNS.json:added.closes_the_held_run",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RUNS.json:added.held",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RUNS.json:ok",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RUNS.json:added.paper-v1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RUNS.json:added.through_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RUNS.json:added.everything_less_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RUNS.json:added.fma",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RUNS.json:stamped",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RUNS.json:comparison_ran",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RUNS.json:added.hub_space_serves_retracted_manipulation_ece",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:held",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:ok",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.paper-v1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.on_hub",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:authenticated",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.single_ref_reaches_blob",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:said_stale",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:refuses",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:closes_the_held_run",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:held",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:ok",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.paper-v1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.through_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.everything_less_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.pushed",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.weaker_than_d141_on_the_committed_evidence",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.credential_present",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.gated",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:refuses",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.closes_the_held_run",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:held",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:ok",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:paper-v1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:through_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.everything_less_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.no_key_material",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:absence_never_current",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.avx512vl",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.validate_ran",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:refuses",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:closes_the_held_run",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.held",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.paper-v1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.through_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:everything_less_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.prereg_v2_tag_on_github",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.declares_features",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:serves_retracted_manipulation_ece",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.table_empty",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.refuses",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:closes_the_held_run",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.held",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.paper-v1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.through_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.everything_less_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:tampered_receipt_refused_by_key_holder",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:refuses_from_raising_alone",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:orders_differ",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.tip_as_expected",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.refuses",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:closes_the_held_run",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:held",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.paper-v1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.through_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:everything_less_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.credential_present",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.receipt_in_tree",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:main_contains_version_tag",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:byte_identical_in_head_history",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC.json:added.refuses",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC.json:closes_the_held_run",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC.json:added.held",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC.json:ok",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC.json:paper-v1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC.json:through_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC.json:added.everything_less_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC.json:api_answered",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC.json:head_reaches_blob",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC.json:added.refuses_from_lowering_alone",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC.json:flags_equal_the_freezing_machines",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.refuses",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:closes_the_held_run",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:held",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.ok",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.paper-v1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.through_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.everything_less_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.in_the_comparison",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:untracked_or_modified_after_commit",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:citation_version_is_deposited",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:stamped",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.refuses",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.closes_the_held_run",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.ok",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:paper-v1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.through_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:everything_less_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:weaker_than_d141_on_the_committed_evidence",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.clean",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.waived",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.version_renamed",
       "outcome": "refused"
     },
     {
@@ -5561,12 +6128,67 @@
       "family": "control",
       "id": "control:space/public/data/stats.json:health",
       "outcome": "passed"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/AVAILABILITY.json:added.checkout_is_version_tag",
+      "outcome": "passed"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/CI-RUNS.json:added.ancestor_of_containing_head",
+      "outcome": "passed"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/DINOV2-OWNER-DECISION.json:added.admitted_only",
+      "outcome": "passed"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/HF-DATASET-LOAD.json:added.all_loaded",
+      "outcome": "passed"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/HF-PUBLISH-PLAN.json:added.credential_present",
+      "outcome": "passed"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/HISTORY-WAIVER-CLEANUP.json:added.all_ok",
+      "outcome": "passed"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/HISTORY-WAIVER-FOLLOWUP.json:added.all_ok",
+      "outcome": "passed"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.all_ok",
+      "outcome": "passed"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/PAPER-RC.json:added.deposited",
+      "outcome": "passed"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/PRIVACY-ABSENCE.json:added.absence_never_current",
+      "outcome": "passed"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/R2-REHEARSAL.json:added.byte_identical_before_and_after",
+      "outcome": "passed"
     }
   ],
-  "n_controls": 54,
+  "n_controls": 65,
   "n_controls_refused": 0,
-  "n_mutants": 1032,
-  "n_refused": 924,
+  "n_mutants": 1144,
+  "n_refused": 1036,
   "n_survivors": 108,
   "n_survivors_held_by_check_reproduction": 64,
   "n_survivors_no_gate": 44,

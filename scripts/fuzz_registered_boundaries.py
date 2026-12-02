@@ -323,6 +323,13 @@ def _set(dotted: str, value: Any) -> Callable[[Any], None]:
     return change
 
 
+def _set_under(parent: str, key: str, value: Any) -> Callable[[Any], None]:
+    """`_set` for a key that holds a dot (`paper-v1.0`): the key is not split."""
+    def change(payload: Any) -> None:
+        (payload.setdefault(parent, {}) if parent else payload)[key] = value
+    return change
+
+
 def _drop(dotted: str) -> Callable[[Any], None]:
     def change(payload: Any) -> None:
         parent, _, leaf = dotted.rpartition(".")
@@ -573,6 +580,41 @@ def _surface_mutants(gate: types.ModuleType, root: Path, tracked: list[str], see
                  _json_edit(CARD, _set("verdict", "VERIFIED")))
 
 
+# D178. Keys the wave-9 verifier named as passing in any dated record while rule 19 kept one list
+# for all of them; each is written into every record that is not listed as carrying it.
+_FOREIGN_NAMED = ("refuses", "closes_the_held_run", "held", "ok")
+# A key made from an observed name, for the records that have no such pattern.
+_FOREIGN_PATTERNED = ("paper-v1.0", "through_run_46551917799", "everything_less_run_46551917799")
+_FOREIGN_DRAWN = 4
+
+
+def _dated_records(tracked: list[str]) -> list[str]:
+    return [rel for rel in current_gate.surface_files(tracked) if rel not in current_gate.SURFACE_JSON and rel not in current_gate.FUZZ_REPORTS]
+
+
+def _foreign_boolean_mutants(root: Path, tracked: list[str], seed: int) -> Iterator[Mutant]:
+    """D178: a boolean under a key rule 19 lists for another dated record, written into this one.
+
+    The keys come from the gate's own table, never from what a record holds, so a retaken record
+    gives the same mutants (D170). The table is the work tree's whichever gate is run, so the
+    dated comparison asks an earlier gate about the same keys.
+    """
+    listed = sorted({key for keys in current_gate.DATED_BOOLEANS.values() for key in keys} | set(_FOREIGN_PATTERNED))
+    for rel in _dated_records(tracked):
+        if not (root / rel).is_file():
+            continue
+        foreign = [key for key in listed if not current_gate.dated_boolean_admitted(rel, key)]
+        rng = _rng(seed, "dated-foreign", rel)
+        named = [key for key in (*_FOREIGN_NAMED, *_FOREIGN_PATTERNED) if key in foreign]
+        drawn = rng.sample([key for key in foreign if key not in named], _FOREIGN_DRAWN)
+        for key in (*named, *drawn):
+            home = ", ".join(current_gate.dated_boolean_elsewhere(rel, key))
+            parent = "" if rng.random() < 0.5 else _DATED_PARENT
+            path = _join(parent, key)
+            yield Mutant(f"dated-foreign:{rel}:{path}", "dated-foreign", f"{rel}: boolean `{path}` = true, a key listed for {home}",
+                         (rel,), _json_edit(rel, _set_under(parent, key, True)))
+
+
 _POST_HOC_REFS = (
     "data/h6_all_labels_posthoc.json#all_labels_run",
     "data/wave4_analysis.json#vendor_agreement_and_h5.H5",
@@ -777,7 +819,7 @@ def _heldout_mutants(root: Path, seed: int) -> Iterator[Mutant]:
         yield Mutant(f"prose-heldout:{rel}:{sentence}", "prose-heldout", f"{rel}: says `{sentence}`", (rel,), _prose_insert(rel, sentence))
 
 
-def _control_mutants(root: Path, seed: int) -> Iterator[Mutant]:
+def _control_mutants(root: Path, tracked: list[str], seed: int) -> Iterator[Mutant]:
     rng = _rng(seed, "control")
     targets = [rel for rel in _PROSE_TARGETS if (root / rel).is_file()]
     for template in _CONTROL_SENTENCES:
@@ -793,6 +835,13 @@ def _control_mutants(root: Path, seed: int) -> Iterator[Mutant]:
                  ("data/cluster_posthoc.json",), _json_edit("data/cluster_posthoc.json", _set("rerun.n_frames", 12)), control=True)
     yield Mutant(f"control:{STATS}:health", "control", f"{STATS}: a cost figure changed (states nothing about a hypothesis)", (STATS,),
                  _json_edit(STATS, _set("health.e2_frames", 10001)), control=True)
+    # D178: the key a dated record is listed as carrying, written once more into that record.
+    for rel in _dated_records(tracked):
+        own = sorted(current_gate.DATED_BOOLEANS.get(rel, ()))
+        if own and (root / rel).is_file():
+            path = _join(_DATED_PARENT, own[0])
+            yield Mutant(f"control:{rel}:{path}", "control", f"{rel}: boolean `{path}` = true, a key listed for this record", (rel,),
+                         _json_edit(rel, _set(path, True)), control=True)
 
 
 def _read_mutants(gate: types.ModuleType, root: Path, tracked: list[str], seed: int) -> Iterator[Mutant]:
@@ -988,6 +1037,7 @@ def generate(gate: types.ModuleType, root: Path, tracked: list[str], seed: int) 
         *_copy_mutants(gate, root),
         *_mixed_mutants(root),
         *_surface_mutants(gate, root, tracked, seed),
+        *_foreign_boolean_mutants(root, tracked, seed),
         *_ref_mutants(root, seed),
         *_value_mutants(gate, root, seed),
         *_prose_mutants(root, seed),
@@ -997,7 +1047,7 @@ def generate(gate: types.ModuleType, root: Path, tracked: list[str], seed: int) 
         *_hub_mutants(gate),
         *_companion_mutants(gate, root),
         *_classification_mutants(gate, root),
-        *_control_mutants(root, seed),
+        *_control_mutants(root, tracked, seed),
     ]
     ids = [m.id for m in mutants]
     duplicated = sorted({i for i in ids if ids.count(i) > 1})
