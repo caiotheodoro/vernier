@@ -24,8 +24,8 @@ hand, 91.66% show active manipulation, judged once by `gemini-2.5-flash`. No hum
 interval, no test that the judge scores a factory floor and a home kitchen the same way.
 
 This page is the measurement of that judge, frame by frame. Pick a task and a corpus and the
-scale shows three things at once: what was published, what an independent open judge says on
-the same frames, and what the figure becomes once the human labels correct it — with its 95%
+scale shows three things at once: what was published, what an open judge run outside Build AI
+says on the same frames, and what the figure becomes once the human labels correct it — with its 95%
 interval. Every count on the page opens the frames behind it, because a number you cannot look
 through is the problem this project exists to fix.
 

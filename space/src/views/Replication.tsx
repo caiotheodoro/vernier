@@ -1,6 +1,6 @@
 // H1 and H2, side by side in argument if not in layout.
 //
-// Three independent measurements single out the same figure. Build AI's 2-hands number misses
+// Three separate measurements single out the same figure. Build AI's 2-hands number misses
 // the pre-registered tolerance on the 10K release and again on the 100K one, and it carries the
 // largest design effect on both H2 arms. The card records that convergence in words and calls it
 // "recorded, not explained"; this is where it is drawn.
