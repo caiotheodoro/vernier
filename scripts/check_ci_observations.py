@@ -35,6 +35,17 @@ evidence has them committed here, unedited, and this gate (`make check-ci-observ
    GitHub's: the full log is not committed, and its digest in the record is what the download
    had, which nothing offline can recompute.
 
+6. **A report the rule refuses is held, not hidden** (D162). A run's reports with which rule 3
+   answers "the rule itself is to be reopened in a dated entry" may be committed under
+   `docs/observations/ci-runs-held/<run id>/` until that entry exists. Rule 3 does not read
+   that directory and is unchanged. A held run is held to rules 1 and 2 like any other; with
+   the held reports counted, rule 3 must raise the reopening finding and no other (a tolerance
+   outside its band with them counted is refused here); if rule 3 no longer refuses them they
+   are refused where they are, until filed under `ci-runs/`; and `held.json` beside them must
+   be what `--write-held-record` computes. `--admit-held` applies rule 3 to everything
+   committed, and exits 1 for as long as a report is held. The gate's last line says so on
+   every run.
+
 It reads files and git objects. It never contacts GitHub; `scripts/observe_ci_runs.py` does.
 """
 
@@ -62,8 +73,10 @@ REPLAY = obs.REPLAY
 HEADROOM_MIN = obs.HEADROOM_MIN
 HEADROOM_MAX = obs.HEADROOM_MAX
 tolerances = obs.tolerances
+HELD_DIR = obs.HELD_DIR
+HELD_RECORD = obs.HELD_RECORD
 SNAPSHOT = "docs/CI-RUNS.json"
-PROVENANCE = "provenance.json"
+PROVENANCE = obs.PROVENANCE
 KNOWN_REPORTS = (PROVENANCE, REEXTRACTION, REPLAY)
 LOGS_DIR = "docs/observations/ci-logs"
 EXCERPT_RECORD = "excerpt.json"
@@ -199,43 +212,84 @@ def check_log_excerpts(root: Path, runs: dict[str, dict[str, Any]]) -> tuple[lis
     return findings, notes
 
 
-def check(root: Path) -> tuple[list[str], list[str]]:
-    """(findings, lines to print)."""
+def _held_directories(root: Path) -> tuple[list[Path], list[str]]:
+    """The run directories under `HELD_DIR`, and a finding for anything else filed there."""
+    held_dir = root / HELD_DIR
+    if not held_dir.is_dir():
+        return [], []
+    stray = sorted(p.name for p in held_dir.iterdir() if not p.is_dir() and p.name != HELD_RECORD)
+    findings = [f"{HELD_DIR}/ holds {', '.join(stray)}: it holds run directories and {HELD_RECORD}, nothing else"] if stray else []
+    return sorted(p for p in held_dir.iterdir() if p.is_dir()), findings
+
+
+def check(root: Path, *, admit_held: bool = False) -> tuple[list[str], list[str]]:
+    """(findings, lines to print).
+
+    `admit_held` reads the reports under `HELD_DIR` as if they were filed under `RUNS_DIR`: the
+    rule as it stands, on everything committed. It refuses for as long as anything is held."""
     findings: list[str] = []
     notes: list[str] = []
     runs_dir = root / RUNS_DIR
     directories = sorted(p for p in runs_dir.iterdir() if p.is_dir()) if runs_dir.is_dir() else []
     if not directories:
         return [f"{RUNS_DIR}/ holds no run: the tolerances would rest on nothing committed"], notes
+    held_directories, held_findings = _held_directories(root)
+    findings += held_findings
     snapshot_path = root / SNAPSHOT
     runs = observed_runs(json.loads(snapshot_path.read_text())) if snapshot_path.is_file() else {}
     why_not = history_available(root)
     if why_not:
         notes.append(f"artifact digests NOT checked against their commits: {why_not}")
-    for directory in directories:
+    for directory in [*directories, *held_directories]:
         run_findings, facts = check_run(root, directory, runs, with_history=why_not is None)
         findings += run_findings
         digests = facts["digests_checked"] or "not checked"
         notes.append(
-            f"run {facts['run']} on {str(facts.get('commit'))[:12]}: recorded conclusion {facts.get('conclusion')}; "
+            f"{'HELD ' if directory in held_directories else ''}run {facts['run']} on {str(facts.get('commit'))[:12]}: recorded conclusion {facts.get('conclusion')}; "
             f"runner CPU {facts.get('cpu')}; artifact digests {digests}"
         )
     excerpt_findings, excerpt_notes = check_log_excerpts(root, runs)
     findings += excerpt_findings
     notes += excerpt_notes
     observed = obs.collect(root)
-    findings += obs.check_tolerances(root, observed)
+    if admit_held:
+        observed = observed + obs.collect_held(root)
+        notes.append(f"--admit-held: the reports under {HELD_DIR}/ are read as if filed under {RUNS_DIR}/")
+        findings += obs.check_tolerances(root, observed)
+    else:
+        findings += obs.check_tolerances(root, observed)
+        held_rule_findings, held_notes = obs.check_held(root, observed)
+        findings += held_rule_findings
     findings += obs.duplicates(root)
     findings += obs.misfiled(root)
     notes += obs.describe(root, observed)
+    if not admit_held:
+        notes += held_notes
     return findings, notes
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", type=Path, default=_REPO_ROOT)
+    parser.add_argument(
+        "--admit-held",
+        action="store_true",
+        help=f"apply the rule to the reports under {HELD_DIR}/ as well; refuses while any is held (D162)",
+    )
+    parser.add_argument(
+        "--write-held-record",
+        action="store_true",
+        help=f"write {HELD_DIR}/{HELD_RECORD} from the committed reports and the rule, then check",
+    )
     args = parser.parse_args(argv)
-    findings, notes = check(args.root.resolve())
+    root = args.root.resolve()
+    if args.write_held_record:
+        if not obs.held_runs(root):
+            print(f"check-ci-observations: no run is filed under {HELD_DIR}/; nothing to record", file=sys.stderr)
+            return 1
+        (root / HELD_DIR / HELD_RECORD).write_text(obs.render_held_record(obs.held_record(root)))
+        print(f"check-ci-observations: wrote {HELD_DIR}/{HELD_RECORD}")
+    findings, notes = check(root, admit_held=args.admit_held)
     for note in notes:
         print(f"check-ci-observations: {note}")
     if findings:
@@ -244,6 +298,12 @@ def main(argv: list[str] | None = None) -> int:
         print(f"check-ci-observations: REFUSING, {len(findings)} finding(s).", file=sys.stderr)
         return 1
     print(f"check-ci-observations: the committed CI reports agree with {SNAPSHOT}, with their commits and with the tolerances set from them.")
+    held = obs.held_runs(root)
+    if held:
+        print(
+            f"check-ci-observations: NOT CLOSED: the reports of run(s) {', '.join(held)} are held under {HELD_DIR}/ because the "
+            f"rule refuses them; `--admit-held` shows the refusal, {HELD_DIR}/{HELD_RECORD} records it, and the dated entry it asks for is the owner's (D162)."
+        )
     return 0
 
 

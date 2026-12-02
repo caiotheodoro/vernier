@@ -38,10 +38,21 @@ _GREEN_RUN = _REPO / obs.RUNS_DIR / "46551917799"
 _PINNED = {
     "docs/observations/ci-runs/46551917799/dinov2-reextraction.json": "40b016fd24530c33c03890a308bf11c2cdaa42b3c6b49860b447b40058ce5eca",
     "docs/observations/ci-runs/46551917799/h6-predictions-replay.json": "c20d3f3e4dab2dfd436fe4f83027d29bed1256d8aa3a4d6e341bfbdcfc067dcf",
+    "docs/observations/ci-runs/46611510692/dinov2-reextraction.json": "d14e68c3b0426c1d3e2ea04be1c1bc73729446ccdcc2d64ceb6656f989ddfe0e",
+    "docs/observations/ci-runs/46611510692/h6-predictions-replay.json": "cdaceaf7b6e3b12928972c6e138c1da9b351fa3efdbf8faee3d43f446a1237ad",
     "docs/observations/dinov2-reextraction/ci-run-46539793918-drift.json": "7816cc1b00a14d1e414f639e3a92a1a8d4b65764d3cc73ac2bf8d40903e81ac0",
     "docs/observations/dinov2-reextraction/freeze-machine-reextraction.json": "a55bec7be4aae0cb2eba092d3584a11aa67ebfb0a621e4e74eb70bff36a87e04",
     "docs/observations/dinov2-reextraction/kernel-experiment.json": "a2bde79650d49ff17a1a74ba59e58ef1f5e70b15695c0c8e46f99130f2cad909",
 }
+# D162: one run's reports, as GitHub served them, with which the rule asks to be reopened. They
+# are committed and not admitted. Holding another run is a line here and a dated entry.
+_HELD_PINNED = {
+    "docs/observations/ci-runs-held/46605091535/dinov2-reextraction.json": "87d4448fbd37ee81356d4953d79badd6325cb2edfa1b4fe18802049ebf75dd02",
+    "docs/observations/ci-runs-held/46605091535/h6-predictions-replay.json": "6b17cc9786a35ba7e8564da3965523a18fcd1c7d093d98fd66b29b264eed94b6",
+    "docs/observations/ci-runs-held/46605091535/provenance.json": "e29d8e5aa0340cb8662255b4d2dde438ff30895b4ab2d869c1738f3f34462647",
+}
+_HELD_RUN = "46605091535"
+_ADMITTED_WITH_IT = "46611510692"
 _GREEN_REEXTRACTION = "docs/observations/ci-runs/46551917799/dinov2-reextraction.json"
 _GREEN_REPLAY = "docs/observations/ci-runs/46551917799/h6-predictions-replay.json"
 _FREEZE = "docs/observations/dinov2-reextraction/freeze-machine-reextraction.json"
@@ -178,9 +189,10 @@ def test_each_tolerance_is_the_tightest_round_value_the_rule_allows(tolerance: s
 
 
 def test_the_headroom_covers_the_spread_between_the_machines_on_file() -> None:
-    """Two runner CPU models gave a confidence difference over all frames; they differ from each
-    other by less than the factor kept for a machine not yet measured. One runner model has
-    reported a feature difference, so for features that comparison does not exist yet."""
+    """The runner CPU models the rule reads gave a confidence difference over all frames; they
+    differ from each other by less than the factor kept for a machine not yet measured. For
+    features the comparison exists once two models have reported one (it did not before D162).
+    The run with which it fails is held, and the tests at the end of this file are about it."""
     observed = obs.collect(_REPO)
     spread = obs.machine_spread(observed, "confidence")
     assert spread is not None and spread[1] >= 2
@@ -310,3 +322,99 @@ def test_no_condition_sets_a_variable_another_leaves_in_the_parent_environment()
     """A child gets the parent's environment minus every varied variable, plus its own."""
     assert set(kexp._VARIED) == {k for _, env in kexp.CONDITIONS.values() for k in env}
     assert kexp.CONDITIONS["as_is"][1] == {} and kexp.CONDITIONS["as_is_again"][1] == {}
+
+
+# --- the held run (D162) ------------------------------------------------------------------
+
+
+def _held_record() -> dict[str, Any]:
+    return _load(f"{obs.HELD_DIR}/{obs.HELD_RECORD}")
+
+
+def test_one_run_is_held_and_its_reports_are_the_committed_bytes() -> None:
+    assert obs.held_runs(_REPO) == [_HELD_RUN]
+    on_disk = sorted(p.relative_to(_REPO).as_posix() for p in (_REPO / obs.HELD_DIR).rglob("*") if p.is_file())
+    assert on_disk == sorted([*_HELD_PINNED, f"{obs.HELD_DIR}/{obs.HELD_RECORD}"])
+    for rel, digest in _HELD_PINNED.items():
+        assert hashlib.sha256((_REPO / rel).read_bytes()).hexdigest() == digest, rel
+    assert not {p.relative_to(_REPO).as_posix() for p in obs.observation_files(_REPO)} & set(_HELD_PINNED)
+
+
+def test_the_held_run_passed_and_changed_no_class() -> None:
+    report = _load(f"{obs.HELD_DIR}/{_HELD_RUN}/{obs.REEXTRACTION}")
+    assert report["verdict"] == "pass" and report["failures"] == []
+    assert report["preprocessed_inputs"]["frames_differing"] == []
+    for key in ("predictions_from_fresh_features", "predictions_from_frozen_features"):
+        assert all(block["n_class_changed"] == 0 for block in report[key].values())
+    replay = _load(f"{obs.HELD_DIR}/{_HELD_RUN}/{obs.REPLAY}")
+    assert all(block["n_class_changed"] == 0 for block in replay["predictions_from_frozen_features"].values())
+
+
+def test_the_rule_refuses_the_held_run_for_the_spread_between_machines_and_nothing_else() -> None:
+    """The unchanged rule on everything committed: one finding, the one that asks for a dated
+    entry on the rule. The held machine is the one nearest the frozen features, not the furthest."""
+    findings, _ = obs.check_held(_REPO)
+    assert findings == []
+    everything = obs.collect(_REPO) + obs.collect_held(_REPO)
+    (finding,) = obs.check_tolerances(_REPO, everything)
+    assert finding.startswith("FEATURE_ABS_TOL: the ") and finding.endswith(obs.REOPEN)
+    spread = obs.machine_spread(everything, "feature")
+    assert spread is not None and spread[0] > obs.HEADROOM_MIN
+    confidence = obs.machine_spread(everything, "confidence")
+    assert confidence is not None and confidence[0] < obs.HEADROOM_MIN
+    held = {o.kind: o for o in obs.collect_held(_REPO) if o.kind == "feature"}["feature"]
+    admitted = [o.value for o in obs.of_kind(obs.collect(_REPO), "feature") if o.full_set and o.value > 0]
+    assert 0 < held.value < min(admitted)
+    # So no largest measurement moved, and neither ratio the band is checked on.
+    for kind in ("feature", "confidence"):
+        assert obs.largest(everything, kind) == obs.largest(obs.collect(_REPO), kind)
+
+
+@pytest.mark.parametrize(("tolerance", "kind"), [("FEATURE_ABS_TOL", "feature"), ("PROBA_ABS_TOL", "confidence")])
+def test_each_tolerance_is_still_the_tightest_round_value_with_the_held_run_counted(tolerance: str, kind: str) -> None:
+    top = obs.largest(obs.collect(_REPO) + obs.collect_held(_REPO), kind)
+    assert top is not None and top.value > 0
+    assert math.isclose(getattr(rex, tolerance), _one_two_five_at_or_above(top.value * obs.HEADROOM_MIN), rel_tol=1e-9)
+
+
+def test_the_committed_record_is_what_the_rule_gives_and_says_which_choice_was_made() -> None:
+    record = _held_record()
+    assert (_REPO / obs.HELD_DIR / obs.HELD_RECORD).read_text() == obs.render_held_record(obs.held_record(_REPO))
+    assert record["schema"] == obs.HELD_SCHEMA
+    assert record["rule"] == {
+        "headroom_min": obs.HEADROOM_MIN, "headroom_max": obs.HEADROOM_MAX,
+        "replay_floor": obs.REPLAY_FLOOR, "replay_ceiling": obs.REPLAY_CEILING,
+    }
+    assert list(record["held_runs"]) == [_HELD_RUN]
+    assert {f"{obs.HELD_DIR}/{_HELD_RUN}/{name}": digest for name, digest in record["held_runs"][_HELD_RUN]["files"].items()} == _HELD_PINNED
+    assert record["admitted_only"]["findings"] == []
+    assert len(record["with_held_admitted"]["findings"]) == 1
+    # Which run is held is a choice between two, and the record shows both: leaving out either
+    # the held run or the run admitted with it clears the finding; leaving out any other does not.
+    clears = sorted(run for run, entry in record["leave_one_run_out"].items() if not entry["rule_refuses"])
+    assert clears == sorted([_HELD_RUN, _ADMITTED_WITH_IT])
+    assert record["leave_one_run_out"][_HELD_RUN]["filed_under"] == obs.HELD_DIR
+    assert record["leave_one_run_out"][_ADMITTED_WITH_IT]["filed_under"] == obs.RUNS_DIR
+    # The one admitted is the one that holds the largest difference of both kinds: the band is
+    # checked against the larger number, not the smaller.
+    for kind in ("feature", "confidence"):
+        assert record["admitted_only"]["kinds"][kind]["largest"]["source"].startswith(f"{obs.RUNS_DIR}/{_ADMITTED_WITH_IT}/")
+
+
+def test_no_round_value_satisfies_the_rule_with_its_lower_factor_raised_to_the_spread() -> None:
+    """Why the finding is about the rule and not the constant: with the lower factor at what the
+    machines on file show and the upper factor kept, the 1-2-5 series has no feature tolerance."""
+    feature = _held_record()["with_held_admitted"]["kinds"]["feature"]["if_lower_factor_were_the_spread"]
+    assert feature["band"] is not None and feature["one_two_five_values_in_band"] == []
+    low, high = feature["band"]
+    assert low > rex.FEATURE_ABS_TOL and _one_two_five_at_or_above(low) > high
+    assert obs._one_two_five_between(1e-4, 1e-3) == [1e-4, 2e-4, 5e-4, 1e-3]
+    assert obs._one_two_five_between(6e-4, 9e-4) == [] and obs._one_two_five_between(3.0, 2.0) == []
+
+
+def test_admitting_the_held_run_is_refused_by_the_gate() -> None:
+    import check_ci_observations as cio
+
+    findings, _ = cio.check(_REPO, admit_held=True)
+    assert len(findings) == 1 and findings[0].endswith(obs.REOPEN)
+    assert cio.check(_REPO)[0] == []
