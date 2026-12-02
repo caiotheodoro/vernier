@@ -1,7 +1,7 @@
 # The paper read by eye: defect list and rebuild runbook
 
 What a read of every page of the paper found, what was corrected, what was left, and the exact
-steps that rebuild `docs/PAPER-RC.{json,md}` on a later head. Decision entry: D162 in
+steps that rebuild `docs/PAPER-RC.{json,md}` on a later head. Decision entry: D163 in
 `docs/DECISIONS.md`. The seventh-wave verifier's nonblocking items 2 (the release candidate
 record described the paper before D158) and 4 (the paper line "an independent open-weights
 judge") are what this answers.
