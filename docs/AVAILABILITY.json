@@ -1,12 +1,12 @@
 {
  "checkout": {
-  "commit": "9b1cf5831ad777b36a9d73e4cab4c9ead097daea",
-  "commits_ahead_of_github_main": 298,
-  "commits_ahead_of_version_tag": 286,
+  "commit": "c96135c127d0e735f4126f28924056169064436f",
+  "commits_ahead_of_github_main": 343,
+  "commits_ahead_of_version_tag": 331,
   "contains_github_main": true,
   "contains_version_tag": true,
   "github_branches_containing_commit": [
-   "hillclimb/w6/vernier-integration-report-evidence-archival"
+   "hillclimb/w6-integrated-vernier"
   ],
   "metadata_files_changed_since_version_tag": [
    "CITATION.cff"
@@ -26,10 +26,10 @@
   "shallow_clone": false,
   "version_tag": "paper-v2.1"
  },
- "compared_against_commit": "9b1cf5831ad777b36a9d73e4cab4c9ead097daea",
+ "compared_against_commit": "c96135c127d0e735f4126f28924056169064436f",
  "github": {
   "main": "2ae67d2995b4426e926432b6be148c3af548ac81",
-  "n_branches": 58,
+  "n_branches": 68,
   "releases": {
    "assets": {
     "paper-v1.0": {
@@ -217,7 +217,7 @@
      "identical": false,
      "on_hub": true,
      "repo_path": "space/public/data/stats.json",
-     "repo_sha256": "39f8810402a003373632318d86fc6d1de02ee4184a91b889f1b73ae6dc046ea4"
+     "repo_sha256": "d379224930ce065486a7e506ccc798fbcaf8483a17604e521fc2c571deacbc7f"
     }
    },
    "gated": false,
@@ -237,10 +237,10 @@
   "https://github.com/caiotheodoro/vernier": 200,
   "https://huggingface.co/collections/caiotheodoro/vernier-same-judge-same-6pp-on-2-hands-both-releases-6a9b1bc9fac182a7a2d9c997": 200
  },
- "observed_at": "2026-12-01T10:57:50Z",
+ "observed_at": "2026-12-02T04:04:38Z",
  "release": {
-  "checkout_commits_ahead_of_github_main": 298,
-  "checkout_commits_ahead_of_version_tag": 286,
+  "checkout_commits_ahead_of_github_main": 343,
+  "checkout_commits_ahead_of_version_tag": 331,
   "checkout_is_version_tag": false,
   "checkout_on_a_github_branch": true,
   "citation_doi": "10.5281/zenodo.24481860",
