@@ -63,7 +63,7 @@ The whole thing costs about $9 per 10,000 frames to re-run, needs no API vendor,
 ```json
 // cv-chart
 {"type":"bars",
- "title":"An independent judge against Build AI's published figures, both releases",
+ "title":"A second, open judge against Build AI's published figures, both releases",
  "series":[{"key":"measured","label":"Qwen3-VL, N=10,000 per release","color":0},
            {"key":"published","label":"Build AI published","color":1}],
  "domain":[0,1],
@@ -76,7 +76,7 @@ The whole thing costs about $9 per 10,000 frames to re-run, needs no API vendor,
  "caption":"Hand visibility and manipulation land within a point on both releases. The two-hands figure is 6.32pp high on the 10K release and 6.14pp high on the 100K release, in the same direction both times."}
 ```
 
-An independent judge landing within a point on two of three figures, on two releases a year apart, is a real result in Build AI's favour and I will say so plainly. The two-hands figure is the exception, and it is off by six points twice.
+A second judge, with open weights and run by someone other than the vendor, landing within a point on two of three figures, on two releases a year apart, is a real result in Build AI's favour and I will say so plainly. The two-hands figure is the exception, and it is off by six points twice. What this shows is that the table reproduces. It is not a second independent reading of the frames: the two models may share training data and lineage, and on the frames I labelled, where both are scored against the same rater, some of their over-calls are on the same frames (`data/judge_error_dependence_posthoc.json`, decisions D158 and D162, computed post hoc; whether that overlap is more than chance is not settled there).
 
 I do not know why, and the honest reading cuts against me as much as against them. My own gold set shows this judge over-counting hands: it calls two hands on 107 of 153 frames where the rater counted 94. So the parsimonious explanation for a high two-hands rate is my judge, not their number. What keeps it interesting is that the same figure carries the largest design effect on both corpus draws, measured further down, and that three separate measurements single out the same column. Three measurements pointing at one figure, and none of them explaining it, is worth reporting and is not worth over-claiming.
 

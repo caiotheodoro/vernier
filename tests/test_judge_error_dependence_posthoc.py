@@ -449,14 +449,12 @@ def test_the_papers_d162_sentences_hold_for_the_committed_counts(payload: dict[s
     assert 0.0 < r["margin_correlation_min"] <= r["margin_correlation_max"] < 1.0
 
 
-def test_independent_judge_does_not_spread_in_the_documents_left_to_the_owner() -> None:
-    """D158 and D161 leave "independent judge" in these four files to the owner: there it names
-    who ran the judge on a fresh draw, not a second sample of the gold frames. Until the owner
-    rewrites them the count may fall and may not rise, and no other public page may gain one."""
+def test_independent_judge_is_gone_from_the_documents_that_carried_it() -> None:
+    """D158 and D161 left "independent judge" in four files to the owner and this test capped
+    the count there (D162). D171 qualified those sentences, so the cap is nought everywhere;
+    `tests/test_check_judge_independence_wording.py` holds every other phrasing."""
     pattern = re.compile(r"independent(?: open)?(?:-weights)? judge", re.IGNORECASE)
-    ceiling = {"docs/WRITEUP.md": 2, "docs/blog-vernier.md": 2, "space/README.md": 1, ".zenodo.json": 1}
-    for name, most in ceiling.items():
-        assert len(pattern.findall((_ROOT / name).read_text())) <= most, name
-    for name in ("README.md", "CITATION.cff", "llms.txt", "docs/DATASET_CARD.md", "docs/EVALS_CARD.md",
+    for name in ("docs/WRITEUP.md", "docs/blog-vernier.md", "space/README.md", ".zenodo.json",
+                 "README.md", "CITATION.cff", "llms.txt", "docs/DATASET_CARD.md", "docs/EVALS_CARD.md",
                  "docs/MODEL_CARD.md", "paper/vernier.tex"):
         assert not pattern.search(re.sub(r"\s+", " ", (_ROOT / name).read_text())), name

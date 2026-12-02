@@ -4,7 +4,8 @@
 reads Build AI's own stored `gemini-2.5-flash` labels for free (`docs/review.md` R1,
 `docs/DECISIONS.md` D047). This script exists for the OTHER real use of a live Qwen3-VL call at
 scale: judge-vs-judge agreement (E4) and cross-corpus domain-bias (E6) need the live judge's
-own answers on the same frames the stored labels cover, as a second, independent judge arm --
+own answers on the same frames the stored labels cover, as a second judge arm (a second model
+on the same frames, not an independent reading of them: `docs/DECISIONS.md` D158) --
 `docs/review.md`'s point 2: "the panel is two judges, not one... Qwen3-VL is the live comparison
 judge."
 
