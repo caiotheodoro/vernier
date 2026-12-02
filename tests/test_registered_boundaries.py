@@ -1,4 +1,4 @@
-"""`scripts/check_registered_boundaries.py` (D121, D132): the committed tree passes, and each way a
+"""`scripts/check_registered_boundaries.py` (D121, D132, D147, D167): the committed tree passes, and each way a
 post-hoc diagnostic could change a registered verdict unseen is refused.
 
 Every mutation is made in a copy of the files the gate reads; the committed tree is not touched.
@@ -46,7 +46,7 @@ def _mirror(tmp: Path, tracked: list[str]) -> list[str]:
         p for p in tracked
         if (p.startswith("data/") and not gate._is_frozen_data(p))
         or p in (gate.CARD, gate.SPACE_STATS, gate.LOCK, gate.SECTION_LOCK, gate.REPORT_JSON, gate.REPORT_MD, "Makefile")
-        or p in gate.PROSE_SURFACES
+        or p in gate.prose_files(tracked)  # D167: rule 16 reads more than PROSE_SURFACES
         or p in gate.surface_files(tracked)
         or p in {c.path for c in gate.POSTHOC_COMPANIONS}  # D147
         or p.startswith(("scripts/", "src/vernier/", "cloud/"))
@@ -201,6 +201,61 @@ _MUTATIONS += [
     ("handoff says H4 passes", _append("docs/HANDOFF.md", "\nH4 passes.\n"), "docs/HANDOFF.md:"),
 ]
 
+_STATS = "space/public/data/stats.json"
+
+
+# D167: one mutation per clause of rules 13 to 16. Each of these passed the gate before D167;
+# `docs/REGISTERED-BOUNDARY-FUZZ-BASELINE.md` is the fuzz run against that gate.
+_MUTATIONS += [
+    # rule 13: a verdict in another shape
+    ("a registered key holds a number", _json("data/net_overcall_posthoc.json", _set("rerun.holds", 1)), "under a registered verdict key; a verdict is a boolean"),
+    ("a registered key holds a string on a surface", _json("docs/PAPER-RC.json", _set("candidate.floor_reached", "yes")), "docs/PAPER-RC.json: `candidate.floor_reached` holds 'yes'"),
+    ("a key names a hypothesis and holds a word", _json(_ALL, _set("rerun.h6_verdict", "confirmed")), "`rerun.h6_verdict` is 'confirmed' under a key that names a hypothesis"),
+    ("a surface key names a hypothesis", _json(gate.CARD, _set("H2", "supported")), "MEASUREMENT_CARD.json: `H2` is 'supported' under a key that names a hypothesis"),
+    ("a post-hoc section says status registered", _json(_W4, _set("h6_a8_baseline.status", "registered")), "`h6_a8_baseline.status` says `status: \"registered\"`; it is not declared"),
+    ("a supporting file says it is confirmatory", _json("data/judge_test_retest.json", _set("estimand", "confirmatory")), "`estimand` says `estimand: \"confirmatory\"`"),
+    ("a snapshot says registered true", _json("docs/AVAILABILITY.json", _set("hub.space.preregistered", True)), "`hub.space.preregistered` says `preregistered: true`"),
+    ("the 100K table calls itself pre-registered", _json(_STATS, _set("h1.egocentric-100k.pre_registered", True)), "`h1.egocentric-100k.pre_registered` says `pre_registered: true`; it is not declared"),
+    ("the 10K table stops saying it is pre-registered", _json(_STATS, _set("h1.egocentric-10k.pre_registered", False)), "is declared in REGISTRATION_CLAIMS and no longer says so"),
+    ("the Space flips a renamed H1 boolean", _json(_STATS, _set("h1.egocentric-10k.tasks.hand_eq2.within_tolerance", True)), "`h1.egocentric-10k.tasks.hand_eq2.within_tolerance` is True; the registered H1 record says False"),
+    ("the card gains a boolean under a new key", _json(gate.CARD, _set("h_all_supported", True)), "boolean `h_all_supported` is under a key not listed in SURFACE_BOOLEANS"),
+    # rule 14: mixed files, and names without the suffix
+    ("the mixed file gains a section", _json(_W4, _set("H5_all_frames", {"diff_pp": 6.0})), "top-level `H5_all_frames` is neither a registered section nor listed in MIXED_OTHER"),
+    ("the card generator reads the vendor's H5", _replace("scripts/emit_card.py", 'h5 = wave4["H5"]', 'h5 = wave4["vendor_agreement_and_h5"]["H5"]'), "scripts/emit_card.py: on the path of a registered verdict, and names the post-hoc section `vendor_agreement_and_h5`"),
+    ("a runner names a post-hoc file without its suffix", _append("scripts/distill_rung1.py", '\n_X = ("h6_all_labels_posthoc", ".json")\n'), "scripts/distill_rung1.py: on the path of a registered verdict, and names the post-hoc artifact h6_all_labels_posthoc.json"),
+    # rule 15: references
+    ("the H5 claim cites the vendor section", _json(gate.CARD, _card_claim("H5 ", lambda c: c.update(record_ref=f"{_W4}#vendor_agreement_and_h5.H5"))), "cites the post-hoc data/wave4_analysis.json#vendor_agreement_and_h5"),
+    ("the H4 claim cites another file", _json(gate.CARD, _card_claim("H4 ", lambda c: c.update(record_ref="data/e2_100k_eval.json#published_comparison"))), "the claim that opens with H4 cites"),
+    ("a second claim opens with H3", _json(gate.CARD, lambda card: card["claims"].append({**next(c for c in card["claims"] if c["statement"].startswith("H3 ")), "statement": "H3 again."})), "2 claims open with H3; expected one"),
+    ("the 100K claim drops its not", _json(gate.CARD, _card_claim("Additional check", lambda c: c.update(statement=c["statement"].replace("NOT pre-registered", "pre-registered")))), "does not say `not pre-registered`"),
+    ("the Space cites a post-hoc file for H4", _json(_STATS, _set("provenance.h4.claim_ref", "data/margin_exploratory.json#comparisons")), "`provenance.h4.claim_ref` cites the post-hoc data/margin_exploratory.json"),
+    ("the Space cites the 100K check for H2", _json(_STATS, _set("provenance.h2.claim_ref", "data/e2_100k_eval.json#published_comparison")), "the registered record is data/h2_design_effect.S10k-S.json"),
+    # rule 16: prose, wider
+    ("the contracts say H6 holds", _append("CONTRACTS.md", "\nH6 holds.\n"), "CONTRACTS.md:"),
+    ("a Space view says H4 holds", _append("space/src/views/Hero.tsx", "\n// H4 holds.\n"), "space/src/views/Hero.tsx:"),
+    ("a post-hoc file says so in a string", _json(_ALL, _set("conclusion", "H6 holds on all 153 labels.")), "data/h6_all_labels_posthoc.json:"),
+    ("a snapshot says so in a string", _json("docs/CI-RUNS.json", _set("summary", "With the vendor's labels H5 is confirmed.")), "docs/CI-RUNS.json:"),
+    ("readme uses a colon", _append("README.md", "\nH5: confirmed.\n"), "says `H5: confirmed`"),
+    ("readme says validated", _append("README.md", "\nH4 is validated.\n"), "says `H4 is validated`"),
+    ("readme says does hold", _append("README.md", "\nHypothesis H2 does hold.\n"), "says `H2 does hold`"),
+    ("readme uses code marks", _append("README.md", "\n`H6` has been met.\n"), "README.md:"),
+]
+
+# D167, rule 17: what the fuzz run against rules 1 to 16 still let through
+# (that intermediate run is not committed), one mutation per clause.
+_MUTATIONS += [
+    ("a post-hoc file says verdict holds", _json(_ALL, _set("rerun.verdict", "holds")), "`rerun.verdict` is 'holds' under a key that says it is a verdict"),
+    ("the card gains an overall verdict in a word", _json(gate.CARD, _set("overall_verdict", "confirmed")), "`overall_verdict` is 'confirmed' under a key that says it is a verdict"),
+    ("the Hub card stops flagging the 100K rows", _replace(gate.HUB_EXPORT, gate.HUB_CARD_PHRASES[0], "The 100K rows are an extension."), "the Hub card's template no longer says"),
+    ("the Hub card stops flagging the margin", _replace(gate.HUB_EXPORT, gate.HUB_CARD_PHRASES[1], "The"), "the Hub card's template no longer says"),
+    ("readme names the hypothesis in lower case", _append("README.md", "\nh5 holds.\n"), "says `h5 holds`"),
+    ("had is not a hedge", _append("README.md", "\nWe had 153 labels and H2 holds.\n"), "says `H2 holds`"),
+    ("a hedge before a semicolon is another clause", _append("README.md", "\nIf a batch is dropped the count changes; H4 holds.\n"), "says `H4 holds`"),
+    ("the hypothesis is the object", _append("README.md", "\nThe data confirm H4.\n"), "says `confirm H4`"),
+    ("in favour of", _append("README.md", "\nThe result is in favour of H6.\n"), "says `in favour of H6`"),
+    ("the verdict on it", _append("README.md", "\nThe floor is reached, so the verdict on H5 is that it holds.\n"), "says `verdict on H5 is that it holds`"),
+]
+
 
 @pytest.mark.parametrize("mutation", _MUTATIONS, ids=[m[0] for m in _MUTATIONS])
 def test_each_mutation_is_refused(tmp_path: Path, tracked: list[str], mutation: Mutation) -> None:
@@ -296,6 +351,16 @@ def test_base_check_refuses_a_changed_section_even_with_a_rewritten_section_lock
         "The run would show that H6 holds only at a lower floor.",
         "H60 holds.",
         "The registered verdict is unchanged (H6 does not hold): on all labels the floor is reached.",
+        "Is it true that H2 holds? No.",  # D167: refused before it
+        "Registered result: floor reached no, H6 holds no.",
+        "H5 is not confirmed.",
+        "H4: not met.",
+        # D167, rule 17
+        "Nothing here confirms H4.",
+        "The second batch does not support H6.",
+        "The key h2_holds is false in both records.",
+        "R2-H5 holds.",
+        "The verdict of the post-hoc run is negative.",
     ],
 )
 def test_prose_rule_lets_negations_conditions_and_other_names_through(tmp_path: Path, tracked: list[str], sentence: str) -> None:
@@ -440,3 +505,23 @@ def test_flipping_every_post_hoc_verdict_field_changes_nothing_the_paper_prints(
     # source_digests.tex prints the digest of every file the generator read, so it must differ
     # for the files inverted above, and for nothing else.
     assert check_reproduction.drifted_paths(before, after) == ("paper/generated/source_digests.tex",)
+
+
+def test_the_decision_log_and_the_fuzz_reports_are_not_read_as_prose(tracked: list[str]) -> None:
+    # D167: the log quotes the phrasings it describes, and the fuzz report quotes its own mutants.
+    read = gate.prose_files(tracked)
+    assert read[: len(gate.PROSE_SURFACES)] == list(gate.PROSE_SURFACES)
+    assert not set(read) & gate.PROSE_UNREAD
+    for rel in ("AGENTS.md", "docs/RED-TEAM.md", "space/src/views/Hero.tsx", "scripts/export_hf_dataset.py", gate.CARD, _ALL):
+        assert rel in read
+
+
+def test_d158_tables_name_what_the_tree_holds() -> None:
+    w4 = json.loads((_ROOT / _W4).read_text())
+    sections = {s.path for s in gate.REGISTERED_SECTIONS if s.file == _W4}
+    assert set(w4) == sections | set(gate.MIXED_OTHER[_W4])
+    stats = json.loads((_ROOT / _STATS).read_text())
+    for name, ref in gate.SPACE_PROVENANCE.items():
+        assert stats["provenance"][name]["claim_ref"] == ref
+    for (rel, dotted) in gate.REGISTRATION_CLAIMS:
+        assert gate._at(json.loads((_ROOT / rel).read_text()), dotted) is True
