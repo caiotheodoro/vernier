@@ -533,7 +533,17 @@ DATED_BOOLEANS: frozenset[str] = frozenset({
     "foreign_commit_receipt_refused", "history_all_refs", "honest_absence_accepted", "honest_receipt_imported",
     "no_content_printed", "receipt_in_tree", "rollback_refused", "tampered_receipt_refused_by_key_holder",
     "vacuous_receipt_refused",
+    # docs/DINOV2-OWNER-DECISION.json (ninth integration): what D141's rule and each option the owner may choose
+    # compute on the committed reports, and the CPU flags each report states. `refuses` and
+    # `closes_the_held_run` read as outcomes; they are of the tolerance rule on a set of reports, of no hypothesis
+    "admitted_only", "amx_tile", "avx", "avx2", "avx512_vnni", "avx512bw", "avx512f", "avx512vl",
+    "closes_the_held_run", "edits_the_rule", "everything_committed", "fits_under_the_present_upper_factor",
+    "flags_equal_the_freezing_machines", "fma", "in_the_comparison", "refused_no_hypothetical_machine_d141_accepts",
+    "refuses", "refuses_from_lowering_alone", "refuses_from_raising_alone", "sse4_2",
+    "weaker_than_d141_on_the_committed_evidence",
 })
+# docs/DINOV2-OWNER-DECISION.json keys one boolean per set of reports named by a workflow run id.
+DATED_BOOLEAN_RUN_KEY = re.compile(r"^(?:through|everything_less)_run_\d+$")
 # docs/AVAILABILITY.json keys one boolean per release tag (`paper-v1.0`): is the GitHub asset the Zenodo file.
 DATED_BOOLEAN_TAG_KEY = re.compile(r"^paper-v\d+\.\d+$")
 # Rule 20. Post-hoc artifacts the Hub export ships under their own names, and the decision that says why.
@@ -1442,7 +1452,7 @@ def check_surfaces(root: Path, tracked: list[str], booleans: dict[str, dict[str,
                 seen.append({"file": rel, "path": dotted, "section": name, "field": field})
             elif rel in SURFACE_JSON and key not in SURFACE_BOOLEANS:  # D167
                 findings.append(f"{rel}: boolean `{dotted}` is under a key not listed in SURFACE_BOOLEANS")
-            elif rel not in SURFACE_JSON and key not in DATED_BOOLEANS and not DATED_BOOLEAN_TAG_KEY.match(key):  # rule 19
+            elif rel not in SURFACE_JSON and key not in DATED_BOOLEANS and not DATED_BOOLEAN_TAG_KEY.match(key) and not DATED_BOOLEAN_RUN_KEY.match(key):  # rule 19
                 findings.append(
                     f"{rel}: boolean `{dotted}` is under a key not listed in DATED_BOOLEANS. A dated record states what "
                     "a command observed; if that is what this is, add the key to the list in scripts/check_registered_boundaries.py"
