@@ -5595,7 +5595,7 @@ Written by the ninth integration on `hillclimb/w9-integrated-vernier`, after D17
 
 **Reversal.** Revert this entry's commit; the record of `2995d29` then stands, stale, as D176 says. If any later commit changes the paper, the card, `CITATION.cff` or `.zenodo.json`, the record goes stale again and `docs/PAPER-READ.md` case B applies with `71bfbc1` as the previous candidate.
 
-## D178 — Rule 19's list of dated booleans is kept per record: a key listed for one dated record is refused in every other, and a record with no entry is admitted no boolean (2026-12-02 UTC)
+## D179 — Rule 19's list of dated booleans is kept per record: a key listed for one dated record is refused in every other, and a record with no entry is admitted no boolean (2026-12-02 UTC)
 
 Written on `hillclimb/w10/vernier-dated-booleans-per-file`, from `hillclimb/w9-integrated-vernier` at `d649a6c`. No earlier entry is edited. The number is this branch's; an integration that merges another entry first renumbers it. This entry states no result of a registered analysis.
 

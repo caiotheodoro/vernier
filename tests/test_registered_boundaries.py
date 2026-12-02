@@ -274,7 +274,7 @@ _MUTATIONS += [
     # rule 19: a boolean in a dated record
     ("a dated record gains a boolean at the top", _json("docs/AVAILABILITY.json", _set("hypothesis_holds", True)), "docs/AVAILABILITY.json: boolean `hypothesis_holds` is under a key not listed in DATED_BOOLEANS"),
     ("a dated record gains a boolean deep inside", _json("docs/PAPER-RC.json", _set("candidate.meets_registered_floor", True)), "boolean `candidate.meets_registered_floor` is under a key not listed in DATED_BOOLEANS"),
-    # rule 19 by record (D178): a key another dated record is listed as carrying, the gate run whole
+    # rule 19 by record (D179): a key another dated record is listed as carrying, the gate run whole
     ("a dated record gains another record's key", _json("docs/AVAILABILITY.json", _set("refuses", True)), "docs/AVAILABILITY.json: boolean `refuses` is under a key not listed in DATED_BOOLEANS for this record (it is listed for docs/DINOV2-OWNER-DECISION.json"),
     ("a dated record gains another record's key deep inside", _json("docs/PAPER-RC.json", _set("candidate.held", True)), "docs/PAPER-RC.json: boolean `candidate.held` is under a key not listed in DATED_BOOLEANS for this record (it is listed for docs/R2-REHEARSAL.json"),
     ("the waiver record gains the owner decision's outcome", _json("docs/HISTORY-WAIVER-CLEANUP.json", _set("closes_the_held_run", True)), "boolean `closes_the_held_run` is under a key not listed in DATED_BOOLEANS for this record (it is listed for docs/DINOV2-OWNER-DECISION.json"),
@@ -644,7 +644,7 @@ def _dated_keys(rel: str) -> set[str]:
 
 
 def test_every_dated_boolean_key_is_in_its_own_committed_record_or_written_by_a_script(tracked: list[str]) -> None:
-    """Rule 19's list holds no key that nothing emits, record by record (D178): a name left behind
+    """Rule 19's list holds no key that nothing emits, record by record (D179): a name left behind
     would admit it forever, and a name listed under the wrong record would admit it there."""
     dated = [rel for rel in gate.surface_files(tracked) if rel not in gate.SURFACE_JSON]
     assert set(gate.DATED_BOOLEANS) == set(dated), "DATED_BOOLEANS has an entry for each dated record under docs/ and for nothing else"
@@ -663,7 +663,7 @@ def test_every_dated_boolean_key_is_in_its_own_committed_record_or_written_by_a_
         assert not any(pattern.fullmatch(key) for key in refused), rel
 
 
-# --- D178: rule 19 is per record ----------------------------------------------------------------
+# --- D179: rule 19 is per record ----------------------------------------------------------------
 
 def _rule_19(tmp_path: Path, rel: str, payload: Any) -> list[str]:
     """Rule 19's findings on `rel` holding `payload`; the registered booleans are the committed ones."""

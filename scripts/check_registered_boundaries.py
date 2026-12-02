@@ -110,7 +110,7 @@ from the `prose-heldout` family, whose sentences this gate is not tuned on:
 19. **Dated snapshots.** Rule 13 held every boolean on the card and in the Space's data to a
     list. The JSON records under `docs/` get the same: every boolean in one, at any depth, is
     under a key `DATED_BOOLEANS` lists for that record (what the record's writer emits) or is
-    a finding. The list is per record since D178: a key listed for one record is a finding in
+    a finding. The list is per record since D179: a key listed for one record is a finding in
     any other, and a record with no entry is admitted no boolean.
 20. **What the Hub export ships.** `scripts/export_hf_dataset.py`'s tuple of result files is
     read: every name is a file this gate classifies; none is listed twice; every registered
@@ -495,7 +495,7 @@ HUB_CARD_PHRASES: tuple[str, ...] = (
 
 
 # --- D172 -------------------------------------------------------------------------------------
-# Rule 19. Every boolean key each dated record under docs/ carries, by record (D178; one list for
+# Rule 19. Every boolean key each dated record under docs/ carries, by record (D179; one list for
 # all of them until then). Each is what a command recorded about a run, a clone, a remote or a file
 # (did the step pass, is the tree clean, does the Hub serve the file); none states an outcome of a
 # registered analysis. A key is admitted in the record whose writer emits it and nowhere else: a

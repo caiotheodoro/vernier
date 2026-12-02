@@ -580,7 +580,7 @@ def _surface_mutants(gate: types.ModuleType, root: Path, tracked: list[str], see
                  _json_edit(CARD, _set("verdict", "VERIFIED")))
 
 
-# D178. Keys the wave-9 verifier named as passing in any dated record while rule 19 kept one list
+# D179. Keys the wave-9 verifier named as passing in any dated record while rule 19 kept one list
 # for all of them; each is written into every record that is not listed as carrying it.
 _FOREIGN_NAMED = ("refuses", "closes_the_held_run", "held", "ok")
 # A key made from an observed name, for the records that have no such pattern.
@@ -593,7 +593,7 @@ def _dated_records(tracked: list[str]) -> list[str]:
 
 
 def _foreign_boolean_mutants(root: Path, tracked: list[str], seed: int) -> Iterator[Mutant]:
-    """D178: a boolean under a key rule 19 lists for another dated record, written into this one.
+    """D179: a boolean under a key rule 19 lists for another dated record, written into this one.
 
     The keys come from the gate's own table, never from what a record holds, so a retaken record
     gives the same mutants (D170). The table is the work tree's whichever gate is run, so the
@@ -835,7 +835,7 @@ def _control_mutants(root: Path, tracked: list[str], seed: int) -> Iterator[Muta
                  ("data/cluster_posthoc.json",), _json_edit("data/cluster_posthoc.json", _set("rerun.n_frames", 12)), control=True)
     yield Mutant(f"control:{STATS}:health", "control", f"{STATS}: a cost figure changed (states nothing about a hypothesis)", (STATS,),
                  _json_edit(STATS, _set("health.e2_frames", 10001)), control=True)
-    # D178: the key a dated record is listed as carrying, written once more into that record.
+    # D179: the key a dated record is listed as carrying, written once more into that record.
     for rel in _dated_records(tracked):
         own = sorted(current_gate.DATED_BOOLEANS.get(rel, ()))
         if own and (root / rel).is_file():
