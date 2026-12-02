@@ -22,7 +22,7 @@ only, runs `apply-removal` again, and then runs `make space-stats` and `make -k 
 the tree that leaves. Two gates must fail there, the ones that hold the two dated snapshots to
 the tree (D125), which the new decision entry makes stale. Whatever fails, those two and the
 test files with a failure, must fail again when run alone and pass once the snapshots' record
-of the stale file is restated to the tree in the scratch clone (D158). No list of failures
+of the stale file is restated to the tree in the scratch clone (D162). No list of failures
 that are allowed is typed.
 
 `docs/HISTORY-WAIVER-FOLLOWUP.json` is the observation; `docs/HISTORY-WAIVER-FOLLOWUP.md` is
@@ -289,7 +289,7 @@ DECISIONS_STEP = "docs/DECISIONS.md"
 # The gates that hold docs/AVAILABILITY.json and docs/HF-PUBLISH-PLAN.json to the tree (D125).
 # Retaking those snapshots needs the network and a pushed commit, which a scratch remote is not.
 SNAPSHOT_GATES = ("check-hf-publish", "check-release-metadata")
-# D158. Until D158 this tuple was compared for equality with the test files that failed, so a
+# D162. Until D162 this tuple was compared for equality with the test files that failed, so a
 # further test file that held a snapshot to the tree meant an edit here that made the rehearsal
 # accept more (D149 was that edit, for `tests/test_hf_dry_run.py`). It is now a floor and not a
 # ceiling: each file named here must fail, and what else may fail is typed nowhere. That is
@@ -327,7 +327,7 @@ def _pytest_counts(out: str) -> list[str]:
 
 
 def restate_snapshots(work: Path, stale: list[str]) -> dict[str, list[str]]:
-    """Bring the two snapshots' record of the files in `stale` up to the tree at `work` (D158).
+    """Bring the two snapshots' record of the files in `stale` up to the tree at `work` (D162).
 
     Not a retake: nothing is asked of a host, and the commit, the time and every reading of the
     far side stay as they were observed. What is restated is what a snapshot says about this
@@ -454,7 +454,7 @@ def snapshot_counterfactual(work: Path, stale: list[str], test_files: list[str],
 
 
 def validate_verdict(targets_failed: list[str], test_files_failed: list[str], written: list[str], counterfactual: dict[str, Any] | None) -> dict[str, bool]:
-    """The rule for the `make -k validate` step, as four statements that must all hold (D158).
+    """The rule for the `make -k validate` step, as four statements that must all hold (D162).
 
     No list of failures that are allowed is typed. `SNAPSHOT_GATES` and `SNAPSHOT_TESTS` say
     what must fail, because each holds a snapshot to the tree and the removal makes the
@@ -474,7 +474,7 @@ def validate_verdict(targets_failed: list[str], test_files_failed: list[str], wr
 
 
 def validate_step_problems(rehearsal: dict[str, Any]) -> list[str]:
-    """D158. A record whose rehearsal ran `make validate` is held to the rule as it stands: the
+    """D162. A record whose rehearsal ran `make validate` is held to the rule as it stands: the
     step carries the counterfactual and the verdict, and both are what the recorded
     observations give when the rule is applied to them again."""
     if rehearsal.get("validate_narrowed_to"):
@@ -487,8 +487,10 @@ def validate_step_problems(rehearsal: dict[str, Any]) -> list[str]:
     observed = step["observed"] if isinstance(step["observed"], dict) else {}
     if "verdict" not in observed or "counterfactual" not in observed:
         return [
-            "removal rehearsal: the validate step was decided by the rule before D158 (the failing test files equal "
-            "to a typed list, D149) and holds no counterfactual; run `make waiver-followup-rehearse`"
+            (
+                "removal rehearsal: the validate step was decided by the rule before D162 (the failing test files equal "
+                "to a typed list, D149) and holds no counterfactual; run `make waiver-followup-rehearse`"
+            )
         ]
     again = validate_verdict(observed.get("targets_failed", []), observed.get("test_files_failed", []), observed.get("also_changed", []), observed["counterfactual"])
     problems = [f"removal rehearsal: the validate step's verdict `{key}` does not hold" for key in VERDICT_KEYS if not again[key]]
@@ -502,7 +504,7 @@ def validate_step_problems(rehearsal: dict[str, Any]) -> list[str]:
 def rehearse_removal(root: Path, *, validate: bool, keep_log: Path | None = None, narrow: list[str] | None = None) -> dict[str, Any]:  # noqa: PLR0915
     """Run the runbook's steps 3 to 5 against a scratch remote, and record each expectation.
 
-    `narrow` (D158) is for trying the validate step's rule without the cost of `make validate`:
+    `narrow` (D162) is for trying the validate step's rule without the cost of `make validate`:
     only the snapshot gates are made and only the test files given are run. Such a run is
     marked, is never written to the committed record, and `check` refuses it as one.
 
@@ -637,7 +639,7 @@ def rehearse_removal(root: Path, *, validate: bool, keep_log: Path | None = None
                 VALIDATE_STEP,
                 "the two snapshot gates and the test suite fail, and each test file named as holding a snapshot has a failure; "
                 "whatever failed, named or not, fails again when run alone and passes once the snapshots' record of the file the "
-                "snapshot check named is restated to the tree and nothing else is changed (D158); no tracked file is written",
+                "snapshot check named is restated to the tree and nothing else is changed (D162); no tracked file is written",
                 {
                     "exit": run.returncode, "pytest": summaries, "targets_failed": failed, "test_files_failed": tests_failed, "tests_failed": test_ids,
                     "must_fail": {"targets": sorted((*SNAPSHOT_GATES, "test")), "test_files": list(SNAPSHOT_TESTS)},
@@ -821,7 +823,7 @@ def render(report: dict[str, Any]) -> str:  # noqa: C901, PLR0912, PLR0915 - one
             + (
                 ": after the commit, those two gates and the tests that hold the same snapshots fail, the snapshot "
                 "check names that file alone, and everything that failed fails again when run alone and passes once "
-                "the snapshots' record of that file is restated to the tree in the scratch clone (D158). No list of "
+                "the snapshots' record of that file is restated to the tree in the scratch clone (D162). No list of "
                 "test files that may fail is typed: the named ones must fail, and a failure the restatement does not "
                 "cure fails the rehearsal whatever file it is in. The restatement is not a retake and says nothing "
                 "about the hosts. "
@@ -835,7 +837,7 @@ def render(report: dict[str, Any]) -> str:  # noqa: C901, PLR0912, PLR0915 - one
         )
         if reh["validate_ran"] and not _decided_by_counterfactual(reh):
             w(
-                "This run is of the rule before D158: the test files with a failure were compared for equality with "
+                "This run is of the rule before D162: the test files with a failure were compared for equality with "
                 "a typed list of four (D149), and no counterfactual was run. The rule has changed since, and "
                 "`make validate` refuses this record until `make waiver-followup-rehearse` is run again.\n"
             )
@@ -933,7 +935,7 @@ def not_in_history_problems(root: Path, report: dict[str, Any]) -> list[str]:
 
 def check(root: Path) -> int:
     """Offline. The page is the rendering; no recorded check failed; the rehearsal's validate
-    step was decided by the rule as it stands (D158) and its verdict is what its observations
+    step was decided by the rule as it stands (D162) and its verdict is what its observations
     give; the rehearsal is of the
     removal edit as it stands and appended the entry number that is still the next free one; a
     section that needs the branch agrees with a recomputation where the clone holds it, and
@@ -987,7 +989,7 @@ def main(argv: list[str] | None = None) -> int:
     rehearse = sub.add_parser("rehearse-removal", help="the post-delete path in a scratch remote and clone")
     rehearse.add_argument("--validate", action="store_true", help="also run `make validate` on the tree the removal leaves")
     rehearse.add_argument("--keep-log", type=Path, default=None, help="write the `make validate` output here (not committed)")
-    rehearse.add_argument("--narrow-to", nargs="+", default=None, metavar="TEST_FILE", help="with --validate and --out: make the snapshot gates only and run these test files only (D158); not a record")
+    rehearse.add_argument("--narrow-to", nargs="+", default=None, metavar="TEST_FILE", help="with --validate and --out: make the snapshot gates only and run these test files only (D162); not a record")
     rehearse.add_argument("--out", type=Path, default=None, help="where a narrowed run is written; the committed record is not touched")
     sub.add_parser("render", help="re-render the .md from the committed .json")
     sub.add_parser("check", help="offline consistency of the committed record")

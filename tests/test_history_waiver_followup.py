@@ -260,7 +260,7 @@ _DECISIONS = "# Decisions\n\n## D001 — first (2026-01-01 UTC)\n\nText.\n\n---\
 
 
 def _counterfactual(test_files: list[str], targets: list[str]) -> dict[str, Any]:
-    """A counterfactual as `snapshot_counterfactual` records one that holds (D158)."""
+    """A counterfactual as `snapshot_counterfactual` records one that holds (D162)."""
     import snapshot_freshness as sf  # noqa: PLC0415
 
     observed: dict[str, Any] = {
@@ -276,7 +276,7 @@ def _counterfactual(test_files: list[str], targets: list[str]) -> dict[str, Any]
 
 
 def _validate_step(test_files: list[str] | None = None, targets: list[str] | None = None) -> dict[str, Any]:
-    """The `make -k validate` step as the rehearsal records it under D158, with a verdict that holds."""
+    """The `make -k validate` step as the rehearsal records it under D162, with a verdict that holds."""
     files = sorted(hwf.SNAPSHOT_TESTS if test_files is None else test_files)
     failed = sorted((*hwf.SNAPSHOT_GATES, "test") if targets is None else targets)
     counterfactual = _counterfactual(files, [t for t in failed if t != "test"])
@@ -287,7 +287,7 @@ def _validate_step(test_files: list[str] | None = None, targets: list[str] | Non
 
 def _rehearsal_record(root: Path, appended: str = "D003") -> dict[str, Any]:
     """A rehearsal record with one step that holds, the step that names the entry appended, and
-    the validate step with its counterfactual (D158)."""
+    the validate step with its counterfactual (D162)."""
     return {
         "observed_at": "x", "head_commit": "0" * 40, "worktree_clean": True, "python": "3", "generated_by": "t",
         "scratch_remote_refs": 1, "refs_deleted_on_the_scratch_remote": ["side"], "validate_ran": True, "all_ok": True,

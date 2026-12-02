@@ -1,7 +1,7 @@
-"""The rule the waiver rehearsal applies to `make -k validate` (`docs/DECISIONS.md` D158).
+"""The rule the waiver rehearsal applies to `make -k validate` (`docs/DECISIONS.md` D162).
 
 D149 added a fourth name to a typed list of test files that were allowed to fail, and the list
-was compared for equality. D158 replaced the list's role: the names say what must fail, and
+was compared for equality. D162 replaced the list's role: the names say what must fail, and
 whether a failure is the snapshots' is decided by running it again with the snapshots' record
 of the stale file restated to the tree. These tests hold what that decision rests on:
 
@@ -159,7 +159,7 @@ def test_failed_and_errored_tests_are_read_from_the_short_summary_and_nothing_el
     assert files == ["tests/sub/test_d.py", "tests/test_a.py", "tests/test_b.py", "tests/test_c.py"]
     assert ids == ["tests/sub/test_d.py::test_fixture", "tests/test_a.py::test_two", "tests/test_b.py::test_p[<lambda>-plan", "tests/test_c.py"]
     assert hwf.failed_tests("9 passed in 1.00s") == ([], [])
-    # The rule before D158 read `FAILED` lines only: a file that could not be collected was not a failure.
+    # The rule before D162 read `FAILED` lines only: a file that could not be collected was not a failure.
     assert hwf.failed_tests("ERROR tests/test_c.py - ImportError: no module") == (["tests/test_c.py"], ["tests/test_c.py"])
 
 
@@ -359,6 +359,32 @@ def test_the_counterfactual_cures_a_failure_that_is_the_snapshots_and_restores_t
     assert _failing(hwf.validate_verdict(["check-snap", "test"], ["tests/test_holder.py"], [], observed)) == list(hwf.VERDICT_KEYS[:2])
 
 
+@pytest.mark.parametrize("addopts", ["tests/test_passes.py", "tests/test_not_in_this_tree.py", "-k nothing_has_this_name"])
+def test_the_counterfactuals_reruns_are_of_the_files_given_whatever_pytest_addopts_says(scratch: Path, addopts: str) -> None:
+    """A narrowed rehearsal passes its file list to `make test` as `PYTEST_ADDOPTS`, and the
+    counterfactual is handed the same environment. Inherited, the variable adds a file to each
+    rerun, names one the tree does not have (pytest exits 4 and reports no failing file, so the
+    control fails), or deselects the file asked for. The first narrowed run of the real removal
+    failed on the second of these, in this test file's own nested runs."""
+    _second_commit(scratch)
+    observed = hwf.snapshot_counterfactual(scratch, [_STATS], ["tests/test_holder.py"], ["check-snap"], {**_env(), "PYTEST_ADDOPTS": addopts})
+    assert observed["holds"], observed
+    assert observed["alone_before_the_restatement"] == {"pytest_exit": 1, "pytest": ["1 failed"], "test_files_failing": ["tests/test_holder.py"]}
+    assert observed["after_the_restatement"]["pytest"] == ["1 passed"] and observed["after_the_restatement"]["pytest_exit"] == 0
+    assert observed["restored"]
+
+
+def test_a_narrowed_run_narrows_make_test_through_the_environment_and_the_counterfactual_drops_it() -> None:
+    source = (_REPO / "scripts" / "history_waiver_followup.py").read_text()
+    # The only place the variable is set is the narrowed `make`; the only place it is read is where it is dropped.
+    assert source.count('"PYTEST_ADDOPTS"') == 2
+    assert 'run = _sh(work, "make", "-k", *SNAPSHOT_GATES, "test", env={**env, "PYTEST_ADDOPTS": " ".join(sorted(narrow))})' in source
+    assert 'alone = {k: v for k, v in env.items() if k != "PYTEST_ADDOPTS"}' in source
+    assert source.count("*test_files, env=alone)") == 1 and "*test_files, env=env)" not in source
+    # `make test` is `python3 -m pytest` with no path of its own, so files given this way replace `testpaths`.
+    assert "\ntest:" in (_REPO / "Makefile").read_text() and "\n\tpython3 -m pytest\n" in (_REPO / "Makefile").read_text()
+
+
 def test_the_counterfactual_does_not_cure_a_failure_with_another_cause(scratch: Path) -> None:
     _second_commit(scratch, break_flag=True)
     observed = hwf.snapshot_counterfactual(scratch, [_STATS], ["tests/test_holder.py", "tests/test_other.py"], ["check-flag", "check-snap"], _env())
@@ -407,14 +433,14 @@ def _checked(tmp_path: Path, rehearsal: dict[str, Any], capsys: pytest.CaptureFi
     return code, capsys.readouterr().err
 
 
-def test_a_record_decided_by_the_rule_before_d158_is_refused_and_its_page_says_which_rule(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+def test_a_record_decided_by_the_rule_before_d162_is_refused_and_its_page_says_which_rule(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     if not secret_scan.HISTORY_WAIVERS:
         pytest.skip("the waiver is removed: the record is what was observed before it")
     _checkout_for_the_check(tmp_path)
     rehearsal = _rehearsal_record(tmp_path)
     assert _checked(tmp_path, rehearsal, capsys)[0] == 0
     page = (tmp_path / hwf.REPORT_MD).read_text()
-    assert "passes once the snapshots' record of that file is restated" in page and "rule before D158" not in page
+    assert "passes once the snapshots' record of that file is restated" in page and "rule before D162" not in page
     # The step as D149's rule recorded it: equal to the four named files, no counterfactual.
     old_rule = copy.deepcopy(rehearsal)
     old_rule["steps"][-1] = {
@@ -422,9 +448,9 @@ def test_a_record_decided_by_the_rule_before_d158_is_refused_and_its_page_says_w
         "observed": {"exit": 2, "targets_failed": _GATES, "test_files_failed": _FILES, "also_changed": []},
     }  # fmt: skip
     code, err = _checked(tmp_path, old_rule, capsys)
-    assert code == 1 and "rule before D158" in err and "waiver-followup-rehearse" in err
+    assert code == 1 and "rule before D162" in err and "waiver-followup-rehearse" in err
     page = (tmp_path / hwf.REPORT_MD).read_text()
-    assert "This run is of the rule before D158" in page and "are all that fails" in page
+    assert "This run is of the rule before D162" in page and "are all that fails" in page
     # `make validate` said to have run, with no such step.
     no_step = copy.deepcopy(rehearsal)
     del no_step["steps"][-1]
