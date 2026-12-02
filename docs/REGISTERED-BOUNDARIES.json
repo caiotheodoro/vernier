@@ -2077,6 +2077,7 @@
     "data/net_overcall_posthoc.json",
     "data/ppi_coverage_posthoc.json",
     "data/ppi_coverage_profile_posthoc.json",
+    "data/ppi_coverage_surface_posthoc.json",
     "data/rater_review_sensitivity_posthoc.json",
     "data/rung1_stored_labels.json",
     "data/space_thumbnails.json",
