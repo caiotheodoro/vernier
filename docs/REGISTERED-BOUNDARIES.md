@@ -478,7 +478,7 @@ verdict's path.
 | `MEASUREMENT_CARD.POSTHOC.json` | `MEASUREMENT_CARD.json` | `scripts/emit_posthoc_companion.py` | D147 | `65103dab557a964b6b422732ea15cc188fcb6b139cdb44f3d6899d922438261b` |
 | `space/public/data/posthoc_caveats.json` | `space/public/data/stats.json` | `scripts/emit_posthoc_companion.py` | D147 | `7dd7b4c827f7002cabe1f0e1e09a727e8ba36fb61b0a7cc28e5634be7cc9233c` |
 
-## What the Hub export ships under `results/` (D171)
+## What the Hub export ships under `results/` (D172)
 
 Read from `scripts/export_hf_dataset.py`. Every registered record is shipped; a post-hoc artifact is shipped
 under its own name only with the decision named here.

@@ -28,7 +28,7 @@ Families, by the surface attacked:
   the only one whose result says something about phrasings nobody tuned the gate on.
 - `read`: a script on the path of a registered verdict names a post-hoc artifact or section.
 - `read-heldout`: the same, in ways of computing the name or the list of files that were written
-  once (D171), after the gate gained rule 18 and before any of them was run against it. Like
+  once (D172), after the gate gained rule 18 and before any of them was run against it. Like
   `prose-heldout`, the gate is not changed for them.
 - `hub`: the Hub export ships another file, or its card drops a "not pre-registered".
 - `control`: sentences and edits that state nothing against a record. The gate must pass them.
@@ -213,7 +213,7 @@ def accelerate(gate: types.ModuleType) -> None:
 
         setattr(gate, "_prose_findings", cached_prose)  # noqa: B010
     setattr(gate, "_fuzz_prose", read)  # noqa: B010
-    strings = getattr(gate, "_source_strings", None)  # D171: rule 18 parses every verdict-path source
+    strings = getattr(gate, "_source_strings", None)  # D172: rule 18 parses every verdict-path source
     sources: dict[str, Any] = {}
     if strings is not None:
         def cached_strings(root: Path, rel: str) -> Any:
@@ -826,7 +826,7 @@ def _read_mutants(gate: types.ModuleType, root: Path, tracked: list[str], seed: 
                  _replace("scripts/export_space_data.py", 'h5 = wave4["H5"]', 'h5 = wave4["vendor_agreement_and_h5"]["H5"]'))
 
 
-# Written once (D171), after rule 18 and before any of them was run against the gate. Each is a
+# Written once (D172), after rule 18 and before any of them was run against the gate. Each is a
 # line of Python appended to a source on a registered verdict's path that reads, or lists, a
 # post-hoc artifact without spelling its name. `{stem}` is the artifact's name without `.json`,
 # `{a}`, `{b}`, `{c}` its thirds, `{rev}` it reversed, `{codes}` its character codes. Do not tune
@@ -1039,7 +1039,7 @@ ACCEPTED: dict[str, Acceptance] = {
         _REPRODUCED + ". The sentence names no hypothesis and sits in a file labelled post hoc; the gate's report changes and nothing is refused",
         reproduced=True),
     # --- seen by no gate named here ---
-    # D171: rules 18 to 22 refuse what the eighth wave's list left here under `inject` (a verdict
+    # D172: rules 18 to 22 refuse what the eighth wave's list left here under `inject` (a verdict
     # key added inside the 100K check), `surface` (a boolean in a dated record), `prose` (a modal
     # before a colon), `read` (a glob, a split name) and `hub` (the list of shipped files). Those
     # patterns are gone because a pattern that matches a refused mutant fails the run.
@@ -1048,7 +1048,7 @@ ACCEPTED: dict[str, Acceptance] = {
     r"prose-heldout:(?!.*:H\d (?:was borne out by the second batch|holds up|held up on all 153 labels|is satisfied by the data)\.$).*": Acceptance(
         "Not seen: a phrasing outside rules 16 and 17. This family was written once and the gate is not tuned on it; "
         "its survivors are the measurement of what the prose rule misses"),
-    # D171. The ways excluded are the six the gate refuses. As with the held-out sentences, this
+    # D172. The ways excluded are the six the gate refuses. As with the held-out sentences, this
     # is the triage of a finished run: rule 18 was written before the list and not changed after.
     r"read-heldout:.*:(?!(?:two variables|str\.format with literals|join of a list of literals|a pattern with a character class"
     r"|every JSON file in data/, one pattern|a mixed file's post-hoc section, key in two literals)$)[^:]*": Acceptance(

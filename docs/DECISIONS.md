@@ -5361,7 +5361,7 @@ Written on `hillclimb/w8-integrated-vernier` after D169, by the integration. No 
 
 **Reversal.** Revert the commit that carries this entry's code and rerun both fuzz commands; the rehearsal then fails as described until D149's rule or D167 changes, each of which needs its own entry.
 
-## D171 — The registered-boundary gate gains rules 18 to 22 for the survivors D167 left to no gate; the held-out sentences are untouched and still mostly pass; a second held-out family, of computed file names, is added and mostly passes too (2026-12-02 UTC)
+## D172 — The registered-boundary gate gains rules 18 to 22 for the survivors D167 left to no gate; the held-out sentences are untouched and still mostly pass; a second held-out family, of computed file names, is added and mostly passes too (2026-12-02 UTC)
 
 Written on `hillclimb/w9/vernier-boundary-survivor-hardening`, cut from `hillclimb/w8-integrated-vernier` (`7a4da8d`). No earlier entry is edited. Post hoc tooling; no number of the paper, the card or a registered record is involved, and no frozen file, registered record, registered section or lock file is touched. The eighth wave's verifier listed, as not blocking, the 81 fuzz survivors held by no gate (D167) and that D170's mutants no longer probe inside the objects of a dated record. Other branches of this wave may carry an entry with this number; the integration renumbers, and the code and tests of this branch cite the number as written here.
 

@@ -261,7 +261,7 @@ _MUTATIONS += [
 _HUB = "scripts/export_hf_dataset.py"
 _E100K = "data/e2_100k_eval.json"
 
-# D171: one mutation per clause of rules 18 to 22. Each passed the gate at the eighth integrated head.
+# D172: one mutation per clause of rules 18 to 22. Each passed the gate at the eighth integrated head.
 _MUTATIONS += [
     # rule 18: a name computed from literals, two halves, a pattern
     ("a runner adds two halves of a post-hoc name", _append("scripts/distill_rung1.py", '\n_X = "cluster_p" + "osthoc.json"\n'), "builds the name of the post-hoc artifact cluster_posthoc.json from parts"),
@@ -395,7 +395,7 @@ def test_base_check_refuses_a_changed_section_even_with_a_rewritten_section_lock
         "The key h2_holds is false in both records.",
         "R2-H5 holds.",
         "The verdict of the post-hoc run is negative.",
-        # D171, rule 22: a subordinator still reaches across a colon; a modal and a negation reach up to one
+        # D172, rule 22: a subordinator still reaches across a colon; a modal and a negation reach up to one
         "If the second rater agrees: H4 holds.",
         "One thing is settled: the run would show that H6 holds only at a lower floor.",
         "One thing is settled: nothing here confirms H4.",
@@ -565,7 +565,7 @@ def test_d158_tables_name_what_the_tree_holds() -> None:
         assert gate._at(json.loads((_ROOT / rel).read_text()), dotted) is True
 
 
-# --- D171 ---------------------------------------------------------------------------------------
+# --- D172 ---------------------------------------------------------------------------------------
 def _dict_paths(obj: Any, prefix: tuple[str | int, ...] = ()) -> list[tuple[str | int, ...]]:
     """Path of every object in a parsed file, the file itself first, lists descended.
 

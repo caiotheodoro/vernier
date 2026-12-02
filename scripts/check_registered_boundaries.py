@@ -97,7 +97,7 @@ copy of the tree and counted what rules 1 to 12 let through:
     `had` or `were` for one, and knows the inverted forms (`the data confirm H4`, `in favour
     of H6`, `the verdict on H5 is that it holds`) unless the clause negates them.
 
-Added by D171, from the survivors D167's report left to no gate. None of the five was written
+Added by D172, from the survivors D167's report left to no gate. None of the five was written
 from the `prose-heldout` family, whose sentences this gate is not tuned on:
 
 18. **Read graph, computed names.** Rule 5 matched file names in source text. A Python source
@@ -492,7 +492,7 @@ HUB_CARD_PHRASES: tuple[str, ...] = (
 )
 
 
-# --- D171 -------------------------------------------------------------------------------------
+# --- D172 -------------------------------------------------------------------------------------
 # Rule 19. Every boolean key the dated records under docs/ carry. Each is what a command recorded
 # about a run, a clone, a remote or a file (did the step pass, is the tree clean, does the Hub
 # serve the file); none states an outcome of a registered analysis. A record's writer that gains
@@ -591,7 +591,7 @@ PROSE_AFFIRM_INVERTED = (
 PROSE_DENY = r"\b{h}\b(?:\s*\([^)]{{0,80}}\))?\s+(?:does not hold|did not hold|does NOT hold|is not met|was not met|fails|failed)\b"
 # A clause with one of these before the match is a condition or a question, not a statement.
 # D167: `had` and `were` are gone (`We had 153 labels and H2 holds` is a statement).
-# D171: the words are in PROSE_SUBORDINATORS and PROSE_MODALS, which differ in how far they reach (rule 22).
+# D172: the words are in PROSE_SUBORDINATORS and PROSE_MODALS, which differ in how far they reach (rule 22).
 PROSE_NEGATIONS = re.compile(r"\b(?:not|no|nothing|never|neither|nor|cannot|none|without)\b|n't\b", re.I)
 
 
@@ -1741,7 +1741,7 @@ def audit(root: Path, tracked: list[str]) -> tuple[dict[str, Any], list[str]]:
     findings.extend(companion_findings)
     findings.extend(check_shapes(root, tracked, booleans))  # D167
     findings.extend(check_references(root))
-    hub_findings, hub_shipped = check_hub_export(root)  # D171
+    hub_findings, hub_shipped = check_hub_export(root)  # D172
     findings.extend(hub_findings)
     payload: dict[str, Any] = {
         "decision": DECISION,
@@ -1923,7 +1923,7 @@ def render_md(payload: dict[str, Any]) -> str:
         lines.append(f"| `{item['path']}` | `{item['beside']}` | `{item['writer']}` | {item['decision']} | `{item['sha256']}` |")
     lines += [
         "",
-        "## What the Hub export ships under `results/` (D171)",
+        "## What the Hub export ships under `results/` (D172)",
         "",
         "Read from `scripts/export_hf_dataset.py`. Every registered record is shipped; a post-hoc artifact is shipped",
         "under its own name only with the decision named here.",
