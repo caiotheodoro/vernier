@@ -223,6 +223,10 @@ DERIVED: tuple[Derived, ...] = (
         "data/judge_error_dependence_posthoc.json", "post_hoc", "D158",
         "scripts/judge_error_dependence_posthoc.py", ("status", "post_hoc"),
     ),
+    Derived(
+        "data/deff_jackknife_coverage_posthoc.json", "post_hoc", "D178",
+        "scripts/deff_jackknife_coverage_posthoc.py", ("status", "post_hoc"),
+    ),
     Derived("data/ppi_coverage_posthoc.json", "post_hoc", "D113", "scripts/ppi_coverage_posthoc.py", ("status", "post_hoc")),
     Derived(
         "data/ppi_coverage_profile_posthoc.json", "post_hoc", "D133", "scripts/ppi_coverage_profile_posthoc.py",

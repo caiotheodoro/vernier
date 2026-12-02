@@ -43,6 +43,7 @@ What a clone can then re-derive falls into three tiers, by what each needs.
 make check-reproduction         # every step below, re-run and compared byte for byte
 make agreement                  # data/wave4_analysis.json
 make cluster-posthoc            # data/cluster_posthoc.json
+make deff-jackknife-coverage    # data/deff_jackknife_coverage_posthoc.json (minutes; reads the file above)
 make margin                     # data/margin_exploratory.json
 make card                       # MEASUREMENT_CARD.json; exits 1 while the verdict is NOT_VERIFIED
 make paper-tables               # paper/generated/

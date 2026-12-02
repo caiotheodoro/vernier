@@ -83,6 +83,11 @@ STEPS: tuple[Step, ...] = (
         ("scripts/judge_error_dependence_posthoc.py",),
         ("data/judge_error_dependence_posthoc.json",),
     ),
+    Step(
+        "deff-jackknife-coverage",
+        ("scripts/deff_jackknife_coverage_posthoc.py",),
+        ("data/deff_jackknife_coverage_posthoc.json",),
+    ),
     Step("ppi-coverage", ("scripts/ppi_coverage_posthoc.py",), ("data/ppi_coverage_posthoc.json",)),
     Step("ppi-coverage-profile", ("scripts/ppi_coverage_profile_posthoc.py",), ("data/ppi_coverage_profile_posthoc.json",)),
     Step("ppi-coverage-surface", ("scripts/ppi_coverage_surface_posthoc.py",), ("data/ppi_coverage_surface_posthoc.json",)),
