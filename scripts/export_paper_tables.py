@@ -937,7 +937,7 @@ def _dep_macros(dep: Any) -> str:
     out += _macro("DepFamRejects", fam["summary"]["n_families_in_which_the_quoted_manipulation_test_is_below_alpha"])
     out += _macro("DepFamPMin", f"{fam['summary']['quoted_manipulation_test_holm_p_min']:.3f}")
     out += _macro("DepFamPMax", f"{fam['summary']['quoted_manipulation_test_holm_p_max']:.3f}")
-    # D178: the same families with the tests read two-sided, and the gold frames against the
+    # D181: the same families with the tests read two-sided, and the gold frames against the
     # unlabelled frames each gold-corrected estimate sets them beside.
     side = dep["sidedness_sensitivity"]["summary"]
     out += _macro("DepTwoSidedRawMin", f"{side['quoted_manipulation_test_two_sided_raw_p_min']:.3f}")

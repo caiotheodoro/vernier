@@ -890,7 +890,7 @@ _SIDES = ("one_sided", "doubled", "point_probability")
 def sidedness_block(
     strata: dict[str, list[tuple[int, int, int, int]]], tails: dict[str, Fraction], alpha: Fraction
 ) -> dict[str, Any]:
-    """D178: D171's families again, with each exact test read two-sided.
+    """D181: D171's families again, with each exact test read two-sided.
 
     Every exact test of the file is one-sided: the probability of at least the observed number of
     shared frames. No side was registered. D171 varied the family and held the side; a reader who
@@ -947,7 +947,7 @@ def sidedness_block(
     two_sided = ("doubled", "point_probability")
     summaries = {side: side_summary(side) for side in _SIDES}
     return {
-        "decision": "D178",
+        "decision": "D181",
         "status": "post_hoc",
         "scope": (
             "added to the D158 file by a third hostile reading, of the side of the tests D162 and D171 "
@@ -997,7 +997,7 @@ def sidedness_block(
 
 
 def sidedness_sensitivity(labelled: list[dict[str, Any]], tests: dict[str, float]) -> dict[str, Any]:
-    """The D178 block on the tests' side, from the same strata as the tests of the file."""
+    """The D181 block on the tests' side, from the same strata as the tests of the file."""
     strata = {
         f"{task}.{name}": cells for task in _BINARY_TASKS for name, cells in test_strata(labelled, task).items()
     }
@@ -1018,7 +1018,7 @@ def _two_by_two_p(pos_a: int, n_a: int, pos_b: int, n_b: int) -> Fraction:
 
 
 def gold_selection_block(pool: list[dict[str, Any]], labelled: list[dict[str, Any]], alpha: Fraction) -> dict[str, Any]:
-    """D178: do the gold frames look like the unlabelled frames each estimate sets them beside?
+    """D181: do the gold frames look like the unlabelled frames each estimate sets them beside?
 
     A gold-corrected estimate takes the model's mean on the unlabelled set and corrects it by the
     model's error on the gold frames. That is unbiased when the gold frames are drawn by chance
@@ -1060,7 +1060,7 @@ def gold_selection_block(pool: list[dict[str, Any]], labelled: list[dict[str, An
                 }
     holm = _holm(raw)
     return {
-        "decision": "D178",
+        "decision": "D181",
         "status": "post_hoc",
         "what": (
             "for each corpus, task and model arm, the model's positive rate on the gold frames against "

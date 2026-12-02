@@ -5595,7 +5595,7 @@ Written by the ninth integration on `hillclimb/w9-integrated-vernier`, after D17
 
 **Reversal.** Revert this entry's commit; the record of `2995d29` then stands, stale, as D176 says. If any later commit changes the paper, the card, `CITATION.cff` or `.zenodo.json`, the record goes stale again and `docs/PAPER-READ.md` case B applies with `71bfbc1` as the previous candidate.
 
-## D178 — A hostile reading of the ninth integrated head: the tests D162 and D171 corrected are one-sided and no side was registered; the gold frames are compared with the unlabelled frames each estimate sets them beside; the jackknife intervals are called nominal (2026-12-02 UTC, post hoc)
+## D181 — A hostile reading of the ninth integrated head: the tests D162 and D171 corrected are one-sided and no side was registered; the gold frames are compared with the unlabelled frames each estimate sets them beside; the jackknife intervals are called nominal (2026-12-02 UTC, post hoc)
 
 Written on `hillclimb/w10/vernier-adversarial-w9-statistical-release-audit`, cut from the head of `hillclimb/w9-integrated-vernier` (`d649a6c`), as a hostile statistical and release audit of that head. No earlier entry is edited. No label, membership manifest, frozen file, registered record or card claim changes. Every figure below is a field of `data/judge_error_dependence_posthoc.json` under `sidedness_sensitivity` or `gold_selection_check`; this entry types none of them. The number of this entry is this branch's; sibling branches of the wave may have taken the same one, and the integration renumbers.
 

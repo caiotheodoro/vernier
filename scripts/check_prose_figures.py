@@ -451,7 +451,7 @@ _MACRO_PINS: tuple[tuple[str, str, str, str], ...] = (
     ("DepFamRejects", _DEP, f"{_DEP_FAM}.summary.n_families_in_which_the_quoted_manipulation_test_is_below_alpha", "raw_int"),
     ("DepFamPMin", _DEP, f"{_DEP_FAM}.summary.quoted_manipulation_test_holm_p_min", "ratio3"),
     ("DepFamPMax", _DEP, f"{_DEP_FAM}.summary.quoted_manipulation_test_holm_p_max", "ratio3"),
-    # D178: the same families with the tests read two-sided, and the gold-selection check.
+    # D181: the same families with the tests read two-sided, and the gold-selection check.
     ("DepTwoSidedRawMin", _DEP, f"{_DEP_SIDE}.quoted_manipulation_test_two_sided_raw_p_min", "ratio3"),
     ("DepTwoSidedRawMax", _DEP, f"{_DEP_SIDE}.quoted_manipulation_test_two_sided_raw_p_max", "ratio3"),
     (

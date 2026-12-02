@@ -539,7 +539,7 @@ def test_the_papers_d171_sentences_hold_for_the_committed_counts(payload: dict[s
     assert summary["n_families_in_which_the_quoted_hand_test_is_below_alpha"] == 0
 
 
-# D178: the side of the tests, and the gold frames against the unlabelled frames.
+# D181: the side of the tests, and the gold frames against the unlabelled frames.
 
 
 def test_two_sided_values_are_fishers_and_twice_the_smaller_tail() -> None:
@@ -556,7 +556,7 @@ def test_two_sided_values_are_fishers_and_twice_the_smaller_tail() -> None:
 
 def test_sidedness_block_keeps_d171s_column_and_never_lowers_a_value(payload: dict[str, Any]) -> None:
     block, d171 = payload["sidedness_sensitivity"], payload["holm_family_sensitivity"]
-    assert block["decision"] == "D178" and block["status"] == "post_hoc"
+    assert block["decision"] == "D181" and block["status"] == "post_hoc"
     assert "no side was registered" in block["how_the_side_was_chosen"]
     raw = payload["exact_tests_one_sided_p"]
     assert set(block["families"]) == set(d171["families"])
@@ -616,7 +616,7 @@ def test_the_papers_d178_sentences_hold_for_the_committed_counts(payload: dict[s
 
 def test_gold_selection_cells_are_a_recount_and_scipys_test(payload: dict[str, Any]) -> None:
     block = payload["gold_selection_check"]
-    assert block["decision"] == "D178" and block["status"] == "post_hoc"
+    assert block["decision"] == "D181" and block["status"] == "post_hoc"
     assert "no unlabelled frame has a rater label" in block["what_it_cannot_show"]
     pool = json.loads((_ROOT / "space" / "public" / "data" / "frames.json").read_text())
     stored = {r["frame_id"]: r for r in json.loads((_ROOT / "data" / "rung1_stored_labels.json").read_text())}

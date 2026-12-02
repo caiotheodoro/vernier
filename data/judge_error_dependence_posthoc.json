@@ -1059,7 +1059,7 @@
     }
   },
   "sidedness_sensitivity": {
-    "decision": "D178",
+    "decision": "D181",
     "status": "post_hoc",
     "scope": "added to the D158 file by a third hostile reading, of the side of the tests D162 and D171 corrected; no field outside this block changed",
     "how_the_side_was_chosen": "D158 computed the upper tail after the counts were known; no side was registered. The two two-sided readings here were written down after every p-value was known too.",
@@ -1271,7 +1271,7 @@
     }
   },
   "gold_selection_check": {
-    "decision": "D178",
+    "decision": "D181",
     "status": "post_hoc",
     "what": "for each corpus, task and model arm, the model's positive rate on the gold frames against its rate on the unlabelled frames that arm's gold-corrected estimate uses; Fisher's exact test, two-sided, in rational arithmetic",
     "what_it_cannot_show": "that the rater's labels, or the model's errors, are distributed on the gold frames as on the unlabelled ones: no unlabelled frame has a rater label. A test that does not reject at these gold counts leaves room for a difference of several points.",
