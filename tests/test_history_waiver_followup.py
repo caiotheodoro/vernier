@@ -164,7 +164,7 @@ def _removal_ready(root: Path) -> None:
     (root / ".gitignore").write_text("__pycache__/\n")
     # Stands for the D125 gate: the removal's decision entry makes the two dated snapshots stale.
     (root / "scripts" / "snapshot_freshness.py").write_text(
-        # The names are the real module's: the follow-up's check imports them to read a counterfactual (D171).
+        # The names are the real module's: the follow-up's check imports them to read a counterfactual (D178).
         'import sys\nAVAILABILITY = "docs/AVAILABILITY.json"\nPLAN = "docs/HF-PUBLISH-PLAN.json"\n'
         'SNAPSHOT_FILES = (AVAILABILITY, "docs/AVAILABILITY.md", PLAN, "docs/HF-PUBLISH-PLAN.md")\n'
         "if __name__ == '__main__':\n"
@@ -212,7 +212,7 @@ def test_a_removal_that_leaves_the_tree_wrong_is_reported_not_passed(repo: Path,
 
 
 def test_validate_is_not_run_on_a_tree_an_earlier_step_did_not_leave_as_expected(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:  # noqa: F811
-    """D171. The eighth wave's narrowed trial ran in an environment where `make space-stats` could not
+    """D178. The eighth wave's narrowed trial ran in an environment where `make space-stats` could not
     import scipy: the statistics were not rewritten, the snapshots stayed fresh, and a snapshot gate
     and its test file passed. What `make validate` says on such a tree is not about the removal."""
     if not secret_scan.HISTORY_WAIVERS:
@@ -291,7 +291,7 @@ _DECISIONS = "# Decisions\n\n## D001 — first (2026-01-01 UTC)\n\nText.\n\n---\
 
 
 def _counterfactual(test_files: list[str], targets: list[str]) -> dict[str, Any]:
-    """A counterfactual as `snapshot_counterfactual` records one that holds (D171)."""
+    """A counterfactual as `snapshot_counterfactual` records one that holds (D178)."""
     import snapshot_freshness as sf  # noqa: PLC0415
 
     observed: dict[str, Any] = {
@@ -307,7 +307,7 @@ def _counterfactual(test_files: list[str], targets: list[str]) -> dict[str, Any]
 
 
 def _validate_step(test_files: list[str] | None = None, targets: list[str] | None = None) -> dict[str, Any]:
-    """The `make -k validate` step as the rehearsal records it under D171, with a verdict that holds."""
+    """The `make -k validate` step as the rehearsal records it under D178, with a verdict that holds."""
     files = sorted(hwf.SNAPSHOT_TESTS if test_files is None else test_files)
     failed = sorted((*hwf.SNAPSHOT_GATES, "test") if targets is None else targets)
     counterfactual = _counterfactual(files, [t for t in failed if t != "test"])
@@ -318,7 +318,7 @@ def _validate_step(test_files: list[str] | None = None, targets: list[str] | Non
 
 def _rehearsal_record(root: Path, appended: str = "D003") -> dict[str, Any]:
     """A rehearsal record with one step that holds, the step that names the entry appended, and
-    the validate step with its counterfactual (D171)."""
+    the validate step with its counterfactual (D178)."""
     return {
         "observed_at": "x", "head_commit": "0" * 40, "worktree_clean": True, "python": "3", "generated_by": "t",
         "scratch_remote_refs": 1, "refs_deleted_on_the_scratch_remote": ["side"], "validate_ran": True, "all_ok": True,

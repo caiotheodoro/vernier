@@ -1,7 +1,7 @@
-"""The rule the waiver rehearsal applies to `make -k validate` (`docs/DECISIONS.md` D171).
+"""The rule the waiver rehearsal applies to `make -k validate` (`docs/DECISIONS.md` D178).
 
 D149 added a fourth name to a typed list of test files that were allowed to fail, and the list
-was compared for equality. D171 replaced the list's role: the names say what must fail, and
+was compared for equality. D178 replaced the list's role: the names say what must fail, and
 whether a failure is the snapshots' is decided by running it again with the snapshots' record
 of the stale file restated to the tree. These tests hold what that decision rests on:
 
@@ -159,7 +159,7 @@ def test_failed_and_errored_tests_are_read_from_the_short_summary_and_nothing_el
     assert files == ["tests/sub/test_d.py", "tests/test_a.py", "tests/test_b.py", "tests/test_c.py"]
     assert ids == ["tests/sub/test_d.py::test_fixture", "tests/test_a.py::test_two", "tests/test_b.py::test_p[<lambda>-plan", "tests/test_c.py"]
     assert hwf.failed_tests("9 passed in 1.00s") == ([], [])
-    # The rule before D171 read `FAILED` lines only: a file that could not be collected was not a failure.
+    # The rule before D178 read `FAILED` lines only: a file that could not be collected was not a failure.
     assert hwf.failed_tests("ERROR tests/test_c.py - ImportError: no module") == (["tests/test_c.py"], ["tests/test_c.py"])
 
 
@@ -440,7 +440,7 @@ def test_a_record_decided_by_the_rule_before_d162_is_refused_and_its_page_says_w
     rehearsal = _rehearsal_record(tmp_path)
     assert _checked(tmp_path, rehearsal, capsys)[0] == 0
     page = (tmp_path / hwf.REPORT_MD).read_text()
-    assert "passes once the snapshots' record of that file is restated" in page and "rule before D171" not in page
+    assert "passes once the snapshots' record of that file is restated" in page and "rule before D178" not in page
     # The step as D149's rule recorded it: equal to the four named files, no counterfactual.
     old_rule = copy.deepcopy(rehearsal)
     old_rule["steps"][-1] = {
@@ -448,9 +448,9 @@ def test_a_record_decided_by_the_rule_before_d162_is_refused_and_its_page_says_w
         "observed": {"exit": 2, "targets_failed": _GATES, "test_files_failed": _FILES, "also_changed": []},
     }  # fmt: skip
     code, err = _checked(tmp_path, old_rule, capsys)
-    assert code == 1 and "rule before D171" in err and "waiver-followup-rehearse" in err
+    assert code == 1 and "rule before D178" in err and "waiver-followup-rehearse" in err
     page = (tmp_path / hwf.REPORT_MD).read_text()
-    assert "This run is of the rule before D171" in page and "are all that fails" in page
+    assert "This run is of the rule before D178" in page and "are all that fails" in page
     # `make validate` said to have run, with no such step.
     no_step = copy.deepcopy(rehearsal)
     del no_step["steps"][-1]
@@ -466,7 +466,7 @@ def test_once_the_waiver_is_removed_a_record_of_the_earlier_rule_is_what_was_obs
     gone, the committed record was of D149's rule, and the check refused it there, which no
     restatement cures; so the rehearsal that would replace the record could not hold."""
     earlier = {"validate_ran": True, "steps": [{"step": hwf.VALIDATE_STEP, "ok": True, "observed": {"targets_failed": _GATES, "test_files_failed": _FILES}}]}
-    assert len(hwf.validate_step_problems(earlier)) == 1 and "rule before D171" in hwf.validate_step_problems(earlier)[0]
+    assert len(hwf.validate_step_problems(earlier)) == 1 and "rule before D178" in hwf.validate_step_problems(earlier)[0]
     assert hwf.validate_step_problems(earlier, can_be_retaken=False) == []
     # What does not depend on a retake is refused either way.
     narrowed = {**earlier, "validate_narrowed_to": {"targets": _GATES, "test_files": _FILES}}

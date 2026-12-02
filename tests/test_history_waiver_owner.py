@@ -129,7 +129,7 @@ def ready(repo: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path: 
     rehearsal = hwf.rehearse_removal(repo, validate=False)
     assert rehearsal["all_ok"]
     rehearsal["validate_ran"] = True  # stands for the full run: this scratch repository has no gates to run
-    rehearsal["steps"].append(_validate_step())  # D171: a record of a full run carries the step, its counterfactual and its verdict
+    rehearsal["steps"].append(_validate_step())  # D178: a record of a full run carries the step, its counterfactual and its verdict
     record = {"schema": 1, "clone": hwf.clone_section(repo), "github": hwf.github_section(repo, "origin", _api(repo), authenticated=False), "removal_rehearsal": rehearsal}
     hwf.write(repo, record)
     _commit(repo, "the follow-up record")
