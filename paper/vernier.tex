@@ -102,9 +102,11 @@ EPIC-KITCHENS-100 \citep{damen2022epic100}, from 10{,}000 frames labelled once b
 Against \vernierNPrimary{} single-rater gold frames scored under a written rubric, the vendor's
 stored labels over-call $\geq$1 hand on 9 of 24 at-risk frames (37.5\%, 95\% Wilson
 $[21.2, 57.3]$) and under-call 0 of 129 ($[0.0, 2.9]$, $p = 1.3\times 10^{-8}$), and over-call
-active manipulation on 10 of 33 (30.3\%) against 4 of 120 (3.3\%, $p = 3.4\times 10^{-5}$). An
-independent open judge (\texttt{Qwen3-VL-8B-Instruct-FP8}) shows the same asymmetry (6/24 vs.\
-0/129; 10/33 vs.\ 2/120). Those $p$-values compare error rates, not prevalences: the paired
+active manipulation on 10 of 33 (30.3\%) against 4 of 120 (3.3\%, $p = 3.4\times 10^{-5}$). A
+second, open judge (\texttt{Qwen3-VL-8B-Instruct-FP8}) shows the same asymmetry (6/24 vs.\
+0/129; 10/33 vs.\ 2/120) on the same frames against the same rater, which is not independent
+evidence: \vernierDepHandShared{} and \vernierDepManipShared{} of its over-call frames are also
+the vendor's. Those $p$-values compare error rates, not prevalences: the paired
 test of net over-calling (exact McNemar) gives $p = \vernierNetGemHandP{}$ and
 $p = \vernierNetGemManipP{}$ for the vendor's labels on the two tasks, and reaches
 \vernierNetAlpha{} in no single corpus; the open judge's pooled paired readings reach it on both
@@ -153,8 +155,10 @@ corpus carrying real worker and factory identifiers. Our contributions are fourf
 \item \textbf{Strongly asymmetric judge over-calling in both the vendor's stored labels and an
       open judge.} On the audited $\geq$1-hand indicator, the vendor's own stored labels over-call
       9 of 24 at-risk frames and under-call 0 of 129 ($p = 1.3\times 10^{-8}$); on active
-      manipulation, 10 of 33 against 4 of 120 ($p = 3.4\times 10^{-5}$). An independent
-      open-weights model shows the same pattern (6/24 vs.\ 0/129; 10/33 vs.\ 2/120). Separating
+      manipulation, 10 of 33 against 4 of 120 ($p = 3.4\times 10^{-5}$). A second,
+      open-weights model shows the same pattern on the same frames (6/24 vs.\ 0/129; 10/33
+      vs.\ 2/120), sharing \vernierDepHandShared{} and \vernierDepManipShared{} of its
+      over-call frames with the vendor's labels. Separating
       the binary indicator from the ternary hand count isolates the one-against-two confusions
       that drive the two-hands discrepancy, and a rubric edge-case breakdown shows zero
       manipulation false positives on idle grip (\S\ref{sec:errdir}).
@@ -319,7 +323,7 @@ On the audited $\geq$1-hand indicator, the vendor's own stored labels over-call 
 at-risk frames (37.5\%, 95\% Wilson CI $[21.2, 57.3]$) and under-call \textbf{0 of 129} (0.0\%,
 $[0.0, 2.9]$; Fisher's exact $p = 1.3\times 10^{-8}$). On active manipulation, the vendor's labels
 over-call \textbf{10 of 33} at-risk frames (30.3\%, $[17.4, 47.3]$) and under-call \textbf{4 of
-120} (3.3\%, $[1.3, 8.3]$; $p = 3.4\times 10^{-5}$). Our independent open-weights judge
+120} (3.3\%, $[1.3, 8.3]$; $p = 3.4\times 10^{-5}$). Our separately hosted open-weights judge
 (\texttt{Qwen3-VL-8B-Instruct-FP8}) exhibits the same directional asymmetry---slightly weaker on
 $\geq$1 hand at \textbf{6 of 24} (25.0\%, $[12.0, 44.9]$) vs.\ \textbf{0 of 129} ($p =
 8.3\times 10^{-6}$), and \textbf{10 of 33} (30.3\%) vs.\ \textbf{2 of 120} (1.7\%, $[0.5, 5.9]$;
@@ -366,6 +370,33 @@ gold-corrected intervals of \S\ref{sec:prevalence} are the estimate of its size;
 sample does not establish at conventional significance is that the vendor's published
 Egocentric-10K rates are biased upward, which agrees with those intervals covering the
 published values.
+
+\paragraph{The two judges are not two independent readings.}
+Both judges are scored on the same \vernierNPrimary{} frames against the same rater, so the open
+judge's counts do not repeat the vendor's result on a second sample. On $\geq$1 hand the
+vendor's \vernierDepHandVendor{} over-calls and the open judge's \vernierDepHandOpen{} fall on
+\vernierDepHandDistinct{} distinct frames, \vernierDepHandShared{} of them shared; on active
+manipulation the \vernierDepManipVendor{} and \vernierDepManipOpen{} fall on
+\vernierDepManipDistinct{} distinct frames, \vernierDepManipShared{} shared, and all
+\vernierDepManipUnderShared{} of the open judge's under-calls are among the vendor's. If the
+judges erred independently given the rater's label and the corpus, \vernierDepManipExpected{}
+shared manipulation over-call frames would be expected (exact one-sided
+$p = \vernierDepManipP{}$ for at least the \vernierDepManipShared{} observed); on $\geq$1 hand
+the same test does not reject independence (\vernierDepHandExpected{} expected,
+$p = \vernierDepHandP{}$), which at these counts is weak evidence of anything. The correlation
+of the two judges' manipulation error indicators over all labelled frames, the statistic of the
+registered judge-error-dependence unit, is $\phi = \vernierDepManipPhi{}$. A frame that both
+judges call positive against the rater is a common judge error or a rater error, and these data
+cannot tell which: the review pass read \vernierDepManipSharedReviewed{} of the
+\vernierDepManipShared{} shared manipulation over-call frames and reversed
+\vernierDepManipSharedReversed{}, and none of the open-judge-only over-call frames it read.
+With no human label involved, the two judges agree at AC1 $= \vernierDepAcOneHand{}$ on
+$\geq$1 hand and $\vernierDepAcOneManip{}$ on active manipulation over the
+\vernierDepPoolN{} gold-pool frames. The registration asked for this agreement and for an
+error-dependence estimate without fixing its statistic; both were computed after the results
+were known and are post hoc (\path{data/judge_error_dependence_posthoc.json}). The second
+judge therefore shows that the asymmetry is not peculiar to one model's stored labels; it does
+not add a second sample to it.
 
 The directional skew is not uniform across every corpus cell (full per-corpus confusion matrices
 appear in Appendix~\ref{app:confusion}). On Egocentric-10K ($n=63$), the vendor's judge over-calls
@@ -788,7 +819,11 @@ together:
       sample.
 \item \textbf{Judge lineage and pretraining exposure.} \texttt{Qwen3-VL} and
       \texttt{gemini-2.5-flash} may share pretraining data and architectural inductive biases, so
-      their agreement is an upper bound on judge reliability. Moreover, Ego4D and EPIC-KITCHENS-100
+      their agreement is an upper bound on judge reliability. On the gold frames their errors
+      overlap (\vernierDepManipShared{} of \vernierDepManipDistinct{} distinct manipulation
+      over-call frames are shared, $\phi = \vernierDepManipPhi{}$ on manipulation errors;
+      \S\ref{sec:errdir}), so the open judge's direction-of-error counts are not independent
+      evidence beside the vendor's. Moreover, Ego4D and EPIC-KITCHENS-100
       are public datasets plausibly seen during VLM pretraining, whereas gated Egocentric-10K is
       not---a confound on cross-domain error comparisons that we did not probe.
 \item \textbf{Exploratory margin estimand and uncovered SLA axes.} The comparative margin
@@ -948,6 +983,11 @@ used ungated \texttt{facebook/dinov2-small} with a 95\% Wilson lower-bound thres
 Multiplicity & The registered Holm--Bonferroni correction over the 21-test prompt-sweep family
 was not implemented; the sweep is reported as raw spreads against the 5\,pp bar with no
 per-test $p$-value, so no test in that family is claimed significant. \\
+Judge--judge agreement & The registered pairwise AC1 and $\kappa$ between judges and the
+registered judge-error-dependence estimate were in no earlier version of this paper. They are
+reported here post hoc, for the two arms that ran in place of the registered three live
+judges, with a statistic the registration did not fix (\S\ref{sec:errdir}). Fleiss' $\kappa$
+across the panel was not computed. \\
 Domain-bias model (E6) & The registered model of judge correctness on domain and task was never
 fitted. H5 is two raw error rates and their difference, with no interaction term. \\
 Calibration (H7) & Registered for a verbalised-confidence prompt (\texttt{P7}) only; read instead

@@ -159,6 +159,10 @@ DERIVED: tuple[Derived, ...] = (
         "data/rater_review_sensitivity_posthoc.json", "post_hoc", "D142",
         "scripts/rater_review_sensitivity_posthoc.py", ("status", "post_hoc"),
     ),
+    Derived(
+        "data/judge_error_dependence_posthoc.json", "post_hoc", "D158",
+        "scripts/judge_error_dependence_posthoc.py", ("status", "post_hoc"),
+    ),
     Derived("data/ppi_coverage_posthoc.json", "post_hoc", "D113", "scripts/ppi_coverage_posthoc.py", ("status", "post_hoc")),
     Derived(
         "data/ppi_coverage_profile_posthoc.json", "post_hoc", "D133", "scripts/ppi_coverage_profile_posthoc.py",
@@ -325,6 +329,11 @@ KNOWN_BOOLEANS: dict[str, str] = {
     "meets_floor_on_eval": "H6",
     "meets_target_coverage_on_eval": "H6",
     "beats_constant_baseline": "H6",
+    # data/judge_error_dependence_posthoc.json (D158): whether exact tests of the two judges'
+    # independence given the rater's label reject on every / on no test (the registered
+    # judge-error-dependence row; the registration pins no statistic, so no hypothesis rule).
+    "independence_rejected_on_every_test": "judge independence",
+    "independence_rejected_on_no_test": "judge independence",
     # bookkeeping
     "achievable_by_labelling_alone": "", "published_inside_ci": "", "published_inside": "",
     "published_inside_corrected_ci": "", "excludes_zero": "", "interval_excludes_zero": "",

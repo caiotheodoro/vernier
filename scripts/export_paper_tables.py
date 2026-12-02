@@ -89,6 +89,7 @@ _SOURCES: dict[str, Path] = {
     "posthoc": _DATA / "cluster_posthoc.json",
     "net": _DATA / "net_overcall_posthoc.json",
     "rev": _DATA / "rater_review_sensitivity_posthoc.json",
+    "dep": _DATA / "judge_error_dependence_posthoc.json",
     "cov": _DATA / "ppi_coverage_posthoc.json",
     "stats": _ROOT / "space" / "public" / "data" / "stats.json",
     "card": _ROOT / "MEASUREMENT_CARD.json",
@@ -883,6 +884,33 @@ def _rev_macros(rev: Any) -> str:
     return out
 
 
+def _dep_macros(dep: Any) -> str:
+    """How far the two judges are two readings (D158): shared over-call frames, the exact test of
+    independence given the rater's label and the corpus, the registered unit's statistic, and
+    judge-judge agreement. Every one is a field of the artifact."""
+    out = ""
+    for task, name in (("hand_ge1", "Hand"), ("manipulation", "Manip")):
+        block = dep["error_dependence"][task]
+        frames = block["overcall_frames"]
+        test = block["stratified_by_corpus"]["overcalls_given_rater_negative_and_corpus"]
+        out += _macro(f"Dep{name}Vendor", frames["vendor"])
+        out += _macro(f"Dep{name}Open", frames["open"])
+        out += _macro(f"Dep{name}Shared", frames["shared"])
+        out += _macro(f"Dep{name}Distinct", frames["distinct"])
+        out += _macro(f"Dep{name}Expected", f"{test['shared_expected_if_independent']:.2f}")
+        out += _macro(f"Dep{name}P", f"{test['p_one_sided_at_least_observed']:.3f}")
+    manip = dep["error_dependence"]["manipulation"]
+    out += _macro("DepManipUnderShared", manip["undercalls_given_rater_positive"]["both_judges_wrong"])
+    out += _macro("DepManipPhi", f"{manip['all_errors']['phi']:.3f}")
+    out += _macro("DepManipSharedReviewed", manip["review_by_overcall_cell"]["both_judges"]["reviewed"])
+    out += _macro("DepManipSharedReversed", manip["review_by_overcall_cell"]["both_judges"]["reversed_by_review"])
+    pools = dep["judge_judge_agreement"]["gold_pools"]
+    out += _macro("DepPoolN", pools["n"])
+    out += _macro("DepAcOneHand", f"{pools['hand_ge1']['ac1']:.3f}")
+    out += _macro("DepAcOneManip", f"{pools['manipulation']['ac1']:.3f}")
+    return out
+
+
 def _cov_macros(cov: Any) -> str:
     """The interval-coverage figures the prose quotes (D113, extended by D119)."""
     s = cov["summary"]
@@ -1135,6 +1163,7 @@ def _macros(d: dict[str, Any]) -> str:
         out += _vendor_macros(w["vendor_agreement_and_h5"])
     out += _net_macros(d["net"])
     out += _rev_macros(d["rev"])
+    out += _dep_macros(d["dep"])
     out += _cov_macros(d["cov"])
     if d.get("r2") is not None:
         out += _r2_macros(d["r2"])

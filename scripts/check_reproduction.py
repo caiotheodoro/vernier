@@ -78,6 +78,11 @@ STEPS: tuple[Step, ...] = (
         ("scripts/rater_review_sensitivity_posthoc.py",),
         ("data/rater_review_sensitivity_posthoc.json",),
     ),
+    Step(
+        "judge-error-dependence",
+        ("scripts/judge_error_dependence_posthoc.py",),
+        ("data/judge_error_dependence_posthoc.json",),
+    ),
     Step("ppi-coverage", ("scripts/ppi_coverage_posthoc.py",), ("data/ppi_coverage_posthoc.json",)),
     Step("ppi-coverage-profile", ("scripts/ppi_coverage_profile_posthoc.py",), ("data/ppi_coverage_profile_posthoc.json",)),
     Step("ppi-coverage-surface", ("scripts/ppi_coverage_surface_posthoc.py",), ("data/ppi_coverage_surface_posthoc.json",)),

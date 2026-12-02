@@ -133,6 +133,9 @@ _REV = "data/rater_review_sensitivity_posthoc.json"
 _RQ = "judges.qwen3-vl"
 _RQ_SUB = f"{_RQ}.review_substituted.overall.manipulation.review_substituted"
 _TIP = "primary.mcnemar_min_overcall_reversals_to_lose_alpha"
+_DEP = "data/judge_error_dependence_posthoc.json"
+_DEP_H, _DEP_M = "error_dependence.hand_ge1", "error_dependence.manipulation"
+_DEP_TEST = "stratified_by_corpus.overcalls_given_rater_negative_and_corpus"
 _COV = "data/ppi_coverage_posthoc.json"
 _CV_THREE = "summary.d113_three_populations"
 _CV_EXACT = "gold_only_exact.comparisons.egocentric-10k_minus_ego4d"
@@ -396,6 +399,27 @@ _MACRO_PINS: tuple[tuple[str, str, str, str], ...] = (
     ("RevQwenHandTip", _REV, f"{_RQ}.tipping.hand_ge1.{_TIP}", "raw_int"),
     ("RevQwenManipTip", _REV, f"{_RQ}.tipping.manipulation.{_TIP}", "raw_int"),
     ("RevGemHandTip", _REV, f"judges.gemini-2.5-flash.tipping.hand_ge1.{_TIP}", "raw_int"),
+    # D158: the two judges' shared over-call frames, the exact test of independence given the
+    # rater's label and the corpus, the registered unit's statistic, and judge-judge agreement.
+    ("DepHandVendor", _DEP, f"{_DEP_H}.overcall_frames.vendor", "raw_int"),
+    ("DepHandOpen", _DEP, f"{_DEP_H}.overcall_frames.open", "raw_int"),
+    ("DepHandShared", _DEP, f"{_DEP_H}.overcall_frames.shared", "raw_int"),
+    ("DepHandDistinct", _DEP, f"{_DEP_H}.overcall_frames.distinct", "raw_int"),
+    ("DepHandExpected", _DEP, f"{_DEP_H}.{_DEP_TEST}.shared_expected_if_independent", "ratio2"),
+    ("DepHandP", _DEP, f"{_DEP_H}.{_DEP_TEST}.p_one_sided_at_least_observed", "ratio3"),
+    ("DepManipVendor", _DEP, f"{_DEP_M}.overcall_frames.vendor", "raw_int"),
+    ("DepManipOpen", _DEP, f"{_DEP_M}.overcall_frames.open", "raw_int"),
+    ("DepManipShared", _DEP, f"{_DEP_M}.overcall_frames.shared", "raw_int"),
+    ("DepManipDistinct", _DEP, f"{_DEP_M}.overcall_frames.distinct", "raw_int"),
+    ("DepManipExpected", _DEP, f"{_DEP_M}.{_DEP_TEST}.shared_expected_if_independent", "ratio2"),
+    ("DepManipP", _DEP, f"{_DEP_M}.{_DEP_TEST}.p_one_sided_at_least_observed", "ratio3"),
+    ("DepManipUnderShared", _DEP, f"{_DEP_M}.undercalls_given_rater_positive.both_judges_wrong", "raw_int"),
+    ("DepManipPhi", _DEP, f"{_DEP_M}.all_errors.phi", "ratio3"),
+    ("DepManipSharedReviewed", _DEP, f"{_DEP_M}.review_by_overcall_cell.both_judges.reviewed", "raw_int"),
+    ("DepManipSharedReversed", _DEP, f"{_DEP_M}.review_by_overcall_cell.both_judges.reversed_by_review", "raw_int"),
+    ("DepPoolN", _DEP, "n_gold_pool", "raw_int"),
+    ("DepAcOneHand", _DEP, "judge_judge_agreement.gold_pools.hand_ge1.ac1", "ratio3"),
+    ("DepAcOneManip", _DEP, "judge_judge_agreement.gold_pools.manipulation.ac1", "ratio3"),
     # D113: simulated coverage of the nominal 95% PPI++ intervals, from its own artifact. Since
     # D119 the unqualified figures are over four populations; `...Three` are D113's three.
     ("CovReplicates", _COV, "replicates", "int_tex"),

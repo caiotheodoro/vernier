@@ -29,6 +29,7 @@ Evidence locked with them:
 | `data/cluster_posthoc.json` | post hoc | `status: "post_hoc"` | D091 | `scripts/cluster_posthoc.py` |
 | `data/net_overcall_posthoc.json` | post hoc | `status: "post_hoc"` | D103 | `scripts/net_overcall_posthoc.py` |
 | `data/rater_review_sensitivity_posthoc.json` | post hoc | `status: "post_hoc"` | D142 | `scripts/rater_review_sensitivity_posthoc.py` |
+| `data/judge_error_dependence_posthoc.json` | post hoc | `status: "post_hoc"` | D158 | `scripts/judge_error_dependence_posthoc.py` |
 | `data/ppi_coverage_posthoc.json` | post hoc | `status: "post_hoc"` | D113 | `scripts/ppi_coverage_posthoc.py` |
 | `data/ppi_coverage_profile_posthoc.json` | post hoc | `status: "post_hoc"` | D133 | `scripts/ppi_coverage_profile_posthoc.py` |
 | `data/ppi_coverage_surface_posthoc.json` | post hoc | `status: "post_hoc"` | D155 | `scripts/ppi_coverage_surface_posthoc.py` |
@@ -220,6 +221,8 @@ None of these is a verdict, and none is the registered rule. They are printed so
 | `data/rater_review_sensitivity_posthoc.json#judges.qwen3-vl.review_substituted.first_batch_93.hand_ge1.review_substituted.net_overcall_significant` | error direction | true |
 | `data/rater_review_sensitivity_posthoc.json#judges.qwen3-vl.review_substituted.first_batch_93.manipulation.primary.net_overcall_significant` | error direction | true |
 | `data/rater_review_sensitivity_posthoc.json#judges.qwen3-vl.review_substituted.first_batch_93.manipulation.review_substituted.net_overcall_significant` | error direction | true |
+| `data/judge_error_dependence_posthoc.json#summary.independence_rejected_on_every_test` | judge independence | false |
+| `data/judge_error_dependence_posthoc.json#summary.independence_rejected_on_no_test` | judge independence | false |
 | `data/ppi_coverage_posthoc.json#gold_only_exact.comparisons.egocentric-10k_minus_epic-kitchens-100.hand_count.rejects_equal_rates` | corpus difference | false |
 | `data/ppi_coverage_posthoc.json#gold_only_exact.comparisons.egocentric-10k_minus_epic-kitchens-100.manipulation.rejects_equal_rates` | corpus difference | false |
 | `data/ppi_coverage_posthoc.json#gold_only_exact.comparisons.egocentric-10k_minus_ego4d.hand_count.rejects_equal_rates` | corpus difference | true |

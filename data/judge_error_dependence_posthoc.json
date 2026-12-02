@@ -1,0 +1,454 @@
+{
+  "decision": "D158",
+  "status": "post_hoc",
+  "registered_quantity": "docs/PRE-REGISTRATION.md, 'Statistics, chosen now', row 'Judge-judge agreement': pairwise AC1 and kappa plus an explicit judge-error-dependence estimate. The registration pins no statistic for the estimate and was written for three live judges; the panel that ran is the vendor's stored labels and one open judge (D042). Computed after every result was known, so this file is post hoc and not a registered outcome.",
+  "alpha": 0.05,
+  "multiplicity": "none applied; every p-value is raw",
+  "tests": {
+    "fisher_exact_p_two_sided": "Fisher's exact test of the 2x2 table of the two judges' errors",
+    "p_one_sided_at_least_observed": "probability of at least the observed number of frames on which both judges err, margins fixed in each stratum and the judges independent within it; exact, summed over strata by convolution"
+  },
+  "truth": "the rater's primary pass; a frame both judges over-call is a common judge error or a rater error",
+  "judges": {
+    "vendor": "gemini-2.5-flash",
+    "open": "qwen3-vl"
+  },
+  "n_gold_pool": 600,
+  "n_primary": 153,
+  "judge_judge_agreement": {
+    "gold_pools": {
+      "n": 600,
+      "hand_count_ternary": {
+        "n_agree": 532,
+        "raw_agreement": 0.8866666667,
+        "raw_agreement_wilson": {
+          "rate_pct": 88.66666667,
+          "lo_pct": 85.88034397,
+          "hi_pct": 90.96101781
+        },
+        "ac1": 0.8462522575,
+        "kappa": 0.7852868893
+      },
+      "hand_ge1": {
+        "n_agree": 576,
+        "raw_agreement": 0.96,
+        "raw_agreement_wilson": {
+          "rate_pct": 96.0,
+          "lo_pct": 94.11722643,
+          "hi_pct": 97.29749707
+        },
+        "ac1": 0.9464767583,
+        "kappa": 0.8416851734
+      },
+      "manipulation": {
+        "n_agree": 562,
+        "raw_agreement": 0.9366666667,
+        "raw_agreement_wilson": {
+          "rate_pct": 93.66666667,
+          "lo_pct": 91.42645753,
+          "hi_pct": 95.35128725
+        },
+        "ac1": 0.905492228,
+        "kappa": 0.8081163421
+      }
+    },
+    "primary_labelled": {
+      "n": 153,
+      "hand_count_ternary": {
+        "n_agree": 135,
+        "raw_agreement": 0.8823529412,
+        "raw_agreement_wilson": {
+          "rate_pct": 88.23529412,
+          "lo_pct": 82.17027671,
+          "hi_pct": 92.42734619
+        },
+        "ac1": 0.8441580489,
+        "kappa": 0.7612069713
+      },
+      "hand_ge1": {
+        "n_agree": 146,
+        "raw_agreement": 0.954248366,
+        "raw_agreement_wilson": {
+          "rate_pct": 95.4248366,
+          "lo_pct": 90.85814786,
+          "hi_pct": 97.76637849
+        },
+        "ac1": 0.9433468222,
+        "kappa": 0.7624750499
+      },
+      "manipulation": {
+        "n_agree": 143,
+        "raw_agreement": 0.9346405229,
+        "raw_agreement_wilson": {
+          "rate_pct": 93.46405229,
+          "lo_pct": 88.38761831,
+          "hi_pct": 96.41138892
+        },
+        "ac1": 0.908955668,
+        "kappa": 0.7683923706
+      }
+    },
+    "gold_pools_per_corpus": {
+      "egocentric-10k": {
+        "n": 200,
+        "hand_count_ternary": {
+          "n_agree": 179,
+          "raw_agreement": 0.895,
+          "raw_agreement_wilson": {
+            "rate_pct": 89.5,
+            "lo_pct": 84.48196801,
+            "hi_pct": 93.02925121
+          },
+          "ac1": 0.873383377,
+          "kappa": 0.693877551
+        },
+        "hand_ge1": {
+          "n_agree": 194,
+          "raw_agreement": 0.97,
+          "raw_agreement_wilson": {
+            "rate_pct": 97.0,
+            "lo_pct": 93.61057075,
+            "hi_pct": 98.61796857
+          },
+          "ac1": 0.9668508287,
+          "kappa": 0.6843766439
+        },
+        "manipulation": {
+          "n_agree": 192,
+          "raw_agreement": 0.96,
+          "raw_agreement_wilson": {
+            "rate_pct": 96.0,
+            "lo_pct": 92.30679318,
+            "hi_pct": 97.95943679
+          },
+          "ac1": 0.9516937383,
+          "kappa": 0.7674418605
+        }
+      },
+      "epic-kitchens-100": {
+        "n": 200,
+        "hand_count_ternary": {
+          "n_agree": 186,
+          "raw_agreement": 0.93,
+          "raw_agreement_wilson": {
+            "rate_pct": 93.0,
+            "lo_pct": 88.59451911,
+            "hi_pct": 95.78478282
+          },
+          "ac1": 0.9067203025,
+          "kappa": 0.8603978661
+        },
+        "hand_ge1": {
+          "n_agree": 199,
+          "raw_agreement": 0.995,
+          "raw_agreement_wilson": {
+            "rate_pct": 99.5,
+            "lo_pct": 97.22262956,
+            "hi_pct": 99.91168313
+          },
+          "ac1": 0.9941080293,
+          "kappa": 0.9669749009
+        },
+        "manipulation": {
+          "n_agree": 196,
+          "raw_agreement": 0.98,
+          "raw_agreement_wilson": {
+            "rate_pct": 98.0,
+            "lo_pct": 94.97129131,
+            "hi_pct": 99.21955736
+          },
+          "ac1": 0.973905669,
+          "kappa": 0.9144385027
+        }
+      },
+      "ego4d": {
+        "n": 200,
+        "hand_count_ternary": {
+          "n_agree": 167,
+          "raw_agreement": 0.835,
+          "raw_agreement_wilson": {
+            "rate_pct": 83.5,
+            "lo_pct": 77.73421846,
+            "hi_pct": 88.00314467
+          },
+          "ac1": 0.7581731078,
+          "kappa": 0.7414198402
+        },
+        "hand_ge1": {
+          "n_agree": 183,
+          "raw_agreement": 0.915,
+          "raw_agreement_wilson": {
+            "rate_pct": 91.5,
+            "lo_pct": 86.81041293,
+            "hi_pct": 94.62542498
+          },
+          "ac1": 0.8509589041,
+          "kappa": 0.802233597
+        },
+        "manipulation": {
+          "n_agree": 174,
+          "raw_agreement": 0.87,
+          "raw_agreement_wilson": {
+            "rate_pct": 87.0,
+            "lo_pct": 81.63364813,
+            "hi_pct": 90.97179772
+          },
+          "ac1": 0.7509817067,
+          "kappa": 0.7287145242
+        }
+      }
+    }
+  },
+  "error_dependence": {
+    "hand_ge1": {
+      "all_errors": {
+        "n": 153,
+        "both_judges_wrong": 4,
+        "vendor_only_wrong": 5,
+        "open_only_wrong": 2,
+        "neither_wrong": 142,
+        "phi": 0.521912148,
+        "shared_expected_if_independent": 0.3529411765,
+        "fisher_exact_p_two_sided": 8.154175664e-05,
+        "p_one_sided_at_least_observed": 8.154175664e-05
+      },
+      "overcalls_given_rater_negative": {
+        "n": 24,
+        "both_judges_wrong": 4,
+        "vendor_only_wrong": 5,
+        "open_only_wrong": 2,
+        "neither_wrong": 13,
+        "phi": 0.3478327965,
+        "shared_expected_if_independent": 2.25,
+        "fisher_exact_p_two_sided": 0.150145621,
+        "p_one_sided_at_least_observed": 0.1129602663
+      },
+      "undercalls_given_rater_positive": {
+        "n": 129,
+        "both_judges_wrong": 0,
+        "vendor_only_wrong": 0,
+        "open_only_wrong": 0,
+        "neither_wrong": 129,
+        "phi": null,
+        "shared_expected_if_independent": 0.0,
+        "fisher_exact_p_two_sided": 1.0,
+        "p_one_sided_at_least_observed": 1.0
+      },
+      "errors_given_rater_label": {
+        "n_strata": 2,
+        "shared_observed": 4,
+        "shared_expected_if_independent": 2.25,
+        "p_one_sided_at_least_observed": 0.1129602663
+      },
+      "overcall_frames": {
+        "vendor": 9,
+        "open": 6,
+        "sum_over_judges": 15,
+        "shared": 4,
+        "distinct": 11,
+        "share_of_open_overcalls_also_vendor": 0.6666666667,
+        "share_of_vendor_overcalls_also_open": 0.4444444444
+      },
+      "stratified_by_corpus": {
+        "overcalls_given_rater_negative_and_corpus": {
+          "n_strata": 3,
+          "shared_observed": 4,
+          "shared_expected_if_independent": 2.427272727,
+          "p_one_sided_at_least_observed": 0.1494155844
+        },
+        "errors_given_rater_label_and_corpus": {
+          "n_strata": 6,
+          "shared_observed": 4,
+          "shared_expected_if_independent": 2.427272727,
+          "p_one_sided_at_least_observed": 0.1494155844
+        }
+      },
+      "per_corpus_overcall_frames": {
+        "egocentric-10k": {
+          "vendor": 3,
+          "open": 2,
+          "sum_over_judges": 5,
+          "shared": 1,
+          "distinct": 4,
+          "share_of_open_overcalls_also_vendor": 0.5,
+          "share_of_vendor_overcalls_also_open": 0.3333333333
+        },
+        "epic-kitchens-100": {
+          "vendor": 2,
+          "open": 2,
+          "sum_over_judges": 4,
+          "shared": 2,
+          "distinct": 2,
+          "share_of_open_overcalls_also_vendor": 1.0,
+          "share_of_vendor_overcalls_also_open": 1.0
+        },
+        "ego4d": {
+          "vendor": 4,
+          "open": 2,
+          "sum_over_judges": 6,
+          "shared": 1,
+          "distinct": 5,
+          "share_of_open_overcalls_also_vendor": 0.5,
+          "share_of_vendor_overcalls_also_open": 0.25
+        }
+      },
+      "review_by_overcall_cell": {
+        "both_judges": {
+          "frames": 4,
+          "reviewed": 3,
+          "reversed_by_review": 0
+        },
+        "vendor_only": {
+          "frames": 5,
+          "reviewed": 0,
+          "reversed_by_review": 0
+        },
+        "open_only": {
+          "frames": 2,
+          "reviewed": 2,
+          "reversed_by_review": 0
+        }
+      }
+    },
+    "manipulation": {
+      "all_errors": {
+        "n": 153,
+        "both_judges_wrong": 8,
+        "vendor_only_wrong": 6,
+        "open_only_wrong": 4,
+        "neither_wrong": 135,
+        "phi": 0.5819589088,
+        "shared_expected_if_independent": 1.098039216,
+        "fisher_exact_p_two_sided": 2.066727532e-07,
+        "p_one_sided_at_least_observed": 2.066727532e-07
+      },
+      "overcalls_given_rater_negative": {
+        "n": 33,
+        "both_judges_wrong": 6,
+        "vendor_only_wrong": 4,
+        "open_only_wrong": 4,
+        "neither_wrong": 19,
+        "phi": 0.4260869565,
+        "shared_expected_if_independent": 3.03030303,
+        "fisher_exact_p_two_sided": 0.03487160473,
+        "p_one_sided_at_least_observed": 0.02251147999
+      },
+      "undercalls_given_rater_positive": {
+        "n": 120,
+        "both_judges_wrong": 2,
+        "vendor_only_wrong": 2,
+        "open_only_wrong": 0,
+        "neither_wrong": 116,
+        "phi": 0.7010887417,
+        "shared_expected_if_independent": 0.06666666667,
+        "fisher_exact_p_two_sided": 0.0008403361345,
+        "p_one_sided_at_least_observed": 0.0008403361345
+      },
+      "errors_given_rater_label": {
+        "n_strata": 2,
+        "shared_observed": 8,
+        "shared_expected_if_independent": 3.096969697,
+        "p_one_sided_at_least_observed": 0.0002935150558
+      },
+      "overcall_frames": {
+        "vendor": 10,
+        "open": 10,
+        "sum_over_judges": 20,
+        "shared": 6,
+        "distinct": 14,
+        "share_of_open_overcalls_also_vendor": 0.6,
+        "share_of_vendor_overcalls_also_open": 0.6
+      },
+      "stratified_by_corpus": {
+        "overcalls_given_rater_negative_and_corpus": {
+          "n_strata": 3,
+          "shared_observed": 6,
+          "shared_expected_if_independent": 3.195804196,
+          "p_one_sided_at_least_observed": 0.01763388127
+        },
+        "errors_given_rater_label_and_corpus": {
+          "n_strata": 6,
+          "shared_observed": 8,
+          "shared_expected_if_independent": 3.277436849,
+          "p_one_sided_at_least_observed": 8.758763397e-05
+        }
+      },
+      "per_corpus_overcall_frames": {
+        "egocentric-10k": {
+          "vendor": 6,
+          "open": 3,
+          "sum_over_judges": 9,
+          "shared": 3,
+          "distinct": 6,
+          "share_of_open_overcalls_also_vendor": 1.0,
+          "share_of_vendor_overcalls_also_open": 0.5
+        },
+        "epic-kitchens-100": {
+          "vendor": 1,
+          "open": 3,
+          "sum_over_judges": 4,
+          "shared": 1,
+          "distinct": 3,
+          "share_of_open_overcalls_also_vendor": 0.3333333333,
+          "share_of_vendor_overcalls_also_open": 1.0
+        },
+        "ego4d": {
+          "vendor": 3,
+          "open": 4,
+          "sum_over_judges": 7,
+          "shared": 2,
+          "distinct": 5,
+          "share_of_open_overcalls_also_vendor": 0.5,
+          "share_of_vendor_overcalls_also_open": 0.6666666667
+        }
+      },
+      "review_by_overcall_cell": {
+        "both_judges": {
+          "frames": 6,
+          "reviewed": 6,
+          "reversed_by_review": 2
+        },
+        "vendor_only": {
+          "frames": 4,
+          "reviewed": 0,
+          "reversed_by_review": 0
+        },
+        "open_only": {
+          "frames": 4,
+          "reviewed": 2,
+          "reversed_by_review": 0
+        }
+      }
+    }
+  },
+  "exact_tests_one_sided_p": {
+    "hand_ge1.overcalls_given_rater_negative": 0.1129602663,
+    "hand_ge1.errors_given_rater_label": 0.1129602663,
+    "hand_ge1.overcalls_given_rater_negative_and_corpus": 0.1494155844,
+    "hand_ge1.errors_given_rater_label_and_corpus": 0.1494155844,
+    "manipulation.overcalls_given_rater_negative": 0.02251147999,
+    "manipulation.errors_given_rater_label": 0.0002935150558,
+    "manipulation.overcalls_given_rater_negative_and_corpus": 0.01763388127,
+    "manipulation.errors_given_rater_label_and_corpus": 8.758763397e-05
+  },
+  "summary": {
+    "n_exact_tests": 8,
+    "exact_tests_below_alpha": [
+      "manipulation.errors_given_rater_label",
+      "manipulation.errors_given_rater_label_and_corpus",
+      "manipulation.overcalls_given_rater_negative",
+      "manipulation.overcalls_given_rater_negative_and_corpus"
+    ],
+    "exact_tests_not_below_alpha": [
+      "hand_ge1.errors_given_rater_label",
+      "hand_ge1.errors_given_rater_label_and_corpus",
+      "hand_ge1.overcalls_given_rater_negative",
+      "hand_ge1.overcalls_given_rater_negative_and_corpus"
+    ],
+    "independence_rejected_on_every_test": false,
+    "independence_rejected_on_no_test": false,
+    "overcall_frames_sum_over_judges_and_tasks": 35,
+    "overcall_frames_distinct_per_task_summed": 25,
+    "registered_unit_statistic_manipulation_phi": 0.5819589088
+  }
+}

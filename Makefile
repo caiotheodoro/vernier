@@ -137,6 +137,9 @@ net-overcall: ## Post hoc (D103): exact paired McNemar test of net over-calling 
 rater-review-sensitivity: ## Post hoc (D142): the direction-of-error tests with the blind review labels standing in for the primary ones on the 36 reviewed frames, and how many rater reversals each pooled test tolerates. No label or published figure changes.
 	python3 scripts/rater_review_sensitivity_posthoc.py
 
+judge-error-dependence: ## Post hoc (D158): agreement between the two judges and the dependence of their errors against the primary labels, with exact tests of independence given the rater's label and the corpus. No label or published figure changes.
+	python3 scripts/judge_error_dependence_posthoc.py
+
 ppi-coverage: ## Post hoc (D113, D119): simulated coverage of the nominal 95% PPI++ intervals at the gold sizes held, in four populations and under overdispersion, with a judge-free exact test of the margins
 	python3 scripts/ppi_coverage_posthoc.py
 
