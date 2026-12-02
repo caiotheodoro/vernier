@@ -5597,7 +5597,7 @@ Written by the ninth integration on `hillclimb/w9-integrated-vernier`, after D17
 
 ---
 
-## D178 — The registered-boundary gate gains rule 23 for the read graph, written after the `read-heldout` family had been read, so that family is in-sample from here; no prose rule is changed; a second pair of held-out lists is committed before any run and most of the sentences still pass (2026-12-02 UTC)
+## D180 — The registered-boundary gate gains rule 23 for the read graph, written after the `read-heldout` family had been read, so that family is in-sample from here; no prose rule is changed; a second pair of held-out lists is committed before any run and most of the sentences still pass (2026-12-02 UTC)
 
 Written on `hillclimb/w10/vernier-boundary-heldout-survivor-research`, cut from `hillclimb/w9-integrated-vernier` (`d649a6c`). No earlier entry is edited. Post hoc tooling; no number of the paper, the card or a registered record is involved, and no frozen file, registered record, registered section or lock file is touched. The ninth wave's verifier listed, as not blocking, the 44 fuzz survivors held by no gate: 32 `prose-heldout` and 12 `read-heldout` (`docs/REGISTERED-BOUNDARY-FUZZ.json` at `d649a6c`).
 

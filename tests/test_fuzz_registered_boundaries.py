@@ -326,7 +326,7 @@ def test_the_makefile_runs_the_fuzzer_and_validate_does_not() -> None:
     assert "check-registered-boundaries" in validate
 
 
-# --- D178: the second held-out lists, and the first read list's standing ---------------------------
+# --- D180: the second held-out lists, and the first read list's standing ---------------------------
 
 def _git(*args: str) -> str:
     return subprocess.run(["git", "-C", str(_ROOT), *args], capture_output=True, text=True, check=True).stdout
@@ -361,7 +361,7 @@ def test_the_report_says_what_each_heldout_family_is_and_which_gate_the_second_l
     heldout = report["heldout"]
     assert heldout["lists"] == fuzz.HELDOUT_2 and heldout["lists_sha256"] == _sha(fuzz.HELDOUT_2)
     assert set(heldout["status"]) == {"prose-heldout", "read-heldout", "prose-heldout-2", "read-heldout-2"} == set(fuzz.HELDOUT_STATUS)
-    assert heldout["status"]["read-heldout"].startswith("in-sample since D178")
+    assert heldout["status"]["read-heldout"].startswith("in-sample since D180")
     assert all(heldout["status"][f].startswith("held out") for f in ("prose-heldout", "prose-heldout-2", "read-heldout-2"))
     page = (_ROOT / fuzz.REPORT_MD).read_text()
     for family, status in heldout["status"].items():

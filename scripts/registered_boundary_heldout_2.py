@@ -1,4 +1,4 @@
-"""The second held-out lists of the registered-boundary fuzzer (D178). Data, not code.
+"""The second held-out lists of the registered-boundary fuzzer (D180). Data, not code.
 
 Written once, after `scripts/check_registered_boundaries.py` gained rule 23 and before any line
 here was run against it, and committed on its own so that the commit orders the two: the gate's

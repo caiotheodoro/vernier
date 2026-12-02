@@ -123,7 +123,7 @@ from the `prose-heldout` family, whose sentences this gate is not tuned on:
     them up to a colon or a dash; `if`, `whether`, `unless`, `until` and `before` still hedge
     the whole clause. A negation before an inverted form (rule 17) reaches as far as a modal.
 
-Added by D178, after the `read-heldout` family of the fuzz report (18 ways of computing a
+Added by D180, after the `read-heldout` family of the fuzz report (18 ways of computing a
 post-hoc file's name, of which rules 1 to 22 refused 6) had been read. That family was the
 measurement of what the read graph misses; this rule was written knowing it, so its count
 under this rule is in-sample and a new family, `read-heldout-2`, takes its place. No prose rule
@@ -498,7 +498,7 @@ SPACE_PROVENANCE: dict[str, str] = {
 FUZZ_REPORTS: tuple[str, ...] = (
     "docs/REGISTERED-BOUNDARY-FUZZ.json", "docs/REGISTERED-BOUNDARY-FUZZ.md",
     "docs/REGISTERED-BOUNDARY-FUZZ-BASELINE.json", "docs/REGISTERED-BOUNDARY-FUZZ-BASELINE.md",
-    # D178: the same mutants under the gate as it stood before rule 23.
+    # D180: the same mutants under the gate as it stood before rule 23.
     "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json", "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.md",
 )
 PROSE_UNREAD: frozenset[str] = frozenset({"docs/DECISIONS.md", "docs/REGISTERED-BOUNDARIES.json", "docs/REGISTERED-BOUNDARIES.md", *FUZZ_REPORTS})
@@ -588,7 +588,7 @@ _MODAL_SCOPE_END = re.compile(r":(?=\s)|\s--\s|\s?[\u2013\u2014]\s?")
 _MIN_HALF = 3
 
 
-# --- D178 -------------------------------------------------------------------------------------
+# --- D180 -------------------------------------------------------------------------------------
 @dataclass(frozen=True)
 class Listing:
     """Rule 23: one place where a source on a registered verdict's path lists a directory."""

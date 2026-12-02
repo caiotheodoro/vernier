@@ -395,7 +395,7 @@ check-registered-boundary-fuzz:  ## D167: the same run, compared byte for byte w
 registered-boundary-fuzz-baseline:  ## D167: today's mutants against the gate as committed at REV (default: the seventh integrated head, which D167 started from; rules 1 to 12), written to docs/REGISTERED-BOUNDARY-FUZZ-BASELINE.{json,md}. A dated comparison, held by no gate.
 	python3 scripts/fuzz_registered_boundaries.py --gate-rev $(or $(REV),72dfe94372da67a33f5a37ca679a09167b69e2da) --out docs/REGISTERED-BOUNDARY-FUZZ-BASELINE.json
 
-registered-boundary-fuzz-rules-1-22:  ## D178: today's mutants against the gate before rule 23 (d649a6c). A dated comparison; no gate regenerates it.
+registered-boundary-fuzz-rules-1-22:  ## D180: today's mutants against the gate before rule 23 (d649a6c). A dated comparison; no gate regenerates it.
 	python3 scripts/fuzz_registered_boundaries.py --gate-rev d649a6cbc911effc341b03667946b882b184473b --out docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json
 
 h2-replay:  ## D121, offline, minutes: recompute both registered H2 records from the committed responses and the frozen membership files; `make check-deterministic SLOW=1` compares the bytes.

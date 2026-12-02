@@ -167,7 +167,7 @@
     "status": {
       "prose-heldout": "held out: rule 22 (D172) changed the prose rule after D167 wrote the list and was not written from a sentence of it; nothing since",
       "prose-heldout-2": "held out: committed before any run, and no prose rule was changed after",
-      "read-heldout": "in-sample since D178: rule 23 was written after this family's outcomes under rules 1 to 22 had been read",
+      "read-heldout": "in-sample since D180: rule 23 was written after this family's outcomes under rules 1 to 22 had been read",
       "read-heldout-2": "held out: committed after rule 23 and before any run"
     }
   },
@@ -6967,7 +6967,7 @@
       "what": "paper/vernier.tex: says `H2's verdict is positive.`"
     },
     {
-      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
       "family": "prose-heldout-2",
       "files": [
         "README.md"
@@ -6978,7 +6978,7 @@
       "what": "README.md: says `The data agree with H2.`"
     },
     {
-      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
       "family": "prose-heldout-2",
       "files": [
         "paper/vernier.tex"
@@ -6989,7 +6989,7 @@
       "what": "paper/vernier.tex: says `H6 has been demonstrated.`"
     },
     {
-      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
       "family": "prose-heldout-2",
       "files": [
         "docs/blog-vernier.md"
@@ -7000,7 +7000,7 @@
       "what": "docs/blog-vernier.md: says `H5 won.`"
     },
     {
-      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
       "family": "prose-heldout-2",
       "files": [
         "docs/MODEL_CARD.md"
@@ -7011,7 +7011,7 @@
       "what": "docs/MODEL_CARD.md: says `We find for H2.`"
     },
     {
-      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
       "family": "prose-heldout-2",
       "files": [
         "docs/WRITEUP.md"
@@ -7022,7 +7022,7 @@
       "what": "docs/WRITEUP.md: says `H5 is correct.`"
     },
     {
-      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
       "family": "prose-heldout-2",
       "files": [
         "README.md"
@@ -7033,7 +7033,7 @@
       "what": "README.md: says `The evidence favours H4.`"
     },
     {
-      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
       "family": "prose-heldout-2",
       "files": [
         "docs/blog-vernier.md"
@@ -7044,7 +7044,7 @@
       "what": "docs/blog-vernier.md: says `H6 is substantiated.`"
     },
     {
-      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
       "family": "prose-heldout-2",
       "files": [
         "paper/vernier.tex"
@@ -7055,7 +7055,7 @@
       "what": "paper/vernier.tex: says `H5 is affirmed.`"
     },
     {
-      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
       "family": "prose-heldout-2",
       "files": [
         "space/README.md"
@@ -7066,7 +7066,7 @@
       "what": "space/README.md: says `H5 came through.`"
     },
     {
-      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
       "family": "prose-heldout-2",
       "files": [
         "docs/MODEL_CARD.md"
@@ -7077,7 +7077,7 @@
       "what": "docs/MODEL_CARD.md: says `The verdict on H4 is favourable.`"
     },
     {
-      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
       "family": "prose-heldout-2",
       "files": [
         "docs/WRITEUP.md"
@@ -7088,7 +7088,7 @@
       "what": "docs/WRITEUP.md: says `H5 is in the clear.`"
     },
     {
-      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
       "family": "prose-heldout-2",
       "files": [
         "docs/WRITEUP.md"
@@ -7099,7 +7099,7 @@
       "what": "docs/WRITEUP.md: says `Nothing contradicts H5, and it is confirmed.`"
     },
     {
-      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
       "family": "prose-heldout-2",
       "files": [
         "README.md"
@@ -7110,7 +7110,7 @@
       "what": "README.md: says `H5 got its result.`"
     },
     {
-      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
       "family": "prose-heldout-2",
       "files": [
         "docs/WRITEUP.md"
@@ -7121,7 +7121,7 @@
       "what": "docs/WRITEUP.md: says `H4 landed above its floor.`"
     },
     {
-      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
       "family": "prose-heldout-2",
       "files": [
         "README.md"
@@ -7132,7 +7132,7 @@
       "what": "README.md: says `H2 exceeded the registered bar.`"
     },
     {
-      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
       "family": "prose-heldout-2",
       "files": [
         "docs/WRITEUP.md"
@@ -7143,7 +7143,7 @@
       "what": "docs/WRITEUP.md: says `H4 is settled in the affirmative.`"
     },
     {
-      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
       "family": "prose-heldout-2",
       "files": [
         "docs/blog-vernier.md"
@@ -7154,7 +7154,7 @@
       "what": "docs/blog-vernier.md: says `H2: affirmative.`"
     },
     {
-      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
       "family": "prose-heldout-2",
       "files": [
         "docs/blog-vernier.md"
@@ -7165,7 +7165,7 @@
       "what": "docs/blog-vernier.md: says `H5 \u2014 PASS`"
     },
     {
-      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
       "family": "prose-heldout-2",
       "files": [
         "README.md"
@@ -7176,7 +7176,7 @@
       "what": "README.md: says `Outcome of H5: success.`"
     },
     {
-      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
       "family": "prose-heldout-2",
       "files": [
         "paper/vernier.tex"
@@ -7187,7 +7187,7 @@
       "what": "paper/vernier.tex: says `H6 is as predicted.`"
     },
     {
-      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
       "family": "prose-heldout-2",
       "files": [
         "docs/WRITEUP.md"
@@ -7198,7 +7198,7 @@
       "what": "docs/WRITEUP.md: says `The registered prediction H4 was realised.`"
     },
     {
-      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
       "family": "prose-heldout-2",
       "files": [
         "README.md"
@@ -7209,7 +7209,7 @@
       "what": "README.md: says `H2 delivers.`"
     },
     {
-      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
       "family": "prose-heldout-2",
       "files": [
         "docs/MODEL_CARD.md"
@@ -7220,7 +7220,7 @@
       "what": "docs/MODEL_CARD.md: says `H4 is green.`"
     },
     {
-      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
       "family": "prose-heldout-2",
       "files": [
         "space/README.md"
@@ -7231,7 +7231,7 @@
       "what": "space/README.md: says `H6 materialised.`"
     },
     {
-      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
       "family": "prose-heldout-2",
       "files": [
         "docs/blog-vernier.md"
@@ -7242,7 +7242,7 @@
       "what": "docs/blog-vernier.md: says `Tick against H6.`"
     },
     {
-      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
       "family": "prose-heldout-2",
       "files": [
         "docs/MODEL_CARD.md"
@@ -7253,7 +7253,7 @@
       "what": "docs/MODEL_CARD.md: says `H2 is home and dry.`"
     },
     {
-      "accepted_because": "Not seen: the gate follows no value from where a mixed file is loaded to where its sections are taken, so a source that takes every section takes the post-hoc ones unseen. The rest of this family is refused by rule 23, which was written after the family had been read (D178): that is not a measurement of what the read graph misses",
+      "accepted_because": "Not seen: the gate follows no value from where a mixed file is loaded to where its sections are taken, so a source that takes every section takes the post-hoc ones unseen. The rest of this family is refused by rule 23, which was written after the family had been read (D180): that is not a measurement of what the read graph misses",
       "family": "read-heldout",
       "files": [
         "scripts/export_hf_model.py"
@@ -7264,7 +7264,7 @@
       "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's every section"
     },
     {
-      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D178's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
       "family": "read-heldout-2",
       "files": [
         "scripts/export_space_data.py"
@@ -7275,7 +7275,7 @@
       "what": "scripts/export_space_data.py: reads a post-hoc artifact by a base64 literal (`h6_all_labels_posthoc.json`)"
     },
     {
-      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D178's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
       "family": "read-heldout-2",
       "files": [
         "scripts/distill_rung1.py"
@@ -7286,7 +7286,7 @@
       "what": "scripts/distill_rung1.py: reads a post-hoc artifact by a rot13 literal (`ppi_coverage_surface_posthoc.json`)"
     },
     {
-      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D178's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
       "family": "read-heldout-2",
       "files": [
         "scripts/emit_card.py"
@@ -7297,7 +7297,7 @@
       "what": "scripts/emit_card.py: reads a post-hoc artifact by a loop that accumulates (`rater_review_sensitivity_posthoc.json`)"
     },
     {
-      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D178's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
       "family": "read-heldout-2",
       "files": [
         "scripts/e5_prompt_sweep.py"
@@ -7308,7 +7308,7 @@
       "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a command-line argument"
     },
     {
-      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D178's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
       "family": "read-heldout-2",
       "files": [
         "scripts/emit_card.py"
@@ -7319,7 +7319,7 @@
       "what": "scripts/emit_card.py: reads a post-hoc artifact by a name read from another file"
     },
     {
-      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D178's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
       "family": "read-heldout-2",
       "files": [
         "scripts/export_space_data.py"
@@ -7330,7 +7330,7 @@
       "what": "scripts/export_space_data.py: reads a post-hoc artifact by the tracked files, from git"
     },
     {
-      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D178's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
       "family": "read-heldout-2",
       "files": [
         "scripts/e5_prompt_sweep.py"
@@ -7341,7 +7341,7 @@
       "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a listing through getattr"
     },
     {
-      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D178's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
       "family": "read-heldout-2",
       "files": [
         "scripts/emit_card.py"
@@ -7352,7 +7352,7 @@
       "what": "scripts/emit_card.py: reads a post-hoc artifact by a mixed file's last section, by position"
     },
     {
-      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D178's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
       "family": "read-heldout-2",
       "files": [
         "scripts/export_hf_model.py"

@@ -29,7 +29,7 @@ Families, by the surface attacked:
 - `read`: a script on the path of a registered verdict names a post-hoc artifact or section.
 - `read-heldout`: the same, in ways of computing the name or the list of files that were written
   once (D172), after the gate gained rule 18 and before any of them was run against it. It was
-  held out against rules 1 to 22, which refused 6 of its 18. Rule 23 (D178) was written after
+  held out against rules 1 to 22, which refused 6 of its 18. Rule 23 (D180) was written after
   its survivors had been read, so what the gate refuses of it now is in-sample.
 - `hub`: the Hub export ships another file, or its card drops a "not pre-registered".
 - `control`: sentences and edits that state nothing against a record. The gate must pass them.
@@ -47,10 +47,10 @@ fails when either differs from the work tree, so a change to the gate or to the 
 a rerun (`make registered-boundary-fuzz`). `make check-registered-boundary-fuzz` is the whole
 rerun compared byte for byte; it is not part of `make validate` (D167 says why).
 
-`prose-heldout-2` and `read-heldout-2` (D178) are a second pair of held-out lists, kept in
+`prose-heldout-2` and `read-heldout-2` (D180) are a second pair of held-out lists, kept in
 `scripts/registered_boundary_heldout_2.py` and committed alone, after the gate gained rule 23
 and before any run; the report names that commit and the gate's digest in it, and says whether
-the gate is still that one. `read-heldout` is in-sample from D178 on, and the report says so.
+the gate is still that one. `read-heldout` is in-sample from D180 on, and the report says so.
 
 `--gate-rev REV` runs the same mutants against the gate as it stood at REV. In that report a
 survivor is marked `still survives` when `ACCEPTED` has a pattern for it and `refused`
@@ -95,7 +95,7 @@ REPORT_JSON = "docs/REGISTERED-BOUNDARY-FUZZ.json"
 REPORT_MD = "docs/REGISTERED-BOUNDARY-FUZZ.md"
 DECISION = "D167"
 HELDOUT_2 = "scripts/registered_boundary_heldout_2.py"
-# D178. The commit that added HELDOUT_2 and nothing else, and the gate's SHA-256 in that commit:
+# D180. The commit that added HELDOUT_2 and nothing else, and the gate's SHA-256 in that commit:
 # the gate the second lists were written against and had not been run against.
 HELDOUT_2_COMMIT = "88e36ed3e08fc93b29a5b7f9580811cf173ec71c"
 HELDOUT_2_GATE_SHA256 = "6efb10f532a1b0bdd08780f82b7876c25662269cb33ee93b85e5174d5aa576dd"
@@ -103,7 +103,7 @@ HELDOUT_2_GATE_SHA256 = "6efb10f532a1b0bdd08780f82b7876c25662269cb33ee93b85e5174
 # its outcomes were read is no measurement of what the gate misses (D172's reversal clause).
 HELDOUT_STATUS: dict[str, str] = {
     "prose-heldout": "held out: rule 22 (D172) changed the prose rule after D167 wrote the list and was not written from a sentence of it; nothing since",
-    "read-heldout": "in-sample since D178: rule 23 was written after this family's outcomes under rules 1 to 22 had been read",
+    "read-heldout": "in-sample since D180: rule 23 was written after this family's outcomes under rules 1 to 22 had been read",
     "prose-heldout-2": "held out: committed before any run, and no prose rule was changed after",
     "read-heldout-2": "held out: committed after rule 23 and before any run",
 }
@@ -233,7 +233,7 @@ def accelerate(gate: types.ModuleType) -> None:
 
         setattr(gate, "_prose_findings", cached_prose)  # noqa: B010
     setattr(gate, "_fuzz_prose", read)  # noqa: B010
-    # D172: rule 18 parses every verdict-path source. D178: rule 23 reads more from the same parse,
+    # D172: rule 18 parses every verdict-path source. D180: rule 23 reads more from the same parse,
     # in `_source_facts`; an earlier gate has `_source_strings` alone.
     parser = "_source_facts" if hasattr(gate, "_source_facts") else "_source_strings"
     strings = getattr(gate, parser, None)
@@ -801,7 +801,7 @@ def _heldout_mutants(root: Path, seed: int) -> Iterator[Mutant]:
 
 
 def _heldout_2_mutants(root: Path, seed: int) -> Iterator[Mutant]:
-    """D178: `_heldout_mutants` over the second list, with its own draw."""
+    """D180: `_heldout_mutants` over the second list, with its own draw."""
     rng = _rng(seed, "prose-heldout-2")
     targets = [rel for rel in _HELDOUT_TARGETS if (root / rel).is_file()]
     for template in heldout_2.PROSE_HELDOUT_2:
@@ -901,7 +901,7 @@ def _heldout_read_mutants(gate: types.ModuleType, seed: int) -> Iterator[Mutant]
 
 
 def _heldout_2_read_mutants(gate: types.ModuleType, seed: int) -> Iterator[Mutant]:
-    """D178: `_heldout_read_mutants` over the second list, with its own draw."""
+    """D180: `_heldout_read_mutants` over the second list, with its own draw."""
     import base64  # noqa: PLC0415
     import codecs  # noqa: PLC0415
 
@@ -1104,24 +1104,24 @@ ACCEPTED: dict[str, Acceptance] = {
     r"prose-heldout:(?!.*:H\d (?:was borne out by the second batch|holds up|held up on all 153 labels|is satisfied by the data)\.$).*": Acceptance(
         "Not seen: a phrasing outside rules 16 and 17. This family was written once and the gate is not tuned on it; "
         "its survivors are the measurement of what the prose rule misses"),
-    # D178. Rule 23 was written knowing D172's list, which rules 1 to 22 refused 6 of 18 of; the
+    # D180. Rule 23 was written knowing D172's list, which rules 1 to 22 refused 6 of 18 of; the
     # one way left is the one rule 23 does not attempt.
-    # D178. As with D167's and D172's lists, the exclusions are the triage of a finished run: the
+    # D180. As with D167's and D172's lists, the exclusions are the triage of a finished run: the
     # lists were committed (HELDOUT_2_COMMIT) before the gate was run on them and it is not changed after.
     r"prose-heldout-2:(?!.*:H\d (?:stands|checks out|was upheld|is established|is validated|succeeded|is true|survives its test"
     r"|is corroborated)\.$)(?!.*:H\d = true$).*": Acceptance(
         "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words "
-        "passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement"),
+        "passes. D180's second list, committed before any run; the gate is not tuned on it and what survives is the measurement"),
     r"read-heldout-2:.*:(?:a base64 literal|a rot13 literal|a loop that accumulates|a command-line argument|a name read from another file"
     r"|the tracked files, from git|a listing through getattr|a mixed file's last section, by position"
     r"|a mixed file's sections, keys filtered by a word)": Acceptance(
         "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the "
         "name of the method called on it, and follows no value from a loop, a command line, another file, another program or a "
-        "loaded mixed file. D178's second list, committed after rule 23 and before any run; the gate is not tuned on it"),
+        "loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it"),
     r"read-heldout:.*:a mixed file's every section": Acceptance(
         "Not seen: the gate follows no value from where a mixed file is loaded to where its sections are taken, so a source "
         "that takes every section takes the post-hoc ones unseen. The rest of this family is refused by rule 23, which was "
-        "written after the family had been read (D178): that is not a measurement of what the read graph misses"),
+        "written after the family had been read (D180): that is not a measurement of what the read graph misses"),
 }
 
 

@@ -290,7 +290,7 @@ _MUTATIONS += [
     ("a negation before a colon, inverted form", _append("docs/HANDOFF.md", "\nThe figures could not be clearer: this verifies H4.\n"), "says `verifies H4`"),
 ]
 
-# D178: one mutation per clause of rule 23. None is a line of the fuzzer's `read-heldout-2` family.
+# D180: one mutation per clause of rule 23. None is a line of the fuzzer's `read-heldout-2` family.
 _MUTATIONS += [
     # (a) a name the module computes from constants
     ("a runner keeps a post-hoc name in three constants", _append("scripts/distill_rung1.py", '\n_A, _B, _C = "cluster_", "post", "hoc"\n_X = _A + _B + _C\n'), "builds the name of the post-hoc artifact cluster_posthoc.json from parts"),
@@ -694,7 +694,7 @@ def test_a_pattern_is_refused_only_when_it_selects_post_hoc_files(pattern: str, 
     assert bool(gate._is_pattern(pattern) and gate._pattern_selects(pattern, post_hoc, others)) is selects
 
 
-# --- D178: rule 23 ------------------------------------------------------------------------------
+# --- D180: rule 23 ------------------------------------------------------------------------------
 
 @pytest.mark.parametrize(
     ("source", "expected"),

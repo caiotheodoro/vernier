@@ -43,7 +43,7 @@ the gate's recall on phrasings or constructions nobody tuned it on, as far as on
 
 - `prose-heldout`: 4 of 36 refused. Held out: rule 22 (D172) changed the prose rule after D167 wrote the list and was not written from a sentence of it; nothing since.
 - `prose-heldout-2`: 10 of 36 refused. Held out: committed before any run, and no prose rule was changed after.
-- `read-heldout`: 6 of 18 refused. In-sample since D178: rule 23 was written after this family's outcomes under rules 1 to 22 had been read.
+- `read-heldout`: 6 of 18 refused. In-sample since D180: rule 23 was written after this family's outcomes under rules 1 to 22 had been read.
 - `read-heldout-2`: 9 of 28 refused. Held out: committed after rule 23 and before any run.
 - `prose-heldout`, split by phrasing: 0 of its sentences end in words a sentence of the tuned `prose` family ends in (0 refused); of the other 36, 4 are refused.
 - `prose-heldout-2`, split by phrasing: 7 of its sentences end in words a sentence of the tuned `prose` family ends in (7 refused); of the other 29, 3 are refused.
