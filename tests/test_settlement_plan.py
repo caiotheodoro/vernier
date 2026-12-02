@@ -17,7 +17,19 @@ sys.path.insert(0, str(_REPO / "scripts"))
 
 import evidence_archive as ea  # noqa: E402
 import settlement_plan as sp  # noqa: E402
-from tests.test_evidence_archive import RUN_A, RUN_B, _findings, _git, _manifest, _second_report, repo  # noqa: E402, F401
+# `_no_branch_from_the_workflow` is the archive tests' autouse fixture and has to be in this module to be used here:
+# rule 11 of the archive reads $GITHUB_REF_NAME, and on a run for an integrated branch the small repositories below
+# were read as that integration's tree and refused for the waves they do not hold (run 46926212125 on fa268b7).
+from tests.test_evidence_archive import (  # noqa: E402, F401
+    RUN_A,
+    RUN_B,
+    _findings,
+    _git,
+    _manifest,
+    _no_branch_from_the_workflow,
+    _second_report,
+    repo,
+)
 
 
 def _plan(*items: dict[str, Any], wave: int = 1) -> dict[str, Any]:
