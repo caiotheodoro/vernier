@@ -62,3 +62,16 @@ def test_a_judge_positive_the_rater_scored_negative_is_not_called_a_hallucinatio
 def test_the_paper_states_no_interval_between_the_two_releases() -> None:
     """ "A year apart" had no committed source; the upstream findings date both in late 2025."""
     assert "a year apart" not in _prose()
+
+
+def test_no_sentence_says_the_file_before_a_file_is_named() -> None:
+    """The second read (docs/PAPER-READ.md, N1): "the file holds N such tests" stood twelve printed lines before
+    the paragraph named any file. The sentence now says which file it means, and the paragraph
+    still names it."""
+    prose = _prose()
+    start = prose.index("The two judges are not two independent readings")
+    paragraph = prose[start : prose.index("The directional skew is not uniform", start)]
+    assert "the result file behind them holds \\vernierDepNTests{} such tests" in paragraph
+    named = paragraph.index("\\path{data/judge_error_dependence_posthoc.json}")
+    for m in re.finditer(r"\bthe file\b", paragraph):
+        assert m.start() > named, paragraph[m.start() - 60 : m.start() + 40]
