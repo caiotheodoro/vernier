@@ -320,6 +320,59 @@ def _render_containment(containing: dict[str, Any], heads: list[dict[str, Any]])
     return lines
 
 
+def _render_previous_close(block: dict[str, Any], observed_at: str) -> list[str]:
+    """The account `scripts/ci_record_close.py` derives of the head the close before this one left."""
+    lines = ["", "## The head the previous close left", ""]
+    record = block.get("record")
+    if not record:
+        return [*lines, f"Not derived: {block['why']}.", ""]
+    first = (
+        f"The record this one replaces was taken for `{record['branch']}` at `{str(record['head_sha'])[:12]}` "
+        f"(observed {record['observed_at']}; its newest run then stood at `{record['state']}`, run {record['run_id']})."
+    )
+    if not block.get("commits"):
+        return [*lines, first, f"Nothing further is recorded here: {block['why']}.", ""]
+    left = str(block["left_head"])[:12]
+    in_replaced = block["runs_in_replaced_record"]
+    lines += [
+        first,
+        f"After that head, {len(block['commits'])} commit(s) changed nothing but that record, the handoff's status block and the paper",
+        f"stamp's revision line: {', '.join(f'`{str(c)[:12]}`' for c in block['commits'])}. The last, `{left}`, committed",
+        f"{block['left_head_committed_at']}, is the head that close left. "
+        + (f"The replaced record lists run(s) {', '.join(in_replaced)} of it." if in_replaced else "The replaced record lists no run of it: it was written before that commit existed."),
+        "",
+    ]
+    if block["answer"] == "listed":
+        lines += [
+            f"This record, observed {observed_at}, lists the following of `{left}`. It is written here after the fact, by the",
+            "close that came next, and not when the run ended: compare the two dates.",
+            "",
+            "| Run | Listed under | Event | Attempt | Status | Conclusion | Created |",
+            "|---|---|---|---|---|---|---|",
+        ]
+        for run in block["runs"]:
+            lines.append(
+                f"| [{run['id']}]({run['url']}) | {run['listed_under']} | {_cell(run['event'])} | {_cell(run['attempt'])} | "
+                f"{_cell(run['status'])} | {_cell(run['conclusion'])} | {_cell(run['created_at'])} |"
+            )
+        lines.append("")
+        for run in block["runs"]:
+            if run["jobs"] is None:
+                lines.append(f"- run {run['id']}: its jobs are not in this record")
+            for job in run["jobs"] or []:
+                lines.append(f"- run {run['id']}, job `{job['name']}`: {_cell(job['conclusion'])}")
+        lines.append("")
+    elif block["answer"] == "no run on GitHub":
+        lines += [f"When this record was taken ({observed_at}), GitHub listed no run of the workflow on `{left}`.", ""]
+    else:
+        lines += [
+            f"**Not listed.** No run of `{left}` is among the runs this record, observed {observed_at}, lists, so nothing here says how",
+            "that head's run ended. The close was told to go on without it.",
+            "",
+        ]
+    return lines
+
+
 def _cell(value: object) -> str:
     return "—" if value is None else f"`{value}`"
 
@@ -388,6 +441,9 @@ def render(snapshot: dict[str, Any]) -> str:
             ]
     if "remote_heads" in snapshot:
         lines += _render_heads(snapshot["remote_heads"])
+    if snapshot.get("previous_close"):
+        # Optional key, written by scripts/ci_record_close.py: a snapshot without it renders as it always did.
+        lines += _render_previous_close(snapshot["previous_close"], str(snapshot["observed_at"]))
     return "\n".join(lines).rstrip("\n") + "\n"
 
 

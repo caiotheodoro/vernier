@@ -410,6 +410,14 @@ ci-record-close:  ## NETWORK, read-only, and two local commits; pushes nothing. 
 check-ci-record-close:  ## Offline, strict, NOT in validate: the record names a head with a green run in every job, no merge lies between that head and HEAD, and the tree at HEAD is that head's apart from the record, the handoff's status block and the paper stamp's revision line. Fails on a stale record even when the handoff says it is stale. The gate for a final head; the first push of an integrated head cannot pass it (D139, D140).
 	python3 scripts/ci_record_close.py --check
 
+.PHONY: evidence-archive-settle ci-record-previous-close
+
+ci-record-previous-close:  ## Offline: which commit the close before this one left as the head (the commits after the recorded head that changed the record alone), and whether the committed record lists a run of it. The next `make ci-record-close` must find that run in its retake and writes how it ended under `previous_close`, with the date the head was committed and the date it was observed, or refuses; `make check-ci-record-close` rederives the account and fails when it was edited or is absent.
+	python3 scripts/ci_record_close.py --previous-close
+
+evidence-archive-settle:  ## Offline: record every pairing of scripts/settlement_plans/wave-$(WAVE).json (or PLAN=<file>), or none. `make evidence-archive-settle WAVE=8`, after evidence-archive-close: an item names a report of the wave by its role, quotes it, and names a run id or the wave's other report with a quotation; the whole plan is held to the archive's rules before anything is written, and what is already recorded is skipped. Each pairing keeps the commit and time it was recorded at.
+	python3 scripts/settlement_plan.py --plan $(or $(PLAN),scripts/settlement_plans/wave-$(WAVE).json)
+
 ci-record-close-plan:  ## Offline: where the run record stands for this head, and what ci-record-close would observe and commit.
 	python3 scripts/ci_record_close.py
 
