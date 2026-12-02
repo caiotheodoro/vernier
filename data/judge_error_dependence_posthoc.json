@@ -1057,5 +1057,372 @@
       "n_families_in_which_the_quoted_hand_test_is_below_alpha": 0,
       "n_tests_below_alpha_in_every_family_they_are_in": 2
     }
+  },
+  "sidedness_sensitivity": {
+    "decision": "D178",
+    "status": "post_hoc",
+    "scope": "added to the D158 file by a third hostile reading, of the side of the tests D162 and D171 corrected; no field outside this block changed",
+    "how_the_side_was_chosen": "D158 computed the upper tail after the counts were known; no side was registered. The two two-sided readings here were written down after every p-value was known too.",
+    "two_sided_p": {
+      "doubled": "twice the smaller tail of the exact null distribution, capped at one",
+      "point_probability": "probability of every shared count no more likely than the observed one, as Fisher's exact test takes it"
+    },
+    "tests_with_the_observed_count_in_the_lower_tail": [],
+    "raw_p": {
+      "doubled": {
+        "hand_ge1.overcalls_given_rater_negative": 0.2259205326,
+        "hand_ge1.errors_given_rater_label": 0.2259205326,
+        "hand_ge1.overcalls_given_rater_negative_and_corpus": 0.2988311688,
+        "hand_ge1.errors_given_rater_label_and_corpus": 0.2988311688,
+        "manipulation.overcalls_given_rater_negative": 0.04502295998,
+        "manipulation.errors_given_rater_label": 0.0005870301117,
+        "manipulation.overcalls_given_rater_negative_and_corpus": 0.03526776254,
+        "manipulation.errors_given_rater_label_and_corpus": 0.0001751752679
+      },
+      "point_probability": {
+        "hand_ge1.overcalls_given_rater_negative": 0.150145621,
+        "hand_ge1.errors_given_rater_label": 0.150145621,
+        "hand_ge1.overcalls_given_rater_negative_and_corpus": 0.1698701299,
+        "hand_ge1.errors_given_rater_label_and_corpus": 0.1698701299,
+        "manipulation.overcalls_given_rater_negative": 0.03487160473,
+        "manipulation.errors_given_rater_label": 0.0002935150558,
+        "manipulation.overcalls_given_rater_negative_and_corpus": 0.0201767929,
+        "manipulation.errors_given_rater_label_and_corpus": 8.758763397e-05
+      }
+    },
+    "families": {
+      "all_tests_both_tasks": {
+        "n_tests": 8,
+        "one_sided": {
+          "quoted_manipulation_test_holm_p": 0.1058032876,
+          "below_alpha_after_holm": [
+            "manipulation.errors_given_rater_label",
+            "manipulation.errors_given_rater_label_and_corpus"
+          ]
+        },
+        "doubled": {
+          "quoted_manipulation_test_holm_p": 0.2116065752,
+          "below_alpha_after_holm": [
+            "manipulation.errors_given_rater_label",
+            "manipulation.errors_given_rater_label_and_corpus"
+          ]
+        },
+        "point_probability": {
+          "quoted_manipulation_test_holm_p": 0.1210607574,
+          "below_alpha_after_holm": [
+            "manipulation.errors_given_rater_label",
+            "manipulation.errors_given_rater_label_and_corpus"
+          ]
+        }
+      },
+      "distinct_tests_both_tasks": {
+        "n_tests": 6,
+        "one_sided": {
+          "quoted_manipulation_test_holm_p": 0.07053552508,
+          "below_alpha_after_holm": [
+            "manipulation.errors_given_rater_label",
+            "manipulation.errors_given_rater_label_and_corpus"
+          ]
+        },
+        "doubled": {
+          "quoted_manipulation_test_holm_p": 0.1410710502,
+          "below_alpha_after_holm": [
+            "manipulation.errors_given_rater_label",
+            "manipulation.errors_given_rater_label_and_corpus"
+          ]
+        },
+        "point_probability": {
+          "quoted_manipulation_test_holm_p": 0.08070717162,
+          "below_alpha_after_holm": [
+            "manipulation.errors_given_rater_label",
+            "manipulation.errors_given_rater_label_and_corpus"
+          ]
+        }
+      },
+      "overcall_tests_both_tasks": {
+        "n_tests": 4,
+        "one_sided": {
+          "quoted_manipulation_test_holm_p": 0.07053552508,
+          "below_alpha_after_holm": []
+        },
+        "doubled": {
+          "quoted_manipulation_test_holm_p": 0.1410710502,
+          "below_alpha_after_holm": []
+        },
+        "point_probability": {
+          "quoted_manipulation_test_holm_p": 0.08070717162,
+          "below_alpha_after_holm": []
+        }
+      },
+      "tests_of_manipulation": {
+        "n_tests": 4,
+        "one_sided": {
+          "quoted_manipulation_test_holm_p": 0.03526776254,
+          "below_alpha_after_holm": [
+            "manipulation.errors_given_rater_label",
+            "manipulation.errors_given_rater_label_and_corpus",
+            "manipulation.overcalls_given_rater_negative",
+            "manipulation.overcalls_given_rater_negative_and_corpus"
+          ]
+        },
+        "doubled": {
+          "quoted_manipulation_test_holm_p": 0.07053552508,
+          "below_alpha_after_holm": [
+            "manipulation.errors_given_rater_label",
+            "manipulation.errors_given_rater_label_and_corpus"
+          ]
+        },
+        "point_probability": {
+          "quoted_manipulation_test_holm_p": 0.04035358581,
+          "below_alpha_after_holm": [
+            "manipulation.errors_given_rater_label",
+            "manipulation.errors_given_rater_label_and_corpus",
+            "manipulation.overcalls_given_rater_negative",
+            "manipulation.overcalls_given_rater_negative_and_corpus"
+          ]
+        }
+      },
+      "quoted_test_both_tasks": {
+        "n_tests": 2,
+        "one_sided": {
+          "quoted_manipulation_test_holm_p": 0.03526776254,
+          "below_alpha_after_holm": [
+            "manipulation.overcalls_given_rater_negative_and_corpus"
+          ]
+        },
+        "doubled": {
+          "quoted_manipulation_test_holm_p": 0.07053552508,
+          "below_alpha_after_holm": []
+        },
+        "point_probability": {
+          "quoted_manipulation_test_holm_p": 0.04035358581,
+          "below_alpha_after_holm": [
+            "manipulation.overcalls_given_rater_negative_and_corpus"
+          ]
+        }
+      },
+      "quoted_test_alone": {
+        "n_tests": 1,
+        "one_sided": {
+          "quoted_manipulation_test_holm_p": 0.01763388127,
+          "below_alpha_after_holm": [
+            "manipulation.overcalls_given_rater_negative_and_corpus"
+          ]
+        },
+        "doubled": {
+          "quoted_manipulation_test_holm_p": 0.03526776254,
+          "below_alpha_after_holm": [
+            "manipulation.overcalls_given_rater_negative_and_corpus"
+          ]
+        },
+        "point_probability": {
+          "quoted_manipulation_test_holm_p": 0.0201767929,
+          "below_alpha_after_holm": [
+            "manipulation.overcalls_given_rater_negative_and_corpus"
+          ]
+        }
+      }
+    },
+    "summary": {
+      "n_families_with_a_correction": 5,
+      "by_side": {
+        "one_sided": {
+          "quoted_manipulation_test_raw_p": 0.01763388127,
+          "quoted_hand_test_raw_p": 0.1494155844,
+          "families_with_a_correction_in_which_the_quoted_manipulation_test_is_below_alpha": [
+            "tests_of_manipulation",
+            "quoted_test_both_tasks"
+          ],
+          "n_families_with_a_correction_in_which_it_is_below_alpha": 2,
+          "quoted_manipulation_test_holm_p_min": 0.03526776254,
+          "quoted_manipulation_test_holm_p_max": 0.1058032876,
+          "n_tests_below_alpha_in_every_family_they_are_in": 2
+        },
+        "doubled": {
+          "quoted_manipulation_test_raw_p": 0.03526776254,
+          "quoted_hand_test_raw_p": 0.2988311688,
+          "families_with_a_correction_in_which_the_quoted_manipulation_test_is_below_alpha": [],
+          "n_families_with_a_correction_in_which_it_is_below_alpha": 0,
+          "quoted_manipulation_test_holm_p_min": 0.07053552508,
+          "quoted_manipulation_test_holm_p_max": 0.2116065752,
+          "n_tests_below_alpha_in_every_family_they_are_in": 2
+        },
+        "point_probability": {
+          "quoted_manipulation_test_raw_p": 0.0201767929,
+          "quoted_hand_test_raw_p": 0.1698701299,
+          "families_with_a_correction_in_which_the_quoted_manipulation_test_is_below_alpha": [
+            "tests_of_manipulation",
+            "quoted_test_both_tasks"
+          ],
+          "n_families_with_a_correction_in_which_it_is_below_alpha": 2,
+          "quoted_manipulation_test_holm_p_min": 0.04035358581,
+          "quoted_manipulation_test_holm_p_max": 0.1210607574,
+          "n_tests_below_alpha_in_every_family_they_are_in": 2
+        }
+      },
+      "n_two_sided_readings": 2,
+      "n_two_sided_readings_in_which_the_quoted_manipulation_test_is_below_alpha_raw": 2,
+      "max_families_with_a_correction_in_which_it_is_below_alpha_two_sided": 2,
+      "quoted_manipulation_test_two_sided_raw_p_min": 0.0201767929,
+      "quoted_manipulation_test_two_sided_raw_p_max": 0.03526776254,
+      "quoted_manipulation_test_two_sided_holm_p_min": 0.04035358581,
+      "quoted_manipulation_test_two_sided_holm_p_max": 0.2116065752,
+      "min_tests_below_alpha_in_every_family_two_sided": 2
+    }
+  },
+  "gold_selection_check": {
+    "decision": "D178",
+    "status": "post_hoc",
+    "what": "for each corpus, task and model arm, the model's positive rate on the gold frames against its rate on the unlabelled frames that arm's gold-corrected estimate uses; Fisher's exact test, two-sided, in rational arithmetic",
+    "what_it_cannot_show": "that the rater's labels, or the model's errors, are distributed on the gold frames as on the unlabelled ones: no unlabelled frame has a rater label. A test that does not reject at these gold counts leaves room for a difference of several points.",
+    "cells": {
+      "egocentric-10k": {
+        "hand_ge1": {
+          "vendor": {
+            "n_gold": 63,
+            "model_positive_on_gold": 61,
+            "n_unlabelled": 9800,
+            "model_positive_on_unlabelled": 9453,
+            "rate_on_gold": 0.9682539683,
+            "rate_on_unlabelled": 0.9645918367,
+            "gold_minus_unlabelled_pp": 0.3662131519,
+            "fisher_exact_p_two_sided": 1.0
+          },
+          "open": {
+            "n_gold": 63,
+            "model_positive_on_gold": 60,
+            "n_unlabelled": 137,
+            "model_positive_on_unlabelled": 131,
+            "rate_on_gold": 0.9523809524,
+            "rate_on_unlabelled": 0.9562043796,
+            "gold_minus_unlabelled_pp": -0.3823427181,
+            "fisher_exact_p_two_sided": 1.0
+          }
+        },
+        "manipulation": {
+          "vendor": {
+            "n_gold": 63,
+            "model_positive_on_gold": 59,
+            "n_unlabelled": 9800,
+            "model_positive_on_unlabelled": 8984,
+            "rate_on_gold": 0.9365079365,
+            "rate_on_unlabelled": 0.9167346939,
+            "gold_minus_unlabelled_pp": 1.977324263,
+            "fisher_exact_p_two_sided": 0.8176825583
+          },
+          "open": {
+            "n_gold": 63,
+            "model_positive_on_gold": 57,
+            "n_unlabelled": 137,
+            "model_positive_on_unlabelled": 123,
+            "rate_on_gold": 0.9047619048,
+            "rate_on_unlabelled": 0.897810219,
+            "gold_minus_unlabelled_pp": 0.6951685784,
+            "fisher_exact_p_two_sided": 1.0
+          }
+        }
+      },
+      "epic-kitchens-100": {
+        "hand_ge1": {
+          "vendor": {
+            "n_gold": 60,
+            "model_positive_on_gold": 54,
+            "n_unlabelled": 9800,
+            "model_positive_on_unlabelled": 8854,
+            "rate_on_gold": 0.9,
+            "rate_on_unlabelled": 0.9034693878,
+            "gold_minus_unlabelled_pp": -0.3469387755,
+            "fisher_exact_p_two_sided": 0.8274967863
+          },
+          "open": {
+            "n_gold": 60,
+            "model_positive_on_gold": 54,
+            "n_unlabelled": 140,
+            "model_positive_on_unlabelled": 130,
+            "rate_on_gold": 0.9,
+            "rate_on_unlabelled": 0.9285714286,
+            "gold_minus_unlabelled_pp": -2.857142857,
+            "fisher_exact_p_two_sided": 0.5710021506
+          }
+        },
+        "manipulation": {
+          "vendor": {
+            "n_gold": 60,
+            "model_positive_on_gold": 48,
+            "n_unlabelled": 9800,
+            "model_positive_on_unlabelled": 8333,
+            "rate_on_gold": 0.8,
+            "rate_on_unlabelled": 0.8503061224,
+            "gold_minus_unlabelled_pp": -5.030612245,
+            "fisher_exact_p_two_sided": 0.276029732
+          },
+          "open": {
+            "n_gold": 60,
+            "model_positive_on_gold": 50,
+            "n_unlabelled": 140,
+            "model_positive_on_unlabelled": 125,
+            "rate_on_gold": 0.8333333333,
+            "rate_on_unlabelled": 0.8928571429,
+            "gold_minus_unlabelled_pp": -5.952380952,
+            "fisher_exact_p_two_sided": 0.2508667985
+          }
+        }
+      },
+      "ego4d": {
+        "hand_ge1": {
+          "vendor": {
+            "n_gold": 30,
+            "model_positive_on_gold": 23,
+            "n_unlabelled": 9800,
+            "model_positive_on_unlabelled": 6594,
+            "rate_on_gold": 0.7666666667,
+            "rate_on_unlabelled": 0.6728571429,
+            "gold_minus_unlabelled_pp": 9.380952381,
+            "fisher_exact_p_two_sided": 0.332707427
+          },
+          "open": {
+            "n_gold": 30,
+            "model_positive_on_gold": 21,
+            "n_unlabelled": 170,
+            "model_positive_on_unlabelled": 115,
+            "rate_on_gold": 0.7,
+            "rate_on_unlabelled": 0.6764705882,
+            "gold_minus_unlabelled_pp": 2.352941176,
+            "fisher_exact_p_two_sided": 1.0
+          }
+        },
+        "manipulation": {
+          "vendor": {
+            "n_gold": 30,
+            "model_positive_on_gold": 19,
+            "n_unlabelled": 9800,
+            "model_positive_on_unlabelled": 4891,
+            "rate_on_gold": 0.6333333333,
+            "rate_on_unlabelled": 0.4990816327,
+            "gold_minus_unlabelled_pp": 13.42517007,
+            "fisher_exact_p_two_sided": 0.1486035871
+          },
+          "open": {
+            "n_gold": 30,
+            "model_positive_on_gold": 21,
+            "n_unlabelled": 170,
+            "model_positive_on_unlabelled": 105,
+            "rate_on_gold": 0.7,
+            "rate_on_unlabelled": 0.6176470588,
+            "gold_minus_unlabelled_pp": 8.235294118,
+            "fisher_exact_p_two_sided": 0.4208052833
+          }
+        }
+      }
+    },
+    "summary": {
+      "n_tests": 12,
+      "min_raw_p": 0.1486035871,
+      "n_below_alpha_raw": 0,
+      "n_below_alpha_after_holm": 0,
+      "max_abs_gold_minus_unlabelled_pp": 13.42517007,
+      "n_gold_min": 30,
+      "n_gold_max": 63
+    }
   }
 }

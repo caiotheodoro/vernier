@@ -140,6 +140,8 @@ _DEP_TEST_NAME = "overcalls_given_rater_negative_and_corpus"
 _DEP_OR = "audit.overcall_odds_ratio"
 _DEP_ARMS = "audit.ppi_arm_dependence.summary"
 _DEP_FAM = "holm_family_sensitivity"
+_DEP_SIDE = "sidedness_sensitivity.summary"
+_DEP_GOLD = "gold_selection_check.summary"
 _DEFF_INT = "design_effect_interval.summary"
 _COV = "data/ppi_coverage_posthoc.json"
 _CV_THREE = "summary.d113_three_populations"
@@ -449,6 +451,26 @@ _MACRO_PINS: tuple[tuple[str, str, str, str], ...] = (
     ("DepFamRejects", _DEP, f"{_DEP_FAM}.summary.n_families_in_which_the_quoted_manipulation_test_is_below_alpha", "raw_int"),
     ("DepFamPMin", _DEP, f"{_DEP_FAM}.summary.quoted_manipulation_test_holm_p_min", "ratio3"),
     ("DepFamPMax", _DEP, f"{_DEP_FAM}.summary.quoted_manipulation_test_holm_p_max", "ratio3"),
+    # D178: the same families with the tests read two-sided, and the gold-selection check.
+    ("DepTwoSidedRawMin", _DEP, f"{_DEP_SIDE}.quoted_manipulation_test_two_sided_raw_p_min", "ratio3"),
+    ("DepTwoSidedRawMax", _DEP, f"{_DEP_SIDE}.quoted_manipulation_test_two_sided_raw_p_max", "ratio3"),
+    (
+        "DepPointFamRejects",
+        _DEP,
+        f"{_DEP_SIDE}.by_side.point_probability.n_families_with_a_correction_in_which_it_is_below_alpha",
+        "raw_int",
+    ),
+    (
+        "DepDoubledFamRejects",
+        _DEP,
+        f"{_DEP_SIDE}.by_side.doubled.n_families_with_a_correction_in_which_it_is_below_alpha",
+        "raw_int",
+    ),
+    ("GoldSelN", _DEP, f"{_DEP_GOLD}.n_tests", "raw_int"),
+    ("GoldSelMinP", _DEP, f"{_DEP_GOLD}.min_raw_p", "ratio2"),
+    ("GoldSelNMin", _DEP, f"{_DEP_GOLD}.n_gold_min", "raw_int"),
+    ("GoldSelNMax", _DEP, f"{_DEP_GOLD}.n_gold_max", "raw_int"),
+    ("GoldSelMaxDiff", _DEP, f"{_DEP_GOLD}.max_abs_gold_minus_unlabelled_pp", "pp1"),
     ("DeffNCells", _POSTHOC, f"{_DEFF_INT}.n_cells", "raw_int"),
     ("DeffWorkerAboveOne", _POSTHOC, f"{_DEFF_INT}.n_worker_cells_with_interval_above_one", "raw_int"),
     ("DeffWorkerBelow", _POSTHOC, f"{_DEFF_INT}.n_worker_cells_with_interval_below_threshold", "raw_int"),

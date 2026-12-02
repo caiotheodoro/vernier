@@ -259,7 +259,9 @@ _D162_KEYS = (
 
 
 def test_the_audit_is_one_added_block_and_d158s_fields_keep_their_names(payload: dict[str, Any]) -> None:
-    assert tuple(payload) == (*_D158_KEYS, "audit", "holm_family_sensitivity")
+    assert tuple(payload) == (
+        *_D158_KEYS, "audit", "holm_family_sensitivity", "sidedness_sensitivity", "gold_selection_check",
+    )
     assert tuple(payload["audit"]) == _D162_KEYS
     assert payload["multiplicity"] == "none applied; every p-value is raw"
     assert set(payload["audit"]["multiplicity"]["holm_p"]) == set(payload["exact_tests_one_sided_p"])
@@ -535,3 +537,124 @@ def test_the_papers_d171_sentences_hold_for_the_committed_counts(payload: dict[s
     assert summary["quoted_manipulation_test_holm_p_max"] == d162
     # The >=1 hand test is below the level in no family, so the sentence about it stands.
     assert summary["n_families_in_which_the_quoted_hand_test_is_below_alpha"] == 0
+
+
+# D178: the side of the tests, and the gold frames against the unlabelled frames.
+
+
+def test_two_sided_values_are_fishers_and_twice_the_smaller_tail() -> None:
+    for both, a_only, b_only, neither in ((3, 2, 4, 20), (0, 5, 6, 30), (7, 1, 1, 9), (2, 9, 8, 3)):
+        observed, _, dist = jed._shared_distribution([(both, a_only, b_only, neither)])
+        two = jed._two_sided(dist, observed)
+        table = [[both, a_only], [b_only, neither]]
+        assert float(two["point_probability"]) == pytest.approx(fisher_exact(table)[1], rel=1e-9)
+        upper = fisher_exact(table, alternative="greater")[1]
+        lower = fisher_exact(table, alternative="less")[1]
+        assert float(two["doubled"]) == pytest.approx(min(1.0, 2 * min(upper, lower)), rel=1e-9)
+        assert two["point_probability"] >= min(upper, lower) - 1e-12
+
+
+def test_sidedness_block_keeps_d171s_column_and_never_lowers_a_value(payload: dict[str, Any]) -> None:
+    block, d171 = payload["sidedness_sensitivity"], payload["holm_family_sensitivity"]
+    assert block["decision"] == "D178" and block["status"] == "post_hoc"
+    assert "no side was registered" in block["how_the_side_was_chosen"]
+    raw = payload["exact_tests_one_sided_p"]
+    assert set(block["families"]) == set(d171["families"])
+    for name, family in block["families"].items():
+        theirs = d171["families"][name]
+        assert family["n_tests"] == theirs["n_tests"]
+        assert family["one_sided"]["below_alpha_after_holm"] == theirs["below_alpha_after_holm"]
+        assert family["one_sided"]["quoted_manipulation_test_holm_p"] == theirs["quoted_manipulation_test_holm_p"]
+        for side in ("doubled", "point_probability"):
+            assert (
+                family[side]["quoted_manipulation_test_holm_p"]
+                >= family["one_sided"]["quoted_manipulation_test_holm_p"]
+            )
+            assert set(family[side]["below_alpha_after_holm"]) <= set(family["one_sided"]["below_alpha_after_holm"])
+    for name, value in raw.items():
+        assert block["raw_p"]["doubled"][name] == pytest.approx(min(1.0, 2 * value), rel=1e-12)
+        assert value <= block["raw_p"]["point_probability"][name] <= block["raw_p"]["doubled"][name]
+    by_side = block["summary"]["by_side"]
+    assert by_side["one_sided"]["n_families_with_a_correction_in_which_it_is_below_alpha"] == (
+        d171["summary"]["n_families_in_which_the_quoted_manipulation_test_is_below_alpha"]
+    )
+    # The pooled 2x2 tests are one stratum, so the point-probability value is scipy's Fisher test.
+    for task in _TASKS:
+        over = payload["error_dependence"][task]["overcalls_given_rater_negative"]
+        assert block["raw_p"]["point_probability"][f"{task}.overcalls_given_rater_negative"] == pytest.approx(
+            over["fisher_exact_p_two_sided"], rel=1e-9
+        )
+
+
+def test_the_papers_d178_sentences_hold_for_the_committed_counts(payload: dict[str, Any]) -> None:
+    prose = re.sub(r"\s+", " ", _PAPER.read_text())
+    summary = payload["sidedness_sensitivity"]["summary"]
+    by_side = summary["by_side"]
+    # "the raw value is A or B, by the outcomes no likelier than the observed one or by twice the
+    # smaller tail": the smaller is the first convention's and the larger the second's.
+    assert "by the outcomes no likelier than the observed one or by twice the smaller tail" in prose
+    assert summary["quoted_manipulation_test_two_sided_raw_p_min"] == (
+        by_side["point_probability"]["quoted_manipulation_test_raw_p"]
+    )
+    assert summary["quoted_manipulation_test_two_sided_raw_p_max"] == (
+        by_side["doubled"]["quoted_manipulation_test_raw_p"]
+    )
+    # "The tests are also one-sided": every observed count is in the upper tail, so a two-sided
+    # reading can only raise a value; and the paper gives no two-sided verdict in words.
+    assert "The tests are also one-sided, a side taken after the counts were known and not registered" in prose
+    assert payload["sidedness_sensitivity"]["tests_with_the_observed_count_in_the_lower_tail"] == []
+    # "no exact test separates": none of the gold-selection tests is below the level, raw.
+    gold = payload["gold_selection_check"]["summary"]
+    assert "no exact test separates the model's positive rate on the gold frames" in prose
+    assert gold["n_below_alpha_raw"] == 0 and gold["n_below_alpha_after_holm"] == 0
+    assert "weak reassurance" in prose
+    # The jackknife intervals are called what they are (the ninth verifier's nonblocking 3).
+    assert "nominal 95\\% intervals (a normal approximation whose coverage we have not validated)" in prose
+    assert "the same jackknife intervals" not in prose
+    assert "deleting one factory at a time" in prose
+
+
+def test_gold_selection_cells_are_a_recount_and_scipys_test(payload: dict[str, Any]) -> None:
+    block = payload["gold_selection_check"]
+    assert block["decision"] == "D178" and block["status"] == "post_hoc"
+    assert "no unlabelled frame has a rater label" in block["what_it_cannot_show"]
+    pool = json.loads((_ROOT / "space" / "public" / "data" / "frames.json").read_text())
+    stored = {r["frame_id"]: r for r in json.loads((_ROOT / "data" / "rung1_stored_labels.json").read_text())}
+    arms = payload["audit"]["ppi_arm_dependence"]["prevalence"]
+    n = 0
+    for corpus, per_task in block["cells"].items():
+        in_pool = [f for f in pool if f["corpus"] == corpus]
+        gold = [f for f in in_pool if f.get("r")]
+        members = json.loads((_ROOT / "data" / "membership" / f"{jed._ARM_SAMPLE[corpus]}.json").read_text())
+        outside = [stored[m["frame_id"]] for m in members if m["frame_id"] not in {f["id"] for f in in_pool}]
+        for task, per_arm in per_task.items():
+            def positive(answer: dict[str, Any], task: str = task) -> bool:
+                return answer["h"] >= 1 if task == "hand_ge1" else bool(answer["m"])
+
+            expected = {
+                "vendor": (
+                    sum(positive(f["g"]) for f in gold),
+                    sum(positive({"h": r["hands_visible"], "m": r["manipulation"]}) for r in outside),
+                    len(outside),
+                ),
+                "open": (
+                    sum(positive(f["q"]) for f in gold),
+                    sum(positive(f["q"]) for f in in_pool if not f.get("r")),
+                    len(in_pool) - len(gold),
+                ),
+            }
+            for arm, cell in per_arm.items():
+                n += 1
+                pos_gold, pos_un, n_un = expected[arm]
+                assert (cell["n_gold"], cell["model_positive_on_gold"]) == (len(gold), pos_gold)
+                assert (cell["n_unlabelled"], cell["model_positive_on_unlabelled"]) == (n_un, pos_un)
+                # The sets compared are the ones the gold-corrected estimate of that arm uses.
+                assert cell["n_unlabelled"] == arms[corpus][task][f"{arm}_arm"]["n_unlabelled"]
+                assert cell["n_gold"] == arms[corpus][task]["n_gold_shared"]
+                table = [[pos_gold, len(gold) - pos_gold], [pos_un, n_un - pos_un]]
+                assert cell["fisher_exact_p_two_sided"] == pytest.approx(fisher_exact(table)[1], rel=1e-7)
+    summary = block["summary"]
+    assert summary["n_tests"] == n
+    values = [a["fisher_exact_p_two_sided"] for t in block["cells"].values() for c in t.values() for a in c.values()]
+    assert summary["min_raw_p"] == min(values)
+    assert summary["n_below_alpha_raw"] == sum(v < payload["alpha"] for v in values)

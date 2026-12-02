@@ -661,16 +661,10 @@ def _informative(strata: list[tuple[int, int, int, int]]) -> tuple[tuple[int, in
     return tuple(sorted(kept))
 
 
-def family_sensitivity_block(
-    strata: dict[str, list[tuple[int, int, int, int]]], tails: dict[str, Fraction], alpha: Fraction
-) -> dict[str, Any]:
-    """D171: Holm's verdict on the test the paper quotes, under every family a reader could name.
-
-    D162 applied Holm over all the tests of the file and the paper printed that one adjusted
-    value. No family was registered, and the size of the family decides the verdict here. The
-    families below are fixed by the names of the tests, not by their p-values; they were still
-    written down after every p-value was known, and the block says so.
-    """
+def _named_families(
+    strata: dict[str, list[tuple[int, int, int, int]]], tails: dict[str, Fraction]
+) -> tuple[list[list[str]], list[str], dict[str, tuple[str, list[str]]]]:
+    """The groups of identical tests, one name per distinct test, and D171's six families."""
     quoted = f"manipulation.{_QUOTED_TEST}"
     quoted_hand = f"hand_ge1.{_QUOTED_TEST}"
     # One name per distinct test, the quoted name kept where it is one of the duplicates.
@@ -699,6 +693,22 @@ def family_sensitivity_block(
         "quoted_test_both_tasks": ("the test the paper quotes, on each of the two tasks", [quoted_hand, quoted]),
         "quoted_test_alone": ("the one test the paper quotes on manipulation: the raw p-value", [quoted]),
     }
+    return groups, distinct, families
+
+
+def family_sensitivity_block(
+    strata: dict[str, list[tuple[int, int, int, int]]], tails: dict[str, Fraction], alpha: Fraction
+) -> dict[str, Any]:
+    """D171: Holm's verdict on the test the paper quotes, under every family a reader could name.
+
+    D162 applied Holm over all the tests of the file and the paper printed that one adjusted
+    value. No family was registered, and the size of the family decides the verdict here. The
+    families below are fixed by the names of the tests, not by their p-values; they were still
+    written down after every p-value was known, and the block says so.
+    """
+    quoted = f"manipulation.{_QUOTED_TEST}"
+    quoted_hand = f"hand_ge1.{_QUOTED_TEST}"
+    groups, distinct, families = _named_families(strata, tails)
     out: dict[str, Any] = {}
     for name, (what, members) in families.items():
         holm = _holm({k: tails[k] for k in members})
@@ -858,6 +868,228 @@ def review_by_overcall_cell(
     return out
 
 
+def _two_sided(dist: dict[int, Fraction], observed: int) -> dict[str, Fraction]:
+    """Two two-sided p-values of an exact test whose null distribution is `dist`.
+
+    `doubled` is twice the smaller tail, capped at one. `point_probability` is the probability of
+    every count no more likely than the observed one, as Fisher's exact test takes it. Neither is
+    the right one; they differ because the distribution is not symmetric.
+    """
+    upper = _tail(dist, observed)
+    lower = sum((p for s, p in dist.items() if s <= observed), Fraction(0))
+    at = dist[observed]
+    return {
+        "doubled": min(Fraction(1), 2 * min(upper, lower)),
+        "point_probability": sum((p for p in dist.values() if p <= at), Fraction(0)),
+    }
+
+
+_SIDES = ("one_sided", "doubled", "point_probability")
+
+
+def sidedness_block(
+    strata: dict[str, list[tuple[int, int, int, int]]], tails: dict[str, Fraction], alpha: Fraction
+) -> dict[str, Any]:
+    """D178: D171's families again, with each exact test read two-sided.
+
+    Every exact test of the file is one-sided: the probability of at least the observed number of
+    shared frames. No side was registered. D171 varied the family and held the side; a reader who
+    takes the test two-sided has larger raw values before any family is chosen.
+    """
+    quoted = f"manipulation.{_QUOTED_TEST}"
+    quoted_hand = f"hand_ge1.{_QUOTED_TEST}"
+    _, _, families = _named_families(strata, tails)
+    p: dict[str, dict[str, Fraction]] = {side: {} for side in _SIDES}
+    lower_tail: list[str] = []
+    for name, cells in strata.items():
+        observed, _, dist = _shared_distribution(cells)
+        two = _two_sided(dist, observed)
+        p["one_sided"][name] = tails[name]
+        p["doubled"][name] = two["doubled"]
+        p["point_probability"][name] = two["point_probability"]
+        if tails[name] > sum((q for s, q in dist.items() if s <= observed), Fraction(0)):
+            lower_tail.append(name)
+        if two["point_probability"] < tails[name] or two["doubled"] < tails[name]:
+            raise SystemExit(f"{name}: a two-sided p-value is below the one-sided one")
+    out: dict[str, Any] = {}
+    for fam, (_, members) in families.items():
+        out[fam] = {"n_tests": len(members)}
+        for side in _SIDES:
+            holm = _holm({k: p[side][k] for k in members})
+            out[fam][side] = {
+                "quoted_manipulation_test_holm_p": float(holm[quoted]),
+                "below_alpha_after_holm": sorted(k for k in members if holm[k] < alpha),
+            }
+    for fam in out:  # the one-sided column is D171's, or this block is about another test
+        if out[fam]["one_sided"]["below_alpha_after_holm"] != sorted(
+            k for k, v in _holm({k: tails[k] for k in families[fam][1]}).items() if v < alpha
+        ):
+            raise SystemExit(f"{fam}: the one-sided column is not D171's")
+    corrected = [fam for fam in out if out[fam]["n_tests"] > 1]
+
+    def side_summary(side: str) -> dict[str, Any]:
+        below = [fam for fam in corrected if quoted in out[fam][side]["below_alpha_after_holm"]]
+        values = [out[fam][side]["quoted_manipulation_test_holm_p"] for fam in corrected]
+        return {
+            "quoted_manipulation_test_raw_p": float(p[side][quoted]),
+            "quoted_hand_test_raw_p": float(p[side][quoted_hand]),
+            "families_with_a_correction_in_which_the_quoted_manipulation_test_is_below_alpha": below,
+            "n_families_with_a_correction_in_which_it_is_below_alpha": len(below),
+            "quoted_manipulation_test_holm_p_min": min(values),
+            "quoted_manipulation_test_holm_p_max": max(values),
+            "n_tests_below_alpha_in_every_family_they_are_in": sum(
+                1
+                for k in tails
+                if all(k in out[fam][side]["below_alpha_after_holm"] for fam in out if k in families[fam][1])
+            ),
+        }
+
+    two_sided = ("doubled", "point_probability")
+    summaries = {side: side_summary(side) for side in _SIDES}
+    return {
+        "decision": "D178",
+        "status": "post_hoc",
+        "scope": (
+            "added to the D158 file by a third hostile reading, of the side of the tests D162 and D171 "
+            "corrected; no field outside this block changed"
+        ),
+        "how_the_side_was_chosen": (
+            "D158 computed the upper tail after the counts were known; no side was registered. The "
+            "two two-sided readings here were written down after every p-value was known too."
+        ),
+        "two_sided_p": {
+            "doubled": "twice the smaller tail of the exact null distribution, capped at one",
+            "point_probability": (
+                "probability of every shared count no more likely than the observed one, as Fisher's "
+                "exact test takes it"
+            ),
+        },
+        "tests_with_the_observed_count_in_the_lower_tail": sorted(lower_tail),
+        "raw_p": {side: {k: float(v) for k, v in p[side].items()} for side in two_sided},
+        "families": out,
+        "summary": {
+            "n_families_with_a_correction": len(corrected),
+            "by_side": summaries,
+            "n_two_sided_readings": len(two_sided),
+            "n_two_sided_readings_in_which_the_quoted_manipulation_test_is_below_alpha_raw": sum(
+                1 for side in two_sided if p[side][quoted] < alpha
+            ),
+            "max_families_with_a_correction_in_which_it_is_below_alpha_two_sided": max(
+                summaries[side]["n_families_with_a_correction_in_which_it_is_below_alpha"] for side in two_sided
+            ),
+            "quoted_manipulation_test_two_sided_raw_p_min": min(
+                summaries[side]["quoted_manipulation_test_raw_p"] for side in two_sided
+            ),
+            "quoted_manipulation_test_two_sided_raw_p_max": max(
+                summaries[side]["quoted_manipulation_test_raw_p"] for side in two_sided
+            ),
+            "quoted_manipulation_test_two_sided_holm_p_min": min(
+                summaries[side]["quoted_manipulation_test_holm_p_min"] for side in two_sided
+            ),
+            "quoted_manipulation_test_two_sided_holm_p_max": max(
+                summaries[side]["quoted_manipulation_test_holm_p_max"] for side in two_sided
+            ),
+            "min_tests_below_alpha_in_every_family_two_sided": min(
+                summaries[side]["n_tests_below_alpha_in_every_family_they_are_in"] for side in two_sided
+            ),
+        },
+    }
+
+
+def sidedness_sensitivity(labelled: list[dict[str, Any]], tests: dict[str, float]) -> dict[str, Any]:
+    """The D178 block on the tests' side, from the same strata as the tests of the file."""
+    strata = {
+        f"{task}.{name}": cells for task in _BINARY_TASKS for name, cells in test_strata(labelled, task).items()
+    }
+    tails: dict[str, Fraction] = {}
+    for name, cells in strata.items():
+        observed, _, dist = _shared_distribution(cells)
+        tails[name] = _tail(dist, observed)
+        if float(tails[name]) != tests[name]:
+            raise SystemExit(f"{name}: the sidedness block's strata do not reproduce the file's p-value")
+    return sidedness_block(strata, tails, Fraction(str(ALPHA)))
+
+
+def _two_by_two_p(pos_a: int, n_a: int, pos_b: int, n_b: int) -> Fraction:
+    """Fisher's exact two-sided p (point-probability) that two sets differ in a positive rate."""
+    dist = _hypergeom_pmf(n_a + n_b, pos_a + pos_b, n_a)
+    at = dist[pos_a]
+    return sum((q for q in dist.values() if q <= at), Fraction(0))
+
+
+def gold_selection_block(pool: list[dict[str, Any]], labelled: list[dict[str, Any]], alpha: Fraction) -> dict[str, Any]:
+    """D178: do the gold frames look like the unlabelled frames each estimate sets them beside?
+
+    A gold-corrected estimate takes the model's mean on the unlabelled set and corrects it by the
+    model's error on the gold frames. That is unbiased when the gold frames are drawn by chance
+    from what the unlabelled frames are drawn from. The rater's label exists on the gold frames
+    only, so the assumption cannot be tested on it; the model's answer exists on both, and under
+    the assumption its positive count on the gold frames is hypergeometric given the pooled one.
+    """
+    stored = json.loads(_STORED_PATH.read_text())
+    cells: dict[str, Any] = {}
+    raw: dict[str, Fraction] = {}
+    for corpus in _CORPORA:
+        ids = {r["frame_id"] for r in json.loads((_MEMBERSHIP / f"{_ARM_SAMPLE[corpus]}.json").read_text())}
+        in_pool = [f for f in pool if f["corpus"] == corpus]
+        pool_ids = {f["id"] for f in in_pool}
+        gold = [f for f in labelled if f["corpus"] == corpus]
+        vendor_unlabelled = [
+            {"h": r["hands_visible"], "m": r["manipulation"]}
+            for r in stored
+            if r["frame_id"] in ids and r["frame_id"] not in pool_ids
+        ]
+        open_unlabelled = [f["q"] for f in in_pool if not f.get("r")]
+        cells[corpus] = {}
+        for task in _BINARY_TASKS:
+            cells[corpus][task] = {}
+            for arm, jkey, unlabelled in (("vendor", "g", vendor_unlabelled), ("open", "q", open_unlabelled)):
+                pos_gold = sum(1 for f in gold if _binary(task, f[jkey]))
+                pos_un = sum(1 for a in unlabelled if _binary(task, a))
+                value = _two_by_two_p(pos_gold, len(gold), pos_un, len(unlabelled))
+                raw[f"{corpus}.{task}.{arm}"] = value
+                cells[corpus][task][arm] = {
+                    "n_gold": len(gold),
+                    "model_positive_on_gold": pos_gold,
+                    "n_unlabelled": len(unlabelled),
+                    "model_positive_on_unlabelled": pos_un,
+                    "rate_on_gold": pos_gold / len(gold),
+                    "rate_on_unlabelled": pos_un / len(unlabelled),
+                    "gold_minus_unlabelled_pp": 100 * (pos_gold / len(gold) - pos_un / len(unlabelled)),
+                    "fisher_exact_p_two_sided": float(value),
+                }
+    holm = _holm(raw)
+    return {
+        "decision": "D178",
+        "status": "post_hoc",
+        "what": (
+            "for each corpus, task and model arm, the model's positive rate on the gold frames against "
+            "its rate on the unlabelled frames that arm's gold-corrected estimate uses; Fisher's exact "
+            "test, two-sided, in rational arithmetic"
+        ),
+        "what_it_cannot_show": (
+            "that the rater's labels, or the model's errors, are distributed on the gold frames as on "
+            "the unlabelled ones: no unlabelled frame has a rater label. A test that does not reject "
+            "at these gold counts leaves room for a difference of several points."
+        ),
+        "cells": cells,
+        "summary": {
+            "n_tests": len(raw),
+            "min_raw_p": float(min(raw.values())),
+            "n_below_alpha_raw": sum(1 for v in raw.values() if v < alpha),
+            "n_below_alpha_after_holm": sum(1 for v in holm.values() if v < alpha),
+            "max_abs_gold_minus_unlabelled_pp": max(
+                abs(arm["gold_minus_unlabelled_pp"])
+                for per_task in cells.values()
+                for per_arm in per_task.values()
+                for arm in per_arm.values()
+            ),
+            "n_gold_min": min(arm["n_gold"] for t in cells.values() for a in t.values() for arm in a.values()),
+            "n_gold_max": max(arm["n_gold"] for t in cells.values() for a in t.values() for arm in a.values()),
+        },
+    }
+
+
 def holm_family_sensitivity(labelled: list[dict[str, Any]], tests: dict[str, float]) -> dict[str, Any]:
     """The D171 block, from the same strata as the tests of the file."""
     strata = {
@@ -964,6 +1196,8 @@ def run() -> dict[str, Any]:
         "summary": summary,
         "audit": audit_block(pool, labelled, review, tests),
         "holm_family_sensitivity": holm_family_sensitivity(labelled, tests),
+        "sidedness_sensitivity": sidedness_sensitivity(labelled, tests),
+        "gold_selection_check": gold_selection_block(pool, labelled, Fraction(str(ALPHA))),
     }
 
 

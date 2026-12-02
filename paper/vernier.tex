@@ -392,7 +392,12 @@ also count the shared under-calls. That verdict belongs to the family as much as
 family was registered, only \vernierDepNDistinct{} of the \vernierDepNTests{} tests are distinct
 at these counts, and over the \vernierDepFamN{} families we could name from the tests' definitions
 the Holm-adjusted value runs from \vernierDepFamPMin{} to \vernierDepFamPMax{}, below the level in
-\vernierDepFamRejects{} of them; the family of all \vernierDepNTests{} is the largest. The $\geq$1 hand count is \vernierDepHandShort{} shared frame
+\vernierDepFamRejects{} of them; the family of all \vernierDepNTests{} is the largest. The tests are also one-sided, a
+side taken after the counts were known and not registered. Read two-sided, the raw value is
+\vernierDepTwoSidedRawMin{} or \vernierDepTwoSidedRawMax{}, by the outcomes no likelier than the
+observed one or by twice the smaller tail, and after Holm it is below the level in
+\vernierDepPointFamRejects{} of the same families on the first reading and
+\vernierDepDoubledFamRejects{} on the second. The $\geq$1 hand count is \vernierDepHandShort{} shared frame
 short of rejecting and the manipulation count \vernierDepManipSlack{} above not rejecting, and
 the exact 95\% intervals for the odds ratio between the two judges' over-calls,
 $[\vernierDepHandOrLo{}, \vernierDepHandOrHi{}]$ on $\geq$1 hand and
@@ -543,7 +548,14 @@ rater, and through those frames their sampling errors correlate at \vernierDepPp
 to \vernierDepPpiMarginCorrMax{} over the \vernierDepPpiNMargins{} margins and
 \vernierDepPpiPrevCorrMin{} to \vernierDepPpiPrevCorrMax{} over the \vernierDepPpiNPrev{}
 single-corpus prevalences (post hoc, \path{data/judge_error_dependence_posthoc.json}); that the
-two agree is partly the gold sample agreeing with itself.
+two agree is partly the gold sample agreeing with itself. Gold correction also assumes that the
+gold frames are a random draw from the frames the unlabelled set is drawn from. The rater's
+label cannot test that, since no unlabelled frame has one; the model's answer can. Over the
+\vernierGoldSelN{} cells of corpus, task and model arm, no exact test separates the model's
+positive rate on the gold frames from its rate on the unlabelled frames (smallest raw
+$p = \vernierGoldSelMinP{}$; post hoc, same file), which at \vernierGoldSelNMin{} to
+\vernierGoldSelNMax{} gold frames an arm is weak reassurance: the largest difference seen is
+\vernierGoldSelMaxDiff{}\,pp.
 
 \paragraph{The intervals are large-sample intervals on small gold samples.}
 Every interval above is the estimate plus or minus a normal critical value times a standard
@@ -632,7 +644,8 @@ design effects; Figure~\ref{fig:deff} plots the two levels of design effect side
 are \textbf{12 to 29\% wider} than iid intervals (equivalently, iid intervals understate width by
 11 to 22\%). None reaches the pre-registered H2 threshold of 2, so H2 fails as stated while
 confirming real within-worker dependence. Both halves hold beyond the point estimates: a
-delete-one-worker jackknife on the linearised design effect gives 95\% intervals that lie above 1
+delete-one-worker jackknife on the linearised design effect gives nominal 95\% intervals (a
+normal approximation whose coverage we have not validated) that lie above 1
 in \vernierDeffWorkerAboveOne{} and below 2 in \vernierDeffWorkerBelow{} of the
 \vernierDeffNCells{} cells (lowest limit \vernierDeffWorkerLoMin{}, highest
 \vernierDeffWorkerHiMax{}; post hoc, \path{data/cluster_posthoc.json}). The registered statistic
@@ -650,7 +663,8 @@ is a ratio of two bootstrap widths and differs from the linearised value by at m
       design effects of \textbf{2.18 to 5.65} across all six cells, widening intervals by 48 to
       138\% over iid (e.g., on \texttt{S10k-U} active manipulation, iid $[89.21, 90.42]$ widens to
       $[88.73, 90.77]$ at $\text{deff}_f = 2.85$, and 2 hands reaches $\text{deff}_f = 5.65$).
-      With 85 clusters these are imprecise: the same jackknife intervals lie above 1 in
+      With 85 clusters these are imprecise: the same intervals, taken by deleting one factory at a
+      time, lie above 1 in
       \vernierDeffFactoryAboveOne{} of the \vernierDeffNCells{} cells, above 2 in
       \vernierDeffFactoryAboveThreshold{}, and wholly above the worker interval in
       \vernierDeffFactoryAboveWorker{} (lowest limit \vernierDeffFactoryLoMin{}).
