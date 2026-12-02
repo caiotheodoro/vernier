@@ -937,6 +937,25 @@ def _dep_macros(dep: Any) -> str:
     out += _macro("DepFamRejects", fam["summary"]["n_families_in_which_the_quoted_manipulation_test_is_below_alpha"])
     out += _macro("DepFamPMin", f"{fam['summary']['quoted_manipulation_test_holm_p_min']:.3f}")
     out += _macro("DepFamPMax", f"{fam['summary']['quoted_manipulation_test_holm_p_max']:.3f}")
+    # D181: the same families with the tests read two-sided, and the gold frames against the
+    # unlabelled frames each gold-corrected estimate sets them beside.
+    side = dep["sidedness_sensitivity"]["summary"]
+    out += _macro("DepTwoSidedRawMin", f"{side['quoted_manipulation_test_two_sided_raw_p_min']:.3f}")
+    out += _macro("DepTwoSidedRawMax", f"{side['quoted_manipulation_test_two_sided_raw_p_max']:.3f}")
+    by_side = side["by_side"]
+    out += _macro(
+        "DepPointFamRejects",
+        by_side["point_probability"]["n_families_with_a_correction_in_which_it_is_below_alpha"],
+    )
+    out += _macro(
+        "DepDoubledFamRejects", by_side["doubled"]["n_families_with_a_correction_in_which_it_is_below_alpha"]
+    )
+    gold = dep["gold_selection_check"]["summary"]
+    out += _macro("GoldSelN", gold["n_tests"])
+    out += _macro("GoldSelMinP", f"{gold['min_raw_p']:.2f}")
+    out += _macro("GoldSelNMin", gold["n_gold_min"])
+    out += _macro("GoldSelNMax", gold["n_gold_max"])
+    out += _macro("GoldSelMaxDiff", f"{gold['max_abs_gold_minus_unlabelled_pp']:.1f}")
     return out
 
 
