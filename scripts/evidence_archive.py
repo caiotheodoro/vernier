@@ -20,6 +20,11 @@ archive holds the second kind so that it cannot be mistaken for the first:
     python3 scripts/evidence_archive.py add --file <path> --role <role> --wave <n> \
         --describes-branch <branch> --describes-commit <sha>
     python3 scripts/evidence_archive.py observe-run <run id> [--log-lines <regex>] [--for <object>]
+    python3 scripts/evidence_archive.py archive-wave --wave <n> --describes-branch <branch> \
+        --describes-commit <sha> [--integration <path>] [--verifier <path>] [--log-lines <regex>]
+    python3 scripts/evidence_archive.py settle --report <object> --quote <words of the report> \
+        --by <object or run id> [--log-line <n> | --by-quote <words of the other report>]
+    python3 scripts/evidence_archive.py pending      # offline: what a wave's archival still lacks
     python3 scripts/evidence_archive.py --render
     python3 scripts/evidence_archive.py --check      # make check-evidence-archive, in make validate
 
@@ -52,6 +57,28 @@ only to api.github.com and is never written; a job's log needs one.
 6. **A citation resolves.** Any tracked text file that names `docs/archive/objects/<name>`
    names an object that exists.
 
+`archive-wave` (D159) is `add` for a wave's reports followed by `observe-run` for every run
+any archived report names and the archive does not hold, in one command that can be run again:
+it skips bytes already archived and runs already observed, writes nothing for a run that has not
+finished, and exits non-zero naming what is still missing. `pending` prints the same list
+without the network.
+
+A report goes out of date and is never edited, so the index says what later evidence shows,
+three ways (D159). Two are derived and nobody chooses their content: every line of a report
+that names a run and calls it unfinished is printed with how the run ended, and every observed
+run on the commit a report is about that the report does not name is listed under it. The
+third is a *settlement*: a manifest record that pairs words of a report with one archived
+object. Which sentence to pair is a person's choice; what is printed is not. Rules 7 and 8:
+
+7. **A settlement quotes; it does not paraphrase.** Its `quote` is, character for character,
+   part of one line of the report it is filed under. Its evidence is a run observation (the
+   index prints the run's commit, conclusion and failed steps from the object), one kept log
+   line of a run observation (printed verbatim, by job and line number), or words of another
+   archived report (verbatim, part of one line). No field of a settlement is free text.
+8. **A settlement's evidence is about the same thing.** A run settles a sentence only if the
+   sentence names that run or the run ran on the commit the report is about. Another report
+   settles a sentence only if it is about the same commit.
+
 What it does not hold. That a report is right: it is evidence of what was reported, and the
 index says which later observation settles each thing a report left open. That GitHub still
 has the runs: an observation is dated. That a log excerpt is the whole log: it is the lines
@@ -69,6 +96,7 @@ import subprocess
 import sys
 import urllib.error
 import urllib.request
+from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -91,8 +119,16 @@ _UA = "vernier-evidence-archive (read-only)"
 
 _HEX64 = re.compile(r"[0-9a-f]{64}")
 _FULL_COMMIT = re.compile(r"[0-9a-f]{40}")
-# A workflow run id as GitHub writes it today: eleven digits, not part of a longer number.
-_RUN_ID = re.compile(r"(?<![\d.])\d{11}(?![\d.])")
+# A workflow run id as GitHub writes it today: eleven digits, not part of a longer number, and
+# not part of a hexadecimal word (D159): a commit id cut to twelve characters is eleven digits
+# and a letter about once in a few hundred times, and no run answers to it.
+_RUN_ID = re.compile(r"(?<![\da-f.])\d{11}(?![\da-f.])")
+# Words by which a report says a run it names had not ended when the report was written.
+_UNFINISHED = re.compile(r"in[ -]progress|not (?:yet )?(?:finished|concluded|completed)|unfinished|still running|queued|no conclusion", re.IGNORECASE)
+SETTLED_BY_RUN = "run"
+SETTLED_BY_LOG_LINE = "log-line"
+SETTLED_BY_REPORT = "report"
+SETTLEMENT_KINDS = (SETTLED_BY_RUN, SETTLED_BY_LOG_LINE, SETTLED_BY_REPORT)
 _CITATION = re.compile(re.escape(OBJECTS) + r"/([0-9A-Za-z._-]+)")
 _TEXT_SUFFIXES = (".md", ".txt", ".cff", ".tex", ".py", ".json", ".yml", ".toml")
 
@@ -137,6 +173,8 @@ def _dump(value: Any) -> str:
 
 def _write_manifest(root: Path, manifest: dict[str, Any]) -> None:
     manifest["objects"] = sorted(manifest["objects"], key=lambda e: (e["kind"], str(e.get("wave", "")), e["title"], e["sha256"]))
+    if "settlements" in manifest:
+        manifest["settlements"] = sorted(manifest["settlements"], key=_settlement_key)
     (root / MANIFEST).parent.mkdir(parents=True, exist_ok=True)
     (root / MANIFEST).write_text(_dump(manifest))
     (root / INDEX).write_text(render(root, manifest))
@@ -348,6 +386,234 @@ def file_observation(root: Path, body: dict[str, Any], *, for_object: str | None
     return rel
 
 
+# --- what later evidence says of a report (D159) ---------------------------------------------
+
+
+def unfinished_lines(root: Path, manifest: dict[str, Any]) -> list[tuple[dict[str, Any], int, str, list[str]]]:
+    """(report entry, line number, the line, the runs it names) for each line that names a run and calls it unfinished."""
+    found = []
+    for entry in manifest["objects"]:
+        path = root / entry["object"]
+        if entry["kind"] != REPORT or not path.is_file():
+            continue
+        for number, line in enumerate(path.read_text().splitlines(), start=1):
+            named = _run_ids(line)
+            if named and _UNFINISHED.search(line):
+                found.append((entry, number, line, named))
+    return found
+
+
+def unnamed_runs_on_commit(root: Path, manifest: dict[str, Any]) -> list[tuple[dict[str, Any], list[str]]]:
+    """(report entry, run ids) for observed runs on the commit a report is about that its text does not name."""
+    observations = _observations(root, manifest)
+    found = []
+    for entry in manifest["objects"]:
+        path = root / entry["object"]
+        if entry["kind"] != REPORT or not path.is_file():
+            continue
+        named = set(_run_ids(path.read_text()))
+        commit = entry.get("describes", {}).get("commit")
+        runs = sorted(run_id for run_id, (_, body) in observations.items() if body["run"].get("head_sha") == commit and run_id not in named)
+        if runs:
+            found.append((entry, runs))
+    return found
+
+
+def missing_observations(root: Path, manifest: dict[str, Any]) -> list[str]:
+    """Run ids an archived report names and the archive holds no observation of."""
+    observations = _observations(root, manifest)
+    named: set[str] = set()
+    for entry in manifest["objects"]:
+        path = root / entry["object"]
+        if entry["kind"] == REPORT and path.is_file():
+            named |= set(_run_ids(path.read_text()))
+    return sorted(named - set(observations))
+
+
+def waves_without_a_role(manifest: dict[str, Any]) -> list[tuple[int, str]]:
+    """(wave, role) for each wave that has a report in the archive under one role and none under the other."""
+    held = {(int(e["wave"]), str(e["role"])) for e in manifest["objects"] if e["kind"] == REPORT}
+    return sorted((wave, role) for wave in {w for w, _ in held} for role in ROLES if (wave, role) not in held)
+
+
+def _settlement_key(settlement: dict[str, Any]) -> tuple[str, str, str, str, int, str]:
+    return (
+        str(settlement.get("report")),
+        str(settlement.get("quote")),
+        str(settlement.get("kind")),
+        str(settlement.get("by")),
+        int(settlement.get("log_line") or 0),
+        str(settlement.get("by_quote") or ""),
+    )
+
+
+def _quoted_line(text: str, quote: str) -> int | None:
+    """The number of the first line of `text` that contains `quote`, if `quote` is part of one line."""
+    if not quote or "\n" in quote or "\r" in quote or quote != quote.strip():
+        return None
+    for number, line in enumerate(text.splitlines(), start=1):
+        if quote in line:
+            return number
+    return None
+
+
+def _log_line(body: dict[str, Any], job: str, number: int) -> str | None:
+    for block in body.get("log_excerpts") or []:
+        if block.get("job") == job:
+            for match in block.get("matched") or []:
+                if match.get("line") == number:
+                    return str(match.get("text"))
+    return None
+
+
+def settlement_errors(root: Path, manifest: dict[str, Any]) -> list[str]:
+    """Rules 7 and 8."""
+    by_object = {e["object"]: e for e in manifest["objects"]}
+    errors: list[str] = []
+    seen: set[tuple[str, str, str, str, int, str]] = set()
+    for index, settlement in enumerate(manifest.get("settlements") or []):
+        where = f"settlement {index + 1}"
+        extra = sorted(set(settlement) - {"report", "quote", "kind", "by", "job", "log_line", "by_quote", "recorded"})
+        if extra:
+            errors.append(f"{where}: field(s) {', '.join(extra)} are not part of a settlement; it holds quotations and pointers, no free text")
+        report = by_object.get(str(settlement.get("report")))
+        if report is None or report["kind"] != REPORT or not (root / report["object"]).is_file():
+            errors.append(f"{where}: {settlement.get('report')!r} is not an archived report")
+            continue
+        where = f"{where} (on {report['sha256'][:12]})"
+        quote = str(settlement.get("quote") or "")
+        if _quoted_line((root / report["object"]).read_text(), quote) is None:
+            errors.append(f"{where}: its quote is not, character for character, part of one line of the report: {quote!r}")
+        key = _settlement_key(settlement)
+        if key in seen:
+            errors.append(f"{where}: recorded twice")
+        seen.add(key)
+        kind = settlement.get("kind")
+        by = by_object.get(str(settlement.get("by")))
+        if kind not in SETTLEMENT_KINDS:
+            errors.append(f"{where}: kind {kind!r} is not one of {', '.join(SETTLEMENT_KINDS)}")
+            continue
+        if by is None or not (root / by["object"]).is_file():
+            errors.append(f"{where}: its evidence, {settlement.get('by')!r}, is not an object of this archive")
+            continue
+        if kind == SETTLED_BY_REPORT:
+            other_quote = str(settlement.get("by_quote") or "")
+            if by["kind"] != REPORT or by["object"] == report["object"]:
+                errors.append(f"{where}: a report is settled by another archived report, not by itself or by a run observation")
+            elif by.get("describes", {}).get("commit") != report.get("describes", {}).get("commit"):
+                errors.append(f"{where}: {by['sha256'][:12]} is about another commit; it says nothing about the commit this report is about")
+            elif _quoted_line((root / by["object"]).read_text(), other_quote) is None:
+                errors.append(f"{where}: its evidence quote is not, character for character, part of one line of {by['sha256'][:12]}: {other_quote!r}")
+            continue
+        if by["kind"] != RUN:
+            errors.append(f"{where}: kind {kind!r} takes a run observation as evidence")
+            continue
+        body = json.loads((root / by["object"]).read_text())
+        run = body.get("run", {})
+        if str(run.get("id")) not in _run_ids(quote) and run.get("head_sha") != report.get("describes", {}).get("commit"):
+            errors.append(f"{where}: run {run.get('id')} is not named in the quoted words and did not run on the commit the report is about")
+        if kind == SETTLED_BY_LOG_LINE and (
+            not isinstance(settlement.get("log_line"), int) or _log_line(body, str(settlement.get("job")), settlement["log_line"]) is None
+        ):
+            errors.append(f"{where}: line {settlement.get('log_line')!r} of job {settlement.get('job')!r} is not a kept log line of run {run.get('id')}")
+    return errors
+
+
+def _resolve(manifest: dict[str, Any], name: str, kind: str | None = None) -> dict[str, Any]:
+    """The one manifest entry `name` means: an object path, a digest prefix, or (for a run observation) a run id."""
+    matches = [
+        e
+        for e in manifest["objects"]
+        if (kind is None or e["kind"] == kind) and (e["object"] == name or (len(name) >= 7 and e["sha256"].startswith(name)) or e["title"] == f"run {name}")
+    ]
+    if len(matches) != 1:
+        raise SystemExit(f"evidence-archive: {name!r} names {len(matches)} object(s) of the archive, not one")
+    found: dict[str, Any] = matches[0]
+    return found
+
+
+def settle(root: Path, *, report: str, quote: str, by: str, log_line: int | None, job: str | None, by_quote: str | None, now: str | None = None) -> dict[str, Any]:
+    """Record that an archived object settles words of an archived report. Offline. Refused unless rules 7 and 8 hold."""
+    why_not = history_available(root)
+    if why_not:
+        raise SystemExit(f"evidence-archive: cannot record here: {why_not}")
+    manifest = load_manifest(root)
+    report_entry = _resolve(manifest, report, REPORT)
+    by_entry = _resolve(manifest, by)
+    settlement: dict[str, Any] = {"report": report_entry["object"], "quote": quote, "by": by_entry["object"]}
+    if by_quote is not None:
+        settlement |= {"kind": SETTLED_BY_REPORT, "by_quote": by_quote}
+    elif log_line is not None:
+        body = json.loads((root / by_entry["object"]).read_text()) if by_entry["kind"] == RUN else {}
+        jobs = sorted({str(block.get("job")) for block in body.get("log_excerpts") or [] if any(m.get("line") == log_line for m in block.get("matched") or [])})
+        if job is None and len(jobs) != 1:
+            raise SystemExit(f"evidence-archive: line {log_line} is a kept line of {len(jobs)} job log(s) of that run; name one with --job")
+        settlement |= {"kind": SETTLED_BY_LOG_LINE, "job": job or jobs[0], "log_line": log_line}
+    else:
+        settlement["kind"] = SETTLED_BY_RUN
+    settlement["recorded"] = {
+        "at_commit": _git(root, "rev-parse", "HEAD").stdout.decode().strip(),
+        "utc": now or datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+    trial = {**manifest, "settlements": [*(manifest.get("settlements") or []), settlement]}
+    errors = settlement_errors(root, trial)
+    if errors:
+        raise SystemExit("evidence-archive: not recorded:\n  " + "\n  ".join(errors))
+    _write_manifest(root, trial)
+    return settlement
+
+
+# --- archive-wave: add and observe-run for a whole wave, repeatable (D159) -------------------
+
+
+def archive_wave(
+    root: Path,
+    *,
+    wave: int,
+    branch: str,
+    commit: str,
+    files: list[tuple[Path, str]],
+    log_lines: str | None,
+    observe: Callable[[int], str] | None = None,
+    now: str | None = None,
+) -> tuple[list[str], list[str]]:
+    """Archive a wave's reports and observe every run the archive names and does not hold.
+
+    Returns (lines saying what was done, lines saying what is still missing). It can be run
+    again: bytes already archived and runs already observed are skipped. A run that has not
+    finished, or that GitHub does not answer for, is left out and named in the second list.
+    """
+    done: list[str] = []
+    for source, role in files:
+        digest = sha256(source.read_bytes())
+        if any(e["sha256"] == digest for e in load_manifest(root)["objects"]):
+            done.append(f"{source.name} is already archived ({digest[:12]})")
+            continue
+        rel = add_report(root, source, role=role, wave=wave, branch=branch, commit=commit, title=None, now=now)
+        done.append(f"archived {source.name} as {rel}")
+    if observe is None:
+
+        def observe(run_id: int) -> str:
+            return observe_run(root, run_id, log_lines=log_lines, for_object=None)
+
+    missing: list[str] = []
+    for run_id in missing_observations(root, load_manifest(root)):
+        try:
+            done.append(f"run {run_id} observed and archived as {observe(int(run_id))}")
+        except SystemExit as refused:
+            missing.append(f"run {run_id}: {refused}")
+    (root / INDEX).write_text(render(root, load_manifest(root)))
+    return done, missing
+
+
+def pending(root: Path) -> list[str]:
+    """Offline: what the archive, by its own rules, still lacks."""
+    manifest = load_manifest(root)
+    lines = [f"run {run_id} is named by an archived report and has no observation: `archive-wave` or `observe-run {run_id}`" for run_id in missing_observations(root, manifest)]
+    lines += [f"wave {wave} has no {role.replace('-', ' ')} in the archive" for wave, role in waves_without_a_role(manifest)]
+    return lines
+
+
 # --- render ----------------------------------------------------------------------------------
 
 
@@ -361,6 +627,105 @@ def _failed(body: dict[str, Any]) -> str:
     return "; ".join(failed) if failed else "none"
 
 
+def _verbatim(text: str) -> list[str]:
+    """`text` in a fenced block no run of backticks inside it can close."""
+    longest = max((len(run) for run in re.findall(r"`+", text)), default=0)
+    fence = "`" * max(3, longest + 1)
+    return [fence, text, fence]
+
+
+def _run_sentence(body: dict[str, Any], entry: dict[str, Any]) -> str:
+    run = body["run"]
+    return (
+        f"Run {run['id']} on `{str(run['head_sha'])[:12]}` (`{run['head_branch']}`): {run['status']} / {run['conclusion']}; "
+        f"failed steps: {_failed(body)}. Observation {_short(entry['object'])}, taken {body['retrieved_utc']}."
+    )
+
+
+def _render_later_evidence(root: Path, manifest: dict[str, Any]) -> list[str]:
+    """The three sections that say what later evidence shows of a report. Empty if there is nothing to say."""
+    observations = _observations(root, manifest)
+    by_object = {e["object"]: e for e in manifest["objects"]}
+    lines: list[str] = []
+    unfinished = unfinished_lines(root, manifest)
+    if unfinished:
+        lines += [
+            "",
+            "## Lines of a report that call a run unfinished, and how the run ended",
+            "",
+            "Derived, not chosen: every line of an archived report that names a workflow run and matches the",
+            "pattern below (case ignored), verbatim, followed by what the archive holds of each run the line",
+            "names. A line may name finished runs beside the unfinished one; all of them are listed.",
+            "",
+            *_verbatim(_UNFINISHED.pattern),
+        ]
+        for entry, number, line, named in unfinished:
+            lines += ["", f"**{entry['title']}** {_short(entry['object'])}, line {number}:", "", *_verbatim(line), ""]
+            for run_id in named:
+                held = observations.get(run_id)
+                lines.append(f"- {_run_sentence(held[1], held[0])}" if held else f"- Run {run_id}: **no observation is held**.")
+    unnamed = unnamed_runs_on_commit(root, manifest)
+    if unnamed:
+        lines += [
+            "",
+            "## Runs on the commit a report is about that the report does not name",
+            "",
+            "Derived, not chosen: a run the archive has an observation of (because another report names it),",
+            "on exactly the commit this report is about, which this report's text does not mention. The report",
+            "could not have said how it ended.",
+            "",
+        ]
+        for entry, runs in unnamed:
+            for run_id in runs:
+                held = observations[run_id]
+                lines.append(f"- **{entry['title']}** {_short(entry['object'])} about `{entry['describes']['commit'][:12]}`: {_run_sentence(held[1], held[0])}")
+    settlements = [s for s in manifest.get("settlements") or [] if s.get("report") in by_object and s.get("by") in by_object]
+    if settlements:
+        lines += [
+            "",
+            "## Sentences of a report that a later archived object settles",
+            "",
+            "Recorded with `python3 scripts/evidence_archive.py settle`. Which sentence is paired with which",
+            "object was a person's choice; the words are not. The first block is part of one line of the report,",
+            "character for character. What follows it is read from the object named: a run observation's fields,",
+            "one kept line of a job's log, or part of one line of another archived report about the same commit.",
+            "The gate refuses a pairing whose words are not in the objects, a run that neither is named in the",
+            "quoted words nor ran on the commit the report is about, and a report about another commit. The",
+            "later object is evidence of what it observed, at its own date; it is not a statement about this tree.",
+        ]
+        previous = None
+        for settlement in settlements:
+            report = by_object[settlement["report"]]
+            by = by_object[settlement["by"]]
+            text = (root / report["object"]).read_text() if (root / report["object"]).is_file() else ""
+            if (settlement["report"], settlement["quote"]) != previous:
+                quoted_at = _quoted_line(text, str(settlement.get("quote")))
+                lines += ["", f"**{report['title']}** {_short(report['object'])}, line {quoted_at}, said:", "", *_verbatim(str(settlement.get("quote"))), ""]
+            previous = (settlement["report"], settlement["quote"])
+            if settlement.get("kind") == SETTLED_BY_REPORT:
+                other = (root / by["object"]).read_text() if (root / by["object"]).is_file() else ""
+                lines += [
+                    f"- The {by['title']} {_short(by['object'])}, about the same commit, line {_quoted_line(other, str(settlement.get('by_quote')))}, says:",
+                    "",
+                    *[f"  {row}" for row in _verbatim(str(settlement.get("by_quote")))],
+                ]
+            elif by["kind"] == RUN and (root / by["object"]).is_file():
+                body = json.loads((root / by["object"]).read_text())
+                if settlement.get("kind") == SETTLED_BY_LOG_LINE:
+                    kept = _log_line(body, str(settlement.get("job")), int(settlement.get("log_line") or 0))
+                    lines += [
+                        (
+                            f"- Run {body['run']['id']} on `{str(body['run']['head_sha'])[:12]}`, job `{settlement.get('job')}`, log line {settlement.get('log_line')} "
+                            f"(observation {_short(by['object'])}, taken {body['retrieved_utc']}):"
+                        ),
+                        "",
+                        *[f"  {row}" for row in _verbatim(str(kept))],
+                    ]
+                else:
+                    lines.append(f"- {_run_sentence(body, by)}")
+    return lines
+
+
 def render(root: Path, manifest: dict[str, Any]) -> str:
     observations = _observations(root, manifest)
     reports = [e for e in manifest["objects"] if e["kind"] == REPORT]
@@ -369,13 +734,14 @@ def render(root: Path, manifest: dict[str, Any]) -> str:
         "",
         "Generated by `scripts/evidence_archive.py` from `docs/archive/MANIFEST.json` and the objects it",
         "lists; nothing here is typed, and `make check-evidence-archive` (in `make validate`) fails if this",
-        "page is not that rendering (`docs/DECISIONS.md` D151).",
+        "page is not that rendering (`docs/DECISIONS.md` D151, D159).",
         "",
         "**None of these files describes the tree it sits in.** Each report was written outside the",
         "repository about the one commit named beside it, and is kept byte for byte under the SHA-256 of",
         "its bytes. It is evidence of what was reported at that commit. Where a report says a run had not",
-        "finished, the run table below gives how it ended; the report itself is not edited. For what is",
-        "true now, read `docs/HANDOFF.md`.",
+        "finished, the run table below gives how it ended; the report itself is not edited. Three sections",
+        "after the run table say, from archived objects only, what later evidence shows of a report's own",
+        "status lines. For what is true now, read `docs/HANDOFF.md`.",
         "",
         "## Reports",
         "",
@@ -416,6 +782,7 @@ def render(root: Path, manifest: dict[str, Any]) -> str:
             f"| {run_id} | `{run['head_branch']}` | `{str(run['head_sha'])[:12]}` | {run['status']} / {run['conclusion']} | {_failed(body)} "
             f"| {_short(obs_entry['object'])} | {body['retrieved_utc']} | {', '.join(f'`{d}`' for d in named_by.get(run_id, []))} |"
         )
+    lines += _render_later_evidence(root, manifest)
     excerpts = [(run_id, body, block) for run_id, (_, body) in sorted(observations.items()) for block in body.get("log_excerpts") or []]
     if excerpts:
         lines += ["", "## Log lines kept", ""]
@@ -612,6 +979,15 @@ def check(root: Path) -> tuple[list[str], list[str]]:
         findings.append(f"{INDEX} is not the rendering of the manifest and the objects: `python3 scripts/evidence_archive.py --render`")
     # 6. citations resolve.
     findings += citation_errors(root)
+    # 7, 8. a settlement quotes, and its evidence is about the same thing.
+    findings += settlement_errors(root, manifest)
+    for wave, role in waves_without_a_role(manifest):
+        notes.append(f"wave {wave} has no {role.replace('-', ' ')} in the archive")
+    notes.append(
+        f"{len(unfinished_lines(root, manifest))} report line(s) call a run unfinished; "
+        f"{sum(len(runs) for _, runs in unnamed_runs_on_commit(root, manifest))} observed run(s) on a report's commit are not named by it; "
+        f"{len(manifest.get('settlements') or [])} settlement(s)"
+    )
     notes.append(f"{len(entries)} object(s): {len(reports)} report(s), {len(observations)} run observation(s)")
     return findings, notes
 
@@ -633,8 +1009,51 @@ def main(argv: list[str] | None = None) -> int:
     observe.add_argument("run_id", type=int)
     observe.add_argument("--log-lines", help="regex; keep the matching lines of each failed job's log (needs GITHUB_TOKEN)")
     observe.add_argument("--for", dest="for_object", help="file it under this report only (object path or digest prefix)")
+    wave = commands.add_parser("archive-wave", help="NETWORK, read-only: archive a wave's reports and observe every run the archive names and lacks; repeatable")
+    wave.add_argument("--wave", type=int, required=True)
+    wave.add_argument("--describes-branch", required=True)
+    wave.add_argument("--describes-commit", required=True)
+    wave.add_argument("--integration", type=Path, help="the integration report, as written")
+    wave.add_argument("--verifier", type=Path, help="the independent verifier's report, as written")
+    wave.add_argument("--log-lines", help="regex; keep the matching lines of each failed job's log of the runs observed now (needs GITHUB_TOKEN)")
+    settled = commands.add_parser("settle", help="offline: record that an archived object settles words of an archived report")
+    settled.add_argument("--report", required=True, help="the report: object path or digest prefix")
+    settled.add_argument("--quote", required=True, help="part of one line of the report, character for character")
+    settled.add_argument("--by", required=True, help="the evidence: object path, digest prefix, or a run id")
+    settled.add_argument("--log-line", type=int, help="with a run: the number of one kept log line")
+    settled.add_argument("--job", help="with --log-line: the job whose log it is, if more than one kept that line number")
+    settled.add_argument("--by-quote", help="with a report: part of one line of it, character for character")
+    commands.add_parser("pending", help="offline: runs named without an observation, waves with one role only")
     args = parser.parse_args(argv)
     root = args.root.resolve()
+
+    if args.command == "archive-wave":
+        files = [(path, role) for path, role in ((args.integration, ROLES[0]), (args.verifier, ROLES[1])) if path is not None]
+        if not files:
+            raise SystemExit("evidence-archive: archive-wave takes --integration, --verifier or both")
+        done, missing = archive_wave(root, wave=args.wave, branch=args.describes_branch, commit=args.describes_commit, files=files, log_lines=args.log_lines)
+        for line in done:
+            print(f"evidence-archive: {line}")
+        for line in missing:
+            print(f"evidence-archive: NOT ARCHIVED: {line}", file=sys.stderr)
+        if missing:
+            print(f"evidence-archive: {len(missing)} run(s) still lack an observation; run the same command again once they have finished.", file=sys.stderr)
+            return 1
+        print("evidence-archive: every run the archived reports name has an observation; commit docs/archive/ and run `make check-evidence-archive`.")
+        return 0
+    if args.command == "settle":
+        if args.log_line is not None and args.by_quote is not None:
+            raise SystemExit("evidence-archive: --log-line is for a run observation and --by-quote for a report; give one")
+        settlement = settle(root, report=args.report, quote=args.quote, by=args.by, log_line=args.log_line, job=args.job, by_quote=args.by_quote)
+        print(f"evidence-archive: recorded ({settlement['kind']}) on {settlement['report'].rsplit('/', 1)[-1][:12]} by {settlement['by'].rsplit('/', 1)[-1][:12]}")
+        return 0
+    if args.command == "pending":
+        lines = pending(root)
+        for line in lines:
+            print(f"evidence-archive: {line}")
+        if not lines:
+            print("evidence-archive: nothing pending: every named run has an observation and every archived wave has both reports.")
+        return 1 if any(line.startswith("run ") for line in lines) else 0
 
     if args.command == "add":
         rel = add_report(root, args.file, role=args.role, wave=args.wave, branch=args.describes_branch, commit=args.describes_commit, title=args.title)
@@ -657,7 +1076,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"check-evidence-archive: {finding}", file=sys.stderr)
             print(f"check-evidence-archive: REFUSING, {len(findings)} finding(s).", file=sys.stderr)
             return 1
-        print(f"check-evidence-archive: every object under {OBJECTS}/ is its digest, is about a commit of this history, and has its runs on record.")
+        print(f"check-evidence-archive: every object under {OBJECTS}/ is its digest, is about a commit of this history, and has its runs on record; every settlement quotes its objects.")
         return 0
     parser.print_help()
     return 2
