@@ -425,7 +425,7 @@ manipulation over-calls in either judge carry the \texttt{idle-grip} tag. Instea
 concentrate on frames showing another person's hands (\texttt{other-person}: 2 of 9 vendor
 $\geq$1-hand over-calls and 3 of 10 vendor manipulation over-calls), motion blur (\texttt{blur}:
 3 of 10 \texttt{Qwen3-VL} manipulation over-calls), frame-edge cropping, self-contact, or
-untagged scenes where the model hallucinates a hand or active task.
+untagged scenes where the judge reports a hand or an active task that the rater did not.
 
 \begin{table}[t]
 \centering\footnotesize
@@ -467,7 +467,7 @@ vendor's stored labels and the open judge.}
 Because the evaluation release ships Build AI's stored \texttt{gemini-2.5-flash} labels for all
 9{,}800 non-gold frames per corpus (disjoint from the 200-frame gold pools by construction),
 using those stored labels as the PPI++ model arm corrects the vendor's published figures directly
-for their own judge's error while collapsing the iid unlabelled variance term to under 1\% of
+for their own judge's error while collapsing the iid unlabelled variance term to under 2\% of
 total variance (Appendix~\ref{app:ppivar}). Table~\ref{tab:vendorprev} reports these primary
 gold-corrected prevalences, and Figure~\ref{fig:forest} compares the published active-manipulation
 marks against both the vendor full-arm ($N = 9{,}800$) and open-judge ($N \approx 140$) PPI++
@@ -702,7 +702,7 @@ bound rather than a direct cluster-robust estimator.}
 Table~\ref{tab:replication} compares our self-hosted \texttt{Qwen3-VL-8B-Instruct-FP8} judge
 against Build AI's published \texttt{gemini-2.5-flash} figures at $N = 10{,}000$ on both the 10K
 release (pre-registered as H1) and the subsequent 100K release (non-pre-registered extension).
-On both releases a year apart, \texttt{Qwen3-VL} lands within 1 percentage point of the published
+On both releases, \texttt{Qwen3-VL} lands within 1 percentage point of the published
 $\geq$1-hand and active-manipulation rates, while exceeding the published two-hands rate by
 6.32\,pp (10K) and 6.14\,pp (100K). Because H1 required all three figures within $\pm 2$\,pp, H1
 fails its pre-registered criterion. On the gold set, \texttt{Qwen3-VL} over-calls two hands more
@@ -844,7 +844,7 @@ inexpensive steps: (1) publish a cluster-aware confidence interval alongside eve
 error (over-calling vs.\ under-calling) rather than only aggregate accuracy; (3) ship stable
 frame-to-worker and frame-to-site identifiers in evaluation releases so external auditors can
 verify sampling frames and run Cluster-Robust PPI++ \citep{broska2026crppi}; and (4) version the
-exact prompt and model snapshot used to produce the published table. Re-running an independent
+exact prompt and model snapshot used to produce the published table. Re-running a self-hosted
 open-weights judge costs roughly \$9 per 10{,}000 frames on commodity GPU capacity and requires no
 proprietary API.
 
@@ -895,8 +895,8 @@ Single-pass VLM quality metrics published without intervals or human calibration
 measurement hazards that show up directly on Egocentric-10K. First, against our \vernierNPrimary{}-frame
 single-rater gold set, the vendor's own stored \texttt{gemini-2.5-flash} labels over-call $\geq$1
 hand on 9 of 24 at-risk frames while under-calling 0 of 129, and over-call active manipulation on
-10 of 33 against 4 of 120---an asymmetry of error rates corroborated by an open-weights judge
-across both tasks, though the paired test of net over-calling is significant for the vendor only
+10 of 33 against 4 of 120---an asymmetry of error rates that an open-weights judge also shows
+on the same frames on both tasks (not independent evidence, \S\ref{sec:errdir}), though the paired test of net over-calling is significant for the vendor only
 on $\geq$1 hand pooled over corpora ($p = \vernierNetGemHandP{}$; manipulation
 $p = \vernierNetGemManipP{}$) and in no single corpus.
 Second, video frames are clustered by camera wearer and factory: worker clustering widens
@@ -1081,7 +1081,7 @@ bounds on width.}
 \input{generated/ppi_variance}
 \caption{PPI++ variance decomposition for both the vendor full arm ($N = 9{,}800$) and the
 open-judge pool ($N \approx 140$). Moving from $N \approx 140$ to $N = 9{,}800$ collapses the
-iid unlabelled variance share from 20--45\% to under 1\%, leaving gold sample size (and, under
+iid unlabelled variance share from 20--45\% to under 2\%, leaving gold sample size (and, under
 clustering, the cluster variance floor) as the binding constraint.}
 \label{tab:ppivar}
 \end{table}
