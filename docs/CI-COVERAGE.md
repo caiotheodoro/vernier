@@ -184,6 +184,61 @@ Without git history, in a shallow clone, or without the recorded commit, nothing
 and the gate prints that. Under a `pull_request` event the status is computed for the pull
 request's head, not for the merge commit GitHub checks out.
 
+## Closing the record on a final head
+
+The table above ends at "push, `make ci-runs-all`, `make ci-runs-status`". After that the
+paper's build stamp names the commit before the record and has to be retaken alone (D111), the
+retake has to name every branch whose runs committed reports are filed under (D153), and the
+head's run has to have finished and passed first. Each of those has been missed once and found
+by a verifier. `scripts/ci_record_close.py` is the list as one command, run by the integration
+on its pushed final head and not on a worker branch:
+
+| Command | Network | What it does |
+|---|---|---|
+| `make ci-record-close-plan` | no | prints where the record stands and what a close would observe and commit |
+| `make ci-record-close` | read-only GETs | records the pushed head's green run and retakes the stamp, in two local commits; pushes nothing |
+| `make check-ci-record-close` | no | fails unless this head is closed |
+
+`make ci-record-close` refuses, with nothing written, when tracked files have uncommitted
+changes; when GitHub's head of the branch is not this commit; when that commit has no run, a
+run that has not finished (`WAIT=minutes` polls it), or a run that did not conclude `success`;
+when the full observation, judged in memory, does not list that run with every job `success`;
+and when the retake would no longer list a run that a directory under
+`docs/observations/ci-runs/` or `docs/observations/ci-logs/` is filed under. It names the
+branches the committed record names plus the current one and `ALSO`, with at least as many runs
+per branch as the committed record had. After writing it runs `check-ci-workflow`'s rendering
+check, `check-ci-observations` and `check-ci-runs-status` on the three files and restores them
+if one fails. The stamp is written by `scripts/export_paper_tables.py`; if that changes any
+file but the stamp, or more of the stamp than its revision line, the stamp is not committed. A
+red run is still recorded with `make ci-runs-all`: the close is for a head that passed.
+
+`make check-ci-record-close` holds five things offline. The record names a branch head. That
+commit is in this history and no merge commit lies between it and `HEAD`. The record's run of
+it concluded `success` in every job. The tree at `HEAD` differs from the tree at that commit
+only in `docs/CI-RUNS.json`, `docs/CI-RUNS.md`, the generated status block of `docs/HANDOFF.md`
+and the revision line of `paper/generated/provenance.tex`. The handoff block and the stamp are
+the ones this `HEAD` needs. So the tree GitHub passed is this tree apart from the statement
+that it passed. Unlike `check-ci-runs-status` it fails on a record that predates an integration
+even when the handoff says so, which is why it is not in `make validate`: the first push of an
+integrated head has no run yet and has to be able to pass.
+
+**Limits.** The two commits the close makes have runs of their own, which no record can hold;
+the check shows only that their trees are a passed tree plus the record. Whether GitHub still
+has the run needs the network. The availability snapshot, the publish plan and the paper
+candidate record are not retaken by the close; none hashes a file the close writes, and
+`make validate` on the closed head is what would say otherwise. The close writes no decision
+entry and edits no sentence of the handoff outside the generated block. `tests/test_ci_record_close.py`
+runs it against a stand-in for GitHub. No close made by it is committed on the branch that
+added it: the worker who wrote it reports one rehearsal against GitHub in a scratch clone of
+the seventh integrated head, whose two commits were discarded, and that report is not
+committed evidence. The first committed close is the integration's.
+
+The integrated branch of the wave before is listed run by run only if it is named: the close
+names the branches the committed record names, and that record may have been a worker
+branch's. `make ci-record-close ALSO="<the previous integrated branch>"` adds it; without it
+that branch's head still appears in the table of every remote head, with its run and
+conclusion.
+
 ## What keeps it that way
 
 `scripts/check_ci_workflow.py` (`make check-ci-workflow`, part of `make validate`, and a step
