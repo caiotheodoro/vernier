@@ -11,7 +11,8 @@
         domain-bias distil calibrate probe card validate privacy-gate \
         test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures margin paper paper-tables install-hooks paper-source \
         cluster-posthoc inter-rater-v2 uncertainty \
-        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic freeze-dinov2-features ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow check-ci-observations ci-runs ci-runs-all ci-runs-status check-ci-runs-status check-paper-stamp paper-rc check-paper-rc ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish coverage-caveat check-coverage-caveat check-registered-boundaries h2-replay r2-rehearsal check-r2-rehearsal waiver-cleanup-check waiver-cleanup-observe waiver-removal hf-package hf-package-verify hf-load-check snapshot-status ppi-coverage-profile hf-package-offline check-space-build waiver-followup-check waiver-followup-clone waiver-followup-github waiver-followup-rehearse paper-rc-status check-paper-rc-status rater-review-sensitivity hf-publish-dry-run hf-load-verify hf-ready hf-publish-package paper-rc-read posthoc-companion check-posthoc-companion check-evidence-archive evidence-archive-index check-branch-reconcile ppi-coverage-surface ppi-surface-kernel-experiment
+        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic freeze-dinov2-features ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow check-ci-observations ci-runs ci-runs-all ci-runs-status check-ci-runs-status check-paper-stamp paper-rc check-paper-rc ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish coverage-caveat check-coverage-caveat check-registered-boundaries h2-replay r2-rehearsal check-r2-rehearsal waiver-cleanup-check waiver-cleanup-observe waiver-removal hf-package hf-package-verify hf-load-check snapshot-status ppi-coverage-profile hf-package-offline check-space-build waiver-followup-check waiver-followup-clone waiver-followup-github waiver-followup-rehearse paper-rc-status check-paper-rc-status rater-review-sensitivity hf-publish-dry-run hf-load-verify hf-ready hf-publish-package paper-rc-read posthoc-companion check-posthoc-companion check-evidence-archive evidence-archive-index check-branch-reconcile ppi-coverage-surface ppi-surface-kernel-experiment \
+        r2-decisions check-r2-decisions r2-decisions-status r2-reseal-check r2-adjudication-preflight r2-adjudication-audit r2-estimate r2-notes-template r2-c1-blast-radius check-r2-c1-blast-radius
 
 NOT_YET = @echo "not yet implemented -- see docs/HANDOFF.md for which wave lands this" >&2 && exit 1
 PASS ?= primary
@@ -194,6 +195,39 @@ r2-rehearsal: ## docs/R2-RUNBOOK.md: run the whole second-rater workflow and its
 check-r2-rehearsal: ## The committed docs/R2-REHEARSAL.{json,md} are what a rehearsal run writes now, and no step differs from the runbook.
 	python3 scripts/r2_rehearsal.py --check
 
+r2-decisions: ## docs/R2-DECISIONS.md: the options conflicts C1 and C2 leave open, with controls run in a scratch directory with nobody answering; rewrite docs/R2-DECISIONS.{json,md}. Decides nothing, writes no label.
+	python3 scripts/r2_decisions.py record
+
+check-r2-decisions: check-r2-c1-blast-radius ## The committed docs/R2-DECISIONS.{json,md} are what a run writes now and every control holds.
+	python3 scripts/r2_decisions.py record --check
+
+r2-decisions-status: ## Where the second-rater study stands in this checkout and which conflict bites next. Read-only.
+	python3 scripts/r2_decisions.py status
+
+r2-reseal-check: ## C1: a sealed primary.json only grew, on one manifest's frames; prints the lock lines a re-sealing would replace and replaces none. Usage: make r2-reseal-check RATER=<id> [MANIFEST=V2-EXTRA-117] [BASE=<commit>]
+	@test -n "$(RATER)" || { echo "r2-reseal-check: RATER=<rater id> is required" >&2; exit 2; }
+	python3 scripts/r2_decisions.py reseal-check --rater "$(RATER)" $(if $(MANIFEST),--manifest "$(MANIFEST)") $(if $(BASE),--base "$(BASE)")
+
+r2-adjudication-preflight: ## Before a consensus session: the adjudication manifest is blind, inside its registered manifest and sealed, and both raters have finished. Read-only. Usage: make r2-adjudication-preflight RATER=<r2> [R1=caio]
+	@test -n "$(RATER)" || { echo "r2-adjudication-preflight: RATER=<second rater id> is required" >&2; exit 2; }
+	python3 scripts/r2_decisions.py adjudication-preflight --r1 "$(R1)" --r2 "$(RATER)"
+
+r2-adjudication-audit: ## C2: the consensus store against the order of its own manifest; the strict auditor is run unchanged. Usage: make r2-adjudication-audit [REQUIRE_COMPLETE=1] [OUT=<path>]
+	python3 scripts/r2_decisions.py adjudication-audit $(if $(REQUIRE_COMPLETE),--require-complete) $(if $(OUT),--out "$(OUT)")
+
+r2-estimate: ## Frames per stage and minutes at the first rater's recorded pace; a price only when RATE is given. Read-only. Usage: make r2-estimate [RATE=<per hour>]
+	python3 scripts/r2_decisions.py estimate $(if $(RATE),--hourly-rate "$(RATE)")
+
+r2-notes-template: ## Print one SESSION-NOTES.md entry: the runbook's blinding questions and the operator's lines, unanswered. Read-only. Usage: make r2-notes-template RATER=<id> [MANIFEST=<stem>] [PASS=primary|retest]
+	@test -n "$(RATER)" || { echo "r2-notes-template: RATER=<rater id> is required" >&2; exit 2; }
+	python3 scripts/r2_decisions.py notes-template --rater "$(RATER)" --pass $(PASS) $(if $(MANIFEST),--manifest "$(MANIFEST)")
+
+r2-c1-blast-radius: ## C1 past the freeze line: which generators of committed artifacts read records appended to the first rater's pass file. Runs the deterministic-artifact gate twice in a scratch clone (minutes; Python 3.11); rewrites docs/observations/r2-c1-blast-radius.json.
+	python3 scripts/r2_c1_blast_radius.py
+
+check-r2-c1-blast-radius: ## The committed blast-radius record is well formed, has a complete baseline and holds no answer field. Runs nothing.
+	python3 scripts/r2_c1_blast_radius.py --check
+
 check-reproduction: ## Re-run every offline analysis step; fail unless it rewrites the committed result files byte for byte (docs/REPRODUCTION.md)
 	python3 scripts/check_reproduction.py
 
@@ -279,7 +313,7 @@ release: check-paper-stamp  ## Build the deterministic public bundles + RELEASE_
 release-verify: ## Re-hash release/dist/ against its own index and checksums.
 	python3 scripts/build_release.py --verify release/dist
 
-validate: privacy-gate secret-scan check-frozen check-ci-workflow check-ci-observations check-ci-runs-status check-evidence-archive release-hygiene test typecheck fixtures check-stale-prose check-prose-figures check-coverage-caveat check-posthoc-companion coverage-accounting check-release-metadata check-paper-rc-status check-hf-publish check-deterministic check-reproduction check-r2-rehearsal check-registered-boundaries  ## All gates: structure, no placeholders, internal consistency, privacy, secrets, freeze, no stale design language, reproducible artifacts, CI still covering them.
+validate: privacy-gate secret-scan check-frozen check-ci-workflow check-ci-observations check-ci-runs-status check-evidence-archive release-hygiene test typecheck fixtures check-stale-prose check-prose-figures check-coverage-caveat check-posthoc-companion coverage-accounting check-release-metadata check-paper-rc-status check-hf-publish check-deterministic check-reproduction check-r2-rehearsal check-r2-decisions check-registered-boundaries  ## All gates: structure, no placeholders, internal consistency, privacy, secrets, freeze, no stale design language, reproducible artifacts, CI still covering them.
 
 # docs/PRIVACY-CI.md describes each of the five gates below, what it cannot see, and how CI
 # runs the history-wide forms.

@@ -1,0 +1,578 @@
+{
+  "controls": [
+    {
+      "expected": "no finding",
+      "held": true,
+      "id": "c1.baseline_freeze_holds",
+      "observed": {
+        "findings": 0
+      },
+      "what": "the freeze gate on the scratch copy, untouched"
+    },
+    {
+      "expected": "unchanged, nothing appended",
+      "held": true,
+      "id": "c1.reseal_check_unchanged",
+      "observed": {
+        "records_appended": 0,
+        "status": "unchanged"
+      },
+      "what": "the re-seal check on the sealed file itself"
+    },
+    {
+      "expected": "one finding, on that file, before and after --write: the conflict as the runbook records it",
+      "held": true,
+      "id": "c1.freeze_refuses_growth",
+      "observed": {
+        "files": [
+          "data/labels/caio/primary.json"
+        ],
+        "findings": 1,
+        "findings_after_write": 1
+      },
+      "what": "three placeholder records appended to the scratch copy of the first rater's sealed pass file, then check_frozen.py --write"
+    },
+    {
+      "expected": "grew_only: the sealed records unchanged, every appended record on a manifest frame, the manifest complete",
+      "held": true,
+      "id": "c1.reseal_check_accepts_growth",
+      "observed": {
+        "manifest_complete_in_the_appended_records": true,
+        "manifest_frames": 117,
+        "records_appended": 117,
+        "records_now": 270,
+        "records_sealed": 153,
+        "sealed_bytes_are_a_prefix_of_the_file_now": true,
+        "status": "grew_only"
+      },
+      "what": "one placeholder appended for every frame of V2-EXTRA-117"
+    },
+    {
+      "expected": "refused, every one",
+      "held": true,
+      "id": "c1.reseal_check_negative_controls",
+      "observed": {
+        "an_appended_record_on_a_frame_already_labelled": "refused",
+        "an_appended_record_on_a_frame_outside_the_manifest": "refused",
+        "an_earlier_record_changed_in_one_field": "refused",
+        "an_earlier_record_removed": "refused",
+        "no_lock_line_names_the_file": "refused",
+        "the_baseline_is_not_the_sealed_file": "refused",
+        "the_file_shortened": "refused",
+        "two_earlier_records_swapped": "refused"
+      },
+      "what": "eight planted cases the re-seal check must refuse"
+    },
+    {
+      "expected": "the plain gate passes; the --base gate, which CI runs on every push, refuses the same commit twice over (the file, and the rewritten line)",
+      "held": true,
+      "id": "c1.reseal_meets_the_base_check",
+      "observed": {
+        "base_findings_name": [
+          "data/labels/caio/primary.json",
+          "docs/FROZEN.sha256"
+        ],
+        "findings_against_base": 2,
+        "findings_plain": 0
+      },
+      "what": "the lock line replaced by hand with the grown file's digest and committed; then check_frozen.py and check_frozen.py --base <the commit before>"
+    },
+    {
+      "expected": "the builder's check finds no V2-R2-153 frame missing and none outside both manifests; the batches stay 93 and 60",
+      "held": true,
+      "id": "c1.registered_readers_tolerate_growth",
+      "observed": {
+        "batch_1": 93,
+        "batch_2": 60,
+        "builder_missing": 0,
+        "builder_outside": 0
+      },
+      "what": "the two readers the second registration names, on the grown scratch file: the manifest builder's --check conditions, and the analysis's batch split"
+    },
+    {
+      "expected": "the freeze gate passes before and after; the sealed export holds the pass file's digest as it stood, and the pass file itself has no lock line",
+      "held": true,
+      "id": "c1.unsealed_pass_file_can_grow_under_a_sealed_export",
+      "observed": {
+        "cli_exit": [
+          0,
+          0
+        ],
+        "export_pins_the_pass_file_digest": true,
+        "findings_after_growth": 0,
+        "findings_untracked": 0,
+        "sealed_under_the_rater": [
+          "data/labels/<rater>/audit_export.scratch.json"
+        ]
+      },
+      "what": "a placeholder rater's pass file left untracked, its audit export and audit log tracked and the export sealed, then two more placeholder records"
+    },
+    {
+      "expected": "one finding on the pass file: tracking it is what seals it",
+      "held": true,
+      "id": "c1.tracked_pass_file_is_sealed_at_once",
+      "observed": {
+        "cli_exit": 0,
+        "findings": 1
+      },
+      "what": "the same pass file tracked (`git add data/labels/<rater>/`, as the runbook's stage end has it), check_frozen.py --write, then one more placeholder record"
+    },
+    {
+      "expected": "presentation_order is the only check not passing: the conflict as the runbook records it",
+      "held": true,
+      "id": "c2.strict_audit_cannot_pass",
+      "observed": {
+        "cli_exit": [
+          0,
+          0
+        ],
+        "records": 5,
+        "strict_not_passing": [
+          "presentation_order=warn"
+        ]
+      },
+      "what": "a placeholder consensus pass over a stand-in manifest of 5 frames, then the strict auditor unchanged"
+    },
+    {
+      "expected": "passes part-way; with --require-complete refuses part-way and passes when complete",
+      "held": true,
+      "id": "c2.companion_passes_a_clean_consensus_pass",
+      "observed": {
+        "complete": {
+          "failing": [],
+          "passes": true,
+          "strict_presentation_order": "warn"
+        },
+        "partial": {
+          "failing": [],
+          "passes": true,
+          "strict_presentation_order": "warn"
+        },
+        "partial_require_complete": {
+          "failing": [
+            "consensus_order"
+          ],
+          "passes": false,
+          "strict_presentation_order": "warn"
+        }
+      },
+      "what": "the companion audit on the same store, part-way and complete"
+    },
+    {
+      "expected": "the companion refuses every one",
+      "held": true,
+      "id": "c2.companion_negative_controls",
+      "observed": {
+        "a_consensus_session_on_a_registered_manifest": {
+          "cli_exit": 0,
+          "failing": [
+            "consensus_order",
+            "consensus_sessions_on_the_manifest_on_disk"
+          ],
+          "passes": false,
+          "strict_presentation_order": "warn"
+        },
+        "a_retest_pass_in_the_consensus_store": {
+          "failing": [
+            "no_consensus_retest",
+            "strict_audit_passes_apart_from_presentation_order"
+          ],
+          "passes": false,
+          "strict_presentation_order": "warn"
+        },
+        "restored_passes": true,
+        "the_audit_log_edited": {
+          "failing": [
+            "strict_audit_passes_apart_from_presentation_order"
+          ],
+          "passes": false,
+          "strict_presentation_order": "warn"
+        },
+        "the_manifest_carries_an_answer_field": {
+          "failing": [
+            "consensus_manifest_blind_and_inside:V2-R2-153",
+            "consensus_sessions_on_the_manifest_on_disk"
+          ],
+          "passes": false,
+          "strict_presentation_order": "warn"
+        },
+        "the_manifest_holds_a_frame_outside_its_registered_manifest": {
+          "failing": [
+            "consensus_manifest_blind_and_inside:V2-R2-153",
+            "consensus_order",
+            "consensus_sessions_on_the_manifest_on_disk"
+          ],
+          "passes": false,
+          "strict_presentation_order": "warn"
+        },
+        "the_manifest_is_gone": {
+          "failing": [
+            "consensus_order",
+            "consensus_sessions_on_the_manifest_on_disk"
+          ],
+          "passes": false,
+          "strict_presentation_order": "warn"
+        },
+        "the_manifest_replaced_after_the_pass": {
+          "failing": [
+            "consensus_order",
+            "consensus_sessions_on_the_manifest_on_disk"
+          ],
+          "passes": false,
+          "strict_presentation_order": "warn"
+        },
+        "two_stored_labels_swapped": {
+          "failing": [
+            "consensus_order",
+            "strict_audit_passes_apart_from_presentation_order"
+          ],
+          "passes": false,
+          "strict_presentation_order": "warn"
+        }
+      },
+      "what": "eight planted faults in the consensus store, its manifest or its log; the store is restored between them and passes again before the last"
+    },
+    {
+      "expected": "not ready, and it says each of those",
+      "held": true,
+      "id": "preflight.refuses_a_manifest_before_both_raters_finish",
+      "observed": {
+        "failing": [
+          "both_raters_finished_before_the_manifest:V2-R2-153",
+          "consensus_manifest_sealed:V2-R2-153",
+          "consensus_order",
+          "consensus_sessions_on_the_manifest_on_disk"
+        ],
+        "ready": false
+      },
+      "what": "the consensus preflight where an adjudication manifest is on disk, the second placeholder rater has not finished, the manifest has no lock line, and the consensus store holds a session on a registered manifest"
+    }
+  ],
+  "estimate": {
+    "calendar_floor": "none for the primary passes or the consensus pass; a retest frame becomes eligible 7 days after its primary label",
+    "consensus_note": "the consensus pass covers the frames the two raters disagree on, a count nobody knows before R2-G1 is computed; the figure is the ceiling, every frame of the manifest. Two people answer together, so person-time is twice the session time",
+    "first_rater_recorded_pace": {
+      "batch_1": {
+        "frames": 93,
+        "seconds_max": 1984,
+        "seconds_mean": 41.44086021505376,
+        "seconds_median": 10,
+        "seconds_q1": 8.0,
+        "seconds_q3": 14.0,
+        "seconds_total": 3854,
+        "wall_clock_seconds_first_to_last_label": 51969.07983
+      },
+      "batch_2": {
+        "frames": 60,
+        "seconds_max": 15,
+        "seconds_mean": 3.85,
+        "seconds_median": 3.0,
+        "seconds_q1": 2.0,
+        "seconds_q3": 4.0,
+        "seconds_total": 231,
+        "wall_clock_seconds_first_to_last_label": 284.012349
+      }
+    },
+    "limits": [
+      "`seconds_spent` is what the CLI timed between showing a frame and the last answer; it is not time in the chair, and the largest values include breaks",
+      "the first rater wrote the rubric and labelled the second batch about three times faster per frame than the first (D085); a second rater reading the rubric for the first time is not that person",
+      "image download on first use, the dry run, the audit after each session and the notes are not in these figures"
+    ],
+    "money": {
+      "about_the_rate": "no hourly rate is recorded in the repository; pass --hourly-rate to price the labelling time",
+      "hourly_rate": null,
+      "judge_calls": 0,
+      "person_cost_at": null,
+      "why_no_judge_call": "docs/PREREG-V2.md: every one of the 270 frames already has committed judge output, and no judge is called for this study"
+    },
+    "retest": {
+      "enforced_by": "--min-separation-days, per frame, on the labelling machine's clock",
+      "max_frames": 50,
+      "min_days_after_that_rater_s_primary_label": 7
+    },
+    "seconds_per_frame_used": {
+      "batch_1_mean": 41.44086021505376,
+      "batch_1_median": 10,
+      "batch_2_mean": 3.85,
+      "batch_2_median": 3.0
+    },
+    "source": "data/labels/caio/primary.json: labelled_at and seconds_spent of the 153 records on V2-R2-153; batches as docs/PREREG-V2.md defines them",
+    "stages": {
+      "consensus pass on V2-EXTRA-117, at most": {
+        "frames": 117,
+        "minutes_at": {
+          "batch_1_mean": 80.80967741935483,
+          "batch_1_median": 19.5,
+          "batch_2_mean": 7.507499999999999,
+          "batch_2_median": 5.85
+        }
+      },
+      "consensus pass on V2-R2-153, at most": {
+        "frames": 153,
+        "minutes_at": {
+          "batch_1_mean": 105.6741935483871,
+          "batch_1_median": 25.5,
+          "batch_2_mean": 9.8175,
+          "batch_2_median": 7.65
+        }
+      },
+      "first rater, V2-EXTRA-117": {
+        "frames": 117,
+        "minutes_at": {
+          "batch_1_mean": 80.80967741935483,
+          "batch_1_median": 19.5,
+          "batch_2_mean": 7.507499999999999,
+          "batch_2_median": 5.85
+        }
+      },
+      "retest, either rater, at most": {
+        "frames": 50,
+        "minutes_at": {
+          "batch_1_mean": 34.53405017921147,
+          "batch_1_median": 8.333333333333334,
+          "batch_2_mean": 3.2083333333333335,
+          "batch_2_median": 2.5
+        }
+      },
+      "second rater, V2-EXTRA-117": {
+        "frames": 117,
+        "minutes_at": {
+          "batch_1_mean": 80.80967741935483,
+          "batch_1_median": 19.5,
+          "batch_2_mean": 7.507499999999999,
+          "batch_2_median": 5.85
+        }
+      },
+      "second rater, V2-R2-153": {
+        "frames": 153,
+        "minutes_at": {
+          "batch_1_mean": 105.6741935483871,
+          "batch_1_median": 25.5,
+          "batch_2_mean": 9.8175,
+          "batch_2_median": 7.65
+        }
+      }
+    }
+  },
+  "matrices": {
+    "C1": {
+      "combination_with_fewest_acts": "C1-A for the second rater and C1-B once for the first rater, after the first rater's last label on V2-EXTRA-117: one re-sealing in all. This is a reading of the table, not a decision.",
+      "options": [
+        {
+          "controls_held": {},
+          "cost": "the confirmatory margin stays exploratory",
+          "first_rater": "not reached",
+          "id": "C1-0",
+          "name": "Do not run Stage 2 (V2-EXTRA-117)",
+          "needs": [
+            "nothing in the tooling",
+            "M-V2 reported as not run, as docs/PREREG-V2.md already words it"
+          ],
+          "registered_text_touched": false,
+          "second_rater": "not reached",
+          "shown_by": []
+        },
+        {
+          "controls_held": {
+            "c1.tracked_pass_file_is_sealed_at_once": true,
+            "c1.unsealed_pass_file_can_grow_under_a_sealed_export": true
+          },
+          "cost": "the second rater's V2-R2-153 labels are in no commit until Stage 2 ends: one disk holds them; the sealed export pins their digest, not their bytes",
+          "first_rater": "not available: the file has been sealed since before the second registration",
+          "id": "C1-A",
+          "name": "Seal a rater's pass file only after that rater's last stage; the stage export carries the state in between",
+          "needs": [
+            "at the end of V2-R2-153: `git add` the export and the audit log by name, not `data/labels/<r2>/`; primary.json stays untracked",
+            "a runbook change to the stage-end commands, by decision entry"
+          ],
+          "registered_text_touched": false,
+          "second_rater": "available",
+          "shown_by": [
+            "c1.unsealed_pass_file_can_grow_under_a_sealed_export",
+            "c1.tracked_pass_file_is_sealed_at_once"
+          ]
+        },
+        {
+          "controls_held": {
+            "c1.freeze_refuses_growth": true,
+            "c1.reseal_check_accepts_growth": true,
+            "c1.reseal_check_negative_controls": true,
+            "c1.reseal_meets_the_base_check": true
+          },
+          "cost": "a sealed human-label file changes once per re-sealing, in the open; the freeze gate's --base check has to be answered for that push",
+          "first_rater": "available, and the only option here that lets the first rater label the extension into the registered file",
+          "id": "C1-B",
+          "name": "Re-seal a pass file that only grew, as a dated entry holding the earlier digest",
+          "needs": [
+            "`make r2-reseal-check RATER=<id>` reports grew_only against the commit that sealed the file",
+            "the lock line replaced by hand in every lock that names the file, in the same commit as the entry",
+            "a decision on the push itself: check_frozen.py --base refuses that commit, and CI runs it on every push"
+          ],
+          "registered_text_touched": false,
+          "second_rater": "available",
+          "shown_by": [
+            "c1.freeze_refuses_growth",
+            "c1.reseal_check_accepts_growth",
+            "c1.reseal_check_negative_controls",
+            "c1.reseal_meets_the_base_check"
+          ]
+        },
+        {
+          "controls_held": {},
+          "cost": "a recorded deviation from the registration; not implemented here",
+          "first_rater": "not available without departing from docs/PREREG-V2.md, which fixes the tool and both commands",
+          "id": "C1-C",
+          "name": "Give the extension its own pass file or rater id",
+          "needs": [
+            "a change to the labelling CLI or to the registered command line, and to how the analysis loads the first rater"
+          ],
+          "registered_text_touched": true,
+          "second_rater": "not available, for the same reason",
+          "shown_by": []
+        }
+      ],
+      "past_the_freeze_line": {
+        "generators_that_read_the_appended_records": [
+          "agreement",
+          "margin",
+          "cluster-posthoc",
+          "rater-review-sensitivity",
+          "ppi-coverage",
+          "ppi-coverage-profile",
+          "ppi-coverage-surface",
+          "uncertainty",
+          "h6-all-labels",
+          "card"
+        ],
+        "generators_unaffected": [
+          "fixtures",
+          "v2-manifests",
+          "net-overcall",
+          "coverage-caveat",
+          "h6-diagnostics",
+          "posthoc-companion",
+          "paper-tables",
+          "space-stats",
+          "registered-boundaries"
+        ],
+        "observed_at_commit": "356b2eb1359a2babd5e9ed5d81b24ea3668ab60c",
+        "reading": "With the first rater's pass file extended, these generators of committed artifacts no longer reproduce the committed bytes, so `make check-deterministic` fails under C1-A and C1-B alike until each is either restricted to the frames of V2-R2-153 or its artifact is regenerated by decision. Which, per generator, is part of the C1 decision.",
+        "record": "docs/observations/r2-c1-blast-radius.json"
+      },
+      "question": "A rater's primary.json is one file for both manifests. Once it is sealed, the next label on V2-EXTRA-117 changes a sealed file.",
+      "the_entry_must_say": [
+        "which option, per rater",
+        "for C1-B: the file, the digest before, the digest after, the records before and after, the manifest, and the commit the comparison was made against (all printed by `make r2-reseal-check`)",
+        "for C1-B: how the push that carries the re-sealing answers check_frozen.py --base",
+        "for each generator that reads the appended records: restricted to the registered frames, or regenerated, and why"
+      ],
+      "who_it_reaches": {
+        "first rater": "always: data/labels/caio/primary.json is sealed now in docs/FROZEN.sha256, release/FROZEN-INPUTS.sha256",
+        "second rater": "only if the pass file is tracked at the end of V2-R2-153 and the rater goes on to V2-EXTRA-117"
+      }
+    },
+    "C2": {
+      "options": [
+        {
+          "controls_held": {
+            "c2.strict_audit_cannot_pass": true
+          },
+          "cost": "nothing checks the order the consensus frames were shown in, and `make r2-audit-export` cannot write an export of the consensus stage",
+          "id": "C2-A",
+          "name": "Leave the auditor; run it without --strict and record presentation_order as the one check not passing",
+          "needs": [
+            "nothing; this is the runbook as it stands"
+          ],
+          "registered_text_touched": false,
+          "shown_by": [
+            "c2.strict_audit_cannot_pass"
+          ]
+        },
+        {
+          "controls_held": {
+            "c2.companion_negative_controls": true,
+            "c2.companion_passes_a_clean_consensus_pass": true
+          },
+          "cost": "two commands with two meanings of the order check; `make r2-audit RATER=adjudication` still exits non-zero",
+          "id": "C2-B",
+          "name": "Leave the auditor; add the companion audit as the consensus stage's exit condition",
+          "needs": [
+            "`make r2-adjudication-audit REQUIRE_COMPLETE=1` exits zero",
+            "a runbook change naming it, by decision entry"
+          ],
+          "registered_text_touched": false,
+          "shown_by": [
+            "c2.companion_passes_a_clean_consensus_pass",
+            "c2.companion_negative_controls"
+          ]
+        },
+        {
+          "controls_held": {
+            "c2.companion_negative_controls": true,
+            "c2.companion_passes_a_clean_consensus_pass": true
+          },
+          "cost": "the meaning of --strict changes for one rater id; the companion's checks are the ones to move",
+          "id": "C2-C",
+          "name": "Change the strict auditor so that the consensus id is held to its own manifest's order",
+          "needs": [
+            "an edit to scripts/r2_audit.py, by decision entry, before the consensus stage",
+            "`make r2-rehearsal` retaken: the step turns DIFFERS until the runbook's section is rewritten, and the auditor's digest in the record changes"
+          ],
+          "registered_text_touched": false,
+          "shown_by": [
+            "c2.companion_passes_a_clean_consensus_pass",
+            "c2.companion_negative_controls"
+          ]
+        }
+      ],
+      "question": "`make r2-audit RATER=adjudication` holds the consensus store to the order seeded for a registered manifest, which the consensus pass does not follow, so it cannot exit zero.",
+      "the_entry_must_say": [
+        "which option",
+        "for C2-B or C2-C: that the order checked is the one seeded for the adjudication manifest on disk, and that every session ran on those bytes",
+        "what pins the end of the consensus stage: the companion's --out record, or an export of the changed auditor"
+      ]
+    }
+  },
+  "repository_label_store": {
+    "byte_identical_before_and_after": true,
+    "scratch_directory_removed": true
+  },
+  "schema": "vernier.r2_decisions/1",
+  "status": {
+    "adjudication_manifests_on_disk": [],
+    "analysis_report_on_disk": false,
+    "c1": {
+      "bites_for_a_second_rater": "only if that rater's primary.json is sealed after V2-R2-153 and the rater then labels V2-EXTRA-117",
+      "bites_for_the_first_rater": "at the first rater's first label on V2-EXTRA-117",
+      "first_rater_pass_is_sealed": true,
+      "second_rater_pass_sealed": {}
+    },
+    "c2": {
+      "bites": "at the audit of the consensus store, after the first consensus session",
+      "consensus_store_exists": false
+    },
+    "rater_directories": [
+      "caio"
+    ],
+    "second_rater_candidates": [],
+    "stores": {
+      "caio": {
+        "on": {
+          "V2-EXTRA-117": 0,
+          "V2-R2-153": 153
+        },
+        "primary_records": 153,
+        "primary_sealed_in": [
+          "docs/FROZEN.sha256",
+          "release/FROZEN-INPUTS.sha256"
+        ]
+      }
+    }
+  },
+  "summary": {
+    "controls": 13,
+    "held": 13,
+    "not_held": []
+  },
+  "what_this_is": "Decision support for conflicts C1 and C2 of docs/R2-RUNBOOK.md: the options the tooling leaves open, what each needs, and controls run in a scratch directory with nobody answering. It decides nothing. Every record a control wrote was a placeholder that was deleted with the scratch directory; nothing here is a label, an agreement figure, or evidence about any frame, rater or judge."
+}

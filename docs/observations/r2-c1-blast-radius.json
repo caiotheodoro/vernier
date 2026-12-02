@@ -1,0 +1,118 @@
+{
+  "baseline": {
+    "gate_exit": 0,
+    "generators": {
+      "agreement": "reproduces",
+      "card": "reproduces",
+      "cluster-posthoc": "reproduces",
+      "coverage-caveat": "reproduces",
+      "fixtures": "reproduces",
+      "h6-all-labels": "reproduces",
+      "h6-diagnostics": "reproduces",
+      "margin": "reproduces",
+      "net-overcall": "reproduces",
+      "paper-tables": "reproduces",
+      "posthoc-companion": "reproduces",
+      "ppi-coverage": "reproduces",
+      "ppi-coverage-profile": "reproduces",
+      "ppi-coverage-surface": "reproduces",
+      "rater-review-sensitivity": "reproduces",
+      "registered-boundaries": "reproduces",
+      "space-stats": "reproduces",
+      "uncertainty": "reproduces",
+      "v2-manifests": "reproduces"
+    }
+  },
+  "first_rater_pass": {
+    "manifest": "V2-EXTRA-117",
+    "path": "data/labels/caio/primary.json",
+    "placeholders_appended": 117,
+    "records_before": 153,
+    "records_in_the_scratch_copy": 270
+  },
+  "gate": {
+    "generators_run": [
+      "fixtures",
+      "v2-manifests",
+      "agreement",
+      "margin",
+      "cluster-posthoc",
+      "net-overcall",
+      "rater-review-sensitivity",
+      "ppi-coverage",
+      "ppi-coverage-profile",
+      "ppi-coverage-surface",
+      "coverage-caveat",
+      "h6-diagnostics",
+      "uncertainty",
+      "h6-all-labels",
+      "card",
+      "posthoc-companion",
+      "paper-tables",
+      "space-stats",
+      "registered-boundaries"
+    ],
+    "script": "scripts/check_deterministic_artifacts.py",
+    "slow_generators_not_run": [
+      "h2-replay-S10k-U",
+      "h2-replay-S10k-S"
+    ]
+  },
+  "generators_not_reproducing_at_baseline": [],
+  "generators_that_read_the_appended_records": [
+    "agreement",
+    "margin",
+    "cluster-posthoc",
+    "rater-review-sensitivity",
+    "ppi-coverage",
+    "ppi-coverage-profile",
+    "ppi-coverage-surface",
+    "uncertainty",
+    "h6-all-labels",
+    "card"
+  ],
+  "generators_unaffected": [
+    "fixtures",
+    "v2-manifests",
+    "net-overcall",
+    "coverage-caveat",
+    "h6-diagnostics",
+    "posthoc-companion",
+    "paper-tables",
+    "space-stats",
+    "registered-boundaries"
+  ],
+  "observed_at_commit": "356b2eb1359a2babd5e9ed5d81b24ea3668ab60c",
+  "python": "3.11.18",
+  "repository_label_store": {
+    "first_rater_pass_byte_identical_before_and_after": true,
+    "scratch_directory_removed": true
+  },
+  "schema": "vernier.r2_c1_blast_radius/1",
+  "tracked_inputs_uncommitted_at_run": false,
+  "what_this_is": "Which generators of the deterministic-artifact gate stop reproducing the committed bytes when a scratch copy of the first rater's primary pass is extended with one placeholder record per frame of V2-EXTRA-117. Nobody answered; the placeholders were built by the script and deleted with the scratch clone. Nothing here is a label or a result, and no value a generator computed from a placeholder was kept.",
+  "with_extension_placeholders": {
+    "gate_exit": 1,
+    "generators": {
+      "agreement": "not_reported",
+      "card": "not_reported",
+      "cluster-posthoc": "not_reported",
+      "coverage-caveat": "reproduces",
+      "fixtures": "reproduces",
+      "h6-all-labels": "does_not_reproduce",
+      "h6-diagnostics": "reproduces",
+      "margin": "not_reported",
+      "net-overcall": "reproduces",
+      "paper-tables": "reproduces",
+      "posthoc-companion": "reproduces",
+      "ppi-coverage": "does_not_reproduce",
+      "ppi-coverage-profile": "does_not_reproduce",
+      "ppi-coverage-surface": "does_not_reproduce",
+      "rater-review-sensitivity": "does_not_reproduce",
+      "registered-boundaries": "reproduces",
+      "space-stats": "reproduces",
+      "uncertainty": "not_reported",
+      "v2-manifests": "reproduces"
+    }
+  }
+}

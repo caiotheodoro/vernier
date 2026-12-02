@@ -467,7 +467,7 @@ def estimate(root: Path, hourly_rate: float | None = None) -> dict[str, Any]:
         "calendar_floor": f"none for the primary passes or the consensus pass; a retest frame becomes eligible {RETEST_GAP_DAYS} days after its primary label",
         "money": money,
         "limits": [
-            "seconds_spent is what the CLI timed between showing a frame and the last answer; it is not time in the chair, and the largest values include breaks",
+            "`seconds_spent` is what the CLI timed between showing a frame and the last answer; it is not time in the chair, and the largest values include breaks",
             "the first rater wrote the rubric and labelled the second batch about three times faster per frame than the first (D085); a second rater reading the rubric for the first time is not that person",
             "image download on first use, the dry run, the audit after each session and the notes are not in these figures",
         ],
@@ -480,6 +480,7 @@ def estimate(root: Path, hourly_rate: float | None = None) -> dict[str, Any]:
 @contextmanager
 def _driven_cli(root: Path) -> Iterator[None]:
     """The labelling CLI pointed at `root`, with image fetch, viewer, keyboard and clock replaced."""
+    root = root.resolve()
     if _ROOT == root or _ROOT in root.parents or not (root / ".r2-decisions-scratch").is_file():
         raise RuntimeError("the driver runs only in a scratch directory outside the repository")
     answers = ["1", "y", "", "easy", ""]

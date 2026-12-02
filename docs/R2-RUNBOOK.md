@@ -251,6 +251,29 @@ other checks on that store pass in the rehearsal. Until the auditor is changed b
 entry, run `python3 scripts/r2_audit.py --rater adjudication` without `--strict`, and record
 that `presentation_order` is the only check not passing.
 
+**What each choice needs (C1 and C2).** `docs/R2-DECISIONS.md` (`make r2-decisions`, checked by
+`make check-r2-decisions` in `make validate`) lists the options the tooling leaves open for
+each, what each needs, what it costs, and the controls that were run for it in a scratch
+directory with nobody answering. It decides neither, and nothing in it changes the order of
+work above. It adds read-only commands that a decision entry may or may not adopt:
+
+    make r2-decisions-status
+    make r2-reseal-check RATER=<id>
+    make r2-adjudication-preflight RATER=<r2>
+    make r2-adjudication-audit REQUIRE_COMPLETE=1
+    make r2-estimate
+    make r2-notes-template RATER=<id>
+
+`make r2-reseal-check` reports whether a sealed pass file only grew, on the frames of one
+manifest, and prints the lock lines a re-sealing would replace; it replaces none.
+`make r2-adjudication-preflight` checks, before a consensus session, that the adjudication
+manifest is blind, lies inside its registered manifest, has its lock line, and was written
+after both raters finished. `make r2-adjudication-audit` runs the strict auditor unchanged,
+sets `presentation_order` aside, and holds the consensus store to the order seeded for its own
+manifest. Until a decision entry names it, the instruction under C2 stands as written.
+`make r2-notes-template` prints one entry for the session notes with the blinding questions of
+this file left unanswered; it reads the questions from this file.
+
 **C3 (closed, D144). Run before the second rater had finished, the analysis already named the
 disagreeing frames.** `docs/PREREG-V2.md` computes R2-G1 first, over the whole manifest, and
 says that is what identifies the disagreeing frames. Until D144 `scripts/inter_rater_v2.py`
