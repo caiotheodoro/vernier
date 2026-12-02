@@ -259,14 +259,42 @@ def test_a_stale_or_failed_record_fails_the_offline_check(tmp_path: Path, capsys
 _DECISIONS = "# Decisions\n\n## D001 — first (2026-01-01 UTC)\n\nText.\n\n---\n\n## D002 — second (2026-01-02 UTC)\n\nText.\n"
 
 
+def _counterfactual(test_files: list[str], targets: list[str]) -> dict[str, Any]:
+    """A counterfactual as `snapshot_counterfactual` records one that holds (D171)."""
+    import snapshot_freshness as sf  # noqa: PLC0415
+
+    observed: dict[str, Any] = {
+        "stale_files": [hwf.SPACE_STATS], "test_files_rerun": sorted(test_files), "targets_rerun": sorted(targets),
+        "alone_before_the_restatement": {"pytest_exit": 1, "pytest": ["9 failed, 99 passed"], "test_files_failing": sorted(test_files)},
+        "records_restated": {sf.AVAILABILITY: [hwf.SPACE_STATS], sf.PLAN: [hwf.SPACE_STATS]},
+        "files_touched": [sf.AVAILABILITY, sf.PLAN, "docs/HF-PUBLISH-PLAN.md"],
+        "after_the_restatement": {"snapshot_freshness_exit": 0, "pytest_exit": 0, "pytest": ["108 passed"], "test_files_failing": [], "make_exit": 0, "targets_failing": []},
+        "restored": True,
+    }  # fmt: skip
+    observed["holds"] = hwf.counterfactual_holds(observed)
+    return observed
+
+
+def _validate_step(test_files: list[str] | None = None, targets: list[str] | None = None) -> dict[str, Any]:
+    """The `make -k validate` step as the rehearsal records it under D171, with a verdict that holds."""
+    files = sorted(hwf.SNAPSHOT_TESTS if test_files is None else test_files)
+    failed = sorted((*hwf.SNAPSHOT_GATES, "test") if targets is None else targets)
+    counterfactual = _counterfactual(files, [t for t in failed if t != "test"])
+    verdict = hwf.validate_verdict(failed, files, [], counterfactual)
+    observed = {"exit": 2, "targets_failed": failed, "test_files_failed": files, "counterfactual": counterfactual, "verdict": verdict, "also_changed": []}
+    return {"step": hwf.VALIDATE_STEP, "expect": "e", "observed": observed, "ok": all(verdict.values())}
+
+
 def _rehearsal_record(root: Path, appended: str = "D003") -> dict[str, Any]:
-    """A rehearsal record with one step that holds and the step that names the entry appended."""
+    """A rehearsal record with one step that holds, the step that names the entry appended, and
+    the validate step with its counterfactual (D171)."""
     return {
         "observed_at": "x", "head_commit": "0" * 40, "worktree_clean": True, "python": "3", "generated_by": "t",
         "scratch_remote_refs": 1, "refs_deleted_on_the_scratch_remote": ["side"], "validate_ran": True, "all_ok": True,
         "steps": [
             {"step": "s", "expect": "e", "observed": 1, "ok": True},
             {"step": hwf.DECISIONS_STEP, "expect": "one entry appended, numbered next", "observed": {"appended": [appended]}, "ok": True},
+            _validate_step(),
         ],
         "removal_inputs_sha256": hwf.removal_inputs_digest(root),
     }  # fmt: skip
