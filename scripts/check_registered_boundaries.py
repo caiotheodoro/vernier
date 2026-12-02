@@ -526,6 +526,13 @@ DATED_BOOLEANS: frozenset[str] = frozenset({
     "first_rater_primary_file_is_in_FROZEN_sha256", "header_closed_by_its_own_quote", "held", "pins_hold",
     # docs/REGISTERED-BOUNDARY-FUZZ*.json: which other gate holds a surviving mutant's file
     "held_by_check_reproduction",
+    # docs/PRIVACY-ABSENCE.json (ninth integration): that nothing was at docs/private and no comparison ran,
+    # what was searched, and whether each control of scripts/privacy_receipt.py held in its scratch repository
+    "absence_never_current", "absence_offered_as_receipt_refused", "absence_refused_where_private_exists",
+    "absence_with_comparison_claim_refused", "attest_refused_where_private_absent", "comparison_ran",
+    "foreign_commit_receipt_refused", "history_all_refs", "honest_absence_accepted", "honest_receipt_imported",
+    "no_content_printed", "receipt_in_tree", "rollback_refused", "tampered_receipt_refused_by_key_holder",
+    "vacuous_receipt_refused",
 })
 # docs/AVAILABILITY.json keys one boolean per release tag (`paper-v1.0`): is the GitHub asset the Zenodo file.
 DATED_BOOLEAN_TAG_KEY = re.compile(r"^paper-v\d+\.\d+$")
