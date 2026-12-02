@@ -299,6 +299,14 @@ None of this describes the tree it sits in; `docs/archive/README.md` has the obj
   the test suite and the pre-commit hook) and a receipt only the machine holding
   `docs/private/` can write (`make privacy-plant PER_FILE=1`, `make privacy-attest`). The
   state of this tree is `UNATTESTED`. The first receipt is the owner's step.
+  Added since, with no decision number claimed (`docs/PRIVACY-COMPARE.md` section 4,
+  `scripts/privacy_receipt.py`): `docs/PRIVACY-ABSENCE.json` records, for the commit it names,
+  that a machine without `docs/private/` ran the gate and the canary search and that no content
+  comparison ran; `make check-privacy-receipt` prints `ABSENCE-RECORDED`, which fails `REQUIRE=1`
+  as `UNATTESTED` does. `make privacy-import-receipt RECEIPT=<file>` places a receipt taken on
+  the owner's machine after holding it to this history. The record's commit must stay an
+  ancestor of `HEAD`: a squash or a history rewrite makes the record invalid, and it is then
+  retaken with `make privacy-record-absence` or removed together with its paragraph.
 
 - **The two tolerances are held by one rule, and the green run's reports are committed once
   (D141).** D130's test and D131's gate each had their own factors and their own copy of the

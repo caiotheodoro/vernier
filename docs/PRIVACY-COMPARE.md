@@ -30,6 +30,17 @@ protocol was written on does not hold `docs/private/`, so no receipt could be ta
 none was simulated. The first receipt is the owner's step (below). A test fails if this
 paragraph and the presence of `docs/PRIVACY-COMPARE.json` disagree.
 
+An absence record is committed: `docs/PRIVACY-ABSENCE.json` (section 4). It is not a receipt.
+It was written by `make privacy-record-absence` on a shared machine that does not hold
+`docs/private/`, and it says so in its own fields: `private.present` and
+`private.comparison_ran` are both `false`. What ran there, on the commit the record names, is
+the privacy gate with history and the canary search, with nothing found; the counts are the
+record's. `make check-privacy-receipt` prints `ABSENCE-RECORDED` and the number of public paths
+changed since that commit. The record is of the commit before the one that carries it, so it is
+out of date by at least this paragraph, and each later commit adds to that. It is retaken by
+the same command or left as the dated statement it is; either way it moves no gate. A test fails
+if this paragraph and the presence of the file disagree.
+
 ## What was ruled out
 
 Sending anything derived from the private text to the other machine, digests included. A file
