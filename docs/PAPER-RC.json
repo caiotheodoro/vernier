@@ -6,24 +6,24 @@
     "version_renamed": false
   },
   "archive": {
-    "bytes": 43754,
-    "file": "vernier-paper-source-paper-v2.1-2995d2969f1f.tar.gz",
-    "prefix": "vernier-paper-source-paper-v2.1-2995d2969f1f",
-    "sha256": "211c1fe65b808c78a2e8e83ae64a20026fea7402348b2f63676b7945f3892214",
-    "tar_sha256": "33c83ac45065a7ed6d899009d1f4b8604ec0a09089fb6a6120d6d05b84d05561"
+    "bytes": 44363,
+    "file": "vernier-paper-source-paper-v2.1-71bfbc16076d.tar.gz",
+    "prefix": "vernier-paper-source-paper-v2.1-71bfbc16076d",
+    "sha256": "00148baa4478f8cd5ea1c54911dccc2cec0e34e526a56515eaa72b37dee1cebe",
+    "tar_sha256": "e54f50c15648467e6686cff0357e9c40021e3d660fe5979f034fe08fed237abd"
   },
   "archive_files": 28,
   "candidate": {
     "card_digest_printed": "d36c0ac5d583d264",
     "card_verdict": "NOT_VERIFIED",
     "claims": 18,
-    "commit": "2995d2969f1f71f08be2eca08a2afe87a0bfd918",
-    "commit_date": "2026-12-02T13:00:40Z",
-    "stamp_commit": "1b5cd1725244ce2e5c714dc82a4d3ccdb5a7faaf",
-    "stamp_printed": "1b5cd1725244"
+    "commit": "71bfbc16076de8178504842b98839aaed421694f",
+    "commit_date": "2026-12-02T15:22:13Z",
+    "stamp_commit": "3af869f14d6a4c7581437398b837b69e0d82f095",
+    "stamp_printed": "3af869f14d6a"
   },
   "compared_with_previous": {
-    "commit": "d90dbcc35c4d98ddd2559960a3dfa5c4e6e68ddf",
+    "commit": "2995d2969f1f71f08be2eca08a2afe87a0bfd918",
     "pages": 25,
     "pages_whose_text_differs": [
       6,
@@ -39,13 +39,13 @@
       16,
       23
     ],
-    "pdf_sha256": "d941c1e53cbaa71164a26194ad2ecbb3e5bf88a44bafedd230fbcb5cd60d8f84",
+    "pdf_sha256": "c5cddaaa7ac13fc67d5da2fecfcd52d5ee41068079056b823d7be361fe8fb005",
     "raster": {
       "difference_boxes": {
         "1": [
-          148,
+          142,
           1037,
-          207,
+          240,
           1045
         ],
         "10": [
@@ -56,127 +56,127 @@
         ],
         "11": [
           99,
-          462,
+          417,
           752,
           1045
         ],
         "12": [
-          99,
-          603,
+          100,
+          54,
           752,
           1045
         ],
         "13": [
           99,
-          294,
+          293,
           752,
           1045
         ],
         "14": [
           99,
-          103,
+          106,
           752,
           1045
         ],
         "15": [
           99,
           105,
-          753,
+          752,
           1045
         ],
         "16": [
           99,
-          106,
+          105,
           753,
           1045
         ],
         "17": [
-          148,
+          142,
           1037,
-          207,
+          240,
           1045
         ],
         "18": [
-          148,
+          142,
           1037,
-          207,
+          240,
           1045
         ],
         "19": [
-          148,
+          142,
           1037,
-          207,
+          240,
           1045
         ],
         "2": [
-          148,
+          142,
           1037,
-          207,
+          240,
           1045
         ],
         "20": [
-          148,
+          142,
           1037,
-          207,
+          240,
           1045
         ],
         "21": [
-          148,
+          142,
           1037,
-          207,
+          240,
           1045
         ],
         "22": [
-          148,
+          142,
           1037,
-          207,
+          240,
           1045
         ],
         "23": [
-          148,
-          391,
-          597,
+          142,
+          163,
+          598,
           1045
         ],
         "24": [
-          148,
+          142,
           1037,
-          207,
+          240,
           1045
         ],
         "25": [
-          148,
+          142,
           1037,
-          207,
+          240,
           1045
         ],
         "3": [
-          148,
+          142,
           1037,
-          207,
+          240,
           1045
         ],
         "4": [
-          148,
+          142,
           1037,
-          207,
+          240,
           1045
         ],
         "5": [
-          148,
+          142,
           1037,
-          207,
+          240,
           1045
         ],
         "6": [
           99,
-          285,
+          191,
           752,
           1045
         ],
         "7": [
           99,
-          641,
+          640,
           752,
           1045
         ],
@@ -188,7 +188,7 @@
         ],
         "9": [
           99,
-          676,
+          677,
           752,
           1045
         ]
@@ -275,11 +275,11 @@
       },
       {
         "captions": [],
-        "characters": 4468,
+        "characters": 4598,
         "header": "Asymmetric judge error against human gold",
         "page": 6,
         "stamped": true,
-        "text_sha256": "36dc73c1e3a8ed3d85a94de1f6c8770b6ff752fccface52e3469af4c933a03cd"
+        "text_sha256": "ad25ee01bbbe51801da1f0bba6aab7a0d2c3ea636f8ed5bdb5fe4b5e9d064946"
       },
       {
         "captions": [
@@ -290,29 +290,29 @@
         "header": "Gold-corrected prevalence and comparative margins",
         "page": 7,
         "stamped": true,
-        "text_sha256": "66571956f54e164ea438b28a5403c04aa0ff287f8145f65cf333f724891f112b"
+        "text_sha256": "031c8bd883e932a7be62bf56f9690f699ea40db0a153d39adffa5e4a9d688549"
       },
       {
         "captions": [
           "Table 3",
           "Table 4"
         ],
-        "characters": 4223,
+        "characters": 4225,
         "header": "Gold-corrected prevalence and comparative margins",
         "page": 8,
         "stamped": true,
-        "text_sha256": "1f47f96f9661c4a07e3e3cb22a930106245dd56e527e44444074a68bd57763f8"
+        "text_sha256": "5948e696b4d8a47c713e8c801b5fb91df3085044e3ea6914e4526c510764385a"
       },
       {
         "captions": [
           "Figure 2",
           "Table 5"
         ],
-        "characters": 3962,
+        "characters": 3955,
         "header": "Gold-corrected prevalence and comparative margins",
         "page": 9,
         "stamped": true,
-        "text_sha256": "321f5927794f0a1babe435bca2cea9176ad2fde34454bfd1244329d24956289d"
+        "text_sha256": "6c2dbf71540d530ec466210274bf3dac6eae897a9917d092fdc46cf15236b75e"
       },
       {
         "captions": [
@@ -322,62 +322,62 @@
         "header": "Worker and factory clustering",
         "page": 10,
         "stamped": true,
-        "text_sha256": "3ee338de341f013c53699f01325b02fc0e306d187afef5595c40961a66796149"
+        "text_sha256": "41348f7dede0bc5f9351d044fe4586aa7c5d696d4259ba99e8ff444611650dc8"
       },
       {
         "captions": [
           "Figure 3"
         ],
-        "characters": 3466,
+        "characters": 3688,
         "header": "Worker and factory clustering",
         "page": 11,
         "stamped": true,
-        "text_sha256": "5b1b7739c531ddcbd2a19d4560f92105d9c41dbe2bb37002f1578f511898071a"
+        "text_sha256": "bb26df708d165e5fc894e9a945d1e842867c7c9a865f9c02cfd84684a552e8b9"
       },
       {
         "captions": [
           "Figure 4",
           "Table 7"
         ],
-        "characters": 3243,
-        "header": "Cross-model comparison, prompt stability, and secondary checks",
+        "characters": 3656,
+        "header": "Worker and factory clustering",
         "page": 12,
         "stamped": true,
-        "text_sha256": "b535aee2cda9218905baa7b6da5cdd2adf11387fa0a678641721f7c61eb0e719"
+        "text_sha256": "0347859abc6ccbc076e644e00c0bbff9391d78538e84560bdfdc5e648f2bf4b4"
       },
       {
         "captions": [
           "Table 8"
         ],
-        "characters": 4345,
+        "characters": 4024,
         "header": "Cross-model comparison, prompt stability, and secondary checks",
         "page": 13,
         "stamped": true,
-        "text_sha256": "95551e94c5d9d4c68588dfca7b76a7d7255cab3493c2e146827a6069474ee3b7"
+        "text_sha256": "16b8f44e55a0708b2fa768b6cebb76853fe9c3d6339e5661bf8263edc805419b"
       },
       {
         "captions": [],
-        "characters": 3808,
+        "characters": 3832,
         "header": "Limitations",
         "page": 14,
         "stamped": true,
-        "text_sha256": "7655b0e00648622f50b9243fe185f35e2f4669885ff5b61a8e0a3cbd4caba5db"
+        "text_sha256": "e54301950b0eb6fb04350660ae4461067ff0c184359d67423e3eb2449509e9bf"
       },
       {
         "captions": [],
-        "characters": 3883,
+        "characters": 3904,
         "header": "Recommendations, ethics, and reproducibility",
         "page": 15,
         "stamped": true,
-        "text_sha256": "c80cc9482616dd72465d12323bf8a49dcfa49f6667279827f217fea22c4cbec6"
+        "text_sha256": "c544c255df4137c21a42a985bbb0be2630abc72d080458da03d4b854a508630a"
       },
       {
         "captions": [],
-        "characters": 3058,
+        "characters": 3577,
         "header": "Conclusion",
         "page": 16,
         "stamped": true,
-        "text_sha256": "37dc88ccde5f75bdb56a9b4978b060b4c5b4a6a908784193cb5f663aa87570f8"
+        "text_sha256": "be9ff602898930e4b344c19840ac54aa5f50f1d734da44acac5f0aacd7a27858"
       },
       {
         "captions": [
@@ -451,7 +451,7 @@
         "header": "References",
         "page": 23,
         "stamped": true,
-        "text_sha256": "4dab503f33a4c9acdcfa108d887eccf92609b5592b41b82a685f1b64f178a511"
+        "text_sha256": "b9c6b7ce7728b6f40fc61e29cb25a465350ec8818291252c567b433b52c06db3"
       },
       {
         "captions": [],
@@ -475,13 +475,13 @@
     "provenance_page_entries_checked": 18,
     "result_file_digests_checked": 19
   },
-  "page_read_entry": "D175",
+  "page_read_entry": "D177",
   "pdf": {
     "authors": "Caio Theodoro, Jo\u00e3o Vitor Basso Sberse, Matheus Theodoro",
-    "bytes": 216860,
+    "bytes": 217689,
     "creation_date": "2026-11-30T00:00:00Z",
     "engine": "tectonic 0.15.0",
-    "file": "vernier-paper-source-paper-v2.1-2995d2969f1f.pdf",
+    "file": "vernier-paper-source-paper-v2.1-71bfbc16076d.pdf",
     "font_types": [
       "Type 1C"
     ],
@@ -489,7 +489,7 @@
     "fonts_embedded": 30,
     "page_size": "612 x 792 pts (letter)",
     "pages": 25,
-    "sha256": "c5cddaaa7ac13fc67d5da2fecfcd52d5ee41068079056b823d7be361fe8fb005",
+    "sha256": "495d61b3468f3f4c125aaad254d62fd939c86eb514c022031cb7639da4aeed73",
     "source_date_epoch": 1795996800,
     "title": "When a Model Judge Certifies a Dataset: Asymmetric Over-Calling, Worker Clustering, and Unresolved Margins in Egocentric-10K"
   },
@@ -514,7 +514,7 @@
     },
     "version_tag": {
       "commit": "b08d4fa83c33b95534af2bfad3a230e0f064a9a3",
-      "commits_candidate_is_ahead": 418,
+      "commits_candidate_is_ahead": 472,
       "is_ancestor_of_candidate": true,
       "name": "paper-v2.1",
       "paper_files_differing_from_tag": [

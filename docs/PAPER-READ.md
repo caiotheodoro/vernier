@@ -261,3 +261,72 @@ here). The pages to reread are those whose text digest differs from this record'
 lists above are what to look for again.
 
 Not done by either case and not done here: a tag, a deposit, an upload, a version rename.
+
+## Third read (D177): the candidate `71bfbc1`
+
+The ninth integration merged D171's sentences into the paper after the second read, and D174
+changed the description in `.zenodo.json`, so the record of `2995d29` went stale (D176). This
+is the read of the pages that changed and the rebuild of the record, by case B above. Page
+numbers are PDF pages of the candidate `71bfbc16076de8178504842b98839aaed421694f`.
+
+### What was read, and how
+
+1. The previous candidate's PDF was rebuilt from `2995d29` in a scratch worktree; its SHA-256
+   is the `pdf.sha256` of the second read's record.
+2. The candidate was built by `make paper-rc PREV=<that PDF>` at the stamp commit `71bfbc1`
+   (the footer prints the content commit `3af869f14d6a`). By the record's page text digests,
+   pages 6 to 16 and 23 differ from the second read's and the other thirteen do not.
+3. A program compared the extracted text (`pdftotext -layout`) of the two PDFs page by page.
+   New words are on page 6 (D171's sentences on the Holm families), on page 11 (the last two
+   lines of the caption of Figure 3, the jackknife sentences after "within-worker dependence"
+   and at the end of the second numbered finding) and on page 23 (the size and digest of
+   `data/cluster_posthoc.json` and `data/judge_error_dependence_posthoc.json`). Every other
+   differing line on pages 6 to 16 is a line that moved to or from a neighbouring page, or was
+   broken at another word.
+4. Pages 6 to 16 and 23 of the candidate were drawn at 110 dpi and each was looked at alone at
+   full size and read as printed. The thirteen pages whose text digest is unchanged were not
+   drawn or read again: what the second read says of them, and what it says it did not do on
+   them, stands.
+5. The numbers in the new sentences were read against the two result files by a program that
+   prints their blocks (`holm_family_sensitivity`, `design_effect_interval`): 6 distinct of 8
+   tests, 5 families with a correction, 0.035 to 0.106, below 0.05 in 2; worker intervals above
+   1 in 6 and below 2 in 6 of 6 cells, limits 1.12 and 1.82, largest difference from the
+   registered statistic 0.08; factory intervals above 1 in 6, above 2 in 3, above the worker
+   interval in 5, lowest limit 1.32. The two digests printed on page 23 are the first sixteen
+   hex digits of `sha256sum` of the committed files.
+
+What it was not: a read of the whole paper, a second reader, or a reader of another kind than
+the program that wrote most of the text.
+
+### Found and corrected
+
+Nothing. No file under `paper/` was edited for this read.
+
+### The earlier lists, on this candidate, for the pages read
+
+L1 (page 6), L2 (page 7), L5 (pages 9 and 11), L13 (page 12), L14 (page 12) and L16 (page 14)
+are still there. L4: Tables 3 and 4 at the top of page 8, Figure 2 and Table 5 at the top of
+page 9 inside a sentence, Table 6 at the top of page 10 above the tail of §5, and now Figure 3
+at the top of page 11 inside the sentence that introduces it. L12 is unchanged: the Model 1
+bullet begins on the last line of page 11 and resumes on page 12 below Figure 4 and Table 7.
+L15 on page 12 is gone: the page is headed §6 and holds only §6. L6: page 16 is about three
+quarters full. L11: the paper's sentence is on page 16; D174 has since changed the other
+documents' wording, and they were not reread here. L3, L7, L8, L9 and L10 are on pages not
+read here, except that page 23 is still headed "References" over Table 19 (L9).
+
+### Found and left, new
+
+| # | Page | Where | What | Why left |
+|---|---|---|---|---|
+| L17 | 6 | D171's sentence | "below the level in 2 of them": no level has been named in the section; 0.05 is meant. | A result sentence written by D171; the author's to word. |
+| L18 | 11 | after "within-worker dependence" | "lie above 1 in 6 and below 2 in 6 of the 6 cells" reads as two different sixes. | Generated counts in a result sentence. |
+| L19 | 11 | second numbered finding | "wholly above the worker interval in 5 (lowest limit 1.32)": the limit is the lowest factory limit over all six cells and stands next to the 5. | As L13. |
+| L20 | 13 | top of page | Table 8 is set above the heading of §7, the section that introduces it. | Float placement, as L4. |
+| L21 | 10, 11 | Table 6, Figure 3 | The factory design effects printed (2.41, 5.65, 2.85, 2.18, 3.95, 3.56) are the bootstrap's; the jackknife sentences are about the linearised values, which the paper does not print for the factory level. The text says "linearised" and gives the worker difference (0.08), not the factory one. | True as written; printing more is an author's choice. |
+
+### What stays to retake
+
+The record is current while nothing under `paper/` other than
+`paper/generated/provenance.tex`, and none of `MEASUREMENT_CARD.json`, `CITATION.cff` and
+`.zenodo.json`, changes. Cases A and B above apply to the next integration with `71bfbc1` in
+place of `2995d29`.

@@ -5571,3 +5571,26 @@ Written on `hillclimb/w9/vernier-paper-rc-current-eye-read`, cut from the head o
 **Limits.** The integrator is one program reading nine diffs once. The audit's numbers were checked by the gates that recompute them and by the branch's tests, not by a second derivation. The privacy protocol is exercised only by its controls in scratch repositories. The full `make validate` at the integrated head and the runs GitHub made of it are recorded where they belong, in the integration report and in `docs/CI-RUNS.md`, and not here, since this entry is written before them.
 
 **Reversal.** Each merge is one merge commit and reverts alone, in reverse order; a reverted branch's renumbered entry goes with it and the later numbers stay. Reverting the boundary merge also requires reverting the two `DATED_BOOLEANS` additions; reverting the wording merge, the `_ALLOWED` entry; reverting the audit merge, the caption fix. If the owner reads the twelve pages, `make paper-rc PREV=<the PDF of 2995d29>` with the entry of that read replaces the stale record.
+
+
+---
+
+## D177 — The twelve pages the ninth integration's merges changed are read on the candidate `71bfbc1`; nothing corrected, five defects added to the list and left; the release candidate record rebuilt (2026-12-02 UTC)
+
+Written by the ninth integration on `hillclimb/w9-integrated-vernier`, after D176. No earlier entry is edited. D176 says the candidate record is left stale; from this entry on it is not, and that paragraph of D176 describes the tree as it was at `36ccab7`. This entry types no result.
+
+**Why the record was stale.** D175's record is of `2995d29`. D171 then changed `paper/vernier.tex` and its generated macros and digests, the integration added `\protect` to one caption, and D174 changed the description in `.zenodo.json`.
+
+**The read.** `docs/PAPER-READ.md`, section "Third read", says what was read and how. The PDF of `2995d29` was rebuilt and has the SHA-256 the second read's record names. The candidate's page text digests differ from that record's on pages 6 to 16 and 23 and on no other. Those twelve pages were drawn at 110 dpi, each looked at alone at full size and read as printed; a program's page-by-page comparison of the extracted text shows new words on pages 6, 11 and 23 only, the rest being lines that moved. The numbers of D171's sentences were read against the two result files, and the two digests on page 23 against the committed files. The thirteen other pages were not read again.
+
+**Corrected.** Nothing. No file under `paper/` was edited for the read, and no test was added.
+
+**Left, and listed.** Five defects, L17 to L21: a significance level referred to and not named, two sentences of generated counts that read awkwardly, a table set above the heading of its section, and factory design effects printed from the bootstrap beside sentences about the linearised values. Of the earlier list, L15 is gone from page 12 and page 16 is fuller (L6); the others that fall on the pages read are still there.
+
+**The record.** The candidate is commit `71bfbc16076de8178504842b98839aaed421694f` (`71bfbc1`), the stamp commit; the footer prints the content commit `3af869f14d6a`. Order followed, from `36ccab7`: push; `make space`, `make hf-plan`, commit, push; `make availability`, commit; `make check-release-metadata` (passed); `make paper-tables`, stamp commit; `make check-paper-stamp` (passed); `make paper-rc PREV=<the rebuilt PDF of 2995d29>`; the read; this entry; `make paper-rc-read READ=D177`; `make space-stats`. The plan and the availability snapshot were taken here ahead of the waiver rehearsal, out of the order `make waiver-chain-status` gives, because `make paper-rc` refuses a tree on which release metadata fails; both are retaken after the rehearsal, which this entry, as any entry, makes necessary (D156). `make release` was not run, so the record names no release bundles. 25 pages under tectonic and under pdfTeX.
+
+**What did not change.** No label, membership file, frozen or registered file, result artifact, generated table, card, `CITATION.cff` or `.zenodo.json`. No tag, deposit, upload, pull request, version rename or arXiv action.
+
+**Limits.** One reader, one session, twelve pages of twenty-five, and the reader is a program of the kind that wrote most of the text, including, as integrator, the commit that merged it. Pages 19, 20, 24 and 25 have still been looked at at reading size in no read. The comparison of the new sentences with the result files checks that the printed numbers are the files', which `make check-prose-figures` already does; it does not check that D171's analysis is right. Whether the paper should carry D171's sentences as worded is the author's question, and the twenty-one listed defects are the author's to decide.
+
+**Reversal.** Revert this entry's commit; the record of `2995d29` then stands, stale, as D176 says. If any later commit changes the paper, the card, `CITATION.cff` or `.zenodo.json`, the record goes stale again and `docs/PAPER-READ.md` case B applies with `71bfbc1` as the previous candidate.
