@@ -211,6 +211,18 @@ later object is evidence of what it observed, at its own date; it is not a state
   check-registered-boundaries. pytest 2188 passed, 4 skipped (20:19). This closes the integrator's declared
   ```
 
+**wave 8 integration report** [`7878119dec0a`](objects/7878119dec0a7eab7726197b6518800be80f5643ee3b0c067fa1ab798703b9fe.md), line 69, said:
+
+```
+final head is covered by that run plus the offline gates above, not by a single run. The GitHub run
+```
+
+- The wave 8 independent verifier report [`a5ac974c0e1a`](objects/a5ac974c0e1a52b1047d98aa2839da1aeacca6b76fc28f9e56d75864ba387893.md), about the same commit, line 24, says:
+
+  ```
+  GitHub run 46870554235 on 7a4da8d: history, space, validate all `completed success` (saved API read
+  ```
+
 **wave 8 integration report** [`7878119dec0a`](objects/7878119dec0a7eab7726197b6518800be80f5643ee3b0c067fa1ab798703b9fe.md), line 70, said:
 
 ```

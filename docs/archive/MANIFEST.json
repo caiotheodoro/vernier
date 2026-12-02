@@ -938,6 +938,17 @@
       "by": "docs/archive/objects/a5ac974c0e1a52b1047d98aa2839da1aeacca6b76fc28f9e56d75864ba387893.md",
       "by_quote": "GitHub run 46870554235 on 7a4da8d: history, space, validate all `completed success` (saved API read",
       "kind": "report",
+      "quote": "final head is covered by that run plus the offline gates above, not by a single run. The GitHub run",
+      "recorded": {
+        "at_commit": "26b5ba4ba12eb9c9247842a674ce0b717e3e2dec",
+        "utc": "2026-12-02T14:19:15Z"
+      },
+      "report": "docs/archive/objects/7878119dec0a7eab7726197b6518800be80f5643ee3b0c067fa1ab798703b9fe.md"
+    },
+    {
+      "by": "docs/archive/objects/a5ac974c0e1a52b1047d98aa2839da1aeacca6b76fc28f9e56d75864ba387893.md",
+      "by_quote": "GitHub run 46870554235 on 7a4da8d: history, space, validate all `completed success` (saved API read",
+      "kind": "report",
       "quote": "of 7a4da8d was not awaited.",
       "recorded": {
         "at_commit": "99d10eb521563acc39c793801fa1d808a822a7f0",
