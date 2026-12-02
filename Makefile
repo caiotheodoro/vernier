@@ -203,6 +203,24 @@ r2-rehearsal: ## docs/R2-RUNBOOK.md: run the whole second-rater workflow and its
 check-r2-rehearsal: ## The committed docs/R2-REHEARSAL.{json,md} are what a rehearsal run writes now, and no step differs from the runbook.
 	python3 scripts/r2_rehearsal.py --check
 
+# docs/R2-CONFLICTS.md: the owner's commands for R2 conflicts C1 and C2. None is part of `validate`:
+# each reads a label store as it is on the day, and none decides a conflict.
+.PHONY: r2-conflicts-status r2-stage-packet r2-import-check r2-consistency
+r2-conflicts-status: ## docs/R2-CONFLICTS.md: which rater's pass file is sealed and what is labelled on which manifest. Reads; writes nothing.
+	python3 scripts/r2_conflicts.py status
+
+r2-stage-packet: ## docs/R2-CONFLICTS.md: before a stage, record the store, the inputs and the seeded order's digest, and write the session sheet. No answer, no frame id. Usage: make r2-stage-packet RATER=<id> MANIFEST=<stem> OUT=<dir outside data/labels> [PASS=primary|retest]
+	@test -n "$(RATER)" -a -n "$(MANIFEST)" -a -n "$(OUT)" || { echo "r2-stage-packet: RATER=<rater id>, MANIFEST=<stem> and OUT=<dir> are required" >&2; exit 2; }
+	python3 scripts/r2_conflicts.py packet --rater "$(RATER)" --pass $(PASS) --manifest "$(MANIFEST)" --out "$(OUT)"
+
+r2-import-check: ## docs/R2-CONFLICTS.md: after a stage, hold the store to its packet: the earlier file is the beginning of this one (C1), the labels follow the order seeded for the packet's own manifest (C2), and every added record has its event in the labelling CLI's log. Writes no label and no lock line. Usage: make r2-import-check PACKET=<dir>/packet.json [COMPLETE=1] [OUT=<file>]
+	@test -n "$(PACKET)" || { echo "r2-import-check: PACKET=<dir>/packet.json is required" >&2; exit 2; }
+	python3 scripts/r2_conflicts.py import-check --packet "$(PACKET)" $(if $(COMPLETE),--require-complete) $(if $(OUT),--out "$(OUT)")
+
+r2-consistency: ## docs/R2-CONFLICTS.md: one rater's own files against each other (ids, rubric revision, repeats, time order, stages not interleaved, retest after primary and by how long). Compares no answers. Usage: make r2-consistency RATER=<id> [GAP_DAYS=7] [OUT=<file>]
+	@test -n "$(RATER)" || { echo "r2-consistency: RATER=<rater id> is required" >&2; exit 2; }
+	python3 scripts/r2_conflicts.py consistency --rater "$(RATER)" $(if $(GAP_DAYS),--min-separation-days $(GAP_DAYS)) $(if $(OUT),--out "$(OUT)")
+
 check-reproduction: ## Re-run every offline analysis step; fail unless it rewrites the committed result files byte for byte (docs/REPRODUCTION.md)
 	python3 scripts/check_reproduction.py
 
