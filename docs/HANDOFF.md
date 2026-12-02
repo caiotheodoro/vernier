@@ -301,7 +301,7 @@ Push the head, then `make ci-runs-all` (network, read-only) and `make ci-runs-st
   generated and says what the rule finds with it admitted, that leaving out either new run
   clears the finding, and that no round value of the feature tolerance meets the rule with its
   lower factor raised to the spread. `make check-ci-observations` ends with `NOT CLOSED`;
-  `ADMIT_HELD=1` fails. No rule, factor or tolerance changed. **The owner's step:** one dated
+  `make check-ci-observations-admit-held` fails. No rule, factor or tolerance changed. **The owner's step:** one dated
   entry affirming or replacing the comparison between machines, then move the held directory
   under `ci-runs/` and remove `held.json`.
 - **The integrated branch is ahead of the `paper-v2.1` tag, and its paper is not the tagged

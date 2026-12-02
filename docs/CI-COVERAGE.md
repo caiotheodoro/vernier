@@ -137,7 +137,7 @@ dated entry the rule asks for exists. The rule does not read that directory and 
 change. The gate holds a held run to the record and to its commit like any other, refuses it
 if the tolerances leave their band with it counted or if the rule no longer refuses it, holds
 `held.json` beside it to what `--write-held-record` computes, and ends with a `NOT CLOSED`
-line. `make check-ci-observations ADMIT_HELD=1` applies the rule to everything committed and
+line. `make check-ci-observations-admit-held` applies the rule to everything committed and
 fails for as long as a run is held. One run is held; `held.json` says which, why, and what the
 rule says with it admitted.
 

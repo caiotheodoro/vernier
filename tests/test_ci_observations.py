@@ -452,6 +452,11 @@ def test_makefile_wires_the_gate_into_validate() -> None:
     validate = next(line for line in makefile.splitlines() if line.startswith("validate:"))
     assert " check-ci-observations" in validate
     assert "\tpython3 scripts/check_ci_observations.py\n" in makefile
+    # D162: the form that reads the held reports too is a target of its own, and not a gate of
+    # validate, which it would turn red for as long as a run is held.
+    assert "check-ci-observations-admit-held:" in makefile
+    assert "\tpython3 scripts/check_ci_observations.py --admit-held\n" in makefile
+    assert "admit-held" not in validate
 
 
 # --- job-log excerpts (D153) ---------------------------------------------------------------
