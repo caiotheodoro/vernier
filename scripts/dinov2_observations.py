@@ -24,7 +24,7 @@ This module is the only place either is now written down:
   differences and the backbone drifts, as D130's test did. The gate's own, weaker, reading of
   "near the bound" (two orders) is gone.
 - `duplicates` and `misfiled` refuse the same report committed twice.
-- `HELD_DIR` (D162) holds a run's uploaded reports that the rule above refuses to have beside
+- `HELD_DIR` (D164) holds a run's uploaded reports that the rule above refuses to have beside
   the others for one reason only: with them, the machines on file differ by more than
   `HEADROOM_MIN`, which the rule answers with "the rule itself is to be reopened in a dated
   entry". That entry is the owner's. Until it exists the reports are committed there, unedited,
@@ -54,7 +54,7 @@ REEXTRACTION = "dinov2-reextraction.json"
 REPLAY = "h6-predictions-replay.json"
 KERNEL_EXPERIMENT = "kernel-experiment.json"
 PROVENANCE = "provenance.json"
-# D162: reports the rule refuses to have beside the others, committed and not admitted.
+# D164: reports the rule refuses to have beside the others, committed and not admitted.
 HELD_DIR = "docs/observations/ci-runs-held"
 HELD_RECORD = "held.json"
 HELD_SCHEMA = "vernier.dinov2-held-evidence.v1"
@@ -317,7 +317,7 @@ def misfiled(root: Path) -> list[str]:
     ]
 
 
-# --- held reports (D162) --------------------------------------------------------------------------
+# --- held reports (D164) --------------------------------------------------------------------------
 
 
 def _run_directories(root: Path, base: str) -> list[Path]:
@@ -387,7 +387,7 @@ def check_held(root: Path, observations: list[Observation] | None = None) -> tup
             f"where it reads them, and remove {HELD_DIR}/{HELD_RECORD}"
         )
     for finding in reopen:
-        notes.append(f"HELD, not admitted (run {', '.join(runs)}; D162): with it the rule refuses. {finding}")
+        notes.append(f"HELD, not admitted (run {', '.join(runs)}; D164): with it the rule refuses. {finding}")
     if not record_path.is_file():
         findings.append(f"{HELD_DIR}/{HELD_RECORD} is missing: write it with `python3 scripts/check_ci_observations.py --write-held-record`")
     elif record_path.read_text() != render_held_record(held_record(root)):
@@ -487,7 +487,7 @@ def held_record(root: Path) -> dict[str, Any]:
         leave_one_out[run] = {"filed_under": base, "rule_refuses": bool(found), "findings": found}
     return {
         "schema": HELD_SCHEMA,
-        "decision": "D162",
+        "decision": "D164",
         "generated_by": "scripts/check_ci_observations.py --write-held-record",
         "what_this_is": (
             "The reports under this directory are a CI run's uploaded reports, unedited. The headroom rule "

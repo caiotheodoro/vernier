@@ -131,7 +131,7 @@ re-extraction, the kernel experiment). The same gate refuses two files under
 `docs/observations/` with the same bytes, and prints, per tolerance, which file holds the
 largest measurement and by what factor the machines on file differ from each other.
 
-Since D162 a run's reports that the rule refuses for one reason only, the spread between the
+Since D164 a run's reports that the rule refuses for one reason only, the spread between the
 machines on file, may be committed under `docs/observations/ci-runs-held/<run id>/` until the
 dated entry the rule asks for exists. The rule does not read that directory and did not
 change. The gate holds a held run to the record and to its commit like any other, refuses it

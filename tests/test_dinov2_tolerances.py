@@ -44,7 +44,7 @@ _PINNED = {
     "docs/observations/dinov2-reextraction/freeze-machine-reextraction.json": "a55bec7be4aae0cb2eba092d3584a11aa67ebfb0a621e4e74eb70bff36a87e04",
     "docs/observations/dinov2-reextraction/kernel-experiment.json": "a2bde79650d49ff17a1a74ba59e58ef1f5e70b15695c0c8e46f99130f2cad909",
 }
-# D162: one run's reports, as GitHub served them, with which the rule asks to be reopened. They
+# D164: one run's reports, as GitHub served them, with which the rule asks to be reopened. They
 # are committed and not admitted. Holding another run is a line here and a dated entry.
 _HELD_PINNED = {
     "docs/observations/ci-runs-held/46605091535/dinov2-reextraction.json": "87d4448fbd37ee81356d4953d79badd6325cb2edfa1b4fe18802049ebf75dd02",
@@ -191,7 +191,7 @@ def test_each_tolerance_is_the_tightest_round_value_the_rule_allows(tolerance: s
 def test_the_headroom_covers_the_spread_between_the_machines_on_file() -> None:
     """The runner CPU models the rule reads gave a confidence difference over all frames; they
     differ from each other by less than the factor kept for a machine not yet measured. For
-    features the comparison exists once two models have reported one (it did not before D162).
+    features the comparison exists once two models have reported one (it did not before D164).
     The run with which it fails is held, and the tests at the end of this file are about it."""
     observed = obs.collect(_REPO)
     spread = obs.machine_spread(observed, "confidence")
@@ -324,7 +324,7 @@ def test_no_condition_sets_a_variable_another_leaves_in_the_parent_environment()
     assert kexp.CONDITIONS["as_is"][1] == {} and kexp.CONDITIONS["as_is_again"][1] == {}
 
 
-# --- the held run (D162) ------------------------------------------------------------------
+# --- the held run (D164) ------------------------------------------------------------------
 
 
 def _held_record() -> dict[str, Any]:

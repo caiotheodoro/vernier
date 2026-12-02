@@ -35,7 +35,7 @@ evidence has them committed here, unedited, and this gate (`make check-ci-observ
    GitHub's: the full log is not committed, and its digest in the record is what the download
    had, which nothing offline can recompute.
 
-6. **A report the rule refuses is held, not hidden** (D162). A run's reports with which rule 3
+6. **A report the rule refuses is held, not hidden** (D164). A run's reports with which rule 3
    answers "the rule itself is to be reopened in a dated entry" may be committed under
    `docs/observations/ci-runs-held/<run id>/` until that entry exists. Rule 3 does not read
    that directory and is unchanged. A held run is held to rules 1 and 2 like any other; with
@@ -274,7 +274,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--admit-held",
         action="store_true",
-        help=f"apply the rule to the reports under {HELD_DIR}/ as well; refuses while any is held (D162)",
+        help=f"apply the rule to the reports under {HELD_DIR}/ as well; refuses while any is held (D164)",
     )
     parser.add_argument(
         "--write-held-record",
@@ -302,7 +302,7 @@ def main(argv: list[str] | None = None) -> int:
     if held:
         print(
             f"check-ci-observations: NOT CLOSED: the reports of run(s) {', '.join(held)} are held under {HELD_DIR}/ because the "
-            f"rule refuses them; `--admit-held` shows the refusal, {HELD_DIR}/{HELD_RECORD} records it, and the dated entry it asks for is the owner's (D162)."
+            f"rule refuses them; `--admit-held` shows the refusal, {HELD_DIR}/{HELD_RECORD} records it, and the dated entry it asks for is the owner's (D164)."
         )
     return 0
 

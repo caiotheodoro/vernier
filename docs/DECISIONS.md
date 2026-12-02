@@ -5105,7 +5105,7 @@ Written on `hillclimb/w7-integrated-vernier`, cut from the head of `hillclimb/w6
 
 ---
 
-## D162 — The fifth integrated branch's two green runs' DINOv2 reports are committed, one admitted and one held: D141's rule is unchanged, refuses the pair, and the gate now says so on every run; the entry that rule asks for is not written here (2026-12-02 UTC)
+## D164 — The fifth integrated branch's two green runs' DINOv2 reports are committed, one admitted and one held: D141's rule is unchanged, refuses the pair, and the gate now says so on every run; the entry that rule asks for is not written here (2026-12-02 UTC)
 
 Post hoc tooling, on no path to a verdict. No tolerance changed value. No factor of D141's rule changed, and no function that rule is made of reads or refuses anything it did not before. No frozen file, membership manifest, label, prediction file, frozen feature or earlier committed observation changed content. The fifth, sixth and seventh verifiers carried this as a nonblocking item; two branches that answered it were not merged (D157, D161), each because it replaced the refusing comparison with one that passed on the same evidence. This entry does not do that, and is not the owner's decision on the rule.
 

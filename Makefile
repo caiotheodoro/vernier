@@ -336,10 +336,10 @@ h2-replay:  ## D121, offline, minutes: recompute both registered H2 records from
 check-ci-workflow:  ## .github/workflows/ci.yml still triggers on integration branches, runs every required gate unconditionally and in order, and stays read-only and SHA-pinned (docs/CI-COVERAGE.md, D110).
 	python3 scripts/check_ci_workflow.py
 
-check-ci-observations:  ## The CI reports committed under docs/observations/ci-runs/ are of runs docs/CI-RUNS.json lists, their artifact digests are their commits', no observation is committed twice, and the DINOv2 tolerances sit within 5-10x of the largest committed measurement, by the one rule in scripts/dinov2_observations.py (D131, D141). A run's reports that rule refuses for the spread between machines are held under docs/observations/ci-runs-held/ and the gate ends with NOT CLOSED; `make check-ci-observations-admit-held` applies the rule to them too (D162).
+check-ci-observations:  ## The CI reports committed under docs/observations/ci-runs/ are of runs docs/CI-RUNS.json lists, their artifact digests are their commits', no observation is committed twice, and the DINOv2 tolerances sit within 5-10x of the largest committed measurement, by the one rule in scripts/dinov2_observations.py (D131, D141). A run's reports that rule refuses for the spread between machines are held under docs/observations/ci-runs-held/ and the gate ends with NOT CLOSED; `make check-ci-observations-admit-held` applies the rule to them too (D164).
 	python3 scripts/check_ci_observations.py
 
-check-ci-observations-admit-held:  ## D141's rule applied to every committed report, the held ones included. Exits 1 for as long as a run is held under docs/observations/ci-runs-held/: it is the refusal D162 records, not a gate of validate.
+check-ci-observations-admit-held:  ## D141's rule applied to every committed report, the held ones included. Exits 1 for as long as a run is held under docs/observations/ci-runs-held/: it is the refusal D164 records, not a gate of validate.
 	python3 scripts/check_ci_observations.py --admit-held
 
 BRANCH ?= $(shell git rev-parse --abbrev-ref HEAD)

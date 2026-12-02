@@ -253,7 +253,7 @@ def test_a_tolerance_that_is_no_longer_a_literal_fails_closed(tmp_path: Path) ->
         cio.check(tmp_path)
 
 
-# --- held reports (D162) -------------------------------------------------------------------------
+# --- held reports (D164) -------------------------------------------------------------------------
 
 _HELD_RUN = "78"
 
@@ -403,7 +403,7 @@ def test_a_run_is_admitted_or_held_not_both_and_a_record_needs_a_held_run(tmp_pa
 
 
 def test_the_rule_does_not_read_the_held_directory(tmp_path: Path) -> None:
-    """D162 changed no function the rule is made of: what `collect` reads is what it read."""
+    """D164 changed no function the rule is made of: what `collect` reads is what it read."""
     import dinov2_observations as obs
 
     commit = _build(tmp_path)
@@ -452,7 +452,7 @@ def test_makefile_wires_the_gate_into_validate() -> None:
     validate = next(line for line in makefile.splitlines() if line.startswith("validate:"))
     assert " check-ci-observations" in validate
     assert "\tpython3 scripts/check_ci_observations.py\n" in makefile
-    # D162: the form that reads the held reports too is a target of its own, and not a gate of
+    # D164: the form that reads the held reports too is a target of its own, and not a gate of
     # validate, which it would turn red for as long as a run is held.
     assert "check-ci-observations-admit-held:" in makefile
     assert "\tpython3 scripts/check_ci_observations.py --admit-held\n" in makefile
