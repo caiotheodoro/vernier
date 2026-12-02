@@ -1,0 +1,1302 @@
+{
+  "n_runs_by_conclusion": {
+    "None": 1,
+    "failure": 85,
+    "success": 52
+  },
+  "n_runs_listed": 138,
+  "n_runs_without_a_report": {
+    "artifact holds no dinov2-reextraction.json: the run stopped before the re-extraction step (failure)": 77,
+    "no ci-provenance artifact retained (None)": 1,
+    "no ci-provenance artifact retained (failure)": 8,
+    "no ci-provenance artifact retained (success)": 31
+  },
+  "observed_at": "2026-12-02T04:13:45Z",
+  "repository": "caiotheodoro/vernier",
+  "runs": [
+    {
+      "artifact": {
+        "archive_digest_per_github": "sha256:f9f021f268874edab7bb2af908a4182522c3d13e4b6b00eeb986a6d202214169",
+        "archive_sha256_as_downloaded": "f9f021f268874edab7bb2af908a4182522c3d13e4b6b00eeb986a6d202214169",
+        "id": 15441324453,
+        "name": "ci-provenance-e2ad2bdb0324c6302e3da5dfd64195595ece38fd"
+      },
+      "conclusion": "success",
+      "created_at": "2026-12-01T01:15:44Z",
+      "environment": {
+        "cpu": {
+          "flags_of_interest": {
+            "amx_tile": false,
+            "avx": true,
+            "avx2": true,
+            "avx512_vnni": true,
+            "avx512bw": true,
+            "avx512f": true,
+            "avx512vl": true,
+            "fma": true,
+            "sse4_2": true
+          },
+          "logical_cpus": 4,
+          "machine": "x86_64",
+          "model_name": "AMD EPYC 9V74 80-Core Processor"
+        },
+        "numpy": "2.4.3",
+        "pillow": "12.3.0",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "python": "3.11.18",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261122.23.1",
+        "scikit_learn": "1.8.0",
+        "torch": "2.14.0+cu130",
+        "torch_mkldnn_available": true,
+        "torch_num_threads": 2,
+        "transformers": "5.16.1"
+      },
+      "features": {
+        "max_abs_diff": 5.221366882324219e-05,
+        "mean_abs_diff": 2.5782590999022044e-06,
+        "n_frames": 303,
+        "n_frames_bit_identical": 0,
+        "n_values": 116352,
+        "n_values_differing": 114928
+      },
+      "files_sha256": {
+        "dinov2-reextraction.json": "40b016fd24530c33c03890a308bf11c2cdaa42b3c6b49860b447b40058ce5eca",
+        "h6-predictions-replay.json": "c20d3f3e4dab2dfd436fe4f83027d29bed1256d8aa3a4d6e341bfbdcfc067dcf",
+        "provenance.json": "e512e1e313dd6424eba56f20a6ecff16711075d51c39f5d09ea5097e4a08d2b6"
+      },
+      "head_branch": "hillclimb/w3-integrated-vernier",
+      "head_sha": "e2ad2bdb0324c6302e3da5dfd64195595ece38fd",
+      "max_abs_confidence_diff": 1.1926198811185174e-05,
+      "max_abs_replay_confidence_diff": 2.886579864025407e-15,
+      "n_class_changed": 0,
+      "n_preprocessed_inputs_differing": 0,
+      "report_names_this_run": true,
+      "run_id": "46551917799",
+      "verdict": "pass"
+    },
+    {
+      "artifact": {
+        "archive_digest_per_github": "sha256:df99eca981cc8c706a7e7e3e7c26ed74aaccf05b657cc196df6991b21bfd4a21",
+        "archive_sha256_as_downloaded": "df99eca981cc8c706a7e7e3e7c26ed74aaccf05b657cc196df6991b21bfd4a21",
+        "id": 15448435624,
+        "name": "ci-provenance-bbea26209df7711fdab60abd12c51965e49ed131"
+      },
+      "conclusion": "success",
+      "created_at": "2026-12-01T02:58:20Z",
+      "environment": {
+        "cpu": {
+          "flags_of_interest": {
+            "amx_tile": true,
+            "avx": true,
+            "avx2": true,
+            "avx512_vnni": true,
+            "avx512bw": true,
+            "avx512f": true,
+            "avx512vl": true,
+            "fma": true,
+            "sse4_2": true
+          },
+          "logical_cpus": 4,
+          "machine": "x86_64",
+          "model_name": "Intel(R) Xeon(R) 6975P-C"
+        },
+        "numpy": "2.4.3",
+        "pillow": "12.3.0",
+        "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "python": "3.11.18",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261122.23.1",
+        "scikit_learn": "1.8.0",
+        "torch": "2.14.0+cu130",
+        "torch_mkldnn_available": true,
+        "torch_num_threads": 2,
+        "transformers": "5.16.1"
+      },
+      "features": {
+        "max_abs_diff": 7.677078247070312e-05,
+        "mean_abs_diff": 2.73425264363858e-06,
+        "n_frames": 303,
+        "n_frames_bit_identical": 0,
+        "n_values": 116352,
+        "n_values_differing": 115041
+      },
+      "files_sha256": {
+        "dinov2-reextraction.json": "c885d051891f0966ce9de6089e7c4c859d9c3e366c48281bcb7b4b191dfa64e0",
+        "h6-predictions-replay.json": "0037944804071868a50c575a5f28b2fc80909ff1b0186db14a3966468bd540ec",
+        "provenance.json": "943317dcb2bd30430096a592e8e3b4fc0875c469b979c92db2746bbc0860df91"
+      },
+      "head_branch": "hillclimb/w4/vernier-paper-release-candidate",
+      "head_sha": "bbea26209df7711fdab60abd12c51965e49ed131",
+      "max_abs_confidence_diff": 2.0812875035303158e-05,
+      "max_abs_replay_confidence_diff": 2.886579864025407e-15,
+      "n_class_changed": 0,
+      "n_preprocessed_inputs_differing": 0,
+      "report_names_this_run": true,
+      "run_id": "46565057021",
+      "verdict": "pass"
+    },
+    {
+      "artifact": {
+        "archive_digest_per_github": "sha256:fc0fc602c80cffc069c93522bc7a700217a401aaa791e56143e579e8aa0519d4",
+        "archive_sha256_as_downloaded": "fc0fc602c80cffc069c93522bc7a700217a401aaa791e56143e579e8aa0519d4",
+        "id": 15448811837,
+        "name": "ci-provenance-43a6ef3271fc120a9c9d090cf9bfb8458c201978"
+      },
+      "conclusion": "success",
+      "created_at": "2026-12-01T03:01:24Z",
+      "environment": {
+        "cpu": {
+          "flags_of_interest": {
+            "amx_tile": false,
+            "avx": true,
+            "avx2": true,
+            "avx512_vnni": false,
+            "avx512bw": false,
+            "avx512f": false,
+            "avx512vl": false,
+            "fma": true,
+            "sse4_2": true
+          },
+          "logical_cpus": 4,
+          "machine": "x86_64",
+          "model_name": "AMD EPYC 7763 64-Core Processor"
+        },
+        "numpy": "2.4.3",
+        "pillow": "12.3.0",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "python": "3.11.18",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261122.23.1",
+        "scikit_learn": "1.8.0",
+        "torch": "2.14.0+cu130",
+        "torch_mkldnn_available": true,
+        "torch_num_threads": 2,
+        "transformers": "5.16.1"
+      },
+      "features": {
+        "max_abs_diff": 1.1324882507324219e-05,
+        "mean_abs_diff": 1.3151279724110786e-06,
+        "n_frames": 303,
+        "n_frames_bit_identical": 0,
+        "n_values": 116352,
+        "n_values_differing": 113684
+      },
+      "files_sha256": {
+        "dinov2-reextraction.json": "9f74cb17fc73e97eb012260e883f3dce9f9c7b47458cf21d6bfe50eb045d2ee2",
+        "h6-predictions-replay.json": "5552ec7319f9fde5f17dda12dc36b28c2dba12e1276f8aad3eb8065b73a43b13",
+        "provenance.json": "2310c7bead01bb99c61a7f85ca2d48f2c42eecf00c121a6dcd4eb6231e8178e8"
+      },
+      "head_branch": "hillclimb/w4/vernier-registered-boundaries",
+      "head_sha": "43a6ef3271fc120a9c9d090cf9bfb8458c201978",
+      "max_abs_confidence_diff": 7.910936610344699e-06,
+      "max_abs_replay_confidence_diff": 0.0,
+      "n_class_changed": 0,
+      "n_preprocessed_inputs_differing": 0,
+      "report_names_this_run": true,
+      "run_id": "46565445225",
+      "verdict": "pass"
+    },
+    {
+      "artifact": {
+        "archive_digest_per_github": "sha256:0cc8dec1437019585813e01de6d2fb425e86549750a8e2146daba686b93aaa96",
+        "archive_sha256_as_downloaded": "0cc8dec1437019585813e01de6d2fb425e86549750a8e2146daba686b93aaa96",
+        "id": 15449236671,
+        "name": "ci-provenance-3831a0c9f826bbb3fe040efe738cf213230c73d0"
+      },
+      "conclusion": "success",
+      "created_at": "2026-12-01T03:06:57Z",
+      "environment": {
+        "cpu": {
+          "flags_of_interest": {
+            "amx_tile": false,
+            "avx": true,
+            "avx2": true,
+            "avx512_vnni": true,
+            "avx512bw": true,
+            "avx512f": true,
+            "avx512vl": true,
+            "fma": true,
+            "sse4_2": true
+          },
+          "logical_cpus": 4,
+          "machine": "x86_64",
+          "model_name": "INTEL(R) XEON(R) PLATINUM 8573C"
+        },
+        "numpy": "2.4.3",
+        "pillow": "12.3.0",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "python": "3.11.18",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261122.23.1",
+        "scikit_learn": "1.8.0",
+        "torch": "2.14.0+cu130",
+        "torch_mkldnn_available": true,
+        "torch_num_threads": 2,
+        "transformers": "5.16.1"
+      },
+      "features": {
+        "max_abs_diff": 7.677078247070312e-05,
+        "mean_abs_diff": 2.73425264363858e-06,
+        "n_frames": 303,
+        "n_frames_bit_identical": 0,
+        "n_values": 116352,
+        "n_values_differing": 115041
+      },
+      "files_sha256": {
+        "dinov2-reextraction.json": "dad549cddbcee7da5ff004be96dabedfe49139e3d92efde1aaa95a1dca584c28",
+        "h6-predictions-replay.json": "2b926163b24f90939b97e19f3f60babc8b5c741c9904c1ac6f4bfc57dcb00452",
+        "provenance.json": "939e221f87c465efc9d07a914460c5e5ec29bcaebb1cf600a95979fb70041470"
+      },
+      "head_branch": "hillclimb/w4/vernier-ci-green-close",
+      "head_sha": "3831a0c9f826bbb3fe040efe738cf213230c73d0",
+      "max_abs_confidence_diff": 2.0812875035303158e-05,
+      "max_abs_replay_confidence_diff": 2.886579864025407e-15,
+      "n_class_changed": 0,
+      "n_preprocessed_inputs_differing": 0,
+      "report_names_this_run": true,
+      "run_id": "46566125379",
+      "verdict": "pass"
+    },
+    {
+      "artifact": {
+        "archive_digest_per_github": "sha256:839ce511d34abe2e1c4d59c6d5dd857869f1fff786ace83cef9d7a45786207c5",
+        "archive_sha256_as_downloaded": "839ce511d34abe2e1c4d59c6d5dd857869f1fff786ace83cef9d7a45786207c5",
+        "id": 15448822795,
+        "name": "ci-provenance-2eec0dde5234224f85d7d5c6379794fdabab4066"
+      },
+      "conclusion": "success",
+      "created_at": "2026-12-01T03:07:09Z",
+      "environment": {
+        "cpu": {
+          "flags_of_interest": {
+            "amx_tile": false,
+            "avx": true,
+            "avx2": true,
+            "avx512_vnni": true,
+            "avx512bw": true,
+            "avx512f": true,
+            "avx512vl": true,
+            "fma": true,
+            "sse4_2": true
+          },
+          "logical_cpus": 4,
+          "machine": "x86_64",
+          "model_name": "AMD EPYC 9V74 80-Core Processor"
+        },
+        "numpy": "2.4.3",
+        "pillow": "12.3.0",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "python": "3.11.18",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261122.23.1",
+        "scikit_learn": "1.8.0",
+        "torch": "2.14.0+cu130",
+        "torch_mkldnn_available": true,
+        "torch_num_threads": 2,
+        "transformers": "5.16.1"
+      },
+      "features": {
+        "max_abs_diff": 5.221366882324219e-05,
+        "mean_abs_diff": 2.5782590999022044e-06,
+        "n_frames": 303,
+        "n_frames_bit_identical": 0,
+        "n_values": 116352,
+        "n_values_differing": 114928
+      },
+      "files_sha256": {
+        "dinov2-reextraction.json": "2ce27258b067a9c50617a4b23e08261911c0fed9fdf34f12856613451f50d7bb",
+        "h6-predictions-replay.json": "05a31829f0bc68c9fea541e6551516cf01d621078d8caf680df500bc9e395b45",
+        "provenance.json": "6b2f7852144355f97e8801a37096eea9af4b34730935bfc11ca1915bbb6faf6e"
+      },
+      "head_branch": "hillclimb/w4/vernier-artifact-branch-cleanup",
+      "head_sha": "2eec0dde5234224f85d7d5c6379794fdabab4066",
+      "max_abs_confidence_diff": 1.1926198811185174e-05,
+      "max_abs_replay_confidence_diff": 2.886579864025407e-15,
+      "n_class_changed": 0,
+      "n_preprocessed_inputs_differing": 0,
+      "report_names_this_run": true,
+      "run_id": "46566151202",
+      "verdict": "pass"
+    },
+    {
+      "artifact": {
+        "archive_digest_per_github": "sha256:512051648e3a595e285b8667a7be628c51fda5022798496fa0c1e4d1e60a739a",
+        "archive_sha256_as_downloaded": "512051648e3a595e285b8667a7be628c51fda5022798496fa0c1e4d1e60a739a",
+        "id": 15448784646,
+        "name": "ci-provenance-f5759d24e3e083a4d0ebef058c7ebda052fb7061"
+      },
+      "conclusion": "success",
+      "created_at": "2026-12-01T03:20:41Z",
+      "environment": {
+        "cpu": {
+          "flags_of_interest": {
+            "amx_tile": true,
+            "avx": true,
+            "avx2": true,
+            "avx512_vnni": true,
+            "avx512bw": true,
+            "avx512f": true,
+            "avx512vl": true,
+            "fma": true,
+            "sse4_2": true
+          },
+          "logical_cpus": 4,
+          "machine": "x86_64",
+          "model_name": "Intel(R) Xeon(R) 6975P-C"
+        },
+        "numpy": "2.4.3",
+        "pillow": "12.3.0",
+        "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "python": "3.11.18",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261122.23.1",
+        "scikit_learn": "1.8.0",
+        "torch": "2.14.0+cu130",
+        "torch_mkldnn_available": true,
+        "torch_num_threads": 2,
+        "transformers": "5.16.1"
+      },
+      "features": {
+        "max_abs_diff": 7.677078247070312e-05,
+        "mean_abs_diff": 2.73425264363858e-06,
+        "n_frames": 303,
+        "n_frames_bit_identical": 0,
+        "n_values": 116352,
+        "n_values_differing": 115041
+      },
+      "files_sha256": {
+        "dinov2-reextraction.json": "30151feb7e113d8c042f539a454fb9063204e6449c34c6f0ad6ab36c7ba78217",
+        "h6-predictions-replay.json": "d9c6f276b62d4b06a32a76b627f18095fc89bf33eb49d1bca58eb545bb1a95bf",
+        "provenance.json": "8c1dc47c92ab3fc2ce6a515f9329a1cb53d5e479ce7b3406918c903818cdfb29"
+      },
+      "head_branch": "hillclimb/w4/vernier-availability-refresh",
+      "head_sha": "f5759d24e3e083a4d0ebef058c7ebda052fb7061",
+      "max_abs_confidence_diff": 2.0812875035303158e-05,
+      "max_abs_replay_confidence_diff": 2.886579864025407e-15,
+      "n_class_changed": 0,
+      "n_preprocessed_inputs_differing": 0,
+      "report_names_this_run": true,
+      "run_id": "46567823578",
+      "verdict": "pass"
+    },
+    {
+      "artifact": {
+        "archive_digest_per_github": "sha256:8ea2389a39293e1a7f035909a9d8512a79093f9bec7f2c86bb346cbae84fda90",
+        "archive_sha256_as_downloaded": "8ea2389a39293e1a7f035909a9d8512a79093f9bec7f2c86bb346cbae84fda90",
+        "id": 15449498490,
+        "name": "ci-provenance-72e7582c0676b6c051b2cd74fa6c57cf334682ea"
+      },
+      "conclusion": "success",
+      "created_at": "2026-12-01T03:32:01Z",
+      "environment": {
+        "cpu": {
+          "flags_of_interest": {
+            "amx_tile": false,
+            "avx": true,
+            "avx2": true,
+            "avx512_vnni": false,
+            "avx512bw": false,
+            "avx512f": false,
+            "avx512vl": false,
+            "fma": true,
+            "sse4_2": true
+          },
+          "logical_cpus": 4,
+          "machine": "x86_64",
+          "model_name": "AMD EPYC 7763 64-Core Processor"
+        },
+        "numpy": "2.4.3",
+        "pillow": "12.3.0",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "python": "3.11.18",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261122.23.1",
+        "scikit_learn": "1.8.0",
+        "torch": "2.14.0+cu130",
+        "torch_mkldnn_available": true,
+        "torch_num_threads": 2,
+        "transformers": "5.16.1"
+      },
+      "features": {
+        "max_abs_diff": 1.1324882507324219e-05,
+        "mean_abs_diff": 1.3151279724110786e-06,
+        "n_frames": 303,
+        "n_frames_bit_identical": 0,
+        "n_values": 116352,
+        "n_values_differing": 113684
+      },
+      "files_sha256": {
+        "dinov2-reextraction.json": "fcd8266b30d2671f4710cde5f2737f56a4c8f65bfce5f52e275d062358d792b2",
+        "h6-predictions-replay.json": "ee1c1da502cbbeb4f8a8fe011a69601807f1ebb5eb5a0c399f7fa9bfbf22b7c8",
+        "provenance.json": "88645a62701fe529723dad8dd77a89b3107429ff39f25b963a90568acfcaad8c"
+      },
+      "head_branch": "hillclimb/w4/vernier-hf-publication",
+      "head_sha": "72e7582c0676b6c051b2cd74fa6c57cf334682ea",
+      "max_abs_confidence_diff": 7.910936610344699e-06,
+      "max_abs_replay_confidence_diff": 0.0,
+      "n_class_changed": 0,
+      "n_preprocessed_inputs_differing": 0,
+      "report_names_this_run": true,
+      "run_id": "46569219811",
+      "verdict": "pass"
+    },
+    {
+      "artifact": {
+        "archive_digest_per_github": "sha256:f62388caf59baf96ba93b2a917a4dd57c7cc65d7c459a8f63094e4cf9a82a9cc",
+        "archive_sha256_as_downloaded": "f62388caf59baf96ba93b2a917a4dd57c7cc65d7c459a8f63094e4cf9a82a9cc",
+        "id": 15449613285,
+        "name": "ci-provenance-8cb3747d5ea48075c8a8485393bd719c02620b5a"
+      },
+      "conclusion": "success",
+      "created_at": "2026-12-01T03:38:16Z",
+      "environment": {
+        "cpu": {
+          "flags_of_interest": {
+            "amx_tile": true,
+            "avx": true,
+            "avx2": true,
+            "avx512_vnni": true,
+            "avx512bw": true,
+            "avx512f": true,
+            "avx512vl": true,
+            "fma": true,
+            "sse4_2": true
+          },
+          "logical_cpus": 4,
+          "machine": "x86_64",
+          "model_name": "Intel(R) Xeon(R) 6975P-C"
+        },
+        "numpy": "2.4.3",
+        "pillow": "12.3.0",
+        "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "python": "3.11.18",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261122.23.1",
+        "scikit_learn": "1.8.0",
+        "torch": "2.14.0+cu130",
+        "torch_mkldnn_available": true,
+        "torch_num_threads": 2,
+        "transformers": "5.16.1"
+      },
+      "features": {
+        "max_abs_diff": 7.677078247070312e-05,
+        "mean_abs_diff": 2.73425264363858e-06,
+        "n_frames": 303,
+        "n_frames_bit_identical": 0,
+        "n_values": 116352,
+        "n_values_differing": 115041
+      },
+      "files_sha256": {
+        "dinov2-reextraction.json": "bcab066fa1f1fcb7435b1dcb95deff6f5f412ad79306707316345f8546f60f6a",
+        "h6-predictions-replay.json": "ed1e0c2e703b3541a3a894e12931db165a740505ef08383e631481a841feb9f8",
+        "provenance.json": "4743c102bdc63e6ef437b4e65bcfde25e40257e95f16195570028eb91ae3b5d6"
+      },
+      "head_branch": "hillclimb/w4/vernier-artifact-branch-cleanup",
+      "head_sha": "8cb3747d5ea48075c8a8485393bd719c02620b5a",
+      "max_abs_confidence_diff": 2.0812875035303158e-05,
+      "max_abs_replay_confidence_diff": 2.886579864025407e-15,
+      "n_class_changed": 0,
+      "n_preprocessed_inputs_differing": 0,
+      "report_names_this_run": true,
+      "run_id": "46569974336",
+      "verdict": "pass"
+    },
+    {
+      "artifact": {
+        "archive_digest_per_github": "sha256:6720eedf1baf70a01505b28d62b3077b8f6bf87ac0de77f4b896e8ecf6f61eb8",
+        "archive_sha256_as_downloaded": "6720eedf1baf70a01505b28d62b3077b8f6bf87ac0de77f4b896e8ecf6f61eb8",
+        "id": 15452566107,
+        "name": "ci-provenance-f5004ad10c4a9b909a6d836ea6f8a9ee9e837a39"
+      },
+      "conclusion": "success",
+      "created_at": "2026-12-01T04:07:29Z",
+      "environment": {
+        "cpu": {
+          "flags_of_interest": {
+            "amx_tile": true,
+            "avx": true,
+            "avx2": true,
+            "avx512_vnni": true,
+            "avx512bw": true,
+            "avx512f": true,
+            "avx512vl": true,
+            "fma": true,
+            "sse4_2": true
+          },
+          "logical_cpus": 4,
+          "machine": "x86_64",
+          "model_name": "Intel(R) Xeon(R) 6975P-C"
+        },
+        "numpy": "2.4.3",
+        "pillow": "12.3.0",
+        "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "python": "3.11.18",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261122.23.1",
+        "scikit_learn": "1.8.0",
+        "torch": "2.14.0+cu130",
+        "torch_mkldnn_available": true,
+        "torch_num_threads": 2,
+        "transformers": "5.16.1"
+      },
+      "features": {
+        "max_abs_diff": 7.677078247070312e-05,
+        "mean_abs_diff": 2.73425264363858e-06,
+        "n_frames": 303,
+        "n_frames_bit_identical": 0,
+        "n_values": 116352,
+        "n_values_differing": 115041
+      },
+      "files_sha256": {
+        "dinov2-reextraction.json": "8611fbe4743bd91dbf197bb7b5fd8fbdfb103b8be97b53af74fdcdb67bc4736b",
+        "h6-predictions-replay.json": "17f5c8432189c3fbbce2a5a3ce801ebd2d0dea55a589a5f5ccb2efe148feee13",
+        "provenance.json": "0eb6b7db31f7dd4b3be152eb5e6d325052ee0c11aa9b03b3c9905d278f52d3f0"
+      },
+      "head_branch": "hillclimb/w4/vernier-artifact-branch-cleanup",
+      "head_sha": "f5004ad10c4a9b909a6d836ea6f8a9ee9e837a39",
+      "max_abs_confidence_diff": 2.0812875035303158e-05,
+      "max_abs_replay_confidence_diff": 2.886579864025407e-15,
+      "n_class_changed": 0,
+      "n_preprocessed_inputs_differing": 0,
+      "report_names_this_run": true,
+      "run_id": "46573462256",
+      "verdict": "pass"
+    },
+    {
+      "artifact": {
+        "archive_digest_per_github": "sha256:bc7cd92f8d074c577e1e17430c9aa105aa43e706bb5016a6b1dbb724e2696cb6",
+        "archive_sha256_as_downloaded": "bc7cd92f8d074c577e1e17430c9aa105aa43e706bb5016a6b1dbb724e2696cb6",
+        "id": 15455270957,
+        "name": "ci-provenance-a6693f4818f8cc3fb3ce149d5de0e0a0acc75aa8"
+      },
+      "conclusion": "success",
+      "created_at": "2026-12-01T04:55:43Z",
+      "environment": {
+        "cpu": {
+          "flags_of_interest": {
+            "amx_tile": false,
+            "avx": true,
+            "avx2": true,
+            "avx512_vnni": true,
+            "avx512bw": true,
+            "avx512f": true,
+            "avx512vl": true,
+            "fma": true,
+            "sse4_2": true
+          },
+          "logical_cpus": 4,
+          "machine": "x86_64",
+          "model_name": "AMD EPYC 9V45 96-Core Processor"
+        },
+        "numpy": "2.4.3",
+        "pillow": "12.3.0",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "python": "3.11.18",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261122.23.1",
+        "scikit_learn": "1.8.0",
+        "torch": "2.14.0+cu130",
+        "torch_mkldnn_available": true,
+        "torch_num_threads": 2,
+        "transformers": "5.16.1"
+      },
+      "features": {
+        "max_abs_diff": 5.221366882324219e-05,
+        "mean_abs_diff": 2.5782590999022044e-06,
+        "n_frames": 303,
+        "n_frames_bit_identical": 0,
+        "n_values": 116352,
+        "n_values_differing": 114928
+      },
+      "files_sha256": {
+        "dinov2-reextraction.json": "ad66d22ff4c8830658063226e7f60a56ed93c125fff6b66812a1c92a92261312",
+        "h6-predictions-replay.json": "8baf222e11cfff66f9436f14d46841ecd1dffb13d7d14f30501eb8b58a3faaa2",
+        "provenance.json": "7db7d0aeab7df2b4b277f9f069e0f82bf7d3c2ef0c5b947369fb415a30f3726f"
+      },
+      "head_branch": "hillclimb/w4-integrated-vernier",
+      "head_sha": "a6693f4818f8cc3fb3ce149d5de0e0a0acc75aa8",
+      "max_abs_confidence_diff": 1.1926198811185174e-05,
+      "max_abs_replay_confidence_diff": 2.886579864025407e-15,
+      "n_class_changed": 0,
+      "n_preprocessed_inputs_differing": 0,
+      "report_names_this_run": true,
+      "run_id": "46579251759",
+      "verdict": "pass"
+    },
+    {
+      "artifact": {
+        "archive_digest_per_github": "sha256:f1555ac0c6eba6397793ca55d32a5e6092af0434d90e776bc07fb5bff3645d8d",
+        "archive_sha256_as_downloaded": "f1555ac0c6eba6397793ca55d32a5e6092af0434d90e776bc07fb5bff3645d8d",
+        "id": 15461836700,
+        "name": "ci-provenance-8f02f620211af76ee5acf029a31556367c5df0fe"
+      },
+      "conclusion": "success",
+      "created_at": "2026-12-01T06:59:28Z",
+      "environment": {
+        "cpu": {
+          "flags_of_interest": {
+            "amx_tile": false,
+            "avx": true,
+            "avx2": true,
+            "avx512_vnni": false,
+            "avx512bw": false,
+            "avx512f": false,
+            "avx512vl": false,
+            "fma": true,
+            "sse4_2": true
+          },
+          "logical_cpus": 4,
+          "machine": "x86_64",
+          "model_name": "AMD EPYC 7763 64-Core Processor"
+        },
+        "numpy": "2.4.3",
+        "pillow": "12.3.0",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "python": "3.11.18",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261122.23.1",
+        "scikit_learn": "1.8.0",
+        "torch": "2.14.0+cu130",
+        "torch_mkldnn_available": true,
+        "torch_num_threads": 2,
+        "transformers": "5.16.1"
+      },
+      "features": {
+        "max_abs_diff": 1.1324882507324219e-05,
+        "mean_abs_diff": 1.3151279724110786e-06,
+        "n_frames": 303,
+        "n_frames_bit_identical": 0,
+        "n_values": 116352,
+        "n_values_differing": 113684
+      },
+      "files_sha256": {
+        "dinov2-reextraction.json": "5bc22157fda99cc3ae238725203b265a975b0ca4decabfcd2acdafec91778e73",
+        "h6-predictions-replay.json": "12375d6b2a5f0199b7ff22ecbf5a1ab21046735e8df64ce2cab785e3b44d14c4",
+        "provenance.json": "d2501afff8ac398b780e3ff7c326ac4b4256984ee02ea943e31496002080a757"
+      },
+      "head_branch": "hillclimb/w5/vernier-headroom-dedup-reports",
+      "head_sha": "8f02f620211af76ee5acf029a31556367c5df0fe",
+      "max_abs_confidence_diff": 7.910936610344699e-06,
+      "max_abs_replay_confidence_diff": 0.0,
+      "n_class_changed": 0,
+      "n_preprocessed_inputs_differing": 0,
+      "report_names_this_run": true,
+      "run_id": "46594737782",
+      "verdict": "pass"
+    },
+    {
+      "artifact": {
+        "archive_digest_per_github": "sha256:f9f0d1d4746613b88f14972d1337edd041330117a1a5ce8280b6e15f6d01158d",
+        "archive_sha256_as_downloaded": "f9f0d1d4746613b88f14972d1337edd041330117a1a5ce8280b6e15f6d01158d",
+        "id": 15461532630,
+        "name": "ci-provenance-96cf5ccb0da85a4e9c34964a38602ed649b36760"
+      },
+      "conclusion": "success",
+      "created_at": "2026-12-01T07:01:59Z",
+      "environment": {
+        "cpu": {
+          "flags_of_interest": {
+            "amx_tile": true,
+            "avx": true,
+            "avx2": true,
+            "avx512_vnni": true,
+            "avx512bw": true,
+            "avx512f": true,
+            "avx512vl": true,
+            "fma": true,
+            "sse4_2": true
+          },
+          "logical_cpus": 4,
+          "machine": "x86_64",
+          "model_name": "Intel(R) Xeon(R) 6975P-C"
+        },
+        "numpy": "2.4.3",
+        "pillow": "12.3.0",
+        "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "python": "3.11.18",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261122.23.1",
+        "scikit_learn": "1.8.0",
+        "torch": "2.14.0+cu130",
+        "torch_mkldnn_available": true,
+        "torch_num_threads": 2,
+        "transformers": "5.16.1"
+      },
+      "features": {
+        "max_abs_diff": 7.677078247070312e-05,
+        "mean_abs_diff": 2.73425264363858e-06,
+        "n_frames": 303,
+        "n_frames_bit_identical": 0,
+        "n_values": 116352,
+        "n_values_differing": 115041
+      },
+      "files_sha256": {
+        "dinov2-reextraction.json": "d7ef0f039d558acc74ae517cabcb00f93333744235d21720337c88dce0ded8c6",
+        "h6-predictions-replay.json": "fe966cdbe7a855bce218001f1d0e3d705ca2b24c6a3c9e249521bc64a3b11032",
+        "provenance.json": "323e8576444238ce985fca036b947b9fff0565fd90fcfb3702a244b8d8352f9a"
+      },
+      "head_branch": "hillclimb/w5/vernier-adversarial-final-stats",
+      "head_sha": "96cf5ccb0da85a4e9c34964a38602ed649b36760",
+      "max_abs_confidence_diff": 2.0812875035303158e-05,
+      "max_abs_replay_confidence_diff": 2.886579864025407e-15,
+      "n_class_changed": 0,
+      "n_preprocessed_inputs_differing": 0,
+      "report_names_this_run": true,
+      "run_id": "46595089601",
+      "verdict": "pass"
+    },
+    {
+      "artifact": {
+        "archive_digest_per_github": "sha256:4062e719e4d3bd201ba16743c2c278dda5099df4a741f67d4278aaaeda07af2d",
+        "archive_sha256_as_downloaded": "4062e719e4d3bd201ba16743c2c278dda5099df4a741f67d4278aaaeda07af2d",
+        "id": 15461373770,
+        "name": "ci-provenance-b9772d213b37f2765844889e63e43bd7431e4f62"
+      },
+      "conclusion": "success",
+      "created_at": "2026-12-01T07:04:09Z",
+      "environment": {
+        "cpu": {
+          "flags_of_interest": {
+            "amx_tile": true,
+            "avx": true,
+            "avx2": true,
+            "avx512_vnni": true,
+            "avx512bw": true,
+            "avx512f": true,
+            "avx512vl": true,
+            "fma": true,
+            "sse4_2": true
+          },
+          "logical_cpus": 4,
+          "machine": "x86_64",
+          "model_name": "Intel(R) Xeon(R) 6975P-C"
+        },
+        "numpy": "2.4.3",
+        "pillow": "12.3.0",
+        "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "python": "3.11.18",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261122.23.1",
+        "scikit_learn": "1.8.0",
+        "torch": "2.14.0+cu130",
+        "torch_mkldnn_available": true,
+        "torch_num_threads": 2,
+        "transformers": "5.16.1"
+      },
+      "features": {
+        "max_abs_diff": 7.677078247070312e-05,
+        "mean_abs_diff": 2.73425264363858e-06,
+        "n_frames": 303,
+        "n_frames_bit_identical": 0,
+        "n_values": 116352,
+        "n_values_differing": 115041
+      },
+      "files_sha256": {
+        "dinov2-reextraction.json": "1c84d710d1daef86e5674da0f92a1d35d6bc63b3f8856c530695c006fd68d9fc",
+        "h6-predictions-replay.json": "353dd00fb69890aa3bb06eb0c9d443aef496e1bcf9a9f2d766d8645b141acfaa",
+        "provenance.json": "f93121c001f0d4e0fca8035fd12bca249f68ec88952d6208b48b914d8651a99d"
+      },
+      "head_branch": "hillclimb/w5/vernier-ci-runs-truth-correction",
+      "head_sha": "b9772d213b37f2765844889e63e43bd7431e4f62",
+      "max_abs_confidence_diff": 2.0812875035303158e-05,
+      "max_abs_replay_confidence_diff": 2.886579864025407e-15,
+      "n_class_changed": 0,
+      "n_preprocessed_inputs_differing": 0,
+      "report_names_this_run": true,
+      "run_id": "46595373720",
+      "verdict": "pass"
+    },
+    {
+      "artifact": {
+        "archive_digest_per_github": "sha256:2a99864d7b63a346ac3290caae7eb8bdd8b011bbfbd144dc77677f03c738f3b4",
+        "archive_sha256_as_downloaded": "2a99864d7b63a346ac3290caae7eb8bdd8b011bbfbd144dc77677f03c738f3b4",
+        "id": 15464118499,
+        "name": "ci-provenance-950521721f7db01aabdac7f4ce8451d3c243142a"
+      },
+      "conclusion": "success",
+      "created_at": "2026-12-01T07:45:20Z",
+      "environment": {
+        "cpu": {
+          "flags_of_interest": {
+            "amx_tile": true,
+            "avx": true,
+            "avx2": true,
+            "avx512_vnni": true,
+            "avx512bw": true,
+            "avx512f": true,
+            "avx512vl": true,
+            "fma": true,
+            "sse4_2": true
+          },
+          "logical_cpus": 4,
+          "machine": "x86_64",
+          "model_name": "Intel(R) Xeon(R) 6975P-C"
+        },
+        "numpy": "2.4.3",
+        "pillow": "12.3.0",
+        "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "python": "3.11.18",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261122.23.1",
+        "scikit_learn": "1.8.0",
+        "torch": "2.14.0+cu130",
+        "torch_mkldnn_available": true,
+        "torch_num_threads": 2,
+        "transformers": "5.16.1"
+      },
+      "features": {
+        "max_abs_diff": 7.677078247070312e-05,
+        "mean_abs_diff": 2.73425264363858e-06,
+        "n_frames": 303,
+        "n_frames_bit_identical": 0,
+        "n_values": 116352,
+        "n_values_differing": 115041
+      },
+      "files_sha256": {
+        "dinov2-reextraction.json": "d6022867de2d040879acaed453f47777c0a6dca3e61ed78533a01250aa5d7244",
+        "h6-predictions-replay.json": "3901231df771d4dd9bdc94e86e4849b92b0c339554b8355704604a235491851d",
+        "provenance.json": "a3f72bf9b1d99f48cace471ba6b654849bae095eddaf4aa26a93f9ca4beeaa30"
+      },
+      "head_branch": "hillclimb/w5/vernier-coverage-caveat-surfaces",
+      "head_sha": "950521721f7db01aabdac7f4ce8451d3c243142a",
+      "max_abs_confidence_diff": 2.0812875035303158e-05,
+      "max_abs_replay_confidence_diff": 2.886579864025407e-15,
+      "n_class_changed": 0,
+      "n_preprocessed_inputs_differing": 0,
+      "report_names_this_run": true,
+      "run_id": "46600972034",
+      "verdict": "pass"
+    },
+    {
+      "artifact": {
+        "archive_digest_per_github": "sha256:328c908ba8c433ad0ae8fb554dbfa08eb3c283b2325cf2474545a357727f5596",
+        "archive_sha256_as_downloaded": "328c908ba8c433ad0ae8fb554dbfa08eb3c283b2325cf2474545a357727f5596",
+        "id": 15466748770,
+        "name": "ci-provenance-49975583f786cc37014cba2dbd23f56b6fef7875"
+      },
+      "conclusion": "success",
+      "created_at": "2026-12-01T08:14:12Z",
+      "environment": {
+        "cpu": {
+          "flags_of_interest": {
+            "amx_tile": false,
+            "avx": true,
+            "avx2": true,
+            "avx512_vnni": false,
+            "avx512bw": false,
+            "avx512f": false,
+            "avx512vl": false,
+            "fma": true,
+            "sse4_2": true
+          },
+          "logical_cpus": 4,
+          "machine": "x86_64",
+          "model_name": "AMD EPYC 7763 64-Core Processor"
+        },
+        "numpy": "2.4.3",
+        "pillow": "12.3.0",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "python": "3.11.18",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261122.23.1",
+        "scikit_learn": "1.8.0",
+        "torch": "2.14.0+cu130",
+        "torch_mkldnn_available": true,
+        "torch_num_threads": 2,
+        "transformers": "5.16.1"
+      },
+      "features": {
+        "max_abs_diff": 1.1324882507324219e-05,
+        "mean_abs_diff": 1.3151279724110786e-06,
+        "n_frames": 303,
+        "n_frames_bit_identical": 0,
+        "n_values": 116352,
+        "n_values_differing": 113684
+      },
+      "files_sha256": {
+        "dinov2-reextraction.json": "87d4448fbd37ee81356d4953d79badd6325cb2edfa1b4fe18802049ebf75dd02",
+        "h6-predictions-replay.json": "6b17cc9786a35ba7e8564da3965523a18fcd1c7d093d98fd66b29b264eed94b6",
+        "provenance.json": "e29d8e5aa0340cb8662255b4d2dde438ff30895b4ab2d869c1738f3f34462647"
+      },
+      "head_branch": "hillclimb/w5-integrated-vernier",
+      "head_sha": "49975583f786cc37014cba2dbd23f56b6fef7875",
+      "max_abs_confidence_diff": 7.910936610344699e-06,
+      "max_abs_replay_confidence_diff": 0.0,
+      "n_class_changed": 0,
+      "n_preprocessed_inputs_differing": 0,
+      "report_names_this_run": true,
+      "run_id": "46605091535",
+      "verdict": "pass"
+    },
+    {
+      "artifact": {
+        "archive_digest_per_github": "sha256:dce0122255addb878ac250695483a4ce1756c07e13a515780b4e9188015e8ad3",
+        "archive_sha256_as_downloaded": "dce0122255addb878ac250695483a4ce1756c07e13a515780b4e9188015e8ad3",
+        "id": 15469352994,
+        "name": "ci-provenance-fdcdbc8366c04e8bf7588632831a3e9494dc8b32"
+      },
+      "conclusion": "success",
+      "created_at": "2026-12-01T08:55:55Z",
+      "environment": {
+        "cpu": {
+          "flags_of_interest": {
+            "amx_tile": true,
+            "avx": true,
+            "avx2": true,
+            "avx512_vnni": true,
+            "avx512bw": true,
+            "avx512f": true,
+            "avx512vl": true,
+            "fma": true,
+            "sse4_2": true
+          },
+          "logical_cpus": 4,
+          "machine": "x86_64",
+          "model_name": "Intel(R) Xeon(R) 6975P-C"
+        },
+        "numpy": "2.4.3",
+        "pillow": "12.3.0",
+        "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "python": "3.11.18",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261122.23.1",
+        "scikit_learn": "1.8.0",
+        "torch": "2.14.0+cu130",
+        "torch_mkldnn_available": true,
+        "torch_num_threads": 2,
+        "transformers": "5.16.1"
+      },
+      "features": {
+        "max_abs_diff": 7.677078247070312e-05,
+        "mean_abs_diff": 2.73425264363858e-06,
+        "n_frames": 303,
+        "n_frames_bit_identical": 0,
+        "n_values": 116352,
+        "n_values_differing": 115041
+      },
+      "files_sha256": {
+        "dinov2-reextraction.json": "d14e68c3b0426c1d3e2ea04be1c1bc73729446ccdcc2d64ceb6656f989ddfe0e",
+        "h6-predictions-replay.json": "cdaceaf7b6e3b12928972c6e138c1da9b351fa3efdbf8faee3d43f446a1237ad",
+        "provenance.json": "3a37e43552ad5f8ca4217482c32e86248f1090055b3c2f7760eb7ee9c8a96e67"
+      },
+      "head_branch": "hillclimb/w5-integrated-vernier",
+      "head_sha": "fdcdbc8366c04e8bf7588632831a3e9494dc8b32",
+      "max_abs_confidence_diff": 2.0812875035303158e-05,
+      "max_abs_replay_confidence_diff": 2.886579864025407e-15,
+      "n_class_changed": 0,
+      "n_preprocessed_inputs_differing": 0,
+      "report_names_this_run": true,
+      "run_id": "46611510692",
+      "verdict": "pass"
+    },
+    {
+      "artifact": {
+        "archive_digest_per_github": "sha256:d2045aa71ec15671a8e9040ce1b63a9fb3b327119c62519a0575e80c79307e0b",
+        "archive_sha256_as_downloaded": "d2045aa71ec15671a8e9040ce1b63a9fb3b327119c62519a0575e80c79307e0b",
+        "id": 15482375980,
+        "name": "ci-provenance-979ea0578e18c67fa56ba1cf5e8c85cbe4275525"
+      },
+      "conclusion": "success",
+      "created_at": "2026-12-01T11:16:28Z",
+      "environment": {
+        "cpu": {
+          "flags_of_interest": {
+            "amx_tile": true,
+            "avx": true,
+            "avx2": true,
+            "avx512_vnni": true,
+            "avx512bw": true,
+            "avx512f": true,
+            "avx512vl": true,
+            "fma": true,
+            "sse4_2": true
+          },
+          "logical_cpus": 4,
+          "machine": "x86_64",
+          "model_name": "Intel(R) Xeon(R) 6975P-C"
+        },
+        "numpy": "2.4.3",
+        "pillow": "12.3.0",
+        "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "python": "3.11.18",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261122.23.1",
+        "scikit_learn": "1.8.0",
+        "torch": "2.14.0+cu130",
+        "torch_mkldnn_available": true,
+        "torch_num_threads": 2,
+        "transformers": "5.16.1"
+      },
+      "features": {
+        "max_abs_diff": 7.677078247070312e-05,
+        "mean_abs_diff": 2.73425264363858e-06,
+        "n_frames": 303,
+        "n_frames_bit_identical": 0,
+        "n_values": 116352,
+        "n_values_differing": 115041
+      },
+      "files_sha256": {
+        "dinov2-reextraction.json": "b70356fe8b74960dec2f446b20fe2d58e2fcc96c6003e2c6bdfe9fb36a7e6514",
+        "h6-predictions-replay.json": "4dfee757bb776eb35a21c90d95b217ce3ebdb67b634297f705b92881a8e151e1",
+        "provenance.json": "a4e5eaa08496e733e95c62905ad1d87e83e1567806be164f07ba1f4a4d913b4d"
+      },
+      "head_branch": "hillclimb/w6/vernier-integration-report-evidence-archival",
+      "head_sha": "979ea0578e18c67fa56ba1cf5e8c85cbe4275525",
+      "max_abs_confidence_diff": 2.0812875035303158e-05,
+      "max_abs_replay_confidence_diff": 2.886579864025407e-15,
+      "n_class_changed": 0,
+      "n_preprocessed_inputs_differing": 0,
+      "report_names_this_run": true,
+      "run_id": "46634832446",
+      "verdict": "pass"
+    },
+    {
+      "artifact": {
+        "archive_digest_per_github": "sha256:69ac177b6f05e89635967bc3ea122248c8540d07400f4859e4012eaa01bc93cf",
+        "archive_sha256_as_downloaded": "69ac177b6f05e89635967bc3ea122248c8540d07400f4859e4012eaa01bc93cf",
+        "id": 15485910024,
+        "name": "ci-provenance-17db4321307448e5b01d1739abb581a686b840b7"
+      },
+      "conclusion": "success",
+      "created_at": "2026-12-01T11:20:48Z",
+      "environment": {
+        "cpu": {
+          "flags_of_interest": {
+            "amx_tile": false,
+            "avx": true,
+            "avx2": true,
+            "avx512_vnni": false,
+            "avx512bw": false,
+            "avx512f": false,
+            "avx512vl": false,
+            "fma": true,
+            "sse4_2": true
+          },
+          "logical_cpus": 4,
+          "machine": "x86_64",
+          "model_name": "AMD EPYC 7763 64-Core Processor"
+        },
+        "numpy": "2.4.3",
+        "pillow": "12.3.0",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "python": "3.11.18",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261122.23.1",
+        "scikit_learn": "1.8.0",
+        "torch": "2.14.0+cu130",
+        "torch_mkldnn_available": true,
+        "torch_num_threads": 2,
+        "transformers": "5.16.1"
+      },
+      "features": {
+        "max_abs_diff": 1.1324882507324219e-05,
+        "mean_abs_diff": 1.3151279724110786e-06,
+        "n_frames": 303,
+        "n_frames_bit_identical": 0,
+        "n_values": 116352,
+        "n_values_differing": 113684
+      },
+      "files_sha256": {
+        "dinov2-reextraction.json": "95b0292af9ba9da2c38f2b38fa01e11223f06a44ed60dfc5395f1279e57046fd",
+        "h6-predictions-replay.json": "c1bb57eab9f6e2a3d504c21eb533a405aa3031d6c7afb4e86a537081bd4870d4",
+        "provenance.json": "7c8c7afb1f6d05d8cd798bb461551a11a3434289377f8c71ae22dec94bd1db10"
+      },
+      "head_branch": "hillclimb/w6/vernier-coverage-extra-commits-reconcile",
+      "head_sha": "17db4321307448e5b01d1739abb581a686b840b7",
+      "max_abs_confidence_diff": 7.910936610344699e-06,
+      "max_abs_replay_confidence_diff": 0.0,
+      "n_class_changed": 0,
+      "n_preprocessed_inputs_differing": 0,
+      "report_names_this_run": true,
+      "run_id": "46635533163",
+      "verdict": "pass"
+    },
+    {
+      "artifact": {
+        "archive_digest_per_github": "sha256:ff578d4c1a165b9f34f9f2ce0df34d5b9385ba15692d022b6bc38780a57b57df",
+        "archive_sha256_as_downloaded": "ff578d4c1a165b9f34f9f2ce0df34d5b9385ba15692d022b6bc38780a57b57df",
+        "id": 15484371088,
+        "name": "ci-provenance-090a5346cce974031b79a6577ecf36182909c0f8"
+      },
+      "conclusion": "success",
+      "created_at": "2026-12-01T11:25:44Z",
+      "environment": {
+        "cpu": {
+          "flags_of_interest": {
+            "amx_tile": true,
+            "avx": true,
+            "avx2": true,
+            "avx512_vnni": true,
+            "avx512bw": true,
+            "avx512f": true,
+            "avx512vl": true,
+            "fma": true,
+            "sse4_2": true
+          },
+          "logical_cpus": 4,
+          "machine": "x86_64",
+          "model_name": "Intel(R) Xeon(R) 6975P-C"
+        },
+        "numpy": "2.4.3",
+        "pillow": "12.3.0",
+        "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "python": "3.11.18",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261122.23.1",
+        "scikit_learn": "1.8.0",
+        "torch": "2.14.0+cu130",
+        "torch_mkldnn_available": true,
+        "torch_num_threads": 2,
+        "transformers": "5.16.1"
+      },
+      "features": {
+        "max_abs_diff": 7.677078247070312e-05,
+        "mean_abs_diff": 2.73425264363858e-06,
+        "n_frames": 303,
+        "n_frames_bit_identical": 0,
+        "n_values": 116352,
+        "n_values_differing": 115041
+      },
+      "files_sha256": {
+        "dinov2-reextraction.json": "93561386bb571e8435fde59648bc331516fdafb7d8e807ec390ea3657be698ee",
+        "h6-predictions-replay.json": "081f9db58be53814a41563764e86017bb009548418bbcd7f5eff12daed497127",
+        "provenance.json": "4db351d9a7622ed6e85ee34714d5088b2490ae9a4bfaf7fde0c2dd673ea0b03d"
+      },
+      "head_branch": "hillclimb/w6/vernier-ci-runs-final-retake",
+      "head_sha": "090a5346cce974031b79a6577ecf36182909c0f8",
+      "max_abs_confidence_diff": 2.0812875035303158e-05,
+      "max_abs_replay_confidence_diff": 2.886579864025407e-15,
+      "n_class_changed": 0,
+      "n_preprocessed_inputs_differing": 0,
+      "report_names_this_run": true,
+      "run_id": "46636330770",
+      "verdict": "pass"
+    },
+    {
+      "artifact": {
+        "archive_digest_per_github": "sha256:4c6b88e7561cf0efded80f8d5c2624d190d25f11295904ca16ccce018a50ccc1",
+        "archive_sha256_as_downloaded": "4c6b88e7561cf0efded80f8d5c2624d190d25f11295904ca16ccce018a50ccc1",
+        "id": 15483999522,
+        "name": "ci-provenance-053d3cd56213879c80402dfd38578660531a7e9c"
+      },
+      "conclusion": "success",
+      "created_at": "2026-12-01T11:37:15Z",
+      "environment": {
+        "cpu": {
+          "flags_of_interest": {
+            "amx_tile": false,
+            "avx": true,
+            "avx2": true,
+            "avx512_vnni": false,
+            "avx512bw": false,
+            "avx512f": false,
+            "avx512vl": false,
+            "fma": true,
+            "sse4_2": true
+          },
+          "logical_cpus": 4,
+          "machine": "x86_64",
+          "model_name": "AMD EPYC 7763 64-Core Processor"
+        },
+        "numpy": "2.4.3",
+        "pillow": "12.3.0",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "python": "3.11.18",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261122.23.1",
+        "scikit_learn": "1.8.0",
+        "torch": "2.14.0+cu130",
+        "torch_mkldnn_available": true,
+        "torch_num_threads": 2,
+        "transformers": "5.16.1"
+      },
+      "features": {
+        "max_abs_diff": 1.1324882507324219e-05,
+        "mean_abs_diff": 1.3151279724110786e-06,
+        "n_frames": 303,
+        "n_frames_bit_identical": 0,
+        "n_values": 116352,
+        "n_values_differing": 113684
+      },
+      "files_sha256": {
+        "dinov2-reextraction.json": "3addedf9019315e7aa828527194e2002ca9d4a0fb0069694c1d12fe68f1298aa",
+        "h6-predictions-replay.json": "0bcb28ed418ae3687c53d2d5a84323cd763a413d4c2b37856a12af12a69e63a6",
+        "provenance.json": "2f362d5507a579b1ce82b5da441bdbe435c4f26c204ff7c79edae441a4fc2eb8"
+      },
+      "head_branch": "hillclimb/w6/vernier-paper-rc-rebuild-d142-prose",
+      "head_sha": "053d3cd56213879c80402dfd38578660531a7e9c",
+      "max_abs_confidence_diff": 7.910936610344699e-06,
+      "max_abs_replay_confidence_diff": 0.0,
+      "n_class_changed": 0,
+      "n_preprocessed_inputs_differing": 0,
+      "report_names_this_run": true,
+      "run_id": "46638189986",
+      "verdict": "pass"
+    },
+    {
+      "artifact": {
+        "archive_digest_per_github": "sha256:dd6565555c4cc3df03b4ea5de8c2e9010e9e319f4b2d07fbb6453fe006aade21",
+        "archive_sha256_as_downloaded": "dd6565555c4cc3df03b4ea5de8c2e9010e9e319f4b2d07fbb6453fe006aade21",
+        "id": 15484646818,
+        "name": "ci-provenance-fdcdbc8366c04e8bf7588632831a3e9494dc8b32"
+      },
+      "conclusion": "success",
+      "created_at": "2026-12-01T11:37:43Z",
+      "environment": {
+        "cpu": {
+          "flags_of_interest": {
+            "amx_tile": true,
+            "avx": true,
+            "avx2": true,
+            "avx512_vnni": true,
+            "avx512bw": true,
+            "avx512f": true,
+            "avx512vl": true,
+            "fma": true,
+            "sse4_2": true
+          },
+          "logical_cpus": 4,
+          "machine": "x86_64",
+          "model_name": "Intel(R) Xeon(R) 6975P-C"
+        },
+        "numpy": "2.4.3",
+        "pillow": "12.3.0",
+        "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "python": "3.11.18",
+        "runner_image": "ubuntu24",
+        "runner_image_version": "20261122.23.1",
+        "scikit_learn": "1.8.0",
+        "torch": "2.14.0+cu130",
+        "torch_mkldnn_available": true,
+        "torch_num_threads": 2,
+        "transformers": "5.16.1"
+      },
+      "features": {
+        "max_abs_diff": 7.677078247070312e-05,
+        "mean_abs_diff": 2.73425264363858e-06,
+        "n_frames": 303,
+        "n_frames_bit_identical": 0,
+        "n_values": 116352,
+        "n_values_differing": 115041
+      },
+      "files_sha256": {
+        "dinov2-reextraction.json": "42b41b18bd3846628a532a619539aa4e5e0ba554b7d50462e3804ec715f5b0ec",
+        "h6-predictions-replay.json": "1cebc7be79ab4f13ab7d5f832ead87b5ee81f5a24c6012d698c3a96d8b470f74",
+        "provenance.json": "3a37e43552ad5f8ca4217482c32e86248f1090055b3c2f7760eb7ee9c8a96e67"
+      },
+      "head_branch": "hillclimb/w6/vernier-snapshot-tests-widening-decision",
+      "head_sha": "fdcdbc8366c04e8bf7588632831a3e9494dc8b32",
+      "max_abs_confidence_diff": 2.0812875035303158e-05,
+      "max_abs_replay_confidence_diff": 2.886579864025407e-15,
+      "n_class_changed": 0,
+      "n_preprocessed_inputs_differing": 0,
+      "report_names_this_run": true,
+      "run_id": "46638263611",
+      "verdict": "pass"
+    }
+  ],
+  "schema": "vernier.dinov2_runner_survey.v1",
+  "what": "One record per run of the validation workflow whose uploaded ci-provenance artifact holds a DINOv2 re-extraction report, whatever the run concluded. Fields are copied from the downloaded files. scripts/observe_dinov2_runs.py, D158. An observation, not a gate.",
+  "workflow": "ci.yml"
+}

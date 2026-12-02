@@ -1,4 +1,4 @@
-"""D130, D141: the re-extraction tolerances are held to the committed observations, in both directions.
+"""D130, D141, D158: the re-extraction tolerances are held to the committed observations, in both directions.
 
 `FEATURE_ABS_TOL` and `PROBA_ABS_TOL` were provisional (D127): one runner measurement existed
 for the confidences and none for the features. D130 reset them from committed reports. These
@@ -38,15 +38,26 @@ _GREEN_RUN = _REPO / obs.RUNS_DIR / "46551917799"
 _PINNED = {
     "docs/observations/ci-runs/46551917799/dinov2-reextraction.json": "40b016fd24530c33c03890a308bf11c2cdaa42b3c6b49860b447b40058ce5eca",
     "docs/observations/ci-runs/46551917799/h6-predictions-replay.json": "c20d3f3e4dab2dfd436fe4f83027d29bed1256d8aa3a4d6e341bfbdcfc067dcf",
+    # D158: the two green runs of the fifth integrated branch, as their artifacts were downloaded.
+    "docs/observations/ci-runs/46605091535/dinov2-reextraction.json": "87d4448fbd37ee81356d4953d79badd6325cb2edfa1b4fe18802049ebf75dd02",
+    "docs/observations/ci-runs/46605091535/h6-predictions-replay.json": "6b17cc9786a35ba7e8564da3965523a18fcd1c7d093d98fd66b29b264eed94b6",
+    "docs/observations/ci-runs/46611510692/dinov2-reextraction.json": "d14e68c3b0426c1d3e2ea04be1c1bc73729446ccdcc2d64ceb6656f989ddfe0e",
+    "docs/observations/ci-runs/46611510692/h6-predictions-replay.json": "cdaceaf7b6e3b12928972c6e138c1da9b351fa3efdbf8faee3d43f446a1237ad",
     "docs/observations/dinov2-reextraction/ci-run-46539793918-drift.json": "7816cc1b00a14d1e414f639e3a92a1a8d4b65764d3cc73ac2bf8d40903e81ac0",
     "docs/observations/dinov2-reextraction/freeze-machine-reextraction.json": "a55bec7be4aae0cb2eba092d3584a11aa67ebfb0a621e4e74eb70bff36a87e04",
     "docs/observations/dinov2-reextraction/kernel-experiment.json": "a2bde79650d49ff17a1a74ba59e58ef1f5e70b15695c0c8e46f99130f2cad909",
+    # D158: what every run GitHub still served had measured. A retake keeps every record (`merge`
+    # in scripts/observe_dinov2_runs.py) and is a new digest here, in the commit that retakes it.
+    "docs/observations/dinov2-reextraction/runner-survey.json": "84750ef344be951b9ae79bc7e26e07b6ebc728925b4985d139fe064b20c09fb3",
 }
 _GREEN_REEXTRACTION = "docs/observations/ci-runs/46551917799/dinov2-reextraction.json"
 _GREEN_REPLAY = "docs/observations/ci-runs/46551917799/h6-predictions-replay.json"
 _FREEZE = "docs/observations/dinov2-reextraction/freeze-machine-reextraction.json"
 _DRIFT = "docs/observations/dinov2-reextraction/ci-run-46539793918-drift.json"
 _KERNEL = "docs/observations/dinov2-reextraction/kernel-experiment.json"
+_SURVEY = "docs/observations/dinov2-reextraction/runner-survey.json"
+_AVX2_RUN = "docs/observations/ci-runs/46605091535/dinov2-reextraction.json"
+_LARGEST_RUN = "docs/observations/ci-runs/46611510692/dinov2-reextraction.json"
 
 
 def _load(rel: str) -> dict[str, Any]:
@@ -177,16 +188,185 @@ def test_each_tolerance_is_the_tightest_round_value_the_rule_allows(tolerance: s
     assert math.isclose(value, _one_two_five_at_or_above(top.value * obs.HEADROOM_MIN), rel_tol=1e-9), (tolerance, value, top)
 
 
-def test_the_headroom_covers_the_spread_between_the_machines_on_file() -> None:
-    """Two runner CPU models gave a confidence difference over all frames; they differ from each
-    other by less than the factor kept for a machine not yet measured. One runner model has
-    reported a feature difference, so for features that comparison does not exist yet."""
+def test_d141_s_comparison_refuses_on_the_committed_reports_and_that_is_kept_visible() -> None:
+    """What reopened the rule, held to the artifacts. On the committed reports the largest
+    machine over the smallest is past the factor D141 held it to, and the difference that
+    reading puts an unmeasured machine at is past the feature tolerance. Reports are only
+    added, so this stays so; the gate prints both on every run and says OVER."""
     observed = obs.collect(_REPO)
-    spread = obs.machine_spread(observed, "confidence")
-    assert spread is not None and spread[1] >= 2
-    assert 1.0 < spread[0] < obs.HEADROOM_MIN
-    machines = {o.machine for o in obs.of_kind(observed, "feature") if o.full_set and o.value > 0}
-    assert (obs.machine_spread(observed, "feature") is None) == (len(machines) < 2)
+    spread = obs.machine_spread(observed, "feature")
+    top = obs.largest(observed, "feature")
+    assert spread is not None and top is not None
+    assert spread[0] > obs.HEADROOM_MIN
+    assert top.value * spread[0] > rex.FEATURE_ABS_TOL
+    (line,) = [text for text in obs.describe(_REPO, observed) if text.startswith("FEATURE_ABS_TOL")]
+    assert "OVER the 5x D141 refused at and no longer refused" in line and line.endswith("OVER the tolerance")
+    # The runner that did it is the one nearest the freezing machine, and like it has no AVX-512.
+    nearest = _load(_AVX2_RUN)
+    assert not nearest["environment"]["cpu"]["flags_of_interest"]["avx512f"]
+    full = [o for o in obs.of_kind(observed, "feature") if o.full_set and o.value > 0]
+    assert min(full, key=lambda o: o.value).value == nearest["features"]["max_abs_diff"]
+    assert top.source == _LARGEST_RUN
+
+
+def test_the_reports_on_file_are_a_few_arithmetics_and_not_a_spread() -> None:
+    """D158's measurement. Every full-set report on file states one of a small number of
+    largest differences, to the last bit; several CPU models share one; and no environment
+    measured twice ever gave two answers."""
+    observed = obs.collect(_REPO)
+    measured = obs.measurements(_REPO)
+    assert obs.check_known_environments(measured) == []
+    by_environment: dict[str, int] = {}
+    for m in measured:
+        by_environment[m.environment] = by_environment.get(m.environment, 0) + 1
+    assert sum(1 for n in by_environment.values() if n > 1) >= 3
+    for kind in ("feature", "confidence"):
+        classes = obs.numeric_classes(observed, kind)
+        counts = obs.reports_per_class(observed, kind)
+        models = {model for names in classes.values() for model in names}
+        assert list(classes) == list(counts) == sorted(classes, reverse=True)
+        assert 2 < len(classes) < len(models) < sum(counts.values()), (kind, classes)
+        assert any(len(names) > 1 for names in classes.values()), kind
+
+
+def test_the_headroom_covers_the_step_any_arithmetic_on_file_makes_above_the_others() -> None:
+    """D158. Leave each arithmetic out in turn: none lies further above the largest of the rest
+    than the factor kept for a machine not yet measured, and a tolerance set from the rest as
+    the rule sets one (the tightest 1-2-5 value at `HEADROOM_MIN` times their largest
+    difference) has the one left out inside it."""
+    observed = obs.collect(_REPO)
+    for kind in ("feature", "confidence"):
+        step = obs.record_step(observed, kind)
+        spread = obs.machine_spread(observed, kind)
+        folds = obs.leave_one_class_out(observed, kind)
+        assert step is not None and spread is not None and len(folds) == step[1] > 2
+        assert step[0] == max(ratio for _, _, ratio in folds)
+        assert 1.0 < step[0] <= spread[0] and step[0] < obs.HEADROOM_MIN, (kind, step)
+        for own, rest, _ in folds:
+            assert own < _one_two_five_at_or_above(rest * obs.HEADROOM_MIN), (kind, own, rest)
+
+
+def test_the_ratio_d141_refused_on_depends_on_which_machine_froze_the_features() -> None:
+    """The reason for moving the refusal, as arithmetic on the committed figures. Take the
+    arithmetic furthest from the frozen values as the reference instead: by the triangle
+    inequality the arithmetic now nearest would lie at least `low` from it, which is more than
+    any other arithmetic on file lies from the freezing machine except the largest itself. The
+    same machines, another choice of reference, and the machine in D141's denominator is among
+    the furthest. The bound is all the reports allow: they keep no feature values."""
+    observed = obs.collect(_REPO)
+    for kind in ("feature", "confidence"):
+        values = list(obs.numeric_classes(observed, kind))
+        bounds = obs.other_reference(observed, kind)
+        assert bounds is not None
+        low, high = bounds
+        assert low == values[0] - values[-1] and high == values[0] + values[-1]
+        assert low > values[1] if kind == "feature" else low > values[-1]
+    assert obs.other_reference([], "feature") is None
+
+
+def _measurement(source: str, machine: str, feature: float, threads: int = 2) -> obs.Measurement:
+    env = {"cpu": {"model_name": machine, "flags_of_interest": {"avx512f": True}}, "torch": "2", "torch_num_threads": threads}
+    figures = obs._figures({"max_abs_diff": feature, "mean_abs_diff": feature / 10, "n_values_differing": 7}, 1e-5, 0.0)
+    return obs.Measurement(source, obs.environment_key(env), machine, figures)
+
+
+def test_a_machine_already_measured_is_held_to_its_own_result_and_not_to_the_tolerance() -> None:
+    """D158's equality. The second report is far inside both tolerances and is refused."""
+    first = _measurement("a", "cpu-a", 5e-5)
+    assert obs.check_known_environments([first, _measurement("b", "cpu-a", 5e-5), _measurement("c", "cpu-b", 6e-5)]) == []
+    # Another thread count is another environment: the key is not the CPU model alone.
+    assert obs.check_known_environments([first, _measurement("b", "cpu-a", 6e-5, threads=8)]) == []
+    (finding,) = obs.check_known_environments([first, _measurement("b", "cpu-a", 5.0000001e-5)])
+    assert finding.startswith("b and a are of one environment (cpu-a,")
+    assert "differ in features.max_abs_diff, features.mean_abs_diff" in finding and "bit for bit" in finding
+
+
+def _survey_record(run_id: str, machine: str, feature: float, **extra: Any) -> dict[str, Any]:
+    return {
+        "run_id": run_id,
+        "report_names_this_run": True,
+        "n_class_changed": 0,
+        "n_preprocessed_inputs_differing": 0,
+        "environment": {"cpu": {"model_name": machine, "flags_of_interest": {"avx512f": True}}, "torch": "2", "torch_num_threads": 2},
+        "features": {"max_abs_diff": feature, "mean_abs_diff": feature / 10, "n_values_differing": 7},
+        "max_abs_confidence_diff": 1e-5,
+        "max_abs_replay_confidence_diff": 0.0,
+        "files_sha256": {},
+        **extra,
+    }
+
+
+def _write_survey(root: Path, records: list[dict[str, Any]], schema: str = obs.SURVEY_SCHEMA) -> None:
+    path = root / obs.DRIFT_DIR / obs.SURVEY
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"schema": schema, "runs": records}))
+
+
+def test_the_survey_is_read_once_per_run_and_held_to_the_committed_directories(tmp_path: Path) -> None:
+    run = tmp_path / obs.RUNS_DIR / "7"
+    run.mkdir(parents=True)
+    report = {"environment": _survey_record("7", "cpu-a", 5e-5)["environment"], "features": _survey_record("7", "cpu-a", 5e-5)["features"]}
+    (run / obs.REEXTRACTION).write_text(json.dumps(report))
+    digest = hashlib.sha256((run / obs.REEXTRACTION).read_bytes()).hexdigest()
+    _write_survey(tmp_path, [_survey_record("7", "cpu-a", 5e-5, files_sha256={obs.REEXTRACTION: digest}), _survey_record("8", "cpu-b", 6e-5)])
+    assert obs.check_survey(tmp_path) == []
+    # Run 7 is read from its directory and run 8 from the survey: two measurements, not three.
+    assert sorted(m.source for m in obs.measurements(tmp_path)) == [f"{obs.RUNS_DIR}/7/{obs.REEXTRACTION}", f"{obs.DRIFT_DIR}/{obs.SURVEY}#8"]
+    features = obs.of_kind(obs.collect(tmp_path), "feature")
+    assert sorted(o.value for o in features) == [5e-5, 6e-5]
+    assert obs.numeric_classes(obs.collect(tmp_path), "feature") == {6e-5: ["cpu-b"], 5e-5: ["cpu-a"]}
+    # A survey record of a committed run that is not the committed bytes, or names a file the directory lacks.
+    _write_survey(tmp_path, [_survey_record("7", "cpu-a", 5e-5, files_sha256={obs.REEXTRACTION: "0" * 64, "provenance.json": "1" * 64})])
+    wrong, missing = sorted(obs.check_survey(tmp_path))
+    assert "is not the bytes" in wrong and "the run uploaded provenance.json, which is not in" in missing
+    # A record twice, a report that named another run, a changed class, a changed input, another schema.
+    bad = _survey_record("9", "cpu-c", 1e-5, report_names_this_run=False, n_class_changed=2, n_preprocessed_inputs_differing=1)
+    _write_survey(tmp_path, [bad, bad], schema="other")
+    findings = obs.check_survey(tmp_path)
+    for part in ("schema is 'other'", "run 9 is recorded twice", "did not name this run", "2 predicted class(es) changed", "1 frame(s) were preprocessed"):
+        assert any(part in f for f in findings), (part, findings)
+    # Two survey records of one environment that disagree reach the equality through `check_tolerances`' list.
+    _write_survey(tmp_path, [_survey_record("8", "cpu-b", 6e-5), _survey_record("9", "cpu-b", 6.1e-5)])
+    assert len(obs.check_known_environments(obs.measurements(tmp_path))) == 1
+
+
+def test_the_committed_survey_is_what_the_committed_run_directories_say() -> None:
+    """Every committed run that the survey lists is the same bytes, and every committed run
+    newer than the survey's oldest record is in it: the survey did not skip a run on file."""
+    assert obs.check_survey(_REPO) == []
+    survey = _load(_SURVEY)
+    listed = {str(r["run_id"]) for r in survey["runs"]}
+    assert obs._committed_run_ids(_REPO) <= listed
+    assert all(r["verdict"] == "pass" and r["conclusion"] == "success" for r in survey["runs"])
+    # Not selected by outcome: runs that failed are counted, and none of them reached the step.
+    assert sum(survey["n_runs_by_conclusion"].values()) == survey["n_runs_listed"]
+    assert survey["n_runs_listed"] == len(survey["runs"]) + sum(survey["n_runs_without_a_report"].values())
+
+
+def test_a_retaken_survey_keeps_every_record_and_edits_none() -> None:
+    import observe_dinov2_runs as odr
+
+    a, b, c = (_survey_record(i, "cpu-a", 5e-5) for i in ("5", "7", "9"))
+    assert odr.merge([], [b, a]) == [a, b]
+    assert odr.merge([a, b], [a, b]) == [a, b]
+    # Run 5's artifact has expired: its record stays, marked; run 9 is new.
+    kept = odr.merge([a, b], [b, c])
+    assert kept == [{**a, "not_read_again_at_the_last_retake": True}, b, c]
+    # ... and comes back unmarked if GitHub serves it again with the same answer.
+    assert odr.merge(kept, [a, b, c]) == [a, b, c]
+    with pytest.raises(odr.SurveyChanged, match="run 7 was read again"):
+        odr.merge([a, b], [{**b, "max_abs_confidence_diff": 2e-5}])
+
+
+def test_a_survey_record_is_copied_from_the_report() -> None:
+    """`summarise` on a committed run's two reports gives that run's record in the committed survey."""
+    import observe_dinov2_runs as odr
+
+    survey = {str(r["run_id"]): r for r in _load(_SURVEY)["runs"]}
+    for run_id in sorted(obs._committed_run_ids(_REPO)):
+        directory = f"{obs.RUNS_DIR}/{run_id}"
+        summary = odr.summarise(_load(f"{directory}/{obs.REEXTRACTION}"), _load(f"{directory}/{obs.REPLAY}"))
+        assert {key: survey[run_id][key] for key in summary} == summary, run_id
 
 
 def _synthetic(feature: float, confidences: dict[str, float], replay: float = 3e-15) -> list[obs.Observation]:
@@ -205,10 +385,25 @@ def test_the_rule_names_each_way_of_breaking_it() -> None:
     assert "is 4.00x" in under and "under 5x" in under
     (over,) = obs.check_headroom("FEATURE_ABS_TOL", 7.5e-4, ok, "feature")
     assert "is 15.00x" in over and "over 10x" in over
-    # Machines further apart than the headroom: the rule is reopened, not the constant moved.
+    # An arithmetic further above the others than the headroom: the rule is reopened, not the constant moved.
     apart = _synthetic(5e-5, {"cpu-a": 2e-5, "cpu-b": 2e-6})
     (reopened,) = obs.check_headroom("PROBA_ABS_TOL", 2e-4, apart, "confidence")
-    assert "the 2 machines on file differ from each other by 10.00x" in reopened
+    assert "of the 2 arithmetics on file, the largest difference is 10.00x the next" in reopened and "reopened in a dated entry" in reopened
+    # D158: with a third it is the step above the rest that refuses, not the largest over the smallest ...
+    (still,) = obs.check_headroom("PROBA_ABS_TOL", 2e-4, _synthetic(5e-5, {"cpu-a": 2e-5, "cpu-b": 3e-6, "cpu-c": 2e-6}), "confidence")
+    assert "of the 3 arithmetics on file, the largest difference is 6.67x the next" in still
+    below = _synthetic(5e-5, {"cpu-a": 2e-5, "cpu-b": 1.5e-5, "cpu-c": 2e-6})
+    assert obs.check_headroom("PROBA_ABS_TOL", 2e-4, below, "confidence") == []
+    spread, step = obs.machine_spread(below, "confidence"), obs.record_step(below, "confidence")
+    assert spread is not None and step is not None and spread[1] == step[1] == 3
+    assert math.isclose(spread[0], 10.0) and math.isclose(step[0], 4 / 3)
+    # ... what D141 refused is still said in the line the gate prints ...
+    (line,) = [text for text in obs.describe(_REPO, below) if text.startswith("PROBA_ABS_TOL")]
+    assert "largest over smallest 10x, OVER the 5x D141 refused at and no longer refused" in line
+    # ... and two CPU model names with one value are one arithmetic, where D141 counted two machines.
+    shared = _synthetic(5e-5, {"cpu-a": 2e-5, "cpu-b": 2e-5, "cpu-c": 1e-5})
+    assert obs.numeric_classes(shared, "confidence") == {2e-5: ["cpu-a", "cpu-b"], 1e-5: ["cpu-c"]}
+    assert obs.reports_per_class(shared, "confidence") == {2e-5: 2, 1e-5: 1}
     assert obs.check_headroom("PROBA_ABS_TOL", 2e-4, [], "confidence") == ["PROBA_ABS_TOL = 0.0002 rests on no committed measurement"]
     (zero,) = obs.check_headroom("FEATURE_ABS_TOL", 5e-4, _synthetic(0.0, {}), "feature")
     assert "a tolerance cannot be set from it" in zero

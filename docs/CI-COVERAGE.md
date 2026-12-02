@@ -129,7 +129,14 @@ beside the run's provenance record; `docs/observations/dinov2-reextraction/` hol
 come out of a run's provenance artifact (the kept drift report, the freezing machine's own
 re-extraction, the kernel experiment). The same gate refuses two files under
 `docs/observations/` with the same bytes, and prints, per tolerance, which file holds the
-largest measurement and by what factor the machines on file differ from each other.
+largest measurement and two comparisons between what is on file: how far the largest
+arithmetic lies above the next, which the gate holds to the lower factor (D158), and the
+largest machine over the smallest, which D141 held to it and which is printed, with what it
+would imply for an unmeasured machine, without refusing. Two reports of one environment that
+differ in any measured figure are refused outright (D158). `make dinov2-survey` (network,
+read-only) reads the report of every run GitHub still serves into
+`docs/observations/dinov2-reextraction/runner-survey.json`; the gate reads a run from its
+committed directory when there is one and from the survey otherwise.
 
 **Every other branch.** `make ci-runs-all CONTAINED_IN=<branch>` records, for the head of every
 branch of the remote, its newest run, the steps a failed run failed at, and whether the head
@@ -148,7 +155,8 @@ green without pushing to it or deleting it:
   them.
 
 **Limits.** The ancestry answer is GitHub's comparison at the time of the observation, not a
-property this repository's gates recheck. The tolerances rest on two runner CPU models; D131
+property this repository's gates recheck. The tolerances rest on the runner CPU models `make check-ci-observations` prints, all of them
+x86-64 Linux runners of one image with one set of library versions (D158); D131
 says what happens when a third exceeds them. And as before, the record cannot contain the run
 of the commit that commits it.
 
