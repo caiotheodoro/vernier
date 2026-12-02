@@ -6,8 +6,11 @@ steps that rebuild `docs/PAPER-RC.{json,md}` on a later head. Decision entry: D1
 record described the paper before D158) and 4 (the paper line "an independent open-weights
 judge") are what this answers.
 
-No number in this file is a result. Page numbers are PDF pages of the candidate
-`docs/PAPER-RC.md` records; line numbers are of `paper/vernier.tex` at that candidate.
+No number in this file is a result. Two reads are recorded. Down to the runbook, the file is
+the first read (D163): its page numbers are PDF pages of the candidate `d90dbcc`, which
+`docs/PAPER-RC.md` recorded then, and its line numbers are of `paper/vernier.tex` at that
+candidate. The last section is the second read (D171), of the candidate `2995d29` that
+`docs/PAPER-RC.md` records now, with its own page numbers and what integration has to retake.
 
 ## What was read, and how
 
@@ -138,3 +141,118 @@ commit. Steps 1 to 6 take under two minutes on this machine.
 What the rebuild does not do: tag, deposit, upload, rename the version, or retake
 `docs/AVAILABILITY.{json,md}`, `docs/CI-RUNS.{json,md}` or the waiver rehearsal. Those are
 dated observations of a pushed head and are the integration's to retake on the final one.
+
+## Second read (D171): the candidate `2995d29`
+
+The eighth integration merged D162's paragraphs into the paper after the first read, so the
+record of `d90dbcc` went stale (the eighth-wave verifier's nonblocking item 1). This is the
+read of the paper at the eighth integrated head and the rebuild of the record on it. Page
+numbers below are PDF pages of the candidate `2995d2969f1f71f08be2eca08a2afe87a0bfd918`; line numbers are of
+`paper/vernier.tex` at that commit.
+
+### What was read, and how
+
+1. The previous candidate was rebuilt from `d90dbcc` in a scratch worktree
+   (`make paper-source`); its PDF has the SHA-256 the previous record names, so the comparison
+   below is against the file the first read was of.
+2. The paper was built at the eighth integrated head `7a4da8d`. A program compared its page
+   text digests with the previous record's: pages 6 to 16 and 23 differ, the other 13 do not.
+   D162 added a passage to page 6 and one to page 8 and replaced the recommendation sentence
+   on page 15; the passages moved every page break from 6 to 16; page 23 is the digest table,
+   where the size and digest of `data/judge_error_dependence_posthoc.json` changed.
+3. All 25 pages of that build were read word by word in the extracted text
+   (`pdftotext -layout`), tables, captions, appendices and references included, the 13
+   unchanged pages too. Pages 6 to 16, 22 and 23 were drawn at 110 dpi and looked at one to a
+   sheet at full size. Pages 1 to 5, 17 to 21, 24 and 25 were looked at two to a sheet, reduced
+   to about 70%: the layout is visible and the words are not comfortably legible. Pages 19, 20,
+   24 and 25 have been looked at at reading size in neither read.
+4. The correction below was made, the stamp retaken and the candidate built. A program compared
+   the candidate with the build of step 2, page by page: the text differs on page 6 only, and
+   the pixels at 100 dpi differ on page 6, on the line of page 16 that prints the commit, and
+   in the footer stamp of every page. No page break moved. Page 6 of the candidate was read
+   again as printed, at full size.
+
+What it was not: what the first read was not. One reader, one session, and a reader that is
+the same kind of program that wrote most of the text.
+
+### Found and corrected
+
+| # | Page | Line | Was | Now | Why |
+|---|---|---|---|---|---|
+| N1 | 6 | 387 | "The $p$-values are raw and the file holds 8 such tests" | "the result file behind them holds 8 such tests" | No file had been named. The paragraph names `data/judge_error_dependence_posthoc.json` twelve printed lines later. The count is the macro it was. |
+
+`tests/test_paper_eye_read_wording.py` holds it: in that paragraph "the file" may not stand
+before the path. The test fails on the sentence as it was.
+
+### Read against the tables and found consistent
+
+D162's two passages against `paper/generated/macros.tex` (every number in them is a macro);
+the batch paragraph against Tables 3 and 12; the per-corpus sentence of §4 and the H5
+sentences of §7 against Table 14; the probe's per-class counts against its fidelity; the
+coverage paragraph against every cell of Table 13 it quotes; the interval widths of §6 against
+the design effects of Table 6 and the ranges of Table 17; the Model 1 and Model 2 bullets and
+the abstract's ranges against Table 7; the caption of Table 16 against its rows; the
+conclusion's additional gold labels against Tables 4 and 7; the "(Cited on p.)" notes of
+references 3, 6, 8, 15, 16 and 22 against the pages; no "??"; the footer on all 25 pages. The
+arithmetic was done by the reader from the printed cells, not by a program, and is not a
+check against the artifacts (`scripts/check_prose_figures.py` is, and passes).
+
+### The first read's list, on this candidate
+
+| # | Still there | Where now |
+|---|---|---|
+| L1 | yes | page 6 |
+| L2 | yes | page 7 |
+| L3 | yes | pages 3, 4, 7, 12, 20, 21 |
+| L4 | yes | Figure 1 and Table 2 at the top of page 7 inside the batch paragraph; Tables 3 and 4 at the top of page 8; Figure 2 and Table 5 at the top of page 9 inside a sentence; Table 6 at the top of page 10; Figure 3 at the top of page 11; Figure 4 and Table 7 at the top of page 12 |
+| L5 | yes | pages 9 and 11 |
+| L6 | yes | page 16 a little under half full; page 19 about one third; page 22 ends about a fifth short; page 25 ends near mid-page. Page 20 is now full. Still 25 pages |
+| L7 | yes | pages 8 and 21 |
+| L8 | yes | page 22 |
+| L9 | yes | page 23 |
+| L10 | yes | page 17 |
+| L11 | yes | page 16; the other documents were not reread |
+
+### Found and left, new
+
+| # | Page | Where | What | Why left |
+|---|---|---|---|---|
+| L12 | 11, 12 | Model 1 bullet | The bullet begins at the foot of page 11 and resumes on page 12 below Figure 4 and Table 7, which report its result before the bullet has finished stating the model. | Float placement, as L4. Moving it is a layout pass with its own read. |
+| L13 | 12 | Model 2 bullet | "by $\sqrt{1.291} = 1.136$, the largest worker-level active-manipulation design effect we measured": the apposition is to 1.291 and stands next to 1.136. | A result sentence; Table 6 and Table 7 print the design effect as 1.29. |
+| L14 | 12 | Figure 4 | The label "no lead" over the zero line is set lower than "corrected" and "published" beside it. | Generated figure (`scripts/export_paper_tables.py`); cosmetic. |
+| L15 | 12, 20, 21 | running header | Page 12 is headed §7 and holds the end of §6 and two lines of §7; page 20 is headed Appendix C and holds C and D; page 21 is headed E and holds E, F and the start of G. | L3's cause. |
+| L16 | 14 | Limitations, third bullet | "These tests were added post hoc and carry no multiplicity correction" is about the paired tests. §4 now reports a Holm correction for the dependence tests, and a reader may take the bullet to contradict it. | True as written; rewording a limitation is an author's edit. |
+
+### What integration has to retake
+
+The candidate is `2995d2969f1f71f08be2eca08a2afe87a0bfd918`. The record is current at the head of
+`hillclimb/w9/vernier-paper-rc-current-eye-read` and stays current while nothing under
+`paper/` other than `paper/generated/provenance.tex`, and none of `MEASUREMENT_CARD.json`,
+`CITATION.cff` and `.zenodo.json`, changes. Python 3.11 with the repository's extras,
+tectonic 0.15.0 and poppler are needed only for case B.
+
+A. Nothing merged at integration touches those paths (the expected case).
+
+1. Merge. If the entry is renumbered: change its heading, leave the commit in its text, then
+   `make paper-rc-read READ=<new number>` and change the number where this file names it.
+2. `make space-stats` (the decision count), `make paper-rc-status`, commit.
+3. `make check-paper-rc` and `make check-paper-rc-status` must pass. The first prints the
+   candidate above.
+4. After the last content commit of the integration: `make paper-tables`, commit
+   `paper/generated/provenance.tex` alone (`paper: build stamp names the content commit <C>
+   (D111)`), `make check-paper-stamp`. The stamp file is not counted by the record.
+5. The dated observations, in the order `make waiver-rehearsal-order` prints and with
+   `make waiver-chain-status` saying what is behind: the waiver rehearsal (this entry is a
+   later decision entry, so `make waiver-followup-check` is red until it is rerun, D156),
+   `make hf-plan` and `make availability` if a shipped file changed, then push, then
+   `make ci-record-close` for the pushed head. Step 4 is repeated last if any of these
+   committed.
+
+B. Something merged touches those paths. The record is stale and `make check-paper-rc` says
+which files moved. The runbook above applies from step 0, with one addition to its step 4:
+`make paper-rc PREV=<the PDF of 2995d29>`, where that PDF is what `make paper-source` builds
+in a checkout of that commit (SHA-256 in `docs/PAPER-RC.json`, `pdf.sha256`, as committed
+here). The pages to reread are those whose text digest differs from this record's; the
+lists above are what to look for again.
+
+Not done by either case and not done here: a tag, a deposit, an upload, a version rename.
