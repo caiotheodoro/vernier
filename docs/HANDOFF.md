@@ -261,7 +261,7 @@ Push the head, then `make ci-runs-all` (network, read-only) and `make ci-runs-st
   `python3 scripts/evidence_archive.py add`, and each run it names with `observe-run`
   (network, read-only), before the gate passes again. `make evidence-archive-wave` does both
   for a wave and can be run again until nothing is missing; `make evidence-archive-pending`
-  lists offline what is (D158). The sixth wave's two reports and the runs they name are in.
+  lists offline what is (D159). The sixth wave's two reports and the runs they name are in.
   A report is never edited, so a status line of one that went out of date is answered in the
   index: it lists every report line that calls a run unfinished beside how the run ended,
   every observed run on a report's commit that the report does not name, and the sentences a

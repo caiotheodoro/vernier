@@ -294,7 +294,7 @@ def test_an_archived_report_that_names_a_snapshot_is_classified_by_its_digest_al
     assert "SHA-256" in sc.ARCHIVED_OBJECT
 
 
-# --- D158: what later evidence says of a report, and archiving a whole wave -----------------
+# --- D159: what later evidence says of a report, and archiving a whole wave -----------------
 
 
 def _second_report(root: Path, tmp_path: Path, sha: str, text: str, *, role: str = "independent-verifier-report", wave: int = 1) -> str:
@@ -536,7 +536,7 @@ def test_the_run_the_fifth_integration_report_left_open_is_concluded_by_an_obser
 
 
 def test_the_narrowed_run_id_pattern_reads_from_every_archived_report_the_ids_d151_s_read() -> None:
-    former = re.compile(r"(?<![\d.])\d{11}(?![\d.])")  # D151's pattern, before D158
+    former = re.compile(r"(?<![\d.])\d{11}(?![\d.])")  # D151's pattern, before D159
     reports = [e for e in _manifest(_REPO)["objects"] if e["kind"] == ea.REPORT]
     assert reports
     for report in reports:

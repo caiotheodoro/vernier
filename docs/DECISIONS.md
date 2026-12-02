@@ -4985,7 +4985,7 @@ Written on `hillclimb/w6-integrated-vernier`, cut from the head of `hillclimb/w5
 
 ---
 
-## D158 — The sixth wave's reports are archived with every run they name; the archive index says what later archived evidence shows of a report's status lines; one command archives a wave (2026-12-02 UTC)
+## D159 — The sixth wave's reports are archived with every run they name; the archive index says what later archived evidence shows of a report's status lines; one command archives a wave (2026-12-02 UTC)
 
 **What was open.** D151 put the fourth and fifth waves' reports in `docs/archive/`. D157 says of the sixth: "this wave's reports are not in it", and the sixth verifier lists it (nonblocking item 5). The same verifier's nonblocking item 1 is that the sixth integration report's status is out of date: it calls a run in progress that has since ended, does not name the run on the head it is about, leaves `check-hf-publish` unverified, and its test count is of an earlier commit. The report is a record and D151's rule is that a record is never edited. So the correction cannot be made in the report. Before this entry it was in no committed file.
 

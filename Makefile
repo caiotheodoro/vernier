@@ -358,10 +358,10 @@ check-evidence-archive:  ## Offline, in validate (D151): every report archived u
 evidence-archive-index:  ## Offline (D151): rewrite docs/archive/README.md from docs/archive/MANIFEST.json and the objects. Archiving a report and observing a run (network, read-only) are `python3 scripts/evidence_archive.py add|observe-run`; see its docstring.
 	python3 scripts/evidence_archive.py --render
 
-evidence-archive-wave:  ## NETWORK, read-only GETs (D158): archive one wave's reports and observe every run an archived report names and the archive lacks. `make evidence-archive-wave WAVE=6 BRANCH=<integrated branch> COMMIT=<full id> INTEGRATION=<path> VERIFIER=<path> [LOG_LINES='<regex>']`. Repeatable: skips what is held, writes nothing for an unfinished run, exits non-zero naming what is missing. A failed job's log needs GITHUB_TOKEN.
+evidence-archive-wave:  ## NETWORK, read-only GETs (D159): archive one wave's reports and observe every run an archived report names and the archive lacks. `make evidence-archive-wave WAVE=6 BRANCH=<integrated branch> COMMIT=<full id> INTEGRATION=<path> VERIFIER=<path> [LOG_LINES='<regex>']`. Repeatable: skips what is held, writes nothing for an unfinished run, exits non-zero naming what is missing. A failed job's log needs GITHUB_TOKEN.
 	python3 scripts/evidence_archive.py archive-wave --wave $(WAVE) --describes-branch $(BRANCH) --describes-commit $(COMMIT) $(if $(INTEGRATION),--integration $(INTEGRATION)) $(if $(VERIFIER),--verifier $(VERIFIER)) $(if $(LOG_LINES),--log-lines '$(LOG_LINES)')
 
-evidence-archive-pending:  ## Offline (D158): runs an archived report names with no observation (exit 1), and waves archived under one role only (printed).
+evidence-archive-pending:  ## Offline (D159): runs an archived report names with no observation (exit 1), and waves archived under one role only (printed).
 	python3 scripts/evidence_archive.py pending
 
 # Commits a worker pushed after the commit an integration merged (D152). Not part of validate,
