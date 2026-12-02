@@ -10,10 +10,10 @@ This file is the protocol that closes what can be closed without moving the priv
 says what stays open. `scripts/privacy_compare.py` implements it; `tests/test_privacy_compare.py`
 breaks it one way at a time.
 
-No decision number is claimed. The change adds a tool, a document and tests; it changes no
+The branch claimed no decision number. The change adds a tool, a document and tests; it changes no
 measurement, sample, label, prompt, statistic or stopping rule, and it does not edit
-`scripts/privacy_gate.py` or the prerequisites of `make validate`. `docs/DECISIONS.md` is
-untouched so that the entry can be numbered when the branch is integrated.
+`scripts/privacy_gate.py` or the prerequisites of `make validate`. `docs/DECISIONS.md` was
+untouched on the branch so that the entry could be numbered when it was integrated: it is D160.
 
 ## State of this tree
 
