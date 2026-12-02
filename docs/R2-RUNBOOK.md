@@ -231,6 +231,11 @@ the strict audit means, which is a
 `docs/R2-REHEARSAL.md` reports each as `open_conflict`, and the rehearsal fails the day one
 starts passing without this section being rewritten.
 
+`docs/R2-CONFLICTS.md` is the owner's order of work for the two that are open: the options,
+what the decision entry has to say, and commands that check what each option rests on
+(`make r2-stage-packet`, `make r2-import-check`, `make r2-consistency`). They decide neither
+conflict and change nothing in this file's order of work until an entry says so.
+
 **C1. A pass file sealed at the end of one stage is the file the next stage appends to.** The
 CLI keeps one `primary.json` per rater, whatever the manifest. "Finishing a stage" seals it in
 `docs/FROZEN.sha256`. The same rater's first label on `V2-EXTRA-117` then changes a sealed
