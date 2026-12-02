@@ -1,6 +1,6 @@
 {
  "schema": "vernier.ppi_surface_drift_reconstruction/1",
- "what": "D143's exact block, with D143's code, in fresh processes: on this machine's CPU under each OpenBLAS kernel family it runs, and on any CPU an instruction-set emulator was asked to present (none if summary.conditions_on_an_emulated_cpu is empty). Each is compared with the block of the file D143 committed, and the size of the difference with the one line the refusing GitHub run logged. scripts/ppi_surface_drift_reconstruction.py, D162. Not a gate. A condition that fits the line produces what the line describes; the run's own values were never kept and are not these.",
+ "what": "D143's exact block, with D143's code, in fresh processes: on this machine's CPU under each OpenBLAS kernel family it runs, and on any CPU an instruction-set emulator was asked to present (none if summary.conditions_on_an_emulated_cpu is empty). Each is compared with the block of the file D143 committed, and the size of the difference with the one line the refusing GitHub run logged. scripts/ppi_surface_drift_reconstruction.py, D165. Not a gate. A condition that fits the line produces what the line describes; the run's own values were never kept and are not these.",
  "observed_at": "2026-12-02T07:18:34Z",
  "written_by": {
   "script": "scripts/ppi_surface_drift_reconstruction.py",

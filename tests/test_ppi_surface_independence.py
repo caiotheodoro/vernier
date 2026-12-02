@@ -1,4 +1,4 @@
-"""D162: what the two simulated blocks of `data/ppi_coverage_surface_posthoc.json` owe to the
+"""D165: what the two simulated blocks of `data/ppi_coverage_surface_posthoc.json` owe to the
 machine, stage by stage, and what the one logged line of D150's refusal is consistent with.
 
 D155 said of those blocks that their machine independence was "observation and not
@@ -191,9 +191,9 @@ def test_the_reports_were_written_by_the_committed_scripts(report: dict[str, Any
 
 def test_the_script_digest_ignores_decision_numbers_and_nothing_else(tmp_path: Path) -> None:
     a, b, c = tmp_path / "a.py", tmp_path / "b.py", tmp_path / "c.py"
-    a.write_text("x = 1  # D162\n")
-    b.write_text("x = 1  # D163\n")
-    c.write_text("x = 2  # D162\n")
+    a.write_text("x = 1  # D165\n")
+    b.write_text("x = 1  # D166\n")
+    c.write_text("x = 2  # D165\n")
     assert audit.script_digest(a) == audit.script_digest(b) != audit.script_digest(c)
 
 
@@ -206,7 +206,7 @@ def test_the_report_is_of_the_committed_artifact(report: dict[str, Any]) -> None
 
 
 def test_what_the_report_found(report: dict[str, Any]) -> None:
-    """The statements D162 makes from the report, each held to it."""
+    """The statements D165 makes from the report, each held to it."""
     for block in (report["summary"], report["small_replicates"]["summary"]):
         assert block["n_conditions_failed"] == 0
         # the C library was really made to round differently in some condition ...
@@ -316,7 +316,7 @@ def test_the_drift_report_is_its_conditions_and_the_log(drift_report: dict[str, 
 
 
 def test_what_the_drift_report_found(drift_report: dict[str, Any]) -> None:
-    """The statements D162 makes from the report. A negative result, held as one: a rerun that
+    """The statements D165 makes from the report. A negative result, held as one: a rerun that
     finds a fitting condition, or is given an emulator, fails here and the entry is rewritten."""
     summary = drift_report["summary"]
     # no emulated CPU: every condition is this machine's own, which has no AVX-512
@@ -347,14 +347,14 @@ def test_the_emulator_route_runs_a_prefixed_command() -> None:
     assert len(rates) == json.loads(_DRIFT_REPORT.read_text())["rate_keys_in_the_block"]
 
 
-# ── a GitHub runner's records (D163) ─────────────────────────────────────────────────────────
+# ── a GitHub runner's records (D166) ─────────────────────────────────────────────────────────
 
 _RUNNER_DRIFT = _ROOT / "docs" / "observations" / "ppi-surface" / "ci-run-46835168854-drift-reconstruction.json"
 _RUNNER_STAGES = sorted((_ROOT / "docs" / "observations" / "ppi-surface").glob("ci-run-*-stages.json"))
 
 
 def test_the_runner_drift_record_is_the_committed_scripts_and_fits_the_logged_line(drift_report: dict[str, Any]) -> None:
-    """The statements D163 makes from the record one GitHub runner uploaded, each held to it.
+    """The statements D166 makes from the record one GitHub runner uploaded, each held to it.
     The record is as uploaded; it was written on the runner by the script whose digest it carries."""
     rec: dict[str, Any] = json.loads(_RUNNER_DRIFT.read_text())
     assert rec["written_by"] == drift_report["written_by"] and rec["schema"] == drift.SCHEMA

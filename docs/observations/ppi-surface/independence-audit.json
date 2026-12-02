@@ -1,6 +1,6 @@
 {
  "schema": "vernier.ppi_surface_independence/1",
- "what": "The two simulated blocks of data/ppi_coverage_surface_posthoc.json, stage by stage, in fresh processes on one machine: the library's numbers (Clopper-Pearson bounds, the normal critical value), the generator's draws, the estimates, the comparisons that are counted and the rounding the file gets. Machine conditions change what the CPU offers the libraries; perturbed conditions move the library's numbers by whole units in the last place. scripts/ppi_surface_independence_audit.py, D162. Not a gate.",
+ "what": "The two simulated blocks of data/ppi_coverage_surface_posthoc.json, stage by stage, in fresh processes on one machine: the library's numbers (Clopper-Pearson bounds, the normal critical value), the generator's draws, the estimates, the comparisons that are counted and the rounding the file gets. Machine conditions change what the CPU offers the libraries; perturbed conditions move the library's numbers by whole units in the last place. scripts/ppi_surface_independence_audit.py, D165. Not a gate.",
  "observed_at": "2026-12-02T07:24:07Z",
  "written_by": {
   "script": "scripts/ppi_surface_independence_audit.py",

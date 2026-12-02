@@ -152,10 +152,10 @@ ppi-coverage-surface: ## Post hoc (D143, rebuilt as D155): D133's coverage over 
 ppi-surface-kernel-experiment: ## Not a gate (D155): the exact block of the file above under D143's rule and D155's, across the BLAS kernels, numpy dispatch and thread counts this CPU offers. FULL=1 also builds the whole file per condition.
 	python3 scripts/ppi_surface_kernel_experiment.py $(if $(FULL),--full,) --out docs/observations/ppi-surface/kernel-experiment.json
 
-ppi-surface-independence-audit: ## Not a gate (D162): the two simulated blocks of the file above, stage by stage (the library's numbers, the draws, the estimates, the comparisons, the rounding), under the conditions this CPU offers and with the library's numbers moved by units in the last place. EMULATOR="label=command" adds a CPU an instruction-set emulator presents.
+ppi-surface-independence-audit: ## Not a gate (D165): the two simulated blocks of the file above, stage by stage (the library's numbers, the draws, the estimates, the comparisons, the rounding), under the conditions this CPU offers and with the library's numbers moved by units in the last place. EMULATOR="label=command" adds a CPU an instruction-set emulator presents.
 	python3 scripts/ppi_surface_independence_audit.py $(if $(EMULATOR),--emulator "$(EMULATOR)",) --out docs/observations/ppi-surface/independence-audit.json
 
-ppi-surface-drift-reconstruction: ## Not a gate (D162): D143's exact block under each BLAS kernel family this CPU runs, and under EMULATOR="label=command" if given, each set beside the one line D150's refusing run logged. Needs D143's commit in the clone.
+ppi-surface-drift-reconstruction: ## Not a gate (D165): D143's exact block under each BLAS kernel family this CPU runs, and under EMULATOR="label=command" if given, each set beside the one line D150's refusing run logged. Needs D143's commit in the clone.
 	python3 scripts/ppi_surface_drift_reconstruction.py $(if $(EMULATOR),--emulator "$(EMULATOR)",) $(if $(EMULATED_THREADS),--emulated-threads $(EMULATED_THREADS),) $(if $(EMULATOR_VERSION),--emulator-version "$(EMULATOR_VERSION)",) --out docs/observations/ppi-surface/drift-reconstruction.json
 
 coverage-caveat: ## D120: rewrite the PPI++ coverage caveat in README, WRITEUP, the blog draft and HANDOFF from data/ppi_coverage_posthoc.json. Run after `make ppi-coverage`.

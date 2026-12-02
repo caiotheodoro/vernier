@@ -1,5 +1,5 @@
 """Are the two simulated blocks of `data/ppi_coverage_surface_posthoc.json` the same on every
-machine by construction, or only wherever they have been observed? (D162; not a gate)
+machine by construction, or only wherever they have been observed? (D165; not a gate)
 
 D155 rebuilt the file's exact block from operations IEEE 754 fixes and said of the other two
 blocks (`two_row_surface`, `rater_error`) that their machine independence was "observation and
@@ -765,7 +765,7 @@ def audit(names: list[str], jobs: int, emulators: list[tuple[str, list[str]]], s
             "on one machine: the library's numbers (Clopper-Pearson bounds, the normal critical value), the generator's "
             "draws, the estimates, the comparisons that are counted and the rounding the file gets. Machine conditions "
             "change what the CPU offers the libraries; perturbed conditions move the library's numbers by whole units "
-            "in the last place. scripts/ppi_surface_independence_audit.py, D162. Not a gate."
+            "in the last place. scripts/ppi_surface_independence_audit.py, D165. Not a gate."
         ),
         "observed_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "written_by": _written_by(),

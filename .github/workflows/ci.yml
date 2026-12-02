@@ -91,7 +91,7 @@ jobs:
       - name: the workflow still covers what it must (triggers, required steps, hardening)
         run: python scripts/check_ci_workflow.py --list-branches
 
-      # D162: this runner's record of the stages behind the two simulated blocks of
+      # D165: this runner's record of the stages behind the two simulated blocks of
       # data/ppi_coverage_surface_posthoc.json (the library's numbers bit for bit, the draws, the
       # estimates), at a small replicate count, beside the committed machine's. An observation:
       # the script exits 0 whatever it finds. It runs before the gates so that a run they stop

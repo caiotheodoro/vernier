@@ -1,6 +1,6 @@
 """Can the difference D150 lost be produced again? D143's exact block under each kernel family
 this machine's CPU runs, and on the CPUs a GitHub runner may have if an instruction-set emulator
-presents one. (D162; not a gate)
+presents one. (D165; not a gate)
 
 What is known of the run D150 describes is one line of its log, committed under
 `docs/observations/ci-logs/46609274616/`: of 14729 values, 14 floats differed from the file
@@ -194,7 +194,7 @@ def reconstruct(rows: list[dict[str, Any]], emulator_versions: dict[str, str]) -
             "kernel family it runs, and on any CPU an instruction-set emulator was asked to present (none if "
             "summary.conditions_on_an_emulated_cpu is empty). Each is compared with the block "
             "of the file D143 committed, and the size of the difference with the one line the refusing GitHub run "
-            "logged. scripts/ppi_surface_drift_reconstruction.py, D162. Not a gate. A condition that fits the line "
+            "logged. scripts/ppi_surface_drift_reconstruction.py, D165. Not a gate. A condition that fits the line "
             "produces what the line describes; the run's own values were never kept and are not these."
         ),
         "observed_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
