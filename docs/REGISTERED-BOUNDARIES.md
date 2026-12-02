@@ -432,7 +432,7 @@ JSON a reader or a page loads. A registered boolean key in one is a declared cop
 - `space/public/data/stats.json#agreement.h5.holds` copies H5 `holds`
 - `space/public/data/stats.json#h2.holds` copies H2 `h2_holds`
 
-Scanned: `MEASUREMENT_CARD.json`, `docs/AVAILABILITY.json`, `docs/CI-RUNS.json`, `docs/HF-DATASET-LOAD.json`, `docs/HF-PUBLISH-PLAN.json`, `docs/HISTORY-WAIVER-CLEANUP.json`, `docs/HISTORY-WAIVER-FOLLOWUP.json`, `docs/PAPER-RC.json`, `docs/R2-REHEARSAL.json`, `space/public/data/frames.json`, `space/public/data/stats.json`.
+Scanned: `MEASUREMENT_CARD.json`, `docs/AVAILABILITY.json`, `docs/CI-RUNS.json`, `docs/HF-DATASET-LOAD.json`, `docs/HF-PUBLISH-PLAN.json`, `docs/HISTORY-WAIVER-CLEANUP.json`, `docs/HISTORY-WAIVER-FOLLOWUP.json`, `docs/HISTORY-WAIVER-OWNER-CHECK.json`, `docs/PAPER-RC.json`, `docs/R2-REHEARSAL.json`, `space/public/data/frames.json`, `space/public/data/stats.json`.
 
 Prose scanned for a verdict stated against its record: `README.md`, `docs/WRITEUP.md`, `docs/HANDOFF.md`, `docs/MODEL_CARD.md`, `docs/EVALS_CARD.md`, `docs/DATASET_CARD.md`, `docs/blog-vernier.md`, `docs/methodology.md`, `paper/vernier.tex`.
 
