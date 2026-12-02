@@ -1,0 +1,2149 @@
+{
+  "candidate_record": {
+    "commit": "71bfbc16076de8178504842b98839aaed421694f",
+    "pages": 25,
+    "pdf_sha256": "495d61b3468f3f4c125aaad254d62fd939c86eb514c022031cb7639da4aeed73"
+  },
+  "coverage": [
+    {
+      "by_a_person": false,
+      "by_a_program": true,
+      "page": 1,
+      "read_at_reading_size_by": [
+        {
+          "candidate": "71bfbc1",
+          "entry": "D178",
+          "reader_kind": "program"
+        }
+      ]
+    },
+    {
+      "by_a_person": false,
+      "by_a_program": true,
+      "page": 2,
+      "read_at_reading_size_by": [
+        {
+          "candidate": "71bfbc1",
+          "entry": "D178",
+          "reader_kind": "program"
+        }
+      ]
+    },
+    {
+      "by_a_person": false,
+      "by_a_program": true,
+      "page": 3,
+      "read_at_reading_size_by": [
+        {
+          "candidate": "71bfbc1",
+          "entry": "D178",
+          "reader_kind": "program"
+        }
+      ]
+    },
+    {
+      "by_a_person": false,
+      "by_a_program": true,
+      "page": 4,
+      "read_at_reading_size_by": [
+        {
+          "candidate": "71bfbc1",
+          "entry": "D178",
+          "reader_kind": "program"
+        }
+      ]
+    },
+    {
+      "by_a_person": false,
+      "by_a_program": true,
+      "page": 5,
+      "read_at_reading_size_by": [
+        {
+          "candidate": "71bfbc1",
+          "entry": "D178",
+          "reader_kind": "program"
+        }
+      ]
+    },
+    {
+      "by_a_person": false,
+      "by_a_program": true,
+      "page": 6,
+      "read_at_reading_size_by": [
+        {
+          "candidate": "71bfbc1",
+          "entry": "D177",
+          "reader_kind": "program"
+        }
+      ]
+    },
+    {
+      "by_a_person": false,
+      "by_a_program": true,
+      "page": 7,
+      "read_at_reading_size_by": [
+        {
+          "candidate": "71bfbc1",
+          "entry": "D177",
+          "reader_kind": "program"
+        }
+      ]
+    },
+    {
+      "by_a_person": false,
+      "by_a_program": true,
+      "page": 8,
+      "read_at_reading_size_by": [
+        {
+          "candidate": "71bfbc1",
+          "entry": "D177",
+          "reader_kind": "program"
+        }
+      ]
+    },
+    {
+      "by_a_person": false,
+      "by_a_program": true,
+      "page": 9,
+      "read_at_reading_size_by": [
+        {
+          "candidate": "71bfbc1",
+          "entry": "D177",
+          "reader_kind": "program"
+        }
+      ]
+    },
+    {
+      "by_a_person": false,
+      "by_a_program": true,
+      "page": 10,
+      "read_at_reading_size_by": [
+        {
+          "candidate": "71bfbc1",
+          "entry": "D177",
+          "reader_kind": "program"
+        }
+      ]
+    },
+    {
+      "by_a_person": false,
+      "by_a_program": true,
+      "page": 11,
+      "read_at_reading_size_by": [
+        {
+          "candidate": "71bfbc1",
+          "entry": "D177",
+          "reader_kind": "program"
+        }
+      ]
+    },
+    {
+      "by_a_person": false,
+      "by_a_program": true,
+      "page": 12,
+      "read_at_reading_size_by": [
+        {
+          "candidate": "71bfbc1",
+          "entry": "D177",
+          "reader_kind": "program"
+        }
+      ]
+    },
+    {
+      "by_a_person": false,
+      "by_a_program": true,
+      "page": 13,
+      "read_at_reading_size_by": [
+        {
+          "candidate": "71bfbc1",
+          "entry": "D177",
+          "reader_kind": "program"
+        }
+      ]
+    },
+    {
+      "by_a_person": false,
+      "by_a_program": true,
+      "page": 14,
+      "read_at_reading_size_by": [
+        {
+          "candidate": "71bfbc1",
+          "entry": "D177",
+          "reader_kind": "program"
+        }
+      ]
+    },
+    {
+      "by_a_person": false,
+      "by_a_program": true,
+      "page": 15,
+      "read_at_reading_size_by": [
+        {
+          "candidate": "71bfbc1",
+          "entry": "D177",
+          "reader_kind": "program"
+        }
+      ]
+    },
+    {
+      "by_a_person": false,
+      "by_a_program": true,
+      "page": 16,
+      "read_at_reading_size_by": [
+        {
+          "candidate": "71bfbc1",
+          "entry": "D177",
+          "reader_kind": "program"
+        }
+      ]
+    },
+    {
+      "by_a_person": false,
+      "by_a_program": true,
+      "page": 17,
+      "read_at_reading_size_by": [
+        {
+          "candidate": "71bfbc1",
+          "entry": "D178",
+          "reader_kind": "program"
+        }
+      ]
+    },
+    {
+      "by_a_person": false,
+      "by_a_program": true,
+      "page": 18,
+      "read_at_reading_size_by": [
+        {
+          "candidate": "71bfbc1",
+          "entry": "D178",
+          "reader_kind": "program"
+        }
+      ]
+    },
+    {
+      "by_a_person": false,
+      "by_a_program": true,
+      "page": 19,
+      "read_at_reading_size_by": [
+        {
+          "candidate": "71bfbc1",
+          "entry": "D178",
+          "reader_kind": "program"
+        }
+      ]
+    },
+    {
+      "by_a_person": false,
+      "by_a_program": true,
+      "page": 20,
+      "read_at_reading_size_by": [
+        {
+          "candidate": "71bfbc1",
+          "entry": "D178",
+          "reader_kind": "program"
+        }
+      ]
+    },
+    {
+      "by_a_person": false,
+      "by_a_program": true,
+      "page": 21,
+      "read_at_reading_size_by": [
+        {
+          "candidate": "d90dbcc",
+          "entry": "D163",
+          "reader_kind": "program"
+        },
+        {
+          "candidate": "71bfbc1",
+          "entry": "D178",
+          "reader_kind": "program"
+        }
+      ]
+    },
+    {
+      "by_a_person": false,
+      "by_a_program": true,
+      "page": 22,
+      "read_at_reading_size_by": [
+        {
+          "candidate": "2995d29",
+          "entry": "D175",
+          "reader_kind": "program"
+        },
+        {
+          "candidate": "71bfbc1",
+          "entry": "D178",
+          "reader_kind": "program"
+        }
+      ]
+    },
+    {
+      "by_a_person": false,
+      "by_a_program": true,
+      "page": 23,
+      "read_at_reading_size_by": [
+        {
+          "candidate": "71bfbc1",
+          "entry": "D177",
+          "reader_kind": "program"
+        }
+      ]
+    },
+    {
+      "by_a_person": false,
+      "by_a_program": true,
+      "page": 24,
+      "read_at_reading_size_by": [
+        {
+          "candidate": "71bfbc1",
+          "entry": "D178",
+          "reader_kind": "program"
+        }
+      ]
+    },
+    {
+      "by_a_person": false,
+      "by_a_program": true,
+      "page": 25,
+      "read_at_reading_size_by": [
+        {
+          "candidate": "71bfbc1",
+          "entry": "D178",
+          "reader_kind": "program"
+        }
+      ]
+    }
+  ],
+  "defects": [
+    {
+      "a_program_can_decide_it": true,
+      "at_head": {
+        "in": "paper/vernier.tex",
+        "looked_for": "\\vernierDepManipUnderShared{} of the open judge's under-calls are among the vendor's",
+        "still_there": true
+      },
+      "decided_by": "author",
+      "id": "L1",
+      "question": "source_phrase",
+      "what": "\"all 2 of ... are among the vendor's\": a count macro where \"both\" would read better"
+    },
+    {
+      "a_program_can_decide_it": false,
+      "decided_by": "author",
+      "id": "L2",
+      "needs": "the author: whether the sentence should point at Table 3's first-batch rows",
+      "question": "wording",
+      "what": "the batch-sensitivity sentence concludes about the second batch from a premise about fast labels"
+    },
+    {
+      "a_program_can_decide_it": true,
+      "decided_by": "author",
+      "id": "L3",
+      "on_the_measured_pdf": {
+        "pages_whose_header_is_not_the_only_section": [
+          3,
+          4,
+          7,
+          10,
+          13,
+          14,
+          15,
+          16,
+          17,
+          20,
+          21,
+          23
+        ],
+        "still_there": true
+      },
+      "question": "pdf_measure",
+      "what": "the running header names one section on a page that holds more than one"
+    },
+    {
+      "a_program_can_decide_it": true,
+      "decided_by": "author",
+      "id": "L4",
+      "on_the_measured_pdf": {
+        "items": [
+          {
+            "caption_page": 7,
+            "first_reference_page": 4,
+            "in_main_text": true,
+            "item": "Figure 1",
+            "pages_after_first_reference": 3
+          },
+          {
+            "caption_page": 9,
+            "first_reference_page": 8,
+            "in_main_text": true,
+            "item": "Figure 2",
+            "pages_after_first_reference": 1
+          },
+          {
+            "caption_page": 11,
+            "first_reference_page": 10,
+            "in_main_text": true,
+            "item": "Figure 3",
+            "pages_after_first_reference": 1
+          },
+          {
+            "caption_page": 12,
+            "first_reference_page": 12,
+            "in_main_text": true,
+            "item": "Figure 4",
+            "pages_after_first_reference": 0
+          },
+          {
+            "caption_page": 7,
+            "first_reference_page": 6,
+            "in_main_text": true,
+            "item": "Table 2",
+            "pages_after_first_reference": 1
+          },
+          {
+            "caption_page": 8,
+            "first_reference_page": 7,
+            "in_main_text": true,
+            "item": "Table 3",
+            "pages_after_first_reference": 1
+          },
+          {
+            "caption_page": 8,
+            "first_reference_page": 8,
+            "in_main_text": true,
+            "item": "Table 4",
+            "pages_after_first_reference": 0
+          },
+          {
+            "caption_page": 9,
+            "first_reference_page": 8,
+            "in_main_text": true,
+            "item": "Table 5",
+            "pages_after_first_reference": 1
+          },
+          {
+            "caption_page": 10,
+            "first_reference_page": 10,
+            "in_main_text": true,
+            "item": "Table 6",
+            "pages_after_first_reference": 0
+          },
+          {
+            "caption_page": 12,
+            "first_reference_page": 11,
+            "in_main_text": true,
+            "item": "Table 7",
+            "pages_after_first_reference": 1
+          }
+        ],
+        "measured_only": true,
+        "still_there": null
+      },
+      "question": "pdf_measure",
+      "what": "floats set away from the text that introduces them (Figures 1 to 4, Tables 2 to 7)"
+    },
+    {
+      "a_program_can_decide_it": false,
+      "decided_by": "author",
+      "id": "L5",
+      "needs": "a person looking at the printed page",
+      "question": "appearance",
+      "what": "legend markers of Figures 2 and 3 are small; open and filled circles are hard to tell apart"
+    },
+    {
+      "a_program_can_decide_it": true,
+      "decided_by": "author",
+      "id": "L6",
+      "on_the_measured_pdf": {
+        "pages": [
+          {
+            "page": 16,
+            "share_of_text_block_filled": 0.85
+          },
+          {
+            "page": 17,
+            "share_of_text_block_filled": 0.83
+          },
+          {
+            "page": 18,
+            "share_of_text_block_filled": 0.73
+          },
+          {
+            "page": 19,
+            "share_of_text_block_filled": 0.45
+          },
+          {
+            "page": 25,
+            "share_of_text_block_filled": 0.55
+          }
+        ],
+        "pages_filled_below": 0.9,
+        "still_there": true
+      },
+      "question": "pdf_measure",
+      "what": "white space: pages well short of full"
+    },
+    {
+      "a_program_can_decide_it": true,
+      "at_head": {
+        "orders": {
+          "paper/generated/ppi_variance.tex": [
+            "Egocentric-10K",
+            "EPIC-KITCHENS-100",
+            "Ego4D"
+          ],
+          "paper/generated/prevalence.tex": [
+            "Egocentric-10K",
+            "Ego4D",
+            "EPIC-KITCHENS-100"
+          ],
+          "paper/generated/vendor_prevalence.tex": [
+            "Egocentric-10K",
+            "EPIC-KITCHENS-100",
+            "Ego4D"
+          ]
+        },
+        "still_there": true
+      },
+      "decided_by": "author",
+      "id": "L7",
+      "question": "generated_order",
+      "what": "Table 15 orders the corpora differently from Tables 4 and 16"
+    },
+    {
+      "a_program_can_decide_it": false,
+      "decided_by": "author",
+      "id": "L8",
+      "needs": "a person looking at the printed page; the break is a line-breaking outcome the extracted text shows and whether it matters is a reader's call",
+      "question": "appearance",
+      "what": "Table 18 breaks one path after data/ across two lines"
+    },
+    {
+      "a_program_can_decide_it": true,
+      "decided_by": "author",
+      "id": "L9",
+      "on_the_measured_pdf": {
+        "captions_on_page": [
+          "Table 19"
+        ],
+        "header": "References",
+        "still_there": true
+      },
+      "question": "pdf_measure",
+      "what": "\"References\" is the running header over Table 19, which belongs to Appendix G"
+    },
+    {
+      "a_program_can_decide_it": true,
+      "at_head": {
+        "first_rows": [
+          "H8",
+          "H1",
+          "H1b"
+        ],
+        "in": "paper/generated/ledger.tex",
+        "still_there": true
+      },
+      "decided_by": "author",
+      "id": "L10",
+      "question": "generated_order",
+      "what": "Table 10 lists H8 before H1"
+    },
+    {
+      "a_program_can_decide_it": true,
+      "at_head": {
+        "found": {
+          "docs/WRITEUP.md": [
+            "a year apart"
+          ],
+          "docs/blog-vernier.md": [
+            "a year apart"
+          ]
+        },
+        "still_there": true
+      },
+      "decided_by": "author",
+      "id": "L11",
+      "question": "other_documents",
+      "what": "the writeup, the blog and the Space still said \"independent judge\" and \"a year apart\""
+    },
+    {
+      "a_program_can_decide_it": true,
+      "decided_by": "author",
+      "id": "L12",
+      "on_the_measured_pdf": {
+        "items": [
+          {
+            "caption_page": 12,
+            "first_reference_page": 12,
+            "in_main_text": true,
+            "item": "Figure 4",
+            "pages_after_first_reference": 0
+          },
+          {
+            "caption_page": 12,
+            "first_reference_page": 11,
+            "in_main_text": true,
+            "item": "Table 7",
+            "pages_after_first_reference": 1
+          }
+        ],
+        "measured_only": true,
+        "still_there": null
+      },
+      "question": "pdf_measure",
+      "what": "the Model 1 bullet begins on one page and resumes on the next below Figure 4 and Table 7"
+    },
+    {
+      "a_program_can_decide_it": true,
+      "at_head": {
+        "in": "paper/vernier.tex",
+        "looked_for": "by $\\sqrt{1.291} = 1.136$, the largest \\emph{worker-level} active-manipulation design effect we measured",
+        "still_there": true
+      },
+      "decided_by": "author",
+      "id": "L13",
+      "question": "source_phrase",
+      "what": "\"by sqrt(1.291) = 1.136, the largest worker-level ... design effect\": the apposition is to 1.291 and stands next to 1.136"
+    },
+    {
+      "a_program_can_decide_it": false,
+      "decided_by": "author",
+      "id": "L14",
+      "needs": "a person looking at the printed page",
+      "question": "appearance",
+      "what": "Figure 4: the label \"no lead\" is set lower than the labels beside it"
+    },
+    {
+      "a_program_can_decide_it": true,
+      "decided_by": "author",
+      "id": "L15",
+      "on_the_measured_pdf": {
+        "pages_whose_header_is_not_the_only_section": [
+          20,
+          21
+        ],
+        "still_there": true
+      },
+      "question": "pdf_measure",
+      "what": "running header on pages that hold several appendices"
+    },
+    {
+      "a_program_can_decide_it": true,
+      "at_head": {
+        "in": "paper/vernier.tex",
+        "looked_for": "These tests were added post hoc and carry no multiplicity correction.",
+        "still_there": true
+      },
+      "decided_by": "author",
+      "id": "L16",
+      "question": "source_phrase",
+      "what": "Limitations: \"These tests were added post hoc and carry no multiplicity correction\" does not say which tests, and section 4 reports a Holm correction for others"
+    },
+    {
+      "a_program_can_decide_it": true,
+      "at_head": {
+        "in": "paper/vernier.tex",
+        "looked_for": "below the level in \\vernierDepFamRejects{} of them",
+        "still_there": true
+      },
+      "decided_by": "author",
+      "id": "L17",
+      "question": "source_phrase",
+      "what": "\"below the level in 2 of them\": no level has been named in the section"
+    },
+    {
+      "a_program_can_decide_it": true,
+      "at_head": {
+        "in": "paper/vernier.tex",
+        "looked_for": "lie above 1 in \\vernierDeffWorkerAboveOne{} and below 2 in \\vernierDeffWorkerBelow{} of the \\vernierDeffNCells{} cells",
+        "still_there": true
+      },
+      "decided_by": "author",
+      "id": "L18",
+      "question": "source_phrase",
+      "what": "\"lie above 1 in 6 and below 2 in 6 of the 6 cells\" reads as two different sixes"
+    },
+    {
+      "a_program_can_decide_it": true,
+      "at_head": {
+        "in": "paper/vernier.tex",
+        "looked_for": "\\vernierDeffFactoryAboveWorker{} (lowest limit \\vernierDeffFactoryLoMin{})",
+        "still_there": true
+      },
+      "decided_by": "author",
+      "id": "L19",
+      "question": "source_phrase",
+      "what": "\"wholly above the worker interval in 5 (lowest limit 1.32)\": the limit is over all six cells and stands next to the 5"
+    },
+    {
+      "a_program_can_decide_it": true,
+      "decided_by": "author",
+      "id": "L20",
+      "on_the_measured_pdf": {
+        "items": [
+          {
+            "caption_page": 13,
+            "first_reference_page": 13,
+            "in_main_text": true,
+            "item": "Table 8",
+            "pages_after_first_reference": 0
+          }
+        ],
+        "measured_only": true,
+        "still_there": null
+      },
+      "question": "pdf_measure",
+      "what": "Table 8 is set above the heading of the section that introduces it"
+    },
+    {
+      "a_program_can_decide_it": false,
+      "decided_by": "author",
+      "id": "L21",
+      "needs": "the author: whether to print the linearised factory values",
+      "question": "wording",
+      "what": "factory design effects are printed from the bootstrap beside sentences about the linearised values"
+    },
+    {
+      "a_program_can_decide_it": true,
+      "at_head": {
+        "in": "paper/vernier.tex",
+        "looked_for": "($N \\approx 140$ unlabelled frames per corpus)",
+        "still_there": true
+      },
+      "decided_by": "author",
+      "id": "L22",
+      "question": "source_phrase",
+      "what": "the caption of Table 15 says about 140 unlabelled frames per corpus and Table 16 labels every open row so; Table 16 prints 170 for Ego4D"
+    },
+    {
+      "a_program_can_decide_it": false,
+      "decided_by": "author",
+      "id": "L23",
+      "needs": "a person looking at the printed page; generated by scripts/export_paper_tables.py",
+      "question": "appearance",
+      "what": "Table 12 prints p to mixed precision (0.0039 beside 0.250) and a net of nought as +0.0"
+    },
+    {
+      "a_program_can_decide_it": true,
+      "at_head": {
+        "in": "paper/vernier.tex",
+        "looked_for": "independent redraws at the gold and unlabelled sizes held",
+        "still_there": true
+      },
+      "decided_by": "author",
+      "id": "L24",
+      "question": "source_phrase",
+      "what": "caption of Table 13 and the Limitations: \"at the gold and unlabelled sizes held\" is hard to parse"
+    },
+    {
+      "a_program_can_decide_it": false,
+      "decided_by": "author",
+      "id": "L25",
+      "needs": "a person looking at the printed page; generated",
+      "question": "appearance",
+      "what": "Table 10 sets its thresholds with and without a space after the relation and \"vs\" without a stop"
+    },
+    {
+      "a_program_can_decide_it": false,
+      "decided_by": "author",
+      "id": "L26",
+      "needs": "a person looking at the printed page; as L8",
+      "question": "appearance",
+      "what": "page 21 breaks scripts/export_paper_tables.py at its dot across two lines"
+    },
+    {
+      "a_program_can_decide_it": true,
+      "at_head": {
+        "in": "paper/vernier.tex",
+        "looked_for": "whose reversal would undo each is \\vernierRevQwenHandTip{} on $\\geq$1 hand",
+        "still_there": true
+      },
+      "decided_by": "author",
+      "id": "L27",
+      "question": "source_phrase",
+      "what": "abstract: \"the count of over-call frames whose reversal would undo each is 1 on >=1 hand and 1 on manipulation\" reads awkwardly; the counts are macros"
+    },
+    {
+      "a_program_can_decide_it": true,
+      "decided_by": "author",
+      "id": "L28",
+      "on_the_measured_pdf": {
+        "items": [
+          {
+            "caption_page": 7,
+            "first_reference_page": 4,
+            "in_main_text": true,
+            "item": "Figure 1",
+            "pages_after_first_reference": 3
+          }
+        ],
+        "measured_only": true,
+        "still_there": null
+      },
+      "question": "pdf_measure",
+      "what": "Figure 1 is set three pages after the page that first refers to it"
+    }
+  ],
+  "measured": {
+    "back_references": {
+      "notes_that_agree": 25,
+      "references": 25,
+      "rows": [
+        {
+          "agree": true,
+          "note_names_pages": [
+            3
+          ],
+          "pages_citing_it": [
+            3
+          ],
+          "reference": 1
+        },
+        {
+          "agree": true,
+          "note_names_pages": [
+            3
+          ],
+          "pages_citing_it": [
+            3
+          ],
+          "reference": 2
+        },
+        {
+          "agree": true,
+          "note_names_pages": [
+            2,
+            3,
+            4
+          ],
+          "pages_citing_it": [
+            2,
+            3,
+            4
+          ],
+          "reference": 3
+        },
+        {
+          "agree": true,
+          "note_names_pages": [
+            4
+          ],
+          "pages_citing_it": [
+            4
+          ],
+          "reference": 4
+        },
+        {
+          "agree": true,
+          "note_names_pages": [
+            3
+          ],
+          "pages_citing_it": [
+            3
+          ],
+          "reference": 5
+        },
+        {
+          "agree": true,
+          "note_names_pages": [
+            2,
+            3,
+            11,
+            12,
+            15
+          ],
+          "pages_citing_it": [
+            2,
+            3,
+            11,
+            12,
+            15
+          ],
+          "reference": 6
+        },
+        {
+          "agree": true,
+          "note_names_pages": [
+            4
+          ],
+          "pages_citing_it": [
+            4
+          ],
+          "reference": 7
+        },
+        {
+          "agree": true,
+          "note_names_pages": [
+            1
+          ],
+          "pages_citing_it": [
+            1
+          ],
+          "reference": 8
+        },
+        {
+          "agree": true,
+          "note_names_pages": [
+            3
+          ],
+          "pages_citing_it": [
+            3
+          ],
+          "reference": 9
+        },
+        {
+          "agree": true,
+          "note_names_pages": [
+            1,
+            3
+          ],
+          "pages_citing_it": [
+            1,
+            3
+          ],
+          "reference": 10
+        },
+        {
+          "agree": true,
+          "note_names_pages": [
+            3
+          ],
+          "pages_citing_it": [
+            3
+          ],
+          "reference": 11
+        },
+        {
+          "agree": true,
+          "note_names_pages": [
+            3
+          ],
+          "pages_citing_it": [
+            3
+          ],
+          "reference": 12
+        },
+        {
+          "agree": true,
+          "note_names_pages": [
+            3
+          ],
+          "pages_citing_it": [
+            3
+          ],
+          "reference": 13
+        },
+        {
+          "agree": true,
+          "note_names_pages": [
+            4
+          ],
+          "pages_citing_it": [
+            4
+          ],
+          "reference": 14
+        },
+        {
+          "agree": true,
+          "note_names_pages": [
+            1,
+            3
+          ],
+          "pages_citing_it": [
+            1,
+            3
+          ],
+          "reference": 15
+        },
+        {
+          "agree": true,
+          "note_names_pages": [
+            3,
+            4
+          ],
+          "pages_citing_it": [
+            3,
+            4
+          ],
+          "reference": 16
+        },
+        {
+          "agree": true,
+          "note_names_pages": [
+            3
+          ],
+          "pages_citing_it": [
+            3
+          ],
+          "reference": 17
+        },
+        {
+          "agree": true,
+          "note_names_pages": [
+            3
+          ],
+          "pages_citing_it": [
+            3
+          ],
+          "reference": 18
+        },
+        {
+          "agree": true,
+          "note_names_pages": [
+            3
+          ],
+          "pages_citing_it": [
+            3
+          ],
+          "reference": 19
+        },
+        {
+          "agree": true,
+          "note_names_pages": [
+            3
+          ],
+          "pages_citing_it": [
+            3
+          ],
+          "reference": 20
+        },
+        {
+          "agree": true,
+          "note_names_pages": [
+            3
+          ],
+          "pages_citing_it": [
+            3
+          ],
+          "reference": 21
+        },
+        {
+          "agree": true,
+          "note_names_pages": [
+            13
+          ],
+          "pages_citing_it": [
+            13
+          ],
+          "reference": 22
+        },
+        {
+          "agree": true,
+          "note_names_pages": [
+            3
+          ],
+          "pages_citing_it": [
+            3
+          ],
+          "reference": 23
+        },
+        {
+          "agree": true,
+          "note_names_pages": [
+            3
+          ],
+          "pages_citing_it": [
+            3
+          ],
+          "reference": 24
+        },
+        {
+          "agree": true,
+          "note_names_pages": [
+            3
+          ],
+          "pages_citing_it": [
+            3
+          ],
+          "reference": 25
+        }
+      ]
+    },
+    "candidate": "71bfbc16076de8178504842b98839aaed421694f",
+    "float_placement": [
+      {
+        "caption_page": 7,
+        "first_reference_page": 4,
+        "in_main_text": true,
+        "item": "Figure 1",
+        "pages_after_first_reference": 3
+      },
+      {
+        "caption_page": 9,
+        "first_reference_page": 8,
+        "in_main_text": true,
+        "item": "Figure 2",
+        "pages_after_first_reference": 1
+      },
+      {
+        "caption_page": 11,
+        "first_reference_page": 10,
+        "in_main_text": true,
+        "item": "Figure 3",
+        "pages_after_first_reference": 1
+      },
+      {
+        "caption_page": 12,
+        "first_reference_page": 12,
+        "in_main_text": true,
+        "item": "Figure 4",
+        "pages_after_first_reference": 0
+      },
+      {
+        "caption_page": 5,
+        "first_reference_page": 4,
+        "in_main_text": true,
+        "item": "Table 1",
+        "pages_after_first_reference": 1
+      },
+      {
+        "caption_page": 7,
+        "first_reference_page": 6,
+        "in_main_text": true,
+        "item": "Table 2",
+        "pages_after_first_reference": 1
+      },
+      {
+        "caption_page": 8,
+        "first_reference_page": 7,
+        "in_main_text": true,
+        "item": "Table 3",
+        "pages_after_first_reference": 1
+      },
+      {
+        "caption_page": 8,
+        "first_reference_page": 8,
+        "in_main_text": true,
+        "item": "Table 4",
+        "pages_after_first_reference": 0
+      },
+      {
+        "caption_page": 9,
+        "first_reference_page": 8,
+        "in_main_text": true,
+        "item": "Table 5",
+        "pages_after_first_reference": 1
+      },
+      {
+        "caption_page": 10,
+        "first_reference_page": 10,
+        "in_main_text": true,
+        "item": "Table 6",
+        "pages_after_first_reference": 0
+      },
+      {
+        "caption_page": 12,
+        "first_reference_page": 11,
+        "in_main_text": true,
+        "item": "Table 7",
+        "pages_after_first_reference": 1
+      },
+      {
+        "caption_page": 13,
+        "first_reference_page": 13,
+        "in_main_text": true,
+        "item": "Table 8",
+        "pages_after_first_reference": 0
+      },
+      {
+        "caption_page": 17,
+        "first_reference_page": 3,
+        "in_main_text": false,
+        "item": "Table 9",
+        "pages_after_first_reference": 14
+      },
+      {
+        "caption_page": 17,
+        "first_reference_page": 17,
+        "in_main_text": false,
+        "item": "Table 10",
+        "pages_after_first_reference": 0
+      },
+      {
+        "caption_page": 18,
+        "first_reference_page": 17,
+        "in_main_text": false,
+        "item": "Table 11",
+        "pages_after_first_reference": 1
+      },
+      {
+        "caption_page": 19,
+        "first_reference_page": 5,
+        "in_main_text": false,
+        "item": "Table 12",
+        "pages_after_first_reference": 14
+      },
+      {
+        "caption_page": 20,
+        "first_reference_page": 9,
+        "in_main_text": false,
+        "item": "Table 13",
+        "pages_after_first_reference": 11
+      },
+      {
+        "caption_page": 20,
+        "first_reference_page": 17,
+        "in_main_text": false,
+        "item": "Table 14",
+        "pages_after_first_reference": 3
+      },
+      {
+        "caption_page": 21,
+        "first_reference_page": 17,
+        "in_main_text": false,
+        "item": "Table 15",
+        "pages_after_first_reference": 4
+      },
+      {
+        "caption_page": 21,
+        "first_reference_page": 17,
+        "in_main_text": false,
+        "item": "Table 16",
+        "pages_after_first_reference": 4
+      },
+      {
+        "caption_page": 21,
+        "first_reference_page": 17,
+        "in_main_text": false,
+        "item": "Table 17",
+        "pages_after_first_reference": 4
+      },
+      {
+        "caption_page": 22,
+        "first_reference_page": 17,
+        "in_main_text": false,
+        "item": "Table 18",
+        "pages_after_first_reference": 5
+      },
+      {
+        "caption_page": 23,
+        "first_reference_page": 17,
+        "in_main_text": false,
+        "item": "Table 19",
+        "pages_after_first_reference": 6
+      }
+    ],
+    "page_fill": [
+      {
+        "page": 1,
+        "share_of_text_block_filled": 1.0
+      },
+      {
+        "page": 2,
+        "share_of_text_block_filled": 0.99
+      },
+      {
+        "page": 3,
+        "share_of_text_block_filled": 0.99
+      },
+      {
+        "page": 4,
+        "share_of_text_block_filled": 0.99
+      },
+      {
+        "page": 5,
+        "share_of_text_block_filled": 0.99
+      },
+      {
+        "page": 6,
+        "share_of_text_block_filled": 1.0
+      },
+      {
+        "page": 7,
+        "share_of_text_block_filled": 0.99
+      },
+      {
+        "page": 8,
+        "share_of_text_block_filled": 0.98
+      },
+      {
+        "page": 9,
+        "share_of_text_block_filled": 0.99
+      },
+      {
+        "page": 10,
+        "share_of_text_block_filled": 1.0
+      },
+      {
+        "page": 11,
+        "share_of_text_block_filled": 1.0
+      },
+      {
+        "page": 12,
+        "share_of_text_block_filled": 0.99
+      },
+      {
+        "page": 13,
+        "share_of_text_block_filled": 0.98
+      },
+      {
+        "page": 14,
+        "share_of_text_block_filled": 0.98
+      },
+      {
+        "page": 15,
+        "share_of_text_block_filled": 1.0
+      },
+      {
+        "page": 16,
+        "share_of_text_block_filled": 0.85
+      },
+      {
+        "page": 17,
+        "share_of_text_block_filled": 0.83
+      },
+      {
+        "page": 18,
+        "share_of_text_block_filled": 0.73
+      },
+      {
+        "page": 19,
+        "share_of_text_block_filled": 0.45
+      },
+      {
+        "page": 20,
+        "share_of_text_block_filled": 0.91
+      },
+      {
+        "page": 21,
+        "share_of_text_block_filled": 1.0
+      },
+      {
+        "page": 22,
+        "share_of_text_block_filled": 0.96
+      },
+      {
+        "page": 23,
+        "share_of_text_block_filled": 1.0
+      },
+      {
+        "page": 24,
+        "share_of_text_block_filled": 1.0
+      },
+      {
+        "page": 25,
+        "share_of_text_block_filled": 0.55
+      }
+    ],
+    "page_text_sha256": {
+      "1": "f26375462d46a8b009dbd3127e758ed0ba827d2641d64b8564077223125385bf",
+      "10": "41348f7dede0bc5f9351d044fe4586aa7c5d696d4259ba99e8ff444611650dc8",
+      "11": "bb26df708d165e5fc894e9a945d1e842867c7c9a865f9c02cfd84684a552e8b9",
+      "12": "0347859abc6ccbc076e644e00c0bbff9391d78538e84560bdfdc5e648f2bf4b4",
+      "13": "16b8f44e55a0708b2fa768b6cebb76853fe9c3d6339e5661bf8263edc805419b",
+      "14": "e54301950b0eb6fb04350660ae4461067ff0c184359d67423e3eb2449509e9bf",
+      "15": "c544c255df4137c21a42a985bbb0be2630abc72d080458da03d4b854a508630a",
+      "16": "be9ff602898930e4b344c19840ac54aa5f50f1d734da44acac5f0aacd7a27858",
+      "17": "62e7bc9ed8add60288c4e175aa1fcb6fb3dfc9e69b9768fcb6325c3f9c9d428b",
+      "18": "b25b01f0664b0b2c2a1c6ed13037fc2d0136135b99f7dda29c3e3bef4e3044fa",
+      "19": "c9d4afefab9ebe93b4f1ca551e62c5cf604228d6b81777ac2fe4a1e916cd5e0e",
+      "2": "a197b1d5123070c23715f92b08da5701325c38f5cca079cf657737c7260fdd00",
+      "20": "25558f411b90a8e166b51d7e7f71d998375551e6c70acc768d52d0282d28028a",
+      "21": "dd18e0e2816850f16049fa449543c60656730af7a4eeb4c7b23d9b645770c432",
+      "22": "2cc5570b570b1ebbca989516d051de436fba9dee798031f6798e85a478a94b33",
+      "23": "b9c6b7ce7728b6f40fc61e29cb25a465350ec8818291252c567b433b52c06db3",
+      "24": "a9fbdbb3b463f51926d6c01667df00ee560064ed53f746aec91f174e2c88b036",
+      "25": "c93e1ec9f7fe11596868b6ee5b6ea88577281b4a7a91b471301ef5610960b716",
+      "3": "90322151a66fef4b121a7d880e02c98f2dc7771689e982b9ac217c6c9113a49e",
+      "4": "85df0ebbe066ba7f2c878a946e8544771c997f30e31db2f0e64c1e3fbaf42a7e",
+      "5": "94c7eccdb5cd9ac314179bcde8f3cd6cc18f5fe1bcc66b96323366d6d061cb68",
+      "6": "ad25ee01bbbe51801da1f0bba6aab7a0d2c3ea636f8ed5bdb5fe4b5e9d064946",
+      "7": "031c8bd883e932a7be62bf56f9690f699ea40db0a153d39adffa5e4a9d688549",
+      "8": "5948e696b4d8a47c713e8c801b5fb91df3085044e3ea6914e4526c510764385a",
+      "9": "6c2dbf71540d530ec466210274bf3dac6eae897a9917d092fdc46cf15236b75e"
+    },
+    "pages": 25,
+    "pdf_sha256": "495d61b3468f3f4c125aaad254d62fd939c86eb514c022031cb7639da4aeed73",
+    "poppler": "pdftotext version 22.02.0",
+    "running_headers": [
+      {
+        "header": "",
+        "header_is_the_only_section_on_the_page": false,
+        "headings_begun": [
+          "1 Introduction"
+        ],
+        "in_force_at_top": "",
+        "page": 1,
+        "sections_on_page": [
+          "1 Introduction"
+        ]
+      },
+      {
+        "header": "1 Introduction",
+        "header_is_the_only_section_on_the_page": true,
+        "headings_begun": [],
+        "in_force_at_top": "1 Introduction",
+        "page": 2,
+        "sections_on_page": [
+          "1 Introduction"
+        ]
+      },
+      {
+        "header": "2 Related work",
+        "header_is_the_only_section_on_the_page": false,
+        "headings_begun": [
+          "2 Related work",
+          "3 Data, release structure, and protocol"
+        ],
+        "in_force_at_top": "1 Introduction",
+        "page": 3,
+        "sections_on_page": [
+          "1 Introduction",
+          "2 Related work",
+          "3 Data, release structure, and protocol"
+        ]
+      },
+      {
+        "header": "4 Asymmetric judge error against human gold",
+        "header_is_the_only_section_on_the_page": false,
+        "headings_begun": [
+          "4 Asymmetric judge error against human gold"
+        ],
+        "in_force_at_top": "3 Data, release structure, and protocol",
+        "page": 4,
+        "sections_on_page": [
+          "3 Data, release structure, and protocol",
+          "4 Asymmetric judge error against human gold"
+        ]
+      },
+      {
+        "header": "4 Asymmetric judge error against human gold",
+        "header_is_the_only_section_on_the_page": true,
+        "headings_begun": [],
+        "in_force_at_top": "4 Asymmetric judge error against human gold",
+        "page": 5,
+        "sections_on_page": [
+          "4 Asymmetric judge error against human gold"
+        ]
+      },
+      {
+        "header": "4 Asymmetric judge error against human gold",
+        "header_is_the_only_section_on_the_page": true,
+        "headings_begun": [],
+        "in_force_at_top": "4 Asymmetric judge error against human gold",
+        "page": 6,
+        "sections_on_page": [
+          "4 Asymmetric judge error against human gold"
+        ]
+      },
+      {
+        "header": "5 Gold-corrected prevalence and comparative margins",
+        "header_is_the_only_section_on_the_page": false,
+        "headings_begun": [
+          "5 Gold-corrected prevalence and comparative margins"
+        ],
+        "in_force_at_top": "4 Asymmetric judge error against human gold",
+        "page": 7,
+        "sections_on_page": [
+          "4 Asymmetric judge error against human gold",
+          "5 Gold-corrected prevalence and comparative margins"
+        ]
+      },
+      {
+        "header": "5 Gold-corrected prevalence and comparative margins",
+        "header_is_the_only_section_on_the_page": true,
+        "headings_begun": [],
+        "in_force_at_top": "5 Gold-corrected prevalence and comparative margins",
+        "page": 8,
+        "sections_on_page": [
+          "5 Gold-corrected prevalence and comparative margins"
+        ]
+      },
+      {
+        "header": "5 Gold-corrected prevalence and comparative margins",
+        "header_is_the_only_section_on_the_page": true,
+        "headings_begun": [],
+        "in_force_at_top": "5 Gold-corrected prevalence and comparative margins",
+        "page": 9,
+        "sections_on_page": [
+          "5 Gold-corrected prevalence and comparative margins"
+        ]
+      },
+      {
+        "header": "6 Worker and factory clustering",
+        "header_is_the_only_section_on_the_page": false,
+        "headings_begun": [
+          "6 Worker and factory clustering"
+        ],
+        "in_force_at_top": "5 Gold-corrected prevalence and comparative margins",
+        "page": 10,
+        "sections_on_page": [
+          "5 Gold-corrected prevalence and comparative margins",
+          "6 Worker and factory clustering"
+        ]
+      },
+      {
+        "header": "6 Worker and factory clustering",
+        "header_is_the_only_section_on_the_page": true,
+        "headings_begun": [],
+        "in_force_at_top": "6 Worker and factory clustering",
+        "page": 11,
+        "sections_on_page": [
+          "6 Worker and factory clustering"
+        ]
+      },
+      {
+        "header": "6 Worker and factory clustering",
+        "header_is_the_only_section_on_the_page": true,
+        "headings_begun": [],
+        "in_force_at_top": "6 Worker and factory clustering",
+        "page": 12,
+        "sections_on_page": [
+          "6 Worker and factory clustering"
+        ]
+      },
+      {
+        "header": "7 Cross-model comparison, prompt stability, and secondary checks",
+        "header_is_the_only_section_on_the_page": false,
+        "headings_begun": [
+          "7 Cross-model comparison, prompt stability, and secondary checks"
+        ],
+        "in_force_at_top": "6 Worker and factory clustering",
+        "page": 13,
+        "sections_on_page": [
+          "6 Worker and factory clustering",
+          "7 Cross-model comparison, prompt stability, and secondary checks"
+        ]
+      },
+      {
+        "header": "8 Limitations",
+        "header_is_the_only_section_on_the_page": false,
+        "headings_begun": [
+          "8 Limitations"
+        ],
+        "in_force_at_top": "7 Cross-model comparison, prompt stability, and secondary checks",
+        "page": 14,
+        "sections_on_page": [
+          "7 Cross-model comparison, prompt stability, and secondary checks",
+          "8 Limitations"
+        ]
+      },
+      {
+        "header": "9 Recommendations, ethics, and reproducibility",
+        "header_is_the_only_section_on_the_page": false,
+        "headings_begun": [
+          "9 Recommendations, ethics, and reproducibility"
+        ],
+        "in_force_at_top": "8 Limitations",
+        "page": 15,
+        "sections_on_page": [
+          "8 Limitations",
+          "9 Recommendations, ethics, and reproducibility"
+        ]
+      },
+      {
+        "header": "10 Conclusion",
+        "header_is_the_only_section_on_the_page": false,
+        "headings_begun": [
+          "10 Conclusion"
+        ],
+        "in_force_at_top": "9 Recommendations, ethics, and reproducibility",
+        "page": 16,
+        "sections_on_page": [
+          "9 Recommendations, ethics, and reproducibility",
+          "10 Conclusion"
+        ]
+      },
+      {
+        "header": "Appendix index",
+        "header_is_the_only_section_on_the_page": false,
+        "headings_begun": [
+          "Appendix index",
+          "A Pre-registration outcomes and protocol deviations"
+        ],
+        "in_force_at_top": "10 Conclusion",
+        "page": 17,
+        "sections_on_page": [
+          "Appendix index",
+          "A Pre-registration outcomes and protocol deviations"
+        ]
+      },
+      {
+        "header": "A Pre-registration outcomes and protocol deviations",
+        "header_is_the_only_section_on_the_page": true,
+        "headings_begun": [],
+        "in_force_at_top": "A Pre-registration outcomes and protocol deviations",
+        "page": 18,
+        "sections_on_page": [
+          "A Pre-registration outcomes and protocol deviations"
+        ]
+      },
+      {
+        "header": "B Paired test of net over-calling",
+        "header_is_the_only_section_on_the_page": true,
+        "headings_begun": [
+          "B Paired test of net over-calling"
+        ],
+        "in_force_at_top": "A Pre-registration outcomes and protocol deviations",
+        "page": 19,
+        "sections_on_page": [
+          "B Paired test of net over-calling"
+        ]
+      },
+      {
+        "header": "C Simulated coverage of the gold-corrected intervals",
+        "header_is_the_only_section_on_the_page": false,
+        "headings_begun": [
+          "C Simulated coverage of the gold-corrected intervals",
+          "D Per-corpus confusion matrices"
+        ],
+        "in_force_at_top": "B Paired test of net over-calling",
+        "page": 20,
+        "sections_on_page": [
+          "C Simulated coverage of the gold-corrected intervals",
+          "D Per-corpus confusion matrices"
+        ]
+      },
+      {
+        "header": "E Open-judge prevalences and PPI++ variance decomposition",
+        "header_is_the_only_section_on_the_page": false,
+        "headings_begun": [
+          "E Open-judge prevalences and PPI++ variance decomposition",
+          "F Raw-corpus cluster structure and exact ANOVA ICCs",
+          "G Provenance of tables, figures, and result files"
+        ],
+        "in_force_at_top": "D Per-corpus confusion matrices",
+        "page": 21,
+        "sections_on_page": [
+          "E Open-judge prevalences and PPI++ variance decomposition",
+          "F Raw-corpus cluster structure and exact ANOVA ICCs",
+          "G Provenance of tables, figures, and result files"
+        ]
+      },
+      {
+        "header": "G Provenance of tables, figures, and result files",
+        "header_is_the_only_section_on_the_page": true,
+        "headings_begun": [],
+        "in_force_at_top": "G Provenance of tables, figures, and result files",
+        "page": 22,
+        "sections_on_page": [
+          "G Provenance of tables, figures, and result files"
+        ]
+      },
+      {
+        "header": "References",
+        "header_is_the_only_section_on_the_page": false,
+        "headings_begun": [
+          "References"
+        ],
+        "in_force_at_top": "G Provenance of tables, figures, and result files",
+        "page": 23,
+        "sections_on_page": [
+          "G Provenance of tables, figures, and result files",
+          "References"
+        ]
+      },
+      {
+        "header": "References",
+        "header_is_the_only_section_on_the_page": true,
+        "headings_begun": [],
+        "in_force_at_top": "References",
+        "page": 24,
+        "sections_on_page": [
+          "References"
+        ]
+      },
+      {
+        "header": "References",
+        "header_is_the_only_section_on_the_page": true,
+        "headings_begun": [],
+        "in_force_at_top": "References",
+        "page": 25,
+        "sections_on_page": [
+          "References"
+        ]
+      }
+    ],
+    "table_cells": {
+      "comparisons": 78,
+      "comparisons_that_hold": 78,
+      "table_12": [
+        {
+          "hand_ge1": {
+            "net_is_the_difference_over_n": true,
+            "net_printed": "+5.9",
+            "over": 9,
+            "p_is_the_exact_test_of_the_counts": true,
+            "p_printed": "0.0039",
+            "under": 0
+          },
+          "judge": "gemini-2.5-flash",
+          "manipulation": {
+            "net_is_the_difference_over_n": true,
+            "net_printed": "+3.9",
+            "over": 10,
+            "p_is_the_exact_test_of_the_counts": true,
+            "p_printed": "0.180",
+            "under": 4
+          },
+          "n": 153,
+          "scope": "pooled"
+        },
+        {
+          "hand_ge1": {
+            "net_is_the_difference_over_n": true,
+            "net_printed": "+4.8",
+            "over": 3,
+            "p_is_the_exact_test_of_the_counts": true,
+            "p_printed": "0.250",
+            "under": 0
+          },
+          "judge": "gemini-2.5-flash",
+          "manipulation": {
+            "net_is_the_difference_over_n": true,
+            "net_printed": "+7.9",
+            "over": 6,
+            "p_is_the_exact_test_of_the_counts": true,
+            "p_printed": "0.125",
+            "under": 1
+          },
+          "n": 63,
+          "scope": "Egocentric-10K"
+        },
+        {
+          "hand_ge1": {
+            "net_is_the_difference_over_n": true,
+            "net_printed": "+3.3",
+            "over": 2,
+            "p_is_the_exact_test_of_the_counts": true,
+            "p_printed": "0.500",
+            "under": 0
+          },
+          "judge": "gemini-2.5-flash",
+          "manipulation": {
+            "net_is_the_difference_over_n": true,
+            "net_printed": "-1.7",
+            "over": 1,
+            "p_is_the_exact_test_of_the_counts": true,
+            "p_printed": "1.000",
+            "under": 2
+          },
+          "n": 60,
+          "scope": "EPIC-KITCHENS-100"
+        },
+        {
+          "hand_ge1": {
+            "net_is_the_difference_over_n": true,
+            "net_printed": "+13.3",
+            "over": 4,
+            "p_is_the_exact_test_of_the_counts": true,
+            "p_printed": "0.125",
+            "under": 0
+          },
+          "judge": "gemini-2.5-flash",
+          "manipulation": {
+            "net_is_the_difference_over_n": true,
+            "net_printed": "+6.7",
+            "over": 3,
+            "p_is_the_exact_test_of_the_counts": true,
+            "p_printed": "0.625",
+            "under": 1
+          },
+          "n": 30,
+          "scope": "Ego4D"
+        },
+        {
+          "hand_ge1": {
+            "net_is_the_difference_over_n": true,
+            "net_printed": "+7.5",
+            "over": 7,
+            "p_is_the_exact_test_of_the_counts": true,
+            "p_printed": "0.016",
+            "under": 0
+          },
+          "judge": "gemini-2.5-flash",
+          "manipulation": {
+            "net_is_the_difference_over_n": true,
+            "net_printed": "+7.5",
+            "over": 8,
+            "p_is_the_exact_test_of_the_counts": true,
+            "p_printed": "0.039",
+            "under": 1
+          },
+          "n": 93,
+          "scope": "first batch"
+        },
+        {
+          "hand_ge1": {
+            "net_is_the_difference_over_n": true,
+            "net_printed": "+3.3",
+            "over": 2,
+            "p_is_the_exact_test_of_the_counts": true,
+            "p_printed": "0.500",
+            "under": 0
+          },
+          "judge": "gemini-2.5-flash",
+          "manipulation": {
+            "net_is_the_difference_over_n": true,
+            "net_printed": "-1.7",
+            "over": 2,
+            "p_is_the_exact_test_of_the_counts": true,
+            "p_printed": "1.000",
+            "under": 3
+          },
+          "n": 60,
+          "scope": "second batch"
+        },
+        {
+          "hand_ge1": {
+            "net_is_the_difference_over_n": true,
+            "net_printed": "+7.0",
+            "over": 9,
+            "p_is_the_exact_test_of_the_counts": true,
+            "p_printed": "0.0039",
+            "under": 0
+          },
+          "judge": "gemini-2.5-flash",
+          "manipulation": {
+            "net_is_the_difference_over_n": true,
+            "net_printed": "+5.4",
+            "over": 10,
+            "p_is_the_exact_test_of_the_counts": true,
+            "p_printed": "0.092",
+            "under": 3
+          },
+          "n": 129,
+          "scope": "excl. ≤2 s"
+        },
+        {
+          "hand_ge1": {
+            "net_is_the_difference_over_n": true,
+            "net_printed": "+3.9",
+            "over": 6,
+            "p_is_the_exact_test_of_the_counts": true,
+            "p_printed": "0.031",
+            "under": 0
+          },
+          "judge": "Qwen3-VL",
+          "manipulation": {
+            "net_is_the_difference_over_n": true,
+            "net_printed": "+5.2",
+            "over": 10,
+            "p_is_the_exact_test_of_the_counts": true,
+            "p_printed": "0.039",
+            "under": 2
+          },
+          "n": 153,
+          "scope": "pooled"
+        },
+        {
+          "hand_ge1": {
+            "net_is_the_difference_over_n": true,
+            "net_printed": "+3.2",
+            "over": 2,
+            "p_is_the_exact_test_of_the_counts": true,
+            "p_printed": "0.500",
+            "under": 0
+          },
+          "judge": "Qwen3-VL",
+          "manipulation": {
+            "net_is_the_difference_over_n": true,
+            "net_printed": "+4.8",
+            "over": 3,
+            "p_is_the_exact_test_of_the_counts": true,
+            "p_printed": "0.250",
+            "under": 0
+          },
+          "n": 63,
+          "scope": "Egocentric-10K"
+        },
+        {
+          "hand_ge1": {
+            "net_is_the_difference_over_n": true,
+            "net_printed": "+3.3",
+            "over": 2,
+            "p_is_the_exact_test_of_the_counts": true,
+            "p_printed": "0.500",
+            "under": 0
+          },
+          "judge": "Qwen3-VL",
+          "manipulation": {
+            "net_is_the_difference_over_n": true,
+            "net_printed": "+1.7",
+            "over": 3,
+            "p_is_the_exact_test_of_the_counts": true,
+            "p_printed": "1.000",
+            "under": 2
+          },
+          "n": 60,
+          "scope": "EPIC-KITCHENS-100"
+        },
+        {
+          "hand_ge1": {
+            "net_is_the_difference_over_n": true,
+            "net_printed": "+6.7",
+            "over": 2,
+            "p_is_the_exact_test_of_the_counts": true,
+            "p_printed": "0.500",
+            "under": 0
+          },
+          "judge": "Qwen3-VL",
+          "manipulation": {
+            "net_is_the_difference_over_n": true,
+            "net_printed": "+13.3",
+            "over": 4,
+            "p_is_the_exact_test_of_the_counts": true,
+            "p_printed": "0.125",
+            "under": 0
+          },
+          "n": 30,
+          "scope": "Ego4D"
+        },
+        {
+          "hand_ge1": {
+            "net_is_the_difference_over_n": true,
+            "net_printed": "+5.4",
+            "over": 5,
+            "p_is_the_exact_test_of_the_counts": true,
+            "p_printed": "0.062",
+            "under": 0
+          },
+          "judge": "Qwen3-VL",
+          "manipulation": {
+            "net_is_the_difference_over_n": true,
+            "net_printed": "+8.6",
+            "over": 8,
+            "p_is_the_exact_test_of_the_counts": true,
+            "p_printed": "0.0078",
+            "under": 0
+          },
+          "n": 93,
+          "scope": "first batch"
+        },
+        {
+          "hand_ge1": {
+            "net_is_the_difference_over_n": true,
+            "net_printed": "+1.7",
+            "over": 1,
+            "p_is_the_exact_test_of_the_counts": true,
+            "p_printed": "1.000",
+            "under": 0
+          },
+          "judge": "Qwen3-VL",
+          "manipulation": {
+            "net_is_the_difference_over_n": true,
+            "net_printed": "+0.0",
+            "over": 2,
+            "p_is_the_exact_test_of_the_counts": true,
+            "p_printed": "1.000",
+            "under": 2
+          },
+          "n": 60,
+          "scope": "second batch"
+        },
+        {
+          "hand_ge1": {
+            "net_is_the_difference_over_n": true,
+            "net_printed": "+4.7",
+            "over": 6,
+            "p_is_the_exact_test_of_the_counts": true,
+            "p_printed": "0.031",
+            "under": 0
+          },
+          "judge": "Qwen3-VL",
+          "manipulation": {
+            "net_is_the_difference_over_n": true,
+            "net_printed": "+7.0",
+            "over": 10,
+            "p_is_the_exact_test_of_the_counts": true,
+            "p_printed": "0.012",
+            "under": 1
+          },
+          "n": 129,
+          "scope": "excl. ≤2 s"
+        }
+      ],
+      "table_12_parts_against_pooled": [
+        {
+          "judge": "Qwen3-VL",
+          "parts": [
+            "Egocentric-10K",
+            "EPIC-KITCHENS-100",
+            "Ego4D"
+          ],
+          "parts_sum_to_pooled": true
+        },
+        {
+          "judge": "Qwen3-VL",
+          "parts": [
+            "first batch",
+            "second batch"
+          ],
+          "parts_sum_to_pooled": true
+        },
+        {
+          "judge": "gemini-2.5-flash",
+          "parts": [
+            "Egocentric-10K",
+            "EPIC-KITCHENS-100",
+            "Ego4D"
+          ],
+          "parts_sum_to_pooled": true
+        },
+        {
+          "judge": "gemini-2.5-flash",
+          "parts": [
+            "first batch",
+            "second batch"
+          ],
+          "parts_sum_to_pooled": true
+        }
+      ],
+      "table_12_rows": 14,
+      "table_14": [
+        {
+          "corpus": "Egocentric-10K",
+          "hand_cells_sum_to_n": true,
+          "hand_ge1": {
+            "over": 3,
+            "under": 0
+          },
+          "judge": "gemini-2.5-flash",
+          "manipulation": {
+            "over": 6,
+            "under": 1
+          },
+          "manipulation_cells_sum_to_n": true,
+          "n": 63
+        },
+        {
+          "corpus": "Egocentric-10K",
+          "hand_cells_sum_to_n": true,
+          "hand_ge1": {
+            "over": 2,
+            "under": 0
+          },
+          "judge": "Qwen3-VL",
+          "manipulation": {
+            "over": 3,
+            "under": 0
+          },
+          "manipulation_cells_sum_to_n": true,
+          "n": 63
+        },
+        {
+          "corpus": "EPIC-KITCHENS-100",
+          "hand_cells_sum_to_n": true,
+          "hand_ge1": {
+            "over": 2,
+            "under": 0
+          },
+          "judge": "gemini-2.5-flash",
+          "manipulation": {
+            "over": 1,
+            "under": 2
+          },
+          "manipulation_cells_sum_to_n": true,
+          "n": 60
+        },
+        {
+          "corpus": "EPIC-KITCHENS-100",
+          "hand_cells_sum_to_n": true,
+          "hand_ge1": {
+            "over": 2,
+            "under": 0
+          },
+          "judge": "Qwen3-VL",
+          "manipulation": {
+            "over": 3,
+            "under": 2
+          },
+          "manipulation_cells_sum_to_n": true,
+          "n": 60
+        },
+        {
+          "corpus": "Ego4D",
+          "hand_cells_sum_to_n": true,
+          "hand_ge1": {
+            "over": 4,
+            "under": 0
+          },
+          "judge": "gemini-2.5-flash",
+          "manipulation": {
+            "over": 3,
+            "under": 1
+          },
+          "manipulation_cells_sum_to_n": true,
+          "n": 30
+        },
+        {
+          "corpus": "Ego4D",
+          "hand_cells_sum_to_n": true,
+          "hand_ge1": {
+            "over": 2,
+            "under": 0
+          },
+          "judge": "Qwen3-VL",
+          "manipulation": {
+            "over": 4,
+            "under": 0
+          },
+          "manipulation_cells_sum_to_n": true,
+          "n": 30
+        }
+      ],
+      "table_14_against_table_12": [
+        {
+          "corpus": "Egocentric-10K",
+          "discordant_counts_agree": true,
+          "judge": "gemini-2.5-flash",
+          "table_12_row_found": true
+        },
+        {
+          "corpus": "Egocentric-10K",
+          "discordant_counts_agree": true,
+          "judge": "Qwen3-VL",
+          "table_12_row_found": true
+        },
+        {
+          "corpus": "EPIC-KITCHENS-100",
+          "discordant_counts_agree": true,
+          "judge": "gemini-2.5-flash",
+          "table_12_row_found": true
+        },
+        {
+          "corpus": "EPIC-KITCHENS-100",
+          "discordant_counts_agree": true,
+          "judge": "Qwen3-VL",
+          "table_12_row_found": true
+        },
+        {
+          "corpus": "Ego4D",
+          "discordant_counts_agree": true,
+          "judge": "gemini-2.5-flash",
+          "table_12_row_found": true
+        },
+        {
+          "corpus": "Ego4D",
+          "discordant_counts_agree": true,
+          "judge": "Qwen3-VL",
+          "table_12_row_found": true
+        }
+      ],
+      "table_14_rows": 6
+    }
+  },
+  "schema": "vernier-paper-read-coverage/1",
+  "summary": {
+    "defects_a_program_can_decide": 20,
+    "defects_listed": 28,
+    "defects_that_need_a_person": [
+      "L2",
+      "L5",
+      "L8",
+      "L14",
+      "L21",
+      "L23",
+      "L25",
+      "L26"
+    ],
+    "measurements_are_of_the_candidate_record": true,
+    "pages": 25,
+    "pages_read_at_reading_size_by_a_person": 0,
+    "pages_read_at_reading_size_by_a_program": 25,
+    "pages_with_no_read_at_reading_size": [],
+    "reads_by_a_person": 0
+  }
+}

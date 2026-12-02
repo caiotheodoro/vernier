@@ -6,7 +6,10 @@ steps that rebuild `docs/PAPER-RC.{json,md}` on a later head. Decision entry: D1
 record described the paper before D158) and 4 (the paper line "an independent open-weights
 judge") are what this answers.
 
-No number in this file is a result. Two reads are recorded. Down to the runbook, the file is
+No number in this file is a result. `docs/PAPER-READ-COVERAGE.md` (generated) says which page
+of the present candidate has been read at reading size by which read, that every reader so far
+is a program, and which of the defects listed here a program can decide. Four reads are recorded;
+the third and fourth have their own sections at the end. Down to the runbook, the file is
 the first read (D163): its page numbers are PDF pages of the candidate `d90dbcc`, which
 `docs/PAPER-RC.md` recorded then, and its line numbers are of `paper/vernier.tex` at that
 candidate. The last section is the second read (D175), of the candidate `2995d29` that
@@ -330,3 +333,82 @@ The record is current while nothing under `paper/` other than
 `paper/generated/provenance.tex`, and none of `MEASUREMENT_CARD.json`, `CITATION.cff` and
 `.zenodo.json`, changes. Cases A and B above apply to the next integration with `71bfbc1` in
 place of `2995d29`.
+
+## Fourth read (D178): the thirteen pages of `71bfbc1` not yet read at reading size
+
+The ninth-wave verifier's nonblocking item 3: the third read took twelve pages of twenty-five,
+pages 19, 20, 24 and 25 had no read at reading size, and L1 to L21 were open. The candidate is
+the third read's, `71bfbc16076de8178504842b98839aaed421694f`; page numbers are its PDF pages.
+
+### What was read, and how
+
+1. The candidate was rebuilt in a scratch worktree at `71bfbc1` (`make paper-source`). The
+   PDF's SHA-256 is the `pdf.sha256` of `docs/PAPER-RC.json`.
+2. Pages 1 to 5, 17 to 22, 24 and 25 were drawn at 110 dpi (`pdftoppm -r 110 -png`) and each
+   was looked at alone at full size and read as printed, beside its `pdftotext -layout` text.
+   These are the thirteen pages the third read left to the second, which had seen 1 to 5, 17
+   to 21, 24 and 25 reduced. Pages 6 to 16 and 23 were not read again.
+3. On the pages read, the reader did the arithmetic of the printed cells: every net and every
+   p of Table 12 from its two counts; the per-corpus rows of Table 12 against the off-diagonal
+   cells of Table 14; the row sums of Table 14; the ternary and one-against-two counts of
+   Table 1 against Table 14's cells; the gold shares of Table 16 from its two variances and its
+   caption's ranges; the frame totals of Table 17's caption against clusters times mean size;
+   the intervals of Table 15 against the "printed" column of Table 13; the sentences of page 5
+   against Table 12. All agree to the precision printed.
+4. `scripts/paper_read_coverage.py --measure` then did by program what a program can: the
+   comparisons of Tables 12 and 14, every reference's "(Cited on p.)" note against the pages
+   that cite it, the running header against the headings on each page, how full each page is,
+   and where each float sits. `docs/PAPER-READ-COVERAGE.md` prints the outcomes.
+
+What it was not: a person's read. The reader is a program of the kind that wrote most of the
+text. With the third read, every page of this candidate has a program's read at reading size
+and no page has a person's.
+
+### Found and corrected
+
+Nothing. No file under `paper/` was edited for this read.
+
+### The earlier lists, on the pages read
+
+L3: pages 3 and 4 (page 3 holds the end of §1, §2 and the start of §3 under "2 Related work";
+page 4 is mostly §3 under §4's heading). L6: page 16 is 0.85 full by the measure, 17 0.83,
+18 0.73, 19 0.45, 25 0.55. L7: still there (Table 15 against Table 16, page 21). L8: page 22.
+L10: page 17. L15: pages 20 and 21. L11 is half gone: none of `docs/WRITEUP.md`,
+`docs/blog-vernier.md` and `space/README.md` says "independent judge" now (D174); the writeup
+and the blog still say "a year apart".
+
+### Found and left, new
+
+| # | Page | Where | What | Why left |
+|---|---|---|---|---|
+| L22 | 21 | Table 15 caption, Table 16 arm label | "N ≈ 140 unlabelled frames per corpus" and "open (N ≈ 140)" stand beside Table 16's own N column, which prints 137, 140 and 170 (Ego4D). | The label is generated and the caption typed to match it; changing the generator moves a hashed file. |
+| L23 | 19 | Table 12 | p is printed to three decimals except where that would lose it (0.0039, 0.0078), so the column is ragged; a net of nought prints as "+0.0". | Generated; cosmetic. |
+| L24 | 20 | Table 13 caption | "on 200,000 independent redraws at the gold and unlabelled sizes held" is hard to parse; §8 uses the same phrase. | Rewording a caption that states the simulation's design is the author's. |
+| L25 | 17 | Table 10 | Thresholds are set "≥1 pp" in one row and "≥ 2", "≥ 5 pp" in others; "0.860 vs 0.887" has no stop where the text writes "vs.". | Generated; cosmetic. |
+| L26 | 21 | Appendix G, first line | `scripts/export_paper_tables.py` is broken at its dot across two lines. | As L8. |
+| L27 | 1 | abstract | "the count of over-call frames whose reversal would undo each is 1 on ≥1 hand and 1 on manipulation": two generated counts in a sentence that is hard to follow at first reading. | As L1: the counts are macros a test holds; the abstract is the author's to word. |
+| L28 | 4, 7 | Figure 1 | First referred to on page 4 (the opening of §4) and set on page 7. The first read's reason for leaving L4, that each float is within a page of its first reference, does not hold for it. | Float placement, as L4. |
+
+Also seen and not listed as defects: reference 15 prints "Ego4d" and reference 19 "inter-prompt"
+after a question mark (the bibliography style lowercases titles); "Feng et al. [12] estimates"
+on page 3 where the next such sentence has a plural verb; Table 11's last row lists what was
+added outside the registration and does not name the jackknife intervals of §6, which the text
+of §6 itself calls post hoc.
+
+## A read by a person
+
+None is recorded. When an author reads the candidate:
+
+1. Read the PDF whose SHA-256 is `pdf.sha256` in `docs/PAPER-RC.json`.
+2. Write a decision entry, in the first person or naming the reader, that contains the
+   reader's name, that SHA-256 in full, the pages read and what was found.
+3. Add to `reads_by_a_person` in `docs/PAPER-READ-LEDGER.json` an object with `name`, `date`,
+   `pdf_sha256`, `pages`, `decision_entry` and `statement`, and to `reads` a read with
+   `"reader_kind": "person"`, the same entry and SHA-256, and the page text digests of the
+   pages read (from `docs/PAPER-RC.json`, `inspection.pages[].text_sha256`).
+4. `make paper-read-coverage`, commit.
+
+`make check-paper-read-coverage` refuses a person's read without that attestation and an
+attestation whose entry does not hold the name and the SHA-256. It cannot tell who typed the
+entry; the commit's author and the repository's history are what stand behind it. No agent
+working on this repository adds one.
