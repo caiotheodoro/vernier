@@ -1,5 +1,5 @@
 {
- "built_from_commit": "f1f9109c48bb523d051c794831dc1af97869e95b",
+ "built_from_commit": "1cc4a30ecc435536a79ef409558fabc9e3f43b3c",
  "commits": [
   {
    "add": [
@@ -18,7 +18,7 @@
     "results/margin_exploratory.json",
     "results/wave4_analysis.json"
    ],
-   "commit_message": "republish from f1f9109c48bb (docs/HF-PUBLISH-PLAN.md)",
+   "commit_message": "republish from 1cc4a30ecc43 (docs/HF-PUBLISH-PLAN.md)",
    "delete": [],
    "parent_commit": "31f3fc5d3566a224bbb0f37a98ec9a10af7ba400",
    "repo_id": "caiotheodoro/vernier",
@@ -28,13 +28,13 @@
   },
   {
    "add": [
-    "assets/index-CPc1BChw.js",
+    "assets/index-BpZbnZUa.js",
     "data/posthoc_caveats.json",
     "README.md",
     "data/stats.json",
     "index.html"
    ],
-   "commit_message": "republish from f1f9109c48bb (docs/HF-PUBLISH-PLAN.md)",
+   "commit_message": "republish from 1cc4a30ecc43 (docs/HF-PUBLISH-PLAN.md)",
    "delete": [
     "assets/index-C-P85JSu.js",
     "assets/index-CxvEzmUg.js",
@@ -48,8 +48,8 @@
   }
  ],
  "credential_present": false,
- "observed_at": "2026-12-02T10:48:31Z",
- "package_digest": "sha256:d7bcca27c785f5a2aa45a34db98c8bb206c2f9f3aa9fd44db8b483f9f7da925d",
+ "observed_at": "2026-12-02T13:03:11Z",
+ "package_digest": "sha256:39f5f87414811436a11839180991e3f6191c451b70d26c3b96e613b0a22f8954",
  "repo_card_digest": "sha256:d36c0ac5d583d26499b9632da89097898356569e30217c9b1e341b026783fe6b",
  "schema": 2,
  "space_build": {
@@ -450,7 +450,7 @@
   "space": {
    "actions": {
     "add": [
-     "assets/index-CPc1BChw.js",
+     "assets/index-BpZbnZUa.js",
      "data/posthoc_caveats.json"
     ],
     "delete": [
@@ -543,14 +543,14 @@
    "repo_type": "space",
    "staged": {
     "README.md": {
-     "git_oid": "684a2c94d85ae9f10239b5c99a2beead6aff3b5b",
-     "sha256": "276b342c8e6500561dfe86e34f0a0c5cf296ab566fa0e38ecb380393dc2a621a",
-     "size": 2841
+     "git_oid": "c5e0855b4d62a18f76eba62edd5da42bdf0e9501",
+     "sha256": "f541b1e61826cf0f1d6272127f0800d2d4a23a4b62a2de54319d6ce72a191873",
+     "size": 2850
     },
-    "assets/index-CPc1BChw.js": {
-     "git_oid": "d2ea056a906c737954b71611a348b22bb7ac6dea",
-     "sha256": "7859b73f31c61ffd806c8ef2527e8d1a286c008c2564bc1ece42dadf9224bf0a",
-     "size": 591897
+    "assets/index-BpZbnZUa.js": {
+     "git_oid": "5b4555db4907b0399c2eac045cc1418aa105d532",
+     "sha256": "cfd84b5874f519b5defd8a4da500ce1fca8650424e3e8016ac719da91a8b8f41",
+     "size": 591893
     },
     "assets/index-DC8o_Aew.css": {
      "git_oid": "d4328aa34349e92b7667237fda3bd717888883ef",
@@ -573,8 +573,8 @@
      "size": 3019
     },
     "data/stats.json": {
-     "git_oid": "d6f82607fd9dde11bc7724f0fa05363d6b242959",
-     "sha256": "56a2f91d6cd1a428f6e2ac546ac6bdfc0ba5a19f722d63519dedcb6ecd5b9ab3",
+     "git_oid": "6bd539d6230ba56c3c79c8b8d87b82b5e1a53bf1",
+     "sha256": "113409694eff4974020f9bfd88ab168912d904116439d6a928cc128cf1e8ce52",
      "size": 41772
     },
     "fonts/GeistMono-Regular.woff2": {
@@ -583,8 +583,8 @@
      "size": 50356
     },
     "index.html": {
-     "git_oid": "533f75a078df491eb24ca196c3a203310683915e",
-     "sha256": "351e84d0b644a1e2adee6eb6422077065dcba94185aba840540452dbfe77f200",
+     "git_oid": "6876827e8f36645fd770e0cae17391c97cabd441",
+     "sha256": "ae0c7ee37a911cab288b35c4be44e4d1968a980e2b26ec720261f8f4a0901f7f",
      "size": 959
     }
    },
