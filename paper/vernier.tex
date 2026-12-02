@@ -383,7 +383,18 @@ judges erred independently given the rater's label and the corpus, \vernierDepMa
 shared manipulation over-call frames would be expected (exact one-sided
 $p = \vernierDepManipP{}$ for at least the \vernierDepManipShared{} observed); on $\geq$1 hand
 the same test does not reject independence (\vernierDepHandExpected{} expected,
-$p = \vernierDepHandP{}$), which at these counts is weak evidence of anything. The correlation
+$p = \vernierDepHandP{}$), which at these counts is weak evidence of anything. Neither verdict is
+secure. The $p$-values are raw and the file holds \vernierDepNTests{} such tests: under Holm's
+correction over all of them the manipulation over-call test no longer rejects
+($p = \vernierDepManipHolmP{}$), and the \vernierDepHolmSurvivors{} that still do are those that
+also count the shared under-calls. The $\geq$1 hand count is \vernierDepHandShort{} shared frame
+short of rejecting and the manipulation count \vernierDepManipSlack{} above not rejecting, and
+the exact 95\% intervals for the odds ratio between the two judges' over-calls,
+$[\vernierDepHandOrLo{}, \vernierDepHandOrHi{}]$ on $\geq$1 hand and
+$[\vernierDepManipOrLo{}, \vernierDepManipOrHi{}]$ on manipulation, overlap: the
+data do not show the two tasks to differ in dependence. With the rater's review label in place
+of the primary one wherever a review exists, the manipulation test gives
+$p = \vernierDepManipReviewP{}$. The correlation
 of the two judges' manipulation error indicators over all labelled frames, the statistic of the
 registered judge-error-dependence unit, is $\phi = \vernierDepManipPhi{}$. A frame that both
 judges call positive against the rater is a common judge error or a rater error, and these data
@@ -521,7 +532,13 @@ $+6.62$\,pp to $-1.32$\,pp with a 95\% iid interval of $[-10.78, +8.14]$ (open j
 $[-11.68, +9.65]$). Although the point estimate flips sign, the interval comfortably covers both
 zero and the published $+6.62$\,pp. An underpowered interval containing the null neither confirms
 nor refutes the published margin. On $\geq$1 hand, the vendor-arm margin moves from $+6.05$\,pp to
-$+4.71$\,pp ($[-2.31, +11.74]$), likewise unresolved.
+$+4.71$\,pp ($[-2.31, +11.74]$), likewise unresolved. The vendor-arm and open-judge figures are
+not two estimates of a margin. Both are rectified on the same gold frames against the same
+rater, and through those frames their sampling errors correlate at \vernierDepPpiMarginCorrMin{}
+to \vernierDepPpiMarginCorrMax{} over the \vernierDepPpiNMargins{} margins and
+\vernierDepPpiPrevCorrMin{} to \vernierDepPpiPrevCorrMax{} over the \vernierDepPpiNPrev{}
+single-corpus prevalences (post hoc, \path{data/judge_error_dependence_posthoc.json}); that the
+two agree is partly the gold sample agreeing with itself.
 
 \paragraph{The intervals are large-sample intervals on small gold samples.}
 Every interval above is the estimate plus or minus a normal critical value times a standard
@@ -844,8 +861,8 @@ inexpensive steps: (1) publish a cluster-aware confidence interval alongside eve
 error (over-calling vs.\ under-calling) rather than only aggregate accuracy; (3) ship stable
 frame-to-worker and frame-to-site identifiers in evaluation releases so external auditors can
 verify sampling frames and run Cluster-Robust PPI++ \citep{broska2026crppi}; and (4) version the
-exact prompt and model snapshot used to produce the published table. Re-running an independent
-open-weights judge costs roughly \$9 per 10{,}000 frames on commodity GPU capacity and requires no
+exact prompt and model snapshot used to produce the published table. Re-running an open-weights
+judge that the vendor does not operate costs roughly \$9 per 10{,}000 frames on commodity GPU capacity and requires no
 proprietary API.
 
 \paragraph{Ethics, frame withdrawal, and vendor notice.}

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 import sys
 from datetime import UTC, datetime
@@ -12,6 +13,7 @@ from typing import Any
 
 import pytest
 from scipy.stats import fisher_exact, hypergeom
+from scipy.stats.contingency import odds_ratio
 
 _ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_ROOT / "scripts"))
@@ -37,6 +39,7 @@ def test_committed_artifact_is_what_the_script_writes(payload: dict[str, Any]) -
     assert _ARTIFACT.read_text() == jed.render(payload)
     assert payload["status"] == "post_hoc"
     assert payload["decision"] == "D158"
+    assert payload["audit"]["decision"] == "D162" and payload["audit"]["status"] == "post_hoc"
     assert "not a registered outcome" in payload["registered_quantity"]
 
 
@@ -201,9 +204,11 @@ def test_the_script_writes_no_label_and_reads_no_random_number() -> None:
 
 def test_the_paper_no_longer_calls_the_open_judge_independent() -> None:
     prose = re.sub(r"\s+", " ", _PAPER.read_text())
-    # The recommendation that a buyer re-run "an independent open-weights judge" is about who
-    # runs it, and stays; these are the result sentences that offered the second judge as
-    # independent evidence.
+    # The result sentences that offered the second judge as independent evidence (D158), and
+    # the recommendation that a buyer re-run "an independent open-weights judge" (D162): that
+    # one was about who runs the judge, and now says so in those words.
+    assert "judge that the vendor does not operate" in prose
+    assert not re.search(r"independent[^.]{0,40}\bjudge", prose)
     for phrase in (
         "independent open judge",
         "Our independent open-weights judge",
@@ -236,3 +241,222 @@ def test_the_papers_wording_matches_the_artifact(payload: dict[str, Any]) -> Non
     key = "overcalls_given_rater_negative_and_corpus"
     assert hand["stratified_by_corpus"][key]["p_one_sided_at_least_observed"] >= payload["alpha"]
     assert manip["stratified_by_corpus"][key]["p_one_sided_at_least_observed"] < payload["alpha"]
+
+
+# ── D162: the hostile reading of the blocks above ────────────────────────────────────────────
+
+_QUOTED = "overcalls_given_rater_negative_and_corpus"
+_D158_KEYS = (
+    "decision", "status", "registered_quantity", "alpha", "multiplicity", "tests", "truth", "judges",
+    "n_gold_pool", "n_primary", "judge_judge_agreement", "error_dependence", "exact_tests_one_sided_p",
+    "summary",
+)
+
+
+def test_the_audit_is_one_added_block_and_d158s_fields_keep_their_names(payload: dict[str, Any]) -> None:
+    assert tuple(payload) == (*_D158_KEYS, "audit")
+    assert payload["multiplicity"] == "none applied; every p-value is raw"
+    assert set(payload["audit"]["multiplicity"]["holm_p"]) == set(payload["exact_tests_one_sided_p"])
+
+
+def test_holm_and_bonferroni_are_the_textbook_procedures() -> None:
+    tails = {"a": Fraction(1, 100), "b": Fraction(4, 100), "c": Fraction(3, 100), "d": Fraction(1, 2)}
+    got = jed.multiplicity_block(tails, Fraction(1, 20))
+    assert got["bonferroni_p"] == {"a": 0.04, "b": 0.16, "c": 0.12, "d": 1.0}
+    # Step-down: 4*0.01, then max(0.04, 3*0.03), then max(0.09, 2*0.04), then max(0.09, 0.5).
+    assert got["holm_p"] == {"a": 0.04, "c": 0.09, "b": 0.09, "d": 0.5}
+    assert got["below_alpha_after_holm"] == ["a"]
+    assert got["below_alpha_raw_and_not_after_holm"] == ["b", "c"]
+
+
+def test_holm_on_the_artifact_is_monotone_and_never_below_raw(payload: dict[str, Any]) -> None:
+    raw, block = payload["exact_tests_one_sided_p"], payload["audit"]["multiplicity"]
+    order = sorted(raw, key=lambda k: raw[k])
+    holm = [block["holm_p"][k] for k in order]
+    assert holm == sorted(holm)
+    for k in raw:
+        assert raw[k] <= block["holm_p"][k] <= block["bonferroni_p"][k] <= 1.0
+        assert block["bonferroni_p"][k] == pytest.approx(min(1.0, 8 * raw[k]), rel=1e-9)
+    assert block["holm_p"][order[0]] == pytest.approx(8 * raw[order[0]], rel=1e-9)
+    summary = payload["audit"]["summary"]
+    assert summary["quoted_manipulation_test_holm_p"] == block["holm_p"][f"manipulation.{_QUOTED}"]
+    assert summary["n_tests_below_alpha_after_holm"] == len(block["below_alpha_after_holm"])
+
+
+def test_fragility_threshold_is_the_hypergeometric_critical_value() -> None:
+    for cells in ((4, 5, 2, 13), (6, 4, 4, 19), (1, 6, 5, 20)):
+        both, a_only, b_only = cells[:3]
+        n, a, b = sum(cells), both + a_only, both + b_only
+        got = jed.fragility_block([cells], Fraction(1, 20))
+        k = got["smallest_shared_count_that_rejects"]
+        assert float(hypergeom.sf(k - 1, n, a, b)) < 0.05 <= float(hypergeom.sf(k - 2, n, a, b))
+        assert got["rejects"] is (both >= k)
+        assert got["shared_frames_from_the_other_verdict"] == (both - k + 1 if both >= k else k - both)
+        assert got["smallest_p_attainable"] == pytest.approx(float(hypergeom.sf(min(a, b) - 1, n, a, b)), rel=1e-9)
+        assert got["p_with_one_more_shared_frame"] == pytest.approx(float(hypergeom.sf(both, n, a, b)), rel=1e-9)
+    # No count rejects when the margins leave no room.
+    assert jed.fragility_block([(1, 0, 0, 1)], Fraction(1, 20))["smallest_shared_count_that_rejects"] is None
+
+
+def test_fragility_on_the_artifact_agrees_with_the_reported_p_values(payload: dict[str, Any]) -> None:
+    for name, block in payload["audit"]["fragility"].items():
+        assert block["rejects"] is (payload["exact_tests_one_sided_p"][name] < payload["alpha"])
+        assert block["shared_frames_from_the_other_verdict"] >= 1
+        if block["rejects"]:
+            assert block["p_with_one_fewer_shared_frame"] is not None
+        else:
+            assert block["shared_observed"] < block["smallest_shared_count_that_rejects"]
+
+
+def test_odds_ratio_interval_is_the_exact_conditional_interval() -> None:
+    for cells in ((4, 5, 2, 13), (6, 4, 4, 19), (2, 2, 1, 116), (3, 1, 7, 9)):
+        both, a_only, b_only, neither = cells
+        got = jed.odds_ratio_block([cells])
+        want = odds_ratio([[both, a_only], [b_only, neither]], kind="conditional").confidence_interval(0.95)
+        assert got["ci95"]["lo"] == pytest.approx(float(want.low), rel=1e-6)
+        assert got["ci95"]["hi"] == pytest.approx(float(want.high), rel=1e-6)
+        assert got["sample_odds_ratio"] == pytest.approx(both * neither / (a_only * b_only))
+    # No shared frame: the lower limit is zero. Every possible frame shared: no upper limit.
+    assert jed.odds_ratio_block([(0, 3, 2, 10)])["ci95"]["lo"] == 0.0
+    top = jed.odds_ratio_block([(2, 0, 3, 10)])
+    assert top["ci95"]["hi"] is None and top["sample_odds_ratio"] is None
+
+
+def test_stratified_odds_ratio_limits_put_the_stated_mass_in_each_tail() -> None:
+    strata = [(1, 2, 1, 5), (2, 1, 1, 3), (1, 2, 1, 6)]
+    got = jed.odds_ratio_block(strata)
+    weights = jed._conditional_weights(strata)
+    observed = sum(c[0] for c in strata)
+
+    def upper_tail(psi: float, at_least: int) -> float:
+        total = sum(w * psi**s for s, w in weights.items())
+        return sum(w * psi**s for s, w in weights.items() if s >= at_least) / total
+
+    assert upper_tail(got["ci95"]["lo"], observed) == pytest.approx(0.025, rel=1e-6)
+    assert 1 - upper_tail(got["ci95"]["hi"], observed + 1) == pytest.approx(0.025, rel=1e-6)
+    # One stratum's weights are the central hypergeometric counts.
+    assert jed._conditional_weights([(4, 5, 2, 13)]) == {
+        k: v * math.comb(24, 6) for k, v in jed._hypergeom_pmf(24, 9, 6).items()
+    }
+
+
+def test_review_label_sensitivity_reruns_the_tests_on_the_substituted_labels(payload: dict[str, Any]) -> None:
+    _, labelled, review = jed.load()
+    block = payload["audit"]["review_label_sensitivity"]
+    assert block["n_frames_with_a_review_label"] == len(review)
+    # With no review label the block is the file's own tests.
+    same = jed.review_label_sensitivity(labelled, {}, Fraction(1, 20))
+    for name, value in payload["exact_tests_one_sided_p"].items():
+        assert same["tests"][name]["p_one_sided_at_least_observed"] == value
+    # A reversal removes a shared over-call: the manipulation count falls by the reversals D158 reports.
+    manip = payload["error_dependence"]["manipulation"]
+    reversed_shared = manip["review_by_overcall_cell"]["both_judges"]["reversed_by_review"]
+    key = "manipulation.overcalls_given_rater_negative"
+    assert block["tests"][key]["shared_observed"] == manip["overcall_frames"]["shared"] - reversed_shared
+
+
+def test_ppi_arms_are_recomputed_not_restated(payload: dict[str, Any]) -> None:
+    """Each arm's value and standard error equals what `vernier.estimation.ppi` gives on the same
+    frames, and the correlation is the plain covariance formula in floating point."""
+    import numpy as np
+
+    pool, labelled, _ = jed.load()
+    block = payload["audit"]["ppi_arm_dependence"]
+    margins = json.loads((_ROOT / "data" / "margin_exploratory.json").read_text())
+    for corpus in ("egocentric-10k", "epic-kitchens-100", "ego4d"):
+        gold = [f for f in labelled if f["corpus"] == corpus]
+        rest = [f for f in pool if f["corpus"] == corpus and not f.get("r")]
+        for task, mtask in (("hand_ge1", "hand_count"), ("manipulation", "manipulation")):
+            cell = block["prevalence"][corpus][task]
+            committed = margins["vendor_full_arm"]["prevalence"][corpus][mtask]
+            assert cell["vendor_arm"]["value"] == pytest.approx(committed["value"], abs=1e-9)
+            assert cell["n_gold_shared"] == committed["n_gold"] == len(gold)
+            assert cell["vendor_arm"]["n_unlabelled"] == committed["n_unlabelled"]
+            assert cell["open_arm"]["n_unlabelled"] == len(rest)
+            y = np.array([float(jed._binary(task, f["r"])) for f in gold])
+            residual = {}
+            for arm, key in (("vendor_arm", "g"), ("open_arm", "q")):
+                f = np.array([float(jed._binary(task, x[key])) for x in gold])
+                residual[arm] = y - cell[arm]["lambda"] * f
+            cov = float(np.cov(residual["vendor_arm"], residual["open_arm"], ddof=1)[0, 1]) / len(gold)
+            want = cov / (cell["vendor_arm"]["se"] * cell["open_arm"]["se"])
+            assert cell["correlation_of_the_two_estimates"] == pytest.approx(want, rel=1e-6)
+            assert 0.0 < cell["correlation_of_the_two_estimates"] < 1.0
+            # Positive covariance: the difference of the arms is tighter than independence says.
+            assert cell["se_of_vendor_minus_open_pp"] < cell["se_of_vendor_minus_open_if_independent_pp"]
+    for name, per_task in block["margins"].items():
+        for task, mtask in (("hand_ge1", "hand_count"), ("manipulation", "manipulation")):
+            cell = per_task[task]
+            assert cell["vendor_arm_margin_pp"] == pytest.approx(
+                margins["vendor_full_arm"]["comparisons"][name][mtask]["corrected_margin_pp"], abs=1e-7
+            )
+            assert cell["open_arm_margin_pp"] == pytest.approx(
+                margins["comparisons"][name][mtask]["corrected_margin_pp"], abs=1e-7
+            )
+    summary = block["summary"]
+    assert summary["n_prevalence_cells"] == 6 and summary["n_margins"] == 4
+
+
+def test_ppi_arm_matches_the_estimator_on_a_small_example() -> None:
+    """`_ppi_arm` against the unit the paper's intervals come from."""
+    from vernier.estimation.ppi import _Z, ppi_estimate
+
+    at = datetime(2026, 9, 1, tzinfo=UTC)
+    truth = [1, 1, 0, 1, 0, 1, 1, 0, 1, 1]
+    judge_gold = [1, 1, 1, 1, 0, 1, 0, 0, 1, 1]
+    judge_rest = [1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1]
+    gold = [
+        make_human_label(frame_id=f"g{i}", hands_visible=2, manipulation=bool(v), labelled_at=at)
+        for i, v in enumerate(truth)
+    ]
+    judged = [
+        make_judge_response(frame_id=f"g{i}", judge="j", hands_visible=2, manipulation=bool(v))
+        for i, v in enumerate(judge_gold)
+    ] + [
+        make_judge_response(frame_id=f"u{i}", judge="j", hands_visible=2, manipulation=bool(v))
+        for i, v in enumerate(judge_rest)
+    ]
+    want = ppi_estimate(gold, judged, cluster_by=None, why_not_clustered="test")
+    got = jed._ppi_arm(
+        [Fraction(v) for v in truth], [Fraction(v) for v in judge_gold], [Fraction(v) for v in judge_rest]
+    )
+    assert float(got["value"]) == pytest.approx(want.value, rel=1e-12)
+    assert math.sqrt(float(got["variance"])) == pytest.approx((want.ci.hi - want.ci.lo) / (2 * _Z), rel=1e-10)
+
+
+def test_the_papers_d162_sentences_hold_for_the_committed_counts(payload: dict[str, Any]) -> None:
+    prose = re.sub(r"\s+", " ", _PAPER.read_text())
+    audit, summary = payload["audit"], payload["audit"]["summary"]
+    # "under Holm's correction ... the manipulation over-call test no longer rejects"
+    assert "the manipulation over-call test no longer rejects" in prose
+    assert summary["quoted_manipulation_test_below_alpha_after_holm"] is False
+    # "the N that still do are those that also count the shared under-calls"
+    survivors = audit["multiplicity"]["below_alpha_after_holm"]
+    assert survivors and all(k.startswith("manipulation.errors_given_rater_label") for k in survivors)
+    # "\vernierDepHandShort{} shared frame short ... \vernierDepManipSlack{} above": singular.
+    assert summary["quoted_hand_test_shared_frames_short_of_rejecting"] == 1
+    assert summary["quoted_manipulation_test_shared_frames_above_not_rejecting"] == 1
+    # "overlap: the data do not show the two tasks to differ in dependence"
+    assert audit["overcall_odds_ratio"]["task_intervals_overlap"]["corpus_stratified_intervals_overlap"] is True
+    assert summary["tasks_differ_in_overcall_dependence"] is False
+    assert "do not show the two tasks to differ in dependence" in prose
+    # The review-label p-value is printed without a verdict; the paragraph's "Neither verdict is
+    # secure" must not be read as "the review labels overturn it" if they do not.
+    assert summary["quoted_manipulation_test_below_alpha_under_review_labels"] is True
+    assert "not two estimates of a margin" in prose
+    assert "partly the gold sample agreeing with itself" in prose
+    r = audit["ppi_arm_dependence"]["summary"]
+    assert 0.0 < r["margin_correlation_min"] <= r["margin_correlation_max"] < 1.0
+
+
+def test_independent_judge_does_not_spread_in_the_documents_left_to_the_owner() -> None:
+    """D158 and D161 leave "independent judge" in these four files to the owner: there it names
+    who ran the judge on a fresh draw, not a second sample of the gold frames. Until the owner
+    rewrites them the count may fall and may not rise, and no other public page may gain one."""
+    pattern = re.compile(r"independent(?: open)?(?:-weights)? judge", re.IGNORECASE)
+    ceiling = {"docs/WRITEUP.md": 2, "docs/blog-vernier.md": 2, "space/README.md": 1, ".zenodo.json": 1}
+    for name, most in ceiling.items():
+        assert len(pattern.findall((_ROOT / name).read_text())) <= most, name
+    for name in ("README.md", "CITATION.cff", "llms.txt", "docs/DATASET_CARD.md", "docs/EVALS_CARD.md",
+                 "docs/MODEL_CARD.md", "paper/vernier.tex"):
+        assert not pattern.search(re.sub(r"\s+", " ", (_ROOT / name).read_text())), name

@@ -136,6 +136,9 @@ _TIP = "primary.mcnemar_min_overcall_reversals_to_lose_alpha"
 _DEP = "data/judge_error_dependence_posthoc.json"
 _DEP_H, _DEP_M = "error_dependence.hand_ge1", "error_dependence.manipulation"
 _DEP_TEST = "stratified_by_corpus.overcalls_given_rater_negative_and_corpus"
+_DEP_TEST_NAME = "overcalls_given_rater_negative_and_corpus"
+_DEP_OR = "audit.overcall_odds_ratio"
+_DEP_ARMS = "audit.ppi_arm_dependence.summary"
 _COV = "data/ppi_coverage_posthoc.json"
 _CV_THREE = "summary.d113_three_populations"
 _CV_EXACT = "gold_only_exact.comparisons.egocentric-10k_minus_ego4d"
@@ -420,6 +423,23 @@ _MACRO_PINS: tuple[tuple[str, str, str, str], ...] = (
     ("DepPoolN", _DEP, "n_gold_pool", "raw_int"),
     ("DepAcOneHand", _DEP, "judge_judge_agreement.gold_pools.hand_ge1.ac1", "ratio3"),
     ("DepAcOneManip", _DEP, "judge_judge_agreement.gold_pools.manipulation.ac1", "ratio3"),
+    # D162: the hostile reading of D158's file, in its `audit` block.
+    ("DepNTests", _DEP, "summary.n_exact_tests", "raw_int"),
+    ("DepManipHolmP", _DEP, "audit.summary.quoted_manipulation_test_holm_p", "ratio3"),
+    ("DepHolmSurvivors", _DEP, "audit.summary.n_tests_below_alpha_after_holm", "raw_int"),
+    ("DepHandShort", _DEP, "audit.summary.quoted_hand_test_shared_frames_short_of_rejecting", "raw_int"),
+    ("DepManipSlack", _DEP, "audit.summary.quoted_manipulation_test_shared_frames_above_not_rejecting", "raw_int"),
+    ("DepHandOrLo", _DEP, f"{_DEP_OR}.hand_ge1.{_DEP_TEST_NAME}.ci95.lo", "ratio2"),
+    ("DepHandOrHi", _DEP, f"{_DEP_OR}.hand_ge1.{_DEP_TEST_NAME}.ci95.hi", "pp1"),
+    ("DepManipOrLo", _DEP, f"{_DEP_OR}.manipulation.{_DEP_TEST_NAME}.ci95.lo", "ratio2"),
+    ("DepManipOrHi", _DEP, f"{_DEP_OR}.manipulation.{_DEP_TEST_NAME}.ci95.hi", "pp1"),
+    ("DepManipReviewP", _DEP, "audit.summary.quoted_manipulation_test_p_under_review_labels", "ratio3"),
+    ("DepPpiPrevCorrMin", _DEP, f"{_DEP_ARMS}.prevalence_correlation_min", "ratio2"),
+    ("DepPpiPrevCorrMax", _DEP, f"{_DEP_ARMS}.prevalence_correlation_max", "ratio2"),
+    ("DepPpiMarginCorrMin", _DEP, f"{_DEP_ARMS}.margin_correlation_min", "ratio2"),
+    ("DepPpiMarginCorrMax", _DEP, f"{_DEP_ARMS}.margin_correlation_max", "ratio2"),
+    ("DepPpiNPrev", _DEP, f"{_DEP_ARMS}.n_prevalence_cells", "raw_int"),
+    ("DepPpiNMargins", _DEP, f"{_DEP_ARMS}.n_margins", "raw_int"),
     # D113: simulated coverage of the nominal 95% PPI++ intervals, from its own artifact. Since
     # D119 the unqualified figures are over four populations; `...Three` are D113's three.
     ("CovReplicates", _COV, "replicates", "int_tex"),
