@@ -1,0 +1,341 @@
+{
+ "schema": "vernier.ppi_surface_independence/1/observation",
+ "observed_at": "2026-12-02T07:46:38Z",
+ "written_by": {
+  "script": "scripts/ppi_surface_independence_audit.py",
+  "sha256_with_decision_numbers_normalised": "01e30c3efd00848507a6debfec05501acd261e055e27d860270fdd4cb5b5260b"
+ },
+ "committed_report_written_by": {
+  "script": "scripts/ppi_surface_independence_audit.py",
+  "sha256_with_decision_numbers_normalised": "01e30c3efd00848507a6debfec05501acd261e055e27d860270fdd4cb5b5260b"
+ },
+ "environment": {
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "python": "3.11.18",
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "logical_cpus": 4,
+  "flags_of_interest": {
+   "sse4_2": true,
+   "avx": true,
+   "avx2": true,
+   "fma": true,
+   "avx512f": true,
+   "avx512bw": true,
+   "avx512vl": true
+  },
+  "distributions": {
+   "numpy": "2.4.3",
+   "scipy": "1.17.1"
+  },
+  "github_actions": true,
+  "github_run_id": "46835168854",
+  "github_sha": "8efffe8d6c0f295a6545a05c6737d355515ca1bf"
+ },
+ "static": {
+  "calls_on_the_simulated_path_by_class": {
+   "ieee": [
+    "ppi_coverage_posthoc.py:ppi_from_counts:np.sqrt",
+    "ppi_coverage_profile_posthoc.py:_coverage_row:math.sqrt",
+    "ppi_coverage_surface_posthoc.py:_check_against_d133:math.sqrt",
+    "ppi_coverage_surface_posthoc.py:_rater_error:np.sqrt",
+    "ppi_coverage_surface_posthoc.py:_shifted_row:np.median",
+    "ppi_coverage_surface_posthoc.py:_surface_summary:math.sqrt",
+    "ppi_coverage_surface_posthoc.py:_two_row_surface:np.sqrt",
+    "ppi_coverage_surface_posthoc.py:flip_rate_from_discordance:math.sqrt"
+   ],
+   "counted": [
+    "ppi_coverage_posthoc.py:coverage_at:np.mean",
+    "ppi_coverage_profile_posthoc.py:_coverage_row:np.mean"
+   ],
+   "input": [
+    "ppi_coverage_surface_posthoc.py:retest_anchor:HumanLabelStore",
+    "ppi_coverage_surface_posthoc.py:retest_anchor:store.read_pass",
+    "ppi_coverage_surface_posthoc.py:retest_anchor:value"
+   ],
+   "libm": [
+    "ppi_coverage_posthoc.py:_Z=norm.ppf",
+    "ppi_coverage_posthoc.py:_cp_lower:beta.ppf",
+    "ppi_coverage_posthoc.py:_cp_upper:beta.ppf",
+    "ppi_coverage_posthoc.py:simulate_arm:rng.beta",
+    "ppi_coverage_posthoc.py:simulate_arm:rng.binomial",
+    "ppi_coverage_posthoc.py:simulate_arm:rng.multinomial"
+   ],
+   "stream": [
+    "ppi_coverage_surface_posthoc.py:build=np.random.default_rng"
+   ],
+   "guard": [
+    "ppi_coverage_surface_posthoc.py:_check_against_d133:math.hypot"
+   ],
+   "reduction": []
+  },
+  "classes": {
+   "ieee": "one IEEE 754 operation per element, correctly rounded: the same bits on every conforming machine",
+   "counted": "a mean of booleans: a sum of zeros and ones, exact in any order, divided once",
+   "input": "reads committed files into integers and strings",
+   "libm": "compiled code whose result passes through the C library's exp/log/pow family; the C library chooses the last digit",
+   "stream": "numpy's bit generator: integer arithmetic, fixed for a numpy version",
+   "guard": "a library value used only to decide whether to refuse to write; it reaches no written number",
+   "reduction": "a floating-point reduction whose order the library chooses"
+  },
+  "functions_on_the_simulated_path": [
+   "ppi_coverage_posthoc.py:_cp_lower",
+   "ppi_coverage_posthoc.py:_cp_upper",
+   "ppi_coverage_posthoc.py:coverage_at",
+   "ppi_coverage_posthoc.py:population",
+   "ppi_coverage_posthoc.py:ppi_from_counts",
+   "ppi_coverage_posthoc.py:simulate_arm",
+   "ppi_coverage_profile_posthoc.py:_coverage_row",
+   "ppi_coverage_profile_posthoc.py:population_at",
+   "ppi_coverage_surface_posthoc.py:_check_against_d133",
+   "ppi_coverage_surface_posthoc.py:_in_band",
+   "ppi_coverage_surface_posthoc.py:_matrix",
+   "ppi_coverage_surface_posthoc.py:_point",
+   "ppi_coverage_surface_posthoc.py:_rater_error",
+   "ppi_coverage_surface_posthoc.py:_rates_for",
+   "ppi_coverage_surface_posthoc.py:_shifted_row",
+   "ppi_coverage_surface_posthoc.py:_surface_summary",
+   "ppi_coverage_surface_posthoc.py:_two_row_surface",
+   "ppi_coverage_surface_posthoc.py:error_rates",
+   "ppi_coverage_surface_posthoc.py:flip_rate_from_discordance",
+   "ppi_coverage_surface_posthoc.py:gap_explained_by_differential_error",
+   "ppi_coverage_surface_posthoc.py:population_two_rows",
+   "ppi_coverage_surface_posthoc.py:retest_anchor",
+   "ppi_coverage_surface_posthoc.py:true_rate"
+  ],
+  "table_is_the_source": true,
+  "powers_on_the_path": {
+   "ppi_coverage_surface_posthoc.py:_two_row_surface": [
+    "2"
+   ],
+   "ppi_coverage_surface_posthoc.py:_rater_error": [
+    "2"
+   ],
+   "ppi_coverage_posthoc.py:ppi_from_counts": [
+    "2"
+   ]
+  },
+  "extension_modules": {
+   "numpy.random._generator": {
+    "needs": [
+     "libc.so.6",
+     "libm.so.6"
+    ],
+    "libm_family_symbols_imported": [
+     "acos",
+     "cos",
+     "exp",
+     "expm1",
+     "fmod",
+     "log",
+     "log1p",
+     "pow"
+    ]
+   },
+   "scipy.special._ufuncs": {
+    "needs": [
+     "ld-linux-x86-64.so.2",
+     "libc.so.6",
+     "libgcc_s.so.1",
+     "libm.so.6",
+     "libscipy_openblas-6cdc3b4a.so",
+     "libstdc++.so.6"
+    ],
+    "libm_family_symbols_imported": [
+     "acos",
+     "asin",
+     "atan",
+     "atan2",
+     "cbrt",
+     "cos",
+     "cosh",
+     "exp",
+     "expm1",
+     "fmod",
+     "log",
+     "log10",
+     "log1p",
+     "pow",
+     "sin",
+     "sinh",
+     "tan",
+     "tanh"
+    ]
+   },
+   "scipy.special._ufuncs_cxx": {
+    "needs": [
+     "ld-linux-x86-64.so.2",
+     "libc.so.6",
+     "libgcc_s.so.1",
+     "libm.so.6",
+     "libstdc++.so.6"
+    ],
+    "libm_family_symbols_imported": [
+     "acos",
+     "asin",
+     "atan",
+     "atan2",
+     "cos",
+     "cosh",
+     "exp",
+     "expm1",
+     "fmod",
+     "log",
+     "log1p",
+     "log2",
+     "pow",
+     "sin",
+     "sinh",
+     "tan"
+    ]
+   },
+   "scipy.special._special_ufuncs": {
+    "needs": [
+     "ld-linux-x86-64.so.2",
+     "libc.so.6",
+     "libgcc_s.so.1",
+     "libm.so.6",
+     "libstdc++.so.6"
+    ],
+    "libm_family_symbols_imported": [
+     "acos",
+     "asin",
+     "atan",
+     "atan2",
+     "cos",
+     "cosh",
+     "exp",
+     "expm1",
+     "fmod",
+     "log",
+     "log10",
+     "log1p",
+     "pow",
+     "sin",
+     "sinh",
+     "tan",
+     "tanh"
+    ]
+   }
+  },
+  "libm_on_this_machine": {
+   "library": "libm.so.6",
+   "n_cpu_dispatched_symbols": 85,
+   "cpu_dispatched_double_precision_kernels": [
+    "__acos_finite",
+    "__asin_finite",
+    "__atan2_finite",
+    "__exp_finite",
+    "__log_finite",
+    "__pow_finite",
+    "atan",
+    "cos",
+    "sin",
+    "tan"
+   ]
+  },
+  "by_construction": false,
+  "why_not": [
+   "ppi_coverage_posthoc.py:_Z=norm.ppf",
+   "ppi_coverage_posthoc.py:_cp_lower:beta.ppf",
+   "ppi_coverage_posthoc.py:_cp_upper:beta.ppf",
+   "ppi_coverage_posthoc.py:simulate_arm:rng.beta",
+   "ppi_coverage_posthoc.py:simulate_arm:rng.binomial",
+   "ppi_coverage_posthoc.py:simulate_arm:rng.multinomial"
+  ]
+ },
+ "replicates": {
+  "two_row_surface": 2000,
+  "rater_error": 2000
+ },
+ "committed_artifact_sha256": "b34a308cdbd8ea790fb8377e4193775af92f14f3dc29fe05dc30ead741c45cdc",
+ "here": {
+  "blas_loaded": [
+   {
+    "internal_api": "openblas",
+    "version": "0.3.31.dev",
+    "architecture": "SkylakeX",
+    "num_threads": 4
+   },
+   {
+    "internal_api": "openblas",
+    "version": "0.3.30",
+    "architecture": "SkylakeX",
+    "num_threads": 4
+   }
+  ],
+  "libm_probe": {
+   "arguments_per_function": 20000,
+   "sha256": {
+    "exp": "378fbc97cce632b43ee589f67a272a5836a9d545d97e503a899eefa5244c3bbe",
+    "log": "e9bcb31f566cf84c6b814a19f172aaefc191f01dc654de8a40dd807da73b54c2",
+    "pow": "b304826d11f413ab47c9c89ecadfa5b20fe640e50fe1dabefc56fda5cc9ababd",
+    "log1p": "a8d9c28f62a371f49f956b23d0a76a0e2304f2982508d7309d3f519a385b4f02",
+    "expm1": "7a1e26b8190a17d657d6b4eae9f0c865d88a189fea9101efd0c2389940bebe24"
+   }
+  },
+  "replicates": {
+   "two_row_surface": 2000,
+   "rater_error": 2000
+  },
+  "perturbation_ulps": {
+   "clopper_pearson_bounds": 0,
+   "normal_critical_value": 0
+  },
+  "generator_refused": null,
+  "library_inputs": {
+   "n_bounds": 222,
+   "n_bounds_exactly_0_or_1_from_the_library": 15,
+   "sha256": "587dcde09069ff3103795052aa341ee17464694ccfc2d96b13d30b0e1fd1ac6a",
+   "normal_critical_value": "3fff5c0331eeff84"
+  },
+  "draws": {
+   "n_simulate_arm_calls": 1036,
+   "n_counts": 10360000,
+   "sha256": "9785134177a929752999448347ee75da23cc9abb135dd22b69a6bf927cd0aff8"
+  },
+  "estimates": {
+   "sha256": "7aade181065a138c330c3cd6b5cfdaaaf8246cab93f562e1d317c2e3fde7a332"
+  },
+  "targets": {
+   "n": 3288,
+   "sha256": "1adc3efb9101dae2e6dcefba4008f81e1e7fb02829bb08de682413463012ca92"
+  },
+  "comparisons": {
+   "n": 6576000,
+   "n_at_equality": 0,
+   "smallest_relative": 1.4252033408433746e-07,
+   "n_within_1e-12": 0,
+   "n_within_1e-9": 0
+  },
+  "blocks": {
+   "two_row_surface": "a13293af7c7ed9f8d08f571b352c824042eeef3a87d5eba5395b54c37d851aee",
+   "rater_error": "eb44f4b3174aca46d16a873d23b6a93b4fac3aa83e8191c33a6b6f117073b8e8",
+   "exact_overdispersed": "b3da4ac7f6a35b4cbcf5204657d4f2b6a74d459453cc12a5b7bdb3e9a9fdacc1",
+   "summary": "cc2e05b299f7ff781aecf5f0722eaae07eb7b71756fbcf6241158721809adade"
+  },
+  "simulated_blocks_sha256": "ff3b66808f5f8e9a80530ada01a4ebf322b5ee60d3424c66d55cdbe89598a7c9",
+  "artifact_sha256": "46e59de5b8ef0f74aade01dfd36341a9066582ded8339dd27d1b6c4b95b3b7d0",
+  "rounding": {
+   "significant_digits": 10,
+   "smallest_distance_to_a_rounding_boundary_in_ulps": 49.1790068736004,
+   "at": "$.two_row_surface.prevalence.open_judge_gold_pool.ego4d.hand_count.true_prevalence[7][10]"
+  }
+ },
+ "library_inputs_against_the_committed_report": {
+  "bounds_compared": 222,
+  "bounds_on_one_side_only": 0,
+  "bounds_differing": 0,
+  "largest_bound_difference_in_ulps": 0,
+  "normal_critical_value_difference_in_ulps": 0,
+  "differing": {}
+ },
+ "against_the_committed_report": {
+  "libm_probe_identical": false,
+  "library_inputs_identical": true,
+  "draws_identical": true,
+  "estimates_identical": true,
+  "targets_identical": true,
+  "simulated_blocks_identical": true,
+  "artifact_identical": true
+ }
+}

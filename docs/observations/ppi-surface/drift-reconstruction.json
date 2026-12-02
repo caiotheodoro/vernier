@@ -1,0 +1,423 @@
+{
+ "schema": "vernier.ppi_surface_drift_reconstruction/1",
+ "what": "D143's exact block, with D143's code, in fresh processes: on this machine's CPU under each OpenBLAS kernel family it runs, and on any CPU an instruction-set emulator was asked to present (none if summary.conditions_on_an_emulated_cpu is empty). Each is compared with the block of the file D143 committed, and the size of the difference with the one line the refusing GitHub run logged. scripts/ppi_surface_drift_reconstruction.py, D165. Not a gate. A condition that fits the line produces what the line describes; the run's own values were never kept and are not these.",
+ "observed_at": "2026-12-02T07:18:34Z",
+ "written_by": {
+  "script": "scripts/ppi_surface_drift_reconstruction.py",
+  "sha256_with_decision_numbers_normalised": "333b195955245f830d0d1291b825f8628b9c5ef59111b365060d9cf3f3b7d5fa"
+ },
+ "environment": {
+  "platform": "Linux-6.8.0-1060-aws-x86_64-with-glibc2.35",
+  "python": "3.11.18",
+  "cpu_model": "Intel(R) Xeon(R) Processor",
+  "logical_cpus": 8,
+  "flags_of_interest": {
+   "sse4_2": true,
+   "avx": true,
+   "avx2": true,
+   "fma": true,
+   "avx512f": false,
+   "avx512bw": false,
+   "avx512vl": false
+  },
+  "distributions": {
+   "numpy": "2.4.3",
+   "scipy": "1.17.1"
+  },
+  "github_actions": false,
+  "github_run_id": null,
+  "github_sha": null
+ },
+ "emulators": {},
+ "d143_commit": "b206979c030bd15bbad3f2b5db510eb17b4f40f9",
+ "logged": {
+  "source": "docs/observations/ci-logs/46609274616/validate-check-deterministic.log",
+  "values_compared": 14729,
+  "floats_differing": 14,
+  "largest_float_difference_as_printed": "2.600e-01",
+  "non_float_values_differing": 0,
+  "paths_on_one_side_only": 0
+ },
+ "rate_keys_in_the_block": 328,
+ "summary": {
+  "n_conditions": 5,
+  "n_conditions_failed": 0,
+  "conditions_on_an_emulated_cpu": [],
+  "conditions_by_kernel_family_loaded": {
+   "Haswell": [
+    "as_is",
+    "openblas_haswell",
+    "openblas_zen"
+   ],
+   "Nehalem": [
+    "openblas_nehalem"
+   ],
+   "Sandybridge": [
+    "openblas_sandybridge"
+   ]
+  },
+  "conditions_reproducing_d143s_file": [
+   "as_is",
+   "openblas_haswell",
+   "openblas_zen"
+  ],
+  "conditions_fitting_the_log_line": [],
+  "n_distinct_differing_sets_among_those": 0,
+  "conditions_differing_without_fitting": [
+   "openblas_nehalem",
+   "openblas_sandybridge"
+  ],
+  "keys_differing": [
+   "common_rate_attaining_it"
+  ],
+  "every_difference_is_a_rate_and_its_mirror": true,
+  "conditions_by_differing_set": {
+   "0a81ef79194e7ccff27900f9198b898cab81c14fc341c520fdf7e6c268b7345e": [
+    "openblas_nehalem"
+   ],
+   "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a": [
+    "as_is",
+    "openblas_haswell",
+    "openblas_zen"
+   ],
+   "f783299fba710996eb9d0006adbff5352d460bdf66770d757a7f18dc58a1e3f9": [
+    "openblas_sandybridge"
+   ]
+  }
+ },
+ "conditions": {
+  "as_is": {
+   "cpu": "this machine's",
+   "environment_added": {},
+   "blas_loaded": [
+    {
+     "internal_api": "openblas",
+     "version": "0.3.31.dev",
+     "architecture": "Haswell",
+     "num_threads": 8
+    },
+    {
+     "internal_api": "openblas",
+     "version": "0.3.30",
+     "architecture": "Haswell",
+     "num_threads": 8
+    }
+   ],
+   "numpy_cpu_features_seen": [
+    "AVX2",
+    "FMA3"
+   ],
+   "margins": {
+    "what": "relative gap between the largest tail probability over the common rate and the others, as D143's arithmetic computed them here: the mirror-image rate (a tie on paper) and every other rate",
+    "n_maxima_with_a_mirror_rate": 93,
+    "largest_gap_to_the_mirror_rate": 3.41239371e-14,
+    "n_mirror_rates_exactly_equal": 20,
+    "n_mirror_rates_strictly_below": 73,
+    "n_mirror_rates_strictly_above": 0,
+    "smallest_gap_to_any_other_rate": 2.412253234e-06
+   },
+   "difference_from_the_file_d143_committed": {
+    "values_compared": 2378,
+    "paths_on_one_side_only": 0,
+    "values_differing": 0,
+    "floats_differing": 0,
+    "largest_float_difference": null,
+    "keys_differing": [],
+    "every_differing_pair_is_a_rate_and_its_mirror": null
+   },
+   "fits_the_log_line": false,
+   "differing_values": {},
+   "differing_set_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  },
+  "openblas_nehalem": {
+   "cpu": "this machine's",
+   "environment_added": {
+    "OPENBLAS_CORETYPE": "Nehalem"
+   },
+   "blas_loaded": [
+    {
+     "internal_api": "openblas",
+     "version": "0.3.31.dev",
+     "architecture": "Nehalem",
+     "num_threads": 8
+    },
+    {
+     "internal_api": "openblas",
+     "version": "0.3.30",
+     "architecture": "Nehalem",
+     "num_threads": 8
+    }
+   ],
+   "numpy_cpu_features_seen": [
+    "AVX2",
+    "FMA3"
+   ],
+   "margins": {
+    "what": "relative gap between the largest tail probability over the common rate and the others, as D143's arithmetic computed them here: the mirror-image rate (a tie on paper) and every other rate",
+    "n_maxima_with_a_mirror_rate": 93,
+    "largest_gap_to_the_mirror_rate": 3.41239371e-14,
+    "n_mirror_rates_exactly_equal": 20,
+    "n_mirror_rates_strictly_below": 73,
+    "n_mirror_rates_strictly_above": 0,
+    "smallest_gap_to_any_other_rate": 2.412253234e-06
+   },
+   "difference_from_the_file_d143_committed": {
+    "values_compared": 2378,
+    "paths_on_one_side_only": 0,
+    "values_differing": 11,
+    "floats_differing": 11,
+    "largest_float_difference": 0.24,
+    "keys_differing": [
+     "common_rate_attaining_it"
+    ],
+    "every_differing_pair_is_a_rate_and_its_mirror": true
+   },
+   "fits_the_log_line": false,
+   "differing_values": {
+    "$.common.by_design_effect[11].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it": [
+     0.39,
+     0.61
+    ],
+    "$.common.by_design_effect[12].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it": [
+     0.61,
+     0.39
+    ],
+    "$.common.by_design_effect[15].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it": [
+     0.39,
+     0.61
+    ],
+    "$.common.by_design_effect[16].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it": [
+     0.39,
+     0.61
+    ],
+    "$.common.by_design_effect[20].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it": [
+     0.61,
+     0.39
+    ],
+    "$.common.by_design_effect[25].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it": [
+     0.39,
+     0.61
+    ],
+    "$.common.by_design_effect[34].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it": [
+     0.4,
+     0.6
+    ],
+    "$.common.by_design_effect[35].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it": [
+     0.4,
+     0.6
+    ],
+    "$.common.by_design_effect[8].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it": [
+     0.39,
+     0.61
+    ],
+    "$.right_only.by_design_effect[15].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it": [
+     0.62,
+     0.38
+    ],
+    "$.right_only.by_design_effect[33].tests.egocentric-10k_minus_ego4d:hand_count.common_rate_attaining_it": [
+     0.57,
+     0.43
+    ]
+   },
+   "differing_set_sha256": "0a81ef79194e7ccff27900f9198b898cab81c14fc341c520fdf7e6c268b7345e"
+  },
+  "openblas_sandybridge": {
+   "cpu": "this machine's",
+   "environment_added": {
+    "OPENBLAS_CORETYPE": "Sandybridge"
+   },
+   "blas_loaded": [
+    {
+     "internal_api": "openblas",
+     "version": "0.3.31.dev",
+     "architecture": "Sandybridge",
+     "num_threads": 8
+    },
+    {
+     "internal_api": "openblas",
+     "version": "0.3.30",
+     "architecture": "Sandybridge",
+     "num_threads": 8
+    }
+   ],
+   "numpy_cpu_features_seen": [
+    "AVX2",
+    "FMA3"
+   ],
+   "margins": {
+    "what": "relative gap between the largest tail probability over the common rate and the others, as D143's arithmetic computed them here: the mirror-image rate (a tie on paper) and every other rate",
+    "n_maxima_with_a_mirror_rate": 93,
+    "largest_gap_to_the_mirror_rate": 3.396066467e-14,
+    "n_mirror_rates_exactly_equal": 17,
+    "n_mirror_rates_strictly_below": 76,
+    "n_mirror_rates_strictly_above": 0,
+    "smallest_gap_to_any_other_rate": 2.412253234e-06
+   },
+   "difference_from_the_file_d143_committed": {
+    "values_compared": 2378,
+    "paths_on_one_side_only": 0,
+    "values_differing": 15,
+    "floats_differing": 15,
+    "largest_float_difference": 0.24,
+    "keys_differing": [
+     "common_rate_attaining_it"
+    ],
+    "every_differing_pair_is_a_rate_and_its_mirror": true
+   },
+   "fits_the_log_line": false,
+   "differing_values": {
+    "$.common.by_design_effect[10].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it": [
+     0.61,
+     0.39
+    ],
+    "$.common.by_design_effect[11].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it": [
+     0.39,
+     0.61
+    ],
+    "$.common.by_design_effect[15].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it": [
+     0.39,
+     0.61
+    ],
+    "$.common.by_design_effect[25].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it": [
+     0.39,
+     0.61
+    ],
+    "$.common.by_design_effect[29].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it": [
+     0.39,
+     0.61
+    ],
+    "$.common.by_design_effect[2].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it": [
+     0.4,
+     0.6
+    ],
+    "$.common.by_design_effect[34].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it": [
+     0.4,
+     0.6
+    ],
+    "$.common.by_design_effect[35].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it": [
+     0.4,
+     0.6
+    ],
+    "$.common.by_design_effect[4].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it": [
+     0.39,
+     0.61
+    ],
+    "$.right_only.by_design_effect[12].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it": [
+     0.38,
+     0.62
+    ],
+    "$.right_only.by_design_effect[1].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it": [
+     0.6,
+     0.4
+    ],
+    "$.right_only.by_design_effect[20].tests.egocentric-10k_minus_ego4d:hand_count.common_rate_attaining_it": [
+     0.45,
+     0.55
+    ],
+    "$.right_only.by_design_effect[24].tests.egocentric-10k_minus_ego4d:hand_count.common_rate_attaining_it": [
+     0.44,
+     0.56
+    ],
+    "$.right_only.by_design_effect[33].tests.egocentric-10k_minus_ego4d:hand_count.common_rate_attaining_it": [
+     0.57,
+     0.43
+    ],
+    "$.right_only.by_design_effect[4].tests.egocentric-10k_minus_ego4d:manipulation.common_rate_attaining_it": [
+     0.39,
+     0.61
+    ]
+   },
+   "differing_set_sha256": "f783299fba710996eb9d0006adbff5352d460bdf66770d757a7f18dc58a1e3f9"
+  },
+  "openblas_haswell": {
+   "cpu": "this machine's",
+   "environment_added": {
+    "OPENBLAS_CORETYPE": "Haswell"
+   },
+   "blas_loaded": [
+    {
+     "internal_api": "openblas",
+     "version": "0.3.31.dev",
+     "architecture": "Haswell",
+     "num_threads": 8
+    },
+    {
+     "internal_api": "openblas",
+     "version": "0.3.30",
+     "architecture": "Haswell",
+     "num_threads": 8
+    }
+   ],
+   "numpy_cpu_features_seen": [
+    "AVX2",
+    "FMA3"
+   ],
+   "margins": {
+    "what": "relative gap between the largest tail probability over the common rate and the others, as D143's arithmetic computed them here: the mirror-image rate (a tie on paper) and every other rate",
+    "n_maxima_with_a_mirror_rate": 93,
+    "largest_gap_to_the_mirror_rate": 3.41239371e-14,
+    "n_mirror_rates_exactly_equal": 20,
+    "n_mirror_rates_strictly_below": 73,
+    "n_mirror_rates_strictly_above": 0,
+    "smallest_gap_to_any_other_rate": 2.412253234e-06
+   },
+   "difference_from_the_file_d143_committed": {
+    "values_compared": 2378,
+    "paths_on_one_side_only": 0,
+    "values_differing": 0,
+    "floats_differing": 0,
+    "largest_float_difference": null,
+    "keys_differing": [],
+    "every_differing_pair_is_a_rate_and_its_mirror": null
+   },
+   "fits_the_log_line": false,
+   "differing_values": {},
+   "differing_set_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  },
+  "openblas_zen": {
+   "cpu": "this machine's",
+   "environment_added": {
+    "OPENBLAS_CORETYPE": "Zen"
+   },
+   "blas_loaded": [
+    {
+     "internal_api": "openblas",
+     "version": "0.3.31.dev",
+     "architecture": "Haswell",
+     "num_threads": 8
+    },
+    {
+     "internal_api": "openblas",
+     "version": "0.3.30",
+     "architecture": "Haswell",
+     "num_threads": 8
+    }
+   ],
+   "numpy_cpu_features_seen": [
+    "AVX2",
+    "FMA3"
+   ],
+   "margins": {
+    "what": "relative gap between the largest tail probability over the common rate and the others, as D143's arithmetic computed them here: the mirror-image rate (a tie on paper) and every other rate",
+    "n_maxima_with_a_mirror_rate": 93,
+    "largest_gap_to_the_mirror_rate": 3.41239371e-14,
+    "n_mirror_rates_exactly_equal": 20,
+    "n_mirror_rates_strictly_below": 73,
+    "n_mirror_rates_strictly_above": 0,
+    "smallest_gap_to_any_other_rate": 2.412253234e-06
+   },
+   "difference_from_the_file_d143_committed": {
+    "values_compared": 2378,
+    "paths_on_one_side_only": 0,
+    "values_differing": 0,
+    "floats_differing": 0,
+    "largest_float_difference": null,
+    "keys_differing": [],
+    "every_differing_pair_is_a_rate_and_its_mirror": null
+   },
+   "fits_the_log_line": false,
+   "differing_values": {},
+   "differing_set_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  }
+ }
+}
