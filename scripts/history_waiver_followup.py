@@ -473,10 +473,19 @@ def validate_verdict(targets_failed: list[str], test_files_failed: list[str], wr
     }
 
 
-def validate_step_problems(rehearsal: dict[str, Any]) -> list[str]:
+def validate_step_problems(rehearsal: dict[str, Any], *, can_be_retaken: bool = True) -> list[str]:
     """D162. A record whose rehearsal ran `make validate` is held to the rule as it stands: the
     step carries the counterfactual and the verdict, and both are what the recorded
-    observations give when the rule is applied to them again."""
+    observations give when the rule is applied to them again.
+
+    `can_be_retaken` is false once `HISTORY_WAIVERS` is empty: the rehearsal command then
+    writes nothing, so a record of the earlier rule cannot be replaced and is what was
+    observed before the removal, as the other comparisons with the checkout already treat it.
+    Without this the rehearsal could never hold on a tree whose committed record is of the
+    earlier rule: the scratch clone has the waiver removed, the check there (run by
+    `tests/test_history_waiver_followup.py`) refused the record, and no restatement of a
+    snapshot cures that. A narrowed record, and a record of this rule whose verdict is not
+    what its observations give, are refused either way."""
     if rehearsal.get("validate_narrowed_to"):
         return ["removal rehearsal: a narrowed run (`--narrow-to`) is a trial of the rule and not a record of `make validate`; run `make waiver-followup-rehearse`"]
     if not rehearsal.get("validate_ran"):
@@ -486,6 +495,8 @@ def validate_step_problems(rehearsal: dict[str, Any]) -> list[str]:
         return [f"removal rehearsal: `make validate` is recorded as run and there is no step '{VALIDATE_STEP}'"]
     observed = step["observed"] if isinstance(step["observed"], dict) else {}
     if "verdict" not in observed or "counterfactual" not in observed:
+        if not can_be_retaken:
+            return []
         return [
             (
                 "removal rehearsal: the validate step was decided by the rule before D162 (the failing test files equal "
@@ -952,7 +963,7 @@ def check(root: Path) -> int:
         problems.extend(f"github: {k} does not hold" for k, val in gh["verdict"].items() if not val)
     if reh:
         problems.extend(f"removal rehearsal: step '{s['step']}' was not as expected" for s in reh["steps"] if not s["ok"])
-        problems.extend(validate_step_problems(reh))
+        problems.extend(validate_step_problems(reh, can_be_retaken=bool(waivers)))
         if waivers and reh["removal_inputs_sha256"] != removal_inputs_digest(root):
             problems.append("removal rehearsal: the removal edit changed since it was rehearsed; run `make waiver-followup-rehearse`")
         if waivers:

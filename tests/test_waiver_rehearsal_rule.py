@@ -461,6 +461,24 @@ def test_a_record_decided_by_the_rule_before_d162_is_refused_and_its_page_says_w
     assert _checked(tmp_path, no_step, capsys)[0] == 0
 
 
+def test_once_the_waiver_is_removed_a_record_of_the_earlier_rule_is_what_was_observed_and_the_rest_is_still_refused() -> None:
+    """The first narrowed run of the real removal showed this: in the scratch clone the waiver is
+    gone, the committed record was of D149's rule, and the check refused it there, which no
+    restatement cures; so the rehearsal that would replace the record could not hold."""
+    earlier = {"validate_ran": True, "steps": [{"step": hwf.VALIDATE_STEP, "ok": True, "observed": {"targets_failed": _GATES, "test_files_failed": _FILES}}]}
+    assert len(hwf.validate_step_problems(earlier)) == 1 and "rule before D162" in hwf.validate_step_problems(earlier)[0]
+    assert hwf.validate_step_problems(earlier, can_be_retaken=False) == []
+    # What does not depend on a retake is refused either way.
+    narrowed = {**earlier, "validate_narrowed_to": {"targets": _GATES, "test_files": _FILES}}
+    assert "a narrowed run" in hwf.validate_step_problems(narrowed, can_be_retaken=False)[0]
+    step = _validate_step()
+    step["observed"]["counterfactual"]["after_the_restatement"]["pytest_exit"] = 1
+    wrong = {"validate_ran": True, "steps": [step]}
+    assert hwf.validate_step_problems(wrong, can_be_retaken=False) == hwf.validate_step_problems(wrong) != []
+    source = (_REPO / "scripts" / "history_waiver_followup.py").read_text()
+    assert source.count("validate_step_problems(reh, can_be_retaken=bool(waivers))") == 1
+
+
 def test_a_record_whose_verdict_is_not_what_its_observations_give_is_refused(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     if not secret_scan.HISTORY_WAIVERS:
         pytest.skip("the waiver is removed: the record is what was observed before it")
