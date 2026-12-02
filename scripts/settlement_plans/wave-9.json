@@ -1,0 +1,18 @@
+{
+  "schema": "vernier.evidence_archive.settlement_plan.v1",
+  "wave": 9,
+  "settlements": [
+    {
+      "report": "integration-report",
+      "quote": "- **No local full `make validate` on d649a6c itself** (the last local one is on 775d310). GitHub run",
+      "by": "independent-verifier-report",
+      "by_quote": "- **`make -k validate` on d649a6c itself: rc 0**, 29m54s, no `make: ***` line, tree clean after. pytest 2412"
+    },
+    {
+      "report": "integration-report",
+      "quote": "mid-chain with snapshots known stale; I did not read their logs, so that cause is assumed, not confirmed.",
+      "by": "independent-verifier-report",
+      "by_quote": "settlement-plan test later fixed in ce66c72, and the `space` plan-bytes step. The assumed cause is confirmed."
+    }
+  ]
+}

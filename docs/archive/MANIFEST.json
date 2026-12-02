@@ -591,6 +591,65 @@
       "title": "run 46870554235"
     },
     {
+      "backs": [
+        "docs/archive/objects/5ef6fe094119022217763d6625b6002cfd9959a9a2c0b43633cb8e750568f6c7.md",
+        "docs/archive/objects/c259708a88f4037f617f66310bece122d4064f2ee217de79f0d6b28c0a74a380.md"
+      ],
+      "bytes": 6918,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/225ed8e6f4902a7393d94aa3e04943669984d7477748ad1be75cadc71c77bf28.json",
+      "sha256": "225ed8e6f4902a7393d94aa3e04943669984d7477748ad1be75cadc71c77bf28",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/46890228866",
+        "retrieved_utc": "2026-12-02T21:35:03Z"
+      },
+      "title": "run 46890228866"
+    },
+    {
+      "backs": [
+        "docs/archive/objects/c259708a88f4037f617f66310bece122d4064f2ee217de79f0d6b28c0a74a380.md"
+      ],
+      "bytes": 7894,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/15f4fd844d22366e0cdd1c38fcdadfac831a78584ee25ab981cf5aca61bbddfb.json",
+      "sha256": "15f4fd844d22366e0cdd1c38fcdadfac831a78584ee25ab981cf5aca61bbddfb",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/46926212125",
+        "retrieved_utc": "2026-12-02T21:35:05Z"
+      },
+      "title": "run 46926212125"
+    },
+    {
+      "backs": [
+        "docs/archive/objects/5ef6fe094119022217763d6625b6002cfd9959a9a2c0b43633cb8e750568f6c7.md",
+        "docs/archive/objects/c259708a88f4037f617f66310bece122d4064f2ee217de79f0d6b28c0a74a380.md"
+      ],
+      "bytes": 6900,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/6b23d36fca1d0f198f928f9463a338c6427e44c4febe4bec854ef71a2ae8f5c2.json",
+      "sha256": "6b23d36fca1d0f198f928f9463a338c6427e44c4febe4bec854ef71a2ae8f5c2",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/46933091350",
+        "retrieved_utc": "2026-12-02T21:35:07Z"
+      },
+      "title": "run 46933091350"
+    },
+    {
+      "backs": [
+        "docs/archive/objects/5ef6fe094119022217763d6625b6002cfd9959a9a2c0b43633cb8e750568f6c7.md",
+        "docs/archive/objects/c259708a88f4037f617f66310bece122d4064f2ee217de79f0d6b28c0a74a380.md"
+      ],
+      "bytes": 6900,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/55843a34820fd228a2239fc940402b58fd20c374085bc06f0ac7960c0bcac412.json",
+      "sha256": "55843a34820fd228a2239fc940402b58fd20c374085bc06f0ac7960c0bcac412",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/46941354201",
+        "retrieved_utc": "2026-12-02T21:35:08Z"
+      },
+      "title": "run 46941354201"
+    },
+    {
       "archived": {
         "at_commit": "6840bd37b17856b80acb9e2a54101e010173158f",
         "utc": "2026-12-02T12:59:56Z"
@@ -897,6 +956,48 @@
       },
       "title": "wave 8 integration report",
       "wave": 8
+    },
+    {
+      "archived": {
+        "at_commit": "d649a6cbc911effc341b03667946b882b184473b",
+        "utc": "2026-12-02T21:34:57Z"
+      },
+      "bytes": 7224,
+      "describes": {
+        "branch": "hillclimb/w9-integrated-vernier",
+        "commit": "d649a6cbc911effc341b03667946b882b184473b"
+      },
+      "kind": "report",
+      "object": "docs/archive/objects/5ef6fe094119022217763d6625b6002cfd9959a9a2c0b43633cb8e750568f6c7.md",
+      "role": "independent-verifier-report",
+      "sha256": "5ef6fe094119022217763d6625b6002cfd9959a9a2c0b43633cb8e750568f6c7",
+      "source": {
+        "file_name": "vernier-verifier.md",
+        "written": "outside the repository, about the commit named; not generated from the tree and held to nothing in it"
+      },
+      "title": "wave 9 independent verifier report",
+      "wave": 9
+    },
+    {
+      "archived": {
+        "at_commit": "d649a6cbc911effc341b03667946b882b184473b",
+        "utc": "2026-12-02T21:34:57Z"
+      },
+      "bytes": 9906,
+      "describes": {
+        "branch": "hillclimb/w9-integrated-vernier",
+        "commit": "d649a6cbc911effc341b03667946b882b184473b"
+      },
+      "kind": "report",
+      "object": "docs/archive/objects/c259708a88f4037f617f66310bece122d4064f2ee217de79f0d6b28c0a74a380.md",
+      "role": "integration-report",
+      "sha256": "c259708a88f4037f617f66310bece122d4064f2ee217de79f0d6b28c0a74a380",
+      "source": {
+        "file_name": "vernier-integration.md",
+        "written": "outside the repository, about the commit named; not generated from the tree and held to nothing in it"
+      },
+      "title": "wave 9 integration report",
+      "wave": 9
     }
   ],
   "schema": "vernier.evidence_archive.v1",
@@ -1039,6 +1140,28 @@
         "utc": "2026-12-02T07:07:42Z"
       },
       "report": "docs/archive/objects/bca7aa0ed2f1d8f4ae0106d5bce8de751de787b15af2d1474121827c6836da37.md"
+    },
+    {
+      "by": "docs/archive/objects/5ef6fe094119022217763d6625b6002cfd9959a9a2c0b43633cb8e750568f6c7.md",
+      "by_quote": "- **`make -k validate` on d649a6c itself: rc 0**, 29m54s, no `make: ***` line, tree clean after. pytest 2412",
+      "kind": "report",
+      "quote": "- **No local full `make validate` on d649a6c itself** (the last local one is on 775d310). GitHub run",
+      "recorded": {
+        "at_commit": "d649a6cbc911effc341b03667946b882b184473b",
+        "utc": "2026-12-02T21:35:34Z"
+      },
+      "report": "docs/archive/objects/c259708a88f4037f617f66310bece122d4064f2ee217de79f0d6b28c0a74a380.md"
+    },
+    {
+      "by": "docs/archive/objects/5ef6fe094119022217763d6625b6002cfd9959a9a2c0b43633cb8e750568f6c7.md",
+      "by_quote": "settlement-plan test later fixed in ce66c72, and the `space` plan-bytes step. The assumed cause is confirmed.",
+      "kind": "report",
+      "quote": "mid-chain with snapshots known stale; I did not read their logs, so that cause is assumed, not confirmed.",
+      "recorded": {
+        "at_commit": "d649a6cbc911effc341b03667946b882b184473b",
+        "utc": "2026-12-02T21:35:34Z"
+      },
+      "report": "docs/archive/objects/c259708a88f4037f617f66310bece122d4064f2ee217de79f0d6b28c0a74a380.md"
     },
     {
       "by": "docs/archive/objects/6dee0bc96fcddd27409ee4252e696682f071231ead82592a66729c839c8f6aa2.md",
