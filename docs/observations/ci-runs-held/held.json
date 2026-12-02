@@ -1,0 +1,210 @@
+{
+ "admitted_only": {
+  "findings": [],
+  "kinds": {
+   "confidence": {
+    "if_lower_factor_were_the_spread": {
+     "band": [
+      0.00010406437517651579,
+      0.00020812875035303158
+     ],
+     "one_two_five_values_in_band": [
+      0.0002
+     ]
+    },
+    "largest": {
+     "machine": "Intel(R) Xeon(R) 6975P-C",
+     "source": "docs/observations/ci-runs/46611510692/dinov2-reextraction.json#h6_a8_predictions.holdout",
+     "value": 2.0812875035303158e-05
+    },
+    "machine_spread": {
+     "factor": 1.7451390308690373,
+     "machines": 3
+    },
+    "per_machine_largest": {
+     "AMD EPYC 9V45 96-Core Processor": 1.1926198811185174e-05,
+     "AMD EPYC 9V74 80-Core Processor": 1.1926198811185174e-05,
+     "Intel(R) Xeon(R) 6975P-C": 2.0812875035303158e-05
+    },
+    "tolerance": "PROBA_ABS_TOL",
+    "tolerance_over_largest": 9.60943645031052,
+    "tolerance_value": 0.0002
+   },
+   "feature": {
+    "if_lower_factor_were_the_spread": {
+     "band": [
+      0.0003838539123535156,
+      0.0007677078247070312
+     ],
+     "one_two_five_values_in_band": [
+      0.0005
+     ]
+    },
+    "largest": {
+     "machine": "Intel(R) Xeon(R) 6975P-C",
+     "source": "docs/observations/ci-runs/46611510692/dinov2-reextraction.json",
+     "value": 7.677078247070312e-05
+    },
+    "machine_spread": {
+     "factor": 1.4703196347031964,
+     "machines": 3
+    },
+    "per_machine_largest": {
+     "AMD EPYC 9V45 96-Core Processor": 5.221366882324219e-05,
+     "AMD EPYC 9V74 80-Core Processor": 5.221366882324219e-05,
+     "Intel(R) Xeon(R) 6975P-C": 7.677078247070312e-05
+    },
+    "tolerance": "FEATURE_ABS_TOL",
+    "tolerance_over_largest": 6.512894409937888,
+    "tolerance_value": 0.0005
+   }
+  }
+ },
+ "admitted_runs": {
+  "46551917799": {
+   "commit": "e2ad2bdb0324c6302e3da5dfd64195595ece38fd",
+   "directory": "docs/observations/ci-runs/46551917799",
+   "files": {
+    "dinov2-reextraction.json": "40b016fd24530c33c03890a308bf11c2cdaa42b3c6b49860b447b40058ce5eca",
+    "h6-predictions-replay.json": "c20d3f3e4dab2dfd436fe4f83027d29bed1256d8aa3a4d6e341bfbdcfc067dcf",
+    "provenance.json": "e512e1e313dd6424eba56f20a6ecff16711075d51c39f5d09ea5097e4a08d2b6"
+   },
+   "machine": "AMD EPYC 9V74 80-Core Processor",
+   "verdict": "pass"
+  },
+  "46579251759": {
+   "commit": "a6693f4818f8cc3fb3ce149d5de0e0a0acc75aa8",
+   "directory": "docs/observations/ci-runs/46579251759",
+   "files": {
+    "dinov2-reextraction.json": "ad66d22ff4c8830658063226e7f60a56ed93c125fff6b66812a1c92a92261312",
+    "h6-predictions-replay.json": "8baf222e11cfff66f9436f14d46841ecd1dffb13d7d14f30501eb8b58a3faaa2",
+    "provenance.json": "7db7d0aeab7df2b4b277f9f069e0f82bf7d3c2ef0c5b947369fb415a30f3726f"
+   },
+   "machine": "AMD EPYC 9V45 96-Core Processor",
+   "verdict": "pass"
+  },
+  "46611510692": {
+   "commit": "fdcdbc8366c04e8bf7588632831a3e9494dc8b32",
+   "directory": "docs/observations/ci-runs/46611510692",
+   "files": {
+    "dinov2-reextraction.json": "d14e68c3b0426c1d3e2ea04be1c1bc73729446ccdcc2d64ceb6656f989ddfe0e",
+    "h6-predictions-replay.json": "cdaceaf7b6e3b12928972c6e138c1da9b351fa3efdbf8faee3d43f446a1237ad",
+    "provenance.json": "3a37e43552ad5f8ca4217482c32e86248f1090055b3c2f7760eb7ee9c8a96e67"
+   },
+   "machine": "Intel(R) Xeon(R) 6975P-C",
+   "verdict": "pass"
+  }
+ },
+ "decision": "D164",
+ "generated_by": "scripts/check_ci_observations.py --write-held-record",
+ "held_runs": {
+  "46605091535": {
+   "commit": "49975583f786cc37014cba2dbd23f56b6fef7875",
+   "directory": "docs/observations/ci-runs-held/46605091535",
+   "files": {
+    "dinov2-reextraction.json": "87d4448fbd37ee81356d4953d79badd6325cb2edfa1b4fe18802049ebf75dd02",
+    "h6-predictions-replay.json": "6b17cc9786a35ba7e8564da3965523a18fcd1c7d093d98fd66b29b264eed94b6",
+    "provenance.json": "e29d8e5aa0340cb8662255b4d2dde438ff30895b4ab2d869c1738f3f34462647"
+   },
+   "machine": "AMD EPYC 7763 64-Core Processor",
+   "verdict": "pass"
+  }
+ },
+ "leave_one_run_out": {
+  "46551917799": {
+   "filed_under": "docs/observations/ci-runs",
+   "findings": [
+    "FEATURE_ABS_TOL: the 3 machines on file differ from each other by 6.78x, more than the 5x kept for the machines that are not: the rule itself is to be reopened in a dated entry"
+   ],
+   "rule_refuses": true
+  },
+  "46579251759": {
+   "filed_under": "docs/observations/ci-runs",
+   "findings": [
+    "FEATURE_ABS_TOL: the 3 machines on file differ from each other by 6.78x, more than the 5x kept for the machines that are not: the rule itself is to be reopened in a dated entry"
+   ],
+   "rule_refuses": true
+  },
+  "46605091535": {
+   "filed_under": "docs/observations/ci-runs-held",
+   "findings": [],
+   "rule_refuses": false
+  },
+  "46611510692": {
+   "filed_under": "docs/observations/ci-runs",
+   "findings": [],
+   "rule_refuses": false
+  }
+ },
+ "rule": {
+  "headroom_max": 10.0,
+  "headroom_min": 5.0,
+  "replay_ceiling": 100.0,
+  "replay_floor": 10000.0
+ },
+ "schema": "vernier.dinov2-held-evidence.v1",
+ "what_this_is": "The reports under this directory are a CI run's uploaded reports, unedited. The headroom rule (scripts/dinov2_observations.py, D141) is unchanged and does not read them. This record is what that rule says when they are counted beside the admitted observations.",
+ "with_held_admitted": {
+  "findings": [
+   "FEATURE_ABS_TOL: the 4 machines on file differ from each other by 6.78x, more than the 5x kept for the machines that are not: the rule itself is to be reopened in a dated entry"
+  ],
+  "kinds": {
+   "confidence": {
+    "if_lower_factor_were_the_spread": {
+     "band": [
+      0.00010406437517651579,
+      0.00020812875035303158
+     ],
+     "one_two_five_values_in_band": [
+      0.0002
+     ]
+    },
+    "largest": {
+     "machine": "Intel(R) Xeon(R) 6975P-C",
+     "source": "docs/observations/ci-runs/46611510692/dinov2-reextraction.json#h6_a8_predictions.holdout",
+     "value": 2.0812875035303158e-05
+    },
+    "machine_spread": {
+     "factor": 2.63089897700448,
+     "machines": 4
+    },
+    "per_machine_largest": {
+     "AMD EPYC 7763 64-Core Processor": 7.910936610344699e-06,
+     "AMD EPYC 9V45 96-Core Processor": 1.1926198811185174e-05,
+     "AMD EPYC 9V74 80-Core Processor": 1.1926198811185174e-05,
+     "Intel(R) Xeon(R) 6975P-C": 2.0812875035303158e-05
+    },
+    "tolerance": "PROBA_ABS_TOL",
+    "tolerance_over_largest": 9.60943645031052,
+    "tolerance_value": 0.0002
+   },
+   "feature": {
+    "if_lower_factor_were_the_spread": {
+     "band": [
+      0.000520425093801398,
+      0.0007677078247070312
+     ],
+     "one_two_five_values_in_band": []
+    },
+    "largest": {
+     "machine": "Intel(R) Xeon(R) 6975P-C",
+     "source": "docs/observations/ci-runs/46611510692/dinov2-reextraction.json",
+     "value": 7.677078247070312e-05
+    },
+    "machine_spread": {
+     "factor": 6.778947368421052,
+     "machines": 4
+    },
+    "per_machine_largest": {
+     "AMD EPYC 7763 64-Core Processor": 1.1324882507324219e-05,
+     "AMD EPYC 9V45 96-Core Processor": 5.221366882324219e-05,
+     "AMD EPYC 9V74 80-Core Processor": 5.221366882324219e-05,
+     "Intel(R) Xeon(R) 6975P-C": 7.677078247070312e-05
+    },
+    "tolerance": "FEATURE_ABS_TOL",
+    "tolerance_over_largest": 6.512894409937888,
+    "tolerance_value": 0.0005
+   }
+  }
+ }
+}

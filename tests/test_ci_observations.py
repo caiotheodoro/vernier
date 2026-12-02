@@ -253,6 +253,171 @@ def test_a_tolerance_that_is_no_longer_a_literal_fails_closed(tmp_path: Path) ->
         cio.check(tmp_path)
 
 
+# --- held reports (D164) -------------------------------------------------------------------------
+
+_HELD_RUN = "78"
+
+
+def _hold(
+    root: Path,
+    commit: str,
+    *,
+    feature_diff: float = 5e-6,
+    fresh_diff: float = 1.5e-5,
+    changed: int = 0,
+    listed: bool = True,
+    record: bool = True,
+) -> Path:
+    """A second run's reports, of another CPU, filed under the held directory with their record."""
+    import dinov2_observations as obs
+
+    env = {"github_run_id": _HELD_RUN, "github_sha": commit, "cpu": {"model_name": "cpu-b"}}
+    directory = root / cio.HELD_DIR / _HELD_RUN
+    _write(directory / cio.PROVENANCE, {
+        "run": _HELD_RUN,
+        "git": {"commit": commit},
+        "artifacts": {"data/artifact.json": hashlib.sha256(b'{"x": 1}\n').hexdigest()},
+    })
+    _write(directory / cio.REEXTRACTION, {
+        "environment": env,
+        "features": {"max_abs_diff": feature_diff},
+        "predictions_from_frozen_features": {"gold": _block(3e-15)},
+        "predictions_from_fresh_features": {"gold": _block(fresh_diff, changed)},
+    })
+    if listed:
+        snapshot = json.loads((root / cio.SNAPSHOT).read_text())
+        snapshot["branches"]["main"]["runs"].append({"id": int(_HELD_RUN), "head_sha": commit, "conclusion": "success"})
+        _write(root / cio.SNAPSHOT, snapshot)
+    if record:
+        _write(root / cio.HELD_DIR / cio.HELD_RECORD, obs.render_held_record(obs.held_record(root)))
+    return directory
+
+
+def test_a_report_the_rule_refuses_can_be_held_and_the_gate_says_it_is(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """Ten times nearer the frozen features than the admitted machine: the rule asks to be reopened."""
+    commit = _build(tmp_path)
+    _hold(tmp_path, commit)
+    findings, notes = cio.check(tmp_path)
+    assert findings == []
+    assert any(n.startswith(f"HELD run {_HELD_RUN} on {commit[:12]}") and "artifact digests 1 of 1 match" in n for n in notes)
+    (held,) = [n for n in notes if n.startswith("HELD, not admitted")]
+    assert "the 2 machines on file differ from each other by 10.00x" in held and held.endswith("to be reopened in a dated entry")
+    # The rule's own lines describe the admitted reports only: the held one moved nothing it reads.
+    assert any("fewer than two machines on file show a difference of this kind" in n for n in notes)
+    assert cio.main(["--root", str(tmp_path)]) == 0
+    out = capsys.readouterr().out
+    assert f"NOT CLOSED: the reports of run(s) {_HELD_RUN} are held" in out
+
+
+def test_the_rule_as_it_stands_refuses_everything_committed_while_a_report_is_held(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    commit = _build(tmp_path)
+    _hold(tmp_path, commit)
+    findings, notes = cio.check(tmp_path, admit_held=True)
+    (finding,) = findings
+    assert "FEATURE_ABS_TOL: the 2 machines on file differ from each other by 10.00x" in finding
+    assert any("2 machines on file differ by 10x" in n for n in notes)
+    assert cio.main(["--root", str(tmp_path), "--admit-held"]) == 1
+    assert "REFUSING, 1 finding(s)" in capsys.readouterr().err
+
+
+def test_a_report_the_rule_does_not_refuse_may_not_be_held(tmp_path: Path) -> None:
+    """The held directory is for the reopening finding only; anything else is filed where the rule reads it."""
+    commit = _build(tmp_path)
+    _hold(tmp_path, commit, feature_diff=4e-5)
+    findings = _findings(tmp_path)
+    assert any(f"the rule does not refuse the reports under {cio.HELD_DIR}/ ({_HELD_RUN})" in f for f in findings), findings
+
+
+@pytest.mark.parametrize(
+    ("kwargs", "expected"),
+    [
+        # A larger difference than any admitted: holding it does not shelter the constant.
+        ({"feature_diff": 4e-4}, "with the held reports counted: FEATURE_ABS_TOL = 0.0005 is 1.25x the largest committed measurement 4.000e-04"),
+        ({"fresh_diff": 1.5e-4}, "with the held reports counted: PROBA_ABS_TOL = 0.0002 is 1.33x the largest committed measurement 1.500e-04"),
+        # Rules 1 and 2 and the class comparison apply to a held run as to any other.
+        ({"changed": 2}, f"run {_HELD_RUN}: dinov2-reextraction.json shows 2 predicted class(es) changed in gold"),
+        ({"listed": False}, f"run {_HELD_RUN}: not in docs/CI-RUNS.json"),
+        ({"record": False}, "held.json is missing"),
+    ],
+)
+def test_holding_a_report_exempts_it_from_nothing_else(tmp_path: Path, kwargs: dict[str, Any], expected: str) -> None:
+    commit = _build(tmp_path)
+    _hold(tmp_path, commit, **kwargs)
+    findings = _findings(tmp_path)
+    assert any(expected in f for f in findings), findings
+
+
+def test_a_held_digest_that_is_not_the_commit_s_is_refused(tmp_path: Path) -> None:
+    commit = _build(tmp_path)
+    directory = _hold(tmp_path, commit)
+    provenance = json.loads((directory / cio.PROVENANCE).read_text())
+    provenance["artifacts"]["data/artifact.json"] = "0" * 64
+    _write(directory / cio.PROVENANCE, provenance)
+    findings = _findings(tmp_path)
+    assert any(f"run {_HELD_RUN}: data/artifact.json at {commit[:12]} does not have the digest the run recorded" in f for f in findings)
+    # ... and the record, which carries each held file's digest, is stale with it.
+    assert any("held.json is not what the committed reports and the rule give now" in f for f in findings)
+
+
+def test_the_held_record_is_regenerated_not_typed(tmp_path: Path) -> None:
+    import dinov2_observations as obs
+
+    commit = _build(tmp_path)
+    _hold(tmp_path, commit)
+    path = tmp_path / cio.HELD_DIR / cio.HELD_RECORD
+    record = json.loads(path.read_text())
+    assert record["with_held_admitted"]["kinds"]["feature"]["machine_spread"] == {"factor": pytest.approx(10.0), "machines": 2}
+    assert record["admitted_only"]["findings"] == [] and len(record["with_held_admitted"]["findings"]) == 1
+    # Without the held run the rule is satisfied; without the admitted one the held run's
+    # smaller difference is all there is, and the constants are looser than it supports.
+    assert record["leave_one_run_out"][_HELD_RUN] == {"filed_under": cio.HELD_DIR, "rule_refuses": False, "findings": []}
+    assert record["leave_one_run_out"][_RUN]["rule_refuses"] is True
+    assert any("over 10x" in f for f in record["leave_one_run_out"][_RUN]["findings"])
+    record["with_held_admitted"]["findings"] = []
+    path.write_text(obs.render_held_record(record))
+    assert any("held.json is not what the committed reports and the rule give now" in f for f in _findings(tmp_path))
+    assert cio.main(["--root", str(tmp_path), "--write-held-record"]) == 0
+    assert _findings(tmp_path) == []
+
+
+def test_the_held_directory_holds_run_directories_and_the_record_only(tmp_path: Path) -> None:
+    commit = _build(tmp_path)
+    _hold(tmp_path, commit)
+    _write(tmp_path / cio.HELD_DIR / "why.txt", "typed by hand")
+    _write(tmp_path / cio.HELD_DIR / _HELD_RUN / "notes.txt", "typed by hand")
+    findings = _findings(tmp_path)
+    assert any(f"{cio.HELD_DIR}/ holds why.txt" in f for f in findings), findings
+    assert any(f"run {_HELD_RUN}: unexpected file(s) notes.txt" in f for f in findings), findings
+
+
+def test_a_run_is_admitted_or_held_not_both_and_a_record_needs_a_held_run(tmp_path: Path) -> None:
+    commit = _build(tmp_path)
+    directory = _hold(tmp_path, commit)
+    subprocess.run(["cp", "-r", str(directory), str(tmp_path / cio.RUNS_DIR / _HELD_RUN)], check=True)
+    findings = _findings(tmp_path)
+    assert any(f"run(s) {_HELD_RUN} are filed under both" in f for f in findings), findings
+    assert any("are the same bytes" in f for f in findings), findings
+    subprocess.run(["rm", "-rf", str(tmp_path / cio.RUNS_DIR / _HELD_RUN), str(directory)], check=True)
+    assert any("held.json records held reports and none is committed" in f for f in _findings(tmp_path))
+    assert cio.main(["--root", str(tmp_path), "--write-held-record"]) == 1
+
+
+def test_the_rule_does_not_read_the_held_directory(tmp_path: Path) -> None:
+    """D164 changed no function the rule is made of: what `collect` reads is what it read."""
+    import dinov2_observations as obs
+
+    commit = _build(tmp_path)
+    before = obs.collect(tmp_path)
+    _hold(tmp_path, commit)
+    assert obs.collect(tmp_path) == before
+    assert all(not p.relative_to(tmp_path).as_posix().startswith(cio.HELD_DIR + "/") for p in obs.observation_files(tmp_path))
+    assert [o.source for o in obs.collect_held(tmp_path)] == [
+        f"{cio.HELD_DIR}/{_HELD_RUN}/dinov2-reextraction.json",
+        f"{cio.HELD_DIR}/{_HELD_RUN}/dinov2-reextraction.json#gold",
+        f"{cio.HELD_DIR}/{_HELD_RUN}/dinov2-reextraction.json#gold",
+    ]
+
+
 # --- this repository ------------------------------------------------------------------------------
 
 
@@ -274,8 +439,8 @@ def test_the_gate_reads_the_tolerances_the_reextraction_check_uses() -> None:
 def test_the_committed_reports_are_the_bytes_the_runs_uploaded_for_a_passing_run() -> None:
     """A run recorded as `success` whose re-extraction report does not say `pass` is not that run's."""
     runs = cio.observed_runs(json.loads((_REPO / cio.SNAPSHOT).read_text()))
-    directories = sorted(p for p in (_REPO / cio.RUNS_DIR).iterdir() if p.is_dir())
-    assert directories
+    directories = sorted(p for base in (cio.RUNS_DIR, cio.HELD_DIR) for p in (_REPO / base).iterdir() if p.is_dir())
+    assert len(directories) > 1
     for directory in directories:
         report = json.loads((directory / cio.REEXTRACTION).read_text())
         if runs[directory.name]["conclusion"] == "success":
@@ -287,6 +452,11 @@ def test_makefile_wires_the_gate_into_validate() -> None:
     validate = next(line for line in makefile.splitlines() if line.startswith("validate:"))
     assert " check-ci-observations" in validate
     assert "\tpython3 scripts/check_ci_observations.py\n" in makefile
+    # D164: the form that reads the held reports too is a target of its own, and not a gate of
+    # validate, which it would turn red for as long as a run is held.
+    assert "check-ci-observations-admit-held:" in makefile
+    assert "\tpython3 scripts/check_ci_observations.py --admit-held\n" in makefile
+    assert "admit-held" not in validate
 
 
 # --- job-log excerpts (D153) ---------------------------------------------------------------

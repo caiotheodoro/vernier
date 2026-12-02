@@ -131,6 +131,16 @@ re-extraction, the kernel experiment). The same gate refuses two files under
 `docs/observations/` with the same bytes, and prints, per tolerance, which file holds the
 largest measurement and by what factor the machines on file differ from each other.
 
+Since D164 a run's reports that the rule refuses for one reason only, the spread between the
+machines on file, may be committed under `docs/observations/ci-runs-held/<run id>/` until the
+dated entry the rule asks for exists. The rule does not read that directory and did not
+change. The gate holds a held run to the record and to its commit like any other, refuses it
+if the tolerances leave their band with it counted or if the rule no longer refuses it, holds
+`held.json` beside it to what `--write-held-record` computes, and ends with a `NOT CLOSED`
+line. `make check-ci-observations-admit-held` applies the rule to everything committed and
+fails for as long as a run is held. One run is held; `held.json` says which, why, and what the
+rule says with it admitted.
+
 **Every other branch.** `make ci-runs-all CONTAINED_IN=<branch>` records, for the head of every
 branch of the remote, its newest run, the steps a failed run failed at, and whether the head
 is an ancestor of the named branch's head. The closing lines of `docs/CI-RUNS.md` count the
