@@ -237,7 +237,7 @@ check-label-rules: ## Report human labels breaking a machine-checkable RUBRIC.md
 check-stale-prose:  ## D050/REVIEW.md R10: fail if a retired design (e.g. the pre-D042 multi-judge panel) is still described as current anywhere public.
 	python3 scripts/check_stale_prose.py
 
-check-judge-wording:  ## D174: fail if a public sentence offers a model judge as "independent" without qualifying it in that sentence (D158, D162: the two judges are scored on the same frames against the same rater and their errors overlap). Not a prerequisite of validate: tests/test_check_judge_independence_wording.py runs the same scan inside `make test`.
+check-judge-wording:  ## D174: fail if a public sentence offers a model judge as "independent" without qualifying it in that sentence (D158, D162: the two judges are scored on the same frames against the same rater and their errors overlap). Reads the files git tracks (`git ls-files`), as they stand in the work tree; untracked files are named and not read (`python3 scripts/check_judge_independence_wording.py --include-untracked` reads them). Not a prerequisite of validate: tests/test_check_judge_independence_wording.py runs the same scan inside `make test`, which is one, and holds that placement.
 	python3 scripts/check_judge_independence_wording.py
 
 hf-dataset:    ## Build the Hugging Face dataset release under hf/dataset/ from committed data/ (no images).

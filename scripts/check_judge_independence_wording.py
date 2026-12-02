@@ -28,18 +28,40 @@ neither list can outlive its sentence.
 "Independent" said of the second rater, of frames, of redraws, of a re-run of the bootstrap or
 of the project's standing towards the vendor is none of the three and is not read.
 
-Scope: the files `scripts/check_stale_prose.py` reads (every `.md`, the Space's
+Scope: the kinds of file `scripts/check_stale_prose.py` reads (every `.md`, the Space's
 sources, `scripts/*.py`, `paper/**/*.tex`, `Makefile`, `llms.txt`, `pyproject.toml`) plus
 `.zenodo.json`, `CITATION.cff` and `space/index.html`. Not read: the frozen registrations and
 rubric (never edited, and they describe a design), the historical records the stale-prose lint
 exempts for the same reason, `docs/PAPER-READ.md` (a dated record whose "was" column quotes the
 sentences a read removed), the evidence archive and the CI observations (verbatim copies), and
-this file. Exit 0 when nothing is found, 1 otherwise. Reads files only.
+this file.
+
+Which files of those kinds: the ones git tracks (`git ls-files`, the index), read as they stand
+in the work tree. The scan first walked the work tree instead, so its answer and its count
+depended on what happened to lie there: a build directory's `.md`, a scratch note, a neighbour's
+checkout (the ninth wave's verifier counted 190 files in a fresh clone where the integrator's
+tree gave 195). Now two checkouts of one commit read the same files. Consequences, each
+deliberate:
+
+- an untracked file is not read and cannot fail the gate; `main` names the untracked, unignored
+  files of a scoped kind so a draft is not mistaken for a file that was read, and
+  `--include-untracked` reads them too (for use before `git add`; it never reads an ignored file);
+- a file added to the index is read before it is committed, and an uncommitted edit to a tracked
+  file is read, since the content read is the work tree's;
+- a tracked scoped file that is missing from the work tree fails the gate: a surface that
+  cannot be read is not a surface that passed;
+- where the root is not the top of a git work tree (an unpacked source archive), there is no
+  index to ask, the work tree is walked as before, and the output says so.
+
+Exit 0 when nothing is found, 1 otherwise. Reads files and asks git for two listings; writes
+nothing.
 """
 
 from __future__ import annotations
 
+import argparse
 import re
+import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -242,7 +264,55 @@ def scan_text(text: str, rel: str) -> list[Finding]:
     return findings
 
 
-def scoped_files(repo_root: Path) -> list[Path]:
+def in_scope(rel: str) -> bool:
+    """Whether the repository-relative path `rel` is of a kind the gate reads and not exempt."""
+    parts = rel.split("/")
+    of_a_scoped_kind = (
+        rel.endswith(".md")
+        or (rel.startswith("space/src/") and rel.endswith((".tsx", ".ts")))
+        or (len(parts) == 2 and parts[0] == "scripts" and rel.endswith(".py"))
+        or (rel.startswith("paper/") and rel.endswith(".tex"))
+        or rel in _EXTRA_FILES
+    )
+    if not of_a_scoped_kind:
+        return False
+    return not (rel in _EXEMPT_FILES or rel.startswith(_EXEMPT_PREFIXES) or _SKIP_PARTS & set(parts))
+
+
+def _git_listing(repo_root: Path, *args: str) -> list[str] | None:
+    """The paths `git ls-files <args>` gives for `repo_root`, or None when `repo_root` is not
+    the top of a git work tree (a directory inside some other repository does not count: its
+    index is not a list of this root's files)."""
+    try:
+        top = subprocess.run(
+            ["git", "-C", str(repo_root), "rev-parse", "--show-toplevel"], capture_output=True, text=True, check=False
+        )
+        if top.returncode != 0 or Path(top.stdout.strip()).resolve() != repo_root.resolve():
+            return None
+        listed = subprocess.run(
+            ["git", "-C", str(repo_root), "ls-files", "-z", *args], capture_output=True, text=True, check=False
+        )
+    except OSError:
+        return None
+    if listed.returncode != 0:
+        return None
+    return sorted(p for p in listed.stdout.split("\0") if p)
+
+
+def tracked_files(repo_root: Path) -> list[str] | None:
+    """Every path in the index of `repo_root`, or None when it is not the top of a work tree."""
+    return _git_listing(repo_root, "--cached")
+
+
+def untracked_in_scope(repo_root: Path) -> list[str]:
+    """Scoped-kind files in the work tree that git neither tracks nor ignores. Not read unless
+    asked for; listed so that a draft is not taken for a file the gate passed."""
+    listed = _git_listing(repo_root, "--others", "--exclude-standard")
+    return [rel for rel in listed or [] if in_scope(rel)]
+
+
+def _walked(repo_root: Path) -> list[str]:
+    """The scoped files found by walking the work tree: the only listing there is without git."""
     paths = (
         sorted(repo_root.rglob("*.md"))
         + sorted((repo_root / "space" / "src").rglob("*.tsx"))
@@ -251,54 +321,91 @@ def scoped_files(repo_root: Path) -> list[Path]:
         + sorted((repo_root / "paper").rglob("*.tex"))
         + [repo_root / name for name in _EXTRA_FILES]
     )
-    out: list[Path] = []
-    for path in paths:
-        if not path.is_file():
-            continue
-        rel_path = path.relative_to(repo_root)
-        rel = rel_path.as_posix()
-        if rel in _EXEMPT_FILES or rel.startswith(_EXEMPT_PREFIXES) or _SKIP_PARTS & set(rel_path.parts):
-            continue
-        out.append(path)
-    return out
+    return [p.relative_to(repo_root).as_posix() for p in paths if p.is_file()]
+
+
+def scoped_listing(repo_root: Path, *, include_untracked: bool = False) -> tuple[list[str], list[str], str]:
+    """`(present, missing, source)`: the scoped files to read, the tracked scoped files that are
+    not in the work tree, and where the list came from (`"git ls-files"` or `"work tree walk"`)."""
+    tracked = tracked_files(repo_root)
+    if tracked is None:
+        return sorted({rel for rel in _walked(repo_root) if in_scope(rel)}), [], "work tree walk"
+    wanted = [rel for rel in tracked if in_scope(rel)]
+    if include_untracked:
+        wanted = sorted(set(wanted) | set(untracked_in_scope(repo_root)))
+    present = [rel for rel in wanted if (repo_root / rel).is_file()]
+    missing = [rel for rel in wanted if not (repo_root / rel).is_file()]
+    return present, missing, "git ls-files"
+
+
+def scoped_files(repo_root: Path, *, include_untracked: bool = False) -> list[Path]:
+    return [repo_root / rel for rel in scoped_listing(repo_root, include_untracked=include_untracked)[0]]
 
 
 def stale_list_entries(repo_root: Path) -> list[str]:
     """Entries of `_ALLOWED` and `_REFUSED_ANYWAY` whose sentence is no longer in their file."""
     stale: list[str] = []
+    tracked = tracked_files(repo_root)
     for name, entries in (("_ALLOWED", _ALLOWED), ("_REFUSED_ANYWAY", _REFUSED_ANYWAY)):
         for rel, frag, _reason in entries:
             path = repo_root / rel
-            if not path.is_file() or _collapse(frag) not in _collapse(path.read_text(encoding="utf-8", errors="replace")):
+            if tracked is not None and rel not in tracked:
+                # An entry excuses a sentence the gate reads; it does not read an untracked file.
+                stale.append(f"{name}: {rel}: the file is not tracked")
+            elif not path.is_file() or _collapse(frag) not in _collapse(path.read_text(encoding="utf-8", errors="replace")):
                 stale.append(f"{name}: {rel}: {frag!r} is not in the file")
     return stale
 
 
-def find_findings(repo_root: Path) -> list[Finding]:
+def find_findings(repo_root: Path, *, include_untracked: bool = False) -> list[Finding]:
     findings: list[Finding] = []
-    for path in scoped_files(repo_root):
+    for path in scoped_files(repo_root, include_untracked=include_untracked):
         text = path.read_text(encoding="utf-8", errors="replace")
         findings.extend(scan_text(text, path.relative_to(repo_root).as_posix()))
     return findings
 
 
-def main() -> int:
-    findings = find_findings(_REPO_ROOT)
+def main(argv: list[str] | None = None) -> int:
+    """`argv` is the argument list without the program name; None means none."""
+    parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
+    parser.add_argument(
+        "--include-untracked",
+        action="store_true",
+        help="also read scoped files git neither tracks nor ignores (a draft before `git add`)",
+    )
+    args = parser.parse_args(argv or [])
+    present, missing, source = scoped_listing(_REPO_ROOT, include_untracked=args.include_untracked)
+    findings = find_findings(_REPO_ROOT, include_untracked=args.include_untracked)
     stale = stale_list_entries(_REPO_ROOT)
     for finding in findings:
         print(finding.render(), file=sys.stderr)
     for line in stale:
         print(line, file=sys.stderr)
-    if findings or stale:
+    for rel in missing:
+        print(f"{rel}: tracked, in scope, and not in the work tree: not read", file=sys.stderr)
+    unread = [] if args.include_untracked or source != "git ls-files" else untracked_in_scope(_REPO_ROOT)
+    if unread:
+        shown = ", ".join(unread[:10]) + (f", and {len(unread) - 10} more" if len(unread) > 10 else "")
+        print(
+            f"check-judge-wording: note: {len(unread)} untracked file(s) of a scoped kind not read "
+            f"(`--include-untracked` reads them): {shown}",
+            file=sys.stderr,
+        )
+    if findings or stale or missing:
         print(
             f"check-judge-wording: {len(findings)} sentence(s) call a model judge independent without "
-            f"qualification, {len(stale)} stale list entr(ies) (docs/DECISIONS.md D174)",
+            f"qualification, {len(stale)} stale list entr(ies), {len(missing)} tracked file(s) missing "
+            f"(docs/DECISIONS.md D174)",
             file=sys.stderr,
         )
         return 1
-    print(f"check-judge-wording: no unqualified 'independent judge' sentence in {len(scoped_files(_REPO_ROOT))} files")
+    if source == "git ls-files":
+        what = "tracked files (git ls-files)" + (" and untracked, unignored ones" if args.include_untracked else "")
+    else:
+        what = "files (not the top of a git work tree: the work tree was walked)"
+    print(f"check-judge-wording: no unqualified 'independent judge' sentence in {len(present)} {what}")
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(main(sys.argv[1:]))
