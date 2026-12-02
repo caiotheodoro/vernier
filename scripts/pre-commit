@@ -3,4 +3,4 @@
 # docs/private/ is reachable, a credential-shaped string is tracked, a frozen file moved, or a
 # media/credential file was staged -- the fast gates only (seconds); `make validate` runs all.
 set -e
-exec make privacy-gate secret-scan check-frozen release-hygiene
+exec make privacy-gate check-privacy-compare secret-scan check-frozen release-hygiene

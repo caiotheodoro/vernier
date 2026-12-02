@@ -150,6 +150,10 @@ Published as limits.
   in its log. That check protects only on the owner's machine, before a commit or a publish.
   It matches whole lines; a paraphrase, a private sentence reflowed across lines, or a line
   under 40 characters passes.
+  `docs/PRIVACY-COMPARE.md` is the protocol for the other machines: canary tokens that any
+  clone can search for, and a receipt the owner's machine writes after a comparison that also
+  reads word runs and history. It moves nothing private. No receipt is claimed here;
+  `make check-privacy-compare` prints the state.
 - **The secret scan is pattern-based.** A credential with no recognisable prefix, outside an
   assignment to a credential-named variable, passes. It is not a substitute for provider-side
   push protection or for rotating a key that was ever committed.
