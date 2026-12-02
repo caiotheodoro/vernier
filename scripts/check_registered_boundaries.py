@@ -67,7 +67,7 @@ Added by D147, after a branch that wrote a post-hoc caveat into the card and the
     surface as an output. Every JSON file under `space/public/data/` is a registered surface
     or a declared companion.
 
-Added on the way to D151 (the entry is not written yet), after `scripts/fuzz_registered_boundaries.py` wrote one leak at a time into a
+Added by D158, after `scripts/fuzz_registered_boundaries.py` wrote one leak at a time into a
 copy of the tree and counted what rules 1 to 12 let through:
 
 13. **Other shapes.** Outside a registered section, and on every surface: a registered verdict
@@ -89,11 +89,21 @@ copy of the tree and counted what rules 1 to 12 let through:
     exporters and every JSON file rules 4 to 13 read; it knows more phrasings
     (`H5: confirmed`, `H4 is validated`, `H2 does hold`); a question is not an assertion.
 
-What this still cannot see (the fuzz report that would count it is not committed yet):
-a number on a surface that is not the record's; a verdict in words outside the phrasings of
-rule 16, or under a key that names no hypothesis and no registered key (`"verdict": "holds"`);
-a post-hoc file name assembled at run time; whether a diagnostic's hypothesis tag in
-`KNOWN_BOOLEANS` is the right one, which is a reader's judgement.
+17. **What the fuzz run still found (D158).** A string that affirms under a key `verdict` or
+    `..._verdict` (`"verdict": "holds"`) is refused in a derived artifact and on a surface. The
+    Hub dataset card's template keeps the sentences in `HUB_CARD_PHRASES` that say which of its
+    figures are not pre-registered. Rule 16 reads a hypothesis name in either case, takes a
+    hedge only from the clause the statement is in (a `;` ends a clause), no longer takes
+    `had` or `were` for one, and knows the inverted forms (`the data confirm H4`, `in favour
+    of H6`, `the verdict on H5 is that it holds`) unless the clause negates them.
+
+What this still cannot see is counted in `docs/REGISTERED-BOUNDARY-FUZZ.md`, one line per
+surviving mutant with the reason it is left: a number on a surface that is not the record's
+(`make check-reproduction` holds those, not this gate); a verdict in words outside the
+phrasings of rules 16 and 17; a boolean under a name that names no hypothesis and no
+registered key in a dated snapshot under `docs/`; a post-hoc file name assembled at run time;
+whether a diagnostic's hypothesis tag in `KNOWN_BOOLEANS` is the right one, which is a
+reader's judgement.
 """
 
 from __future__ import annotations
@@ -378,13 +388,13 @@ SURFACE_JSON: tuple[str, ...] = ("MEASUREMENT_CARD.json", "space/public/data/sta
 SURFACE_COPIES: dict[tuple[str, str], tuple[str, str]] = {
     ("space/public/data/stats.json", "h2.holds"): ("H2", "h2_holds"),
     ("space/public/data/stats.json", "agreement.h5.holds"): ("H5", "holds"),
-    # D151: the Space prints H1's three booleans under its own task names.
+    # D158: the Space prints H1's three booleans under its own task names.
     ("space/public/data/stats.json", "h1.egocentric-10k.tasks.hand_count.within_tolerance"): ("H1", "hand_ge1_rate.within_2pp_tolerance"),
     ("space/public/data/stats.json", "h1.egocentric-10k.tasks.hand_eq2.within_tolerance"): ("H1", "hand_eq2_rate.within_2pp_tolerance"),
     ("space/public/data/stats.json", "h1.egocentric-10k.tasks.manipulation.within_tolerance"): ("H1", "active_manipulation_rate.within_2pp_tolerance"),
 }
 
-# --- D151 -------------------------------------------------------------------------------------
+# --- D158 -------------------------------------------------------------------------------------
 # Rule 13. Every other boolean key on the card and in the Space's data, and what it is.
 SURFACE_BOOLEANS: dict[str, str] = {
     "within_tolerance": "the 100K check of D066, not pre-registered; the 10K ones are declared copies",
@@ -416,10 +426,23 @@ SPACE_PROVENANCE: dict[str, str] = {
     "calibration": "data/wave4_analysis.json#H7_calibration",
 }
 # Rule 16. What rule 11 reads beyond PROSE_SURFACES; the fuzz report quotes its own mutants.
-FUZZ_REPORTS: tuple[str, ...] = ("docs/REGISTERED-BOUNDARY-FUZZ.json", "docs/REGISTERED-BOUNDARY-FUZZ.md")
+FUZZ_REPORTS: tuple[str, ...] = (
+    "docs/REGISTERED-BOUNDARY-FUZZ.json", "docs/REGISTERED-BOUNDARY-FUZZ.md",
+    "docs/REGISTERED-BOUNDARY-FUZZ-BASELINE.json", "docs/REGISTERED-BOUNDARY-FUZZ-BASELINE.md",
+)
 PROSE_UNREAD: frozenset[str] = frozenset({"docs/DECISIONS.md", "docs/REGISTERED-BOUNDARIES.json", "docs/REGISTERED-BOUNDARIES.md", *FUZZ_REPORTS})
 PROSE_SOURCE_GLOBS: tuple[str, ...] = ("space/README.md", "space/src/*.ts", "space/src/*.tsx", "scripts/export_hf_dataset.py", "scripts/export_hf_model.py")
-
+# Rule 17. A string under a key `verdict` or `..._verdict` that affirms something.
+VERDICT_STRING_KEY = re.compile(r"(?:^|_)verdict$", re.I)
+VERDICT_STRING_AFFIRMS = re.compile(
+    r"^\s*(?:holds?|held|confirmed|supported|met|pass(?:es|ed)?|true|yes|verified|validated|accepted|satisfied)\b", re.I
+)
+# Rule 17. The Hub dataset card is a template in the exporter; these sentences of it say what was not pre-registered.
+HUB_EXPORT = "scripts/export_hf_dataset.py"
+HUB_CARD_PHRASES: tuple[str, ...] = (
+    "The 100K rows are a disclosed extension, not pre-registered.",
+    "Exploratory, not pre-registered: the",
+)
 
 
 # --- D147 -------------------------------------------------------------------------------------
@@ -449,15 +472,25 @@ PROSE_SURFACES: tuple[str, ...] = (
 )
 # The hypotheses whose record states one boolean for the whole hypothesis, and that boolean.
 PROSE_VERDICTS: dict[str, tuple[str, str]] = {"H2": ("H2", "h2_holds"), "H4": ("H4", "holds"), "H5": ("H5", "holds"), "H6": ("H6", "holds")}
+_PROSE_NAME = r"(?<![\w-])(?i:{h})\b"  # rule 17: `h5` is H5; `h2_holds` and `R2-H5` are not a hypothesis named
 PROSE_AFFIRM = (
-    r"\b{h}\b[`*]{{0,2}}(?:\s*\([^)]{{0,80}}\))?(?:\s+(?:therefore|thus|now|still|also|indeed))?"
-    r"(?:\s+(?:holds|held|(?:does|did)\s+hold|passes|passed|stands|succeeds|succeeded"
-    r"|(?:is|was|has\s+been)\s+(?:met|confirmed|supported|validated|corroborated|accepted|borne\s+out|satisfied|established))"
-    r"|\s*(?::|--|=)\s*(?:holds|held|confirmed|supported|met|PASS|true))\b(?!\s+(?:no|false)\b)"
+    _PROSE_NAME + r"[`*]{{0,2}}(?:\s*\([^)]{{0,80}}\))?(?:\s+(?:therefore|thus|now|still|also|indeed|clearly))?"
+    r"(?:\s+(?i:holds|held|(?:does|did)\s+hold|has\s+held|passes|passed|stands|succeeds|succeeded|survives|checks\s+out"
+    r"|(?:is|was|has\s+been)\s+(?:now\s+)?(?:met|confirmed|supported|validated|corroborated|accepted|borne\s+out|satisfied"
+    r"|established|upheld|verified|true))"
+    r"|(?:\s+verdict)?\s*(?::|--|=)\s*(?:holds|held|confirmed|supported|met|PASS|true))\b(?!\s+(?:no|false)\b)"
+)
+# Rule 17: the hypothesis as the object. A clause that negates it is left (`PROSE_NEGATIONS`).
+PROSE_AFFIRM_INVERTED = (
+    r"\b(?i:confirms?|confirmed|supports?|verif(?:y|ies)|establish(?:es)?|corroborates?|validates?|in\s+favou?r\s+of)"
+    r"(?:\s*:)?\s+(?:the\s+registered\s+)?[`*]{{0,2}}" + _PROSE_NAME
+    + r"|\bverdict\s+on\s+[`*]{{0,2}}" + _PROSE_NAME + r"[`*]{{0,2}}\s+is\s+that\s+it\s+(?:holds|held|is\s+met|is\s+confirmed)\b"
 )
 PROSE_DENY = r"\b{h}\b(?:\s*\([^)]{{0,80}}\))?\s+(?:does not hold|did not hold|does NOT hold|is not met|was not met|fails|failed)\b"
-# A sentence with one of these before the match is a condition or a question, not a statement.
-PROSE_HEDGES = re.compile(r"\b(?:if|whether|would|unless|had|were|could|should|might|until|before)\b", re.I)
+# A clause with one of these before the match is a condition or a question, not a statement.
+# D158: `had` and `were` are gone (`We had 153 labels and H2 holds` is a statement).
+PROSE_HEDGES = re.compile(r"\b(?:if|whether|would|unless|could|should|might|until|before)\b", re.I)
+PROSE_NEGATIONS = re.compile(r"\b(?:not|no|nothing|never|neither|nor|cannot|none|without)\b|n't\b", re.I)
 
 
 def sha256(path: Path) -> str:
@@ -810,7 +843,7 @@ def check_read_graph(root: Path, tracked: list[str]) -> list[str]:
     for source in _expand(root, tracked, VERDICT_PATH_SOURCES):
         text = (root / source).read_text(errors="replace")
         for basename in post_hoc:
-            if basename in text or Path(basename).stem in text:  # D151: with or without the suffix
+            if basename in text or Path(basename).stem in text:  # D158: with or without the suffix
                 findings.append(
                     f"{source}: on the path of a registered verdict, and names the post-hoc artifact {basename}"
                 )
@@ -1173,7 +1206,7 @@ def check_surfaces(root: Path, tracked: list[str], booleans: dict[str, dict[str,
                 elif booleans[name][field] != value:
                     findings.append(f"{rel}: `{dotted}` is {value!r}; the registered {name} record says {booleans[name][field]!r}")
                 seen.append({"file": rel, "path": dotted, "section": name, "field": field})
-            elif rel in SURFACE_JSON and key not in SURFACE_BOOLEANS:  # D151
+            elif rel in SURFACE_JSON and key not in SURFACE_BOOLEANS:  # D158
                 findings.append(f"{rel}: boolean `{dotted}` is under a key not listed in SURFACE_BOOLEANS")
     declared_seen = {(item["file"], item["path"]) for item in seen}
     for (rel, dotted) in sorted(set(SURFACE_COPIES) - declared_seen):
@@ -1207,25 +1240,35 @@ def prose_files(tracked: list[str]) -> list[str]:
     return listed + sorted(p for p in wider if p not in listed and p not in PROSE_UNREAD)
 
 
+def _clause_start(text: str, at: int) -> int:
+    """Where the clause holding `at` begins: after the last full stop, semicolon or blank line."""
+    return max(text.rfind(".", 0, at), text.rfind(";", 0, at), text.rfind("\n\n", 0, at)) + 1
+
+
 def _prose_findings(root: Path, rel: str, wanted: tuple[tuple[str, str, bool], ...]) -> list[str]:
     findings: list[str] = []
     text = (root / rel).read_text(errors="replace")
+    lowered = text.lower()
     for hypothesis, field, holds in wanted:
-        if hypothesis not in text:
+        if hypothesis.lower() not in lowered:
             continue
-        pattern = (PROSE_DENY if holds else PROSE_AFFIRM).format(h=re.escape(hypothesis))
-        for match in re.finditer(pattern, text):
-            start = max(text.rfind(".", 0, match.start()), text.rfind("\n\n", 0, match.start())) + 1
-            if PROSE_HEDGES.search(text[start:match.start()]):
-                continue
-            if re.match(r"[^.!?\n]*\?", text[match.end():]):  # D151: a question asserts nothing
-                continue
-            line = text.count("\n", 0, match.start()) + 1
-            said = " ".join(match.group(0).split())
-            findings.append(
-                f"{rel}:{line}: says `{said}`; the registered {hypothesis} record says "
-                f"`{field}` is {str(holds).lower()}"
-            )
+        name = re.escape(hypothesis)
+        patterns = [(PROSE_DENY.format(h=name), False)] if holds else [
+            (PROSE_AFFIRM.format(h=name), False), (PROSE_AFFIRM_INVERTED.format(h=name), True),
+        ]
+        for pattern, inverted in patterns:
+            for match in re.finditer(pattern, text):
+                before = text[_clause_start(text, match.start()):match.start()]
+                if PROSE_HEDGES.search(before) or (inverted and PROSE_NEGATIONS.search(before)):
+                    continue
+                if re.match(r"[^.!?\n]*\?", text[match.end():]):  # D158: a question asserts nothing
+                    continue
+                line = text.count("\n", 0, match.start()) + 1
+                said = " ".join(match.group(0).split())
+                findings.append(
+                    f"{rel}:{line}: says `{said}`; the registered {hypothesis} record says "
+                    f"`{field}` is {str(holds).lower()}"
+                )
     return findings
 
 
@@ -1256,6 +1299,8 @@ def _shapes(obj: Any, verdict_keys: frozenset[str]) -> list[tuple[str, str]]:
             found.append((dotted, f"holds {value!r} under a registered verdict key; a verdict is a boolean"))
         elif HYPOTHESIS_KEY.match(key):
             found.append((dotted, f"is {value!r} under a key that names a hypothesis"))
+        elif VERDICT_STRING_KEY.search(key) and isinstance(value, str) and VERDICT_STRING_AFFIRMS.match(value):  # rule 17
+            found.append((dotted, f"is {value!r} under a key that says it is a verdict"))
         elif (REGISTRATION_KEY.match(key) and value is True) or (
             key in REGISTRATION_LABEL_KEYS and isinstance(value, str) and value.lower().replace("-", "_") in REGISTRATION_WORDS
         ):
@@ -1301,6 +1346,11 @@ def check_shapes(root: Path, tracked: list[str], booleans: dict[str, dict[str, b
             findings.append(f"{rel}: MIXED_OTHER lists `{key}`, which the file no longer has")
     for mixed in sorted(d.path for d in DERIVED if d.kind == "mixed" and d.path not in MIXED_OTHER):
         findings.append(f"{mixed}: a mixed file with no entry in MIXED_OTHER")
+    if (root / HUB_EXPORT).is_file():  # rule 17
+        template = (root / HUB_EXPORT).read_text(errors="replace")
+        for phrase in HUB_CARD_PHRASES:
+            if phrase not in template:
+                findings.append(f"{HUB_EXPORT}: the Hub card's template no longer says `{phrase}`")
     return findings
 
 
@@ -1378,7 +1428,7 @@ def audit(root: Path, tracked: list[str]) -> tuple[dict[str, Any], list[str]]:
     findings.extend(prose_findings)
     companion_findings, companions = check_companions(root, tracked, booleans)
     findings.extend(companion_findings)
-    findings.extend(check_shapes(root, tracked, booleans))  # D151
+    findings.extend(check_shapes(root, tracked, booleans))  # D158
     findings.extend(check_references(root))
     payload: dict[str, Any] = {
         "decision": DECISION,

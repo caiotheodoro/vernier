@@ -1,0 +1,280 @@
+"""`scripts/fuzz_registered_boundaries.py` and its committed reports (D158).
+
+The whole fuzz run takes minutes and is `make check-registered-boundary-fuzz`. What runs here:
+the committed report is held to the digests of the gate and of the fuzzer in the work tree, to
+its own arithmetic and to the triage rules; a sample of its mutants is rerun through the gate
+as it is (no cache), and one family is rerun through the fuzzer's own command line; the triage
+rules are tested on made-up reports. The dated comparison against the earlier gate is read
+for what it can still be held to.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import random
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(_ROOT / "scripts"))
+
+import check_registered_boundaries as gate  # noqa: E402
+import fuzz_registered_boundaries as fuzz  # noqa: E402
+
+_BASELINE_JSON = "docs/REGISTERED-BOUNDARY-FUZZ-BASELINE.json"
+_BASELINE_MD = "docs/REGISTERED-BOUNDARY-FUZZ-BASELINE.md"
+_RERUN = "rerun `make registered-boundary-fuzz` (and `make registered-boundary-fuzz-baseline`) and read the diff"
+
+
+def _sha(rel: str) -> str:
+    return hashlib.sha256((_ROOT / rel).read_bytes()).hexdigest()
+
+
+@pytest.fixture(scope="module")
+def report() -> dict[str, Any]:
+    return json.loads((_ROOT / fuzz.REPORT_JSON).read_text())
+
+
+@pytest.fixture(scope="module")
+def baseline() -> dict[str, Any]:
+    return json.loads((_ROOT / _BASELINE_JSON).read_text())
+
+
+def test_the_report_was_run_with_this_gate_and_this_fuzzer(report: dict[str, Any]) -> None:
+    assert report["gate_sha256"] == _sha("scripts/check_registered_boundaries.py"), _RERUN
+    assert report["fuzzer_sha256"] == _sha("scripts/fuzz_registered_boundaries.py"), _RERUN
+    assert report["decision"] == fuzz.DECISION
+    assert report["seed"] == fuzz.DEFAULT_SEED
+    assert "gate_rev" not in report
+
+
+def test_the_report_adds_up_and_the_page_is_its_rendering(report: dict[str, Any]) -> None:
+    mutants = report["mutants"]
+    leaks = [m for m in mutants if m["family"] != "control"]
+    controls = [m for m in mutants if m["family"] == "control"]
+    assert len({m["id"] for m in mutants}) == len(mutants)
+    assert report["n_mutants"] == len(leaks) == report["n_refused"] + report["n_survivors"]
+    assert report["n_refused"] == sum(1 for m in leaks if m["outcome"] == "refused")
+    assert report["n_controls"] == len(controls)
+    assert report["n_controls_refused"] == len(report["controls_refused"]) == sum(1 for m in controls if m["outcome"] != "passed")
+    assert [s["id"] for s in report["survivors"]] == [m["id"] for m in leaks if m["outcome"] != "refused"]
+    assert report["n_survivors"] == report["n_survivors_held_by_check_reproduction"] + report["n_survivors_no_gate"]
+    assert report["n_survivors_held_by_check_reproduction"] == sum(1 for s in report["survivors"] if s["held_by_check_reproduction"])
+    for family, row in report["families"].items():
+        mine = [m for m in mutants if m["family"] == family]
+        assert row["mutants"] == len(mine) == row["refused"] + row["report_only"] + row["passed"] + row["gate_crashed"]
+        for outcome in ("refused", "report_only", "passed", "gate_crashed"):
+            assert row[outcome] == sum(1 for m in mine if m["outcome"] == outcome)
+    assert (_ROOT / fuzz.REPORT_MD).read_text() == fuzz.render_md(report)
+    assert (_ROOT / fuzz.REPORT_JSON).read_text() == fuzz.render_json(report)
+
+
+def test_the_committed_report_is_one_the_fuzzer_accepts(report: dict[str, Any]) -> None:
+    assert fuzz.problems(report) == []
+    assert report["n_controls_refused"] == 0
+    assert all(row["gate_crashed"] == 0 for row in report["families"].values())
+    for survivor in report["survivors"]:
+        found = fuzz.accepted(survivor["id"])
+        assert found is not None, survivor["id"]
+        assert survivor["accepted_because"] == found.because
+        assert survivor["held_by_check_reproduction"] is found.reproduced
+
+
+def test_a_survivor_said_to_be_reproduced_is_in_a_file_check_reproduction_rewrites(report: dict[str, Any]) -> None:
+    outputs = fuzz.reproduced_outputs()
+    held = [s for s in report["survivors"] if s["held_by_check_reproduction"]]
+    assert held
+    for survivor in held:
+        assert survivor["files"] and set(survivor["files"]) <= outputs, survivor
+    # and the other way: a reason that names that gate is flagged as held by it
+    for pattern, acceptance in fuzz.ACCEPTED.items():
+        assert ("`make check-reproduction` rewrites this file" in acceptance.because) is acceptance.reproduced, pattern
+
+
+def test_the_heldout_family_is_whole_and_is_not_what_the_gate_was_tuned_on(report: dict[str, Any]) -> None:
+    ids = [m["id"] for m in report["mutants"] if m["family"] == "prose-heldout"]
+    assert len(ids) == len(fuzz._HELDOUT_SENTENCES) == len(set(fuzz._HELDOUT_SENTENCES))
+    # No held-out sentence is one the tuned prose family writes.
+    tuned = {m["id"] for m in report["mutants"] if m["family"] == "prose"}
+    for template in fuzz._HELDOUT_SENTENCES:
+        for hypothesis in fuzz._H:
+            assert not any(i.endswith(template.format(h=hypothesis)) for i in tuned)
+
+
+def test_the_corpus_is_the_same_twice_and_another_seed_draws_another() -> None:
+    tracked = gate.tracked_files(_ROOT)
+    first = [m.id for m in fuzz.generate(gate, _ROOT, tracked, 0)]
+    assert first == [m.id for m in fuzz.generate(gate, _ROOT, tracked, 0)]
+    assert first != [m.id for m in fuzz.generate(gate, _ROOT, tracked, 1)]
+
+
+def _sample(report: dict[str, Any]) -> list[str]:
+    """Up to two mutants of every family, one refused and one not where there is one, drawn with a fixed seed."""
+    rng = random.Random(158)
+    chosen: list[str] = []
+    for family in sorted(report["families"]):
+        mine = [m for m in report["mutants"] if m["family"] == family]
+        refused = [m["id"] for m in mine if m["outcome"] == "refused"]
+        other = [m["id"] for m in mine if m["outcome"] != "refused"]
+        chosen += [rng.choice(group) for group in (refused, other) if group]
+    return chosen
+
+
+def test_a_sample_of_mutants_has_the_stated_outcome_under_the_gate_as_it_is(tmp_path: Path, report: dict[str, Any]) -> None:
+    """No cache and none of the fuzzer's runner: mirror, write the mutant, call `gate.audit`."""
+    assert not getattr(gate, "_fuzz_accelerated", False)
+    tracked = gate.tracked_files(_ROOT)
+    wanted = fuzz.mirror_set(gate, tracked)
+    fuzz.build_mirror(_ROOT, tmp_path, wanted)
+    payload, findings = gate.audit(tmp_path, wanted)
+    assert findings == []
+    reference = gate.render_json(payload)
+    stated = {m["id"]: m["outcome"] for m in report["mutants"]}
+    by_id = {m.id: m for m in fuzz.generate(gate, _ROOT, tracked, report["seed"])}
+    sample = _sample(report)
+    assert len(sample) >= 20
+    for mutant_id in sample:
+        assert mutant_id in by_id, f"{mutant_id}: in the report and no longer generated; {_RERUN}"
+        mutant = by_id[mutant_id]
+        saved = {rel: (tmp_path / rel).read_bytes() for rel in mutant.files}
+        mutant.apply(tmp_path)
+        payload, findings = gate.audit(tmp_path, sorted({*wanted, *mutant.adds}))
+        outcome = "refused" if findings else "report_only" if gate.render_json(payload) != reference else "passed"
+        for rel, content in saved.items():
+            (tmp_path / rel).write_bytes(content)
+        for rel in mutant.adds:
+            (tmp_path / rel).unlink(missing_ok=True)
+        assert outcome == stated[mutant_id], (mutant_id, findings[:2])
+
+
+def test_the_command_line_reruns_the_heldout_family_to_the_same_outcomes(report: dict[str, Any]) -> None:
+    before = {rel: _sha(rel) for rel in (fuzz.REPORT_JSON, fuzz.REPORT_MD)}
+    proc = subprocess.run(
+        [sys.executable, str(_ROOT / "scripts/fuzz_registered_boundaries.py"), "--only", "prose-heldout:"],
+        capture_output=True, text=True, check=False, cwd=_ROOT,
+    )
+    assert proc.returncode == 0, proc.stderr
+    body, _, last = proc.stdout.rstrip().rpartition("\n")
+    assert json.loads(body)["mutants"] == [m for m in report["mutants"] if m["family"] == "prose-heldout"]
+    assert last.startswith("fuzz-registered-boundaries:")
+    assert before == {rel: _sha(rel) for rel in before}  # `--only` writes nothing
+
+
+def _made_up(survivors: list[dict[str, Any]], controls_refused: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+    return {"survivors": survivors, "controls_refused": controls_refused or []}
+
+
+def _survivor(mutant_id: str, files: list[str]) -> dict[str, Any]:
+    found = fuzz.accepted(mutant_id)
+    return {
+        "id": mutant_id, "what": mutant_id, "files": files,
+        "accepted_because": found.because if found else None,
+        "held_by_check_reproduction": bool(found and found.reproduced),
+    }
+
+
+def test_an_untriaged_survivor_fails_the_run(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(fuzz, "ACCEPTED", {})
+    found = fuzz.problems(_made_up([_survivor("label:data/x.json:dropped", ["data/x.json"])]))
+    assert found == ["survivor not accepted: label:data/x.json:dropped [label:data/x.json:dropped]"]
+
+
+def test_a_pattern_no_survivor_matches_fails_the_run(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(fuzz, "ACCEPTED", {r"value:.*": fuzz.Acceptance("because"), r"read:.*:glob": fuzz.Acceptance("because")})
+    found = fuzz.problems(_made_up([_survivor("value:space/public/data/stats.json:h2.design_effect_max", ["space/public/data/stats.json"])]))
+    assert found == ["ACCEPTED lists `read:.*:glob`, and no surviving mutant matches it; remove the entry"]
+
+
+def test_a_refused_control_fails_the_run(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(fuzz, "ACCEPTED", {})
+    found = fuzz.problems(_made_up([], [{"id": "control:x", "what": "a control", "first_finding": "README.md:1: says"}]))
+    assert found == ["control refused: a control: README.md:1: says"]
+
+
+def test_reproduced_is_refused_for_a_file_check_reproduction_does_not_rewrite(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(fuzz, "ACCEPTED", {r"value:.*": fuzz.Acceptance("because", reproduced=True)})
+    assert "docs/AVAILABILITY.json" not in fuzz.reproduced_outputs()
+    assert "space/public/data/stats.json" in fuzz.reproduced_outputs()
+    assert fuzz.problems(_made_up([_survivor("value:space/public/data/stats.json:x", ["space/public/data/stats.json"])])) == []
+    found = fuzz.problems(_made_up([_survivor("value:docs/AVAILABILITY.json:x", ["docs/AVAILABILITY.json"])]))
+    assert len(found) == 1 and "which does not rewrite ['docs/AVAILABILITY.json']" in found[0]
+    found = fuzz.problems(_made_up([_survivor("value:nothing", [])]))
+    assert len(found) == 1 and "held by check-reproduction" in found[0]
+
+
+def test_a_pattern_must_match_the_whole_id_and_two_patterns_for_one_id_are_an_error(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(fuzz, "ACCEPTED", {r"read:.*:glob": fuzz.Acceptance("a"), r"read:scripts/.*": fuzz.Acceptance("b")})
+    found = fuzz.accepted("read:src/vernier/x.py:glob")
+    assert found is not None and found.because == "a"
+    assert fuzz.accepted("read:src/vernier/x.py:glob:more") is None
+    assert fuzz.accepted("xread:src/vernier/x.py:glob") is None
+    with pytest.raises(RuntimeError, match="more than one pattern"):
+        fuzz.accepted("read:scripts/x.py:glob")
+
+
+def test_no_committed_pattern_overlaps_another(report: dict[str, Any]) -> None:
+    for mutant in report["mutants"]:
+        fuzz.accepted(mutant["id"])  # raises on an overlap
+
+
+# --- the dated comparison -----------------------------------------------------------------------
+
+def test_the_baseline_is_the_same_corpus_against_an_earlier_gate(report: dict[str, Any], baseline: dict[str, Any]) -> None:
+    assert [(m["id"], m["family"]) for m in baseline["mutants"]] == [(m["id"], m["family"]) for m in report["mutants"]], _RERUN
+    assert baseline["fuzzer_sha256"] == report["fuzzer_sha256"], _RERUN
+    assert baseline["seed"] == report["seed"]
+    assert baseline["gate_sha256"] != report["gate_sha256"]
+    assert len(baseline["gate_rev"]) == 40
+    title = f"Registered boundary: the gate at {baseline['gate_rev'][:12]} under today's mutants"
+    assert (_ROOT / _BASELINE_MD).read_text() == fuzz.render_md(baseline, title)
+    shown = subprocess.run(
+        ["git", "-C", str(_ROOT), "show", f"{baseline['gate_rev']}:scripts/check_registered_boundaries.py"], capture_output=True, check=False,
+    )
+    if shown.returncode != 0:
+        pytest.skip("the baseline's commit is not in this clone (a shallow checkout); its gate digest cannot be recomputed")
+    assert hashlib.sha256(shown.stdout).hexdigest() == baseline["gate_sha256"]
+
+
+@pytest.mark.xfail(strict=True, reason=(
+    "Known and open (D158): the ACCEPTED pattern for data/e2_100k_eval.json#published_comparison is wider than the two mutants "
+    "that survive, so the baseline page marks `still survives` on mutants of that section the gate in the work tree refuses. "
+    "Narrowing the pattern changes the fuzzer's digest and needs both reports rerun."
+))
+def test_the_baseline_page_reads_each_survivor_the_way_the_main_report_does(report: dict[str, Any], baseline: dict[str, Any]) -> None:
+    now = {m["id"]: m["outcome"] for m in report["mutants"]}
+    for survivor in baseline["survivors"]:
+        # `still survives` on the page means accepted_because is set; `refused` means it is not.
+        assert (survivor["accepted_because"] is not None) is (now[survivor["id"]] != "refused"), survivor["id"]
+
+
+def test_nothing_the_earlier_gate_refused_gets_through_now(report: dict[str, Any], baseline: dict[str, Any]) -> None:
+    """On this corpus the added rules took nothing away: refused then is refused now."""
+    now = {m["id"]: m["outcome"] for m in report["mutants"]}
+    weaker = [m["id"] for m in baseline["mutants"] if m["family"] != "control" and m["outcome"] == "refused" and now[m["id"]] != "refused"]
+    assert weaker == []
+
+
+def test_the_reports_are_not_read_as_prose() -> None:
+    read = set(gate.prose_files(gate.tracked_files(_ROOT)))
+    for rel in (fuzz.REPORT_JSON, fuzz.REPORT_MD, _BASELINE_JSON, _BASELINE_MD):
+        assert (_ROOT / rel).is_file()
+        assert rel in gate.FUZZ_REPORTS and rel not in read
+
+
+def test_the_makefile_runs_the_fuzzer_and_validate_does_not() -> None:
+    makefile = (_ROOT / "Makefile").read_text()
+    for target, command in (
+        ("registered-boundary-fuzz", "python3 scripts/fuzz_registered_boundaries.py --write\n"),
+        ("check-registered-boundary-fuzz", "python3 scripts/fuzz_registered_boundaries.py\n"),
+        ("registered-boundary-fuzz-baseline", f"--out {_BASELINE_JSON}\n"),
+    ):
+        block = makefile.split(f"\n{target}:", 1)[1].split("\n\n", 1)[0] + "\n"
+        assert command in block, target
+    validate = makefile.split("\nvalidate:", 1)[1].split("\n", 1)[0]
+    assert "registered-boundary-fuzz" not in validate
+    assert "check-registered-boundaries" in validate

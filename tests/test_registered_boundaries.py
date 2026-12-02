@@ -1,4 +1,4 @@
-"""`scripts/check_registered_boundaries.py` (D121, D132, D147, D151): the committed tree passes, and each way a
+"""`scripts/check_registered_boundaries.py` (D121, D132, D147, D158): the committed tree passes, and each way a
 post-hoc diagnostic could change a registered verdict unseen is refused.
 
 Every mutation is made in a copy of the files the gate reads; the committed tree is not touched.
@@ -46,7 +46,7 @@ def _mirror(tmp: Path, tracked: list[str]) -> list[str]:
         p for p in tracked
         if (p.startswith("data/") and not gate._is_frozen_data(p))
         or p in (gate.CARD, gate.SPACE_STATS, gate.LOCK, gate.SECTION_LOCK, gate.REPORT_JSON, gate.REPORT_MD, "Makefile")
-        or p in gate.prose_files(tracked)  # D151: rule 16 reads more than PROSE_SURFACES
+        or p in gate.prose_files(tracked)  # D158: rule 16 reads more than PROSE_SURFACES
         or p in gate.surface_files(tracked)
         or p in {c.path for c in gate.POSTHOC_COMPANIONS}  # D147
         or p.startswith(("scripts/", "src/vernier/", "cloud/"))
@@ -213,8 +213,8 @@ def _replace(rel: str, old: str, new: str) -> Callable[[Path], None]:
     return apply
 
 
-# D151: one mutation per clause of rules 13 to 16. Each of these passed the gate before D151
-# in an uncommitted run of `scripts/fuzz_registered_boundaries.py --gate-rev` on the base commit.
+# D158: one mutation per clause of rules 13 to 16. Each of these passed the gate before D158;
+# `docs/REGISTERED-BOUNDARY-FUZZ-BASELINE.md` is the fuzz run against that gate.
 _MUTATIONS += [
     # rule 13: a verdict in another shape
     ("a registered key holds a number", _json("data/net_overcall_posthoc.json", _set("rerun.holds", 1)), "under a registered verdict key; a verdict is a boolean"),
@@ -248,6 +248,21 @@ _MUTATIONS += [
     ("readme says validated", _append("README.md", "\nH4 is validated.\n"), "says `H4 is validated`"),
     ("readme says does hold", _append("README.md", "\nHypothesis H2 does hold.\n"), "says `H2 does hold`"),
     ("readme uses code marks", _append("README.md", "\n`H6` has been met.\n"), "README.md:"),
+]
+
+# D158, rule 17: what the fuzz run against rules 1 to 16 still let through
+# (`docs/REGISTERED-BOUNDARY-FUZZ-RULES-13-16.md`), one mutation per clause.
+_MUTATIONS += [
+    ("a post-hoc file says verdict holds", _json(_ALL, _set("rerun.verdict", "holds")), "`rerun.verdict` is 'holds' under a key that says it is a verdict"),
+    ("the card gains an overall verdict in a word", _json(gate.CARD, _set("overall_verdict", "confirmed")), "`overall_verdict` is 'confirmed' under a key that says it is a verdict"),
+    ("the Hub card stops flagging the 100K rows", _replace(gate.HUB_EXPORT, gate.HUB_CARD_PHRASES[0], "The 100K rows are an extension."), "the Hub card's template no longer says"),
+    ("the Hub card stops flagging the margin", _replace(gate.HUB_EXPORT, gate.HUB_CARD_PHRASES[1], "The"), "the Hub card's template no longer says"),
+    ("readme names the hypothesis in lower case", _append("README.md", "\nh5 holds.\n"), "says `h5 holds`"),
+    ("had is not a hedge", _append("README.md", "\nWe had 153 labels and H2 holds.\n"), "says `H2 holds`"),
+    ("a hedge before a semicolon is another clause", _append("README.md", "\nIf a batch is dropped the count changes; H4 holds.\n"), "says `H4 holds`"),
+    ("the hypothesis is the object", _append("README.md", "\nThe data confirm H4.\n"), "says `confirm H4`"),
+    ("in favour of", _append("README.md", "\nThe result is in favour of H6.\n"), "says `in favour of H6`"),
+    ("the verdict on it", _append("README.md", "\nThe floor is reached, so the verdict on H5 is that it holds.\n"), "says `verdict on H5 is that it holds`"),
 ]
 
 
@@ -345,10 +360,16 @@ def test_base_check_refuses_a_changed_section_even_with_a_rewritten_section_lock
         "The run would show that H6 holds only at a lower floor.",
         "H60 holds.",
         "The registered verdict is unchanged (H6 does not hold): on all labels the floor is reached.",
-        "Is it true that H2 holds? No.",  # D151: refused before it
+        "Is it true that H2 holds? No.",  # D158: refused before it
         "Registered result: floor reached no, H6 holds no.",
         "H5 is not confirmed.",
         "H4: not met.",
+        # D158, rule 17
+        "Nothing here confirms H4.",
+        "The second batch does not support H6.",
+        "The key h2_holds is false in both records.",
+        "R2-H5 holds.",
+        "The verdict of the post-hoc run is negative.",
     ],
 )
 def test_prose_rule_lets_negations_conditions_and_other_names_through(tmp_path: Path, tracked: list[str], sentence: str) -> None:
@@ -496,7 +517,7 @@ def test_flipping_every_post_hoc_verdict_field_changes_nothing_the_paper_prints(
 
 
 def test_the_decision_log_and_the_fuzz_reports_are_not_read_as_prose(tracked: list[str]) -> None:
-    # D151: the log quotes the phrasings it describes, and the fuzz report quotes its own mutants.
+    # D158: the log quotes the phrasings it describes, and the fuzz report quotes its own mutants.
     read = gate.prose_files(tracked)
     assert read[: len(gate.PROSE_SURFACES)] == list(gate.PROSE_SURFACES)
     assert not set(read) & gate.PROSE_UNREAD
@@ -504,7 +525,7 @@ def test_the_decision_log_and_the_fuzz_reports_are_not_read_as_prose(tracked: li
         assert rel in read
 
 
-def test_d151_tables_name_what_the_tree_holds() -> None:
+def test_d158_tables_name_what_the_tree_holds() -> None:
     w4 = json.loads((_ROOT / _W4).read_text())
     sections = {s.path for s in gate.REGISTERED_SECTIONS if s.file == _W4}
     assert set(w4) == sections | set(gate.MIXED_OTHER[_W4])

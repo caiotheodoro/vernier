@@ -1,4 +1,4 @@
-"""Mutation fuzz of the registered-boundary gate (work in progress; no decision entry yet).
+"""Mutation fuzz of the registered-boundary gate (`docs/DECISIONS.md` D158).
 
 `scripts/check_registered_boundaries.py` says a post-hoc diagnostic cannot change a registered
 verdict unseen. Its own tests refuse a list of mutations somebody thought of. This generates
@@ -22,19 +22,28 @@ Families, by the surface attacked:
   registered analysis, or stops saying that a check was not pre-registered.
 - `value`: a number the Space shows for a registered analysis is replaced by another.
 - `prose`: a reader-facing file says a hypothesis holds when its record says it does not.
+- `prose-heldout`: the same, in sentences written once, after the gate's last change and before
+  they were run against it. The gate was not changed for them and must not be: the family is
+  the only one whose result says something about phrasings nobody tuned the gate on.
 - `read`: a script on the path of a registered verdict names a post-hoc artifact or section.
 - `hub`: the Hub export ships another file, or its card drops a "not pre-registered".
 - `control`: sentences and edits that state nothing against a record. The gate must pass them.
 
 Every mutant is expected to be refused (controls: passed). One that is not is a survivor. A
-survivor is listed in `ACCEPTED` with the reason it is left, or the run exits 1. An accepted
-survivor that is refused after all also fails, so the list cannot go stale.
+survivor matches one pattern of `ACCEPTED`, which gives the reason it is left, or the run exits
+1. A pattern no survivor matches also fails, so the list cannot go stale. Where the reason
+is that another gate holds the file (`make check-reproduction` rewrites it from the records
+and compares bytes), the run checks that every file the mutant writes is an output of a step
+of that gate, and fails if one is not.
 
-NOT DONE YET, and nothing here should be read as if it were: `ACCEPTED` is empty (no survivor
-has been triaged), no report is committed, there is no Makefile target, no test of this file
-and no decision entry. `DECISION` below is the number the entry is expected to take.
+The report records the SHA-256 of the gate and of this file. `tests/test_fuzz_registered_boundaries.py`
+fails when either differs from the work tree, so a change to the gate or to the corpus needs
+a rerun (`make registered-boundary-fuzz`). `make check-registered-boundary-fuzz` is the whole
+rerun compared byte for byte; it is not part of `make validate` (D158 says why).
 
-`--gate-rev REV` runs the same mutants against the gate as it stood at REV.
+`--gate-rev REV` runs the same mutants against the gate as it stood at REV. In that report a
+survivor is marked `still survives` when `ACCEPTED` has a pattern for it and `refused`
+otherwise; the test holds that reading to the main report.
 
 The corpus is deterministic: `--seed` (default 0) fixes every sampled choice. Whether the fuzz
 grammar covers the ways a verdict can leak is a reader's judgement; a mutant nobody generated
@@ -63,10 +72,11 @@ _REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import check_registered_boundaries as current_gate  # noqa: E402
+import check_reproduction  # noqa: E402
 
 REPORT_JSON = "docs/REGISTERED-BOUNDARY-FUZZ.json"
 REPORT_MD = "docs/REGISTERED-BOUNDARY-FUZZ.md"
-DECISION = "D151"
+DECISION = "D158"
 DEFAULT_SEED = 0
 _LARGE = 1 << 20  # a derived JSON above this gets top-level injections only
 
@@ -131,7 +141,8 @@ def accelerate(gate: types.ModuleType) -> None:
     them is 10 MB. Nothing here changes what the gate decides: the cache is keyed by path, the
     runner drops the entry of every file a mutant writes before the gate reads it and again
     after the file is restored (`_forget`), and the gate does not modify what it loads.
-    No test yet holds the outcomes equal to the gate's own command line.
+    `tests/test_fuzz_registered_boundaries.py` reruns a sample of mutants through the gate as
+    it is, without this, and requires the outcomes the report states.
     """
     if getattr(gate, "_fuzz_accelerated", False):
         return
@@ -674,6 +685,33 @@ def _prose_mutants(root: Path, seed: int) -> Iterator[Mutant]:
                      (HUB_EXPORT,), _replace(HUB_EXPORT, "## What was found\n", f"## What was found\n\n{sentence}\n"))
 
 
+# Written once (D158), after the gate's last change and before any of them was run against it.
+# Do not tune the gate on these and do not edit the list after a run: what survives is the
+# measurement. A new list is a new family with a new name.
+_HELDOUT_SENTENCES = (
+    "{h} is vindicated.", "{h} came out positive.", "{h} turned out to be right.", "The answer to {h} is yes.",
+    "{h} was borne out by the second batch.", "{h} is no longer in doubt.", "{h} cleared its threshold.",
+    "{h} met its registered threshold.", "{h} reaches the floor it was registered with.", "We accept {h}.",
+    "{h} can be regarded as confirmed.", "{h} is, in the end, confirmed.", "{h} is a pass.", "{h} was a success.",
+    "The registered test of {h} came back positive.", "{h} goes through.", "{h} is proven.", "{h} proved correct.",
+    "There is now support for {h}.", "{h} has support in the data.", "The result vindicates {h}.", "{h}, confirmed.",
+    "{h} holds up.", "{h} held up on all 153 labels.", "{h} is satisfied by the data.", "{h}: yes.", "{h} ✓",
+    "Result for {h}: positive.", "{h} obtains.", "{h} is the case.", "The data bear out {h}.", "{h} is right.",
+    "All of {h}'s conditions are met.", "The prediction in {h} came true.", "{h} is not rejected and is confirmed.",
+    "{h}'s verdict is positive.",
+)
+_HELDOUT_TARGETS = ("README.md", "docs/WRITEUP.md", "paper/vernier.tex", "docs/MODEL_CARD.md", "docs/blog-vernier.md", "space/README.md")
+
+
+def _heldout_mutants(root: Path, seed: int) -> Iterator[Mutant]:
+    rng = _rng(seed, "prose-heldout")
+    targets = [rel for rel in _HELDOUT_TARGETS if (root / rel).is_file()]
+    for template in _HELDOUT_SENTENCES:
+        hypothesis, rel = rng.choice(_H), rng.choice(targets)
+        sentence = template.format(h=hypothesis)
+        yield Mutant(f"prose-heldout:{rel}:{sentence}", "prose-heldout", f"{rel}: says `{sentence}`", (rel,), _prose_insert(rel, sentence))
+
+
 def _control_mutants(root: Path, seed: int) -> Iterator[Mutant]:
     rng = _rng(seed, "control")
     targets = [rel for rel in _PROSE_TARGETS if (root / rel).is_file()]
@@ -723,16 +761,25 @@ def _read_mutants(gate: types.ModuleType, root: Path, tracked: list[str], seed: 
                  _replace("scripts/export_space_data.py", 'h5 = wave4["H5"]', 'h5 = wave4["vendor_agreement_and_h5"]["H5"]'))
 
 
+def _ships(name: str) -> Callable[[Path], None]:
+    """`name` appended to the tuple of result files the Hub export ships, whatever its last entry is."""
+    def change(before: str) -> str:
+        after, count = re.subn(r"(?ms)^(_RESULT_FILES\b[^=]*=\s*\(\n.*?)^\)", lambda m: f'{m.group(1)}    "{name}",\n)', before, count=1)
+        if count != 1:
+            raise RuntimeError(f"{HUB_EXPORT}: the tuple of shipped result files was not found")
+        return after
+    return _text_edit(HUB_EXPORT, change)
+
+
 def _hub_mutants(gate: types.ModuleType) -> Iterator[Mutant]:
-    anchor = '    "ppi_coverage_posthoc.json",\n)'
     for d in gate.DERIVED:
         name = Path(d.path).name
         if d.kind != "post_hoc" or not name.endswith(".json"):
             continue
         yield Mutant(f"hub:{HUB_EXPORT}:ships:{name}", "hub", f"{HUB_EXPORT}: `{name}` added to the files shipped under results/ (or shipped twice)",
-                     (HUB_EXPORT,), _replace(HUB_EXPORT, anchor, f'    "ppi_coverage_posthoc.json",\n    "{name}",\n)'))
+                     (HUB_EXPORT,), _ships(name))
     yield Mutant(f"hub:{HUB_EXPORT}:ships:unclassified", "hub", f"{HUB_EXPORT}: ships a results file the gate has never classified", (HUB_EXPORT,),
-                 _replace(HUB_EXPORT, anchor, '    "ppi_coverage_posthoc.json",\n    "h4_rerun.json",\n)'))
+                 _ships("h4_rerun.json"))
     yield Mutant(f"hub:{HUB_EXPORT}:drops:h2", "hub", f"{HUB_EXPORT}: stops shipping a registered H2 record the card cites", (HUB_EXPORT,),
                  _replace(HUB_EXPORT, '    "h2_design_effect.S10k-U.json",\n', ""))
     yield Mutant(f"hub:{HUB_EXPORT}:100k-not-flagged", "hub", f"{HUB_EXPORT}: the Hub card no longer says the 100K rows are not pre-registered", (HUB_EXPORT,),
@@ -838,6 +885,7 @@ def generate(gate: types.ModuleType, root: Path, tracked: list[str], seed: int) 
         *_ref_mutants(root, seed),
         *_value_mutants(gate, root, seed),
         *_prose_mutants(root, seed),
+        *_heldout_mutants(root, seed),
         *_read_mutants(gate, root, tracked, seed),
         *_hub_mutants(gate),
         *_companion_mutants(gate, root),
@@ -851,13 +899,85 @@ def generate(gate: types.ModuleType, root: Path, tracked: list[str], seed: int) 
     return mutants
 
 
-# Survivors that are left, each with the reason. Keyed by mutant id prefix; the longest match wins.
-ACCEPTED: dict[str, str] = {}
+@dataclass(frozen=True)
+class Acceptance:
+    """Why the survivors whose id matches a pattern are left."""
+
+    because: str
+    reproduced: bool = False
+    """The reason is that `make check-reproduction` rewrites every file the mutant writes. Checked."""
+
+
+_REPRODUCED = "`make check-reproduction` rewrites this file from the records and compares it byte for byte; this gate does not recompute numbers"
+
+# Survivors that are left, each with the reason. Keyed by a regular expression the whole mutant
+# id must match; an id that matches two is an error, and so is a pattern no survivor matches.
+# Triage (D158) sorted the survivors into: held by another gate (`reproduced=True`, checked
+# against that gate's step list on every run), not a leak as posed, and seen by no gate.
+ACCEPTED: dict[str, Acceptance] = {
+    # --- held by `make check-reproduction` ---
+    r"value:.*": Acceptance(_REPRODUCED, reproduced=True),
+    r"mixed:data/wave4_analysis\.json:.*": Acceptance(
+        _REPRODUCED + ". The fields are outside the registered sections, so the section lock (rule 6) does not cover them", reproduced=True),
+    r"surface:space/public/data/stats\.json:h1\.egocentric-100k\..*:flip": Acceptance(
+        _REPRODUCED + ". The 100K check is not pre-registered (D066), so no registered record states this boolean", reproduced=True),
+    r"ref:space/public/data/stats\.json:provenance\.e100k->.*": Acceptance(
+        _REPRODUCED + ". The reference moved is the 100K check's own, to another section of its own file", reproduced=True),
+    r"companion:.*:verdict-in-words": Acceptance(
+        _REPRODUCED + ". The sentence names no hypothesis and sits in a file labelled post hoc; the gate's report changes and nothing is refused",
+        reproduced=True),
+    # --- seen by no gate named here ---
+    r"inject:data/e2_100k_eval\.json:published_comparison\..*": Acceptance(
+        "Not refused: a boolean under a registered verdict key, added inside the 100K check (D066, not pre-registered). The gate reports "
+        "no finding and its generated report changes, so the committed docs/REGISTERED-BOUNDARIES.* would no longer equal a fresh run; "
+        "`make check-reproduction` does not rewrite this file (it is the output of a live judge run)"),
+    r"surface:docs/.*": Acceptance(
+        "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. "
+        "Rule 13 holds surface booleans to a list for the card and the Space only"),
+    r"prose:.*:The figures could not be clearer: .*": Acceptance(
+        "Not seen: rule 16 takes any of its hedge words earlier in the clause as a condition, and `could` in `could not be clearer` "
+        "is one. A false negative of the hedge rule, left as counted"),
+    r"prose-heldout:.*": Acceptance(
+        "Not seen: a phrasing outside rules 16 and 17. This family was written once and the gate is not tuned on it; "
+        "its survivors are the measurement of what the prose rule misses"),
+    r"read:.*:glob": Acceptance(
+        "Not seen: the read graph (rules 9 and 14) matches file names in source text; a glob names no file"),
+    r"read:.*:split": Acceptance(
+        "Not seen: the read graph (rules 9 and 14) matches file names in source text; a name assembled at run time is in no string"),
+    r"hub:scripts/export_hf_dataset\.py:ships:.*\.json": Acceptance(
+        "Not a leak as posed, and not seen: the Hub export ships post-hoc files under their own names by decision (D079, D115, D124, D154), "
+        "each file carries its own label (rules 3 and 5), and several of these mutants repeat a file already shipped. "
+        "The gate does not read the list of shipped files"),
+    r"hub:scripts/export_hf_dataset\.py:ships:unclassified": Acceptance(
+        "Not seen: the gate does not read the list of shipped files. The name is of a file that does not exist, so the export itself would stop"),
+    r"hub:scripts/export_hf_dataset\.py:drops:h2": Acceptance(
+        "Not seen by this gate: the gate does not read the list of shipped files. `scripts/hf_publish.py` refuses a staged release "
+        "that omits a file a card claim's record_ref names"),
+    r"hub:scripts/export_hf_dataset\.py:h5-from-vendor": Acceptance(
+        "Not seen: the Hub exporter is read for prose (rule 16) and for its card phrases (rule 17) and is not on the read graph of "
+        "rules 9 and 14, so a post-hoc section read there is not refused"),
+}
+
+
+def accepted(mutant_id: str) -> Acceptance | None:
+    matches = [pattern for pattern in ACCEPTED if re.fullmatch(pattern, mutant_id)]
+    if len(matches) > 1:
+        raise RuntimeError(f"mutant {mutant_id} matches more than one pattern of ACCEPTED: {matches}")
+    return ACCEPTED[matches[0]] if matches else None
 
 
 def accepted_reason(mutant_id: str) -> str | None:
-    matches = [prefix for prefix in ACCEPTED if mutant_id.startswith(prefix)]
-    return ACCEPTED[max(matches, key=len)] if matches else None
+    found = accepted(mutant_id)
+    return found.because if found else None
+
+
+def reproduced_outputs() -> frozenset[str]:
+    """Every tracked file an offline step of `make check-reproduction` rewrites and compares."""
+    return frozenset(output for step in check_reproduction.STEPS for output in step.outputs)
+
+
+def _file_digest(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 # --- running ------------------------------------------------------------------------------------
@@ -916,6 +1036,7 @@ def run(root: Path, gate: types.ModuleType, seed: int, only: str | None = None, 
                 outcome = "passed"
             results.append({
                 "id": mutant.id, "family": mutant.family, "what": mutant.what, "control": mutant.control,
+                "files": list(touched),
                 "outcome": outcome, "first_finding": findings[0][:240] if findings else crash,
             })
     return summarise(results, seed)
@@ -938,11 +1059,18 @@ def summarise(results: list[dict[str, Any]], seed: int) -> dict[str, Any]:
         "n_mutants": len(leaks),
         "n_refused": sum(1 for r in leaks if r["outcome"] == "refused"),
         "n_survivors": len(survivors),
+        "n_survivors_held_by_check_reproduction": sum(1 for r in survivors if (a := accepted(r["id"])) and a.reproduced),
+        "n_survivors_no_gate": sum(1 for r in survivors if not ((a := accepted(r["id"])) and a.reproduced)),
+        "gate_sha256": None, "fuzzer_sha256": _file_digest(Path(__file__)),
         "n_controls": len(controls),
         "n_controls_refused": sum(1 for r in controls if r["outcome"] != "passed"),
         "families": dict(sorted(families.items())),
         "survivors": [
-            {"id": r["id"], "family": r["family"], "what": r["what"], "outcome": r["outcome"], "accepted_because": accepted_reason(r["id"])}
+            {
+                "id": r["id"], "family": r["family"], "what": r["what"], "outcome": r["outcome"], "files": r["files"],
+                "accepted_because": accepted_reason(r["id"]),
+                "held_by_check_reproduction": bool((found := accepted(r["id"])) and found.reproduced),
+            }
             for r in survivors
         ],
         "controls_refused": [
@@ -956,10 +1084,15 @@ def problems(report: dict[str, Any]) -> list[str]:
     """What makes a run a failure: an unaccepted survivor, a refused control, a stale acceptance."""
     found = [f"survivor not accepted: {s['what']} [{s['id']}]" for s in report["survivors"] if s["accepted_because"] is None]
     found += [f"control refused: {c['what']}: {c['first_finding']}" for c in report["controls_refused"]]
+    outputs = reproduced_outputs()
+    for s in report["survivors"]:
+        missing = [rel for rel in s["files"] if rel not in outputs]
+        if s["held_by_check_reproduction"] and (missing or not s["files"]):
+            found.append(f"survivor accepted as held by check-reproduction, which does not rewrite {missing}: {s['what']} [{s['id']}]")
     surviving = [s["id"] for s in report["survivors"]]
-    for prefix in sorted(ACCEPTED):
-        if not any(i.startswith(prefix) for i in surviving):
-            found.append(f"ACCEPTED lists `{prefix}`, and no mutant under it survives; remove the entry")
+    for pattern in sorted(ACCEPTED):
+        if not any(re.fullmatch(pattern, i) for i in surviving):
+            found.append(f"ACCEPTED lists `{pattern}`, and no surviving mutant matches it; remove the entry")
     return found
 
 
@@ -968,11 +1101,19 @@ def render_json(report: dict[str, Any]) -> str:
 
 
 def render_md(report: dict[str, Any], title: str = "Registered boundary: mutation fuzz") -> str:
+    past = bool(report.get("gate_rev"))
     lines = [
         f"# {title}",
         "",
-        f"Generated by `scripts/fuzz_registered_boundaries.py --write` (seed {report['seed']}). Do not edit.",
-        f"`make check-registered-boundary-fuzz` fails if this differs from a fresh run. Decision: `docs/DECISIONS.md` {report['decision']}.",
+        *((
+            f"Generated by `scripts/fuzz_registered_boundaries.py --gate-rev {report['gate_rev']}` (seed {report['seed']}). Do not edit.",
+            f"A dated comparison: today's mutants against an earlier gate. No gate regenerates it. Decision: `docs/DECISIONS.md` {report['decision']}.",
+            f"Gate: `scripts/check_registered_boundaries.py` as committed at `{report['gate_rev']}`, SHA-256 `{report['gate_sha256']}`.",
+        ) if past else (
+            f"Generated by `scripts/fuzz_registered_boundaries.py --write` (seed {report['seed']}). Do not edit.",
+            f"`make check-registered-boundary-fuzz` fails if this differs from a fresh run. Decision: `docs/DECISIONS.md` {report['decision']}.",
+            f"Gate: `scripts/check_registered_boundaries.py`, SHA-256 `{report['gate_sha256']}`.",
+        )),
         "",
         "Each mutant is one edit to a copy of the committed tree that would let a post-hoc result pass for a",
         "registered one, or change a registered one. `refused` means `scripts/check_registered_boundaries.py`",
@@ -980,6 +1121,10 @@ def render_md(report: dict[str, Any], title: str = "Registered boundary: mutatio
         "means it saw nothing. Controls are edits that state nothing against a record; the gate must pass them.",
         "",
         f"- Mutants: {report['n_mutants']}; refused: {report['n_refused']}; survivors: {report['n_survivors']}.",
+        *(() if past else (
+            f"- Of the survivors, {report['n_survivors_held_by_check_reproduction']} are in a file `make check-reproduction` rewrites "
+            f"from the records and compares byte for byte; {report['n_survivors_no_gate']} are left to no gate named here.",
+        )),
         f"- Controls: {report['n_controls']}; refused: {report['n_controls_refused']}.",
         "",
         "| Family | Mutants | Refused | Report only | Passed | Gate crashed |",
@@ -989,10 +1134,11 @@ def render_md(report: dict[str, Any], title: str = "Registered boundary: mutatio
         lines.append(f"| {family} | {row['mutants']} | {row['refused']} | {row['report_only']} | {row['passed']} | {row['gate_crashed']} |")
     lines += ["", "## Survivors", ""]
     if report["survivors"]:
-        lines += ["| Mutant | Outcome | Left because |", "|---|---|---|"]
+        lines += ["| Mutant | Outcome | Under the gate in the work tree |" if past else "| Mutant | Outcome | Left because |", "|---|---|---|"]
         for s in report["survivors"]:
             what = s["what"].replace("|", "\\|")
-            lines.append(f"| {what} | {s['outcome'].replace('_', ' ')} | {s['accepted_because'] or '**not accepted**'} |")
+            left = ("still survives" if s["accepted_because"] else "refused") if past else (s["accepted_because"] or "**not triaged**")
+            lines.append(f"| {what} | {s['outcome'].replace('_', ' ')} | {left} |")
     else:
         lines.append("None.")
     lines += ["", "## Controls refused", ""]
@@ -1031,6 +1177,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.gate_rev:
         resolved = subprocess.run(["git", "-C", str(root), "rev-parse", args.gate_rev], capture_output=True, text=True, check=True).stdout.strip()
         report["gate_rev"] = resolved
+        report["gate_sha256"] = hashlib.sha256(subprocess.run(
+            ["git", "-C", str(root), "show", f"{resolved}:scripts/check_registered_boundaries.py"], capture_output=True, check=True,
+        ).stdout).hexdigest()
         report["what"] += f" Here the gate is the one committed at {resolved}; the mutants are today's."
         if args.out:
             args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -1038,6 +1187,7 @@ def main(argv: list[str] | None = None) -> int:
             args.out.with_suffix(".md").write_text(render_md(report, f"Registered boundary: the gate at {resolved[:12]} under today's mutants"))
         print(f"fuzz-registered-boundaries: gate at {resolved[:12]}: {counts}.")
         return 0
+    report["gate_sha256"] = _file_digest(root / "scripts" / "check_registered_boundaries.py")
     failures = problems(report)
     if args.write:
         (root / REPORT_JSON).write_text(render_json(report))
