@@ -1,7 +1,10 @@
 {
-  "commit": "28855de396eb2fb1d89c28e355e4e2095acef874",
+  "commit": "80e49795aae9c122afab122ee1fee86f4e26bfc5",
   "controls": {
+    "absence_behind_after_merge_refused_where_required": true,
+    "absence_from_unmerged_branch_refused": true,
     "absence_never_current": true,
+    "absence_of_this_tree_accepted_where_required": true,
     "absence_offered_as_receipt_refused": true,
     "absence_refused_where_private_exists": true,
     "absence_with_comparison_claim_refused": true,
@@ -9,9 +12,13 @@
     "foreign_commit_receipt_refused": true,
     "honest_absence_accepted": true,
     "honest_receipt_imported": true,
+    "merged_head_receipt_imported": true,
     "no_content_printed": true,
+    "receipt_from_before_merge_never_current": true,
     "rollback_refused": true,
+    "sibling_branch_receipt_refused_after_merge": true,
     "tampered_receipt_refused_by_key_holder": true,
+    "unmerged_branch_receipt_refused": true,
     "vacuous_receipt_refused": true
   },
   "findings": {
@@ -23,19 +30,19 @@
     "present": false
   },
   "receipt_in_tree": false,
-  "schema": "vernier.privacy-absence/1",
+  "schema": "vernier.privacy-absence/2",
   "searched": {
-    "commit_blobs": 2833,
+    "commit_blobs": 3056,
     "history_all_refs": true,
-    "history_blobs": 2936,
-    "public_files": 556
+    "history_blobs": 3159,
+    "public_files": 580
   },
-  "taken_utc": "2026-12-02T13:04:34Z",
+  "taken_utc": "2026-12-02T20:17:12Z",
   "tools": {
     "scripts/privacy_compare.py": "7f023368aea7a839d5b995135ff2b0cb8db203a00e65f4f90afca42ae0ab825a",
     "scripts/privacy_gate.py": "a2e447ea807999859f9119e11c37a140e489067cb03e0d89d59d060581d2255d",
-    "scripts/privacy_receipt.py": "1fb90458d84ebf6ee3fe56bba5c9a3fd62d08c8566e062318fe80e17c9337bc9",
+    "scripts/privacy_receipt.py": "7e0413f505d20e3064b12b3e6436ab999c50ca2d7908900a68d4cbc77c431761",
     "scripts/secret_scan.py": "13ac906b5f6e8cf5ddd7fadb1b991c36ec2c300c53186cf3b326ba74e5e4b68b"
   },
-  "tree": "e8e7e97eac1e22dc37cb34b0a4a059e3439d5976"
+  "tree": "dd3c199d2deb498aaa3bee8c21fbccfb0738a6c4"
 }

@@ -545,8 +545,8 @@ privacy-import-receipt:  ## Any clone: hold RECEIPT=<file> (a receipt `make priv
 	@test -n "$(RECEIPT)" || { echo "usage: make privacy-import-receipt RECEIPT=<file> [DRY=1]" >&2; exit 2; }
 	python3 scripts/privacy_receipt.py import "$(RECEIPT)" $(if $(DRY),--dry-run,)
 
-check-privacy-receipt:  ## Any clone, writes nothing: `check-privacy-compare`, plus the absence record held to this history; print UNATTESTED, ABSENCE-RECORDED, STALE or CURRENT. REQUIRE=1 fails unless CURRENT, which an absence record never is.
-	python3 scripts/privacy_receipt.py status $(if $(REQUIRE),--require-current,)
+check-privacy-receipt:  ## Any clone, writes nothing: `check-privacy-compare`, plus the absence record held to this history and whether it is of this tree or behind it (commits, merges, public paths and blobs since); print UNATTESTED, ABSENCE-RECORDED, STALE or CURRENT. REQUIRE=1 fails unless CURRENT, which an absence record never is. FRESH=1 (the close of an integration on a machine without docs/private/) fails when no receipt is in the tree and the record is absent or behind; it is still an absence record.
+	python3 scripts/privacy_receipt.py status $(if $(REQUIRE),--require-current,) $(if $(FRESH),--require-absence-of-tree,)
 
-privacy-receipt-controls:  ## Any clone: in scratch repositories, show each refusal of the protocol firing (absence where the directory exists, a receipt where it does not, an absence record offered as a receipt, a forged, foreign or older receipt) next to the honest case.
+privacy-receipt-controls:  ## Any clone: in scratch repositories, show each refusal of the protocol firing (absence where the directory exists, a receipt where it does not, an absence record offered as a receipt, a forged, foreign or older receipt; on a history with merges, a receipt or a record of a branch not merged, a record from before a merge where FRESH=1 asks, a receipt from before a merge where REQUIRE=1 asks, the other branch's receipt) next to the honest case.
 	python3 scripts/privacy_receipt.py controls
