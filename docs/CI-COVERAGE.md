@@ -228,8 +228,16 @@ has the run needs the network. The availability snapshot, the publish plan and t
 candidate record are not retaken by the close; none hashes a file the close writes, and
 `make validate` on the closed head is what would say otherwise. The close writes no decision
 entry and edits no sentence of the handoff outside the generated block. `tests/test_ci_record_close.py`
-runs it against a stand-in for GitHub; it has not been run against GitHub on an integrated
-head from this branch.
+runs it against a stand-in for GitHub. No close made by it is committed on the branch that
+added it: the worker who wrote it reports one rehearsal against GitHub in a scratch clone of
+the seventh integrated head, whose two commits were discarded, and that report is not
+committed evidence. The first committed close is the integration's.
+
+The integrated branch of the wave before is listed run by run only if it is named: the close
+names the branches the committed record names, and that record may have been a worker
+branch's. `make ci-record-close ALSO="<the previous integrated branch>"` adds it; without it
+that branch's head still appears in the table of every remote head, with its run and
+conclusion.
 
 ## What keeps it that way
 
