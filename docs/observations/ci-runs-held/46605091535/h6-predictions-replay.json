@@ -1,0 +1,120 @@
+{
+  "what": "The committed probe applied to the committed DINOv2 features, compared with the committed per-frame predictions. Offline. scripts/check_dinov2_reextraction.py --replay, D129.",
+  "observed_at": "2026-12-01T08:37:00Z",
+  "environment": {
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "python": "3.11.18",
+    "cpu": {
+      "model_name": "AMD EPYC 7763 64-Core Processor",
+      "machine": "x86_64",
+      "logical_cpus": 4,
+      "flags_of_interest": {
+        "sse4_2": true,
+        "avx": true,
+        "avx2": true,
+        "fma": true,
+        "avx512f": false,
+        "avx512bw": false,
+        "avx512vl": false,
+        "avx512_vnni": false,
+        "amx_tile": false
+      }
+    },
+    "torch": "2.14.0+cu130",
+    "torch_num_threads": 2,
+    "torch_mkldnn_available": true,
+    "numpy": "2.4.3",
+    "scikit_learn": "1.8.0",
+    "transformers": "5.16.1",
+    "pillow": "12.3.0",
+    "github_actions": true,
+    "github_run_id": "46605091535",
+    "github_sha": "49975583f786cc37014cba2dbd23f56b6fef7875",
+    "runner_image": "ubuntu24",
+    "runner_image_version": "20261122.23.1"
+  },
+  "frozen_features": {
+    "path": "data/dinov2_features_frozen.json",
+    "sha256": "45d01aea7f4db7494504bbb07fa587ba8dbb2b29f2f41c35c643474c26e94b2b"
+  },
+  "tolerances": {
+    "replay_abs": 1e-09,
+    "predicted_class": "exact"
+  },
+  "predictions_from_frozen_features": {
+    "h6_a8_predictions.holdout": {
+      "n": 150,
+      "n_class_changed": 0,
+      "frames_with_class_changed": [],
+      "n_confidence_bit_identical": 150,
+      "max_abs_confidence_diff": 0.0,
+      "n_confidence_changed_if_rounded_to_decimals": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 0,
+        "15": 0
+      }
+    },
+    "h6_a8_predictions.gold": {
+      "n": 93,
+      "n_class_changed": 0,
+      "frames_with_class_changed": [],
+      "n_confidence_bit_identical": 93,
+      "max_abs_confidence_diff": 0.0,
+      "n_confidence_changed_if_rounded_to_decimals": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 0,
+        "15": 0
+      }
+    },
+    "h6_all_labels_predictions.gold": {
+      "n": 153,
+      "n_class_changed": 0,
+      "frames_with_class_changed": [],
+      "n_confidence_bit_identical": 153,
+      "max_abs_confidence_diff": 0.0,
+      "n_confidence_changed_if_rounded_to_decimals": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 0,
+        "15": 0
+      }
+    }
+  },
+  "failures": [],
+  "verdict": "pass"
+}
