@@ -201,11 +201,12 @@ def test_the_script_writes_no_label_and_reads_no_random_number() -> None:
 
 def test_the_paper_no_longer_calls_the_open_judge_independent() -> None:
     prose = re.sub(r"\s+", " ", _PAPER.read_text())
-    # The recommendation that a buyer re-run "an independent open-weights judge" is about who
-    # runs it, and stays; these are the result sentences that offered the second judge as
-    # independent evidence.
+    # These are the result sentences that offered the second judge as independent evidence,
+    # and (D162) the recommendation to producers, which used the same word for who runs the
+    # judge. `tests/test_check_judge_independence_wording.py` holds every other phrasing.
     for phrase in (
         "independent open judge",
+        "independent open-weights judge",
         "Our independent open-weights judge",
         "independent open-weights model",
         "An independent open",

@@ -91,8 +91,8 @@ export function Hero({ stats, frames, posthoc, state, onReason }: Props): JSX.El
         {rep
           ? `Reproduced ${pct(rep.observed)}%.`
           : naive
-            ? `Independently ${pct(naive.rate)}%.`
-            : "No independent run here."}
+            ? `Re-run ${pct(naive.rate)}%.`
+            : "No re-run here."}
       </h1>
       <p className="hero-deck">
         Build AI&apos;s {TASK_LABEL[task]} figure for {CORPUS_LABEL[corpus]}, re-run with an open

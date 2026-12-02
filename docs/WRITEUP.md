@@ -57,8 +57,12 @@ unless every claim is backed by a record.
 | 100K, 2 hands | **85.2** | **79.0** | **6.14 pp** |
 | 100K, active manipulation | 92.1 | 92.8 | 0.62 pp |
 
-An independent judge lands within a point on two of three figures, on two releases a year
-apart. The two-hands figure is six points off both times, in the same direction. Also
+A second judge, with open weights and run outside Build AI, lands within a point on two of
+three figures, on two releases a year apart. The two-hands figure is six points off both
+times, in the same direction. That is the table re-run by another party with another model.
+It is not a second independent reading of the frames: on the human-labelled frames the open
+judge's over-calls fall mostly on frames the vendor's judge over-calls too
+(`data/judge_error_dependence_posthoc.json`, `docs/DECISIONS.md` D158, post hoc). Also
 observed while doing this: the Ego4D and EPIC-KITCHENS baselines on the 100K card are
 byte-identical to the 10K card's (`data/eval_baseline_comparison.json`) — the comparison
 corpora were judged once, in November 2025, and reused.
@@ -152,7 +156,7 @@ the 2-hands rate on `S10k-U` is 80.8%, iid interval [80.0, 81.6], clustered [79.
 separate draws with different cluster structures land within the bootstrap's own resolution
 of each other on every task, and an independent re-run at a different seed reproduced the
 structure (`docs/DECISIONS.md` D074). The 2-hands figure carries the largest design effect
-on both arms, and it is the same figure the independent judge missed by six points on both
+on both arms, and it is the same figure the open judge missed by six points on both
 releases; three measurements now single it out, and none explains it.
 
 This is measured on vernier's own draws, not on Build AI's evaluation frames, which ship no

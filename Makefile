@@ -7,7 +7,7 @@
 # `agreement` -- see that target's recipe. `docs/DECISIONS.md` D064 removed the standalone
 # stub, since its own help text promised a design-effect column this repo's non-clustered PPI
 # path (D039) cannot structurally supply, not just an unwired one.)
-.PHONY: help effective-n survey sample replicate judge human-labels agreement prompt-sweep check-stale-prose hf-dataset hf-model space space-data space-stats space-thumbs lock \
+.PHONY: help effective-n survey sample replicate judge human-labels agreement prompt-sweep check-stale-prose check-judge-wording hf-dataset hf-model space space-data space-stats space-thumbs lock \
         domain-bias distil calibrate probe card validate privacy-gate \
         test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures margin paper paper-tables install-hooks paper-source \
         cluster-posthoc inter-rater-v2 uncertainty \
@@ -212,6 +212,9 @@ check-label-rules: ## Report human labels breaking a machine-checkable RUBRIC.md
 
 check-stale-prose:  ## D050/REVIEW.md R10: fail if a retired design (e.g. the pre-D042 multi-judge panel) is still described as current anywhere public.
 	python3 scripts/check_stale_prose.py
+
+check-judge-wording:  ## D162: fail if a public sentence offers a model judge as "independent" without qualifying it in that sentence (D158 measured that the two judges' errors overlap). Not a prerequisite of validate: tests/test_check_judge_independence_wording.py runs the same scan inside `make test`.
+	python3 scripts/check_judge_independence_wording.py
 
 hf-dataset:    ## Build the Hugging Face dataset release under hf/dataset/ from committed data/ (no images).
 	python3 scripts/export_hf_dataset.py

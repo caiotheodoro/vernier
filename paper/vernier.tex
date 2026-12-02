@@ -844,9 +844,10 @@ inexpensive steps: (1) publish a cluster-aware confidence interval alongside eve
 error (over-calling vs.\ under-calling) rather than only aggregate accuracy; (3) ship stable
 frame-to-worker and frame-to-site identifiers in evaluation releases so external auditors can
 verify sampling frames and run Cluster-Robust PPI++ \citep{broska2026crppi}; and (4) version the
-exact prompt and model snapshot used to produce the published table. Re-running an independent
-open-weights judge costs roughly \$9 per 10{,}000 frames on commodity GPU capacity and requires no
-proprietary API.
+exact prompt and model snapshot used to produce the published table. Re-running the table with an
+open-weights judge the producer does not control costs roughly \$9 per 10{,}000 frames on
+commodity GPU capacity and requires no proprietary API; it shows whether the table reproduces,
+and is not a second independent reading of the frames (\S\ref{sec:errdir}).
 
 \paragraph{Ethics, frame withdrawal, and vendor notice.}
 This PDF embeds no raw video frames. Under our provenance policy (\texttt{docs/ETHICS.md}~\S4),
