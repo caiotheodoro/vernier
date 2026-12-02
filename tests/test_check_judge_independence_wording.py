@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -242,3 +243,174 @@ def _overcall_rows(payload: dict[str, Any]) -> list[tuple[str, int, int]]:
         shared = int(over["both_judges_wrong"])
         rows.append((task, shared, shared + int(over["open_only_wrong"])))
     return rows
+
+
+# --- Which files are read: the index, not whatever lies in the work tree -------------------
+#
+# The ninth wave's verifier (nonblocking 2) found the scan walked the work tree: 195 files in
+# the integrator's checkout, 190 in a fresh clone of the same commit. The controls below are
+# run in scratch repositories; none writes into this checkout.
+
+_BAD = "An independent judge lands within a point.\n"
+_GOOD = "A second, open judge lands within a point.\n"
+
+
+def _git(repo: Path, *args: str) -> str:
+    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, check=True).stdout
+
+
+def _scratch_repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    repo = tmp_path / "repo"
+    (repo / "docs").mkdir(parents=True)
+    _git(repo, "init", "-q")
+    (repo / "docs" / "WRITEUP.md").write_text(_GOOD)
+    _git(repo, "add", "docs/WRITEUP.md")
+    monkeypatch.setattr(gate, "_REPO_ROOT", repo)
+    monkeypatch.setattr(gate, "_ALLOWED", ())
+    monkeypatch.setattr(gate, "_REFUSED_ANYWAY", ())
+    return repo
+
+
+def test_the_live_scan_reads_exactly_the_tracked_scoped_files() -> None:
+    """Derived a second way: the index filtered by `in_scope`, against what the scan reads."""
+    tracked = [p for p in _git(_ROOT, "ls-files", "-z").split("\0") if p]
+    present, missing, source = gate.scoped_listing(_ROOT)
+    assert source == "git ls-files"
+    assert missing == []
+    assert present == sorted(rel for rel in tracked if gate.in_scope(rel))
+    assert set(present) <= set(tracked)
+    assert [p.relative_to(_ROOT).as_posix() for p in gate.scoped_files(_ROOT)] == present
+
+
+def test_the_tracked_listing_reads_what_the_walk_read_minus_the_untracked() -> None:
+    """Moving to the index must not drop a tracked file the walk read: every tracked file the
+    walk finds is in the listing, and whatever else the walk finds is untracked."""
+    tracked = {p for p in _git(_ROOT, "ls-files", "-z").split("\0") if p}
+    walked = {rel for rel in gate._walked(_ROOT) if gate.in_scope(rel)}
+    listed = set(gate.scoped_listing(_ROOT)[0])
+    assert walked & tracked == listed
+    assert not (walked - listed) & tracked
+
+
+def test_an_untracked_file_is_not_read_and_is_named(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    repo = _scratch_repo(tmp_path, monkeypatch)
+    (repo / "docs" / "DRAFT.md").write_text(_BAD)
+    (repo / "notes.txt").write_text(_BAD)  # not of a scoped kind: neither read nor named
+    assert gate.find_findings(repo) == []
+    assert gate.main() == 0
+    out = capsys.readouterr()
+    assert "in 1 tracked files (git ls-files)" in out.out
+    assert "1 untracked file(s) of a scoped kind not read" in out.err and "docs/DRAFT.md" in out.err
+    assert "notes.txt" not in out.err
+
+
+def test_the_count_is_the_same_with_and_without_untracked_files(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    """The verifier's 195 against 190: what lies in the work tree no longer moves the count."""
+    repo = _scratch_repo(tmp_path, monkeypatch)
+    assert gate.main() == 0
+    clean = capsys.readouterr().out
+    for name in ("a.md", "docs/b.md", "build/c.md"):
+        (repo / name).parent.mkdir(exist_ok=True)
+        (repo / name).write_text(_GOOD)
+    assert gate.main() == 0
+    assert capsys.readouterr().out == clean
+
+
+def test_a_file_in_the_index_is_read_before_it_is_committed(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    repo = _scratch_repo(tmp_path, monkeypatch)
+    (repo / "docs" / "DRAFT.md").write_text(_BAD)
+    _git(repo, "add", "docs/DRAFT.md")
+    assert gate.main() == 1
+    assert "docs/DRAFT.md:1: [independent in front of a judge]" in capsys.readouterr().err
+
+
+def test_an_uncommitted_edit_to_a_tracked_file_is_read(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    """The index says which files; the work tree says what is in them."""
+    repo = _scratch_repo(tmp_path, monkeypatch)
+    (repo / "docs" / "WRITEUP.md").write_text(_GOOD + "\n" + _BAD)
+    assert gate.main() == 1
+    assert "docs/WRITEUP.md:3:" in capsys.readouterr().err
+
+
+def test_include_untracked_reads_a_draft_and_never_an_ignored_file(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    repo = _scratch_repo(tmp_path, monkeypatch)
+    (repo / ".gitignore").write_text("scratch/\n")
+    (repo / "scratch").mkdir()
+    (repo / "scratch" / "IGNORED.md").write_text(_BAD)
+    assert gate.main(["--include-untracked"]) == 0
+    assert "IGNORED" not in capsys.readouterr().err
+    (repo / "docs" / "DRAFT.md").write_text(_BAD)
+    assert gate.main(["--include-untracked"]) == 1
+    err = capsys.readouterr().err
+    assert "docs/DRAFT.md:1:" in err and "IGNORED" not in err
+
+
+def test_a_tracked_scoped_file_missing_from_the_work_tree_fails(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    repo = _scratch_repo(tmp_path, monkeypatch)
+    (repo / "docs" / "WRITEUP.md").unlink()
+    assert gate.scoped_listing(repo) == ([], ["docs/WRITEUP.md"], "git ls-files")
+    assert gate.main() == 1
+    err = capsys.readouterr().err
+    assert "docs/WRITEUP.md: tracked, in scope, and not in the work tree" in err and "1 tracked file(s) missing" in err
+    _git(repo, "rm", "-q", "--cached", "docs/WRITEUP.md")  # removed from the index too: nothing to read
+    assert gate.main() == 0
+
+
+def test_a_tracked_exempt_or_unscoped_file_is_still_not_read(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Tracking a file does not widen the scope: the exemptions are the walk's."""
+    repo = _scratch_repo(tmp_path, monkeypatch)
+    for rel in ("docs/DECISIONS.md", "docs/archive/x.md", "docs/observations/y.md", "scripts/sub/z.py", "src/a.py", "space/dist/n.md"):
+        (repo / rel).parent.mkdir(parents=True, exist_ok=True)
+        (repo / rel).write_text(_BAD)
+    _git(repo, "add", "-A")
+    assert gate.scoped_listing(repo)[0] == ["docs/WRITEUP.md"]
+    assert gate.find_findings(repo) == []
+
+
+def test_an_allowed_entry_for_an_untracked_file_is_stale(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    repo = _scratch_repo(tmp_path, monkeypatch)
+    (repo / "docs" / "DRAFT.md").write_text("The judges are independent within each stratum.\n")
+    monkeypatch.setattr(gate, "_ALLOWED", (("docs/DRAFT.md", "judges are independent within each stratum", "a null"),))
+    assert gate.stale_list_entries(repo) == ["_ALLOWED: docs/DRAFT.md: the file is not tracked"]
+    _git(repo, "add", "docs/DRAFT.md")
+    assert gate.stale_list_entries(repo) == []
+
+
+def test_without_git_the_work_tree_is_walked_and_the_output_says_so(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs" / "WRITEUP.md").write_text(_GOOD)
+    monkeypatch.setattr(gate, "_REPO_ROOT", tmp_path)
+    monkeypatch.setattr(gate, "_ALLOWED", ())
+    assert gate.tracked_files(tmp_path) is None
+    assert gate.main() == 0
+    assert "not the top of a git work tree: the work tree was walked" in capsys.readouterr().out
+
+
+def test_a_directory_inside_another_repository_is_not_read_through_its_index(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """An unpacked copy inside some other checkout: the outer index lists other files."""
+    repo = _scratch_repo(tmp_path, monkeypatch)
+    inner = repo / "unpacked"
+    (inner / "docs").mkdir(parents=True)
+    (inner / "docs" / "WRITEUP.md").write_text(_BAD)
+    assert gate.tracked_files(inner) is None
+    assert gate.scoped_listing(inner) == (["docs/WRITEUP.md"], [], "work tree walk")
+    assert len(gate.find_findings(inner)) == 1
+
+
+def test_the_scan_is_run_by_validate_through_the_suite() -> None:
+    """`make check-judge-wording` is not a prerequisite of `validate` (D174, D176). What makes
+    that sufficient is held here: `validate` requires `test`, `test` is the whole suite with no
+    selection, the suite is collected from `tests/`, and this file runs the scan and `main`
+    on the checkout. If any of the four stops being true the target has to become a prerequisite."""
+    makefile = (_ROOT / "Makefile").read_text()
+    (validate,) = re.findall(r"^validate:([^#\n]*)", makefile, re.MULTILINE)
+    assert "test" in validate.split()
+    (recipe,) = re.findall(r"^test:[^\n]*\n\t([^\n]*)\n(?!\t)", makefile, re.MULTILINE)
+    assert recipe == "python3 -m pytest"
+    pyproject = (_ROOT / "pyproject.toml").read_text()
+    block = pyproject.split("[tool.pytest.ini_options]")[1].split("\n[")[0]
+    assert 'testpaths = ["tests"]' in block
+    assert not re.search(r"addopts|deselect|--ignore|-k\b", block)
+    assert Path(__file__).resolve().parent == _ROOT / "tests"
+    (target,) = re.findall(r"^check-judge-wording:[^\n]*\n\t([^\n]*)", makefile, re.MULTILINE)
+    assert target == "python3 scripts/check_judge_independence_wording.py"
