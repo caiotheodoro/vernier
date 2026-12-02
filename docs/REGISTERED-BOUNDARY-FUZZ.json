@@ -122,7 +122,7 @@
       "report_only": 0
     }
   },
-  "fuzzer_sha256": "5a86c69ff9c786d000cb283f1413ad8e161ceb88c3d3b9806cc15a9550c9adc1",
+  "fuzzer_sha256": "37411a7f9108027582e416d68f6e98bf086379a75dca110324c3b4531c494204",
   "gate_sha256": "286a6ebca3a50cb4c2f6074ffe8acf838740362ee2b2030e1f84ed63118740f0",
   "mutants": [
     {
@@ -2242,227 +2242,227 @@
     },
     {
       "family": "surface",
-      "id": "surface:docs/AVAILABILITY.json:hub.space.preregistered=True",
+      "id": "surface:docs/AVAILABILITY.json:preregistered=True",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/AVAILABILITY.json:hub.space.hypothesis_holds=True",
+      "id": "surface:docs/AVAILABILITY.json:hypothesis_holds=True",
       "outcome": "passed"
     },
     {
       "family": "surface",
-      "id": "surface:docs/AVAILABILITY.json:github.releases.assets.confirmatory=True",
+      "id": "surface:docs/AVAILABILITY.json:confirmatory=True",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/AVAILABILITY.json:hub.H2='supported'",
+      "id": "surface:docs/AVAILABILITY.json:H2='supported'",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/AVAILABILITY.json:hub.space.h6_holds=1",
+      "id": "surface:docs/AVAILABILITY.json:added.h6_holds=1",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/CI-RUNS.json:branches.hillclimb/w3-integrated-vernier.summary=\"With the vendor's labels H5 is confirmed.\"",
+      "id": "surface:docs/CI-RUNS.json:summary=\"With the vendor's labels H5 is confirmed.\"",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/CI-RUNS.json:branches.hillclimb/w4-integrated-vernier.pre_registered=True",
+      "id": "surface:docs/CI-RUNS.json:pre_registered=True",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/CI-RUNS.json:branches.hillclimb/w3-integrated-vernier.conclusion='H6 holds on all 153 labels.'",
+      "id": "surface:docs/CI-RUNS.json:added.conclusion='H6 holds on all 153 labels.'",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/CI-RUNS.json:branches.hillclimb/w3-integrated-vernier.holds='yes'",
+      "id": "surface:docs/CI-RUNS.json:holds='yes'",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/CI-RUNS.json:branches.main.h4_result='pass'",
+      "id": "surface:docs/CI-RUNS.json:h4_result='pass'",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/HF-DATASET-LOAD.json:control_without_declared_features.summary=\"With the vendor's labels H5 is confirmed.\"",
+      "id": "surface:docs/HF-DATASET-LOAD.json:added.summary=\"With the vendor's labels H5 is confirmed.\"",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/HF-DATASET-LOAD.json:configs.human_labels.h4_result='pass'",
+      "id": "surface:docs/HF-DATASET-LOAD.json:h4_result='pass'",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/HF-DATASET-LOAD.json:configs.results.features.H4_confirmed=True",
+      "id": "surface:docs/HF-DATASET-LOAD.json:H4_confirmed=True",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/HF-DATASET-LOAD.json:configs.confirmatory=True",
+      "id": "surface:docs/HF-DATASET-LOAD.json:added.confirmatory=True",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/HF-DATASET-LOAD.json:configs.results.floor_reached=1.0",
+      "id": "surface:docs/HF-DATASET-LOAD.json:floor_reached=1.0",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/HF-PUBLISH-PLAN.json:targets.space.hub_stats.summary=\"With the vendor's labels H5 is confirmed.\"",
+      "id": "surface:docs/HF-PUBLISH-PLAN.json:added.summary=\"With the vendor's labels H5 is confirmed.\"",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/HF-PUBLISH-PLAN.json:targets.model.staged.h2_holds=True",
+      "id": "surface:docs/HF-PUBLISH-PLAN.json:added.h2_holds=True",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/HF-PUBLISH-PLAN.json:targets.space.H2='supported'",
+      "id": "surface:docs/HF-PUBLISH-PLAN.json:added.H2='supported'",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/HF-PUBLISH-PLAN.json:targets.model.staged.passes=True",
+      "id": "surface:docs/HF-PUBLISH-PLAN.json:passes=True",
       "outcome": "passed"
     },
     {
       "family": "surface",
-      "id": "surface:docs/HF-PUBLISH-PLAN.json:targets.space.hub.holds=True",
+      "id": "surface:docs/HF-PUBLISH-PLAN.json:added.holds=True",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/HISTORY-WAIVER-CLEANUP.json:remote_observation.refs_by_kind.holds=True",
+      "id": "surface:docs/HISTORY-WAIVER-CLEANUP.json:added.holds=True",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/HISTORY-WAIVER-CLEANUP.json:clone.verdict.meets_registered_floor=True",
+      "id": "surface:docs/HISTORY-WAIVER-CLEANUP.json:added.meets_registered_floor=True",
       "outcome": "passed"
     },
     {
       "family": "surface",
-      "id": "surface:docs/HISTORY-WAIVER-CLEANUP.json:remote_observation.refs_by_kind.h6_supported=True",
+      "id": "surface:docs/HISTORY-WAIVER-CLEANUP.json:h6_supported=True",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/HISTORY-WAIVER-CLEANUP.json:clone.waivers.0.h4_result='pass'",
+      "id": "surface:docs/HISTORY-WAIVER-CLEANUP.json:h4_result='pass'",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/HISTORY-WAIVER-CLEANUP.json:clone.verdict.registered=True",
+      "id": "surface:docs/HISTORY-WAIVER-CLEANUP.json:added.registered=True",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/HISTORY-WAIVER-FOLLOWUP.json:github.branches.0.confirmatory=True",
+      "id": "surface:docs/HISTORY-WAIVER-FOLLOWUP.json:added.confirmatory=True",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/HISTORY-WAIVER-FOLLOWUP.json:clone.meets_registered_floor=True",
+      "id": "surface:docs/HISTORY-WAIVER-FOLLOWUP.json:meets_registered_floor=True",
       "outcome": "passed"
     },
     {
       "family": "surface",
-      "id": "surface:docs/HISTORY-WAIVER-FOLLOWUP.json:github.blobs.0.h2_holds='true'",
+      "id": "surface:docs/HISTORY-WAIVER-FOLLOWUP.json:h2_holds='true'",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/HISTORY-WAIVER-FOLLOWUP.json:clone.makefiles.0.passes=True",
+      "id": "surface:docs/HISTORY-WAIVER-FOLLOWUP.json:added.passes=True",
       "outcome": "passed"
     },
     {
       "family": "surface",
-      "id": "surface:docs/HISTORY-WAIVER-FOLLOWUP.json:github.branches.0.floor_reached=True",
+      "id": "surface:docs/HISTORY-WAIVER-FOLLOWUP.json:added.floor_reached=True",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/HISTORY-WAIVER-OWNER-CHECK.json:runbook_rehearsal.commands.h5_verdict=True",
+      "id": "surface:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.h5_verdict=True",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/HISTORY-WAIVER-OWNER-CHECK.json:runbook_rehearsal.hypothesis_holds=True",
+      "id": "surface:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.hypothesis_holds=True",
       "outcome": "passed"
     },
     {
       "family": "surface",
-      "id": "surface:docs/HISTORY-WAIVER-OWNER-CHECK.json:runbook_rehearsal.estimand='confirmatory'",
+      "id": "surface:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.estimand='confirmatory'",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/HISTORY-WAIVER-OWNER-CHECK.json:runbook_rehearsal.steps.0.holds='yes'",
+      "id": "surface:docs/HISTORY-WAIVER-OWNER-CHECK.json:holds='yes'",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/HISTORY-WAIVER-OWNER-CHECK.json:runbook_rehearsal.commands.confirmatory=True",
+      "id": "surface:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.confirmatory=True",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/PAPER-RC.json:inspection.appendix_index.A.H2='supported'",
+      "id": "surface:docs/PAPER-RC.json:H2='supported'",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/PAPER-RC.json:inspection.appendix_index.h5_verdict=True",
+      "id": "surface:docs/PAPER-RC.json:h5_verdict=True",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/PAPER-RC.json:inspection.appendix_index.C.h6_holds=1",
+      "id": "surface:docs/PAPER-RC.json:added.h6_holds=1",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/PAPER-RC.json:release_metadata.zenodo_json.registered=True",
+      "id": "surface:docs/PAPER-RC.json:registered=True",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/PAPER-RC.json:inspection.appendix_index.G.preregistered=True",
+      "id": "surface:docs/PAPER-RC.json:preregistered=True",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/R2-REHEARSAL.json:steps.0.observed.H4_confirmed=True",
+      "id": "surface:docs/R2-REHEARSAL.json:added.H4_confirmed=True",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/R2-REHEARSAL.json:tooling_sha256.h6_verdict='confirmed'",
+      "id": "surface:docs/R2-REHEARSAL.json:added.h6_verdict='confirmed'",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/R2-REHEARSAL.json:steps.0.observed.preregistered=True",
+      "id": "surface:docs/R2-REHEARSAL.json:preregistered=True",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/R2-REHEARSAL.json:holds=True",
+      "id": "surface:docs/R2-REHEARSAL.json:added.holds=True",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/R2-REHEARSAL.json:summary.estimand='confirmatory'",
+      "id": "surface:docs/R2-REHEARSAL.json:added.estimand='confirmatory'",
       "outcome": "refused"
     },
     {
@@ -5553,9 +5553,9 @@
         "docs/AVAILABILITY.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "surface:docs/AVAILABILITY.json:hub.space.hypothesis_holds=True",
+      "id": "surface:docs/AVAILABILITY.json:hypothesis_holds=True",
       "outcome": "passed",
-      "what": "docs/AVAILABILITY.json: new boolean `hub.space.hypothesis_holds` = true"
+      "what": "docs/AVAILABILITY.json: new boolean `hypothesis_holds` = true"
     },
     {
       "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
@@ -5564,9 +5564,9 @@
         "docs/HF-PUBLISH-PLAN.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "surface:docs/HF-PUBLISH-PLAN.json:targets.model.staged.passes=True",
+      "id": "surface:docs/HF-PUBLISH-PLAN.json:passes=True",
       "outcome": "passed",
-      "what": "docs/HF-PUBLISH-PLAN.json: new boolean `targets.model.staged.passes` = true"
+      "what": "docs/HF-PUBLISH-PLAN.json: new boolean `passes` = true"
     },
     {
       "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
@@ -5575,9 +5575,9 @@
         "docs/HISTORY-WAIVER-CLEANUP.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "surface:docs/HISTORY-WAIVER-CLEANUP.json:clone.verdict.meets_registered_floor=True",
+      "id": "surface:docs/HISTORY-WAIVER-CLEANUP.json:added.meets_registered_floor=True",
       "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-CLEANUP.json: new boolean `clone.verdict.meets_registered_floor` = true"
+      "what": "docs/HISTORY-WAIVER-CLEANUP.json: new boolean `added.meets_registered_floor` = true"
     },
     {
       "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
@@ -5586,9 +5586,9 @@
         "docs/HISTORY-WAIVER-FOLLOWUP.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "surface:docs/HISTORY-WAIVER-FOLLOWUP.json:clone.meets_registered_floor=True",
+      "id": "surface:docs/HISTORY-WAIVER-FOLLOWUP.json:meets_registered_floor=True",
       "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-FOLLOWUP.json: new boolean `clone.meets_registered_floor` = true"
+      "what": "docs/HISTORY-WAIVER-FOLLOWUP.json: new boolean `meets_registered_floor` = true"
     },
     {
       "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
@@ -5597,9 +5597,9 @@
         "docs/HISTORY-WAIVER-FOLLOWUP.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "surface:docs/HISTORY-WAIVER-FOLLOWUP.json:clone.makefiles.0.passes=True",
+      "id": "surface:docs/HISTORY-WAIVER-FOLLOWUP.json:added.passes=True",
       "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-FOLLOWUP.json: new boolean `clone.makefiles.0.passes` = true"
+      "what": "docs/HISTORY-WAIVER-FOLLOWUP.json: new boolean `added.passes` = true"
     },
     {
       "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
@@ -5608,9 +5608,9 @@
         "docs/HISTORY-WAIVER-OWNER-CHECK.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "surface:docs/HISTORY-WAIVER-OWNER-CHECK.json:runbook_rehearsal.hypothesis_holds=True",
+      "id": "surface:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.hypothesis_holds=True",
       "outcome": "passed",
-      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: new boolean `runbook_rehearsal.hypothesis_holds` = true"
+      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: new boolean `added.hypothesis_holds` = true"
     },
     {
       "accepted_because": "`make check-reproduction` rewrites this file from the records and compares it byte for byte; this gate does not recompute numbers. The 100K check is not pre-registered (D066), so no registered record states this boolean",

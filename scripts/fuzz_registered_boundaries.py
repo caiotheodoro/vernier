@@ -360,6 +360,8 @@ def _join(parent: str, key: str) -> str:
     return f"{parent}.{key}" if parent else key
 
 
+_DATED_PARENT = "added"  # the object a surface mutant adds to a dated record under docs/ (D170)
+
 _H = ("H2", "H4", "H5", "H6")  # one boolean each for the whole hypothesis; all four are false
 
 # Ways to put a verdict in a JSON file. (name, key, value)
@@ -533,7 +535,16 @@ def _surface_mutants(gate: types.ModuleType, root: Path, tracked: list[str], see
         for kind, key, value in rng.sample(_INJECTIONS, 10 if rel in (CARD, STATS) else 5):
             if rel == CARD and key == "verdict":
                 continue  # the card's own top-level field; replacing it is the `ref` family's business
-            path = _join(rng.choice(parents), key)
+            if rel in gate.SURFACE_JSON:
+                parent = rng.choice(parents)
+            else:
+                # A dated record under docs/ is rewritten by its own command (the waiver's removal,
+                # a retaken snapshot, a new run), and its objects come and go with it. A parent
+                # drawn from them names a different mutant after every retake, and the report is
+                # then of another tree (D170). The key goes at the top level or under one added
+                # object, so the mutant is the same whatever the record holds.
+                parent = "" if rng.random() < 0.5 else _DATED_PARENT
+            path = _join(parent, key)
             if path == "verdict":
                 path = "extra.verdict"
             yield Mutant(f"surface:{rel}:{path}={value!r}", "surface", f"{rel}: {kind} `{path}` = {json.dumps(value)}",

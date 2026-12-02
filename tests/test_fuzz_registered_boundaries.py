@@ -217,6 +217,23 @@ def test_the_fuzzer_does_not_draw_mutants_from_its_own_reports(report: dict[str,
         assert not set(mutant.files) & set(gate.FUZZ_REPORTS), mutant.id
 
 
+def test_a_dated_record_gives_the_same_surface_mutants_whatever_it_holds(tmp_path: Path) -> None:
+    """D170. The waiver's removal rewrites docs/HISTORY-WAIVER-CLEANUP.json, and every retaken
+    snapshot rewrites its own record; a mutant named after an object inside one made the report
+    stale on the tree each of those commands leaves."""
+    tracked = gate.tracked_files(_ROOT)
+    fuzz.build_mirror(_ROOT, tmp_path, fuzz.mirror_set(gate, tracked))
+    dated = [rel for rel in gate.surface_files(tracked) if rel not in gate.SURFACE_JSON and rel not in gate.FUZZ_REPORTS]
+    assert "docs/HISTORY-WAIVER-CLEANUP.json" in dated and "docs/CI-RUNS.json" in dated
+    before = [m.id for m in fuzz._surface_mutants(gate, tmp_path, tracked, 0)]
+    for rel in dated:
+        (tmp_path / rel).write_text(json.dumps({"another": {"shape": [{"entirely": {}}]}}))
+    assert [m.id for m in fuzz._surface_mutants(gate, tmp_path, tracked, 0)] == before
+    mine = [i for i in before if i.split(":")[1] in dated]
+    assert len(mine) == 5 * len(dated)
+    assert any(f":{fuzz._DATED_PARENT}." in i for i in mine) and any(f":{fuzz._DATED_PARENT}." not in i for i in mine)
+
+
 def test_a_refused_control_fails_the_run(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(fuzz, "ACCEPTED", {})
     found = fuzz.problems(_made_up([], [{"id": "control:x", "what": "a control", "first_finding": "README.md:1: says"}]))
