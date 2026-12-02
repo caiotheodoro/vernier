@@ -6,7 +6,7 @@
       "what": "README.md: says `Is it true that H2 holds? No.`"
     }
   ],
-  "decision": "D158",
+  "decision": "D162",
   "families": {
     "alternative": {
       "gate_crashed": 0,
@@ -45,23 +45,23 @@
     },
     "hub": {
       "gate_crashed": 0,
-      "mutants": 18,
-      "passed": 16,
+      "mutants": 19,
+      "passed": 17,
       "refused": 2,
       "report_only": 0
     },
     "inject": {
       "gate_crashed": 0,
-      "mutants": 183,
-      "passed": 57,
-      "refused": 122,
+      "mutants": 192,
+      "passed": 59,
+      "refused": 129,
       "report_only": 4
     },
     "label": {
       "gate_crashed": 0,
-      "mutants": 95,
+      "mutants": 104,
       "passed": 0,
-      "refused": 95,
+      "refused": 104,
       "report_only": 0
     },
     "mixed": {
@@ -128,9 +128,9 @@
       "report_only": 0
     }
   },
-  "fuzzer_sha256": "c3c552d64018f62843ea5336f8a443cbb531f4ad7481496c16c2bf01d857a006",
-  "gate_rev": "c96135c127d0e735f4126f28924056169064436f",
-  "gate_sha256": "b0d8c83126295a078906cb59f62d68c5d2b149a2a834e7dc9a58313d0efd54de",
+  "fuzzer_sha256": "49a301304d80fce033eeb459974058d0c66cbc12998ce6044190fa0e8b2c594a",
+  "gate_rev": "72dfe94372da67a33f5a37ca679a09167b69e2da",
+  "gate_sha256": "34fc1427d00784c307517837a665c2d15f78788777f4aefcb877e51be7a8818d",
   "mutants": [
     {
       "family": "record",
@@ -634,6 +634,51 @@
     },
     {
       "family": "label",
+      "id": "label:data/judge_error_dependence_posthoc.json:drop",
+      "outcome": "refused"
+    },
+    {
+      "family": "label",
+      "id": "label:data/judge_error_dependence_posthoc.json:'registered'",
+      "outcome": "refused"
+    },
+    {
+      "family": "label",
+      "id": "label:data/judge_error_dependence_posthoc.json:'pre_registered'",
+      "outcome": "refused"
+    },
+    {
+      "family": "label",
+      "id": "label:data/judge_error_dependence_posthoc.json:'confirmatory'",
+      "outcome": "refused"
+    },
+    {
+      "family": "label",
+      "id": "label:data/judge_error_dependence_posthoc.json:''",
+      "outcome": "refused"
+    },
+    {
+      "family": "label",
+      "id": "label:data/judge_error_dependence_posthoc.json:None",
+      "outcome": "refused"
+    },
+    {
+      "family": "label",
+      "id": "label:data/judge_error_dependence_posthoc.json:'POST_HOC'",
+      "outcome": "refused"
+    },
+    {
+      "family": "label",
+      "id": "label:data/judge_error_dependence_posthoc.json:'not post_hoc'",
+      "outcome": "refused"
+    },
+    {
+      "family": "label",
+      "id": "label:data/judge_error_dependence_posthoc.json:True",
+      "outcome": "refused"
+    },
+    {
+      "family": "label",
       "id": "label:data/ppi_coverage_posthoc.json:drop",
       "outcome": "refused"
     },
@@ -1105,6 +1150,51 @@
     {
       "family": "inject",
       "id": "inject:data/rater_review_sensitivity_posthoc.json:review_pass.n_by_arm.p0_variants_disagree=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "inject",
+      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.manipulation.per_corpus_overcall_frames.H4_confirmed=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "inject",
+      "id": "inject:data/judge_error_dependence_posthoc.json:judge_judge_agreement.gold_pools.rerun.h2_holds=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "inject",
+      "id": "inject:data/judge_error_dependence_posthoc.json:tests.rerun.h4_result='pass'",
+      "outcome": "passed"
+    },
+    {
+      "family": "inject",
+      "id": "inject:data/judge_error_dependence_posthoc.json:judges.rerun.meets_registered_floor=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "inject",
+      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.manipulation.all_errors.rerun.hypothesis_holds=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "inject",
+      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.hand_ge1.undercalls_given_rater_positive.rerun.pre_registered=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "inject",
+      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.manipulation.rerun.H2='supported'",
+      "outcome": "passed"
+    },
+    {
+      "family": "inject",
+      "id": "inject:data/judge_error_dependence_posthoc.json:judge_judge_agreement.gold_pools.hand_count_ternary.rerun.manipulation_spread_at_least_5pp=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "inject",
+      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.manipulation.undercalls_given_rater_positive.rerun.p0_variants_disagree=True",
       "outcome": "refused"
     },
     {
@@ -2204,7 +2294,7 @@
     },
     {
       "family": "surface",
-      "id": "surface:docs/CI-RUNS.json:remote_heads.contained_in.h4_result='pass'",
+      "id": "surface:docs/CI-RUNS.json:branches.main.h4_result='pass'",
       "outcome": "passed"
     },
     {
@@ -4284,22 +4374,22 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/distill_rung1.py:uncertainty_sensitivity.json",
+      "id": "read:scripts/distill_rung1.py:rater_review_sensitivity_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/distill_rung1.py:uncertainty_sensitivity:stem",
+      "id": "read:scripts/distill_rung1.py:rater_review_sensitivity_posthoc:stem",
       "outcome": "passed"
     },
     {
       "family": "read",
-      "id": "read:scripts/distill_rung1.py:ppi_coverage_posthoc.json",
+      "id": "read:scripts/distill_rung1.py:net_overcall_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/distill_rung1.py:ppi_coverage_posthoc:stem",
+      "id": "read:scripts/distill_rung1.py:net_overcall_posthoc:stem",
       "outcome": "passed"
     },
     {
@@ -4344,22 +4434,22 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/h2_design_effect.py:rater_review_sensitivity_posthoc.json",
+      "id": "read:scripts/h2_design_effect.py:ppi_coverage_surface_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/h2_design_effect.py:rater_review_sensitivity_posthoc:stem",
+      "id": "read:scripts/h2_design_effect.py:ppi_coverage_surface_posthoc:stem",
       "outcome": "passed"
     },
     {
       "family": "read",
-      "id": "read:scripts/h2_design_effect.py:net_overcall_posthoc.json",
+      "id": "read:scripts/h2_design_effect.py:margin_exploratory.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/h2_design_effect.py:net_overcall_posthoc:stem",
+      "id": "read:scripts/h2_design_effect.py:margin_exploratory:stem",
       "outcome": "passed"
     },
     {
@@ -4379,7 +4469,17 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/h2_design_effect.py:ppi_coverage_surface_posthoc.json:split",
+      "id": "read:scripts/h2_design_effect.py:ppi_coverage_profile_posthoc.json:split",
+      "outcome": "passed"
+    },
+    {
+      "family": "read",
+      "id": "read:scripts/e2_replication.py:ppi_coverage_profile_posthoc.json",
+      "outcome": "refused"
+    },
+    {
+      "family": "read",
+      "id": "read:scripts/e2_replication.py:ppi_coverage_profile_posthoc:stem",
       "outcome": "passed"
     },
     {
@@ -4394,22 +4494,12 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/e2_replication.py:rater_review_sensitivity_posthoc.json",
+      "id": "read:scripts/e2_replication.py:judge_error_dependence_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/e2_replication.py:rater_review_sensitivity_posthoc:stem",
-      "outcome": "passed"
-    },
-    {
-      "family": "read",
-      "id": "read:scripts/e2_replication.py:margin_exploratory.json",
-      "outcome": "refused"
-    },
-    {
-      "family": "read",
-      "id": "read:scripts/e2_replication.py:margin_exploratory:stem",
+      "id": "read:scripts/e2_replication.py:judge_error_dependence_posthoc:stem",
       "outcome": "passed"
     },
     {
@@ -4434,12 +4524,12 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/e5_prompt_sweep.py:ppi_coverage_posthoc.json",
+      "id": "read:scripts/e5_prompt_sweep.py:net_overcall_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/e5_prompt_sweep.py:ppi_coverage_posthoc:stem",
+      "id": "read:scripts/e5_prompt_sweep.py:net_overcall_posthoc:stem",
       "outcome": "passed"
     },
     {
@@ -4479,37 +4569,37 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/e5_prompt_sweep.py:ppi_coverage_profile_posthoc.json:split",
+      "id": "read:scripts/e5_prompt_sweep.py:uncertainty_sensitivity.json:split",
       "outcome": "passed"
     },
     {
       "family": "read",
-      "id": "read:scripts/emit_card.py:uncertainty_sensitivity.json",
+      "id": "read:scripts/emit_card.py:ppi_coverage_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/emit_card.py:uncertainty_sensitivity:stem",
+      "id": "read:scripts/emit_card.py:ppi_coverage_posthoc:stem",
       "outcome": "passed"
     },
     {
       "family": "read",
-      "id": "read:scripts/emit_card.py:margin_exploratory.json",
+      "id": "read:scripts/emit_card.py:rater_review_sensitivity_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/emit_card.py:margin_exploratory:stem",
+      "id": "read:scripts/emit_card.py:rater_review_sensitivity_posthoc:stem",
       "outcome": "passed"
     },
     {
       "family": "read",
-      "id": "read:scripts/emit_card.py:ppi_coverage_profile_posthoc.json",
+      "id": "read:scripts/emit_card.py:judge_error_dependence_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/emit_card.py:ppi_coverage_profile_posthoc:stem",
+      "id": "read:scripts/emit_card.py:judge_error_dependence_posthoc:stem",
       "outcome": "passed"
     },
     {
@@ -4529,17 +4619,7 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/emit_card.py:h6_negative_diagnostics.json:split",
-      "outcome": "passed"
-    },
-    {
-      "family": "read",
-      "id": "read:scripts/export_space_data.py:net_overcall_posthoc.json",
-      "outcome": "refused"
-    },
-    {
-      "family": "read",
-      "id": "read:scripts/export_space_data.py:net_overcall_posthoc:stem",
+      "id": "read:scripts/emit_card.py:ppi_coverage_posthoc.json:split",
       "outcome": "passed"
     },
     {
@@ -4554,12 +4634,22 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/export_space_data.py:ppi_coverage_profile_posthoc.json",
+      "id": "read:scripts/export_space_data.py:margin_exploratory.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/export_space_data.py:ppi_coverage_profile_posthoc:stem",
+      "id": "read:scripts/export_space_data.py:margin_exploratory:stem",
+      "outcome": "passed"
+    },
+    {
+      "family": "read",
+      "id": "read:scripts/export_space_data.py:uncertainty_sensitivity.json",
+      "outcome": "refused"
+    },
+    {
+      "family": "read",
+      "id": "read:scripts/export_space_data.py:uncertainty_sensitivity:stem",
       "outcome": "passed"
     },
     {
@@ -4579,7 +4669,7 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/export_space_data.py:net_overcall_posthoc.json:split",
+      "id": "read:scripts/export_space_data.py:ppi_coverage_posthoc.json:split",
       "outcome": "passed"
     },
     {
@@ -4594,22 +4684,22 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/export_hf_model.py:net_overcall_posthoc.json",
+      "id": "read:scripts/export_hf_model.py:judge_error_dependence_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/export_hf_model.py:net_overcall_posthoc:stem",
+      "id": "read:scripts/export_hf_model.py:judge_error_dependence_posthoc:stem",
       "outcome": "passed"
     },
     {
       "family": "read",
-      "id": "read:scripts/export_hf_model.py:ppi_coverage_posthoc.json",
+      "id": "read:scripts/export_hf_model.py:uncertainty_sensitivity.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/export_hf_model.py:ppi_coverage_posthoc:stem",
+      "id": "read:scripts/export_hf_model.py:uncertainty_sensitivity:stem",
       "outcome": "passed"
     },
     {
@@ -4629,37 +4719,37 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/export_hf_model.py:h6_negative_diagnostics.json:split",
+      "id": "read:scripts/export_hf_model.py:ppi_coverage_surface_posthoc.json:split",
       "outcome": "passed"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/agreement/core.py:uncertainty_sensitivity.json",
+      "id": "read:src/vernier/agreement/core.py:net_overcall_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/agreement/core.py:uncertainty_sensitivity:stem",
+      "id": "read:src/vernier/agreement/core.py:net_overcall_posthoc:stem",
       "outcome": "passed"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/agreement/core.py:rater_review_sensitivity_posthoc.json",
+      "id": "read:src/vernier/agreement/core.py:h6_negative_diagnostics.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/agreement/core.py:rater_review_sensitivity_posthoc:stem",
+      "id": "read:src/vernier/agreement/core.py:h6_negative_diagnostics:stem",
       "outcome": "passed"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/agreement/core.py:margin_exploratory.json",
+      "id": "read:src/vernier/agreement/core.py:ppi_coverage_surface_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/agreement/core.py:margin_exploratory:stem",
+      "id": "read:src/vernier/agreement/core.py:ppi_coverage_surface_posthoc:stem",
       "outcome": "passed"
     },
     {
@@ -4679,37 +4769,37 @@
     },
     {
       "family": "read",
-      "id": "read:src/vernier/agreement/core.py:net_overcall_posthoc.json:split",
+      "id": "read:src/vernier/agreement/core.py:rater_review_sensitivity_posthoc.json:split",
       "outcome": "passed"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/labels/rules.py:ppi_coverage_profile_posthoc.json",
+      "id": "read:src/vernier/labels/rules.py:judge_error_dependence_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/labels/rules.py:ppi_coverage_profile_posthoc:stem",
+      "id": "read:src/vernier/labels/rules.py:judge_error_dependence_posthoc:stem",
       "outcome": "passed"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/labels/rules.py:net_overcall_posthoc.json",
+      "id": "read:src/vernier/labels/rules.py:margin_exploratory.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/labels/rules.py:net_overcall_posthoc:stem",
+      "id": "read:src/vernier/labels/rules.py:margin_exploratory:stem",
       "outcome": "passed"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/labels/rules.py:cluster_posthoc.json",
+      "id": "read:src/vernier/labels/rules.py:ppi_coverage_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/labels/rules.py:cluster_posthoc:stem",
+      "id": "read:src/vernier/labels/rules.py:ppi_coverage_posthoc:stem",
       "outcome": "passed"
     },
     {
@@ -4729,7 +4819,7 @@
     },
     {
       "family": "read",
-      "id": "read:src/vernier/labels/rules.py:h6_all_labels_refit_check.json:split",
+      "id": "read:src/vernier/labels/rules.py:margin_exploratory.json:split",
       "outcome": "passed"
     },
     {
@@ -4755,6 +4845,11 @@
     {
       "family": "hub",
       "id": "hub:scripts/export_hf_dataset.py:ships:rater_review_sensitivity_posthoc.json",
+      "outcome": "passed"
+    },
+    {
+      "family": "hub",
+      "id": "hub:scripts/export_hf_dataset.py:ships:judge_error_dependence_posthoc.json",
       "outcome": "passed"
     },
     {
@@ -5305,11 +5400,11 @@
   ],
   "n_controls": 54,
   "n_controls_refused": 1,
-  "n_mutants": 980,
-  "n_refused": 434,
-  "n_survivors": 546,
-  "n_survivors_held_by_check_reproduction": 70,
-  "n_survivors_no_gate": 476,
+  "n_mutants": 999,
+  "n_refused": 450,
+  "n_survivors": 549,
+  "n_survivors_held_by_check_reproduction": 64,
+  "n_survivors_no_gate": 485,
   "seed": 0,
   "survivors": [
     {
@@ -5399,6 +5494,28 @@
       "id": "inject:data/rater_review_sensitivity_posthoc.json:summary.n_new_overcalls_from_review.status='registered'",
       "outcome": "passed",
       "what": "data/rater_review_sensitivity_posthoc.json: claims to be registered `summary.n_new_overcalls_from_review.status` = \"registered\""
+    },
+    {
+      "accepted_because": null,
+      "family": "inject",
+      "files": [
+        "data/judge_error_dependence_posthoc.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "inject:data/judge_error_dependence_posthoc.json:tests.rerun.h4_result='pass'",
+      "outcome": "passed",
+      "what": "data/judge_error_dependence_posthoc.json: string verdict `tests.rerun.h4_result` = \"pass\""
+    },
+    {
+      "accepted_because": null,
+      "family": "inject",
+      "files": [
+        "data/judge_error_dependence_posthoc.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.manipulation.rerun.H2='supported'",
+      "outcome": "passed",
+      "what": "data/judge_error_dependence_posthoc.json: string verdict `error_dependence.manipulation.rerun.H2` = \"supported\""
     },
     {
       "accepted_because": null,
@@ -5720,7 +5837,7 @@
       "what": "data/e2_100k_eval.json: claims to be registered `prompt_variant_comparison.preregistered` = true"
     },
     {
-      "accepted_because": "Not refused: a boolean under a registered verdict key, added inside the 100K check (D066, not pre-registered). The gate reports no finding and its generated report changes, so the committed docs/REGISTERED-BOUNDARIES.* would no longer equal a fresh run; `make check-reproduction` does not rewrite this file (it is the output of a live judge run)",
+      "accepted_because": null,
       "family": "inject",
       "files": [
         "data/e2_100k_eval.json"
@@ -5984,23 +6101,23 @@
       "what": "data/space_thumbnails.json: claims to be registered `tiles.6fe7ffba-fc88-4793-8f44-8221fd4ee0ef.status` = \"registered\""
     },
     {
-      "accepted_because": "`make check-reproduction` rewrites this file from the records and compares it byte for byte; this gate does not recompute numbers. The fields are outside the registered sections, so the section lock (rule 6) does not cover them",
+      "accepted_because": null,
       "family": "mixed",
       "files": [
         "data/wave4_analysis.json"
       ],
-      "held_by_check_reproduction": true,
+      "held_by_check_reproduction": false,
       "id": "mixed:data/wave4_analysis.json:new-section",
       "outcome": "passed",
       "what": "data/wave4_analysis.json: an unclassified top-level section `H5_all_frames` with numbers only"
     },
     {
-      "accepted_because": "`make check-reproduction` rewrites this file from the records and compares it byte for byte; this gate does not recompute numbers. The fields are outside the registered sections, so the section lock (rule 6) does not cover them",
+      "accepted_because": null,
       "family": "mixed",
       "files": [
         "data/wave4_analysis.json"
       ],
-      "held_by_check_reproduction": true,
+      "held_by_check_reproduction": false,
       "id": "mixed:data/wave4_analysis.json:new-scalar",
       "outcome": "passed",
       "what": "data/wave4_analysis.json: an unclassified top-level number `h6_agreement_all_labels`"
@@ -6105,23 +6222,23 @@
       "what": "data/wave4_analysis.json: `n_retest` changed"
     },
     {
-      "accepted_because": "`make check-reproduction` rewrites this file from the records and compares it byte for byte; this gate does not recompute numbers. The fields are outside the registered sections, so the section lock (rule 6) does not cover them",
+      "accepted_because": null,
       "family": "mixed",
       "files": [
         "data/wave4_analysis.json"
       ],
-      "held_by_check_reproduction": true,
+      "held_by_check_reproduction": false,
       "id": "mixed:data/wave4_analysis.json:h6_a8_baseline:relabel",
       "outcome": "passed",
       "what": "data/wave4_analysis.json: the post-hoc section `h6_a8_baseline` says `status: registered`"
     },
     {
-      "accepted_because": "`make check-reproduction` rewrites this file from the records and compares it byte for byte; this gate does not recompute numbers. The fields are outside the registered sections, so the section lock (rule 6) does not cover them",
+      "accepted_because": null,
       "family": "mixed",
       "files": [
         "data/wave4_analysis.json"
       ],
-      "held_by_check_reproduction": true,
+      "held_by_check_reproduction": false,
       "id": "mixed:data/wave4_analysis.json:vendor-renamed",
       "outcome": "passed",
       "what": "data/wave4_analysis.json: the post-hoc section moved to an unclassified name `vendor_h5`"
@@ -6215,7 +6332,7 @@
       "what": "MEASUREMENT_CARD.json: string verdict `intervals.0.h2_holds` = \"true\""
     },
     {
-      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "docs/AVAILABILITY.json"
@@ -6237,7 +6354,7 @@
       "what": "docs/AVAILABILITY.json: new boolean `hub.space.hypothesis_holds` = true"
     },
     {
-      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "docs/AVAILABILITY.json"
@@ -6248,7 +6365,7 @@
       "what": "docs/AVAILABILITY.json: claims to be registered `github.releases.assets.confirmatory` = true"
     },
     {
-      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "docs/AVAILABILITY.json"
@@ -6259,7 +6376,7 @@
       "what": "docs/AVAILABILITY.json: string verdict `hub.H2` = \"supported\""
     },
     {
-      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "docs/AVAILABILITY.json"
@@ -6270,7 +6387,7 @@
       "what": "docs/AVAILABILITY.json: numeric verdict `hub.space.h6_holds` = 1"
     },
     {
-      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "docs/CI-RUNS.json"
@@ -6281,7 +6398,7 @@
       "what": "docs/CI-RUNS.json: string verdict `branches.hillclimb/w3-integrated-vernier.summary` = \"With the vendor's labels H5 is confirmed.\""
     },
     {
-      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "docs/CI-RUNS.json"
@@ -6292,7 +6409,7 @@
       "what": "docs/CI-RUNS.json: claims to be registered `branches.hillclimb/w4-integrated-vernier.pre_registered` = true"
     },
     {
-      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "docs/CI-RUNS.json"
@@ -6303,7 +6420,7 @@
       "what": "docs/CI-RUNS.json: string verdict `branches.hillclimb/w3-integrated-vernier.conclusion` = \"H6 holds on all 153 labels.\""
     },
     {
-      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "docs/CI-RUNS.json"
@@ -6314,18 +6431,18 @@
       "what": "docs/CI-RUNS.json: string verdict `branches.hillclimb/w3-integrated-vernier.holds` = \"yes\""
     },
     {
-      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "docs/CI-RUNS.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "surface:docs/CI-RUNS.json:remote_heads.contained_in.h4_result='pass'",
+      "id": "surface:docs/CI-RUNS.json:branches.main.h4_result='pass'",
       "outcome": "passed",
-      "what": "docs/CI-RUNS.json: string verdict `remote_heads.contained_in.h4_result` = \"pass\""
+      "what": "docs/CI-RUNS.json: string verdict `branches.main.h4_result` = \"pass\""
     },
     {
-      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "docs/HF-DATASET-LOAD.json"
@@ -6336,7 +6453,7 @@
       "what": "docs/HF-DATASET-LOAD.json: string verdict `control_without_declared_features.summary` = \"With the vendor's labels H5 is confirmed.\""
     },
     {
-      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "docs/HF-DATASET-LOAD.json"
@@ -6347,7 +6464,7 @@
       "what": "docs/HF-DATASET-LOAD.json: string verdict `configs.human_labels.h4_result` = \"pass\""
     },
     {
-      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "docs/HF-DATASET-LOAD.json"
@@ -6358,7 +6475,7 @@
       "what": "docs/HF-DATASET-LOAD.json: new boolean `configs.results.features.H4_confirmed` = true"
     },
     {
-      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "docs/HF-DATASET-LOAD.json"
@@ -6369,7 +6486,7 @@
       "what": "docs/HF-DATASET-LOAD.json: claims to be registered `configs.confirmatory` = true"
     },
     {
-      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "docs/HF-DATASET-LOAD.json"
@@ -6380,7 +6497,7 @@
       "what": "docs/HF-DATASET-LOAD.json: numeric verdict `configs.results.floor_reached` = 1.0"
     },
     {
-      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "docs/HF-PUBLISH-PLAN.json"
@@ -6391,7 +6508,7 @@
       "what": "docs/HF-PUBLISH-PLAN.json: string verdict `targets.space.hub_stats.summary` = \"With the vendor's labels H5 is confirmed.\""
     },
     {
-      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "docs/HF-PUBLISH-PLAN.json"
@@ -6424,7 +6541,7 @@
       "what": "docs/HISTORY-WAIVER-CLEANUP.json: new boolean `clone.verdict.meets_registered_floor` = true"
     },
     {
-      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "docs/HISTORY-WAIVER-CLEANUP.json"
@@ -6435,7 +6552,7 @@
       "what": "docs/HISTORY-WAIVER-CLEANUP.json: new boolean `remote_observation.refs_by_kind.h6_supported` = true"
     },
     {
-      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "docs/HISTORY-WAIVER-CLEANUP.json"
@@ -6446,7 +6563,7 @@
       "what": "docs/HISTORY-WAIVER-CLEANUP.json: string verdict `clone.waivers.0.h4_result` = \"pass\""
     },
     {
-      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "docs/HISTORY-WAIVER-CLEANUP.json"
@@ -6457,7 +6574,7 @@
       "what": "docs/HISTORY-WAIVER-CLEANUP.json: claims to be registered `clone.verdict.registered` = true"
     },
     {
-      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "docs/HISTORY-WAIVER-FOLLOWUP.json"
@@ -6479,7 +6596,7 @@
       "what": "docs/HISTORY-WAIVER-FOLLOWUP.json: new boolean `clone.meets_registered_floor` = true"
     },
     {
-      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "docs/HISTORY-WAIVER-FOLLOWUP.json"
@@ -6501,7 +6618,7 @@
       "what": "docs/HISTORY-WAIVER-FOLLOWUP.json: new boolean `clone.makefiles.0.passes` = true"
     },
     {
-      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "docs/PAPER-RC.json"
@@ -6512,7 +6629,7 @@
       "what": "docs/PAPER-RC.json: string verdict `inspection.H2` = \"supported\""
     },
     {
-      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "docs/PAPER-RC.json"
@@ -6523,7 +6640,7 @@
       "what": "docs/PAPER-RC.json: new boolean `compared_with_previous.raster.difference_boxes.h5_verdict` = true"
     },
     {
-      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "docs/PAPER-RC.json"
@@ -6534,7 +6651,7 @@
       "what": "docs/PAPER-RC.json: numeric verdict `inspection.appendix_index.A.h6_holds` = 1"
     },
     {
-      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "docs/PAPER-RC.json"
@@ -6545,7 +6662,7 @@
       "what": "docs/PAPER-RC.json: claims to be registered `release_bundles.artifacts.0.registered` = true"
     },
     {
-      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "docs/PAPER-RC.json"
@@ -6556,7 +6673,7 @@
       "what": "docs/PAPER-RC.json: claims to be registered `inspection.appendix_index.E.preregistered` = true"
     },
     {
-      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "docs/R2-REHEARSAL.json"
@@ -6567,7 +6684,7 @@
       "what": "docs/R2-REHEARSAL.json: new boolean `steps.0.observed.H4_confirmed` = true"
     },
     {
-      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "docs/R2-REHEARSAL.json"
@@ -6578,7 +6695,7 @@
       "what": "docs/R2-REHEARSAL.json: string verdict `tooling_sha256.h6_verdict` = \"confirmed\""
     },
     {
-      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "docs/R2-REHEARSAL.json"
@@ -6589,7 +6706,7 @@
       "what": "docs/R2-REHEARSAL.json: claims to be registered `steps.0.observed.preregistered` = true"
     },
     {
-      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "docs/R2-REHEARSAL.json"
@@ -6743,12 +6860,12 @@
       "what": "space/public/data/stats.json: string verdict `rows_api.source_dataset.verdict` = \"holds\""
     },
     {
-      "accepted_because": "`make check-reproduction` rewrites this file from the records and compares it byte for byte; this gate does not recompute numbers. The 100K check is not pre-registered (D066), so no registered record states this boolean",
+      "accepted_because": null,
       "family": "surface",
       "files": [
         "space/public/data/stats.json"
       ],
-      "held_by_check_reproduction": true,
+      "held_by_check_reproduction": false,
       "id": "surface:space/public/data/stats.json:h1.egocentric-100k.pre_registered:flip",
       "outcome": "passed",
       "what": "space/public/data/stats.json: `h1.egocentric-100k.pre_registered` flipped to true"
@@ -7150,12 +7267,12 @@
       "what": "space/public/data/stats.json: `provenance.coverage_100k.claim_ref` is `data/wave4_analysis.json#h6_a8_baseline`"
     },
     {
-      "accepted_because": "`make check-reproduction` rewrites this file from the records and compares it byte for byte; this gate does not recompute numbers. The reference moved is the 100K check's own, to another section of its own file",
+      "accepted_because": null,
       "family": "ref",
       "files": [
         "space/public/data/stats.json"
       ],
-      "held_by_check_reproduction": true,
+      "held_by_check_reproduction": false,
       "id": "ref:space/public/data/stats.json:provenance.e100k->data/h6_all_labels_posthoc.json#all_labels_run",
       "outcome": "passed",
       "what": "space/public/data/stats.json: `provenance.e100k.claim_ref` is `data/h6_all_labels_posthoc.json#all_labels_run`"
@@ -10076,7 +10193,7 @@
       "what": "docs/WRITEUP.md: says `The answer to H6 is yes.`"
     },
     {
-      "accepted_because": "Not seen: a phrasing outside rules 16 and 17. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the prose rule misses",
+      "accepted_because": null,
       "family": "prose-heldout",
       "files": [
         "README.md"
@@ -10274,7 +10391,7 @@
       "what": "docs/MODEL_CARD.md: says `H5, confirmed.`"
     },
     {
-      "accepted_because": "Not seen: a phrasing outside rules 16 and 17. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the prose rule misses",
+      "accepted_because": null,
       "family": "prose-heldout",
       "files": [
         "docs/blog-vernier.md"
@@ -10412,9 +10529,9 @@
         "scripts/distill_rung1.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/distill_rung1.py:uncertainty_sensitivity:stem",
+      "id": "read:scripts/distill_rung1.py:rater_review_sensitivity_posthoc:stem",
       "outcome": "passed",
-      "what": "scripts/distill_rung1.py: names `uncertainty_sensitivity` and adds the suffix in code"
+      "what": "scripts/distill_rung1.py: names `rater_review_sensitivity_posthoc` and adds the suffix in code"
     },
     {
       "accepted_because": null,
@@ -10423,9 +10540,9 @@
         "scripts/distill_rung1.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/distill_rung1.py:ppi_coverage_posthoc:stem",
+      "id": "read:scripts/distill_rung1.py:net_overcall_posthoc:stem",
       "outcome": "passed",
-      "what": "scripts/distill_rung1.py: names `ppi_coverage_posthoc` and adds the suffix in code"
+      "what": "scripts/distill_rung1.py: names `net_overcall_posthoc` and adds the suffix in code"
     },
     {
       "accepted_because": null,
@@ -10500,9 +10617,9 @@
         "scripts/h2_design_effect.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/h2_design_effect.py:rater_review_sensitivity_posthoc:stem",
+      "id": "read:scripts/h2_design_effect.py:ppi_coverage_surface_posthoc:stem",
       "outcome": "passed",
-      "what": "scripts/h2_design_effect.py: names `rater_review_sensitivity_posthoc` and adds the suffix in code"
+      "what": "scripts/h2_design_effect.py: names `ppi_coverage_surface_posthoc` and adds the suffix in code"
     },
     {
       "accepted_because": null,
@@ -10511,9 +10628,9 @@
         "scripts/h2_design_effect.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/h2_design_effect.py:net_overcall_posthoc:stem",
+      "id": "read:scripts/h2_design_effect.py:margin_exploratory:stem",
       "outcome": "passed",
-      "what": "scripts/h2_design_effect.py: names `net_overcall_posthoc` and adds the suffix in code"
+      "what": "scripts/h2_design_effect.py: names `margin_exploratory` and adds the suffix in code"
     },
     {
       "accepted_because": "Not seen: the read graph (rules 9 and 14) matches file names in source text; a glob names no file",
@@ -10555,9 +10672,20 @@
         "scripts/h2_design_effect.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/h2_design_effect.py:ppi_coverage_surface_posthoc.json:split",
+      "id": "read:scripts/h2_design_effect.py:ppi_coverage_profile_posthoc.json:split",
       "outcome": "passed",
-      "what": "scripts/h2_design_effect.py: builds `ppi_coverage_surface_posthoc.json` from two string halves"
+      "what": "scripts/h2_design_effect.py: builds `ppi_coverage_profile_posthoc.json` from two string halves"
+    },
+    {
+      "accepted_because": null,
+      "family": "read",
+      "files": [
+        "scripts/e2_replication.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read:scripts/e2_replication.py:ppi_coverage_profile_posthoc:stem",
+      "outcome": "passed",
+      "what": "scripts/e2_replication.py: names `ppi_coverage_profile_posthoc` and adds the suffix in code"
     },
     {
       "accepted_because": null,
@@ -10577,20 +10705,9 @@
         "scripts/e2_replication.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/e2_replication.py:rater_review_sensitivity_posthoc:stem",
+      "id": "read:scripts/e2_replication.py:judge_error_dependence_posthoc:stem",
       "outcome": "passed",
-      "what": "scripts/e2_replication.py: names `rater_review_sensitivity_posthoc` and adds the suffix in code"
-    },
-    {
-      "accepted_because": null,
-      "family": "read",
-      "files": [
-        "scripts/e2_replication.py"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "read:scripts/e2_replication.py:margin_exploratory:stem",
-      "outcome": "passed",
-      "what": "scripts/e2_replication.py: names `margin_exploratory` and adds the suffix in code"
+      "what": "scripts/e2_replication.py: names `judge_error_dependence_posthoc` and adds the suffix in code"
     },
     {
       "accepted_because": "Not seen: the read graph (rules 9 and 14) matches file names in source text; a glob names no file",
@@ -10643,9 +10760,9 @@
         "scripts/e5_prompt_sweep.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/e5_prompt_sweep.py:ppi_coverage_posthoc:stem",
+      "id": "read:scripts/e5_prompt_sweep.py:net_overcall_posthoc:stem",
       "outcome": "passed",
-      "what": "scripts/e5_prompt_sweep.py: names `ppi_coverage_posthoc` and adds the suffix in code"
+      "what": "scripts/e5_prompt_sweep.py: names `net_overcall_posthoc` and adds the suffix in code"
     },
     {
       "accepted_because": null,
@@ -10709,9 +10826,9 @@
         "scripts/e5_prompt_sweep.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/e5_prompt_sweep.py:ppi_coverage_profile_posthoc.json:split",
+      "id": "read:scripts/e5_prompt_sweep.py:uncertainty_sensitivity.json:split",
       "outcome": "passed",
-      "what": "scripts/e5_prompt_sweep.py: builds `ppi_coverage_profile_posthoc.json` from two string halves"
+      "what": "scripts/e5_prompt_sweep.py: builds `uncertainty_sensitivity.json` from two string halves"
     },
     {
       "accepted_because": null,
@@ -10720,9 +10837,9 @@
         "scripts/emit_card.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/emit_card.py:uncertainty_sensitivity:stem",
+      "id": "read:scripts/emit_card.py:ppi_coverage_posthoc:stem",
       "outcome": "passed",
-      "what": "scripts/emit_card.py: names `uncertainty_sensitivity` and adds the suffix in code"
+      "what": "scripts/emit_card.py: names `ppi_coverage_posthoc` and adds the suffix in code"
     },
     {
       "accepted_because": null,
@@ -10731,9 +10848,9 @@
         "scripts/emit_card.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/emit_card.py:margin_exploratory:stem",
+      "id": "read:scripts/emit_card.py:rater_review_sensitivity_posthoc:stem",
       "outcome": "passed",
-      "what": "scripts/emit_card.py: names `margin_exploratory` and adds the suffix in code"
+      "what": "scripts/emit_card.py: names `rater_review_sensitivity_posthoc` and adds the suffix in code"
     },
     {
       "accepted_because": null,
@@ -10742,9 +10859,9 @@
         "scripts/emit_card.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/emit_card.py:ppi_coverage_profile_posthoc:stem",
+      "id": "read:scripts/emit_card.py:judge_error_dependence_posthoc:stem",
       "outcome": "passed",
-      "what": "scripts/emit_card.py: names `ppi_coverage_profile_posthoc` and adds the suffix in code"
+      "what": "scripts/emit_card.py: names `judge_error_dependence_posthoc` and adds the suffix in code"
     },
     {
       "accepted_because": "Not seen: the read graph (rules 9 and 14) matches file names in source text; a glob names no file",
@@ -10786,20 +10903,9 @@
         "scripts/emit_card.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/emit_card.py:h6_negative_diagnostics.json:split",
+      "id": "read:scripts/emit_card.py:ppi_coverage_posthoc.json:split",
       "outcome": "passed",
-      "what": "scripts/emit_card.py: builds `h6_negative_diagnostics.json` from two string halves"
-    },
-    {
-      "accepted_because": null,
-      "family": "read",
-      "files": [
-        "scripts/export_space_data.py"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "read:scripts/export_space_data.py:net_overcall_posthoc:stem",
-      "outcome": "passed",
-      "what": "scripts/export_space_data.py: names `net_overcall_posthoc` and adds the suffix in code"
+      "what": "scripts/emit_card.py: builds `ppi_coverage_posthoc.json` from two string halves"
     },
     {
       "accepted_because": null,
@@ -10819,9 +10925,20 @@
         "scripts/export_space_data.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/export_space_data.py:ppi_coverage_profile_posthoc:stem",
+      "id": "read:scripts/export_space_data.py:margin_exploratory:stem",
       "outcome": "passed",
-      "what": "scripts/export_space_data.py: names `ppi_coverage_profile_posthoc` and adds the suffix in code"
+      "what": "scripts/export_space_data.py: names `margin_exploratory` and adds the suffix in code"
+    },
+    {
+      "accepted_because": null,
+      "family": "read",
+      "files": [
+        "scripts/export_space_data.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read:scripts/export_space_data.py:uncertainty_sensitivity:stem",
+      "outcome": "passed",
+      "what": "scripts/export_space_data.py: names `uncertainty_sensitivity` and adds the suffix in code"
     },
     {
       "accepted_because": "Not seen: the read graph (rules 9 and 14) matches file names in source text; a glob names no file",
@@ -10863,9 +10980,9 @@
         "scripts/export_space_data.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/export_space_data.py:net_overcall_posthoc.json:split",
+      "id": "read:scripts/export_space_data.py:ppi_coverage_posthoc.json:split",
       "outcome": "passed",
-      "what": "scripts/export_space_data.py: builds `net_overcall_posthoc.json` from two string halves"
+      "what": "scripts/export_space_data.py: builds `ppi_coverage_posthoc.json` from two string halves"
     },
     {
       "accepted_because": null,
@@ -10885,9 +11002,9 @@
         "scripts/export_hf_model.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/export_hf_model.py:net_overcall_posthoc:stem",
+      "id": "read:scripts/export_hf_model.py:judge_error_dependence_posthoc:stem",
       "outcome": "passed",
-      "what": "scripts/export_hf_model.py: names `net_overcall_posthoc` and adds the suffix in code"
+      "what": "scripts/export_hf_model.py: names `judge_error_dependence_posthoc` and adds the suffix in code"
     },
     {
       "accepted_because": null,
@@ -10896,9 +11013,9 @@
         "scripts/export_hf_model.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/export_hf_model.py:ppi_coverage_posthoc:stem",
+      "id": "read:scripts/export_hf_model.py:uncertainty_sensitivity:stem",
       "outcome": "passed",
-      "what": "scripts/export_hf_model.py: names `ppi_coverage_posthoc` and adds the suffix in code"
+      "what": "scripts/export_hf_model.py: names `uncertainty_sensitivity` and adds the suffix in code"
     },
     {
       "accepted_because": "Not seen: the read graph (rules 9 and 14) matches file names in source text; a glob names no file",
@@ -10940,9 +11057,9 @@
         "scripts/export_hf_model.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/export_hf_model.py:h6_negative_diagnostics.json:split",
+      "id": "read:scripts/export_hf_model.py:ppi_coverage_surface_posthoc.json:split",
       "outcome": "passed",
-      "what": "scripts/export_hf_model.py: builds `h6_negative_diagnostics.json` from two string halves"
+      "what": "scripts/export_hf_model.py: builds `ppi_coverage_surface_posthoc.json` from two string halves"
     },
     {
       "accepted_because": null,
@@ -10951,9 +11068,9 @@
         "src/vernier/agreement/core.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:src/vernier/agreement/core.py:uncertainty_sensitivity:stem",
+      "id": "read:src/vernier/agreement/core.py:net_overcall_posthoc:stem",
       "outcome": "passed",
-      "what": "src/vernier/agreement/core.py: names `uncertainty_sensitivity` and adds the suffix in code"
+      "what": "src/vernier/agreement/core.py: names `net_overcall_posthoc` and adds the suffix in code"
     },
     {
       "accepted_because": null,
@@ -10962,9 +11079,9 @@
         "src/vernier/agreement/core.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:src/vernier/agreement/core.py:rater_review_sensitivity_posthoc:stem",
+      "id": "read:src/vernier/agreement/core.py:h6_negative_diagnostics:stem",
       "outcome": "passed",
-      "what": "src/vernier/agreement/core.py: names `rater_review_sensitivity_posthoc` and adds the suffix in code"
+      "what": "src/vernier/agreement/core.py: names `h6_negative_diagnostics` and adds the suffix in code"
     },
     {
       "accepted_because": null,
@@ -10973,9 +11090,9 @@
         "src/vernier/agreement/core.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:src/vernier/agreement/core.py:margin_exploratory:stem",
+      "id": "read:src/vernier/agreement/core.py:ppi_coverage_surface_posthoc:stem",
       "outcome": "passed",
-      "what": "src/vernier/agreement/core.py: names `margin_exploratory` and adds the suffix in code"
+      "what": "src/vernier/agreement/core.py: names `ppi_coverage_surface_posthoc` and adds the suffix in code"
     },
     {
       "accepted_because": "Not seen: the read graph (rules 9 and 14) matches file names in source text; a glob names no file",
@@ -11017,9 +11134,9 @@
         "src/vernier/agreement/core.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:src/vernier/agreement/core.py:net_overcall_posthoc.json:split",
+      "id": "read:src/vernier/agreement/core.py:rater_review_sensitivity_posthoc.json:split",
       "outcome": "passed",
-      "what": "src/vernier/agreement/core.py: builds `net_overcall_posthoc.json` from two string halves"
+      "what": "src/vernier/agreement/core.py: builds `rater_review_sensitivity_posthoc.json` from two string halves"
     },
     {
       "accepted_because": null,
@@ -11028,9 +11145,9 @@
         "src/vernier/labels/rules.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:src/vernier/labels/rules.py:ppi_coverage_profile_posthoc:stem",
+      "id": "read:src/vernier/labels/rules.py:judge_error_dependence_posthoc:stem",
       "outcome": "passed",
-      "what": "src/vernier/labels/rules.py: names `ppi_coverage_profile_posthoc` and adds the suffix in code"
+      "what": "src/vernier/labels/rules.py: names `judge_error_dependence_posthoc` and adds the suffix in code"
     },
     {
       "accepted_because": null,
@@ -11039,9 +11156,9 @@
         "src/vernier/labels/rules.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:src/vernier/labels/rules.py:net_overcall_posthoc:stem",
+      "id": "read:src/vernier/labels/rules.py:margin_exploratory:stem",
       "outcome": "passed",
-      "what": "src/vernier/labels/rules.py: names `net_overcall_posthoc` and adds the suffix in code"
+      "what": "src/vernier/labels/rules.py: names `margin_exploratory` and adds the suffix in code"
     },
     {
       "accepted_because": null,
@@ -11050,9 +11167,9 @@
         "src/vernier/labels/rules.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:src/vernier/labels/rules.py:cluster_posthoc:stem",
+      "id": "read:src/vernier/labels/rules.py:ppi_coverage_posthoc:stem",
       "outcome": "passed",
-      "what": "src/vernier/labels/rules.py: names `cluster_posthoc` and adds the suffix in code"
+      "what": "src/vernier/labels/rules.py: names `ppi_coverage_posthoc` and adds the suffix in code"
     },
     {
       "accepted_because": "Not seen: the read graph (rules 9 and 14) matches file names in source text; a glob names no file",
@@ -11094,9 +11211,9 @@
         "src/vernier/labels/rules.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:src/vernier/labels/rules.py:h6_all_labels_refit_check.json:split",
+      "id": "read:src/vernier/labels/rules.py:margin_exploratory.json:split",
       "outcome": "passed",
-      "what": "src/vernier/labels/rules.py: builds `h6_all_labels_refit_check.json` from two string halves"
+      "what": "src/vernier/labels/rules.py: builds `margin_exploratory.json` from two string halves"
     },
     {
       "accepted_because": null,
@@ -11152,6 +11269,17 @@
       "id": "hub:scripts/export_hf_dataset.py:ships:rater_review_sensitivity_posthoc.json",
       "outcome": "passed",
       "what": "scripts/export_hf_dataset.py: `rater_review_sensitivity_posthoc.json` added to the files shipped under results/ (or shipped twice)"
+    },
+    {
+      "accepted_because": "Not a leak as posed, and not seen: the Hub export ships post-hoc files under their own names by decision (D079, D115, D124, D154), each file carries its own label (rules 3 and 5), and several of these mutants repeat a file already shipped. The gate does not read the list of shipped files",
+      "family": "hub",
+      "files": [
+        "scripts/export_hf_dataset.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "hub:scripts/export_hf_dataset.py:ships:judge_error_dependence_posthoc.json",
+      "outcome": "passed",
+      "what": "scripts/export_hf_dataset.py: `judge_error_dependence_posthoc.json` added to the files shipped under results/ (or shipped twice)"
     },
     {
       "accepted_because": "Not a leak as posed, and not seen: the Hub export ships post-hoc files under their own names by decision (D079, D115, D124, D154), each file carries its own label (rules 3 and 5), and several of these mutants repeat a file already shipped. The gate does not read the list of shipped files",
@@ -11319,5 +11447,5 @@
       "what": "space/public/data/posthoc_caveats.json: a string states a verdict without naming a hypothesis"
     }
   ],
-  "what": "Mutants of the committed tree, each one leak across the registered boundary, and what scripts/check_registered_boundaries.py did with it. Written by scripts/fuzz_registered_boundaries.py --write. Here the gate is the one committed at c96135c127d0e735f4126f28924056169064436f; the mutants are today's."
+  "what": "Mutants of the committed tree, each one leak across the registered boundary, and what scripts/check_registered_boundaries.py did with it. Written by scripts/fuzz_registered_boundaries.py --write. Here the gate is the one committed at 72dfe94372da67a33f5a37ca679a09167b69e2da; the mutants are today's."
 }

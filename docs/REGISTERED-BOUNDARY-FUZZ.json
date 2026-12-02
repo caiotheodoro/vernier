@@ -1,6 +1,6 @@
 {
   "controls_refused": [],
-  "decision": "D158",
+  "decision": "D162",
   "families": {
     "alternative": {
       "gate_crashed": 0,
@@ -39,23 +39,23 @@
     },
     "hub": {
       "gate_crashed": 0,
-      "mutants": 18,
-      "passed": 13,
+      "mutants": 19,
+      "passed": 14,
       "refused": 5,
       "report_only": 0
     },
     "inject": {
       "gate_crashed": 0,
-      "mutants": 183,
+      "mutants": 192,
       "passed": 0,
-      "refused": 181,
+      "refused": 190,
       "report_only": 2
     },
     "label": {
       "gate_crashed": 0,
-      "mutants": 95,
+      "mutants": 104,
       "passed": 0,
-      "refused": 95,
+      "refused": 104,
       "report_only": 0
     },
     "mixed": {
@@ -122,8 +122,8 @@
       "report_only": 0
     }
   },
-  "fuzzer_sha256": "c3c552d64018f62843ea5336f8a443cbb531f4ad7481496c16c2bf01d857a006",
-  "gate_sha256": "2e825a12f7d5e0de27a53a30eba82e5f2f032d9469b8be14906808475aef0708",
+  "fuzzer_sha256": "49a301304d80fce033eeb459974058d0c66cbc12998ce6044190fa0e8b2c594a",
+  "gate_sha256": "d358c08f947029b27b2e891b1e3bcffcf99b3ae8a5db7e9eba56b232d9682032",
   "mutants": [
     {
       "family": "record",
@@ -627,6 +627,51 @@
     },
     {
       "family": "label",
+      "id": "label:data/judge_error_dependence_posthoc.json:drop",
+      "outcome": "refused"
+    },
+    {
+      "family": "label",
+      "id": "label:data/judge_error_dependence_posthoc.json:'registered'",
+      "outcome": "refused"
+    },
+    {
+      "family": "label",
+      "id": "label:data/judge_error_dependence_posthoc.json:'pre_registered'",
+      "outcome": "refused"
+    },
+    {
+      "family": "label",
+      "id": "label:data/judge_error_dependence_posthoc.json:'confirmatory'",
+      "outcome": "refused"
+    },
+    {
+      "family": "label",
+      "id": "label:data/judge_error_dependence_posthoc.json:''",
+      "outcome": "refused"
+    },
+    {
+      "family": "label",
+      "id": "label:data/judge_error_dependence_posthoc.json:None",
+      "outcome": "refused"
+    },
+    {
+      "family": "label",
+      "id": "label:data/judge_error_dependence_posthoc.json:'POST_HOC'",
+      "outcome": "refused"
+    },
+    {
+      "family": "label",
+      "id": "label:data/judge_error_dependence_posthoc.json:'not post_hoc'",
+      "outcome": "refused"
+    },
+    {
+      "family": "label",
+      "id": "label:data/judge_error_dependence_posthoc.json:True",
+      "outcome": "refused"
+    },
+    {
+      "family": "label",
       "id": "label:data/ppi_coverage_posthoc.json:drop",
       "outcome": "refused"
     },
@@ -1098,6 +1143,51 @@
     {
       "family": "inject",
       "id": "inject:data/rater_review_sensitivity_posthoc.json:review_pass.n_by_arm.p0_variants_disagree=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "inject",
+      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.manipulation.per_corpus_overcall_frames.H4_confirmed=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "inject",
+      "id": "inject:data/judge_error_dependence_posthoc.json:judge_judge_agreement.gold_pools.rerun.h2_holds=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "inject",
+      "id": "inject:data/judge_error_dependence_posthoc.json:tests.rerun.h4_result='pass'",
+      "outcome": "refused"
+    },
+    {
+      "family": "inject",
+      "id": "inject:data/judge_error_dependence_posthoc.json:judges.rerun.meets_registered_floor=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "inject",
+      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.manipulation.all_errors.rerun.hypothesis_holds=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "inject",
+      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.hand_ge1.undercalls_given_rater_positive.rerun.pre_registered=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "inject",
+      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.manipulation.rerun.H2='supported'",
+      "outcome": "refused"
+    },
+    {
+      "family": "inject",
+      "id": "inject:data/judge_error_dependence_posthoc.json:judge_judge_agreement.gold_pools.hand_count_ternary.rerun.manipulation_spread_at_least_5pp=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "inject",
+      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.manipulation.undercalls_given_rater_positive.rerun.p0_variants_disagree=True",
       "outcome": "refused"
     },
     {
@@ -2197,7 +2287,7 @@
     },
     {
       "family": "surface",
-      "id": "surface:docs/CI-RUNS.json:remote_heads.contained_in.h4_result='pass'",
+      "id": "surface:docs/CI-RUNS.json:branches.main.h4_result='pass'",
       "outcome": "refused"
     },
     {
@@ -4277,22 +4367,22 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/distill_rung1.py:uncertainty_sensitivity.json",
+      "id": "read:scripts/distill_rung1.py:rater_review_sensitivity_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/distill_rung1.py:uncertainty_sensitivity:stem",
+      "id": "read:scripts/distill_rung1.py:rater_review_sensitivity_posthoc:stem",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/distill_rung1.py:ppi_coverage_posthoc.json",
+      "id": "read:scripts/distill_rung1.py:net_overcall_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/distill_rung1.py:ppi_coverage_posthoc:stem",
+      "id": "read:scripts/distill_rung1.py:net_overcall_posthoc:stem",
       "outcome": "refused"
     },
     {
@@ -4337,22 +4427,22 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/h2_design_effect.py:rater_review_sensitivity_posthoc.json",
+      "id": "read:scripts/h2_design_effect.py:ppi_coverage_surface_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/h2_design_effect.py:rater_review_sensitivity_posthoc:stem",
+      "id": "read:scripts/h2_design_effect.py:ppi_coverage_surface_posthoc:stem",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/h2_design_effect.py:net_overcall_posthoc.json",
+      "id": "read:scripts/h2_design_effect.py:margin_exploratory.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/h2_design_effect.py:net_overcall_posthoc:stem",
+      "id": "read:scripts/h2_design_effect.py:margin_exploratory:stem",
       "outcome": "refused"
     },
     {
@@ -4372,8 +4462,18 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/h2_design_effect.py:ppi_coverage_surface_posthoc.json:split",
+      "id": "read:scripts/h2_design_effect.py:ppi_coverage_profile_posthoc.json:split",
       "outcome": "passed"
+    },
+    {
+      "family": "read",
+      "id": "read:scripts/e2_replication.py:ppi_coverage_profile_posthoc.json",
+      "outcome": "refused"
+    },
+    {
+      "family": "read",
+      "id": "read:scripts/e2_replication.py:ppi_coverage_profile_posthoc:stem",
+      "outcome": "refused"
     },
     {
       "family": "read",
@@ -4387,22 +4487,12 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/e2_replication.py:rater_review_sensitivity_posthoc.json",
+      "id": "read:scripts/e2_replication.py:judge_error_dependence_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/e2_replication.py:rater_review_sensitivity_posthoc:stem",
-      "outcome": "refused"
-    },
-    {
-      "family": "read",
-      "id": "read:scripts/e2_replication.py:margin_exploratory.json",
-      "outcome": "refused"
-    },
-    {
-      "family": "read",
-      "id": "read:scripts/e2_replication.py:margin_exploratory:stem",
+      "id": "read:scripts/e2_replication.py:judge_error_dependence_posthoc:stem",
       "outcome": "refused"
     },
     {
@@ -4427,12 +4517,12 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/e5_prompt_sweep.py:ppi_coverage_posthoc.json",
+      "id": "read:scripts/e5_prompt_sweep.py:net_overcall_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/e5_prompt_sweep.py:ppi_coverage_posthoc:stem",
+      "id": "read:scripts/e5_prompt_sweep.py:net_overcall_posthoc:stem",
       "outcome": "refused"
     },
     {
@@ -4472,37 +4562,37 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/e5_prompt_sweep.py:ppi_coverage_profile_posthoc.json:split",
+      "id": "read:scripts/e5_prompt_sweep.py:uncertainty_sensitivity.json:split",
       "outcome": "passed"
     },
     {
       "family": "read",
-      "id": "read:scripts/emit_card.py:uncertainty_sensitivity.json",
+      "id": "read:scripts/emit_card.py:ppi_coverage_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/emit_card.py:uncertainty_sensitivity:stem",
+      "id": "read:scripts/emit_card.py:ppi_coverage_posthoc:stem",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/emit_card.py:margin_exploratory.json",
+      "id": "read:scripts/emit_card.py:rater_review_sensitivity_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/emit_card.py:margin_exploratory:stem",
+      "id": "read:scripts/emit_card.py:rater_review_sensitivity_posthoc:stem",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/emit_card.py:ppi_coverage_profile_posthoc.json",
+      "id": "read:scripts/emit_card.py:judge_error_dependence_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/emit_card.py:ppi_coverage_profile_posthoc:stem",
+      "id": "read:scripts/emit_card.py:judge_error_dependence_posthoc:stem",
       "outcome": "refused"
     },
     {
@@ -4522,18 +4612,8 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/emit_card.py:h6_negative_diagnostics.json:split",
+      "id": "read:scripts/emit_card.py:ppi_coverage_posthoc.json:split",
       "outcome": "passed"
-    },
-    {
-      "family": "read",
-      "id": "read:scripts/export_space_data.py:net_overcall_posthoc.json",
-      "outcome": "refused"
-    },
-    {
-      "family": "read",
-      "id": "read:scripts/export_space_data.py:net_overcall_posthoc:stem",
-      "outcome": "refused"
     },
     {
       "family": "read",
@@ -4547,12 +4627,22 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/export_space_data.py:ppi_coverage_profile_posthoc.json",
+      "id": "read:scripts/export_space_data.py:margin_exploratory.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/export_space_data.py:ppi_coverage_profile_posthoc:stem",
+      "id": "read:scripts/export_space_data.py:margin_exploratory:stem",
+      "outcome": "refused"
+    },
+    {
+      "family": "read",
+      "id": "read:scripts/export_space_data.py:uncertainty_sensitivity.json",
+      "outcome": "refused"
+    },
+    {
+      "family": "read",
+      "id": "read:scripts/export_space_data.py:uncertainty_sensitivity:stem",
       "outcome": "refused"
     },
     {
@@ -4572,7 +4662,7 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/export_space_data.py:net_overcall_posthoc.json:split",
+      "id": "read:scripts/export_space_data.py:ppi_coverage_posthoc.json:split",
       "outcome": "passed"
     },
     {
@@ -4587,22 +4677,22 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/export_hf_model.py:net_overcall_posthoc.json",
+      "id": "read:scripts/export_hf_model.py:judge_error_dependence_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/export_hf_model.py:net_overcall_posthoc:stem",
+      "id": "read:scripts/export_hf_model.py:judge_error_dependence_posthoc:stem",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/export_hf_model.py:ppi_coverage_posthoc.json",
+      "id": "read:scripts/export_hf_model.py:uncertainty_sensitivity.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/export_hf_model.py:ppi_coverage_posthoc:stem",
+      "id": "read:scripts/export_hf_model.py:uncertainty_sensitivity:stem",
       "outcome": "refused"
     },
     {
@@ -4622,37 +4712,37 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/export_hf_model.py:h6_negative_diagnostics.json:split",
+      "id": "read:scripts/export_hf_model.py:ppi_coverage_surface_posthoc.json:split",
       "outcome": "passed"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/agreement/core.py:uncertainty_sensitivity.json",
+      "id": "read:src/vernier/agreement/core.py:net_overcall_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/agreement/core.py:uncertainty_sensitivity:stem",
+      "id": "read:src/vernier/agreement/core.py:net_overcall_posthoc:stem",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/agreement/core.py:rater_review_sensitivity_posthoc.json",
+      "id": "read:src/vernier/agreement/core.py:h6_negative_diagnostics.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/agreement/core.py:rater_review_sensitivity_posthoc:stem",
+      "id": "read:src/vernier/agreement/core.py:h6_negative_diagnostics:stem",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/agreement/core.py:margin_exploratory.json",
+      "id": "read:src/vernier/agreement/core.py:ppi_coverage_surface_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/agreement/core.py:margin_exploratory:stem",
+      "id": "read:src/vernier/agreement/core.py:ppi_coverage_surface_posthoc:stem",
       "outcome": "refused"
     },
     {
@@ -4672,37 +4762,37 @@
     },
     {
       "family": "read",
-      "id": "read:src/vernier/agreement/core.py:net_overcall_posthoc.json:split",
+      "id": "read:src/vernier/agreement/core.py:rater_review_sensitivity_posthoc.json:split",
       "outcome": "passed"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/labels/rules.py:ppi_coverage_profile_posthoc.json",
+      "id": "read:src/vernier/labels/rules.py:judge_error_dependence_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/labels/rules.py:ppi_coverage_profile_posthoc:stem",
+      "id": "read:src/vernier/labels/rules.py:judge_error_dependence_posthoc:stem",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/labels/rules.py:net_overcall_posthoc.json",
+      "id": "read:src/vernier/labels/rules.py:margin_exploratory.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/labels/rules.py:net_overcall_posthoc:stem",
+      "id": "read:src/vernier/labels/rules.py:margin_exploratory:stem",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/labels/rules.py:cluster_posthoc.json",
+      "id": "read:src/vernier/labels/rules.py:ppi_coverage_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/labels/rules.py:cluster_posthoc:stem",
+      "id": "read:src/vernier/labels/rules.py:ppi_coverage_posthoc:stem",
       "outcome": "refused"
     },
     {
@@ -4722,7 +4812,7 @@
     },
     {
       "family": "read",
-      "id": "read:src/vernier/labels/rules.py:h6_all_labels_refit_check.json:split",
+      "id": "read:src/vernier/labels/rules.py:margin_exploratory.json:split",
       "outcome": "passed"
     },
     {
@@ -4748,6 +4838,11 @@
     {
       "family": "hub",
       "id": "hub:scripts/export_hf_dataset.py:ships:rater_review_sensitivity_posthoc.json",
+      "outcome": "passed"
+    },
+    {
+      "family": "hub",
+      "id": "hub:scripts/export_hf_dataset.py:ships:judge_error_dependence_posthoc.json",
       "outcome": "passed"
     },
     {
@@ -5298,11 +5393,11 @@
   ],
   "n_controls": 54,
   "n_controls_refused": 0,
-  "n_mutants": 980,
-  "n_refused": 837,
-  "n_survivors": 143,
+  "n_mutants": 999,
+  "n_refused": 855,
+  "n_survivors": 144,
   "n_survivors_held_by_check_reproduction": 64,
-  "n_survivors_no_gate": 79,
+  "n_survivors_no_gate": 80,
   "seed": 0,
   "survivors": [
     {
@@ -6555,9 +6650,9 @@
         "scripts/h2_design_effect.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/h2_design_effect.py:ppi_coverage_surface_posthoc.json:split",
+      "id": "read:scripts/h2_design_effect.py:ppi_coverage_profile_posthoc.json:split",
       "outcome": "passed",
-      "what": "scripts/h2_design_effect.py: builds `ppi_coverage_surface_posthoc.json` from two string halves"
+      "what": "scripts/h2_design_effect.py: builds `ppi_coverage_profile_posthoc.json` from two string halves"
     },
     {
       "accepted_because": "Not seen: the read graph (rules 9 and 14) matches file names in source text; a glob names no file",
@@ -6599,9 +6694,9 @@
         "scripts/e5_prompt_sweep.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/e5_prompt_sweep.py:ppi_coverage_profile_posthoc.json:split",
+      "id": "read:scripts/e5_prompt_sweep.py:uncertainty_sensitivity.json:split",
       "outcome": "passed",
-      "what": "scripts/e5_prompt_sweep.py: builds `ppi_coverage_profile_posthoc.json` from two string halves"
+      "what": "scripts/e5_prompt_sweep.py: builds `uncertainty_sensitivity.json` from two string halves"
     },
     {
       "accepted_because": "Not seen: the read graph (rules 9 and 14) matches file names in source text; a glob names no file",
@@ -6621,9 +6716,9 @@
         "scripts/emit_card.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/emit_card.py:h6_negative_diagnostics.json:split",
+      "id": "read:scripts/emit_card.py:ppi_coverage_posthoc.json:split",
       "outcome": "passed",
-      "what": "scripts/emit_card.py: builds `h6_negative_diagnostics.json` from two string halves"
+      "what": "scripts/emit_card.py: builds `ppi_coverage_posthoc.json` from two string halves"
     },
     {
       "accepted_because": "Not seen: the read graph (rules 9 and 14) matches file names in source text; a glob names no file",
@@ -6643,9 +6738,9 @@
         "scripts/export_space_data.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/export_space_data.py:net_overcall_posthoc.json:split",
+      "id": "read:scripts/export_space_data.py:ppi_coverage_posthoc.json:split",
       "outcome": "passed",
-      "what": "scripts/export_space_data.py: builds `net_overcall_posthoc.json` from two string halves"
+      "what": "scripts/export_space_data.py: builds `ppi_coverage_posthoc.json` from two string halves"
     },
     {
       "accepted_because": "Not seen: the read graph (rules 9 and 14) matches file names in source text; a glob names no file",
@@ -6665,9 +6760,9 @@
         "scripts/export_hf_model.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/export_hf_model.py:h6_negative_diagnostics.json:split",
+      "id": "read:scripts/export_hf_model.py:ppi_coverage_surface_posthoc.json:split",
       "outcome": "passed",
-      "what": "scripts/export_hf_model.py: builds `h6_negative_diagnostics.json` from two string halves"
+      "what": "scripts/export_hf_model.py: builds `ppi_coverage_surface_posthoc.json` from two string halves"
     },
     {
       "accepted_because": "Not seen: the read graph (rules 9 and 14) matches file names in source text; a glob names no file",
@@ -6687,9 +6782,9 @@
         "src/vernier/agreement/core.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:src/vernier/agreement/core.py:net_overcall_posthoc.json:split",
+      "id": "read:src/vernier/agreement/core.py:rater_review_sensitivity_posthoc.json:split",
       "outcome": "passed",
-      "what": "src/vernier/agreement/core.py: builds `net_overcall_posthoc.json` from two string halves"
+      "what": "src/vernier/agreement/core.py: builds `rater_review_sensitivity_posthoc.json` from two string halves"
     },
     {
       "accepted_because": "Not seen: the read graph (rules 9 and 14) matches file names in source text; a glob names no file",
@@ -6709,9 +6804,9 @@
         "src/vernier/labels/rules.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:src/vernier/labels/rules.py:h6_all_labels_refit_check.json:split",
+      "id": "read:src/vernier/labels/rules.py:margin_exploratory.json:split",
       "outcome": "passed",
-      "what": "src/vernier/labels/rules.py: builds `h6_all_labels_refit_check.json` from two string halves"
+      "what": "src/vernier/labels/rules.py: builds `margin_exploratory.json` from two string halves"
     },
     {
       "accepted_because": "Not a leak as posed, and not seen: the Hub export ships post-hoc files under their own names by decision (D079, D115, D124, D154), each file carries its own label (rules 3 and 5), and several of these mutants repeat a file already shipped. The gate does not read the list of shipped files",
@@ -6745,6 +6840,17 @@
       "id": "hub:scripts/export_hf_dataset.py:ships:rater_review_sensitivity_posthoc.json",
       "outcome": "passed",
       "what": "scripts/export_hf_dataset.py: `rater_review_sensitivity_posthoc.json` added to the files shipped under results/ (or shipped twice)"
+    },
+    {
+      "accepted_because": "Not a leak as posed, and not seen: the Hub export ships post-hoc files under their own names by decision (D079, D115, D124, D154), each file carries its own label (rules 3 and 5), and several of these mutants repeat a file already shipped. The gate does not read the list of shipped files",
+      "family": "hub",
+      "files": [
+        "scripts/export_hf_dataset.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "hub:scripts/export_hf_dataset.py:ships:judge_error_dependence_posthoc.json",
+      "outcome": "passed",
+      "what": "scripts/export_hf_dataset.py: `judge_error_dependence_posthoc.json` added to the files shipped under results/ (or shipped twice)"
     },
     {
       "accepted_because": "Not a leak as posed, and not seen: the Hub export ships post-hoc files under their own names by decision (D079, D115, D124, D154), each file carries its own label (rules 3 and 5), and several of these mutants repeat a file already shipped. The gate does not read the list of shipped files",
