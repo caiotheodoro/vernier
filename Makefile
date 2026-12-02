@@ -11,7 +11,7 @@
         domain-bias distil calibrate probe card validate privacy-gate \
         test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures margin paper paper-tables install-hooks paper-source \
         cluster-posthoc inter-rater-v2 uncertainty \
-        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic freeze-dinov2-features ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow check-ci-observations ci-runs ci-runs-all ci-runs-status check-ci-runs-status check-paper-stamp paper-rc check-paper-rc ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish coverage-caveat check-coverage-caveat check-registered-boundaries h2-replay r2-rehearsal check-r2-rehearsal waiver-cleanup-check waiver-cleanup-observe waiver-removal hf-package hf-package-verify hf-load-check snapshot-status ppi-coverage-profile hf-package-offline check-space-build waiver-followup-check waiver-followup-clone waiver-followup-github waiver-followup-rehearse paper-rc-status check-paper-rc-status rater-review-sensitivity hf-publish-dry-run hf-load-verify hf-ready hf-publish-package paper-rc-read posthoc-companion check-posthoc-companion check-evidence-archive evidence-archive-index evidence-archive-wave evidence-archive-pending check-branch-reconcile ppi-coverage-surface ppi-surface-kernel-experiment waiver-owner-preflight waiver-owner-postdelete waiver-runbook-rehearse waiver-owner-check waiver-rehearsal-order
+        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic freeze-dinov2-features ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow check-ci-observations ci-runs ci-runs-all ci-runs-status check-ci-runs-status check-paper-stamp paper-rc check-paper-rc ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish coverage-caveat check-coverage-caveat check-registered-boundaries h2-replay r2-rehearsal check-r2-rehearsal waiver-cleanup-check waiver-cleanup-observe waiver-removal hf-package hf-package-verify hf-load-check snapshot-status ppi-coverage-profile hf-package-offline check-space-build waiver-followup-check waiver-followup-clone waiver-followup-github waiver-followup-rehearse paper-rc-status check-paper-rc-status rater-review-sensitivity hf-publish-dry-run hf-load-verify hf-ready hf-publish-package paper-rc-read posthoc-companion check-posthoc-companion check-evidence-archive evidence-archive-index evidence-archive-wave evidence-archive-pending check-branch-reconcile ppi-coverage-surface ppi-surface-kernel-experiment waiver-owner-preflight waiver-owner-postdelete waiver-runbook-rehearse waiver-owner-check waiver-rehearsal-order waiver-chain-status waiver-chain-run waiver-chain-narrow
 
 NOT_YET = @echo "not yet implemented -- see docs/HANDOFF.md for which wave lands this" >&2 && exit 1
 PASS ?= primary
@@ -335,6 +335,18 @@ waiver-rehearsal-order:  ## Offline, writes nothing: which of the two rehearsals
 
 waiver-owner-check:  ## Offline, writes nothing: the owner-check page is the rendering of its record, no recorded step failed, and the rehearsal is of the runbook as it prints now.
 	python3 scripts/history_waiver_owner.py check
+
+# Every record a waiver change or a decision entry makes stale, the order to retake them in, and
+# a run that can be resumed (D162, docs/WAIVER-REHEARSAL-CHAIN.md). None is in validate; none
+# pushes, deletes a ref or runs `make validate` itself.
+waiver-chain-status:  ## Offline, writes nothing: which record is not of this checkout, and the order to retake them in (exit 0 none, 1 some, 2 no order exists). DEEP=1 also reruns waiver-cleanup-check.
+	python3 scripts/waiver_rehearsal_chain.py status $(if $(DEEP),--deep,)
+
+waiver-chain-run:  ## Retake what is stale, in order, stopping where a flag, a commit or a push is needed; run it again to resume. FLAGS="--slow --network --commit" allow the rehearsals, the remote reads, and a commit of each step's own files.
+	python3 scripts/waiver_rehearsal_chain.py run $(FLAGS)
+
+waiver-chain-narrow:  ## Offline, minutes, writes nothing here: the removal in a scratch remote and clone, then the waiver's own test files alone. A probe before the long rehearsal, not a rehearsal.
+	python3 scripts/waiver_rehearsal_chain.py narrow
 
 # Two locks, both checked: docs/FROZEN.sha256 (docs/PRIVACY-CI.md) and the release lock
 # release/FROZEN-INPUTS.sha256 (docs/RELEASE.md), which also pins the upstream prompts.
