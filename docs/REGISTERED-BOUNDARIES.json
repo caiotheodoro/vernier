@@ -137,6 +137,18 @@
       "sha256_locked": null
     },
     {
+      "decision": "D158",
+      "generator": "scripts/judge_error_dependence_posthoc.py",
+      "kind": "post_hoc",
+      "lookalike_of_registered_record": false,
+      "note": null,
+      "path": "data/judge_error_dependence_posthoc.json",
+      "self_label": {
+        "status": "post_hoc"
+      },
+      "sha256_locked": null
+    },
+    {
       "decision": "D113",
       "generator": "scripts/ppi_coverage_posthoc.py",
       "kind": "post_hoc",
@@ -821,6 +833,18 @@
       "field": "judges.qwen3-vl.review_substituted.first_batch_93.manipulation.review_substituted.net_overcall_significant",
       "file": "data/rater_review_sensitivity_posthoc.json",
       "value": true
+    },
+    {
+      "bears_on": "judge independence",
+      "field": "summary.independence_rejected_on_every_test",
+      "file": "data/judge_error_dependence_posthoc.json",
+      "value": false
+    },
+    {
+      "bears_on": "judge independence",
+      "field": "summary.independence_rejected_on_no_test",
+      "file": "data/judge_error_dependence_posthoc.json",
+      "value": false
     },
     {
       "bears_on": "corpus difference",

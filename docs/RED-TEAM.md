@@ -78,6 +78,16 @@ inflate Fleiss' κ and make the panel look more reliable than it is.
 reliability, never as a measure of it, and judge–human agreement is always reported
 alongside. `COVERAGE.md` lists judge independence as assumed false.
 
+**Measured, post hoc (D158).** The answer above was a caveat with no number behind it, and the
+paper still introduced the open judge as "independent". `data/judge_error_dependence_posthoc.json`
+(`make judge-error-dependence`) now holds the agreement between the two arms and the dependence
+of their errors against the primary labels: the registered unit's statistic, the count of
+over-call frames the two share, and exact tests of independence given the rater's label and the
+corpus. Independence is rejected on active manipulation and not on ≥1 hand. The open judge's
+direction-of-error counts are therefore the same finding seen through a second model on the same
+frames and the same rater, not a second sample; a shared over-call frame is a common judge error
+or a rater error, and the file cannot tell which.
+
 ## A4 — Multiplicity in the prompt sweep
 
 **Attack.** Seven variants × three figures is 21 comparisons. Something will look

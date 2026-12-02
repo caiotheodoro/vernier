@@ -80,6 +80,11 @@ GENERATORS: tuple[Generator, ...] = (
         ("scripts/rater_review_sensitivity_posthoc.py",),
         ("data/rater_review_sensitivity_posthoc.json",),
     ),
+    Generator(
+        "judge-error-dependence",
+        ("scripts/judge_error_dependence_posthoc.py",),
+        ("data/judge_error_dependence_posthoc.json",),
+    ),
     Generator("ppi-coverage", ("scripts/ppi_coverage_posthoc.py",), ("data/ppi_coverage_posthoc.json",)),
     # D133: reads the artifact above, so it runs after it.
     Generator("ppi-coverage-profile", ("scripts/ppi_coverage_profile_posthoc.py",), ("data/ppi_coverage_profile_posthoc.json",)),

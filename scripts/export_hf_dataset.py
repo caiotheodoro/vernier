@@ -66,6 +66,9 @@ _RESULT_FILES = (
     # the rater's review labels, D142) and prints its path and digest, so `hf_publish.py`
     # refuses a release without it.
     "rater_review_sensitivity_posthoc.json",
+    # D158: post hoc, backs no card claim; the paper reads it (the two judges' shared error
+    # frames and their agreement) and prints its path and digest.
+    "judge_error_dependence_posthoc.json",
 )
 
 _DOC_COPIES = {
