@@ -509,6 +509,156 @@ def test_a_commit_id_that_is_eleven_digits_and_a_letter_is_not_read_as_a_run() -
     assert ea._run_ids("a53058120030 53058120030a 1.53058120030 530581200301") == []
 
 
+# --- closing a wave: the derived record, the handoff block, and one command -------------------
+
+
+def _handoff(root: Path) -> Path:
+    path = root / ea.HANDOFF
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(f"# handoff\n\n{ea.STATUS_BEGIN}\n{ea.STATUS_END}\n\nmore\n")
+    return path
+
+
+def test_a_wave_is_closed_only_with_both_reports_every_run_observed_and_a_finished_run_on_its_commit(repo: tuple[Path, str, str], tmp_path: Path) -> None:
+    root, sha, _ = repo
+    (only,) = ea.wave_closure(root, _manifest(root))
+    assert only["wave"] == 1 and only["open"] == ["no independent verifier report"] and only["state"] == "open: no independent verifier report"
+    assert [r["conclusion"] for r in only["runs_on_commit"]] == ["success", "failure"]
+    _second_report(root, tmp_path, sha, f"verifier, head {sha[:7]}; run {RUN_A} is in the record.\n")
+    (both,) = ea.wave_closure(root, _manifest(root))
+    # closed with a failed run on the commit: closed is about the record, and the conclusion is printed beside it
+    assert both["state"] == ea.CLOSED and both["runs_named"] == 2 and both["runs_lacking"] == []
+    row = next(line for line in ea.render(root, _manifest(root)).splitlines() if line.startswith("| 1 | `"))
+    assert row.endswith(f"| 2 / 2 | {RUN_A} completed / success, {RUN_B} completed / failure | closed |")
+
+    later = _commit(root, "later")
+    _second_report(root, tmp_path, later, f"integration of wave 2, head {later[:7]}; run 46000000009 was queued.\n", role="integration-report", wave=2)
+    _second_report(root, tmp_path, later, f"verifier of wave 2, head {later[:7]}.\n", wave=2)
+    second = ea.wave_closure(root, _manifest(root))[1]
+    assert second["open"] == ["run(s) 46000000009 named and not observed", "no finished run on the commit it is about is observed"]
+    ea.file_observation(root, _api_run(46000000009, later), for_object=None)
+    assert ea.wave_closure(root, _manifest(root))[1]["state"] == ea.CLOSED
+    # two reports of one wave about different commits are not one record
+    _second_report(root, tmp_path, sha, f"a second verifier of wave 2, about {sha[:7]}.\n", wave=2)
+    assert "its reports are about different commits" in ea.wave_closure(root, _manifest(root))[1]["open"]
+
+
+def test_the_handoff_block_is_held_to_the_archive_and_to_a_merge_made_since(repo: tuple[Path, str, str], tmp_path: Path) -> None:
+    root, sha, _ = repo
+    # no handoff in the checkout: said, not compared
+    findings, notes = ea.check(root)
+    assert findings == [] and any("status block was NOT compared" in n for n in notes)
+    path = root / ea.HANDOFF
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("# handoff with no block\n")
+    assert any("does not hold exactly one evidence-archive-status block" in f for f in _findings(root))
+    with pytest.raises(SystemExit, match="exactly one evidence-archive-status block"):
+        ea.write_status(root)
+    _handoff(root)
+    assert any("does not say what the archive holds at this commit" in f for f in _findings(root))
+    block = ea.write_status(root)
+    assert "wave 1: its integration report is about" in block and f"`{sha[:12]}`" in block and "**open: no independent verifier report**" in block
+    assert f"{RUN_A} completed / success, {RUN_B} completed / failure" in block and ea.CURRENT in block
+    assert path.read_text().startswith("# handoff\n\n") and path.read_text().endswith("\n\nmore\n")
+    _git(root, "add", "-A")
+    _git(root, "commit", "-q", "-m", "handoff")
+    assert _findings(root) == []
+    # a commit that is not a merge changes nothing: the block holds no count
+    _commit(root, "plain")
+    assert _findings(root) == []
+
+    # an edit by hand that calls the open wave closed is refused
+    path.write_text(path.read_text().replace("**open: no independent verifier report**", "**closed**"))
+    assert any("does not say what the archive holds" in f for f in _findings(root))
+    ea.write_status(root)
+
+    # a merge since the commit the newest wave is about: the handoff has to say the archive predates it
+    _git(root, "checkout", "-q", "-b", "worker")
+    _commit(root, "work")
+    _git(root, "checkout", "-q", "main")
+    _commit(root, "elsewhere")
+    _git(root, "merge", "-q", "--no-ff", "-m", "merge worker", "worker")
+    findings = _findings(root)
+    assert len(findings) == 1 and "**The archive predates an integration:**" in findings[0]
+    assert ea.BEHIND in ea.write_status(root) and _findings(root) == []
+
+    # a new report moves the newest wave, and the block with it
+    head = _git(root, "rev-parse", "HEAD")
+    _second_report(root, tmp_path, head, f"integration of wave 2, head {head[:7]}.\n", role="integration-report", wave=2)
+    assert any("does not say what the archive holds" in f for f in _findings(root))
+    assert "wave 2" in ea.write_status(root) and ea.CURRENT in ea.status_block(root, _manifest(root))[0]  # type: ignore[operator]
+
+
+def test_the_block_of_another_history_says_so(repo: tuple[Path, str, str]) -> None:
+    root, _, _ = repo
+    _handoff(root)
+    _git(root, "checkout", "-q", "--orphan", "other")
+    _git(root, "add", "-A")
+    _git(root, "commit", "-q", "-m", "unrelated root")
+    block, word = ea.status_block(root, _manifest(root))
+    assert word == ea.FOREIGN and block is not None and "this commit does not descend from that one" in block
+
+
+def test_close_wave_derives_the_commit_or_refuses_and_reports_what_keeps_the_wave_open(repo: tuple[Path, str, str], tmp_path: Path) -> None:
+    root, sha, _ = repo
+    path = _handoff(root)
+    later = _commit(root, "later")
+    run_c = 46000000005
+    reports = tmp_path / "w2-reports"
+    reports.mkdir()
+    integration = reports / f"{ea.PROJECT}-integration.md"
+    verifier = reports / f"{ea.PROJECT}-verifier.md"
+    integration.write_text(f"integration of wave 2, base {sha}, head {later}. Run {run_c} was in_progress; unobserved.\n")
+    verifier.write_text(f"verifier of wave 2: fresh clone at {later}. Run {run_c} is success.\n")
+    files = [(integration, ea.ROLES[0]), (verifier, ea.ROLES[1])]
+    # the base is named by one report only; the head by both
+    assert ea.derive_commit(root, [integration, verifier]) == later
+
+    def observe(run_id: int, *, finished: bool) -> str:
+        if not finished:
+            raise SystemExit(f"evidence-archive: run {run_id} is in_progress, not completed")
+        return ea.file_observation(root, _api_run(run_id, later), for_object=None)
+
+    done, still_open = ea.close_wave(root, wave=2, files=files, branch=None, commit=None, log_lines=None, observe=lambda r: observe(r, finished=False), now="2026-01-03T00:00:00Z")
+    assert f"wave 2 is about {later[:12]} of hillclimb/w2-integrated-{ea.PROJECT}" in done
+    assert still_open[0].startswith(f"run {run_c}: ") and f"run(s) {run_c} named and not observed" in still_open and "no finished run on the commit it is about is observed" in still_open
+    assert "**open: " in path.read_text() and "none observed" in path.read_text()
+    # the same command again, once the run has finished
+    done, still_open = ea.close_wave(root, wave=2, files=files, branch=None, commit=None, log_lines=None, observe=lambda r: observe(r, finished=True), now="2026-01-03T00:00:00Z")
+    assert still_open == [] and sum("is already archived" in line for line in done) == 2
+    assert "wave 2" in path.read_text() and "**closed**" in path.read_text() and f"{run_c} completed / success" in path.read_text()
+    entry = next(e for e in _manifest(root)["objects"] if e["kind"] == ea.REPORT and e["wave"] == 2 and e["role"] == ea.ROLES[0])
+    assert entry["describes"] == {"branch": f"hillclimb/w2-integrated-{ea.PROJECT}", "commit": later}
+    # the line the old pattern missed is derived now
+    assert any(entry_["object"] == entry["object"] and named == [str(run_c)] for entry_, _, _, named in ea.unfinished_lines(root, _manifest(root)))
+    _git(root, "add", "-A")
+    _git(root, "commit", "-q", "-m", "closed")
+    assert _findings(root) == []
+
+    # it refuses rather than pick: two ids named by every report, then none
+    both = tmp_path / "both.md"
+    both.write_text(f"about {sha} and {later}\n")
+    with pytest.raises(SystemExit, match=r"2 full commit id\(s\).*--describes-commit"):
+        ea.derive_commit(root, [both])
+    short = tmp_path / "short.md"
+    short.write_text(f"about {later[:12]} only\n")
+    with pytest.raises(SystemExit, match=r"0 full commit id\(s\)"):
+        ea.derive_commit(root, [both, short])
+    unknown = tmp_path / "unknown.md"
+    unknown.write_text("about " + "0123456789" * 4 + "\n")
+    with pytest.raises(SystemExit, match=r"0 full commit id\(s\)"):
+        ea.derive_commit(root, [unknown])
+    with pytest.raises(SystemExit, match="not a file"):
+        ea.close_wave(root, wave=3, files=[(tmp_path / "absent.md", ea.ROLES[0])], branch=None, commit=None, log_lines=None)
+
+
+def test_the_words_for_an_unfinished_run_include_github_s_own_spelling() -> None:
+    for phrase in ("were all in_progress at 06:20", "expected green but unobserved", "none read to completion", "was in progress", "in-progress"):
+        assert ea._UNFINISHED.search(phrase), phrase
+    for phrase in ("completed / success", "observed and archived", "progress was made"):
+        assert not ea._UNFINISHED.search(phrase), phrase
+
+
 # --- this repository ------------------------------------------------------------------------
 
 
@@ -580,3 +730,41 @@ def test_makefile_wires_the_gate_into_validate() -> None:
     assert "\tpython3 scripts/evidence_archive.py --render\n" in makefile
     assert "\tpython3 scripts/evidence_archive.py archive-wave --wave $(WAVE) " in makefile
     assert "\tpython3 scripts/evidence_archive.py pending\n" in makefile
+
+
+def test_the_seventh_wave_is_closed_and_its_integration_report_s_stale_status_is_answered() -> None:
+    manifest = _manifest(_REPO)
+    by_role = {e["role"]: e for e in manifest["objects"] if e["kind"] == ea.REPORT and e["wave"] == 7}
+    assert set(by_role) == set(ea.ROLES)
+    integration, verifier = by_role["integration-report"], by_role["independent-verifier-report"]
+    commit = integration["describes"]["commit"]
+    closure = next(c for c in ea.wave_closure(_REPO, manifest) if c["wave"] == 7)
+    assert closure["state"] == ea.CLOSED and closure["commits"] == [commit] and closure["runs_lacking"] == []
+    observations = ea._observations(_REPO, manifest)
+    # the head's run: the report called it in_progress and unobserved; it is on record, read from the object
+    text = (_REPO / integration["object"]).read_text()
+    stale = next(line for line in text.splitlines() if "expected green but unobserved" in line)
+    on_head = [run_id for run_id in ea._run_ids(stale) if observations[run_id][1]["run"]["head_sha"] == commit]
+    assert len(on_head) == 1
+    assert closure["runs_on_commit"] == [{"id": on_head[0], "status": "completed", "conclusion": observations[on_head[0]][1]["run"]["conclusion"]}]
+    assert any(entry["object"] == integration["object"] and line == stale for entry, _, line, _ in ea.unfinished_lines(_REPO, manifest))
+    # the pairings: the run, and the verifier's words about the same commit
+    settlements = [s for s in manifest["settlements"] if s["report"] == integration["object"]]
+    assert {s["kind"] for s in settlements} == {ea.SETTLED_BY_RUN, ea.SETTLED_BY_REPORT}
+    assert any(s["by"] == observations[on_head[0]][0]["object"] and s["quote"] in stale for s in settlements)
+    assert any(s["by"] == verifier["object"] and "NOT done" in s["quote"] for s in settlements)
+    assert ea.settlement_errors(_REPO, manifest) == []
+    # the handoff's block is the derived one, and names that run with the conclusion the object holds
+    findings, notes = ea.status_errors(_REPO, manifest)
+    assert findings == []
+    if any("the handoff says where the archive stands" in n for n in notes):
+        block = ea._split_handoff((_REPO / ea.HANDOFF).read_text())
+        assert block is not None and f"{on_head[0]} completed / {observations[on_head[0]][1]['run']['conclusion']}" in block[1]
+
+
+def test_makefile_wires_the_closure_commands() -> None:
+    makefile = (_REPO / "Makefile").read_text()
+    assert "\tpython3 scripts/evidence_archive.py close-wave --wave $(WAVE) $(if $(REPORTS),--reports-dir $(REPORTS)) " in makefile
+    assert "\tpython3 scripts/evidence_archive.py status --write\n" in makefile
+    phony = next(line for line in makefile.splitlines() if "check-evidence-archive evidence-archive-index" in line)
+    assert " evidence-archive-close evidence-archive-status " in phony

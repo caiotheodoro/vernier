@@ -23,6 +23,19 @@ status lines. For what is true now, read `docs/HANDOFF.md`.
 | 7 | independent verifier report | `hillclimb/w7-integrated-vernier` | `72dfe94372da67a33f5a37ca679a09167b69e2da` | [`56ca49616bae`](objects/56ca49616bae693cf90d45d8e498778684fd4d1e65138ec81f8689a3f8f5edf4.md) | 7381 | `72dfe94372da` |
 | 7 | integration report | `hillclimb/w7-integrated-vernier` | `72dfe94372da67a33f5a37ca679a09167b69e2da` | [`bca7aa0ed2f1`](objects/bca7aa0ed2f1d8f4ae0106d5bce8de751de787b15af2d1474121827c6836da37.md) | 5651 | `72dfe94372da` |
 
+## Waves: what is held of each, and whether its record is complete
+
+Derived, not chosen. A wave is closed when both reports are held, they are about one commit, every
+run they name has an observation, and a finished run on that commit is among the observations.
+Closed says the record is complete; how the run ended is in its own column.
+
+| Wave | About commit | Reports held | Runs named / observed | Observed runs on that commit | Record |
+|---|---|---|---|---|---|
+| 4 | `a6693f4818f8` | independent verifier report | 2 / 2 | 46579251759 completed / success | open: no integration report |
+| 5 | `fdcdbc8366c0` | independent verifier report, integration report | 21 / 21 | 46611510692 completed / success | closed |
+| 6 | `c96135c127d0` | independent verifier report, integration report | 16 / 16 | 46649749234 completed / failure | closed |
+| 7 | `72dfe94372da` | independent verifier report, integration report | 8 / 8 | 46823591312 completed / success | closed |
+
 ## What each report is, and the runs it names
 
 - **wave 4 independent verifier report**, [`00afc84f00c8`](objects/00afc84f00c8e556282f84a6f9070d3646131ee9d119dabc42e494db3767a2d6.md): SHA-256 `00afc84f00c8e556282f84a6f9070d3646131ee9d119dabc42e494db3767a2d6`, source file name `vernier.md`, written outside the repository, about the commit named; not generated from the tree and held to nothing in it. It names 2 workflow run(s); 2 have an observation below.
@@ -87,7 +100,7 @@ pattern below (case ignored), verbatim, followed by what the archive holds of ea
 names. A line may name finished runs beside the unfinished one; all of them are listed.
 
 ```
-in[ -]progress|not (?:yet )?(?:finished|concluded|completed)|unfinished|still running|queued|no conclusion
+in[ _-]progress|not (?:yet )?(?:finished|concluded|completed)|unfinished|still running|queued|no conclusion|unobserved|read to completion
 ```
 
 **wave 5 integration report** [`b73bede91b49`](objects/b73bede91b497c1fde4230bf4a4517dee6dbc8ee1d3362171f069f6a22cac841.md), line 8:
@@ -114,6 +127,17 @@ in[ -]progress|not (?:yet )?(?:finished|concluded|completed)|unfinished|still ru
 ```
 
 - Run 46649468973 on `c4d9dd7c5f66` (`hillclimb/w6-integrated-vernier`): completed / failure; failed steps: space: the built Space is the bytes the publish plan names; validate: Run make validate. Observation [`1d17a2f275e0`](objects/1d17a2f275e0529dd65a84dfb40a097fb6d8974aa70fe3715a08c20050a57551.json), taken 2026-12-02T04:13:00Z.
+
+**wave 7 integration report** [`bca7aa0ed2f1`](objects/bca7aa0ed2f1d8f4ae0106d5bce8de751de787b15af2d1474121827c6836da37.md), line 37:
+
+```
+- GitHub Actions on the branch: runs 46822923123 (dbeb797), 46823393021 (0894b31), 46823498277 (6ca4220), 46823591312 (72dfe94) were all in_progress at 06:20 UTC; none read to completion. dbeb797/0894b31 are expected to fail (stale snapshots); 72dfe94 is expected green but unobserved.
+```
+
+- Run 46822923123 on `dbeb7979babb` (`hillclimb/w7-integrated-vernier`): completed / failure; failed steps: space: the built Space is the bytes the publish plan names; validate: Run make validate. Observation [`3c3efd6db642`](objects/3c3efd6db642e443e71872f9dd0e452af16e2c7cdcfa94fcad213048d472563b.json), taken 2026-12-02T07:05:28Z.
+- Run 46823393021 on `0894b31f704a` (`hillclimb/w7-integrated-vernier`): completed / failure; failed steps: space: the built Space is the bytes the publish plan names; validate: Run make validate. Observation [`fe66645f9eb9`](objects/fe66645f9eb91af85f2d547e1123ce4092d3d4156814dc459a5a8e7adc22e9c4.json), taken 2026-12-02T07:05:31Z.
+- Run 46823498277 on `6ca4220a393e` (`hillclimb/w7-integrated-vernier`): completed / failure; failed steps: validate: Run make validate. Observation [`4e40cbf1500e`](objects/4e40cbf1500ec39bc3de8d3d206a2e4009f89a7a4f393aa8d1a52c6d5df6e526.json), taken 2026-12-02T07:05:34Z.
+- Run 46823591312 on `72dfe94372da` (`hillclimb/w7-integrated-vernier`): completed / success; failed steps: none. Observation [`f2389b572dbd`](objects/f2389b572dbd1439f83a0e0619c6f1eeede68ca22b4997fa42887c8f8b9abbe7.json), taken 2026-12-02T07:05:36Z.
 
 ## Runs on the commit a report is about that the report does not name
 
