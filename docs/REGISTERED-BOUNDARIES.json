@@ -354,6 +354,83 @@
     }
   ],
   "findings": [],
+  "hub_export_ships": [
+    {
+      "decision": null,
+      "kind": "registered",
+      "path": "data/wave4_analysis.json"
+    },
+    {
+      "decision": null,
+      "kind": "registered",
+      "path": "data/e2_full_n10000.json"
+    },
+    {
+      "decision": null,
+      "kind": "registered",
+      "path": "data/e5_full_n2000.json"
+    },
+    {
+      "decision": null,
+      "kind": "supporting",
+      "path": "data/e2_100k_eval.json"
+    },
+    {
+      "decision": null,
+      "kind": "registered",
+      "path": "data/rung1_distillation.json"
+    },
+    {
+      "decision": null,
+      "kind": "supporting",
+      "path": "data/eval_baseline_comparison.json"
+    },
+    {
+      "decision": null,
+      "kind": "supporting",
+      "path": "data/judge_test_retest.json"
+    },
+    {
+      "decision": null,
+      "kind": "registered",
+      "path": "data/h2_design_effect.S10k-U.json"
+    },
+    {
+      "decision": null,
+      "kind": "registered",
+      "path": "data/h2_design_effect.S10k-S.json"
+    },
+    {
+      "decision": "D079",
+      "kind": "post_hoc",
+      "path": "data/margin_exploratory.json"
+    },
+    {
+      "decision": "D115",
+      "kind": "post_hoc",
+      "path": "data/cluster_posthoc.json"
+    },
+    {
+      "decision": "D115",
+      "kind": "post_hoc",
+      "path": "data/net_overcall_posthoc.json"
+    },
+    {
+      "decision": "D124",
+      "kind": "post_hoc",
+      "path": "data/ppi_coverage_posthoc.json"
+    },
+    {
+      "decision": "D154",
+      "kind": "post_hoc",
+      "path": "data/rater_review_sensitivity_posthoc.json"
+    },
+    {
+      "decision": "D158",
+      "kind": "post_hoc",
+      "path": "data/judge_error_dependence_posthoc.json"
+    }
+  ],
   "lock": "docs/REGISTERED-RECORDS.sha256",
   "n_findings": 0,
   "post_hoc_alternatives": [

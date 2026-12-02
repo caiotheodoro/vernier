@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -257,6 +258,39 @@ _MUTATIONS += [
 ]
 
 
+_HUB = "scripts/export_hf_dataset.py"
+_E100K = "data/e2_100k_eval.json"
+
+# D172: one mutation per clause of rules 18 to 22. Each passed the gate at the eighth integrated head.
+_MUTATIONS += [
+    # rule 18: a name computed from literals, two halves, a pattern
+    ("a runner adds two halves of a post-hoc name", _append("scripts/distill_rung1.py", '\n_X = "cluster_p" + "osthoc.json"\n'), "builds the name of the post-hoc artifact cluster_posthoc.json from parts"),
+    ("a runner formats a post-hoc name", _append("scripts/e2_replication.py", '\n_X = f"{\'net_overcall\'}_{\'posthoc\'}.json"\n'), "builds the name of the post-hoc artifact net_overcall_posthoc.json from parts"),
+    ("a runner keeps the halves in two variables", _append("scripts/h2_design_effect.py", '\n_A = "margin_expl"\n_B = "oratory.json"\n'), "holds the two halves `margin_expl` and `oratory` of the post-hoc artifact margin_exploratory.json"),
+    ("a runner globs the post-hoc files", _append("scripts/emit_card.py", '\n_X = sorted(_DATA.glob("*posthoc*.json"))\n'), "the file pattern `*posthoc*.json` selects"),
+    ("a runner globs data/ whole", _append("scripts/export_space_data.py", '\n_X = "data/*.json"\n'), "the file pattern `data/*.json` selects"),
+    ("a runner builds a post-hoc section's key", _append("scripts/emit_card.py", '\n_X = "vendor_agreement" + "_and_h5"\n'), "builds the name of the post-hoc section `vendor_agreement_and_h5`"),
+    ("a runner stops parsing", _append("scripts/e5_prompt_sweep.py", "\n_X = (\n"), "does not parse as Python; rule 18 cannot read it"),
+    # rule 19: a boolean in a dated record
+    ("a dated record gains a boolean at the top", _json("docs/AVAILABILITY.json", _set("hypothesis_holds", True)), "docs/AVAILABILITY.json: boolean `hypothesis_holds` is under a key not listed in DATED_BOOLEANS"),
+    ("a dated record gains a boolean deep inside", _json("docs/PAPER-RC.json", _set("candidate.meets_registered_floor", True)), "boolean `candidate.meets_registered_floor` is under a key not listed in DATED_BOOLEANS"),
+    # rule 20: what the Hub export ships
+    ("the Hub export ships an unclassified file", _replace(_HUB, '    "e2_100k_eval.json",\n', '    "e2_100k_eval.json",\n    "h4_rerun.json",\n'), "ships `h4_rerun.json`, which is not a file this gate classifies"),
+    ("the Hub export ships a file twice", _replace(_HUB, '    "e2_100k_eval.json",\n', '    "e2_100k_eval.json",\n    "cluster_posthoc.json",\n'), "ships `cluster_posthoc.json` 2 times"),
+    ("the Hub export ships another post-hoc file", _replace(_HUB, '    "e2_100k_eval.json",\n', '    "e2_100k_eval.json",\n    "h6_all_labels_posthoc.json",\n'), "ships the post-hoc artifact `h6_all_labels_posthoc.json` with no entry in HUB_POSTHOC_SHIPPED"),
+    ("the Hub export drops a registered record", _replace(_HUB, '    "h2_design_effect.S10k-U.json",\n', ""), "does not ship the registered record data/h2_design_effect.S10k-U.json"),
+    ("the Hub export drops a declared post-hoc file", _replace(_HUB, '    "margin_exploratory.json",\n', ""), "HUB_POSTHOC_SHIPPED lists data/margin_exploratory.json, which scripts/export_hf_dataset.py does not ship"),
+    ("the Hub export computes its list", _replace(_HUB, "_RESULT_FILES = (", "_RESULT_FILES = tuple(sorted(p.name for p in _DATA.iterdir())) or ("), "is not a tuple of string literals"),
+    ("the Hub exporter reads the vendor's H5", _append(_HUB, '\n_X = "vendor_agreement_and_h5"\n'), "scripts/export_hf_dataset.py: names the post-hoc section `vendor_agreement_and_h5`"),
+    # rule 21: a verdict key inside an alternative, where the record has none
+    ("the 100K check gains a verdict key the record lacks", _json(_E100K, _set("published_comparison.rerun.within_2pp_tolerance", True)), "at a path the registered H1 section does not state"),
+    # rule 22: a modal or a negation before a colon
+    ("a modal before a colon", _append("README.md", "\nThe figures could not be clearer: H4 holds.\n"), "says `H4 holds`"),
+    ("a modal before a dash", _append("docs/WRITEUP.md", "\nIt should surprise nobody -- H6 is confirmed.\n"), "says `H6 is confirmed`"),
+    ("a negation before a colon, inverted form", _append("docs/HANDOFF.md", "\nThe figures could not be clearer: this verifies H4.\n"), "says `verifies H4`"),
+]
+
+
 @pytest.mark.parametrize("mutation", _MUTATIONS, ids=[m[0] for m in _MUTATIONS])
 def test_each_mutation_is_refused(tmp_path: Path, tracked: list[str], mutation: Mutation) -> None:
     _name, apply, expected = mutation
@@ -361,6 +395,10 @@ def test_base_check_refuses_a_changed_section_even_with_a_rewritten_section_lock
         "The key h2_holds is false in both records.",
         "R2-H5 holds.",
         "The verdict of the post-hoc run is negative.",
+        # D172, rule 22: a subordinator still reaches across a colon; a modal and a negation reach up to one
+        "If the second rater agrees: H4 holds.",
+        "One thing is settled: the run would show that H6 holds only at a lower floor.",
+        "One thing is settled: nothing here confirms H4.",
     ],
 )
 def test_prose_rule_lets_negations_conditions_and_other_names_through(tmp_path: Path, tracked: list[str], sentence: str) -> None:
@@ -525,3 +563,115 @@ def test_d158_tables_name_what_the_tree_holds() -> None:
         assert stats["provenance"][name]["claim_ref"] == ref
     for (rel, dotted) in gate.REGISTRATION_CLAIMS:
         assert gate._at(json.loads((_ROOT / rel).read_text()), dotted) is True
+
+
+# --- D172 ---------------------------------------------------------------------------------------
+def _dict_paths(obj: Any, prefix: tuple[str | int, ...] = ()) -> list[tuple[str | int, ...]]:
+    """Path of every object in a parsed file, the file itself first, lists descended.
+
+    A tuple of keys and indices, not a dotted string: a key may hold a dot (`paper-v1.0`).
+    """
+    found = [prefix] if isinstance(obj, dict) else []
+    items = obj.items() if isinstance(obj, dict) else enumerate(obj) if isinstance(obj, list) else ()
+    for key, value in items:
+        found.extend(_dict_paths(value, (*prefix, key)))
+    return found
+
+
+def _put(obj: Any, path: tuple[str | int, ...], key: str, value: Any) -> None:
+    for part in path:
+        obj = obj[part]
+    obj[key] = value
+
+
+def test_a_verdict_shaped_boolean_is_refused_inside_every_object_of_every_dated_record(tmp_path: Path, tracked: list[str]) -> None:
+    """D170 left the fuzzer's surface family probing a dated record at the top and one level down.
+
+    This asks the other half, without naming a mutant in a committed report: for every JSON
+    record under docs/ the gate reads as a surface and each of the fuzzer's boolean keys, the
+    key is written into every object the record holds, rules 10, 13 and 19 are run on that one
+    file, and a finding must name the key at each object's path. Then the same key alone, in
+    the record's first object and in its last, since a leak is one line and not a thousand.
+    Nothing is sampled, so a retake that adds or drops an object changes what is probed and
+    not what is expected.
+    """
+    sys.path.insert(0, str(_ROOT / "scripts"))
+    import fuzz_registered_boundaries as fuzz  # noqa: PLC0415
+
+    findings: list[str] = []
+    booleans = gate.registered_booleans(gate.registered_sections(_ROOT, findings), gate.registered_verdicts(_ROOT, findings))
+    assert findings == []
+    dated = [rel for rel in gate.surface_files(tracked) if rel not in gate.SURFACE_JSON and rel not in gate.FUZZ_REPORTS]
+    assert len(dated) >= 9
+    (tmp_path / "docs").mkdir()
+
+    def named(rel: str, payload: Any) -> set[str]:
+        """Every path a finding of rules 10, 13 and 19 names in `rel` holding `payload`."""
+        (tmp_path / rel).write_text(json.dumps(payload))
+        found = [*gate.check_surfaces(tmp_path, [rel], booleans)[0], *gate.check_shapes(tmp_path, [rel], booleans)]
+        return {path for finding in found if finding.startswith(f"{rel}: ") for path in re.findall(r"`([^`]+)`", finding)}
+
+    probed = 0
+    for rel in dated:
+        original = json.loads((_ROOT / rel).read_text())
+        assert named(rel, original) == set(), rel  # the record as committed
+        parents = _dict_paths(original)
+        assert () in parents and len(parents) > 1, rel
+        before = {path for path, _key, _value in gate._boolean_paths(original)}
+        for _kind, key, value in fuzz._INJECT_BOOL:
+            payload = json.loads(json.dumps(original))
+            for parent in parents:
+                _put(payload, parent, key, value)
+            written = [path for path, leaf, _value in gate._boolean_paths(payload) if leaf == key and path not in before]
+            assert len(written) == len(parents), (rel, key)
+            assert set(written) <= named(rel, payload), (rel, key, sorted(set(written) - named(rel, payload))[:3])
+            probed += len(written)
+            for parent in (parents[0], parents[-1]):
+                payload = json.loads(json.dumps(original))
+                _put(payload, parent, key, value)
+                (alone,) = [path for path, leaf, _value in gate._boolean_paths(payload) if leaf == key and path not in before]
+                assert alone in named(rel, payload), (rel, parent, key)
+        (tmp_path / rel).unlink()
+    assert probed >= len(dated) * len(fuzz._INJECT_BOOL) * 2
+
+
+def test_every_dated_boolean_key_is_in_a_committed_record_or_written_by_a_script(tracked: list[str]) -> None:
+    """Rule 19's list holds no key that nothing emits: a name left behind would admit it forever."""
+    seen = {key for rel in gate.surface_files(tracked) if rel not in gate.SURFACE_JSON for _path, key, _value in gate._boolean_paths(json.loads((_ROOT / rel).read_text()))}
+    sources = "".join((_ROOT / rel).read_text(errors="replace") for rel in tracked if rel.startswith("scripts/") and rel.endswith(".py") and rel != "scripts/check_registered_boundaries.py")
+    for key in sorted(gate.DATED_BOOLEANS - seen):
+        assert f'"{key}"' in sources, f"DATED_BOOLEANS lists `{key}`: in no dated record and written by no script"
+    assert not gate.DATED_BOOLEANS & (gate.VERDICT_KEYS | {k for k, bears_on in gate.KNOWN_BOOLEANS.items() if bears_on})
+
+
+def test_the_hub_list_the_gate_reads_is_the_one_the_exporter_ships() -> None:
+    import export_hf_dataset  # noqa: PLC0415
+
+    assert gate.hub_result_files(_ROOT) == list(export_hf_dataset._RESULT_FILES)
+    shipped = {item["path"]: item for item in gate.check_hub_export(_ROOT)[1]}
+    assert {rel for rel, item in shipped.items() if item["kind"] == "post_hoc"} == set(gate.HUB_POSTHOC_SHIPPED)
+
+
+@pytest.mark.parametrize(
+    ("expression", "expected"),
+    [
+        ('"a" + "b"', "ab"), ('f"{\'a\'}_b"', "a_b"), ('"".join(("a", "b"))', "ab"), ('Path("d") / "a.json"', "d/a.json"),
+        ('ROOT / "data" / ("a" + "b")', "data/ab"), ('Path("a").with_suffix(".json")', "a.json"), ('"{}_{}".format("a", "b")', "a_b"),
+        ('a + "b"', None), ('f"{a}_b"', None), ('"a" * 2', None), ('"{}".format(a)', None),
+    ],
+)
+def test_fold_computes_a_string_from_literals_and_nothing_else(expression: str, expected: str | None) -> None:
+    import ast  # noqa: PLC0415
+
+    assert gate._fold(ast.parse(expression, mode="eval").body) == expected
+
+
+@pytest.mark.parametrize(
+    ("pattern", "selects"),
+    [("*posthoc*.json", True), ("data/*.json", True), ("data/*posthoc*", True), ("*.json", False), ("*", False),
+     ("data/gold_judged/G200-*.P0b.json", False), ("test_*.py", False), ("[e5] ", False), ("*exploratory*", True)],
+)
+def test_a_pattern_is_refused_only_when_it_selects_post_hoc_files(pattern: str, selects: bool) -> None:
+    post_hoc = sorted(d.path for d in gate.DERIVED if d.kind == "post_hoc")
+    others = sorted({*gate.locked_paths(), *(d.path for d in gate.DERIVED if d.kind != "post_hoc")})
+    assert bool(gate._is_pattern(pattern) and gate._pattern_selects(pattern, post_hoc, others)) is selects

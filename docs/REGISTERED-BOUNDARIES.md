@@ -478,6 +478,29 @@ verdict's path.
 | `MEASUREMENT_CARD.POSTHOC.json` | `MEASUREMENT_CARD.json` | `scripts/emit_posthoc_companion.py` | D147 | `65103dab557a964b6b422732ea15cc188fcb6b139cdb44f3d6899d922438261b` |
 | `space/public/data/posthoc_caveats.json` | `space/public/data/stats.json` | `scripts/emit_posthoc_companion.py` | D147 | `7dd7b4c827f7002cabe1f0e1e09a727e8ba36fb61b0a7cc28e5634be7cc9233c` |
 
+## What the Hub export ships under `results/` (D172)
+
+Read from `scripts/export_hf_dataset.py`. Every registered record is shipped; a post-hoc artifact is shipped
+under its own name only with the decision named here.
+
+| File | Kind | Decision |
+|---|---|---|
+| `data/wave4_analysis.json` | registered |  |
+| `data/e2_full_n10000.json` | registered |  |
+| `data/e5_full_n2000.json` | registered |  |
+| `data/e2_100k_eval.json` | supporting |  |
+| `data/rung1_distillation.json` | registered |  |
+| `data/eval_baseline_comparison.json` | supporting |  |
+| `data/judge_test_retest.json` | supporting |  |
+| `data/h2_design_effect.S10k-U.json` | registered |  |
+| `data/h2_design_effect.S10k-S.json` | registered |  |
+| `data/margin_exploratory.json` | post hoc | D079 |
+| `data/cluster_posthoc.json` | post hoc | D115 |
+| `data/net_overcall_posthoc.json` | post hoc | D115 |
+| `data/ppi_coverage_posthoc.json` | post hoc | D124 |
+| `data/rater_review_sensitivity_posthoc.json` | post hoc | D154 |
+| `data/judge_error_dependence_posthoc.json` | post hoc | D158 |
+
 ## Findings
 
 None.
