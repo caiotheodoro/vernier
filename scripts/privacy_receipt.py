@@ -10,6 +10,11 @@ This script gives that sentence a typed form and gives the receipt a door:
   did run (the gate's structural checks and the canary search), and on which commit. Its schema
   has no field in which a comparison result could be written, `private.comparison_ran` is the
   constant `false`, and no state it produces satisfies `--require-current`.
+* the record's **position**: a record is of one commit, and every later commit and every merge
+  puts public paths and blobs in front of it that its search never read. `status` says whether
+  the record is of this tree or behind it, and by how much; `--require-absence-of-tree` fails
+  when it is behind. Being of this tree is a statement about the record's date. It is never
+  `CURRENT`, which is a receipt's word.
 * **import** of a receipt taken on the operator's machine: `import FILE` holds the file to
   everything `privacy_compare.py check` requires before a byte is written, refuses an absence
   record offered as a receipt, and refuses to replace a receipt by one for an earlier commit.
@@ -18,7 +23,7 @@ This script gives that sentence a typed form and gives the receipt a door:
 
     python3 scripts/privacy_receipt.py record-absence       # a machine without docs/private/
     python3 scripts/privacy_receipt.py import FILE [--dry-run]
-    python3 scripts/privacy_receipt.py status [--require-current] [--no-history]
+    python3 scripts/privacy_receipt.py status [--require-current] [--require-absence-of-tree] [--no-history]
     python3 scripts/privacy_receipt.py controls
 
 Nothing here reads a file under `docs/private/`, and nothing here creates that directory outside
@@ -46,7 +51,13 @@ import privacy_gate  # noqa: E402
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 
-ABSENCE_SCHEMA = "vernier.privacy-absence/1"
+# /2: the controls block gained the seven controls on merged histories. A /1 record stays a
+# valid dated statement of what its own script ran (twelve controls, none on a merged history):
+# it is read, said to be of the earlier schema, and never passes `--require-absence-of-tree`.
+# It is retaken, not converted. `record-absence` writes /2 only.
+ABSENCE_SCHEMA = "vernier.privacy-absence/2"
+ABSENCE_SCHEMA_V1 = "vernier.privacy-absence/1"
+ABSENCE_SCHEMA_PREFIX = "vernier.privacy-absence/"
 ABSENCE = "docs/PRIVACY-ABSENCE.json"
 PRIVATE_DIR = pc.PRIVATE_DIR
 # The record hashes this script too. The receipt's own `tools` block is `pc.TOOLS` and is not
@@ -56,7 +67,10 @@ ABSENCE_TOOLS = (*pc.TOOLS, "scripts/privacy_receipt.py")
 MAX_IMPORT_BYTES = 16 * 1024
 
 CONTROL_KEYS = (
+    "absence_behind_after_merge_refused_where_required",
+    "absence_from_unmerged_branch_refused",
     "absence_never_current",
+    "absence_of_this_tree_accepted_where_required",
     "absence_offered_as_receipt_refused",
     "absence_refused_where_private_exists",
     "absence_with_comparison_claim_refused",
@@ -64,11 +78,29 @@ CONTROL_KEYS = (
     "foreign_commit_receipt_refused",
     "honest_absence_accepted",
     "honest_receipt_imported",
+    "merged_head_receipt_imported",
     "no_content_printed",
+    "receipt_from_before_merge_never_current",
     "rollback_refused",
+    "sibling_branch_receipt_refused_after_merge",
     "tampered_receipt_refused_by_key_holder",
+    "unmerged_branch_receipt_refused",
     "vacuous_receipt_refused",
 )
+
+MERGE_CONTROL_KEYS = (
+    "absence_behind_after_merge_refused_where_required",
+    "absence_from_unmerged_branch_refused",
+    "absence_of_this_tree_accepted_where_required",
+    "merged_head_receipt_imported",
+    "receipt_from_before_merge_never_current",
+    "sibling_branch_receipt_refused_after_merge",
+    "unmerged_branch_receipt_refused",
+)
+CONTROL_KEYS_BY_SCHEMA = {
+    ABSENCE_SCHEMA: CONTROL_KEYS,
+    ABSENCE_SCHEMA_V1: tuple(name for name in CONTROL_KEYS if name not in MERGE_CONTROL_KEYS),
+}
 
 GateError = pc.GateError
 ReceiptError = pc.ReceiptError
@@ -145,9 +177,16 @@ def validate_absence_schema(record: object) -> dict[str, Any]:
     objects, a UTC second. There is no key under which a comparison's result fits."""
     _require(isinstance(record, dict), "absence record is not an object")
     assert isinstance(record, dict)
+    schema = record.get("schema")
+    _require(
+        not (isinstance(schema, str) and schema.startswith(ABSENCE_SCHEMA_PREFIX) and schema not in CONTROL_KEYS_BY_SCHEMA),
+        f"the absence record is of schema `{schema}`, which no version of this script up to this one wrote. "
+        f"Retake it with `make privacy-record-absence` ({ABSENCE_SCHEMA})",
+    )
     expected = {"schema", "taken_utc", "commit", "tree", "tools", "private", "receipt_in_tree", "searched", "findings", "controls"}
     _require(set(record) == expected, f"absence record keys differ from the schema: {sorted(set(record) ^ expected)}")
-    _require(record["schema"] == ABSENCE_SCHEMA, "unknown schema")
+    _require(isinstance(schema, str) and schema in CONTROL_KEYS_BY_SCHEMA, "unknown schema")
+    assert isinstance(schema, str)
     _require(isinstance(record["taken_utc"], str) and pc._UTC.fullmatch(record["taken_utc"]) is not None, "taken_utc is not a UTC second")
     for name in ("commit", "tree"):
         _require(isinstance(record[name], str) and pc._HEX40.fullmatch(record[name]) is not None, f"{name} is not a 40-hex id")
@@ -168,7 +207,7 @@ def validate_absence_schema(record: object) -> dict[str, Any]:
     _require(all(pc._is_int(searched[c]) for c in ("public_files", "history_blobs", "commit_blobs")), "`searched` holds a value that is not a count")
     found = block("findings", ("gate", "canary"))
     _require(all(pc._is_int(v) for v in found.values()), "`findings` holds a value that is not a count")
-    held = block("controls", CONTROL_KEYS)
+    held = block("controls", CONTROL_KEYS_BY_SCHEMA[schema])
     _require(all(isinstance(v, bool) for v in held.values()), "`controls` holds a value that is not a boolean")
     return dict(record)
 
@@ -199,13 +238,104 @@ def _changed_since(root: Path, commit: str) -> list[str]:
     ]
 
 
+def _untracked(root: Path) -> list[str]:
+    """Files in the work tree that git neither tracks nor ignores, the two records apart."""
+    return [
+        path
+        for path in pc._git(root, "ls-files", "--others", "--exclude-standard", "-z").split("\0")
+        if path and path not in (ABSENCE, pc.RECEIPT)
+    ]
+
+
+def absence_position(root: Path, record: dict[str, Any]) -> dict[str, Any]:
+    """Where a verified absence record stands against this work tree (a full clone). Counts and
+    booleans only. `of_this_tree` is true when no tracked public path differs from the record's
+    commit, no untracked public file sits in the work tree and no blob has entered this history
+    since: the two record files apart, the tree and the history under it are what the record's
+    machine searched. It says nothing about `docs/private/`.
+
+    `blobs_since` counts blobs reachable from HEAD and not from the record's commit, the two
+    record files' own apart. A merge brings in the blobs of every commit on the merged side,
+    including ones whose paths the merge result no longer shows, so it can be above nought while
+    `paths_changed` is nought."""
+    commit = record["commit"]
+    changed = _changed_since(root, commit)
+    untracked = _untracked(root)
+    since = f"{commit}..HEAD"
+    tools_changed = []
+    for path in ABSENCE_TOOLS:
+        here = root / path
+        if not here.is_file() or pc._sha256(here.read_bytes()) != record["tools"][path]:
+            tools_changed.append(path)
+    carried_alone: bool | None = None
+    carrier = pc._git(root, "log", "-1", "--format=%H", "--", ABSENCE).strip()
+    if carrier and pc._blob_at(root, carrier, ABSENCE) == render(record).encode():
+        parents = pc._git(root, "rev-list", "--parents", "-1", carrier).split()[1:]
+        touched = [p for p in pc._git(root, "diff-tree", "--no-commit-id", "--name-only", "-r", "-z", carrier).split("\0") if p]
+        carried_alone = parents == [commit] and touched == [ABSENCE]
+    entered = [
+        line
+        for line in pc._git(root, "rev-list", "--objects", since).splitlines()
+        if line.split(" ", 1)[-1] not in (ABSENCE, pc.RECEIPT)
+    ]
+    blobs = pc._count_blobs(root, entered) if entered else 0
+    return {
+        "schema_is_this_scripts": record["schema"] == ABSENCE_SCHEMA,
+        "of_this_tree": not changed and not untracked and not blobs,
+        "paths_changed": len(changed),
+        "untracked_public_files": len(untracked),
+        "commits_since": int(pc._git(root, "rev-list", "--count", since).strip()),
+        "merges_since": int(pc._git(root, "rev-list", "--count", "--merges", since).strip()),
+        "blobs_since": blobs,
+        "tools_changed": tools_changed,
+        # None: the record's bytes are not committed here (just written, or edited since).
+        "carried_alone_on_its_commit": carried_alone,
+    }
+
+
+def _position_notes(record: dict[str, Any], pos: dict[str, Any]) -> list[str]:
+    head = (
+        f"absence record taken {record['taken_utc']} for commit {record['commit'][:12]}: no content comparison ran there; "
+        f"{pos['paths_changed']} public path(s) changed since"
+    )
+    if pos["of_this_tree"]:
+        notes = [head + ": the record is of this tree. That dates the record; it compares nothing"]
+    else:
+        notes = [
+            head
+            + (f", {pos['untracked_public_files']} untracked public file(s) are in the work tree" if pos["untracked_public_files"] else "")
+            + f"; the record is BEHIND this tree by {pos['commits_since']} commit(s), {pos['merges_since']} of them merge(s), "
+            f"and {pos['blobs_since']} blob(s) entered this history after the record's search"
+        ]
+    if pos["tools_changed"]:
+        notes.append(
+            f"{len(pos['tools_changed'])} of the {len(ABSENCE_TOOLS)} scripts the record hashed differ here ({', '.join(pos['tools_changed'])}): "
+            "the record's gate, search and controls were those of its commit, not this tree's"
+        )
+    if not pos["schema_is_this_scripts"]:
+        notes.append(
+            f"the absence record is of schema `{record['schema']}`: its script ran {len(record['controls'])} controls, none of them on a history "
+            f"with merges. This script runs {len(CONTROL_KEYS)} and writes `{ABSENCE_SCHEMA}`; the record is retaken, not converted"
+        )
+    if pos["carried_alone_on_its_commit"] is False:
+        notes.append("the commit that carries the record is not a commit of the record alone on top of the record's commit, as `record-absence` asks")
+    return notes
+
+
 # --- the combined state --------------------------------------------------------------------------
 
 
-def status(root: Path, *, history: bool, require_current: bool) -> tuple[str, list[str], list[str]]:
+def status(
+    root: Path, *, history: bool, require_current: bool, require_absence_of_tree: bool = False
+) -> tuple[str, list[str], list[str]]:
     """(state, findings, notes). The receipt's state is `privacy_compare.check`'s and governs
     whenever a receipt is in the tree. Without one, a valid absence record turns UNATTESTED
-    into ABSENCE-RECORDED, which says only that the gap is written down for a commit."""
+    into ABSENCE-RECORDED, which says only that the gap is written down for a commit.
+
+    `require_absence_of_tree` is for the close of an integration on a machine without
+    `docs/private/`: with no receipt in the tree, it fails unless a valid record is of this tree
+    (`absence_position`). It does not make the state anything but ABSENCE-RECORDED, and where a
+    receipt governs it asks nothing, since the record is then not what the tree rests on."""
     state, findings, notes = pc.check(root, history=history, require_current=False)
     path = root / ABSENCE
     record: dict[str, Any] | None = None
@@ -222,12 +352,10 @@ def status(root: Path, *, history: bool, require_current: bool) -> tuple[str, li
         except (ReceiptError, json.JSONDecodeError, UnicodeDecodeError) as exc:
             findings.append(f"invalid absence record: {exc}")
             record = None
+    position: dict[str, Any] | None = None
     if record is not None:
-        changed = _changed_since(root, record["commit"])
-        notes.append(
-            f"absence record taken {record['taken_utc']} for commit {record['commit'][:12]}: "
-            f"no content comparison ran there; {len(changed)} public path(s) changed since"
-        )
+        position = absence_position(root, record)
+        notes.extend(_position_notes(record, position))
         if private_exists(root):
             notes.append(f"{PRIVATE_DIR} exists here: the absence record is another machine's statement, and this machine can run `make privacy-attest`")
         if state == "UNATTESTED":
@@ -242,6 +370,23 @@ def status(root: Path, *, history: bool, require_current: bool) -> tuple[str, li
         notes.append(f"this tree records no comparison of {PRIVATE_DIR}/ with any commit of this history")
     if require_current and state not in {"CURRENT", "INVALID"}:
         findings.append(f"--require-current: the comparison is {state} for this tree")
+    if require_absence_of_tree:
+        if state in {"STALE", "CURRENT"}:
+            notes.append("--require-absence-of-tree: a receipt is in the tree and governs; nothing is asked of the absence record")
+        elif position is None:
+            findings.append("--require-absence-of-tree: no valid absence record is placed in this history; take one with `make privacy-record-absence`")
+        elif not position["schema_is_this_scripts"]:
+            findings.append(
+                f"--require-absence-of-tree: the absence record is of schema `{record['schema'] if record else ''}`, not `{ABSENCE_SCHEMA}`: "
+                "the controls on a merged history were not run for it; retake it with `make privacy-record-absence` and commit it alone"
+            )
+        elif not position["of_this_tree"]:
+            findings.append(
+                f"--require-absence-of-tree: the absence record is behind this tree ({position['paths_changed']} public path(s), "
+                f"{position['commits_since']} commit(s), {position['merges_since']} merge(s), {position['blobs_since']} blob(s), "
+                f"{position['untracked_public_files']} untracked file(s)); "
+                "retake it with `make privacy-record-absence` and commit it alone"
+            )
     return state, findings, notes
 
 
@@ -261,7 +406,7 @@ def _read_candidate(root: Path, source: Path) -> tuple[str, dict[str, Any]]:
         parsed = json.loads(text)
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise ReceiptError(f"the file to import is not UTF-8 JSON ({type(exc).__name__})") from None
-    if isinstance(parsed, dict) and parsed.get("schema") == ABSENCE_SCHEMA:
+    if isinstance(parsed, dict) and str(parsed.get("schema", "")).startswith(ABSENCE_SCHEMA_PREFIX):
         raise ReceiptError("the file to import is an absence record: it says no comparison ran, and cannot stand in for a receipt")
     receipt = pc.validate_schema(parsed)
     _require(text == pc.render(receipt), "the file to import is not in the form `attest` writes")
@@ -326,8 +471,21 @@ def _refused(call: Any, kind: type[Exception], said: list[str]) -> bool:
     return False
 
 
-def _scratch_repo(base: Path) -> Path:
-    root = base / "operator"
+def _refused_saying(call: Any, phrase: str, said: list[str]) -> bool:
+    """True when `call` raises ReceiptError and the message carries `phrase`: the refusal is
+    the one the control is about, not another that happened to fire first."""
+    try:
+        call()
+    except ReceiptError as exc:
+        said.append(str(exc))
+        return phrase in str(exc)
+    except GateError as exc:
+        said.append(str(exc))
+    return False
+
+
+def _scratch_repo(base: Path, name: str = "operator") -> Path:
+    root = base / name
     (root / "docs").mkdir(parents=True)
     (root / "scripts").mkdir()
     pc._st_git(root, "init", "-q", "-b", "main")
@@ -339,6 +497,120 @@ def _scratch_repo(base: Path) -> Path:
     pc._st_git(root, "add", "-A")
     pc._st_git(root, "commit", "-q", "-m", "init")
     return root
+
+
+def _scratch_commit(root: Path, name: str, text: str) -> None:
+    (root / "docs" / name).write_text(text + "\n")
+    pc._st_git(root, "add", "-A")
+    pc._st_git(root, "commit", "-q", "-m", f"add {name}")
+
+
+def merge_controls(base: Path, sentence: str, said: list[str]) -> dict[str, bool]:  # noqa: PLR0915
+    """The protocol on a history with merges. `main` and two branches, `side-a` and `side-b`,
+    each gain a commit after a common first one; the operator takes a receipt on each branch
+    tip; the clone merges the branches one after the other. What is required: a receipt or a
+    record of a branch not yet merged is refused; a record taken before a merge is behind
+    after it; a receipt from before a merge is placed and is STALE, never CURRENT; a receipt of
+    the other branch may not replace it; a receipt of the merged head may, and is CURRENT."""
+    filled = dict.fromkeys(CONTROL_KEYS, True)
+    out: dict[str, bool] = {}
+    operator = _scratch_repo(base, "merge-operator")
+    pc._st_git(operator, "branch", "side-a")
+    pc._st_git(operator, "branch", "side-b")
+    for branch, name in (("side-a", "A.md"), ("side-b", "B.md"), ("main", "C.md")):
+        pc._st_git(operator, "checkout", "-q", branch)
+        _scratch_commit(operator, name, f"A public sentence that only the branch {branch} adds, of forty characters and more.")
+    clone = base / "merge-clone"
+    subprocess.run(["git", "clone", "-q", str(operator), str(clone)], check=True, capture_output=True, env={**os.environ, **pc._ST_ENV})
+
+    # The clone, on main: a record of this tree passes the requirement that it be of this tree.
+    record, findings = record_absence(clone, controls=filled)
+    said.extend(findings)
+    if record is None:
+        return out
+    (clone / ABSENCE).write_text(render(record))
+    state, problems, notes = status(clone, history=True, require_current=False, require_absence_of_tree=True)
+    said.extend([*problems, *notes])
+    out["absence_of_this_tree_accepted_where_required"] = state == "ABSENCE-RECORDED" and not problems and absence_position(clone, record)["of_this_tree"]
+    (clone / ABSENCE).unlink()
+
+    # A record taken on side-a, offered to main before main includes side-a.
+    pc._st_git(clone, "checkout", "-q", "--detach", "origin/side-a")
+    side, findings = record_absence(clone, controls=filled)
+    said.extend(findings)
+    pc._st_git(clone, "checkout", "-q", "main")
+    if side is not None:
+        (clone / ABSENCE).write_text(render(side))
+        state, problems, _ = status(clone, history=True, require_current=False)
+        said.extend(problems)
+        out["absence_from_unmerged_branch_refused"] = state == "UNATTESTED" and any("invalid absence record" in p and "not an ancestor of HEAD" in p for p in problems)
+    (clone / ABSENCE).write_text(render(record))
+
+    # The operator takes a receipt on each branch tip.
+    (operator / "docs" / "private").mkdir()
+    (operator / "docs" / "private" / "note.md").write_text(f"# note\n\n{sentence}\n")
+    outbox = base / "merge-outbox"
+    outbox.mkdir()
+    for branch in ("side-a", "side-b"):
+        pc._st_git(operator, "checkout", "-q", branch)
+        receipt, findings = pc.attest(operator)
+        said.extend(findings)
+        if receipt is None:
+            return out
+        (outbox / f"{branch}.json").write_text(pc.render(receipt))
+    pc._st_git(operator, "checkout", "-q", "main")
+    target = clone / pc.RECEIPT
+
+    out["unmerged_branch_receipt_refused"] = (
+        _refused_saying(lambda: import_receipt(clone, outbox / "side-a.json"), "not an ancestor of HEAD", said) and not target.exists()
+    )
+
+    # main takes side-a in. The record of main before the merge is valid and behind.
+    pc._st_git(clone, "merge", "-q", "--no-ff", "-m", "merge side-a", "origin/side-a")
+    state, plain, _ = status(clone, history=True, require_current=False)
+    _, problems, _ = status(clone, history=True, require_current=False, require_absence_of_tree=True)
+    said.extend([*plain, *problems])
+    pos = absence_position(clone, record)
+    out["absence_behind_after_merge_refused_where_required"] = (
+        state == "ABSENCE-RECORDED" and not plain and not pos["of_this_tree"] and pos["merges_since"] == 1
+        and pos["paths_changed"] >= 1 and pos["blobs_since"] >= 1
+        and len(problems) == 1 and "--require-absence-of-tree" in problems[0]
+    )
+
+    # The receipt of side-a's tip is now of an ancestor: placed, STALE, and never CURRENT.
+    try:
+        import_receipt(clone, outbox / "side-a.json")
+        state, problems, notes = status(clone, history=True, require_current=True)
+        said.extend([*problems, *notes])
+        out["receipt_from_before_merge_never_current"] = (
+            state == "STALE" and len(problems) == 1 and "--require-current" in problems[0] and any("changed since the receipt" in n for n in notes)
+        )
+    except (GateError, ReceiptError) as exc:
+        said.append(str(exc))
+        return out
+    placed = target.read_text()
+
+    # main takes side-b in. The receipt of side-b's tip does not include side-a's.
+    pc._st_git(clone, "merge", "-q", "--no-ff", "-m", "merge side-b", "origin/side-b")
+    out["sibling_branch_receipt_refused_after_merge"] = (
+        _refused_saying(lambda: import_receipt(clone, outbox / "side-b.json"), "roll the comparison back", said) and target.read_text() == placed
+    )
+
+    # The operator takes the merged main and a receipt of it; that one replaces side-a's.
+    pc._st_git(operator, "fetch", "-q", str(clone), "main")
+    pc._st_git(operator, "merge", "-q", "--ff-only", "FETCH_HEAD")
+    merged, findings = pc.attest(operator)
+    said.extend(findings)
+    if merged is not None:
+        (outbox / "merged.json").write_text(pc.render(merged))
+        try:
+            import_receipt(clone, outbox / "merged.json")
+            state, problems, notes = status(clone, history=True, require_current=True, require_absence_of_tree=True)
+            said.extend([*problems, *notes])
+            out["merged_head_receipt_imported"] = state == "CURRENT" and not problems and target.read_text() == pc.render(merged)
+        except (GateError, ReceiptError) as exc:
+            said.append(str(exc))
+    return out
 
 
 def protocol_controls() -> dict[str, bool]:
@@ -430,6 +702,7 @@ def protocol_controls() -> dict[str, bool]:
             except (GateError, ReceiptError) as exc:
                 said.append(str(exc))
                 out["rollback_refused"] = False
+        out.update(merge_controls(base, sentence, said))
         printed = "\n".join(said).lower()
         out["no_content_printed"] = nonce not in printed
     return {name: bool(out.get(name)) for name in CONTROL_KEYS}
@@ -448,6 +721,10 @@ def main(argv: list[str] | None = None) -> int:  # noqa: PLR0911, PLR0912
     p_import.add_argument("--dry-run", action="store_true", help="validate and report, write nothing")
     p_status = sub.add_parser("status", help="any clone: the receipt's state, and the absence record held to this history")
     p_status.add_argument("--require-current", action="store_true", help="fail unless a receipt covers exactly this tree; an absence record never does")
+    p_status.add_argument(
+        "--require-absence-of-tree", action="store_true",
+        help="with no receipt in the tree, fail unless a valid absence record is of this tree (no public path changed since its commit); it stays an absence record",
+    )
     p_status.add_argument("--no-history", action="store_true", help="do not search reachable blobs for canaries")
     sub.add_parser("controls", help="any clone: show each refusal of the protocol firing in scratch repositories")
     args = parser.parse_args(argv)
@@ -480,7 +757,9 @@ def main(argv: list[str] | None = None) -> int:  # noqa: PLR0911, PLR0912
             if not args.dry_run:
                 print(f"privacy-receipt: {pc.RECEIPT} now holds the receipt for commit {receipt['commit'][:12]}. Rewrite \"State of this tree\" in docs/PRIVACY-COMPARE.md and commit both together.")
             return 0
-        state, findings, notes = status(root, history=not args.no_history, require_current=args.require_current)
+        state, findings, notes = status(
+            root, history=not args.no_history, require_current=args.require_current, require_absence_of_tree=args.require_absence_of_tree
+        )
     except GateError as exc:
         print(f"privacy-receipt: REFUSING, could not run: {exc}", file=sys.stderr)
         return 2

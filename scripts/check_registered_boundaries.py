@@ -533,6 +533,12 @@ DATED_BOOLEANS: frozenset[str] = frozenset({
     "foreign_commit_receipt_refused", "history_all_refs", "honest_absence_accepted", "honest_receipt_imported",
     "no_content_printed", "receipt_in_tree", "rollback_refused", "tampered_receipt_refused_by_key_holder",
     "vacuous_receipt_refused",
+    # the same record, schema /2 (tenth wave): the seven controls of scripts/privacy_receipt.py on a scratch
+    # history with merges. `..._current` and `..._accepted` are of a scratch receipt or record, of no hypothesis
+    "absence_behind_after_merge_refused_where_required", "absence_from_unmerged_branch_refused",
+    "absence_of_this_tree_accepted_where_required", "merged_head_receipt_imported",
+    "receipt_from_before_merge_never_current", "sibling_branch_receipt_refused_after_merge",
+    "unmerged_branch_receipt_refused",
     # docs/DINOV2-OWNER-DECISION.json (ninth integration): what D141's rule and each option the owner may choose
     # compute on the committed reports, and the CPU flags each report states. `refuses` and
     # `closes_the_held_run` read as outcomes; they are of the tolerance rule on a set of reports, of no hypothesis

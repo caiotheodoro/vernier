@@ -317,6 +317,17 @@ None of this describes the tree it sits in; `docs/archive/README.md` has the obj
   the owner's machine after holding it to this history. The record's commit must stay an
   ancestor of `HEAD`: a squash or a history rewrite makes the record invalid, and it is then
   retaken with `make privacy-record-absence` or removed together with its paragraph.
+  Added in the tenth wave, again with no decision number claimed (same section, "Where a record
+  stands"): the command says whether the record is of the tree it is read in or behind it, in
+  commits, merges, public paths and blobs, and `make check-privacy-receipt FRESH=1` fails when
+  it is behind. That requirement is the close's and is not in `make validate`: every merge puts
+  the record behind, so **an integration retakes the record as its last step** (`make
+  privacy-record-absence` on the clean merged head, the file committed alone), or leaves it
+  and says it is behind. The record's schema is now `/2`, with seven controls on a scratch
+  history with merges (a receipt or a record of a branch not merged, a record and a receipt
+  from before a merge, the other branch's receipt); a `/1` record is read, named as one, and
+  fails `FRESH=1`. No
+  content comparison has run on any machine, and none was simulated as one.
 
 - **The two tolerances are held by one rule, and the green run's reports are committed once
   (D141).** D130's test and D131's gate each had their own factors and their own copy of the
