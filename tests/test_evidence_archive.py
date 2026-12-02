@@ -293,6 +293,221 @@ def test_an_archived_report_that_names_a_snapshot_is_classified_by_its_digest_al
     assert "SHA-256" in sc.ARCHIVED_OBJECT
 
 
+# --- D158: what later evidence says of a report, and archiving a whole wave -----------------
+
+
+def _second_report(root: Path, tmp_path: Path, sha: str, text: str, *, role: str = "independent-verifier-report", wave: int = 1) -> str:
+    source = tmp_path / f"second-{len(_manifest(root)['objects'])}.md"
+    source.write_text(text)
+    return ea.add_report(root, source, role=role, wave=wave, branch="integrated", commit=sha, title=None, now="2026-01-02T00:00:00Z")
+
+
+def test_a_line_that_calls_a_run_unfinished_is_printed_with_how_the_run_ended(repo: tuple[Path, str, str]) -> None:
+    root, sha, rel = repo
+    manifest = _manifest(root)
+    found = ea.unfinished_lines(root, manifest)
+    assert [(entry["object"], number, named) for entry, number, _, named in found] == [(rel, 2, [str(RUN_A), str(RUN_B)])]
+    text = ea.render(root, manifest)
+    section = text.split("## Lines of a report that call a run unfinished")[1].split("\n## ")[0]
+    assert f"Head {sha[:12]}. Run {RUN_A} succeeded; run {RUN_B} was in progress when written." in section
+    assert f"- Run {RUN_B} on `{sha[:12]}` (`integrated`): completed / failure; failed steps: validate: Run make validate." in section
+    assert f"- Run {RUN_A} on `{sha[:12]}` (`integrated`): completed / success; failed steps: none." in section
+
+
+def test_a_run_on_the_report_s_commit_that_it_does_not_name_is_listed_under_it(repo: tuple[Path, str, str], tmp_path: Path) -> None:
+    root, sha, rel = repo
+    assert ea.unnamed_runs_on_commit(root, _manifest(root)) == []
+    assert "## Runs on the commit a report is about that the report does not name" not in ea.render(root, _manifest(root))
+    run_c = 46000000003
+    _second_report(root, tmp_path, sha, f"verifier, head {sha[:7]}: run {run_c} failed on the head.\n")
+    ea.file_observation(root, _api_run(run_c, sha, conclusion="failure"), for_object=None)
+    manifest = _manifest(root)
+    found = ea.unnamed_runs_on_commit(root, manifest)
+    # The first report does not name run C; the second names neither A nor B. Each is told of the runs it missed.
+    assert {(entry["object"], tuple(runs)) for entry, runs in found} >= {(rel, (str(run_c),))}
+    section = ea.render(root, manifest).split("## Runs on the commit a report is about that the report does not name")[1].split("\n## ")[0]
+    assert "**wave 1 integration report**" in section and f"Run {run_c} on `{sha[:12]}` (`integrated`): completed / failure" in section
+    assert _findings(root) == []
+
+
+def test_a_settlement_by_a_run_prints_the_object_s_fields_and_must_be_about_the_same_thing(repo: tuple[Path, str, str]) -> None:
+    root, sha, rel = repo
+    other = _commit(root, "later")
+    run_d = 46000000004
+    report_text = (root / rel).read_text()
+    manifest = _manifest(root)
+    # A run on another commit that the report does not name cannot be filed at all; put one in by hand.
+    body = _api_run(run_d, other)
+    data = ea._dump(body).encode()
+    stray = ea._store(root, data, ".json")
+    manifest["objects"].append({"object": stray, "sha256": ea.sha256(data), "bytes": len(data), "kind": ea.RUN, "title": f"run {run_d}", "backs": [rel], "source": {"retrieved_utc": body["retrieved_utc"]}})
+    _rewrite(root, manifest)
+
+    quote = f"run {RUN_B} was in progress when written."
+    assert quote in report_text
+    settlement = ea.settle(root, report=rel, quote=quote, by=str(RUN_B), log_line=None, job=None, by_quote=None, now="2026-01-03T00:00:00Z")
+    assert settlement["kind"] == ea.SETTLED_BY_RUN and set(settlement) == {"report", "quote", "by", "kind", "recorded"}
+    section = ea.render(root, _manifest(root)).split("## Sentences of a report that a later archived object settles")[1].split("\n## ")[0]
+    assert quote in section and f"- Run {RUN_B} on `{sha[:12]}` (`integrated`): completed / failure" in section
+    assert ea.settlement_errors(root, _manifest(root)) == []
+
+    # Words the report does not have, in one line, character for character: refused, nothing written.
+    before = (root / ea.MANIFEST).read_text()
+    for bad in (f"run {RUN_B} was still running", f"Run {RUN_A} succeeded;  run", f"# report\nHead {sha[:12]}.", " run "):
+        with pytest.raises(SystemExit, match="not, character for character, part of one line"):
+            ea.settle(root, report=rel, quote=bad, by=str(RUN_B), log_line=None, job=None, by_quote=None)
+    # A run that the quoted words do not name and that ran on another commit says nothing about them.
+    with pytest.raises(SystemExit, match="is not named in the quoted words and did not run on the commit the report is about"):
+        ea.settle(root, report=rel, quote="See docs/AVAILABILITY.md.", by=str(run_d), log_line=None, job=None, by_quote=None)
+    assert (root / ea.MANIFEST).read_text() == before
+    # A run on the report's own commit settles a sentence that does not name it.
+    ea.settle(root, report=rel, quote="See docs/AVAILABILITY.md.", by=str(RUN_A), log_line=None, job=None, by_quote=None, now="2026-01-03T00:00:00Z")
+    assert ea.settlement_errors(root, _manifest(root)) == []
+
+
+def test_the_gate_refuses_a_settlement_edited_into_a_paraphrase_or_given_free_text(repo: tuple[Path, str, str]) -> None:
+    root, _, rel = repo
+    ea.settle(root, report=rel, quote=f"run {RUN_B} was in progress when written.", by=str(RUN_B), log_line=None, job=None, by_quote=None, now="2026-01-03T00:00:00Z")
+    _git(root, "add", "-A")
+    _git(root, "commit", "-q", "-m", "settled")
+    assert _findings(root) == []
+    good = _manifest(root)
+
+    manifest = json.loads(json.dumps(good))
+    manifest["settlements"][0]["quote"] = f"run {RUN_B} had not finished"
+    _rewrite(root, manifest)
+    assert any("its quote is not, character for character, part of one line of the report" in f for f in _findings(root))
+
+    manifest = json.loads(json.dumps(good))
+    manifest["settlements"][0]["note"] = "the run failed for an unrelated reason"
+    _rewrite(root, manifest)
+    assert any("field(s) note are not part of a settlement" in f for f in _findings(root))
+
+    manifest = json.loads(json.dumps(good))
+    manifest["settlements"][0]["by"] = f"{ea.OBJECTS}/{'0' * 64}.json"
+    _rewrite(root, manifest)
+    assert any("is not an object of this archive" in f for f in _findings(root))
+
+    manifest = json.loads(json.dumps(good))
+    manifest["settlements"].append(dict(manifest["settlements"][0]))
+    _rewrite(root, manifest)
+    assert any("recorded twice" in f for f in _findings(root))
+
+    manifest = json.loads(json.dumps(good))
+    manifest["settlements"][0]["kind"] = "opinion"
+    _rewrite(root, manifest)
+    assert any("kind 'opinion' is not one of" in f for f in _findings(root))
+
+    _rewrite(root, good)
+    assert _findings(root) == []
+
+
+def test_a_settlement_by_a_log_line_prints_the_kept_line_and_needs_it_to_be_kept(repo: tuple[Path, str, str]) -> None:
+    root, sha, rel = repo
+    manifest = _manifest(root)
+    entry = next(e for e in manifest["objects"] if e["title"] == f"run {RUN_B}")
+    body = json.loads((root / entry["object"]).read_text())
+    log = b"collected\n==== 3 failed, 10 passed in 2.00s ====\n"
+    body["log_excerpts"] = [{"job": "validate", "job_id": 1, **ea.excerpt(log, r"\d+ failed")}]
+    data = ea._dump(body).encode()
+    (root / entry["object"]).unlink()
+    entry.update(object=ea._store(root, data, ".json"), sha256=ea.sha256(data), bytes=len(data))
+    _rewrite(root, manifest)
+
+    quote = f"run {RUN_B} was in progress when written."
+    settlement = ea.settle(root, report=rel, quote=quote, by=str(RUN_B), log_line=2, job=None, by_quote=None, now="2026-01-03T00:00:00Z")
+    assert settlement["kind"] == ea.SETTLED_BY_LOG_LINE and settlement["job"] == "validate" and settlement["log_line"] == 2
+    section = ea.render(root, _manifest(root)).split("## Sentences of a report that a later archived object settles")[1].split("\n## ")[0]
+    assert f"Run {RUN_B} on `{sha[:12]}`, job `validate`, log line 2" in section and "  ==== 3 failed, 10 passed in 2.00s ====" in section
+    with pytest.raises(SystemExit, match="line 1 is a kept line of 0 job log"):
+        ea.settle(root, report=rel, quote=quote, by=str(RUN_B), log_line=1, job=None, by_quote=None)
+    with pytest.raises(SystemExit, match="is not a kept log line of run"):
+        ea.settle(root, report=rel, quote=quote, by=str(RUN_B), log_line=1, job="validate", by_quote=None)
+    manifest = _manifest(root)
+    manifest["settlements"][0]["log_line"] = 1
+    _rewrite(root, manifest)
+    assert any("line 1 of job 'validate' is not a kept log line" in f for f in ea.settlement_errors(root, manifest))
+
+
+def test_a_settlement_by_another_report_quotes_it_and_needs_the_same_commit(repo: tuple[Path, str, str], tmp_path: Path) -> None:
+    root, sha, rel = repo
+    verifier = _second_report(root, tmp_path, sha, f"verifier, head {sha[:7]}.\n- check-x: ok; the integrator had not rerun it.\n")
+    quote = "See docs/AVAILABILITY.md."
+    settlement = ea.settle(root, report=rel, quote=quote, by=verifier, log_line=None, job=None, by_quote="check-x: ok; the integrator had not rerun it.", now="2026-01-03T00:00:00Z")
+    assert settlement["kind"] == ea.SETTLED_BY_REPORT
+    section = ea.render(root, _manifest(root)).split("## Sentences of a report that a later archived object settles")[1].split("\n## ")[0]
+    assert "The wave 1 independent verifier report" in section and "about the same commit, line 2, says:" in section
+    assert "  check-x: ok; the integrator had not rerun it." in section
+    with pytest.raises(SystemExit, match="its evidence quote is not, character for character"):
+        ea.settle(root, report=rel, quote=quote, by=verifier, log_line=None, job=None, by_quote="check-x passes")
+    with pytest.raises(SystemExit, match="not by itself or by a run observation"):
+        ea.settle(root, report=rel, quote=quote, by=rel, log_line=None, job=None, by_quote=quote)
+    with pytest.raises(SystemExit, match="not by itself or by a run observation"):
+        ea.settle(root, report=rel, quote=quote, by=str(RUN_A), log_line=None, job=None, by_quote="x")
+
+    later = _commit(root, "later")
+    about_later = _second_report(root, tmp_path, later, f"verifier, head {later[:7]}.\n- check-x: ok.\n", wave=2)
+    with pytest.raises(SystemExit, match="is about another commit"):
+        ea.settle(root, report=rel, quote=quote, by=about_later, log_line=None, job=None, by_quote="check-x: ok.")
+    _git(root, "add", "-A")
+    _git(root, "commit", "-q", "-m", "settled")
+    assert _findings(root) == []
+
+
+def test_archive_wave_adds_the_reports_observes_the_runs_and_can_be_run_again(repo: tuple[Path, str, str], tmp_path: Path) -> None:
+    root, sha, _ = repo
+    run_c, run_d = 46000000003, 46000000004
+    integration = tmp_path / "next-integration.md"
+    integration.write_text(f"integration of wave 2, head {sha[:7]}. Run {run_c} succeeded; run {run_d} was in progress.\n")
+    verifier = tmp_path / "next-verifier.md"
+    verifier.write_text(f"verifier of wave 2, head {sha[:7]}. Run {run_d} failed; run {RUN_A} is in the record.\n")
+    files = [(integration, ea.ROLES[0]), (verifier, ea.ROLES[1])]
+    asked: list[int] = []
+
+    def observe(run_id: int, *, finished: bool) -> str:
+        asked.append(run_id)
+        if run_id == run_d and not finished:
+            raise SystemExit(f"evidence-archive: run {run_id} is in_progress, not completed")
+        return ea.file_observation(root, _api_run(run_id, sha, conclusion="failure" if run_id == run_d else "success"), for_object=None)
+
+    done, missing = ea.archive_wave(root, wave=2, branch="integrated", commit=sha, files=files, log_lines=None, observe=lambda r: observe(r, finished=False), now="2026-01-02T00:00:00Z")
+    # Only the runs the archive lacked were asked for; the unfinished one is named and nothing is stored for it.
+    assert asked == [run_c, run_d] and len(missing) == 1 and missing[0].startswith(f"run {run_d}: ") and "in_progress" in missing[0]
+    assert sum(line.startswith("archived ") for line in done) == 2
+    assert ea.missing_observations(root, _manifest(root)) == [str(run_d)]
+    assert any(f"run {run_d} is named by an archived report and has no observation" in line for line in ea.pending(root))
+    assert any(f"names run(s) {run_d}" in f for f in _findings(root))
+    assert (root / ea.INDEX).read_text() == ea.render(root, _manifest(root))
+
+    asked.clear()
+    done, missing = ea.archive_wave(root, wave=2, branch="integrated", commit=sha, files=files, log_lines=None, observe=lambda r: observe(r, finished=True), now="2026-01-02T00:00:00Z")
+    assert asked == [run_d] and missing == []
+    assert sum("is already archived" in line for line in done) == 2
+    _git(root, "add", "-A")
+    _git(root, "commit", "-q", "-m", "wave 2")
+    assert _findings(root) == [] and ea.pending(root) == ["wave 1 has no independent verifier report in the archive"]
+    roles = {(e["wave"], e["role"]) for e in _manifest(root)["objects"] if e["kind"] == ea.REPORT}
+    assert {(2, "integration-report"), (2, "independent-verifier-report")} <= roles
+
+    before = (root / ea.MANIFEST).read_text()
+    done, missing = ea.archive_wave(root, wave=2, branch="integrated", commit=sha, files=files, log_lines=None, observe=lambda r: observe(r, finished=True))
+    assert missing == [] and (root / ea.MANIFEST).read_text() == before and asked == [run_d]
+
+
+def test_pending_names_a_wave_that_has_one_report_only(repo: tuple[Path, str, str]) -> None:
+    root, _, _ = repo
+    assert ea.waves_without_a_role(_manifest(root)) == [(1, "independent-verifier-report")]
+    assert ea.pending(root) == ["wave 1 has no independent verifier report in the archive"]
+    assert ea.main(["--root", str(root), "pending"]) == 0
+    _, notes = ea.check(root)
+    assert "wave 1 has no independent verifier report in the archive" in notes
+
+
+def test_a_commit_id_that_is_eleven_digits_and_a_letter_is_not_read_as_a_run() -> None:
+    assert ea._run_ids("head 53058120030f, run 46000000001 and (46000000002).") == ["46000000001", "46000000002"]
+    assert ea._run_ids("a53058120030 53058120030a 1.53058120030 530581200301") == []
+
+
 # --- this repository ------------------------------------------------------------------------
 
 
@@ -325,3 +540,5 @@ def test_makefile_wires_the_gate_into_validate() -> None:
     assert " check-evidence-archive " in validate
     assert "\tpython3 scripts/evidence_archive.py --check\n" in makefile
     assert "\tpython3 scripts/evidence_archive.py --render\n" in makefile
+    assert "\tpython3 scripts/evidence_archive.py archive-wave --wave $(WAVE) " in makefile
+    assert "\tpython3 scripts/evidence_archive.py pending\n" in makefile

@@ -11,7 +11,7 @@
         domain-bias distil calibrate probe card validate privacy-gate \
         test typecheck fixtures check-eval-parquets check-label-rules check-prose-figures margin paper paper-tables install-hooks paper-source \
         cluster-posthoc inter-rater-v2 uncertainty \
-        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic freeze-dinov2-features ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow check-ci-observations ci-runs ci-runs-all ci-runs-status check-ci-runs-status check-paper-stamp paper-rc check-paper-rc ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish coverage-caveat check-coverage-caveat check-registered-boundaries h2-replay r2-rehearsal check-r2-rehearsal waiver-cleanup-check waiver-cleanup-observe waiver-removal hf-package hf-package-verify hf-load-check snapshot-status ppi-coverage-profile hf-package-offline check-space-build waiver-followup-check waiver-followup-clone waiver-followup-github waiver-followup-rehearse paper-rc-status check-paper-rc-status rater-review-sensitivity hf-publish-dry-run hf-load-verify hf-ready hf-publish-package paper-rc-read posthoc-companion check-posthoc-companion check-evidence-archive evidence-archive-index check-branch-reconcile ppi-coverage-surface ppi-surface-kernel-experiment
+        r2-audit coverage-accounting coverage-probe release release-verify check-frozen secret-scan release-hygiene check-deterministic freeze-dinov2-features ci-provenance net-overcall h6-diagnostics check-reproduction setup availability check-release-metadata r2-verify-inputs r2-preflight r2-audit-export check-ci-workflow check-ci-observations ci-runs ci-runs-all ci-runs-status check-ci-runs-status check-paper-stamp paper-rc check-paper-rc ppi-coverage h6-all-labels hf-plan hf-publish check-hf-publish coverage-caveat check-coverage-caveat check-registered-boundaries h2-replay r2-rehearsal check-r2-rehearsal waiver-cleanup-check waiver-cleanup-observe waiver-removal hf-package hf-package-verify hf-load-check snapshot-status ppi-coverage-profile hf-package-offline check-space-build waiver-followup-check waiver-followup-clone waiver-followup-github waiver-followup-rehearse paper-rc-status check-paper-rc-status rater-review-sensitivity hf-publish-dry-run hf-load-verify hf-ready hf-publish-package paper-rc-read posthoc-companion check-posthoc-companion check-evidence-archive evidence-archive-index evidence-archive-wave evidence-archive-pending check-branch-reconcile ppi-coverage-surface ppi-surface-kernel-experiment
 
 NOT_YET = @echo "not yet implemented -- see docs/HANDOFF.md for which wave lands this" >&2 && exit 1
 PASS ?= primary
@@ -357,6 +357,12 @@ check-evidence-archive:  ## Offline, in validate (D151): every report archived u
 
 evidence-archive-index:  ## Offline (D151): rewrite docs/archive/README.md from docs/archive/MANIFEST.json and the objects. Archiving a report and observing a run (network, read-only) are `python3 scripts/evidence_archive.py add|observe-run`; see its docstring.
 	python3 scripts/evidence_archive.py --render
+
+evidence-archive-wave:  ## NETWORK, read-only GETs (D158): archive one wave's reports and observe every run an archived report names and the archive lacks. `make evidence-archive-wave WAVE=6 BRANCH=<integrated branch> COMMIT=<full id> INTEGRATION=<path> VERIFIER=<path> [LOG_LINES='<regex>']`. Repeatable: skips what is held, writes nothing for an unfinished run, exits non-zero naming what is missing. A failed job's log needs GITHUB_TOKEN.
+	python3 scripts/evidence_archive.py archive-wave --wave $(WAVE) --describes-branch $(BRANCH) --describes-commit $(COMMIT) $(if $(INTEGRATION),--integration $(INTEGRATION)) $(if $(VERIFIER),--verifier $(VERIFIER)) $(if $(LOG_LINES),--log-lines '$(LOG_LINES)')
+
+evidence-archive-pending:  ## Offline (D158): runs an archived report names with no observation (exit 1), and waves archived under one role only (printed).
+	python3 scripts/evidence_archive.py pending
 
 # Commits a worker pushed after the commit an integration merged (D152). Not part of validate,
 # for the reason the waiver targets are not: what it reads is the set of commits a clone holds.
