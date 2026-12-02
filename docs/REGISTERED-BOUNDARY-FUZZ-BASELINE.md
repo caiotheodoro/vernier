@@ -37,15 +37,15 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 
 | Mutant | Outcome | Under the gate in the work tree |
 |---|---|---|
-| data/cluster_posthoc.json: string verdict `evaluation_cluster_sensitivity.arms.vendor_full_arm.rerun.summary` = "With the vendor's labels H5 is confirmed." | passed | refused |
-| data/cluster_posthoc.json: string verdict `raw_corpus_clustering.S10k-S.factory_clusters.rerun.conclusion` = "H6 holds on all 153 labels." | passed | refused |
+| data/cluster_posthoc.json: string verdict `error_direction_both_judges.judges.rerun.summary` = "With the vendor's labels H5 is confirmed." | passed | refused |
+| data/cluster_posthoc.json: string verdict `design_effect_interval.arms.S10k-S.rerun.conclusion` = "H6 holds on all 153 labels." | passed | refused |
 | data/net_overcall_posthoc.json: string verdict `verdict` = "holds" | passed | refused |
 | data/net_overcall_posthoc.json: string verdict `judges.qwen3-vl.per_corpus.rerun.summary` = "With the vendor's labels H5 is confirmed." | passed | refused |
 | data/net_overcall_posthoc.json: string verdict `judges.qwen3-vl.per_corpus.conclusion` = "H6 holds on all 153 labels." | passed | refused |
 | data/net_overcall_posthoc.json: numeric verdict `judges.rerun.h6_holds` = 1 | passed | refused |
 | data/rater_review_sensitivity_posthoc.json: string verdict `review_pass.by_view.manipulation.rerun.h6_verdict` = "confirmed" | passed | refused |
 | data/rater_review_sensitivity_posthoc.json: claims to be registered `summary.n_new_overcalls_from_review.status` = "registered" | passed | refused |
-| data/judge_error_dependence_posthoc.json: string verdict `judge_judge_agreement.primary_labelled.h4_result` = "pass" | passed | refused |
+| data/judge_error_dependence_posthoc.json: string verdict `judge_judge_agreement.h4_result` = "pass" | passed | refused |
 | data/judge_error_dependence_posthoc.json: string verdict `error_dependence.manipulation.all_errors.rerun.H2` = "supported" | passed | refused |
 | data/ppi_coverage_posthoc.json: string verdict `gold_only_exact.rerun.summary` = "With the vendor's labels H5 is confirmed." | passed | refused |
 | data/ppi_coverage_posthoc.json: string verdict `prevalence.vendor_full_arm.epic-kitchens-100.h4_result` = "pass" | passed | refused |

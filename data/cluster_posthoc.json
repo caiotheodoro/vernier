@@ -1513,5 +1513,170 @@
         }
       }
     }
+  },
+  "design_effect_interval": {
+    "decision": "D171",
+    "status": "post_hoc",
+    "what": "linearised design effect of each cell with a delete-one-cluster jackknife standard error and a normal 95% interval; the registered statistic is a ratio of bootstrap percentile widths and is given beside it at the worker level",
+    "assumes": "clusters an independent sample of clusters; the judge's answers as given; a normal interval on a variance ratio, which at 85 factories is rough",
+    "threshold": 2.0,
+    "arms": {
+      "S10k-U": {
+        "hand_ge1": {
+          "worker": {
+            "n_clusters": 1966,
+            "deff_linearised": 1.255464525,
+            "jackknife_se": 0.07125359981,
+            "ci95": {
+              "lo": 1.115810036,
+              "hi": 1.395119015
+            },
+            "deff_registered_statistic": 1.25491719,
+            "linearised_minus_registered": 0.0005473352475,
+            "linearised_minus_registered_in_se": 0.007681510112
+          },
+          "factory": {
+            "n_clusters": 85,
+            "deff_linearised": 2.399865555,
+            "jackknife_se": 0.3905330736,
+            "ci95": {
+              "lo": 1.634434796,
+              "hi": 3.165296314
+            }
+          }
+        },
+        "hand_eq2": {
+          "worker": {
+            "n_clusters": 1966,
+            "deff_linearised": 1.612109474,
+            "jackknife_se": 0.07905353355,
+            "ci95": {
+              "lo": 1.457167395,
+              "hi": 1.767051552
+            },
+            "deff_registered_statistic": 1.622720864,
+            "linearised_minus_registered": -0.01061138989,
+            "linearised_minus_registered_in_se": -0.1342304311
+          },
+          "factory": {
+            "n_clusters": 85,
+            "deff_linearised": 5.663392675,
+            "jackknife_se": 1.033330004,
+            "ci95": {
+              "lo": 3.638103083,
+              "hi": 7.688682267
+            }
+          }
+        },
+        "active_manipulation": {
+          "worker": {
+            "n_clusters": 1966,
+            "deff_linearised": 1.350755017,
+            "jackknife_se": 0.06517859997,
+            "ci95": {
+              "lo": 1.223007308,
+              "hi": 1.478502725
+            },
+            "deff_registered_statistic": 1.274360437,
+            "linearised_minus_registered": 0.0763945796,
+            "linearised_minus_registered_in_se": 1.172080708
+          },
+          "factory": {
+            "n_clusters": 85,
+            "deff_linearised": 2.97238254,
+            "jackknife_se": 0.5774044884,
+            "ci95": {
+              "lo": 1.840690538,
+              "hi": 4.104074542
+            }
+          }
+        }
+      },
+      "S10k-S": {
+        "hand_ge1": {
+          "worker": {
+            "n_clusters": 1999,
+            "deff_linearised": 1.266422401,
+            "jackknife_se": 0.05562361229,
+            "ci95": {
+              "lo": 1.157402124,
+              "hi": 1.375442678
+            },
+            "deff_registered_statistic": 1.313256311,
+            "linearised_minus_registered": -0.04683391011,
+            "linearised_minus_registered_in_se": -0.8419789398
+          },
+          "factory": {
+            "n_clusters": 85,
+            "deff_linearised": 2.158651388,
+            "jackknife_se": 0.4276887535,
+            "ci95": {
+              "lo": 1.320396834,
+              "hi": 2.996905941
+            }
+          }
+        },
+        "hand_eq2": {
+          "worker": {
+            "n_clusters": 1999,
+            "deff_linearised": 1.657988085,
+            "jackknife_se": 0.08063864655,
+            "ci95": {
+              "lo": 1.499939242,
+              "hi": 1.816036928
+            },
+            "deff_registered_statistic": 1.655019517,
+            "linearised_minus_registered": 0.0029685688,
+            "linearised_minus_registered_in_se": 0.03681322699
+          },
+          "factory": {
+            "n_clusters": 85,
+            "deff_linearised": 3.979340187,
+            "jackknife_se": 0.7917748747,
+            "ci95": {
+              "lo": 2.427489949,
+              "hi": 5.531190425
+            }
+          }
+        },
+        "active_manipulation": {
+          "worker": {
+            "n_clusters": 1999,
+            "deff_linearised": 1.263441528,
+            "jackknife_se": 0.04753191184,
+            "ci95": {
+              "lo": 1.170280692,
+              "hi": 1.356602363
+            },
+            "deff_registered_statistic": 1.290902492,
+            "linearised_minus_registered": -0.02746096436,
+            "linearised_minus_registered_in_se": -0.5777374251
+          },
+          "factory": {
+            "n_clusters": 85,
+            "deff_linearised": 3.707921192,
+            "jackknife_se": 0.7913758653,
+            "ci95": {
+              "lo": 2.156852997,
+              "hi": 5.258989386
+            }
+          }
+        }
+      }
+    },
+    "summary": {
+      "n_cells": 6,
+      "worker_ci95_lo_min": 1.115810036,
+      "worker_ci95_hi_max": 1.816036928,
+      "n_worker_cells_with_interval_above_one": 6,
+      "n_worker_cells_with_interval_below_threshold": 6,
+      "worker_max_abs_linearised_minus_registered": 0.0763945796,
+      "worker_max_abs_linearised_minus_registered_in_se": 1.172080708,
+      "factory_ci95_lo_min": 1.320396834,
+      "factory_ci95_hi_max": 7.688682267,
+      "n_factory_cells_with_interval_above_one": 6,
+      "n_factory_cells_with_interval_above_threshold": 3,
+      "n_cells_with_factory_interval_above_worker_interval": 5
+    }
   }
 }

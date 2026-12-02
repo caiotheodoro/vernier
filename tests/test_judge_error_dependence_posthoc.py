@@ -252,9 +252,15 @@ _D158_KEYS = (
     "summary",
 )
 
+_D162_KEYS = (
+    "decision", "status", "scope", "multiplicity", "fragility", "overcall_odds_ratio",
+    "review_label_sensitivity", "ppi_arm_dependence", "summary",
+)
+
 
 def test_the_audit_is_one_added_block_and_d158s_fields_keep_their_names(payload: dict[str, Any]) -> None:
-    assert tuple(payload) == (*_D158_KEYS, "audit")
+    assert tuple(payload) == (*_D158_KEYS, "audit", "holm_family_sensitivity")
+    assert tuple(payload["audit"]) == _D162_KEYS
     assert payload["multiplicity"] == "none applied; every p-value is raw"
     assert set(payload["audit"]["multiplicity"]["holm_p"]) == set(payload["exact_tests_one_sided_p"])
 
@@ -460,3 +466,74 @@ def test_independent_judge_does_not_spread_in_the_documents_left_to_the_owner() 
     for name in ("README.md", "CITATION.cff", "llms.txt", "docs/DATASET_CARD.md", "docs/EVALS_CARD.md",
                  "docs/MODEL_CARD.md", "paper/vernier.tex"):
         assert not pattern.search(re.sub(r"\s+", " ", (_ROOT / name).read_text())), name
+
+
+# ── D171: Holm's verdict under every family the tests' names define ──────────────────────────
+
+
+def test_informative_strata_drop_the_strata_that_cannot_move_the_shared_count() -> None:
+    # (both, a_only, b_only, neither): a judge wrong on no frame, or on every frame, fixes it.
+    assert jed._informative([(0, 0, 3, 7), (2, 1, 1, 6), (0, 0, 0, 0), (4, 0, 0, 0)]) == ((2, 1, 1, 6),)
+    moving, fixed = [(2, 1, 1, 6)], [(2, 1, 1, 6), (0, 0, 3, 7)]
+    assert jed.shared_at_least_p(moving)["p_one_sided_at_least_observed"] == pytest.approx(
+        jed.shared_at_least_p(fixed)["p_one_sided_at_least_observed"], rel=1e-15
+    )
+
+
+def test_holm_helper_is_the_procedure_the_d162_block_uses() -> None:
+    tails = {"a": Fraction(1, 100), "b": Fraction(4, 100), "c": Fraction(3, 100), "d": Fraction(1, 2)}
+    block = jed.multiplicity_block(tails, Fraction(1, 20))
+    assert {k: float(v) for k, v in jed._holm(tails).items()} == block["holm_p"]
+
+
+def test_family_block_restates_d162_and_the_raw_value_at_its_two_ends(payload: dict[str, Any]) -> None:
+    block, raw = payload["holm_family_sensitivity"], payload["exact_tests_one_sided_p"]
+    assert block["decision"] == "D171" and block["status"] == "post_hoc"
+    assert "after every p-value was known" in block["how_the_families_were_chosen"]
+    families = block["families"]
+    quoted = f"manipulation.{_QUOTED}"
+    assert families["all_tests_both_tasks"]["holm_p"] == payload["audit"]["multiplicity"]["holm_p"]
+    assert families["quoted_test_alone"]["holm_p"] == {quoted: raw[quoted]}
+    for family in families.values():
+        assert family["n_tests"] == len(family["members"]) == len(family["holm_p"])
+        assert quoted in family["members"]
+        for name, adjusted in family["holm_p"].items():
+            assert raw[name] <= adjusted <= min(1.0, family["n_tests"] * raw[name]) + 1e-15
+        assert family["below_alpha_after_holm"] == sorted(
+            k for k, v in family["holm_p"].items() if v < payload["alpha"]
+        )
+    # Two tests, the quoted one the smaller: Holm is twice the raw value.
+    assert families["quoted_test_both_tasks"]["holm_p"][quoted] == pytest.approx(2 * raw[quoted], rel=1e-9)
+    # Identical tests have one p-value, and the distinct family holds one name of each.
+    for group in block["identical_tests"]:
+        assert len({raw[k] for k in group}) == 1 and len(group) > 1
+    assert block["n_distinct_tests"] == len(raw) - sum(len(g) - 1 for g in block["identical_tests"])
+    assert families["distinct_tests_both_tasks"]["n_tests"] == block["n_distinct_tests"]
+    summary = block["summary"]
+    corrected = {n: f for n, f in families.items() if f["n_tests"] > 1}
+    values = [f["quoted_manipulation_test_holm_p"] for f in corrected.values()]
+    assert summary["n_families_with_a_correction"] == len(corrected)
+    assert summary["quoted_manipulation_test_holm_p_min"] == min(values)
+    assert summary["quoted_manipulation_test_holm_p_max"] == max(values)
+    assert summary["families_in_which_the_quoted_manipulation_test_is_below_alpha"] == [
+        n for n, f in corrected.items() if quoted in f["below_alpha_after_holm"]
+    ]
+
+
+def test_the_papers_d171_sentences_hold_for_the_committed_counts(payload: dict[str, Any]) -> None:
+    prose = re.sub(r"\s+", " ", _PAPER.read_text())
+    block = payload["holm_family_sensitivity"]
+    summary = block["summary"]
+    # "That verdict belongs to the family as much as to the data": it differs between families.
+    assert "That verdict belongs to the family as much as to the data" in prose
+    rejects = summary["n_families_in_which_the_quoted_manipulation_test_is_below_alpha"]
+    assert 0 < rejects < summary["n_families_with_a_correction"]
+    # "only N of the M tests are distinct"
+    assert block["n_distinct_tests"] < payload["summary"]["n_exact_tests"]
+    # "the family of all M is the largest", and the value D162 printed is the top of the range.
+    largest = max(block["families"].values(), key=lambda f: f["n_tests"])
+    assert largest is block["families"]["all_tests_both_tasks"]
+    d162 = payload["audit"]["summary"]["quoted_manipulation_test_holm_p"]
+    assert summary["quoted_manipulation_test_holm_p_max"] == d162
+    # The >=1 hand test is below the level in no family, so the sentence about it stands.
+    assert summary["n_families_in_which_the_quoted_hand_test_is_below_alpha"] == 0

@@ -210,3 +210,110 @@ def test_rounding_did_not_move_any_value_a_document_could_quote(fresh_payload: d
     assert len(a) == len(b) > 0
     for x, y in zip(a, b, strict=True):
         assert y == pytest.approx(x, rel=_ROUNDING_REL, abs=1e-300)
+
+
+# ── D171: an interval on each design effect ──────────────────────────────────────────────────
+
+_PAPER = _ROOT / "paper" / "vernier.tex"
+
+
+def test_linearised_deff_is_the_ratio_of_the_two_variances() -> None:
+    from fractions import Fraction
+
+    # Clusters of one frame each: the cluster variance is the iid one times G/(G-1).
+    singles = [(1, 1)] * 3 + [(0, 1)] * 5
+    assert cluster_posthoc.linearised_deff(singles) == Fraction(8, 7)
+    # Clusters that are constant and differ: by hand, p = 1/2, n = 8, residuals +-2.
+    blocks = [(4, 4), (0, 4)]
+    cluster_var = Fraction(2, 1) * (4 + 4) / 64
+    assert cluster_posthoc.linearised_deff(blocks) == cluster_var / (Fraction(1, 4) / 8)
+
+
+def test_jackknife_leave_one_out_values_are_the_estimator_on_the_other_clusters() -> None:
+    from fractions import Fraction
+
+    totals = [(3, 5), (0, 2), (7, 9), (1, 1), (2, 6), (4, 4), (0, 3)]
+    full, variance = cluster_posthoc.jackknife_deff(totals)
+    assert full == cluster_posthoc.linearised_deff(totals)
+    left_out = [cluster_posthoc.linearised_deff(totals[:i] + totals[i + 1 :]) for i in range(len(totals))]
+    mean = sum(left_out, Fraction(0)) / len(totals)
+    by_hand = Fraction(len(totals) - 1, len(totals)) * sum(((d - mean) ** 2 for d in left_out), Fraction(0))
+    assert variance == by_hand
+
+
+def test_design_effect_interval_block_is_derived_and_states_no_verdict() -> None:
+    payload = json.loads(_ARTIFACT.read_text())
+    block = payload["design_effect_interval"]
+    assert block["decision"] == "D171" and block["status"] == "post_hoc"
+    text = json.dumps(block).lower()
+    assert "h2" not in text and "holds" not in text and "true" not in text and "false" not in text
+    summary = block["summary"]
+    cells = [block["arms"][arm][task] for arm in block["arms"] for task in block["arms"][arm]]
+    assert summary["n_cells"] == len(cells) == 6
+    for arm in block["arms"]:
+        h2 = json.loads((_ROOT / "data" / f"h2_design_effect.{arm}.json").read_text())
+        assert block["threshold"] == h2["h2_threshold"]
+        for task, cell in block["arms"][arm].items():
+            worker, factory = cell["worker"], cell["factory"]
+            raw = payload["raw_corpus_clustering"][arm]
+            assert worker["n_clusters"] == raw["worker_clusters"]["n_clusters"]
+            assert factory["n_clusters"] == raw["factory_clusters"]["n_clusters"]
+            assert worker["deff_registered_statistic"] == pytest.approx(
+                h2["tasks"][task]["design_effect"], rel=_ROUNDING_REL
+            )
+            for level in (worker, factory):
+                half = (level["ci95"]["hi"] - level["ci95"]["lo"]) / 2
+                assert half == pytest.approx(cluster_posthoc._Z * level["jackknife_se"], rel=1e-8)
+                assert level["ci95"]["lo"] < level["deff_linearised"] < level["ci95"]["hi"]
+    workers, factories = [c["worker"] for c in cells], [c["factory"] for c in cells]
+    assert summary["n_worker_cells_with_interval_above_one"] == sum(w["ci95"]["lo"] > 1 for w in workers)
+    assert summary["n_worker_cells_with_interval_below_threshold"] == sum(
+        w["ci95"]["hi"] < block["threshold"] for w in workers
+    )
+    assert summary["n_factory_cells_with_interval_above_threshold"] == sum(
+        f["ci95"]["lo"] > block["threshold"] for f in factories
+    )
+    assert summary["n_cells_with_factory_interval_above_worker_interval"] == sum(
+        c["factory"]["ci95"]["lo"] > c["worker"]["ci95"]["hi"] for c in cells
+    )
+
+
+def test_linearised_deff_on_the_artifact_agrees_with_a_float_recomputation() -> None:
+    """One cell recomputed with numpy from the committed responses, not through the script's sums."""
+    import numpy as np
+
+    arm, task = "S10k-U", "hand_eq2"
+    by_id = {r["frame_id"]: r for r in json.loads((_ROOT / "data" / "membership" / f"{arm}.json").read_text())}
+    ys: list[float] = []
+    workers: list[str] = []
+    for line in (_ROOT / "data" / f"h2_design_effect.{arm}.{arm}.responses.jsonl").read_text().splitlines():
+        r = json.loads(line)
+        if r["status"] != "ok" or r["hands_visible"] is None or r["manipulation"] is None:
+            continue
+        ys.append(float(r["hands_visible"] == 2))
+        workers.append(str(by_id[r["frame_id"]]["worker_id"]))
+    y = np.asarray(ys)
+    _, inverse = np.unique(np.asarray(workers), return_inverse=True)
+    g = int(inverse.max()) + 1
+    n, p = y.shape[0], float(y.mean())
+    resid = np.bincount(inverse, weights=y - p, minlength=g)
+    deff = (g / (g - 1) * float((resid**2).sum()) / n**2) / (p * (1 - p) / n)
+    committed = json.loads(_ARTIFACT.read_text())["design_effect_interval"]["arms"][arm][task]["worker"]
+    assert committed["deff_linearised"] == pytest.approx(deff, rel=1e-9)
+    assert committed["n_clusters"] == g
+
+
+def test_the_papers_d171_design_effect_sentences_hold_for_the_committed_counts() -> None:
+    import re
+
+    prose = re.sub(r"\s+", " ", _PAPER.read_text())
+    summary = json.loads(_ARTIFACT.read_text())["design_effect_interval"]["summary"]
+    # "Both halves hold beyond the point estimates": every worker interval is above 1 and below 2.
+    assert "Both halves hold beyond the point estimates" in prose
+    assert summary["n_worker_cells_with_interval_above_one"] == summary["n_cells"]
+    assert summary["n_worker_cells_with_interval_below_threshold"] == summary["n_cells"]
+    assert json.loads(_ARTIFACT.read_text())["design_effect_interval"]["threshold"] == 2.0
+    # "With 85 clusters these are imprecise": not every factory interval clears 2 or the worker one.
+    assert "With 85 clusters these are imprecise" in prose
+    assert summary["n_factory_cells_with_interval_above_threshold"] < summary["n_cells"]
+    assert "are not drawn" in prose and "no interval on the design effect itself was computed" not in prose
