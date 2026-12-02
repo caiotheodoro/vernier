@@ -45,14 +45,14 @@ Held to the checkout, in part: what GitHub answered cannot be asked again offlin
 
 ## 3. The whole post-delete path, rehearsed
 
-Run at 2026-12-02T05:47:26Z on commit `dbeb7979babbca06f452d02d0136eefe4420d2e8` (work tree clean: yes), Python 3.11.18, by `scripts/history_waiver_followup.py rehearse-removal --validate`. A scratch bare repository stood for the remote, with 84 refs: every ref of the clone, and one more for the commit under test. A clone of it stood for the owner's. Deleted, on the scratch remote only: `hillclimb/w1/vernier-artifact-release`. The steps are the runbook's 3 to 5.
+Run at 2026-12-02T10:18:37Z on commit `722025ff6075674486ee836afb02409329ea0d49` (work tree clean: yes), Python 3.11.18, by `scripts/history_waiver_followup.py rehearse-removal --validate`. A scratch bare repository stood for the remote, with 99 refs: every ref of the clone, and one more for the commit under test. A clone of it stood for the owner's. Deleted, on the scratch remote only: `hillclimb/w1/vernier-artifact-release`. The steps are the runbook's 3 to 5.
 
 | Step | Expected | Observed | OK |
 |---|---|---|---|
 | apply-removal while the branch exists | exit 1, REFUSING, no file changed | `{"exit": 1, "changed": []}` | yes |
 | branch deleted on the scratch remote, scratch clone fetched with --prune | no ref of the clone reaches a waived blob | `[]` | yes |
 | apply-removal after the deletion | exit 0; exactly the seven files it names change | `{"exit": 0, "changed": ["docs/DECISIONS.md", "docs/HANDOFF.md", "docs/HISTORY-WAIVER-CLEANUP.json", "docs/HISTORY-WAIVER-CLEANUP.md", "docs/PRIVACY-CI.md", "docs/patches/history-waiver-removal.patch", "scripts/secret_scan.py"]}` | yes |
-| docs/DECISIONS.md | the text before is a prefix of the text after; one entry appended, numbered next | `{"appended": ["D162"]}` | yes |
+| docs/DECISIONS.md | the text before is a prefix of the text after; one entry appended, numbered next | `{"appended": ["D171"]}` | yes |
 | scripts/secret_scan.py and the cleanup report | the table is empty; the report gains post_delete and keeps the evidence taken before | `{"table_empty": true, "post_delete": true, "evidence_kept": true}` | yes |
 | the three files the patch covers | byte-identical to what docs/patches/history-waiver-removal.patch produces | `true` | yes |
 | scripts/secret_scan.py --history | exit 0, no WAIVED line | `{"exit": 0, "waived_lines": 0}` | yes |
@@ -61,7 +61,7 @@ Run at 2026-12-02T05:47:26Z on commit `dbeb7979babbca06f452d02d0136eefe4420d2e8`
 | make space-stats | exit 0 | `{"exit": 0, "also_changed": ["space/public/data/stats.json"]}` | yes |
 | scripts/snapshot_freshness.py after make space-stats | exit 1, naming space/public/data/stats.json alone: the new decision entry changes the Space's statistics, which both dated snapshots hash (D125) | `{"exit": 1, "files_named": ["space/public/data/stats.json"]}` | yes |
 | commit in the scratch clone | the tree is clean afterwards | `{"exit": 0, "clean": true}` | yes |
-| make -k validate on the committed tree the removal leaves | the only targets that fail are the two snapshot gates and the test suite, and the only test files with a failure are the four that hold the snapshots; no tracked file is written | `{"exit": 2, "pytest": ["10 failed, 1954 passed, 12 skipped"], "targets_failed": ["check-hf-publish", "check-release-metadata", "test"], "test_files_failed": ["tests/test_check_release_metadata.py", "tests/test_hf_dry_run.py", "tests/test_hf_publish.py", "tests/test_snapshot_freshness.py"], "also_changed": [], "log_sha256": "5a37d719061d7bd9a7bfa9a3b95573be72e22870af7b57c38e38ff3cded24dc6"}` | yes |
+| make -k validate on the committed tree the removal leaves | the only targets that fail are the two snapshot gates and the test suite, and the only test files with a failure are the four that hold the snapshots; no tracked file is written | `{"exit": 2, "pytest": ["10 failed, 2162 passed, 20 skipped"], "targets_failed": ["check-hf-publish", "check-release-metadata", "test"], "test_files_failed": ["tests/test_check_release_metadata.py", "tests/test_hf_dry_run.py", "tests/test_hf_publish.py", "tests/test_snapshot_freshness.py"], "also_changed": [], "log_sha256": "62742196e8591e1636d35d00fa22b99c1c19fa06498af65e3c83865e39ce6197"}` | yes |
 
 Every step as expected: yes.
 
