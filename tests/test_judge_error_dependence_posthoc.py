@@ -608,8 +608,13 @@ def test_the_papers_d178_sentences_hold_for_the_committed_counts(payload: dict[s
     assert "no exact test separates the model's positive rate on the gold frames" in prose
     assert gold["n_below_alpha_raw"] == 0 and gold["n_below_alpha_after_holm"] == 0
     assert "weak reassurance" in prose
-    # The jackknife intervals are called what they are (the ninth verifier's nonblocking 3).
-    assert "nominal 95\\% intervals (a normal approximation whose coverage we have not validated)" in prose
+    # The jackknife intervals are called what they are (the ninth verifier's nonblocking 3). D181 wrote
+    # "a normal approximation whose coverage we have not validated"; D182 then measured the coverage, and
+    # in the integrated paper its sentence replaces that parenthesis: the intervals are nominal and the
+    # paper says they do not hold their level.
+    assert "nominal 95\\% intervals that lie above 1" in prose
+    assert "coverage we have not validated" not in prose
+    assert "Those intervals do not hold their level in simulation" in prose
     assert "the same jackknife intervals" not in prose
     assert "deleting one factory at a time" in prose
 

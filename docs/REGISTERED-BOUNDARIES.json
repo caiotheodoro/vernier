@@ -181,6 +181,18 @@
       "sha256_locked": null
     },
     {
+      "decision": "D182",
+      "generator": "scripts/deff_jackknife_coverage_posthoc.py",
+      "kind": "post_hoc",
+      "lookalike_of_registered_record": false,
+      "note": null,
+      "path": "data/deff_jackknife_coverage_posthoc.json",
+      "self_label": {
+        "status": "post_hoc"
+      },
+      "sha256_locked": null
+    },
+    {
       "decision": "D113",
       "generator": "scripts/ppi_coverage_posthoc.py",
       "kind": "post_hoc",
@@ -2347,6 +2359,7 @@
     "data/cluster_posthoc.json",
     "data/coverage_accounting.json",
     "data/coverage_upstream_probe.json",
+    "data/deff_jackknife_coverage_posthoc.json",
     "data/dinov2_features_frozen.json",
     "data/e2_100k_eval.json",
     "data/eval_baseline_comparison.json",

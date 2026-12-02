@@ -308,8 +308,18 @@ def test_the_papers_d171_design_effect_sentences_hold_for_the_committed_counts()
 
     prose = re.sub(r"\s+", " ", _PAPER.read_text())
     summary = json.loads(_ARTIFACT.read_text())["design_effect_interval"]["summary"]
-    # "Both halves hold beyond the point estimates": every worker interval is above 1 and below 2.
-    assert "Both halves hold beyond the point estimates" in prose
+    # The counts the paper prints: every worker interval is above 1 and below 2. D182 withdrew the
+    # sentence that read them as settling both halves, because the intervals are below their level
+    # in simulation; the paper must say so for as long as the simulation does.
+    assert "Both halves hold beyond the point estimates" not in prose
+    assert "Those intervals do not hold their level in simulation" in prose
+    coverage = json.loads((_ARTIFACT.parent / "deff_jackknife_coverage_posthoc.json").read_text())["summary"]
+    worker = coverage["coverage"]["worker"]["normal"]
+    assert worker["coverage_min"] < coverage["nominal"] - 2 * coverage["monte_carlo_se_of_a_coverage_at_nominal"]
+    assert "not by all of them" in prose
+    alternatives = coverage["alternatives"]
+    assert alternatives["fewest_worker_cells_with_interval_below_threshold"] < summary["n_cells"]
+    assert alternatives["fewest_worker_cells_with_interval_above_one"] == summary["n_cells"]
     assert summary["n_worker_cells_with_interval_above_one"] == summary["n_cells"]
     assert summary["n_worker_cells_with_interval_below_threshold"] == summary["n_cells"]
     assert json.loads(_ARTIFACT.read_text())["design_effect_interval"]["threshold"] == 2.0

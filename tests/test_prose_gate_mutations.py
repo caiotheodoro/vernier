@@ -47,6 +47,7 @@ _NEEDED = (
     "data/ppi_coverage_posthoc.json",
     "data/rater_review_sensitivity_posthoc.json",
     "data/judge_error_dependence_posthoc.json",
+    "data/deff_jackknife_coverage_posthoc.json",
 )
 
 

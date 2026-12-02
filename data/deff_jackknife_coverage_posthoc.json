@@ -1,0 +1,4499 @@
+{
+  "status": "post_hoc",
+  "what": "simulated coverage of the normal delete-one-cluster jackknife interval on the linearised design effect (data/cluster_posthoc.json, design_effect_interval), in six populations per cell, with the same interval on the log scale, studentised and percentile alternatives for the observed data, and the paper's counts under each",
+  "assumes": "clusters a simple random sample of clusters; the judge's answers as given; in the parametric populations one intra-cluster correlation for every cluster and the observed cluster sizes held fixed; null populations are parametric only",
+  "reads": [
+    "data/cluster_posthoc.json",
+    "data/h2_design_effect.S10k-U.json",
+    "data/h2_design_effect.S10k-S.json",
+    "data/h2_design_effect.S10k-U.S10k-U.responses.jsonl",
+    "data/h2_design_effect.S10k-S.S10k-S.responses.jsonl",
+    "data/membership/S10k-U.json",
+    "data/membership/S10k-S.json"
+  ],
+  "replicates": 10000,
+  "seed": 20261202,
+  "seed_key": "[seed, draw, figure, level, population], each by position in this file's order",
+  "threshold": 2.0,
+  "populations": [
+    "binomial_deff_one",
+    "beta_binomial_observed",
+    "beta_binomial_threshold",
+    "all_or_nothing_observed",
+    "all_or_nothing_threshold",
+    "cluster_bootstrap"
+  ],
+  "arms": {
+    "S10k-U": {
+      "hand_ge1": {
+        "worker": {
+          "n_clusters": 1966,
+          "n_frames": 9989,
+          "largest_cluster": 90,
+          "kish_factor": 9.265492041,
+          "pooled_rate": 0.9489438382,
+          "deff_linearised": 1.255464525,
+          "jackknife_se": 0.07125359981,
+          "largest_cluster_share": 0.0451127615,
+          "populations": {
+            "binomial_deff_one": {
+              "truth": 1.0,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 0.9999391528,
+              "sd_deff": 0.04052680225,
+              "mean_jackknife_se": 0.03984317655,
+              "mean_se_over_sd": 0.9831315165,
+              "normal": {
+                "n_covered": 9423,
+                "n_interval_wholly_above_truth": 105,
+                "n_interval_wholly_below_truth": 472,
+                "coverage": 0.9423,
+                "rate_interval_wholly_above_truth": 0.0105,
+                "rate_interval_wholly_below_truth": 0.0472
+              },
+              "log": {
+                "n_covered": 9436,
+                "n_interval_wholly_above_truth": 133,
+                "n_interval_wholly_below_truth": 431,
+                "coverage": 0.9436,
+                "rate_interval_wholly_above_truth": 0.0133,
+                "rate_interval_wholly_below_truth": 0.0431
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -3.080233382,
+                "q0.025": -2.330720659,
+                "q0.05": -1.93378181,
+                "q0.5": -0.04264834795,
+                "q0.95": 1.439831161,
+                "q0.975": 1.69014057,
+                "q0.995": 2.148692836
+              },
+              "deff_quantiles": {
+                "q0.025": 0.9254056743,
+                "q0.975": 1.083818078
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.9898,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.0607,
+                "median_largest_cluster_share": 0.02386253028
+              }
+            },
+            "beta_binomial_observed": {
+              "truth": 1.255464525,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.252483604,
+              "sd_deff": 0.101458805,
+              "mean_jackknife_se": 0.08391873273,
+              "mean_se_over_sd": 0.8271212411,
+              "normal": {
+                "n_covered": 8914,
+                "n_interval_wholly_above_truth": 11,
+                "n_interval_wholly_below_truth": 1075,
+                "coverage": 0.8914,
+                "rate_interval_wholly_above_truth": 0.0011,
+                "rate_interval_wholly_below_truth": 0.1075
+              },
+              "log": {
+                "n_covered": 8998,
+                "n_interval_wholly_above_truth": 26,
+                "n_interval_wholly_below_truth": 976,
+                "coverage": 0.8998,
+                "rate_interval_wholly_above_truth": 0.0026,
+                "rate_interval_wholly_below_truth": 0.0976
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -4.194345811,
+                "q0.025": -3.066226836,
+                "q0.05": -2.598922513,
+                "q0.5": -0.2842233192,
+                "q0.95": 1.132041116,
+                "q0.975": 1.305440488,
+                "q0.995": 1.705657442
+              },
+              "deff_quantiles": {
+                "q0.025": 1.113618198,
+                "q0.975": 1.50186361
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.6033,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.3987,
+                "median_largest_cluster_share": 0.03765800343
+              },
+              "intra_cluster_correlation": 0.03090735847
+            },
+            "beta_binomial_threshold": {
+              "truth": 2.0,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.987523433,
+              "sd_deff": 0.403642572,
+              "mean_jackknife_se": 0.2581238234,
+              "mean_se_over_sd": 0.639486123,
+              "normal": {
+                "n_covered": 7560,
+                "n_interval_wholly_above_truth": 1,
+                "n_interval_wholly_below_truth": 2439,
+                "coverage": 0.756,
+                "rate_interval_wholly_above_truth": 0.0001,
+                "rate_interval_wholly_below_truth": 0.2439
+              },
+              "log": {
+                "n_covered": 7770,
+                "n_interval_wholly_above_truth": 20,
+                "n_interval_wholly_below_truth": 2210,
+                "coverage": 0.777,
+                "rate_interval_wholly_above_truth": 0.002,
+                "rate_interval_wholly_below_truth": 0.221
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -5.971115784,
+                "q0.025": -4.497780733,
+                "q0.05": -3.814955101,
+                "q0.5": -0.7409793473,
+                "q0.95": 0.9371936028,
+                "q0.975": 1.077935694,
+                "q0.995": 1.385763849
+              },
+              "deff_quantiles": {
+                "q0.025": 1.607762258,
+                "q0.975": 3.048849039
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.002,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.7609,
+                "median_largest_cluster_share": 0.06912274144
+              },
+              "intra_cluster_correlation": 0.1209849329
+            },
+            "all_or_nothing_observed": {
+              "truth": 1.255464525,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.239948741,
+              "sd_deff": 0.6660416739,
+              "mean_jackknife_se": 0.1905141014,
+              "mean_se_over_sd": 0.2860393109,
+              "normal": {
+                "n_covered": 6186,
+                "n_interval_wholly_above_truth": 2,
+                "n_interval_wholly_below_truth": 3812,
+                "coverage": 0.6186,
+                "rate_interval_wholly_above_truth": 0.0002,
+                "rate_interval_wholly_below_truth": 0.3812
+              },
+              "log": {
+                "n_covered": 6287,
+                "n_interval_wholly_above_truth": 53,
+                "n_interval_wholly_below_truth": 3660,
+                "coverage": 0.6287,
+                "rate_interval_wholly_above_truth": 0.0053,
+                "rate_interval_wholly_below_truth": 0.366
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -9.415555825,
+                "q0.025": -7.768292836,
+                "q0.05": -6.956628705,
+                "q0.5": -1.098910235,
+                "q0.95": 0.8796129634,
+                "q0.975": 1.006041213,
+                "q0.995": 1.297566869
+              },
+              "deff_quantiles": {
+                "q0.025": 0.9726860983,
+                "q0.975": 1.786082476
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.3533,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.7229,
+                "median_largest_cluster_share": 0.08272032914
+              },
+              "intra_cluster_correlation": 0.03090735847
+            },
+            "all_or_nothing_threshold": {
+              "truth": 2.0,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.961607211,
+              "sd_deff": 1.34171435,
+              "mean_jackknife_se": 0.5256068637,
+              "mean_se_over_sd": 0.391742746,
+              "normal": {
+                "n_covered": 6631,
+                "n_interval_wholly_above_truth": 1,
+                "n_interval_wholly_below_truth": 3368,
+                "coverage": 0.6631,
+                "rate_interval_wholly_above_truth": 0.0001,
+                "rate_interval_wholly_below_truth": 0.3368
+              },
+              "log": {
+                "n_covered": 6995,
+                "n_interval_wholly_above_truth": 92,
+                "n_interval_wholly_below_truth": 2913,
+                "coverage": 0.6995,
+                "rate_interval_wholly_above_truth": 0.0092,
+                "rate_interval_wholly_below_truth": 0.2913
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -13.10315131,
+                "q0.025": -7.860605443,
+                "q0.05": -6.081554486,
+                "q0.5": -1.189953173,
+                "q0.95": 0.8992251305,
+                "q0.975": 0.9827185991,
+                "q0.995": 1.308636405
+              },
+              "deff_quantiles": {
+                "q0.025": 1.212825434,
+                "q0.975": 5.204145232
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.0071,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.9905,
+                "median_largest_cluster_share": 0.1265031714
+              },
+              "intra_cluster_correlation": 0.1209849329
+            },
+            "cluster_bootstrap": {
+              "truth": 1.254825937,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.252437844,
+              "sd_deff": 0.06975187811,
+              "mean_jackknife_se": 0.06954687326,
+              "mean_se_over_sd": 0.9970609415,
+              "normal": {
+                "n_covered": 9287,
+                "n_interval_wholly_above_truth": 95,
+                "n_interval_wholly_below_truth": 618,
+                "coverage": 0.9287,
+                "rate_interval_wholly_above_truth": 0.0095,
+                "rate_interval_wholly_below_truth": 0.0618
+              },
+              "log": {
+                "n_covered": 9331,
+                "n_interval_wholly_above_truth": 135,
+                "n_interval_wholly_below_truth": 534,
+                "coverage": 0.9331,
+                "rate_interval_wholly_above_truth": 0.0135,
+                "rate_interval_wholly_below_truth": 0.0534
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -3.623900559,
+                "q0.025": -2.549140028,
+                "q0.05": -2.106753223,
+                "q0.5": -0.08865316317,
+                "q0.95": 1.385715254,
+                "q0.975": 1.632097512,
+                "q0.995": 2.105416175
+              },
+              "deff_quantiles": {
+                "q0.025": 1.123873311,
+                "q0.975": 1.397497235
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.565,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.2583,
+                "median_largest_cluster_share": 0.04135429935
+              }
+            }
+          },
+          "observed_intervals": {
+            "normal": {
+              "lo": 1.115810036,
+              "hi": 1.395119015
+            },
+            "log": {
+              "lo": 1.123297257,
+              "hi": 1.403182608
+            },
+            "studentised_beta_binomial_observed": {
+              "lo": 1.162447191,
+              "hi": 1.473944225
+            },
+            "studentised_all_or_nothing_observed": {
+              "lo": 1.183780467,
+              "hi": 1.808983354
+            },
+            "studentised_cluster_bootstrap": {
+              "lo": 1.139171702,
+              "hi": 1.437099929
+            },
+            "studentised_widest": {
+              "lo": 1.139171702,
+              "hi": 1.808983354
+            },
+            "bootstrap_percentile": {
+              "lo": 1.123873311,
+              "hi": 1.397497235
+            }
+          },
+          "nulls": {
+            "deff_one": {
+              "null_value": 1.0,
+              "observed_studentised_distance": 3.585285882,
+              "populations": {
+                "binomial_deff_one": {
+                  "n_replicates_with_studentised_distance_at_least_observed": 0,
+                  "n_replicates_with_studentised_distance_at_most_observed": 10000,
+                  "p_at_least_observed": 9.9990001e-05,
+                  "p_at_most_observed": 1.0
+                }
+              },
+              "largest_p_at_least_observed": 9.9990001e-05,
+              "largest_p_at_most_observed": 1.0
+            },
+            "deff_threshold": {
+              "null_value": 2.0,
+              "observed_studentised_distance": -10.44909277,
+              "populations": {
+                "beta_binomial_threshold": {
+                  "n_replicates_with_studentised_distance_at_least_observed": 10000,
+                  "n_replicates_with_studentised_distance_at_most_observed": 0,
+                  "p_at_least_observed": 1.0,
+                  "p_at_most_observed": 9.9990001e-05
+                },
+                "all_or_nothing_threshold": {
+                  "n_replicates_with_studentised_distance_at_least_observed": 9893,
+                  "n_replicates_with_studentised_distance_at_most_observed": 107,
+                  "p_at_least_observed": 0.9893010699,
+                  "p_at_most_observed": 0.01079892011
+                }
+              },
+              "largest_p_at_least_observed": 1.0,
+              "largest_p_at_most_observed": 0.01079892011
+            }
+          }
+        },
+        "factory": {
+          "n_clusters": 85,
+          "n_frames": 9989,
+          "largest_cluster": 608,
+          "kish_factor": 257.9484433,
+          "pooled_rate": 0.9489438382,
+          "deff_linearised": 2.399865555,
+          "jackknife_se": 0.3905330736,
+          "largest_cluster_share": 0.1147646805,
+          "populations": {
+            "binomial_deff_one": {
+              "truth": 1.0,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 0.98447861,
+              "sd_deff": 0.220144927,
+              "mean_jackknife_se": 0.213303825,
+              "mean_se_over_sd": 0.9689245528,
+              "normal": {
+                "n_covered": 8916,
+                "n_interval_wholly_above_truth": 27,
+                "n_interval_wholly_below_truth": 1057,
+                "coverage": 0.8916,
+                "rate_interval_wholly_above_truth": 0.0027,
+                "rate_interval_wholly_below_truth": 0.1057
+              },
+              "log": {
+                "n_covered": 9172,
+                "n_interval_wholly_above_truth": 126,
+                "n_interval_wholly_below_truth": 702,
+                "coverage": 0.9172,
+                "rate_interval_wholly_above_truth": 0.0126,
+                "rate_interval_wholly_below_truth": 0.0702
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -4.843017148,
+                "q0.025": -3.311933009,
+                "q0.05": -2.667615898,
+                "q0.5": -0.1848899402,
+                "q0.95": 1.214577751,
+                "q0.975": 1.40952706,
+                "q0.995": 1.812687243
+              },
+              "deff_quantiles": {
+                "q0.025": 0.6203873188,
+                "q0.975": 1.479112467
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.9626,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.781,
+                "median_largest_cluster_share": 0.1497247938
+              }
+            },
+            "beta_binomial_observed": {
+              "truth": 2.399865555,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 2.317274057,
+              "sd_deff": 0.7478554567,
+              "mean_jackknife_se": 0.6632404817,
+              "mean_se_over_sd": 0.8868565118,
+              "normal": {
+                "n_covered": 8253,
+                "n_interval_wholly_above_truth": 8,
+                "n_interval_wholly_below_truth": 1739,
+                "coverage": 0.8253,
+                "rate_interval_wholly_above_truth": 0.0008,
+                "rate_interval_wholly_below_truth": 0.1739
+              },
+              "log": {
+                "n_covered": 8706,
+                "n_interval_wholly_above_truth": 79,
+                "n_interval_wholly_below_truth": 1215,
+                "coverage": 0.8706,
+                "rate_interval_wholly_above_truth": 0.0079,
+                "rate_interval_wholly_below_truth": 0.1215
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -6.674114615,
+                "q0.025": -4.606100625,
+                "q0.05": -3.630520147,
+                "q0.5": -0.3689274557,
+                "q0.95": 1.051446236,
+                "q0.975": 1.264758221,
+                "q0.995": 1.580146789
+              },
+              "deff_quantiles": {
+                "q0.025": 1.248091489,
+                "q0.975": 4.134545972
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.2361,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.9533,
+                "median_largest_cluster_share": 0.2115666386
+              },
+              "intra_cluster_correlation": 0.005448040614
+            },
+            "beta_binomial_threshold": {
+              "truth": 2.0,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.942052961,
+              "sd_deff": 0.5816760557,
+              "mean_jackknife_se": 0.5281482258,
+              "mean_se_over_sd": 0.907976563,
+              "normal": {
+                "n_covered": 8379,
+                "n_interval_wholly_above_truth": 11,
+                "n_interval_wholly_below_truth": 1610,
+                "coverage": 0.8379,
+                "rate_interval_wholly_above_truth": 0.0011,
+                "rate_interval_wholly_below_truth": 0.161
+              },
+              "log": {
+                "n_covered": 8772,
+                "n_interval_wholly_above_truth": 88,
+                "n_interval_wholly_below_truth": 1140,
+                "coverage": 0.8772,
+                "rate_interval_wholly_above_truth": 0.0088,
+                "rate_interval_wholly_below_truth": 0.114
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -6.289996727,
+                "q0.025": -4.330856438,
+                "q0.05": -3.550191064,
+                "q0.5": -0.3147601998,
+                "q0.95": 1.079185636,
+                "q0.975": 1.277130183,
+                "q0.995": 1.664543843
+              },
+              "deff_quantiles": {
+                "q0.025": 1.07504445,
+                "q0.975": 3.310218394
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.3819,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.9354,
+                "median_largest_cluster_share": 0.2024115686
+              },
+              "intra_cluster_correlation": 0.003891831323
+            },
+            "all_or_nothing_observed": {
+              "truth": 2.399865555,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 2.008635595,
+              "sd_deff": 12.08031426,
+              "mean_jackknife_se": 1.198380413,
+              "mean_se_over_sd": 0.0992010959,
+              "normal": {
+                "n_covered": 824,
+                "n_interval_wholly_above_truth": 0,
+                "n_interval_wholly_below_truth": 9176,
+                "coverage": 0.0824,
+                "rate_interval_wholly_above_truth": 0.0,
+                "rate_interval_wholly_below_truth": 0.9176
+              },
+              "log": {
+                "n_covered": 1041,
+                "n_interval_wholly_above_truth": 105,
+                "n_interval_wholly_below_truth": 8854,
+                "coverage": 0.1041,
+                "rate_interval_wholly_above_truth": 0.0105,
+                "rate_interval_wholly_below_truth": 0.8854
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -19.64811457,
+                "q0.025": -15.58586855,
+                "q0.05": -13.76517716,
+                "q0.5": -6.54858812,
+                "q0.95": -0.6501718501,
+                "q0.975": 0.1953672536,
+                "q0.995": 0.9788376195
+              },
+              "deff_quantiles": {
+                "q0.025": 0.6334581474,
+                "q0.975": 2.741389135
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.8857,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.8106,
+                "median_largest_cluster_share": 0.1586132492
+              },
+              "intra_cluster_correlation": 0.005448040614
+            },
+            "all_or_nothing_threshold": {
+              "truth": 2.0,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.618416374,
+              "sd_deff": 8.775802238,
+              "mean_jackknife_se": 0.8255373495,
+              "mean_se_over_sd": 0.09406973028,
+              "normal": {
+                "n_covered": 1212,
+                "n_interval_wholly_above_truth": 0,
+                "n_interval_wholly_below_truth": 8788,
+                "coverage": 0.1212,
+                "rate_interval_wholly_above_truth": 0.0,
+                "rate_interval_wholly_below_truth": 0.8788
+              },
+              "log": {
+                "n_covered": 1721,
+                "n_interval_wholly_above_truth": 84,
+                "n_interval_wholly_below_truth": 8195,
+                "coverage": 0.1721,
+                "rate_interval_wholly_above_truth": 0.0084,
+                "rate_interval_wholly_below_truth": 0.8195
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -14.95236805,
+                "q0.025": -11.95958096,
+                "q0.05": -10.4832515,
+                "q0.5": -4.800266489,
+                "q0.95": -0.8023670831,
+                "q0.975": 0.2681589774,
+                "q0.995": 0.9666794123
+              },
+              "deff_quantiles": {
+                "q0.025": 0.631968488,
+                "q0.975": 2.387226826
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.9105,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.806,
+                "median_largest_cluster_share": 0.1569702135
+              },
+              "intra_cluster_correlation": 0.003891831323
+            },
+            "cluster_bootstrap": {
+              "truth": 2.371631842,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 2.339767672,
+              "sd_deff": 0.386172979,
+              "mean_jackknife_se": 0.3982918828,
+              "mean_se_over_sd": 1.03138206,
+              "normal": {
+                "n_covered": 9306,
+                "n_interval_wholly_above_truth": 49,
+                "n_interval_wholly_below_truth": 645,
+                "coverage": 0.9306,
+                "rate_interval_wholly_above_truth": 0.0049,
+                "rate_interval_wholly_below_truth": 0.0645
+              },
+              "log": {
+                "n_covered": 9456,
+                "n_interval_wholly_above_truth": 144,
+                "n_interval_wholly_below_truth": 400,
+                "coverage": 0.9456,
+                "rate_interval_wholly_above_truth": 0.0144,
+                "rate_interval_wholly_below_truth": 0.04
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -4.064564235,
+                "q0.025": -2.725796085,
+                "q0.05": -2.144082006,
+                "q0.5": -0.1181265508,
+                "q0.95": 1.286001034,
+                "q0.975": 1.534993125,
+                "q0.995": 1.953482572
+              },
+              "deff_quantiles": {
+                "q0.025": 1.629912877,
+                "q0.975": 3.134266211
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.4972,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.4294,
+                "median_largest_cluster_share": 0.1104885246
+              }
+            }
+          },
+          "observed_intervals": {
+            "normal": {
+              "lo": 1.634434796,
+              "hi": 3.165296314
+            },
+            "log": {
+              "lo": 1.744495439,
+              "hi": 3.301444391
+            },
+            "studentised_beta_binomial_observed": {
+              "lo": 1.905935639,
+              "hi": 4.198700189
+            },
+            "studentised_all_or_nothing_observed": {
+              "lo": 2.323568181,
+              "hi": 8.486662705
+            },
+            "studentised_cluster_bootstrap": {
+              "lo": 1.800399972,
+              "hi": 3.464379078
+            },
+            "studentised_widest": {
+              "lo": 1.800399972,
+              "hi": 8.486662705
+            },
+            "bootstrap_percentile": {
+              "lo": 1.629912877,
+              "hi": 3.134266211
+            }
+          },
+          "nulls": {
+            "deff_one": {
+              "null_value": 1.0,
+              "observed_studentised_distance": 3.584499366,
+              "populations": {
+                "binomial_deff_one": {
+                  "n_replicates_with_studentised_distance_at_least_observed": 0,
+                  "n_replicates_with_studentised_distance_at_most_observed": 10000,
+                  "p_at_least_observed": 9.9990001e-05,
+                  "p_at_most_observed": 1.0
+                }
+              },
+              "largest_p_at_least_observed": 9.9990001e-05,
+              "largest_p_at_most_observed": 1.0
+            },
+            "deff_threshold": {
+              "null_value": 2.0,
+              "observed_studentised_distance": 1.023896775,
+              "populations": {
+                "beta_binomial_threshold": {
+                  "n_replicates_with_studentised_distance_at_least_observed": 599,
+                  "n_replicates_with_studentised_distance_at_most_observed": 9401,
+                  "p_at_least_observed": 0.0599940006,
+                  "p_at_most_observed": 0.9401059894
+                },
+                "all_or_nothing_threshold": {
+                  "n_replicates_with_studentised_distance_at_least_observed": 1,
+                  "n_replicates_with_studentised_distance_at_most_observed": 9999,
+                  "p_at_least_observed": 0.000199980002,
+                  "p_at_most_observed": 0.99990001
+                }
+              },
+              "largest_p_at_least_observed": 0.0599940006,
+              "largest_p_at_most_observed": 0.99990001
+            }
+          }
+        }
+      },
+      "hand_eq2": {
+        "worker": {
+          "n_clusters": 1966,
+          "n_frames": 9989,
+          "largest_cluster": 90,
+          "kish_factor": 9.265492041,
+          "pooled_rate": 0.8079887877,
+          "deff_linearised": 1.612109474,
+          "jackknife_se": 0.07905353355,
+          "largest_cluster_share": 0.02798547113,
+          "populations": {
+            "binomial_deff_one": {
+              "truth": 1.0,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 0.9997616315,
+              "sd_deff": 0.04008000926,
+              "mean_jackknife_se": 0.03995991912,
+              "mean_se_over_sd": 0.9970037397,
+              "normal": {
+                "n_covered": 9487,
+                "n_interval_wholly_above_truth": 119,
+                "n_interval_wholly_below_truth": 394,
+                "coverage": 0.9487,
+                "rate_interval_wholly_above_truth": 0.0119,
+                "rate_interval_wholly_below_truth": 0.0394
+              },
+              "log": {
+                "n_covered": 9503,
+                "n_interval_wholly_above_truth": 158,
+                "n_interval_wholly_below_truth": 339,
+                "coverage": 0.9503,
+                "rate_interval_wholly_above_truth": 0.0158,
+                "rate_interval_wholly_below_truth": 0.0339
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -2.889502147,
+                "q0.025": -2.178368777,
+                "q0.05": -1.840294601,
+                "q0.5": -0.05006837774,
+                "q0.95": 1.49146009,
+                "q0.975": 1.737418149,
+                "q0.995": 2.236280401
+              },
+              "deff_quantiles": {
+                "q0.025": 0.9257501215,
+                "q0.975": 1.082605899
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.9957,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.1737,
+                "median_largest_cluster_share": 0.01739187795
+              }
+            },
+            "beta_binomial_observed": {
+              "truth": 1.612109474,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.610518987,
+              "sd_deff": 0.1510679568,
+              "mean_jackknife_se": 0.1336042047,
+              "mean_se_over_sd": 0.8843980387,
+              "normal": {
+                "n_covered": 8748,
+                "n_interval_wholly_above_truth": 3,
+                "n_interval_wholly_below_truth": 1249,
+                "coverage": 0.8748,
+                "rate_interval_wholly_above_truth": 0.0003,
+                "rate_interval_wholly_below_truth": 0.1249
+              },
+              "log": {
+                "n_covered": 8846,
+                "n_interval_wholly_above_truth": 11,
+                "n_interval_wholly_below_truth": 1143,
+                "coverage": 0.8846,
+                "rate_interval_wholly_above_truth": 0.0011,
+                "rate_interval_wholly_below_truth": 0.1143
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -4.452255784,
+                "q0.025": -3.389612823,
+                "q0.05": -2.842585446,
+                "q0.5": -0.2700860898,
+                "q0.95": 1.039042226,
+                "q0.975": 1.187144905,
+                "q0.995": 1.512969618
+              },
+              "deff_quantiles": {
+                "q0.025": 1.403079577,
+                "q0.975": 1.988727051
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.2479,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.8304,
+                "median_largest_cluster_share": 0.05083893504
+              },
+              "intra_cluster_correlation": 0.07405602359
+            },
+            "beta_binomial_threshold": {
+              "truth": 2.0,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.990668545,
+              "sd_deff": 0.2251617805,
+              "mean_jackknife_se": 0.1951803924,
+              "mean_se_over_sd": 0.8668451278,
+              "normal": {
+                "n_covered": 8518,
+                "n_interval_wholly_above_truth": 1,
+                "n_interval_wholly_below_truth": 1481,
+                "coverage": 0.8518,
+                "rate_interval_wholly_above_truth": 0.0001,
+                "rate_interval_wholly_below_truth": 0.1481
+              },
+              "log": {
+                "n_covered": 8654,
+                "n_interval_wholly_above_truth": 5,
+                "n_interval_wholly_below_truth": 1341,
+                "coverage": 0.8654,
+                "rate_interval_wholly_above_truth": 0.0005,
+                "rate_interval_wholly_below_truth": 0.1341
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -5.014094157,
+                "q0.025": -3.736445865,
+                "q0.05": -3.097149832,
+                "q0.5": -0.3544304971,
+                "q0.95": 0.9490124928,
+                "q0.975": 1.101684867,
+                "q0.995": 1.396740744
+              },
+              "deff_quantiles": {
+                "q0.025": 1.698675426,
+                "q0.975": 2.570763002
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.0369,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.8949,
+                "median_largest_cluster_share": 0.06042999469
+              },
+              "intra_cluster_correlation": 0.1209849329
+            },
+            "all_or_nothing_observed": {
+              "truth": 1.612109474,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.60253013,
+              "sd_deff": 0.5088657445,
+              "mean_jackknife_se": 0.2523631536,
+              "mean_se_over_sd": 0.4959326823,
+              "normal": {
+                "n_covered": 6756,
+                "n_interval_wholly_above_truth": 1,
+                "n_interval_wholly_below_truth": 3243,
+                "coverage": 0.6756,
+                "rate_interval_wholly_above_truth": 0.0001,
+                "rate_interval_wholly_below_truth": 0.3243
+              },
+              "log": {
+                "n_covered": 7031,
+                "n_interval_wholly_above_truth": 18,
+                "n_interval_wholly_below_truth": 2951,
+                "coverage": 0.7031,
+                "rate_interval_wholly_above_truth": 0.0018,
+                "rate_interval_wholly_below_truth": 0.2951
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -6.80389488,
+                "q0.025": -5.166580344,
+                "q0.05": -4.476458788,
+                "q0.5": -1.136540913,
+                "q0.95": 0.922949287,
+                "q0.975": 1.017102931,
+                "q0.995": 1.279235376
+              },
+              "deff_quantiles": {
+                "q0.025": 1.238403734,
+                "q0.975": 3.232208635
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.0771,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.9584,
+                "median_largest_cluster_share": 0.05081916099
+              },
+              "intra_cluster_correlation": 0.07405602359
+            },
+            "all_or_nothing_threshold": {
+              "truth": 2.0,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.991470932,
+              "sd_deff": 0.6440015839,
+              "mean_jackknife_se": 0.3586078958,
+              "mean_se_over_sd": 0.5568431891,
+              "normal": {
+                "n_covered": 6487,
+                "n_interval_wholly_above_truth": 0,
+                "n_interval_wholly_below_truth": 3513,
+                "coverage": 0.6487,
+                "rate_interval_wholly_above_truth": 0.0,
+                "rate_interval_wholly_below_truth": 0.3513
+              },
+              "log": {
+                "n_covered": 6775,
+                "n_interval_wholly_above_truth": 25,
+                "n_interval_wholly_below_truth": 3200,
+                "coverage": 0.6775,
+                "rate_interval_wholly_above_truth": 0.0025,
+                "rate_interval_wholly_below_truth": 0.32
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -6.791659595,
+                "q0.025": -5.204909466,
+                "q0.05": -4.479228187,
+                "q0.5": -1.194969511,
+                "q0.95": 0.9227640712,
+                "q0.975": 1.028534189,
+                "q0.995": 1.296809628
+              },
+              "deff_quantiles": {
+                "q0.025": 1.479521998,
+                "q0.975": 4.093407132
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.002,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.9764,
+                "median_largest_cluster_share": 0.05989928069
+              },
+              "intra_cluster_correlation": 0.1209849329
+            },
+            "cluster_bootstrap": {
+              "truth": 1.611289479,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.609283456,
+              "sd_deff": 0.07790433456,
+              "mean_jackknife_se": 0.07805511206,
+              "mean_se_over_sd": 1.001935419,
+              "normal": {
+                "n_covered": 9427,
+                "n_interval_wholly_above_truth": 141,
+                "n_interval_wholly_below_truth": 432,
+                "coverage": 0.9427,
+                "rate_interval_wholly_above_truth": 0.0141,
+                "rate_interval_wholly_below_truth": 0.0432
+              },
+              "log": {
+                "n_covered": 9459,
+                "n_interval_wholly_above_truth": 171,
+                "n_interval_wholly_below_truth": 370,
+                "coverage": 0.9459,
+                "rate_interval_wholly_above_truth": 0.0171,
+                "rate_interval_wholly_below_truth": 0.037
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -3.019246707,
+                "q0.025": -2.253177467,
+                "q0.05": -1.853456514,
+                "q0.5": -0.04762929801,
+                "q0.95": 1.495326246,
+                "q0.975": 1.768748837,
+                "q0.995": 2.273420017
+              },
+              "deff_quantiles": {
+                "q0.025": 1.463179103,
+                "q0.975": 1.767839456
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.5459,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.2727,
+                "median_largest_cluster_share": 0.02537482451
+              }
+            }
+          },
+          "observed_intervals": {
+            "normal": {
+              "lo": 1.457167395,
+              "hi": 1.767051552
+            },
+            "log": {
+              "lo": 1.464380324,
+              "hi": 1.774741789
+            },
+            "studentised_beta_binomial_observed": {
+              "lo": 1.518261474,
+              "hi": 1.880070345
+            },
+            "studentised_all_or_nothing_observed": {
+              "lo": 1.531703893,
+              "hi": 2.020545906
+            },
+            "studentised_cluster_bootstrap": {
+              "lo": 1.472283628,
+              "hi": 1.790231114
+            },
+            "studentised_widest": {
+              "lo": 1.472283628,
+              "hi": 2.020545906
+            },
+            "bootstrap_percentile": {
+              "lo": 1.463179103,
+              "hi": 1.767839456
+            }
+          },
+          "nulls": {
+            "deff_one": {
+              "null_value": 1.0,
+              "observed_studentised_distance": 7.742974237,
+              "populations": {
+                "binomial_deff_one": {
+                  "n_replicates_with_studentised_distance_at_least_observed": 0,
+                  "n_replicates_with_studentised_distance_at_most_observed": 10000,
+                  "p_at_least_observed": 9.9990001e-05,
+                  "p_at_most_observed": 1.0
+                }
+              },
+              "largest_p_at_least_observed": 9.9990001e-05,
+              "largest_p_at_most_observed": 1.0
+            },
+            "deff_threshold": {
+              "null_value": 2.0,
+              "observed_studentised_distance": -4.9066817,
+              "populations": {
+                "beta_binomial_threshold": {
+                  "n_replicates_with_studentised_distance_at_least_observed": 9944,
+                  "n_replicates_with_studentised_distance_at_most_observed": 56,
+                  "p_at_least_observed": 0.9944005599,
+                  "p_at_most_observed": 0.005699430057
+                },
+                "all_or_nothing_threshold": {
+                  "n_replicates_with_studentised_distance_at_least_observed": 9667,
+                  "n_replicates_with_studentised_distance_at_most_observed": 333,
+                  "p_at_least_observed": 0.9667033297,
+                  "p_at_most_observed": 0.03339666033
+                }
+              },
+              "largest_p_at_least_observed": 0.9944005599,
+              "largest_p_at_most_observed": 0.03339666033
+            }
+          }
+        },
+        "factory": {
+          "n_clusters": 85,
+          "n_frames": 9989,
+          "largest_cluster": 608,
+          "kish_factor": 257.9484433,
+          "pooled_rate": 0.8079887877,
+          "deff_linearised": 5.663392675,
+          "jackknife_se": 1.033330004,
+          "largest_cluster_share": 0.1562519648,
+          "populations": {
+            "binomial_deff_one": {
+              "truth": 1.0,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 0.9820436806,
+              "sd_deff": 0.2208339095,
+              "mean_jackknife_se": 0.2140547771,
+              "mean_se_over_sd": 0.9693021218,
+              "normal": {
+                "n_covered": 8917,
+                "n_interval_wholly_above_truth": 32,
+                "n_interval_wholly_below_truth": 1051,
+                "coverage": 0.8917,
+                "rate_interval_wholly_above_truth": 0.0032,
+                "rate_interval_wholly_below_truth": 0.1051
+              },
+              "log": {
+                "n_covered": 9157,
+                "n_interval_wholly_above_truth": 116,
+                "n_interval_wholly_below_truth": 727,
+                "coverage": 0.9157,
+                "rate_interval_wholly_above_truth": 0.0116,
+                "rate_interval_wholly_below_truth": 0.0727
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -4.448710643,
+                "q0.025": -3.309925429,
+                "q0.05": -2.705415846,
+                "q0.5": -0.2017985839,
+                "q0.95": 1.201641729,
+                "q0.975": 1.416325198,
+                "q0.995": 1.81668508
+              },
+              "deff_quantiles": {
+                "q0.025": 0.61821033,
+                "q0.975": 1.478638462
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.9999,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.4501,
+                "median_largest_cluster_share": 0.1491709577
+              }
+            },
+            "beta_binomial_observed": {
+              "truth": 5.663392675,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 5.435964587,
+              "sd_deff": 1.85635597,
+              "mean_jackknife_se": 1.706957072,
+              "mean_se_over_sd": 0.9195203397,
+              "normal": {
+                "n_covered": 8222,
+                "n_interval_wholly_above_truth": 5,
+                "n_interval_wholly_below_truth": 1773,
+                "coverage": 0.8222,
+                "rate_interval_wholly_above_truth": 0.0005,
+                "rate_interval_wholly_below_truth": 0.1773
+              },
+              "log": {
+                "n_covered": 8666,
+                "n_interval_wholly_above_truth": 60,
+                "n_interval_wholly_below_truth": 1274,
+                "coverage": 0.8666,
+                "rate_interval_wholly_above_truth": 0.006,
+                "rate_interval_wholly_below_truth": 0.1274
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -7.334048506,
+                "q0.025": -4.845142208,
+                "q0.05": -3.801262528,
+                "q0.5": -0.3809784253,
+                "q0.95": 1.022651434,
+                "q0.975": 1.207846008,
+                "q0.995": 1.510559185
+              },
+              "deff_quantiles": {
+                "q0.025": 2.779339915,
+                "q0.975": 9.87656628
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.265,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.863,
+                "median_largest_cluster_share": 0.2360683488
+              },
+              "intra_cluster_correlation": 0.01814913768
+            },
+            "beta_binomial_threshold": {
+              "truth": 2.0,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.940596964,
+              "sd_deff": 0.5595036415,
+              "mean_jackknife_se": 0.5282283333,
+              "mean_se_over_sd": 0.9441016897,
+              "normal": {
+                "n_covered": 8463,
+                "n_interval_wholly_above_truth": 6,
+                "n_interval_wholly_below_truth": 1531,
+                "coverage": 0.8463,
+                "rate_interval_wholly_above_truth": 0.0006,
+                "rate_interval_wholly_below_truth": 0.1531
+              },
+              "log": {
+                "n_covered": 8856,
+                "n_interval_wholly_above_truth": 81,
+                "n_interval_wholly_below_truth": 1063,
+                "coverage": 0.8856,
+                "rate_interval_wholly_above_truth": 0.0081,
+                "rate_interval_wholly_below_truth": 0.1063
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -6.299909625,
+                "q0.025": -4.220786909,
+                "q0.05": -3.372747574,
+                "q0.5": -0.3055110804,
+                "q0.95": 1.067999856,
+                "q0.975": 1.251466643,
+                "q0.995": 1.619378091
+              },
+              "deff_quantiles": {
+                "q0.025": 1.084110902,
+                "q0.975": 3.263483618
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.9411,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.7344,
+                "median_largest_cluster_share": 0.1998622793
+              },
+              "intra_cluster_correlation": 0.003891831323
+            },
+            "all_or_nothing_observed": {
+              "truth": 5.663392675,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 5.077229581,
+              "sd_deff": 13.53971645,
+              "mean_jackknife_se": 3.920248115,
+              "mean_se_over_sd": 0.2895369435,
+              "normal": {
+                "n_covered": 2706,
+                "n_interval_wholly_above_truth": 0,
+                "n_interval_wholly_below_truth": 7294,
+                "coverage": 0.2706,
+                "rate_interval_wholly_above_truth": 0.0,
+                "rate_interval_wholly_below_truth": 0.7294
+              },
+              "log": {
+                "n_covered": 3305,
+                "n_interval_wholly_above_truth": 278,
+                "n_interval_wholly_below_truth": 6417,
+                "coverage": 0.3305,
+                "rate_interval_wholly_above_truth": 0.0278,
+                "rate_interval_wholly_below_truth": 0.6417
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -48.35407645,
+                "q0.025": -38.96532418,
+                "q0.05": -34.28997683,
+                "q0.5": -10.1316119,
+                "q0.95": 0.7972968214,
+                "q0.975": 0.9425767172,
+                "q0.995": 1.124711476
+              },
+              "deff_quantiles": {
+                "q0.025": 0.6953613502,
+                "q0.975": 33.71542116
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.637,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.7383,
+                "median_largest_cluster_share": 0.2613114852
+              },
+              "intra_cluster_correlation": 0.01814913768
+            },
+            "all_or_nothing_threshold": {
+              "truth": 2.0,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.818723525,
+              "sd_deff": 5.940345133,
+              "mean_jackknife_se": 1.006201671,
+              "mean_se_over_sd": 0.169384379,
+              "normal": {
+                "n_covered": 1995,
+                "n_interval_wholly_above_truth": 0,
+                "n_interval_wholly_below_truth": 8005,
+                "coverage": 0.1995,
+                "rate_interval_wholly_above_truth": 0.0,
+                "rate_interval_wholly_below_truth": 0.8005
+              },
+              "log": {
+                "n_covered": 2378,
+                "n_interval_wholly_above_truth": 149,
+                "n_interval_wholly_below_truth": 7473,
+                "coverage": 0.2378,
+                "rate_interval_wholly_above_truth": 0.0149,
+                "rate_interval_wholly_below_truth": 0.7473
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -14.8290348,
+                "q0.025": -11.76801917,
+                "q0.05": -10.3230709,
+                "q0.5": -4.508178678,
+                "q0.95": 0.5891199714,
+                "q0.975": 0.8620080023,
+                "q0.995": 0.9871405308
+              },
+              "deff_quantiles": {
+                "q0.025": 0.6336380271,
+                "q0.975": 7.450249048
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.9093,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.5319,
+                "median_largest_cluster_share": 0.1620711911
+              },
+              "intra_cluster_correlation": 0.003891831323
+            },
+            "cluster_bootstrap": {
+              "truth": 5.596764526,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 5.47944261,
+              "sd_deff": 0.9752524135,
+              "mean_jackknife_se": 1.017117553,
+              "mean_se_over_sd": 1.042927492,
+              "normal": {
+                "n_covered": 9337,
+                "n_interval_wholly_above_truth": 86,
+                "n_interval_wholly_below_truth": 577,
+                "coverage": 0.9337,
+                "rate_interval_wholly_above_truth": 0.0086,
+                "rate_interval_wholly_below_truth": 0.0577
+              },
+              "log": {
+                "n_covered": 9485,
+                "n_interval_wholly_above_truth": 196,
+                "n_interval_wholly_below_truth": 319,
+                "coverage": 0.9485,
+                "rate_interval_wholly_above_truth": 0.0196,
+                "rate_interval_wholly_below_truth": 0.0319
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -3.813323402,
+                "q0.025": -2.557748202,
+                "q0.05": -2.089284506,
+                "q0.5": -0.1368692367,
+                "q0.95": 1.334853796,
+                "q0.975": 1.629365418,
+                "q0.995": 2.112102122
+              },
+              "deff_quantiles": {
+                "q0.025": 3.597222109,
+                "q0.975": 7.489399373
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.568,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.3274,
+                "median_largest_cluster_share": 0.1353293233
+              }
+            }
+          },
+          "observed_intervals": {
+            "normal": {
+              "lo": 3.638103083,
+              "hi": 7.688682267
+            },
+            "log": {
+              "lo": 3.960667079,
+              "hi": 8.098134974
+            },
+            "studentised_beta_binomial_observed": {
+              "lo": 4.415289155,
+              "hi": 10.67002349
+            },
+            "studentised_all_or_nothing_observed": {
+              "lo": 4.689399872,
+              "hi": 45.92743126
+            },
+            "studentised_cluster_bootstrap": {
+              "lo": 3.979720502,
+              "hi": 8.306390634
+            },
+            "studentised_widest": {
+              "lo": 3.979720502,
+              "hi": 45.92743126
+            },
+            "bootstrap_percentile": {
+              "lo": 3.597222109,
+              "hi": 7.489399373
+            }
+          },
+          "nulls": {
+            "deff_one": {
+              "null_value": 1.0,
+              "observed_studentised_distance": 4.512975194,
+              "populations": {
+                "binomial_deff_one": {
+                  "n_replicates_with_studentised_distance_at_least_observed": 0,
+                  "n_replicates_with_studentised_distance_at_most_observed": 10000,
+                  "p_at_least_observed": 9.9990001e-05,
+                  "p_at_most_observed": 1.0
+                }
+              },
+              "largest_p_at_least_observed": 9.9990001e-05,
+              "largest_p_at_most_observed": 1.0
+            },
+            "deff_threshold": {
+              "null_value": 2.0,
+              "observed_studentised_distance": 3.545230141,
+              "populations": {
+                "beta_binomial_threshold": {
+                  "n_replicates_with_studentised_distance_at_least_observed": 0,
+                  "n_replicates_with_studentised_distance_at_most_observed": 10000,
+                  "p_at_least_observed": 9.9990001e-05,
+                  "p_at_most_observed": 1.0
+                },
+                "all_or_nothing_threshold": {
+                  "n_replicates_with_studentised_distance_at_least_observed": 0,
+                  "n_replicates_with_studentised_distance_at_most_observed": 10000,
+                  "p_at_least_observed": 9.9990001e-05,
+                  "p_at_most_observed": 1.0
+                }
+              },
+              "largest_p_at_least_observed": 9.9990001e-05,
+              "largest_p_at_most_observed": 1.0
+            }
+          }
+        }
+      },
+      "active_manipulation": {
+        "worker": {
+          "n_clusters": 1966,
+          "n_frames": 9989,
+          "largest_cluster": 90,
+          "kish_factor": 9.265492041,
+          "pooled_rate": 0.8981880068,
+          "deff_linearised": 1.350755017,
+          "jackknife_se": 0.06517859997,
+          "largest_cluster_share": 0.02901560082,
+          "populations": {
+            "binomial_deff_one": {
+              "truth": 1.0,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 0.999005336,
+              "sd_deff": 0.0403226245,
+              "mean_jackknife_se": 0.0398811878,
+              "mean_se_over_sd": 0.9890523818,
+              "normal": {
+                "n_covered": 9452,
+                "n_interval_wholly_above_truth": 103,
+                "n_interval_wholly_below_truth": 445,
+                "coverage": 0.9452,
+                "rate_interval_wholly_above_truth": 0.0103,
+                "rate_interval_wholly_below_truth": 0.0445
+              },
+              "log": {
+                "n_covered": 9457,
+                "n_interval_wholly_above_truth": 142,
+                "n_interval_wholly_below_truth": 401,
+                "coverage": 0.9457,
+                "rate_interval_wholly_above_truth": 0.0142,
+                "rate_interval_wholly_below_truth": 0.0401
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -3.014564996,
+                "q0.025": -2.263130299,
+                "q0.05": -1.890298855,
+                "q0.5": -0.06531487146,
+                "q0.95": 1.445171807,
+                "q0.975": 1.707356221,
+                "q0.995": 2.172010926
+              },
+              "deff_quantiles": {
+                "q0.025": 0.9247004176,
+                "q0.975": 1.08337489
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.9849,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.1762,
+                "median_largest_cluster_share": 0.01915465365
+              }
+            },
+            "beta_binomial_observed": {
+              "truth": 1.350755017,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.349670479,
+              "sd_deff": 0.1116624384,
+              "mean_jackknife_se": 0.09518294841,
+              "mean_se_over_sd": 0.8524168891,
+              "normal": {
+                "n_covered": 8909,
+                "n_interval_wholly_above_truth": 4,
+                "n_interval_wholly_below_truth": 1087,
+                "coverage": 0.8909,
+                "rate_interval_wholly_above_truth": 0.0004,
+                "rate_interval_wholly_below_truth": 0.1087
+              },
+              "log": {
+                "n_covered": 8996,
+                "n_interval_wholly_above_truth": 19,
+                "n_interval_wholly_below_truth": 985,
+                "coverage": 0.8996,
+                "rate_interval_wholly_above_truth": 0.0019,
+                "rate_interval_wholly_below_truth": 0.0985
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -4.121371612,
+                "q0.025": -3.111810524,
+                "q0.05": -2.56311194,
+                "q0.5": -0.2540245906,
+                "q0.95": 1.112596935,
+                "q0.975": 1.298689632,
+                "q0.995": 1.63658835
+              },
+              "deff_quantiles": {
+                "q0.025": 1.192332059,
+                "q0.975": 1.621300731
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.3477,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.7267,
+                "median_largest_cluster_share": 0.04083704683
+              },
+              "intra_cluster_correlation": 0.04243607219
+            },
+            "beta_binomial_threshold": {
+              "truth": 2.0,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.995499317,
+              "sd_deff": 0.3053759355,
+              "mean_jackknife_se": 0.2209286944,
+              "mean_se_over_sd": 0.7234646503,
+              "normal": {
+                "n_covered": 8170,
+                "n_interval_wholly_above_truth": 2,
+                "n_interval_wholly_below_truth": 1828,
+                "coverage": 0.817,
+                "rate_interval_wholly_above_truth": 0.0002,
+                "rate_interval_wholly_below_truth": 0.1828
+              },
+              "log": {
+                "n_covered": 8332,
+                "n_interval_wholly_above_truth": 13,
+                "n_interval_wholly_below_truth": 1655,
+                "coverage": 0.8332,
+                "rate_interval_wholly_above_truth": 0.0013,
+                "rate_interval_wholly_below_truth": 0.1655
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -5.188269988,
+                "q0.025": -3.884155626,
+                "q0.05": -3.280780556,
+                "q0.5": -0.5283291856,
+                "q0.95": 0.9543892494,
+                "q0.975": 1.093908389,
+                "q0.995": 1.427720016
+              },
+              "deff_quantiles": {
+                "q0.025": 1.669912655,
+                "q0.975": 2.799501481
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.0006,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.906,
+                "median_largest_cluster_share": 0.05756864567
+              },
+              "intra_cluster_correlation": 0.1209849329
+            },
+            "all_or_nothing_observed": {
+              "truth": 1.350755017,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.334604456,
+              "sd_deff": 0.5378499351,
+              "mean_jackknife_se": 0.2010327542,
+              "mean_se_over_sd": 0.3737710857,
+              "normal": {
+                "n_covered": 6980,
+                "n_interval_wholly_above_truth": 0,
+                "n_interval_wholly_below_truth": 3020,
+                "coverage": 0.698,
+                "rate_interval_wholly_above_truth": 0.0,
+                "rate_interval_wholly_below_truth": 0.302
+              },
+              "log": {
+                "n_covered": 7163,
+                "n_interval_wholly_above_truth": 40,
+                "n_interval_wholly_below_truth": 2797,
+                "coverage": 0.7163,
+                "rate_interval_wholly_above_truth": 0.004,
+                "rate_interval_wholly_below_truth": 0.2797
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -8.646995843,
+                "q0.025": -6.460218646,
+                "q0.05": -5.316032884,
+                "q0.5": -0.9952199708,
+                "q0.95": 0.8995129977,
+                "q0.975": 1.004387592,
+                "q0.995": 1.307570989
+              },
+              "deff_quantiles": {
+                "q0.025": 1.041033122,
+                "q0.975": 2.648983069
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.1286,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.9455,
+                "median_largest_cluster_share": 0.07020353466
+              },
+              "intra_cluster_correlation": 0.04243607219
+            },
+            "all_or_nothing_threshold": {
+              "truth": 2.0,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.994328768,
+              "sd_deff": 0.9960185434,
+              "mean_jackknife_se": 0.4491292641,
+              "mean_se_over_sd": 0.4509246009,
+              "normal": {
+                "n_covered": 6484,
+                "n_interval_wholly_above_truth": 0,
+                "n_interval_wholly_below_truth": 3516,
+                "coverage": 0.6484,
+                "rate_interval_wholly_above_truth": 0.0,
+                "rate_interval_wholly_below_truth": 0.3516
+              },
+              "log": {
+                "n_covered": 6882,
+                "n_interval_wholly_above_truth": 45,
+                "n_interval_wholly_below_truth": 3073,
+                "coverage": 0.6882,
+                "rate_interval_wholly_above_truth": 0.0045,
+                "rate_interval_wholly_below_truth": 0.3073
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -8.089858878,
+                "q0.025": -5.922083597,
+                "q0.05": -4.884273452,
+                "q0.5": -1.289299555,
+                "q0.95": 0.9085860527,
+                "q0.975": 0.9831745342,
+                "q0.995": 1.260419401
+              },
+              "deff_quantiles": {
+                "q0.025": 1.350782447,
+                "q0.975": 5.20384376
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.0007,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.9988,
+                "median_largest_cluster_share": 0.07794542751
+              },
+              "intra_cluster_correlation": 0.1209849329
+            },
+            "cluster_bootstrap": {
+              "truth": 1.350067959,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.349378649,
+              "sd_deff": 0.06473758169,
+              "mean_jackknife_se": 0.06423980075,
+              "mean_se_over_sd": 0.9923107887,
+              "normal": {
+                "n_covered": 9396,
+                "n_interval_wholly_above_truth": 101,
+                "n_interval_wholly_below_truth": 503,
+                "coverage": 0.9396,
+                "rate_interval_wholly_above_truth": 0.0101,
+                "rate_interval_wholly_below_truth": 0.0503
+              },
+              "log": {
+                "n_covered": 9407,
+                "n_interval_wholly_above_truth": 150,
+                "n_interval_wholly_below_truth": 443,
+                "coverage": 0.9407,
+                "rate_interval_wholly_above_truth": 0.015,
+                "rate_interval_wholly_below_truth": 0.0443
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -3.202010465,
+                "q0.025": -2.381461613,
+                "q0.05": -1.961805107,
+                "q0.5": -0.02201833481,
+                "q0.95": 1.471178846,
+                "q0.975": 1.694815852,
+                "q0.995": 2.1740704
+              },
+              "deff_quantiles": {
+                "q0.025": 1.225252296,
+                "q0.975": 1.477926151
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.5462,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.2679,
+                "median_largest_cluster_share": 0.02722026183
+              }
+            }
+          },
+          "observed_intervals": {
+            "normal": {
+              "lo": 1.223007308,
+              "hi": 1.478502725
+            },
+            "log": {
+              "lo": 1.228862161,
+              "hi": 1.484738626
+            },
+            "studentised_beta_binomial_observed": {
+              "lo": 1.266108245,
+              "hi": 1.55357847
+            },
+            "studentised_all_or_nothing_observed": {
+              "lo": 1.28529044,
+              "hi": 1.771823024
+            },
+            "studentised_cluster_bootstrap": {
+              "lo": 1.240289292,
+              "hi": 1.505975351
+            },
+            "studentised_widest": {
+              "lo": 1.240289292,
+              "hi": 1.771823024
+            },
+            "bootstrap_percentile": {
+              "lo": 1.225252296,
+              "hi": 1.477926151
+            }
+          },
+          "nulls": {
+            "deff_one": {
+              "null_value": 1.0,
+              "observed_studentised_distance": 5.381444479,
+              "populations": {
+                "binomial_deff_one": {
+                  "n_replicates_with_studentised_distance_at_least_observed": 0,
+                  "n_replicates_with_studentised_distance_at_most_observed": 10000,
+                  "p_at_least_observed": 9.9990001e-05,
+                  "p_at_most_observed": 1.0
+                }
+              },
+              "largest_p_at_least_observed": 9.9990001e-05,
+              "largest_p_at_most_observed": 1.0
+            },
+            "deff_threshold": {
+              "null_value": 2.0,
+              "observed_studentised_distance": -9.961014556,
+              "populations": {
+                "beta_binomial_threshold": {
+                  "n_replicates_with_studentised_distance_at_least_observed": 10000,
+                  "n_replicates_with_studentised_distance_at_most_observed": 0,
+                  "p_at_least_observed": 1.0,
+                  "p_at_most_observed": 9.9990001e-05
+                },
+                "all_or_nothing_threshold": {
+                  "n_replicates_with_studentised_distance_at_least_observed": 9986,
+                  "n_replicates_with_studentised_distance_at_most_observed": 14,
+                  "p_at_least_observed": 0.99860014,
+                  "p_at_most_observed": 0.001499850015
+                }
+              },
+              "largest_p_at_least_observed": 1.0,
+              "largest_p_at_most_observed": 0.001499850015
+            }
+          }
+        },
+        "factory": {
+          "n_clusters": 85,
+          "n_frames": 9989,
+          "largest_cluster": 608,
+          "kish_factor": 257.9484433,
+          "pooled_rate": 0.8981880068,
+          "deff_linearised": 2.97238254,
+          "jackknife_se": 0.5774044884,
+          "largest_cluster_share": 0.1073902592,
+          "populations": {
+            "binomial_deff_one": {
+              "truth": 1.0,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 0.9904143096,
+              "sd_deff": 0.2265392372,
+              "mean_jackknife_se": 0.2159328238,
+              "mean_se_over_sd": 0.9531806782,
+              "normal": {
+                "n_covered": 8931,
+                "n_interval_wholly_above_truth": 42,
+                "n_interval_wholly_below_truth": 1027,
+                "coverage": 0.8931,
+                "rate_interval_wholly_above_truth": 0.0042,
+                "rate_interval_wholly_below_truth": 0.1027
+              },
+              "log": {
+                "n_covered": 9163,
+                "n_interval_wholly_above_truth": 147,
+                "n_interval_wholly_below_truth": 690,
+                "coverage": 0.9163,
+                "rate_interval_wholly_above_truth": 0.0147,
+                "rate_interval_wholly_below_truth": 0.069
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -4.688756998,
+                "q0.025": -3.285414686,
+                "q0.05": -2.674670067,
+                "q0.5": -0.1661354353,
+                "q0.95": 1.247823236,
+                "q0.975": 1.442826825,
+                "q0.995": 1.86874544
+              },
+              "deff_quantiles": {
+                "q0.025": 0.6145800863,
+                "q0.975": 1.495019962
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.9948,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.8452,
+                "median_largest_cluster_share": 0.149950213
+              }
+            },
+            "beta_binomial_observed": {
+              "truth": 2.97238254,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 2.859705405,
+              "sd_deff": 0.9310069232,
+              "mean_jackknife_se": 0.8429060149,
+              "mean_se_over_sd": 0.9053702974,
+              "normal": {
+                "n_covered": 8221,
+                "n_interval_wholly_above_truth": 6,
+                "n_interval_wholly_below_truth": 1773,
+                "coverage": 0.8221,
+                "rate_interval_wholly_above_truth": 0.0006,
+                "rate_interval_wholly_below_truth": 0.1773
+              },
+              "log": {
+                "n_covered": 8605,
+                "n_interval_wholly_above_truth": 82,
+                "n_interval_wholly_below_truth": 1313,
+                "coverage": 0.8605,
+                "rate_interval_wholly_above_truth": 0.0082,
+                "rate_interval_wholly_below_truth": 0.1313
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -7.220822,
+                "q0.025": -4.825463125,
+                "q0.05": -3.835192712,
+                "q0.5": -0.3657691745,
+                "q0.95": 1.021069202,
+                "q0.975": 1.221554389,
+                "q0.995": 1.607175334
+              },
+              "deff_quantiles": {
+                "q0.025": 1.507121171,
+                "q0.975": 5.087133839
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.3502,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.9752,
+                "median_largest_cluster_share": 0.2190910699
+              },
+              "intra_cluster_correlation": 0.00767618015
+            },
+            "beta_binomial_threshold": {
+              "truth": 2.0,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.944135884,
+              "sd_deff": 0.5782725085,
+              "mean_jackknife_se": 0.527405561,
+              "mean_se_over_sd": 0.9120363726,
+              "normal": {
+                "n_covered": 8387,
+                "n_interval_wholly_above_truth": 9,
+                "n_interval_wholly_below_truth": 1604,
+                "coverage": 0.8387,
+                "rate_interval_wholly_above_truth": 0.0009,
+                "rate_interval_wholly_below_truth": 0.1604
+              },
+              "log": {
+                "n_covered": 8764,
+                "n_interval_wholly_above_truth": 93,
+                "n_interval_wholly_below_truth": 1143,
+                "coverage": 0.8764,
+                "rate_interval_wholly_above_truth": 0.0093,
+                "rate_interval_wholly_below_truth": 0.1143
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -6.075530278,
+                "q0.025": -4.34276071,
+                "q0.05": -3.477422984,
+                "q0.5": -0.3005613931,
+                "q0.95": 1.086183873,
+                "q0.975": 1.275083839,
+                "q0.995": 1.641601746
+              },
+              "deff_quantiles": {
+                "q0.025": 1.081559339,
+                "q0.975": 3.312049547
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.6918,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.9533,
+                "median_largest_cluster_share": 0.2014108671
+              },
+              "intra_cluster_correlation": 0.003891831323
+            },
+            "all_or_nothing_observed": {
+              "truth": 2.97238254,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 2.510012326,
+              "sd_deff": 11.94408427,
+              "mean_jackknife_se": 1.671183614,
+              "mean_se_over_sd": 0.1399172659,
+              "normal": {
+                "n_covered": 1230,
+                "n_interval_wholly_above_truth": 0,
+                "n_interval_wholly_below_truth": 8770,
+                "coverage": 0.123,
+                "rate_interval_wholly_above_truth": 0.0,
+                "rate_interval_wholly_below_truth": 0.877
+              },
+              "log": {
+                "n_covered": 1465,
+                "n_interval_wholly_above_truth": 157,
+                "n_interval_wholly_below_truth": 8378,
+                "coverage": 0.1465,
+                "rate_interval_wholly_above_truth": 0.0157,
+                "rate_interval_wholly_below_truth": 0.8378
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -24.40418884,
+                "q0.025": -19.65152691,
+                "q0.05": -17.64706743,
+                "q0.5": -8.429592748,
+                "q0.95": 0.3859328592,
+                "q0.975": 0.772519239,
+                "q0.995": 0.9869857728
+              },
+              "deff_quantiles": {
+                "q0.025": 0.648870898,
+                "q0.975": 7.69325603
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.8524,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.8756,
+                "median_largest_cluster_share": 0.1689606049
+              },
+              "intra_cluster_correlation": 0.00767618015
+            },
+            "all_or_nothing_threshold": {
+              "truth": 2.0,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.727075248,
+              "sd_deff": 8.219564308,
+              "mean_jackknife_se": 0.92567989,
+              "mean_se_over_sd": 0.1126190946,
+              "normal": {
+                "n_covered": 1606,
+                "n_interval_wholly_above_truth": 0,
+                "n_interval_wholly_below_truth": 8394,
+                "coverage": 0.1606,
+                "rate_interval_wholly_above_truth": 0.0,
+                "rate_interval_wholly_below_truth": 0.8394
+              },
+              "log": {
+                "n_covered": 2054,
+                "n_interval_wholly_above_truth": 102,
+                "n_interval_wholly_below_truth": 7844,
+                "coverage": 0.2054,
+                "rate_interval_wholly_above_truth": 0.0102,
+                "rate_interval_wholly_below_truth": 0.7844
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -15.20348319,
+                "q0.025": -12.02783582,
+                "q0.05": -10.56643919,
+                "q0.5": -4.727467609,
+                "q0.95": -0.005710802474,
+                "q0.975": 0.6851082267,
+                "q0.995": 0.9724106314
+              },
+              "deff_quantiles": {
+                "q0.025": 0.6313184894,
+                "q0.975": 4.141492804
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.9196,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.8533,
+                "median_largest_cluster_share": 0.1582145803
+              },
+              "intra_cluster_correlation": 0.003891831323
+            },
+            "cluster_bootstrap": {
+              "truth": 2.937413334,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 2.899362732,
+              "sd_deff": 0.5735770964,
+              "mean_jackknife_se": 0.5720693423,
+              "mean_se_over_sd": 0.9973713139,
+              "normal": {
+                "n_covered": 9216,
+                "n_interval_wholly_above_truth": 75,
+                "n_interval_wholly_below_truth": 709,
+                "coverage": 0.9216,
+                "rate_interval_wholly_above_truth": 0.0075,
+                "rate_interval_wholly_below_truth": 0.0709
+              },
+              "log": {
+                "n_covered": 9415,
+                "n_interval_wholly_above_truth": 187,
+                "n_interval_wholly_below_truth": 398,
+                "coverage": 0.9415,
+                "rate_interval_wholly_above_truth": 0.0187,
+                "rate_interval_wholly_below_truth": 0.0398
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -4.284207892,
+                "q0.025": -2.793693181,
+                "q0.05": -2.23770963,
+                "q0.5": -0.1278764081,
+                "q0.95": 1.330829771,
+                "q0.975": 1.569323261,
+                "q0.995": 2.07130675
+              },
+              "deff_quantiles": {
+                "q0.025": 1.882220503,
+                "q0.975": 4.121697837
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.5334,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.5453,
+                "median_largest_cluster_share": 0.1100508051
+              }
+            }
+          },
+          "observed_intervals": {
+            "normal": {
+              "lo": 1.840690538,
+              "hi": 4.104074542
+            },
+            "log": {
+              "lo": 2.031202906,
+              "hi": 4.349667843
+            },
+            "studentised_beta_binomial_observed": {
+              "lo": 2.267051553,
+              "hi": 5.758626607
+            },
+            "studentised_all_or_nothing_observed": {
+              "lo": 2.526326464,
+              "hi": 14.31926238
+            },
+            "studentised_cluster_bootstrap": {
+              "lo": 2.066248245,
+              "hi": 4.585473522
+            },
+            "studentised_widest": {
+              "lo": 2.066248245,
+              "hi": 14.31926238
+            },
+            "bootstrap_percentile": {
+              "lo": 1.882220503,
+              "hi": 4.121697837
+            }
+          },
+          "nulls": {
+            "deff_one": {
+              "null_value": 1.0,
+              "observed_studentised_distance": 3.415945978,
+              "populations": {
+                "binomial_deff_one": {
+                  "n_replicates_with_studentised_distance_at_least_observed": 0,
+                  "n_replicates_with_studentised_distance_at_most_observed": 10000,
+                  "p_at_least_observed": 9.9990001e-05,
+                  "p_at_most_observed": 1.0
+                }
+              },
+              "largest_p_at_least_observed": 9.9990001e-05,
+              "largest_p_at_most_observed": 1.0
+            },
+            "deff_threshold": {
+              "null_value": 2.0,
+              "observed_studentised_distance": 1.684057813,
+              "populations": {
+                "beta_binomial_threshold": {
+                  "n_replicates_with_studentised_distance_at_least_observed": 42,
+                  "n_replicates_with_studentised_distance_at_most_observed": 9958,
+                  "p_at_least_observed": 0.004299570043,
+                  "p_at_most_observed": 0.99580042
+                },
+                "all_or_nothing_threshold": {
+                  "n_replicates_with_studentised_distance_at_least_observed": 0,
+                  "n_replicates_with_studentised_distance_at_most_observed": 10000,
+                  "p_at_least_observed": 9.9990001e-05,
+                  "p_at_most_observed": 1.0
+                }
+              },
+              "largest_p_at_least_observed": 0.004299570043,
+              "largest_p_at_most_observed": 1.0
+            }
+          }
+        }
+      }
+    },
+    "S10k-S": {
+      "hand_ge1": {
+        "worker": {
+          "n_clusters": 1999,
+          "n_frames": 9983,
+          "largest_cluster": 112,
+          "kish_factor": 9.687368526,
+          "pooled_rate": 0.9511168987,
+          "deff_linearised": 1.266422401,
+          "jackknife_se": 0.05562361229,
+          "largest_cluster_share": 0.02621618892,
+          "populations": {
+            "binomial_deff_one": {
+              "truth": 1.0,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 0.9991349802,
+              "sd_deff": 0.04124380401,
+              "mean_jackknife_se": 0.04037433437,
+              "mean_se_over_sd": 0.9789187816,
+              "normal": {
+                "n_covered": 9396,
+                "n_interval_wholly_above_truth": 107,
+                "n_interval_wholly_below_truth": 497,
+                "coverage": 0.9396,
+                "rate_interval_wholly_above_truth": 0.0107,
+                "rate_interval_wholly_below_truth": 0.0497
+              },
+              "log": {
+                "n_covered": 9420,
+                "n_interval_wholly_above_truth": 127,
+                "n_interval_wholly_below_truth": 453,
+                "coverage": 0.942,
+                "rate_interval_wholly_above_truth": 0.0127,
+                "rate_interval_wholly_below_truth": 0.0453
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -3.226731237,
+                "q0.025": -2.35909618,
+                "q0.05": -1.953964839,
+                "q0.5": -0.07333703152,
+                "q0.95": 1.387951014,
+                "q0.975": 1.653662063,
+                "q0.995": 2.144920405
+              },
+              "deff_quantiles": {
+                "q0.025": 0.9246504778,
+                "q0.975": 1.086795915
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.9448,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.3976,
+                "median_largest_cluster_share": 0.02416021658
+              }
+            },
+            "beta_binomial_observed": {
+              "truth": 1.266422401,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.261753692,
+              "sd_deff": 0.1299515877,
+              "mean_jackknife_se": 0.09651377289,
+              "mean_se_over_sd": 0.7426902173,
+              "normal": {
+                "n_covered": 8542,
+                "n_interval_wholly_above_truth": 4,
+                "n_interval_wholly_below_truth": 1454,
+                "coverage": 0.8542,
+                "rate_interval_wholly_above_truth": 0.0004,
+                "rate_interval_wholly_below_truth": 0.1454
+              },
+              "log": {
+                "n_covered": 8653,
+                "n_interval_wholly_above_truth": 12,
+                "n_interval_wholly_below_truth": 1335,
+                "coverage": 0.8653,
+                "rate_interval_wholly_above_truth": 0.0012,
+                "rate_interval_wholly_below_truth": 0.1335
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -4.68033814,
+                "q0.025": -3.528926376,
+                "q0.05": -2.927631287,
+                "q0.5": -0.3990493593,
+                "q0.95": 1.040382698,
+                "q0.975": 1.198396843,
+                "q0.995": 1.523392257
+              },
+              "deff_quantiles": {
+                "q0.025": 1.106327596,
+                "q0.975": 1.599154071
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.2299,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.8463,
+                "median_largest_cluster_share": 0.04373804797
+              },
+              "intra_cluster_correlation": 0.03066779084
+            },
+            "beta_binomial_threshold": {
+              "truth": 2.0,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.984286899,
+              "sd_deff": 0.5508463727,
+              "mean_jackknife_se": 0.3018633968,
+              "mean_se_over_sd": 0.5479992458,
+              "normal": {
+                "n_covered": 6824,
+                "n_interval_wholly_above_truth": 0,
+                "n_interval_wholly_below_truth": 3176,
+                "coverage": 0.6824,
+                "rate_interval_wholly_above_truth": 0.0,
+                "rate_interval_wholly_below_truth": 0.3176
+              },
+              "log": {
+                "n_covered": 7077,
+                "n_interval_wholly_above_truth": 10,
+                "n_interval_wholly_below_truth": 2913,
+                "coverage": 0.7077,
+                "rate_interval_wholly_above_truth": 0.001,
+                "rate_interval_wholly_below_truth": 0.2913
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -6.539994204,
+                "q0.025": -5.070022542,
+                "q0.05": -4.367151116,
+                "q0.5": -1.057652373,
+                "q0.95": 0.8993585047,
+                "q0.975": 0.992853013,
+                "q0.995": 1.259153222
+              },
+              "deff_quantiles": {
+                "q0.025": 1.556675918,
+                "q0.975": 3.447253856
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.0001,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.992,
+                "median_largest_cluster_share": 0.0687078615
+              },
+              "intra_cluster_correlation": 0.1151096557
+            },
+            "all_or_nothing_observed": {
+              "truth": 1.266422401,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.24473806,
+              "sd_deff": 0.857686149,
+              "mean_jackknife_se": 0.1990847351,
+              "mean_se_over_sd": 0.2321183983,
+              "normal": {
+                "n_covered": 5882,
+                "n_interval_wholly_above_truth": 0,
+                "n_interval_wholly_below_truth": 4118,
+                "coverage": 0.5882,
+                "rate_interval_wholly_above_truth": 0.0,
+                "rate_interval_wholly_below_truth": 0.4118
+              },
+              "log": {
+                "n_covered": 5986,
+                "n_interval_wholly_above_truth": 54,
+                "n_interval_wholly_below_truth": 3960,
+                "coverage": 0.5986,
+                "rate_interval_wholly_above_truth": 0.0054,
+                "rate_interval_wholly_below_truth": 0.396
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -10.27498133,
+                "q0.025": -8.208184613,
+                "q0.05": -7.358635806,
+                "q0.5": -1.343187493,
+                "q0.95": 0.821824579,
+                "q0.975": 0.9795256996,
+                "q0.995": 1.269761784
+              },
+              "deff_quantiles": {
+                "q0.025": 0.9707925945,
+                "q0.975": 1.726062476
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.2411,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.9043,
+                "median_largest_cluster_share": 0.08012322424
+              },
+              "intra_cluster_correlation": 0.03066779084
+            },
+            "all_or_nothing_threshold": {
+              "truth": 2.0,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.945276311,
+              "sd_deff": 1.846363749,
+              "mean_jackknife_se": 0.5495406129,
+              "mean_se_over_sd": 0.2976339918,
+              "normal": {
+                "n_covered": 5995,
+                "n_interval_wholly_above_truth": 0,
+                "n_interval_wholly_below_truth": 4005,
+                "coverage": 0.5995,
+                "rate_interval_wholly_above_truth": 0.0,
+                "rate_interval_wholly_below_truth": 0.4005
+              },
+              "log": {
+                "n_covered": 6394,
+                "n_interval_wholly_above_truth": 120,
+                "n_interval_wholly_below_truth": 3486,
+                "coverage": 0.6394,
+                "rate_interval_wholly_above_truth": 0.012,
+                "rate_interval_wholly_below_truth": 0.3486
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -15.31601296,
+                "q0.025": -9.025745105,
+                "q0.05": -6.816981109,
+                "q0.5": -1.477553749,
+                "q0.95": 0.8308169266,
+                "q0.975": 0.9579659361,
+                "q0.995": 1.16542502
+              },
+              "deff_quantiles": {
+                "q0.025": 1.182650998,
+                "q0.975": 5.248294992
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.0044,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.999,
+                "median_largest_cluster_share": 0.1251426052
+              },
+              "intra_cluster_correlation": 0.1151096557
+            },
+            "cluster_bootstrap": {
+              "truth": 1.265788873,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.264552441,
+              "sd_deff": 0.05526570317,
+              "mean_jackknife_se": 0.05510614922,
+              "mean_se_over_sd": 0.9971129662,
+              "normal": {
+                "n_covered": 9412,
+                "n_interval_wholly_above_truth": 165,
+                "n_interval_wholly_below_truth": 423,
+                "coverage": 0.9412,
+                "rate_interval_wholly_above_truth": 0.0165,
+                "rate_interval_wholly_below_truth": 0.0423
+              },
+              "log": {
+                "n_covered": 9432,
+                "n_interval_wholly_above_truth": 202,
+                "n_interval_wholly_below_truth": 366,
+                "coverage": 0.9432,
+                "rate_interval_wholly_above_truth": 0.0202,
+                "rate_interval_wholly_below_truth": 0.0366
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -3.12707465,
+                "q0.025": -2.260215734,
+                "q0.05": -1.856419805,
+                "q0.5": -0.03890287748,
+                "q0.95": 1.502867712,
+                "q0.975": 1.80185681,
+                "q0.995": 2.329879574
+              },
+              "deff_quantiles": {
+                "q0.025": 1.157897134,
+                "q0.975": 1.374884367
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.5339,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.3041,
+                "median_largest_cluster_share": 0.02481536833
+              }
+            }
+          },
+          "observed_intervals": {
+            "normal": {
+              "lo": 1.157402124,
+              "hi": 1.375442678
+            },
+            "log": {
+              "lo": 1.161962839,
+              "hi": 1.380272797
+            },
+            "studentised_beta_binomial_observed": {
+              "lo": 1.19976324,
+              "hi": 1.462714034
+            },
+            "studentised_all_or_nothing_observed": {
+              "lo": 1.211937643,
+              "hi": 1.72299128
+            },
+            "studentised_cluster_bootstrap": {
+              "lo": 1.166196616,
+              "hi": 1.392143765
+            },
+            "studentised_widest": {
+              "lo": 1.166196616,
+              "hi": 1.72299128
+            },
+            "bootstrap_percentile": {
+              "lo": 1.157897134,
+              "hi": 1.374884367
+            }
+          },
+          "nulls": {
+            "deff_one": {
+              "null_value": 1.0,
+              "observed_studentised_distance": 4.789735689,
+              "populations": {
+                "binomial_deff_one": {
+                  "n_replicates_with_studentised_distance_at_least_observed": 0,
+                  "n_replicates_with_studentised_distance_at_most_observed": 10000,
+                  "p_at_least_observed": 9.9990001e-05,
+                  "p_at_most_observed": 1.0
+                }
+              },
+              "largest_p_at_least_observed": 9.9990001e-05,
+              "largest_p_at_most_observed": 1.0
+            },
+            "deff_threshold": {
+              "null_value": 2.0,
+              "observed_studentised_distance": -13.18824091,
+              "populations": {
+                "beta_binomial_threshold": {
+                  "n_replicates_with_studentised_distance_at_least_observed": 10000,
+                  "n_replicates_with_studentised_distance_at_most_observed": 0,
+                  "p_at_least_observed": 1.0,
+                  "p_at_most_observed": 9.9990001e-05
+                },
+                "all_or_nothing_threshold": {
+                  "n_replicates_with_studentised_distance_at_least_observed": 9912,
+                  "n_replicates_with_studentised_distance_at_most_observed": 88,
+                  "p_at_least_observed": 0.9912008799,
+                  "p_at_most_observed": 0.008899110089
+                }
+              },
+              "largest_p_at_least_observed": 1.0,
+              "largest_p_at_most_observed": 0.008899110089
+            }
+          }
+        },
+        "factory": {
+          "n_clusters": 85,
+          "n_frames": 9983,
+          "largest_cluster": 622,
+          "kish_factor": 257.4631874,
+          "pooled_rate": 0.9511168987,
+          "deff_linearised": 2.158651388,
+          "jackknife_se": 0.4276887535,
+          "largest_cluster_share": 0.1681671302,
+          "populations": {
+            "binomial_deff_one": {
+              "truth": 1.0,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 0.9867639063,
+              "sd_deff": 0.2263982027,
+              "mean_jackknife_se": 0.2153500654,
+              "mean_se_over_sd": 0.9512004195,
+              "normal": {
+                "n_covered": 8879,
+                "n_interval_wholly_above_truth": 44,
+                "n_interval_wholly_below_truth": 1077,
+                "coverage": 0.8879,
+                "rate_interval_wholly_above_truth": 0.0044,
+                "rate_interval_wholly_below_truth": 0.1077
+              },
+              "log": {
+                "n_covered": 9142,
+                "n_interval_wholly_above_truth": 155,
+                "n_interval_wholly_below_truth": 703,
+                "coverage": 0.9142,
+                "rate_interval_wholly_above_truth": 0.0155,
+                "rate_interval_wholly_below_truth": 0.0703
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -4.879500283,
+                "q0.025": -3.314620463,
+                "q0.05": -2.674686645,
+                "q0.5": -0.1876688472,
+                "q0.95": 1.241314894,
+                "q0.975": 1.472816844,
+                "q0.995": 1.91299236
+              },
+              "deff_quantiles": {
+                "q0.025": 0.6225137295,
+                "q0.975": 1.485992838
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.9726,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.3857,
+                "median_largest_cluster_share": 0.1504359638
+              }
+            },
+            "beta_binomial_observed": {
+              "truth": 2.158651388,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 2.090990171,
+              "sd_deff": 0.644145849,
+              "mean_jackknife_se": 0.5811265665,
+              "mean_se_over_sd": 0.9021661279,
+              "normal": {
+                "n_covered": 8328,
+                "n_interval_wholly_above_truth": 18,
+                "n_interval_wholly_below_truth": 1654,
+                "coverage": 0.8328,
+                "rate_interval_wholly_above_truth": 0.0018,
+                "rate_interval_wholly_below_truth": 0.1654
+              },
+              "log": {
+                "n_covered": 8702,
+                "n_interval_wholly_above_truth": 101,
+                "n_interval_wholly_below_truth": 1197,
+                "coverage": 0.8702,
+                "rate_interval_wholly_above_truth": 0.0101,
+                "rate_interval_wholly_below_truth": 0.1197
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -6.526102615,
+                "q0.025": -4.440906318,
+                "q0.05": -3.607498271,
+                "q0.5": -0.332803734,
+                "q0.95": 1.051287186,
+                "q0.975": 1.263944492,
+                "q0.995": 1.676404173
+              },
+              "deff_quantiles": {
+                "q0.025": 1.148939897,
+                "q0.975": 3.638278236
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.392,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.697,
+                "median_largest_cluster_share": 0.2051360408
+              },
+              "intra_cluster_correlation": 0.004517807798
+            },
+            "beta_binomial_threshold": {
+              "truth": 2.0,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.936944444,
+              "sd_deff": 0.5869686436,
+              "mean_jackknife_se": 0.5246317104,
+              "mean_se_over_sd": 0.8937985292,
+              "normal": {
+                "n_covered": 8372,
+                "n_interval_wholly_above_truth": 16,
+                "n_interval_wholly_below_truth": 1612,
+                "coverage": 0.8372,
+                "rate_interval_wholly_above_truth": 0.0016,
+                "rate_interval_wholly_below_truth": 0.1612
+              },
+              "log": {
+                "n_covered": 8764,
+                "n_interval_wholly_above_truth": 97,
+                "n_interval_wholly_below_truth": 1139,
+                "coverage": 0.8764,
+                "rate_interval_wholly_above_truth": 0.0097,
+                "rate_interval_wholly_below_truth": 0.1139
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -6.298117155,
+                "q0.025": -4.417924094,
+                "q0.05": -3.613189935,
+                "q0.5": -0.3322809991,
+                "q0.95": 1.069407061,
+                "q0.975": 1.260186482,
+                "q0.995": 1.655099231
+              },
+              "deff_quantiles": {
+                "q0.025": 1.066086425,
+                "q0.975": 3.365037648
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.4724,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.6662,
+                "median_largest_cluster_share": 0.1993250118
+              },
+              "intra_cluster_correlation": 0.003899195086
+            },
+            "all_or_nothing_observed": {
+              "truth": 2.158651388,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.629461977,
+              "sd_deff": 8.406862138,
+              "mean_jackknife_se": 0.8327302179,
+              "mean_se_over_sd": 0.09905363075,
+              "normal": {
+                "n_covered": 949,
+                "n_interval_wholly_above_truth": 0,
+                "n_interval_wholly_below_truth": 9051,
+                "coverage": 0.0949,
+                "rate_interval_wholly_above_truth": 0.0,
+                "rate_interval_wholly_below_truth": 0.9051
+              },
+              "log": {
+                "n_covered": 1357,
+                "n_interval_wholly_above_truth": 85,
+                "n_interval_wholly_below_truth": 8558,
+                "coverage": 0.1357,
+                "rate_interval_wholly_above_truth": 0.0085,
+                "rate_interval_wholly_below_truth": 0.8558
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -16.91620367,
+                "q0.025": -13.29193426,
+                "q0.05": -11.79623299,
+                "q0.5": -5.519071625,
+                "q0.95": -0.9476391343,
+                "q0.975": 0.1549624474,
+                "q0.995": 0.9677629801
+              },
+              "deff_quantiles": {
+                "q0.025": 0.6283079717,
+                "q0.975": 2.380299623
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.923,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.4327,
+                "median_largest_cluster_share": 0.1573983991
+              },
+              "intra_cluster_correlation": 0.004517807798
+            },
+            "all_or_nothing_threshold": {
+              "truth": 2.0,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.627130793,
+              "sd_deff": 9.942985615,
+              "mean_jackknife_se": 0.8239431269,
+              "mean_se_over_sd": 0.0828667725,
+              "normal": {
+                "n_covered": 1165,
+                "n_interval_wholly_above_truth": 1,
+                "n_interval_wholly_below_truth": 8834,
+                "coverage": 0.1165,
+                "rate_interval_wholly_above_truth": 0.0001,
+                "rate_interval_wholly_below_truth": 0.8834
+              },
+              "log": {
+                "n_covered": 1729,
+                "n_interval_wholly_above_truth": 71,
+                "n_interval_wholly_below_truth": 8200,
+                "coverage": 0.1729,
+                "rate_interval_wholly_above_truth": 0.0071,
+                "rate_interval_wholly_below_truth": 0.82
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -15.14584543,
+                "q0.025": -12.11555381,
+                "q0.05": -10.65957218,
+                "q0.5": -4.810602703,
+                "q0.95": -0.9402610282,
+                "q0.975": 0.0427145686,
+                "q0.995": 0.9600070293
+              },
+              "deff_quantiles": {
+                "q0.025": 0.6241276514,
+                "q0.975": 2.050047333
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.9321,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.4272,
+                "median_largest_cluster_share": 0.1569555421
+              },
+              "intra_cluster_correlation": 0.003899195086
+            },
+            "cluster_bootstrap": {
+              "truth": 2.133255489,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 2.11152205,
+              "sd_deff": 0.3885739968,
+              "mean_jackknife_se": 0.3917796439,
+              "mean_se_over_sd": 1.008249773,
+              "normal": {
+                "n_covered": 9100,
+                "n_interval_wholly_above_truth": 64,
+                "n_interval_wholly_below_truth": 836,
+                "coverage": 0.91,
+                "rate_interval_wholly_above_truth": 0.0064,
+                "rate_interval_wholly_below_truth": 0.0836
+              },
+              "log": {
+                "n_covered": 9288,
+                "n_interval_wholly_above_truth": 178,
+                "n_interval_wholly_below_truth": 534,
+                "coverage": 0.9288,
+                "rate_interval_wholly_above_truth": 0.0178,
+                "rate_interval_wholly_below_truth": 0.0534
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -4.248319302,
+                "q0.025": -3.016805572,
+                "q0.05": -2.374283367,
+                "q0.5": -0.1326656806,
+                "q0.95": 1.307261803,
+                "q0.975": 1.565747387,
+                "q0.995": 2.041412832
+              },
+              "deff_quantiles": {
+                "q0.025": 1.431593004,
+                "q0.975": 2.92818123
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.5959,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.2318,
+                "median_largest_cluster_share": 0.1332967788
+              }
+            }
+          },
+          "observed_intervals": {
+            "normal": {
+              "lo": 1.320396834,
+              "hi": 2.996905941
+            },
+            "log": {
+              "lo": 1.463982417,
+              "hi": 3.182945206
+            },
+            "studentised_beta_binomial_observed": {
+              "lo": 1.618076544,
+              "hi": 4.057977075
+            },
+            "studentised_all_or_nothing_observed": {
+              "lo": 2.092375692,
+              "hi": 7.843462183
+            },
+            "studentised_cluster_bootstrap": {
+              "lo": 1.48899884,
+              "hi": 3.448905203
+            },
+            "studentised_widest": {
+              "lo": 1.48899884,
+              "hi": 7.843462183
+            },
+            "bootstrap_percentile": {
+              "lo": 1.431593004,
+              "hi": 2.92818123
+            }
+          },
+          "nulls": {
+            "deff_one": {
+              "null_value": 1.0,
+              "observed_studentised_distance": 2.709099499,
+              "populations": {
+                "binomial_deff_one": {
+                  "n_replicates_with_studentised_distance_at_least_observed": 0,
+                  "n_replicates_with_studentised_distance_at_most_observed": 10000,
+                  "p_at_least_observed": 9.9990001e-05,
+                  "p_at_most_observed": 1.0
+                }
+              },
+              "largest_p_at_least_observed": 9.9990001e-05,
+              "largest_p_at_most_observed": 1.0
+            },
+            "deff_threshold": {
+              "null_value": 2.0,
+              "observed_studentised_distance": 0.3709505724,
+              "populations": {
+                "beta_binomial_threshold": {
+                  "n_replicates_with_studentised_distance_at_least_observed": 2539,
+                  "n_replicates_with_studentised_distance_at_most_observed": 7461,
+                  "p_at_least_observed": 0.2539746025,
+                  "p_at_most_observed": 0.7461253875
+                },
+                "all_or_nothing_threshold": {
+                  "n_replicates_with_studentised_distance_at_least_observed": 144,
+                  "n_replicates_with_studentised_distance_at_most_observed": 9856,
+                  "p_at_least_observed": 0.01449855014,
+                  "p_at_most_observed": 0.9856014399
+                }
+              },
+              "largest_p_at_least_observed": 0.2539746025,
+              "largest_p_at_most_observed": 0.9856014399
+            }
+          }
+        }
+      },
+      "hand_eq2": {
+        "worker": {
+          "n_clusters": 1999,
+          "n_frames": 9983,
+          "largest_cluster": 112,
+          "kish_factor": 9.687368526,
+          "pooled_rate": 0.8204948412,
+          "deff_linearised": 1.657988085,
+          "jackknife_se": 0.08063864655,
+          "largest_cluster_share": 0.02660170381,
+          "populations": {
+            "binomial_deff_one": {
+              "truth": 1.0,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 0.9995853264,
+              "sd_deff": 0.04118497113,
+              "mean_jackknife_se": 0.04066403927,
+              "mean_se_over_sd": 0.9873514089,
+              "normal": {
+                "n_covered": 9466,
+                "n_interval_wholly_above_truth": 118,
+                "n_interval_wholly_below_truth": 416,
+                "coverage": 0.9466,
+                "rate_interval_wholly_above_truth": 0.0118,
+                "rate_interval_wholly_below_truth": 0.0416
+              },
+              "log": {
+                "n_covered": 9479,
+                "n_interval_wholly_above_truth": 149,
+                "n_interval_wholly_below_truth": 372,
+                "coverage": 0.9479,
+                "rate_interval_wholly_above_truth": 0.0149,
+                "rate_interval_wholly_below_truth": 0.0372
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -3.021460827,
+                "q0.025": -2.288851556,
+                "q0.05": -1.865182544,
+                "q0.5": -0.05447201262,
+                "q0.95": 1.439141159,
+                "q0.975": 1.702473889,
+                "q0.995": 2.243514338
+              },
+              "deff_quantiles": {
+                "q0.025": 0.923273662,
+                "q0.975": 1.086365009
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.9925,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.2618,
+                "median_largest_cluster_share": 0.01890625512
+              }
+            },
+            "beta_binomial_observed": {
+              "truth": 1.657988085,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.651620187,
+              "sd_deff": 0.2049886613,
+              "mean_jackknife_se": 0.1705777858,
+              "mean_se_over_sd": 0.8321327862,
+              "normal": {
+                "n_covered": 8197,
+                "n_interval_wholly_above_truth": 0,
+                "n_interval_wholly_below_truth": 1803,
+                "coverage": 0.8197,
+                "rate_interval_wholly_above_truth": 0.0,
+                "rate_interval_wholly_below_truth": 0.1803
+              },
+              "log": {
+                "n_covered": 8315,
+                "n_interval_wholly_above_truth": 1,
+                "n_interval_wholly_below_truth": 1684,
+                "coverage": 0.8315,
+                "rate_interval_wholly_above_truth": 0.0001,
+                "rate_interval_wholly_below_truth": 0.1684
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -5.483623418,
+                "q0.025": -4.199366993,
+                "q0.05": -3.526037015,
+                "q0.5": -0.3869061754,
+                "q0.95": 0.9256702995,
+                "q0.975": 1.053424472,
+                "q0.995": 1.306988891
+              },
+              "deff_quantiles": {
+                "q0.025": 1.395440719,
+                "q0.975": 2.17080281
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.2002,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.9075,
+                "median_largest_cluster_share": 0.06601570658
+              },
+              "intra_cluster_correlation": 0.07574078197
+            },
+            "beta_binomial_threshold": {
+              "truth": 2.0,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.989031739,
+              "sd_deff": 0.3054594303,
+              "mean_jackknife_se": 0.2457114105,
+              "mean_se_over_sd": 0.8043994917,
+              "normal": {
+                "n_covered": 8012,
+                "n_interval_wholly_above_truth": 0,
+                "n_interval_wholly_below_truth": 1988,
+                "coverage": 0.8012,
+                "rate_interval_wholly_above_truth": 0.0,
+                "rate_interval_wholly_below_truth": 0.1988
+              },
+              "log": {
+                "n_covered": 8158,
+                "n_interval_wholly_above_truth": 1,
+                "n_interval_wholly_below_truth": 1841,
+                "coverage": 0.8158,
+                "rate_interval_wholly_above_truth": 0.0001,
+                "rate_interval_wholly_below_truth": 0.1841
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -5.972203159,
+                "q0.025": -4.542441257,
+                "q0.05": -3.785320225,
+                "q0.5": -0.4432998296,
+                "q0.95": 0.8807999372,
+                "q0.975": 1.000971002,
+                "q0.995": 1.248654508
+              },
+              "deff_quantiles": {
+                "q0.025": 1.645015074,
+                "q0.975": 2.83985523
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.0474,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.9476,
+                "median_largest_cluster_share": 0.07707437217
+              },
+              "intra_cluster_correlation": 0.1151096557
+            },
+            "all_or_nothing_observed": {
+              "truth": 1.657988085,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.650460594,
+              "sd_deff": 0.7887761978,
+              "mean_jackknife_se": 0.3095064544,
+              "mean_se_over_sd": 0.392388177,
+              "normal": {
+                "n_covered": 5784,
+                "n_interval_wholly_above_truth": 0,
+                "n_interval_wholly_below_truth": 4216,
+                "coverage": 0.5784,
+                "rate_interval_wholly_above_truth": 0.0,
+                "rate_interval_wholly_below_truth": 0.4216
+              },
+              "log": {
+                "n_covered": 6107,
+                "n_interval_wholly_above_truth": 16,
+                "n_interval_wholly_below_truth": 3877,
+                "coverage": 0.6107,
+                "rate_interval_wholly_above_truth": 0.0016,
+                "rate_interval_wholly_below_truth": 0.3877
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -7.963401368,
+                "q0.025": -6.066557637,
+                "q0.05": -5.236326595,
+                "q0.5": -1.574048405,
+                "q0.95": 0.8888687281,
+                "q0.975": 0.9608300576,
+                "q0.995": 1.1635081
+              },
+              "deff_quantiles": {
+                "q0.025": 1.228183027,
+                "q0.975": 4.309265551
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.0885,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.9737,
+                "median_largest_cluster_share": 0.05422764811
+              },
+              "intra_cluster_correlation": 0.07574078197
+            },
+            "all_or_nothing_threshold": {
+              "truth": 2.0,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.989211104,
+              "sd_deff": 0.9400876959,
+              "mean_jackknife_se": 0.418696927,
+              "mean_se_over_sd": 0.4453807116,
+              "normal": {
+                "n_covered": 5540,
+                "n_interval_wholly_above_truth": 0,
+                "n_interval_wholly_below_truth": 4460,
+                "coverage": 0.554,
+                "rate_interval_wholly_above_truth": 0.0,
+                "rate_interval_wholly_below_truth": 0.446
+              },
+              "log": {
+                "n_covered": 5840,
+                "n_interval_wholly_above_truth": 35,
+                "n_interval_wholly_below_truth": 4125,
+                "coverage": 0.584,
+                "rate_interval_wholly_above_truth": 0.0035,
+                "rate_interval_wholly_below_truth": 0.4125
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -8.040650196,
+                "q0.025": -6.186077688,
+                "q0.05": -5.350746365,
+                "q0.5": -1.654247142,
+                "q0.95": 0.8977861936,
+                "q0.975": 0.960645481,
+                "q0.995": 1.197927113
+              },
+              "deff_quantiles": {
+                "q0.025": 1.422934993,
+                "q0.975": 4.872684183
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.0075,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.986,
+                "median_largest_cluster_share": 0.06292362087
+              },
+              "intra_cluster_correlation": 0.1151096557
+            },
+            "cluster_bootstrap": {
+              "truth": 1.657158677,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.654095695,
+              "sd_deff": 0.07840666606,
+              "mean_jackknife_se": 0.07941120108,
+              "mean_se_over_sd": 1.012811857,
+              "normal": {
+                "n_covered": 9436,
+                "n_interval_wholly_above_truth": 108,
+                "n_interval_wholly_below_truth": 456,
+                "coverage": 0.9436,
+                "rate_interval_wholly_above_truth": 0.0108,
+                "rate_interval_wholly_below_truth": 0.0456
+              },
+              "log": {
+                "n_covered": 9453,
+                "n_interval_wholly_above_truth": 152,
+                "n_interval_wholly_below_truth": 395,
+                "coverage": 0.9453,
+                "rate_interval_wholly_above_truth": 0.0152,
+                "rate_interval_wholly_below_truth": 0.0395
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -3.086783618,
+                "q0.025": -2.320594369,
+                "q0.05": -1.902678886,
+                "q0.5": -0.05165248632,
+                "q0.95": 1.42714646,
+                "q0.975": 1.681160733,
+                "q0.995": 2.161144433
+              },
+              "deff_quantiles": {
+                "q0.025": 1.503941761,
+                "q0.975": 1.813246801
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.5636,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.2814,
+                "median_largest_cluster_share": 0.02483891424
+              }
+            }
+          },
+          "observed_intervals": {
+            "normal": {
+              "lo": 1.499939242,
+              "hi": 1.816036928
+            },
+            "log": {
+              "lo": 1.507238532,
+              "hi": 1.823815165
+            },
+            "studentised_beta_binomial_observed": {
+              "lo": 1.573041362,
+              "hi": 1.996619356
+            },
+            "studentised_all_or_nothing_observed": {
+              "lo": 1.58050805,
+              "hi": 2.147187083
+            },
+            "studentised_cluster_bootstrap": {
+              "lo": 1.522421559,
+              "hi": 1.845117675
+            },
+            "studentised_widest": {
+              "lo": 1.522421559,
+              "hi": 2.147187083
+            },
+            "bootstrap_percentile": {
+              "lo": 1.503941761,
+              "hi": 1.813246801
+            }
+          },
+          "nulls": {
+            "deff_one": {
+              "null_value": 1.0,
+              "observed_studentised_distance": 8.159711423,
+              "populations": {
+                "binomial_deff_one": {
+                  "n_replicates_with_studentised_distance_at_least_observed": 0,
+                  "n_replicates_with_studentised_distance_at_most_observed": 10000,
+                  "p_at_least_observed": 9.9990001e-05,
+                  "p_at_most_observed": 1.0
+                }
+              },
+              "largest_p_at_least_observed": 9.9990001e-05,
+              "largest_p_at_most_observed": 1.0
+            },
+            "deff_threshold": {
+              "null_value": 2.0,
+              "observed_studentised_distance": -4.241290363,
+              "populations": {
+                "beta_binomial_threshold": {
+                  "n_replicates_with_studentised_distance_at_least_observed": 9656,
+                  "n_replicates_with_studentised_distance_at_most_observed": 344,
+                  "p_at_least_observed": 0.9656034397,
+                  "p_at_most_observed": 0.03449655034
+                },
+                "all_or_nothing_threshold": {
+                  "n_replicates_with_studentised_distance_at_least_observed": 8749,
+                  "n_replicates_with_studentised_distance_at_most_observed": 1251,
+                  "p_at_least_observed": 0.8749125087,
+                  "p_at_most_observed": 0.1251874813
+                }
+              },
+              "largest_p_at_least_observed": 0.9656034397,
+              "largest_p_at_most_observed": 0.1251874813
+            }
+          }
+        },
+        "factory": {
+          "n_clusters": 85,
+          "n_frames": 9983,
+          "largest_cluster": 622,
+          "kish_factor": 257.4631874,
+          "pooled_rate": 0.8204948412,
+          "deff_linearised": 3.979340187,
+          "jackknife_se": 0.7917748747,
+          "largest_cluster_share": 0.1638310223,
+          "populations": {
+            "binomial_deff_one": {
+              "truth": 1.0,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 0.9862035686,
+              "sd_deff": 0.222608862,
+              "mean_jackknife_se": 0.2144897841,
+              "mean_se_over_sd": 0.963527607,
+              "normal": {
+                "n_covered": 8878,
+                "n_interval_wholly_above_truth": 41,
+                "n_interval_wholly_below_truth": 1081,
+                "coverage": 0.8878,
+                "rate_interval_wholly_above_truth": 0.0041,
+                "rate_interval_wholly_below_truth": 0.1081
+              },
+              "log": {
+                "n_covered": 9167,
+                "n_interval_wholly_above_truth": 141,
+                "n_interval_wholly_below_truth": 692,
+                "coverage": 0.9167,
+                "rate_interval_wholly_above_truth": 0.0141,
+                "rate_interval_wholly_below_truth": 0.0692
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -4.465102347,
+                "q0.025": -3.28143384,
+                "q0.05": -2.690379243,
+                "q0.5": -0.1745632202,
+                "q0.95": 1.224163151,
+                "q0.975": 1.447313396,
+                "q0.995": 1.919942797
+              },
+              "deff_quantiles": {
+                "q0.025": 0.6176162597,
+                "q0.975": 1.496151327
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.9991,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.3962,
+                "median_largest_cluster_share": 0.1484557005
+              }
+            },
+            "beta_binomial_observed": {
+              "truth": 3.979340187,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 3.852706103,
+              "sd_deff": 1.278128982,
+              "mean_jackknife_se": 1.175693104,
+              "mean_se_over_sd": 0.9198548192,
+              "normal": {
+                "n_covered": 8229,
+                "n_interval_wholly_above_truth": 7,
+                "n_interval_wholly_below_truth": 1764,
+                "coverage": 0.8229,
+                "rate_interval_wholly_above_truth": 0.0007,
+                "rate_interval_wholly_below_truth": 0.1764
+              },
+              "log": {
+                "n_covered": 8684,
+                "n_interval_wholly_above_truth": 58,
+                "n_interval_wholly_below_truth": 1258,
+                "coverage": 0.8684,
+                "rate_interval_wholly_above_truth": 0.0058,
+                "rate_interval_wholly_below_truth": 0.1258
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -6.780061453,
+                "q0.025": -4.776064188,
+                "q0.05": -3.785778782,
+                "q0.5": -0.3247148219,
+                "q0.95": 1.020434469,
+                "q0.975": 1.205973255,
+                "q0.995": 1.514109712
+              },
+              "deff_quantiles": {
+                "q0.025": 1.996763743,
+                "q0.975": 6.91618231
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.3434,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.7953,
+                "median_largest_cluster_share": 0.2288662272
+              },
+              "intra_cluster_correlation": 0.01161702861
+            },
+            "beta_binomial_threshold": {
+              "truth": 2.0,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.950666578,
+              "sd_deff": 0.5616021458,
+              "mean_jackknife_se": 0.5279753758,
+              "mean_se_over_sd": 0.9401235016,
+              "normal": {
+                "n_covered": 8538,
+                "n_interval_wholly_above_truth": 17,
+                "n_interval_wholly_below_truth": 1445,
+                "coverage": 0.8538,
+                "rate_interval_wholly_above_truth": 0.0017,
+                "rate_interval_wholly_below_truth": 0.1445
+              },
+              "log": {
+                "n_covered": 8877,
+                "n_interval_wholly_above_truth": 78,
+                "n_interval_wholly_below_truth": 1045,
+                "coverage": 0.8877,
+                "rate_interval_wholly_above_truth": 0.0078,
+                "rate_interval_wholly_below_truth": 0.1045
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -6.159078265,
+                "q0.025": -4.128790863,
+                "q0.05": -3.317642118,
+                "q0.5": -0.2823583705,
+                "q0.95": 1.071935322,
+                "q0.975": 1.254885658,
+                "q0.995": 1.625334516
+              },
+              "deff_quantiles": {
+                "q0.025": 1.101621084,
+                "q0.975": 3.277184693
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.8583,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.6828,
+                "median_largest_cluster_share": 0.1984014767
+              },
+              "intra_cluster_correlation": 0.003899195086
+            },
+            "all_or_nothing_observed": {
+              "truth": 3.979340187,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 3.543904275,
+              "sd_deff": 11.22867128,
+              "mean_jackknife_se": 2.594015896,
+              "mean_se_over_sd": 0.2310171731,
+              "normal": {
+                "n_covered": 2335,
+                "n_interval_wholly_above_truth": 0,
+                "n_interval_wholly_below_truth": 7665,
+                "coverage": 0.2335,
+                "rate_interval_wholly_above_truth": 0.0,
+                "rate_interval_wholly_below_truth": 0.7665
+              },
+              "log": {
+                "n_covered": 2452,
+                "n_interval_wholly_above_truth": 213,
+                "n_interval_wholly_below_truth": 7335,
+                "coverage": 0.2452,
+                "rate_interval_wholly_above_truth": 0.0213,
+                "rate_interval_wholly_below_truth": 0.7335
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -33.10187058,
+                "q0.025": -27.12783169,
+                "q0.05": -24.49833771,
+                "q0.5": -10.2933185,
+                "q0.95": 0.7362651211,
+                "q0.975": 0.8891222161,
+                "q0.995": 1.032186829
+              },
+              "deff_quantiles": {
+                "q0.025": 0.6658124688,
+                "q0.975": 23.31675156
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.7454,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.6148,
+                "median_largest_cluster_share": 0.1942958981
+              },
+              "intra_cluster_correlation": 0.01161702861
+            },
+            "all_or_nothing_threshold": {
+              "truth": 2.0,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.807790814,
+              "sd_deff": 5.873182175,
+              "mean_jackknife_se": 0.9912452095,
+              "mean_se_over_sd": 0.1687748106,
+              "normal": {
+                "n_covered": 1943,
+                "n_interval_wholly_above_truth": 0,
+                "n_interval_wholly_below_truth": 8057,
+                "coverage": 0.1943,
+                "rate_interval_wholly_above_truth": 0.0,
+                "rate_interval_wholly_below_truth": 0.8057
+              },
+              "log": {
+                "n_covered": 2338,
+                "n_interval_wholly_above_truth": 159,
+                "n_interval_wholly_below_truth": 7503,
+                "coverage": 0.2338,
+                "rate_interval_wholly_above_truth": 0.0159,
+                "rate_interval_wholly_below_truth": 0.7503
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -14.83276894,
+                "q0.025": -11.72964884,
+                "q0.05": -10.35254196,
+                "q0.5": -4.496750759,
+                "q0.95": 0.5569247828,
+                "q0.975": 0.850725997,
+                "q0.995": 0.9857731714
+              },
+              "deff_quantiles": {
+                "q0.025": 0.6311498304,
+                "q0.975": 6.80211526
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.9013,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.489,
+                "median_largest_cluster_share": 0.1619551562
+              },
+              "intra_cluster_correlation": 0.003899195086
+            },
+            "cluster_bootstrap": {
+              "truth": 3.93252442,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 3.858038878,
+              "sd_deff": 0.737760298,
+              "mean_jackknife_se": 0.7628635092,
+              "mean_se_over_sd": 1.034026243,
+              "normal": {
+                "n_covered": 9220,
+                "n_interval_wholly_above_truth": 121,
+                "n_interval_wholly_below_truth": 659,
+                "coverage": 0.922,
+                "rate_interval_wholly_above_truth": 0.0121,
+                "rate_interval_wholly_below_truth": 0.0659
+              },
+              "log": {
+                "n_covered": 9364,
+                "n_interval_wholly_above_truth": 225,
+                "n_interval_wholly_below_truth": 411,
+                "coverage": 0.9364,
+                "rate_interval_wholly_above_truth": 0.0225,
+                "rate_interval_wholly_below_truth": 0.0411
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -4.831307703,
+                "q0.025": -2.950136855,
+                "q0.05": -2.221949737,
+                "q0.5": -0.09196773684,
+                "q0.95": 1.396758836,
+                "q0.975": 1.647843314,
+                "q0.995": 2.286606712
+              },
+              "deff_quantiles": {
+                "q0.025": 2.404665096,
+                "q0.975": 5.278362643
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.5909,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.4362,
+                "median_largest_cluster_share": 0.1560595471
+              }
+            }
+          },
+          "observed_intervals": {
+            "normal": {
+              "lo": 2.427489949,
+              "hi": 5.531190425
+            },
+            "log": {
+              "lo": 2.694302214,
+              "hi": 5.877272506
+            },
+            "studentised_beta_binomial_observed": {
+              "lo": 3.024480864,
+              "hi": 7.760907811
+            },
+            "studentised_all_or_nothing_observed": {
+              "lo": 3.275355556,
+              "hi": 25.45847573
+            },
+            "studentised_cluster_bootstrap": {
+              "lo": 2.674619254,
+              "hi": 6.315184425
+            },
+            "studentised_widest": {
+              "lo": 2.674619254,
+              "hi": 25.45847573
+            },
+            "bootstrap_percentile": {
+              "lo": 2.404665096,
+              "hi": 5.278362643
+            }
+          },
+          "nulls": {
+            "deff_one": {
+              "null_value": 1.0,
+              "observed_studentised_distance": 3.762862756,
+              "populations": {
+                "binomial_deff_one": {
+                  "n_replicates_with_studentised_distance_at_least_observed": 0,
+                  "n_replicates_with_studentised_distance_at_most_observed": 10000,
+                  "p_at_least_observed": 9.9990001e-05,
+                  "p_at_most_observed": 1.0
+                }
+              },
+              "largest_p_at_least_observed": 9.9990001e-05,
+              "largest_p_at_most_observed": 1.0
+            },
+            "deff_threshold": {
+              "null_value": 2.0,
+              "observed_studentised_distance": 2.49987749,
+              "populations": {
+                "beta_binomial_threshold": {
+                  "n_replicates_with_studentised_distance_at_least_observed": 1,
+                  "n_replicates_with_studentised_distance_at_most_observed": 9999,
+                  "p_at_least_observed": 0.000199980002,
+                  "p_at_most_observed": 0.99990001
+                },
+                "all_or_nothing_threshold": {
+                  "n_replicates_with_studentised_distance_at_least_observed": 0,
+                  "n_replicates_with_studentised_distance_at_most_observed": 10000,
+                  "p_at_least_observed": 9.9990001e-05,
+                  "p_at_most_observed": 1.0
+                }
+              },
+              "largest_p_at_least_observed": 0.000199980002,
+              "largest_p_at_most_observed": 1.0
+            }
+          }
+        }
+      },
+      "active_manipulation": {
+        "worker": {
+          "n_clusters": 1999,
+          "n_frames": 9983,
+          "largest_cluster": 112,
+          "kish_factor": 9.687368526,
+          "pooled_rate": 0.9038365221,
+          "deff_linearised": 1.263441528,
+          "jackknife_se": 0.04753191184,
+          "largest_cluster_share": 0.01785412946,
+          "populations": {
+            "binomial_deff_one": {
+              "truth": 1.0,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.000004075,
+              "sd_deff": 0.04179150872,
+              "mean_jackknife_se": 0.04064107001,
+              "mean_se_over_sd": 0.9724719507,
+              "normal": {
+                "n_covered": 9422,
+                "n_interval_wholly_above_truth": 122,
+                "n_interval_wholly_below_truth": 456,
+                "coverage": 0.9422,
+                "rate_interval_wholly_above_truth": 0.0122,
+                "rate_interval_wholly_below_truth": 0.0456
+              },
+              "log": {
+                "n_covered": 9439,
+                "n_interval_wholly_above_truth": 161,
+                "n_interval_wholly_below_truth": 400,
+                "coverage": 0.9439,
+                "rate_interval_wholly_above_truth": 0.0161,
+                "rate_interval_wholly_below_truth": 0.04
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -3.050350941,
+                "q0.025": -2.307664722,
+                "q0.05": -1.905034811,
+                "q0.5": -0.05129468098,
+                "q0.95": 1.454590081,
+                "q0.975": 1.747283748,
+                "q0.995": 2.158014673
+              },
+              "deff_quantiles": {
+                "q0.025": 0.9233985677,
+                "q0.975": 1.088431121
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.8669,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.65,
+                "median_largest_cluster_share": 0.02028758559
+              }
+            },
+            "beta_binomial_observed": {
+              "truth": 1.263441528,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.261109998,
+              "sd_deff": 0.1127483194,
+              "mean_jackknife_se": 0.09147186258,
+              "mean_se_over_sd": 0.8112924703,
+              "normal": {
+                "n_covered": 8674,
+                "n_interval_wholly_above_truth": 4,
+                "n_interval_wholly_below_truth": 1322,
+                "coverage": 0.8674,
+                "rate_interval_wholly_above_truth": 0.0004,
+                "rate_interval_wholly_below_truth": 0.1322
+              },
+              "log": {
+                "n_covered": 8785,
+                "n_interval_wholly_above_truth": 11,
+                "n_interval_wholly_below_truth": 1204,
+                "coverage": 0.8785,
+                "rate_interval_wholly_above_truth": 0.0011,
+                "rate_interval_wholly_below_truth": 0.1204
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -4.525463762,
+                "q0.025": -3.2944964,
+                "q0.05": -2.82573569,
+                "q0.5": -0.3052965236,
+                "q0.95": 1.04704296,
+                "q0.975": 1.207470213,
+                "q0.995": 1.492952863
+              },
+              "deff_quantiles": {
+                "q0.025": 1.113480925,
+                "q0.975": 1.5350836
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.099,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.9546,
+                "median_largest_cluster_share": 0.04290693983
+              },
+              "intra_cluster_correlation": 0.03032466354
+            },
+            "beta_binomial_threshold": {
+              "truth": 2.0,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.989420792,
+              "sd_deff": 0.4100258913,
+              "mean_jackknife_se": 0.2671559975,
+              "mean_se_over_sd": 0.6515588483,
+              "normal": {
+                "n_covered": 7609,
+                "n_interval_wholly_above_truth": 1,
+                "n_interval_wholly_below_truth": 2390,
+                "coverage": 0.7609,
+                "rate_interval_wholly_above_truth": 0.0001,
+                "rate_interval_wholly_below_truth": 0.239
+              },
+              "log": {
+                "n_covered": 7802,
+                "n_interval_wholly_above_truth": 6,
+                "n_interval_wholly_below_truth": 2192,
+                "coverage": 0.7802,
+                "rate_interval_wholly_above_truth": 0.0006,
+                "rate_interval_wholly_below_truth": 0.2192
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -6.218788488,
+                "q0.025": -4.656679019,
+                "q0.05": -3.969164004,
+                "q0.5": -0.7522707159,
+                "q0.95": 0.8930879045,
+                "q0.975": 1.003270961,
+                "q0.995": 1.253982648
+              },
+              "deff_quantiles": {
+                "q0.025": 1.614221977,
+                "q0.975": 3.077276918
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.0,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.9994,
+                "median_largest_cluster_share": 0.06829989315
+              },
+              "intra_cluster_correlation": 0.1151096557
+            },
+            "all_or_nothing_observed": {
+              "truth": 1.263441528,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.246715661,
+              "sd_deff": 0.6449223331,
+              "mean_jackknife_se": 0.1727734237,
+              "mean_se_over_sd": 0.2678980317,
+              "normal": {
+                "n_covered": 6603,
+                "n_interval_wholly_above_truth": 2,
+                "n_interval_wholly_below_truth": 3395,
+                "coverage": 0.6603,
+                "rate_interval_wholly_above_truth": 0.0002,
+                "rate_interval_wholly_below_truth": 0.3395
+              },
+              "log": {
+                "n_covered": 6772,
+                "n_interval_wholly_above_truth": 50,
+                "n_interval_wholly_below_truth": 3178,
+                "coverage": 0.6772,
+                "rate_interval_wholly_above_truth": 0.005,
+                "rate_interval_wholly_below_truth": 0.3178
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -8.081354151,
+                "q0.025": -6.401445825,
+                "q0.05": -5.451847011,
+                "q0.5": -1.138945112,
+                "q0.95": 0.8389401445,
+                "q0.975": 0.9851899168,
+                "q0.995": 1.26580417
+              },
+              "deff_quantiles": {
+                "q0.025": 1.003051546,
+                "q0.975": 1.875195811
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.0905,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.9794,
+                "median_largest_cluster_share": 0.06351774207
+              },
+              "intra_cluster_correlation": 0.03032466354
+            },
+            "all_or_nothing_threshold": {
+              "truth": 2.0,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.969423902,
+              "sd_deff": 1.354646997,
+              "mean_jackknife_se": 0.4778840513,
+              "mean_se_over_sd": 0.352773861,
+              "normal": {
+                "n_covered": 5711,
+                "n_interval_wholly_above_truth": 0,
+                "n_interval_wholly_below_truth": 4289,
+                "coverage": 0.5711,
+                "rate_interval_wholly_above_truth": 0.0,
+                "rate_interval_wholly_below_truth": 0.4289
+              },
+              "log": {
+                "n_covered": 6063,
+                "n_interval_wholly_above_truth": 130,
+                "n_interval_wholly_below_truth": 3807,
+                "coverage": 0.6063,
+                "rate_interval_wholly_above_truth": 0.013,
+                "rate_interval_wholly_below_truth": 0.3807
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -9.27025386,
+                "q0.025": -6.650905109,
+                "q0.05": -5.633707,
+                "q0.5": -1.633297625,
+                "q0.95": 0.8523977812,
+                "q0.975": 0.9558743903,
+                "q0.995": 1.184319672
+              },
+              "deff_quantiles": {
+                "q0.025": 1.309996446,
+                "q0.975": 4.796377379
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.0001,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 1.0,
+                "median_largest_cluster_share": 0.08032691641
+              },
+              "intra_cluster_correlation": 0.1151096557
+            },
+            "cluster_bootstrap": {
+              "truth": 1.262809491,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.262177468,
+              "sd_deff": 0.04701292053,
+              "mean_jackknife_se": 0.04736158133,
+              "mean_se_over_sd": 1.007416276,
+              "normal": {
+                "n_covered": 9502,
+                "n_interval_wholly_above_truth": 166,
+                "n_interval_wholly_below_truth": 332,
+                "coverage": 0.9502,
+                "rate_interval_wholly_above_truth": 0.0166,
+                "rate_interval_wholly_below_truth": 0.0332
+              },
+              "log": {
+                "n_covered": 9500,
+                "n_interval_wholly_above_truth": 207,
+                "n_interval_wholly_below_truth": 293,
+                "coverage": 0.95,
+                "rate_interval_wholly_above_truth": 0.0207,
+                "rate_interval_wholly_below_truth": 0.0293
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -2.965218629,
+                "q0.025": -2.118215468,
+                "q0.05": -1.741795252,
+                "q0.5": -0.03514266545,
+                "q0.95": 1.537949623,
+                "q0.975": 1.832826164,
+                "q0.995": 2.334483324
+              },
+              "deff_quantiles": {
+                "q0.025": 1.170663698,
+                "q0.975": 1.356569654
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.5342,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.2769,
+                "median_largest_cluster_share": 0.01686487947
+              }
+            }
+          },
+          "observed_intervals": {
+            "normal": {
+              "lo": 1.170280692,
+              "hi": 1.356602363
+            },
+            "log": {
+              "lo": 1.17363245,
+              "hi": 1.360123004
+            },
+            "studentised_beta_binomial_observed": {
+              "lo": 1.20604816,
+              "hi": 1.42003524
+            },
+            "studentised_all_or_nothing_observed": {
+              "lo": 1.216613567,
+              "hi": 1.567714486
+            },
+            "studentised_cluster_bootstrap": {
+              "lo": 1.176323796,
+              "hi": 1.364124358
+            },
+            "studentised_widest": {
+              "lo": 1.176323796,
+              "hi": 1.567714486
+            },
+            "bootstrap_percentile": {
+              "lo": 1.170663698,
+              "hi": 1.356569654
+            }
+          },
+          "nulls": {
+            "deff_one": {
+              "null_value": 1.0,
+              "observed_studentised_distance": 5.542413872,
+              "populations": {
+                "binomial_deff_one": {
+                  "n_replicates_with_studentised_distance_at_least_observed": 0,
+                  "n_replicates_with_studentised_distance_at_most_observed": 10000,
+                  "p_at_least_observed": 9.9990001e-05,
+                  "p_at_most_observed": 1.0
+                }
+              },
+              "largest_p_at_least_observed": 9.9990001e-05,
+              "largest_p_at_most_observed": 1.0
+            },
+            "deff_threshold": {
+              "null_value": 2.0,
+              "observed_studentised_distance": -15.49608345,
+              "populations": {
+                "beta_binomial_threshold": {
+                  "n_replicates_with_studentised_distance_at_least_observed": 10000,
+                  "n_replicates_with_studentised_distance_at_most_observed": 0,
+                  "p_at_least_observed": 1.0,
+                  "p_at_most_observed": 9.9990001e-05
+                },
+                "all_or_nothing_threshold": {
+                  "n_replicates_with_studentised_distance_at_least_observed": 9998,
+                  "n_replicates_with_studentised_distance_at_most_observed": 2,
+                  "p_at_least_observed": 0.99980002,
+                  "p_at_most_observed": 0.000299970003
+                }
+              },
+              "largest_p_at_least_observed": 1.0,
+              "largest_p_at_most_observed": 0.000299970003
+            }
+          }
+        },
+        "factory": {
+          "n_clusters": 85,
+          "n_frames": 9983,
+          "largest_cluster": 622,
+          "kish_factor": 257.4631874,
+          "pooled_rate": 0.9038365221,
+          "deff_linearised": 3.707921192,
+          "jackknife_se": 0.7913758653,
+          "largest_cluster_share": 0.1667347935,
+          "populations": {
+            "binomial_deff_one": {
+              "truth": 1.0,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 0.9824022653,
+              "sd_deff": 0.2204035927,
+              "mean_jackknife_se": 0.213966478,
+              "mean_se_over_sd": 0.9707939665,
+              "normal": {
+                "n_covered": 8910,
+                "n_interval_wholly_above_truth": 35,
+                "n_interval_wholly_below_truth": 1055,
+                "coverage": 0.891,
+                "rate_interval_wholly_above_truth": 0.0035,
+                "rate_interval_wholly_below_truth": 0.1055
+              },
+              "log": {
+                "n_covered": 9185,
+                "n_interval_wholly_above_truth": 140,
+                "n_interval_wholly_below_truth": 675,
+                "coverage": 0.9185,
+                "rate_interval_wholly_above_truth": 0.014,
+                "rate_interval_wholly_below_truth": 0.0675
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -4.843662017,
+                "q0.025": -3.352131513,
+                "q0.05": -2.676000858,
+                "q0.5": -0.2001271205,
+                "q0.95": 1.196464206,
+                "q0.975": 1.430017317,
+                "q0.995": 1.882195121
+              },
+              "deff_quantiles": {
+                "q0.025": 0.6172125444,
+                "q0.975": 1.476896507
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.9994,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.3822,
+                "median_largest_cluster_share": 0.1491903509
+              }
+            },
+            "beta_binomial_observed": {
+              "truth": 3.707921192,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 3.584827874,
+              "sd_deff": 1.203292387,
+              "mean_jackknife_se": 1.088463641,
+              "mean_se_over_sd": 0.9045712019,
+              "normal": {
+                "n_covered": 8226,
+                "n_interval_wholly_above_truth": 9,
+                "n_interval_wholly_below_truth": 1765,
+                "coverage": 0.8226,
+                "rate_interval_wholly_above_truth": 0.0009,
+                "rate_interval_wholly_below_truth": 0.1765
+              },
+              "log": {
+                "n_covered": 8676,
+                "n_interval_wholly_above_truth": 82,
+                "n_interval_wholly_below_truth": 1242,
+                "coverage": 0.8676,
+                "rate_interval_wholly_above_truth": 0.0082,
+                "rate_interval_wholly_below_truth": 0.1242
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -6.959058568,
+                "q0.025": -4.670966134,
+                "q0.05": -3.746009902,
+                "q0.5": -0.3510233294,
+                "q0.95": 1.021659141,
+                "q0.975": 1.210823439,
+                "q0.995": 1.584122007
+              },
+              "deff_quantiles": {
+                "q0.025": 1.868411868,
+                "q0.975": 6.475303634
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.402,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.7865,
+                "median_largest_cluster_share": 0.2251430744
+              },
+              "intra_cluster_correlation": 0.010558713
+            },
+            "beta_binomial_threshold": {
+              "truth": 2.0,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.942547616,
+              "sd_deff": 0.5636050886,
+              "mean_jackknife_se": 0.523691108,
+              "mean_se_over_sd": 0.9291809436,
+              "normal": {
+                "n_covered": 8426,
+                "n_interval_wholly_above_truth": 9,
+                "n_interval_wholly_below_truth": 1565,
+                "coverage": 0.8426,
+                "rate_interval_wholly_above_truth": 0.0009,
+                "rate_interval_wholly_below_truth": 0.1565
+              },
+              "log": {
+                "n_covered": 8807,
+                "n_interval_wholly_above_truth": 89,
+                "n_interval_wholly_below_truth": 1104,
+                "coverage": 0.8807,
+                "rate_interval_wholly_above_truth": 0.0089,
+                "rate_interval_wholly_below_truth": 0.1104
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -6.138190001,
+                "q0.025": -4.203554712,
+                "q0.05": -3.365901979,
+                "q0.5": -0.2915333078,
+                "q0.95": 1.088937827,
+                "q0.975": 1.304043585,
+                "q0.995": 1.657708063
+              },
+              "deff_quantiles": {
+                "q0.025": 1.092348608,
+                "q0.975": 3.283217722
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.8677,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.6751,
+                "median_largest_cluster_share": 0.1994050481
+              },
+              "intra_cluster_correlation": 0.003899195086
+            },
+            "all_or_nothing_observed": {
+              "truth": 3.707921192,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 3.056211978,
+              "sd_deff": 13.28863158,
+              "mean_jackknife_se": 2.180361474,
+              "mean_se_over_sd": 0.164077201,
+              "normal": {
+                "n_covered": 1322,
+                "n_interval_wholly_above_truth": 0,
+                "n_interval_wholly_below_truth": 8678,
+                "coverage": 0.1322,
+                "rate_interval_wholly_above_truth": 0.0,
+                "rate_interval_wholly_below_truth": 0.8678
+              },
+              "log": {
+                "n_covered": 1344,
+                "n_interval_wholly_above_truth": 227,
+                "n_interval_wholly_below_truth": 8429,
+                "coverage": 0.1344,
+                "rate_interval_wholly_above_truth": 0.0227,
+                "rate_interval_wholly_below_truth": 0.8429
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -31.98158222,
+                "q0.025": -25.64995411,
+                "q0.05": -23.05754613,
+                "q0.5": -10.92531619,
+                "q0.95": 0.3512104601,
+                "q0.975": 0.8715545224,
+                "q0.995": 0.9870807403
+              },
+              "deff_quantiles": {
+                "q0.025": 0.6531413834,
+                "q0.975": 20.10248638
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.8629,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.5359,
+                "median_largest_cluster_share": 0.1758774985
+              },
+              "intra_cluster_correlation": 0.010558713
+            },
+            "all_or_nothing_threshold": {
+              "truth": 2.0,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 1.707481794,
+              "sd_deff": 7.26583925,
+              "mean_jackknife_se": 0.8972700472,
+              "mean_se_over_sd": 0.1234915908,
+              "normal": {
+                "n_covered": 1628,
+                "n_interval_wholly_above_truth": 0,
+                "n_interval_wholly_below_truth": 8372,
+                "coverage": 0.1628,
+                "rate_interval_wholly_above_truth": 0.0,
+                "rate_interval_wholly_below_truth": 0.8372
+              },
+              "log": {
+                "n_covered": 2108,
+                "n_interval_wholly_above_truth": 112,
+                "n_interval_wholly_below_truth": 7780,
+                "coverage": 0.2108,
+                "rate_interval_wholly_above_truth": 0.0112,
+                "rate_interval_wholly_below_truth": 0.778
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -15.2611848,
+                "q0.025": -11.76129487,
+                "q0.05": -10.39935979,
+                "q0.5": -4.624847266,
+                "q0.95": 0.03025083464,
+                "q0.975": 0.7017976502,
+                "q0.995": 0.9736545968
+              },
+              "deff_quantiles": {
+                "q0.025": 0.6358034773,
+                "q0.975": 4.294879023
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.9442,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.4612,
+                "median_largest_cluster_share": 0.1598261329
+              },
+              "intra_cluster_correlation": 0.003899195086
+            },
+            "cluster_bootstrap": {
+              "truth": 3.664298589,
+              "n_replicates": 10000,
+              "n_degenerate": 0,
+              "mean_deff": 3.564153272,
+              "sd_deff": 0.7202391194,
+              "mean_jackknife_se": 0.7296946212,
+              "mean_se_over_sd": 1.013128281,
+              "normal": {
+                "n_covered": 9048,
+                "n_interval_wholly_above_truth": 122,
+                "n_interval_wholly_below_truth": 830,
+                "coverage": 0.9048,
+                "rate_interval_wholly_above_truth": 0.0122,
+                "rate_interval_wholly_below_truth": 0.083
+              },
+              "log": {
+                "n_covered": 9193,
+                "n_interval_wholly_above_truth": 235,
+                "n_interval_wholly_below_truth": 572,
+                "coverage": 0.9193,
+                "rate_interval_wholly_above_truth": 0.0235,
+                "rate_interval_wholly_below_truth": 0.0572
+              },
+              "studentised_error_quantiles": {
+                "q0.005": -5.366910118,
+                "q0.025": -3.341049334,
+                "q0.05": -2.531362269,
+                "q0.5": -0.1419440851,
+                "q0.95": 1.368643021,
+                "q0.975": 1.666763826,
+                "q0.995": 2.249602174
+              },
+              "deff_quantiles": {
+                "q0.025": 2.189800409,
+                "q0.975": 4.987281086
+              },
+              "observed_data_in_this_population": {
+                "rate_of_replicates_with_jackknife_se_at_most_observed": 0.6551,
+                "rate_of_replicates_with_largest_cluster_share_at_least_observed": 0.4326,
+                "median_largest_cluster_share": 0.1573509718
+              }
+            }
+          },
+          "observed_intervals": {
+            "normal": {
+              "lo": 2.156852997,
+              "hi": 5.258989386
+            },
+            "log": {
+              "lo": 2.440393563,
+              "hi": 5.633796029
+            },
+            "studentised_beta_binomial_observed": {
+              "lo": 2.749704745,
+              "hi": 7.404411058
+            },
+            "studentised_all_or_nothing_observed": {
+              "lo": 3.018193977,
+              "hi": 24.00667582
+            },
+            "studentised_cluster_bootstrap": {
+              "lo": 2.388884527,
+              "hi": 6.351947
+            },
+            "studentised_widest": {
+              "lo": 2.388884527,
+              "hi": 24.00667582
+            },
+            "bootstrap_percentile": {
+              "lo": 2.189800409,
+              "hi": 4.987281086
+            }
+          },
+          "nulls": {
+            "deff_one": {
+              "null_value": 1.0,
+              "observed_studentised_distance": 3.421788951,
+              "populations": {
+                "binomial_deff_one": {
+                  "n_replicates_with_studentised_distance_at_least_observed": 0,
+                  "n_replicates_with_studentised_distance_at_most_observed": 10000,
+                  "p_at_least_observed": 9.9990001e-05,
+                  "p_at_most_observed": 1.0
+                }
+              },
+              "largest_p_at_least_observed": 9.9990001e-05,
+              "largest_p_at_most_observed": 1.0
+            },
+            "deff_threshold": {
+              "null_value": 2.0,
+              "observed_studentised_distance": 2.158166892,
+              "populations": {
+                "beta_binomial_threshold": {
+                  "n_replicates_with_studentised_distance_at_least_observed": 1,
+                  "n_replicates_with_studentised_distance_at_most_observed": 9999,
+                  "p_at_least_observed": 0.000199980002,
+                  "p_at_most_observed": 0.99990001
+                },
+                "all_or_nothing_threshold": {
+                  "n_replicates_with_studentised_distance_at_least_observed": 0,
+                  "n_replicates_with_studentised_distance_at_most_observed": 10000,
+                  "p_at_least_observed": 9.9990001e-05,
+                  "p_at_most_observed": 1.0
+                }
+              },
+              "largest_p_at_least_observed": 0.000199980002,
+              "largest_p_at_most_observed": 1.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "summary": {
+    "n_cells": 6,
+    "n_populations": 6,
+    "nominal": 0.95,
+    "monte_carlo_se_of_a_coverage_at_nominal": 0.002179449472,
+    "coverage": {
+      "worker": {
+        "normal": {
+          "by_population": {
+            "binomial_deff_one": {
+              "coverage_min": 0.9396,
+              "coverage_max": 0.9487,
+              "rate_wholly_above_truth_max": 0.0122,
+              "rate_wholly_below_truth_max": 0.0497
+            },
+            "beta_binomial_observed": {
+              "coverage_min": 0.8197,
+              "coverage_max": 0.8914,
+              "rate_wholly_above_truth_max": 0.0011,
+              "rate_wholly_below_truth_max": 0.1803
+            },
+            "beta_binomial_threshold": {
+              "coverage_min": 0.6824,
+              "coverage_max": 0.8518,
+              "rate_wholly_above_truth_max": 0.0002,
+              "rate_wholly_below_truth_max": 0.3176
+            },
+            "all_or_nothing_observed": {
+              "coverage_min": 0.5784,
+              "coverage_max": 0.698,
+              "rate_wholly_above_truth_max": 0.0002,
+              "rate_wholly_below_truth_max": 0.4216
+            },
+            "all_or_nothing_threshold": {
+              "coverage_min": 0.554,
+              "coverage_max": 0.6631,
+              "rate_wholly_above_truth_max": 0.0001,
+              "rate_wholly_below_truth_max": 0.446
+            },
+            "cluster_bootstrap": {
+              "coverage_min": 0.9287,
+              "coverage_max": 0.9502,
+              "rate_wholly_above_truth_max": 0.0166,
+              "rate_wholly_below_truth_max": 0.0618
+            }
+          },
+          "coverage_min": 0.554,
+          "coverage_max": 0.9502,
+          "rate_wholly_above_truth_max": 0.0166,
+          "rate_wholly_below_truth_max": 0.446,
+          "n_cell_populations": 36,
+          "n_cell_populations_with_coverage_below_nominal_by_more_than_two_mc_se": 33
+        },
+        "log": {
+          "by_population": {
+            "binomial_deff_one": {
+              "coverage_min": 0.942,
+              "coverage_max": 0.9503,
+              "rate_wholly_above_truth_max": 0.0161,
+              "rate_wholly_below_truth_max": 0.0453
+            },
+            "beta_binomial_observed": {
+              "coverage_min": 0.8315,
+              "coverage_max": 0.8998,
+              "rate_wholly_above_truth_max": 0.0026,
+              "rate_wholly_below_truth_max": 0.1684
+            },
+            "beta_binomial_threshold": {
+              "coverage_min": 0.7077,
+              "coverage_max": 0.8654,
+              "rate_wholly_above_truth_max": 0.002,
+              "rate_wholly_below_truth_max": 0.2913
+            },
+            "all_or_nothing_observed": {
+              "coverage_min": 0.5986,
+              "coverage_max": 0.7163,
+              "rate_wholly_above_truth_max": 0.0054,
+              "rate_wholly_below_truth_max": 0.396
+            },
+            "all_or_nothing_threshold": {
+              "coverage_min": 0.584,
+              "coverage_max": 0.6995,
+              "rate_wholly_above_truth_max": 0.013,
+              "rate_wholly_below_truth_max": 0.4125
+            },
+            "cluster_bootstrap": {
+              "coverage_min": 0.9331,
+              "coverage_max": 0.95,
+              "rate_wholly_above_truth_max": 0.0207,
+              "rate_wholly_below_truth_max": 0.0534
+            }
+          },
+          "coverage_min": 0.584,
+          "coverage_max": 0.9503,
+          "rate_wholly_above_truth_max": 0.0207,
+          "rate_wholly_below_truth_max": 0.4125,
+          "n_cell_populations": 36,
+          "n_cell_populations_with_coverage_below_nominal_by_more_than_two_mc_se": 31
+        },
+        "mean_se_over_sd_min": 0.2321183983,
+        "mean_se_over_sd_max": 1.012811857,
+        "n_degenerate_replicates": 0
+      },
+      "factory": {
+        "normal": {
+          "by_population": {
+            "binomial_deff_one": {
+              "coverage_min": 0.8878,
+              "coverage_max": 0.8931,
+              "rate_wholly_above_truth_max": 0.0044,
+              "rate_wholly_below_truth_max": 0.1081
+            },
+            "beta_binomial_observed": {
+              "coverage_min": 0.8221,
+              "coverage_max": 0.8328,
+              "rate_wholly_above_truth_max": 0.0018,
+              "rate_wholly_below_truth_max": 0.1773
+            },
+            "beta_binomial_threshold": {
+              "coverage_min": 0.8372,
+              "coverage_max": 0.8538,
+              "rate_wholly_above_truth_max": 0.0017,
+              "rate_wholly_below_truth_max": 0.1612
+            },
+            "all_or_nothing_observed": {
+              "coverage_min": 0.0824,
+              "coverage_max": 0.2706,
+              "rate_wholly_above_truth_max": 0.0,
+              "rate_wholly_below_truth_max": 0.9176
+            },
+            "all_or_nothing_threshold": {
+              "coverage_min": 0.1165,
+              "coverage_max": 0.1995,
+              "rate_wholly_above_truth_max": 0.0001,
+              "rate_wholly_below_truth_max": 0.8834
+            },
+            "cluster_bootstrap": {
+              "coverage_min": 0.9048,
+              "coverage_max": 0.9337,
+              "rate_wholly_above_truth_max": 0.0122,
+              "rate_wholly_below_truth_max": 0.0836
+            }
+          },
+          "coverage_min": 0.0824,
+          "coverage_max": 0.9337,
+          "rate_wholly_above_truth_max": 0.0122,
+          "rate_wholly_below_truth_max": 0.9176,
+          "n_cell_populations": 36,
+          "n_cell_populations_with_coverage_below_nominal_by_more_than_two_mc_se": 36
+        },
+        "log": {
+          "by_population": {
+            "binomial_deff_one": {
+              "coverage_min": 0.9142,
+              "coverage_max": 0.9185,
+              "rate_wholly_above_truth_max": 0.0155,
+              "rate_wholly_below_truth_max": 0.0727
+            },
+            "beta_binomial_observed": {
+              "coverage_min": 0.8605,
+              "coverage_max": 0.8706,
+              "rate_wholly_above_truth_max": 0.0101,
+              "rate_wholly_below_truth_max": 0.1313
+            },
+            "beta_binomial_threshold": {
+              "coverage_min": 0.8764,
+              "coverage_max": 0.8877,
+              "rate_wholly_above_truth_max": 0.0097,
+              "rate_wholly_below_truth_max": 0.1143
+            },
+            "all_or_nothing_observed": {
+              "coverage_min": 0.1041,
+              "coverage_max": 0.3305,
+              "rate_wholly_above_truth_max": 0.0278,
+              "rate_wholly_below_truth_max": 0.8854
+            },
+            "all_or_nothing_threshold": {
+              "coverage_min": 0.1721,
+              "coverage_max": 0.2378,
+              "rate_wholly_above_truth_max": 0.0159,
+              "rate_wholly_below_truth_max": 0.82
+            },
+            "cluster_bootstrap": {
+              "coverage_min": 0.9193,
+              "coverage_max": 0.9485,
+              "rate_wholly_above_truth_max": 0.0235,
+              "rate_wholly_below_truth_max": 0.0572
+            }
+          },
+          "coverage_min": 0.1041,
+          "coverage_max": 0.9485,
+          "rate_wholly_above_truth_max": 0.0278,
+          "rate_wholly_below_truth_max": 0.8854,
+          "n_cell_populations": 36,
+          "n_cell_populations_with_coverage_below_nominal_by_more_than_two_mc_se": 35
+        },
+        "mean_se_over_sd_min": 0.0828667725,
+        "mean_se_over_sd_max": 1.042927492,
+        "n_degenerate_replicates": 0
+      }
+    },
+    "readings_by_interval": {
+      "normal": {
+        "worker_lo_min": 1.115810036,
+        "worker_hi_max": 1.816036928,
+        "n_worker_cells_with_interval_above_one": 6,
+        "n_worker_cells_with_interval_below_threshold": 6,
+        "factory_lo_min": 1.320396834,
+        "factory_hi_max": 7.688682267,
+        "n_factory_cells_with_interval_above_one": 6,
+        "n_factory_cells_with_interval_above_threshold": 3,
+        "n_cells_with_factory_interval_above_worker_interval": 5
+      },
+      "log": {
+        "worker_lo_min": 1.123297257,
+        "worker_hi_max": 1.823815165,
+        "n_worker_cells_with_interval_above_one": 6,
+        "n_worker_cells_with_interval_below_threshold": 6,
+        "factory_lo_min": 1.463982417,
+        "factory_hi_max": 8.098134974,
+        "n_factory_cells_with_interval_above_one": 6,
+        "n_factory_cells_with_interval_above_threshold": 4,
+        "n_cells_with_factory_interval_above_worker_interval": 6
+      },
+      "studentised_beta_binomial_observed": {
+        "worker_lo_min": 1.162447191,
+        "worker_hi_max": 1.996619356,
+        "n_worker_cells_with_interval_above_one": 6,
+        "n_worker_cells_with_interval_below_threshold": 6,
+        "factory_lo_min": 1.618076544,
+        "factory_hi_max": 10.67002349,
+        "n_factory_cells_with_interval_above_one": 6,
+        "n_factory_cells_with_interval_above_threshold": 4,
+        "n_cells_with_factory_interval_above_worker_interval": 6
+      },
+      "studentised_all_or_nothing_observed": {
+        "worker_lo_min": 1.183780467,
+        "worker_hi_max": 2.147187083,
+        "n_worker_cells_with_interval_above_one": 6,
+        "n_worker_cells_with_interval_below_threshold": 4,
+        "factory_lo_min": 2.092375692,
+        "factory_hi_max": 45.92743126,
+        "n_factory_cells_with_interval_above_one": 6,
+        "n_factory_cells_with_interval_above_threshold": 6,
+        "n_cells_with_factory_interval_above_worker_interval": 6
+      },
+      "studentised_cluster_bootstrap": {
+        "worker_lo_min": 1.139171702,
+        "worker_hi_max": 1.845117675,
+        "n_worker_cells_with_interval_above_one": 6,
+        "n_worker_cells_with_interval_below_threshold": 6,
+        "factory_lo_min": 1.48899884,
+        "factory_hi_max": 8.306390634,
+        "n_factory_cells_with_interval_above_one": 6,
+        "n_factory_cells_with_interval_above_threshold": 4,
+        "n_cells_with_factory_interval_above_worker_interval": 6
+      },
+      "studentised_widest": {
+        "worker_lo_min": 1.139171702,
+        "worker_hi_max": 2.147187083,
+        "n_worker_cells_with_interval_above_one": 6,
+        "n_worker_cells_with_interval_below_threshold": 4,
+        "factory_lo_min": 1.48899884,
+        "factory_hi_max": 45.92743126,
+        "n_factory_cells_with_interval_above_one": 6,
+        "n_factory_cells_with_interval_above_threshold": 4,
+        "n_cells_with_factory_interval_above_worker_interval": 4
+      },
+      "bootstrap_percentile": {
+        "worker_lo_min": 1.123873311,
+        "worker_hi_max": 1.813246801,
+        "n_worker_cells_with_interval_above_one": 6,
+        "n_worker_cells_with_interval_below_threshold": 6,
+        "factory_lo_min": 1.431593004,
+        "factory_hi_max": 7.489399373,
+        "n_factory_cells_with_interval_above_one": 6,
+        "n_factory_cells_with_interval_above_threshold": 3,
+        "n_cells_with_factory_interval_above_worker_interval": 6
+      }
+    },
+    "n_alternative_intervals": 6,
+    "alternatives": {
+      "fewest_worker_cells_with_interval_above_one": 6,
+      "fewest_worker_cells_with_interval_below_threshold": 4,
+      "n_alternatives_with_every_worker_cell_below_threshold": 4,
+      "worker_hi_max": 2.147187083,
+      "fewest_factory_cells_with_interval_above_one": 6,
+      "fewest_factory_cells_with_interval_above_threshold": 3,
+      "most_factory_cells_with_interval_above_threshold": 6,
+      "factory_hi_max": 45.92743126
+    },
+    "observed_data_in_each_population": {
+      "worker": {
+        "beta_binomial_observed": {
+          "rate_with_jackknife_se_at_most_observed_min": 0.099,
+          "rate_with_jackknife_se_at_most_observed_max": 0.6033,
+          "rate_with_largest_cluster_share_at_least_observed_min": 0.3987,
+          "rate_with_largest_cluster_share_at_least_observed_max": 0.9546
+        },
+        "all_or_nothing_observed": {
+          "rate_with_jackknife_se_at_most_observed_min": 0.0771,
+          "rate_with_jackknife_se_at_most_observed_max": 0.3533,
+          "rate_with_largest_cluster_share_at_least_observed_min": 0.7229,
+          "rate_with_largest_cluster_share_at_least_observed_max": 0.9794
+        },
+        "cluster_bootstrap": {
+          "rate_with_jackknife_se_at_most_observed_min": 0.5339,
+          "rate_with_jackknife_se_at_most_observed_max": 0.565,
+          "rate_with_largest_cluster_share_at_least_observed_min": 0.2583,
+          "rate_with_largest_cluster_share_at_least_observed_max": 0.3041
+        }
+      },
+      "factory": {
+        "beta_binomial_observed": {
+          "rate_with_jackknife_se_at_most_observed_min": 0.2361,
+          "rate_with_jackknife_se_at_most_observed_max": 0.402,
+          "rate_with_largest_cluster_share_at_least_observed_min": 0.697,
+          "rate_with_largest_cluster_share_at_least_observed_max": 0.9752
+        },
+        "all_or_nothing_observed": {
+          "rate_with_jackknife_se_at_most_observed_min": 0.637,
+          "rate_with_jackknife_se_at_most_observed_max": 0.923,
+          "rate_with_largest_cluster_share_at_least_observed_min": 0.4327,
+          "rate_with_largest_cluster_share_at_least_observed_max": 0.8756
+        },
+        "cluster_bootstrap": {
+          "rate_with_jackknife_se_at_most_observed_min": 0.4972,
+          "rate_with_jackknife_se_at_most_observed_max": 0.6551,
+          "rate_with_largest_cluster_share_at_least_observed_min": 0.2318,
+          "rate_with_largest_cluster_share_at_least_observed_max": 0.5453
+        }
+      }
+    },
+    "counts_that_differ_from_the_normal_interval": {
+      "log": [
+        "n_factory_cells_with_interval_above_threshold",
+        "n_cells_with_factory_interval_above_worker_interval"
+      ],
+      "studentised_beta_binomial_observed": [
+        "n_factory_cells_with_interval_above_threshold",
+        "n_cells_with_factory_interval_above_worker_interval"
+      ],
+      "studentised_all_or_nothing_observed": [
+        "n_worker_cells_with_interval_below_threshold",
+        "n_factory_cells_with_interval_above_threshold",
+        "n_cells_with_factory_interval_above_worker_interval"
+      ],
+      "studentised_cluster_bootstrap": [
+        "n_factory_cells_with_interval_above_threshold",
+        "n_cells_with_factory_interval_above_worker_interval"
+      ],
+      "studentised_widest": [
+        "n_worker_cells_with_interval_below_threshold",
+        "n_factory_cells_with_interval_above_threshold",
+        "n_cells_with_factory_interval_above_worker_interval"
+      ],
+      "bootstrap_percentile": [
+        "n_cells_with_factory_interval_above_worker_interval"
+      ]
+    },
+    "nulls": {
+      "worker_deff_one_largest_p_at_least_observed": 9.9990001e-05,
+      "worker_deff_threshold_largest_p_at_most_observed": 0.1251874813,
+      "factory_deff_one_largest_p_at_least_observed": 9.9990001e-05,
+      "factory_deff_threshold_p_at_least_observed_by_cell": [
+        0.0599940006,
+        9.9990001e-05,
+        0.004299570043,
+        0.2539746025,
+        0.000199980002,
+        0.000199980002
+      ],
+      "smallest_p_a_simulation_of_this_size_can_give": 9.9990001e-05
+    }
+  }
+}

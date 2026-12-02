@@ -143,6 +143,9 @@ _DEP_FAM = "holm_family_sensitivity"
 _DEP_SIDE = "sidedness_sensitivity.summary"
 _DEP_GOLD = "gold_selection_check.summary"
 _DEFF_INT = "design_effect_interval.summary"
+_DJC = "data/deff_jackknife_coverage_posthoc.json"
+_DJC_W, _DJC_F = "summary.coverage.worker.normal", "summary.coverage.factory.normal"
+_DJC_ALT = "summary.alternatives"
 _COV = "data/ppi_coverage_posthoc.json"
 _CV_THREE = "summary.d113_three_populations"
 _CV_EXACT = "gold_only_exact.comparisons.egocentric-10k_minus_ego4d"
@@ -481,6 +484,24 @@ _MACRO_PINS: tuple[tuple[str, str, str, str], ...] = (
     ("DeffFactoryAboveThreshold", _POSTHOC, f"{_DEFF_INT}.n_factory_cells_with_interval_above_threshold", "raw_int"),
     ("DeffFactoryAboveWorker", _POSTHOC, f"{_DEFF_INT}.n_cells_with_factory_interval_above_worker_interval", "raw_int"),
     ("DeffFactoryLoMin", _POSTHOC, f"{_DEFF_INT}.factory_ci95_lo_min", "ratio2"),
+    # D182: simulated coverage of D171's jackknife intervals, and the counts under other intervals.
+    ("DjcReplicates", _DJC, "replicates", "int_tex"),
+    ("DjcNPopulations", _DJC, "summary.n_populations", "raw_int"),
+    ("DjcWorkerCovMin", _DJC, f"{_DJC_W}.coverage_min", "pct1"),
+    ("DjcWorkerBootCovMin", _DJC, f"{_DJC_W}.by_population.cluster_bootstrap.coverage_min", "pct1"),
+    ("DjcWorkerBootCovMax", _DJC, f"{_DJC_W}.by_population.cluster_bootstrap.coverage_max", "pct1"),
+    ("DjcWorkerAboveMax", _DJC, f"{_DJC_W}.rate_wholly_above_truth_max", "pct1"),
+    ("DjcFactoryCovMin", _DJC, f"{_DJC_F}.coverage_min", "pct1"),
+    ("DjcFactoryBootCovMin", _DJC, f"{_DJC_F}.by_population.cluster_bootstrap.coverage_min", "pct1"),
+    ("DjcFactoryBootCovMax", _DJC, f"{_DJC_F}.by_population.cluster_bootstrap.coverage_max", "pct1"),
+    ("DjcFactoryAboveMax", _DJC, f"{_DJC_F}.rate_wholly_above_truth_max", "pct1"),
+    ("DjcNAlt", _DJC, "summary.n_alternative_intervals", "raw_int"),
+    ("DjcAltWorkerAboveOneMin", _DJC, f"{_DJC_ALT}.fewest_worker_cells_with_interval_above_one", "raw_int"),
+    ("DjcAltAllBelow", _DJC, f"{_DJC_ALT}.n_alternatives_with_every_worker_cell_below_threshold", "raw_int"),
+    ("DjcAltWorkerBelowMin", _DJC, f"{_DJC_ALT}.fewest_worker_cells_with_interval_below_threshold", "raw_int"),
+    ("DjcAltWorkerHiMax", _DJC, f"{_DJC_ALT}.worker_hi_max", "ratio2"),
+    ("DjcAltFactoryAboveThresholdMin", _DJC, f"{_DJC_ALT}.fewest_factory_cells_with_interval_above_threshold", "raw_int"),
+    ("DjcAltFactoryAboveThresholdMax", _DJC, f"{_DJC_ALT}.most_factory_cells_with_interval_above_threshold", "raw_int"),
     # D113: simulated coverage of the nominal 95% PPI++ intervals, from its own artifact. Since
     # D119 the unqualified figures are over four populations; `...Three` are D113's three.
     ("CovReplicates", _COV, "replicates", "int_tex"),
