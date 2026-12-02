@@ -569,6 +569,20 @@ def test_a_commit_that_changed_anything_else_is_not_a_close_commit(tmp_path: Pat
     assert crc.runs_on({"branches": {}, "remote_heads": {"heads": [{"branch": "b", "head_sha": left, "runs_for_head": [{"id": 7, "status": "completed", "conclusion": "success"}]}]}}, left)[0]["listed_under"] == "the head of `b`"
 
 
+def test_a_run_of_the_same_commit_for_another_branch_is_listed_as_that_and_newest_first() -> None:
+    """Rehearsed against GitHub: a worker branch pushed at the head the eighth close left had a run of that commit."""
+    left = "a" * 40
+    runs = [
+        {"id": 1000, "head_branch": "worker", "status": "in_progress", "conclusion": None},
+        {"id": 999, "head_branch": "integrated", "status": "completed", "conclusion": "success"},
+    ]
+    snapshot = {"branches": {}, "remote_heads": {"heads": [{"branch": "integrated", "head_sha": left, "runs_http_status": 200, "runs_for_head": runs}]}}
+    listed = crc.runs_on(snapshot, left)
+    assert [(r["id"], r["listed_under"]) for r in listed] == [(1000, "the head of `integrated`, a run for `worker`"), (999, "the head of `integrated`")]
+    block = {"commits": [left], "left_head": left, "answer": crc.LISTED, "runs": listed, "record": {"branch": "integrated"}}
+    assert any("1000" in reason and "has not finished" in reason for reason in crc.previous_close_reasons(block))
+
+
 def test_a_record_without_the_account_renders_as_it_always_did() -> None:
     snapshot = json.loads((_REPO / crc.SNAPSHOT).read_text())
     if crc.PREVIOUS_CLOSE not in snapshot:

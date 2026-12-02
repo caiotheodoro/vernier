@@ -55,6 +55,9 @@ records it. The account goes into the record under `previous_close` with the two
 show it is late, the date the head was committed and the date of this observation, and
 `docs/CI-RUNS.md` renders it. `--check` rederives the account from the commit the record names
 and the record's own tables and fails when the two differ, so it cannot be typed.
+GitHub lists runs by commit, so a branch pushed at that same commit without a commit of its own
+has a run of it too (a ninth-wave worker branch pushed at 7a4da8d did); the account lists every
+run of the commit, says which branch each was for, and waits for all of them.
 
 What this does not hold. The commits the close makes have runs of their own that the record
 cannot show; `--check` shows only that their trees differ from a passed tree in the record
@@ -382,9 +385,15 @@ def runs_on(snapshot: dict[str, Any], sha: str) -> list[dict[str, Any]]:
                 found[str(run.get("id"))] = {
                     "id": run.get("id"), "url": run.get("url"), "event": run.get("event"), "status": run.get("status"),
                     "conclusion": run.get("conclusion"), "attempt": None, "created_at": None,
-                    "listed_under": f"the head of `{head.get('branch')}`", "jobs": None,
+                    "listed_under": f"the head of `{head.get('branch')}`" + _pushed_as(run, head), "jobs": None,
                 }  # fmt: skip
-    return sorted(found.values(), key=lambda run: str(run["id"]), reverse=True)
+    return sorted(found.values(), key=lambda run: (len(str(run["id"])), str(run["id"])), reverse=True)
+
+
+def _pushed_as(run: dict[str, Any], head: dict[str, Any]) -> str:
+    """Runs are read by commit: a branch pushed at the same commit has a run of it under its own name."""
+    pushed = run.get("head_branch")
+    return f", a run for `{pushed}`" if pushed and pushed != head.get("branch") else ""
 
 
 def _github_has_no_run(snapshot: dict[str, Any], sha: str) -> bool:

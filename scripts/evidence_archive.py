@@ -25,7 +25,6 @@ archive holds the second kind so that it cannot be mistaken for the first:
     python3 scripts/evidence_archive.py settle --report <object> --quote <words of the report> \
         --by <object or run id> [--log-line <n> | --by-quote <words of the other report>]
     python3 scripts/evidence_archive.py close-wave --wave <n> --reports-dir <dir>   # network, read-only
-    python3 scripts/evidence_archive.py settle-plan --plan <file>   # offline: every pairing of a plan, or none
     python3 scripts/evidence_archive.py status [--write]   # offline: the block in docs/HANDOFF.md
     python3 scripts/evidence_archive.py pending      # offline: what a wave's archival still lacks
     python3 scripts/evidence_archive.py --render
@@ -114,20 +113,6 @@ now make it one command and make forgetting it visible:
 The words that mark a status line as unfinished now include `in_progress` (GitHub's own
 spelling, which the seventh integration report used and the pattern missed), "unobserved" and
 "read to completion".
-
-A plan of settlements (the wave-9 closing lane; the integration that merges it writes the entry
-of `docs/DECISIONS.md`). The eighth integration report said the run of its final head "was not
-awaited" and that a full `make validate` was not run on it. The verifier settled both the same
-day, and the pairings were again commands somebody had to remember, typed after the reports were
-archived. `settle-plan` takes them from a file written when the reports are read
-(`scripts/settlement_plans/wave-<n>.json`): each item names a report by its role in the wave,
-quotes it, and names the evidence as a run id or as the wave's other report with a quotation.
-It resolves the roles to the archived objects, holds the whole plan to rules 7 and 8 before it
-writes anything, records all of it or none, skips a pairing already recorded, and re-renders the
-index. A plan is typed, so it is held to nothing until it is applied: a quotation that is not in
-the report is refused then, and nothing in a plan reaches the index except through that gate. A
-settlement keeps the commit and the time it was recorded at, not the time of the evidence: a
-correction made a wave late says so in the index.
 
 What it does not hold. That a report is right: it is evidence of what was reported, and the
 index says which later observation settles each thing a report left open. That GitHub still
@@ -625,65 +610,6 @@ def settle(root: Path, *, report: str, quote: str, by: str, log_line: int | None
         raise SystemExit("evidence-archive: not recorded:\n  " + "\n  ".join(errors))
     _write_manifest(root, trial)
     return settlement
-
-
-PLAN_SCHEMA = "vernier.evidence_archive.settlement_plan.v1"
-_PLAN_ITEM_FIELDS = {"report", "quote", "by", "by_quote", "log_line", "job"}
-
-
-def settle_plan(root: Path, plan: dict[str, Any], *, now: str | None = None) -> tuple[list[str], list[str]]:
-    """Record every pairing of `plan` that is not yet recorded, or none. Offline. Returns (recorded, already recorded).
-
-    An item names its report by role (`integration-report`, `independent-verifier-report`) within
-    the plan's wave, and its evidence as a run id or as the other role with `by_quote`."""
-    why_not = history_available(root)
-    if why_not:
-        raise SystemExit(f"evidence-archive: cannot record here: {why_not}")
-    if plan.get("schema") != PLAN_SCHEMA or not isinstance(plan.get("wave"), int) or not isinstance(plan.get("settlements"), list):
-        raise SystemExit(f"evidence-archive: a plan is {{schema: {PLAN_SCHEMA}, wave: <n>, settlements: [...]}}")
-    wave = plan["wave"]
-    manifest = load_manifest(root)
-    reports = {e["role"]: e for e in manifest["objects"] if e["kind"] == REPORT and e.get("wave") == wave}
-    recorded = {"at_commit": _git(root, "rev-parse", "HEAD").stdout.decode().strip(), "utc": now or datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")}
-    have = {_settlement_key(s) for s in manifest.get("settlements") or []}
-    new: list[dict[str, Any]] = []
-    problems: list[str] = []
-    skipped: list[str] = []
-    for index, item in enumerate(plan["settlements"], start=1):
-        where = f"plan item {index}"
-        if not isinstance(item, dict) or set(item) - _PLAN_ITEM_FIELDS:
-            problems.append(f"{where}: its fields are {', '.join(sorted(_PLAN_ITEM_FIELDS))}; it has no free text")
-            continue
-        report = reports.get(str(item.get("report")))
-        if report is None:
-            problems.append(f"{where}: wave {wave} has no archived {item.get('report')!r}: archive the wave first (`close-wave`)")
-            continue
-        settlement: dict[str, Any] = {"report": report["object"], "quote": item.get("quote")}
-        by = str(item.get("by"))
-        if by in ROLES:
-            evidence = reports.get(by)
-            settlement |= {"kind": SETTLED_BY_REPORT, "by_quote": item.get("by_quote")}
-        else:
-            evidence = next((e for e in manifest["objects"] if e["kind"] == RUN and e["title"] == f"run {by}"), None)
-            settlement["kind"] = SETTLED_BY_RUN
-            if item.get("log_line") is not None:
-                settlement |= {"kind": SETTLED_BY_LOG_LINE, "job": item.get("job"), "log_line": item["log_line"]}
-        if evidence is None:
-            problems.append(f"{where}: its evidence, {by!r}, is not in the archive: a run needs an observation, a role needs wave {wave}'s report")
-            continue
-        settlement |= {"by": evidence["object"], "recorded": recorded}
-        if _settlement_key(settlement) in have:
-            skipped.append(f"{where}: already recorded")
-            continue
-        have.add(_settlement_key(settlement))
-        new.append(settlement)
-    trial = {**manifest, "settlements": [*(manifest.get("settlements") or []), *new]}
-    problems += settlement_errors(root, trial)
-    if problems:
-        raise SystemExit("evidence-archive: nothing recorded, the plan does not hold:\n  " + "\n  ".join(problems))
-    if new:
-        _write_manifest(root, trial)
-    return [f"recorded ({s['kind']}) {s['quote']!r} by {s['by'].rsplit('/', 1)[-1][:12]}" for s in new], skipped
 
 
 # --- archive-wave: add and observe-run for a whole wave, repeatable (D159) -------------------
@@ -1353,8 +1279,6 @@ def main(argv: list[str] | None = None) -> int:
     settled.add_argument("--log-line", type=int, help="with a run: the number of one kept log line")
     settled.add_argument("--job", help="with --log-line: the job whose log it is, if more than one kept that line number")
     settled.add_argument("--by-quote", help="with a report: part of one line of it, character for character")
-    planned = commands.add_parser("settle-plan", help="offline: record every pairing of a plan file, or none; skips what is recorded")
-    planned.add_argument("--plan", type=Path, required=True, help="scripts/settlement_plans/wave-<n>.json")
     commands.add_parser("pending", help="offline: runs named without an observation, waves with one role only")
     close = commands.add_parser("close-wave", help="NETWORK, read-only: archive-wave with the files, branch and commit derived, then the handoff block; exits 1 while the wave is open")
     close.add_argument("--wave", type=int, required=True)
@@ -1413,12 +1337,6 @@ def main(argv: list[str] | None = None) -> int:
             raise SystemExit("evidence-archive: --log-line is for a run observation and --by-quote for a report; give one")
         settlement = settle(root, report=args.report, quote=args.quote, by=args.by, log_line=args.log_line, job=args.job, by_quote=args.by_quote)
         print(f"evidence-archive: recorded ({settlement['kind']}) on {settlement['report'].rsplit('/', 1)[-1][:12]} by {settlement['by'].rsplit('/', 1)[-1][:12]}")
-        return 0
-    if args.command == "settle-plan":
-        done, skipped = settle_plan(root, json.loads(args.plan.read_text()))
-        for line in [*done, *skipped]:
-            print(f"evidence-archive: {line}")
-        print(f"evidence-archive: {len(done)} recorded, {len(skipped)} already there; the index is rewritten. Commit docs/archive/ and run `make check-evidence-archive`.")
         return 0
     if args.command == "pending":
         lines = pending(root)
