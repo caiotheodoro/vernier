@@ -1397,11 +1397,11 @@ def check_references(root: Path) -> list[str]:
         for claim in payload.get("claims", []) if isinstance(payload, dict) else []:
             statement, cited = str(claim.get("statement", "")), str(claim.get("record_ref", ""))
             match = re.match(r"(H[1-7]b?)\b", statement)
-            hypothesis = match.group(1) if match else None
-            if hypothesis in records:
-                opened[hypothesis] = opened.get(hypothesis, 0) + 1
-                if sorted(part.strip() for part in cited.split(",")) != sorted(records[hypothesis]):
-                    findings.append(f"{rel}: the claim that opens with {hypothesis} cites `{cited}`; its record is {', '.join(records[hypothesis])}")
+            opener: str | None = match.group(1) if match else None
+            if opener is not None and opener in records:
+                opened[opener] = opened.get(opener, 0) + 1
+                if sorted(part.strip() for part in cited.split(",")) != sorted(records[opener]):
+                    findings.append(f"{rel}: the claim that opens with {opener} cites `{cited}`; its record is {', '.join(records[opener])}")
             elif (
                 cited.startswith("data/") and not any(ref in cited for refs in records.values() for ref in refs)
                 and not re.search(r"\bnot pre-?registered\b", statement, re.I)

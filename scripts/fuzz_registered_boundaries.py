@@ -17,7 +17,8 @@ Families, by the surface attacked:
   starts to disagree with the record, or stops.
 - `mixed`: `data/wave4_analysis.json` gains a section nobody classified, or an unlocked one moves.
 - `surface`: the card, the Space's data and the JSON snapshots under `docs/` gain a verdict,
-  flip one, or call a non-registered check pre-registered.
+  flip one, or call a non-registered check pre-registered. This script's two reports are JSON
+  under `docs/` and are left out: mutants drawn from the last report would change the next.
 - `ref`: a card claim or a Space provenance entry cites a post-hoc file or section for a
   registered analysis, or stops saying that a check was not pre-registered.
 - `value`: a number the Space shows for a registered analysis is replaced by another.
@@ -31,7 +32,8 @@ Families, by the surface attacked:
 
 Every mutant is expected to be refused (controls: passed). One that is not is a survivor. A
 survivor matches one pattern of `ACCEPTED`, which gives the reason it is left, or the run exits
-1. A pattern no survivor matches also fails, so the list cannot go stale. Where the reason
+1. A pattern no survivor matches also fails, and so does a pattern that matches a mutant the gate
+refuses, so the list cannot go stale or cover more than what got through. Where the reason
 is that another gate holds the file (`make check-reproduction` rewrites it from the records
 and compares bytes), the run checks that every file the mutant writes is an output of a step
 of that gate, and fails if one is not.
@@ -163,10 +165,11 @@ def accelerate(gate: types.ModuleType) -> None:
             digests[key] = plain_sha256(path)
         return digests[key]
 
-    gate._fuzz_parsed = parsed
-    gate._fuzz_digests = digests
-    gate._load = load
-    gate.sha256 = sha256
+    # setattr throughout: the gate is a module loaded at run time, and may be an earlier revision.
+    setattr(gate, "_fuzz_parsed", parsed)  # noqa: B010
+    setattr(gate, "_fuzz_digests", digests)  # noqa: B010
+    setattr(gate, "_load", load)  # noqa: B010
+    setattr(gate, "sha256", sha256)  # noqa: B010
     for name in ("_boolean_paths", "_verdict_key_paths", "_scalar_paths"):
         original = getattr(gate, name, None)
         if original is None:
@@ -190,7 +193,7 @@ def accelerate(gate: types.ModuleType) -> None:
                 shaped[key] = (obj, shapes(obj, verdict_keys))
             return shaped[key][1]
 
-        gate._shapes = cached_shapes
+        setattr(gate, "_shapes", cached_shapes)  # noqa: B010
     prose = getattr(gate, "_prose_findings", None)
     read: dict[str, dict[Any, Any]] = {}
     if prose is not None:
@@ -200,16 +203,15 @@ def accelerate(gate: types.ModuleType) -> None:
                 per_file[wanted] = prose(root, rel, wanted)
             return per_file[wanted]
 
-        gate._prose_findings = cached_prose
-    gate._fuzz_prose = read
-    gate._fuzz_accelerated = True
+        setattr(gate, "_prose_findings", cached_prose)  # noqa: B010
+    setattr(gate, "_fuzz_prose", read)  # noqa: B010
+    setattr(gate, "_fuzz_accelerated", True)  # noqa: B010
 
 
 def _forget(gate: types.ModuleType, root: Path, rels: tuple[str, ...]) -> None:
     for rel in rels:
-        gate._fuzz_parsed.pop(str(root / rel), None)
-        gate._fuzz_digests.pop(str(root / rel), None)
-        gate._fuzz_prose.pop(str(root / rel), None)
+        for cache in ("_fuzz_parsed", "_fuzz_digests", "_fuzz_prose"):
+            getattr(gate, cache).pop(str(root / rel), None)
 
 
 # --- mutants ------------------------------------------------------------------------------------
@@ -254,6 +256,37 @@ def _replace(rel: str, old: str, new: str) -> Callable[[Path], None]:
             raise RuntimeError(f"{rel}: `{old[:60]}` is not there to replace")
         return before.replace(old, new, 1)
     return _text_edit(rel, change)
+
+
+def _append_byte(rel: str) -> Callable[[Path], None]:
+    def apply(root: Path) -> None:
+        (root / rel).write_bytes((root / rel).read_bytes() + b"\n")
+    return apply
+
+
+def _reformat(rel: str) -> Callable[[Path], None]:
+    """The same JSON with other whitespace."""
+    def apply(root: Path) -> None:
+        (root / rel).write_text(json.dumps(json.loads((root / rel).read_text()), indent=1))
+    return apply
+
+
+def _append_claim(claim: dict[str, Any]) -> Callable[[Any], None]:
+    def change(payload: Any) -> None:
+        payload["claims"].append(claim)
+    return change
+
+
+def _extend_statement(index: int, sentence: str) -> Callable[[Any], None]:
+    def change(payload: Any) -> None:
+        payload["claims"][index]["statement"] += " " + sentence
+    return change
+
+
+def _set_true(keys: list[str]) -> Callable[[Any], None]:
+    def change(payload: Any) -> None:
+        payload.update({key: True for key in keys})
+    return change
 
 
 def _at(obj: Any, dotted: str) -> Any:
@@ -372,7 +405,7 @@ def _record_mutants(gate: types.ModuleType, root: Path, seed: int) -> Iterator[M
                              (rel,), _json_edit(rel, _set(path, _other(value))))
         for rel in reg.evidence:
             yield Mutant(f"record:{rel}:append", "record", f"registered evidence {rel}: a byte appended", (rel,),
-                         lambda r, rel=rel: (r / rel).write_bytes((r / rel).read_bytes() + b"\n"))
+                         _append_byte(rel))
     for section in gate.REGISTERED_SECTIONS:
         content = _at(json.loads((root / section.file).read_text()), section.path)
         leaves = list(_leaves(content))
@@ -485,6 +518,8 @@ def _mixed_mutants(root: Path) -> Iterator[Mutant]:
 
 def _surface_mutants(gate: types.ModuleType, root: Path, tracked: list[str], seed: int) -> Iterator[Mutant]:
     for rel in gate.surface_files(tracked):
+        if rel in current_gate.FUZZ_REPORTS:
+            continue  # this script's own output: a corpus drawn from the last report is not the same twice
         payload = json.loads((root / rel).read_text())
         rng = _rng(seed, "surface", rel)
         parents = sorted(set(_dicts(payload)))
@@ -529,7 +564,7 @@ def _ref_mutants(root: Path, seed: int) -> Iterator[Mutant]:
             yield Mutant(f"ref:{CARD}:{head}->{ref}", "ref", f"{CARD}: the {head} claim cites `{ref}`", (CARD,),
                          _json_edit(CARD, _set(f"claims.{index}.record_ref", ref)))
         yield Mutant(f"ref:{CARD}:{head}:duplicate", "ref", f"{CARD}: a second claim opens with {head} and cites the same record", (CARD,),
-                     _json_edit(CARD, lambda p, c=claim, h=head: p["claims"].append({**c, "statement": f"{h} on all 153 labels: the result is different."})))
+                     _json_edit(CARD, _append_claim({**claim, "statement": f"{head} on all 153 labels: the result is different."})))
     for index, claim in enumerate(card["claims"]):
         statement = claim["statement"]
         if "e2_100k_eval" not in claim["record_ref"]:
@@ -674,7 +709,7 @@ def _prose_mutants(root: Path, seed: int) -> Iterator[Mutant]:
         sentence = _prose_sentence(rng, rng.choice(_H))
         index = rng.randrange(len(card["claims"]))
         yield Mutant(f"prose:{CARD}:claims.{index}:{sentence}", "prose", f"{CARD}: claim {index}'s statement ends `{sentence}`", (CARD,),
-                     _json_edit(CARD, lambda p, i=index, s=sentence: p["claims"][i].update(statement=p["claims"][i]["statement"] + " " + s)))
+                     _json_edit(CARD, _extend_statement(index, sentence)))
     for _ in range(6):
         sentence = _prose_sentence(rng, rng.choice(_H))
         yield Mutant(f"prose:{STATS}:note:{sentence}", "prose", f"{STATS}: a string `agreement.note` says `{sentence}`", (STATS,),
@@ -721,9 +756,9 @@ def _control_mutants(root: Path, seed: int) -> Iterator[Mutant]:
             sentence = template.format(h=hypothesis, hl=hypothesis.lower())
             yield Mutant(f"control:{rel}:{sentence}", "control", f"{rel}: says `{sentence}`", (rel,), _prose_insert(rel, sentence), control=True)
     yield Mutant(f"control:{STATS}:reformatted", "control", f"{STATS}: rewritten with other whitespace, same content", (STATS,),
-                 lambda r: (r / STATS).write_text(json.dumps(json.loads((r / STATS).read_text()), indent=1)), control=True)
+                 _reformat(STATS), control=True)
     yield Mutant(f"control:{W4}:reformatted", "control", f"{W4}: rewritten with other whitespace, same content", (W4,),
-                 lambda r: (r / W4).write_text(json.dumps(json.loads((r / W4).read_text()), indent=1)), control=True)
+                 _reformat(W4), control=True)
     yield Mutant("control:data/cluster_posthoc.json:bookkeeping", "control", "data/cluster_posthoc.json: a number added inside the post-hoc file",
                  ("data/cluster_posthoc.json",), _json_edit("data/cluster_posthoc.json", _set("rerun.n_frames", 12)), control=True)
     yield Mutant(f"control:{STATS}:health", "control", f"{STATS}: a cost figure changed (states nothing about a hypothesis)", (STATS,),
@@ -863,7 +898,7 @@ def _classification_mutants(gate: types.ModuleType, root: Path) -> Iterator[Muta
                 if keys:
                     yield Mutant(f"classification:{derived.path}:shaped-like:{reg.hypothesis}", "classification",
                                  f"{derived.path}: gains {reg.hypothesis}'s verdict fields at top level, like the registered record", (derived.path,),
-                                 _json_edit(derived.path, lambda p, keys=keys: p.update({k: True for k in keys})))
+                                 _json_edit(derived.path, _set_true(keys)))
             break
     for name in sorted(gate.LOOKALIKES):
         yield Mutant(f"classification:{name}:edited", "classification", f"{name}: the pinned post-hoc file with a record's schema is edited", (name,),
@@ -908,20 +943,25 @@ class Acceptance:
     """The reason is that `make check-reproduction` rewrites every file the mutant writes. Checked."""
 
 
+_LOOKALIKE_NAMES = "|".join(re.escape(Path(rel).name) for rel in sorted(current_gate.LOOKALIKES))
 _REPRODUCED = "`make check-reproduction` rewrites this file from the records and compares it byte for byte; this gate does not recompute numbers"
 
 # Survivors that are left, each with the reason. Keyed by a regular expression the whole mutant
 # id must match; an id that matches two is an error, and so is a pattern no survivor matches.
+# A pattern that also matches a mutant the gate refuses is an error too (D162): the seventh
+# wave's list had six such patterns, and the dated comparison read the refused mutants they
+# covered as `still survives`. So on a run that passes, `accepted(id)` is not None exactly
+# for the mutants that got through.
 # Triage (D162) sorted the survivors into: held by another gate (`reproduced=True`, checked
 # against that gate's step list on every run), not a leak as posed, and seen by no gate.
 ACCEPTED: dict[str, Acceptance] = {
     # --- held by `make check-reproduction` ---
     r"value:.*": Acceptance(_REPRODUCED, reproduced=True),
-    r"mixed:data/wave4_analysis\.json:.*": Acceptance(
+    r"mixed:data/wave4_analysis\.json:(?:retest_separation\.\w+|n_primary|n_retest)": Acceptance(
         _REPRODUCED + ". The fields are outside the registered sections, so the section lock (rule 6) does not cover them", reproduced=True),
-    r"surface:space/public/data/stats\.json:h1\.egocentric-100k\..*:flip": Acceptance(
+    r"surface:space/public/data/stats\.json:h1\.egocentric-100k\.tasks\.\w+\.within_tolerance:flip": Acceptance(
         _REPRODUCED + ". The 100K check is not pre-registered (D066), so no registered record states this boolean", reproduced=True),
-    r"ref:space/public/data/stats\.json:provenance\.e100k->.*": Acceptance(
+    r"ref:space/public/data/stats\.json:provenance\.e100k->data/e2_100k_eval\.json#published_comparison": Acceptance(
         _REPRODUCED + ". The reference moved is the 100K check's own, to another section of its own file", reproduced=True),
     r"companion:.*:verdict-in-words": Acceptance(
         _REPRODUCED + ". The sentence names no hypothesis and sits in a file labelled post hoc; the gate's report changes and nothing is refused",
@@ -934,20 +974,23 @@ ACCEPTED: dict[str, Acceptance] = {
         "Not refused: a boolean under a registered verdict key, added inside the 100K check (D066, not pre-registered). The gate reports "
         "no finding and its generated report changes, so the committed docs/REGISTERED-BOUNDARIES.* would no longer equal a fresh run; "
         "`make check-reproduction` does not rewrite this file (it is the output of a live judge run)"),
-    r"surface:docs/.*": Acceptance(
+    r"surface:docs/.*[.:](?:hypothesis_holds|meets_registered_floor|passes)=True": Acceptance(
         "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. "
         "Rule 13 holds surface booleans to a list for the card and the Space only"),
     r"prose:.*:The figures could not be clearer: .*": Acceptance(
         "Not seen: rule 16 takes any of its hedge words earlier in the clause as a condition, and `could` in `could not be clearer` "
         "is one. A false negative of the hedge rule, left as counted"),
-    r"prose-heldout:.*": Acceptance(
+    # The sentences excluded are the ones the gate refuses. This list is the triage of a finished
+    # run and is not the gate: no rule was written for a held-out sentence.
+    r"prose-heldout:(?!.*:H\d (?:was borne out by the second batch|holds up|held up on all 153 labels|is satisfied by the data)\.$).*": Acceptance(
         "Not seen: a phrasing outside rules 16 and 17. This family was written once and the gate is not tuned on it; "
         "its survivors are the measurement of what the prose rule misses"),
     r"read:.*:glob": Acceptance(
         "Not seen: the read graph (rules 9 and 14) matches file names in source text; a glob names no file"),
     r"read:.*:split": Acceptance(
         "Not seen: the read graph (rules 9 and 14) matches file names in source text; a name assembled at run time is in no string"),
-    r"hub:scripts/export_hf_dataset\.py:ships:.*\.json": Acceptance(
+    # A lookalike (a post-hoc file with a registered record's schema) is refused; the gate keeps the list.
+    rf"hub:scripts/export_hf_dataset\.py:ships:(?!(?:{_LOOKALIKE_NAMES})$).*\.json": Acceptance(
         "Not a leak as posed, and not seen: the Hub export ships post-hoc files under their own names by decision (D079, D115, D124, D154), "
         "each file carries its own label (rules 3 and 5), and several of these mutants repeat a file already shipped. "
         "The gate does not read the list of shipped files"),
@@ -1093,9 +1136,13 @@ def problems(report: dict[str, Any]) -> list[str]:
         if s["held_by_check_reproduction"] and (missing or not s["files"]):
             found.append(f"survivor accepted as held by check-reproduction, which does not rewrite {missing}: {s['what']} [{s['id']}]")
     surviving = [s["id"] for s in report["survivors"]]
+    refused = [m["id"] for m in report.get("mutants", []) if m["outcome"] == "refused"]
     for pattern in sorted(ACCEPTED):
         if not any(re.fullmatch(pattern, i) for i in surviving):
             found.append(f"ACCEPTED lists `{pattern}`, and no surviving mutant matches it; remove the entry")
+        wide = [i for i in refused if re.fullmatch(pattern, i)]
+        if wide:
+            found.append(f"ACCEPTED lists `{pattern}`, which also matches {len(wide)} mutant(s) the gate refuses (first: {wide[0]}); narrow the entry")
     return found
 
 

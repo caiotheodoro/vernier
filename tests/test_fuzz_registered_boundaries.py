@@ -37,12 +37,14 @@ def _sha(rel: str) -> str:
 
 @pytest.fixture(scope="module")
 def report() -> dict[str, Any]:
-    return json.loads((_ROOT / fuzz.REPORT_JSON).read_text())
+    loaded: dict[str, Any] = json.loads((_ROOT / fuzz.REPORT_JSON).read_text())
+    return loaded
 
 
 @pytest.fixture(scope="module")
 def baseline() -> dict[str, Any]:
-    return json.loads((_ROOT / _BASELINE_JSON).read_text())
+    loaded: dict[str, Any] = json.loads((_ROOT / _BASELINE_JSON).read_text())
+    return loaded
 
 
 def test_the_report_was_run_with_this_gate_and_this_fuzzer(report: dict[str, Any]) -> None:
@@ -190,6 +192,31 @@ def test_a_pattern_no_survivor_matches_fails_the_run(monkeypatch: pytest.MonkeyP
     assert found == ["ACCEPTED lists `read:.*:glob`, and no surviving mutant matches it; remove the entry"]
 
 
+def test_a_pattern_that_also_matches_a_refused_mutant_fails_the_run(monkeypatch: pytest.MonkeyPatch) -> None:
+    """D162. The seventh wave's list had patterns covering a whole section or family, refused mutants included."""
+    monkeypatch.setattr(fuzz, "ACCEPTED", {r"mixed:data/x\.json:.*": fuzz.Acceptance("because")})
+    made_up = _made_up([_survivor("mixed:data/x.json:n_primary", ["data/x.json"])])
+    made_up["mutants"] = [
+        {"id": "mixed:data/x.json:n_primary", "family": "mixed", "outcome": "passed"},
+        {"id": "mixed:data/x.json:new-section", "family": "mixed", "outcome": "refused"},
+    ]
+    found = fuzz.problems(made_up)
+    assert len(found) == 1 and "also matches 1 mutant(s) the gate refuses (first: mixed:data/x.json:new-section)" in found[0]
+    monkeypatch.setattr(fuzz, "ACCEPTED", {r"mixed:data/x\.json:n_primary": fuzz.Acceptance("because")})
+    assert fuzz.problems(made_up) == []
+
+
+def test_accepted_is_set_exactly_for_the_mutants_that_got_through(report: dict[str, Any]) -> None:
+    for mutant in report["mutants"]:
+        if mutant["family"] != "control":
+            assert (fuzz.accepted(mutant["id"]) is not None) is (mutant["outcome"] != "refused"), mutant["id"]
+
+
+def test_the_fuzzer_does_not_draw_mutants_from_its_own_reports(report: dict[str, Any]) -> None:
+    for mutant in fuzz.generate(gate, _ROOT, gate.tracked_files(_ROOT), report["seed"]):
+        assert not set(mutant.files) & set(gate.FUZZ_REPORTS), mutant.id
+
+
 def test_a_refused_control_fails_the_run(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(fuzz, "ACCEPTED", {})
     found = fuzz.problems(_made_up([], [{"id": "control:x", "what": "a control", "first_finding": "README.md:1: says"}]))
@@ -240,13 +267,10 @@ def test_the_baseline_is_the_same_corpus_against_an_earlier_gate(report: dict[st
     assert hashlib.sha256(shown.stdout).hexdigest() == baseline["gate_sha256"]
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "Known and open (D162): the ACCEPTED pattern for data/e2_100k_eval.json#published_comparison is wider than the two mutants "
-    "that survive, so the baseline page marks `still survives` on mutants of that section the gate in the work tree refuses. "
-    "Narrowing the pattern changes the fuzzer's digest and needs both reports rerun."
-))
 def test_the_baseline_page_reads_each_survivor_the_way_the_main_report_does(report: dict[str, Any], baseline: dict[str, Any]) -> None:
+    """Was a strict expected failure while one pattern of `ACCEPTED` covered a whole section (D162)."""
     now = {m["id"]: m["outcome"] for m in report["mutants"]}
+    assert any(now[s["id"]] == "refused" for s in baseline["survivors"]) and any(now[s["id"]] != "refused" for s in baseline["survivors"])
     for survivor in baseline["survivors"]:
         # `still survives` on the page means accepted_because is set; `refused` means it is not.
         assert (survivor["accepted_because"] is not None) is (now[survivor["id"]] != "refused"), survivor["id"]

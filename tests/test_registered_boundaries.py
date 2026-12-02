@@ -201,16 +201,7 @@ _MUTATIONS += [
     ("handoff says H4 passes", _append("docs/HANDOFF.md", "\nH4 passes.\n"), "docs/HANDOFF.md:"),
 ]
 
-_W4 = "data/wave4_analysis.json"
 _STATS = "space/public/data/stats.json"
-
-
-def _replace(rel: str, old: str, new: str) -> Callable[[Path], None]:
-    def apply(root: Path) -> None:
-        text = (root / rel).read_text()
-        assert old in text, (rel, old)
-        (root / rel).write_text(text.replace(old, new, 1))
-    return apply
 
 
 # D162: one mutation per clause of rules 13 to 16. Each of these passed the gate before D162;
