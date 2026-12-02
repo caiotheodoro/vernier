@@ -269,6 +269,21 @@ Push the head, then `make ci-runs-all` (network, read-only) and `make ci-runs-st
   sixth integration report that is where the two runs of the integrated branch (both failed)
   and the verifier's rerun of the gates it left unrun are. None of it describes this tree.
 
+- **The two judges' errors are not independent, measured post hoc (D158).**
+  `data/judge_error_dependence_posthoc.json` (`make judge-error-dependence`, exact arithmetic,
+  in the byte gate and the reproduction gate) holds the registered judge-judge agreement and
+  an error-dependence estimate for the two arms that ran. The paper no longer calls the open
+  judge "independent" and a test fails if it does again. `README.md`, `docs/WRITEUP.md`,
+  `docs/blog-vernier.md`, `space/README.md` and `.zenodo.json` still do, in the sense of who
+  ran the judge; that wording is the owner's. The paper candidate record is stale after this
+  edit (the generated block above says so).
+
+- **The privacy content comparison has a protocol and no receipt (D160).**
+  `docs/PRIVACY-COMPARE.md`: a canary search any clone runs (`make check-privacy-compare`, in
+  the test suite and the pre-commit hook) and a receipt only the machine holding
+  `docs/private/` can write (`make privacy-plant PER_FILE=1`, `make privacy-attest`). The
+  state of this tree is `UNATTESTED`. The first receipt is the owner's step.
+
 - **The two tolerances are held by one rule, and the green run's reports are committed once
   (D141).** D130's test and D131's gate each had their own factors and their own copy of the
   reports. `scripts/dinov2_observations.py` now holds the only list of observations and the
