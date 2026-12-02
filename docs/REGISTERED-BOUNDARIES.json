@@ -2442,8 +2442,6 @@
     "space/public/data/frames.json",
     "space/public/data/posthoc_caveats.json",
     "space/public/data/stats.json",
-    "space/public/data/stats.json",
-    "space/public/data/stats.json",
     "space/src/App.tsx",
     "space/src/charts/Bars.tsx",
     "space/src/charts/Chart.tsx",

@@ -393,11 +393,25 @@ def test_the_second_lists_were_committed_alone_after_rule_23_and_are_unedited() 
     assert "heldout_2" not in fuzzer_then and "heldout-2" not in fuzzer_then
 
 
-def test_the_gate_is_the_one_the_second_lists_were_written_against(report: dict[str, Any]) -> None:
+# D185, the tenth integration. The gate in the tree is not the gate of the lists' commit: D179 keeps rule 19's
+# list per record, three records were listed under it in the merge, and D182 added one line to DERIVED. None was
+# made for a line of the second lists; no prose rule and no part of rule 23 changed. The digest of the gate those
+# changes left, and the entry that says so:
+_GATE_SINCE_THE_SECOND_LISTS = ("98d3fd46643ed3f8c41d06f4f8b51e0eda50f75604e6600b0573466a378ab55b", "D185")
+
+
+def test_the_gate_is_the_one_the_second_lists_were_written_against_or_an_entry_says_what_changed_it(report: dict[str, Any]) -> None:
     """Fails on any later change to the gate. That is the point: the entry that changes it says whether a
     line of the lists was the reason, moves that family's line in `HELDOUT_STATUS` if so, and updates this test."""
-    assert _sha("scripts/check_registered_boundaries.py") == fuzz.HELDOUT_2_GATE_SHA256
-    assert report["gate_sha256"] == report["heldout"]["gate_sha256_at_lists_commit"]
+    digest, entry = _GATE_SINCE_THE_SECOND_LISTS
+    assert digest != fuzz.HELDOUT_2_GATE_SHA256
+    assert _sha("scripts/check_registered_boundaries.py") == digest
+    assert report["gate_sha256"] == digest != report["heldout"]["gate_sha256_at_lists_commit"]
+    assert "The gate in this report is not that gate" in (_ROOT / fuzz.REPORT_MD).read_text()
+    decisions = (_ROOT / "docs" / "DECISIONS.md").read_text()
+    said = decisions[decisions.index(f"\n## {entry} "):]
+    assert "No line of the second held-out lists, and no outcome of either held-out family, was a reason" in said
+    assert "no prose rule and no part of rule 23 changed" in said
 
 
 def test_the_first_read_list_is_counted_under_the_gate_it_was_held_out_against() -> None:

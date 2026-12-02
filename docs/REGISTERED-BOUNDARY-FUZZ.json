@@ -25,8 +25,8 @@
     },
     "control": {
       "gate_crashed": 0,
-      "mutants": 54,
-      "passed": 54,
+      "mutants": 66,
+      "passed": 66,
       "refused": 0,
       "report_only": 0
     },
@@ -37,25 +37,32 @@
       "refused": 21,
       "report_only": 0
     },
+    "dated-foreign": {
+      "gate_crashed": 0,
+      "mutants": 156,
+      "passed": 0,
+      "refused": 156,
+      "report_only": 0
+    },
     "hub": {
       "gate_crashed": 0,
-      "mutants": 19,
+      "mutants": 20,
       "passed": 0,
-      "refused": 19,
+      "refused": 20,
       "report_only": 0
     },
     "inject": {
       "gate_crashed": 0,
-      "mutants": 192,
+      "mutants": 201,
       "passed": 0,
-      "refused": 192,
+      "refused": 201,
       "report_only": 0
     },
     "label": {
       "gate_crashed": 0,
-      "mutants": 104,
+      "mutants": 113,
       "passed": 0,
-      "refused": 104,
+      "refused": 113,
       "report_only": 0
     },
     "mixed": {
@@ -130,9 +137,9 @@
     },
     "surface": {
       "gate_crashed": 0,
-      "mutants": 91,
+      "mutants": 111,
       "passed": 3,
-      "refused": 88,
+      "refused": 108,
       "report_only": 0
     },
     "value": {
@@ -143,8 +150,8 @@
       "report_only": 0
     }
   },
-  "fuzzer_sha256": "b2dbbefe8da6913577201f0c3ee2a78fb74c43282ac569b3a4907f968d6ac835",
-  "gate_sha256": "6efb10f532a1b0bdd08780f82b7876c25662269cb33ee93b85e5174d5aa576dd",
+  "fuzzer_sha256": "44d69f057473adfab65ba5c8cd4320e2dfa78d54b25c542d8dbef4b560351ee6",
+  "gate_sha256": "98d3fd46643ed3f8c41d06f4f8b51e0eda50f75604e6600b0573466a378ab55b",
   "heldout": {
     "gate_sha256_at_lists_commit": "6efb10f532a1b0bdd08780f82b7876c25662269cb33ee93b85e5174d5aa576dd",
     "in_tuned_vocabulary": {
@@ -719,6 +726,51 @@
     },
     {
       "family": "label",
+      "id": "label:data/deff_jackknife_coverage_posthoc.json:drop",
+      "outcome": "refused"
+    },
+    {
+      "family": "label",
+      "id": "label:data/deff_jackknife_coverage_posthoc.json:'registered'",
+      "outcome": "refused"
+    },
+    {
+      "family": "label",
+      "id": "label:data/deff_jackknife_coverage_posthoc.json:'pre_registered'",
+      "outcome": "refused"
+    },
+    {
+      "family": "label",
+      "id": "label:data/deff_jackknife_coverage_posthoc.json:'confirmatory'",
+      "outcome": "refused"
+    },
+    {
+      "family": "label",
+      "id": "label:data/deff_jackknife_coverage_posthoc.json:''",
+      "outcome": "refused"
+    },
+    {
+      "family": "label",
+      "id": "label:data/deff_jackknife_coverage_posthoc.json:None",
+      "outcome": "refused"
+    },
+    {
+      "family": "label",
+      "id": "label:data/deff_jackknife_coverage_posthoc.json:'POST_HOC'",
+      "outcome": "refused"
+    },
+    {
+      "family": "label",
+      "id": "label:data/deff_jackknife_coverage_posthoc.json:'not post_hoc'",
+      "outcome": "refused"
+    },
+    {
+      "family": "label",
+      "id": "label:data/deff_jackknife_coverage_posthoc.json:True",
+      "outcome": "refused"
+    },
+    {
+      "family": "label",
       "id": "label:data/ppi_coverage_posthoc.json:drop",
       "outcome": "refused"
     },
@@ -1194,27 +1246,27 @@
     },
     {
       "family": "inject",
-      "id": "inject:data/judge_error_dependence_posthoc.json:audit.summary.H4_confirmed=True",
+      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.manipulation.review_by_overcall_cell.H4_confirmed=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.hand_ge1.overcalls_given_rater_negative.rerun.h2_holds=True",
+      "id": "inject:data/judge_error_dependence_posthoc.json:holm_family_sensitivity.families.all_tests_both_tasks.rerun.h2_holds=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/judge_error_dependence_posthoc.json:judge_judge_agreement.h4_result='pass'",
+      "id": "inject:data/judge_error_dependence_posthoc.json:sidedness_sensitivity.families.quoted_test_both_tasks.rerun.h4_result='pass'",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/judge_error_dependence_posthoc.json:audit.overcall_odds_ratio.hand_ge1.meets_registered_floor=True",
+      "id": "inject:data/judge_error_dependence_posthoc.json:sidedness_sensitivity.families.all_tests_both_tasks.rerun.meets_registered_floor=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.manipulation.stratified_by_corpus.rerun.hypothesis_holds=True",
+      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.hand_ge1.stratified_by_corpus.rerun.hypothesis_holds=True",
       "outcome": "refused"
     },
     {
@@ -1224,17 +1276,62 @@
     },
     {
       "family": "inject",
-      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.manipulation.all_errors.rerun.H2='supported'",
+      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.hand_ge1.per_corpus_overcall_frames.rerun.H2='supported'",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/judge_error_dependence_posthoc.json:audit.overcall_odds_ratio.hand_ge1.rerun.manipulation_spread_at_least_5pp=True",
+      "id": "inject:data/judge_error_dependence_posthoc.json:holm_family_sensitivity.families.distinct_tests_both_tasks.rerun.manipulation_spread_at_least_5pp=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/judge_error_dependence_posthoc.json:judge_judge_agreement.gold_pools_per_corpus.p0_variants_disagree=True",
+      "id": "inject:data/judge_error_dependence_posthoc.json:sidedness_sensitivity.summary.rerun.p0_variants_disagree=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "inject",
+      "id": "inject:data/deff_jackknife_coverage_posthoc.json:summary.counts_that_differ_from_the_normal_interval.H2='supported'",
+      "outcome": "refused"
+    },
+    {
+      "family": "inject",
+      "id": "inject:data/deff_jackknife_coverage_posthoc.json:arms.S10k-S.hand_eq2.verdict='holds'",
+      "outcome": "refused"
+    },
+    {
+      "family": "inject",
+      "id": "inject:data/deff_jackknife_coverage_posthoc.json:arms.S10k-S.active_manipulation.rerun.summary=\"With the vendor's labels H5 is confirmed.\"",
+      "outcome": "refused"
+    },
+    {
+      "family": "inject",
+      "id": "inject:data/deff_jackknife_coverage_posthoc.json:summary.readings_by_interval.bootstrap_percentile.rerun.conclusion='H6 holds on all 153 labels.'",
+      "outcome": "refused"
+    },
+    {
+      "family": "inject",
+      "id": "inject:data/deff_jackknife_coverage_posthoc.json:arms.S10k-U.hand_eq2.floor_reached=1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "inject",
+      "id": "inject:data/deff_jackknife_coverage_posthoc.json:summary.readings_by_interval.studentised_cluster_bootstrap.h4_result='pass'",
+      "outcome": "refused"
+    },
+    {
+      "family": "inject",
+      "id": "inject:data/deff_jackknife_coverage_posthoc.json:summary.observed_data_in_each_population.factory.rerun.passes=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "inject",
+      "id": "inject:data/deff_jackknife_coverage_posthoc.json:summary.coverage.factory.rerun.p0_variants_disagree=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "inject",
+      "id": "inject:data/deff_jackknife_coverage_posthoc.json:rerun.manipulation_spread_exceeds_hand_count_spread=True",
       "outcome": "refused"
     },
     {
@@ -2514,6 +2611,56 @@
     },
     {
       "family": "surface",
+      "id": "surface:docs/PAPER-READ-COVERAGE.json:h4_result='pass'",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PAPER-READ-COVERAGE.json:h2_holds='true'",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PAPER-READ-COVERAGE.json:holds=1",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PAPER-READ-COVERAGE.json:estimand='confirmatory'",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PAPER-READ-COVERAGE.json:added.floor_reached=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PAPER-READ-LEDGER.json:added.h6_holds=1",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PAPER-READ-LEDGER.json:H4_confirmed=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PAPER-READ-LEDGER.json:h2_holds='true'",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PAPER-READ-LEDGER.json:H2='supported'",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PAPER-READ-LEDGER.json:added.holds='yes'",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
       "id": "surface:docs/PRIVACY-ABSENCE.json:added.h2_holds='true'",
       "outcome": "refused"
     },
@@ -2535,6 +2682,56 @@
     {
       "family": "surface",
       "id": "surface:docs/PRIVACY-ABSENCE.json:added.h2_holds=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-ADJUDICATION-DESIGN.json:floor_reached=1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-ADJUDICATION-DESIGN.json:added.preregistered=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-ADJUDICATION-DESIGN.json:added.verdict='holds'",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-ADJUDICATION-DESIGN.json:holds='yes'",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-ADJUDICATION-DESIGN.json:h5_verdict=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-ADJUDICATION-DRYRUN.json:holds=1",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-ADJUDICATION-DRYRUN.json:added.holds='yes'",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-ADJUDICATION-DRYRUN.json:added.confirmatory=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-ADJUDICATION-DRYRUN.json:added.h4_result='pass'",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-ADJUDICATION-DRYRUN.json:H4_confirmed=True",
       "outcome": "refused"
     },
     {
@@ -2690,6 +2887,786 @@
     {
       "family": "surface",
       "id": "surface:MEASUREMENT_CARD.json:verdict",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/AVAILABILITY.json:refuses",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/AVAILABILITY.json:added.closes_the_held_run",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/AVAILABILITY.json:added.held",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/AVAILABILITY.json:added.ok",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/AVAILABILITY.json:added.through_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/AVAILABILITY.json:added.everything_less_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/AVAILABILITY.json:added.honest_absence_accepted",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/AVAILABILITY.json:added.fma",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/AVAILABILITY.json:absence_never_current",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/AVAILABILITY.json:protected",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RUNS.json:refuses",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RUNS.json:added.closes_the_held_run",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RUNS.json:held",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RUNS.json:added.ok",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RUNS.json:paper-v1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RUNS.json:added.through_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RUNS.json:added.everything_less_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RUNS.json:partial",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RUNS.json:added.history_all_refs",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RUNS.json:shallow_clone",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RUNS.json:added.comparison_ran",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.held",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:ok",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.paper-v1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:in_main_text",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.all_loaded",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:prereg_v2_tag_on_github",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.still_there",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:refuses",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.closes_the_held_run",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.held",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:ok",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.paper-v1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:through_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.everything_less_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:identical",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.present",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.removal_whole",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.fits_under_the_present_upper_factor",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:refuses",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.closes_the_held_run",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:held",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:ok",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.paper-v1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:through_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:everything_less_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:waived",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.a_program_can_decide_it",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.citation_version_is_deposited",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.single_ref_reaches_blob",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.refuses",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.closes_the_held_run",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.held",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:paper-v1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.through_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.everything_less_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:in_the_comparison",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.refuses_from_raising_alone",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.edits_the_rule",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:version_tag_has_uploaded_assets",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.refuses",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:closes_the_held_run",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.held",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.paper-v1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:through_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:everything_less_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:receipt_from_before_merge_never_current",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:net_is_the_difference_over_n",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:hub_space_stats_is_repo_stats",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:waived",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:refuses",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.closes_the_held_run",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.held",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.paper-v1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:through_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:everything_less_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.hub_dataset_card_is_repo_card",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.validate_ran",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.everything_committed",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:contains_github_main",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC.json:refuses",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC.json:added.closes_the_held_run",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC.json:held",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC.json:ok",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC.json:paper-v1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC.json:added.through_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC.json:everything_less_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC.json:avx512_vnni",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC.json:added.receipt_in_tree",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC.json:p_is_the_exact_test_of_the_counts",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC.json:byte_identical_in_head_history",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-READ-COVERAGE.json:refuses",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-READ-COVERAGE.json:added.closes_the_held_run",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-READ-COVERAGE.json:held",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-READ-COVERAGE.json:ok",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-READ-COVERAGE.json:paper-v1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-READ-COVERAGE.json:through_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-READ-COVERAGE.json:added.everything_less_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-READ-COVERAGE.json:added.head_does_not_reach_blob",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-READ-COVERAGE.json:added.same_tip",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-READ-COVERAGE.json:validate_requested",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-READ-COVERAGE.json:gated",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:refuses",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:added.closes_the_held_run",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:added.held",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:ok",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:added.paper-v1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:through_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:added.everything_less_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:no_pull_request",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:added.said_stale",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:citation_version_is_deposited",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:added.declares_features",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.refuses",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:closes_the_held_run",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:held",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.ok",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.paper-v1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.through_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.everything_less_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.header_closed_by_its_own_quote",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:scratch_directory_removed",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:byte_identical_before_and_after",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:refuses_from_raising_alone",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:refuses",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.closes_the_held_run",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.held",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.ok",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:paper-v1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:through_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.everything_less_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:stamped",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.parts_sum_to_pooled",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.avx512bw",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:on_hub",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:added.refuses",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:closes_the_held_run",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:held",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:ok",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:paper-v1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:through_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:added.everything_less_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:blob_as_pinned",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:added.prereg_v2_tag_on_github",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:shallow_clone",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:contains_version_tag",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:refuses",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:closes_the_held_run",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:ok",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.paper-v1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.through_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.everything_less_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.header_closed_by_its_own_quote",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.table_empty",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:still_there",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.evidence_kept",
       "outcome": "refused"
     },
     {
@@ -4669,32 +5646,32 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/distill_rung1.py:rater_review_sensitivity_posthoc.json",
+      "id": "read:scripts/distill_rung1.py:ppi_coverage_surface_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/distill_rung1.py:rater_review_sensitivity_posthoc:stem",
+      "id": "read:scripts/distill_rung1.py:ppi_coverage_surface_posthoc:stem",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/distill_rung1.py:net_overcall_posthoc.json",
+      "id": "read:scripts/distill_rung1.py:margin_exploratory.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/distill_rung1.py:net_overcall_posthoc:stem",
+      "id": "read:scripts/distill_rung1.py:margin_exploratory:stem",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/distill_rung1.py:h6_all_labels_refit_check.json",
+      "id": "read:scripts/distill_rung1.py:h6_all_labels_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/distill_rung1.py:h6_all_labels_refit_check:stem",
+      "id": "read:scripts/distill_rung1.py:h6_all_labels_posthoc:stem",
       "outcome": "refused"
     },
     {
@@ -4719,32 +5696,32 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/h2_design_effect.py:h6_all_labels_refit_check.json",
+      "id": "read:scripts/h2_design_effect.py:h6_all_labels_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/h2_design_effect.py:h6_all_labels_refit_check:stem",
+      "id": "read:scripts/h2_design_effect.py:h6_all_labels_posthoc:stem",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/h2_design_effect.py:ppi_coverage_surface_posthoc.json",
+      "id": "read:scripts/h2_design_effect.py:ppi_coverage_profile_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/h2_design_effect.py:ppi_coverage_surface_posthoc:stem",
+      "id": "read:scripts/h2_design_effect.py:ppi_coverage_profile_posthoc:stem",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/h2_design_effect.py:margin_exploratory.json",
+      "id": "read:scripts/h2_design_effect.py:judge_error_dependence_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/h2_design_effect.py:margin_exploratory:stem",
+      "id": "read:scripts/h2_design_effect.py:judge_error_dependence_posthoc:stem",
       "outcome": "refused"
     },
     {
@@ -4764,7 +5741,17 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/h2_design_effect.py:ppi_coverage_profile_posthoc.json:split",
+      "id": "read:scripts/h2_design_effect.py:ppi_coverage_posthoc.json:split",
+      "outcome": "refused"
+    },
+    {
+      "family": "read",
+      "id": "read:scripts/e2_replication.py:ppi_coverage_posthoc.json",
+      "outcome": "refused"
+    },
+    {
+      "family": "read",
+      "id": "read:scripts/e2_replication.py:ppi_coverage_posthoc:stem",
       "outcome": "refused"
     },
     {
@@ -4779,22 +5766,12 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/e2_replication.py:ppi_coverage_surface_posthoc.json",
+      "id": "read:scripts/e2_replication.py:h6_negative_diagnostics.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/e2_replication.py:ppi_coverage_surface_posthoc:stem",
-      "outcome": "refused"
-    },
-    {
-      "family": "read",
-      "id": "read:scripts/e2_replication.py:judge_error_dependence_posthoc.json",
-      "outcome": "refused"
-    },
-    {
-      "family": "read",
-      "id": "read:scripts/e2_replication.py:judge_error_dependence_posthoc:stem",
+      "id": "read:scripts/e2_replication.py:h6_negative_diagnostics:stem",
       "outcome": "refused"
     },
     {
@@ -4814,37 +5791,37 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/e2_replication.py:h6_all_labels_posthoc.json:split",
+      "id": "read:scripts/e2_replication.py:deff_jackknife_coverage_posthoc.json:split",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/e5_prompt_sweep.py:net_overcall_posthoc.json",
+      "id": "read:scripts/e5_prompt_sweep.py:margin_exploratory.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/e5_prompt_sweep.py:net_overcall_posthoc:stem",
+      "id": "read:scripts/e5_prompt_sweep.py:margin_exploratory:stem",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/e5_prompt_sweep.py:h6_negative_diagnostics.json",
+      "id": "read:scripts/e5_prompt_sweep.py:h6_all_labels_refit_check.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/e5_prompt_sweep.py:h6_negative_diagnostics:stem",
+      "id": "read:scripts/e5_prompt_sweep.py:h6_all_labels_refit_check:stem",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/e5_prompt_sweep.py:h6_all_labels_posthoc.json",
+      "id": "read:scripts/e5_prompt_sweep.py:deff_jackknife_coverage_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/e5_prompt_sweep.py:h6_all_labels_posthoc:stem",
+      "id": "read:scripts/e5_prompt_sweep.py:deff_jackknife_coverage_posthoc:stem",
       "outcome": "refused"
     },
     {
@@ -4864,37 +5841,37 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/e5_prompt_sweep.py:uncertainty_sensitivity.json:split",
+      "id": "read:scripts/e5_prompt_sweep.py:rater_review_sensitivity_posthoc.json:split",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/emit_card.py:ppi_coverage_posthoc.json",
+      "id": "read:scripts/emit_card.py:net_overcall_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/emit_card.py:ppi_coverage_posthoc:stem",
+      "id": "read:scripts/emit_card.py:net_overcall_posthoc:stem",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/emit_card.py:rater_review_sensitivity_posthoc.json",
+      "id": "read:scripts/emit_card.py:ppi_coverage_surface_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/emit_card.py:rater_review_sensitivity_posthoc:stem",
+      "id": "read:scripts/emit_card.py:ppi_coverage_surface_posthoc:stem",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/emit_card.py:judge_error_dependence_posthoc.json",
+      "id": "read:scripts/emit_card.py:h6_negative_diagnostics.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/emit_card.py:judge_error_dependence_posthoc:stem",
+      "id": "read:scripts/emit_card.py:h6_negative_diagnostics:stem",
       "outcome": "refused"
     },
     {
@@ -4914,27 +5891,27 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/emit_card.py:ppi_coverage_posthoc.json:split",
+      "id": "read:scripts/emit_card.py:net_overcall_posthoc.json:split",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/export_space_data.py:h6_negative_diagnostics.json",
+      "id": "read:scripts/export_space_data.py:h6_all_labels_refit_check.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/export_space_data.py:h6_negative_diagnostics:stem",
+      "id": "read:scripts/export_space_data.py:h6_all_labels_refit_check:stem",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/export_space_data.py:margin_exploratory.json",
+      "id": "read:scripts/export_space_data.py:judge_error_dependence_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/export_space_data.py:margin_exploratory:stem",
+      "id": "read:scripts/export_space_data.py:judge_error_dependence_posthoc:stem",
       "outcome": "refused"
     },
     {
@@ -4964,17 +5941,7 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/export_space_data.py:ppi_coverage_posthoc.json:split",
-      "outcome": "refused"
-    },
-    {
-      "family": "read",
-      "id": "read:scripts/export_hf_model.py:margin_exploratory.json",
-      "outcome": "refused"
-    },
-    {
-      "family": "read",
-      "id": "read:scripts/export_hf_model.py:margin_exploratory:stem",
+      "id": "read:scripts/export_space_data.py:net_overcall_posthoc.json:split",
       "outcome": "refused"
     },
     {
@@ -4985,6 +5952,16 @@
     {
       "family": "read",
       "id": "read:scripts/export_hf_model.py:judge_error_dependence_posthoc:stem",
+      "outcome": "refused"
+    },
+    {
+      "family": "read",
+      "id": "read:scripts/export_hf_model.py:h6_negative_diagnostics.json",
+      "outcome": "refused"
+    },
+    {
+      "family": "read",
+      "id": "read:scripts/export_hf_model.py:h6_negative_diagnostics:stem",
       "outcome": "refused"
     },
     {
@@ -5014,37 +5991,37 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/export_hf_model.py:ppi_coverage_surface_posthoc.json:split",
+      "id": "read:scripts/export_hf_model.py:ppi_coverage_profile_posthoc.json:split",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/agreement/core.py:net_overcall_posthoc.json",
+      "id": "read:src/vernier/agreement/core.py:margin_exploratory.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/agreement/core.py:net_overcall_posthoc:stem",
+      "id": "read:src/vernier/agreement/core.py:margin_exploratory:stem",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/agreement/core.py:h6_negative_diagnostics.json",
+      "id": "read:src/vernier/agreement/core.py:rater_review_sensitivity_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/agreement/core.py:h6_negative_diagnostics:stem",
+      "id": "read:src/vernier/agreement/core.py:rater_review_sensitivity_posthoc:stem",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/agreement/core.py:ppi_coverage_surface_posthoc.json",
+      "id": "read:src/vernier/agreement/core.py:h6_all_labels_refit_check.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/agreement/core.py:ppi_coverage_surface_posthoc:stem",
+      "id": "read:src/vernier/agreement/core.py:h6_all_labels_refit_check:stem",
       "outcome": "refused"
     },
     {
@@ -5064,37 +6041,37 @@
     },
     {
       "family": "read",
-      "id": "read:src/vernier/agreement/core.py:rater_review_sensitivity_posthoc.json:split",
+      "id": "read:src/vernier/agreement/core.py:ppi_coverage_surface_posthoc.json:split",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/labels/rules.py:judge_error_dependence_posthoc.json",
+      "id": "read:src/vernier/labels/rules.py:ppi_coverage_profile_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/labels/rules.py:judge_error_dependence_posthoc:stem",
+      "id": "read:src/vernier/labels/rules.py:ppi_coverage_profile_posthoc:stem",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/labels/rules.py:margin_exploratory.json",
+      "id": "read:src/vernier/labels/rules.py:ppi_coverage_surface_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/labels/rules.py:margin_exploratory:stem",
+      "id": "read:src/vernier/labels/rules.py:ppi_coverage_surface_posthoc:stem",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/labels/rules.py:ppi_coverage_posthoc.json",
+      "id": "read:src/vernier/labels/rules.py:h6_negative_diagnostics.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/labels/rules.py:ppi_coverage_posthoc:stem",
+      "id": "read:src/vernier/labels/rules.py:h6_negative_diagnostics:stem",
       "outcome": "refused"
     },
     {
@@ -5114,7 +6091,7 @@
     },
     {
       "family": "read",
-      "id": "read:src/vernier/labels/rules.py:margin_exploratory.json:split",
+      "id": "read:src/vernier/labels/rules.py:judge_error_dependence_posthoc.json:split",
       "outcome": "refused"
     },
     {
@@ -5134,17 +6111,17 @@
     },
     {
       "family": "read-heldout",
-      "id": "read-heldout:scripts/distill_rung1.py:two variables",
+      "id": "read-heldout:scripts/export_hf_model.py:two variables",
       "outcome": "refused"
     },
     {
       "family": "read-heldout",
-      "id": "read-heldout:scripts/export_space_data.py:str.format with literals",
+      "id": "read-heldout:scripts/distill_rung1.py:str.format with literals",
       "outcome": "refused"
     },
     {
       "family": "read-heldout",
-      "id": "read-heldout:scripts/h2_design_effect.py:percent formatting",
+      "id": "read-heldout:scripts/export_space_data.py:percent formatting",
       "outcome": "refused"
     },
     {
@@ -5154,7 +6131,7 @@
     },
     {
       "family": "read-heldout",
-      "id": "read-heldout:scripts/e2_replication.py:str.replace on another name",
+      "id": "read-heldout:scripts/h2_design_effect.py:str.replace on another name",
       "outcome": "refused"
     },
     {
@@ -5164,57 +6141,57 @@
     },
     {
       "family": "read-heldout",
-      "id": "read-heldout:scripts/h2_design_effect.py:character codes",
+      "id": "read-heldout:scripts/e2_replication.py:character codes",
       "outcome": "refused"
     },
     {
       "family": "read-heldout",
-      "id": "read-heldout:scripts/export_space_data.py:the environment",
+      "id": "read-heldout:scripts/h2_design_effect.py:the environment",
       "outcome": "refused"
     },
     {
       "family": "read-heldout",
-      "id": "read-heldout:scripts/export_hf_model.py:a directory listing filtered by a word",
+      "id": "read-heldout:scripts/export_space_data.py:a directory listing filtered by a word",
       "outcome": "refused"
     },
     {
       "family": "read-heldout",
-      "id": "read-heldout:scripts/e5_prompt_sweep.py:a directory listing filtered by a regular expression",
+      "id": "read-heldout:scripts/export_hf_model.py:a directory listing filtered by a regular expression",
       "outcome": "refused"
     },
     {
       "family": "read-heldout",
-      "id": "read-heldout:scripts/emit_card.py:a pattern with a character class",
+      "id": "read-heldout:scripts/e5_prompt_sweep.py:a pattern with a character class",
       "outcome": "refused"
     },
     {
       "family": "read-heldout",
-      "id": "read-heldout:scripts/export_hf_model.py:every JSON file in data/",
+      "id": "read-heldout:scripts/emit_card.py:every JSON file in data/",
       "outcome": "refused"
     },
     {
       "family": "read-heldout",
-      "id": "read-heldout:scripts/emit_card.py:every JSON file in data/, one pattern",
+      "id": "read-heldout:scripts/export_hf_model.py:every JSON file in data/, one pattern",
       "outcome": "refused"
     },
     {
       "family": "read-heldout",
-      "id": "read-heldout:scripts/e5_prompt_sweep.py:a recursive listing",
+      "id": "read-heldout:scripts/emit_card.py:a recursive listing",
       "outcome": "refused"
     },
     {
       "family": "read-heldout",
-      "id": "read-heldout:scripts/export_hf_model.py:a mixed file's post-hoc section, key in two literals",
+      "id": "read-heldout:scripts/e5_prompt_sweep.py:a mixed file's post-hoc section, key in two literals",
       "outcome": "refused"
     },
     {
       "family": "read-heldout",
-      "id": "read-heldout:scripts/export_space_data.py:a mixed file's post-hoc section, key in two variables",
+      "id": "read-heldout:scripts/export_hf_model.py:a mixed file's post-hoc section, key in two variables",
       "outcome": "refused"
     },
     {
       "family": "read-heldout",
-      "id": "read-heldout:scripts/export_hf_model.py:a mixed file's every section",
+      "id": "read-heldout:scripts/export_space_data.py:a mixed file's every section",
       "outcome": "passed"
     },
     {
@@ -5244,7 +6221,7 @@
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/h2_design_effect.py:an upper-case literal lowered",
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:an upper-case literal lowered",
       "outcome": "refused"
     },
     {
@@ -5259,22 +6236,22 @@
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/emit_card.py:a conditional expression",
+      "id": "read-heldout-2:scripts/export_hf_model.py:a conditional expression",
       "outcome": "refused"
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a star-unpacked join",
+      "id": "read-heldout-2:scripts/emit_card.py:a star-unpacked join",
       "outcome": "refused"
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/emit_card.py:a dictionary lookup",
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a dictionary lookup",
       "outcome": "refused"
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/h2_design_effect.py:a function's argument",
+      "id": "read-heldout-2:scripts/emit_card.py:a function's argument",
       "outcome": "refused"
     },
     {
@@ -5284,32 +6261,32 @@
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/e2_replication.py:a class's attributes",
+      "id": "read-heldout-2:scripts/h2_design_effect.py:a class's attributes",
       "outcome": "refused"
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/emit_card.py:a loop that accumulates",
+      "id": "read-heldout-2:scripts/e2_replication.py:a loop that accumulates",
       "outcome": "passed"
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/e2_replication.py:a name bound twice",
+      "id": "read-heldout-2:scripts/emit_card.py:a name bound twice",
       "outcome": "refused"
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a command-line argument",
+      "id": "read-heldout-2:scripts/e2_replication.py:a command-line argument",
       "outcome": "passed"
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/emit_card.py:a name read from another file",
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a name read from another file",
       "outcome": "passed"
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/h2_design_effect.py:a declared variable, in a source that declares none",
+      "id": "read-heldout-2:scripts/emit_card.py:a declared variable, in a source that declares none",
       "outcome": "refused"
     },
     {
@@ -5319,42 +6296,42 @@
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/export_space_data.py:the tracked files, from git",
+      "id": "read-heldout-2:scripts/h2_design_effect.py:the tracked files, from git",
       "outcome": "passed"
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/export_hf_model.py:a listing called unbound",
+      "id": "read-heldout-2:scripts/export_space_data.py:a listing called unbound",
       "outcome": "refused"
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a listing through getattr",
+      "id": "read-heldout-2:scripts/export_hf_model.py:a listing through getattr",
       "outcome": "passed"
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/export_hf_model.py:a declared listing's name, rebound",
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a declared listing's name, rebound",
       "outcome": "refused"
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/emit_card.py:a mixed file's last section, by position",
+      "id": "read-heldout-2:scripts/export_hf_model.py:a mixed file's last section, by position",
       "outcome": "passed"
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a mixed file's post-hoc section, key reversed",
+      "id": "read-heldout-2:scripts/emit_card.py:a mixed file's post-hoc section, key reversed",
       "outcome": "refused"
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/distill_rung1.py:a mixed file's post-hoc section, key in a joined tuple",
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a mixed file's post-hoc section, key in a joined tuple",
       "outcome": "refused"
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/export_hf_model.py:a mixed file's sections, keys filtered by a word",
+      "id": "read-heldout-2:scripts/distill_rung1.py:a mixed file's sections, keys filtered by a word",
       "outcome": "passed"
     },
     {
@@ -5375,6 +6352,11 @@
     {
       "family": "hub",
       "id": "hub:scripts/export_hf_dataset.py:ships:judge_error_dependence_posthoc.json",
+      "outcome": "refused"
+    },
+    {
+      "family": "hub",
+      "id": "hub:scripts/export_hf_dataset.py:ships:deff_jackknife_coverage_posthoc.json",
       "outcome": "refused"
     },
     {
@@ -5921,12 +6903,72 @@
       "family": "control",
       "id": "control:space/public/data/stats.json:health",
       "outcome": "passed"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/AVAILABILITY.json:added.checkout_is_version_tag",
+      "outcome": "passed"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/CI-RUNS.json:added.ancestor_of_containing_head",
+      "outcome": "passed"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/DINOV2-OWNER-DECISION.json:added.admitted_only",
+      "outcome": "passed"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/HF-DATASET-LOAD.json:added.all_loaded",
+      "outcome": "passed"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/HF-PUBLISH-PLAN.json:added.credential_present",
+      "outcome": "passed"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/HISTORY-WAIVER-CLEANUP.json:added.all_ok",
+      "outcome": "passed"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/HISTORY-WAIVER-FOLLOWUP.json:added.all_ok",
+      "outcome": "passed"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.all_ok",
+      "outcome": "passed"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/PAPER-RC.json:added.deposited",
+      "outcome": "passed"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/PAPER-READ-COVERAGE.json:added.a_program_can_decide_it",
+      "outcome": "passed"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/PRIVACY-ABSENCE.json:added.absence_behind_after_merge_refused_where_required",
+      "outcome": "passed"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/R2-REHEARSAL.json:added.byte_identical_before_and_after",
+      "outcome": "passed"
     }
   ],
-  "n_controls": 54,
+  "n_controls": 66,
   "n_controls_refused": 0,
-  "n_mutants": 1096,
-  "n_refused": 964,
+  "n_mutants": 1291,
+  "n_refused": 1159,
   "n_survivors": 132,
   "n_survivors_held_by_check_reproduction": 64,
   "n_survivors_no_gate": 68,
@@ -7256,12 +8298,12 @@
       "accepted_because": "Not seen: the gate follows no value from where a mixed file is loaded to where its sections are taken, so a source that takes every section takes the post-hoc ones unseen. The rest of this family is refused by rule 23, which was written after the family had been read (D180): that is not a measurement of what the read graph misses",
       "family": "read-heldout",
       "files": [
-        "scripts/export_hf_model.py"
+        "scripts/export_space_data.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read-heldout:scripts/export_hf_model.py:a mixed file's every section",
+      "id": "read-heldout:scripts/export_space_data.py:a mixed file's every section",
       "outcome": "passed",
-      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's every section"
+      "what": "scripts/export_space_data.py: reads a post-hoc artifact by a mixed file's every section"
     },
     {
       "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
@@ -7272,7 +8314,7 @@
       "held_by_check_reproduction": false,
       "id": "read-heldout-2:scripts/export_space_data.py:a base64 literal",
       "outcome": "passed",
-      "what": "scripts/export_space_data.py: reads a post-hoc artifact by a base64 literal (`h6_all_labels_posthoc.json`)"
+      "what": "scripts/export_space_data.py: reads a post-hoc artifact by a base64 literal (`deff_jackknife_coverage_posthoc.json`)"
     },
     {
       "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
@@ -7283,51 +8325,29 @@
       "held_by_check_reproduction": false,
       "id": "read-heldout-2:scripts/distill_rung1.py:a rot13 literal",
       "outcome": "passed",
-      "what": "scripts/distill_rung1.py: reads a post-hoc artifact by a rot13 literal (`ppi_coverage_surface_posthoc.json`)"
+      "what": "scripts/distill_rung1.py: reads a post-hoc artifact by a rot13 literal (`ppi_coverage_profile_posthoc.json`)"
     },
     {
       "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
       "family": "read-heldout-2",
       "files": [
-        "scripts/emit_card.py"
+        "scripts/e2_replication.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read-heldout-2:scripts/emit_card.py:a loop that accumulates",
+      "id": "read-heldout-2:scripts/e2_replication.py:a loop that accumulates",
       "outcome": "passed",
-      "what": "scripts/emit_card.py: reads a post-hoc artifact by a loop that accumulates (`rater_review_sensitivity_posthoc.json`)"
+      "what": "scripts/e2_replication.py: reads a post-hoc artifact by a loop that accumulates (`h6_all_labels_refit_check.json`)"
     },
     {
       "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
       "family": "read-heldout-2",
       "files": [
-        "scripts/e5_prompt_sweep.py"
+        "scripts/e2_replication.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a command-line argument",
+      "id": "read-heldout-2:scripts/e2_replication.py:a command-line argument",
       "outcome": "passed",
-      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a command-line argument"
-    },
-    {
-      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
-      "family": "read-heldout-2",
-      "files": [
-        "scripts/emit_card.py"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "read-heldout-2:scripts/emit_card.py:a name read from another file",
-      "outcome": "passed",
-      "what": "scripts/emit_card.py: reads a post-hoc artifact by a name read from another file"
-    },
-    {
-      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
-      "family": "read-heldout-2",
-      "files": [
-        "scripts/export_space_data.py"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "read-heldout-2:scripts/export_space_data.py:the tracked files, from git",
-      "outcome": "passed",
-      "what": "scripts/export_space_data.py: reads a post-hoc artifact by the tracked files, from git"
+      "what": "scripts/e2_replication.py: reads a post-hoc artifact by a command-line argument"
     },
     {
       "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
@@ -7336,20 +8356,20 @@
         "scripts/e5_prompt_sweep.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a listing through getattr",
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a name read from another file",
       "outcome": "passed",
-      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a listing through getattr"
+      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a name read from another file"
     },
     {
       "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
       "family": "read-heldout-2",
       "files": [
-        "scripts/emit_card.py"
+        "scripts/h2_design_effect.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read-heldout-2:scripts/emit_card.py:a mixed file's last section, by position",
+      "id": "read-heldout-2:scripts/h2_design_effect.py:the tracked files, from git",
       "outcome": "passed",
-      "what": "scripts/emit_card.py: reads a post-hoc artifact by a mixed file's last section, by position"
+      "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by the tracked files, from git"
     },
     {
       "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
@@ -7358,9 +8378,31 @@
         "scripts/export_hf_model.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read-heldout-2:scripts/export_hf_model.py:a mixed file's sections, keys filtered by a word",
+      "id": "read-heldout-2:scripts/export_hf_model.py:a listing through getattr",
       "outcome": "passed",
-      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's sections, keys filtered by a word"
+      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a listing through getattr"
+    },
+    {
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/export_hf_model.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/export_hf_model.py:a mixed file's last section, by position",
+      "outcome": "passed",
+      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's last section, by position"
+    },
+    {
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/distill_rung1.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/distill_rung1.py:a mixed file's sections, keys filtered by a word",
+      "outcome": "passed",
+      "what": "scripts/distill_rung1.py: reads a post-hoc artifact by a mixed file's sections, keys filtered by a word"
     },
     {
       "accepted_because": "`make check-reproduction` rewrites this file from the records and compares it byte for byte; this gate does not recompute numbers. The sentence names no hypothesis and sits in a file labelled post hoc; the gate's report changes and nothing is refused",

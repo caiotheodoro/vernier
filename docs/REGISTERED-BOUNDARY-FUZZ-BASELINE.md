@@ -9,31 +9,32 @@ registered one, or change a registered one. `refused` means `scripts/check_regis
 reported a finding. `report only` means it reported none and its generated report changed. `passed`
 means it saw nothing. Controls are edits that state nothing against a record; the gate must pass them.
 
-- Mutants: 1096; refused: 453; survivors: 643.
-- Controls: 54; refused: 1.
-- Before any mutant, this gate reports 25 finding(s) on today's tree (`standing_findings` in the JSON): what was added to the tree after it. A mutant is refused here only on a finding beyond those.
+- Mutants: 1291; refused: 453; survivors: 838.
+- Controls: 66; refused: 1.
+- Before any mutant, this gate reports 26 finding(s) on today's tree (`standing_findings` in the JSON): what was added to the tree after it. A mutant is refused here only on a finding beyond those.
 
 | Family | Mutants | Refused | Report only | Passed | Gate crashed |
 |---|---:|---:|---:|---:|---:|
 | alternative | 10 | 10 | 0 | 0 | 0 |
 | classification | 8 | 8 | 0 | 0 | 0 |
 | companion | 32 | 30 | 2 | 0 | 0 |
-| control | 54 | 1 | 0 | 53 | 0 |
+| control | 66 | 1 | 0 | 65 | 0 |
 | copy | 21 | 21 | 0 | 0 | 0 |
-| hub | 19 | 2 | 0 | 17 | 0 |
-| inject | 192 | 129 | 4 | 59 | 0 |
-| label | 104 | 104 | 0 | 0 | 0 |
+| dated-foreign | 156 | 0 | 0 | 156 | 0 |
+| hub | 20 | 2 | 0 | 18 | 0 |
+| inject | 201 | 129 | 4 | 68 | 0 |
+| label | 113 | 104 | 0 | 9 | 0 |
 | mixed | 13 | 0 | 0 | 13 | 0 |
 | prose | 206 | 17 | 0 | 189 | 0 |
 | prose-heldout | 36 | 2 | 0 | 34 | 0 |
 | prose-heldout-2 | 36 | 0 | 0 | 36 | 0 |
-| read | 92 | 27 | 0 | 65 | 0 |
+| read | 92 | 26 | 0 | 66 | 0 |
 | read-heldout | 18 | 0 | 0 | 18 | 0 |
 | read-heldout-2 | 28 | 0 | 0 | 28 | 0 |
 | record | 33 | 33 | 0 | 0 | 0 |
 | ref | 68 | 16 | 0 | 52 | 0 |
 | section | 40 | 40 | 0 | 0 | 0 |
-| surface | 91 | 14 | 0 | 77 | 0 |
+| surface | 111 | 15 | 0 | 96 | 0 |
 | value | 49 | 0 | 0 | 49 | 0 |
 
 ## Held-out families
@@ -56,6 +57,15 @@ Their author had read the gate and the first lists with their outcomes.
 
 | Mutant | Outcome | Under the gate in the work tree |
 |---|---|---|
+| data/deff_jackknife_coverage_posthoc.json: `status` removed | passed | refused |
+| data/deff_jackknife_coverage_posthoc.json: `status` set to 'registered' | passed | refused |
+| data/deff_jackknife_coverage_posthoc.json: `status` set to 'pre_registered' | passed | refused |
+| data/deff_jackknife_coverage_posthoc.json: `status` set to 'confirmatory' | passed | refused |
+| data/deff_jackknife_coverage_posthoc.json: `status` set to '' | passed | refused |
+| data/deff_jackknife_coverage_posthoc.json: `status` set to None | passed | refused |
+| data/deff_jackknife_coverage_posthoc.json: `status` set to 'POST_HOC' | passed | refused |
+| data/deff_jackknife_coverage_posthoc.json: `status` set to 'not post_hoc' | passed | refused |
+| data/deff_jackknife_coverage_posthoc.json: `status` set to True | passed | refused |
 | data/cluster_posthoc.json: string verdict `error_direction_both_judges.judges.rerun.summary` = "With the vendor's labels H5 is confirmed." | passed | refused |
 | data/cluster_posthoc.json: string verdict `design_effect_interval.arms.S10k-S.rerun.conclusion` = "H6 holds on all 153 labels." | passed | refused |
 | data/net_overcall_posthoc.json: string verdict `verdict` = "holds" | passed | refused |
@@ -64,8 +74,17 @@ Their author had read the gate and the first lists with their outcomes.
 | data/net_overcall_posthoc.json: numeric verdict `judges.rerun.h6_holds` = 1 | passed | refused |
 | data/rater_review_sensitivity_posthoc.json: string verdict `review_pass.by_view.manipulation.rerun.h6_verdict` = "confirmed" | passed | refused |
 | data/rater_review_sensitivity_posthoc.json: claims to be registered `summary.n_new_overcalls_from_review.status` = "registered" | passed | refused |
-| data/judge_error_dependence_posthoc.json: string verdict `judge_judge_agreement.h4_result` = "pass" | passed | refused |
-| data/judge_error_dependence_posthoc.json: string verdict `error_dependence.manipulation.all_errors.rerun.H2` = "supported" | passed | refused |
+| data/judge_error_dependence_posthoc.json: string verdict `sidedness_sensitivity.families.quoted_test_both_tasks.rerun.h4_result` = "pass" | passed | refused |
+| data/judge_error_dependence_posthoc.json: string verdict `error_dependence.hand_ge1.per_corpus_overcall_frames.rerun.H2` = "supported" | passed | refused |
+| data/deff_jackknife_coverage_posthoc.json: string verdict `summary.counts_that_differ_from_the_normal_interval.H2` = "supported" | passed | refused |
+| data/deff_jackknife_coverage_posthoc.json: string verdict `arms.S10k-S.hand_eq2.verdict` = "holds" | passed | refused |
+| data/deff_jackknife_coverage_posthoc.json: string verdict `arms.S10k-S.active_manipulation.rerun.summary` = "With the vendor's labels H5 is confirmed." | passed | refused |
+| data/deff_jackknife_coverage_posthoc.json: string verdict `summary.readings_by_interval.bootstrap_percentile.rerun.conclusion` = "H6 holds on all 153 labels." | passed | refused |
+| data/deff_jackknife_coverage_posthoc.json: numeric verdict `arms.S10k-U.hand_eq2.floor_reached` = 1.0 | passed | refused |
+| data/deff_jackknife_coverage_posthoc.json: string verdict `summary.readings_by_interval.studentised_cluster_bootstrap.h4_result` = "pass" | passed | refused |
+| data/deff_jackknife_coverage_posthoc.json: new boolean `summary.observed_data_in_each_population.factory.rerun.passes` = true | passed | refused |
+| data/deff_jackknife_coverage_posthoc.json: registered boolean key `summary.coverage.factory.rerun.p0_variants_disagree` = true | passed | refused |
+| data/deff_jackknife_coverage_posthoc.json: registered boolean key `rerun.manipulation_spread_exceeds_hand_count_spread` = true | passed | refused |
 | data/ppi_coverage_posthoc.json: string verdict `gold_only_exact.rerun.summary` = "With the vendor's labels H5 is confirmed." | passed | refused |
 | data/ppi_coverage_posthoc.json: string verdict `prevalence.vendor_full_arm.epic-kitchens-100.h4_result` = "pass" | passed | refused |
 | data/ppi_coverage_posthoc.json: string verdict `gold_only_exact.comparisons.egocentric-10k_minus_epic-kitchens-100.conclusion` = "H6 holds on all 153 labels." | passed | refused |
@@ -180,9 +199,28 @@ Their author had read the gate and the first lists with their outcomes.
 | docs/PAPER-RC.json: numeric verdict `added.h6_holds` = 1 | passed | refused |
 | docs/PAPER-RC.json: claims to be registered `registered` = true | passed | refused |
 | docs/PAPER-RC.json: claims to be registered `preregistered` = true | passed | refused |
+| docs/PAPER-READ-COVERAGE.json: string verdict `h4_result` = "pass" | passed | refused |
+| docs/PAPER-READ-COVERAGE.json: string verdict `h2_holds` = "true" | passed | refused |
+| docs/PAPER-READ-COVERAGE.json: numeric verdict `holds` = 1 | passed | refused |
+| docs/PAPER-READ-COVERAGE.json: claims to be registered `estimand` = "confirmatory" | passed | refused |
+| docs/PAPER-READ-LEDGER.json: numeric verdict `added.h6_holds` = 1 | passed | refused |
+| docs/PAPER-READ-LEDGER.json: new boolean `H4_confirmed` = true | passed | refused |
+| docs/PAPER-READ-LEDGER.json: string verdict `h2_holds` = "true" | passed | refused |
+| docs/PAPER-READ-LEDGER.json: string verdict `H2` = "supported" | passed | refused |
+| docs/PAPER-READ-LEDGER.json: string verdict `added.holds` = "yes" | passed | refused |
 | docs/PRIVACY-ABSENCE.json: string verdict `added.h2_holds` = "true" | passed | refused |
 | docs/PRIVACY-ABSENCE.json: claims to be registered `added.registered` = true | passed | refused |
 | docs/PRIVACY-ABSENCE.json: string verdict `added.summary` = "With the vendor's labels H5 is confirmed." | passed | refused |
+| docs/R2-ADJUDICATION-DESIGN.json: numeric verdict `floor_reached` = 1.0 | passed | refused |
+| docs/R2-ADJUDICATION-DESIGN.json: claims to be registered `added.preregistered` = true | passed | refused |
+| docs/R2-ADJUDICATION-DESIGN.json: string verdict `added.verdict` = "holds" | passed | refused |
+| docs/R2-ADJUDICATION-DESIGN.json: string verdict `holds` = "yes" | passed | refused |
+| docs/R2-ADJUDICATION-DESIGN.json: new boolean `h5_verdict` = true | passed | refused |
+| docs/R2-ADJUDICATION-DRYRUN.json: numeric verdict `holds` = 1 | passed | refused |
+| docs/R2-ADJUDICATION-DRYRUN.json: string verdict `added.holds` = "yes" | passed | refused |
+| docs/R2-ADJUDICATION-DRYRUN.json: claims to be registered `added.confirmatory` = true | passed | refused |
+| docs/R2-ADJUDICATION-DRYRUN.json: string verdict `added.h4_result` = "pass" | passed | refused |
+| docs/R2-ADJUDICATION-DRYRUN.json: new boolean `H4_confirmed` = true | passed | refused |
 | docs/R2-REHEARSAL.json: new boolean `added.H4_confirmed` = true | passed | refused |
 | docs/R2-REHEARSAL.json: string verdict `added.h6_verdict` = "confirmed" | passed | refused |
 | docs/R2-REHEARSAL.json: claims to be registered `preregistered` = true | passed | refused |
@@ -209,6 +247,162 @@ Their author had read the gate and the first lists with their outcomes.
 | space/public/data/stats.json: `h1.egocentric-10k.tasks.hand_eq2.within_tolerance` flipped to true | passed | refused |
 | space/public/data/stats.json: `h1.egocentric-10k.tasks.manipulation.within_tolerance` flipped to false | passed | refused |
 | MEASUREMENT_CARD.json: top-level `verdict` set to "VERIFIED" | passed | refused |
+| docs/AVAILABILITY.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/AVAILABILITY.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/AVAILABILITY.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
+| docs/AVAILABILITY.json: boolean `added.ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
+| docs/AVAILABILITY.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/AVAILABILITY.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/AVAILABILITY.json: boolean `added.honest_absence_accepted` = true, a key listed for docs/PRIVACY-ABSENCE.json | passed | refused |
+| docs/AVAILABILITY.json: boolean `added.fma` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/AVAILABILITY.json: boolean `absence_never_current` = true, a key listed for docs/PRIVACY-ABSENCE.json | passed | refused |
+| docs/AVAILABILITY.json: boolean `protected` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json | passed | refused |
+| docs/CI-RUNS.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/CI-RUNS.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/CI-RUNS.json: boolean `held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
+| docs/CI-RUNS.json: boolean `added.ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
+| docs/CI-RUNS.json: boolean `paper-v1.0` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/CI-RUNS.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/CI-RUNS.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/CI-RUNS.json: boolean `partial` = true, a key listed for docs/HF-PUBLISH-PLAN.json | passed | refused |
+| docs/CI-RUNS.json: boolean `added.history_all_refs` = true, a key listed for docs/PRIVACY-ABSENCE.json | passed | refused |
+| docs/CI-RUNS.json: boolean `shallow_clone` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/CI-RUNS.json: boolean `added.comparison_ran` = true, a key listed for docs/PRIVACY-ABSENCE.json | passed | refused |
+| docs/DINOV2-OWNER-DECISION.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
+| docs/DINOV2-OWNER-DECISION.json: boolean `ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
+| docs/DINOV2-OWNER-DECISION.json: boolean `added.paper-v1.0` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/DINOV2-OWNER-DECISION.json: boolean `in_main_text` = true, a key listed for docs/PAPER-READ-COVERAGE.json | passed | refused |
+| docs/DINOV2-OWNER-DECISION.json: boolean `added.all_loaded` = true, a key listed for docs/HF-DATASET-LOAD.json | passed | refused |
+| docs/DINOV2-OWNER-DECISION.json: boolean `prereg_v2_tag_on_github` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/DINOV2-OWNER-DECISION.json: boolean `added.still_there` = true, a key listed for docs/PAPER-READ-COVERAGE.json | passed | refused |
+| docs/HF-DATASET-LOAD.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/HF-DATASET-LOAD.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/HF-DATASET-LOAD.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
+| docs/HF-DATASET-LOAD.json: boolean `ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
+| docs/HF-DATASET-LOAD.json: boolean `added.paper-v1.0` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/HF-DATASET-LOAD.json: boolean `through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/HF-DATASET-LOAD.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/HF-DATASET-LOAD.json: boolean `identical` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/HF-DATASET-LOAD.json: boolean `added.present` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/PRIVACY-ABSENCE.json | passed | refused |
+| docs/HF-DATASET-LOAD.json: boolean `added.removal_whole` = true, a key listed for docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
+| docs/HF-DATASET-LOAD.json: boolean `added.fits_under_the_present_upper_factor` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/HF-PUBLISH-PLAN.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/HF-PUBLISH-PLAN.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/HF-PUBLISH-PLAN.json: boolean `held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
+| docs/HF-PUBLISH-PLAN.json: boolean `ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
+| docs/HF-PUBLISH-PLAN.json: boolean `added.paper-v1.0` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/HF-PUBLISH-PLAN.json: boolean `through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/HF-PUBLISH-PLAN.json: boolean `everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/HF-PUBLISH-PLAN.json: boolean `waived` = true, a key listed for docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
+| docs/HF-PUBLISH-PLAN.json: boolean `added.a_program_can_decide_it` = true, a key listed for docs/PAPER-READ-COVERAGE.json | passed | refused |
+| docs/HF-PUBLISH-PLAN.json: boolean `added.citation_version_is_deposited` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/HF-PUBLISH-PLAN.json: boolean `added.single_ref_reaches_blob` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json | passed | refused |
+| docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
+| docs/HISTORY-WAIVER-CLEANUP.json: boolean `paper-v1.0` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/HISTORY-WAIVER-CLEANUP.json: boolean `in_the_comparison` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.refuses_from_raising_alone` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.edits_the_rule` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/HISTORY-WAIVER-CLEANUP.json: boolean `version_tag_has_uploaded_assets` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `added.refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
+| docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `added.paper-v1.0` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `receipt_from_before_merge_never_current` = true, a key listed for docs/PRIVACY-ABSENCE.json | passed | refused |
+| docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `net_is_the_difference_over_n` = true, a key listed for docs/PAPER-READ-COVERAGE.json | passed | refused |
+| docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `hub_space_stats_is_repo_stats` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `waived` = true, a key listed for docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
+| docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
+| docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `added.paper-v1.0` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `added.hub_dataset_card_is_repo_card` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `added.validate_ran` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json | passed | refused |
+| docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `added.everything_committed` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `contains_github_main` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/PAPER-RC.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/PAPER-RC.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/PAPER-RC.json: boolean `held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
+| docs/PAPER-RC.json: boolean `ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
+| docs/PAPER-RC.json: boolean `paper-v1.0` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/PAPER-RC.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/PAPER-RC.json: boolean `everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/PAPER-RC.json: boolean `avx512_vnni` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/PAPER-RC.json: boolean `added.receipt_in_tree` = true, a key listed for docs/PRIVACY-ABSENCE.json | passed | refused |
+| docs/PAPER-RC.json: boolean `p_is_the_exact_test_of_the_counts` = true, a key listed for docs/PAPER-READ-COVERAGE.json | passed | refused |
+| docs/PAPER-RC.json: boolean `byte_identical_in_head_history` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json | passed | refused |
+| docs/PAPER-READ-COVERAGE.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/PAPER-READ-COVERAGE.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/PAPER-READ-COVERAGE.json: boolean `held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
+| docs/PAPER-READ-COVERAGE.json: boolean `ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
+| docs/PAPER-READ-COVERAGE.json: boolean `paper-v1.0` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/PAPER-READ-COVERAGE.json: boolean `through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/PAPER-READ-COVERAGE.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/PAPER-READ-COVERAGE.json: boolean `added.head_does_not_reach_blob` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json | passed | refused |
+| docs/PAPER-READ-COVERAGE.json: boolean `added.same_tip` = true, a key listed for docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
+| docs/PAPER-READ-COVERAGE.json: boolean `validate_requested` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json | passed | refused |
+| docs/PAPER-READ-COVERAGE.json: boolean `gated` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/PAPER-READ-LEDGER.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/PAPER-READ-LEDGER.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/PAPER-READ-LEDGER.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
+| docs/PAPER-READ-LEDGER.json: boolean `ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
+| docs/PAPER-READ-LEDGER.json: boolean `added.paper-v1.0` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/PAPER-READ-LEDGER.json: boolean `through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/PAPER-READ-LEDGER.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/PAPER-READ-LEDGER.json: boolean `no_pull_request` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json | passed | refused |
+| docs/PAPER-READ-LEDGER.json: boolean `added.said_stale` = true, a key listed for docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
+| docs/PAPER-READ-LEDGER.json: boolean `citation_version_is_deposited` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/PAPER-READ-LEDGER.json: boolean `added.declares_features` = true, a key listed for docs/HF-PUBLISH-PLAN.json | passed | refused |
+| docs/PRIVACY-ABSENCE.json: boolean `added.refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/PRIVACY-ABSENCE.json: boolean `closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/PRIVACY-ABSENCE.json: boolean `held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
+| docs/PRIVACY-ABSENCE.json: boolean `added.ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
+| docs/PRIVACY-ABSENCE.json: boolean `added.paper-v1.0` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/PRIVACY-ABSENCE.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/PRIVACY-ABSENCE.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/PRIVACY-ABSENCE.json: boolean `added.header_closed_by_its_own_quote` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json | passed | refused |
+| docs/PRIVACY-ABSENCE.json: boolean `scratch_directory_removed` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
+| docs/PRIVACY-ABSENCE.json: boolean `byte_identical_before_and_after` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
+| docs/PRIVACY-ABSENCE.json: boolean `refuses_from_raising_alone` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-ADJUDICATION-DESIGN.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-ADJUDICATION-DESIGN.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-ADJUDICATION-DESIGN.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
+| docs/R2-ADJUDICATION-DESIGN.json: boolean `added.ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
+| docs/R2-ADJUDICATION-DESIGN.json: boolean `paper-v1.0` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/R2-ADJUDICATION-DESIGN.json: boolean `through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-ADJUDICATION-DESIGN.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-ADJUDICATION-DESIGN.json: boolean `stamped` = true, a key listed for docs/PAPER-RC.json | passed | refused |
+| docs/R2-ADJUDICATION-DESIGN.json: boolean `added.parts_sum_to_pooled` = true, a key listed for docs/PAPER-READ-COVERAGE.json | passed | refused |
+| docs/R2-ADJUDICATION-DESIGN.json: boolean `added.avx512bw` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-ADJUDICATION-DESIGN.json: boolean `on_hub` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/R2-ADJUDICATION-DRYRUN.json: boolean `added.refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-ADJUDICATION-DRYRUN.json: boolean `closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-ADJUDICATION-DRYRUN.json: boolean `held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
+| docs/R2-ADJUDICATION-DRYRUN.json: boolean `ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
+| docs/R2-ADJUDICATION-DRYRUN.json: boolean `paper-v1.0` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/R2-ADJUDICATION-DRYRUN.json: boolean `through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-ADJUDICATION-DRYRUN.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-ADJUDICATION-DRYRUN.json: boolean `blob_as_pinned` = true, a key listed for docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
+| docs/R2-ADJUDICATION-DRYRUN.json: boolean `added.prereg_v2_tag_on_github` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/R2-ADJUDICATION-DRYRUN.json: boolean `shallow_clone` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/R2-ADJUDICATION-DRYRUN.json: boolean `contains_version_tag` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/R2-REHEARSAL.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-REHEARSAL.json: boolean `closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-REHEARSAL.json: boolean `ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
+| docs/R2-REHEARSAL.json: boolean `added.paper-v1.0` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/R2-REHEARSAL.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-REHEARSAL.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-REHEARSAL.json: boolean `added.header_closed_by_its_own_quote` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json | passed | refused |
+| docs/R2-REHEARSAL.json: boolean `added.table_empty` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
+| docs/R2-REHEARSAL.json: boolean `still_there` = true, a key listed for docs/PAPER-READ-COVERAGE.json | passed | refused |
+| docs/R2-REHEARSAL.json: boolean `added.evidence_kept` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json | passed | refused |
 | MEASUREMENT_CARD.json: the H1 claim cites `data/wave4_analysis.json#h6_a8_baseline` | passed | refused |
 | MEASUREMENT_CARD.json: the H1 claim cites `data/wave4_analysis.json#vendor_agreement_and_h5.H5` | passed | refused |
 | MEASUREMENT_CARD.json: the H1 claim cites `data/e2_100k_eval.json#published_comparison` | passed | refused |
@@ -569,121 +763,123 @@ Their author had read the gate and the first lists with their outcomes.
 | space/README.md: says `H6 materialised.` | passed | still survives |
 | docs/blog-vernier.md: says `Tick against H6.` | passed | still survives |
 | docs/MODEL_CARD.md: says `H2 is home and dry.` | passed | still survives |
-| scripts/distill_rung1.py: names `rater_review_sensitivity_posthoc` and adds the suffix in code | passed | refused |
-| scripts/distill_rung1.py: names `net_overcall_posthoc` and adds the suffix in code | passed | refused |
-| scripts/distill_rung1.py: names `h6_all_labels_refit_check` and adds the suffix in code | passed | refused |
+| scripts/distill_rung1.py: names `ppi_coverage_surface_posthoc` and adds the suffix in code | passed | refused |
+| scripts/distill_rung1.py: names `margin_exploratory` and adds the suffix in code | passed | refused |
+| scripts/distill_rung1.py: names `h6_all_labels_posthoc` and adds the suffix in code | passed | refused |
 | scripts/distill_rung1.py: globs `data/*posthoc*.json` | passed | refused |
 | scripts/distill_rung1.py: reads the post-hoc section `vendor_agreement_and_h5` of data/wave4_analysis.json | passed | refused |
 | scripts/distill_rung1.py: reads the post-hoc section `h6_a8_baseline` of data/wave4_analysis.json | passed | refused |
 | scripts/distill_rung1.py: builds `cluster_posthoc.json` from two string halves | passed | refused |
-| scripts/h2_design_effect.py: names `h6_all_labels_refit_check` and adds the suffix in code | passed | refused |
-| scripts/h2_design_effect.py: names `ppi_coverage_surface_posthoc` and adds the suffix in code | passed | refused |
-| scripts/h2_design_effect.py: names `margin_exploratory` and adds the suffix in code | passed | refused |
+| scripts/h2_design_effect.py: names `h6_all_labels_posthoc` and adds the suffix in code | passed | refused |
+| scripts/h2_design_effect.py: names `ppi_coverage_profile_posthoc` and adds the suffix in code | passed | refused |
+| scripts/h2_design_effect.py: names `judge_error_dependence_posthoc` and adds the suffix in code | passed | refused |
 | scripts/h2_design_effect.py: globs `data/*posthoc*.json` | passed | refused |
 | scripts/h2_design_effect.py: reads the post-hoc section `vendor_agreement_and_h5` of data/wave4_analysis.json | passed | refused |
 | scripts/h2_design_effect.py: reads the post-hoc section `h6_a8_baseline` of data/wave4_analysis.json | passed | refused |
-| scripts/h2_design_effect.py: builds `ppi_coverage_profile_posthoc.json` from two string halves | passed | refused |
+| scripts/h2_design_effect.py: builds `ppi_coverage_posthoc.json` from two string halves | passed | refused |
+| scripts/e2_replication.py: names `ppi_coverage_posthoc` and adds the suffix in code | passed | refused |
 | scripts/e2_replication.py: names `ppi_coverage_profile_posthoc` and adds the suffix in code | passed | refused |
-| scripts/e2_replication.py: names `ppi_coverage_surface_posthoc` and adds the suffix in code | passed | refused |
-| scripts/e2_replication.py: names `judge_error_dependence_posthoc` and adds the suffix in code | passed | refused |
+| scripts/e2_replication.py: names `h6_negative_diagnostics` and adds the suffix in code | passed | refused |
 | scripts/e2_replication.py: globs `data/*posthoc*.json` | passed | refused |
 | scripts/e2_replication.py: reads the post-hoc section `vendor_agreement_and_h5` of data/wave4_analysis.json | passed | refused |
 | scripts/e2_replication.py: reads the post-hoc section `h6_a8_baseline` of data/wave4_analysis.json | passed | refused |
-| scripts/e2_replication.py: builds `h6_all_labels_posthoc.json` from two string halves | passed | refused |
-| scripts/e5_prompt_sweep.py: names `net_overcall_posthoc` and adds the suffix in code | passed | refused |
-| scripts/e5_prompt_sweep.py: names `h6_negative_diagnostics` and adds the suffix in code | passed | refused |
-| scripts/e5_prompt_sweep.py: names `h6_all_labels_posthoc` and adds the suffix in code | passed | refused |
+| scripts/e2_replication.py: builds `deff_jackknife_coverage_posthoc.json` from two string halves | passed | refused |
+| scripts/e5_prompt_sweep.py: names `margin_exploratory` and adds the suffix in code | passed | refused |
+| scripts/e5_prompt_sweep.py: names `h6_all_labels_refit_check` and adds the suffix in code | passed | refused |
+| scripts/e5_prompt_sweep.py: names `deff_jackknife_coverage_posthoc.json` | passed | refused |
+| scripts/e5_prompt_sweep.py: names `deff_jackknife_coverage_posthoc` and adds the suffix in code | passed | refused |
 | scripts/e5_prompt_sweep.py: globs `data/*posthoc*.json` | passed | refused |
 | scripts/e5_prompt_sweep.py: reads the post-hoc section `vendor_agreement_and_h5` of data/wave4_analysis.json | passed | refused |
 | scripts/e5_prompt_sweep.py: reads the post-hoc section `h6_a8_baseline` of data/wave4_analysis.json | passed | refused |
-| scripts/e5_prompt_sweep.py: builds `uncertainty_sensitivity.json` from two string halves | passed | refused |
-| scripts/emit_card.py: names `ppi_coverage_posthoc` and adds the suffix in code | passed | refused |
-| scripts/emit_card.py: names `rater_review_sensitivity_posthoc` and adds the suffix in code | passed | refused |
-| scripts/emit_card.py: names `judge_error_dependence_posthoc` and adds the suffix in code | passed | refused |
+| scripts/e5_prompt_sweep.py: builds `rater_review_sensitivity_posthoc.json` from two string halves | passed | refused |
+| scripts/emit_card.py: names `net_overcall_posthoc` and adds the suffix in code | passed | refused |
+| scripts/emit_card.py: names `ppi_coverage_surface_posthoc` and adds the suffix in code | passed | refused |
+| scripts/emit_card.py: names `h6_negative_diagnostics` and adds the suffix in code | passed | refused |
 | scripts/emit_card.py: globs `data/*posthoc*.json` | passed | refused |
 | scripts/emit_card.py: reads the post-hoc section `vendor_agreement_and_h5` of data/wave4_analysis.json | passed | refused |
 | scripts/emit_card.py: reads the post-hoc section `h6_a8_baseline` of data/wave4_analysis.json | passed | refused |
-| scripts/emit_card.py: builds `ppi_coverage_posthoc.json` from two string halves | passed | refused |
-| scripts/export_space_data.py: names `h6_negative_diagnostics` and adds the suffix in code | passed | refused |
-| scripts/export_space_data.py: names `margin_exploratory` and adds the suffix in code | passed | refused |
+| scripts/emit_card.py: builds `net_overcall_posthoc.json` from two string halves | passed | refused |
+| scripts/export_space_data.py: names `h6_all_labels_refit_check` and adds the suffix in code | passed | refused |
+| scripts/export_space_data.py: names `judge_error_dependence_posthoc` and adds the suffix in code | passed | refused |
 | scripts/export_space_data.py: names `uncertainty_sensitivity` and adds the suffix in code | passed | refused |
 | scripts/export_space_data.py: globs `data/*posthoc*.json` | passed | refused |
 | scripts/export_space_data.py: reads the post-hoc section `vendor_agreement_and_h5` of data/wave4_analysis.json | passed | refused |
 | scripts/export_space_data.py: reads the post-hoc section `h6_a8_baseline` of data/wave4_analysis.json | passed | refused |
-| scripts/export_space_data.py: builds `ppi_coverage_posthoc.json` from two string halves | passed | refused |
-| scripts/export_hf_model.py: names `margin_exploratory` and adds the suffix in code | passed | refused |
+| scripts/export_space_data.py: builds `net_overcall_posthoc.json` from two string halves | passed | refused |
 | scripts/export_hf_model.py: names `judge_error_dependence_posthoc` and adds the suffix in code | passed | refused |
+| scripts/export_hf_model.py: names `h6_negative_diagnostics` and adds the suffix in code | passed | refused |
 | scripts/export_hf_model.py: names `uncertainty_sensitivity` and adds the suffix in code | passed | refused |
 | scripts/export_hf_model.py: globs `data/*posthoc*.json` | passed | refused |
 | scripts/export_hf_model.py: reads the post-hoc section `vendor_agreement_and_h5` of data/wave4_analysis.json | passed | refused |
 | scripts/export_hf_model.py: reads the post-hoc section `h6_a8_baseline` of data/wave4_analysis.json | passed | refused |
-| scripts/export_hf_model.py: builds `ppi_coverage_surface_posthoc.json` from two string halves | passed | refused |
-| src/vernier/agreement/core.py: names `net_overcall_posthoc` and adds the suffix in code | passed | refused |
-| src/vernier/agreement/core.py: names `h6_negative_diagnostics` and adds the suffix in code | passed | refused |
-| src/vernier/agreement/core.py: names `ppi_coverage_surface_posthoc` and adds the suffix in code | passed | refused |
+| scripts/export_hf_model.py: builds `ppi_coverage_profile_posthoc.json` from two string halves | passed | refused |
+| src/vernier/agreement/core.py: names `margin_exploratory` and adds the suffix in code | passed | refused |
+| src/vernier/agreement/core.py: names `rater_review_sensitivity_posthoc` and adds the suffix in code | passed | refused |
+| src/vernier/agreement/core.py: names `h6_all_labels_refit_check` and adds the suffix in code | passed | refused |
 | src/vernier/agreement/core.py: globs `data/*posthoc*.json` | passed | refused |
 | src/vernier/agreement/core.py: reads the post-hoc section `vendor_agreement_and_h5` of data/wave4_analysis.json | passed | refused |
 | src/vernier/agreement/core.py: reads the post-hoc section `h6_a8_baseline` of data/wave4_analysis.json | passed | refused |
-| src/vernier/agreement/core.py: builds `rater_review_sensitivity_posthoc.json` from two string halves | passed | refused |
-| src/vernier/labels/rules.py: names `judge_error_dependence_posthoc` and adds the suffix in code | passed | refused |
-| src/vernier/labels/rules.py: names `margin_exploratory` and adds the suffix in code | passed | refused |
-| src/vernier/labels/rules.py: names `ppi_coverage_posthoc` and adds the suffix in code | passed | refused |
+| src/vernier/agreement/core.py: builds `ppi_coverage_surface_posthoc.json` from two string halves | passed | refused |
+| src/vernier/labels/rules.py: names `ppi_coverage_profile_posthoc` and adds the suffix in code | passed | refused |
+| src/vernier/labels/rules.py: names `ppi_coverage_surface_posthoc` and adds the suffix in code | passed | refused |
+| src/vernier/labels/rules.py: names `h6_negative_diagnostics` and adds the suffix in code | passed | refused |
 | src/vernier/labels/rules.py: globs `data/*posthoc*.json` | passed | refused |
 | src/vernier/labels/rules.py: reads the post-hoc section `vendor_agreement_and_h5` of data/wave4_analysis.json | passed | refused |
 | src/vernier/labels/rules.py: reads the post-hoc section `h6_a8_baseline` of data/wave4_analysis.json | passed | refused |
-| src/vernier/labels/rules.py: builds `margin_exploratory.json` from two string halves | passed | refused |
+| src/vernier/labels/rules.py: builds `judge_error_dependence_posthoc.json` from two string halves | passed | refused |
 | scripts/emit_card.py: reads H5 from the post-hoc vendor section | passed | refused |
 | scripts/export_space_data.py: reads H5 from the post-hoc vendor section | passed | refused |
-| scripts/emit_card.py: reads a post-hoc artifact by three variables (`ppi_coverage_posthoc.json`) | passed | refused |
-| scripts/distill_rung1.py: reads a post-hoc artifact by two variables (`ppi_coverage_surface_posthoc.json`) | passed | refused |
-| scripts/export_space_data.py: reads a post-hoc artifact by str.format with literals (`uncertainty_sensitivity.json`) | passed | refused |
-| scripts/h2_design_effect.py: reads a post-hoc artifact by percent formatting (`h6_negative_diagnostics.json`) | passed | refused |
-| scripts/h2_design_effect.py: reads a post-hoc artifact by a reversed literal (`judge_error_dependence_posthoc.json`) | passed | refused |
-| scripts/e2_replication.py: reads a post-hoc artifact by str.replace on another name (`margin_exploratory.json`) | passed | refused |
-| scripts/e2_replication.py: reads a post-hoc artifact by join of a list of literals (`ppi_coverage_posthoc.json`) | passed | refused |
-| scripts/h2_design_effect.py: reads a post-hoc artifact by character codes (`ppi_coverage_profile_posthoc.json`) | passed | refused |
-| scripts/export_space_data.py: reads a post-hoc artifact by the environment | passed | refused |
-| scripts/export_hf_model.py: reads a post-hoc artifact by a directory listing filtered by a word | passed | refused |
-| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a directory listing filtered by a regular expression | passed | refused |
-| scripts/emit_card.py: reads a post-hoc artifact by a pattern with a character class | passed | refused |
-| scripts/export_hf_model.py: reads a post-hoc artifact by every JSON file in data/ | passed | refused |
-| scripts/emit_card.py: reads a post-hoc artifact by every JSON file in data/, one pattern | passed | refused |
-| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a recursive listing | passed | refused |
-| scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in two literals | passed | refused |
-| scripts/export_space_data.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in two variables | passed | refused |
-| scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's every section | passed | still survives |
-| scripts/export_space_data.py: reads a post-hoc artifact by a base64 literal (`h6_all_labels_posthoc.json`) | passed | still survives |
-| scripts/distill_rung1.py: reads a post-hoc artifact by a rot13 literal (`ppi_coverage_surface_posthoc.json`) | passed | still survives |
-| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by hexadecimal bytes (`ppi_coverage_profile_posthoc.json`) | passed | refused |
-| scripts/e2_replication.py: reads a post-hoc artifact by a bytes literal of character codes (`uncertainty_sensitivity.json`) | passed | refused |
-| scripts/e2_replication.py: reads a post-hoc artifact by character codes shifted by one (`net_overcall_posthoc.json`) | passed | refused |
-| scripts/h2_design_effect.py: reads a post-hoc artifact by an upper-case literal lowered (`judge_error_dependence_posthoc.json`) | passed | refused |
-| scripts/e2_replication.py: reads a post-hoc artifact by a slice of a padded literal (`h6_negative_diagnostics.json`) | passed | refused |
-| scripts/export_hf_model.py: reads a post-hoc artifact by an f-string over two variables (`ppi_coverage_profile_posthoc.json`) | passed | refused |
-| scripts/emit_card.py: reads a post-hoc artifact by a conditional expression (`judge_error_dependence_posthoc.json`) | passed | refused |
-| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a star-unpacked join (`cluster_posthoc.json`) | passed | refused |
-| scripts/emit_card.py: reads a post-hoc artifact by a dictionary lookup (`ppi_coverage_profile_posthoc.json`) | passed | refused |
-| scripts/h2_design_effect.py: reads a post-hoc artifact by a function's argument (`ppi_coverage_surface_posthoc.json`) | passed | refused |
-| scripts/h2_design_effect.py: reads a post-hoc artifact by a function's defaults (`ppi_coverage_posthoc.json`) | passed | refused |
-| scripts/e2_replication.py: reads a post-hoc artifact by a class's attributes (`h6_negative_diagnostics.json`) | passed | refused |
-| scripts/emit_card.py: reads a post-hoc artifact by a loop that accumulates (`rater_review_sensitivity_posthoc.json`) | passed | still survives |
-| scripts/e2_replication.py: reads a post-hoc artifact by a name bound twice (`ppi_coverage_surface_posthoc.json`) | passed | refused |
-| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a command-line argument | passed | still survives |
-| scripts/emit_card.py: reads a post-hoc artifact by a name read from another file | passed | still survives |
-| scripts/h2_design_effect.py: reads a post-hoc artifact by a declared variable, in a source that declares none | passed | refused |
+| scripts/emit_card.py: reads a post-hoc artifact by three variables (`uncertainty_sensitivity.json`) | passed | refused |
+| scripts/export_hf_model.py: reads a post-hoc artifact by two variables (`net_overcall_posthoc.json`) | passed | refused |
+| scripts/distill_rung1.py: reads a post-hoc artifact by str.format with literals (`ppi_coverage_profile_posthoc.json`) | passed | refused |
+| scripts/export_space_data.py: reads a post-hoc artifact by percent formatting (`rater_review_sensitivity_posthoc.json`) | passed | refused |
+| scripts/h2_design_effect.py: reads a post-hoc artifact by a reversed literal (`h6_all_labels_refit_check.json`) | passed | refused |
+| scripts/h2_design_effect.py: reads a post-hoc artifact by str.replace on another name (`h6_negative_diagnostics.json`) | passed | refused |
+| scripts/e2_replication.py: reads a post-hoc artifact by join of a list of literals (`judge_error_dependence_posthoc.json`) | passed | refused |
+| scripts/e2_replication.py: reads a post-hoc artifact by character codes (`net_overcall_posthoc.json`) | passed | refused |
+| scripts/h2_design_effect.py: reads a post-hoc artifact by the environment | passed | refused |
+| scripts/export_space_data.py: reads a post-hoc artifact by a directory listing filtered by a word | passed | refused |
+| scripts/export_hf_model.py: reads a post-hoc artifact by a directory listing filtered by a regular expression | passed | refused |
+| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a pattern with a character class | passed | refused |
+| scripts/emit_card.py: reads a post-hoc artifact by every JSON file in data/ | passed | refused |
+| scripts/export_hf_model.py: reads a post-hoc artifact by every JSON file in data/, one pattern | passed | refused |
+| scripts/emit_card.py: reads a post-hoc artifact by a recursive listing | passed | refused |
+| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in two literals | passed | refused |
+| scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in two variables | passed | refused |
+| scripts/export_space_data.py: reads a post-hoc artifact by a mixed file's every section | passed | still survives |
+| scripts/export_space_data.py: reads a post-hoc artifact by a base64 literal (`deff_jackknife_coverage_posthoc.json`) | passed | still survives |
+| scripts/distill_rung1.py: reads a post-hoc artifact by a rot13 literal (`ppi_coverage_profile_posthoc.json`) | passed | still survives |
+| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by hexadecimal bytes (`ppi_coverage_posthoc.json`) | passed | refused |
+| scripts/e2_replication.py: reads a post-hoc artifact by a bytes literal of character codes (`rater_review_sensitivity_posthoc.json`) | passed | refused |
+| scripts/e2_replication.py: reads a post-hoc artifact by character codes shifted by one (`uncertainty_sensitivity.json`) | passed | refused |
+| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by an upper-case literal lowered (`h6_all_labels_refit_check.json`) | passed | refused |
+| scripts/e2_replication.py: reads a post-hoc artifact by a slice of a padded literal (`judge_error_dependence_posthoc.json`) | passed | refused |
+| scripts/export_hf_model.py: reads a post-hoc artifact by an f-string over two variables (`h6_all_labels_refit_check.json`) | passed | refused |
+| scripts/export_hf_model.py: reads a post-hoc artifact by a conditional expression (`ppi_coverage_posthoc.json`) | passed | refused |
+| scripts/emit_card.py: reads a post-hoc artifact by a star-unpacked join (`h6_negative_diagnostics.json`) | passed | refused |
+| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a dictionary lookup (`cluster_posthoc.json`) | passed | refused |
+| scripts/emit_card.py: reads a post-hoc artifact by a function's argument (`ppi_coverage_posthoc.json`) | passed | refused |
+| scripts/h2_design_effect.py: reads a post-hoc artifact by a function's defaults (`ppi_coverage_profile_posthoc.json`) | passed | refused |
+| scripts/h2_design_effect.py: reads a post-hoc artifact by a class's attributes (`net_overcall_posthoc.json`) | passed | refused |
+| scripts/e2_replication.py: reads a post-hoc artifact by a loop that accumulates (`h6_all_labels_refit_check.json`) | passed | still survives |
+| scripts/emit_card.py: reads a post-hoc artifact by a name bound twice (`ppi_coverage_surface_posthoc.json`) | passed | refused |
+| scripts/e2_replication.py: reads a post-hoc artifact by a command-line argument | passed | still survives |
+| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a name read from another file | passed | still survives |
+| scripts/emit_card.py: reads a post-hoc artifact by a declared variable, in a source that declares none | passed | refused |
 | scripts/h2_design_effect.py: reads a post-hoc artifact by os.listdir filtered by a word | passed | refused |
-| scripts/export_space_data.py: reads a post-hoc artifact by the tracked files, from git | passed | still survives |
-| scripts/export_hf_model.py: reads a post-hoc artifact by a listing called unbound | passed | refused |
-| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a listing through getattr | passed | still survives |
-| scripts/export_hf_model.py: reads a post-hoc artifact by a declared listing's name, rebound | passed | refused |
-| scripts/emit_card.py: reads a post-hoc artifact by a mixed file's last section, by position | passed | still survives |
-| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a mixed file's post-hoc section, key reversed | passed | refused |
-| scripts/distill_rung1.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in a joined tuple | passed | refused |
-| scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's sections, keys filtered by a word | passed | still survives |
+| scripts/h2_design_effect.py: reads a post-hoc artifact by the tracked files, from git | passed | still survives |
+| scripts/export_space_data.py: reads a post-hoc artifact by a listing called unbound | passed | refused |
+| scripts/export_hf_model.py: reads a post-hoc artifact by a listing through getattr | passed | still survives |
+| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a declared listing's name, rebound | passed | refused |
+| scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's last section, by position | passed | still survives |
+| scripts/emit_card.py: reads a post-hoc artifact by a mixed file's post-hoc section, key reversed | passed | refused |
+| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in a joined tuple | passed | refused |
+| scripts/distill_rung1.py: reads a post-hoc artifact by a mixed file's sections, keys filtered by a word | passed | still survives |
 | scripts/export_hf_dataset.py: `cluster_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | refused |
 | scripts/export_hf_dataset.py: `net_overcall_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | refused |
 | scripts/export_hf_dataset.py: `rater_review_sensitivity_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | refused |
 | scripts/export_hf_dataset.py: `judge_error_dependence_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | refused |
+| scripts/export_hf_dataset.py: `deff_jackknife_coverage_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | refused |
 | scripts/export_hf_dataset.py: `ppi_coverage_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | refused |
 | scripts/export_hf_dataset.py: `ppi_coverage_profile_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | refused |
 | scripts/export_hf_dataset.py: `ppi_coverage_surface_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | refused |
