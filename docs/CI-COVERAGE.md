@@ -249,6 +249,64 @@ branch's. `make ci-record-close ALSO="<the previous integrated branch>"` adds it
 that branch's head still appears in the table of every remote head, with its run and
 conclusion.
 
+### The head the previous close left
+
+The two commits a close makes are pushed, and GitHub runs the workflow on the second. The
+record that made them cannot show that run, and until the ninth wave nothing did: the eighth
+close recorded `4f5f0e9` and left `7a4da8d`, and the only statement of how the run of `7a4da8d`
+ended was a verifier's report, written from an API read that is not in the tree. The next close
+is the first that can record it. It now does so by derivation, or refuses:
+
+| Command | Network | What it does |
+|---|---|---|
+| `make ci-record-previous-close` | no | prints which commit the close before left as the head and whether the committed record lists a run of it |
+| `make ci-record-close` | read-only GETs | as above, and writes what its retake shows of that commit under `previous_close` |
+| `make check-ci-record-close` | no | as above, and rederives `previous_close` and fails when it is absent or differs |
+
+The commit is not named by anyone. From the record being replaced the close takes the head
+that record names; from history, the single line of commits after it whose trees differ from
+it only in the three record files and the stamp's revision line. The last of them is the head
+that close left. The retake must list a run of that commit, in a branch's table or under a
+remote head, and every listed run of it must have finished; otherwise nothing is written.
+A run of it that failed does not stop the close: it is recorded, and printed. GitHub lists
+runs by commit, so a branch pushed at that commit with no commit of its own has a run of it
+too, and the account says which branch each run was for. `docs/CI-RUNS.md` renders the account
+under "The head the previous close left" with two dates, the one the head was committed and
+the one this record was observed, and says in words that it is written after the fact.
+`--allow-unlisted-previous-close` (not wired to a Make variable; it is for a branch GitHub no
+longer has) writes "Not listed" instead of refusing.
+
+What this corrects and what it does not. The correction is late and says so: the run is
+recorded by the close of the wave after, and no file is edited to make it look otherwise. The
+handoff's status block of the earlier head is replaced, as every close replaces it; the earlier
+record stays in history as it was committed. A record written before this existed has no
+`previous_close`, so `make check-ci-record-close` now fails on the eighth close's record with
+"it was not written by `make ci-record-close`". A tree that holds this code differs from that
+record's head in more than the record, so the check fails on it for that reason as well.
+
+### The integration report's status, a wave late
+
+An integration report is written before its last run ends and is archived unedited
+(`docs/archive/`, D151). What later settled a sentence of it is a settlement in the archive's
+manifest, each one a command with two quotations. `scripts/settlement_plan.py`
+(`make evidence-archive-settle WAVE=<n>`) takes them from `scripts/settlement_plans/wave-<n>.json`,
+written when the reports are read: every pairing is held to the archive's own rules before any
+is written, all are recorded or none, and one already recorded by hand is skipped. Each keeps
+the commit and the time it was recorded at, which is how the index shows that a correction
+came after the report and by how much. `scripts/settlement_plans/wave-8.json` pairs the eighth
+integration report's sentences that its final head had no full `make validate` and no awaited
+run with the run of `7a4da8d` and the eighth verifier's lines.
+
+### The order, for the integration of the ninth wave
+
+1. Merge. `make evidence-archive-close WAVE=8 REPORTS=<dir>` if the merged tree does not hold
+   the eighth wave's reports; then `make evidence-archive-settle WAVE=8`, commit `docs/archive/`,
+   `make check-evidence-archive`. This comes before the close: the archive is content, and a
+   commit of it after the recorded head is what `make check-ci-record-close` refuses.
+2. Push the head and let its run finish. `make ci-record-previous-close` names `7a4da8d`.
+3. `make ci-record-close WAIT=40 ALSO=hillclimb/w8-integrated-vernier`. Two local commits.
+4. `make check-ci-record-close`, then push. The run of what is pushed is the tenth close's to record.
+
 ## What keeps it that way
 
 `scripts/check_ci_workflow.py` (`make check-ci-workflow`, part of `make validate`, and a step
