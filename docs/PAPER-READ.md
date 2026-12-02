@@ -244,9 +244,14 @@ A. Nothing merged at integration touches those paths (the expected case).
 5. The dated observations, in the order `make waiver-rehearsal-order` prints and with
    `make waiver-chain-status` saying what is behind: the waiver rehearsal (this entry is a
    later decision entry, so `make waiver-followup-check` is red until it is rerun, D156),
-   `make hf-plan` and `make availability` if a shipped file changed, then push, then
+   `make hf-plan` and `make availability`, then push, then
    `make ci-record-close` for the pushed head. Step 4 is repeated last if any of these
    committed.
+
+   `make check-release-metadata` passed at the candidate and fails at the head of this branch,
+   by design: the entry changed the decision count in `space/public/data/stats.json`, a
+   shipped file, and `docs/AVAILABILITY.json` compared the file as it was before. Every
+   merged entry does the same, so the snapshot was left for the one retake on the final head.
 
 B. Something merged touches those paths. The record is stale and `make check-paper-rc` says
 which files moved. The runbook above applies from step 0, with one addition to its step 4:
