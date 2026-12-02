@@ -1,10 +1,11 @@
 {
- "built_from_commit": "c4d9dd7c5f66d13c0495c248a69cf159394cd2f1",
+ "built_from_commit": "0894b31f704afb2547005e845efbfa16544fd735",
  "commits": [
   {
    "add": [
     "MEASUREMENT_CARD.POSTHOC.json",
     "results/cluster_posthoc.json",
+    "results/judge_error_dependence_posthoc.json",
     "results/net_overcall_posthoc.json",
     "results/ppi_coverage_posthoc.json",
     "results/rater_review_sensitivity_posthoc.json",
@@ -17,7 +18,7 @@
     "results/margin_exploratory.json",
     "results/wave4_analysis.json"
    ],
-   "commit_message": "republish from c4d9dd7c5f66 (docs/HF-PUBLISH-PLAN.md)",
+   "commit_message": "republish from 0894b31f704a (docs/HF-PUBLISH-PLAN.md)",
    "delete": [],
    "parent_commit": "31f3fc5d3566a224bbb0f37a98ec9a10af7ba400",
    "repo_id": "caiotheodoro/vernier",
@@ -33,7 +34,7 @@
     "data/stats.json",
     "index.html"
    ],
-   "commit_message": "republish from c4d9dd7c5f66 (docs/HF-PUBLISH-PLAN.md)",
+   "commit_message": "republish from 0894b31f704a (docs/HF-PUBLISH-PLAN.md)",
    "delete": [
     "assets/index-C-P85JSu.js",
     "assets/index-CxvEzmUg.js",
@@ -47,8 +48,8 @@
   }
  ],
  "credential_present": false,
- "observed_at": "2026-12-01T12:46:50Z",
- "package_digest": "sha256:957ec6874d9a2f655f2689bc6058a6ec060034a05d8bc4b30681b0d2d53098a3",
+ "observed_at": "2026-12-02T06:17:20Z",
+ "package_digest": "sha256:5293f76137846186048ac95f2be2f1e4f1021d1e94a4728166e62d1389b5134b",
  "repo_card_digest": "sha256:d36c0ac5d583d26499b9632da89097898356569e30217c9b1e341b026783fe6b",
  "schema": 2,
  "space_build": {
@@ -63,6 +64,7 @@
     "add": [
      "MEASUREMENT_CARD.POSTHOC.json",
      "results/cluster_posthoc.json",
+     "results/judge_error_dependence_posthoc.json",
      "results/net_overcall_posthoc.json",
      "results/ppi_coverage_posthoc.json",
      "results/rater_review_sensitivity_posthoc.json"
@@ -315,6 +317,11 @@
      "sha256": "0e469961df5a6ac2ef5c85d8f1b9c7b9047b315f70e67abf8c0b7fc1d947d0f8",
      "size": 1990
     },
+    "results/judge_error_dependence_posthoc.json": {
+     "git_oid": "248cea372516bf8573ed57b245d628c4ac66c9c3",
+     "sha256": "e854d32e246764bc7756dc7bcd17df0c604efcaeeaab109a3a592e8566d45a3a",
+     "size": 14165
+    },
     "results/judge_test_retest.json": {
      "git_oid": "3e19774653945394efbf53e9a5dd9f89b5164579",
      "sha256": "4191d60199a4a41734d155a8e883e0f06884604ce850579b62cd5eb062f3f1a0",
@@ -566,8 +573,8 @@
      "size": 3019
     },
     "data/stats.json": {
-     "git_oid": "c84be48f5b37c18f09dced9f7bfebe6527af05c6",
-     "sha256": "d379224930ce065486a7e506ccc798fbcaf8483a17604e521fc2c571deacbc7f",
+     "git_oid": "47f391b8ed46beff18a02bcf44c40df3100e2816",
+     "sha256": "6dbf691032c99710c225c140538988b0df5382474732f153e19c17d47edde5bc",
      "size": 41772
     },
     "fonts/GeistMono-Regular.woff2": {
