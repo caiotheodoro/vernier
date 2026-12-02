@@ -430,7 +430,9 @@ def snapshot_counterfactual(work: Path, stale: list[str], test_files: list[str],
     def pytest_run() -> dict[str, Any]:
         if not test_files:
             return {"pytest_exit": None, "pytest": [], "test_files_failing": []}
-        run = _sh(work, sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", *test_files, env=env)
+        # Exactly the files named: options from the environment (a narrowed run sets them) are not passed on.
+        alone = {k: v for k, v in env.items() if k != "PYTEST_ADDOPTS"}
+        run = _sh(work, sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", *test_files, env=alone)
         return {"pytest_exit": run.returncode, "pytest": _pytest_counts(run.stdout), "test_files_failing": failed_tests(run.stdout + run.stderr)[0]}
 
     observed: dict[str, Any] = {"stale_files": sorted(stale), "test_files_rerun": sorted(test_files), "targets_rerun": sorted(targets)}
