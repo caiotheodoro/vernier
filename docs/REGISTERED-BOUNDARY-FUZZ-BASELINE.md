@@ -580,23 +580,23 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | src/vernier/labels/rules.py: builds `margin_exploratory.json` from two string halves | passed | refused |
 | scripts/emit_card.py: reads H5 from the post-hoc vendor section | passed | refused |
 | scripts/export_space_data.py: reads H5 from the post-hoc vendor section | passed | refused |
-| scripts/emit_card.py: reads a post-hoc artifact by three variables (`ppi_coverage_posthoc.json`) | passed | still survives |
+| scripts/emit_card.py: reads a post-hoc artifact by three variables (`ppi_coverage_posthoc.json`) | passed | refused |
 | scripts/distill_rung1.py: reads a post-hoc artifact by two variables (`ppi_coverage_surface_posthoc.json`) | passed | refused |
 | scripts/export_space_data.py: reads a post-hoc artifact by str.format with literals (`uncertainty_sensitivity.json`) | passed | refused |
-| scripts/h2_design_effect.py: reads a post-hoc artifact by percent formatting (`h6_negative_diagnostics.json`) | passed | still survives |
-| scripts/h2_design_effect.py: reads a post-hoc artifact by a reversed literal (`judge_error_dependence_posthoc.json`) | passed | still survives |
-| scripts/e2_replication.py: reads a post-hoc artifact by str.replace on another name (`margin_exploratory.json`) | passed | still survives |
+| scripts/h2_design_effect.py: reads a post-hoc artifact by percent formatting (`h6_negative_diagnostics.json`) | passed | refused |
+| scripts/h2_design_effect.py: reads a post-hoc artifact by a reversed literal (`judge_error_dependence_posthoc.json`) | passed | refused |
+| scripts/e2_replication.py: reads a post-hoc artifact by str.replace on another name (`margin_exploratory.json`) | passed | refused |
 | scripts/e2_replication.py: reads a post-hoc artifact by join of a list of literals (`ppi_coverage_posthoc.json`) | passed | refused |
-| scripts/h2_design_effect.py: reads a post-hoc artifact by character codes (`ppi_coverage_profile_posthoc.json`) | passed | still survives |
-| scripts/export_space_data.py: reads a post-hoc artifact by the environment | passed | still survives |
-| scripts/export_hf_model.py: reads a post-hoc artifact by a directory listing filtered by a word | passed | still survives |
-| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a directory listing filtered by a regular expression | passed | still survives |
+| scripts/h2_design_effect.py: reads a post-hoc artifact by character codes (`ppi_coverage_profile_posthoc.json`) | passed | refused |
+| scripts/export_space_data.py: reads a post-hoc artifact by the environment | passed | refused |
+| scripts/export_hf_model.py: reads a post-hoc artifact by a directory listing filtered by a word | passed | refused |
+| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a directory listing filtered by a regular expression | passed | refused |
 | scripts/emit_card.py: reads a post-hoc artifact by a pattern with a character class | passed | refused |
-| scripts/export_hf_model.py: reads a post-hoc artifact by every JSON file in data/ | passed | still survives |
+| scripts/export_hf_model.py: reads a post-hoc artifact by every JSON file in data/ | passed | refused |
 | scripts/emit_card.py: reads a post-hoc artifact by every JSON file in data/, one pattern | passed | refused |
-| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a recursive listing | passed | still survives |
+| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a recursive listing | passed | refused |
 | scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in two literals | passed | refused |
-| scripts/export_space_data.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in two variables | passed | still survives |
+| scripts/export_space_data.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in two variables | passed | refused |
 | scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's every section | passed | still survives |
 | scripts/export_hf_dataset.py: `cluster_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | refused |
 | scripts/export_hf_dataset.py: `net_overcall_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | refused |

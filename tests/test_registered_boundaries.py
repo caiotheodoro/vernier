@@ -290,6 +290,23 @@ _MUTATIONS += [
     ("a negation before a colon, inverted form", _append("docs/HANDOFF.md", "\nThe figures could not be clearer: this verifies H4.\n"), "says `verifies H4`"),
 ]
 
+# D178: one mutation per clause of rule 23. None is a line of the fuzzer's `read-heldout-2` family.
+_MUTATIONS += [
+    # (a) a name the module computes from constants
+    ("a runner keeps a post-hoc name in three constants", _append("scripts/distill_rung1.py", '\n_A, _B, _C = "cluster_", "post", "hoc"\n_X = _A + _B + _C\n'), "builds the name of the post-hoc artifact cluster_posthoc.json from parts"),
+    ("a runner pads a post-hoc name", _append("scripts/e2_replication.py", '\n_X = "%s_%s" % ("net_overcall", "posthoc")\n'), "builds the name of the post-hoc artifact net_overcall_posthoc.json from parts"),
+    ("a runner slices a post-hoc name out of a longer string", _append("scripts/h2_design_effect.py", '\n_X = "xxmargin_exploratoryxx"[2:-2].upper().lower()\n'), "names the post-hoc artifact margin_exploratory.json"),
+    ("a runner maps characters to a post-hoc section's key", _append("scripts/emit_card.py", '\n_K = "".join(chr(ord(c) - 1) for c in "wfoeps`bhsffnfou`boe`i6")\n'), "builds the name of the post-hoc section `vendor_agreement_and_h5`"),
+    # (b) a directory listing
+    ("a runner lists data/", _append("scripts/emit_card.py", '\n_X = [p for p in _DATA.iterdir() if p.suffix == ".json"]\n'), "lists a directory (`_DATA.iterdir()`) with no entry in DECLARED_LISTINGS"),
+    ("a runner walks the tree", _append("scripts/e5_prompt_sweep.py", '\nimport os\n_X = list(os.walk("."))\n'), "lists a directory (`os.walk('.')`) with no entry in DECLARED_LISTINGS"),
+    ("a declared listing moves to another directory", _replace("scripts/emit_card.py", '_GOLD_JUDGED_DIR = _ROOT / "data" / "gold_judged"', '_GOLD_JUDGED_DIR = _ROOT / "data"'), "lists `data`, and DECLARED_LISTINGS says `data/gold_judged`"),
+    ("a declared listing is removed", _replace("scripts/export_space_data.py", '_TESTS_ROOT.rglob("test_*.py")', "[]"), "DECLARED_LISTINGS names `_TESTS_ROOT.rglob('test_*.py')` in scripts/export_space_data.py, which no longer holds it"),
+    # (c) the environment
+    ("a runner reads an undeclared environment variable", _append("scripts/h2_design_effect.py", '\nimport os\n_X = os.getenv("VERNIER_RESULT")\n'), "reads the environment variable `VERNIER_RESULT` with no entry in DECLARED_ENVIRONMENT"),
+    ("a runner reads the environment whole", _append("scripts/export_hf_model.py", '\nimport os\n_X = dict(os.environ)\n'), "reads the environment under a name the gate cannot compute"),
+]
+
 
 @pytest.mark.parametrize("mutation", _MUTATIONS, ids=[m[0] for m in _MUTATIONS])
 def test_each_mutation_is_refused(tmp_path: Path, tracked: list[str], mutation: Mutation) -> None:
@@ -675,3 +692,73 @@ def test_a_pattern_is_refused_only_when_it_selects_post_hoc_files(pattern: str, 
     post_hoc = sorted(d.path for d in gate.DERIVED if d.kind == "post_hoc")
     others = sorted({*gate.locked_paths(), *(d.path for d in gate.DERIVED if d.kind != "post_hoc")})
     assert bool(gate._is_pattern(pattern) and gate._pattern_selects(pattern, post_hoc, others)) is selects
+
+
+# --- D178: rule 23 ------------------------------------------------------------------------------
+
+@pytest.mark.parametrize(
+    ("source", "expected"),
+    [
+        ('"%s_%s" % ("a", "b")', "a_b"), ('"cba"[::-1]', "abc"), ('"a__c".replace("__", "b")', "abc"),
+        ('"".join(chr(c) for c in (97, 98))', "ab"), ('A + B', "xy"), ('"-".join([A, B] + ["z"])', "x-y-z"),
+        ('bytes.fromhex("6162").decode()', "ab"), ('"ab".translate(str.maketrans("a", "b"))', "bb"), ('("a" if 1 < 2 else "b") * 2', "aa"),
+        # not evaluated: a name the module does not bind once to a constant, an attribute read, a call outside the list
+        ("unknown + A", None), ("A.__class__", None), ('open("x").read()', None), ('__import__("os").getcwd()', None),
+        ('getattr(A, "upper")()', None), ("(lambda: A)()", None), ('"a" * 99999999', None), ('"a" * 9 * 9', None),
+        ('"".join(str(i) for i in range(9999))', ""), ("len(range(99999))", None), ("[c for a in A for b in A for c in A]", None), ("A.upper", None),
+    ],
+)
+def test_pure_evaluates_what_constants_decide_and_nothing_else(source: str, expected: str | None) -> None:
+    import ast  # noqa: PLC0415
+
+    value = gate._pure(ast.parse(source, mode="eval").body, {"A": "x", "B": "y"})
+    assert (None if value is gate._MISSING else value) == expected
+
+
+def test_a_name_is_a_constant_only_when_the_module_binds_it_once() -> None:
+    import ast  # noqa: PLC0415
+
+    tree = ast.parse(
+        'A = "x"\nB = A + "y"\nC, D = "c", "d"\nE = "e"\nE = "f"\nROOT = here()\nDIR = ROOT / "data" / "gold"\nSUB = DIR / "x"\n'
+        'def f(G="g"):\n    H = "h"\n    for I in "i":\n        pass\nimport J\nK: str = "k"\n'
+    )
+    env = gate._constant_names(tree)
+    paths = env.pop(gate._PATHS)
+    assert env == {"A": "x", "B": "xy", "C": "c", "D": "d", "H": "h", "K": "k"}
+    assert paths == {"DIR": "data/gold", "SUB": "data/gold/x"}
+
+
+def _facts(tmp_path: Path, text: str) -> Any:
+    (tmp_path / "x.py").write_text(text)
+    return gate._source_facts(tmp_path, "x.py")
+
+
+def test_listings_and_environment_reads_are_found_in_every_spelling(tmp_path: Path) -> None:
+    facts = _facts(
+        tmp_path,
+        "import ast, glob, os\nfrom os import environ, getenv, listdir\nD = ROOT / 'data'\n"
+        "a = D.glob('*.json')\nb = glob.glob('data/*.json')\nc = os.listdir('data')\nd = listdir(x)\ne = list(os.scandir())\n"
+        "f = ast.walk(tree)\ng = [p for p in Path(q).rglob('*')]\n"
+        "h = os.environ['A']\ni = os.environ.get('B', '')\nj = getenv('C')\nk = environ\nl = os.getenv(name)\n",
+    )
+    assert facts.listings == (
+        ("D.glob('*.json')", "data", "*.json"), ("glob.glob('data/*.json')", None, "data/*.json"), ("os.listdir('data')", "data", None),
+        ("listdir(x)", None, None), ("os.scandir()", None, None), ("Path(q).rglob('*')", None, "*"),
+    )
+    assert facts.environment == ("*", "A", "B", "C")
+
+
+def test_rule_23_passes_what_names_no_post_hoc_artifact(tmp_path: Path, tracked: list[str]) -> None:
+    """The other direction: constants, formatting and a declared listing that touch nothing post hoc are not findings."""
+    mirrored = _mirror(tmp_path, tracked)
+    _append("scripts/h2_design_effect.py", '\n_P, _Q = "h2_design_effect", "S10k-U"\n_X = _ROOT / "data" / ("%s.%s.json" % (_P, _Q))\n_Y = "post" + "script"\n')(tmp_path)
+    _append("scripts/emit_card.py", '\n_Z = sorted(_GOLD_JUDGED_DIR.glob("*.json"))\n_W = [c for c in "holds"[::-1]]\n')(tmp_path)
+    assert _findings(tmp_path, mirrored) == []
+
+
+def test_every_declared_listing_and_variable_is_in_the_report() -> None:
+    payload = json.loads((_ROOT / gate.REPORT_JSON).read_text())
+    assert [(e["source"], e["call"]) for e in payload["declared_listings"]] == [(e.source, e.call) for e in gate.DECLARED_LISTINGS]
+    assert {(e["source"], e["variable"]) for e in payload["declared_environment"]} == set(gate.DECLARED_ENVIRONMENT)
+    sources = set(payload["verdict_path_sources"])
+    assert {e.source for e in gate.DECLARED_LISTINGS} | {s for s, _ in gate.DECLARED_ENVIRONMENT} <= sources

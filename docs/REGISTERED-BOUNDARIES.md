@@ -113,6 +113,17 @@ None of these may name a post-hoc artifact.
 - `src/vernier/sampling/membership.py`
 - `src/vernier/sampling/revisions.py`
 
+Directory listings in those sources (rule 23; each is declared, and its directory holds no post-hoc artifact):
+
+- `scripts/emit_card.py`: `_GOLD_JUDGED_DIR.glob('*.json')` lists `data/gold_judged` (the judge's responses on the gold frames, sealed by scripts/check_frozen.py)
+- `scripts/export_space_data.py`: `_TESTS_ROOT.rglob('test_*.py')` lists `tests` (counts test functions for the Space's footer; reads no result)
+- `scripts/export_hf_model.py`: `args.out.iterdir()` lists a directory it is handed at run time (prints the names of the files the export has just written to its own output directory)
+
+Environment variables those sources read (rule 23):
+
+- `src/vernier/judges/qwen3vl.py`: `QWEN3VL_BASE_URL` (the address of the judge's endpoint)
+- `src/vernier/sampling/corpus_frames.py`: `HF_TOKEN` (the Hub credential for fetching frames)
+
 ## Registered sections, locked by content (D132)
 
 Each is one dotted path in a committed record. `docs/REGISTERED-SECTIONS.sha256` holds the SHA-256 of its canonical JSON

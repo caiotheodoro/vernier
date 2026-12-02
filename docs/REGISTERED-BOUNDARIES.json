@@ -99,6 +99,38 @@
     }
   ],
   "decision": "D121",
+  "declared_environment": [
+    {
+      "source": "src/vernier/judges/qwen3vl.py",
+      "variable": "QWEN3VL_BASE_URL",
+      "why": "the address of the judge's endpoint"
+    },
+    {
+      "source": "src/vernier/sampling/corpus_frames.py",
+      "variable": "HF_TOKEN",
+      "why": "the Hub credential for fetching frames"
+    }
+  ],
+  "declared_listings": [
+    {
+      "call": "_GOLD_JUDGED_DIR.glob('*.json')",
+      "directory": "data/gold_judged",
+      "source": "scripts/emit_card.py",
+      "why": "the judge's responses on the gold frames, sealed by scripts/check_frozen.py"
+    },
+    {
+      "call": "_TESTS_ROOT.rglob('test_*.py')",
+      "directory": "tests",
+      "source": "scripts/export_space_data.py",
+      "why": "counts test functions for the Space's footer; reads no result"
+    },
+    {
+      "call": "args.out.iterdir()",
+      "directory": null,
+      "source": "scripts/export_hf_model.py",
+      "why": "prints the names of the files the export has just written to its own output directory"
+    }
+  ],
   "derived": [
     {
       "decision": "D091",

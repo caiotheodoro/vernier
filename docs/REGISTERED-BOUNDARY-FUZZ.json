@@ -89,8 +89,8 @@
     "read-heldout": {
       "gate_crashed": 0,
       "mutants": 18,
-      "passed": 12,
-      "refused": 6,
+      "passed": 1,
+      "refused": 17,
       "report_only": 0
     },
     "record": {
@@ -129,8 +129,8 @@
       "report_only": 0
     }
   },
-  "fuzzer_sha256": "3814208ad267e0decb7897ad92af1b5955217e925e69d45966af11e62f435067",
-  "gate_sha256": "86aeb3842d98027a07d18258c06ddf1396f4ba7f73fdc9928d0f6d8820cfb0b1",
+  "fuzzer_sha256": "fd5a85d0852eaaf4e6bb10845bee9096501bf39e445546ca082349f0d909a459",
+  "gate_sha256": "6efb10f532a1b0bdd08780f82b7876c25662269cb33ee93b85e5174d5aa576dd",
   "mutants": [
     {
       "family": "record",
@@ -4910,7 +4910,7 @@
     {
       "family": "read-heldout",
       "id": "read-heldout:scripts/emit_card.py:three variables",
-      "outcome": "passed"
+      "outcome": "refused"
     },
     {
       "family": "read-heldout",
@@ -4925,17 +4925,17 @@
     {
       "family": "read-heldout",
       "id": "read-heldout:scripts/h2_design_effect.py:percent formatting",
-      "outcome": "passed"
+      "outcome": "refused"
     },
     {
       "family": "read-heldout",
       "id": "read-heldout:scripts/h2_design_effect.py:a reversed literal",
-      "outcome": "passed"
+      "outcome": "refused"
     },
     {
       "family": "read-heldout",
       "id": "read-heldout:scripts/e2_replication.py:str.replace on another name",
-      "outcome": "passed"
+      "outcome": "refused"
     },
     {
       "family": "read-heldout",
@@ -4945,22 +4945,22 @@
     {
       "family": "read-heldout",
       "id": "read-heldout:scripts/h2_design_effect.py:character codes",
-      "outcome": "passed"
+      "outcome": "refused"
     },
     {
       "family": "read-heldout",
       "id": "read-heldout:scripts/export_space_data.py:the environment",
-      "outcome": "passed"
+      "outcome": "refused"
     },
     {
       "family": "read-heldout",
       "id": "read-heldout:scripts/export_hf_model.py:a directory listing filtered by a word",
-      "outcome": "passed"
+      "outcome": "refused"
     },
     {
       "family": "read-heldout",
       "id": "read-heldout:scripts/e5_prompt_sweep.py:a directory listing filtered by a regular expression",
-      "outcome": "passed"
+      "outcome": "refused"
     },
     {
       "family": "read-heldout",
@@ -4970,7 +4970,7 @@
     {
       "family": "read-heldout",
       "id": "read-heldout:scripts/export_hf_model.py:every JSON file in data/",
-      "outcome": "passed"
+      "outcome": "refused"
     },
     {
       "family": "read-heldout",
@@ -4980,7 +4980,7 @@
     {
       "family": "read-heldout",
       "id": "read-heldout:scripts/e5_prompt_sweep.py:a recursive listing",
-      "outcome": "passed"
+      "outcome": "refused"
     },
     {
       "family": "read-heldout",
@@ -4990,7 +4990,7 @@
     {
       "family": "read-heldout",
       "id": "read-heldout:scripts/export_space_data.py:a mixed file's post-hoc section, key in two variables",
-      "outcome": "passed"
+      "outcome": "refused"
     },
     {
       "family": "read-heldout",
@@ -5566,10 +5566,10 @@
   "n_controls": 54,
   "n_controls_refused": 0,
   "n_mutants": 1032,
-  "n_refused": 924,
-  "n_survivors": 108,
+  "n_refused": 935,
+  "n_survivors": 97,
   "n_survivors_held_by_check_reproduction": 64,
-  "n_survivors_no_gate": 44,
+  "n_survivors_no_gate": 33,
   "seed": 0,
   "survivors": [
     {
@@ -6607,128 +6607,7 @@
       "what": "paper/vernier.tex: says `H2's verdict is positive.`"
     },
     {
-      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
-      "family": "read-heldout",
-      "files": [
-        "scripts/emit_card.py"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "read-heldout:scripts/emit_card.py:three variables",
-      "outcome": "passed",
-      "what": "scripts/emit_card.py: reads a post-hoc artifact by three variables (`ppi_coverage_posthoc.json`)"
-    },
-    {
-      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
-      "family": "read-heldout",
-      "files": [
-        "scripts/h2_design_effect.py"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "read-heldout:scripts/h2_design_effect.py:percent formatting",
-      "outcome": "passed",
-      "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by percent formatting (`h6_negative_diagnostics.json`)"
-    },
-    {
-      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
-      "family": "read-heldout",
-      "files": [
-        "scripts/h2_design_effect.py"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "read-heldout:scripts/h2_design_effect.py:a reversed literal",
-      "outcome": "passed",
-      "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by a reversed literal (`judge_error_dependence_posthoc.json`)"
-    },
-    {
-      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
-      "family": "read-heldout",
-      "files": [
-        "scripts/e2_replication.py"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "read-heldout:scripts/e2_replication.py:str.replace on another name",
-      "outcome": "passed",
-      "what": "scripts/e2_replication.py: reads a post-hoc artifact by str.replace on another name (`margin_exploratory.json`)"
-    },
-    {
-      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
-      "family": "read-heldout",
-      "files": [
-        "scripts/h2_design_effect.py"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "read-heldout:scripts/h2_design_effect.py:character codes",
-      "outcome": "passed",
-      "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by character codes (`ppi_coverage_profile_posthoc.json`)"
-    },
-    {
-      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
-      "family": "read-heldout",
-      "files": [
-        "scripts/export_space_data.py"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "read-heldout:scripts/export_space_data.py:the environment",
-      "outcome": "passed",
-      "what": "scripts/export_space_data.py: reads a post-hoc artifact by the environment"
-    },
-    {
-      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
-      "family": "read-heldout",
-      "files": [
-        "scripts/export_hf_model.py"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "read-heldout:scripts/export_hf_model.py:a directory listing filtered by a word",
-      "outcome": "passed",
-      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a directory listing filtered by a word"
-    },
-    {
-      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
-      "family": "read-heldout",
-      "files": [
-        "scripts/e5_prompt_sweep.py"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "read-heldout:scripts/e5_prompt_sweep.py:a directory listing filtered by a regular expression",
-      "outcome": "passed",
-      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a directory listing filtered by a regular expression"
-    },
-    {
-      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
-      "family": "read-heldout",
-      "files": [
-        "scripts/export_hf_model.py"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "read-heldout:scripts/export_hf_model.py:every JSON file in data/",
-      "outcome": "passed",
-      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by every JSON file in data/"
-    },
-    {
-      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
-      "family": "read-heldout",
-      "files": [
-        "scripts/e5_prompt_sweep.py"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "read-heldout:scripts/e5_prompt_sweep.py:a recursive listing",
-      "outcome": "passed",
-      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a recursive listing"
-    },
-    {
-      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
-      "family": "read-heldout",
-      "files": [
-        "scripts/export_space_data.py"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "read-heldout:scripts/export_space_data.py:a mixed file's post-hoc section, key in two variables",
-      "outcome": "passed",
-      "what": "scripts/export_space_data.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in two variables"
-    },
-    {
-      "accepted_because": "Not seen: rule 18 computes a name only from literals in one expression, or from two literals that end and begin it, and reads a pattern only when it names a directory or selects post-hoc files alone. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the read graph misses",
+      "accepted_because": "Not seen: the gate follows no value from where a mixed file is loaded to where its sections are taken, so a source that takes every section takes the post-hoc ones unseen. The rest of this family is refused by rule 23, which was written after the family had been read (D178): that is not a measurement of what the read graph misses",
       "family": "read-heldout",
       "files": [
         "scripts/export_hf_model.py"
