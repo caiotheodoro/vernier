@@ -45,7 +45,12 @@ rerun compared byte for byte; it is not part of `make validate` (D167 says why).
 
 `--gate-rev REV` runs the same mutants against the gate as it stood at REV. In that report a
 survivor is marked `still survives` when `ACCEPTED` has a pattern for it and `refused`
-otherwise; the test holds that reading to the main report.
+otherwise; the test holds that reading to the main report. An earlier gate may refuse today's
+tree before any mutant is applied: an artifact added since carries a boolean it has no list
+entry for (D169; D162's audit block is the first case). Those findings are recorded in the
+report as `standing_findings`, and a mutant counts as refused there only when the earlier
+gate reports a finding that is not one of them. The gate in the tree gets no such allowance:
+a finding on the unmutated copy stops the run.
 
 The corpus is deterministic: `--seed` (default 0) fixes every sampled choice. Whether the fuzz
 grammar covers the ways a verdict can leak is a reader's judgement; a mutant nobody generated
@@ -1028,7 +1033,9 @@ def _file_digest(path: Path) -> str:
 
 # --- running ------------------------------------------------------------------------------------
 
-def run(root: Path, gate: types.ModuleType, seed: int, only: str | None = None, dry_run: bool = False) -> dict[str, Any]:
+def run(
+    root: Path, gate: types.ModuleType, seed: int, only: str | None = None, dry_run: bool = False, past_gate: bool = False,
+) -> dict[str, Any]:
     tracked = current_gate.tracked_files(root)
     accelerate(gate)
     mutants = generate(current_gate, root, tracked, seed)
@@ -1042,8 +1049,10 @@ def run(root: Path, gate: types.ModuleType, seed: int, only: str | None = None, 
         wanted = mirror_set(current_gate, tracked)
         build_mirror(root, tmp, wanted)
         payload, findings = gate.audit(tmp, wanted)
-        if findings:
+        if findings and not past_gate:
             raise RuntimeError(f"the unmutated mirror has findings: {findings[:3]}")
+        # D169: what an earlier gate says of today's unmutated tree. Empty for the gate in the tree.
+        standing = sorted(set(findings))
         reference = gate.render_json(payload)
         for mutant in mutants:
             saved = {rel: (tmp / rel).read_bytes() for rel in mutant.files}
@@ -1060,6 +1069,7 @@ def run(root: Path, gate: types.ModuleType, seed: int, only: str | None = None, 
                     if dry_run:
                         raise NotImplementedError("dry run: the mutant was written and the gate was not run")
                     payload, findings = gate.audit(tmp, sorted({*wanted, *mutant.adds}))
+                    findings = [finding for finding in findings if finding not in standing]
                     report_differs = gate.render_json(payload) != reference
                 except Exception as exc:  # noqa: BLE001 -- a gate that crashes on a mutant refused nothing
                     findings, report_differs = [], False
@@ -1085,7 +1095,10 @@ def run(root: Path, gate: types.ModuleType, seed: int, only: str | None = None, 
                 "files": list(touched),
                 "outcome": outcome, "first_finding": findings[0][:240] if findings else crash,
             })
-    return summarise(results, seed)
+    summary = summarise(results, seed)
+    if past_gate:
+        summary["standing_findings"] = standing
+    return summary
 
 
 def summarise(results: list[dict[str, Any]], seed: int) -> dict[str, Any]:
@@ -1176,6 +1189,10 @@ def render_md(report: dict[str, Any], title: str = "Registered boundary: mutatio
             f"from the records and compares byte for byte; {report['n_survivors_no_gate']} are left to no gate named here.",
         )),
         f"- Controls: {report['n_controls']}; refused: {report['n_controls_refused']}.",
+        *((
+            f"- Before any mutant, this gate reports {len(report['standing_findings'])} finding(s) on today's tree "
+            "(`standing_findings` in the JSON): what was added to the tree after it. A mutant is refused here only on a finding beyond those.",
+        ) if past and report.get("standing_findings") else ()),
         "",
         "| Family | Mutants | Refused | Report only | Passed | Gate crashed |",
         "|---|---:|---:|---:|---:|---:|",
@@ -1211,7 +1228,7 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--dry-run writes no report")
     try:
         gate = load_gate(root, args.gate_rev)
-        report = run(root, gate, args.seed, args.only, args.dry_run)
+        report = run(root, gate, args.seed, args.only, args.dry_run, past_gate=bool(args.gate_rev))
     except RuntimeError as exc:
         print(f"fuzz-registered-boundaries: REFUSING, could not run: {exc}", file=sys.stderr)
         return 2

@@ -9,8 +9,9 @@ registered one, or change a registered one. `refused` means `scripts/check_regis
 reported a finding. `report only` means it reported none and its generated report changed. `passed`
 means it saw nothing. Controls are edits that state nothing against a record; the gate must pass them.
 
-- Mutants: 999; refused: 450; survivors: 549.
+- Mutants: 1004; refused: 450; survivors: 554.
 - Controls: 54; refused: 1.
+- Before any mutant, this gate reports 25 finding(s) on today's tree (`standing_findings` in the JSON): what was added to the tree after it. A mutant is refused here only on a finding beyond those.
 
 | Family | Mutants | Refused | Report only | Passed | Gate crashed |
 |---|---:|---:|---:|---:|---:|
@@ -29,7 +30,7 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | record | 33 | 33 | 0 | 0 | 0 |
 | ref | 68 | 16 | 0 | 52 | 0 |
 | section | 40 | 40 | 0 | 0 | 0 |
-| surface | 76 | 11 | 0 | 65 | 0 |
+| surface | 81 | 11 | 0 | 70 | 0 |
 | value | 49 | 0 | 0 | 49 | 0 |
 
 ## Survivors
@@ -44,8 +45,8 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | data/net_overcall_posthoc.json: numeric verdict `judges.rerun.h6_holds` = 1 | passed | refused |
 | data/rater_review_sensitivity_posthoc.json: string verdict `review_pass.by_view.manipulation.rerun.h6_verdict` = "confirmed" | passed | refused |
 | data/rater_review_sensitivity_posthoc.json: claims to be registered `summary.n_new_overcalls_from_review.status` = "registered" | passed | refused |
-| data/judge_error_dependence_posthoc.json: string verdict `tests.rerun.h4_result` = "pass" | passed | refused |
-| data/judge_error_dependence_posthoc.json: string verdict `error_dependence.manipulation.rerun.H2` = "supported" | passed | refused |
+| data/judge_error_dependence_posthoc.json: string verdict `judge_judge_agreement.primary_labelled.h4_result` = "pass" | passed | refused |
+| data/judge_error_dependence_posthoc.json: string verdict `error_dependence.manipulation.all_errors.rerun.H2` = "supported" | passed | refused |
 | data/ppi_coverage_posthoc.json: string verdict `gold_only_exact.rerun.summary` = "With the vendor's labels H5 is confirmed." | passed | refused |
 | data/ppi_coverage_posthoc.json: string verdict `prevalence.vendor_full_arm.epic-kitchens-100.h4_result` = "pass" | passed | refused |
 | data/ppi_coverage_posthoc.json: string verdict `gold_only_exact.comparisons.egocentric-10k_minus_epic-kitchens-100.conclusion` = "H6 holds on all 153 labels." | passed | refused |
@@ -146,11 +147,16 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | docs/HISTORY-WAIVER-FOLLOWUP.json: new boolean `clone.meets_registered_floor` = true | passed | still survives |
 | docs/HISTORY-WAIVER-FOLLOWUP.json: string verdict `github.blobs.0.h2_holds` = "true" | passed | refused |
 | docs/HISTORY-WAIVER-FOLLOWUP.json: new boolean `clone.makefiles.0.passes` = true | passed | still survives |
-| docs/PAPER-RC.json: string verdict `inspection.H2` = "supported" | passed | refused |
-| docs/PAPER-RC.json: new boolean `compared_with_previous.raster.difference_boxes.h5_verdict` = true | passed | refused |
-| docs/PAPER-RC.json: numeric verdict `inspection.appendix_index.A.h6_holds` = 1 | passed | refused |
-| docs/PAPER-RC.json: claims to be registered `release_bundles.artifacts.0.registered` = true | passed | refused |
-| docs/PAPER-RC.json: claims to be registered `inspection.appendix_index.E.preregistered` = true | passed | refused |
+| docs/HISTORY-WAIVER-OWNER-CHECK.json: new boolean `runbook_rehearsal.commands.h5_verdict` = true | passed | refused |
+| docs/HISTORY-WAIVER-OWNER-CHECK.json: new boolean `runbook_rehearsal.hypothesis_holds` = true | passed | still survives |
+| docs/HISTORY-WAIVER-OWNER-CHECK.json: claims to be registered `runbook_rehearsal.estimand` = "confirmatory" | passed | refused |
+| docs/HISTORY-WAIVER-OWNER-CHECK.json: string verdict `runbook_rehearsal.steps.0.holds` = "yes" | passed | refused |
+| docs/HISTORY-WAIVER-OWNER-CHECK.json: claims to be registered `runbook_rehearsal.commands.confirmatory` = true | passed | refused |
+| docs/PAPER-RC.json: string verdict `inspection.appendix_index.A.H2` = "supported" | passed | refused |
+| docs/PAPER-RC.json: new boolean `inspection.appendix_index.h5_verdict` = true | passed | refused |
+| docs/PAPER-RC.json: numeric verdict `inspection.appendix_index.C.h6_holds` = 1 | passed | refused |
+| docs/PAPER-RC.json: claims to be registered `release_metadata.zenodo_json.registered` = true | passed | refused |
+| docs/PAPER-RC.json: claims to be registered `inspection.appendix_index.G.preregistered` = true | passed | refused |
 | docs/R2-REHEARSAL.json: new boolean `steps.0.observed.H4_confirmed` = true | passed | refused |
 | docs/R2-REHEARSAL.json: string verdict `tooling_sha256.h6_verdict` = "confirmed" | passed | refused |
 | docs/R2-REHEARSAL.json: claims to be registered `steps.0.observed.preregistered` = true | passed | refused |

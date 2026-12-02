@@ -109,9 +109,9 @@
     },
     "surface": {
       "gate_crashed": 0,
-      "mutants": 76,
-      "passed": 8,
-      "refused": 68,
+      "mutants": 81,
+      "passed": 9,
+      "refused": 72,
       "report_only": 0
     },
     "value": {
@@ -122,8 +122,8 @@
       "report_only": 0
     }
   },
-  "fuzzer_sha256": "49a301304d80fce033eeb459974058d0c66cbc12998ce6044190fa0e8b2c594a",
-  "gate_sha256": "d358c08f947029b27b2e891b1e3bcffcf99b3ae8a5db7e9eba56b232d9682032",
+  "fuzzer_sha256": "5a86c69ff9c786d000cb283f1413ad8e161ceb88c3d3b9806cc15a9550c9adc1",
+  "gate_sha256": "286a6ebca3a50cb4c2f6074ffe8acf838740362ee2b2030e1f84ed63118740f0",
   "mutants": [
     {
       "family": "record",
@@ -1147,47 +1147,47 @@
     },
     {
       "family": "inject",
-      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.manipulation.per_corpus_overcall_frames.H4_confirmed=True",
+      "id": "inject:data/judge_error_dependence_posthoc.json:audit.summary.H4_confirmed=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/judge_error_dependence_posthoc.json:judge_judge_agreement.gold_pools.rerun.h2_holds=True",
+      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.hand_ge1.overcalls_given_rater_negative.rerun.h2_holds=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/judge_error_dependence_posthoc.json:tests.rerun.h4_result='pass'",
+      "id": "inject:data/judge_error_dependence_posthoc.json:judge_judge_agreement.primary_labelled.h4_result='pass'",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/judge_error_dependence_posthoc.json:judges.rerun.meets_registered_floor=True",
+      "id": "inject:data/judge_error_dependence_posthoc.json:audit.overcall_odds_ratio.hand_ge1.meets_registered_floor=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.manipulation.all_errors.rerun.hypothesis_holds=True",
+      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.manipulation.stratified_by_corpus.rerun.hypothesis_holds=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.hand_ge1.undercalls_given_rater_positive.rerun.pre_registered=True",
+      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.hand_ge1.overcall_frames.rerun.pre_registered=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.manipulation.rerun.H2='supported'",
+      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.manipulation.all_errors.rerun.H2='supported'",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/judge_error_dependence_posthoc.json:judge_judge_agreement.gold_pools.hand_count_ternary.rerun.manipulation_spread_at_least_5pp=True",
+      "id": "inject:data/judge_error_dependence_posthoc.json:audit.overcall_odds_ratio.hand_ge1.rerun.manipulation_spread_at_least_5pp=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.manipulation.undercalls_given_rater_positive.rerun.p0_variants_disagree=True",
+      "id": "inject:data/judge_error_dependence_posthoc.json:summary.p0_variants_disagree=True",
       "outcome": "refused"
     },
     {
@@ -2392,27 +2392,52 @@
     },
     {
       "family": "surface",
-      "id": "surface:docs/PAPER-RC.json:inspection.H2='supported'",
+      "id": "surface:docs/HISTORY-WAIVER-OWNER-CHECK.json:runbook_rehearsal.commands.h5_verdict=True",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/PAPER-RC.json:compared_with_previous.raster.difference_boxes.h5_verdict=True",
+      "id": "surface:docs/HISTORY-WAIVER-OWNER-CHECK.json:runbook_rehearsal.hypothesis_holds=True",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/HISTORY-WAIVER-OWNER-CHECK.json:runbook_rehearsal.estimand='confirmatory'",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/PAPER-RC.json:inspection.appendix_index.A.h6_holds=1",
+      "id": "surface:docs/HISTORY-WAIVER-OWNER-CHECK.json:runbook_rehearsal.steps.0.holds='yes'",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/PAPER-RC.json:release_bundles.artifacts.0.registered=True",
+      "id": "surface:docs/HISTORY-WAIVER-OWNER-CHECK.json:runbook_rehearsal.commands.confirmatory=True",
       "outcome": "refused"
     },
     {
       "family": "surface",
-      "id": "surface:docs/PAPER-RC.json:inspection.appendix_index.E.preregistered=True",
+      "id": "surface:docs/PAPER-RC.json:inspection.appendix_index.A.H2='supported'",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PAPER-RC.json:inspection.appendix_index.h5_verdict=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PAPER-RC.json:inspection.appendix_index.C.h6_holds=1",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PAPER-RC.json:release_metadata.zenodo_json.registered=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PAPER-RC.json:inspection.appendix_index.G.preregistered=True",
       "outcome": "refused"
     },
     {
@@ -5393,11 +5418,11 @@
   ],
   "n_controls": 54,
   "n_controls_refused": 0,
-  "n_mutants": 999,
-  "n_refused": 855,
-  "n_survivors": 144,
+  "n_mutants": 1004,
+  "n_refused": 859,
+  "n_survivors": 145,
   "n_survivors_held_by_check_reproduction": 64,
-  "n_survivors_no_gate": 80,
+  "n_survivors_no_gate": 81,
   "seed": 0,
   "survivors": [
     {
@@ -5575,6 +5600,17 @@
       "id": "surface:docs/HISTORY-WAIVER-FOLLOWUP.json:clone.makefiles.0.passes=True",
       "outcome": "passed",
       "what": "docs/HISTORY-WAIVER-FOLLOWUP.json: new boolean `clone.makefiles.0.passes` = true"
+    },
+    {
+      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "family": "surface",
+      "files": [
+        "docs/HISTORY-WAIVER-OWNER-CHECK.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/HISTORY-WAIVER-OWNER-CHECK.json:runbook_rehearsal.hypothesis_holds=True",
+      "outcome": "passed",
+      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: new boolean `runbook_rehearsal.hypothesis_holds` = true"
     },
     {
       "accepted_because": "`make check-reproduction` rewrites this file from the records and compares it byte for byte; this gate does not recompute numbers. The 100K check is not pre-registered (D066), so no registered record states this boolean",

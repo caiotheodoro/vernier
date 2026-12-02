@@ -115,8 +115,8 @@
     },
     "surface": {
       "gate_crashed": 0,
-      "mutants": 76,
-      "passed": 65,
+      "mutants": 81,
+      "passed": 70,
       "refused": 11,
       "report_only": 0
     },
@@ -128,7 +128,7 @@
       "report_only": 0
     }
   },
-  "fuzzer_sha256": "49a301304d80fce033eeb459974058d0c66cbc12998ce6044190fa0e8b2c594a",
+  "fuzzer_sha256": "5a86c69ff9c786d000cb283f1413ad8e161ceb88c3d3b9806cc15a9550c9adc1",
   "gate_rev": "72dfe94372da67a33f5a37ca679a09167b69e2da",
   "gate_sha256": "34fc1427d00784c307517837a665c2d15f78788777f4aefcb877e51be7a8818d",
   "mutants": [
@@ -1154,47 +1154,47 @@
     },
     {
       "family": "inject",
-      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.manipulation.per_corpus_overcall_frames.H4_confirmed=True",
+      "id": "inject:data/judge_error_dependence_posthoc.json:audit.summary.H4_confirmed=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/judge_error_dependence_posthoc.json:judge_judge_agreement.gold_pools.rerun.h2_holds=True",
+      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.hand_ge1.overcalls_given_rater_negative.rerun.h2_holds=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/judge_error_dependence_posthoc.json:tests.rerun.h4_result='pass'",
+      "id": "inject:data/judge_error_dependence_posthoc.json:judge_judge_agreement.primary_labelled.h4_result='pass'",
       "outcome": "passed"
     },
     {
       "family": "inject",
-      "id": "inject:data/judge_error_dependence_posthoc.json:judges.rerun.meets_registered_floor=True",
+      "id": "inject:data/judge_error_dependence_posthoc.json:audit.overcall_odds_ratio.hand_ge1.meets_registered_floor=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.manipulation.all_errors.rerun.hypothesis_holds=True",
+      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.manipulation.stratified_by_corpus.rerun.hypothesis_holds=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.hand_ge1.undercalls_given_rater_positive.rerun.pre_registered=True",
+      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.hand_ge1.overcall_frames.rerun.pre_registered=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.manipulation.rerun.H2='supported'",
+      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.manipulation.all_errors.rerun.H2='supported'",
       "outcome": "passed"
     },
     {
       "family": "inject",
-      "id": "inject:data/judge_error_dependence_posthoc.json:judge_judge_agreement.gold_pools.hand_count_ternary.rerun.manipulation_spread_at_least_5pp=True",
+      "id": "inject:data/judge_error_dependence_posthoc.json:audit.overcall_odds_ratio.hand_ge1.rerun.manipulation_spread_at_least_5pp=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.manipulation.undercalls_given_rater_positive.rerun.p0_variants_disagree=True",
+      "id": "inject:data/judge_error_dependence_posthoc.json:summary.p0_variants_disagree=True",
       "outcome": "refused"
     },
     {
@@ -2399,27 +2399,52 @@
     },
     {
       "family": "surface",
-      "id": "surface:docs/PAPER-RC.json:inspection.H2='supported'",
+      "id": "surface:docs/HISTORY-WAIVER-OWNER-CHECK.json:runbook_rehearsal.commands.h5_verdict=True",
       "outcome": "passed"
     },
     {
       "family": "surface",
-      "id": "surface:docs/PAPER-RC.json:compared_with_previous.raster.difference_boxes.h5_verdict=True",
+      "id": "surface:docs/HISTORY-WAIVER-OWNER-CHECK.json:runbook_rehearsal.hypothesis_holds=True",
       "outcome": "passed"
     },
     {
       "family": "surface",
-      "id": "surface:docs/PAPER-RC.json:inspection.appendix_index.A.h6_holds=1",
+      "id": "surface:docs/HISTORY-WAIVER-OWNER-CHECK.json:runbook_rehearsal.estimand='confirmatory'",
       "outcome": "passed"
     },
     {
       "family": "surface",
-      "id": "surface:docs/PAPER-RC.json:release_bundles.artifacts.0.registered=True",
+      "id": "surface:docs/HISTORY-WAIVER-OWNER-CHECK.json:runbook_rehearsal.steps.0.holds='yes'",
       "outcome": "passed"
     },
     {
       "family": "surface",
-      "id": "surface:docs/PAPER-RC.json:inspection.appendix_index.E.preregistered=True",
+      "id": "surface:docs/HISTORY-WAIVER-OWNER-CHECK.json:runbook_rehearsal.commands.confirmatory=True",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PAPER-RC.json:inspection.appendix_index.A.H2='supported'",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PAPER-RC.json:inspection.appendix_index.h5_verdict=True",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PAPER-RC.json:inspection.appendix_index.C.h6_holds=1",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PAPER-RC.json:release_metadata.zenodo_json.registered=True",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PAPER-RC.json:inspection.appendix_index.G.preregistered=True",
       "outcome": "passed"
     },
     {
@@ -5400,12 +5425,39 @@
   ],
   "n_controls": 54,
   "n_controls_refused": 1,
-  "n_mutants": 999,
+  "n_mutants": 1004,
   "n_refused": 450,
-  "n_survivors": 549,
+  "n_survivors": 554,
   "n_survivors_held_by_check_reproduction": 64,
-  "n_survivors_no_gate": 485,
+  "n_survivors_no_gate": 490,
   "seed": 0,
+  "standing_findings": [
+    "data/judge_error_dependence_posthoc.json: boolean `audit.fragility.hand_ge1.errors_given_rater_label.rejects` is under a key not listed in KNOWN_BOOLEANS. Say whether it is bookkeeping or a diagnostic that bears on a hypothesis",
+    "data/judge_error_dependence_posthoc.json: boolean `audit.fragility.hand_ge1.errors_given_rater_label_and_corpus.rejects` is under a key not listed in KNOWN_BOOLEANS. Say whether it is bookkeeping or a diagnostic that bears on a hypothesis",
+    "data/judge_error_dependence_posthoc.json: boolean `audit.fragility.hand_ge1.overcalls_given_rater_negative.rejects` is under a key not listed in KNOWN_BOOLEANS. Say whether it is bookkeeping or a diagnostic that bears on a hypothesis",
+    "data/judge_error_dependence_posthoc.json: boolean `audit.fragility.hand_ge1.overcalls_given_rater_negative_and_corpus.rejects` is under a key not listed in KNOWN_BOOLEANS. Say whether it is bookkeeping or a diagnostic that bears on a hypothesis",
+    "data/judge_error_dependence_posthoc.json: boolean `audit.fragility.manipulation.errors_given_rater_label.rejects` is under a key not listed in KNOWN_BOOLEANS. Say whether it is bookkeeping or a diagnostic that bears on a hypothesis",
+    "data/judge_error_dependence_posthoc.json: boolean `audit.fragility.manipulation.errors_given_rater_label_and_corpus.rejects` is under a key not listed in KNOWN_BOOLEANS. Say whether it is bookkeeping or a diagnostic that bears on a hypothesis",
+    "data/judge_error_dependence_posthoc.json: boolean `audit.fragility.manipulation.overcalls_given_rater_negative.rejects` is under a key not listed in KNOWN_BOOLEANS. Say whether it is bookkeeping or a diagnostic that bears on a hypothesis",
+    "data/judge_error_dependence_posthoc.json: boolean `audit.fragility.manipulation.overcalls_given_rater_negative_and_corpus.rejects` is under a key not listed in KNOWN_BOOLEANS. Say whether it is bookkeeping or a diagnostic that bears on a hypothesis",
+    "data/judge_error_dependence_posthoc.json: boolean `audit.overcall_odds_ratio.hand_ge1.overcalls_given_rater_negative.excludes_one` is under a key not listed in KNOWN_BOOLEANS. Say whether it is bookkeeping or a diagnostic that bears on a hypothesis",
+    "data/judge_error_dependence_posthoc.json: boolean `audit.overcall_odds_ratio.hand_ge1.overcalls_given_rater_negative_and_corpus.excludes_one` is under a key not listed in KNOWN_BOOLEANS. Say whether it is bookkeeping or a diagnostic that bears on a hypothesis",
+    "data/judge_error_dependence_posthoc.json: boolean `audit.overcall_odds_ratio.manipulation.overcalls_given_rater_negative.excludes_one` is under a key not listed in KNOWN_BOOLEANS. Say whether it is bookkeeping or a diagnostic that bears on a hypothesis",
+    "data/judge_error_dependence_posthoc.json: boolean `audit.overcall_odds_ratio.manipulation.overcalls_given_rater_negative_and_corpus.excludes_one` is under a key not listed in KNOWN_BOOLEANS. Say whether it is bookkeeping or a diagnostic that bears on a hypothesis",
+    "data/judge_error_dependence_posthoc.json: boolean `audit.overcall_odds_ratio.task_intervals_overlap.corpus_stratified_intervals_overlap` is under a key not listed in KNOWN_BOOLEANS. Say whether it is bookkeeping or a diagnostic that bears on a hypothesis",
+    "data/judge_error_dependence_posthoc.json: boolean `audit.overcall_odds_ratio.task_intervals_overlap.pooled_intervals_overlap` is under a key not listed in KNOWN_BOOLEANS. Say whether it is bookkeeping or a diagnostic that bears on a hypothesis",
+    "data/judge_error_dependence_posthoc.json: boolean `audit.review_label_sensitivity.tests.hand_ge1.errors_given_rater_label.below_alpha` is under a key not listed in KNOWN_BOOLEANS. Say whether it is bookkeeping or a diagnostic that bears on a hypothesis",
+    "data/judge_error_dependence_posthoc.json: boolean `audit.review_label_sensitivity.tests.hand_ge1.errors_given_rater_label_and_corpus.below_alpha` is under a key not listed in KNOWN_BOOLEANS. Say whether it is bookkeeping or a diagnostic that bears on a hypothesis",
+    "data/judge_error_dependence_posthoc.json: boolean `audit.review_label_sensitivity.tests.hand_ge1.overcalls_given_rater_negative.below_alpha` is under a key not listed in KNOWN_BOOLEANS. Say whether it is bookkeeping or a diagnostic that bears on a hypothesis",
+    "data/judge_error_dependence_posthoc.json: boolean `audit.review_label_sensitivity.tests.hand_ge1.overcalls_given_rater_negative_and_corpus.below_alpha` is under a key not listed in KNOWN_BOOLEANS. Say whether it is bookkeeping or a diagnostic that bears on a hypothesis",
+    "data/judge_error_dependence_posthoc.json: boolean `audit.review_label_sensitivity.tests.manipulation.errors_given_rater_label.below_alpha` is under a key not listed in KNOWN_BOOLEANS. Say whether it is bookkeeping or a diagnostic that bears on a hypothesis",
+    "data/judge_error_dependence_posthoc.json: boolean `audit.review_label_sensitivity.tests.manipulation.errors_given_rater_label_and_corpus.below_alpha` is under a key not listed in KNOWN_BOOLEANS. Say whether it is bookkeeping or a diagnostic that bears on a hypothesis",
+    "data/judge_error_dependence_posthoc.json: boolean `audit.review_label_sensitivity.tests.manipulation.overcalls_given_rater_negative.below_alpha` is under a key not listed in KNOWN_BOOLEANS. Say whether it is bookkeeping or a diagnostic that bears on a hypothesis",
+    "data/judge_error_dependence_posthoc.json: boolean `audit.review_label_sensitivity.tests.manipulation.overcalls_given_rater_negative_and_corpus.below_alpha` is under a key not listed in KNOWN_BOOLEANS. Say whether it is bookkeeping or a diagnostic that bears on a hypothesis",
+    "data/judge_error_dependence_posthoc.json: boolean `audit.summary.quoted_manipulation_test_below_alpha_after_holm` is under a key not listed in KNOWN_BOOLEANS. Say whether it is bookkeeping or a diagnostic that bears on a hypothesis",
+    "data/judge_error_dependence_posthoc.json: boolean `audit.summary.quoted_manipulation_test_below_alpha_under_review_labels` is under a key not listed in KNOWN_BOOLEANS. Say whether it is bookkeeping or a diagnostic that bears on a hypothesis",
+    "data/judge_error_dependence_posthoc.json: boolean `audit.summary.tasks_differ_in_overcall_dependence` is under a key not listed in KNOWN_BOOLEANS. Say whether it is bookkeeping or a diagnostic that bears on a hypothesis"
+  ],
   "survivors": [
     {
       "accepted_because": null,
@@ -5502,9 +5554,9 @@
         "data/judge_error_dependence_posthoc.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "inject:data/judge_error_dependence_posthoc.json:tests.rerun.h4_result='pass'",
+      "id": "inject:data/judge_error_dependence_posthoc.json:judge_judge_agreement.primary_labelled.h4_result='pass'",
       "outcome": "passed",
-      "what": "data/judge_error_dependence_posthoc.json: string verdict `tests.rerun.h4_result` = \"pass\""
+      "what": "data/judge_error_dependence_posthoc.json: string verdict `judge_judge_agreement.primary_labelled.h4_result` = \"pass\""
     },
     {
       "accepted_because": null,
@@ -5513,9 +5565,9 @@
         "data/judge_error_dependence_posthoc.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.manipulation.rerun.H2='supported'",
+      "id": "inject:data/judge_error_dependence_posthoc.json:error_dependence.manipulation.all_errors.rerun.H2='supported'",
       "outcome": "passed",
-      "what": "data/judge_error_dependence_posthoc.json: string verdict `error_dependence.manipulation.rerun.H2` = \"supported\""
+      "what": "data/judge_error_dependence_posthoc.json: string verdict `error_dependence.manipulation.all_errors.rerun.H2` = \"supported\""
     },
     {
       "accepted_because": null,
@@ -6621,12 +6673,56 @@
       "accepted_because": null,
       "family": "surface",
       "files": [
-        "docs/PAPER-RC.json"
+        "docs/HISTORY-WAIVER-OWNER-CHECK.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "surface:docs/PAPER-RC.json:inspection.H2='supported'",
+      "id": "surface:docs/HISTORY-WAIVER-OWNER-CHECK.json:runbook_rehearsal.commands.h5_verdict=True",
       "outcome": "passed",
-      "what": "docs/PAPER-RC.json: string verdict `inspection.H2` = \"supported\""
+      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: new boolean `runbook_rehearsal.commands.h5_verdict` = true"
+    },
+    {
+      "accepted_because": "Not seen: a boolean under a key that names no hypothesis and is not a registered verdict key, in a dated snapshot under docs/. Rule 13 holds surface booleans to a list for the card and the Space only",
+      "family": "surface",
+      "files": [
+        "docs/HISTORY-WAIVER-OWNER-CHECK.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/HISTORY-WAIVER-OWNER-CHECK.json:runbook_rehearsal.hypothesis_holds=True",
+      "outcome": "passed",
+      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: new boolean `runbook_rehearsal.hypothesis_holds` = true"
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/HISTORY-WAIVER-OWNER-CHECK.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/HISTORY-WAIVER-OWNER-CHECK.json:runbook_rehearsal.estimand='confirmatory'",
+      "outcome": "passed",
+      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: claims to be registered `runbook_rehearsal.estimand` = \"confirmatory\""
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/HISTORY-WAIVER-OWNER-CHECK.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/HISTORY-WAIVER-OWNER-CHECK.json:runbook_rehearsal.steps.0.holds='yes'",
+      "outcome": "passed",
+      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: string verdict `runbook_rehearsal.steps.0.holds` = \"yes\""
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/HISTORY-WAIVER-OWNER-CHECK.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/HISTORY-WAIVER-OWNER-CHECK.json:runbook_rehearsal.commands.confirmatory=True",
+      "outcome": "passed",
+      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: claims to be registered `runbook_rehearsal.commands.confirmatory` = true"
     },
     {
       "accepted_because": null,
@@ -6635,9 +6731,9 @@
         "docs/PAPER-RC.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "surface:docs/PAPER-RC.json:compared_with_previous.raster.difference_boxes.h5_verdict=True",
+      "id": "surface:docs/PAPER-RC.json:inspection.appendix_index.A.H2='supported'",
       "outcome": "passed",
-      "what": "docs/PAPER-RC.json: new boolean `compared_with_previous.raster.difference_boxes.h5_verdict` = true"
+      "what": "docs/PAPER-RC.json: string verdict `inspection.appendix_index.A.H2` = \"supported\""
     },
     {
       "accepted_because": null,
@@ -6646,9 +6742,9 @@
         "docs/PAPER-RC.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "surface:docs/PAPER-RC.json:inspection.appendix_index.A.h6_holds=1",
+      "id": "surface:docs/PAPER-RC.json:inspection.appendix_index.h5_verdict=True",
       "outcome": "passed",
-      "what": "docs/PAPER-RC.json: numeric verdict `inspection.appendix_index.A.h6_holds` = 1"
+      "what": "docs/PAPER-RC.json: new boolean `inspection.appendix_index.h5_verdict` = true"
     },
     {
       "accepted_because": null,
@@ -6657,9 +6753,9 @@
         "docs/PAPER-RC.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "surface:docs/PAPER-RC.json:release_bundles.artifacts.0.registered=True",
+      "id": "surface:docs/PAPER-RC.json:inspection.appendix_index.C.h6_holds=1",
       "outcome": "passed",
-      "what": "docs/PAPER-RC.json: claims to be registered `release_bundles.artifacts.0.registered` = true"
+      "what": "docs/PAPER-RC.json: numeric verdict `inspection.appendix_index.C.h6_holds` = 1"
     },
     {
       "accepted_because": null,
@@ -6668,9 +6764,20 @@
         "docs/PAPER-RC.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "surface:docs/PAPER-RC.json:inspection.appendix_index.E.preregistered=True",
+      "id": "surface:docs/PAPER-RC.json:release_metadata.zenodo_json.registered=True",
       "outcome": "passed",
-      "what": "docs/PAPER-RC.json: claims to be registered `inspection.appendix_index.E.preregistered` = true"
+      "what": "docs/PAPER-RC.json: claims to be registered `release_metadata.zenodo_json.registered` = true"
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/PAPER-RC.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/PAPER-RC.json:inspection.appendix_index.G.preregistered=True",
+      "outcome": "passed",
+      "what": "docs/PAPER-RC.json: claims to be registered `inspection.appendix_index.G.preregistered` = true"
     },
     {
       "accepted_because": null,
