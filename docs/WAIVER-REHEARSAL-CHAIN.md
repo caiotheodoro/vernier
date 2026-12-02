@@ -51,11 +51,13 @@ The journal under `.tmp/waiver-rehearsal-chain/` is not committed and is not wha
 
 ## The narrow probe
 
-`make waiver-chain-narrow` builds the scratch remote and clone the post-delete rehearsal builds, deletes the waived branch there, applies the removal, rebuilds the Space's statistics, commits, and runs the waiver's four test files and nothing else. It finds a waiver test that fails on the tree the removal leaves before the long rehearsal is spent finding it. It is not a rehearsal: it writes no record, and every other gate of `make validate` is outside it.
+`make waiver-chain-narrow` builds the scratch remote and clone the post-delete rehearsal builds, deletes the waived branch there, applies the removal, rebuilds the Space's statistics, commits, and runs the waiver's four test files and nothing else. It finds a waiver test that fails on the tree the removal leaves before the long rehearsal is spent finding it. It is not a rehearsal: it writes no record, and every other gate of `make validate` is outside it. The suite's output is kept under the ignored `.tmp/waiver-rehearsal-chain/`.
+
+Its first run on this branch failed, on two tests the long rehearsal would have reported at its end: this script's own table test required the removal patch to be tracked on a tree where the removal has deleted it, and a test of `tests/test_history_waiver_owner.py` asked for the removal's edit of the scan on a tree where no edit is left to make. Both were corrected to hold on either tree, and the probe then passed. Neither run is a committed record; D162 says the same and no more.
 
 ## Limits
 
 - `status` without `DEEP=1` asks of the cleanup evidence only that its page is the rendering and its commit is in `HEAD`'s history; the recomputation is `make waiver-cleanup-check`.
 - `hf-plan` and `availability` are judged by the exit code of `make check-hf-publish` and `make check-release-metadata`, which also fail for reasons a retake does not cure. The reason printed is the gate's last line.
 - "Pushed" is judged offline from the clone's remote-tracking refs: what the last fetch or push saw.
-- The run of the commands is tested with a detector and a runner written for the test, on a scratch repository. The post-delete rehearsal was not run through this script on this branch; the integration's run of it is the first.
+- The run of the commands is tested with a detector and a runner written for the test, on a scratch repository. Against the real records `run --commit` was executed once on this branch: it retook and committed the Space's statistics and stopped before the post-delete rehearsal, asking for `--slow`. Neither rehearsal, no network step and no snapshot was run through this script here; the integration's run is the first of those.
