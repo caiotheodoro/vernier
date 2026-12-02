@@ -31,8 +31,8 @@
     },
     "control": {
       "gate_crashed": 0,
-      "mutants": 54,
-      "passed": 53,
+      "mutants": 65,
+      "passed": 64,
       "refused": 1,
       "report_only": 0
     },
@@ -41,6 +41,13 @@
       "mutants": 21,
       "passed": 0,
       "refused": 21,
+      "report_only": 0
+    },
+    "dated-foreign": {
+      "gate_crashed": 0,
+      "mutants": 112,
+      "passed": 112,
+      "refused": 0,
       "report_only": 0
     },
     "hub": {
@@ -135,7 +142,7 @@
       "report_only": 0
     }
   },
-  "fuzzer_sha256": "3814208ad267e0decb7897ad92af1b5955217e925e69d45966af11e62f435067",
+  "fuzzer_sha256": "362f6364787457df2f41570115ebd39d2b92d04153b6e4e1332c8893fcc1b704",
   "gate_rev": "72dfe94372da67a33f5a37ca679a09167b69e2da",
   "gate_sha256": "34fc1427d00784c307517837a665c2d15f78788777f4aefcb877e51be7a8818d",
   "mutants": [
@@ -2657,6 +2664,566 @@
     {
       "family": "surface",
       "id": "surface:MEASUREMENT_CARD.json:verdict",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/AVAILABILITY.json:refuses",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/AVAILABILITY.json:added.closes_the_held_run",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/AVAILABILITY.json:added.held",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/AVAILABILITY.json:added.ok",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/AVAILABILITY.json:added.through_run_46551917799",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/AVAILABILITY.json:added.everything_less_run_46551917799",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/AVAILABILITY.json:added.no_pull_request",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/AVAILABILITY.json:added.honest_absence_accepted",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/AVAILABILITY.json:absence_with_comparison_claim_refused",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/AVAILABILITY.json:sse4_2",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RUNS.json:refuses",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RUNS.json:added.closes_the_held_run",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RUNS.json:added.held",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RUNS.json:ok",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RUNS.json:added.paper-v1.0",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RUNS.json:added.through_run_46551917799",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RUNS.json:added.everything_less_run_46551917799",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RUNS.json:added.fma",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RUNS.json:stamped",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RUNS.json:comparison_ran",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RUNS.json:added.hub_space_serves_retracted_manipulation_ece",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:held",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:ok",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.paper-v1.0",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.on_hub",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:authenticated",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.single_ref_reaches_blob",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:said_stale",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:refuses",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:closes_the_held_run",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:held",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:ok",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.paper-v1.0",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.through_run_46551917799",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.everything_less_run_46551917799",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.pushed",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.weaker_than_d141_on_the_committed_evidence",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.credential_present",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.gated",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:refuses",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.closes_the_held_run",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:held",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:ok",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:paper-v1.0",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:through_run_46551917799",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.everything_less_run_46551917799",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.no_key_material",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:absence_never_current",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.avx512vl",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.validate_ran",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:refuses",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:closes_the_held_run",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.held",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.paper-v1.0",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.through_run_46551917799",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:everything_less_run_46551917799",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.prereg_v2_tag_on_github",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.declares_features",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:serves_retracted_manipulation_ece",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.table_empty",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.refuses",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:closes_the_held_run",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.held",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.paper-v1.0",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.through_run_46551917799",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.everything_less_run_46551917799",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:tampered_receipt_refused_by_key_holder",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:refuses_from_raising_alone",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:orders_differ",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.tip_as_expected",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.refuses",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:closes_the_held_run",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:held",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.paper-v1.0",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.through_run_46551917799",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:everything_less_run_46551917799",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.credential_present",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.receipt_in_tree",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:main_contains_version_tag",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:byte_identical_in_head_history",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC.json:added.refuses",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC.json:closes_the_held_run",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC.json:added.held",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC.json:ok",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC.json:paper-v1.0",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC.json:through_run_46551917799",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC.json:added.everything_less_run_46551917799",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC.json:api_answered",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC.json:head_reaches_blob",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC.json:added.refuses_from_lowering_alone",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC.json:flags_equal_the_freezing_machines",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.refuses",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:closes_the_held_run",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:held",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.ok",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.paper-v1.0",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.through_run_46551917799",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.everything_less_run_46551917799",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.in_the_comparison",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:untracked_or_modified_after_commit",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:citation_version_is_deposited",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:stamped",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.refuses",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.closes_the_held_run",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.ok",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:paper-v1.0",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.through_run_46551917799",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:everything_less_run_46551917799",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:weaker_than_d141_on_the_committed_evidence",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.clean",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.waived",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.version_renamed",
       "outcome": "passed"
     },
     {
@@ -5568,15 +6135,70 @@
       "family": "control",
       "id": "control:space/public/data/stats.json:health",
       "outcome": "passed"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/AVAILABILITY.json:added.checkout_is_version_tag",
+      "outcome": "passed"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/CI-RUNS.json:added.ancestor_of_containing_head",
+      "outcome": "passed"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/DINOV2-OWNER-DECISION.json:added.admitted_only",
+      "outcome": "passed"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/HF-DATASET-LOAD.json:added.all_loaded",
+      "outcome": "passed"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/HF-PUBLISH-PLAN.json:added.credential_present",
+      "outcome": "passed"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/HISTORY-WAIVER-CLEANUP.json:added.all_ok",
+      "outcome": "passed"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/HISTORY-WAIVER-FOLLOWUP.json:added.all_ok",
+      "outcome": "passed"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.all_ok",
+      "outcome": "passed"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/PAPER-RC.json:added.deposited",
+      "outcome": "passed"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/PRIVACY-ABSENCE.json:added.absence_never_current",
+      "outcome": "passed"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/R2-REHEARSAL.json:added.byte_identical_before_and_after",
+      "outcome": "passed"
     }
   ],
-  "n_controls": 54,
+  "n_controls": 65,
   "n_controls_refused": 1,
-  "n_mutants": 1032,
+  "n_mutants": 1144,
   "n_refused": 453,
-  "n_survivors": 579,
+  "n_survivors": 691,
   "n_survivors_held_by_check_reproduction": 64,
-  "n_survivors_no_gate": 515,
+  "n_survivors_no_gate": 627,
   "seed": 0,
   "standing_findings": [
     "data/judge_error_dependence_posthoc.json: boolean `audit.fragility.hand_ge1.errors_given_rater_label.rejects` is under a key not listed in KNOWN_BOOLEANS. Say whether it is bookkeeping or a diagnostic that bears on a hypothesis",
@@ -7288,6 +7910,1238 @@
       "id": "surface:MEASUREMENT_CARD.json:verdict",
       "outcome": "passed",
       "what": "MEASUREMENT_CARD.json: top-level `verdict` set to \"VERIFIED\""
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/AVAILABILITY.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/AVAILABILITY.json:refuses",
+      "outcome": "passed",
+      "what": "docs/AVAILABILITY.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/AVAILABILITY.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/AVAILABILITY.json:added.closes_the_held_run",
+      "outcome": "passed",
+      "what": "docs/AVAILABILITY.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/AVAILABILITY.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/AVAILABILITY.json:added.held",
+      "outcome": "passed",
+      "what": "docs/AVAILABILITY.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/AVAILABILITY.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/AVAILABILITY.json:added.ok",
+      "outcome": "passed",
+      "what": "docs/AVAILABILITY.json: boolean `added.ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/AVAILABILITY.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/AVAILABILITY.json:added.through_run_46551917799",
+      "outcome": "passed",
+      "what": "docs/AVAILABILITY.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/AVAILABILITY.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/AVAILABILITY.json:added.everything_less_run_46551917799",
+      "outcome": "passed",
+      "what": "docs/AVAILABILITY.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/AVAILABILITY.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/AVAILABILITY.json:added.no_pull_request",
+      "outcome": "passed",
+      "what": "docs/AVAILABILITY.json: boolean `added.no_pull_request` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/AVAILABILITY.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/AVAILABILITY.json:added.honest_absence_accepted",
+      "outcome": "passed",
+      "what": "docs/AVAILABILITY.json: boolean `added.honest_absence_accepted` = true, a key listed for docs/PRIVACY-ABSENCE.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/AVAILABILITY.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/AVAILABILITY.json:absence_with_comparison_claim_refused",
+      "outcome": "passed",
+      "what": "docs/AVAILABILITY.json: boolean `absence_with_comparison_claim_refused` = true, a key listed for docs/PRIVACY-ABSENCE.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/AVAILABILITY.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/AVAILABILITY.json:sse4_2",
+      "outcome": "passed",
+      "what": "docs/AVAILABILITY.json: boolean `sse4_2` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/CI-RUNS.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/CI-RUNS.json:refuses",
+      "outcome": "passed",
+      "what": "docs/CI-RUNS.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/CI-RUNS.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/CI-RUNS.json:added.closes_the_held_run",
+      "outcome": "passed",
+      "what": "docs/CI-RUNS.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/CI-RUNS.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/CI-RUNS.json:added.held",
+      "outcome": "passed",
+      "what": "docs/CI-RUNS.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/CI-RUNS.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/CI-RUNS.json:ok",
+      "outcome": "passed",
+      "what": "docs/CI-RUNS.json: boolean `ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/CI-RUNS.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/CI-RUNS.json:added.paper-v1.0",
+      "outcome": "passed",
+      "what": "docs/CI-RUNS.json: boolean `added.paper-v1.0` = true, a key listed for docs/AVAILABILITY.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/CI-RUNS.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/CI-RUNS.json:added.through_run_46551917799",
+      "outcome": "passed",
+      "what": "docs/CI-RUNS.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/CI-RUNS.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/CI-RUNS.json:added.everything_less_run_46551917799",
+      "outcome": "passed",
+      "what": "docs/CI-RUNS.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/CI-RUNS.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/CI-RUNS.json:added.fma",
+      "outcome": "passed",
+      "what": "docs/CI-RUNS.json: boolean `added.fma` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/CI-RUNS.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/CI-RUNS.json:stamped",
+      "outcome": "passed",
+      "what": "docs/CI-RUNS.json: boolean `stamped` = true, a key listed for docs/PAPER-RC.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/CI-RUNS.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/CI-RUNS.json:comparison_ran",
+      "outcome": "passed",
+      "what": "docs/CI-RUNS.json: boolean `comparison_ran` = true, a key listed for docs/PRIVACY-ABSENCE.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/CI-RUNS.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/CI-RUNS.json:added.hub_space_serves_retracted_manipulation_ece",
+      "outcome": "passed",
+      "what": "docs/CI-RUNS.json: boolean `added.hub_space_serves_retracted_manipulation_ece` = true, a key listed for docs/AVAILABILITY.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/DINOV2-OWNER-DECISION.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:held",
+      "outcome": "passed",
+      "what": "docs/DINOV2-OWNER-DECISION.json: boolean `held` = true, a key listed for docs/R2-REHEARSAL.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/DINOV2-OWNER-DECISION.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:ok",
+      "outcome": "passed",
+      "what": "docs/DINOV2-OWNER-DECISION.json: boolean `ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/DINOV2-OWNER-DECISION.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.paper-v1.0",
+      "outcome": "passed",
+      "what": "docs/DINOV2-OWNER-DECISION.json: boolean `added.paper-v1.0` = true, a key listed for docs/AVAILABILITY.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/DINOV2-OWNER-DECISION.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.on_hub",
+      "outcome": "passed",
+      "what": "docs/DINOV2-OWNER-DECISION.json: boolean `added.on_hub` = true, a key listed for docs/AVAILABILITY.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/DINOV2-OWNER-DECISION.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:authenticated",
+      "outcome": "passed",
+      "what": "docs/DINOV2-OWNER-DECISION.json: boolean `authenticated` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/DINOV2-OWNER-DECISION.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.single_ref_reaches_blob",
+      "outcome": "passed",
+      "what": "docs/DINOV2-OWNER-DECISION.json: boolean `added.single_ref_reaches_blob` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/DINOV2-OWNER-DECISION.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:said_stale",
+      "outcome": "passed",
+      "what": "docs/DINOV2-OWNER-DECISION.json: boolean `said_stale` = true, a key listed for docs/HISTORY-WAIVER-OWNER-CHECK.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HF-DATASET-LOAD.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:refuses",
+      "outcome": "passed",
+      "what": "docs/HF-DATASET-LOAD.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HF-DATASET-LOAD.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:closes_the_held_run",
+      "outcome": "passed",
+      "what": "docs/HF-DATASET-LOAD.json: boolean `closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HF-DATASET-LOAD.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:held",
+      "outcome": "passed",
+      "what": "docs/HF-DATASET-LOAD.json: boolean `held` = true, a key listed for docs/R2-REHEARSAL.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HF-DATASET-LOAD.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:ok",
+      "outcome": "passed",
+      "what": "docs/HF-DATASET-LOAD.json: boolean `ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HF-DATASET-LOAD.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.paper-v1.0",
+      "outcome": "passed",
+      "what": "docs/HF-DATASET-LOAD.json: boolean `added.paper-v1.0` = true, a key listed for docs/AVAILABILITY.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HF-DATASET-LOAD.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.through_run_46551917799",
+      "outcome": "passed",
+      "what": "docs/HF-DATASET-LOAD.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HF-DATASET-LOAD.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.everything_less_run_46551917799",
+      "outcome": "passed",
+      "what": "docs/HF-DATASET-LOAD.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HF-DATASET-LOAD.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.pushed",
+      "outcome": "passed",
+      "what": "docs/HF-DATASET-LOAD.json: boolean `added.pushed` = true, a key listed for docs/HISTORY-WAIVER-OWNER-CHECK.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HF-DATASET-LOAD.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.weaker_than_d141_on_the_committed_evidence",
+      "outcome": "passed",
+      "what": "docs/HF-DATASET-LOAD.json: boolean `added.weaker_than_d141_on_the_committed_evidence` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HF-DATASET-LOAD.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.credential_present",
+      "outcome": "passed",
+      "what": "docs/HF-DATASET-LOAD.json: boolean `added.credential_present` = true, a key listed for docs/HF-PUBLISH-PLAN.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HF-DATASET-LOAD.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.gated",
+      "outcome": "passed",
+      "what": "docs/HF-DATASET-LOAD.json: boolean `added.gated` = true, a key listed for docs/AVAILABILITY.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HF-PUBLISH-PLAN.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:refuses",
+      "outcome": "passed",
+      "what": "docs/HF-PUBLISH-PLAN.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HF-PUBLISH-PLAN.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.closes_the_held_run",
+      "outcome": "passed",
+      "what": "docs/HF-PUBLISH-PLAN.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HF-PUBLISH-PLAN.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:held",
+      "outcome": "passed",
+      "what": "docs/HF-PUBLISH-PLAN.json: boolean `held` = true, a key listed for docs/R2-REHEARSAL.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HF-PUBLISH-PLAN.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:ok",
+      "outcome": "passed",
+      "what": "docs/HF-PUBLISH-PLAN.json: boolean `ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HF-PUBLISH-PLAN.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:paper-v1.0",
+      "outcome": "passed",
+      "what": "docs/HF-PUBLISH-PLAN.json: boolean `paper-v1.0` = true, a key listed for docs/AVAILABILITY.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HF-PUBLISH-PLAN.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:through_run_46551917799",
+      "outcome": "passed",
+      "what": "docs/HF-PUBLISH-PLAN.json: boolean `through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HF-PUBLISH-PLAN.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.everything_less_run_46551917799",
+      "outcome": "passed",
+      "what": "docs/HF-PUBLISH-PLAN.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HF-PUBLISH-PLAN.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.no_key_material",
+      "outcome": "passed",
+      "what": "docs/HF-PUBLISH-PLAN.json: boolean `added.no_key_material` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HF-PUBLISH-PLAN.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:absence_never_current",
+      "outcome": "passed",
+      "what": "docs/HF-PUBLISH-PLAN.json: boolean `absence_never_current` = true, a key listed for docs/PRIVACY-ABSENCE.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HF-PUBLISH-PLAN.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.avx512vl",
+      "outcome": "passed",
+      "what": "docs/HF-PUBLISH-PLAN.json: boolean `added.avx512vl` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HF-PUBLISH-PLAN.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.validate_ran",
+      "outcome": "passed",
+      "what": "docs/HF-PUBLISH-PLAN.json: boolean `added.validate_ran` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HISTORY-WAIVER-CLEANUP.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:refuses",
+      "outcome": "passed",
+      "what": "docs/HISTORY-WAIVER-CLEANUP.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HISTORY-WAIVER-CLEANUP.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:closes_the_held_run",
+      "outcome": "passed",
+      "what": "docs/HISTORY-WAIVER-CLEANUP.json: boolean `closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HISTORY-WAIVER-CLEANUP.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.held",
+      "outcome": "passed",
+      "what": "docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HISTORY-WAIVER-CLEANUP.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.paper-v1.0",
+      "outcome": "passed",
+      "what": "docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.paper-v1.0` = true, a key listed for docs/AVAILABILITY.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HISTORY-WAIVER-CLEANUP.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.through_run_46551917799",
+      "outcome": "passed",
+      "what": "docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HISTORY-WAIVER-CLEANUP.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:everything_less_run_46551917799",
+      "outcome": "passed",
+      "what": "docs/HISTORY-WAIVER-CLEANUP.json: boolean `everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HISTORY-WAIVER-CLEANUP.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.prereg_v2_tag_on_github",
+      "outcome": "passed",
+      "what": "docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.prereg_v2_tag_on_github` = true, a key listed for docs/AVAILABILITY.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HISTORY-WAIVER-CLEANUP.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.declares_features",
+      "outcome": "passed",
+      "what": "docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.declares_features` = true, a key listed for docs/HF-PUBLISH-PLAN.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HISTORY-WAIVER-CLEANUP.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:serves_retracted_manipulation_ece",
+      "outcome": "passed",
+      "what": "docs/HISTORY-WAIVER-CLEANUP.json: boolean `serves_retracted_manipulation_ece` = true, a key listed for docs/AVAILABILITY.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HISTORY-WAIVER-CLEANUP.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.table_empty",
+      "outcome": "passed",
+      "what": "docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.table_empty` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HISTORY-WAIVER-FOLLOWUP.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.refuses",
+      "outcome": "passed",
+      "what": "docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `added.refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HISTORY-WAIVER-FOLLOWUP.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:closes_the_held_run",
+      "outcome": "passed",
+      "what": "docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HISTORY-WAIVER-FOLLOWUP.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.held",
+      "outcome": "passed",
+      "what": "docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HISTORY-WAIVER-FOLLOWUP.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.paper-v1.0",
+      "outcome": "passed",
+      "what": "docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `added.paper-v1.0` = true, a key listed for docs/AVAILABILITY.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HISTORY-WAIVER-FOLLOWUP.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.through_run_46551917799",
+      "outcome": "passed",
+      "what": "docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HISTORY-WAIVER-FOLLOWUP.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.everything_less_run_46551917799",
+      "outcome": "passed",
+      "what": "docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HISTORY-WAIVER-FOLLOWUP.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:tampered_receipt_refused_by_key_holder",
+      "outcome": "passed",
+      "what": "docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `tampered_receipt_refused_by_key_holder` = true, a key listed for docs/PRIVACY-ABSENCE.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HISTORY-WAIVER-FOLLOWUP.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:refuses_from_raising_alone",
+      "outcome": "passed",
+      "what": "docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `refuses_from_raising_alone` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HISTORY-WAIVER-FOLLOWUP.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:orders_differ",
+      "outcome": "passed",
+      "what": "docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `orders_differ` = true, a key listed for docs/R2-REHEARSAL.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HISTORY-WAIVER-FOLLOWUP.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:added.tip_as_expected",
+      "outcome": "passed",
+      "what": "docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `added.tip_as_expected` = true, a key listed for docs/HISTORY-WAIVER-OWNER-CHECK.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HISTORY-WAIVER-OWNER-CHECK.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.refuses",
+      "outcome": "passed",
+      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `added.refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HISTORY-WAIVER-OWNER-CHECK.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:closes_the_held_run",
+      "outcome": "passed",
+      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HISTORY-WAIVER-OWNER-CHECK.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:held",
+      "outcome": "passed",
+      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `held` = true, a key listed for docs/R2-REHEARSAL.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HISTORY-WAIVER-OWNER-CHECK.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.paper-v1.0",
+      "outcome": "passed",
+      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `added.paper-v1.0` = true, a key listed for docs/AVAILABILITY.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HISTORY-WAIVER-OWNER-CHECK.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.through_run_46551917799",
+      "outcome": "passed",
+      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HISTORY-WAIVER-OWNER-CHECK.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:everything_less_run_46551917799",
+      "outcome": "passed",
+      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HISTORY-WAIVER-OWNER-CHECK.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.credential_present",
+      "outcome": "passed",
+      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `added.credential_present` = true, a key listed for docs/HF-PUBLISH-PLAN.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HISTORY-WAIVER-OWNER-CHECK.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.receipt_in_tree",
+      "outcome": "passed",
+      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `added.receipt_in_tree` = true, a key listed for docs/PRIVACY-ABSENCE.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HISTORY-WAIVER-OWNER-CHECK.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:main_contains_version_tag",
+      "outcome": "passed",
+      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `main_contains_version_tag` = true, a key listed for docs/AVAILABILITY.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/HISTORY-WAIVER-OWNER-CHECK.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:byte_identical_in_head_history",
+      "outcome": "passed",
+      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `byte_identical_in_head_history` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PAPER-RC.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PAPER-RC.json:added.refuses",
+      "outcome": "passed",
+      "what": "docs/PAPER-RC.json: boolean `added.refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PAPER-RC.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PAPER-RC.json:closes_the_held_run",
+      "outcome": "passed",
+      "what": "docs/PAPER-RC.json: boolean `closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PAPER-RC.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PAPER-RC.json:added.held",
+      "outcome": "passed",
+      "what": "docs/PAPER-RC.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PAPER-RC.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PAPER-RC.json:ok",
+      "outcome": "passed",
+      "what": "docs/PAPER-RC.json: boolean `ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PAPER-RC.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PAPER-RC.json:paper-v1.0",
+      "outcome": "passed",
+      "what": "docs/PAPER-RC.json: boolean `paper-v1.0` = true, a key listed for docs/AVAILABILITY.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PAPER-RC.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PAPER-RC.json:through_run_46551917799",
+      "outcome": "passed",
+      "what": "docs/PAPER-RC.json: boolean `through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PAPER-RC.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PAPER-RC.json:added.everything_less_run_46551917799",
+      "outcome": "passed",
+      "what": "docs/PAPER-RC.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PAPER-RC.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PAPER-RC.json:api_answered",
+      "outcome": "passed",
+      "what": "docs/PAPER-RC.json: boolean `api_answered` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PAPER-RC.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PAPER-RC.json:head_reaches_blob",
+      "outcome": "passed",
+      "what": "docs/PAPER-RC.json: boolean `head_reaches_blob` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PAPER-RC.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PAPER-RC.json:added.refuses_from_lowering_alone",
+      "outcome": "passed",
+      "what": "docs/PAPER-RC.json: boolean `added.refuses_from_lowering_alone` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PAPER-RC.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PAPER-RC.json:flags_equal_the_freezing_machines",
+      "outcome": "passed",
+      "what": "docs/PAPER-RC.json: boolean `flags_equal_the_freezing_machines` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PRIVACY-ABSENCE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.refuses",
+      "outcome": "passed",
+      "what": "docs/PRIVACY-ABSENCE.json: boolean `added.refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PRIVACY-ABSENCE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:closes_the_held_run",
+      "outcome": "passed",
+      "what": "docs/PRIVACY-ABSENCE.json: boolean `closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PRIVACY-ABSENCE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:held",
+      "outcome": "passed",
+      "what": "docs/PRIVACY-ABSENCE.json: boolean `held` = true, a key listed for docs/R2-REHEARSAL.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PRIVACY-ABSENCE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.ok",
+      "outcome": "passed",
+      "what": "docs/PRIVACY-ABSENCE.json: boolean `added.ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PRIVACY-ABSENCE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.paper-v1.0",
+      "outcome": "passed",
+      "what": "docs/PRIVACY-ABSENCE.json: boolean `added.paper-v1.0` = true, a key listed for docs/AVAILABILITY.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PRIVACY-ABSENCE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.through_run_46551917799",
+      "outcome": "passed",
+      "what": "docs/PRIVACY-ABSENCE.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PRIVACY-ABSENCE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.everything_less_run_46551917799",
+      "outcome": "passed",
+      "what": "docs/PRIVACY-ABSENCE.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PRIVACY-ABSENCE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:added.in_the_comparison",
+      "outcome": "passed",
+      "what": "docs/PRIVACY-ABSENCE.json: boolean `added.in_the_comparison` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PRIVACY-ABSENCE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:untracked_or_modified_after_commit",
+      "outcome": "passed",
+      "what": "docs/PRIVACY-ABSENCE.json: boolean `untracked_or_modified_after_commit` = true, a key listed for docs/R2-REHEARSAL.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PRIVACY-ABSENCE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:citation_version_is_deposited",
+      "outcome": "passed",
+      "what": "docs/PRIVACY-ABSENCE.json: boolean `citation_version_is_deposited` = true, a key listed for docs/AVAILABILITY.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PRIVACY-ABSENCE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:stamped",
+      "outcome": "passed",
+      "what": "docs/PRIVACY-ABSENCE.json: boolean `stamped` = true, a key listed for docs/PAPER-RC.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-REHEARSAL.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.refuses",
+      "outcome": "passed",
+      "what": "docs/R2-REHEARSAL.json: boolean `added.refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-REHEARSAL.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.closes_the_held_run",
+      "outcome": "passed",
+      "what": "docs/R2-REHEARSAL.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-REHEARSAL.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.ok",
+      "outcome": "passed",
+      "what": "docs/R2-REHEARSAL.json: boolean `added.ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-REHEARSAL.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:paper-v1.0",
+      "outcome": "passed",
+      "what": "docs/R2-REHEARSAL.json: boolean `paper-v1.0` = true, a key listed for docs/AVAILABILITY.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-REHEARSAL.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.through_run_46551917799",
+      "outcome": "passed",
+      "what": "docs/R2-REHEARSAL.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-REHEARSAL.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:everything_less_run_46551917799",
+      "outcome": "passed",
+      "what": "docs/R2-REHEARSAL.json: boolean `everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-REHEARSAL.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:weaker_than_d141_on_the_committed_evidence",
+      "outcome": "passed",
+      "what": "docs/R2-REHEARSAL.json: boolean `weaker_than_d141_on_the_committed_evidence` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-REHEARSAL.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.clean",
+      "outcome": "passed",
+      "what": "docs/R2-REHEARSAL.json: boolean `added.clean` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-REHEARSAL.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.waived",
+      "outcome": "passed",
+      "what": "docs/R2-REHEARSAL.json: boolean `added.waived` = true, a key listed for docs/HISTORY-WAIVER-OWNER-CHECK.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-REHEARSAL.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:added.version_renamed",
+      "outcome": "passed",
+      "what": "docs/R2-REHEARSAL.json: boolean `added.version_renamed` = true, a key listed for docs/PAPER-RC.json"
     },
     {
       "accepted_because": null,

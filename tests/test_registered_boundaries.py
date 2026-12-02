@@ -274,6 +274,10 @@ _MUTATIONS += [
     # rule 19: a boolean in a dated record
     ("a dated record gains a boolean at the top", _json("docs/AVAILABILITY.json", _set("hypothesis_holds", True)), "docs/AVAILABILITY.json: boolean `hypothesis_holds` is under a key not listed in DATED_BOOLEANS"),
     ("a dated record gains a boolean deep inside", _json("docs/PAPER-RC.json", _set("candidate.meets_registered_floor", True)), "boolean `candidate.meets_registered_floor` is under a key not listed in DATED_BOOLEANS"),
+    # rule 19 by record (D179): a key another dated record is listed as carrying, the gate run whole
+    ("a dated record gains another record's key", _json("docs/AVAILABILITY.json", _set("refuses", True)), "docs/AVAILABILITY.json: boolean `refuses` is under a key not listed in DATED_BOOLEANS for this record (it is listed for docs/DINOV2-OWNER-DECISION.json"),
+    ("a dated record gains another record's key deep inside", _json("docs/PAPER-RC.json", _set("candidate.held", True)), "docs/PAPER-RC.json: boolean `candidate.held` is under a key not listed in DATED_BOOLEANS for this record (it is listed for docs/R2-REHEARSAL.json"),
+    ("the waiver record gains the owner decision's outcome", _json("docs/HISTORY-WAIVER-CLEANUP.json", _set("closes_the_held_run", True)), "boolean `closes_the_held_run` is under a key not listed in DATED_BOOLEANS for this record (it is listed for docs/DINOV2-OWNER-DECISION.json"),
     # rule 20: what the Hub export ships
     ("the Hub export ships an unclassified file", _replace(_HUB, '    "e2_100k_eval.json",\n', '    "e2_100k_eval.json",\n    "h4_rerun.json",\n'), "ships `h4_rerun.json`, which is not a file this gate classifies"),
     ("the Hub export ships a file twice", _replace(_HUB, '    "e2_100k_eval.json",\n', '    "e2_100k_eval.json",\n    "cluster_posthoc.json",\n'), "ships `cluster_posthoc.json` 2 times"),
@@ -635,13 +639,133 @@ def test_a_verdict_shaped_boolean_is_refused_inside_every_object_of_every_dated_
     assert probed >= len(dated) * len(fuzz._INJECT_BOOL) * 2
 
 
-def test_every_dated_boolean_key_is_in_a_committed_record_or_written_by_a_script(tracked: list[str]) -> None:
-    """Rule 19's list holds no key that nothing emits: a name left behind would admit it forever."""
-    seen = {key for rel in gate.surface_files(tracked) if rel not in gate.SURFACE_JSON for _path, key, _value in gate._boolean_paths(json.loads((_ROOT / rel).read_text()))}
+def _dated_keys(rel: str) -> set[str]:
+    return {key for _path, key, _value in gate._boolean_paths(json.loads((_ROOT / rel).read_text()))}
+
+
+def test_every_dated_boolean_key_is_in_its_own_committed_record_or_written_by_a_script(tracked: list[str]) -> None:
+    """Rule 19's list holds no key that nothing emits, record by record (D179): a name left behind
+    would admit it forever, and a name listed under the wrong record would admit it there."""
+    dated = [rel for rel in gate.surface_files(tracked) if rel not in gate.SURFACE_JSON]
+    assert set(gate.DATED_BOOLEANS) == set(dated), "DATED_BOOLEANS has an entry for each dated record under docs/ and for nothing else"
+    assert set(gate.DATED_BOOLEAN_PATTERNS) <= set(gate.DATED_BOOLEANS)
     sources = "".join((_ROOT / rel).read_text(errors="replace") for rel in tracked if rel.startswith("scripts/") and rel.endswith(".py") and rel != "scripts/check_registered_boundaries.py")
-    for key in sorted(gate.DATED_BOOLEANS - seen):
-        assert f'"{key}"' in sources, f"DATED_BOOLEANS lists `{key}`: in no dated record and written by no script"
-    assert not gate.DATED_BOOLEANS & (gate.VERDICT_KEYS | {k for k, bears_on in gate.KNOWN_BOOLEANS.items() if bears_on})
+    refused = gate.VERDICT_KEYS | {k for k, bears_on in gate.KNOWN_BOOLEANS.items() if bears_on}
+    for rel in dated:
+        seen = _dated_keys(rel)
+        assert all(gate.dated_boolean_admitted(rel, key) for key in seen), rel
+        assert gate.DATED_BOOLEANS[rel], f"{rel}: an empty entry; a record with no boolean needs none"
+        for key in sorted(gate.DATED_BOOLEANS[rel] - seen):
+            assert f'"{key}"' in sources, f"DATED_BOOLEANS lists `{key}` for {rel}: not in that record and written by no script"
+        assert not gate.DATED_BOOLEANS[rel] & refused, rel
+    for rel, pattern in gate.DATED_BOOLEAN_PATTERNS.items():
+        assert any(pattern.fullmatch(key) for key in _dated_keys(rel)), f"{rel}: no key of the record matches its pattern"
+        assert not any(pattern.fullmatch(key) for key in refused), rel
+
+
+# --- D179: rule 19 is per record ----------------------------------------------------------------
+
+def _rule_19(tmp_path: Path, rel: str, payload: Any) -> list[str]:
+    """Rule 19's findings on `rel` holding `payload`; the registered booleans are the committed ones."""
+    findings: list[str] = []
+    booleans = gate.registered_booleans(gate.registered_sections(_ROOT, findings), gate.registered_verdicts(_ROOT, findings))
+    assert findings == []
+    (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+    (tmp_path / rel).write_text(json.dumps(payload))
+    return [f for f in gate.check_surfaces(tmp_path, [rel], booleans)[0] if f.startswith(f"{rel}: boolean ")]
+
+
+def test_a_boolean_key_listed_for_one_dated_record_is_refused_in_every_other(tmp_path: Path, tracked: list[str]) -> None:
+    """The wave-9 verifier's nonblocking 1: `refuses`, `closes_the_held_run`, `held` and `ok` passed
+    in any dated record because the list was one for all of them. Every key listed anywhere is
+    written into every record that does not list it, at the top and inside an added object, true
+    and false; each must be refused by name, and the finding must say whose key it is. Nothing is
+    sampled."""
+    dated = [rel for rel in gate.surface_files(tracked) if rel not in gate.SURFACE_JSON]
+    listed = sorted({key for keys in gate.DATED_BOOLEANS.values() for key in keys})
+    probed = 0
+    for rel in dated:
+        original = json.loads((_ROOT / rel).read_text())
+        assert _rule_19(tmp_path, rel, original) == [], rel  # the record as committed
+        foreign = [key for key in listed if key not in gate.DATED_BOOLEANS[rel]]
+        assert foreign, rel
+        for value in (True, False):
+            payload = json.loads(json.dumps(original))
+            payload.setdefault("added", {})
+            for key in foreign:
+                assert key not in payload or not isinstance(payload[key], bool), (rel, key)  # else it would be listed
+                payload[key] = value
+                payload["added"][key] = value
+            found = _rule_19(tmp_path, rel, payload)
+            assert len(found) == 2 * len(foreign), rel
+            for key in foreign:
+                homes = sorted(other for other in dated if key in gate.DATED_BOOLEANS[other])
+                for dotted in (key, f"added.{key}"):
+                    (mine,) = [f for f in found if f"boolean `{dotted}` is under a key not listed in DATED_BOOLEANS for this record" in f]
+                    assert f"(it is listed for {', '.join(homes)}, and a key is admitted only in its own record)" in mine
+                    assert rel not in homes
+            probed += 2 * len(foreign)
+        # one line, not a thousand: each key the verifier named, alone
+        for key in ("refuses", "closes_the_held_run", "held", "ok"):
+            payload = json.loads(json.dumps(original))
+            payload[key] = True
+            assert bool(_rule_19(tmp_path, rel, payload)) is (key not in gate.DATED_BOOLEANS[rel]), (rel, key)
+    assert probed >= 2 * 2 * len(dated) * 50
+    assert {rel for rel in dated if "refuses" in gate.DATED_BOOLEANS[rel]} == {"docs/DINOV2-OWNER-DECISION.json"}
+    assert {rel for rel in dated if "held" in gate.DATED_BOOLEANS[rel]} == {"docs/R2-REHEARSAL.json"}
+
+
+def test_a_key_made_from_an_observed_name_is_admitted_in_its_own_record_and_whole(tmp_path: Path, tracked: list[str]) -> None:
+    dated = [rel for rel in gate.surface_files(tracked) if rel not in gate.SURFACE_JSON]
+    examples = {"docs/AVAILABILITY.json": ("paper-v9.9",), "docs/DINOV2-OWNER-DECISION.json": ("through_run_1", "everything_less_run_1")}
+    assert set(examples) == set(gate.DATED_BOOLEAN_PATTERNS)
+    for home, keys in examples.items():
+        for key in keys:
+            for rel in dated:
+                payload = json.loads((_ROOT / rel).read_text())
+                payload.setdefault("added", {})[key] = True
+                found = _rule_19(tmp_path, rel, payload)
+                if rel == home:
+                    assert found == [], (rel, key)
+                else:
+                    assert len(found) == 1 and f"`added.{key}`" in found[0] and f"(it is listed for {home}, " in found[0], (rel, key)
+            # the whole key, not a part of it: a verdict's name with the pattern inside is not admitted
+            for smuggled in (f"{key}_holds", f"h2_holds_{key}", f"{key}\nholds", key.upper()):
+                payload = json.loads((_ROOT / home).read_text())
+                payload[smuggled] = True
+                assert len(_rule_19(tmp_path, home, payload)) == 1, (home, smuggled)
+
+
+def test_a_dated_record_with_no_entry_is_admitted_no_boolean(tmp_path: Path) -> None:
+    """A new JSON record under docs/ cannot borrow another record's keys: until it has its own entry
+    every boolean in it is a finding, whatever the key."""
+    rel = "docs/NEW-RECORD.json"
+    assert rel not in gate.DATED_BOOLEANS and gate.surface_files([rel]) == [rel]
+    listed = sorted({key for keys in gate.DATED_BOOLEANS.values() for key in keys})
+    payload = {"step": dict.fromkeys(listed, True), "paper-v1.0": True, "through_run_1": False}
+    found = _rule_19(tmp_path, rel, payload)
+    assert len(found) == len(listed) + 2
+    assert all("for this record (it is listed for docs/" in f and f"add the key under `{rel}`" in f for f in found)
+    assert _rule_19(tmp_path, rel, {"n": 1, "note": "no boolean"}) == []
+    # and a key listed nowhere is refused without a home being named
+    (alone,) = _rule_19(tmp_path, rel, {"h2_replicates": True})
+    assert "for this record. A dated record" in alone
+
+
+def test_one_entry_admits_a_key_only_where_it_is_entered(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """The table's semantics on a made-up table: nothing here depends on what is committed."""
+    monkeypatch.setattr(gate, "DATED_BOOLEANS", {"docs/A.json": frozenset({"ran"}), "docs/B.json": frozenset({"clean", "ran"}), "docs/C.json": frozenset({"seen"})})
+    monkeypatch.setattr(gate, "DATED_BOOLEAN_PATTERNS", {"docs/C.json": re.compile(r"run_\d+")})
+    assert _rule_19(tmp_path, "docs/A.json", {"ran": True, "x": [{"ran": False}]}) == []
+    (found,) = _rule_19(tmp_path, "docs/A.json", {"ran": True, "x": [{"clean": True}]})
+    assert "boolean `x[0].clean`" in found and "(it is listed for docs/B.json, " in found
+    (found,) = _rule_19(tmp_path, "docs/A.json", {"run_7": True})
+    assert "(it is listed for docs/C.json, " in found
+    assert _rule_19(tmp_path, "docs/C.json", {"run_7": True, "seen": False}) == []
+    assert len(_rule_19(tmp_path, "docs/C.json", {"run_7x": True, "xrun_7": True, "ran": True})) == 3
+    assert gate.dated_boolean_elsewhere("docs/C.json", "ran") == ["docs/A.json", "docs/B.json"]
+    assert gate.dated_boolean_elsewhere("docs/D.json", "nowhere") == []
+    assert not gate.dated_boolean_admitted("docs/D.json", "ran")
 
 
 def test_the_hub_list_the_gate_reads_is_the_one_the_exporter_ships() -> None:

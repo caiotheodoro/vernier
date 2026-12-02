@@ -109,7 +109,9 @@ from the `prose-heldout` family, whose sentences this gate is not tuned on:
     matches post-hoc artifacts only.
 19. **Dated snapshots.** Rule 13 held every boolean on the card and in the Space's data to a
     list. The JSON records under `docs/` get the same: every boolean in one, at any depth, is
-    under a key in `DATED_BOOLEANS` (what the record's writer emits) or is a finding.
+    under a key `DATED_BOOLEANS` lists for that record (what the record's writer emits) or is
+    a finding. The list is per record since D179: a key listed for one record is a finding in
+    any other, and a record with no entry is admitted no boolean.
 20. **What the Hub export ships.** `scripts/export_hf_dataset.py`'s tuple of result files is
     read: every name is a file this gate classifies; none is listed twice; every registered
     record is shipped; a post-hoc artifact is shipped only with an entry in
@@ -493,59 +495,117 @@ HUB_CARD_PHRASES: tuple[str, ...] = (
 
 
 # --- D172 -------------------------------------------------------------------------------------
-# Rule 19. Every boolean key the dated records under docs/ carry. Each is what a command recorded
-# about a run, a clone, a remote or a file (did the step pass, is the tree clean, does the Hub
-# serve the file); none states an outcome of a registered analysis. A record's writer that gains
-# a boolean adds its key here, which is the point: someone says what it is.
-DATED_BOOLEANS: frozenset[str] = frozenset({
-    # docs/AVAILABILITY.json, docs/HF-PUBLISH-PLAN.json, docs/HF-DATASET-LOAD.json: what is published where
-    "all_loaded", "api_answered", "authenticated", "checkout_is_version_tag", "checkout_on_a_github_branch",
-    "citation_version_is_deposited", "contains_github_main", "contains_version_tag", "credential_present",
-    "declares_features", "deposited", "gated", "hub_dataset_card_is_repo_card",
-    "hub_space_serves_retracted_manipulation_ece", "hub_space_stats_is_repo_stats", "identical", "loaded",
-    "main_contains_version_tag", "on_hub", "orders_differ", "paper_source_is_version_tag_source", "partial",
-    "prereg_v2_tag_on_github", "present", "private", "served_by_api", "serves_manipulation_ece",
-    "serves_retracted_manipulation_ece", "shallow_clone", "tracked_files_differ_from_commit", "uploaded",
-    "version_renamed", "version_tag_has_uploaded_assets", "version_tag_on_github",
-    # docs/CI-RUNS.json, docs/PAPER-RC.json: which commit a run or a build is of
-    "is_ancestor_of_candidate", "is_fork", "said_stale", "snapshots_stale", "stamped", "tagged",
-    "untracked_or_modified_after_commit",
-    # docs/HISTORY-WAIVER-{CLEANUP,FOLLOWUP,OWNER-CHECK}.json: the waived blob, the clone, the rehearsals
-    "all_ok", "ancestor_of_containing_head", "blob_as_pinned", "blob_in_clone", "branch_is_not_protected",
-    "branch_still_on_the_scratch_remote", "branch_tip_is_the_one_verified", "byte_identical_at_head",
-    "byte_identical_before_and_after", "byte_identical_in_head_history", "clean", "compare_agrees_with_clone",
-    "every_added_path_is_in_head_history", "evidence_kept", "github_compare_agrees_with_clone",
-    "head_does_not_reach_blob", "head_reaches_blob", "left_as_it_was", "no_fork", "no_key_material",
-    "no_pull_request", "observed", "ok", "post_delete", "protected", "push_filter_matches", "pushed",
-    "rehearsal_all_ok", "removal_whole", "rules_at_head", "same_tip", "scratch_directory_removed",
-    "single_ref_reaches_blob", "table_empty", "tip_as_expected", "tip_is_head_of_no_other_branch",
-    "validate_ran", "validate_requested", "waived", "waived_finding_is_the_only_finding_deletion_removes",
-    "worktree_clean",
-    # docs/R2-REHEARSAL.json: the second rater's tool, rehearsed on synthetic labels
-    "cli_writes_first_rater_extension_labels_to_that_file", "extension_complete",
-    "first_rater_primary_file_is_in_FROZEN_sha256", "header_closed_by_its_own_quote", "held", "pins_hold",
-    # docs/REGISTERED-BOUNDARY-FUZZ*.json: which other gate holds a surviving mutant's file
-    "held_by_check_reproduction",
-    # docs/PRIVACY-ABSENCE.json (ninth integration): that nothing was at docs/private and no comparison ran,
-    # what was searched, and whether each control of scripts/privacy_receipt.py held in its scratch repository
-    "absence_never_current", "absence_offered_as_receipt_refused", "absence_refused_where_private_exists",
-    "absence_with_comparison_claim_refused", "attest_refused_where_private_absent", "comparison_ran",
-    "foreign_commit_receipt_refused", "history_all_refs", "honest_absence_accepted", "honest_receipt_imported",
-    "no_content_printed", "receipt_in_tree", "rollback_refused", "tampered_receipt_refused_by_key_holder",
-    "vacuous_receipt_refused",
-    # docs/DINOV2-OWNER-DECISION.json (ninth integration): what D141's rule and each option the owner may choose
-    # compute on the committed reports, and the CPU flags each report states. `refuses` and
-    # `closes_the_held_run` read as outcomes; they are of the tolerance rule on a set of reports, of no hypothesis
-    "admitted_only", "amx_tile", "avx", "avx2", "avx512_vnni", "avx512bw", "avx512f", "avx512vl",
-    "closes_the_held_run", "edits_the_rule", "everything_committed", "fits_under_the_present_upper_factor",
-    "flags_equal_the_freezing_machines", "fma", "in_the_comparison", "refused_no_hypothetical_machine_d141_accepts",
-    "refuses", "refuses_from_lowering_alone", "refuses_from_raising_alone", "sse4_2",
-    "weaker_than_d141_on_the_committed_evidence",
-})
-# docs/DINOV2-OWNER-DECISION.json keys one boolean per set of reports named by a workflow run id.
-DATED_BOOLEAN_RUN_KEY = re.compile(r"^(?:through|everything_less)_run_\d+$")
-# docs/AVAILABILITY.json keys one boolean per release tag (`paper-v1.0`): is the GitHub asset the Zenodo file.
-DATED_BOOLEAN_TAG_KEY = re.compile(r"^paper-v\d+\.\d+$")
+# Rule 19. Every boolean key each dated record under docs/ carries, by record (D179; one list for
+# all of them until then). Each is what a command recorded about a run, a clone, a remote or a file
+# (did the step pass, is the tree clean, does the Hub serve the file); none states an outcome of a
+# registered analysis. A key is admitted in the record whose writer emits it and nowhere else: a
+# record with no entry here is admitted no boolean at all. A record's writer that gains a boolean
+# adds its key under that record, which is the point: someone says what it is, and where.
+DATED_BOOLEANS: dict[str, frozenset[str]] = {
+    # what is published where: GitHub, Zenodo, the Hub, this checkout
+    "docs/AVAILABILITY.json": frozenset({
+        "checkout_is_version_tag", "checkout_on_a_github_branch", "citation_version_is_deposited",
+        "contains_github_main", "contains_version_tag", "gated", "hub_dataset_card_is_repo_card",
+        "hub_space_serves_retracted_manipulation_ece", "hub_space_stats_is_repo_stats", "identical",
+        "main_contains_version_tag", "on_hub", "paper_source_is_version_tag_source", "prereg_v2_tag_on_github",
+        "private", "serves_retracted_manipulation_ece", "shallow_clone", "version_tag_has_uploaded_assets",
+        "version_tag_on_github"
+    }),
+    # which commit the recorded workflow runs are of
+    "docs/CI-RUNS.json": frozenset({
+        "ancestor_of_containing_head", "push_filter_matches"
+    }),
+    # what D141's rule and each option the owner may choose compute on the committed
+    # reports, and the CPU flags each report states. `refuses` and `closes_the_held_run` read as outcomes; they are
+    # of the tolerance rule on a set of reports, of no hypothesis, and are admitted in this record alone
+    "docs/DINOV2-OWNER-DECISION.json": frozenset({
+        "admitted_only", "amx_tile", "avx", "avx2", "avx512_vnni", "avx512bw", "avx512f", "avx512vl",
+        "closes_the_held_run", "edits_the_rule", "everything_committed", "fits_under_the_present_upper_factor",
+        "flags_equal_the_freezing_machines", "fma", "in_the_comparison", "refused_no_hypothetical_machine_d141_accepts",
+        "refuses", "refuses_from_lowering_alone", "refuses_from_raising_alone", "sse4_2",
+        "weaker_than_d141_on_the_committed_evidence"
+    }),
+    # whether each Hub configuration loaded
+    "docs/HF-DATASET-LOAD.json": frozenset({
+        "all_loaded", "loaded"
+    }),
+    # what the Hub upload would send and whether a credential is present
+    "docs/HF-PUBLISH-PLAN.json": frozenset({
+        "credential_present", "declares_features", "partial", "serves_manipulation_ece",
+        "tracked_files_differ_from_commit", "uploaded"
+    }),
+    # the waived blob and the branch that reaches it
+    "docs/HISTORY-WAIVER-CLEANUP.json": frozenset({
+        "all_ok", "blob_in_clone", "byte_identical_at_head", "byte_identical_in_head_history",
+        "every_added_path_is_in_head_history", "head_does_not_reach_blob", "head_reaches_blob",
+        "header_closed_by_its_own_quote", "no_key_material", "observed", "ok", "pins_hold", "present",
+        "rehearsal_all_ok", "single_ref_reaches_blob", "waived_finding_is_the_only_finding_deletion_removes"
+    }),
+    # the clone, GitHub's compare and the removal rehearsals
+    "docs/HISTORY-WAIVER-FOLLOWUP.json": frozenset({
+        "all_ok", "api_answered", "authenticated", "blob_in_clone", "branch_is_not_protected",
+        "branch_tip_is_the_one_verified", "clean", "compare_agrees_with_clone", "evidence_kept",
+        "github_compare_agrees_with_clone", "is_fork", "no_fork", "no_pull_request", "observed", "ok", "post_delete",
+        "protected", "rules_at_head", "served_by_api", "table_empty", "tip_is_head_of_no_other_branch", "validate_ran",
+        "validate_requested", "worktree_clean"
+    }),
+    # the owner's preflight and post-delete checks, rehearsed
+    "docs/HISTORY-WAIVER-OWNER-CHECK.json": frozenset({
+        "all_ok", "blob_as_pinned", "branch_still_on_the_scratch_remote", "clean", "ok", "pushed", "removal_whole",
+        "said_stale", "same_tip", "snapshots_stale", "table_empty", "tip_as_expected", "waived", "worktree_clean"
+    }),
+    # which commit the release-candidate build is of
+    "docs/PAPER-RC.json": frozenset({
+        "deposited", "is_ancestor_of_candidate", "stamped", "tagged", "uploaded", "version_renamed"
+    }),
+    # that nothing was at docs/private and no comparison ran, what was searched, and
+    # whether each control of scripts/privacy_receipt.py held in its scratch repository
+    "docs/PRIVACY-ABSENCE.json": frozenset({
+        "absence_never_current", "absence_offered_as_receipt_refused", "absence_refused_where_private_exists",
+        "absence_with_comparison_claim_refused", "attest_refused_where_private_absent", "comparison_ran",
+        "foreign_commit_receipt_refused", "history_all_refs", "honest_absence_accepted", "honest_receipt_imported",
+        "no_content_printed", "present", "receipt_in_tree", "rollback_refused",
+        "tampered_receipt_refused_by_key_holder", "vacuous_receipt_refused"
+    }),
+    # the second rater's tool, rehearsed on synthetic labels
+    "docs/R2-REHEARSAL.json": frozenset({
+        "byte_identical_before_and_after", "cli_writes_first_rater_extension_labels_to_that_file", "extension_complete",
+        "first_rater_primary_file_is_in_FROZEN_sha256", "held", "left_as_it_was", "orders_differ",
+        "scratch_directory_removed", "untracked_or_modified_after_commit"
+    }),
+    # which other gate holds a surviving mutant's file
+    "docs/REGISTERED-BOUNDARY-FUZZ-BASELINE.json": frozenset({
+        "held_by_check_reproduction"
+    }),
+    # which other gate holds a surviving mutant's file
+    "docs/REGISTERED-BOUNDARY-FUZZ.json": frozenset({
+        "held_by_check_reproduction"
+    }),
+}
+# Rule 19. Keys a record makes from a name it observed, by record; the whole key must match.
+DATED_BOOLEAN_PATTERNS: dict[str, re.Pattern[str]] = {
+    # one boolean per release tag (`paper-v1.0`): is the GitHub asset the Zenodo file
+    "docs/AVAILABILITY.json": re.compile(r"paper-v\d+\.\d+"),
+    # one boolean per set of reports named by a workflow run id
+    "docs/DINOV2-OWNER-DECISION.json": re.compile(r"(?:through|everything_less)_run_\d+"),
+}
+
+
+def dated_boolean_admitted(rel: str, key: str) -> bool:
+    """Rule 19: is a boolean under `key` one the dated record `rel` is listed as carrying."""
+    if key in DATED_BOOLEANS.get(rel, frozenset()):
+        return True
+    pattern = DATED_BOOLEAN_PATTERNS.get(rel)
+    return pattern is not None and pattern.fullmatch(key) is not None
+
+
+def dated_boolean_elsewhere(rel: str, key: str) -> list[str]:
+    """The other dated records `key` is listed for: said in the finding, so a smuggled key is named as one."""
+    return sorted(
+        other for other in {*DATED_BOOLEANS, *DATED_BOOLEAN_PATTERNS} if other != rel and dated_boolean_admitted(other, key)
+    )
+
+
 # Rule 20. Post-hoc artifacts the Hub export ships under their own names, and the decision that says why.
 HUB_RESULT_FILES = "_RESULT_FILES"
 HUB_POSTHOC_SHIPPED: dict[str, str] = {
@@ -1452,10 +1512,13 @@ def check_surfaces(root: Path, tracked: list[str], booleans: dict[str, dict[str,
                 seen.append({"file": rel, "path": dotted, "section": name, "field": field})
             elif rel in SURFACE_JSON and key not in SURFACE_BOOLEANS:  # D167
                 findings.append(f"{rel}: boolean `{dotted}` is under a key not listed in SURFACE_BOOLEANS")
-            elif rel not in SURFACE_JSON and key not in DATED_BOOLEANS and not DATED_BOOLEAN_TAG_KEY.match(key) and not DATED_BOOLEAN_RUN_KEY.match(key):  # rule 19
+            elif rel not in SURFACE_JSON and not dated_boolean_admitted(rel, key):  # rule 19
+                elsewhere = dated_boolean_elsewhere(rel, key)
                 findings.append(
-                    f"{rel}: boolean `{dotted}` is under a key not listed in DATED_BOOLEANS. A dated record states what "
-                    "a command observed; if that is what this is, add the key to the list in scripts/check_registered_boundaries.py"
+                    f"{rel}: boolean `{dotted}` is under a key not listed in DATED_BOOLEANS for this record"
+                    + (f" (it is listed for {', '.join(elsewhere)}, and a key is admitted only in its own record)" if elsewhere else "")
+                    + ". A dated record states what a command observed; if that is what this is, add the key under "
+                    f"`{rel}` in scripts/check_registered_boundaries.py"
                 )
     declared_seen = {(item["file"], item["path"]) for item in seen}
     for (rel, dotted) in sorted(set(SURFACE_COPIES) - declared_seen):
