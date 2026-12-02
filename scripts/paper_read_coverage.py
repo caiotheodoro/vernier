@@ -516,6 +516,19 @@ def build(repo: Path, measured: dict[str, Any] | None) -> dict[str, Any]:
                 "by_a_person": any(b["reader_kind"] == "person" for b in by),
             }
         )
+    # reads of a build the record is not of: they count for no page here until a record is built
+    # whose page prints the words that were read
+    elsewhere = [
+        {
+            "entry": r["entry"],
+            "reader_kind": r["reader_kind"],
+            "build": r["candidate"][:7],
+            "pages": [int(p) for p in r["page_text_sha256"] if r["page_text_sha256"][p] != now.get(p)],
+        }
+        for r in ledger["reads"]
+        if r["candidate"] != rc["candidate"]["commit"]
+    ]
+    elsewhere = [e for e in elsewhere if e["pages"]]
     measured_is_of_record = measured is not None and measured["pdf_sha256"] == rc["pdf"]["sha256"]
     defects = []
     for d in ledger["defects"]:
@@ -545,6 +558,7 @@ def build(repo: Path, measured: dict[str, Any] | None) -> dict[str, Any]:
             "measurements_are_of_the_candidate_record": measured_is_of_record,
         },
         "coverage": coverage,
+        "reads_of_words_the_record_does_not_hold": elsewhere,
         "defects": defects,
         "measured": measured,
     }
@@ -594,6 +608,15 @@ def render(rec: dict[str, Any]) -> str:
     for row in rec["coverage"]:
         by = ", ".join(f"{b['entry']} ({b['reader_kind']}, on `{b['candidate']}`)" for b in row["read_at_reading_size_by"])
         lines.append(f"| {row['page']} | {by or '**nobody**'} |")
+    for e in rec.get("reads_of_words_the_record_does_not_hold", []):
+        if e["build"] == rec["candidate_record"]["commit"][:7]:
+            continue
+        lines += [
+            "",
+            f"{e['entry']} ({e['reader_kind']}) read page(s) {', '.join(map(str, e['pages']))} of the build at `{e['build']}`, "
+            "which is not the record's and whose words on those pages the record does not hold. "
+            "It counts for nothing above; it will count for a page of a later record that prints the same words.",
+        ]
     lines += [
         "",
         "## The listed defects: which a program can decide",

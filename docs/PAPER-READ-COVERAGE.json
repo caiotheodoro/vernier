@@ -634,8 +634,9 @@
       "at_head": {
         "in": "paper/vernier.tex",
         "looked_for": "These tests were added post hoc and carry no multiplicity correction.",
-        "still_there": true
+        "still_there": false
       },
+      "corrected_by": "D179",
       "decided_by": "author",
       "id": "L16",
       "question": "source_phrase",
@@ -670,8 +671,9 @@
       "at_head": {
         "in": "paper/vernier.tex",
         "looked_for": "\\vernierDeffFactoryAboveWorker{} (lowest limit \\vernierDeffFactoryLoMin{})",
-        "still_there": true
+        "still_there": false
       },
+      "corrected_by": "D179",
       "decided_by": "author",
       "id": "L19",
       "question": "source_phrase",
@@ -2125,6 +2127,51 @@
       "table_14_rows": 6
     }
   },
+  "reads_of_words_the_record_does_not_hold": [
+    {
+      "build": "d90dbcc",
+      "entry": "D163",
+      "pages": [
+        6,
+        7,
+        12,
+        15,
+        16
+      ],
+      "reader_kind": "program"
+    },
+    {
+      "build": "2995d29",
+      "entry": "D175",
+      "pages": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        23
+      ],
+      "reader_kind": "program"
+    },
+    {
+      "build": "c7ef255",
+      "entry": "D179",
+      "pages": [
+        3,
+        11,
+        14,
+        18,
+        24
+      ],
+      "reader_kind": "program"
+    }
+  ],
   "schema": "vernier-paper-read-coverage/1",
   "summary": {
     "defects_a_program_can_decide": 20,

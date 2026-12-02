@@ -521,6 +521,15 @@ DATED_BOOLEANS: frozenset[str] = frozenset({
     "single_ref_reaches_blob", "table_empty", "tip_as_expected", "tip_is_head_of_no_other_branch",
     "validate_ran", "validate_requested", "waived", "waived_finding_is_the_only_finding_deletion_removes",
     "worktree_clean",
+    # docs/PAPER-READ-COVERAGE.json (D178): which page of the paper candidate a recorded read covers, what a
+    # program measured on the candidate PDF (headers, floats, reference notes, whether the printed cells of two
+    # tables follow from each other), and whether a listed defect of wording or layout is still in the tree.
+    # Each is about the typeset paper or the reads of it; none states an outcome of a registered analysis.
+    "a_program_can_decide_it", "agree", "by_a_person", "by_a_program", "discordant_counts_agree",
+    "hand_cells_sum_to_n", "header_is_the_only_section_on_the_page", "in_main_text",
+    "manipulation_cells_sum_to_n", "measured_only", "measurements_are_of_the_candidate_record",
+    "net_is_the_difference_over_n", "p_is_the_exact_test_of_the_counts", "parts_sum_to_pooled", "still_there",
+    "table_12_row_found",
     # docs/R2-REHEARSAL.json: the second rater's tool, rehearsed on synthetic labels
     "cli_writes_first_rater_extension_labels_to_that_file", "extension_complete",
     "first_rater_primary_file_is_in_FROZEN_sha256", "header_closed_by_its_own_quote", "held", "pins_hold",

@@ -8,8 +8,8 @@ judge") are what this answers.
 
 No number in this file is a result. `docs/PAPER-READ-COVERAGE.md` (generated) says which page
 of the present candidate has been read at reading size by which read, that every reader so far
-is a program, and which of the defects listed here a program can decide. Four reads are recorded;
-the third and fourth have their own sections at the end. Down to the runbook, the file is
+is a program, and which of the defects listed here a program can decide. Four reads are recorded, and a fifth of the five pages the last corrections changed;
+the third and later have their own sections at the end. Down to the runbook, the file is
 the first read (D163): its page numbers are PDF pages of the candidate `d90dbcc`, which
 `docs/PAPER-RC.md` recorded then, and its line numbers are of `paper/vernier.tex` at that
 candidate. The last section is the second read (D175), of the candidate `2995d29` that
@@ -394,6 +394,41 @@ after a question mark (the bibliography style lowercases titles); "Feng et al. [
 on page 3 where the next such sentence has a plural verb; Table 11's last row lists what was
 added outside the registration and does not name the jackknife intervals of §6, which the text
 of §6 itself calls post hoc.
+
+## The corrections after the fourth read (D179): five pages of the build at `c7ef255`
+
+Made after D178, in a commit of their own (`f50f182`; the stamp commit is `c7ef255`). Each has
+a test in `tests/test_paper_eye_read_wording.py`; no number, macro or generated file changed.
+
+| # | Page | Was | Now |
+|---|---|---|---|
+| K1 | 3 | "Feng et al. [12] estimates judge true- and false-positive rates" | "estimate" |
+| K2 (L16) | 14 | "These tests were added post hoc and carry no multiplicity correction." | "These paired tests were added post hoc …": the tests of net over-calling, and not those of §4 that carry a Holm correction. |
+| K3 (L19) | 11 | "wholly above the worker interval in 5 (lowest limit 1.32)" | "… in 5; the lowest factory limit over the 6 cells is 1.32." The numbers are the same macros. |
+| K4 | 18 | Table 11's row of what was added outside the registration did not name the jackknife intervals of §6. | "… evaluation cluster-sensitivity bounds and the jackknife intervals for the design effects (§6) …" |
+| K5 | 24 | Reference 15 printed "Ego4d"; reference 19 "inter-prompt" after a question mark. | "Ego4D", "Inter-prompt" (`paper/refs.bib`). |
+
+Tried and taken back: a rewording of L18 ("above 1 in 6 of the 6 cells and below 2 in 6 of
+them") lengthened its paragraph by a line, which moved Table 7 from page 12 to page 13 and
+changed thirteen pages. L18 stays as it was. L13 was reworded and taken back too: the sentence
+is an anchored phrase of `scripts/check_prose_figures.py`, and the anchor was left alone.
+L17 is left: naming the level needs a macro for the dependence file's `alpha`, which the
+exporter does not emit.
+
+With K1 to K5 the build differs from the candidate `71bfbc1` in the words of pages 3, 11, 14,
+18 and 24 and in no other page (page text digests, computed with the record's own function
+on the PDF `make paper-source` built at `c7ef255`). Those five pages were drawn at 110 dpi and
+each was looked at alone at full size and read as printed, by the same program. No line moved
+to another page; no float moved.
+
+**No candidate record is of this build.** `docs/PAPER-RC.json` is still of `71bfbc1`, and
+`docs/HANDOFF.md` says it is stale. It was not rebuilt here because the runbook's step 3 needs
+`make check-release-metadata` to pass, and that needs `make availability`, a network snapshot
+this lane did not take. `docs/PAPER-READ-COVERAGE.md` therefore still counts reads against
+`71bfbc1`, and lists this read apart as one of words the record does not hold. When a record
+of a later build is written (runbook above), the five digests in the ledger count for these
+pages if their words are still the ones read, and the twenty other pages keep their reads on
+the same condition.
 
 ## A read by a person
 

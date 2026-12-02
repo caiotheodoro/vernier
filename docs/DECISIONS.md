@@ -5618,3 +5618,21 @@ Written on `hillclimb/w10/vernier-paper-rc-eye-read-completion`, after D177. No 
 **Limits.** One reader, one session, a program of the kind that wrote most of the text. The comparison of printed cells holds Tables 12 and 14 to each other, not to a result file. The reference notes are checked against the pages, not the references against their sources. The header, fill and float measurements read `pdftotext` output of one poppler version. The digests that carry a read from one candidate to the next leave out the footer stamp and fold white space, so a page whose layout moved and whose words did not counts as read.
 
 **Reversal.** Revert this entry's commit; the ledger, the script, its test and the generated files go with it and D177 stands as it was. If integration renumbers this entry: change the heading, the `entry` of the fourth read in `docs/PAPER-READ-LEDGER.json` and the number where `docs/PAPER-READ.md` names it, then `make paper-read-coverage` (no PDF needed: it rerenders from the stored measurements).
+
+## D179 — Five small corrections from the fourth read; the five pages they changed are read on the build at `c7ef255`; the candidate record is stale and says so (2026-12-02 UTC)
+
+Written on `hillclimb/w10/vernier-paper-rc-eye-read-completion`, after D178, in commits of its own so that D178 can be taken without it. No earlier entry is edited. This entry types no result.
+
+**Corrected.** `docs/PAPER-READ.md`, "The corrections after the fourth read", K1 to K5: a plural verb (page 3); "These paired tests" in the Limitations, so the sentence about no multiplicity correction cannot be read as covering the tests of §4 that carry a Holm correction (L16, page 14); the lowest factory limit said to be over all the cells and no longer bracketed after a count of some of them (L19, page 11); the jackknife intervals of §6 named in Table 11's row of what was added outside the registration (page 18), which adds a disclosure and removes none; two reference titles keep their capitals (page 24). The content commit is `f50f182`, the stamp commit `c7ef255`. `tests/test_paper_eye_read_wording.py` holds each. No macro, number, generated table or result file changed; `scripts/check_prose_figures.py` passes with its anchors as they were.
+
+**Tried and taken back.** L18's rewording added a line, moved Table 7 to the next page and changed thirteen pages; it is not in the commit. L13 is an anchored phrase and was left. L17 needs a macro the exporter does not emit and was left.
+
+**The read.** The PDF `make paper-source` built at `c7ef255` has SHA-256 `e9e613b44779f74aef25533e50f1c09f2eafac524d908b64f67656eaecc8a174`. By page text digest it differs from the candidate `71bfbc1` on pages 3, 11, 14, 18 and 24 only. Those five were drawn at 110 dpi and read at full size by a program. No person has read them.
+
+**The record.** Not rebuilt. `docs/PAPER-RC.json` is of `71bfbc1`; `make paper-rc-status` wrote into `docs/HANDOFF.md` that it is stale, and `make check-paper-rc-status` passes on that statement while `make check-paper-rc` fails, as it should. Rebuilding needs `make check-release-metadata` to pass first, which after any edit under `paper/` needs `make availability` (network); integration takes that snapshot once for every lane. Until then `docs/PAPER-READ-COVERAGE.md` counts reads against `71bfbc1` and lists this one apart.
+
+**What did not change.** No label, membership file, frozen or registered file, result artifact, generated table other than the build stamp, card, `CITATION.cff` or `.zenodo.json`. No gate removed or loosened. No tag, deposit, upload, pull request or arXiv action.
+
+**Limits.** As D178's. The five digests carry this read to a later record only where the words are unchanged; a lane that edits the same pages voids it for them, and the coverage file will then show those pages as read by nobody.
+
+**Reversal.** Revert the content commit and the stamp commit and this entry's commit; the candidate record is then current again without a rebuild.

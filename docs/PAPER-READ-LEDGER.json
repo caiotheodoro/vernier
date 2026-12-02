@@ -136,6 +136,28 @@
         "24": "a9fbdbb3b463f51926d6c01667df00ee560064ed53f746aec91f174e2c88b036",
         "25": "c93e1ec9f7fe11596868b6ee5b6ea88577281b4a7a91b471301ef5610960b716"
       }
+    },
+    {
+      "entry": "D179",
+      "candidate": "c7ef255408ef3113bac9dcd6f7ef2b3bff0a7cd7",
+      "pdf_sha256": "e9e613b44779f74aef25533e50f1c09f2eafac524d908b64f67656eaecc8a174",
+      "reader_kind": "program",
+      "pages_at_reading_size": [
+        3,
+        11,
+        14,
+        18,
+        24
+      ],
+      "how": "the five pages whose words the corrections changed, drawn at 110 dpi from the PDF `make paper-source` built at this commit, each looked at alone at full size and read as printed",
+      "note": "No candidate record is of this build. docs/PAPER-RC.json is still of 71bfbc1 and docs/HANDOFF.md says it is stale.",
+      "page_text_sha256": {
+        "3": "cee6a5bfd1c7c82dfc25a782e180dad58a0c368fe18d1e64d8f6d2a6f6a013f4",
+        "11": "4b8d62c08271bf569cf84780442cd0764d3c7c646f6251ae2af2897abe354e14",
+        "14": "6ddcafb9fcf71cb6f9444a6e897403233940640c5d9dc2de1fe9447e6375adc6",
+        "18": "5c18857260ead028721d2b91c2aaad4dfce78e8c8da6d8761c600d5fda3d94bd",
+        "24": "c99e893f95caa2ab720811537ee4e839ad35cfd5f412354dc0528fe62d10a2f6"
+      }
     }
   ],
   "defects": [
@@ -319,7 +341,8 @@
         "kind": "phrase",
         "file": "paper/vernier.tex",
         "phrase": "These tests were added post hoc and carry no multiplicity correction."
-      }
+      },
+      "corrected_by": "D179"
     },
     {
       "id": "L17",
@@ -352,7 +375,8 @@
         "kind": "phrase",
         "file": "paper/vernier.tex",
         "phrase": "\\vernierDeffFactoryAboveWorker{} (lowest limit \\vernierDeffFactoryLoMin{})"
-      }
+      },
+      "corrected_by": "D179"
     },
     {
       "id": "L20",
