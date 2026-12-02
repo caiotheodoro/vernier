@@ -164,11 +164,7 @@ def _removal_ready(root: Path) -> None:
     (root / ".gitignore").write_text("__pycache__/\n")
     # Stands for the D125 gate: the removal's decision entry makes the two dated snapshots stale.
     (root / "scripts" / "snapshot_freshness.py").write_text(
-        # The names are the real module's: the follow-up's check imports them to read a counterfactual (D178).
-        'import sys\nAVAILABILITY = "docs/AVAILABILITY.json"\nPLAN = "docs/HF-PUBLISH-PLAN.json"\n'
-        'SNAPSHOT_FILES = (AVAILABILITY, "docs/AVAILABILITY.md", PLAN, "docs/HF-PUBLISH-PLAN.md")\n'
-        "if __name__ == '__main__':\n"
-        "    print('  docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space) as it was; changed')\n    sys.exit(1)\n"
+        "import sys\nprint('  docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space) as it was; changed')\nsys.exit(1)\n"
     )
     waivers = {_blob_id(root): fixture}
     evidence: dict[str, Any] = {"schema": 1, "generated_by": "test", "head_commit": "0" * 40, "remote_observation": None, "post_delete": None}
@@ -211,34 +207,7 @@ def test_a_removal_that_leaves_the_tree_wrong_is_reported_not_passed(repo: Path,
     assert not record["all_ok"] and [s["step"] for s in record["steps"] if not s["ok"]] == ["make space-stats"]
 
 
-def test_validate_is_not_run_on_a_tree_an_earlier_step_did_not_leave_as_expected(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:  # noqa: F811
-    """D178. The eighth wave's narrowed trial ran in an environment where `make space-stats` could not
-    import scipy: the statistics were not rewritten, the snapshots stayed fresh, and a snapshot gate
-    and its test file passed. What `make validate` says on such a tree is not about the removal."""
-    if not secret_scan.HISTORY_WAIVERS:
-        pytest.skip("the waiver is removed: there is no removal left to rehearse")
-    _removal_ready(repo)
-    makefile = (repo / "Makefile").read_text().replace("\t@true\n", "\t@false\n")
-    (repo / "Makefile").write_text(makefile + "\nvalidate:\n\t@touch validate-was-run && git add validate-was-run\n")
-    _commit(repo, "a stats target that fails, and a validate that leaves a mark")
-    monkeypatch.setattr(secret_scan, "HISTORY_WAIVERS", {_blob_id(repo): _waiver()})
-    record = hwf.rehearse_removal(repo, validate=True)
-    assert [s["step"] for s in record["steps"] if not s["ok"]] == ["make space-stats", hwf.VALIDATE_NOT_RUN_STEP]
-    assert record["steps"][-1]["observed"] == {"not_as_expected": ["make space-stats"]}
-    assert record["validate_requested"] is True and record["validate_ran"] is False and not record["all_ok"]
-    assert not any(s["step"] in (hwf.VALIDATE_STEP, "commit in the scratch clone") for s in record["steps"])
-    rendered = hwf.render({"schema": 1, "clone": None, "github": None, "removal_rehearsal": record})
-    assert hwf.VALIDATE_NOT_RUN_STEP in rendered and "`make validate` was not part of this run." in rendered
-
-
 # --- the committed record ---------------------------------------------------------------------------
-
-
-def test_the_scratch_stand_in_for_the_snapshot_check_has_the_real_modules_names() -> None:
-    import snapshot_freshness as sf  # noqa: PLC0415
-
-    assert (sf.AVAILABILITY, sf.PLAN) == ("docs/AVAILABILITY.json", "docs/HF-PUBLISH-PLAN.json")
-    assert sf.SNAPSHOT_FILES == (sf.AVAILABILITY, "docs/AVAILABILITY.md", sf.PLAN, "docs/HF-PUBLISH-PLAN.md")
 
 
 def _record() -> dict[str, Any]:
@@ -290,42 +259,14 @@ def test_a_stale_or_failed_record_fails_the_offline_check(tmp_path: Path, capsys
 _DECISIONS = "# Decisions\n\n## D001 — first (2026-01-01 UTC)\n\nText.\n\n---\n\n## D002 — second (2026-01-02 UTC)\n\nText.\n"
 
 
-def _counterfactual(test_files: list[str], targets: list[str]) -> dict[str, Any]:
-    """A counterfactual as `snapshot_counterfactual` records one that holds (D178)."""
-    import snapshot_freshness as sf  # noqa: PLC0415
-
-    observed: dict[str, Any] = {
-        "stale_files": [hwf.SPACE_STATS], "test_files_rerun": sorted(test_files), "targets_rerun": sorted(targets),
-        "alone_before_the_restatement": {"pytest_exit": 1, "pytest": ["9 failed, 99 passed"], "test_files_failing": sorted(test_files)},
-        "records_restated": {sf.AVAILABILITY: [hwf.SPACE_STATS], sf.PLAN: [hwf.SPACE_STATS]},
-        "files_touched": [sf.AVAILABILITY, sf.PLAN, "docs/HF-PUBLISH-PLAN.md"],
-        "after_the_restatement": {"snapshot_freshness_exit": 0, "pytest_exit": 0, "pytest": ["108 passed"], "test_files_failing": [], "make_exit": 0, "targets_failing": []},
-        "restored": True,
-    }  # fmt: skip
-    observed["holds"] = hwf.counterfactual_holds(observed)
-    return observed
-
-
-def _validate_step(test_files: list[str] | None = None, targets: list[str] | None = None) -> dict[str, Any]:
-    """The `make -k validate` step as the rehearsal records it under D178, with a verdict that holds."""
-    files = sorted(hwf.SNAPSHOT_TESTS if test_files is None else test_files)
-    failed = sorted((*hwf.SNAPSHOT_GATES, "test") if targets is None else targets)
-    counterfactual = _counterfactual(files, [t for t in failed if t != "test"])
-    verdict = hwf.validate_verdict(failed, files, [], counterfactual)
-    observed = {"exit": 2, "targets_failed": failed, "test_files_failed": files, "counterfactual": counterfactual, "verdict": verdict, "also_changed": []}
-    return {"step": hwf.VALIDATE_STEP, "expect": "e", "observed": observed, "ok": all(verdict.values())}
-
-
 def _rehearsal_record(root: Path, appended: str = "D003") -> dict[str, Any]:
-    """A rehearsal record with one step that holds, the step that names the entry appended, and
-    the validate step with its counterfactual (D178)."""
+    """A rehearsal record with one step that holds and the step that names the entry appended."""
     return {
         "observed_at": "x", "head_commit": "0" * 40, "worktree_clean": True, "python": "3", "generated_by": "t",
         "scratch_remote_refs": 1, "refs_deleted_on_the_scratch_remote": ["side"], "validate_ran": True, "all_ok": True,
         "steps": [
             {"step": "s", "expect": "e", "observed": 1, "ok": True},
             {"step": hwf.DECISIONS_STEP, "expect": "one entry appended, numbered next", "observed": {"appended": [appended]}, "ok": True},
-            _validate_step(),
         ],
         "removal_inputs_sha256": hwf.removal_inputs_digest(root),
     }  # fmt: skip

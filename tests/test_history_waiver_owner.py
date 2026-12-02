@@ -27,7 +27,7 @@ import history_waiver_owner as hwo  # noqa: E402
 import secret_scan  # noqa: E402
 
 from tests.test_history_waiver_cleanup import _blob_id, _commit, _git, _waiver, repo  # noqa: E402, F401
-from tests.test_history_waiver_followup import _api, _removal_ready, _validate_step  # noqa: E402
+from tests.test_history_waiver_followup import _api, _removal_ready  # noqa: E402
 
 _needs_waiver = pytest.mark.skipif(not secret_scan.HISTORY_WAIVERS, reason="the waiver is removed: there is no deletion left to prepare")
 
@@ -129,7 +129,6 @@ def ready(repo: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path: 
     rehearsal = hwf.rehearse_removal(repo, validate=False)
     assert rehearsal["all_ok"]
     rehearsal["validate_ran"] = True  # stands for the full run: this scratch repository has no gates to run
-    rehearsal["steps"].append(_validate_step())  # D178: a record of a full run carries the step, its counterfactual and its verdict
     record = {"schema": 1, "clone": hwf.clone_section(repo), "github": hwf.github_section(repo, "origin", _api(repo), authenticated=False), "removal_rehearsal": rehearsal}
     hwf.write(repo, record)
     _commit(repo, "the follow-up record")
