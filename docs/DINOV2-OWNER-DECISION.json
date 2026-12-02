@@ -265,8 +265,8 @@
     },
     "machine": "AMD EPYC 9V74 80-Core Processor",
     "observed_at": "2026-12-01T01:29:40Z",
-    "torch_num_threads": 2,
-    "verdict": "pass"
+    "reextraction_check": "pass",
+    "torch_num_threads": 2
    },
    "46579251759": {
     "confidence": {
@@ -292,8 +292,8 @@
     },
     "machine": "AMD EPYC 9V45 96-Core Processor",
     "observed_at": "2026-12-01T05:08:02Z",
-    "torch_num_threads": 2,
-    "verdict": "pass"
+    "reextraction_check": "pass",
+    "torch_num_threads": 2
    },
    "46605091535": {
     "confidence": {
@@ -319,8 +319,8 @@
     },
     "machine": "AMD EPYC 7763 64-Core Processor",
     "observed_at": "2026-12-01T08:39:26Z",
-    "torch_num_threads": 2,
-    "verdict": "pass"
+    "reextraction_check": "pass",
+    "torch_num_threads": 2
    },
    "46611510692": {
     "confidence": {
@@ -346,8 +346,8 @@
     },
     "machine": "Intel(R) Xeon(R) 6975P-C",
     "observed_at": "2026-12-01T09:11:22Z",
-    "torch_num_threads": 2,
-    "verdict": "pass"
+    "reextraction_check": "pass",
+    "torch_num_threads": 2
    }
   },
   "tolerances": {
@@ -476,31 +476,7 @@
  },
  "options": {
   "affirm-d141": {
-   "closes_the_held_run": false,
-   "compares": "largest per-machine difference over the smallest, refused above HEADROOM_MIN",
-   "edits_the_rule": false,
-   "origin": "D141, as committed; the finding is evaluated by dinov2_observations.check_headroom itself",
-   "owner_steps": [
-    "write the dated entry in docs/DECISIONS.md (`python3 scripts/dinov2_owner_decision.py --template affirm-d141` prints its skeleton), saying which of the two follows from the refusal:",
-    "(a) the run stays held: no file moves, `make check-ci-observations` keeps ending with NOT CLOSED, and the entry says that is the accepted state; or",
-    "(b) the constants are reset so the unchanged comparison holds: HEADROOM_MIN, HEADROOM_MAX and the tolerances in scripts/check_dinov2_reextraction.py to the values under `affirm_and_refit`, then:",
-    "git mv docs/observations/ci-runs-held/46605091535 docs/observations/ci-runs/46605091535",
-    "git rm docs/observations/ci-runs-held/held.json",
-    "tests/test_dinov2_tolerances.py: move the held run's pins from _HELD_PINNED to _PINNED under their new paths, and remove the tests that name a held run",
-    "python3 scripts/dinov2_owner_decision.py --write",
-    "make check-ci-observations",
-    "python3 -m pytest tests/test_dinov2_tolerances.py tests/test_ci_observations.py tests/test_dinov2_owner_decision.py"
-   ],
-   "passes_where_d141_refuses": [],
-   "refused_no_hypothetical_machine_d141_accepts": true,
-   "refuses_in_arrival_order": {
-    "through_run_46551917799": false,
-    "through_run_46579251759": false,
-    "through_run_46605091535": false,
-    "through_run_46611510692": true
-   },
-   "refuses_where_d141_passes": [],
-   "verdicts": {
+   "applied_to": {
     "admitted_only": {
      "comparison": {
       "confidence": {
@@ -604,17 +580,14 @@
      "refuses": false
     }
    },
-   "weaker_than_d141_on_the_committed_evidence": false
-  },
-  "implied-machine-within-tolerance": {
    "closes_the_held_run": false,
-   "compares": "the same largest-over-smallest ratio, refused above tolerance over largest: a machine as far above the largest on file as the largest is above the smallest would exceed the tolerance",
-   "edits_the_rule": true,
-   "origin": "this package: D141's stated reason ('one nobody measured may differ by as much again') in the tolerance's units",
+   "compares": "largest per-machine difference over the smallest, refused above HEADROOM_MIN",
+   "edits_the_rule": false,
+   "origin": "D141, as committed; the finding is evaluated by dinov2_observations.check_headroom itself",
    "owner_steps": [
-    "write the dated entry in docs/DECISIONS.md (`python3 scripts/dinov2_owner_decision.py --template implied-machine-within-tolerance` prints its skeleton)",
-    "scripts/dinov2_observations.py::check_headroom: replace the comparison of machine_spread with HEADROOM_MIN by this option's (scripts/dinov2_owner_decision.py::OPTIONS['implied-machine-within-tolerance'] is the same arithmetic), keeping machine_spread printed by describe()",
-    "tests/test_dinov2_tolerances.py::test_the_headroom_covers_the_spread_between_the_machines_on_file: assert the new comparison",
+    "write the dated entry in docs/DECISIONS.md (`python3 scripts/dinov2_owner_decision.py --template affirm-d141` prints its skeleton), saying which of the two follows from the refusal:",
+    "(a) the run stays held: no file moves, `make check-ci-observations` keeps ending with NOT CLOSED, and the entry says that is the accepted state; or",
+    "(b) the constants are reset so the unchanged comparison holds: HEADROOM_MIN, HEADROOM_MAX and the tolerances in scripts/check_dinov2_reextraction.py to the values under `affirm_and_refit`, then:",
     "git mv docs/observations/ci-runs-held/46605091535 docs/observations/ci-runs/46605091535",
     "git rm docs/observations/ci-runs-held/held.json",
     "tests/test_dinov2_tolerances.py: move the held run's pins from _HELD_PINNED to _PINNED under their new paths, and remove the tests that name a held run",
@@ -631,7 +604,10 @@
     "through_run_46611510692": true
    },
    "refuses_where_d141_passes": [],
-   "verdicts": {
+   "weaker_than_d141_on_the_committed_evidence": false
+  },
+  "implied-machine-within-tolerance": {
+   "applied_to": {
     "admitted_only": {
      "comparison": {
       "confidence": {
@@ -735,16 +711,13 @@
      "refuses": false
     }
    },
-   "weaker_than_d141_on_the_committed_evidence": false
-  },
-  "no-comparison": {
-   "closes_the_held_run": true,
-   "compares": "no comparison between machines; the two band checks alone",
+   "closes_the_held_run": false,
+   "compares": "the same largest-over-smallest ratio, refused above tolerance over largest: a machine as far above the largest on file as the largest is above the smallest would exceed the tolerance",
    "edits_the_rule": true,
-   "origin": "this package: the floor every other option is at least as strict as, listed so that the weakest choice is named",
+   "origin": "this package: D141's stated reason ('one nobody measured may differ by as much again') in the tolerance's units",
    "owner_steps": [
-    "write the dated entry in docs/DECISIONS.md (`python3 scripts/dinov2_owner_decision.py --template no-comparison` prints its skeleton)",
-    "scripts/dinov2_observations.py::check_headroom: replace the comparison of machine_spread with HEADROOM_MIN by this option's (scripts/dinov2_owner_decision.py::OPTIONS['no-comparison'] is the same arithmetic), keeping machine_spread printed by describe()",
+    "write the dated entry in docs/DECISIONS.md (`python3 scripts/dinov2_owner_decision.py --template implied-machine-within-tolerance` prints its skeleton)",
+    "scripts/dinov2_observations.py::check_headroom: replace the comparison of machine_spread with HEADROOM_MIN by this option's (scripts/dinov2_owner_decision.py::OPTIONS['implied-machine-within-tolerance'] is the same arithmetic), keeping machine_spread printed by describe()",
     "tests/test_dinov2_tolerances.py::test_the_headroom_covers_the_spread_between_the_machines_on_file: assert the new comparison",
     "git mv docs/observations/ci-runs-held/46605091535 docs/observations/ci-runs/46605091535",
     "git rm docs/observations/ci-runs-held/held.json",
@@ -753,21 +726,19 @@
     "make check-ci-observations",
     "python3 -m pytest tests/test_dinov2_tolerances.py tests/test_ci_observations.py tests/test_dinov2_owner_decision.py"
    ],
-   "passes_where_d141_refuses": [
-    "everything_committed",
-    "everything_less_run_46551917799",
-    "everything_less_run_46579251759",
-    "through_run_46611510692"
-   ],
+   "passes_where_d141_refuses": [],
    "refused_no_hypothetical_machine_d141_accepts": true,
    "refuses_in_arrival_order": {
     "through_run_46551917799": false,
     "through_run_46579251759": false,
     "through_run_46605091535": false,
-    "through_run_46611510692": false
+    "through_run_46611510692": true
    },
    "refuses_where_d141_passes": [],
-   "verdicts": {
+   "weaker_than_d141_on_the_committed_evidence": false
+  },
+  "no-comparison": {
+   "applied_to": {
     "admitted_only": {
      "comparison": {
       "confidence": null,
@@ -817,16 +788,13 @@
      "refuses": false
     }
    },
-   "weaker_than_d141_on_the_committed_evidence": true
-  },
-  "record-step-cpu-models": {
    "closes_the_held_run": true,
-   "compares": "largest per-machine difference over the second largest, by CPU model string, refused above HEADROOM_MIN",
+   "compares": "no comparison between machines; the two band checks alone",
    "edits_the_rule": true,
-   "origin": "branch hillclimb/w6/vernier-dinov2-green-run-reports, commit d6cf82d; not merged (D157)",
+   "origin": "this package: the floor every other option is at least as strict as, listed so that the weakest choice is named",
    "owner_steps": [
-    "write the dated entry in docs/DECISIONS.md (`python3 scripts/dinov2_owner_decision.py --template record-step-cpu-models` prints its skeleton)",
-    "scripts/dinov2_observations.py::check_headroom: replace the comparison of machine_spread with HEADROOM_MIN by this option's (scripts/dinov2_owner_decision.py::OPTIONS['record-step-cpu-models'] is the same arithmetic), keeping machine_spread printed by describe()",
+    "write the dated entry in docs/DECISIONS.md (`python3 scripts/dinov2_owner_decision.py --template no-comparison` prints its skeleton)",
+    "scripts/dinov2_observations.py::check_headroom: replace the comparison of machine_spread with HEADROOM_MIN by this option's (scripts/dinov2_owner_decision.py::OPTIONS['no-comparison'] is the same arithmetic), keeping machine_spread printed by describe()",
     "tests/test_dinov2_tolerances.py::test_the_headroom_covers_the_spread_between_the_machines_on_file: assert the new comparison",
     "git mv docs/observations/ci-runs-held/46605091535 docs/observations/ci-runs/46605091535",
     "git rm docs/observations/ci-runs-held/held.json",
@@ -849,7 +817,10 @@
     "through_run_46611510692": false
    },
    "refuses_where_d141_passes": [],
-   "verdicts": {
+   "weaker_than_d141_on_the_committed_evidence": true
+  },
+  "record-step-cpu-models": {
+   "applied_to": {
     "admitted_only": {
      "comparison": {
       "confidence": {
@@ -947,16 +918,13 @@
      "refuses": false
     }
    },
-   "weaker_than_d141_on_the_committed_evidence": true
-  },
-  "record-step-distinct-values": {
    "closes_the_held_run": true,
-   "compares": "largest per-machine difference over the next distinct value, refused above HEADROOM_MIN",
+   "compares": "largest per-machine difference over the second largest, by CPU model string, refused above HEADROOM_MIN",
    "edits_the_rule": true,
-   "origin": "branch hillclimb/w7/vernier-dinov2-reports-owner-decision, commit d6179b8; not merged (D161). That branch also adds an equality between reports of one environment and a survey of uncommitted runs; neither is in this tree and neither is evaluated here",
+   "origin": "branch hillclimb/w6/vernier-dinov2-green-run-reports, commit d6cf82d; not merged (D157)",
    "owner_steps": [
-    "write the dated entry in docs/DECISIONS.md (`python3 scripts/dinov2_owner_decision.py --template record-step-distinct-values` prints its skeleton)",
-    "scripts/dinov2_observations.py::check_headroom: replace the comparison of machine_spread with HEADROOM_MIN by this option's (scripts/dinov2_owner_decision.py::OPTIONS['record-step-distinct-values'] is the same arithmetic), keeping machine_spread printed by describe()",
+    "write the dated entry in docs/DECISIONS.md (`python3 scripts/dinov2_owner_decision.py --template record-step-cpu-models` prints its skeleton)",
+    "scripts/dinov2_observations.py::check_headroom: replace the comparison of machine_spread with HEADROOM_MIN by this option's (scripts/dinov2_owner_decision.py::OPTIONS['record-step-cpu-models'] is the same arithmetic), keeping machine_spread printed by describe()",
     "tests/test_dinov2_tolerances.py::test_the_headroom_covers_the_spread_between_the_machines_on_file: assert the new comparison",
     "git mv docs/observations/ci-runs-held/46605091535 docs/observations/ci-runs/46605091535",
     "git rm docs/observations/ci-runs-held/held.json",
@@ -979,7 +947,10 @@
     "through_run_46611510692": false
    },
    "refuses_where_d141_passes": [],
-   "verdicts": {
+   "weaker_than_d141_on_the_committed_evidence": true
+  },
+  "record-step-distinct-values": {
+   "applied_to": {
     "admitted_only": {
      "comparison": {
       "confidence": {
@@ -1077,6 +1048,35 @@
      "refuses": false
     }
    },
+   "closes_the_held_run": true,
+   "compares": "largest per-machine difference over the next distinct value, refused above HEADROOM_MIN",
+   "edits_the_rule": true,
+   "origin": "branch hillclimb/w7/vernier-dinov2-reports-owner-decision, commit d6179b8; not merged (D161). That branch also adds an equality between reports of one environment and a survey of uncommitted runs; neither is in this tree and neither is evaluated here",
+   "owner_steps": [
+    "write the dated entry in docs/DECISIONS.md (`python3 scripts/dinov2_owner_decision.py --template record-step-distinct-values` prints its skeleton)",
+    "scripts/dinov2_observations.py::check_headroom: replace the comparison of machine_spread with HEADROOM_MIN by this option's (scripts/dinov2_owner_decision.py::OPTIONS['record-step-distinct-values'] is the same arithmetic), keeping machine_spread printed by describe()",
+    "tests/test_dinov2_tolerances.py::test_the_headroom_covers_the_spread_between_the_machines_on_file: assert the new comparison",
+    "git mv docs/observations/ci-runs-held/46605091535 docs/observations/ci-runs/46605091535",
+    "git rm docs/observations/ci-runs-held/held.json",
+    "tests/test_dinov2_tolerances.py: move the held run's pins from _HELD_PINNED to _PINNED under their new paths, and remove the tests that name a held run",
+    "python3 scripts/dinov2_owner_decision.py --write",
+    "make check-ci-observations",
+    "python3 -m pytest tests/test_dinov2_tolerances.py tests/test_ci_observations.py tests/test_dinov2_owner_decision.py"
+   ],
+   "passes_where_d141_refuses": [
+    "everything_committed",
+    "everything_less_run_46551917799",
+    "everything_less_run_46579251759",
+    "through_run_46611510692"
+   ],
+   "refused_no_hypothetical_machine_d141_accepts": true,
+   "refuses_in_arrival_order": {
+    "through_run_46551917799": false,
+    "through_run_46579251759": false,
+    "through_run_46605091535": false,
+    "through_run_46611510692": false
+   },
+   "refuses_where_d141_passes": [],
    "weaker_than_d141_on_the_committed_evidence": true
   }
  },

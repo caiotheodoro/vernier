@@ -70,13 +70,13 @@ def test_its_reading_of_d141_is_the_rules_own(record: dict[str, Any]) -> None:
         assert pkg.findings_under(pkg.D141_OPTION, _REPO, observed) == obs.check_tolerances(_REPO, observed)
     d141 = record["options"][pkg.D141_OPTION]
     assert d141["edits_the_rule"] is False
-    assert d141["verdicts"]["admitted_only"]["findings"] == obs.check_tolerances(_REPO, admitted)
-    assert d141["verdicts"]["everything_committed"]["findings"] == obs.check_tolerances(_REPO, everything)
+    assert d141["applied_to"]["admitted_only"]["findings"] == obs.check_tolerances(_REPO, admitted)
+    assert d141["applied_to"]["everything_committed"]["findings"] == obs.check_tolerances(_REPO, everything)
 
 
 def test_it_agrees_with_the_record_committed_beside_the_held_run(record: dict[str, Any]) -> None:
     held = json.loads((_REPO / obs.HELD_DIR / obs.HELD_RECORD).read_text())
-    d141 = record["options"][pkg.D141_OPTION]["verdicts"]
+    d141 = record["options"][pkg.D141_OPTION]["applied_to"]
     assert d141["admitted_only"]["findings"] == held["admitted_only"]["findings"]
     assert d141["everything_committed"]["findings"] == held["with_held_admitted"]["findings"]
     for run, entry in held["leave_one_run_out"].items():
@@ -151,7 +151,7 @@ def test_what_d171_reads_from_the_record_is_in_the_record(record: dict[str, Any]
     assert not any(e["flags_equal_the_freezing_machines"] for run, e in runs.items() if run not in held)
     for run in runs:  # the refusal needs both new runs: leaving out either of two clears it
         assert record["d141_refuses"][f"everything_less_run_{run}"] == (run not in ("46605091535", "46611510692"))
-    assert record["options"]["implied-machine-within-tolerance"]["verdicts"]["everything_committed"]["refuses"] is True
+    assert record["options"]["implied-machine-within-tolerance"]["applied_to"]["everything_committed"]["refuses"] is True
     reference = record["reference"]["had_this_machine_frozen_the_features"]
     held_machines = {runs[run]["machine"] for run in held}
     for machine, entry in reference.items():
@@ -178,7 +178,7 @@ def test_the_owners_step_rehearsed_is_refused_by_the_unchanged_gate_for_one_reas
     findings = after["unchanged_gate"]["findings"]
     assert len(findings) == 1 and findings[0].endswith(obs.REOPEN)
     for option, entry in record["options"].items():
-        assert after["options"][option]["refuses"] == entry["verdicts"]["everything_committed"]["refuses"], option
+        assert after["options"][option]["refuses"] == entry["applied_to"]["everything_committed"]["refuses"], option
 
 
 def test_the_package_changed_nothing_it_describes() -> None:

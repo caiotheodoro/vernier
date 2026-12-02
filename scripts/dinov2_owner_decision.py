@@ -242,7 +242,7 @@ def _evidence(root: Path) -> dict[str, Any]:
             "filed_under": base,
             "observed_at": report.get("observed_at"),
             "machine": obs._machine(report),
-            "verdict": report.get("verdict"),
+            "reextraction_check": report.get("verdict"),
             "flags_of_interest": _flags(report),
             "flags_equal_the_freezing_machines": _flags(report) == freeze_flags,
             "torch_num_threads": (report.get("environment") or {}).get("torch_num_threads"),
@@ -517,7 +517,7 @@ def build(root: Path) -> dict[str, Any]:
             "compares": compares,
             "origin": origin,
             "edits_the_rule": edits_rule,
-            "verdicts": verdicts,
+            "applied_to": verdicts,
             "refuses_in_arrival_order": order,
             "passes_where_d141_refuses": sorted(label for label, r in refuses.items() if d141[label] and not r),
             "refuses_where_d141_passes": sorted(label for label, r in refuses.items() if not d141[label] and r),
@@ -644,15 +644,15 @@ def render_markdown(record: dict[str, Any]) -> str:
     for option, o in record["options"].items():
         stricter = bool(o["refuses_where_d141_passes"]) or not o["refused_no_hypothetical_machine_d141_accepts"]
         lines.append(
-            f"| `{option}` | {'yes' if o['edits_the_rule'] else 'no'} | {'yes' if o['verdicts']['admitted_only']['refuses'] else 'no'} | "
-            f"{'yes' if o['verdicts']['everything_committed']['refuses'] else 'no'} | {'yes' if o['weaker_than_d141_on_the_committed_evidence'] else 'no'} | "
+            f"| `{option}` | {'yes' if o['edits_the_rule'] else 'no'} | {'yes' if o['applied_to']['admitted_only']['refuses'] else 'no'} | "
+            f"{'yes' if o['applied_to']['everything_committed']['refuses'] else 'no'} | {'yes' if o['weaker_than_d141_on_the_committed_evidence'] else 'no'} | "
             f"{'yes' if stricter else 'no'} | {'yes' if o['closes_the_held_run'] else 'no'} |"
         )
     lines.append("")
     for option, o in record["options"].items():
         lines += [f"### `{option}`", "", f"Compares: {o['compares']}.", "", f"Origin: {o['origin']}.", ""]
         for kind in COMPARED_KINDS:
-            c = o["verdicts"]["everything_committed"]["comparison"][kind]
+            c = o["applied_to"]["everything_committed"]["comparison"][kind]
             if c is not None:
                 lines.append(f"- {kind}, everything committed: {_g(c['statistic'])} against {_g(c['refused_above'])}: {'refuses' if c['refuses'] else 'passes'}.")
         order = ", ".join(f"{label.removeprefix('through_run_')} {'refuses' if r else 'passes'}" for label, r in o["refuses_in_arrival_order"].items())
