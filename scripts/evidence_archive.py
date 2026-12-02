@@ -27,6 +27,7 @@ archive holds the second kind so that it cannot be mistaken for the first:
     python3 scripts/evidence_archive.py close-wave --wave <n> --reports-dir <dir>   # network, read-only
     python3 scripts/evidence_archive.py status [--write]   # offline: the block in docs/HANDOFF.md
     python3 scripts/evidence_archive.py pending      # offline: what a wave's archival still lacks
+    python3 scripts/evidence_archive.py add-cited --file <path> --cited-by <report> [--cited-as <words>]   # offline
     python3 scripts/evidence_archive.py --render
     python3 scripts/evidence_archive.py --check      # make check-evidence-archive, in make validate
 
@@ -114,6 +115,47 @@ The words that mark a status line as unfinished now include `in_progress` (GitHu
 spelling, which the seventh integration report used and the pattern missed), "unobserved" and
 "read to completion".
 
+Two additions of the wave-9 archive lane (no entry of `docs/DECISIONS.md` yet: an entry there
+makes the post-delete rehearsal stale, D156, so the integration that merges this writes it).
+
+**Files a report cites.** A report says "rc 0, 2188 passed" and points at a log in its
+author's work directory, which is on one machine and is deleted with it. `add-cited` copies
+such a file byte for byte and files it under the report that cites it:
+
+    python3 scripts/evidence_archive.py add-cited --file <path> --cited-by <report> [--cited-as <words>]
+
+`--cited-as` is the report's own spelling of the file, part of one line of it; by default the
+file's name. Rule 10 below holds it. What this does and does not show: the object is what the
+file held when it was archived, which is after the report was written, and nothing proves the
+author read those bytes. It is the file found under the name the report gives, on the machine
+that wrote the report, and the manifest dates the copy. Size is capped (`CITED_MAX_BYTES`):
+the archive is for the lines a claim rests on, not for bulk.
+
+10. **A cited file is named by the report it is filed under.** Its `cited_by` is one archived
+    report; its `cited_as` is, character for character, part of one line of that report, and
+    either ends with the file's own name or names a directory (ends with `/`) the file was
+    in; it was archived at a commit that descends from the one the report is about.
+
+**An integration cannot close on an unarchived predecessor.** Until now the gate only made
+the handoff *say* the archive was behind (rule 9); wave 8 was integrated, verified and built
+on by thirty workers with its reports in no commit, and the gate was green throughout. Rule 11
+makes that a failure, with a lag of exactly one wave, which is the least the order of events
+allows: the verifier's report on wave N is written after wave N's integration closes, so wave
+N cannot hold its own.
+
+11. **The tree of wave N's integration holds the closed record of every wave before it.**
+    N is derived, not passed: the largest n for which `hillclimb/w<n>-integrated-vernier` is
+    a branch `docs/CI-RUNS.json` records runs of (the record an integration retakes when it
+    closes, D140), or is the branch checked out, or is the branch a workflow run is for
+    (`GITHUB_HEAD_REF`, `GITHUB_REF_NAME`). Every wave from `FIRST_COMPLETE_WAVE` to N - 1
+    must be closed in the sense of `wave_closure`. The first is 5: wave 4's integration report
+    was never archived (D151 began with the fifth) and the index says so. A worker branch of
+    wave N + 1 is not itself held to wave N: it is held when its tree records the closing of
+    N + 1. So the one command that cannot be forgotten is `make evidence-archive-close
+    WAVE=<N-1> REPORTS=<dir>` before wave N's integrated branch passes `make validate`.
+    What it does not do: it cannot tell that an integration happened on a branch with another
+    name and no retake of the run record; rule 9's handoff sentence is all that covers that.
+
 What it does not hold. That a report is right: it is evidence of what was reported, and the
 index says which later observation settles each thing a report left open. That GitHub still
 has the runs: an observation is dated. That a log excerpt is the whole log: it is the lines
@@ -148,6 +190,12 @@ RUN_SCHEMA = "vernier.evidence_archive.ci_run.v1"
 ROLES = ("integration-report", "independent-verifier-report")
 REPORT = "report"
 RUN = "ci-run-observation"
+CITED = "cited-file"
+CITED_MAX_BYTES = 256 * 1024
+CITED_SUFFIXES = (".log", ".txt", ".json", ".md")
+CITED_WRITTEN = "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+# Rule 11. The first wave whose two reports the archive was given (D151 began with the fifth integration).
+FIRST_COMPLETE_WAVE = 5
 REPO = "caiotheodoro/vernier"
 API = "https://api.github.com"
 _UA = "vernier-evidence-archive (read-only)"
@@ -174,6 +222,7 @@ FOREIGN = "of another history"
 # make's error line, a byte-gate refusal.
 DEFAULT_LOG_LINES = r"(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)"
 PROJECT = "vernier"
+_INTEGRATED_BRANCH = re.compile(rf"hillclimb/w(\d+)-integrated-{PROJECT}")
 SETTLED_BY_RUN = "run"
 SETTLED_BY_LOG_LINE = "log-line"
 SETTLED_BY_REPORT = "report"
@@ -312,6 +361,132 @@ def add_report(root: Path, source: Path, *, role: str, wave: int, branch: str, c
     )
     _write_manifest(root, manifest)
     return rel
+
+
+def add_cited(root: Path, source: Path, *, cited_by: str, cited_as: str | None, now: str | None = None) -> str:
+    """Archive one file a report cites, byte for byte, filed under that report. Offline."""
+    why_not = history_available(root)
+    if why_not:
+        raise SystemExit(f"evidence-archive: cannot archive here: {why_not}")
+    if not source.is_file():
+        raise SystemExit(f"evidence-archive: not a file: {source}")
+    manifest = load_manifest(root)
+    report = _resolve(manifest, cited_by, REPORT)
+    data = source.read_bytes()
+    if len(data) > CITED_MAX_BYTES:
+        raise SystemExit(f"evidence-archive: {source.name} is {len(data)} bytes; a cited file is at most {CITED_MAX_BYTES}")
+    if source.suffix not in CITED_SUFFIXES:
+        raise SystemExit(f"evidence-archive: a cited file ends in one of {', '.join(CITED_SUFFIXES)}")
+    data.decode("utf-8")  # text only; anything else is refused here
+    words = cited_as if cited_as is not None else source.name
+    entry = {
+        "sha256": sha256(data),
+        "bytes": len(data),
+        "kind": CITED,
+        "title": f"{source.name}, cited by the {report['title']}",
+        "cited_by": report["object"],
+        "cited_as": words,
+        "source": {"file_name": source.name, "written": CITED_WRITTEN},
+        "archived": {"at_commit": _git(root, "rev-parse", "HEAD").stdout.decode().strip(), "utc": now or datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")},
+    }
+    entry["object"] = f"{OBJECTS}/{entry['sha256']}{source.suffix}"
+    if any(e["sha256"] == entry["sha256"] for e in manifest["objects"]):
+        raise SystemExit(f"evidence-archive: these bytes are already archived as {entry['object']}")
+    refused = _cited_entry_errors(root, {report["object"]: report}, entry, head=str(entry["archived"]["at_commit"]))
+    if refused:
+        raise SystemExit("evidence-archive: " + "; ".join(refused))
+    _store(root, data, source.suffix)
+    manifest["objects"].append(entry)
+    _write_manifest(root, manifest)
+    return str(entry["object"])
+
+
+def _cited_entry_errors(root: Path, reports: dict[str, dict[str, Any]], entry: dict[str, Any], *, head: str | None) -> list[str]:
+    """Rule 10, for one entry. `reports` is object path -> manifest entry of every archived report."""
+    rel = str(entry.get("object"))
+    report = reports.get(str(entry.get("cited_by")))
+    if report is None:
+        return [f"{rel}: a cited file is filed under one archived report, and {entry.get('cited_by')!r} is not one"]
+    errors = []
+    words = str(entry.get("cited_as"))
+    name = str(entry.get("source", {}).get("file_name"))
+    text = (root / report["object"]).read_text() if (root / report["object"]).is_file() else ""
+    if _quoted_line(text, words) is None:
+        errors.append(f"{rel}: the {report['title']} does not have the words {words!r} on one line: it does not cite this file under that name")
+    if not name or "/" in name or not (words.endswith("/") or words.endswith(name)):
+        errors.append(f"{rel}: the words it is cited as, {words!r}, neither end with the file's name ({name!r}) nor name a directory")
+    if entry.get("source", {}).get("written") != CITED_WRITTEN or Path(rel).suffix not in CITED_SUFFIXES or int(entry.get("bytes") or 0) > CITED_MAX_BYTES:
+        errors.append(f"{rel}: not a cited file as `add-cited` writes one (the provenance sentence, the suffix or the size)")
+    at = str(entry.get("archived", {}).get("at_commit"))
+    about = str(report.get("describes", {}).get("commit"))
+    if not _FULL_COMMIT.fullmatch(at):
+        errors.append(f"{rel}: the manifest does not give the commit it was archived at as a full id")
+    elif head is not None:
+        if not _is_commit(root, at) or not _is_ancestor(root, at, head):
+            errors.append(f"{rel}: HEAD does not descend from the commit it was archived at, {at[:12]}")
+        elif _is_commit(root, about) and not _is_ancestor(root, about, at):
+            errors.append(f"{rel}: archived at {at[:12]}, which does not descend from the commit its report is about, {about[:12]}")
+    return errors
+
+
+def cited_errors(root: Path, manifest: dict[str, Any], *, head: str | None) -> list[str]:
+    """Rule 10."""
+    reports = {e["object"]: e for e in manifest["objects"] if e.get("kind") == REPORT}
+    return [error for entry in manifest["objects"] if entry.get("kind") == CITED for error in _cited_entry_errors(root, reports, entry, head=head)]
+
+
+# --- rule 11: which integration this tree is of, and what it must therefore hold -------------
+
+
+def _branch_names(root: Path, env: dict[str, str] | None = None) -> list[tuple[str, str]]:
+    """(branch, where the name was read) for every place this tree or this process names a branch it is of."""
+    names: list[tuple[str, str]] = []
+    path = root / CI_RUNS
+    if path.is_file():
+        snapshot = json.loads(path.read_text())
+        names += [(str(branch), f"{CI_RUNS} records its runs") for branch in snapshot.get("branches", {})]
+        contained = snapshot.get("remote_heads", {}).get("contained_in", {}).get("branch")
+        if contained:
+            names.append((str(contained), f"{CI_RUNS} was taken on it"))
+    env = dict(os.environ) if env is None else env
+    for variable in ("GITHUB_HEAD_REF", "GITHUB_REF_NAME"):
+        if env.get(variable):
+            names.append((env[variable], f"${variable}"))
+    if history_available(root) is None:
+        checked_out = _git(root, "rev-parse", "--abbrev-ref", "HEAD")
+        if checked_out.returncode == 0 and checked_out.stdout.decode().strip() not in ("", "HEAD"):
+            names.append((checked_out.stdout.decode().strip(), "the branch checked out"))
+    return names
+
+
+def integration_wave(root: Path, env: dict[str, str] | None = None) -> tuple[int | None, str]:
+    """(N, how it was read): the newest wave whose integrated branch this tree is of or records the closing of."""
+    found = [(int(match.group(1)), where) for branch, where in _branch_names(root, env) if (match := _INTEGRATED_BRANCH.fullmatch(branch))]
+    if not found:
+        return None, "no integrated branch is named by the run record, the workflow or the checkout"
+    wave = max(n for n, _ in found)
+    return wave, "; ".join(sorted({where for n, where in found if n == wave}))
+
+
+def lag_errors(root: Path, manifest: dict[str, Any], env: dict[str, str] | None = None) -> tuple[list[str], list[str]]:
+    """Rule 11: (findings, notes)."""
+    wave, where = integration_wave(root, env)
+    if wave is None:
+        return [], [f"rule 11 had nothing to hold: {where}"]
+    closures = {int(c["wave"]): c for c in wave_closure(root, manifest)}
+    required = list(range(FIRST_COMPLETE_WAVE, wave))
+    findings = []
+    for earlier in required:
+        closure = closures.get(earlier)
+        if closure is None or closure["state"] != CLOSED:
+            why = "no report of it is in the archive" if closure is None else str(closure["state"])
+            findings.append(
+                f"this tree is of the integration of wave {wave} (hillclimb/w{wave}-integrated-{PROJECT}: {where}) and the record of wave {earlier} is not closed "
+                f"in {ARCHIVE}/ ({why}). An integration does not close on an unarchived predecessor: "
+                f"`make evidence-archive-close WAVE={earlier} REPORTS=<dir holding {PROJECT}-integration.md and {PROJECT}-verifier.md>` (network, read-only)"
+            )
+    held = f"waves {required[0]} to {required[-1]} are closed in the archive" if required else f"no wave from {FIRST_COMPLETE_WAVE} on precedes it"
+    return findings, ([] if findings else [f"the newest integration this tree is of is wave {wave} ({where}); {held}"])
 
 
 # --- observe-run (network, read-only) --------------------------------------------------------
@@ -1016,6 +1191,28 @@ def render(root: Path, manifest: dict[str, Any]) -> str:
             f"written {entry['source']['written']}. It names {len(named)} workflow run(s); {len(named) - len(missing)} have an observation below"
             + (f"; **none is held for {', '.join(missing)}**." if missing else ".")
         )
+    cited = [e for e in manifest["objects"] if e["kind"] == CITED]
+    if cited:
+        by_object = {e["object"]: e for e in reports}
+        lines += [
+            "",
+            "## Files a report cites, as found on the machine that wrote it",
+            "",
+            "Each was copied byte for byte from the work directory of the report's author, under the name the",
+            "report gives it, when it was archived: after the report was written. The object is what the file held",
+            "then. That the author read these bytes is not shown; that the report has the words in the second",
+            "column on one line is held by the gate.",
+            "",
+            "| Cited by | As (the report's words) | Line | File name | Object | Bytes | Archived (UTC) |",
+            "|---|---|---|---|---|---|---|",
+        ]
+        for entry in sorted(cited, key=lambda e: (str(e.get("cited_by")), str(e.get("cited_as")), e["source"]["file_name"], e["sha256"])):
+            report = by_object.get(str(entry.get("cited_by")))
+            text = (root / report["object"]).read_text() if report and (root / report["object"]).is_file() else ""
+            lines.append(
+                f"| {report['title'] + ' ' + _short(report['object']) if report else '**no such report**'} | `{entry.get('cited_as')}` | {_quoted_line(text, str(entry.get('cited_as')))} "
+                f"| `{entry['source']['file_name']}` | {_short(entry['object'])} | {entry['bytes']} | {entry['archived']['utc']} |"
+            )
     lines += [
         "",
         "## Runs, as GitHub reported them once finished",
@@ -1139,7 +1336,7 @@ def check(root: Path) -> tuple[list[str], list[str]]:
         data = path.read_bytes()
         if entry.get("sha256") != sha256(data) or entry.get("bytes") != len(data) or not entry["object"].startswith(f"{OBJECTS}/{entry.get('sha256')}"):
             findings.append(f"{entry['object']}: the manifest's digest, size or path is not the file's")
-        if entry.get("kind") not in (REPORT, RUN):
+        if entry.get("kind") not in (REPORT, RUN, CITED):
             findings.append(f"{entry['object']}: kind {entry.get('kind')!r} is not one this archive holds")
 
     why_not = history_available(root)
@@ -1235,6 +1432,12 @@ def check(root: Path) -> tuple[list[str], list[str]]:
     status_findings, status_notes = status_errors(root, manifest)
     findings += status_findings
     notes += status_notes
+    # 10. a cited file is named by the report it is filed under.
+    findings += cited_errors(root, manifest, head=head)
+    # 11. the tree of an integration holds the closed record of every wave before it.
+    lag_findings, lag_notes = lag_errors(root, manifest)
+    findings += lag_findings
+    notes += lag_notes
     for wave, role in waves_without_a_role(manifest):
         notes.append(f"wave {wave} has no {role.replace('-', ' ')} in the archive")
     for closure in wave_closure(root, manifest):
@@ -1244,7 +1447,8 @@ def check(root: Path) -> tuple[list[str], list[str]]:
         f"{sum(len(runs) for _, runs in unnamed_runs_on_commit(root, manifest))} observed run(s) on a report's commit are not named by it; "
         f"{len(manifest.get('settlements') or [])} settlement(s)"
     )
-    notes.append(f"{len(entries)} object(s): {len(reports)} report(s), {len(observations)} run observation(s)")
+    cited = sum(1 for e in entries if e.get("kind") == CITED)
+    notes.append(f"{len(entries)} object(s): {len(reports)} report(s), {len(observations)} run observation(s)" + (f", {cited} cited file(s)" if cited else ""))
     return findings, notes
 
 
@@ -1261,6 +1465,10 @@ def main(argv: list[str] | None = None) -> int:
     add.add_argument("--describes-branch", required=True)
     add.add_argument("--describes-commit", required=True)
     add.add_argument("--title")
+    cite = commands.add_parser("add-cited", help="offline: archive one file a report cites, byte for byte, filed under that report")
+    cite.add_argument("--file", type=Path, required=True)
+    cite.add_argument("--cited-by", required=True, help="the report: object path or digest prefix")
+    cite.add_argument("--cited-as", help="the report's words for the file, part of one line of it; default: the file's name")
     observe = commands.add_parser("observe-run", help="NETWORK, read-only: archive what GitHub says of one finished run")
     observe.add_argument("run_id", type=int)
     observe.add_argument("--log-lines", help="regex; keep the matching lines of each failed job's log (needs GITHUB_TOKEN)")
@@ -1346,6 +1554,10 @@ def main(argv: list[str] | None = None) -> int:
             print("evidence-archive: nothing pending: every named run has an observation and every archived wave has both reports.")
         return 1 if any(line.startswith("run ") for line in lines) else 0
 
+    if args.command == "add-cited":
+        rel = add_cited(root, args.file, cited_by=args.cited_by, cited_as=args.cited_as)
+        print(f"evidence-archive: archived {args.file.name} as {rel}")
+        return 0
     if args.command == "add":
         rel = add_report(root, args.file, role=args.role, wave=args.wave, branch=args.describes_branch, commit=args.describes_commit, title=args.title)
         print(f"evidence-archive: archived {args.file.name} as {rel}")

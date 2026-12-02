@@ -52,6 +52,13 @@ def _api_run(run_id: int, sha: str, *, status: str = "completed", conclusion: st
     return {"schema": ea.RUN_SCHEMA, "repository": ea.REPO, "retrieved_utc": "2026-01-01T00:00:00Z", **ea.trim_run(run, jobs, artifacts), "log_excerpts": []}
 
 
+@pytest.fixture(autouse=True)
+def _no_branch_from_the_workflow(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Rule 11 reads the branch a workflow run is for. The small repositories below are of no integration; the tests of rule 11 pass `env`."""
+    monkeypatch.delenv("GITHUB_HEAD_REF", raising=False)
+    monkeypatch.delenv("GITHUB_REF_NAME", raising=False)
+
+
 @pytest.fixture
 def repo(tmp_path: Path) -> tuple[Path, str, str]:
     """A repository with one archived report about its first commit, naming two runs, both observed."""
@@ -757,9 +764,15 @@ def test_the_seventh_wave_is_closed_and_its_integration_report_s_stale_status_is
     # the handoff's block is the derived one, and names that run with the conclusion the object holds
     findings, notes = ea.status_errors(_REPO, manifest)
     assert findings == []
+    # (it named wave 7's run while wave 7 was the newest wave held; it names the newest wave's, whichever that is)
+    newest = ea.wave_closure(_REPO, manifest)[-1]
+    assert newest["wave"] >= 8
     if any("the handoff says where the archive stands" in n for n in notes):
         block = ea._split_handoff((_REPO / ea.HANDOFF).read_text())
-        assert block is not None and f"{on_head[0]} completed / {observations[on_head[0]][1]['run']['conclusion']}" in block[1]
+        assert block is not None and f"wave {newest['wave']}:" in block[1] and ea._runs_phrase(newest["runs_on_commit"]) in block[1]
+    # and wave 7's run, with the conclusion the object holds, is still in the index's row for the wave
+    row = next(line for line in (_REPO / ea.INDEX).read_text().splitlines() if line.startswith(f"| 7 | `{commit[:12]}` |"))
+    assert f"{on_head[0]} completed / {observations[on_head[0]][1]['run']['conclusion']}" in row and row.endswith("| closed |")
 
 
 def test_makefile_wires_the_closure_commands() -> None:
@@ -771,3 +784,238 @@ def test_makefile_wires_the_closure_commands() -> None:
     assert "$(BRANCH)" not in close and "--describes-branch $(ABOUT_BRANCH)" in close and "--describes-commit $(ABOUT_COMMIT)" in close
     phony = next(line for line in makefile.splitlines() if "check-evidence-archive evidence-archive-index" in line)
     assert " evidence-archive-close evidence-archive-status " in phony
+
+
+# --- rule 10: a file a report cites ----------------------------------------------------------
+
+
+def _log(tmp_path: Path, name: str = "validate.log", text: str = "pytest: 3 passed\nRC=0\n") -> Path:
+    path = tmp_path / "scratch" / name
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(text)
+    return path
+
+
+def _citing_report(root: Path, tmp_path: Path, sha: str) -> str:
+    return _second_report(root, tmp_path, sha, f"about {sha[:12]}\nFull run: rc 0 (`.git/scratch/validate.log`). The failed record is kept at `.git/scratch/failed/`.\n")
+
+
+def test_a_cited_file_is_archived_under_the_words_the_report_gives_it(repo: tuple[Path, str, str], tmp_path: Path) -> None:
+    root, sha, _ = repo
+    report = _citing_report(root, tmp_path, sha)
+    log = _log(tmp_path)
+    rel = ea.add_cited(root, log, cited_by=report, cited_as=".git/scratch/validate.log", now="2026-01-02T00:00:00Z")
+    assert rel == f"{ea.OBJECTS}/{ea.sha256(log.read_bytes())}.log" and (root / rel).read_bytes() == log.read_bytes()
+    entry = next(e for e in _manifest(root)["objects"] if e["kind"] == ea.CITED)
+    assert entry["cited_by"] == report and entry["cited_as"] == ".git/scratch/validate.log" and entry["source"]["file_name"] == "validate.log"
+    assert _findings(root) == []
+    index = (root / ea.INDEX).read_text()
+    assert "## Files a report cites, as found on the machine that wrote it" in index
+    assert "| `.git/scratch/validate.log` | 2 | `validate.log` |" in index
+    assert "That the author read these bytes is not shown" in index
+    # a directory the report names holds a file under its own name
+    inside = _log(tmp_path, "journal.json", "{}\n")
+    ea.add_cited(root, inside, cited_by=report, cited_as=".git/scratch/failed/", now="2026-01-02T00:00:00Z")
+    assert _findings(root) == []
+    assert any("2 cited file(s)" in note for note in ea.check(root)[1])
+
+
+def test_add_cited_refuses_a_file_the_report_does_not_name_and_one_that_is_not_small_text(repo: tuple[Path, str, str], tmp_path: Path) -> None:
+    root, sha, rel = repo
+    report = _citing_report(root, tmp_path, sha)
+    before = (root / ea.MANIFEST).read_text()
+    with pytest.raises(SystemExit, match="does not cite this file under that name"):
+        ea.add_cited(root, _log(tmp_path, "other.log"), cited_by=report, cited_as=None)
+    with pytest.raises(SystemExit, match="neither end with the file's name"):
+        ea.add_cited(root, _log(tmp_path, "other.log"), cited_by=report, cited_as=".git/scratch/validate.log")
+    with pytest.raises(SystemExit, match="does not cite this file under that name"):  # the fixture's report does not name it
+        ea.add_cited(root, _log(tmp_path), cited_by=rel, cited_as=None)
+    with pytest.raises(SystemExit, match="a cited file is at most"):
+        ea.add_cited(root, _log(tmp_path, text="x" * (ea.CITED_MAX_BYTES + 1)), cited_by=report, cited_as=None)
+    with pytest.raises(SystemExit, match="ends in one of"):
+        ea.add_cited(root, _log(tmp_path, "validate.bin"), cited_by=report, cited_as=None)
+    binary = tmp_path / "scratch" / "validate.log"
+    binary.write_bytes(b"\xff\xfe\x00")
+    with pytest.raises(UnicodeDecodeError):
+        ea.add_cited(root, binary, cited_by=report, cited_as=None)
+    run = next(e for e in _manifest(root)["objects"] if e["kind"] == ea.RUN)
+    with pytest.raises(SystemExit, match="names 0 object"):
+        ea.add_cited(root, _log(tmp_path), cited_by=run["object"], cited_as=None)
+    assert (root / ea.MANIFEST).read_text() == before
+    assert _findings(root) == []  # nothing was stored on any refusal
+
+
+def test_the_gate_refuses_a_cited_file_refiled_reworded_or_edited(repo: tuple[Path, str, str], tmp_path: Path) -> None:
+    root, sha, first = repo
+    report = _citing_report(root, tmp_path, sha)
+    rel = ea.add_cited(root, _log(tmp_path), cited_by=report, cited_as=None, now="2026-01-02T00:00:00Z")
+    _git(root, "add", "-A")
+    _git(root, "commit", "-q", "-m", "cited")
+    assert _findings(root) == []
+
+    def with_entry(**changes: Any) -> list[str]:
+        manifest = _manifest(root)
+        entry = next(e for e in manifest["objects"] if e["kind"] == ea.CITED)
+        entry.update(changes)
+        _rewrite(root, manifest)
+        return _findings(root)
+
+    original = _manifest(root)
+    assert any("does not cite this file under that name" in f for f in with_entry(cited_by=first))  # a report that does not name it
+    assert any("is not one" in f for f in with_entry(cited_by=rel))  # not a report
+    assert any("does not cite this file under that name" in f for f in with_entry(cited_by=report, cited_as="the full run's log"))
+    assert any("neither end with the file's name" in f for f in with_entry(cited_as="Full run: rc 0"))  # words of the report, not a name
+    assert any("not a cited file as `add-cited` writes one" in f for f in with_entry(cited_as="validate.log", source={"file_name": "validate.log", "written": "by the verifier, who read it"}))
+    assert any("archived at as a full id" in f for f in with_entry(source=dict(next(e for e in original["objects"] if e["kind"] == ea.CITED)["source"]), archived={"at_commit": sha[:12], "utc": "x"}))
+    _rewrite(root, original)
+    assert _findings(root) == []
+    (root / rel).write_text("pytest: 3 passed\nRC=0\nand a line added later\n")
+    assert any("is not named by the SHA-256 of its bytes" in f for f in _findings(root))
+
+
+# --- rule 11: an integration does not close on an unarchived predecessor ---------------------
+
+
+def _closed_wave(root: Path, tmp_path: Path, wave: int, run_id: int) -> str:
+    """Commit, then archive both reports of `wave` about that commit, naming one finished run on it."""
+    sha = _commit(root, f"w{wave}")
+    for role in ea.ROLES:
+        _second_report(root, tmp_path, sha, f"{role} of wave {wave} about {sha[:12]}; run {run_id} succeeded\n", role=role, wave=wave)
+    ea.file_observation(root, _api_run(run_id, sha), for_object=None)
+    _git(root, "add", "-A")
+    _git(root, "commit", "-q", "-m", f"archive w{wave}")
+    return sha
+
+
+def _record_runs_of(root: Path, *branches: str) -> None:
+    (root / "docs").mkdir(exist_ok=True)
+    (root / ea.CI_RUNS).write_text(json.dumps({"branches": {branch: {"runs": []} for branch in branches}, "remote_heads": {"heads": []}}))
+
+
+def test_which_integration_a_tree_is_of_is_read_from_the_run_record_the_workflow_and_the_checkout(repo: tuple[Path, str, str]) -> None:
+    root, _, _ = repo
+    assert ea.integration_wave(root, env={})[0] is None
+    assert ea.lag_errors(root, _manifest(root), env={})[0] == []
+    _record_runs_of(root, "main", "hillclimb/w6-integrated-vernier", "hillclimb/w7/vernier-some-lane", "hillclimb/w5-integrated-vernier")
+    wave, where = ea.integration_wave(root, env={})
+    assert wave == 6 and ea.CI_RUNS in where  # a worker branch of wave 7 is not an integration of it
+    assert ea.integration_wave(root, env={"GITHUB_REF_NAME": "hillclimb/w9-integrated-vernier"}) == (9, "$GITHUB_REF_NAME")
+    assert ea.integration_wave(root, env={"GITHUB_HEAD_REF": "hillclimb/w8-integrated-vernier", "GITHUB_REF_NAME": "12/merge"})[0] == 8
+    assert ea.integration_wave(root, env={"GITHUB_REF_NAME": "hillclimb/w9-integrated-lacuna"})[0] == 6  # another project's branch
+    assert ea.integration_wave(root, env={"GITHUB_REF_NAME": "x/hillclimb/w9-integrated-vernier-2"})[0] == 6  # the whole name, not part of one
+    _git(root, "checkout", "-q", "-b", "hillclimb/w10-integrated-vernier")
+    wave, where = ea.integration_wave(root, env={})
+    assert wave == 10 and where == "the branch checked out"
+
+
+def test_an_integration_cannot_close_on_an_unarchived_predecessor(repo: tuple[Path, str, str], tmp_path: Path) -> None:
+    root, _, _ = repo
+    _closed_wave(root, tmp_path, 5, 46000000005)
+    assert _findings(root) == []
+    # the tree records the closing of wave 6: wave 5 is held and closed, nothing more is asked
+    _record_runs_of(root, "hillclimb/w5-integrated-vernier", "hillclimb/w6-integrated-vernier")
+    findings, notes = ea.check(root)
+    assert findings == []
+    assert any("the newest integration this tree is of is wave 6" in n and "waves 5 to 5 are closed" in n for n in notes)
+    # the tree records the closing of wave 7 and nobody archived wave 6: the gate fails and names the command
+    _record_runs_of(root, "hillclimb/w6-integrated-vernier", "hillclimb/w7-integrated-vernier")
+    findings = _findings(root)
+    assert len(findings) == 1
+    assert "the record of wave 6 is not closed" in findings[0] and "no report of it is in the archive" in findings[0]
+    assert "make evidence-archive-close WAVE=6 REPORTS=" in findings[0]
+    assert ea.main(["--root", str(root), "--check"]) == 1
+    # one report of the two is not the record
+    sha = _commit(root, "w6")
+    _second_report(root, tmp_path, sha, f"integration of wave 6 about {sha[:12]}; run 46000000006 succeeded\n", role="integration-report", wave=6)
+    ea.file_observation(root, _api_run(46000000006, sha), for_object=None)
+    findings = _findings(root)
+    assert len(findings) == 1 and "the record of wave 6 is not closed" in findings[0] and "open: no independent verifier report" in findings[0]
+    # both reports and a finished run on the commit: closed, and the gate passes again
+    _second_report(root, tmp_path, sha, f"verification of wave 6 about {sha[:12]}; run 46000000006 succeeded\n", role="independent-verifier-report", wave=6)
+    assert _findings(root) == []
+    # and it is every wave from the first complete one, not only the last: wave 5's record cannot be dropped later
+    manifest = _manifest(root)
+    dropped = next(e for e in manifest["objects"] if e["kind"] == ea.REPORT and e["wave"] == 5 and e["role"] == "independent-verifier-report")
+    manifest["objects"].remove(dropped)
+    (root / dropped["object"]).unlink()
+    _rewrite(root, manifest)
+    findings = _findings(root)
+    assert any("the record of wave 5 is not closed" in f and "open: no independent verifier report" in f for f in findings)
+
+
+def test_the_workflow_run_of_an_integrated_branch_is_held_before_any_run_record_names_it(repo: tuple[Path, str, str], tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    root, _, _ = repo
+    _closed_wave(root, tmp_path, 5, 46000000005)
+    _record_runs_of(root, "hillclimb/w5-integrated-vernier")
+    assert _findings(root) == []
+    monkeypatch.setenv("GITHUB_REF_NAME", "hillclimb/w7-integrated-vernier")  # the first push of the seventh integration
+    findings = _findings(root)
+    assert len(findings) == 1 and "the integration of wave 7" in findings[0] and "$GITHUB_REF_NAME" in findings[0] and "WAVE=6" in findings[0]
+    monkeypatch.setenv("GITHUB_REF_NAME", "hillclimb/w7/vernier-a-worker-lane")  # a worker of wave 7 is not held to wave 6
+    assert _findings(root) == []
+
+
+def test_this_repository_holds_the_eighth_wave_closed_with_the_files_its_reports_cite() -> None:
+    manifest = _manifest(_REPO)
+    by_role = {e["role"]: e for e in manifest["objects"] if e["kind"] == ea.REPORT and e["wave"] == 8}
+    assert set(by_role) == set(ea.ROLES)
+    integration, verifier = by_role["integration-report"], by_role["independent-verifier-report"]
+    commit = integration["describes"]["commit"]
+    assert verifier["describes"]["commit"] == commit
+    closure = next(c for c in ea.wave_closure(_REPO, manifest) if c["wave"] == 8)
+    assert closure["state"] == ea.CLOSED and closure["runs_lacking"] == []
+    observations = ea._observations(_REPO, manifest)
+    # the integration report says the head's run was not awaited; it is on record, and both are paired from objects only
+    on_head = [r["id"] for r in closure["runs_on_commit"]]
+    assert on_head and all(observations[r][1]["run"]["head_sha"] == commit and observations[r][1]["run"]["status"] == "completed" for r in on_head)
+    text = (_REPO / integration["object"]).read_text()
+    assert not set(on_head) & set(ea._run_ids(text))  # it could not name it
+    settlements = [s for s in manifest["settlements"] if s["report"] == integration["object"]]
+    assert any(s["kind"] == ea.SETTLED_BY_RUN and "was not awaited" in s["quote"] and s["by"] == observations[on_head[0]][0]["object"] for s in settlements)
+    assert any(s["kind"] == ea.SETTLED_BY_REPORT and "Not run on" in s["quote"] and s["by"] == verifier["object"] and "make -k validate" in s["by_quote"] for s in settlements)
+    assert ea.settlement_errors(_REPO, manifest) == []
+    # the logs both reports rest on are held, each under words of the report that cites it
+    cited = [e for e in manifest["objects"] if e["kind"] == ea.CITED]
+    assert {e["cited_by"] for e in cited} == {integration["object"], verifier["object"]}
+    assert ea.cited_errors(_REPO, manifest, head=None) == []
+    for entry in cited:
+        assert ea.is_object(_REPO, entry["object"])
+        assert entry["cited_as"] in (_REPO / entry["cited_by"]).read_text()
+    # the verifier's count is in the log it names, not only in its prose
+    verifier_log = next(e for e in cited if e["cited_by"] == verifier["object"] and e["source"]["file_name"] == "validate.log")
+    count = re.search(r"pytest (\d+ passed, \d+ skipped)", (_REPO / verifier["object"]).read_text())
+    assert count is not None and count.group(1) in (_REPO / verifier_log["object"]).read_text()
+    # the negative record the integration report says it kept uncommitted is held too
+    failed = [e for e in cited if e["cited_as"].endswith("rehearsal-1-does-not-hold/")]
+    journal = json.loads((_REPO / next(e for e in failed if e["source"]["file_name"] == "journal.json")["object"]).read_text())
+    assert journal[0]["exit"] != 0 and f"({journal[0]['head'][:7]})" in text  # the commit the report says the rehearsal failed on
+    assert any("tests/test_fuzz_registered_boundaries.py" in (_REPO / e["object"]).read_text() for e in failed)  # the fifth test file it names
+
+
+def test_this_repository_could_not_have_closed_a_later_wave_without_the_eighth() -> None:
+    """Rule 11 on this tree: as it is, as the next integration's first push, and as the one after with wave 9 unarchived."""
+    manifest = _manifest(_REPO)
+    recorded, _ = ea.integration_wave(_REPO, env={})
+    assert recorded is not None and recorded >= 8
+    assert ea.lag_errors(_REPO, manifest, env={})[0] == []
+    newest = max(int(c["wave"]) for c in ea.wave_closure(_REPO, manifest) if c["state"] == ea.CLOSED)
+    assert newest >= 8
+    assert ea.lag_errors(_REPO, manifest, env={"GITHUB_REF_NAME": f"hillclimb/w{newest + 1}-integrated-vernier"})[0] == []
+    findings, _ = ea.lag_errors(_REPO, manifest, env={"GITHUB_REF_NAME": f"hillclimb/w{newest + 2}-integrated-vernier"})
+    assert len(findings) == 1 and f"the record of wave {newest + 1} is not closed" in findings[0] and f"WAVE={newest + 1} " in findings[0]
+    # without wave 8's two reports, the tree the ninth integration starts from would have been refused
+    without = {**manifest, "objects": [e for e in manifest["objects"] if not (e["kind"] == ea.REPORT and e["wave"] == 8)]}
+    findings, _ = ea.lag_errors(_REPO, without, env={"GITHUB_REF_NAME": "hillclimb/w9-integrated-vernier"})
+    assert len(findings) == 1 and "the record of wave 8 is not closed" in findings[0]
+    # wave 4 is the stated exception, not an oversight
+    assert ea.FIRST_COMPLETE_WAVE == 5
+    assert next(c for c in ea.wave_closure(_REPO, manifest) if c["wave"] == 4)["state"] != ea.CLOSED
+
+
+def test_makefile_wires_the_cited_file_command_and_says_what_rule_eleven_holds() -> None:
+    makefile = (_REPO / "Makefile").read_text()
+    assert "\tpython3 scripts/evidence_archive.py add-cited --file $(FILE) --cited-by $(BY) $(if $(AS),--cited-as '$(AS)')\n" in makefile
+    phony = next(line for line in makefile.splitlines() if "check-evidence-archive evidence-archive-index" in line)
+    assert " evidence-archive-cite " in phony
+    gate = next(line for line in makefile.splitlines() if line.startswith("check-evidence-archive:"))
+    assert "an integration cannot close on an unarchived predecessor" in gate
