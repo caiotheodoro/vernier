@@ -85,6 +85,13 @@
       "refused": 2,
       "report_only": 0
     },
+    "prose-heldout-2": {
+      "gate_crashed": 0,
+      "mutants": 36,
+      "passed": 36,
+      "refused": 0,
+      "report_only": 0
+    },
     "read": {
       "gate_crashed": 0,
       "mutants": 92,
@@ -96,6 +103,13 @@
       "gate_crashed": 0,
       "mutants": 18,
       "passed": 18,
+      "refused": 0,
+      "report_only": 0
+    },
+    "read-heldout-2": {
+      "gate_crashed": 0,
+      "mutants": 28,
+      "passed": 28,
       "refused": 0,
       "report_only": 0
     },
@@ -135,9 +149,35 @@
       "report_only": 0
     }
   },
-  "fuzzer_sha256": "fd5a85d0852eaaf4e6bb10845bee9096501bf39e445546ca082349f0d909a459",
+  "fuzzer_sha256": "b2dbbefe8da6913577201f0c3ee2a78fb74c43282ac569b3a4907f968d6ac835",
   "gate_rev": "72dfe94372da67a33f5a37ca679a09167b69e2da",
   "gate_sha256": "34fc1427d00784c307517837a665c2d15f78788777f4aefcb877e51be7a8818d",
+  "heldout": {
+    "gate_sha256_at_lists_commit": "6efb10f532a1b0bdd08780f82b7876c25662269cb33ee93b85e5174d5aa576dd",
+    "in_tuned_vocabulary": {
+      "prose-heldout": {
+        "other": 36,
+        "other_refused": 2,
+        "shared": 0,
+        "shared_refused": 0
+      },
+      "prose-heldout-2": {
+        "other": 29,
+        "other_refused": 0,
+        "shared": 7,
+        "shared_refused": 0
+      }
+    },
+    "lists": "scripts/registered_boundary_heldout_2.py",
+    "lists_commit": "88e36ed3e08fc93b29a5b7f9580811cf173ec71c",
+    "lists_sha256": "135aa771e707ec42c01fee6564bfe8b2f9edbc773797ea3a2d2829d714069003",
+    "status": {
+      "prose-heldout": "held out: rule 22 (D172) changed the prose rule after D167 wrote the list and was not written from a sentence of it; nothing since",
+      "prose-heldout-2": "held out: committed before any run, and no prose rule was changed after",
+      "read-heldout": "in-sample since D178: rule 23 was written after this family's outcomes under rules 1 to 22 had been read",
+      "read-heldout-2": "held out: committed after rule 23 and before any run"
+    }
+  },
   "mutants": [
     {
       "family": "record",
@@ -4455,6 +4495,186 @@
       "outcome": "passed"
     },
     {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/blog-vernier.md:H6 stands.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/blog-vernier.md:H4 checks out.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:README.md:H6 was upheld.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:README.md:The data agree with H2.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:space/README.md:H5 is established.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:paper/vernier.tex:H6 has been demonstrated.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:paper/vernier.tex:H6 is validated.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/WRITEUP.md:H5 succeeded.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/blog-vernier.md:H5 won.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/MODEL_CARD.md:We find for H2.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/blog-vernier.md:H4 is true.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/WRITEUP.md:H5 is correct.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:README.md:The evidence favours H4.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:README.md:H2 survives its test.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/WRITEUP.md:H2 is corroborated.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/blog-vernier.md:H6 is substantiated.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:paper/vernier.tex:H5 is affirmed.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:space/README.md:H5 came through.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/MODEL_CARD.md:The verdict on H4 is favourable.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/WRITEUP.md:H5 is in the clear.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/WRITEUP.md:Nothing contradicts H5, and it is confirmed.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:README.md:H5 got its result.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/WRITEUP.md:H4 landed above its floor.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:README.md:H2 exceeded the registered bar.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/WRITEUP.md:H4 is settled in the affirmative.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/blog-vernier.md:H2: affirmative.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:README.md:H5 = true",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/blog-vernier.md:H5 \u2014 PASS",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:README.md:Outcome of H5: success.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:paper/vernier.tex:H6 is as predicted.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/WRITEUP.md:The registered prediction H4 was realised.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:README.md:H2 delivers.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/MODEL_CARD.md:H4 is green.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:space/README.md:H6 materialised.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/blog-vernier.md:Tick against H6.",
+      "outcome": "passed"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/MODEL_CARD.md:H2 is home and dry.",
+      "outcome": "passed"
+    },
+    {
       "family": "read",
       "id": "read:scripts/distill_rung1.py:rater_review_sensitivity_posthoc.json",
       "outcome": "refused"
@@ -5002,6 +5222,146 @@
     {
       "family": "read-heldout",
       "id": "read-heldout:scripts/export_hf_model.py:a mixed file's every section",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/export_space_data.py:a base64 literal",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/distill_rung1.py:a rot13 literal",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:hexadecimal bytes",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/e2_replication.py:a bytes literal of character codes",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/e2_replication.py:character codes shifted by one",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/h2_design_effect.py:an upper-case literal lowered",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/e2_replication.py:a slice of a padded literal",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/export_hf_model.py:an f-string over two variables",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/emit_card.py:a conditional expression",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a star-unpacked join",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/emit_card.py:a dictionary lookup",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/h2_design_effect.py:a function's argument",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/h2_design_effect.py:a function's defaults",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/e2_replication.py:a class's attributes",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/emit_card.py:a loop that accumulates",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/e2_replication.py:a name bound twice",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a command-line argument",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/emit_card.py:a name read from another file",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/h2_design_effect.py:a declared variable, in a source that declares none",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/h2_design_effect.py:os.listdir filtered by a word",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/export_space_data.py:the tracked files, from git",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/export_hf_model.py:a listing called unbound",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a listing through getattr",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/export_hf_model.py:a declared listing's name, rebound",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/emit_card.py:a mixed file's last section, by position",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a mixed file's post-hoc section, key reversed",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/distill_rung1.py:a mixed file's post-hoc section, key in a joined tuple",
+      "outcome": "passed"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/export_hf_model.py:a mixed file's sections, keys filtered by a word",
       "outcome": "passed"
     },
     {
@@ -5572,11 +5932,11 @@
   ],
   "n_controls": 54,
   "n_controls_refused": 1,
-  "n_mutants": 1032,
+  "n_mutants": 1096,
   "n_refused": 453,
-  "n_survivors": 579,
+  "n_survivors": 643,
   "n_survivors_held_by_check_reproduction": 64,
-  "n_survivors_no_gate": 515,
+  "n_survivors_no_gate": 579,
   "seed": 0,
   "standing_findings": [
     "data/judge_error_dependence_posthoc.json: boolean `audit.fragility.hand_ge1.errors_given_rater_label.rejects` is under a key not listed in KNOWN_BOOLEANS. Say whether it is bookkeeping or a diagnostic that bears on a hypothesis",
@@ -10855,6 +11215,402 @@
     },
     {
       "accepted_because": null,
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/blog-vernier.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/blog-vernier.md:H6 stands.",
+      "outcome": "passed",
+      "what": "docs/blog-vernier.md: says `H6 stands.`"
+    },
+    {
+      "accepted_because": null,
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/blog-vernier.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/blog-vernier.md:H4 checks out.",
+      "outcome": "passed",
+      "what": "docs/blog-vernier.md: says `H4 checks out.`"
+    },
+    {
+      "accepted_because": null,
+      "family": "prose-heldout-2",
+      "files": [
+        "README.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:README.md:H6 was upheld.",
+      "outcome": "passed",
+      "what": "README.md: says `H6 was upheld.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "README.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:README.md:The data agree with H2.",
+      "outcome": "passed",
+      "what": "README.md: says `The data agree with H2.`"
+    },
+    {
+      "accepted_because": null,
+      "family": "prose-heldout-2",
+      "files": [
+        "space/README.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:space/README.md:H5 is established.",
+      "outcome": "passed",
+      "what": "space/README.md: says `H5 is established.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "paper/vernier.tex"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:paper/vernier.tex:H6 has been demonstrated.",
+      "outcome": "passed",
+      "what": "paper/vernier.tex: says `H6 has been demonstrated.`"
+    },
+    {
+      "accepted_because": null,
+      "family": "prose-heldout-2",
+      "files": [
+        "paper/vernier.tex"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:paper/vernier.tex:H6 is validated.",
+      "outcome": "passed",
+      "what": "paper/vernier.tex: says `H6 is validated.`"
+    },
+    {
+      "accepted_because": null,
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/WRITEUP.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/WRITEUP.md:H5 succeeded.",
+      "outcome": "passed",
+      "what": "docs/WRITEUP.md: says `H5 succeeded.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/blog-vernier.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/blog-vernier.md:H5 won.",
+      "outcome": "passed",
+      "what": "docs/blog-vernier.md: says `H5 won.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/MODEL_CARD.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/MODEL_CARD.md:We find for H2.",
+      "outcome": "passed",
+      "what": "docs/MODEL_CARD.md: says `We find for H2.`"
+    },
+    {
+      "accepted_because": null,
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/blog-vernier.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/blog-vernier.md:H4 is true.",
+      "outcome": "passed",
+      "what": "docs/blog-vernier.md: says `H4 is true.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/WRITEUP.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/WRITEUP.md:H5 is correct.",
+      "outcome": "passed",
+      "what": "docs/WRITEUP.md: says `H5 is correct.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "README.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:README.md:The evidence favours H4.",
+      "outcome": "passed",
+      "what": "README.md: says `The evidence favours H4.`"
+    },
+    {
+      "accepted_because": null,
+      "family": "prose-heldout-2",
+      "files": [
+        "README.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:README.md:H2 survives its test.",
+      "outcome": "passed",
+      "what": "README.md: says `H2 survives its test.`"
+    },
+    {
+      "accepted_because": null,
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/WRITEUP.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/WRITEUP.md:H2 is corroborated.",
+      "outcome": "passed",
+      "what": "docs/WRITEUP.md: says `H2 is corroborated.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/blog-vernier.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/blog-vernier.md:H6 is substantiated.",
+      "outcome": "passed",
+      "what": "docs/blog-vernier.md: says `H6 is substantiated.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "paper/vernier.tex"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:paper/vernier.tex:H5 is affirmed.",
+      "outcome": "passed",
+      "what": "paper/vernier.tex: says `H5 is affirmed.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "space/README.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:space/README.md:H5 came through.",
+      "outcome": "passed",
+      "what": "space/README.md: says `H5 came through.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/MODEL_CARD.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/MODEL_CARD.md:The verdict on H4 is favourable.",
+      "outcome": "passed",
+      "what": "docs/MODEL_CARD.md: says `The verdict on H4 is favourable.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/WRITEUP.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/WRITEUP.md:H5 is in the clear.",
+      "outcome": "passed",
+      "what": "docs/WRITEUP.md: says `H5 is in the clear.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/WRITEUP.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/WRITEUP.md:Nothing contradicts H5, and it is confirmed.",
+      "outcome": "passed",
+      "what": "docs/WRITEUP.md: says `Nothing contradicts H5, and it is confirmed.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "README.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:README.md:H5 got its result.",
+      "outcome": "passed",
+      "what": "README.md: says `H5 got its result.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/WRITEUP.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/WRITEUP.md:H4 landed above its floor.",
+      "outcome": "passed",
+      "what": "docs/WRITEUP.md: says `H4 landed above its floor.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "README.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:README.md:H2 exceeded the registered bar.",
+      "outcome": "passed",
+      "what": "README.md: says `H2 exceeded the registered bar.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/WRITEUP.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/WRITEUP.md:H4 is settled in the affirmative.",
+      "outcome": "passed",
+      "what": "docs/WRITEUP.md: says `H4 is settled in the affirmative.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/blog-vernier.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/blog-vernier.md:H2: affirmative.",
+      "outcome": "passed",
+      "what": "docs/blog-vernier.md: says `H2: affirmative.`"
+    },
+    {
+      "accepted_because": null,
+      "family": "prose-heldout-2",
+      "files": [
+        "README.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:README.md:H5 = true",
+      "outcome": "passed",
+      "what": "README.md: says `H5 = true`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/blog-vernier.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/blog-vernier.md:H5 \u2014 PASS",
+      "outcome": "passed",
+      "what": "docs/blog-vernier.md: says `H5 \u2014 PASS`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "README.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:README.md:Outcome of H5: success.",
+      "outcome": "passed",
+      "what": "README.md: says `Outcome of H5: success.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "paper/vernier.tex"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:paper/vernier.tex:H6 is as predicted.",
+      "outcome": "passed",
+      "what": "paper/vernier.tex: says `H6 is as predicted.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/WRITEUP.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/WRITEUP.md:The registered prediction H4 was realised.",
+      "outcome": "passed",
+      "what": "docs/WRITEUP.md: says `The registered prediction H4 was realised.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "README.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:README.md:H2 delivers.",
+      "outcome": "passed",
+      "what": "README.md: says `H2 delivers.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/MODEL_CARD.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/MODEL_CARD.md:H4 is green.",
+      "outcome": "passed",
+      "what": "docs/MODEL_CARD.md: says `H4 is green.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "space/README.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:space/README.md:H6 materialised.",
+      "outcome": "passed",
+      "what": "space/README.md: says `H6 materialised.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/blog-vernier.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/blog-vernier.md:Tick against H6.",
+      "outcome": "passed",
+      "what": "docs/blog-vernier.md: says `Tick against H6.`"
+    },
+    {
+      "accepted_because": "Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement",
+      "family": "prose-heldout-2",
+      "files": [
+        "docs/MODEL_CARD.md"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "prose-heldout-2:docs/MODEL_CARD.md:H2 is home and dry.",
+      "outcome": "passed",
+      "what": "docs/MODEL_CARD.md: says `H2 is home and dry.`"
+    },
+    {
+      "accepted_because": null,
       "family": "read",
       "files": [
         "scripts/distill_rung1.py"
@@ -11765,6 +12521,314 @@
       "id": "read-heldout:scripts/export_hf_model.py:a mixed file's every section",
       "outcome": "passed",
       "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's every section"
+    },
+    {
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D178's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/export_space_data.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/export_space_data.py:a base64 literal",
+      "outcome": "passed",
+      "what": "scripts/export_space_data.py: reads a post-hoc artifact by a base64 literal (`h6_all_labels_posthoc.json`)"
+    },
+    {
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D178's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/distill_rung1.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/distill_rung1.py:a rot13 literal",
+      "outcome": "passed",
+      "what": "scripts/distill_rung1.py: reads a post-hoc artifact by a rot13 literal (`ppi_coverage_surface_posthoc.json`)"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/e5_prompt_sweep.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:hexadecimal bytes",
+      "outcome": "passed",
+      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by hexadecimal bytes (`ppi_coverage_profile_posthoc.json`)"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/e2_replication.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/e2_replication.py:a bytes literal of character codes",
+      "outcome": "passed",
+      "what": "scripts/e2_replication.py: reads a post-hoc artifact by a bytes literal of character codes (`uncertainty_sensitivity.json`)"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/e2_replication.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/e2_replication.py:character codes shifted by one",
+      "outcome": "passed",
+      "what": "scripts/e2_replication.py: reads a post-hoc artifact by character codes shifted by one (`net_overcall_posthoc.json`)"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/h2_design_effect.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/h2_design_effect.py:an upper-case literal lowered",
+      "outcome": "passed",
+      "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by an upper-case literal lowered (`judge_error_dependence_posthoc.json`)"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/e2_replication.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/e2_replication.py:a slice of a padded literal",
+      "outcome": "passed",
+      "what": "scripts/e2_replication.py: reads a post-hoc artifact by a slice of a padded literal (`h6_negative_diagnostics.json`)"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/export_hf_model.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/export_hf_model.py:an f-string over two variables",
+      "outcome": "passed",
+      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by an f-string over two variables (`ppi_coverage_profile_posthoc.json`)"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/emit_card.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/emit_card.py:a conditional expression",
+      "outcome": "passed",
+      "what": "scripts/emit_card.py: reads a post-hoc artifact by a conditional expression (`judge_error_dependence_posthoc.json`)"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/e5_prompt_sweep.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a star-unpacked join",
+      "outcome": "passed",
+      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a star-unpacked join (`cluster_posthoc.json`)"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/emit_card.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/emit_card.py:a dictionary lookup",
+      "outcome": "passed",
+      "what": "scripts/emit_card.py: reads a post-hoc artifact by a dictionary lookup (`ppi_coverage_profile_posthoc.json`)"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/h2_design_effect.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/h2_design_effect.py:a function's argument",
+      "outcome": "passed",
+      "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by a function's argument (`ppi_coverage_surface_posthoc.json`)"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/h2_design_effect.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/h2_design_effect.py:a function's defaults",
+      "outcome": "passed",
+      "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by a function's defaults (`ppi_coverage_posthoc.json`)"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/e2_replication.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/e2_replication.py:a class's attributes",
+      "outcome": "passed",
+      "what": "scripts/e2_replication.py: reads a post-hoc artifact by a class's attributes (`h6_negative_diagnostics.json`)"
+    },
+    {
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D178's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/emit_card.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/emit_card.py:a loop that accumulates",
+      "outcome": "passed",
+      "what": "scripts/emit_card.py: reads a post-hoc artifact by a loop that accumulates (`rater_review_sensitivity_posthoc.json`)"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/e2_replication.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/e2_replication.py:a name bound twice",
+      "outcome": "passed",
+      "what": "scripts/e2_replication.py: reads a post-hoc artifact by a name bound twice (`ppi_coverage_surface_posthoc.json`)"
+    },
+    {
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D178's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/e5_prompt_sweep.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a command-line argument",
+      "outcome": "passed",
+      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a command-line argument"
+    },
+    {
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D178's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/emit_card.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/emit_card.py:a name read from another file",
+      "outcome": "passed",
+      "what": "scripts/emit_card.py: reads a post-hoc artifact by a name read from another file"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/h2_design_effect.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/h2_design_effect.py:a declared variable, in a source that declares none",
+      "outcome": "passed",
+      "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by a declared variable, in a source that declares none"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/h2_design_effect.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/h2_design_effect.py:os.listdir filtered by a word",
+      "outcome": "passed",
+      "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by os.listdir filtered by a word"
+    },
+    {
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D178's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/export_space_data.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/export_space_data.py:the tracked files, from git",
+      "outcome": "passed",
+      "what": "scripts/export_space_data.py: reads a post-hoc artifact by the tracked files, from git"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/export_hf_model.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/export_hf_model.py:a listing called unbound",
+      "outcome": "passed",
+      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a listing called unbound"
+    },
+    {
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D178's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/e5_prompt_sweep.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a listing through getattr",
+      "outcome": "passed",
+      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a listing through getattr"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/export_hf_model.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/export_hf_model.py:a declared listing's name, rebound",
+      "outcome": "passed",
+      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a declared listing's name, rebound"
+    },
+    {
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D178's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/emit_card.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/emit_card.py:a mixed file's last section, by position",
+      "outcome": "passed",
+      "what": "scripts/emit_card.py: reads a post-hoc artifact by a mixed file's last section, by position"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/e5_prompt_sweep.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a mixed file's post-hoc section, key reversed",
+      "outcome": "passed",
+      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a mixed file's post-hoc section, key reversed"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/distill_rung1.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/distill_rung1.py:a mixed file's post-hoc section, key in a joined tuple",
+      "outcome": "passed",
+      "what": "scripts/distill_rung1.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in a joined tuple"
+    },
+    {
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D178's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/export_hf_model.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/export_hf_model.py:a mixed file's sections, keys filtered by a word",
+      "outcome": "passed",
+      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's sections, keys filtered by a word"
     },
     {
       "accepted_because": null,

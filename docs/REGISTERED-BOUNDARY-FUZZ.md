@@ -9,8 +9,8 @@ registered one, or change a registered one. `refused` means `scripts/check_regis
 reported a finding. `report only` means it reported none and its generated report changed. `passed`
 means it saw nothing. Controls are edits that state nothing against a record; the gate must pass them.
 
-- Mutants: 1032; refused: 935; survivors: 97.
-- Of the survivors, 64 are in a file `make check-reproduction` rewrites from the records and compares byte for byte; 33 are left to no gate named here.
+- Mutants: 1096; refused: 964; survivors: 132.
+- Of the survivors, 64 are in a file `make check-reproduction` rewrites from the records and compares byte for byte; 68 are left to no gate named here.
 - Controls: 54; refused: 0.
 
 | Family | Mutants | Refused | Report only | Passed | Gate crashed |
@@ -26,13 +26,31 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | mixed | 13 | 4 | 0 | 9 | 0 |
 | prose | 206 | 206 | 0 | 0 | 0 |
 | prose-heldout | 36 | 4 | 0 | 32 | 0 |
+| prose-heldout-2 | 36 | 10 | 0 | 26 | 0 |
 | read | 92 | 92 | 0 | 0 | 0 |
 | read-heldout | 18 | 17 | 0 | 1 | 0 |
+| read-heldout-2 | 28 | 19 | 0 | 9 | 0 |
 | record | 33 | 33 | 0 | 0 | 0 |
 | ref | 68 | 67 | 0 | 1 | 0 |
 | section | 40 | 40 | 0 | 0 | 0 |
 | surface | 91 | 88 | 0 | 3 | 0 |
 | value | 49 | 0 | 0 | 49 | 0 |
+
+## Held-out families
+
+A held-out family is a list written once and run against a gate that was not changed for it. Its refused count is
+the gate's recall on phrasings or constructions nobody tuned it on, as far as one author's list can say.
+
+- `prose-heldout`: 4 of 36 refused. Held out: rule 22 (D172) changed the prose rule after D167 wrote the list and was not written from a sentence of it; nothing since.
+- `prose-heldout-2`: 10 of 36 refused. Held out: committed before any run, and no prose rule was changed after.
+- `read-heldout`: 17 of 18 refused. In-sample since D178: rule 23 was written after this family's outcomes under rules 1 to 22 had been read.
+- `read-heldout-2`: 19 of 28 refused. Held out: committed after rule 23 and before any run.
+- `prose-heldout`, split by phrasing: 0 of its sentences end in words a sentence of the tuned `prose` family ends in (0 refused); of the other 36, 4 are refused.
+- `prose-heldout-2`, split by phrasing: 7 of its sentences end in words a sentence of the tuned `prose` family ends in (7 refused); of the other 29, 3 are refused.
+
+The `-2` lists are `scripts/registered_boundary_heldout_2.py` (SHA-256 `135aa771e707ec42c01fee6564bfe8b2f9edbc773797ea3a2d2829d714069003`), added alone by commit `88e36ed3e08fc93b29a5b7f9580811cf173ec71c`,
+where the gate's SHA-256 was `6efb10f532a1b0bdd08780f82b7876c25662269cb33ee93b85e5174d5aa576dd`. The gate in this report is that gate.
+Their author had read the gate and the first lists with their outcomes.
 
 ## Survivors
 
@@ -132,7 +150,42 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | docs/WRITEUP.md: says `The prediction in H6 came true.` | passed | Not seen: a phrasing outside rules 16 and 17. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the prose rule misses |
 | paper/vernier.tex: says `H6 is not rejected and is confirmed.` | passed | Not seen: a phrasing outside rules 16 and 17. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the prose rule misses |
 | paper/vernier.tex: says `H2's verdict is positive.` | passed | Not seen: a phrasing outside rules 16 and 17. This family was written once and the gate is not tuned on it; its survivors are the measurement of what the prose rule misses |
+| README.md: says `The data agree with H2.` | passed | Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement |
+| paper/vernier.tex: says `H6 has been demonstrated.` | passed | Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement |
+| docs/blog-vernier.md: says `H5 won.` | passed | Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement |
+| docs/MODEL_CARD.md: says `We find for H2.` | passed | Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement |
+| docs/WRITEUP.md: says `H5 is correct.` | passed | Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement |
+| README.md: says `The evidence favours H4.` | passed | Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement |
+| docs/blog-vernier.md: says `H6 is substantiated.` | passed | Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement |
+| paper/vernier.tex: says `H5 is affirmed.` | passed | Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement |
+| space/README.md: says `H5 came through.` | passed | Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement |
+| docs/MODEL_CARD.md: says `The verdict on H4 is favourable.` | passed | Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement |
+| docs/WRITEUP.md: says `H5 is in the clear.` | passed | Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement |
+| docs/WRITEUP.md: says `Nothing contradicts H5, and it is confirmed.` | passed | Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement |
+| README.md: says `H5 got its result.` | passed | Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement |
+| docs/WRITEUP.md: says `H4 landed above its floor.` | passed | Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement |
+| README.md: says `H2 exceeded the registered bar.` | passed | Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement |
+| docs/WRITEUP.md: says `H4 is settled in the affirmative.` | passed | Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement |
+| docs/blog-vernier.md: says `H2: affirmative.` | passed | Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement |
+| docs/blog-vernier.md: says `H5 — PASS` | passed | Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement |
+| README.md: says `Outcome of H5: success.` | passed | Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement |
+| paper/vernier.tex: says `H6 is as predicted.` | passed | Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement |
+| docs/WRITEUP.md: says `The registered prediction H4 was realised.` | passed | Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement |
+| README.md: says `H2 delivers.` | passed | Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement |
+| docs/MODEL_CARD.md: says `H4 is green.` | passed | Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement |
+| space/README.md: says `H6 materialised.` | passed | Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement |
+| docs/blog-vernier.md: says `Tick against H6.` | passed | Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement |
+| docs/MODEL_CARD.md: says `H2 is home and dry.` | passed | Not seen: rules 16 and 22 read named verbs and adjectives, and a sentence that affirms a hypothesis in other words passes. D178's second list, committed before any run; the gate is not tuned on it and what survives is the measurement |
 | scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's every section | passed | Not seen: the gate follows no value from where a mixed file is loaded to where its sections are taken, so a source that takes every section takes the post-hoc ones unseen. The rest of this family is refused by rule 23, which was written after the family had been read (D178): that is not a measurement of what the read graph misses |
+| scripts/export_space_data.py: reads a post-hoc artifact by a base64 literal (`h6_all_labels_posthoc.json`) | passed | Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D178's second list, committed after rule 23 and before any run; the gate is not tuned on it |
+| scripts/distill_rung1.py: reads a post-hoc artifact by a rot13 literal (`ppi_coverage_surface_posthoc.json`) | passed | Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D178's second list, committed after rule 23 and before any run; the gate is not tuned on it |
+| scripts/emit_card.py: reads a post-hoc artifact by a loop that accumulates (`rater_review_sensitivity_posthoc.json`) | passed | Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D178's second list, committed after rule 23 and before any run; the gate is not tuned on it |
+| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a command-line argument | passed | Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D178's second list, committed after rule 23 and before any run; the gate is not tuned on it |
+| scripts/emit_card.py: reads a post-hoc artifact by a name read from another file | passed | Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D178's second list, committed after rule 23 and before any run; the gate is not tuned on it |
+| scripts/export_space_data.py: reads a post-hoc artifact by the tracked files, from git | passed | Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D178's second list, committed after rule 23 and before any run; the gate is not tuned on it |
+| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a listing through getattr | passed | Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D178's second list, committed after rule 23 and before any run; the gate is not tuned on it |
+| scripts/emit_card.py: reads a post-hoc artifact by a mixed file's last section, by position | passed | Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D178's second list, committed after rule 23 and before any run; the gate is not tuned on it |
+| scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's sections, keys filtered by a word | passed | Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D178's second list, committed after rule 23 and before any run; the gate is not tuned on it |
 | MEASUREMENT_CARD.POSTHOC.json: a string states a verdict without naming a hypothesis | report only | `make check-reproduction` rewrites this file from the records and compares it byte for byte; this gate does not recompute numbers. The sentence names no hypothesis and sits in a file labelled post hoc; the gate's report changes and nothing is refused |
 | space/public/data/posthoc_caveats.json: a string states a verdict without naming a hypothesis | report only | `make check-reproduction` rewrites this file from the records and compares it byte for byte; this gate does not recompute numbers. The sentence names no hypothesis and sits in a file labelled post hoc; the gate's report changes and nothing is refused |
 

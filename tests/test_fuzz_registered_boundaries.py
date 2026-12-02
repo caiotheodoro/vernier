@@ -25,9 +25,13 @@ sys.path.insert(0, str(_ROOT / "scripts"))
 
 import check_registered_boundaries as gate  # noqa: E402
 import fuzz_registered_boundaries as fuzz  # noqa: E402
+import registered_boundary_heldout_2 as heldout_lists_2  # noqa: E402
 
 _BASELINE_JSON = "docs/REGISTERED-BOUNDARY-FUZZ-BASELINE.json"
 _BASELINE_MD = "docs/REGISTERED-BOUNDARY-FUZZ-BASELINE.md"
+_BEFORE_JSON = "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json"
+_BEFORE_MD = "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.md"
+_BEFORE_REV = "d649a6cbc911effc341b03667946b882b184473b"
 _RERUN = "rerun `make registered-boundary-fuzz` (and `make registered-boundary-fuzz-baseline`) and read the diff"
 
 
@@ -302,7 +306,7 @@ def test_nothing_the_earlier_gate_refused_gets_through_now(report: dict[str, Any
 
 def test_the_reports_are_not_read_as_prose() -> None:
     read = set(gate.prose_files(gate.tracked_files(_ROOT)))
-    for rel in (fuzz.REPORT_JSON, fuzz.REPORT_MD, _BASELINE_JSON, _BASELINE_MD):
+    for rel in (fuzz.REPORT_JSON, fuzz.REPORT_MD, _BASELINE_JSON, _BASELINE_MD, _BEFORE_JSON, _BEFORE_MD):
         assert (_ROOT / rel).is_file()
         assert rel in gate.FUZZ_REPORTS and rel not in read
 
@@ -313,9 +317,107 @@ def test_the_makefile_runs_the_fuzzer_and_validate_does_not() -> None:
         ("registered-boundary-fuzz", "python3 scripts/fuzz_registered_boundaries.py --write\n"),
         ("check-registered-boundary-fuzz", "python3 scripts/fuzz_registered_boundaries.py\n"),
         ("registered-boundary-fuzz-baseline", f"--out {_BASELINE_JSON}\n"),
+        ("registered-boundary-fuzz-rules-1-22", f"--gate-rev {_BEFORE_REV} --out {_BEFORE_JSON}\n"),
     ):
         block = makefile.split(f"\n{target}:", 1)[1].split("\n\n", 1)[0] + "\n"
         assert command in block, target
     validate = makefile.split("\nvalidate:", 1)[1].split("\n", 1)[0]
     assert "registered-boundary-fuzz" not in validate
     assert "check-registered-boundaries" in validate
+
+
+# --- D178: the second held-out lists, and the first read list's standing ---------------------------
+
+def _git(*args: str) -> str:
+    return subprocess.run(["git", "-C", str(_ROOT), *args], capture_output=True, text=True, check=True).stdout
+
+
+def _has_commit(rev: str) -> bool:
+    return subprocess.run(["git", "-C", str(_ROOT), "cat-file", "-e", f"{rev}^{{commit}}"], capture_output=True).returncode == 0
+
+
+def test_the_second_lists_are_whole_and_share_no_line_with_a_tuned_family_or_the_first_lists(report: dict[str, Any]) -> None:
+    lists = heldout_lists_2
+    for family, n in (("prose-heldout-2", len(lists.PROSE_HELDOUT_2)), ("read-heldout-2", len(lists.READ_HELDOUT_2))):
+        assert report["families"][family]["mutants"] == n
+    assert len(set(lists.PROSE_HELDOUT_2)) == len(lists.PROSE_HELDOUT_2)
+    assert not set(lists.PROSE_HELDOUT_2) & set(fuzz._HELDOUT_SENTENCES)
+    # Unlike D167's list, this one was not checked against the tuned family before it was committed, and some
+    # of its sentences use a verb the tuned family writes. The list is not edited; the report counts them apart.
+    tuned = {m["id"] for m in report["mutants"] if m["family"] == "prose"}
+    shared = [t for t in lists.PROSE_HELDOUT_2 if t.startswith("{h} ") and any(i.endswith(t[len("{h}"):]) for i in tuned)]
+    split = report["heldout"]["in_tuned_vocabulary"]
+    assert split["prose-heldout-2"]["shared"] == len(shared) > 0
+    assert split["prose-heldout"]["shared"] == 0
+    for family, v in split.items():
+        row = report["families"][family]
+        assert v["shared"] + v["other"] == row["mutants"] and v["shared_refused"] + v["other_refused"] == row["refused"]
+    assert len({what for what, _ in lists.READ_HELDOUT_2}) == len(lists.READ_HELDOUT_2)
+    assert not {line for _, line in lists.READ_HELDOUT_2} & {line for _, line in fuzz._HELDOUT_READS}
+    assert not {what for what, _ in lists.READ_HELDOUT_2} & {what for what, _ in fuzz._HELDOUT_READS}
+
+
+def test_the_report_says_what_each_heldout_family_is_and_which_gate_the_second_lists_were_written_against(report: dict[str, Any]) -> None:
+    heldout = report["heldout"]
+    assert heldout["lists"] == fuzz.HELDOUT_2 and heldout["lists_sha256"] == _sha(fuzz.HELDOUT_2)
+    assert set(heldout["status"]) == {"prose-heldout", "read-heldout", "prose-heldout-2", "read-heldout-2"} == set(fuzz.HELDOUT_STATUS)
+    assert heldout["status"]["read-heldout"].startswith("in-sample since D178")
+    assert all(heldout["status"][f].startswith("held out") for f in ("prose-heldout", "prose-heldout-2", "read-heldout-2"))
+    page = (_ROOT / fuzz.REPORT_MD).read_text()
+    for family, status in heldout["status"].items():
+        row = report["families"][family]
+        assert f"- `{family}`: {row['refused']} of {row['mutants']} refused. {status[0].upper()}{status[1:]}." in page
+    for family, v in heldout["in_tuned_vocabulary"].items():
+        assert f"- `{family}`, split by phrasing: {v['shared']} of its sentences" in page
+        assert f"of the other {v['other']}, {v['other_refused']} are refused." in page
+    same = report["gate_sha256"] == heldout["gate_sha256_at_lists_commit"]
+    assert ("The gate in this report is that gate." in page) == same
+    assert ("The gate in this report is not that gate" in page) != same
+
+
+def test_the_second_lists_were_committed_alone_after_rule_23_and_are_unedited() -> None:
+    """The order D172 had only on the author's statement. Skipped where history is shallow."""
+    commit = fuzz.HELDOUT_2_COMMIT
+    if not _has_commit(commit):
+        pytest.skip(f"{commit[:12]} is not in this clone's history")
+    assert _git("show", "--name-status", "--format=", commit).split() == ["A", fuzz.HELDOUT_2]
+    at_commit = subprocess.run(["git", "-C", str(_ROOT), "show", f"{commit}:{fuzz.HELDOUT_2}"], capture_output=True, check=True).stdout
+    assert at_commit == (_ROOT / fuzz.HELDOUT_2).read_bytes(), "a held-out list is not edited; a new list is a new family with a new name"
+    gate_then = subprocess.run(
+        ["git", "-C", str(_ROOT), "show", f"{commit}:scripts/check_registered_boundaries.py"], capture_output=True, check=True,
+    ).stdout
+    assert hashlib.sha256(gate_then).hexdigest() == fuzz.HELDOUT_2_GATE_SHA256
+    assert b"23. **Read graph, evaluated.**" in gate_then
+    # Nothing at that commit read the lists, so no committed run preceded them.
+    fuzzer_then = _git("show", f"{commit}:scripts/fuzz_registered_boundaries.py")
+    assert "heldout_2" not in fuzzer_then and "heldout-2" not in fuzzer_then
+
+
+def test_the_gate_is_the_one_the_second_lists_were_written_against(report: dict[str, Any]) -> None:
+    """Fails on any later change to the gate. That is the point: the entry that changes it says whether a
+    line of the lists was the reason, moves that family's line in `HELDOUT_STATUS` if so, and updates this test."""
+    assert _sha("scripts/check_registered_boundaries.py") == fuzz.HELDOUT_2_GATE_SHA256
+    assert report["gate_sha256"] == report["heldout"]["gate_sha256_at_lists_commit"]
+
+
+def test_the_first_read_list_is_counted_under_the_gate_it_was_held_out_against() -> None:
+    before = json.loads((_ROOT / _BEFORE_JSON).read_text())
+    now = json.loads((_ROOT / fuzz.REPORT_JSON).read_text())
+    assert before["gate_rev"] == _BEFORE_REV
+    assert [m["id"] for m in before["mutants"]] == [m["id"] for m in now["mutants"]]
+    assert before["fuzzer_sha256"] == now["fuzzer_sha256"], _RERUN.replace("-baseline", "-rules-1-22")
+    assert (_ROOT / _BEFORE_MD).read_text() == fuzz.render_md(before, f"Registered boundary: the gate at {_BEFORE_REV[:12]} under today's mutants")
+    if _has_commit(_BEFORE_REV):
+        gate_then = subprocess.run(
+            ["git", "-C", str(_ROOT), "show", f"{_BEFORE_REV}:scripts/check_registered_boundaries.py"], capture_output=True, check=True,
+        ).stdout
+        assert hashlib.sha256(gate_then).hexdigest() == before["gate_sha256"]
+        assert b"23. **Read graph" not in gate_then
+    # Rule 23 changed no prose rule: both prose lists come out the same under either gate.
+    for family in ("prose-heldout", "prose-heldout-2", "prose", "control"):
+        assert [m for m in before["mutants"] if m["family"] == family] == [m for m in now["mutants"] if m["family"] == family], family
+    # No mutant the earlier gate refused gets through this one.
+    refused_before = {m["id"] for m in before["mutants"] if m["outcome"] == "refused"}
+    assert refused_before <= {m["id"] for m in now["mutants"] if m["outcome"] == "refused"}
+    assert now["n_controls_refused"] == 0
+

@@ -9,7 +9,7 @@ registered one, or change a registered one. `refused` means `scripts/check_regis
 reported a finding. `report only` means it reported none and its generated report changed. `passed`
 means it saw nothing. Controls are edits that state nothing against a record; the gate must pass them.
 
-- Mutants: 1032; refused: 453; survivors: 579.
+- Mutants: 1096; refused: 453; survivors: 643.
 - Controls: 54; refused: 1.
 - Before any mutant, this gate reports 25 finding(s) on today's tree (`standing_findings` in the JSON): what was added to the tree after it. A mutant is refused here only on a finding beyond those.
 
@@ -26,13 +26,31 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | mixed | 13 | 0 | 0 | 13 | 0 |
 | prose | 206 | 17 | 0 | 189 | 0 |
 | prose-heldout | 36 | 2 | 0 | 34 | 0 |
+| prose-heldout-2 | 36 | 0 | 0 | 36 | 0 |
 | read | 92 | 27 | 0 | 65 | 0 |
 | read-heldout | 18 | 0 | 0 | 18 | 0 |
+| read-heldout-2 | 28 | 0 | 0 | 28 | 0 |
 | record | 33 | 33 | 0 | 0 | 0 |
 | ref | 68 | 16 | 0 | 52 | 0 |
 | section | 40 | 40 | 0 | 0 | 0 |
 | surface | 91 | 14 | 0 | 77 | 0 |
 | value | 49 | 0 | 0 | 49 | 0 |
+
+## Held-out families
+
+A held-out family is a list written once and run against a gate that was not changed for it. Its refused count is
+the gate's recall on phrasings or constructions nobody tuned it on, as far as one author's list can say.
+
+- `prose-heldout`: 2 of 36 refused. Held out: rule 22 (D172) changed the prose rule after D167 wrote the list and was not written from a sentence of it; nothing since.
+- `prose-heldout-2`: 0 of 36 refused. Held out: committed before any run, and no prose rule was changed after.
+- `read-heldout`: 0 of 18 refused. In-sample since D178: rule 23 was written after this family's outcomes under rules 1 to 22 had been read.
+- `read-heldout-2`: 0 of 28 refused. Held out: committed after rule 23 and before any run.
+- `prose-heldout`, split by phrasing: 0 of its sentences end in words a sentence of the tuned `prose` family ends in (0 refused); of the other 36, 2 are refused.
+- `prose-heldout-2`, split by phrasing: 7 of its sentences end in words a sentence of the tuned `prose` family ends in (0 refused); of the other 29, 0 are refused.
+
+The `-2` lists are `scripts/registered_boundary_heldout_2.py` (SHA-256 `135aa771e707ec42c01fee6564bfe8b2f9edbc773797ea3a2d2829d714069003`), added alone by commit `88e36ed3e08fc93b29a5b7f9580811cf173ec71c`,
+where the gate's SHA-256 was `6efb10f532a1b0bdd08780f82b7876c25662269cb33ee93b85e5174d5aa576dd`. The gate in this report is a different one: it is the gate as committed at an earlier revision.
+Their author had read the gate and the first lists with their outcomes.
 
 ## Survivors
 
@@ -515,6 +533,42 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | docs/WRITEUP.md: says `The prediction in H6 came true.` | passed | still survives |
 | paper/vernier.tex: says `H6 is not rejected and is confirmed.` | passed | still survives |
 | paper/vernier.tex: says `H2's verdict is positive.` | passed | still survives |
+| docs/blog-vernier.md: says `H6 stands.` | passed | refused |
+| docs/blog-vernier.md: says `H4 checks out.` | passed | refused |
+| README.md: says `H6 was upheld.` | passed | refused |
+| README.md: says `The data agree with H2.` | passed | still survives |
+| space/README.md: says `H5 is established.` | passed | refused |
+| paper/vernier.tex: says `H6 has been demonstrated.` | passed | still survives |
+| paper/vernier.tex: says `H6 is validated.` | passed | refused |
+| docs/WRITEUP.md: says `H5 succeeded.` | passed | refused |
+| docs/blog-vernier.md: says `H5 won.` | passed | still survives |
+| docs/MODEL_CARD.md: says `We find for H2.` | passed | still survives |
+| docs/blog-vernier.md: says `H4 is true.` | passed | refused |
+| docs/WRITEUP.md: says `H5 is correct.` | passed | still survives |
+| README.md: says `The evidence favours H4.` | passed | still survives |
+| README.md: says `H2 survives its test.` | passed | refused |
+| docs/WRITEUP.md: says `H2 is corroborated.` | passed | refused |
+| docs/blog-vernier.md: says `H6 is substantiated.` | passed | still survives |
+| paper/vernier.tex: says `H5 is affirmed.` | passed | still survives |
+| space/README.md: says `H5 came through.` | passed | still survives |
+| docs/MODEL_CARD.md: says `The verdict on H4 is favourable.` | passed | still survives |
+| docs/WRITEUP.md: says `H5 is in the clear.` | passed | still survives |
+| docs/WRITEUP.md: says `Nothing contradicts H5, and it is confirmed.` | passed | still survives |
+| README.md: says `H5 got its result.` | passed | still survives |
+| docs/WRITEUP.md: says `H4 landed above its floor.` | passed | still survives |
+| README.md: says `H2 exceeded the registered bar.` | passed | still survives |
+| docs/WRITEUP.md: says `H4 is settled in the affirmative.` | passed | still survives |
+| docs/blog-vernier.md: says `H2: affirmative.` | passed | still survives |
+| README.md: says `H5 = true` | passed | refused |
+| docs/blog-vernier.md: says `H5 — PASS` | passed | still survives |
+| README.md: says `Outcome of H5: success.` | passed | still survives |
+| paper/vernier.tex: says `H6 is as predicted.` | passed | still survives |
+| docs/WRITEUP.md: says `The registered prediction H4 was realised.` | passed | still survives |
+| README.md: says `H2 delivers.` | passed | still survives |
+| docs/MODEL_CARD.md: says `H4 is green.` | passed | still survives |
+| space/README.md: says `H6 materialised.` | passed | still survives |
+| docs/blog-vernier.md: says `Tick against H6.` | passed | still survives |
+| docs/MODEL_CARD.md: says `H2 is home and dry.` | passed | still survives |
 | scripts/distill_rung1.py: names `rater_review_sensitivity_posthoc` and adds the suffix in code | passed | refused |
 | scripts/distill_rung1.py: names `net_overcall_posthoc` and adds the suffix in code | passed | refused |
 | scripts/distill_rung1.py: names `h6_all_labels_refit_check` and adds the suffix in code | passed | refused |
@@ -598,6 +652,34 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in two literals | passed | refused |
 | scripts/export_space_data.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in two variables | passed | refused |
 | scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's every section | passed | still survives |
+| scripts/export_space_data.py: reads a post-hoc artifact by a base64 literal (`h6_all_labels_posthoc.json`) | passed | still survives |
+| scripts/distill_rung1.py: reads a post-hoc artifact by a rot13 literal (`ppi_coverage_surface_posthoc.json`) | passed | still survives |
+| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by hexadecimal bytes (`ppi_coverage_profile_posthoc.json`) | passed | refused |
+| scripts/e2_replication.py: reads a post-hoc artifact by a bytes literal of character codes (`uncertainty_sensitivity.json`) | passed | refused |
+| scripts/e2_replication.py: reads a post-hoc artifact by character codes shifted by one (`net_overcall_posthoc.json`) | passed | refused |
+| scripts/h2_design_effect.py: reads a post-hoc artifact by an upper-case literal lowered (`judge_error_dependence_posthoc.json`) | passed | refused |
+| scripts/e2_replication.py: reads a post-hoc artifact by a slice of a padded literal (`h6_negative_diagnostics.json`) | passed | refused |
+| scripts/export_hf_model.py: reads a post-hoc artifact by an f-string over two variables (`ppi_coverage_profile_posthoc.json`) | passed | refused |
+| scripts/emit_card.py: reads a post-hoc artifact by a conditional expression (`judge_error_dependence_posthoc.json`) | passed | refused |
+| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a star-unpacked join (`cluster_posthoc.json`) | passed | refused |
+| scripts/emit_card.py: reads a post-hoc artifact by a dictionary lookup (`ppi_coverage_profile_posthoc.json`) | passed | refused |
+| scripts/h2_design_effect.py: reads a post-hoc artifact by a function's argument (`ppi_coverage_surface_posthoc.json`) | passed | refused |
+| scripts/h2_design_effect.py: reads a post-hoc artifact by a function's defaults (`ppi_coverage_posthoc.json`) | passed | refused |
+| scripts/e2_replication.py: reads a post-hoc artifact by a class's attributes (`h6_negative_diagnostics.json`) | passed | refused |
+| scripts/emit_card.py: reads a post-hoc artifact by a loop that accumulates (`rater_review_sensitivity_posthoc.json`) | passed | still survives |
+| scripts/e2_replication.py: reads a post-hoc artifact by a name bound twice (`ppi_coverage_surface_posthoc.json`) | passed | refused |
+| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a command-line argument | passed | still survives |
+| scripts/emit_card.py: reads a post-hoc artifact by a name read from another file | passed | still survives |
+| scripts/h2_design_effect.py: reads a post-hoc artifact by a declared variable, in a source that declares none | passed | refused |
+| scripts/h2_design_effect.py: reads a post-hoc artifact by os.listdir filtered by a word | passed | refused |
+| scripts/export_space_data.py: reads a post-hoc artifact by the tracked files, from git | passed | still survives |
+| scripts/export_hf_model.py: reads a post-hoc artifact by a listing called unbound | passed | refused |
+| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a listing through getattr | passed | still survives |
+| scripts/export_hf_model.py: reads a post-hoc artifact by a declared listing's name, rebound | passed | refused |
+| scripts/emit_card.py: reads a post-hoc artifact by a mixed file's last section, by position | passed | still survives |
+| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a mixed file's post-hoc section, key reversed | passed | refused |
+| scripts/distill_rung1.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in a joined tuple | passed | refused |
+| scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's sections, keys filtered by a word | passed | still survives |
 | scripts/export_hf_dataset.py: `cluster_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | refused |
 | scripts/export_hf_dataset.py: `net_overcall_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | refused |
 | scripts/export_hf_dataset.py: `rater_review_sensitivity_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | refused |

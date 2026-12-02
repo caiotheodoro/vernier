@@ -2666,6 +2666,7 @@
     "docs/PRIVACY-ABSENCE.json",
     "docs/R2-REHEARSAL.json",
     "docs/REGISTERED-BOUNDARY-FUZZ-BASELINE.json",
+    "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json",
     "docs/REGISTERED-BOUNDARY-FUZZ.json",
     "space/public/data/frames.json",
     "space/public/data/stats.json"
