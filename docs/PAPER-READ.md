@@ -126,6 +126,12 @@ commit. Steps 1 to 6 take under two minutes on this machine.
    `space/public/data/stats.json` after `make space-stats` (the entry changes the decision
    count). None of these is under `paper/`, so the record stays current.
    `make check-paper-rc` and `make check-paper-rc-status` pass.
+   That commit is a content commit, so `make check-paper-stamp` now fails: run
+   `make paper-tables` and commit the stamp alone once more (D111). The stamp file is the one
+   path under `paper/` the record does not count, so the record is still current; the footer
+   of a PDF built at that head names the record's commit and not the candidate's content
+   commit, and the candidate remains **S**. Every later commit on the branch needs the same
+   closing stamp commit, so make it the last thing done.
 8. If only the entry's number changes at integration: renumber the heading, keep the commit
    in its text, `make paper-rc-read READ=<new number>`, `make space-stats`, commit.
 
