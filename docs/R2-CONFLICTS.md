@@ -12,6 +12,9 @@ Nothing below is a result. Every command below was run only on placeholder recor
 stub into a temporary directory (`tests/test_r2_conflicts.py`), and read-only on the first
 rater's committed store.
 
+`docs/R2-ADJUDICATION.md` builds on this file: each check below classified, what a failure
+means for each option, a packet for the consensus pass, and one command for a stage's state.
+
 It needs a `docs/DECISIONS.md` entry when it is merged. None is written on the worker branch,
 because entry numbers are assigned at integration. None of its commands is part of
 `make validate`.
