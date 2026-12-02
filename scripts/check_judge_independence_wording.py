@@ -139,6 +139,13 @@ _ALLOWED: tuple[tuple[str, str, str], ...] = (
         "said of the gold frames, in a string of a result file; the judge is named two strings earlier "
         "and the sentence splitter reads source code as one sentence",
     ),
+    (
+        "docs/PAPER-READ-COVERAGE.md",
+        'the writeup, the blog and the Space still said "independent judge" and "a year apart"',
+        "a row of D183's ledger that quotes the phrase as the defect an earlier read found in three documents, "
+        "and reports whether it is still there; it offers no judge as independent (tenth integration, D185, "
+        "where D183's page and the gate's reading of every tracked file first met)",
+    ),
 )
 
 # Sentences that carry a negation and still offer a judge as independent: (file, fragment, reason).

@@ -414,6 +414,12 @@ def test_the_gate_is_the_one_the_second_lists_were_written_against_or_an_entry_s
     assert "no prose rule and no part of rule 23 changed" in said
 
 
+_CONTROLS_THE_EARLIER_GATE_REFUSES = (
+    "control:docs/PAPER-READ-COVERAGE.json:added.a_program_can_decide_it",
+    "control:docs/PRIVACY-ABSENCE.json:added.absence_behind_after_merge_refused_where_required",
+)
+
+
 def test_the_first_read_list_is_counted_under_the_gate_it_was_held_out_against() -> None:
     before = json.loads((_ROOT / _BEFORE_JSON).read_text())
     now = json.loads((_ROOT / fuzz.REPORT_JSON).read_text())
@@ -428,10 +434,19 @@ def test_the_first_read_list_is_counted_under_the_gate_it_was_held_out_against()
         assert hashlib.sha256(gate_then).hexdigest() == before["gate_sha256"]
         assert b"23. **Read graph" not in gate_then
     # Rule 23 changed no prose rule: both prose lists come out the same under either gate.
-    for family in ("prose-heldout", "prose-heldout-2", "prose", "control"):
+    for family in ("prose-heldout", "prose-heldout-2", "prose"):
         assert [m for m in before["mutants"] if m["family"] == family] == [m for m in now["mutants"] if m["family"] == family], family
-    # No mutant the earlier gate refused gets through this one.
-    refused_before = {m["id"] for m in before["mutants"] if m["outcome"] == "refused"}
+    # The controls come out the same too, but for two. Each adds to a dated record a boolean under a key that
+    # record's own list allows, and the two keys arrived in the tenth wave, after the earlier gate was committed
+    # (the privacy record's schema /2 and D183's page); that gate's single list has neither and refuses them (D185).
+    controls_before = [m for m in before["mutants"] if m["family"] == "control"]
+    controls_now = [m for m in now["mutants"] if m["family"] == "control"]
+    differ = [b["id"] for b, n in zip(controls_before, controls_now, strict=True) if b != n]
+    assert differ == sorted(_CONTROLS_THE_EARLIER_GATE_REFUSES)
+    assert differ == [m["id"] for m in controls_before if m["outcome"] == "refused"]
+    # No leak the earlier gate refused gets through this one. (The two controls above are not leaks: a control is
+    # a change the gate should let through.)
+    refused_before = {m["id"] for m in before["mutants"] if m["outcome"] == "refused" and m["family"] != "control"}
     assert refused_before <= {m["id"] for m in now["mutants"] if m["outcome"] == "refused"}
     assert now["n_controls_refused"] == 0
 
