@@ -99,6 +99,15 @@ jobs:
       - name: ppi surface stage record (an observation, never a verdict)
         run: python scripts/ppi_surface_independence_audit.py --observe ci-provenance/ppi-surface-stages.json --observe-small
 
+      # D162 item 3, taken once: D143's exact block under each BLAS kernel family this runner's
+      # CPU runs, beside the one line run 46609274616 logged. The committed reconstruction is of
+      # a CPU without the wider vectors a runner may have; this is the same script on a runner.
+      # An observation of what the script finds. It is not hardened as one: the script exits
+      # non-zero if a condition cannot be computed, and that would stop this run. The step is
+      # removed once a record has been taken (the entry that commits the record says so).
+      - name: ppi surface drift reconstruction on this runner (an observation, never a verdict)
+        run: python scripts/ppi_surface_drift_reconstruction.py --out ci-provenance/ppi-surface-drift-reconstruction.json
+
       - run: make validate
 
       # `--slow` adds the check that needs the network: the DINOv2 features are re-extracted on
