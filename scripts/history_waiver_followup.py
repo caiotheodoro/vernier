@@ -19,8 +19,11 @@ head of any other branch, and whether GitHub's own comparison of `HEAD` with the
 with the clone's. `rehearse-removal` builds a scratch remote holding every ref of this clone,
 clones it, runs `apply-removal` where it must refuse, deletes the branch on the scratch remote
 only, runs `apply-removal` again, and then runs `make space-stats` and `make -k validate` on
-the tree that leaves. Two gates are expected to fail there and no other: the ones that hold the
-two dated snapshots to the tree (D125), which the new decision entry makes stale.
+the tree that leaves. Two gates must fail there, the ones that hold the two dated snapshots to
+the tree (D125), which the new decision entry makes stale. Whatever fails, those two and the
+test files with a failure, must fail again when run alone and pass once the snapshots' record
+of the stale file is restated to the tree in the scratch clone (D158). No list of failures
+that are allowed is typed.
 
 `docs/HISTORY-WAIVER-FOLLOWUP.json` is the observation; `docs/HISTORY-WAIVER-FOLLOWUP.md` is
 rendered from it and from nothing else. Each command rewrites its own section and keeps the
@@ -286,8 +289,13 @@ DECISIONS_STEP = "docs/DECISIONS.md"
 # The gates that hold docs/AVAILABILITY.json and docs/HF-PUBLISH-PLAN.json to the tree (D125).
 # Retaking those snapshots needs the network and a pushed commit, which a scratch remote is not.
 SNAPSHOT_GATES = ("check-hf-publish", "check-release-metadata")
-# D149: `tests/test_hf_dry_run.py` holds the publish plan's derived half to the checkout (D145),
-# so it is the fourth file that fails when the removal's new entry makes the plan stale.
+# D158. Until D158 this tuple was compared for equality with the test files that failed, so a
+# further test file that held a snapshot to the tree meant an edit here that made the rehearsal
+# accept more (D149 was that edit, for `tests/test_hf_dry_run.py`). It is now a floor and not a
+# ceiling: each file named here must fail, and what else may fail is typed nowhere. That is
+# decided by `snapshot_counterfactual`: whatever failed has to pass once the snapshots' record
+# of the stale files, and what the snapshots derive from it, is brought up to the tree. Adding
+# a name here can only make the rehearsal refuse more.
 SNAPSHOT_TESTS = (
     "tests/test_check_release_metadata.py",
     "tests/test_hf_dry_run.py",
@@ -296,10 +304,205 @@ SNAPSHOT_TESTS = (
 )
 _MAKE_FAILED = re.compile(r"^make(?:\[\d+\])?: \*\*\* \[[^\]]*?:\d+: ([\w.-]+)\] Error", re.M)
 _PYTEST_SUMMARY = re.compile(r"^=+ (\d[^=]*?) in [\d.]+s(?: \([\d:]+\))? =+$", re.M)
+_PYTEST_QUIET_SUMMARY = re.compile(r"^(\d+ [a-z]+(?:, \d+ [a-z]+)*) in [\d.]+s(?: \([\d:]+\))?$", re.M)
+_TEST_FAILED = re.compile(r"^(?:FAILED|ERROR) (tests/[\w./-]+\.py)(?:::(\S+))?", re.M)
+VALIDATE_STEP = "make -k validate on the committed tree the removal leaves"
+VERDICT_KEYS = (
+    "every_snapshot_gate_failed",
+    "every_named_snapshot_test_file_failed",
+    "every_failure_passes_once_the_snapshots_describe_the_tree",
+    "no_tracked_file_written",
+)
 
 
-def rehearse_removal(root: Path, *, validate: bool, keep_log: Path | None = None) -> dict[str, Any]:  # noqa: PLR0915
+def failed_tests(log: str) -> tuple[list[str], list[str]]:
+    """The test files with a failure or an error in pytest's short summary, and the test ids.
+    An id that holds a space is cut at it; the files are what the rehearsal decides on."""
+    found = _TEST_FAILED.findall(log)
+    return sorted({path for path, _ in found}), sorted({f"{path}::{test}" if test else path for path, test in found})
+
+
+def _pytest_counts(out: str) -> list[str]:
+    return _PYTEST_SUMMARY.findall(out) or _PYTEST_QUIET_SUMMARY.findall(out)
+
+
+def restate_snapshots(work: Path, stale: list[str]) -> dict[str, list[str]]:
+    """Bring the two snapshots' record of the files in `stale` up to the tree at `work` (D158).
+
+    Not a retake: nothing is asked of a host, and the commit, the time and every reading of the
+    far side stay as they were observed. What is restated is what a snapshot says about this
+    repository's own bytes of a stale file, and what the snapshot derives from that by its own
+    rule:
+
+    - `docs/AVAILABILITY.json`: the `repo_sha256` of each compared file whose `repo_path` is
+      stale. `identical` is the comparison of that digest with the Hub's; if restating would
+      change it, that is a new observation and this refuses.
+    - `docs/HF-PUBLISH-PLAN.json`: the staged Space entry (digest, blob id, size) of each path
+      whose tracked source is stale, and then `package_digest`, which is one digest over every
+      staged file's `sha256sum` line and so moves with any of them. The `.md` is rendered again
+      from the `.json`. The sixth wave's attempt restated the entry and not the digest over it,
+      which is why `check-hf-publish` stayed red there.
+
+    Both are found by the structure `scripts/snapshot_freshness.py` reads, with the functions
+    `scripts/hf_publish.py` writes a plan with. Returns, per snapshot, the paths restated."""
+    import hf_publish  # noqa: PLC0415 - heavy to import; only the rehearsal needs it
+    import snapshot_freshness as sf  # noqa: PLC0415
+
+    restated: dict[str, list[str]] = {sf.AVAILABILITY: [], sf.PLAN: []}
+    digests = {path: hashlib.sha256((work / path).read_bytes()).hexdigest() for path in stale}
+
+    text = (work / sf.AVAILABILITY).read_text()
+    snap = json.loads(text)
+    if json.dumps(snap, indent=1, sort_keys=True, ensure_ascii=False) + "\n" != text:
+        raise RuntimeError(f"{sf.AVAILABILITY} is not serialised the way `make availability` writes it")
+    for repo in ("dataset", "model", "space"):
+        for entry in snap["hub"][repo].get("files", {}).values():
+            now = digests.get(entry["repo_path"])
+            if now is None or entry["repo_sha256"] == now:
+                continue
+            if entry.get("identical") is not None and entry["identical"] != (entry.get("hub_sha256") == now):
+                raise RuntimeError(f"{sf.AVAILABILITY}: restating `{entry['repo_path']}` would change its comparison with the Hub's copy; that needs a retake")
+            entry["repo_sha256"] = now
+            restated[sf.AVAILABILITY].append(entry["repo_path"])
+    if restated[sf.AVAILABILITY]:
+        (work / sf.AVAILABILITY).write_text(json.dumps(snap, indent=1, sort_keys=True, ensure_ascii=False) + "\n")
+
+    text = (work / sf.PLAN).read_text()
+    plan = json.loads(text)
+    if hf_publish.plan_text(plan) != text:
+        raise RuntimeError(f"{sf.PLAN} is not serialised the way `make hf-plan` writes it")
+    for path, entry in plan["targets"]["space"]["staged"].items():
+        source = sf._space_source(work, path)
+        rel = source.relative_to(work).as_posix() if source is not None else None
+        if rel is None or rel not in digests or entry["sha256"] == digests[rel]:
+            continue
+        data = (work / rel).read_bytes()
+        entry.update({"sha256": digests[rel], "git_oid": hf_publish.git_blob_oid(data), "size": len(data)})
+        restated[sf.PLAN].append(rel)
+    if restated[sf.PLAN]:
+        plan["package_digest"] = hf_publish.package_digest(plan)
+        (work / sf.PLAN).write_text(hf_publish.plan_text(plan))
+        (work / sf.PLAN).with_suffix(".md").write_text(hf_publish.render(plan))
+    return {name: sorted(paths) for name, paths in restated.items()}
+
+
+def counterfactual_holds(observed: dict[str, Any]) -> bool:
+    """Whether a counterfactual's observations say every failure was the snapshots'. A function
+    of the record alone, so `check` asks it again of the committed one."""
+    import snapshot_freshness as sf  # noqa: PLC0415
+
+    control, treated = observed.get("alone_before_the_restatement") or {}, observed.get("after_the_restatement") or {}
+    files = observed.get("test_files_rerun") or []
+    return bool(
+        observed.get("stale_files")
+        and files
+        and observed.get("targets_rerun")
+        # the control: each file that failed in the suite fails when run alone, so the failure
+        # is not one that needs the rest of the suite to happen
+        and control.get("test_files_failing") == files
+        and all(observed.get("records_restated", {}).get(name) for name in (sf.AVAILABILITY, sf.PLAN))
+        and observed.get("files_touched")
+        and set(observed["files_touched"]) <= set(sf.SNAPSHOT_FILES)
+        and treated.get("snapshot_freshness_exit") == 0
+        and treated.get("pytest_exit") == 0
+        and treated.get("test_files_failing") == []
+        and treated.get("make_exit") == 0
+        and treated.get("targets_failing") == []
+        and observed.get("restored") is True
+    )
+
+
+def snapshot_counterfactual(work: Path, stale: list[str], test_files: list[str], targets: list[str], env: dict[str, str]) -> dict[str, Any]:
+    """Would what failed pass if the snapshots described the tree? Asked in the scratch clone.
+
+    `stale` are the files `scripts/snapshot_freshness.py` named: files both snapshots hashed and
+    the removal changed. The failed test files are first run alone on the tree as committed
+    (the control: a failure that only happens inside the whole suite is not shown to be the
+    snapshots'). Then `restate_snapshots` rewrites the snapshots' record of those files, and
+    nothing else in the tree is touched; the snapshot check, the failed test files and the
+    failed targets other than `test` are run again. The four snapshot files are restored.
+
+    What this shows is narrow and is what the rehearsal needs: each failure depends on the
+    snapshots' record of those files and on nothing else the removal did. A failure with
+    another cause is still a failure after the restatement. It proves nothing about the hosts."""
+    import snapshot_freshness as sf  # noqa: PLC0415
+
+    def pytest_run() -> dict[str, Any]:
+        if not test_files:
+            return {"pytest_exit": None, "pytest": [], "test_files_failing": []}
+        run = _sh(work, sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", *test_files, env=env)
+        return {"pytest_exit": run.returncode, "pytest": _pytest_counts(run.stdout), "test_files_failing": failed_tests(run.stdout + run.stderr)[0]}
+
+    observed: dict[str, Any] = {"stale_files": sorted(stale), "test_files_rerun": sorted(test_files), "targets_rerun": sorted(targets)}
+    observed["alone_before_the_restatement"] = pytest_run()
+    try:
+        observed["records_restated"] = restate_snapshots(work, stale)
+        observed["files_touched"] = sorted(line[3:] for line in hwc._git(work, "status", "--porcelain").splitlines())
+        fresh = _sh(work, sys.executable, str(work / "scripts" / "snapshot_freshness.py"), env=env)
+        treated: dict[str, Any] = {"snapshot_freshness_exit": fresh.returncode, **pytest_run()}
+        gates = _sh(work, "make", "-k", *targets, env=env) if targets else None
+        treated["make_exit"] = gates.returncode if gates else None
+        treated["targets_failing"] = sorted(set(_MAKE_FAILED.findall(gates.stdout + gates.stderr))) if gates else []
+        observed["after_the_restatement"] = treated
+    finally:
+        hwc._git(work, "checkout", "--", *sf.SNAPSHOT_FILES)
+    observed["restored"] = hwc._git(work, "status", "--porcelain").strip() == ""
+    observed["holds"] = counterfactual_holds(observed)
+    return observed
+
+
+def validate_verdict(targets_failed: list[str], test_files_failed: list[str], written: list[str], counterfactual: dict[str, Any] | None) -> dict[str, bool]:
+    """The rule for the `make -k validate` step, as four statements that must all hold (D158).
+
+    No list of failures that are allowed is typed. `SNAPSHOT_GATES` and `SNAPSHOT_TESTS` say
+    what must fail, because each holds a snapshot to the tree and the removal makes the
+    snapshots stale; one of them passing is a gate that stopped looking. Whether anything
+    that failed, named or not, is that kind of failure is the counterfactual's answer."""
+    return {
+        "every_snapshot_gate_failed": set(SNAPSHOT_GATES) <= set(targets_failed) and "test" in targets_failed,
+        "every_named_snapshot_test_file_failed": set(SNAPSHOT_TESTS) <= set(test_files_failed),
+        "every_failure_passes_once_the_snapshots_describe_the_tree": bool(
+            counterfactual
+            and counterfactual_holds(counterfactual)
+            and counterfactual.get("test_files_rerun") == sorted(test_files_failed)
+            and counterfactual.get("targets_rerun") == sorted(t for t in targets_failed if t != "test")
+        ),
+        "no_tracked_file_written": not written,
+    }
+
+
+def validate_step_problems(rehearsal: dict[str, Any]) -> list[str]:
+    """D158. A record whose rehearsal ran `make validate` is held to the rule as it stands: the
+    step carries the counterfactual and the verdict, and both are what the recorded
+    observations give when the rule is applied to them again."""
+    if rehearsal.get("validate_narrowed_to"):
+        return ["removal rehearsal: a narrowed run (`--narrow-to`) is a trial of the rule and not a record of `make validate`; run `make waiver-followup-rehearse`"]
+    if not rehearsal.get("validate_ran"):
+        return []
+    step = next((s for s in rehearsal["steps"] if s["step"] == VALIDATE_STEP), None)
+    if step is None:
+        return [f"removal rehearsal: `make validate` is recorded as run and there is no step '{VALIDATE_STEP}'"]
+    observed = step["observed"] if isinstance(step["observed"], dict) else {}
+    if "verdict" not in observed or "counterfactual" not in observed:
+        return [
+            "removal rehearsal: the validate step was decided by the rule before D158 (the failing test files equal "
+            "to a typed list, D149) and holds no counterfactual; run `make waiver-followup-rehearse`"
+        ]
+    again = validate_verdict(observed.get("targets_failed", []), observed.get("test_files_failed", []), observed.get("also_changed", []), observed["counterfactual"])
+    problems = [f"removal rehearsal: the validate step's verdict `{key}` does not hold" for key in VERDICT_KEYS if not again[key]]
+    if observed["verdict"] != again or bool(step["ok"]) != all(again.values()):
+        problems.append("removal rehearsal: the validate step's recorded verdict is not what its recorded observations give")
+    if (observed["counterfactual"] or {}).get("holds") != counterfactual_holds(observed["counterfactual"] or {}):
+        problems.append("removal rehearsal: the counterfactual's recorded `holds` is not what its recorded observations give")
+    return problems
+
+
+def rehearse_removal(root: Path, *, validate: bool, keep_log: Path | None = None, narrow: list[str] | None = None) -> dict[str, Any]:  # noqa: PLR0915
     """Run the runbook's steps 3 to 5 against a scratch remote, and record each expectation.
+
+    `narrow` (D158) is for trying the validate step's rule without the cost of `make validate`:
+    only the snapshot gates are made and only the test files given are run. Such a run is
+    marked, is never written to the committed record, and `check` refuses it as one.
 
     The scratch remote is a bare repository holding every ref of `root` as a branch or tag; the
     scratch clone is cloned from it through git's transport and stands for the owner's clone.
@@ -320,6 +523,8 @@ def rehearse_removal(root: Path, *, validate: bool, keep_log: Path | None = None
         "python": ".".join(str(n) for n in sys.version_info[:3]),
         "validate_requested": validate,
     }
+    if narrow is not None:
+        record["validate_narrowed_to"] = {"targets": sorted((*SNAPSHOT_GATES, "test")), "test_files": sorted(narrow)}
     env = {**os.environ, "PATH": f"{Path(sys.executable).parent}{os.pathsep}{os.environ.get('PATH', '')}"}
     env |= {
         "GIT_AUTHOR_NAME": "rehearsal", "GIT_AUTHOR_EMAIL": "rehearsal@example.invalid",
@@ -411,19 +616,33 @@ def rehearse_removal(root: Path, *, validate: bool, keep_log: Path | None = None
             commit = _sh(work, "git", "commit", "-q", "-m", "secret-scan: remove the history waiver; its branch is deleted", env=env)
             clean = hwc._git(work, "status", "--porcelain").strip() == ""
             step("commit in the scratch clone", "the tree is clean afterwards", {"exit": commit.returncode, "clean": clean}, commit.returncode == 0 and clean)
-            run = _sh(work, "make", "-k", "validate", env=env)
+            if narrow is None:
+                run = _sh(work, "make", "-k", "validate", env=env)
+            else:
+                run = _sh(work, "make", "-k", *SNAPSHOT_GATES, "test", env={**env, "PYTEST_ADDOPTS": " ".join(sorted(narrow))})
             log = run.stdout + run.stderr
             if keep_log is not None:
                 keep_log.write_text(log)
             summaries = _PYTEST_SUMMARY.findall(run.stdout)
             failed = sorted(set(_MAKE_FAILED.findall(log)))
-            tests_failed = sorted(set(re.findall(r"^FAILED (tests/[\w.]+)::", log, re.M)))
+            tests_failed, test_ids = failed_tests(log)
             written = sorted(line[3:] for line in hwc._git(work, "status", "--porcelain").splitlines())
+            other_targets = [t for t in failed if t != "test"]
+            # Not asked of a tree the run wrote to: the restatement must be the only difference.
+            counterfactual = None if written else snapshot_counterfactual(work, named, tests_failed, other_targets, env)
+            verdict = validate_verdict(failed, tests_failed, written, counterfactual)
             step(
-                "make -k validate on the committed tree the removal leaves",
-                "the only targets that fail are the two snapshot gates and the test suite, and the only test files with a failure are the four that hold the snapshots; no tracked file is written",
-                {"exit": run.returncode, "pytest": summaries, "targets_failed": failed, "test_files_failed": tests_failed, "also_changed": written, "log_sha256": _sha256(log)},
-                failed == sorted((*SNAPSHOT_GATES, "test")) and tests_failed == list(SNAPSHOT_TESTS) and not written,
+                VALIDATE_STEP,
+                "the two snapshot gates and the test suite fail, and each test file named as holding a snapshot has a failure; "
+                "whatever failed, named or not, fails again when run alone and passes once the snapshots' record of the file the "
+                "snapshot check named is restated to the tree and nothing else is changed (D158); no tracked file is written",
+                {
+                    "exit": run.returncode, "pytest": summaries, "targets_failed": failed, "test_files_failed": tests_failed, "tests_failed": test_ids,
+                    "must_fail": {"targets": sorted((*SNAPSHOT_GATES, "test")), "test_files": list(SNAPSHOT_TESTS)},
+                    "not_named_and_failed": sorted((set(failed) - {*SNAPSHOT_GATES, "test"}) | (set(tests_failed) - set(SNAPSHOT_TESTS))),
+                    "counterfactual": counterfactual, "verdict": verdict, "also_changed": written, "log_sha256": _sha256(log),
+                },  # fmt: skip
+                all(verdict.values()),
             )
     record["steps"] = steps
     record["all_ok"] = all(s["ok"] for s in steps)
@@ -596,11 +815,28 @@ def render(report: dict[str, Any]) -> str:  # noqa: C901, PLR0912, PLR0915 - one
             "`docs/AVAILABILITY.json` and `docs/HF-PUBLISH-PLAN.json` both hash that file (D125). The runbook in "
             "`docs/HISTORY-WAIVER-CLEANUP.md` now commits and pushes first, retakes the two snapshots, and "
             "validates after. The rehearsal cannot retake them, since that needs the network and a commit GitHub "
-            "has, so what it holds is narrower: after the commit, those two gates and the tests that hold the same "
-            "snapshots are all that fails, and the snapshot check names that file alone. A first rehearsal validated "
+            "has, so what it holds is narrower"
+            + (
+                ": after the commit, those two gates and the tests that hold the same snapshots fail, the snapshot "
+                "check names that file alone, and everything that failed fails again when run alone and passes once "
+                "the snapshots' record of that file is restated to the tree in the scratch clone (D158). No list of "
+                "test files that may fail is typed: the named ones must fail, and a failure the restatement does not "
+                "cure fails the rehearsal whatever file it is in. The restatement is not a retake and says nothing "
+                "about the hosts. "
+                if _decided_by_counterfactual(reh)
+                else ": after the commit, those two gates and the tests that hold the same "
+                "snapshots are all that fails, and the snapshot check names that file alone. "
+            )
+            + "A first rehearsal validated "
             "before committing and two more things failed, `check-deterministic` and two tests that read the list "
             "of tracked files, both because the removal deletes a tracked file; that is why step 5 commits first.\n"
         )
+        if reh["validate_ran"] and not _decided_by_counterfactual(reh):
+            w(
+                "This run is of the rule before D158: the test files with a failure were compared for equality with "
+                "a typed list of four (D149), and no counterfactual was run. The rule has changed since, and "
+                "`make validate` refuses this record until `make waiver-followup-rehearse` is run again.\n"
+            )
         w(
             "Limits. The scratch remote is a local repository, not GitHub: branch protection, the push itself, the "
             "snapshot retake and CI are not exercised. The decision entry the rehearsal wrote names the scratch "
@@ -615,6 +851,11 @@ def render(report: dict[str, Any]) -> str:  # noqa: C901, PLR0912, PLR0915 - one
             "rehearsed is not in `HEAD`'s history, until this is run again (D156).\n"
         )
     return "\n".join(o)
+
+
+def _decided_by_counterfactual(rehearsal: dict[str, Any]) -> bool:
+    step = next((s for s in rehearsal["steps"] if s["step"] == VALIDATE_STEP), None)
+    return bool(step and isinstance(step["observed"], dict) and "verdict" in step["observed"])
 
 
 def rehearsed_entry(rehearsal: dict[str, Any]) -> list[str] | None:
@@ -689,7 +930,9 @@ def not_in_history_problems(root: Path, report: dict[str, Any]) -> list[str]:
 
 
 def check(root: Path) -> int:
-    """Offline. The page is the rendering; no recorded check failed; the rehearsal is of the
+    """Offline. The page is the rendering; no recorded check failed; the rehearsal's validate
+    step was decided by the rule as it stands (D158) and its verdict is what its observations
+    give; the rehearsal is of the
     removal edit as it stands and appended the entry number that is still the next free one; a
     section that needs the branch agrees with a recomputation where the clone holds it, and
     was observed on a commit in `HEAD`'s history."""
@@ -705,6 +948,7 @@ def check(root: Path) -> int:
         problems.extend(f"github: {k} does not hold" for k, val in gh["verdict"].items() if not val)
     if reh:
         problems.extend(f"removal rehearsal: step '{s['step']}' was not as expected" for s in reh["steps"] if not s["ok"])
+        problems.extend(validate_step_problems(reh))
         if waivers and reh["removal_inputs_sha256"] != removal_inputs_digest(root):
             problems.append("removal rehearsal: the removal edit changed since it was rehearsed; run `make waiver-followup-rehearse`")
         if waivers:
@@ -741,6 +985,8 @@ def main(argv: list[str] | None = None) -> int:
     rehearse = sub.add_parser("rehearse-removal", help="the post-delete path in a scratch remote and clone")
     rehearse.add_argument("--validate", action="store_true", help="also run `make validate` on the tree the removal leaves")
     rehearse.add_argument("--keep-log", type=Path, default=None, help="write the `make validate` output here (not committed)")
+    rehearse.add_argument("--narrow-to", nargs="+", default=None, metavar="TEST_FILE", help="with --validate and --out: make the snapshot gates only and run these test files only (D158); not a record")
+    rehearse.add_argument("--out", type=Path, default=None, help="where a narrowed run is written; the committed record is not touched")
     sub.add_parser("render", help="re-render the .md from the committed .json")
     sub.add_parser("check", help="offline consistency of the committed record")
     args = parser.parse_args(argv)
@@ -761,6 +1007,13 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "github":
             report["github"] = github_section(root, args.remote)
             ok = all(report["github"]["verdict"].values())
+        elif args.narrow_to is not None:
+            if not args.validate or args.out is None or args.out.resolve() in ((root / REPORT_JSON).resolve(), (root / REPORT_MD).resolve()):
+                raise ValueError("--narrow-to needs --validate and an --out that is not the committed record")
+            narrowed = rehearse_removal(root, validate=True, keep_log=args.keep_log, narrow=args.narrow_to)
+            args.out.write_text(json.dumps(narrowed, indent=2, ensure_ascii=False) + "\n")
+            print(f"history-waiver-followup: narrowed rehearsal written to {args.out}; {'holds' if narrowed['all_ok'] else 'DOES NOT HOLD'}. The committed record is unchanged.")
+            return 0 if narrowed["all_ok"] else 1
         else:
             report["removal_rehearsal"] = rehearse_removal(root, validate=args.validate, keep_log=args.keep_log)
             ok = report["removal_rehearsal"]["all_ok"]
