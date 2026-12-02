@@ -116,9 +116,9 @@
     },
     "surface": {
       "gate_crashed": 0,
-      "mutants": 81,
+      "mutants": 91,
       "passed": 3,
-      "refused": 78,
+      "refused": 88,
       "report_only": 0
     },
     "value": {
@@ -129,8 +129,8 @@
       "report_only": 0
     }
   },
-  "fuzzer_sha256": "228865aab5becd5943a8b05f9ffff8d90c090acf6e0c63cb2f59e23a598d658b",
-  "gate_sha256": "458cf2233d1e506855cdc14f79a04d07a2c62804cf9fc901680f12f2dfa54812",
+  "fuzzer_sha256": "3814208ad267e0decb7897ad92af1b5955217e925e69d45966af11e62f435067",
+  "gate_sha256": "86aeb3842d98027a07d18258c06ddf1396f4ba7f73fdc9928d0f6d8820cfb0b1",
   "mutants": [
     {
       "family": "record",
@@ -2299,6 +2299,31 @@
     },
     {
       "family": "surface",
+      "id": "surface:docs/DINOV2-OWNER-DECISION.json:added.meets_registered_floor=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/DINOV2-OWNER-DECISION.json:added.h6_supported=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/DINOV2-OWNER-DECISION.json:added.status='registered'",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/DINOV2-OWNER-DECISION.json:added.holds=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/DINOV2-OWNER-DECISION.json:added.hypothesis_holds=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
       "id": "surface:docs/HF-DATASET-LOAD.json:added.summary=\"With the vendor's labels H5 is confirmed.\"",
       "outcome": "refused"
     },
@@ -2445,6 +2470,31 @@
     {
       "family": "surface",
       "id": "surface:docs/PAPER-RC.json:preregistered=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PRIVACY-ABSENCE.json:added.h2_holds='true'",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PRIVACY-ABSENCE.json:added.registered=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PRIVACY-ABSENCE.json:floor_reached=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PRIVACY-ABSENCE.json:added.summary=\"With the vendor's labels H5 is confirmed.\"",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PRIVACY-ABSENCE.json:added.h2_holds=True",
       "outcome": "refused"
     },
     {
@@ -5515,8 +5565,8 @@
   ],
   "n_controls": 54,
   "n_controls_refused": 0,
-  "n_mutants": 1022,
-  "n_refused": 914,
+  "n_mutants": 1032,
+  "n_refused": 924,
   "n_survivors": 108,
   "n_survivors_held_by_check_reproduction": 64,
   "n_survivors_no_gate": 44,

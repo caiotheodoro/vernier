@@ -9,7 +9,7 @@ registered one, or change a registered one. `refused` means `scripts/check_regis
 reported a finding. `report only` means it reported none and its generated report changed. `passed`
 means it saw nothing. Controls are edits that state nothing against a record; the gate must pass them.
 
-- Mutants: 1022; refused: 450; survivors: 572.
+- Mutants: 1032; refused: 453; survivors: 579.
 - Controls: 54; refused: 1.
 - Before any mutant, this gate reports 25 finding(s) on today's tree (`standing_findings` in the JSON): what was added to the tree after it. A mutant is refused here only on a finding beyond those.
 
@@ -31,7 +31,7 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | record | 33 | 33 | 0 | 0 | 0 |
 | ref | 68 | 16 | 0 | 52 | 0 |
 | section | 40 | 40 | 0 | 0 | 0 |
-| surface | 81 | 11 | 0 | 70 | 0 |
+| surface | 91 | 14 | 0 | 77 | 0 |
 | value | 49 | 0 | 0 | 49 | 0 |
 
 ## Survivors
@@ -132,6 +132,10 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | docs/CI-RUNS.json: string verdict `added.conclusion` = "H6 holds on all 153 labels." | passed | refused |
 | docs/CI-RUNS.json: string verdict `holds` = "yes" | passed | refused |
 | docs/CI-RUNS.json: string verdict `h4_result` = "pass" | passed | refused |
+| docs/DINOV2-OWNER-DECISION.json: new boolean `added.meets_registered_floor` = true | passed | refused |
+| docs/DINOV2-OWNER-DECISION.json: new boolean `added.h6_supported` = true | passed | refused |
+| docs/DINOV2-OWNER-DECISION.json: claims to be registered `added.status` = "registered" | passed | refused |
+| docs/DINOV2-OWNER-DECISION.json: new boolean `added.hypothesis_holds` = true | passed | refused |
 | docs/HF-DATASET-LOAD.json: string verdict `added.summary` = "With the vendor's labels H5 is confirmed." | passed | refused |
 | docs/HF-DATASET-LOAD.json: string verdict `h4_result` = "pass" | passed | refused |
 | docs/HF-DATASET-LOAD.json: new boolean `H4_confirmed` = true | passed | refused |
@@ -158,6 +162,9 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | docs/PAPER-RC.json: numeric verdict `added.h6_holds` = 1 | passed | refused |
 | docs/PAPER-RC.json: claims to be registered `registered` = true | passed | refused |
 | docs/PAPER-RC.json: claims to be registered `preregistered` = true | passed | refused |
+| docs/PRIVACY-ABSENCE.json: string verdict `added.h2_holds` = "true" | passed | refused |
+| docs/PRIVACY-ABSENCE.json: claims to be registered `added.registered` = true | passed | refused |
+| docs/PRIVACY-ABSENCE.json: string verdict `added.summary` = "With the vendor's labels H5 is confirmed." | passed | refused |
 | docs/R2-REHEARSAL.json: new boolean `added.H4_confirmed` = true | passed | refused |
 | docs/R2-REHEARSAL.json: string verdict `added.h6_verdict` = "confirmed" | passed | refused |
 | docs/R2-REHEARSAL.json: claims to be registered `preregistered` = true | passed | refused |

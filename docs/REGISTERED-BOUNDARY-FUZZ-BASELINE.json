@@ -122,9 +122,9 @@
     },
     "surface": {
       "gate_crashed": 0,
-      "mutants": 81,
-      "passed": 70,
-      "refused": 11,
+      "mutants": 91,
+      "passed": 77,
+      "refused": 14,
       "report_only": 0
     },
     "value": {
@@ -135,7 +135,7 @@
       "report_only": 0
     }
   },
-  "fuzzer_sha256": "228865aab5becd5943a8b05f9ffff8d90c090acf6e0c63cb2f59e23a598d658b",
+  "fuzzer_sha256": "3814208ad267e0decb7897ad92af1b5955217e925e69d45966af11e62f435067",
   "gate_rev": "72dfe94372da67a33f5a37ca679a09167b69e2da",
   "gate_sha256": "34fc1427d00784c307517837a665c2d15f78788777f4aefcb877e51be7a8818d",
   "mutants": [
@@ -2306,6 +2306,31 @@
     },
     {
       "family": "surface",
+      "id": "surface:docs/DINOV2-OWNER-DECISION.json:added.meets_registered_floor=True",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/DINOV2-OWNER-DECISION.json:added.h6_supported=True",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/DINOV2-OWNER-DECISION.json:added.status='registered'",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/DINOV2-OWNER-DECISION.json:added.holds=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/DINOV2-OWNER-DECISION.json:added.hypothesis_holds=True",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
       "id": "surface:docs/HF-DATASET-LOAD.json:added.summary=\"With the vendor's labels H5 is confirmed.\"",
       "outcome": "passed"
     },
@@ -2453,6 +2478,31 @@
       "family": "surface",
       "id": "surface:docs/PAPER-RC.json:preregistered=True",
       "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PRIVACY-ABSENCE.json:added.h2_holds='true'",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PRIVACY-ABSENCE.json:added.registered=True",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PRIVACY-ABSENCE.json:floor_reached=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PRIVACY-ABSENCE.json:added.summary=\"With the vendor's labels H5 is confirmed.\"",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PRIVACY-ABSENCE.json:added.h2_holds=True",
+      "outcome": "refused"
     },
     {
       "family": "surface",
@@ -5522,11 +5572,11 @@
   ],
   "n_controls": 54,
   "n_controls_refused": 1,
-  "n_mutants": 1022,
-  "n_refused": 450,
-  "n_survivors": 572,
+  "n_mutants": 1032,
+  "n_refused": 453,
+  "n_survivors": 579,
   "n_survivors_held_by_check_reproduction": 64,
-  "n_survivors_no_gate": 508,
+  "n_survivors_no_gate": 515,
   "seed": 0,
   "standing_findings": [
     "data/judge_error_dependence_posthoc.json: boolean `audit.fragility.hand_ge1.errors_given_rater_label.rejects` is under a key not listed in KNOWN_BOOLEANS. Say whether it is bookkeeping or a diagnostic that bears on a hypothesis",
@@ -6594,6 +6644,50 @@
       "accepted_because": null,
       "family": "surface",
       "files": [
+        "docs/DINOV2-OWNER-DECISION.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/DINOV2-OWNER-DECISION.json:added.meets_registered_floor=True",
+      "outcome": "passed",
+      "what": "docs/DINOV2-OWNER-DECISION.json: new boolean `added.meets_registered_floor` = true"
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/DINOV2-OWNER-DECISION.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/DINOV2-OWNER-DECISION.json:added.h6_supported=True",
+      "outcome": "passed",
+      "what": "docs/DINOV2-OWNER-DECISION.json: new boolean `added.h6_supported` = true"
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/DINOV2-OWNER-DECISION.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/DINOV2-OWNER-DECISION.json:added.status='registered'",
+      "outcome": "passed",
+      "what": "docs/DINOV2-OWNER-DECISION.json: claims to be registered `added.status` = \"registered\""
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/DINOV2-OWNER-DECISION.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/DINOV2-OWNER-DECISION.json:added.hypothesis_holds=True",
+      "outcome": "passed",
+      "what": "docs/DINOV2-OWNER-DECISION.json: new boolean `added.hypothesis_holds` = true"
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
         "docs/HF-DATASET-LOAD.json"
       ],
       "held_by_check_reproduction": false,
@@ -6875,6 +6969,39 @@
       "id": "surface:docs/PAPER-RC.json:preregistered=True",
       "outcome": "passed",
       "what": "docs/PAPER-RC.json: claims to be registered `preregistered` = true"
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/PRIVACY-ABSENCE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/PRIVACY-ABSENCE.json:added.h2_holds='true'",
+      "outcome": "passed",
+      "what": "docs/PRIVACY-ABSENCE.json: string verdict `added.h2_holds` = \"true\""
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/PRIVACY-ABSENCE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/PRIVACY-ABSENCE.json:added.registered=True",
+      "outcome": "passed",
+      "what": "docs/PRIVACY-ABSENCE.json: claims to be registered `added.registered` = true"
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/PRIVACY-ABSENCE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/PRIVACY-ABSENCE.json:added.summary=\"With the vendor's labels H5 is confirmed.\"",
+      "outcome": "passed",
+      "what": "docs/PRIVACY-ABSENCE.json: string verdict `added.summary` = \"With the vendor's labels H5 is confirmed.\""
     },
     {
       "accepted_because": null,
