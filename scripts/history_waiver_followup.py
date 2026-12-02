@@ -307,6 +307,7 @@ _PYTEST_SUMMARY = re.compile(r"^=+ (\d[^=]*?) in [\d.]+s(?: \([\d:]+\))? =+$", r
 _PYTEST_QUIET_SUMMARY = re.compile(r"^(\d+ [a-z]+(?:, \d+ [a-z]+)*) in [\d.]+s(?: \([\d:]+\))?$", re.M)
 _TEST_FAILED = re.compile(r"^(?:FAILED|ERROR) (tests/[\w./-]+\.py)(?:::(\S+))?", re.M)
 VALIDATE_STEP = "make -k validate on the committed tree the removal leaves"
+VALIDATE_NOT_RUN_STEP = "make -k validate not run: an earlier step was not as expected"
 VERDICT_KEYS = (
     "every_snapshot_gate_failed",
     "every_named_snapshot_test_file_failed",
@@ -624,6 +625,19 @@ def rehearse_removal(root: Path, *, validate: bool, keep_log: Path | None = None
             {"exit": stale.returncode, "files_named": named},
             stale.returncode == 1 and named == [SPACE_STATS],
         )
+        # D171. `make -k validate` is read as what the removal leaves, and that reading needs every
+        # step before it: where `make space-stats` fails (an environment without one of its imports
+        # is enough) the statistics are not rewritten, the snapshots are not stale, and a snapshot
+        # gate passes for a reason that says nothing about the gate. So it is not run then.
+        not_as_expected = [s["step"] for s in steps if not s["ok"]]
+        if validate and not_as_expected:
+            step(
+                VALIDATE_NOT_RUN_STEP,
+                "every step before it is as expected, so that what fails in `make -k validate` can be read as what the removal leaves",
+                {"not_as_expected": not_as_expected},
+                False,
+            )
+            validate = False
         if validate:
             # The runbook commits before it validates: two gates compare the work tree with HEAD
             # and read the list of tracked files, and the removal deletes a tracked file.

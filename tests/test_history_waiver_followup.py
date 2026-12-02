@@ -164,7 +164,11 @@ def _removal_ready(root: Path) -> None:
     (root / ".gitignore").write_text("__pycache__/\n")
     # Stands for the D125 gate: the removal's decision entry makes the two dated snapshots stale.
     (root / "scripts" / "snapshot_freshness.py").write_text(
-        "import sys\nprint('  docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space) as it was; changed')\nsys.exit(1)\n"
+        # The names are the real module's: the follow-up's check imports them to read a counterfactual (D171).
+        'import sys\nAVAILABILITY = "docs/AVAILABILITY.json"\nPLAN = "docs/HF-PUBLISH-PLAN.json"\n'
+        'SNAPSHOT_FILES = (AVAILABILITY, "docs/AVAILABILITY.md", PLAN, "docs/HF-PUBLISH-PLAN.md")\n'
+        "if __name__ == '__main__':\n"
+        "    print('  docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space) as it was; changed')\n    sys.exit(1)\n"
     )
     waivers = {_blob_id(root): fixture}
     evidence: dict[str, Any] = {"schema": 1, "generated_by": "test", "head_commit": "0" * 40, "remote_observation": None, "post_delete": None}
@@ -207,7 +211,34 @@ def test_a_removal_that_leaves_the_tree_wrong_is_reported_not_passed(repo: Path,
     assert not record["all_ok"] and [s["step"] for s in record["steps"] if not s["ok"]] == ["make space-stats"]
 
 
+def test_validate_is_not_run_on_a_tree_an_earlier_step_did_not_leave_as_expected(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:  # noqa: F811
+    """D171. The eighth wave's narrowed trial ran in an environment where `make space-stats` could not
+    import scipy: the statistics were not rewritten, the snapshots stayed fresh, and a snapshot gate
+    and its test file passed. What `make validate` says on such a tree is not about the removal."""
+    if not secret_scan.HISTORY_WAIVERS:
+        pytest.skip("the waiver is removed: there is no removal left to rehearse")
+    _removal_ready(repo)
+    makefile = (repo / "Makefile").read_text().replace("\t@true\n", "\t@false\n")
+    (repo / "Makefile").write_text(makefile + "\nvalidate:\n\t@touch validate-was-run && git add validate-was-run\n")
+    _commit(repo, "a stats target that fails, and a validate that leaves a mark")
+    monkeypatch.setattr(secret_scan, "HISTORY_WAIVERS", {_blob_id(repo): _waiver()})
+    record = hwf.rehearse_removal(repo, validate=True)
+    assert [s["step"] for s in record["steps"] if not s["ok"]] == ["make space-stats", hwf.VALIDATE_NOT_RUN_STEP]
+    assert record["steps"][-1]["observed"] == {"not_as_expected": ["make space-stats"]}
+    assert record["validate_requested"] is True and record["validate_ran"] is False and not record["all_ok"]
+    assert not any(s["step"] in (hwf.VALIDATE_STEP, "commit in the scratch clone") for s in record["steps"])
+    rendered = hwf.render({"schema": 1, "clone": None, "github": None, "removal_rehearsal": record})
+    assert hwf.VALIDATE_NOT_RUN_STEP in rendered and "`make validate` was not part of this run." in rendered
+
+
 # --- the committed record ---------------------------------------------------------------------------
+
+
+def test_the_scratch_stand_in_for_the_snapshot_check_has_the_real_modules_names() -> None:
+    import snapshot_freshness as sf  # noqa: PLC0415
+
+    assert (sf.AVAILABILITY, sf.PLAN) == ("docs/AVAILABILITY.json", "docs/HF-PUBLISH-PLAN.json")
+    assert sf.SNAPSHOT_FILES == (sf.AVAILABILITY, "docs/AVAILABILITY.md", sf.PLAN, "docs/HF-PUBLISH-PLAN.md")
 
 
 def _record() -> dict[str, Any]:
