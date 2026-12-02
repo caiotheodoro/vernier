@@ -137,7 +137,7 @@ net-overcall: ## Post hoc (D103): exact paired McNemar test of net over-calling 
 rater-review-sensitivity: ## Post hoc (D142): the direction-of-error tests with the blind review labels standing in for the primary ones on the 36 reviewed frames, and how many rater reversals each pooled test tolerates. No label or published figure changes.
 	python3 scripts/rater_review_sensitivity_posthoc.py
 
-deff-jackknife-coverage: ## Post hoc (D178): simulated coverage of D171's normal jackknife intervals on the design effects, in six populations per cell, with alternative intervals for the observed data. Run after `make cluster-posthoc`. `--check` compares without writing.
+deff-jackknife-coverage: ## Post hoc (D182): simulated coverage of D171's normal jackknife intervals on the design effects, in six populations per cell, with alternative intervals for the observed data. Run after `make cluster-posthoc`. `--check` compares without writing.
 	python3 scripts/deff_jackknife_coverage_posthoc.py
 
 judge-error-dependence: ## Post hoc (D158): agreement between the two judges and the dependence of their errors against the primary labels, with exact tests of independence given the rater's label and the corpus. No label or published figure changes.

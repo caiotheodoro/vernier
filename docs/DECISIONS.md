@@ -5595,7 +5595,7 @@ Written by the ninth integration on `hillclimb/w9-integrated-vernier`, after D17
 
 **Reversal.** Revert this entry's commit; the record of `2995d29` then stands, stale, as D176 says. If any later commit changes the paper, the card, `CITATION.cff` or `.zenodo.json`, the record goes stale again and `docs/PAPER-READ.md` case B applies with `71bfbc1` as the previous candidate.
 
-## D178 — The normal jackknife intervals D171 put on the design effects do not hold their level in simulation, and miss on one side: "above 1" is conservative and stands, "below 2" stands under most alternative intervals and not all; the paper no longer says both halves hold beyond the points (2026-12-02 UTC, post hoc)
+## D182 — The normal jackknife intervals D171 put on the design effects do not hold their level in simulation, and miss on one side: "above 1" is conservative and stands, "below 2" stands under most alternative intervals and not all; the paper no longer says both halves hold beyond the points (2026-12-02 UTC, post hoc)
 
 Written on `hillclimb/w10/vernier-jackknife-coverage-validation`, cut from the head of `hillclimb/w9-integrated-vernier` (`d649a6c`). No earlier entry is edited. No label, membership manifest, frozen file, registered record, registered section or card claim changes, and `data/cluster_posthoc.json` is byte for byte what it was. Every figure referred to below is a field of `data/deff_jackknife_coverage_posthoc.json`; this entry types none of them. Sibling branches of the wave may have taken this number, and the integration renumbers.
 

@@ -85,7 +85,7 @@ GENERATORS: tuple[Generator, ...] = (
         ("scripts/judge_error_dependence_posthoc.py",),
         ("data/judge_error_dependence_posthoc.json",),
     ),
-    # D178: reads the artifact of cluster-posthoc above and refuses if it cannot reproduce its intervals.
+    # D182: reads the artifact of cluster-posthoc above and refuses if it cannot reproduce its intervals.
     Generator(
         "deff-jackknife-coverage",
         ("scripts/deff_jackknife_coverage_posthoc.py",),

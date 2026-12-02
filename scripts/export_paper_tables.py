@@ -959,7 +959,7 @@ def _deff_interval_macros(posthoc: Any) -> str:
 
 
 def _deff_coverage_macros(djc: Any) -> str:
-    """D178: simulated coverage of D171's jackknife intervals and the paper's counts under the
+    """D182: simulated coverage of D171's jackknife intervals and the paper's counts under the
     alternative intervals. Every one is a field of `data/deff_jackknife_coverage_posthoc.json`."""
     s = djc["summary"]
     out = _macro("DjcReplicates", f"{djc['replicates']:,}".replace(",", "{,}"))

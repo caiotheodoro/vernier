@@ -30,7 +30,7 @@ Evidence locked with them:
 | `data/net_overcall_posthoc.json` | post hoc | `status: "post_hoc"` | D103 | `scripts/net_overcall_posthoc.py` |
 | `data/rater_review_sensitivity_posthoc.json` | post hoc | `status: "post_hoc"` | D142 | `scripts/rater_review_sensitivity_posthoc.py` |
 | `data/judge_error_dependence_posthoc.json` | post hoc | `status: "post_hoc"` | D158 | `scripts/judge_error_dependence_posthoc.py` |
-| `data/deff_jackknife_coverage_posthoc.json` | post hoc | `status: "post_hoc"` | D178 | `scripts/deff_jackknife_coverage_posthoc.py` |
+| `data/deff_jackknife_coverage_posthoc.json` | post hoc | `status: "post_hoc"` | D182 | `scripts/deff_jackknife_coverage_posthoc.py` |
 | `data/ppi_coverage_posthoc.json` | post hoc | `status: "post_hoc"` | D113 | `scripts/ppi_coverage_posthoc.py` |
 | `data/ppi_coverage_profile_posthoc.json` | post hoc | `status: "post_hoc"` | D133 | `scripts/ppi_coverage_profile_posthoc.py` |
 | `data/ppi_coverage_surface_posthoc.json` | post hoc | `status: "post_hoc"` | D155 | `scripts/ppi_coverage_surface_posthoc.py` |

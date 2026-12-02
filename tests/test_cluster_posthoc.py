@@ -308,7 +308,7 @@ def test_the_papers_d171_design_effect_sentences_hold_for_the_committed_counts()
 
     prose = re.sub(r"\s+", " ", _PAPER.read_text())
     summary = json.loads(_ARTIFACT.read_text())["design_effect_interval"]["summary"]
-    # The counts the paper prints: every worker interval is above 1 and below 2. D178 withdrew the
+    # The counts the paper prints: every worker interval is above 1 and below 2. D182 withdrew the
     # sentence that read them as settling both halves, because the intervals are below their level
     # in simulation; the paper must say so for as long as the simulation does.
     assert "Both halves hold beyond the point estimates" not in prose

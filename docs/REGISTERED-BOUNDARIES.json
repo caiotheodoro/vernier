@@ -149,7 +149,7 @@
       "sha256_locked": null
     },
     {
-      "decision": "D178",
+      "decision": "D182",
       "generator": "scripts/deff_jackknife_coverage_posthoc.py",
       "kind": "post_hoc",
       "lookalike_of_registered_record": false,

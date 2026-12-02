@@ -462,7 +462,7 @@ _MACRO_PINS: tuple[tuple[str, str, str, str], ...] = (
     ("DeffFactoryAboveThreshold", _POSTHOC, f"{_DEFF_INT}.n_factory_cells_with_interval_above_threshold", "raw_int"),
     ("DeffFactoryAboveWorker", _POSTHOC, f"{_DEFF_INT}.n_cells_with_factory_interval_above_worker_interval", "raw_int"),
     ("DeffFactoryLoMin", _POSTHOC, f"{_DEFF_INT}.factory_ci95_lo_min", "ratio2"),
-    # D178: simulated coverage of D171's jackknife intervals, and the counts under other intervals.
+    # D182: simulated coverage of D171's jackknife intervals, and the counts under other intervals.
     ("DjcReplicates", _DJC, "replicates", "int_tex"),
     ("DjcNPopulations", _DJC, "summary.n_populations", "raw_int"),
     ("DjcWorkerCovMin", _DJC, f"{_DJC_W}.coverage_min", "pct1"),
