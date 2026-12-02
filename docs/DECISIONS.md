@@ -5102,3 +5102,35 @@ Written on `hillclimb/w7-integrated-vernier`, cut from the head of `hillclimb/w6
 **Frozen files.** `docs/PRE-REGISTRATION.md`, `docs/PREREG-V2.md`, `docs/RUBRIC.md`, the membership manifests, the label files and the frozen tool inputs are untouched by every merged branch and by the integration; `make check-frozen` and `make check-registered-boundaries` against the sixth integrated head say so.
 
 **Reversal.** Each merge is one merge commit and reverts alone (`git revert -m 1`); D158–D160 keep their numbers if one is reverted, and a later entry says which. If a branch not merged is completed, it is cut again from this head and takes the next free number. If the owner accepts the DINOv2 rule change, that branch is merged under the owner's entry, not under this one.
+
+## D162 — The paper is read page by page: six sentences corrected, eleven defects recorded and left, and the release candidate record rebuilt on the corrected paper (2026-12-02 UTC)
+
+Written on `hillclimb/w8/vernier-paper-rc-eye-read-preparation`, cut from the head of `hillclimb/w7-integrated-vernier`. No earlier entry is edited. This number is the branch's own and may be renumbered at integration; `make paper-rc-read READ=<new number>` then repoints the record. The seventh-wave verifier's nonblocking item 2 said the candidate record described the paper before D158 and that a rebuild needs the read D146 requires; its item 4 named a paper sentence D158's test does not catch. This entry is that read and that rebuild. It types no result.
+
+**The read.** `docs/PAPER-READ.md` says exactly what was read and how, and lists every defect with its page and line. In short: the paper built at the seventh integrated head was read word by word in its extracted text, all 25 pages, tables, captions, appendices and references included, and eight pages of it were drawn and looked at. After the corrections the rebuilt PDF, byte for byte the candidate's, differs from that build on pages 6, 7, 12, 15, 16 and 21 and on no other (compared by program, stamp removed); those six were read again as printed. Twelve pages of the candidate were looked at at reading size and the other thirteen only in reduced contact sheets, which show layout and not words. One reader, in one session.
+
+**Corrected.** Six sentences of `paper/vernier.tex`, none of them a number the pipeline produces being changed:
+
+- The recommendation no longer says "an independent open-weights judge"; it says "self-hosted". D158 kept the phrase as being about who runs the judge. On the page it reads as the claim D158 removed.
+- The conclusion no longer says the asymmetry is "corroborated by" the open judge. It says the open judge also shows it on the same frames and that this is not independent evidence, as the abstract does.
+- The prevalence section and the caption of the variance table said the vendor arm brings the unlabelled share of variance "under 1%". The table the sentence cites prints a gold share under 99% for both EPIC-KITCHENS-100 vendor rows. Both now say "under 2%", and a test derives the bound from the generated table's cells. This was a typed bound that the generated table contradicted; the table was right and is unchanged.
+- "Hallucinates" for a judge positive the single rater scored negative is gone; the paragraph before it says the data cannot tell a judge error from a rater error.
+- "A year apart" for the two releases is gone. No committed file supports it.
+
+`tests/test_paper_eye_read_wording.py` holds each correction. No existing test, gate or pin was changed. `make check-prose-figures` passes on the corrected paper.
+
+**Left, and listed.** Eleven defects in `docs/PAPER-READ.md`: one awkward count macro a test holds in place, one sentence whose premise does not match its conclusion, running headers, float placement, legend markers, four part-empty pages (the paper is 25 pages where the previous candidate was 24), a row order that differs between generated tables, a broken path in the provenance table, and the "independent judge" and "a year apart" wording that remains in `docs/WRITEUP.md`, `docs/blog-vernier.md` and `space/README.md`, which D161 lists as the owner's.
+
+**The record.** The candidate is commit `d90dbcc35c4d98ddd2559960a3dfa5c4e6e68ddf` (`d90dbcc`), the stamp commit; the footer prints the content commit `1c202c0a1824`. Order followed: content commit, `make paper-tables`, stamp commit, `make check-paper-stamp`, `make check-release-metadata` (both passed at the candidate), `make paper-rc`, the read of the changed pages on the candidate PDF, this entry, `make paper-rc-read READ=D162`, `make space-stats`. `docs/PAPER-RC.md` has the digests, the page count under both engines and the per-page text digests. `make release` was not run, so the record names no release bundles. The comparison with the previous candidate reports every page as differing; that candidate was the 24-page paper before D158.
+
+**The runbook.** `docs/PAPER-READ.md` gives the rebuild as numbered steps with what each refuses, and says which pages a later reader need not reread: those whose text digest in the new record equals the one in this record.
+
+**What did not change.** No label, membership file, frozen or registered file, result artifact, generated table, card, `CITATION.cff` or `.zenodo.json`. The only generated file that moved is the build stamp. No tag, deposit, upload, pull request or version rename.
+
+**Not done here.** `make validate` and the full test suite were not run; the branch ran single-file tests and single gates only, named in the commit and in the worker report. `docs/AVAILABILITY.{json,md}`, `docs/CI-RUNS.{json,md}` and the waiver rehearsal are dated observations of a pushed head and were not retaken; a later decision entry turns the waiver follow-up check red until its rehearsal is rerun (D156), and this entry is one. If integration merges another change under `paper/`, this record is stale again and the runbook applies from its first step.
+
+**Environment.** A shared machine; a Python 3.11 environment made for this branch from `constraints.txt` (the `dev`, `stats`, `data` and `judges` extras), because the machine's Python is 3.10 and no existing environment for this repository had numpy. tectonic and pdfTeX versions are in the record.
+
+**Limits.** One reader read each page once, mostly as extracted text; extracted text hides what only the drawn page shows, and thirteen pages of the candidate were drawn too small to read. The read checked sentences against the paper's own tables, not against the artifacts. The wording tests hold phrases and absences; they cannot tell a fair paraphrase from an unfair one. "Under 2%" is the smallest whole percent that is true of the generated table today and the test fails if the table moves past it in either direction.
+
+**Reversal.** Revert the branch's commits: the six sentences return, the test goes, and the record is the stale one of `752a60a`. If the owner prefers D158's reading of the recommendation sentence, restore "independent" there and remove the first assertion of the second test; the record is then stale and the runbook rebuilds it.
