@@ -12,6 +12,7 @@ refusal where a step's precondition does not hold:
     python3 scripts/ci_record_close.py            # offline: where the record stands, and the plan
     python3 scripts/ci_record_close.py --check    # offline: is this head closed? exit 1 if not
     python3 scripts/ci_record_close.py --close    # NETWORK, read-only; makes two local commits
+    python3 scripts/ci_record_close.py --previous-close   # offline: the head the previous close left
 
 What `--close` does, and where it stops:
 
@@ -40,9 +41,24 @@ ones this HEAD needs. Together: the tree GitHub passed is this tree, apart from 
 that it passed. It is not in `make validate`: the first push of an integrated head cannot pass
 it, since that head's run does not exist yet (D139, D140). It is the gate for a final head.
 
+The head the previous close left. The commits a close makes are pushed and have a run the
+record that made them cannot show. The eighth integration's close recorded 4f5f0e9 and left
+7a4da8d; the run of 7a4da8d ended green and was in no committed file until a verifier read it
+from GitHub, a wave later. The next close is the first that can record it, so it does, by
+derivation and not by memory. From the record being replaced it takes the head that record
+named; from history, the line of commits after that head whose trees differ from it only in
+the record, the handoff's status block and the stamp's revision line; the last is the head
+that close left. `--close` refuses when the retake lists no run of that commit (name its
+branch in `--also`, raise `--runs`; `--allow-unlisted-previous-close` writes that it is not
+listed instead) or lists one that has not finished. It does not refuse a run that failed: it
+records it. The account goes into the record under `previous_close` with the two dates that
+show it is late, the date the head was committed and the date of this observation, and
+`docs/CI-RUNS.md` renders it. `--check` rederives the account from the commit the record names
+and the record's own tables and fails when the two differ, so it cannot be typed.
+
 What this does not hold. The commits the close makes have runs of their own that the record
 cannot show; `--check` shows only that their trees differ from a passed tree in the record
-itself. Whether GitHub still has the run needs the network. A run that concluded `success`
+itself. The next close records how the last of them ended; until then nothing does. Whether GitHub still has the run needs the network. A run that concluded `success`
 because the workflow no longer runs a gate is `scripts/check_ci_workflow.py`'s to catch, not
 this script's. The availability snapshot, the publish plan and the paper candidate record are
 not retaken here: none of them hashes a file the close writes, and step 4 runs the gate that
@@ -59,6 +75,7 @@ import sys
 import time
 import urllib.parse
 from collections.abc import Callable
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -74,6 +91,8 @@ STAMP = "paper/generated/provenance.tex"
 RECORD_FILES = (SNAPSHOT, RENDERED, HANDOFF)
 OBSERVATION_DIRS = ("docs/observations/ci-runs", "docs/observations/ci-logs")
 MIN_RUNS = 10
+PREVIOUS_CLOSE = "previous_close"
+LISTED, NO_RUN, NOT_LISTED = "listed", "no run on GitHub", "not listed"
 POLL_SECONDS = 60
 _REV_LINE = re.compile(r"\\newcommand\{\\vernierGitRev\}\{[^}]*\}")
 _STATUS_BLOCK = re.compile(re.escape(crs.STATUS_BEGIN) + r".*?" + re.escape(crs.STATUS_END), re.DOTALL)
@@ -294,10 +313,11 @@ def record_reasons(repo: Path) -> tuple[list[str], dict[str, Any] | None]:
         return [f"the record {verb}{where}: it was taken for `{branch}` at {head_sha[:12]}"], recorded
     reasons = green_run_reasons(snapshot, branch, head_sha)
     reasons += tree_delta_reasons(repo, head_sha, rev)
+    reasons += previous_close_check_reasons(repo, snapshot, head_sha)
     for gate in RECORD_GATES:
         reasons += gate(repo)
     if not reasons:
-        recorded = {**recorded, **green_run(snapshot, branch), "observed_at": snapshot.get("observed_at")}
+        recorded = {**recorded, **green_run(snapshot, branch), "observed_at": snapshot.get("observed_at"), PREVIOUS_CLOSE: snapshot.get(PREVIOUS_CLOSE)}
     return reasons, recorded
 
 
@@ -313,8 +333,141 @@ def closed_sentence(recorded: dict[str, Any]) -> str:
         f"closed: run {recorded['id']} (attempt {recorded.get('attempt')}; jobs {', '.join(recorded['jobs'])}) concluded success on "
         f"{recorded['head_sha'][:12]}, the head of `{recorded['branch']}` when observed {recorded.get('observed_at')}. "
         "This tree is that commit's apart from the record, the handoff's status block and the paper stamp; "
-        "the commits that hold them have runs the record cannot show."
+        "the commits that hold them have runs the record cannot show." + previous_close_sentence(recorded.get(PREVIOUS_CLOSE))
     )
+
+
+# --- the head the previous close left --------------------------------------------------------
+
+
+def close_commits(repo: Path, base: str, tip: str) -> list[str]:
+    """The single line of commits after `base`, toward `tip`, whose trees are `base`'s apart from
+    the record of `base`'s run. Oldest first; empty when the first commit after `base` changed
+    anything else, or when two such commits share a parent (nothing says which a close made)."""
+    listed = _git(repo, "rev-list", "--ancestry-path", "--parents", f"{base}..{tip}")
+    if listed.returncode != 0:
+        return []
+    children: dict[str, list[str]] = {}
+    for line in listed.stdout.splitlines():
+        sha, *parents = line.split()
+        if len(parents) == 1:
+            children.setdefault(parents[0], []).append(sha)
+    chain: list[str] = []
+    at = base
+    while True:
+        after = [sha for sha in children.get(at, []) if not tree_delta_reasons(repo, base, sha)]
+        if len(after) != 1:
+            return chain
+        chain.append(after[0])
+        at = after[0]
+
+
+def runs_on(snapshot: dict[str, Any], sha: str) -> list[dict[str, Any]]:
+    """Every run `snapshot` lists on the commit `sha`, newest first: from a branch's table, with
+    its jobs, or else from the list of remote heads, which has no jobs."""
+    found: dict[str, dict[str, Any]] = {}
+    for branch, record in sorted((snapshot.get("branches") or {}).items()):
+        for run in record.get("runs") or []:
+            if run.get("head_sha") == sha and str(run.get("id")) not in found:
+                jobs = run.get("jobs")
+                found[str(run.get("id"))] = {
+                    "id": run.get("id"), "url": run.get("url"), "event": run.get("event"), "status": run.get("status"),
+                    "conclusion": run.get("conclusion"), "attempt": run.get("attempt"), "created_at": run.get("created_at"),
+                    "listed_under": f"the runs of `{branch}`",
+                    "jobs": None if jobs is None else [{"name": j.get("name"), "conclusion": j.get("conclusion")} for j in jobs],
+                }  # fmt: skip
+    for head in (snapshot.get("remote_heads") or {}).get("heads", []):
+        for run in (head.get("runs_for_head") or []) if head.get("head_sha") == sha else []:
+            if str(run.get("id")) not in found:
+                found[str(run.get("id"))] = {
+                    "id": run.get("id"), "url": run.get("url"), "event": run.get("event"), "status": run.get("status"),
+                    "conclusion": run.get("conclusion"), "attempt": None, "created_at": None,
+                    "listed_under": f"the head of `{head.get('branch')}`", "jobs": None,
+                }  # fmt: skip
+    return sorted(found.values(), key=lambda run: str(run["id"]), reverse=True)
+
+
+def _github_has_no_run(snapshot: dict[str, Any], sha: str) -> bool:
+    """A remote head at `sha` whose runs were read, and there were none."""
+    heads = [h for h in (snapshot.get("remote_heads") or {}).get("heads", []) if h.get("head_sha") == sha]
+    return bool(heads) and all(h.get("runs_http_status") == 200 and h.get("runs_for_head") == [] for h in heads)
+
+
+def previous_close(repo: Path, head_sha: str, previous: dict[str, Any], taken: dict[str, Any]) -> dict[str, Any]:
+    """What `taken`, a record of `head_sha`, shows of the head the close before it left.
+
+    `previous` is the record committed at `head_sha`: the one `taken` replaces. Nothing here is
+    chosen: the commits come from history, the runs from `taken`'s own tables."""
+    was = crs.recorded_head(previous)
+    if was is None:
+        return {"record": None, "why": "the record this one replaces names no head, so no close is known to have come before"}
+    base = was["head_sha"]
+    record = {"branch": was["branch"], "head_sha": base, "observed_at": previous.get("observed_at"), "run_id": was["run_id"], "state": was["state"]}
+    if _git(repo, "cat-file", "-e", f"{base}^{{commit}}").returncode != 0 or _git(repo, "merge-base", "--is-ancestor", base, head_sha).returncode != 0:
+        return {"record": record, "why": "the head the replaced record names is not in this commit's history, so what was committed after it cannot be read"}
+    commits = close_commits(repo, base, head_sha)
+    if not commits:
+        return {"record": record, "commits": [], "why": "no commit after that head changed the record alone: that close left no head of its own"}
+    left = commits[-1]
+    runs = runs_on(taken, left)
+    return {
+        "record": record,
+        "commits": commits,
+        "left_head": left,
+        "left_head_committed_at": datetime.fromtimestamp(int(_git_out(repo, "show", "-s", "--format=%ct", left)), UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "answer": LISTED if runs else NO_RUN if _github_has_no_run(taken, left) else NOT_LISTED,
+        "runs": runs,
+        "runs_in_replaced_record": sorted(run_id for run_id, sha in listed_runs(previous).items() if sha == left),
+    }
+
+
+def previous_close_reasons(block: dict[str, Any], *, allow_unlisted: bool = False) -> list[str]:
+    """Why a retake must not be written for what it shows of the head the previous close left.
+    A run that failed is not a reason: the record is where a failure is written down."""
+    if not block.get("commits"):
+        return []
+    left = str(block["left_head"])[:12]
+    if block["answer"] == NOT_LISTED:
+        if allow_unlisted:
+            return []
+        return [
+            f"the retake lists no run of {left}, the head the previous close left on `{block['record']['branch']}`: name its branch in ALSO or raise RUNS "
+            "(`--allow-unlisted-previous-close` records that it is not listed)"
+        ]
+    return [
+        f"run {run.get('id')} of {left}, the head the previous close left, has not finished (status `{run.get('status')}`)"
+        for run in block["runs"]
+        if run.get("status") != "completed"
+    ]
+
+
+def previous_close_check_reasons(repo: Path, snapshot: dict[str, Any], head_sha: str) -> list[str]:
+    """The record's account of the head the previous close left is the one history and the record's own tables give."""
+    replaced = _show(repo, head_sha, SNAPSHOT)
+    try:
+        previous = json.loads(replaced) if replaced else {}
+    except ValueError:
+        previous = {}
+    want = previous_close(repo, head_sha, previous if isinstance(previous, dict) else {}, {k: v for k, v in snapshot.items() if k != PREVIOUS_CLOSE})
+    have = snapshot.get(PREVIOUS_CLOSE)
+    if have == want:
+        return []
+    if have is None:
+        left = f" ({str(want['left_head'])[:12]})" if want.get("commits") else ""
+        return [f"the record does not say what it shows of the head the previous close left{left}: it was not written by `make ci-record-close`"]
+    return ["the record's `previous_close` is not what this history and the record's own tables give: it was edited, or taken on another history"]
+
+
+def previous_close_sentence(block: dict[str, Any] | None) -> str:
+    if not block or not block.get("commits"):
+        return ""
+    left = str(block["left_head"])[:12]
+    if block["answer"] == LISTED:
+        ended = "; ".join(f"run {run['id']} `{run.get('conclusion') or run.get('status')}`" for run in block["runs"])
+        return f" The head the previous close left, {left} (committed {block['left_head_committed_at']}), is recorded here after the fact: {ended}."
+    if block["answer"] == NO_RUN:
+        return f" The head the previous close left, {left}: GitHub listed no run of it."
+    return f" The head the previous close left, {left}: NOT LISTED, the record does not say how its run ended."
 
 
 # --- the network ----------------------------------------------------------------------------
@@ -416,6 +569,7 @@ def close(
     also: list[str] | None = None,
     runs: int | None = None,
     wait_minutes: float = 0,
+    allow_unlisted_previous_close: bool = False,
     prober: Prober = probe_github,
     observer: Observer = observe_github,
     stamper: Stamper = retake_stamp,
@@ -462,8 +616,16 @@ def close(
     say(f"observing {len(branches)} named branches ({per_branch} runs each) and every remote head, contained in `{branch}`")
     taken = observer(branches, branch, per_branch)
     judged = green_run_reasons(taken, branch, head_sha) + dropped_run_reasons(repo, previous, taken)
+    left = previous_close(repo, head_sha, previous, taken)
+    judged += previous_close_reasons(left, allow_unlisted=allow_unlisted_previous_close)
     if judged:
         raise Refusal(judged)
+    taken = {**taken, PREVIOUS_CLOSE: left}
+    if left.get("commits"):
+        say(f"previous close:{previous_close_sentence(left)}")
+        for run in left["runs"]:
+            if run.get("conclusion") != "success":
+                say(f"previous close: NOTE run {run.get('id')} of {str(left['left_head'])[:12]} concluded `{run.get('conclusion')}`; it is recorded, not hidden, and this close goes on")
 
     try:
         (repo / SNAPSHOT).write_text(json.dumps(taken, indent=2, sort_keys=True) + "\n")
@@ -493,6 +655,22 @@ def close(
     return recorded
 
 
+def previous_close_plan(repo: Path, previous: dict[str, Any]) -> list[str]:
+    """Offline: which commit the next close will have to find a run of, read from the committed record and history."""
+    why_not = crs.history_available(repo)
+    if why_not:
+        return [f"the head the previous close left cannot be read: {why_not}"]
+    block = previous_close(repo, _git_out(repo, "rev-parse", crs.evaluated_rev(repo)), previous, previous)
+    if not block.get("commits"):
+        return [f"the head the previous close left: none to record ({block['why']})."]
+    held = f"the committed record lists run(s) {', '.join(block['runs_in_replaced_record'])} of it" if block["runs_in_replaced_record"] else "the committed record lists no run of it"
+    return [
+        f"the head the previous close left is {str(block['left_head'])[:12]} (committed {block['left_head_committed_at']}; {len(block['commits'])} commit(s) after "
+        f"{str(block['record']['head_sha'])[:12]} on `{block['record']['branch']}`): {held};",
+        "  `--close` must find its run in the retake and writes how it ended, with both dates, or refuses.",
+    ]
+
+
 def plan(repo: Path) -> str:
     reasons, recorded = check_closed(repo)
     lines = []
@@ -504,6 +682,7 @@ def plan(repo: Path) -> str:
     branch = _git(repo, "rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
     branches, per_branch = retake_arguments(previous, branch, [], None)
     filed = runs_filed(repo)
+    lines += previous_close_plan(repo, previous)
     lines += [
         f"`--close` on a pushed, green `{branch}` would: observe {len(branches)} named branches ({per_branch} runs each) and every remote head;",
         f"  keep listed the {len(filed)} run(s) committed evidence is filed under ({', '.join(sorted(filed)) or 'none'});",
@@ -518,17 +697,23 @@ def main(argv: list[str] | None = None) -> int:
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="offline; exit 1 unless the record closes this head")
     mode.add_argument("--close", action="store_true", help="NETWORK, read-only; record the pushed head's green run and retake the stamp, in two local commits")
+    mode.add_argument("--previous-close", action="store_true", help="offline; print which head the previous close left and what the committed record lists of it")
     parser.add_argument("--also", action="append", default=[], metavar="BRANCH", help="with --close: a further branch to list run by run; repeatable")
     parser.add_argument("--runs", type=int, default=None, metavar="N", help=f"with --close: runs per named branch; never fewer than the committed record had or {MIN_RUNS}")
     parser.add_argument("--wait", type=float, default=0, metavar="MINUTES", help="with --close: poll this long for a run that has not finished")
+    parser.add_argument("--allow-unlisted-previous-close", action="store_true", help="with --close: when no run of the head the previous close left is listed, write that and go on")
     args = parser.parse_args(argv)
     repo = args.root.resolve()
     if args.runs is not None and not 1 <= args.runs <= 100:
         parser.error("--runs is 1 to 100: one page of the API")
     try:
         if args.close:
-            print(f"ci-record-close: {closed_sentence(close(repo, also=args.also, runs=args.runs, wait_minutes=args.wait))}")
+            done = close(repo, also=args.also, runs=args.runs, wait_minutes=args.wait, allow_unlisted_previous_close=args.allow_unlisted_previous_close)
+            print(f"ci-record-close: {closed_sentence(done)}")
             print("ci-record-close: nothing was pushed. Push the branch; the run of the pushed commits is not in the record and cannot be.")
+        elif args.previous_close:
+            previous = json.loads((repo / SNAPSHOT).read_text()) if (repo / SNAPSHOT).is_file() else {}
+            print("ci-record-close: " + "\n".join(previous_close_plan(repo, previous)))
         elif args.check:
             reasons, recorded = check_closed(repo)
             if reasons or recorded is None:

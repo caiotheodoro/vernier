@@ -85,7 +85,7 @@ def _observation(
         branches[name] = {"http_status": 200, "total_runs": len(runs), "runs": runs}
     return {
         "schema": "vernier.ci_runs/1", "observed_at": "2026-01-01T00:10:00Z", "repository": "o/r", "workflow": ".github/workflows/ci.yml",
-        "runs_per_branch": 10, "branches": branches,
+        "runs_per_branch": 10, "branches": dict(sorted(branches.items())),  # as the observer returns them
         "remote_heads": {
             "http_status": 200, "push_filter": ["hillclimb/**"], "contained_in": {"branch": branch, "head_sha": sha},
             "heads": [{"branch": branch, "head_sha": sha, "push_filter_matches": True, "runs_http_status": 200, "runs_for_head": head_runs, "ancestor_of_containing_head": True}],
@@ -175,8 +175,10 @@ def test_close_records_the_green_run_and_retakes_the_stamp_in_two_commits(tmp_pa
     assert set(_git(tmp_path, "show", "--name-only", "--format=", record_commit).splitlines()) == set(crc.RECORD_FILES)
     assert _git(tmp_path, "show", "--name-only", "--format=", stamp_commit).splitlines() == [crc.STAMP]
     assert ept.committed_stamp(tmp_path) == record_commit[:12]
-    assert json.loads((tmp_path / crc.SNAPSHOT).read_text()) == github.observation
-    assert (tmp_path / crc.RENDERED).read_text() == ocr.render(github.observation)
+    written = json.loads((tmp_path / crc.SNAPSHOT).read_text())
+    assert {k: v for k, v in written.items() if k != crc.PREVIOUS_CLOSE} == github.observation
+    assert written[crc.PREVIOUS_CLOSE]["commits"] == [] and "left no head of its own" in written[crc.PREVIOUS_CLOSE]["why"]
+    assert (tmp_path / crc.RENDERED).read_text() == ocr.render(written)
     assert f"The record is {crs.CURRENT}" in (tmp_path / crc.HANDOFF).read_text()
     assert _git(tmp_path, "status", "--porcelain") == ""
     assert crc.check_closed(tmp_path)[0] == []
@@ -444,6 +446,134 @@ def test_under_a_pull_request_the_check_is_of_the_pull_requests_head(tmp_path: P
     assert crc.record_reasons(tmp_path)[0] != []
     monkeypatch.setenv("GITHUB_EVENT_NAME", "pull_request")
     assert crc.record_reasons(tmp_path)[0] == []
+
+
+# --- the head the previous close left --------------------------------------------------------
+
+PREVIOUS = "hillclimb/w8-integrated"
+
+
+def _next_integration(root: Path) -> tuple[str, str, str]:
+    """A closed head on PREVIOUS, then the next wave: a new branch from it, a merge, an entry, a stamp, pushed.
+    Returns (the head the first close recorded, the head that close left, the new head)."""
+    _git(root, "init", "-q", "-b", PREVIOUS)
+    _commit(root, "a")
+    (root / "docs").mkdir()
+    (root / crc.HANDOFF).write_text(f"# handoff\n\nbefore\n{crs.STATUS_BEGIN}\nplaceholder\n{crs.STATUS_END}\nafter\n")
+    _commit(root, crc.STAMP, _stamp_text("0" * 12))
+    recorded = _commit(root, crc.STAMP, _stamp_text(ept.content_revision(root)))
+    _close(root, GitHub(recorded, _observation(recorded, branch=PREVIOUS, run_id=800)))
+    left = _git(root, "rev-parse", "HEAD")
+    assert _git(root, "rev-list", "--count", f"{recorded}..{left}") == "2" and crc.check_closed(root)[0] == []
+    _git(root, "checkout", "-q", "-b", "worker")
+    _commit(root, "worker-file")
+    _git(root, "checkout", "-q", "-b", BRANCH, left)
+    _git(root, "merge", "-q", "--no-ff", "-m", "merge worker", "worker")
+    crs.write_status(root)
+    _commit(root, "integration-entry")
+    _restamp(root)
+    return recorded, left, _git(root, "rev-parse", "HEAD")
+
+
+def _left_run(left: str, **kwargs: Any) -> dict[str, list[dict[str, Any]]]:
+    return {PREVIOUS: [_run(801, left, **kwargs)]}
+
+
+def test_the_next_close_records_the_run_of_the_head_the_previous_close_left(tmp_path: Path) -> None:
+    """The shape of the eighth close: it recorded one commit and left another two commits later,
+    whose run no committed file showed. The ninth close writes how it ended, and when it was written."""
+    recorded, left, head = _next_integration(tmp_path)
+    assert crc.close_commits(tmp_path, recorded, head) == _git(tmp_path, "rev-list", "--reverse", f"{recorded}..{left}").splitlines()
+    assert f"the head the previous close left is {left[:12]}" in crc.plan(tmp_path) and "lists no run of it" in crc.plan(tmp_path)
+    github = GitHub(head, _observation(head, other_runs=_left_run(left)))
+    done = _close(tmp_path, github)
+    assert github.observe_calls[0][0] == sorted([BRANCH, PREVIOUS])
+    block = json.loads((tmp_path / crc.SNAPSHOT).read_text())[crc.PREVIOUS_CLOSE]
+    assert block["record"] == {"branch": PREVIOUS, "head_sha": recorded, "observed_at": "2026-01-01T00:10:00Z", "run_id": 800, "state": "success"}
+    assert (block["left_head"], block["answer"], block["runs_in_replaced_record"]) == (left, crc.LISTED, [])
+    assert [(r["id"], r["conclusion"], r["listed_under"]) for r in block["runs"]] == [(801, "success", f"the runs of `{PREVIOUS}`")]
+    assert [j["name"] for j in block["runs"][0]["jobs"]] == ["history", "space", "validate"]
+    page = (tmp_path / crc.RENDERED).read_text()
+    assert "## The head the previous close left" in page and f"The last, `{left[:12]}`, committed" in page
+    assert "after the fact" in page and "not when the run ended" in page and "- run 801, job `validate`: `success`" in page
+    assert crc.check_closed(tmp_path)[0] == []
+    assert f"The head the previous close left, {left[:12]}" in crc.closed_sentence(done) and "after the fact: run 801 `success`" in crc.closed_sentence(done)
+
+
+def test_refuses_a_retake_that_does_not_list_the_run_of_the_head_the_previous_close_left(tmp_path: Path) -> None:
+    _, left, head = _next_integration(tmp_path)
+    _refused(tmp_path, GitHub(head, _observation(head)), f"lists no run of {left[:12]}, the head the previous close left")
+    _close(tmp_path, GitHub(head, _observation(head)), allow_unlisted_previous_close=True)
+    assert json.loads((tmp_path / crc.SNAPSHOT).read_text())[crc.PREVIOUS_CLOSE]["answer"] == crc.NOT_LISTED
+    assert "**Not listed.**" in (tmp_path / crc.RENDERED).read_text()
+    reasons, done = crc.check_closed(tmp_path)
+    assert reasons == [] and done is not None and "NOT LISTED" in crc.closed_sentence(done)
+
+
+def test_a_previous_head_github_ran_nothing_on_is_recorded_as_that(tmp_path: Path) -> None:
+    _, left, head = _next_integration(tmp_path)
+    observation = _observation(head)
+    observation["remote_heads"]["heads"].append({"branch": PREVIOUS, "head_sha": left, "push_filter_matches": True, "runs_http_status": 200, "runs_for_head": [], "ancestor_of_containing_head": True})
+    _close(tmp_path, GitHub(head, observation))
+    assert json.loads((tmp_path / crc.SNAPSHOT).read_text())[crc.PREVIOUS_CLOSE]["answer"] == crc.NO_RUN
+    assert f"GitHub listed no run of the workflow on `{left[:12]}`" in (tmp_path / crc.RENDERED).read_text()
+
+
+def test_a_failed_run_of_the_previous_head_is_recorded_and_does_not_stop_the_close(tmp_path: Path) -> None:
+    """The close is of this head, which is green. What the last head's run did is written down either way."""
+    _, left, head = _next_integration(tmp_path)
+    red = _left_run(left, conclusion="failure", jobs={"history": "success", "space": "success", "validate": "failure"})
+    said: list[str] = []
+    github = GitHub(head, _observation(head, other_runs=red))
+    crc.close(tmp_path, prober=github.probe, observer=github.observe, stamper=_stamper, sleep=lambda _s: None, say=said.append)
+    assert any("NOTE run 801" in line and "`failure`" in line for line in said)
+    page = (tmp_path / crc.RENDERED).read_text()
+    assert "- run 801, job `validate`: `failure`" in page
+    assert crc.check_closed(tmp_path)[0] == []
+
+
+def test_refuses_while_the_run_of_the_previous_head_has_not_finished(tmp_path: Path) -> None:
+    _, left, head = _next_integration(tmp_path)
+    _refused(tmp_path, GitHub(head, _observation(head, other_runs=_left_run(left, status="in_progress", conclusion=None))), "run 801 of .* has not finished")
+
+
+def test_check_refuses_an_account_of_the_previous_head_that_was_edited_or_removed(tmp_path: Path) -> None:
+    """A failed run of the last head, retyped as a pass in the account and re-rendered: the tables it was derived from give it away."""
+    _, left, head = _next_integration(tmp_path)
+    red = _left_run(left, conclusion="failure", jobs={"history": "success", "space": "success", "validate": "failure"})
+    _close(tmp_path, GitHub(head, _observation(head, other_runs=red)))
+    closed = _git(tmp_path, "rev-parse", "HEAD")
+    snapshot = json.loads((tmp_path / crc.SNAPSHOT).read_text())
+
+    def recommit(changed: dict[str, Any]) -> list[str]:
+        _git(tmp_path, "checkout", "-q", "-B", BRANCH, closed)
+        (tmp_path / crc.SNAPSHOT).write_text(json.dumps(changed, indent=2, sort_keys=True) + "\n")
+        (tmp_path / crc.RENDERED).write_text(ocr.render(changed))
+        _commit(tmp_path, "edited")
+        _restamp(tmp_path)
+        return crc.check_closed(tmp_path)[0]
+
+    edited = json.loads(json.dumps(snapshot))
+    edited[crc.PREVIOUS_CLOSE]["runs"][0]["conclusion"] = "success"
+    edited[crc.PREVIOUS_CLOSE]["runs"][0]["jobs"][2]["conclusion"] = "success"
+    assert any("`previous_close` is not what this history and the record's own tables give" in r for r in recommit(edited))
+    removed = {k: v for k, v in snapshot.items() if k != crc.PREVIOUS_CLOSE}
+    assert any(f"does not say what it shows of the head the previous close left ({left[:12]})" in r for r in recommit(removed))
+
+
+def test_a_commit_that_changed_anything_else_is_not_a_close_commit(tmp_path: Path) -> None:
+    """Only commits whose trees are the recorded head's, the record aside, count as what a close left."""
+    recorded, left, head = _next_integration(tmp_path)
+    assert head not in crc.close_commits(tmp_path, recorded, head)
+    assert crc.close_commits(tmp_path, left, head) == []
+    assert crc.runs_on({"branches": {}, "remote_heads": {"heads": [{"branch": "b", "head_sha": left, "runs_for_head": [{"id": 7, "status": "completed", "conclusion": "success"}]}]}}, left)[0]["listed_under"] == "the head of `b`"
+
+
+def test_a_record_without_the_account_renders_as_it_always_did() -> None:
+    snapshot = json.loads((_REPO / crc.SNAPSHOT).read_text())
+    if crc.PREVIOUS_CLOSE not in snapshot:
+        assert "## The head the previous close left" not in ocr.render(snapshot)
+    assert ocr.render({k: v for k, v in snapshot.items() if k != crc.PREVIOUS_CLOSE}) == ocr.render({**snapshot, crc.PREVIOUS_CLOSE: None})
 
 
 # --- this repository ------------------------------------------------------------------------
