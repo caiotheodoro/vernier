@@ -1,0 +1,23 @@
+{
+  "schema": "vernier.evidence_archive.settlement_plan.v1",
+  "wave": 8,
+  "settlements": [
+    {
+      "report": "integration-report",
+      "quote": "of 7a4da8d was not awaited.",
+      "by": "46870554235"
+    },
+    {
+      "report": "integration-report",
+      "quote": "**Not run on 7a4da8d: a full `make validate` and the full suite.**",
+      "by": "independent-verifier-report",
+      "by_quote": "`make -k validate` on 7a4da8d: completed, `RC=0`, 27m37s, no `make: ***` line, last target"
+    },
+    {
+      "report": "integration-report",
+      "quote": "final head is covered by that run plus the offline gates above, not by a single run. The GitHub run",
+      "by": "independent-verifier-report",
+      "by_quote": "GitHub run 46870554235 on 7a4da8d: history, space, validate all `completed success` (saved API read"
+    }
+  ]
+}
