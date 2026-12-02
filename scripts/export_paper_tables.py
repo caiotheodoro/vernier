@@ -908,6 +908,28 @@ def _dep_macros(dep: Any) -> str:
     out += _macro("DepPoolN", pools["n"])
     out += _macro("DepAcOneHand", f"{pools['hand_ge1']['ac1']:.3f}")
     out += _macro("DepAcOneManip", f"{pools['manipulation']['ac1']:.3f}")
+    # D162: the hostile reading of the same file. Multiplicity, how far each task's count is from
+    # the other verdict, the odds-ratio intervals, the review labels, and the two PPI arms.
+    audit = dep["audit"]
+    s = audit["summary"]
+    quoted = s["test_the_paper_quotes"]
+    out += _macro("DepNTests", dep["summary"]["n_exact_tests"])
+    out += _macro("DepManipHolmP", f"{s['quoted_manipulation_test_holm_p']:.3f}")
+    out += _macro("DepHolmSurvivors", s["n_tests_below_alpha_after_holm"])
+    out += _macro("DepHandShort", s["quoted_hand_test_shared_frames_short_of_rejecting"])
+    out += _macro("DepManipSlack", s["quoted_manipulation_test_shared_frames_above_not_rejecting"])
+    for task, name in (("hand_ge1", "Hand"), ("manipulation", "Manip")):
+        ci = audit["overcall_odds_ratio"][task][quoted]["ci95"]
+        out += _macro(f"Dep{name}OrLo", f"{ci['lo']:.2f}")
+        out += _macro(f"Dep{name}OrHi", f"{ci['hi']:.1f}")
+    out += _macro("DepManipReviewP", f"{s['quoted_manipulation_test_p_under_review_labels']:.3f}")
+    arms = audit["ppi_arm_dependence"]["summary"]
+    out += _macro("DepPpiPrevCorrMin", f"{arms['prevalence_correlation_min']:.2f}")
+    out += _macro("DepPpiPrevCorrMax", f"{arms['prevalence_correlation_max']:.2f}")
+    out += _macro("DepPpiMarginCorrMin", f"{arms['margin_correlation_min']:.2f}")
+    out += _macro("DepPpiMarginCorrMax", f"{arms['margin_correlation_max']:.2f}")
+    out += _macro("DepPpiNPrev", arms["n_prevalence_cells"])
+    out += _macro("DepPpiNMargins", arms["n_margins"])
     return out
 
 

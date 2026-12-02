@@ -37,6 +37,25 @@ judges, and this was computed after every result was known. It is therefore `pos
 registered outcome. The rater is taken as the truth throughout, which is the assumption a
 shared over-call frame most directly questions: such a frame is a common judge error or a
 rater error, and nothing here tells the two apart. No label and no published figure changes.
+
+`audit` (D162, post hoc; a hostile reading of the blocks above, none of whose fields it changes):
+
+5. `multiplicity`: the eight exact tests under Bonferroni and Holm's step-down, in rational
+   arithmetic. Eight raw p-values were printed and the paper quoted one of them.
+6. `fragility`: for each exact test, the smallest shared count that rejects at the file's level
+   with the margins held, and how far the observed count is from it. "Rejected on one task and
+   not on the other" is a statement about counts on either side of a threshold.
+7. `overcall_odds_ratio`: the exact conditional interval for the odds ratio of the two judges'
+   over-calls on rater-negative frames, pooled and with the corpus in the strata. Whether the
+   two tasks differ in dependence is read from these, not from two p-values either side of a
+   level.
+8. `review_label_sensitivity`: the eight tests rerun with the rater's blind review label in
+   place of the primary label wherever the review pass read the frame.
+9. `ppi_arm_dependence`: the gold-corrected prevalences and margins are printed for two model
+   arms, the vendor's stored labels and the open judge. Both are rectified on the same gold
+   frames against the same rater. The covariance of the two estimates through those frames, and
+   so their correlation, is computed from the frames; each arm's value and standard error is
+   checked against `data/margin_exploratory.json` before anything is written.
 """
 
 from __future__ import annotations
@@ -61,11 +80,24 @@ from vernier.agreement.core import (  # noqa: E402
     _gwet_ac1_from_pairs,
     _raw_agreement_from_pairs,
 )
+from vernier.estimation.ppi import _Z  # noqa: E402
 
 _LABELS = _ROOT / "data" / "labels" / "caio"
 _PRIMARY_PATH = _LABELS / "primary.json"
 _REVIEW_PATH = _LABELS / "review.json"
 _OUT_PATH = _ROOT / "data" / "judge_error_dependence_posthoc.json"
+_STORED_PATH = _ROOT / "data" / "rung1_stored_labels.json"
+_MEMBERSHIP = _ROOT / "data" / "membership"
+_MARGIN_PATH = _ROOT / "data" / "margin_exploratory.json"
+_ARM_SAMPLE = {"egocentric-10k": "E10k-ego", "epic-kitchens-100": "E10k-epic", "ego4d": "E10k-ego4d"}
+# The task names of `data/margin_exploratory.json` beside this file's.
+_MARGIN_TASK = {"hand_ge1": "hand_count", "manipulation": "manipulation"}
+_COMPARISONS = (("egocentric-10k", "epic-kitchens-100"), ("egocentric-10k", "ego4d"))
+# Odds ratios are searched on a grid of this step; the limits are exact on the grid.
+_PSI_BITS = 40
+_CI_TAIL = Fraction(1, 40)  # each tail of a two-sided 95% interval
+# How closely a value recomputed here must match the one `scripts/margin_analysis.py` committed.
+_RECOMPUTE_TOL = 1e-9
 
 _VENDOR, _OPEN = ("gemini-2.5-flash", "g"), ("qwen3-vl", "q")
 _CORPORA = ("egocentric-10k", "epic-kitchens-100", "ego4d")
@@ -138,13 +170,10 @@ def _hypergeom_pmf(n: int, a: int, b: int) -> dict[int, Fraction]:
     }
 
 
-def shared_at_least_p(strata: list[tuple[int, int, int, int]]) -> dict[str, Any]:
-    """Exact P(total shared >= observed) over independent strata, margins fixed in each.
-
-    Each stratum is (both, a_only, b_only, neither). One stratum is the one-sided Fisher exact
-    test. Arithmetic is rational until the last division, so the value does not depend on the
-    machine.
-    """
+def _shared_distribution(
+    strata: list[tuple[int, int, int, int]],
+) -> tuple[int, Fraction, dict[int, Fraction]]:
+    """Observed shared count, its expectation and its exact null distribution over `strata`."""
     dist: dict[int, Fraction] = {0: Fraction(1)}
     observed = 0
     expected = Fraction(0)
@@ -160,7 +189,22 @@ def shared_at_least_p(strata: list[tuple[int, int, int, int]]) -> dict[str, Any]
             for k, pk in pmf.items():
                 nxt[s + k] = nxt.get(s + k, Fraction(0)) + ps * pk
         dist = nxt
-    tail = sum((p for s, p in dist.items() if s >= observed), Fraction(0))
+    return observed, expected, dist
+
+
+def _tail(dist: dict[int, Fraction], at_least: int) -> Fraction:
+    return sum((p for s, p in dist.items() if s >= at_least), Fraction(0))
+
+
+def shared_at_least_p(strata: list[tuple[int, int, int, int]]) -> dict[str, Any]:
+    """Exact P(total shared >= observed) over independent strata, margins fixed in each.
+
+    Each stratum is (both, a_only, b_only, neither). One stratum is the one-sided Fisher exact
+    test. Arithmetic is rational until the last division, so the value does not depend on the
+    machine.
+    """
+    observed, expected, dist = _shared_distribution(strata)
+    tail = _tail(dist, observed)
     return {
         "n_strata": len(strata),
         "shared_observed": observed,
@@ -243,6 +287,428 @@ def stratified_by_corpus(frames: list[dict[str, Any]], task: str) -> dict[str, A
     return {
         "overcalls_given_rater_negative_and_corpus": shared_at_least_p(over),
         "errors_given_rater_label_and_corpus": shared_at_least_p(both_strata),
+    }
+
+
+def test_strata(frames: list[dict[str, Any]], task: str) -> dict[str, list[tuple[int, int, int, int]]]:
+    """The strata of each of the four exact tests of `task`, by the name the file gives the test."""
+
+    def wrong(jkey: str) -> Any:
+        return lambda f: _binary(task, f[jkey]) != _binary(task, f["r"])
+
+    wg, wq = wrong("g"), wrong("q")
+
+    def cells(fs: list[dict[str, Any]], positive: bool) -> tuple[int, int, int, int]:
+        return table([f for f in fs if _binary(task, f["r"]) is positive], wg, wq)
+
+    arms = [[f for f in frames if f["corpus"] == c] for c in _CORPORA]
+    return {
+        "overcalls_given_rater_negative": [cells(frames, False)],
+        "errors_given_rater_label": [cells(frames, False), cells(frames, True)],
+        "overcalls_given_rater_negative_and_corpus": [cells(arm, False) for arm in arms],
+        "errors_given_rater_label_and_corpus": [c for arm in arms for c in (cells(arm, False), cells(arm, True))],
+    }
+
+
+test_strata.__test__ = False  # type: ignore[attr-defined]  # not a pytest test, whatever its name
+
+
+def multiplicity_block(tails: dict[str, Fraction], alpha: Fraction) -> dict[str, Any]:
+    """Bonferroni and Holm over `tails`, exact. Both hold under any dependence between the tests,
+    which matters here: the four tests of a task are nested versions of one comparison."""
+    m = len(tails)
+    order = sorted(tails, key=lambda k: (tails[k], k))
+    holm: dict[str, Fraction] = {}
+    running = Fraction(0)
+    for i, name in enumerate(order):
+        running = max(running, min(Fraction(1), (m - i) * tails[name]))
+        holm[name] = running
+    bonferroni = {name: min(Fraction(1), m * tails[name]) for name in tails}
+    return {
+        "n_tests": m,
+        "family": "every exact one-sided test this file reports, both tasks",
+        "bonferroni_p": {name: float(bonferroni[name]) for name in tails},
+        "holm_p": {name: float(holm[name]) for name in tails},
+        "below_alpha_after_holm": sorted(k for k, v in holm.items() if v < alpha),
+        "below_alpha_raw_and_not_after_holm": sorted(
+            k for k in tails if tails[k] < alpha and not holm[k] < alpha
+        ),
+    }
+
+
+def fragility_block(strata: list[tuple[int, int, int, int]], alpha: Fraction) -> dict[str, Any]:
+    """Where the observed shared count sits against the count at which the exact test rejects."""
+    observed, _, dist = _shared_distribution(strata)
+    lowest, highest = min(dist), max(dist)
+    critical = next((k for k in range(lowest, highest + 1) if _tail(dist, k) < alpha), None)
+    rejects = _tail(dist, observed) < alpha
+    out: dict[str, Any] = {
+        "shared_observed": observed,
+        "shared_possible": {"min": lowest, "max": highest},
+        "smallest_p_attainable": float(_tail(dist, highest)),
+        "smallest_shared_count_that_rejects": critical,
+        "rejects": rejects,
+        "p_with_one_more_shared_frame": None if observed >= highest else float(_tail(dist, observed + 1)),
+        "p_with_one_fewer_shared_frame": None if observed <= lowest else float(_tail(dist, observed - 1)),
+    }
+    if critical is None:
+        out["shared_frames_from_the_other_verdict"] = None
+    else:
+        # Rejecting: how many shared frames must go for it to stop. Not rejecting: how many more
+        # are needed for it to start.
+        out["shared_frames_from_the_other_verdict"] = (observed - critical + 1) if rejects else (critical - observed)
+    return out
+
+
+def _conditional_weights(strata: list[tuple[int, int, int, int]]) -> dict[int, int]:
+    """Unnormalised weights c_s of the total shared count under a common odds ratio psi:
+    P(S = s) is proportional to c_s * psi**s (the convolution of noncentral hypergeometrics)."""
+    weights: dict[int, int] = {0: 1}
+    for both, a_only, b_only, neither in strata:
+        n, a, b = both + a_only + b_only + neither, both + a_only, both + b_only
+        nxt: dict[int, int] = {}
+        for s, w in weights.items():
+            for k in range(max(0, a + b - n), min(a, b) + 1):
+                nxt[s + k] = nxt.get(s + k, 0) + w * math.comb(a, k) * math.comb(n - a, b - k)
+        weights = nxt
+    return weights
+
+
+def _upper_tail_at(weights: dict[int, int], observed: int, psi_num: int) -> Fraction:
+    """P(S >= observed) at psi = psi_num / 2**_PSI_BITS; integers throughout."""
+    top = max(weights)
+    scaled = {s: w * psi_num**s * (1 << (_PSI_BITS * (top - s))) for s, w in weights.items()}
+    return Fraction(sum(v for s, v in scaled.items() if s >= observed), sum(scaled.values()))
+
+
+def _smallest_psi(weights: dict[int, int], observed: int, target: Fraction, *, strict: bool) -> int:
+    """Smallest grid psi at which P(S >= observed) exceeds `target` (or reaches it, if not
+    `strict`). The tail is increasing in psi, so a bisection on the integer numerator finds it."""
+
+    def reached(num: int) -> bool:
+        tail = _upper_tail_at(weights, observed, num)
+        return tail > target if strict else tail >= target
+
+    hi = 1 << _PSI_BITS
+    while not reached(hi):
+        hi <<= 1
+    lo = 0
+    while hi - lo > 1:
+        mid = (lo + hi) // 2
+        if reached(mid):
+            hi = mid
+        else:
+            lo = mid
+    return hi
+
+
+def odds_ratio_block(strata: list[tuple[int, int, int, int]]) -> dict[str, Any]:
+    """Exact conditional two-sided 95% interval for the common odds ratio of the two judges'
+    errors over `strata` (Cornfield's limits from Fisher's noncentral hypergeometric
+    distribution). `None` for a limit that does not exist: 0 below when no frame is shared is
+    written as 0.0, and no upper limit when every possible frame is shared.
+    """
+    weights = _conditional_weights(strata)
+    observed = sum(c[0] for c in strata)
+    lowest, highest = min(weights), max(weights)
+    unit = 1 << _PSI_BITS
+    lower = 0.0 if observed == lowest else _smallest_psi(weights, observed, _CI_TAIL, strict=False) / unit
+    # Upper limit: the largest psi with P(S <= observed) >= tail, i.e. P(S >= observed + 1) <= 1 - tail.
+    upper = (
+        None
+        if observed == highest
+        else (_smallest_psi(weights, observed + 1, 1 - _CI_TAIL, strict=True) - 1) / unit
+    )
+    out: dict[str, Any] = {"n_strata": len(strata), "shared_observed": observed, "ci95": {"lo": lower, "hi": upper}}
+    if len(strata) == 1:
+        both, a_only, b_only, neither = strata[0]
+        out["sample_odds_ratio"] = None if a_only * b_only == 0 else (both * neither) / (a_only * b_only)
+    out["excludes_one"] = lower > 1.0
+    return out
+
+
+def _fmean(xs: list[Fraction]) -> Fraction:
+    return sum(xs, Fraction(0)) / len(xs)
+
+
+def _fcov(xs: list[Fraction], ys: list[Fraction]) -> Fraction:
+    """Sample covariance with n - 1 below, as `vernier.estimation.ppi` takes its variances."""
+    mx, my = _fmean(xs), _fmean(ys)
+    return sum(((x - mx) * (y - my) for x, y in zip(xs, ys, strict=True)), Fraction(0)) / (len(xs) - 1)
+
+
+def _ppi_arm(y: list[Fraction], f_gold: list[Fraction], f_unlabelled: list[Fraction]) -> dict[str, Any]:
+    """PPI++ for a mean, in rational arithmetic, as `vernier.estimation.ppi.ppi_estimate` does it
+    without clustering: the plug-in weight clipped to [0, 1], and the two variance terms."""
+    n, big_n = len(y), len(f_unlabelled)
+    var_f = _fcov(f_gold, f_gold)
+    lam = min(Fraction(1), max(Fraction(0), _fcov(f_gold, y) / var_f)) if var_f > 0 else Fraction(0)
+    residual = [yi - lam * fi for yi, fi in zip(y, f_gold, strict=True)]
+    return {
+        "lam": lam,
+        "residual": residual,
+        "value": lam * _fmean(f_unlabelled) + _fmean(residual),
+        "variance": _fcov(residual, residual) / n + lam**2 * _fcov(f_unlabelled, f_unlabelled) / big_n,
+        "gold_variance": _fcov(residual, residual) / n,
+        "n_gold": n,
+        "n_unlabelled": big_n,
+    }
+
+
+def _corr(cov: Fraction, var_a: Fraction, var_b: Fraction) -> float | None:
+    return None if var_a * var_b == 0 else float(cov) / math.sqrt(float(var_a * var_b))
+
+
+def ppi_arm_dependence(pool: list[dict[str, Any]], labelled: list[dict[str, Any]]) -> dict[str, Any]:
+    """How far the vendor-arm and open-judge-arm gold-corrected estimates are two estimates.
+
+    theta_j = lam_j * mean(f_j | unlabelled_j) + mean(y - lam_j * f_j | gold). The two unlabelled
+    sets are disjoint (the vendor's 9,800 stored labels outside the gold pool; the open judge's
+    answers on the pool's frames the rater did not label) and disjoint from the gold frames, so
+    with the weights held, as the printed variances hold them, the only covariance is
+    Cov(y - lam_v f_v, y - lam_o f_o) / n over the shared gold frames. A margin is a difference
+    of two corpora's estimates on disjoint frames, so its two arms covary by the sum.
+    """
+    stored = json.loads(_STORED_PATH.read_text())
+    if any(r["status"] != "ok" or r["judge"] != _VENDOR[0] for r in stored):
+        raise SystemExit("a stored label is not an ok answer of the vendor's judge")
+    committed = json.loads(_MARGIN_PATH.read_text())
+
+    def close(ours: Fraction | float, theirs: float, what: str) -> None:
+        if abs(float(ours) - theirs) > _RECOMPUTE_TOL:
+            raise SystemExit(f"{what}: recomputed {float(ours)!r}, data/margin_exploratory.json has {theirs!r}")
+
+    arms: dict[str, dict[str, dict[str, Any]]] = {}
+    prevalence: dict[str, dict[str, Any]] = {}
+    for corpus in _CORPORA:
+        ids = {r["frame_id"] for r in json.loads((_MEMBERSHIP / f"{_ARM_SAMPLE[corpus]}.json").read_text())}
+        vendor_unlabelled = [r for r in stored if r["frame_id"] in ids]
+        in_pool = [f for f in pool if f["corpus"] == corpus]
+        gold = [f for f in labelled if f["corpus"] == corpus]
+        if {f["id"] for f in in_pool} & {r["frame_id"] for r in vendor_unlabelled}:
+            raise SystemExit(f"{corpus}: the vendor arm's unlabelled frames overlap the gold pool")
+        open_unlabelled = [f for f in in_pool if not f.get("r")]
+        arms[corpus], prevalence[corpus] = {}, {}
+        for task in _BINARY_TASKS:
+            mtask = _MARGIN_TASK[task]
+            y = [Fraction(_binary(task, f["r"])) for f in gold]
+            vendor = _ppi_arm(
+                y,
+                [Fraction(_binary(task, f["g"])) for f in gold],
+                [
+                    Fraction(_binary(task, {"h": r["hands_visible"], "m": r["manipulation"]}))
+                    for r in vendor_unlabelled
+                ],
+            )
+            open_ = _ppi_arm(
+                y,
+                [Fraction(_binary(task, f["q"])) for f in gold],
+                [Fraction(_binary(task, f["q"])) for f in open_unlabelled],
+            )
+            block = committed["vendor_full_arm"]["prevalence"][corpus][mtask]
+            close(vendor["value"], block["value"], f"{corpus} {task} vendor-arm value")
+            close(
+                math.sqrt(float(vendor["variance"])),
+                (block["ci"]["hi"] - block["ci"]["lo"]) / (2 * _Z),
+                f"{corpus} {task} vendor-arm standard error",
+            )
+            cov = _fcov(vendor["residual"], open_["residual"]) / len(y)
+            arms[corpus][task] = {"vendor": vendor, "open": open_, "cov": cov}
+            diff_var = vendor["variance"] + open_["variance"] - 2 * cov
+            prevalence[corpus][task] = {
+                "n_gold_shared": len(y),
+                "vendor_arm": {
+                    "value": float(vendor["value"]),
+                    "se": math.sqrt(float(vendor["variance"])),
+                    "lambda": float(vendor["lam"]),
+                    "n_unlabelled": vendor["n_unlabelled"],
+                    "gold_share_of_variance": float(vendor["gold_variance"] / vendor["variance"]),
+                },
+                "open_arm": {
+                    "value": float(open_["value"]),
+                    "se": math.sqrt(float(open_["variance"])),
+                    "lambda": float(open_["lam"]),
+                    "n_unlabelled": open_["n_unlabelled"],
+                    "gold_share_of_variance": float(open_["gold_variance"] / open_["variance"]),
+                },
+                "correlation_of_the_two_estimates": _corr(cov, vendor["variance"], open_["variance"]),
+                "vendor_minus_open_pp": float(100 * (vendor["value"] - open_["value"])),
+                "se_of_vendor_minus_open_pp": 100 * math.sqrt(float(diff_var)),
+                "se_of_vendor_minus_open_if_independent_pp": 100
+                * math.sqrt(float(vendor["variance"] + open_["variance"])),
+            }
+
+    margins: dict[str, dict[str, Any]] = {}
+    for left, right in _COMPARISONS:
+        name = f"{left}_minus_{right}"
+        margins[name] = {}
+        for task in _BINARY_TASKS:
+            mtask = _MARGIN_TASK[task]
+            a, b = arms[left][task], arms[right][task]
+            var = {j: a[j]["variance"] + b[j]["variance"] for j in ("vendor", "open")}
+            value = {j: 100 * (a[j]["value"] - b[j]["value"]) for j in ("vendor", "open")}
+            cov = a["cov"] + b["cov"]
+            for j, block in (
+                ("vendor", committed["vendor_full_arm"]["comparisons"][name][mtask]),
+                ("open", committed["comparisons"][name][mtask]),
+            ):
+                close(value[j], block["corrected_margin_pp"], f"{name} {task} {j}-arm margin")
+                close(100 * math.sqrt(float(var[j])), block["se_pp"], f"{name} {task} {j}-arm margin standard error")
+            margins[name][task] = {
+                "vendor_arm_margin_pp": float(value["vendor"]),
+                "open_arm_margin_pp": float(value["open"]),
+                "correlation_of_the_two_margins": _corr(cov, var["vendor"], var["open"]),
+                "vendor_minus_open_pp": float(value["vendor"] - value["open"]),
+                "se_of_vendor_minus_open_pp": 100 * math.sqrt(float(var["vendor"] + var["open"] - 2 * cov)),
+                "se_of_vendor_minus_open_if_independent_pp": 100 * math.sqrt(float(var["vendor"] + var["open"])),
+            }
+
+    def correlations(block: dict[str, dict[str, Any]], key: str) -> list[float]:
+        return [v[key] for per_task in block.values() for v in per_task.values() if v[key] is not None]
+
+    prev_r = correlations(prevalence, "correlation_of_the_two_estimates")
+    margin_r = correlations(margins, "correlation_of_the_two_margins")
+    return {
+        "what": (
+            "correlation between the gold-corrected estimate with the vendor's stored labels as the "
+            "model arm and the one with the open judge as the model arm, through the gold frames and "
+            "rater labels both are rectified on"
+        ),
+        "assumes": (
+            "gold frames an independent sample, as every printed interval assumes; the tuning weights "
+            "held at their plug-in values, as the printed variances hold them; the rater as truth. "
+            "Each recomputed value and standard error matched data/margin_exploratory.json to "
+            f"{_RECOMPUTE_TOL:g} before this was written."
+        ),
+        "prevalence": prevalence,
+        "margins": margins,
+        "summary": {
+            "prevalence_correlation_min": min(prev_r),
+            "prevalence_correlation_max": max(prev_r),
+            "margin_correlation_min": min(margin_r),
+            "margin_correlation_max": max(margin_r),
+            "n_prevalence_cells": len(prev_r),
+            "n_margins": len(margin_r),
+        },
+    }
+
+
+def review_label_sensitivity(
+    labelled: list[dict[str, Any]], review: dict[str, dict[str, Any]], alpha: Fraction
+) -> dict[str, Any]:
+    """The eight exact tests with the rater's blind review label in place of the primary label
+    on every frame the review pass read. A reversed label moves the frame to the other rater
+    stratum and turns a shared over-call into a frame both judges got right, so the margins move
+    with it; this is the test rerun, not a count subtracted. The review set was chosen by
+    disagreement with the open judge (D142), so no frame only the vendor over-called was read:
+    the substitution can remove shared and open-only errors and cannot remove vendor-only ones.
+    """
+    swapped = [
+        {**f, "r": {"h": review[f["id"]]["hands_visible"], "m": review[f["id"]]["manipulation"]}}
+        if f["id"] in review
+        else f
+        for f in labelled
+    ]
+    tests: dict[str, Any] = {}
+    for task in _BINARY_TASKS:
+        for name, cells in test_strata(swapped, task).items():
+            observed, expected, dist = _shared_distribution(cells)
+            tail = _tail(dist, observed)
+            tests[f"{task}.{name}"] = {
+                "shared_observed": observed,
+                "shared_expected_if_independent": float(expected),
+                "p_one_sided_at_least_observed": float(tail),
+                "below_alpha": tail < alpha,
+            }
+    return {
+        "labels": "the review label where the review pass read the frame, the primary label elsewhere",
+        "n_frames_with_a_review_label": sum(1 for f in labelled if f["id"] in review),
+        "selection": (
+            "review frames were chosen by disagreement with the open judge (D142); the substitution is "
+            "one-sided by construction and is a sensitivity reading, not a second truth"
+        ),
+        "tests": tests,
+        "below_alpha": sorted(k for k, v in tests.items() if v["below_alpha"]),
+    }
+
+
+def audit_block(
+    pool: list[dict[str, Any]],
+    labelled: list[dict[str, Any]],
+    review: dict[str, dict[str, Any]],
+    tests: dict[str, float],
+) -> dict[str, Any]:
+    """D162: what a hostile reader asks of the blocks above. Changes none of their fields."""
+    alpha = Fraction(str(ALPHA))
+    strata = {
+        f"{task}.{name}": cells for task in _BINARY_TASKS for name, cells in test_strata(labelled, task).items()
+    }
+    tails: dict[str, Fraction] = {}
+    for name, cells in strata.items():
+        observed, _, dist = _shared_distribution(cells)
+        tails[name] = _tail(dist, observed)
+        if float(tails[name]) != tests[name]:
+            raise SystemExit(f"{name}: the audit's strata do not reproduce the file's p-value")
+    odds: dict[str, Any] = {}
+    for task in _BINARY_TASKS:
+        odds[task] = {
+            "overcalls_given_rater_negative": odds_ratio_block(strata[f"{task}.overcalls_given_rater_negative"]),
+            "overcalls_given_rater_negative_and_corpus": odds_ratio_block(
+                strata[f"{task}.overcalls_given_rater_negative_and_corpus"]
+            ),
+        }
+
+    def overlap(key: str) -> bool:
+        a, b = (odds[t][key]["ci95"] for t in _BINARY_TASKS)
+        a_hi = math.inf if a["hi"] is None else a["hi"]
+        b_hi = math.inf if b["hi"] is None else b["hi"]
+        return bool(a["lo"] <= b_hi and b["lo"] <= a_hi)
+
+    quoted = "overcalls_given_rater_negative_and_corpus"
+    multiplicity = multiplicity_block(tails, alpha)
+    fragility = {name: fragility_block(cells, alpha) for name, cells in strata.items()}
+    under_review = review_label_sensitivity(labelled, review, alpha)
+    return {
+        "decision": "D162",
+        "status": "post_hoc",
+        "scope": "added to the D158 file by a later hostile reading; no field outside this block changed",
+        "multiplicity": multiplicity,
+        "fragility": fragility,
+        "overcall_odds_ratio": {
+            "what": (
+                "exact conditional 95% interval for the odds ratio between the two judges' over-calls on "
+                "rater-negative frames; one common ratio across corpora in the stratified version"
+            ),
+            "grid_step": 2.0**-_PSI_BITS,
+            **odds,
+            "task_intervals_overlap": {
+                "pooled_intervals_overlap": overlap("overcalls_given_rater_negative"),
+                "corpus_stratified_intervals_overlap": overlap(quoted),
+            },
+        },
+        "review_label_sensitivity": under_review,
+        "ppi_arm_dependence": ppi_arm_dependence(pool, labelled),
+        "summary": {
+            "test_the_paper_quotes": quoted,
+            "quoted_manipulation_test_below_alpha_after_holm": f"manipulation.{quoted}"
+            in multiplicity["below_alpha_after_holm"],
+            "quoted_manipulation_test_holm_p": multiplicity["holm_p"][f"manipulation.{quoted}"],
+            "n_tests_below_alpha_after_holm": len(multiplicity["below_alpha_after_holm"]),
+            "quoted_hand_test_shared_frames_short_of_rejecting": fragility[f"hand_ge1.{quoted}"][
+                "shared_frames_from_the_other_verdict"
+            ],
+            "quoted_manipulation_test_shared_frames_above_not_rejecting": fragility[f"manipulation.{quoted}"][
+                "shared_frames_from_the_other_verdict"
+            ],
+            "tasks_differ_in_overcall_dependence": not overlap(quoted),
+            "quoted_manipulation_test_below_alpha_under_review_labels": under_review["tests"][
+                f"manipulation.{quoted}"
+            ]["below_alpha"],
+            "quoted_manipulation_test_p_under_review_labels": under_review["tests"][f"manipulation.{quoted}"][
+                "p_one_sided_at_least_observed"
+            ],
+            "tests_below_alpha_under_review_labels": len(under_review["below_alpha"]),
+        },
     }
 
 
@@ -366,6 +832,7 @@ def run() -> dict[str, Any]:
         "error_dependence": dependence,
         "exact_tests_one_sided_p": tests,
         "summary": summary,
+        "audit": audit_block(pool, labelled, review, tests),
     }
 
 
