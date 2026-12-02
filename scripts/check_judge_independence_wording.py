@@ -96,6 +96,12 @@ _CLAUSE_BREAK = re.compile(r"[;:(\u2014]|,\s|\s--\s")
 # The fragment is compared after whitespace is collapsed.
 _ALLOWED: tuple[tuple[str, str, str], ...] = (
     (
+        "scripts/cluster_posthoc.py",
+        "clusters an independent sample of clusters; the judge's answers as given",
+        "said of the clusters the jackknife deletes, in D171's list of assumptions; the judge is named beside it "
+        "only as the source of the answers (ninth integration, where D171's block and this gate first met)",
+    ),
+    (
         "docs/COVERAGE.md",
         "**Are the judge arms independent**",
         "a table row's question; the next cell answers it: not tested, and assumed false",
