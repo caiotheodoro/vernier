@@ -284,6 +284,15 @@ record stays in history as it was committed. A record written before this existe
 "it was not written by `make ci-record-close`". A tree that holds this code differs from that
 record's head in more than the record, so the check fails on it for that reason as well.
 
+A branch pushed at the head being closed, with no commit of its own, has a run of that commit
+as well, and it may be the newest. The newest run of the commit must still have concluded
+success, whichever branch it was for. The run the record cites, with its jobs, is the newest
+one that was for the branch itself, and it must be green too. Before the ninth wave the close
+looked the newest run up in the branch's table, where another branch's run never is, and
+refused with "raise RUNS", which no value of `RUNS` could satisfy. The handoff's status block
+names the newest run of the commit, so in that case it and the close's commit message name
+different runs of the same commit; both are in the record.
+
 ### The integration report's status, a wave late
 
 An integration report is written before its last run ends and is archived unedited

@@ -58,6 +58,11 @@ and the record's own tables and fails when the two differ, so it cannot be typed
 GitHub lists runs by commit, so a branch pushed at that same commit without a commit of its own
 has a run of it too (a ninth-wave worker branch pushed at 7a4da8d did); the account lists every
 run of the commit, says which branch each was for, and waits for all of them.
+The same holds for the head being closed. Its newest run, whichever branch it was for, must
+have concluded success, as before; the run the record cites, with its jobs, is the newest one
+that was for the branch itself, and it must be green too. Before the ninth wave the newest run
+of the commit was looked up in the branch's table, where another branch's run never is, and
+the close refused with "raise RUNS", which no value of RUNS could satisfy.
 
 What this does not hold. The commits the close makes have runs of their own that the record
 cannot show; `--check` shows only that their trees differ from a passed tree in the record
@@ -160,12 +165,22 @@ def green_run_reasons(snapshot: dict[str, Any], branch: str, head_sha: str) -> l
         failed = newest.get("failed_steps")
         at = f", failed at {'; '.join(failed)}" if failed else ""
         return [f"run {newest.get('id')} of {head_sha[:12]} concluded `{newest.get('conclusion')}`{at}: a head that is not green is not closed"]
+    # The newest run of the commit has to be green, whichever branch it was for. The run whose jobs
+    # the record must carry is the branch's own: GitHub lists a head's runs by commit, and a branch
+    # pushed at this commit with no commit of its own has a run of it that the branch's table,
+    # which is listed by branch, never holds.
+    own = branch_run(runs, branch)
+    if own is None:
+        others = ", ".join(sorted({f"`{r.get('head_branch')}`" for r in runs}))
+        return [f"no run of {head_sha[:12]} was for `{branch}` (its runs were for {others}): the branch's own run is the one recorded"]
+    if own.get("id") != newest.get("id") and (own.get("status") != "completed" or own.get("conclusion") != "success"):
+        return [f"run {own.get('id')} of {head_sha[:12]}, the one for `{branch}`, stands at `{own.get('conclusion') or own.get('status')}`: a head that is not green is not closed"]
     table = (snapshot.get("branches") or {}).get(branch)
     if not isinstance(table, dict) or table.get("http_status") != 200:
-        return [f"the record has no table of runs for `{branch}`, so the jobs of run {newest.get('id')} are not in it"]
-    listed = next((r for r in table.get("runs") or [] if r.get("id") == newest.get("id")), None)
+        return [f"the record has no table of runs for `{branch}`, so the jobs of run {own.get('id')} are not in it"]
+    listed = next((r for r in table.get("runs") or [] if r.get("id") == own.get("id")), None)
     if listed is None:
-        return [f"run {newest.get('id')} is not among the runs listed for `{branch}`: raise RUNS"]
+        return [f"run {own.get('id')} is not among the runs listed for `{branch}`: raise RUNS"]
     reasons: list[str] = []
     if listed.get("head_sha") != head_sha:
         reasons.append(f"run {listed.get('id')} is listed on {str(listed.get('head_sha'))[:12]}, not on {head_sha[:12]}")
@@ -183,10 +198,20 @@ def green_run_reasons(snapshot: dict[str, Any], branch: str, head_sha: str) -> l
     return reasons
 
 
+def branch_run(runs: list[dict[str, Any]], branch: str) -> dict[str, Any] | None:
+    """Of a head's runs, newest first, the newest that was for `branch`. A list that names no
+    branch at all (a record older than that field) is the branch's own, as it was always read."""
+    if not any(run.get("head_branch") for run in runs):
+        return runs[0] if runs else None
+    return next((run for run in runs if run.get("head_branch") == branch), None)
+
+
 def green_run(snapshot: dict[str, Any], branch: str) -> dict[str, Any]:
     """The run a record that passed `green_run_reasons` holds for its branch head."""
     head = next(h for h in snapshot["remote_heads"]["heads"] if h.get("branch") == branch)
-    run_id = head["runs_for_head"][0]["id"]
+    own = branch_run(head["runs_for_head"], branch)
+    assert own is not None  # `green_run_reasons` passed
+    run_id = own["id"]
     listed = next(r for r in snapshot["branches"][branch]["runs"] if r.get("id") == run_id)
     return {"id": run_id, "attempt": listed.get("attempt"), "jobs": [str(j.get("name")) for j in listed.get("jobs") or []]}
 

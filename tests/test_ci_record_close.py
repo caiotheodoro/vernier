@@ -583,6 +583,51 @@ def test_a_run_of_the_same_commit_for_another_branch_is_listed_as_that_and_newes
     assert any("1000" in reason and "has not finished" in reason for reason in crc.previous_close_reasons(block))
 
 
+def _shared_commit(head: str, *, newest: dict[str, Any], own: dict[str, Any] | None = None) -> dict[str, Any]:
+    """The head's own green run 900, and a run of the same commit for a branch pushed at it afterwards."""
+    observation = _observation(head)
+    runs = observation["remote_heads"]["heads"][0]["runs_for_head"]
+    runs[0].update(own or {})
+    runs.insert(0, {"id": 1000, "url": "https://example.invalid/runs/1000", "event": "push", "head_branch": "hillclimb/w9/worker", **newest})
+    return observation
+
+
+def test_the_head_is_closed_on_its_own_run_when_another_branch_was_pushed_at_the_same_commit(tmp_path: Path) -> None:
+    """Rehearsed against GitHub on 7a4da8d: run 46890228866, for a worker branch, was the newest of the
+    commit and is in no table of the integrated branch; the close said "raise RUNS" and could not be satisfied."""
+    head = _integrated(tmp_path)
+    observation = _shared_commit(head, newest={"status": "completed", "conclusion": "success"})
+    assert crc.green_run_reasons(observation, BRANCH, head) == []
+    assert crc.green_run(observation, BRANCH)["id"] == 900
+    recorded = crc.close(tmp_path, prober=GitHub(head, observation).probe, observer=GitHub(head, observation).observe, stamper=_stamper, say=lambda _: None)
+    assert recorded["id"] == 900 and crc.check_closed(tmp_path)[0] == []
+
+
+@pytest.mark.parametrize(
+    ("newest", "own", "match"),
+    [
+        ({"status": "in_progress", "conclusion": None}, None, "run 1000 of .* has not finished"),
+        ({"status": "completed", "conclusion": "failure"}, None, "run 1000 of .* concluded `failure`"),
+        ({"status": "completed", "conclusion": "success"}, {"conclusion": "failure"}, "run 900 of .*, the one for `hillclimb/w9-integrated`, stands at `failure`"),
+        ({"status": "completed", "conclusion": "success"}, {"head_branch": "hillclimb/w9/other"}, "no run of .* was for `hillclimb/w9-integrated`"),
+    ],
+)
+def test_a_run_for_another_branch_does_not_stand_in_for_the_heads_own_and_does_not_hide_a_red_one(
+    tmp_path: Path, newest: dict[str, Any], own: dict[str, Any] | None, match: str
+) -> None:
+    """Nothing is relaxed: the newest run of the commit must still be green, and so must the branch's own."""
+    import re
+
+    head = _integrated(tmp_path)
+    reasons = crc.green_run_reasons(_shared_commit(head, newest=newest, own=own), BRANCH, head)
+    assert len(reasons) == 1 and re.search(match, reasons[0]), reasons
+
+
+def test_a_list_of_runs_that_names_no_branch_is_read_as_it_always_was() -> None:
+    runs = [{"id": 2, "status": "completed", "conclusion": "success"}, {"id": 1, "status": "completed", "conclusion": "failure"}]
+    assert crc.branch_run(runs, "any") == runs[0] and crc.branch_run([], "any") is None
+
+
 def test_a_record_without_the_account_renders_as_it_always_did() -> None:
     snapshot = json.loads((_REPO / crc.SNAPSHOT).read_text())
     if crc.PREVIOUS_CLOSE not in snapshot:
