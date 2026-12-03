@@ -86,7 +86,11 @@ STEPS: tuple[Step, ...] = (
     ),  # fmt: skip
     Step("hf-plan", "make hf-plan", ("docs/HF-PUBLISH-PLAN.json", "docs/HF-PUBLISH-PLAN.md"), after=("space-stats",), network=True, clean=True, what="dated snapshot (D125); build the Space first"),
     Step("availability", "make availability", ("docs/AVAILABILITY.json", "docs/AVAILABILITY.md"), after=("space-stats", "hf-plan"), network=True, clean=True, what="dated snapshot (D125)"),
-    Step("paper-stamp", "make paper-tables", ("paper/generated/provenance.tex",), after=("availability",), clean=True, what="the stamp names the content commit (D111); commit it alone, last"),
+    Step(
+        "hf-plan-continuity", "make hf-plan-continuity", ("docs/HF-PLAN-CONTINUITY.json", "docs/HF-PLAN-CONTINUITY.md"), after=("hf-plan",), clean=True,
+        what="what the retaken plan changed, file by file, read from the commit that holds it (D190); offline",
+    ),  # fmt: skip
+    Step("paper-stamp", "make paper-tables", ("paper/generated/provenance.tex",), after=("availability", "hf-plan-continuity"), clean=True, what="the stamp names the content commit (D111); commit it alone, last"),
 )
 BY_KEY = {s.key: s for s in STEPS}
 # The post-delete rehearsal runs the suite on the tree the removal leaves, and there the suite
@@ -159,6 +163,9 @@ def detect(root: Path, *, deep: bool = False) -> tuple[Problems, set[str]]:  # n
         done = _py(root, f"scripts/{script}", *args)
         if done.returncode != 0:
             problems[key].append(_reason(done, f"`python3 scripts/{script}{''.join(' ' + a for a in args)}`"))
+    continuity = _py(root, "scripts/hf_plan_continuity.py", "--check", "--fresh")
+    if continuity.returncode != 0:
+        problems["hf-plan-continuity"].append(_reason(continuity, "`make check-hf-plan-continuity FRESH=1`"))
     stamp = _py(root, "scripts/export_paper_tables.py", "--check-stamp")
     if stamp.returncode != 0:
         problems["paper-stamp"].append(_reason(stamp, "`make check-paper-stamp`"))
@@ -461,7 +468,7 @@ def print_status(problems: Mapping[str, list[str]], found: dict[str, Any], *, de
         print(f"  {s.key}: {'; '.join(problems.get(s.key, [])) or 'of this checkout'}")
     if not deep and secret_scan.HISTORY_WAIVERS:
         print("  (cleanup-evidence: rendering and commit only; --deep reruns `make waiver-cleanup-check`, minutes)")
-    print("  (hf-plan, availability, paper-stamp: asked of the tree as it stands; every commit above them moves them, so ask again after each)")
+    print("  (hf-plan, availability, paper-stamp: asked of the tree as it stands; every commit above them moves them, so ask again after each; hf-plan-continuity moves only when the plan is retaken)")
 
 
 def print_plan(found: dict[str, Any]) -> None:
