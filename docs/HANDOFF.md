@@ -456,6 +456,13 @@ The pages, digests and page numbers in the record are not this commit's until
   clone's half of GitHub's comparison is what this clone still computes. So an entry appended
   after a rehearsal turns the gate red until `make waiver-followup-rehearse` is run again; the
   page says which commit each of its sections is of.
+- **The close of an integration is one order with a program that walks it (D195).**
+  `docs/CLOSE-CHAIN.md` lists every phase from the last merge to the closed head with what
+  each retakes and needs; `make check-close-chain` proves no phase undoes an earlier one and
+  that the wrong orders it lists are refused; `make close-chain-status` says which record is not
+  of this checkout and the next command. The ledger of red runs is settled before the absence
+  record, never after `make ci-record-close`, and the two dated snapshots are taken on one
+  pushed head. No real close has been run through it.
 - **The waiver's records have an order and a run that resumes; the post-delete rehearsal is
   stale on this head (D168).** `make waiver-chain-status` says which of ten records is not of
   the checkout and the order to retake them in; `make waiver-chain-run FLAGS="--slow --network
