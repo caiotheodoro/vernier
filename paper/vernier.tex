@@ -884,6 +884,16 @@ together:
       changes \vernierCovReadingsChanged{} margin reading. The simulation is post hoc, covers
       four populations near the observed tables and not all populations, and takes the single
       rater as truth. No corrected interval is offered for a single-corpus prevalence.
+\item \textbf{The check that the gold frames resemble the unlabelled frames is weak.} Gold
+      correction assumes the gold frames are a random draw from the frames the unlabelled set
+      is drawn from. No unlabelled frame has a rater label, so the only comparison available is
+      of the model's answers (\S\ref{sec:prevalence}). None of its \vernierGoldSelN{} exact
+      tests separates the two rates, and none could have separated a difference smaller than
+      \vernierGoldPowDetectMin{} to \vernierGoldPowDetectMax{}\,pp, depending on the cell; the
+      largest difference seen is \vernierGoldSelMaxDiff{}\,pp. The \vernierGoldPowPooledN{}
+      tests over the three corpora together do not separate them either, and are not independent
+      of one another. A selection of gold frames on something the model's answer does not track
+      is invisible to this check. The comparison and its detectable differences are post hoc.
 \item \textbf{Missing evaluation cluster identifiers.} Evaluation parquets ship bare UUID4 frame
       IDs with no worker, factory, or participant linkage. All evaluation-arm PPI++ intervals are
       therefore iid lower bounds on width; our cluster-sensitivity intervals
@@ -891,6 +901,20 @@ together:
       participant ICCs rather than direct Cluster-Robust PPI++ \citep{broska2026crppi}, and H2's
       design effects are measured on our raw-corpus draws rather than on Build AI's evaluation
       sample.
+\item \textbf{The jackknife intervals on the design effects do not hold their level.} In
+      most of the cells and populations simulated, at the worker level and at the factory
+      level, the nominal intervals of \S\ref{sec:cluster} contain the true design effect less
+      often than their level says, and least often in the heavy-tailed populations. The misses
+      are on one side: an interval lies wholly above the truth in at most
+      \vernierDjcWorkerAboveMax{}\% of replicates at the worker level and
+      \vernierDjcFactoryAboveMax{}\% at the factory level in any population.
+      The lower limits are therefore conservative and the upper limits too low: that the
+      worker design effects lie below the H2 threshold stands in every cell under
+      \vernierDjcAltAllBelow{} of the \vernierDjcNAlt{} alternative intervals computed and not
+      under the others. H2's registered verdict compares the registered statistic with the
+      threshold and does not use these intervals. The simulation is post hoc, its populations
+      are our choice and not all populations, and no alternative interval is shown to hold its
+      level either.
 \item \textbf{Judge lineage and pretraining exposure.} \texttt{Qwen3-VL} and
       \texttt{gemini-2.5-flash} may share pretraining data and architectural inductive biases, so
       their agreement is an upper bound on judge reliability. On the gold frames their errors
@@ -900,6 +924,14 @@ together:
       evidence beside the vendor's. Moreover, Ego4D and EPIC-KITCHENS-100
       are public datasets plausibly seen during VLM pretraining, whereas gated Egocentric-10K is
       not---a confound on cross-domain error comparisons that we did not probe.
+\item \textbf{The tests of shared judge error are one-sided, and no side or family was
+      registered.} The upper tail was taken after the counts were known. Read two-sided, the
+      raw value of the manipulation over-call test is \vernierDepTwoSidedRawMin{} or
+      \vernierDepTwoSidedRawMax{}, by the convention taken, and after Holm's correction it is
+      below the level in \vernierDepPointFamRejects{} or \vernierDepDoubledFamRejects{} of the
+      \vernierDepFamN{} families we could name (\S\ref{sec:errdir}). Whether the two judges'
+      manipulation over-calls are shown to be dependent therefore turns on choices of side and
+      family that were made, or left open, after the data were seen.
 \item \textbf{Exploratory margin estimand and uncovered SLA axes.} The comparative margin
       estimand (\S\ref{sec:prevalence}) was not pre-registered. Build AI's advertised 3D-pose
       MPJPE guarantee cannot be audited because public releases ship no pose annotations, and a
@@ -1079,7 +1111,11 @@ evaluation cluster-sensitivity bounds and the jackknife intervals for the design
 (\S\ref{sec:cluster}), the vendor-label agreement and
 domain error rates, the paired test of net over-calling (Appendix~\ref{app:netbias}) and its
 reading under the rater's review labels (\S\ref{sec:errdir}), the
-simulated coverage of the gold-corrected intervals (Appendix~\ref{app:coverage}), and the
+simulated coverage of the gold-corrected intervals (Appendix~\ref{app:coverage}), the
+two-sided readings of the judge-error-dependence tests and the families their correction is
+taken over (\S\ref{sec:errdir}), the comparison of the gold frames with the unlabelled frames
+and the differences it could have detected (\S\ref{sec:prevalence}), the simulated coverage of
+the jackknife intervals and the alternative intervals beside them (\S\ref{sec:cluster}), and the
 constant-baseline check on the probe (\S\ref{sec:secondary}) were
 added outside the frozen registration and are reported as exploratory or post hoc. \\
 \bottomrule
