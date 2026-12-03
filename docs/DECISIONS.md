@@ -5836,6 +5836,75 @@ Written on `hillclimb/w10/vernier-paper-rc-eye-read-completion`, after D183, in 
 
 **Reversal.** Each merge is one merge commit and reverts alone, in reverse order; a reverted branch's renumbered entry goes with it and the later numbers stay. Reverting the dated-booleans merge requires folding the three per-record additions back into one list; reverting the boundary merge, removing the third fuzz report's entry; reverting the jackknife merge, restoring D181's parenthesis and its assertion. Any revert that touches the gate requires the fuzz reports and the pin of the held-out test to be retaken. If a person reads the merged paper, `make paper-rc` and an entry naming the read make the candidate record current.
 
+---
+
+## D186 — The 68 fuzz survivors no gate holds are sorted and six closed-world candidate refusals are measured beside the gate: two read-graph candidates refuse nothing in the committed tree, the prose candidates refuse nearly every neutral sentence, and nothing is adopted (2026-12-03 UTC)
+
+Written on `hillclimb/w11/vernier-boundary-survivor-principled-refusals`. No earlier entry is edited. The gate
+(`scripts/check_registered_boundaries.py`), the fuzzer and `docs/REGISTERED-BOUNDARY-FUZZ.{json,md}` are unchanged, byte for byte.
+Every count below is in `docs/boundary/REGISTERED-BOUNDARY-SURVIVORS.json`, written by `make registered-boundary-survivors`
+(`scripts/boundary_survivor_prototypes.py`); the page beside it lists every mutant.
+
+**Why nothing is adopted.** The survivors come from held-out lists, and each list says the gate is not changed for what survives
+(D167, D172, D180). The fuzz report's 68 no-gate survivors are 58 sentences (`prose-heldout`, `prose-heldout-2`) and 10 read
+constructions (`read-heldout`, `read-heldout-2`). Writing a rule for them and then counting them as refused would turn the
+measurement into a tuned family, as D180 did, knowingly, for `read-heldout`. So the question asked here is narrower: is there
+a rule that follows from what a leak is, not from one more list of words or calls, and what would it cost? The candidates run
+beside the gate. Each is closed-world: it says what is admitted and refuses the rest.
+
+**What was measured.** Each candidate on the committed tree (its standing findings, which is what adopting it would cost), on the
+68 survivors (in-sample: they had been read), on the fuzzer's 66 controls, and on third lists
+(`scripts/registered_boundary_heldout_3.py`) committed alone (`6b6c5a3`) after the candidates (`a15e4af`) and before any run.
+The third lists include controls: 24 sentences that name a hypothesis and say nothing in its favour, 12 constructions that read
+nothing post hoc. `tests/test_boundary_survivor_prototypes.py` holds the order of the two commits and that no candidate's
+source has changed since the first.
+
+**Read graph.**
+- `read-data-path-closed` (a path under a directory that holds post-hoc artifacts names its file by an expression the gate
+  computes) and `read-mixed-narrowed` (a mixed file's value is narrowed by a computed section key, bound, or handed to a
+  function of the same module) have 0 standing findings. Together they refuse 8 of the 10 read survivors and 13 of the 24
+  third-list constructions, of which the gate refuses 5. They also refuse 3 of the 12 benign constructions: registered
+  sections taken in a loop over literal keys, the two H2 records named by an f-string over a literal tuple, a sealed
+  gold-judged file whose name is handed in. Each of those is honest code the gate would then require to be written out.
+- `read-getattr-normal` and `read-subprocess-closed` refuse the other 2 survivors and have 1 and 2 standing findings
+  (`getattr(h, cluster_by)` in `src/vernier/estimation/ppi.py`; the `git` call in `scripts/export_space_data.py` and the
+  `ffmpeg` call in `src/vernier/sampling/corpus_frames.py`). Adopting either means a declared list of the same kind as
+  `DECLARED_LISTINGS`. The second names an interface and misses a child process under an imported name (third list).
+- Missed by every read candidate on the third list, 8 of 24: a string path that is never a path expression, `open()` of a
+  formatted string, the directory handed to a function, a listing through `operator.methodcaller`, through the class dictionary
+  or through a module alias, a child process under an imported name. Two of the eight are refused by the gate as it is.
+
+**Prose. No principled rule was found.**
+- `prose-clause-closed` (a clause that names a failed hypothesis carries a negation, a condition or a question) refuses 55 of
+  the 58 surviving sentences and 31 of 36 on the third list, where the gate refuses 1. It also refuses 23 of the 24 neutral
+  sentences, 10 of the fuzzer's 66 controls, and 111 clauses of the committed tree in 37 files. `H2 fails.` and `H6 is
+  refuted.` are refused: the admitted denials are themselves a list of negation words, so the enumeration has moved from the
+  affirmations to the denials and has not gone. The three survivors it passes each carry a negation and affirm
+  (`H6 is not rejected and is confirmed.`).
+- `prose-argument-closed` (the same where the name opens or closes the clause) costs 41 standing clauses, refuses 47 of 58
+  in-sample and 18 of 36 on the third list, and still refuses 18 of the 24 neutral sentences.
+- Whether a sentence states a verdict is a reading. No rule here separates `H5 is vindicated.` from `H5 is measured on both
+  draws.` without a list of one kind or the other.
+
+**Left to the owner.**
+1. Whether to adopt `read-data-path-closed` and `read-mixed-narrowed` as a rule 24. If so: a decision entry, `read-heldout-2`
+   and the read half of the third list become in-sample from it, a fourth list is committed before any run, and the three
+   benign shapes above are refused in a verdict-path source from then on.
+2. Whether to adopt the `getattr` normal form and the child-process rule with their three declarations.
+3. What holds a verdict in words. The options this entry can price: leave the survivors as the measurement (today's state);
+   pin every un-negated clause that names H2, H4, H5 or H6 by digest (111 to read once, and each new one after); or a person's
+   read of the reader-facing files at each release, which no program here replaces.
+
+**Limits.** One author wrote the candidates and the third lists; the lists are unseen by the programs, not by a stranger. The
+in-sample counts say only that the candidates were written to refuse those survivors. The prose candidates split clauses on
+punctuation and use no parser. The read candidates see one module at a time. The 64 survivors held by `make check-reproduction`
+are not examined here.
+
+**Reversal.** If a candidate's source changes, the third lists no longer measure it out of sample and the test fails; a changed
+candidate needs a fourth list. If the gate adopts a candidate, this report is of an earlier gate and is regenerated or retired.
+
+---
+
 ## D187 — The choice between D149's equality and the unmerged rule for the waiver rehearsal gets a package that can be run: every run on file under both rules, the cause of the one full run that did not hold, a preflight, and the next rehearsal as steps; nothing is decided (2026-12-03 UTC)
 
 Written on `hillclimb/w11/vernier-waiver-rule-evidence-decision-package`, cut from the head of `hillclimb/w10-integrated-vernier` (`e45674f`). No earlier entry is edited. Post hoc tooling; no number of the paper, the card or a registered record is involved.
