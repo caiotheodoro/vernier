@@ -94,6 +94,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_space_build  # noqa: E402
 import export_hf_dataset  # noqa: E402
 import export_hf_model  # noqa: E402
+import no_network  # noqa: E402
 import snapshot_freshness  # noqa: E402
 
 PLAN_PATH = _ROOT / "docs" / "HF-PUBLISH-PLAN.json"
@@ -993,8 +994,21 @@ def dry_run_upload(package: Path, work: Path) -> tuple[dict[str, Any], list[str]
     API. The operations are `huggingface_hub`'s where it is installed, so the size and SHA-256
     recorded for each file are the ones the library computed. A real upload differs in one
     respect this cannot cover: it observes the Hub again first and names the revision it then
-    sees as each commit's parent; here the parent is the revision the package's plan saw."""
+    sees as each commit's parent; here the parent is the revision the package's plan saw.
+
+    `requests_made` is counted, not asserted (D195): the whole path runs where every name
+    lookup and socket connect is refused and recorded (`scripts/no_network.py`), and a path
+    that reached for the network is an error here."""
     os.environ.setdefault("HF_HUB_OFFLINE", "1")
+    with no_network.refused() as attempts:
+        record, errors = _dry_run_upload(package, work)
+    record["requests_made"] = attempts.count
+    if attempts.count:
+        errors = [*errors, *(f"the dry run reached for the network: {seen}" for seen in attempts.seen)]
+    return record, errors
+
+
+def _dry_run_upload(package: Path, work: Path) -> tuple[dict[str, Any], list[str]]:
     record: dict[str, Any] = {"schema": 1, "package": str(package), "requests_made": 0, "commits": []}
     errors = verify_package(package)
     if errors:
@@ -1397,7 +1411,7 @@ def main(argv: list[str] | None = None) -> int:
                 f"hf-publish dry run: {commit['repo_type']} {commit['repo_id']} parent {commit['parent_commit'][:12]}:"
                 f" {commit['files_written']} written, {commit['files_deleted']} deleted (not sent)"
             )
-        print(f"hf-publish dry run {args.dry_run_upload}: {'FAIL' if errors else 'ok'}; requests made: 0")
+        print(f"hf-publish dry run {args.dry_run_upload}: {'FAIL' if errors else 'ok'}; requests made: {dry['requests_made']}")
         return 1 if errors else 0
     if args.load_check:
         with tempfile.TemporaryDirectory() as tmp:
