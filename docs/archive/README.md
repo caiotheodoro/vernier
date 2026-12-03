@@ -42,6 +42,20 @@ Closed says the record is complete; how the run ended is in its own column.
 | 8 | `7a4da8d5ff00` | independent verifier report, integration report | 3 / 3 | 46870554235 completed / success, 46890228866 completed / success | closed |
 | 9 | `d649a6cbc911` | independent verifier report, integration report | 5 / 5 | 46941354201 completed / success | closed |
 
+**A closed wave is a complete record, not a chain of green commits.**
+Listed per wave: the observed runs on the wave's own branch, on a commit other than the one its
+reports are about, that finished with a conclusion other than `success`. They ran on heads pushed
+to the branch before the one reported on. A run is observed only when a report names it, so "no
+such run is observed" says what the reports named and not what GitHub ran; `docs/CI-RED-HISTORY.md`
+keeps the red runs the run record listed.
+
+- wave 4: 1 such run(s) observed: 46574848544 on `893f574c0bf0` (`failure`).
+- wave 5: 7 such run(s) observed: 46598972347 on `19ee2081624e` (`failure`), 46600131084 on `e674b83306f4` (`failure`), 46601886945 on `41240cc2fb99` (`failure`), 46601927069 on `af09baa4ce43` (`failure`), 46602143342 on `26b95d28bb93` (`failure`), 46609274616 on `e750efb67683` (`failure`), 46611425464 on `baf0258841be` (`failure`).
+- wave 6: 1 such run(s) observed: 46649468973 on `c4d9dd7c5f66` (`failure`).
+- wave 7: 3 such run(s) observed: 46822923123 on `dbeb7979babb` (`failure`), 46823393021 on `0894b31f704a` (`failure`), 46823498277 on `6ca4220a393e` (`failure`).
+- wave 8: no such run is observed.
+- wave 9: 1 such run(s) observed: 46926212125 on `fa268b7e3f00` (`failure`).
+
 ## What each report is, and the runs it names
 
 - **wave 4 independent verifier report**, [`00afc84f00c8`](objects/00afc84f00c8e556282f84a6f9070d3646131ee9d119dabc42e494db3767a2d6.md): SHA-256 `00afc84f00c8e556282f84a6f9070d3646131ee9d119dabc42e494db3767a2d6`, source file name `vernier.md`, written outside the repository, about the commit named; not generated from the tree and held to nothing in it. It names 2 workflow run(s); 2 have an observation below.

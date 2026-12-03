@@ -27,6 +27,11 @@ behind an integration passes when the handoff says so; a handoff that does not s
 That is the arrangement D139 uses for the paper's candidate record: the first push of an
 integrated head cannot have its own run recorded yet, and has to be able to pass by saying so.
 
+The block's second sentence is about the branch and not its head: how many of the runs the
+record lists for the branch did not conclude `success`, and which. A block that gave the newest
+run alone let a green head be read as a green branch (`scripts/ci_red_history.py`). The sentence
+is a function of the record, so it changes only when the record is retaken.
+
 Under GitHub's `pull_request` event the checkout is a merge commit GitHub made of the pull
 request into its base. That commit is not an integration anyone recorded, so the status is
 computed for the pull request's own head, its second parent.
@@ -48,6 +53,10 @@ import sys
 from pathlib import Path
 from typing import Any
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import observe_ci_runs  # noqa: E402
+
 _ROOT = Path(__file__).resolve().parent.parent
 SNAPSHOT = "docs/CI-RUNS.json"
 HANDOFF = "docs/HANDOFF.md"
@@ -59,6 +68,7 @@ CURRENT = "of this line of history"
 BEHIND = "predates an integration"
 FOREIGN = "of another history"
 UNNAMED = "names no head"
+NOT_GREEN_CHAIN = "That branch is not a chain of green commits"
 
 
 class StatusError(Exception):
@@ -110,6 +120,27 @@ def recorded_head(snapshot: dict[str, Any]) -> dict[str, Any] | None:
     }
 
 
+def red_line(snapshot: dict[str, Any], branch: str) -> str:
+    """What the record's own run table for `branch` says about the heads pushed before the one named.
+
+    The block used to give the newest run alone, and a reader took a green newest run for a
+    green branch. This sentence is made from the rows `docs/CI-RUNS.md` renders for the branch.
+    """
+    record = (snapshot.get("branches") or {}).get(branch) or {}
+    runs = record.get("runs") or []
+    page = observe_ci_runs.RED_HISTORY_PAGE
+    if not runs:
+        return f"The record lists no run of that branch, so it shows none of the heads pushed before that one; `{page}` keeps the runs of earlier records that were not green."
+    red = observe_ci_runs.not_success(runs)
+    plural = "" if len(runs) == 1 else "s"
+    if not red:
+        return f"All {len(runs)} run{plural} the record lists for that branch concluded `success`; `{page}` keeps the runs of earlier records that did not."
+    return (
+        f"**{NOT_GREEN_CHAIN}:** {len(red)} of the {len(runs)} run{plural} the record lists for it did not conclude `success` "
+        f"({', '.join(observe_ci_runs.run_phrase(r) for r in red)}), each on a commit that was pushed to it; `{page}` keeps them."
+    )
+
+
 def standing(repo: Path, head_sha: str, rev: str) -> str | None:
     """CURRENT, BEHIND or FOREIGN; None when the recorded commit is not in this clone."""
     if _git(repo, "cat-file", "-e", f"{head_sha}^{{commit}}").returncode != 0:
@@ -128,7 +159,8 @@ def status_block(repo: Path) -> tuple[str | None, str]:
     snapshot_path = repo / SNAPSHOT
     if not snapshot_path.is_file():
         raise StatusError(f"{SNAPSHOT} is missing")
-    recorded = recorded_head(json.loads(snapshot_path.read_text()))
+    snapshot = json.loads(snapshot_path.read_text())
+    recorded = recorded_head(snapshot)
     if recorded is None:
         body = [
             f"`docs/CI-RUNS.md` **{UNNAMED}:** it was taken without `--contained-in`, so nothing in it says",
@@ -149,6 +181,7 @@ def status_block(repo: Path) -> tuple[str | None, str]:
         f"whose newest run then stood at `{recorded['state']}`"
         + (f" (run {run}; its reports are under `{RUNS_DIR}/{run}/`)." if reports else f" (run {run})." if run is not None else ".")
     )
+    first += "\n" + red_line(snapshot, recorded["branch"])
     if where == CURRENT:
         body = [
             first,

@@ -254,6 +254,44 @@ branch's. `make ci-record-close ALSO="<the previous integrated branch>"` adds it
 that branch's head still appears in the table of every remote head, with its run and
 conclusion.
 
+### A green head is not a green branch
+
+An integrated branch is pushed several times before its head passes, and the runs before the
+last are red. The record always listed them as rows; three places let a reader take the newest
+row for the branch, and each now says otherwise in words made from the rows:
+
+| Where | What it says | Made by |
+|---|---|---|
+| `docs/CI-RUNS.md`, above the branches | how many of all the runs listed did not conclude `success` | `scripts/observe_ci_runs.py`, `green_chain_lead` |
+| `docs/CI-RUNS.md`, under each branch's table | which runs of that branch did not, on which commits, and that a green newest run is about one commit | `green_chain_lines` |
+| `docs/HANDOFF.md`, the run record's status block | the same for the branch the record was taken for, beside the sentence that gives its newest run | `scripts/ci_runs_status.py`, `red_line` |
+| `docs/archive/README.md`, under the table of waves | per wave, the observed red runs on its branch at other commits than the one reported on | `scripts/evidence_archive.py` |
+
+Those are functions of a record that is retaken. `docs/CI-RED-HISTORY.{json,md}`
+(`scripts/ci_red_history.py`) is what stays: a ledger of every red run a committed run record
+listed, and of each commit a decision entry says was made while a gate refused it, with the
+entry's sentence quoted and, where it was rerun, what the gate printed at the commit and at
+its fix.
+
+| Command | Network | What it does |
+|---|---|---|
+| `make ci-red-history` | no | copies the record's red runs into the ledger and rewrites the page; adds only |
+| `make check-ci-red-history` | no | the page is the ledger's rendering; nothing a committed version of the ledger held is gone or changed; each quoted disclosure is in its entry |
+| `make check-ci-red-history STRICT=1` | no | as above, and fails when the record lists a red run the ledger lacks |
+| `make ci-red-history-reproduce COMMIT=<sha>` | no | reruns a listed commit's gate at the commit and at its fix in scratch worktrees and writes what it did |
+
+The check is not a prerequisite of `validate`; `tests/test_ci_red_history.py` runs it in `make
+test`. It is not strict there, because `make ci-record-close` commits the retaken record with
+two other files and no more, so a retake cannot also carry the ledger: a red run the retake
+found is in `docs/CI-RUNS.md` from that commit and enters the ledger when the integration runs
+`make ci-red-history`. Until then the check prints `NOT CURRENT` and passes.
+
+What it does not hold. The ledger is not a search. A red run no committed record listed is
+not in it; a commit that was never a pushed head has no hosted run, and only commits an entry
+names are listed; no commit between two pushed heads is tested. An entry is held to the
+versions of the ledger reachable from the commit checked, so a history rewritten without them
+is not noticed, and in a shallow clone nothing is compared and the check says so.
+
 ### The head the previous close left
 
 The two commits a close makes are pushed, and GitHub runs the workflow on the second. The
