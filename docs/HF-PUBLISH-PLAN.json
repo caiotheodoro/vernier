@@ -1,10 +1,11 @@
 {
- "built_from_commit": "2d2a3a206115d10c086f9280c45822e629288961",
+ "built_from_commit": "a78e464f8bb87a90a6397971a804b827b1090b9e",
  "commits": [
   {
    "add": [
     "MEASUREMENT_CARD.POSTHOC.json",
     "results/cluster_posthoc.json",
+    "results/deff_jackknife_coverage_posthoc.json",
     "results/judge_error_dependence_posthoc.json",
     "results/net_overcall_posthoc.json",
     "results/ppi_coverage_posthoc.json",
@@ -18,7 +19,7 @@
     "results/margin_exploratory.json",
     "results/wave4_analysis.json"
    ],
-   "commit_message": "republish from 2d2a3a206115 (docs/HF-PUBLISH-PLAN.md)",
+   "commit_message": "republish from a78e464f8bb8 (docs/HF-PUBLISH-PLAN.md)",
    "delete": [],
    "parent_commit": "31f3fc5d3566a224bbb0f37a98ec9a10af7ba400",
    "repo_id": "caiotheodoro/vernier",
@@ -34,7 +35,7 @@
     "data/stats.json",
     "index.html"
    ],
-   "commit_message": "republish from 2d2a3a206115 (docs/HF-PUBLISH-PLAN.md)",
+   "commit_message": "republish from a78e464f8bb8 (docs/HF-PUBLISH-PLAN.md)",
    "delete": [
     "assets/index-C-P85JSu.js",
     "assets/index-CxvEzmUg.js",
@@ -48,8 +49,8 @@
   }
  ],
  "credential_present": false,
- "observed_at": "2026-12-02T16:29:43Z",
- "package_digest": "sha256:2948cc4910d36843cc9e1b16617e05185e921da024ca97f71571c5f63ef37947",
+ "observed_at": "2026-12-03T01:14:05Z",
+ "package_digest": "sha256:4ae3f2018d4835dd831cb2ac7fc409faedfc74295b5d18394d00ecb008c9089f",
  "repo_card_digest": "sha256:d36c0ac5d583d26499b9632da89097898356569e30217c9b1e341b026783fe6b",
  "schema": 2,
  "space_build": {
@@ -64,6 +65,7 @@
     "add": [
      "MEASUREMENT_CARD.POSTHOC.json",
      "results/cluster_posthoc.json",
+     "results/deff_jackknife_coverage_posthoc.json",
      "results/judge_error_dependence_posthoc.json",
      "results/net_overcall_posthoc.json",
      "results/ppi_coverage_posthoc.json",
@@ -287,6 +289,11 @@
      "sha256": "06e549e3d58ff6a021f91fc956c14ad9f77372449a1ec054475ff77b653499ad",
      "size": 55540
     },
+    "results/deff_jackknife_coverage_posthoc.json": {
+     "git_oid": "3848545334d6b031ed451da66445c1e4d3be56b5",
+     "sha256": "f51315295f72048de403e010534fa0812da49d79b1eebb136a3a31904d30a509",
+     "size": 181445
+    },
     "results/e2_100k_eval.json": {
      "git_oid": "167f660b92ee91cd8464826d2ddb35b4ebd93f11",
      "sha256": "1c1100998cfb4ed02fee1886e854a161514a0ddc6e9535fc641550629ddd9cec",
@@ -318,9 +325,9 @@
      "size": 1990
     },
     "results/judge_error_dependence_posthoc.json": {
-     "git_oid": "6b162b0e4e21bd3e4521422ed4e07b294ae107bd",
-     "sha256": "c192d4c6cfeebcf78b937ead07470875e7aa40df052444e863cc33f2b9866c7a",
-     "size": 38792
+     "git_oid": "e310d5a88dde9dbdc93daad481c4fa26ceb69ad3",
+     "sha256": "e2752dd3a07b9ba62c32dceda948040e9f41ec842cf76a5a2ae20c0f43c5c82f",
+     "size": 53348
     },
     "results/judge_test_retest.json": {
      "git_oid": "3e19774653945394efbf53e9a5dd9f89b5164579",
@@ -573,8 +580,8 @@
      "size": 3019
     },
     "data/stats.json": {
-     "git_oid": "718ab6efb1442a9cd8ed768af4affcb968177030",
-     "sha256": "7056129ddc69a60fabeb99d68d134f17f6b667e96f4c5f455b69aabd00566ed6",
+     "git_oid": "07882e1155a78248387f5a74485d769c9e70b668",
+     "sha256": "6e0ba2a6a8df4ae284872f02df11c3404e6872b8c608be66e33ac7542d0fa044",
      "size": 41772
     },
     "fonts/GeistMono-Regular.woff2": {
