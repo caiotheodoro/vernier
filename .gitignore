@@ -25,6 +25,8 @@ data/*
 # docs/DECISIONS.md D113: simulated small-sample coverage of the PPI++ intervals (seeded, post hoc).
 # D182: simulated coverage of D171's jackknife intervals on the design effects (post hoc).
 !data/deff_jackknife_coverage_posthoc.json
+# D202: whether any alternative interval on the design effects holds its level (post hoc, exploratory).
+!data/deff_interval_calibration_posthoc.json
 !data/ppi_coverage_posthoc.json
 # docs/DECISIONS.md D133: D119's coverage along the whole bound path, with clustered gold frames,
 # and its exact test under a common design effect (seeded, post hoc).

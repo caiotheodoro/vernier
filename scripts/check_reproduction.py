@@ -88,6 +88,11 @@ STEPS: tuple[Step, ...] = (
         ("scripts/deff_jackknife_coverage_posthoc.py",),
         ("data/deff_jackknife_coverage_posthoc.json",),
     ),
+    Step(
+        "deff-interval-calibration",
+        ("scripts/deff_interval_calibration_posthoc.py",),
+        ("data/deff_interval_calibration_posthoc.json",),
+    ),
     Step("ppi-coverage", ("scripts/ppi_coverage_posthoc.py",), ("data/ppi_coverage_posthoc.json",)),
     Step("ppi-coverage-profile", ("scripts/ppi_coverage_profile_posthoc.py",), ("data/ppi_coverage_profile_posthoc.json",)),
     Step("ppi-coverage-surface", ("scripts/ppi_coverage_surface_posthoc.py",), ("data/ppi_coverage_surface_posthoc.json",)),
