@@ -1,0 +1,166 @@
+{
+ "commits": [
+  {
+   "commit_message": "roll back to the files of 31f3fc5d3566 (docs/HF-PUBLISH-RUNBOOK.md)",
+   "files_deleted": 7,
+   "files_written": 8,
+   "operations": [
+    {
+     "op": "add",
+     "path": "CONTRACTS.md",
+     "sha256": "239504ab088e0752651b3082850a83815dfdc9a8ffe0b6be3b373add7f02d5b1",
+     "size": 10114
+    },
+    {
+     "op": "add",
+     "path": "MEASUREMENT_CARD.json",
+     "sha256": "887fda40486743be6d07a121a2deaa6b5505cfc22c2b83e616da3f58d7af675f",
+     "size": 14496
+    },
+    {
+     "op": "add",
+     "path": "README.md",
+     "sha256": "37c26aeb004550bd5d18d970cf634a00c4a18a78ca491052b3444f759a9e3c56",
+     "size": 8829
+    },
+    {
+     "op": "add",
+     "path": "data/gold_judged.jsonl",
+     "sha256": "c8165267c24d6e9785e5a7a8d314ed2d16fc6e9fb26f2504dde0a1ee10a794be",
+     "size": 216360
+    },
+    {
+     "op": "add",
+     "path": "data/results.jsonl",
+     "sha256": "ac6e6f372ae7750ff92dc4eb288057bfac0e2ebd559dcfb14b99927400918d5b",
+     "size": 12413
+    },
+    {
+     "op": "add",
+     "path": "data/stored_labels.jsonl",
+     "sha256": "6c4241b751b24937deca00ac6b169f0fcb569f722b9599dc9f16900668df5257",
+     "size": 10819200
+    },
+    {
+     "op": "add",
+     "path": "results/margin_exploratory.json",
+     "sha256": "51d8bde18bba71f06054c2b2a79d024aa4893d8e35993ca2ab9c172ec8c75f1d",
+     "size": 15531
+    },
+    {
+     "op": "add",
+     "path": "results/wave4_analysis.json",
+     "sha256": "d97c1eb48ec8532962738360b14c360a0f929883ddfc50ec8ed696bc92c29976",
+     "size": 10079
+    },
+    {
+     "op": "delete",
+     "path": "MEASUREMENT_CARD.POSTHOC.json"
+    },
+    {
+     "op": "delete",
+     "path": "results/cluster_posthoc.json"
+    },
+    {
+     "op": "delete",
+     "path": "results/deff_jackknife_coverage_posthoc.json"
+    },
+    {
+     "op": "delete",
+     "path": "results/judge_error_dependence_posthoc.json"
+    },
+    {
+     "op": "delete",
+     "path": "results/net_overcall_posthoc.json"
+    },
+    {
+     "op": "delete",
+     "path": "results/ppi_coverage_posthoc.json"
+    },
+    {
+     "op": "delete",
+     "path": "results/rater_review_sensitivity_posthoc.json"
+    }
+   ],
+   "parent_commit": null,
+   "repo_id": "caiotheodoro/vernier",
+   "repo_type": "dataset",
+   "revision": "main"
+  },
+  {
+   "commit_message": "roll back to the files of 22b871346b0e (docs/HF-PUBLISH-RUNBOOK.md)",
+   "files_deleted": 2,
+   "files_written": 6,
+   "operations": [
+    {
+     "op": "add",
+     "path": "assets/index-C-P85JSu.js",
+     "sha256": "3510ca2ad1c6096e09f27ff2ef1964cfc5000ffff96182b231f57b473ba8d718",
+     "size": 589279
+    },
+    {
+     "op": "add",
+     "path": "assets/index-CxvEzmUg.js",
+     "sha256": "b2d1b590c23240052a44830f0e5d6ef6365c90c09362884c48db244dc37a0c7e",
+     "size": 588753
+    },
+    {
+     "op": "add",
+     "path": "assets/index-yT0RyvUQ.js",
+     "sha256": "7b624a7e6425df69cd3dfae68bec41d191ee12e6eae021a96b470823dca77114",
+     "size": 589134
+    },
+    {
+     "op": "add",
+     "path": "README.md",
+     "sha256": "7c4ec1f8206447c97b9700121ffa8aa8aee1620fe36ec5a9e024cf047b93b0e5",
+     "size": 2848
+    },
+    {
+     "op": "add",
+     "path": "data/stats.json",
+     "sha256": "c9e045d861816384c2be14281eba939b2eeb6f42a9e067b8782c2daa5ec6c09c",
+     "size": 46959
+    },
+    {
+     "op": "add",
+     "path": "index.html",
+     "sha256": "ae7ab0e7e17c20d74f39d53c4f9ab456c46cc18b0f18184054bd2d5d072f2eac",
+     "size": 959
+    },
+    {
+     "op": "delete",
+     "path": "assets/index-BpZbnZUa.js"
+    },
+    {
+     "op": "delete",
+     "path": "data/posthoc_caveats.json"
+    }
+   ],
+   "parent_commit": null,
+   "repo_id": "caiotheodoro/vernier",
+   "repo_type": "space",
+   "revision": "main"
+  }
+ ],
+ "credential_present": false,
+ "errors": [],
+ "hub_assumed": "what the plan would leave",
+ "observed_at": "2026-12-03T07:40:00Z",
+ "operations_from": "huggingface_hub 1.28.0",
+ "plan_built_from_commit": "a78e464f8bb87a90a6397971a804b827b1090b9e",
+ "plan_package_digest": "sha256:4ae3f2018d4835dd831cb2ac7fc409faedfc74295b5d18394d00ecb008c9089f",
+ "requests_made": 0,
+ "schema": 1,
+ "snapshot": ".hub-rollback",
+ "snapshot_observed_at": "2026-12-03T07:24:24Z",
+ "snapshot_record_sha256": "1afcbcd8cca897ad03cd1dcd602691a017e4550031f46806fdc18fb9b84def9b",
+ "targets_committed": [
+  "dataset",
+  "space"
+ ],
+ "would_restore_retracted_figure": [
+  "rollback: restores dataset results/wave4_analysis.json, which carries the manipulation ECE D097 retracted (pass --restore-retracted-figure to do it anyway)",
+  "rollback: restores space data/stats.json, which carries the manipulation ECE D097 retracted (pass --restore-retracted-figure to do it anyway)"
+ ]
+}
