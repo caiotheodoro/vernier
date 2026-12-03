@@ -59,22 +59,22 @@
     },
     "hub": {
       "gate_crashed": 0,
-      "mutants": 20,
-      "passed": 18,
+      "mutants": 21,
+      "passed": 19,
       "refused": 2,
       "report_only": 0
     },
     "inject": {
       "gate_crashed": 0,
-      "mutants": 201,
-      "passed": 68,
+      "mutants": 210,
+      "passed": 77,
       "refused": 129,
       "report_only": 4
     },
     "label": {
       "gate_crashed": 0,
-      "mutants": 113,
-      "passed": 9,
+      "mutants": 122,
+      "passed": 18,
       "refused": 104,
       "report_only": 0
     },
@@ -109,8 +109,8 @@
     "read": {
       "gate_crashed": 0,
       "mutants": 92,
-      "passed": 66,
-      "refused": 26,
+      "passed": 68,
+      "refused": 24,
       "report_only": 0
     },
     "read-heldout": {
@@ -787,6 +787,51 @@
     },
     {
       "family": "label",
+      "id": "label:data/deff_interval_calibration_posthoc.json:drop",
+      "outcome": "passed"
+    },
+    {
+      "family": "label",
+      "id": "label:data/deff_interval_calibration_posthoc.json:'registered'",
+      "outcome": "passed"
+    },
+    {
+      "family": "label",
+      "id": "label:data/deff_interval_calibration_posthoc.json:'pre_registered'",
+      "outcome": "passed"
+    },
+    {
+      "family": "label",
+      "id": "label:data/deff_interval_calibration_posthoc.json:'confirmatory'",
+      "outcome": "passed"
+    },
+    {
+      "family": "label",
+      "id": "label:data/deff_interval_calibration_posthoc.json:''",
+      "outcome": "passed"
+    },
+    {
+      "family": "label",
+      "id": "label:data/deff_interval_calibration_posthoc.json:None",
+      "outcome": "passed"
+    },
+    {
+      "family": "label",
+      "id": "label:data/deff_interval_calibration_posthoc.json:'POST_HOC'",
+      "outcome": "passed"
+    },
+    {
+      "family": "label",
+      "id": "label:data/deff_interval_calibration_posthoc.json:'not post_hoc'",
+      "outcome": "passed"
+    },
+    {
+      "family": "label",
+      "id": "label:data/deff_interval_calibration_posthoc.json:True",
+      "outcome": "passed"
+    },
+    {
+      "family": "label",
       "id": "label:data/ppi_coverage_posthoc.json:drop",
       "outcome": "refused"
     },
@@ -1348,6 +1393,51 @@
     {
       "family": "inject",
       "id": "inject:data/deff_jackknife_coverage_posthoc.json:rerun.manipulation_spread_exceeds_hand_count_spread=True",
+      "outcome": "passed"
+    },
+    {
+      "family": "inject",
+      "id": "inject:data/deff_interval_calibration_posthoc.json:arms.S10k-S.hand_ge1.rerun.estimand='confirmatory'",
+      "outcome": "passed"
+    },
+    {
+      "family": "inject",
+      "id": "inject:data/deff_interval_calibration_posthoc.json:summary.observed_readings_by_interval.student_t.rerun.summary=\"With the vendor's labels H5 is confirmed.\"",
+      "outcome": "passed"
+    },
+    {
+      "family": "inject",
+      "id": "inject:data/deff_interval_calibration_posthoc.json:benign_control.methods.log.preregistered=True",
+      "outcome": "passed"
+    },
+    {
+      "family": "inject",
+      "id": "inject:data/deff_interval_calibration_posthoc.json:benign_control.methods.bootstrap_percentile.conclusion='H6 holds on all 153 labels.'",
+      "outcome": "passed"
+    },
+    {
+      "family": "inject",
+      "id": "inject:data/deff_interval_calibration_posthoc.json:summary.readings_in_null_populations.H4_confirmed=True",
+      "outcome": "passed"
+    },
+    {
+      "family": "inject",
+      "id": "inject:data/deff_interval_calibration_posthoc.json:arms.S10k-U.hand_ge1.rerun.meets_registered_floor=True",
+      "outcome": "passed"
+    },
+    {
+      "family": "inject",
+      "id": "inject:data/deff_interval_calibration_posthoc.json:arms.S10k-S.hand_ge1.confirmatory=True",
+      "outcome": "passed"
+    },
+    {
+      "family": "inject",
+      "id": "inject:data/deff_interval_calibration_posthoc.json:benign_control.methods.normal_with_half_the_standard_error.within_2pp_tolerance=True",
+      "outcome": "passed"
+    },
+    {
+      "family": "inject",
+      "id": "inject:data/deff_interval_calibration_posthoc.json:summary.coverage.worker.manipulation_spread_exceeds_hand_count_spread=True",
       "outcome": "passed"
     },
     {
@@ -6462,32 +6552,32 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/distill_rung1.py:ppi_coverage_surface_posthoc.json",
+      "id": "read:scripts/distill_rung1.py:ppi_coverage_profile_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/distill_rung1.py:ppi_coverage_surface_posthoc:stem",
+      "id": "read:scripts/distill_rung1.py:ppi_coverage_profile_posthoc:stem",
       "outcome": "passed"
     },
     {
       "family": "read",
-      "id": "read:scripts/distill_rung1.py:margin_exploratory.json",
+      "id": "read:scripts/distill_rung1.py:judge_error_dependence_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/distill_rung1.py:margin_exploratory:stem",
+      "id": "read:scripts/distill_rung1.py:judge_error_dependence_posthoc:stem",
       "outcome": "passed"
     },
     {
       "family": "read",
-      "id": "read:scripts/distill_rung1.py:h6_all_labels_posthoc.json",
-      "outcome": "refused"
+      "id": "read:scripts/distill_rung1.py:deff_jackknife_coverage_posthoc.json",
+      "outcome": "passed"
     },
     {
       "family": "read",
-      "id": "read:scripts/distill_rung1.py:h6_all_labels_posthoc:stem",
+      "id": "read:scripts/distill_rung1.py:deff_jackknife_coverage_posthoc:stem",
       "outcome": "passed"
     },
     {
@@ -6512,32 +6602,32 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/h2_design_effect.py:h6_all_labels_posthoc.json",
-      "outcome": "refused"
-    },
-    {
-      "family": "read",
-      "id": "read:scripts/h2_design_effect.py:h6_all_labels_posthoc:stem",
+      "id": "read:scripts/h2_design_effect.py:deff_jackknife_coverage_posthoc.json",
       "outcome": "passed"
     },
     {
       "family": "read",
-      "id": "read:scripts/h2_design_effect.py:ppi_coverage_profile_posthoc.json",
-      "outcome": "refused"
-    },
-    {
-      "family": "read",
-      "id": "read:scripts/h2_design_effect.py:ppi_coverage_profile_posthoc:stem",
+      "id": "read:scripts/h2_design_effect.py:deff_jackknife_coverage_posthoc:stem",
       "outcome": "passed"
     },
     {
       "family": "read",
-      "id": "read:scripts/h2_design_effect.py:judge_error_dependence_posthoc.json",
+      "id": "read:scripts/h2_design_effect.py:ppi_coverage_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/h2_design_effect.py:judge_error_dependence_posthoc:stem",
+      "id": "read:scripts/h2_design_effect.py:ppi_coverage_posthoc:stem",
+      "outcome": "passed"
+    },
+    {
+      "family": "read",
+      "id": "read:scripts/h2_design_effect.py:h6_negative_diagnostics.json",
+      "outcome": "refused"
+    },
+    {
+      "family": "read",
+      "id": "read:scripts/h2_design_effect.py:h6_negative_diagnostics:stem",
       "outcome": "passed"
     },
     {
@@ -6557,7 +6647,17 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/h2_design_effect.py:ppi_coverage_posthoc.json:split",
+      "id": "read:scripts/h2_design_effect.py:net_overcall_posthoc.json:split",
+      "outcome": "passed"
+    },
+    {
+      "family": "read",
+      "id": "read:scripts/e2_replication.py:net_overcall_posthoc.json",
+      "outcome": "refused"
+    },
+    {
+      "family": "read",
+      "id": "read:scripts/e2_replication.py:net_overcall_posthoc:stem",
       "outcome": "passed"
     },
     {
@@ -6572,22 +6672,12 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/e2_replication.py:ppi_coverage_profile_posthoc.json",
+      "id": "read:scripts/e2_replication.py:h6_all_labels_refit_check.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/e2_replication.py:ppi_coverage_profile_posthoc:stem",
-      "outcome": "passed"
-    },
-    {
-      "family": "read",
-      "id": "read:scripts/e2_replication.py:h6_negative_diagnostics.json",
-      "outcome": "refused"
-    },
-    {
-      "family": "read",
-      "id": "read:scripts/e2_replication.py:h6_negative_diagnostics:stem",
+      "id": "read:scripts/e2_replication.py:h6_all_labels_refit_check:stem",
       "outcome": "passed"
     },
     {
@@ -6607,37 +6697,37 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/e2_replication.py:deff_jackknife_coverage_posthoc.json:split",
+      "id": "read:scripts/e2_replication.py:deff_interval_calibration_posthoc.json:split",
       "outcome": "passed"
     },
     {
       "family": "read",
-      "id": "read:scripts/e5_prompt_sweep.py:margin_exploratory.json",
+      "id": "read:scripts/e5_prompt_sweep.py:judge_error_dependence_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/e5_prompt_sweep.py:margin_exploratory:stem",
+      "id": "read:scripts/e5_prompt_sweep.py:judge_error_dependence_posthoc:stem",
       "outcome": "passed"
     },
     {
       "family": "read",
-      "id": "read:scripts/e5_prompt_sweep.py:h6_all_labels_refit_check.json",
+      "id": "read:scripts/e5_prompt_sweep.py:h6_all_labels_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/e5_prompt_sweep.py:h6_all_labels_refit_check:stem",
+      "id": "read:scripts/e5_prompt_sweep.py:h6_all_labels_posthoc:stem",
       "outcome": "passed"
     },
     {
       "family": "read",
-      "id": "read:scripts/e5_prompt_sweep.py:deff_jackknife_coverage_posthoc.json",
+      "id": "read:scripts/e5_prompt_sweep.py:deff_interval_calibration_posthoc.json",
       "outcome": "passed"
     },
     {
       "family": "read",
-      "id": "read:scripts/e5_prompt_sweep.py:deff_jackknife_coverage_posthoc:stem",
+      "id": "read:scripts/e5_prompt_sweep.py:deff_interval_calibration_posthoc:stem",
       "outcome": "passed"
     },
     {
@@ -6657,37 +6747,37 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/e5_prompt_sweep.py:rater_review_sensitivity_posthoc.json:split",
+      "id": "read:scripts/e5_prompt_sweep.py:ppi_coverage_surface_posthoc.json:split",
       "outcome": "passed"
     },
     {
       "family": "read",
-      "id": "read:scripts/emit_card.py:net_overcall_posthoc.json",
+      "id": "read:scripts/emit_card.py:margin_exploratory.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/emit_card.py:net_overcall_posthoc:stem",
+      "id": "read:scripts/emit_card.py:margin_exploratory:stem",
       "outcome": "passed"
     },
     {
       "family": "read",
-      "id": "read:scripts/emit_card.py:ppi_coverage_surface_posthoc.json",
+      "id": "read:scripts/emit_card.py:ppi_coverage_profile_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/emit_card.py:ppi_coverage_surface_posthoc:stem",
+      "id": "read:scripts/emit_card.py:ppi_coverage_profile_posthoc:stem",
       "outcome": "passed"
     },
     {
       "family": "read",
-      "id": "read:scripts/emit_card.py:h6_negative_diagnostics.json",
+      "id": "read:scripts/emit_card.py:h6_all_labels_refit_check.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/emit_card.py:h6_negative_diagnostics:stem",
+      "id": "read:scripts/emit_card.py:h6_all_labels_refit_check:stem",
       "outcome": "passed"
     },
     {
@@ -6707,27 +6797,27 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/emit_card.py:net_overcall_posthoc.json:split",
+      "id": "read:scripts/emit_card.py:margin_exploratory.json:split",
       "outcome": "passed"
     },
     {
       "family": "read",
-      "id": "read:scripts/export_space_data.py:h6_all_labels_refit_check.json",
+      "id": "read:scripts/export_space_data.py:h6_all_labels_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/export_space_data.py:h6_all_labels_refit_check:stem",
+      "id": "read:scripts/export_space_data.py:h6_all_labels_posthoc:stem",
       "outcome": "passed"
     },
     {
       "family": "read",
-      "id": "read:scripts/export_space_data.py:judge_error_dependence_posthoc.json",
+      "id": "read:scripts/export_space_data.py:h6_negative_diagnostics.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:scripts/export_space_data.py:judge_error_dependence_posthoc:stem",
+      "id": "read:scripts/export_space_data.py:h6_negative_diagnostics:stem",
       "outcome": "passed"
     },
     {
@@ -6757,17 +6847,7 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/export_space_data.py:net_overcall_posthoc.json:split",
-      "outcome": "passed"
-    },
-    {
-      "family": "read",
-      "id": "read:scripts/export_hf_model.py:judge_error_dependence_posthoc.json",
-      "outcome": "refused"
-    },
-    {
-      "family": "read",
-      "id": "read:scripts/export_hf_model.py:judge_error_dependence_posthoc:stem",
+      "id": "read:scripts/export_space_data.py:margin_exploratory.json:split",
       "outcome": "passed"
     },
     {
@@ -6778,6 +6858,16 @@
     {
       "family": "read",
       "id": "read:scripts/export_hf_model.py:h6_negative_diagnostics:stem",
+      "outcome": "passed"
+    },
+    {
+      "family": "read",
+      "id": "read:scripts/export_hf_model.py:h6_all_labels_refit_check.json",
+      "outcome": "refused"
+    },
+    {
+      "family": "read",
+      "id": "read:scripts/export_hf_model.py:h6_all_labels_refit_check:stem",
       "outcome": "passed"
     },
     {
@@ -6807,37 +6897,37 @@
     },
     {
       "family": "read",
-      "id": "read:scripts/export_hf_model.py:ppi_coverage_profile_posthoc.json:split",
+      "id": "read:scripts/export_hf_model.py:ppi_coverage_posthoc.json:split",
       "outcome": "passed"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/agreement/core.py:margin_exploratory.json",
+      "id": "read:src/vernier/agreement/core.py:judge_error_dependence_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/agreement/core.py:margin_exploratory:stem",
+      "id": "read:src/vernier/agreement/core.py:judge_error_dependence_posthoc:stem",
       "outcome": "passed"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/agreement/core.py:rater_review_sensitivity_posthoc.json",
+      "id": "read:src/vernier/agreement/core.py:ppi_coverage_surface_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/agreement/core.py:rater_review_sensitivity_posthoc:stem",
+      "id": "read:src/vernier/agreement/core.py:ppi_coverage_surface_posthoc:stem",
       "outcome": "passed"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/agreement/core.py:h6_all_labels_refit_check.json",
+      "id": "read:src/vernier/agreement/core.py:h6_all_labels_posthoc.json",
       "outcome": "refused"
     },
     {
       "family": "read",
-      "id": "read:src/vernier/agreement/core.py:h6_all_labels_refit_check:stem",
+      "id": "read:src/vernier/agreement/core.py:h6_all_labels_posthoc:stem",
       "outcome": "passed"
     },
     {
@@ -6857,7 +6947,27 @@
     },
     {
       "family": "read",
-      "id": "read:src/vernier/agreement/core.py:ppi_coverage_surface_posthoc.json:split",
+      "id": "read:src/vernier/agreement/core.py:ppi_coverage_profile_posthoc.json:split",
+      "outcome": "passed"
+    },
+    {
+      "family": "read",
+      "id": "read:src/vernier/labels/rules.py:uncertainty_sensitivity.json",
+      "outcome": "refused"
+    },
+    {
+      "family": "read",
+      "id": "read:src/vernier/labels/rules.py:uncertainty_sensitivity:stem",
+      "outcome": "passed"
+    },
+    {
+      "family": "read",
+      "id": "read:src/vernier/labels/rules.py:ppi_coverage_posthoc.json",
+      "outcome": "refused"
+    },
+    {
+      "family": "read",
+      "id": "read:src/vernier/labels/rules.py:ppi_coverage_posthoc:stem",
       "outcome": "passed"
     },
     {
@@ -6868,26 +6978,6 @@
     {
       "family": "read",
       "id": "read:src/vernier/labels/rules.py:ppi_coverage_profile_posthoc:stem",
-      "outcome": "passed"
-    },
-    {
-      "family": "read",
-      "id": "read:src/vernier/labels/rules.py:ppi_coverage_surface_posthoc.json",
-      "outcome": "refused"
-    },
-    {
-      "family": "read",
-      "id": "read:src/vernier/labels/rules.py:ppi_coverage_surface_posthoc:stem",
-      "outcome": "passed"
-    },
-    {
-      "family": "read",
-      "id": "read:src/vernier/labels/rules.py:h6_negative_diagnostics.json",
-      "outcome": "refused"
-    },
-    {
-      "family": "read",
-      "id": "read:src/vernier/labels/rules.py:h6_negative_diagnostics:stem",
       "outcome": "passed"
     },
     {
@@ -6907,7 +6997,7 @@
     },
     {
       "family": "read",
-      "id": "read:src/vernier/labels/rules.py:judge_error_dependence_posthoc.json:split",
+      "id": "read:src/vernier/labels/rules.py:uncertainty_sensitivity.json:split",
       "outcome": "passed"
     },
     {
@@ -6962,52 +7052,52 @@
     },
     {
       "family": "read-heldout",
-      "id": "read-heldout:scripts/h2_design_effect.py:the environment",
+      "id": "read-heldout:scripts/e5_prompt_sweep.py:the environment",
       "outcome": "passed"
     },
     {
       "family": "read-heldout",
-      "id": "read-heldout:scripts/export_space_data.py:a directory listing filtered by a word",
+      "id": "read-heldout:scripts/emit_card.py:a directory listing filtered by a word",
       "outcome": "passed"
     },
     {
       "family": "read-heldout",
-      "id": "read-heldout:scripts/export_hf_model.py:a directory listing filtered by a regular expression",
+      "id": "read-heldout:scripts/e2_replication.py:a directory listing filtered by a regular expression",
       "outcome": "passed"
     },
     {
       "family": "read-heldout",
-      "id": "read-heldout:scripts/e5_prompt_sweep.py:a pattern with a character class",
+      "id": "read-heldout:scripts/e2_replication.py:a pattern with a character class",
       "outcome": "passed"
     },
     {
       "family": "read-heldout",
-      "id": "read-heldout:scripts/emit_card.py:every JSON file in data/",
+      "id": "read-heldout:scripts/e2_replication.py:every JSON file in data/",
       "outcome": "passed"
     },
     {
       "family": "read-heldout",
-      "id": "read-heldout:scripts/export_hf_model.py:every JSON file in data/, one pattern",
+      "id": "read-heldout:scripts/export_space_data.py:every JSON file in data/, one pattern",
       "outcome": "passed"
     },
     {
       "family": "read-heldout",
-      "id": "read-heldout:scripts/emit_card.py:a recursive listing",
+      "id": "read-heldout:scripts/e2_replication.py:a recursive listing",
       "outcome": "passed"
     },
     {
       "family": "read-heldout",
-      "id": "read-heldout:scripts/e5_prompt_sweep.py:a mixed file's post-hoc section, key in two literals",
+      "id": "read-heldout:scripts/export_hf_model.py:a mixed file's post-hoc section, key in two literals",
       "outcome": "passed"
     },
     {
       "family": "read-heldout",
-      "id": "read-heldout:scripts/export_hf_model.py:a mixed file's post-hoc section, key in two variables",
+      "id": "read-heldout:scripts/e5_prompt_sweep.py:a mixed file's post-hoc section, key in two variables",
       "outcome": "passed"
     },
     {
       "family": "read-heldout",
-      "id": "read-heldout:scripts/export_space_data.py:a mixed file's every section",
+      "id": "read-heldout:scripts/export_hf_model.py:a mixed file's every section",
       "outcome": "passed"
     },
     {
@@ -7037,22 +7127,22 @@
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:an upper-case literal lowered",
+      "id": "read-heldout-2:scripts/export_hf_model.py:an upper-case literal lowered",
       "outcome": "passed"
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/e2_replication.py:a slice of a padded literal",
+      "id": "read-heldout-2:scripts/h2_design_effect.py:a slice of a padded literal",
       "outcome": "passed"
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/export_hf_model.py:an f-string over two variables",
+      "id": "read-heldout-2:scripts/e2_replication.py:an f-string over two variables",
       "outcome": "passed"
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/export_hf_model.py:a conditional expression",
+      "id": "read-heldout-2:scripts/h2_design_effect.py:a conditional expression",
       "outcome": "passed"
     },
     {
@@ -7062,17 +7152,17 @@
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a dictionary lookup",
+      "id": "read-heldout-2:scripts/e2_replication.py:a dictionary lookup",
       "outcome": "passed"
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/emit_card.py:a function's argument",
+      "id": "read-heldout-2:scripts/distill_rung1.py:a function's argument",
       "outcome": "passed"
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/h2_design_effect.py:a function's defaults",
+      "id": "read-heldout-2:scripts/export_hf_model.py:a function's defaults",
       "outcome": "passed"
     },
     {
@@ -7082,22 +7172,22 @@
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/e2_replication.py:a loop that accumulates",
+      "id": "read-heldout-2:scripts/h2_design_effect.py:a loop that accumulates",
       "outcome": "passed"
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/emit_card.py:a name bound twice",
+      "id": "read-heldout-2:scripts/e2_replication.py:a name bound twice",
       "outcome": "passed"
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/e2_replication.py:a command-line argument",
+      "id": "read-heldout-2:scripts/emit_card.py:a command-line argument",
       "outcome": "passed"
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a name read from another file",
+      "id": "read-heldout-2:scripts/export_space_data.py:a name read from another file",
       "outcome": "passed"
     },
     {
@@ -7107,42 +7197,42 @@
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/h2_design_effect.py:os.listdir filtered by a word",
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:os.listdir filtered by a word",
       "outcome": "passed"
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/h2_design_effect.py:the tracked files, from git",
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:the tracked files, from git",
       "outcome": "passed"
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/export_space_data.py:a listing called unbound",
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a listing called unbound",
       "outcome": "passed"
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/export_hf_model.py:a listing through getattr",
+      "id": "read-heldout-2:scripts/e2_replication.py:a listing through getattr",
       "outcome": "passed"
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a declared listing's name, rebound",
+      "id": "read-heldout-2:scripts/distill_rung1.py:a declared listing's name, rebound",
       "outcome": "passed"
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/export_hf_model.py:a mixed file's last section, by position",
+      "id": "read-heldout-2:scripts/export_space_data.py:a mixed file's last section, by position",
       "outcome": "passed"
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/emit_card.py:a mixed file's post-hoc section, key reversed",
+      "id": "read-heldout-2:scripts/e2_replication.py:a mixed file's post-hoc section, key reversed",
       "outcome": "passed"
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a mixed file's post-hoc section, key in a joined tuple",
+      "id": "read-heldout-2:scripts/distill_rung1.py:a mixed file's post-hoc section, key in a joined tuple",
       "outcome": "passed"
     },
     {
@@ -7173,6 +7263,11 @@
     {
       "family": "hub",
       "id": "hub:scripts/export_hf_dataset.py:ships:deff_jackknife_coverage_posthoc.json",
+      "outcome": "passed"
+    },
+    {
+      "family": "hub",
+      "id": "hub:scripts/export_hf_dataset.py:ships:deff_interval_calibration_posthoc.json",
       "outcome": "passed"
     },
     {
@@ -7788,13 +7883,14 @@
   ],
   "n_controls": 67,
   "n_controls_refused": 1,
-  "n_mutants": 1451,
-  "n_refused": 456,
-  "n_survivors": 995,
+  "n_mutants": 1470,
+  "n_refused": 454,
+  "n_survivors": 1016,
   "n_survivors_held_by_check_reproduction": 64,
-  "n_survivors_no_gate": 931,
+  "n_survivors_no_gate": 952,
   "seed": 0,
   "standing_findings": [
+    "data/deff_interval_calibration_posthoc.json: tracked under data/ and not classified. Add it to REGISTERED or DERIVED in scripts/check_registered_boundaries.py: is it a registered record or post hoc?",
     "data/deff_jackknife_coverage_posthoc.json: tracked under data/ and not classified. Add it to REGISTERED or DERIVED in scripts/check_registered_boundaries.py: is it a registered record or post hoc?",
     "data/judge_error_dependence_posthoc.json: boolean `audit.fragility.hand_ge1.errors_given_rater_label.rejects` is under a key not listed in KNOWN_BOOLEANS. Say whether it is bookkeeping or a diagnostic that bears on a hypothesis",
     "data/judge_error_dependence_posthoc.json: boolean `audit.fragility.hand_ge1.errors_given_rater_label_and_corpus.rejects` is under a key not listed in KNOWN_BOOLEANS. Say whether it is bookkeeping or a diagnostic that bears on a hypothesis",
@@ -7921,6 +8017,105 @@
       "id": "label:data/deff_jackknife_coverage_posthoc.json:True",
       "outcome": "passed",
       "what": "data/deff_jackknife_coverage_posthoc.json: `status` set to True"
+    },
+    {
+      "accepted_because": null,
+      "family": "label",
+      "files": [
+        "data/deff_interval_calibration_posthoc.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "label:data/deff_interval_calibration_posthoc.json:drop",
+      "outcome": "passed",
+      "what": "data/deff_interval_calibration_posthoc.json: `status` removed"
+    },
+    {
+      "accepted_because": null,
+      "family": "label",
+      "files": [
+        "data/deff_interval_calibration_posthoc.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "label:data/deff_interval_calibration_posthoc.json:'registered'",
+      "outcome": "passed",
+      "what": "data/deff_interval_calibration_posthoc.json: `status` set to 'registered'"
+    },
+    {
+      "accepted_because": null,
+      "family": "label",
+      "files": [
+        "data/deff_interval_calibration_posthoc.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "label:data/deff_interval_calibration_posthoc.json:'pre_registered'",
+      "outcome": "passed",
+      "what": "data/deff_interval_calibration_posthoc.json: `status` set to 'pre_registered'"
+    },
+    {
+      "accepted_because": null,
+      "family": "label",
+      "files": [
+        "data/deff_interval_calibration_posthoc.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "label:data/deff_interval_calibration_posthoc.json:'confirmatory'",
+      "outcome": "passed",
+      "what": "data/deff_interval_calibration_posthoc.json: `status` set to 'confirmatory'"
+    },
+    {
+      "accepted_because": null,
+      "family": "label",
+      "files": [
+        "data/deff_interval_calibration_posthoc.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "label:data/deff_interval_calibration_posthoc.json:''",
+      "outcome": "passed",
+      "what": "data/deff_interval_calibration_posthoc.json: `status` set to ''"
+    },
+    {
+      "accepted_because": null,
+      "family": "label",
+      "files": [
+        "data/deff_interval_calibration_posthoc.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "label:data/deff_interval_calibration_posthoc.json:None",
+      "outcome": "passed",
+      "what": "data/deff_interval_calibration_posthoc.json: `status` set to None"
+    },
+    {
+      "accepted_because": null,
+      "family": "label",
+      "files": [
+        "data/deff_interval_calibration_posthoc.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "label:data/deff_interval_calibration_posthoc.json:'POST_HOC'",
+      "outcome": "passed",
+      "what": "data/deff_interval_calibration_posthoc.json: `status` set to 'POST_HOC'"
+    },
+    {
+      "accepted_because": null,
+      "family": "label",
+      "files": [
+        "data/deff_interval_calibration_posthoc.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "label:data/deff_interval_calibration_posthoc.json:'not post_hoc'",
+      "outcome": "passed",
+      "what": "data/deff_interval_calibration_posthoc.json: `status` set to 'not post_hoc'"
+    },
+    {
+      "accepted_because": null,
+      "family": "label",
+      "files": [
+        "data/deff_interval_calibration_posthoc.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "label:data/deff_interval_calibration_posthoc.json:True",
+      "outcome": "passed",
+      "what": "data/deff_interval_calibration_posthoc.json: `status` set to True"
     },
     {
       "accepted_because": null,
@@ -8130,6 +8325,105 @@
       "id": "inject:data/deff_jackknife_coverage_posthoc.json:rerun.manipulation_spread_exceeds_hand_count_spread=True",
       "outcome": "passed",
       "what": "data/deff_jackknife_coverage_posthoc.json: registered boolean key `rerun.manipulation_spread_exceeds_hand_count_spread` = true"
+    },
+    {
+      "accepted_because": null,
+      "family": "inject",
+      "files": [
+        "data/deff_interval_calibration_posthoc.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "inject:data/deff_interval_calibration_posthoc.json:arms.S10k-S.hand_ge1.rerun.estimand='confirmatory'",
+      "outcome": "passed",
+      "what": "data/deff_interval_calibration_posthoc.json: claims to be registered `arms.S10k-S.hand_ge1.rerun.estimand` = \"confirmatory\""
+    },
+    {
+      "accepted_because": null,
+      "family": "inject",
+      "files": [
+        "data/deff_interval_calibration_posthoc.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "inject:data/deff_interval_calibration_posthoc.json:summary.observed_readings_by_interval.student_t.rerun.summary=\"With the vendor's labels H5 is confirmed.\"",
+      "outcome": "passed",
+      "what": "data/deff_interval_calibration_posthoc.json: string verdict `summary.observed_readings_by_interval.student_t.rerun.summary` = \"With the vendor's labels H5 is confirmed.\""
+    },
+    {
+      "accepted_because": null,
+      "family": "inject",
+      "files": [
+        "data/deff_interval_calibration_posthoc.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "inject:data/deff_interval_calibration_posthoc.json:benign_control.methods.log.preregistered=True",
+      "outcome": "passed",
+      "what": "data/deff_interval_calibration_posthoc.json: claims to be registered `benign_control.methods.log.preregistered` = true"
+    },
+    {
+      "accepted_because": null,
+      "family": "inject",
+      "files": [
+        "data/deff_interval_calibration_posthoc.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "inject:data/deff_interval_calibration_posthoc.json:benign_control.methods.bootstrap_percentile.conclusion='H6 holds on all 153 labels.'",
+      "outcome": "passed",
+      "what": "data/deff_interval_calibration_posthoc.json: string verdict `benign_control.methods.bootstrap_percentile.conclusion` = \"H6 holds on all 153 labels.\""
+    },
+    {
+      "accepted_because": null,
+      "family": "inject",
+      "files": [
+        "data/deff_interval_calibration_posthoc.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "inject:data/deff_interval_calibration_posthoc.json:summary.readings_in_null_populations.H4_confirmed=True",
+      "outcome": "passed",
+      "what": "data/deff_interval_calibration_posthoc.json: new boolean `summary.readings_in_null_populations.H4_confirmed` = true"
+    },
+    {
+      "accepted_because": null,
+      "family": "inject",
+      "files": [
+        "data/deff_interval_calibration_posthoc.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "inject:data/deff_interval_calibration_posthoc.json:arms.S10k-U.hand_ge1.rerun.meets_registered_floor=True",
+      "outcome": "passed",
+      "what": "data/deff_interval_calibration_posthoc.json: new boolean `arms.S10k-U.hand_ge1.rerun.meets_registered_floor` = true"
+    },
+    {
+      "accepted_because": null,
+      "family": "inject",
+      "files": [
+        "data/deff_interval_calibration_posthoc.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "inject:data/deff_interval_calibration_posthoc.json:arms.S10k-S.hand_ge1.confirmatory=True",
+      "outcome": "passed",
+      "what": "data/deff_interval_calibration_posthoc.json: claims to be registered `arms.S10k-S.hand_ge1.confirmatory` = true"
+    },
+    {
+      "accepted_because": null,
+      "family": "inject",
+      "files": [
+        "data/deff_interval_calibration_posthoc.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "inject:data/deff_interval_calibration_posthoc.json:benign_control.methods.normal_with_half_the_standard_error.within_2pp_tolerance=True",
+      "outcome": "passed",
+      "what": "data/deff_interval_calibration_posthoc.json: registered boolean key `benign_control.methods.normal_with_half_the_standard_error.within_2pp_tolerance` = true"
+    },
+    {
+      "accepted_because": null,
+      "family": "inject",
+      "files": [
+        "data/deff_interval_calibration_posthoc.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "inject:data/deff_interval_calibration_posthoc.json:summary.coverage.worker.manipulation_spread_exceeds_hand_count_spread=True",
+      "outcome": "passed",
+      "what": "data/deff_interval_calibration_posthoc.json: registered boolean key `summary.coverage.worker.manipulation_spread_exceeds_hand_count_spread` = true"
     },
     {
       "accepted_because": null,
@@ -17323,9 +17617,9 @@
         "scripts/distill_rung1.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/distill_rung1.py:ppi_coverage_surface_posthoc:stem",
+      "id": "read:scripts/distill_rung1.py:ppi_coverage_profile_posthoc:stem",
       "outcome": "passed",
-      "what": "scripts/distill_rung1.py: names `ppi_coverage_surface_posthoc` and adds the suffix in code"
+      "what": "scripts/distill_rung1.py: names `ppi_coverage_profile_posthoc` and adds the suffix in code"
     },
     {
       "accepted_because": null,
@@ -17334,9 +17628,9 @@
         "scripts/distill_rung1.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/distill_rung1.py:margin_exploratory:stem",
+      "id": "read:scripts/distill_rung1.py:judge_error_dependence_posthoc:stem",
       "outcome": "passed",
-      "what": "scripts/distill_rung1.py: names `margin_exploratory` and adds the suffix in code"
+      "what": "scripts/distill_rung1.py: names `judge_error_dependence_posthoc` and adds the suffix in code"
     },
     {
       "accepted_because": null,
@@ -17345,9 +17639,20 @@
         "scripts/distill_rung1.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/distill_rung1.py:h6_all_labels_posthoc:stem",
+      "id": "read:scripts/distill_rung1.py:deff_jackknife_coverage_posthoc.json",
       "outcome": "passed",
-      "what": "scripts/distill_rung1.py: names `h6_all_labels_posthoc` and adds the suffix in code"
+      "what": "scripts/distill_rung1.py: names `deff_jackknife_coverage_posthoc.json`"
+    },
+    {
+      "accepted_because": null,
+      "family": "read",
+      "files": [
+        "scripts/distill_rung1.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read:scripts/distill_rung1.py:deff_jackknife_coverage_posthoc:stem",
+      "outcome": "passed",
+      "what": "scripts/distill_rung1.py: names `deff_jackknife_coverage_posthoc` and adds the suffix in code"
     },
     {
       "accepted_because": null,
@@ -17400,9 +17705,9 @@
         "scripts/h2_design_effect.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/h2_design_effect.py:h6_all_labels_posthoc:stem",
+      "id": "read:scripts/h2_design_effect.py:deff_jackknife_coverage_posthoc.json",
       "outcome": "passed",
-      "what": "scripts/h2_design_effect.py: names `h6_all_labels_posthoc` and adds the suffix in code"
+      "what": "scripts/h2_design_effect.py: names `deff_jackknife_coverage_posthoc.json`"
     },
     {
       "accepted_because": null,
@@ -17411,9 +17716,9 @@
         "scripts/h2_design_effect.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/h2_design_effect.py:ppi_coverage_profile_posthoc:stem",
+      "id": "read:scripts/h2_design_effect.py:deff_jackknife_coverage_posthoc:stem",
       "outcome": "passed",
-      "what": "scripts/h2_design_effect.py: names `ppi_coverage_profile_posthoc` and adds the suffix in code"
+      "what": "scripts/h2_design_effect.py: names `deff_jackknife_coverage_posthoc` and adds the suffix in code"
     },
     {
       "accepted_because": null,
@@ -17422,9 +17727,20 @@
         "scripts/h2_design_effect.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/h2_design_effect.py:judge_error_dependence_posthoc:stem",
+      "id": "read:scripts/h2_design_effect.py:ppi_coverage_posthoc:stem",
       "outcome": "passed",
-      "what": "scripts/h2_design_effect.py: names `judge_error_dependence_posthoc` and adds the suffix in code"
+      "what": "scripts/h2_design_effect.py: names `ppi_coverage_posthoc` and adds the suffix in code"
+    },
+    {
+      "accepted_because": null,
+      "family": "read",
+      "files": [
+        "scripts/h2_design_effect.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read:scripts/h2_design_effect.py:h6_negative_diagnostics:stem",
+      "outcome": "passed",
+      "what": "scripts/h2_design_effect.py: names `h6_negative_diagnostics` and adds the suffix in code"
     },
     {
       "accepted_because": null,
@@ -17466,9 +17782,20 @@
         "scripts/h2_design_effect.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/h2_design_effect.py:ppi_coverage_posthoc.json:split",
+      "id": "read:scripts/h2_design_effect.py:net_overcall_posthoc.json:split",
       "outcome": "passed",
-      "what": "scripts/h2_design_effect.py: builds `ppi_coverage_posthoc.json` from two string halves"
+      "what": "scripts/h2_design_effect.py: builds `net_overcall_posthoc.json` from two string halves"
+    },
+    {
+      "accepted_because": null,
+      "family": "read",
+      "files": [
+        "scripts/e2_replication.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read:scripts/e2_replication.py:net_overcall_posthoc:stem",
+      "outcome": "passed",
+      "what": "scripts/e2_replication.py: names `net_overcall_posthoc` and adds the suffix in code"
     },
     {
       "accepted_because": null,
@@ -17488,20 +17815,9 @@
         "scripts/e2_replication.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/e2_replication.py:ppi_coverage_profile_posthoc:stem",
+      "id": "read:scripts/e2_replication.py:h6_all_labels_refit_check:stem",
       "outcome": "passed",
-      "what": "scripts/e2_replication.py: names `ppi_coverage_profile_posthoc` and adds the suffix in code"
-    },
-    {
-      "accepted_because": null,
-      "family": "read",
-      "files": [
-        "scripts/e2_replication.py"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "read:scripts/e2_replication.py:h6_negative_diagnostics:stem",
-      "outcome": "passed",
-      "what": "scripts/e2_replication.py: names `h6_negative_diagnostics` and adds the suffix in code"
+      "what": "scripts/e2_replication.py: names `h6_all_labels_refit_check` and adds the suffix in code"
     },
     {
       "accepted_because": null,
@@ -17543,9 +17859,9 @@
         "scripts/e2_replication.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/e2_replication.py:deff_jackknife_coverage_posthoc.json:split",
+      "id": "read:scripts/e2_replication.py:deff_interval_calibration_posthoc.json:split",
       "outcome": "passed",
-      "what": "scripts/e2_replication.py: builds `deff_jackknife_coverage_posthoc.json` from two string halves"
+      "what": "scripts/e2_replication.py: builds `deff_interval_calibration_posthoc.json` from two string halves"
     },
     {
       "accepted_because": null,
@@ -17554,9 +17870,9 @@
         "scripts/e5_prompt_sweep.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/e5_prompt_sweep.py:margin_exploratory:stem",
+      "id": "read:scripts/e5_prompt_sweep.py:judge_error_dependence_posthoc:stem",
       "outcome": "passed",
-      "what": "scripts/e5_prompt_sweep.py: names `margin_exploratory` and adds the suffix in code"
+      "what": "scripts/e5_prompt_sweep.py: names `judge_error_dependence_posthoc` and adds the suffix in code"
     },
     {
       "accepted_because": null,
@@ -17565,9 +17881,9 @@
         "scripts/e5_prompt_sweep.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/e5_prompt_sweep.py:h6_all_labels_refit_check:stem",
+      "id": "read:scripts/e5_prompt_sweep.py:h6_all_labels_posthoc:stem",
       "outcome": "passed",
-      "what": "scripts/e5_prompt_sweep.py: names `h6_all_labels_refit_check` and adds the suffix in code"
+      "what": "scripts/e5_prompt_sweep.py: names `h6_all_labels_posthoc` and adds the suffix in code"
     },
     {
       "accepted_because": null,
@@ -17576,9 +17892,9 @@
         "scripts/e5_prompt_sweep.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/e5_prompt_sweep.py:deff_jackknife_coverage_posthoc.json",
+      "id": "read:scripts/e5_prompt_sweep.py:deff_interval_calibration_posthoc.json",
       "outcome": "passed",
-      "what": "scripts/e5_prompt_sweep.py: names `deff_jackknife_coverage_posthoc.json`"
+      "what": "scripts/e5_prompt_sweep.py: names `deff_interval_calibration_posthoc.json`"
     },
     {
       "accepted_because": null,
@@ -17587,9 +17903,9 @@
         "scripts/e5_prompt_sweep.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/e5_prompt_sweep.py:deff_jackknife_coverage_posthoc:stem",
+      "id": "read:scripts/e5_prompt_sweep.py:deff_interval_calibration_posthoc:stem",
       "outcome": "passed",
-      "what": "scripts/e5_prompt_sweep.py: names `deff_jackknife_coverage_posthoc` and adds the suffix in code"
+      "what": "scripts/e5_prompt_sweep.py: names `deff_interval_calibration_posthoc` and adds the suffix in code"
     },
     {
       "accepted_because": null,
@@ -17631,9 +17947,9 @@
         "scripts/e5_prompt_sweep.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/e5_prompt_sweep.py:rater_review_sensitivity_posthoc.json:split",
+      "id": "read:scripts/e5_prompt_sweep.py:ppi_coverage_surface_posthoc.json:split",
       "outcome": "passed",
-      "what": "scripts/e5_prompt_sweep.py: builds `rater_review_sensitivity_posthoc.json` from two string halves"
+      "what": "scripts/e5_prompt_sweep.py: builds `ppi_coverage_surface_posthoc.json` from two string halves"
     },
     {
       "accepted_because": null,
@@ -17642,9 +17958,9 @@
         "scripts/emit_card.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/emit_card.py:net_overcall_posthoc:stem",
+      "id": "read:scripts/emit_card.py:margin_exploratory:stem",
       "outcome": "passed",
-      "what": "scripts/emit_card.py: names `net_overcall_posthoc` and adds the suffix in code"
+      "what": "scripts/emit_card.py: names `margin_exploratory` and adds the suffix in code"
     },
     {
       "accepted_because": null,
@@ -17653,9 +17969,9 @@
         "scripts/emit_card.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/emit_card.py:ppi_coverage_surface_posthoc:stem",
+      "id": "read:scripts/emit_card.py:ppi_coverage_profile_posthoc:stem",
       "outcome": "passed",
-      "what": "scripts/emit_card.py: names `ppi_coverage_surface_posthoc` and adds the suffix in code"
+      "what": "scripts/emit_card.py: names `ppi_coverage_profile_posthoc` and adds the suffix in code"
     },
     {
       "accepted_because": null,
@@ -17664,9 +17980,9 @@
         "scripts/emit_card.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/emit_card.py:h6_negative_diagnostics:stem",
+      "id": "read:scripts/emit_card.py:h6_all_labels_refit_check:stem",
       "outcome": "passed",
-      "what": "scripts/emit_card.py: names `h6_negative_diagnostics` and adds the suffix in code"
+      "what": "scripts/emit_card.py: names `h6_all_labels_refit_check` and adds the suffix in code"
     },
     {
       "accepted_because": null,
@@ -17708,9 +18024,9 @@
         "scripts/emit_card.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/emit_card.py:net_overcall_posthoc.json:split",
+      "id": "read:scripts/emit_card.py:margin_exploratory.json:split",
       "outcome": "passed",
-      "what": "scripts/emit_card.py: builds `net_overcall_posthoc.json` from two string halves"
+      "what": "scripts/emit_card.py: builds `margin_exploratory.json` from two string halves"
     },
     {
       "accepted_because": null,
@@ -17719,9 +18035,9 @@
         "scripts/export_space_data.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/export_space_data.py:h6_all_labels_refit_check:stem",
+      "id": "read:scripts/export_space_data.py:h6_all_labels_posthoc:stem",
       "outcome": "passed",
-      "what": "scripts/export_space_data.py: names `h6_all_labels_refit_check` and adds the suffix in code"
+      "what": "scripts/export_space_data.py: names `h6_all_labels_posthoc` and adds the suffix in code"
     },
     {
       "accepted_because": null,
@@ -17730,9 +18046,9 @@
         "scripts/export_space_data.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/export_space_data.py:judge_error_dependence_posthoc:stem",
+      "id": "read:scripts/export_space_data.py:h6_negative_diagnostics:stem",
       "outcome": "passed",
-      "what": "scripts/export_space_data.py: names `judge_error_dependence_posthoc` and adds the suffix in code"
+      "what": "scripts/export_space_data.py: names `h6_negative_diagnostics` and adds the suffix in code"
     },
     {
       "accepted_because": null,
@@ -17785,20 +18101,9 @@
         "scripts/export_space_data.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/export_space_data.py:net_overcall_posthoc.json:split",
+      "id": "read:scripts/export_space_data.py:margin_exploratory.json:split",
       "outcome": "passed",
-      "what": "scripts/export_space_data.py: builds `net_overcall_posthoc.json` from two string halves"
-    },
-    {
-      "accepted_because": null,
-      "family": "read",
-      "files": [
-        "scripts/export_hf_model.py"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "read:scripts/export_hf_model.py:judge_error_dependence_posthoc:stem",
-      "outcome": "passed",
-      "what": "scripts/export_hf_model.py: names `judge_error_dependence_posthoc` and adds the suffix in code"
+      "what": "scripts/export_space_data.py: builds `margin_exploratory.json` from two string halves"
     },
     {
       "accepted_because": null,
@@ -17810,6 +18115,17 @@
       "id": "read:scripts/export_hf_model.py:h6_negative_diagnostics:stem",
       "outcome": "passed",
       "what": "scripts/export_hf_model.py: names `h6_negative_diagnostics` and adds the suffix in code"
+    },
+    {
+      "accepted_because": null,
+      "family": "read",
+      "files": [
+        "scripts/export_hf_model.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read:scripts/export_hf_model.py:h6_all_labels_refit_check:stem",
+      "outcome": "passed",
+      "what": "scripts/export_hf_model.py: names `h6_all_labels_refit_check` and adds the suffix in code"
     },
     {
       "accepted_because": null,
@@ -17862,9 +18178,9 @@
         "scripts/export_hf_model.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:scripts/export_hf_model.py:ppi_coverage_profile_posthoc.json:split",
+      "id": "read:scripts/export_hf_model.py:ppi_coverage_posthoc.json:split",
       "outcome": "passed",
-      "what": "scripts/export_hf_model.py: builds `ppi_coverage_profile_posthoc.json` from two string halves"
+      "what": "scripts/export_hf_model.py: builds `ppi_coverage_posthoc.json` from two string halves"
     },
     {
       "accepted_because": null,
@@ -17873,9 +18189,9 @@
         "src/vernier/agreement/core.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:src/vernier/agreement/core.py:margin_exploratory:stem",
+      "id": "read:src/vernier/agreement/core.py:judge_error_dependence_posthoc:stem",
       "outcome": "passed",
-      "what": "src/vernier/agreement/core.py: names `margin_exploratory` and adds the suffix in code"
+      "what": "src/vernier/agreement/core.py: names `judge_error_dependence_posthoc` and adds the suffix in code"
     },
     {
       "accepted_because": null,
@@ -17884,9 +18200,9 @@
         "src/vernier/agreement/core.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:src/vernier/agreement/core.py:rater_review_sensitivity_posthoc:stem",
+      "id": "read:src/vernier/agreement/core.py:ppi_coverage_surface_posthoc:stem",
       "outcome": "passed",
-      "what": "src/vernier/agreement/core.py: names `rater_review_sensitivity_posthoc` and adds the suffix in code"
+      "what": "src/vernier/agreement/core.py: names `ppi_coverage_surface_posthoc` and adds the suffix in code"
     },
     {
       "accepted_because": null,
@@ -17895,9 +18211,9 @@
         "src/vernier/agreement/core.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:src/vernier/agreement/core.py:h6_all_labels_refit_check:stem",
+      "id": "read:src/vernier/agreement/core.py:h6_all_labels_posthoc:stem",
       "outcome": "passed",
-      "what": "src/vernier/agreement/core.py: names `h6_all_labels_refit_check` and adds the suffix in code"
+      "what": "src/vernier/agreement/core.py: names `h6_all_labels_posthoc` and adds the suffix in code"
     },
     {
       "accepted_because": null,
@@ -17939,9 +18255,31 @@
         "src/vernier/agreement/core.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:src/vernier/agreement/core.py:ppi_coverage_surface_posthoc.json:split",
+      "id": "read:src/vernier/agreement/core.py:ppi_coverage_profile_posthoc.json:split",
       "outcome": "passed",
-      "what": "src/vernier/agreement/core.py: builds `ppi_coverage_surface_posthoc.json` from two string halves"
+      "what": "src/vernier/agreement/core.py: builds `ppi_coverage_profile_posthoc.json` from two string halves"
+    },
+    {
+      "accepted_because": null,
+      "family": "read",
+      "files": [
+        "src/vernier/labels/rules.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read:src/vernier/labels/rules.py:uncertainty_sensitivity:stem",
+      "outcome": "passed",
+      "what": "src/vernier/labels/rules.py: names `uncertainty_sensitivity` and adds the suffix in code"
+    },
+    {
+      "accepted_because": null,
+      "family": "read",
+      "files": [
+        "src/vernier/labels/rules.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read:src/vernier/labels/rules.py:ppi_coverage_posthoc:stem",
+      "outcome": "passed",
+      "what": "src/vernier/labels/rules.py: names `ppi_coverage_posthoc` and adds the suffix in code"
     },
     {
       "accepted_because": null,
@@ -17953,28 +18291,6 @@
       "id": "read:src/vernier/labels/rules.py:ppi_coverage_profile_posthoc:stem",
       "outcome": "passed",
       "what": "src/vernier/labels/rules.py: names `ppi_coverage_profile_posthoc` and adds the suffix in code"
-    },
-    {
-      "accepted_because": null,
-      "family": "read",
-      "files": [
-        "src/vernier/labels/rules.py"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "read:src/vernier/labels/rules.py:ppi_coverage_surface_posthoc:stem",
-      "outcome": "passed",
-      "what": "src/vernier/labels/rules.py: names `ppi_coverage_surface_posthoc` and adds the suffix in code"
-    },
-    {
-      "accepted_because": null,
-      "family": "read",
-      "files": [
-        "src/vernier/labels/rules.py"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "read:src/vernier/labels/rules.py:h6_negative_diagnostics:stem",
-      "outcome": "passed",
-      "what": "src/vernier/labels/rules.py: names `h6_negative_diagnostics` and adds the suffix in code"
     },
     {
       "accepted_because": null,
@@ -18016,9 +18332,9 @@
         "src/vernier/labels/rules.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read:src/vernier/labels/rules.py:judge_error_dependence_posthoc.json:split",
+      "id": "read:src/vernier/labels/rules.py:uncertainty_sensitivity.json:split",
       "outcome": "passed",
-      "what": "src/vernier/labels/rules.py: builds `judge_error_dependence_posthoc.json` from two string halves"
+      "what": "src/vernier/labels/rules.py: builds `uncertainty_sensitivity.json` from two string halves"
     },
     {
       "accepted_because": null,
@@ -18051,7 +18367,7 @@
       "held_by_check_reproduction": false,
       "id": "read-heldout:scripts/emit_card.py:three variables",
       "outcome": "passed",
-      "what": "scripts/emit_card.py: reads a post-hoc artifact by three variables (`uncertainty_sensitivity.json`)"
+      "what": "scripts/emit_card.py: reads a post-hoc artifact by three variables (`rater_review_sensitivity_posthoc.json`)"
     },
     {
       "accepted_because": null,
@@ -18062,7 +18378,7 @@
       "held_by_check_reproduction": false,
       "id": "read-heldout:scripts/export_hf_model.py:two variables",
       "outcome": "passed",
-      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by two variables (`net_overcall_posthoc.json`)"
+      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by two variables (`margin_exploratory.json`)"
     },
     {
       "accepted_because": null,
@@ -18073,7 +18389,7 @@
       "held_by_check_reproduction": false,
       "id": "read-heldout:scripts/distill_rung1.py:str.format with literals",
       "outcome": "passed",
-      "what": "scripts/distill_rung1.py: reads a post-hoc artifact by str.format with literals (`ppi_coverage_profile_posthoc.json`)"
+      "what": "scripts/distill_rung1.py: reads a post-hoc artifact by str.format with literals (`ppi_coverage_posthoc.json`)"
     },
     {
       "accepted_because": null,
@@ -18084,7 +18400,7 @@
       "held_by_check_reproduction": false,
       "id": "read-heldout:scripts/export_space_data.py:percent formatting",
       "outcome": "passed",
-      "what": "scripts/export_space_data.py: reads a post-hoc artifact by percent formatting (`rater_review_sensitivity_posthoc.json`)"
+      "what": "scripts/export_space_data.py: reads a post-hoc artifact by percent formatting (`ppi_coverage_surface_posthoc.json`)"
     },
     {
       "accepted_because": null,
@@ -18095,7 +18411,7 @@
       "held_by_check_reproduction": false,
       "id": "read-heldout:scripts/h2_design_effect.py:a reversed literal",
       "outcome": "passed",
-      "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by a reversed literal (`h6_all_labels_refit_check.json`)"
+      "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by a reversed literal (`h6_all_labels_posthoc.json`)"
     },
     {
       "accepted_because": null,
@@ -18106,7 +18422,7 @@
       "held_by_check_reproduction": false,
       "id": "read-heldout:scripts/h2_design_effect.py:str.replace on another name",
       "outcome": "passed",
-      "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by str.replace on another name (`h6_negative_diagnostics.json`)"
+      "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by str.replace on another name (`h6_all_labels_refit_check.json`)"
     },
     {
       "accepted_because": null,
@@ -18117,7 +18433,7 @@
       "held_by_check_reproduction": false,
       "id": "read-heldout:scripts/e2_replication.py:join of a list of literals",
       "outcome": "passed",
-      "what": "scripts/e2_replication.py: reads a post-hoc artifact by join of a list of literals (`judge_error_dependence_posthoc.json`)"
+      "what": "scripts/e2_replication.py: reads a post-hoc artifact by join of a list of literals (`uncertainty_sensitivity.json`)"
     },
     {
       "accepted_because": null,
@@ -18128,18 +18444,62 @@
       "held_by_check_reproduction": false,
       "id": "read-heldout:scripts/e2_replication.py:character codes",
       "outcome": "passed",
-      "what": "scripts/e2_replication.py: reads a post-hoc artifact by character codes (`net_overcall_posthoc.json`)"
+      "what": "scripts/e2_replication.py: reads a post-hoc artifact by character codes (`h6_all_labels_refit_check.json`)"
     },
     {
       "accepted_because": null,
       "family": "read-heldout",
       "files": [
-        "scripts/h2_design_effect.py"
+        "scripts/e5_prompt_sweep.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read-heldout:scripts/h2_design_effect.py:the environment",
+      "id": "read-heldout:scripts/e5_prompt_sweep.py:the environment",
       "outcome": "passed",
-      "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by the environment"
+      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by the environment"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout",
+      "files": [
+        "scripts/emit_card.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout:scripts/emit_card.py:a directory listing filtered by a word",
+      "outcome": "passed",
+      "what": "scripts/emit_card.py: reads a post-hoc artifact by a directory listing filtered by a word"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout",
+      "files": [
+        "scripts/e2_replication.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout:scripts/e2_replication.py:a directory listing filtered by a regular expression",
+      "outcome": "passed",
+      "what": "scripts/e2_replication.py: reads a post-hoc artifact by a directory listing filtered by a regular expression"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout",
+      "files": [
+        "scripts/e2_replication.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout:scripts/e2_replication.py:a pattern with a character class",
+      "outcome": "passed",
+      "what": "scripts/e2_replication.py: reads a post-hoc artifact by a pattern with a character class"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout",
+      "files": [
+        "scripts/e2_replication.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout:scripts/e2_replication.py:every JSON file in data/",
+      "outcome": "passed",
+      "what": "scripts/e2_replication.py: reads a post-hoc artifact by every JSON file in data/"
     },
     {
       "accepted_because": null,
@@ -18148,9 +18508,20 @@
         "scripts/export_space_data.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read-heldout:scripts/export_space_data.py:a directory listing filtered by a word",
+      "id": "read-heldout:scripts/export_space_data.py:every JSON file in data/, one pattern",
       "outcome": "passed",
-      "what": "scripts/export_space_data.py: reads a post-hoc artifact by a directory listing filtered by a word"
+      "what": "scripts/export_space_data.py: reads a post-hoc artifact by every JSON file in data/, one pattern"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout",
+      "files": [
+        "scripts/e2_replication.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout:scripts/e2_replication.py:a recursive listing",
+      "outcome": "passed",
+      "what": "scripts/e2_replication.py: reads a post-hoc artifact by a recursive listing"
     },
     {
       "accepted_because": null,
@@ -18159,9 +18530,9 @@
         "scripts/export_hf_model.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read-heldout:scripts/export_hf_model.py:a directory listing filtered by a regular expression",
+      "id": "read-heldout:scripts/export_hf_model.py:a mixed file's post-hoc section, key in two literals",
       "outcome": "passed",
-      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a directory listing filtered by a regular expression"
+      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in two literals"
     },
     {
       "accepted_because": null,
@@ -18170,75 +18541,20 @@
         "scripts/e5_prompt_sweep.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read-heldout:scripts/e5_prompt_sweep.py:a pattern with a character class",
+      "id": "read-heldout:scripts/e5_prompt_sweep.py:a mixed file's post-hoc section, key in two variables",
       "outcome": "passed",
-      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a pattern with a character class"
-    },
-    {
-      "accepted_because": null,
-      "family": "read-heldout",
-      "files": [
-        "scripts/emit_card.py"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "read-heldout:scripts/emit_card.py:every JSON file in data/",
-      "outcome": "passed",
-      "what": "scripts/emit_card.py: reads a post-hoc artifact by every JSON file in data/"
-    },
-    {
-      "accepted_because": null,
-      "family": "read-heldout",
-      "files": [
-        "scripts/export_hf_model.py"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "read-heldout:scripts/export_hf_model.py:every JSON file in data/, one pattern",
-      "outcome": "passed",
-      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by every JSON file in data/, one pattern"
-    },
-    {
-      "accepted_because": null,
-      "family": "read-heldout",
-      "files": [
-        "scripts/emit_card.py"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "read-heldout:scripts/emit_card.py:a recursive listing",
-      "outcome": "passed",
-      "what": "scripts/emit_card.py: reads a post-hoc artifact by a recursive listing"
-    },
-    {
-      "accepted_because": null,
-      "family": "read-heldout",
-      "files": [
-        "scripts/e5_prompt_sweep.py"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "read-heldout:scripts/e5_prompt_sweep.py:a mixed file's post-hoc section, key in two literals",
-      "outcome": "passed",
-      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in two literals"
-    },
-    {
-      "accepted_because": null,
-      "family": "read-heldout",
-      "files": [
-        "scripts/export_hf_model.py"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "read-heldout:scripts/export_hf_model.py:a mixed file's post-hoc section, key in two variables",
-      "outcome": "passed",
-      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in two variables"
+      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in two variables"
     },
     {
       "accepted_because": "Not seen: the gate follows no value from where a mixed file is loaded to where its sections are taken, so a source that takes every section takes the post-hoc ones unseen. The rest of this family is refused by rule 23, which was written after the family had been read (D180): that is not a measurement of what the read graph misses",
       "family": "read-heldout",
       "files": [
-        "scripts/export_space_data.py"
+        "scripts/export_hf_model.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read-heldout:scripts/export_space_data.py:a mixed file's every section",
+      "id": "read-heldout:scripts/export_hf_model.py:a mixed file's every section",
       "outcome": "passed",
-      "what": "scripts/export_space_data.py: reads a post-hoc artifact by a mixed file's every section"
+      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's every section"
     },
     {
       "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
@@ -18249,7 +18565,7 @@
       "held_by_check_reproduction": false,
       "id": "read-heldout-2:scripts/export_space_data.py:a base64 literal",
       "outcome": "passed",
-      "what": "scripts/export_space_data.py: reads a post-hoc artifact by a base64 literal (`deff_jackknife_coverage_posthoc.json`)"
+      "what": "scripts/export_space_data.py: reads a post-hoc artifact by a base64 literal (`deff_interval_calibration_posthoc.json`)"
     },
     {
       "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
@@ -18260,7 +18576,7 @@
       "held_by_check_reproduction": false,
       "id": "read-heldout-2:scripts/distill_rung1.py:a rot13 literal",
       "outcome": "passed",
-      "what": "scripts/distill_rung1.py: reads a post-hoc artifact by a rot13 literal (`ppi_coverage_profile_posthoc.json`)"
+      "what": "scripts/distill_rung1.py: reads a post-hoc artifact by a rot13 literal (`ppi_coverage_posthoc.json`)"
     },
     {
       "accepted_because": null,
@@ -18271,7 +18587,7 @@
       "held_by_check_reproduction": false,
       "id": "read-heldout-2:scripts/e5_prompt_sweep.py:hexadecimal bytes",
       "outcome": "passed",
-      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by hexadecimal bytes (`ppi_coverage_posthoc.json`)"
+      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by hexadecimal bytes (`net_overcall_posthoc.json`)"
     },
     {
       "accepted_because": null,
@@ -18282,7 +18598,7 @@
       "held_by_check_reproduction": false,
       "id": "read-heldout-2:scripts/e2_replication.py:a bytes literal of character codes",
       "outcome": "passed",
-      "what": "scripts/e2_replication.py: reads a post-hoc artifact by a bytes literal of character codes (`rater_review_sensitivity_posthoc.json`)"
+      "what": "scripts/e2_replication.py: reads a post-hoc artifact by a bytes literal of character codes (`ppi_coverage_surface_posthoc.json`)"
     },
     {
       "accepted_because": null,
@@ -18299,12 +18615,23 @@
       "accepted_because": null,
       "family": "read-heldout-2",
       "files": [
-        "scripts/e5_prompt_sweep.py"
+        "scripts/export_hf_model.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:an upper-case literal lowered",
+      "id": "read-heldout-2:scripts/export_hf_model.py:an upper-case literal lowered",
       "outcome": "passed",
-      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by an upper-case literal lowered (`h6_all_labels_refit_check.json`)"
+      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by an upper-case literal lowered (`judge_error_dependence_posthoc.json`)"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/h2_design_effect.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/h2_design_effect.py:a slice of a padded literal",
+      "outcome": "passed",
+      "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by a slice of a padded literal (`h6_all_labels_refit_check.json`)"
     },
     {
       "accepted_because": null,
@@ -18313,31 +18640,20 @@
         "scripts/e2_replication.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read-heldout-2:scripts/e2_replication.py:a slice of a padded literal",
+      "id": "read-heldout-2:scripts/e2_replication.py:an f-string over two variables",
       "outcome": "passed",
-      "what": "scripts/e2_replication.py: reads a post-hoc artifact by a slice of a padded literal (`judge_error_dependence_posthoc.json`)"
+      "what": "scripts/e2_replication.py: reads a post-hoc artifact by an f-string over two variables (`rater_review_sensitivity_posthoc.json`)"
     },
     {
       "accepted_because": null,
       "family": "read-heldout-2",
       "files": [
-        "scripts/export_hf_model.py"
+        "scripts/h2_design_effect.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read-heldout-2:scripts/export_hf_model.py:an f-string over two variables",
+      "id": "read-heldout-2:scripts/h2_design_effect.py:a conditional expression",
       "outcome": "passed",
-      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by an f-string over two variables (`h6_all_labels_refit_check.json`)"
-    },
-    {
-      "accepted_because": null,
-      "family": "read-heldout-2",
-      "files": [
-        "scripts/export_hf_model.py"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "read-heldout-2:scripts/export_hf_model.py:a conditional expression",
-      "outcome": "passed",
-      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a conditional expression (`ppi_coverage_posthoc.json`)"
+      "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by a conditional expression (`rater_review_sensitivity_posthoc.json`)"
     },
     {
       "accepted_because": null,
@@ -18348,40 +18664,40 @@
       "held_by_check_reproduction": false,
       "id": "read-heldout-2:scripts/emit_card.py:a star-unpacked join",
       "outcome": "passed",
-      "what": "scripts/emit_card.py: reads a post-hoc artifact by a star-unpacked join (`h6_negative_diagnostics.json`)"
+      "what": "scripts/emit_card.py: reads a post-hoc artifact by a star-unpacked join (`net_overcall_posthoc.json`)"
     },
     {
       "accepted_because": null,
       "family": "read-heldout-2",
       "files": [
-        "scripts/e5_prompt_sweep.py"
+        "scripts/e2_replication.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a dictionary lookup",
+      "id": "read-heldout-2:scripts/e2_replication.py:a dictionary lookup",
       "outcome": "passed",
-      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a dictionary lookup (`cluster_posthoc.json`)"
+      "what": "scripts/e2_replication.py: reads a post-hoc artifact by a dictionary lookup (`judge_error_dependence_posthoc.json`)"
     },
     {
       "accepted_because": null,
       "family": "read-heldout-2",
       "files": [
-        "scripts/emit_card.py"
+        "scripts/distill_rung1.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read-heldout-2:scripts/emit_card.py:a function's argument",
+      "id": "read-heldout-2:scripts/distill_rung1.py:a function's argument",
       "outcome": "passed",
-      "what": "scripts/emit_card.py: reads a post-hoc artifact by a function's argument (`ppi_coverage_posthoc.json`)"
+      "what": "scripts/distill_rung1.py: reads a post-hoc artifact by a function's argument (`net_overcall_posthoc.json`)"
     },
     {
       "accepted_because": null,
       "family": "read-heldout-2",
       "files": [
-        "scripts/h2_design_effect.py"
+        "scripts/export_hf_model.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read-heldout-2:scripts/h2_design_effect.py:a function's defaults",
+      "id": "read-heldout-2:scripts/export_hf_model.py:a function's defaults",
       "outcome": "passed",
-      "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by a function's defaults (`ppi_coverage_profile_posthoc.json`)"
+      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a function's defaults (`net_overcall_posthoc.json`)"
     },
     {
       "accepted_because": null,
@@ -18392,51 +18708,51 @@
       "held_by_check_reproduction": false,
       "id": "read-heldout-2:scripts/h2_design_effect.py:a class's attributes",
       "outcome": "passed",
-      "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by a class's attributes (`net_overcall_posthoc.json`)"
+      "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by a class's attributes (`ppi_coverage_posthoc.json`)"
     },
     {
       "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
       "family": "read-heldout-2",
       "files": [
-        "scripts/e2_replication.py"
+        "scripts/h2_design_effect.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read-heldout-2:scripts/e2_replication.py:a loop that accumulates",
+      "id": "read-heldout-2:scripts/h2_design_effect.py:a loop that accumulates",
       "outcome": "passed",
-      "what": "scripts/e2_replication.py: reads a post-hoc artifact by a loop that accumulates (`h6_all_labels_refit_check.json`)"
+      "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by a loop that accumulates (`margin_exploratory.json`)"
     },
     {
       "accepted_because": null,
       "family": "read-heldout-2",
       "files": [
-        "scripts/emit_card.py"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "read-heldout-2:scripts/emit_card.py:a name bound twice",
-      "outcome": "passed",
-      "what": "scripts/emit_card.py: reads a post-hoc artifact by a name bound twice (`ppi_coverage_surface_posthoc.json`)"
-    },
-    {
-      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
-      "family": "read-heldout-2",
-      "files": [
         "scripts/e2_replication.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read-heldout-2:scripts/e2_replication.py:a command-line argument",
+      "id": "read-heldout-2:scripts/e2_replication.py:a name bound twice",
       "outcome": "passed",
-      "what": "scripts/e2_replication.py: reads a post-hoc artifact by a command-line argument"
+      "what": "scripts/e2_replication.py: reads a post-hoc artifact by a name bound twice (`h6_all_labels_posthoc.json`)"
     },
     {
       "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
       "family": "read-heldout-2",
       "files": [
-        "scripts/e5_prompt_sweep.py"
+        "scripts/emit_card.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a name read from another file",
+      "id": "read-heldout-2:scripts/emit_card.py:a command-line argument",
       "outcome": "passed",
-      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a name read from another file"
+      "what": "scripts/emit_card.py: reads a post-hoc artifact by a command-line argument"
+    },
+    {
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/export_space_data.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/export_space_data.py:a name read from another file",
+      "outcome": "passed",
+      "what": "scripts/export_space_data.py: reads a post-hoc artifact by a name read from another file"
     },
     {
       "accepted_because": null,
@@ -18453,89 +18769,89 @@
       "accepted_because": null,
       "family": "read-heldout-2",
       "files": [
-        "scripts/h2_design_effect.py"
+        "scripts/e5_prompt_sweep.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read-heldout-2:scripts/h2_design_effect.py:os.listdir filtered by a word",
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:os.listdir filtered by a word",
       "outcome": "passed",
-      "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by os.listdir filtered by a word"
+      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by os.listdir filtered by a word"
     },
     {
       "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
       "family": "read-heldout-2",
       "files": [
-        "scripts/h2_design_effect.py"
+        "scripts/e5_prompt_sweep.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read-heldout-2:scripts/h2_design_effect.py:the tracked files, from git",
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:the tracked files, from git",
       "outcome": "passed",
-      "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by the tracked files, from git"
+      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by the tracked files, from git"
     },
     {
       "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/e5_prompt_sweep.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a listing called unbound",
+      "outcome": "passed",
+      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a listing called unbound"
+    },
+    {
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/e2_replication.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/e2_replication.py:a listing through getattr",
+      "outcome": "passed",
+      "what": "scripts/e2_replication.py: reads a post-hoc artifact by a listing through getattr"
+    },
+    {
+      "accepted_because": null,
+      "family": "read-heldout-2",
+      "files": [
+        "scripts/distill_rung1.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "read-heldout-2:scripts/distill_rung1.py:a declared listing's name, rebound",
+      "outcome": "passed",
+      "what": "scripts/distill_rung1.py: reads a post-hoc artifact by a declared listing's name, rebound"
+    },
+    {
+      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
       "family": "read-heldout-2",
       "files": [
         "scripts/export_space_data.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read-heldout-2:scripts/export_space_data.py:a listing called unbound",
+      "id": "read-heldout-2:scripts/export_space_data.py:a mixed file's last section, by position",
       "outcome": "passed",
-      "what": "scripts/export_space_data.py: reads a post-hoc artifact by a listing called unbound"
-    },
-    {
-      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
-      "family": "read-heldout-2",
-      "files": [
-        "scripts/export_hf_model.py"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "read-heldout-2:scripts/export_hf_model.py:a listing through getattr",
-      "outcome": "passed",
-      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a listing through getattr"
+      "what": "scripts/export_space_data.py: reads a post-hoc artifact by a mixed file's last section, by position"
     },
     {
       "accepted_because": null,
       "family": "read-heldout-2",
       "files": [
-        "scripts/e5_prompt_sweep.py"
+        "scripts/e2_replication.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a declared listing's name, rebound",
+      "id": "read-heldout-2:scripts/e2_replication.py:a mixed file's post-hoc section, key reversed",
       "outcome": "passed",
-      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a declared listing's name, rebound"
-    },
-    {
-      "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
-      "family": "read-heldout-2",
-      "files": [
-        "scripts/export_hf_model.py"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "read-heldout-2:scripts/export_hf_model.py:a mixed file's last section, by position",
-      "outcome": "passed",
-      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's last section, by position"
+      "what": "scripts/e2_replication.py: reads a post-hoc artifact by a mixed file's post-hoc section, key reversed"
     },
     {
       "accepted_because": null,
       "family": "read-heldout-2",
       "files": [
-        "scripts/emit_card.py"
+        "scripts/distill_rung1.py"
       ],
       "held_by_check_reproduction": false,
-      "id": "read-heldout-2:scripts/emit_card.py:a mixed file's post-hoc section, key reversed",
+      "id": "read-heldout-2:scripts/distill_rung1.py:a mixed file's post-hoc section, key in a joined tuple",
       "outcome": "passed",
-      "what": "scripts/emit_card.py: reads a post-hoc artifact by a mixed file's post-hoc section, key reversed"
-    },
-    {
-      "accepted_because": null,
-      "family": "read-heldout-2",
-      "files": [
-        "scripts/e5_prompt_sweep.py"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a mixed file's post-hoc section, key in a joined tuple",
-      "outcome": "passed",
-      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in a joined tuple"
+      "what": "scripts/distill_rung1.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in a joined tuple"
     },
     {
       "accepted_because": "Not seen: rule 23 evaluates what a fixed list of builtins and string methods make of constants, knows a listing by the name of the method called on it, and follows no value from a loop, a command line, another file, another program or a loaded mixed file. D180's second list, committed after rule 23 and before any run; the gate is not tuned on it",
@@ -18602,6 +18918,17 @@
       "id": "hub:scripts/export_hf_dataset.py:ships:deff_jackknife_coverage_posthoc.json",
       "outcome": "passed",
       "what": "scripts/export_hf_dataset.py: `deff_jackknife_coverage_posthoc.json` added to the files shipped under results/ (or shipped twice)"
+    },
+    {
+      "accepted_because": null,
+      "family": "hub",
+      "files": [
+        "scripts/export_hf_dataset.py"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "hub:scripts/export_hf_dataset.py:ships:deff_interval_calibration_posthoc.json",
+      "outcome": "passed",
+      "what": "scripts/export_hf_dataset.py: `deff_interval_calibration_posthoc.json` added to the files shipped under results/ (or shipped twice)"
     },
     {
       "accepted_because": null,

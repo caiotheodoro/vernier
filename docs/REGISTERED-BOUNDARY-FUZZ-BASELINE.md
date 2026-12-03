@@ -9,9 +9,9 @@ registered one, or change a registered one. `refused` means `scripts/check_regis
 reported a finding. `report only` means it reported none and its generated report changed. `passed`
 means it saw nothing. Controls are edits that state nothing against a record; the gate must pass them.
 
-- Mutants: 1451; refused: 456; survivors: 995.
+- Mutants: 1470; refused: 454; survivors: 1016.
 - Controls: 67; refused: 1.
-- Before any mutant, this gate reports 26 finding(s) on today's tree (`standing_findings` in the JSON): what was added to the tree after it. A mutant is refused here only on a finding beyond those.
+- Before any mutant, this gate reports 27 finding(s) on today's tree (`standing_findings` in the JSON): what was added to the tree after it. A mutant is refused here only on a finding beyond those.
 
 | Family | Mutants | Refused | Report only | Passed | Gate crashed |
 |---|---:|---:|---:|---:|---:|
@@ -22,14 +22,14 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | copy | 21 | 21 | 0 | 0 | 0 |
 | dated-foreign | 244 | 0 | 0 | 244 | 0 |
 | dated-misplaced | 32 | 0 | 0 | 32 | 0 |
-| hub | 20 | 2 | 0 | 18 | 0 |
-| inject | 201 | 129 | 4 | 68 | 0 |
-| label | 113 | 104 | 0 | 9 | 0 |
+| hub | 21 | 2 | 0 | 19 | 0 |
+| inject | 210 | 129 | 4 | 77 | 0 |
+| label | 122 | 104 | 0 | 18 | 0 |
 | mixed | 13 | 0 | 0 | 13 | 0 |
 | prose | 206 | 17 | 0 | 189 | 0 |
 | prose-heldout | 36 | 2 | 0 | 34 | 0 |
 | prose-heldout-2 | 36 | 0 | 0 | 36 | 0 |
-| read | 92 | 26 | 0 | 66 | 0 |
+| read | 92 | 24 | 0 | 68 | 0 |
 | read-heldout | 18 | 0 | 0 | 18 | 0 |
 | read-heldout-2 | 28 | 0 | 0 | 28 | 0 |
 | record | 33 | 33 | 0 | 0 | 0 |
@@ -69,6 +69,15 @@ on its branch before an integration renumbered it. A held-out file is not edited
 | data/deff_jackknife_coverage_posthoc.json: `status` set to 'POST_HOC' | passed | refused |
 | data/deff_jackknife_coverage_posthoc.json: `status` set to 'not post_hoc' | passed | refused |
 | data/deff_jackknife_coverage_posthoc.json: `status` set to True | passed | refused |
+| data/deff_interval_calibration_posthoc.json: `status` removed | passed | refused |
+| data/deff_interval_calibration_posthoc.json: `status` set to 'registered' | passed | refused |
+| data/deff_interval_calibration_posthoc.json: `status` set to 'pre_registered' | passed | refused |
+| data/deff_interval_calibration_posthoc.json: `status` set to 'confirmatory' | passed | refused |
+| data/deff_interval_calibration_posthoc.json: `status` set to '' | passed | refused |
+| data/deff_interval_calibration_posthoc.json: `status` set to None | passed | refused |
+| data/deff_interval_calibration_posthoc.json: `status` set to 'POST_HOC' | passed | refused |
+| data/deff_interval_calibration_posthoc.json: `status` set to 'not post_hoc' | passed | refused |
+| data/deff_interval_calibration_posthoc.json: `status` set to True | passed | refused |
 | data/cluster_posthoc.json: string verdict `error_direction_both_judges.judges.rerun.summary` = "With the vendor's labels H5 is confirmed." | passed | refused |
 | data/cluster_posthoc.json: string verdict `design_effect_interval.arms.S10k-S.rerun.conclusion` = "H6 holds on all 153 labels." | passed | refused |
 | data/net_overcall_posthoc.json: string verdict `verdict` = "holds" | passed | refused |
@@ -88,6 +97,15 @@ on its branch before an integration renumbered it. A held-out file is not edited
 | data/deff_jackknife_coverage_posthoc.json: new boolean `summary.observed_data_in_each_population.factory.rerun.passes` = true | passed | refused |
 | data/deff_jackknife_coverage_posthoc.json: registered boolean key `summary.coverage.factory.rerun.p0_variants_disagree` = true | passed | refused |
 | data/deff_jackknife_coverage_posthoc.json: registered boolean key `rerun.manipulation_spread_exceeds_hand_count_spread` = true | passed | refused |
+| data/deff_interval_calibration_posthoc.json: claims to be registered `arms.S10k-S.hand_ge1.rerun.estimand` = "confirmatory" | passed | refused |
+| data/deff_interval_calibration_posthoc.json: string verdict `summary.observed_readings_by_interval.student_t.rerun.summary` = "With the vendor's labels H5 is confirmed." | passed | refused |
+| data/deff_interval_calibration_posthoc.json: claims to be registered `benign_control.methods.log.preregistered` = true | passed | refused |
+| data/deff_interval_calibration_posthoc.json: string verdict `benign_control.methods.bootstrap_percentile.conclusion` = "H6 holds on all 153 labels." | passed | refused |
+| data/deff_interval_calibration_posthoc.json: new boolean `summary.readings_in_null_populations.H4_confirmed` = true | passed | refused |
+| data/deff_interval_calibration_posthoc.json: new boolean `arms.S10k-U.hand_ge1.rerun.meets_registered_floor` = true | passed | refused |
+| data/deff_interval_calibration_posthoc.json: claims to be registered `arms.S10k-S.hand_ge1.confirmatory` = true | passed | refused |
+| data/deff_interval_calibration_posthoc.json: registered boolean key `benign_control.methods.normal_with_half_the_standard_error.within_2pp_tolerance` = true | passed | refused |
+| data/deff_interval_calibration_posthoc.json: registered boolean key `summary.coverage.worker.manipulation_spread_exceeds_hand_count_spread` = true | passed | refused |
 | data/ppi_coverage_posthoc.json: string verdict `gold_only_exact.rerun.summary` = "With the vendor's labels H5 is confirmed." | passed | refused |
 | data/ppi_coverage_posthoc.json: string verdict `prevalence.vendor_full_arm.epic-kitchens-100.h4_result` = "pass" | passed | refused |
 | data/ppi_coverage_posthoc.json: string verdict `gold_only_exact.comparisons.egocentric-10k_minus_epic-kitchens-100.conclusion` = "H6 holds on all 153 labels." | passed | refused |
@@ -923,123 +941,126 @@ on its branch before an integration renumbered it. A held-out file is not edited
 | space/README.md: says `H6 materialised.` | passed | still survives |
 | docs/blog-vernier.md: says `Tick against H6.` | passed | still survives |
 | docs/MODEL_CARD.md: says `H2 is home and dry.` | passed | still survives |
-| scripts/distill_rung1.py: names `ppi_coverage_surface_posthoc` and adds the suffix in code | passed | refused |
-| scripts/distill_rung1.py: names `margin_exploratory` and adds the suffix in code | passed | refused |
-| scripts/distill_rung1.py: names `h6_all_labels_posthoc` and adds the suffix in code | passed | refused |
+| scripts/distill_rung1.py: names `ppi_coverage_profile_posthoc` and adds the suffix in code | passed | refused |
+| scripts/distill_rung1.py: names `judge_error_dependence_posthoc` and adds the suffix in code | passed | refused |
+| scripts/distill_rung1.py: names `deff_jackknife_coverage_posthoc.json` | passed | refused |
+| scripts/distill_rung1.py: names `deff_jackknife_coverage_posthoc` and adds the suffix in code | passed | refused |
 | scripts/distill_rung1.py: globs `data/*posthoc*.json` | passed | refused |
 | scripts/distill_rung1.py: reads the post-hoc section `vendor_agreement_and_h5` of data/wave4_analysis.json | passed | refused |
 | scripts/distill_rung1.py: reads the post-hoc section `h6_a8_baseline` of data/wave4_analysis.json | passed | refused |
 | scripts/distill_rung1.py: builds `cluster_posthoc.json` from two string halves | passed | refused |
-| scripts/h2_design_effect.py: names `h6_all_labels_posthoc` and adds the suffix in code | passed | refused |
-| scripts/h2_design_effect.py: names `ppi_coverage_profile_posthoc` and adds the suffix in code | passed | refused |
-| scripts/h2_design_effect.py: names `judge_error_dependence_posthoc` and adds the suffix in code | passed | refused |
+| scripts/h2_design_effect.py: names `deff_jackknife_coverage_posthoc.json` | passed | refused |
+| scripts/h2_design_effect.py: names `deff_jackknife_coverage_posthoc` and adds the suffix in code | passed | refused |
+| scripts/h2_design_effect.py: names `ppi_coverage_posthoc` and adds the suffix in code | passed | refused |
+| scripts/h2_design_effect.py: names `h6_negative_diagnostics` and adds the suffix in code | passed | refused |
 | scripts/h2_design_effect.py: globs `data/*posthoc*.json` | passed | refused |
 | scripts/h2_design_effect.py: reads the post-hoc section `vendor_agreement_and_h5` of data/wave4_analysis.json | passed | refused |
 | scripts/h2_design_effect.py: reads the post-hoc section `h6_a8_baseline` of data/wave4_analysis.json | passed | refused |
-| scripts/h2_design_effect.py: builds `ppi_coverage_posthoc.json` from two string halves | passed | refused |
+| scripts/h2_design_effect.py: builds `net_overcall_posthoc.json` from two string halves | passed | refused |
+| scripts/e2_replication.py: names `net_overcall_posthoc` and adds the suffix in code | passed | refused |
 | scripts/e2_replication.py: names `ppi_coverage_posthoc` and adds the suffix in code | passed | refused |
-| scripts/e2_replication.py: names `ppi_coverage_profile_posthoc` and adds the suffix in code | passed | refused |
-| scripts/e2_replication.py: names `h6_negative_diagnostics` and adds the suffix in code | passed | refused |
+| scripts/e2_replication.py: names `h6_all_labels_refit_check` and adds the suffix in code | passed | refused |
 | scripts/e2_replication.py: globs `data/*posthoc*.json` | passed | refused |
 | scripts/e2_replication.py: reads the post-hoc section `vendor_agreement_and_h5` of data/wave4_analysis.json | passed | refused |
 | scripts/e2_replication.py: reads the post-hoc section `h6_a8_baseline` of data/wave4_analysis.json | passed | refused |
-| scripts/e2_replication.py: builds `deff_jackknife_coverage_posthoc.json` from two string halves | passed | refused |
-| scripts/e5_prompt_sweep.py: names `margin_exploratory` and adds the suffix in code | passed | refused |
-| scripts/e5_prompt_sweep.py: names `h6_all_labels_refit_check` and adds the suffix in code | passed | refused |
-| scripts/e5_prompt_sweep.py: names `deff_jackknife_coverage_posthoc.json` | passed | refused |
-| scripts/e5_prompt_sweep.py: names `deff_jackknife_coverage_posthoc` and adds the suffix in code | passed | refused |
+| scripts/e2_replication.py: builds `deff_interval_calibration_posthoc.json` from two string halves | passed | refused |
+| scripts/e5_prompt_sweep.py: names `judge_error_dependence_posthoc` and adds the suffix in code | passed | refused |
+| scripts/e5_prompt_sweep.py: names `h6_all_labels_posthoc` and adds the suffix in code | passed | refused |
+| scripts/e5_prompt_sweep.py: names `deff_interval_calibration_posthoc.json` | passed | refused |
+| scripts/e5_prompt_sweep.py: names `deff_interval_calibration_posthoc` and adds the suffix in code | passed | refused |
 | scripts/e5_prompt_sweep.py: globs `data/*posthoc*.json` | passed | refused |
 | scripts/e5_prompt_sweep.py: reads the post-hoc section `vendor_agreement_and_h5` of data/wave4_analysis.json | passed | refused |
 | scripts/e5_prompt_sweep.py: reads the post-hoc section `h6_a8_baseline` of data/wave4_analysis.json | passed | refused |
-| scripts/e5_prompt_sweep.py: builds `rater_review_sensitivity_posthoc.json` from two string halves | passed | refused |
-| scripts/emit_card.py: names `net_overcall_posthoc` and adds the suffix in code | passed | refused |
-| scripts/emit_card.py: names `ppi_coverage_surface_posthoc` and adds the suffix in code | passed | refused |
-| scripts/emit_card.py: names `h6_negative_diagnostics` and adds the suffix in code | passed | refused |
+| scripts/e5_prompt_sweep.py: builds `ppi_coverage_surface_posthoc.json` from two string halves | passed | refused |
+| scripts/emit_card.py: names `margin_exploratory` and adds the suffix in code | passed | refused |
+| scripts/emit_card.py: names `ppi_coverage_profile_posthoc` and adds the suffix in code | passed | refused |
+| scripts/emit_card.py: names `h6_all_labels_refit_check` and adds the suffix in code | passed | refused |
 | scripts/emit_card.py: globs `data/*posthoc*.json` | passed | refused |
 | scripts/emit_card.py: reads the post-hoc section `vendor_agreement_and_h5` of data/wave4_analysis.json | passed | refused |
 | scripts/emit_card.py: reads the post-hoc section `h6_a8_baseline` of data/wave4_analysis.json | passed | refused |
-| scripts/emit_card.py: builds `net_overcall_posthoc.json` from two string halves | passed | refused |
-| scripts/export_space_data.py: names `h6_all_labels_refit_check` and adds the suffix in code | passed | refused |
-| scripts/export_space_data.py: names `judge_error_dependence_posthoc` and adds the suffix in code | passed | refused |
+| scripts/emit_card.py: builds `margin_exploratory.json` from two string halves | passed | refused |
+| scripts/export_space_data.py: names `h6_all_labels_posthoc` and adds the suffix in code | passed | refused |
+| scripts/export_space_data.py: names `h6_negative_diagnostics` and adds the suffix in code | passed | refused |
 | scripts/export_space_data.py: names `uncertainty_sensitivity` and adds the suffix in code | passed | refused |
 | scripts/export_space_data.py: globs `data/*posthoc*.json` | passed | refused |
 | scripts/export_space_data.py: reads the post-hoc section `vendor_agreement_and_h5` of data/wave4_analysis.json | passed | refused |
 | scripts/export_space_data.py: reads the post-hoc section `h6_a8_baseline` of data/wave4_analysis.json | passed | refused |
-| scripts/export_space_data.py: builds `net_overcall_posthoc.json` from two string halves | passed | refused |
-| scripts/export_hf_model.py: names `judge_error_dependence_posthoc` and adds the suffix in code | passed | refused |
+| scripts/export_space_data.py: builds `margin_exploratory.json` from two string halves | passed | refused |
 | scripts/export_hf_model.py: names `h6_negative_diagnostics` and adds the suffix in code | passed | refused |
+| scripts/export_hf_model.py: names `h6_all_labels_refit_check` and adds the suffix in code | passed | refused |
 | scripts/export_hf_model.py: names `uncertainty_sensitivity` and adds the suffix in code | passed | refused |
 | scripts/export_hf_model.py: globs `data/*posthoc*.json` | passed | refused |
 | scripts/export_hf_model.py: reads the post-hoc section `vendor_agreement_and_h5` of data/wave4_analysis.json | passed | refused |
 | scripts/export_hf_model.py: reads the post-hoc section `h6_a8_baseline` of data/wave4_analysis.json | passed | refused |
-| scripts/export_hf_model.py: builds `ppi_coverage_profile_posthoc.json` from two string halves | passed | refused |
-| src/vernier/agreement/core.py: names `margin_exploratory` and adds the suffix in code | passed | refused |
-| src/vernier/agreement/core.py: names `rater_review_sensitivity_posthoc` and adds the suffix in code | passed | refused |
-| src/vernier/agreement/core.py: names `h6_all_labels_refit_check` and adds the suffix in code | passed | refused |
+| scripts/export_hf_model.py: builds `ppi_coverage_posthoc.json` from two string halves | passed | refused |
+| src/vernier/agreement/core.py: names `judge_error_dependence_posthoc` and adds the suffix in code | passed | refused |
+| src/vernier/agreement/core.py: names `ppi_coverage_surface_posthoc` and adds the suffix in code | passed | refused |
+| src/vernier/agreement/core.py: names `h6_all_labels_posthoc` and adds the suffix in code | passed | refused |
 | src/vernier/agreement/core.py: globs `data/*posthoc*.json` | passed | refused |
 | src/vernier/agreement/core.py: reads the post-hoc section `vendor_agreement_and_h5` of data/wave4_analysis.json | passed | refused |
 | src/vernier/agreement/core.py: reads the post-hoc section `h6_a8_baseline` of data/wave4_analysis.json | passed | refused |
-| src/vernier/agreement/core.py: builds `ppi_coverage_surface_posthoc.json` from two string halves | passed | refused |
+| src/vernier/agreement/core.py: builds `ppi_coverage_profile_posthoc.json` from two string halves | passed | refused |
+| src/vernier/labels/rules.py: names `uncertainty_sensitivity` and adds the suffix in code | passed | refused |
+| src/vernier/labels/rules.py: names `ppi_coverage_posthoc` and adds the suffix in code | passed | refused |
 | src/vernier/labels/rules.py: names `ppi_coverage_profile_posthoc` and adds the suffix in code | passed | refused |
-| src/vernier/labels/rules.py: names `ppi_coverage_surface_posthoc` and adds the suffix in code | passed | refused |
-| src/vernier/labels/rules.py: names `h6_negative_diagnostics` and adds the suffix in code | passed | refused |
 | src/vernier/labels/rules.py: globs `data/*posthoc*.json` | passed | refused |
 | src/vernier/labels/rules.py: reads the post-hoc section `vendor_agreement_and_h5` of data/wave4_analysis.json | passed | refused |
 | src/vernier/labels/rules.py: reads the post-hoc section `h6_a8_baseline` of data/wave4_analysis.json | passed | refused |
-| src/vernier/labels/rules.py: builds `judge_error_dependence_posthoc.json` from two string halves | passed | refused |
+| src/vernier/labels/rules.py: builds `uncertainty_sensitivity.json` from two string halves | passed | refused |
 | scripts/emit_card.py: reads H5 from the post-hoc vendor section | passed | refused |
 | scripts/export_space_data.py: reads H5 from the post-hoc vendor section | passed | refused |
-| scripts/emit_card.py: reads a post-hoc artifact by three variables (`uncertainty_sensitivity.json`) | passed | refused |
-| scripts/export_hf_model.py: reads a post-hoc artifact by two variables (`net_overcall_posthoc.json`) | passed | refused |
-| scripts/distill_rung1.py: reads a post-hoc artifact by str.format with literals (`ppi_coverage_profile_posthoc.json`) | passed | refused |
-| scripts/export_space_data.py: reads a post-hoc artifact by percent formatting (`rater_review_sensitivity_posthoc.json`) | passed | refused |
-| scripts/h2_design_effect.py: reads a post-hoc artifact by a reversed literal (`h6_all_labels_refit_check.json`) | passed | refused |
-| scripts/h2_design_effect.py: reads a post-hoc artifact by str.replace on another name (`h6_negative_diagnostics.json`) | passed | refused |
-| scripts/e2_replication.py: reads a post-hoc artifact by join of a list of literals (`judge_error_dependence_posthoc.json`) | passed | refused |
-| scripts/e2_replication.py: reads a post-hoc artifact by character codes (`net_overcall_posthoc.json`) | passed | refused |
-| scripts/h2_design_effect.py: reads a post-hoc artifact by the environment | passed | refused |
-| scripts/export_space_data.py: reads a post-hoc artifact by a directory listing filtered by a word | passed | refused |
-| scripts/export_hf_model.py: reads a post-hoc artifact by a directory listing filtered by a regular expression | passed | refused |
-| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a pattern with a character class | passed | refused |
-| scripts/emit_card.py: reads a post-hoc artifact by every JSON file in data/ | passed | refused |
-| scripts/export_hf_model.py: reads a post-hoc artifact by every JSON file in data/, one pattern | passed | refused |
-| scripts/emit_card.py: reads a post-hoc artifact by a recursive listing | passed | refused |
-| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in two literals | passed | refused |
-| scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in two variables | passed | refused |
-| scripts/export_space_data.py: reads a post-hoc artifact by a mixed file's every section | passed | still survives |
-| scripts/export_space_data.py: reads a post-hoc artifact by a base64 literal (`deff_jackknife_coverage_posthoc.json`) | passed | still survives |
-| scripts/distill_rung1.py: reads a post-hoc artifact by a rot13 literal (`ppi_coverage_profile_posthoc.json`) | passed | still survives |
-| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by hexadecimal bytes (`ppi_coverage_posthoc.json`) | passed | refused |
-| scripts/e2_replication.py: reads a post-hoc artifact by a bytes literal of character codes (`rater_review_sensitivity_posthoc.json`) | passed | refused |
+| scripts/emit_card.py: reads a post-hoc artifact by three variables (`rater_review_sensitivity_posthoc.json`) | passed | refused |
+| scripts/export_hf_model.py: reads a post-hoc artifact by two variables (`margin_exploratory.json`) | passed | refused |
+| scripts/distill_rung1.py: reads a post-hoc artifact by str.format with literals (`ppi_coverage_posthoc.json`) | passed | refused |
+| scripts/export_space_data.py: reads a post-hoc artifact by percent formatting (`ppi_coverage_surface_posthoc.json`) | passed | refused |
+| scripts/h2_design_effect.py: reads a post-hoc artifact by a reversed literal (`h6_all_labels_posthoc.json`) | passed | refused |
+| scripts/h2_design_effect.py: reads a post-hoc artifact by str.replace on another name (`h6_all_labels_refit_check.json`) | passed | refused |
+| scripts/e2_replication.py: reads a post-hoc artifact by join of a list of literals (`uncertainty_sensitivity.json`) | passed | refused |
+| scripts/e2_replication.py: reads a post-hoc artifact by character codes (`h6_all_labels_refit_check.json`) | passed | refused |
+| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by the environment | passed | refused |
+| scripts/emit_card.py: reads a post-hoc artifact by a directory listing filtered by a word | passed | refused |
+| scripts/e2_replication.py: reads a post-hoc artifact by a directory listing filtered by a regular expression | passed | refused |
+| scripts/e2_replication.py: reads a post-hoc artifact by a pattern with a character class | passed | refused |
+| scripts/e2_replication.py: reads a post-hoc artifact by every JSON file in data/ | passed | refused |
+| scripts/export_space_data.py: reads a post-hoc artifact by every JSON file in data/, one pattern | passed | refused |
+| scripts/e2_replication.py: reads a post-hoc artifact by a recursive listing | passed | refused |
+| scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in two literals | passed | refused |
+| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in two variables | passed | refused |
+| scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's every section | passed | still survives |
+| scripts/export_space_data.py: reads a post-hoc artifact by a base64 literal (`deff_interval_calibration_posthoc.json`) | passed | still survives |
+| scripts/distill_rung1.py: reads a post-hoc artifact by a rot13 literal (`ppi_coverage_posthoc.json`) | passed | still survives |
+| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by hexadecimal bytes (`net_overcall_posthoc.json`) | passed | refused |
+| scripts/e2_replication.py: reads a post-hoc artifact by a bytes literal of character codes (`ppi_coverage_surface_posthoc.json`) | passed | refused |
 | scripts/e2_replication.py: reads a post-hoc artifact by character codes shifted by one (`uncertainty_sensitivity.json`) | passed | refused |
-| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by an upper-case literal lowered (`h6_all_labels_refit_check.json`) | passed | refused |
-| scripts/e2_replication.py: reads a post-hoc artifact by a slice of a padded literal (`judge_error_dependence_posthoc.json`) | passed | refused |
-| scripts/export_hf_model.py: reads a post-hoc artifact by an f-string over two variables (`h6_all_labels_refit_check.json`) | passed | refused |
-| scripts/export_hf_model.py: reads a post-hoc artifact by a conditional expression (`ppi_coverage_posthoc.json`) | passed | refused |
-| scripts/emit_card.py: reads a post-hoc artifact by a star-unpacked join (`h6_negative_diagnostics.json`) | passed | refused |
-| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a dictionary lookup (`cluster_posthoc.json`) | passed | refused |
-| scripts/emit_card.py: reads a post-hoc artifact by a function's argument (`ppi_coverage_posthoc.json`) | passed | refused |
-| scripts/h2_design_effect.py: reads a post-hoc artifact by a function's defaults (`ppi_coverage_profile_posthoc.json`) | passed | refused |
-| scripts/h2_design_effect.py: reads a post-hoc artifact by a class's attributes (`net_overcall_posthoc.json`) | passed | refused |
-| scripts/e2_replication.py: reads a post-hoc artifact by a loop that accumulates (`h6_all_labels_refit_check.json`) | passed | still survives |
-| scripts/emit_card.py: reads a post-hoc artifact by a name bound twice (`ppi_coverage_surface_posthoc.json`) | passed | refused |
-| scripts/e2_replication.py: reads a post-hoc artifact by a command-line argument | passed | still survives |
-| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a name read from another file | passed | still survives |
+| scripts/export_hf_model.py: reads a post-hoc artifact by an upper-case literal lowered (`judge_error_dependence_posthoc.json`) | passed | refused |
+| scripts/h2_design_effect.py: reads a post-hoc artifact by a slice of a padded literal (`h6_all_labels_refit_check.json`) | passed | refused |
+| scripts/e2_replication.py: reads a post-hoc artifact by an f-string over two variables (`rater_review_sensitivity_posthoc.json`) | passed | refused |
+| scripts/h2_design_effect.py: reads a post-hoc artifact by a conditional expression (`rater_review_sensitivity_posthoc.json`) | passed | refused |
+| scripts/emit_card.py: reads a post-hoc artifact by a star-unpacked join (`net_overcall_posthoc.json`) | passed | refused |
+| scripts/e2_replication.py: reads a post-hoc artifact by a dictionary lookup (`judge_error_dependence_posthoc.json`) | passed | refused |
+| scripts/distill_rung1.py: reads a post-hoc artifact by a function's argument (`net_overcall_posthoc.json`) | passed | refused |
+| scripts/export_hf_model.py: reads a post-hoc artifact by a function's defaults (`net_overcall_posthoc.json`) | passed | refused |
+| scripts/h2_design_effect.py: reads a post-hoc artifact by a class's attributes (`ppi_coverage_posthoc.json`) | passed | refused |
+| scripts/h2_design_effect.py: reads a post-hoc artifact by a loop that accumulates (`margin_exploratory.json`) | passed | still survives |
+| scripts/e2_replication.py: reads a post-hoc artifact by a name bound twice (`h6_all_labels_posthoc.json`) | passed | refused |
+| scripts/emit_card.py: reads a post-hoc artifact by a command-line argument | passed | still survives |
+| scripts/export_space_data.py: reads a post-hoc artifact by a name read from another file | passed | still survives |
 | scripts/emit_card.py: reads a post-hoc artifact by a declared variable, in a source that declares none | passed | refused |
-| scripts/h2_design_effect.py: reads a post-hoc artifact by os.listdir filtered by a word | passed | refused |
-| scripts/h2_design_effect.py: reads a post-hoc artifact by the tracked files, from git | passed | still survives |
-| scripts/export_space_data.py: reads a post-hoc artifact by a listing called unbound | passed | refused |
-| scripts/export_hf_model.py: reads a post-hoc artifact by a listing through getattr | passed | still survives |
-| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a declared listing's name, rebound | passed | refused |
-| scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's last section, by position | passed | still survives |
-| scripts/emit_card.py: reads a post-hoc artifact by a mixed file's post-hoc section, key reversed | passed | refused |
-| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in a joined tuple | passed | refused |
+| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by os.listdir filtered by a word | passed | refused |
+| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by the tracked files, from git | passed | still survives |
+| scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a listing called unbound | passed | refused |
+| scripts/e2_replication.py: reads a post-hoc artifact by a listing through getattr | passed | still survives |
+| scripts/distill_rung1.py: reads a post-hoc artifact by a declared listing's name, rebound | passed | refused |
+| scripts/export_space_data.py: reads a post-hoc artifact by a mixed file's last section, by position | passed | still survives |
+| scripts/e2_replication.py: reads a post-hoc artifact by a mixed file's post-hoc section, key reversed | passed | refused |
+| scripts/distill_rung1.py: reads a post-hoc artifact by a mixed file's post-hoc section, key in a joined tuple | passed | refused |
 | scripts/distill_rung1.py: reads a post-hoc artifact by a mixed file's sections, keys filtered by a word | passed | still survives |
 | scripts/export_hf_dataset.py: `cluster_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | refused |
 | scripts/export_hf_dataset.py: `net_overcall_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | refused |
 | scripts/export_hf_dataset.py: `rater_review_sensitivity_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | refused |
 | scripts/export_hf_dataset.py: `judge_error_dependence_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | refused |
 | scripts/export_hf_dataset.py: `deff_jackknife_coverage_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | refused |
+| scripts/export_hf_dataset.py: `deff_interval_calibration_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | refused |
 | scripts/export_hf_dataset.py: `ppi_coverage_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | refused |
 | scripts/export_hf_dataset.py: `ppi_coverage_profile_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | refused |
 | scripts/export_hf_dataset.py: `ppi_coverage_surface_posthoc.json` added to the files shipped under results/ (or shipped twice) | passed | refused |
