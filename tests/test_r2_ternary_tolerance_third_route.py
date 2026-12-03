@@ -69,7 +69,7 @@ def _range(d: int) -> tuple[Fraction, Fraction]:
 
 def test_the_closed_form_is_ac1_as_defined_on_a_small_table() -> None:
     """The integer form against the definition, written out, on tables small enough to read."""
-    global A, N  # noqa: PLW0603
+    global A, N
     kept = (A, N)
     try:
         A, N = [2, 1, 3], 6
