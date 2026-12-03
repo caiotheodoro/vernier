@@ -478,6 +478,18 @@ ci-record-previous-close:  ## Offline: which commit the close before this one le
 evidence-archive-settle:  ## Offline: record every pairing of scripts/settlement_plans/wave-$(WAVE).json (or PLAN=<file>), or none. `make evidence-archive-settle WAVE=8`, after evidence-archive-close: an item names a report of the wave by its role, quotes it, and names a run id or the wave's other report with a quotation; the whole plan is held to the archive's rules before anything is written, and what is already recorded is skipped. Each pairing keeps the commit and time it was recorded at.
 	python3 scripts/settlement_plan.py --plan $(or $(PLAN),scripts/settlement_plans/wave-$(WAVE).json)
 
+.PHONY: ci-red-history check-ci-red-history ci-red-history-reproduce
+
+ci-red-history:  ## Offline: copy every finished run of docs/CI-RUNS.json that did not conclude success into the ledger docs/CI-RED-HISTORY.json, where a later retake of the run record cannot drop it, and rewrite docs/CI-RED-HISTORY.md. Adds, never changes or removes. Run by an integration once its run record is final.
+	python3 scripts/ci_red_history.py --update
+
+STRICT ?=
+check-ci-red-history:  ## Offline, NOT a prerequisite of validate; its test in `make test` runs the same check. The page is the rendering of the ledger and says the history is not a chain of green commits; no run or commit that a committed version of the ledger held is gone or changed; a gate-red commit's quoted disclosure is in its decision entry and names the commit. STRICT=1 also fails when the run record lists a red run the ledger lacks.
+	python3 scripts/ci_red_history.py --check $(if $(STRICT),--strict)
+
+ci-red-history-reproduce:  ## Offline, a few minutes: check out COMMIT (a gate-red commit the ledger lists) and the commit that fixed it in two scratch worktrees, run the gate's recorded command in each, and write both exit codes and the last lines into the ledger and the page, whatever they are.
+	python3 scripts/ci_red_history.py --reproduce "$(COMMIT)"
+
 ci-record-close-plan:  ## Offline: where the run record stands for this head, and what ci-record-close would observe and commit.
 	python3 scripts/ci_record_close.py
 

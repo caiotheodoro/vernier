@@ -126,6 +126,7 @@ real and have run for real; `replicate`, `domain-bias`, and `probe` remain unwir
 | Privacy, secret, freeze, release and reproducibility gates, and their limits | `docs/PRIVACY-CI.md` |
 | Which files state a registered verdict, which are post hoc, and where they meet | `docs/REGISTERED-BOUNDARIES.md` (generated; locks: `docs/REGISTERED-RECORDS.sha256`, `docs/REGISTERED-SECTIONS.sha256`) |
 | Which pushes CI validates, against what base, and what GitHub was seen to run | `docs/CI-COVERAGE.md` |
+| Which hosted runs were not green, and which commits a gate refused; kept after the run record stops listing them | `docs/CI-RED-HISTORY.md` (generated from `docs/CI-RED-HISTORY.json`) |
 | Decisions and what would reverse them | `docs/DECISIONS.md` |
 | Where the work stands | `docs/HANDOFF.md` |
 
