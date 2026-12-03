@@ -11,7 +11,7 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 
 - Mutants: 1291; refused: 969; survivors: 322.
 - Controls: 66; refused: 2.
-- Before any mutant, this gate reports 762 finding(s) on today's tree (`standing_findings` in the JSON): what was added to the tree after it. A mutant is refused here only on a finding beyond those.
+- Before any mutant, this gate reports 1013 finding(s) on today's tree (`standing_findings` in the JSON): what was added to the tree after it. A mutant is refused here only on a finding beyond those.
 
 | Family | Mutants | Refused | Report only | Passed | Gate crashed |
 |---|---:|---:|---:|---:|---:|

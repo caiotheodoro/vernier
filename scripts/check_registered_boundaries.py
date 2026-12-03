@@ -664,6 +664,7 @@ HUB_POSTHOC_SHIPPED: dict[str, str] = {
     "data/ppi_coverage_posthoc.json": "D124",
     "data/rater_review_sensitivity_posthoc.json": "D154",
     "data/judge_error_dependence_posthoc.json": "D158",
+    "data/deff_jackknife_coverage_posthoc.json": "D185",
 }
 # Rule 22. A modal hedges its own clause; a colon or a dash ends that clause.
 PROSE_MODALS = re.compile(r"\b(?:would|could|should|might)\b", re.I)

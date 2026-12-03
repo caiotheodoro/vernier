@@ -151,7 +151,7 @@
     }
   },
   "fuzzer_sha256": "44d69f057473adfab65ba5c8cd4320e2dfa78d54b25c542d8dbef4b560351ee6",
-  "gate_sha256": "98d3fd46643ed3f8c41d06f4f8b51e0eda50f75604e6600b0573466a378ab55b",
+  "gate_sha256": "a29872c8b43a128dad87176c9511e1d091bd9156dab159187b55948392de2741",
   "heldout": {
     "gate_sha256_at_lists_commit": "6efb10f532a1b0bdd08780f82b7876c25662269cb33ee93b85e5174d5aa576dd",
     "in_tuned_vocabulary": {

@@ -512,8 +512,8 @@ under its own name only with the decision named here.
 | `data/ppi_coverage_posthoc.json` | post hoc | D124 |
 | `data/rater_review_sensitivity_posthoc.json` | post hoc | D154 |
 | `data/judge_error_dependence_posthoc.json` | post hoc | D158 |
-| `data/deff_jackknife_coverage_posthoc.json` | post hoc |  |
+| `data/deff_jackknife_coverage_posthoc.json` | post hoc | D185 |
 
 ## Findings
 
-- scripts/export_hf_dataset.py: ships the post-hoc artifact `deff_jackknife_coverage_posthoc.json` with no entry in HUB_POSTHOC_SHIPPED. Name the decision that ships it
+None.
