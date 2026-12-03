@@ -6332,7 +6332,7 @@ Written on `hillclimb/w12/vernier-paper-limitations-deviation-disclosure`, cut f
 
 **Reversal.** Each merge is one merge commit and reverts alone, in reverse order; a reverted branch's renumbered entry goes with it and the later numbers stay. Reverting D200's merge requires restoring D195's item with its two tests, or the Limitations again lack what N3 named. Any revert that adds or removes a `docs/` JSON requires the fuzz reports and the survivors report to be retaken, and any revert after the close makes every record of the close stale.
 
-## D202 — Nothing is adopted; the owner's package on D186's candidate refusals is finished: the gate each choice would make is built by program, run on every mutant, written into a scratch repository, stopped half way, and reverted; the record of that run is committed; nothing is adopted and no gate is moved (2026-12-03 UTC)
+## D205 — Nothing is adopted; the owner's package on D186's candidate refusals is finished: the gate each choice would make is built by program, run on every mutant, written into a scratch repository, stopped half way, and reverted; the record of that run is committed; nothing is adopted and no gate is moved (2026-12-03 UTC)
 
 Written on `hillclimb/w13/vernier-boundary-rule24-package-completion`, from `hillclimb/w12-integrated-vernier` at `617f0d5`. No earlier entry is edited. The number is this branch's; an integration that merges another entry first renumbers it, and the record does not go stale when it does: `docs/boundary/BOUNDARY-ADOPTION-DECISION.{json,md}` name this entry by a phrase of its heading, and `tests/test_boundary_adoption_package.py` holds that phrase to one heading. This entry states no result of a registered analysis.
 
