@@ -13,7 +13,8 @@ Nothing below is a result. It needs a `docs/DECISIONS.md` entry when it is merge
 written on the worker branch, because entry numbers are assigned at integration. None of its
 commands is part of `make validate`; `tests/test_r2_adjudication.py` runs in `make test` and
 holds the committed records to what the commands write; `tests/test_r2_power.py` does the same
-for `docs/R2-POWER-DESIGN.json`. `docs/R2-OWNER-PACKET.md` is the one page for the owner,
+for `docs/R2-POWER-DESIGN.json`, and `tests/test_r2_power_rederive.py` for
+`docs/R2-POWER-REDERIVATION.json`, its second derivation. `docs/R2-OWNER-PACKET.md` is the one page for the owner,
 generated from those records.
 
 ## Commands
@@ -26,6 +27,7 @@ generated from those records.
 | `make r2-adjudication-dry-run` | Rewrites `docs/R2-ADJUDICATION-DRYRUN.json`. `make check-r2-adjudication-dry-run` compares. |
 | `make r2-adjudication-adversarial` | Rewrites `docs/R2-ADJUDICATION-ADVERSARIAL.json`: a finished placeholder stage altered case by case, and what the chain says of each. `make check-r2-adjudication-adversarial` compares. |
 | `make r2-power` | Rewrites `docs/R2-POWER-DESIGN.json`: the exact hand-count tolerance, the registered interval at the bar, the probability of R2-G2's verdict on a grid. `make check-r2-power` compares. |
+| `make r2-power-rederive` | Works every number of `docs/R2-POWER-DESIGN.json` out again with no code of `scripts/r2_power.py` and rewrites `docs/R2-POWER-REDERIVATION.json`; also runs the registered interval function on every table (minutes). Exits 1 if a value differs. `make check-r2-power-rederive` compares, in seconds. |
 | `make r2-owner-packet` | Rewrites `docs/R2-OWNER-PACKET.md` from the committed records. `make check-r2-owner-packet` compares. |
 
 The chain command looks for the report under the name `import.json` in the stage directory,
@@ -238,6 +240,56 @@ The command refuses to write a float that lies within 1e-9 of the bar or on a ro
 so the committed file does not rest on a last digit. Not computed, and listed in the file: the
 probability of each sentence for hand count, M-V2's interval width, any model of why raters
 differ, and per-corpus intervals.
+
+## The design arithmetic, derived a second time
+
+`make check-r2-power` shows that `docs/R2-POWER-DESIGN.json` is what `scripts/r2_power.py`
+writes. It does not show the script is right: the eleventh wave's verifier listed the missing
+second derivation as its nonblocking item N6. `scripts/r2_power_rederive.py` is that
+derivation. It imports nothing from `scripts/r2_power.py`, `scripts/r2_adjudication.py` or
+`scripts/r2_conflicts.py`, reads the committed record, works each number out again by another
+route, and writes `docs/R2-POWER-REDERIVATION.json`: per block the route, how many values were
+compared (`values_compared`) and how many differ (`values_differing`), and each differing value
+with both figures under `differing`. The command exits 1 if one differs. The counts are in the
+file and are not repeated here.
+
+| block | first derivation | second derivation | how the two are compared |
+|---|---|---|---|
+| category counts | `r2_adjudication.r1_counts` | counted from the first rater's primary file on the frames of `V2-R2-153`, as counts | equal |
+| `ternary_tolerance_exact` | a derived range of the second rater's totals; exact fractions | the six flows between hand counts enumerated outright, up to the count at which a relaxation over the second rater's totals puts the bar out of reach for every larger count; a closed form for AC1 in integers | integers equal; printed decimals within half a unit of the last place of the exact value |
+| `interval_at_the_bar`, tables and point estimates | largest remainder in integers | the tables rebuilt from the wording of the allocations; AC1 exact | as above |
+| `interval_at_the_bar`, interval ends | the registered bootstrap, vectorised | manipulation: the exact bootstrap distribution (a binomial count of differing frames, a binomial split of the rest). Hand count: a second Monte Carlo, another generator and seed | each printed end inside a band around the same quantile; see below |
+| `binary_interval_probability` | one trinomial in log-gamma floats; integer binomial weights | nested binomials in scipy with the failing resamples found by an integer inequality; exact fractions by a recurrence | within half a unit of the sixth place of the exact value |
+| `r2_g2_power` | exact integers | scipy's hypergeometric and binomial distributions, in floats | within half a unit of the last printed place and 1e-9; integers equal |
+
+**What the interval check can and cannot see.** The registered interval is a Monte Carlo
+quantile; no other route gives its digits. The second derivation holds each end to a band: the
+quantile level give or take five standard errors of the share of the registered resamples that
+fall below a quantile. The file prints the widest band per task (`widest_band`) and the
+furthest any printed end lies from the second route's own quantile. An end that is wrong by
+less than the band passes. For that reason the command also runs the registered function
+itself, `vernier.estimation.agreement_ci._percentile_ci_from_pairs`, on every table and
+compares its ends with the printed digits (`registered_function_on_every_table`). That is the
+definition applied again, not a second route: it shows the vectorised interval of
+`scripts/r2_power.py` prints the registered function's digits on every table, where its test
+checked two, and it would share an error of that function. It takes minutes, so
+`make check-r2-power-rederive` carries its counts forward only while the three files it
+depends on have the SHA-256 digests recorded with it, and fails otherwise.
+
+**Sentences that turn on the resampling.** For each hypothetical table the second derivation
+asks whether its whole band lies on one side of 0.70. Where it does, the sentence is confirmed
+by the second route alone. Where the bar is inside the band, another seed could have given the
+other sentence, and the row is counted under `sentences_that_turn_on_the_resampling`. This is
+the measured form of the caution above that a band's edge is good to about a frame; it changes
+no row of the first record.
+
+**What it is not.** One program checked by another, both written by programs. No person has
+checked either. It does not show that the models of how a second rater differs, the allocations
+or the grid of rates are the right ones; they are the first record's and are checked as given.
+It reads no second-rater label (none exists), no judge output and no result file, writes no
+label and no verdict, and decides nothing. `tests/test_r2_power_rederive.py` checks each route
+against an outright enumeration on a small case, and changes values of a copy of the first
+record, one in each kind of place, to show each is reported where it was changed.
 
 ## The dry run
 
