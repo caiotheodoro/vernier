@@ -7,6 +7,7 @@ import copy
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -20,19 +21,19 @@ import paper_release_candidate as prc  # noqa: E402
 
 
 @pytest.fixture(scope="module")
-def built() -> dict:
+def built() -> dict[str, Any]:
     if prc.status_block(_REPO) is None:
         pytest.skip("the candidate commit is not in this clone")
     return rec.build(_REPO)
 
 
-def test_the_committed_files_are_what_the_records_give_and_nothing_disagrees(built: dict) -> None:
+def test_the_committed_files_are_what_the_records_give_and_nothing_disagrees(built: dict[str, Any]) -> None:
     assert rec.check(_REPO)["problems"] == []
     assert json.loads((_REPO / rec.RECORD).read_text()) == built
     assert (_REPO / rec.RENDERED).read_text() == rec.render(built)
 
 
-def test_the_two_kinds_of_reader_are_separate_lists_and_no_person_is_counted(built: dict) -> None:
+def test_the_two_kinds_of_reader_are_separate_lists_and_no_person_is_counted(built: dict[str, Any]) -> None:
     ledger = json.loads((_REPO / cov.LEDGER).read_text())
     assert built["attestations_by_a_person_in_the_ledger"] == len(ledger["reads_by_a_person"])
     for key in ("reads_of_the_candidate_records_pages", "reads_of_the_pages_of_the_measured_paper"):
@@ -50,7 +51,7 @@ def test_the_two_kinds_of_reader_are_separate_lists_and_no_person_is_counted(bui
         assert "no person has read any page" in built["if_the_record_were_rebuilt_now"]["person_side"]
 
 
-def test_a_programs_read_of_every_page_takes_nothing_off_the_persons_side(built: dict) -> None:
+def test_a_programs_read_of_every_page_takes_nothing_off_the_persons_side(built: dict[str, Any]) -> None:
     r = built["if_the_record_were_rebuilt_now"]
     if "pages" not in r:
         pytest.skip("the page account is of an earlier paper")
@@ -61,7 +62,7 @@ def test_a_programs_read_of_every_page_takes_nothing_off_the_persons_side(built:
     assert built["reads_of_the_pages_of_the_measured_paper"]["a_person"]["not_read"] == list(range(1, r["pages"] + 1))
 
 
-def test_the_records_pages_are_counted_from_the_ledger_and_agree_with_the_coverage_file(built: dict) -> None:
+def test_the_records_pages_are_counted_from_the_ledger_and_agree_with_the_coverage_file(built: dict[str, Any]) -> None:
     s = json.loads((_REPO / cov.RECORD).read_text())["summary"]
     side = built["reads_of_the_candidate_records_pages"]
     assert len(side["a_program"]["read"]) == s["pages_read_at_reading_size_by_a_program"]
@@ -69,7 +70,7 @@ def test_the_records_pages_are_counted_from_the_ledger_and_agree_with_the_covera
     assert side["pages"] == s["pages"] == built["candidate_record"]["pages"]
 
 
-def test_a_stale_record_is_called_stale_and_is_not_a_disagreement(built: dict) -> None:
+def test_a_stale_record_is_called_stale_and_is_not_a_disagreement(built: dict[str, Any]) -> None:
     changed = prc.changed_since(_REPO, built["candidate_record"]["commit"])
     assert built["candidate_record"]["state"] == (rec.STALE if changed else rec.CURRENT)
     assert built["candidate_record"]["paper_files_changed_since"] == (changed or [])
@@ -79,11 +80,11 @@ def test_a_stale_record_is_called_stale_and_is_not_a_disagreement(built: dict) -
 
 
 def test_a_coverage_file_that_counts_other_reads_than_the_ledger_gives_is_a_disagreement(
-    built: dict, monkeypatch: pytest.MonkeyPatch
+    built: dict[str, Any], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     real = cov._load
 
-    def tampered(repo: Path, rel: str) -> dict:
+    def tampered(repo: Path, rel: str) -> dict[str, Any]:
         got = copy.deepcopy(real(repo, rel))
         if rel == cov.RECORD:
             got["summary"]["pages_read_at_reading_size_by_a_person"] = 3
@@ -94,10 +95,10 @@ def test_a_coverage_file_that_counts_other_reads_than_the_ledger_gives_is_a_disa
     assert any(cov.RECORD in d for d in out)
 
 
-def test_an_account_that_names_another_candidate_record_is_a_disagreement(built: dict, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_an_account_that_names_another_candidate_record_is_a_disagreement(built: dict[str, Any], monkeypatch: pytest.MonkeyPatch) -> None:
     real = cov._load
 
-    def tampered(repo: Path, rel: str) -> dict:
+    def tampered(repo: Path, rel: str) -> dict[str, Any]:
         got = copy.deepcopy(real(repo, rel))
         if rel == debt.RECORD:
             got["candidate_record"]["commit"] = "0" * 40
