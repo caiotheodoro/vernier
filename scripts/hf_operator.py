@@ -9,6 +9,7 @@ the upload makes public, what state a failure leaves, or how to put the Hub back
     python3 scripts/hf_operator.py --snapshot DIR           # NETWORK, read-only: the Hub's files as the plan saw them
     python3 scripts/hf_operator.py --verify-snapshot DIR    # offline: DIR holds those bytes
     python3 scripts/hf_operator.py --dry-run-rollback DIR   # offline: the commits that would undo the publish
+    python3 scripts/hf_operator.py --rehearse-failures      # offline: each place the upload can stop, and what then
     HF_TOKEN=... python3 scripts/hf_operator.py --rollback DIR --expect-record-sha256 HEX   # UPLOADS
 
 The sheet is a function of the committed plan and is not committed: it has the plan's digests
@@ -26,6 +27,15 @@ new Hub state and can no longer vouch for the old one.
 takes the Hub to be what the plan would leave and computes the commits that restore the
 snapshot; they must be the plan's commits inverted. A real rollback observes the Hub instead.
 It refuses to restore a manipulation ECE (D097 retracted it) unless told to in so many words.
+
+`--rehearse-failures` (D208) needs neither the package nor the snapshot. The upload's commits
+are not one transaction, so it can stop after any of them. For each such stop the rehearsal
+derives, from the committed plan's listings alone, what the Hub would then serve, the commits
+that would put it back, and whether a repeat of the upload would be let through. It checks
+that the undo is exactly the accepted commits inverted and that a repeat is refused.
+
+`--snapshot` does not replace a snapshot of other revisions (D208): after an upload that
+stopped part way the old snapshot is the only local copy of what the Hub served before it.
 
 Nothing here runs in `make validate` or in CI. Without `--rollback` nothing is written to the
 Hub: `--snapshot` makes anonymous GETs and the other modes make no request.
@@ -469,6 +479,146 @@ def rollback(
     return report, errors
 
 
+# --- a snapshot is not replaced by one of another Hub state (D208) --------------------------
+
+
+def snapshot_overwrite_errors(plan: dict[str, Any], out: Path) -> list[str]:
+    """Offline. May `--snapshot` write to `out`? Yes when it is absent or empty, or holds a
+    snapshot of the very revisions this plan observed (a retake of the same state). A snapshot
+    of other revisions is what a rollback of an earlier upload needs, and a directory that is
+    not a snapshot is somebody's files: neither is removed."""
+    if not out.exists() or (out.is_dir() and not any(out.iterdir())):
+        return []
+    if not (out / RECORD).is_file():
+        return [f"{_shown(out)} exists and is not a snapshot (no {RECORD}); it was left as it is"]
+    try:
+        held = json.loads((out / RECORD).read_text())["targets"]
+        other = sorted(n for n, e in plan["targets"].items() if held.get(n, {}).get("revision") != e["hub_revision"])
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return [f"{_shown(out)}/{RECORD} cannot be read; the directory was left as it is"]
+    if other:
+        return [
+            f"{_shown(out)} holds a snapshot of other revisions than the committed plan observed ({', '.join(other)})."
+            " It may be the only local copy of what the Hub served before an upload, and was left as it is:"
+            " give --snapshot another directory, or move this one aside"
+        ]
+    return []
+
+
+# --- where an upload can stop, and what each stop leaves (D208) -----------------------------
+
+CREATED = "<the commit step 4 created>"
+
+
+def _same_file(a: dict[str, Any], b: dict[str, Any]) -> bool:
+    """Two listings name one file. A Hub listing gives a git blob id or an LFS SHA-256, never
+    both, so a missing value on both sides is not agreement (`hf_publish.diff` compares a
+    staged file, which has both, with a listing; this compares any two)."""
+    if a["size"] != b["size"]:
+        return False
+    return any(a[k] is not None and a[k] == b[k] for k in ("sha256", "git_oid"))
+
+
+def plan_after(plan: dict[str, Any], accepted: list[str]) -> dict[str, Any]:
+    """The plan a retake would write once the Hub has accepted the commits to `accepted` and
+    no other: for those repositories the Hub lists what was staged and what is kept, at a
+    revision nobody knows yet; the others are as the plan observed them. A published file is
+    listed here with both of its digests, where the Hub would give one."""
+    after: dict[str, Any] = json.loads(json.dumps(plan))
+    left = remote_after_publish(plan)
+    for name in accepted:
+        entry = after["targets"][name]
+        entry["hub"] = dict(sorted(left[name]["files"].items()))
+        entry["hub_revision"] = CREATED
+        entry["actions"] = hf_publish.diff(entry["staged"], entry["hub"])
+    after["commits"] = hf_publish.commit_requests(after)
+    return after
+
+
+def undo_from_listing(before: dict[str, Any], now: dict[str, Any]) -> dict[str, list[str]]:
+    """What a rollback writes back and deletes to turn the listing `now` into `before`.
+    Files the Hub manages are left alone, as in `rollback_requests`."""
+    before = {p: m for p, m in before.items() if p not in hf_publish.KEPT_REMOTE}
+    now = {p: m for p, m in now.items() if p not in hf_publish.KEPT_REMOTE}
+    return {
+        "written_back": sorted(p for p, m in before.items() if p not in now or not _same_file(m, now[p])),
+        "deleted": sorted(p for p in now if p not in before),
+    }
+
+
+def failure_states(plan: dict[str, Any]) -> tuple[list[dict[str, Any]], list[str]]:
+    """Offline, from the plan alone. One state per place the upload can stop: before its first
+    commit, after each commit the Hub accepted while it refused the next, and after the last.
+
+    Per state: which repositories are published, which commit was refused, which were never
+    sent; the commits a rollback to the plan's Hub listing would send; whether that rollback
+    writes back a file that can state the retracted figure; and what a repeat of the upload
+    with the same package would meet. The errors are the properties that must hold: the undo
+    is the accepted commits inverted and touches no other repository, and a repeat after a
+    partial upload is refused by `hf_publish.hub_continuity_errors`."""
+    states: list[dict[str, Any]] = []
+    errors: list[str] = []
+    commits = plan["commits"]
+    for k in range(len(commits) + 1):
+        accepted = [c["target"] for c in commits[:k]]
+        after = plan_after(plan, accepted)
+        undo = []
+        for name, entry in plan["targets"].items():
+            actions = undo_from_listing(entry["hub"], after["targets"][name]["hub"])
+            if actions["written_back"] or actions["deleted"]:
+                path = MANIPULATION_BLOCKS.get(name, (None, ()))[0]
+                undo.append({"target": name, "repo_id": entry["repo_id"], **actions,
+                             "writes_back_a_file_that_can_state_the_retracted_figure": path if path in actions["written_back"] else None})  # fmt: skip
+        for item in undo:
+            planned = plan["targets"][item["target"]]["actions"]
+            if item["target"] not in accepted:
+                errors.append(f"stop after {k} commit(s): the undo touches {item['target']}, which was not published")
+            elif item["written_back"] != sorted(planned["update"] + planned["delete"]) or item["deleted"] != sorted(planned["add"]):
+                errors.append(f"stop after {k} commit(s): the undo of {item['target']} is not its commit inverted")
+        if sorted(i["target"] for i in undo) != sorted(accepted):
+            errors.append(f"stop after {k} commit(s): the undo does not cover exactly the repositories published")
+        refusal = hf_publish.hub_continuity_errors(plan, after, "the package's plan")
+        if bool(refusal) != bool(accepted):
+            errors.append(f"stop after {k} commit(s): a repeat with the same package is {'refused' if refusal else 'let through'}")
+        states.append(
+            {
+                "commits_accepted": k,
+                "published": accepted,
+                "refused": commits[k]["target"] if k < len(commits) else None,
+                "never_sent": [c["target"] for c in commits[k + 1 :]],
+                "complete": k == len(commits),
+                "undo": undo,
+                "repeat_with_the_same_package": {"refused": bool(refusal), "because": refusal},
+                "a_retaken_plan_would_send": [
+                    {"target": c["target"], "written": len(c["add"]), "deleted": len(c["delete"])} for c in after["commits"]
+                ],
+            }
+        )
+    return states, errors
+
+
+def rehearse_failures(plan: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
+    """`failure_states`, where no connection can be opened, with the attempts counted."""
+    with no_network.refused() as attempts:
+        states, errors = failure_states(plan)
+    errors += [f"the rehearsal reached for the network: {seen}" for seen in attempts.seen]
+    record = {
+        "schema": 1,
+        "plan_built_from_commit": plan["built_from_commit"],
+        "plan_package_digest": plan["package_digest"],
+        "from": "the plan's listings; no package, no snapshot, no request",
+        "requests_made": attempts.count,
+        "states": states,
+    }
+    return record, errors
+
+
+def _state_words(state: dict[str, Any]) -> str:
+    if state["complete"]:
+        return "every commit accepted" if state["published"] else "nothing to send"
+    return f"{', '.join(state['published']) or 'nothing'} published; the commit to {state['refused']} refused"
+
+
 # --- preflight: every digest link, offline --------------------------------------------------
 
 
@@ -533,6 +683,10 @@ def preflight(package: Path = DEFAULT_PACKAGE, snapshot: Path = DEFAULT_SNAPSHOT
                            f"{_shown(snapshot)} holds the Hub's files at the revisions the plan observed; record sha256 {sha256_file(snapshot / RECORD)}"))  # fmt: skip
     else:
         links.append(_link("snapshot", False, f"{_shown(snapshot)} is absent (`make hf-rollback-snapshot`)"))
+    states, wrong = failure_states(plan)
+    links.append(_link("failure_states", not wrong, "; ".join(wrong[:3]) or
+                       f"at each of the {len(states)} place(s) the upload can stop, the undo is the accepted commits inverted"
+                       " and a repeat after a partial upload is refused"))  # fmt: skip
     reports = sorted(DRY_RUN_REPORTS.glob("upload-*.json")) if DRY_RUN_REPORTS.is_dir() else []
     same = [p.name for p in reports if json.loads(p.read_text()).get("package_digest") == digest]
     links.append(_link("committed_dry_runs", None,
@@ -644,10 +798,36 @@ def sheet(plan: dict[str, Any]) -> str:
         "    HF_TOKEN=... make hf-publish-package",
         "",
         "- It repeats step 1, observes the Hub again, and sends one commit per repository, in the order of step 1.",
-        "- Each commit names the revision just observed as its parent. If a repository moved since, the Hub refuses that commit.",
-        "- The commits are not one transaction. If one is refused after another was accepted, the accepted one stays",
-        "  published. Run `make hf-plan`: it lists what is still to change. Then either repeat this step or go to step 6.",
+        "- It sends nothing, and leaves the plan as it is, unless each head it observes is the revision in the table of step 2,",
+        "  each listing is the plan's, and the commits it would send are the ones of step 1. A head that moved since the plan",
+        "  was taken ends it with `refusing to upload: this is not the upload the plan describes`.",
+        "- Each commit names the revision just observed as its parent. If a repository moves between that observation and",
+        "  the commit, the Hub refuses the commit.",
         "- It ends by observing the Hub again and rewriting `docs/HF-PUBLISH-PLAN.{json,md}`; it fails if anything is left to change.",
+        "",
+        "### If step 4 stops part way",
+        "",
+        "The commits are not one transaction. These are the places it can stop (`make hf-failure-rehearsal` derives them):",
+        "",
+        "| Stopped with | Undo (step 6) sends | A repeat of step 4 as it is |",
+        "|---|---|---|",
+    ]
+    for state in failure_states(plan)[0]:
+        undo = "; ".join(f"{u['target']}: {_n(u['written_back'])} written back, {_n(u['deleted'])} deleted" for u in state["undo"]) or "nothing"
+        if state["complete"]:
+            repeat = "nothing left to send; go to step 5"
+        elif state["published"]:
+            repeat = "refused: " + ", ".join(state["published"]) + " moved; retake the plan first"
+        else:
+            repeat = "allowed: the Hub is as the plan observed it"
+        lines.append(f"| {_state_words(state)} | {undo} | {repeat} |")
+    lines += [
+        "",
+        "After a partial stop, either undo (step 6, with the snapshot and the digest of step 2), or go on: `make hf-plan`,",
+        "commit the plan, `make hf-plan-continuity`, commit, then this sheet again from step 1. Going on, do not retake the",
+        "snapshot into `.hub-rollback/`: it is the only local copy of what the Hub served before the first commit, and",
+        "`make hf-rollback-snapshot` refuses to replace it. Take the second one elsewhere",
+        "(`python3 scripts/hf_operator.py --snapshot DIR`) and give the preflight `--snapshot-dir DIR`.",
         "",
         "## 5. Record it",
         "",
@@ -684,6 +864,26 @@ def sheet(plan: dict[str, Any]) -> str:
     if seen["retracted_figure"]["hub_space_serves_a_manipulation_ece"] and after["space"]["revision"] is None:
         lines.append("  It applies to the Space here: prefer fixing forward (correct the tree, retake the plan, publish again).")
     lines += ["- Afterwards run `make hf-plan` and commit it, so the plan says what the Hub serves.", ""]
+    lines += [
+        "## Checklist",
+        "",
+        "Tick each line only on seeing the text quoted in it. Stop at the first that cannot be ticked.",
+        "",
+        "- [ ] `git status --porcelain` prints nothing, and `git rev-parse HEAD` is the commit to be published.",
+        "- [ ] Step 1 ended `hf-ready: hf/package/ is the committed plan's bytes`.",
+        f"- [ ] Step 1 printed the package digest `{plan['package_digest']}`.",
+        f"- [ ] Step 1's dry run printed `requests made: 0` and {_n(plan['commits'])} commit(s), with the parents listed under step 1.",
+        "- [ ] Step 2 ended `ok; record sha256 ...`, and that SHA-256 is written down outside this checkout.",
+        "- [ ] `make hf-rollback-dry-run` ended `ok; requests made: 0`, and its notes on the retracted figure were read.",
+        "- [ ] `make hf-failure-rehearsal` ended `ok; requests made: 0`.",
+        "- [ ] Step 3 ended `READY FOR THE OWNER`.",
+        "- [ ] \"What step 4 makes public\" above was read, file list by file list.",
+        "- [ ] No credential was in the environment for any line above (step 3 prints `no Hub credential is in this environment`).",
+        "- [ ] Step 4 ran with the credential and ended without `refusing to upload` and without `the Hub still differs`.",
+        "- [ ] Step 5's plan says `Uploaded by the run that wrote this file: yes`, and it is committed.",
+        "- [ ] The credential is out of the environment again (`unset` it, or close the shell).",
+        "",
+    ]
     return "\n".join(lines)
 
 
@@ -703,11 +903,12 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument("--snapshot", type=Path, metavar="DIR", help="NETWORK, read-only: write the Hub's files as the plan saw them to DIR")
     mode.add_argument("--verify-snapshot", type=Path, metavar="DIR", help="offline: DIR holds those bytes")
     mode.add_argument("--dry-run-rollback", type=Path, metavar="DIR", help="offline, no credential: the commits that would undo the publish; nothing is sent")
+    mode.add_argument("--rehearse-failures", action="store_true", help="offline, no credential: each place the upload can stop, the undo from there, and whether a repeat is refused; nothing is sent")
     mode.add_argument("--rollback", type=Path, metavar="DIR", help="UPLOADS (needs HF_TOKEN): restore DIR's files on the Hub")
     parser.add_argument("--out", type=Path, metavar="FILE", help="with --sheet: write it to FILE instead of printing it")
     parser.add_argument("--package", type=Path, default=DEFAULT_PACKAGE, metavar="DIR", help="with --preflight: the package (default hf/package)")
     parser.add_argument("--snapshot-dir", type=Path, default=DEFAULT_SNAPSHOT, metavar="DIR", help="with --preflight: the snapshot (default .hub-rollback)")
-    parser.add_argument("--report", type=Path, metavar="FILE", help="with --snapshot, --preflight or --dry-run-rollback: also write the record")
+    parser.add_argument("--report", type=Path, metavar="FILE", help="with --snapshot, --preflight, --dry-run-rollback or --rehearse-failures: also write the record")
     parser.add_argument("--expect-record-sha256", metavar="HEX", help=f"with --rollback: the SHA-256 of DIR/{RECORD}, as printed when it was taken")
     parser.add_argument("--target", action="append", choices=[t.name for t in hf_publish.TARGETS], help="with --rollback: only this repository (repeatable)")
     parser.add_argument(RESTORE_FLAG, action="store_true", help="with --rollback: allow putting D097's retracted figure back on a head")
@@ -734,7 +935,32 @@ def main(argv: list[str] | None = None) -> int:
             print(f"hf-operator preflight: {mark} {entry['link']}: {entry['detail']}")
         print(f"hf-operator preflight: {result['standing']} (plan built from {result['plan_built_from_commit'][:12]}; the Hub was not asked)")
         return 2 if result["failing"] else 0
+    if args.rehearse_failures:
+        rehearsal, errors = rehearse_failures(_committed_plan())
+        rehearsal = {"observed_at": hf_publish._now(), "errors": errors, "credential_present": hf_publish._credential() is not None, **rehearsal}
+        write_report(rehearsal)
+        for error in errors:
+            print(f"hf-operator: {error}", file=sys.stderr)
+        for state in rehearsal["states"]:
+            undo = "; ".join(f"{u['target']} {len(u['written_back'])} written back, {len(u['deleted'])} deleted" for u in state["undo"]) or "nothing"
+            repeat = "a repeat with the same package is " + ("refused" if state["repeat_with_the_same_package"]["refused"] else "not refused")
+            print(f"hf-operator failure rehearsal: {_state_words(state)}: undo sends {undo}; {'nothing is left to send' if state['complete'] else repeat}")
+            for item in state["undo"]:
+                if item["writes_back_a_file_that_can_state_the_retracted_figure"]:
+                    print(
+                        f"hf-operator failure rehearsal: note: that undo writes back {item['target']}"
+                        f" {item['writes_back_a_file_that_can_state_the_retracted_figure']}, which can state the figure D097 retracted;"
+                        " `make hf-rollback-dry-run` reads the snapshot's copy"
+                    )
+        print(f"hf-operator failure rehearsal: {'FAIL' if errors else 'ok'}; requests made: {rehearsal['requests_made']} (nothing sent; the Hub was not asked)")
+        return 1 if errors else 0
     if args.snapshot:
+        blocked = snapshot_overwrite_errors(_committed_plan(), args.snapshot)
+        if blocked:
+            for error in blocked:
+                print(f"hf-operator: {error}", file=sys.stderr)
+            print("hf-operator snapshot: nothing was fetched or written", file=sys.stderr)
+            return 2
         record, errors = take_snapshot(_committed_plan(), args.snapshot)
         write_report(record)
         for error in errors:

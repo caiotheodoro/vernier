@@ -942,6 +942,38 @@ def upload(plan: dict[str, Any], trees: dict[str, Tree], api: Any, operations: A
     return done
 
 
+def _commits_sent(plan: dict[str, Any]) -> list[dict[str, Any]]:
+    """A plan's commits without their message, which names the commit the plan was built from."""
+    return [{k: v for k, v in commit.items() if k != "commit_message"} for commit in plan.get("commits", [])]
+
+
+def hub_continuity_errors(reference: dict[str, Any], fresh: dict[str, Any], what: str) -> list[str]:
+    """Is the upload about to send what `reference` lists, to the Hub `reference` observed?
+
+    An upload observes the Hub again and plans against what it then sees. Until D208 nothing
+    compared that with the plan the owner had read: a head that moved after the plan was taken
+    was planned around, and commits nobody had seen listed were sent, on top of a state the
+    rollback snapshot does not hold. `reference` is the plan that was read (the package's, or
+    the committed one); `fresh` is the plan just built. Any difference in a head, in a Hub
+    listing, in the staged bytes or in the commits is an error, and the upload stops before
+    its first request."""
+    errors = []
+    for name, entry in sorted(reference["targets"].items()):
+        now = fresh["targets"].get(name, {})
+        if now.get("hub_revision") != entry["hub_revision"]:
+            errors.append(
+                f"{name}: the Hub's head is {str(now.get('hub_revision'))[:12]}; {what} observed"
+                f" {entry['hub_revision'][:12]}"
+            )
+        elif now.get("hub") != entry["hub"]:
+            errors.append(f"{name}: the Hub lists other files at {entry['hub_revision'][:12]} than {what} recorded")
+    if fresh.get("package_digest") != reference.get("package_digest"):
+        errors.append(f"the staged bytes hash to {fresh.get('package_digest')}; {what} names {reference.get('package_digest')}")
+    if not errors and _commits_sent(fresh) != _commits_sent(reference):
+        errors.append(f"the commits this upload would send are not the ones {what} lists")
+    return errors
+
+
 def left_to_change(plan: dict[str, Any]) -> dict[str, int]:
     """Per repository, how many files a publish would still add, update or delete."""
     return {
@@ -1470,6 +1502,19 @@ def main(argv: list[str] | None = None) -> int:
     plan = build_plan(trees)
     left: dict[str, int] = {}
     if args.upload:
+        # D208: send what the plan that was read lists, to the Hub it observed, or nothing.
+        reference, what = (packaged, "the package's plan") if args.from_package else (previous, "the committed plan")
+        moved = hub_continuity_errors(reference, plan, what) if reference is not None else []
+        if moved:
+            for error in moved:
+                print(f"hf-publish: {error}", file=sys.stderr)
+            print(
+                "hf-publish: refusing to upload: this is not the upload the plan describes; nothing was sent and the"
+                " plan was not rewritten. Retake it (`make hf-plan`), commit it, read it, and start the runbook again"
+                " (docs/HF-PUBLISH-RUNBOOK.md)",
+                file=sys.stderr,
+            )
+            return 1
         import huggingface_hub
 
         done = upload(plan, trees, huggingface_hub.HfApi(token=token), huggingface_hub)

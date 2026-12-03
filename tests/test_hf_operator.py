@@ -13,6 +13,7 @@ import re
 import socket
 import subprocess
 import sys
+import types
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -556,3 +557,284 @@ def test_only_the_publish_and_the_rollback_can_write_to_the_hub() -> None:
     for name, guard in (("scripts/hf_publish.py", "if args.upload and token is None:"), ("scripts/hf_operator.py", "if token is None:")):
         source = (_REPO / name).read_text()
         assert source.count("HfApi(token=token)") == 1 and source.index(guard) < source.index("HfApi(token=token)")
+
+
+# --- D208: the upload sends what the plan that was read lists, or nothing ---------------------
+
+
+def test_a_fresh_plan_that_differs_from_the_one_read_in_a_head_a_listing_the_bytes_or_the_commits_is_named(
+    tmp_path: Path,
+) -> None:
+    plan, _ = _world(tmp_path)
+    same = copy.deepcopy(plan)
+    same["observed_at"] = "2000-01-02T00:00:00Z"
+    same["built_from_commit"] = "b" * 40  # a later commit that stages the same bytes
+    same["commits"] = hf_publish.commit_requests(same)
+    assert same["commits"] != plan["commits"]  # the message names the commit
+    assert hf_publish.hub_continuity_errors(plan, same, "the plan") == []
+
+    moved = copy.deepcopy(plan)
+    moved["targets"]["dataset"]["hub_revision"] = "1" * 40
+    assert hf_publish.hub_continuity_errors(plan, moved, "the plan") == [
+        f"dataset: the Hub's head is {'1' * 12}; the plan observed {'d' * 12}"
+    ]
+    relisted = copy.deepcopy(plan)
+    relisted["targets"]["space"]["hub"]["index.html"]["size"] += 1
+    assert hf_publish.hub_continuity_errors(plan, relisted, "the plan") == [
+        f"space: the Hub lists other files at {'f' * 12} than the plan recorded"
+    ]
+    restaged = copy.deepcopy(plan)
+    restaged["package_digest"] = "sha256:0"
+    assert len(hf_publish.hub_continuity_errors(plan, restaged, "the plan")) == 1
+    recommitted = copy.deepcopy(plan)
+    recommitted["commits"][0]["delete"] = []
+    assert hf_publish.hub_continuity_errors(plan, recommitted, "the plan") == [
+        "the commits this upload would send are not the ones the plan lists"
+    ]
+
+
+def _upload_command(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, plan: dict[str, Any], trees: dict[str, hf_publish.Tree], hub: _FakeHub
+) -> tuple[Path, list[dict[str, Any]], list[str]]:
+    """`hf_publish.py --upload --from-package` against a Hub that applies commits: the package
+    is the plan's, the plan the command builds is what that Hub then serves, and the library is
+    a stand-in whose client is the Hub. Returns the package, the plans written, the tokens used."""
+    package = tmp_path / "package"
+    hf_publish.write_package(plan, trees, package)
+    written: list[dict[str, Any]] = []
+    tokens: list[str] = []
+
+    def build_plan(staged: dict[str, hf_publish.Tree]) -> dict[str, Any]:
+        fresh = copy.deepcopy(plan)
+        for name, entry in fresh["targets"].items():
+            entry["hub"], entry["hub_revision"] = hub.listing(name), hub.head[name]
+            entry["actions"] = hf_publish.diff(entry["staged"], entry["hub"])
+        fresh["commits"] = hf_publish.commit_requests(fresh)
+        return fresh
+
+    def client(token: str) -> _FakeHub:
+        tokens.append(token)
+        return hub
+
+    library = types.ModuleType("huggingface_hub")
+    library.HfApi = client  # type: ignore[attr-defined]
+    library.CommitOperationAdd = hf_publish._PlainOperations.CommitOperationAdd  # type: ignore[attr-defined]
+    library.CommitOperationDelete = hf_publish._PlainOperations.CommitOperationDelete  # type: ignore[attr-defined]
+    monkeypatch.setitem(sys.modules, "huggingface_hub", library)
+    monkeypatch.setattr(hf_publish, "verify_package", lambda package: [])
+    monkeypatch.setattr(hf_publish, "package_commit_errors", lambda packaged, work: [])
+    monkeypatch.setattr(hf_publish, "build_plan", build_plan)
+    monkeypatch.setattr(hf_publish, "write_plan", written.append)
+    monkeypatch.setenv("HF_TOKEN", "not-a-credential")
+    return package, written, tokens
+
+
+def test_the_upload_command_sends_nothing_when_a_head_moved_after_the_plan_was_taken(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Before D208 the command planned around the moved head and sent commits nobody had read."""
+    plan, trees = _world(tmp_path)
+    hub = _FakeHub()
+    package, written, tokens = _upload_command(monkeypatch, tmp_path, plan, trees, hub)
+    hub.files["dataset"]["results/other.json"] = b"someone else's"
+    hub.head["dataset"] = "1" * 40
+    served = copy.deepcopy(hub.files)
+    with no_network.refused() as attempts:
+        assert hf_publish.main(["--upload", "--from-package", str(package)]) == 1
+    err = capsys.readouterr().err
+    assert f"dataset: the Hub's head is {'1' * 12}; the package's plan observed {'d' * 12}" in err
+    assert "refusing to upload: this is not the upload the plan describes; nothing was sent" in err
+    # no commit to the repository that moved or to the one that did not, no client, no plan rewritten
+    assert hub.commits == [] and hub.files == served and tokens == [] and written == [] and attempts.count == 0
+
+
+def test_the_upload_command_sends_the_plans_commits_when_the_hub_is_as_the_plan_observed_it(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    plan, trees = _world(tmp_path)
+    hub = _FakeHub()
+    package, written, tokens = _upload_command(monkeypatch, tmp_path, plan, trees, hub)
+    with no_network.refused() as attempts:
+        assert hf_publish.main(["--upload", "--from-package", str(package)]) == 0
+    assert attempts.count == 0 and tokens == ["not-a-credential"]
+    assert [(c["repo_type"], c["parent_commit"]) for c in hub.commits] == [("dataset", "d" * 40), ("space", "f" * 40)]
+    assert len(written) == 1 and written[0]["uploaded"] is True and written[0]["commits"] == []
+    capsys.readouterr()
+    # the same package again: the heads are the upload's own commits now, and it is refused
+    sent = len(hub.commits)
+    assert hf_publish.main(["--upload", "--from-package", str(package)]) == 1
+    assert len(hub.commits) == sent and len(written) == 1 and "refusing to upload" in capsys.readouterr().err
+
+
+def test_the_comparison_comes_before_the_client_in_the_upload_command() -> None:
+    source = (_REPO / "scripts" / "hf_publish.py").read_text()
+    main = source[source.index("def main(") :]
+    guard, client = main.index("hub_continuity_errors(reference, plan, what)"), main.index("HfApi(token=token)")
+    assert guard < client and "return 1" in main[guard:client]
+    # both ways in: the package's plan, or the committed one
+    assert '(packaged, "the package\'s plan") if args.from_package else (previous, "the committed plan")' in main
+
+
+# --- D208: where an upload can stop ----------------------------------------------------------
+
+
+def test_two_listings_that_both_lack_a_digest_are_not_one_file() -> None:
+    lfs = {"size": 2, "sha256": "a" * 64, "git_oid": None}
+    plain = {"size": 2, "sha256": None, "git_oid": "b" * 40}
+    assert hf_operator._same_file(lfs, dict(lfs)) and hf_operator._same_file(plain, dict(plain))
+    assert not hf_operator._same_file(lfs, {**lfs, "sha256": "c" * 64})
+    assert not hf_operator._same_file(plain, {**plain, "git_oid": "c" * 40})  # `sha256` is None on both sides
+    assert not hf_operator._same_file(lfs, plain) and not hf_operator._same_file(plain, {**plain, "size": 3})
+
+
+@pytest.mark.parametrize(("fail_on", "published"), [("dataset", []), ("space", ["dataset"]), (None, ["dataset", "space"])])
+def test_each_stop_the_rehearsal_derives_is_what_a_hub_that_applies_commits_is_left_with(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, fail_on: str | None, published: list[str]
+) -> None:
+    """The rehearsal works from listings. Here the same stop is produced with bytes: the upload
+    runs against a Hub that refuses one commit, and the rollback runs from a snapshot."""
+    plan, trees = _world(tmp_path)
+    with no_network.refused() as attempts:
+        states, errors = hf_operator.failure_states(plan)
+    assert errors == [] and attempts.count == 0
+    assert [s["published"] for s in states] == [[], ["dataset"], ["dataset", "space"]]
+    assert [s["refused"] for s in states] == ["dataset", "space", None] and [s["never_sent"] for s in states] == [["space"], [], []]
+    state = next(s for s in states if s["published"] == published)
+
+    hub, out = _FakeHub(fail_on=fail_on), tmp_path / "rollback"
+    _snapshot(monkeypatch, hub, plan, out)
+    monkeypatch.setattr(hf_publish, "observe_remote", hub.observe_remote)
+    if fail_on is None:
+        hf_publish.upload(plan, trees, hub, hf_publish._PlainOperations)
+    else:
+        with pytest.raises(RuntimeError, match=f"412: {fail_on} refused"):
+            hf_publish.upload(plan, trees, hub, hf_publish._PlainOperations)
+    after = hf_operator.plan_after(plan, published)
+    for name in _STAGED:
+        # the Hub lists a file by one digest and the rehearsal knows both: the same files, path for path
+        served, derived = hub.listing(name), after["targets"][name]["hub"]
+        assert sorted(served) == sorted(derived) and all(hf_operator._same_file(served[p], derived[p]) for p in served)
+    # what a retake would then list is what the state says, and a repeat is refused once anything is published
+    assert state["a_retaken_plan_would_send"] == [
+        {"target": c["target"], "written": len(c["add"]), "deleted": len(c["delete"])} for c in after["commits"]
+    ]
+    assert [c["target"] for c in after["commits"]] == [n for n in ("dataset", "space") if n not in published]
+    assert state["repeat_with_the_same_package"]["refused"] is bool(published)
+
+    hub.fail_on = None
+    sent = len(hub.commits)
+    digest = hf_operator.sha256_file(out / hf_operator.RECORD)
+    report, errors = hf_operator.rollback(out, digest, ["dataset", "model", "space"], True, hub, hf_publish._PlainOperations)
+    assert errors == [] and report["rolled_back"] == published and hub.files == _BEFORE
+    undone = [
+        {
+            "target": c["repo_type"],
+            "written_back": sorted(op.path_in_repo for op in c["operations"] if hasattr(op, "path_or_fileobj")),
+            "deleted": sorted(op.path_in_repo for op in c["operations"] if not hasattr(op, "path_or_fileobj")),
+        }
+        for c in hub.commits[sent:]
+    ]
+    assert undone == [{k: u[k] for k in ("target", "written_back", "deleted")} for u in state["undo"]]
+    flagged = {u["target"]: u["writes_back_a_file_that_can_state_the_retracted_figure"] for u in state["undo"]}
+    assert flagged == {name: {"dataset": None, "space": "data/stats.json"}[name] for name in published}
+
+
+def test_the_rehearsal_fails_when_a_repeat_would_be_let_through_or_an_undo_is_not_the_inverse(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    plan, _ = _world(tmp_path)
+    assert hf_operator.rehearse_failures(plan)[1] == []
+    with monkeypatch.context() as patch:
+        patch.setattr(hf_publish, "hub_continuity_errors", lambda reference, fresh, what: [])
+        errors = hf_operator.failure_states(plan)[1]
+    assert errors == [f"stop after {k} commit(s): a repeat with the same package is let through" for k in (1, 2)]
+    with monkeypatch.context() as patch:  # an undo that forgot to delete what the publish added
+        patch.setattr(hf_operator, "undo_from_listing", lambda before, now: {"written_back": sorted(set(before) - set(now)), "deleted": []})
+        errors = hf_operator.failure_states(plan)[1]
+    assert "stop after 1 commit(s): the undo of dataset is not its commit inverted" in errors
+    with monkeypatch.context() as patch:  # a rehearsal that reached for the network says so
+        def reaching(plan: dict[str, Any]) -> tuple[list[dict[str, Any]], list[str]]:
+            with pytest.raises(no_network.NetworkRefused):
+                socket.create_connection(("hub.invalid", 443))
+            return [], []
+
+        patch.setattr(hf_operator, "failure_states", reaching)
+        record, errors = hf_operator.rehearse_failures(plan)
+    assert record["requests_made"] == 1 and len(errors) == 1 and "reached for the network" in errors[0]
+
+
+def test_the_committed_plans_rehearsal_holds_and_its_sheet_carries_the_stops_and_the_checklist(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.delenv("HF_TOKEN", raising=False)
+    monkeypatch.delenv("HUGGING_FACE_HUB_TOKEN", raising=False)
+    plan = json.loads(hf_publish.PLAN_PATH.read_text())
+    before = hf_publish.PLAN_PATH.read_bytes()
+    report = tmp_path / "rehearsal.json"
+    assert hf_operator.main(["--rehearse-failures", "--report", str(report)]) == 0
+    assert capsys.readouterr().out.rstrip().endswith("ok; requests made: 0 (nothing sent; the Hub was not asked)")
+    record = json.loads(report.read_text())
+    assert record["errors"] == [] and record["requests_made"] == 0 and record["credential_present"] is False
+    assert record["plan_package_digest"] == plan["package_digest"] and len(record["states"]) == len(plan["commits"]) + 1
+    assert hf_publish.PLAN_PATH.read_bytes() == before
+    last = record["states"][-1]
+    assert last["complete"] and last["published"] == [c["target"] for c in plan["commits"]] and last["a_retaken_plan_would_send"] == []
+    for undo in last["undo"]:
+        actions = plan["targets"][undo["target"]]["actions"]
+        assert undo["written_back"] == sorted(actions["update"] + actions["delete"]) and undo["deleted"] == sorted(actions["add"])
+
+    text = hf_operator.sheet(plan)
+    rows = [line for line in text.splitlines() if line.startswith("| ") and ("refused |" in line or "accepted |" in line or "to send |" in line)]
+    assert len(rows) == len(record["states"])
+    boxes = [line for line in text.splitlines() if line.startswith("- [ ] ")]
+    assert len(boxes) >= 10 and not any("HF_TOKEN" in line for line in boxes)
+    assert f"- [ ] Step 1 printed the package digest `{plan['package_digest']}`." in boxes
+    # each line the checklist quotes is a line a command of this repository prints
+    printed = "".join((_REPO / name).read_text() for name in ("Makefile", "scripts/hf_operator.py", "scripts/hf_publish.py"))
+    for quoted in (
+        "hf-ready: hf/package/ is the committed plan's bytes", "requests made: ", "; record sha256 ", "READY FOR THE OWNER",
+        "no Hub credential is in this environment", "refusing to upload", "the Hub still differs", "Uploaded by the run that wrote this file",
+    ):  # fmt: skip
+        assert quoted in printed and quoted.split(":")[0].strip("; ") in "\n".join(boxes), quoted
+
+
+# --- D208: a snapshot of another Hub state is not replaced ------------------------------------
+
+
+def test_a_snapshot_of_other_revisions_is_not_replaced_and_nothing_is_fetched(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    plan, _ = _world(tmp_path)
+    hub, out = _FakeHub(), tmp_path / "rollback"
+    assert hf_operator.snapshot_overwrite_errors(plan, out) == []
+    out.mkdir()
+    assert hf_operator.snapshot_overwrite_errors(plan, out) == []
+    _snapshot(monkeypatch, hub, plan, out)
+    assert hf_operator.snapshot_overwrite_errors(plan, out) == []  # the same Hub state: a retake
+
+    # the upload stopped after the dataset; the retaken plan observes the dataset's new head
+    later = hf_operator.plan_after(plan, ["dataset"])
+    later["targets"]["dataset"]["hub_revision"] = "9" * 40
+    errors = hf_operator.snapshot_overwrite_errors(later, out)
+    assert len(errors) == 1 and "other revisions than the committed plan observed (dataset)" in errors[0]
+    held = {p.relative_to(out).as_posix(): p.read_bytes() for p in out.rglob("*") if p.is_file()}
+    monkeypatch.setattr(hf_operator, "_committed_plan", lambda: later)
+    monkeypatch.setattr(hf_operator, "_get_bytes", lambda url, timeout=0: pytest.fail("a file was fetched"))
+    monkeypatch.setattr(hf_operator, "take_snapshot", lambda plan, out: pytest.fail("a snapshot was taken"))
+    assert hf_operator.main(["--snapshot", str(out)]) == 2
+    assert "nothing was fetched or written" in capsys.readouterr().err
+    assert {p.relative_to(out).as_posix(): p.read_bytes() for p in out.rglob("*") if p.is_file()} == held
+
+    stray = tmp_path / "notes"
+    stray.mkdir()
+    (stray / "mine.txt").write_text("keep")
+    assert hf_operator.main(["--snapshot", str(stray)]) == 2 and (stray / "mine.txt").read_text() == "keep"
+    (out / hf_operator.RECORD).write_text("not json")
+    assert hf_operator.main(["--snapshot", str(out)]) == 2
+
+
+def test_the_rehearsal_has_a_make_target_that_reaches_no_upload_and_the_runbook_names_it() -> None:
+    recipe = subprocess.run(["make", "-n", "hf-failure-rehearsal"], cwd=_REPO, capture_output=True, text=True, check=True).stdout
+    assert "hf_operator.py --rehearse-failures" in recipe and "--upload" not in recipe and "HF_TOKEN" not in recipe and "--rollback" not in recipe
+    text = _RUNBOOK.read_text()
+    assert "make hf-failure-rehearsal" in text and "refusing to upload" in text and "--snapshot-dir" in text
