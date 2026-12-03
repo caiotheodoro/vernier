@@ -124,7 +124,7 @@ current.
   bytes; `make distil DISTIL_ARGS=` reads every primary label and writes different
   abstention-cascade fields. Nothing cites that second run and it was not committed.
   `scripts/h6_a8_audit.py` checks the committed record without retraining.
-- **The H6 diagnostics are audited (D202).** `scripts/h6_posthoc_audit.py` writes an `audit`
+- **The H6 diagnostics are audited (D207).** `scripts/h6_posthoc_audit.py` writes an `audit`
   block into `data/h6_negative_diagnostics.json` and `data/h6_all_labels_posthoc.json`
   (leakage, selection, calibration, wording); both documents render it. The registered
   record and verdict are untouched, and the audit proposes no replacement rule.

@@ -466,7 +466,7 @@
     "caveat": "The redraws reuse the same 153 frames, so they are not independent replications; they say how much the outcome depends on the split, not how a new gold set would behave."
   },
   "audit": {
-    "decision": "D202",
+    "decision": "D207",
     "status": "post_hoc",
     "what": "An audit of the figures in this file for leakage, selection, calibration and wording. It adds no test of the hypothesis and changes no figure outside this key.",
     "leakage": {

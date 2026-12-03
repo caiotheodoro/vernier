@@ -3,7 +3,7 @@
 `scripts/h6_negative_diagnostics.py` (D104) and `scripts/h6_all_labels_posthoc.py` (D114) say
 why H6 failed and what the same rule gives on every label. This module asks four things of
 those two artifacts and writes the answers into them, under the key `audit`
-(`docs/DECISIONS.md` D202):
+(`docs/DECISIONS.md` D207):
 
 - **Leakage.** Do the probe's training frames, the fidelity holdout and the human gold share
   a frame, or a near copy of one?
@@ -43,7 +43,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 from vernier.distil.cascade import _wilson_lower_bound  # noqa: E402
 
-DECISION = "D202"
+DECISION = "D207"
 _SEED = 777
 _AUROC_BOOTSTRAP_B = 2_000
 _NEAR_DUPLICATE_COSINES = (0.9, 0.95, 0.99)

@@ -1,4 +1,4 @@
-"""The audit of the H6 diagnostics (docs/DECISIONS.md D202): its arithmetic, derived a second
+"""The audit of the H6 diagnostics (docs/DECISIONS.md D207): its arithmetic, derived a second
 way, and the wording it holds the two generated documents to."""
 
 from __future__ import annotations

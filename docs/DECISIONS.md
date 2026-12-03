@@ -6332,7 +6332,7 @@ Written on `hillclimb/w12/vernier-paper-limitations-deviation-disclosure`, cut f
 
 **Reversal.** Each merge is one merge commit and reverts alone, in reverse order; a reverted branch's renumbered entry goes with it and the later numbers stay. Reverting D200's merge requires restoring D195's item with its two tests, or the Limitations again lack what N3 named. Any revert that adds or removes a `docs/` JSON requires the fuzz reports and the survivors report to be retaken, and any revert after the close makes every record of the close stale.
 
-## D202 — The H6 diagnostics audited for leakage, selection, calibration and wording: the registered rule's scan is above its stated level and was still not passed; "reachable" in the all-label run does not survive an exact bound; three generated sentences corrected (2026-12-03 UTC, post hoc)
+## D207 — The H6 diagnostics audited for leakage, selection, calibration and wording: the registered rule's scan is above its stated level and was still not passed; "reachable" in the all-label run does not survive an exact bound; three generated sentences corrected (2026-12-03 UTC, post hoc)
 
 **What was asked.** D104's diagnostics and D114's all-label run explain a negative result. An explanation of a negative result can leak, select or overstate as easily as a positive one, and neither file had been read for that.
 

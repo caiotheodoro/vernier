@@ -3178,7 +3178,7 @@
     "caveat": "The redraws reuse the same 93 frames, so they are not independent replications; they say how much the verdict depended on the split, not how a new gold set would behave."
   },
   "audit": {
-    "decision": "D202",
+    "decision": "D207",
     "status": "post_hoc",
     "what": "An audit of the sections above for selection, calibration and wording. It adds no test of the hypothesis and changes no figure above. The leakage audit covers all 153 labels and is in data/h6_all_labels_posthoc.json.",
     "selection": {

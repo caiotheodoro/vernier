@@ -519,7 +519,7 @@ def build(
             floor=floor,
             target_coverage=target_coverage,
         ),
-        # docs/DECISIONS.md D202: the figures above, audited. Counts and probabilities only.
+        # docs/DECISIONS.md D207: the figures above, audited. Counts and probabilities only.
         "audit": {
             "decision": audit.DECISION,
             "status": "post_hoc",

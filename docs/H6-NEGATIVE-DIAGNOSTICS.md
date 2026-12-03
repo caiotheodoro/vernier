@@ -90,7 +90,7 @@ The constant answer is the majority class of the 600 training labels (class 2), 
 
 ## 8. Audit: what scanning every prefix does to the bound
 
-Added by `docs/DECISIONS.md` D202, after sections 1 to 7 were published. Post hoc, like the rest; it re-reads those sections and tests nothing new.
+Added by `docs/DECISIONS.md` D207, after sections 1 to 7 were published. Post hoc, like the rest; it re-reads those sections and tests nothing new.
 
 The cascade's rule keeps the longest prefix whose Wilson bound clears the floor, so it reads a bound once per frame. The table gives the probability that it finds the floor reachable when it should not: every answer right with the same probability, at or below the floor, on a calibration set of the size shown. The stated level is 5.0%. No data enters this table.
 
@@ -129,7 +129,7 @@ The cascade's rule and every curve here read the confidence only through the ord
 
 ## 10. Audit: wording
 
-Sentences this document's generator used to write, and why each was changed (`docs/DECISIONS.md` D202). The figures under them did not change.
+Sentences this document's generator used to write, and why each was changed (`docs/DECISIONS.md` D207). The figures under them did not change.
 
 | | section | was | why it was changed |
 |---|---|---|---|

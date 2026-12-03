@@ -67,7 +67,7 @@ The redraws reuse the same 153 frames, so they are not independent replications;
 
 ## 6. Audit: leakage, selection, calibration, wording
 
-Added by `docs/DECISIONS.md` D202, after sections 1 to 5 were published. Post hoc, like the rest; it re-reads those sections and tests nothing new.
+Added by `docs/DECISIONS.md` D207, after sections 1 to 5 were published. Post hoc, like the rest; it re-reads those sections and tests nothing new.
 
 ### 6.1 Leakage
 
@@ -157,7 +157,7 @@ The cascade's rule and every curve here read the confidence only through the ord
 
 ### 6.4 Wording
 
-Sentences this document's generator used to write, and why each was changed (`docs/DECISIONS.md` D202). The figures under them did not change.
+Sentences this document's generator used to write, and why each was changed (`docs/DECISIONS.md` D207). The figures under them did not change.
 
 | | section | was | why it was changed |
 |---|---|---|---|

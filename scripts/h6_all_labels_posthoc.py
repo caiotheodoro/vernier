@@ -290,7 +290,7 @@ def build(
     )
     curve_kwargs = {"floor": floor, "target_coverage": target_coverage}
 
-    # docs/DECISIONS.md D202: the audit. The probe's own training and holdout frames are the
+    # docs/DECISIONS.md D207: the audit. The probe's own training and holdout frames are the
     # registered run's seeded draw from the stored vendor labels, reproduced from committed files.
     stored = json.loads(_STORED_LABELS_PATH.read_text())
     train_ids, holdout_ids = reproduce_stored_split(
