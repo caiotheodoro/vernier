@@ -230,6 +230,19 @@ def verify_absence(root: Path, record: dict[str, Any]) -> None:
     _require(searched["history_blobs"] >= searched["commit_blobs"], "the absence record searched fewer blobs than its own commit reaches")
 
 
+# The paper's build stamp (D111, `scripts/export_paper_tables.py`). It names the newest commit that
+# changed any path but itself, so it is committed after every other commit, the record's included;
+# and it is a public path, so committing it puts the record behind. No order of the two commits
+# leaves both `make check-paper-stamp` and `--require-absence-of-tree` passing on one head. The
+# note below says when the stamp is the whole of the distance. It relaxes nothing: the record is
+# behind and `--require-absence-of-tree` fails as for any other path.
+PAPER_STAMP = "paper/generated/provenance.tex"
+STAMP_ALONE_NOTE = (
+    f"the one public path changed since the record is {PAPER_STAMP}, the paper's build stamp, which is committed after every "
+    "other commit (D111): the record is behind by the stamp alone, the nearest a stamped head can be to its record"
+)
+
+
 def _changed_since(root: Path, commit: str) -> list[str]:
     return [
         path
@@ -356,6 +369,8 @@ def status(
     if record is not None:
         position = absence_position(root, record)
         notes.extend(_position_notes(record, position))
+        if _changed_since(root, record["commit"]) == [PAPER_STAMP] and not position["untracked_public_files"]:
+            notes.append(STAMP_ALONE_NOTE)
         if private_exists(root):
             notes.append(f"{PRIVATE_DIR} exists here: the absence record is another machine's statement, and this machine can run `make privacy-attest`")
         if state == "UNATTESTED":
