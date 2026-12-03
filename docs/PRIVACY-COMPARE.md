@@ -41,8 +41,11 @@ paths and blobs (section 4, "Where a record stands"). The record is committed al
 the commit it names, and this paragraph names no commit, so that the commit carrying the record
 changes nothing the record's search did not read. Every later commit that touches a public
 path puts the record behind, and every merge does so by the merged side's whole history. It is
-retaken by the same command at the close of an integration, where `make check-privacy-receipt
-FRESH=1` fails until it is; between closes it is left as the dated statement it is. Retaken or
+retaken by the same command at the close of an integration, after the last commit that is not
+the close's and before the paper stamp, where `make check-privacy-receipt FRESH=1` fails until
+it is. The stamp and the run record follow it, so a closed head is behind its record by those
+files alone and is held to `make check-privacy-receipt CLOSE=1` (section 4, "The close order");
+between closes the record is left as the dated statement it is. Retaken or
 not, it is no receipt and satisfies `REQUIRE=1` in no state. A test fails if this paragraph and
 the presence of the file disagree.
 
@@ -240,10 +243,136 @@ integration on a machine without `docs/private/`. With no receipt in the tree it
 there is no valid record placed in this history (a shallow clone included), when the record is
 of schema `/1`, or when the record is behind, and it names the counts. Where a receipt is in the tree the receipt governs and
 nothing is asked of the record. It is not part of `make validate`, and cannot be: the commit
-after the record's own puts the record behind, so the requirement holds only at a close, at
-which the record is retaken and committed alone as the last commit but the snapshots that name
-`HEAD`. What this run of the command searched is this tree and this history; what the record's
+after the record's own puts the record behind, so the requirement holds at one point of a
+close, on the commit that carries the record and before the paper stamp. A closed head is held
+to `CLOSE=1` instead (next subsection). What this run of the command searched is this tree and this history; what the record's
 machine searched stopped at the record's commit.
+
+### The close order: where the record goes, and what a closed head is held to
+
+The tenth verifier's finding N1: at the tenth integrated head `make check-privacy-receipt
+FRESH=1` failed, the handoff's "retakes the record last, or leaves it and says it is behind"
+was said only in the integration's report, and the order of the record among the commits of a
+close had no rule. This subsection is that rule. It moves no evidence about the private text.
+No content comparison has run on any machine, and nothing here simulates one.
+
+**Why no order satisfies `FRESH=1` at a final head.** Three records each name a commit:
+
+- the absence record names the commit its search ran on, and is committed alone on top of it;
+- the paper's build stamp (`paper/generated/provenance.tex`, D111) names the newest commit
+  that changed anything but the stamp, so the commit that carries the record makes the stamp
+  stale, and the commit that retakes the stamp changes a public path the record never read;
+- the run record (`docs/CI-RUNS.json`, `docs/CI-RUNS.md`, and the generated status block of
+  `docs/HANDOFF.md`) is written by `make ci-record-close` after the pushed head's run has
+  ended, and is followed by the stamp again.
+
+A record retaken after the stamp makes the stamp stale; a stamp retaken after the record puts
+the record behind. `make check-ci-record-close` refuses any path but the run record, the
+handoff's block and the stamp's revision line after the head GitHub passed, so a record
+retaken after the close fails that gate too. `FRESH=1` can therefore hold at exactly one
+point: on the commit that carries the record, before the stamp. The tenth integration ran it
+after, and it could not have passed there in any order.
+
+**The order.** At the close of an integration, on a machine without `docs/private/`:
+
+1. Everything that is not the close's: the merges, the decision entries, the rehearsals and
+   the two dated snapshots (`make waiver-chain-run`, every step but the stamp), each committed.
+2. `make privacy-record-absence` on that clean head; commit `docs/PRIVACY-ABSENCE.json` alone.
+   `make check-privacy-receipt FRESH=1` passes here, and only here.
+3. `make paper-tables`; commit the stamp alone. Push.
+4. When the run of that head has ended green: `make ci-record-close` (the run record and the
+   handoff's block in one commit, the stamp in another).
+5. `make check-ci-record-close` and `make check-privacy-receipt CLOSE=1`. Push.
+
+Any commit between steps 2 and 5 that is not one of these sends the order back to step 2.
+`make privacy-close-plan` (offline, writes nothing, searches nothing) says where the record
+stands and which step is next.
+
+**The standing of a record.** `absence_standing` puts a valid record in one of three places,
+from git alone. Each prints `ABSENCE-RECORDED`; none is a receipt's word.
+
+| standing | when | `FRESH=1` | `CLOSE=1` |
+|---|---|---|---|
+| `of-this-tree` | as above: no public path differs, no untracked public file, no blob entered since | passes | passes if the record is committed alone on its commit |
+| `close-residue` | the record is behind, and only by what a close writes (below) | fails, and says the difference is close residue only | passes if this run's gate and search find nothing |
+| `behind` | anything else | fails | fails, with each reason |
+
+A record is behind by **close residue** only when all of these hold:
+
+1. The first commit after the record's commit is the one that carries the record: one parent,
+   the record's commit, and no other file.
+2. No commit after it is a merge. A merge brings in a history the record's search never read,
+   whatever its tree shows, so one whose sides each change only a residue file is refused too.
+3. Every commit after it changes only `docs/CI-RUNS.json`, `docs/CI-RUNS.md`,
+   `docs/HANDOFF.md` and `paper/generated/provenance.tex`; the handoff only inside its
+   generated status block; the stamp only in its revision line. These are the files and the
+   two patterns `make check-ci-record-close` allows, and a test holds the two lists equal. The
+   rule is asked of each commit, not of the two end trees: a file added by one commit and
+   removed by the next shows in no tree and its blob is in the history all the same.
+4. No tracked file differs from `HEAD` and no untracked public file is in the work tree.
+5. The record's schema is this script's and the four hashed scripts are the record's.
+
+**What `CLOSE=1` does about the residue.** The record's machine did not read the residue's
+blobs, and the rule does not pretend it did. `make check-privacy-receipt CLOSE=1`
+(`--require-absence-of-close`) runs, on the tree it is read in, what `record-absence` ran: the
+privacy gate with history required and the canary search over the tree, the release trees and
+every reachable blob. With residue only, a clean gate and a clean search it exits 0 and says
+that the residue was searched by this run. It refuses a record that is behind by more, one not
+committed alone, one of schema `/1`, a shallow clone, and `--no-history`. Where a receipt is in
+the tree the receipt governs and nothing is asked. `FRESH=1` is not relaxed: it still fails on
+residue. Neither is in `make validate`; a worker branch meets neither.
+
+**The tenth integrated head under this rule.** It does not meet it, and a test holds that
+result to the history: between the record's commit and the head lie commits that retake the
+waiver follow-up's rehearsal record, the publish plan and the availability record (the test
+names the files), which no close writes. The record was taken before step 1 was finished. The same test shows that the
+head's last commits, after the last of those, are residue commit by commit: with the record
+taken at step 2 that head would have met `CLOSE=1`.
+
+**Close controls.** `make privacy-receipt-controls` also builds one scratch clone that never
+has a `docs/private/`, takes a record, commits it alone, and adds a stamp, a run record with
+the handoff's block, and a stamp. `record-absence` runs these and writes nothing when one
+fails. They are not written into the record: its `controls` block and its schema stay `/2`,
+because a new key in a dated record changes rule 19 of the registered-boundary gate and the
+fuzz reports that pin that gate's digest, which a worker lane does not rerun.
+
+| control | what must happen |
+|---|---|
+| `close_record_of_tree_accepted` | the record committed alone is of this tree and passes `CLOSE=1` |
+| `close_residue_accepted_where_required` | after the stamp, the run record and the stamp, the standing is `close-residue` over the four files and `CLOSE=1` passes, saying no comparison ran |
+| `close_residue_refused_by_fresh` | the same head fails `FRESH=1` with one finding that names close residue |
+| `close_residue_never_current` | the same head fails `REQUIRE=1` |
+| `close_handoff_prose_outside_block_refused` | a commit that changes the handoff outside its status block is refused |
+| `close_stamp_beyond_revision_line_refused` | a commit that changes a second line of the stamp is refused |
+| `close_non_residue_path_refused` | a commit that adds any other public file is refused |
+| `close_path_added_and_removed_refused` | a file one commit adds and the next removes is in no changed path and is refused |
+| `close_merge_after_record_refused` | a merge whose sides each change only a residue file is refused |
+| `close_uncommitted_residue_edit_refused` | an uncommitted edit to the rendered run record is refused |
+| `close_untracked_file_refused` | an untracked public file is refused |
+| `close_record_not_carried_alone_refused` | the record committed together with the stamp is refused |
+| `close_canary_in_residue_refused` | a canary-shaped token in the rendered run record is found by this run's search, and `CLOSE=1` fails |
+
+A test takes out one check at a time (the status-block pattern, the revision-line pattern, the
+list of residue paths, the parents of a commit, the canary search, the untracked-file list) and
+requires the controls about it to report `FAILED`.
+
+#### The owner's decision
+
+The rule above is the default this tree now runs. It was chosen because it changes no other
+gate: `make check-ci-record-close`, `make check-paper-stamp` and `FRESH=1` are what they were.
+It is the owner's to keep or replace, and claims no decision number; the entry is the
+integration's to number. The alternatives, and what each costs:
+
+| | choice | what changes | what it costs |
+|---|---|---|---|
+| A | **Residue rule (implemented).** The record is taken at step 2; a closed head is held to `CLOSE=1` | a new requirement; nothing existing is relaxed | the record's date stops one step short of the head, and the residue is covered by the check's own search, which is run by whoever runs the check and is written nowhere |
+| B | **Record last.** The record is retaken after the close and is of the final tree | the stamp's content commit must skip the record's file (D111), and `check-ci-record-close` must allow it after the passed head | two gates relaxed for a file that proves nothing about the private text; the record's carrier has a run no record shows |
+| C | **Leave it behind and say so.** No requirement at a closed head | a sentence in the tree, generated or typed | the tenth head's state: a requirement that is named and fails, with the reason in a report |
+| D | **Take the first receipt.** `make privacy-attest` on the owner's machine, imported at the close | the receipt governs and `FRESH=1` and `CLOSE=1` ask nothing | the owner's time; it is the only choice that compares anything |
+
+What would reverse A: a close that needs a fifth file after the record (the residue list is
+then extended in the script and in `ci_record_close.py` together, and the test that holds them
+equal says so), or the first receipt, after which the record is superseded.
 
 ### Importing a receipt
 
@@ -341,6 +470,12 @@ text by the same key.
   It moves no evidence about the private text, and nothing that reads the repository's state
   may count it as a comparison. The untracked-file count follows git's ignore rules, so a file
   git ignores is not in it.
+- **At a closed head the record is one step short of the tree.** `CLOSE=1` covers the close's
+  own files with a gate and a canary search run by whoever runs the check; that run is written
+  nowhere, and the record's date is the record's commit's. The residue rule knows the four
+  files a close writes today and the shape of a close as `scripts/ci_record_close.py` makes
+  it; it does not check that the run record's content is what GitHub served. The close
+  controls are not in the record's `controls` block.
 - **The merge controls are scratch histories of three commits and two merges.** They show the
   ancestry rules on that shape. An octopus merge, a rebase and a squash were not built; a
   squash or a rewrite removes the record's commit from history and the record is then invalid,
