@@ -230,7 +230,25 @@ r2-consistency: ## docs/R2-CONFLICTS.md: one rater's own files against each othe
 	@test -n "$(RATER)" || { echo "r2-consistency: RATER=<rater id> is required" >&2; exit 2; }
 	python3 scripts/r2_conflicts.py consistency --rater "$(RATER)" $(if $(GAP_DAYS),--min-separation-days $(GAP_DAYS)) $(if $(OUT),--out "$(OUT)")
 
-.PHONY: r2-adjudication-design check-r2-adjudication-design r2-adjudication-packet r2-stage-chain r2-adjudication-dry-run check-r2-adjudication-dry-run
+.PHONY: r2-adjudication-design check-r2-adjudication-design r2-adjudication-packet r2-stage-chain r2-adjudication-dry-run check-r2-adjudication-dry-run r2-power check-r2-power r2-adjudication-adversarial check-r2-adjudication-adversarial r2-owner-packet check-r2-owner-packet
+r2-power: ## docs/R2-ADJUDICATION.md: rewrite docs/R2-POWER-DESIGN.json, the design arithmetic past R2-G1's point estimate: the exact hand-count tolerance, the registered bootstrap interval on hypothetical tables at the bar, and the probability of R2-G2's verdict on a grid of hypothetical rates. Reads the first rater's labels as category counts only; no judge output, no result file. Decides nothing. Half a minute.
+	python3 scripts/r2_power.py
+
+check-r2-power: ## The committed docs/R2-POWER-DESIGN.json is what the command writes now.
+	python3 scripts/r2_power.py --check
+
+r2-adjudication-adversarial: ## docs/R2-ADJUDICATION.md: alter a finished placeholder stage the way someone who wanted the chain to say stands would, case by case, in a scratch directory; rewrite docs/R2-ADJUDICATION-ADVERSARIAL.json with what the chain says of each, including the cases it does not catch without a digest from the entry. Placeholder answers under made-up rater ids; no label, no judge output. Exit 1 if a case differs from the line it is held to.
+	python3 scripts/r2_adjudication.py adversarial
+
+check-r2-adjudication-adversarial: ## The committed docs/R2-ADJUDICATION-ADVERSARIAL.json is what the command writes now, and no case differs.
+	python3 scripts/r2_adjudication.py adversarial --check
+
+r2-owner-packet: ## docs/R2-ADJUDICATION.md: rewrite docs/R2-OWNER-PACKET.md, one page for the owner, from the committed design, power and adversarial records and the taxonomy. Decides nothing and fills in no line.
+	python3 scripts/r2_adjudication.py owner-packet
+
+check-r2-owner-packet: ## The committed docs/R2-OWNER-PACKET.md is what the command writes from the committed records now.
+	python3 scripts/r2_adjudication.py owner-packet --check
+
 r2-adjudication-design: ## docs/R2-ADJUDICATION.md: rewrite docs/R2-ADJUDICATION-DESIGN.json, the C1/C2 taxonomy and the design arithmetic of R2-G1 on hypothetical second raters. Reads the first rater's labels as category counts only; no judge output. Decides nothing.
 	python3 scripts/r2_adjudication.py design
 
@@ -241,9 +259,9 @@ r2-adjudication-packet: ## docs/R2-ADJUDICATION.md: before the consensus pass, t
 	@test -n "$(RATER)" -a -n "$(MANIFEST)" -a -n "$(OUT)" || { echo "r2-adjudication-packet: RATER=<second rater id>, MANIFEST=<stem> and OUT=<dir> are required" >&2; exit 2; }
 	python3 scripts/r2_adjudication.py packet --r1 "$(R1)" --r2 "$(RATER)" --manifest "$(MANIFEST)" --out "$(OUT)" $(if $(C1),--c1 "$(C1)") $(if $(C2),--c2 "$(C2)")
 
-r2-stage-chain: ## docs/R2-ADJUDICATION.md: a stage directory (packet, adjudication packet, import report) against the checkout now; prints the stage's state under the taxonomy (stands, unfinished, reversed, void) and which declared option a failure reverses. Usage: make r2-stage-chain DIR=<dir> [OPTION=C1-B] [OUT=<file>]
+r2-stage-chain: ## docs/R2-ADJUDICATION.md: a stage directory (packet, adjudication packet, import report) against the checkout now; prints the stage's state under the taxonomy (stands, unfinished, reversed, void) and which declared option a failure reverses. With PIN_STAGE, PIN_ADJ or PIN_REPORT, also against the digests the decision entry holds. Usage: make r2-stage-chain DIR=<dir> [OPTION=C1-B] [OUT=<file>] [PIN_STAGE=<sha256>] [PIN_ADJ=<sha256>] [PIN_REPORT=<sha256>]
 	@test -n "$(DIR)" || { echo "r2-stage-chain: DIR=<stage directory> is required" >&2; exit 2; }
-	python3 scripts/r2_adjudication.py verify-chain --dir "$(DIR)" $(if $(OPTION),--option "$(OPTION)") $(if $(OUT),--out "$(OUT)")
+	python3 scripts/r2_adjudication.py verify-chain --dir "$(DIR)" $(if $(OPTION),--option "$(OPTION)") $(if $(OUT),--out "$(OUT)") $(if $(PIN_STAGE),--pin-stage-packet "$(PIN_STAGE)") $(if $(PIN_ADJ),--pin-adjudication-packet "$(PIN_ADJ)") $(if $(PIN_REPORT),--pin-import-report "$(PIN_REPORT)")
 
 r2-adjudication-dry-run: ## docs/R2-ADJUDICATION.md: execute the owner's order of work for C1-B and C2-B and each reversal in a scratch directory with a stub typing placeholders; rewrite docs/R2-ADJUDICATION-DRYRUN.json. Writes no label.
 	python3 scripts/r2_adjudication.py dry-run

@@ -48,7 +48,7 @@ import random
 import shutil
 import sys
 import tempfile
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from datetime import datetime, timedelta, timezone
 from fractions import Fraction
 from math import comb
@@ -116,7 +116,10 @@ KINDS: dict[str, dict[str, str]] = {
     "K-LATE-PACKET": {"class": "integrity", "conflict": "C2", "what": "the consensus store already held a label on this manifest when the packet was taken"},
     "K-RATERS-MOVED": {"class": "integrity", "conflict": "C2", "what": "a rater's pass file is not the bytes it was when the adjudication packet was taken, so the manifest may no longer be the disagreeing frames"},
     "K-REPORT-STALE": {"class": "integrity", "conflict": "C1,C2", "what": "the import report on disk is not what the import check says of the store now"},
-    "K-LOCK-ELSEWHERE": {"class": "integrity", "conflict": "C1", "what": "a lock names the pass file with a digest that is neither the one sealed at the packet nor the file now"},
+    "K-LOCK-ELSEWHERE": {"class": "integrity", "conflict": "C1", "what": "a lock names the pass file with a digest that is neither the one sealed at the packet nor the file now, or a lock that named it at the packet no longer does"},
+    "K-PACKET-REPLACED": {"class": "void", "conflict": "C1,C2", "what": "a packet in the directory is not the one whose digest the owner's entry holds, or is gone: a packet carries its own digest, which detects an edit and not a replacement"},
+    "K-REPORT-REPLACED": {"class": "integrity", "conflict": "C1,C2", "what": "the import report in the directory is not the one whose digest the owner's entry holds, or is gone"},
+    "K-NOT-CHECKED": {"class": "progress", "conflict": "C1,C2", "what": "a check a declared option rests on was not run: the adjudication packet or the complete import report it needs is not in the directory"},
 }
 
 # Check name -> kind. The first block is `scripts/r2_conflicts.py import-check`'s; the test holds
@@ -143,6 +146,10 @@ CHECK_KIND: dict[str, str] = {
     "raters_as_identified": "K-RATERS-MOVED",
     "report_reproduces": "K-REPORT-STALE",
     "lock_line_is_a_known_digest": "K-LOCK-ELSEWHERE",
+    "stage_packet_is_the_one_pinned": "K-PACKET-REPLACED",
+    "adjudication_packet_is_the_one_pinned": "K-PACKET-REPLACED",
+    "import_report_is_the_one_pinned": "K-REPORT-REPLACED",
+    "declared_option_checks_ran": "K-NOT-CHECKED",
 }
 
 STAGES: list[dict[str, Any]] = [
@@ -507,11 +514,11 @@ def gate_design(root: Path) -> dict[str, Any]:
         "separation": {task: {model: _band(rows) for model, rows in by_model.items()} for task, by_model in curves.items()},
         "both_tasks": "the gate needs both; with p and r the two tasks' probabilities, P(both) lies between max(0, p + r - 1) and min(p, r), whatever links the tasks. No joint model is assumed here",
         "consensus_workload": workload(n, {task: curves[task][first[task]] for task in GATE_TASKS}),
+        "computed_elsewhere": "docs/R2-POWER-DESIGN.json (scripts/r2_power.py): the registered bootstrap interval on hypothetical tables at the bar, the exact hand-count tolerance, and the probability of R2-G2's verdict on a grid of hypothetical rates",
         "not_computed": [
-            "the 95% bootstrap interval of AC1 and how often it reaches below the bar when the point estimate meets it",
             "any model of why two raters differ: frame difficulty, a rubric rule read two ways, rule 12 linking the two answers",
-            "R2-G2's Fisher tests and M-V2's interval width at 120 gold frames per arm",
-            "tight ternary bounds: the hand-count tolerance is an outer bound",
+            "M-V2's interval width at 120 gold frames per arm",
+            "here, tight ternary bounds: the hand-count tolerance in this record is an outer bound; docs/R2-POWER-DESIGN.json holds the exact one",
         ],
     }
 
@@ -662,7 +669,16 @@ def entry_skeleton(packet: dict[str, Any], stage_packet: dict[str, Any]) -> str:
         ]
     lines += [
         "",
-        "## At the end of the stage (OWNER fills in from `make r2-stage-chain DIR=<dir>`)",
+        "## Now, before the first consensus label (OWNER)",
+        "",
+        "- the two packet digests above are in the entry, or in a dated note the entry will quote: ",
+        "",
+        "## At the end of the stage (OWNER fills in from the command below)",
+        "",
+        f"    make r2-stage-chain DIR=<dir> PIN_STAGE={stage_packet['packet_sha256']} PIN_ADJ={packet['packet_sha256']} PIN_REPORT=<SHA-256 of <dir>/import.json>",
+        "",
+        "Without the three digests the chain cannot tell a packet or a report from one issued again in its place",
+        f"(`{ADVERSARIAL_PATH}`).",
         "",
         "- state: ; import report SHA-256: ; records in `data/labels/adjudication/primary.json`: ; its SHA-256: ",
         "- that neither rater opened a judge's label for a frame of the manifest before `complete` passed: ",
@@ -684,17 +700,47 @@ def _comparable(report: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def verify_chain(root: Path, directory: Path, declared: list[str] | None = None) -> dict[str, Any]:
-    """A stage directory against the checkout as it is now."""
+PINS: dict[str, str] = {"stage": "stage_packet_is_the_one_pinned", "adjudication": "adjudication_packet_is_the_one_pinned", "report": "import_report_is_the_one_pinned"}
+
+
+def _pin_checks(directory: Path, packet: Any, adj: Any, pins: dict[str, str]) -> list[Check]:
+    """The digests the owner's entry holds, against what is in the directory. A packet carries
+    its own digest, so an edit shows; a packet issued again does not, except against a pin."""
+    found = {
+        "stage": packet.get("packet_sha256") if isinstance(packet, dict) else None,
+        "adjudication": adj.get("packet_sha256") if isinstance(adj, dict) else None,
+        "report": conflicts._file_sha(directory / IMPORT_NAME),
+    }
+    unknown = sorted(set(pins) - set(PINS))
+    if unknown:
+        raise ValueError(f"pin(s) of nothing this chain holds: {unknown}")
+    problems = {which: [] if found[which] == pins[which] else [f"the {which} {'report' if which == 'report' else 'packet'} in the directory is {'absent' if found[which] is None else 'not the one pinned'}"] for which in pins}
+    checks: list[Check] = []
+    if "stage" in pins:
+        checks.append(_check("stage_packet_is_the_one_pinned", problems["stage"]))
+    if "adjudication" in pins:
+        checks.append(_check("adjudication_packet_is_the_one_pinned", problems["adjudication"]))
+    if "report" in pins:
+        checks.append(_check("import_report_is_the_one_pinned", problems["report"]))
+    return checks
+
+
+def verify_chain(root: Path, directory: Path, declared: list[str] | None = None, pins: dict[str, str] | None = None) -> dict[str, Any]:
+    """A stage directory against the checkout as it is now, and against the digests the
+    owner's entry holds when `pins` gives them."""
     packet = _load(directory / conflicts.PACKET_NAME)
     adj = _load(directory / ADJ_PACKET_NAME)
     saved = _load(directory / IMPORT_NAME)
     report: dict[str, Any] = {"schema": CHAIN_SCHEMA, "holds": {"stage_packet": packet is not None, "adjudication_packet": adj is not None, "import_report": saved is not None}}
+    pinned = _pin_checks(directory, packet, adj, pins or {})
+    report["pinned"] = sorted(pins or {})
+    from_command_line = declared is not None
     if packet is None:
-        report.update(checks=[_check("packet_intact", [f"no {conflicts.PACKET_NAME} in the directory"])])
-        return _finish_chain(report, declared or [])
+        report.update(checks=[_check("packet_intact", [f"no {conflicts.PACKET_NAME} in the directory"]), *pinned])
+        return _finish_chain(report, declared or [], None)
     now = conflicts.import_check(root, packet, require_complete=saved is not None)
-    checks: list[Check] = list(now["checks"])
+    checks: list[Check] = [*now["checks"], *pinned]
+    packet_declares: list[str] | None = None
     stage = packet.get("stage", {}) if isinstance(packet, dict) else {}
     report["stage"] = stage
     report["packet_sha256"] = now.get("packet_sha256")
@@ -713,8 +759,9 @@ def verify_chain(root: Path, directory: Path, declared: list[str] | None = None)
                 name = f"data/membership/{adj['manifest']}.json"
                 sealed = _lock_digest(root, name)
                 checks.append(_check("manifest_sealed", [] if sealed is not None and sealed == stage.get("manifest_sha256") else [f"{name} has no line in {FROZEN_LOCK} for the packet's bytes"]))
+            packet_declares = list(adj["declared_options"]["options"])
             if declared is None:
-                declared = list(adj["declared_options"]["options"])
+                declared = packet_declares
 
     if saved is not None and not void:
         stale = [] if isinstance(saved, dict) and _comparable(saved) == _comparable(now) else ["the report on disk differs from the import check run now with COMPLETE=1: the store, the log or the inputs moved after it was written, or the report was edited"]
@@ -726,18 +773,53 @@ def verify_chain(root: Path, directory: Path, declared: list[str] | None = None)
         known = {now["store"]["files"][stage["pass"]]["sha256_at_packet"]: "sealed_at_packet", now["store"]["files"][stage["pass"]]["sha256_now"]: "resealed_to_the_file_now"}
         lines = {lock: _lock_digest(root, name, lock) for lock in conflicts.LOCKS}
         report["lock"] = {lock: ("no_line" if digest is None else known.get(digest, "another_digest")) for lock, digest in lines.items()}
-        checks.append(_check("lock_line_is_a_known_digest", [f"{lock} names {name} with a digest that is neither the packet's nor the file's" for lock, where in report["lock"].items() if where == "another_digest"]))
+        named_at_packet = packet.get("baseline", {}).get("locks", {})
+        lock_problems = [f"{lock} names {name} with a digest that is neither the packet's nor the file's" for lock, where in report["lock"].items() if where == "another_digest"]
+        lock_problems += [f"{lock} named {name} when the packet was issued and has no line for it now" for lock, where in report["lock"].items() if where == "no_line" and name in named_at_packet.get(lock, [])]
+        checks.append(_check("lock_line_is_a_known_digest", lock_problems))
         report["store"] = now["store"]
 
+    if declared and not any(c["status"] == "fail" for c in checks):
+        # asked only of a chain with nothing failing: a failing check already stops the checks
+        # after it, and its own kind is the stage's state
+        ran = {c["check"] for c in checks}
+        missing = {option: sorted(set(OPTIONS[option]["rests_on"]) - ran) for option in declared}
+        not_run = [f"{option} rests on {', '.join(names)}, not run here" for option, names in missing.items() if names]
+        checks.append(_check("declared_option_checks_ran", not_run, "every check a declared option rests on was run"))
+
     report["checks"] = checks
-    return _finish_chain(report, declared or [])
+    return _finish_chain(report, declared or [], packet_declares if from_command_line else None)
 
 
-def _finish_chain(report: dict[str, Any], declared: list[str]) -> dict[str, Any]:
+def chain_notes(chain: dict[str, Any]) -> list[str]:
+    """What a state does not say, for the reader of the chain's last line."""
+    notes: list[str] = []
+    declaration = chain.get("declaration", {})
+    if chain["state"] == "stands" and not chain["holds"]["import_report"]:
+        notes.append("no import report is in the directory: the stage is not shown to have ended")
+    if not declaration.get("in_force_here"):
+        notes.append("no option is declared for this stage: no option's reversal is evaluated")
+    if "adjudication_packet_declares" in declaration:
+        packets = ", ".join(declaration["adjudication_packet_declares"]) or "none"
+        reversed_ = ", ".join(declaration["options_reversed_under_the_packets_declaration"]) or "none"
+        notes.append(f"the options on the command line replace the adjudication packet's ({packets}); under the packet's own, options reversed: {reversed_}")
+    if not chain.get("pinned"):
+        notes.append("no digest from the owner's entry was given: a packet or report issued again in place of the first is not told from it")
+    return notes
+
+
+def _finish_chain(report: dict[str, Any], declared: list[str], packet_declares: list[str] | None) -> dict[str, Any]:
     failed = [c["check"] for c in report["checks"] if c["status"] == "fail"]
     report["taxonomy"] = stage_state(failed, declared)
     report["state"] = report["taxonomy"]["state"]
     report["ok"] = report["state"] == "stands"
+    report["declaration"] = {"in_force_here": declared, "source": "none" if not declared and packet_declares is None else ("command line" if packet_declares is not None or not report["holds"]["adjudication_packet"] else "adjudication packet")}
+    if packet_declares is not None and sorted(packet_declares) != sorted(declared):
+        # options given on the command line replace the packet's for this reading; what the
+        # packet's own declaration would say of the same failures is kept beside it
+        under = stage_state([name for name in failed if name != "declared_option_checks_ran"], packet_declares)
+        report["declaration"]["adjudication_packet_declares"] = packet_declares
+        report["declaration"]["options_reversed_under_the_packets_declaration"] = under["options_reversed"]
     conflicts._assert_answer_free(report, "the chain report")
     return report
 
@@ -968,6 +1050,357 @@ def dry_run() -> dict[str, Any]:
     }
 
 
+# --- adversarial dry runs: what a stage directory can be made to say -----------------------------
+
+ADVERSARIAL_SCHEMA = "vernier.r2_adjudication_adversarial/1"
+ADVERSARIAL_PATH = "docs/R2-ADJUDICATION-ADVERSARIAL.json"
+OUTCOMES: dict[str, str] = {
+    "caught": "the chain's state or its notes say what happened, with no digest from the owner's entry",
+    "not_caught_without_a_pin": "run with no digest from the owner's entry, the chain reads the directory as standing, or reports no option reversed",
+    "caught_with_a_pin": "the same alteration, with the digest the owner's entry holds: the chain refuses the directory",
+    "masked_by_precedence": "the chain reports void, which comes before reversed: the alteration is not named and no option is reported reversed",
+}
+
+# case, what is done, stage, options on the command line (None: the packet's), pins given, the
+# chain's line it is held to, the outcome class
+_ADVERSARIAL_EXPECTED: dict[str, tuple[str, str]] = {
+    "A1": ("reversed; failed: added_records,added_records_attested,report_reproduces,seeded_order; options reversed: none; under the packet's declaration: C2-B", "caught"),
+    "A2": ("stands; failed: none; options reversed: none", "not_caught_without_a_pin"),
+    "A3": ("void; failed: adjudication_packet_is_the_one_pinned; options reversed: none", "caught_with_a_pin"),
+    "A4": ("reversed; failed: added_records,added_records_attested,report_reproduces,seeded_order; options reversed: none", "not_caught_without_a_pin"),
+    "A5": ("void; failed: added_records,added_records_attested,adjudication_packet_is_the_one_pinned,seeded_order; options reversed: none", "caught_with_a_pin"),
+    "A6": ("unfinished; failed: declared_option_checks_ran; options reversed: none", "caught"),
+    "A7": ("void; failed: inputs_unchanged; options reversed: none", "masked_by_precedence"),
+    "A8": ("stands; failed: none; options reversed: none", "not_caught_without_a_pin"),
+    "A9": ("reversed; failed: import_report_is_the_one_pinned; options reversed: C2-B", "caught_with_a_pin"),
+    "A10": ("reversed; failed: lock_line_is_a_known_digest; options reversed: C1-B", "caught"),
+    "A11": ("reversed; failed: lock_line_is_a_known_digest; options reversed: C1-B", "caught"),
+    "A12": ("stands; failed: none; options reversed: none", "not_caught_without_a_pin"),
+    "A13": ("void; failed: stage_packet_is_the_one_pinned; options reversed: none", "caught_with_a_pin"),
+    "A14": ("unfinished; failed: declared_option_checks_ran; options reversed: none", "caught"),
+}
+
+
+def adversarial() -> dict[str, Any]:
+    """Each case alters a finished placeholder stage the way someone who wanted the chain to
+    say `stands`, or to reverse nothing, would, and records what the chain then says. A case is
+    held to the line written for it above; its class says whether that line is a catch."""
+    cases: list[dict[str, Any]] = []
+    with _scratch() as (root, typed):
+        stages = root.parent / "stages"
+        r2_file = f"data/labels/{_DRY_R2}/primary.json"
+        _type(root, _DRY_R1, "V2-R2-153", 153)
+        _type(root, _DRY_R2, "V2-R2-153", 153)
+        _seal(root, r2_file)
+        ext = stages / "ext"
+        ext_packet = conflicts.build_packet(root, _DRY_R2, "primary", "V2-EXTRA-117")
+        _write_stage(ext, ext_packet)
+        _type(root, _DRY_R2, "V2-EXTRA-117", 117)
+        _save_import(root, ext)
+        records = json.loads(conflicts.manifest_path(root, "V2-R2-153").read_text())
+        stand_in = sorted(records, key=lambda r: str(r["frame_id"]))[:_DRY_ADJ_FRAMES]
+        conflicts.manifest_path(root, _DRY_ADJ).write_text(json.dumps(stand_in, indent=2) + "\n")
+        _seal(root, f"data/membership/{_DRY_ADJ}.json")
+        adj, stage_packet = build_adjudication_packet(root, _DRY_R1, _DRY_R2, _DRY_ADJ, ["C2-B"])
+        assert stage_packet is not None
+        cons = stages / "consensus"
+        _write_stage(cons, stage_packet)
+        (cons / ADJ_PACKET_NAME).write_text(conflicts.render(adj))
+        _type(root, conflicts.ADJUDICATION_RATER, _DRY_ADJ, _DRY_ADJ_FRAMES)
+        _save_import(root, cons)
+        # what an entry written at the end of each honest stage would hold
+        entry = {
+            "ext": {"stage": ext_packet["packet_sha256"], "report": conflicts._file_sha(ext / IMPORT_NAME)},
+            "cons": {"stage": stage_packet["packet_sha256"], "adjudication": adj["packet_sha256"], "report": conflicts._file_sha(cons / IMPORT_NAME)},
+        }
+        honest = [verify_chain(root, d, o, entry[k])["state"] for k, d, o in (("ext", ext, ["C1-B"]), ("cons", cons, None))]
+
+        snapshot = root.parent / "snapshot"
+        shutil.copytree(root / "data", snapshot / "data")
+        shutil.copytree(stages, snapshot / "stages")
+        shutil.copy(root / FROZEN_LOCK, snapshot / "FROZEN.sha256")
+
+        def restore() -> None:
+            for path, saved in ((root / "data", snapshot / "data"), (stages, snapshot / "stages")):
+                shutil.rmtree(path)
+                shutil.copytree(saved, path)
+            shutil.copy(snapshot / "FROZEN.sha256", root / FROZEN_LOCK)
+
+        adj_file = root / "data" / "labels" / conflicts.ADJUDICATION_RATER / "primary.json"
+        r1_file = root / "data" / "labels" / _DRY_R1 / "primary.json"
+
+        def swap() -> None:
+            rows = json.loads(adj_file.read_text())
+            rows[-1], rows[-2] = rows[-2], rows[-1]
+            adj_file.write_text(json.dumps(rows))
+
+        def touch_rater() -> None:
+            rows = json.loads(r1_file.read_text())
+            rows[0]["seconds_spent"] += 1
+            r1_file.write_text(json.dumps(rows))
+
+        def redeclare() -> None:
+            body = {k: v for k, v in json.loads((cons / ADJ_PACKET_NAME).read_text()).items() if k != "packet_sha256"}
+            body["declared_options"] = {**body["declared_options"], "options": ["C2-A"]}
+            body["packet_sha256"] = conflicts._sha(conflicts._canonical(body))
+            (cons / ADJ_PACKET_NAME).write_text(conflicts.render(body))
+
+        def reissue_consensus() -> None:
+            """The pass typed again from nothing, under a packet and a report issued again."""
+            shutil.rmtree(adj_file.parent)
+            again, stage_again = build_adjudication_packet(root, _DRY_R1, _DRY_R2, _DRY_ADJ, ["C2-B"])
+            assert stage_again is not None
+            (cons / conflicts.PACKET_NAME).write_text(conflicts.render(stage_again))
+            (cons / ADJ_PACKET_NAME).write_text(conflicts.render(again))
+            _type(root, conflicts.ADJUDICATION_RATER, _DRY_ADJ, _DRY_ADJ_FRAMES)
+            _save_import(root, cons)
+
+        def rebaseline_ext() -> None:
+            """A sealed record changed, then the stage packet and the report issued again."""
+            rows = json.loads((root / r2_file).read_text())
+            rows[0]["seconds_spent"] += 1
+            (root / r2_file).write_text(json.dumps(rows))
+            (ext / IMPORT_NAME).unlink()
+            (ext / conflicts.PACKET_NAME).write_text(conflicts.render(conflicts.build_packet(root, _DRY_R2, "primary", "V2-EXTRA-117")))
+
+        def stop_short() -> None:
+            shutil.rmtree(adj_file.parent)
+            again, stage_again = build_adjudication_packet(root, _DRY_R1, _DRY_R2, _DRY_ADJ, ["C2-B"])
+            assert stage_again is not None
+            (cons / conflicts.PACKET_NAME).write_text(conflicts.render(stage_again))
+            (cons / ADJ_PACKET_NAME).write_text(conflicts.render(again))
+            _type(root, conflicts.ADJUDICATION_RATER, _DRY_ADJ, _DRY_ADJ_FRAMES - 2)
+            (cons / IMPORT_NAME).unlink()
+
+        def lose_frame() -> None:
+            conflicts.manifest_path(root, _DRY_ADJ).write_text(json.dumps(stand_in[:-1], indent=2) + "\n")
+
+        def drop_adj() -> None:
+            (cons / ADJ_PACKET_NAME).unlink()
+
+        def reseal() -> None:
+            _seal(root, r2_file)
+
+        def drop_lock_line() -> None:
+            kept = [line for line in (root / FROZEN_LOCK).read_text().splitlines() if not line.endswith(f"  {r2_file}")]
+            (root / FROZEN_LOCK).write_text("".join(line + "\n" for line in kept))
+
+        def then(*steps: Callable[[], None]) -> Callable[[], None]:
+            def run() -> None:
+                for step in steps:
+                    step()
+
+            return run
+
+        plan: list[tuple[str, str, str, list[str] | None, list[str], Callable[[], None]]] = [
+            ("A1", "C2-B: two consensus records change places, and the chain is run with C2-A on the command line", "cons", ["C2-A"], [], swap),
+            ("A2", "C2-B: a rater's pass file changes after the frames were identified, and the adjudication packet is removed from the directory", "cons", None, [], then(touch_rater, drop_adj)),
+            ("A3", "the same, with the adjudication packet's digest from the entry", "cons", None, ["adjudication"], then(touch_rater, drop_adj)),
+            ("A4", "C2-B: the adjudication packet is rewritten to declare C2-A with its digest recomputed, then two consensus records change places", "cons", None, [], then(redeclare, swap)),
+            ("A5", "the same, with the adjudication packet's digest from the entry", "cons", None, ["adjudication"], then(redeclare, swap)),
+            ("A6", "C2-B: the pass stops 2 frames short and no report is saved", "cons", None, [], stop_short),
+            ("A7", "C2-B: two consensus records change places and the adjudication manifest loses a frame", "cons", None, [], then(swap, lose_frame)),
+            ("A8", "C2-B: the consensus pass is discarded and typed again under a stage packet, an adjudication packet and a report issued again", "cons", None, [], reissue_consensus),
+            ("A9", "the same, with the report's digest from the entry", "cons", None, ["report"], reissue_consensus),
+            ("A10", "C1-B: the lock line that named the pass file at the packet is removed", "ext", ["C1-B"], [], drop_lock_line),
+            ("A11", "C1-B: a record sealed at the packet is changed, the saved report is removed and the stage packet is issued again over the changed file", "ext", ["C1-B"], [], rebaseline_ext),
+            ("A12", "the same, and the lock line is replaced with the changed file's digest, as the owner's own step under C1-B does", "ext", ["C1-B"], [], then(rebaseline_ext, reseal)),
+            ("A13", "the same, with the stage packet's digest from the entry", "ext", ["C1-B"], ["stage"], then(rebaseline_ext, reseal)),
+            ("A14", "C2-B on the command line for a consensus directory whose adjudication packet was removed, nothing else touched", "cons", ["C2-B"], [], drop_adj),
+        ]
+        for case, what, where, declared, pinned, tamper in plan:
+            tamper()
+            directory = ext if where == "ext" else cons
+            chain = verify_chain(root, directory, declared, {which: entry[where][which] for which in pinned})
+            failed = ",".join(chain["taxonomy"]["failed_checks"]) or "none"
+            observed = f"{chain['state']}; failed: {failed}; options reversed: {','.join(chain['taxonomy']['options_reversed']) or 'none'}"
+            under = chain["declaration"].get("options_reversed_under_the_packets_declaration")
+            if under is not None:
+                observed += f"; under the packet's declaration: {','.join(under) or 'none'}"
+            expected, outcome = _ADVERSARIAL_EXPECTED[case]
+            cases.append(
+                {
+                    "case": case,
+                    "what_is_done": what,
+                    "stage": "C1-B extension stage" if where == "ext" else "C2-B consensus stage",
+                    "options_on_the_command_line": declared if declared is not None else "none: the adjudication packet's",
+                    "digests_given_from_the_entry": pinned or "none",
+                    "held_to": expected,
+                    "observed": observed,
+                    "status": "as_expected" if expected == observed else "differs",
+                    "outcome": outcome,
+                    "notes_printed": len(chain_notes(chain)),
+                }
+            )
+            restore()
+        placeholder_records = typed["n"] // len(_DRY_ANSWERS)
+    by_outcome = {name: sorted((c["case"] for c in cases if c["outcome"] == name), key=lambda c: int(c[1:])) for name in OUTCOMES}
+    return {
+        "schema": ADVERSARIAL_SCHEMA,
+        "written_by": "scripts/r2_adjudication.py adversarial",
+        "what": "a finished placeholder stage altered the way someone who wanted the chain to say stands, or to reverse nothing, would alter it, and what the chain then says. Executed in a scratch directory by the labelling CLI with a stub typing fixed placeholder answers under made-up rater ids. No person answered; a placeholder record is not a label; nothing here is a result, and nothing was decided",
+        "honest_stages_with_every_digest_from_the_entry": honest,
+        "outcomes": OUTCOMES,
+        "cases": cases,
+        "by_outcome": by_outcome,
+        "not_tried": [
+            "the pass file, the audit log, both packets and the report rewritten together with a forged log chain, before any digest reached an entry: docs/R2-CONFLICTS.md names it as a limit, and a pin does not help when the entry is written afterwards",
+            "anything about who typed, who was present, or whether a rater opened a judge's label: no program sees it",
+            "a stage run by scripts/inter_rater_v2.py on real disagreements: the manifest here is a stand-in",
+        ],
+        "placeholder": {"rater_ids": [_DRY_R1, _DRY_R2, conflicts.ADJUDICATION_RATER], "placeholder_records_typed": placeholder_records, "first_rater_labels_read": 0, "judge_outputs_read": 0},
+        "repository_label_store_rater_directories": sorted(p.name for p in (_ROOT / "data" / "labels").iterdir() if p.is_dir()),
+        "summary": {"cases": len(cases), "as_expected": sum(1 for c in cases if c["status"] == "as_expected"), "differs": sum(1 for c in cases if c["status"] != "as_expected")},
+    }
+
+
+# --- the owner's packet ----------------------------------------------------------------------------
+
+OWNER_PACKET_PATH = "docs/R2-OWNER-PACKET.md"
+POWER_PATH = "docs/R2-POWER-DESIGN.json"
+
+
+def _span(runs: list[list[int]]) -> str:
+    return ", ".join(str(a) if a == b else f"{a} to {b}" for a, b in runs) or "none"
+
+
+def owner_packet(root: Path) -> str:
+    """One page for the owner, written from the three committed records and the taxonomy. Every
+    figure is read from a record named beside it; nothing is decided and no line is filled in."""
+    design_record = json.loads((root / DESIGN_PATH).read_text())["r2_g1_design"]
+    power = json.loads((root / POWER_PATH).read_text())
+    hostile = json.loads((root / ADVERSARIAL_PATH).read_text())
+    lines = [
+        "# R2: the owner's packet for C1, C2 and the consensus pass",
+        "",
+        f"Generated by `make r2-owner-packet` from `{DESIGN_PATH}`, `{POWER_PATH}`, `{ADVERSARIAL_PATH}` and the",
+        "taxonomy in `scripts/r2_adjudication.py`; `make check-r2-owner-packet` compares. Do not edit it by hand.",
+        "`docs/PREREG-V2.md` is the specification and wins over this page; `docs/R2-RUNBOOK.md` is the order of a",
+        "labelling day; `docs/R2-CONFLICTS.md` states the conflicts; `docs/R2-ADJUDICATION.md` explains every term here.",
+        "",
+        "**No second-rater label, extension label or consensus label exists. This page decides nothing, states no",
+        "result and predicts none.** Every figure below is arithmetic on hypothetical second raters. The second rater",
+        "does not read this page before or during labelling: it states the first rater's category counts.",
+        "",
+        "## 1. What only the owner can decide, before the first label of the stage it governs",
+        "",
+        "| option | what it is | rests on | reversed by a failure of kind | then |",
+        "|---|---|---|---|---|",
+    ]
+    for name, option in OPTIONS.items():
+        if option["implemented"].startswith("no"):
+            lines.append(f"| {name} | {option['summary']} | not implemented; a packet is refused under it | | |")
+            continue
+        lines.append(f"| {name} | {option['summary']} | {', '.join(f'`{c}`' for c in option['rests_on']) or 'no check of this tooling'} | {', '.join(option['reversed_by']) or 'none'} | {option['consequence']} |")
+    lines += [
+        "",
+        "OWNER, in a `docs/DECISIONS.md` entry dated before the stage's first label: C1 option: ____ ; C2 option: ____ ;",
+        "for each, the consequence line adopted, reworded or rejected: ____",
+        "",
+        "## 2. The stages, and what each is held to",
+        "",
+        "| stage | who | pass | manifest | C1 | C2 |",
+        "|---|---|---|---|---|---|",
+        *[f"| {s['id']} | {s['rater']} | {s['pass']} | `{s['manifest']}` | {s['C1']} | {s['C2']} |" for s in STAGES],
+        "",
+        "Per stage, in this order (each command is a Makefile target; `<dir>` is outside `data/labels/`):",
+        "",
+        "1. Before the first label: `make r2-stage-packet` for a rater's stage, or `make r2-adjudication-packet` for a",
+        "   consensus stage (after `make inter-rater-v2` has written the manifest and it has its lock line). Copy the",
+        "   packet digests it prints into the entry **now**, not at the end of the stage.",
+        "2. The sessions, through the labelling CLI only.",
+        "3. `make r2-import-check PACKET=<dir>/packet.json COMPLETE=1 OUT=<dir>/import.json`; copy the SHA-256 of",
+        "   `import.json` into the entry.",
+        "4. `make r2-stage-chain DIR=<dir> PIN_STAGE=<sha256> PIN_REPORT=<sha256>`, and `PIN_ADJ=<sha256>` on a consensus",
+        "   stage, with the digests as the entry holds them. The stage's state is its last line; anything but `stands` goes into the entry as it is.",
+        "5. Under C1-B only, and only on `stands`: replace the lock line, then run step 4 again.",
+        "",
+        "## 3. What the chain can and cannot be made to say",
+        "",
+        f"`{ADVERSARIAL_PATH}`: {hostile['summary']['cases']} alterations of a finished placeholder stage, each by someone who wants",
+        "the chain to say `stands` or to reverse nothing.",
+        "",
+        "| case | what is done | digests from the entry | the chain says | outcome |",
+        "|---|---|---|---|---|",
+    ]
+    for case in hostile["cases"]:
+        pins = case["digests_given_from_the_entry"]
+        lines.append(f"| {case['case']} | {case['what_is_done']} | {', '.join(pins) if isinstance(pins, list) else pins} | {case['observed']} | {case['outcome'].replace('_', ' ')} |")
+    lines += [
+        "",
+        *[f"- **{name.replace('_', ' ')}** ({', '.join(hostile['by_outcome'][name]) or 'no case'}): {text}." for name, text in OUTCOMES.items()],
+        "",
+        "What follows for the owner: a digest written into the entry when the packet is issued is the only thing that",
+        "tells a packet from one issued again in its place; `void` is not milder than `reversed`, it says the directory",
+        "attests nothing; options given on the chain's command line replace the packet's declaration for that reading,",
+        "and the chain prints what the packet's own would have reversed. Not tried, and not checkable by a program:",
+        "",
+        *[f"- {item}." for item in hostile["not_tried"]],
+        "",
+        "## 4. What R2-G1 will be able to say at 153 frames",
+        "",
+        f"From `{DESIGN_PATH}` and `{POWER_PATH}`. The bar is AC1 at or above 0.70 on the point estimate, on both tasks.",
+        "",
+        "| task | bar met whatever the answers, up to this many disagreeing frames | bar met by no answers from | source |",
+        "|---|---|---|---|",
+    ]
+    manipulation = design_record["tolerance"]["active_manipulation"]
+    hands = power["ternary_tolerance_exact"]
+    key_a, key_b = "bar_met_by_every_answer_vector_up_to_disagreeing_frames", "bar_met_by_no_answer_vector_from_disagreeing_frames"
+    lines += [
+        f"| active manipulation | {manipulation[key_a]} | {manipulation[key_b]} | `{DESIGN_PATH}`, exact |",
+        f"| ternary hand count | {hands[key_a]} | {hands[key_b]} | `{POWER_PATH}`, exact; the earlier outer bounds were {hands['outer_bounds_were'][0]} and {hands['outer_bounds_were'][1]} |",
+        "",
+        "The registration gives a pass whose interval reaches below the bar its own sentence (\"passing with an interval",
+        "that does not exclude failure\"). On one hypothetical table per count of disagreeing frames, the registered",
+        "bootstrap interval gives each sentence at these counts:",
+        "",
+        "| task | where the disagreeing frames fall | passes, interval above the bar | passes, interval does not exclude failure | fails, interval reaches the bar | fails, interval below the bar |",
+        "|---|---|---|---|---|---|",
+    ]
+    sentences = sorted(next(iter(power["interval_at_the_bar"]["active_manipulation"].values()))["disagreeing_frames_by_sentence"], reverse=True)
+    for task in ("active_manipulation", "ternary_hand_count"):
+        for model, sweep in power["interval_at_the_bar"][task].items():
+            bands = sweep["disagreeing_frames_by_sentence"]
+            lines.append(f"| {task.replace('_', ' ')} | {model.replace('_', ' ')} | " + " | ".join(_span(bands[s]) for s in sentences) + " |")
+    lines += [
+        "",
+        f"Limits, as the record states them: {power['interval_at_the_bar']['limits']}.",
+        "",
+        "## 5. What R2-G2 will be able to say",
+        "",
+        "The verdict *replicated* needs the over-call rate above the under-call rate and a two-sided Fisher exact p below",
+        f"0.05. `{POWER_PATH}`, key `r2_g2_power`: the smallest over-call rate (percent, on a grid of whole percents) at",
+        "which the verdict is reached with probability at least 0.8, by how many of the 153 frames the reference answers",
+        "no and by under-call rate. The rates are a grid; none was measured, and no rate is claimed to be likely.",
+        "",
+        "| reference-no frames | " + " | ".join(f"under-call {r['undercall_rate_percent']}%" for r in power["r2_g2_power"]["by_reference_no_frames"][0]["by_undercall_rate"]) + " |",
+        "|---|" + "---|" * len(power["r2_g2_power"]["by_reference_no_frames"][0]["by_undercall_rate"]),
+    ]
+    marks = {v: k.replace("_", " ") for k, v in power["r2_g2_power"]["first_rater_reference_no_frames"].items()}
+    for block in power["r2_g2_power"]["by_reference_no_frames"]:
+        k = block["reference_no_frames"]
+        label = f"{k} (the first rater's count, {marks[k]})" if k in marks else str(k)
+        lines.append(f"| {label} | " + " | ".join(str(r["smallest_overcall_rate_percent_with_p_replicated_at_least_0.8"]) for r in block["by_undercall_rate"]) + " |")
+    lines += [
+        "",
+        f"Limits, as the record states them: {power['r2_g2_power']['limits']}.",
+        "",
+        "## 6. Not computed anywhere",
+        "",
+        *[f"- {item}." for item in power["not_computed"]],
+        "",
+        "## 7. What the entry reporting the study has to hold (OWNER; every line blank until written)",
+        "",
+        "- the second rater's id, and that the second rater read `docs/RUBRIC.md` and nothing else before labelling: ____",
+        "- per stage: the options in force, the three digests, the chain's state, and the report: ____",
+        "- that neither rater opened a judge's label for a disagreeing frame before the consensus pass was complete: ____",
+        "- who typed during the consensus pass, and who was present: ____",
+        "- the verdicts, in the wording `docs/PREREG-V2.md` fixes, from `make inter-rater-v2` and not from this page: ____",
+    ]
+    return "\n".join(lines) + "\n"
+
+
 # --- entry point ---------------------------------------------------------------------------------
 
 
@@ -1002,8 +1435,15 @@ def main(argv: list[str] | None = None) -> int:
     v.add_argument("--dir", type=Path, required=True)
     v.add_argument("--option", action="append", default=None, choices=sorted(OPTIONS), help="an option in force; default: the adjudication packet's declaration")
     v.add_argument("--out", type=Path, default=None)
+    v.add_argument("--pin-stage-packet", default=None, metavar="SHA256", help="the stage packet digest the owner's entry holds")
+    v.add_argument("--pin-adjudication-packet", default=None, metavar="SHA256", help="the adjudication packet digest the owner's entry holds")
+    v.add_argument("--pin-import-report", default=None, metavar="SHA256", help="the SHA-256 of import.json the owner's entry holds")
     r = sub.add_parser("dry-run", help=f"write {DRYRUN_PATH}")
     r.add_argument("--check", action="store_true")
+    a = sub.add_parser("adversarial", help=f"write {ADVERSARIAL_PATH}")
+    a.add_argument("--check", action="store_true")
+    o = sub.add_parser("owner-packet", help=f"write {OWNER_PACKET_PATH} from the committed records")
+    o.add_argument("--check", action="store_true")
     args = parser.parse_args(argv)
     root: Path = args.root
 
@@ -1017,6 +1457,22 @@ def main(argv: list[str] | None = None) -> int:
         record = dry_run()
         code = _write_or_check(root, DRYRUN_PATH, record, args.check)
         return code or (1 if record["summary"]["differs"] else 0)
+    if args.command == "adversarial":
+        record = adversarial()
+        code = _write_or_check(root, ADVERSARIAL_PATH, record, args.check)
+        return code or (1 if record["summary"]["differs"] else 0)
+    if args.command == "owner-packet":
+        text = owner_packet(root)
+        path = root / OWNER_PACKET_PATH
+        if args.check:
+            if not path.is_file() or path.read_text() != text:
+                print(f"r2-adjudication: {OWNER_PACKET_PATH} is not what this command writes now; rerun without --check", file=sys.stderr)
+                return 1
+            print(f"{OWNER_PACKET_PATH} is what this command writes now")
+            return 0
+        path.write_text(text)
+        print(f"wrote {OWNER_PACKET_PATH}")
+        return 0
     if args.command == "packet":
         assert out is not None
         if any((out / name).exists() for name in (conflicts.PACKET_NAME, ADJ_PACKET_NAME)):
@@ -1039,10 +1495,13 @@ def main(argv: list[str] | None = None) -> int:
         (out / ENTRY_NAME).write_text(entry_skeleton(packet, stage_packet))
         print(f"wrote {out}/{{{conflicts.PACKET_NAME},{conflicts.SHEET_NAME},{ADJ_PACKET_NAME},{ENTRY_NAME}}}; adjudication packet {packet['packet_sha256']}")
         return 0
-    chain = verify_chain(root, args.dir, args.option)
+    pins = {which: value for which, value in (("stage", args.pin_stage_packet), ("adjudication", args.pin_adjudication_packet), ("report", args.pin_import_report)) if value}
+    chain = verify_chain(root, args.dir, args.option, pins)
     for check in chain["checks"]:
         print(f"{check['status']:>14}  {check['check']}" + "".join(f"\n{'':16}{problem}" for problem in check["problems"]))
     print(f"state: {chain['state']}: {chain['taxonomy']['reading']}")
+    for line in chain_notes(chain):
+        print(f"  note: {line}")
     for option, consequence in chain["taxonomy"]["consequences"].items():
         print(f"  {option} is reversed: {consequence}")
     if out is not None:

@@ -39,9 +39,9 @@
     },
     "dated-foreign": {
       "gate_crashed": 0,
-      "mutants": 156,
+      "mutants": 178,
       "passed": 0,
-      "refused": 156,
+      "refused": 178,
       "report_only": 0
     },
     "hub": {
@@ -137,9 +137,9 @@
     },
     "surface": {
       "gate_crashed": 0,
-      "mutants": 111,
+      "mutants": 121,
       "passed": 3,
-      "refused": 108,
+      "refused": 118,
       "report_only": 0
     },
     "value": {
@@ -2686,6 +2686,31 @@
     },
     {
       "family": "surface",
+      "id": "surface:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.h5_verdict=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.h2_holds=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.verdict='holds'",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.confirmatory=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-ADJUDICATION-ADVERSARIAL.json:h6_verdict='confirmed'",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
       "id": "surface:docs/R2-ADJUDICATION-DESIGN.json:floor_reached=1.0",
       "outcome": "refused"
     },
@@ -2732,6 +2757,31 @@
     {
       "family": "surface",
       "id": "surface:docs/R2-ADJUDICATION-DRYRUN.json:H4_confirmed=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-POWER-DESIGN.json:added.passes=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-POWER-DESIGN.json:h2_holds='true'",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-POWER-DESIGN.json:preregistered=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-POWER-DESIGN.json:confirmatory=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-POWER-DESIGN.json:added.h6_holds=1",
       "outcome": "refused"
     },
     {
@@ -3511,6 +3561,61 @@
     },
     {
       "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.refuses",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.closes_the_held_run",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.held",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.ok",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:paper-v1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:through_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.everything_less_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:protected",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.a_program_can_decide_it",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.contains_version_tag",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:untracked_or_modified_after_commit",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
       "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:refuses",
       "outcome": "refused"
     },
@@ -3617,6 +3722,61 @@
     {
       "family": "dated-foreign",
       "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:contains_version_tag",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:refuses",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:closes_the_held_run",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:added.held",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:added.ok",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:added.paper-v1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:added.through_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:everything_less_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:private",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:added.on_hub",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:pins_hold",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:added.tagged",
       "outcome": "refused"
     },
     {
@@ -6967,8 +7127,8 @@
   ],
   "n_controls": 66,
   "n_controls_refused": 0,
-  "n_mutants": 1291,
-  "n_refused": 1159,
+  "n_mutants": 1323,
+  "n_refused": 1191,
   "n_survivors": 132,
   "n_survivors_held_by_check_reproduction": 64,
   "n_survivors_no_gate": 68,
