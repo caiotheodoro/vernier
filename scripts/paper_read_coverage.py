@@ -54,7 +54,14 @@ import paper_release_candidate as prc  # noqa: E402
 
 _ROOT = Path(__file__).resolve().parent.parent
 
-SCHEMA = "vernier-paper-read-coverage/1"
+SCHEMA = "vernier-paper-read-coverage/2"
+# The two booleans schema /1 wrote as `agree` and `still_there` (D186). Each name now says what
+# was compared and of what: a dated record's boolean is admitted by its key
+# (`scripts/check_registered_boundaries.py`, rule 19), and a key that names nothing is admitted
+# for anything. The values are what they were; `stored_measurements` renames a /1 measurement's key.
+NOTE_KEY = "note_names_the_pages_citing_it"
+DEFECT_KEY = "defect_still_there"
+LEGACY_KEYS = {"agree": NOTE_KEY, "still_there": DEFECT_KEY}
 LEDGER_SCHEMA = "vernier-paper-read-ledger/1"
 LEDGER = "docs/PAPER-READ-LEDGER.json"
 RECORD = "docs/PAPER-READ-COVERAGE.json"
@@ -244,8 +251,8 @@ def back_references(pages: list[str]) -> dict[str, Any]:
         m = _CITED.search(_norm(entries[k]))
         printed = sorted(int(x) for x in re.findall(r"\d+", m.group(1))) if m else []
         found = sorted(cited_on[k])
-        rows.append({"reference": k, "note_names_pages": printed, "pages_citing_it": found, "agree": printed == found})
-    return {"references": len(rows), "notes_that_agree": sum(r["agree"] for r in rows), "rows": rows}
+        rows.append({"reference": k, "note_names_pages": printed, "pages_citing_it": found, NOTE_KEY: printed == found})
+    return {"references": len(rows), "notes_that_agree": sum(r[NOTE_KEY] for r in rows), "rows": rows}
 
 
 def _mcnemar_exact(a: int, b: int) -> float:
@@ -443,18 +450,18 @@ def _first_cells(repo: Path, rel: str, wanted: tuple[str, ...]) -> list[str]:
 
 
 def tree_check(repo: Path, check: dict[str, Any]) -> dict[str, Any]:
-    """Run one check named by the ledger against the tree. `still_there` is the defect's state."""
+    """Run one check named by the ledger against the tree. `defect_still_there` is the defect's state."""
     kind = check["kind"]
     if kind == "phrase":
         text = re.sub(r"\s+", " ", (repo / check["file"]).read_text())
-        return {"still_there": check["phrase"] in text, "looked_for": check["phrase"], "in": check["file"]}
+        return {DEFECT_KEY: check["phrase"] in text, "looked_for": check["phrase"], "in": check["file"]}
     if kind == "corpus_order":
         orders = {rel: _first_cells(repo, rel, ("Egocentric-10K", "EPIC-KITCHENS-100", "Ego4D")) for rel in check["files"]}
-        return {"still_there": len({tuple(v) for v in orders.values()}) > 1, "orders": orders}
+        return {DEFECT_KEY: len({tuple(v) for v in orders.values()}) > 1, "orders": orders}
     if kind == "first_row":
         rows = [ln.split("&")[0].strip() for ln in (repo / check["file"]).read_text().splitlines() if "&" in ln and "\\\\" in ln]
         ids = [r for r in rows if re.fullmatch(r"H\d+b?", r)]
-        return {"still_there": bool(ids) and ids[0] == check["id"], "first_rows": ids[:3], "in": check["file"]}
+        return {DEFECT_KEY: bool(ids) and ids[0] == check["id"], "first_rows": ids[:3], "in": check["file"]}
     if kind == "phrases_in_files":
         hits = {}
         for rel in check["files"]:
@@ -462,7 +469,7 @@ def tree_check(repo: Path, check: dict[str, Any]) -> dict[str, Any]:
             found = [p for p in check["phrases"] if re.search(p, text, re.I)]
             if found:
                 hits[rel] = found
-        return {"still_there": bool(hits), "found": hits}
+        return {DEFECT_KEY: bool(hits), "found": hits}
     raise CoverageError(f"unknown tree check {kind!r}")
 
 
@@ -473,21 +480,21 @@ def pdf_check(measured: dict[str, Any], check: dict[str, Any]) -> dict[str, Any]
         pages = [r["page"] for r in measured["running_headers"] if r["header"] and not r["header_is_the_only_section_on_the_page"]]
         if "pages" in check:
             pages = [p for p in pages if p in check["pages"]]
-        return {"still_there": bool(pages), "pages_whose_header_is_not_the_only_section": pages}
+        return {DEFECT_KEY: bool(pages), "pages_whose_header_is_not_the_only_section": pages}
     if kind == "header_over_other_content":
         rows = [r for r in measured["running_headers"] if r["page"] == check["page"]]
         caps = [f["item"] for f in measured["float_placement"] if f["caption_page"] == check["page"]]
         return {
-            "still_there": bool(rows) and rows[0]["header"] == check["header"] and check["item"] in caps,
+            DEFECT_KEY: bool(rows) and rows[0]["header"] == check["header"] and check["item"] in caps,
             "header": rows[0]["header"] if rows else None,
             "captions_on_page": caps,
         }
     if kind == "page_fill":
         short = [r for r in measured["page_fill"] if r["share_of_text_block_filled"] < check["below"]]
-        return {"still_there": bool(short), "pages_filled_below": check["below"], "pages": short}
+        return {DEFECT_KEY: bool(short), "pages_filled_below": check["below"], "pages": short}
     if kind == "float_placement":
         rows = [f for f in measured["float_placement"] if f["item"] in check["items"]]
-        return {"still_there": None, "measured_only": True, "items": rows}
+        return {DEFECT_KEY: None, "measured_only": True, "items": rows}
     raise CoverageError(f"unknown pdf check {kind!r}")
 
 
@@ -564,6 +571,39 @@ def build(repo: Path, measured: dict[str, Any] | None) -> dict[str, Any]:
     }
 
 
+def stored_measurements(measured: dict[str, Any] | None) -> dict[str, Any] | None:
+    """The stored measurements of the PDF with schema /1's `agree` under its present name.
+
+    A measurement is of a PDF that `--render` does not have, so the stored one is kept and only
+    the key is renamed; the reference, the pages and the boolean under it are not touched. A row
+    that carries both names, or a /1 name with something other than a boolean, is refused.
+    """
+    if measured is None:
+        return None
+    out: dict[str, Any] = json.loads(json.dumps(measured))
+    for row in out["back_references"]["rows"]:
+        if "agree" in row:
+            if NOTE_KEY in row or not isinstance(row["agree"], bool):
+                raise CoverageError(f"reference {row.get('reference')}: a stored row holds `agree` and cannot be renamed")
+            row[NOTE_KEY] = row.pop("agree")
+    return out
+
+
+def legacy_keys(obj: Any, at: str = "") -> list[str]:
+    """Where the record still holds a key of schema /1, at any depth."""
+    found: list[str] = []
+    if isinstance(obj, dict):
+        for key, value in obj.items():
+            here = f"{at}.{key}" if at else key
+            if key in LEGACY_KEYS:
+                found.append(here)
+            found.extend(legacy_keys(value, here))
+    elif isinstance(obj, list):
+        for index, value in enumerate(obj):
+            found.extend(legacy_keys(value, f"{at}[{index}]"))
+    return found
+
+
 def _yn(v: Any) -> str:
     return {True: "yes", False: "no", None: "not decided"}[v]
 
@@ -633,15 +673,15 @@ def render(rec: dict[str, Any]) -> str:
     for d in rec["defects"]:
         if "at_head" in d:
             r = d["at_head"]
-            ev = "; ".join(f"{k}: `{json.dumps(v, ensure_ascii=False)}`" for k, v in r.items() if k != "still_there")
-            there = _yn(r["still_there"]) + " (tree at HEAD)"
+            ev = "; ".join(f"{k}: `{json.dumps(v, ensure_ascii=False)}`" for k, v in r.items() if k != DEFECT_KEY)
+            there = _yn(r[DEFECT_KEY]) + " (tree at HEAD)"
         elif "on_the_measured_pdf" in d:
             r = d["on_the_measured_pdf"]
             if r is None:
                 ev, there = "no measurement stored", "not decided"
             else:
-                ev = "; ".join(f"{k}: `{json.dumps(v, ensure_ascii=False)}`" for k, v in r.items() if k not in ("still_there", "measured_only"))
-                there = ("measured, not judged" if r.get("measured_only") else _yn(r["still_there"])) + " (measured PDF)"
+                ev = "; ".join(f"{k}: `{json.dumps(v, ensure_ascii=False)}`" for k, v in r.items() if k not in (DEFECT_KEY, "measured_only"))
+                there = ("measured, not judged" if r.get("measured_only") else _yn(r[DEFECT_KEY])) + " (measured PDF)"
         else:
             ev, there = d["needs"], "a person's question"
         if d.get("corrected_by"):
@@ -661,7 +701,7 @@ def render(rec: dict[str, Any]) -> str:
             + "".join(
                 f" Reference {r['reference']}: the note names {r['note_names_pages']}, the text cites it on {r['pages_citing_it']}."
                 for r in br["rows"]
-                if not r["agree"]
+                if not r[NOTE_KEY]
             ),
             f"- **Tables 12 and 14, cell against cell.** {tc['comparisons_that_hold']} of {tc['comparisons']} comparisons hold over {tc['table_12_rows']} rows of Table 12 and {tc['table_14_rows']} of Table 14:"
             " each net is the difference of its two counts over n, each p is the exact two-sided McNemar value of its two counts,"
@@ -704,7 +744,11 @@ def write(repo: Path, rec: dict[str, Any]) -> None:
 
 def check(repo: Path) -> dict[str, Any]:
     stored = _load(repo, RECORD)
-    fresh = build(repo, stored.get("measured"))
+    old = legacy_keys(stored)
+    fresh = build(repo, stored_measurements(stored.get("measured")))
+    if old:  # a /1 record is not rendered: the page is written from the present names
+        problem = f"{RECORD} holds a key of schema /1 ({', '.join(old[:3])}{' ...' if len(old) > 3 else ''}); run `make paper-read-coverage`"
+        return {"problems": [problem], "summary": fresh["summary"]}
     problems = []
     if fresh != stored:
         keys = sorted(k for k in set(fresh) | set(stored) if fresh.get(k) != stored.get(k))
@@ -734,7 +778,7 @@ def main(argv: list[str] | None = None) -> int:
                 + " of the candidate record"
             )
             return 1 if res["problems"] else 0
-        measured = measure(_ROOT, args.measure) if args.measure else _load(_ROOT, RECORD).get("measured")
+        measured = measure(_ROOT, args.measure) if args.measure else stored_measurements(_load(_ROOT, RECORD).get("measured"))
         rec = build(_ROOT, measured)
         write(_ROOT, rec)
         print(json.dumps(rec["summary"], indent=2))

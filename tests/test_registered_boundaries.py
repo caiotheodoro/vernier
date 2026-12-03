@@ -890,3 +890,207 @@ def test_every_declared_listing_and_variable_is_in_the_report() -> None:
     assert {(e["source"], e["variable"]) for e in payload["declared_environment"]} == set(gate.DECLARED_ENVIRONMENT)
     sources = set(payload["verdict_path_sources"])
     assert {e.source for e in gate.DECLARED_LISTINGS} | {s for s, _ in gate.DECLARED_ENVIRONMENT} <= sources
+
+
+# --- D186: rule 24, a dated record's booleans by place; the names schema /1 of the paper-read record used -----
+
+_READ = "docs/PAPER-READ-COVERAGE.json"
+_RETIRED = ("agree", "still_there")  # what schema /1 called the two booleans the tenth verifier named (N6)
+_WHERE_THE_RETIRED_STOOD = {"agree": "measured.back_references.rows[].agree", "still_there": "defects[].at_head.still_there"}
+_MISPLACED = "is under a key listed for this record, at a place DATED_BOOLEAN_POSITIONS does not list for it"
+_UNLISTED = "is under a key not listed in DATED_BOOLEANS for this record"
+
+
+def _dated(tracked: list[str]) -> list[str]:
+    return [rel for rel in gate.surface_files(tracked) if rel not in gate.SURFACE_JSON]
+
+
+def _put_at(payload: Any, place: str, value: Any, key: str | None = None) -> str:
+    """Write `value` at `place` (rule 24's notation), in the first item of each list; make what is missing.
+    With `key`, `place` is the parent and the key is not split at its dots (`paper-v1.0`).
+    Returns the dotted path the gate will name."""
+    *parents, leaf = (*place.split("."), key) if key is not None else place.split(".")
+    dotted: list[str] = []
+    for part in parents:
+        name, is_list = part.removesuffix("[]"), part.endswith("[]")
+        if is_list:
+            items = payload.setdefault(name, [])
+            if not items or not isinstance(items[0], dict):
+                items.insert(0, {})
+            payload = items[0]
+            dotted.append(f"{name}[0]")
+        else:
+            if not isinstance(payload.get(name), dict):
+                payload[name] = {}
+            payload = payload[name]
+            dotted.append(name)
+    payload[leaf] = value
+    return ".".join((*dotted, leaf))
+
+
+def _surface(tmp_path: Path, rel: str, payload: Any) -> list[str]:
+    """Every finding of the surface check on `rel` holding `payload`, whichever rule made it."""
+    findings: list[str] = []
+    booleans = gate.registered_booleans(gate.registered_sections(_ROOT, findings), gate.registered_verdicts(_ROOT, findings))
+    assert findings == []
+    (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+    (tmp_path / rel).write_text(json.dumps(payload))
+    return [f for f in gate.check_surfaces(tmp_path, [rel], booleans)[0] if f.startswith(f"{rel}: ") and "declared copy" not in f]
+
+
+def test_a_record_that_pins_places_pins_every_key_at_exactly_the_places_it_holds(tracked: list[str]) -> None:
+    """The table says no more than the record does: a place nothing is written at would admit a boolean there."""
+    assert set(gate.DATED_BOOLEAN_POSITIONS) == {_READ}
+    for rel, pinned in gate.DATED_BOOLEAN_POSITIONS.items():
+        assert rel in _dated(tracked) and rel not in gate.DATED_BOOLEAN_PATTERNS
+        assert set(pinned) == set(gate.DATED_BOOLEANS[rel]), "a record with an entry pins every key it lists, and no other"
+        held: dict[str, set[str]] = {}
+        for dotted, key, _value in gate._boolean_paths(json.loads((_ROOT / rel).read_text())):
+            held.setdefault(key, set()).add(gate.dated_boolean_position(dotted))
+        assert {key: set(places) for key, places in pinned.items()} == held
+        for key, places in pinned.items():
+            assert places and all(place.endswith(f".{key}") for place in places), key
+            assert gate.dated_boolean_places(rel, key) == places
+        assert gate.dated_boolean_places(rel, "nowhere") == frozenset()
+    assert gate.dated_boolean_places("docs/AVAILABILITY.json", "on_hub") is None
+    assert gate.dated_boolean_position("a[0].b[12].c") == "a[].b[].c" and gate.dated_boolean_position("a.b") == "a.b"
+
+
+def test_the_names_schema_1_used_are_listed_for_no_record_and_refused_in_every_one(tmp_path: Path, tracked: list[str]) -> None:
+    """N6: `agree` and `still_there` say nothing of what agrees or what is there. They are in no list,
+    so each is refused in every dated record, the paper-read record included and at the very place
+    schema /1 wrote it, and the finding names no home for it."""
+    listed = {key for keys in gate.DATED_BOOLEANS.values() for key in keys}
+    assert not listed & set(_RETIRED)
+    assert not any(pattern.fullmatch(key) for pattern in gate.DATED_BOOLEAN_PATTERNS.values() for key in _RETIRED)
+    assert {"note_names_the_pages_citing_it", "defect_still_there"} <= gate.DATED_BOOLEANS[_READ]
+    committed = {key for _dotted, key, _value in gate._boolean_paths(json.loads((_ROOT / _READ).read_text()))}
+    assert not committed & set(_RETIRED)
+    for rel in _dated(tracked):
+        for key in _RETIRED:
+            for value in (True, False):
+                for place in (key, f"added.{key}", _WHERE_THE_RETIRED_STOOD[key]):
+                    payload = json.loads((_ROOT / rel).read_text())
+                    dotted = _put_at(payload, place, value)
+                    found = _rule_19(tmp_path, rel, payload)
+                    mine = [f for f in found if f"boolean `{dotted}` {_UNLISTED}. A dated record" in f]
+                    assert len(mine) == 1 and "it is listed for" not in mine[0], (rel, place)
+                    assert len(found) == 1 or rel != _READ, (rel, place, found)
+
+
+def test_a_listed_key_is_refused_at_any_place_but_its_own(tmp_path: Path) -> None:
+    """Rule 24 on the committed record: every key, true and false, at the top, in an added object, and
+    at the place of every other key; admitted only where the writer puts it. Nothing is sampled."""
+    pinned = gate.DATED_BOOLEAN_POSITIONS[_READ]
+    original = json.loads((_ROOT / _READ).read_text())
+    assert _surface(tmp_path, _READ, original) == []
+    every_place = sorted({place for places in pinned.values() for place in places})
+    probed = 0
+    for key, own in sorted(pinned.items()):
+        for value in (True, False):
+            for place in sorted(own):
+                payload = json.loads(json.dumps(original))
+                _put_at(payload, place, value)
+                assert _surface(tmp_path, _READ, payload) == [], (key, place)
+            elsewhere = [key, f"added.{key}", f"summary.added[].{key}"] + [f"{place.rpartition('.')[0]}.{key}" for place in every_place]
+            for place in sorted(set(elsewhere) - own):
+                payload = json.loads(json.dumps(original))
+                dotted = _put_at(payload, place, value)
+                (found,) = _surface(tmp_path, _READ, payload)
+                assert f"{_READ}: boolean `{dotted}` {_MISPLACED} (listed: {', '.join(sorted(own))})" in found, (key, place)
+                probed += 1
+    assert probed >= 2 * len(pinned) * len({place.rpartition('.')[0] for place in every_place})
+
+
+def test_another_records_key_is_refused_at_every_pinned_place_and_this_records_keys_in_every_other(tmp_path: Path, tracked: list[str]) -> None:
+    """Smuggling across records, both ways. Into the paper-read record: every key listed for another dated
+    record, and a key of each pattern, at the parent of every pinned place (where a reader would take it
+    for one of the record's own). Out of it: each of its keys at its own place, rebuilt inside every other
+    dated record. Each is refused by name and the finding says whose key it is."""
+    dated = _dated(tracked)
+    pinned = gate.DATED_BOOLEAN_POSITIONS[_READ]
+    parents = sorted({place.rpartition(".")[0] for places in pinned.values() for place in places})
+    foreign = sorted({key for rel, keys in gate.DATED_BOOLEANS.items() if rel != _READ for key in keys} - gate.DATED_BOOLEANS[_READ])
+    foreign += ["paper-v1.0", "through_run_1", "everything_less_run_1"]
+    assert {"refuses", "closes_the_held_run", "held", "ok", "identical", "observed", "present", "clean"} <= set(foreign)
+    original = json.loads((_ROOT / _READ).read_text())
+    for parent in parents:
+        payload = json.loads(json.dumps(original))
+        named = parent.replace("[]", "[0]")  # the first item of each list on the way
+        for key in foreign:
+            assert _put_at(payload, parent, True, key) == f"{named}.{key}"
+        found = _rule_19(tmp_path, _READ, payload)
+        assert len(found) == len(foreign), parent
+        for key in foreign:
+            (mine,) = [f for f in found if f"boolean `{named}.{key}` {_UNLISTED} (it is listed for docs/" in f]
+            assert _READ not in mine.split("(it is listed for ")[1].split(", and a key")[0]
+    for rel in dated:
+        if rel == _READ:
+            continue
+        for key, places in sorted(pinned.items()):
+            homes = sorted(other for other in dated if key in gate.DATED_BOOLEANS.get(other, frozenset()))
+            assert homes == [_READ], f"`{key}` is one record's: {homes}"
+            for place in sorted(places):
+                payload = json.loads((_ROOT / rel).read_text())
+                dotted = _put_at(payload, place, True)
+                found = _rule_19(tmp_path, rel, payload)
+                (mine,) = [f for f in found if f"boolean `{dotted}` {_UNLISTED} (it is listed for {_READ}, and a key is admitted only in its own record)" in f]
+                assert rel in mine
+
+
+def test_a_verdict_is_not_admitted_at_a_pinned_place(tmp_path: Path) -> None:
+    """The place does not launder the name: a registered verdict's key, a diagnostic's and a made-up
+    outcome, each beside a boolean the record does carry."""
+    pinned = gate.DATED_BOOLEAN_POSITIONS[_READ]
+    original = json.loads((_ROOT / _READ).read_text())
+    diagnostic = min(key for key, bears_on in gate.KNOWN_BOOLEANS.items() if bears_on)
+    for place in sorted({place for places in pinned.values() for place in places}):
+        parent = place.rpartition(".")[0]
+        for key in ("h2_holds", "holds", "kill_gate_passes", diagnostic, "hypothesis_holds", "replicates", "agree_with_h1", "still_there_h6"):
+            payload = json.loads(json.dumps(original))
+            dotted = _put_at(payload, f"{parent}.{key}", True)
+            found = _surface(tmp_path, _READ, payload)
+            assert len(found) == 1 and f"`{dotted}`" in found[0] and _MISPLACED not in found[0], (place, key, found)
+
+
+def test_rule_24_on_a_made_up_table(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """The semantics alone: a pinned record admits a key at its place under any index; an unpinned record
+    is held to rule 19 only; a pinned record's key with no place is admitted nowhere."""
+    monkeypatch.setattr(gate, "DATED_BOOLEANS", {"docs/A.json": frozenset({"ran", "seen"}), "docs/B.json": frozenset({"ran"})})
+    monkeypatch.setattr(gate, "DATED_BOOLEAN_PATTERNS", {})
+    monkeypatch.setattr(gate, "DATED_BOOLEAN_POSITIONS", {"docs/A.json": {"ran": frozenset({"steps[].ran", "last.ran"})}})
+    assert _surface(tmp_path, "docs/A.json", {"steps": [{"ran": True}, {"ran": False}, {"n": 1}], "last": {"ran": True}}) == []
+    (found,) = _surface(tmp_path, "docs/A.json", {"steps": [{"ran": True}], "ran": True})
+    assert "boolean `ran` is under a key listed for this record" in found and "(listed: last.ran, steps[].ran)" in found
+    (found,) = _surface(tmp_path, "docs/A.json", {"steps": [{"inner": {"ran": True}}]})
+    assert "boolean `steps[0].inner.ran`" in found
+    (found,) = _surface(tmp_path, "docs/A.json", {"steps": {"ran": True}})  # an object where the place is a list's item
+    assert "boolean `steps.ran`" in found
+    (found,) = _surface(tmp_path, "docs/A.json", {"seen": True})
+    assert "(listed: none)" in found
+    assert _surface(tmp_path, "docs/B.json", {"ran": True, "deep": [{"er": {"ran": False}}]}) == []
+    (found,) = _surface(tmp_path, "docs/B.json", {"steps": [{"seen": True}]})
+    assert _UNLISTED in found and "(it is listed for docs/A.json, " in found
+
+
+# One-word keys say least about what was observed. Those listed before D186, by record; a new one is a
+# decision somebody makes here, in the open, and none is the paper-read record's.
+_ONE_WORD_KEYS_LISTED_BEFORE_D186 = {
+    "docs/AVAILABILITY.json": {"gated", "identical", "private"},
+    "docs/DINOV2-OWNER-DECISION.json": {"avx", "avx2", "avx512bw", "avx512f", "avx512vl", "fma", "refuses"},
+    "docs/HF-DATASET-LOAD.json": {"loaded"},
+    "docs/HF-PUBLISH-PLAN.json": {"partial", "uploaded"},
+    "docs/HISTORY-WAIVER-CLEANUP.json": {"observed", "ok", "present"},
+    "docs/HISTORY-WAIVER-FOLLOWUP.json": {"authenticated", "clean", "observed", "ok", "protected"},
+    "docs/HISTORY-WAIVER-OWNER-CHECK.json": {"clean", "ok", "pushed", "waived"},
+    "docs/PAPER-RC.json": {"deposited", "stamped", "tagged", "uploaded"},
+    "docs/PRIVACY-ABSENCE.json": {"present"},
+    "docs/R2-REHEARSAL.json": {"held"},
+}
+
+
+def test_no_dated_record_gains_a_one_word_boolean_key() -> None:
+    one_word = {rel: {key for key in keys if "_" not in key} for rel, keys in gate.DATED_BOOLEANS.items()}
+    assert {rel: keys for rel, keys in one_word.items() if keys} == _ONE_WORD_KEYS_LISTED_BEFORE_D186
+    assert _READ not in _ONE_WORD_KEYS_LISTED_BEFORE_D186
+    assert all(len(key.split("_")) >= 2 for key in gate.DATED_BOOLEANS[_READ])
