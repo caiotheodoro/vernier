@@ -201,3 +201,76 @@ def test_summary_is_derived_from_the_cells() -> None:
         "n_cells_with_factory_interval_above_worker_interval",
     ):
         assert normal[key] == d171[key], key
+
+
+# D186: the paper printed the lowest worker coverage over all populations beside the words "a
+# heavy-tailed model with the same design effect". That minimum is the heavy-tailed family's at
+# the H2 threshold, not at the observed design effect. Each figure is now printed from the
+# population its words name, and these tests hold the pairing.
+_PAPER = _ROOT / "paper" / "vernier.tex"
+_MACROS = _ROOT / "paper" / "generated" / "macros.tex"
+_HEAVY = {"Obs": "all_or_nothing_observed", "Thr": "all_or_nothing_threshold"}
+
+
+def _macro_value(name: str) -> str:
+    import re
+
+    found = re.findall(r"\\newcommand\{\\vernier" + name + r"\}\{([^}]*)\}", _MACROS.read_text())
+    assert len(found) == 1, f"\\vernier{name} is defined {len(found)} times"
+    return str(found[0])
+
+
+@pytest.mark.parametrize("level", ["Worker", "Factory"])
+@pytest.mark.parametrize("truth", ["Obs", "Thr"])
+def test_each_heavy_tailed_coverage_macro_prints_its_own_population(level: str, truth: str) -> None:
+    normal = json.loads(_ARTIFACT.read_text())["summary"]["coverage"][level.lower()]["normal"]
+    value = normal["by_population"][_HEAVY[truth]]["coverage_min"]
+    assert _macro_value(f"Djc{level}Heavy{truth}CovMin") == f"{value * 100:.1f}"
+
+
+@pytest.mark.parametrize("level", ["worker", "factory"])
+def test_the_lowest_coverage_is_the_heavy_tailed_familys_so_as_few_as_is_the_minimum(level: str) -> None:
+    normal = json.loads(_ARTIFACT.read_text())["summary"]["coverage"][level]["normal"]
+    heavy = [normal["by_population"][name]["coverage_min"] for name in _HEAVY.values()]
+    assert normal["coverage_min"] == min(heavy)
+    assert normal["coverage_min"] == min(p["coverage_min"] for p in normal["by_population"].values())
+
+
+def test_the_paper_names_the_truth_of_each_heavy_tailed_coverage_figure() -> None:
+    import re
+
+    raw = _PAPER.read_text()
+    prose = re.sub(r"\s+", " ", raw)
+    # The imprecise wording and the unqualified minimum over populations are gone.
+    assert "heavy-tailed model with the same design effect" not in prose
+    assert not re.search(r"\\vernierDjc(Worker|Factory)CovMin\b", raw)
+    assert not re.search(r"Djc(Worker|Factory)CovMin\}", _MACROS.read_text())
+    # Worker sentence: each figure sits in the clause that says which truth it was simulated at.
+    worker = re.search(
+        r"Under a heavy-tailed model they contain it in as few as "
+        r"\\vernierDjcWorkerHeavy(\w+?)CovMin\{\}\\% of replicates when the model's true design "
+        r"effect is the cell's observed one, and in as few as "
+        r"\\vernierDjcWorkerHeavy(\w+?)CovMin\{\}\\% when it is the H2 threshold\.",
+        prose,
+    )
+    assert worker and worker.groups() == ("Obs", "Thr")
+    factory = re.search(
+        r"in as few as \\vernierDjcFactoryHeavy(\w+?)CovMin\{\}\\% under the heavy-tailed model "
+        r"with each cell's observed design effect as the truth "
+        r"\(\\vernierDjcFactoryHeavy(\w+?)CovMin\{\}\\% with the H2 threshold as the truth\)",
+        prose,
+    )
+    assert factory and factory.groups() == ("Obs", "Thr")
+    # Each of the four macros is used once, so no other sentence prints one under other words.
+    for level in ("Worker", "Factory"):
+        for truth in _HEAVY:
+            assert raw.count(f"\\vernierDjc{level}Heavy{truth}CovMin{{}}") == 1
+
+
+def test_the_two_heavy_tailed_truths_are_what_the_paper_calls_them() -> None:
+    # "observed" and "the H2 threshold": the populations' true design effects, as the script sets them.
+    data = json.loads(_ARTIFACT.read_text())
+    assert "all_or_nothing_observed" in cov.OBSERVED_TRUTH
+    assert "all_or_nothing_threshold" in cov.NULLS["deff_threshold"]
+    assert data["threshold"] == 2.0
+    assert set(_HEAVY.values()) <= set(data["populations"])

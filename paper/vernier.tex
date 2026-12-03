@@ -651,8 +651,10 @@ in \vernierDeffWorkerAboveOne{} and below 2 in \vernierDeffWorkerBelow{} of the
 hold their level in simulation (post hoc, \path{data/deff_jackknife_coverage_posthoc.json};
 \vernierDjcReplicates{} replicates in each of \vernierDjcNPopulations{} populations built on
 each cell's own clusters). They contain the true design effect in \vernierDjcWorkerBootCovMin{}
-to \vernierDjcWorkerBootCovMax{}\% of replicates when the observed workers are redrawn, and in
-as few as \vernierDjcWorkerCovMin{}\% under a heavy-tailed model with the same design effect.
+to \vernierDjcWorkerBootCovMax{}\% of replicates when the observed workers are redrawn. Under a
+heavy-tailed model they contain it in as few as \vernierDjcWorkerHeavyObsCovMin{}\% of replicates
+when the model's true design effect is the cell's observed one, and in as few as
+\vernierDjcWorkerHeavyThrCovMin{}\% when it is the H2 threshold.
 The misses are on one side. An interval lies wholly above the truth in at most
 \vernierDjcWorkerAboveMax{}\% of replicates in any population, so the reading above 1 is
 conservative, and it stands in \vernierDjcAltWorkerAboveOneMin{} of the \vernierDeffNCells{}
@@ -683,7 +685,9 @@ is a ratio of two bootstrap widths and differs from the linearised value by at m
       \vernierDeffFactoryLoMin{}. In the
       simulation above they contain the truth in \vernierDjcFactoryBootCovMin{} to
       \vernierDjcFactoryBootCovMax{}\% of replicates when the observed factories are redrawn and
-      in as few as \vernierDjcFactoryCovMin{}\% under the heavy-tailed model, again missing low
+      in as few as \vernierDjcFactoryHeavyObsCovMin{}\% under the heavy-tailed model with each
+      cell's observed design effect as the truth (\vernierDjcFactoryHeavyThrCovMin{}\% with the
+      H2 threshold as the truth), again missing low
       (wholly above the truth in at most \vernierDjcFactoryAboveMax{}\%); under the alternative
       intervals the count above 2 is \vernierDjcAltFactoryAboveThresholdMin{} to
       \vernierDjcAltFactoryAboveThresholdMax{}.
