@@ -18,6 +18,9 @@ one GitHub no longer listed, one created after the last observation, one on a co
 the history the observation was taken at. A commit that was never the pushed head of a branch has no
 hosted run, and of those only the commits a decision entry names are listed. No commit between two
 pushed heads was tested for this page unless it is listed below.
+GitHub lists a run once, under its latest attempt. A run that failed and was run again to `success`
+is listed as `success`: an observation that names what it asked about earlier attempts (below) asked
+for each of them, and an observation that names nothing read the latest attempt alone.
 
 **No commit records its own run.**
 A run exists only after its commit is pushed, so the ledger inside a commit never holds that commit's
