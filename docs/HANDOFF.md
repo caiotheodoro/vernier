@@ -326,7 +326,21 @@ None of this describes the tree it sits in; `docs/archive/README.md` has the obj
   and says it is behind. The record's schema is now `/2`, with seven controls on a scratch
   history with merges (a receipt or a record of a branch not merged, a record and a receipt
   from before a merge, the other branch's receipt); a `/1` record is read, named as one, and
-  fails `FRESH=1`. No
+  fails `FRESH=1`.
+  Added in the eleventh wave for the tenth verifier's N1, with no decision number claimed (same
+  section, "The close order"): no order of retakes ends with a record that is of the final
+  tree, because the paper stamp names the commit that carries the record and the run record
+  is written after the push. So the order is fixed: the record is taken after the last commit
+  that is not the close's (the snapshots included) and committed alone, `FRESH=1` passes
+  there, then the stamp, the push and `make ci-record-close`; the closed head is held to `make
+  check-privacy-receipt CLOSE=1`, which passes only when the tree is the record's apart from
+  the run record, the handoff's status block and the stamp's revision line, commit by commit
+  with no merge, and its own gate and canary search over the tree and history find nothing.
+  `FRESH=1` is unchanged and still fails there. `make privacy-close-plan` says where the
+  record stands and the next step. On a worker branch, and at the tenth integrated head, the
+  standing is `behind`; the integration retakes the record at that step. Whether to keep this
+  rule, put the record last by relaxing the stamp and the close check, or take the first
+  receipt is the owner's (the table under "The owner's decision"). No
   content comparison has run on any machine, and none was simulated as one.
 
 - **The two tolerances are held by one rule, and the green run's reports are committed once

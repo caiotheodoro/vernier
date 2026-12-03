@@ -104,7 +104,8 @@ def _no_private_text(printed: str) -> bool:
 def test_every_control_of_the_protocol_holds_and_the_command_says_so(capsys: pytest.CaptureFixture[str]) -> None:
     assert pr.main(["controls"]) == 0
     out = capsys.readouterr().out
-    assert out.count(": held") == len(pr.CONTROL_KEYS) and "FAILED" not in out
+    assert out.count(": held") == len(pr.CONTROL_KEYS) + len(pr.CLOSE_CONTROL_KEYS) and "FAILED" not in out
+    assert all(f"control {name}: held" in out for name in (*pr.CONTROL_KEYS, *pr.CLOSE_CONTROL_KEYS))
 
 
 def test_the_scratch_sentence_is_not_typed_in_the_script() -> None:
