@@ -6332,7 +6332,7 @@ Written on `hillclimb/w12/vernier-paper-limitations-deviation-disclosure`, cut f
 
 **Reversal.** Each merge is one merge commit and reverts alone, in reverse order; a reverted branch's renumbered entry goes with it and the later numbers stay. Reverting D200's merge requires restoring D195's item with its two tests, or the Limitations again lack what N3 named. Any revert that adds or removes a `docs/` JSON requires the fuzz reports and the survivors report to be retaken, and any revert after the close makes every record of the close stale.
 
-## D202 — The hosted runs of a close are events in its order: a commit that holds its own run is refused by a program, and the closed head's run is said to be owed until a later commit lists it (2026-12-03 UTC)
+## D203 — The hosted runs of a close are events in its order: a commit that holds its own run is refused by a program, and the closed head's run is said to be owed until a later commit lists it (2026-12-03 UTC)
 
 **Status.** Post hoc, and tooling. No registered analysis, label, membership file, frozen or registered file, measurement or paper sentence is changed. Written on a worker branch of the thirteenth wave (`hillclimb/w13/vernier-ci-close-red-push-order-automation`, base `617f0d5`); the number is the next free one on that branch and an integration may renumber it. No record of the close is retaken here, and this entry and its test file make the Space's count and the rehearsal's entry number one step staler, so the hosted run of this branch's head is expected to fail `make validate` for that reason.
 
