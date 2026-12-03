@@ -70,7 +70,10 @@ current.
   entry changes `stats.json`, so it needs `make space-stats`, a commit, a push, then `make
   space`, `make hf-plan` and `make availability` with the network, a commit of the four
   snapshot files alone, and the stamp-only commit last. Offline, the gate stays red; do not
-  edit a snapshot to quiet it.
+  edit a snapshot to quiet it. Before a retake, `make snapshot-rootcause` says from git
+  objects whether each stale value was its commit's and which later commits moved it (a
+  retake is due) or the record did not describe the commit it names (exit 2: a defect a
+  retake would hide). The gate's sentence is the same in both cases.
 - **What these documents say a snapshot observed is checked too (D136).** D125 kept snapshot
   values out of prose; it did not read sentences. `scripts/snapshot_claims.py`, inside `make
   check-release-metadata`, lists six observations (the cited version has no deposit, the DOI
