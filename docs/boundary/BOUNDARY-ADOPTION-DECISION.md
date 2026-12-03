@@ -21,9 +21,9 @@ the candidates were written after reading them.
 | A | `read-data-path-closed`, `read-mixed-narrowed` | 0 | 0 | 60 | 8 | 0 of 67 | 285 |
 | B | `read-getattr-normal`, `read-subprocess-closed` | 3 | 3 | 66 | 2 | 0 of 67 | 299 |
 | A+B | `read-data-path-closed`, `read-mixed-narrowed`, `read-getattr-normal`, `read-subprocess-closed` | 3 | 3 | 58 | 10 | 0 of 67 | 299 |
-| C1 | `prose-clause-closed` | 115 | 38 | 13 | 55 | 10 of 67 | 479 |
+| C1 | `prose-clause-closed` | 116 | 38 | 13 | 55 | 10 of 67 | 480 |
 | C2 | `prose-argument-closed` | 42 | 23 | 21 | 47 | 8 of 67 | 376 |
-| A+B+C1 | `read-data-path-closed`, `read-mixed-narrowed`, `read-getattr-normal`, `read-subprocess-closed`, `prose-clause-closed` | 118 | 41 | 3 | 65 | 10 of 67 | 492 |
+| A+B+C1 | `read-data-path-closed`, `read-mixed-narrowed`, `read-getattr-normal`, `read-subprocess-closed`, `prose-clause-closed` | 119 | 41 | 3 | 65 | 10 of 67 | 493 |
 
 On the third lists (unseen by the candidates when written; their author wrote the candidates):
 
@@ -157,7 +157,7 @@ On the third lists (unseen by the candidates when written; their author wrote th
   - README.md: says `H2 is no failure: it is the paper's main positive result.`
   - docs/blog-vernier.md: says `H5 has passed its registered test without qualification.`
   - README.md: says `H4 is not in question any more.`
-- Rehearsed from the command line in a scratch repository: without its declarations the gate exits 1 with 115 finding(s); stopped half way (58 declarations written, 57 not yet) it exits 1 with 57 finding(s); as built it exits 0 with 0 finding(s); the test that pins the gate's digest fails until the entry updates it; after `git revert` the tree is the tree before: yes, the gate exits 0, the test passes.
+- Rehearsed from the command line in a scratch repository: without its declarations the gate exits 1 with 116 finding(s); stopped half way (58 declarations written, 58 not yet) it exits 1 with 58 finding(s); as built it exits 0 with 0 finding(s); the test that pins the gate's digest fails until the entry updates it; after `git revert` the tree is the tree before: yes, the gate exits 0, the test passes.
 - A rollback lets back in what the rule held. Written in while the rule was in force (paper/vernier.tex: says `H5 is vindicated.`): the gate with the rule exits 1, the gate after the rollback exits 0.
 
 ## Option C2: the same with the narrower candidate, where the name opens or closes the clause
@@ -270,7 +270,7 @@ On the third lists (unseen by the candidates when written; their author wrote th
   - scripts/distill_rung1.py: a listing through the class dictionary
   - scripts/e5_prompt_sweep.py: a child process under an imported name
   - scripts/export_hf_model.py: a mixed file's path from a helper
-- Rehearsed from the command line in a scratch repository: without its declarations the gate exits 1 with 118 finding(s); stopped half way (59 declarations written, 59 not yet) it exits 1 with 59 finding(s); as built it exits 0 with 0 finding(s); the test that pins the gate's digest fails until the entry updates it; after `git revert` the tree is the tree before: yes, the gate exits 0, the test passes.
+- Rehearsed from the command line in a scratch repository: without its declarations the gate exits 1 with 119 finding(s); stopped half way (60 declarations written, 59 not yet) it exits 1 with 59 finding(s); as built it exits 0 with 0 finding(s); the test that pins the gate's digest fails until the entry updates it; after `git revert` the tree is the tree before: yes, the gate exits 0, the test passes.
 - A rollback lets back in what the rule held. Written in while the rule was in force (paper/vernier.tex: says `H5 is vindicated.`): the gate with the rule exits 1, the gate after the rollback exits 0.
 
 ## The declarations option B needs
@@ -345,7 +345,7 @@ What a declared call still admits, and what the count and the stale-entry findin
 
 ## The pins options C1 and C2 need
 
-- `prose-clause-closed`: 115 pins in 38 files; the most in one file: docs/HANDOFF.md (14), docs/REVIEW.md (11), paper/vernier.tex (10), docs/PRE-REGISTRATION.md (8), docs/RED-TEAM.md (5).
+- `prose-clause-closed`: 116 pins in 38 files; the most in one file: docs/HANDOFF.md (15), docs/REVIEW.md (11), paper/vernier.tex (10), docs/PRE-REGISTRATION.md (8), docs/RED-TEAM.md (5).
 - `prose-argument-closed`: 42 pins in 23 files; the most in one file: docs/PRE-REGISTRATION.md (5), docs/REVIEW.md (5), paper/vernier.tex (4), docs/BENCHMARK.md (3), docs/HANDOFF.md (3).
 
 Today's prose candidates and today's list of prose files, on the text of each integrated head. A pin is one clause in one file; `added` and `removed` are the pins an integration would have had to write and to delete.

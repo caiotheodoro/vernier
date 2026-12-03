@@ -1,15 +1,11 @@
 {
   "attestations_by_a_person_in_the_ledger": 0,
   "candidate_record": {
-    "commit": "7605de7158890ede3d286e05a145c2706d453cbe",
-    "pages": 26,
-    "paper_files_changed_since": [
-      "paper/generated/macros.tex",
-      "paper/generated/source_digests.tex",
-      "paper/vernier.tex"
-    ],
-    "pdf_sha256": "b7d84100b16b113eb5c67648591ae3d34265fd68ddbec35b1ec89c82c003cb06",
-    "state": "stale"
+    "commit": "41e3b2f3cd45a443ec8018ebd75795ba1b77abaf",
+    "pages": 27,
+    "paper_files_changed_since": [],
+    "pdf_sha256": "cee5721efc8c3c855383ac32c8eda6be1f1768ac985cab08f8ef95cb7739065f",
+    "state": "current"
   },
   "disagreements": [],
   "if_the_record_were_rebuilt_now": {
@@ -44,36 +40,16 @@
       27
     ],
     "pages_a_program_would_have_to_read_first": [],
-    "pages_whose_words_the_current_record_does_not_hold": [
-      9,
-      10,
-      11,
-      12,
-      13,
-      14,
-      15,
-      16,
-      17,
-      18,
-      19,
-      20,
-      21,
-      22,
-      23,
-      24,
-      25,
-      26,
-      27
-    ],
+    "pages_whose_words_the_current_record_does_not_hold": [],
     "person_side": "no person has read any page, and a rebuild does not change that",
     "program_side": "every page of a record rebuilt now would have a program's read of the same words behind it",
-    "said_of": "the paper `make paper-source` built at 617f0d53954f, whose files are the tree's"
+    "said_of": "the paper `make paper-source` built at 41e3b2f3cd45, whose files are the tree's"
   },
   "page_account_of_the_tree": {
-    "built_at": "617f0d53954f47e08e66c3b22538c54e5fc51231",
+    "built_at": "41e3b2f3cd45a443ec8018ebd75795ba1b77abaf",
     "measurement_is": "of the paper in this tree",
     "pages": 27,
-    "pdf_sha256": "374dc13fe55d950bacb38fac87163287394bbafd94723d2acb0da10c52ddc2d3"
+    "pdf_sha256": "cee5721efc8c3c855383ac32c8eda6be1f1768ac985cab08f8ef95cb7739065f"
   },
   "reads_of_the_candidate_records_pages": {
     "a_person": {
@@ -103,7 +79,8 @@
         23,
         24,
         25,
-        26
+        26,
+        27
       ],
       "read": []
     },
@@ -135,10 +112,11 @@
         23,
         24,
         25,
-        26
+        26,
+        27
       ]
     },
-    "pages": 26
+    "pages": 27
   },
   "reads_of_the_pages_of_the_measured_paper": {
     "a_person": {

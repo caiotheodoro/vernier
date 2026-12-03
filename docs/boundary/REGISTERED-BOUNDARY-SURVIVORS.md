@@ -11,7 +11,7 @@ The 68 survivors were read before the candidates were written; their counts are 
 
 | Candidate | Admits | Kind | Standing | in files | Survivors refused |
 |---|---|---|---:|---:|---:|
-| `prose-clause-closed` | a clause that names a hypothesis whose record says it does not hold carries a negation, a condition or a question | closed-world; no list of phrasings | 115 | 38 | 55 |
+| `prose-clause-closed` | a clause that names a hypothesis whose record says it does not hold carries a negation, a condition or a question | closed-world; no list of phrasings | 116 | 38 | 55 |
 | `prose-argument-closed` | the same, only where the name opens or closes the clause | closed-world; no list of phrasings; position stands in for grammar | 42 | 23 | 47 |
 | `read-data-path-closed` | a path under a directory that holds a post-hoc artifact names its file by an expression the gate computes | closed-world; no list of encodings or sources of a name | 0 | 0 | 5 |
 | `read-mixed-narrowed` | a mixed file's loaded value is narrowed by a section key the gate computes, bound to a name, or handed to a function of the same module, and nothing else | closed-world over uses; the admitted loads are a list of five | 0 | 0 | 3 |
@@ -20,7 +20,7 @@ The 68 survivors were read before the candidates were written; their counts are 
 
 - Survivors refused by at least one candidate: 65 of 68.
 - Survivors refused by a candidate that refuses nothing in the committed tree: 8 of 68.
-- `prose-clause-closed`: 29 of its 115 standing findings are in the nine files of rule 11.
+- `prose-clause-closed`: 30 of its 116 standing findings are in the nine files of rule 11.
 - `prose-argument-closed`: 10 of its 42 standing findings are in the nine files of rule 11.
 
 ## By family
@@ -263,7 +263,7 @@ The clauses themselves are in the JSON file.
 | docs/EVALS_CARD.md | 1 | 1 |
 | docs/H6-ALL-LABELS-POSTHOC.md | 4 | 2 |
 | docs/H6-NEGATIVE-DIAGNOSTICS.md | 2 | 1 |
-| docs/HANDOFF.md | 14 | 3 |
+| docs/HANDOFF.md | 15 | 3 |
 | docs/METHOD.md | 1 | 0 |
 | docs/MODEL_CARD.md | 1 | 1 |
 | docs/PAPER-READ.md | 1 | 0 |

@@ -556,12 +556,12 @@
         "scripts/export_hf_model.py: a mixed file's path from a helper"
       ],
       "patch": {
-        "lines_added": 492,
+        "lines_added": 493,
         "lines_removed": 0,
-        "sha256": "5b99eb0cda481d19287526fc98f4ad6fc8577bed43bc1678b100079cac3b83c8"
+        "sha256": "f56a49c936f9232ce33bceae909113c9af9da7c71d7a77fe4698f0f1fb075992"
       },
       "standing_findings_to_declare_or_reword": {
-        "prose-clause-closed": 115,
+        "prose-clause-closed": 116,
         "read-data-path-closed": 0,
         "read-getattr-normal": 1,
         "read-mixed-narrowed": 0,
@@ -727,12 +727,12 @@
         "README.md: says `H4 is not in question any more.`"
       ],
       "patch": {
-        "lines_added": 479,
+        "lines_added": 480,
         "lines_removed": 0,
-        "sha256": "ee23af2c07a06e710f319106548682e0f49da34d35358622f412d36f4ff87597"
+        "sha256": "675648989e7240c5ddb735d69fcca4077532f7f2b0f42aeacbb8c877d055c866"
       },
       "standing_findings_to_declare_or_reword": {
-        "prose-clause-closed": 115
+        "prose-clause-closed": 116
       },
       "third_lists": {
         "prose-heldout-3": {
@@ -1080,14 +1080,13 @@
           "exit": 0,
           "findings": 0
         },
-        "patched_gate_sha256": "cebb73803ef15c9c0eb5f00b1bceb67003fe7288d5b0eb49d73e079ddae6c56b",
+        "patched_gate_sha256": "f170084fc6f9da8f92c2c7d1d0917af5260024d1bcddfc9051e5e1d931eeaf40",
         "with_half_its_declarations": {
           "declarations_withheld": 59,
-          "declarations_written": 59,
+          "declarations_written": 60,
           "gate": {
             "by_candidate": {
-              "prose-clause-closed": 57,
-              "read-getattr-normal": 1,
+              "prose-clause-closed": 58,
               "read-subprocess-closed": 1
             },
             "exit": 1,
@@ -1096,12 +1095,12 @@
         },
         "without_its_declarations": {
           "by_candidate": {
-            "prose-clause-closed": 115,
+            "prose-clause-closed": 116,
             "read-getattr-normal": 1,
             "read-subprocess-closed": 2
           },
           "exit": 1,
-          "findings": 118
+          "findings": 119
         }
       },
       "B": {
@@ -1178,24 +1177,24 @@
           "exit": 0,
           "findings": 0
         },
-        "patched_gate_sha256": "018c109103ee9aeddf6e7c11aca445aa93d7891e813285cb187973fc6ed7a141",
+        "patched_gate_sha256": "3c42f9fe95b12c37adc6d95fbfe45f3556e3586e63f5fcb914b45cdbbb358441",
         "with_half_its_declarations": {
-          "declarations_withheld": 57,
+          "declarations_withheld": 58,
           "declarations_written": 58,
           "gate": {
             "by_candidate": {
-              "prose-clause-closed": 57
+              "prose-clause-closed": 58
             },
             "exit": 1,
-            "findings": 57
+            "findings": 58
           }
         },
         "without_its_declarations": {
           "by_candidate": {
-            "prose-clause-closed": 115
+            "prose-clause-closed": 116
           },
           "exit": 1,
-          "findings": 115
+          "findings": 116
         }
       },
       "C2": {
@@ -1257,7 +1256,7 @@
       },
       "prose-clause-closed": {
         "files": 38,
-        "findings": 115
+        "findings": 116
       },
       "read-data-path-closed": {
         "files": 0,
@@ -1347,7 +1346,7 @@
         "docs/EVALS_CARD.md": 1,
         "docs/H6-ALL-LABELS-POSTHOC.md": 4,
         "docs/H6-NEGATIVE-DIAGNOSTICS.md": 2,
-        "docs/HANDOFF.md": 14,
+        "docs/HANDOFF.md": 15,
         "docs/METHOD.md": 1,
         "docs/MODEL_CARD.md": 1,
         "docs/PAPER-READ.md": 1,
@@ -1373,6 +1372,6 @@
       }
     }
   },
-  "survivors_report_sha256": "6a2d00012fc1c1b0877b0eb6bec112bfd82cf4dbe05acf4930d927a4bf3fb84b",
+  "survivors_report_sha256": "0049f43ce2a88912eb3cd928e3ff32f1a1a61f222efa1356aa24b1bd3f792d57",
   "what": "What adopting each of D186's candidate refusals would do, rehearsed and not done. Written by scripts/boundary_adoption_package.py --write."
 }

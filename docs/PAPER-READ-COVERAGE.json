@@ -1,8 +1,8 @@
 {
   "candidate_record": {
-    "commit": "7605de7158890ede3d286e05a145c2706d453cbe",
-    "pages": 26,
-    "pdf_sha256": "b7d84100b16b113eb5c67648591ae3d34265fd68ddbec35b1ec89c82c003cb06"
+    "commit": "41e3b2f3cd45a443ec8018ebd75795ba1b77abaf",
+    "pages": 27,
+    "pdf_sha256": "cee5721efc8c3c855383ac32c8eda6be1f1768ac985cab08f8ef95cb7739065f"
   },
   "coverage": [
     {
@@ -107,8 +107,8 @@
       "page": 9,
       "read_at_reading_size_by": [
         {
-          "candidate": "7605de7",
-          "entry": "D193",
+          "candidate": "617f0d5",
+          "entry": "D202",
           "reader_kind": "program"
         }
       ]
@@ -119,8 +119,8 @@
       "page": 10,
       "read_at_reading_size_by": [
         {
-          "candidate": "7605de7",
-          "entry": "D193",
+          "candidate": "617f0d5",
+          "entry": "D202",
           "reader_kind": "program"
         }
       ]
@@ -131,8 +131,8 @@
       "page": 11,
       "read_at_reading_size_by": [
         {
-          "candidate": "7605de7",
-          "entry": "D193",
+          "candidate": "617f0d5",
+          "entry": "D202",
           "reader_kind": "program"
         }
       ]
@@ -143,8 +143,8 @@
       "page": 12,
       "read_at_reading_size_by": [
         {
-          "candidate": "7605de7",
-          "entry": "D193",
+          "candidate": "617f0d5",
+          "entry": "D202",
           "reader_kind": "program"
         }
       ]
@@ -155,8 +155,8 @@
       "page": 13,
       "read_at_reading_size_by": [
         {
-          "candidate": "7605de7",
-          "entry": "D193",
+          "candidate": "617f0d5",
+          "entry": "D202",
           "reader_kind": "program"
         }
       ]
@@ -167,8 +167,8 @@
       "page": 14,
       "read_at_reading_size_by": [
         {
-          "candidate": "7605de7",
-          "entry": "D193",
+          "candidate": "617f0d5",
+          "entry": "D202",
           "reader_kind": "program"
         }
       ]
@@ -179,8 +179,8 @@
       "page": 15,
       "read_at_reading_size_by": [
         {
-          "candidate": "7605de7",
-          "entry": "D193",
+          "candidate": "617f0d5",
+          "entry": "D202",
           "reader_kind": "program"
         }
       ]
@@ -191,8 +191,8 @@
       "page": 16,
       "read_at_reading_size_by": [
         {
-          "candidate": "7605de7",
-          "entry": "D193",
+          "candidate": "617f0d5",
+          "entry": "D202",
           "reader_kind": "program"
         }
       ]
@@ -203,8 +203,8 @@
       "page": 17,
       "read_at_reading_size_by": [
         {
-          "candidate": "7605de7",
-          "entry": "D193",
+          "candidate": "617f0d5",
+          "entry": "D202",
           "reader_kind": "program"
         }
       ]
@@ -215,8 +215,8 @@
       "page": 18,
       "read_at_reading_size_by": [
         {
-          "candidate": "7605de7",
-          "entry": "D193",
+          "candidate": "617f0d5",
+          "entry": "D202",
           "reader_kind": "program"
         }
       ]
@@ -227,8 +227,8 @@
       "page": 19,
       "read_at_reading_size_by": [
         {
-          "candidate": "7605de7",
-          "entry": "D193",
+          "candidate": "617f0d5",
+          "entry": "D202",
           "reader_kind": "program"
         }
       ]
@@ -239,8 +239,8 @@
       "page": 20,
       "read_at_reading_size_by": [
         {
-          "candidate": "7605de7",
-          "entry": "D193",
+          "candidate": "617f0d5",
+          "entry": "D202",
           "reader_kind": "program"
         }
       ]
@@ -251,8 +251,8 @@
       "page": 21,
       "read_at_reading_size_by": [
         {
-          "candidate": "7605de7",
-          "entry": "D193",
+          "candidate": "617f0d5",
+          "entry": "D202",
           "reader_kind": "program"
         }
       ]
@@ -263,8 +263,8 @@
       "page": 22,
       "read_at_reading_size_by": [
         {
-          "candidate": "7605de7",
-          "entry": "D193",
+          "candidate": "617f0d5",
+          "entry": "D202",
           "reader_kind": "program"
         }
       ]
@@ -275,8 +275,8 @@
       "page": 23,
       "read_at_reading_size_by": [
         {
-          "candidate": "7605de7",
-          "entry": "D193",
+          "candidate": "617f0d5",
+          "entry": "D202",
           "reader_kind": "program"
         }
       ]
@@ -287,8 +287,8 @@
       "page": 24,
       "read_at_reading_size_by": [
         {
-          "candidate": "7605de7",
-          "entry": "D193",
+          "candidate": "617f0d5",
+          "entry": "D202",
           "reader_kind": "program"
         }
       ]
@@ -299,8 +299,8 @@
       "page": 25,
       "read_at_reading_size_by": [
         {
-          "candidate": "7605de7",
-          "entry": "D193",
+          "candidate": "617f0d5",
+          "entry": "D202",
           "reader_kind": "program"
         }
       ]
@@ -311,8 +311,20 @@
       "page": 26,
       "read_at_reading_size_by": [
         {
-          "candidate": "7605de7",
-          "entry": "D193",
+          "candidate": "617f0d5",
+          "entry": "D202",
+          "reader_kind": "program"
+        }
+      ]
+    },
+    {
+      "by_a_person": false,
+      "by_a_program": true,
+      "page": 27,
+      "read_at_reading_size_by": [
+        {
+          "candidate": "617f0d5",
+          "entry": "D202",
           "reader_kind": "program"
         }
       ]
@@ -351,12 +363,12 @@
           8,
           10,
           13,
-          14,
           16,
-          18,
-          21,
+          17,
+          19,
           22,
-          24
+          23,
+          25
         ]
       },
       "question": "pdf_measure",
@@ -385,17 +397,17 @@
           },
           {
             "caption_page": 12,
-            "first_reference_page": 10,
+            "first_reference_page": 11,
             "in_main_text": true,
             "item": "Figure 3",
-            "pages_after_first_reference": 2
+            "pages_after_first_reference": 1
           },
           {
             "caption_page": 13,
-            "first_reference_page": 12,
+            "first_reference_page": 13,
             "in_main_text": true,
             "item": "Figure 4",
-            "pages_after_first_reference": 1
+            "pages_after_first_reference": 0
           },
           {
             "caption_page": 7,
@@ -427,10 +439,10 @@
           },
           {
             "caption_page": 11,
-            "first_reference_page": 10,
+            "first_reference_page": 11,
             "in_main_text": true,
             "item": "Table 6",
-            "pages_after_first_reference": 1
+            "pages_after_first_reference": 0
           },
           {
             "caption_page": 13,
@@ -461,23 +473,23 @@
         "defect_still_there": true,
         "pages": [
           {
-            "page": 17,
-            "share_of_text_block_filled": 0.37
-          },
-          {
             "page": 18,
-            "share_of_text_block_filled": 0.83
+            "share_of_text_block_filled": 0.04
           },
           {
             "page": 19,
-            "share_of_text_block_filled": 0.73
+            "share_of_text_block_filled": 0.83
           },
           {
             "page": 20,
+            "share_of_text_block_filled": 0.8
+          },
+          {
+            "page": 21,
             "share_of_text_block_filled": 0.45
           },
           {
-            "page": 26,
+            "page": 27,
             "share_of_text_block_filled": 0.73
           }
         ],
@@ -527,10 +539,10 @@
       "id": "L9",
       "on_the_measured_pdf": {
         "captions_on_page": [
-          "Table 19"
+          "Table 18"
         ],
-        "defect_still_there": true,
-        "header": "References"
+        "defect_still_there": false,
+        "header": "G Provenance of tables, figures, and result files"
       },
       "question": "pdf_measure",
       "what": "\"References\" is the running header over Table 19, which belongs to Appendix G"
@@ -578,10 +590,10 @@
         "items": [
           {
             "caption_page": 13,
-            "first_reference_page": 12,
+            "first_reference_page": 13,
             "in_main_text": true,
             "item": "Figure 4",
-            "pages_after_first_reference": 1
+            "pages_after_first_reference": 0
           },
           {
             "caption_page": 13,
@@ -623,7 +635,6 @@
       "on_the_measured_pdf": {
         "defect_still_there": true,
         "pages_whose_header_is_not_the_only_section": [
-          21,
           22
         ]
       },
@@ -814,11 +825,11 @@
         "defect_still_there": true,
         "pages": [
           {
-            "page": 17,
-            "share_of_text_block_filled": 0.37
+            "page": 18,
+            "share_of_text_block_filled": 0.04
           },
           {
-            "page": 20,
+            "page": 21,
             "share_of_text_block_filled": 0.45
           }
         ],
@@ -915,7 +926,7 @@
           "note_names_pages": [
             2,
             3,
-            11,
+            12,
             13,
             15,
             16
@@ -924,7 +935,7 @@
           "pages_citing_it": [
             2,
             3,
-            11,
+            12,
             13,
             15,
             16
@@ -1129,7 +1140,7 @@
         }
       ]
     },
-    "candidate": "7605de7158890ede3d286e05a145c2706d453cbe",
+    "candidate": "41e3b2f3cd45a443ec8018ebd75795ba1b77abaf",
     "float_placement": [
       {
         "caption_page": 7,
@@ -1147,17 +1158,17 @@
       },
       {
         "caption_page": 12,
-        "first_reference_page": 10,
+        "first_reference_page": 11,
         "in_main_text": true,
         "item": "Figure 3",
-        "pages_after_first_reference": 2
+        "pages_after_first_reference": 1
       },
       {
         "caption_page": 13,
-        "first_reference_page": 12,
+        "first_reference_page": 13,
         "in_main_text": true,
         "item": "Figure 4",
-        "pages_after_first_reference": 1
+        "pages_after_first_reference": 0
       },
       {
         "caption_page": 5,
@@ -1196,10 +1207,10 @@
       },
       {
         "caption_page": 11,
-        "first_reference_page": 10,
+        "first_reference_page": 11,
         "in_main_text": true,
         "item": "Table 6",
-        "pages_after_first_reference": 1
+        "pages_after_first_reference": 0
       },
       {
         "caption_page": 13,
@@ -1216,78 +1227,78 @@
         "pages_after_first_reference": 1
       },
       {
-        "caption_page": 18,
+        "caption_page": 19,
         "first_reference_page": 3,
         "in_main_text": false,
         "item": "Table 9",
-        "pages_after_first_reference": 15
+        "pages_after_first_reference": 16
       },
       {
-        "caption_page": 18,
-        "first_reference_page": 18,
+        "caption_page": 19,
+        "first_reference_page": 19,
         "in_main_text": false,
         "item": "Table 10",
         "pages_after_first_reference": 0
       },
       {
-        "caption_page": 19,
-        "first_reference_page": 18,
+        "caption_page": 20,
+        "first_reference_page": 19,
         "in_main_text": false,
         "item": "Table 11",
         "pages_after_first_reference": 1
       },
       {
-        "caption_page": 20,
+        "caption_page": 21,
         "first_reference_page": 5,
         "in_main_text": false,
         "item": "Table 12",
-        "pages_after_first_reference": 15
+        "pages_after_first_reference": 16
       },
       {
-        "caption_page": 21,
+        "caption_page": 22,
         "first_reference_page": 9,
         "in_main_text": false,
         "item": "Table 13",
-        "pages_after_first_reference": 12
+        "pages_after_first_reference": 13
       },
       {
-        "caption_page": 21,
-        "first_reference_page": 18,
+        "caption_page": 22,
+        "first_reference_page": 19,
         "in_main_text": false,
         "item": "Table 14",
         "pages_after_first_reference": 3
       },
       {
-        "caption_page": 22,
-        "first_reference_page": 18,
+        "caption_page": 23,
+        "first_reference_page": 19,
         "in_main_text": false,
         "item": "Table 15",
         "pages_after_first_reference": 4
       },
       {
-        "caption_page": 22,
-        "first_reference_page": 18,
+        "caption_page": 23,
+        "first_reference_page": 19,
         "in_main_text": false,
         "item": "Table 16",
         "pages_after_first_reference": 4
       },
       {
-        "caption_page": 22,
-        "first_reference_page": 18,
+        "caption_page": 23,
+        "first_reference_page": 19,
         "in_main_text": false,
         "item": "Table 17",
         "pages_after_first_reference": 4
       },
       {
-        "caption_page": 23,
-        "first_reference_page": 18,
+        "caption_page": 24,
+        "first_reference_page": 19,
         "in_main_text": false,
         "item": "Table 18",
         "pages_after_first_reference": 5
       },
       {
-        "caption_page": 24,
-        "first_reference_page": 18,
+        "caption_page": 25,
+        "first_reference_page": 19,
         "in_main_text": false,
         "item": "Table 19",
         "pages_after_first_reference": 6
@@ -1312,7 +1323,7 @@
       },
       {
         "page": 5,
-        "share_of_text_block_filled": 0.98
+        "share_of_text_block_filled": 0.99
       },
       {
         "page": 6,
@@ -1320,7 +1331,7 @@
       },
       {
         "page": 7,
-        "share_of_text_block_filled": 0.93
+        "share_of_text_block_filled": 0.94
       },
       {
         "page": 8,
@@ -1328,107 +1339,112 @@
       },
       {
         "page": 9,
-        "share_of_text_block_filled": 0.99
+        "share_of_text_block_filled": 1.0
       },
       {
         "page": 10,
-        "share_of_text_block_filled": 0.98
+        "share_of_text_block_filled": 0.99
       },
       {
         "page": 11,
-        "share_of_text_block_filled": 1.0
+        "share_of_text_block_filled": 0.99
       },
       {
         "page": 12,
-        "share_of_text_block_filled": 0.93
-      },
-      {
-        "page": 13,
         "share_of_text_block_filled": 1.0
       },
       {
+        "page": 13,
+        "share_of_text_block_filled": 0.98
+      },
+      {
         "page": 14,
-        "share_of_text_block_filled": 0.99
-      },
-      {
-        "page": 15,
-        "share_of_text_block_filled": 0.98
-      },
-      {
-        "page": 16,
-        "share_of_text_block_filled": 0.98
-      },
-      {
-        "page": 17,
-        "share_of_text_block_filled": 0.37
-      },
-      {
-        "page": 18,
-        "share_of_text_block_filled": 0.83
-      },
-      {
-        "page": 19,
-        "share_of_text_block_filled": 0.73
-      },
-      {
-        "page": 20,
-        "share_of_text_block_filled": 0.45
-      },
-      {
-        "page": 21,
-        "share_of_text_block_filled": 0.91
-      },
-      {
-        "page": 22,
-        "share_of_text_block_filled": 0.99
-      },
-      {
-        "page": 23,
         "share_of_text_block_filled": 0.97
       },
       {
-        "page": 24,
+        "page": 15,
+        "share_of_text_block_filled": 1.0
+      },
+      {
+        "page": 16,
+        "share_of_text_block_filled": 1.0
+      },
+      {
+        "page": 17,
+        "share_of_text_block_filled": 1.0
+      },
+      {
+        "page": 18,
+        "share_of_text_block_filled": 0.04
+      },
+      {
+        "page": 19,
+        "share_of_text_block_filled": 0.83
+      },
+      {
+        "page": 20,
+        "share_of_text_block_filled": 0.8
+      },
+      {
+        "page": 21,
+        "share_of_text_block_filled": 0.45
+      },
+      {
+        "page": 22,
         "share_of_text_block_filled": 0.91
       },
       {
+        "page": 23,
+        "share_of_text_block_filled": 1.0
+      },
+      {
+        "page": 24,
+        "share_of_text_block_filled": 0.98
+      },
+      {
         "page": 25,
-        "share_of_text_block_filled": 0.95
+        "share_of_text_block_filled": 0.91
       },
       {
         "page": 26,
+        "share_of_text_block_filled": 0.96
+      },
+      {
+        "page": 27,
         "share_of_text_block_filled": 0.73
       }
     ],
     "page_text_sha256": {
       "1": "f26375462d46a8b009dbd3127e758ed0ba827d2641d64b8564077223125385bf",
-      "10": "f72f897b02b40a91f41ab517db48aae0cc2355da827ffbabe7258b4a94cf11dd",
-      "11": "070682c431ac5466dd52371933f2218aacae68e1d9623921ff1f06a75f6ce608",
-      "12": "90a44dca1cdcf3c59fc3a9164f3828e638500b5ea741e1b20d9875bf22605d88",
-      "13": "31ad3a59d8aa33a3014362397b5f597ee56f4727906c322fdf2accb383d50964",
-      "14": "e6c105db9db61e0c5d94c636cb813fe3b3980b48dc1af727a576350604b011ed",
-      "15": "89e97160ad900515a9b1f25cc6a65abb05e02be71cb08017c41afaa5fd1711c8",
-      "16": "551527d868014b0a67d4bd370e2e62efcdf44ef3ca5f582c5550e654333cd403",
-      "17": "4dc84569257ac18c06c82a2bc08747369c93a98e23dc5d8c8dbc861abdc3db09",
-      "18": "1eaa8fe85b38c60f841f7f44f29304b9d122c83acd76bb79e9d0f6751bfe6d2f",
-      "19": "5c18857260ead028721d2b91c2aaad4dfce78e8c8da6d8761c600d5fda3d94bd",
+      "10": "7a09fbac13a939dd4676412aa35692c4c31ce7bfd9b3636bd5d4b455b8c6cd9a",
+      "11": "2a448eeebfd356f72cd83b2e380bdff40d72ae098cafc5ce8d06bd613cff6630",
+      "12": "df1f8c9082e02c9e18e3ce5727e19763f5db36bb7eed3cdd748449531d1711d7",
+      "13": "a270c7ab588d1ce1493be7746328c407bcc7e221ca36d7bdbf26035ec8dd197b",
+      "14": "9c20bfafebefa0fea0be8803868b6ab512396470138bae94b146cd73b55a78af",
+      "15": "048baaa56f3f097a09149252a015ff48975062c2ca2cd5486f8494414aaf0ee2",
+      "16": "40070070cabfc403c5e10a3cb4d74b87a9cf961f544affc802ead90b5cd91e12",
+      "17": "9fcbc407dc49c1faeaf97f3bcb14d7c36da4c72cf1f8e8dd97ef90d75d87f6a7",
+      "18": "21b5ec52e5a6d280cf5d9714f8f54559c6e7a8919d9d7e2246f6532e177f46a6",
+      "19": "fabf01eacda0eef0b0dc3a175e9fae58a1ee6e03723e176685654f1e51d9680e",
       "2": "a197b1d5123070c23715f92b08da5701325c38f5cca079cf657737c7260fdd00",
-      "20": "c9d4afefab9ebe93b4f1ca551e62c5cf604228d6b81777ac2fe4a1e916cd5e0e",
-      "21": "25558f411b90a8e166b51d7e7f71d998375551e6c70acc768d52d0282d28028a",
-      "22": "58f0d1a777ba8236d00ba8ea9af6324b8a69234ea72ac048bd419e10a90872a2",
-      "23": "b303d2b93efbadf688c2451def0ba685a2aa40609a02840b7130933bdda0b4fa",
-      "24": "a3a95b758354f5d50b36241d7ba52857357ad7fd820528284e1b2b1b51b44b33",
-      "25": "7568c3730f53bb991f6009ee386008cb75009a4c72c53a93735401956ff15999",
-      "26": "12acabdd2217423452bca1bdbed78323ec918d09ab44bb7dd3df77ec5c0d2060",
+      "20": "b515cc7748bcd1f25c76b48d3656c2f9b72b95f1adec38dbda4b42aab0a73237",
+      "21": "c9d4afefab9ebe93b4f1ca551e62c5cf604228d6b81777ac2fe4a1e916cd5e0e",
+      "22": "25558f411b90a8e166b51d7e7f71d998375551e6c70acc768d52d0282d28028a",
+      "23": "58f0d1a777ba8236d00ba8ea9af6324b8a69234ea72ac048bd419e10a90872a2",
+      "24": "f66a32159687f917b81d898709bd0649215f8229d8bec179422076ef97581296",
+      "25": "a373a8a8c5d37b75802a09d7128940074b1c5d00ebb634b9dc8ae324b7797c63",
+      "26": "7568c3730f53bb991f6009ee386008cb75009a4c72c53a93735401956ff15999",
+      "27": "12acabdd2217423452bca1bdbed78323ec918d09ab44bb7dd3df77ec5c0d2060",
       "3": "cee6a5bfd1c7c82dfc25a782e180dad58a0c368fe18d1e64d8f6d2a6f6a013f4",
       "4": "85df0ebbe066ba7f2c878a946e8544771c997f30e31db2f0e64c1e3fbaf42a7e",
       "5": "94c7eccdb5cd9ac314179bcde8f3cd6cc18f5fe1bcc66b96323366d6d061cb68",
       "6": "52acadda13f461ba46d7cc0f330041af59941ccd9571c960d95761d99bccd3df",
       "7": "c3fc3ef834f60cf312a9903af08b70bea1fa1109f1ae1c36f59369211c0174dc",
       "8": "4061b05c7a3f7594c71c06cf3bc97c81cd1eb541e0d461a98eb81941872c460c",
-      "9": "7a0a5b06d37ac9149d06478a226c4b3a28219e92847d4758dd83d2baa14ec6aa"
+      "9": "c37efb3ba166ad35485a63938be094f7cd1a965aa9eb8137e66864d62bd33efb"
     },
-    "pages": 26,
-    "pdf_sha256": "b7d84100b16b113eb5c67648591ae3d34265fd68ddbec35b1ec89c82c003cb06",
+    "pages": 27,
+    "pdf_sha256": "cee5721efc8c3c855383ac32c8eda6be1f1768ac985cab08f8ef95cb7739065f",
     "poppler": "pdftotext version 22.02.0",
     "running_headers": [
       {
@@ -1581,23 +1597,22 @@
         ]
       },
       {
-        "header": "8 Limitations",
-        "header_is_the_only_section_on_the_page": false,
-        "headings_begun": [
-          "8 Limitations"
-        ],
+        "header": "7 Cross-model comparison, prompt stability, and secondary checks",
+        "header_is_the_only_section_on_the_page": true,
+        "headings_begun": [],
         "in_force_at_top": "7 Cross-model comparison, prompt stability, and secondary checks",
         "page": 14,
         "sections_on_page": [
-          "7 Cross-model comparison, prompt stability, and secondary checks",
-          "8 Limitations"
+          "7 Cross-model comparison, prompt stability, and secondary checks"
         ]
       },
       {
         "header": "8 Limitations",
         "header_is_the_only_section_on_the_page": true,
-        "headings_begun": [],
-        "in_force_at_top": "8 Limitations",
+        "headings_begun": [
+          "8 Limitations"
+        ],
+        "in_force_at_top": "7 Cross-model comparison, prompt stability, and secondary checks",
         "page": 15,
         "sections_on_page": [
           "8 Limitations"
@@ -1618,12 +1633,23 @@
       },
       {
         "header": "10 Conclusion",
-        "header_is_the_only_section_on_the_page": true,
+        "header_is_the_only_section_on_the_page": false,
         "headings_begun": [
           "10 Conclusion"
         ],
         "in_force_at_top": "9 Recommendations, ethics, and reproducibility",
         "page": 17,
+        "sections_on_page": [
+          "9 Recommendations, ethics, and reproducibility",
+          "10 Conclusion"
+        ]
+      },
+      {
+        "header": "10 Conclusion",
+        "header_is_the_only_section_on_the_page": true,
+        "headings_begun": [],
+        "in_force_at_top": "10 Conclusion",
+        "page": 18,
         "sections_on_page": [
           "10 Conclusion"
         ]
@@ -1636,7 +1662,7 @@
           "A Pre-registration outcomes and protocol deviations"
         ],
         "in_force_at_top": "10 Conclusion",
-        "page": 18,
+        "page": 19,
         "sections_on_page": [
           "Appendix index",
           "A Pre-registration outcomes and protocol deviations"
@@ -1647,7 +1673,7 @@
         "header_is_the_only_section_on_the_page": true,
         "headings_begun": [],
         "in_force_at_top": "A Pre-registration outcomes and protocol deviations",
-        "page": 19,
+        "page": 20,
         "sections_on_page": [
           "A Pre-registration outcomes and protocol deviations"
         ]
@@ -1659,7 +1685,7 @@
           "B Paired test of net over-calling"
         ],
         "in_force_at_top": "A Pre-registration outcomes and protocol deviations",
-        "page": 20,
+        "page": 21,
         "sections_on_page": [
           "B Paired test of net over-calling"
         ]
@@ -1672,7 +1698,7 @@
           "D Per-corpus confusion matrices"
         ],
         "in_force_at_top": "B Paired test of net over-calling",
-        "page": 21,
+        "page": 22,
         "sections_on_page": [
           "C Simulated coverage of the gold-corrected intervals",
           "D Per-corpus confusion matrices"
@@ -1687,7 +1713,7 @@
           "G Provenance of tables, figures, and result files"
         ],
         "in_force_at_top": "D Per-corpus confusion matrices",
-        "page": 22,
+        "page": 23,
         "sections_on_page": [
           "E Open-judge prevalences and PPI++ variance decomposition",
           "F Raw-corpus cluster structure and exact ANOVA ICCs",
@@ -1699,7 +1725,7 @@
         "header_is_the_only_section_on_the_page": true,
         "headings_begun": [],
         "in_force_at_top": "G Provenance of tables, figures, and result files",
-        "page": 23,
+        "page": 24,
         "sections_on_page": [
           "G Provenance of tables, figures, and result files"
         ]
@@ -1711,7 +1737,7 @@
           "References"
         ],
         "in_force_at_top": "G Provenance of tables, figures, and result files",
-        "page": 24,
+        "page": 25,
         "sections_on_page": [
           "G Provenance of tables, figures, and result files",
           "References"
@@ -1722,7 +1748,7 @@
         "header_is_the_only_section_on_the_page": true,
         "headings_begun": [],
         "in_force_at_top": "References",
-        "page": 25,
+        "page": 26,
         "sections_on_page": [
           "References"
         ]
@@ -1732,7 +1758,7 @@
         "header_is_the_only_section_on_the_page": true,
         "headings_begun": [],
         "in_force_at_top": "References",
-        "page": 26,
+        "page": 27,
         "sections_on_page": [
           "References"
         ]
@@ -2288,26 +2314,8 @@
       "reader_kind": "program"
     },
     {
-      "build": "2dfa23a",
-      "entry": "D195",
-      "pages": [
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17,
-        19,
-        24
-      ],
-      "reader_kind": "program"
-    },
-    {
-      "build": "617f0d5",
-      "entry": "D202",
+      "build": "7605de7",
+      "entry": "D193",
       "pages": [
         9,
         10,
@@ -2326,8 +2334,25 @@
         23,
         24,
         25,
-        26,
-        27
+        26
+      ],
+      "reader_kind": "program"
+    },
+    {
+      "build": "2dfa23a",
+      "entry": "D195",
+      "pages": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        19,
+        24
       ],
       "reader_kind": "program"
     }
@@ -2352,9 +2377,9 @@
       "L34"
     ],
     "measurements_are_of_the_candidate_record": true,
-    "pages": 26,
+    "pages": 27,
     "pages_read_at_reading_size_by_a_person": 0,
-    "pages_read_at_reading_size_by_a_program": 26,
+    "pages_read_at_reading_size_by_a_program": 27,
     "pages_with_no_read_at_reading_size": [],
     "reads_by_a_person": 0
   }

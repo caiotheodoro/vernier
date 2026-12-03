@@ -35,8 +35,16 @@ CLAIMS: tuple[tuple[str, tuple[str, ...]], ...] = (
     (r"It also refuses \d+ of the (\d+) neutral\s+sentences", ("families", "prose-neutral-3", "n")),
     (r"have (\d+) standing findings\. Together", ("candidates", "read-data-path-closed", "standing_findings")),
 )
-# The places D209 names as moved by a retake after D186 was written.
-MOVED = {("families", "control", "n"), ("candidates", "prose-clause-closed", "standing_findings")}
+# The places D209 names as moved by a retake after D186 was written, and the two D210 names: the retake
+# on the thirteenth integration's merged tree, whose prose is ten branches' longer.
+MOVED_BY_ENTRY = {
+    "D209": {("families", "control", "n"), ("candidates", "prose-clause-closed", "standing_findings")},
+    "D210": {
+        ("candidates", "prose-argument-closed", "standing_findings"),
+        ("candidates", "prose-clause-closed", "standing_files"),
+    },
+}
+MOVED = set().union(*MOVED_BY_ENTRY.values())
 
 
 def _entry(number: str) -> str:
@@ -71,8 +79,11 @@ def test_the_counts_d186_types_differ_from_the_record_only_where_d202_says() -> 
 
 
 def test_d202_names_each_moved_place_and_the_entry_it_is_about() -> None:
-    entry = _entry("D209")
-    assert "D186" in entry and f"`{RECORD}`" in entry
-    for place in MOVED:
-        assert f"`{'.'.join(place)}`" in entry
-    assert "is not edited" in entry
+    for number, places in MOVED_BY_ENTRY.items():
+        entry = _entry(number)
+        assert "D186" in entry, number
+        if number == "D209":
+            assert f"`{RECORD}`" in entry
+        for place in places:
+            assert f"`{'.'.join(place)}`" in entry, (number, place)
+        assert "is not edited" in entry, number
