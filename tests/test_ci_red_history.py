@@ -124,10 +124,18 @@ def test_the_run_record_page_says_under_the_green_row_that_four_runs_were_not() 
     assert lead < page.index("## `"), "the lead stands above the first branch"
     section = page.split(f"## `{W10}`", 1)[1].split("\n## ", 1)[0]
     sentence = next(line for line in section.splitlines() if line.startswith(observe_ci_runs.NOT_A_GREEN_CHAIN))
-    assert "4 of the 5 runs listed did not conclude `success`" in sentence
+    # The record is retaken by every close, and a later reading lists the runs that came after the one this
+    # test was written on (the tenth branch's closed head ran once more, green). The four red runs and the
+    # sentence's form are held; the count of runs listed and the newest run are read from the record.
+    runs = _snapshot()["branches"][W10]["runs"]
+    assert len(W10_RED) == 4
+    assert f"4 of the {len(runs)} runs listed did not conclude `success`" in sentence
     for run_id, sha in W10_RED.items():
         assert f"{run_id} on `{sha}` (`failure`)" in sentence
-    green_id, green_sha = W10_GREEN
+    assert W10_GREEN[0] in {run["id"] for run in runs if run["conclusion"] == "success"}
+    newest = max(runs, key=lambda run: run["created_at"])
+    assert newest["conclusion"] == "success"
+    green_id, green_sha = newest["id"], newest["head_sha"][:12]
     assert f"The newest run listed, {green_id} on `{green_sha}`, concluded `success`; that is a statement about `{green_sha}` and not about the commits the other runs ran on." in sentence
     assert red.PAGE in page
 
