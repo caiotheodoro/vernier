@@ -1,0 +1,88 @@
+{
+  "blocks": {
+    "binary_interval_probability": {
+      "route": "per table, the share of resamples below the bar from nested binomials in scipy with the failing resamples found by an integer inequality; the sum over tables in exact fractions from a recurrence",
+      "tables": 4114,
+      "tables_by_outcome_above_caveat_fails": [
+        239,
+        270,
+        3605
+      ],
+      "values_compared": 223,
+      "values_differing": 0
+    },
+    "first_rater_category_counts": {
+      "route": "counted from data/labels/caio/primary.json on the frames of data/membership/V2-R2-153.json, as counts",
+      "values_compared": 2,
+      "values_differing": 0
+    },
+    "interval_at_the_bar": {
+      "active_manipulation": "the band is from the exact distribution: a binomial count of differing frames and a binomial split of the rest",
+      "band": "the quantile level give or take 5 standard errors of the share of 10000 resamples below a quantile (and of the second sample's, where there is one)",
+      "furthest_interval_end_from_the_second_routes_quantile": {
+        "active_manipulation": 0.004,
+        "ternary_hand_count": 0.006
+      },
+      "reading": "an interval end inside its band is what a correct interval looks like, and also what an interval wrong by less than the band's width looks like: this block's check is as fine as widest_band and no finer. A sentence counted as turning on the resampling has the bar inside the band, so another seed could give the other sentence",
+      "route": "tables rebuilt from the wording of the allocations; AC1 exact; each interval end held to a band around the same quantile of another computation of the bootstrap distribution",
+      "rows": 278,
+      "sentences_confirmed_with_the_whole_band_on_one_side_of_the_bar": 263,
+      "sentences_that_turn_on_the_resampling": 15,
+      "sweeps_not_ended_by_the_allocation_stop_at_disagreeing_frames": [
+        60
+      ],
+      "ternary_hand_count": "the band is from a second Monte Carlo: 20000 resamples, numpy Philox, seed 20261204; not exact",
+      "values_compared": 1681,
+      "values_differing": 0,
+      "widest_band": {
+        "active_manipulation": 0.024,
+        "ternary_hand_count": 0.023
+      }
+    },
+    "r2_g2_power": {
+      "grid": "the margins and the rates are the record's; every probability on them is recomputed, and what the grid should be is not this script's to say",
+      "probabilities_compared": 500,
+      "reference_margins": 10,
+      "route": "Fisher's two-sided p from scipy's hypergeometric pmf and the probability of the verdict from scipy's binomial pmf, in floats",
+      "values_compared": 693,
+      "values_differing": 0
+    },
+    "ternary_tolerance_exact": {
+      "beyond_that": "a relaxation over the second rater's totals (those reachable by changing at most d answers) puts AC1 below the bar for every d from 37 to 153",
+      "flows_enumerated_up_to_disagreeing_frames": 37,
+      "route": "six flows between the three hand counts enumerated for each count of disagreeing frames; AC1 from integer counts by a closed form",
+      "values_compared": 10,
+      "values_differing": 0
+    }
+  },
+  "decides": "nothing",
+  "differing": [],
+  "not": "a result, an estimate or a review by a person: it is the arithmetic of docs/R2-POWER-DESIGN.json worked a second time by a program that shares no code with the first; no second-rater label exists and every table is hypothetical",
+  "not_checked": [
+    "the digits of the registered interval's ends by a second route: a second route gives a band, not the Monte Carlo draw. The digits are held to the registered function itself, which is the same route",
+    "whether the models of how a second rater differs, the allocations and the grid are the right ones to have asked about",
+    "the entries the first record lists under not_computed, which neither derivation computes",
+    "the wording of the first record, beyond the four sentences and the names of its models"
+  ],
+  "of": "docs/R2-POWER-DESIGN.json",
+  "reads": "docs/R2-POWER-DESIGN.json; data/labels/caio/primary.json and data/membership/V2-R2-153.json as category counts; no stored label of any model, no result file",
+  "registered_function_on_every_table": {
+    "differing": [],
+    "interval_ends_compared": 556,
+    "interval_ends_differing": 0,
+    "sha256_when_run": {
+      "docs/R2-POWER-DESIGN.json": "d0909a240e84fb5fe93d59957f8a052881fb5db626efd10d45c140367d79345e",
+      "src/vernier/agreement/core.py": "388fa773bd16746e29f43853f0dcd363a4791f24491275363bd0af9ae2f0c94c",
+      "src/vernier/estimation/agreement_ci.py": "060f41dccee9a8a93c5ba7e97fe4aa189cf6a86e548d1d99f4b0132134f094bf"
+    },
+    "standing": "the definition applied again by the registration's own code path, not a second route: it shows the first derivation's vectorised interval prints that function's digits on every table, and shares the function's errors if it has any",
+    "tables": 278,
+    "what": "vernier.estimation.agreement_ci._percentile_ci_from_pairs called on every table of interval_at_the_bar, and each of its ends compared with the printed one to four places"
+  },
+  "schema": "vernier.r2_power_rederivation/1",
+  "shares_with_the_first_derivation": "numpy and the Python standard library; the bar 0.70, alpha 0.05 and the interval's 10000 resamples, restated here from docs/PREREG-V2.md and src/vernier/estimation/agreement_ci.py; no function, no module of this repository",
+  "status": "second_derivation_of_design_arithmetic_on_hypothetical_second_raters",
+  "values_compared": 2609,
+  "values_differing": 0,
+  "written_by": "scripts/r2_power_rederive.py"
+}
