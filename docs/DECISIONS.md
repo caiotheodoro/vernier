@@ -5839,7 +5839,7 @@ Written on `hillclimb/w10/vernier-paper-rc-eye-read-completion`, after D183, in 
 
 ---
 
-## D186 — The merged paper is read by a program on the candidate `7605de7`: pages 6 to 26, which no read covered after the tenth integration; two small corrections, one of them the tenth-wave verifier's N2; three defects added to the list and left; the candidate record rebuilt; no person has read any page (2026-12-03 UTC)
+## D193 — The merged paper is read by a program on the candidate `7605de7`: pages 6 to 26, which no read covered after the tenth integration; two small corrections, one of them the tenth-wave verifier's N2; three defects added to the list and left; the candidate record rebuilt; no person has read any page (2026-12-03 UTC)
 
 Written on `hillclimb/w11/vernier-paper-rc-merged-page-read`. No earlier entry is edited. This entry types no result. The tenth-wave verifier's nonblocking item N4: `docs/PAPER-RC.*` was of `71bfbc1`, and the paragraphs D181 and D182 merged into the sections on judge error, corrected prevalence and clustering had no read at all.
 

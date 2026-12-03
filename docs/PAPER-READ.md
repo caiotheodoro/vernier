@@ -8,7 +8,7 @@ judge") are what this answers.
 
 No number in this file is a result. `docs/PAPER-READ-COVERAGE.md` (generated) says which page
 of the present candidate has been read at reading size by which read, that every reader so far
-is a program, and which of the defects listed here a program can decide. Four reads are recorded, a fifth of the five pages the last corrections changed, and the read of the merged paper on the candidate `7605de7` (D186, "Fifth read" below);
+is a program, and which of the defects listed here a program can decide. Four reads are recorded, a fifth of the five pages the last corrections changed, and the read of the merged paper on the candidate `7605de7` (D193, "Fifth read" below);
 the third and later have their own sections at the end. Down to the runbook, the file is
 the first read (D163): its page numbers are PDF pages of the candidate `d90dbcc`, which
 `docs/PAPER-RC.md` recorded then, and its line numbers are of `paper/vernier.tex` at that
@@ -430,7 +430,7 @@ of a later build is written (runbook above), the five digests in the ledger coun
 pages if their words are still the ones read, and the twenty other pages keep their reads on
 the same condition.
 
-## Fifth read (D186): pages 6 to 26 of the candidate `7605de7`
+## Fifth read (D193): pages 6 to 26 of the candidate `7605de7`
 
 The tenth integration merged D181's and D182's paragraphs into the sections on judge error,
 corrected prevalence and clustering after the fourth read, and the tenth-wave verifier found
