@@ -164,9 +164,9 @@
       "refused_by_the_gate": 5
     }
   },
-  "fuzz_report_sha256": "4efd56dbbc9226ee75ae03c07dc7a1bea785e386b384798fe93a4a500bebda7f",
+  "fuzz_report_sha256": "3912ad34a641af1ac4418b792971def08c33f0bfda98472bae7eb27715d9219a",
   "fuzzer_sha256": "e76677dbbe1793149142e84c3be2d9220c20a1f3ccb731dce171e9be59e76b32",
-  "gate_sha256": "1c4f51081d09355cd0d6c5a8769ab81e352984066e0eeeb729e690b9c9705ae3",
+  "gate_sha256": "b8d9ecac89767f53e289bb3064cc9a9c7f4cb60192240140aeb4b5a4e0da963b",
   "heldout_3": {
     "lists": "scripts/registered_boundary_heldout_3.py",
     "lists_commit": "6b6c5a32795ffbaabf79c64d95fea47102969764",
@@ -1185,9 +1185,9 @@
     },
     {
       "family": "control",
-      "id": "control:docs/PRIVACY-CLOSE-ATTACKS.json:base.helpers_are_the_bases_bytes",
+      "id": "control:docs/PRIVACY-CLOSE-ATTACKS.json:added.helpers_are_the_bases_bytes",
       "refused_by": [],
-      "what": "docs/PRIVACY-CLOSE-ATTACKS.json: boolean `base.helpers_are_the_bases_bytes` turned over, a key listed for this record, at a place listed for it"
+      "what": "docs/PRIVACY-CLOSE-ATTACKS.json: boolean `added.helpers_are_the_bases_bytes` = true, a key listed for this record"
     },
     {
       "family": "control",

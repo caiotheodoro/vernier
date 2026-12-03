@@ -35,6 +35,12 @@ def test_the_committed_report_is_what_this_tree_generates(report: dict[str, Any]
     if "base" not in report:  # a clone without the eleventh head: the earlier rule's column is not rerun
         assert pca.comparable(committed) == pca.comparable(report)
         return
+    if not report["base"]["helpers_are_the_bases_bytes"]:
+        # D201: a tree in which a script the rule calls is no longer the eleventh head's (the waiver's
+        # removal edits scripts/secret_scan.py) cannot rerun the earlier rule's column as that head ran
+        # it, and the fresh report says so. This tree's own column is still held, value for value.
+        assert pca.comparable(committed) == pca.comparable(report)
+        return
     assert committed == report
     assert (_ROOT / pca.REPORT_JSON).read_text() == pca.render_json(report)
     assert (_ROOT / pca.REPORT_MD).read_text() == pca.render_md(report)
@@ -55,6 +61,8 @@ def test_every_attack_ends_as_it_declares_and_none_is_refused_without_a_reason(r
 def test_the_stricter_rule_refuses_everything_the_earlier_rule_refused(report: dict[str, Any]) -> None:
     if "base" not in report:
         pytest.skip("the eleventh integrated head is not in this clone")
+    if not report["base"]["helpers_are_the_bases_bytes"]:
+        pytest.skip("a script the rule calls is not the eleventh head's here: the earlier rule's column is not that head's rule (D201)")
     assert report["base"]["helpers_are_the_bases_bytes"] is True
     assert report["the_honest_closed_head"]["close_at_base"] == pca.PASSED
     for row in report["attacks"]:

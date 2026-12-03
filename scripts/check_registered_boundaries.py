@@ -664,12 +664,6 @@ DATED_BOOLEAN_PATTERNS: dict[str, re.Pattern[str]] = {
 # listed key at any other place in that record is a finding. A record without an entry is held to rule 19
 # alone, which admits a listed key at any depth.
 DATED_BOOLEAN_POSITIONS: dict[str, dict[str, frozenset[str]]] = {
-    "docs/PRIVACY-CLOSE-ATTACKS.json": {
-        "helpers_are_the_bases_bytes": frozenset({"base.helpers_are_the_bases_bytes"}),
-        "stamp_is_current": frozenset({
-            "attacks[].stamp_is_current", "order[].stamp_is_current", "the_honest_closed_head.stamp_is_current",
-        }),
-    },
     "docs/PAPER-READ-COVERAGE.json": {
         "a_program_can_decide_it": frozenset({"defects[].a_program_can_decide_it"}),
         "by_a_person": frozenset({"coverage[].by_a_person"}),

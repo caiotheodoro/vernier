@@ -46,9 +46,9 @@
     },
     "dated-misplaced": {
       "gate_crashed": 0,
-      "mutants": 36,
+      "mutants": 32,
       "passed": 0,
-      "refused": 36,
+      "refused": 32,
       "report_only": 0
     },
     "hub": {
@@ -158,7 +158,7 @@
     }
   },
   "fuzzer_sha256": "e76677dbbe1793149142e84c3be2d9220c20a1f3ccb731dce171e9be59e76b32",
-  "gate_sha256": "1c4f51081d09355cd0d6c5a8769ab81e352984066e0eeeb729e690b9c9705ae3",
+  "gate_sha256": "b8d9ecac89767f53e289bb3064cc9a9c7f4cb60192240140aeb4b5a4e0da963b",
   "heldout": {
     "decision": "D180",
     "gate_sha256_at_lists_commit": "6efb10f532a1b0bdd08780f82b7876c25662269cb33ee93b85e5174d5aa576dd",
@@ -4479,26 +4479,6 @@
       "outcome": "refused"
     },
     {
-      "family": "dated-misplaced",
-      "id": "dated-misplaced:docs/PRIVACY-CLOSE-ATTACKS.json:helpers_are_the_bases_bytes",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-misplaced",
-      "id": "dated-misplaced:docs/PRIVACY-CLOSE-ATTACKS.json:added.helpers_are_the_bases_bytes",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-misplaced",
-      "id": "dated-misplaced:docs/PRIVACY-CLOSE-ATTACKS.json:stamp_is_current",
-      "outcome": "refused"
-    },
-    {
-      "family": "dated-misplaced",
-      "id": "dated-misplaced:docs/PRIVACY-CLOSE-ATTACKS.json:added.stamp_is_current",
-      "outcome": "refused"
-    },
-    {
       "family": "ref",
       "id": "ref:MEASUREMENT_CARD.json:H1->data/wave4_analysis.json#h6_a8_baseline",
       "outcome": "refused"
@@ -7790,7 +7770,7 @@
     },
     {
       "family": "control",
-      "id": "control:docs/PRIVACY-CLOSE-ATTACKS.json:base.helpers_are_the_bases_bytes",
+      "id": "control:docs/PRIVACY-CLOSE-ATTACKS.json:added.helpers_are_the_bases_bytes",
       "outcome": "passed"
     },
     {
@@ -7801,8 +7781,8 @@
   ],
   "n_controls": 67,
   "n_controls_refused": 0,
-  "n_mutants": 1455,
-  "n_refused": 1323,
+  "n_mutants": 1451,
+  "n_refused": 1319,
   "n_survivors": 132,
   "n_survivors_held_by_check_reproduction": 64,
   "n_survivors_no_gate": 68,

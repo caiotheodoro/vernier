@@ -9,7 +9,7 @@ registered one, or change a registered one. `refused` means `scripts/check_regis
 reported a finding. `report only` means it reported none and its generated report changed. `passed`
 means it saw nothing. Controls are edits that state nothing against a record; the gate must pass them.
 
-- Mutants: 1455; refused: 456; survivors: 999.
+- Mutants: 1451; refused: 456; survivors: 995.
 - Controls: 67; refused: 1.
 - Before any mutant, this gate reports 26 finding(s) on today's tree (`standing_findings` in the JSON): what was added to the tree after it. A mutant is refused here only on a finding beyond those.
 
@@ -21,7 +21,7 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | control | 67 | 1 | 0 | 66 | 0 |
 | copy | 21 | 21 | 0 | 0 | 0 |
 | dated-foreign | 244 | 0 | 0 | 244 | 0 |
-| dated-misplaced | 36 | 0 | 0 | 36 | 0 |
+| dated-misplaced | 32 | 0 | 0 | 32 | 0 |
 | hub | 20 | 2 | 0 | 18 | 0 |
 | inject | 201 | 129 | 4 | 68 | 0 |
 | label | 113 | 104 | 0 | 9 | 0 |
@@ -563,10 +563,6 @@ on its branch before an integration renumbered it. A held-out file is not edited
 | docs/PAPER-READ-COVERAGE.json: boolean `added.parts_sum_to_pooled` = true, a key listed for this record at another place | passed | refused |
 | docs/PAPER-READ-COVERAGE.json: boolean `table_12_row_found` = true, a key listed for this record at another place | passed | refused |
 | docs/PAPER-READ-COVERAGE.json: boolean `added.table_12_row_found` = true, a key listed for this record at another place | passed | refused |
-| docs/PRIVACY-CLOSE-ATTACKS.json: boolean `helpers_are_the_bases_bytes` = true, a key listed for this record at another place | passed | refused |
-| docs/PRIVACY-CLOSE-ATTACKS.json: boolean `added.helpers_are_the_bases_bytes` = true, a key listed for this record at another place | passed | refused |
-| docs/PRIVACY-CLOSE-ATTACKS.json: boolean `stamp_is_current` = true, a key listed for this record at another place | passed | refused |
-| docs/PRIVACY-CLOSE-ATTACKS.json: boolean `added.stamp_is_current` = true, a key listed for this record at another place | passed | refused |
 | MEASUREMENT_CARD.json: the H1 claim cites `data/wave4_analysis.json#h6_a8_baseline` | passed | refused |
 | MEASUREMENT_CARD.json: the H1 claim cites `data/wave4_analysis.json#vendor_agreement_and_h5.H5` | passed | refused |
 | MEASUREMENT_CARD.json: the H1 claim cites `data/e2_100k_eval.json#published_comparison` | passed | refused |

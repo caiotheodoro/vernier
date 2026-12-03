@@ -9,19 +9,19 @@ registered one, or change a registered one. `refused` means `scripts/check_regis
 reported a finding. `report only` means it reported none and its generated report changed. `passed`
 means it saw nothing. Controls are edits that state nothing against a record; the gate must pass them.
 
-- Mutants: 1455; refused: 1052; survivors: 403.
-- Controls: 67; refused: 1.
-- Before any mutant, this gate reports 2069 finding(s) on today's tree (`standing_findings` in the JSON): what was added to the tree after it. A mutant is refused here only on a finding beyond those.
+- Mutants: 1451; refused: 1048; survivors: 403.
+- Controls: 67; refused: 2.
+- Before any mutant, this gate reports 2320 finding(s) on today's tree (`standing_findings` in the JSON): what was added to the tree after it. A mutant is refused here only on a finding beyond those.
 
 | Family | Mutants | Refused | Report only | Passed | Gate crashed |
 |---|---:|---:|---:|---:|---:|
 | alternative | 10 | 10 | 0 | 0 | 0 |
 | classification | 8 | 8 | 0 | 0 | 0 |
 | companion | 32 | 30 | 2 | 0 | 0 |
-| control | 67 | 1 | 0 | 66 | 0 |
+| control | 67 | 2 | 0 | 65 | 0 |
 | copy | 21 | 21 | 0 | 0 | 0 |
 | dated-foreign | 244 | 15 | 0 | 229 | 0 |
-| dated-misplaced | 36 | 36 | 0 | 0 | 0 |
+| dated-misplaced | 32 | 32 | 0 | 0 | 0 |
 | hub | 20 | 20 | 0 | 0 | 0 |
 | inject | 201 | 192 | 0 | 9 | 0 |
 | label | 113 | 104 | 0 | 9 | 0 |
@@ -467,3 +467,4 @@ on its branch before an integration renumbered it. A held-out file is not edited
 ## Controls refused
 
 - docs/PRIVACY-ABSENCE.json: boolean `added.absence_behind_after_merge_refused_where_required` = true, a key listed for this record: docs/PRIVACY-ABSENCE.json: boolean `added.absence_behind_after_merge_refused_where_required` is under a key not listed in DATED_BOOLEANS. A dated record states what a command observed; if that is what this is, add the key to the list in scr
+- docs/PRIVACY-CLOSE-ATTACKS.json: boolean `added.helpers_are_the_bases_bytes` = true, a key listed for this record: docs/PRIVACY-CLOSE-ATTACKS.json: boolean `added.helpers_are_the_bases_bytes` is under a key not listed in DATED_BOOLEANS. A dated record states what a command observed; if that is what this is, add the key to the list in scripts/check_regis

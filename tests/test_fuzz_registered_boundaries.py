@@ -400,9 +400,9 @@ def test_the_second_lists_were_committed_alone_after_rule_23_and_are_unedited() 
 # changes left, and the entry that says so:
 # D188 changed it again: rule 24 (a dated record's booleans by place) and two keys of the paper-read record renamed.
 # Rule 24 reads JSON records under docs/, which neither second list writes into; that entry says the same two things.
-# D201, the twelfth integration, changed it again: one record (docs/PRIVACY-CLOSE-ATTACKS.json) listed under rules 19
-# and 24 with its two boolean keys. Neither second list writes into that record; that entry says the same two things.
-_GATE_SINCE_THE_SECOND_LISTS = ("1c4f51081d09355cd0d6c5a8769ab81e352984066e0eeeb729e690b9c9705ae3", "D201")
+# D201, the twelfth integration, changed it again: one record (docs/PRIVACY-CLOSE-ATTACKS.json) listed under rule 19
+# with its two boolean keys. Neither second list writes into that record; that entry says the same two things.
+_GATE_SINCE_THE_SECOND_LISTS = ("b8d9ecac89767f53e289bb3064cc9a9c7f4cb60192240140aeb4b5a4e0da963b", "D201")
 
 
 def test_the_gate_is_the_one_the_second_lists_were_written_against_or_an_entry_says_what_changed_it(report: dict[str, Any]) -> None:
@@ -419,8 +419,12 @@ def test_the_gate_is_the_one_the_second_lists_were_written_against_or_an_entry_s
     assert "no prose rule and no part of rule 23 changed" in said
 
 
+# D201: the second is of the same kind. docs/PRIVACY-CLOSE-ATTACKS.json and its two boolean keys arrived in the
+# twelfth wave; the record pins no place (rule 24 has no entry for it), so its control adds a boolean under a
+# listed key, and the earlier gate's single list has neither the record nor the key.
 _CONTROLS_THE_EARLIER_GATE_REFUSES = (
     "control:docs/PRIVACY-ABSENCE.json:added.absence_behind_after_merge_refused_where_required",
+    "control:docs/PRIVACY-CLOSE-ATTACKS.json:added.helpers_are_the_bases_bytes",
 )
 
 

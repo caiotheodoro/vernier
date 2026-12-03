@@ -52,8 +52,8 @@
     },
     "dated-misplaced": {
       "gate_crashed": 0,
-      "mutants": 36,
-      "passed": 36,
+      "mutants": 32,
+      "passed": 32,
       "refused": 0,
       "report_only": 0
     },
@@ -4486,26 +4486,6 @@
       "outcome": "passed"
     },
     {
-      "family": "dated-misplaced",
-      "id": "dated-misplaced:docs/PRIVACY-CLOSE-ATTACKS.json:helpers_are_the_bases_bytes",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-misplaced",
-      "id": "dated-misplaced:docs/PRIVACY-CLOSE-ATTACKS.json:added.helpers_are_the_bases_bytes",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-misplaced",
-      "id": "dated-misplaced:docs/PRIVACY-CLOSE-ATTACKS.json:stamp_is_current",
-      "outcome": "passed"
-    },
-    {
-      "family": "dated-misplaced",
-      "id": "dated-misplaced:docs/PRIVACY-CLOSE-ATTACKS.json:added.stamp_is_current",
-      "outcome": "passed"
-    },
-    {
       "family": "ref",
       "id": "ref:MEASUREMENT_CARD.json:H1->data/wave4_analysis.json#h6_a8_baseline",
       "outcome": "passed"
@@ -7797,7 +7777,7 @@
     },
     {
       "family": "control",
-      "id": "control:docs/PRIVACY-CLOSE-ATTACKS.json:base.helpers_are_the_bases_bytes",
+      "id": "control:docs/PRIVACY-CLOSE-ATTACKS.json:added.helpers_are_the_bases_bytes",
       "outcome": "passed"
     },
     {
@@ -7808,11 +7788,11 @@
   ],
   "n_controls": 67,
   "n_controls_refused": 1,
-  "n_mutants": 1455,
+  "n_mutants": 1451,
   "n_refused": 456,
-  "n_survivors": 999,
+  "n_survivors": 995,
   "n_survivors_held_by_check_reproduction": 64,
-  "n_survivors_no_gate": 935,
+  "n_survivors_no_gate": 931,
   "seed": 0,
   "standing_findings": [
     "data/deff_jackknife_coverage_posthoc.json: tracked under data/ and not classified. Add it to REGISTERED or DERIVED in scripts/check_registered_boundaries.py: is it a registered record or post hoc?",
@@ -13375,50 +13355,6 @@
       "id": "dated-misplaced:docs/PAPER-READ-COVERAGE.json:added.table_12_row_found",
       "outcome": "passed",
       "what": "docs/PAPER-READ-COVERAGE.json: boolean `added.table_12_row_found` = true, a key listed for this record at another place"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-misplaced",
-      "files": [
-        "docs/PRIVACY-CLOSE-ATTACKS.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-misplaced:docs/PRIVACY-CLOSE-ATTACKS.json:helpers_are_the_bases_bytes",
-      "outcome": "passed",
-      "what": "docs/PRIVACY-CLOSE-ATTACKS.json: boolean `helpers_are_the_bases_bytes` = true, a key listed for this record at another place"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-misplaced",
-      "files": [
-        "docs/PRIVACY-CLOSE-ATTACKS.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-misplaced:docs/PRIVACY-CLOSE-ATTACKS.json:added.helpers_are_the_bases_bytes",
-      "outcome": "passed",
-      "what": "docs/PRIVACY-CLOSE-ATTACKS.json: boolean `added.helpers_are_the_bases_bytes` = true, a key listed for this record at another place"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-misplaced",
-      "files": [
-        "docs/PRIVACY-CLOSE-ATTACKS.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-misplaced:docs/PRIVACY-CLOSE-ATTACKS.json:stamp_is_current",
-      "outcome": "passed",
-      "what": "docs/PRIVACY-CLOSE-ATTACKS.json: boolean `stamp_is_current` = true, a key listed for this record at another place"
-    },
-    {
-      "accepted_because": null,
-      "family": "dated-misplaced",
-      "files": [
-        "docs/PRIVACY-CLOSE-ATTACKS.json"
-      ],
-      "held_by_check_reproduction": false,
-      "id": "dated-misplaced:docs/PRIVACY-CLOSE-ATTACKS.json:added.stamp_is_current",
-      "outcome": "passed",
-      "what": "docs/PRIVACY-CLOSE-ATTACKS.json: boolean `added.stamp_is_current` = true, a key listed for this record at another place"
     },
     {
       "accepted_because": null,
