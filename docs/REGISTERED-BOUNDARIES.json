@@ -2440,6 +2440,8 @@
     "docs/UNCERTAINTY-SENSITIVITY.md",
     "docs/UPSTREAM-FINDINGS.md",
     "docs/WAIVER-REHEARSAL-CHAIN.md",
+    "docs/WAIVER-RULE-DECISION.json",
+    "docs/WAIVER-RULE-DECISION.md",
     "docs/WAVES.md",
     "scripts/export_hf_dataset.py",
     "scripts/export_hf_model.py",
@@ -2696,6 +2698,7 @@
     "docs/REGISTERED-BOUNDARY-FUZZ-BASELINE.json",
     "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json",
     "docs/REGISTERED-BOUNDARY-FUZZ.json",
+    "docs/WAIVER-RULE-DECISION.json",
     "space/public/data/frames.json",
     "space/public/data/stats.json"
   ],

@@ -1,0 +1,57 @@
+{
+  "what": "`make check-ci-runs-status` on the commit the tenth wave rehearsed and on that branch's commit after the handoff block was regenerated, each as committed in a scratch worktree, with no removal applied; and the merge commits between each commit and the commit its run record is of. Written by `python3 scripts/waiver_rule_decision.py reproduce-cause`. Nothing else was run: no rehearsal and no `make validate`.",
+  "python": "3.11.18",
+  "commits": {
+    "rehearsed": {
+      "commit": "2a376e065786759519fe8eb6299ec72699e31af2",
+      "run_record_is_of": "775d3100e00c09f666ca6fae1ed82857b109559b",
+      "merges_since_the_run_record": [
+        "53d3d53ce227fa341e5bd25acdac8e7c0ff56388"
+      ],
+      "chain_cheap_gates": [
+        "check-ci-runs-status",
+        "check-paper-rc-status",
+        "check-registered-boundaries",
+        "check-evidence-archive"
+      ],
+      "gate": {
+        "command": "make check-ci-runs-status",
+        "exit": 2,
+        "last_line": "ci-runs-status: REFUSING: docs/HANDOFF.md does not say what is true of docs/CI-RUNS.json at this commit. It should read:"
+      }
+    },
+    "block_regenerated": {
+      "commit": "de0397c62f59c98ea96b8de046d6b06e12892120",
+      "run_record_is_of": "775d3100e00c09f666ca6fae1ed82857b109559b",
+      "merges_since_the_run_record": [
+        "53d3d53ce227fa341e5bd25acdac8e7c0ff56388"
+      ],
+      "chain_cheap_gates": [
+        "check-ci-runs-status",
+        "check-paper-rc-status",
+        "check-registered-boundaries",
+        "check-evidence-archive"
+      ],
+      "gate": {
+        "command": "make check-ci-runs-status",
+        "exit": 0,
+        "last_line": "ci-runs-status: the record predates an integration, and the handoff says so"
+      },
+      "ancestors_checked": [
+        "2a376e065786759519fe8eb6299ec72699e31af2"
+      ]
+    }
+  },
+  "rule_base": "d649a6cbc911effc341b03667946b882b184473b",
+  "rule_files_at_base": {
+    "scripts/history_waiver_followup.py": "e9fba5b6a521c6a20923910900f159a182e8ba44",
+    "tests/test_history_waiver_followup.py": "905721b9d4b522a77a1693b22eed3aa078fd170a",
+    "tests/test_history_waiver_owner.py": "10b6124d9f97868d248418d6110d2f2281aa9e91"
+  },
+  "rule_files_as_rehearsed": {
+    "scripts/history_waiver_followup.py": "30c8efa8c7dedff947d107469722bad6cac35d72",
+    "tests/test_history_waiver_followup.py": "229224d4d3cd9ac4ed7d39249e26ea29fd2bb31b",
+    "tests/test_history_waiver_owner.py": "1fe6b8810eac6b4b7faae504a3b78224028daa96",
+    "tests/test_waiver_rehearsal_rule.py": "ac39d8104b3f3711be96b19e0b9f8eeb8282f119"
+  }
+}
