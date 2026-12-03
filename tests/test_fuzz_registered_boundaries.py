@@ -400,7 +400,7 @@ def test_the_second_lists_were_committed_alone_after_rule_23_and_are_unedited() 
 # changes left, and the entry that says so:
 # D188 changed it again: rule 24 (a dated record's booleans by place) and two keys of the paper-read record renamed.
 # Rule 24 reads JSON records under docs/, which neither second list writes into; that entry says the same two things.
-_GATE_SINCE_THE_SECOND_LISTS = ("bb4b13a49d88e77cb01cbbb84efce3515e88b0684aaf2f1d4df4faa39e172b79", "D188")
+_GATE_SINCE_THE_SECOND_LISTS = ("3cd5c9b6d369640656ee0b5a9ed218b3c36440929eb1195851434834dee7e8c4", "D188")
 
 
 def test_the_gate_is_the_one_the_second_lists_were_written_against_or_an_entry_says_what_changed_it(report: dict[str, Any]) -> None:

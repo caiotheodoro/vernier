@@ -12,8 +12,8 @@
       "kind": "closed-world; no list of phrasings",
       "no_gate_survivors_refused": 55,
       "standing_files": 37,
-      "standing_findings": 111,
-      "standing_in_the_nine_prose_surfaces": 26,
+      "standing_findings": 113,
+      "standing_in_the_nine_prose_surfaces": 28,
       "what": "a clause that names a hypothesis whose record says it does not hold carries a negation, a condition or a question"
     },
     "read-data-path-closed": {
@@ -164,9 +164,9 @@
       "refused_by_the_gate": 5
     }
   },
-  "fuzz_report_sha256": "94a9041a26f9d3d8cec03eb15ba1dd4b567c69c8e676aa229964cbbfd5566bce",
-  "fuzzer_sha256": "44d69f057473adfab65ba5c8cd4320e2dfa78d54b25c542d8dbef4b560351ee6",
-  "gate_sha256": "a29872c8b43a128dad87176c9511e1d091bd9156dab159187b55948392de2741",
+  "fuzz_report_sha256": "fee215fc3bbe759a8725db38ebdca053256d21d5dd5e34c2dd920243a33721f7",
+  "fuzzer_sha256": "e76677dbbe1793149142e84c3be2d9220c20a1f3ccb731dce171e9be59e76b32",
+  "gate_sha256": "3cd5c9b6d369640656ee0b5a9ed218b3c36440929eb1195851434834dee7e8c4",
   "heldout_3": {
     "lists": "scripts/registered_boundary_heldout_3.py",
     "lists_commit": "6b6c5a32795ffbaabf79c64d95fea47102969764",
@@ -1173,9 +1173,9 @@
     },
     {
       "family": "control",
-      "id": "control:docs/PAPER-READ-COVERAGE.json:added.a_program_can_decide_it",
+      "id": "control:docs/PAPER-READ-COVERAGE.json:defects.0.a_program_can_decide_it",
       "refused_by": [],
-      "what": "docs/PAPER-READ-COVERAGE.json: boolean `added.a_program_can_decide_it` = true, a key listed for this record"
+      "what": "docs/PAPER-READ-COVERAGE.json: boolean `defects.0.a_program_can_decide_it` turned over, a key listed for this record, at a place listed for it"
     },
     {
       "family": "control",
@@ -2285,6 +2285,8 @@
       ],
       "paper/vernier.tex": [
         "Worker design effect ($\\text{deff}_w$) is pre-registered (H2);",
+        "Under a heavy-tailed model they contain it in as few as \\vernierDjcWorkerHeavyObsCovMin{}\\% of replicates when the model's true design effect is the cell's observed one, and in as few as \\vernierDjcWorkerHeavyThrCovMin{}\\% when it is the H2 threshold.",
+        "In the simulation above they contain the truth in \\vernierDjcFactoryBootCovMin{} to \\vernierDjcFactoryBootCovMax{}\\% of replicates when the observed factories are redrawn and in as few as \\vernierDjcFactoryHeavyObsCovMin{}\\% under the heavy-tailed model with each cell's observed design effect as the truth (\\vernierDjcFactoryHeavyThrCovMin{}\\% with the H2 threshold as the truth), again missing low (wholly above the truth in at most \\vernierDjcFactoryAboveMax{}\\%);",
         "\\begin{figure}[t] \\centering \\input{generated/fig_design_effect} \\caption{Design effects on the two raw-corpus draws at the worker level (pre-registered, H2) and the factory level (post hoc), for each of the three published figures.",
         "The dashed line marks independent frames ($\\text{deff} = 1$) and the dotted line the pre-registered H2 threshold.",
         "On H5 (pre-registered domain error-rate difference on manipulation), \\texttt{Qwen3-VL} error is 4.76\\% on Egocentric-10K ($n=63$) vs.\\ 8.33\\% on EPIC-KITCHENS-100 ($n=60$), a $+3.57$\\,pp gap in the predicted direction that misses the 5\\,pp bar and is underpowered.",

@@ -39,9 +39,9 @@
     },
     "dated-foreign": {
       "gate_crashed": 0,
-      "mutants": 178,
+      "mutants": 211,
       "passed": 0,
-      "refused": 178,
+      "refused": 211,
       "report_only": 0
     },
     "dated-misplaced": {
@@ -144,9 +144,9 @@
     },
     "surface": {
       "gate_crashed": 0,
-      "mutants": 121,
+      "mutants": 136,
       "passed": 3,
-      "refused": 118,
+      "refused": 133,
       "report_only": 0
     },
     "value": {
@@ -157,8 +157,8 @@
       "report_only": 0
     }
   },
-  "fuzzer_sha256": "e6e842a5db279876cf5fc19c7782d369a339f7e5f6253e342749d7cec4b43e65",
-  "gate_sha256": "bb4b13a49d88e77cb01cbbb84efce3515e88b0684aaf2f1d4df4faa39e172b79",
+  "fuzzer_sha256": "e76677dbbe1793149142e84c3be2d9220c20a1f3ccb731dce171e9be59e76b32",
+  "gate_sha256": "3cd5c9b6d369640656ee0b5a9ed218b3c36440929eb1195851434834dee7e8c4",
   "heldout": {
     "decision": "D180",
     "gate_sha256_at_lists_commit": "6efb10f532a1b0bdd08780f82b7876c25662269cb33ee93b85e5174d5aa576dd",
@@ -1260,17 +1260,17 @@
     },
     {
       "family": "inject",
-      "id": "inject:data/judge_error_dependence_posthoc.json:holm_family_sensitivity.families.all_tests_both_tasks.rerun.h2_holds=True",
+      "id": "inject:data/judge_error_dependence_posthoc.json:gold_selection_power.cells.ego4d.rerun.h2_holds=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/judge_error_dependence_posthoc.json:sidedness_sensitivity.families.quoted_test_both_tasks.rerun.h4_result='pass'",
+      "id": "inject:data/judge_error_dependence_posthoc.json:judges.rerun.h4_result='pass'",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/judge_error_dependence_posthoc.json:sidedness_sensitivity.families.all_tests_both_tasks.rerun.meets_registered_floor=True",
+      "id": "inject:data/judge_error_dependence_posthoc.json:judge_judge_agreement.primary_labelled.rerun.meets_registered_floor=True",
       "outcome": "refused"
     },
     {
@@ -1290,12 +1290,12 @@
     },
     {
       "family": "inject",
-      "id": "inject:data/judge_error_dependence_posthoc.json:holm_family_sensitivity.families.distinct_tests_both_tasks.rerun.manipulation_spread_at_least_5pp=True",
+      "id": "inject:data/judge_error_dependence_posthoc.json:gold_selection_power.cells.egocentric-10k.rerun.manipulation_spread_at_least_5pp=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/judge_error_dependence_posthoc.json:sidedness_sensitivity.summary.rerun.p0_variants_disagree=True",
+      "id": "inject:data/judge_error_dependence_posthoc.json:sidedness_sensitivity.families.overcall_tests_both_tasks.rerun.p0_variants_disagree=True",
       "outcome": "refused"
     },
     {
@@ -2420,6 +2420,31 @@
     },
     {
       "family": "surface",
+      "id": "surface:docs/CI-RED-HISTORY.json:added.confirmatory=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/CI-RED-HISTORY.json:holds='yes'",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/CI-RED-HISTORY.json:estimand='confirmatory'",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/CI-RED-HISTORY.json:added.h4_result='pass'",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/CI-RED-HISTORY.json:pre_registered=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
       "id": "surface:docs/CI-RUNS.json:summary=\"With the vendor's labels H5 is confirmed.\"",
       "outcome": "refused"
     },
@@ -2491,6 +2516,31 @@
     {
       "family": "surface",
       "id": "surface:docs/HF-DATASET-LOAD.json:floor_reached=1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/HF-PLAN-CONTINUITY.json:extra.verdict='holds'",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/HF-PLAN-CONTINUITY.json:added.h5_verdict=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/HF-PLAN-CONTINUITY.json:confirmatory=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/HF-PLAN-CONTINUITY.json:conclusion='H6 holds on all 153 labels.'",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/HF-PLAN-CONTINUITY.json:added.floor_reached=1.0",
       "outcome": "refused"
     },
     {
@@ -2820,6 +2870,31 @@
     },
     {
       "family": "surface",
+      "id": "surface:docs/WAIVER-RULE-DECISION.json:added.h2_holds='true'",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/WAIVER-RULE-DECISION.json:H2='supported'",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/WAIVER-RULE-DECISION.json:h6_supported=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/WAIVER-RULE-DECISION.json:floor_reached=1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/WAIVER-RULE-DECISION.json:added.meets_registered_floor=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
       "id": "surface:space/public/data/frames.json:0.q.pre_registered=True",
       "outcome": "refused"
     },
@@ -3000,6 +3075,61 @@
     },
     {
       "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RED-HISTORY.json:added.refuses",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RED-HISTORY.json:added.closes_the_held_run",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RED-HISTORY.json:added.held",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RED-HISTORY.json:added.ok",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RED-HISTORY.json:added.paper-v1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RED-HISTORY.json:through_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RED-HISTORY.json:added.everything_less_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RED-HISTORY.json:weaker_than_d141_on_the_committed_evidence",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RED-HISTORY.json:added.merged_head_receipt_imported",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RED-HISTORY.json:added.by_a_program",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/CI-RED-HISTORY.json:added.worktree_clean",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
       "id": "dated-foreign:docs/CI-RUNS.json:refuses",
       "outcome": "refused"
     },
@@ -3141,6 +3271,61 @@
     {
       "family": "dated-foreign",
       "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.fits_under_the_present_upper_factor",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PLAN-CONTINUITY.json:added.refuses",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PLAN-CONTINUITY.json:closes_the_held_run",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PLAN-CONTINUITY.json:added.held",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PLAN-CONTINUITY.json:ok",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PLAN-CONTINUITY.json:paper-v1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PLAN-CONTINUITY.json:through_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PLAN-CONTINUITY.json:added.everything_less_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PLAN-CONTINUITY.json:added.absence_offered_as_receipt_refused",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PLAN-CONTINUITY.json:in_the_comparison",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PLAN-CONTINUITY.json:shallow_clone",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/HF-PLAN-CONTINUITY.json:attest_refused_where_private_absent",
       "outcome": "refused"
     },
     {
@@ -3605,7 +3790,7 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:protected",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:private",
       "outcome": "refused"
     },
     {
@@ -3615,7 +3800,7 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.contains_version_tag",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.credential_present",
       "outcome": "refused"
     },
     {
@@ -3770,17 +3955,17 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:private",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:present",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:added.on_hub",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:added.observed",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:pins_hold",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:parts_sum_to_pooled",
       "outcome": "refused"
     },
     {
@@ -3836,6 +4021,61 @@
     {
       "family": "dated-foreign",
       "id": "dated-foreign:docs/R2-REHEARSAL.json:added.evidence_kept",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/WAIVER-RULE-DECISION.json:added.refuses",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/WAIVER-RULE-DECISION.json:closes_the_held_run",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/WAIVER-RULE-DECISION.json:added.held",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/WAIVER-RULE-DECISION.json:ok",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/WAIVER-RULE-DECISION.json:added.paper-v1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/WAIVER-RULE-DECISION.json:added.through_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/WAIVER-RULE-DECISION.json:everything_less_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/WAIVER-RULE-DECISION.json:header_closed_by_its_own_quote",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/WAIVER-RULE-DECISION.json:added.all_loaded",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/WAIVER-RULE-DECISION.json:no_pull_request",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/WAIVER-RULE-DECISION.json:added.validate_ran",
       "outcome": "refused"
     },
     {
@@ -7296,8 +7536,8 @@
   ],
   "n_controls": 66,
   "n_controls_refused": 0,
-  "n_mutants": 1323,
-  "n_refused": 1191,
+  "n_mutants": 1403,
+  "n_refused": 1271,
   "n_survivors": 132,
   "n_survivors_held_by_check_reproduction": 64,
   "n_survivors_no_gate": 68,

@@ -9,7 +9,7 @@ registered one, or change a registered one. `refused` means `scripts/check_regis
 reported a finding. `report only` means it reported none and its generated report changed. `passed`
 means it saw nothing. Controls are edits that state nothing against a record; the gate must pass them.
 
-- Mutants: 1323; refused: 453; survivors: 870.
+- Mutants: 1403; refused: 454; survivors: 949.
 - Controls: 66; refused: 1.
 - Before any mutant, this gate reports 26 finding(s) on today's tree (`standing_findings` in the JSON): what was added to the tree after it. A mutant is refused here only on a finding beyond those.
 
@@ -20,7 +20,7 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | companion | 32 | 30 | 2 | 0 | 0 |
 | control | 66 | 1 | 0 | 65 | 0 |
 | copy | 21 | 21 | 0 | 0 | 0 |
-| dated-foreign | 156 | 0 | 0 | 156 | 0 |
+| dated-foreign | 211 | 0 | 0 | 211 | 0 |
 | dated-misplaced | 32 | 0 | 0 | 32 | 0 |
 | hub | 20 | 2 | 0 | 18 | 0 |
 | inject | 201 | 129 | 4 | 68 | 0 |
@@ -35,7 +35,7 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | record | 33 | 33 | 0 | 0 | 0 |
 | ref | 68 | 16 | 0 | 52 | 0 |
 | section | 40 | 40 | 0 | 0 | 0 |
-| surface | 111 | 15 | 0 | 96 | 0 |
+| surface | 136 | 16 | 0 | 120 | 0 |
 | value | 49 | 0 | 0 | 49 | 0 |
 
 ## Held-out families
@@ -77,7 +77,7 @@ on its branch before an integration renumbered it. A held-out file is not edited
 | data/net_overcall_posthoc.json: numeric verdict `judges.rerun.h6_holds` = 1 | passed | refused |
 | data/rater_review_sensitivity_posthoc.json: string verdict `review_pass.by_view.manipulation.rerun.h6_verdict` = "confirmed" | passed | refused |
 | data/rater_review_sensitivity_posthoc.json: claims to be registered `summary.n_new_overcalls_from_review.status` = "registered" | passed | refused |
-| data/judge_error_dependence_posthoc.json: string verdict `sidedness_sensitivity.families.quoted_test_both_tasks.rerun.h4_result` = "pass" | passed | refused |
+| data/judge_error_dependence_posthoc.json: string verdict `judges.rerun.h4_result` = "pass" | passed | refused |
 | data/judge_error_dependence_posthoc.json: string verdict `error_dependence.hand_ge1.per_corpus_overcall_frames.rerun.H2` = "supported" | passed | refused |
 | data/deff_jackknife_coverage_posthoc.json: string verdict `summary.counts_that_differ_from_the_normal_interval.H2` = "supported" | passed | refused |
 | data/deff_jackknife_coverage_posthoc.json: string verdict `arms.S10k-S.hand_eq2.verdict` = "holds" | passed | refused |
@@ -167,6 +167,11 @@ on its branch before an integration renumbered it. A held-out file is not edited
 | docs/AVAILABILITY.json: claims to be registered `confirmatory` = true | passed | refused |
 | docs/AVAILABILITY.json: string verdict `H2` = "supported" | passed | refused |
 | docs/AVAILABILITY.json: numeric verdict `added.h6_holds` = 1 | passed | refused |
+| docs/CI-RED-HISTORY.json: claims to be registered `added.confirmatory` = true | passed | refused |
+| docs/CI-RED-HISTORY.json: string verdict `holds` = "yes" | passed | refused |
+| docs/CI-RED-HISTORY.json: claims to be registered `estimand` = "confirmatory" | passed | refused |
+| docs/CI-RED-HISTORY.json: string verdict `added.h4_result` = "pass" | passed | refused |
+| docs/CI-RED-HISTORY.json: claims to be registered `pre_registered` = true | passed | refused |
 | docs/CI-RUNS.json: string verdict `summary` = "With the vendor's labels H5 is confirmed." | passed | refused |
 | docs/CI-RUNS.json: claims to be registered `pre_registered` = true | passed | refused |
 | docs/CI-RUNS.json: string verdict `added.conclusion` = "H6 holds on all 153 labels." | passed | refused |
@@ -181,6 +186,11 @@ on its branch before an integration renumbered it. A held-out file is not edited
 | docs/HF-DATASET-LOAD.json: new boolean `H4_confirmed` = true | passed | refused |
 | docs/HF-DATASET-LOAD.json: claims to be registered `added.confirmatory` = true | passed | refused |
 | docs/HF-DATASET-LOAD.json: numeric verdict `floor_reached` = 1.0 | passed | refused |
+| docs/HF-PLAN-CONTINUITY.json: string verdict `extra.verdict` = "holds" | passed | refused |
+| docs/HF-PLAN-CONTINUITY.json: new boolean `added.h5_verdict` = true | passed | refused |
+| docs/HF-PLAN-CONTINUITY.json: claims to be registered `confirmatory` = true | passed | refused |
+| docs/HF-PLAN-CONTINUITY.json: string verdict `conclusion` = "H6 holds on all 153 labels." | passed | refused |
+| docs/HF-PLAN-CONTINUITY.json: numeric verdict `added.floor_reached` = 1.0 | passed | refused |
 | docs/HF-PUBLISH-PLAN.json: string verdict `added.summary` = "With the vendor's labels H5 is confirmed." | passed | refused |
 | docs/HF-PUBLISH-PLAN.json: string verdict `added.H2` = "supported" | passed | refused |
 | docs/HF-PUBLISH-PLAN.json: new boolean `passes` = true | passed | refused |
@@ -214,6 +224,10 @@ on its branch before an integration renumbered it. A held-out file is not edited
 | docs/PRIVACY-ABSENCE.json: string verdict `added.h2_holds` = "true" | passed | refused |
 | docs/PRIVACY-ABSENCE.json: claims to be registered `added.registered` = true | passed | refused |
 | docs/PRIVACY-ABSENCE.json: string verdict `added.summary` = "With the vendor's labels H5 is confirmed." | passed | refused |
+| docs/R2-ADJUDICATION-ADVERSARIAL.json: new boolean `added.h5_verdict` = true | passed | refused |
+| docs/R2-ADJUDICATION-ADVERSARIAL.json: string verdict `added.verdict` = "holds" | passed | refused |
+| docs/R2-ADJUDICATION-ADVERSARIAL.json: claims to be registered `added.confirmatory` = true | passed | refused |
+| docs/R2-ADJUDICATION-ADVERSARIAL.json: string verdict `h6_verdict` = "confirmed" | passed | refused |
 | docs/R2-ADJUDICATION-DESIGN.json: numeric verdict `floor_reached` = 1.0 | passed | refused |
 | docs/R2-ADJUDICATION-DESIGN.json: claims to be registered `added.preregistered` = true | passed | refused |
 | docs/R2-ADJUDICATION-DESIGN.json: string verdict `added.verdict` = "holds" | passed | refused |
@@ -224,10 +238,20 @@ on its branch before an integration renumbered it. A held-out file is not edited
 | docs/R2-ADJUDICATION-DRYRUN.json: claims to be registered `added.confirmatory` = true | passed | refused |
 | docs/R2-ADJUDICATION-DRYRUN.json: string verdict `added.h4_result` = "pass" | passed | refused |
 | docs/R2-ADJUDICATION-DRYRUN.json: new boolean `H4_confirmed` = true | passed | refused |
+| docs/R2-POWER-DESIGN.json: new boolean `added.passes` = true | passed | refused |
+| docs/R2-POWER-DESIGN.json: string verdict `h2_holds` = "true" | passed | refused |
+| docs/R2-POWER-DESIGN.json: claims to be registered `preregistered` = true | passed | refused |
+| docs/R2-POWER-DESIGN.json: claims to be registered `confirmatory` = true | passed | refused |
+| docs/R2-POWER-DESIGN.json: numeric verdict `added.h6_holds` = 1 | passed | refused |
 | docs/R2-REHEARSAL.json: new boolean `added.H4_confirmed` = true | passed | refused |
 | docs/R2-REHEARSAL.json: string verdict `added.h6_verdict` = "confirmed" | passed | refused |
 | docs/R2-REHEARSAL.json: claims to be registered `preregistered` = true | passed | refused |
 | docs/R2-REHEARSAL.json: claims to be registered `added.estimand` = "confirmatory" | passed | refused |
+| docs/WAIVER-RULE-DECISION.json: string verdict `added.h2_holds` = "true" | passed | refused |
+| docs/WAIVER-RULE-DECISION.json: string verdict `H2` = "supported" | passed | refused |
+| docs/WAIVER-RULE-DECISION.json: new boolean `h6_supported` = true | passed | refused |
+| docs/WAIVER-RULE-DECISION.json: numeric verdict `floor_reached` = 1.0 | passed | refused |
+| docs/WAIVER-RULE-DECISION.json: new boolean `added.meets_registered_floor` = true | passed | refused |
 | space/public/data/frames.json: claims to be registered `0.q.pre_registered` = true | passed | refused |
 | space/public/data/frames.json: new boolean `0.meets_registered_floor` = true | passed | refused |
 | space/public/data/frames.json: numeric verdict `0.floor_reached` = 1.0 | passed | refused |
@@ -260,6 +284,17 @@ on its branch before an integration renumbered it. A held-out file is not edited
 | docs/AVAILABILITY.json: boolean `added.fma` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
 | docs/AVAILABILITY.json: boolean `absence_never_current` = true, a key listed for docs/PRIVACY-ABSENCE.json | passed | refused |
 | docs/AVAILABILITY.json: boolean `present` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/PRIVACY-ABSENCE.json | passed | refused |
+| docs/CI-RED-HISTORY.json: boolean `added.refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/CI-RED-HISTORY.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/CI-RED-HISTORY.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
+| docs/CI-RED-HISTORY.json: boolean `added.ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
+| docs/CI-RED-HISTORY.json: boolean `added.paper-v1.0` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/CI-RED-HISTORY.json: boolean `through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/CI-RED-HISTORY.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/CI-RED-HISTORY.json: boolean `weaker_than_d141_on_the_committed_evidence` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/CI-RED-HISTORY.json: boolean `added.merged_head_receipt_imported` = true, a key listed for docs/PRIVACY-ABSENCE.json | passed | refused |
+| docs/CI-RED-HISTORY.json: boolean `added.by_a_program` = true, a key listed for docs/PAPER-READ-COVERAGE.json | passed | refused |
+| docs/CI-RED-HISTORY.json: boolean `added.worktree_clean` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
 | docs/CI-RUNS.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
 | docs/CI-RUNS.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
 | docs/CI-RUNS.json: boolean `held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
@@ -289,6 +324,17 @@ on its branch before an integration renumbered it. A held-out file is not edited
 | docs/HF-DATASET-LOAD.json: boolean `added.prereg_v2_tag_on_github` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
 | docs/HF-DATASET-LOAD.json: boolean `added.rehearsal_all_ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json | passed | refused |
 | docs/HF-DATASET-LOAD.json: boolean `added.fits_under_the_present_upper_factor` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/HF-PLAN-CONTINUITY.json: boolean `added.refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/HF-PLAN-CONTINUITY.json: boolean `closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/HF-PLAN-CONTINUITY.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
+| docs/HF-PLAN-CONTINUITY.json: boolean `ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
+| docs/HF-PLAN-CONTINUITY.json: boolean `paper-v1.0` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/HF-PLAN-CONTINUITY.json: boolean `through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/HF-PLAN-CONTINUITY.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/HF-PLAN-CONTINUITY.json: boolean `added.absence_offered_as_receipt_refused` = true, a key listed for docs/PRIVACY-ABSENCE.json | passed | refused |
+| docs/HF-PLAN-CONTINUITY.json: boolean `in_the_comparison` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/HF-PLAN-CONTINUITY.json: boolean `shallow_clone` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/HF-PLAN-CONTINUITY.json: boolean `attest_refused_where_private_absent` = true, a key listed for docs/PRIVACY-ABSENCE.json | passed | refused |
 | docs/HF-PUBLISH-PLAN.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
 | docs/HF-PUBLISH-PLAN.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
 | docs/HF-PUBLISH-PLAN.json: boolean `held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
@@ -374,6 +420,17 @@ on its branch before an integration renumbered it. A held-out file is not edited
 | docs/PRIVACY-ABSENCE.json: boolean `same_tip` = true, a key listed for docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
 | docs/PRIVACY-ABSENCE.json: boolean `byte_identical_in_head_history` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json | passed | refused |
 | docs/PRIVACY-ABSENCE.json: boolean `refuses_from_lowering_alone` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `added.refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
+| docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `added.ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
+| docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `paper-v1.0` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `private` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `added.a_program_can_decide_it` = true, a key listed for docs/PAPER-READ-COVERAGE.json | passed | refused |
+| docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `added.credential_present` = true, a key listed for docs/HF-PUBLISH-PLAN.json | passed | refused |
+| docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `untracked_or_modified_after_commit` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
 | docs/R2-ADJUDICATION-DESIGN.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
 | docs/R2-ADJUDICATION-DESIGN.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
 | docs/R2-ADJUDICATION-DESIGN.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
@@ -396,6 +453,17 @@ on its branch before an integration renumbered it. A held-out file is not edited
 | docs/R2-ADJUDICATION-DRYRUN.json: boolean `added.post_delete` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json | passed | refused |
 | docs/R2-ADJUDICATION-DRYRUN.json: boolean `serves_retracted_manipulation_ece` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
 | docs/R2-ADJUDICATION-DRYRUN.json: boolean `credential_present` = true, a key listed for docs/HF-PUBLISH-PLAN.json | passed | refused |
+| docs/R2-POWER-DESIGN.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-POWER-DESIGN.json: boolean `closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-POWER-DESIGN.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
+| docs/R2-POWER-DESIGN.json: boolean `added.ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
+| docs/R2-POWER-DESIGN.json: boolean `added.paper-v1.0` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/R2-POWER-DESIGN.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-POWER-DESIGN.json: boolean `everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-POWER-DESIGN.json: boolean `present` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/PRIVACY-ABSENCE.json | passed | refused |
+| docs/R2-POWER-DESIGN.json: boolean `added.observed` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json | passed | refused |
+| docs/R2-POWER-DESIGN.json: boolean `parts_sum_to_pooled` = true, a key listed for docs/PAPER-READ-COVERAGE.json | passed | refused |
+| docs/R2-POWER-DESIGN.json: boolean `added.tagged` = true, a key listed for docs/PAPER-RC.json | passed | refused |
 | docs/R2-REHEARSAL.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
 | docs/R2-REHEARSAL.json: boolean `closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
 | docs/R2-REHEARSAL.json: boolean `ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
@@ -406,6 +474,17 @@ on its branch before an integration renumbered it. A held-out file is not edited
 | docs/R2-REHEARSAL.json: boolean `added.table_empty` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
 | docs/R2-REHEARSAL.json: boolean `stamped` = true, a key listed for docs/PAPER-RC.json | passed | refused |
 | docs/R2-REHEARSAL.json: boolean `added.evidence_kept` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json | passed | refused |
+| docs/WAIVER-RULE-DECISION.json: boolean `added.refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/WAIVER-RULE-DECISION.json: boolean `closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/WAIVER-RULE-DECISION.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
+| docs/WAIVER-RULE-DECISION.json: boolean `ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
+| docs/WAIVER-RULE-DECISION.json: boolean `added.paper-v1.0` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/WAIVER-RULE-DECISION.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/WAIVER-RULE-DECISION.json: boolean `everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/WAIVER-RULE-DECISION.json: boolean `header_closed_by_its_own_quote` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json | passed | refused |
+| docs/WAIVER-RULE-DECISION.json: boolean `added.all_loaded` = true, a key listed for docs/HF-DATASET-LOAD.json | passed | refused |
+| docs/WAIVER-RULE-DECISION.json: boolean `no_pull_request` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json | passed | refused |
+| docs/WAIVER-RULE-DECISION.json: boolean `added.validate_ran` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json | passed | refused |
 | docs/PAPER-READ-COVERAGE.json: boolean `a_program_can_decide_it` = true, a key listed for this record at another place | passed | refused |
 | docs/PAPER-READ-COVERAGE.json: boolean `added.a_program_can_decide_it` = true, a key listed for this record at another place | passed | refused |
 | docs/PAPER-READ-COVERAGE.json: boolean `by_a_person` = true, a key listed for this record at another place | passed | refused |
