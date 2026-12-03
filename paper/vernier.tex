@@ -652,7 +652,8 @@ hold their level in simulation (post hoc, \path{data/deff_jackknife_coverage_pos
 \vernierDjcReplicates{} replicates in each of \vernierDjcNPopulations{} populations built on
 each cell's own clusters). They contain the true design effect in \vernierDjcWorkerBootCovMin{}
 to \vernierDjcWorkerBootCovMax{}\% of replicates when the observed workers are redrawn, and in
-as few as \vernierDjcWorkerCovMin{}\% under a heavy-tailed model with the same design effect.
+as few as \vernierDjcWorkerCovMin{}\% under a heavy-tailed model with the design effect set
+to the threshold.
 The misses are on one side. An interval lies wholly above the truth in at most
 \vernierDjcWorkerAboveMax{}\% of replicates in any population, so the reading above 1 is
 conservative, and it stands in \vernierDjcAltWorkerAboveOneMin{} of the \vernierDeffNCells{}
@@ -683,7 +684,8 @@ is a ratio of two bootstrap widths and differs from the linearised value by at m
       \vernierDeffFactoryLoMin{}. In the
       simulation above they contain the truth in \vernierDjcFactoryBootCovMin{} to
       \vernierDjcFactoryBootCovMax{}\% of replicates when the observed factories are redrawn and
-      in as few as \vernierDjcFactoryCovMin{}\% under the heavy-tailed model, again missing low
+      in as few as \vernierDjcFactoryCovMin{}\% under a heavy-tailed model with the observed
+      design effect, again missing low
       (wholly above the truth in at most \vernierDjcFactoryAboveMax{}\%); under the alternative
       intervals the count above 2 is \vernierDjcAltFactoryAboveThresholdMin{} to
       \vernierDjcAltFactoryAboveThresholdMax{}.
@@ -1161,7 +1163,7 @@ clustering, the cluster variance floor) as the binding constraint.}
 \caption{Cluster-size distribution, Kish's unequal-cluster factor $\tilde{m} = \sum m_i^2 / N$,
 bootstrap design effect range, and exact one-way random-effects ANOVA $\hat{\rho}$ at both the
 worker and factory levels on \texttt{S10k-U} ($n = 9{,}989$) and \texttt{S10k-S} ($n = 9{,}983$).
-Because $\tilde{m}$ is nearly twice $\bar{m}$ at both levels, unequal cluster sizes account for a
+Because $\tilde{m}$ is about twice $\bar{m}$ at both levels, unequal cluster sizes account for a
 substantial share of the measured design effects.}
 \label{tab:clusterdetail}
 \end{table}

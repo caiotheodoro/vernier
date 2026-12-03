@@ -109,3 +109,46 @@ def test_a_work_with_several_authors_takes_a_plural_verb_and_two_titles_keep_the
     bib = (_ROOT / "paper" / "refs.bib").read_text()
     assert "{{Ego4D}: Around the World" in bib
     assert "Annotated? {I}nter-Prompt Reliability" in bib
+
+
+_POPULATION_WORDS = {
+    "all_or_nothing_threshold": "under a heavy-tailed model with the design effect set to the threshold",
+    "all_or_nothing_observed": "under a heavy-tailed model with the observed design effect",
+}
+
+
+def test_the_lowest_simulated_coverage_is_ascribed_to_the_population_that_gives_it() -> None:
+    """The tenth-wave verifier's N2: the worker minimum was said to be "under a heavy-tailed model
+    with the same design effect"; it is the all-or-nothing population at the registered
+    threshold. Each level's sentence names the population whose coverage is the level's lowest,
+    and the macro beside it is that lowest value."""
+    import json
+
+    prose = _prose()
+    assert "heavy-tailed model with the same design effect" not in prose
+    assert "under the heavy-tailed model" not in prose
+    coverage = json.loads((_ROOT / "data" / "deff_jackknife_coverage_posthoc.json").read_text())["summary"]["coverage"]
+    for level, name in (("worker", "Worker"), ("factory", "Factory")):
+        normal = coverage[level]["normal"]
+        lowest = min(normal["by_population"], key=lambda p: normal["by_population"][p]["coverage_min"])
+        assert normal["by_population"][lowest]["coverage_min"] == normal["coverage_min"], level
+        assert lowest in _POPULATION_WORDS, (level, lowest)
+        sentence = f"as few as \\vernierDjc{name}CovMin{{}}\\% {_POPULATION_WORDS[lowest]}"
+        assert sentence in prose, (level, lowest)
+
+
+def test_the_ratio_of_the_two_cluster_size_measures_is_described_as_the_table_prints_it() -> None:
+    """The fifth read: the caption of the cluster-size table said the Kish factor is "nearly twice"
+    the mean cluster size at both levels; at the factory level the generated table prints more
+    than twice. "About twice" is held to every row: each ratio within a quarter of 2."""
+    prose = _prose()
+    assert "is nearly twice $\\bar{m}$" not in prose
+    assert "is about twice $\\bar{m}$ at both levels" in prose
+    ratios = []
+    for line in (_ROOT / "paper" / "generated" / "cluster_detail.tex").read_text().splitlines():
+        cells = [c.strip() for c in line.rstrip("\\ ").split("&")]
+        if len(cells) >= 4 and cells[0].startswith("S10k"):
+            ratios.append(float(cells[3]) / float(cells[2]))
+    assert len(ratios) == 4, ratios
+    assert any(r > 2 for r in ratios) and any(r < 2 for r in ratios), ratios
+    assert all(abs(r - 2) <= 0.25 for r in ratios), ratios
