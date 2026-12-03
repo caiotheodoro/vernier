@@ -55,7 +55,7 @@ import paper_release_candidate as prc  # noqa: E402
 _ROOT = Path(__file__).resolve().parent.parent
 
 SCHEMA = "vernier-paper-read-coverage/2"
-# The two booleans schema /1 wrote as `agree` and `still_there` (D186). Each name now says what
+# The two booleans schema /1 wrote as `agree` and `still_there` (D188). Each name now says what
 # was compared and of what: a dated record's boolean is admitted by its key
 # (`scripts/check_registered_boundaries.py`, rule 19), and a key that names nothing is admitted
 # for anything. The values are what they were; `stored_measurements` renames a /1 measurement's key.

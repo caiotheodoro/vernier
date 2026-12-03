@@ -398,9 +398,9 @@ def test_the_second_lists_were_committed_alone_after_rule_23_and_are_unedited() 
 # list per record, three records were listed under it in the merge, D182 added one line to DERIVED, and D185 one to HUB_POSTHOC_SHIPPED. None was
 # made for a line of the second lists; no prose rule and no part of rule 23 changed. The digest of the gate those
 # changes left, and the entry that says so:
-# D186 changed it again: rule 24 (a dated record's booleans by place) and two keys of the paper-read record renamed.
+# D188 changed it again: rule 24 (a dated record's booleans by place) and two keys of the paper-read record renamed.
 # Rule 24 reads JSON records under docs/, which neither second list writes into; that entry says the same two things.
-_GATE_SINCE_THE_SECOND_LISTS = ("bb4b13a49d88e77cb01cbbb84efce3515e88b0684aaf2f1d4df4faa39e172b79", "D186")
+_GATE_SINCE_THE_SECOND_LISTS = ("bb4b13a49d88e77cb01cbbb84efce3515e88b0684aaf2f1d4df4faa39e172b79", "D188")
 
 
 def test_the_gate_is_the_one_the_second_lists_were_written_against_or_an_entry_says_what_changed_it(report: dict[str, Any]) -> None:
@@ -441,7 +441,7 @@ def test_the_first_read_list_is_counted_under_the_gate_it_was_held_out_against()
     # The controls come out the same too, but for one. It adds to a dated record a boolean under a key that
     # record's own list allows, and the key arrived in the tenth wave, after the earlier gate was committed
     # (the privacy record's schema /2); that gate's single list does not have it and refuses it (D185). D183's
-    # page was a second until D186: its control now turns over a boolean the record holds, which the earlier
+    # page was a second until D188: its control now turns over a boolean the record holds, which the earlier
     # gate refuses in the committed record already, so the control adds no finding under it.
     controls_before = [m for m in before["mutants"] if m["family"] == "control"]
     controls_now = [m for m in now["mutants"] if m["family"] == "control"]
@@ -456,7 +456,7 @@ def test_the_first_read_list_is_counted_under_the_gate_it_was_held_out_against()
 
 
 
-# --- D186: rule 24's family, and the entry the second lists' file names -----------------------------
+# --- D188: rule 24's family, and the entry the second lists' file names -----------------------------
 
 
 def test_every_misplaced_key_of_a_pinned_record_is_refused_and_its_control_stands_at_a_listed_place(report: dict[str, Any]) -> None:

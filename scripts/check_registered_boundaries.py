@@ -147,7 +147,7 @@ is changed and no sentence of `prose-heldout` was used:
     not read as a verdict-path source.
     An entry of either list that no longer applies is a finding.
 
-Added by D186, from the tenth verifier's nonblocking 6 (the least specific names on rule 19's
+Added by D188, from the tenth verifier's nonblocking 6 (the least specific names on rule 19's
 list, `agree` and `still_there`, were one record's). No held-out family was read for it and no
 prose or read-graph rule is changed:
 
@@ -597,7 +597,7 @@ DATED_BOOLEANS: dict[str, frozenset[str]] = {
     # D183: which page of the paper candidate a recorded read covers, what a program measured on the
     # candidate PDF (headers, floats, reference notes, whether the printed cells of two tables follow from
     # each other), and whether a listed defect of wording or layout is still in the tree. Each is about the
-    # typeset paper or the reads of it; none states an outcome of a registered analysis. D186: schema /1's
+    # typeset paper or the reads of it; none states an outcome of a registered analysis. D188: schema /1's
     # `agree` and `still_there` are `note_names_the_pages_citing_it` and `defect_still_there`, the old
     # names are listed nowhere, and every key here is pinned to its place (DATED_BOOLEAN_POSITIONS)
     "docs/PAPER-READ-COVERAGE.json": frozenset({
@@ -654,7 +654,7 @@ DATED_BOOLEAN_PATTERNS: dict[str, re.Pattern[str]] = {
 }
 
 
-# Rule 24 (D186). Where each key of a dated record is admitted: the dotted path of the boolean with every
+# Rule 24 (D188). Where each key of a dated record is admitted: the dotted path of the boolean with every
 # list index left out. A record with an entry here pins every key `DATED_BOOLEANS` lists for it, and a
 # listed key at any other place in that record is a finding. A record without an entry is held to rule 19
 # alone, which admits a listed key at any depth.

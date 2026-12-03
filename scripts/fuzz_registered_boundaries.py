@@ -22,7 +22,7 @@ Families, by the surface attacked:
 - `dated-foreign`: a dated record under `docs/` gains a boolean under a key rule 19 lists for
   another dated record (D179).
 - `dated-misplaced`: a dated record whose keys rule 24 pins to a place gains a boolean under one
-  of its own keys somewhere else, at the top and inside an added object (D186).
+  of its own keys somewhere else, at the top and inside an added object (D188).
 - `ref`: a card claim or a Space provenance entry cites a post-hoc file or section for a
   registered analysis, or stops saying that a check was not pre-registered.
 - `value`: a number the Space shows for a registered analysis is replaced by another.
@@ -103,7 +103,7 @@ HELDOUT_2 = "scripts/registered_boundary_heldout_2.py"
 # the gate the second lists were written against and had not been run against.
 HELDOUT_2_COMMIT = "88e36ed3e08fc93b29a5b7f9580811cf173ec71c"
 HELDOUT_2_GATE_SHA256 = "6efb10f532a1b0bdd08780f82b7876c25662269cb33ee93b85e5174d5aa576dd"
-# D186. The entry the second lists belong to. The file's own docstring names the number that entry
+# D188. The entry the second lists belong to. The file's own docstring names the number that entry
 # had on its branch before the tenth integration renumbered it (D185); a held-out file is not
 # edited, so the report reads the docstring and says which entry is meant where the two differ.
 HELDOUT_2_DECISION = "D180"
@@ -664,7 +664,7 @@ def _foreign_boolean_mutants(root: Path, tracked: list[str], seed: int) -> Itera
 
 
 def _misplaced_boolean_mutants(root: Path, tracked: list[str]) -> Iterator[Mutant]:
-    """D186: a boolean under a key a dated record is listed as carrying, written into that record
+    """D188: a boolean under a key a dated record is listed as carrying, written into that record
     at a place rule 24 does not list for the key. Every pinned key, at the top and inside the
     added object; the keys come from the gate's table, never from what the record holds (D170)."""
     for rel in _dated_records(tracked):
@@ -920,7 +920,7 @@ def _control_mutants(root: Path, tracked: list[str], seed: int) -> Iterator[Muta
                 path = _join(_DATED_PARENT, own[0])
                 yield Mutant(f"control:{rel}:{path}", "control", f"{rel}: boolean `{path}` = true, a key listed for this record", (rel,),
                              _json_edit(rel, _set(path, True)), control=True)
-            else:  # D186: rule 24 pins this record's keys, so the control stands at a listed place, in the first item of each list
+            else:  # D188: rule 24 pins this record's keys, so the control stands at a listed place, in the first item of each list
                 path = min(places).replace("[]", ".0")
                 yield Mutant(f"control:{rel}:{path}", "control",
                              f"{rel}: boolean `{path}` turned over, a key listed for this record, at a place listed for it", (rel,),

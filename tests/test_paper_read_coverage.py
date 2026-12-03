@@ -143,7 +143,7 @@ def test_the_stored_measurements_name_the_pdf_they_are_of() -> None:
     assert rec["summary"]["measurements_are_of_the_candidate_record"] == (m["pdf_sha256"] == rec["candidate_record"]["pdf_sha256"])
 
 
-# --- D186: the two booleans schema /1 called `agree` and `still_there` ---------------------------
+# --- D188: the two booleans schema /1 called `agree` and `still_there` ---------------------------
 
 
 def _as_schema_1(rec: dict[str, Any]) -> dict[str, Any]:

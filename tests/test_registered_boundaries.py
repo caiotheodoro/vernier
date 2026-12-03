@@ -892,7 +892,7 @@ def test_every_declared_listing_and_variable_is_in_the_report() -> None:
     assert {e.source for e in gate.DECLARED_LISTINGS} | {s for s, _ in gate.DECLARED_ENVIRONMENT} <= sources
 
 
-# --- D186: rule 24, a dated record's booleans by place; the names schema /1 of the paper-read record used -----
+# --- D188: rule 24, a dated record's booleans by place; the names schema /1 of the paper-read record used -----
 
 _READ = "docs/PAPER-READ-COVERAGE.json"
 _RETIRED = ("agree", "still_there")  # what schema /1 called the two booleans the tenth verifier named (N6)
@@ -1073,9 +1073,9 @@ def test_rule_24_on_a_made_up_table(monkeypatch: pytest.MonkeyPatch, tmp_path: P
     assert _UNLISTED in found and "(it is listed for docs/A.json, " in found
 
 
-# One-word keys say least about what was observed. Those listed before D186, by record; a new one is a
+# One-word keys say least about what was observed. Those listed before D188, by record; a new one is a
 # decision somebody makes here, in the open, and none is the paper-read record's.
-_ONE_WORD_KEYS_LISTED_BEFORE_D186 = {
+_ONE_WORD_KEYS_LISTED_BEFORE_D188 = {
     "docs/AVAILABILITY.json": {"gated", "identical", "private"},
     "docs/DINOV2-OWNER-DECISION.json": {"avx", "avx2", "avx512bw", "avx512f", "avx512vl", "fma", "refuses"},
     "docs/HF-DATASET-LOAD.json": {"loaded"},
@@ -1091,6 +1091,6 @@ _ONE_WORD_KEYS_LISTED_BEFORE_D186 = {
 
 def test_no_dated_record_gains_a_one_word_boolean_key() -> None:
     one_word = {rel: {key for key in keys if "_" not in key} for rel, keys in gate.DATED_BOOLEANS.items()}
-    assert {rel: keys for rel, keys in one_word.items() if keys} == _ONE_WORD_KEYS_LISTED_BEFORE_D186
-    assert _READ not in _ONE_WORD_KEYS_LISTED_BEFORE_D186
+    assert {rel: keys for rel, keys in one_word.items() if keys} == _ONE_WORD_KEYS_LISTED_BEFORE_D188
+    assert _READ not in _ONE_WORD_KEYS_LISTED_BEFORE_D188
     assert all(len(key.split("_")) >= 2 for key in gate.DATED_BOOLEANS[_READ])

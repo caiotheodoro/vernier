@@ -5839,7 +5839,7 @@ Written on `hillclimb/w10/vernier-paper-rc-eye-read-completion`, after D183, in 
 
 ---
 
-## D186 — The paper-read record's two least specific boolean names are replaced by names that say what was compared, and rule 24 holds every boolean of that record to its place; the report says which entry the second held-out lists' file means (2026-12-03 UTC)
+## D188 — The paper-read record's two least specific boolean names are replaced by names that say what was compared, and rule 24 holds every boolean of that record to its place; the report says which entry the second held-out lists' file means (2026-12-03 UTC)
 
 Written on `hillclimb/w11/vernier-paper-read-dated-boolean-specificity`, from `hillclimb/w10-integrated-vernier` at `e45674f`. No earlier entry is edited. The number is this branch's; an integration that merges another entry first renumbers it. This entry states no result of a registered analysis.
 
