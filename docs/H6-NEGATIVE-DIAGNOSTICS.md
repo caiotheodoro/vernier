@@ -8,7 +8,7 @@ Task: hand count, ternary (0, 1, 2 hands visible). Target: Wilson lower bound (9
 
 ## 1. The risk-coverage curve
 
-Frames sorted by the probe's confidence, most confident first. Each row is the best point on that curve: the prefix with the highest Wilson lower bound. The cascade calibrates on the calibration half only; the other rows were not available to it and are shown to say how far the calibration half is from typical. A positive value in the floor-minus-bound column means the floor was not reached at any coverage.
+Frames sorted by the probe's confidence, most confident first. Each row is the best point on that curve: the prefix with the highest Wilson lower bound. The cascade calibrates on the calibration half only; the other rows were not available to it and are shown to say how far the calibration half is from typical. A positive value in the floor-minus-bound column means no prefix's Wilson bound reached the floor. A negative value does not mean the reverse: it is the largest of as many bounds as the row has frames, picked after the labels were read, on rows the cascade never calibrated on. Section 8 gives each row under an exact bound and with the looks counted.
 
 | frames | reference | n | accuracy, all answered | best Wilson bound | at coverage | floor minus best bound | accuracy at target coverage | first error at rank |
 |---|---|---|---|---|---|---|---|---|
@@ -44,7 +44,7 @@ What the cascade's rule demands of any predictor at target coverage, as a functi
 | 200 | 140 | 20 | 85.7% |
 | 600 | 420 | 70 | 83.3% |
 
-With no error at all, 11 answered frames are enough to clear the floor. On the calibration half the probe had 10 errors in its 33 most confident frames. A larger gold set lowers the required accuracy towards the floor; it does not lower it below the floor.
+With no error at all, 11 answered frames are enough to clear the floor under the Wilson bound the rule uses; the exact binomial bound needs 14 (section 8). On the calibration half the probe had 10 errors in its 33 most confident frames. A larger gold set lowers the required accuracy towards the floor; it does not lower it below the floor.
 
 ## 5. Sensitivity to the calibration and evaluation split
 
@@ -87,6 +87,54 @@ iid percentile bootstrap over frames (a lower bound on width), B = 10000, seed 7
 | fidelity holdout (teacher) | 150 | 69.3% | 62.0% to 76.7% | +9.3 pp | +0.0 to +18.7 pp | no |
 
 The constant answer is the majority class of the 600 training labels (class 2), as in `docs/RED-TEAM.md` A8.
+
+## 8. Audit: what scanning every prefix does to the bound
+
+Added by `docs/DECISIONS.md` D207, after sections 1 to 7 were published. Post hoc, like the rest; it re-reads those sections and tests nothing new.
+
+The cascade's rule keeps the longest prefix whose Wilson bound clears the floor, so it reads a bound once per frame. The table gives the probability that it finds the floor reachable when it should not: every answer right with the same probability, at or below the floor, on a calibration set of the size shown. The stated level is 5.0%. No data enters this table.
+
+| calibration frames | true accuracy | any prefix, Wilson (the rule) | any prefix, exact bound | any prefix, exact bound with the looks counted | one look at target coverage, Wilson |
+|---|---|---|---|---|---|
+| 46 | 0.800 | 16.2% | 10.8% | 0.2% | 2.7% |
+| 46 | 0.750 | 6.5% | 3.5% | 0.0% | 0.5% |
+| 46 | 0.700 | 2.6% | 1.1% | 0.0% | 0.1% |
+
+The shortest error-free prefix that clears the floor is 11 frames under the Wilson bound and 14 under the exact binomial bound; a predictor whose accuracy is exactly the floor gets its first 11 answers right with probability 8.6%, which is above the stated level before any second look. Scanning every prefix adds to that. The direction matters for reading H6: the registered rule is easier to pass than its level says, and it was not passed. A single look at target coverage, which is what the hypothesis asks about, stays within the level.
+
+The published curves, read again. "Looks counted" is the exact bound at the level divided by the number of prefixes, which holds at all of them at once.
+
+| frames | n | best prefix | Wilson bound (published) | exact bound | exact bound, looks counted | largest coverage clearing the floor: Wilson | exact | exact, looks counted |
+|---|---|---|---|---|---|---|---|---|
+| calibration half (human) | 46 | 5/5 | 0.649 | 0.549 | 0.255 | none | none | none |
+| evaluation half (human) | 47 | 11/11 | 0.803 | 0.762 | 0.537 | 23.4% | none | none |
+| both halves (human) | 93 | 14/14 | 0.838 | 0.807 | 0.584 | 15.1% | 15.1% | none |
+| fidelity holdout (teacher) | 150 | 23/23 | 0.895 | 0.878 | 0.706 | 33.3% | 33.3% | none |
+
+Of 4 curves, 3 have a prefix that clears the floor under the Wilson bound, 2 under the exact bound, and 0 once the looks are counted. Where a row clears under one bound and not under a stricter one, the published "reachable" rests on the bound and on the scan, not on the probe.
+
+The split redraws, drawn again from the same seed: of 240 redraws where the floor was reachable, 0 answered no evaluation frame at all. The published share below the floor scores such a redraw as below, so this count is how much of that share is empty redraws.
+Among the 240 that answered at least one, agreement was below the floor in 166 (69.2%); mean agreement was 99.4% on the calibration prefix the rule selected and 75.0% on the evaluation frames it then answered, and the evaluation frames' own Wilson bound cleared the floor in 0. The difference between the two means is what selecting the prefix on the calibration half costs.
+
+## 9. Audit: the calibration figures
+
+| frames | n | ECE as published | 10 equal-width bins | 20 equal-width bins | 5 equal-mass bins | 10 equal-mass bins | confidence above 0.99 | above 0.999 | AUROC | 95% interval |
+|---|---|---|---|---|---|---|---|---|---|---|
+| human gold, both halves | 93 | 0.269 | 0.269 | 0.282 | 0.268 | 0.268 | 49 | 32 | 0.660 | 0.540 to 0.767 |
+| fidelity holdout | 150 | 0.219 | 0.219 | 0.240 | 0.213 | 0.222 | 67 | 48 | 0.673 | 0.587 to 0.754 |
+
+The AUROC interval is an iid percentile bootstrap over frames (a lower bound on width), B = 2000, seed 777. One half is no information; the nearer an interval's lower end is to it, the less this many frames can say about whether the confidence orders the answers at all. The calibration error barely moves with the binning because most frames sit in the top bin whatever the bins are: the probe is overconfident, and that is a statement about its probabilities, not about its ordering.
+
+The cascade's rule and every curve here read the confidence only through the order it puts the frames in. A recalibration that keeps that order (Platt or isotonic scaling of the maximum probability) changes the calibration error and changes no threshold prefix, coverage or agreement. Temperature scaling of three-class probabilities can reorder frames and was not run.
+
+## 10. Audit: wording
+
+Sentences this document's generator used to write, and why each was changed (`docs/DECISIONS.md` D207). The figures under them did not change.
+
+| | section | was | why it was changed |
+|---|---|---|---|
+| W1 | 1 | "A positive value in the floor-minus-bound column means the floor was not reached at any coverage." | The column is the largest Wilson bound over every prefix of a curve, on rows the cascade never calibrated on, chosen after the labels were read. A negative value read as the floor being reached is a selected maximum taken for a bound. |
+| W2 | 4 | "answered frames are enough to clear the floor." | True of the Wilson bound only, which is above its level when every answer is right. The exact binomial bound needs a longer error-free prefix. |
 
 ## What this does and does not support
 

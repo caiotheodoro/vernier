@@ -48,7 +48,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from distill_rung1 import split_gold_for_calibration_and_eval  # noqa: E402
-from h6_a8_audit import _GOLD_SAMPLES, _membership_by_id, reproduce_gold_split  # noqa: E402
+import h6_posthoc_audit as audit  # noqa: E402
+from h6_a8_audit import (  # noqa: E402
+    _E10K_SAMPLES,
+    _GOLD_SAMPLES,
+    _membership_by_id,
+    reproduce_gold_split,
+    reproduce_stored_split,
+)
 from h6_negative_diagnostics import (  # noqa: E402
     _CONFIDENCE_LEVEL,
     Row,
@@ -57,6 +64,7 @@ from h6_negative_diagnostics import (  # noqa: E402
     confidence_diagnostics,
     confusion,
     oracle_ordering,
+    _N_RESPLITS,
     resplit_sensitivity,
     risk_coverage,
 )
@@ -74,6 +82,7 @@ REGISTERED_RECORD_PATH = Path("data/rung1_distillation.json")
 REGISTERED_RECORD_SHA256 = "5f810d83d940fb8dc05d61a4f1a1916f00ac559fe09d041c2adbf909607f1702"
 _REGISTERED_PREDICTIONS_PATH = Path("data/h6_a8_predictions.json")
 _LABELS_DIR = Path("data/labels") / "caio"
+_STORED_LABELS_PATH = Path("data/rung1_stored_labels.json")
 # What `scripts/distill_rung1.py` (no --first-n-gold) wrote in a separate checkout: a full
 # refit and feature extraction, network required. Kept as that script wrote it, under a name
 # that is not the registered record's.
@@ -281,6 +290,77 @@ def build(
     )
     curve_kwargs = {"floor": floor, "target_coverage": target_coverage}
 
+    # docs/DECISIONS.md D207: the audit. The probe's own training and holdout frames are the
+    # registered run's seeded draw from the stored vendor labels, reproduced from committed files.
+    stored = json.loads(_STORED_LABELS_PATH.read_text())
+    train_ids, holdout_ids = reproduce_stored_split(
+        stored, n_train=registered["n_train"], n_holdout=registered["n_fidelity_holdout"]
+    )
+    stored_ids = {rec["frame_id"] for rec in stored}
+    e10k_ids = set(_membership_by_id(_E10K_SAMPLES))
+    leakage = audit.leakage(
+        {
+            "probe training frames": train_ids,
+            "fidelity holdout": holdout_ids,
+            "gold, calibration half": [lab.frame_id for lab in all_cal],
+            "gold, evaluation half": [lab.frame_id for lab in all_eval],
+        },
+        n_stored_labels=len(stored),
+        n_gold_membership=len(gold_ids),
+        n_gold_membership_in_e10k=len(gold_ids & e10k_ids),
+        n_gold_membership_with_stored_label=len(gold_ids & stored_ids),
+    )
+    cl = {"confidence_level": _CONFIDENCE_LEVEL}
+    audit_selection = audit.selection(
+        {
+            "all_labels_calibration_half": rows(all_cal),
+            "all_labels_evaluation_half": rows(all_eval),
+            "all_labels": all_rows,
+            "first_batch": rows(first_batch),
+            "added_batch": rows(added_batch),
+        },
+        calibration_sizes=(len(all_cal), len(first_batch)),
+        resplit_rows=all_rows,
+        resplit_n_calibration=len(all_cal),
+        n_resplits=_N_RESPLITS,
+        **curve_kwargs,
+        **cl,
+    )
+    audit_block: dict[str, Any] = {
+        "decision": audit.DECISION,
+        "status": "post_hoc",
+        "what": (
+            "An audit of the figures in this file for leakage, selection, calibration and "
+            "wording. It adds no test of the hypothesis and changes no figure outside this key."
+        ),
+        "leakage": leakage,
+        "selection": {
+            **audit_selection,
+            "answered_sets": {
+                name: {
+                    "calibration": audit.answered_set(
+                        run["calibration_answered_correct"], run["calibration_answered"], **cl
+                    ),
+                    "evaluation": audit.answered_set(
+                        run["eval_answered_correct"], run["eval_answered"], **cl
+                    ),
+                }
+                for name, run in (
+                    ("all_labels_run", all_run),
+                    ("first_batch_calibration_added_batch_evaluation", batch_run),
+                )
+                if "calibration_answered" in run
+            },
+        },
+        "calibration": {"all_labels": audit.calibration(all_rows)},
+        "wording": audit.wording(str(DOC_PATH)),
+    }
+    if (
+        audit_selection["resplit_optimism"]["n_floor_reachable_on_calibration"]
+        != resplit["n_floor_reachable_on_calibration"]
+    ):
+        raise ValueError("the audit's redraws are not the redraws of resplit_sensitivity")
+
     return {
         "estimand": "post_hoc_diagnostic",
         "registered": False,
@@ -378,6 +458,7 @@ def build(
         "confidence": {"all_labels": confidence_diagnostics(all_rows)},
         "confusion": {"all_labels_vs_human": confusion(all_rows)},
         "resplit_sensitivity": resplit,
+        "audit": audit_block,
         "limits": [
             "Post hoc. The gold set grew after the registered verdict was known, so a "
             "different outcome here is not a registered test passing or failing.",
@@ -424,6 +505,7 @@ def render_markdown(d: dict[str, Any]) -> str:
     acc = d["accuracy_answering_everything"]
     rc = d["risk_coverage"]
     rs = d["resplit_sensitivity"]
+    au = d["audit"]
     lines: list[str] = []
     add = lines.append
 
@@ -488,7 +570,10 @@ def render_markdown(d: dict[str, Any]) -> str:
         f"On all {inp['n_gold_used']} labels the H6 rule {verdict}. "
         + (
             "The floor is reachable on the calibration half, at a coverage far below the "
-            f"target of {_pct(inp['target_coverage'])}."
+            f"target of {_pct(inp['target_coverage'])}. Reachable is the registered rule's word: "
+            "some prefix, out of every prefix scanned, has a Wilson bound at or above the floor. "
+            "Section 6 gives that prefix under an exact bound, and how often the scan clears the "
+            "floor when the accuracy is at the floor."
             if run["floor_reached"] and not run["meets_target_coverage_on_eval"]
             else "The floor is unreachable on the calibration half at any coverage."
             if not run["floor_reached"]
@@ -596,6 +681,61 @@ def render_markdown(d: dict[str, Any]) -> str:
     for item in d["limits"]:
         add(f"- {item}")
     add("")
+    add("## 6. Audit: leakage, selection, calibration, wording")
+    add("")
+    add(
+        f"Added by `docs/DECISIONS.md` {au['decision']}, after sections 1 to 5 were published. "
+        "Post hoc, like the rest; it re-reads those sections and tests nothing new."
+    )
+    add("")
+    add("### 6.1 Leakage")
+    add("")
+    lines.extend(audit.render_leakage(au["leakage"]))
+    add("### 6.2 What scanning every prefix does to the bound")
+    add("")
+    lines.extend(
+        audit.render_selection(
+            au["selection"],
+            {
+                "all_labels_calibration_half": "all labels, calibration half",
+                "all_labels_evaluation_half": "all labels, evaluation half",
+                "all_labels": "all labels",
+                "first_batch": "first batch",
+                "added_batch": "added batch",
+            },
+            floor=d["inputs"]["target_floor"],
+        )
+    )
+    add(
+        "The frames the two post-hoc runs of section 1 answered, under both bounds. The exact "
+        "bound is the one that keeps its level when every answer is right."
+    )
+    add("")
+    add("| run | frames | answered, correct | Wilson bound | exact bound |")
+    add("|---|---|---|---|---|")
+    run_names = {
+        "all_labels_run": "all labels, seeded half split",
+        "first_batch_calibration_added_batch_evaluation": "first batch calibrates, added batch evaluates",
+    }
+    for name, halves in au["selection"]["answered_sets"].items():
+        for half, s in halves.items():
+            add(
+                f"| {run_names[name]} | {half} | {s['n_correct']}/{s['n_answered']} "
+                f"| {_f(s['wilson_lower_bound'])} | {_f(s['exact_lower_bound'])} |"
+            )
+    add("")
+    add("### 6.3 The calibration figures")
+    add("")
+    lines.extend(
+        audit.render_calibration(
+            au["calibration"],
+            {"all_labels": "all labels"},
+            {"all_labels": d["confidence"]["all_labels"]["expected_calibration_error"]},
+        )
+    )
+    add("### 6.4 Wording")
+    add("")
+    lines.extend(audit.render_wording(au["wording"]))
     return "\n".join(lines)
 
 
