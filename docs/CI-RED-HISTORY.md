@@ -4,17 +4,27 @@
      `make check-ci-red-history` fails if this file is not the rendering of that one. -->
 
 **The history of this repository is not a linear chain of green commits, and a green run at the head of a branch does not make it one.**
-This page keeps 30 hosted run(s) of `.github/workflows/ci.yml`, on 10 branch(es), that finished with a conclusion other than
+This page keeps 146 hosted run(s) of `.github/workflows/ci.yml`, on 87 branch(es), that finished with a conclusion other than
 `success`, and 1 commit(s) that a decision entry says were made while a gate refused them. Each run
 ran on a commit that was pushed; a checkout of an intermediate commit, a bisect or a reading of the
 Actions tab can land on any of them. `docs/CI-RUNS.md` is the dated record of what GitHub ran; this
 page is what stays when that record is retaken and stops listing a run.
 
 **This page is not a search, and absence from it is not evidence that a commit was green.**
-A run is copied here from `docs/CI-RUNS.json` by `make ci-red-history`, so a red run that no committed
-record listed is not here. A commit that was never the pushed head of a branch has no hosted run, and
-of those only the commits a decision entry names are listed. No commit between two pushed heads was
-tested for this page unless it is listed below.
+A run is here because a committed run record listed it (`make ci-red-history` copies those from
+`docs/CI-RUNS.json`) or because an observation listed at the foot of this page read it from GitHub's
+listing of the workflow's runs (`make ci-red-history-observe`). A red run that neither saw is not here:
+one GitHub no longer listed, one created after the last observation, one on a commit that was not in
+the history the observation was taken at. A commit that was never the pushed head of a branch has no
+hosted run, and of those only the commits a decision entry names are listed. No commit between two
+pushed heads was tested for this page unless it is listed below.
+
+**No commit records its own run.**
+A run exists only after its commit is pushed, so the ledger inside a commit never holds that commit's
+own run. `make check-ci-red-history STRICT=1` says where the ledger's knowledge ends: the newest
+observation taken at an ancestor of the commit checked, and the commits after it. It passes when those
+commits change only the record of runs, and names them as an unobserved tail; it fails when they
+change anything else, since nobody has then looked for their runs.
 
 **Nothing is removed from this page.**
 `make check-ci-red-history` fails when a run or a commit that any committed version of the ledger held
@@ -34,6 +44,172 @@ when this page is not the rendering of the ledger.
 | [47001772776](https://github.com/caiotheodoro/vernier/actions/runs/47001772776) | `824d2fb8bea9` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-03T00:15:35Z | 2026-12-03T02:36:13Z |
 | [46990470155](https://github.com/caiotheodoro/vernier/actions/runs/46990470155) | `f20452be94b7` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-02T23:00:08Z | 2026-12-03T02:36:13Z |
 
+### `hillclimb/w10/vernier-adversarial-w9-statistical-release-audit`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46959425040](https://github.com/caiotheodoro/vernier/actions/runs/46959425040) | `4d9ae1669205` | `push` | 1 | `failure` | `space`: `failure` at the publish package rebuilds offline as the plan's bytes<br>`validate`: `failure` at Run make validate | 2026-12-02T20:05:40Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w10/vernier-boundary-heldout-survivor-research`
+
+3 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46970334942](https://github.com/caiotheodoro/vernier/actions/runs/46970334942) | `8530539938c7` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-02T21:04:28Z | 2026-12-03T07:30:09Z |
+| [46966161604](https://github.com/caiotheodoro/vernier/actions/runs/46966161604) | `88e36ed3e08f` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-02T20:41:38Z | 2026-12-03T07:30:09Z |
+| [46966134267](https://github.com/caiotheodoro/vernier/actions/runs/46966134267) | `b0531c4c2aed` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-02T20:41:29Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w10/vernier-ci-indexing-robust-close`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46959382694](https://github.com/caiotheodoro/vernier/actions/runs/46959382694) | `dc9669bef621` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-02T20:05:27Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w10/vernier-dated-booleans-per-file`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46962288491](https://github.com/caiotheodoro/vernier/actions/runs/46962288491) | `0716878ac1e3` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-02T20:20:53Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w10/vernier-jackknife-coverage-validation`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46963290223](https://github.com/caiotheodoro/vernier/actions/runs/46963290223) | `c6dbac5394f4` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-02T20:26:15Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w10/vernier-judge-wording-tracked-gate`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46956895819](https://github.com/caiotheodoro/vernier/actions/runs/46956895819) | `48b8e894ff13` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-02T19:52:15Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w10/vernier-paper-rc-eye-read-completion`
+
+3 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46962758520](https://github.com/caiotheodoro/vernier/actions/runs/46962758520) | `4441e8d06f6f` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-02T20:23:25Z | 2026-12-03T07:30:09Z |
+| [46962718519](https://github.com/caiotheodoro/vernier/actions/runs/46962718519) | `1cfed875db6d` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-02T20:23:12Z | 2026-12-03T07:30:09Z |
+| [46958600589](https://github.com/caiotheodoro/vernier/actions/runs/46958600589) | `4099dcb37e75` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at freeze gate (manifest, and no frozen path or registered record changed since the base) | 2026-12-02T20:01:16Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w10/vernier-privacy-absence-currentness`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46961964911](https://github.com/caiotheodoro/vernier/actions/runs/46961964911) | `a5b3536a4f13` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-02T20:19:10Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w10/vernier-r2-c1c2-adjudication-design`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46959156335](https://github.com/caiotheodoro/vernier/actions/runs/46959156335) | `0bf4f0c93748` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-02T20:04:15Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w11-integrated-vernier`
+
+3 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [47043914618](https://github.com/caiotheodoro/vernier/actions/runs/47043914618) | `6ebe5cc6d771` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-03T05:37:18Z | 2026-12-03T07:30:09Z |
+| [47043798109](https://github.com/caiotheodoro/vernier/actions/runs/47043798109) | `ced9f24e92c4` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-03T05:36:19Z | 2026-12-03T07:30:09Z |
+| [47042796773](https://github.com/caiotheodoro/vernier/actions/runs/47042796773) | `a127ac6a632d` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-03T05:28:12Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w11/vernier-adversarial-w10-statistical-release-audit`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [47030924043](https://github.com/caiotheodoro/vernier/actions/runs/47030924043) | `1328f4b76ea0` | `push` | 1 | `failure` | `space`: `failure` at the publish package rebuilds offline as the plan's bytes<br>`validate`: `failure` at Run make validate | 2026-12-03T03:52:10Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w11/vernier-boundary-survivor-principled-refusals`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [47030950276](https://github.com/caiotheodoro/vernier/actions/runs/47030950276) | `71b0f51e6a01` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-03T03:52:22Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w11/vernier-heavy-tail-qualifier-precision`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [47029453267](https://github.com/caiotheodoro/vernier/actions/runs/47029453267) | `ba98598f7876` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-03T03:40:31Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w11/vernier-hf-space-publish-plan-continuity`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [47033307117](https://github.com/caiotheodoro/vernier/actions/runs/47033307117) | `5f3140529d12` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-03T04:11:00Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w11/vernier-paper-rc-merged-page-read`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [47030064808](https://github.com/caiotheodoro/vernier/actions/runs/47030064808) | `5e8e2918deea` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-03T03:45:23Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w11/vernier-paper-read-dated-boolean-specificity`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [47034791590](https://github.com/caiotheodoro/vernier/actions/runs/47034791590) | `57fec446aca4` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-03T04:22:40Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w11/vernier-privacy-absence-order-protocol`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [47031210823](https://github.com/caiotheodoro/vernier/actions/runs/47031210823) | `6da8e9cd9bcb` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-03T03:54:26Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w11/vernier-r2-adjudication-power-separation`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [47034361643](https://github.com/caiotheodoro/vernier/actions/runs/47034361643) | `c2d79d73b3bf` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-03T04:19:19Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w11/vernier-red-intermediate-ci-disclosure-gate`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [47030554587](https://github.com/caiotheodoro/vernier/actions/runs/47030554587) | `60a6dc4d84bb` | `push` | 1 | `failure` | `validate`: `failure` at freeze gate (manifest, and no frozen path or registered record changed since the base) | 2026-12-03T03:49:15Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w11/vernier-waiver-rule-evidence-decision-package`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [47031107863](https://github.com/caiotheodoro/vernier/actions/runs/47031107863) | `bc99200e6096` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-03T03:53:37Z | 2026-12-03T07:30:09Z |
+
 ### `hillclimb/w2-integrated-vernier`
 
 1 run(s). Newest first.
@@ -41,6 +217,16 @@ when this page is not the rendering of the ledger.
 | Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
 |---|---|---|---|---|---|---|---|
 | [46505198819](https://github.com/caiotheodoro/vernier/actions/runs/46505198819) | `31602859aa0e` | `push` | 1 | `failure` | `validate`: `failure` at deterministic artifacts, including the slow generators | 2026-11-30T20:21:22Z | 2026-12-03T02:36:13Z |
+
+### `hillclimb/w2/vernier-ci-coverage`
+
+3 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46498255085](https://github.com/caiotheodoro/vernier/actions/runs/46498255085) | `d2bd4eaad97d` | `push` | 1 | `failure` | `history`: `failure` at secret scan (work tree and full history)<br>`validate`: `failure` at deterministic artifacts, including the slow generators | 2026-11-30T19:43:01Z | 2026-12-03T07:30:09Z |
+| [46494153684](https://github.com/caiotheodoro/vernier/actions/runs/46494153684) | `c7a0a9b54ec7` | `push` | 1 | `failure` | `history`: `failure` at secret scan (work tree and full history)<br>`validate`: `failure` at deterministic artifacts, including the slow generators | 2026-11-30T19:20:35Z | 2026-12-03T07:30:09Z |
+| [46491181303](https://github.com/caiotheodoro/vernier/actions/runs/46491181303) | `44792c9ce84d` | `push` | 1 | `failure` | `validate`: `failure` at secret scan (work tree and full history) | 2026-11-30T19:04:22Z | 2026-12-03T07:30:09Z |
 
 ### `hillclimb/w3-integrated-vernier`
 
@@ -52,6 +238,90 @@ when this page is not the rendering of the ledger.
 | [46548351427](https://github.com/caiotheodoro/vernier/actions/runs/46548351427) | `f23ae28ad81e` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-01T00:49:28Z | 2026-12-03T02:36:13Z |
 | [46548165817](https://github.com/caiotheodoro/vernier/actions/runs/46548165817) | `4aec94cdef57` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-01T00:48:06Z | 2026-12-03T02:36:13Z |
 
+### `hillclimb/w3/vernier-adversarial-ppi`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46541947125](https://github.com/caiotheodoro/vernier/actions/runs/46541947125) | `2945b5400ea5` | `push` | 1 | `failure` | `validate`: `failure` at deterministic artifacts, including the slow generators | 2026-12-01T00:03:19Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w3/vernier-artifact-branch-cleanup`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46542515439](https://github.com/caiotheodoro/vernier/actions/runs/46542515439) | `fd8e8a3e037b` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-01T00:07:15Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w3/vernier-availability-refresh`
+
+3 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46540870226](https://github.com/caiotheodoro/vernier/actions/runs/46540870226) | `9d47d6a3e3b6` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-11-30T23:55:41Z | 2026-12-03T07:30:09Z |
+| [46540180774](https://github.com/caiotheodoro/vernier/actions/runs/46540180774) | `d0595e2d595e` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-11-30T23:50:47Z | 2026-12-03T07:30:09Z |
+| [46538125273](https://github.com/caiotheodoro/vernier/actions/runs/46538125273) | `ce39fe41b883` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-11-30T23:36:35Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w3/vernier-ci-green-close`
+
+2 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46539793918](https://github.com/caiotheodoro/vernier/actions/runs/46539793918) | `daa420d6f400` | `push` | 1 | `failure` | `validate`: `failure` at deterministic artifacts, including the slow generators | 2026-11-30T23:48:04Z | 2026-12-03T07:30:09Z |
+| [46538070395](https://github.com/caiotheodoro/vernier/actions/runs/46538070395) | `a8d3ff4faed2` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-11-30T23:36:13Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w3/vernier-coverage-communication`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46541765758](https://github.com/caiotheodoro/vernier/actions/runs/46541765758) | `63f4c2cdbfd6` | `push` | 1 | `failure` | `validate`: `failure` at deterministic artifacts, including the slow generators | 2026-12-01T00:02:01Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w3/vernier-dinov2-determinism`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46542155789](https://github.com/caiotheodoro/vernier/actions/runs/46542155789) | `439726541aa8` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-01T00:04:47Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w3/vernier-hf-publication`
+
+2 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46541940527](https://github.com/caiotheodoro/vernier/actions/runs/46541940527) | `762e9e70a8c5` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-01T00:03:17Z | 2026-12-03T07:30:09Z |
+| [46541110026](https://github.com/caiotheodoro/vernier/actions/runs/46541110026) | `c2987174497f` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-11-30T23:57:24Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w3/vernier-paper-release-candidate`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46541873243](https://github.com/caiotheodoro/vernier/actions/runs/46541873243) | `46576a3722b9` | `push` | 1 | `failure` | `validate`: `failure` at deterministic artifacts, including the slow generators | 2026-12-01T00:02:47Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w3/vernier-r2-rehearsal`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46541857976](https://github.com/caiotheodoro/vernier/actions/runs/46541857976) | `6805a3c5fab1` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-01T00:02:40Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w3/vernier-registered-boundaries`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46542015708](https://github.com/caiotheodoro/vernier/actions/runs/46542015708) | `251e22b59e5a` | `push` | 1 | `failure` | `validate`: `failure` at deterministic artifacts, including the slow generators | 2026-12-01T00:03:48Z | 2026-12-03T07:30:09Z |
+
 ### `hillclimb/w4-integrated-vernier`
 
 1 run(s). Newest first.
@@ -59,6 +329,94 @@ when this page is not the rendering of the ledger.
 | Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
 |---|---|---|---|---|---|---|---|
 | [46574848544](https://github.com/caiotheodoro/vernier/actions/runs/46574848544) | `893f574c0bf0` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-01T04:18:59Z | 2026-12-03T02:36:13Z |
+
+### `hillclimb/w4/vernier-adversarial-ppi`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46563322413](https://github.com/caiotheodoro/vernier/actions/runs/46563322413) | `3f2d9da6703a` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-01T02:44:17Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w4/vernier-artifact-branch-cleanup`
+
+2 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46565564844](https://github.com/caiotheodoro/vernier/actions/runs/46565564844) | `4a40fa391862` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-01T03:02:22Z | 2026-12-03T07:30:09Z |
+| [46564815801](https://github.com/caiotheodoro/vernier/actions/runs/46564815801) | `3bdbd1e4246d` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-01T02:56:23Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w4/vernier-availability-refresh`
+
+2 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46561869226](https://github.com/caiotheodoro/vernier/actions/runs/46561869226) | `6469847dfda4` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-01T02:32:36Z | 2026-12-03T07:30:09Z |
+| [46560867381](https://github.com/caiotheodoro/vernier/actions/runs/46560867381) | `fe2844a958a4` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-01T02:24:49Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w4/vernier-ci-green-close`
+
+2 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46565065186](https://github.com/caiotheodoro/vernier/actions/runs/46565065186) | `6cf7296adf10` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-01T02:58:24Z | 2026-12-03T07:30:09Z |
+| [46564048901](https://github.com/caiotheodoro/vernier/actions/runs/46564048901) | `452b892abc8a` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-01T02:50:06Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w4/vernier-coverage-communication`
+
+3 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46566742529](https://github.com/caiotheodoro/vernier/actions/runs/46566742529) | `edddd52ab07c` | `push` | 1 | `failure` | `validate`: `failure` at freeze gate (manifest, and no frozen path or registered record changed since the base) | 2026-12-01T03:11:59Z | 2026-12-03T07:30:09Z |
+| [46566150224](https://github.com/caiotheodoro/vernier/actions/runs/46566150224) | `4fb0ee1ac725` | `push` | 1 | `failure` | `validate`: `failure` at freeze gate (manifest, and no frozen path or registered record changed since the base) | 2026-12-01T03:07:08Z | 2026-12-03T07:30:09Z |
+| [46563027428](https://github.com/caiotheodoro/vernier/actions/runs/46563027428) | `28cd7f22584e` | `push` | 1 | `failure` | `validate`: `failure` at freeze gate (manifest, and no frozen path or registered record changed since the base) | 2026-12-01T02:41:52Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w4/vernier-dinov2-determinism`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46565942864](https://github.com/caiotheodoro/vernier/actions/runs/46565942864) | `61b875a6e1bc` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-01T03:05:26Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w4/vernier-hf-publication`
+
+2 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46566149932](https://github.com/caiotheodoro/vernier/actions/runs/46566149932) | `34eaf42ba0e3` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-01T03:07:08Z | 2026-12-03T07:30:09Z |
+| [46563795452](https://github.com/caiotheodoro/vernier/actions/runs/46563795452) | `da8680c5cfb5` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-01T02:48:04Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w4/vernier-paper-release-candidate`
+
+2 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46562983789](https://github.com/caiotheodoro/vernier/actions/runs/46562983789) | `6df49b6adf5b` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-01T02:41:30Z | 2026-12-03T07:30:09Z |
+| [46561618590](https://github.com/caiotheodoro/vernier/actions/runs/46561618590) | `4c767eb0fdc2` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-01T02:30:39Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w4/vernier-r2-rehearsal`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46562273556](https://github.com/caiotheodoro/vernier/actions/runs/46562273556) | `3e0cdb744a54` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-01T02:35:54Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w4/vernier-registered-boundaries`
+
+2 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46564877716](https://github.com/caiotheodoro/vernier/actions/runs/46564877716) | `8e43c76a926d` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-01T02:56:53Z | 2026-12-03T07:30:09Z |
+| [46563272968](https://github.com/caiotheodoro/vernier/actions/runs/46563272968) | `33ae3d5f853e` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-01T02:43:53Z | 2026-12-03T07:30:09Z |
 
 ### `hillclimb/w5-integrated-vernier`
 
@@ -74,6 +432,72 @@ when this page is not the rendering of the ledger.
 | [46600131084](https://github.com/caiotheodoro/vernier/actions/runs/46600131084) | `e674b83306f4` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-01T07:39:21Z | 2026-12-03T02:36:13Z |
 | [46598972347](https://github.com/caiotheodoro/vernier/actions/runs/46598972347) | `19ee2081624e` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-01T07:30:53Z | 2026-12-03T02:36:13Z |
 
+### `hillclimb/w5/vernier-adversarial-final-stats`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46594211110](https://github.com/caiotheodoro/vernier/actions/runs/46594211110) | `a0edb7a3d003` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-01T06:55:23Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w5/vernier-ci-runs-truth-correction`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46590219176](https://github.com/caiotheodoro/vernier/actions/runs/46590219176) | `5d73a816f54f` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-01T06:24:43Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w5/vernier-coverage-caveat-surfaces`
+
+2 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46596622578](https://github.com/caiotheodoro/vernier/actions/runs/46596622578) | `91e1439e0aea` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-01T07:13:33Z | 2026-12-03T07:30:09Z |
+| [46596458206](https://github.com/caiotheodoro/vernier/actions/runs/46596458206) | `fcaa6acd386d` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-01T07:12:18Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w5/vernier-headroom-dedup-reports`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46592690957](https://github.com/caiotheodoro/vernier/actions/runs/46592690957) | `247f7f362f6c` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-01T06:43:45Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w5/vernier-hf-offline-package-close`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46594853154](https://github.com/caiotheodoro/vernier/actions/runs/46594853154) | `fdb48d195a88` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-01T07:00:20Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w5/vernier-paper-rc-refresh`
+
+2 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46596038093](https://github.com/caiotheodoro/vernier/actions/runs/46596038093) | `02c56d555448` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-01T07:09:08Z | 2026-12-03T07:30:09Z |
+| [46595714879](https://github.com/caiotheodoro/vernier/actions/runs/46595714879) | `2227575c9ecc` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-01T07:06:39Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w5/vernier-ppi-dependence-deepening`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46594881181](https://github.com/caiotheodoro/vernier/actions/runs/46594881181) | `24e7b6b8b5ca` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-01T07:00:31Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w5/vernier-r2-c3-boundary-decision`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46594841944](https://github.com/caiotheodoro/vernier/actions/runs/46594841944) | `8847fabef205` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-01T07:00:15Z | 2026-12-03T07:30:09Z |
+
 ### `hillclimb/w6-integrated-vernier`
 
 2 run(s). Newest first.
@@ -82,6 +506,56 @@ when this page is not the rendering of the ledger.
 |---|---|---|---|---|---|---|---|
 | [46649749234](https://github.com/caiotheodoro/vernier/actions/runs/46649749234) | `c96135c127d0` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-01T12:48:03Z | 2026-12-03T02:36:13Z |
 | [46649468973](https://github.com/caiotheodoro/vernier/actions/runs/46649468973) | `c4d9dd7c5f66` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-01T12:46:24Z | 2026-12-03T02:36:13Z |
+
+### `hillclimb/w6/vernier-ci-runs-final-retake`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46633209249](https://github.com/caiotheodoro/vernier/actions/runs/46633209249) | `b917789f0fe2` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-01T11:06:30Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w6/vernier-coverage-extra-commits-reconcile`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46633497422](https://github.com/caiotheodoro/vernier/actions/runs/46633497422) | `dcde0a6d3401` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-01T11:08:17Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w6/vernier-integration-report-evidence-archival`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46631225041](https://github.com/caiotheodoro/vernier/actions/runs/46631225041) | `9b1cf5831ad7` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-01T10:54:25Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w6/vernier-paper-rc-rebuild-d142-prose`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46632467338](https://github.com/caiotheodoro/vernier/actions/runs/46632467338) | `5af30a30f288` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-01T11:01:58Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w6/vernier-ppi-crossmachine-redo`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46638188901](https://github.com/caiotheodoro/vernier/actions/runs/46638188901) | `6ab18475b2c8` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-01T11:37:15Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w6/vernier-waiver-followup-record-close`
+
+3 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46638352052](https://github.com/caiotheodoro/vernier/actions/runs/46638352052) | `6f702a1926c5` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-01T11:38:16Z | 2026-12-03T07:30:09Z |
+| [46638247276](https://github.com/caiotheodoro/vernier/actions/runs/46638247276) | `1d0506193f99` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-01T11:37:37Z | 2026-12-03T07:30:09Z |
+| [46638217704](https://github.com/caiotheodoro/vernier/actions/runs/46638217704) | `1a26c2aaccfa` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-01T11:37:25Z | 2026-12-03T07:30:09Z |
 
 ### `hillclimb/w7-integrated-vernier`
 
@@ -93,6 +567,46 @@ when this page is not the rendering of the ledger.
 | [46823393021](https://github.com/caiotheodoro/vernier/actions/runs/46823393021) | `0894b31f704a` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-02T06:16:42Z | 2026-12-03T02:36:13Z |
 | [46822923123](https://github.com/caiotheodoro/vernier/actions/runs/46822923123) | `dbeb7979babb` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-02T06:13:07Z | 2026-12-03T02:36:13Z |
 
+### `hillclimb/w7/vernier-adversarial-statistical-paper-review`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46812105735](https://github.com/caiotheodoro/vernier/actions/runs/46812105735) | `9d78f0923200` | `push` | 1 | `failure` | `space`: `failure` at the publish package rebuilds offline as the plan's bytes<br>`validate`: `failure` at Run make validate | 2026-12-02T04:45:09Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w7/vernier-boundary-fuzz-completion`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46814206793](https://github.com/caiotheodoro/vernier/actions/runs/46814206793) | `46228ccb506a` | `push` | 1 | `failure` | `validate`: `failure` at freeze gate (manifest, and no frozen path or registered record changed since the base) | 2026-12-02T05:02:39Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w7/vernier-privacy-comparison-offline-protocol`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46810407634](https://github.com/caiotheodoro/vernier/actions/runs/46810407634) | `7608d36c46ed` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-02T04:30:57Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w7/vernier-waiver-runbook-rehearsal-completion`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46814067687](https://github.com/caiotheodoro/vernier/actions/runs/46814067687) | `3a90b3303b63` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-02T05:01:31Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w7/vernier-wave6-evidence-archival`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46810744081](https://github.com/caiotheodoro/vernier/actions/runs/46810744081) | `70419dbaf294` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-02T04:33:44Z | 2026-12-03T07:30:09Z |
+
 ### `hillclimb/w8-integrated-vernier`
 
 2 run(s). Newest first.
@@ -101,6 +615,73 @@ when this page is not the rendering of the ledger.
 |---|---|---|---|---|---|---|---|
 | [46864946636](https://github.com/caiotheodoro/vernier/actions/runs/46864946636) | `a2c72873e358` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-02T10:48:51Z | 2026-12-03T02:36:13Z |
 | [46864796310](https://github.com/caiotheodoro/vernier/actions/runs/46864796310) | `f1f9109c48bb` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-02T10:47:56Z | 2026-12-03T02:36:13Z |
+
+### `hillclimb/w8/vernier-adversarial-statistical-integration-audit`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46832452551](https://github.com/caiotheodoro/vernier/actions/runs/46832452551) | `4e1d0cc0dc67` | `push` | 1 | `failure` | `space`: `failure` at the publish package rebuilds offline as the plan's bytes<br>`validate`: `failure` at Run make validate | 2026-12-02T07:24:59Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w8/vernier-boundary-fuzz-green-completion`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46836624692](https://github.com/caiotheodoro/vernier/actions/runs/46836624692) | `1dc1b6bdfe48` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-02T07:55:02Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w8/vernier-ci-record-automation-close`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46831735474](https://github.com/caiotheodoro/vernier/actions/runs/46831735474) | `4d5bf0d77b30` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-02T07:19:41Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w8/vernier-dinov2-evidence-reimplementation`
+
+2 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46832006971](https://github.com/caiotheodoro/vernier/actions/runs/46832006971) | `db09b335c0f3` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-02T07:21:41Z | 2026-12-03T07:30:09Z |
+| [46831286011](https://github.com/caiotheodoro/vernier/actions/runs/46831286011) | `84eaa5261624` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-02T07:16:17Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w8/vernier-integration-status-archive-correction`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46831217736](https://github.com/caiotheodoro/vernier/actions/runs/46831217736) | `22d92370e609` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-02T07:15:47Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w8/vernier-paper-rc-eye-read-preparation`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46831802035](https://github.com/caiotheodoro/vernier/actions/runs/46831802035) | `59d9d44c7671` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-02T07:20:10Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w8/vernier-ppi-audit-completion`
+
+3 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46837218627](https://github.com/caiotheodoro/vernier/actions/runs/46837218627) | `183325a60688` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-02T07:59:15Z | 2026-12-03T07:30:09Z |
+| [46835168854](https://github.com/caiotheodoro/vernier/actions/runs/46835168854) | `8efffe8d6c0f` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-02T07:44:44Z | 2026-12-03T07:30:09Z |
+| [46833007091](https://github.com/caiotheodoro/vernier/actions/runs/46833007091) | `6f7bb98772ed` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-02T07:29:04Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w8/vernier-waiver-rehearsal-chain-automation`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46836836882](https://github.com/caiotheodoro/vernier/actions/runs/46836836882) | `a000b2129d0b` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-02T07:56:30Z | 2026-12-03T07:30:09Z |
 
 ### `hillclimb/w9-integrated-vernier`
 
@@ -115,13 +696,97 @@ when this page is not the rendering of the ledger.
 | [46913614469](https://github.com/caiotheodoro/vernier/actions/runs/46913614469) | `b1ad5f2f7b4e` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-02T15:21:40Z | 2026-12-03T02:36:13Z |
 | [46913428645](https://github.com/caiotheodoro/vernier/actions/runs/46913428645) | `36ccab7d0a91` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-02T15:20:45Z | 2026-12-03T02:36:13Z |
 
-### `main`
+### `hillclimb/w9/vernier-adversarial-statistical-release-audit`
 
 1 run(s). Newest first.
 
 | Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
 |---|---|---|---|---|---|---|---|
+| [46895066359](https://github.com/caiotheodoro/vernier/actions/runs/46895066359) | `a19c515ef98f` | `push` | 1 | `failure` | `space`: `failure` at the publish package rebuilds offline as the plan's bytes<br>`validate`: `failure` at Run make validate | 2026-12-02T13:46:17Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w9/vernier-boundary-survivor-hardening`
+
+2 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46899465394](https://github.com/caiotheodoro/vernier/actions/runs/46899465394) | `cfcca74262a5` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-02T14:10:03Z | 2026-12-03T07:30:09Z |
+| [46897432403](https://github.com/caiotheodoro/vernier/actions/runs/46897432403) | `5868004814cb` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-02T13:59:12Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w9/vernier-dinov2-owner-rule-decision`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46890350493](https://github.com/caiotheodoro/vernier/actions/runs/46890350493) | `082482552220` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-02T13:20:03Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w9/vernier-evidence-archive-wave8`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46888054499](https://github.com/caiotheodoro/vernier/actions/runs/46888054499) | `1cf91834ac92` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-02T13:06:57Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w9/vernier-final-ci-record-automation`
+
+2 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46895535913](https://github.com/caiotheodoro/vernier/actions/runs/46895535913) | `76474f4b3ef7` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-02T13:48:54Z | 2026-12-03T07:30:09Z |
+| [46891591265](https://github.com/caiotheodoro/vernier/actions/runs/46891591265) | `1cb1231bc87d` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-02T13:27:03Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w9/vernier-independent-judge-qualified-wording`
+
+3 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46887701429](https://github.com/caiotheodoro/vernier/actions/runs/46887701429) | `e7cd6c705577` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-02T13:04:59Z | 2026-12-03T07:30:09Z |
+| [46887483393](https://github.com/caiotheodoro/vernier/actions/runs/46887483393) | `70ac0f8a4c19` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-02T13:03:44Z | 2026-12-03T07:30:09Z |
+| [46887357824](https://github.com/caiotheodoro/vernier/actions/runs/46887357824) | `1cc4a30ecc43` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-02T13:03:01Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w9/vernier-paper-rc-current-eye-read`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46887617914](https://github.com/caiotheodoro/vernier/actions/runs/46887617914) | `9039f315e9cd` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-02T13:04:30Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w9/vernier-privacy-receipt-attestation`
+
+2 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46891770527](https://github.com/caiotheodoro/vernier/actions/runs/46891770527) | `7f6eaed32316` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at Run make validate | 2026-12-02T13:28:03Z | 2026-12-03T07:30:09Z |
+| [46890252896](https://github.com/caiotheodoro/vernier/actions/runs/46890252896) | `3e400a127526` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-02T13:19:30Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w9/vernier-r2-conflict-decision-tooling`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [46890267381](https://github.com/caiotheodoro/vernier/actions/runs/46890267381) | `3085be390e31` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-12-02T13:19:35Z | 2026-12-03T07:30:09Z |
+
+### `main`
+
+8 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
 | [45260209614](https://github.com/caiotheodoro/vernier/actions/runs/45260209614) | `6b69dc1f8d97` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-11-23T20:31:14Z | 2026-12-03T02:36:13Z |
+| [33935386066](https://github.com/caiotheodoro/vernier/actions/runs/33935386066) | `8c9c629b963b` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-09-05T01:11:11Z | 2026-12-03T07:30:09Z |
+| [33934368451](https://github.com/caiotheodoro/vernier/actions/runs/33934368451) | `b37845f9d4ec` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-09-05T00:52:03Z | 2026-12-03T07:30:09Z |
+| [33915214542](https://github.com/caiotheodoro/vernier/actions/runs/33915214542) | `901a73ef3154` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-09-04T20:14:14Z | 2026-12-03T07:30:09Z |
+| [33915147910](https://github.com/caiotheodoro/vernier/actions/runs/33915147910) | `219a84982876` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-09-04T20:13:26Z | 2026-12-03T07:30:09Z |
+| [33914268342](https://github.com/caiotheodoro/vernier/actions/runs/33914268342) | `f41547f180f9` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-09-04T20:03:04Z | 2026-12-03T07:30:09Z |
+| [33911736231](https://github.com/caiotheodoro/vernier/actions/runs/33911736231) | `eaa93be0fd89` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-09-04T19:33:05Z | 2026-12-03T07:30:09Z |
+| [33911723174](https://github.com/caiotheodoro/vernier/actions/runs/33911723174) | `b3f675139ae8` | `push` | 1 | `failure` | `validate`: `failure` at Run make validate | 2026-09-04T19:32:56Z | 2026-12-03T07:30:09Z |
 
 ## Commits made while a gate refused them
 
@@ -148,3 +813,13 @@ when this page is not the rendering of the ledger.
   ```
   check-registered-boundaries: 9 locked files match docs/REGISTERED-RECORDS.sha256; 8 registered sections match docs/REGISTERED-SECTIONS.sha256; 13 post-hoc artifacts are labelled, their verdict copies equal the records, every boolean in a derived artifact is accounted for, no surface or prose file states a verdict against its record, 2 post-hoc companions are labelled, verdict-free and named by no registered surface, and no source on a registered verdict's path names a post-hoc artifact.
   ```
+
+## Observations of GitHub's listing
+
+Each row is one reading of every run of the workflow GitHub listed, taken at a commit of this history.
+"On this history" counts the runs whose commit is that commit or an ancestor of it. The runs counted
+under `success` are not listed anywhere on this page.
+
+| Observed | Taken at | Runs GitHub listed | On this history | `success` | Not `success` | Unfinished then | Red runs added to the ledger | Already held |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-03T07:30:09Z | `e16a99585baf` | 231 of 231 | 207 | 61 | 146 | none | 116 | 30 |

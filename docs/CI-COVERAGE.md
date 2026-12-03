@@ -269,7 +269,7 @@ row for the branch, and each now says otherwise in words made from the rows:
 
 Those are functions of a record that is retaken. `docs/CI-RED-HISTORY.{json,md}`
 (`scripts/ci_red_history.py`) is what stays: a ledger of every red run a committed run record
-listed, and of each commit a decision entry says was made while a gate refused it, with the
+listed or an observation of GitHub's whole listing read, and of each commit a decision entry says was made while a gate refused it, with the
 entry's sentence quoted and, where it was rerun, what the gate printed at the commit and at
 its fix.
 
@@ -277,20 +277,61 @@ its fix.
 |---|---|---|
 | `make ci-red-history` | no | copies the record's red runs into the ledger and rewrites the page; adds only |
 | `make check-ci-red-history` | no | the page is the ledger's rendering; nothing a committed version of the ledger held is gone or changed; each quoted disclosure is in its entry |
-| `make check-ci-red-history STRICT=1` | no | as above, and fails when the record lists a red run the ledger lacks |
+| `make check-ci-red-history STRICT=1` | no | as above, and fails when the record lists a red run the ledger lacks, or when the ledger cannot be said to reach the commit checked (below) |
+| `make ci-red-history-observe` | yes, read-only | reads every run of the workflow GitHub lists and adds the finished ones that did not conclude `success` on a commit of this history, whichever branch they were pushed to; appends what it read; writes nothing when the listing was not read to its end |
+| `make ci-red-history-plan` | no | prints the horizon, the tail and the next commands in order |
 | `make ci-red-history-reproduce COMMIT=<sha>` | no | reruns a listed commit's gate at the commit and at its fix in scratch worktrees and writes what it did |
 
 The check is not a prerequisite of `validate`; `tests/test_ci_red_history.py` runs it in `make
-test`. It is not strict there, because `make ci-record-close` commits the retaken record with
-two other files and no more, so a retake cannot also carry the ledger: a red run the retake
-found is in `docs/CI-RUNS.md` from that commit and enters the ledger when the integration runs
-`make ci-red-history`. Until then the check prints `NOT CURRENT` and passes.
+test`. It is not strict there: most commits of a branch are made between observations, and a
+strict check would refuse each of them. Lenient, it prints `NOT CURRENT` (the record lists a
+red run the ledger lacks) or `NOT COMPLETE` (below) and passes.
 
-What it does not hold. The ledger is not a search. A red run no committed record listed is
-not in it; a commit that was never a pushed head has no hosted run, and only commits an entry
+#### What `STRICT=1` can know, and the order that follows (D198)
+
+Until the twelfth wave `STRICT=1` compared the ledger with the committed run record and with
+nothing else. The record is of an earlier head, bounded per branch, and names only the
+integrated branches, so the check passed at a head whose own three red runs it had no way to
+know of (the eleventh verifier's N4), and no red run of a worker branch was ever in the ledger.
+
+No commit records its own run: a run exists only after the commit is pushed. So the check does
+not claim the head; it says where the ledger's knowledge ends.
+
+- The **horizon** is the newest observation (`make ci-red-history-observe`) taken at an
+  ancestor of the commit checked. It covers every run GitHub listed then on that commit and its
+  ancestors, on any branch.
+- The **tail** is the commits after it. `STRICT=1` passes when each changes only the record of
+  runs (the ledger and its page, `docs/CI-RUNS.{json,md}`, the handoff's status block, the
+  stamp's revision line) and prints them as `UNOBSERVED TAIL`. The run of a pushed tail commit
+  is in no committed file until the next observation, which lists it, green or red.
+- A tail with other work, or a merge, fails, unless the run record **bridges** it: the record
+  names a later head, lists that branch's runs back to a commit the observation covered, all
+  finished, and nothing after that head is more than the record. The bridge is of one branch;
+  a run of one of those commits on another branch waits for the next observation, and the
+  check prints that.
+- A run that was unfinished when the nearest observation was taken fails until it is observed
+  finished.
+
+The order, for a branch that will be closed:
+
+| Step | Command | Why here |
+|---|---|---|
+| 1 | push; wait for the run | a run exists only after the push |
+| 2 | if it is red: fix, then `make ci-red-history-observe`, commit the two files alone | the next pushed head carries every earlier red run; a ledger commit after a green head would change the tree GitHub passed |
+| 3 | push; repeat from 1 until a head is green | |
+| 4 | `make ci-record-close` | refuses when its retake lists a red run the head's ledger lacks (`ALLOW_LEDGER_BEHIND=1` goes on and says so) |
+| 5 | `make check-ci-record-close`, `make check-ci-red-history STRICT=1` | both offline; the second names the commits it cannot speak for |
+
+What it does not hold. An observation is a reading of what GitHub listed at one time: a run
+GitHub no longer lists, a run created or rerun after the reading, a run of another workflow and
+a run on a commit that was not in the history the observation was taken at are not in it. A
+commit that was never a pushed head has no hosted run, and only commits an entry
 names are listed; no commit between two pushed heads is tested. An entry is held to the
 versions of the ledger reachable from the commit checked, so a history rewritten without them
-is not noticed, and in a shallow clone nothing is compared and the check says so.
+is not noticed, and in a shallow clone nothing is compared and the check says so. Whether an
+observation was really taken at the commit and time it names is not checkable offline; the
+check holds only that it is no earlier than the runs it added and that it was not edited after
+it was committed.
 
 ### The head the previous close left
 

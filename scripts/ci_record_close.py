@@ -66,6 +66,15 @@ that was for the branch itself, and it must be green too. Before the ninth wave 
 of the commit was looked up in the branch's table, where another branch's run never is, and
 the close refused with "raise RUNS", which no value of RUNS could satisfy.
 
+The red runs before the green one. The retake lists the branch's earlier runs, and the ones
+that were not green belong in `docs/CI-RED-HISTORY.json` (`scripts/ci_red_history.py`). The
+close cannot put them there: a ledger commit after the green head would make the tree differ
+from the one GitHub passed, and `--check` would then refuse the head. So the ledger has to
+hold them already, in the pushed head itself (`make ci-red-history-observe`, committed before
+the push), and `--close` refuses, with nothing written, when its retake lists a red run the
+ledger lacks (D198). `--allow-ledger-behind` goes on and says the ledger is behind; `make
+check-ci-red-history STRICT=1` then fails at the closed head until a later head carries them.
+
 What this does not hold. The commits the close makes have runs of their own that the record
 cannot show; `--check` shows only that their trees differ from a passed tree in the record
 itself. The next close records how the last of them ended; until then nothing does. Whether GitHub still has the run needs the network. A run that concluded `success`
@@ -513,6 +522,29 @@ def previous_close_sentence(block: dict[str, Any] | None) -> str:
     return f" The head the previous close left, {left}: NOT LISTED, the record does not say how its run ended."
 
 
+def red_ledger_reasons(repo: Path, taken: dict[str, Any], *, allow: bool = False, say: Callable[[str], None] = print) -> list[str]:
+    """Why the retake cannot be committed over this head: it lists a red run the ledger of the
+    head does not hold, or one the ledger contradicts. A tree without a ledger has none to be behind."""
+    import ci_red_history
+
+    if not (repo / ci_red_history.LEDGER).is_file():
+        return []
+    try:
+        ledger = ci_red_history.load(repo)
+    except (ci_red_history.LedgerError, ValueError) as exc:
+        return [str(exc)]
+    contradictions, missing = ci_red_history.snapshot_errors(ledger, taken)
+    if missing and allow:
+        say(f"red ledger: BEHIND by {len(missing)} red run(s) the retake lists ({'; '.join(missing)}); going on as asked. `make check-ci-red-history STRICT=1` fails at this head")
+        missing = []
+    return contradictions + [
+        f"the retake lists a red run {ci_red_history.LEDGER} does not hold: {m}. A ledger commit after this head would change the tree GitHub passed, so the head "
+        "that is closed has to carry it: `make ci-red-history-observe`, commit the two files, push, and close that head when it is green "
+        "(or `--allow-ledger-behind`, which leaves the ledger behind and says so)"
+        for m in missing
+    ]
+
+
 # --- the network ----------------------------------------------------------------------------
 
 
@@ -622,6 +654,7 @@ def close(
     runs: int | None = None,
     wait_minutes: float = 0,
     allow_unlisted_previous_close: bool = False,
+    allow_ledger_behind: bool = False,
     prober: Prober = probe_github,
     observer: Observer = observe_github,
     stamper: Stamper = retake_stamp,
@@ -673,6 +706,7 @@ def close(
     judged = green_run_reasons(taken, branch, head_sha) + dropped_run_reasons(repo, previous, taken)
     left = previous_close(repo, head_sha, previous, taken)
     judged += previous_close_reasons(left, allow_unlisted=allow_unlisted_previous_close)
+    judged += red_ledger_reasons(repo, taken, allow=allow_ledger_behind, say=say)
     if judged:
         raise Refusal(judged)
     taken = {**taken, PREVIOUS_CLOSE: left}
@@ -757,13 +791,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--runs", type=int, default=None, metavar="N", help=f"with --close: runs per named branch; never fewer than the committed record had or {MIN_RUNS}")
     parser.add_argument("--wait", type=float, default=0, metavar="MINUTES", help="with --close: poll this long for a run that has not finished")
     parser.add_argument("--allow-unlisted-previous-close", action="store_true", help="with --close: when no run of the head the previous close left is listed, write that and go on")
+    parser.add_argument("--allow-ledger-behind", action="store_true", help="with --close: when the retake lists a red run docs/CI-RED-HISTORY.json lacks, say so and go on")
     args = parser.parse_args(argv)
     repo = args.root.resolve()
     if args.runs is not None and not 1 <= args.runs <= 100:
         parser.error("--runs is 1 to 100: one page of the API")
     try:
         if args.close:
-            done = close(repo, also=args.also, runs=args.runs, wait_minutes=args.wait, allow_unlisted_previous_close=args.allow_unlisted_previous_close)
+            done = close(repo, also=args.also, runs=args.runs, wait_minutes=args.wait, allow_unlisted_previous_close=args.allow_unlisted_previous_close, allow_ledger_behind=args.allow_ledger_behind)
             print(f"ci-record-close: {closed_sentence(done)}")
             print("ci-record-close: nothing was pushed. Push the branch; the run of the pushed commits is not in the record and cannot be.")
         elif args.previous_close:
