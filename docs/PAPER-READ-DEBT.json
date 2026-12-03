@@ -5,7 +5,7 @@
     "pdf_sha256": "b7d84100b16b113eb5c67648591ae3d34265fd68ddbec35b1ec89c82c003cb06"
   },
   "measured": {
-    "built_at": "8851e14368d6baed742615e904811560d5a73893",
+    "built_at": "617f0d53954f47e08e66c3b22538c54e5fc51231",
     "machine_checks": {
       "paired_test_and_confusion_tables": {
         "comparisons": 78,
@@ -48,9 +48,9 @@
     },
     "pages": 27,
     "paper_content_sha256": "7f6402a5ee699c1496c47376e0a84e34b8959a834e6bad1ad2b8c4f7ba09f652",
-    "pdf_sha256": "d2bf6457aa0f3b810a3cd6912bd3df9e89139755a3572be7cb1e205111b95eea",
+    "pdf_sha256": "374dc13fe55d950bacb38fac87163287394bbafd94723d2acb0da10c52ddc2d3",
     "poppler": "pdftotext version 22.02.0",
-    "stamp_rev": "07f726f870d8"
+    "stamp_rev": "f9b0be2e12d3"
   },
   "measurement_is": "of the paper in this tree",
   "pages": [
@@ -152,31 +152,61 @@
     },
     {
       "page": 9,
-      "read_at_reading_size_by": [],
+      "read_at_reading_size_by": [
+        {
+          "build": "617f0d5",
+          "entry": "D202",
+          "reader_kind": "program"
+        }
+      ],
       "same_words_read_under_another_page_number": [],
       "words": "not the candidate record's page"
     },
     {
       "page": 10,
-      "read_at_reading_size_by": [],
+      "read_at_reading_size_by": [
+        {
+          "build": "617f0d5",
+          "entry": "D202",
+          "reader_kind": "program"
+        }
+      ],
       "same_words_read_under_another_page_number": [],
       "words": "not the candidate record's page"
     },
     {
       "page": 11,
-      "read_at_reading_size_by": [],
+      "read_at_reading_size_by": [
+        {
+          "build": "617f0d5",
+          "entry": "D202",
+          "reader_kind": "program"
+        }
+      ],
       "same_words_read_under_another_page_number": [],
       "words": "not the candidate record's page"
     },
     {
       "page": 12,
-      "read_at_reading_size_by": [],
+      "read_at_reading_size_by": [
+        {
+          "build": "617f0d5",
+          "entry": "D202",
+          "reader_kind": "program"
+        }
+      ],
       "same_words_read_under_another_page_number": [],
       "words": "not the candidate record's page"
     },
     {
       "page": 13,
-      "read_at_reading_size_by": [],
+      "read_at_reading_size_by": [
+        {
+          "build": "617f0d5",
+          "entry": "D202",
+          "reader_kind": "program"
+        }
+      ],
       "same_words_read_under_another_page_number": [
         {
           "as_page": 12,
@@ -189,49 +219,97 @@
     },
     {
       "page": 14,
-      "read_at_reading_size_by": [],
+      "read_at_reading_size_by": [
+        {
+          "build": "617f0d5",
+          "entry": "D202",
+          "reader_kind": "program"
+        }
+      ],
       "same_words_read_under_another_page_number": [],
       "words": "not the candidate record's page"
     },
     {
       "page": 15,
-      "read_at_reading_size_by": [],
+      "read_at_reading_size_by": [
+        {
+          "build": "617f0d5",
+          "entry": "D202",
+          "reader_kind": "program"
+        }
+      ],
       "same_words_read_under_another_page_number": [],
       "words": "not the candidate record's page"
     },
     {
       "page": 16,
-      "read_at_reading_size_by": [],
+      "read_at_reading_size_by": [
+        {
+          "build": "617f0d5",
+          "entry": "D202",
+          "reader_kind": "program"
+        }
+      ],
       "same_words_read_under_another_page_number": [],
       "words": "not the candidate record's page"
     },
     {
       "page": 17,
-      "read_at_reading_size_by": [],
+      "read_at_reading_size_by": [
+        {
+          "build": "617f0d5",
+          "entry": "D202",
+          "reader_kind": "program"
+        }
+      ],
       "same_words_read_under_another_page_number": [],
       "words": "not the candidate record's page"
     },
     {
       "page": 18,
-      "read_at_reading_size_by": [],
+      "read_at_reading_size_by": [
+        {
+          "build": "617f0d5",
+          "entry": "D202",
+          "reader_kind": "program"
+        }
+      ],
       "same_words_read_under_another_page_number": [],
       "words": "not the candidate record's page"
     },
     {
       "page": 19,
-      "read_at_reading_size_by": [],
+      "read_at_reading_size_by": [
+        {
+          "build": "617f0d5",
+          "entry": "D202",
+          "reader_kind": "program"
+        }
+      ],
       "same_words_read_under_another_page_number": [],
       "words": "not the candidate record's page"
     },
     {
       "page": 20,
-      "read_at_reading_size_by": [],
+      "read_at_reading_size_by": [
+        {
+          "build": "617f0d5",
+          "entry": "D202",
+          "reader_kind": "program"
+        }
+      ],
       "same_words_read_under_another_page_number": [],
       "words": "not the candidate record's page"
     },
     {
       "page": 21,
-      "read_at_reading_size_by": [],
+      "read_at_reading_size_by": [
+        {
+          "build": "617f0d5",
+          "entry": "D202",
+          "reader_kind": "program"
+        }
+      ],
       "same_words_read_under_another_page_number": [
         {
           "as_page": 19,
@@ -250,7 +328,13 @@
     },
     {
       "page": 22,
-      "read_at_reading_size_by": [],
+      "read_at_reading_size_by": [
+        {
+          "build": "617f0d5",
+          "entry": "D202",
+          "reader_kind": "program"
+        }
+      ],
       "same_words_read_under_another_page_number": [
         {
           "as_page": 20,
@@ -269,7 +353,13 @@
     },
     {
       "page": 23,
-      "read_at_reading_size_by": [],
+      "read_at_reading_size_by": [
+        {
+          "build": "617f0d5",
+          "entry": "D202",
+          "reader_kind": "program"
+        }
+      ],
       "same_words_read_under_another_page_number": [
         {
           "as_page": 22,
@@ -282,13 +372,25 @@
     },
     {
       "page": 24,
-      "read_at_reading_size_by": [],
+      "read_at_reading_size_by": [
+        {
+          "build": "617f0d5",
+          "entry": "D202",
+          "reader_kind": "program"
+        }
+      ],
       "same_words_read_under_another_page_number": [],
       "words": "not the candidate record's page"
     },
     {
       "page": 25,
-      "read_at_reading_size_by": [],
+      "read_at_reading_size_by": [
+        {
+          "build": "617f0d5",
+          "entry": "D202",
+          "reader_kind": "program"
+        }
+      ],
       "same_words_read_under_another_page_number": [
         {
           "as_page": 24,
@@ -301,7 +403,13 @@
     },
     {
       "page": 26,
-      "read_at_reading_size_by": [],
+      "read_at_reading_size_by": [
+        {
+          "build": "617f0d5",
+          "entry": "D202",
+          "reader_kind": "program"
+        }
+      ],
       "same_words_read_under_another_page_number": [
         {
           "as_page": 25,
@@ -314,7 +422,13 @@
     },
     {
       "page": 27,
-      "read_at_reading_size_by": [],
+      "read_at_reading_size_by": [
+        {
+          "build": "617f0d5",
+          "entry": "D202",
+          "reader_kind": "program"
+        }
+      ],
       "same_words_read_under_another_page_number": [
         {
           "as_page": 26,
@@ -359,7 +473,17 @@
       26,
       27
     ],
-    "pages_no_program_has_read": [
+    "pages_no_program_has_read": [],
+    "pages_read_by_a_person": [],
+    "pages_read_by_a_program": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
       9,
       10,
       11,
@@ -379,17 +503,6 @@
       25,
       26,
       27
-    ],
-    "pages_read_by_a_person": [],
-    "pages_read_by_a_program": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8
     ],
     "pages_whose_words_are_not_the_candidate_records": [
       9,

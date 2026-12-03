@@ -5,8 +5,8 @@ paper; do not edit. No number here is a result. `docs/PAPER-READ-COVERAGE.md` is
 asked of the candidate record; this file asks it of the paper the tree holds, which the record
 may not describe.
 
-Measured on the PDF `make paper-source` built at `8851e14368d6` (stamp `07f726f870d8`,
-27 pages, SHA-256 `d2bf6457aa0f3b810a3cd6912bd3df9e89139755a3572be7cb1e205111b95eea`, pdftotext version 22.02.0).
+Measured on the PDF `make paper-source` built at `617f0d53954f` (stamp `f9b0be2e12d3`,
+27 pages, SHA-256 `374dc13fe55d950bacb38fac87163287394bbafd94723d2acb0da10c52ddc2d3`, pdftotext version 22.02.0).
 **The measurement is of the paper in this tree:** `paper/` (the build stamp aside),
 `MEASUREMENT_CARD.json`, `CITATION.cff` and `.zenodo.json` are the files that build was made from.
 The candidate record (`docs/PAPER-RC.json`) is of `7605de715889`, 26 pages.
@@ -16,8 +16,8 @@ The two sections below are two different things and are not added together.
 
 ## Read by a program
 
-- Pages a program has read at reading size, with the words the page prints now: **8 of 27** (1 to 8).
-- Pages no program has read with these words: **19 of 27** (9 to 27).
+- Pages a program has read at reading size, with the words the page prints now: **27 of 27** (1 to 27).
+- Pages no program has read with these words: **0 of 27** (none).
 
 A program's read can find a wrong word. It cannot say the paper is the one its authors mean to
 sign, and it is by a program of the kind that wrote most of the text.
@@ -43,25 +43,25 @@ person"); the ledger holds 0. No program writes one.
 | 6 | the candidate record's page | D193 (program, on `7605de7`) |  |
 | 7 | the candidate record's page | D193 (program, on `7605de7`) |  |
 | 8 | the candidate record's page | D193 (program, on `7605de7`) |  |
-| 9 | not the candidate record's page | **nobody** |  |
-| 10 | not the candidate record's page | **nobody** |  |
-| 11 | not the candidate record's page | **nobody** |  |
-| 12 | not the candidate record's page | **nobody** |  |
-| 13 | not the candidate record's page | **nobody** | D163 (program, as page 12 of `d90dbcc`) |
-| 14 | not the candidate record's page | **nobody** |  |
-| 15 | not the candidate record's page | **nobody** |  |
-| 16 | not the candidate record's page | **nobody** |  |
-| 17 | not the candidate record's page | **nobody** |  |
-| 18 | not the candidate record's page | **nobody** |  |
-| 19 | not the candidate record's page | **nobody** |  |
-| 20 | not the candidate record's page | **nobody** |  |
-| 21 | not the candidate record's page | **nobody** | D183 (program, as page 19 of `71bfbc1`), D193 (program, as page 20 of `7605de7`) |
-| 22 | not the candidate record's page | **nobody** | D183 (program, as page 20 of `71bfbc1`), D193 (program, as page 21 of `7605de7`) |
-| 23 | not the candidate record's page | **nobody** | D193 (program, as page 22 of `7605de7`) |
-| 24 | not the candidate record's page | **nobody** |  |
-| 25 | not the candidate record's page | **nobody** | D195 (program, as page 24 of `2dfa23a`) |
-| 26 | not the candidate record's page | **nobody** | D193 (program, as page 25 of `7605de7`) |
-| 27 | not the candidate record's page | **nobody** | D193 (program, as page 26 of `7605de7`) |
+| 9 | not the candidate record's page | D202 (program, on `617f0d5`) |  |
+| 10 | not the candidate record's page | D202 (program, on `617f0d5`) |  |
+| 11 | not the candidate record's page | D202 (program, on `617f0d5`) |  |
+| 12 | not the candidate record's page | D202 (program, on `617f0d5`) |  |
+| 13 | not the candidate record's page | D202 (program, on `617f0d5`) | D163 (program, as page 12 of `d90dbcc`) |
+| 14 | not the candidate record's page | D202 (program, on `617f0d5`) |  |
+| 15 | not the candidate record's page | D202 (program, on `617f0d5`) |  |
+| 16 | not the candidate record's page | D202 (program, on `617f0d5`) |  |
+| 17 | not the candidate record's page | D202 (program, on `617f0d5`) |  |
+| 18 | not the candidate record's page | D202 (program, on `617f0d5`) |  |
+| 19 | not the candidate record's page | D202 (program, on `617f0d5`) |  |
+| 20 | not the candidate record's page | D202 (program, on `617f0d5`) |  |
+| 21 | not the candidate record's page | D202 (program, on `617f0d5`) | D183 (program, as page 19 of `71bfbc1`), D193 (program, as page 20 of `7605de7`) |
+| 22 | not the candidate record's page | D202 (program, on `617f0d5`) | D183 (program, as page 20 of `71bfbc1`), D193 (program, as page 21 of `7605de7`) |
+| 23 | not the candidate record's page | D202 (program, on `617f0d5`) | D193 (program, as page 22 of `7605de7`) |
+| 24 | not the candidate record's page | D202 (program, on `617f0d5`) |  |
+| 25 | not the candidate record's page | D202 (program, on `617f0d5`) | D195 (program, as page 24 of `2dfa23a`) |
+| 26 | not the candidate record's page | D202 (program, on `617f0d5`) | D193 (program, as page 25 of `7605de7`) |
+| 27 | not the candidate record's page | D202 (program, on `617f0d5`) | D193 (program, as page 26 of `7605de7`) |
 
 ## Machine checks of this build
 

@@ -39,7 +39,9 @@ the zlib build, and the PDF bytes on the engine and its bundle (`docs/RELEASE.md
 - The PDF's title and author list are `CITATION.cff`'s, and its creation date is the release date.
 
 These are the checks a program can make. Whether a page reads well is not one of them.
-`docs/DECISIONS.md` D193 records what a read of every page of this candidate found.
+`docs/DECISIONS.md` D193 is the entry this record names for a read of this candidate's pages.
+A named entry is not a person's read: this record does not say who read which page.
+`docs/PAPER-READ-COVERAGE.md` does, a program's reads and a person's kept apart.
 
 | Page | Running header | Tables and figures captioned | Characters |
 |---|---|---|---|

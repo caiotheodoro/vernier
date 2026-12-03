@@ -331,8 +331,11 @@ def test_the_committed_handoff_says_what_is_true_of_the_committed_record() -> No
 
 def test_a_read_entry_has_to_be_a_decision_heading_and_is_rendered(tmp_path: Path) -> None:
     rec = _recorded_repo(tmp_path)
-    assert "No read of this candidate's pages by eye was recorded" in prc.render(rec)
-    assert "D777 records what a read of every page of this candidate found" in prc.render(
+    assert "No read of this candidate's pages, by a program or by a person, was named" in prc.render(rec)
+    # D202: under either sentence the page says a named entry is not a person's read
+    assert all(s in prc.render(rec) for s in prc.READ_KIND_SENTENCES)
+    assert all(s in prc.render({**rec, "page_read_entry": "D777"}) for s in prc.READ_KIND_SENTENCES)
+    assert "D777 is the entry this record names for a read of this candidate's pages" in prc.render(
         {**rec, "page_read_entry": "D777"}
     )
     (tmp_path / "docs" / "DECISIONS.md").write_text("## D777 — a read\n\ntext mentioning D778\n")

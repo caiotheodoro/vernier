@@ -41,7 +41,8 @@ Three things a rebuilt record could still get wrong without any gate seeing it (
 - The record prints `CITATION.cff`'s and `.zenodo.json`'s version, date and DOI and holds the
   PDF's title and authors to them, so an edit to either file leaves it stale as a paper edit
   does. Both files are compared with the candidate commit's.
-- The record names the decision entry that holds a read of the pages by eye. A heading with
+- The record names the decision entry that holds a read of the pages (by a program so far;
+  `docs/PAPER-READ-COVERAGE.md` says by whom). A heading with
   that number existing is not enough: entries are renumbered when branches merge, and a
   renumbered heading would leave the record pointing at an unrelated entry. The entry has to
   name the candidate commit, which only an entry written for that build does. `--check`,
@@ -99,6 +100,12 @@ _FOOTER = re.compile(r"commit (\S+) · card (\S+)\s+(\d+)\s*$")
 # what the record repeats from outside paper/: a change to any of these leaves it stale too
 RECORDED_OUTSIDE_PAPER = ("MEASUREMENT_CARD.json", "CITATION.cff", ".zenodo.json")
 REV_PLACEHOLDER = "<content-commit>"
+# D202: the record names an entry and cannot know who the reader was. These two lines stand under
+# either sentence about the entry, so the page never lets a named entry pass for a person's read.
+READ_KIND_SENTENCES = (
+    "A named entry is not a person's read: this record does not say who read which page.",
+    "`docs/PAPER-READ-COVERAGE.md` does, a program's reads and a person's kept apart.",
+)
 RASTER_DPI = 100
 
 
@@ -617,7 +624,8 @@ def build(
             "result_file_digests_checked": n_digests,
             "problems": [],
         },
-        # the decision entry that records a read of this candidate's pages by eye, if one was named
+        # the decision entry that records a read of this candidate's pages, if one was named; the
+        # reader's kind is the ledger's to say (docs/PAPER-READ-LEDGER.json), not this record's
         "page_read_entry": read_entry,
         "poppler": poppler,
         "compared_with_previous": compared,
@@ -737,10 +745,12 @@ def render(rec: dict[str, Any]) -> str:
         "",
         "These are the checks a program can make. Whether a page reads well is not one of them.",
         (
-            f"`docs/DECISIONS.md` {rec['page_read_entry']} records what a read of every page of this candidate found."
+            f"`docs/DECISIONS.md` {rec['page_read_entry']} is the entry this record names for a read of this candidate's pages."
             if rec.get("page_read_entry")
-            else "No read of this candidate's pages by eye was recorded when the record was written."
+            else "No read of this candidate's pages, by a program or by a person, was named when the record was written."
         ),
+        READ_KIND_SENTENCES[0],
+        READ_KIND_SENTENCES[1],
         "",
         "| Page | Running header | Tables and figures captioned | Characters |",
         "|---|---|---|---|",
@@ -929,7 +939,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--check-status", action="store_true", help="offline; write nothing")
     parser.add_argument(
         "--read-entry", metavar="Dnnn", default=None,
-        help="the docs/DECISIONS.md entry that records a read of every page of this build by eye",
+        help="the docs/DECISIONS.md entry that records a read of this build's pages; who read is the ledger's to say",
     )
     parser.add_argument(
         "--set-read-entry", metavar="Dnnn", default=None,
