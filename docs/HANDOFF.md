@@ -105,6 +105,19 @@ current.
   out of what would be published, and fails when a staged file no longer has the bytes the
   committed plan recorded (D125). The manual `hf upload` lines further down this file predate
   it.
+- **The upload has an owner's runbook, a snapshot to undo it from and a dry rollback (D196).**
+  `docs/HF-PUBLISH-RUNBOOK.md` is the procedure; `make hf-operator-sheet` prints it for the
+  committed plan with the digests and revisions each step must show, what the upload makes
+  public and the commits that would undo it. `make hf-rollback-snapshot` (anonymous, read-only)
+  keeps the Hub's files as the plan saw them under the gitignored `.hub-rollback/`,
+  `make hf-rollback-dry-run` runs the rollback where no connection can be opened, and
+  `make hf-operator-preflight` prints every digest link and `READY FOR THE OWNER` or
+  `NOT READY`. The upload dry run now counts the connections it attempts. Records are under
+  `docs/observations/hf-rollback/`; they show the Hub dataset, not only the Space, still serves
+  the retracted manipulation ECE, and that a revision no longer the head is still served. The
+  rollback itself (`scripts/hf_operator.py --rollback`) is the owner's and has not run. The
+  preflight is `NOT READY` until the plan is retaken on the integrated tree and `make hf-ready`
+  has built the package.
 - **`make distil` reproduces the committed H6 record; the all-label run is a different run
   (D105, D106).** The committed record is on the first-batch gold split. `make distil` now
   passes `--first-n-gold 93` and rewrites `data/rung1_distillation.json` with the committed
