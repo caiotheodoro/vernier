@@ -975,8 +975,12 @@ def test_this_repository_holds_the_eighth_wave_closed_with_the_files_its_reports
     assert any(s["kind"] == ea.SETTLED_BY_REPORT and "Not run on" in s["quote"] and s["by"] == verifier["object"] and "make -k validate" in s["by_quote"] for s in settlements)
     assert ea.settlement_errors(_REPO, manifest) == []
     # the logs both reports rest on are held, each under words of the report that cites it
-    cited = [e for e in manifest["objects"] if e["kind"] == ea.CITED]
+    # (the archive may hold files a later wave's reports cite; this wave's are the ones filed under its two reports,
+    # and every cited file of every wave is still held to rule 10 by `cited_errors` below)
+    every_cited = [e for e in manifest["objects"] if e["kind"] == ea.CITED]
+    cited = [e for e in every_cited if e["cited_by"] in (integration["object"], verifier["object"])]
     assert {e["cited_by"] for e in cited} == {integration["object"], verifier["object"]}
+    assert {e["cited_by"] for e in every_cited} <= {e["object"] for e in manifest["objects"] if e["kind"] == ea.REPORT}
     assert ea.cited_errors(_REPO, manifest, head=None) == []
     for entry in cited:
         assert ea.is_object(_REPO, entry["object"])
