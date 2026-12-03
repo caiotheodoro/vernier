@@ -1426,7 +1426,7 @@
     }
   },
   "gold_selection_power": {
-    "decision": "D186",
+    "decision": "D192",
     "status": "post_hoc",
     "scope": "added to the D158 file by a fourth hostile reading, of how little D181's gold-selection check could have seen; no field outside this block changed",
     "what": "per cell, the gold positive counts D181's two-sided exact test does not put below the level with the pooled count fixed, and the difference in rate at the first count outside them; per task and model arm, one exact test over the three corpora",

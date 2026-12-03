@@ -957,7 +957,7 @@ def _dep_macros(dep: Any) -> str:
     out += _macro("GoldSelNMin", gold["n_gold_min"])
     out += _macro("GoldSelNMax", gold["n_gold_max"])
     out += _macro("GoldSelMaxDiff", f"{gold['max_abs_gold_minus_unlabelled_pp']:.1f}")
-    # D186: what that check could have seen, and the three corpora taken together.
+    # D192: what that check could have seen, and the three corpora taken together.
     power = dep["gold_selection_power"]["summary"]
     out += _macro("GoldPowDetectMin", f"{power['smallest_detectable_abs_difference_pp_min']:.1f}")
     out += _macro("GoldPowDetectMax", f"{power['smallest_detectable_abs_difference_pp_max']:.1f}")
@@ -997,7 +997,7 @@ def _deff_coverage_macros(djc: Any) -> str:
         out += _macro(f"Djc{name}BootCovMin", f"{boot['coverage_min'] * 100:.1f}")
         out += _macro(f"Djc{name}BootCovMax", f"{boot['coverage_max'] * 100:.1f}")
         out += _macro(f"Djc{name}AboveMax", f"{normal['rate_wholly_above_truth_max'] * 100:.1f}")
-    # D186: the worker minimum is the heavy-tailed population at the threshold; the paper also
+    # D192: the worker minimum is the heavy-tailed population at the threshold; the paper also
     # prints the heavy-tailed population at the observed design effect, which its words described.
     heavy = s["coverage"]["worker"]["normal"]["by_population"]["all_or_nothing_observed"]
     out += _macro("DjcWorkerHeavyObsCovMin", f"{heavy['coverage_min'] * 100:.1f}")

@@ -475,7 +475,7 @@ _MACRO_PINS: tuple[tuple[str, str, str, str], ...] = (
     ("GoldSelNMin", _DEP, f"{_DEP_GOLD}.n_gold_min", "raw_int"),
     ("GoldSelNMax", _DEP, f"{_DEP_GOLD}.n_gold_max", "raw_int"),
     ("GoldSelMaxDiff", _DEP, f"{_DEP_GOLD}.max_abs_gold_minus_unlabelled_pp", "pp1"),
-    # D186: what the gold-selection check could have seen, and the corpora taken together.
+    # D192: what the gold-selection check could have seen, and the corpora taken together.
     ("GoldPowDetectMin", _DEP, f"{_DEP_POWER}.smallest_detectable_abs_difference_pp_min", "pp1"),
     ("GoldPowDetectMax", _DEP, f"{_DEP_POWER}.smallest_detectable_abs_difference_pp_max", "pp1"),
     ("GoldPowPooledN", _DEP, f"{_DEP_POWER}.n_pooled_tests", "raw_int"),

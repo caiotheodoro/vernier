@@ -57,7 +57,7 @@ rater error, and nothing here tells the two apart. No label and no published fig
    so their correlation, is computed from the frames; each arm's value and standard error is
    checked against `data/margin_exploratory.json` before anything is written.
 
-`gold_selection_power` (D186, post hoc; a fourth hostile reading, of D181's `gold_selection_check`,
+`gold_selection_power` (D192, post hoc; a fourth hostile reading, of D181's `gold_selection_check`,
 none of whose fields it changes): D181 compared the model's positive rate on the gold frames with
 its rate on the unlabelled frames in twelve cells, found no test below the level and called that
 weak reassurance. This block says how weak, from the same counts: per cell, the smallest
@@ -1131,7 +1131,7 @@ def _detectable(pos_total: int, n_gold: int, n_un: int, alpha: Fraction) -> dict
 
 
 def gold_selection_power_block(selection: dict[str, Any], alpha: Fraction) -> dict[str, Any]:
-    """D186: what D181's gold-selection tests could have seen, and the corpora taken together.
+    """D192: what D181's gold-selection tests could have seen, and the corpora taken together.
 
     D181 ran twelve tests of 30 to 63 gold frames each, reported that none is below the level and
     called that weak reassurance, with "several points" for how weak. This block replaces the
@@ -1173,7 +1173,7 @@ def gold_selection_power_block(selection: dict[str, Any], alpha: Fraction) -> di
         raise SystemExit("a gold-selection cell has no count on either side below the level")
     observed_max = selection["summary"]["max_abs_gold_minus_unlabelled_pp"]
     return {
-        "decision": "D186",
+        "decision": "D192",
         "status": "post_hoc",
         "scope": (
             "added to the D158 file by a fourth hostile reading, of how little D181's gold-selection "

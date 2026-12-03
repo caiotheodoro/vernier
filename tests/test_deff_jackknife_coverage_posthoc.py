@@ -204,7 +204,7 @@ def test_summary_is_derived_from_the_cells() -> None:
 
 
 def test_the_paper_names_the_population_each_worst_coverage_is_from() -> None:
-    """D186 (the tenth verifier's N2): the paper gave the worker minimum, which is the heavy-tailed
+    """D192 (the tenth verifier's N2): the paper gave the worker minimum, which is the heavy-tailed
     population at the threshold, as "a heavy-tailed model with the same design effect". It now
     prints the minimum of the heavy-tailed population at the observed design effect under those
     words and the overall minimum under the threshold's. The factory minimum is the observed
@@ -226,7 +226,7 @@ def test_the_paper_names_the_population_each_worst_coverage_is_from() -> None:
 
 
 def test_the_paper_says_one_alternative_interval_is_the_envelope_of_three_others() -> None:
-    """D186: the paper counts the alternative intervals; one of them is built from three of the
+    """D192: the paper counts the alternative intervals; one of them is built from three of the
     others and can fail a reading only where one of those does."""
     import re
 

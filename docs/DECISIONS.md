@@ -5837,7 +5837,7 @@ Written on `hillclimb/w10/vernier-paper-rc-eye-read-completion`, after D183, in 
 **Reversal.** Each merge is one merge commit and reverts alone, in reverse order; a reverted branch's renumbered entry goes with it and the later numbers stay. Reverting the dated-booleans merge requires folding the three per-record additions back into one list; reverting the boundary merge, removing the third fuzz report's entry; reverting the jackknife merge, restoring D181's parenthesis and its assertion. Any revert that touches the gate requires the fuzz reports and the pin of the held-out test to be retaken. If a person reads the merged paper, `make paper-rc` and an entry naming the read make the candidate record current.
 
 
-## D186 — A hostile reading of the tenth wave's statistics and release record: what D181's gold-selection check could have seen, the population each worst jackknife coverage is from, the two "last" commits of a close, and wave 10's reports in the archive (2026-12-03 UTC, post hoc)
+## D192 — A hostile reading of the tenth wave's statistics and release record: what D181's gold-selection check could have seen, the population each worst jackknife coverage is from, the two "last" commits of a close, and wave 10's reports in the archive (2026-12-03 UTC, post hoc)
 
 Written on `hillclimb/w11/vernier-adversarial-w10-statistical-release-audit`, cut from the head of `hillclimb/w10-integrated-vernier` (`e45674f`). No earlier entry is edited. No label, membership manifest, frozen file, registered record, registered section or card claim changes. Every figure referred to below is a field of a committed file; this entry types none of them. Sibling branches of the wave may have taken this number, and the integration renumbers.
 

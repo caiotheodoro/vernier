@@ -667,11 +667,11 @@ def test_gold_selection_cells_are_a_recount_and_scipys_test(payload: dict[str, A
 
 
 def test_gold_selection_power_is_scipys_test_walked_over_every_count(payload: dict[str, Any]) -> None:
-    """D186: the range a cell's test does not put below the level, recomputed with scipy's Fisher
+    """D192: the range a cell's test does not put below the level, recomputed with scipy's Fisher
     test count by count; the first count outside it on each side is below the level and the
     stated difference is that count's."""
     block, selection = payload["gold_selection_power"], payload["gold_selection_check"]
-    assert block["decision"] == "D186" and block["status"] == "post_hoc"
+    assert block["decision"] == "D192" and block["status"] == "post_hoc"
     assert "no unlabelled frame has a rater label" in block["what_it_cannot_show"]
     assert "not four independent looks" in block["what_it_cannot_show"]
     alpha = payload["alpha"]
@@ -717,7 +717,7 @@ def test_gold_selection_power_is_scipys_test_walked_over_every_count(payload: di
 
 
 def test_gold_selection_pooled_test_is_the_convolution_over_corpora(payload: dict[str, Any]) -> None:
-    """D186: one test per task and arm over the three corpora, recomputed in floating point with
+    """D192: one test per task and arm over the three corpora, recomputed in floating point with
     scipy's hypergeometric distribution and numpy's convolution."""
     import numpy as np
     from scipy.stats import hypergeom

@@ -819,7 +819,7 @@ def test_makefile_targets_run_the_script() -> None:
 
 
 def test_a_record_behind_by_the_paper_stamp_alone_is_said_to_be_and_is_still_refused(clone: Path) -> None:
-    """D186: the paper's stamp (D111) is committed after every other commit and is a public path, so a
+    """D192: the paper's stamp (D111) is committed after every other commit and is a public path, so a
     stamped head is never the tree of its absence record. The status says when the stamp is the whole
     distance; the close's requirement fails all the same, and any other path removes the note."""
     record = _recorded(clone)
