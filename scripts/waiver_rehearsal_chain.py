@@ -96,6 +96,14 @@ BY_KEY = {s.key: s for s in STEPS}
 # The post-delete rehearsal runs the suite on the tree the removal leaves, and there the suite
 # asks of the runbook record that it exists and holds no failed step (`hwo.retake_order`).
 NEEDS_USABLE = {POST_DELETE: RUNBOOK}
+# The two dated snapshots are taken on one pushed head and committed together (D125:
+# `snapshot_freshness.SNAPSHOT_FILES`; `scripts/close_chain.py`, control
+# `plan-committed-before-availability`). Each probe reads the remote for HEAD; a commit of the
+# plan between them makes HEAD a commit no remote has, and the push that cures it is one more
+# head whose hosted run is red. So for these two steps the other's uncommitted files are not
+# dirt, and `--commit` holds the plan's commit until the availability snapshot is taken too.
+SNAPSHOT_PAIR = ("hf-plan", "availability")
+SNAPSHOT_FILES = tuple(path for key in SNAPSHOT_PAIR for path in BY_KEY[key].writes)
 # Validate gates a decision entry or a merge leaves stale and one command retakes. The long
 # rehearsal fails at its end on any gate but the snapshots', so `run` asks these first.
 CHEAP_GATES = ("check-ci-runs-status", "check-paper-rc-status", "check-registered-boundaries", "check-evidence-archive")
@@ -352,7 +360,8 @@ def run(  # noqa: C901, PLR0911, PLR0912, PLR0913 - one loop, one reason per sto
             say(f"waiver-chain: `{step.command}` exited 0 and `{step.key}` is still not of this checkout: {'; '.join(problems[step.key])}. Stopping.")
             return 1
         waiting = [dep for dep in step.after if problems.get(dep)]
-        dirty = _porcelain(root)
+        carried = [p for p in _porcelain(root) if step.key in SNAPSHOT_PAIR and p in SNAPSHOT_FILES]
+        dirty = [p for p in _porcelain(root) if p not in carried]
         if dirty and (step.clean or commit):
             why = "reads HEAD as committed" if step.clean else "would be committed with files it did not write"
             say(f"waiver-chain: `{step.key}` {why}, and the work tree has changes ({', '.join(dirty[:6])}). Commit them, then: {resume}")
@@ -390,10 +399,13 @@ def run(  # noqa: C901, PLR0911, PLR0912, PLR0913 - one loop, one reason per sto
             return 1
         done.append(step.key)
         changed = _porcelain(root)
-        stray = [p for p in changed if p not in step.writes]
+        stray = [p for p in changed if p not in step.writes and p not in carried]
         if stray:
             say(f"waiver-chain: `{step.command}` changed {', '.join(stray)}, which it is not declared to write. Nothing committed; look before going on.")
             return 1
+        if step.key == SNAPSHOT_PAIR[0] and changed and detector(root, deep=deep)[0].get(SNAPSHOT_PAIR[1]):
+            say(f"waiver-chain: {', '.join(changed)} left uncommitted: `{BY_KEY[SNAPSHOT_PAIR[1]].command}` is taken on this same pushed head, and the two are committed together.")
+            continue
         if changed and commit:
             hwc._git(root, "add", "--", *changed)
             hwc._git(root, "commit", "-q", "-m", f"{step.key}: retaken by `{step.command}` on {head[:12]} (scripts/waiver_rehearsal_chain.py)")

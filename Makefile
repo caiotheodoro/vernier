@@ -532,7 +532,7 @@ evidence-archive-settle:  ## Offline: record every pairing of scripts/settlement
 
 .PHONY: ci-red-history check-ci-red-history ci-red-history-reproduce
 
-ci-red-history:  ## Offline: copy every finished run of docs/CI-RUNS.json that did not conclude success into the ledger docs/CI-RED-HISTORY.json, where a later retake of the run record cannot drop it, and rewrite docs/CI-RED-HISTORY.md. Adds, never changes or removes. Run by an integration once its run record is final.
+ci-red-history:  ## Offline: copy every finished run of docs/CI-RUNS.json that did not conclude success into the ledger docs/CI-RED-HISTORY.json, where a later retake of the run record cannot drop it, and rewrite docs/CI-RED-HISTORY.md. Adds, never changes or removes. Run by an integration before `make privacy-record-absence`, on a run record retaken (`make ci-runs-all`) after every pushed head's run has finished: the ledger is not a file a close writes, so after `make ci-record-close` it cannot change (`make check-close-chain`, docs/CLOSE-CHAIN.md).
 	python3 scripts/ci_red_history.py --update
 
 STRICT ?=
@@ -541,6 +541,21 @@ check-ci-red-history:  ## Offline, NOT a prerequisite of validate; its test in `
 
 ci-red-history-reproduce:  ## Offline, a few minutes: check out COMMIT (a gate-red commit the ledger lists) and the commit that fixed it in two scratch worktrees, run the gate's recorded command in each, and write both exit codes and the last lines into the ledger and the page, whatever they are.
 	python3 scripts/ci_red_history.py --reproduce "$(COMMIT)"
+
+.PHONY: check-close-chain close-chain-status close-chain-impact close-chain-page
+# The whole close as one order (docs/CLOSE-CHAIN.md, scripts/close_chain.py). None is a prerequisite
+# of validate: tests/test_close_chain.py holds the tables, the page and the refused orders inside `make test`.
+check-close-chain:  ## Offline, pure, writes nothing: the close order (waiver records, snapshots, run record, red ledger, absence record, stamp, close) has no phase that undoes an earlier one, every refused order is refused for its reason, and docs/CLOSE-CHAIN.md is the rendering of the tables.
+	python3 scripts/close_chain.py check
+
+close-chain-status:  ## Offline, writes nothing, under a minute: every record of the close held to this checkout by its own gate, whether the red ledger can be the one a closed head carries, and the next phase with its command. Exit 0 when every record stands.
+	python3 scripts/close_chain.py status
+
+close-chain-impact:  ## Offline, writes nothing: which records the commits since SINCE=<rev> (or PATHS="a b") make stale, and the phases to run again, in order. Paths, not bytes: a hit may be a false alarm, a miss is not expected.
+	python3 scripts/close_chain.py impact $(if $(SINCE),--since $(SINCE),) $(PATHS)
+
+close-chain-page:  ## Offline: rewrite docs/CLOSE-CHAIN.md from the tables.
+	python3 scripts/close_chain.py render --write
 
 ci-record-close-plan:  ## Offline: where the run record stands for this head, and what ci-record-close would observe and commit.
 	python3 scripts/ci_record_close.py

@@ -264,6 +264,35 @@ def test_a_network_step_needs_the_flag_and_a_head_some_remote_ref_holds(tmp_path
     assert world.run(network=True, commit=True) == 0 and world.ran == ["followup-github"]
 
 
+def test_the_two_snapshots_are_taken_on_one_pushed_head_and_committed_together(tmp_path: Path) -> None:
+    """A commit of the plan between the two probes would leave HEAD on no remote, and the push
+    that cures it is one more head with a red hosted run (`scripts/close_chain.py`)."""
+    world = World(tmp_path, {"hf-plan", "availability"})
+    start = _git(tmp_path, "rev-parse", "HEAD").strip()
+    assert world.run(network=True, commit=True) == 0
+    assert world.ran == ["hf-plan", "availability"]
+    assert any("left uncommitted" in line and "committed together" in line for line in world.said)
+    assert _git(tmp_path, "rev-parse", "HEAD~1").strip() == start, "one commit, not two"
+    assert sorted(_git(tmp_path, "show", "--name-only", "--format=", "HEAD").split()) == sorted(chain.SNAPSHOT_FILES)
+    assert _git(tmp_path, "status", "--porcelain").strip() == ""
+
+
+def test_the_plan_is_committed_alone_when_the_availability_snapshot_is_current_and_other_dirt_still_stops_it(tmp_path: Path) -> None:
+    world = World(tmp_path, {"hf-plan"})
+    assert world.run(network=True, commit=True) == 0 and world.ran == ["hf-plan"]
+    assert sorted(_git(tmp_path, "show", "--name-only", "--format=", "HEAD").split()) == sorted(chain.BY_KEY["hf-plan"].writes)
+    # The exemption is the pair's own files and no other: any other uncommitted file stops the step.
+    _git(tmp_path, "update-ref", "refs/remotes/origin/main", "HEAD")
+    world.stale |= {"availability"}
+    (tmp_path / chain.STATS).write_text("edited\n")
+    assert world.run(network=True) == 3 and chain.STATS in world.said[-1] and world.ran == ["hf-plan"]
+    # And it is the pair's alone: the plan's uncommitted files are dirt to every other step.
+    _git(tmp_path, "checkout", "-q", "--", chain.STATS)
+    world.stale = {"hf-plan-continuity"}
+    (tmp_path / chain.SNAPSHOT_FILES[0]).write_text("edited\n")
+    assert world.run() == 3 and "Commit them" in world.said[-1] and world.ran == ["hf-plan"]
+
+
 def test_a_circle_with_no_way_in_exits_two_after_running_what_can_be_run(tmp_path: Path) -> None:
     world = World(tmp_path, {"space-stats", POST, RUN})
     world.unusable = {RUN}

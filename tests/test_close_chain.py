@@ -1,0 +1,313 @@
+"""The close of an integration as one order (`scripts/close_chain.py`, `docs/CLOSE-CHAIN.md`).
+
+Three kinds of test. The walk: the order is clean and each refused order is refused for its
+reason. The tables: each list of paths is held to the script or the committed record it stands
+for, so the walk is about this repository. The gates: in scratch repositories the two gates of
+a closed head refuse a ledger commit, which is the circle the order avoids."""
+
+from __future__ import annotations
+
+import dataclasses
+import hashlib
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(_ROOT / "scripts"))
+
+import ci_record_close as crc  # noqa: E402
+import ci_red_history as red  # noqa: E402
+import close_chain as cc  # noqa: E402
+import history_waiver_cleanup as hwc  # noqa: E402
+import hf_plan_continuity as hpc  # noqa: E402
+import privacy_receipt as pr  # noqa: E402
+import secret_scan  # noqa: E402
+import snapshot_freshness as sf  # noqa: E402
+import waiver_rehearsal_chain as wrc  # noqa: E402
+
+# --- the walk -------------------------------------------------------------------------------------
+
+
+def test_the_order_has_no_phase_that_undoes_an_earlier_one_and_the_tables_agree() -> None:
+    assert cc.table_errors() == []
+    assert cc.violations(cc.ORDER) == []
+
+
+@pytest.mark.parametrize("control", cc.CONTROLS, ids=lambda c: c.key)
+def test_each_refused_order_is_refused_for_its_reason(control: cc.Control) -> None:
+    found = cc.violations(control.order)
+    assert found, control.key
+    for want in control.expect:
+        assert any(want in line for line in found), (control.key, want, found)
+    assert cc.control_failures([control]) == []
+
+
+def test_a_control_that_expects_what_the_walk_does_not_say_is_reported() -> None:
+    lying = dataclasses.replace(cc.CONTROLS[0], order=cc.ORDER)
+    assert any("did not fire" in line for line in cc.control_failures([lying]))
+
+
+def test_every_single_displacement_of_a_writing_phase_is_refused_or_is_a_known_free_move() -> None:
+    """Move each phase that retakes a record to every other position. A move the walk accepts
+    must be one of the few that are in fact free; anything else accepted would be a hole."""
+    keys = [p.key for p in cc.ORDER]
+    free = set()
+    for phase in cc.ORDER:
+        if not phase.retakes:
+            continue
+        for after in keys:
+            if after in (phase.key, keys[keys.index(phase.key) - 1]):
+                continue
+            if not cc.violations(cc._moved(cc.ORDER, phase.key, after)):
+                free.add((phase.key, after))
+    # The first stamp is free everywhere in the walk, because the close retakes the stamp: it is
+    # in the order for the pushed candidate's footer, not for the closed head. Apart from it, the
+    # free moves are offline records with no reader among the phases they pass.
+    assert {move for move in free if move[0] != "paper-stamp"} == {
+        ("space-stats", "removal-patch"),
+        ("removal-patch", "content"),
+        ("runbook-rehearsal", "snapshots"),
+        ("runbook-rehearsal", "hf-plan-continuity"),
+        ("runbook-rehearsal", "ci-runs-record"),
+        ("runbook-rehearsal", "ci-red-ledger"),
+        ("hf-plan-continuity", "ci-runs-record"),
+        ("hf-plan-continuity", "ci-red-ledger"),
+        ("privacy-absence", "paper-stamp"),
+    }, sorted(free)
+
+
+def test_a_tolerance_removed_is_a_violation_so_no_tolerance_is_idle() -> None:
+    for record in cc.RECORDS:
+        for tolerated in record.tolerates:
+            if (record.key, tolerated) == ("ci-run-record", cc.HANDOFF_BLOCK):
+                continue  # the gate's own rule (`tree_delta_reasons`); the order writes the block with the record, never after it
+            narrowed = [dataclasses.replace(r, tolerates=tuple(t for t in r.tolerates if t != tolerated)) if r.key == record.key else r for r in cc.RECORDS]
+            assert cc.violations(cc.ORDER, narrowed), (record.key, tolerated)
+
+
+def test_impact_follows_a_retake_to_what_it_writes() -> None:
+    entry = cc.impact(["docs/DECISIONS.md"])
+    assert entry["redo"][:4] == ["space-stats", "post-delete-rehearsal", "runbook-rehearsal", "snapshots"]
+    assert {"hf-plan", "availability"} <= set(entry["stale"]) and "hf-plan" not in entry["stale_directly"]
+    assert entry["pushes_after"] == ["push-1", "push-2", "push-3"]
+    ledger = cc.impact([cc.LEDGER[0]])
+    assert ledger["redo"] == ["privacy-absence", "paper-stamp", "ci-record-close", "ci-record-close-stamp"]
+    assert cc.impact([cc.HANDOFF_BLOCK])["stale_directly"].keys() == {"paper-stamp"}
+    assert "removal-patch" in cc.impact([cc.HANDOFF])["stale_directly"]
+    assert cc.impact([])["redo"] == []
+
+
+# --- the tables, held to what they stand for ------------------------------------------------------
+
+
+def test_the_close_writes_are_the_residue_both_closed_head_gates_tolerate() -> None:
+    bare = {cc._bare(p) for p in cc.CLOSE_WRITES}
+    assert bare == set(pr.CLOSE_RESIDUE) == {*crc.RECORD_FILES, crc.STAMP}
+    assert not bare & set(cc.LEDGER) and cc.LEDGER == (red.LEDGER, red.PAGE)
+    assert cc.ABSENCE == pr.ABSENCE and cc.STAMP == crc.STAMP == pr.CLOSE_STAMP and cc.HANDOFF == pr.CLOSE_HANDOFF
+    for key in ("privacy-absence", "ci-run-record"):
+        record = cc.BY_RECORD[key]
+        assert {cc._bare(p) for p in (*record.tolerates, *record.files)} - {cc.ABSENCE} <= bare and record.reads == ("**",)
+    assert cc.BY_RECORD["privacy-absence"].tolerates == cc.CLOSE_WRITES
+
+
+def test_the_phases_write_what_the_waiver_chain_declares_and_keep_its_order() -> None:
+    steps = wrc.BY_KEY
+    for key in ("space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "hf-plan-continuity"):
+        phase = next(p for p in cc.ORDER if p.key == key)
+        assert phase.writes == steps[key].writes and phase.command == steps[key].command, key
+    assert cc.SNAPSHOTS.writes == wrc.SNAPSHOT_FILES == sf.SNAPSHOT_FILES[2:] + sf.SNAPSHOT_FILES[:2]
+    assert {cc._bare(w) for w in cc.STAMP_PHASE.writes} == set(steps["paper-stamp"].writes) and cc.STAMP_PHASE.command == steps["paper-stamp"].command
+    order = [p.key for p in cc.ORDER]
+    place = {"hf-plan": "snapshots", "availability": "snapshots"}
+    for step in wrc.STEPS:
+        for dep in step.after:
+            a, b = place.get(dep, dep), place.get(step.key, step.key)
+            if a in order and b in order and a != b:
+                assert order.index(a) < order.index(b), (dep, step.key)
+    makefile = (_ROOT / "Makefile").read_text()
+    for phase in cc.ORDER:
+        for target in re.findall(r"make ([a-z0-9-]+)", phase.command):
+            assert re.search(rf"^{re.escape(target)}:", makefile, re.M), (phase.key, target)
+
+
+def test_the_plan_reads_every_tracked_file_it_staged_and_every_space_build_input() -> None:
+    plan = json.loads((_ROOT / cc.PLAN[0]).read_text())
+    tracked = subprocess.run(["git", "ls-files", "-z"], cwd=_ROOT, capture_output=True, text=True, check=True).stdout.split("\0")
+    by_digest: dict[str, list[str]] = {}
+    for rel in tracked:
+        path = _ROOT / rel
+        if rel and path.is_file() and not path.is_symlink():
+            by_digest.setdefault(hashlib.sha256(path.read_bytes()).hexdigest(), []).append(rel)
+    record = cc.BY_RECORD["hf-plan"]
+    sourced = 0
+    for target in ("dataset", "model", "space"):
+        for staged, entry in plan["targets"][target]["staged"].items():
+            sources = by_digest.get(entry["sha256"], [])
+            sourced += bool(sources)
+            assert not sources or any(cc.hits(record, rel) for rel in sources), (target, staged, sources)
+    assert sourced >= 10, "the committed plan and the tree share too few files for this test to mean anything"
+    for rel in hpc.BUILD_INPUTS:
+        assert cc.hits(record, rel), rel
+    for staged in plan["targets"]["space"]["staged"]:
+        source = sf._space_source(_ROOT, staged)
+        assert source is None or cc.hits(record, source.relative_to(_ROOT).as_posix()), staged
+
+
+def test_the_availability_record_reads_every_file_it_compared_and_the_lists_it_keeps() -> None:
+    snap = json.loads((_ROOT / cc.AVAILABILITY[0]).read_text())
+    record = cc.BY_RECORD["availability"]
+    compared = [entry["repo_path"] for repo in ("dataset", "model", "space") for entry in snap["hub"][repo].get("files", {}).values()]
+    assert compared and all(cc.hits(record, rel) for rel in compared), compared
+    listed = snap["checkout"]["paper_files_changed_since_version_tag"] + snap["checkout"]["metadata_files_changed_since_version_tag"]
+    assert all(cc.hits(record, rel) for rel in listed), listed
+    # The stamp is already among the names that differ from the tag, so its revision line moves nothing.
+    assert cc.STAMP in listed and not cc.hits(record, cc.STAMP_LINE)
+
+
+def test_the_space_counts_tests_and_entries_so_either_moves_the_two_snapshots() -> None:
+    import export_space_data as esd
+
+    counts = esd._repo_counts()
+    assert set(counts) == {"n_tests", "n_decisions"}
+    record = cc.BY_RECORD["space-stats"]
+    assert cc.hits(record, "tests/test_close_chain.py") and cc.hits(record, "docs/DECISIONS.md") and cc.hits(record, "tests/agreement/test_x.py")
+    assert cc.hits(cc.BY_RECORD["hf-plan"], cc.STATS) and cc.hits(cc.BY_RECORD["availability"], cc.STATS)
+
+
+def test_the_removal_patch_reads_the_three_files_and_the_status_block_lies_below_its_hunk() -> None:
+    assert cc.REMOVAL_EDITED == tuple(str(p) for p in (hwc.SCAN_PATH, hwc.PRIVACY_DOC, hwc.HANDOFF_DOC))
+    assert cc.PATCH == str(hwc.PATCH_PATH)
+    if not secret_scan.HISTORY_WAIVERS:
+        pytest.skip("the waiver is removed: there is no patch whose line numbers an edit could move")
+    patch = (_ROOT / cc.PATCH).read_text()
+    assert set(re.findall(r"^diff --git a/(\S+) ", patch, re.M)) == set(cc.REMOVAL_EDITED)
+    section = patch.split(f"diff --git a/{cc.HANDOFF} ", 1)[1].split("\ndiff --git ", 1)[0]
+    ends = [int(start) + int(length) for start, length in re.findall(r"^@@ -(\d+),(\d+) ", section, re.M)]
+    lines = (_ROOT / cc.HANDOFF).read_text().splitlines()
+    begin = next(i for i, line in enumerate(lines, 1) if line == pr.CLOSE_STATUS_BEGIN)
+    assert ends and begin > max(ends), "the close rewrites the status block; above the removal's hunk it would move the patch's line numbers"
+
+
+def test_an_edit_above_the_removals_passage_moves_the_patch_and_one_below_does_not(tmp_path: Path) -> None:
+    if not secret_scan.HISTORY_WAIVERS:
+        pytest.skip("the waiver is removed")
+    for rel in cc.REMOVAL_EDITED:
+        (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / rel).write_text((_ROOT / rel).read_text())
+    was = hwc.build_patch(tmp_path, secret_scan.HISTORY_WAIVERS)
+    assert was == (_ROOT / cc.PATCH).read_text()
+    handoff = tmp_path / cc.HANDOFF
+    text = handoff.read_text()
+    handoff.write_text(text.replace(pr.CLOSE_STATUS_END, "one more generated line\n" + pr.CLOSE_STATUS_END))
+    assert hwc.build_patch(tmp_path, secret_scan.HISTORY_WAIVERS) == was, "the status block is tolerated because this holds"
+    handoff.write_text("one more line of prose at the top\n" + text)
+    assert hwc.build_patch(tmp_path, secret_scan.HISTORY_WAIVERS) != was
+
+
+def test_the_page_is_the_rendering_and_names_every_phase_record_and_control() -> None:
+    page = (_ROOT / cc.DOC).read_text()
+    assert page == cc.render()
+    assert "NOT REFUSED" not in page
+    for key in [p.key for p in cc.ORDER] + [r.key for r in cc.RECORDS] + [c.key for c in cc.CONTROLS]:
+        assert f"`{key}`" in page, key
+    assert cc.main(["check"]) == 0
+
+
+def test_the_red_ledgers_own_account_no_longer_says_after_the_record_is_final() -> None:
+    assert "once its record is final" not in (red.__doc__ or "") and "before the absence record" in (red.__doc__ or "")
+    line = next(line for line in (_ROOT / "Makefile").read_text().splitlines() if line.startswith("ci-red-history:"))
+    assert "once its run record is final" not in line and "before `make privacy-record-absence`" in line
+
+
+# --- the ledger before the absence record ---------------------------------------------------------
+
+
+def _run(run_id: int, sha: str, conclusion: str | None = "success", status: str = "completed") -> dict[str, object]:
+    return {"id": run_id, "head_sha": sha, "status": status, "conclusion": conclusion, "attempt": 1}
+
+
+def test_the_ledger_is_settled_only_when_every_listed_run_is_finished_and_every_red_one_is_held() -> None:
+    a, b = "a" * 40, "b" * 40
+    snapshot = {"branches": {"hillclimb/x": {"runs": [_run(2, b, "failure"), _run(1, a)]}}}
+    ledger = {"red_runs": [{"run_id": 2}]}
+    assert cc.ledger_settled(snapshot, ledger, "hillclimb/x", b) == []
+    assert cc.ledger_settled(snapshot, ledger, None, None) == []
+    missing = cc.ledger_settled(snapshot, {"red_runs": []}, "hillclimb/x", b)
+    assert len(missing) == 1 and "run 2" in missing[0] and "not in the ledger" in missing[0]
+    unfinished = {"branches": {"hillclimb/x": {"runs": [_run(3, b, None, "in_progress"), _run(2, a, "failure")]}}}
+    assert ["had not finished" in line or "no finished run" in line for line in cc.ledger_settled(unfinished, ledger, "hillclimb/x", b)] == [True, True]
+    assert any("does not name `hillclimb/y`" in line for line in cc.ledger_settled(snapshot, ledger, "hillclimb/y", b))
+    c = "c" * 40
+    assert any(f"no finished run of {c[:12]}" in line for line in cc.ledger_settled(snapshot, ledger, "hillclimb/x", c))
+    # The same question the ledger's own strict check asks, where the two overlap.
+    full = {"branches": {"hillclimb/x": {"runs": [_run(2, b, "failure"), _run(1, a)]}}}
+    assert bool(red.snapshot_errors({"red_runs": []}, full)[1]) == bool(cc.ledger_settled(full, {"red_runs": []}, None, None))
+
+
+def test_next_phase_is_the_first_in_the_order_that_retakes_a_stale_record() -> None:
+    none: dict[str, list[str]] = {key: [] for key in cc.ALL_RECORDS}
+    assert cc.next_phase(none) is None
+    assert cc.next_phase(none | {"paper-stamp": ["x"], "availability": ["x"]}) is cc.SNAPSHOTS
+    assert cc.next_phase(none | {"paper-stamp": ["x"], "ci-run-record": ["x"]}) is cc.STAMP_PHASE
+    assert cc.next_phase(none | {"ci-run-record": ["x"]}) is cc.CLOSE_RECORD
+
+
+# --- the two gates of a closed head, asked in a scratch repository --------------------------------
+
+
+def _git(root: Path, *args: str) -> str:
+    return subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, check=True).stdout.strip()
+
+
+def _commit(root: Path, message: str, files: dict[str, str]) -> str:
+    for rel, text in files.items():
+        (root / rel).parent.mkdir(parents=True, exist_ok=True)
+        (root / rel).write_text(text)
+    _git(root, "add", "-A")
+    _git(root, "commit", "-q", "-m", message)
+    return _git(root, "rev-parse", "HEAD")
+
+
+@pytest.fixture
+def closed(tmp_path: Path) -> tuple[Path, str, str]:
+    """A scratch history: the head GitHub passed, then the two commits of a close."""
+    _git(tmp_path, "init", "-q", "-b", "main")
+    _git(tmp_path, "config", "user.email", "t@example.invalid")
+    _git(tmp_path, "config", "user.name", "t")
+    block = f"{pr.CLOSE_STATUS_BEGIN}\nbehind\n{pr.CLOSE_STATUS_END}\n"
+    stamp = "\\newcommand{\\vernierGitRev}{0000000}\n"
+    passed = _commit(tmp_path, "the head GitHub passed", {cc.HANDOFF: "prose\n" + block, cc.STAMP: stamp, cc.RUN_RECORD[0]: "{}\n", cc.RUN_RECORD[1]: "old\n", cc.LEDGER[0]: "{}\n", cc.LEDGER[1]: "old\n"})
+    _commit(tmp_path, "close: record", {cc.RUN_RECORD[0]: '{"closed": true}\n', cc.RUN_RECORD[1]: "new\n", cc.HANDOFF: "prose\n" + block.replace("behind", "current")})
+    head = _commit(tmp_path, "close: stamp", {cc.STAMP: stamp.replace("0000000", "1111111")})
+    return tmp_path, passed, head
+
+
+def test_both_gates_accept_what_a_close_writes(closed: tuple[Path, str, str]) -> None:
+    root, passed, head = closed
+    assert crc.tree_delta_reasons(root, passed, head) == []
+    for commit in _git(root, "rev-list", f"{passed}..{head}").splitlines():
+        assert pr._residue_commit_reasons(root, _git(root, "rev-parse", f"{commit}~1"), commit) == []
+
+
+def test_a_ledger_commit_after_the_close_is_refused_by_both_gates_of_a_closed_head(closed: tuple[Path, str, str]) -> None:
+    """The circle: STRICT=1 wants the red run in the ledger, and neither closed-head gate lets
+    the ledger change after the head GitHub passed. So the ledger is settled before."""
+    root, passed, head = closed
+    late = _commit(root, "ci-red-history after the close", {cc.LEDGER[0]: '{"red_runs": [1]}\n', cc.LEDGER[1]: "new\n"})
+    reasons = crc.tree_delta_reasons(root, passed, late)
+    assert sorted(reasons) == sorted(f"`{p}` changed after the recorded head" for p in cc.LEDGER)
+    residue = pr._residue_commit_reasons(root, head, late)
+    assert len(residue) == 1 and "2 path(s) that no close writes" in residue[0] and cc.LEDGER[0] in residue[0]
+
+
+def test_handoff_prose_in_a_close_commit_is_refused_by_both_gates(closed: tuple[Path, str, str]) -> None:
+    root, passed, head = closed
+    late = _commit(root, "prose", {cc.HANDOFF: "prose, edited\n" + (root / cc.HANDOFF).read_text().split("\n", 1)[1]})
+    assert any("outside its ci-runs-status block" in r for r in crc.tree_delta_reasons(root, passed, late))
+    assert any("outside its ci-runs-status block" in r for r in pr._residue_commit_reasons(root, head, late))
