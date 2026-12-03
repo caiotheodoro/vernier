@@ -264,7 +264,7 @@ DERIVED: tuple[Derived, ...] = (
         "scripts/deff_jackknife_coverage_posthoc.py", ("status", "post_hoc"),
     ),
     Derived(
-        "data/deff_interval_calibration_posthoc.json", "post_hoc", "D202",
+        "data/deff_interval_calibration_posthoc.json", "post_hoc", "D206",
         "scripts/deff_interval_calibration_posthoc.py", ("status", "post_hoc"),
     ),
     Derived("data/ppi_coverage_posthoc.json", "post_hoc", "D113", "scripts/ppi_coverage_posthoc.py", ("status", "post_hoc")),

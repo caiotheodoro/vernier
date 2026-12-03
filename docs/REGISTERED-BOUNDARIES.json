@@ -193,7 +193,7 @@
       "sha256_locked": null
     },
     {
-      "decision": "D202",
+      "decision": "D206",
       "generator": "scripts/deff_interval_calibration_posthoc.py",
       "kind": "post_hoc",
       "lookalike_of_registered_record": false,

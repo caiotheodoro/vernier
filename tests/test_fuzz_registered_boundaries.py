@@ -402,9 +402,9 @@ def test_the_second_lists_were_committed_alone_after_rule_23_and_are_unedited() 
 # Rule 24 reads JSON records under docs/, which neither second list writes into; that entry says the same two things.
 # D201, the twelfth integration, changed it again: one record (docs/PRIVACY-CLOSE-ATTACKS.json) listed under rule 19
 # with its two boolean keys. Neither second list writes into that record; that entry says the same two things.
-# D202 changed it again: one line in DERIVED for data/deff_interval_calibration_posthoc.json, as D182's did.
+# D206 changed it again: one line in DERIVED for data/deff_interval_calibration_posthoc.json, as D182's did.
 # Neither second list writes into that file; that entry says the same two things.
-_GATE_SINCE_THE_SECOND_LISTS = ("388bf7ad3d2f525da83a1f7c3492fad2ccb7b1139dd20654bf29f5cf2f4e7d80", "D202")
+_GATE_SINCE_THE_SECOND_LISTS = ("388bf7ad3d2f525da83a1f7c3492fad2ccb7b1139dd20654bf29f5cf2f4e7d80", "D206")
 
 
 def test_the_gate_is_the_one_the_second_lists_were_written_against_or_an_entry_says_what_changed_it(report: dict[str, Any]) -> None:

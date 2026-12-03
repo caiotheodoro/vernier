@@ -152,7 +152,7 @@ rater-review-sensitivity: ## Post hoc (D142): the direction-of-error tests with 
 deff-jackknife-coverage: ## Post hoc (D182): simulated coverage of D171's normal jackknife intervals on the design effects, in six populations per cell, with alternative intervals for the observed data. Run after `make cluster-posthoc`. `--check` compares without writing.
 	python3 scripts/deff_jackknife_coverage_posthoc.py
 
-deff-interval-calibration: ## Post hoc, exploratory (D202): whether any of ten intervals on a design effect holds its level, and how often each reading of the paper would be made in a population where it is false; ten populations per cell, with controls. Run after `make deff-jackknife-coverage`. Minutes on one core. `--check` compares without writing.
+deff-interval-calibration: ## Post hoc, exploratory (D206): whether any of ten intervals on a design effect holds its level, and how often each reading of the paper would be made in a population where it is false; ten populations per cell, with controls. Run after `make deff-jackknife-coverage`. Minutes on one core. `--check` compares without writing.
 	python3 scripts/deff_interval_calibration_posthoc.py
 
 judge-error-dependence: ## Post hoc (D158): agreement between the two judges and the dependence of their errors against the primary labels, with exact tests of independence given the rater's label and the corpus. No label or published figure changes.
