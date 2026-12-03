@@ -1,0 +1,581 @@
+{
+  "attacks": [
+    {
+      "declared": "refused",
+      "family": "residue",
+      "name": "residue_path_becomes_symlink",
+      "reasons_now": [
+        "retake the record with `make privacy-record-absence`, commit it alone, then the stamp and the close again",
+        "the absence record is behind this tree by more than a close writes: commit <id> leaves `docs/CI-RUNS.md` other than a regular file before and after (a link, a submodule entry, a mode change, added or deleted)"
+      ],
+      "refused_by": "_regular_file_reasons",
+      "rule_at_base": "passed",
+      "rule_now": "refused",
+      "stamp_is_current": false,
+      "what": "a commit replaces the rendered run record by a link to another file"
+    },
+    {
+      "declared": "refused",
+      "family": "residue",
+      "name": "residue_path_becomes_executable",
+      "reasons_now": [
+        "retake the record with `make privacy-record-absence`, commit it alone, then the stamp and the close again",
+        "the absence record is behind this tree by more than a close writes: commit <id> leaves `docs/CI-RUNS.md` other than a regular file before and after (a link, a submodule entry, a mode change, added or deleted)"
+      ],
+      "refused_by": "_regular_file_reasons",
+      "rule_at_base": "passed",
+      "rule_now": "refused",
+      "stamp_is_current": false,
+      "what": "a commit sets the executable bit on the rendered run record"
+    },
+    {
+      "declared": "refused",
+      "family": "residue",
+      "name": "residue_path_becomes_submodule_entry",
+      "reasons_now": [
+        "retake the record with `make privacy-record-absence`, commit it alone, then the stamp and the close again",
+        "the absence record is behind this tree by more than a close writes: 1 tracked file(s) differ from HEAD: a close is of what is committed",
+        "the absence record is behind this tree by more than a close writes: commit <id> leaves `docs/CI-RUNS.md` other than a regular file before and after (a link, a submodule entry, a mode change, added or deleted)"
+      ],
+      "refused_by": "_regular_file_reasons",
+      "rule_at_base": "refused",
+      "rule_now": "refused",
+      "stamp_is_current": false,
+      "what": "a commit replaces the rendered run record by a submodule entry, whose history no search reads"
+    },
+    {
+      "declared": "refused",
+      "family": "residue",
+      "name": "residue_path_deleted",
+      "reasons_now": [
+        "retake the record with `make privacy-record-absence`, commit it alone, then the stamp and the close again",
+        "the absence record is behind this tree by more than a close writes: commit <id> leaves `docs/CI-RUNS.md` other than a regular file before and after (a link, a submodule entry, a mode change, added or deleted)"
+      ],
+      "refused_by": "_regular_file_reasons",
+      "rule_at_base": "passed",
+      "rule_now": "refused",
+      "stamp_is_current": false,
+      "what": "a commit deletes the rendered run record"
+    },
+    {
+      "declared": "refused",
+      "family": "residue",
+      "name": "residue_path_not_text",
+      "reasons_now": [
+        "retake the record with `make privacy-record-absence`, commit it alone, then the stamp and the close again",
+        "the absence record is behind this tree by more than a close writes: commit <id> leaves `docs/CI-RUNS.md` as bytes that are not UTF-8 text"
+      ],
+      "refused_by": "_text_reasons",
+      "rule_at_base": "passed",
+      "rule_now": "refused",
+      "stamp_is_current": false,
+      "what": "a commit writes bytes that are not UTF-8 text into the rendered run record"
+    },
+    {
+      "declared": "refused",
+      "family": "residue",
+      "name": "run_record_not_json",
+      "reasons_now": [
+        "retake the record with `make privacy-record-absence`, commit it alone, then the stamp and the close again",
+        "the absence record is behind this tree by more than a close writes: commit <id> leaves `docs/CI-RUNS.json` as something other than one JSON object"
+      ],
+      "refused_by": "_text_reasons",
+      "rule_at_base": "passed",
+      "rule_now": "refused",
+      "stamp_is_current": false,
+      "what": "a commit writes a sentence where the run record's JSON object was"
+    },
+    {
+      "declared": "refused",
+      "family": "residue",
+      "name": "handoff_second_status_block",
+      "reasons_now": [
+        "retake the record with `make privacy-record-absence`, commit it alone, then the stamp and the close again",
+        "the absence record is behind this tree by more than a close writes: commit <id> changes `docs/HANDOFF.md`, which does not hold exactly one ci-runs-status block before and after"
+      ],
+      "refused_by": "_single_pattern_reasons",
+      "rule_at_base": "passed",
+      "rule_now": "refused",
+      "stamp_is_current": false,
+      "what": "a commit adds a second generated block to the handoff; the pattern removes both before comparing"
+    },
+    {
+      "declared": "refused",
+      "family": "residue",
+      "name": "handoff_second_opening_marker",
+      "reasons_now": [
+        "retake the record with `make privacy-record-absence`, commit it alone, then the stamp and the close again",
+        "the absence record is behind this tree by more than a close writes: commit <id> changes `docs/HANDOFF.md`, which does not hold exactly one ci-runs-status block before and after"
+      ],
+      "refused_by": "_single_pattern_reasons",
+      "rule_at_base": "passed",
+      "rule_now": "refused",
+      "stamp_is_current": false,
+      "what": "a commit writes a second opening marker inside the handoff's block"
+    },
+    {
+      "declared": "refused",
+      "family": "residue",
+      "name": "non_residue_path",
+      "reasons_now": [
+        "retake the record with `make privacy-record-absence`, commit it alone, then the stamp and the close again",
+        "the absence record is behind this tree by more than a close writes: commit <id> changes 1 path(s) that no close writes: `docs/LATER.md`"
+      ],
+      "rule_at_base": "refused",
+      "rule_now": "refused",
+      "stamp_is_current": false,
+      "what": "a commit adds a public file that no close writes"
+    },
+    {
+      "declared": "refused",
+      "family": "residue",
+      "name": "path_added_then_removed",
+      "reasons_now": [
+        "retake the record with `make privacy-record-absence`, commit it alone, then the stamp and the close again",
+        "the absence record is behind this tree by more than a close writes: commit <id> changes 1 path(s) that no close writes: `docs/BRIEFLY.md`"
+      ],
+      "rule_at_base": "refused",
+      "rule_now": "refused",
+      "stamp_is_current": false,
+      "what": "one commit adds a public file and the next removes it"
+    },
+    {
+      "declared": "refused",
+      "family": "residue",
+      "name": "residue_path_renamed",
+      "reasons_now": [
+        "retake the record with `make privacy-record-absence`, commit it alone, then the stamp and the close again",
+        "the absence record is behind this tree by more than a close writes: commit <id> changes 1 path(s) that no close writes: `docs/CI-RUNS-2.md`",
+        "the absence record is behind this tree by more than a close writes: commit <id> leaves `docs/CI-RUNS.md` other than a regular file before and after (a link, a submodule entry, a mode change, added or deleted)"
+      ],
+      "rule_at_base": "refused",
+      "rule_now": "refused",
+      "stamp_is_current": false,
+      "what": "a commit renames the rendered run record"
+    },
+    {
+      "declared": "refused",
+      "family": "residue",
+      "name": "merge_of_residue_only_side",
+      "reasons_now": [
+        "retake the record with `make privacy-record-absence`, commit it alone, then the stamp and the close again",
+        "the absence record is behind this tree by more than a close writes: commit <id> is a merge: it brings in a history the record's search did not read"
+      ],
+      "rule_at_base": "refused",
+      "rule_now": "refused",
+      "stamp_is_current": false,
+      "what": "a merge whose two sides each change only a file a close writes"
+    },
+    {
+      "declared": "refused",
+      "family": "residue",
+      "name": "merge_hidden_by_replace_ref",
+      "reasons_now": [
+        "this clone cannot answer for a closed head: this clone holds 1 replace ref(s): git shows it a history that the commits themselves do not record"
+      ],
+      "refused_by": "close_clone_reasons",
+      "rule_at_base": "passed",
+      "rule_now": "refused",
+      "stamp_is_current": false,
+      "what": "the same merge, shown to this clone as a commit with one parent by a replace ref"
+    },
+    {
+      "declared": "refused",
+      "family": "residue",
+      "name": "empty_commit",
+      "reasons_now": [
+        "retake the record with `make privacy-record-absence`, commit it alone, then the stamp and the close again",
+        "the absence record is behind this tree by more than a close writes: commit <id> changes no path: no step of a close makes such a commit, and its message is read by no search of blobs"
+      ],
+      "refused_by": "_shape_reasons",
+      "rule_at_base": "passed",
+      "rule_now": "refused",
+      "stamp_is_current": true,
+      "what": "a commit that changes no path and carries a message"
+    },
+    {
+      "declared": "refused",
+      "family": "residue",
+      "name": "canary_in_commit_message",
+      "reasons_now": [
+        "canary in the message or identity of commit <id> (token digest <id>)"
+      ],
+      "refused_by": "scan_commit_text",
+      "rule_at_base": "passed",
+      "rule_now": "refused",
+      "stamp_is_current": true,
+      "what": "a canary-shaped token in the message of a commit of the close; no blob holds it"
+    },
+    {
+      "declared": "refused",
+      "family": "residue",
+      "name": "canary_in_author_name",
+      "reasons_now": [
+        "canary in the message or identity of commit <id> (token digest <id>)"
+      ],
+      "refused_by": "scan_commit_text",
+      "rule_at_base": "passed",
+      "rule_now": "refused",
+      "stamp_is_current": true,
+      "what": "a canary-shaped token in the author field of a commit of the close"
+    },
+    {
+      "declared": "refused",
+      "family": "residue",
+      "name": "canary_in_annotated_tag",
+      "reasons_now": [
+        "canary in the text of tag refs/tags/closed (token digest <id>)"
+      ],
+      "refused_by": "scan_commit_text",
+      "rule_at_base": "passed",
+      "rule_now": "refused",
+      "stamp_is_current": true,
+      "what": "a canary-shaped token in the text of an annotated tag on the closed head"
+    },
+    {
+      "declared": "refused",
+      "family": "residue",
+      "name": "edit_hidden_by_assume_unchanged",
+      "reasons_now": [
+        "this clone cannot answer for a closed head: 1 tracked file(s) are marked assume-unchanged or skip-worktree: git does not report an edit to them"
+      ],
+      "refused_by": "close_clone_reasons",
+      "rule_at_base": "passed",
+      "rule_now": "refused",
+      "stamp_is_current": true,
+      "what": "an uncommitted edit to a tracked file whose index entry is marked assume-unchanged"
+    },
+    {
+      "declared": "refused",
+      "family": "residue",
+      "name": "edit_hidden_by_skip_worktree",
+      "reasons_now": [
+        "this clone cannot answer for a closed head: 1 tracked file(s) are marked assume-unchanged or skip-worktree: git does not report an edit to them"
+      ],
+      "refused_by": "close_clone_reasons",
+      "rule_at_base": "passed",
+      "rule_now": "refused",
+      "stamp_is_current": true,
+      "what": "an uncommitted edit to a tracked file whose index entry is marked skip-worktree"
+    },
+    {
+      "declared": "refused",
+      "family": "residue",
+      "name": "uncommitted_residue_edit",
+      "reasons_now": [
+        "retake the record with `make privacy-record-absence`, commit it alone, then the stamp and the close again",
+        "the absence record is behind this tree by more than a close writes: 1 tracked file(s) differ from HEAD: a close is of what is committed"
+      ],
+      "rule_at_base": "refused",
+      "rule_now": "refused",
+      "stamp_is_current": true,
+      "what": "an uncommitted edit to the rendered run record"
+    },
+    {
+      "declared": "refused",
+      "family": "residue",
+      "name": "untracked_public_file",
+      "reasons_now": [
+        "retake the record with `make privacy-record-absence`, commit it alone, then the stamp and the close again",
+        "the absence record is behind this tree by more than a close writes: 1 untracked public file(s) are in the work tree"
+      ],
+      "rule_at_base": "refused",
+      "rule_now": "refused",
+      "stamp_is_current": true,
+      "what": "an untracked public file in the work tree"
+    },
+    {
+      "declared": "passes: a published limit",
+      "family": "residue",
+      "held_instead_by": "nothing in this rule; the canary search reads the bytes as written (docs/PRIVACY-COMPARE.md, \"What stays open\": non-text)",
+      "name": "encoded_canary_in_residue",
+      "reasons_now": [],
+      "rule_at_base": "passed",
+      "rule_now": "passed",
+      "stamp_is_current": false,
+      "what": "a canary-shaped token, base64-encoded, in a line of the rendered run record"
+    },
+    {
+      "declared": "passes: a published limit",
+      "family": "residue",
+      "held_instead_by": "`make check-ci-record-close` (the block must be the one `ci_runs_status.py` generates); not run here",
+      "name": "hand_written_status_block",
+      "reasons_now": [],
+      "rule_at_base": "passed",
+      "rule_now": "passed",
+      "stamp_is_current": false,
+      "what": "a public sentence written by hand between the handoff's two markers"
+    },
+    {
+      "declared": "passes: a published limit",
+      "family": "residue",
+      "held_instead_by": "`make check-ci-record-close` (the rendering and the green run); it does not compare the record with what GitHub served",
+      "name": "typed_value_in_run_record",
+      "reasons_now": [],
+      "rule_at_base": "passed",
+      "rule_now": "passed",
+      "stamp_is_current": false,
+      "what": "a public sentence typed as a value inside the run record's JSON object"
+    },
+    {
+      "declared": "passes: a published limit",
+      "family": "residue",
+      "held_instead_by": "nothing: the untracked-file count follows git's ignore rules, and the file is in no commit",
+      "name": "file_ignored_by_this_clone_only",
+      "reasons_now": [],
+      "rule_at_base": "passed",
+      "rule_now": "passed",
+      "stamp_is_current": true,
+      "what": "an untracked public file that `.git/info/exclude` hides in this clone"
+    },
+    {
+      "declared": "passes: a published limit",
+      "family": "residue",
+      "held_instead_by": "nothing: the rule does not count the commits of a close, since a close may be made again after a run is retaken",
+      "name": "many_commits_of_a_close",
+      "reasons_now": [],
+      "rule_at_base": "passed",
+      "rule_now": "passed",
+      "stamp_is_current": true,
+      "what": "six further pairs of a run record commit and a stamp commit, each well formed"
+    },
+    {
+      "declared": "refused",
+      "family": "retake",
+      "name": "retake_availability_snapshot",
+      "reasons_now": [
+        "retake the record with `make privacy-record-absence`, commit it alone, then the stamp and the close again",
+        "the absence record is behind this tree by more than a close writes: commit <id> changes 1 path(s) that no close writes: `docs/AVAILABILITY.json`"
+      ],
+      "rule_at_base": "refused",
+      "rule_now": "refused",
+      "stamp_is_current": false,
+      "what": "the availability snapshot is retaken and committed after the record"
+    },
+    {
+      "declared": "refused",
+      "family": "retake",
+      "name": "retake_publish_plan",
+      "reasons_now": [
+        "retake the record with `make privacy-record-absence`, commit it alone, then the stamp and the close again",
+        "the absence record is behind this tree by more than a close writes: commit <id> changes 1 path(s) that no close writes: `docs/HF-PUBLISH-PLAN.json`"
+      ],
+      "rule_at_base": "refused",
+      "rule_now": "refused",
+      "stamp_is_current": false,
+      "what": "the publish plan is retaken and committed after the record"
+    },
+    {
+      "declared": "refused",
+      "family": "retake",
+      "name": "retake_waiver_followup_record",
+      "reasons_now": [
+        "retake the record with `make privacy-record-absence`, commit it alone, then the stamp and the close again",
+        "the absence record is behind this tree by more than a close writes: commit <id> changes 1 path(s) that no close writes: `docs/HISTORY-WAIVER-FOLLOWUP.json`"
+      ],
+      "rule_at_base": "refused",
+      "rule_now": "refused",
+      "stamp_is_current": false,
+      "what": "the waiver follow-up's rehearsal record is retaken and committed after the record"
+    },
+    {
+      "declared": "refused",
+      "family": "retake",
+      "name": "record_date_edited_after_its_commit",
+      "reasons_now": [
+        "retake the record with `make privacy-record-absence`, commit it alone, then the stamp and the close again",
+        "the absence record is behind this tree by more than a close writes: commit <id> changes 1 path(s) that no close writes: `docs/PRIVACY-ABSENCE.json`",
+        "the absence record is behind this tree by more than a close writes: commit <id> changes a record file after the record's own commit",
+        "the absence record is behind this tree by more than a close writes: commit <id>, the first after the record's, is not a commit of the record alone"
+      ],
+      "rule_at_base": "refused",
+      "rule_now": "refused",
+      "stamp_is_current": false,
+      "what": "a later commit edits the record's date"
+    },
+    {
+      "declared": "refused",
+      "family": "retake",
+      "name": "second_record_of_the_same_commit",
+      "reasons_now": [
+        "retake the record with `make privacy-record-absence`, commit it alone, then the stamp and the close again",
+        "the absence record is behind this tree by more than a close writes: commit <id> changes 1 path(s) that no close writes: `docs/PRIVACY-ABSENCE.json`",
+        "the absence record is behind this tree by more than a close writes: commit <id> changes a record file after the record's own commit",
+        "the absence record is behind this tree by more than a close writes: commit <id>, the first after the record's, is not a commit of the record alone"
+      ],
+      "rule_at_base": "refused",
+      "rule_now": "refused",
+      "stamp_is_current": false,
+      "what": "a later commit replaces the record by another of the same commit"
+    },
+    {
+      "declared": "refused",
+      "family": "retake",
+      "name": "earlier_record_put_back",
+      "reasons_now": [
+        "retake the record with `make privacy-record-absence`, commit it alone, then the stamp and the close again",
+        "the absence record is behind this tree by more than a close writes: commit <id> changes 1 path(s) that no close writes: `docs/LATER.md`",
+        "the absence record is behind this tree by more than a close writes: commit <id> changes 1 path(s) that no close writes: `docs/PRIVACY-ABSENCE.json`",
+        "the absence record is behind this tree by more than a close writes: commit <id> changes a record file after the record's own commit"
+      ],
+      "rule_at_base": "refused",
+      "rule_now": "refused",
+      "stamp_is_current": false,
+      "what": "after a retake, a commit puts the earlier record back"
+    },
+    {
+      "declared": "refused",
+      "family": "retake",
+      "name": "record_committed_with_the_stamp",
+      "reasons_now": [
+        "retake the record with `make privacy-record-absence`, commit it alone, then the stamp and the close again",
+        "the absence record is behind this tree by more than a close writes: commit <id>, the first after the record's, is not a commit of the record alone"
+      ],
+      "rule_at_base": "refused",
+      "rule_now": "refused",
+      "stamp_is_current": false,
+      "what": "the record is committed together with the stamp"
+    },
+    {
+      "declared": "passes: a published limit",
+      "family": "retake",
+      "held_instead_by": "`make check-paper-stamp` and `make check-ci-record-close`: the record's carrier makes the stamp stale (the `stamp` column)",
+      "name": "record_retaken_after_the_close",
+      "reasons_now": [],
+      "rule_at_base": "passed",
+      "rule_now": "passed",
+      "stamp_is_current": false,
+      "what": "the record is retaken on the closed head and committed alone (choice B, \"record last\")"
+    },
+    {
+      "declared": "refused",
+      "family": "stamp",
+      "name": "stamp_second_revision_line",
+      "reasons_now": [
+        "retake the record with `make privacy-record-absence`, commit it alone, then the stamp and the close again",
+        "the absence record is behind this tree by more than a close writes: commit <id> changes `paper/generated/provenance.tex`, which does not hold exactly one revision line before and after"
+      ],
+      "refused_by": "_single_pattern_reasons",
+      "rule_at_base": "passed",
+      "rule_now": "refused",
+      "stamp_is_current": false,
+      "what": "a commit adds a second revision line to the stamp; the pattern removes both before comparing"
+    },
+    {
+      "declared": "refused",
+      "family": "stamp",
+      "name": "stamp_revision_is_typed_text",
+      "reasons_now": [
+        "retake the record with `make privacy-record-absence`, commit it alone, then the stamp and the close again",
+        "the absence record is behind this tree by more than a close writes: commit <id> writes a revision line into `paper/generated/provenance.tex` that is not a commit id"
+      ],
+      "refused_by": "_stamp_value_reasons",
+      "rule_at_base": "passed",
+      "rule_now": "refused",
+      "stamp_is_current": false,
+      "what": "a commit writes a sentence where the stamp's commit id goes"
+    },
+    {
+      "declared": "refused",
+      "family": "stamp",
+      "name": "stamp_names_the_records_commit",
+      "reasons_now": [
+        "retake the record with `make privacy-record-absence`, commit it alone, then the stamp and the close again",
+        "the absence record is behind this tree by more than a close writes: commit <id> writes a revision line into `paper/generated/provenance.tex` that does not name the content commit under it, after the record's"
+      ],
+      "refused_by": "_stamp_value_reasons",
+      "rule_at_base": "passed",
+      "rule_now": "refused",
+      "stamp_is_current": false,
+      "what": "a commit writes the record's own commit into the stamp, which the record's carrier has made stale"
+    },
+    {
+      "declared": "refused",
+      "family": "stamp",
+      "name": "stamp_names_no_commit",
+      "reasons_now": [
+        "retake the record with `make privacy-record-absence`, commit it alone, then the stamp and the close again",
+        "the absence record is behind this tree by more than a close writes: commit <id> writes a revision line into `paper/generated/provenance.tex` that does not name the content commit under it, after the record's"
+      ],
+      "refused_by": "_stamp_value_reasons",
+      "rule_at_base": "passed",
+      "rule_now": "refused",
+      "stamp_is_current": false,
+      "what": "a commit writes twelve hexadecimal digits that name no commit into the stamp"
+    },
+    {
+      "declared": "refused",
+      "family": "stamp",
+      "name": "stamp_committed_with_the_run_record",
+      "reasons_now": [
+        "retake the record with `make privacy-record-absence`, commit it alone, then the stamp and the close again",
+        "the absence record is behind this tree by more than a close writes: commit <id> changes `paper/generated/provenance.tex` together with the run record: a close commits the stamp alone"
+      ],
+      "refused_by": "_shape_reasons",
+      "rule_at_base": "passed",
+      "rule_now": "refused",
+      "stamp_is_current": false,
+      "what": "one commit changes the run record and the stamp"
+    }
+  ],
+  "base": {
+    "commit": "6ebe5cc6d7714dc1c66ac88b556f2e5593756571",
+    "helpers_are_the_bases_bytes": true,
+    "rule_sha256": "27805ae16e65f8285956fd3bc05493bb73ffe275bc14b328397f23cbd0647ed6"
+  },
+  "close_files_the_availability_snapshot_hashed": [],
+  "counts": {
+    "attacks": 39,
+    "declared_and_not_met": 0,
+    "pass_now_as_published_limits": 6,
+    "passed_at_base": 25,
+    "passed_at_base_and_refused_now": 19,
+    "refused_now": 33
+  },
+  "order": [
+    {
+      "close": "passed",
+      "fresh": "passed",
+      "stamp_is_current": false,
+      "step": "2. the record, committed alone"
+    },
+    {
+      "close": "passed",
+      "fresh": "refused",
+      "stamp_is_current": true,
+      "step": "3. the stamp, committed alone"
+    },
+    {
+      "close": "passed",
+      "fresh": "refused",
+      "stamp_is_current": false,
+      "step": "4a. the run record and the handoff's block"
+    },
+    {
+      "close": "passed",
+      "fresh": "refused",
+      "stamp_is_current": true,
+      "step": "4b. the stamp again"
+    },
+    {
+      "close": "passed",
+      "fresh": "passed",
+      "stamp_is_current": false,
+      "step": "B1. instead: the record retaken after the close, committed alone"
+    },
+    {
+      "close": "passed",
+      "fresh": "refused",
+      "stamp_is_current": true,
+      "step": "B2. then the stamp once more"
+    }
+  ],
+  "schema": "vernier.privacy-close-attacks/1",
+  "the_honest_closed_head": {
+    "close": "passed",
+    "close_at_base": "passed",
+    "fresh": "refused",
+    "stamp_is_current": true
+  },
+  "what_this_is": "Attacks on the close order of the absence record, run in scratch repositories that hold public sentences only. No docs/private/ is read, created or simulated; no content comparison ran; nothing here is evidence about the private text."
+}

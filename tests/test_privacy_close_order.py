@@ -58,13 +58,13 @@ def closed(tmp_path: Path) -> tuple[Path, dict[str, Any], str]:
     record, findings = pr.record_absence(root, controls=_HELD)
     assert findings == [] and record is not None
     pr._close_write(root, {pr.ABSENCE: pr.render(record)}, "absence record")
-    pr._close_write(root, {pr.CLOSE_STAMP: pr._close_stamp("carrier")}, "stamp")
+    pr._close_write(root, {pr.CLOSE_STAMP: pr._close_stamp_here(root)}, "stamp")
     pr._close_write(
         root,
         {pr.CLOSE_RUN_RECORD[0]: '{"runs": [1]}\n', pr.CLOSE_RUN_RECORD[1]: "One run.\n", pr.CLOSE_HANDOFF: pr._close_handoff("The run record names the pushed head.")},
         "run record",
     )
-    pr._close_write(root, {pr.CLOSE_STAMP: pr._close_stamp("record")}, "stamp")
+    pr._close_write(root, {pr.CLOSE_STAMP: pr._close_stamp_here(root)}, "stamp")
     return root, record, record["commit"]
 
 
@@ -102,6 +102,14 @@ def test_the_close_controls_hold_and_are_not_written_into_a_record(closed: tuple
         ("merge", {"close_merge_after_record_refused"}),
         ("canary", {"close_canary_in_residue_refused"}),
         ("untracked", {"close_untracked_file_refused"}),
+        # The guards added after the attacks of docs/PRIVACY-CLOSE-ATTACKS.md, one at a time.
+        ("_regular_file_reasons", {"close_residue_not_regular_file_refused"}),
+        ("_text_reasons", {"close_residue_binary_refused", "close_run_record_not_json_refused"}),
+        ("_single_pattern_reasons", {"close_second_status_block_refused", "close_second_revision_line_refused"}),
+        ("_stamp_value_reasons", {"close_stamp_not_content_commit_refused"}),
+        ("_shape_reasons", {"close_stamp_with_run_record_refused", "close_empty_commit_refused"}),
+        ("close_clone_reasons", {"close_hidden_index_flag_refused", "close_replace_ref_refused"}),
+        ("scan_commit_text", {"close_canary_in_commit_message_refused"}),
     ],
 )
 def test_a_close_control_fails_when_the_check_it_is_about_is_taken_out(monkeypatch: pytest.MonkeyPatch, broken: str, fails: set[str]) -> None:
@@ -125,8 +133,10 @@ def test_a_close_control_fails_when_the_check_it_is_about_is_taken_out(monkeypat
     elif broken == "canary":
         search = pc.scan_canaries
         monkeypatch.setattr(pc, "scan_canaries", lambda root, history: ([], search(root, history=history)[1]))
-    else:
+    elif broken == "untracked":
         monkeypatch.setattr(pr, "_untracked", lambda root: [])
+    else:
+        monkeypatch.setattr(pr, broken, lambda *args, **kwargs: [])
     held = pr.close_controls()
     failed = {name for name, ok in held.items() if not ok}
     assert fails <= failed, (fails - failed, failed)

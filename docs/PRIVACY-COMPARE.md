@@ -311,6 +311,19 @@ A record is behind by **close residue** only when all of these hold:
    removed by the next shows in no tree and its blob is in the history all the same.
 4. No tracked file differs from `HEAD` and no untracked public file is in the work tree.
 5. The record's schema is this script's and the four hashed scripts are the record's.
+6. Each commit after the record's own is a step a close makes. The four paths are regular
+   files before and after (no link, submodule entry, mode change, addition or deletion) and
+   UTF-8 text; `docs/CI-RUNS.json` is one JSON object; the handoff holds exactly one status
+   block and the stamp exactly one revision line, before and after; the revision line is a
+   commit id and names the newest commit under it that changed any path but the stamp; no
+   commit is empty; none changes the stamp together with the run record.
+
+Rule 6 was added after the rule was attacked (`docs/PRIVACY-CLOSE-ATTACKS.md`, below). Rules
+1 to 5 compare what is left of a file once the status block or the revision line is taken
+out, and the two patterns are taken out wherever they match: a second block, a second
+revision line, or any text typed where the commit id goes was free text that a close could
+carry. `make check-ci-record-close` is unchanged and its two patterns are still the ones
+this rule uses; rule 6 is asked in addition, by this script alone.
 
 **What `CLOSE=1` does about the residue.** The record's machine did not read the residue's
 blobs, and the rule does not pretend it did. `make check-privacy-receipt CLOSE=1`
@@ -318,7 +331,11 @@ blobs, and the rule does not pretend it did. `make check-privacy-receipt CLOSE=1
 privacy gate with history required and the canary search over the tree, the release trees and
 every reachable blob. With residue only, a clean gate and a clean search it exits 0 and says
 that the residue was searched by this run. It refuses a record that is behind by more, one not
-committed alone, one of schema `/1`, a shallow clone, and `--no-history`. Where a receipt is in
+committed alone, one of schema `/1`, a shallow clone, and `--no-history`. It also refuses a
+clone that holds a replace ref, a grafts file or an index entry marked assume-unchanged or
+skip-worktree (local state that shows git a history or a work tree other than the committed
+one), and it searches every reachable commit's message, author and committer fields and every
+annotated tag's text for a canary, which a search of blobs does not read. Where a receipt is in
 the tree the receipt governs and nothing is asked. `FRESH=1` is not relaxed: it still fails on
 residue. Neither is in `make validate`; a worker branch meets neither.
 
@@ -351,10 +368,47 @@ fuzz reports that pin that gate's digest, which a worker lane does not rerun.
 | `close_untracked_file_refused` | an untracked public file is refused |
 | `close_record_not_carried_alone_refused` | the record committed together with the stamp is refused |
 | `close_canary_in_residue_refused` | a canary-shaped token in the rendered run record is found by this run's search, and `CLOSE=1` fails |
+| `close_residue_not_regular_file_refused` | a commit that makes the rendered run record a link is refused |
+| `close_residue_binary_refused` | a commit that writes bytes that are not UTF-8 text into the rendered run record is refused |
+| `close_run_record_not_json_refused` | a commit that writes a sentence where the run record's JSON object was is refused |
+| `close_second_status_block_refused` | a second status block, which the pattern removes with the first, is refused |
+| `close_second_revision_line_refused` | a second revision line, which the pattern removes with the first, is refused |
+| `close_stamp_not_content_commit_refused` | a stamp whose revision line is typed text, and one that names the record's commit, are each refused |
+| `close_stamp_with_run_record_refused` | one commit that changes the run record and the stamp is refused |
+| `close_empty_commit_refused` | a commit that changes no path is refused |
+| `close_hidden_index_flag_refused` | an edit that `git status` does not show, under an assume-unchanged entry, is refused |
+| `close_replace_ref_refused` | a merge shown as a one-parent commit by a replace ref passes the history rule and is refused for the replace ref |
+| `close_canary_in_commit_message_refused` | a canary-shaped token in a commit message, which no blob holds, is found and `CLOSE=1` fails |
 
 A test takes out one check at a time (the status-block pattern, the revision-line pattern, the
-list of residue paths, the parents of a commit, the canary search, the untracked-file list) and
-requires the controls about it to report `FAILED`.
+list of residue paths, the parents of a commit, the canary search, the untracked-file list, and
+each function of rule 6, the clone's local state and the commit-text search) and requires the
+controls about it to report `FAILED`.
+
+#### The rule under attack
+
+`make privacy-close-attacks` (`scripts/privacy_close_attacks.py`) starts from one closed scratch
+head and adds, one at a time, a commit, a retake or a piece of local git state that no close
+makes: against the residue rule, as retakes of a dated snapshot or of the record after the
+record was taken, and against the stamp. It asks `CLOSE=1` under the rule as the eleventh
+integration left it (that commit's script, read out of git and run as it was) and under this
+tree's, and writes `docs/PRIVACY-CLOSE-ATTACKS.json` and `docs/PRIVACY-CLOSE-ATTACKS.md`: which
+attacks passed then, which pass now, which function refuses each, and whether the stamp names
+the content commit at each attacked head. It also walks the order above and choice B step by
+step. The counts are in that report and are not typed here. `make
+check-privacy-close-attacks` and `tests/test_privacy_close_attacks.py` regenerate it and
+compare; the test also takes each guard out and requires an attack that names it to pass again.
+
+Every scratch repository holds public sentences only. No `docs/private/` exists in any of
+them, none is simulated, and a canary-shaped token is a fresh random string, as in the
+controls. The report is evidence about the rule. It is none about the private text.
+
+The attacks that still pass are declared in the script and listed in the report as limits:
+a canary encoded before it is written, a sentence written by hand inside the status block or
+typed as a value in the run record (the block and the rendering are `make
+check-ci-record-close`'s to hold, and nothing compares the run record with what GitHub
+served), a file this clone alone ignores, any number of well-formed close commits, and the
+record retaken after the close (choice B below: `CLOSE=1` passes and the stamp is stale).
 
 #### The owner's decision
 
@@ -369,6 +423,31 @@ integration's to number. The alternatives, and what each costs:
 | B | **Record last.** The record is retaken after the close and is of the final tree | the stamp's content commit must skip the record's file (D111), and `check-ci-record-close` must allow it after the passed head | two gates relaxed for a file that proves nothing about the private text; the record's carrier has a run no record shows |
 | C | **Leave it behind and say so.** No requirement at a closed head | a sentence in the tree, generated or typed | the tenth head's state: a requirement that is named and fails, with the reason in a report |
 | D | **Take the first receipt.** `make privacy-attest` on the owner's machine, imported at the close | the receipt governs and `FRESH=1` and `CLOSE=1` ask nothing | the owner's time; it is the only choice that compares anything |
+
+**What the attacks add to the choice** (`docs/PRIVACY-CLOSE-ATTACKS.md`, "The order, step by
+step" and the three attack tables). They move no evidence about the private text and decide
+nothing; they say what each choice now rests on:
+
+- A, as first written, let through every attack the report marks `passed` under the base
+  rule. With rule 6, the clone checks and the commit-text search, what a closed head can
+  carry past `CLOSE=1` is the report's list of limits, among them text inside a
+  well-formed run record or status block. Keeping A is keeping those limits.
+- The step table shows, in one scratch history, that no head of the order or of choice B has
+  both `FRESH=1` passing and the stamp naming the content commit, and that `CLOSE=1` passes at
+  every step of both. B's last state under `CLOSE=1` is therefore the same standing as A's
+  (`close-residue`, after one more stamp); what B adds is a record dated one commit later and
+  a carrier commit that `make check-ci-record-close` refuses unless that gate is relaxed.
+- C needs none of this and holds nothing.
+- D is untouched by any attack here: no row of the report involves a receipt, and where a
+  receipt is in the tree `CLOSE=1` asks nothing of the record.
+
+A stricter A is available and was not taken, because each would refuse a close that
+`scripts/ci_record_close.py` can legitimately make: a bound on the number of close commits (a
+close is made again when a run is retaken), and holding the status block and the run record's
+rendering inside this script (they are generated by scripts the record does not hash). The
+owner may ask for either; the first is one comparison in `_shape_reasons`, the second means
+hashing `scripts/ci_runs_status.py` and `scripts/check_ci_workflow.py` into the record, which
+changes its schema and rule 19 of the registered-boundary gate.
 
 What would reverse A: a close that needs a fifth file after the record (the residue list is
 then extended in the script and in `ci_record_close.py` together, and the test that holds them
@@ -475,7 +554,10 @@ text by the same key.
   nowhere, and the record's date is the record's commit's. The residue rule knows the four
   files a close writes today and the shape of a close as `scripts/ci_record_close.py` makes
   it; it does not check that the run record's content is what GitHub served. The close
-  controls are not in the record's `controls` block.
+  controls are not in the record's `controls` block. The attacks the rule still lets through
+  are listed, with what holds each instead or that nothing does, in
+  `docs/PRIVACY-CLOSE-ATTACKS.md`; the attacks tried are the ones in that file and no claim is
+  made that they are all there are.
 - **The merge controls are scratch histories of three commits and two merges.** They show the
   ancestry rules on that shape. An octopus merge, a rebase and a squash were not built; a
   squash or a rewrite removes the record's commit from history and the record is then invalid,

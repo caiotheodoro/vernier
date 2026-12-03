@@ -126,6 +126,14 @@ CLOSE_STATUS_END = "<!-- ci-runs-status:end -->"
 _CLOSE_STATUS_BLOCK = re.compile(re.escape(CLOSE_STATUS_BEGIN) + r".*?" + re.escape(CLOSE_STATUS_END), re.DOTALL)
 _CLOSE_REV_LINE = re.compile(r"\\newcommand\{\\vernierGitRev\}\{[^}]*\}")
 OF_THIS_TREE, CLOSE_RESIDUE_ONLY, BEHIND = "of-this-tree", "close-residue", "behind"
+# What the two patterns above leave open, and the guards below close (docs/PRIVACY-CLOSE-ATTACKS.md):
+# both are removed wherever they match, so a second block or a second revision line is invisible
+# to a comparison of what is left; and the revision line admits any text without a brace. The
+# stamp's value is therefore held to the commit git determines, as `export_paper_tables.py`
+# cuts it; the two lengths are typed here for the same reason the residue list is.
+_CLOSE_REV_VALUE = re.compile(r"\\newcommand\{\\vernierGitRev\}\{([^}]*)\}")
+_CLOSE_REV_HEX = re.compile(r"[0-9a-f]{7,40}")
+CLOSE_REGULAR_FILE = ("100644", "blob")
 
 # The controls of the close order. They are run by `controls` and by `record-absence`, which
 # writes nothing when one fails, and they are NOT written into the record: its `controls` block
@@ -133,17 +141,28 @@ OF_THIS_TREE, CLOSE_RESIDUE_ONLY, BEHIND = "of-this-tree", "close-residue", "beh
 # registered-boundary gate and to the fuzz reports that pin that gate's digest, which is the
 # integration's to make (docs/PRIVACY-COMPARE.md, "The close order").
 CLOSE_CONTROL_KEYS = (
+    "close_canary_in_commit_message_refused",
     "close_canary_in_residue_refused",
+    "close_empty_commit_refused",
     "close_handoff_prose_outside_block_refused",
+    "close_hidden_index_flag_refused",
     "close_merge_after_record_refused",
     "close_non_residue_path_refused",
     "close_path_added_and_removed_refused",
     "close_record_not_carried_alone_refused",
     "close_record_of_tree_accepted",
+    "close_replace_ref_refused",
     "close_residue_accepted_where_required",
+    "close_residue_binary_refused",
     "close_residue_never_current",
+    "close_residue_not_regular_file_refused",
     "close_residue_refused_by_fresh",
+    "close_run_record_not_json_refused",
+    "close_second_revision_line_refused",
+    "close_second_status_block_refused",
     "close_stamp_beyond_revision_line_refused",
+    "close_stamp_not_content_commit_refused",
+    "close_stamp_with_run_record_refused",
     "close_uncommitted_residue_edit_refused",
     "close_untracked_file_refused",
 )
@@ -399,9 +418,121 @@ def _outside(pattern: re.Pattern[str], blob: bytes | None) -> str | None:
         return None
 
 
-def _residue_commit_reasons(root: Path, parent: str, commit: str) -> list[str]:
+def _entry(root: Path, rev: str, path: str) -> tuple[str, str] | None:
+    """(mode, type) of `path` in the tree of `rev`; None where the tree has no such entry."""
+    line = pc._git(root, "ls-tree", rev, "--", path).strip()
+    if not line:
+        return None
+    mode, kind = line.split(None, 3)[:2]
+    return mode, kind
+
+
+def content_commit(root: Path, rev: str) -> str:
+    """The newest commit at or under `rev` that changed any path but the stamp: the commit a
+    stamp written on top of `rev` names (`scripts/export_paper_tables.py`, D111)."""
+    return pc._git(root, "log", "-1", "--format=%H", rev, "--", ".", f":(exclude){CLOSE_STAMP}").strip()
+
+
+def _regular_file_reasons(root: Path, parent: str, commit: str, touched: list[str]) -> list[str]:
+    """A close rewrites four regular files. A symlink, a submodule entry, an executable bit, a
+    file a commit deletes or first adds is none of them: a link's target and a submodule's
+    history are read by no search here."""
+    return [
+        f"commit {commit[:12]} leaves `{path}` other than a regular file before and after (a link, a submodule entry, a mode change, added or deleted)"
+        for path in touched
+        if path in CLOSE_RESIDUE and not (_entry(root, parent, path) == _entry(root, commit, path) == CLOSE_REGULAR_FILE)
+    ]
+
+
+def _text_reasons(root: Path, commit: str, touched: list[str]) -> list[str]:
+    """The residue is covered by a search of text. Bytes that are not UTF-8 text, or a run
+    record that is not a JSON object, are not what a close writes and can carry what the
+    search does not read as written."""
+    reasons = []
+    for path in touched:
+        if path not in CLOSE_RESIDUE or _entry(root, commit, path) != CLOSE_REGULAR_FILE:
+            continue
+        blob = pc._blob_at(root, commit, path) or b""
+        try:
+            text = blob.decode("utf-8")
+        except UnicodeDecodeError:
+            text = None
+        if text is None or "\0" in text:
+            reasons.append(f"commit {commit[:12]} leaves `{path}` as bytes that are not UTF-8 text")
+        elif path == CLOSE_RUN_RECORD[0]:
+            try:
+                parsed = json.loads(text)
+            except json.JSONDecodeError:
+                parsed = None
+            if not isinstance(parsed, dict):
+                reasons.append(f"commit {commit[:12]} leaves `{path}` as something other than one JSON object")
+    return reasons
+
+
+def _single_pattern_reasons(root: Path, parent: str, commit: str, touched: list[str]) -> list[str]:
+    """Both patterns are removed wherever they match before the rest is compared, so a second
+    status block or a second revision line would be free text. Each file holds exactly one."""
+    reasons = []
+    for path, count, what in (
+        (CLOSE_HANDOFF, lambda t: (t.count(CLOSE_STATUS_BEGIN), t.count(CLOSE_STATUS_END), len(_CLOSE_STATUS_BLOCK.findall(t))), "ci-runs-status block"),
+        (CLOSE_STAMP, lambda t: (len(_CLOSE_REV_LINE.findall(t)),), "revision line"),
+    ):
+        if path not in touched:
+            continue
+        for rev in (parent, commit):
+            blob = pc._blob_at(root, rev, path)
+            try:
+                text = (blob or b"").decode("utf-8")
+            except UnicodeDecodeError:
+                text = ""
+            if set(count(text)) != {1}:
+                reasons.append(f"commit {commit[:12]} changes `{path}`, which does not hold exactly one {what} before and after")
+                break
+    return reasons
+
+
+def _stamp_value_reasons(root: Path, parent: str, commit: str, touched: list[str], since: str | None) -> list[str]:
+    """The revision line is the one place of the stamp a close may rewrite, so its value is held
+    to what git determines: hexadecimal, and (where the record's commit is given) a prefix of
+    the newest commit under this one that changed any path but the stamp, which the record's
+    commit precedes. Nothing typed fits."""
+    if CLOSE_STAMP not in touched:
+        return []
+    try:
+        values = _CLOSE_REV_VALUE.findall((pc._blob_at(root, commit, CLOSE_STAMP) or b"").decode("utf-8"))
+    except UnicodeDecodeError:
+        values = []
+    if len(values) != 1:
+        return []  # `_single_pattern_reasons` says so
+    value = values[0]
+    if not _CLOSE_REV_HEX.fullmatch(value):
+        return [f"commit {commit[:12]} writes a revision line into `{CLOSE_STAMP}` that is not a commit id"]
+    if since is None:
+        return []
+    named = content_commit(root, parent)
+    if not named.startswith(value) or not pc._git_ok(root, "merge-base", "--is-ancestor", since, named) or named == since:
+        return [f"commit {commit[:12]} writes a revision line into `{CLOSE_STAMP}` that does not name the content commit under it, after the record's"]
+    return []
+
+
+def _shape_reasons(commit: str, touched: list[str]) -> list[str]:
+    """`make ci-record-close` commits the run record with the handoff, and the stamp alone. A
+    commit that changes no path, or the stamp together with the run record, is not a step of it."""
+    if not touched:
+        return [f"commit {commit[:12]} changes no path: no step of a close makes such a commit, and its message is read by no search of blobs"]
+    if CLOSE_STAMP in touched and any(p in touched for p in (*CLOSE_RUN_RECORD, CLOSE_HANDOFF)):
+        return [f"commit {commit[:12]} changes `{CLOSE_STAMP}` together with the run record: a close commits the stamp alone"]
+    return []
+
+
+def _residue_commit_reasons(root: Path, parent: str, commit: str, since: str | None = None) -> list[str]:
     """Why one single-parent commit is not a commit of the close: a path outside the four, the
-    handoff changed outside its generated block, the stamp changed beyond its revision line."""
+    handoff changed outside its generated block, the stamp changed beyond its revision line;
+    and, since the attacks of `docs/PRIVACY-CLOSE-ATTACKS.md`, a residue path that is not a
+    regular text file before and after, a run record that is not a JSON object, a second status
+    block or revision line, a revision line that is not a commit id (with `since`, the record's
+    commit: not the content commit under it), an empty commit, the stamp committed with the run
+    record."""
     touched = [p for p in pc._git(root, "diff-tree", "--no-commit-id", "--name-only", "-r", "-z", commit).split("\0") if p]
     short = commit[:12]
     reasons = []
@@ -417,6 +548,11 @@ def _residue_commit_reasons(root: Path, parent: str, commit: str) -> list[str]:
             was, now = _outside(pattern, pc._blob_at(root, parent, path)), _outside(pattern, pc._blob_at(root, commit, path))
             if was is None or now is None or was != now:
                 reasons.append(f"commit {short} changes `{path}` {part}")
+    reasons += _regular_file_reasons(root, parent, commit, touched)
+    reasons += _text_reasons(root, commit, touched)
+    reasons += _single_pattern_reasons(root, parent, commit, touched)
+    reasons += _stamp_value_reasons(root, parent, commit, touched, since)
+    reasons += _shape_reasons(commit, touched)
     return reasons
 
 
@@ -435,6 +571,10 @@ def close_residue(root: Path, record: dict[str, Any], rev: str = "HEAD") -> dict
        generated status block and the stamp only in its revision line. This is asked of each
        commit and not of the two end trees, so a file added by one commit and removed by the
        next is seen: its blob is in the history the record's search did not read.
+    4. each such commit is a step a close makes (`_residue_commit_reasons`): the four paths stay
+       regular UTF-8 text files, the run record one JSON object, the handoff with one status
+       block, the stamp with one revision line naming the content commit under it; no commit
+       is empty and none carries the stamp together with the run record.
 
     `blobs` counts the blobs that entered since (the record files' own apart); under 1 to 3 each
     is a version of one of the four files."""
@@ -457,7 +597,7 @@ def close_residue(root: Path, record: dict[str, Any], rev: str = "HEAD") -> dict
         after += 1
         if ABSENCE in touched or pc.RECEIPT in touched:
             reasons.append(f"commit {sha[:12]} changes a record file after the record's own commit")
-        reasons += _residue_commit_reasons(root, parents[0], sha)
+        reasons += _residue_commit_reasons(root, parents[0], sha, since=commit)
         paths.update(p for p in touched if p in CLOSE_RESIDUE)
     entered = [
         line
@@ -471,6 +611,56 @@ def close_residue(root: Path, record: dict[str, Any], rev: str = "HEAD") -> dict
         "paths": sorted(paths),
         "blobs": pc._count_blobs(root, entered) if entered else 0,
     }
+
+
+def close_clone_reasons(root: Path) -> list[str]:
+    """Why this clone cannot be asked about a closed head at all, whatever the record's standing.
+    Both are local state no push carries, so the answer here would not be another clone's:
+
+    * replace refs or a grafts file make git show a history other than the one the commits
+      record (a merge can be shown as a commit with one parent);
+    * an index entry marked assume-unchanged or skip-worktree hides an edit to a tracked file
+      from `git status`, which is what "no tracked file differs from HEAD" is read from."""
+    reasons = []
+    replaced = [line for line in pc._git(root, "for-each-ref", "--format=%(refname)", "refs/replace/").splitlines() if line]
+    git_dir = Path(pc._git(root, "rev-parse", "--git-common-dir").strip())
+    grafts = (git_dir if git_dir.is_absolute() else root / git_dir) / "info" / "grafts"
+    if replaced or grafts.is_file():
+        reasons.append(
+            f"this clone holds {len(replaced)} replace ref(s)" + (" and a grafts file" if grafts.is_file() else "")
+            + ": git shows it a history that the commits themselves do not record"
+        )
+    hidden = [line for line in pc._git(root, "ls-files", "-v").splitlines() if line[:1].islower() or line[:1] == "S"]
+    if hidden:
+        reasons.append(f"{len(hidden)} tracked file(s) are marked assume-unchanged or skip-worktree: git does not report an edit to them")
+    return reasons
+
+
+def scan_commit_text(root: Path, rev: str = "HEAD") -> list[str]:
+    """A canary-shaped string in a commit's message or in an author or committer field of any
+    commit reachable from `rev`, or in the text of an annotated tag. `pc.scan_canaries` reads
+    blobs; a commit object is not one, and it is pushed with the history all the same. The
+    commit is named; the token is reported by digest."""
+    findings: list[str] = []
+    out = subprocess.run(
+        ["git", "-C", str(root), "log", "--format=%H%x00%an%x00%ae%x00%cn%x00%ce%x00%B%x01", rev], capture_output=True, check=False
+    )
+    if out.returncode != 0:
+        raise GateError(f"git log failed: {out.stderr.decode('utf-8', 'replace').strip()}")
+    for entry in out.stdout.split(b"\x01"):
+        sha, _, rest = entry.strip(b"\n").partition(b"\0")
+        findings.extend(
+            f"canary in the message or identity of commit {sha.decode('ascii', 'replace')[:12]} (token digest {pc._sha256(match.group())[:12]})"
+            for match in pc.CANARY_RE.finditer(rest)
+        )
+    tags = subprocess.run(["git", "-C", str(root), "for-each-ref", "--format=%(refname)%00%(contents)%01", "refs/tags/"], capture_output=True, check=False)
+    for entry in tags.stdout.split(b"\x01"):
+        name, _, rest = entry.strip(b"\n").partition(b"\0")
+        findings.extend(
+            f"canary in the text of tag {name.decode('utf-8', 'replace')} (token digest {pc._sha256(match.group())[:12]})"
+            for match in pc.CANARY_RE.finditer(rest)
+        )
+    return findings
 
 
 def absence_standing(root: Path, record: dict[str, Any], pos: dict[str, Any]) -> tuple[str, list[str], dict[str, Any]]:
@@ -536,6 +726,9 @@ def close_plan(root: Path) -> tuple[int, list[str]]:
     pos = absence_position(root, record)
     standing, reasons, residue = absence_standing(root, record, pos)
     lines = [f"the absence record is of commit {record['commit'][:12]}; no content comparison ran there or here.", *_standing_notes(standing, reasons, residue)]
+    clone = close_clone_reasons(root)
+    if clone:
+        return 1, [*lines, *(f"this clone cannot answer for a closed head: {reason}" for reason in clone), "next: remove that local state, or ask in a fresh clone."]
     if standing == BEHIND:
         return 1, [*lines, f"next: {retake}; then the paper stamp alone, the push, and `make ci-record-close` on the green head."]
     if standing == OF_THIS_TREE:
@@ -653,12 +846,15 @@ def status(  # noqa: PLR0912, PLR0915
         elif not history:
             findings.append(f"{flag}: the reachable blobs were not searched (--no-history); the close residue is searched by this run or by none")
         else:
+            clone = close_clone_reasons(root)
+            findings.extend(f"{flag}: this clone cannot answer for a closed head: {reason}" for reason in clone)
             gate, _ = privacy_gate.run(root, require_history=True)
             findings.extend(f"{flag}: the privacy gate on this tree: {finding}" for finding in gate)
+            findings.extend(f"{flag}: {finding}" for finding in scan_commit_text(root))
             if not gate and not findings:
                 notes.append(
                     f"{flag}: the record is {standing}; this run's privacy gate (history required) and canary search found nothing "
-                    "in this tree and history, the close residue included. No content comparison ran"
+                    "in this tree and history, the close residue and every commit's message and identity included. No content comparison ran"
                 )
     return state, findings, notes
 
@@ -1001,13 +1197,19 @@ def _close_stamp(rev: str, other: str = "kept") -> str:
     return f"\\newcommand{{\\vernierGitRev}}{{{rev}}}\n\\newcommand{{\\vernierBuilt}}{{{other}}}\n"
 
 
+def _close_stamp_here(root: Path, other: str = "kept") -> str:
+    """The stamp `make paper-tables` would write on the scratch head: it names the content commit."""
+    return _close_stamp(content_commit(root, "HEAD")[:12], other)
+
+
 def close_controls() -> dict[str, bool]:  # noqa: PLR0915
     """The close order in one scratch clone that never has a `docs/private/`: nothing private is
     simulated here, only public histories. A record is taken and committed alone; a stamp, a
     run record with the handoff's block, and a second stamp follow, as a close makes them. That
     head must pass `--require-absence-of-close`, fail `--require-absence-of-tree` and fail
     `--require-current`. Then, each from that head and undone after: one more commit, edit or
-    file that no close writes, each of which must be refused with its reason."""
+    file that no close writes, each of which must be refused with its reason. The last
+    group are attacks that passed the rule as first written (docs/PRIVACY-CLOSE-ATTACKS.md)."""
     filled = dict.fromkeys(CONTROL_KEYS, True)
     flag = "--require-absence-of-close"
     said: list[str] = []
@@ -1051,7 +1253,7 @@ def close_controls() -> dict[str, bool]:  # noqa: PLR0915
         out["close_record_of_tree_accepted"] = state == "ABSENCE-RECORDED" and not problems and absence_position(root, record)["of_this_tree"]
 
         # What a close makes: the stamp, the push (not modelled), the run record, the stamp.
-        _close_write(root, {CLOSE_STAMP: _close_stamp("carrier")}, "stamp")
+        _close_write(root, {CLOSE_STAMP: _close_stamp_here(root)}, "stamp")
         _close_write(
             root,
             {
@@ -1061,7 +1263,8 @@ def close_controls() -> dict[str, bool]:  # noqa: PLR0915
             },
             "run record",
         )
-        closed = _close_write(root, {CLOSE_STAMP: _close_stamp("record")}, "stamp")
+        closed = _close_write(root, {CLOSE_STAMP: _close_stamp_here(root)}, "stamp")
+        closed_stamp = (root / CLOSE_STAMP).read_text()
         pos = absence_position(root, record)
         standing, _, residue = absence_standing(root, record, pos)
         state, problems, notes = ask()
@@ -1081,7 +1284,7 @@ def close_controls() -> dict[str, bool]:  # noqa: PLR0915
         out["close_handoff_prose_outside_block_refused"] = refused("outside its ci-runs-status block")
         back(closed)
 
-        _close_write(root, {CLOSE_STAMP: _close_stamp("record", "changed")}, "stamp, and another line of it")
+        _close_write(root, {CLOSE_STAMP: _close_stamp_here(root, "changed")}, "stamp, and another line of it")
         out["close_stamp_beyond_revision_line_refused"] = refused("in more than its revision line")
         back(closed)
 
@@ -1099,7 +1302,7 @@ def close_controls() -> dict[str, bool]:  # noqa: PLR0915
         pc._st_git(root, "checkout", "-q", "-b", "side")
         _close_write(root, {CLOSE_RUN_RECORD[1]: "One run is recorded in this scratch history; a side branch says so differently.\n"}, "side")
         pc._st_git(root, "checkout", "-q", "main")
-        _close_write(root, {CLOSE_STAMP: _close_stamp("main")}, "stamp")
+        _close_write(root, {CLOSE_RUN_RECORD[0]: '{"runs": [{"conclusion": "success"}, {"conclusion": "success"}]}\n'}, "run record on main")
         pc._st_git(root, "merge", "-q", "--no-ff", "-m", "merge side", "side")
         out["close_merge_after_record_refused"] = refused("is a merge")
         back(closed)
@@ -1115,7 +1318,7 @@ def close_controls() -> dict[str, bool]:  # noqa: PLR0915
 
         # The record committed together with the stamp, on top of the commit it names.
         back(of)
-        _close_write(root, {ABSENCE: render(record), CLOSE_STAMP: _close_stamp("together")}, "absence record and stamp")
+        _close_write(root, {ABSENCE: render(record), CLOSE_STAMP: _close_stamp_here(root)}, "absence record and stamp")
         out["close_record_not_carried_alone_refused"] = refused("not a commit of the record alone")
         back(closed)
 
@@ -1126,6 +1329,95 @@ def close_controls() -> dict[str, bool]:  # noqa: PLR0915
         out["close_canary_in_residue_refused"] = (
             absence_standing(root, record, pos)[0] == CLOSE_RESIDUE_ONLY and any("canary in public file" in p for p in problems)
             and not any("found nothing" in n for n in notes)
+        )
+        back(closed)
+
+        # --- what passed the rule as first written. Each is one commit or one piece of local
+        # state on the closed head, built from public text only, and undone after.
+        (root / CLOSE_RUN_RECORD[1]).unlink()
+        os.symlink("INDEX.md", root / CLOSE_RUN_RECORD[1])
+        _close_write(root, {}, "the rendered run record becomes a link")
+        out["close_residue_not_regular_file_refused"] = refused("other than a regular file")
+        back(closed)
+
+        (root / CLOSE_RUN_RECORD[1]).write_bytes(b"A rendered run record with bytes that are not text: \xff\xfe\x00\n")
+        _close_write(root, {}, "run record, not text")
+        out["close_residue_binary_refused"] = refused("not UTF-8 text")
+        back(closed)
+
+        _close_write(root, {CLOSE_RUN_RECORD[0]: "A sentence where the run record's JSON object was.\n"}, "run record, a sentence")
+        out["close_run_record_not_json_refused"] = refused("other than one JSON object")
+        back(closed)
+
+        doubled = _close_handoff("The run record names the pushed head.").replace(
+            CLOSE_STATUS_END, f"{CLOSE_STATUS_END}{CLOSE_STATUS_BEGIN}\nA second block, which the pattern removes with the first.\n{CLOSE_STATUS_END}"
+        )
+        _close_write(root, {CLOSE_HANDOFF: doubled}, "handoff, a second block")
+        out["close_second_status_block_refused"] = _outside(_CLOSE_STATUS_BLOCK, doubled.encode()) == _outside(
+            _CLOSE_STATUS_BLOCK, _close_handoff("The run record names the pushed head.").encode()
+        ) and refused("exactly one ci-runs-status block")
+        back(closed)
+
+        first_line, rest = closed_stamp.split("\n", 1)
+        _close_write(root, {CLOSE_STAMP: f"{first_line}\\newcommand{{\\vernierGitRev}}{{a second line the pattern removes}}\n{rest}"}, "stamp, a second revision line")
+        out["close_second_revision_line_refused"] = refused("exactly one revision line")
+        back(closed)
+
+        _close_write(root, {CLOSE_STAMP: _close_stamp("a sentence typed where the commit id goes")}, "stamp, typed")
+        typed = refused("not a commit id")
+        back(closed)
+        _close_write(root, {CLOSE_STAMP: _close_stamp(of[:12])}, "stamp, of the record's commit")
+        out["close_stamp_not_content_commit_refused"] = typed and refused("does not name the content commit")
+        back(closed)
+
+        _close_write(
+            root,
+            # The same content commit, cut longer, so that the stamp changes and its value is still right.
+            {CLOSE_RUN_RECORD[1]: "One run is recorded in this scratch history, said again.\n", CLOSE_STAMP: _close_stamp(content_commit(root, "HEAD")[:16])},
+            "run record and stamp together",
+        )
+        out["close_stamp_with_run_record_refused"] = refused("a close commits the stamp alone")
+        back(closed)
+
+        pc._st_git(root, "commit", "-q", "--allow-empty", "-m", "a commit that changes no path")
+        out["close_empty_commit_refused"] = refused("changes no path")
+        back(closed)
+
+        pc._st_git(root, "update-index", "--assume-unchanged", "README.md")
+        (root / "README.md").write_text("An edit to a tracked file that git was told not to look at.\n")
+        hidden = not pc._git(root, "status", "--porcelain").strip() and refused("assume-unchanged or skip-worktree")
+        pc._st_git(root, "update-index", "--no-assume-unchanged", "README.md")
+        back(closed)
+        out["close_hidden_index_flag_refused"] = hidden
+
+        # A merge of a side that changes only a residue file, then shown to this clone as a
+        # commit with one parent by a replace ref: the history rule alone sees no merge.
+        pc._st_git(root, "checkout", "-q", "-b", "side")
+        _close_write(root, {CLOSE_RUN_RECORD[1]: "One run is recorded in this scratch history; a side branch says so differently.\n"}, "side")
+        pc._st_git(root, "checkout", "-q", "main")
+        _close_write(root, {CLOSE_RUN_RECORD[0]: '{"runs": [{"conclusion": "success"}, {"conclusion": "success"}]}\n'}, "run record on main")
+        first_parent = pc._git(root, "rev-parse", "HEAD").strip()
+        pc._st_git(root, "merge", "-q", "--no-ff", "-m", "merge side", "side")
+        merge = pc._git(root, "rev-parse", "HEAD").strip()
+        env = {**os.environ, **pc._ST_ENV}
+        flat = subprocess.run(
+            ["git", "-C", str(root), "commit-tree", f"{merge}^{{tree}}", "-p", first_parent, "-m", "the merge, with one parent"],
+            check=True, capture_output=True, text=True, env=env,
+        ).stdout.strip()
+        pc._st_git(root, "replace", merge, flat)
+        hides = close_residue(root, record)["holds"]
+        out["close_replace_ref_refused"] = hides and refused("replace ref")
+        pc._st_git(root, "replace", "-d", merge)
+        back(closed)
+        pc._st_git(root, "branch", "-q", "-D", "side")
+
+        # A canary-shaped token in the message of a commit of the close: no blob holds it.
+        pc._st_git(root, "commit", "-q", "--amend", "-m", f"stamp {pc.new_canary()}")
+        pos = absence_position(root, record)
+        state, problems, notes = ask()
+        out["close_canary_in_commit_message_refused"] = (
+            absence_standing(root, record, pos)[0] == CLOSE_RESIDUE_ONLY and pc.scan_canaries(root, history=True)[0] == []
+            and any("canary in the message or identity of commit" in p for p in problems) and not any("found nothing" in n for n in notes)
         )
     return {name: bool(out.get(name)) for name in CLOSE_CONTROL_KEYS}
 
