@@ -1,0 +1,37 @@
+{
+ "repository": "caiotheodoro/vernier",
+ "retrieved_utc": "2026-12-03T17:27:37Z",
+ "runs": {
+  "46605091535": {
+   "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/artifacts/15466748770",
+   "artifact": {
+    "created_at": "2026-12-01T08:39:29Z",
+    "digest": "sha256:328c908ba8c433ad0ae8fb554dbfa08eb3c283b2325cf2474545a357727f5596",
+    "expired": false,
+    "expires_at": "2027-03-01T08:14:12Z",
+    "id": 15466748770,
+    "name": "ci-provenance-49975583f786cc37014cba2dbd23f56b6fef7875",
+    "size_in_bytes": 7383
+   },
+   "members": {
+    "dinov2-reextraction.json": {
+     "bytes": 5702,
+     "sha256": "87d4448fbd37ee81356d4953d79badd6325cb2edfa1b4fe18802049ebf75dd02"
+    },
+    "h6-predictions-replay.json": {
+     "bytes": 2988,
+     "sha256": "6b17cc9786a35ba7e8564da3965523a18fcd1c7d093d98fd66b29b264eed94b6"
+    },
+    "provenance.json": {
+     "bytes": 10022,
+     "sha256": "e29d8e5aa0340cb8662255b4d2dde438ff30895b4ab2d869c1738f3f34462647"
+    }
+   },
+   "zip_bytes": 7383,
+   "zip_sha256": "328c908ba8c433ad0ae8fb554dbfa08eb3c283b2325cf2474545a357727f5596"
+  }
+ },
+ "schema": "vernier.ci-held-run-artifact-receipt.v1",
+ "what": "what GitHub served for each held run's provenance artifact when it was fetched: the artifact as the API describes it, the SHA-256 of the zip, and the SHA-256 of every file in it. The zip is not kept",
+ "written_by": "python3 scripts/ci_held_owner_packet.py --observe-artifacts"
+}

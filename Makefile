@@ -532,6 +532,19 @@ dinov2-owner-decision:  ## Offline: rewrite docs/DINOV2-OWNER-DECISION.{json,md}
 check-dinov2-owner-decision:  ## Offline: the two files are what `make dinov2-owner-decision` writes now; ends with NOT DECIDED while a run is held. Not a prerequisite of validate: tests/test_dinov2_owner_decision.py holds the same equality inside `make test`.
 	python3 scripts/dinov2_owner_decision.py --check
 
+.PHONY: ci-held-owner-packet check-ci-held-owner-packet ci-held-owner-packet-status ci-held-owner-packet-observe
+ci-held-owner-packet:  ## Offline: rewrite docs/observations/held-run-owner-packet/packet.json and docs/CI-HELD-RUN-OWNER-PACKET.md: whether the held run's evidence is whole (held.json, the run record, the archive, the artifact receipt) and what the unchanged gate does after each disposition (retain, release, withdraw), rehearsed on a scratch copy. Decides nothing and moves no report.
+	python3 scripts/ci_held_owner_packet.py --write
+
+check-ci-held-owner-packet:  ## Offline: the two files are what `make ci-held-owner-packet` writes now, every completeness check holds, the run record still lists the held run and docs/archive/ is at most one wave behind; ends with NOT DECIDED while a run is held. Not a prerequisite of validate: tests/test_ci_held_owner_packet.py holds the same inside `make test`.
+	python3 scripts/ci_held_owner_packet.py --check
+
+ci-held-owner-packet-status:  ## Offline, writes nothing: what moves with every integration and is stored nowhere: the held run's place in docs/CI-RUNS.json, the archived reports that name it, how far docs/archive/ is behind the newest integration and the command that closes it, and which scratch logs the newest wave's reports cite are archived.
+	python3 scripts/ci_held_owner_packet.py --status
+
+ci-held-owner-packet-observe:  ## NETWORK, read-only GETs: fetch each held run's ci-provenance artifact from GitHub and write docs/observations/held-run-owner-packet/artifact-receipt.json (the zip's digest and each file's; the zip is not kept). A download needs GITHUB_TOKEN; it is sent only to api.github.com and never written. Then `make ci-held-owner-packet`.
+	python3 scripts/ci_held_owner_packet.py --observe-artifacts
+
 BRANCH ?= $(shell git rev-parse --abbrev-ref HEAD)
 CONTAINED_IN ?= $(BRANCH)
 ALSO ?=
