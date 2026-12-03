@@ -16,7 +16,7 @@ Task: hand count, ternary (0, 1, 2 hands visible). Target: agreement with human 
 | post hoc: all 153 labels, seeded half split | 76 / 77 | yes, at 17.1% of the calibration half (13/13) | 7.8% (6/77) | 100.0% (6/6) | 0.689 | no | no |
 | post hoc: calibrate on first batch, evaluate on added batch | 93 / 60 | yes, at 15.1% of the calibration half (14/14) | 8.3% (5/60) | 100.0% (5/5) | 0.649 | no | no |
 
-On all 153 labels the H6 rule is not satisfied. The floor is reachable on the calibration half, at a coverage far below the target of 70.0%.
+On all 153 labels the H6 rule is not satisfied. The floor is reachable on the calibration half, at a coverage far below the target of 70.0%. Reachable is the registered rule's word: some prefix, out of every prefix scanned, has a Wilson bound at or above the floor. Section 6 gives that prefix under an exact bound, and how often the scan clears the floor when the accuracy is at the floor.
 
 ## 2. Accuracy with no abstention
 
@@ -64,3 +64,101 @@ The redraws reuse the same 153 frames, so they are not independent replications;
 - The evaluation half is scored by point agreement, as the registered rule does; the Wilson bound on that half is reported beside it and is the smaller number.
 - The frames carry no participant id, so no interval here is cluster-robust.
 - Hand count only. The committed probe does not predict manipulation.
+
+## 6. Audit: leakage, selection, calibration, wording
+
+Added by `docs/DECISIONS.md` D202, after sections 1 to 5 were published. Post hoc, like the rest; it re-reads those sections and tests nothing new.
+
+### 6.1 Leakage
+
+Frame ids shared between the groups the run kept apart:
+
+| groups | frames shared |
+|---|---|
+| fidelity holdout & gold, calibration half | 0 |
+| fidelity holdout & gold, evaluation half | 0 |
+| fidelity holdout & probe training frames | 0 |
+| gold, calibration half & gold, evaluation half | 0 |
+| gold, calibration half & probe training frames | 0 |
+| gold, evaluation half & probe training frames | 0 |
+
+Group sizes: fidelity holdout 150, gold, calibration half 76, gold, evaluation half 77, probe training frames 600. Ids repeated inside a group: 0.
+
+Of the 600 frames in the gold membership, 600 are also in the E10k membership and 0 have a stored vendor label (of 29400 stored). The gold membership is drawn from the same frames as the E10k membership. The probe trains on frames that have a stored vendor label, and no gold frame has one, so a gold frame cannot be drawn as a training frame.
+
+Cosine similarity of the committed DINOv2 features, 303 frames (0 share a preprocessed-input digest). Not compared, because their features are not committed: probe training frames.
+
+| frames | pairs | largest cosine | pairs at or above 0.9 | pairs at or above 0.95 | pairs at or above 0.99 |
+|---|---|---|---|---|---|
+| fidelity holdout | 11175 | 0.873 | 0 | 0 | 0 |
+| fidelity holdout & gold, calibration half | 11400 | 0.894 | 0 | 0 | 0 |
+| fidelity holdout & gold, evaluation half | 11550 | 0.926 | 1 | 0 | 0 |
+| gold, calibration half | 2850 | 0.932 | 2 | 0 | 0 |
+| gold, calibration half & gold, evaluation half | 5852 | 0.891 | 0 | 0 | 0 |
+| gold, evaluation half | 2926 | 0.879 | 0 | 0 | 0 |
+
+The committed probe differs from the library's default logistic regression in `max_iter` = 1000; its regularisation is the default (C = 1). No setting was searched, so there is no selection of a setting on held-out frames to audit.
+
+Not checked:
+
+- Near copies between the 600 training frames and the gold or holdout frames: the training features are not committed (data/dinov2_features_frozen.json holds the scored frames only), and the frames carry no clip, worker or timestamp.
+- Whether two frames come from one video or one person: the evaluation parquets ship no such field (docs/UPSTREAM-FINDINGS.md F9). Feature similarity below a threshold does not rule it out.
+- The backbone's own pretraining data: whether facebook/dinov2-small saw these frames or their sources is not knowable from this repository.
+- The rater's exposure: one person wrote the rubric and labelled every frame (AGENTS.md, published weaknesses). That is not leakage into the probe, which never read a human label.
+
+### 6.2 What scanning every prefix does to the bound
+
+The cascade's rule keeps the longest prefix whose Wilson bound clears the floor, so it reads a bound once per frame. The table gives the probability that it finds the floor reachable when it should not: every answer right with the same probability, at or below the floor, on a calibration set of the size shown. The stated level is 5.0%. No data enters this table.
+
+| calibration frames | true accuracy | any prefix, Wilson (the rule) | any prefix, exact bound | any prefix, exact bound with the looks counted | one look at target coverage, Wilson |
+|---|---|---|---|---|---|
+| 76 | 0.800 | 20.1% | 14.4% | 0.2% | 2.8% |
+| 76 | 0.750 | 7.1% | 4.0% | 0.0% | 0.3% |
+| 76 | 0.700 | 2.6% | 1.1% | 0.0% | 0.0% |
+| 93 | 0.800 | 21.5% | 15.4% | 0.2% | 3.3% |
+| 93 | 0.750 | 7.3% | 4.0% | 0.0% | 0.3% |
+| 93 | 0.700 | 2.7% | 1.1% | 0.0% | 0.0% |
+
+The shortest error-free prefix that clears the floor is 11 frames under the Wilson bound and 14 under the exact binomial bound; a predictor whose accuracy is exactly the floor gets its first 11 answers right with probability 8.6%, which is above the stated level before any second look. Scanning every prefix adds to that. The direction matters for reading H6: the registered rule is easier to pass than its level says, and it was not passed. A single look at target coverage, which is what the hypothesis asks about, stays within the level.
+
+The published curves, read again. "Looks counted" is the exact bound at the level divided by the number of prefixes, which holds at all of them at once.
+
+| frames | n | best prefix | Wilson bound (published) | exact bound | exact bound, looks counted | largest coverage clearing the floor: Wilson | exact | exact, looks counted |
+|---|---|---|---|---|---|---|---|---|
+| all labels, calibration half | 76 | 13/13 | 0.828 | 0.794 | 0.569 | 17.1% | none | none |
+| all labels, evaluation half | 77 | 11/11 | 0.803 | 0.762 | 0.513 | 14.3% | none | none |
+| all labels | 153 | 19/19 | 0.875 | 0.854 | 0.655 | 19.0% | 15.7% | none |
+| first batch | 93 | 14/14 | 0.838 | 0.807 | 0.584 | 15.1% | 15.1% | none |
+| added batch | 60 | 10/10 | 0.787 | 0.741 | 0.492 | none | none | none |
+
+Of 5 curves, 4 have a prefix that clears the floor under the Wilson bound, 2 under the exact bound, and 0 once the looks are counted. Where a row clears under one bound and not under a stricter one, the published "reachable" rests on the bound and on the scan, not on the probe.
+
+The split redraws, drawn again from the same seed: of 1073 redraws where the floor was reachable, 0 answered no evaluation frame at all. The published share below the floor scores such a redraw as below, so this count is how much of that share is empty redraws.
+Among the 1073 that answered at least one, agreement was below the floor in 234 (21.8%); mean agreement was 98.3% on the calibration prefix the rule selected and 87.6% on the evaluation frames it then answered, and the evaluation frames' own Wilson bound cleared the floor in 0. The difference between the two means is what selecting the prefix on the calibration half costs.
+
+The frames the two post-hoc runs of section 1 answered, under both bounds. The exact bound is the one that keeps its level when every answer is right.
+
+| run | frames | answered, correct | Wilson bound | exact bound |
+|---|---|---|---|---|
+| all labels, seeded half split | calibration | 13/13 | 0.828 | 0.794 |
+| all labels, seeded half split | evaluation | 6/6 | 0.689 | 0.607 |
+| first batch calibrates, added batch evaluates | calibration | 14/14 | 0.838 | 0.807 |
+| first batch calibrates, added batch evaluates | evaluation | 5/5 | 0.649 | 0.549 |
+
+### 6.3 The calibration figures
+
+| frames | n | ECE as published | 10 equal-width bins | 20 equal-width bins | 5 equal-mass bins | 10 equal-mass bins | confidence above 0.99 | above 0.999 | AUROC | 95% interval |
+|---|---|---|---|---|---|---|---|---|---|---|
+| all labels | 153 | 0.263 | 0.263 | 0.273 | 0.244 | 0.259 | 82 | 54 | 0.653 | 0.563 to 0.742 |
+
+The AUROC interval is an iid percentile bootstrap over frames (a lower bound on width), B = 2000, seed 777. One half is no information; the nearer an interval's lower end is to it, the less this many frames can say about whether the confidence orders the answers at all. The calibration error barely moves with the binning because most frames sit in the top bin whatever the bins are: the probe is overconfident, and that is a statement about its probabilities, not about its ordering.
+
+The cascade's rule and every curve here read the confidence only through the order it puts the frames in. A recalibration that keeps that order (Platt or isotonic scaling of the maximum probability) changes the calibration error and changes no threshold prefix, coverage or agreement. Temperature scaling of three-class probabilities can reorder frames and was not run.
+
+### 6.4 Wording
+
+Sentences this document's generator used to write, and why each was changed (`docs/DECISIONS.md` D202). The figures under them did not change.
+
+| | section | was | why it was changed |
+|---|---|---|---|
+| W3 | 1 | "The floor is reachable on the calibration half, at a coverage far below the target" | Reachable is the registered rule's word for a Wilson bound that clears at some prefix out of every prefix scanned. Stated without that, it reads as a floor the probe holds at low coverage. |

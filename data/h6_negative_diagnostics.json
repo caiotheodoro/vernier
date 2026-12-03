@@ -3177,6 +3177,260 @@
     },
     "caveat": "The redraws reuse the same 93 frames, so they are not independent replications; they say how much the verdict depended on the split, not how a new gold set would behave."
   },
+  "audit": {
+    "decision": "D202",
+    "status": "post_hoc",
+    "what": "An audit of the sections above for selection, calibration and wording. It adds no test of the hypothesis and changes no figure above. The leakage audit covers all 153 labels and is in data/h6_all_labels_posthoc.json.",
+    "selection": {
+      "model": "Every answer right with one probability, independently of its rank. A real confidence ordering is not that; the table says what the rule's scan does to its stated level in the simplest case, not what it did to this probe.",
+      "rule_false_clear": [
+        {
+          "n_calibration": 46,
+          "nominal_level": 0.05,
+          "k_at_target_coverage": 33,
+          "shortest_error_free_prefix_that_clears": {
+            "wilson": 11,
+            "exact": 14,
+            "exact_bonferroni": 31
+          },
+          "errors_allowed_at_target_coverage": {
+            "wilson": 2,
+            "exact": 2,
+            "exact_bonferroni": 0
+          },
+          "by_true_accuracy": [
+            {
+              "true_accuracy": 0.8,
+              "p_reachable_any_prefix_wilson": 0.1618546907,
+              "p_reachable_any_prefix_exact": 0.1080213957,
+              "p_reachable_any_prefix_exact_bonferroni": 0.001649649117,
+              "p_clears_at_target_coverage_only_wilson": 0.02677911893
+            },
+            {
+              "true_accuracy": 0.75,
+              "p_reachable_any_prefix_wilson": 0.06522571406,
+              "p_reachable_any_prefix_exact": 0.03474332045,
+              "p_reachable_any_prefix_exact_bonferroni": 0.0001923904689,
+              "p_clears_at_target_coverage_only_wilson": 0.005323978563
+            },
+            {
+              "true_accuracy": 0.7,
+              "p_reachable_any_prefix_wilson": 0.02587080434,
+              "p_reachable_any_prefix_exact": 0.0106627463,
+              "p_reachable_any_prefix_exact_bonferroni": 1.992232875e-05,
+              "p_clears_at_target_coverage_only_wilson": 0.0008668179489
+            }
+          ]
+        }
+      ],
+      "curves": {
+        "calibration_gold": {
+          "n": 46,
+          "published_best_prefix": {
+            "k": 5,
+            "n_correct": 5,
+            "wilson_lower_bound": 0.6488834992,
+            "exact_lower_bound": 0.5492802717,
+            "exact_lower_bound_counting_n_looks": 0.2554126685
+          },
+          "prefixes_clearing_floor": {
+            "wilson": {
+              "n_prefixes": 0,
+              "largest_coverage": null
+            },
+            "exact": {
+              "n_prefixes": 0,
+              "largest_coverage": null
+            },
+            "exact_counting_n_looks": {
+              "n_prefixes": 0,
+              "largest_coverage": null
+            }
+          },
+          "at_target_coverage": {
+            "k": 33,
+            "n_correct": 23,
+            "wilson_lower_bound": 0.5546616683,
+            "exact_lower_bound": 0.5404443168
+          }
+        },
+        "eval_gold": {
+          "n": 47,
+          "published_best_prefix": {
+            "k": 11,
+            "n_correct": 11,
+            "wilson_lower_bound": 0.8025949527,
+            "exact_lower_bound": 0.7615958096,
+            "exact_lower_bound_counting_n_looks": 0.5366802948
+          },
+          "prefixes_clearing_floor": {
+            "wilson": {
+              "n_prefixes": 1,
+              "largest_coverage": 0.2340425532
+            },
+            "exact": {
+              "n_prefixes": 0,
+              "largest_coverage": null
+            },
+            "exact_counting_n_looks": {
+              "n_prefixes": 0,
+              "largest_coverage": null
+            }
+          },
+          "at_target_coverage": {
+            "k": 33,
+            "n_correct": 26,
+            "wilson_lower_bound": 0.6514370904,
+            "exact_lower_bound": 0.6382357338
+          }
+        },
+        "all_gold_at_run_time": {
+          "n": 93,
+          "published_best_prefix": {
+            "k": 14,
+            "n_correct": 14,
+            "wilson_lower_bound": 0.8380451698,
+            "exact_lower_bound": 0.8073638243,
+            "exact_lower_bound_counting_n_looks": 0.5840679306
+          },
+          "prefixes_clearing_floor": {
+            "wilson": {
+              "n_prefixes": 4,
+              "largest_coverage": 0.1505376344
+            },
+            "exact": {
+              "n_prefixes": 1,
+              "largest_coverage": 0.1505376344
+            },
+            "exact_counting_n_looks": {
+              "n_prefixes": 0,
+              "largest_coverage": null
+            }
+          },
+          "at_target_coverage": {
+            "k": 66,
+            "n_correct": 50,
+            "wilson_lower_bound": 0.6617881818,
+            "exact_lower_bound": 0.6553740543
+          }
+        },
+        "teacher_holdout": {
+          "n": 150,
+          "published_best_prefix": {
+            "k": 23,
+            "n_correct": 23,
+            "wilson_lower_bound": 0.8947486382,
+            "exact_lower_bound": 0.8778766111,
+            "exact_lower_bound_counting_n_looks": 0.7060261957
+          },
+          "prefixes_clearing_floor": {
+            "wilson": {
+              "n_prefixes": 32,
+              "largest_coverage": 0.3333333333
+            },
+            "exact": {
+              "n_prefixes": 24,
+              "largest_coverage": 0.3333333333
+            },
+            "exact_counting_n_looks": {
+              "n_prefixes": 0,
+              "largest_coverage": null
+            }
+          },
+          "at_target_coverage": {
+            "k": 105,
+            "n_correct": 78,
+            "wilson_lower_bound": 0.6672180371,
+            "exact_lower_bound": 0.6632461946
+          }
+        }
+      },
+      "resplit_optimism": {
+        "n_resplits": 2000,
+        "seed": 777,
+        "n_floor_reachable_on_calibration": 240,
+        "n_reachable_with_no_evaluation_frame_answered": 0,
+        "n_reachable_with_an_evaluation_frame_answered": 240,
+        "n_evaluation_agreement_below_floor_given_an_answer": 166,
+        "share_evaluation_agreement_below_floor_given_an_answer": 0.6916666667,
+        "n_evaluation_wilson_bound_clears_floor": 0,
+        "mean_agreement_on_selected_calibration_prefix": 0.9944743285,
+        "mean_agreement_on_answered_evaluation_frames": 0.7501865896
+      }
+    },
+    "calibration": {
+      "all_gold_at_run_time": {
+        "n": 93,
+        "expected_calibration_error_by_binning": {
+          "equal_width_10": 0.2690324566,
+          "equal_width_20": 0.2819618402,
+          "equal_mass_5": 0.2680905133,
+          "equal_mass_10": 0.268090584
+        },
+        "confidence_saturation": {
+          "n_above_0_9": 77,
+          "n_above_0_99": 49,
+          "n_above_0_999": 32,
+          "n_frames_sharing_a_confidence_value": 0
+        },
+        "auroc_interval": {
+          "method": "iid percentile bootstrap over frames (a lower bound on width)",
+          "B": 2000,
+          "n_draws_with_both_outcomes": 2000,
+          "seed": 777,
+          "point": 0.6603174603,
+          "lo": 0.5398428732,
+          "hi": 0.7669920393,
+          "n_draws_at_or_below_one_half": 15
+        },
+        "recalibration": "The cascade's rule and every curve here read the confidence only through the order it puts the frames in. A recalibration that keeps that order (Platt or isotonic scaling of the maximum probability) changes the calibration error and changes no threshold prefix, coverage or agreement. Temperature scaling of three-class probabilities can reorder frames and was not run."
+      },
+      "teacher_holdout": {
+        "n": 150,
+        "expected_calibration_error_by_binning": {
+          "equal_width_10": 0.2192086184,
+          "equal_width_20": 0.2401453341,
+          "equal_mass_5": 0.2132698511,
+          "equal_mass_10": 0.2223950582
+        },
+        "confidence_saturation": {
+          "n_above_0_9": 107,
+          "n_above_0_99": 67,
+          "n_above_0_999": 48,
+          "n_frames_sharing_a_confidence_value": 0
+        },
+        "auroc_interval": {
+          "method": "iid percentile bootstrap over frames (a lower bound on width)",
+          "B": 2000,
+          "n_draws_with_both_outcomes": 2000,
+          "seed": 777,
+          "point": 0.6730769231,
+          "lo": 0.5870012255,
+          "hi": 0.7543988153,
+          "n_draws_at_or_below_one_half": 0
+        },
+        "recalibration": "The cascade's rule and every curve here read the confidence only through the order it puts the frames in. A recalibration that keeps that order (Platt or isotonic scaling of the maximum probability) changes the calibration error and changes no threshold prefix, coverage or agreement. Temperature scaling of three-class probabilities can reorder frames and was not run."
+      }
+    },
+    "wording": [
+      {
+        "id": "W1",
+        "document": "docs/H6-NEGATIVE-DIAGNOSTICS.md",
+        "section": "1",
+        "was": "A positive value in the floor-minus-bound column means the floor was not reached at any coverage.",
+        "issue": "The column is the largest Wilson bound over every prefix of a curve, on rows the cascade never calibrated on, chosen after the labels were read. A negative value read as the floor being reached is a selected maximum taken for a bound.",
+        "now": "A negative value does not mean the reverse"
+      },
+      {
+        "id": "W2",
+        "document": "docs/H6-NEGATIVE-DIAGNOSTICS.md",
+        "section": "4",
+        "was": "answered frames are enough to clear the floor.",
+        "issue": "True of the Wilson bound only, which is above its level when every answer is right. The exact binomial bound needs a longer error-free prefix.",
+        "now": "answered frames are enough to clear the floor under the Wilson bound the rule uses"
+      }
+    ]
+  },
   "not_measured": [
     "Whether the pinned DINOv3 backbone, a larger backbone, more than 600 training labels or a non-linear head would do better: none was run.",
     "The manipulation task: the committed probe predicts hand count only.",

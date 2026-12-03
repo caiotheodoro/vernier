@@ -45,6 +45,8 @@ from h6_a8_audit import (  # noqa: E402
     reproduce_stored_split,
 )
 
+import h6_posthoc_audit as audit  # noqa: E402
+
 from vernier.distil.cascade import AbstentionCascade, _wilson_lower_bound  # noqa: E402
 from vernier.labels.store import HumanLabelStore  # noqa: E402
 from vernier.models import HumanLabel  # noqa: E402
@@ -517,6 +519,36 @@ def build(
             floor=floor,
             target_coverage=target_coverage,
         ),
+        # docs/DECISIONS.md D202: the figures above, audited. Counts and probabilities only.
+        "audit": {
+            "decision": audit.DECISION,
+            "status": "post_hoc",
+            "what": (
+                "An audit of the sections above for selection, calibration and wording. It "
+                "adds no test of the hypothesis and changes no figure above. The leakage "
+                "audit covers all 153 labels and is in data/h6_all_labels_posthoc.json."
+            ),
+            "selection": audit.selection(
+                {
+                    "calibration_gold": cal_rows,
+                    "eval_gold": eval_rows,
+                    "all_gold_at_run_time": all_gold_rows,
+                    "teacher_holdout": holdout_rows,
+                },
+                calibration_sizes=(len(cal_rows),),
+                resplit_rows=all_gold_rows,
+                resplit_n_calibration=len(cal_rows),
+                n_resplits=_N_RESPLITS,
+                floor=floor,
+                target_coverage=target_coverage,
+                confidence_level=_CONFIDENCE_LEVEL,
+            ),
+            "calibration": {
+                "all_gold_at_run_time": audit.calibration(all_gold_rows),
+                "teacher_holdout": audit.calibration(holdout_rows),
+            },
+            "wording": audit.wording(str(DOC_PATH)),
+        },
         "not_measured": [
             "Whether the pinned DINOv3 backbone, a larger backbone, more than 600 training "
             "labels or a non-linear head would do better: none was run.",
@@ -557,6 +589,7 @@ def render_markdown(d: dict[str, Any]) -> str:
     bs_g = d["bootstrap"]["all_gold_at_run_time_vs_human"]
     bs_t = d["bootstrap"]["teacher_holdout_vs_teacher"]
     rs = d["resplit_sensitivity"]
+    sel = d["audit"]["selection"]
     inp = d["inputs"]
     boundary = [b for b in d["sample_size_boundary"] if "n_calibration" in b]
     min_k = next(
@@ -597,7 +630,10 @@ def render_markdown(d: dict[str, Any]) -> str:
         "point on that curve: the prefix with the highest Wilson lower bound. The cascade "
         "calibrates on the calibration half only; the other rows were not available to it and "
         "are shown to say how far the calibration half is from typical. A positive value in "
-        "the floor-minus-bound column means the floor was not reached at any coverage."
+        "the floor-minus-bound column means no prefix's Wilson bound reached the floor. A "
+        "negative value does not mean the reverse: it is the largest of as many bounds as the "
+        "row has frames, picked after the labels were read, on rows the cascade never "
+        "calibrated on. Section 8 gives each row under an exact bound and with the looks counted."
     )
     add("")
     add(
@@ -694,7 +730,10 @@ def render_markdown(d: dict[str, Any]) -> str:
     add("")
     cal_t = rc["calibration_gold"]["at_target_coverage"]
     add(
-        f"With no error at all, {min_k} answered frames are enough to clear the floor. On the "
+        f"With no error at all, {min_k} answered frames are enough to clear the floor under the "
+        f"Wilson bound the rule uses; the exact binomial bound needs "
+        f"{sel['rule_false_clear'][0]['shortest_error_free_prefix_that_clears']['exact']} "
+        f"(section 8). On the "
         f"calibration half the probe had {cal_t['k'] - cal_t['n_correct']} errors in its "
         f"{cal_t['k']} most confident frames. A larger gold set lowers the required accuracy "
         "towards the floor; it does not lower it below the floor."
@@ -776,6 +815,37 @@ def render_markdown(d: dict[str, Any]) -> str:
         f"(class {bs_g['probe_minus_constant']['constant_class']}), as in `docs/RED-TEAM.md` A8."
     )
     add("")
+    add("## 8. Audit: what scanning every prefix does to the bound")
+    add("")
+    add(
+        f"Added by `docs/DECISIONS.md` {d['audit']['decision']}, after sections 1 to 7 were "
+        "published. Post hoc, like the rest; it re-reads those sections and tests nothing new."
+    )
+    add("")
+    lines.extend(
+        audit.render_selection(
+            sel,
+            {
+                "calibration_gold": "calibration half (human)",
+                "eval_gold": "evaluation half (human)",
+                "all_gold_at_run_time": "both halves (human)",
+                "teacher_holdout": "fidelity holdout (teacher)",
+            },
+            floor=d["inputs"]["target_floor"],
+        )
+    )
+    add("## 9. Audit: the calibration figures")
+    add("")
+    lines.extend(
+        audit.render_calibration(
+            d["audit"]["calibration"],
+            {"all_gold_at_run_time": "human gold, both halves", "teacher_holdout": "fidelity holdout"},
+            {k: v["expected_calibration_error"] for k, v in d["confidence"].items()},
+        )
+    )
+    add("## 10. Audit: wording")
+    add("")
+    lines.extend(audit.render_wording(d["audit"]["wording"]))
     add("## What this does and does not support")
     add("")
     add(
