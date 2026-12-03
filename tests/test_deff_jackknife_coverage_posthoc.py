@@ -203,7 +203,7 @@ def test_summary_is_derived_from_the_cells() -> None:
         assert normal[key] == d171[key], key
 
 
-# D186: the paper printed the lowest worker coverage over all populations beside the words "a
+# D191: the paper printed the lowest worker coverage over all populations beside the words "a
 # heavy-tailed model with the same design effect". That minimum is the heavy-tailed family's at
 # the H2 threshold, not at the observed design effect. Each figure is now printed from the
 # population its words name, and these tests hold the pairing.
