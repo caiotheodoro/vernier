@@ -130,3 +130,46 @@ def test_the_ratio_of_the_two_cluster_size_measures_is_described_as_the_table_pr
     assert len(ratios) == 4, ratios
     assert any(r > 2 for r in ratios) and any(r < 2 for r in ratios), ratios
     assert all(abs(r - 2) <= 0.25 for r in ratios), ratios
+
+
+def _item(prose: str, opening: str) -> str:
+    start = prose.index(opening)
+    ends = [i for i in (prose.find("\\item", start + 1), prose.find("\\end{itemize}", start)) if i != -1]
+    return prose[start : min(ends)]
+
+
+def _section(prose: str, label: str) -> str:
+    start = prose.index(f"\\label{{{label}}}")
+    end = prose.find("\\section{", start)
+    return prose[start : end if end != -1 else len(prose)]
+
+
+def test_the_limitations_repeat_what_the_post_hoc_checks_of_sections_4_to_6_concede() -> None:
+    """L29 (the eleventh-wave verifier's N3): the section says every limitation is collected in
+    it, and had no item for three concessions made where their results are. The item repeats
+    each one only while the section it points at still makes it."""
+    prose = _prose()
+    assert "Every limitation of this audit is collected here once" in prose
+    item = _item(_section(prose, "sec:limitations"), "\\item \\textbf{Three post hoc checks")
+    for ref in ("sec:errdir", "sec:prevalence", "sec:cluster"):
+        assert f"\\S\\ref{{{ref}}}" in item, ref
+    assert not re.search(r"\d", item), "the item types no number; the sections print them from macros"
+    errdir, prevalence, cluster = (_section(prose, s) for s in ("sec:errdir", "sec:prevalence", "sec:cluster"))
+    # one-sided, the side taken afterwards, no family registered
+    assert "are one-sided" in item and "The tests are also one-sided, a side taken after the counts were known and not registered" in errdir
+    assert "no family was registered" in item and "No family was registered" in errdir
+    # weak reassurance, and what the check could have seen
+    assert "weak reassurance" in item and "is weak reassurance" in prevalence
+    assert "could have separated only differences of the sizes printed there" in item
+    assert "the smallest difference a cell's test could have separated" in prevalence
+    # the jackknife intervals: below their level, and on one side
+    assert "less often than their nominal level" in item and "Those intervals do not hold their level in simulation" in cluster
+    assert "miss mostly on one side" in item and "The misses are on one side." in cluster
+
+
+def test_the_deviations_table_names_the_two_post_hoc_additions_it_left_out() -> None:
+    """L30: the row of what was added outside the registration."""
+    prose = _prose()
+    row = prose[prose.index("Exploratory \\& post hoc &") : prose.index("added outside the frozen registration")]
+    assert "the jackknife intervals for the design effects (\\S\\ref{sec:cluster}) and their simulated coverage" in row
+    assert "the comparison of the gold frames with the unlabelled ones on the model's answer (\\S\\ref{sec:prevalence})" in row

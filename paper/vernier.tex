@@ -906,6 +906,14 @@ together:
       planned matched three-corpus downstream transfer probe was blocked by institutional email
       requirements for EPIC-KITCHENS-100 and absent downstream labels in the evaluation release.
       Whether hand visibility predicts downstream training value remains untested.
+\item \textbf{Three post hoc checks are weaker than a pass may read.} The judge-error-dependence
+      tests (\S\ref{sec:errdir}) are one-sided, the side was taken after the counts were known,
+      no family was registered, and their verdict changes with the family and with the side. The
+      comparison of the gold frames with the unlabelled ones on the model's answer
+      (\S\ref{sec:prevalence}) could have separated only differences of the sizes printed there,
+      so its failure to reject is weak reassurance that the gold frames are a random draw. The
+      jackknife intervals on the design effects (\S\ref{sec:cluster}) contain the truth less
+      often than their nominal level in simulation and miss mostly on one side.
 \end{itemize}
 
 \section{Recommendations, ethics, and reproducibility}
@@ -1076,7 +1084,8 @@ $\geq 2$; H2 fails under either reading. \\
 Exploratory \& post hoc & The comparative prevalence margin (\S\ref{sec:prevalence}), the vendor
 9{,}800-frame PPI++ arm, exact unequal-cluster ANOVA ICCs, factory-level clustering, and
 evaluation cluster-sensitivity bounds and the jackknife intervals for the design effects
-(\S\ref{sec:cluster}), the vendor-label agreement and
+(\S\ref{sec:cluster}) and their simulated coverage, the comparison of the gold frames with the
+unlabelled ones on the model's answer (\S\ref{sec:prevalence}), the vendor-label agreement and
 domain error rates, the paired test of net over-calling (Appendix~\ref{app:netbias}) and its
 reading under the rater's review labels (\S\ref{sec:errdir}), the
 simulated coverage of the gold-corrected intervals (Appendix~\ref{app:coverage}), and the
