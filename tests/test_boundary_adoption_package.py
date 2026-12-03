@@ -1,0 +1,217 @@
+"""The owner's package on D186's candidates (D195): the record is of this tree, its counts add up, the gates it
+builds are the committed candidates appended and nothing else, and nothing is adopted."""
+
+from __future__ import annotations
+
+import ast
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(_ROOT / "scripts"))
+
+import boundary_adoption_package as package  # noqa: E402
+import boundary_survivor_prototypes as proto  # noqa: E402
+import check_registered_boundaries as gate  # noqa: E402
+import fuzz_registered_boundaries as fuzz  # noqa: E402
+import registered_boundary_adoption_attacks as attacks  # noqa: E402
+
+
+def _sha(rel: str) -> str:
+    return hashlib.sha256((_ROOT / rel).read_bytes()).hexdigest()
+
+
+@pytest.fixture(scope="module")
+def report() -> dict[str, Any]:
+    if not (_ROOT / package.REPORT_JSON).is_file():
+        pytest.skip(f"{package.REPORT_JSON} is not committed yet; `make registered-boundary-adoption` writes it")
+    loaded: dict[str, Any] = json.loads((_ROOT / package.REPORT_JSON).read_text())
+    return loaded
+
+
+@pytest.fixture(scope="module")
+def declared() -> dict[str, dict[str, dict[str, int]]]:
+    return package.declarations(package.standing(_ROOT, gate.tracked_files(_ROOT)))
+
+
+def test_the_record_is_of_this_gate_these_candidates_these_reports_and_these_lists(report: dict[str, Any]) -> None:
+    hint = "run `make registered-boundary-adoption`"
+    assert report["gate_sha256"] == _sha(package.GATE), hint
+    assert report["fuzzer_sha256"] == _sha("scripts/fuzz_registered_boundaries.py"), hint
+    assert report["fuzz_report_sha256"] == _sha(fuzz.REPORT_JSON), hint
+    assert report["prototypes_sha256"] == _sha(proto.SELF), hint
+    assert report["survivors_report_sha256"] == _sha(proto.REPORT_JSON), hint
+    assert report["attacks"]["lists_sha256"] == _sha(package.ATTACKS), hint
+    assert (_ROOT / package.REPORT_JSON).read_text() == package.render_json(report)
+    assert (_ROOT / package.REPORT_MD).read_text() == package.render_md(report)
+
+
+def test_nothing_is_adopted_and_the_gate_and_the_candidates_know_none_of_this(report: dict[str, Any]) -> None:
+    assert report["adopted"] == "nothing"
+    for rel in (package.GATE, "scripts/fuzz_registered_boundaries.py", proto.SELF):
+        source = (_ROOT / rel).read_text()
+        assert "boundary_adoption_package" not in source and "adoption_attacks" not in source and "rule 25" not in source
+    assert "ADOPTED_25" not in (_ROOT / package.GATE).read_text()
+    tracked = [*gate.tracked_files(_ROOT), package.REPORT_JSON, package.REPORT_MD]
+    assert package.REPORT_MD not in gate.prose_files(tracked) and package.REPORT_JSON not in gate.prose_files(tracked)
+    makefile = (_ROOT / "Makefile").read_text()
+    assert "registered-boundary-adoption:" in makefile and "check-registered-boundary-adoption:" in makefile
+    validate = next(line for line in makefile.splitlines() if line.startswith("validate:"))
+    assert "registered-boundary-adoption" not in validate
+
+
+def test_the_record_holds_no_boolean(report: dict[str, Any]) -> None:
+    def walk(obj: Any) -> list[bool]:
+        if isinstance(obj, bool):
+            return [obj]
+        if isinstance(obj, dict):
+            return [b for v in obj.values() for b in walk(v)]
+        return [b for v in obj for b in walk(v)] if isinstance(obj, list) else []
+    assert walk(report) == []  # rule 19 asks every boolean of a record under docs/ to be listed; this record states no verdict
+
+
+def test_the_standing_counts_are_the_survivors_reports_and_the_declarations_cover_them(report: dict[str, Any], declared: dict[str, dict[str, dict[str, int]]]) -> None:
+    prior = json.loads((_ROOT / proto.REPORT_JSON).read_text())
+    for name in proto.CANDIDATES:
+        assert report["standing"]["by_candidate"][name]["findings"] == prior["candidates"][name]["standing_findings"]
+        assert report["standing"]["by_candidate"][name]["files"] == prior["candidates"][name]["standing_files"]
+        assert sum(n for counts in declared.get(name, {}).values() for n in counts.values()) == prior["candidates"][name]["standing_findings"]
+    assert not declared.get("read-data-path-closed") and not declared.get("read-mixed-narrowed")
+    sites = report["standing"]["declared_sites"]
+    assert len(sites) == sum(report["standing"]["by_candidate"][c]["findings"] for c in package.DECLARED_PAIR)
+    for site in sites:
+        assert site["lines"], site
+        lines = (_ROOT / site["source"]).read_text().splitlines()
+        assert any(site["call"].split("(")[0] in lines[n - 1] for n in site["lines"])
+    for name in proto.PROSE_CANDIDATES:
+        assert sum(report["standing"]["pins"][name].values()) == report["standing"]["by_candidate"][name]["findings"]
+
+
+def test_each_option_is_the_gate_with_the_committed_candidates_appended(declared: dict[str, dict[str, dict[str, int]]]) -> None:
+    original = (_ROOT / package.GATE).read_text()
+    then = {n.name: ast.dump(n) for n in ast.parse((_ROOT / proto.SELF).read_text()).body if isinstance(n, ast.FunctionDef)}
+    for option, adopted in package.OPTIONS.items():
+        source = package.patched_source(_ROOT, adopted, declared)
+        marker = f"# --- {package.RULE}: generated by"
+        head, block = source.split(marker)
+        assert original.startswith(head.rstrip("\n")) and source.endswith(original[original.index('if __name__ == "__main__":'):])
+        tree = ast.parse(source)
+        bound = {t.id: ast.literal_eval(n.value) for n in tree.body if isinstance(n, (ast.Assign, ast.AnnAssign)) and n.value is not None
+                 for t in ((n.target,) if isinstance(n, ast.AnnAssign) else n.targets) if isinstance(t, ast.Name) and t.id in ("ADOPTED_25", "DECLARED_25")}
+        assert bound["ADOPTED_25"] == adopted, option
+        assert bound["DECLARED_25"] == {name: declared[name] for name in adopted if declared.get(name)}, option
+        # every candidate function in the block is the committed one, with `gate.` taken off and nothing else changed
+        now = {n.name: n for n in ast.parse(marker + block).body if isinstance(n, ast.FunctionDef)}
+        for name, rule in (*proto.PROSE_CANDIDATES.items(), *proto.READ_CANDIDATES.items()):
+            committed = ast.parse((_ROOT / proto.SELF).read_text())
+            wanted = next(n for n in committed.body if isinstance(n, ast.FunctionDef) and n.name == rule.__name__)
+            assert ast.unparse(now[rule.__name__]) == ast.unparse(wanted).replace("gate.", ""), name
+            assert rule.__name__ in then
+
+
+def test_the_appended_rule_on_small_trees(tmp_path: Path, declared: dict[str, dict[str, dict[str, int]]]) -> None:
+    """The rule's own bookkeeping, on two files: a declared call stands, a second one does not, a removed one is a stale entry."""
+    call = "`getattr(row, field)`: an attribute whose name the gate cannot compute; it may be any method, a listing among them"
+    table = {"read-getattr-normal": {"scripts/emit_card.py": {call: 1}}}
+    module = package.load_patched(_ROOT, package.patched_source(_ROOT, ("read-getattr-normal", "read-data-path-closed"), table))
+    (tmp_path / "scripts").mkdir()
+    source = tmp_path / "scripts" / "emit_card.py"
+    tracked = ["scripts/emit_card.py"]
+    source.write_text("def f(row, field):\n    return getattr(row, field)\n")
+    assert module.check_adopted_25(tmp_path, tracked) == []
+    source.write_text("def f(row, field):\n    return getattr(row, field)\ndef g(row, field):\n    return getattr(row, field)\n")
+    found = module.check_adopted_25(tmp_path, tracked)
+    assert len(found) == 1 and "[rule 25: read-getattr-normal] " in found[0]
+    source.write_text("def f(row, field):\n    return row.name\n")
+    found = module.check_adopted_25(tmp_path, tracked)
+    assert len(found) == 1 and "[rule 25: read-getattr-normal, stale] " in found[0]
+    source.write_text('def f(row, field):\n    return getattr(row, field)\n_F = _ROOT / "data" / input()\n')
+    found = module.check_adopted_25(tmp_path, tracked)
+    assert len(found) == 1 and "[rule 25: read-data-path-closed] " in found[0]
+    assert package._TAG.search(found[0])
+
+
+def test_the_options_counts_add_up(report: dict[str, Any]) -> None:
+    committed = json.loads((_ROOT / fuzz.REPORT_JSON).read_text())
+    prior = json.loads((_ROOT / proto.REPORT_JSON).read_text())
+    migration = report["migration"]
+    assert migration["mutants_the_gates_own_rules_decide_differently"] == []
+    n_attacks = len(attacks.READ_ATTACKS) + len(attacks.READ_REWRITES) + len(attacks.DECLARATION_ATTACKS)
+    third = sum(prior["families"][f]["n"] for f in ("prose-heldout-3", "prose-neutral-3", "read-heldout-3", "read-benign-3"))
+    assert migration["n_mutants_run"] == len(committed["mutants"]) + third + n_attacks
+    assert set(report["options"]) == set(package.OPTIONS)
+    for option, entry in report["options"].items():
+        after = entry["fuzz_report_after"]
+        assert entry["candidates"] == list(package.OPTIONS[option])
+        assert after["n_survivors_no_gate"] + after["no_gate_survivors_closed"] == committed["n_survivors_no_gate"]
+        assert sum(after["no_gate_survivors_closed_by_family"].values()) == after["no_gate_survivors_closed"]
+        assert after["n_refused"] == committed["n_refused"] + after["no_gate_survivors_closed"] + after["survivors_held_by_check_reproduction_also_refused"]
+        assert after["n_controls_refused"] == len(after["controls_refused"])
+        for family, row in entry["third_lists"].items():
+            assert row["n"] == prior["families"][family]["n"]
+            assert row["refused_by_the_gate_today"] == prior["families"][family]["refused_by_the_gate"]
+            assert row["refused_with_the_option"] >= row["refused_by_the_gate_today"]
+    # where the candidates decide inside the gate as the survivors report says they do beside it, the two reports agree
+    if not migration["mutants_a_candidate_decides_differently_from_the_survivors_report"]:
+        both = report["options"]["A+B"]
+        assert both["fuzz_report_after"]["no_gate_survivors_closed"] == sum(
+            prior["families"][f]["refused_by_any"] for f in ("read-heldout", "read-heldout-2"))
+        assert both["third_lists"]["read-benign-3"]["refused_with_the_option"] == sum(
+            any(c.startswith("read") for c in m["refused_by"]) for m in prior["mutants"] if m["family"] == "read-benign-3")
+
+
+def test_the_attack_lists_were_committed_alone_before_the_package_and_every_line_has_its_outcome(report: dict[str, Any]) -> None:
+    outcomes = report["attack_outcomes"]
+    assert [r["what"].split(": ", 1)[1] for r in outcomes["adoption-read-attack"]] == [w for w, _, _ in attacks.READ_ATTACKS]
+    assert [r["expected"] for r in outcomes["adoption-read-attack"]] == [e for _, e, _ in attacks.READ_ATTACKS]
+    assert [r["what"].split(": ", 1)[1] for r in outcomes["adoption-read-rewrite"]] == [w for w, _, _ in attacks.READ_REWRITES]
+    assert [r["what"].split(": ", 1)[1] for r in outcomes["adoption-declaration-attack"]] == [w for w, *_ in attacks.DECLARATION_ATTACKS]
+    for rows in outcomes.values():
+        for row in rows:
+            assert row["outcome"] in ("refused", "passed")
+            assert row["expectation"] == ("not stated" if row["expected"] == "unknown" else "met" if row["expected"] == row["outcome"] else "wrong")
+    commit = package.ATTACKS_COMMIT
+    if subprocess.run(["git", "-C", str(_ROOT), "cat-file", "-e", f"{commit}^{{commit}}"], capture_output=True, check=False).returncode != 0:
+        pytest.skip("the lists' commit is not in this clone's history (a shallow or squashed clone)")
+
+    def git(*args: str) -> str:
+        return subprocess.run(["git", "-C", str(_ROOT), *args], capture_output=True, text=True, check=True).stdout
+
+    assert git("show", "--name-status", "--format=", commit).split() == ["A", package.ATTACKS]
+    assert git("ls-tree", "-r", "--name-only", commit, "--", package.SELF, package.REPORT_JSON).split() == []
+    at_commit = subprocess.run(["git", "-C", str(_ROOT), "show", f"{commit}:{package.ATTACKS}"], capture_output=True, check=True).stdout
+    assert at_commit == (_ROOT / package.ATTACKS).read_bytes(), "an attack list is not edited after a run; a new list is a new file"
+
+
+def test_every_rollback_returns_the_tree_and_every_migration_trips_the_digest_test(report: dict[str, Any]) -> None:
+    roll = report["rollback"]
+    assert roll["before"]["gate"]["exit"] == 0 and roll["before"]["digest_test"] == "passes"
+    for option, entry in roll["options"].items():
+        assert entry["patched_gate_sha256"] != report["gate_sha256"], option
+        assert entry["migrated"]["exit"] == 0 and entry["migrated"]["findings"] == 0, option
+        assert entry["digest_test_while_migrated"] == "fails", option
+        after = entry["after_revert"]
+        assert after == {"tree_is_the_tree_before": "yes", "gate_sha256_is_the_original": "yes", "work_tree_clean": "yes",
+                         "gate": {"exit": 0, "findings": 0, "by_candidate": {}}, "digest_test": "passes"}, option
+        needs = sum(report["standing"]["by_candidate"][c]["findings"] for c in package.OPTIONS[option])
+        if needs:
+            assert entry["without_its_declarations"]["exit"] == 1 and entry["without_its_declarations"]["findings"] == needs, option
+        else:
+            assert entry["without_its_declarations"] == "has none", option
+        leak = entry.get("a_leak_left_in_across_the_rollback")
+        if leak is not None:
+            assert leak["gate_with_the_rule"] == 1 and leak["gate_after_the_rollback"] == 0, option
+
+
+def test_the_pin_history_ends_at_a_head_whose_pins_are_counted(report: dict[str, Any]) -> None:
+    heads = report["pin_history"]["heads"]
+    assert [(h["wave"], h["commit"]) for h in heads] == list(package.INTEGRATED_HEADS)
+    for name in proto.PROSE_CANDIDATES:
+        for before, after in zip(heads, heads[1:], strict=False):
+            assert after[name]["pins"] == before[name]["pins"] + after[name]["added_since_the_head_before"] - after[name]["removed_since_the_head_before"]
