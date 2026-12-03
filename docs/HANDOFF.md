@@ -338,6 +338,11 @@ None of this describes the tree it sits in; `docs/archive/README.md` has the obj
   check-privacy-receipt CLOSE=1`, which passes only when the tree is the record's apart from
   the run record, the handoff's status block and the stamp's revision line, commit by commit
   with no merge, and its own gate and canary search over the tree and history find nothing.
+  The rule was then attacked in scratch repositories of public sentences (`make
+  privacy-close-attacks`, `docs/PRIVACY-CLOSE-ATTACKS.md`): what passed the rule as first
+  written and is now refused, what still passes and is published as a limit, and the order
+  step by step are in that report, not typed here. It is evidence about the rule and none
+  about the private text; the choice among A to D stays the owner's.
   `FRESH=1` is unchanged and still fails there. `make privacy-close-plan` says where the
   record stands and the next step. On a worker branch, and at the tenth integrated head, the
   standing is `behind`; the integration retakes the record at that step. Whether to keep this
