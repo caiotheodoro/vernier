@@ -3,10 +3,10 @@
   "preflight": null,
   "runbook_rehearsal": {
     "generated_by": "scripts/history_waiver_owner.py rehearse-runbook",
-    "observed_at": "2026-12-02T07:13:19Z",
-    "head_commit": "6ec89633b5f19a5b2da1545a07b8692a58abafe5",
+    "observed_at": "2026-12-03T12:37:53Z",
+    "head_commit": "0f6c89563973d459f107349b2d4bd6585ec4d353",
     "worktree_clean": true,
-    "removal_inputs_sha256": "ff29f1bbf2609378ba665c4c2ef2dbdde80c6f522d0852233e39e56cc4ce4dc3",
+    "removal_inputs_sha256": "b34dcbfd134efdb51f5d0499bceb7abe06e3f7460752200390502d1a3d2ca1ae",
     "runbook_sha256": "1239221336cbd0765c2e77ae780f0393db8c7baff4c3c8b6d39c9784825a1054",
     "commands": {
       "1": [
@@ -41,7 +41,7 @@
     },
     "python": "3.11.18",
     "git": "2.56.0",
-    "scratch_remote_refs": 84,
+    "scratch_remote_refs": 138,
     "refs_reaching_the_blob_on_the_scratch_remote": [
       "hillclimb/w1/vernier-artifact-release"
     ],
