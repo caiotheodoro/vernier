@@ -272,10 +272,10 @@ def _followup(commit: str, entry: str) -> dict[str, Any]:
 def test_a_rehearsal_whose_number_was_the_next_free_one_at_its_commit_is_a_retake(repo: Path) -> None:
     head = _git(repo, "rev-parse", "HEAD")
     record = _followup(head, "D003")
-    assert rc.account(repo, rc.followup_claims(record), {})["overall"] == "fresh"
+    assert rc.account(repo, rc.followup_claims(repo, record), {})["overall"] == "fresh"
     (repo / "docs/DECISIONS.md").write_text(_decisions(1, 2, 3))
     moved = _commit(repo, "D003")
-    result = rc.account(repo, rc.followup_claims(record), {rc.FOLLOWUP: ["it appended D003, and the next free entry is now D004"]})
+    result = rc.account(repo, rc.followup_claims(repo, record), {rc.FOLLOWUP: ["it appended D003, and the next free entry is now D004"]})
     item = result["records"][rc.FOLLOWUP]["stale"][0]
     assert (result["overall"], item["verdict"], item["recorded"], item["now"]) == ("retake", "retake", "D003", "D004")
     assert [c["commit"] for c in item["moved_by"]] == [moved]
@@ -285,13 +285,59 @@ def test_a_rehearsal_whose_number_was_not_the_next_free_one_at_its_commit_is_a_d
     head = _git(repo, "rev-parse", "HEAD")
     (repo / "docs/DECISIONS.md").write_text(_decisions(1, 2, 3))
     _commit(repo, "D003")
-    result = rc.account(repo, rc.followup_claims(_followup(head, "D007")), {rc.FOLLOWUP: ["it appended D007"]})
+    result = rc.account(repo, rc.followup_claims(repo, _followup(head, "D007")), {rc.FOLLOWUP: ["it appended D007"]})
     item = result["records"][rc.FOLLOWUP]["stale"][0]
     assert (result["overall"], item["verdict"], item["at_record_commit"]) == ("defect", "not-true-at-its-commit", "D003")
 
 
-def test_a_record_with_no_rehearsal_makes_no_claim() -> None:
-    assert rc.followup_claims({"removal_rehearsal": None}) == []
+def test_a_record_with_no_rehearsal_makes_no_claim(tmp_path: Path) -> None:
+    assert rc.followup_claims(tmp_path, {"removal_rehearsal": None}) == []
+
+
+def test_a_line_added_above_a_passage_the_removal_edits_is_said_to_move_positions_only(tmp_path: Path) -> None:
+    """The rehearsal's digest is over a patch with hunk headers. An insertion above a passage the
+    removal edits moves it, and the slow rehearsal is asked for again, though the removal would
+    write the same lines. The gate's rule is not changed here (D149, D156: equality); the account
+    says which kind of move it was, so the owner does not look for a changed edit that is not there."""
+    import secret_scan
+
+    if not secret_scan.HISTORY_WAIVERS:
+        pytest.skip("the waiver is removed: there is no removal edit to build")
+    _git(tmp_path, "init", "-q", "-b", "main")
+    for rel in (*rc.REMOVAL_PATHS, "docs/DECISIONS.md"):
+        (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / rel).write_text((_ROOT / rel).read_text())
+    head = _commit(tmp_path, "the files the removal edits")
+    digest = rc._patch_digest(tmp_path, None)
+    assert digest is not None and digest == rc._patch_digest(tmp_path, head)
+    entry = rc.next_decision((tmp_path / "docs/DECISIONS.md").read_bytes())
+    record = {"removal_rehearsal": {**_followup(head, entry)["removal_rehearsal"], "removal_inputs_sha256": digest}}
+    assert rc.account(tmp_path, rc.followup_claims(tmp_path, record, with_patch=True), {})["overall"] == "fresh"
+
+    handoff = tmp_path / "docs/HANDOFF.md"
+    handoff.write_text("a line above everything\n" + handoff.read_text())
+    moved = _commit(tmp_path, "one line added at the top of the handoff")
+    result = rc.account(tmp_path, rc.followup_claims(tmp_path, record, with_patch=True), {rc.FOLLOWUP: ["the removal edit changed since it was rehearsed"]})
+    (item,) = result["records"][rc.FOLLOWUP]["stale"]
+    assert (result["overall"], item["verdict"], result["records"][rc.FOLLOWUP]["unclassified"]) == ("retake", "retake", [])
+    assert item["note"].startswith("positions only") and [c["commit"] for c in item["moved_by"]] == [moved]
+    assert any("positions only" in line for line in rc.lines(result))
+
+    # a digest the record's commit never gave is a defect, not a move
+    forged = {"removal_rehearsal": {**record["removal_rehearsal"], "removal_inputs_sha256": "0" * 64}}
+    (item,) = rc.account(tmp_path, rc.followup_claims(tmp_path, forged, with_patch=True), {})["records"][rc.FOLLOWUP]["stale"]
+    assert item["verdict"] == "not-true-at-its-commit"
+
+
+def test_the_patch_built_here_is_the_patch_the_rehearsal_digests() -> None:
+    import history_waiver_followup as hwf
+    import secret_scan
+
+    if not secret_scan.HISTORY_WAIVERS:
+        pytest.skip("the waiver is removed: there is no removal edit to build")
+    assert rc._patch_digest(_ROOT, None) == hwf.removal_inputs_digest(_ROOT)
+    edited = {Path(p).as_posix() for p in __import__("history_waiver_cleanup").removal_edits(lambda p: (_ROOT / p).read_text())}
+    assert edited == set(rc.REMOVAL_PATHS)
 
 
 # --- what is printed, and the exit code ----------------------------------------------------------

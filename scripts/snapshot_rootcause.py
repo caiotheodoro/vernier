@@ -43,6 +43,7 @@ are unchanged still describes what the hosts serve.
 from __future__ import annotations
 
 import argparse
+import difflib
 import hashlib
 import json
 import re
@@ -61,6 +62,8 @@ import snapshot_freshness as sf  # noqa: E402
 
 FOLLOWUP = "docs/HISTORY-WAIVER-FOLLOWUP.json"
 DECISIONS = "docs/DECISIONS.md"
+# The files `scripts/history_waiver_cleanup.py apply-removal` edits besides the decision log.
+REMOVAL_PATHS = ("docs/HANDOFF.md", "docs/PRIVACY-CI.md", "scripts/secret_scan.py")
 RETAKES = {
     sf.AVAILABILITY: "`make availability` [network, HEAD pushed, clean work tree]",
     sf.PLAN: "`make space-stats`, `make space`, `make hf-plan` [network, HEAD pushed, clean work tree]",
@@ -106,6 +109,10 @@ class Claim:
     differs_from: str | None = None
     paths: tuple[str, ...] = ()
     mark: str = ""  # words of the gate's error for this value, where it does not quote the path
+    # Set where the value is built from several files: (root, commit or None for the work tree)
+    # gives it. `note`, where set, says of a stale value what kind of change moved it.
+    value_at: Callable[[Path, str | None], str | None] | None = None
+    note: Callable[[Path, str], str | None] | None = None
 
     def marks(self) -> list[str]:
         if self.mark:
@@ -130,6 +137,8 @@ def _value(read: Reader, data: bytes | None) -> str | None:
 
 def _at(root: Path, rev: str | None, claim: Claim) -> str | None:
     """The claim's value at a commit, or in the work tree where `rev` is None."""
+    if claim.value_at is not None:
+        return claim.value_at(root, rev)
     if claim.differs_from is not None:
         code, out = _git(root, "diff", "--name-only", claim.differs_from, *([rev] if rev else []), "--", *claim.paths)
         return json.dumps(sorted(out.decode().splitlines())) if code == 0 else None
@@ -174,6 +183,8 @@ def classify(root: Path, claim: Claim) -> dict[str, Any]:
     else:
         out["moved_by"] = _commits_since(root, claim.commit, *(claim.paths or (claim.path,)))
         out["verdict"] = "retake" if out["moved_by"] else "unexplained"
+        if claim.note is not None and (note := claim.note(root, claim.commit)):
+            out["note"] = note
     return out
 
 
@@ -227,14 +238,67 @@ def plan_claims(
     return claims
 
 
-def followup_claims(record: dict[str, Any]) -> list[Claim]:
+def removal_patch(root: Path, rev: str | None) -> str | None:
+    """The patch `apply-removal` would make of the files at a commit, or of the work tree."""
+    import history_waiver_cleanup as hwc
+
+    def read(path: Path) -> str:
+        if rev is None:
+            return (root / path).read_text()
+        code, data = _git(root, "show", f"{rev}:{Path(path).as_posix()}")
+        if code != 0:
+            raise FileNotFoundError(path)
+        return data.decode()
+
+    try:
+        edits = hwc.removal_edits(read)
+    except (OSError, ValueError, RuntimeError, SystemExit):
+        return None
+    out: list[str] = []
+    for path, (old, new) in sorted(edits.items()):
+        out.append(f"diff --git a/{path} b/{path}\n")
+        out.extend(difflib.unified_diff(old.splitlines(keepends=True), new.splitlines(keepends=True), f"a/{path}", f"b/{path}"))
+    return "".join(out)
+
+
+def _patch_digest(root: Path, rev: str | None) -> str | None:
+    patch = removal_patch(root, rev)
+    return None if patch is None else sha256(patch.encode())
+
+
+def _without_positions(patch: str | None) -> list[str] | None:
+    return None if patch is None else [line for line in patch.splitlines() if not line.startswith("@@ ")]
+
+
+def patch_note(root: Path, commit: str) -> str | None:
+    """The rehearsal's digest is over the patch with its hunk headers, so it moves when a line
+    is added above a passage the removal edits and the edit itself is the same."""
+    then, now = _without_positions(removal_patch(root, commit)), _without_positions(removal_patch(root, None))
+    if then is None or now is None:
+        return None
+    if then == now:
+        return "positions only: the removal's hunks hold the same lines as at the record's commit, at other line numbers"
+    return "the lines the removal edits, or their context, changed"
+
+
+def followup_claims(root: Path, record: dict[str, Any], with_patch: bool = False) -> list[Claim]:
     import history_waiver_followup as hwf
 
     rehearsal = record.get("removal_rehearsal")
     appended = hwf.rehearsed_entry(rehearsal) if rehearsal else None
     if not rehearsal or not appended:
         return []
-    return [Claim(FOLLOWUP, rehearsal["head_commit"], "the entry the rehearsed removal appended", DECISIONS, appended[0], read=next_decision, mark="it appended")]
+    commit = rehearsal["head_commit"]
+    claims = [Claim(FOLLOWUP, commit, "the entry the rehearsed removal appended", DECISIONS, appended[0], read=next_decision, mark="it appended")]
+    if with_patch:
+        paths = REMOVAL_PATHS
+        claims.append(
+            Claim(
+                FOLLOWUP, commit, "the removal edit as rehearsed", " ".join(paths), rehearsal["removal_inputs_sha256"],
+                paths=paths, mark="the removal edit changed since", value_at=_patch_digest, note=patch_note,
+            )  # fmt: skip
+        )
+    return claims
 
 
 def copied_sources() -> dict[str, dict[str, str]]:
@@ -278,6 +342,7 @@ def build(root: Path = _ROOT) -> dict[str, Any]:
     """The account of the three committed records of `root`, which is this repository."""
     import hf_publish
     import history_waiver_followup as hwf
+    import secret_scan
 
     snap = json.loads((root / sf.AVAILABILITY).read_text())
     plan = json.loads((root / sf.PLAN).read_text())
@@ -289,9 +354,15 @@ def build(root: Path = _ROOT) -> dict[str, Any]:
     gate_errors = {
         sf.AVAILABILITY: sf.availability_errors(root, snap),
         sf.PLAN: sf.plan_errors(root, plan, staged),
-        FOLLOWUP: hwf.rehearsed_entry_problems(root, rehearsal) if rehearsal else [],
+        FOLLOWUP: [],
     }
-    claims = availability_claims(root, snap) + plan_claims(root, plan, staged, copied_sources()) + followup_claims(followup)
+    waived = bool(secret_scan.HISTORY_WAIVERS)  # once the waiver is removed the record is history
+    if rehearsal and waived:
+        if rehearsal["removal_inputs_sha256"] != hwf.removal_inputs_digest(root):
+            gate_errors[FOLLOWUP].append("removal rehearsal: the removal edit changed since it was rehearsed")
+        gate_errors[FOLLOWUP] += hwf.rehearsed_entry_problems(root, rehearsal)
+    claims = availability_claims(root, snap) + plan_claims(root, plan, staged, copied_sources())
+    claims += followup_claims(root, followup, with_patch=True) if waived else []
     result = account(root, claims, gate_errors)
     code, head = _git(root, "rev-parse", "HEAD")
     result["head"] = head.decode().strip() if code == 0 else None
@@ -315,6 +386,8 @@ def lines(result: dict[str, Any]) -> list[str]:
             # git lists the newest first; the commit that made the record stale is the oldest
             for commit in moved[-SHOWN:][::-1]:
                 out.append(f"    touched since by {commit['commit'][:12]} {commit['subject'][:100]}")
+            if item.get("note"):
+                out.append(f"    {item['note']}")
             if len(moved) > SHOWN:
                 out.append(f"    and by {len(moved) - SHOWN} later commit(s); `--json` lists them")
         for error in record["unclassified"]:
