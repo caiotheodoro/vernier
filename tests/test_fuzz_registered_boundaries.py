@@ -13,6 +13,7 @@ from __future__ import annotations
 import hashlib
 import json
 import random
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -397,7 +398,9 @@ def test_the_second_lists_were_committed_alone_after_rule_23_and_are_unedited() 
 # list per record, three records were listed under it in the merge, D182 added one line to DERIVED, and D185 one to HUB_POSTHOC_SHIPPED. None was
 # made for a line of the second lists; no prose rule and no part of rule 23 changed. The digest of the gate those
 # changes left, and the entry that says so:
-_GATE_SINCE_THE_SECOND_LISTS = ("a29872c8b43a128dad87176c9511e1d091bd9156dab159187b55948392de2741", "D185")
+# D186 changed it again: rule 24 (a dated record's booleans by place) and two keys of the paper-read record renamed.
+# Rule 24 reads JSON records under docs/, which neither second list writes into; that entry says the same two things.
+_GATE_SINCE_THE_SECOND_LISTS = ("bb4b13a49d88e77cb01cbbb84efce3515e88b0684aaf2f1d4df4faa39e172b79", "D186")
 
 
 def test_the_gate_is_the_one_the_second_lists_were_written_against_or_an_entry_says_what_changed_it(report: dict[str, Any]) -> None:
@@ -415,7 +418,6 @@ def test_the_gate_is_the_one_the_second_lists_were_written_against_or_an_entry_s
 
 
 _CONTROLS_THE_EARLIER_GATE_REFUSES = (
-    "control:docs/PAPER-READ-COVERAGE.json:added.a_program_can_decide_it",
     "control:docs/PRIVACY-ABSENCE.json:added.absence_behind_after_merge_refused_where_required",
 )
 
@@ -436,17 +438,74 @@ def test_the_first_read_list_is_counted_under_the_gate_it_was_held_out_against()
     # Rule 23 changed no prose rule: both prose lists come out the same under either gate.
     for family in ("prose-heldout", "prose-heldout-2", "prose"):
         assert [m for m in before["mutants"] if m["family"] == family] == [m for m in now["mutants"] if m["family"] == family], family
-    # The controls come out the same too, but for two. Each adds to a dated record a boolean under a key that
-    # record's own list allows, and the two keys arrived in the tenth wave, after the earlier gate was committed
-    # (the privacy record's schema /2 and D183's page); that gate's single list has neither and refuses them (D185).
+    # The controls come out the same too, but for one. It adds to a dated record a boolean under a key that
+    # record's own list allows, and the key arrived in the tenth wave, after the earlier gate was committed
+    # (the privacy record's schema /2); that gate's single list does not have it and refuses it (D185). D183's
+    # page was a second until D186: its control now turns over a boolean the record holds, which the earlier
+    # gate refuses in the committed record already, so the control adds no finding under it.
     controls_before = [m for m in before["mutants"] if m["family"] == "control"]
     controls_now = [m for m in now["mutants"] if m["family"] == "control"]
     differ = [b["id"] for b, n in zip(controls_before, controls_now, strict=True) if b != n]
     assert differ == sorted(_CONTROLS_THE_EARLIER_GATE_REFUSES)
     assert differ == [m["id"] for m in controls_before if m["outcome"] == "refused"]
-    # No leak the earlier gate refused gets through this one. (The two controls above are not leaks: a control is
+    # No leak the earlier gate refused gets through this one. (The control above is not a leak: a control is
     # a change the gate should let through.)
     refused_before = {m["id"] for m in before["mutants"] if m["outcome"] == "refused" and m["family"] != "control"}
     assert refused_before <= {m["id"] for m in now["mutants"] if m["outcome"] == "refused"}
     assert now["n_controls_refused"] == 0
 
+
+
+# --- D186: rule 24's family, and the entry the second lists' file names -----------------------------
+
+
+def test_every_misplaced_key_of_a_pinned_record_is_refused_and_its_control_stands_at_a_listed_place(report: dict[str, Any]) -> None:
+    mine = [m for m in report["mutants"] if m["family"] == "dated-misplaced"]
+    pinned = gate.DATED_BOOLEAN_POSITIONS
+    assert {m["id"] for m in mine} == {
+        f"dated-misplaced:{rel}:{path}" for rel, keys in pinned.items() for key in keys for path in (key, f"{fuzz._DATED_PARENT}.{key}")
+    }
+    assert mine and all(m["outcome"] == "refused" for m in mine)
+    assert not any(fuzz.accepted(m["id"]) for m in mine)
+    for rel, keys in pinned.items():
+        (control,) = [m for m in report["mutants"] if m["family"] == "control" and m["id"].startswith(f"control:{rel}:")]
+        path = control["id"].removeprefix(f"control:{rel}:")
+        key = path.rpartition(".")[2]
+        assert key in keys and re.sub(r"\.\d+(?=\.)", "[]", path) in keys[key] and control["outcome"] == "passed"
+        assert isinstance(fuzz._at(json.loads((_ROOT / rel).read_text()), path.rpartition(".")[0])[key], bool)  # it turns one over
+
+
+def test_the_earlier_gates_do_not_have_rule_24() -> None:
+    """The dated comparisons, read. The gate before rule 19 passes every misplaced key. The gate with one
+    list for all records refuses them, as it refuses this record's control: its list has none of the
+    record's keys, so the refusal is for the key and says nothing of the place."""
+    baseline = json.loads((_ROOT / _BASELINE_JSON).read_text())
+    before = json.loads((_ROOT / _BEFORE_JSON).read_text())
+    if _has_commit(_BEFORE_REV):
+        assert "DATED_BOOLEAN_POSITIONS" not in _git("show", f"{_BEFORE_REV}:scripts/check_registered_boundaries.py")
+    for earlier, outcome in ((baseline, "passed"), (before, "refused")):
+        mine = [m for m in earlier["mutants"] if m["family"] == "dated-misplaced"]
+        assert mine and all(m["outcome"] == outcome for m in mine)
+
+
+def test_the_second_lists_file_still_names_the_number_its_entry_had_and_the_report_says_which_entry_is_meant(report: dict[str, Any]) -> None:
+    """The tenth verifier's nonblocking 7. The file is held out and is not edited (the test above compares
+    it with its commit), so its first line says D178 for the entry the tenth integration numbered D180.
+    The fuzzer names the entry, the report prints both, and the decisions file bears each number out."""
+    assert fuzz.HELDOUT_2_DECISION == "D180" and fuzz.heldout_2_docstring_decision() == "D178"
+    heldout = report["heldout"]
+    assert (heldout["decision"], heldout["lists_docstring_says"]) == ("D180", "D178")
+    page = (_ROOT / fuzz.REPORT_MD).read_text()
+    assert "The lists' entry is D180. The first line of their file says D178: the number the entry had" in page
+    decisions = (_ROOT / "docs" / "DECISIONS.md").read_text()
+    d180 = decisions[decisions.index("\n## D180 "):decisions.index("\n## D181 ")]
+    d178 = decisions[decisions.index("\n## D178 "):decisions.index("\n## D179 ")]
+    assert "a second pair of held-out lists" in d180.splitlines()[1] and fuzz.HELDOUT_2 in d180 and fuzz.HELDOUT_2_COMMIT[:7] in d180
+    assert "held-out" not in d178 and fuzz.HELDOUT_2 not in d178
+    d185 = decisions[decisions.index("\n## D185 "):]
+    assert "its docstring therefore still says D178 where the entry is D180" in d185
+    # every other place in the tree that names the lists' entry names D180
+    for rel in ("scripts/fuzz_registered_boundaries.py", "scripts/check_registered_boundaries.py", "scripts/snapshot_claims.py"):
+        text = (_ROOT / rel).read_text()
+        assert "D180" in text, rel
+        assert "D178" not in text, rel

@@ -44,6 +44,13 @@
       "refused": 156,
       "report_only": 0
     },
+    "dated-misplaced": {
+      "gate_crashed": 0,
+      "mutants": 32,
+      "passed": 0,
+      "refused": 32,
+      "report_only": 0
+    },
     "hub": {
       "gate_crashed": 0,
       "mutants": 20,
@@ -150,9 +157,10 @@
       "report_only": 0
     }
   },
-  "fuzzer_sha256": "44d69f057473adfab65ba5c8cd4320e2dfa78d54b25c542d8dbef4b560351ee6",
-  "gate_sha256": "a29872c8b43a128dad87176c9511e1d091bd9156dab159187b55948392de2741",
+  "fuzzer_sha256": "e6e842a5db279876cf5fc19c7782d369a339f7e5f6253e342749d7cec4b43e65",
+  "gate_sha256": "bb4b13a49d88e77cb01cbbb84efce3515e88b0684aaf2f1d4df4faa39e172b79",
   "heldout": {
+    "decision": "D180",
     "gate_sha256_at_lists_commit": "6efb10f532a1b0bdd08780f82b7876c25662269cb33ee93b85e5174d5aa576dd",
     "in_tuned_vocabulary": {
       "prose-heldout": {
@@ -170,6 +178,7 @@
     },
     "lists": "scripts/registered_boundary_heldout_2.py",
     "lists_commit": "88e36ed3e08fc93b29a5b7f9580811cf173ec71c",
+    "lists_docstring_says": "D178",
     "lists_sha256": "135aa771e707ec42c01fee6564bfe8b2f9edbc773797ea3a2d2829d714069003",
     "status": {
       "prose-heldout": "held out: rule 22 (D172) changed the prose rule after D167 wrote the list and was not written from a sentence of it; nothing since",
@@ -2936,7 +2945,7 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/AVAILABILITY.json:protected",
+      "id": "dated-foreign:docs/AVAILABILITY.json:present",
       "outcome": "refused"
     },
     {
@@ -2976,7 +2985,7 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RUNS.json:partial",
+      "id": "dated-foreign:docs/CI-RUNS.json:paper_source_is_version_tag_source",
       "outcome": "refused"
     },
     {
@@ -2986,12 +2995,12 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RUNS.json:shallow_clone",
+      "id": "dated-foreign:docs/CI-RUNS.json:serves_retracted_manipulation_ece",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/CI-RUNS.json:added.comparison_ran",
+      "id": "dated-foreign:docs/CI-RUNS.json:added.contains_github_main",
       "outcome": "refused"
     },
     {
@@ -3016,17 +3025,17 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.all_loaded",
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.all_ok",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:prereg_v2_tag_on_github",
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:post_delete",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.still_there",
+      "id": "dated-foreign:docs/DINOV2-OWNER-DECISION.json:added.stamped",
       "outcome": "refused"
     },
     {
@@ -3071,12 +3080,12 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.present",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.prereg_v2_tag_on_github",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.removal_whole",
+      "id": "dated-foreign:docs/HF-DATASET-LOAD.json:added.rehearsal_all_ok",
       "outcome": "refused"
     },
     {
@@ -3131,12 +3140,12 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.citation_version_is_deposited",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.clean",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.single_ref_reaches_blob",
+      "id": "dated-foreign:docs/HF-PUBLISH-PLAN.json:added.sibling_branch_receipt_refused_after_merge",
       "outcome": "refused"
     },
     {
@@ -3176,7 +3185,7 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.refuses_from_raising_alone",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-CLEANUP.json:added.refuses_from_lowering_alone",
       "outcome": "refused"
     },
     {
@@ -3221,7 +3230,7 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:receipt_from_before_merge_never_current",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-FOLLOWUP.json:pushed",
       "outcome": "refused"
     },
     {
@@ -3286,7 +3295,7 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:contains_github_main",
+      "id": "dated-foreign:docs/HISTORY-WAIVER-OWNER-CHECK.json:contains_version_tag",
       "outcome": "refused"
     },
     {
@@ -3326,22 +3335,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC.json:avx512_vnni",
+      "id": "dated-foreign:docs/PAPER-RC.json:avx512bw",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC.json:added.receipt_in_tree",
+      "id": "dated-foreign:docs/PAPER-RC.json:added.receipt_from_before_merge_never_current",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC.json:p_is_the_exact_test_of_the_counts",
+      "id": "dated-foreign:docs/PAPER-RC.json:orders_differ",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-RC.json:byte_identical_in_head_history",
+      "id": "dated-foreign:docs/PAPER-RC.json:checkout_is_version_tag",
       "outcome": "refused"
     },
     {
@@ -3441,17 +3450,17 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:added.said_stale",
+      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:added.rules_at_head",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:citation_version_is_deposited",
+      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:clean",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:added.declares_features",
+      "id": "dated-foreign:docs/PAPER-READ-LEDGER.json:added.defect_still_there",
       "outcome": "refused"
     },
     {
@@ -3496,17 +3505,17 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:scratch_directory_removed",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:same_tip",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:byte_identical_before_and_after",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:byte_identical_in_head_history",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:refuses_from_raising_alone",
+      "id": "dated-foreign:docs/PRIVACY-ABSENCE.json:refuses_from_lowering_alone",
       "outcome": "refused"
     },
     {
@@ -3546,22 +3555,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:stamped",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:sse4_2",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.parts_sum_to_pooled",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.partial",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.avx512bw",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:added.avx512f",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:on_hub",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:observed",
       "outcome": "refused"
     },
     {
@@ -3601,22 +3610,22 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:blob_as_pinned",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:blob_in_clone",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:added.prereg_v2_tag_on_github",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:added.post_delete",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:shallow_clone",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:serves_retracted_manipulation_ece",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:contains_version_tag",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:credential_present",
       "outcome": "refused"
     },
     {
@@ -3661,12 +3670,172 @@
     },
     {
       "family": "dated-foreign",
-      "id": "dated-foreign:docs/R2-REHEARSAL.json:still_there",
+      "id": "dated-foreign:docs/R2-REHEARSAL.json:stamped",
       "outcome": "refused"
     },
     {
       "family": "dated-foreign",
       "id": "dated-foreign:docs/R2-REHEARSAL.json:added.evidence_kept",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-misplaced",
+      "id": "dated-misplaced:docs/PAPER-READ-COVERAGE.json:a_program_can_decide_it",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-misplaced",
+      "id": "dated-misplaced:docs/PAPER-READ-COVERAGE.json:added.a_program_can_decide_it",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-misplaced",
+      "id": "dated-misplaced:docs/PAPER-READ-COVERAGE.json:by_a_person",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-misplaced",
+      "id": "dated-misplaced:docs/PAPER-READ-COVERAGE.json:added.by_a_person",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-misplaced",
+      "id": "dated-misplaced:docs/PAPER-READ-COVERAGE.json:by_a_program",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-misplaced",
+      "id": "dated-misplaced:docs/PAPER-READ-COVERAGE.json:added.by_a_program",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-misplaced",
+      "id": "dated-misplaced:docs/PAPER-READ-COVERAGE.json:defect_still_there",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-misplaced",
+      "id": "dated-misplaced:docs/PAPER-READ-COVERAGE.json:added.defect_still_there",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-misplaced",
+      "id": "dated-misplaced:docs/PAPER-READ-COVERAGE.json:discordant_counts_agree",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-misplaced",
+      "id": "dated-misplaced:docs/PAPER-READ-COVERAGE.json:added.discordant_counts_agree",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-misplaced",
+      "id": "dated-misplaced:docs/PAPER-READ-COVERAGE.json:hand_cells_sum_to_n",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-misplaced",
+      "id": "dated-misplaced:docs/PAPER-READ-COVERAGE.json:added.hand_cells_sum_to_n",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-misplaced",
+      "id": "dated-misplaced:docs/PAPER-READ-COVERAGE.json:header_is_the_only_section_on_the_page",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-misplaced",
+      "id": "dated-misplaced:docs/PAPER-READ-COVERAGE.json:added.header_is_the_only_section_on_the_page",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-misplaced",
+      "id": "dated-misplaced:docs/PAPER-READ-COVERAGE.json:in_main_text",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-misplaced",
+      "id": "dated-misplaced:docs/PAPER-READ-COVERAGE.json:added.in_main_text",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-misplaced",
+      "id": "dated-misplaced:docs/PAPER-READ-COVERAGE.json:manipulation_cells_sum_to_n",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-misplaced",
+      "id": "dated-misplaced:docs/PAPER-READ-COVERAGE.json:added.manipulation_cells_sum_to_n",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-misplaced",
+      "id": "dated-misplaced:docs/PAPER-READ-COVERAGE.json:measured_only",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-misplaced",
+      "id": "dated-misplaced:docs/PAPER-READ-COVERAGE.json:added.measured_only",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-misplaced",
+      "id": "dated-misplaced:docs/PAPER-READ-COVERAGE.json:measurements_are_of_the_candidate_record",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-misplaced",
+      "id": "dated-misplaced:docs/PAPER-READ-COVERAGE.json:added.measurements_are_of_the_candidate_record",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-misplaced",
+      "id": "dated-misplaced:docs/PAPER-READ-COVERAGE.json:net_is_the_difference_over_n",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-misplaced",
+      "id": "dated-misplaced:docs/PAPER-READ-COVERAGE.json:added.net_is_the_difference_over_n",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-misplaced",
+      "id": "dated-misplaced:docs/PAPER-READ-COVERAGE.json:note_names_the_pages_citing_it",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-misplaced",
+      "id": "dated-misplaced:docs/PAPER-READ-COVERAGE.json:added.note_names_the_pages_citing_it",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-misplaced",
+      "id": "dated-misplaced:docs/PAPER-READ-COVERAGE.json:p_is_the_exact_test_of_the_counts",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-misplaced",
+      "id": "dated-misplaced:docs/PAPER-READ-COVERAGE.json:added.p_is_the_exact_test_of_the_counts",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-misplaced",
+      "id": "dated-misplaced:docs/PAPER-READ-COVERAGE.json:parts_sum_to_pooled",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-misplaced",
+      "id": "dated-misplaced:docs/PAPER-READ-COVERAGE.json:added.parts_sum_to_pooled",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-misplaced",
+      "id": "dated-misplaced:docs/PAPER-READ-COVERAGE.json:table_12_row_found",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-misplaced",
+      "id": "dated-misplaced:docs/PAPER-READ-COVERAGE.json:added.table_12_row_found",
       "outcome": "refused"
     },
     {
@@ -6951,7 +7120,7 @@
     },
     {
       "family": "control",
-      "id": "control:docs/PAPER-READ-COVERAGE.json:added.a_program_can_decide_it",
+      "id": "control:docs/PAPER-READ-COVERAGE.json:defects.0.a_program_can_decide_it",
       "outcome": "passed"
     },
     {
@@ -6967,8 +7136,8 @@
   ],
   "n_controls": 66,
   "n_controls_refused": 0,
-  "n_mutants": 1291,
-  "n_refused": 1159,
+  "n_mutants": 1323,
+  "n_refused": 1191,
   "n_survivors": 132,
   "n_survivors_held_by_check_reproduction": 64,
   "n_survivors_no_gate": 68,

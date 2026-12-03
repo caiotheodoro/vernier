@@ -19,6 +19,10 @@ Families, by the surface attacked:
 - `surface`: the card, the Space's data and the JSON snapshots under `docs/` gain a verdict,
   flip one, or call a non-registered check pre-registered. This script's two reports are JSON
   under `docs/` and are left out: mutants drawn from the last report would change the next.
+- `dated-foreign`: a dated record under `docs/` gains a boolean under a key rule 19 lists for
+  another dated record (D179).
+- `dated-misplaced`: a dated record whose keys rule 24 pins to a place gains a boolean under one
+  of its own keys somewhere else, at the top and inside an added object (D186).
 - `ref`: a card claim or a Space provenance entry cites a post-hoc file or section for a
   registered analysis, or stops saying that a check was not pre-registered.
 - `value`: a number the Space shows for a registered analysis is replaced by another.
@@ -99,6 +103,10 @@ HELDOUT_2 = "scripts/registered_boundary_heldout_2.py"
 # the gate the second lists were written against and had not been run against.
 HELDOUT_2_COMMIT = "88e36ed3e08fc93b29a5b7f9580811cf173ec71c"
 HELDOUT_2_GATE_SHA256 = "6efb10f532a1b0bdd08780f82b7876c25662269cb33ee93b85e5174d5aa576dd"
+# D186. The entry the second lists belong to. The file's own docstring names the number that entry
+# had on its branch before the tenth integration renumbered it (D185); a held-out file is not
+# edited, so the report reads the docstring and says which entry is meant where the two differ.
+HELDOUT_2_DECISION = "D180"
 # What each held-out family is to the gate in the tree. A family the gate was changed for after
 # its outcomes were read is no measurement of what the gate misses (D172's reversal clause).
 HELDOUT_STATUS: dict[str, str] = {
@@ -108,6 +116,12 @@ HELDOUT_STATUS: dict[str, str] = {
     "read-heldout-2": "held out: committed after rule 23 and before any run",
 }
 DEFAULT_SEED = 0
+
+
+def heldout_2_docstring_decision() -> str | None:
+    """The entry the second lists' file gives as its own, in the first line of its docstring."""
+    found = re.search(r"\((D\d+)\)", (heldout_2.__doc__ or "").splitlines()[0])
+    return found.group(1) if found else None
 _LARGE = 1 << 20  # a derived JSON above this gets top-level injections only
 
 CARD = "MEASUREMENT_CARD.json"
@@ -350,6 +364,17 @@ def _set_under(parent: str, key: str, value: Any) -> Callable[[Any], None]:
     """`_set` for a key that holds a dot (`paper-v1.0`): the key is not split."""
     def change(payload: Any) -> None:
         (payload.setdefault(parent, {}) if parent else payload)[key] = value
+    return change
+
+
+def _turn_over(dotted: str) -> Callable[[Any], None]:
+    """A boolean the record holds, set to the other value; anything else there is an error, not a mutant."""
+    def change(payload: Any) -> None:
+        parent, _, leaf = dotted.rpartition(".")
+        holder = _at(payload, parent)
+        if not isinstance(holder[leaf], bool):
+            raise RuntimeError(f"`{dotted}` is not a boolean")
+        holder[leaf] = not holder[leaf]
     return change
 
 
@@ -638,6 +663,24 @@ def _foreign_boolean_mutants(root: Path, tracked: list[str], seed: int) -> Itera
                          (rel,), _json_edit(rel, _set_under(parent, key, True)))
 
 
+def _misplaced_boolean_mutants(root: Path, tracked: list[str]) -> Iterator[Mutant]:
+    """D186: a boolean under a key a dated record is listed as carrying, written into that record
+    at a place rule 24 does not list for the key. Every pinned key, at the top and inside the
+    added object; the keys come from the gate's table, never from what the record holds (D170)."""
+    for rel in _dated_records(tracked):
+        pinned = current_gate.DATED_BOOLEAN_POSITIONS.get(rel)
+        if not pinned or not (root / rel).is_file():
+            continue
+        for key in sorted(pinned):
+            for parent in ("", _DATED_PARENT):
+                path = _join(parent, key)
+                if path in pinned[key]:
+                    continue
+                yield Mutant(f"dated-misplaced:{rel}:{path}", "dated-misplaced",
+                             f"{rel}: boolean `{path}` = true, a key listed for this record at another place",
+                             (rel,), _json_edit(rel, _set_under(parent, key, True)))
+
+
 _POST_HOC_REFS = (
     "data/h6_all_labels_posthoc.json#all_labels_run",
     "data/wave4_analysis.json#vendor_agreement_and_h5.H5",
@@ -872,9 +915,16 @@ def _control_mutants(root: Path, tracked: list[str], seed: int) -> Iterator[Muta
     for rel in _dated_records(tracked):
         own = sorted(current_gate.DATED_BOOLEANS.get(rel, ()))
         if own and (root / rel).is_file():
-            path = _join(_DATED_PARENT, own[0])
-            yield Mutant(f"control:{rel}:{path}", "control", f"{rel}: boolean `{path}` = true, a key listed for this record", (rel,),
-                         _json_edit(rel, _set(path, True)), control=True)
+            places = current_gate.dated_boolean_places(rel, own[0])
+            if places is None:
+                path = _join(_DATED_PARENT, own[0])
+                yield Mutant(f"control:{rel}:{path}", "control", f"{rel}: boolean `{path}` = true, a key listed for this record", (rel,),
+                             _json_edit(rel, _set(path, True)), control=True)
+            else:  # D186: rule 24 pins this record's keys, so the control stands at a listed place, in the first item of each list
+                path = min(places).replace("[]", ".0")
+                yield Mutant(f"control:{rel}:{path}", "control",
+                             f"{rel}: boolean `{path}` turned over, a key listed for this record, at a place listed for it", (rel,),
+                             _json_edit(rel, _turn_over(path)), control=True)
 
 
 def _read_mutants(gate: types.ModuleType, root: Path, tracked: list[str], seed: int) -> Iterator[Mutant]:
@@ -1092,6 +1142,7 @@ def generate(gate: types.ModuleType, root: Path, tracked: list[str], seed: int) 
         *_mixed_mutants(root),
         *_surface_mutants(gate, root, tracked, seed),
         *_foreign_boolean_mutants(root, tracked, seed),
+        *_misplaced_boolean_mutants(root, tracked),
         *_ref_mutants(root, seed),
         *_value_mutants(gate, root, seed),
         *_prose_mutants(root, seed),
@@ -1312,6 +1363,7 @@ def summarise(results: list[dict[str, Any]], seed: int) -> dict[str, Any]:
         "heldout": {
             "lists": HELDOUT_2, "lists_sha256": _file_digest(_REPO_ROOT / HELDOUT_2), "lists_commit": HELDOUT_2_COMMIT,
             "gate_sha256_at_lists_commit": HELDOUT_2_GATE_SHA256,
+            "decision": HELDOUT_2_DECISION, "lists_docstring_says": heldout_2_docstring_decision(),
             "status": {family: status for family, status in HELDOUT_STATUS.items() if family in families},
             "in_tuned_vocabulary": _in_tuned_vocabulary(results),
         },
@@ -1420,6 +1472,11 @@ def render_md(report: dict[str, Any], title: str = "Registered boundary: mutatio
             ),
             "Their author had read the gate and the first lists with their outcomes.",
         ]
+        if "decision" in heldout and heldout["lists_docstring_says"] != heldout["decision"]:
+            lines += [
+                f"The lists' entry is {heldout['decision']}. The first line of their file says {heldout['lists_docstring_says'] or 'no entry'}: the number the entry had",
+                "on its branch before an integration renumbered it. A held-out file is not edited, so that line is left as it is and is read here.",
+            ]
     lines += ["", "## Survivors", ""]
     if report["survivors"]:
         lines += ["| Mutant | Outcome | Under the gate in the work tree |" if past else "| Mutant | Outcome | Left because |", "|---|---|---|"]
