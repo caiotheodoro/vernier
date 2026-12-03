@@ -58,6 +58,7 @@ keeps the red runs the run record listed.
 - wave 7: 3 such run(s) observed: 46822923123 on `dbeb7979babb` (`failure`), 46823393021 on `0894b31f704a` (`failure`), 46823498277 on `6ca4220a393e` (`failure`).
 - wave 8: no such run is observed.
 - wave 9: 1 such run(s) observed: 46926212125 on `fa268b7e3f00` (`failure`).
+- wave 10: 4 such run(s) observed: 46990470155 on `f20452be94b7` (`failure`), 47001772776 on `824d2fb8bea9` (`failure`), 47008478802 on `a78e464f8bb8` (`failure`), 47010077933 on `724dab0db410` (`failure`).
 
 ## What each report is, and the runs it names
 
