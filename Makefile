@@ -504,10 +504,10 @@ registered-boundary-survivors:  ## D186: run six closed-world candidate refusals
 check-registered-boundary-survivors:  ## D186: the same run, compared byte for byte with the committed report. Not part of `validate`; `test` holds the report to the digests of the gate, the fuzz report, the candidates and the lists.
 	python3 scripts/boundary_survivor_prototypes.py
 
-registered-boundary-adoption:  ## D202: build, by program, the gate each of D186's candidates would make, run it on the fuzz corpus, the third lists and the attack lists, rehearse each adoption and its revert in a scratch repository, and rewrite docs/boundary/BOUNDARY-ADOPTION-DECISION.{json,md}. Adopts nothing; changes no gate. Several minutes.
+registered-boundary-adoption:  ## D186's questions, as a package (docs/DECISIONS.md, the owner's package on D186's candidate refusals): build, by program, the gate each of D186's candidates would make, run it on the fuzz corpus, the third lists and the attack lists, rehearse each adoption and its revert in a scratch repository, and rewrite docs/boundary/BOUNDARY-ADOPTION-DECISION.{json,md}. Adopts nothing; changes no gate. Several minutes.
 	python3 scripts/boundary_adoption_package.py --write
 
-check-registered-boundary-adoption:  ## D202: the same run, compared byte for byte with the committed record. Not part of `validate`; `test` holds the record to the digests of the gate, the fuzz report, the candidates, the survivors report and the attack lists.
+check-registered-boundary-adoption:  ## The same run, compared byte for byte with the committed record. Not part of `validate`; `test` holds the record to the digests of the gate, the fuzz report, the candidates, the survivors report and the attack lists.
 	python3 scripts/boundary_adoption_package.py
 
 registered-boundary-fuzz-rules-1-22:  ## D180: today's mutants against the gate before rule 23 (d649a6c). A dated comparison; no gate regenerates it.

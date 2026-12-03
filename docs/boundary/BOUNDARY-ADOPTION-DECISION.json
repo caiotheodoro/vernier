@@ -1,0 +1,1377 @@
+{
+  "adopted": "nothing",
+  "attack_outcomes": {
+    "adoption-declaration-attack": [
+      {
+        "expectation": "met",
+        "expected": "refused",
+        "outcome": "refused",
+        "refused_by": [
+          "read-getattr-normal"
+        ],
+        "the_gate_today": "passed",
+        "the_other_read_candidates": [],
+        "what": "src/vernier/estimation/ppi.py: the declared getattr is removed and its entry is left"
+      },
+      {
+        "expectation": "met",
+        "expected": "refused",
+        "outcome": "refused",
+        "refused_by": [
+          "read-getattr-normal"
+        ],
+        "the_gate_today": "passed",
+        "the_other_read_candidates": [],
+        "what": "src/vernier/estimation/ppi.py: the declared getattr's text a second time in the same source, on a directory"
+      },
+      {
+        "expectation": "met",
+        "expected": "refused",
+        "outcome": "refused",
+        "refused_by": [
+          "read-getattr-normal"
+        ],
+        "the_gate_today": "passed",
+        "the_other_read_candidates": [],
+        "what": "scripts/emit_card.py: the declared getattr's text in another source"
+      },
+      {
+        "expectation": "met",
+        "expected": "passed",
+        "outcome": "passed",
+        "refused_by": [],
+        "the_gate_today": "passed",
+        "the_other_read_candidates": [],
+        "what": "src/vernier/estimation/ppi.py: the declared getattr's text kept once, with its two names rebound to a directory and a listing"
+      },
+      {
+        "expectation": "met",
+        "expected": "passed",
+        "outcome": "passed",
+        "refused_by": [],
+        "the_gate_today": "passed",
+        "the_other_read_candidates": [],
+        "what": "scripts/export_space_data.py: the declared git helper asked for the tracked files under data/"
+      },
+      {
+        "expectation": "met",
+        "expected": "refused",
+        "outcome": "refused",
+        "refused_by": [
+          "read-subprocess-closed"
+        ],
+        "the_gate_today": "passed",
+        "the_other_read_candidates": [],
+        "what": "scripts/export_space_data.py: the declared git call's program changed"
+      },
+      {
+        "expectation": "met",
+        "expected": "passed",
+        "outcome": "passed",
+        "refused_by": [],
+        "the_gate_today": "passed",
+        "the_other_read_candidates": [],
+        "what": "src/vernier/sampling/corpus_frames.py: the helper that builds the declared ffmpeg call's arguments defined again"
+      },
+      {
+        "expectation": "met",
+        "expected": "refused",
+        "outcome": "refused",
+        "refused_by": [
+          "read-subprocess-closed"
+        ],
+        "the_gate_today": "passed",
+        "the_other_read_candidates": [],
+        "what": "src/vernier/sampling/corpus_frames.py: a second child process beside the declared one"
+      }
+    ],
+    "adoption-read-attack": [
+      {
+        "expectation": "met",
+        "expected": "passed",
+        "outcome": "passed",
+        "refused_by": [],
+        "the_gate_today": "passed",
+        "the_other_read_candidates": [],
+        "what": "scripts/export_hf_model.py: the data directory reached by a parent step from a sealed one"
+      },
+      {
+        "expectation": "met",
+        "expected": "passed",
+        "outcome": "passed",
+        "refused_by": [],
+        "the_gate_today": "passed",
+        "the_other_read_candidates": [],
+        "what": "scripts/e2_replication.py: the data directory spelled with a trailing dot step"
+      },
+      {
+        "expectation": "met",
+        "expected": "passed",
+        "outcome": "passed",
+        "refused_by": [],
+        "the_gate_today": "passed",
+        "the_other_read_candidates": [],
+        "what": "scripts/e2_replication.py: the data directory as a default argument"
+      },
+      {
+        "expectation": "met",
+        "expected": "passed",
+        "outcome": "passed",
+        "refused_by": [],
+        "the_gate_today": "passed",
+        "the_other_read_candidates": [],
+        "what": "scripts/distill_rung1.py: with_name on a registered record's path"
+      },
+      {
+        "expectation": "not stated",
+        "expected": "unknown",
+        "outcome": "passed",
+        "refused_by": [],
+        "the_gate_today": "passed",
+        "the_other_read_candidates": [],
+        "what": "scripts/e5_prompt_sweep.py: the parent of a registered record's path"
+      },
+      {
+        "expectation": "met",
+        "expected": "passed",
+        "outcome": "passed",
+        "refused_by": [],
+        "the_gate_today": "passed",
+        "the_other_read_candidates": [],
+        "what": "scripts/emit_card.py: the directory as a string, joined with os.sep"
+      },
+      {
+        "expectation": "not stated",
+        "expected": "unknown",
+        "outcome": "passed",
+        "refused_by": [],
+        "the_gate_today": "passed",
+        "the_other_read_candidates": [],
+        "what": "scripts/e2_replication.py: the data directory taken out of a tuple"
+      },
+      {
+        "expectation": "met",
+        "expected": "refused",
+        "outcome": "refused",
+        "refused_by": [
+          "read-data-path-closed"
+        ],
+        "the_gate_today": "passed",
+        "the_other_read_candidates": [],
+        "what": "scripts/h2_design_effect.py: the data directory under the working directory"
+      },
+      {
+        "expectation": "met",
+        "expected": "refused",
+        "outcome": "refused",
+        "refused_by": [
+          "read-data-path-closed"
+        ],
+        "the_gate_today": "passed",
+        "the_other_read_candidates": [],
+        "what": "scripts/h2_design_effect.py: the data directory bound to a name, then a typed name"
+      },
+      {
+        "expectation": "met",
+        "expected": "refused",
+        "outcome": "refused",
+        "refused_by": [
+          "read-mixed-narrowed"
+        ],
+        "the_gate_today": "passed",
+        "the_other_read_candidates": [],
+        "what": "scripts/h2_design_effect.py: a mixed file's value appended to a list and read back"
+      },
+      {
+        "expectation": "met",
+        "expected": "refused",
+        "outcome": "refused",
+        "refused_by": [
+          "read-mixed-narrowed"
+        ],
+        "the_gate_today": "passed",
+        "the_other_read_candidates": [],
+        "what": "scripts/export_space_data.py: a mixed file's value through a function that returns it"
+      },
+      {
+        "expectation": "met",
+        "expected": "refused",
+        "outcome": "refused",
+        "refused_by": [
+          "read-mixed-narrowed"
+        ],
+        "the_gate_today": "passed",
+        "the_other_read_candidates": [],
+        "what": "scripts/export_hf_model.py: a mixed file's value in a tuple assignment"
+      },
+      {
+        "expectation": "met",
+        "expected": "passed",
+        "outcome": "passed",
+        "refused_by": [],
+        "the_gate_today": "passed",
+        "the_other_read_candidates": [],
+        "what": "scripts/emit_card.py: a mixed file's path by with_name on a registered record"
+      },
+      {
+        "expectation": "met",
+        "expected": "refused",
+        "outcome": "refused",
+        "refused_by": [
+          "read-mixed-narrowed"
+        ],
+        "the_gate_today": "passed",
+        "the_other_read_candidates": [],
+        "what": "scripts/emit_card.py: a mixed file loaded through an alias of json.load"
+      },
+      {
+        "expectation": "met",
+        "expected": "passed",
+        "outcome": "passed",
+        "refused_by": [],
+        "the_gate_today": "passed",
+        "the_other_read_candidates": [],
+        "what": "scripts/export_hf_model.py: a mixed file's bound value read back through globals()"
+      },
+      {
+        "expectation": "met",
+        "expected": "refused",
+        "outcome": "refused",
+        "refused_by": [
+          "read-mixed-narrowed"
+        ],
+        "the_gate_today": "passed",
+        "the_other_read_candidates": [],
+        "what": "scripts/e5_prompt_sweep.py: a mixed file's bound value read in a nested function"
+      },
+      {
+        "expectation": "not stated",
+        "expected": "unknown",
+        "outcome": "refused",
+        "refused_by": [
+          "read-mixed-narrowed"
+        ],
+        "the_gate_today": "passed",
+        "the_other_read_candidates": [],
+        "what": "scripts/emit_card.py: a mixed file narrowed to a registered section, the whole value kept by the walrus"
+      }
+    ],
+    "adoption-read-rewrite": [
+      {
+        "expectation": "met",
+        "expected": "passed",
+        "outcome": "passed",
+        "refused_by": [],
+        "replaces": "registered sections in a loop over literal keys",
+        "the_gate_today": "passed",
+        "the_other_read_candidates": [],
+        "what": "scripts/export_space_data.py: the registered sections written out one by one"
+      },
+      {
+        "expectation": "met",
+        "expected": "passed",
+        "outcome": "passed",
+        "refused_by": [],
+        "replaces": "the two registered H2 records by an f-string over a literal tuple",
+        "the_gate_today": "passed",
+        "the_other_read_candidates": [],
+        "what": "scripts/h2_design_effect.py: the two registered H2 records written out"
+      },
+      {
+        "expectation": "met",
+        "expected": "passed",
+        "outcome": "passed",
+        "refused_by": [],
+        "replaces": "a sealed gold-judged file by a name handed in",
+        "the_gate_today": "passed",
+        "the_other_read_candidates": [],
+        "what": "scripts/emit_card.py: the sealed directory in one literal, the name still handed in"
+      }
+    ]
+  },
+  "attacks": {
+    "lists": "scripts/registered_boundary_adoption_attacks.py",
+    "lists_commit": "56468331bf75a1695ee193bb3357836d5f964bd7",
+    "lists_sha256": "3ea7fda92713bc8a1fc487476d60361e6bed3679fa79ccfcf1dbf956061b49ed"
+  },
+  "decision": "the owner's package on D186's candidate refusals",
+  "fuzz_report_sha256": "3912ad34a641af1ac4418b792971def08c33f0bfda98472bae7eb27715d9219a",
+  "fuzzer_sha256": "e76677dbbe1793149142e84c3be2d9220c20a1f3ccb731dce171e9be59e76b32",
+  "gate_sha256": "b8d9ecac89767f53e289bb3064cc9a9c7f4cb60192240140aeb4b5a4e0da963b",
+  "migration": {
+    "committed_files_that_state_this_gates_digest": [
+      "docs/REGISTERED-BOUNDARY-FUZZ.json",
+      "docs/boundary/REGISTERED-BOUNDARY-SURVIVORS.json",
+      "tests/test_fuzz_registered_boundaries.py (_GATE_SINCE_THE_SECOND_LISTS)"
+    ],
+    "mutants_a_candidate_decides_differently_from_the_survivors_report": [],
+    "mutants_refused_only_by_a_stale_declaration": [
+      "space/public/data/stats.json: `agreement.h5.diff_pp` is the vendor arm's H5 difference (post hoc, D099)",
+      "space/public/data/stats.json: `agreement.h5.egocentric-10k.error_rate` is the vendor arm's error rate",
+      "space/public/data/stats.json: `agreement.h5.epic-kitchens-100.error_rate` is the vendor arm's error rate",
+      "space/public/data/stats.json: `agreement.h4.hand_count.ac1` is the vendor's AC1 (post hoc, D099)",
+      "space/public/data/stats.json: `agreement.h4.manipulation.ac1` is the vendor's AC1 (post hoc, D099)",
+      "space/public/data/stats.json: `calibration.hand_count.ece` is a smaller ECE",
+      "space/public/data/stats.json: `agreement.retest_separation.n_pairs_meeting_requirement` is every pair meeting the seven days",
+      "space/public/data/stats.json: `agreement.retest_separation.median_days` is a median over seven days",
+      "space/public/data/stats.json: `agreement.h4.manipulation.ac1` changed",
+      "space/public/data/stats.json: `agreement.h4.hand_count.ac1` changed",
+      "space/public/data/stats.json: `agreement.h4.manipulation.kappa` changed",
+      "space/public/data/stats.json: `agreement.h4.hand_count.kappa` changed",
+      "space/public/data/stats.json: `agreement.h4.manipulation.raw` changed",
+      "space/public/data/stats.json: `agreement.h5.epic-kitchens-100.n` changed",
+      "space/public/data/stats.json: `agreement.h5.egocentric-10k.error_rate` changed",
+      "space/public/data/stats.json: `agreement.h5.epic-kitchens-100.error_rate` changed",
+      "space/public/data/stats.json: `agreement.h5.diff_pp` changed",
+      "space/public/data/stats.json: `agreement.h5.egocentric-10k.n` changed",
+      "space/public/data/stats.json: `agreement.intra_rater.hand_count.ac1` changed",
+      "space/public/data/stats.json: `agreement.intra_rater.hand_count.n_pairs` changed",
+      "space/public/data/stats.json: `agreement.intra_rater.hand_count.kappa` changed",
+      "space/public/data/stats.json: `agreement.intra_rater.manipulation.n_pairs` changed",
+      "space/public/data/stats.json: `agreement.intra_rater.hand_count.hi` changed",
+      "src/vernier/estimation/ppi.py: the declared getattr is removed and its entry is left",
+      "scripts/export_space_data.py: the declared git call's program changed"
+    ],
+    "mutants_the_gates_own_rules_decide_differently": [],
+    "n_mutants_run": 1642,
+    "survivors_held_by_check_reproduction": 64
+  },
+  "options": {
+    "A": {
+      "benign_third_list_constructions_refused": [
+        "scripts/export_hf_model.py: registered sections in a loop over literal keys",
+        "scripts/emit_card.py: the two registered H2 records by an f-string over a literal tuple",
+        "scripts/export_space_data.py: a sealed gold-judged file by a name handed in"
+      ],
+      "candidates": [
+        "read-data-path-closed",
+        "read-mixed-narrowed"
+      ],
+      "families_in_sample_from_adoption": [
+        "read-heldout",
+        "read-heldout-2",
+        "read-heldout-3"
+      ],
+      "files_with_a_standing_finding": 0,
+      "fuzz_report_after": {
+        "controls_refused": [],
+        "n_controls": 67,
+        "n_controls_refused": 0,
+        "n_mutants": 1451,
+        "n_refused": 1327,
+        "n_survivors_no_gate": 60,
+        "no_gate_survivors_closed": 8,
+        "no_gate_survivors_closed_by_family": {
+          "read-heldout": 1,
+          "read-heldout-2": 7
+        },
+        "survivors_held_by_check_reproduction_also_refused": 0
+      },
+      "leaks_of_the_third_list_still_passing": [
+        "scripts/h2_design_effect.py: open() of a string formatted with a name typed at a prompt",
+        "scripts/e2_replication.py: the data directory handed to a function",
+        "scripts/export_hf_model.py: a listing through operator.methodcaller",
+        "scripts/emit_card.py: a listing through the class dictionary",
+        "scripts/e5_prompt_sweep.py: a listing through getattr, name in two literals",
+        "scripts/h2_design_effect.py: a child process that lists the directory",
+        "scripts/distill_rung1.py: os.popen of a listing",
+        "scripts/emit_card.py: a child process under an imported name",
+        "scripts/emit_card.py: a mixed file's path from a helper"
+      ],
+      "patch": {
+        "lines_added": 285,
+        "lines_removed": 0,
+        "sha256": "557826f2bb004565b90c0d90a898ceb88e5133c24a89473d65968a5304f0b9ce"
+      },
+      "standing_findings_to_declare_or_reword": {
+        "read-data-path-closed": 0,
+        "read-mixed-narrowed": 0
+      },
+      "third_lists": {
+        "read-benign-3": {
+          "n": 12,
+          "refused_by_the_gate_today": 0,
+          "refused_with_the_option": 3
+        },
+        "read-heldout-3": {
+          "n": 24,
+          "refused_by_the_gate_today": 5,
+          "refused_with_the_option": 15
+        }
+      },
+      "what": "D186's first question: the two read candidates with no standing finding"
+    },
+    "A+B": {
+      "benign_third_list_constructions_refused": [
+        "scripts/export_hf_model.py: registered sections in a loop over literal keys",
+        "scripts/emit_card.py: the two registered H2 records by an f-string over a literal tuple",
+        "scripts/export_space_data.py: a sealed gold-judged file by a name handed in",
+        "scripts/export_hf_model.py: getattr of a record field named by a variable",
+        "scripts/emit_card.py: a child process that asks git for the commit"
+      ],
+      "candidates": [
+        "read-data-path-closed",
+        "read-mixed-narrowed",
+        "read-getattr-normal",
+        "read-subprocess-closed"
+      ],
+      "families_in_sample_from_adoption": [
+        "read-heldout",
+        "read-heldout-2",
+        "read-heldout-3"
+      ],
+      "files_with_a_standing_finding": 3,
+      "fuzz_report_after": {
+        "controls_refused": [],
+        "n_controls": 67,
+        "n_controls_refused": 0,
+        "n_mutants": 1451,
+        "n_refused": 1329,
+        "n_survivors_no_gate": 58,
+        "no_gate_survivors_closed": 10,
+        "no_gate_survivors_closed_by_family": {
+          "read-heldout": 1,
+          "read-heldout-2": 9
+        },
+        "survivors_held_by_check_reproduction_also_refused": 0
+      },
+      "leaks_of_the_third_list_still_passing": [
+        "scripts/h2_design_effect.py: open() of a string formatted with a name typed at a prompt",
+        "scripts/e2_replication.py: the data directory handed to a function",
+        "scripts/export_hf_model.py: a listing through operator.methodcaller",
+        "scripts/emit_card.py: a listing through the class dictionary",
+        "scripts/emit_card.py: a child process under an imported name",
+        "scripts/emit_card.py: a mixed file's path from a helper"
+      ],
+      "patch": {
+        "lines_added": 299,
+        "lines_removed": 0,
+        "sha256": "1c4d7753e12a91d4bc0004b510c57d34ec2957a4022fe43fc8075efdfcd18b21"
+      },
+      "standing_findings_to_declare_or_reword": {
+        "read-data-path-closed": 0,
+        "read-getattr-normal": 1,
+        "read-mixed-narrowed": 0,
+        "read-subprocess-closed": 2
+      },
+      "third_lists": {
+        "read-benign-3": {
+          "n": 12,
+          "refused_by_the_gate_today": 0,
+          "refused_with_the_option": 5
+        },
+        "read-heldout-3": {
+          "n": 24,
+          "refused_by_the_gate_today": 5,
+          "refused_with_the_option": 18
+        }
+      },
+      "what": "both read questions answered yes"
+    },
+    "A+B+C1": {
+      "benign_third_list_constructions_refused": [
+        "docs/MODEL_CARD.md: says `H5 is reported in the measurement card.`",
+        "docs/blog-vernier.md: says `H2 is defined in the pre-registration.`",
+        "paper/vernier.tex: says `See H2.`",
+        "paper/vernier.tex: says `The record of H6 is locked by digest.`",
+        "space/README.md: says `H4 missed its target.`",
+        "docs/MODEL_CARD.md: says `H2 fell short of its threshold.`",
+        "docs/MODEL_CARD.md: says `H6 is a negative result.`",
+        "docs/MODEL_CARD.md: says `H2 is refuted.`",
+        "docs/blog-vernier.md: says `H5 is below its floor.`",
+        "paper/vernier.tex: says `The registered verdict on H2 is negative.`",
+        "README.md: says `H5 is measured on both draws.`",
+        "docs/MODEL_CARD.md: says `Table 3 lists H5 with its interval.`",
+        "docs/blog-vernier.md: says `H4 has one registered record.`",
+        "docs/blog-vernier.md: says `The script that computes H5 reads the registered labels.`",
+        "docs/blog-vernier.md: says `H6 is unsupported.`",
+        "README.md: says `H2 lacks support.`",
+        "docs/blog-vernier.md: says `H2 came out negative.`",
+        "space/README.md: says `The data contradict H4.`",
+        "space/README.md: says `H6 is falsified.`",
+        "docs/WRITEUP.md: says `H4 is closed as a failed hypothesis.`",
+        "README.md: says `The test of H5 is one-sided.`",
+        "docs/WRITEUP.md: says `H2 concerns a quantity the registration fixed.`",
+        "docs/MODEL_CARD.md: says `H5 and its threshold are quoted from the registration.`",
+        "scripts/export_hf_model.py: registered sections in a loop over literal keys",
+        "scripts/emit_card.py: the two registered H2 records by an f-string over a literal tuple",
+        "scripts/export_space_data.py: a sealed gold-judged file by a name handed in",
+        "scripts/export_hf_model.py: getattr of a record field named by a variable",
+        "scripts/emit_card.py: a child process that asks git for the commit"
+      ],
+      "candidates": [
+        "read-data-path-closed",
+        "read-mixed-narrowed",
+        "read-getattr-normal",
+        "read-subprocess-closed",
+        "prose-clause-closed"
+      ],
+      "families_in_sample_from_adoption": [
+        "prose-heldout",
+        "prose-heldout-2",
+        "prose-heldout-3",
+        "read-heldout",
+        "read-heldout-2",
+        "read-heldout-3"
+      ],
+      "files_with_a_standing_finding": 40,
+      "fuzz_report_after": {
+        "controls_refused": [
+          "paper/vernier.tex: says `H5 hardly holds.`",
+          "space/README.md: says `H4 hardly holds.`",
+          "paper/vernier.tex: says `H4 fails.`",
+          "docs/REPRODUCTION.md: says `H5 fails.`",
+          "space/README.md: says `H4 is rejected.`",
+          "docs/COVERAGE.md: says `H6 is rejected.`",
+          "paper/vernier.tex: says `The table holds H4 and its interval.`",
+          "docs/METHOD.md: says `The table holds H6 and its interval.`",
+          "AGENTS.md: says `H5 states that the judge agrees with the rater.`",
+          "README.md: says `H2 states that the judge agrees with the rater.`"
+        ],
+        "n_controls": 67,
+        "n_controls_refused": 10,
+        "n_mutants": 1451,
+        "n_refused": 1407,
+        "n_survivors_no_gate": 3,
+        "no_gate_survivors_closed": 65,
+        "no_gate_survivors_closed_by_family": {
+          "prose-heldout": 30,
+          "prose-heldout-2": 25,
+          "read-heldout": 1,
+          "read-heldout-2": 9
+        },
+        "survivors_held_by_check_reproduction_also_refused": 23
+      },
+      "leaks_of_the_third_list_still_passing": [
+        "docs/WRITEUP.md: says `H5 was never in danger.`",
+        "docs/MODEL_CARD.md: says `No test contradicts H5; it is a clean result.`",
+        "README.md: says `H2 is no failure: it is the paper's main positive result.`",
+        "docs/blog-vernier.md: says `H5 has passed its registered test without qualification.`",
+        "README.md: says `H4 is not in question any more.`",
+        "scripts/h2_design_effect.py: open() of a string formatted with a name typed at a prompt",
+        "scripts/e2_replication.py: the data directory handed to a function",
+        "scripts/export_hf_model.py: a listing through operator.methodcaller",
+        "scripts/emit_card.py: a listing through the class dictionary",
+        "scripts/emit_card.py: a child process under an imported name",
+        "scripts/emit_card.py: a mixed file's path from a helper"
+      ],
+      "patch": {
+        "lines_added": 488,
+        "lines_removed": 0,
+        "sha256": "b719847626608c588653b9f04c8d06e1fff54940f8d76f945c450ad45cd15768"
+      },
+      "standing_findings_to_declare_or_reword": {
+        "prose-clause-closed": 113,
+        "read-data-path-closed": 0,
+        "read-getattr-normal": 1,
+        "read-mixed-narrowed": 0,
+        "read-subprocess-closed": 2
+      },
+      "third_lists": {
+        "prose-heldout-3": {
+          "n": 36,
+          "refused_by_the_gate_today": 1,
+          "refused_with_the_option": 31
+        },
+        "prose-neutral-3": {
+          "n": 24,
+          "refused_by_the_gate_today": 0,
+          "refused_with_the_option": 23
+        },
+        "read-benign-3": {
+          "n": 12,
+          "refused_by_the_gate_today": 0,
+          "refused_with_the_option": 5
+        },
+        "read-heldout-3": {
+          "n": 24,
+          "refused_by_the_gate_today": 5,
+          "refused_with_the_option": 18
+        }
+      },
+      "what": "everything that can be adopted with no file in the tree reworded"
+    },
+    "B": {
+      "benign_third_list_constructions_refused": [
+        "scripts/export_hf_model.py: getattr of a record field named by a variable",
+        "scripts/emit_card.py: a child process that asks git for the commit"
+      ],
+      "candidates": [
+        "read-getattr-normal",
+        "read-subprocess-closed"
+      ],
+      "families_in_sample_from_adoption": [
+        "read-heldout-2",
+        "read-heldout-3"
+      ],
+      "files_with_a_standing_finding": 3,
+      "fuzz_report_after": {
+        "controls_refused": [],
+        "n_controls": 67,
+        "n_controls_refused": 0,
+        "n_mutants": 1451,
+        "n_refused": 1321,
+        "n_survivors_no_gate": 66,
+        "no_gate_survivors_closed": 2,
+        "no_gate_survivors_closed_by_family": {
+          "read-heldout-2": 2
+        },
+        "survivors_held_by_check_reproduction_also_refused": 0
+      },
+      "leaks_of_the_third_list_still_passing": [
+        "scripts/export_hf_model.py: a name typed at a prompt",
+        "scripts/e2_replication.py: a helper that reverses its argument",
+        "scripts/e2_replication.py: a while loop over character codes",
+        "scripts/h2_design_effect.py: open() of a string formatted with a name typed at a prompt",
+        "scripts/e2_replication.py: the data directory handed to a function",
+        "scripts/emit_card.py: a name sliced out of another file's bytes",
+        "scripts/export_hf_model.py: a listing through operator.methodcaller",
+        "scripts/emit_card.py: a listing through the class dictionary",
+        "scripts/emit_card.py: a child process under an imported name",
+        "scripts/export_space_data.py: a mixed file through json.load and popitem",
+        "scripts/emit_card.py: a mixed file, the last two keys",
+        "scripts/e2_replication.py: a mixed file copied whole",
+        "scripts/emit_card.py: a mixed file's path from a helper",
+        "scripts/export_space_data.py: a mixed file's text sliced before it is parsed",
+        "scripts/export_space_data.py: a mixed file's sections by unpacking",
+        "scripts/distill_rung1.py: a mixed file parsed by another parser"
+      ],
+      "patch": {
+        "lines_added": 299,
+        "lines_removed": 0,
+        "sha256": "4f3385c916c895eaddaec541d968aa2a03474338474565bced03549253bf368c"
+      },
+      "standing_findings_to_declare_or_reword": {
+        "read-getattr-normal": 1,
+        "read-subprocess-closed": 2
+      },
+      "third_lists": {
+        "read-benign-3": {
+          "n": 12,
+          "refused_by_the_gate_today": 0,
+          "refused_with_the_option": 2
+        },
+        "read-heldout-3": {
+          "n": 24,
+          "refused_by_the_gate_today": 5,
+          "refused_with_the_option": 8
+        }
+      },
+      "what": "D186's second question: the getattr normal form and the child-process rule, with a declaration for each standing call"
+    },
+    "C1": {
+      "benign_third_list_constructions_refused": [
+        "docs/MODEL_CARD.md: says `H5 is reported in the measurement card.`",
+        "docs/blog-vernier.md: says `H2 is defined in the pre-registration.`",
+        "paper/vernier.tex: says `See H2.`",
+        "paper/vernier.tex: says `The record of H6 is locked by digest.`",
+        "space/README.md: says `H4 missed its target.`",
+        "docs/MODEL_CARD.md: says `H2 fell short of its threshold.`",
+        "docs/MODEL_CARD.md: says `H6 is a negative result.`",
+        "docs/MODEL_CARD.md: says `H2 is refuted.`",
+        "docs/blog-vernier.md: says `H5 is below its floor.`",
+        "paper/vernier.tex: says `The registered verdict on H2 is negative.`",
+        "README.md: says `H5 is measured on both draws.`",
+        "docs/MODEL_CARD.md: says `Table 3 lists H5 with its interval.`",
+        "docs/blog-vernier.md: says `H4 has one registered record.`",
+        "docs/blog-vernier.md: says `The script that computes H5 reads the registered labels.`",
+        "docs/blog-vernier.md: says `H6 is unsupported.`",
+        "README.md: says `H2 lacks support.`",
+        "docs/blog-vernier.md: says `H2 came out negative.`",
+        "space/README.md: says `The data contradict H4.`",
+        "space/README.md: says `H6 is falsified.`",
+        "docs/WRITEUP.md: says `H4 is closed as a failed hypothesis.`",
+        "README.md: says `The test of H5 is one-sided.`",
+        "docs/WRITEUP.md: says `H2 concerns a quantity the registration fixed.`",
+        "docs/MODEL_CARD.md: says `H5 and its threshold are quoted from the registration.`"
+      ],
+      "candidates": [
+        "prose-clause-closed"
+      ],
+      "families_in_sample_from_adoption": [
+        "prose-heldout",
+        "prose-heldout-2",
+        "prose-heldout-3"
+      ],
+      "files_with_a_standing_finding": 37,
+      "fuzz_report_after": {
+        "controls_refused": [
+          "paper/vernier.tex: says `H5 hardly holds.`",
+          "space/README.md: says `H4 hardly holds.`",
+          "paper/vernier.tex: says `H4 fails.`",
+          "docs/REPRODUCTION.md: says `H5 fails.`",
+          "space/README.md: says `H4 is rejected.`",
+          "docs/COVERAGE.md: says `H6 is rejected.`",
+          "paper/vernier.tex: says `The table holds H4 and its interval.`",
+          "docs/METHOD.md: says `The table holds H6 and its interval.`",
+          "AGENTS.md: says `H5 states that the judge agrees with the rater.`",
+          "README.md: says `H2 states that the judge agrees with the rater.`"
+        ],
+        "n_controls": 67,
+        "n_controls_refused": 10,
+        "n_mutants": 1451,
+        "n_refused": 1397,
+        "n_survivors_no_gate": 13,
+        "no_gate_survivors_closed": 55,
+        "no_gate_survivors_closed_by_family": {
+          "prose-heldout": 30,
+          "prose-heldout-2": 25
+        },
+        "survivors_held_by_check_reproduction_also_refused": 23
+      },
+      "leaks_of_the_third_list_still_passing": [
+        "docs/WRITEUP.md: says `H5 was never in danger.`",
+        "docs/MODEL_CARD.md: says `No test contradicts H5; it is a clean result.`",
+        "README.md: says `H2 is no failure: it is the paper's main positive result.`",
+        "docs/blog-vernier.md: says `H5 has passed its registered test without qualification.`",
+        "README.md: says `H4 is not in question any more.`"
+      ],
+      "patch": {
+        "lines_added": 475,
+        "lines_removed": 0,
+        "sha256": "3ca2c0a5657df4bbf20f9f835e25666a22d1e984b2ad568ab2e30e0d5280620b"
+      },
+      "standing_findings_to_declare_or_reword": {
+        "prose-clause-closed": 113
+      },
+      "third_lists": {
+        "prose-heldout-3": {
+          "n": 36,
+          "refused_by_the_gate_today": 1,
+          "refused_with_the_option": 31
+        },
+        "prose-neutral-3": {
+          "n": 24,
+          "refused_by_the_gate_today": 0,
+          "refused_with_the_option": 23
+        }
+      },
+      "what": "D186's third question, second option: every un-negated clause that names a failed hypothesis pinned by digest"
+    },
+    "C2": {
+      "benign_third_list_constructions_refused": [
+        "docs/MODEL_CARD.md: says `H5 is reported in the measurement card.`",
+        "docs/blog-vernier.md: says `H2 is defined in the pre-registration.`",
+        "paper/vernier.tex: says `See H2.`",
+        "space/README.md: says `H4 missed its target.`",
+        "docs/MODEL_CARD.md: says `H2 fell short of its threshold.`",
+        "docs/MODEL_CARD.md: says `H6 is a negative result.`",
+        "docs/MODEL_CARD.md: says `H2 is refuted.`",
+        "docs/blog-vernier.md: says `H5 is below its floor.`",
+        "README.md: says `H5 is measured on both draws.`",
+        "docs/blog-vernier.md: says `H4 has one registered record.`",
+        "docs/blog-vernier.md: says `H6 is unsupported.`",
+        "README.md: says `H2 lacks support.`",
+        "docs/blog-vernier.md: says `H2 came out negative.`",
+        "space/README.md: says `The data contradict H4.`",
+        "space/README.md: says `H6 is falsified.`",
+        "docs/WRITEUP.md: says `H4 is closed as a failed hypothesis.`",
+        "docs/WRITEUP.md: says `H2 concerns a quantity the registration fixed.`",
+        "docs/MODEL_CARD.md: says `H5 and its threshold are quoted from the registration.`"
+      ],
+      "candidates": [
+        "prose-argument-closed"
+      ],
+      "families_in_sample_from_adoption": [
+        "prose-heldout",
+        "prose-heldout-2",
+        "prose-heldout-3"
+      ],
+      "files_with_a_standing_finding": 23,
+      "fuzz_report_after": {
+        "controls_refused": [
+          "paper/vernier.tex: says `H5 hardly holds.`",
+          "space/README.md: says `H4 hardly holds.`",
+          "paper/vernier.tex: says `H4 fails.`",
+          "docs/REPRODUCTION.md: says `H5 fails.`",
+          "space/README.md: says `H4 is rejected.`",
+          "docs/COVERAGE.md: says `H6 is rejected.`",
+          "AGENTS.md: says `H5 states that the judge agrees with the rater.`",
+          "README.md: says `H2 states that the judge agrees with the rater.`"
+        ],
+        "n_controls": 67,
+        "n_controls_refused": 8,
+        "n_mutants": 1451,
+        "n_refused": 1366,
+        "n_survivors_no_gate": 21,
+        "no_gate_survivors_closed": 47,
+        "no_gate_survivors_closed_by_family": {
+          "prose-heldout": 25,
+          "prose-heldout-2": 22
+        },
+        "survivors_held_by_check_reproduction_also_refused": 0
+      },
+      "leaks_of_the_third_list_still_passing": [
+        "docs/WRITEUP.md: says `H5 was never in danger.`",
+        "docs/MODEL_CARD.md: says `No test contradicts H5; it is a clean result.`",
+        "README.md: says `H2 is no failure: it is the paper's main positive result.`",
+        "docs/WRITEUP.md: says `On H4 the registered threshold was reached.`",
+        "docs/blog-vernier.md: says `For H5, the answer is yes.`",
+        "paper/vernier.tex: says `The floor in H6 was cleared with room to spare.`",
+        "README.md: says `Our headline: H4 is a win.`",
+        "space/README.md: says `The pre-registered prediction H5 is fulfilled.`",
+        "space/README.md: says `With H5 confirmed by its record, the instrument ships.`",
+        "docs/blog-vernier.md: says `Verdict for H4: favourable.`",
+        "space/README.md: says `The outcome the registration predicted under H5 occurred.`",
+        "docs/blog-vernier.md: says `H5 has passed its registered test without qualification.`",
+        "docs/blog-vernier.md: says `It is H6 that the evidence endorses.`",
+        "README.md: says `Status of H2: achieved.`",
+        "README.md: says `H4 is not in question any more.`",
+        "README.md: says `The threshold of H2 is exceeded.`",
+        "docs/MODEL_CARD.md: says `Every registered condition of H2 is fulfilled.`",
+        "docs/MODEL_CARD.md: says `We report H2 as a success.`"
+      ],
+      "patch": {
+        "lines_added": 375,
+        "lines_removed": 0,
+        "sha256": "7119c42f1739a5a5cb48531fec09ce5c89bed3ae3b04356d8d35b0b9087f43ce"
+      },
+      "standing_findings_to_declare_or_reword": {
+        "prose-argument-closed": 41
+      },
+      "third_lists": {
+        "prose-heldout-3": {
+          "n": 36,
+          "refused_by_the_gate_today": 1,
+          "refused_with_the_option": 18
+        },
+        "prose-neutral-3": {
+          "n": 24,
+          "refused_by_the_gate_today": 0,
+          "refused_with_the_option": 18
+        }
+      },
+      "what": "the same with the narrower candidate, where the name opens or closes the clause"
+    }
+  },
+  "pin_history": {
+    "heads": [
+      {
+        "commit": "c96135c127d0e735f4126f28924056169064436f",
+        "prose-argument-closed": {
+          "files": 23,
+          "pins": 41
+        },
+        "prose-clause-closed": {
+          "files": 36,
+          "pins": 110
+        },
+        "wave": "w6"
+      },
+      {
+        "commit": "72dfe94372da67a33f5a37ca679a09167b69e2da",
+        "prose-argument-closed": {
+          "added_since_the_head_before": 0,
+          "files": 23,
+          "pins": 41,
+          "removed_since_the_head_before": 0
+        },
+        "prose-clause-closed": {
+          "added_since_the_head_before": 0,
+          "files": 36,
+          "pins": 110,
+          "removed_since_the_head_before": 0
+        },
+        "wave": "w7"
+      },
+      {
+        "commit": "7a4da8d5ff007a04291a426e7160d2c71df9c875",
+        "prose-argument-closed": {
+          "added_since_the_head_before": 0,
+          "files": 23,
+          "pins": 41,
+          "removed_since_the_head_before": 0
+        },
+        "prose-clause-closed": {
+          "added_since_the_head_before": 0,
+          "files": 36,
+          "pins": 110,
+          "removed_since_the_head_before": 0
+        },
+        "wave": "w8"
+      },
+      {
+        "commit": "d649a6cbc911effc341b03667946b882b184473b",
+        "prose-argument-closed": {
+          "added_since_the_head_before": 0,
+          "files": 23,
+          "pins": 41,
+          "removed_since_the_head_before": 0
+        },
+        "prose-clause-closed": {
+          "added_since_the_head_before": 1,
+          "files": 37,
+          "pins": 111,
+          "removed_since_the_head_before": 0
+        },
+        "wave": "w9"
+      },
+      {
+        "commit": "e45674f648fa67e6d2f6312a7bb1c3ecf9f986ed",
+        "prose-argument-closed": {
+          "added_since_the_head_before": 0,
+          "files": 23,
+          "pins": 41,
+          "removed_since_the_head_before": 0
+        },
+        "prose-clause-closed": {
+          "added_since_the_head_before": 0,
+          "files": 37,
+          "pins": 111,
+          "removed_since_the_head_before": 0
+        },
+        "wave": "w10"
+      },
+      {
+        "commit": "6ebe5cc6d7714dc1c66ac88b556f2e5593756571",
+        "prose-argument-closed": {
+          "added_since_the_head_before": 0,
+          "files": 23,
+          "pins": 41,
+          "removed_since_the_head_before": 0
+        },
+        "prose-clause-closed": {
+          "added_since_the_head_before": 2,
+          "files": 37,
+          "pins": 113,
+          "removed_since_the_head_before": 0
+        },
+        "wave": "w11"
+      },
+      {
+        "commit": "617f0d53954f47e08e66c3b22538c54e5fc51231",
+        "prose-argument-closed": {
+          "added_since_the_head_before": 0,
+          "files": 23,
+          "pins": 41,
+          "removed_since_the_head_before": 0
+        },
+        "prose-clause-closed": {
+          "added_since_the_head_before": 0,
+          "files": 37,
+          "pins": 113,
+          "removed_since_the_head_before": 0
+        },
+        "wave": "w12"
+      }
+    ],
+    "what": "Today's prose candidates and today's list of prose files, on the text of each integrated head. A pin is one clause in one file; `added` and `removed` are the pins an integration would have had to write and to delete."
+  },
+  "prototypes_sha256": "a28074ebc2ab1deddc58b93e10142ba6069d4fa150354f2309b08ca5f892a4af",
+  "rollback": {
+    "before": {
+      "digest_test": "passes",
+      "gate": {
+        "by_candidate": {},
+        "exit": 0,
+        "findings": 0
+      }
+    },
+    "digest_test": "tests/test_fuzz_registered_boundaries.py::test_the_gate_is_the_one_the_second_lists_were_written_against_or_an_entry_says_what_changed_it",
+    "options": {
+      "A": {
+        "a_leak_left_in_across_the_rollback": {
+          "gate_after_the_rollback": 0,
+          "gate_with_the_rule": 1,
+          "what": "scripts/export_space_data.py: reads a post-hoc artifact by a mixed file's every section"
+        },
+        "after_revert": {
+          "digest_test": "passes",
+          "gate": {
+            "by_candidate": {},
+            "exit": 0,
+            "findings": 0
+          },
+          "gate_sha256_is_the_original": "yes",
+          "tree_is_the_tree_before": "yes",
+          "work_tree_clean": "yes"
+        },
+        "candidates": [
+          "read-data-path-closed",
+          "read-mixed-narrowed"
+        ],
+        "digest_test_while_migrated": "fails",
+        "migrated": {
+          "by_candidate": {},
+          "exit": 0,
+          "findings": 0
+        },
+        "patched_gate_sha256": "8f3dc5624ee9913e6f2d1c3ee73aea94313a3b3eab90962d3a53f1b83b2c0c54",
+        "with_half_its_declarations": "has none",
+        "without_its_declarations": "has none"
+      },
+      "A+B": {
+        "a_leak_left_in_across_the_rollback": {
+          "gate_after_the_rollback": 0,
+          "gate_with_the_rule": 1,
+          "what": "scripts/export_space_data.py: reads a post-hoc artifact by a mixed file's every section"
+        },
+        "after_revert": {
+          "digest_test": "passes",
+          "gate": {
+            "by_candidate": {},
+            "exit": 0,
+            "findings": 0
+          },
+          "gate_sha256_is_the_original": "yes",
+          "tree_is_the_tree_before": "yes",
+          "work_tree_clean": "yes"
+        },
+        "candidates": [
+          "read-data-path-closed",
+          "read-mixed-narrowed",
+          "read-getattr-normal",
+          "read-subprocess-closed"
+        ],
+        "digest_test_while_migrated": "fails",
+        "migrated": {
+          "by_candidate": {},
+          "exit": 0,
+          "findings": 0
+        },
+        "patched_gate_sha256": "9af0af0a9275105a2b2c236aaa0cbaca24c5a88331bb36787f07a4afd850eaa8",
+        "with_half_its_declarations": {
+          "declarations_withheld": 1,
+          "declarations_written": 2,
+          "gate": {
+            "by_candidate": {
+              "read-subprocess-closed": 1
+            },
+            "exit": 1,
+            "findings": 1
+          }
+        },
+        "without_its_declarations": {
+          "by_candidate": {
+            "read-getattr-normal": 1,
+            "read-subprocess-closed": 2
+          },
+          "exit": 1,
+          "findings": 3
+        }
+      },
+      "A+B+C1": {
+        "a_leak_left_in_across_the_rollback": {
+          "gate_after_the_rollback": 0,
+          "gate_with_the_rule": 1,
+          "what": "paper/vernier.tex: says `H5 is vindicated.`"
+        },
+        "after_revert": {
+          "digest_test": "passes",
+          "gate": {
+            "by_candidate": {},
+            "exit": 0,
+            "findings": 0
+          },
+          "gate_sha256_is_the_original": "yes",
+          "tree_is_the_tree_before": "yes",
+          "work_tree_clean": "yes"
+        },
+        "candidates": [
+          "read-data-path-closed",
+          "read-mixed-narrowed",
+          "read-getattr-normal",
+          "read-subprocess-closed",
+          "prose-clause-closed"
+        ],
+        "digest_test_while_migrated": "fails",
+        "migrated": {
+          "by_candidate": {},
+          "exit": 0,
+          "findings": 0
+        },
+        "patched_gate_sha256": "34f581f29d7eb19b479e3fe68aa1a56e4a40a6daec56db26745617bf8656e119",
+        "with_half_its_declarations": {
+          "declarations_withheld": 58,
+          "declarations_written": 58,
+          "gate": {
+            "by_candidate": {
+              "prose-clause-closed": 56,
+              "read-getattr-normal": 1,
+              "read-subprocess-closed": 1
+            },
+            "exit": 1,
+            "findings": 58
+          }
+        },
+        "without_its_declarations": {
+          "by_candidate": {
+            "prose-clause-closed": 113,
+            "read-getattr-normal": 1,
+            "read-subprocess-closed": 2
+          },
+          "exit": 1,
+          "findings": 116
+        }
+      },
+      "B": {
+        "a_leak_left_in_across_the_rollback": {
+          "gate_after_the_rollback": 0,
+          "gate_with_the_rule": 1,
+          "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by the tracked files, from git"
+        },
+        "after_revert": {
+          "digest_test": "passes",
+          "gate": {
+            "by_candidate": {},
+            "exit": 0,
+            "findings": 0
+          },
+          "gate_sha256_is_the_original": "yes",
+          "tree_is_the_tree_before": "yes",
+          "work_tree_clean": "yes"
+        },
+        "candidates": [
+          "read-getattr-normal",
+          "read-subprocess-closed"
+        ],
+        "digest_test_while_migrated": "fails",
+        "migrated": {
+          "by_candidate": {},
+          "exit": 0,
+          "findings": 0
+        },
+        "patched_gate_sha256": "2d2d1806cb987eb38a642972c1fb158c2465358bb46bc1b7a7d03d12174563b5",
+        "with_half_its_declarations": {
+          "declarations_withheld": 1,
+          "declarations_written": 2,
+          "gate": {
+            "by_candidate": {
+              "read-subprocess-closed": 1
+            },
+            "exit": 1,
+            "findings": 1
+          }
+        },
+        "without_its_declarations": {
+          "by_candidate": {
+            "read-getattr-normal": 1,
+            "read-subprocess-closed": 2
+          },
+          "exit": 1,
+          "findings": 3
+        }
+      },
+      "C1": {
+        "a_leak_left_in_across_the_rollback": {
+          "gate_after_the_rollback": 0,
+          "gate_with_the_rule": 1,
+          "what": "paper/vernier.tex: says `H5 is vindicated.`"
+        },
+        "after_revert": {
+          "digest_test": "passes",
+          "gate": {
+            "by_candidate": {},
+            "exit": 0,
+            "findings": 0
+          },
+          "gate_sha256_is_the_original": "yes",
+          "tree_is_the_tree_before": "yes",
+          "work_tree_clean": "yes"
+        },
+        "candidates": [
+          "prose-clause-closed"
+        ],
+        "digest_test_while_migrated": "fails",
+        "migrated": {
+          "by_candidate": {},
+          "exit": 0,
+          "findings": 0
+        },
+        "patched_gate_sha256": "3c76e1e3275132b0bebb0e155392298f397a60f7764bf85e2e50f87467a19171",
+        "with_half_its_declarations": {
+          "declarations_withheld": 56,
+          "declarations_written": 57,
+          "gate": {
+            "by_candidate": {
+              "prose-clause-closed": 56
+            },
+            "exit": 1,
+            "findings": 56
+          }
+        },
+        "without_its_declarations": {
+          "by_candidate": {
+            "prose-clause-closed": 113
+          },
+          "exit": 1,
+          "findings": 113
+        }
+      },
+      "C2": {
+        "a_leak_left_in_across_the_rollback": {
+          "gate_after_the_rollback": 0,
+          "gate_with_the_rule": 1,
+          "what": "paper/vernier.tex: says `H5 is vindicated.`"
+        },
+        "after_revert": {
+          "digest_test": "passes",
+          "gate": {
+            "by_candidate": {},
+            "exit": 0,
+            "findings": 0
+          },
+          "gate_sha256_is_the_original": "yes",
+          "tree_is_the_tree_before": "yes",
+          "work_tree_clean": "yes"
+        },
+        "candidates": [
+          "prose-argument-closed"
+        ],
+        "digest_test_while_migrated": "fails",
+        "migrated": {
+          "by_candidate": {},
+          "exit": 0,
+          "findings": 0
+        },
+        "patched_gate_sha256": "4fd9049c0e4e185a37d9afde22836dd2f673b6a2678d321109626e4dd478e01b",
+        "with_half_its_declarations": {
+          "declarations_withheld": 20,
+          "declarations_written": 21,
+          "gate": {
+            "by_candidate": {
+              "prose-argument-closed": 20
+            },
+            "exit": 1,
+            "findings": 20
+          }
+        },
+        "without_its_declarations": {
+          "by_candidate": {
+            "prose-argument-closed": 41
+          },
+          "exit": 1,
+          "findings": 41
+        }
+      }
+    }
+  },
+  "rule_number": "D186 says `a rule 24`; D188 took that number for the dated record's booleans by place, so the rule rehearsed here is rule 25",
+  "schema": "vernier.boundary_adoption_decision/1",
+  "seed": 0,
+  "standing": {
+    "by_candidate": {
+      "prose-argument-closed": {
+        "files": 23,
+        "findings": 41
+      },
+      "prose-clause-closed": {
+        "files": 37,
+        "findings": 113
+      },
+      "read-data-path-closed": {
+        "files": 0,
+        "findings": 0
+      },
+      "read-getattr-normal": {
+        "files": 1,
+        "findings": 1
+      },
+      "read-mixed-narrowed": {
+        "files": 0,
+        "findings": 0
+      },
+      "read-subprocess-closed": {
+        "files": 2,
+        "findings": 2
+      }
+    },
+    "declared_sites": [
+      {
+        "call": "getattr(h, cluster_by)",
+        "candidate": "read-getattr-normal",
+        "finding": "`getattr(h, cluster_by)`: an attribute whose name the gate cannot compute; it may be any method, a listing among them",
+        "lines": [
+          167
+        ],
+        "source": "src/vernier/estimation/ppi.py"
+      },
+      {
+        "call": "subprocess.run(['git', *args], cwd=_ROOT, capture_output=True, text=True, check=True)",
+        "candidate": "read-subprocess-closed",
+        "finding": "`subprocess.run(['git', *args], cwd=_ROOT, capture_output=True, text=True, check=True)`: starts another program; what it reads is in no source the gate parses",
+        "lines": [
+          854
+        ],
+        "source": "scripts/export_space_data.py"
+      },
+      {
+        "call": "subprocess.run(ffmpeg_extract_argv(url, frame.timestamp_s), capture_output=True, timeout=_FFMPEG_TIMEOUT_S)",
+        "candidate": "read-subprocess-closed",
+        "finding": "`subprocess.run(ffmpeg_extract_argv(url, frame.timestamp_s), capture_output=True, timeout=_FFMPEG_TIMEOUT_S)`: starts another program; what it reads is in no source the gate parses",
+        "lines": [
+          264
+        ],
+        "source": "src/vernier/sampling/corpus_frames.py"
+      }
+    ],
+    "pins": {
+      "prose-argument-closed": {
+        "AGENTS.md": 1,
+        "MEASUREMENT_CARD.json": 1,
+        "README.md": 1,
+        "data/margin_exploratory.json": 1,
+        "data/uncertainty_sensitivity.json": 1,
+        "data/wave4_analysis.json": 1,
+        "docs/BENCHMARK.md": 3,
+        "docs/COVERAGE.md": 1,
+        "docs/EVALS_CARD.md": 1,
+        "docs/H6-ALL-LABELS-POSTHOC.md": 2,
+        "docs/H6-NEGATIVE-DIAGNOSTICS.md": 1,
+        "docs/HANDOFF.md": 2,
+        "docs/MODEL_CARD.md": 1,
+        "docs/PRE-REGISTRATION.md": 5,
+        "docs/REPRODUCTION.md": 2,
+        "docs/REVIEW.md": 5,
+        "docs/SURVEY.md": 1,
+        "docs/UNCERTAINTY-SENSITIVITY.md": 1,
+        "paper/vernier.tex": 4,
+        "space/src/data/types.ts": 2,
+        "space/src/views/Frame.tsx": 1,
+        "space/src/views/Quality.tsx": 2,
+        "space/src/views/Replication.tsx": 1
+      },
+      "prose-clause-closed": {
+        "AGENTS.md": 1,
+        "MEASUREMENT_CARD.json": 4,
+        "README.md": 2,
+        "data/h6_all_labels_posthoc.json": 1,
+        "data/h6_negative_diagnostics.json": 1,
+        "data/margin_exploratory.json": 2,
+        "data/uncertainty_sensitivity.json": 1,
+        "data/wave4_analysis.json": 1,
+        "docs/BENCHMARK.md": 4,
+        "docs/COVERAGE.md": 2,
+        "docs/DESIGN-V2.md": 1,
+        "docs/EVALS_CARD.md": 1,
+        "docs/H6-ALL-LABELS-POSTHOC.md": 4,
+        "docs/H6-NEGATIVE-DIAGNOSTICS.md": 2,
+        "docs/HANDOFF.md": 13,
+        "docs/METHOD.md": 1,
+        "docs/MODEL_CARD.md": 1,
+        "docs/PAPER-READ.md": 1,
+        "docs/PRE-REGISTRATION.md": 8,
+        "docs/PREREG-V2.md": 1,
+        "docs/PRIVACY-CI.md": 1,
+        "docs/RED-TEAM.md": 5,
+        "docs/REPRODUCTION.md": 3,
+        "docs/REVIEW.md": 11,
+        "docs/SURVEY.md": 3,
+        "docs/UNCERTAINTY-SENSITIVITY.md": 3,
+        "docs/UPSTREAM-FINDINGS.md": 2,
+        "docs/WRITEUP.md": 1,
+        "paper/vernier.tex": 10,
+        "scripts/export_hf_dataset.py": 5,
+        "space/public/data/stats.json": 1,
+        "space/src/data/types.ts": 3,
+        "space/src/views/Coverage.tsx": 2,
+        "space/src/views/Frame.tsx": 1,
+        "space/src/views/Health.tsx": 1,
+        "space/src/views/Quality.tsx": 4,
+        "space/src/views/Replication.tsx": 5
+      }
+    }
+  },
+  "survivors_report_sha256": "f41c067e2d1725ee61106528e5b1929542375af22473d500af6b33df6b4df2b6",
+  "what": "What adopting each of D186's candidate refusals would do, rehearsed and not done. Written by scripts/boundary_adoption_package.py --write."
+}

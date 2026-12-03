@@ -1,4 +1,4 @@
-"""The owner's package on D186's candidates (D195): the record is of this tree, its counts add up, the gates it
+"""The owner's package on D186's candidates (the entry of docs/DECISIONS.md that `package.DECISION` names): the record is of this tree, its counts add up, the gates it
 builds are the committed candidates appended and nothing else, and nothing is adopted."""
 
 from __future__ import annotations
@@ -145,6 +145,7 @@ def test_the_options_counts_add_up(report: dict[str, Any]) -> None:
     n_attacks = len(attacks.READ_ATTACKS) + len(attacks.READ_REWRITES) + len(attacks.DECLARATION_ATTACKS)
     third = sum(prior["families"][f]["n"] for f in ("prose-heldout-3", "prose-neutral-3", "read-heldout-3", "read-benign-3"))
     assert migration["n_mutants_run"] == len(committed["mutants"]) + third + n_attacks
+    assert migration["survivors_held_by_check_reproduction"] == committed["n_survivors"] - committed["n_survivors_no_gate"]
     assert set(report["options"]) == set(package.OPTIONS)
     for option, entry in report["options"].items():
         after = entry["fuzz_report_after"]
@@ -209,9 +210,59 @@ def test_every_rollback_returns_the_tree_and_every_migration_trips_the_digest_te
             assert leak["gate_with_the_rule"] == 1 and leak["gate_after_the_rollback"] == 0, option
 
 
+def test_a_migration_stopped_half_way_is_refused_for_exactly_what_is_not_yet_declared(report: dict[str, Any]) -> None:
+    for option, entry in report["rollback"]["options"].items():
+        needs = sum(report["standing"]["by_candidate"][c]["findings"] for c in package.OPTIONS[option])
+        halfway = entry["with_half_its_declarations"]
+        if not needs:
+            assert halfway == "has none", option
+            continue
+        assert halfway["declarations_written"] + halfway["declarations_withheld"] == needs, option
+        assert halfway["declarations_written"] - halfway["declarations_withheld"] in (0, 1), option
+        assert halfway["gate"]["findings"] == halfway["declarations_withheld"], option
+        assert halfway["gate"]["exit"] == (1 if halfway["declarations_withheld"] else 0), option
+        assert set(halfway["gate"]["by_candidate"]) <= set(package.OPTIONS[option]), option  # no stale entry, no rule of the gate's own
+        assert halfway["gate"]["findings"] <= entry["without_its_declarations"]["findings"], option
+
+
+def test_half_the_declarations_leave_the_other_half_as_findings_in_this_tree(declared: dict[str, dict[str, dict[str, int]]]) -> None:
+    """Not read from the record: the rule is loaded with half its table and run on this tree, in this process."""
+    tracked = gate.tracked_files(_ROOT)
+    for option in ("B", "C2"):
+        adopted = package.OPTIONS[option]
+        kept, n_kept, n_withheld = package.half(declared, adopted)
+        needs = sum(n for name in adopted for counts in declared.get(name, {}).values() for n in counts.values())
+        assert n_kept + n_withheld == needs and n_kept - n_withheld in (0, 1) and n_withheld > 0, option
+        assert sum(n for by_file in kept.values() for counts in by_file.values() for n in counts.values()) == n_kept
+        for name, by_file in kept.items():
+            for rel, counts in by_file.items():
+                assert all(0 < n <= declared[name][rel][key] for key, n in counts.items())
+        module = package.load_patched(_ROOT, package.patched_source(_ROOT, adopted, kept))
+        found = module.check_adopted_25(_ROOT, tracked)
+        assert len(found) == n_withheld and not any(", stale]" in f for f in found), option
+        whole = package.load_patched(_ROOT, package.patched_source(_ROOT, adopted, declared))
+        assert whole.check_adopted_25(_ROOT, tracked) == [], option
+    assert package.half(declared, package.OPTIONS["A"]) == ({}, 0, 0)
+
+
 def test_the_pin_history_ends_at_a_head_whose_pins_are_counted(report: dict[str, Any]) -> None:
     heads = report["pin_history"]["heads"]
     assert [(h["wave"], h["commit"]) for h in heads] == list(package.INTEGRATED_HEADS)
     for name in proto.PROSE_CANDIDATES:
         for before, after in zip(heads, heads[1:], strict=False):
             assert after[name]["pins"] == before[name]["pins"] + after[name]["added_since_the_head_before"] - after[name]["removed_since_the_head_before"]
+
+
+def test_the_decision_is_named_by_its_heading_and_one_heading_carries_the_phrase() -> None:
+    headings = [line for line in (_ROOT / "docs" / "DECISIONS.md").read_text().splitlines() if line.startswith("## D")]
+    assert sum(package.DECISION in line for line in headings) == 1
+    assert not any(ch.isdigit() for ch in package.DECISION.replace("D186", ""))  # no number an integration could move
+
+
+def test_the_decision_entry_carries_the_records_counts_and_no_others_of_its_own(report: dict[str, Any]) -> None:
+    text = (_ROOT / "docs" / "DECISIONS.md").read_text()
+    start = text.index(next(line for line in text.splitlines() if line.startswith("## D") and package.DECISION in line))
+    following = text.find("\n## D", start + 1)
+    entry = text[start:following if following != -1 else len(text)]
+    assert package.decision_figures(report) in entry, "run `python3 scripts/boundary_adoption_package.py figures` and paste its line"
+    assert "**Adopted: nothing.**" in entry and package.REPORT_JSON in entry
