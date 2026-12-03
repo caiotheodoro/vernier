@@ -6332,7 +6332,7 @@ Written on `hillclimb/w12/vernier-paper-limitations-deviation-disclosure`, cut f
 
 **Reversal.** Each merge is one merge commit and reverts alone, in reverse order; a reverted branch's renumbered entry goes with it and the later numbers stay. Reverting D200's merge requires restoring D195's item with its two tests, or the Limitations again lack what N3 named. Any revert that adds or removes a `docs/` JSON requires the fuzz reports and the survivors report to be retaken, and any revert after the close makes every record of the close stale.
 
-## D202 — The held run gets a completeness record, a dated receipt of GitHub's bytes and a rehearsal of each disposition; wave 12's reports are archived; no disposition is chosen (2026-12-03 UTC)
+## D204 — The held run gets a completeness record, a dated receipt of GitHub's bytes and a rehearsal of each disposition; wave 12's reports are archived; no disposition is chosen (2026-12-03 UTC)
 
 **Status.** Post hoc tooling, on no path to a verdict. The twelfth verifier's N5. No tolerance, factor or function of D141's rule changed; no report moved; the run is held as D164 left it. No frozen file, membership manifest, label or registered record changed. This is not the owner's entry on the rule or on the run, and it names no disposition as the one to take. The number is this branch's and may be changed by the integration that merges it; no generated file cites it.
 
