@@ -6092,7 +6092,7 @@ Written on `hillclimb/w11/vernier-paper-rc-merged-page-read`. No earlier entry i
 
 ---
 
-## D194 — The eleventh integration: ten branches merged, two of them without an entry of their own and entered here; seven entries renumbered; three branches had fixed one paper sentence and one wording is kept; the paper candidate record left stale and said to be; the absence record retaken in the close order (2026-12-03 UTC)
+## D194 — The eleventh integration: ten branches merged, two of them without an entry of their own and entered here; seven entries renumbered; three branches had fixed one paper sentence and one wording is kept; the paper candidate record left stale and said to be; the close not yet made (2026-12-03 UTC)
 
 **Status.** Post hoc, and bookkeeping. No registered analysis, label, membership file, frozen or registered file is changed by the integration's own commits. Base `e45674f` (`hillclimb/w10-integrated-vernier`); branch `hillclimb/w11-integrated-vernier`. The tenth wave's verifier report has no blocking finding; what follows works on its non-blocking items N1 to N10.
 
@@ -6127,7 +6127,7 @@ Written on `hillclimb/w11/vernier-paper-rc-merged-page-read`. No earlier entry i
 
 **The paper candidate record is stale, and is left stale.** `docs/PAPER-RC.{json,md}` as D193 rebuilt them describe `7605de7`, and D193's ledger gives all 26 pages of that candidate a program's read and none a person's. The merged paper is not that candidate: §5's two heavy-tailed sentences are D191's and D192 added sentences to §§4 and 5. No read, by a program or a person, covers the merged pages, so the record is not rebuilt, and `docs/HANDOFF.md` says it is stale (`make check-paper-rc-status`). The ledger's reads stay as reads of `7605de7`.
 
-**The close order.** The absence record is retaken after the last merge and the snapshot retakes, committed alone, and followed only by the files a close writes; `make check-privacy-receipt CLOSE=1` is the check asked of the closed head, and `FRESH=1` fails there by design. What was run, on which commit and with what result is in the integration report and `docs/CI-RUNS.md`, not here.
+**The close is not made by this entry's commit.** The order is: the snapshots `make waiver-chain-status` names, then the absence record retaken and committed alone, followed only by the files a close writes; `make check-privacy-receipt CLOSE=1` is the check asked of the closed head, and `FRESH=1` fails there by design. At this entry's commit none of that has run: the publish plan, the availability snapshot, the post-delete rehearsal and the paper's stamp are of earlier trees, and `docs/CI-RUNS.md` holds no run of this branch. What was run, on which commit and with what result is in the integration report.
 
 **What did not change.** `docs/PRE-REGISTRATION.md`, `docs/PREREG-V2.md`, `docs/RUBRIC.md`, the membership files, the labels, the registered records and sections and their lock files, `MEASUREMENT_CARD.json` and `CITATION.cff`. No rule of the registered-boundary gate is adopted from D186's candidates; D149's equality stands; D141's rule, D174's wording, the raters' conflicts and the Hub upload remain the owner's. No tag, deposit, upload, pull request, version rename or arXiv action. H2's registered verdict is what it was.
 
