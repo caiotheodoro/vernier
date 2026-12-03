@@ -400,7 +400,9 @@ def test_the_second_lists_were_committed_alone_after_rule_23_and_are_unedited() 
 # changes left, and the entry that says so:
 # D188 changed it again: rule 24 (a dated record's booleans by place) and two keys of the paper-read record renamed.
 # Rule 24 reads JSON records under docs/, which neither second list writes into; that entry says the same two things.
-_GATE_SINCE_THE_SECOND_LISTS = ("3cd5c9b6d369640656ee0b5a9ed218b3c36440929eb1195851434834dee7e8c4", "D188")
+# D201, the twelfth integration, changed it again: one record (docs/PRIVACY-CLOSE-ATTACKS.json) listed under rules 19
+# and 24 with its two boolean keys. Neither second list writes into that record; that entry says the same two things.
+_GATE_SINCE_THE_SECOND_LISTS = ("1c4f51081d09355cd0d6c5a8769ab81e352984066e0eeeb729e690b9c9705ae3", "D201")
 
 
 def test_the_gate_is_the_one_the_second_lists_were_written_against_or_an_entry_says_what_changed_it(report: dict[str, Any]) -> None:

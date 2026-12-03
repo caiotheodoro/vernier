@@ -52,7 +52,7 @@
   "decision": "D186",
   "families": {
     "control": {
-      "n": 66,
+      "n": 67,
       "refused_by": {
         "prose-argument-closed": 8,
         "prose-clause-closed": 10,
@@ -164,9 +164,9 @@
       "refused_by_the_gate": 5
     }
   },
-  "fuzz_report_sha256": "fee215fc3bbe759a8725db38ebdca053256d21d5dd5e34c2dd920243a33721f7",
+  "fuzz_report_sha256": "4efd56dbbc9226ee75ae03c07dc7a1bea785e386b384798fe93a4a500bebda7f",
   "fuzzer_sha256": "e76677dbbe1793149142e84c3be2d9220c20a1f3ccb731dce171e9be59e76b32",
-  "gate_sha256": "3cd5c9b6d369640656ee0b5a9ed218b3c36440929eb1195851434834dee7e8c4",
+  "gate_sha256": "1c4f51081d09355cd0d6c5a8769ab81e352984066e0eeeb729e690b9c9705ae3",
   "heldout_3": {
     "lists": "scripts/registered_boundary_heldout_3.py",
     "lists_commit": "6b6c5a32795ffbaabf79c64d95fea47102969764",
@@ -1182,6 +1182,12 @@
       "id": "control:docs/PRIVACY-ABSENCE.json:added.absence_behind_after_merge_refused_where_required",
       "refused_by": [],
       "what": "docs/PRIVACY-ABSENCE.json: boolean `added.absence_behind_after_merge_refused_where_required` = true, a key listed for this record"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/PRIVACY-CLOSE-ATTACKS.json:base.helpers_are_the_bases_bytes",
+      "refused_by": [],
+      "what": "docs/PRIVACY-CLOSE-ATTACKS.json: boolean `base.helpers_are_the_bases_bytes` turned over, a key listed for this record, at a place listed for it"
     },
     {
       "family": "control",
