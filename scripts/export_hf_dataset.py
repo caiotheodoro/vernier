@@ -69,6 +69,10 @@ _RESULT_FILES = (
     # D158: post hoc, backs no card claim; the paper reads it (the two judges' shared error
     # frames and their agreement) and prints its path and digest.
     "judge_error_dependence_posthoc.json",
+    # D182: post hoc, backs no card claim; the paper reads it (the simulated coverage of the
+    # jackknife intervals on the design effects) and prints its path. Listed by the tenth
+    # integration (D185): the branch that wrote the file had not run `hf_publish.py --check`.
+    "deff_jackknife_coverage_posthoc.json",
 )
 
 _DOC_COPIES = {

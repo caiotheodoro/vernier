@@ -397,7 +397,9 @@
       "sha256_locked": null
     }
   ],
-  "findings": [],
+  "findings": [
+    "scripts/export_hf_dataset.py: ships the post-hoc artifact `deff_jackknife_coverage_posthoc.json` with no entry in HUB_POSTHOC_SHIPPED. Name the decision that ships it"
+  ],
   "hub_export_ships": [
     {
       "decision": null,
@@ -473,10 +475,15 @@
       "decision": "D158",
       "kind": "post_hoc",
       "path": "data/judge_error_dependence_posthoc.json"
+    },
+    {
+      "decision": null,
+      "kind": "post_hoc",
+      "path": "data/deff_jackknife_coverage_posthoc.json"
     }
   ],
   "lock": "docs/REGISTERED-RECORDS.sha256",
-  "n_findings": 0,
+  "n_findings": 1,
   "post_hoc_alternatives": [
     {
       "acknowledged_by": "D114",
