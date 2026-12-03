@@ -384,8 +384,13 @@ def test_file_is_registered_as_post_hoc_and_regenerated_after_d182s() -> None:
     derived = {d.path: d for d in check_registered_boundaries.DERIVED}
     assert derived[_REL].kind == "post_hoc" and derived[_REL].label == ("status", "post_hoc")
     assert derived[_REL].generator == "scripts/deff_interval_calibration_posthoc.py"
+    # D210 (the thirteenth integration) took the file out of the two registries below, as D206 left it to
+    # choose: about six minutes of one core in each of three places of a hosted run that stops at 45 minutes.
+    # What holds the file is said here so that neither list gains or loses it silently: the one-cell
+    # regeneration above in `make test`, and the script's own `--check` (whole file, not in `validate`).
     for module, attribute in ((check_deterministic_artifacts, "GENERATORS"), (check_reproduction, "STEPS")):
         flat = [path for step in getattr(module, attribute) for path in step.outputs]
-        assert flat.index(_REL) > flat.index("data/deff_jackknife_coverage_posthoc.json"), attribute
+        assert _REL not in flat and "data/deff_jackknife_coverage_posthoc.json" in flat, attribute
+    assert "--check" in (_ROOT / "scripts" / "deff_interval_calibration_posthoc.py").read_text()
     assert f"!{_REL}" in (_ROOT / ".gitignore").read_text().splitlines()
     assert "deff-interval-calibration:" in (_ROOT / "Makefile").read_text()

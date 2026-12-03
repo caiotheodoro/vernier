@@ -91,12 +91,10 @@ GENERATORS: tuple[Generator, ...] = (
         ("scripts/deff_jackknife_coverage_posthoc.py",),
         ("data/deff_jackknife_coverage_posthoc.json",),
     ),
-    # D206: reads the artifact above (its multipliers and its coverage, which it must agree with).
-    Generator(
-        "deff-interval-calibration",
-        ("scripts/deff_interval_calibration_posthoc.py",),
-        ("data/deff_interval_calibration_posthoc.json",),
-    ),
+    # D206's data/deff_interval_calibration_posthoc.json is not regenerated here (D210): its run is about six
+    # minutes of one core, this gate runs twice in a hosted run and `check-reproduction` once more, and the hosted
+    # job stops at 45 minutes. `python3 scripts/deff_interval_calibration_posthoc.py --check` compares the whole
+    # file with a fresh run; `tests/test_deff_interval_calibration_posthoc.py` regenerates one cell in `make test`.
     Generator("ppi-coverage", ("scripts/ppi_coverage_posthoc.py",), ("data/ppi_coverage_posthoc.json",)),
     # D133: reads the artifact above, so it runs after it.
     Generator("ppi-coverage-profile", ("scripts/ppi_coverage_profile_posthoc.py",), ("data/ppi_coverage_profile_posthoc.json",)),

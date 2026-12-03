@@ -88,11 +88,8 @@ STEPS: tuple[Step, ...] = (
         ("scripts/deff_jackknife_coverage_posthoc.py",),
         ("data/deff_jackknife_coverage_posthoc.json",),
     ),
-    Step(
-        "deff-interval-calibration",
-        ("scripts/deff_interval_calibration_posthoc.py",),
-        ("data/deff_interval_calibration_posthoc.json",),
-    ),
+    # D210: data/deff_interval_calibration_posthoc.json (D206) is not a step here; see the same note in
+    # scripts/check_deterministic_artifacts.py. Its own `--check` is the whole-file comparison.
     Step("ppi-coverage", ("scripts/ppi_coverage_posthoc.py",), ("data/ppi_coverage_posthoc.json",)),
     Step("ppi-coverage-profile", ("scripts/ppi_coverage_profile_posthoc.py",), ("data/ppi_coverage_profile_posthoc.json",)),
     Step("ppi-coverage-surface", ("scripts/ppi_coverage_surface_posthoc.py",), ("data/ppi_coverage_surface_posthoc.json",)),
