@@ -282,6 +282,44 @@
       "taken_at_commit": "52d81ac7e3e8b4956aa5e893aaf51387f8163cd8",
       "unfinished": [],
       "workflow": ".github/workflows/ci.yml"
+    },
+    {
+      "concluded_otherwise": 157,
+      "concluded_success": 61,
+      "listing": {
+        "http_status": 200,
+        "pages_read": 3,
+        "runs_read": 244,
+        "state": "read to the end",
+        "total_runs": 244
+      },
+      "newest_run_created_at": "2026-12-03T13:36:03Z",
+      "observed_at": "2026-12-03T14:13:56Z",
+      "red_runs_added": [],
+      "red_runs_already_held": 157,
+      "repository": "caiotheodoro/vernier",
+      "runs_of_the_commit_itself": [],
+      "runs_on_other_commits": 26,
+      "runs_on_this_history": 218,
+      "runs_since_previous_observation": {
+        "commits": 7,
+        "previous_observation": {
+          "observed_at": "2026-12-03T13:29:45Z",
+          "taken_at_commit": "52d81ac7e3e8b4956aa5e893aaf51387f8163cd8"
+        },
+        "runs": [
+          {
+            "attempt": 1,
+            "branch": "hillclimb/w12-integrated-vernier",
+            "head_sha": "acc3fa20632c9b124e4e2084e6de52211d6ed906",
+            "run_id": 47117401499,
+            "state": "failure"
+          }
+        ]
+      },
+      "taken_at_commit": "21d551adaa40eea5ae2b4c075b5163e9a96095d3",
+      "unfinished": [],
+      "workflow": ".github/workflows/ci.yml"
     }
   ],
   "red_runs": [
@@ -1224,6 +1262,36 @@
       "recorded_from_observation_of": "2026-12-03T07:30:09Z",
       "run_id": 47031107863,
       "url": "https://github.com/caiotheodoro/vernier/actions/runs/47031107863"
+    },
+    {
+      "attempt": 1,
+      "branch": "hillclimb/w12-integrated-vernier",
+      "conclusion": "failure",
+      "created_at": "2026-12-03T13:36:03Z",
+      "event": "push",
+      "head_sha": "acc3fa20632c9b124e4e2084e6de52211d6ed906",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "failed_steps": [],
+          "name": "history"
+        },
+        {
+          "conclusion": "success",
+          "failed_steps": [],
+          "name": "space"
+        },
+        {
+          "conclusion": "failure",
+          "failed_steps": [
+            "Run make validate"
+          ],
+          "name": "validate"
+        }
+      ],
+      "recorded_from_observation_of": "2026-12-03T14:10:13Z",
+      "run_id": 47117401499,
+      "url": "https://github.com/caiotheodoro/vernier/actions/runs/47117401499"
     },
     {
       "attempt": 1,
