@@ -769,3 +769,45 @@ def test_the_papers_d186_sentences_hold_for_the_committed_counts(payload: dict[s
     assert "exact tests of all \\vernierGoldPowPooledNGold{} gold frames" in prose
     assert "not independent of one another" in prose
     assert "weak reassurance" in prose
+
+
+def test_the_papers_d195_sentence_on_the_blind_side_holds_for_the_committed_cells(payload: dict[str, Any]) -> None:
+    """D195: the low end of the paper's range of separable differences comes from a cell whose test
+    is blind on one side, and the paper says how many such cells there are and why."""
+    prose = re.sub(r"\s+", " ", _PAPER.read_text())
+    block, selection = payload["gold_selection_power"], payload["gold_selection_check"]
+    assert (
+        "In \\vernierGoldPowNoHigher{} of those cells the test could not have separated a gold rate above "
+        "the unlabelled one at any size" in prose
+    )
+    assert "every gold frame answering yes would not be below the level" in prose
+    blind = []
+    lowest = None
+    for corpus, per_task in block["cells"].items():
+        for task, per_arm in per_task.items():
+            for arm, cell in per_arm.items():
+                n_gold = selection["cells"][corpus][task][arm]["n_gold"]
+                top = cell["gold_positive_counts_not_below_alpha"][1]
+                # no count above the run exists exactly when the run ends at every gold frame positive
+                assert (cell["smallest_difference_below_alpha_gold_higher_pp"] is None) == (top == n_gold)
+                if top == n_gold:
+                    blind.append((corpus, task, arm))
+                if lowest is None or cell["smallest_detectable_abs_difference_pp"] < lowest[0]:
+                    lowest = (cell["smallest_detectable_abs_difference_pp"], (corpus, task, arm))
+    summary = block["summary"]
+    assert len(blind) == summary["n_cells_in_which_no_higher_gold_rate_is_below_alpha"] > 0
+    # the sentence names one side only: no cell is blind to a lower gold rate
+    assert summary["n_cells_in_which_no_lower_gold_rate_is_below_alpha"] == 0
+    # why the sentence is needed: the range's low end is a blind cell's lower side
+    assert lowest is not None and lowest[1] in blind
+    assert lowest[0] == summary["smallest_detectable_abs_difference_pp_min"]
+    # "the model answers yes so often there": each blind cell's unlabelled rate is above every other cell's
+    rate = {
+        (c, t, a): cell["rate_on_unlabelled"]
+        for c, per_task in selection["cells"].items()
+        for t, per_arm in per_task.items()
+        for a, cell in per_arm.items()
+    }
+    assert min(rate[k] for k in blind) > max(v for k, v in rate.items() if k not in blind)
+    macros = (_PAPER.parent / "generated" / "macros.tex").read_text()
+    assert f"\\newcommand{{\\vernierGoldPowNoHigher}}{{{len(blind)}}}" in macros

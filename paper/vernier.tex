@@ -556,7 +556,10 @@ positive rate on the gold frames from its rate on the unlabelled frames (smalles
 $p = \vernierGoldSelMinP{}$; post hoc, same file), which at \vernierGoldSelNMin{} to
 \vernierGoldSelNMax{} gold frames an arm is weak reassurance: the largest difference seen is
 \vernierGoldSelMaxDiff{}\,pp, and the smallest difference a cell's test could have separated
-is \vernierGoldPowDetectMin{} to \vernierGoldPowDetectMax{}\,pp. The three corpora taken
+is \vernierGoldPowDetectMin{} to \vernierGoldPowDetectMax{}\,pp. In
+\vernierGoldPowNoHigher{} of those cells the test could not have separated a gold rate above
+the unlabelled one at any size: the model answers yes so often there that every gold frame
+answering yes would not be below the level. The three corpora taken
 together give \vernierGoldPowPooledN{} exact tests of all \vernierGoldPowPooledNGold{} gold
 frames, one for each task and arm and not independent of one another; none separates the two
 rates either (smallest $p = \vernierGoldPowPooledMinP{}$).
@@ -884,6 +887,15 @@ together:
       changes \vernierCovReadingsChanged{} margin reading. The simulation is post hoc, covers
       four populations near the observed tables and not all populations, and takes the single
       rater as truth. No corrected interval is offered for a single-corpus prevalence.
+\item \textbf{The intervals on the design effects are nominal, and the check on how the gold
+      frames were drawn is weak.} The jackknife intervals on the design effects do not hold
+      their level in simulation and miss low, so that the worker design effects
+      lie below the H2 threshold rests on the points and on most of the alternative intervals,
+      not on all (\S\ref{sec:cluster}). Gold correction assumes the gold frames are a random
+      draw of the frames the unlabelled set comes from. The only check made compares the
+      model's answers on the two sets, cannot see a selection the model's answer does not
+      track, and at these gold counts could not have separated a difference of several points
+      (\S\ref{sec:prevalence}). Both the simulation and the check are post hoc.
 \item \textbf{Missing evaluation cluster identifiers.} Evaluation parquets ship bare UUID4 frame
       IDs with no worker, factory, or participant linkage. All evaluation-arm PPI++ intervals are
       therefore iid lower bounds on width; our cluster-sensitivity intervals
@@ -1079,7 +1091,10 @@ evaluation cluster-sensitivity bounds and the jackknife intervals for the design
 (\S\ref{sec:cluster}), the vendor-label agreement and
 domain error rates, the paired test of net over-calling (Appendix~\ref{app:netbias}) and its
 reading under the rater's review labels (\S\ref{sec:errdir}), the
-simulated coverage of the gold-corrected intervals (Appendix~\ref{app:coverage}), and the
+simulated coverage of the gold-corrected intervals (Appendix~\ref{app:coverage}), the
+dependence between the two arms' errors and estimates and the comparison of the model's answers
+on gold and unlabelled frames (\S\ref{sec:errdir}, \S\ref{sec:prevalence}), the simulated
+coverage of the jackknife intervals (\S\ref{sec:cluster}), and the
 constant-baseline check on the probe (\S\ref{sec:secondary}) were
 added outside the frozen registration and are reported as exploratory or post hoc. \\
 \bottomrule
