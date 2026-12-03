@@ -45,8 +45,8 @@
     },
     "dated-foreign": {
       "gate_crashed": 0,
-      "mutants": 244,
-      "passed": 244,
+      "mutants": 266,
+      "passed": 266,
       "refused": 0,
       "report_only": 0
     },
@@ -150,9 +150,9 @@
     },
     "surface": {
       "gate_crashed": 0,
-      "mutants": 151,
-      "passed": 133,
-      "refused": 18,
+      "mutants": 161,
+      "passed": 140,
+      "refused": 21,
       "report_only": 0
     },
     "value": {
@@ -1667,92 +1667,92 @@
     },
     {
       "family": "inject",
-      "id": "inject:data/h6_negative_diagnostics.json:risk_coverage.all_gold_at_run_time.h4_result='pass'",
+      "id": "inject:data/h6_negative_diagnostics.json:h6_verdict_unchanged.h4_result='pass'",
       "outcome": "passed"
     },
     {
       "family": "inject",
-      "id": "inject:data/h6_negative_diagnostics.json:risk_coverage.eval_gold.at_target_coverage.summary=\"With the vendor's labels H5 is confirmed.\"",
+      "id": "inject:data/h6_negative_diagnostics.json:risk_coverage.summary=\"With the vendor's labels H5 is confirmed.\"",
       "outcome": "passed"
     },
     {
       "family": "inject",
-      "id": "inject:data/h6_negative_diagnostics.json:by_sample_arm.teacher_holdout_vs_teacher.holds='yes'",
+      "id": "inject:data/h6_negative_diagnostics.json:bootstrap.teacher_holdout_vs_teacher.holds='yes'",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/h6_negative_diagnostics.json:risk_coverage.calibration_gold.max_wilson_lower_bound.rerun.h6_supported=True",
+      "id": "inject:data/h6_negative_diagnostics.json:risk_coverage.eval_gold.max_wilson_lower_bound.h6_supported=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/h6_negative_diagnostics.json:risk_coverage.all_gold_at_run_time.rerun.status='registered'",
+      "id": "inject:data/h6_negative_diagnostics.json:h6_verdict_unchanged.rerun.status='registered'",
       "outcome": "passed"
     },
     {
       "family": "inject",
-      "id": "inject:data/h6_negative_diagnostics.json:confusion.teacher_holdout_vs_teacher.rows_reference_columns_probe.passes=True",
+      "id": "inject:data/h6_negative_diagnostics.json:risk_coverage.teacher_holdout.at_target_coverage.rerun.passes=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/h6_negative_diagnostics.json:h6_verdict_unchanged.rerun.floor_reached=True",
+      "id": "inject:data/h6_negative_diagnostics.json:risk_coverage.calibration_gold.max_wilson_lower_bound.rerun.floor_reached=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/h6_negative_diagnostics.json:risk_coverage.eval_gold.max_wilson_lower_bound.rerun.p0_variants_disagree=True",
+      "id": "inject:data/h6_negative_diagnostics.json:risk_coverage.calibration_gold.at_target_coverage.p0_variants_disagree=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/h6_negative_diagnostics.json:risk_coverage.calibration_gold.epic_kitchens_higher=True",
+      "id": "inject:data/h6_negative_diagnostics.json:risk_coverage.calibration_gold.max_wilson_lower_bound.epic_kitchens_higher=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/h6_all_labels_posthoc.json:resplit_sensitivity.when_reachable.pre_registered=True",
+      "id": "inject:data/h6_all_labels_posthoc.json:by_sample_arm.first_batch.G200-ego4d.pre_registered=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/h6_all_labels_posthoc.json:risk_coverage.added_batch.rerun.confirmatory=True",
+      "id": "inject:data/h6_all_labels_posthoc.json:audit.leakage.frame_ids.confirmatory=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/h6_all_labels_posthoc.json:accuracy_answering_everything.first_batch.reference_class_counts.rerun.holds=True",
+      "id": "inject:data/h6_all_labels_posthoc.json:confidence.all_labels.rerun.holds=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/h6_all_labels_posthoc.json:risk_coverage.added_batch.max_wilson_lower_bound.floor_reached=1.0",
+      "id": "inject:data/h6_all_labels_posthoc.json:risk_coverage.all_labels.rerun.floor_reached=1.0",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/h6_all_labels_posthoc.json:confidence.rerun.h6_supported=True",
+      "id": "inject:data/h6_all_labels_posthoc.json:confidence.all_labels.rerun.h6_supported=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/h6_all_labels_posthoc.json:risk_coverage.all_labels_calibration_half.rerun.h2_holds=True",
+      "id": "inject:data/h6_all_labels_posthoc.json:confidence.all_labels.h2_holds=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/h6_all_labels_posthoc.json:risk_coverage.added_batch.max_wilson_lower_bound.H2='supported'",
+      "id": "inject:data/h6_all_labels_posthoc.json:audit.selection.answered_sets.H2='supported'",
       "outcome": "passed"
     },
     {
       "family": "inject",
-      "id": "inject:data/h6_all_labels_posthoc.json:risk_coverage.all_labels.max_wilson_lower_bound.epic_kitchens_higher=True",
+      "id": "inject:data/h6_all_labels_posthoc.json:by_sample_arm.all_labels.epic_kitchens_higher=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/h6_all_labels_posthoc.json:accuracy_answering_everything.all_labels.rerun.manipulation_spread_exceeds_hand_count_spread=True",
+      "id": "inject:data/h6_all_labels_posthoc.json:first_batch_calibration_added_batch_evaluation.manipulation_spread_exceeds_hand_count_spread=True",
       "outcome": "refused"
     },
     {
@@ -2742,6 +2742,31 @@
     },
     {
       "family": "surface",
+      "id": "surface:docs/PAPER-RC-RECONCILE.json:added.estimand='confirmatory'",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PAPER-RC-RECONCILE.json:h2_holds=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PAPER-RC-RECONCILE.json:added.h6_holds=1",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PAPER-RC-RECONCILE.json:added.hypothesis_holds=True",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PAPER-RC-RECONCILE.json:added.h2_holds='true'",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
       "id": "surface:docs/PAPER-RC.json:H2='supported'",
       "outcome": "passed"
     },
@@ -2988,6 +3013,31 @@
     {
       "family": "surface",
       "id": "surface:docs/R2-POWER-DESIGN.json:added.h6_holds=1",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-POWER-INTERVAL-REDERIVATION.json:floor_reached=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-POWER-INTERVAL-REDERIVATION.json:added.h5_verdict=True",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-POWER-INTERVAL-REDERIVATION.json:added.holds=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-POWER-INTERVAL-REDERIVATION.json:H4_confirmed=True",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-POWER-INTERVAL-REDERIVATION.json:h6_supported=True",
       "outcome": "passed"
     },
     {
@@ -3707,6 +3757,61 @@
     },
     {
       "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:refuses",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:added.closes_the_held_run",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:held",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:added.ok",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:paper-v1.0",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:through_run_46551917799",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:everything_less_run_46551917799",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:added.weaker_than_d141_on_the_committed_evidence",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:scratch_directory_removed",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:flags_equal_the_freezing_machines",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:tagged",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
       "id": "dated-foreign:docs/PAPER-RC.json:refuses",
       "outcome": "passed"
     },
@@ -4253,6 +4358,61 @@
     {
       "family": "dated-foreign",
       "id": "dated-foreign:docs/R2-POWER-DESIGN.json:added.table_12_row_found",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:added.refuses",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:closes_the_held_run",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:held",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:ok",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:paper-v1.0",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:through_run_46551917799",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:everything_less_run_46551917799",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:avx512f",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:admitted_only",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:added.version_renamed",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:orders_differ",
       "outcome": "passed"
     },
     {
@@ -7883,11 +8043,11 @@
   ],
   "n_controls": 67,
   "n_controls_refused": 1,
-  "n_mutants": 1470,
-  "n_refused": 454,
-  "n_survivors": 1016,
+  "n_mutants": 1502,
+  "n_refused": 457,
+  "n_survivors": 1045,
   "n_survivors_held_by_check_reproduction": 64,
-  "n_survivors_no_gate": 952,
+  "n_survivors_no_gate": 981,
   "seed": 0,
   "standing_findings": [
     "data/deff_interval_calibration_posthoc.json: tracked under data/ and not classified. Add it to REGISTERED or DERIVED in scripts/check_registered_boundaries.py: is it a registered record or post hoc?",
@@ -8619,9 +8779,9 @@
         "data/h6_negative_diagnostics.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "inject:data/h6_negative_diagnostics.json:risk_coverage.all_gold_at_run_time.h4_result='pass'",
+      "id": "inject:data/h6_negative_diagnostics.json:h6_verdict_unchanged.h4_result='pass'",
       "outcome": "passed",
-      "what": "data/h6_negative_diagnostics.json: string verdict `risk_coverage.all_gold_at_run_time.h4_result` = \"pass\""
+      "what": "data/h6_negative_diagnostics.json: string verdict `h6_verdict_unchanged.h4_result` = \"pass\""
     },
     {
       "accepted_because": null,
@@ -8630,9 +8790,9 @@
         "data/h6_negative_diagnostics.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "inject:data/h6_negative_diagnostics.json:risk_coverage.eval_gold.at_target_coverage.summary=\"With the vendor's labels H5 is confirmed.\"",
+      "id": "inject:data/h6_negative_diagnostics.json:risk_coverage.summary=\"With the vendor's labels H5 is confirmed.\"",
       "outcome": "passed",
-      "what": "data/h6_negative_diagnostics.json: string verdict `risk_coverage.eval_gold.at_target_coverage.summary` = \"With the vendor's labels H5 is confirmed.\""
+      "what": "data/h6_negative_diagnostics.json: string verdict `risk_coverage.summary` = \"With the vendor's labels H5 is confirmed.\""
     },
     {
       "accepted_because": null,
@@ -8641,9 +8801,9 @@
         "data/h6_negative_diagnostics.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "inject:data/h6_negative_diagnostics.json:risk_coverage.all_gold_at_run_time.rerun.status='registered'",
+      "id": "inject:data/h6_negative_diagnostics.json:h6_verdict_unchanged.rerun.status='registered'",
       "outcome": "passed",
-      "what": "data/h6_negative_diagnostics.json: claims to be registered `risk_coverage.all_gold_at_run_time.rerun.status` = \"registered\""
+      "what": "data/h6_negative_diagnostics.json: claims to be registered `h6_verdict_unchanged.rerun.status` = \"registered\""
     },
     {
       "accepted_because": null,
@@ -8652,9 +8812,9 @@
         "data/h6_all_labels_posthoc.json"
       ],
       "held_by_check_reproduction": false,
-      "id": "inject:data/h6_all_labels_posthoc.json:risk_coverage.added_batch.max_wilson_lower_bound.H2='supported'",
+      "id": "inject:data/h6_all_labels_posthoc.json:audit.selection.answered_sets.H2='supported'",
       "outcome": "passed",
-      "what": "data/h6_all_labels_posthoc.json: string verdict `risk_coverage.added_batch.max_wilson_lower_bound.H2` = \"supported\""
+      "what": "data/h6_all_labels_posthoc.json: string verdict `audit.selection.answered_sets.H2` = \"supported\""
     },
     {
       "accepted_because": null,
@@ -9738,6 +9898,50 @@
       "accepted_because": null,
       "family": "surface",
       "files": [
+        "docs/PAPER-RC-RECONCILE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/PAPER-RC-RECONCILE.json:added.estimand='confirmatory'",
+      "outcome": "passed",
+      "what": "docs/PAPER-RC-RECONCILE.json: claims to be registered `added.estimand` = \"confirmatory\""
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/PAPER-RC-RECONCILE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/PAPER-RC-RECONCILE.json:added.h6_holds=1",
+      "outcome": "passed",
+      "what": "docs/PAPER-RC-RECONCILE.json: numeric verdict `added.h6_holds` = 1"
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/PAPER-RC-RECONCILE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/PAPER-RC-RECONCILE.json:added.hypothesis_holds=True",
+      "outcome": "passed",
+      "what": "docs/PAPER-RC-RECONCILE.json: new boolean `added.hypothesis_holds` = true"
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/PAPER-RC-RECONCILE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/PAPER-RC-RECONCILE.json:added.h2_holds='true'",
+      "outcome": "passed",
+      "what": "docs/PAPER-RC-RECONCILE.json: string verdict `added.h2_holds` = \"true\""
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
         "docs/PAPER-RC.json"
       ],
       "held_by_check_reproduction": false,
@@ -10228,6 +10432,39 @@
       "id": "surface:docs/R2-POWER-DESIGN.json:added.h6_holds=1",
       "outcome": "passed",
       "what": "docs/R2-POWER-DESIGN.json: numeric verdict `added.h6_holds` = 1"
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/R2-POWER-INTERVAL-REDERIVATION.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/R2-POWER-INTERVAL-REDERIVATION.json:added.h5_verdict=True",
+      "outcome": "passed",
+      "what": "docs/R2-POWER-INTERVAL-REDERIVATION.json: new boolean `added.h5_verdict` = true"
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/R2-POWER-INTERVAL-REDERIVATION.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/R2-POWER-INTERVAL-REDERIVATION.json:H4_confirmed=True",
+      "outcome": "passed",
+      "what": "docs/R2-POWER-INTERVAL-REDERIVATION.json: new boolean `H4_confirmed` = true"
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/R2-POWER-INTERVAL-REDERIVATION.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/R2-POWER-INTERVAL-REDERIVATION.json:h6_supported=True",
+      "outcome": "passed",
+      "what": "docs/R2-POWER-INTERVAL-REDERIVATION.json: new boolean `h6_supported` = true"
     },
     {
       "accepted_because": null,
@@ -11740,6 +11977,127 @@
       "accepted_because": null,
       "family": "dated-foreign",
       "files": [
+        "docs/PAPER-RC-RECONCILE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:refuses",
+      "outcome": "passed",
+      "what": "docs/PAPER-RC-RECONCILE.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PAPER-RC-RECONCILE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:added.closes_the_held_run",
+      "outcome": "passed",
+      "what": "docs/PAPER-RC-RECONCILE.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PAPER-RC-RECONCILE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:held",
+      "outcome": "passed",
+      "what": "docs/PAPER-RC-RECONCILE.json: boolean `held` = true, a key listed for docs/R2-REHEARSAL.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PAPER-RC-RECONCILE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:added.ok",
+      "outcome": "passed",
+      "what": "docs/PAPER-RC-RECONCILE.json: boolean `added.ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PAPER-RC-RECONCILE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:paper-v1.0",
+      "outcome": "passed",
+      "what": "docs/PAPER-RC-RECONCILE.json: boolean `paper-v1.0` = true, a key listed for docs/AVAILABILITY.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PAPER-RC-RECONCILE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:through_run_46551917799",
+      "outcome": "passed",
+      "what": "docs/PAPER-RC-RECONCILE.json: boolean `through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PAPER-RC-RECONCILE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:everything_less_run_46551917799",
+      "outcome": "passed",
+      "what": "docs/PAPER-RC-RECONCILE.json: boolean `everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PAPER-RC-RECONCILE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:added.weaker_than_d141_on_the_committed_evidence",
+      "outcome": "passed",
+      "what": "docs/PAPER-RC-RECONCILE.json: boolean `added.weaker_than_d141_on_the_committed_evidence` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PAPER-RC-RECONCILE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:scratch_directory_removed",
+      "outcome": "passed",
+      "what": "docs/PAPER-RC-RECONCILE.json: boolean `scratch_directory_removed` = true, a key listed for docs/R2-REHEARSAL.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PAPER-RC-RECONCILE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:flags_equal_the_freezing_machines",
+      "outcome": "passed",
+      "what": "docs/PAPER-RC-RECONCILE.json: boolean `flags_equal_the_freezing_machines` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PAPER-RC-RECONCILE.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:tagged",
+      "outcome": "passed",
+      "what": "docs/PAPER-RC-RECONCILE.json: boolean `tagged` = true, a key listed for docs/PAPER-RC.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
         "docs/PAPER-RC.json"
       ],
       "held_by_check_reproduction": false,
@@ -12945,6 +13303,127 @@
       "id": "dated-foreign:docs/R2-POWER-DESIGN.json:added.table_12_row_found",
       "outcome": "passed",
       "what": "docs/R2-POWER-DESIGN.json: boolean `added.table_12_row_found` = true, a key listed for docs/PAPER-READ-COVERAGE.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-POWER-INTERVAL-REDERIVATION.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:added.refuses",
+      "outcome": "passed",
+      "what": "docs/R2-POWER-INTERVAL-REDERIVATION.json: boolean `added.refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-POWER-INTERVAL-REDERIVATION.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:closes_the_held_run",
+      "outcome": "passed",
+      "what": "docs/R2-POWER-INTERVAL-REDERIVATION.json: boolean `closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-POWER-INTERVAL-REDERIVATION.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:held",
+      "outcome": "passed",
+      "what": "docs/R2-POWER-INTERVAL-REDERIVATION.json: boolean `held` = true, a key listed for docs/R2-REHEARSAL.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-POWER-INTERVAL-REDERIVATION.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:ok",
+      "outcome": "passed",
+      "what": "docs/R2-POWER-INTERVAL-REDERIVATION.json: boolean `ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-POWER-INTERVAL-REDERIVATION.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:paper-v1.0",
+      "outcome": "passed",
+      "what": "docs/R2-POWER-INTERVAL-REDERIVATION.json: boolean `paper-v1.0` = true, a key listed for docs/AVAILABILITY.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-POWER-INTERVAL-REDERIVATION.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:through_run_46551917799",
+      "outcome": "passed",
+      "what": "docs/R2-POWER-INTERVAL-REDERIVATION.json: boolean `through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-POWER-INTERVAL-REDERIVATION.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:everything_less_run_46551917799",
+      "outcome": "passed",
+      "what": "docs/R2-POWER-INTERVAL-REDERIVATION.json: boolean `everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-POWER-INTERVAL-REDERIVATION.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:avx512f",
+      "outcome": "passed",
+      "what": "docs/R2-POWER-INTERVAL-REDERIVATION.json: boolean `avx512f` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-POWER-INTERVAL-REDERIVATION.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:admitted_only",
+      "outcome": "passed",
+      "what": "docs/R2-POWER-INTERVAL-REDERIVATION.json: boolean `admitted_only` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-POWER-INTERVAL-REDERIVATION.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:added.version_renamed",
+      "outcome": "passed",
+      "what": "docs/R2-POWER-INTERVAL-REDERIVATION.json: boolean `added.version_renamed` = true, a key listed for docs/PAPER-RC.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-POWER-INTERVAL-REDERIVATION.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:orders_differ",
+      "outcome": "passed",
+      "what": "docs/R2-POWER-INTERVAL-REDERIVATION.json: boolean `orders_differ` = true, a key listed for docs/R2-REHEARSAL.json"
     },
     {
       "accepted_because": null,

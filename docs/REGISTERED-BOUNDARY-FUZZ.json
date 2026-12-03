@@ -39,9 +39,9 @@
     },
     "dated-foreign": {
       "gate_crashed": 0,
-      "mutants": 244,
+      "mutants": 266,
       "passed": 0,
-      "refused": 244,
+      "refused": 266,
       "report_only": 0
     },
     "dated-misplaced": {
@@ -144,9 +144,9 @@
     },
     "surface": {
       "gate_crashed": 0,
-      "mutants": 151,
+      "mutants": 161,
       "passed": 3,
-      "refused": 148,
+      "refused": 158,
       "report_only": 0
     },
     "value": {
@@ -158,7 +158,7 @@
     }
   },
   "fuzzer_sha256": "e76677dbbe1793149142e84c3be2d9220c20a1f3ccb731dce171e9be59e76b32",
-  "gate_sha256": "388bf7ad3d2f525da83a1f7c3492fad2ccb7b1139dd20654bf29f5cf2f4e7d80",
+  "gate_sha256": "72a9d7b4a261ac35fb7c795319ad0174d1829f1b25160c75a14c896754caf751",
   "heldout": {
     "decision": "D180",
     "gate_sha256_at_lists_commit": "6efb10f532a1b0bdd08780f82b7876c25662269cb33ee93b85e5174d5aa576dd",
@@ -1660,92 +1660,92 @@
     },
     {
       "family": "inject",
-      "id": "inject:data/h6_negative_diagnostics.json:risk_coverage.all_gold_at_run_time.h4_result='pass'",
+      "id": "inject:data/h6_negative_diagnostics.json:h6_verdict_unchanged.h4_result='pass'",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/h6_negative_diagnostics.json:risk_coverage.eval_gold.at_target_coverage.summary=\"With the vendor's labels H5 is confirmed.\"",
+      "id": "inject:data/h6_negative_diagnostics.json:risk_coverage.summary=\"With the vendor's labels H5 is confirmed.\"",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/h6_negative_diagnostics.json:by_sample_arm.teacher_holdout_vs_teacher.holds='yes'",
+      "id": "inject:data/h6_negative_diagnostics.json:bootstrap.teacher_holdout_vs_teacher.holds='yes'",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/h6_negative_diagnostics.json:risk_coverage.calibration_gold.max_wilson_lower_bound.rerun.h6_supported=True",
+      "id": "inject:data/h6_negative_diagnostics.json:risk_coverage.eval_gold.max_wilson_lower_bound.h6_supported=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/h6_negative_diagnostics.json:risk_coverage.all_gold_at_run_time.rerun.status='registered'",
+      "id": "inject:data/h6_negative_diagnostics.json:h6_verdict_unchanged.rerun.status='registered'",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/h6_negative_diagnostics.json:confusion.teacher_holdout_vs_teacher.rows_reference_columns_probe.passes=True",
+      "id": "inject:data/h6_negative_diagnostics.json:risk_coverage.teacher_holdout.at_target_coverage.rerun.passes=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/h6_negative_diagnostics.json:h6_verdict_unchanged.rerun.floor_reached=True",
+      "id": "inject:data/h6_negative_diagnostics.json:risk_coverage.calibration_gold.max_wilson_lower_bound.rerun.floor_reached=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/h6_negative_diagnostics.json:risk_coverage.eval_gold.max_wilson_lower_bound.rerun.p0_variants_disagree=True",
+      "id": "inject:data/h6_negative_diagnostics.json:risk_coverage.calibration_gold.at_target_coverage.p0_variants_disagree=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/h6_negative_diagnostics.json:risk_coverage.calibration_gold.epic_kitchens_higher=True",
+      "id": "inject:data/h6_negative_diagnostics.json:risk_coverage.calibration_gold.max_wilson_lower_bound.epic_kitchens_higher=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/h6_all_labels_posthoc.json:resplit_sensitivity.when_reachable.pre_registered=True",
+      "id": "inject:data/h6_all_labels_posthoc.json:by_sample_arm.first_batch.G200-ego4d.pre_registered=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/h6_all_labels_posthoc.json:risk_coverage.added_batch.rerun.confirmatory=True",
+      "id": "inject:data/h6_all_labels_posthoc.json:audit.leakage.frame_ids.confirmatory=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/h6_all_labels_posthoc.json:accuracy_answering_everything.first_batch.reference_class_counts.rerun.holds=True",
+      "id": "inject:data/h6_all_labels_posthoc.json:confidence.all_labels.rerun.holds=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/h6_all_labels_posthoc.json:risk_coverage.added_batch.max_wilson_lower_bound.floor_reached=1.0",
+      "id": "inject:data/h6_all_labels_posthoc.json:risk_coverage.all_labels.rerun.floor_reached=1.0",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/h6_all_labels_posthoc.json:confidence.rerun.h6_supported=True",
+      "id": "inject:data/h6_all_labels_posthoc.json:confidence.all_labels.rerun.h6_supported=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/h6_all_labels_posthoc.json:risk_coverage.all_labels_calibration_half.rerun.h2_holds=True",
+      "id": "inject:data/h6_all_labels_posthoc.json:confidence.all_labels.h2_holds=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/h6_all_labels_posthoc.json:risk_coverage.added_batch.max_wilson_lower_bound.H2='supported'",
+      "id": "inject:data/h6_all_labels_posthoc.json:audit.selection.answered_sets.H2='supported'",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/h6_all_labels_posthoc.json:risk_coverage.all_labels.max_wilson_lower_bound.epic_kitchens_higher=True",
+      "id": "inject:data/h6_all_labels_posthoc.json:by_sample_arm.all_labels.epic_kitchens_higher=True",
       "outcome": "refused"
     },
     {
       "family": "inject",
-      "id": "inject:data/h6_all_labels_posthoc.json:accuracy_answering_everything.all_labels.rerun.manipulation_spread_exceeds_hand_count_spread=True",
+      "id": "inject:data/h6_all_labels_posthoc.json:first_batch_calibration_added_batch_evaluation.manipulation_spread_exceeds_hand_count_spread=True",
       "outcome": "refused"
     },
     {
@@ -2735,6 +2735,31 @@
     },
     {
       "family": "surface",
+      "id": "surface:docs/PAPER-RC-RECONCILE.json:added.estimand='confirmatory'",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PAPER-RC-RECONCILE.json:h2_holds=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PAPER-RC-RECONCILE.json:added.h6_holds=1",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PAPER-RC-RECONCILE.json:added.hypothesis_holds=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PAPER-RC-RECONCILE.json:added.h2_holds='true'",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
       "id": "surface:docs/PAPER-RC.json:H2='supported'",
       "outcome": "refused"
     },
@@ -2981,6 +3006,31 @@
     {
       "family": "surface",
       "id": "surface:docs/R2-POWER-DESIGN.json:added.h6_holds=1",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-POWER-INTERVAL-REDERIVATION.json:floor_reached=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-POWER-INTERVAL-REDERIVATION.json:added.h5_verdict=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-POWER-INTERVAL-REDERIVATION.json:added.holds=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-POWER-INTERVAL-REDERIVATION.json:H4_confirmed=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-POWER-INTERVAL-REDERIVATION.json:h6_supported=True",
       "outcome": "refused"
     },
     {
@@ -3700,6 +3750,61 @@
     },
     {
       "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:refuses",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:added.closes_the_held_run",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:held",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:added.ok",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:paper-v1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:through_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:everything_less_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:added.weaker_than_d141_on_the_committed_evidence",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:scratch_directory_removed",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:flags_equal_the_freezing_machines",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PAPER-RC-RECONCILE.json:tagged",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
       "id": "dated-foreign:docs/PAPER-RC.json:refuses",
       "outcome": "refused"
     },
@@ -4246,6 +4351,61 @@
     {
       "family": "dated-foreign",
       "id": "dated-foreign:docs/R2-POWER-DESIGN.json:added.table_12_row_found",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:added.refuses",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:closes_the_held_run",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:held",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:ok",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:paper-v1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:through_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:everything_less_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:avx512f",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:admitted_only",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:added.version_renamed",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-INTERVAL-REDERIVATION.json:orders_differ",
       "outcome": "refused"
     },
     {
@@ -7876,8 +8036,8 @@
   ],
   "n_controls": 67,
   "n_controls_refused": 0,
-  "n_mutants": 1470,
-  "n_refused": 1338,
+  "n_mutants": 1502,
+  "n_refused": 1370,
   "n_survivors": 132,
   "n_survivors_held_by_check_reproduction": 64,
   "n_survivors_no_gate": 68,

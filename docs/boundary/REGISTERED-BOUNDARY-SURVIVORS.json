@@ -4,16 +4,16 @@
       "kind": "closed-world; no list of phrasings; position stands in for grammar",
       "no_gate_survivors_refused": 47,
       "standing_files": 23,
-      "standing_findings": 41,
-      "standing_in_the_nine_prose_surfaces": 9,
+      "standing_findings": 42,
+      "standing_in_the_nine_prose_surfaces": 10,
       "what": "the same, only where the name opens or closes the clause"
     },
     "prose-clause-closed": {
       "kind": "closed-world; no list of phrasings",
       "no_gate_survivors_refused": 55,
-      "standing_files": 37,
-      "standing_findings": 113,
-      "standing_in_the_nine_prose_surfaces": 28,
+      "standing_files": 38,
+      "standing_findings": 115,
+      "standing_in_the_nine_prose_surfaces": 29,
       "what": "a clause that names a hypothesis whose record says it does not hold carries a negation, a condition or a question"
     },
     "read-data-path-closed": {
@@ -164,9 +164,9 @@
       "refused_by_the_gate": 5
     }
   },
-  "fuzz_report_sha256": "6f8c2d08b0d1c3286192f991f602a3f921ca13d86f6a931dbbf5d6bf5962d850",
+  "fuzz_report_sha256": "d74eea73c9dd2f98e95ba502804e9adb2790de80bf3734ffb18f2852649c239d",
   "fuzzer_sha256": "e76677dbbe1793149142e84c3be2d9220c20a1f3ccb731dce171e9be59e76b32",
-  "gate_sha256": "388bf7ad3d2f525da83a1f7c3492fad2ccb7b1139dd20654bf29f5cf2f4e7d80",
+  "gate_sha256": "72a9d7b4a261ac35fb7c795319ad0174d1829f1b25160c75a14c896754caf751",
   "heldout_3": {
     "lists": "scripts/registered_boundary_heldout_3.py",
     "lists_commit": "6b6c5a32795ffbaabf79c64d95fea47102969764",
@@ -2100,6 +2100,7 @@
         "# H6 negative result: what failed, and where the result stops"
       ],
       "docs/HANDOFF.md": [
+        "- **The H6 diagnostics are audited (D207).** `scripts/h6_posthoc_audit.py` writes an `audit` block into `data/h6_negative_diagnostics.json` and `data/h6_all_labels_posthoc.json` (leakage, selection, calibration, wording);",
         "H4 and intra-rater AC1 claims now carry a real bootstrap CI;",
         "H2 was the other and is now measured and closed as a real, failed hypothesis (D071 built the adapter, D072 ran it: design effect 1.25-1.66 across two arms and three tasks, against a pre-registered 2)."
       ],
@@ -2187,6 +2188,9 @@
         "H5: judge error rate on manipulation differs by ≥ 5 pp across domains, higher on EPIC-KITCHENS-100.",
         "**Headline is the guarantee**, per H6:"
       ],
+      "docs/CI-HELD-RUN-OWNER-PACKET.md": [
+        "| `docs/observations/ci-runs-held/46605091535/h6-predictions-replay.json` | `6b17cc9786a35ba7e8564da3965523a18fcd1c7d093d98fd66b29b264eed94b6` |"
+      ],
       "docs/COVERAGE.md": [
         "| Is the judge equally accurate across the compared domains | **Partly.** H5's error-rate comparison on the gold sets, n=63/60 (D085).",
         "| Can a cheap open model carry a stated agreement floor | Tested — E7 rung 3, H6."
@@ -2209,6 +2213,7 @@
       ],
       "docs/HANDOFF.md": [
         "- **`make distil` reproduces the committed H6 record;",
+        "- **The H6 diagnostics are audited (D207).** `scripts/h6_posthoc_audit.py` writes an `audit` block into `data/h6_negative_diagnostics.json` and `data/h6_all_labels_posthoc.json` (leakage, selection, calibration, wording);",
         "`make h6-all-labels` writes `data/h6_all_labels_posthoc.json` and renders `docs/H6-ALL-LABELS-POSTHOC.md`;",
         "D103 adds the post hoc paired test of net over-calling (`data/net_overcall_posthoc.json`, `make net-overcall`), D104 the exploratory H6 failure diagnostics, D105 the fresh-clone reproduction gate, D106 the release-metadata gate and availability snapshot, and D107 records the integration of those with the R2 audit tooling, the release builder, the privacy/freeze/secret gates and the coverage ledger.",
         "D108–D116 are the second wave, one entry per branch (uncertainty views, history waiver, CI coverage, build stamp, paper source archive, interval coverage, H6 on all labels, Hub publish plan, availability), and D117 records their integration and the renumbering.",

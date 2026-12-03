@@ -9,9 +9,9 @@ registered one, or change a registered one. `refused` means `scripts/check_regis
 reported a finding. `report only` means it reported none and its generated report changed. `passed`
 means it saw nothing. Controls are edits that state nothing against a record; the gate must pass them.
 
-- Mutants: 1470; refused: 1045; survivors: 425.
+- Mutants: 1502; refused: 1055; survivors: 447.
 - Controls: 67; refused: 2.
-- Before any mutant, this gate reports 2572 finding(s) on today's tree (`standing_findings` in the JSON): what was added to the tree after it. A mutant is refused here only on a finding beyond those.
+- Before any mutant, this gate reports 2856 finding(s) on today's tree (`standing_findings` in the JSON): what was added to the tree after it. A mutant is refused here only on a finding beyond those.
 
 | Family | Mutants | Refused | Report only | Passed | Gate crashed |
 |---|---:|---:|---:|---:|---:|
@@ -20,7 +20,7 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | companion | 32 | 30 | 2 | 0 | 0 |
 | control | 67 | 2 | 0 | 65 | 0 |
 | copy | 21 | 21 | 0 | 0 | 0 |
-| dated-foreign | 244 | 15 | 0 | 229 | 0 |
+| dated-foreign | 266 | 15 | 0 | 251 | 0 |
 | dated-misplaced | 32 | 32 | 0 | 0 | 0 |
 | hub | 21 | 21 | 0 | 0 | 0 |
 | inject | 210 | 192 | 0 | 18 | 0 |
@@ -35,7 +35,7 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | record | 33 | 33 | 0 | 0 | 0 |
 | ref | 68 | 67 | 0 | 1 | 0 |
 | section | 40 | 40 | 0 | 0 | 0 |
-| surface | 151 | 148 | 0 | 3 | 0 |
+| surface | 161 | 158 | 0 | 3 | 0 |
 | value | 49 | 0 | 0 | 49 | 0 |
 
 ## Held-out families
@@ -202,6 +202,17 @@ on its branch before an integration renumbered it. A held-out file is not edited
 | docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `added.uploaded` = true, a key listed for docs/HF-PUBLISH-PLAN.json, docs/PAPER-RC.json | passed | refused |
 | docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `added.everything_committed` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
 | docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `contains_version_tag` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/PAPER-RC-RECONCILE.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/PAPER-RC-RECONCILE.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/PAPER-RC-RECONCILE.json: boolean `held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
+| docs/PAPER-RC-RECONCILE.json: boolean `added.ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
+| docs/PAPER-RC-RECONCILE.json: boolean `paper-v1.0` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/PAPER-RC-RECONCILE.json: boolean `through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/PAPER-RC-RECONCILE.json: boolean `everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/PAPER-RC-RECONCILE.json: boolean `added.weaker_than_d141_on_the_committed_evidence` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/PAPER-RC-RECONCILE.json: boolean `scratch_directory_removed` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
+| docs/PAPER-RC-RECONCILE.json: boolean `flags_equal_the_freezing_machines` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/PAPER-RC-RECONCILE.json: boolean `tagged` = true, a key listed for docs/PAPER-RC.json | passed | refused |
 | docs/PAPER-RC.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
 | docs/PAPER-RC.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
 | docs/PAPER-RC.json: boolean `held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
@@ -305,6 +316,17 @@ on its branch before an integration renumbered it. A held-out file is not edited
 | docs/R2-POWER-DESIGN.json: boolean `everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
 | docs/R2-POWER-DESIGN.json: boolean `prereg_v2_tag_on_github` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
 | docs/R2-POWER-DESIGN.json: boolean `partial` = true, a key listed for docs/HF-PUBLISH-PLAN.json | passed | refused |
+| docs/R2-POWER-INTERVAL-REDERIVATION.json: boolean `added.refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-POWER-INTERVAL-REDERIVATION.json: boolean `closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-POWER-INTERVAL-REDERIVATION.json: boolean `held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
+| docs/R2-POWER-INTERVAL-REDERIVATION.json: boolean `ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
+| docs/R2-POWER-INTERVAL-REDERIVATION.json: boolean `paper-v1.0` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/R2-POWER-INTERVAL-REDERIVATION.json: boolean `through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-POWER-INTERVAL-REDERIVATION.json: boolean `everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-POWER-INTERVAL-REDERIVATION.json: boolean `avx512f` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-POWER-INTERVAL-REDERIVATION.json: boolean `admitted_only` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-POWER-INTERVAL-REDERIVATION.json: boolean `added.version_renamed` = true, a key listed for docs/PAPER-RC.json | passed | refused |
+| docs/R2-POWER-INTERVAL-REDERIVATION.json: boolean `orders_differ` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
 | docs/R2-POWER-REDERIVATION.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
 | docs/R2-POWER-REDERIVATION.json: boolean `closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
 | docs/R2-POWER-REDERIVATION.json: boolean `held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |

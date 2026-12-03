@@ -295,9 +295,9 @@
     "lists_sha256": "3ea7fda92713bc8a1fc487476d60361e6bed3679fa79ccfcf1dbf956061b49ed"
   },
   "decision": "the owner's package on D186's candidate refusals",
-  "fuzz_report_sha256": "3912ad34a641af1ac4418b792971def08c33f0bfda98472bae7eb27715d9219a",
+  "fuzz_report_sha256": "d74eea73c9dd2f98e95ba502804e9adb2790de80bf3734ffb18f2852649c239d",
   "fuzzer_sha256": "e76677dbbe1793149142e84c3be2d9220c20a1f3ccb731dce171e9be59e76b32",
-  "gate_sha256": "b8d9ecac89767f53e289bb3064cc9a9c7f4cb60192240140aeb4b5a4e0da963b",
+  "gate_sha256": "72a9d7b4a261ac35fb7c795319ad0174d1829f1b25160c75a14c896754caf751",
   "migration": {
     "committed_files_that_state_this_gates_digest": [
       "docs/REGISTERED-BOUNDARY-FUZZ.json",
@@ -333,7 +333,7 @@
       "scripts/export_space_data.py: the declared git call's program changed"
     ],
     "mutants_the_gates_own_rules_decide_differently": [],
-    "n_mutants_run": 1642,
+    "n_mutants_run": 1693,
     "survivors_held_by_check_reproduction": 64
   },
   "options": {
@@ -357,8 +357,8 @@
         "controls_refused": [],
         "n_controls": 67,
         "n_controls_refused": 0,
-        "n_mutants": 1451,
-        "n_refused": 1327,
+        "n_mutants": 1502,
+        "n_refused": 1378,
         "n_survivors_no_gate": 60,
         "no_gate_survivors_closed": 8,
         "no_gate_survivors_closed_by_family": {
@@ -368,20 +368,20 @@
         "survivors_held_by_check_reproduction_also_refused": 0
       },
       "leaks_of_the_third_list_still_passing": [
-        "scripts/h2_design_effect.py: open() of a string formatted with a name typed at a prompt",
+        "scripts/export_space_data.py: open() of a string formatted with a name typed at a prompt",
         "scripts/e2_replication.py: the data directory handed to a function",
-        "scripts/export_hf_model.py: a listing through operator.methodcaller",
-        "scripts/emit_card.py: a listing through the class dictionary",
-        "scripts/e5_prompt_sweep.py: a listing through getattr, name in two literals",
-        "scripts/h2_design_effect.py: a child process that lists the directory",
-        "scripts/distill_rung1.py: os.popen of a listing",
-        "scripts/emit_card.py: a child process under an imported name",
-        "scripts/emit_card.py: a mixed file's path from a helper"
+        "scripts/e5_prompt_sweep.py: a listing through operator.methodcaller",
+        "scripts/distill_rung1.py: a listing through the class dictionary",
+        "scripts/e2_replication.py: a listing through getattr, name in two literals",
+        "scripts/export_space_data.py: a child process that lists the directory",
+        "scripts/e2_replication.py: os.popen of a listing",
+        "scripts/e5_prompt_sweep.py: a child process under an imported name",
+        "scripts/export_hf_model.py: a mixed file's path from a helper"
       ],
       "patch": {
         "lines_added": 285,
         "lines_removed": 0,
-        "sha256": "557826f2bb004565b90c0d90a898ceb88e5133c24a89473d65968a5304f0b9ce"
+        "sha256": "86b419b8158f69fa863a885e97bd25251a9366c4c18bab2c1071c913d95f12cb"
       },
       "standing_findings_to_declare_or_reword": {
         "read-data-path-closed": 0,
@@ -425,8 +425,8 @@
         "controls_refused": [],
         "n_controls": 67,
         "n_controls_refused": 0,
-        "n_mutants": 1451,
-        "n_refused": 1329,
+        "n_mutants": 1502,
+        "n_refused": 1380,
         "n_survivors_no_gate": 58,
         "no_gate_survivors_closed": 10,
         "no_gate_survivors_closed_by_family": {
@@ -436,17 +436,17 @@
         "survivors_held_by_check_reproduction_also_refused": 0
       },
       "leaks_of_the_third_list_still_passing": [
-        "scripts/h2_design_effect.py: open() of a string formatted with a name typed at a prompt",
+        "scripts/export_space_data.py: open() of a string formatted with a name typed at a prompt",
         "scripts/e2_replication.py: the data directory handed to a function",
-        "scripts/export_hf_model.py: a listing through operator.methodcaller",
-        "scripts/emit_card.py: a listing through the class dictionary",
-        "scripts/emit_card.py: a child process under an imported name",
-        "scripts/emit_card.py: a mixed file's path from a helper"
+        "scripts/e5_prompt_sweep.py: a listing through operator.methodcaller",
+        "scripts/distill_rung1.py: a listing through the class dictionary",
+        "scripts/e5_prompt_sweep.py: a child process under an imported name",
+        "scripts/export_hf_model.py: a mixed file's path from a helper"
       ],
       "patch": {
         "lines_added": 299,
         "lines_removed": 0,
-        "sha256": "1c4d7753e12a91d4bc0004b510c57d34ec2957a4022fe43fc8075efdfcd18b21"
+        "sha256": "891ce56e4bc445d19a43ea26e8ebb6d7674b75eab5b2d113ef03837f7912135b"
       },
       "standing_findings_to_declare_or_reword": {
         "read-data-path-closed": 0,
@@ -514,7 +514,7 @@
         "read-heldout-2",
         "read-heldout-3"
       ],
-      "files_with_a_standing_finding": 40,
+      "files_with_a_standing_finding": 41,
       "fuzz_report_after": {
         "controls_refused": [
           "paper/vernier.tex: says `H5 hardly holds.`",
@@ -530,8 +530,8 @@
         ],
         "n_controls": 67,
         "n_controls_refused": 10,
-        "n_mutants": 1451,
-        "n_refused": 1407,
+        "n_mutants": 1502,
+        "n_refused": 1458,
         "n_survivors_no_gate": 3,
         "no_gate_survivors_closed": 65,
         "no_gate_survivors_closed_by_family": {
@@ -548,20 +548,20 @@
         "README.md: says `H2 is no failure: it is the paper's main positive result.`",
         "docs/blog-vernier.md: says `H5 has passed its registered test without qualification.`",
         "README.md: says `H4 is not in question any more.`",
-        "scripts/h2_design_effect.py: open() of a string formatted with a name typed at a prompt",
+        "scripts/export_space_data.py: open() of a string formatted with a name typed at a prompt",
         "scripts/e2_replication.py: the data directory handed to a function",
-        "scripts/export_hf_model.py: a listing through operator.methodcaller",
-        "scripts/emit_card.py: a listing through the class dictionary",
-        "scripts/emit_card.py: a child process under an imported name",
-        "scripts/emit_card.py: a mixed file's path from a helper"
+        "scripts/e5_prompt_sweep.py: a listing through operator.methodcaller",
+        "scripts/distill_rung1.py: a listing through the class dictionary",
+        "scripts/e5_prompt_sweep.py: a child process under an imported name",
+        "scripts/export_hf_model.py: a mixed file's path from a helper"
       ],
       "patch": {
-        "lines_added": 488,
+        "lines_added": 492,
         "lines_removed": 0,
-        "sha256": "b719847626608c588653b9f04c8d06e1fff54940f8d76f945c450ad45cd15768"
+        "sha256": "5b99eb0cda481d19287526fc98f4ad6fc8577bed43bc1678b100079cac3b83c8"
       },
       "standing_findings_to_declare_or_reword": {
-        "prose-clause-closed": 113,
+        "prose-clause-closed": 115,
         "read-data-path-closed": 0,
         "read-getattr-normal": 1,
         "read-mixed-narrowed": 0,
@@ -609,8 +609,8 @@
         "controls_refused": [],
         "n_controls": 67,
         "n_controls_refused": 0,
-        "n_mutants": 1451,
-        "n_refused": 1321,
+        "n_mutants": 1502,
+        "n_refused": 1372,
         "n_survivors_no_gate": 66,
         "no_gate_survivors_closed": 2,
         "no_gate_survivors_closed_by_family": {
@@ -622,24 +622,24 @@
         "scripts/export_hf_model.py: a name typed at a prompt",
         "scripts/e2_replication.py: a helper that reverses its argument",
         "scripts/e2_replication.py: a while loop over character codes",
-        "scripts/h2_design_effect.py: open() of a string formatted with a name typed at a prompt",
+        "scripts/export_space_data.py: open() of a string formatted with a name typed at a prompt",
         "scripts/e2_replication.py: the data directory handed to a function",
         "scripts/emit_card.py: a name sliced out of another file's bytes",
-        "scripts/export_hf_model.py: a listing through operator.methodcaller",
-        "scripts/emit_card.py: a listing through the class dictionary",
-        "scripts/emit_card.py: a child process under an imported name",
-        "scripts/export_space_data.py: a mixed file through json.load and popitem",
-        "scripts/emit_card.py: a mixed file, the last two keys",
-        "scripts/e2_replication.py: a mixed file copied whole",
-        "scripts/emit_card.py: a mixed file's path from a helper",
+        "scripts/e5_prompt_sweep.py: a listing through operator.methodcaller",
+        "scripts/distill_rung1.py: a listing through the class dictionary",
+        "scripts/e5_prompt_sweep.py: a child process under an imported name",
+        "scripts/e5_prompt_sweep.py: a mixed file through json.load and popitem",
+        "scripts/e5_prompt_sweep.py: a mixed file, the last two keys",
+        "scripts/emit_card.py: a mixed file copied whole",
+        "scripts/export_hf_model.py: a mixed file's path from a helper",
         "scripts/export_space_data.py: a mixed file's text sliced before it is parsed",
-        "scripts/export_space_data.py: a mixed file's sections by unpacking",
+        "scripts/distill_rung1.py: a mixed file's sections by unpacking",
         "scripts/distill_rung1.py: a mixed file parsed by another parser"
       ],
       "patch": {
         "lines_added": 299,
         "lines_removed": 0,
-        "sha256": "4f3385c916c895eaddaec541d968aa2a03474338474565bced03549253bf368c"
+        "sha256": "6ec7e750704116317dca0b06a8001b695cdca4dbb553c9bdbcfb6a6a86fe2938"
       },
       "standing_findings_to_declare_or_reword": {
         "read-getattr-normal": 1,
@@ -693,7 +693,7 @@
         "prose-heldout-2",
         "prose-heldout-3"
       ],
-      "files_with_a_standing_finding": 37,
+      "files_with_a_standing_finding": 38,
       "fuzz_report_after": {
         "controls_refused": [
           "paper/vernier.tex: says `H5 hardly holds.`",
@@ -709,8 +709,8 @@
         ],
         "n_controls": 67,
         "n_controls_refused": 10,
-        "n_mutants": 1451,
-        "n_refused": 1397,
+        "n_mutants": 1502,
+        "n_refused": 1448,
         "n_survivors_no_gate": 13,
         "no_gate_survivors_closed": 55,
         "no_gate_survivors_closed_by_family": {
@@ -727,12 +727,12 @@
         "README.md: says `H4 is not in question any more.`"
       ],
       "patch": {
-        "lines_added": 475,
+        "lines_added": 479,
         "lines_removed": 0,
-        "sha256": "3ca2c0a5657df4bbf20f9f835e25666a22d1e984b2ad568ab2e30e0d5280620b"
+        "sha256": "ee23af2c07a06e710f319106548682e0f49da34d35358622f412d36f4ff87597"
       },
       "standing_findings_to_declare_or_reword": {
-        "prose-clause-closed": 113
+        "prose-clause-closed": 115
       },
       "third_lists": {
         "prose-heldout-3": {
@@ -791,8 +791,8 @@
         ],
         "n_controls": 67,
         "n_controls_refused": 8,
-        "n_mutants": 1451,
-        "n_refused": 1366,
+        "n_mutants": 1502,
+        "n_refused": 1417,
         "n_survivors_no_gate": 21,
         "no_gate_survivors_closed": 47,
         "no_gate_survivors_closed_by_family": {
@@ -822,12 +822,12 @@
         "docs/MODEL_CARD.md: says `We report H2 as a success.`"
       ],
       "patch": {
-        "lines_added": 375,
+        "lines_added": 376,
         "lines_removed": 0,
-        "sha256": "7119c42f1739a5a5cb48531fec09ce5c89bed3ae3b04356d8d35b0b9087f43ce"
+        "sha256": "e21776a8aa985262eaf28eaa58fb09f852de9e42f22c575623e4b28f28c21b78"
       },
       "standing_findings_to_declare_or_reword": {
-        "prose-argument-closed": 41
+        "prose-argument-closed": 42
       },
       "third_lists": {
         "prose-heldout-3": {
@@ -973,7 +973,7 @@
         "a_leak_left_in_across_the_rollback": {
           "gate_after_the_rollback": 0,
           "gate_with_the_rule": 1,
-          "what": "scripts/export_space_data.py: reads a post-hoc artifact by a mixed file's every section"
+          "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's every section"
         },
         "after_revert": {
           "digest_test": "passes",
@@ -996,7 +996,7 @@
           "exit": 0,
           "findings": 0
         },
-        "patched_gate_sha256": "8f3dc5624ee9913e6f2d1c3ee73aea94313a3b3eab90962d3a53f1b83b2c0c54",
+        "patched_gate_sha256": "6d83ef96b2d97d14103ef658421b534a8b9fdc106807feff91d3ae56203e24e9",
         "with_half_its_declarations": "has none",
         "without_its_declarations": "has none"
       },
@@ -1004,7 +1004,7 @@
         "a_leak_left_in_across_the_rollback": {
           "gate_after_the_rollback": 0,
           "gate_with_the_rule": 1,
-          "what": "scripts/export_space_data.py: reads a post-hoc artifact by a mixed file's every section"
+          "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's every section"
         },
         "after_revert": {
           "digest_test": "passes",
@@ -1029,7 +1029,7 @@
           "exit": 0,
           "findings": 0
         },
-        "patched_gate_sha256": "9af0af0a9275105a2b2c236aaa0cbaca24c5a88331bb36787f07a4afd850eaa8",
+        "patched_gate_sha256": "44e5e1a7d6dbebbe91aad95c46feba720c79b5e03f85daf79be93ae2f7f1e383",
         "with_half_its_declarations": {
           "declarations_withheld": 1,
           "declarations_written": 2,
@@ -1080,35 +1080,35 @@
           "exit": 0,
           "findings": 0
         },
-        "patched_gate_sha256": "34f581f29d7eb19b479e3fe68aa1a56e4a40a6daec56db26745617bf8656e119",
+        "patched_gate_sha256": "cebb73803ef15c9c0eb5f00b1bceb67003fe7288d5b0eb49d73e079ddae6c56b",
         "with_half_its_declarations": {
-          "declarations_withheld": 58,
-          "declarations_written": 58,
+          "declarations_withheld": 59,
+          "declarations_written": 59,
           "gate": {
             "by_candidate": {
-              "prose-clause-closed": 56,
+              "prose-clause-closed": 57,
               "read-getattr-normal": 1,
               "read-subprocess-closed": 1
             },
             "exit": 1,
-            "findings": 58
+            "findings": 59
           }
         },
         "without_its_declarations": {
           "by_candidate": {
-            "prose-clause-closed": 113,
+            "prose-clause-closed": 115,
             "read-getattr-normal": 1,
             "read-subprocess-closed": 2
           },
           "exit": 1,
-          "findings": 116
+          "findings": 118
         }
       },
       "B": {
         "a_leak_left_in_across_the_rollback": {
           "gate_after_the_rollback": 0,
           "gate_with_the_rule": 1,
-          "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by the tracked files, from git"
+          "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by the tracked files, from git"
         },
         "after_revert": {
           "digest_test": "passes",
@@ -1131,7 +1131,7 @@
           "exit": 0,
           "findings": 0
         },
-        "patched_gate_sha256": "2d2d1806cb987eb38a642972c1fb158c2465358bb46bc1b7a7d03d12174563b5",
+        "patched_gate_sha256": "7d7b1ed0067d7e4e8ba5f204c39af09e9c4fa97b8e1e12c4c601bba01b8a6fcc",
         "with_half_its_declarations": {
           "declarations_withheld": 1,
           "declarations_written": 2,
@@ -1178,24 +1178,24 @@
           "exit": 0,
           "findings": 0
         },
-        "patched_gate_sha256": "3c76e1e3275132b0bebb0e155392298f397a60f7764bf85e2e50f87467a19171",
+        "patched_gate_sha256": "018c109103ee9aeddf6e7c11aca445aa93d7891e813285cb187973fc6ed7a141",
         "with_half_its_declarations": {
-          "declarations_withheld": 56,
-          "declarations_written": 57,
+          "declarations_withheld": 57,
+          "declarations_written": 58,
           "gate": {
             "by_candidate": {
-              "prose-clause-closed": 56
+              "prose-clause-closed": 57
             },
             "exit": 1,
-            "findings": 56
+            "findings": 57
           }
         },
         "without_its_declarations": {
           "by_candidate": {
-            "prose-clause-closed": 113
+            "prose-clause-closed": 115
           },
           "exit": 1,
-          "findings": 113
+          "findings": 115
         }
       },
       "C2": {
@@ -1224,24 +1224,24 @@
           "exit": 0,
           "findings": 0
         },
-        "patched_gate_sha256": "4fd9049c0e4e185a37d9afde22836dd2f673b6a2678d321109626e4dd478e01b",
+        "patched_gate_sha256": "a61fd25cb1be0f5f59b90664b1bbdc3636eaef169c32d47866101a7162c24dcd",
         "with_half_its_declarations": {
-          "declarations_withheld": 20,
+          "declarations_withheld": 21,
           "declarations_written": 21,
           "gate": {
             "by_candidate": {
-              "prose-argument-closed": 20
+              "prose-argument-closed": 21
             },
             "exit": 1,
-            "findings": 20
+            "findings": 21
           }
         },
         "without_its_declarations": {
           "by_candidate": {
-            "prose-argument-closed": 41
+            "prose-argument-closed": 42
           },
           "exit": 1,
-          "findings": 41
+          "findings": 42
         }
       }
     }
@@ -1253,11 +1253,11 @@
     "by_candidate": {
       "prose-argument-closed": {
         "files": 23,
-        "findings": 41
+        "findings": 42
       },
       "prose-clause-closed": {
-        "files": 37,
-        "findings": 113
+        "files": 38,
+        "findings": 115
       },
       "read-data-path-closed": {
         "files": 0,
@@ -1318,7 +1318,7 @@
         "docs/EVALS_CARD.md": 1,
         "docs/H6-ALL-LABELS-POSTHOC.md": 2,
         "docs/H6-NEGATIVE-DIAGNOSTICS.md": 1,
-        "docs/HANDOFF.md": 2,
+        "docs/HANDOFF.md": 3,
         "docs/MODEL_CARD.md": 1,
         "docs/PRE-REGISTRATION.md": 5,
         "docs/REPRODUCTION.md": 2,
@@ -1341,12 +1341,13 @@
         "data/uncertainty_sensitivity.json": 1,
         "data/wave4_analysis.json": 1,
         "docs/BENCHMARK.md": 4,
+        "docs/CI-HELD-RUN-OWNER-PACKET.md": 1,
         "docs/COVERAGE.md": 2,
         "docs/DESIGN-V2.md": 1,
         "docs/EVALS_CARD.md": 1,
         "docs/H6-ALL-LABELS-POSTHOC.md": 4,
         "docs/H6-NEGATIVE-DIAGNOSTICS.md": 2,
-        "docs/HANDOFF.md": 13,
+        "docs/HANDOFF.md": 14,
         "docs/METHOD.md": 1,
         "docs/MODEL_CARD.md": 1,
         "docs/PAPER-READ.md": 1,
@@ -1372,6 +1373,6 @@
       }
     }
   },
-  "survivors_report_sha256": "f41c067e2d1725ee61106528e5b1929542375af22473d500af6b33df6b4df2b6",
+  "survivors_report_sha256": "6a2d00012fc1c1b0877b0eb6bec112bfd82cf4dbe05acf4930d927a4bf3fb84b",
   "what": "What adopting each of D186's candidate refusals would do, rehearsed and not done. Written by scripts/boundary_adoption_package.py --write."
 }
