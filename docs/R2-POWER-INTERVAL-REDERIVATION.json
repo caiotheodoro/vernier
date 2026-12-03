@@ -1,0 +1,187 @@
+{
+  "decides": "nothing",
+  "identifiability": {
+    "by_a_route_that_shares_none_of_the_last_five": "not identified, and not identifiable: such a route gives the law of the end over seeds, in which the printed end is one draw. The law block says how wide that law is and where each printed end lies in it",
+    "by_a_route_that_shares_the_specification_of_all_six_and_no_code": "identified exactly: the replay block",
+    "the_layout_is_not_registered": "docs/PREREG-V2.md fixes the function and its seed, not the order of frames; the real study's frames come in the labels' order, and a hypothetical table has none. Resamples are exchangeable in the frames, so another order has the law of another seed: the law block's seed probabilities are also the probabilities over orders",
+    "what_fixes_the_digits": "the table, the order its frames are laid out in, the seed, the number of resamples, the generator's algorithm and the percentile rule",
+    "what_the_replay_still_shares": "the published description of numpy's generator (SeedSequence, PCG64, 32-bit halves low first, Lemire's bound), the layout of a table's frames cell by cell in sorted order, and the rule of numpy.percentile. An error in the description itself, as against its code, would be shared; the test compares the replayed stream with numpy's own"
+  },
+  "imports": "numpy for integer arrays, sorting and one Fourier transform; the Python standard library; nothing of numpy.random, scipy, vernier or this repository's scripts",
+  "law": {
+    "a_printed_end_differs_when_its_tail_over_seeds_is_below": 1e-09,
+    "band": "between the values at which an end's order statistics have a tail of 1e-06 on either side",
+    "by_task": {
+      "active_manipulation": {
+        "interval_ends_compared": 312,
+        "of_those_the_registered_seed_printed_the_less_likely_one": 0,
+        "rows_that_turn_on_the_seed": [
+          {
+            "disagreeing_frames": 24,
+            "model": "only_first_rater_no_differs",
+            "probability_of_it_over_seeds_between": [
+              0.680784,
+              0.703418
+            ],
+            "sentence_at_the_registered_seed": "passes; the interval is above the bar"
+          },
+          {
+            "disagreeing_frames": 36,
+            "model": "only_first_rater_yes_differs",
+            "probability_of_it_over_seeds_between": [
+              0.970533,
+              0.974501
+            ],
+            "sentence_at_the_registered_seed": "fails; the interval reaches the bar"
+          },
+          {
+            "disagreeing_frames": 19,
+            "model": "symmetric",
+            "probability_of_it_over_seeds_between": [
+              0.982143,
+              0.98483
+            ],
+            "sentence_at_the_registered_seed": "passes; the interval is above the bar"
+          },
+          {
+            "disagreeing_frames": 38,
+            "model": "symmetric",
+            "probability_of_it_over_seeds_between": [
+              0.997378,
+              0.997841
+            ],
+            "sentence_at_the_registered_seed": "fails; the interval reaches the bar"
+          },
+          {
+            "disagreeing_frames": 39,
+            "model": "symmetric",
+            "probability_of_it_over_seeds_between": [
+              0.999979,
+              0.999985
+            ],
+            "sentence_at_the_registered_seed": "fails; the interval is below the bar"
+          }
+        ],
+        "sentences_another_seed_changes_with_probability_below_one_in_a_million": 151,
+        "sentences_that_turn_on_the_seed": 5,
+        "smallest_tail_of_a_printed_end_over_seeds": 0.0064,
+        "tables": 156,
+        "widest_band_of_an_end_over_seeds": 0.0236
+      },
+      "ternary_hand_count": {
+        "interval_ends_compared": 244,
+        "of_those_the_registered_seed_printed_the_less_likely_one": 0,
+        "rows_that_turn_on_the_seed": [
+          {
+            "disagreeing_frames": 24,
+            "model": "adjacent",
+            "probability_of_it_over_seeds_between": [
+              0.999947,
+              0.999959
+            ],
+            "sentence_at_the_registered_seed": "passes; the interval does not exclude failure"
+          },
+          {
+            "disagreeing_frames": 43,
+            "model": "adjacent",
+            "probability_of_it_over_seeds_between": [
+              0.998774,
+              0.999004
+            ],
+            "sentence_at_the_registered_seed": "fails; the interval reaches the bar"
+          },
+          {
+            "disagreeing_frames": 44,
+            "model": "adjacent",
+            "probability_of_it_over_seeds_between": [
+              0.999824,
+              0.999864
+            ],
+            "sentence_at_the_registered_seed": "fails; the interval is below the bar"
+          },
+          {
+            "disagreeing_frames": 23,
+            "model": "uniform",
+            "probability_of_it_over_seeds_between": [
+              0.999999,
+              0.999999
+            ],
+            "sentence_at_the_registered_seed": "passes; the interval is above the bar"
+          },
+          {
+            "disagreeing_frames": 24,
+            "model": "uniform",
+            "probability_of_it_over_seeds_between": [
+              0.999977,
+              0.999982
+            ],
+            "sentence_at_the_registered_seed": "passes; the interval does not exclude failure"
+          },
+          {
+            "disagreeing_frames": 43,
+            "model": "uniform",
+            "probability_of_it_over_seeds_between": [
+              0.998883,
+              0.999094
+            ],
+            "sentence_at_the_registered_seed": "fails; the interval reaches the bar"
+          },
+          {
+            "disagreeing_frames": 44,
+            "model": "uniform",
+            "probability_of_it_over_seeds_between": [
+              0.999828,
+              0.999867
+            ],
+            "sentence_at_the_registered_seed": "fails; the interval is below the bar"
+          }
+        ],
+        "sentences_another_seed_changes_with_probability_below_one_in_a_million": 115,
+        "sentences_that_turn_on_the_seed": 7,
+        "smallest_tail_of_a_printed_end_over_seeds": 0.008,
+        "tables": 122,
+        "widest_band_of_an_end_over_seeds": 0.0155
+      }
+    },
+    "exact_fractions_and_transform_agree_within": 1e-09,
+    "interval_ends_outside": 0,
+    "manipulation_tables_also_by_exact_fractions": 156,
+    "outside": [],
+    "pairs_of_bounds": "an interpolated end lies between two neighbouring order statistics; each probability is bounded from each",
+    "reading": "smallest_tail is how far into a tail the least likely printed end lies: with hundreds of ends a tail of a few in a thousand is expected, and a wrong generator or a wrong percentile rule that still drew from the bootstrap would pass this block and fail the replay. widest_band is how far another seed, or another order of the frames, moves an end; a sentence that turns on the seed is a property of the registered interval at 10000 resamples, not an error in either derivation",
+    "route": "per table, the exact distribution of a resample's AC1 as the n-fold convolution of one draw (Fourier transform, floats); an end's order statistics are binomial in the share of that distribution below a value. No stream, no seed",
+    "transform_error_is_below": 1e-09
+  },
+  "not": "a result, an estimate, a verdict or a review by a person: every table is hypothetical and no second-rater label exists; this is the arithmetic of one block of docs/R2-POWER-DESIGN.json worked again",
+  "not_checked": [
+    "whether the allocations are the right hypothetical second raters; they are the first record's and are rebuilt from its wording",
+    "the first rater's category counts, read from the first record (docs/R2-POWER-REDERIVATION.json counts them from the labels)",
+    "the other blocks of the first record, which docs/R2-POWER-REDERIVATION.json derives a second time",
+    "the probability of each sentence for the hand count over a model of how raters differ, which the first record lists under not_computed: the law here is over seeds on one table, not over tables",
+    "numpy's generator against anything but its published description and, in the test, its own output"
+  ],
+  "of": "docs/R2-POWER-DESIGN.json: interval_at_the_bar",
+  "reads": "docs/R2-POWER-DESIGN.json and nothing else; the first rater's category counts are taken from it as docs/R2-POWER-REDERIVATION.json checked them, not counted again; no label, no judge output, no result file",
+  "replay": {
+    "compared": {
+      "interval_ends": 556,
+      "point_estimates": 556,
+      "runs_of_sentences": 20,
+      "sentences": 278
+    },
+    "differing": [],
+    "exact_ends_half_way_between_two_printed_values": 0,
+    "frames": 153,
+    "indices_drawn": 1530000,
+    "resamples": 10000,
+    "route": "numpy's default_rng(777).integers(0, n, size=n), 10000 times, replayed in Python integers; AC1 of each resample as a ratio of integers; order statistics by exact comparison; the percentile rule in fractions; a printed end agrees when it is the exact end rounded to four places",
+    "seed": 777,
+    "sha256_of_the_indices_as_little_endian_int64": "3b5bf549c7062e7f668cc1cbb9587396cfe41e4c6dee1a8cdb136af8e073b91c",
+    "tables": 278,
+    "values_compared": 1410,
+    "values_differing": 0
+  },
+  "schema": "vernier.r2_power_interval_rederivation/1",
+  "status": "second_derivation_of_the_registered_interval_on_hypothetical_second_raters",
+  "written_by": "scripts/r2_power_interval_rederive.py"
+}

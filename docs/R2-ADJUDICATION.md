@@ -14,7 +14,9 @@ written on the worker branch, because entry numbers are assigned at integration.
 commands is part of `make validate`; `tests/test_r2_adjudication.py` runs in `make test` and
 holds the committed records to what the commands write; `tests/test_r2_power.py` does the same
 for `docs/R2-POWER-DESIGN.json`, and `tests/test_r2_power_rederive.py` for
-`docs/R2-POWER-REDERIVATION.json`, its second derivation. `docs/R2-OWNER-PACKET.md` is the one page for the owner,
+`docs/R2-POWER-REDERIVATION.json`, its second derivation, and
+`tests/test_r2_power_interval_rederive.py` for `docs/R2-POWER-INTERVAL-REDERIVATION.json`,
+the second derivation of the interval's digits. `docs/R2-OWNER-PACKET.md` is the one page for the owner,
 generated from those records.
 
 ## Commands
@@ -28,6 +30,7 @@ generated from those records.
 | `make r2-adjudication-adversarial` | Rewrites `docs/R2-ADJUDICATION-ADVERSARIAL.json`: a finished placeholder stage altered case by case, and what the chain says of each. `make check-r2-adjudication-adversarial` compares. |
 | `make r2-power` | Rewrites `docs/R2-POWER-DESIGN.json`: the exact hand-count tolerance, the registered interval at the bar, the probability of R2-G2's verdict on a grid. `make check-r2-power` compares. |
 | `make r2-power-rederive` | Works every number of `docs/R2-POWER-DESIGN.json` out again with no code of `scripts/r2_power.py` and rewrites `docs/R2-POWER-REDERIVATION.json`; also runs the registered interval function on every table (minutes). Exits 1 if a value differs. `make check-r2-power-rederive` compares, in seconds. |
+| `make r2-power-interval-rederive` | Replays the registered interval's resampling stream in a generator written in `scripts/r2_power_interval_rederive.py`, compares every interval end, point estimate and sentence of `interval_at_the_bar` with the exact result, places every end in the bootstrap's law over seeds, and rewrites `docs/R2-POWER-INTERVAL-REDERIVATION.json` (minutes, one process). Exits 1 if a value differs. `make check-r2-power-interval-rederive` compares the whole record (minutes); `make check-r2-power-interval-replay` compares everything but the law block (seconds). |
 | `make r2-owner-packet` | Rewrites `docs/R2-OWNER-PACKET.md` from the committed records. `make check-r2-owner-packet` compares. |
 
 The chain command looks for the report under the name `import.json` in the stage directory,
@@ -290,6 +293,76 @@ It reads no second-rater label (none exists), no judge output and no result file
 label and no verdict, and decides nothing. `tests/test_r2_power_rederive.py` checks each route
 against an outright enumeration on a small case, and changes values of a copy of the first
 record, one in each kind of place, to show each is reported where it was changed.
+
+## The interval's digits, derived a second time
+
+The section above ends on what its interval check cannot see: the digits of an interval end
+were held to a band and to the registered function itself, which is the first route again, and
+the band for the hand count was a second Monte Carlo. `scripts/r2_power_interval_rederive.py`
+(`make r2-power-interval-rederive`) takes that one block, `interval_at_the_bar`, and writes
+`docs/R2-POWER-INTERVAL-REDERIVATION.json`. It imports numpy for integer arrays, sorting
+and one Fourier transform, and nothing of `numpy.random`, `scipy`, `vernier` or this
+repository's scripts. Its counts are in the file and are not repeated here.
+
+**What fixes the digits, and so what a second derivation of them can be.** A printed end is a
+function of the table, the order its frames are laid out in, the seed, the number of
+resamples, the generator's algorithm and the percentile rule. A route that shares none of the
+last five cannot give the digits: it gives the law of the end over seeds, in which the printed
+end is one draw. That is not a shortfall of effort; the digits are not a property of the
+table. A route that shares the *specification* of all six and none of their code gives the
+digits exactly. The record has one block of each kind and says which is which under
+`identifiability`.
+
+| block | route | how it is compared with the first record | what it shares with the first derivation |
+|---|---|---|---|
+| `replay` | numpy's `default_rng(seed).integers(0, n, size=n)` written out in Python integers from the published algorithms (SeedSequence's hash, PCG64's 128-bit step and XSL-RR output, the 32-bit halves low first, Lemire's bound); AC1 of each resample as a ratio of integers; the two order statistics at each end by exact comparison; the rule of `numpy.percentile` in fractions | a printed end, and a printed point estimate, is the exact value rounded to four places; the sentence and the runs of sentences are equal | the description of the generator, the layout of a table's frames cell by cell in sorted order, the percentile rule; no code |
+| `law` | per table, the exact distribution of a resample's AC1: the n-fold convolution of one draw's contribution to the agreeing frames and the pooled counts, by a Fourier transform; an end's order statistics are binomial in the share of that distribution below a value. For manipulation also in whole numbers over the trinomial, compared with the transform | a printed end differs when it lies in a tail of the law over seeds smaller than `a_printed_end_differs_when_its_tail_over_seeds_is_below` | nothing but the table and the statistic: no stream, no seed |
+
+**What the replay found.** `replay.values_compared` values, of which
+`replay.compared.interval_ends` are interval ends; `replay.values_differing` differ and
+`replay.differing` lists them. `replay.sha256_of_the_indices_as_little_endian_int64` is the
+digest of the replayed stream, and `tests/test_r2_power_interval_rederive.py` holds it to the
+digest of numpy's own stream. The first derivation reached the same digits through numpy's
+generator and floats; the replay reaches them through neither. The test also runs the replay
+wrong on purpose, once from the next seed and once with the generator serving the high half of
+each 64-bit output first: both are draws from the same law, and both are reported as differing
+at more than half of the interval ends while every point estimate agrees. And it changes
+values of a copy of the first record, one in each kind of place, to show each is reported
+where it was changed and nowhere else.
+
+**What the law found, and what it cannot.** `law.interval_ends_outside` of the printed ends
+lie outside the law. Per task, `smallest_tail_of_a_printed_end_over_seeds` is how far into a
+tail the least likely printed end lies and `widest_band_of_an_end_over_seeds` how far another
+seed moves an end. An end wrong by less than that width passes the law: the test shows one
+printed unit passing the law and failing the replay. Conversely a generator or percentile rule
+that were wrong and still drew from the bootstrap would pass the law and fail the replay.
+The law replaces the hand count's Monte Carlo band of the section above with an exact one; it
+does not make the digits identifiable without the stream.
+
+**Sentences that turn on the seed.** For each table the law gives the probability, over
+seeds, of the sentence the registered seed printed, as a pair of bounds (the interpolated end
+lies between two neighbouring order statistics). A sentence is counted as settled when another
+seed would change it with probability below one in a million, and otherwise listed under
+`rows_that_turn_on_the_seed` with its bounds; `of_those_the_registered_seed_printed_the_less_likely_one`
+counts the rows where the printed sentence is the less probable of the two. This is the
+section above's `sentences_that_turn_on_the_resampling` with a probability in place of a band
+that contains the bar; the two counts need not be equal, because a band of five standard
+errors and a probability of one in a million are different lines. `docs/PREREG-V2.md` fixes
+the function and its seed and not the order of the frames. Resamples are exchangeable in the
+frames, so another order of the same table has the law of another seed, and each listed
+probability is also the probability over orders: for a listed row the first record's sentence
+belongs to its layout and its seed, and the real study's table, which comes in the labels'
+order, could get the other. It changes no row of the first record and no figure of
+`docs/R2-OWNER-PACKET.md`.
+
+**What it is not.** Design arithmetic on hypothetical second raters, checked by a program. No
+person has checked it. It reads `docs/R2-POWER-DESIGN.json` and nothing else, takes the first
+rater's category counts from it as the section above checked them, writes no label and no
+verdict, and decides nothing. It does not compute the probability of each sentence for the
+hand count over a model of how raters differ, which the first record lists under
+`not_computed`: the law here is over seeds on one table, not over tables. The record is one of
+the `docs/*.json` files the registered-boundary gate scans; it holds no registered key and no
+boolean.
 
 ## The dry run
 
