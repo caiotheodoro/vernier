@@ -817,3 +817,33 @@ def test_makefile_targets_run_the_script() -> None:
     for target in ("privacy-record-absence", "privacy-import-receipt", "check-privacy-receipt", "privacy-receipt-controls"):
         assert f"\n{target}:" in makefile
     assert "scripts/privacy_receipt.py" in makefile
+
+
+def test_a_record_behind_by_the_paper_stamp_alone_is_said_to_be_and_is_still_refused(clone: Path) -> None:
+    """D192: the paper's stamp (D111) is committed after every other commit and is a public path, so a
+    stamped head is never the tree of its absence record. The status says when the stamp is the whole
+    distance; the close's requirement fails all the same, and any other path removes the note."""
+    record = _recorded(clone)
+    _commit(clone, "absence record")
+    assert not any(pr.STAMP_ALONE_NOTE in n for n in _status(clone)[2])
+
+    (clone / pr.PAPER_STAMP).parent.mkdir(parents=True)
+    _public(clone, pr.PAPER_STAMP, "the stamp")
+    pos = pr.absence_position(clone, record)
+    assert (pos["of_this_tree"], pos["paths_changed"], pos["merges_since"]) == (False, 1, 0)
+    state, findings, notes = _require_of_tree(clone)
+    assert state == "ABSENCE-RECORDED" and len(findings) == 1
+    assert "--require-absence-of-tree: the absence record is behind this tree (1 public path(s)" in findings[0]
+    assert pr.STAMP_ALONE_NOTE in notes
+    assert pr.main(["--root", str(clone), "status", "--require-absence-of-tree"]) == 1
+
+    _public(clone, "LATER.md", "tides")
+    state, findings, notes = _require_of_tree(clone)
+    assert len(findings) == 1 and pr.STAMP_ALONE_NOTE not in notes
+
+
+def test_the_stamp_the_note_names_is_the_one_the_paper_export_writes() -> None:
+    source = (_ROOT / "scripts" / "export_paper_tables.py").read_text()
+    assert f'_PROVENANCE_PATH = "{pr.PAPER_STAMP}"' in source
+    # The stamp's content commit is the newest one that changed any other path, the record's included.
+    assert 'others = (".", f":(exclude){_PROVENANCE_PATH}")' in source

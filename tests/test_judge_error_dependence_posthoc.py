@@ -261,6 +261,7 @@ _D162_KEYS = (
 def test_the_audit_is_one_added_block_and_d158s_fields_keep_their_names(payload: dict[str, Any]) -> None:
     assert tuple(payload) == (
         *_D158_KEYS, "audit", "holm_family_sensitivity", "sidedness_sensitivity", "gold_selection_check",
+        "gold_selection_power",
     )
     assert tuple(payload["audit"]) == _D162_KEYS
     assert payload["multiplicity"] == "none applied; every p-value is raw"
@@ -663,3 +664,108 @@ def test_gold_selection_cells_are_a_recount_and_scipys_test(payload: dict[str, A
     values = [a["fisher_exact_p_two_sided"] for t in block["cells"].values() for c in t.values() for a in c.values()]
     assert summary["min_raw_p"] == min(values)
     assert summary["n_below_alpha_raw"] == sum(v < payload["alpha"] for v in values)
+
+
+def test_gold_selection_power_is_scipys_test_walked_over_every_count(payload: dict[str, Any]) -> None:
+    """D192: the range a cell's test does not put below the level, recomputed with scipy's Fisher
+    test count by count; the first count outside it on each side is below the level and the
+    stated difference is that count's."""
+    block, selection = payload["gold_selection_power"], payload["gold_selection_check"]
+    assert block["decision"] == "D192" and block["status"] == "post_hoc"
+    assert "no unlabelled frame has a rater label" in block["what_it_cannot_show"]
+    assert "not four independent looks" in block["what_it_cannot_show"]
+    alpha = payload["alpha"]
+    detectable = []
+    for corpus, per_task in block["cells"].items():
+        for task, per_arm in per_task.items():
+            for arm, cell in per_arm.items():
+                src = selection["cells"][corpus][task][arm]
+                n_gold, n_un = src["n_gold"], src["n_unlabelled"]
+                total = src["model_positive_on_gold"] + src["model_positive_on_unlabelled"]
+
+                def p_at(k: int, n_gold: int = n_gold, n_un: int = n_un, total: int = total) -> float:
+                    return float(fisher_exact([[k, n_gold - k], [total - k, n_un - (total - k)]])[1])
+
+                def diff(k: int, n_gold: int = n_gold, n_un: int = n_un, total: int = total) -> float:
+                    return 100 * (k / n_gold - (total - k) / n_un)
+
+                possible = range(max(0, total - n_un), min(n_gold, total) + 1)
+                kept = [k for k in possible if p_at(k) >= alpha * (1 - 1e-9)]
+                lo, hi = cell["gold_positive_counts_not_below_alpha"]
+                assert kept == list(range(lo, hi + 1))
+                assert lo <= src["model_positive_on_gold"] <= hi
+                above = diff(hi + 1) if hi + 1 in possible else None
+                below = diff(lo - 1) if lo - 1 in possible else None
+                assert cell["smallest_difference_below_alpha_gold_higher_pp"] == (
+                    None if above is None else pytest.approx(above)
+                )
+                assert cell["smallest_difference_below_alpha_gold_lower_pp"] == (
+                    None if below is None else pytest.approx(below)
+                )
+                assert above is None or above > 0
+                assert below is None or below < 0
+                sides = [abs(v) for v in (above, below) if v is not None]
+                assert cell["smallest_detectable_abs_difference_pp"] == pytest.approx(min(sides))
+                # What the test cannot see is at least as large as what it was shown.
+                assert cell["largest_abs_difference_not_below_alpha_pp"] >= abs(src["gold_minus_unlabelled_pp"]) - 1e-9
+                detectable.append(min(sides))
+    summary = block["summary"]
+    assert summary["n_cells"] == len(detectable) == selection["summary"]["n_tests"]
+    assert summary["smallest_detectable_abs_difference_pp_min"] == pytest.approx(min(detectable))
+    assert summary["smallest_detectable_abs_difference_pp_max"] == pytest.approx(max(detectable))
+    assert not any(isinstance(v, bool) for v in summary.values())
+
+
+def test_gold_selection_pooled_test_is_the_convolution_over_corpora(payload: dict[str, Any]) -> None:
+    """D192: one test per task and arm over the three corpora, recomputed in floating point with
+    scipy's hypergeometric distribution and numpy's convolution."""
+    import numpy as np
+    from scipy.stats import hypergeom
+
+    block, selection = payload["gold_selection_power"], payload["gold_selection_check"]
+    assert set(block["pooled_over_corpora"]) == {f"{t}.{a}" for t in _TASKS for a in ("vendor", "open")}
+    for name, pooled in block["pooled_over_corpora"].items():
+        task, arm = name.split(".")
+        dist = np.array([1.0])
+        observed = n_gold_all = 0
+        expected = 0.0
+        for per_task in selection["cells"].values():
+            cell = per_task[task][arm]
+            n_gold, n_un = cell["n_gold"], cell["n_unlabelled"]
+            total = cell["model_positive_on_gold"] + cell["model_positive_on_unlabelled"]
+            dist = np.convolve(dist, hypergeom.pmf(np.arange(n_gold + 1), n_gold + n_un, total, n_gold))
+            observed += cell["model_positive_on_gold"]
+            n_gold_all += n_gold
+            expected += n_gold * total / (n_gold + n_un)
+        assert (pooled["n_gold"], pooled["model_positive_on_gold"]) == (n_gold_all, observed)
+        assert pooled["n_gold"] == payload["n_primary"]
+        assert pooled["expected_if_gold_is_a_chance_draw"] == pytest.approx(expected)
+        point = dist[dist <= dist[observed] * (1 + 1e-9)].sum()
+        doubled = min(1.0, 2 * min(dist[observed:].sum(), dist[: observed + 1].sum()))
+        assert pooled["p_two_sided_point_probability"] == pytest.approx(point, rel=1e-6)
+        assert pooled["p_two_sided_doubled"] == pytest.approx(doubled, rel=1e-6)
+    summary = block["summary"]
+    values = block["pooled_over_corpora"].values()
+    assert summary["n_pooled_tests"] == len(values)
+    assert summary["pooled_min_p_point_probability"] == min(v["p_two_sided_point_probability"] for v in values)
+    assert summary["pooled_min_p_doubled"] == min(v["p_two_sided_doubled"] for v in values)
+    assert summary["pooled_n_gold_min"] == summary["pooled_n_gold_max"] == payload["n_primary"]
+
+
+def test_the_papers_d186_sentences_hold_for_the_committed_counts(payload: dict[str, Any]) -> None:
+    prose = re.sub(r"\s+", " ", _PAPER.read_text())
+    summary = payload["gold_selection_power"]["summary"]
+    # "the smallest difference a cell's test could have separated is A to B pp": a range over cells,
+    # and every cell has one.
+    assert "the smallest difference a cell's test could have separated is" in prose
+    assert summary["smallest_detectable_abs_difference_pp_min"] <= summary["smallest_detectable_abs_difference_pp_max"]
+    # "none separates the two rates either": no pooled test is below the level under either reading,
+    # and the value printed is the smaller convention's.
+    assert "none separates the two rates either" in prose
+    assert summary["n_pooled_below_alpha_point_probability"] == 0
+    assert summary["n_pooled_below_alpha_doubled"] == 0
+    assert summary["pooled_min_p_point_probability"] <= summary["pooled_min_p_doubled"]
+    # "exact tests of all N gold frames": every pooled test holds every gold frame.
+    assert "exact tests of all \\vernierGoldPowPooledNGold{} gold frames" in prose
+    assert "not independent of one another" in prose
+    assert "weak reassurance" in prose

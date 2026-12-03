@@ -1424,5 +1424,201 @@
       "n_gold_min": 30,
       "n_gold_max": 63
     }
+  },
+  "gold_selection_power": {
+    "decision": "D192",
+    "status": "post_hoc",
+    "scope": "added to the D158 file by a fourth hostile reading, of how little D181's gold-selection check could have seen; no field outside this block changed",
+    "what": "per cell, the gold positive counts D181's two-sided exact test does not put below the level with the pooled count fixed, and the difference in rate at the first count outside them; per task and model arm, one exact test over the three corpora",
+    "what_it_cannot_show": "anything D181's check cannot: no unlabelled frame has a rater label. The four pooled tests are not four independent looks: the two arms and the two tasks answer on the same gold frames. Both analyses were written down after D181's twelve values were known.",
+    "cells": {
+      "egocentric-10k": {
+        "hand_ge1": {
+          "vendor": {
+            "gold_positive_counts_not_below_alpha": [
+              58,
+              63
+            ],
+            "largest_abs_difference_not_below_alpha_pp": 4.426303855,
+            "smallest_difference_below_alpha_gold_higher_pp": null,
+            "smallest_difference_below_alpha_gold_lower_pp": -6.023809524,
+            "smallest_detectable_abs_difference_pp": 6.023809524
+          },
+          "open": {
+            "gold_positive_counts_not_below_alpha": [
+              58,
+              63
+            ],
+            "largest_abs_difference_not_below_alpha_pp": 6.569343066,
+            "smallest_difference_below_alpha_gold_higher_pp": null,
+            "smallest_difference_below_alpha_gold_lower_pp": -7.334028502,
+            "smallest_detectable_abs_difference_pp": 7.334028502
+          }
+        },
+        "manipulation": {
+          "vendor": {
+            "gold_positive_counts_not_below_alpha": [
+              54,
+              62
+            ],
+            "largest_abs_difference_not_below_alpha_pp": 6.76984127,
+            "smallest_difference_below_alpha_gold_higher_pp": 8.367346939,
+            "smallest_difference_below_alpha_gold_lower_pp": -7.607709751,
+            "smallest_detectable_abs_difference_pp": 7.607709751
+          },
+          "open": {
+            "gold_positive_counts_not_below_alpha": [
+              53,
+              60
+            ],
+            "largest_abs_difference_not_below_alpha_pp": 8.5737458,
+            "smallest_difference_below_alpha_gold_higher_pp": 9.964082957,
+            "smallest_difference_below_alpha_gold_lower_pp": -10.89097439,
+            "smallest_detectable_abs_difference_pp": 9.964082957
+          }
+        }
+      },
+      "epic-kitchens-100": {
+        "hand_ge1": {
+          "vendor": {
+            "gold_positive_counts_not_below_alpha": [
+              50,
+              58
+            ],
+            "largest_abs_difference_not_below_alpha_pp": 7.054421769,
+            "smallest_difference_below_alpha_gold_higher_pp": 8.037414966,
+            "smallest_difference_below_alpha_gold_lower_pp": -8.731292517,
+            "smallest_detectable_abs_difference_pp": 8.037414966
+          },
+          "open": {
+            "gold_positive_counts_not_below_alpha": [
+              52,
+              58
+            ],
+            "largest_abs_difference_not_below_alpha_pp": 7.619047619,
+            "smallest_difference_below_alpha_gold_higher_pp": 9.047619048,
+            "smallest_difference_below_alpha_gold_lower_pp": -10.0,
+            "smallest_detectable_abs_difference_pp": 9.047619048
+          }
+        },
+        "manipulation": {
+          "vendor": {
+            "gold_positive_counts_not_below_alpha": [
+              46,
+              56
+            ],
+            "largest_abs_difference_not_below_alpha_pp": 8.384353741,
+            "smallest_difference_below_alpha_gold_higher_pp": 10.06122449,
+            "smallest_difference_below_alpha_gold_lower_pp": -10.06122449,
+            "smallest_detectable_abs_difference_pp": 10.06122449
+          },
+          "open": {
+            "gold_positive_counts_not_below_alpha": [
+              48,
+              56
+            ],
+            "largest_abs_difference_not_below_alpha_pp": 10.71428571,
+            "smallest_difference_below_alpha_gold_higher_pp": 10.71428571,
+            "smallest_difference_below_alpha_gold_lower_pp": -13.0952381,
+            "smallest_detectable_abs_difference_pp": 10.71428571
+          }
+        }
+      },
+      "ego4d": {
+        "hand_ge1": {
+          "vendor": {
+            "gold_positive_counts_not_below_alpha": [
+              15,
+              25
+            ],
+            "largest_abs_difference_not_below_alpha_pp": 17.36734694,
+            "smallest_difference_below_alpha_gold_higher_pp": 19.41156463,
+            "smallest_difference_below_alpha_gold_lower_pp": -20.71088435,
+            "smallest_detectable_abs_difference_pp": 19.41156463
+          },
+          "open": {
+            "gold_positive_counts_not_below_alpha": [
+              16,
+              25
+            ],
+            "largest_abs_difference_not_below_alpha_pp": 18.03921569,
+            "smallest_difference_below_alpha_gold_higher_pp": 21.96078431,
+            "smallest_difference_below_alpha_gold_lower_pp": -21.17647059,
+            "smallest_detectable_abs_difference_pp": 21.17647059
+          }
+        },
+        "manipulation": {
+          "vendor": {
+            "gold_positive_counts_not_below_alpha": [
+              10,
+              20
+            ],
+            "largest_abs_difference_not_below_alpha_pp": 16.76870748,
+            "smallest_difference_below_alpha_gold_higher_pp": 20.1122449,
+            "smallest_difference_below_alpha_gold_lower_pp": -20.01020408,
+            "smallest_detectable_abs_difference_pp": 20.01020408
+          },
+          "open": {
+            "gold_positive_counts_not_below_alpha": [
+              14,
+              23
+            ],
+            "largest_abs_difference_not_below_alpha_pp": 19.21568627,
+            "smallest_difference_below_alpha_gold_higher_pp": 20.0,
+            "smallest_difference_below_alpha_gold_lower_pp": -23.1372549,
+            "smallest_detectable_abs_difference_pp": 20.0
+          }
+        }
+      }
+    },
+    "pooled_over_corpora": {
+      "hand_ge1.vendor": {
+        "n_corpora": 3,
+        "n_gold": 153,
+        "model_positive_on_gold": 138,
+        "expected_if_gold_is_a_chance_draw": 135.1719591,
+        "p_two_sided_point_probability": 0.5045749837,
+        "p_two_sided_doubled": 0.5435688609
+      },
+      "hand_ge1.open": {
+        "n_corpora": 3,
+        "n_gold": 153,
+        "model_positive_on_gold": 135,
+        "expected_if_gold_is_a_chance_draw": 135.765,
+        "p_two_sided_point_probability": 0.8776464493,
+        "p_two_sided_doubled": 0.9229746152
+      },
+      "manipulation.vendor": {
+        "n_corpora": 3,
+        "n_gold": 153,
+        "model_positive_on_gold": 126,
+        "expected_if_gold_is_a_chance_draw": 123.7469833,
+        "p_two_sided_point_probability": 0.6548100232,
+        "p_two_sided_doubled": 0.7047915747
+      },
+      "manipulation.open": {
+        "n_corpora": 3,
+        "n_gold": 153,
+        "model_positive_on_gold": 128,
+        "expected_if_gold_is_a_chance_draw": 128.1,
+        "p_two_sided_point_probability": 1.0,
+        "p_two_sided_doubled": 1.0
+      }
+    },
+    "summary": {
+      "n_cells": 12,
+      "smallest_detectable_abs_difference_pp_min": 6.023809524,
+      "smallest_detectable_abs_difference_pp_max": 21.17647059,
+      "n_cells_whose_smallest_detectable_difference_exceeds_the_largest_observed": 4,
+      "n_cells_in_which_no_higher_gold_rate_is_below_alpha": 2,
+      "n_cells_in_which_no_lower_gold_rate_is_below_alpha": 0,
+      "n_pooled_tests": 4,
+      "pooled_n_gold_min": 153,
+      "pooled_n_gold_max": 153,
+      "pooled_min_p_point_probability": 0.5045749837,
+      "pooled_min_p_doubled": 0.5435688609,
+      "n_pooled_below_alpha_point_probability": 0,
+      "n_pooled_below_alpha_doubled": 0
+    }
   }
 }

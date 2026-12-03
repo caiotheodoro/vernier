@@ -274,3 +274,25 @@ def test_the_two_heavy_tailed_truths_are_what_the_paper_calls_them() -> None:
     assert "all_or_nothing_threshold" in cov.NULLS["deff_threshold"]
     assert data["threshold"] == 2.0
     assert set(_HEAVY.values()) <= set(data["populations"])
+
+
+# D192's own test of the wording for the tenth verifier's N2 is not carried: D191 rewrote the same two
+# sentences and its tests above hold them (docs/DECISIONS.md D194).
+def test_the_paper_says_one_alternative_interval_is_the_envelope_of_three_others() -> None:
+    """D192: the paper counts the alternative intervals; one of them is built from three of the
+    others and can fail a reading only where one of those does."""
+    import re
+
+    prose = re.sub(r"\s+", " ", (_ROOT / "paper" / "vernier.tex").read_text())
+    assert "one of them is the widest of three of the others, so they are not as many separate checks" in prose
+    payload = json.loads((_ROOT / "data" / "deff_jackknife_coverage_posthoc.json").read_text())
+    readings = payload["summary"]["readings_by_interval"]
+    parts = [k for k in readings if k.startswith("studentised_") and k != "studentised_widest"]
+    assert len(parts) == 3
+    assert payload["summary"]["n_alternative_intervals"] == len(readings) - 1 == len(parts) + 3
+    widest = readings["studentised_widest"]
+    for level in ("worker", "factory"):
+        assert widest[f"{level}_hi_max"] == max(readings[k][f"{level}_hi_max"] for k in parts)
+        assert widest[f"{level}_lo_min"] == min(readings[k][f"{level}_lo_min"] for k in parts)
+    key = "n_worker_cells_with_interval_below_threshold"
+    assert widest[key] == min(readings[k][key] for k in parts)

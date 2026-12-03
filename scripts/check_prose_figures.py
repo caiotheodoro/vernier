@@ -142,6 +142,7 @@ _DEP_ARMS = "audit.ppi_arm_dependence.summary"
 _DEP_FAM = "holm_family_sensitivity"
 _DEP_SIDE = "sidedness_sensitivity.summary"
 _DEP_GOLD = "gold_selection_check.summary"
+_DEP_POWER = "gold_selection_power.summary"
 _DEFF_INT = "design_effect_interval.summary"
 _DJC = "data/deff_jackknife_coverage_posthoc.json"
 _DJC_W, _DJC_F = "summary.coverage.worker.normal", "summary.coverage.factory.normal"
@@ -474,6 +475,12 @@ _MACRO_PINS: tuple[tuple[str, str, str, str], ...] = (
     ("GoldSelNMin", _DEP, f"{_DEP_GOLD}.n_gold_min", "raw_int"),
     ("GoldSelNMax", _DEP, f"{_DEP_GOLD}.n_gold_max", "raw_int"),
     ("GoldSelMaxDiff", _DEP, f"{_DEP_GOLD}.max_abs_gold_minus_unlabelled_pp", "pp1"),
+    # D192: what the gold-selection check could have seen, and the corpora taken together.
+    ("GoldPowDetectMin", _DEP, f"{_DEP_POWER}.smallest_detectable_abs_difference_pp_min", "pp1"),
+    ("GoldPowDetectMax", _DEP, f"{_DEP_POWER}.smallest_detectable_abs_difference_pp_max", "pp1"),
+    ("GoldPowPooledN", _DEP, f"{_DEP_POWER}.n_pooled_tests", "raw_int"),
+    ("GoldPowPooledNGold", _DEP, f"{_DEP_POWER}.pooled_n_gold_min", "raw_int"),
+    ("GoldPowPooledMinP", _DEP, f"{_DEP_POWER}.pooled_min_p_point_probability", "ratio2"),
     ("DeffNCells", _POSTHOC, f"{_DEFF_INT}.n_cells", "raw_int"),
     ("DeffWorkerAboveOne", _POSTHOC, f"{_DEFF_INT}.n_worker_cells_with_interval_above_one", "raw_int"),
     ("DeffWorkerBelow", _POSTHOC, f"{_DEFF_INT}.n_worker_cells_with_interval_below_threshold", "raw_int"),

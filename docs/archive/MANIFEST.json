@@ -650,6 +650,96 @@
       "title": "run 46941354201"
     },
     {
+      "backs": [
+        "docs/archive/objects/22a1a1b739bb30b63bfc9c5900b10936d09f05d90181955823479ad318fc346e.md",
+        "docs/archive/objects/3f67b4791246490bbe26643beceae02766d593e8a308363ba645460505499c5d.md"
+      ],
+      "bytes": 14203,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/c952495af0d06eaff11da1db6b6a17b2db52dacb7d68c1e72c3136df5626753c.json",
+      "sha256": "c952495af0d06eaff11da1db6b6a17b2db52dacb7d68c1e72c3136df5626753c",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/46990470155",
+        "retrieved_utc": "2026-12-03T03:41:47Z"
+      },
+      "title": "run 46990470155"
+    },
+    {
+      "backs": [
+        "docs/archive/objects/22a1a1b739bb30b63bfc9c5900b10936d09f05d90181955823479ad318fc346e.md",
+        "docs/archive/objects/3f67b4791246490bbe26643beceae02766d593e8a308363ba645460505499c5d.md"
+      ],
+      "bytes": 11237,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/c5f039ff242194ac4bd8e5eabb137c466cb7cda427db4077039c9da9056ad2e4.json",
+      "sha256": "c5f039ff242194ac4bd8e5eabb137c466cb7cda427db4077039c9da9056ad2e4",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/47001772776",
+        "retrieved_utc": "2026-12-03T03:41:50Z"
+      },
+      "title": "run 47001772776"
+    },
+    {
+      "backs": [
+        "docs/archive/objects/22a1a1b739bb30b63bfc9c5900b10936d09f05d90181955823479ad318fc346e.md",
+        "docs/archive/objects/3f67b4791246490bbe26643beceae02766d593e8a308363ba645460505499c5d.md"
+      ],
+      "bytes": 10717,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/35c8517f3129f4c1dbcc2b678bd8b8541ab0c574504cf2ca8af0af9dd0ca26ff.json",
+      "sha256": "35c8517f3129f4c1dbcc2b678bd8b8541ab0c574504cf2ca8af0af9dd0ca26ff",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/47008478802",
+        "retrieved_utc": "2026-12-03T03:41:53Z"
+      },
+      "title": "run 47008478802"
+    },
+    {
+      "backs": [
+        "docs/archive/objects/22a1a1b739bb30b63bfc9c5900b10936d09f05d90181955823479ad318fc346e.md",
+        "docs/archive/objects/3f67b4791246490bbe26643beceae02766d593e8a308363ba645460505499c5d.md"
+      ],
+      "bytes": 8308,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/8b417858ec6c6195b7e99bf85719f4d3bcca18c9a14c74140bab1f1136119b43.json",
+      "sha256": "8b417858ec6c6195b7e99bf85719f4d3bcca18c9a14c74140bab1f1136119b43",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/47010077933",
+        "retrieved_utc": "2026-12-03T03:41:56Z"
+      },
+      "title": "run 47010077933"
+    },
+    {
+      "backs": [
+        "docs/archive/objects/22a1a1b739bb30b63bfc9c5900b10936d09f05d90181955823479ad318fc346e.md",
+        "docs/archive/objects/3f67b4791246490bbe26643beceae02766d593e8a308363ba645460505499c5d.md"
+      ],
+      "bytes": 6901,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/fbde9fad514561d10966f204885ad2f7c6ba9a1736866dfae23a4fb130a76fea.json",
+      "sha256": "fbde9fad514561d10966f204885ad2f7c6ba9a1736866dfae23a4fb130a76fea",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/47015329533",
+        "retrieved_utc": "2026-12-03T03:41:59Z"
+      },
+      "title": "run 47015329533"
+    },
+    {
+      "backs": [
+        "docs/archive/objects/22a1a1b739bb30b63bfc9c5900b10936d09f05d90181955823479ad318fc346e.md",
+        "docs/archive/objects/3f67b4791246490bbe26643beceae02766d593e8a308363ba645460505499c5d.md"
+      ],
+      "bytes": 6901,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/00c8676f2538260303c91342e7773f84673139ad7c268d09e79a433cf3c517f6.json",
+      "sha256": "00c8676f2538260303c91342e7773f84673139ad7c268d09e79a433cf3c517f6",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/47021550147",
+        "retrieved_utc": "2026-12-03T03:42:00Z"
+      },
+      "title": "run 47021550147"
+    },
+    {
       "archived": {
         "at_commit": "6840bd37b17856b80acb9e2a54101e010173158f",
         "utc": "2026-12-02T12:59:56Z"
@@ -767,6 +857,48 @@
         "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
       },
       "title": "validate.log, cited by the wave 8 independent verifier report"
+    },
+    {
+      "archived": {
+        "at_commit": "45ef6382da7def03af760911559ff8065cd5222b",
+        "utc": "2026-12-03T03:41:46Z"
+      },
+      "bytes": 8647,
+      "describes": {
+        "branch": "hillclimb/w10-integrated-vernier",
+        "commit": "e45674f648fa67e6d2f6312a7bb1c3ecf9f986ed"
+      },
+      "kind": "report",
+      "object": "docs/archive/objects/22a1a1b739bb30b63bfc9c5900b10936d09f05d90181955823479ad318fc346e.md",
+      "role": "independent-verifier-report",
+      "sha256": "22a1a1b739bb30b63bfc9c5900b10936d09f05d90181955823479ad318fc346e",
+      "source": {
+        "file_name": "vernier-verifier.md",
+        "written": "outside the repository, about the commit named; not generated from the tree and held to nothing in it"
+      },
+      "title": "wave 10 independent verifier report",
+      "wave": 10
+    },
+    {
+      "archived": {
+        "at_commit": "45ef6382da7def03af760911559ff8065cd5222b",
+        "utc": "2026-12-03T03:41:46Z"
+      },
+      "bytes": 14320,
+      "describes": {
+        "branch": "hillclimb/w10-integrated-vernier",
+        "commit": "e45674f648fa67e6d2f6312a7bb1c3ecf9f986ed"
+      },
+      "kind": "report",
+      "object": "docs/archive/objects/3f67b4791246490bbe26643beceae02766d593e8a308363ba645460505499c5d.md",
+      "role": "integration-report",
+      "sha256": "3f67b4791246490bbe26643beceae02766d593e8a308363ba645460505499c5d",
+      "source": {
+        "file_name": "vernier-integration.md",
+        "written": "outside the repository, about the commit named; not generated from the tree and held to nothing in it"
+      },
+      "title": "wave 10 integration report",
+      "wave": 10
     },
     {
       "archived": {

@@ -957,6 +957,13 @@ def _dep_macros(dep: Any) -> str:
     out += _macro("GoldSelNMin", gold["n_gold_min"])
     out += _macro("GoldSelNMax", gold["n_gold_max"])
     out += _macro("GoldSelMaxDiff", f"{gold['max_abs_gold_minus_unlabelled_pp']:.1f}")
+    # D192: what that check could have seen, and the three corpora taken together.
+    power = dep["gold_selection_power"]["summary"]
+    out += _macro("GoldPowDetectMin", f"{power['smallest_detectable_abs_difference_pp_min']:.1f}")
+    out += _macro("GoldPowDetectMax", f"{power['smallest_detectable_abs_difference_pp_max']:.1f}")
+    out += _macro("GoldPowPooledN", power["n_pooled_tests"])
+    out += _macro("GoldPowPooledNGold", power["pooled_n_gold_min"])
+    out += _macro("GoldPowPooledMinP", f"{power['pooled_min_p_point_probability']:.2f}")
     return out
 
 
