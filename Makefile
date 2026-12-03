@@ -230,7 +230,13 @@ r2-consistency: ## docs/R2-CONFLICTS.md: one rater's own files against each othe
 	@test -n "$(RATER)" || { echo "r2-consistency: RATER=<rater id> is required" >&2; exit 2; }
 	python3 scripts/r2_conflicts.py consistency --rater "$(RATER)" $(if $(GAP_DAYS),--min-separation-days $(GAP_DAYS)) $(if $(OUT),--out "$(OUT)")
 
-.PHONY: r2-adjudication-design check-r2-adjudication-design r2-adjudication-packet r2-stage-chain r2-adjudication-dry-run check-r2-adjudication-dry-run
+.PHONY: r2-adjudication-design check-r2-adjudication-design r2-adjudication-packet r2-stage-chain r2-adjudication-dry-run check-r2-adjudication-dry-run r2-power check-r2-power r2-adjudication-adversarial check-r2-adjudication-adversarial r2-owner-packet check-r2-owner-packet
+r2-power: ## docs/R2-ADJUDICATION.md: rewrite docs/R2-POWER-DESIGN.json, the design arithmetic past R2-G1's point estimate: the exact hand-count tolerance, the registered bootstrap interval on hypothetical tables at the bar, and the probability of R2-G2's verdict on a grid of hypothetical rates. Reads the first rater's labels as category counts only; no judge output, no result file. Decides nothing. Half a minute.
+	python3 scripts/r2_power.py
+
+check-r2-power: ## The committed docs/R2-POWER-DESIGN.json is what the command writes now.
+	python3 scripts/r2_power.py --check
+
 r2-adjudication-design: ## docs/R2-ADJUDICATION.md: rewrite docs/R2-ADJUDICATION-DESIGN.json, the C1/C2 taxonomy and the design arithmetic of R2-G1 on hypothetical second raters. Reads the first rater's labels as category counts only; no judge output. Decides nothing.
 	python3 scripts/r2_adjudication.py design
 
