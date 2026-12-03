@@ -1,10 +1,10 @@
 """D186 says every count it types is in the survivors record. Three no longer are.
 
-`docs/DECISIONS.md` D202; the twelfth verifier's N6. D186 was written on its own branch and
+`docs/DECISIONS.md` D209; the twelfth verifier's N6. D186 was written on its own branch and
 says "Every count below is in `docs/boundary/REGISTERED-BOUNDARY-SURVIVORS.json`". The record
 has been retaken on merged trees since (D194, D201) and an entry is never edited, so a count the
 entry types can differ from the record. This test reads the entry's sentences and the record and
-holds that the counts that differ are exactly the ones D202 names by their place in the record:
+holds that the counts that differ are exactly the ones D209 names by their place in the record:
 a retake that moves another count fails here until an entry says so. It types no count of the
 record.
 """
@@ -35,7 +35,7 @@ CLAIMS: tuple[tuple[str, tuple[str, ...]], ...] = (
     (r"It also refuses \d+ of the (\d+) neutral\s+sentences", ("families", "prose-neutral-3", "n")),
     (r"have (\d+) standing findings\. Together", ("candidates", "read-data-path-closed", "standing_findings")),
 )
-# The places D202 names as moved by a retake after D186 was written.
+# The places D209 names as moved by a retake after D186 was written.
 MOVED = {("families", "control", "n"), ("candidates", "prose-clause-closed", "standing_findings")}
 
 
@@ -71,7 +71,7 @@ def test_the_counts_d186_types_differ_from_the_record_only_where_d202_says() -> 
 
 
 def test_d202_names_each_moved_place_and_the_entry_it_is_about() -> None:
-    entry = _entry("D202")
+    entry = _entry("D209")
     assert "D186" in entry and f"`{RECORD}`" in entry
     for place in MOVED:
         assert f"`{'.'.join(place)}`" in entry

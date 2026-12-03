@@ -42,7 +42,7 @@ run that did not conclude `success` on a commit of the history it was taken at, 
 what it read: when, at which commit, how many runs, how many of them on this history, which
 were unfinished. It refuses to write when the listing could not be read to its end.
 
-A run that was run again (D202). GitHub's listing gives a run once, under its latest attempt: a
+A run that was run again (D209). GitHub's listing gives a run once, under its latest attempt: a
 run that failed and was rerun to `success` is listed as `success`, and an observation that kept
 only the rows not concluding `success` would never hold its red attempt unless a reading had
 caught it between the two. An observation therefore asks, for every finished run on this history
@@ -152,7 +152,7 @@ REQUIRED_SENTENCES = (NOT_LINEAR_GREEN, NOT_A_SEARCH, NOTHING_REMOVED, NO_COMMIT
 UNREAD = "unread"  # an earlier attempt of a run GitHub would not give: how it ended is not known
 LATER_ATTEMPTS = "green_on_a_later_attempt"
 LATEST_ATTEMPT_ONLY = (
-    "this observation was written before earlier attempts were asked for (D202): a run it counted under `success` "
+    "this observation was written before earlier attempts were asked for (D209): a run it counted under `success` "
     "on a second or later attempt, if there was one, was not asked how its earlier attempts ended"
 )
 NOT_RERUN = "The claim is the decision entry's; the gate was not rerun on the commit for this page."
@@ -577,7 +577,7 @@ def observe(root: Path, *, fetch: Fetch | None = None, now: str | None = None) -
         if run.get("conclusion") == "success" and int(run["id"]) not in held:
             if int(run.get("run_attempt") or 1) < 2:
                 continue  # green on its only attempt: counted below, not copied
-            # Green on a later attempt (D202): the listing shows the latest attempt alone, so each
+            # Green on a later attempt (D209): the listing shows the latest attempt alone, so each
             # earlier one is asked for. The first that was not `success` is the run's entry; the
             # attempts after it, the green one included, are written beside it by `update`.
             earlier = _earlier_attempts(fetch, run)
@@ -716,7 +716,7 @@ def _record_bridge(root: Path, snapshot: dict[str, Any] | None, at: str, rev: st
     lists every run the branch has), so that no run of the branch lies between the two unseen.
     The record gives a run under one attempt and asks for no earlier one, so a run it lists as
     `success` under a second or later attempt, and that the ledger (`held`) does not hold, is a
-    run whose first ending nobody read: the record does not bridge it (D202)."""
+    run whose first ending nobody read: the record does not bridge it (D209)."""
     if not snapshot:
         return None, "there is no run record"
     containing = (snapshot.get("remote_heads") or {}).get("contained_in") or {}

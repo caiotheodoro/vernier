@@ -164,7 +164,7 @@ def test_a_closed_head_meets_the_close_requirement_and_not_the_other_two(closed:
 
 
 def test_a_machine_that_holds_the_private_directory_does_not_close_on_another_machines_record(closed: tuple[Path, dict[str, Any], str]) -> None:
-    """D202; the twelfth verifier's N6. The directory made here is empty and holds nothing
+    """D209; the twelfth verifier's N6. The directory made here is empty and holds nothing
     private: what is tested is that its presence is seen, not what a comparison would find."""
     root, _, _ = closed
     assert _ask(root, require_absence_of_close=True)[1] == []

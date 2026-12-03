@@ -1,6 +1,6 @@
 """The ternary tolerance of `docs/R2-POWER-DESIGN.json`, worked a third time.
 
-`docs/DECISIONS.md` D202. The twelfth verifier rederived the R2-G2 block by a route of its own
+`docs/DECISIONS.md` D209. The twelfth verifier rederived the R2-G2 block by a route of its own
 and left the others on D199's second derivation. This file takes one more block,
 `ternary_tolerance_exact`, by a route that imports no script of this repository and no numpy or
 scipy: every 3 x 3 table with the first rater's hand counts as its rows and a given count of

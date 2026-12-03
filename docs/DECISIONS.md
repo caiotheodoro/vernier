@@ -6334,7 +6334,7 @@ Written on `hillclimb/w12/vernier-paper-limitations-deviation-disclosure`, cut f
 
 ---
 
-## D202 — A hostile reading of the twelfth integrated head and of its verifier: a run rerun to green was invisible to the red-run ledger, `CLOSE=1` passed on a machine that holds `docs/private/`, D186 types counts its record no longer holds, and one more block of the R2 arithmetic is worked a third time (2026-12-03 UTC)
+## D209 — A hostile reading of the twelfth integrated head and of its verifier: a run rerun to green was invisible to the red-run ledger, `CLOSE=1` passed on a machine that holds `docs/private/`, D186 types counts its record no longer holds, and one more block of the R2 arithmetic is worked a third time (2026-12-03 UTC)
 
 Written on `hillclimb/w13/vernier-adversarial-w12-statistical-release-audit`, cut from the head of `hillclimb/w12-integrated-vernier` (`617f0d5`). Post hoc, and tooling. No earlier entry is edited. No registered analysis, label, membership file, frozen or registered file is changed. The number is this branch's; the integration renumbers.
 

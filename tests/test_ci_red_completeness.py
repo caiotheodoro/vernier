@@ -431,9 +431,9 @@ def test_the_committed_ledgers_observations_agree_with_it() -> None:
         assert seen["concluded_otherwise"] == len(seen["red_runs_added"]) + seen["red_runs_already_held"]
 
 
-# --- a run that was run again (D202) ----------------------------------------------------------
+# --- a run that was run again (D209) ----------------------------------------------------------
 #
-# GitHub's listing gives each run once, under its latest attempt. Before D202 an observation kept
+# GitHub's listing gives each run once, under its latest attempt. Before D209 an observation kept
 # the rows that did not conclude `success` and skipped the others, so the red first attempt of a
 # run rerun to green was in the ledger only if a reading had been taken between the two attempts;
 # and the horizon said "every one that had finished without `success` is in the ledger" all the same.
@@ -550,7 +550,7 @@ def test_an_observation_from_before_this_reading_is_said_to_have_read_latest_att
     hub.push(7, _work(repo, "a"), "failure")
     _observe(repo, hub, 1)
     ledger = json.loads((repo / red.LEDGER).read_text())
-    del ledger[red.OBSERVATIONS][0][red.LATER_ATTEMPTS]  # the form every observation before D202 has
+    del ledger[red.OBSERVATIONS][0][red.LATER_ATTEMPTS]  # the form every observation before D209 has
     (repo / red.LEDGER).write_text(red.dump(ledger))
     (repo / red.PAGE).write_text(red.render(ledger))
     _commit_ledger(repo)
