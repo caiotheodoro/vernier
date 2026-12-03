@@ -212,6 +212,40 @@
         "25": "7568c3730f53bb991f6009ee386008cb75009a4c72c53a93735401956ff15999",
         "26": "12acabdd2217423452bca1bdbed78323ec918d09ab44bb7dd3df77ec5c0d2060"
       }
+    },
+    {
+      "entry": "D195",
+      "candidate": "2dfa23ad0fc1cc93f12f12cef5311613020f723d",
+      "pdf_sha256": "4dcc09621f9dda510145bed25cbcf5a79735527093576b153289f8243da5dba8",
+      "reader_kind": "program",
+      "pages_at_reading_size": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        19,
+        24
+      ],
+      "how": "pages 9 to 17, 19 and 24 of the build at the stamp commit drawn at 110 dpi (make paper-read-debt DRAW=dir), each looked at alone at full size and read as printed; the pages docs/PAPER-READ-DEBT.md named as holding words no read held",
+      "page_text_sha256": {
+        "9": "9dc5273848c2f6579be3c792fd51a932a22f81b236bcb0683f9a670a4bff49a4",
+        "10": "907b07dd178bcc80320314c5dec000f02e89156283e39ed29a0d2a11f007accb",
+        "11": "9e72ce2e4691f3a475af0b03ff02af6b6eef6b4eca2f8ea4c8258e1b777ed5cf",
+        "12": "81d1ce906248ec3c8dff381681903e0364fe541d89e7a310911955a1dca4077d",
+        "13": "943001ac5b0b01dc984d6456135f3d7e646a4136a91058694e8f68e2cbea24a1",
+        "14": "bb82ee20679a2e0cc63ddb1cadd8a4e3bd537e179da85158a1b24dda180b390f",
+        "15": "f7b72b16a150e1bbe5dc57a7743ed7d486e18f39ae87483c6602d159a2dcbbb1",
+        "16": "9bb23d656528cd2b7ddedc7df4a211adf0961df4be956bc8a0d69be45890159c",
+        "17": "dcd23e0b73da3060c1cb5ee67e758d7b2d583fa2e95447e344df80517c8b91ed",
+        "19": "3371f10c876d2877fd3a4df2bdd95321d49ab467200b6259785e1876d5793b11",
+        "24": "a373a8a8c5d37b75802a09d7128940074b1c5d00ebb634b9dc8ae324b7797c63"
+      },
+      "note": "Pages 1 to 8, 18, 20 to 23, 25 and 26 were not read again: their digests are those D183, D184 and D193 recorded. Not a person's read."
     }
   ],
   "defects": [
@@ -522,14 +556,16 @@
       "question": "wording",
       "decided_by": "author",
       "what": "the Limitations say every limitation is collected there once and have no item for what D181 and D182 added to sections 4 to 6: the dependence tests are one-sided with no side registered, the gold-against-unlabelled comparison is weak reassurance, and the jackknife intervals on the design effects do not hold their level",
-      "needs": "the author: whether the Limitations should repeat them; each is stated where its result is"
+      "needs": "the author: whether the Limitations should repeat them; each is stated where its result is",
+      "corrected_by": "D200"
     },
     {
       "id": "L30",
       "question": "wording",
       "decided_by": "author",
       "what": "Table 11's row of what was added outside the registration names neither the comparison of gold with unlabelled frames (section 5) nor the simulated coverage of the jackknife intervals (section 6); both are called post hoc where they are reported",
-      "needs": "the author: whether the row should list them"
+      "needs": "the author: whether the row should list them",
+      "corrected_by": "D200"
     },
     {
       "id": "L31",
@@ -540,6 +576,13 @@
         "kind": "page_fill",
         "below": 0.5
       }
+    },
+    {
+      "id": "L32",
+      "question": "appearance",
+      "decided_by": "author",
+      "what": "the Limitations heading and its one opening line stand at the foot of page 14, and the list they introduce begins on page 15",
+      "needs": "a person looking at the printed page; a layout pass with its own read, as L6"
     }
   ]
 }

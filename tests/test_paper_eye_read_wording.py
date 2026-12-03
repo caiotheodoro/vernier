@@ -130,3 +130,9 @@ def test_the_ratio_of_the_two_cluster_size_measures_is_described_as_the_table_pr
     assert len(ratios) == 4, ratios
     assert any(r > 2 for r in ratios) and any(r < 2 for r in ratios), ratios
     assert all(abs(r - 2) <= 0.25 for r in ratios), ratios
+
+
+# D201 (integration): the twelfth wave's read-debt branch (D195) added two tests here that held
+# its own wording of the Limitations item and of the deviations row (L29, L30). The tree carries
+# D200's wording of both instead, held by tests/test_paper_limitations_disclosure.py, so those
+# two tests are not carried.
