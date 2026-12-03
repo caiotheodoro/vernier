@@ -790,7 +790,7 @@
     },
     {
       "a_program_can_decide_it": false,
-      "corrected_by": "D195",
+      "corrected_by": "D200",
       "decided_by": "author",
       "id": "L29",
       "needs": "the author: whether the Limitations should repeat them; each is stated where its result is",
@@ -799,7 +799,7 @@
     },
     {
       "a_program_can_decide_it": false,
-      "corrected_by": "D195",
+      "corrected_by": "D200",
       "decided_by": "author",
       "id": "L30",
       "needs": "the author: whether the row should list them",
