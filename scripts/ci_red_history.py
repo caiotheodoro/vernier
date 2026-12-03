@@ -43,11 +43,26 @@ check-ci-red-history`) holds:
 - a gate-red commit's quoted sentence is in its decision entry and names the commit; with
   history, the commit and its fix exist, the fix descends from the commit, and both are
   ancestors of the commit checked;
+- with `--strict`, the run record is of this head (D195): it names a branch head that is this
+  commit, or one this commit follows by commits that change nothing but the files a close or
+  this script writes (`RECORD_FOLLOWERS`), with no merge between. A record of an earlier head
+  lists none of the runs of the commits pushed since, so "every red run it lists is in the
+  ledger" would pass at a head whose own red runs nobody copied (the eleventh integrated head
+  passed it with three). Strict then fails and says how far behind the record is;
 - with `--strict`, every red run the run record lists is in the ledger. Without it a red run
   not yet in the ledger is printed and passes: `make ci-record-close` commits the retaken
   record and two other files and no more (D140), so the retake cannot also carry the ledger,
   and the red run is on the page `docs/CI-RUNS.md` in the meantime. An integration runs
   `make ci-red-history` once its record is final.
+
+Where the ledger goes in a close. A commit of the ledger is not one of the commits `make
+check-ci-record-close` and `make check-privacy-receipt CLOSE=1` admit after the head GitHub
+passed, so a head cannot be closed under those two and then gain the ledger's rows. The red
+runs of the pushes before the last are therefore copied before the absence record is taken:
+`make ci-runs-all`, `make ci-red-history`, both committed, then the close order of
+`docs/PRIVACY-COMPARE.md`. If the retake `make ci-record-close` makes lists a red run the
+ledger still lacks, strict fails at the closed head and says so, and the three checks cannot
+all pass there; the ledger is then updated and the close order starts again.
 
 What this is not. It is not a search: a red run that no committed run record listed is not
 here, a commit that was never a pushed head has no hosted run, and only the commits an entry
@@ -76,6 +91,11 @@ DECISIONS = "docs/DECISIONS.md"
 SCHEMA = "vernier.ci_red_history.v1"
 WORKFLOW = ".github/workflows/ci.yml"
 LAST_LINES = 3
+
+# What may change between the head the run record names and the commit checked, for strict to
+# take the record as being of this head: the three files a close writes and the stamp, and the
+# two this script writes. Anything else is a commit whose pushes have runs the record lacks.
+RECORD_FOLLOWERS = ("docs/CI-RUNS.json", "docs/CI-RUNS.md", "docs/HANDOFF.md", "paper/generated/provenance.tex", LEDGER, PAGE)
 
 NOT_LINEAR_GREEN = (
     "**The history of this repository is not a linear chain of green commits, and a green run at "
@@ -221,6 +241,39 @@ def snapshot_errors(ledger: dict[str, Any], snapshot: dict[str, Any]) -> tuple[l
 
 
 # --- gate-red commits ----------------------------------------------------------------------
+
+
+def record_coverage_errors(root: Path, snapshot: dict[str, Any], head: str | None) -> list[str]:
+    """Why the run record cannot speak for the commit checked (strict only). Empty when the
+    record names a branch head that is `head`, or that `head` follows by commits changing
+    `RECORD_FOLLOWERS` alone with no merge. Reads git and the record; nothing else."""
+    named = (snapshot.get("remote_heads") or {}).get("contained_in") or {}
+    sha, branch = str(named.get("head_sha") or ""), str(named.get("branch") or "")
+    again = "retake it with `make ci-runs-all`, then `make ci-red-history`"
+    if not _SHA.fullmatch(sha) or not branch:
+        return [f"{SNAPSHOT} names no branch head it was taken for, so it cannot be placed against this commit; {again}"]
+    if head is None:
+        return [f"{SNAPSHOT} is of {sha[:12]} ({branch}) and this checkout has no history to place it in"]
+    if _git(root, "cat-file", "-e", f"{sha}^{{commit}}").returncode != 0:
+        return [f"{SNAPSHOT} is of {sha[:12]} ({branch}), which is not a commit of this clone"]
+    if _git(root, "merge-base", "--is-ancestor", sha, head).returncode != 0:
+        return [f"{SNAPSHOT} is of {sha[:12]} ({branch}), which this commit does not descend from"]
+    listed = [line.split() for line in _git(root, "rev-list", "--parents", f"{sha}..{head}").stdout.splitlines() if line]
+    merges = [c for c, *parents in listed if len(parents) != 1]
+    other: list[str] = []
+    for commit, *parents in listed:
+        if len(parents) != 1:
+            continue
+        touched = [p for p in _git(root, "diff-tree", "--no-commit-id", "--name-only", "-r", "-z", commit).stdout.split("\0") if p]
+        if any(p not in RECORD_FOLLOWERS for p in touched):
+            other.append(commit)
+    if not merges and not other:
+        return []
+    return [
+        f"{SNAPSHOT} is of {sha[:12]} ({branch}); {len(listed)} commit(s) lie between it and this one, {len(merges)} of them "
+        f"merge(s) and {len(other)} changing files no close writes. The record lists no run of a push made since, "
+        f"so strict cannot say their red runs are kept; {again}"
+    ]
 
 
 def decision_body(decisions: str, number: str) -> str | None:
@@ -489,6 +542,10 @@ def check(root: Path, *, strict: bool = False) -> tuple[list[str], list[str]]:
         notes.append(f"{SNAPSHOT} is absent: the ledger was compared with no run record")
     why_not = history_available(root)
     head = None if why_not else _git(root, "rev-parse", "HEAD").stdout.strip()
+    if strict and snapshot_path.is_file():
+        errors += record_coverage_errors(root, json.loads(snapshot_path.read_text()), head)
+    elif strict:
+        errors.append(f"{SNAPSHOT} is absent: strict has no run record to hold the ledger to")
     errors += gate_red_errors(root, ledger, head=head)
     if head is None:
         notes.append(f"NOT compared with earlier versions of the ledger, and no commit looked up: {why_not}")
@@ -510,7 +567,7 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument("--render", action="store_true", help="rewrite the page from the ledger")
     mode.add_argument("--check", action="store_true", help="offline gate")
     mode.add_argument("--reproduce", metavar="COMMIT", help="rerun a listed gate-red commit's gate at the commit and at its fix, in scratch worktrees")
-    parser.add_argument("--strict", action="store_true", help=f"with --check: fail when {SNAPSHOT} lists a red run the ledger lacks")
+    parser.add_argument("--strict", action="store_true", help=f"with --check: fail when {SNAPSHOT} is not of this head, or lists a red run the ledger lacks")
     parser.add_argument("--root", type=Path, default=_ROOT, help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
     root: Path = args.root

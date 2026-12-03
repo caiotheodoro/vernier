@@ -277,6 +277,9 @@ after, and it could not have passed there in any order.
 
 1. Everything that is not the close's: the merges, the decision entries, the rehearsals and
    the two dated snapshots (`make waiver-chain-run`, every step but the stamp), each committed.
+   The red runs of the pushes made so far belong here too (D195): `make ci-runs-all` and
+   `make ci-red-history`, committed. The ledger's two files are not among those a closed head
+   may carry after its record, so they cannot be added at step 4 or after it.
 2. `make privacy-record-absence` on that clean head; commit `docs/PRIVACY-ABSENCE.json` alone.
    `make check-privacy-receipt FRESH=1` passes here, and only here.
 3. `make paper-tables`; commit the stamp alone. Push.
@@ -285,6 +288,9 @@ after, and it could not have passed there in any order.
 5. `make check-ci-record-close` and `make check-privacy-receipt CLOSE=1`. Push.
 
 Any commit between steps 2 and 5 that is not one of these sends the order back to step 2.
+If the retake of step 4 lists a red run the ledger lacks, `make check-ci-red-history
+STRICT=1` fails at the closed head, and no commit that would mend it is one of these: a red
+run the ledger lacks sends the order back to step 1.
 `make privacy-close-plan` (offline, writes nothing, searches nothing) says where the record
 stands and which step is next.
 

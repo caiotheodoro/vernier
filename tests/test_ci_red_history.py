@@ -392,8 +392,14 @@ def test_a_gate_red_commit_that_is_not_in_this_history_or_whose_fix_does_not_fol
     assert any("not the one recorded" in e for e in errors), errors
 
 
+def _named(repo: Path, record: dict[str, Any], rev: str = "HEAD") -> dict[str, Any]:
+    """The record, naming `rev` as the branch head it was taken for (as `make ci-runs-all` does)."""
+    sha = _git(repo, "rev-parse", rev)
+    return {**record, "remote_heads": {"contained_in": {"branch": "x", "head_sha": sha}}}
+
+
 def test_strict_fails_and_the_default_prints_not_current_when_the_record_has_a_red_run_the_ledger_lacks(repo: Path) -> None:
-    (repo / red.SNAPSHOT).write_text(json.dumps(_record(_run(3, "c", "failure"), _run(2, "b", "success"), _run(1, "a", "failure"))))
+    (repo / red.SNAPSHOT).write_text(json.dumps(_named(repo, _record(_run(3, "c", "failure"), _run(2, "b", "success"), _run(1, "a", "failure")))))
     errors, notes = red.check(repo)
     assert errors == [] and any(n.startswith("NOT CURRENT: 1 red run(s)") and "run 3" in n for n in notes)
     errors, _ = red.check(repo, strict=True)
@@ -444,3 +450,67 @@ def test_the_make_targets_run_the_script_and_validate_is_not_loosened() -> None:
     validate = next(line for line in makefile.splitlines() if line.startswith("validate:"))
     for gate in ("check-ci-workflow", "check-ci-observations", "check-ci-runs-status", "check-evidence-archive", "test"):
         assert f" {gate} " in validate, f"{gate} is no longer a prerequisite of validate"
+
+
+def test_strict_refuses_a_record_that_is_not_of_this_head(repo: Path) -> None:
+    """D195 (the eleventh verifier's N4): strict passed at a head whose own red runs the record
+    could not list, because the record was of an earlier head. It now says so and fails."""
+    complete = _record(_run(2, "b", "success"), _run(1, "a", "failure"))
+    # The fixture's record names no head: nothing places it, and strict refuses; the default does not.
+    assert red.check(repo)[0] == []
+    errors, _ = red.check(repo, strict=True)
+    assert len(errors) == 1 and "names no branch head" in errors[0]
+    # Named for this head: strict passes, and still passes after commits of the close's files and the ledger's.
+    (repo / red.SNAPSHOT).write_text(json.dumps(_named(repo, complete)))
+    assert red.check(repo, strict=True)[0] == []
+    _commit(repo, "the run record")
+    (repo / "docs" / "HANDOFF.md").write_text("a status block\n")
+    _commit(repo, "the handoff")
+    (repo / "paper" / "generated").mkdir(parents=True)
+    (repo / "paper" / "generated" / "provenance.tex").write_text("a stamp\n")
+    _commit(repo, "the stamp")
+    assert red.check(repo, strict=True)[0] == []
+    # One commit of anything else: its push has a run the record cannot list.
+    (repo / "gate.py").write_text("raise SystemExit(0)  # edited\n")
+    _commit(repo, "content")
+    errors, _ = red.check(repo, strict=True)
+    assert len(errors) == 1 and "1 commit(s)" not in errors[0] and "1 changing files no close writes" in errors[0], errors
+    assert "make ci-runs-all" in errors[0]
+    assert red.check(repo)[0] == []
+    assert red.main(["--check", "--strict", "--root", str(repo)]) == 1
+    # A record of a commit this history does not hold, or does not descend from.
+    (repo / red.SNAPSHOT).write_text(json.dumps({**complete, "remote_heads": {"contained_in": {"branch": "x", "head_sha": "f" * 40}}}))
+    assert "not a commit of this clone" in red.check(repo, strict=True)[0][0]
+    head = _git(repo, "rev-parse", "HEAD")
+    _git(repo, "checkout", "-q", "-b", "side", "HEAD~1")
+    (repo / "side.txt").write_text("side\n")
+    side = _commit(repo, "side")
+    _git(repo, "checkout", "-q", "main")
+    assert _git(repo, "rev-parse", "HEAD") == head
+    (repo / red.SNAPSHOT).write_text(json.dumps({**complete, "remote_heads": {"contained_in": {"branch": "x", "head_sha": side}}}))
+    assert "does not descend from" in red.check(repo, strict=True)[0][0]
+    # A merge between the named head and this commit, even one that changes only the close's files.
+    (repo / red.SNAPSHOT).write_text(json.dumps(_named(repo, complete)))
+    base = _commit(repo, "the run record, named for this head")
+    (repo / red.SNAPSHOT).write_text(json.dumps({**complete, "remote_heads": {"contained_in": {"branch": "x", "head_sha": base}}}))
+    _commit(repo, "the record names its parent")
+    assert red.check(repo, strict=True)[0] == []
+    _git(repo, "merge", "-q", "--no-ff", "-s", "ours", "-m", "merge side", "side")
+    errors, _ = red.check(repo, strict=True)
+    assert len(errors) == 1 and "1 of them merge(s)" in errors[0], errors
+
+
+def test_the_ledger_is_not_among_the_files_a_closed_head_may_carry_after_its_record() -> None:
+    """D195: why the ledger is updated before the absence record and not after `ci-record-close`.
+    The privacy close and the run-record close admit the same four files after the head GitHub
+    passed, and the ledger is none of them; strict here admits the ledger's own two beside them."""
+    _ROOT = Path(red.__file__).resolve().parent.parent
+    import privacy_receipt
+
+    assert set(privacy_receipt.CLOSE_RESIDUE) == set(red.RECORD_FOLLOWERS) - {red.LEDGER, red.PAGE}
+    assert red.LEDGER not in privacy_receipt.CLOSE_RESIDUE and red.PAGE not in privacy_receipt.CLOSE_RESIDUE
+    doc = (_ROOT / "scripts" / "ci_red_history.py").read_text()
+    assert "copied before the absence record is taken" in doc
+    compare = " ".join((_ROOT / "docs" / "PRIVACY-COMPARE.md").read_text().split())
+    assert "`make ci-runs-all` and `make ci-red-history`" in compare
+    assert "a red run the ledger lacks sends the order back to step 1" in compare

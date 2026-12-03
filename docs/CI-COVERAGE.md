@@ -277,7 +277,7 @@ its fix.
 |---|---|---|
 | `make ci-red-history` | no | copies the record's red runs into the ledger and rewrites the page; adds only |
 | `make check-ci-red-history` | no | the page is the ledger's rendering; nothing a committed version of the ledger held is gone or changed; each quoted disclosure is in its entry |
-| `make check-ci-red-history STRICT=1` | no | as above, and fails when the record lists a red run the ledger lacks |
+| `make check-ci-red-history STRICT=1` | no | as above, and fails when the record is not of this head (it names none, or commits other than a close's and the ledger's lie between) or lists a red run the ledger lacks (D195) |
 | `make ci-red-history-reproduce COMMIT=<sha>` | no | reruns a listed commit's gate at the commit and at its fix in scratch worktrees and writes what it did |
 
 The check is not a prerequisite of `validate`; `tests/test_ci_red_history.py` runs it in `make
@@ -285,6 +285,16 @@ test`. It is not strict there, because `make ci-record-close` commits the retake
 two other files and no more, so a retake cannot also carry the ledger: a red run the retake
 found is in `docs/CI-RUNS.md` from that commit and enters the ledger when the integration runs
 `make ci-red-history`. Until then the check prints `NOT CURRENT` and passes.
+
+Two things the strict form did not say before D195. It passed at a head whose own pushes the
+record had never listed: the record was of an earlier head, every red run *it* listed was in
+the ledger, and the three red runs of the eleventh integrated branch were in neither. Strict
+now fails unless the record names this commit, or a head this commit follows by a close's
+files and the ledger's alone. And a ledger commit made after `make ci-record-close` is not a
+commit `make check-ci-record-close` or `make check-privacy-receipt CLOSE=1` admits, so the
+three checks hold together only when the ledger was brought up to date before the close began
+(`docs/PRIVACY-COMPARE.md`, "The close order", step 1). A red run that first appears in the
+close's own retake reopens the close.
 
 What it does not hold. The ledger is not a search. A red run no committed record listed is
 not in it; a commit that was never a pushed head has no hosted run, and only commits an entry
