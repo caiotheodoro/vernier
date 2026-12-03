@@ -294,13 +294,13 @@ DATASETS_PYTHON ?= python3
 hf-package-offline:  ## Offline (D137; needs node via `make space` first): stage the three trees from this checkout, refuse unless every file has the bytes the committed plan names, write them with that plan to hf/package/. Observes nothing on the Hub.
 	python3 scripts/hf_publish.py --rebuild-package hf/package
 
-hf-plan-continuity:  ## Offline, uploads nothing (D186): rewrite docs/HF-PLAN-CONTINUITY.{json,md}, what changed from each committed publish plan to the next, file by file, from git objects. Run after the commit that holds a retaken plan.
+hf-plan-continuity:  ## Offline, uploads nothing (D190): rewrite docs/HF-PLAN-CONTINUITY.{json,md}, what changed from each committed publish plan to the next, file by file, from git objects. Run after the commit that holds a retaken plan.
 	python3 scripts/hf_plan_continuity.py
 
-check-hf-plan-continuity:  ## Offline, writes nothing (D186): the continuity record is what the history through its last plan gives, and it says whether a later plan is not covered. FRESH=1 fails (exit 2) when one is. Not part of `validate`; `test` holds the record to its history.
+check-hf-plan-continuity:  ## Offline, writes nothing (D190): the continuity record is what the history through its last plan gives, and it says whether a later plan is not covered. FRESH=1 fails (exit 2) when one is. Not part of `validate`; `test` holds the record to its history.
 	python3 scripts/hf_plan_continuity.py --check $(if $(FRESH),--fresh,)
 
-hf-plan-drift:  ## Offline, writes nothing, not a gate (D186): what a retake of the publish plan would find changed in the Space (tracked files, the leaves of stats.json, build inputs, the decision count) and whether the availability snapshot still describes this tree. Ask it before a push.
+hf-plan-drift:  ## Offline, writes nothing, not a gate (D190): what a retake of the publish plan would find changed in the Space (tracked files, the leaves of stats.json, build inputs, the decision count) and whether the availability snapshot still describes this tree. Ask it before a push.
 	python3 scripts/hf_plan_continuity.py --drift
 
 check-space-build:  ## Offline (D137; run `make space` first): the built Space is, file for file, the bytes docs/HF-PUBLISH-PLAN.json names. Standard library only; CI's `space` job runs it.

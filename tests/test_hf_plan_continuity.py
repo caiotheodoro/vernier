@@ -1,4 +1,4 @@
-"""`scripts/hf_plan_continuity.py` (D186): what changed from one committed publish plan to the
+"""`scripts/hf_plan_continuity.py` (D190): what changed from one committed publish plan to the
 next, read from git objects, and what a retake would find changed now.
 
 The scratch repositories below hold plans written for the test. The last tests read the

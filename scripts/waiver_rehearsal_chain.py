@@ -88,7 +88,7 @@ STEPS: tuple[Step, ...] = (
     Step("availability", "make availability", ("docs/AVAILABILITY.json", "docs/AVAILABILITY.md"), after=("space-stats", "hf-plan"), network=True, clean=True, what="dated snapshot (D125)"),
     Step(
         "hf-plan-continuity", "make hf-plan-continuity", ("docs/HF-PLAN-CONTINUITY.json", "docs/HF-PLAN-CONTINUITY.md"), after=("hf-plan",), clean=True,
-        what="what the retaken plan changed, file by file, read from the commit that holds it (D186); offline",
+        what="what the retaken plan changed, file by file, read from the commit that holds it (D190); offline",
     ),  # fmt: skip
     Step("paper-stamp", "make paper-tables", ("paper/generated/provenance.tex",), after=("availability", "hf-plan-continuity"), clean=True, what="the stamp names the content commit (D111); commit it alone, last"),
 )

@@ -5838,7 +5838,7 @@ Written on `hillclimb/w10/vernier-paper-rc-eye-read-completion`, after D183, in 
 
 ---
 
-## D186 — The old and the new publish plan are compared file by file, for every retake in history; the Space differs in its statistics alone across the tenth integration's retake, and two builds confirm it; the record follows the plan in the retake chain (2026-12-03 UTC)
+## D190 — The old and the new publish plan are compared file by file, for every retake in history; the Space differs in its statistics alone across the tenth integration's retake, and two builds confirm it; the record follows the plan in the retake chain (2026-12-03 UTC)
 
 Written on `hillclimb/w11/vernier-hf-space-publish-plan-continuity`. No earlier entry is edited. Every figure this entry points at is in `docs/HF-PLAN-CONTINUITY.{json,md}`, which a script writes; none is typed here.
 
