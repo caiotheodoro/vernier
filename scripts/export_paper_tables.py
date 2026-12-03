@@ -986,7 +986,12 @@ def _deff_coverage_macros(djc: Any) -> str:
     for level, name in (("worker", "Worker"), ("factory", "Factory")):
         normal = s["coverage"][level]["normal"]
         boot = normal["by_population"]["cluster_bootstrap"]
-        out += _macro(f"Djc{name}CovMin", f"{normal['coverage_min'] * 100:.1f}")
+        # The heavy-tailed family is printed per truth (D191): the lowest coverage over all
+        # populations belongs to one of the two and the paper says which, so no macro prints
+        # the minimum over populations without naming the population it is from.
+        for truth, tag in (("observed", "Obs"), ("threshold", "Thr")):
+            heavy = normal["by_population"][f"all_or_nothing_{truth}"]
+            out += _macro(f"Djc{name}Heavy{tag}CovMin", f"{heavy['coverage_min'] * 100:.1f}")
         out += _macro(f"Djc{name}BootCovMin", f"{boot['coverage_min'] * 100:.1f}")
         out += _macro(f"Djc{name}BootCovMax", f"{boot['coverage_max'] * 100:.1f}")
         out += _macro(f"Djc{name}AboveMax", f"{normal['rate_wholly_above_truth_max'] * 100:.1f}")
