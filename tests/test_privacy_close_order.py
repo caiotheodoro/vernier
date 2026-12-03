@@ -8,6 +8,7 @@ is read, created or simulated, and no test claims a content comparison ran.
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -280,3 +281,38 @@ def test_makefile_passes_the_close_flag_and_has_the_plan() -> None:
     # Neither requirement is a prerequisite of validate: no worker branch can meet them.
     validate = next(line for line in makefile.splitlines() if line.startswith("validate:"))
     assert "privacy-receipt" not in validate and "privacy-close-plan" not in validate
+
+
+# --- D195: two things the residue rule let through ---------------------------------------------
+
+
+def test_a_link_under_a_residue_name_is_not_residue(closed: tuple[Path, dict[str, Any], str]) -> None:
+    """The rule asked which paths a commit touched, not what they became. A symbolic link under
+    the run record's name is a blob holding a path, which the canary search reads as a string."""
+    root, record, _ = closed
+    target = root / pr.CLOSE_RUN_RECORD[1]
+    target.unlink()
+    os.symlink("../somewhere/else.md", target)
+    _git(root, "add", "-A")
+    _git(root, "commit", "-q", "-m", "the rendered run record becomes a link")
+    standing, reasons, _ = pr.absence_standing(root, record, pr.absence_position(root, record))
+    assert standing == pr.BEHIND and any("changes a file's mode (100644 to 120000)" in r for r in reasons), reasons
+    assert pr.main(["--root", str(root), "status", _FLAG]) == 1
+
+
+def test_a_machine_that_holds_the_private_text_does_not_close_on_the_residue_search(closed: tuple[Path, dict[str, Any], str]) -> None:
+    """`record-absence` refuses where `docs/private/` exists. The close requirement let the same
+    machine search the residue in place of a comparison it could run; it now refuses there, and
+    the record's standing and the plain status are what they were."""
+    root, record, _ = closed
+    assert _ask(root, require_absence_of_close=True)[1] == []
+    (root / pr.PRIVATE_DIR).mkdir(parents=True)
+    try:
+        standing = pr.absence_standing(root, record, pr.absence_position(root, record))[0]
+        assert standing == pr.CLOSE_RESIDUE_ONLY
+        findings = _ask(root, require_absence_of_close=True)[1]
+        assert any(_FLAG in f and "exists on this machine" in f and "make privacy-attest" in f for f in findings), findings
+        assert _ask(root)[0] == "ABSENCE-RECORDED"
+    finally:
+        (root / pr.PRIVATE_DIR).rmdir()
+    assert _ask(root, require_absence_of_close=True)[1] == []

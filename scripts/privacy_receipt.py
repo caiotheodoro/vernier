@@ -409,6 +409,13 @@ def _residue_commit_reasons(root: Path, parent: str, commit: str) -> list[str]:
     if outside:
         shown = ", ".join(f"`{p}`" for p in outside[:5]) + (f" and {len(outside) - 5} more" if len(outside) > 5 else "")
         reasons.append(f"commit {short} changes {len(outside)} path(s) that no close writes: {shown}")
+    # D195: a residue path stays a regular file of the same mode. A symbolic link or a gitlink
+    # under one of the four names is a blob the search reads as a path string, or does not read.
+    for line in pc._git(root, "diff-tree", "--no-commit-id", "--raw", "-r", "-z", commit).split("\0"):
+        if line.startswith(":"):
+            was_mode, now_mode = line[1:].split(" ")[:2]
+            if now_mode != "100644" or was_mode not in ("100644", "000000"):
+                reasons.append(f"commit {short} changes a file's mode ({was_mode} to {now_mode}): a close writes regular files and no link")
     for path, pattern, part in (
         (CLOSE_HANDOFF, _CLOSE_STATUS_BLOCK, "outside its ci-runs-status block"),
         (CLOSE_STAMP, _CLOSE_REV_LINE, "in more than its revision line"),
@@ -650,6 +657,13 @@ def status(  # noqa: PLR0912, PLR0915
             findings.append(f"{flag}: retake the record with `make privacy-record-absence`, commit it alone, then the stamp and the close again")
         elif position["carried_alone_on_its_commit"] is not True:
             findings.append(f"{flag}: the record is not committed alone on top of the commit it names; a closed head carries it so")
+        elif standing == CLOSE_RESIDUE_ONLY and private_exists(root):
+            # D195: the residue is searched by this run, in place of the record's machine. A machine
+            # that holds the private text can compare it and has not; record-absence refuses here too.
+            findings.append(
+                f"{flag}: {PRIVATE_DIR}/ exists on this machine, and the close residue was never read by the record's machine: "
+                "its search here would stand in for a comparison this machine can run. Run `make privacy-attest`"
+            )
         elif not history:
             findings.append(f"{flag}: the reachable blobs were not searched (--no-history); the close residue is searched by this run or by none")
         else:
