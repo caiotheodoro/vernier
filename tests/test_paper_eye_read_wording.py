@@ -109,3 +109,24 @@ def test_a_work_with_several_authors_takes_a_plural_verb_and_two_titles_keep_the
     bib = (_ROOT / "paper" / "refs.bib").read_text()
     assert "{{Ego4D}: Around the World" in bib
     assert "Annotated? {I}nter-Prompt Reliability" in bib
+
+
+# D193's test of its own wording for the tenth verifier's N2 is not carried: D191 rewrote the same two
+# sentences and tests/test_deff_jackknife_coverage_posthoc.py holds them (docs/DECISIONS.md D194).
+
+
+def test_the_ratio_of_the_two_cluster_size_measures_is_described_as_the_table_prints_it() -> None:
+    """The fifth read: the caption of the cluster-size table said the Kish factor is "nearly twice"
+    the mean cluster size at both levels; at the factory level the generated table prints more
+    than twice. "About twice" is held to every row: each ratio within a quarter of 2."""
+    prose = _prose()
+    assert "is nearly twice $\\bar{m}$" not in prose
+    assert "is about twice $\\bar{m}$ at both levels" in prose
+    ratios = []
+    for line in (_ROOT / "paper" / "generated" / "cluster_detail.tex").read_text().splitlines():
+        cells = [c.strip() for c in line.rstrip("\\ ").split("&")]
+        if len(cells) >= 4 and cells[0].startswith("S10k"):
+            ratios.append(float(cells[3]) / float(cells[2]))
+    assert len(ratios) == 4, ratios
+    assert any(r > 2 for r in ratios) and any(r < 2 for r in ratios), ratios
+    assert all(abs(r - 2) <= 0.25 for r in ratios), ratios

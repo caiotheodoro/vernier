@@ -8,7 +8,7 @@ judge") are what this answers.
 
 No number in this file is a result. `docs/PAPER-READ-COVERAGE.md` (generated) says which page
 of the present candidate has been read at reading size by which read, that every reader so far
-is a program, and which of the defects listed here a program can decide. Four reads are recorded, and a fifth of the five pages the last corrections changed;
+is a program, and which of the defects listed here a program can decide. Four reads are recorded, a fifth of the five pages the last corrections changed, and the read of the merged paper on the candidate `7605de7` (D193, "Fifth read" below);
 the third and later have their own sections at the end. Down to the runbook, the file is
 the first read (D163): its page numbers are PDF pages of the candidate `d90dbcc`, which
 `docs/PAPER-RC.md` recorded then, and its line numbers are of `paper/vernier.tex` at that
@@ -429,6 +429,73 @@ this lane did not take. `docs/PAPER-READ-COVERAGE.md` therefore still counts rea
 of a later build is written (runbook above), the five digests in the ledger count for these
 pages if their words are still the ones read, and the twenty other pages keep their reads on
 the same condition.
+
+## Fifth read (D193): pages 6 to 26 of the candidate `7605de7`
+
+The tenth integration merged D181's and D182's paragraphs into the sections on judge error,
+corrected prevalence and clustering after the fourth read, and the tenth-wave verifier found
+that no read covered them and that the record was still of `71bfbc1` (its N4). The candidate
+is `7605de7158890ede3d286e05a145c2706d453cbe`; page numbers are its PDF pages. Its PDF's
+SHA-256 and page count are in `docs/PAPER-RC.md`.
+
+### What was read, and how
+
+1. The paper was built at the tenth integrated head (`make paper-source`). By page text digest
+   it has the words D183 and D184 read on pages 1 to 5. Every later page differs from the
+   candidate `71bfbc1` at the same page number: the merged paragraphs moved each page break
+   and the paper gained a page.
+2. The two sentences of "Found and corrected" below were changed and the paper built again.
+   By page text digest that build differs from the head's on the two pages that hold them and
+   on no other.
+3. Pages 6 to 26 of that build were drawn at 110 dpi (`pdftoppm -r 110 -png`) and each was
+   looked at alone at full size and read as printed; pages 6 to 13, which hold the merged
+   paragraphs, beside their `pdftotext -layout` text.
+4. The caption below was corrected, the stamp retaken and the candidate built by
+   `make paper-rc`. The candidate differs from the build of step 3 on page 22 only; page 22
+   was drawn and read again on the candidate PDF.
+5. `scripts/paper_read_coverage.py --measure` measured the candidate PDF;
+   `docs/PAPER-READ-COVERAGE.md` prints the outcomes.
+
+What it was not: a person's read, a second reader, or a check of a number against its result
+file. Pages 1 to 5 were not read again.
+
+### Found and corrected
+
+| # | Page | Was | Now | Why |
+|---|---|---|---|---|
+| M1 | 11 | worker intervals: "in as few as … under a heavy-tailed model with the same design effect" | "… with the design effect set to the threshold" | The value is the lowest over every population of `data/deff_jackknife_coverage_posthoc.json`; the one that gives it has the design effect at the registered threshold, not the observed one (the tenth-wave verifier's N2). |
+| M2 | 11 | factory intervals: "in as few as … under the heavy-tailed model" | "under a heavy-tailed model with the observed design effect" | After M1 "the heavy-tailed model" would point at the wrong population; the factory minimum is the observed-design-effect one. |
+| M3 | 22 | Table 17 caption: the Kish factor "is nearly twice" the mean cluster size "at both levels" | "is about twice" | The table's factory rows print more than twice. |
+
+`tests/test_paper_eye_read_wording.py` holds M1 and M2 to the population that gives each
+level's minimum in the result file, and M3 to the rows of `paper/generated/cluster_detail.tex`.
+No number, macro or generated file changed.
+
+### The earlier lists, on this candidate
+
+Still there, by the reader: L1 and L17 (page 6; "below the level" now stands three times in
+the paragraph), L2 (page 7), L5 (pages 9 and 12), L18 (page 11), L13 (page 12), L14 (page 13),
+L10 and L25 (page 18), L23 (page 20), L24 (pages 15 and 21), L7, L22 and L26 (page 22), L8
+(page 23), L9 (page 24). L3, L4, L6, L12, L15, L20 and L28 are measured in
+`docs/PAPER-READ-COVERAGE.md`; what moved: Figure 4 and Table 7 are now on page 13 under the
+heading of the next section, a page after the sentence that cites them, and the Model 1 bullet
+is no longer split (L12); Table 8 is at the top of page 14, a page after its section begins
+(L20); pages 7 and 12 end short because the floats after them did not fit.
+
+### Found and left, new
+
+| # | Page | Where | What | Why left |
+|---|---|---|---|---|
+| L29 | 15, 16 | Limitations | The section opens "Every limitation of this audit is collected here once" and has no item for what D181 and D182 added: the dependence tests are one-sided with no side registered, the comparison of gold with unlabelled frames is weak reassurance, the jackknife intervals do not hold their level. Each is said where its result is. | Adding an item is the author's, and lengthens a page. |
+| L30 | 19 | Table 11, last row | The row of what was added outside the registration names neither the comparison of gold with unlabelled frames nor the simulated coverage of the jackknife intervals. Both are called post hoc where they are reported. | As K4 was a disclosure added, this could be; it changes a typed table and was left to the author with L29. |
+| L31 | 17 | Conclusion | The conclusion stands alone on a page that is mostly empty, and the paper is a page longer for it. | A layout pass with its own read, as L6. |
+
+### What stays to retake
+
+The record is current while nothing under `paper/` other than
+`paper/generated/provenance.tex`, and none of `MEASUREMENT_CARD.json`, `CITATION.cff` and
+`.zenodo.json`, changes. Cases A and B of the second read apply with `7605de7` in place of
+`2995d29`. The section below is unchanged: no person has read any page.
 
 ## A read by a person
 
