@@ -56,6 +56,13 @@ rater error, and nothing here tells the two apart. No label and no published fig
    frames against the same rater. The covariance of the two estimates through those frames, and
    so their correlation, is computed from the frames; each arm's value and standard error is
    checked against `data/margin_exploratory.json` before anything is written.
+
+`gold_selection_power` (D186, post hoc; a fourth hostile reading, of D181's `gold_selection_check`,
+none of whose fields it changes): D181 compared the model's positive rate on the gold frames with
+its rate on the unlabelled frames in twelve cells, found no test below the level and called that
+weak reassurance. This block says how weak, from the same counts: per cell, the smallest
+difference in rate that test could have put below the level with the pooled count fixed; and per
+task and model arm, one exact test over the three corpora together.
 """
 
 from __future__ import annotations
@@ -1090,6 +1097,126 @@ def gold_selection_block(pool: list[dict[str, Any]], labelled: list[dict[str, An
     }
 
 
+def _detectable(pos_total: int, n_gold: int, n_un: int, alpha: Fraction) -> dict[str, Any]:
+    """What one cell's two-sided exact test could have told apart, the pooled positive count fixed.
+
+    The test of `_two_by_two_p` is a function of the gold frames' positive count alone once the
+    pooled count is fixed. This walks every count that margin allows and returns the range the
+    test does not put below `alpha`, and the difference in rate (gold minus unlabelled) at the
+    first count outside it on each side. `None` on a side means no count on that side is below
+    the level: the test could not have reported a difference in that direction however large.
+    """
+    dist = _hypergeom_pmf(n_gold + n_un, pos_total, n_gold)
+
+    def p_at(k: int) -> Fraction:
+        return sum((q for q in dist.values() if q <= dist[k]), Fraction(0))
+
+    def diff_pp(k: int) -> float:
+        return float(100 * (Fraction(k, n_gold) - Fraction(pos_total - k, n_un)))
+
+    kept = sorted(k for k in dist if p_at(k) >= alpha)
+    lo, hi = kept[0], kept[-1]
+    if kept != list(range(lo, hi + 1)):
+        raise SystemExit("the counts an exact test does not put below the level are not one run")
+    above = diff_pp(hi + 1) if hi + 1 in dist else None
+    below = diff_pp(lo - 1) if lo - 1 in dist else None
+    sides = [abs(v) for v in (above, below) if v is not None]
+    return {
+        "gold_positive_counts_not_below_alpha": [lo, hi],
+        "largest_abs_difference_not_below_alpha_pp": max(abs(diff_pp(lo)), abs(diff_pp(hi))),
+        "smallest_difference_below_alpha_gold_higher_pp": above,
+        "smallest_difference_below_alpha_gold_lower_pp": below,
+        "smallest_detectable_abs_difference_pp": min(sides) if sides else None,
+    }
+
+
+def gold_selection_power_block(selection: dict[str, Any], alpha: Fraction) -> dict[str, Any]:
+    """D186: what D181's gold-selection tests could have seen, and the corpora taken together.
+
+    D181 ran twelve tests of 30 to 63 gold frames each, reported that none is below the level and
+    called that weak reassurance, with "several points" for how weak. This block replaces the
+    words with the counts: for each cell the smallest difference the test could have put below the
+    level, and for each task and arm one exact test over the three corpora (the gold frames'
+    positive count summed, its null distribution the convolution of the corpora's
+    hypergeometrics), which uses every gold frame at once. Reads D181's cells and nothing else.
+    """
+    cells: dict[str, Any] = {}
+    pooled: dict[str, Any] = {}
+    strata: dict[str, list[tuple[int, int, int, int]]] = {}
+    for corpus, per_task in selection["cells"].items():
+        cells[corpus] = {}
+        for task, per_arm in per_task.items():
+            cells[corpus][task] = {}
+            for arm, cell in per_arm.items():
+                pos_gold, n_gold = cell["model_positive_on_gold"], cell["n_gold"]
+                pos_un, n_un = cell["model_positive_on_unlabelled"], cell["n_unlabelled"]
+                found = _detectable(pos_gold + pos_un, n_gold, n_un, alpha)
+                lo, hi = found["gold_positive_counts_not_below_alpha"]
+                if not lo <= pos_gold <= hi:
+                    raise SystemExit(f"{corpus} {task} {arm}: D181's test is not below the level and its count is outside the run")
+                cells[corpus][task][arm] = found
+                strata.setdefault(f"{task}.{arm}", []).append((pos_gold, n_gold - pos_gold, pos_un, n_un - pos_un))
+    for name, cells_of in strata.items():
+        observed, expected, dist = _shared_distribution(cells_of)
+        two = _two_sided(dist, observed)
+        pooled[name] = {
+            "n_corpora": len(cells_of),
+            "n_gold": sum(both + a_only for both, a_only, _, _ in cells_of),
+            "model_positive_on_gold": observed,
+            "expected_if_gold_is_a_chance_draw": float(expected),
+            "p_two_sided_point_probability": float(two["point_probability"]),
+            "p_two_sided_doubled": float(two["doubled"]),
+        }
+    flat = [arm for per_task in cells.values() for per_arm in per_task.values() for arm in per_arm.values()]
+    detectable = [c["smallest_detectable_abs_difference_pp"] for c in flat]
+    if any(v is None for v in detectable):
+        raise SystemExit("a gold-selection cell has no count on either side below the level")
+    observed_max = selection["summary"]["max_abs_gold_minus_unlabelled_pp"]
+    return {
+        "decision": "D186",
+        "status": "post_hoc",
+        "scope": (
+            "added to the D158 file by a fourth hostile reading, of how little D181's gold-selection "
+            "check could have seen; no field outside this block changed"
+        ),
+        "what": (
+            "per cell, the gold positive counts D181's two-sided exact test does not put below the "
+            "level with the pooled count fixed, and the difference in rate at the first count outside "
+            "them; per task and model arm, one exact test over the three corpora"
+        ),
+        "what_it_cannot_show": (
+            "anything D181's check cannot: no unlabelled frame has a rater label. The four pooled "
+            "tests are not four independent looks: the two arms and the two tasks answer on the same "
+            "gold frames. Both analyses were written down after D181's twelve values were known."
+        ),
+        "cells": cells,
+        "pooled_over_corpora": pooled,
+        "summary": {
+            "n_cells": len(flat),
+            "smallest_detectable_abs_difference_pp_min": min(detectable),
+            "smallest_detectable_abs_difference_pp_max": max(detectable),
+            "n_cells_whose_smallest_detectable_difference_exceeds_the_largest_observed": sum(
+                1 for v in detectable if v > observed_max
+            ),
+            "n_cells_in_which_no_higher_gold_rate_is_below_alpha": sum(
+                1 for c in flat if c["smallest_difference_below_alpha_gold_higher_pp"] is None
+            ),
+            "n_cells_in_which_no_lower_gold_rate_is_below_alpha": sum(
+                1 for c in flat if c["smallest_difference_below_alpha_gold_lower_pp"] is None
+            ),
+            "n_pooled_tests": len(pooled),
+            "pooled_n_gold_min": min(v["n_gold"] for v in pooled.values()),
+            "pooled_n_gold_max": max(v["n_gold"] for v in pooled.values()),
+            "pooled_min_p_point_probability": min(v["p_two_sided_point_probability"] for v in pooled.values()),
+            "pooled_min_p_doubled": min(v["p_two_sided_doubled"] for v in pooled.values()),
+            "n_pooled_below_alpha_point_probability": sum(
+                1 for v in pooled.values() if v["p_two_sided_point_probability"] < alpha
+            ),
+            "n_pooled_below_alpha_doubled": sum(1 for v in pooled.values() if v["p_two_sided_doubled"] < alpha),
+        },
+    }
+
+
 def holm_family_sensitivity(labelled: list[dict[str, Any]], tests: dict[str, float]) -> dict[str, Any]:
     """The D171 block, from the same strata as the tests of the file."""
     strata = {
@@ -1166,6 +1293,7 @@ def run() -> dict[str, Any]:
         "registered_unit_statistic_manipulation_phi": dependence["manipulation"]["all_errors"]["phi"],
     }
 
+    selection = gold_selection_block(pool, labelled, Fraction(str(ALPHA)))
     return {
         "decision": "D158",
         "status": "post_hoc",
@@ -1197,7 +1325,8 @@ def run() -> dict[str, Any]:
         "audit": audit_block(pool, labelled, review, tests),
         "holm_family_sensitivity": holm_family_sensitivity(labelled, tests),
         "sidedness_sensitivity": sidedness_sensitivity(labelled, tests),
-        "gold_selection_check": gold_selection_block(pool, labelled, Fraction(str(ALPHA))),
+        "gold_selection_check": selection,
+        "gold_selection_power": gold_selection_power_block(selection, Fraction(str(ALPHA))),
     }
 
 

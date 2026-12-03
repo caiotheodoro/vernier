@@ -201,3 +201,45 @@ def test_summary_is_derived_from_the_cells() -> None:
         "n_cells_with_factory_interval_above_worker_interval",
     ):
         assert normal[key] == d171[key], key
+
+
+def test_the_paper_names_the_population_each_worst_coverage_is_from() -> None:
+    """D186 (the tenth verifier's N2): the paper gave the worker minimum, which is the heavy-tailed
+    population at the threshold, as "a heavy-tailed model with the same design effect". It now
+    prints the minimum of the heavy-tailed population at the observed design effect under those
+    words and the overall minimum under the threshold's. The factory minimum is the observed
+    population's, as its sentence says."""
+    import re
+
+    prose = re.sub(r"\s+", " ", (_ROOT / "paper" / "vernier.tex").read_text())
+    summary = json.loads((_ROOT / "data" / "deff_jackknife_coverage_posthoc.json").read_text())["summary"]
+    worker = summary["coverage"]["worker"]["normal"]
+    factory = summary["coverage"]["factory"]["normal"]
+    assert (
+        "in as few as \\vernierDjcWorkerHeavyObsCovMin{}\\% under a heavy-tailed model with the same design effect "
+        "(\\vernierDjcWorkerCovMin{}\\% when that model's design effect is the threshold)"
+    ) in prose
+    assert worker["coverage_min"] == worker["by_population"]["all_or_nothing_threshold"]["coverage_min"]
+    assert worker["coverage_min"] <= worker["by_population"]["all_or_nothing_observed"]["coverage_min"]
+    assert "in as few as \\vernierDjcFactoryCovMin{}\\% under the heavy-tailed model" in prose
+    assert factory["coverage_min"] == factory["by_population"]["all_or_nothing_observed"]["coverage_min"]
+
+
+def test_the_paper_says_one_alternative_interval_is_the_envelope_of_three_others() -> None:
+    """D186: the paper counts the alternative intervals; one of them is built from three of the
+    others and can fail a reading only where one of those does."""
+    import re
+
+    prose = re.sub(r"\s+", " ", (_ROOT / "paper" / "vernier.tex").read_text())
+    assert "one of them is the widest of three of the others, so they are not as many separate checks" in prose
+    payload = json.loads((_ROOT / "data" / "deff_jackknife_coverage_posthoc.json").read_text())
+    readings = payload["summary"]["readings_by_interval"]
+    parts = [k for k in readings if k.startswith("studentised_") and k != "studentised_widest"]
+    assert len(parts) == 3
+    assert payload["summary"]["n_alternative_intervals"] == len(readings) - 1 == len(parts) + 3
+    widest = readings["studentised_widest"]
+    for level in ("worker", "factory"):
+        assert widest[f"{level}_hi_max"] == max(readings[k][f"{level}_hi_max"] for k in parts)
+        assert widest[f"{level}_lo_min"] == min(readings[k][f"{level}_lo_min"] for k in parts)
+    key = "n_worker_cells_with_interval_below_threshold"
+    assert widest[key] == min(readings[k][key] for k in parts)
