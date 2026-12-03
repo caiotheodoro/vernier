@@ -1,5 +1,5 @@
 {
-  "commit": "9a9e6a031256a6ea91307c9e7f717c8a3e263590",
+  "commit": "20d3d0dded4f4651daf650a34ad5b4d05c1d7d69",
   "controls": {
     "absence_behind_after_merge_refused_where_required": true,
     "absence_from_unmerged_branch_refused": true,
@@ -32,17 +32,17 @@
   "receipt_in_tree": false,
   "schema": "vernier.privacy-absence/2",
   "searched": {
-    "commit_blobs": 3279,
+    "commit_blobs": 3293,
     "history_all_refs": true,
-    "history_blobs": 3409,
+    "history_blobs": 3423,
     "public_files": 604
   },
-  "taken_utc": "2026-12-02T22:59:50Z",
+  "taken_utc": "2026-12-03T00:15:24Z",
   "tools": {
     "scripts/privacy_compare.py": "7f023368aea7a839d5b995135ff2b0cb8db203a00e65f4f90afca42ae0ab825a",
     "scripts/privacy_gate.py": "a2e447ea807999859f9119e11c37a140e489067cb03e0d89d59d060581d2255d",
     "scripts/privacy_receipt.py": "7e0413f505d20e3064b12b3e6436ab999c50ca2d7908900a68d4cbc77c431761",
     "scripts/secret_scan.py": "13ac906b5f6e8cf5ddd7fadb1b991c36ec2c300c53186cf3b326ba74e5e4b68b"
   },
-  "tree": "8fee96dd0d9605e09c87ad1369b5b7019b888d92"
+  "tree": "92bb850a752b2c4c858aa856f5af1964579ab03e"
 }
