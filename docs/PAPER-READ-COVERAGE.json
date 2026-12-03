@@ -320,9 +320,9 @@
     {
       "a_program_can_decide_it": true,
       "at_head": {
+        "defect_still_there": true,
         "in": "paper/vernier.tex",
-        "looked_for": "\\vernierDepManipUnderShared{} of the open judge's under-calls are among the vendor's",
-        "still_there": true
+        "looked_for": "\\vernierDepManipUnderShared{} of the open judge's under-calls are among the vendor's"
       },
       "decided_by": "author",
       "id": "L1",
@@ -342,6 +342,7 @@
       "decided_by": "author",
       "id": "L3",
       "on_the_measured_pdf": {
+        "defect_still_there": true,
         "pages_whose_header_is_not_the_only_section": [
           3,
           4,
@@ -355,8 +356,7 @@
           20,
           21,
           23
-        ],
-        "still_there": true
+        ]
       },
       "question": "pdf_measure",
       "what": "the running header names one section on a page that holds more than one"
@@ -366,6 +366,7 @@
       "decided_by": "author",
       "id": "L4",
       "on_the_measured_pdf": {
+        "defect_still_there": null,
         "items": [
           {
             "caption_page": 7,
@@ -438,8 +439,7 @@
             "pages_after_first_reference": 1
           }
         ],
-        "measured_only": true,
-        "still_there": null
+        "measured_only": true
       },
       "question": "pdf_measure",
       "what": "floats set away from the text that introduces them (Figures 1 to 4, Tables 2 to 7)"
@@ -457,6 +457,7 @@
       "decided_by": "author",
       "id": "L6",
       "on_the_measured_pdf": {
+        "defect_still_there": true,
         "pages": [
           {
             "page": 16,
@@ -479,8 +480,7 @@
             "share_of_text_block_filled": 0.55
           }
         ],
-        "pages_filled_below": 0.9,
-        "still_there": true
+        "pages_filled_below": 0.9
       },
       "question": "pdf_measure",
       "what": "white space: pages well short of full"
@@ -488,6 +488,7 @@
     {
       "a_program_can_decide_it": true,
       "at_head": {
+        "defect_still_there": true,
         "orders": {
           "paper/generated/ppi_variance.tex": [
             "Egocentric-10K",
@@ -504,8 +505,7 @@
             "EPIC-KITCHENS-100",
             "Ego4D"
           ]
-        },
-        "still_there": true
+        }
       },
       "decided_by": "author",
       "id": "L7",
@@ -528,8 +528,8 @@
         "captions_on_page": [
           "Table 19"
         ],
-        "header": "References",
-        "still_there": true
+        "defect_still_there": true,
+        "header": "References"
       },
       "question": "pdf_measure",
       "what": "\"References\" is the running header over Table 19, which belongs to Appendix G"
@@ -537,13 +537,13 @@
     {
       "a_program_can_decide_it": true,
       "at_head": {
+        "defect_still_there": true,
         "first_rows": [
           "H8",
           "H1",
           "H1b"
         ],
-        "in": "paper/generated/ledger.tex",
-        "still_there": true
+        "in": "paper/generated/ledger.tex"
       },
       "decided_by": "author",
       "id": "L10",
@@ -553,6 +553,7 @@
     {
       "a_program_can_decide_it": true,
       "at_head": {
+        "defect_still_there": true,
         "found": {
           "docs/WRITEUP.md": [
             "a year apart"
@@ -560,8 +561,7 @@
           "docs/blog-vernier.md": [
             "a year apart"
           ]
-        },
-        "still_there": true
+        }
       },
       "decided_by": "author",
       "id": "L11",
@@ -573,6 +573,7 @@
       "decided_by": "author",
       "id": "L12",
       "on_the_measured_pdf": {
+        "defect_still_there": null,
         "items": [
           {
             "caption_page": 12,
@@ -589,8 +590,7 @@
             "pages_after_first_reference": 1
           }
         ],
-        "measured_only": true,
-        "still_there": null
+        "measured_only": true
       },
       "question": "pdf_measure",
       "what": "the Model 1 bullet begins on one page and resumes on the next below Figure 4 and Table 7"
@@ -598,9 +598,9 @@
     {
       "a_program_can_decide_it": true,
       "at_head": {
+        "defect_still_there": true,
         "in": "paper/vernier.tex",
-        "looked_for": "by $\\sqrt{1.291} = 1.136$, the largest \\emph{worker-level} active-manipulation design effect we measured",
-        "still_there": true
+        "looked_for": "by $\\sqrt{1.291} = 1.136$, the largest \\emph{worker-level} active-manipulation design effect we measured"
       },
       "decided_by": "author",
       "id": "L13",
@@ -620,11 +620,11 @@
       "decided_by": "author",
       "id": "L15",
       "on_the_measured_pdf": {
+        "defect_still_there": true,
         "pages_whose_header_is_not_the_only_section": [
           20,
           21
-        ],
-        "still_there": true
+        ]
       },
       "question": "pdf_measure",
       "what": "running header on pages that hold several appendices"
@@ -632,9 +632,9 @@
     {
       "a_program_can_decide_it": true,
       "at_head": {
+        "defect_still_there": false,
         "in": "paper/vernier.tex",
-        "looked_for": "These tests were added post hoc and carry no multiplicity correction.",
-        "still_there": false
+        "looked_for": "These tests were added post hoc and carry no multiplicity correction."
       },
       "corrected_by": "D184",
       "decided_by": "author",
@@ -645,9 +645,9 @@
     {
       "a_program_can_decide_it": true,
       "at_head": {
+        "defect_still_there": true,
         "in": "paper/vernier.tex",
-        "looked_for": "below the level in \\vernierDepFamRejects{} of them",
-        "still_there": true
+        "looked_for": "below the level in \\vernierDepFamRejects{} of them"
       },
       "decided_by": "author",
       "id": "L17",
@@ -657,9 +657,9 @@
     {
       "a_program_can_decide_it": true,
       "at_head": {
+        "defect_still_there": true,
         "in": "paper/vernier.tex",
-        "looked_for": "lie above 1 in \\vernierDeffWorkerAboveOne{} and below 2 in \\vernierDeffWorkerBelow{} of the \\vernierDeffNCells{} cells",
-        "still_there": true
+        "looked_for": "lie above 1 in \\vernierDeffWorkerAboveOne{} and below 2 in \\vernierDeffWorkerBelow{} of the \\vernierDeffNCells{} cells"
       },
       "decided_by": "author",
       "id": "L18",
@@ -669,9 +669,9 @@
     {
       "a_program_can_decide_it": true,
       "at_head": {
+        "defect_still_there": false,
         "in": "paper/vernier.tex",
-        "looked_for": "\\vernierDeffFactoryAboveWorker{} (lowest limit \\vernierDeffFactoryLoMin{})",
-        "still_there": false
+        "looked_for": "\\vernierDeffFactoryAboveWorker{} (lowest limit \\vernierDeffFactoryLoMin{})"
       },
       "corrected_by": "D184",
       "decided_by": "author",
@@ -684,6 +684,7 @@
       "decided_by": "author",
       "id": "L20",
       "on_the_measured_pdf": {
+        "defect_still_there": null,
         "items": [
           {
             "caption_page": 13,
@@ -693,8 +694,7 @@
             "pages_after_first_reference": 0
           }
         ],
-        "measured_only": true,
-        "still_there": null
+        "measured_only": true
       },
       "question": "pdf_measure",
       "what": "Table 8 is set above the heading of the section that introduces it"
@@ -710,9 +710,9 @@
     {
       "a_program_can_decide_it": true,
       "at_head": {
+        "defect_still_there": true,
         "in": "paper/vernier.tex",
-        "looked_for": "($N \\approx 140$ unlabelled frames per corpus)",
-        "still_there": true
+        "looked_for": "($N \\approx 140$ unlabelled frames per corpus)"
       },
       "decided_by": "author",
       "id": "L22",
@@ -730,9 +730,9 @@
     {
       "a_program_can_decide_it": true,
       "at_head": {
+        "defect_still_there": true,
         "in": "paper/vernier.tex",
-        "looked_for": "independent redraws at the gold and unlabelled sizes held",
-        "still_there": true
+        "looked_for": "independent redraws at the gold and unlabelled sizes held"
       },
       "decided_by": "author",
       "id": "L24",
@@ -758,9 +758,9 @@
     {
       "a_program_can_decide_it": true,
       "at_head": {
+        "defect_still_there": true,
         "in": "paper/vernier.tex",
-        "looked_for": "whose reversal would undo each is \\vernierRevQwenHandTip{} on $\\geq$1 hand",
-        "still_there": true
+        "looked_for": "whose reversal would undo each is \\vernierRevQwenHandTip{} on $\\geq$1 hand"
       },
       "decided_by": "author",
       "id": "L27",
@@ -772,6 +772,7 @@
       "decided_by": "author",
       "id": "L28",
       "on_the_measured_pdf": {
+        "defect_still_there": null,
         "items": [
           {
             "caption_page": 7,
@@ -781,8 +782,7 @@
             "pages_after_first_reference": 3
           }
         ],
-        "measured_only": true,
-        "still_there": null
+        "measured_only": true
       },
       "question": "pdf_measure",
       "what": "Figure 1 is set three pages after the page that first refers to it"
@@ -794,32 +794,32 @@
       "references": 25,
       "rows": [
         {
-          "agree": true,
           "note_names_pages": [
             3
           ],
+          "note_names_the_pages_citing_it": true,
           "pages_citing_it": [
             3
           ],
           "reference": 1
         },
         {
-          "agree": true,
           "note_names_pages": [
             3
           ],
+          "note_names_the_pages_citing_it": true,
           "pages_citing_it": [
             3
           ],
           "reference": 2
         },
         {
-          "agree": true,
           "note_names_pages": [
             2,
             3,
             4
           ],
+          "note_names_the_pages_citing_it": true,
           "pages_citing_it": [
             2,
             3,
@@ -828,27 +828,26 @@
           "reference": 3
         },
         {
-          "agree": true,
           "note_names_pages": [
             4
           ],
+          "note_names_the_pages_citing_it": true,
           "pages_citing_it": [
             4
           ],
           "reference": 4
         },
         {
-          "agree": true,
           "note_names_pages": [
             3
           ],
+          "note_names_the_pages_citing_it": true,
           "pages_citing_it": [
             3
           ],
           "reference": 5
         },
         {
-          "agree": true,
           "note_names_pages": [
             2,
             3,
@@ -856,6 +855,7 @@
             12,
             15
           ],
+          "note_names_the_pages_citing_it": true,
           "pages_citing_it": [
             2,
             3,
@@ -866,41 +866,41 @@
           "reference": 6
         },
         {
-          "agree": true,
           "note_names_pages": [
             4
           ],
+          "note_names_the_pages_citing_it": true,
           "pages_citing_it": [
             4
           ],
           "reference": 7
         },
         {
-          "agree": true,
           "note_names_pages": [
             1
           ],
+          "note_names_the_pages_citing_it": true,
           "pages_citing_it": [
             1
           ],
           "reference": 8
         },
         {
-          "agree": true,
           "note_names_pages": [
             3
           ],
+          "note_names_the_pages_citing_it": true,
           "pages_citing_it": [
             3
           ],
           "reference": 9
         },
         {
-          "agree": true,
           "note_names_pages": [
             1,
             3
           ],
+          "note_names_the_pages_citing_it": true,
           "pages_citing_it": [
             1,
             3
@@ -908,51 +908,51 @@
           "reference": 10
         },
         {
-          "agree": true,
           "note_names_pages": [
             3
           ],
+          "note_names_the_pages_citing_it": true,
           "pages_citing_it": [
             3
           ],
           "reference": 11
         },
         {
-          "agree": true,
           "note_names_pages": [
             3
           ],
+          "note_names_the_pages_citing_it": true,
           "pages_citing_it": [
             3
           ],
           "reference": 12
         },
         {
-          "agree": true,
           "note_names_pages": [
             3
           ],
+          "note_names_the_pages_citing_it": true,
           "pages_citing_it": [
             3
           ],
           "reference": 13
         },
         {
-          "agree": true,
           "note_names_pages": [
             4
           ],
+          "note_names_the_pages_citing_it": true,
           "pages_citing_it": [
             4
           ],
           "reference": 14
         },
         {
-          "agree": true,
           "note_names_pages": [
             1,
             3
           ],
+          "note_names_the_pages_citing_it": true,
           "pages_citing_it": [
             1,
             3
@@ -960,11 +960,11 @@
           "reference": 15
         },
         {
-          "agree": true,
           "note_names_pages": [
             3,
             4
           ],
+          "note_names_the_pages_citing_it": true,
           "pages_citing_it": [
             3,
             4
@@ -972,90 +972,90 @@
           "reference": 16
         },
         {
-          "agree": true,
           "note_names_pages": [
             3
           ],
+          "note_names_the_pages_citing_it": true,
           "pages_citing_it": [
             3
           ],
           "reference": 17
         },
         {
-          "agree": true,
           "note_names_pages": [
             3
           ],
+          "note_names_the_pages_citing_it": true,
           "pages_citing_it": [
             3
           ],
           "reference": 18
         },
         {
-          "agree": true,
           "note_names_pages": [
             3
           ],
+          "note_names_the_pages_citing_it": true,
           "pages_citing_it": [
             3
           ],
           "reference": 19
         },
         {
-          "agree": true,
           "note_names_pages": [
             3
           ],
+          "note_names_the_pages_citing_it": true,
           "pages_citing_it": [
             3
           ],
           "reference": 20
         },
         {
-          "agree": true,
           "note_names_pages": [
             3
           ],
+          "note_names_the_pages_citing_it": true,
           "pages_citing_it": [
             3
           ],
           "reference": 21
         },
         {
-          "agree": true,
           "note_names_pages": [
             13
           ],
+          "note_names_the_pages_citing_it": true,
           "pages_citing_it": [
             13
           ],
           "reference": 22
         },
         {
-          "agree": true,
           "note_names_pages": [
             3
           ],
+          "note_names_the_pages_citing_it": true,
           "pages_citing_it": [
             3
           ],
           "reference": 23
         },
         {
-          "agree": true,
           "note_names_pages": [
             3
           ],
+          "note_names_the_pages_citing_it": true,
           "pages_citing_it": [
             3
           ],
           "reference": 24
         },
         {
-          "agree": true,
           "note_names_pages": [
             3
           ],
+          "note_names_the_pages_citing_it": true,
           "pages_citing_it": [
             3
           ],
@@ -2172,7 +2172,7 @@
       "reader_kind": "program"
     }
   ],
-  "schema": "vernier-paper-read-coverage/1",
+  "schema": "vernier-paper-read-coverage/2",
   "summary": {
     "defects_a_program_can_decide": 20,
     "defects_listed": 28,

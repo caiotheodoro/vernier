@@ -147,6 +147,18 @@ is changed and no sentence of `prose-heldout` was used:
     not read as a verdict-path source.
     An entry of either list that no longer applies is a finding.
 
+Added by D188, from the tenth verifier's nonblocking 6 (the least specific names on rule 19's
+list, `agree` and `still_there`, were one record's). No held-out family was read for it and no
+prose or read-graph rule is changed:
+
+24. **Dated booleans, by place.** Rule 19 admits a boolean by its key, anywhere in the record
+    that lists the key. A record with an entry in `DATED_BOOLEAN_POSITIONS` is also held to
+    where: each of its keys is admitted only at the places listed for it (the path with list
+    indices left out, `defects[].at_head.defect_still_there`), so a listed key at the top of
+    the record or inside an added object is a finding. A record with an entry pins every key
+    it lists. Only `docs/PAPER-READ-COVERAGE.json` has an entry; in the other dated records a
+    listed key is still admitted at any depth.
+
 What this still cannot see is counted in `docs/REGISTERED-BOUNDARY-FUZZ.md`, one line per
 surviving mutant with the reason it is left: a number on a surface that is not the record's
 (`make check-reproduction` holds those, not this gate); a verdict in words outside the
@@ -585,13 +597,15 @@ DATED_BOOLEANS: dict[str, frozenset[str]] = {
     # D183: which page of the paper candidate a recorded read covers, what a program measured on the
     # candidate PDF (headers, floats, reference notes, whether the printed cells of two tables follow from
     # each other), and whether a listed defect of wording or layout is still in the tree. Each is about the
-    # typeset paper or the reads of it; none states an outcome of a registered analysis
+    # typeset paper or the reads of it; none states an outcome of a registered analysis. D188: schema /1's
+    # `agree` and `still_there` are `note_names_the_pages_citing_it` and `defect_still_there`, the old
+    # names are listed nowhere, and every key here is pinned to its place (DATED_BOOLEAN_POSITIONS)
     "docs/PAPER-READ-COVERAGE.json": frozenset({
-        "a_program_can_decide_it", "agree", "by_a_person", "by_a_program", "discordant_counts_agree",
+        "a_program_can_decide_it", "by_a_person", "by_a_program", "defect_still_there", "discordant_counts_agree",
         "hand_cells_sum_to_n", "header_is_the_only_section_on_the_page", "in_main_text",
         "manipulation_cells_sum_to_n", "measured_only", "measurements_are_of_the_candidate_record",
-        "net_is_the_difference_over_n", "p_is_the_exact_test_of_the_counts", "parts_sum_to_pooled", "still_there",
-        "table_12_row_found"
+        "net_is_the_difference_over_n", "note_names_the_pages_citing_it", "p_is_the_exact_test_of_the_counts",
+        "parts_sum_to_pooled", "table_12_row_found"
     }),
     # which commit the release-candidate build is of
     "docs/PAPER-RC.json": frozenset({
@@ -638,6 +652,50 @@ DATED_BOOLEAN_PATTERNS: dict[str, re.Pattern[str]] = {
     # one boolean per set of reports named by a workflow run id
     "docs/DINOV2-OWNER-DECISION.json": re.compile(r"(?:through|everything_less)_run_\d+"),
 }
+
+
+# Rule 24 (D188). Where each key of a dated record is admitted: the dotted path of the boolean with every
+# list index left out. A record with an entry here pins every key `DATED_BOOLEANS` lists for it, and a
+# listed key at any other place in that record is a finding. A record without an entry is held to rule 19
+# alone, which admits a listed key at any depth.
+DATED_BOOLEAN_POSITIONS: dict[str, dict[str, frozenset[str]]] = {
+    "docs/PAPER-READ-COVERAGE.json": {
+        "a_program_can_decide_it": frozenset({"defects[].a_program_can_decide_it"}),
+        "by_a_person": frozenset({"coverage[].by_a_person"}),
+        "by_a_program": frozenset({"coverage[].by_a_program"}),
+        "defect_still_there": frozenset({"defects[].at_head.defect_still_there", "defects[].on_the_measured_pdf.defect_still_there"}),
+        "discordant_counts_agree": frozenset({"measured.table_cells.table_14_against_table_12[].discordant_counts_agree"}),
+        "hand_cells_sum_to_n": frozenset({"measured.table_cells.table_14[].hand_cells_sum_to_n"}),
+        "header_is_the_only_section_on_the_page": frozenset({"measured.running_headers[].header_is_the_only_section_on_the_page"}),
+        "in_main_text": frozenset({"defects[].on_the_measured_pdf.items[].in_main_text", "measured.float_placement[].in_main_text"}),
+        "manipulation_cells_sum_to_n": frozenset({"measured.table_cells.table_14[].manipulation_cells_sum_to_n"}),
+        "measured_only": frozenset({"defects[].on_the_measured_pdf.measured_only"}),
+        "measurements_are_of_the_candidate_record": frozenset({"summary.measurements_are_of_the_candidate_record"}),
+        "net_is_the_difference_over_n": frozenset({
+            "measured.table_cells.table_12[].hand_ge1.net_is_the_difference_over_n",
+            "measured.table_cells.table_12[].manipulation.net_is_the_difference_over_n",
+        }),
+        "note_names_the_pages_citing_it": frozenset({"measured.back_references.rows[].note_names_the_pages_citing_it"}),
+        "p_is_the_exact_test_of_the_counts": frozenset({
+            "measured.table_cells.table_12[].hand_ge1.p_is_the_exact_test_of_the_counts",
+            "measured.table_cells.table_12[].manipulation.p_is_the_exact_test_of_the_counts",
+        }),
+        "parts_sum_to_pooled": frozenset({"measured.table_cells.table_12_parts_against_pooled[].parts_sum_to_pooled"}),
+        "table_12_row_found": frozenset({"measured.table_cells.table_14_against_table_12[].table_12_row_found"}),
+    },
+}
+_LIST_INDEX = re.compile(r"\[\d+\]")
+
+
+def dated_boolean_position(dotted: str) -> str:
+    """Rule 24: the place of a boolean, which is its dotted path with every list index left out."""
+    return _LIST_INDEX.sub("[]", dotted)
+
+
+def dated_boolean_places(rel: str, key: str) -> frozenset[str] | None:
+    """Rule 24: the places `key` is admitted at in `rel`; None when the record pins no place."""
+    pinned = DATED_BOOLEAN_POSITIONS.get(rel)
+    return None if pinned is None else pinned.get(key, frozenset())
 
 
 def dated_boolean_admitted(rel: str, key: str) -> bool:
@@ -1898,6 +1956,14 @@ def check_surfaces(root: Path, tracked: list[str], booleans: dict[str, dict[str,
                     + ". A dated record states what a command observed; if that is what this is, add the key under "
                     f"`{rel}` in scripts/check_registered_boundaries.py"
                 )
+            elif rel not in SURFACE_JSON:  # rule 24
+                places = dated_boolean_places(rel, key)
+                if places is not None and dated_boolean_position(dotted) not in places:
+                    findings.append(
+                        f"{rel}: boolean `{dotted}` is under a key listed for this record, at a place DATED_BOOLEAN_POSITIONS "
+                        f"does not list for it (listed: {', '.join(sorted(places)) or 'none'}). The key is admitted where the "
+                        "record's writer puts it and nowhere else in the record"
+                    )
     declared_seen = {(item["file"], item["path"]) for item in seen}
     for (rel, dotted) in sorted(set(SURFACE_COPIES) - declared_seen):
         if (root / rel).is_file():
