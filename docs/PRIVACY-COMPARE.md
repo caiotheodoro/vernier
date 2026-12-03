@@ -516,6 +516,15 @@ What would reverse A: a close that needs a fifth file after the record (the resi
 then extended in the script and in `ci_record_close.py` together, and the test that holds them
 equal says so), or the first receipt, after which the record is superseded.
 
+**`CLOSE=1` is a rule for a machine without `docs/private/` (D209).** `make privacy-record-absence`
+refuses to write a record where the directory exists, since that machine can run the comparison.
+Until D209 the check did not: on such a machine `CLOSE=1` passed on another machine's record with
+a note, and this run's gate and canary search of the close residue stood in for a comparison the
+machine could have run. It now fails there and names `make privacy-attest`; with a receipt in the
+tree the receipt governs and nothing is asked of the record, as before. `FRESH=1` and the plain
+status are unchanged. This is a refusal on the presence of the directory. It reads nothing in it,
+and no content comparison has run on any machine.
+
 ### Importing a receipt
 
 The owner's steps below assume the receipt is committed on the owner's machine. When it is

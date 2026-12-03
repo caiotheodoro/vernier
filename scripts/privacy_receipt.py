@@ -924,7 +924,8 @@ def status(  # noqa: PLR0912, PLR0915
     behind it by close residue only, and unless this run's privacy gate (history required) and
     canary search of every reachable blob find nothing: the residue is searched here, by the
     scripts the record hashed, since the record's machine never read it. The state stays
-    ABSENCE-RECORDED."""
+    ABSENCE-RECORDED. It also fails where `docs/private/` exists on the machine asking (D209):
+    such a machine can run the comparison, and a closed head there rests on a receipt."""
     state, findings, notes = pc.check(root, history=history, require_current=False)
     path = root / ABSENCE
     record: dict[str, Any] | None = None
@@ -1032,6 +1033,15 @@ def status(  # noqa: PLR0912, PLR0915
             findings.append(f"{flag}: retake the record with `make privacy-record-absence`, commit it alone, then the stamp and the close again")
         elif position["carried_alone_on_its_commit"] is not True:
             findings.append(f"{flag}: the record is not committed alone on top of the commit it names; a closed head carries it so")
+        elif private_exists(root):
+            # D209. `record_absence` refuses to write on a machine that holds the directory, and the
+            # same reason holds for resting a closed head on a record here: the gate and the canary
+            # search this branch runs below would stand in for a comparison this machine can run.
+            findings.append(
+                f"{flag}: {PRIVATE_DIR} exists on this machine. The absence record is another machine's statement that it could not "
+                "compare, and this run's search of the close residue would stand in for a comparison this machine can run: "
+                "run `make privacy-attest`, whose receipt then governs"
+            )
         elif not history:
             findings.append(f"{flag}: the reachable blobs were not searched (--no-history); the close residue is searched by this run or by none")
         else:

@@ -42,6 +42,17 @@ run that did not conclude `success` on a commit of the history it was taken at, 
 what it read: when, at which commit, how many runs, how many of them on this history, which
 were unfinished. It refuses to write when the listing could not be read to its end.
 
+A run that was run again (D209). GitHub's listing gives a run once, under its latest attempt: a
+run that failed and was rerun to `success` is listed as `success`, and an observation that kept
+only the rows not concluding `success` would never hold its red attempt unless a reading had
+caught it between the two. An observation therefore asks, for every finished run on this history
+that is listed as `success` under a second or later attempt and that the ledger does not hold,
+how each earlier attempt ended (`/actions/runs/ID/attempts/N`), adds the run under its first
+attempt that did not conclude `success`, and writes under `green_on_a_later_attempt` what it
+asked and what it was told. An attempt it could not read is written as `unread`, and `--strict`
+does not pass on such an observation. An observation without that key was written before this
+and read latest attempts only; the check says so beside the horizon and does not fail on it.
+
 What a commit can and cannot say about itself. A run exists only after its commit is pushed, so
 the ledger inside a commit never holds that commit's own run, and no ordering of commands
 changes that. What the ledger can say is where its knowledge ends: the newest observation taken
@@ -138,6 +149,12 @@ NOT_A_SEARCH = "**This page is not a search, and absence from it is not evidence
 NOTHING_REMOVED = "**Nothing is removed from this page.**"
 NO_COMMIT_RECORDS_ITS_OWN_RUN = "**No commit records its own run.**"
 REQUIRED_SENTENCES = (NOT_LINEAR_GREEN, NOT_A_SEARCH, NOTHING_REMOVED, NO_COMMIT_RECORDS_ITS_OWN_RUN)
+UNREAD = "unread"  # an earlier attempt of a run GitHub would not give: how it ended is not known
+LATER_ATTEMPTS = "green_on_a_later_attempt"
+LATEST_ATTEMPT_ONLY = (
+    "this observation was written before earlier attempts were asked for (D209): a run it counted under `success` "
+    "on a second or later attempt, if there was one, was not asked how its earlier attempts ended"
+)
 NOT_RERUN = "The claim is the decision entry's; the gate was not rerun on the commit for this page."
 
 _SHA = re.compile(r"[0-9a-f]{40}")
@@ -492,6 +509,32 @@ def _as_recorded(run: dict[str, Any], jobs: list[dict[str, Any]] | None) -> dict
     }
 
 
+def _earlier_attempts(fetch: Fetch, run: dict[str, Any]) -> list[dict[str, Any] | None]:
+    """Each attempt of `run` before the one the listing shows, as GitHub gives it, oldest first;
+    None for one that could not be read."""
+    api, repo, _ = _api()
+    found: list[dict[str, Any] | None] = []
+    for number in range(1, int(run.get("run_attempt") or 1)):
+        status, body = fetch(f"{api}/repos/{repo}/actions/runs/{int(run['id'])}/attempts/{number}")
+        found.append(body if status == 200 and isinstance(body, dict) and body.get("run_attempt") == number else None)
+    return found
+
+
+def _attempt_jobs(fetch: Fetch, run_id: int, number: int) -> list[dict[str, Any]] | None:
+    api, repo, _ = _api()
+    status, body = fetch(f"{api}/repos/{repo}/actions/runs/{run_id}/attempts/{number}/jobs?per_page=100")
+    if status != 200 or not isinstance(body, dict):
+        return None
+    return [
+        {
+            "name": job.get("name"),
+            "conclusion": job.get("conclusion"),
+            "steps": [{"name": step.get("name"), "conclusion": step.get("conclusion")} for step in job.get("steps") or []],
+        }
+        for job in sorted(body.get("jobs") or [], key=lambda j: str(j.get("name")))
+    ]
+
+
 def _nearest(root: Path, ledger: dict[str, Any], rev: str) -> tuple[dict[str, Any], int] | None:
     """The observation taken at an ancestor of `rev` (or at it) with the fewest commits since,
     and that number; the later reading when two were taken at one commit."""
@@ -529,12 +572,40 @@ def observe(root: Path, *, fetch: Fetch | None = None, now: str | None = None) -
     finished = [r for r in ours if r.get("status") == "completed"]
     held = {int(r["run_id"]) for r in ledger["red_runs"]}
     by_branch: dict[str, dict[str, Any]] = {}
+    later_attempts: list[dict[str, Any]] = []
     for run in finished:
         if run.get("conclusion") == "success" and int(run["id"]) not in held:
-            continue  # a green run that is not a later attempt of a red one: counted below, not copied
+            if int(run.get("run_attempt") or 1) < 2:
+                continue  # green on its only attempt: counted below, not copied
+            # Green on a later attempt (D209): the listing shows the latest attempt alone, so each
+            # earlier one is asked for. The first that was not `success` is the run's entry; the
+            # attempts after it, the green one included, are written beside it by `update`.
+            earlier = _earlier_attempts(fetch, run)
+            later_attempts.append(
+                {
+                    "run_id": int(run["id"]),
+                    "head_sha": run.get("head_sha"),
+                    "attempt": run.get("run_attempt"),
+                    "earlier_attempts": [
+                        {"attempt": number, "state": UNREAD if a is None else a.get("conclusion") if a.get("status") == "completed" else a.get("status")}
+                        for number, a in enumerate(earlier, start=1)
+                    ],
+                }
+            )
+            rows = by_branch.setdefault(str(run.get("head_branch")), {"runs": []})["runs"]
+            was_red = False
+            for number, attempt in enumerate(earlier, start=1):
+                if attempt is None or not (was_red or is_red(attempt)):
+                    continue
+                rows.append(_as_recorded(attempt, None if was_red else _attempt_jobs(fetch, int(run["id"]), number)))
+                was_red = True
+            if was_red:
+                rows.append(_as_recorded(run, None))
+            continue
         jobs = None if int(run["id"]) in held else _jobs_of(fetch, int(run["id"]))
         by_branch.setdefault(str(run.get("head_branch")), {"runs": []})["runs"].append(_as_recorded(run, jobs))
     added = update(ledger, {"observed_at": observed_at, "branches": by_branch})
+    listed_red = {int(r["id"]) for r in finished if r.get("conclusion") != "success"}
     previous = _nearest(root, ledger, head)
     since: dict[str, Any] = {"previous_observation": None, "runs": []}
     if previous is not None:
@@ -568,7 +639,8 @@ def observe(root: Path, *, fetch: Fetch | None = None, now: str | None = None) -
         "unfinished": [{"run_id": int(r["id"]), "head_sha": r.get("head_sha"), "status": r.get("status")} for r in ours if r.get("status") != "completed"],
         "runs_of_the_commit_itself": [int(r["id"]) for r in ours if r.get("head_sha") == head],
         "red_runs_added": sorted(added),
-        "red_runs_already_held": sum(1 for r in finished if r.get("conclusion") != "success") - len(added),
+        "red_runs_already_held": len(listed_red) - len(listed_red & set(added)),
+        LATER_ATTEMPTS: later_attempts,
         "runs_since_previous_observation": since,
     }
     ledger[OBSERVATIONS].append(observation)
@@ -603,6 +675,13 @@ def observation_errors(ledger: dict[str, Any]) -> list[str]:
         for run in (seen.get("runs_since_previous_observation") or {}).get("runs") or []:
             if run.get("state") not in ("success", *_UNFINISHED) and int(run["run_id"]) not in held:
                 errors.append(f"{where} lists run {run['run_id']} as `{run.get('state')}`, and the ledger does not hold it")
+        for run in seen.get(LATER_ATTEMPTS) or []:
+            for attempt in run.get("earlier_attempts") or []:
+                if attempt.get("state") not in ("success", UNREAD, *_UNFINISHED) and int(run["run_id"]) not in held:
+                    errors.append(
+                        f"{where} says attempt {attempt.get('attempt')} of run {run['run_id']} ended `{attempt.get('state')}` before a later attempt "
+                        "went green, and the ledger does not hold the run"
+                    )
     return errors
 
 
@@ -627,14 +706,17 @@ def _beyond_the_record(root: Path, base: str, rev: str) -> list[str]:
     return reasons
 
 
-def _record_bridge(root: Path, snapshot: dict[str, Any] | None, at: str, rev: str) -> tuple[str | None, str]:
+def _record_bridge(root: Path, snapshot: dict[str, Any] | None, at: str, rev: str, held: frozenset[int] = frozenset()) -> tuple[str | None, str]:
     """(what the run record adds between the observation's commit `at` and `rev`, or None; why not).
 
     The run record is a second, narrower witness: it lists runs of the one branch it was taken
     for. It bridges the commits after an observation when it names a head H after `at`, nothing
     after H changes more than the record of runs, every run it lists for the branch on a commit
     after `at` had finished, and its table reaches back to a commit the observation covered (or
-    lists every run the branch has), so that no run of the branch lies between the two unseen."""
+    lists every run the branch has), so that no run of the branch lies between the two unseen.
+    The record gives a run under one attempt and asks for no earlier one, so a run it lists as
+    `success` under a second or later attempt, and that the ledger (`held`) does not hold, is a
+    run whose first ending nobody read: the record does not bridge it (D209)."""
     if not snapshot:
         return None, "there is no run record"
     containing = (snapshot.get("remote_heads") or {}).get("contained_in") or {}
@@ -652,6 +734,12 @@ def _record_bridge(root: Path, snapshot: dict[str, Any] | None, at: str, rev: st
     unfinished = [r for r in rows if r.get("head_sha") in span and r.get("status") != "completed"]
     if unfinished:
         return None, f"the run record lists run {unfinished[0].get('id')} of `{branch}` as unfinished"
+    rerun = [r for r in rows if r.get("head_sha") in span and r.get("conclusion") == "success" and int(r.get("attempt") or 1) > 1 and int(r["id"]) not in held]
+    if rerun:
+        return None, (
+            f"the run record lists run {rerun[0].get('id')} of `{branch}` as `success` under attempt {rerun[0].get('attempt')}, "
+            "and how its earlier attempts ended is in no reading"
+        )
     if not any(r.get("head_sha") == head for r in rows):
         return None, f"the run record lists no run of its own head {head[:12]} under `{branch}`"
     whole = isinstance(table.get("total_runs"), int) and table["total_runs"] <= len(rows)
@@ -682,6 +770,16 @@ def completeness(root: Path, ledger: dict[str, Any], rev: str = "HEAD", snapshot
         f"HORIZON: the observation of {seen['observed_at']}, taken at {at[:12]}, read {seen['listing']['runs_read']} run(s) of the workflow, "
         f"{seen['runs_on_this_history']} of them on commits of that history; every one that had finished without `success` is in the ledger"
     ]
+    if LATER_ATTEMPTS not in seen:
+        reach.append(f"LATEST ATTEMPT ONLY: {LATEST_ATTEMPT_ONLY}")
+    for run in seen.get(LATER_ATTEMPTS) or []:
+        unread = [str(a.get("attempt")) for a in run.get("earlier_attempts") or [] if a.get("state") == UNREAD]
+        if unread:
+            gaps.append(
+                f"run {run['run_id']} on {str(run['head_sha'])[:12]} is listed as `success` under attempt {run.get('attempt')}, and attempt(s) "
+                f"{', '.join(unread)} could not be read when the observation of {seen['observed_at']} was taken: whether the run was red first "
+                "is in no observation. Run `make ci-red-history-observe` again"
+            )
     for run in seen.get("unfinished") or []:
         gaps.append(
             f"run {run['run_id']} on {str(run['head_sha'])[:12]} was `{run['status']}` when the observation of {seen['observed_at']} was taken: "
@@ -691,7 +789,7 @@ def completeness(root: Path, ledger: dict[str, Any], rev: str = "HEAD", snapshot
         reach.append("the observation was taken at this commit and is not committed in it: commit the ledger and its page")
         return gaps, reach
     beyond = _beyond_the_record(root, at, rev)
-    bridge, why_no_bridge = _record_bridge(root, snapshot, at, rev) if beyond else (None, "")
+    bridge, why_no_bridge = _record_bridge(root, snapshot, at, rev, frozenset(int(r["run_id"]) for r in ledger["red_runs"])) if beyond else (None, "")
     if bridge:
         reach.append(bridge)
         reach.append(
@@ -755,6 +853,9 @@ def render(ledger: dict[str, Any]) -> str:
         "the history the observation was taken at. A commit that was never the pushed head of a branch has no",
         "hosted run, and of those only the commits a decision entry names are listed. No commit between two",
         "pushed heads was tested for this page unless it is listed below.",
+        "GitHub lists a run once, under its latest attempt. A run that failed and was run again to `success`",
+        "is listed as `success`: an observation that names what it asked about earlier attempts (below) asked",
+        "for each of them, and an observation that names nothing read the latest attempt alone.",
         "",
         NO_COMMIT_RECORDS_ITS_OWN_RUN,
         "A run exists only after its commit is pushed, so the ledger inside a commit never holds that commit's",
@@ -836,6 +937,22 @@ def render(ledger: dict[str, Any]) -> str:
                 f"{len(seen['red_runs_added'])} | {seen['red_runs_already_held']} |"
             )
         lines.append("")
+        for seen in observations:
+            if LATER_ATTEMPTS not in seen:
+                continue
+            asked = seen[LATER_ATTEMPTS]
+            lines += [f"### Earlier attempts the observation of {seen['observed_at']} asked for", ""]
+            if not asked:
+                lines += ["No finished run on this history was listed as `success` under a second or later attempt, outside the runs the ledger already held.", ""]
+                continue
+            lines += ["| Run | Commit | Listed as `success` under attempt | How each earlier attempt ended |", "|---|---|---|---|"]
+            lines += [
+                f"| {r['run_id']} | `{str(r['head_sha'])[:12]}` | {r['attempt']} | "
+                + "; ".join(f"attempt {a['attempt']}: `{a['state']}`" for a in r["earlier_attempts"])
+                + " |"
+                for r in asked
+            ]
+            lines.append("")
         for seen in observations:
             since = seen["runs_since_previous_observation"]
             if since.get("previous_observation") is None:

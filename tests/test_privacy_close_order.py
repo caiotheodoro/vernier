@@ -163,6 +163,25 @@ def test_a_closed_head_meets_the_close_requirement_and_not_the_other_two(closed:
     assert pr.close_plan(root)[0] == 0 and "nothing to retake" in pr.close_plan(root)[1][-1]
 
 
+def test_a_machine_that_holds_the_private_directory_does_not_close_on_another_machines_record(closed: tuple[Path, dict[str, Any], str]) -> None:
+    """D209; the twelfth verifier's N6. The directory made here is empty and holds nothing
+    private: what is tested is that its presence is seen, not what a comparison would find."""
+    root, _, _ = closed
+    assert _ask(root, require_absence_of_close=True)[1] == []
+    (root / pr.PRIVATE_DIR).mkdir(parents=True)
+    assert _git(root, "status", "--porcelain") == ""  # ignored, as the tree's rule has it: git sees no change
+    state, findings, notes = _ask(root, require_absence_of_close=True)
+    assert state == "ABSENCE-RECORDED"
+    assert len(findings) == 1 and _FLAG in findings[0] and "exists on this machine" in findings[0] and "make privacy-attest" in findings[0]
+    assert not any("found nothing" in n for n in notes)  # the search that would stand in for the comparison is not reported as the close's
+    assert pr.main(["--root", str(root), "status", _FLAG]) == 1
+    # The plain status still only notes it, and names the same command.
+    state, findings, notes = _ask(root)
+    assert findings == [] and any("this machine can run `make privacy-attest`" in n for n in notes)
+    (root / pr.PRIVATE_DIR).rmdir()
+    assert pr.main(["--root", str(root), "status", _FLAG]) == 0
+
+
 def test_the_plain_status_is_unchanged_by_the_standing(closed: tuple[Path, dict[str, Any], str]) -> None:
     """Behind, by residue or by more, is a dated statement where nothing is required."""
     root, _, _ = closed
