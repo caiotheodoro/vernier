@@ -391,6 +391,14 @@ None of this describes the tree it sits in; `docs/archive/README.md` has the obj
   `make check-ci-observations-admit-held` fails. No rule, factor or tolerance changed. **The owner's step:** one dated
   entry affirming or replacing the comparison between machines, then move the held directory
   under `ci-runs/` and remove `held.json`.
+- **What that step and its alternatives do is rehearsed, and the held bytes are compared with
+  GitHub's (the twelfth verifier's N5).** `docs/CI-HELD-RUN-OWNER-PACKET.md` (record and
+  artifact receipt under `docs/observations/held-run-owner-packet/`; `make ci-held-owner-packet`,
+  `make check-ci-held-owner-packet`) says whether the held evidence is whole and what the
+  unchanged gate does after keeping the run held, filing it beside the others, or removing it.
+  The receipt is dated and was read from GitHub once (`make ci-held-owner-packet-observe`); the
+  artifact's expiry is on the page. `make ci-held-owner-packet-status` prints what moves with
+  every integration and is stored nowhere. It chooses no disposition and writes no entry.
 - **What that entry can be chosen from is computed, and nothing is chosen (D173).**
   `docs/DINOV2-OWNER-DECISION.md` (record: the `.json` beside it; `make dinov2-owner-decision`)
   holds each run's evidence, the spread between machines split into what raised the largest
