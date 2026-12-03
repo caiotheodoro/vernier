@@ -186,7 +186,7 @@ def private_holders(root: Path) -> list[str]:
     seen, and nothing in git could show it."""
     held = ["this work tree"] if private_exists(root) else []
     here = root.resolve()
-    listing = pc._git(root, "worktree", "list", "--porcelain", check=False) if (root / ".git").exists() else ""
+    listing = privacy_gate._git(root, "worktree", "list", "--porcelain", check=False).stdout if (root / ".git").exists() else ""
     others = 0
     for line in listing.splitlines():
         if line.startswith("worktree "):

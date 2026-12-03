@@ -241,8 +241,9 @@ dates the record and nothing else. The word `CURRENT` is kept for a receipt.
 `make check-privacy-receipt FRESH=1` (`--require-absence-of-tree`) is for the close of an
 integration on a machine without `docs/private/`. With no receipt in the tree it fails when
 there is no valid record placed in this history (a shallow clone included), when the record is
-of schema `/1`, or when the record is behind, and it names the counts. Where a receipt is in the tree the receipt governs and
-nothing is asked of the record. It is not part of `make validate`, and cannot be: the commit
+of schema `/1`, or when the record is behind, and it names the counts. Where a receipt in the tree is `CURRENT` the receipt governs and
+nothing is asked of the record; a `STALE` receipt excuses nothing, and neither requirement passes on a machine that holds
+`docs/private` without a `CURRENT` receipt ("What the twelfth head's rule still let through"). It is not part of `make validate`, and cannot be: the commit
 after the record's own puts the record behind, so the requirement holds at one point of a
 close, on the commit that carries the record and before the paper stamp. A closed head is held
 to `CLOSE=1` instead (next subsection). What this run of the command searched is this tree and this history; what the record's
@@ -339,8 +340,9 @@ committed alone, one of schema `/1`, a shallow clone, and `--no-history`. It als
 clone that holds a replace ref, a grafts file or an index entry marked assume-unchanged or
 skip-worktree (local state that shows git a history or a work tree other than the committed
 one), and it searches every reachable commit's message, author and committer fields and every
-annotated tag's text for a canary, which a search of blobs does not read. Where a receipt is in
-the tree the receipt governs and nothing is asked. `FRESH=1` is not relaxed: it still fails on
+annotated tag's text for a canary, which a search of blobs does not read. Where a receipt in
+the tree is `CURRENT` the receipt governs and nothing is asked; a `STALE` one is held to the
+same residue rule, or the record is asked ("What the twelfth head's rule still let through"). `FRESH=1` is not relaxed: it still fails on
 residue. Neither is in `make validate`; a worker branch meets neither.
 
 **The tenth integrated head under this rule.** It does not meet it, and a test holds that
@@ -464,7 +466,7 @@ integration's to number. The alternatives, and what each costs:
 | A | **Residue rule (implemented).** The record is taken at step 2; a closed head is held to `CLOSE=1` | a new requirement; nothing existing is relaxed | the record's date stops one step short of the head, and the residue is covered by the check's own search, which is run by whoever runs the check and is written nowhere |
 | B | **Record last.** The record is retaken after the close and is of the final tree | the stamp's content commit must skip the record's file (D111), and `check-ci-record-close` must allow it after the passed head | two gates relaxed for a file that proves nothing about the private text; the record's carrier has a run no record shows |
 | C | **Leave it behind and say so.** No requirement at a closed head | a sentence in the tree, generated or typed | the tenth head's state: a requirement that is named and fails, with the reason in a report |
-| D | **Take the first receipt.** `make privacy-attest` on the owner's machine, imported at the close | the receipt governs and `FRESH=1` and `CLOSE=1` ask nothing | the owner's time; it is the only choice that compares anything |
+| D | **Take the first receipt.** `make privacy-attest` on the owner's machine, imported at the close | the receipt governs while it is `CURRENT`, and then `FRESH=1` and `CLOSE=1` ask nothing; at a closed head it is `STALE` and `CLOSE=1` holds it to the residue rule | the owner's time; it is the only choice that compares anything |
 
 **What the attacks add to the choice** (`docs/PRIVACY-CLOSE-ATTACKS.md`, "The order, step by
 step" and the three attack tables). They move no evidence about the private text and decide

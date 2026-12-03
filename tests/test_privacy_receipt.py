@@ -594,7 +594,7 @@ def test_a_merge_that_changes_the_tree_puts_the_record_behind(clone: Path) -> No
     assert len(findings) == 1 and "1 merge(s)" in findings[0]
 
 
-def test_the_requirement_fails_with_no_record_and_in_a_shallow_clone_and_asks_nothing_where_a_receipt_governs(
+def test_the_requirement_fails_with_no_record_and_in_a_shallow_clone_and_a_stale_receipt_does_not_excuse_it(
     clone: Path, operator: Path, tmp_path: Path
 ) -> None:
     state, findings, _ = _require_of_tree(clone)
@@ -612,8 +612,11 @@ def test_the_requirement_fails_with_no_record_and_in_a_shallow_clone_and_asks_no
     _public(clone, "LATER.md", "copper")  # the record is behind, and the receipt will be stale
     pr.import_receipt(clone, source)
     state, findings, notes = _require_of_tree(clone)
-    assert (state, findings) == ("STALE", [])
-    assert any("a receipt is in the tree and governs; nothing is asked of the absence record" in n for n in notes)
+    # Until the thirteenth wave a STALE receipt made the requirement ask nothing, and this
+    # asserted `("STALE", [])`. A receipt governs only while it is CURRENT
+    # (docs/PRIVACY-CLOSE-ATTACKS.md, "A receipt in the tree"): the record is asked, and is behind.
+    assert state == "STALE" and len(findings) == 1 and "the absence record is behind this tree" in findings[0]
+    assert not any("governs" in n for n in notes)
 
 
 def test_a_record_of_the_earlier_schema_is_read_as_one_never_passes_the_requirement_and_is_no_receipt(clone: Path, tmp_path: Path) -> None:
