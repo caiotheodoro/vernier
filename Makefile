@@ -230,12 +230,18 @@ r2-consistency: ## docs/R2-CONFLICTS.md: one rater's own files against each othe
 	@test -n "$(RATER)" || { echo "r2-consistency: RATER=<rater id> is required" >&2; exit 2; }
 	python3 scripts/r2_conflicts.py consistency --rater "$(RATER)" $(if $(GAP_DAYS),--min-separation-days $(GAP_DAYS)) $(if $(OUT),--out "$(OUT)")
 
-.PHONY: r2-adjudication-design check-r2-adjudication-design r2-adjudication-packet r2-stage-chain r2-adjudication-dry-run check-r2-adjudication-dry-run r2-power check-r2-power r2-adjudication-adversarial check-r2-adjudication-adversarial r2-owner-packet check-r2-owner-packet
+.PHONY: r2-adjudication-design check-r2-adjudication-design r2-adjudication-packet r2-stage-chain r2-adjudication-dry-run check-r2-adjudication-dry-run r2-power check-r2-power r2-power-rederive check-r2-power-rederive r2-adjudication-adversarial check-r2-adjudication-adversarial r2-owner-packet check-r2-owner-packet
 r2-power: ## docs/R2-ADJUDICATION.md: rewrite docs/R2-POWER-DESIGN.json, the design arithmetic past R2-G1's point estimate: the exact hand-count tolerance, the registered bootstrap interval on hypothetical tables at the bar, and the probability of R2-G2's verdict on a grid of hypothetical rates. Reads the first rater's labels as category counts only; no judge output, no result file. Decides nothing. Half a minute.
 	python3 scripts/r2_power.py
 
 check-r2-power: ## The committed docs/R2-POWER-DESIGN.json is what the command writes now.
 	python3 scripts/r2_power.py --check
+
+r2-power-rederive: ## docs/R2-ADJUDICATION.md: work every number of docs/R2-POWER-DESIGN.json out again by a program that shares no code with scripts/r2_power.py, and rewrite docs/R2-POWER-REDERIVATION.json with how many values were compared, by which route, and each that differs. Also runs the registered interval function on every table (minutes, one process). Hypothetical tables only; decides nothing. Exit 1 if a value differs.
+	python3 scripts/r2_power_rederive.py
+
+check-r2-power-rederive: ## The committed docs/R2-POWER-REDERIVATION.json is what the second derivation finds now (about ten seconds; the registered-function count is carried forward only while the files it was run on have the recorded digests), and no value differs.
+	python3 scripts/r2_power_rederive.py --check
 
 r2-adjudication-adversarial: ## docs/R2-ADJUDICATION.md: alter a finished placeholder stage the way someone who wanted the chain to say stands would, case by case, in a scratch directory; rewrite docs/R2-ADJUDICATION-ADVERSARIAL.json with what the chain says of each, including the cases it does not catch without a digest from the entry. Placeholder answers under made-up rater ids; no label, no judge output. Exit 1 if a case differs from the line it is held to.
 	python3 scripts/r2_adjudication.py adversarial
