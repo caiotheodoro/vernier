@@ -1,0 +1,414 @@
+{
+  "what": "The one full rehearsal D178 named, completed. It does not hold. `removal_rehearsal` is the section the run wrote to docs/HISTORY-WAIVER-FOLLOWUP.json, unedited; that file was then restored and this is not the committed record. See docs/DECISIONS.md D179.",
+  "generated_by": "python3 scripts/history_waiver_followup.py rehearse-removal --validate --keep-log <scratch>; this file assembled by program from the record the run wrote, its wrapper's output and the kept log",
+  "head_commit": "2a376e065786759519fe8eb6299ec72699e31af2",
+  "python": "3.11.18",
+  "pythonpath": "src",
+  "started_utc": "2026-12-02T20:27:46Z",
+  "ended_utc": "2026-12-02T21:14:41Z",
+  "wrapper_exit": 1,
+  "printed": "history-waiver-followup: wrote docs/HISTORY-WAIVER-FOLLOWUP.json and docs/HISTORY-WAIVER-FOLLOWUP.md; rehearse-removal: DOES NOT HOLD.",
+  "validate_log": {
+    "sha256": "c73fe403f2f7623d2af1f7c6b980ff45a0fd583c4004ceb2b0a54f58b0528b25",
+    "lines": 592,
+    "committed": false,
+    "equals_record_log_sha256": true
+  },
+  "under_d178_rule": {
+    "every_snapshot_gate_failed": true,
+    "every_named_snapshot_test_file_failed": true,
+    "every_failure_passes_once_the_snapshots_describe_the_tree": false,
+    "no_tracked_file_written": true
+  },
+  "under_d149_equality": {
+    "targets_failed_equal_the_two_gates_and_test": false,
+    "test_files_failed_equal_the_four_named": false,
+    "not_named_and_failed": [
+      "check-ci-runs-status",
+      "tests/test_ci_runs_status.py"
+    ]
+  },
+  "failure_not_cured_by_the_restatement": {
+    "test_files": [
+      "tests/test_ci_runs_status.py"
+    ],
+    "targets": [
+      "check-ci-runs-status"
+    ]
+  },
+  "refusal_in_the_kept_log": [
+    "ci-runs-status: REFUSING: docs/HANDOFF.md does not say what is true of docs/CI-RUNS.json at this commit. It should read:"
+  ],
+  "same_gate_on_the_commit_rehearsed_before_any_removal": {
+    "command": "make check-ci-runs-status",
+    "commit": "2a376e065786759519fe8eb6299ec72699e31af2",
+    "exit_nonzero": true,
+    "note": "run after the rehearsal on a clean tree at that commit; it refuses with the same message, so the failure is of the commit rehearsed and not of the removal"
+  },
+  "narrowed_probe_before_it": {
+    "not_a_record": true,
+    "observed_at": "2026-12-02T19:54:26Z",
+    "head_commit": "2a376e065786759519fe8eb6299ec72699e31af2",
+    "narrowed_to": {
+      "targets": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_dry_run.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ]
+    },
+    "all_ok": true,
+    "validate_step_observed": {
+      "exit": 2,
+      "pytest": [
+        "9 failed, 99 passed, 2 skipped"
+      ],
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_dry_run.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "tests_failed": [
+        "tests/test_check_release_metadata.py::test_repository_passes",
+        "tests/test_check_release_metadata.py::test_scratch_copy_passes",
+        "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan",
+        "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+        "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+        "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+      ],
+      "must_fail": {
+        "targets": [
+          "check-hf-publish",
+          "check-release-metadata",
+          "test"
+        ],
+        "test_files": [
+          "tests/test_check_release_metadata.py",
+          "tests/test_hf_dry_run.py",
+          "tests/test_hf_publish.py",
+          "tests/test_snapshot_freshness.py"
+        ]
+      },
+      "not_named_and_failed": [],
+      "counterfactual": {
+        "stale_files": [
+          "space/public/data/stats.json"
+        ],
+        "test_files_rerun": [
+          "tests/test_check_release_metadata.py",
+          "tests/test_hf_dry_run.py",
+          "tests/test_hf_publish.py",
+          "tests/test_snapshot_freshness.py"
+        ],
+        "targets_rerun": [
+          "check-hf-publish",
+          "check-release-metadata"
+        ],
+        "alone_before_the_restatement": {
+          "pytest_exit": 1,
+          "pytest": [
+            "9 failed, 99 passed, 2 skipped"
+          ],
+          "test_files_failing": [
+            "tests/test_check_release_metadata.py",
+            "tests/test_hf_dry_run.py",
+            "tests/test_hf_publish.py",
+            "tests/test_snapshot_freshness.py"
+          ]
+        },
+        "records_restated": {
+          "docs/AVAILABILITY.json": [
+            "space/public/data/stats.json"
+          ],
+          "docs/HF-PUBLISH-PLAN.json": [
+            "space/public/data/stats.json"
+          ]
+        },
+        "files_touched": [
+          "docs/AVAILABILITY.json",
+          "docs/HF-PUBLISH-PLAN.json",
+          "docs/HF-PUBLISH-PLAN.md"
+        ],
+        "after_the_restatement": {
+          "snapshot_freshness_exit": 0,
+          "pytest_exit": 0,
+          "pytest": [
+            "108 passed, 2 skipped"
+          ],
+          "test_files_failing": [],
+          "make_exit": 0,
+          "targets_failing": []
+        },
+        "restored": true,
+        "holds": true
+      },
+      "verdict": {
+        "every_snapshot_gate_failed": true,
+        "every_named_snapshot_test_file_failed": true,
+        "every_failure_passes_once_the_snapshots_describe_the_tree": true,
+        "no_tracked_file_written": true
+      },
+      "also_changed": [],
+      "log_sha256": "0fe2b4c870584f1e8af1835a602a8a7b776fb4adf79a089aed5e734219b2be2b"
+    }
+  },
+  "removal_rehearsal": {
+    "generated_by": "scripts/history_waiver_followup.py rehearse-removal --validate",
+    "observed_at": "2026-12-02T20:27:46Z",
+    "head_commit": "2a376e065786759519fe8eb6299ec72699e31af2",
+    "worktree_clean": true,
+    "removal_inputs_sha256": "ff29f1bbf2609378ba665c4c2ef2dbdde80c6f522d0852233e39e56cc4ce4dc3",
+    "python": "3.11.18",
+    "validate_requested": true,
+    "scratch_remote_refs": 88,
+    "refs_deleted_on_the_scratch_remote": [
+      "hillclimb/w1/vernier-artifact-release"
+    ],
+    "steps": [
+      {
+        "step": "apply-removal while the branch exists",
+        "expect": "exit 1, REFUSING, no file changed",
+        "observed": {
+          "exit": 1,
+          "changed": []
+        },
+        "ok": true
+      },
+      {
+        "step": "branch deleted on the scratch remote, scratch clone fetched with --prune",
+        "expect": "no ref of the clone reaches a waived blob",
+        "observed": [],
+        "ok": true
+      },
+      {
+        "step": "apply-removal after the deletion",
+        "expect": "exit 0; exactly the seven files it names change",
+        "observed": {
+          "exit": 0,
+          "changed": [
+            "docs/DECISIONS.md",
+            "docs/HANDOFF.md",
+            "docs/HISTORY-WAIVER-CLEANUP.json",
+            "docs/HISTORY-WAIVER-CLEANUP.md",
+            "docs/PRIVACY-CI.md",
+            "docs/patches/history-waiver-removal.patch",
+            "scripts/secret_scan.py"
+          ]
+        },
+        "ok": true
+      },
+      {
+        "step": "docs/DECISIONS.md",
+        "expect": "the text before is a prefix of the text after; one entry appended, numbered next",
+        "observed": {
+          "appended": [
+            "D179"
+          ]
+        },
+        "ok": true
+      },
+      {
+        "step": "scripts/secret_scan.py and the cleanup report",
+        "expect": "the table is empty; the report gains post_delete and keeps the evidence taken before",
+        "observed": {
+          "table_empty": true,
+          "post_delete": true,
+          "evidence_kept": true
+        },
+        "ok": true
+      },
+      {
+        "step": "the three files the patch covers",
+        "expect": "byte-identical to what docs/patches/history-waiver-removal.patch produces",
+        "observed": true,
+        "ok": true
+      },
+      {
+        "step": "scripts/secret_scan.py --history",
+        "expect": "exit 0, no WAIVED line",
+        "observed": {
+          "exit": 0,
+          "waived_lines": 0
+        },
+        "ok": true
+      },
+      {
+        "step": "history_waiver_cleanup.py verify --check",
+        "expect": "exit 0: the report is the record of the removal",
+        "observed": {
+          "exit": 0
+        },
+        "ok": true
+      },
+      {
+        "step": "apply-removal a second time",
+        "expect": "exit 0, nothing written twice",
+        "observed": {
+          "exit": 0
+        },
+        "ok": true
+      },
+      {
+        "step": "make space-stats",
+        "expect": "exit 0",
+        "observed": {
+          "exit": 0,
+          "also_changed": [
+            "space/public/data/stats.json"
+          ]
+        },
+        "ok": true
+      },
+      {
+        "step": "scripts/snapshot_freshness.py after make space-stats",
+        "expect": "exit 1, naming space/public/data/stats.json alone: the new decision entry changes the Space's statistics, which both dated snapshots hash (D125)",
+        "observed": {
+          "exit": 1,
+          "files_named": [
+            "space/public/data/stats.json"
+          ]
+        },
+        "ok": true
+      },
+      {
+        "step": "commit in the scratch clone",
+        "expect": "the tree is clean afterwards",
+        "observed": {
+          "exit": 0,
+          "clean": true
+        },
+        "ok": true
+      },
+      {
+        "step": "make -k validate on the committed tree the removal leaves",
+        "expect": "the two snapshot gates and the test suite fail, and each test file named as holding a snapshot has a failure; whatever failed, named or not, fails again when run alone and passes once the snapshots' record of the file the snapshot check named is restated to the tree and nothing else is changed (D178); no tracked file is written",
+        "observed": {
+          "exit": 2,
+          "pytest": [
+            "10 failed, 2432 passed, 24 skipped"
+          ],
+          "targets_failed": [
+            "check-ci-runs-status",
+            "check-hf-publish",
+            "check-release-metadata",
+            "test"
+          ],
+          "test_files_failed": [
+            "tests/test_check_release_metadata.py",
+            "tests/test_ci_runs_status.py",
+            "tests/test_hf_dry_run.py",
+            "tests/test_hf_publish.py",
+            "tests/test_snapshot_freshness.py"
+          ],
+          "tests_failed": [
+            "tests/test_check_release_metadata.py::test_repository_passes",
+            "tests/test_check_release_metadata.py::test_scratch_copy_passes",
+            "tests/test_ci_runs_status.py::test_this_repositorys_handoff_says_what_is_true_of_its_record",
+            "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan",
+            "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+            "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+            "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+          ],
+          "must_fail": {
+            "targets": [
+              "check-hf-publish",
+              "check-release-metadata",
+              "test"
+            ],
+            "test_files": [
+              "tests/test_check_release_metadata.py",
+              "tests/test_hf_dry_run.py",
+              "tests/test_hf_publish.py",
+              "tests/test_snapshot_freshness.py"
+            ]
+          },
+          "not_named_and_failed": [
+            "check-ci-runs-status",
+            "tests/test_ci_runs_status.py"
+          ],
+          "counterfactual": {
+            "stale_files": [
+              "space/public/data/stats.json"
+            ],
+            "test_files_rerun": [
+              "tests/test_check_release_metadata.py",
+              "tests/test_ci_runs_status.py",
+              "tests/test_hf_dry_run.py",
+              "tests/test_hf_publish.py",
+              "tests/test_snapshot_freshness.py"
+            ],
+            "targets_rerun": [
+              "check-ci-runs-status",
+              "check-hf-publish",
+              "check-release-metadata"
+            ],
+            "alone_before_the_restatement": {
+              "pytest_exit": 1,
+              "pytest": [
+                "10 failed, 114 passed, 2 skipped"
+              ],
+              "test_files_failing": [
+                "tests/test_check_release_metadata.py",
+                "tests/test_ci_runs_status.py",
+                "tests/test_hf_dry_run.py",
+                "tests/test_hf_publish.py",
+                "tests/test_snapshot_freshness.py"
+              ]
+            },
+            "records_restated": {
+              "docs/AVAILABILITY.json": [
+                "space/public/data/stats.json"
+              ],
+              "docs/HF-PUBLISH-PLAN.json": [
+                "space/public/data/stats.json"
+              ]
+            },
+            "files_touched": [
+              "docs/AVAILABILITY.json",
+              "docs/HF-PUBLISH-PLAN.json",
+              "docs/HF-PUBLISH-PLAN.md"
+            ],
+            "after_the_restatement": {
+              "snapshot_freshness_exit": 0,
+              "pytest_exit": 1,
+              "pytest": [
+                "1 failed, 123 passed, 2 skipped"
+              ],
+              "test_files_failing": [
+                "tests/test_ci_runs_status.py"
+              ],
+              "make_exit": 2,
+              "targets_failing": [
+                "check-ci-runs-status"
+              ]
+            },
+            "restored": true,
+            "holds": false
+          },
+          "verdict": {
+            "every_snapshot_gate_failed": true,
+            "every_named_snapshot_test_file_failed": true,
+            "every_failure_passes_once_the_snapshots_describe_the_tree": false,
+            "no_tracked_file_written": true
+          },
+          "also_changed": [],
+          "log_sha256": "c73fe403f2f7623d2af1f7c6b980ff45a0fd583c4004ceb2b0a54f58b0528b25"
+        },
+        "ok": false
+      }
+    ],
+    "all_ok": false,
+    "validate_ran": true
+  }
+}

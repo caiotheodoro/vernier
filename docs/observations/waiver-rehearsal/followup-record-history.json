@@ -1,0 +1,204 @@
+{
+  "what": "Every rehearsal record committed as docs/HISTORY-WAIVER-FOLLOWUP.json that ran `make validate`, read from git history by `python3 scripts/waiver_rule_decision.py harvest`. One row per rehearsal. A record is committed only when it holds, so this is not a sample of rehearsals.",
+  "read_up_to_record_commit": "a78e464f8bb87a90a6397971a804b827b1090b9e",
+  "records": [
+    {
+      "rehearsed_commit": "8cb3747d5ea48075c8a8485393bd719c02620b5a",
+      "observed_at": "2026-12-01T03:48:53Z",
+      "first_committed_in": "f5004ad10c4a9b909a6d836ea6f8a9ee9e837a39",
+      "record_blob": "984daef54f32f703889e19260f32c1ddd95e55e5",
+      "python": "3.11.18",
+      "step_expectation": "the only targets that fail are the two snapshot gates and the test suite, and the only test files with a failure are the three that hold the snapshots; no tracked file is written",
+      "step_ok": true,
+      "named_test_files_then": 3,
+      "pytest": [
+        "5 failed, 1484 passed, 8 skipped"
+      ],
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "tracked_files_written": []
+    },
+    {
+      "rehearsed_commit": "dce33dcbd4d0862905486c23cb8a02a7f3536496",
+      "observed_at": "2026-12-01T04:37:07Z",
+      "first_committed_in": "2983cad4cafca518f03a7033dca14c6e5ed62612",
+      "record_blob": "8f5372c6d24a8f72e0a745795bae03cfefcbada7",
+      "python": "3.11.18",
+      "step_expectation": "the only targets that fail are the two snapshot gates and the test suite, and the only test files with a failure are the three that hold the snapshots; no tracked file is written",
+      "step_ok": true,
+      "named_test_files_then": 3,
+      "pytest": [
+        "5 failed, 1652 passed, 9 skipped"
+      ],
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "tracked_files_written": []
+    },
+    {
+      "rehearsed_commit": "af09baa4ce4344d408c0e4e19e9ed2c8c9e30e43",
+      "observed_at": "2026-12-01T07:52:08Z",
+      "first_committed_in": "4c335abe427cb25cb089301972387d902ef0507f",
+      "record_blob": "8a61fb45042c0d61e793c07a9ba47a3527ed0aae",
+      "python": "3.11.18",
+      "step_expectation": "the only targets that fail are the two snapshot gates and the test suite, and the only test files with a failure are the four that hold the snapshots; no tracked file is written",
+      "step_ok": true,
+      "named_test_files_then": 4,
+      "pytest": [
+        "9 failed, 1811 passed, 11 skipped"
+      ],
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_dry_run.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "tracked_files_written": []
+    },
+    {
+      "rehearsed_commit": "15c0b505a6412796a721755991908a94f0105c53",
+      "observed_at": "2026-12-01T12:22:13Z",
+      "first_committed_in": "c4d9dd7c5f66d13c0495c248a69cf159394cd2f1",
+      "record_blob": "624d76ad90e68e4dcc4f7c6132e5bb441b779db9",
+      "python": "3.11.18",
+      "step_expectation": "the only targets that fail are the two snapshot gates and the test suite, and the only test files with a failure are the four that hold the snapshots; no tracked file is written",
+      "step_ok": true,
+      "named_test_files_then": 4,
+      "pytest": [
+        "10 failed, 1889 passed, 12 skipped"
+      ],
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_dry_run.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "tracked_files_written": []
+    },
+    {
+      "rehearsed_commit": "dbeb7979babbca06f452d02d0136eefe4420d2e8",
+      "observed_at": "2026-12-02T05:47:26Z",
+      "first_committed_in": "0894b31f704afb2547005e845efbfa16544fd735",
+      "record_blob": "4b7a9964b2baf8f8a29d157c0d45e7b4f0b38c20",
+      "python": "3.11.18",
+      "step_expectation": "the only targets that fail are the two snapshot gates and the test suite, and the only test files with a failure are the four that hold the snapshots; no tracked file is written",
+      "step_ok": true,
+      "named_test_files_then": 4,
+      "pytest": [
+        "10 failed, 1954 passed, 12 skipped"
+      ],
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_dry_run.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "tracked_files_written": []
+    },
+    {
+      "rehearsed_commit": "722025ff6075674486ee836afb02409329ea0d49",
+      "observed_at": "2026-12-02T10:18:37Z",
+      "first_committed_in": "f1f9109c48bb523d051c794831dc1af97869e95b",
+      "record_blob": "56c8500cff50785da31db722138892a7bd80707f",
+      "python": "3.11.18",
+      "step_expectation": "the only targets that fail are the two snapshot gates and the test suite, and the only test files with a failure are the four that hold the snapshots; no tracked file is written",
+      "step_ok": true,
+      "named_test_files_then": 4,
+      "pytest": [
+        "10 failed, 2162 passed, 20 skipped"
+      ],
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_dry_run.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "tracked_files_written": []
+    },
+    {
+      "rehearsed_commit": "995a911bfddb1f041d52928a333712b4f3a9a5fe",
+      "observed_at": "2026-12-02T15:30:28Z",
+      "first_committed_in": "2d2a3a206115d10c086f9280c45822e629288961",
+      "record_blob": "df4ef943ac3963e02a9bbfd59567817d5a1a3851",
+      "python": "3.11.18",
+      "step_expectation": "the only targets that fail are the two snapshot gates and the test suite, and the only test files with a failure are the four that hold the snapshots; no tracked file is written",
+      "step_ok": true,
+      "named_test_files_then": 4,
+      "pytest": [
+        "9 failed, 2387 passed, 20 skipped"
+      ],
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_dry_run.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "tracked_files_written": []
+    },
+    {
+      "rehearsed_commit": "824d2fb8bea916f04ed0e386d584e7cf9e5e2b1d",
+      "observed_at": "2026-12-03T00:19:03Z",
+      "first_committed_in": "a78e464f8bb87a90a6397971a804b827b1090b9e",
+      "record_blob": "71b5749a8af87c33796e474f45ae8295cf42f67b",
+      "python": "3.11.18",
+      "step_expectation": "the only targets that fail are the two snapshot gates and the test suite, and the only test files with a failure are the four that hold the snapshots; no tracked file is written",
+      "step_ok": true,
+      "named_test_files_then": 4,
+      "pytest": [
+        "10 failed, 2533 passed, 20 skipped"
+      ],
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_dry_run.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "tracked_files_written": []
+    }
+  ]
+}

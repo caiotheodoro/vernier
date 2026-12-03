@@ -1,0 +1,66 @@
+{
+  "what": "One full `make waiver-followup-rehearse` (rehearse-removal --validate) started on the commit that carries D171. It was terminated by SIGTERM on instruction while its counterfactual was running; it wrote no record. This file is what its kept `make -k validate` log says, read with the script's own parsers. It is not a rehearsal record and decides nothing under D171's rule: statement 3 (the counterfactual) was not observed.",
+  "generated_by": "scripts/history_waiver_followup.py parsers (failed_tests, _MAKE_FAILED, _PYTEST_SUMMARY) over the kept log; see docs/DECISIONS.md D172",
+  "head_commit": "81b5682bd6493796928ca1f0a155be0ca2b4ba5e",
+  "python": "3.11.18",
+  "started_utc": "Wed Dec  2 13:27:49 UTC 2026",
+  "terminated_utc": "Wed Dec  2 14:10:26 UTC 2026",
+  "wrapper_exit": "rc=143",
+  "validate_log": {
+    "sha256": "2e2e5d58754d9869ea0f408caca068a9ec9bb292d0087286ee0c8deecdf320ee",
+    "lines": 534,
+    "committed": false
+  },
+  "pytest_summary": [
+    "9 failed, 2209 passed, 24 skipped"
+  ],
+  "targets_failed": [
+    "check-hf-publish",
+    "check-release-metadata",
+    "test"
+  ],
+  "test_files_failed": [
+    "tests/test_check_release_metadata.py",
+    "tests/test_hf_dry_run.py",
+    "tests/test_hf_publish.py",
+    "tests/test_snapshot_freshness.py"
+  ],
+  "tests_failed": [
+    "tests/test_check_release_metadata.py::test_repository_passes",
+    "tests/test_check_release_metadata.py::test_scratch_copy_passes",
+    "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan",
+    "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+    "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+    "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+  ],
+  "must_fail": {
+    "targets": [
+      "check-hf-publish",
+      "check-release-metadata",
+      "test"
+    ],
+    "test_files": [
+      "tests/test_check_release_metadata.py",
+      "tests/test_hf_dry_run.py",
+      "tests/test_hf_publish.py",
+      "tests/test_snapshot_freshness.py"
+    ]
+  },
+  "not_named_and_failed": [],
+  "statements_observed": {
+    "the_snapshot_gates_and_test_failed": true,
+    "every_named_test_file_failed": true,
+    "counterfactual": null,
+    "no_tracked_file_written": null
+  },
+  "state_at_termination": [
+    "Wed Dec  2 14:10:24 UTC 2026",
+    "state at termination:",
+    "python3,808536 scripts/history_waiver_followup.py rehearse-removal --validate --keep-log...",
+    "  `-python3,908950 -m pytest -q -p no:cacheprovidertests/test_check_release_metad",
+    "    PID    PPID     ELAPSED     TIME %CPU STAT CMD",
+    " 808536  808534       42:37 00:00:00  0.0 SN   python3 scripts/history_waiver_followup.py rehearse-removal --validate --keep-log /home/ubuntu/repos/w9-shared-work/vernier-snapshot-d149-rehearsal-decis",
+    " 908950  808536       01:57 00:01:55 98.8 RN   /home/ubuntu/repos/w8-shared-work/vernier-verifier/.venv/bin/python3 -m pytest -q -p no:cacheprovider tests/test_check_release_metadata.py tests/test_hf_"
+  ],
+  "note_on_the_termination": "The rehearsal's parent process showed no CPU time because it waits on its children with their output captured; its log is written only when `make -k validate` returns. At termination the child was the counterfactual's second pytest run (a different process id from the first, seen earlier), using a full core. The run was not hung; it was stopped before it finished."
+}

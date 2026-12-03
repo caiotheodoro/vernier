@@ -1,0 +1,1013 @@
+{
+  "schema": "vernier.waiver_rule_decision/1",
+  "generated_by": "python3 scripts/waiver_rule_decision.py --write",
+  "decides": "nothing. Neither rule is adopted here and no rule's code is changed",
+  "rule_in_this_checkout": "equality",
+  "named": {
+    "gates": [
+      "check-hf-publish",
+      "check-release-metadata"
+    ],
+    "test_files": [
+      "tests/test_check_release_metadata.py",
+      "tests/test_hf_dry_run.py",
+      "tests/test_hf_publish.py",
+      "tests/test_snapshot_freshness.py"
+    ]
+  },
+  "evidence_files": [
+    {
+      "path": "docs/observations/waiver-rehearsal/d171-terminated-run.json",
+      "sha256": "41b72d400daf9ab93ec979b318dbaa9068505975365b01a705f331d94d14a886",
+      "git_blob": "02bb10e8d35422c1b5d3245aeb4f4a3dc4822b7a",
+      "origin": "byte for byte from hillclimb/w10/vernier-waiver-d149-full-rehearsal at de0397c62f59c98ea96b8de046d6b06e12892120"
+    },
+    {
+      "path": "docs/observations/waiver-rehearsal/d178-full-run.json",
+      "sha256": "85c769cfa73b4d9214aa0446a61dd0df081e3ef526f6b5a00a4f0e48c423ab26",
+      "git_blob": "fc7861c74fc61e313c6acee47ff6abff2f91eb56",
+      "origin": "byte for byte from hillclimb/w10/vernier-waiver-d149-full-rehearsal at de0397c62f59c98ea96b8de046d6b06e12892120"
+    },
+    {
+      "path": "docs/observations/waiver-rehearsal/followup-record-history.json",
+      "sha256": "61d35edab64f8f5dbfbc21c378076ede70a1d5f5d89d397f44d4430f9a7b2ec0",
+      "git_blob": "d375e06c43ca1be9368a3ec40080ba4d45de05d8",
+      "origin": "written by this script from git history or from scratch worktrees"
+    },
+    {
+      "path": "docs/observations/waiver-rehearsal/cause-reproduction.json",
+      "sha256": "0680b3a0bc43a1dbe62aa8cd40019b6002fabab41b012d1b845659eecdf72b68",
+      "git_blob": "d72f37e64eb1386a81b0bd15e803559a3f5d8c5a",
+      "origin": "written by this script from git history or from scratch worktrees"
+    }
+  ],
+  "numbering_note": "In docs/observations/waiver-rehearsal/d171-terminated-run.json and docs/observations/waiver-rehearsal/d178-full-run.json, and in their file names, D171, D172, D178 and D179 are the entries of the unmerged branches that wrote them (readable in docs/DECISIONS.md at de0397c62f59). On this line those numbers are other entries. The files are kept byte for byte.",
+  "runs": [
+    {
+      "id": "committed-record-8cb3747",
+      "kind": "observed",
+      "what": "a full rehearsal whose record was committed as docs/HISTORY-WAIVER-FOLLOWUP.json",
+      "source": "docs/observations/waiver-rehearsal/followup-record-history.json (record commit f5004ad)",
+      "rehearsed_commit": "8cb3747d5ea48075c8a8485393bd719c02620b5a",
+      "decided_then_by": "the list of names in force when it ran, for equality",
+      "said_then": "holds",
+      "named_then": 3,
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "tracked_files_written": [],
+      "pytest": [
+        "5 failed, 1484 passed, 8 skipped"
+      ],
+      "counterfactual_observed": "no",
+      "not_named_and_failed": [],
+      "named_and_passed": [
+        "tests/test_hf_dry_run.py"
+      ],
+      "equality": {
+        "statements": {
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+          "test_files_failed_equal_the_named": "no",
+          "no_tracked_file_written": "yes"
+        },
+        "reading": "does not hold"
+      },
+      "floor-and-counterfactual": {
+        "statements": {
+          "every_snapshot_gate_failed": "yes",
+          "every_named_snapshot_test_file_failed": "no",
+          "every_failure_passes_once_the_snapshots_describe_the_tree": "not observed",
+          "no_tracked_file_written": "yes"
+        },
+        "reading": "does not hold"
+      },
+      "the_two_rules": "not compared: the run predates a name typed today"
+    },
+    {
+      "id": "committed-record-dce33dc",
+      "kind": "observed",
+      "what": "a full rehearsal whose record was committed as docs/HISTORY-WAIVER-FOLLOWUP.json",
+      "source": "docs/observations/waiver-rehearsal/followup-record-history.json (record commit 2983cad)",
+      "rehearsed_commit": "dce33dcbd4d0862905486c23cb8a02a7f3536496",
+      "decided_then_by": "the list of names in force when it ran, for equality",
+      "said_then": "holds",
+      "named_then": 3,
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "tracked_files_written": [],
+      "pytest": [
+        "5 failed, 1652 passed, 9 skipped"
+      ],
+      "counterfactual_observed": "no",
+      "not_named_and_failed": [],
+      "named_and_passed": [
+        "tests/test_hf_dry_run.py"
+      ],
+      "equality": {
+        "statements": {
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+          "test_files_failed_equal_the_named": "no",
+          "no_tracked_file_written": "yes"
+        },
+        "reading": "does not hold"
+      },
+      "floor-and-counterfactual": {
+        "statements": {
+          "every_snapshot_gate_failed": "yes",
+          "every_named_snapshot_test_file_failed": "no",
+          "every_failure_passes_once_the_snapshots_describe_the_tree": "not observed",
+          "no_tracked_file_written": "yes"
+        },
+        "reading": "does not hold"
+      },
+      "the_two_rules": "not compared: the run predates a name typed today"
+    },
+    {
+      "id": "committed-record-af09baa",
+      "kind": "observed",
+      "what": "a full rehearsal whose record was committed as docs/HISTORY-WAIVER-FOLLOWUP.json",
+      "source": "docs/observations/waiver-rehearsal/followup-record-history.json (record commit 4c335ab)",
+      "rehearsed_commit": "af09baa4ce4344d408c0e4e19e9ed2c8c9e30e43",
+      "decided_then_by": "the list of names in force when it ran, for equality",
+      "said_then": "holds",
+      "named_then": 4,
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_dry_run.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "tracked_files_written": [],
+      "pytest": [
+        "9 failed, 1811 passed, 11 skipped"
+      ],
+      "counterfactual_observed": "no",
+      "not_named_and_failed": [],
+      "named_and_passed": [],
+      "equality": {
+        "statements": {
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+          "test_files_failed_equal_the_named": "yes",
+          "no_tracked_file_written": "yes"
+        },
+        "reading": "holds"
+      },
+      "floor-and-counterfactual": {
+        "statements": {
+          "every_snapshot_gate_failed": "yes",
+          "every_named_snapshot_test_file_failed": "yes",
+          "every_failure_passes_once_the_snapshots_describe_the_tree": "not observed",
+          "no_tracked_file_written": "yes"
+        },
+        "reading": "not decidable"
+      },
+      "the_two_rules": "cannot be compared: one is not decidable"
+    },
+    {
+      "id": "committed-record-15c0b50",
+      "kind": "observed",
+      "what": "a full rehearsal whose record was committed as docs/HISTORY-WAIVER-FOLLOWUP.json",
+      "source": "docs/observations/waiver-rehearsal/followup-record-history.json (record commit c4d9dd7)",
+      "rehearsed_commit": "15c0b505a6412796a721755991908a94f0105c53",
+      "decided_then_by": "the list of names in force when it ran, for equality",
+      "said_then": "holds",
+      "named_then": 4,
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_dry_run.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "tracked_files_written": [],
+      "pytest": [
+        "10 failed, 1889 passed, 12 skipped"
+      ],
+      "counterfactual_observed": "no",
+      "not_named_and_failed": [],
+      "named_and_passed": [],
+      "equality": {
+        "statements": {
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+          "test_files_failed_equal_the_named": "yes",
+          "no_tracked_file_written": "yes"
+        },
+        "reading": "holds"
+      },
+      "floor-and-counterfactual": {
+        "statements": {
+          "every_snapshot_gate_failed": "yes",
+          "every_named_snapshot_test_file_failed": "yes",
+          "every_failure_passes_once_the_snapshots_describe_the_tree": "not observed",
+          "no_tracked_file_written": "yes"
+        },
+        "reading": "not decidable"
+      },
+      "the_two_rules": "cannot be compared: one is not decidable"
+    },
+    {
+      "id": "committed-record-dbeb797",
+      "kind": "observed",
+      "what": "a full rehearsal whose record was committed as docs/HISTORY-WAIVER-FOLLOWUP.json",
+      "source": "docs/observations/waiver-rehearsal/followup-record-history.json (record commit 0894b31)",
+      "rehearsed_commit": "dbeb7979babbca06f452d02d0136eefe4420d2e8",
+      "decided_then_by": "the list of names in force when it ran, for equality",
+      "said_then": "holds",
+      "named_then": 4,
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_dry_run.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "tracked_files_written": [],
+      "pytest": [
+        "10 failed, 1954 passed, 12 skipped"
+      ],
+      "counterfactual_observed": "no",
+      "not_named_and_failed": [],
+      "named_and_passed": [],
+      "equality": {
+        "statements": {
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+          "test_files_failed_equal_the_named": "yes",
+          "no_tracked_file_written": "yes"
+        },
+        "reading": "holds"
+      },
+      "floor-and-counterfactual": {
+        "statements": {
+          "every_snapshot_gate_failed": "yes",
+          "every_named_snapshot_test_file_failed": "yes",
+          "every_failure_passes_once_the_snapshots_describe_the_tree": "not observed",
+          "no_tracked_file_written": "yes"
+        },
+        "reading": "not decidable"
+      },
+      "the_two_rules": "cannot be compared: one is not decidable"
+    },
+    {
+      "id": "committed-record-722025f",
+      "kind": "observed",
+      "what": "a full rehearsal whose record was committed as docs/HISTORY-WAIVER-FOLLOWUP.json",
+      "source": "docs/observations/waiver-rehearsal/followup-record-history.json (record commit f1f9109)",
+      "rehearsed_commit": "722025ff6075674486ee836afb02409329ea0d49",
+      "decided_then_by": "the list of names in force when it ran, for equality",
+      "said_then": "holds",
+      "named_then": 4,
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_dry_run.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "tracked_files_written": [],
+      "pytest": [
+        "10 failed, 2162 passed, 20 skipped"
+      ],
+      "counterfactual_observed": "no",
+      "not_named_and_failed": [],
+      "named_and_passed": [],
+      "equality": {
+        "statements": {
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+          "test_files_failed_equal_the_named": "yes",
+          "no_tracked_file_written": "yes"
+        },
+        "reading": "holds"
+      },
+      "floor-and-counterfactual": {
+        "statements": {
+          "every_snapshot_gate_failed": "yes",
+          "every_named_snapshot_test_file_failed": "yes",
+          "every_failure_passes_once_the_snapshots_describe_the_tree": "not observed",
+          "no_tracked_file_written": "yes"
+        },
+        "reading": "not decidable"
+      },
+      "the_two_rules": "cannot be compared: one is not decidable"
+    },
+    {
+      "id": "committed-record-995a911",
+      "kind": "observed",
+      "what": "a full rehearsal whose record was committed as docs/HISTORY-WAIVER-FOLLOWUP.json",
+      "source": "docs/observations/waiver-rehearsal/followup-record-history.json (record commit 2d2a3a2)",
+      "rehearsed_commit": "995a911bfddb1f041d52928a333712b4f3a9a5fe",
+      "decided_then_by": "the list of names in force when it ran, for equality",
+      "said_then": "holds",
+      "named_then": 4,
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_dry_run.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "tracked_files_written": [],
+      "pytest": [
+        "9 failed, 2387 passed, 20 skipped"
+      ],
+      "counterfactual_observed": "no",
+      "not_named_and_failed": [],
+      "named_and_passed": [],
+      "equality": {
+        "statements": {
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+          "test_files_failed_equal_the_named": "yes",
+          "no_tracked_file_written": "yes"
+        },
+        "reading": "holds"
+      },
+      "floor-and-counterfactual": {
+        "statements": {
+          "every_snapshot_gate_failed": "yes",
+          "every_named_snapshot_test_file_failed": "yes",
+          "every_failure_passes_once_the_snapshots_describe_the_tree": "not observed",
+          "no_tracked_file_written": "yes"
+        },
+        "reading": "not decidable"
+      },
+      "the_two_rules": "cannot be compared: one is not decidable"
+    },
+    {
+      "id": "committed-record-824d2fb",
+      "kind": "observed",
+      "what": "a full rehearsal whose record was committed as docs/HISTORY-WAIVER-FOLLOWUP.json",
+      "source": "docs/observations/waiver-rehearsal/followup-record-history.json (record commit a78e464)",
+      "rehearsed_commit": "824d2fb8bea916f04ed0e386d584e7cf9e5e2b1d",
+      "decided_then_by": "the list of names in force when it ran, for equality",
+      "said_then": "holds",
+      "named_then": 4,
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_dry_run.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "tracked_files_written": [],
+      "pytest": [
+        "10 failed, 2533 passed, 20 skipped"
+      ],
+      "counterfactual_observed": "no",
+      "not_named_and_failed": [],
+      "named_and_passed": [],
+      "equality": {
+        "statements": {
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+          "test_files_failed_equal_the_named": "yes",
+          "no_tracked_file_written": "yes"
+        },
+        "reading": "holds"
+      },
+      "floor-and-counterfactual": {
+        "statements": {
+          "every_snapshot_gate_failed": "yes",
+          "every_named_snapshot_test_file_failed": "yes",
+          "every_failure_passes_once_the_snapshots_describe_the_tree": "not observed",
+          "no_tracked_file_written": "yes"
+        },
+        "reading": "not decidable"
+      },
+      "the_two_rules": "cannot be compared: one is not decidable"
+    },
+    {
+      "id": "terminated-run-81b5682",
+      "kind": "observed",
+      "what": "a full rehearsal under the floor-and-counterfactual rule, terminated from outside during its counterfactual; it wrote no record and its kept log was parsed",
+      "source": "docs/observations/waiver-rehearsal/d171-terminated-run.json",
+      "rehearsed_commit": "81b5682bd6493796928ca1f0a155be0ca2b4ba5e",
+      "decided_then_by": "nothing: it did not finish",
+      "said_then": "not decidable",
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_dry_run.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "tracked_files_written": null,
+      "pytest": [
+        "9 failed, 2209 passed, 24 skipped"
+      ],
+      "counterfactual_observed": "no",
+      "not_named_and_failed": [],
+      "named_and_passed": [],
+      "equality": {
+        "statements": {
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+          "test_files_failed_equal_the_named": "yes",
+          "no_tracked_file_written": "not observed"
+        },
+        "reading": "not decidable"
+      },
+      "floor-and-counterfactual": {
+        "statements": {
+          "every_snapshot_gate_failed": "yes",
+          "every_named_snapshot_test_file_failed": "yes",
+          "every_failure_passes_once_the_snapshots_describe_the_tree": "not observed",
+          "no_tracked_file_written": "not observed"
+        },
+        "reading": "not decidable"
+      },
+      "the_two_rules": "cannot be compared: one is not decidable"
+    },
+    {
+      "id": "narrowed-probe-2a376e0",
+      "kind": "observed",
+      "what": "a narrowed run: two gates and four test files only. Not a rehearsal; it says nothing of the rest of `make validate`",
+      "source": "docs/observations/waiver-rehearsal/d178-full-run.json (narrowed_probe_before_it)",
+      "rehearsed_commit": "2a376e065786759519fe8eb6299ec72699e31af2",
+      "decided_then_by": "the floor-and-counterfactual rule, on the narrowed set",
+      "said_then": "holds",
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_dry_run.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "tracked_files_written": [],
+      "pytest": [
+        "9 failed, 99 passed, 2 skipped"
+      ],
+      "counterfactual_observed": "yes",
+      "not_named_and_failed": [],
+      "named_and_passed": [],
+      "equality": {
+        "statements": {
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+          "test_files_failed_equal_the_named": "yes",
+          "no_tracked_file_written": "yes"
+        },
+        "reading": "holds"
+      },
+      "floor-and-counterfactual": {
+        "statements": {
+          "every_snapshot_gate_failed": "yes",
+          "every_named_snapshot_test_file_failed": "yes",
+          "every_failure_passes_once_the_snapshots_describe_the_tree": "yes",
+          "no_tracked_file_written": "yes"
+        },
+        "reading": "holds"
+      },
+      "the_two_rules": "agree"
+    },
+    {
+      "id": "full-run-2a376e0",
+      "kind": "observed",
+      "what": "the one full rehearsal under the floor-and-counterfactual rule that ran to its end",
+      "source": "docs/observations/waiver-rehearsal/d178-full-run.json (removal_rehearsal)",
+      "rehearsed_commit": "2a376e065786759519fe8eb6299ec72699e31af2",
+      "decided_then_by": "the floor-and-counterfactual rule",
+      "said_then": "does not hold",
+      "seconds_start_to_end": 2815,
+      "targets_failed": [
+        "check-ci-runs-status",
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_ci_runs_status.py",
+        "tests/test_hf_dry_run.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "tracked_files_written": [],
+      "pytest": [
+        "10 failed, 2432 passed, 24 skipped"
+      ],
+      "counterfactual_observed": "yes",
+      "not_named_and_failed": [
+        "check-ci-runs-status",
+        "tests/test_ci_runs_status.py"
+      ],
+      "named_and_passed": [],
+      "equality": {
+        "statements": {
+          "targets_failed_equal_the_snapshot_gates_and_test": "no",
+          "test_files_failed_equal_the_named": "no",
+          "no_tracked_file_written": "yes"
+        },
+        "reading": "does not hold"
+      },
+      "floor-and-counterfactual": {
+        "statements": {
+          "every_snapshot_gate_failed": "yes",
+          "every_named_snapshot_test_file_failed": "yes",
+          "every_failure_passes_once_the_snapshots_describe_the_tree": "no",
+          "no_tracked_file_written": "yes"
+        },
+        "reading": "does not hold"
+      },
+      "the_two_rules": "agree"
+    }
+  ],
+  "summary": {
+    "runs_on_file": 11,
+    "committed_records_of_the_equality_rule": 8,
+    "of_those_said_to_hold_when_committed": 8,
+    "of_those_failing_exactly_the_names_of_today": 6,
+    "full_runs_with_a_counterfactual_observed_to_its_end": 1,
+    "full_runs_that_hold_under_floor_and_counterfactual": 0,
+    "runs_on_which_both_rules_are_decidable": 2,
+    "runs_on_which_the_two_rules_differ": [],
+    "full_run_seconds_start_to_end": 2815,
+    "survivorship": "a rehearsal's record is committed as the record only when it holds, so the committed records are not a sample of rehearsals: the ones that did not hold are in docs/DECISIONS.md as prose (D149, D170) and in the two run files here"
+  },
+  "causal_chain": [
+    {
+      "link": 1,
+      "says": "The commit rehearsed has a merge commit between the commit its run record is of and itself.",
+      "read_from": "docs/observations/waiver-rehearsal/cause-reproduction.json: commits.rehearsed.merges_since_the_run_record",
+      "stands": "yes",
+      "observed": {
+        "commit": "2a376e065786759519fe8eb6299ec72699e31af2",
+        "run_record_is_of": "775d3100e00c09f666ca6fae1ed82857b109559b",
+        "merge_commits": [
+          "53d3d53ce227fa341e5bd25acdac8e7c0ff56388"
+        ]
+      }
+    },
+    {
+      "link": 2,
+      "says": "`make check-ci-runs-status` refuses on that commit as committed, with no removal applied: the handoff's generated block does not say the record predates an integration.",
+      "read_from": "docs/observations/waiver-rehearsal/cause-reproduction.json: commits.rehearsed.gate; docs/observations/waiver-rehearsal/d178-full-run.json: same_gate_on_the_commit_rehearsed_before_any_removal",
+      "stands": "yes",
+      "observed": {
+        "exit": 2,
+        "last_line": "ci-runs-status: REFUSING: docs/HANDOFF.md does not say what is true of docs/CI-RUNS.json at this commit. It should read:"
+      }
+    },
+    {
+      "link": 3,
+      "says": "The chain's list of gates to ask before a slow step already named `check-ci-runs-status` on that commit, and only `waiver_rehearsal_chain.py run` asks it. The rehearsal was started by the rehearsal command itself, which asks nothing first.",
+      "read_from": "docs/observations/waiver-rehearsal/cause-reproduction.json: commits.rehearsed.chain_cheap_gates; docs/observations/waiver-rehearsal/d178-full-run.json: generated_by",
+      "stands": "yes",
+      "observed": {
+        "chain_cheap_gates": [
+          "check-ci-runs-status",
+          "check-paper-rc-status",
+          "check-registered-boundaries",
+          "check-evidence-archive"
+        ],
+        "started_by": "python3 scripts/history_waiver_followup.py rehearse-removal --validate --keep-log <scratch>"
+      }
+    },
+    {
+      "link": 4,
+      "says": "Every step of the rehearsal before `make -k validate` was as expected: the removal itself did what it says.",
+      "read_from": "docs/observations/waiver-rehearsal/d178-full-run.json: removal_rehearsal.steps",
+      "stands": "yes",
+      "observed": {
+        "steps_before_validate": 12,
+        "as_expected": 12
+      }
+    },
+    {
+      "link": 5,
+      "says": "On the tree the removal leaves, the named gates and files failed, and so did that one gate and the test file that asks the same question.",
+      "read_from": "docs/observations/waiver-rehearsal/d178-full-run.json: removal_rehearsal.steps[validate].observed",
+      "stands": "yes",
+      "observed": {
+        "not_named_and_failed": [
+          "check-ci-runs-status",
+          "tests/test_ci_runs_status.py"
+        ],
+        "pytest": [
+          "10 failed, 2432 passed, 24 skipped"
+        ]
+      }
+    },
+    {
+      "link": 6,
+      "says": "The counterfactual ran to its end. Brought up to the tree, the snapshots cured every named failure and did not cure that gate or that file; the tree was restored.",
+      "read_from": "docs/observations/waiver-rehearsal/d178-full-run.json: removal_rehearsal.steps[validate].observed.counterfactual",
+      "stands": "yes",
+      "observed": {
+        "still_failing_after_the_restatement": [
+          "check-ci-runs-status",
+          "tests/test_ci_runs_status.py"
+        ]
+      }
+    },
+    {
+      "link": 7,
+      "says": "Both rules refuse the run, each for that failure and for nothing else.",
+      "read_from": "computed here from the same observations; the file's under_d149_equality and under_d178_rule say the same",
+      "stands": "yes",
+      "observed": {
+        "equality": "does not hold",
+        "floor-and-counterfactual": "does not hold"
+      }
+    },
+    {
+      "link": 8,
+      "says": "One command cures the gate: on the branch's later commit, where `make ci-runs-status` had regenerated the block, `make check-ci-runs-status` passes. No rehearsal was run on that commit.",
+      "read_from": "docs/observations/waiver-rehearsal/cause-reproduction.json: commits.block_regenerated.gate",
+      "stands": "yes",
+      "observed": {
+        "commit": "de0397c62f59c98ea96b8de046d6b06e12892120",
+        "exit": 0,
+        "last_line": "ci-runs-status: the record predates an integration, and the handoff says so"
+      }
+    }
+  ],
+  "causal_chain_stands": "yes",
+  "whose_failure": "the commit rehearsed: not the removal's, not either rule's",
+  "constructed_cases": [
+    {
+      "id": "constructed-fifth-failure-absent",
+      "kind": "constructed",
+      "what": "the full run had the commit rehearsed passed its own gates: the failure the restatement did not cure is taken out",
+      "edit": "the uncured gate and test file removed from what failed and from the counterfactual",
+      "source": "docs/observations/waiver-rehearsal/d178-full-run.json, edited by scripts/waiver_rule_decision.py",
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_dry_run.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "tracked_files_written": [],
+      "not_named_and_failed": [],
+      "named_and_passed": [],
+      "equality": {
+        "statements": {
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+          "test_files_failed_equal_the_named": "yes",
+          "no_tracked_file_written": "yes"
+        },
+        "reading": "holds"
+      },
+      "floor-and-counterfactual": {
+        "statements": {
+          "every_snapshot_gate_failed": "yes",
+          "every_named_snapshot_test_file_failed": "yes",
+          "every_failure_passes_once_the_snapshots_describe_the_tree": "yes",
+          "no_tracked_file_written": "yes"
+        },
+        "reading": "holds"
+      },
+      "the_two_rules": "agree",
+      "outcome": "both rules hold"
+    },
+    {
+      "id": "constructed-fifth-file-holds-a-snapshot",
+      "kind": "constructed",
+      "what": "a test file that is not named fails and the restatement cures it: a new file that holds a snapshot to the tree, as tests/test_hf_dry_run.py was before D149 named it",
+      "edit": "the uncured failure kept as a failure, and recorded as passing after the restatement",
+      "source": "docs/observations/waiver-rehearsal/d178-full-run.json, edited by scripts/waiver_rule_decision.py",
+      "targets_failed": [
+        "check-ci-runs-status",
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_ci_runs_status.py",
+        "tests/test_hf_dry_run.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "tracked_files_written": [],
+      "not_named_and_failed": [
+        "check-ci-runs-status",
+        "tests/test_ci_runs_status.py"
+      ],
+      "named_and_passed": [],
+      "equality": {
+        "statements": {
+          "targets_failed_equal_the_snapshot_gates_and_test": "no",
+          "test_files_failed_equal_the_named": "no",
+          "no_tracked_file_written": "yes"
+        },
+        "reading": "does not hold"
+      },
+      "floor-and-counterfactual": {
+        "statements": {
+          "every_snapshot_gate_failed": "yes",
+          "every_named_snapshot_test_file_failed": "yes",
+          "every_failure_passes_once_the_snapshots_describe_the_tree": "yes",
+          "no_tracked_file_written": "yes"
+        },
+        "reading": "holds"
+      },
+      "the_two_rules": "differ",
+      "outcome": "floor-and-counterfactual holds, equality refuses"
+    },
+    {
+      "id": "constructed-named-file-fails-for-another-cause",
+      "kind": "constructed",
+      "what": "exactly the named gates and files fail, and one named file still fails after the restatement: a failure that is not the snapshots' inside a file that is named",
+      "edit": "the uncured failure removed, then the first named file recorded as still failing after the restatement",
+      "source": "docs/observations/waiver-rehearsal/d178-full-run.json, edited by scripts/waiver_rule_decision.py",
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_dry_run.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "tracked_files_written": [],
+      "not_named_and_failed": [],
+      "named_and_passed": [],
+      "equality": {
+        "statements": {
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+          "test_files_failed_equal_the_named": "yes",
+          "no_tracked_file_written": "yes"
+        },
+        "reading": "holds"
+      },
+      "floor-and-counterfactual": {
+        "statements": {
+          "every_snapshot_gate_failed": "yes",
+          "every_named_snapshot_test_file_failed": "yes",
+          "every_failure_passes_once_the_snapshots_describe_the_tree": "no",
+          "no_tracked_file_written": "yes"
+        },
+        "reading": "does not hold"
+      },
+      "the_two_rules": "differ",
+      "outcome": "equality holds, floor-and-counterfactual refuses"
+    },
+    {
+      "id": "constructed-named-file-passes",
+      "kind": "constructed",
+      "what": "one named file does not fail: a gate that stopped looking",
+      "edit": "the uncured failure removed, then the first named file removed from what failed",
+      "source": "docs/observations/waiver-rehearsal/d178-full-run.json, edited by scripts/waiver_rule_decision.py",
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_hf_dry_run.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "tracked_files_written": [],
+      "not_named_and_failed": [],
+      "named_and_passed": [
+        "tests/test_check_release_metadata.py"
+      ],
+      "equality": {
+        "statements": {
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+          "test_files_failed_equal_the_named": "no",
+          "no_tracked_file_written": "yes"
+        },
+        "reading": "does not hold"
+      },
+      "floor-and-counterfactual": {
+        "statements": {
+          "every_snapshot_gate_failed": "yes",
+          "every_named_snapshot_test_file_failed": "no",
+          "every_failure_passes_once_the_snapshots_describe_the_tree": "yes",
+          "no_tracked_file_written": "yes"
+        },
+        "reading": "does not hold"
+      },
+      "the_two_rules": "agree",
+      "outcome": "both rules refuse"
+    },
+    {
+      "id": "constructed-tracked-file-written",
+      "kind": "constructed",
+      "what": "what failed is exactly what is named and `make -k validate` wrote a tracked file",
+      "edit": "the uncured failure removed, then one tracked file recorded as written",
+      "source": "docs/observations/waiver-rehearsal/d178-full-run.json, edited by scripts/waiver_rule_decision.py",
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_dry_run.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "tracked_files_written": [
+        "space/public/data/stats.json"
+      ],
+      "not_named_and_failed": [],
+      "named_and_passed": [],
+      "equality": {
+        "statements": {
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+          "test_files_failed_equal_the_named": "yes",
+          "no_tracked_file_written": "no"
+        },
+        "reading": "does not hold"
+      },
+      "floor-and-counterfactual": {
+        "statements": {
+          "every_snapshot_gate_failed": "yes",
+          "every_named_snapshot_test_file_failed": "yes",
+          "every_failure_passes_once_the_snapshots_describe_the_tree": "yes",
+          "no_tracked_file_written": "no"
+        },
+        "reading": "does not hold"
+      },
+      "the_two_rules": "agree",
+      "outcome": "both rules refuse"
+    }
+  ],
+  "options": [
+    {
+      "option": "keep-equality",
+      "what": "D149's rule stays. Nothing is merged.",
+      "needs": [
+        "nothing to run beyond what every decision entry already costs (D156): the chain retakes the record"
+      ],
+      "costs": [
+        "a new test file that holds a snapshot to the tree makes every rehearsal refuse until an entry adds its name, as D149 did for the fourth",
+        "a failure with another cause inside a named file is accepted: equality reads names and not causes (the constructed case below)"
+      ],
+      "reversal": "none needed: it is the present state"
+    },
+    {
+      "option": "adopt-floor-and-counterfactual",
+      "what": "The unmerged rule replaces equality, after one full rehearsal holds under it on the commit that carries it.",
+      "needs": [
+        "the rule's four files brought onto the integrated head without a merge commit, or with `make ci-runs-status` run and committed after one",
+        "its entry's number taken from this line (the files say D178, which is another entry here)",
+        "`preflight --rule floor-and-counterfactual` ending in GO on the commit to be rehearsed",
+        "one full rehearsal run to its end, not stopped from outside, whose record holds; the record committed alone, with no entry after it"
+      ],
+      "costs": [
+        "the committed record, which is of the equality rule, is refused by `make waiver-followup-check` from the commit that carries the rule until that rehearsal's record replaces it",
+        "each rehearsal runs the failed files twice more and the failed gates once more (the counterfactual)",
+        "what the restatement cures is accepted without a name: a failure cured by it is taken to be the snapshots', which is the rule's assumption and not a finding"
+      ],
+      "reversal": "restore the four files as at the integrated head and retake the record under equality"
+    },
+    {
+      "option": "preflight-before-every-rehearsal",
+      "what": "Independent of the rule: no full rehearsal is started on a commit `preflight` does not pass. It can be taken with either option above.",
+      "needs": [
+        "nothing: `make waiver-rehearsal-preflight` is in this tree; it is not a prerequisite of `make validate` and changes no rule"
+      ],
+      "costs": [
+        "the cheap gates are run once more before each rehearsal; with a baseline, one `make -k validate` log of the commit itself is needed"
+      ],
+      "reversal": "do not run it"
+    }
+  ],
+  "plan": [
+    {
+      "step": 1,
+      "run": "git switch -c <branch> <the integrated head>",
+      "why": "a line with no merge commit of its own",
+      "writes": "nothing tracked"
+    },
+    {
+      "step": 2,
+      "run": "git checkout 2a376e065786 -- scripts/history_waiver_followup.py tests/test_history_waiver_followup.py tests/test_history_waiver_owner.py tests/test_waiver_rehearsal_rule.py",
+      "why": "the rule's four files as rehearsed. `preflight` says whether the three that exist here are still byte-identical to the base those were cut from; if not, the rule has to be cut again by hand and this plan does not cover it",
+      "precondition": {
+        "blobs_at_the_base_the_rule_was_cut_from": {
+          "scripts/history_waiver_followup.py": "e9fba5b6a521c6a20923910900f159a182e8ba44",
+          "tests/test_history_waiver_followup.py": "905721b9d4b522a77a1693b22eed3aa078fd170a",
+          "tests/test_history_waiver_owner.py": "10b6124d9f97868d248418d6110d2f2281aa9e91"
+        }
+      },
+      "writes": "scripts/history_waiver_followup.py tests/test_history_waiver_followup.py tests/test_history_waiver_owner.py tests/test_waiver_rehearsal_rule.py"
+    },
+    {
+      "step": 3,
+      "run": "append the rule's entry to docs/DECISIONS.md under the next free number; replace the rule's own references to its entry (it says D178) in the four files; make space-stats; git commit",
+      "why": "one entry, before the rehearsal: an entry appended after it makes the record stale (D156)",
+      "writes": "docs/DECISIONS.md, the four files, space/public/data/stats.json"
+    },
+    {
+      "step": 4,
+      "run": "make check-ci-runs-status || (make ci-runs-status && git commit -am 'handoff: run-record block regenerated')",
+      "why": "the step the tenth wave's run lacked (causal chain, links 1 to 3)",
+      "writes": "docs/HANDOFF.md, only if the gate refused"
+    },
+    {
+      "step": 5,
+      "run": "python3 scripts/waiver_rule_decision.py baseline --from-log <a kept `make -k validate` log of this commit> --commit $(git rev-parse HEAD) --out <a file outside the tree>",
+      "why": "optional and the only complete answer: what already fails on the commit before any removal. Without it `preflight` asks the cheap gates only and says so",
+      "writes": "nothing tracked"
+    },
+    {
+      "step": 6,
+      "run": "make waiver-rehearsal-preflight RULE=floor-and-counterfactual LOG=<a file outside the tree> [BASELINE=<step 5's file>]",
+      "why": "GO or NO-GO, with the reason. Stop on NO-GO",
+      "writes": "nothing"
+    },
+    {
+      "step": 7,
+      "run": "make waiver-chain-narrow",
+      "why": "minutes: the waiver's own test files on the tree the removal leaves. A probe, not a record",
+      "writes": "nothing tracked"
+    },
+    {
+      "step": 8,
+      "run": "python3 scripts/history_waiver_followup.py rehearse-removal --validate --keep-log <a file outside the tree>",
+      "why": "the one long run. One process; it shows no CPU time of its own while its children work and must not be stopped from outside",
+      "writes": "docs/HISTORY-WAIVER-FOLLOWUP.{json,md}"
+    },
+    {
+      "step": 9,
+      "run": "python3 scripts/waiver_rule_decision.py read-run docs/HISTORY-WAIVER-FOLLOWUP.json",
+      "why": "both rules applied to the run, and which of the outcomes below it is",
+      "writes": "nothing"
+    }
+  ],
+  "outcomes_decided_before_the_run": [
+    {
+      "outcome": "both rules hold",
+      "means": "the unmerged rule has held on a full run, which is the condition five integrations named. It does not show the rules differ: on such a tree they accept the same thing",
+      "then": "commit the record alone. The choice between the rules is then the owner's, on the constructed cases and the costs, not on this run"
+    },
+    {
+      "outcome": "both rules refuse",
+      "means": "something failed that is not the snapshots'. Read `not_named_and_failed` and the counterfactual's residue; ask whether the commit itself fails the same gate",
+      "then": "do not commit the record as the record; keep it under docs/observations/waiver-rehearsal/; restore the equality rule's files"
+    },
+    {
+      "outcome": "floor-and-counterfactual holds, equality refuses",
+      "means": "a file that is not named failed and the restatement cured it: the first observed case of the rules differing, in the direction the unmerged rule was written for",
+      "then": "commit the record; the owner decides with an observed case in hand"
+    },
+    {
+      "outcome": "equality holds, floor-and-counterfactual refuses",
+      "means": "exactly the named failed and the restatement did not cure one of them: a failure equality cannot see",
+      "then": "do not commit the record as the record; the failure is to be explained before either rule is trusted on this tree"
+    }
+  ],
+  "what_this_does_not_show": [
+    "that the unmerged rule holds on a full run: none has",
+    "that the two rules differ on any tree that has existed: the constructed cases are edits of one run's observations",
+    "that a failure the restatement cures is harmless, or that a retake of the snapshots would write what the restatement wrote",
+    "anything about the hosts the snapshots describe",
+    "that the commit rehearsed had no other failure of its own: one was found because it surfaced; `baseline` is the question that would have asked"
+  ]
+}
