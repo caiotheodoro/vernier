@@ -438,7 +438,7 @@ The pages, digests and page numbers in the record are not this commit's until
   after it no order exists for a first record. D168 itself made the post-delete rehearsal
   stale, and it was not retaken on the worker branch: D156's check fails until
   `make waiver-followup-rehearse` is run, and the snapshots and the stamp follow it.
-- **Which rule reads the waiver rehearsal is the owner's, and has a package (D186).**
+- **Which rule reads the waiver rehearsal is the owner's, and has a package (D187).**
   `docs/WAIVER-RULE-DECISION.md` puts every rehearsal on file under D149's equality and under
   the unmerged floor-and-counterfactual rule, gives the cause of the tenth wave's full run that
   did not hold (the rehearsed commit's own `check-ci-runs-status`, not the removal and not a

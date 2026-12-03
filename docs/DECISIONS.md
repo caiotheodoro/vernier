@@ -5839,7 +5839,7 @@ Written on `hillclimb/w10/vernier-paper-rc-eye-read-completion`, after D183, in 
 
 ---
 
-## D186 — The choice between D149's equality and the unmerged rule for the waiver rehearsal gets a package that can be run: every run on file under both rules, the cause of the one full run that did not hold, a preflight, and the next rehearsal as steps; nothing is decided (2026-12-03 UTC)
+## D187 — The choice between D149's equality and the unmerged rule for the waiver rehearsal gets a package that can be run: every run on file under both rules, the cause of the one full run that did not hold, a preflight, and the next rehearsal as steps; nothing is decided (2026-12-03 UTC)
 
 Written on `hillclimb/w11/vernier-waiver-rule-evidence-decision-package`, cut from the head of `hillclimb/w10-integrated-vernier` (`e45674f`). No earlier entry is edited. Post hoc tooling; no number of the paper, the card or a registered record is involved.
 
