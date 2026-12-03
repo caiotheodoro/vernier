@@ -497,6 +497,66 @@ The record is current while nothing under `paper/` other than
 `.zenodo.json`, changes. Cases A and B of the second read apply with `7605de7` in place of
 `2995d29`. The section below is unchanged: no person has read any page.
 
+## Sixth read (D195): the eleven pages of the merged paper that had no read
+
+The eleventh integration merged D191's and D192's sentences into sections 4 and 5 and left the
+record of `7605de7` stale, since no read covered the merged pages (the eleventh-wave
+verifier's N1). This read is of the paper in the tree and not of a candidate: no candidate
+record was built, and `docs/PAPER-RC.*` still describe `7605de7`. Page numbers are those of
+the build at `2dfa23a`; its PDF's SHA-256 is in `docs/PAPER-READ-DEBT.md` and in the ledger.
+
+### What was read, and how
+
+1. The two corrections of "Found and corrected" below were made (content commit `961c764`),
+   the stamp retaken (`2dfa23a`) and the paper built (`make paper-source`).
+2. `make paper-read-debt MEASURE=1` compared each page's text digest with the ledger's reads.
+   Pages 1 to 8, 18, 20 to 23, 25 and 26 print, under the same page number, words D183, D184
+   or D193 read. Pages 9 to 17, 19 and 24 did not: 9 to 11 hold the merged sentences, 12 to 17
+   follow moved page breaks and hold the new Limitations item, 19 holds the deviations table,
+   and 24 the table of committed files, in which one digest moved, above the first references.
+3. Those eleven pages were drawn at 110 dpi (`make paper-read-debt DRAW=scratch/...`) and each
+   was looked at alone at full size and read as printed.
+4. The ledger's read block was printed by `scripts/paper_read_debt.py --read-block`, with the
+   digests of the measurement, and added with L32.
+
+What it was not: a person's read, a second reader, a read of the fifteen pages that were not
+drawn again, a candidate record, or a check of a number against its result file.
+
+### Found and corrected
+
+Before the read, from D193's list; nothing was corrected after it.
+
+| # | Page | Was | Now | Why |
+|---|---|---|---|---|
+| M4 | 16 | Limitations: no item for what sections 4 to 6 concede of three post hoc checks (L29) | an item, "Three post hoc checks are weaker than a pass may read", that repeats the three concessions and types no number | The section says every limitation is collected in it (the eleventh-wave verifier's N3). |
+| M5 | 19 | Table 11, last row: named neither the comparison of gold with unlabelled frames nor the simulated coverage of the jackknife intervals (L30) | names both | Both are post hoc additions reported in sections 5 and 6. |
+
+`tests/test_paper_eye_read_wording.py` holds each clause of M4 to the sentence of the section
+it points at and M5 to both names. No number, macro or generated file other than the build
+stamp changed. Both had been left to the author; the author can strike them.
+
+### The earlier lists, on the pages read
+
+Still there, by the reader: L18 (page 11), L5 and L13 (page 12), L14 (page 13), L24 (page 15),
+L31 (page 17, the conclusion on a page mostly empty), L9 (page 24). Page 19 now ends about two
+thirds down under Table 11 (as L6). Page 24's six reference notes name the pages that cite
+them, and the account's machine check says the same of all of them.
+
+### Found and left, new
+
+| # | Page | Where | What | Why left |
+|---|---|---|---|---|
+| L32 | 14, 15 | Limitations | The heading and its one opening line stand at the foot of page 14; the list they introduce begins on page 15. | A layout pass with its own read, as L6 and L31. |
+
+### What stays to retake
+
+`docs/PAPER-RC.*` and `docs/PAPER-READ-COVERAGE.*` are of `7605de7` and are the integration's
+to rebuild at its head (`make paper-rc READ=Dnnn`, then `make paper-read-coverage PDF=`). If
+no other edit under `paper/` is merged, every page of that build carries a digest some
+program's read recorded. If one is, `make paper-read-debt` (offline) says the account is of an
+earlier paper, and `make paper-source` with `make paper-read-debt MEASURE=1` names the pages
+to read again. The section below is unchanged: no person has read any page.
+
 ## A read by a person
 
 None is recorded. When an author reads the candidate:

@@ -1,0 +1,460 @@
+{
+  "candidate_record": {
+    "commit": "7605de7158890ede3d286e05a145c2706d453cbe",
+    "pages": 26,
+    "pdf_sha256": "b7d84100b16b113eb5c67648591ae3d34265fd68ddbec35b1ec89c82c003cb06"
+  },
+  "measured": {
+    "built_at": "2dfa23ad0fc1cc93f12f12cef5311613020f723d",
+    "machine_checks": {
+      "paired_test_and_confusion_tables": {
+        "comparisons": 78,
+        "comparisons_that_hold": 78
+      },
+      "reference_notes": {
+        "notes_that_name_the_pages_citing_them": 25,
+        "references": 25,
+        "references_whose_note_differs": []
+      }
+    },
+    "page_text_sha256": {
+      "1": "f26375462d46a8b009dbd3127e758ed0ba827d2641d64b8564077223125385bf",
+      "10": "907b07dd178bcc80320314c5dec000f02e89156283e39ed29a0d2a11f007accb",
+      "11": "9e72ce2e4691f3a475af0b03ff02af6b6eef6b4eca2f8ea4c8258e1b777ed5cf",
+      "12": "81d1ce906248ec3c8dff381681903e0364fe541d89e7a310911955a1dca4077d",
+      "13": "943001ac5b0b01dc984d6456135f3d7e646a4136a91058694e8f68e2cbea24a1",
+      "14": "bb82ee20679a2e0cc63ddb1cadd8a4e3bd537e179da85158a1b24dda180b390f",
+      "15": "f7b72b16a150e1bbe5dc57a7743ed7d486e18f39ae87483c6602d159a2dcbbb1",
+      "16": "9bb23d656528cd2b7ddedc7df4a211adf0961df4be956bc8a0d69be45890159c",
+      "17": "dcd23e0b73da3060c1cb5ee67e758d7b2d583fa2e95447e344df80517c8b91ed",
+      "18": "1eaa8fe85b38c60f841f7f44f29304b9d122c83acd76bb79e9d0f6751bfe6d2f",
+      "19": "3371f10c876d2877fd3a4df2bdd95321d49ab467200b6259785e1876d5793b11",
+      "2": "a197b1d5123070c23715f92b08da5701325c38f5cca079cf657737c7260fdd00",
+      "20": "c9d4afefab9ebe93b4f1ca551e62c5cf604228d6b81777ac2fe4a1e916cd5e0e",
+      "21": "25558f411b90a8e166b51d7e7f71d998375551e6c70acc768d52d0282d28028a",
+      "22": "58f0d1a777ba8236d00ba8ea9af6324b8a69234ea72ac048bd419e10a90872a2",
+      "23": "b303d2b93efbadf688c2451def0ba685a2aa40609a02840b7130933bdda0b4fa",
+      "24": "a373a8a8c5d37b75802a09d7128940074b1c5d00ebb634b9dc8ae324b7797c63",
+      "25": "7568c3730f53bb991f6009ee386008cb75009a4c72c53a93735401956ff15999",
+      "26": "12acabdd2217423452bca1bdbed78323ec918d09ab44bb7dd3df77ec5c0d2060",
+      "3": "cee6a5bfd1c7c82dfc25a782e180dad58a0c368fe18d1e64d8f6d2a6f6a013f4",
+      "4": "85df0ebbe066ba7f2c878a946e8544771c997f30e31db2f0e64c1e3fbaf42a7e",
+      "5": "94c7eccdb5cd9ac314179bcde8f3cd6cc18f5fe1bcc66b96323366d6d061cb68",
+      "6": "52acadda13f461ba46d7cc0f330041af59941ccd9571c960d95761d99bccd3df",
+      "7": "c3fc3ef834f60cf312a9903af08b70bea1fa1109f1ae1c36f59369211c0174dc",
+      "8": "4061b05c7a3f7594c71c06cf3bc97c81cd1eb541e0d461a98eb81941872c460c",
+      "9": "9dc5273848c2f6579be3c792fd51a932a22f81b236bcb0683f9a670a4bff49a4"
+    },
+    "pages": 26,
+    "paper_content_sha256": "89f36220cd895793eaabf15d91da56148490ad09755bbb07ba82b6a3e82ce173",
+    "pdf_sha256": "4dcc09621f9dda510145bed25cbcf5a79735527093576b153289f8243da5dba8",
+    "poppler": "pdftotext version 22.02.0",
+    "stamp_rev": "961c764c98f9"
+  },
+  "measurement_is": "of the paper in this tree",
+  "pages": [
+    {
+      "page": 1,
+      "read_at_reading_size_by": [
+        {
+          "build": "71bfbc1",
+          "entry": "D183",
+          "reader_kind": "program"
+        }
+      ],
+      "same_words_read_under_another_page_number": [],
+      "words": "the candidate record's page"
+    },
+    {
+      "page": 2,
+      "read_at_reading_size_by": [
+        {
+          "build": "71bfbc1",
+          "entry": "D183",
+          "reader_kind": "program"
+        }
+      ],
+      "same_words_read_under_another_page_number": [],
+      "words": "the candidate record's page"
+    },
+    {
+      "page": 3,
+      "read_at_reading_size_by": [
+        {
+          "build": "c7ef255",
+          "entry": "D184",
+          "reader_kind": "program"
+        }
+      ],
+      "same_words_read_under_another_page_number": [],
+      "words": "the candidate record's page"
+    },
+    {
+      "page": 4,
+      "read_at_reading_size_by": [
+        {
+          "build": "71bfbc1",
+          "entry": "D183",
+          "reader_kind": "program"
+        }
+      ],
+      "same_words_read_under_another_page_number": [],
+      "words": "the candidate record's page"
+    },
+    {
+      "page": 5,
+      "read_at_reading_size_by": [
+        {
+          "build": "71bfbc1",
+          "entry": "D183",
+          "reader_kind": "program"
+        }
+      ],
+      "same_words_read_under_another_page_number": [],
+      "words": "the candidate record's page"
+    },
+    {
+      "page": 6,
+      "read_at_reading_size_by": [
+        {
+          "build": "7605de7",
+          "entry": "D193",
+          "reader_kind": "program"
+        }
+      ],
+      "same_words_read_under_another_page_number": [],
+      "words": "the candidate record's page"
+    },
+    {
+      "page": 7,
+      "read_at_reading_size_by": [
+        {
+          "build": "7605de7",
+          "entry": "D193",
+          "reader_kind": "program"
+        }
+      ],
+      "same_words_read_under_another_page_number": [],
+      "words": "the candidate record's page"
+    },
+    {
+      "page": 8,
+      "read_at_reading_size_by": [
+        {
+          "build": "7605de7",
+          "entry": "D193",
+          "reader_kind": "program"
+        }
+      ],
+      "same_words_read_under_another_page_number": [],
+      "words": "the candidate record's page"
+    },
+    {
+      "page": 9,
+      "read_at_reading_size_by": [
+        {
+          "build": "2dfa23a",
+          "entry": "D195",
+          "reader_kind": "program"
+        }
+      ],
+      "same_words_read_under_another_page_number": [],
+      "words": "not the candidate record's page"
+    },
+    {
+      "page": 10,
+      "read_at_reading_size_by": [
+        {
+          "build": "2dfa23a",
+          "entry": "D195",
+          "reader_kind": "program"
+        }
+      ],
+      "same_words_read_under_another_page_number": [],
+      "words": "not the candidate record's page"
+    },
+    {
+      "page": 11,
+      "read_at_reading_size_by": [
+        {
+          "build": "2dfa23a",
+          "entry": "D195",
+          "reader_kind": "program"
+        }
+      ],
+      "same_words_read_under_another_page_number": [],
+      "words": "not the candidate record's page"
+    },
+    {
+      "page": 12,
+      "read_at_reading_size_by": [
+        {
+          "build": "2dfa23a",
+          "entry": "D195",
+          "reader_kind": "program"
+        }
+      ],
+      "same_words_read_under_another_page_number": [],
+      "words": "not the candidate record's page"
+    },
+    {
+      "page": 13,
+      "read_at_reading_size_by": [
+        {
+          "build": "2dfa23a",
+          "entry": "D195",
+          "reader_kind": "program"
+        }
+      ],
+      "same_words_read_under_another_page_number": [],
+      "words": "not the candidate record's page"
+    },
+    {
+      "page": 14,
+      "read_at_reading_size_by": [
+        {
+          "build": "2dfa23a",
+          "entry": "D195",
+          "reader_kind": "program"
+        }
+      ],
+      "same_words_read_under_another_page_number": [],
+      "words": "not the candidate record's page"
+    },
+    {
+      "page": 15,
+      "read_at_reading_size_by": [
+        {
+          "build": "2dfa23a",
+          "entry": "D195",
+          "reader_kind": "program"
+        }
+      ],
+      "same_words_read_under_another_page_number": [],
+      "words": "not the candidate record's page"
+    },
+    {
+      "page": 16,
+      "read_at_reading_size_by": [
+        {
+          "build": "2dfa23a",
+          "entry": "D195",
+          "reader_kind": "program"
+        }
+      ],
+      "same_words_read_under_another_page_number": [],
+      "words": "not the candidate record's page"
+    },
+    {
+      "page": 17,
+      "read_at_reading_size_by": [
+        {
+          "build": "2dfa23a",
+          "entry": "D195",
+          "reader_kind": "program"
+        }
+      ],
+      "same_words_read_under_another_page_number": [],
+      "words": "not the candidate record's page"
+    },
+    {
+      "page": 18,
+      "read_at_reading_size_by": [
+        {
+          "build": "7605de7",
+          "entry": "D193",
+          "reader_kind": "program"
+        }
+      ],
+      "same_words_read_under_another_page_number": [],
+      "words": "the candidate record's page"
+    },
+    {
+      "page": 19,
+      "read_at_reading_size_by": [
+        {
+          "build": "2dfa23a",
+          "entry": "D195",
+          "reader_kind": "program"
+        }
+      ],
+      "same_words_read_under_another_page_number": [],
+      "words": "not the candidate record's page"
+    },
+    {
+      "page": 20,
+      "read_at_reading_size_by": [
+        {
+          "build": "7605de7",
+          "entry": "D193",
+          "reader_kind": "program"
+        }
+      ],
+      "same_words_read_under_another_page_number": [
+        {
+          "as_page": 19,
+          "build": "71bfbc1",
+          "entry": "D183",
+          "reader_kind": "program"
+        }
+      ],
+      "words": "the candidate record's page"
+    },
+    {
+      "page": 21,
+      "read_at_reading_size_by": [
+        {
+          "build": "7605de7",
+          "entry": "D193",
+          "reader_kind": "program"
+        }
+      ],
+      "same_words_read_under_another_page_number": [
+        {
+          "as_page": 20,
+          "build": "71bfbc1",
+          "entry": "D183",
+          "reader_kind": "program"
+        }
+      ],
+      "words": "the candidate record's page"
+    },
+    {
+      "page": 22,
+      "read_at_reading_size_by": [
+        {
+          "build": "7605de7",
+          "entry": "D193",
+          "reader_kind": "program"
+        }
+      ],
+      "same_words_read_under_another_page_number": [],
+      "words": "the candidate record's page"
+    },
+    {
+      "page": 23,
+      "read_at_reading_size_by": [
+        {
+          "build": "7605de7",
+          "entry": "D193",
+          "reader_kind": "program"
+        }
+      ],
+      "same_words_read_under_another_page_number": [],
+      "words": "the candidate record's page"
+    },
+    {
+      "page": 24,
+      "read_at_reading_size_by": [
+        {
+          "build": "2dfa23a",
+          "entry": "D195",
+          "reader_kind": "program"
+        }
+      ],
+      "same_words_read_under_another_page_number": [],
+      "words": "not the candidate record's page"
+    },
+    {
+      "page": 25,
+      "read_at_reading_size_by": [
+        {
+          "build": "7605de7",
+          "entry": "D193",
+          "reader_kind": "program"
+        }
+      ],
+      "same_words_read_under_another_page_number": [],
+      "words": "the candidate record's page"
+    },
+    {
+      "page": 26,
+      "read_at_reading_size_by": [
+        {
+          "build": "7605de7",
+          "entry": "D193",
+          "reader_kind": "program"
+        }
+      ],
+      "same_words_read_under_another_page_number": [],
+      "words": "the candidate record's page"
+    }
+  ],
+  "schema": "vernier-paper-read-debt/1",
+  "summary": {
+    "attestations_by_a_person_in_the_ledger": 0,
+    "pages": 26,
+    "pages_no_person_has_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+    ],
+    "pages_no_program_has_read": [],
+    "pages_read_by_a_person": [],
+    "pages_read_by_a_program": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+    ],
+    "pages_whose_words_are_not_the_candidate_records": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      19,
+      24
+    ]
+  },
+  "what": "Which pages of the paper in the tree a program has read at reading size and which a person has not, by page text digest against docs/PAPER-READ-LEDGER.json. Not a candidate record and not a result."
+}

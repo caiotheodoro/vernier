@@ -790,6 +790,7 @@
     },
     {
       "a_program_can_decide_it": false,
+      "corrected_by": "D195",
       "decided_by": "author",
       "id": "L29",
       "needs": "the author: whether the Limitations should repeat them; each is stated where its result is",
@@ -798,6 +799,7 @@
     },
     {
       "a_program_can_decide_it": false,
+      "corrected_by": "D195",
       "decided_by": "author",
       "id": "L30",
       "needs": "the author: whether the row should list them",
@@ -824,6 +826,14 @@
       },
       "question": "pdf_measure",
       "what": "the conclusion stands alone on a page about one third full, and the paper is a page longer for it"
+    },
+    {
+      "a_program_can_decide_it": false,
+      "decided_by": "author",
+      "id": "L32",
+      "needs": "a person looking at the printed page; a layout pass with its own read, as L6",
+      "question": "appearance",
+      "what": "the Limitations heading and its one opening line stand at the foot of page 14, and the list they introduce begins on page 15"
     }
   ],
   "measured": {
@@ -2260,12 +2270,30 @@
         24
       ],
       "reader_kind": "program"
+    },
+    {
+      "build": "2dfa23a",
+      "entry": "D195",
+      "pages": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        19,
+        24
+      ],
+      "reader_kind": "program"
     }
   ],
   "schema": "vernier-paper-read-coverage/2",
   "summary": {
     "defects_a_program_can_decide": 21,
-    "defects_listed": 31,
+    "defects_listed": 32,
     "defects_that_need_a_person": [
       "L2",
       "L5",
@@ -2276,7 +2304,8 @@
       "L25",
       "L26",
       "L29",
-      "L30"
+      "L30",
+      "L32"
     ],
     "measurements_are_of_the_candidate_record": true,
     "pages": 26,
