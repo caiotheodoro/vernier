@@ -1,6 +1,6 @@
 """A green run at a branch head is not a green branch, and the tree has to say so.
 
-`scripts/ci_red_history.py`, `docs/DECISIONS.md` D186; the wave-10 verifier's item N3. The
+`scripts/ci_red_history.py`, `docs/DECISIONS.md` D189; the wave-10 verifier's item N3. The
 first tests hold the committed tree: the four red runs of the tenth integration and the
 gate-red commit `966395d` are visible in every place a reader meets the green one, in the exact
 words. The rest build the smallest ledger or repository that has a property and require the
