@@ -8,6 +8,13 @@ This is a dated observation of the commits listed. A commit made after it, inclu
 one that committed this file, has a run this file does not show. `docs/CI-COVERAGE.md` says
 what the observation is evidence for.
 
+**Read no branch below as a chain of green commits.** Of the 51 runs listed under the branches named, 30 did not conclude
+`success`; each branch's section says which. A green newest run is a statement about the one
+commit it ran on. A commit that was never the pushed head of a branch has no run, so no table
+here can show it green or red. `docs/CI-RED-HISTORY.md` keeps the runs that did not conclude
+`success` after a later record stops listing them, and the commits a decision entry says were
+made while a gate refused them.
+
 ## `hillclimb/w10-integrated-vernier`
 
 Runs of the workflow for this branch, in total: 5. Newest first, at most 10:
@@ -19,6 +26,8 @@ Runs of the workflow for this branch, in total: 5. Newest first, at most 10:
 | [47008478802](https://github.com/caiotheodoro/vernier/actions/runs/47008478802) | `push` | `a78e464f8bb8` | 1 | `completed` | `failure` | 0 | 2026-12-03T01:04:29Z |
 | [47001772776](https://github.com/caiotheodoro/vernier/actions/runs/47001772776) | `push` | `824d2fb8bea9` | 1 | `completed` | `failure` | 0 | 2026-12-03T00:15:35Z |
 | [46990470155](https://github.com/caiotheodoro/vernier/actions/runs/46990470155) | `push` | `f20452be94b7` | 1 | `completed` | `failure` | 0 | 2026-12-02T23:00:08Z |
+
+**Not a chain of green runs.** 4 of the 5 runs listed did not conclude `success`: 47010077933 on `724dab0db410` (`failure`), 47008478802 on `a78e464f8bb8` (`failure`), 47001772776 on `824d2fb8bea9` (`failure`), 46990470155 on `f20452be94b7` (`failure`). The newest run listed, 47015329533 on `8d1ca9e4bb13`, concluded `success`; that is a statement about `8d1ca9e4bb13` and not about the commits the other runs ran on.
 
 Per run, each job and the steps of it that did not succeed or were skipped:
 
@@ -104,6 +113,8 @@ Runs of the workflow for this branch, in total: 1. Newest first, at most 10:
 |---|---|---|---|---|---|---|---|
 | [46505198819](https://github.com/caiotheodoro/vernier/actions/runs/46505198819) | `push` | `31602859aa0e` | 1 | `completed` | `failure` | 0 | 2026-11-30T20:21:22Z |
 
+**Not a chain of green runs.** 1 of the 1 run listed did not conclude `success`: 46505198819 on `31602859aa0e` (`failure`). The newest run listed is among them.
+
 Per run, each job and the steps of it that did not succeed or were skipped:
 
 - run 46505198819, job `history`: `success`
@@ -171,6 +182,8 @@ Runs of the workflow for this branch, in total: 4. Newest first, at most 10:
 | [46551805728](https://github.com/caiotheodoro/vernier/actions/runs/46551805728) | `push` | `94d94a38ea51` | 1 | `completed` | `failure` | 0 | 2026-12-01T01:14:57Z |
 | [46548351427](https://github.com/caiotheodoro/vernier/actions/runs/46548351427) | `push` | `f23ae28ad81e` | 1 | `completed` | `failure` | 0 | 2026-12-01T00:49:28Z |
 | [46548165817](https://github.com/caiotheodoro/vernier/actions/runs/46548165817) | `push` | `4aec94cdef57` | 1 | `completed` | `failure` | 0 | 2026-12-01T00:48:06Z |
+
+**Not a chain of green runs.** 3 of the 4 runs listed did not conclude `success`: 46551805728 on `94d94a38ea51` (`failure`), 46548351427 on `f23ae28ad81e` (`failure`), 46548165817 on `4aec94cdef57` (`failure`). The newest run listed, 46551917799 on `e2ad2bdb0324`, concluded `success`; that is a statement about `e2ad2bdb0324` and not about the commits the other runs ran on.
 
 Per run, each job and the steps of it that did not succeed or were skipped:
 
@@ -246,6 +259,8 @@ Runs of the workflow for this branch, in total: 2. Newest first, at most 10:
 |---|---|---|---|---|---|---|---|
 | [46579251759](https://github.com/caiotheodoro/vernier/actions/runs/46579251759) | `push` | `a6693f4818f8` | 1 | `completed` | `success` | 0 | 2026-12-01T04:55:43Z |
 | [46574848544](https://github.com/caiotheodoro/vernier/actions/runs/46574848544) | `push` | `893f574c0bf0` | 1 | `completed` | `failure` | 0 | 2026-12-01T04:18:59Z |
+
+**Not a chain of green runs.** 1 of the 2 runs listed did not conclude `success`: 46574848544 on `893f574c0bf0` (`failure`). The newest run listed, 46579251759 on `a6693f4818f8`, concluded `success`; that is a statement about `a6693f4818f8` and not about the commits the other runs ran on.
 
 Per run, each job and the steps of it that did not succeed or were skipped:
 
@@ -323,6 +338,8 @@ Runs of the workflow for this branch, in total: 9. Newest first, at most 10:
 | [46601886945](https://github.com/caiotheodoro/vernier/actions/runs/46601886945) | `push` | `41240cc2fb99` | 1 | `completed` | `failure` | 0 | 2026-12-01T07:51:54Z |
 | [46600131084](https://github.com/caiotheodoro/vernier/actions/runs/46600131084) | `push` | `e674b83306f4` | 1 | `completed` | `failure` | 0 | 2026-12-01T07:39:21Z |
 | [46598972347](https://github.com/caiotheodoro/vernier/actions/runs/46598972347) | `push` | `19ee2081624e` | 1 | `completed` | `failure` | 0 | 2026-12-01T07:30:53Z |
+
+**Not a chain of green runs.** 7 of the 9 runs listed did not conclude `success`: 46611425464 on `baf0258841be` (`failure`), 46609274616 on `e750efb67683` (`failure`), 46602143342 on `26b95d28bb93` (`failure`), 46601927069 on `af09baa4ce43` (`failure`), 46601886945 on `41240cc2fb99` (`failure`), 46600131084 on `e674b83306f4` (`failure`), 46598972347 on `19ee2081624e` (`failure`). The newest run listed, 46611510692 on `fdcdbc8366c0`, concluded `success`; that is a statement about `fdcdbc8366c0` and not about the commits the other runs ran on.
 
 Per run, each job and the steps of it that did not succeed or were skipped:
 
@@ -420,6 +437,8 @@ Runs of the workflow for this branch, in total: 2. Newest first, at most 10:
 | [46649749234](https://github.com/caiotheodoro/vernier/actions/runs/46649749234) | `push` | `c96135c127d0` | 1 | `completed` | `failure` | 0 | 2026-12-01T12:48:03Z |
 | [46649468973](https://github.com/caiotheodoro/vernier/actions/runs/46649468973) | `push` | `c4d9dd7c5f66` | 1 | `completed` | `failure` | 0 | 2026-12-01T12:46:24Z |
 
+**Not a chain of green runs.** 2 of the 2 runs listed did not conclude `success`: 46649749234 on `c96135c127d0` (`failure`), 46649468973 on `c4d9dd7c5f66` (`failure`). The newest run listed is among them.
+
 Per run, each job and the steps of it that did not succeed or were skipped:
 
 - run 46649749234, job `history`: `success`
@@ -496,6 +515,8 @@ Runs of the workflow for this branch, in total: 4. Newest first, at most 10:
 | [46823498277](https://github.com/caiotheodoro/vernier/actions/runs/46823498277) | `push` | `6ca4220a393e` | 1 | `completed` | `failure` | 0 | 2026-12-02T06:17:32Z |
 | [46823393021](https://github.com/caiotheodoro/vernier/actions/runs/46823393021) | `push` | `0894b31f704a` | 1 | `completed` | `failure` | 0 | 2026-12-02T06:16:42Z |
 | [46822923123](https://github.com/caiotheodoro/vernier/actions/runs/46822923123) | `push` | `dbeb7979babb` | 1 | `completed` | `failure` | 0 | 2026-12-02T06:13:07Z |
+
+**Not a chain of green runs.** 3 of the 4 runs listed did not conclude `success`: 46823498277 on `6ca4220a393e` (`failure`), 46823393021 on `0894b31f704a` (`failure`), 46822923123 on `dbeb7979babb` (`failure`). The newest run listed, 46823591312 on `72dfe94372da`, concluded `success`; that is a statement about `72dfe94372da` and not about the commits the other runs ran on.
 
 Per run, each job and the steps of it that did not succeed or were skipped:
 
@@ -578,6 +599,8 @@ Runs of the workflow for this branch, in total: 2. Newest first, at most 10:
 | [46810898182](https://github.com/caiotheodoro/vernier/actions/runs/46810898182) | `push` | `423ed084817d` | 1 | `completed` | `success` | 0 | 2026-12-02T04:35:00Z |
 | [46807497136](https://github.com/caiotheodoro/vernier/actions/runs/46807497136) | `push` | `fa385ad7c64f` | 1 | `completed` | `success` | 0 | 2026-12-02T04:06:55Z |
 
+All 2 runs listed concluded `success`.
+
 Per run, each job and the steps of it that did not succeed or were skipped:
 
 - run 46810898182, job `history`: `success`
@@ -654,6 +677,8 @@ Runs of the workflow for this branch, in total: 4. Newest first, at most 10:
 | [46865104738](https://github.com/caiotheodoro/vernier/actions/runs/46865104738) | `push` | `4f5f0e99fa1f` | 1 | `completed` | `success` | 0 | 2026-12-02T10:49:47Z |
 | [46864946636](https://github.com/caiotheodoro/vernier/actions/runs/46864946636) | `push` | `a2c72873e358` | 1 | `completed` | `failure` | 0 | 2026-12-02T10:48:51Z |
 | [46864796310](https://github.com/caiotheodoro/vernier/actions/runs/46864796310) | `push` | `f1f9109c48bb` | 1 | `completed` | `failure` | 0 | 2026-12-02T10:47:56Z |
+
+**Not a chain of green runs.** 2 of the 4 runs listed did not conclude `success`: 46864946636 on `a2c72873e358` (`failure`), 46864796310 on `f1f9109c48bb` (`failure`). The newest run listed, 46870554235 on `7a4da8d5ff00`, concluded `success`; that is a statement about `7a4da8d5ff00` and not about the commits the other runs ran on.
 
 Per run, each job and the steps of it that did not succeed or were skipped:
 
@@ -742,6 +767,8 @@ Runs of the workflow for this branch, in total: 8. Newest first, at most 10:
 | [46914800576](https://github.com/caiotheodoro/vernier/actions/runs/46914800576) | `push` | `995a911bfddb` | 1 | `completed` | `failure` | 0 | 2026-12-02T15:27:27Z |
 | [46913614469](https://github.com/caiotheodoro/vernier/actions/runs/46913614469) | `push` | `b1ad5f2f7b4e` | 1 | `completed` | `failure` | 0 | 2026-12-02T15:21:40Z |
 | [46913428645](https://github.com/caiotheodoro/vernier/actions/runs/46913428645) | `push` | `36ccab7d0a91` | 1 | `completed` | `failure` | 0 | 2026-12-02T15:20:45Z |
+
+**Not a chain of green runs.** 6 of the 8 runs listed did not conclude `success`: 46926212125 on `fa268b7e3f00` (`failure`), 46926034594 on `92414c3e5389` (`failure`), 46924827972 on `2d2a3a206115` (`failure`), 46914800576 on `995a911bfddb` (`failure`), 46913614469 on `b1ad5f2f7b4e` (`failure`), 46913428645 on `36ccab7d0a91` (`failure`). The newest run listed, 46941354201 on `d649a6cbc911`, concluded `success`; that is a statement about `d649a6cbc911` and not about the commits the other runs ran on.
 
 Per run, each job and the steps of it that did not succeed or were skipped:
 
@@ -844,6 +871,8 @@ Runs of the workflow for this branch, in total: 39. Newest first, at most 10:
 | [33986709173](https://github.com/caiotheodoro/vernier/actions/runs/33986709173) | `push` | `cf4e85c3871b` | 1 | `completed` | `success` | 0 | 2026-09-05T19:18:22Z |
 | [33984751903](https://github.com/caiotheodoro/vernier/actions/runs/33984751903) | `push` | `6647248a12a1` | 1 | `completed` | `success` | 0 | 2026-09-05T18:39:42Z |
 | [33954679414](https://github.com/caiotheodoro/vernier/actions/runs/33954679414) | `push` | `b7f28671cde2` | 1 | `completed` | `success` | 0 | 2026-09-05T08:13:34Z |
+
+**Not a chain of green runs.** 1 of the 10 runs listed did not conclude `success`: 45260209614 on `6b69dc1f8d97` (`failure`). The newest run listed, 45262841663 on `2ae67d2995b4`, concluded `success`; that is a statement about `2ae67d2995b4` and not about the commits the other runs ran on. 29 of this branch's 39 runs are not listed, and nothing here says how they concluded.
 
 Per run, each job and the steps of it that did not succeed or were skipped:
 

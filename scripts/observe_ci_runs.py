@@ -45,6 +45,11 @@ marked, and `scripts/ci_record_close.py` refuses a record that holds one.
 A run is recorded for the commit it ran on. Committing this record makes a new commit, whose
 own run is by construction not in the record: the snapshot says which commits it saw.
 
+A run table whose first row is green was being read as a green branch. The rendering says, above
+every branch and under each table, how many of the runs listed did not conclude `success` and
+which, in words made from the rows (`green_chain_lead`, `green_chain_lines`); the durable list is
+`scripts/ci_red_history.py`'s.
+
 Read-only: anonymous GETs to api.github.com (a token in `GITHUB_TOKEN`, if set, is sent only to
 raise the rate limit and is never written). Nothing is triggered, rerun or cancelled.
 """
@@ -521,6 +526,61 @@ def _cell(value: object) -> str:
     return "—" if value is None else f"`{value}`"
 
 
+RED_HISTORY_PAGE = "docs/CI-RED-HISTORY.md"
+NOT_A_GREEN_CHAIN = "**Not a chain of green runs.**"
+READ_NO_BRANCH_AS_GREEN = "**Read no branch below as a chain of green commits.**"
+
+
+def not_success(runs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The runs that did not conclude `success`: failed, cancelled, or not finished when read."""
+    return [run for run in runs if run.get("conclusion") != "success"]
+
+
+def run_phrase(run: dict[str, Any]) -> str:
+    """One run as prose: its id, the commit it ran on, and how it stood."""
+    how = _cell(run.get("conclusion")) if run.get("conclusion") else f"not finished, {_cell(run.get('status'))}"
+    return f"{run['id']} on `{str(run['head_sha'])[:12]}` ({how})"
+
+
+def green_chain_lines(record: dict[str, Any]) -> list[str]:
+    """What the run table of one branch says, and does not say, about the commits pushed to it.
+
+    A table whose first row is green was being read as a green branch. The sentence is made
+    from the rows and from nothing else, so it cannot be softer than they are.
+    """
+    runs = record["runs"]
+    red = not_success(runs)
+    plural = "" if len(runs) == 1 else "s"
+    newest = runs[0]
+    if red:
+        text = f"{NOT_A_GREEN_CHAIN} {len(red)} of the {len(runs)} run{plural} listed did not conclude `success`: " + ", ".join(run_phrase(r) for r in red) + "."
+        if newest.get("conclusion") == "success":
+            sha = str(newest["head_sha"])[:12]
+            text += f" The newest run listed, {newest['id']} on `{sha}`, concluded `success`; that is a statement about `{sha}` and not about the commits the other runs ran on."
+        else:
+            text += " The newest run listed is among them."
+    else:
+        text = f"All {len(runs)} run{plural} listed concluded `success`."
+    total = record.get("total_runs")
+    if isinstance(total, int) and total > len(runs):
+        text += f" {total - len(runs)} of this branch's {total} runs are not listed, and nothing here says how they concluded."
+    return [text, ""]
+
+
+def green_chain_lead(snapshot: dict[str, Any]) -> list[str]:
+    """The sentence above every branch: how many of the runs listed were not green."""
+    listed = [run for record in snapshot["branches"].values() for run in record.get("runs") or []]
+    return [
+        f"{READ_NO_BRANCH_AS_GREEN} Of the {len(listed)} runs listed under the branches named, {len(not_success(listed))} did not conclude",
+        "`success`; each branch's section says which. A green newest run is a statement about the one",
+        "commit it ran on. A commit that was never the pushed head of a branch has no run, so no table",
+        f"here can show it green or red. `{RED_HISTORY_PAGE}` keeps the runs that did not conclude",
+        "`success` after a later record stops listing them, and the commits a decision entry says were",
+        "made while a gate refused them.",
+        "",
+    ]
+
+
 def render(snapshot: dict[str, Any]) -> str:
     lines = [
         "# CI runs observed on GitHub",
@@ -534,6 +594,7 @@ def render(snapshot: dict[str, Any]) -> str:
         "one that committed this file, has a run this file does not show. `docs/CI-COVERAGE.md` says",
         "what the observation is evidence for.",
         "",
+        *green_chain_lead(snapshot),
     ]
     for branch, record in snapshot["branches"].items():
         lines += [f"## `{branch}`", ""]
@@ -555,6 +616,7 @@ def render(snapshot: dict[str, Any]) -> str:
                 f"{run['attempt']} | {_cell(run['status'])} | {_cell(run['conclusion'])} | {run['pull_requests']} | {run['created_at']} |"
             )
         lines.append("")
+        lines += green_chain_lines(record)
         lines += ["Per run, each job and the steps of it that did not succeed or were skipped:", ""]
         for run in record["runs"]:
             for job in run["jobs"] or []:

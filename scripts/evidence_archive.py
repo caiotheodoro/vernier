@@ -231,6 +231,16 @@ _CITATION = re.compile(re.escape(OBJECTS) + r"/([0-9A-Za-z._-]+)")
 _TEXT_SUFFIXES = (".md", ".txt", ".cff", ".tex", ".py", ".json", ".yml", ".toml")
 
 
+NOT_A_GREEN_HISTORY = "**A closed wave is a complete record, not a chain of green commits.**"
+RED_ON_BRANCH_NOTE = (
+    "Listed per wave: the observed runs on the wave's own branch, on a commit other than the one its",
+    "reports are about, that finished with a conclusion other than `success`. They ran on heads pushed",
+    "to the branch before the one reported on. A run is observed only when a report names it, so \"no",
+    "such run is observed\" says what the reports named and not what GitHub ran; `docs/CI-RED-HISTORY.md`",
+    "keeps the red runs the run record listed.",
+)
+
+
 def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -875,6 +885,14 @@ def wave_closure(root: Path, manifest: dict[str, Any]) -> list[dict[str, Any]]:
                 "roles": sorted({str(e.get("role")) for e in entries}),
                 "runs_named": len(named),
                 "runs_lacking": lacking,
+                "red_runs_on_branch": [
+                    {"id": r, "head_sha": str(body["run"].get("head_sha")), "conclusion": body["run"].get("conclusion")}
+                    for r, (_, body) in sorted(observations.items())
+                    if body["run"].get("head_branch") in branches
+                    and body["run"].get("head_sha") not in commits
+                    and body["run"].get("status") == "completed"
+                    and body["run"].get("conclusion") != "success"
+                ],
                 "runs_on_commit": [{"id": r, "status": observations[r][1]["run"].get("status"), "conclusion": observations[r][1]["run"].get("conclusion")} for r in on_commit],
                 "open": reasons,
                 "state": CLOSED if not reasons else "open: " + "; ".join(reasons),
@@ -1178,6 +1196,11 @@ def render(root: Path, manifest: dict[str, Any]) -> str:
             f"| {closure['wave']} | {', '.join(f'`{c[:12]}`' for c in closure['commits'])} | {', '.join(r.replace('-', ' ') for r in closure['roles'])} "
             f"| {closure['runs_named']} / {closure['runs_named'] - len(closure['runs_lacking'])} | {_runs_phrase(closure['runs_on_commit'])} | {closure['state']} |"
         )
+    lines += ["", NOT_A_GREEN_HISTORY, *RED_ON_BRANCH_NOTE, ""]
+    for closure in wave_closure(root, manifest):
+        red = closure["red_runs_on_branch"]
+        runs = ", ".join(f"{r['id']} on `{r['head_sha'][:12]}` (`{r['conclusion']}`)" for r in red)
+        lines.append(f"- wave {closure['wave']}: {len(red)} such run(s) observed: {runs}." if red else f"- wave {closure['wave']}: no such run is observed.")
     named_by: dict[str, list[str]] = {}
     lines += ["", "## What each report is, and the runs it names", ""]
     for entry in reports:
