@@ -950,7 +950,7 @@ def _commits_sent(plan: dict[str, Any]) -> list[dict[str, Any]]:
 def hub_continuity_errors(reference: dict[str, Any], fresh: dict[str, Any], what: str) -> list[str]:
     """Is the upload about to send what `reference` lists, to the Hub `reference` observed?
 
-    An upload observes the Hub again and plans against what it then sees. Until D202 nothing
+    An upload observes the Hub again and plans against what it then sees. Until D208 nothing
     compared that with the plan the owner had read: a head that moved after the plan was taken
     was planned around, and commits nobody had seen listed were sent, on top of a state the
     rollback snapshot does not hold. `reference` is the plan that was read (the package's, or
@@ -1502,7 +1502,7 @@ def main(argv: list[str] | None = None) -> int:
     plan = build_plan(trees)
     left: dict[str, int] = {}
     if args.upload:
-        # D202: send what the plan that was read lists, to the Hub it observed, or nothing.
+        # D208: send what the plan that was read lists, to the Hub it observed, or nothing.
         reference, what = (packaged, "the package's plan") if args.from_package else (previous, "the committed plan")
         moved = hub_continuity_errors(reference, plan, what) if reference is not None else []
         if moved:

@@ -6334,7 +6334,7 @@ Written on `hillclimb/w12/vernier-paper-limitations-deviation-disclosure`, cut f
 
 ---
 
-## D202 — The upload command sends what the plan that was read lists, or nothing: a Hub head that moved after the plan was taken was planned around; each place the upload can stop is derived from the plan with its undo; a snapshot of another Hub state is not replaced (2026-12-03 UTC)
+## D208 — The upload command sends what the plan that was read lists, or nothing: a Hub head that moved after the plan was taken was planned around; each place the upload can stop is derived from the plan with its undo; a snapshot of another Hub state is not replaced (2026-12-03 UTC)
 
 **What was wrong.** D196's runbook says the upload names the revision the plan observed as each commit's parent, so that the Hub refuses a commit to a repository that moved. The function `upload` does that with the plan it is given. The command does not give it the plan the owner read: `scripts/hf_publish.py --upload` observes the Hub again, builds a new plan from what it sees, and uploads that one. A head that had moved between the committed plan and the upload was therefore planned around. The command would have sent commits that no sheet, dry run or package plan had listed, on top of a Hub state the rollback snapshot does not hold, and the Hub would have accepted them, because their parent was the head just observed. D196's test of a moved parent called `upload` with the old plan and did not go through the command. Found by reading `main`; nothing was uploaded, so nothing was sent this way.
 

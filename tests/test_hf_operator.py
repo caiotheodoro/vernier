@@ -559,7 +559,7 @@ def test_only_the_publish_and_the_rollback_can_write_to_the_hub() -> None:
         assert source.count("HfApi(token=token)") == 1 and source.index(guard) < source.index("HfApi(token=token)")
 
 
-# --- D202: the upload sends what the plan that was read lists, or nothing ---------------------
+# --- D208: the upload sends what the plan that was read lists, or nothing ---------------------
 
 
 def test_a_fresh_plan_that_differs_from_the_one_read_in_a_head_a_listing_the_bytes_or_the_commits_is_named(
@@ -632,7 +632,7 @@ def _upload_command(
 def test_the_upload_command_sends_nothing_when_a_head_moved_after_the_plan_was_taken(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    """Before D202 the command planned around the moved head and sent commits nobody had read."""
+    """Before D208 the command planned around the moved head and sent commits nobody had read."""
     plan, trees = _world(tmp_path)
     hub = _FakeHub()
     package, written, tokens = _upload_command(monkeypatch, tmp_path, plan, trees, hub)
@@ -675,7 +675,7 @@ def test_the_comparison_comes_before_the_client_in_the_upload_command() -> None:
     assert '(packaged, "the package\'s plan") if args.from_package else (previous, "the committed plan")' in main
 
 
-# --- D202: where an upload can stop ----------------------------------------------------------
+# --- D208: where an upload can stop ----------------------------------------------------------
 
 
 def test_two_listings_that_both_lack_a_digest_are_not_one_file() -> None:
@@ -798,7 +798,7 @@ def test_the_committed_plans_rehearsal_holds_and_its_sheet_carries_the_stops_and
         assert quoted in printed and quoted.split(":")[0].strip("; ") in "\n".join(boxes), quoted
 
 
-# --- D202: a snapshot of another Hub state is not replaced ------------------------------------
+# --- D208: a snapshot of another Hub state is not replaced ------------------------------------
 
 
 def test_a_snapshot_of_other_revisions_is_not_replaced_and_nothing_is_fetched(

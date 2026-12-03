@@ -372,7 +372,7 @@ hf-rollback-verify:  ## Offline (D196): .hub-rollback/ holds exactly the bytes i
 hf-rollback-dry-run:  ## Offline, no credential (D196): the commits that would undo a publish of the committed plan from .hub-rollback/, run where no connection can be opened. Sends nothing. The rollback itself has no make target: docs/HF-PUBLISH-RUNBOOK.md.
 	python3 scripts/hf_operator.py --dry-run-rollback .hub-rollback
 
-hf-failure-rehearsal:  ## Offline, no credential, needs neither the package nor the snapshot (D202): each place the upload of the committed plan can stop, the commits that would undo it from there, and whether a repeat is refused. Sends nothing; exit 1 when an undo is not the accepted commits inverted.
+hf-failure-rehearsal:  ## Offline, no credential, needs neither the package nor the snapshot (D208): each place the upload of the committed plan can stop, the commits that would undo it from there, and whether a repeat is refused. Sends nothing; exit 1 when an undo is not the accepted commits inverted.
 	python3 scripts/hf_operator.py --rehearse-failures
 
 check-hf-publish:  ## Offline (D115, D124): the plan's .md is the rendering of its .json and its staged files are still this tree's (D125); the staged dataset, model and Space data carry the D097 retraction and consistent metadata; every dataset config is loadable as declared and matches the committed load record.

@@ -28,13 +28,13 @@ takes the Hub to be what the plan would leave and computes the commits that rest
 snapshot; they must be the plan's commits inverted. A real rollback observes the Hub instead.
 It refuses to restore a manipulation ECE (D097 retracted it) unless told to in so many words.
 
-`--rehearse-failures` (D202) needs neither the package nor the snapshot. The upload's commits
+`--rehearse-failures` (D208) needs neither the package nor the snapshot. The upload's commits
 are not one transaction, so it can stop after any of them. For each such stop the rehearsal
 derives, from the committed plan's listings alone, what the Hub would then serve, the commits
 that would put it back, and whether a repeat of the upload would be let through. It checks
 that the undo is exactly the accepted commits inverted and that a repeat is refused.
 
-`--snapshot` does not replace a snapshot of other revisions (D202): after an upload that
+`--snapshot` does not replace a snapshot of other revisions (D208): after an upload that
 stopped part way the old snapshot is the only local copy of what the Hub served before it.
 
 Nothing here runs in `make validate` or in CI. Without `--rollback` nothing is written to the
@@ -479,7 +479,7 @@ def rollback(
     return report, errors
 
 
-# --- a snapshot is not replaced by one of another Hub state (D202) --------------------------
+# --- a snapshot is not replaced by one of another Hub state (D208) --------------------------
 
 
 def snapshot_overwrite_errors(plan: dict[str, Any], out: Path) -> list[str]:
@@ -505,7 +505,7 @@ def snapshot_overwrite_errors(plan: dict[str, Any], out: Path) -> list[str]:
     return []
 
 
-# --- where an upload can stop, and what each stop leaves (D202) -----------------------------
+# --- where an upload can stop, and what each stop leaves (D208) -----------------------------
 
 CREATED = "<the commit step 4 created>"
 
