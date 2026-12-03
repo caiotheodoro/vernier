@@ -217,6 +217,7 @@ def test_a_migration_stopped_half_way_is_refused_for_exactly_what_is_not_yet_dec
         if not needs:
             assert halfway == "has none", option
             continue
+        assert isinstance(halfway, dict), f"{option} needs declarations and the record has no half-way run of it"
         assert halfway["declarations_written"] + halfway["declarations_withheld"] == needs, option
         assert halfway["declarations_written"] - halfway["declarations_withheld"] in (0, 1), option
         assert halfway["gate"]["findings"] == halfway["declarations_withheld"], option
