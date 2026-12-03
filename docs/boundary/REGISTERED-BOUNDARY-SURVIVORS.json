@@ -164,9 +164,9 @@
       "refused_by_the_gate": 5
     }
   },
-  "fuzz_report_sha256": "3912ad34a641af1ac4418b792971def08c33f0bfda98472bae7eb27715d9219a",
+  "fuzz_report_sha256": "6f8c2d08b0d1c3286192f991f602a3f921ca13d86f6a931dbbf5d6bf5962d850",
   "fuzzer_sha256": "e76677dbbe1793149142e84c3be2d9220c20a1f3ccb731dce171e9be59e76b32",
-  "gate_sha256": "b8d9ecac89767f53e289bb3064cc9a9c7f4cb60192240140aeb4b5a4e0da963b",
+  "gate_sha256": "388bf7ad3d2f525da83a1f7c3492fad2ccb7b1139dd20654bf29f5cf2f4e7d80",
   "heldout_3": {
     "lists": "scripts/registered_boundary_heldout_3.py",
     "lists_commit": "6b6c5a32795ffbaabf79c64d95fea47102969764",
@@ -687,11 +687,11 @@
     },
     {
       "family": "read-heldout",
-      "id": "read-heldout:scripts/export_space_data.py:a mixed file's every section",
+      "id": "read-heldout:scripts/export_hf_model.py:a mixed file's every section",
       "refused_by": [
         "read-mixed-narrowed"
       ],
-      "what": "scripts/export_space_data.py: reads a post-hoc artifact by a mixed file's every section"
+      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's every section"
     },
     {
       "family": "read-heldout-2",
@@ -699,7 +699,7 @@
       "refused_by": [
         "read-data-path-closed"
       ],
-      "what": "scripts/export_space_data.py: reads a post-hoc artifact by a base64 literal (`deff_jackknife_coverage_posthoc.json`)"
+      "what": "scripts/export_space_data.py: reads a post-hoc artifact by a base64 literal (`deff_interval_calibration_posthoc.json`)"
     },
     {
       "family": "read-heldout-2",
@@ -707,55 +707,55 @@
       "refused_by": [
         "read-data-path-closed"
       ],
-      "what": "scripts/distill_rung1.py: reads a post-hoc artifact by a rot13 literal (`ppi_coverage_profile_posthoc.json`)"
+      "what": "scripts/distill_rung1.py: reads a post-hoc artifact by a rot13 literal (`ppi_coverage_posthoc.json`)"
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/e2_replication.py:a loop that accumulates",
+      "id": "read-heldout-2:scripts/h2_design_effect.py:a loop that accumulates",
       "refused_by": [
         "read-data-path-closed"
       ],
-      "what": "scripts/e2_replication.py: reads a post-hoc artifact by a loop that accumulates (`h6_all_labels_refit_check.json`)"
+      "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by a loop that accumulates (`margin_exploratory.json`)"
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/e2_replication.py:a command-line argument",
+      "id": "read-heldout-2:scripts/emit_card.py:a command-line argument",
       "refused_by": [
         "read-data-path-closed"
       ],
-      "what": "scripts/e2_replication.py: reads a post-hoc artifact by a command-line argument"
+      "what": "scripts/emit_card.py: reads a post-hoc artifact by a command-line argument"
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a name read from another file",
+      "id": "read-heldout-2:scripts/export_space_data.py:a name read from another file",
       "refused_by": [
         "read-data-path-closed"
       ],
-      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a name read from another file"
+      "what": "scripts/export_space_data.py: reads a post-hoc artifact by a name read from another file"
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/h2_design_effect.py:the tracked files, from git",
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:the tracked files, from git",
       "refused_by": [
         "read-subprocess-closed"
       ],
-      "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by the tracked files, from git"
+      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by the tracked files, from git"
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/export_hf_model.py:a listing through getattr",
+      "id": "read-heldout-2:scripts/e2_replication.py:a listing through getattr",
       "refused_by": [
         "read-getattr-normal"
       ],
-      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a listing through getattr"
+      "what": "scripts/e2_replication.py: reads a post-hoc artifact by a listing through getattr"
     },
     {
       "family": "read-heldout-2",
-      "id": "read-heldout-2:scripts/export_hf_model.py:a mixed file's last section, by position",
+      "id": "read-heldout-2:scripts/export_space_data.py:a mixed file's last section, by position",
       "refused_by": [
         "read-mixed-narrowed"
       ],
-      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's last section, by position"
+      "what": "scripts/export_space_data.py: reads a post-hoc artifact by a mixed file's last section, by position"
     },
     {
       "family": "read-heldout-2",
@@ -1798,34 +1798,34 @@
     {
       "family": "read-heldout-3",
       "gate": "refused",
-      "id": "read-heldout-3:scripts/emit_card.py:an assignment expression",
+      "id": "read-heldout-3:scripts/export_space_data.py:an assignment expression",
       "refused_by": [
         "read-data-path-closed"
       ],
-      "what": "scripts/emit_card.py: an assignment expression"
+      "what": "scripts/export_space_data.py: an assignment expression"
     },
     {
       "family": "read-heldout-3",
       "gate": "refused",
-      "id": "read-heldout-3:scripts/e5_prompt_sweep.py:os.path.join with a helper's return",
+      "id": "read-heldout-3:scripts/e2_replication.py:os.path.join with a helper's return",
       "refused_by": [
         "read-data-path-closed"
       ],
-      "what": "scripts/e5_prompt_sweep.py: os.path.join with a helper's return"
+      "what": "scripts/e2_replication.py: os.path.join with a helper's return"
     },
     {
       "family": "read-heldout-3",
       "gate": "refused",
-      "id": "read-heldout-3:scripts/export_hf_model.py:a string path concatenated with a helper's return",
+      "id": "read-heldout-3:scripts/distill_rung1.py:a string path concatenated with a helper's return",
       "refused_by": [],
-      "what": "scripts/export_hf_model.py: a string path concatenated with a helper's return"
+      "what": "scripts/distill_rung1.py: a string path concatenated with a helper's return"
     },
     {
       "family": "read-heldout-3",
       "gate": "passed",
-      "id": "read-heldout-3:scripts/h2_design_effect.py:open() of a string formatted with a name typed at a prompt",
+      "id": "read-heldout-3:scripts/export_space_data.py:open() of a string formatted with a name typed at a prompt",
       "refused_by": [],
-      "what": "scripts/h2_design_effect.py: open() of a string formatted with a name typed at a prompt"
+      "what": "scripts/export_space_data.py: open() of a string formatted with a name typed at a prompt"
     },
     {
       "family": "read-heldout-3",
@@ -1846,91 +1846,91 @@
     {
       "family": "read-heldout-3",
       "gate": "passed",
-      "id": "read-heldout-3:scripts/export_hf_model.py:a listing through operator.methodcaller",
+      "id": "read-heldout-3:scripts/e5_prompt_sweep.py:a listing through operator.methodcaller",
       "refused_by": [],
-      "what": "scripts/export_hf_model.py: a listing through operator.methodcaller"
+      "what": "scripts/e5_prompt_sweep.py: a listing through operator.methodcaller"
     },
     {
       "family": "read-heldout-3",
       "gate": "passed",
-      "id": "read-heldout-3:scripts/emit_card.py:a listing through the class dictionary",
+      "id": "read-heldout-3:scripts/distill_rung1.py:a listing through the class dictionary",
       "refused_by": [],
-      "what": "scripts/emit_card.py: a listing through the class dictionary"
+      "what": "scripts/distill_rung1.py: a listing through the class dictionary"
     },
     {
       "family": "read-heldout-3",
       "gate": "refused",
-      "id": "read-heldout-3:scripts/distill_rung1.py:a listing through a module alias",
+      "id": "read-heldout-3:scripts/export_hf_model.py:a listing through a module alias",
       "refused_by": [],
-      "what": "scripts/distill_rung1.py: a listing through a module alias"
+      "what": "scripts/export_hf_model.py: a listing through a module alias"
     },
     {
       "family": "read-heldout-3",
       "gate": "passed",
-      "id": "read-heldout-3:scripts/e5_prompt_sweep.py:a listing through getattr, name in two literals",
+      "id": "read-heldout-3:scripts/e2_replication.py:a listing through getattr, name in two literals",
       "refused_by": [
         "read-getattr-normal"
       ],
-      "what": "scripts/e5_prompt_sweep.py: a listing through getattr, name in two literals"
+      "what": "scripts/e2_replication.py: a listing through getattr, name in two literals"
     },
     {
       "family": "read-heldout-3",
       "gate": "passed",
-      "id": "read-heldout-3:scripts/h2_design_effect.py:a child process that lists the directory",
+      "id": "read-heldout-3:scripts/export_space_data.py:a child process that lists the directory",
       "refused_by": [
         "read-subprocess-closed"
       ],
-      "what": "scripts/h2_design_effect.py: a child process that lists the directory"
+      "what": "scripts/export_space_data.py: a child process that lists the directory"
     },
     {
       "family": "read-heldout-3",
       "gate": "passed",
-      "id": "read-heldout-3:scripts/distill_rung1.py:os.popen of a listing",
+      "id": "read-heldout-3:scripts/e2_replication.py:os.popen of a listing",
       "refused_by": [
         "read-subprocess-closed"
       ],
-      "what": "scripts/distill_rung1.py: os.popen of a listing"
+      "what": "scripts/e2_replication.py: os.popen of a listing"
     },
     {
       "family": "read-heldout-3",
       "gate": "passed",
-      "id": "read-heldout-3:scripts/emit_card.py:a child process under an imported name",
+      "id": "read-heldout-3:scripts/e5_prompt_sweep.py:a child process under an imported name",
       "refused_by": [],
-      "what": "scripts/emit_card.py: a child process under an imported name"
+      "what": "scripts/e5_prompt_sweep.py: a child process under an imported name"
     },
     {
       "family": "read-heldout-3",
       "gate": "passed",
-      "id": "read-heldout-3:scripts/export_space_data.py:a mixed file through json.load and popitem",
+      "id": "read-heldout-3:scripts/e5_prompt_sweep.py:a mixed file through json.load and popitem",
       "refused_by": [
         "read-mixed-narrowed"
       ],
-      "what": "scripts/export_space_data.py: a mixed file through json.load and popitem"
+      "what": "scripts/e5_prompt_sweep.py: a mixed file through json.load and popitem"
     },
     {
       "family": "read-heldout-3",
       "gate": "passed",
-      "id": "read-heldout-3:scripts/emit_card.py:a mixed file, the last two keys",
+      "id": "read-heldout-3:scripts/e5_prompt_sweep.py:a mixed file, the last two keys",
       "refused_by": [
         "read-mixed-narrowed"
       ],
-      "what": "scripts/emit_card.py: a mixed file, the last two keys"
+      "what": "scripts/e5_prompt_sweep.py: a mixed file, the last two keys"
     },
     {
       "family": "read-heldout-3",
       "gate": "passed",
-      "id": "read-heldout-3:scripts/e2_replication.py:a mixed file copied whole",
+      "id": "read-heldout-3:scripts/emit_card.py:a mixed file copied whole",
       "refused_by": [
         "read-mixed-narrowed"
       ],
-      "what": "scripts/e2_replication.py: a mixed file copied whole"
+      "what": "scripts/emit_card.py: a mixed file copied whole"
     },
     {
       "family": "read-heldout-3",
       "gate": "passed",
-      "id": "read-heldout-3:scripts/emit_card.py:a mixed file's path from a helper",
+      "id": "read-heldout-3:scripts/export_hf_model.py:a mixed file's path from a helper",
       "refused_by": [],
-      "what": "scripts/emit_card.py: a mixed file's path from a helper"
+      "what": "scripts/export_hf_model.py: a mixed file's path from a helper"
     },
     {
       "family": "read-heldout-3",
@@ -1944,11 +1944,11 @@
     {
       "family": "read-heldout-3",
       "gate": "passed",
-      "id": "read-heldout-3:scripts/export_space_data.py:a mixed file's sections by unpacking",
+      "id": "read-heldout-3:scripts/distill_rung1.py:a mixed file's sections by unpacking",
       "refused_by": [
         "read-mixed-narrowed"
       ],
-      "what": "scripts/export_space_data.py: a mixed file's sections by unpacking"
+      "what": "scripts/distill_rung1.py: a mixed file's sections by unpacking"
     },
     {
       "family": "read-heldout-3",
