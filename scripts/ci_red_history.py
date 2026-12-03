@@ -15,8 +15,10 @@ not one.
     python3 scripts/ci_red_history.py --render                 # rewrite the page from the ledger
     python3 scripts/ci_red_history.py --check [--strict]       # offline gate
     python3 scripts/ci_red_history.py --reproduce COMMIT       # rerun a listed commit's gate in scratch worktrees, write what it did
+    python3 scripts/ci_red_history.py --observe                # NETWORK, read-only: read every run GitHub lists, add the red ones on this history
+    python3 scripts/ci_red_history.py --plan                   # offline: how far the ledger can be known to reach, and what to run next
 
-`docs/CI-RED-HISTORY.json` is the ledger, in two lists.
+`docs/CI-RED-HISTORY.json` is the ledger, in three lists.
 
 `red_runs` is copied by `--update` from `docs/CI-RUNS.json`: every finished run under a named
 branch whose conclusion is not `success`, with its jobs and the steps that failed. No row is
@@ -29,6 +31,34 @@ unless `docs/DECISIONS.md` holds that sentence under that decision and the sente
 commit. `--reproduce` checks the commit and the commit that fixed it out in two scratch
 worktrees, runs the gate's command in each, and writes the two exit codes and the last lines;
 an entry without that block says the claim is the entry's and was not rerun.
+
+`observations` is written by `--observe` (D195), one entry per reading of GitHub. The run record
+lists a bounded number of runs for the branches it names, so a red run on a branch it does not
+name, or older than its window, never reached the ledger; and `--strict` compared the ledger with
+a record that may have been taken before the runs in question existed, so it passed at a head
+whose own red runs it had no way to know of (the eleventh verifier's N4). An observation reads
+the workflow's whole listing, page by page until GitHub's count is met, keeps every finished
+run that did not conclude `success` on a commit of the history it was taken at, and writes down
+what it read: when, at which commit, how many runs, how many of them on this history, which
+were unfinished. It refuses to write when the listing could not be read to its end.
+
+What a commit can and cannot say about itself. A run exists only after its commit is pushed, so
+the ledger inside a commit never holds that commit's own run, and no ordering of commands
+changes that. What the ledger can say is where its knowledge ends: the newest observation taken
+at an ancestor of the commit checked (the horizon), and the commits after it (the tail). The
+tail is honest when every commit in it changes only what a record of runs is made of: this
+ledger and its page, the run record, the handoff's status block and the paper stamp's revision
+line. Such a commit, pushed, has a run nothing committed can show until the next observation,
+which lists it under `runs_since_previous_observation`, green or red. A tail that holds any
+other change, or a merge, is work whose runs nobody has looked for.
+
+The order that follows, for a branch that will be closed (`docs/CI-COVERAGE.md` has it as a
+table). Push; when the run has finished and is red, fix, and before the next push run `make
+ci-red-history-observe` and commit the two files: the pushed commit then carries every earlier
+red run. When a pushed head is green, `make ci-record-close` retakes the run record on top of
+it; it refuses when its retake lists a red run this ledger lacks, because the remedy (a ledger
+commit) would make the tree differ from the one GitHub passed. Then `--check --strict` passes,
+offline, and says which commits it cannot speak for.
 
 `docs/CI-RED-HISTORY.md` is the rendering of the ledger and of nothing else.
 
@@ -43,16 +73,23 @@ check-ci-red-history`) holds:
 - a gate-red commit's quoted sentence is in its decision entry and names the commit; with
   history, the commit and its fix exist, the fix descends from the commit, and both are
   ancestors of the commit checked;
-- with `--strict`, every red run the run record lists is in the ledger. Without it a red run
-  not yet in the ledger is printed and passes: `make ci-record-close` commits the retaken
-  record and two other files and no more (D140), so the retake cannot also carry the ledger,
-  and the red run is on the page `docs/CI-RUNS.md` in the meantime. An integration runs
-  `make ci-red-history` once its record is final.
+- every run an observation says it added is in the ledger, no observation is dated before a run
+  it added was created, and no observation that a committed version held is gone or changed;
+- with `--strict`, every red run the run record lists is in the ledger, and the ledger reaches
+  the commit checked as far as a commit can know: an observation was taken at an ancestor, its
+  listing was read to the end, no run on this history was unfinished when it was read, and no
+  commit after it changes anything but the record of runs, or the run record bridges the ones
+  that do: it names a later head, lists the runs of its branch back to a commit the observation
+  covered, and nothing after that head is more than the record. A bridge is of one branch, and
+  the check says so. Without `--strict` each of these is
+  printed as `NOT CURRENT` or `NOT COMPLETE` and passes, since most commits of a branch are
+  made between observations.
 
-What this is not. It is not a search: a red run that no committed run record listed is not
-here, a commit that was never a pushed head has no hosted run, and only the commits an entry
-names are listed. Absence from the ledger is not evidence that a commit was green. Nothing
-here reads GitHub.
+What this is not. An observation is a reading of what GitHub listed at one time, not of what
+ran: a run GitHub no longer lists, a run of a commit pushed or rerun after the reading, and a
+run of another workflow are not in it. A commit that was never a pushed head has no hosted run,
+and of those only the commits an entry names are listed. Absence from the ledger is not
+evidence that a commit was green. Only `--observe` reads GitHub; every check is offline.
 """
 
 from __future__ import annotations
@@ -64,6 +101,7 @@ import shlex
 import subprocess
 import sys
 import tempfile
+from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -76,6 +114,17 @@ DECISIONS = "docs/DECISIONS.md"
 SCHEMA = "vernier.ci_red_history.v1"
 WORKFLOW = ".github/workflows/ci.yml"
 LAST_LINES = 3
+OBSERVATIONS = "observations"
+RUN_RECORD_PAGE = "docs/CI-RUNS.md"
+HANDOFF = "docs/HANDOFF.md"
+STAMP = "paper/generated/provenance.tex"
+# What a commit may change and still be a record of runs and nothing else. The handoff and the
+# stamp are held to their generated parts by `scripts/ci_record_close.py`'s own rule.
+RECORD_ONLY = (LEDGER, PAGE, SNAPSHOT, RUN_RECORD_PAGE, HANDOFF, STAMP)
+MAX_PAGES = 100  # of 100 runs each: far above what the repository has; a listing longer than this is refused, not cut
+COMPLETE, INCOMPLETE = "read to the end", "not read to the end"
+Fetch = Callable[[str], tuple[int, Any]]
+_UNFINISHED = ("queued", "in_progress", "waiting", "pending", "requested", None)  # GitHub's statuses of a run that has not concluded
 
 NOT_LINEAR_GREEN = (
     "**The history of this repository is not a linear chain of green commits, and a green run at "
@@ -83,7 +132,8 @@ NOT_LINEAR_GREEN = (
 )
 NOT_A_SEARCH = "**This page is not a search, and absence from it is not evidence that a commit was green.**"
 NOTHING_REMOVED = "**Nothing is removed from this page.**"
-REQUIRED_SENTENCES = (NOT_LINEAR_GREEN, NOT_A_SEARCH, NOTHING_REMOVED)
+NO_COMMIT_RECORDS_ITS_OWN_RUN = "**No commit records its own run.**"
+REQUIRED_SENTENCES = (NOT_LINEAR_GREEN, NOT_A_SEARCH, NOTHING_REMOVED, NO_COMMIT_RECORDS_ITS_OWN_RUN)
 NOT_RERUN = "The claim is the decision entry's; the gate was not rerun on the commit for this page."
 
 _SHA = re.compile(r"[0-9a-f]{40}")
@@ -108,7 +158,7 @@ def history_available(root: Path) -> str | None:
 
 
 def empty_ledger() -> dict[str, Any]:
-    return {"schema": SCHEMA, "red_runs": [], "gate_red_commits": []}
+    return {"schema": SCHEMA, "red_runs": [], "gate_red_commits": [], OBSERVATIONS: []}
 
 
 def load(root: Path) -> dict[str, Any]:
@@ -121,6 +171,8 @@ def load(root: Path) -> dict[str, Any]:
     for key in ("red_runs", "gate_red_commits"):
         if not isinstance(ledger.get(key), list):
             raise LedgerError(f"{LEDGER}: `{key}` is not a list")
+    if not isinstance(ledger.setdefault(OBSERVATIONS, []), list):
+        raise LedgerError(f"{LEDGER}: `{OBSERVATIONS}` is not a list")
     return ledger
 
 
@@ -322,10 +374,15 @@ def reproduce(root: Path, commit: str, *, now: str | None = None) -> dict[str, A
 
 
 def _identity(ledger: dict[str, Any]) -> dict[str, Any]:
-    """What an entry may never lose: a run's commit, attempt and conclusion; a commit's decision."""
+    """What an entry may never lose: a run's commit, attempt and conclusion; a commit's decision;
+    an observation whole, since it is a dated reading and has nothing to add later."""
     runs = {f"run {r['run_id']}": (r["head_sha"], r["attempt"], r["conclusion"], r["branch"]) for r in ledger.get("red_runs", [])}
     commits = {f"commit {c['commit'][:12]}": (c["commit"], c["fixed_by"], c["decision"], c["disclosure"]) for c in ledger.get("gate_red_commits", [])}
-    return {**runs, **commits}
+    seen = {
+        f"observation of {o['observed_at']} at {str(o['taken_at_commit'])[:12]}": json.dumps(o, sort_keys=True)
+        for o in ledger.get(OBSERVATIONS, [])
+    }
+    return {**runs, **commits, **seen}
 
 
 def append_only_errors(root: Path, ledger: dict[str, Any], head: str) -> tuple[list[str], int]:
@@ -353,6 +410,305 @@ def append_only_errors(root: Path, ledger: dict[str, Any], head: str) -> tuple[l
     return sorted(set(errors)), len(versions)
 
 
+# --- observations --------------------------------------------------------------------------
+
+
+def _utc_now() -> str:
+    return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _default_fetch(url: str) -> tuple[int, Any]:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import observe_ci_runs
+
+    return observe_ci_runs._get_json(url)
+
+
+def _api() -> tuple[str, str, str]:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import observe_ci_runs
+
+    return observe_ci_runs.API, observe_ci_runs.REPO, observe_ci_runs.WORKFLOW_FILE
+
+
+def read_listing(fetch: Fetch) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Every run of the workflow GitHub lists, without a filter (the filtered listings have been
+    seen to lag a finished run, D178), and how the reading went. The reading is `COMPLETE` only
+    when the last page was short and the runs read, each once, are as many as GitHub counts."""
+    api, repo, workflow = _api()
+    runs: dict[int, dict[str, Any]] = {}
+    status: int | None = None
+    total: Any = None
+    pages = 0
+    ended = False
+    for page in range(1, MAX_PAGES + 1):
+        status, body = fetch(f"{api}/repos/{repo}/actions/workflows/{workflow}/runs?per_page=100&page={page}")
+        if status != 200 or not isinstance(body, dict):
+            break
+        pages, total = page, body.get("total_count")
+        found = body.get("workflow_runs") or []
+        for run in found:
+            if run.get("id") is not None:
+                runs[int(run["id"])] = run
+        if len(found) < 100:
+            ended = True
+            break
+    state = COMPLETE if ended and isinstance(total, int) and total == len(runs) else INCOMPLETE
+    listing = {"http_status": status, "pages_read": pages, "runs_read": len(runs), "total_runs": total, "state": state}
+    return sorted(runs.values(), key=lambda r: -int(r["id"])), listing
+
+
+def _jobs_of(fetch: Fetch, run_id: int) -> list[dict[str, Any]] | None:
+    api, repo, _ = _api()
+    status, body = fetch(f"{api}/repos/{repo}/actions/runs/{run_id}/jobs?per_page=100")
+    if status != 200 or not isinstance(body, dict):
+        return None
+    return [
+        {
+            "name": job.get("name"),
+            "conclusion": job.get("conclusion"),
+            "steps": [{"name": step.get("name"), "conclusion": step.get("conclusion")} for step in job.get("steps") or []],
+        }
+        for job in sorted(body.get("jobs") or [], key=lambda j: str(j.get("name")))
+    ]
+
+
+def _as_recorded(run: dict[str, Any], jobs: list[dict[str, Any]] | None) -> dict[str, Any]:
+    """A run of the API's listing in the run record's form, which `_entry` and `update` read."""
+    return {
+        "id": run.get("id"),
+        "url": run.get("html_url"),
+        "event": run.get("event"),
+        "head_sha": run.get("head_sha"),
+        "status": run.get("status"),
+        "conclusion": run.get("conclusion"),
+        "attempt": run.get("run_attempt"),
+        "created_at": run.get("created_at"),
+        "jobs": jobs,
+    }
+
+
+def _nearest(root: Path, ledger: dict[str, Any], rev: str) -> tuple[dict[str, Any], int] | None:
+    """The observation taken at an ancestor of `rev` (or at it) with the fewest commits since,
+    and that number; the later reading when two were taken at one commit."""
+    best: tuple[dict[str, Any], int] | None = None
+    for seen in ledger.get(OBSERVATIONS, []):
+        at = str(seen.get("taken_at_commit"))
+        if not _SHA.fullmatch(at) or _git(root, "merge-base", "--is-ancestor", at, rev).returncode != 0:
+            continue
+        count = int(_git(root, "rev-list", "--count", f"{at}..{rev}").stdout.strip() or 0)
+        if best is None or (count, str(best[0]["observed_at"])) < (best[1], str(seen["observed_at"])):
+            best = (seen, count)
+    return best
+
+
+def observe(root: Path, *, fetch: Fetch | None = None, now: str | None = None) -> dict[str, Any]:
+    """Read GitHub's whole listing of the workflow's runs, add to the ledger every finished run
+    that did not conclude `success` on a commit of this history, and append what was read.
+    Returns the observation. Raises `LedgerError`, with nothing written, when history cannot be
+    read here or the listing could not be read to its end. Read-only on GitHub's side."""
+    fetch = fetch or _default_fetch
+    why_not = history_available(root)
+    if why_not:
+        raise LedgerError(f"an observation is taken at a commit, and {why_not}")
+    ledger = load(root) if (root / LEDGER).is_file() else empty_ledger()
+    head = _git(root, "rev-parse", "HEAD").stdout.strip()
+    observed_at = now or _utc_now()
+    runs, listing = read_listing(fetch)
+    if listing["state"] != COMPLETE:
+        raise LedgerError(
+            f"GitHub's listing of the workflow's runs was {INCOMPLETE} (HTTP {listing['http_status']}, {listing['runs_read']} run(s) read of "
+            f"{listing['total_runs']}, {listing['pages_read']} page(s)): nothing is written, since an observation says what it covered. Run it again"
+        )
+    history = set(_git(root, "rev-list", head).stdout.split())
+    ours = [r for r in runs if r.get("head_sha") in history]
+    finished = [r for r in ours if r.get("status") == "completed"]
+    held = {int(r["run_id"]) for r in ledger["red_runs"]}
+    by_branch: dict[str, dict[str, Any]] = {}
+    for run in finished:
+        if run.get("conclusion") == "success" and int(run["id"]) not in held:
+            continue  # a green run that is not a later attempt of a red one: counted below, not copied
+        jobs = None if int(run["id"]) in held else _jobs_of(fetch, int(run["id"]))
+        by_branch.setdefault(str(run.get("head_branch")), {"runs": []})["runs"].append(_as_recorded(run, jobs))
+    added = update(ledger, {"observed_at": observed_at, "branches": by_branch})
+    previous = _nearest(root, ledger, head)
+    since: dict[str, Any] = {"previous_observation": None, "runs": []}
+    if previous is not None:
+        between = set(_git(root, "rev-list", f"{previous[0]['taken_at_commit']}..{head}").stdout.split())
+        since = {
+            "previous_observation": {"observed_at": previous[0]["observed_at"], "taken_at_commit": previous[0]["taken_at_commit"]},
+            "commits": len(between),
+            "runs": [
+                {
+                    "run_id": int(r["id"]),
+                    "head_sha": r.get("head_sha"),
+                    "branch": r.get("head_branch"),
+                    "attempt": r.get("run_attempt"),
+                    "state": r.get("conclusion") if r.get("status") == "completed" else r.get("status"),
+                }
+                for r in ours
+                if r.get("head_sha") in between
+            ],
+        }
+    observation = {
+        "observed_at": observed_at,
+        "taken_at_commit": head,
+        "repository": _api()[1],
+        "workflow": WORKFLOW,
+        "listing": listing,
+        "newest_run_created_at": max((str(r.get("created_at")) for r in runs), default=None),
+        "runs_on_this_history": len(ours),
+        "runs_on_other_commits": len(runs) - len(ours),
+        "concluded_success": sum(1 for r in finished if r.get("conclusion") == "success"),
+        "concluded_otherwise": sum(1 for r in finished if r.get("conclusion") != "success"),
+        "unfinished": [{"run_id": int(r["id"]), "head_sha": r.get("head_sha"), "status": r.get("status")} for r in ours if r.get("status") != "completed"],
+        "runs_of_the_commit_itself": [int(r["id"]) for r in ours if r.get("head_sha") == head],
+        "red_runs_added": sorted(added),
+        "red_runs_already_held": sum(1 for r in finished if r.get("conclusion") != "success") - len(added),
+        "runs_since_previous_observation": since,
+    }
+    ledger[OBSERVATIONS].append(observation)
+    ledger[OBSERVATIONS].sort(key=lambda o: (str(o["observed_at"]), str(o["taken_at_commit"])))
+    (root / LEDGER).write_text(dump(ledger))
+    (root / PAGE).write_text(render(ledger))
+    return observation
+
+
+def observation_errors(ledger: dict[str, Any]) -> list[str]:
+    """What an observation says of itself has to agree with the ledger it is in. Offline."""
+    errors: list[str] = []
+    held = {int(r["run_id"]): r for r in ledger["red_runs"]}
+    keys = set()
+    for seen in ledger.get(OBSERVATIONS, []):
+        where = f"{LEDGER}: the observation of {seen.get('observed_at')}"
+        if not _SHA.fullmatch(str(seen.get("taken_at_commit", ""))):
+            errors.append(f"{where} names no full commit id")
+            continue
+        key = (seen.get("observed_at"), seen["taken_at_commit"])
+        if key in keys:
+            errors.append(f"{where} is listed twice")
+        keys.add(key)
+        if (seen.get("listing") or {}).get("state") != COMPLETE:
+            errors.append(f"{where} is of a listing {INCOMPLETE}: such a reading is not written")
+        for run_id in seen.get("red_runs_added") or []:
+            run = held.get(int(run_id))
+            if run is None:
+                errors.append(f"{where} says it added run {run_id}, which the ledger does not hold")
+            elif str(run.get("created_at")) > str(seen.get("observed_at")):
+                errors.append(f"{where} is dated before run {run_id} was created ({run.get('created_at')}): a reading cannot hold a run that did not exist yet")
+        for run in (seen.get("runs_since_previous_observation") or {}).get("runs") or []:
+            if run.get("state") not in ("success", *_UNFINISHED) and int(run["run_id"]) not in held:
+                errors.append(f"{where} lists run {run['run_id']} as `{run.get('state')}`, and the ledger does not hold it")
+    return errors
+
+
+def _beyond_the_record(root: Path, base: str, rev: str) -> list[str]:
+    """Why the commits after `base` are more than a record of runs. Empty when each of them
+    changes only the files in `RECORD_ONLY`, none is a merge, and the handoff and the stamp
+    differ in their generated parts alone (`scripts/ci_record_close.py`'s rule)."""
+    reasons: list[str] = []
+    merges = int(_git(root, "rev-list", "--merges", "--count", f"{base}..{rev}").stdout.strip() or 0)
+    if merges:
+        reasons.append(f"{merges} merge commit(s)")
+    for commit in _git(root, "rev-list", "--reverse", "--no-merges", f"{base}..{rev}").stdout.split():
+        names = [n for n in _git(root, "show", "--format=", "--name-only", commit).stdout.splitlines() if n and n not in RECORD_ONLY]
+        if names:
+            subject = _git(root, "log", "-1", "--format=%s", commit).stdout.strip()
+            reasons.append(f"{commit[:12]} (\"{subject[:60]}\") changes {names[0]}" + (f" and {len(names) - 1} other file(s)" if len(names) > 1 else ""))
+    if not reasons:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import ci_record_close
+
+        reasons += [r for r in ci_record_close.tree_delta_reasons(root, base, rev) if not r.startswith((f"`{LEDGER}`", f"`{PAGE}`"))]
+    return reasons
+
+
+def _record_bridge(root: Path, snapshot: dict[str, Any] | None, at: str, rev: str) -> tuple[str | None, str]:
+    """(what the run record adds between the observation's commit `at` and `rev`, or None; why not).
+
+    The run record is a second, narrower witness: it lists runs of the one branch it was taken
+    for. It bridges the commits after an observation when it names a head H after `at`, nothing
+    after H changes more than the record of runs, every run it lists for the branch on a commit
+    after `at` had finished, and its table reaches back to a commit the observation covered (or
+    lists every run the branch has), so that no run of the branch lies between the two unseen."""
+    if not snapshot:
+        return None, "there is no run record"
+    containing = (snapshot.get("remote_heads") or {}).get("contained_in") or {}
+    branch, head = containing.get("branch"), str(containing.get("head_sha"))
+    if not branch or not _SHA.fullmatch(head):
+        return None, "the run record names no branch head"
+    if _git(root, "merge-base", "--is-ancestor", at, head).returncode != 0 or _git(root, "merge-base", "--is-ancestor", head, rev).returncode != 0:
+        return None, f"the run record's head {head[:12]} does not lie between the observation's commit and this one"
+    after = _beyond_the_record(root, head, rev) if head != _git(root, "rev-parse", rev).stdout.strip() else []
+    if after:
+        return None, f"the commits after the run record's head {head[:12]} are more than a record of runs ({after[0]})"
+    table = (snapshot.get("branches") or {}).get(branch) or {}
+    rows = table.get("runs") or []
+    span = set(_git(root, "rev-list", f"{at}..{head}").stdout.split())
+    unfinished = [r for r in rows if r.get("head_sha") in span and r.get("status") != "completed"]
+    if unfinished:
+        return None, f"the run record lists run {unfinished[0].get('id')} of `{branch}` as unfinished"
+    if not any(r.get("head_sha") == head for r in rows):
+        return None, f"the run record lists no run of its own head {head[:12]} under `{branch}`"
+    whole = isinstance(table.get("total_runs"), int) and table["total_runs"] <= len(rows)
+    if not whole and not any(r.get("head_sha") not in span for r in rows):
+        return None, f"the run record's {len(rows)} rows for `{branch}` do not reach back to a commit the observation covered: a run of the branch may lie between them unseen"
+    return (
+        f"RUN RECORD, ONE BRANCH: the commits from {at[:12]} to {head[:12]} are more than a record of runs, and the run record observed {snapshot.get('observed_at')} "
+        f"lists the runs of `{branch}` on them without a gap ({sum(1 for r in rows if r.get('head_sha') in span)} run(s)). "
+        "A run of one of those commits on another branch is in no observation until the next one"
+    ), ""
+
+
+def completeness(root: Path, ledger: dict[str, Any], rev: str = "HEAD", snapshot: dict[str, Any] | None = None) -> tuple[list[str], list[str]]:
+    """(why the ledger cannot be said to reach `rev`, what it can be said to reach). Offline.
+
+    Never says that `rev`'s own run is known: the observation it rests on was taken before
+    `rev` existed, or at it and is then not committed in it."""
+    nearest = _nearest(root, ledger, rev)
+    if nearest is None:
+        return [
+            f"no observation in {LEDGER} was taken at this commit or an ancestor of it: which runs GitHub had for this history was never read as a whole. "
+            "Run `make ci-red-history-observe`"
+        ], []
+    seen, count = nearest
+    at = str(seen["taken_at_commit"])
+    gaps: list[str] = []
+    reach = [
+        f"HORIZON: the observation of {seen['observed_at']}, taken at {at[:12]}, read {seen['listing']['runs_read']} run(s) of the workflow, "
+        f"{seen['runs_on_this_history']} of them on commits of that history; every one that had finished without `success` is in the ledger"
+    ]
+    for run in seen.get("unfinished") or []:
+        gaps.append(
+            f"run {run['run_id']} on {str(run['head_sha'])[:12]} was `{run['status']}` when the observation of {seen['observed_at']} was taken: "
+            "how it ended is in no observation. Run `make ci-red-history-observe` once it has finished"
+        )
+    if count == 0:
+        reach.append("the observation was taken at this commit and is not committed in it: commit the ledger and its page")
+        return gaps, reach
+    beyond = _beyond_the_record(root, at, rev)
+    bridge, why_no_bridge = _record_bridge(root, snapshot, at, rev) if beyond else (None, "")
+    if bridge:
+        reach.append(bridge)
+        reach.append(
+            f"UNOBSERVED TAIL: the commits after the run record's head, each changing only the record of runs. {NO_COMMIT_RECORDS_ITS_OWN_RUN[2:-2]} "
+            "A run of a tail commit, once pushed, is in no committed file until the next observation lists it"
+        )
+    elif beyond:
+        gaps.append(
+            f"{count} commit(s) after the observation's commit {at[:12]} are more than a record of runs ({'; '.join(beyond[:3])}"
+            f"{'; ...' if len(beyond) > 3 else ''}): a run of any of them, and any run created after {seen['observed_at']}, is in no observation, "
+            f"and the run record does not bridge them ({why_no_bridge}). "
+            "Run `make ci-red-history-observe` and commit the ledger before the push that is meant to be the last"
+        )
+    else:
+        reach.append(
+            f"UNOBSERVED TAIL: {count} commit(s) after {at[:12]}, each changing only the record of runs. {NO_COMMIT_RECORDS_ITS_OWN_RUN[2:-2]} "
+            "A run of a tail commit, once pushed, is in no committed file until the next observation lists it"
+        )
+    return gaps, reach
+
+
 # --- the page ------------------------------------------------------------------------------
 
 
@@ -370,6 +726,7 @@ def _jobs_cell(run: dict[str, Any]) -> str:
 
 def render(ledger: dict[str, Any]) -> str:
     runs, commits = _sorted_runs(ledger["red_runs"]), ledger["gate_red_commits"]
+    observations = ledger.get(OBSERVATIONS, [])
     branches: dict[str, list[dict[str, Any]]] = {}
     for run in runs:
         branches.setdefault(run["branch"], []).append(run)
@@ -387,10 +744,20 @@ def render(ledger: dict[str, Any]) -> str:
         "page is what stays when that record is retaken and stops listing a run.",
         "",
         NOT_A_SEARCH,
-        "A run is copied here from `docs/CI-RUNS.json` by `make ci-red-history`, so a red run that no committed",
-        "record listed is not here. A commit that was never the pushed head of a branch has no hosted run, and",
-        "of those only the commits a decision entry names are listed. No commit between two pushed heads was",
-        "tested for this page unless it is listed below.",
+        "A run is here because a committed run record listed it (`make ci-red-history` copies those from",
+        "`docs/CI-RUNS.json`) or because an observation listed at the foot of this page read it from GitHub's",
+        "listing of the workflow's runs (`make ci-red-history-observe`). A red run that neither saw is not here:",
+        "one GitHub no longer listed, one created after the last observation, one on a commit that was not in",
+        "the history the observation was taken at. A commit that was never the pushed head of a branch has no",
+        "hosted run, and of those only the commits a decision entry names are listed. No commit between two",
+        "pushed heads was tested for this page unless it is listed below.",
+        "",
+        NO_COMMIT_RECORDS_ITS_OWN_RUN,
+        "A run exists only after its commit is pushed, so the ledger inside a commit never holds that commit's",
+        "own run. `make check-ci-red-history STRICT=1` says where the ledger's knowledge ends: the newest",
+        "observation taken at an ancestor of the commit checked, and the commits after it. It passes when those",
+        "commits change only the record of runs, and names them as an unobserved tail; it fails when they",
+        "change anything else, since nobody has then looked for their runs.",
         "",
         NOTHING_REMOVED,
         "`make check-ci-red-history` fails when a run or a commit that any committed version of the ledger held",
@@ -445,6 +812,43 @@ def render(ledger: dict[str, Any]) -> str:
             lines += [f"  At `{commit[:12]}`, exit code {reproduction[key]['exit_code']}; the last lines printed:", "", "  ```"]
             lines += [f"  {line}" for line in reproduction[key]["last_lines"]]
             lines += ["  ```", ""]
+    lines += ["## Observations of GitHub's listing", ""]
+    if not observations:
+        lines += ["None is recorded: every run above was copied from a committed run record.", ""]
+    else:
+        lines += [
+            "Each row is one reading of every run of the workflow GitHub listed, taken at a commit of this history.",
+            "\"On this history\" counts the runs whose commit is that commit or an ancestor of it. The runs counted",
+            "under `success` are not listed anywhere on this page.",
+            "",
+            "| Observed | Taken at | Runs GitHub listed | On this history | `success` | Not `success` | Unfinished then | Red runs added to the ledger | Already held |",
+            "|---|---|---|---|---|---|---|---|---|",
+        ]
+        for seen in observations:
+            unfinished = ", ".join(f"{u['run_id']} on `{str(u['head_sha'])[:12]}` (`{u['status']}`)" for u in seen["unfinished"]) or "none"
+            lines.append(
+                f"| {seen['observed_at']} | `{seen['taken_at_commit'][:12]}` | {seen['listing']['runs_read']} of {seen['listing']['total_runs']} | "
+                f"{seen['runs_on_this_history']} | {seen['concluded_success']} | {seen['concluded_otherwise']} | {unfinished} | "
+                f"{len(seen['red_runs_added'])} | {seen['red_runs_already_held']} |"
+            )
+        lines.append("")
+        for seen in observations:
+            since = seen["runs_since_previous_observation"]
+            if since.get("previous_observation") is None:
+                continue
+            before = since["previous_observation"]
+            lines += [
+                f"### What the observation of {seen['observed_at']} found after `{str(before['taken_at_commit'])[:12]}`",
+                "",
+                f"{since['commits']} commit(s) lie between the commit the observation of {before['observed_at']} was taken at and",
+                f"`{seen['taken_at_commit'][:12]}`. None of their runs could be in the ledger those commits carried. GitHub listed",
+                f"{len(since['runs'])} run(s) on them:",
+                "",
+            ]
+            if since["runs"]:
+                lines += ["| Run | Commit | Branch | Attempt | How it stood |", "|---|---|---|---|---|"]
+                lines += [f"| {r['run_id']} | `{str(r['head_sha'])[:12]}` | `{r['branch']}` | {r['attempt']} | `{r['state']}` |" for r in since["runs"]]
+                lines.append("")
     return "\n".join(lines).rstrip("\n") + "\n"
 
 
@@ -467,6 +871,7 @@ def check(root: Path, *, strict: bool = False) -> tuple[list[str], list[str]]:
             errors.append(f"{LEDGER}: run {run.get('run_id')} concluded `success` and is not a red run")
         if not _SHA.fullmatch(str(run.get("head_sha", ""))):
             errors.append(f"{LEDGER}: run {run.get('run_id')} names no full commit id")
+    errors += observation_errors(ledger)
     if errors:
         return errors, notes
     page = root / PAGE
@@ -478,8 +883,11 @@ def check(root: Path, *, strict: bool = False) -> tuple[list[str], list[str]]:
         errors.append(f"{PAGE} is not the rendering of {LEDGER}: run `python3 scripts/ci_red_history.py --render`")
     errors += [f"{PAGE}: the rendering lacks the sentence {sentence!r}" for sentence in REQUIRED_SENTENCES if sentence not in expected]
     snapshot_path = root / SNAPSHOT
+    snapshot: dict[str, Any] | None = None
     if snapshot_path.is_file():
-        contradictions, missing = snapshot_errors(ledger, json.loads(snapshot_path.read_text()))
+        snapshot = json.loads(snapshot_path.read_text())
+        assert snapshot is not None
+        contradictions, missing = snapshot_errors(ledger, snapshot)
         errors += contradictions
         if missing and strict:
             errors += [f"{SNAPSHOT} lists a red run the ledger does not hold: {m}. Run `make ci-red-history`" for m in missing]
@@ -496,11 +904,41 @@ def check(root: Path, *, strict: bool = False) -> tuple[list[str], list[str]]:
         lost, versions = append_only_errors(root, ledger, head)
         errors += lost
         notes.append(f"{versions} committed version(s) of the ledger read: none held an entry the ledger lacks" if not lost else f"{versions} committed version(s) read")
+    if head is None:
+        if strict:
+            errors.append(f"how far the ledger reaches cannot be said: {why_not}")
+    else:
+        gaps, reach = completeness(root, ledger, head, snapshot)
+        notes += reach
+        if strict:
+            errors += gaps
+        else:
+            notes += [f"NOT COMPLETE: {gap}" for gap in gaps]
     notes.append(
         f"{len(ledger['red_runs'])} red run(s) on {len({r['branch'] for r in ledger['red_runs']})} branch(es) and "
         f"{len(ledger['gate_red_commits'])} gate-red commit(s) are kept, and {PAGE} says so"
     )
     return errors, notes
+
+
+def plan(root: Path) -> str:
+    """Offline: where the ledger stands at HEAD and the next command, in the order that keeps a
+    closed head closed."""
+    errors, notes = check(root, strict=True)
+    lines = [f"  {note}" for note in notes if note.startswith(("HORIZON", "RUN RECORD", "UNOBSERVED TAIL", "the observation was taken"))]
+    if not errors:
+        return "\n".join(
+            ["ci-red-history: the ledger reaches this commit as far as a commit can know.", *lines, "  next: nothing here. `make ci-record-close` on a pushed green head does not change the ledger."]
+        )
+    return "\n".join(
+        [
+            "ci-red-history: the ledger cannot be said to reach this commit:",
+            *[f"  - {error}" for error in errors],
+            *lines,
+            "  next, in this order: wait for the pushed head's run to finish; `make ci-red-history-observe`; commit the ledger and its page alone;",
+            "  push; when that head is green, `make ci-record-close`; then `make check-ci-red-history STRICT=1`.",
+        ]
+    )
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -510,7 +948,9 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument("--render", action="store_true", help="rewrite the page from the ledger")
     mode.add_argument("--check", action="store_true", help="offline gate")
     mode.add_argument("--reproduce", metavar="COMMIT", help="rerun a listed gate-red commit's gate at the commit and at its fix, in scratch worktrees")
-    parser.add_argument("--strict", action="store_true", help=f"with --check: fail when {SNAPSHOT} lists a red run the ledger lacks")
+    mode.add_argument("--observe", action="store_true", help="NETWORK, read-only: read every run GitHub lists and add the red ones on this history to the ledger")
+    mode.add_argument("--plan", action="store_true", help="offline: how far the ledger can be known to reach at HEAD, and what to run next")
+    parser.add_argument("--strict", action="store_true", help=f"with --check: fail when {SNAPSHOT} lists a red run the ledger lacks, or the ledger cannot be said to reach this commit")
     parser.add_argument("--root", type=Path, default=_ROOT, help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
     root: Path = args.root
@@ -527,6 +967,19 @@ def main(argv: list[str] | None = None) -> int:
         if args.reproduce:
             result = reproduce(root, args.reproduce)
             print(f"ci-red-history: at the commit, exit code {result['at_commit']['exit_code']}; at its fix, {result['at_fixed_by']['exit_code']}")
+            return 0
+        if args.observe:
+            seen = observe(root)
+            print(
+                f"ci-red-history: {seen['listing']['runs_read']} run(s) read, {seen['runs_on_this_history']} on this history; "
+                f"{len(seen['red_runs_added'])} red run(s) added, {seen['red_runs_already_held']} already held, {len(seen['unfinished'])} unfinished"
+            )
+            for run in seen["unfinished"]:
+                print(f"ci-red-history: run {run['run_id']} on {str(run['head_sha'])[:12]} is `{run['status']}`: observe again once it has finished")
+            print(f"ci-red-history: nothing was committed. Commit {LEDGER} and {PAGE} alone, before the next push.")
+            return 0
+        if args.plan:
+            print(plan(root))
             return 0
         ledger = load(root) if (root / LEDGER).is_file() else empty_ledger()
         if args.update:

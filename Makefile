@@ -512,8 +512,9 @@ check-ci-runs-status:  ## Offline, in validate (D140): docs/HANDOFF.md says of t
 	python3 scripts/ci_runs_status.py --check
 
 WAIT ?= 0
-ci-record-close:  ## NETWORK, read-only, and two local commits; pushes nothing. On the pushed head of BRANCH whose run concluded success in every job: retake docs/CI-RUNS.{json,md} for it (the branches the record names plus ALSO, never fewer RUNS than it had), rewrite the handoff's status block, commit those three files, then retake the paper stamp and commit it alone. A run GitHub's filtered listings do not show yet is read from the unfiltered listing and its own URL (D178). Refuses with nothing written when the head is not the pushed one, its run is absent, unfinished (WAIT=minutes polls) or not green, or the retake would drop a run committed reports are filed under. Run by the integration on its final head, not on a worker branch.
-	python3 scripts/ci_record_close.py --close --wait $(WAIT) $(foreach b,$(ALSO),--also "$(b)") $(if $(filter-out 5,$(RUNS)),--runs $(RUNS))
+ALLOW_LEDGER_BEHIND ?=
+ci-record-close:  ## NETWORK, read-only, and two local commits; pushes nothing. On the pushed head of BRANCH whose run concluded success in every job: retake docs/CI-RUNS.{json,md} for it (the branches the record names plus ALSO, never fewer RUNS than it had), rewrite the handoff's status block, commit those three files, then retake the paper stamp and commit it alone. A run GitHub's filtered listings do not show yet is read from the unfiltered listing and its own URL (D178). Refuses with nothing written when the head is not the pushed one, its run is absent, unfinished (WAIT=minutes polls) or not green, or the retake would drop a run committed reports are filed under. Also refuses when the retake lists a red run docs/CI-RED-HISTORY.json lacks: run `make ci-red-history-observe` and commit before the push that is closed (D195; ALLOW_LEDGER_BEHIND=1 goes on and says the ledger is behind). Run by the integration on its final head, not on a worker branch.
+	python3 scripts/ci_record_close.py --close --wait $(WAIT) $(foreach b,$(ALSO),--also "$(b)") $(if $(filter-out 5,$(RUNS)),--runs $(RUNS)) $(if $(ALLOW_LEDGER_BEHIND),--allow-ledger-behind)
 
 check-ci-record-close:  ## Offline, strict, NOT in validate: the record names a head with a green run in every job, no merge lies between that head and HEAD, and the tree at HEAD is that head's apart from the record, the handoff's status block and the paper stamp's revision line. Fails on a stale record even when the handoff says it is stale. The gate for a final head; the first push of an integrated head cannot pass it (D139, D140).
 	python3 scripts/ci_record_close.py --check
@@ -526,13 +527,19 @@ ci-record-previous-close:  ## Offline: which commit the close before this one le
 evidence-archive-settle:  ## Offline: record every pairing of scripts/settlement_plans/wave-$(WAVE).json (or PLAN=<file>), or none. `make evidence-archive-settle WAVE=8`, after evidence-archive-close: an item names a report of the wave by its role, quotes it, and names a run id or the wave's other report with a quotation; the whole plan is held to the archive's rules before anything is written, and what is already recorded is skipped. Each pairing keeps the commit and time it was recorded at.
 	python3 scripts/settlement_plan.py --plan $(or $(PLAN),scripts/settlement_plans/wave-$(WAVE).json)
 
-.PHONY: ci-red-history check-ci-red-history ci-red-history-reproduce
+.PHONY: ci-red-history check-ci-red-history ci-red-history-reproduce ci-red-history-observe ci-red-history-plan
+
+ci-red-history-observe:  ## NETWORK, read-only (D195): read every run of the workflow GitHub lists, page by page until its count is met, and add to docs/CI-RED-HISTORY.json every finished run that did not conclude success on a commit of this history, whichever branch it was pushed to; append what was read (when, at which commit, how many, which were unfinished) and rewrite the page. Writes nothing when the listing was not read to its end. Commits nothing: commit the two files alone, BEFORE the push that is meant to be closed, so the closed head carries its predecessors' red runs.
+	python3 scripts/ci_red_history.py --observe
+
+ci-red-history-plan:  ## Offline: how far the ledger can be known to reach at HEAD (the nearest observation and the commits after it), and the commands to run next, in order.
+	python3 scripts/ci_red_history.py --plan
 
 ci-red-history:  ## Offline: copy every finished run of docs/CI-RUNS.json that did not conclude success into the ledger docs/CI-RED-HISTORY.json, where a later retake of the run record cannot drop it, and rewrite docs/CI-RED-HISTORY.md. Adds, never changes or removes. Run by an integration once its run record is final.
 	python3 scripts/ci_red_history.py --update
 
 STRICT ?=
-check-ci-red-history:  ## Offline, NOT a prerequisite of validate; its test in `make test` runs the same check. The page is the rendering of the ledger and says the history is not a chain of green commits; no run or commit that a committed version of the ledger held is gone or changed; a gate-red commit's quoted disclosure is in its decision entry and names the commit. STRICT=1 also fails when the run record lists a red run the ledger lacks.
+check-ci-red-history:  ## Offline, NOT a prerequisite of validate; its test in `make test` runs the same check. The page is the rendering of the ledger and says the history is not a chain of green commits; no run or commit that a committed version of the ledger held is gone or changed; a gate-red commit's quoted disclosure is in its decision entry and names the commit. STRICT=1 also fails when the run record lists a red run the ledger lacks, and when the ledger cannot be said to reach HEAD (D195): no observation was taken at an ancestor, a run was unfinished when it was taken, or a commit after it changes more than the record of runs. It never says HEAD's own run is known; it names the commits it cannot speak for.
 	python3 scripts/ci_red_history.py --check $(if $(STRICT),--strict)
 
 ci-red-history-reproduce:  ## Offline, a few minutes: check out COMMIT (a gate-red commit the ledger lists) and the commit that fixed it in two scratch worktrees, run the gate's recorded command in each, and write both exit codes and the last lines into the ledger and the page, whatever they are.

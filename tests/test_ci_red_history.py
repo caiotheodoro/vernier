@@ -399,7 +399,13 @@ def test_strict_fails_and_the_default_prints_not_current_when_the_record_has_a_r
     errors, _ = red.check(repo, strict=True)
     assert any("run 3" in e and "the ledger does not hold" in e for e in errors)
     assert red.main(["--update", "--root", str(repo)]) == 0
-    assert red.check(repo, strict=True)[0] == []
+    # D195: holding the record's red runs is no longer enough for strict. The record may predate
+    # the runs in question, so strict also wants an observation of this history
+    # (tests/test_ci_red_completeness.py); the lenient check passes and says NOT COMPLETE.
+    errors, _ = red.check(repo, strict=True)
+    assert len(errors) == 1 and "no observation" in errors[0] and "the ledger does not hold" not in errors[0]
+    errors, notes = red.check(repo)
+    assert errors == [] and any(n.startswith("NOT COMPLETE") for n in notes)
     assert "| [3](" in (repo / red.PAGE).read_text()
 
 

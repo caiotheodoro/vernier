@@ -11,10 +11,20 @@ Actions tab can land on any of them. `docs/CI-RUNS.md` is the dated record of wh
 page is what stays when that record is retaken and stops listing a run.
 
 **This page is not a search, and absence from it is not evidence that a commit was green.**
-A run is copied here from `docs/CI-RUNS.json` by `make ci-red-history`, so a red run that no committed
-record listed is not here. A commit that was never the pushed head of a branch has no hosted run, and
-of those only the commits a decision entry names are listed. No commit between two pushed heads was
-tested for this page unless it is listed below.
+A run is here because a committed run record listed it (`make ci-red-history` copies those from
+`docs/CI-RUNS.json`) or because an observation listed at the foot of this page read it from GitHub's
+listing of the workflow's runs (`make ci-red-history-observe`). A red run that neither saw is not here:
+one GitHub no longer listed, one created after the last observation, one on a commit that was not in
+the history the observation was taken at. A commit that was never the pushed head of a branch has no
+hosted run, and of those only the commits a decision entry names are listed. No commit between two
+pushed heads was tested for this page unless it is listed below.
+
+**No commit records its own run.**
+A run exists only after its commit is pushed, so the ledger inside a commit never holds that commit's
+own run. `make check-ci-red-history STRICT=1` says where the ledger's knowledge ends: the newest
+observation taken at an ancestor of the commit checked, and the commits after it. It passes when those
+commits change only the record of runs, and names them as an unobserved tail; it fails when they
+change anything else, since nobody has then looked for their runs.
 
 **Nothing is removed from this page.**
 `make check-ci-red-history` fails when a run or a commit that any committed version of the ledger held
@@ -148,3 +158,7 @@ when this page is not the rendering of the ledger.
   ```
   check-registered-boundaries: 9 locked files match docs/REGISTERED-RECORDS.sha256; 8 registered sections match docs/REGISTERED-SECTIONS.sha256; 13 post-hoc artifacts are labelled, their verdict copies equal the records, every boolean in a derived artifact is accounted for, no surface or prose file states a verdict against its record, 2 post-hoc companions are labelled, verdict-free and named by no registered surface, and no source on a registered verdict's path names a post-hoc artifact.
   ```
+
+## Observations of GitHub's listing
+
+None is recorded: every run above was copied from a committed run record.
