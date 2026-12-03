@@ -497,6 +497,37 @@ The record is current while nothing under `paper/` other than
 `.zenodo.json`, changes. Cases A and B of the second read apply with `7605de7` in place of
 `2995d29`. The section below is unchanged: no person has read any page.
 
+## The additions after the fifth read (D200): what L29 and L30 named, on no candidate
+
+Made on `hillclimb/w12/vernier-paper-limitations-deviation-disclosure`, cut from the eleventh
+integrated head, for the eleventh-wave verifier's N3. The table above is a dated record and is
+not edited; L29 and L30 stay listed there and in `docs/PAPER-READ-LEDGER.json`, which is of the
+candidate `7605de7`. Each addition has a test in `tests/test_paper_limitations_disclosure.py`.
+No number was typed, and no macro or generated file changed: every figure in the added text is
+a macro the reporting section already prints.
+
+| # | Where | Was | Now |
+|---|---|---|---|
+| K6 (L29) | Limitations | No item for what D181, D182 and D192 added. | Three items: the comparison of gold with unlabelled frames is weak, with the differences it could have separated and the pooled tests; the jackknife intervals on the design effects do not hold their level, miss on one side, and leave the registered verdict on H2 as it is; the tests of shared judge error are one-sided, with no side or family registered. |
+| K7 (L30) | Table 11, last row | Named neither the comparison of gold with unlabelled frames nor the simulated coverage of the jackknife intervals. | Names both, and the two-sided readings of the dependence tests and the families their correction is taken over, each with the section that reports it. |
+
+L31 is left: the conclusion's page is a layout matter and no layout was changed.
+
+**What was looked at, and what was not.** The work tree's `paper/` was copied outside the
+tracked tree and compiled once with the command `make paper` uses. The log reports no overfull
+box, the PDF has as many pages as the candidate record's, the three items sit on the pages
+L29 names and the row on the page L30 names, and the table and its caption end on that page.
+The extracted text of those pages was read by the program that wrote the items. No page was
+drawn and read as printed, no page text digest was taken, and nothing was added to the ledger:
+**this is not a read, by a program or by a person.** The scratch PDF is not committed and its
+footer carries the stale stamp.
+
+**No candidate record is of this text.** `docs/PAPER-RC.{json,md}` were stale before this
+change (D194) and are more so after it: the Limitations and Table 11 now differ from every
+build a read has covered. `docs/PAPER-READ-COVERAGE.{json,md}` were not regenerated. The next
+candidate record needs a read of the pages these additions touch, and the ledger's L29 and L30
+are then for that read to close or keep.
+
 ## A read by a person
 
 None is recorded. When an author reads the candidate:
