@@ -676,7 +676,7 @@ check-privacy-receipt:  ## Any clone, writes nothing: `check-privacy-compare`, p
 privacy-close-plan:  ## Any clone, offline, writes nothing, searches nothing: whether the absence record is of this tree, behind it by close residue only, or behind (with each reason), and the next step of the close order. Exit 0 when a closed head could rest on the record as it stands.
 	python3 scripts/privacy_receipt.py close-plan
 
-privacy-close-attacks:  ## Any full clone, scratch repositories of public sentences only: attack the close order (the residue rule, retakes after the record, the stamp), under the rule of the eleventh integrated head and under this tree's, and write docs/PRIVACY-CLOSE-ATTACKS.{json,md}. Nothing private is read or simulated.
+privacy-close-attacks:  ## Any full clone, scratch repositories only: attack the close order (the residue rule, retakes after the record, the stamp, a canary where no blob is, git's environment, a machine that holds a docs/private, a receipt in the tree), under the rules of the eleventh and twelfth integrated heads and under this tree's, and write docs/PRIVACY-CLOSE-ATTACKS.{json,md}. The repository's docs/private/ is never read; a scratch one is empty or holds synthetic words.
 	python3 scripts/privacy_close_attacks.py
 
 check-privacy-close-attacks:  ## Any clone, writes nothing: rerun the attacks and compare with the committed report; fails if an attack does not end as it declares. Also held by tests/test_privacy_close_attacks.py.

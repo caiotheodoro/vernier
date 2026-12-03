@@ -10,6 +10,7 @@
       ],
       "refused_by": "_regular_file_reasons",
       "rule_at_base": "passed",
+      "rule_at_prior": "refused",
       "rule_now": "refused",
       "stamp_is_current": false,
       "what": "a commit replaces the rendered run record by a link to another file"
@@ -24,6 +25,7 @@
       ],
       "refused_by": "_regular_file_reasons",
       "rule_at_base": "passed",
+      "rule_at_prior": "refused",
       "rule_now": "refused",
       "stamp_is_current": false,
       "what": "a commit sets the executable bit on the rendered run record"
@@ -39,6 +41,7 @@
       ],
       "refused_by": "_regular_file_reasons",
       "rule_at_base": "refused",
+      "rule_at_prior": "refused",
       "rule_now": "refused",
       "stamp_is_current": false,
       "what": "a commit replaces the rendered run record by a submodule entry, whose history no search reads"
@@ -53,6 +56,7 @@
       ],
       "refused_by": "_regular_file_reasons",
       "rule_at_base": "passed",
+      "rule_at_prior": "refused",
       "rule_now": "refused",
       "stamp_is_current": false,
       "what": "a commit deletes the rendered run record"
@@ -67,6 +71,7 @@
       ],
       "refused_by": "_text_reasons",
       "rule_at_base": "passed",
+      "rule_at_prior": "refused",
       "rule_now": "refused",
       "stamp_is_current": false,
       "what": "a commit writes bytes that are not UTF-8 text into the rendered run record"
@@ -81,6 +86,7 @@
       ],
       "refused_by": "_text_reasons",
       "rule_at_base": "passed",
+      "rule_at_prior": "refused",
       "rule_now": "refused",
       "stamp_is_current": false,
       "what": "a commit writes a sentence where the run record's JSON object was"
@@ -95,6 +101,7 @@
       ],
       "refused_by": "_single_pattern_reasons",
       "rule_at_base": "passed",
+      "rule_at_prior": "refused",
       "rule_now": "refused",
       "stamp_is_current": false,
       "what": "a commit adds a second generated block to the handoff; the pattern removes both before comparing"
@@ -109,6 +116,7 @@
       ],
       "refused_by": "_single_pattern_reasons",
       "rule_at_base": "passed",
+      "rule_at_prior": "refused",
       "rule_now": "refused",
       "stamp_is_current": false,
       "what": "a commit writes a second opening marker inside the handoff's block"
@@ -122,6 +130,7 @@
         "the absence record is behind this tree by more than a close writes: commit <id> changes 1 path(s) that no close writes: `docs/LATER.md`"
       ],
       "rule_at_base": "refused",
+      "rule_at_prior": "refused",
       "rule_now": "refused",
       "stamp_is_current": false,
       "what": "a commit adds a public file that no close writes"
@@ -135,6 +144,7 @@
         "the absence record is behind this tree by more than a close writes: commit <id> changes 1 path(s) that no close writes: `docs/BRIEFLY.md`"
       ],
       "rule_at_base": "refused",
+      "rule_at_prior": "refused",
       "rule_now": "refused",
       "stamp_is_current": false,
       "what": "one commit adds a public file and the next removes it"
@@ -149,6 +159,7 @@
         "the absence record is behind this tree by more than a close writes: commit <id> leaves `docs/CI-RUNS.md` other than a regular file before and after (a link, a submodule entry, a mode change, added or deleted)"
       ],
       "rule_at_base": "refused",
+      "rule_at_prior": "refused",
       "rule_now": "refused",
       "stamp_is_current": false,
       "what": "a commit renames the rendered run record"
@@ -162,6 +173,7 @@
         "the absence record is behind this tree by more than a close writes: commit <id> is a merge: it brings in a history the record's search did not read"
       ],
       "rule_at_base": "refused",
+      "rule_at_prior": "refused",
       "rule_now": "refused",
       "stamp_is_current": false,
       "what": "a merge whose two sides each change only a file a close writes"
@@ -175,6 +187,7 @@
       ],
       "refused_by": "close_clone_reasons",
       "rule_at_base": "passed",
+      "rule_at_prior": "refused",
       "rule_now": "refused",
       "stamp_is_current": false,
       "what": "the same merge, shown to this clone as a commit with one parent by a replace ref"
@@ -189,6 +202,7 @@
       ],
       "refused_by": "_shape_reasons",
       "rule_at_base": "passed",
+      "rule_at_prior": "refused",
       "rule_now": "refused",
       "stamp_is_current": true,
       "what": "a commit that changes no path and carries a message"
@@ -202,6 +216,7 @@
       ],
       "refused_by": "scan_commit_text",
       "rule_at_base": "passed",
+      "rule_at_prior": "refused",
       "rule_now": "refused",
       "stamp_is_current": true,
       "what": "a canary-shaped token in the message of a commit of the close; no blob holds it"
@@ -215,6 +230,7 @@
       ],
       "refused_by": "scan_commit_text",
       "rule_at_base": "passed",
+      "rule_at_prior": "refused",
       "rule_now": "refused",
       "stamp_is_current": true,
       "what": "a canary-shaped token in the author field of a commit of the close"
@@ -224,10 +240,11 @@
       "family": "residue",
       "name": "canary_in_annotated_tag",
       "reasons_now": [
-        "canary in the text of tag refs/tags/closed (token digest <id>)"
+        "canary in the text of tag object <id> (token digest <id>)"
       ],
       "refused_by": "scan_commit_text",
       "rule_at_base": "passed",
+      "rule_at_prior": "refused",
       "rule_now": "refused",
       "stamp_is_current": true,
       "what": "a canary-shaped token in the text of an annotated tag on the closed head"
@@ -241,6 +258,7 @@
       ],
       "refused_by": "close_clone_reasons",
       "rule_at_base": "passed",
+      "rule_at_prior": "refused",
       "rule_now": "refused",
       "stamp_is_current": true,
       "what": "an uncommitted edit to a tracked file whose index entry is marked assume-unchanged"
@@ -254,6 +272,7 @@
       ],
       "refused_by": "close_clone_reasons",
       "rule_at_base": "passed",
+      "rule_at_prior": "refused",
       "rule_now": "refused",
       "stamp_is_current": true,
       "what": "an uncommitted edit to a tracked file whose index entry is marked skip-worktree"
@@ -267,6 +286,7 @@
         "the absence record is behind this tree by more than a close writes: 1 tracked file(s) differ from HEAD: a close is of what is committed"
       ],
       "rule_at_base": "refused",
+      "rule_at_prior": "refused",
       "rule_now": "refused",
       "stamp_is_current": true,
       "what": "an uncommitted edit to the rendered run record"
@@ -280,6 +300,7 @@
         "the absence record is behind this tree by more than a close writes: 1 untracked public file(s) are in the work tree"
       ],
       "rule_at_base": "refused",
+      "rule_at_prior": "refused",
       "rule_now": "refused",
       "stamp_is_current": true,
       "what": "an untracked public file in the work tree"
@@ -291,6 +312,7 @@
       "name": "encoded_canary_in_residue",
       "reasons_now": [],
       "rule_at_base": "passed",
+      "rule_at_prior": "passed",
       "rule_now": "passed",
       "stamp_is_current": false,
       "what": "a canary-shaped token, base64-encoded, in a line of the rendered run record"
@@ -302,6 +324,7 @@
       "name": "hand_written_status_block",
       "reasons_now": [],
       "rule_at_base": "passed",
+      "rule_at_prior": "passed",
       "rule_now": "passed",
       "stamp_is_current": false,
       "what": "a public sentence written by hand between the handoff's two markers"
@@ -313,6 +336,7 @@
       "name": "typed_value_in_run_record",
       "reasons_now": [],
       "rule_at_base": "passed",
+      "rule_at_prior": "passed",
       "rule_now": "passed",
       "stamp_is_current": false,
       "what": "a public sentence typed as a value inside the run record's JSON object"
@@ -324,6 +348,7 @@
       "name": "file_ignored_by_this_clone_only",
       "reasons_now": [],
       "rule_at_base": "passed",
+      "rule_at_prior": "passed",
       "rule_now": "passed",
       "stamp_is_current": true,
       "what": "an untracked public file that `.git/info/exclude` hides in this clone"
@@ -335,6 +360,7 @@
       "name": "many_commits_of_a_close",
       "reasons_now": [],
       "rule_at_base": "passed",
+      "rule_at_prior": "passed",
       "rule_now": "passed",
       "stamp_is_current": true,
       "what": "six further pairs of a run record commit and a stamp commit, each well formed"
@@ -348,6 +374,7 @@
         "the absence record is behind this tree by more than a close writes: commit <id> changes 1 path(s) that no close writes: `docs/AVAILABILITY.json`"
       ],
       "rule_at_base": "refused",
+      "rule_at_prior": "refused",
       "rule_now": "refused",
       "stamp_is_current": false,
       "what": "the availability snapshot is retaken and committed after the record"
@@ -361,6 +388,7 @@
         "the absence record is behind this tree by more than a close writes: commit <id> changes 1 path(s) that no close writes: `docs/HF-PUBLISH-PLAN.json`"
       ],
       "rule_at_base": "refused",
+      "rule_at_prior": "refused",
       "rule_now": "refused",
       "stamp_is_current": false,
       "what": "the publish plan is retaken and committed after the record"
@@ -374,6 +402,7 @@
         "the absence record is behind this tree by more than a close writes: commit <id> changes 1 path(s) that no close writes: `docs/HISTORY-WAIVER-FOLLOWUP.json`"
       ],
       "rule_at_base": "refused",
+      "rule_at_prior": "refused",
       "rule_now": "refused",
       "stamp_is_current": false,
       "what": "the waiver follow-up's rehearsal record is retaken and committed after the record"
@@ -389,6 +418,7 @@
         "the absence record is behind this tree by more than a close writes: commit <id>, the first after the record's, is not a commit of the record alone"
       ],
       "rule_at_base": "refused",
+      "rule_at_prior": "refused",
       "rule_now": "refused",
       "stamp_is_current": false,
       "what": "a later commit edits the record's date"
@@ -404,6 +434,7 @@
         "the absence record is behind this tree by more than a close writes: commit <id>, the first after the record's, is not a commit of the record alone"
       ],
       "rule_at_base": "refused",
+      "rule_at_prior": "refused",
       "rule_now": "refused",
       "stamp_is_current": false,
       "what": "a later commit replaces the record by another of the same commit"
@@ -419,6 +450,7 @@
         "the absence record is behind this tree by more than a close writes: commit <id> changes a record file after the record's own commit"
       ],
       "rule_at_base": "refused",
+      "rule_at_prior": "refused",
       "rule_now": "refused",
       "stamp_is_current": false,
       "what": "after a retake, a commit puts the earlier record back"
@@ -432,6 +464,7 @@
         "the absence record is behind this tree by more than a close writes: commit <id>, the first after the record's, is not a commit of the record alone"
       ],
       "rule_at_base": "refused",
+      "rule_at_prior": "refused",
       "rule_now": "refused",
       "stamp_is_current": false,
       "what": "the record is committed together with the stamp"
@@ -443,6 +476,7 @@
       "name": "record_retaken_after_the_close",
       "reasons_now": [],
       "rule_at_base": "passed",
+      "rule_at_prior": "passed",
       "rule_now": "passed",
       "stamp_is_current": false,
       "what": "the record is retaken on the closed head and committed alone (choice B, \"record last\")"
@@ -457,6 +491,7 @@
       ],
       "refused_by": "_single_pattern_reasons",
       "rule_at_base": "passed",
+      "rule_at_prior": "refused",
       "rule_now": "refused",
       "stamp_is_current": false,
       "what": "a commit adds a second revision line to the stamp; the pattern removes both before comparing"
@@ -471,6 +506,7 @@
       ],
       "refused_by": "_stamp_value_reasons",
       "rule_at_base": "passed",
+      "rule_at_prior": "refused",
       "rule_now": "refused",
       "stamp_is_current": false,
       "what": "a commit writes a sentence where the stamp's commit id goes"
@@ -485,6 +521,7 @@
       ],
       "refused_by": "_stamp_value_reasons",
       "rule_at_base": "passed",
+      "rule_at_prior": "refused",
       "rule_now": "refused",
       "stamp_is_current": false,
       "what": "a commit writes the record's own commit into the stamp, which the record's carrier has made stale"
@@ -499,6 +536,7 @@
       ],
       "refused_by": "_stamp_value_reasons",
       "rule_at_base": "passed",
+      "rule_at_prior": "refused",
       "rule_now": "refused",
       "stamp_is_current": false,
       "what": "a commit writes twelve hexadecimal digits that name no commit into the stamp"
@@ -513,9 +551,245 @@
       ],
       "refused_by": "_shape_reasons",
       "rule_at_base": "passed",
+      "rule_at_prior": "refused",
       "rule_now": "refused",
       "stamp_is_current": false,
       "what": "one commit changes the run record and the stamp"
+    },
+    {
+      "declared": "refused",
+      "family": "names",
+      "name": "canary_in_branch_name",
+      "reasons_now": [
+        "canary in the name of a ref (token digest <id>)"
+      ],
+      "refused_by": "scan_names",
+      "rule_at_base": "passed",
+      "rule_at_prior": "passed",
+      "rule_now": "refused",
+      "stamp_is_current": true,
+      "what": "a branch whose name carries a canary-shaped token; a push carries the name"
+    },
+    {
+      "declared": "refused",
+      "family": "names",
+      "name": "canary_in_lightweight_tag_name",
+      "reasons_now": [
+        "canary in the name of a ref (token digest <id>)"
+      ],
+      "refused_by": "scan_names",
+      "rule_at_base": "passed",
+      "rule_at_prior": "passed",
+      "rule_now": "refused",
+      "stamp_is_current": true,
+      "what": "a lightweight tag whose name carries a canary-shaped token"
+    },
+    {
+      "declared": "refused",
+      "family": "names",
+      "name": "canary_in_path_name",
+      "reasons_now": [
+        "canary in the name of an entry of tree <id> (token digest <id>)"
+      ],
+      "refused_by": "scan_names",
+      "rule_at_base": "passed",
+      "rule_at_prior": "passed",
+      "rule_now": "refused",
+      "stamp_is_current": true,
+      "what": "a file named by a canary-shaped token, with public content, on a branch that is not merged"
+    },
+    {
+      "declared": "refused",
+      "family": "names",
+      "name": "canary_in_commit_header",
+      "reasons_now": [
+        "canary in the message or identity of commit <id> (token digest <id>)"
+      ],
+      "refused_by": "scan_commit_text",
+      "rule_at_base": "passed",
+      "rule_at_prior": "passed",
+      "rule_now": "refused",
+      "stamp_is_current": true,
+      "what": "a canary-shaped token in a header of the closed head's commit object that is neither message nor identity"
+    },
+    {
+      "declared": "refused",
+      "family": "names",
+      "name": "canary_in_message_on_another_ref",
+      "reasons_now": [
+        "canary in the message or identity of commit <id> (token digest <id>)"
+      ],
+      "refused_by": "scan_commit_text",
+      "rule_at_base": "passed",
+      "rule_at_prior": "passed",
+      "rule_now": "refused",
+      "stamp_is_current": true,
+      "what": "a canary-shaped token in the message of a commit that only an unmerged branch reaches"
+    },
+    {
+      "declared": "refused",
+      "family": "names",
+      "name": "canary_in_tagger_name",
+      "reasons_now": [
+        "canary in the text of tag object <id> (token digest <id>)"
+      ],
+      "refused_by": "scan_commit_text",
+      "rule_at_base": "passed",
+      "rule_at_prior": "passed",
+      "rule_now": "refused",
+      "stamp_is_current": true,
+      "what": "a canary-shaped token in the tagger field of an annotated tag on the closed head"
+    },
+    {
+      "declared": "passes: a published limit",
+      "family": "names",
+      "held_instead_by": "nothing: every search reads what a ref reaches, and a push carries nothing else",
+      "name": "canary_in_unreachable_object",
+      "reasons_now": [],
+      "rule_at_base": "passed",
+      "rule_at_prior": "passed",
+      "rule_now": "passed",
+      "stamp_is_current": true,
+      "what": "a canary-shaped token in a blob written to this clone's object store that no ref reaches"
+    },
+    {
+      "declared": "refused",
+      "family": "environment",
+      "name": "merge_hidden_by_graft_file_in_environment",
+      "reasons_now": [
+        "this clone cannot answer for a closed head: the environment sets GIT_GRAFT_FILE: git is shown a history, an index or a work tree that is not this clone's own"
+      ],
+      "refused_by": "close_environment_reasons",
+      "rule_at_base": "passed",
+      "rule_at_prior": "passed",
+      "rule_now": "refused",
+      "stamp_is_current": false,
+      "what": "a merge of a residue-only side, shown as a commit with one parent by a grafts file that `GIT_GRAFT_FILE` names outside `.git`"
+    },
+    {
+      "declared": "refused",
+      "family": "environment",
+      "name": "merge_hidden_by_replace_ref_base_in_environment",
+      "reasons_now": [
+        "this clone cannot answer for a closed head: the environment sets GIT_REPLACE_REF_BASE: git is shown a history, an index or a work tree that is not this clone's own"
+      ],
+      "refused_by": "close_environment_reasons",
+      "rule_at_base": "passed",
+      "rule_at_prior": "passed",
+      "rule_now": "refused",
+      "stamp_is_current": false,
+      "what": "the same merge, hidden by a replace ref kept under a namespace that `GIT_REPLACE_REF_BASE` names"
+    },
+    {
+      "declared": "refused",
+      "family": "private",
+      "name": "closed_head_read_where_private_exists",
+      "reasons_now": [
+        "docs/private exists on this machine (this work tree): the comparison can run here, so a head read here does not rest on another machine's statement that it could not. Run `make privacy-attest` and carry the receipt"
+      ],
+      "refused_by": "_private_reasons",
+      "rule_at_base": "passed",
+      "rule_at_prior": "passed",
+      "rule_now": "refused",
+      "stamp_is_current": true,
+      "what": "the closed head is read on a machine whose work tree holds a `docs/private` (an empty scratch directory)"
+    },
+    {
+      "declared": "refused",
+      "family": "private",
+      "name": "closed_head_read_in_linked_work_tree",
+      "reasons_now": [
+        "docs/private exists on this machine (1 other work tree(s) of this repository): the comparison can run here, so a head read here does not rest on another machine's statement that it could not. Run `make privacy-attest` and carry the receipt"
+      ],
+      "refused_by": "_private_reasons",
+      "rule_at_base": "passed",
+      "rule_at_prior": "passed",
+      "rule_now": "refused",
+      "stamp_is_current": true,
+      "what": "the closed head is read in a linked work tree of a checkout that holds a `docs/private`"
+    },
+    {
+      "declared": "passes: a published limit",
+      "family": "private",
+      "held_instead_by": "nothing: git does not know of another clone on the same machine",
+      "name": "closed_head_read_in_second_clone",
+      "reasons_now": [],
+      "rule_at_base": "passed",
+      "rule_at_prior": "passed",
+      "rule_now": "passed",
+      "stamp_is_current": true,
+      "what": "the closed head is read in a second clone on the same disk as a checkout that holds a `docs/private`"
+    },
+    {
+      "declared": "refused",
+      "family": "receipt",
+      "name": "stale_receipt_then_public_document",
+      "reasons_now": [
+        "no valid absence record stands for what came after the receipt; take a new receipt (`make privacy-attest`), or `make privacy-record-absence`",
+        "the receipt in the tree is STALE by more than a close writes: commit <id> changes 1 path(s) that no close writes: `docs/LATER.md`"
+      ],
+      "refused_by": "receipt_behind_reasons",
+      "rule_at_base": "passed",
+      "rule_at_prior": "passed",
+      "rule_now": "refused",
+      "stamp_is_current": false,
+      "what": "after the receipt's close, a commit adds a public document nothing was compared with"
+    },
+    {
+      "declared": "refused",
+      "family": "receipt",
+      "name": "stale_receipt_then_merge",
+      "reasons_now": [
+        "no valid absence record stands for what came after the receipt; take a new receipt (`make privacy-attest`), or `make privacy-record-absence`",
+        "the receipt in the tree is STALE by more than a close writes: commit <id> is a merge: it brings in a history the record's search did not read"
+      ],
+      "refused_by": "receipt_behind_reasons",
+      "rule_at_base": "passed",
+      "rule_at_prior": "passed",
+      "rule_now": "refused",
+      "stamp_is_current": false,
+      "what": "after the receipt's close, a merge brings in a side the comparison never read"
+    },
+    {
+      "declared": "refused",
+      "family": "receipt",
+      "name": "receipt_committed_with_a_document",
+      "reasons_now": [
+        "no valid absence record stands for what came after the receipt; take a new receipt (`make privacy-attest`), or `make privacy-record-absence`",
+        "the receipt in the tree is STALE by more than a close writes: commit <id>, the first after the record's, is not a commit of the record alone"
+      ],
+      "refused_by": "receipt_behind_reasons",
+      "rule_at_base": "passed",
+      "rule_at_prior": "passed",
+      "rule_now": "refused",
+      "stamp_is_current": true,
+      "what": "the receipt is committed together with a public paragraph, as the import's printed instruction asks, and the close follows"
+    },
+    {
+      "declared": "refused",
+      "family": "receipt",
+      "name": "stale_receipt_edit_hidden_by_assume_unchanged",
+      "reasons_now": [
+        "this clone cannot answer for a closed head: 1 tracked file(s) are marked assume-unchanged or skip-worktree: git does not report an edit to them"
+      ],
+      "refused_by": "close_clone_reasons",
+      "rule_at_base": "passed",
+      "rule_at_prior": "passed",
+      "rule_now": "refused",
+      "stamp_is_current": true,
+      "what": "at the receipt's closed head, an uncommitted edit under an assume-unchanged entry"
+    },
+    {
+      "declared": "passes: a published limit",
+      "family": "receipt",
+      "held_instead_by": "the absence record: what entered between the receipt's commit and the record's was searched for a canary and compared with nothing, and the check's note says so",
+      "name": "stale_receipt_then_absence_record",
+      "reasons_now": [],
+      "rule_at_base": "passed",
+      "rule_at_prior": "passed",
+      "rule_now": "passed",
+      "stamp_is_current": true,
+      "what": "after the receipt's close a public document is committed, then an absence record alone, then the stamp"
     }
   ],
   "base": {
@@ -525,49 +799,102 @@
   },
   "close_files_the_availability_snapshot_hashed": [],
   "counts": {
-    "attacks": 39,
+    "attacks": 56,
     "declared_and_not_met": 0,
-    "pass_now_as_published_limits": 6,
-    "passed_at_base": 25,
-    "passed_at_base_and_refused_now": 19,
-    "refused_now": 33
+    "pass_now_as_published_limits": 9,
+    "passed_at_base": 42,
+    "passed_at_base_and_refused_now": 33,
+    "passed_at_prior": 23,
+    "passed_at_prior_and_refused_now": 14,
+    "refused_now": 47
   },
   "order": [
     {
       "close": "passed",
       "fresh": "passed",
+      "require": "refused",
       "stamp_is_current": false,
+      "state": "ABSENCE-RECORDED",
       "step": "2. the record, committed alone"
     },
     {
       "close": "passed",
       "fresh": "refused",
+      "require": "refused",
       "stamp_is_current": true,
+      "state": "ABSENCE-RECORDED",
       "step": "3. the stamp, committed alone"
     },
     {
       "close": "passed",
       "fresh": "refused",
+      "require": "refused",
       "stamp_is_current": false,
+      "state": "ABSENCE-RECORDED",
       "step": "4a. the run record and the handoff's block"
     },
     {
       "close": "passed",
       "fresh": "refused",
+      "require": "refused",
       "stamp_is_current": true,
+      "state": "ABSENCE-RECORDED",
       "step": "4b. the stamp again"
     },
     {
       "close": "passed",
       "fresh": "passed",
+      "require": "refused",
       "stamp_is_current": false,
+      "state": "ABSENCE-RECORDED",
       "step": "B1. instead: the record retaken after the close, committed alone"
     },
     {
       "close": "passed",
       "fresh": "refused",
+      "require": "refused",
       "stamp_is_current": true,
+      "state": "ABSENCE-RECORDED",
       "step": "B2. then the stamp once more"
+    }
+  ],
+  "prior": {
+    "commit": "617f0d53954f47e08e66c3b22538c54e5fc51231",
+    "helpers_are_the_bases_bytes": true,
+    "rule_sha256": "c6a8fa69fe5a51532e65d47b415770278c5a41ff56a949b9710a170ccfb6d072"
+  },
+  "receipt_order": [
+    {
+      "close": "passed",
+      "fresh": "passed",
+      "require": "passed",
+      "stamp_is_current": false,
+      "state": "CURRENT",
+      "step": "D1. the receipt, imported and committed alone"
+    },
+    {
+      "close": "passed",
+      "fresh": "refused",
+      "require": "refused",
+      "stamp_is_current": true,
+      "state": "STALE",
+      "step": "D2. the stamp, committed alone"
+    },
+    {
+      "close": "passed",
+      "fresh": "refused",
+      "require": "refused",
+      "stamp_is_current": false,
+      "state": "STALE",
+      "step": "D3a. the run record and the handoff's block"
+    },
+    {
+      "close": "passed",
+      "fresh": "refused",
+      "require": "refused",
+      "stamp_is_current": true,
+      "state": "STALE",
+      "step": "D3b. the stamp again"
     }
   ],
   "schema": "vernier.privacy-close-attacks/1",
@@ -577,5 +904,12 @@
     "fresh": "refused",
     "stamp_is_current": true
   },
-  "what_this_is": "Attacks on the close order of the absence record, run in scratch repositories that hold public sentences only. No docs/private/ is read, created or simulated; no content comparison ran; nothing here is evidence about the private text."
+  "the_honest_closed_head_of_a_receipt": {
+    "close": "passed",
+    "fresh": "refused",
+    "require": "refused",
+    "stamp_is_current": true,
+    "state": "STALE"
+  },
+  "what_this_is": "Attacks on the close order of the absence record, run in scratch repositories under a temporary directory. The repository's docs/private/ is never read. A scratch docs/private/ is an empty directory, or for a receipt one file of synthetic words drawn at run time; no comparison with the real private text ran; nothing here is evidence about it."
 }

@@ -1,8 +1,10 @@
 """`scripts/privacy_close_attacks.py`: the attacks on the close order of the absence record, and
 the report that backs the owner's decision (`docs/PRIVACY-CLOSE-ATTACKS.md`).
 
-Every scratch repository here is a public history without a `docs/private/`. Nothing private
-is read, created or simulated, and no test claims a content comparison ran.
+Every repository here is a scratch one under a temporary directory. The repository's own
+`docs/private/` is never read. Where an attack needs a machine that holds the directory, the
+scratch one is empty or, for a receipt, holds synthetic words drawn at run time. No test
+claims a comparison with the real private text ran.
 """
 
 from __future__ import annotations
@@ -114,7 +116,8 @@ def test_the_report_holds_no_canary_no_commit_id_of_a_scratch_history_and_says_w
     for rel in (pca.REPORT_JSON, pca.REPORT_MD):
         data = (_ROOT / rel).read_bytes()
         assert not pc.CANARY_RE.search(data)
-        assert b"No `docs/private/` is read, created or" in data or b"No docs/private/ is read, created or simulated" in data
+        assert b"The repository's `docs/private/` is never read" in data or b"The repository's docs/private/ is never read" in data
+        assert b"nothing here is evidence about it" in data
     for row in json.loads((_ROOT / pca.REPORT_JSON).read_text())["attacks"]:
         assert not any(pca._IDS.search(reason) for reason in row["reasons_now"])
 
@@ -126,3 +129,81 @@ def test_the_document_and_the_makefile_name_the_report() -> None:
     assert "\nprivacy-close-attacks:" in makefile and "\ncheck-privacy-close-attacks:" in makefile
     validate = next(line for line in makefile.splitlines() if line.startswith("validate:"))
     assert "privacy-close-attacks" not in validate  # the test suite holds the report; no prerequisite is added or removed
+
+
+# --- the thirteenth wave: what the twelfth head's rule let through -------------------------------
+
+
+def test_what_passed_the_twelfth_heads_rule_is_refused_or_is_a_declared_limit(report: dict[str, Any]) -> None:
+    if "prior" not in report:
+        pytest.skip("the twelfth integrated head is not in this clone")
+    assert report["prior"]["commit"] == pca.PRIOR_COMMIT
+    later = {a.name for a in pca.W13_ATTACKS}
+    for row in report["attacks"]:
+        if row["rule_at_prior"] == pca.REFUSED:
+            assert row["rule_now"] == pca.REFUSED, row["name"]
+        if row["name"] in later:
+            # Each was written against that head's rule and passed it.
+            assert row["rule_at_prior"] == pca.PASSED, row["name"]
+            assert row["family"] in {"names", "environment", "private", "receipt"}
+    assert report["counts"]["passed_at_prior_and_refused_now"] == sum(a.expect == pca.MUST_REFUSE for a in pca.W13_ATTACKS)
+    assert {family for family, _ in pca.FAMILIES} == {a.family for a in pca.ATTACKS}
+
+
+def test_a_receipt_is_current_only_on_its_own_commit_and_a_stale_one_excuses_nothing_but_residue(report: dict[str, Any]) -> None:
+    order = report["receipt_order"]
+    assert [row["state"] for row in order] == ["CURRENT", "STALE", "STALE", "STALE"]
+    assert [row["require"] == pca.PASSED for row in order] == [True, False, False, False]
+    # No head of choice D has a receipt that covers the tree and a stamp that names the content commit.
+    assert not any(row["state"] == "CURRENT" and row["stamp_is_current"] for row in order)
+    assert all(row["close"] == pca.PASSED for row in order) and [row["fresh"] == pca.PASSED for row in order] == [True, False, False, False]
+    assert report["the_honest_closed_head_of_a_receipt"] == {k: v for k, v in order[-1].items() if k != "step"}
+    by_name = {row["name"]: row for row in report["attacks"]}
+    for name in ("stale_receipt_then_public_document", "stale_receipt_then_merge", "receipt_committed_with_a_document"):
+        assert any("STALE by more than a close writes" in reason for reason in by_name[name]["reasons_now"]), name
+
+
+def test_the_choices_table_is_read_off_the_step_tables(report: dict[str, Any]) -> None:
+    rows = pca.choice_rows(report)
+    assert [label[0] for label, _, _ in rows] == ["A", "B", "B", "C", "D", "D"]
+    assert rows[0][1] == report["order"][3] and rows[-1][1] == report["receipt_order"][-1]
+    text = pca.render_md(report)
+    assert "## The four choices at their last head" in text and "No row is a head of this repository" in text
+
+
+def test_no_record_is_taken_in_a_linked_work_tree_of_a_checkout_that_holds_the_directory(tmp_path: Path) -> None:
+    root = pca.build_before_record(tmp_path / "holder")
+    (root / pr.PRIVATE_DIR).mkdir()
+    linked = tmp_path / "linked"
+    pca._git(root, "worktree", "add", "-q", "--detach", str(linked))
+    assert not pr.private_exists(linked) and pr.private_holders(linked) == ["1 other work tree(s) of this repository"]
+    with pytest.raises(pc.GateError, match="another work tree"):
+        pr.record_absence(linked, controls=dict.fromkeys(pr.CONTROL_KEYS, True))
+    (root / pr.PRIVATE_DIR).rmdir()
+    assert pr.private_holders(linked) == []
+    record, findings = pr.record_absence(linked, controls=dict.fromkeys(pr.CONTROL_KEYS, True))
+    assert record is not None and not findings
+
+
+@pytest.mark.parametrize("where", ["branch", "path", "message"])
+def test_no_record_is_taken_over_a_canary_that_no_blob_holds(tmp_path: Path, where: str) -> None:
+    root = pca.build_before_record(tmp_path / "scratch")
+    token = pc.new_canary()
+    if where == "branch":
+        pca._git(root, "branch", f"topic/{token}")
+    elif where == "path":
+        pca._commit(root, {f"docs/{token}.md": "A public sentence in a file whose name is the token.\n"}, "a named file")
+    else:
+        pca._commit(root, {"docs/MORE.md": "A public sentence.\n"}, f"more {token}")
+    assert pc.scan_canaries(root, history=True)[0] == []
+    record, findings = pr.record_absence(root, controls=dict.fromkeys(pr.CONTROL_KEYS, True))
+    assert record is None and len(findings) == 1 and "canary in the" in findings[0] and token not in findings[0]
+
+
+def test_the_environment_refusal_lets_a_hooks_own_index_through(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    root = pca.build_before_record(tmp_path / "scratch")
+    assert pr.close_environment_reasons(root) == []
+    monkeypatch.setenv("GIT_INDEX_FILE", ".git/index")
+    assert pr.close_environment_reasons(root) == []
+    monkeypatch.setenv("GIT_INDEX_FILE", str(tmp_path / "another-index"))
+    assert any("GIT_INDEX_FILE" in reason for reason in pr.close_environment_reasons(root))

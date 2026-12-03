@@ -51,6 +51,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
@@ -177,6 +178,37 @@ def private_exists(root: Path) -> bool:
     return os.path.lexists(root / PRIVATE_DIR)
 
 
+def private_holders(root: Path) -> list[str]:
+    """Where a `docs/private` sits on this machine as far as git can say: this work tree, and
+    every other work tree of this repository (`git worktree list`). A linked work tree of a
+    checkout that holds the directory is the same machine, and the comparison can run there.
+    Labels only; nothing under the directory is opened. A second clone on the same disk is not
+    seen, and nothing in git could show it."""
+    held = ["this work tree"] if private_exists(root) else []
+    here = root.resolve()
+    listing = pc._git(root, "worktree", "list", "--porcelain", check=False) if (root / ".git").exists() else ""
+    others = 0
+    for line in listing.splitlines():
+        if line.startswith("worktree "):
+            other = Path(line[len("worktree "):])
+            if other.resolve() != here and os.path.lexists(other / PRIVATE_DIR):
+                others += 1
+    if others:
+        held.append(f"{others} other work tree(s) of this repository")
+    return held
+
+
+def _private_reasons(root: Path) -> list[str]:
+    """Why an absence record is not what a head rests on here: the directory is on this machine."""
+    held = private_holders(root)
+    if not held:
+        return []
+    return [
+        f"{PRIVATE_DIR} exists on this machine ({' and '.join(held)}): the comparison can run here, so a head read here does not rest on "
+        "another machine's statement that it could not. Run `make privacy-attest` and carry the receipt"
+    ]
+
+
 def _require(cond: bool, message: str) -> None:
     if not cond:
         raise ReceiptError(message)
@@ -199,6 +231,11 @@ def record_absence(
             f"{PRIVATE_DIR} exists here: this machine can run the comparison, so it may not record that "
             "it could not. Use `make privacy-attest`."
         )
+    if private_holders(root):
+        raise GateError(
+            f"{PRIVATE_DIR} exists in another work tree of this repository: this machine can run the comparison, so it may not "
+            "record that it could not. Use `make privacy-attest` in the work tree that holds it."
+        )
     if privacy_gate.is_shallow(root):
         raise GateError("shallow clone: history cannot be searched, so what was searched cannot be recorded")
     dirty = [
@@ -215,6 +252,9 @@ def record_absence(
 
     gate, _ = privacy_gate.run(root, require_history=True)
     canaries, n_blobs = pc.scan_canaries(root, history=True)
+    # What no blob holds: commit and tag objects, the names of refs and of tree entries. A record
+    # is not taken over a history that carries a canary there (docs/PRIVACY-CLOSE-ATTACKS.md).
+    canaries = [*canaries, *scan_commit_text(root), *scan_names(root)]
     held = protocol_controls() if controls is None else controls
     # Run where the protocol's own are run, and not recorded (see CLOSE_CONTROL_KEYS).
     closing = close_controls() if controls is None else dict.fromkeys(CLOSE_CONTROL_KEYS, True)
@@ -556,7 +596,7 @@ def _residue_commit_reasons(root: Path, parent: str, commit: str, since: str | N
     return reasons
 
 
-def close_residue(root: Path, record: dict[str, Any], rev: str = "HEAD") -> dict[str, Any]:
+def close_residue(root: Path, record: dict[str, Any], rev: str = "HEAD", *, carried: str = ABSENCE, rendered: bytes | None = None) -> dict[str, Any]:
     """Whether the history from a verified record's commit to `rev` is the record's own commit
     followed by commits of a close and nothing else. From committed objects only, so it can be
     asked of any commit that includes the record's; the work tree is `absence_standing`'s.
@@ -577,8 +617,12 @@ def close_residue(root: Path, record: dict[str, Any], rev: str = "HEAD") -> dict
        is empty and none carries the stamp together with the run record.
 
     `blobs` counts the blobs that entered since (the record files' own apart); under 1 to 3 each
-    is a version of one of the four files."""
+    is a version of one of the four files.
+
+    `carried` and `rendered` ask the same of a receipt (`receipt_residue`): the file that names
+    the commit, and its bytes. The default is the absence record."""
     commit = record["commit"]
+    expected = render(record).encode() if rendered is None else rendered
     listed = [line.split() for line in pc._git(root, "rev-list", "--reverse", "--parents", f"{commit}..{rev}").splitlines() if line]
     reasons: list[str] = []
     paths: set[str] = set()
@@ -591,7 +635,7 @@ def close_residue(root: Path, record: dict[str, Any], rev: str = "HEAD") -> dict
             continue
         touched = [p for p in pc._git(root, "diff-tree", "--no-commit-id", "--name-only", "-r", "-z", sha).split("\0") if p]
         if index == 0:
-            if parents != [commit] or touched != [ABSENCE] or pc._blob_at(root, sha, ABSENCE) != render(record).encode():
+            if parents != [commit] or touched != [carried] or pc._blob_at(root, sha, carried) != expected:
                 reasons.append(f"commit {sha[:12]}, the first after the record's, is not a commit of the record alone")
             continue
         after += 1
@@ -633,34 +677,127 @@ def close_clone_reasons(root: Path) -> list[str]:
     hidden = [line for line in pc._git(root, "ls-files", "-v").splitlines() if line[:1].islower() or line[:1] == "S"]
     if hidden:
         reasons.append(f"{len(hidden)} tracked file(s) are marked assume-unchanged or skip-worktree: git does not report an edit to them")
+    reasons += close_environment_reasons(root)
     return reasons
 
 
+# Variables that make git read a history, an object store, an index or a work tree other than
+# this clone's own. None is state a push carries, and none is in `.git`: a grafts file named by
+# GIT_GRAFT_FILE, or replace refs under a GIT_REPLACE_REF_BASE that is not `refs/replace/`, show
+# a merge as a commit with one parent exactly as the two that `close_clone_reasons` reads do.
+CLOSE_GIT_ENVIRONMENT = (
+    "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_COMMON_DIR", "GIT_DIR", "GIT_GRAFT_FILE", "GIT_INDEX_FILE", "GIT_NAMESPACE",
+    "GIT_OBJECT_DIRECTORY", "GIT_REPLACE_REF_BASE", "GIT_SHALLOW_FILE", "GIT_WORK_TREE",
+)
+
+
+def close_environment_reasons(root: Path) -> list[str]:
+    """The variables of `CLOSE_GIT_ENVIRONMENT` that are set for this run. `GIT_INDEX_FILE` is
+    let through when it names this clone's own index, which is how git sets it for a hook."""
+    names = []
+    for name in CLOSE_GIT_ENVIRONMENT:
+        value = os.environ.get(name)
+        if value is None:
+            continue
+        if name == "GIT_INDEX_FILE":
+            done = subprocess.run(["git", "-C", str(root), "rev-parse", "--absolute-git-dir"], capture_output=True, text=True, check=False, env={k: v for k, v in os.environ.items() if k != name})
+            if done.returncode == 0 and (root / value).resolve() == (Path(done.stdout.strip()) / "index").resolve():
+                continue
+        names.append(name)
+    if not names:
+        return []
+    return [f"the environment sets {', '.join(names)}: git is shown a history, an index or a work tree that is not this clone's own"]
+
+
+def _raw_objects(root: Path, shas: list[str], kinds: tuple[bytes, ...]) -> Iterator[tuple[str, bytes]]:
+    """(sha, the object's bytes as git stores them) for each listed object of one of `kinds`."""
+    proc = subprocess.Popen(["git", "-C", str(root), "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+    assert proc.stdin is not None and proc.stdout is not None
+    try:
+        for sha in shas:
+            proc.stdin.write(sha.encode() + b"\n")
+            proc.stdin.flush()
+            header = proc.stdout.readline().split()
+            if len(header) != 3:
+                continue
+            data = proc.stdout.read(int(header[2]))
+            proc.stdout.read(1)
+            if header[1] in kinds:
+                yield sha, data
+    finally:
+        proc.stdin.close()
+        proc.wait()
+
+
+def _lines(root: Path, *args: str) -> list[str]:
+    done = subprocess.run(["git", "-C", str(root), *args], capture_output=True, check=False)
+    if done.returncode != 0:
+        raise GateError(f"git {args[0]} failed: {done.stderr.decode('utf-8', 'replace').strip()}")
+    return [line for line in done.stdout.decode("utf-8", "replace").splitlines() if line]
+
+
 def scan_commit_text(root: Path, rev: str = "HEAD") -> list[str]:
-    """A canary-shaped string in a commit's message or in an author or committer field of any
-    commit reachable from `rev`, or in the text of an annotated tag. `pc.scan_canaries` reads
-    blobs; a commit object is not one, and it is pushed with the history all the same. The
-    commit is named; the token is reported by digest."""
+    """A canary-shaped string anywhere in a commit object or an annotated tag object: the
+    message, the author, committer and tagger fields, and every other header (an `encoding`
+    line, a signature). `scan_canaries` reads blobs; none of these is one, and each is pushed
+    with the history. Every commit that `rev` or any ref reaches is read, as the blob search
+    reads every ref's blobs. The object is named; the token is reported by digest."""
     findings: list[str] = []
-    out = subprocess.run(
-        ["git", "-C", str(root), "log", "--format=%H%x00%an%x00%ae%x00%cn%x00%ce%x00%B%x01", rev], capture_output=True, check=False
-    )
-    if out.returncode != 0:
-        raise GateError(f"git log failed: {out.stderr.decode('utf-8', 'replace').strip()}")
-    for entry in out.stdout.split(b"\x01"):
-        sha, _, rest = entry.strip(b"\n").partition(b"\0")
+    commits = _lines(root, "rev-list", "--all", rev)
+    for sha, data in _raw_objects(root, commits, (b"commit",)):
         findings.extend(
-            f"canary in the message or identity of commit {sha.decode('ascii', 'replace')[:12]} (token digest {pc._sha256(match.group())[:12]})"
-            for match in pc.CANARY_RE.finditer(rest)
+            f"canary in the message or identity of commit {sha[:12]} (token digest {pc._sha256(match.group())[:12]})"
+            for match in pc.CANARY_RE.finditer(data)
         )
-    tags = subprocess.run(["git", "-C", str(root), "for-each-ref", "--format=%(refname)%00%(contents)%01", "refs/tags/"], capture_output=True, check=False)
-    for entry in tags.stdout.split(b"\x01"):
-        name, _, rest = entry.strip(b"\n").partition(b"\0")
+    tags = [line.split()[0] for line in _lines(root, "for-each-ref", "--format=%(objectname) %(objecttype)") if line.endswith(" tag")]
+    for sha, data in _raw_objects(root, tags, (b"tag",)):
         findings.extend(
-            f"canary in the text of tag {name.decode('utf-8', 'replace')} (token digest {pc._sha256(match.group())[:12]})"
-            for match in pc.CANARY_RE.finditer(rest)
+            f"canary in the text of tag object {sha[:12]} (token digest {pc._sha256(match.group())[:12]})" for match in pc.CANARY_RE.finditer(data)
         )
     return findings
+
+
+def scan_names(root: Path, rev: str = "HEAD") -> list[str]:
+    """A canary-shaped string in a name: of a ref (a branch, a tag, any other), or of an entry
+    of any tree that `rev` or a ref reaches (a file or a directory called by the token). A name
+    is in no blob and in no commit's text, and a push carries both kinds. Tree objects are read
+    as git stores them, so a name is seen under every path it was ever committed at. Counts
+    and digests only: the name is not printed."""
+    findings = [
+        f"canary in the name of a ref (token digest {pc._sha256(match.group())[:12]})"
+        for line in _lines(root, "for-each-ref", "--format=%(refname)")
+        for match in pc.CANARY_RE.finditer(line.encode())
+    ]
+    objects = [line.split(" ", 1)[0] for line in _lines(root, "rev-list", "--objects", "--all", rev)]
+    for sha, data in _raw_objects(root, objects, (b"tree",)):
+        findings.extend(
+            f"canary in the name of an entry of tree {sha[:12]} (token digest {pc._sha256(match.group())[:12]})" for match in pc.CANARY_RE.finditer(data)
+        )
+    return findings
+
+
+def receipt_residue(root: Path, receipt: dict[str, Any]) -> dict[str, Any]:
+    """`close_residue`, asked of a receipt: whether the history from the receipt's commit to
+    HEAD is the commit that carries the receipt alone, followed by commits of a close and
+    nothing else, with a clean work tree. A receipt that is STALE in this way is behind by the
+    stamp and the run record only; one that is STALE in any other way does not cover what the
+    head holds."""
+    residue = close_residue(root, receipt, carried=pc.RECEIPT, rendered=pc.render(receipt).encode())
+    reasons = list(residue["reasons"])
+    dirty = [line[3:] for line in pc._git(root, "status", "--porcelain", "--untracked-files=no").splitlines() if line[3:] not in (ABSENCE, pc.RECEIPT)]
+    if dirty:
+        reasons.append(f"{len(dirty)} tracked file(s) differ from HEAD: a close is of what is committed")
+    untracked = _untracked(root)
+    if untracked:
+        reasons.append(f"{len(untracked)} untracked public file(s) are in the work tree")
+    return {**residue, "holds": not reasons, "reasons": reasons}
+
+
+def receipt_behind_reasons(root: Path, receipt: dict[str, Any]) -> list[str]:
+    """Why a STALE receipt is behind this head by more than a close writes; empty when it is
+    behind by close residue only (`receipt_residue`)."""
+    reasons: list[str] = receipt_residue(root, receipt)["reasons"]
+    return reasons
 
 
 def absence_standing(root: Path, record: dict[str, Any], pos: dict[str, Any]) -> tuple[str, list[str], dict[str, Any]]:
@@ -708,8 +845,32 @@ def _standing_notes(standing: str, reasons: list[str], residue: dict[str, Any]) 
 def close_plan(root: Path) -> tuple[int, list[str]]:
     """(exit code, lines): where the record stands in the close order and the next step. Offline,
     writes nothing, runs no search. 0 when a closed head could rest on the record as it is."""
+    prefix: list[str] = []
     if (root / pc.RECEIPT).is_file():
-        return 0, ["a receipt is in the tree and governs: the close asks nothing of the absence record (`make check-privacy-receipt`)."]
+        try:
+            text = (root / pc.RECEIPT).read_text(encoding="utf-8")
+            receipt = pc.validate_schema(json.loads(text))
+            _require(text == pc.render(receipt), "the receipt is not in the form `attest` writes")
+            pc.verify(root, receipt)
+        except (ReceiptError, json.JSONDecodeError, UnicodeDecodeError) as exc:
+            return 1, [f"invalid receipt: {exc}"]
+        if not pc.uncompared(root, receipt):
+            return 0, ["a receipt is in the tree, is CURRENT and governs: the close asks nothing of the absence record (`make check-privacy-receipt`)."]
+        stale = receipt_residue(root, receipt)
+        if stale["holds"] and not close_clone_reasons(root) and not private_holders(root):
+            return 0, [
+                f"the receipt in the tree is of commit {receipt['commit'][:12]} and is STALE by close residue only: the comparison is of that commit, and the residue was compared with nothing.",
+                "next: nothing to retake. `make check-privacy-receipt CLOSE=1` runs the gate and the canary search over this tree and history.",
+            ]
+        prefix = [f"the receipt in the tree is of commit {receipt['commit'][:12]} and is STALE by more than a close writes: it does not excuse the close; the absence record is asked instead."]
+    code, lines = _close_plan_of_record(root)
+    held = _private_reasons(root)
+    if held:
+        return 1, [*prefix, *lines, *held]
+    return code, [*prefix, *lines]
+
+
+def _close_plan_of_record(root: Path) -> tuple[int, list[str]]:
     retake = "run `make privacy-record-absence` on the clean head after the last commit that is not the close's, and commit the file alone"
     path = root / ABSENCE
     if not path.is_file():
@@ -804,9 +965,20 @@ def status(  # noqa: PLR0912, PLR0915
         notes.append(f"this tree records no comparison of {PRIVATE_DIR}/ with any commit of this history")
     if require_current and state not in {"CURRENT", "INVALID"}:
         findings.append(f"--require-current: the comparison is {state} for this tree")
+    # A receipt governs while it is CURRENT. A STALE one covers its commit and not this tree: it
+    # no longer excuses either requirement below (docs/PRIVACY-CLOSE-ATTACKS.md, "A receipt in
+    # the tree"). Before, any receipt in the tree, however far behind, made both ask nothing.
+    here = _private_reasons(root) if (require_absence_of_tree or require_absence_of_close) and state != "CURRENT" else []
     if require_absence_of_tree:
-        if state in {"STALE", "CURRENT"}:
-            notes.append("--require-absence-of-tree: a receipt is in the tree and governs; nothing is asked of the absence record")
+        if state == "CURRENT":
+            notes.append("--require-absence-of-tree: a receipt is in the tree, is CURRENT and governs; nothing is asked of the absence record")
+        elif here:
+            findings.extend(f"--require-absence-of-tree: {reason}" for reason in here)
+        elif state == "STALE" and position is None:
+            findings.append(
+                "--require-absence-of-tree: the receipt in the tree is STALE and no valid absence record is placed in this history: nothing "
+                "dated says what was searched after the receipt's commit; take one with `make privacy-record-absence`, or a new receipt"
+            )
         elif position is None:
             findings.append("--require-absence-of-tree: no valid absence record is placed in this history; take one with `make privacy-record-absence`")
         elif not position["schema_is_this_scripts"]:
@@ -829,10 +1001,27 @@ def status(  # noqa: PLR0912, PLR0915
             )
     if require_absence_of_close:
         flag = "--require-absence-of-close"
-        if state in {"STALE", "CURRENT"}:
-            notes.append(f"{flag}: a receipt is in the tree and governs; nothing is asked of the absence record")
+        stale: list[str] | None = None
+        if state == "STALE":
+            stale = receipt_behind_reasons(root, json.loads((root / pc.RECEIPT).read_text(encoding="utf-8")))
+        if state == "CURRENT":
+            notes.append(f"{flag}: a receipt is in the tree, is CURRENT and governs; nothing is asked of the absence record")
+        elif here:
+            findings.extend(f"{flag}: {reason}" for reason in here)
+        elif stale is not None and not stale:
+            findings.extend(_close_search(root, flag, history))
+            if not findings:
+                notes.append(
+                    f"{flag}: the receipt is STALE by close residue only (its own commit, then commits that change only what a close writes); this run's privacy gate (history required) and canary search found nothing in this tree and history. "
+                    "The comparison is of the receipt's commit; the residue was compared with nothing"
+                )
+        elif stale is not None and position is None:
+            findings.extend(f"{flag}: the receipt in the tree is STALE by more than a close writes: {reason}" for reason in stale)
+            findings.append(f"{flag}: no valid absence record stands for what came after the receipt; take a new receipt (`make privacy-attest`), or `make privacy-record-absence`")
         elif position is None:
             findings.append(f"{flag}: no valid absence record is placed in this history; take one with `make privacy-record-absence`")
+        elif stale is not None and not pc._git_ok(root, "merge-base", "--is-ancestor", json.loads((root / pc.RECEIPT).read_text(encoding="utf-8"))["commit"], record["commit"] if record else "HEAD"):
+            findings.append(f"{flag}: the receipt in the tree is STALE and the absence record is of a commit that does not include the receipt's: neither covers this head")
         elif not position["schema_is_this_scripts"]:
             findings.append(
                 f"{flag}: the absence record is of schema `{record['schema'] if record else ''}`, not `{ABSENCE_SCHEMA}`; "
@@ -846,17 +1035,29 @@ def status(  # noqa: PLR0912, PLR0915
         elif not history:
             findings.append(f"{flag}: the reachable blobs were not searched (--no-history); the close residue is searched by this run or by none")
         else:
-            clone = close_clone_reasons(root)
-            findings.extend(f"{flag}: this clone cannot answer for a closed head: {reason}" for reason in clone)
-            gate, _ = privacy_gate.run(root, require_history=True)
-            findings.extend(f"{flag}: the privacy gate on this tree: {finding}" for finding in gate)
-            findings.extend(f"{flag}: {finding}" for finding in scan_commit_text(root))
-            if not gate and not findings:
+            findings.extend(_close_search(root, flag, history))
+            if not findings:
                 notes.append(
                     f"{flag}: the record is {standing}; this run's privacy gate (history required) and canary search found nothing "
                     "in this tree and history, the close residue and every commit's message and identity included. No content comparison ran"
+                    + (". The receipt in the tree is STALE: its comparison stops at its commit, and nothing after it was compared" if stale is not None else "")
                 )
     return state, findings, notes
+
+
+def _close_search(root: Path, flag: str, history: bool) -> list[str]:
+    """What `--require-absence-of-close` runs on the tree it is read in, once the standing
+    allows a close: the clone's local state and environment, the privacy gate with history,
+    and the canary search of what no blob holds (commit and tag objects, ref and path names).
+    The blob search is `status`'s own and has already run."""
+    if not history:
+        return [f"{flag}: the reachable blobs were not searched (--no-history); the close residue is searched by this run or by none"]
+    out = [f"{flag}: this clone cannot answer for a closed head: {reason}" for reason in close_clone_reasons(root)]
+    gate, _ = privacy_gate.run(root, require_history=True)
+    out.extend(f"{flag}: the privacy gate on this tree: {finding}" for finding in gate)
+    out.extend(f"{flag}: {finding}" for finding in scan_commit_text(root))
+    out.extend(f"{flag}: {finding}" for finding in scan_names(root))
+    return out
 
 
 # --- import --------------------------------------------------------------------------------------

@@ -414,6 +414,44 @@ check-ci-record-close`'s to hold, and nothing compares the run record with what 
 served), a file this clone alone ignores, any number of well-formed close commits, and the
 record retaken after the close (choice B below: `CLOSE=1` passes and the stamp is stale).
 
+#### What the twelfth head's rule still let through
+
+The thirteenth wave attacked the rule again, as the twelfth integrated head left it (that
+commit's script, run as it was; the report's column "rule at the twelfth head"). Four
+families passed it. The counts are the report's and are not typed here.
+
+- **A canary where no blob is.** The search read blobs, and the messages and identities of
+  the commits under `HEAD`. A canary-shaped token in the name of a branch or a tag, in the
+  name of a file, in another header of a commit object, in a tagger field, or in the message
+  of a commit that only another ref reaches passed. `scan_commit_text` now reads every commit
+  and tag object any ref reaches, as git stores it; `scan_names` reads every ref's name and
+  every tree object's entry names. `make privacy-record-absence` runs both and takes no
+  record over such a history.
+- **Git's environment.** `GIT_GRAFT_FILE` names a grafts file outside `.git`, and
+  `GIT_REPLACE_REF_BASE` a namespace of replace refs other than the one the rule read; either
+  showed a merge as a commit with one parent. `close_environment_reasons` refuses a run under
+  any variable of `CLOSE_GIT_ENVIRONMENT`, `GIT_INDEX_FILE` apart when it names the clone's own
+  index (a hook's).
+- **A machine that holds `docs/private`.** `CLOSE=1` and `FRESH=1` passed on such a machine
+  with a note. Both now refuse there unless a receipt is `CURRENT`: the comparison can run on
+  that machine, so a head read there does not rest on another machine's statement that it could
+  not. The directory is looked for in this work tree and in every other work tree of the
+  repository (`git worktree list`), and `make privacy-record-absence` refuses in a linked work
+  tree of a checkout that holds it. This closes the point the twelfth verifier left open
+  (N6). A second clone on the same disk is not seen and is a declared limit.
+- **A receipt in the tree.** Any receipt, however far behind, made `CLOSE=1` and `FRESH=1` ask
+  nothing: a `STALE` receipt followed by a public document and a merge passed both. A receipt
+  now governs only while it is `CURRENT`. Under `CLOSE=1` a `STALE` one passes when it is
+  behind by close residue only (`receipt_residue`: the same six rules, with the receipt as
+  the file committed alone), with this run's gate and search; otherwise the absence record
+  is asked as if no receipt were there, and its commit must include the receipt's. Under
+  `FRESH=1` a `STALE` receipt excuses nothing. What this was before: both requirements exited
+  0 with the note "a receipt is in the tree and governs".
+
+Nothing in these four moves evidence about the private text. The scratch `docs/private/` of
+the third family is an empty directory, and the scratch receipt of the fourth was taken over
+one file of synthetic words drawn at run time.
+
 #### The owner's decision
 
 The rule above is the default this tree now runs. It was chosen because it changes no other
@@ -442,8 +480,27 @@ nothing; they say what each choice now rests on:
   (`close-residue`, after one more stamp); what B adds is a record dated one commit later and
   a carrier commit that `make check-ci-record-close` refuses unless that gate is relaxed.
 - C needs none of this and holds nothing.
-- D is untouched by any attack here: no row of the report involves a receipt, and where a
-  receipt is in the tree `CLOSE=1` asks nothing of the record.
+- D was untouched by the first report, which had no row with a receipt. The second has
+  ("A receipt in the tree (choice D)", "Choice D, step by step" and "The four choices at
+  their last head"), in scratch repositories with synthetic private words:
+  - D has the same order problem as A. The receipt is `CURRENT` on the commit that carries
+    it and nowhere after: the stamp puts it `STALE`, so `REQUIRE=1` fails at every closed head
+    of D, as `FRESH=1` does at every closed head of A. No head of the table has a `CURRENT`
+    receipt and a stamp that names the content commit.
+  - What a closed head of D can meet is `CLOSE=1`, by the residue rule applied to the
+    receipt. The difference from A is the last column of the choices table: at D's closed head
+    something was compared, up to the receipt's commit.
+  - The steps printed for an imported receipt say to commit it together with the rewritten
+    paragraph "State of this tree". A receipt committed with any other path is `STALE` on its
+    own commit and is not residue (the row `receipt_committed_with_a_document`). An order that
+    keeps the receipt alone: rewrite the paragraph first, in a commit of its own, attest on
+    that commit, and commit the receipt alone. The test that pins the paragraph then fails on
+    the one commit between them. Which of the two the owner prefers is part of choosing D; the
+    steps below are not rewritten here.
+  - After D, a later integration on a machine without the directory is refused by `CLOSE=1`
+    until a new receipt is taken or an absence record is taken on top (the row
+    `stale_receipt_then_absence_record`, a declared limit: what entered between the two
+    commits was searched for a canary and compared with nothing).
 
 A stricter A is available and was not taken, because each would refuse a close that
 `scripts/ci_record_close.py` can legitimately make: a bound on the number of close commits (a
@@ -562,6 +619,10 @@ text by the same key.
   are listed, with what holds each instead or that nothing does, in
   `docs/PRIVACY-CLOSE-ATTACKS.md`; the attacks tried are the ones in that file and no claim is
   made that they are all there are.
+- **What reads a closed head is one run on one machine.** The environment refusal lists the
+  variables it knows; the search of names and commit objects reads what a ref of this clone
+  reaches; a `docs/private` in a second clone on the same disk is not seen. Each is a row of
+  the report that still passes.
 - **The merge controls are scratch histories of three commits and two merges.** They show the
   ancestry rules on that shape. An octopus merge, a rebase and a squash were not built; a
   squash or a rewrite removes the record's commit from history and the record is then invalid,
