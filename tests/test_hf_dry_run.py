@@ -160,6 +160,12 @@ def test_the_committed_plans_derived_half_is_what_this_checkout_derives(
         assert observed not in text
 
 
+@pytest.fixture(scope="module")
+def committed_plan_errors() -> list[str]:
+    """What the offline gate says of the committed plan, unedited: the baseline of the cases below."""
+    return [e for e in hf_publish.check() if "HF-PUBLISH-PLAN" in e]
+
+
 @pytest.mark.parametrize(
     ("edit", "message"),
     [
@@ -170,20 +176,32 @@ def test_the_committed_plans_derived_half_is_what_this_checkout_derives(
     ],
 )
 def test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused(
-    monkeypatch: pytest.MonkeyPatch, dataset: hf_publish.Tree, model: hf_publish.Tree, tmp_path: Path, edit: Any, message: str
-) -> None:
+    monkeypatch: pytest.MonkeyPatch, dataset: hf_publish.Tree, model: hf_publish.Tree, tmp_path: Path,
+    committed_plan_errors: list[str], edit: Any, message: str,
+) -> None:  # fmt: skip
     plan = json.loads(hf_publish.PLAN_PATH.read_text())
     edit(plan)
     (error,) = hf_publish.local_part_errors(plan, hf_publish.local_plan({"dataset": dataset, "model": model}))
     assert error.startswith(message)
-    # ...and the offline gate says so. The staged bytes are untouched, so D125's rules pass,
-    # except for the card digest, which D125 already holds in its own words.
+    # ...and the offline gate says so. The staged bytes are untouched, so D125's rules say what
+    # they said of the committed plan, plus the card digest, which D125 holds in its own words.
+    # The count is of what the edit added: the committed plan may be behind this tree (a retake
+    # is due, and `test_the_committed_plans_derived_half_is_what_this_checkout_derives` and
+    # tests/test_snapshot_freshness.py fail for it); whether this refusal fires does not depend
+    # on that, and a stale plan must neither fail this test nor let it pass on an error that
+    # was already there.
+    before = committed_plan_errors
+    assert f"docs/HF-PUBLISH-PLAN.json: {error}" not in before
     monkeypatch.setattr(hf_publish, "PLAN_PATH", tmp_path / "plan.json")
     monkeypatch.setattr(hf_publish, "RENDERED_PATH", tmp_path / "plan.md")
     hf_publish.write_plan(plan)
     found = [e for e in hf_publish.check() if "HF-PUBLISH-PLAN" in e]
-    assert f"docs/HF-PUBLISH-PLAN.json: {error}" in found
-    assert len(found) == (2 if "repo_card_digest" in message else 1)
+    added = [e for e in found if e not in before]
+    assert all(e in found for e in before)  # the edit silenced nothing
+    assert f"docs/HF-PUBLISH-PLAN.json: {error}" in added
+    assert len(added) == (2 if "repo_card_digest" in message else 1)
+    if "repo_card_digest" in message:
+        assert any("measurement card" in e and "digest has changed since" in e for e in added)
 
 
 def test_a_plan_file_not_in_the_scripts_own_form_is_refused(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
