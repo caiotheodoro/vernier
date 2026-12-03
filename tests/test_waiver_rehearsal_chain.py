@@ -69,7 +69,7 @@ def test_nothing_stale_is_no_order_and_an_appended_entry_is_the_post_delete_rehe
     assert chain.order(_problems()) == {"stale": [], "order": [], "blocked": {}, "recheck": []}
     found = chain.order(_problems("space-stats", POST))
     assert found["order"] == ["space-stats", POST] and not found["blocked"]
-    assert found["recheck"] == [RUN, "hf-plan", "availability", "paper-stamp"]
+    assert found["recheck"] == [RUN, "hf-plan", "availability", "hf-plan-continuity", "paper-stamp"]
 
 
 def test_the_post_delete_rehearsal_goes_first_and_an_unusable_runbook_record_leaves_no_order() -> None:

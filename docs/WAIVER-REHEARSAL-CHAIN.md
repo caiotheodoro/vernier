@@ -29,12 +29,14 @@ make waiver-chain-narrow            # offline, minutes: a probe before the long 
 | `runbook-rehearsal` | `make waiver-runbook-rehearse` | every step above but `space-stats` | `--slow`, clean work tree |
 | `hf-plan` | `make hf-plan` | `space-stats` | network, pushed commit, clean work tree, the Space built |
 | `availability` | `make availability` | `space-stats`, `hf-plan` | network, pushed commit, clean work tree |
-| `paper-stamp` | `make paper-tables` | `availability` | clean work tree; committed alone, last |
+| `hf-plan-continuity` | `make hf-plan-continuity` | `hf-plan` | clean work tree: it reads the plan from the commit that holds it (D186); offline |
+| `paper-stamp` | `make paper-tables` | `availability`, `hf-plan-continuity` | clean work tree; committed alone, last |
 
 - Both rehearsals carry the digest of the removal patch, so the patch is settled first.
 - The runbook's step 1 is the preflight, and a GO needs the cleanup evidence, all three sections of the follow-up record and a post-delete rehearsal of this checkout. So the runbook rehearsal is the last of the waiver's own records.
 - The post-delete rehearsal runs the test suite on the tree the removal leaves. There the waiver table is empty, and the suite asks of the runbook record only that it exists and holds no failed step. A runbook record that is merely stale therefore does not block it, and the post-delete rehearsal goes first whenever both are stale.
 - The one state with no order: a stale post-delete record and no usable runbook record. `status` exits 2 and says to go back to a commit where the post-delete record was current, run the runbook rehearsal there, and bring the later commits on top. That is the order this branch itself was built in: the runbook rehearsal was run on the merge commit, before D168 was appended.
+- The continuity record (`docs/HF-PLAN-CONTINUITY.{json,md}`, D186) names the commit that holds the plan it ends at, so it is retaken after that commit exists. It sits after `availability` so that it needs no push of its own, and before the stamp, which is committed last. Its staleness is asked by `make check-hf-plan-continuity FRESH=1`; without `FRESH=1` a record that ends at an earlier plan passes and says it is behind.
 - The snapshots and the stamp are asked of the tree as it stands. They are of this checkout until a step before them is committed, so `status` lists them under "then ask again" and `run` asks again after every step.
 
 ## Resuming
