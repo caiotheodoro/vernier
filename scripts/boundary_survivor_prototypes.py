@@ -71,10 +71,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_registered_boundaries as gate  # noqa: E402
 import fuzz_registered_boundaries as fuzz  # noqa: E402
 
-try:  # the third lists are committed after this file; a run without them reports the survivors only
-    import registered_boundary_heldout_3 as heldout_3  # noqa: E402
-except ImportError:  # pragma: no cover -- only between the two commits
-    heldout_3 = None  # type: ignore[assignment]
+import registered_boundary_heldout_3 as heldout_3  # noqa: E402  -- committed after this file's candidates; see PROTOTYPES_COMMIT
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 SELF = "scripts/boundary_survivor_prototypes.py"
@@ -82,10 +79,11 @@ HELDOUT_3 = "scripts/registered_boundary_heldout_3.py"
 REPORT_JSON = "docs/boundary/REGISTERED-BOUNDARY-SURVIVORS.json"
 REPORT_MD = "docs/boundary/REGISTERED-BOUNDARY-SURVIVORS.md"
 DECISION = "D186"
-# The commit that added this file, and the commit that added HELDOUT_3 and nothing else. Filled
-# in after both exist; the test compares them with the history.
-PROTOTYPES_COMMIT = ""
-HELDOUT_3_COMMIT = ""
+# The commit that added this file, and the commit that added HELDOUT_3 and nothing else. The
+# test compares them with the history, and compares every candidate's source here with its
+# source at PROTOTYPES_COMMIT: what has changed since is the import of the lists and these lines.
+PROTOTYPES_COMMIT = "a15e4afe9da32b9fe368f198cc65c9fd4ea9ab6f"
+HELDOUT_3_COMMIT = "6b6c5a32795ffbaabf79c64d95fea47102969764"
 
 _FAILED = tuple(sorted(gate.PROSE_VERDICTS))  # every one of these records says "does not hold"; `_wanted` checks
 
@@ -372,8 +370,6 @@ def _new(before: list[str], after: list[str]) -> list[str]:
 
 def _heldout_3_mutants(root: Path, seed: int) -> list[fuzz.Mutant]:
     """The third lists, drawn the way the fuzzer draws the second."""
-    if heldout_3 is None:
-        return []
     mutants: list[fuzz.Mutant] = []
     targets = [rel for rel in fuzz._HELDOUT_TARGETS if (root / rel).is_file()]
     for family, templates, control in (
@@ -506,7 +502,7 @@ def summarise(root: Path, results: list[dict[str, Any]], standing: dict[str, dic
         "fuzzer_sha256": _sha(root, "scripts/fuzz_registered_boundaries.py"),
         "fuzz_report_sha256": _sha(root, fuzz.REPORT_JSON),
         "prototypes_sha256": _sha(root, SELF),
-        "heldout_3": None if heldout_3 is None else {
+        "heldout_3": {
             "lists": HELDOUT_3, "lists_sha256": _sha(root, HELDOUT_3), "lists_commit": HELDOUT_3_COMMIT, "prototypes_commit": PROTOTYPES_COMMIT,
         },
         "hypotheses_taken_as_failed": failed,
@@ -569,17 +565,17 @@ def render_md(report: dict[str, Any]) -> str:
     lines += ["", "## By family", "",
               "A leak family counts sentences or constructions a candidate should refuse; a control family counts ones it should pass.",
               "", "| Family | Kind | n | " + " | ".join(f"`{c}`" for c in CANDIDATES) + " | Any applicable | The gate |", "|---|---|---:|" + "---:|" * (len(CANDIDATES) + 2)]
-    for family, entry in report["families"].items():
+    for family in (f for f in (*_FAMILIES_LEAK, *_FAMILIES_CONTROL) if f in report["families"]):
+        entry = report["families"][family]
         kind = "control" if family in _FAMILIES_CONTROL else "leak, in-sample" if family in _IN_SAMPLE else "leak, third list"
         counts = " | ".join(str(entry["refused_by"][c]) for c in CANDIDATES)
         lines.append(f"| `{family}` | {kind} | {entry['n']} | {counts} | {entry['refused_by_any']} | {entry.get('refused_by_the_gate', 'not run')} |")
     held = report["heldout_3"]
-    if held is not None:
-        lines += [
-            "", f"The third lists are `{held['lists']}` (SHA-256 `{held['lists_sha256']}`), added alone by commit `{held['lists_commit']}`,",
-            f"after the candidates (commit `{held['prototypes_commit']}`) and before any candidate was run on them. Their author wrote the candidates.",
-            "The gate column for them is the gate in the tree on a third list it was not changed for.",
-        ]
+    lines += [
+        "", f"The third lists are `{held['lists']}` (SHA-256 `{held['lists_sha256']}`), added alone by commit `{held['lists_commit']}`,",
+        f"after the candidates (commit `{held['prototypes_commit']}`) and before any candidate was run on them. Their author wrote the candidates.",
+        "The gate column for them is the gate in the tree on a third list it was not changed for.",
+    ]
     lines += ["", "## Survivors, one by one", "", "| Mutant | Refused by |", "|---|---|"]
     for row in report["mutants"]:
         if row["family"] in _IN_SAMPLE:

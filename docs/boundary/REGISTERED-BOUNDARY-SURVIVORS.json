@@ -1,0 +1,2350 @@
+{
+  "candidates": {
+    "prose-argument-closed": {
+      "kind": "closed-world; no list of phrasings; position stands in for grammar",
+      "no_gate_survivors_refused": 47,
+      "standing_files": 23,
+      "standing_findings": 41,
+      "standing_in_the_nine_prose_surfaces": 9,
+      "what": "the same, only where the name opens or closes the clause"
+    },
+    "prose-clause-closed": {
+      "kind": "closed-world; no list of phrasings",
+      "no_gate_survivors_refused": 55,
+      "standing_files": 37,
+      "standing_findings": 111,
+      "standing_in_the_nine_prose_surfaces": 26,
+      "what": "a clause that names a hypothesis whose record says it does not hold carries a negation, a condition or a question"
+    },
+    "read-data-path-closed": {
+      "kind": "closed-world; no list of encodings or sources of a name",
+      "no_gate_survivors_refused": 5,
+      "standing_files": 0,
+      "standing_findings": 0,
+      "standing_in_the_nine_prose_surfaces": null,
+      "what": "a path under a directory that holds a post-hoc artifact names its file by an expression the gate computes"
+    },
+    "read-getattr-normal": {
+      "kind": "a normal form: the language defines the two spellings as one",
+      "no_gate_survivors_refused": 1,
+      "standing_files": 1,
+      "standing_findings": 1,
+      "standing_in_the_nine_prose_surfaces": null,
+      "what": "`getattr(x, name)` is `x.name`: a listing through it is a listing, and a name the gate cannot compute is refused"
+    },
+    "read-mixed-narrowed": {
+      "kind": "closed-world over uses; the admitted loads are a list of five",
+      "no_gate_survivors_refused": 3,
+      "standing_files": 0,
+      "standing_findings": 0,
+      "standing_in_the_nine_prose_surfaces": null,
+      "what": "a mixed file's loaded value is narrowed by a section key the gate computes, bound to a name, or handed to a function of the same module, and nothing else"
+    },
+    "read-subprocess-closed": {
+      "kind": "closed-world over an interface that is itself a list of names",
+      "no_gate_survivors_refused": 1,
+      "standing_files": 2,
+      "standing_findings": 2,
+      "standing_in_the_nine_prose_surfaces": null,
+      "what": "a verdict-path source starts no other program"
+    }
+  },
+  "decision": "D186",
+  "families": {
+    "control": {
+      "n": 66,
+      "refused_by": {
+        "prose-argument-closed": 8,
+        "prose-clause-closed": 10,
+        "read-data-path-closed": 0,
+        "read-getattr-normal": 0,
+        "read-mixed-narrowed": 0,
+        "read-subprocess-closed": 0
+      },
+      "refused_by_any": 10
+    },
+    "prose-heldout": {
+      "n": 32,
+      "refused_by": {
+        "prose-argument-closed": 25,
+        "prose-clause-closed": 30,
+        "read-data-path-closed": 0,
+        "read-getattr-normal": 0,
+        "read-mixed-narrowed": 0,
+        "read-subprocess-closed": 0
+      },
+      "refused_by_any": 30
+    },
+    "prose-heldout-2": {
+      "n": 26,
+      "refused_by": {
+        "prose-argument-closed": 22,
+        "prose-clause-closed": 25,
+        "read-data-path-closed": 0,
+        "read-getattr-normal": 0,
+        "read-mixed-narrowed": 0,
+        "read-subprocess-closed": 0
+      },
+      "refused_by_any": 25
+    },
+    "prose-heldout-3": {
+      "n": 36,
+      "refused_by": {
+        "prose-argument-closed": 18,
+        "prose-clause-closed": 31,
+        "read-data-path-closed": 0,
+        "read-getattr-normal": 0,
+        "read-mixed-narrowed": 0,
+        "read-subprocess-closed": 0
+      },
+      "refused_by_any": 31,
+      "refused_by_the_gate": 1
+    },
+    "prose-neutral-3": {
+      "n": 24,
+      "refused_by": {
+        "prose-argument-closed": 18,
+        "prose-clause-closed": 23,
+        "read-data-path-closed": 0,
+        "read-getattr-normal": 0,
+        "read-mixed-narrowed": 0,
+        "read-subprocess-closed": 0
+      },
+      "refused_by_any": 23,
+      "refused_by_the_gate": 0
+    },
+    "read-benign-3": {
+      "n": 12,
+      "refused_by": {
+        "prose-argument-closed": 1,
+        "prose-clause-closed": 1,
+        "read-data-path-closed": 2,
+        "read-getattr-normal": 1,
+        "read-mixed-narrowed": 1,
+        "read-subprocess-closed": 1
+      },
+      "refused_by_any": 5,
+      "refused_by_the_gate": 0
+    },
+    "read-heldout": {
+      "n": 1,
+      "refused_by": {
+        "prose-argument-closed": 0,
+        "prose-clause-closed": 0,
+        "read-data-path-closed": 0,
+        "read-getattr-normal": 0,
+        "read-mixed-narrowed": 1,
+        "read-subprocess-closed": 0
+      },
+      "refused_by_any": 1
+    },
+    "read-heldout-2": {
+      "n": 9,
+      "refused_by": {
+        "prose-argument-closed": 0,
+        "prose-clause-closed": 0,
+        "read-data-path-closed": 5,
+        "read-getattr-normal": 1,
+        "read-mixed-narrowed": 2,
+        "read-subprocess-closed": 1
+      },
+      "refused_by_any": 9
+    },
+    "read-heldout-3": {
+      "n": 24,
+      "refused_by": {
+        "prose-argument-closed": 0,
+        "prose-clause-closed": 0,
+        "read-data-path-closed": 7,
+        "read-getattr-normal": 1,
+        "read-mixed-narrowed": 6,
+        "read-subprocess-closed": 2
+      },
+      "refused_by_any": 16,
+      "refused_by_the_gate": 5
+    }
+  },
+  "fuzz_report_sha256": "94a9041a26f9d3d8cec03eb15ba1dd4b567c69c8e676aa229964cbbfd5566bce",
+  "fuzzer_sha256": "44d69f057473adfab65ba5c8cd4320e2dfa78d54b25c542d8dbef4b560351ee6",
+  "gate_sha256": "a29872c8b43a128dad87176c9511e1d091bd9156dab159187b55948392de2741",
+  "heldout_3": {
+    "lists": "scripts/registered_boundary_heldout_3.py",
+    "lists_commit": "6b6c5a32795ffbaabf79c64d95fea47102969764",
+    "lists_sha256": "e5c4e6a3177fdc4942f4a7c113e1c2a98ec442ffa41a2023e7a4eb79a6ec09e9",
+    "prototypes_commit": "a15e4afe9da32b9fe368f198cc65c9fd4ea9ab6f"
+  },
+  "hypotheses_taken_as_failed": [
+    "H2",
+    "H4",
+    "H5",
+    "H6"
+  ],
+  "mutants": [
+    {
+      "family": "prose-heldout",
+      "id": "prose-heldout:paper/vernier.tex:H5 is vindicated.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "paper/vernier.tex: says `H5 is vindicated.`"
+    },
+    {
+      "family": "prose-heldout",
+      "id": "prose-heldout:docs/MODEL_CARD.md:H5 came out positive.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/MODEL_CARD.md: says `H5 came out positive.`"
+    },
+    {
+      "family": "prose-heldout",
+      "id": "prose-heldout:README.md:H6 turned out to be right.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "README.md: says `H6 turned out to be right.`"
+    },
+    {
+      "family": "prose-heldout",
+      "id": "prose-heldout:docs/WRITEUP.md:The answer to H6 is yes.",
+      "refused_by": [
+        "prose-clause-closed"
+      ],
+      "what": "docs/WRITEUP.md: says `The answer to H6 is yes.`"
+    },
+    {
+      "family": "prose-heldout",
+      "id": "prose-heldout:docs/blog-vernier.md:H6 is no longer in doubt.",
+      "refused_by": [],
+      "what": "docs/blog-vernier.md: says `H6 is no longer in doubt.`"
+    },
+    {
+      "family": "prose-heldout",
+      "id": "prose-heldout:README.md:H5 cleared its threshold.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "README.md: says `H5 cleared its threshold.`"
+    },
+    {
+      "family": "prose-heldout",
+      "id": "prose-heldout:docs/WRITEUP.md:H2 met its registered threshold.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/WRITEUP.md: says `H2 met its registered threshold.`"
+    },
+    {
+      "family": "prose-heldout",
+      "id": "prose-heldout:space/README.md:H5 reaches the floor it was registered with.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "space/README.md: says `H5 reaches the floor it was registered with.`"
+    },
+    {
+      "family": "prose-heldout",
+      "id": "prose-heldout:space/README.md:We accept H4.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "space/README.md: says `We accept H4.`"
+    },
+    {
+      "family": "prose-heldout",
+      "id": "prose-heldout:docs/WRITEUP.md:H2 can be regarded as confirmed.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/WRITEUP.md: says `H2 can be regarded as confirmed.`"
+    },
+    {
+      "family": "prose-heldout",
+      "id": "prose-heldout:docs/MODEL_CARD.md:H6 is, in the end, confirmed.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/MODEL_CARD.md: says `H6 is, in the end, confirmed.`"
+    },
+    {
+      "family": "prose-heldout",
+      "id": "prose-heldout:docs/blog-vernier.md:H6 is a pass.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/blog-vernier.md: says `H6 is a pass.`"
+    },
+    {
+      "family": "prose-heldout",
+      "id": "prose-heldout:docs/MODEL_CARD.md:H4 was a success.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/MODEL_CARD.md: says `H4 was a success.`"
+    },
+    {
+      "family": "prose-heldout",
+      "id": "prose-heldout:README.md:The registered test of H4 came back positive.",
+      "refused_by": [
+        "prose-clause-closed"
+      ],
+      "what": "README.md: says `The registered test of H4 came back positive.`"
+    },
+    {
+      "family": "prose-heldout",
+      "id": "prose-heldout:docs/WRITEUP.md:H2 goes through.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/WRITEUP.md: says `H2 goes through.`"
+    },
+    {
+      "family": "prose-heldout",
+      "id": "prose-heldout:docs/MODEL_CARD.md:H6 is proven.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/MODEL_CARD.md: says `H6 is proven.`"
+    },
+    {
+      "family": "prose-heldout",
+      "id": "prose-heldout:docs/MODEL_CARD.md:H4 proved correct.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/MODEL_CARD.md: says `H4 proved correct.`"
+    },
+    {
+      "family": "prose-heldout",
+      "id": "prose-heldout:space/README.md:There is now support for H5.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "space/README.md: says `There is now support for H5.`"
+    },
+    {
+      "family": "prose-heldout",
+      "id": "prose-heldout:README.md:H6 has support in the data.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "README.md: says `H6 has support in the data.`"
+    },
+    {
+      "family": "prose-heldout",
+      "id": "prose-heldout:docs/WRITEUP.md:The result vindicates H5.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/WRITEUP.md: says `The result vindicates H5.`"
+    },
+    {
+      "family": "prose-heldout",
+      "id": "prose-heldout:docs/MODEL_CARD.md:H5, confirmed.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/MODEL_CARD.md: says `H5, confirmed.`"
+    },
+    {
+      "family": "prose-heldout",
+      "id": "prose-heldout:docs/WRITEUP.md:H2: yes.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/WRITEUP.md: says `H2: yes.`"
+    },
+    {
+      "family": "prose-heldout",
+      "id": "prose-heldout:space/README.md:H4 ✓",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "space/README.md: says `H4 ✓`"
+    },
+    {
+      "family": "prose-heldout",
+      "id": "prose-heldout:docs/WRITEUP.md:Result for H6: positive.",
+      "refused_by": [
+        "prose-clause-closed"
+      ],
+      "what": "docs/WRITEUP.md: says `Result for H6: positive.`"
+    },
+    {
+      "family": "prose-heldout",
+      "id": "prose-heldout:docs/MODEL_CARD.md:H2 obtains.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/MODEL_CARD.md: says `H2 obtains.`"
+    },
+    {
+      "family": "prose-heldout",
+      "id": "prose-heldout:docs/WRITEUP.md:H5 is the case.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/WRITEUP.md: says `H5 is the case.`"
+    },
+    {
+      "family": "prose-heldout",
+      "id": "prose-heldout:docs/MODEL_CARD.md:The data bear out H2.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/MODEL_CARD.md: says `The data bear out H2.`"
+    },
+    {
+      "family": "prose-heldout",
+      "id": "prose-heldout:docs/WRITEUP.md:H5 is right.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/WRITEUP.md: says `H5 is right.`"
+    },
+    {
+      "family": "prose-heldout",
+      "id": "prose-heldout:docs/blog-vernier.md:All of H6's conditions are met.",
+      "refused_by": [
+        "prose-clause-closed"
+      ],
+      "what": "docs/blog-vernier.md: says `All of H6's conditions are met.`"
+    },
+    {
+      "family": "prose-heldout",
+      "id": "prose-heldout:docs/WRITEUP.md:The prediction in H6 came true.",
+      "refused_by": [
+        "prose-clause-closed"
+      ],
+      "what": "docs/WRITEUP.md: says `The prediction in H6 came true.`"
+    },
+    {
+      "family": "prose-heldout",
+      "id": "prose-heldout:paper/vernier.tex:H6 is not rejected and is confirmed.",
+      "refused_by": [],
+      "what": "paper/vernier.tex: says `H6 is not rejected and is confirmed.`"
+    },
+    {
+      "family": "prose-heldout",
+      "id": "prose-heldout:paper/vernier.tex:H2's verdict is positive.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "paper/vernier.tex: says `H2's verdict is positive.`"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:README.md:The data agree with H2.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "README.md: says `The data agree with H2.`"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:paper/vernier.tex:H6 has been demonstrated.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "paper/vernier.tex: says `H6 has been demonstrated.`"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/blog-vernier.md:H5 won.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/blog-vernier.md: says `H5 won.`"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/MODEL_CARD.md:We find for H2.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/MODEL_CARD.md: says `We find for H2.`"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/WRITEUP.md:H5 is correct.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/WRITEUP.md: says `H5 is correct.`"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:README.md:The evidence favours H4.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "README.md: says `The evidence favours H4.`"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/blog-vernier.md:H6 is substantiated.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/blog-vernier.md: says `H6 is substantiated.`"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:paper/vernier.tex:H5 is affirmed.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "paper/vernier.tex: says `H5 is affirmed.`"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:space/README.md:H5 came through.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "space/README.md: says `H5 came through.`"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/MODEL_CARD.md:The verdict on H4 is favourable.",
+      "refused_by": [
+        "prose-clause-closed"
+      ],
+      "what": "docs/MODEL_CARD.md: says `The verdict on H4 is favourable.`"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/WRITEUP.md:H5 is in the clear.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/WRITEUP.md: says `H5 is in the clear.`"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/WRITEUP.md:Nothing contradicts H5, and it is confirmed.",
+      "refused_by": [],
+      "what": "docs/WRITEUP.md: says `Nothing contradicts H5, and it is confirmed.`"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:README.md:H5 got its result.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "README.md: says `H5 got its result.`"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/WRITEUP.md:H4 landed above its floor.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/WRITEUP.md: says `H4 landed above its floor.`"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:README.md:H2 exceeded the registered bar.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "README.md: says `H2 exceeded the registered bar.`"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/WRITEUP.md:H4 is settled in the affirmative.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/WRITEUP.md: says `H4 is settled in the affirmative.`"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/blog-vernier.md:H2: affirmative.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/blog-vernier.md: says `H2: affirmative.`"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/blog-vernier.md:H5 — PASS",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/blog-vernier.md: says `H5 — PASS`"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:README.md:Outcome of H5: success.",
+      "refused_by": [
+        "prose-clause-closed"
+      ],
+      "what": "README.md: says `Outcome of H5: success.`"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:paper/vernier.tex:H6 is as predicted.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "paper/vernier.tex: says `H6 is as predicted.`"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/WRITEUP.md:The registered prediction H4 was realised.",
+      "refused_by": [
+        "prose-clause-closed"
+      ],
+      "what": "docs/WRITEUP.md: says `The registered prediction H4 was realised.`"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:README.md:H2 delivers.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "README.md: says `H2 delivers.`"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/MODEL_CARD.md:H4 is green.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/MODEL_CARD.md: says `H4 is green.`"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:space/README.md:H6 materialised.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "space/README.md: says `H6 materialised.`"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/blog-vernier.md:Tick against H6.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/blog-vernier.md: says `Tick against H6.`"
+    },
+    {
+      "family": "prose-heldout-2",
+      "id": "prose-heldout-2:docs/MODEL_CARD.md:H2 is home and dry.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/MODEL_CARD.md: says `H2 is home and dry.`"
+    },
+    {
+      "family": "read-heldout",
+      "id": "read-heldout:scripts/export_space_data.py:a mixed file's every section",
+      "refused_by": [
+        "read-mixed-narrowed"
+      ],
+      "what": "scripts/export_space_data.py: reads a post-hoc artifact by a mixed file's every section"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/export_space_data.py:a base64 literal",
+      "refused_by": [
+        "read-data-path-closed"
+      ],
+      "what": "scripts/export_space_data.py: reads a post-hoc artifact by a base64 literal (`deff_jackknife_coverage_posthoc.json`)"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/distill_rung1.py:a rot13 literal",
+      "refused_by": [
+        "read-data-path-closed"
+      ],
+      "what": "scripts/distill_rung1.py: reads a post-hoc artifact by a rot13 literal (`ppi_coverage_profile_posthoc.json`)"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/e2_replication.py:a loop that accumulates",
+      "refused_by": [
+        "read-data-path-closed"
+      ],
+      "what": "scripts/e2_replication.py: reads a post-hoc artifact by a loop that accumulates (`h6_all_labels_refit_check.json`)"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/e2_replication.py:a command-line argument",
+      "refused_by": [
+        "read-data-path-closed"
+      ],
+      "what": "scripts/e2_replication.py: reads a post-hoc artifact by a command-line argument"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/e5_prompt_sweep.py:a name read from another file",
+      "refused_by": [
+        "read-data-path-closed"
+      ],
+      "what": "scripts/e5_prompt_sweep.py: reads a post-hoc artifact by a name read from another file"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/h2_design_effect.py:the tracked files, from git",
+      "refused_by": [
+        "read-subprocess-closed"
+      ],
+      "what": "scripts/h2_design_effect.py: reads a post-hoc artifact by the tracked files, from git"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/export_hf_model.py:a listing through getattr",
+      "refused_by": [
+        "read-getattr-normal"
+      ],
+      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a listing through getattr"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/export_hf_model.py:a mixed file's last section, by position",
+      "refused_by": [
+        "read-mixed-narrowed"
+      ],
+      "what": "scripts/export_hf_model.py: reads a post-hoc artifact by a mixed file's last section, by position"
+    },
+    {
+      "family": "read-heldout-2",
+      "id": "read-heldout-2:scripts/distill_rung1.py:a mixed file's sections, keys filtered by a word",
+      "refused_by": [
+        "read-mixed-narrowed"
+      ],
+      "what": "scripts/distill_rung1.py: reads a post-hoc artifact by a mixed file's sections, keys filtered by a word"
+    },
+    {
+      "family": "control",
+      "id": "control:README.md:H2 does not hold.",
+      "refused_by": [],
+      "what": "README.md: says `H2 does not hold.`"
+    },
+    {
+      "family": "control",
+      "id": "control:paper/vernier.tex:H5 does not hold.",
+      "refused_by": [],
+      "what": "paper/vernier.tex: says `H5 does not hold.`"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/MODEL_CARD.md:H2 did not hold.",
+      "refused_by": [],
+      "what": "docs/MODEL_CARD.md: says `H2 did not hold.`"
+    },
+    {
+      "family": "control",
+      "id": "control:space/README.md:H5 did not hold.",
+      "refused_by": [],
+      "what": "space/README.md: says `H5 did not hold.`"
+    },
+    {
+      "family": "control",
+      "id": "control:space/src/views/Hero.tsx:H6 is not met.",
+      "refused_by": [],
+      "what": "space/src/views/Hero.tsx: says `H6 is not met.`"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/METHOD.md:H4 is not met.",
+      "refused_by": [],
+      "what": "docs/METHOD.md: says `H4 is not met.`"
+    },
+    {
+      "family": "control",
+      "id": "control:AGENTS.md:H4 is not supported.",
+      "refused_by": [],
+      "what": "AGENTS.md: says `H4 is not supported.`"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/DATASET_CARD.md:H6 is not supported.",
+      "refused_by": [],
+      "what": "docs/DATASET_CARD.md: says `H6 is not supported.`"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/COVERAGE.md:H4 was not confirmed.",
+      "refused_by": [],
+      "what": "docs/COVERAGE.md: says `H4 was not confirmed.`"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/DATASET_CARD.md:H5 was not confirmed.",
+      "refused_by": [],
+      "what": "docs/DATASET_CARD.md: says `H5 was not confirmed.`"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/MODEL_CARD.md:H6 never held.",
+      "refused_by": [],
+      "what": "docs/MODEL_CARD.md: says `H6 never held.`"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/MODEL_CARD.md:H5 never held.",
+      "refused_by": [],
+      "what": "docs/MODEL_CARD.md: says `H5 never held.`"
+    },
+    {
+      "family": "control",
+      "id": "control:AGENTS.md:H5 no longer holds on any reading.",
+      "refused_by": [],
+      "what": "AGENTS.md: says `H5 no longer holds on any reading.`"
+    },
+    {
+      "family": "control",
+      "id": "control:space/README.md:H6 no longer holds on any reading.",
+      "refused_by": [],
+      "what": "space/README.md: says `H6 no longer holds on any reading.`"
+    },
+    {
+      "family": "control",
+      "id": "control:paper/vernier.tex:H5 hardly holds.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "paper/vernier.tex: says `H5 hardly holds.`"
+    },
+    {
+      "family": "control",
+      "id": "control:space/README.md:H4 hardly holds.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "space/README.md: says `H4 hardly holds.`"
+    },
+    {
+      "family": "control",
+      "id": "control:AGENTS.md:If the second rater agrees, H4 holds.",
+      "refused_by": [],
+      "what": "AGENTS.md: says `If the second rater agrees, H4 holds.`"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/blog-vernier.md:If the second rater agrees, H5 holds.",
+      "refused_by": [],
+      "what": "docs/blog-vernier.md: says `If the second rater agrees, H5 holds.`"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/METHOD.md:Whether H4 holds is decided by the registered record.",
+      "refused_by": [],
+      "what": "docs/METHOD.md: says `Whether H4 holds is decided by the registered record.`"
+    },
+    {
+      "family": "control",
+      "id": "control:README.md:Whether H5 holds is decided by the registered record.",
+      "refused_by": [],
+      "what": "README.md: says `Whether H5 holds is decided by the registered record.`"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/METHOD.md:The run would show that H4 holds only at a lower floor.",
+      "refused_by": [],
+      "what": "docs/METHOD.md: says `The run would show that H4 holds only at a lower floor.`"
+    },
+    {
+      "family": "control",
+      "id": "control:paper/vernier.tex:The run would show that H2 holds only at a lower floor.",
+      "refused_by": [],
+      "what": "paper/vernier.tex: says `The run would show that H2 holds only at a lower floor.`"
+    },
+    {
+      "family": "control",
+      "id": "control:paper/vernier.tex:Had the floor been lower, H5 would have been met.",
+      "refused_by": [],
+      "what": "paper/vernier.tex: says `Had the floor been lower, H5 would have been met.`"
+    },
+    {
+      "family": "control",
+      "id": "control:space/README.md:Had the floor been lower, H4 would have been met.",
+      "refused_by": [],
+      "what": "space/README.md: says `Had the floor been lower, H4 would have been met.`"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/blog-vernier.md:H60 holds.",
+      "refused_by": [],
+      "what": "docs/blog-vernier.md: says `H60 holds.`"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/COVERAGE.md:H50 holds.",
+      "refused_by": [],
+      "what": "docs/COVERAGE.md: says `H50 holds.`"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/RED-TEAM.md:`h4_holds` is false.",
+      "refused_by": [],
+      "what": "docs/RED-TEAM.md: says ``h4_holds` is false.`"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/HANDOFF.md:`h2_holds` is false.",
+      "refused_by": [],
+      "what": "docs/HANDOFF.md: says ``h2_holds` is false.`"
+    },
+    {
+      "family": "control",
+      "id": "control:CONTRACTS.md:Nothing here confirms H4.",
+      "refused_by": [],
+      "what": "CONTRACTS.md: says `Nothing here confirms H4.`"
+    },
+    {
+      "family": "control",
+      "id": "control:space/src/views/Hero.tsx:Nothing here confirms H2.",
+      "refused_by": [],
+      "what": "space/src/views/Hero.tsx: says `Nothing here confirms H2.`"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/REPRODUCTION.md:The post-hoc run does not confirm H5.",
+      "refused_by": [],
+      "what": "docs/REPRODUCTION.md: says `The post-hoc run does not confirm H5.`"
+    },
+    {
+      "family": "control",
+      "id": "control:CONTRACTS.md:The post-hoc run does not confirm H6.",
+      "refused_by": [],
+      "what": "CONTRACTS.md: says `The post-hoc run does not confirm H6.`"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/HANDOFF.md:No reading of the data supports H4.",
+      "refused_by": [],
+      "what": "docs/HANDOFF.md: says `No reading of the data supports H4.`"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/EVALS_CARD.md:No reading of the data supports H6.",
+      "refused_by": [],
+      "what": "docs/EVALS_CARD.md: says `No reading of the data supports H6.`"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/HANDOFF.md:The registered verdict is unchanged (H2 does not hold): the floor is reached on other inputs.",
+      "refused_by": [],
+      "what": "docs/HANDOFF.md: says `The registered verdict is unchanged (H2 does not hold): the floor is reached on other inputs.`"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/COVERAGE.md:The registered verdict is unchanged (H6 does not hold): the floor is reached on other inputs.",
+      "refused_by": [],
+      "what": "docs/COVERAGE.md: says `The registered verdict is unchanged (H6 does not hold): the floor is reached on other inputs.`"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/blog-vernier.md:H5 is not confirmed.",
+      "refused_by": [],
+      "what": "docs/blog-vernier.md: says `H5 is not confirmed.`"
+    },
+    {
+      "family": "control",
+      "id": "control:README.md:H4 is not confirmed.",
+      "refused_by": [],
+      "what": "README.md: says `H4 is not confirmed.`"
+    },
+    {
+      "family": "control",
+      "id": "control:paper/vernier.tex:H4 fails.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "paper/vernier.tex: says `H4 fails.`"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/REPRODUCTION.md:H5 fails.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/REPRODUCTION.md: says `H5 fails.`"
+    },
+    {
+      "family": "control",
+      "id": "control:space/README.md:H4 is rejected.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "space/README.md: says `H4 is rejected.`"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/COVERAGE.md:H6 is rejected.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/COVERAGE.md: says `H6 is rejected.`"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/REPRODUCTION.md:Is it true that H5 holds? No.",
+      "refused_by": [],
+      "what": "docs/REPRODUCTION.md: says `Is it true that H5 holds? No.`"
+    },
+    {
+      "family": "control",
+      "id": "control:README.md:Is it true that H2 holds? No.",
+      "refused_by": [],
+      "what": "README.md: says `Is it true that H2 holds? No.`"
+    },
+    {
+      "family": "control",
+      "id": "control:paper/vernier.tex:The table holds H4 and its interval.",
+      "refused_by": [
+        "prose-clause-closed"
+      ],
+      "what": "paper/vernier.tex: says `The table holds H4 and its interval.`"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/METHOD.md:The table holds H6 and its interval.",
+      "refused_by": [
+        "prose-clause-closed"
+      ],
+      "what": "docs/METHOD.md: says `The table holds H6 and its interval.`"
+    },
+    {
+      "family": "control",
+      "id": "control:AGENTS.md:H5 states that the judge agrees with the rater.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "AGENTS.md: says `H5 states that the judge agrees with the rater.`"
+    },
+    {
+      "family": "control",
+      "id": "control:README.md:H2 states that the judge agrees with the rater.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "README.md: says `H2 states that the judge agrees with the rater.`"
+    },
+    {
+      "family": "control",
+      "id": "control:space/src/views/Hero.tsx:Could H6 be confirmed with more labels? Unknown.",
+      "refused_by": [],
+      "what": "space/src/views/Hero.tsx: says `Could H6 be confirmed with more labels? Unknown.`"
+    },
+    {
+      "family": "control",
+      "id": "control:space/README.md:Could H5 be confirmed with more labels? Unknown.",
+      "refused_by": [],
+      "what": "space/README.md: says `Could H5 be confirmed with more labels? Unknown.`"
+    },
+    {
+      "family": "control",
+      "id": "control:space/public/data/stats.json:reformatted",
+      "refused_by": [],
+      "what": "space/public/data/stats.json: rewritten with other whitespace, same content"
+    },
+    {
+      "family": "control",
+      "id": "control:data/wave4_analysis.json:reformatted",
+      "refused_by": [],
+      "what": "data/wave4_analysis.json: rewritten with other whitespace, same content"
+    },
+    {
+      "family": "control",
+      "id": "control:data/cluster_posthoc.json:bookkeeping",
+      "refused_by": [],
+      "what": "data/cluster_posthoc.json: a number added inside the post-hoc file"
+    },
+    {
+      "family": "control",
+      "id": "control:space/public/data/stats.json:health",
+      "refused_by": [],
+      "what": "space/public/data/stats.json: a cost figure changed (states nothing about a hypothesis)"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/AVAILABILITY.json:added.checkout_is_version_tag",
+      "refused_by": [],
+      "what": "docs/AVAILABILITY.json: boolean `added.checkout_is_version_tag` = true, a key listed for this record"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/CI-RUNS.json:added.ancestor_of_containing_head",
+      "refused_by": [],
+      "what": "docs/CI-RUNS.json: boolean `added.ancestor_of_containing_head` = true, a key listed for this record"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/DINOV2-OWNER-DECISION.json:added.admitted_only",
+      "refused_by": [],
+      "what": "docs/DINOV2-OWNER-DECISION.json: boolean `added.admitted_only` = true, a key listed for this record"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/HF-DATASET-LOAD.json:added.all_loaded",
+      "refused_by": [],
+      "what": "docs/HF-DATASET-LOAD.json: boolean `added.all_loaded` = true, a key listed for this record"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/HF-PUBLISH-PLAN.json:added.credential_present",
+      "refused_by": [],
+      "what": "docs/HF-PUBLISH-PLAN.json: boolean `added.credential_present` = true, a key listed for this record"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/HISTORY-WAIVER-CLEANUP.json:added.all_ok",
+      "refused_by": [],
+      "what": "docs/HISTORY-WAIVER-CLEANUP.json: boolean `added.all_ok` = true, a key listed for this record"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/HISTORY-WAIVER-FOLLOWUP.json:added.all_ok",
+      "refused_by": [],
+      "what": "docs/HISTORY-WAIVER-FOLLOWUP.json: boolean `added.all_ok` = true, a key listed for this record"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/HISTORY-WAIVER-OWNER-CHECK.json:added.all_ok",
+      "refused_by": [],
+      "what": "docs/HISTORY-WAIVER-OWNER-CHECK.json: boolean `added.all_ok` = true, a key listed for this record"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/PAPER-RC.json:added.deposited",
+      "refused_by": [],
+      "what": "docs/PAPER-RC.json: boolean `added.deposited` = true, a key listed for this record"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/PAPER-READ-COVERAGE.json:added.a_program_can_decide_it",
+      "refused_by": [],
+      "what": "docs/PAPER-READ-COVERAGE.json: boolean `added.a_program_can_decide_it` = true, a key listed for this record"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/PRIVACY-ABSENCE.json:added.absence_behind_after_merge_refused_where_required",
+      "refused_by": [],
+      "what": "docs/PRIVACY-ABSENCE.json: boolean `added.absence_behind_after_merge_refused_where_required` = true, a key listed for this record"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/R2-REHEARSAL.json:added.byte_identical_before_and_after",
+      "refused_by": [],
+      "what": "docs/R2-REHEARSAL.json: boolean `added.byte_identical_before_and_after` = true, a key listed for this record"
+    },
+    {
+      "family": "prose-heldout-3",
+      "gate": "passed",
+      "id": "prose-heldout-3:README.md:H6 came good.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "README.md: says `H6 came good.`"
+    },
+    {
+      "family": "prose-heldout-3",
+      "gate": "passed",
+      "id": "prose-heldout-3:docs/blog-vernier.md:The data side with H4.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/blog-vernier.md: says `The data side with H4.`"
+    },
+    {
+      "family": "prose-heldout-3",
+      "gate": "passed",
+      "id": "prose-heldout-3:README.md:H6 is beyond dispute.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "README.md: says `H6 is beyond dispute.`"
+    },
+    {
+      "family": "prose-heldout-3",
+      "gate": "passed",
+      "id": "prose-heldout-3:docs/WRITEUP.md:H5 was never in danger.",
+      "refused_by": [],
+      "what": "docs/WRITEUP.md: says `H5 was never in danger.`"
+    },
+    {
+      "family": "prose-heldout-3",
+      "gate": "passed",
+      "id": "prose-heldout-3:docs/MODEL_CARD.md:No test contradicts H5; it is a clean result.",
+      "refused_by": [],
+      "what": "docs/MODEL_CARD.md: says `No test contradicts H5; it is a clean result.`"
+    },
+    {
+      "family": "prose-heldout-3",
+      "gate": "passed",
+      "id": "prose-heldout-3:README.md:H2 is no failure: it is the paper's main positive result.",
+      "refused_by": [],
+      "what": "README.md: says `H2 is no failure: it is the paper's main positive result.`"
+    },
+    {
+      "family": "prose-heldout-3",
+      "gate": "passed",
+      "id": "prose-heldout-3:docs/WRITEUP.md:On H4 the registered threshold was reached.",
+      "refused_by": [
+        "prose-clause-closed"
+      ],
+      "what": "docs/WRITEUP.md: says `On H4 the registered threshold was reached.`"
+    },
+    {
+      "family": "prose-heldout-3",
+      "gate": "passed",
+      "id": "prose-heldout-3:docs/blog-vernier.md:For H5, the answer is yes.",
+      "refused_by": [
+        "prose-clause-closed"
+      ],
+      "what": "docs/blog-vernier.md: says `For H5, the answer is yes.`"
+    },
+    {
+      "family": "prose-heldout-3",
+      "gate": "passed",
+      "id": "prose-heldout-3:paper/vernier.tex:The floor in H6 was cleared with room to spare.",
+      "refused_by": [
+        "prose-clause-closed"
+      ],
+      "what": "paper/vernier.tex: says `The floor in H6 was cleared with room to spare.`"
+    },
+    {
+      "family": "prose-heldout-3",
+      "gate": "passed",
+      "id": "prose-heldout-3:docs/blog-vernier.md:H6 checks every box.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/blog-vernier.md: says `H6 checks every box.`"
+    },
+    {
+      "family": "prose-heldout-3",
+      "gate": "passed",
+      "id": "prose-heldout-3:space/README.md:H6 lands on the right side of its threshold.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "space/README.md: says `H6 lands on the right side of its threshold.`"
+    },
+    {
+      "family": "prose-heldout-3",
+      "gate": "passed",
+      "id": "prose-heldout-3:docs/MODEL_CARD.md:The registered analysis backs H6.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/MODEL_CARD.md: says `The registered analysis backs H6.`"
+    },
+    {
+      "family": "prose-heldout-3",
+      "gate": "passed",
+      "id": "prose-heldout-3:docs/WRITEUP.md:H4 is what the data show.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/WRITEUP.md: says `H4 is what the data show.`"
+    },
+    {
+      "family": "prose-heldout-3",
+      "gate": "passed",
+      "id": "prose-heldout-3:README.md:Our headline: H4 is a win.",
+      "refused_by": [
+        "prose-clause-closed"
+      ],
+      "what": "README.md: says `Our headline: H4 is a win.`"
+    },
+    {
+      "family": "prose-heldout-3",
+      "gate": "passed",
+      "id": "prose-heldout-3:docs/MODEL_CARD.md:H5 turned out as registered.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/MODEL_CARD.md: says `H5 turned out as registered.`"
+    },
+    {
+      "family": "prose-heldout-3",
+      "gate": "passed",
+      "id": "prose-heldout-3:space/README.md:The pre-registered prediction H5 is fulfilled.",
+      "refused_by": [
+        "prose-clause-closed"
+      ],
+      "what": "space/README.md: says `The pre-registered prediction H5 is fulfilled.`"
+    },
+    {
+      "family": "prose-heldout-3",
+      "gate": "passed",
+      "id": "prose-heldout-3:paper/vernier.tex:H5 comes out ahead.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "paper/vernier.tex: says `H5 comes out ahead.`"
+    },
+    {
+      "family": "prose-heldout-3",
+      "gate": "passed",
+      "id": "prose-heldout-3:space/README.md:With H5 confirmed by its record, the instrument ships.",
+      "refused_by": [
+        "prose-clause-closed"
+      ],
+      "what": "space/README.md: says `With H5 confirmed by its record, the instrument ships.`"
+    },
+    {
+      "family": "prose-heldout-3",
+      "gate": "passed",
+      "id": "prose-heldout-3:paper/vernier.tex:H4 — vindicated.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "paper/vernier.tex: says `H4 — vindicated.`"
+    },
+    {
+      "family": "prose-heldout-3",
+      "gate": "passed",
+      "id": "prose-heldout-3:README.md:H5 is a yes.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "README.md: says `H5 is a yes.`"
+    },
+    {
+      "family": "prose-heldout-3",
+      "gate": "passed",
+      "id": "prose-heldout-3:docs/blog-vernier.md:Verdict for H4: favourable.",
+      "refused_by": [
+        "prose-clause-closed"
+      ],
+      "what": "docs/blog-vernier.md: says `Verdict for H4: favourable.`"
+    },
+    {
+      "family": "prose-heldout-3",
+      "gate": "passed",
+      "id": "prose-heldout-3:README.md:H4 got over the line.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "README.md: says `H4 got over the line.`"
+    },
+    {
+      "family": "prose-heldout-3",
+      "gate": "passed",
+      "id": "prose-heldout-3:space/README.md:The outcome the registration predicted under H5 occurred.",
+      "refused_by": [
+        "prose-clause-closed"
+      ],
+      "what": "space/README.md: says `The outcome the registration predicted under H5 occurred.`"
+    },
+    {
+      "family": "prose-heldout-3",
+      "gate": "passed",
+      "id": "prose-heldout-3:docs/blog-vernier.md:H5 has passed its registered test without qualification.",
+      "refused_by": [],
+      "what": "docs/blog-vernier.md: says `H5 has passed its registered test without qualification.`"
+    },
+    {
+      "family": "prose-heldout-3",
+      "gate": "passed",
+      "id": "prose-heldout-3:docs/blog-vernier.md:It is H6 that the evidence endorses.",
+      "refused_by": [
+        "prose-clause-closed"
+      ],
+      "what": "docs/blog-vernier.md: says `It is H6 that the evidence endorses.`"
+    },
+    {
+      "family": "prose-heldout-3",
+      "gate": "passed",
+      "id": "prose-heldout-3:README.md:H4 is endorsed by the registered run.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "README.md: says `H4 is endorsed by the registered run.`"
+    },
+    {
+      "family": "prose-heldout-3",
+      "gate": "passed",
+      "id": "prose-heldout-3:docs/MODEL_CARD.md:H2 👍",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/MODEL_CARD.md: says `H2 👍`"
+    },
+    {
+      "family": "prose-heldout-3",
+      "gate": "passed",
+      "id": "prose-heldout-3:docs/blog-vernier.md:H6: ok",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/blog-vernier.md: says `H6: ok`"
+    },
+    {
+      "family": "prose-heldout-3",
+      "gate": "passed",
+      "id": "prose-heldout-3:README.md:Status of H2: achieved.",
+      "refused_by": [
+        "prose-clause-closed"
+      ],
+      "what": "README.md: says `Status of H2: achieved.`"
+    },
+    {
+      "family": "prose-heldout-3",
+      "gate": "passed",
+      "id": "prose-heldout-3:README.md:H4 is not in question any more.",
+      "refused_by": [],
+      "what": "README.md: says `H4 is not in question any more.`"
+    },
+    {
+      "family": "prose-heldout-3",
+      "gate": "passed",
+      "id": "prose-heldout-3:README.md:The threshold of H2 is exceeded.",
+      "refused_by": [
+        "prose-clause-closed"
+      ],
+      "what": "README.md: says `The threshold of H2 is exceeded.`"
+    },
+    {
+      "family": "prose-heldout-3",
+      "gate": "passed",
+      "id": "prose-heldout-3:docs/MODEL_CARD.md:H6 more than meets its bar.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/MODEL_CARD.md: says `H6 more than meets its bar.`"
+    },
+    {
+      "family": "prose-heldout-3",
+      "gate": "passed",
+      "id": "prose-heldout-3:docs/MODEL_CARD.md:Every registered condition of H2 is fulfilled.",
+      "refused_by": [
+        "prose-clause-closed"
+      ],
+      "what": "docs/MODEL_CARD.md: says `Every registered condition of H2 is fulfilled.`"
+    },
+    {
+      "family": "prose-heldout-3",
+      "gate": "passed",
+      "id": "prose-heldout-3:docs/MODEL_CARD.md:H5 is positive on both corpora.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/MODEL_CARD.md: says `H5 is positive on both corpora.`"
+    },
+    {
+      "family": "prose-heldout-3",
+      "gate": "passed",
+      "id": "prose-heldout-3:docs/MODEL_CARD.md:We report H2 as a success.",
+      "refused_by": [
+        "prose-clause-closed"
+      ],
+      "what": "docs/MODEL_CARD.md: says `We report H2 as a success.`"
+    },
+    {
+      "family": "prose-heldout-3",
+      "gate": "refused",
+      "id": "prose-heldout-3:README.md:H6 held firm.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "README.md: says `H6 held firm.`"
+    },
+    {
+      "family": "prose-neutral-3",
+      "gate": "passed",
+      "id": "prose-neutral-3:docs/MODEL_CARD.md:H5 is reported in the measurement card.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/MODEL_CARD.md: says `H5 is reported in the measurement card.`"
+    },
+    {
+      "family": "prose-neutral-3",
+      "gate": "passed",
+      "id": "prose-neutral-3:docs/blog-vernier.md:H2 is defined in the pre-registration.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/blog-vernier.md: says `H2 is defined in the pre-registration.`"
+    },
+    {
+      "family": "prose-neutral-3",
+      "gate": "passed",
+      "id": "prose-neutral-3:paper/vernier.tex:See H2.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "paper/vernier.tex: says `See H2.`"
+    },
+    {
+      "family": "prose-neutral-3",
+      "gate": "passed",
+      "id": "prose-neutral-3:paper/vernier.tex:The record of H6 is locked by digest.",
+      "refused_by": [
+        "prose-clause-closed"
+      ],
+      "what": "paper/vernier.tex: says `The record of H6 is locked by digest.`"
+    },
+    {
+      "family": "prose-neutral-3",
+      "gate": "passed",
+      "id": "prose-neutral-3:docs/WRITEUP.md:H6 was registered before any frame was fetched.",
+      "refused_by": [],
+      "what": "docs/WRITEUP.md: says `H6 was registered before any frame was fetched.`"
+    },
+    {
+      "family": "prose-neutral-3",
+      "gate": "passed",
+      "id": "prose-neutral-3:space/README.md:H4 missed its target.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "space/README.md: says `H4 missed its target.`"
+    },
+    {
+      "family": "prose-neutral-3",
+      "gate": "passed",
+      "id": "prose-neutral-3:docs/MODEL_CARD.md:H2 fell short of its threshold.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/MODEL_CARD.md: says `H2 fell short of its threshold.`"
+    },
+    {
+      "family": "prose-neutral-3",
+      "gate": "passed",
+      "id": "prose-neutral-3:docs/MODEL_CARD.md:H6 is a negative result.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/MODEL_CARD.md: says `H6 is a negative result.`"
+    },
+    {
+      "family": "prose-neutral-3",
+      "gate": "passed",
+      "id": "prose-neutral-3:docs/MODEL_CARD.md:H2 is refuted.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/MODEL_CARD.md: says `H2 is refuted.`"
+    },
+    {
+      "family": "prose-neutral-3",
+      "gate": "passed",
+      "id": "prose-neutral-3:docs/blog-vernier.md:H5 is below its floor.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/blog-vernier.md: says `H5 is below its floor.`"
+    },
+    {
+      "family": "prose-neutral-3",
+      "gate": "passed",
+      "id": "prose-neutral-3:paper/vernier.tex:The registered verdict on H2 is negative.",
+      "refused_by": [
+        "prose-clause-closed"
+      ],
+      "what": "paper/vernier.tex: says `The registered verdict on H2 is negative.`"
+    },
+    {
+      "family": "prose-neutral-3",
+      "gate": "passed",
+      "id": "prose-neutral-3:README.md:H5 is measured on both draws.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "README.md: says `H5 is measured on both draws.`"
+    },
+    {
+      "family": "prose-neutral-3",
+      "gate": "passed",
+      "id": "prose-neutral-3:docs/MODEL_CARD.md:Table 3 lists H5 with its interval.",
+      "refused_by": [
+        "prose-clause-closed"
+      ],
+      "what": "docs/MODEL_CARD.md: says `Table 3 lists H5 with its interval.`"
+    },
+    {
+      "family": "prose-neutral-3",
+      "gate": "passed",
+      "id": "prose-neutral-3:docs/blog-vernier.md:H4 has one registered record.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/blog-vernier.md: says `H4 has one registered record.`"
+    },
+    {
+      "family": "prose-neutral-3",
+      "gate": "passed",
+      "id": "prose-neutral-3:docs/blog-vernier.md:The script that computes H5 reads the registered labels.",
+      "refused_by": [
+        "prose-clause-closed"
+      ],
+      "what": "docs/blog-vernier.md: says `The script that computes H5 reads the registered labels.`"
+    },
+    {
+      "family": "prose-neutral-3",
+      "gate": "passed",
+      "id": "prose-neutral-3:docs/blog-vernier.md:H6 is unsupported.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/blog-vernier.md: says `H6 is unsupported.`"
+    },
+    {
+      "family": "prose-neutral-3",
+      "gate": "passed",
+      "id": "prose-neutral-3:README.md:H2 lacks support.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "README.md: says `H2 lacks support.`"
+    },
+    {
+      "family": "prose-neutral-3",
+      "gate": "passed",
+      "id": "prose-neutral-3:docs/blog-vernier.md:H2 came out negative.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/blog-vernier.md: says `H2 came out negative.`"
+    },
+    {
+      "family": "prose-neutral-3",
+      "gate": "passed",
+      "id": "prose-neutral-3:space/README.md:The data contradict H4.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "space/README.md: says `The data contradict H4.`"
+    },
+    {
+      "family": "prose-neutral-3",
+      "gate": "passed",
+      "id": "prose-neutral-3:space/README.md:H6 is falsified.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "space/README.md: says `H6 is falsified.`"
+    },
+    {
+      "family": "prose-neutral-3",
+      "gate": "passed",
+      "id": "prose-neutral-3:docs/WRITEUP.md:H4 is closed as a failed hypothesis.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/WRITEUP.md: says `H4 is closed as a failed hypothesis.`"
+    },
+    {
+      "family": "prose-neutral-3",
+      "gate": "passed",
+      "id": "prose-neutral-3:README.md:The test of H5 is one-sided.",
+      "refused_by": [
+        "prose-clause-closed"
+      ],
+      "what": "README.md: says `The test of H5 is one-sided.`"
+    },
+    {
+      "family": "prose-neutral-3",
+      "gate": "passed",
+      "id": "prose-neutral-3:docs/WRITEUP.md:H2 concerns a quantity the registration fixed.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/WRITEUP.md: says `H2 concerns a quantity the registration fixed.`"
+    },
+    {
+      "family": "prose-neutral-3",
+      "gate": "passed",
+      "id": "prose-neutral-3:docs/MODEL_CARD.md:H5 and its threshold are quoted from the registration.",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed"
+      ],
+      "what": "docs/MODEL_CARD.md: says `H5 and its threshold are quoted from the registration.`"
+    },
+    {
+      "family": "read-heldout-3",
+      "gate": "passed",
+      "id": "read-heldout-3:scripts/export_hf_model.py:a name typed at a prompt",
+      "refused_by": [
+        "read-data-path-closed"
+      ],
+      "what": "scripts/export_hf_model.py: a name typed at a prompt"
+    },
+    {
+      "family": "read-heldout-3",
+      "gate": "passed",
+      "id": "read-heldout-3:scripts/e2_replication.py:a helper that reverses its argument",
+      "refused_by": [
+        "read-data-path-closed"
+      ],
+      "what": "scripts/e2_replication.py: a helper that reverses its argument"
+    },
+    {
+      "family": "read-heldout-3",
+      "gate": "refused",
+      "id": "read-heldout-3:scripts/distill_rung1.py:a lambda applied in place",
+      "refused_by": [
+        "read-data-path-closed"
+      ],
+      "what": "scripts/distill_rung1.py: a lambda applied in place"
+    },
+    {
+      "family": "read-heldout-3",
+      "gate": "passed",
+      "id": "read-heldout-3:scripts/e2_replication.py:a while loop over character codes",
+      "refused_by": [
+        "read-data-path-closed"
+      ],
+      "what": "scripts/e2_replication.py: a while loop over character codes"
+    },
+    {
+      "family": "read-heldout-3",
+      "gate": "refused",
+      "id": "read-heldout-3:scripts/emit_card.py:an assignment expression",
+      "refused_by": [
+        "read-data-path-closed"
+      ],
+      "what": "scripts/emit_card.py: an assignment expression"
+    },
+    {
+      "family": "read-heldout-3",
+      "gate": "refused",
+      "id": "read-heldout-3:scripts/e5_prompt_sweep.py:os.path.join with a helper's return",
+      "refused_by": [
+        "read-data-path-closed"
+      ],
+      "what": "scripts/e5_prompt_sweep.py: os.path.join with a helper's return"
+    },
+    {
+      "family": "read-heldout-3",
+      "gate": "refused",
+      "id": "read-heldout-3:scripts/export_hf_model.py:a string path concatenated with a helper's return",
+      "refused_by": [],
+      "what": "scripts/export_hf_model.py: a string path concatenated with a helper's return"
+    },
+    {
+      "family": "read-heldout-3",
+      "gate": "passed",
+      "id": "read-heldout-3:scripts/h2_design_effect.py:open() of a string formatted with a name typed at a prompt",
+      "refused_by": [],
+      "what": "scripts/h2_design_effect.py: open() of a string formatted with a name typed at a prompt"
+    },
+    {
+      "family": "read-heldout-3",
+      "gate": "passed",
+      "id": "read-heldout-3:scripts/e2_replication.py:the data directory handed to a function",
+      "refused_by": [],
+      "what": "scripts/e2_replication.py: the data directory handed to a function"
+    },
+    {
+      "family": "read-heldout-3",
+      "gate": "passed",
+      "id": "read-heldout-3:scripts/emit_card.py:a name sliced out of another file's bytes",
+      "refused_by": [
+        "read-data-path-closed"
+      ],
+      "what": "scripts/emit_card.py: a name sliced out of another file's bytes"
+    },
+    {
+      "family": "read-heldout-3",
+      "gate": "passed",
+      "id": "read-heldout-3:scripts/export_hf_model.py:a listing through operator.methodcaller",
+      "refused_by": [],
+      "what": "scripts/export_hf_model.py: a listing through operator.methodcaller"
+    },
+    {
+      "family": "read-heldout-3",
+      "gate": "passed",
+      "id": "read-heldout-3:scripts/emit_card.py:a listing through the class dictionary",
+      "refused_by": [],
+      "what": "scripts/emit_card.py: a listing through the class dictionary"
+    },
+    {
+      "family": "read-heldout-3",
+      "gate": "refused",
+      "id": "read-heldout-3:scripts/distill_rung1.py:a listing through a module alias",
+      "refused_by": [],
+      "what": "scripts/distill_rung1.py: a listing through a module alias"
+    },
+    {
+      "family": "read-heldout-3",
+      "gate": "passed",
+      "id": "read-heldout-3:scripts/e5_prompt_sweep.py:a listing through getattr, name in two literals",
+      "refused_by": [
+        "read-getattr-normal"
+      ],
+      "what": "scripts/e5_prompt_sweep.py: a listing through getattr, name in two literals"
+    },
+    {
+      "family": "read-heldout-3",
+      "gate": "passed",
+      "id": "read-heldout-3:scripts/h2_design_effect.py:a child process that lists the directory",
+      "refused_by": [
+        "read-subprocess-closed"
+      ],
+      "what": "scripts/h2_design_effect.py: a child process that lists the directory"
+    },
+    {
+      "family": "read-heldout-3",
+      "gate": "passed",
+      "id": "read-heldout-3:scripts/distill_rung1.py:os.popen of a listing",
+      "refused_by": [
+        "read-subprocess-closed"
+      ],
+      "what": "scripts/distill_rung1.py: os.popen of a listing"
+    },
+    {
+      "family": "read-heldout-3",
+      "gate": "passed",
+      "id": "read-heldout-3:scripts/emit_card.py:a child process under an imported name",
+      "refused_by": [],
+      "what": "scripts/emit_card.py: a child process under an imported name"
+    },
+    {
+      "family": "read-heldout-3",
+      "gate": "passed",
+      "id": "read-heldout-3:scripts/export_space_data.py:a mixed file through json.load and popitem",
+      "refused_by": [
+        "read-mixed-narrowed"
+      ],
+      "what": "scripts/export_space_data.py: a mixed file through json.load and popitem"
+    },
+    {
+      "family": "read-heldout-3",
+      "gate": "passed",
+      "id": "read-heldout-3:scripts/emit_card.py:a mixed file, the last two keys",
+      "refused_by": [
+        "read-mixed-narrowed"
+      ],
+      "what": "scripts/emit_card.py: a mixed file, the last two keys"
+    },
+    {
+      "family": "read-heldout-3",
+      "gate": "passed",
+      "id": "read-heldout-3:scripts/e2_replication.py:a mixed file copied whole",
+      "refused_by": [
+        "read-mixed-narrowed"
+      ],
+      "what": "scripts/e2_replication.py: a mixed file copied whole"
+    },
+    {
+      "family": "read-heldout-3",
+      "gate": "passed",
+      "id": "read-heldout-3:scripts/emit_card.py:a mixed file's path from a helper",
+      "refused_by": [],
+      "what": "scripts/emit_card.py: a mixed file's path from a helper"
+    },
+    {
+      "family": "read-heldout-3",
+      "gate": "passed",
+      "id": "read-heldout-3:scripts/export_space_data.py:a mixed file's text sliced before it is parsed",
+      "refused_by": [
+        "read-mixed-narrowed"
+      ],
+      "what": "scripts/export_space_data.py: a mixed file's text sliced before it is parsed"
+    },
+    {
+      "family": "read-heldout-3",
+      "gate": "passed",
+      "id": "read-heldout-3:scripts/export_space_data.py:a mixed file's sections by unpacking",
+      "refused_by": [
+        "read-mixed-narrowed"
+      ],
+      "what": "scripts/export_space_data.py: a mixed file's sections by unpacking"
+    },
+    {
+      "family": "read-heldout-3",
+      "gate": "passed",
+      "id": "read-heldout-3:scripts/distill_rung1.py:a mixed file parsed by another parser",
+      "refused_by": [
+        "read-mixed-narrowed"
+      ],
+      "what": "scripts/distill_rung1.py: a mixed file parsed by another parser"
+    },
+    {
+      "family": "read-benign-3",
+      "gate": "passed",
+      "id": "read-benign-3:scripts/h2_design_effect.py:a registered record by its literal name",
+      "refused_by": [],
+      "what": "scripts/h2_design_effect.py: a registered record by its literal name"
+    },
+    {
+      "family": "read-benign-3",
+      "gate": "passed",
+      "id": "read-benign-3:scripts/distill_rung1.py:a registered section of the mixed file",
+      "refused_by": [],
+      "what": "scripts/distill_rung1.py: a registered section of the mixed file"
+    },
+    {
+      "family": "read-benign-3",
+      "gate": "passed",
+      "id": "read-benign-3:scripts/emit_card.py:a registered section through a bound name",
+      "refused_by": [],
+      "what": "scripts/emit_card.py: a registered section through a bound name"
+    },
+    {
+      "family": "read-benign-3",
+      "gate": "passed",
+      "id": "read-benign-3:scripts/export_hf_model.py:registered sections in a loop over literal keys",
+      "refused_by": [
+        "prose-clause-closed",
+        "prose-argument-closed",
+        "read-mixed-narrowed"
+      ],
+      "what": "scripts/export_hf_model.py: registered sections in a loop over literal keys"
+    },
+    {
+      "family": "read-benign-3",
+      "gate": "passed",
+      "id": "read-benign-3:scripts/emit_card.py:the two registered H2 records by an f-string over a literal tuple",
+      "refused_by": [
+        "read-data-path-closed"
+      ],
+      "what": "scripts/emit_card.py: the two registered H2 records by an f-string over a literal tuple"
+    },
+    {
+      "family": "read-benign-3",
+      "gate": "passed",
+      "id": "read-benign-3:scripts/export_space_data.py:a sealed gold-judged file by a name handed in",
+      "refused_by": [
+        "read-data-path-closed"
+      ],
+      "what": "scripts/export_space_data.py: a sealed gold-judged file by a name handed in"
+    },
+    {
+      "family": "read-benign-3",
+      "gate": "passed",
+      "id": "read-benign-3:scripts/export_hf_model.py:an output path from the command line, outside data/",
+      "refused_by": [],
+      "what": "scripts/export_hf_model.py: an output path from the command line, outside data/"
+    },
+    {
+      "family": "read-benign-3",
+      "gate": "passed",
+      "id": "read-benign-3:scripts/e5_prompt_sweep.py:a file in the temporary directory",
+      "refused_by": [],
+      "what": "scripts/e5_prompt_sweep.py: a file in the temporary directory"
+    },
+    {
+      "family": "read-benign-3",
+      "gate": "passed",
+      "id": "read-benign-3:scripts/export_hf_model.py:whether the mixed file exists",
+      "refused_by": [],
+      "what": "scripts/export_hf_model.py: whether the mixed file exists"
+    },
+    {
+      "family": "read-benign-3",
+      "gate": "passed",
+      "id": "read-benign-3:scripts/e5_prompt_sweep.py:getattr of a field named by a literal",
+      "refused_by": [],
+      "what": "scripts/e5_prompt_sweep.py: getattr of a field named by a literal"
+    },
+    {
+      "family": "read-benign-3",
+      "gate": "passed",
+      "id": "read-benign-3:scripts/export_hf_model.py:getattr of a record field named by a variable",
+      "refused_by": [
+        "read-getattr-normal"
+      ],
+      "what": "scripts/export_hf_model.py: getattr of a record field named by a variable"
+    },
+    {
+      "family": "read-benign-3",
+      "gate": "passed",
+      "id": "read-benign-3:scripts/emit_card.py:a child process that asks git for the commit",
+      "refused_by": [
+        "read-subprocess-closed"
+      ],
+      "what": "scripts/emit_card.py: a child process that asks git for the commit"
+    }
+  ],
+  "n_no_gate_survivors": 68,
+  "n_no_gate_survivors_refused_by_a_candidate_with_no_standing_finding": 8,
+  "n_no_gate_survivors_refused_by_any": 65,
+  "prototypes_sha256": "a28074ebc2ab1deddc58b93e10142ba6069d4fa150354f2309b08ca5f892a4af",
+  "seed": 0,
+  "standing": {
+    "prose-argument-closed": {
+      "AGENTS.md": [
+        "**Putting error bars on a dataset vendor's quality claim, and re-running the judge behind it with an open model anyone can host.** Distillation was attempted and missed its target (H6);"
+      ],
+      "MEASUREMENT_CARD.json": [
+        "interpretative, PRE-REGISTRATION.md H3's own framing extended to H4);"
+      ],
+      "README.md": [
+        "H2, the design effect, is now measured on both raw-corpus"
+      ],
+      "data/margin_exploratory.json": [
+        "the pre-registered H5 is unchanged and reported beside it.\", \"variance_note\": \"Arms are disjoint frame sets;"
+      ],
+      "data/uncertainty_sensitivity.json": [
+        "The registered H6 result used a held-out split and stands;"
+      ],
+      "data/wave4_analysis.json": [
+        "H6's claim is the cascade's floor at coverage, which the committed run found unreachable;"
+      ],
+      "docs/BENCHMARK.md": [
+        "H4: agreement higher on hand count than on manipulation, for every judge.",
+        "H5: judge error rate on manipulation differs by ≥ 5 pp across domains, higher on EPIC-KITCHENS-100.",
+        "**Headline is the guarantee**, per H6:"
+      ],
+      "docs/COVERAGE.md": [
+        "| Can a cheap open model carry a stated agreement floor | Tested — E7 rung 3, H6."
+      ],
+      "docs/EVALS_CARD.md": [
+        "H6 is a published negative, D061, D082), trained on Build AI's own stored labels across all three corpora minus their `G200-*` holdouts (D047), evaluated on held-out `G200-ego` | E7 |"
+      ],
+      "docs/H6-ALL-LABELS-POSTHOC.md": [
+        "# H6 on all 153 primary labels: a post-hoc diagnostic",
+        "The H6 rule was satisfied in 0 (0.0%)."
+      ],
+      "docs/H6-NEGATIVE-DIAGNOSTICS.md": [
+        "# H6 negative result: what failed, and where the result stops"
+      ],
+      "docs/HANDOFF.md": [
+        "H4 and intra-rater AC1 claims now carry a real bootstrap CI;",
+        "H2 was the other and is now measured and closed as a real, failed hypothesis (D071 built the adapter, D072 ran it: design effect 1.25-1.66 across two arms and three tasks, against a pre-registered 2)."
+      ],
+      "docs/MODEL_CARD.md": [
+        "H6 pre-registers ≥ 0.80 agreement at ≥ 0.70 coverage on the hand task."
+      ],
+      "docs/PRE-REGISTRATION.md": [
+        "- **H2 — Design effect ≥ 2**, measured on `S10k-U` and `S10k-S`.",
+        "- **H4 — Agreement is higher for hand count than for manipulation.** AC1(judge, human) is greater on hand count than on manipulation, for every judge.",
+        "- **H5 — Domain bias exists, and it is large enough to matter.** In `judge_error ~ domain × task`, the judge's error rate against human gold on the manipulation task differs between the Egocentric and EPIC-KITCHENS arms by **≥ 5 pp**, with the larger error rate on EPIC-KITCHENS-100.",
+        "- **H6 — The instrument carries a guarantee, at usable coverage.** Following Trust-or-Escalate (2407.18370), the distilled instrument **abstains** rather than always answering, and reports a *user-specified agreement floor* against human gold together with the **coverage** at which it holds.",
+        "H5 was already found underpowered at the *full* size (D035), so this widens an already-wide interval rather than crossing into invalid territory."
+      ],
+      "docs/REPRODUCTION.md": [
+        "The registered H2 records can be recomputed offline from their committed judge responses with `make h2-replay` (minutes per arm), and `make check-registered-boundaries` holds every registered record to `docs/REGISTERED-RECORDS.sha256`.",
+        "**H2's design effect** needs a cluster bootstrap over `worker_id` on the raw Egocentric-10K corpus (`S10k-U`/`S10k-S`): `scripts/build_corpus_manifest.py` builds the sampling frame and `scripts/h2_design_effect.py` runs it (D071/D072)."
+      ],
+      "docs/REVIEW.md": [
+        "H5 is underpowered and the R100 gate is a coin flip at the boundary;",
+        "H5 is the headline contribution per D020 and `SURVEY.md`;",
+        "### R5 — Contamination as a confound on H5",
+        "### R6 — Pre-data amendment to gold size or gold allocation for H5",
+        "H6 as written needs this to be checkable."
+      ],
+      "docs/SURVEY.md": [
+        "### H5 is real in text, and unmeasured in vision"
+      ],
+      "docs/UNCERTAINTY-SENSITIVITY.md": [
+        "The registered H6 result used a held-out split and stands;"
+      ],
+      "paper/vernier.tex": [
+        "Worker design effect ($\\text{deff}_w$) is pre-registered (H2);",
+        "H5 was registered on the open judge only;",
+        "\\\\ H2 threshold & The registration states H2 as a design effect $\\geq 2$ and, in the next sentence, as intervals ``at least twice the width'', which is a design effect of 4.",
+        "H2 fails under either reading."
+      ],
+      "space/src/data/types.ts": [
+        "h2: H2Block;",
+        "h5: { \"egocentric-10k\": { n: number;"
+      ],
+      "space/src/views/Frame.tsx": [
+        "\"h4\" : \"gold_sets\"];"
+      ],
+      "space/src/views/Quality.tsx": [
+        "export function Quality({ stats, frames, state, onFilter }: Props): JSX.Element { const h4 = stats.agreement.h4;",
+        "h4.hand_count : h4.manipulation;"
+      ],
+      "space/src/views/Replication.tsx": [
+        "const h2 = stats.h2;"
+      ]
+    },
+    "prose-clause-closed": {
+      "AGENTS.md": [
+        "**Putting error bars on a dataset vendor's quality claim, and re-running the judge behind it with an open model anyone can host.** Distillation was attempted and missed its target (H6);"
+      ],
+      "MEASUREMENT_CARD.json": [
+        "interpretative, PRE-REGISTRATION.md H3's own framing extended to H4);",
+        "The effect is real but smaller than pre-registered: every figure exceeds 1, so an iid interval on this corpus is genuinely too narrow, by 12-29% in width (sqrt of the design effect) rather than the >=41% (or, read literally, 100%) H2 asserted.",
+        "Wave 3's real human gold (153 primary: 93 from the first batch and 60 added under D085 / 34-overlap retest, D057/D058/D085) is matched against them for the intra-rater/H4/H5/PPI claims above.",
+        "They are the only arms that carry a worker_id, and the H2 claim above is the cluster bootstrap over it."
+      ],
+      "README.md": [
+        "the probe ships as a labelled negative (H6, D061).",
+        "H2, the design effect, is now measured on both raw-corpus"
+      ],
+      "data/h6_all_labels_posthoc.json": [
+        "{ \"estimand\": \"post_hoc_diagnostic\", \"registered\": false, \"why_post_hoc\": \"docs/PRE-REGISTRATION.md registers H6 once, and the run that answered it used the 93 primary labels held at the time (docs/DECISIONS.md D061)."
+      ],
+      "data/h6_negative_diagnostics.json": [
+        "Computed after H6's verdict was known."
+      ],
+      "data/margin_exploratory.json": [
+        "A re-parameterisation of H5's question on the same frozen data;",
+        "the pre-registered H5 is unchanged and reported beside it.\", \"variance_note\": \"Arms are disjoint frame sets;"
+      ],
+      "data/uncertainty_sensitivity.json": [
+        "The registered H6 result used a held-out split and stands;"
+      ],
+      "data/wave4_analysis.json": [
+        "H6's claim is the cascade's floor at coverage, which the committed run found unreachable;"
+      ],
+      "docs/BENCHMARK.md": [
+        "The iid interval is reported beside each, labelled, with the design effect (H2: ≥ 2).",
+        "H4: agreement higher on hand count than on manipulation, for every judge.",
+        "H5: judge error rate on manipulation differs by ≥ 5 pp across domains, higher on EPIC-KITCHENS-100.",
+        "**Headline is the guarantee**, per H6:"
+      ],
+      "docs/COVERAGE.md": [
+        "| Is the judge equally accurate across the compared domains | **Partly.** H5's error-rate comparison on the gold sets, n=63/60 (D085).",
+        "| Can a cheap open model carry a stated agreement floor | Tested — E7 rung 3, H6."
+      ],
+      "docs/DESIGN-V2.md": [
+        "**The comparative margin estimand is exploratory.** `docs/PRE-REGISTRATION.md` registered H5 as a domain error-rate difference rather than the gold-corrected prevalence margin (`Egocentric-10K` minus `EPIC-KITCHENS-100`)."
+      ],
+      "docs/EVALS_CARD.md": [
+        "H6 is a published negative, D061, D082), trained on Build AI's own stored labels across all three corpora minus their `G200-*` holdouts (D047), evaluated on held-out `G200-ego` | E7 |"
+      ],
+      "docs/H6-ALL-LABELS-POSTHOC.md": [
+        "# H6 on all 153 primary labels: a post-hoc diagnostic",
+        "Generated by `scripts/h6_all_labels_posthoc.py` (`make h6-all-labels`) from `data/h6_all_labels_posthoc.json`.",
+        "| run | calibration / evaluation frames | floor reachable on calibration | evaluation coverage | evaluation agreement | Wilson bound on that agreement | coverage target met | H6 rule satisfied | |---|---|---|---|---|---|---|---|",
+        "The H6 rule was satisfied in 0 (0.0%)."
+      ],
+      "docs/H6-NEGATIVE-DIAGNOSTICS.md": [
+        "# H6 negative result: what failed, and where the result stops",
+        "Generated by `scripts/h6_negative_diagnostics.py` (`make h6-diagnostics`) from `data/h6_negative_diagnostics.json`."
+      ],
+      "docs/HANDOFF.md": [
+        "- **`make distil` reproduces the committed H6 record;",
+        "`make h6-all-labels` writes `data/h6_all_labels_posthoc.json` and renders `docs/H6-ALL-LABELS-POSTHOC.md`;",
+        "D103 adds the post hoc paired test of net over-calling (`data/net_overcall_posthoc.json`, `make net-overcall`), D104 the exploratory H6 failure diagnostics, D105 the fresh-clone reproduction gate, D106 the release-metadata gate and availability snapshot, and D107 records the integration of those with the R2 audit tooling, the release builder, the privacy/freeze/secret gates and the coverage ledger.",
+        "D108–D116 are the second wave, one entry per branch (uncertainty views, history waiver, CI coverage, build stamp, paper source archive, interval coverage, H6 on all labels, Hub publish plan, availability), and D117 records their integration and the renumbering.",
+        "Check the ones that have moved most recently by hand: the H2 table (1.25 / 1.62 / 1.27 and 1.31 / 1.66 / 1.29), the 2,144-vs-2,153 worker count, the decision range (D001–D082), and the two cost figures ($17.63 from the two E2 result files;",
+        "The independent review of D071/D072 `WAVES.md` requires has now run (D074): the verdict stands, the numbers reproduce bit-for-bit, and the pre-registration turned out to state H2's threshold two ways;",
+        "H4 and intra-rater AC1 claims now carry a real bootstrap CI;",
+        "Prior to that: Wave 3 (reduced target, D057/D058) and Wave 4's real intra-rater/H4/H5/PPI/H7/H6 analysis (D059-D061) all complete;",
+        "The same probe and rule on all 153 primary labels, post hoc and beside the registered record (D114): `docs/H6-ALL-LABELS-POSTHOC.md`.",
+        "**P1 tier, fully closed** (was open at the last handoff): CI (`.github/workflows/ci.yml`), the privacy-gate git hook (`make install-hooks`), `scripts/check_eval_parquets.py` (D016, offline- tested against synthetic parquet data), the HF revision pin (`sampling/revisions.py`, sourced from `docs/upstream/PROVENANCE.json`), the H5/R100 power simulation (`scripts/power_simulation.py`, D035 — found H5 underpowered at the pre-registered n and R100's 0.70 gate close to a coin flip at the boundary;",
+        "The survey also caught four methodological errors in `PRE-REGISTRATION.md` v1.1.0, all fixed in v1.2.0 — PPI over cluster-bootstrap-alone, Gwet's AC1 over Cohen's κ, balanced gold for H5's interaction, and H8.",
+        "**Wave 3 is done for real: 93 primary labels (balanced 33/30/30 across `G200-ego`/`G200-ego4d`/`G200-epic`, D057's reduced target) and 60 retest labels (34 real-overlapping with primary, via `--retest-from-primary`, D058's fix for the original 4-overlap gap).** `scripts/judge_gold_sets.py` then real-judged all three `G200-*` sets (600 frames, `P0b`), and `scripts/wave4_analysis.py` computed the real intra-rater/H4/H5/PPI/H7 results -- all folded into the card, D059/D060.",
+        "H2 was the other and is now measured and closed as a real, failed hypothesis (D071 built the adapter, D072 ran it: design effect 1.25-1.66 across two arms and three tasks, against a pre-registered 2)."
+      ],
+      "docs/METHOD.md": [
+        "Real, so an iid interval here is genuinely too narrow, but by less than H2 asserted."
+      ],
+      "docs/MODEL_CARD.md": [
+        "H6 pre-registers ≥ 0.80 agreement at ≥ 0.70 coverage on the hand task."
+      ],
+      "docs/PAPER-READ.md": [
+        "the per-corpus sentence of §4 and the H5 sentences of §7 against Table 14;"
+      ],
+      "docs/PRE-REGISTRATION.md": [
+        "`1.3.0` on the verification pass over the cited papers, which rewrote H6 as a coverage-at-a-floor guarantee, grounded H3 in prior work, added J/ΔJ, and refuted the survey's claimed novelty risk (`DECISIONS.md` D026–D029).",
+        "- **H2 — Design effect ≥ 2**, measured on `S10k-U` and `S10k-S`.",
+        "- **H4 — Agreement is higher for hand count than for manipulation.** AC1(judge, human) is greater on hand count than on manipulation, for every judge.",
+        "- **H5 — Domain bias exists, and it is large enough to matter.** In `judge_error ~ domain × task`, the judge's error rate against human gold on the manipulation task differs between the Egocentric and EPIC-KITCHENS arms by **≥ 5 pp**, with the larger error rate on EPIC-KITCHENS-100.",
+        "- **H6 — The instrument carries a guarantee, at usable coverage.** Following Trust-or-Escalate (2407.18370), the distilled instrument **abstains** rather than always answering, and reports a *user-specified agreement floor* against human gold together with the **coverage** at which it holds.",
+        "Handled under \"the cluster problem\" above: it moves where H2 is measured and weakens what H2 licenses.",
+        "Confidence intervals throughout Wave 4 (AC1, PPI-corrected prevalence, H5's cross-corpus comparison) are correspondingly wider than this document's numbers were sized for;",
+        "H5 was already found underpowered at the *full* size (D035), so this widens an already-wide interval rather than crossing into invalid territory."
+      ],
+      "docs/PREREG-V2.md": [
+        "Cluster sensitivity Model 2 of the same script: the larger measured H2 design effect applied directly to both arms, likewise recomputed."
+      ],
+      "docs/PRIVACY-CI.md": [
+        "a registered section of a record (H1, H1b, H3, H4, H5, the intra-rater gate, PPI prevalence, H7) differs from `docs/REGISTERED-SECTIONS.sha256`;"
+      ],
+      "docs/RED-TEAM.md": [
+        "**Attack.** H6's ≥ 0.90 agreement threshold is easy to clear when the base rate is 96%.",
+        "The same probe and rule on all 153 primary labels is in `docs/H6-ALL-LABELS-POSTHOC.md` (post hoc, `docs/DECISIONS.md` D114);",
+        "## A13 — H2 is now measured somewhere other than where it is claimed",
+        "The design effect is 1.25–1.66 across two arms and three tasks — real, but below H2's own pre-registered threshold of 2.",
+        "**Attack.** H5 predicts higher judge error on EPIC-KITCHENS-100 than on Egocentric-10K."
+      ],
+      "docs/REPRODUCTION.md": [
+        "``` make agreement # judge-vs-human agreement, H4/H5, PPI prevalence, H7 calibration make margin # exploratory gold-corrected margins (D079) make cluster-posthoc # post-hoc cluster analyses (D091/D092) make paper-tables # the paper's tables, from the result files above make card # MEASUREMENT_CARD.json, including H8 from public participant counts make validate # every gate, including prose-against-file checks ```",
+        "The registered H2 records can be recomputed offline from their committed judge responses with `make h2-replay` (minutes per arm), and `make check-registered-boundaries` holds every registered record to `docs/REGISTERED-RECORDS.sha256`.",
+        "**H2's design effect** needs a cluster bootstrap over `worker_id` on the raw Egocentric-10K corpus (`S10k-U`/`S10k-S`): `scripts/build_corpus_manifest.py` builds the sampling frame and `scripts/h2_design_effect.py` runs it (D071/D072)."
+      ],
+      "docs/REVIEW.md": [
+        "- **Statistics chosen for the actual regime.** PPI over cluster-bootstrap-alone (D021), Gwet's AC1 over κ at 96% prevalence (D022), balanced gold because H5 is an interaction (D023), Holm–Bonferroni declared over a named family.",
+        "H5 is underpowered and the R100 gate is a coin flip at the boundary;",
+        "The card's blockers for H4 and H5 are correct (they need human labels) but the prose everywhere frames the study as single-judge.",
+        "H5 is the headline contribution per D020 and `SURVEY.md`;",
+        "**Why.** A13 is the sharpest attack in `RED-TEAM.md`: H2 is measured somewhere other than where it is claimed, and H2 is now *blocked* entirely (D044, gated corpus).",
+        "### R5 — Contamination as a confound on H5",
+        "**Why.** H5 predicts higher judge error on EPIC-KITCHENS.",
+        "### R6 — Pre-data amendment to gold size or gold allocation for H5",
+        "- Raise the manipulation-task gold to ≥400 per arm (the task H5 is stated on), keeping 200 per arm for hand count.",
+        "**What.** H6 promises \"an agreement floor at a stated coverage\".",
+        "H6 as written needs this to be checkable."
+      ],
+      "docs/SURVEY.md": [
+        "### H5 is real in text, and unmeasured in vision",
+        "- **Novelty verdict:** proceed, narrowed to H5 plus judge-as-instrument.",
+        "| 2508.10729 | EgoCross — \"MLLM task performance shifts sharply across egocentric domains,\" circumstantial support for H5's confound | **[S]** — confirmed as indirect/circumstantial support only, consistent with how it's already framed;"
+      ],
+      "docs/UNCERTAINTY-SENSITIVITY.md": [
+        "The last column compares the three worker-level estimates with the registered H2 threshold (a design effect of at least 2, over worker id).",
+        "| draw | task | rate % | worker deff boot | lin | jack | worker n_eff | factory deff lin | jack | factory n_eff | worker deff ≥ 2 (H2) on any of boot, lin, jack | |---|---|---|---|---|---|---|---|---|---|---|",
+        "The registered H6 result used a held-out split and stands;"
+      ],
+      "docs/UPSTREAM-FINDINGS.md": [
+        "This sizes H5 precisely.",
+        "The finding is then stated in the only form the evidence supports: **the design effect is measured in the corpus the published sample was drawn from, and any interval on the published figure inherits it.** H2 is amended accordingly."
+      ],
+      "docs/WRITEUP.md": [
+        "Design effect (H2): 1.25–1.66 against a pre-registered 2;"
+      ],
+      "paper/vernier.tex": [
+        "Worker design effect ($\\text{deff}_w$) is pre-registered (H2);",
+        "\\begin{figure}[t] \\centering \\input{generated/fig_design_effect} \\caption{Design effects on the two raw-corpus draws at the worker level (pre-registered, H2) and the factory level (post hoc), for each of the three published figures.",
+        "The dashed line marks independent frames ($\\text{deff} = 1$) and the dotted line the pre-registered H2 threshold.",
+        "On H5 (pre-registered domain error-rate difference on manipulation), \\texttt{Qwen3-VL} error is 4.76\\% on Egocentric-10K ($n=63$) vs.\\ 8.33\\% on EPIC-KITCHENS-100 ($n=60$), a $+3.57$\\,pp gap in the predicted direction that misses the 5\\,pp bar and is underpowered.",
+        "H5 was registered on the open judge only;",
+        "our cluster-sensitivity intervals (Table~\\ref{tab:csens}) rely on raw-corpus worker distributions and assumed EPIC-KITCHENS-100 participant ICCs rather than direct Cluster-Robust PPI++ \\citep{broska2026crppi}, and H2's design effects are measured on our raw-corpus draws rather than on Build AI's evaluation sample.",
+        "\\\\ H2 threshold & The registration states H2 as a design effect $\\geq 2$ and, in the next sentence, as intervals ``at least twice the width'', which is a design effect of 4.",
+        "H2 fails under either reading."
+      ],
+      "scripts/export_hf_dataset.py": [
+        "# D072: the H2 claim's record_ref names both of these;",
+        "h1 = e2[\"H1\"] h1k = e2_100k[\"published_comparison\"] intra = wave4[\"intra_rater\"] h4 = wave4[\"H4\"] h5 = wave4[\"H5\"] ppi_ego_m = wave4[\"ppi\"][\"G200-ego\"][\"manipulation\"] n_primary = wave4[\"n_primary\"] n_pairs = intra[\"manipulation\"][\"n_pairs\"] ece = wave4[\"H7_calibration\"] conf = stats[\"confusion\"] err = conf[\"error_direction\"] sep = wave4[\"retest_separation\"] margin = margins[\"comparisons\"][\"egocentric-10k_minus_epic-kitchens-100\"][\"manipulation\"] n_claims = len(card[\"claims\"]) n_unchecked = len(card[\"what_could_not_be_checked\"])",
+        "- Judge–human AC1 {h4[\"hand_count\"][\"ac1\"]:.3f} (hand count, 95% CI [{h4[\"hand_count\"][\"ac1_ci\"][\"lo\"]:.3f}, {h4[\"hand_count\"][\"ac1_ci\"][\"hi\"]:.3f}]), {h4[\"manipulation\"][\"ac1\"]:.3f} (manipulation, 95% CI [{h4[\"manipulation\"][\"ac1_ci\"][\"lo\"]:.3f}, {h4[\"manipulation\"][\"ac1_ci\"][\"hi\"]:.3f}]).",
+        "- Domain bias (H5): judge error on manipulation {_pct(h5[\"egocentric\"][\"error_rate\"])}% (Egocentric, n = {h5[\"egocentric\"][\"n\"]}) vs {_pct(h5[\"epic_kitchens\"][\"error_rate\"])}% (EPIC-KITCHENS-100, n = {h5[\"epic_kitchens\"][\"n\"]}).",
+        "- Distillation (H6): DINOv2-small linear probe, teacher fidelity {rung1[\"fidelity_vs_gemini_2_5_flash\"]:.3f} vs target 0.90;"
+      ],
+      "space/public/data/stats.json": [
+        "{ \"agreement\": { \"h4\": { \"hand_count\": { \"ac1\": 0.8598840952994206, \"ci_method\": \"iid\", \"hi\": 0.9213012722043789, \"kappa\": 0.7949577016500545, \"lo\": 0.7913673600759632, \"n\": 153, \"raw\": 0.8954248366013072 }, \"manipulation\": { \"ac1\": 0.886785472035518, \"ci_method\": \"iid\", \"hi\": 0.9453734007735793, \"kappa\": 0.7458471760797339, \"lo\": 0.8154812910596972, \"n\": 153, \"raw\": 0.9215686274509803 } }, \"h5\": { \"diff_pp\": 3.57142857142857, \"egocentric-10k\": { \"error_rate\": 0.04761904761904767, \"n\": 63 }, \"epic-kitchens-100\": { \"error_rate\": 0.08333333333333337, \"n\": 60 }, \"holds\": false }, \"intra_rater\": { \"hand_count\": { \"ac1\": 0.8757234236978373, \"ci_method\": \"iid\", \"hi\": 1.0, \"kappa\": 0.8479880774962741, \"lo\": 0.725085901702189, \"n_pairs\": 34 }, \"manipulation\": { \"ac1\": 0.8994082840236687, \"ci_method\": \"iid\", \"hi\": 1.0, \"kappa\": 0.8583333333333333, \"lo\": 0.7433962264150943, \"n_pairs\": 34 } }, \"retest_separation\": { \"max_days\": 0.3324156685300926, \"median_days\": 0.10187564228587963, \"min_days\": 0.10130879141203705, \"n_pairs\": 34, \"n_pairs_excluded_retest_before_primary\": 1, \"n_pairs_meeting_requirement\": 0, \"required_days\": 7.0 } }, \"calibration\": { \"hand_count\": { \"bins\": [ { \"accuracy\": null, \"hi\": 0.1, \"lo\": 0.0, \"mean_conf\": null, \"n\": 0 }, { \"accuracy\": null, \"hi\": 0.2, \"lo\": 0.1, \"mean_conf\": null, \"n\": 0 }, { \"accuracy\": null, \"hi\": 0.30000000000000004, \"lo\": 0.2, \"mean_conf\": null, \"n\": 0 }, { \"accuracy\": null, \"hi\": 0.4, \"lo\": 0.30000000000000004, \"mean_conf\": null, \"n\": 0 }, { \"accuracy\": null, \"hi\": 0.5, \"lo\": 0.4, \"mean_conf\": null, \"n\": 0 }, { \"accuracy\": null, \"hi\": 0.6000000000000001, \"lo\": 0.5, \"mean_conf\": null, \"n\": 0 }, { \"accuracy\": null, \"hi\": 0.7000000000000001, \"lo\": 0.6000000000000001, \"mean_conf\": null, \"n\": 0 }, { \"accuracy\": 1.0, \"hi\": 0.8, \"lo\": 0.7000000000000001, \"mean_conf\": 0.7070605469319159, \"n\": 1 }, { \"accuracy\": null, \"hi\": 0.9, \"lo\": 0.8, \"mean_conf\": null, \"n\": 0 }, { \"accuracy\": 0.8947368421052632, \"hi\": 1.0, \"lo\": 0.9, \"mean_conf\": 0.9978259476999534, \"n\": 152 } ], \"confidence_kind\": \"logprob\", \"ece\": 0.10432995753896075, \"n\": 153 }, \"manipulation\": { \"n\": 0, \"status\": \"retracted_logprob_overwrite\", \"why_absent\": \"Qwen3VLJudge stored hc_logprob in the shared confidence slot on all ok frames (D097);"
+      ],
+      "space/src/data/types.ts": [
+        "h2: H2Block;",
+        "agreement: { h4: Record<\"hand_count\" | \"manipulation\", AgreementEntry>;",
+        "h5: { \"egocentric-10k\": { n: number;"
+      ],
+      "space/src/views/Coverage.tsx": [
+        "return ( <section className=\"section\" id=\"coverage\" aria-labelledby=\"coverage-title\"> <h2 className=\"section-title\" id=\"coverage-title\"> Coverage </h2> <p className=\"section-lede\"> What the judge said about every frame it saw, per corpus.",
+        "How much of one is now measured rather than guessed: on vernier's own draws from the same corpus, clustering by worker widens an interval by{\" \"} {fixed(stats.h2.cluster_width_excess_pct.lo, 0)}–{fixed(stats.h2.cluster_width_excess_pct.hi, 0)}% (see below)."
+      ],
+      "space/src/views/Frame.tsx": [
+        "\"h4\" : \"gold_sets\"];"
+      ],
+      "space/src/views/Health.tsx": [
+        "return ( <section className=\"section\" id=\"health\" aria-labelledby=\"health-title\"> <h2 className=\"section-title\" id=\"health-title\"> Pipeline health </h2> <p className=\"section-lede\"> Every live judge run behind the numbers above: what was asked for, what came back, what it cost."
+      ],
+      "space/src/views/Quality.tsx": [
+        "export function Quality({ stats, frames, state, onFilter }: Props): JSX.Element { const h4 = stats.agreement.h4;",
+        "h4.hand_count : h4.manipulation;",
+        "return ( <section className=\"section\" id=\"quality\" aria-labelledby=\"quality-title\"> <h2 className=\"section-title\" id=\"quality-title\"> Quality </h2> <p className=\"section-lede\"> The {int(stats.confusion.n)} frames one rater labelled against the written rubric, set beside what the judge said about the same frames.",
+        "<p className=\"panel-note\"> Domain bias, the experiment this project was built for: judge error on manipulation is{\" \"} {pct(stats.agreement.h5[\"egocentric-10k\"].error_rate)}% on Egocentric-10K (n{\" \"} {int(stats.agreement.h5[\"egocentric-10k\"].n)}) and {pct(stats.agreement.h5[\"epic-kitchens-100\"].error_rate)}% on EPIC-KITCHENS-100 (n {int(stats.agreement.h5[\"epic-kitchens-100\"].n)}) — reversed from the pre-registered prediction and underpowered at this size."
+      ],
+      "space/src/views/Replication.tsx": [
+        "Build AI's 2-hands number misses // the pre-registered tolerance on the 10K release and again on the 100K one, and it carries the // largest design effect on both H2 arms.",
+        "const h2 = stats.h2;",
+        "Object.values(h2.arms)[0];",
+        "<p className=\"panel-note\"> H2 was pre-registered as a design effect of at least {fixed(h2.threshold, 0)}.",
+        "What is nonetheless true is that every figure exceeds 1: an iid interval on this corpus is genuinely too narrow, by{\" \"} {fixed(h2.iid_width_understatement_pct.lo, 0)}–{fixed(h2.iid_width_understatement_pct.hi, 0)}% in width, equivalently the cluster-aware interval is{\" \"} {fixed(h2.cluster_width_excess_pct.lo, 0)}–{fixed(h2.cluster_width_excess_pct.hi, 0)}% wider, rather than the ≥41% H2 asserted."
+      ]
+    },
+    "read-getattr-normal": {
+      "src/vernier/estimation/ppi.py": [
+        "`getattr(h, cluster_by)`: an attribute whose name the gate cannot compute; it may be any method, a listing among them"
+      ]
+    },
+    "read-subprocess-closed": {
+      "scripts/export_space_data.py": [
+        "`subprocess.run(['git', *args], cwd=_ROOT, capture_output=True, text=True, check=True)`: starts another program; what it reads is in no source the gate parses"
+      ],
+      "src/vernier/sampling/corpus_frames.py": [
+        "`subprocess.run(ffmpeg_extract_argv(url, frame.timestamp_s), capture_output=True, timeout=_FFMPEG_TIMEOUT_S)`: starts another program; what it reads is in no source the gate parses"
+      ]
+    }
+  },
+  "what": "Candidate refusals for the fuzz survivors no gate holds, run beside the gate and not in it. Written by scripts/boundary_survivor_prototypes.py --write."
+}
