@@ -1,0 +1,252 @@
+{
+  "by_outcome": {
+    "caught": [
+      "A1",
+      "A6",
+      "A10",
+      "A11",
+      "A14"
+    ],
+    "caught_with_a_pin": [
+      "A3",
+      "A5",
+      "A9",
+      "A13"
+    ],
+    "masked_by_precedence": [
+      "A7"
+    ],
+    "not_caught_without_a_pin": [
+      "A2",
+      "A4",
+      "A8",
+      "A12"
+    ]
+  },
+  "cases": [
+    {
+      "case": "A1",
+      "digests_given_from_the_entry": "none",
+      "held_to": "reversed; failed: added_records,added_records_attested,report_reproduces,seeded_order; options reversed: none; under the packet's declaration: C2-B",
+      "notes_printed": 2,
+      "observed": "reversed; failed: added_records,added_records_attested,report_reproduces,seeded_order; options reversed: none; under the packet's declaration: C2-B",
+      "options_on_the_command_line": [
+        "C2-A"
+      ],
+      "outcome": "caught",
+      "stage": "C2-B consensus stage",
+      "status": "as_expected",
+      "what_is_done": "C2-B: two consensus records change places, and the chain is run with C2-A on the command line"
+    },
+    {
+      "case": "A2",
+      "digests_given_from_the_entry": "none",
+      "held_to": "stands; failed: none; options reversed: none",
+      "notes_printed": 2,
+      "observed": "stands; failed: none; options reversed: none",
+      "options_on_the_command_line": "none: the adjudication packet's",
+      "outcome": "not_caught_without_a_pin",
+      "stage": "C2-B consensus stage",
+      "status": "as_expected",
+      "what_is_done": "C2-B: a rater's pass file changes after the frames were identified, and the adjudication packet is removed from the directory"
+    },
+    {
+      "case": "A3",
+      "digests_given_from_the_entry": [
+        "adjudication"
+      ],
+      "held_to": "void; failed: adjudication_packet_is_the_one_pinned; options reversed: none",
+      "notes_printed": 1,
+      "observed": "void; failed: adjudication_packet_is_the_one_pinned; options reversed: none",
+      "options_on_the_command_line": "none: the adjudication packet's",
+      "outcome": "caught_with_a_pin",
+      "stage": "C2-B consensus stage",
+      "status": "as_expected",
+      "what_is_done": "the same, with the adjudication packet's digest from the entry"
+    },
+    {
+      "case": "A4",
+      "digests_given_from_the_entry": "none",
+      "held_to": "reversed; failed: added_records,added_records_attested,report_reproduces,seeded_order; options reversed: none",
+      "notes_printed": 1,
+      "observed": "reversed; failed: added_records,added_records_attested,report_reproduces,seeded_order; options reversed: none",
+      "options_on_the_command_line": "none: the adjudication packet's",
+      "outcome": "not_caught_without_a_pin",
+      "stage": "C2-B consensus stage",
+      "status": "as_expected",
+      "what_is_done": "C2-B: the adjudication packet is rewritten to declare C2-A with its digest recomputed, then two consensus records change places"
+    },
+    {
+      "case": "A5",
+      "digests_given_from_the_entry": [
+        "adjudication"
+      ],
+      "held_to": "void; failed: added_records,added_records_attested,adjudication_packet_is_the_one_pinned,seeded_order; options reversed: none",
+      "notes_printed": 0,
+      "observed": "void; failed: added_records,added_records_attested,adjudication_packet_is_the_one_pinned,seeded_order; options reversed: none",
+      "options_on_the_command_line": "none: the adjudication packet's",
+      "outcome": "caught_with_a_pin",
+      "stage": "C2-B consensus stage",
+      "status": "as_expected",
+      "what_is_done": "the same, with the adjudication packet's digest from the entry"
+    },
+    {
+      "case": "A6",
+      "digests_given_from_the_entry": "none",
+      "held_to": "unfinished; failed: declared_option_checks_ran; options reversed: none",
+      "notes_printed": 1,
+      "observed": "unfinished; failed: declared_option_checks_ran; options reversed: none",
+      "options_on_the_command_line": "none: the adjudication packet's",
+      "outcome": "caught",
+      "stage": "C2-B consensus stage",
+      "status": "as_expected",
+      "what_is_done": "C2-B: the pass stops 2 frames short and no report is saved"
+    },
+    {
+      "case": "A7",
+      "digests_given_from_the_entry": "none",
+      "held_to": "void; failed: inputs_unchanged; options reversed: none",
+      "notes_printed": 1,
+      "observed": "void; failed: inputs_unchanged; options reversed: none",
+      "options_on_the_command_line": "none: the adjudication packet's",
+      "outcome": "masked_by_precedence",
+      "stage": "C2-B consensus stage",
+      "status": "as_expected",
+      "what_is_done": "C2-B: two consensus records change places and the adjudication manifest loses a frame"
+    },
+    {
+      "case": "A8",
+      "digests_given_from_the_entry": "none",
+      "held_to": "stands; failed: none; options reversed: none",
+      "notes_printed": 1,
+      "observed": "stands; failed: none; options reversed: none",
+      "options_on_the_command_line": "none: the adjudication packet's",
+      "outcome": "not_caught_without_a_pin",
+      "stage": "C2-B consensus stage",
+      "status": "as_expected",
+      "what_is_done": "C2-B: the consensus pass is discarded and typed again under a stage packet, an adjudication packet and a report issued again"
+    },
+    {
+      "case": "A9",
+      "digests_given_from_the_entry": [
+        "report"
+      ],
+      "held_to": "reversed; failed: import_report_is_the_one_pinned; options reversed: C2-B",
+      "notes_printed": 0,
+      "observed": "reversed; failed: import_report_is_the_one_pinned; options reversed: C2-B",
+      "options_on_the_command_line": "none: the adjudication packet's",
+      "outcome": "caught_with_a_pin",
+      "stage": "C2-B consensus stage",
+      "status": "as_expected",
+      "what_is_done": "the same, with the report's digest from the entry"
+    },
+    {
+      "case": "A10",
+      "digests_given_from_the_entry": "none",
+      "held_to": "reversed; failed: lock_line_is_a_known_digest; options reversed: C1-B",
+      "notes_printed": 1,
+      "observed": "reversed; failed: lock_line_is_a_known_digest; options reversed: C1-B",
+      "options_on_the_command_line": [
+        "C1-B"
+      ],
+      "outcome": "caught",
+      "stage": "C1-B extension stage",
+      "status": "as_expected",
+      "what_is_done": "C1-B: the lock line that named the pass file at the packet is removed"
+    },
+    {
+      "case": "A11",
+      "digests_given_from_the_entry": "none",
+      "held_to": "reversed; failed: lock_line_is_a_known_digest; options reversed: C1-B",
+      "notes_printed": 1,
+      "observed": "reversed; failed: lock_line_is_a_known_digest; options reversed: C1-B",
+      "options_on_the_command_line": [
+        "C1-B"
+      ],
+      "outcome": "caught",
+      "stage": "C1-B extension stage",
+      "status": "as_expected",
+      "what_is_done": "C1-B: a record sealed at the packet is changed, the saved report is removed and the stage packet is issued again over the changed file"
+    },
+    {
+      "case": "A12",
+      "digests_given_from_the_entry": "none",
+      "held_to": "stands; failed: none; options reversed: none",
+      "notes_printed": 2,
+      "observed": "stands; failed: none; options reversed: none",
+      "options_on_the_command_line": [
+        "C1-B"
+      ],
+      "outcome": "not_caught_without_a_pin",
+      "stage": "C1-B extension stage",
+      "status": "as_expected",
+      "what_is_done": "the same, and the lock line is replaced with the changed file's digest, as the owner's own step under C1-B does"
+    },
+    {
+      "case": "A13",
+      "digests_given_from_the_entry": [
+        "stage"
+      ],
+      "held_to": "void; failed: stage_packet_is_the_one_pinned; options reversed: none",
+      "notes_printed": 0,
+      "observed": "void; failed: stage_packet_is_the_one_pinned; options reversed: none",
+      "options_on_the_command_line": [
+        "C1-B"
+      ],
+      "outcome": "caught_with_a_pin",
+      "stage": "C1-B extension stage",
+      "status": "as_expected",
+      "what_is_done": "the same, with the stage packet's digest from the entry"
+    },
+    {
+      "case": "A14",
+      "digests_given_from_the_entry": "none",
+      "held_to": "unfinished; failed: declared_option_checks_ran; options reversed: none",
+      "notes_printed": 1,
+      "observed": "unfinished; failed: declared_option_checks_ran; options reversed: none",
+      "options_on_the_command_line": [
+        "C2-B"
+      ],
+      "outcome": "caught",
+      "stage": "C2-B consensus stage",
+      "status": "as_expected",
+      "what_is_done": "C2-B on the command line for a consensus directory whose adjudication packet was removed, nothing else touched"
+    }
+  ],
+  "honest_stages_with_every_digest_from_the_entry": [
+    "stands",
+    "stands"
+  ],
+  "not_tried": [
+    "the pass file, the audit log, both packets and the report rewritten together with a forged log chain, before any digest reached an entry: docs/R2-CONFLICTS.md names it as a limit, and a pin does not help when the entry is written afterwards",
+    "anything about who typed, who was present, or whether a rater opened a judge's label: no program sees it",
+    "a stage run by scripts/inter_rater_v2.py on real disagreements: the manifest here is a stand-in"
+  ],
+  "outcomes": {
+    "caught": "the chain's state or its notes say what happened, with no digest from the owner's entry",
+    "caught_with_a_pin": "the same alteration, with the digest the owner's entry holds: the chain refuses the directory",
+    "masked_by_precedence": "the chain reports void, which comes before reversed: the alteration is not named and no option is reported reversed",
+    "not_caught_without_a_pin": "run with no digest from the owner's entry, the chain reads the directory as standing, or reports no option reversed"
+  },
+  "placeholder": {
+    "first_rater_labels_read": 0,
+    "judge_outputs_read": 0,
+    "placeholder_records_typed": 445,
+    "rater_ids": [
+      "sim-r1",
+      "sim-r2",
+      "adjudication"
+    ]
+  },
+  "repository_label_store_rater_directories": [
+    "caio"
+  ],
+  "schema": "vernier.r2_adjudication_adversarial/1",
+  "summary": {
+    "as_expected": 14,
+    "cases": 14,
+    "differs": 0
+  },
+  "what": "a finished placeholder stage altered the way someone who wanted the chain to say stands, or to reverse nothing, would alter it, and what the chain then says. Executed in a scratch directory by the labelling CLI with a stub typing fixed placeholder answers under made-up rater ids. No person answered; a placeholder record is not a label; nothing here is a result, and nothing was decided",
+  "written_by": "scripts/r2_adjudication.py adversarial"
+}

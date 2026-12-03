@@ -3,6 +3,7 @@
   "r2_g1_design": {
     "bar": "AC1 >= 0.70 on the point estimate, on ternary hand count and on manipulation, over all frames of V2-R2-153 (docs/PREREG-V2.md, R2-G1)",
     "both_tasks": "the gate needs both; with p and r the two tasks' probabilities, P(both) lies between max(0, p + r - 1) and min(p, r), whatever links the tasks. No joint model is assumed here",
+    "computed_elsewhere": "docs/R2-POWER-DESIGN.json (scripts/r2_power.py): the registered bootstrap interval on hypothetical tables at the bar, the exact hand-count tolerance, and the probability of R2-G2's verdict on a grid of hypothetical rates",
     "consensus_workload": {
       "at_the_largest_grid_shares_where_each_task_meets_the_bar_with_probability_0.95": {
         "active_manipulation": 12,
@@ -822,10 +823,9 @@
     },
     "not": "an estimate, a prediction or a result: no second-rater label exists, and docs/PREREG-V2.md registers no directional prediction",
     "not_computed": [
-      "the 95% bootstrap interval of AC1 and how often it reaches below the bar when the point estimate meets it",
       "any model of why two raters differ: frame difficulty, a rubric rule read two ways, rule 12 linking the two answers",
-      "R2-G2's Fisher tests and M-V2's interval width at 120 gold frames per arm",
-      "tight ternary bounds: the hand-count tolerance is an outer bound"
+      "M-V2's interval width at 120 gold frames per arm",
+      "here, tight ternary bounds: the hand-count tolerance in this record is an outer bound; docs/R2-POWER-DESIGN.json holds the exact one"
     ],
     "reads": "category counts of data/labels/caio/primary.json on V2-R2-153, held fixed as the registration holds them; no judge output; no frame-level record is written",
     "seed": 777,
@@ -905,8 +905,11 @@
       "added_records": "K-BAD-RECORD",
       "added_records_attested": "K-UNATTESTED",
       "adjudication_packet_intact": "K-PACKET-VOID",
+      "adjudication_packet_is_the_one_pinned": "K-PACKET-REPLACED",
       "complete": "K-INCOMPLETE",
+      "declared_option_checks_ran": "K-NOT-CHECKED",
       "grew_only": "K-REWRITE",
+      "import_report_is_the_one_pinned": "K-REPORT-REPLACED",
       "inputs_unchanged": "K-INPUT-DRIFT",
       "issued_before_first_label": "K-LATE-PACKET",
       "lock_line_is_a_known_digest": "K-LOCK-ELSEWHERE",
@@ -920,6 +923,7 @@
       "seeded_order": "K-ORDER",
       "sessions_on_packet_stage": "K-WRONG-SESSION",
       "stage_packet_is_the_one_named": "K-PACKET-VOID",
+      "stage_packet_is_the_one_pinned": "K-PACKET-REPLACED",
       "stage_still_valid": "K-PACKET-VOID",
       "stage_valid": "K-PACKET-VOID",
       "store_parses": "K-UNPARSEABLE"
@@ -973,7 +977,7 @@
       "K-LOCK-ELSEWHERE": {
         "class": "integrity",
         "conflict": "C1",
-        "what": "a lock names the pass file with a digest that is neither the one sealed at the packet nor the file now"
+        "what": "a lock names the pass file with a digest that is neither the one sealed at the packet nor the file now, or a lock that named it at the packet no longer does"
       },
       "K-LOG-BROKEN": {
         "class": "integrity",
@@ -990,10 +994,20 @@
         "conflict": "C2",
         "what": "the adjudication manifest has no line in the lock, or the line is for other bytes"
       },
+      "K-NOT-CHECKED": {
+        "class": "progress",
+        "conflict": "C1,C2",
+        "what": "a check a declared option rests on was not run: the adjudication packet or the complete import report it needs is not in the directory"
+      },
       "K-ORDER": {
         "class": "integrity",
         "conflict": "C2",
         "what": "the labels are not the first labels of the order seeded for the packet's own manifest"
+      },
+      "K-PACKET-REPLACED": {
+        "class": "void",
+        "conflict": "C1,C2",
+        "what": "a packet in the directory is not the one whose digest the owner's entry holds, or is gone: a packet carries its own digest, which detects an edit and not a replacement"
       },
       "K-PACKET-VOID": {
         "class": "void",
@@ -1009,6 +1023,11 @@
         "class": "integrity",
         "conflict": "C2",
         "what": "a rater's pass file is not the bytes it was when the adjudication packet was taken, so the manifest may no longer be the disagreeing frames"
+      },
+      "K-REPORT-REPLACED": {
+        "class": "integrity",
+        "conflict": "C1,C2",
+        "what": "the import report in the directory is not the one whose digest the owner's entry holds, or is gone"
       },
       "K-REPORT-STALE": {
         "class": "integrity",
@@ -1068,6 +1087,7 @@
           "K-BAD-RECORD",
           "K-LOCK-ELSEWHERE",
           "K-LOG-BROKEN",
+          "K-REPORT-REPLACED",
           "K-REPORT-STALE",
           "K-REWRITE",
           "K-UNATTESTED",
@@ -1099,6 +1119,7 @@
           "K-BAD-RECORD",
           "K-LOCK-ELSEWHERE",
           "K-LOG-BROKEN",
+          "K-REPORT-REPLACED",
           "K-REPORT-STALE",
           "K-REWRITE",
           "K-UNATTESTED",
@@ -1160,6 +1181,7 @@
           "K-LOG-BROKEN",
           "K-ORDER",
           "K-RATERS-MOVED",
+          "K-REPORT-REPLACED",
           "K-REPORT-STALE",
           "K-UNATTESTED",
           "K-UNPARSEABLE",

@@ -218,3 +218,61 @@ def test_packet_is_refused_under_the_label_store_and_for_an_unimplemented_option
     with pytest.raises(conflicts.PacketError):
         mod.build_adjudication_packet(_REPO, "caio", "sim-r2", "V2-ADJUDICATE-153", ["C2-C"])
     assert mod.main(["verify-chain", "--dir", str(tmp_path)]) == 1  # no packet: void
+
+
+# --- pins, the declaration, and the adversarial record ---------------------------------------------
+
+
+def test_new_kinds_keep_the_taxonomy_closed() -> None:
+    assert mod.KINDS["K-PACKET-REPLACED"]["class"] == "void" and mod.KINDS["K-NOT-CHECKED"]["class"] == "progress"
+    assert mod.KINDS["K-REPORT-REPLACED"]["class"] == "integrity"
+    # an option that rests on the report is reversed when the report is not the one pinned
+    assert "K-REPORT-REPLACED" in mod.OPTIONS["C2-B"]["reversed_by"]
+    assert mod.stage_state(["declared_option_checks_ran"], ["C2-B"])["state"] == "unfinished"
+    assert mod.stage_state(["stage_packet_is_the_one_pinned", "grew_only"], ["C1-B"])["state"] == "void"
+    with pytest.raises(ValueError, match="pin"):
+        mod._pin_checks(Path("."), None, None, {"store": "0" * 64})
+
+
+def test_adversarial_record_is_what_the_command_writes_and_hides_no_miss() -> None:
+    record = mod.adversarial()
+    committed = (_REPO / mod.ADVERSARIAL_PATH).read_text()
+    assert committed == conflicts.render(record)
+    assert record["summary"]["differs"] == 0 and record["summary"]["cases"] == len(mod._ADVERSARIAL_EXPECTED)
+    assert record["honest_stages_with_every_digest_from_the_entry"] == ["stands", "stands"]
+    cases = {c["case"]: c for c in record["cases"]}
+    # the cases the chain does not catch are recorded as not caught, and each has its pinned twin
+    missed = record["by_outcome"]["not_caught_without_a_pin"]
+    assert missed and all(cases[c]["digests_given_from_the_entry"] == "none" for c in missed)
+    for case in missed:
+        twin = cases[f"A{int(case[1:]) + 1}"]
+        assert twin["outcome"] == "caught_with_a_pin" and twin["digests_given_from_the_entry"] != "none"
+        assert twin["observed"].split(";")[0] in {"void", "reversed"}
+    for case in record["cases"]:
+        state = case["observed"].split(";")[0]
+        if case["outcome"] == "not_caught_without_a_pin":
+            assert state == "stands" or "options reversed: none" in case["observed"]
+        if case["outcome"] == "masked_by_precedence":
+            assert state == "void"
+        if case["outcome"] == "caught":
+            assert state != "stands"
+    # placeholders only: no boolean, no digest, no frame id, no answer, no judge
+    assert not [k for k, v in _walk(record) if isinstance(v, bool)]
+    assert not re.search(r"[0-9a-f]{64}|[0-9a-f]{8}-[0-9a-f]{4}-", committed)
+    assert not re.search(r"gemini|qwen", committed, re.I)
+    assert record["placeholder"]["first_rater_labels_read"] == 0 and record["placeholder"]["judge_outputs_read"] == 0
+    assert not set(record["placeholder"]["rater_ids"]) & set(record["repository_label_store_rater_directories"])
+
+
+def test_owner_packet_is_generated_from_the_records_and_fills_in_nothing() -> None:
+    text = mod.owner_packet(_REPO)
+    assert (_REPO / mod.OWNER_PACKET_PATH).read_text() == text
+    assert "C1 option: ____ ; C2 option: ____" in text and text.count("____") >= 8
+    assert "decides nothing" in text
+    for case in json.loads((_REPO / mod.ADVERSARIAL_PATH).read_text())["cases"]:
+        assert f"| {case['case']} | " in text and case["observed"] in text
+    # every not-caught case is on the page: the page does not print only the catches
+    assert text.count("not caught without a pin |") == 4
+    assert not re.search(r"gemini|qwen|[0-9a-f]{64}", text, re.I)
+    # no verdict wording of docs/PREREG-V2.md is asserted of anything
+    assert not re.search(r"\b(?:is|was|are) (?:not )?replicated\b|R2-G1 (?:passes|fails|passed|failed)", text)
