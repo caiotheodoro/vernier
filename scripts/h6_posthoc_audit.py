@@ -57,7 +57,7 @@ Row = tuple[int, float, int]
 # --- exact binomial arithmetic ------------------------------------------------------------------
 
 
-@functools.lru_cache(maxsize=None)
+@functools.cache
 def binomial_upper_tail(c: int, k: int, p: float) -> float:
     """P(X >= c) for X ~ Binomial(k, p)."""
     if c <= 0:
@@ -89,7 +89,7 @@ def exact_clears(c: int, k: int, floor: float, alpha: float) -> bool:
     return c > 0 and binomial_upper_tail(c, k, floor) <= alpha
 
 
-@functools.lru_cache(maxsize=None)
+@functools.cache
 def min_correct_to_clear(
     n: int, *, floor: float, confidence_level: float, bound: str
 ) -> tuple[int, ...]:

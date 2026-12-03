@@ -311,7 +311,22 @@ def build(
         n_gold_membership_with_stored_label=len(gold_ids & stored_ids),
     )
     cl = {"confidence_level": _CONFIDENCE_LEVEL}
-    audit_block = {
+    audit_selection = audit.selection(
+        {
+            "all_labels_calibration_half": rows(all_cal),
+            "all_labels_evaluation_half": rows(all_eval),
+            "all_labels": all_rows,
+            "first_batch": rows(first_batch),
+            "added_batch": rows(added_batch),
+        },
+        calibration_sizes=(len(all_cal), len(first_batch)),
+        resplit_rows=all_rows,
+        resplit_n_calibration=len(all_cal),
+        n_resplits=_N_RESPLITS,
+        **curve_kwargs,
+        **cl,
+    )
+    audit_block: dict[str, Any] = {
         "decision": audit.DECISION,
         "status": "post_hoc",
         "what": (
@@ -320,21 +335,7 @@ def build(
         ),
         "leakage": leakage,
         "selection": {
-            **audit.selection(
-                {
-                    "all_labels_calibration_half": rows(all_cal),
-                    "all_labels_evaluation_half": rows(all_eval),
-                    "all_labels": all_rows,
-                    "first_batch": rows(first_batch),
-                    "added_batch": rows(added_batch),
-                },
-                calibration_sizes=(len(all_cal), len(first_batch)),
-                resplit_rows=all_rows,
-                resplit_n_calibration=len(all_cal),
-                n_resplits=_N_RESPLITS,
-                **curve_kwargs,
-                **cl,
-            ),
+            **audit_selection,
             "answered_sets": {
                 name: {
                     "calibration": audit.answered_set(
@@ -355,7 +356,7 @@ def build(
         "wording": audit.wording(str(DOC_PATH)),
     }
     if (
-        audit_block["selection"]["resplit_optimism"]["n_floor_reachable_on_calibration"]
+        audit_selection["resplit_optimism"]["n_floor_reachable_on_calibration"]
         != resplit["n_floor_reachable_on_calibration"]
     ):
         raise ValueError("the audit's redraws are not the redraws of resplit_sensitivity")

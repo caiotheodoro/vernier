@@ -41,9 +41,12 @@ def test_min_correct_tables_are_tight() -> None:
         table = audit.min_correct_to_clear(46, floor=0.8, confidence_level=0.95, bound=bound)
         for k, need in enumerate(table, start=1):
             level = 1 - 0.05 / 46 if bound == "exact_bonferroni" else 0.95
-            lb = (lambda c: _wilson_lower_bound(c, k, 0.95)) if bound == "wilson" else (
-                lambda c: float(beta.ppf(1 - level, c, k - c + 1)) if c else 0.0
-            )
+
+            def lb(c: int, k: int = k, level: float = level, bound: str = bound) -> float:
+                if bound == "wilson":
+                    return _wilson_lower_bound(c, k, 0.95)
+                return float(beta.ppf(1 - level, c, k - c + 1)) if c else 0.0
+
             if need <= k:
                 assert lb(need) >= 0.8 - 1e-12
             if need - 1 >= 1:
