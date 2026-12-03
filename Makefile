@@ -354,6 +354,10 @@ availability:  ## NETWORK, read-only: observe what is deposited/tagged/served an
 snapshot-status:  ## Offline (D125, D136): print the commit and time of each dated snapshot, how far HEAD is past it, whether every repository file it hashed is unchanged, and which document states which observation.
 	python3 scripts/snapshot_freshness.py
 
+.PHONY: snapshot-rootcause
+snapshot-rootcause:  ## Offline, writes nothing, not a gate: for each dated record that is stale (the availability snapshot, the publish plan, the removal rehearsal's entry number), whether every stale value was its commit's and which later commits moved it (a retake is due), or the record did not describe the commit it names (a defect a retake would hide). Exit 0 fresh, 1 retake due, 2 defect. Ask it before retaking; JSON=1 prints the account as JSON.
+	python3 scripts/snapshot_rootcause.py $(if $(JSON),--json,)
+
 check-release-metadata:  ## Offline (D106, D125, D136): CITATION.cff, .zenodo.json, the paper, the release docs and docs/AVAILABILITY.json agree, the snapshot still describes this tree, and each sentence saying what a snapshot observed agrees with it; reproduction commands are real targets.
 	python3 scripts/check_release_metadata.py
 

@@ -18,6 +18,7 @@ sys.path.insert(0, str(_ROOT / "scripts"))
 
 import check_availability  # noqa: E402
 import check_release_metadata as crm  # noqa: E402
+import snapshot_freshness  # noqa: E402
 
 _SNAPSHOT = json.loads((_ROOT / "docs/AVAILABILITY.json").read_text())
 _FILES = (
@@ -62,7 +63,43 @@ def test_repository_passes() -> None:
     assert crm.run() == []
 
 
+def _retake_in_scratch(root: Path) -> list[str]:
+    """Make the scratch copy's snapshot describe the scratch copy's files, and say which values
+    that changed. Nothing is observed and nothing outside `root` is written: the copy's
+    `repo_sha256` values and card digest become the copy's own, and the page is rendered again.
+
+    The failure cases need a baseline that passes. The committed snapshot is one only while no
+    hashed file has moved since it was taken; when one has, a retake is due
+    (`test_repository_passes` and tests/test_snapshot_freshness.py fail for it, and nothing here
+    hides that), and a case that edits the committed snapshot would fail for the retake, or pass
+    on a refusal that was already there.
+    """
+    path = root / "docs/AVAILABILITY.json"
+    snapshot = json.loads(path.read_text())
+    moved = []
+    for repo in ("dataset", "model", "space"):
+        for entry in snapshot["hub"][repo].get("files", {}).values():
+            now = snapshot_freshness.sha256_file(root / entry["repo_path"])
+            if entry["repo_sha256"] != now:
+                moved.append(entry["repo_path"])
+                entry["repo_sha256"] = now
+    digest = json.loads((root / "MEASUREMENT_CARD.json").read_text())["content_digest"]
+    if snapshot["hub"]["repo_card_digest"] != digest:
+        moved.append("MEASUREMENT_CARD.json")
+        snapshot["hub"]["repo_card_digest"] = digest
+    if moved:
+        path.write_text(json.dumps(snapshot))
+        (root / "docs/AVAILABILITY.md").write_text(check_availability.render(snapshot))
+    return moved
+
+
 def test_scratch_copy_passes(root: Path) -> None:
+    """With the values a retake would rewrite set to the copy's own, the copy passes; and those
+    values are exactly the ones the repository's gate refuses now, so where the committed
+    snapshot is fresh nothing is rewritten and this is the committed files passing as copied."""
+    before = snapshot_freshness.availability_errors(root)
+    moved = _retake_in_scratch(root)
+    assert len(before) == len(moved) and all(any(rel in e or "measurement card" in e for e in before) for rel in moved)
     assert _errors(root) == []
 
 
@@ -258,10 +295,12 @@ def test_render_says_not_determinable_for_a_shallow_clone() -> None:
 
 def test_a_hashed_file_changed_since_the_snapshot_fails(root: Path) -> None:
     """D125: the snapshot must describe the files beside it, not another commit's."""
+    _retake_in_scratch(root)  # so the refusal below is this edit's, not one a due retake already gives
+    assert _errors(root, crm.check_snapshot_freshness) == []
     path = root / "space/public/data/stats.json"
     path.write_text(path.read_text() + "\n")
     errors = _errors(root, crm.check_snapshot_freshness)
-    assert any("space/public/data/stats.json" in e and "make availability" in e for e in errors)
+    assert len(errors) == 1 and "space/public/data/stats.json" in errors[0] and "make availability" in errors[0]
 
 
 def test_a_typed_commit_count_in_a_release_document_fails(root: Path) -> None:
