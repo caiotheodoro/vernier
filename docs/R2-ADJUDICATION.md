@@ -323,7 +323,12 @@ digits exactly. The record has one block of each kind and says which is which un
 `replay.differing` lists them. `replay.sha256_of_the_indices_as_little_endian_int64` is the
 digest of the replayed stream, and `tests/test_r2_power_interval_rederive.py` holds it to the
 digest of numpy's own stream. The first derivation reached the same digits through numpy's
-generator and floats; the replay reaches them through neither.
+generator and floats; the replay reaches them through neither. The test also runs the replay
+wrong on purpose, once from the next seed and once with the generator serving the high half of
+each 64-bit output first: both are draws from the same law, and both are reported as differing
+at more than half of the interval ends while every point estimate agrees. And it changes
+values of a copy of the first record, one in each kind of place, to show each is reported
+where it was changed and nowhere else.
 
 **What the law found, and what it cannot.** `law.interval_ends_outside` of the printed ends
 lie outside the law. Per task, `smallest_tail_of_a_printed_end_over_seeds` is how far into a

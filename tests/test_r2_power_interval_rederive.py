@@ -400,6 +400,49 @@ def test_each_changed_value_is_reported_where_it_was_changed_and_nowhere_else() 
     assert got["values_compared"] == _RECORD["replay"]["values_compared"]
 
 
+def _kinds(replay: dict[str, Any]) -> dict[str, int]:
+    """How many values differ by kind, counted from the places listed when all are listed."""
+    assert replay["values_differing"] > 0
+    kinds: dict[str, int] = {}
+    for d in replay["differing"]:
+        kinds[d["what"]] = kinds.get(d["what"], 0) + 1
+    return kinds
+
+
+def test_a_stream_from_the_next_seed_gives_other_digits(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The replay is held to the seed: the same generator one seed on is a draw from the same
+    law, and the printed ends are not its ends. The point estimates use no stream and agree."""
+    indices = mod.resample_indices
+    monkeypatch.setattr(mod, "resample_indices", lambda n: indices(n, mod.B, mod.SEED + 1))
+    monkeypatch.setattr(mod, "MAX_SHOWN", 10**6)
+    got = mod.rederive(_FIRST, law=False)["replay"]
+    kinds = _kinds(got)
+    assert "point_estimates" not in kinds
+    assert got["values_differing"] > got["compared"]["interval_ends"] // 2
+    assert got["sha256_of_the_indices_as_little_endian_int64"] != _RECORD["replay"]["sha256_of_the_indices_as_little_endian_int64"]
+
+
+def test_a_generator_that_serves_the_high_half_first_gives_other_digits(monkeypatch: pytest.MonkeyPatch) -> None:
+    """One detail of the generator's description changed, the order of the two 32-bit halves:
+    still uniform draws, so the law would pass it; the replay does not."""
+
+    def high_first(self: Any) -> int:
+        if self._half is not None:
+            half, self._half = self._half, None
+            return int(half)
+        x = self.next64()
+        self._half = x & 0xFFFFFFFF
+        return int(x >> 32)
+
+    monkeypatch.setattr(mod.Pcg64, "next32", high_first)
+    uncached = mod.resample_indices.__wrapped__
+    monkeypatch.setattr(mod, "resample_indices", lambda n: uncached(n))
+    monkeypatch.setattr(mod, "MAX_SHOWN", 10**6)
+    got = mod.rederive(_FIRST, law=False)["replay"]
+    assert "point_estimates" not in _kinds(got)
+    assert got["values_differing"] > got["compared"]["interval_ends"] // 2
+
+
 def test_a_row_past_the_allocation_is_reported() -> None:
     first = copy.deepcopy(_FIRST)
     rows = first["interval_at_the_bar"]["active_manipulation"]["only_first_rater_no_differs"]["rows"]
