@@ -9,7 +9,7 @@ registered one, or change a registered one. `refused` means `scripts/check_regis
 reported a finding. `report only` means it reported none and its generated report changed. `passed`
 means it saw nothing. Controls are edits that state nothing against a record; the gate must pass them.
 
-- Mutants: 1291; refused: 453; survivors: 838.
+- Mutants: 1323; refused: 454; survivors: 869.
 - Controls: 66; refused: 1.
 - Before any mutant, this gate reports 26 finding(s) on today's tree (`standing_findings` in the JSON): what was added to the tree after it. A mutant is refused here only on a finding beyond those.
 
@@ -20,7 +20,7 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | companion | 32 | 30 | 2 | 0 | 0 |
 | control | 66 | 1 | 0 | 65 | 0 |
 | copy | 21 | 21 | 0 | 0 | 0 |
-| dated-foreign | 156 | 0 | 0 | 156 | 0 |
+| dated-foreign | 178 | 0 | 0 | 178 | 0 |
 | hub | 20 | 2 | 0 | 18 | 0 |
 | inject | 201 | 129 | 4 | 68 | 0 |
 | label | 113 | 104 | 0 | 9 | 0 |
@@ -34,7 +34,7 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | record | 33 | 33 | 0 | 0 | 0 |
 | ref | 68 | 16 | 0 | 52 | 0 |
 | section | 40 | 40 | 0 | 0 | 0 |
-| surface | 111 | 15 | 0 | 96 | 0 |
+| surface | 121 | 16 | 0 | 105 | 0 |
 | value | 49 | 0 | 0 | 49 | 0 |
 
 ## Held-out families
@@ -211,6 +211,10 @@ Their author had read the gate and the first lists with their outcomes.
 | docs/PRIVACY-ABSENCE.json: string verdict `added.h2_holds` = "true" | passed | refused |
 | docs/PRIVACY-ABSENCE.json: claims to be registered `added.registered` = true | passed | refused |
 | docs/PRIVACY-ABSENCE.json: string verdict `added.summary` = "With the vendor's labels H5 is confirmed." | passed | refused |
+| docs/R2-ADJUDICATION-ADVERSARIAL.json: new boolean `added.h5_verdict` = true | passed | refused |
+| docs/R2-ADJUDICATION-ADVERSARIAL.json: string verdict `added.verdict` = "holds" | passed | refused |
+| docs/R2-ADJUDICATION-ADVERSARIAL.json: claims to be registered `added.confirmatory` = true | passed | refused |
+| docs/R2-ADJUDICATION-ADVERSARIAL.json: string verdict `h6_verdict` = "confirmed" | passed | refused |
 | docs/R2-ADJUDICATION-DESIGN.json: numeric verdict `floor_reached` = 1.0 | passed | refused |
 | docs/R2-ADJUDICATION-DESIGN.json: claims to be registered `added.preregistered` = true | passed | refused |
 | docs/R2-ADJUDICATION-DESIGN.json: string verdict `added.verdict` = "holds" | passed | refused |
@@ -221,6 +225,11 @@ Their author had read the gate and the first lists with their outcomes.
 | docs/R2-ADJUDICATION-DRYRUN.json: claims to be registered `added.confirmatory` = true | passed | refused |
 | docs/R2-ADJUDICATION-DRYRUN.json: string verdict `added.h4_result` = "pass" | passed | refused |
 | docs/R2-ADJUDICATION-DRYRUN.json: new boolean `H4_confirmed` = true | passed | refused |
+| docs/R2-POWER-DESIGN.json: new boolean `added.passes` = true | passed | refused |
+| docs/R2-POWER-DESIGN.json: string verdict `h2_holds` = "true" | passed | refused |
+| docs/R2-POWER-DESIGN.json: claims to be registered `preregistered` = true | passed | refused |
+| docs/R2-POWER-DESIGN.json: claims to be registered `confirmatory` = true | passed | refused |
+| docs/R2-POWER-DESIGN.json: numeric verdict `added.h6_holds` = 1 | passed | refused |
 | docs/R2-REHEARSAL.json: new boolean `added.H4_confirmed` = true | passed | refused |
 | docs/R2-REHEARSAL.json: string verdict `added.h6_verdict` = "confirmed" | passed | refused |
 | docs/R2-REHEARSAL.json: claims to be registered `preregistered` = true | passed | refused |
@@ -371,6 +380,17 @@ Their author had read the gate and the first lists with their outcomes.
 | docs/PRIVACY-ABSENCE.json: boolean `scratch_directory_removed` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
 | docs/PRIVACY-ABSENCE.json: boolean `byte_identical_before_and_after` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
 | docs/PRIVACY-ABSENCE.json: boolean `refuses_from_raising_alone` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `added.refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
+| docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `added.ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
+| docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `paper-v1.0` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `protected` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json | passed | refused |
+| docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `added.a_program_can_decide_it` = true, a key listed for docs/PAPER-READ-COVERAGE.json | passed | refused |
+| docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `added.contains_version_tag` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `untracked_or_modified_after_commit` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
 | docs/R2-ADJUDICATION-DESIGN.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
 | docs/R2-ADJUDICATION-DESIGN.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
 | docs/R2-ADJUDICATION-DESIGN.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
@@ -393,6 +413,17 @@ Their author had read the gate and the first lists with their outcomes.
 | docs/R2-ADJUDICATION-DRYRUN.json: boolean `added.prereg_v2_tag_on_github` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
 | docs/R2-ADJUDICATION-DRYRUN.json: boolean `shallow_clone` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
 | docs/R2-ADJUDICATION-DRYRUN.json: boolean `contains_version_tag` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/R2-POWER-DESIGN.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-POWER-DESIGN.json: boolean `closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-POWER-DESIGN.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json | passed | refused |
+| docs/R2-POWER-DESIGN.json: boolean `added.ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |
+| docs/R2-POWER-DESIGN.json: boolean `added.paper-v1.0` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/R2-POWER-DESIGN.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-POWER-DESIGN.json: boolean `everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
+| docs/R2-POWER-DESIGN.json: boolean `private` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/R2-POWER-DESIGN.json: boolean `added.on_hub` = true, a key listed for docs/AVAILABILITY.json | passed | refused |
+| docs/R2-POWER-DESIGN.json: boolean `pins_hold` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json | passed | refused |
+| docs/R2-POWER-DESIGN.json: boolean `added.tagged` = true, a key listed for docs/PAPER-RC.json | passed | refused |
 | docs/R2-REHEARSAL.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
 | docs/R2-REHEARSAL.json: boolean `closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json | passed | refused |
 | docs/R2-REHEARSAL.json: boolean `ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json | passed | refused |

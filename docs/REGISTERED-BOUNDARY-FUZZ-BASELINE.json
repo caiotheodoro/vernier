@@ -45,8 +45,8 @@
     },
     "dated-foreign": {
       "gate_crashed": 0,
-      "mutants": 156,
-      "passed": 156,
+      "mutants": 178,
+      "passed": 178,
       "refused": 0,
       "report_only": 0
     },
@@ -143,9 +143,9 @@
     },
     "surface": {
       "gate_crashed": 0,
-      "mutants": 111,
-      "passed": 96,
-      "refused": 15,
+      "mutants": 121,
+      "passed": 105,
+      "refused": 16,
       "report_only": 0
     },
     "value": {
@@ -2693,6 +2693,31 @@
     },
     {
       "family": "surface",
+      "id": "surface:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.h5_verdict=True",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.h2_holds=True",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.verdict='holds'",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.confirmatory=True",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-ADJUDICATION-ADVERSARIAL.json:h6_verdict='confirmed'",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
       "id": "surface:docs/R2-ADJUDICATION-DESIGN.json:floor_reached=1.0",
       "outcome": "passed"
     },
@@ -2739,6 +2764,31 @@
     {
       "family": "surface",
       "id": "surface:docs/R2-ADJUDICATION-DRYRUN.json:H4_confirmed=True",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-POWER-DESIGN.json:added.passes=True",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-POWER-DESIGN.json:h2_holds='true'",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-POWER-DESIGN.json:preregistered=True",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-POWER-DESIGN.json:confirmatory=True",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/R2-POWER-DESIGN.json:added.h6_holds=1",
       "outcome": "passed"
     },
     {
@@ -3518,6 +3568,61 @@
     },
     {
       "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.refuses",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.closes_the_held_run",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.held",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.ok",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:paper-v1.0",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:through_run_46551917799",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.everything_less_run_46551917799",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:protected",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.a_program_can_decide_it",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.contains_version_tag",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:untracked_or_modified_after_commit",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
       "id": "dated-foreign:docs/R2-ADJUDICATION-DESIGN.json:refuses",
       "outcome": "passed"
     },
@@ -3624,6 +3729,61 @@
     {
       "family": "dated-foreign",
       "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:contains_version_tag",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:refuses",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:closes_the_held_run",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:added.held",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:added.ok",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:added.paper-v1.0",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:added.through_run_46551917799",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:everything_less_run_46551917799",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:private",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:added.on_hub",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:pins_hold",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:added.tagged",
       "outcome": "passed"
     },
     {
@@ -6974,11 +7134,11 @@
   ],
   "n_controls": 66,
   "n_controls_refused": 1,
-  "n_mutants": 1291,
-  "n_refused": 453,
-  "n_survivors": 838,
+  "n_mutants": 1323,
+  "n_refused": 454,
+  "n_survivors": 869,
   "n_survivors_held_by_check_reproduction": 64,
-  "n_survivors_no_gate": 774,
+  "n_survivors_no_gate": 805,
   "seed": 0,
   "standing_findings": [
     "data/deff_jackknife_coverage_posthoc.json: tracked under data/ and not classified. Add it to REGISTERED or DERIVED in scripts/check_registered_boundaries.py: is it a registered record or post hoc?",
@@ -8707,6 +8867,50 @@
       "accepted_because": null,
       "family": "surface",
       "files": [
+        "docs/R2-ADJUDICATION-ADVERSARIAL.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.h5_verdict=True",
+      "outcome": "passed",
+      "what": "docs/R2-ADJUDICATION-ADVERSARIAL.json: new boolean `added.h5_verdict` = true"
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/R2-ADJUDICATION-ADVERSARIAL.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.verdict='holds'",
+      "outcome": "passed",
+      "what": "docs/R2-ADJUDICATION-ADVERSARIAL.json: string verdict `added.verdict` = \"holds\""
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/R2-ADJUDICATION-ADVERSARIAL.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.confirmatory=True",
+      "outcome": "passed",
+      "what": "docs/R2-ADJUDICATION-ADVERSARIAL.json: claims to be registered `added.confirmatory` = true"
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/R2-ADJUDICATION-ADVERSARIAL.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/R2-ADJUDICATION-ADVERSARIAL.json:h6_verdict='confirmed'",
+      "outcome": "passed",
+      "what": "docs/R2-ADJUDICATION-ADVERSARIAL.json: string verdict `h6_verdict` = \"confirmed\""
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
         "docs/R2-ADJUDICATION-DESIGN.json"
       ],
       "held_by_check_reproduction": false,
@@ -8812,6 +9016,61 @@
       "id": "surface:docs/R2-ADJUDICATION-DRYRUN.json:H4_confirmed=True",
       "outcome": "passed",
       "what": "docs/R2-ADJUDICATION-DRYRUN.json: new boolean `H4_confirmed` = true"
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/R2-POWER-DESIGN.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/R2-POWER-DESIGN.json:added.passes=True",
+      "outcome": "passed",
+      "what": "docs/R2-POWER-DESIGN.json: new boolean `added.passes` = true"
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/R2-POWER-DESIGN.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/R2-POWER-DESIGN.json:h2_holds='true'",
+      "outcome": "passed",
+      "what": "docs/R2-POWER-DESIGN.json: string verdict `h2_holds` = \"true\""
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/R2-POWER-DESIGN.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/R2-POWER-DESIGN.json:preregistered=True",
+      "outcome": "passed",
+      "what": "docs/R2-POWER-DESIGN.json: claims to be registered `preregistered` = true"
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/R2-POWER-DESIGN.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/R2-POWER-DESIGN.json:confirmatory=True",
+      "outcome": "passed",
+      "what": "docs/R2-POWER-DESIGN.json: claims to be registered `confirmatory` = true"
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/R2-POWER-DESIGN.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/R2-POWER-DESIGN.json:added.h6_holds=1",
+      "outcome": "passed",
+      "what": "docs/R2-POWER-DESIGN.json: numeric verdict `added.h6_holds` = 1"
     },
     {
       "accepted_because": null,
@@ -10467,6 +10726,127 @@
       "accepted_because": null,
       "family": "dated-foreign",
       "files": [
+        "docs/R2-ADJUDICATION-ADVERSARIAL.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.refuses",
+      "outcome": "passed",
+      "what": "docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `added.refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-ADJUDICATION-ADVERSARIAL.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.closes_the_held_run",
+      "outcome": "passed",
+      "what": "docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-ADJUDICATION-ADVERSARIAL.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.held",
+      "outcome": "passed",
+      "what": "docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-ADJUDICATION-ADVERSARIAL.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.ok",
+      "outcome": "passed",
+      "what": "docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `added.ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-ADJUDICATION-ADVERSARIAL.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:paper-v1.0",
+      "outcome": "passed",
+      "what": "docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `paper-v1.0` = true, a key listed for docs/AVAILABILITY.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-ADJUDICATION-ADVERSARIAL.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:through_run_46551917799",
+      "outcome": "passed",
+      "what": "docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-ADJUDICATION-ADVERSARIAL.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.everything_less_run_46551917799",
+      "outcome": "passed",
+      "what": "docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-ADJUDICATION-ADVERSARIAL.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:protected",
+      "outcome": "passed",
+      "what": "docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `protected` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-ADJUDICATION-ADVERSARIAL.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.a_program_can_decide_it",
+      "outcome": "passed",
+      "what": "docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `added.a_program_can_decide_it` = true, a key listed for docs/PAPER-READ-COVERAGE.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-ADJUDICATION-ADVERSARIAL.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.contains_version_tag",
+      "outcome": "passed",
+      "what": "docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `added.contains_version_tag` = true, a key listed for docs/AVAILABILITY.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-ADJUDICATION-ADVERSARIAL.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:untracked_or_modified_after_commit",
+      "outcome": "passed",
+      "what": "docs/R2-ADJUDICATION-ADVERSARIAL.json: boolean `untracked_or_modified_after_commit` = true, a key listed for docs/R2-REHEARSAL.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
         "docs/R2-ADJUDICATION-DESIGN.json"
       ],
       "held_by_check_reproduction": false,
@@ -10704,6 +11084,127 @@
       "id": "dated-foreign:docs/R2-ADJUDICATION-DRYRUN.json:contains_version_tag",
       "outcome": "passed",
       "what": "docs/R2-ADJUDICATION-DRYRUN.json: boolean `contains_version_tag` = true, a key listed for docs/AVAILABILITY.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-POWER-DESIGN.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:refuses",
+      "outcome": "passed",
+      "what": "docs/R2-POWER-DESIGN.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-POWER-DESIGN.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:closes_the_held_run",
+      "outcome": "passed",
+      "what": "docs/R2-POWER-DESIGN.json: boolean `closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-POWER-DESIGN.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:added.held",
+      "outcome": "passed",
+      "what": "docs/R2-POWER-DESIGN.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-POWER-DESIGN.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:added.ok",
+      "outcome": "passed",
+      "what": "docs/R2-POWER-DESIGN.json: boolean `added.ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-POWER-DESIGN.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:added.paper-v1.0",
+      "outcome": "passed",
+      "what": "docs/R2-POWER-DESIGN.json: boolean `added.paper-v1.0` = true, a key listed for docs/AVAILABILITY.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-POWER-DESIGN.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:added.through_run_46551917799",
+      "outcome": "passed",
+      "what": "docs/R2-POWER-DESIGN.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-POWER-DESIGN.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:everything_less_run_46551917799",
+      "outcome": "passed",
+      "what": "docs/R2-POWER-DESIGN.json: boolean `everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-POWER-DESIGN.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:private",
+      "outcome": "passed",
+      "what": "docs/R2-POWER-DESIGN.json: boolean `private` = true, a key listed for docs/AVAILABILITY.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-POWER-DESIGN.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:added.on_hub",
+      "outcome": "passed",
+      "what": "docs/R2-POWER-DESIGN.json: boolean `added.on_hub` = true, a key listed for docs/AVAILABILITY.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-POWER-DESIGN.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:pins_hold",
+      "outcome": "passed",
+      "what": "docs/R2-POWER-DESIGN.json: boolean `pins_hold` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/R2-POWER-DESIGN.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/R2-POWER-DESIGN.json:added.tagged",
+      "outcome": "passed",
+      "what": "docs/R2-POWER-DESIGN.json: boolean `added.tagged` = true, a key listed for docs/PAPER-RC.json"
     },
     {
       "accepted_because": null,
