@@ -105,8 +105,8 @@ def test_the_lists_were_committed_alone_after_the_candidates_and_the_candidates_
     ]
     for name in rules:
         assert then[name] == now[name], f"{name} has changed since the third lists were written; they no longer measure it out of sample"
-    for name in (*proto.PROSE_CANDIDATES.values(), *proto.READ_CANDIDATES.values()):
-        assert name.__name__ in rules
+    for candidate in (*proto.PROSE_CANDIDATES.values(), *proto.READ_CANDIDATES.values()):
+        assert candidate.__name__ in rules
 
 
 def test_the_gate_is_not_changed_and_knows_none_of_this() -> None:
