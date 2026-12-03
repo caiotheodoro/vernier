@@ -285,6 +285,10 @@ after, and it could not have passed there in any order.
 5. `make check-ci-record-close` and `make check-privacy-receipt CLOSE=1`. Push.
 
 Any commit between steps 2 and 5 that is not one of these sends the order back to step 2.
+Step 1 includes the ledger of red runs (`make ci-runs-all`, then `make ci-red-history`, after
+the run of every pushed head has finished): its files are not among those a close writes, so
+it cannot be retaken after step 2 (D195). `docs/CLOSE-CHAIN.md` is steps 1 to 5 as one table
+with every phase of step 1 in order, and `make check-close-chain` walks it.
 `make privacy-close-plan` (offline, writes nothing, searches nothing) says where the record
 stands and which step is next.
 

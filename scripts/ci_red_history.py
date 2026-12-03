@@ -47,7 +47,10 @@ check-ci-red-history`) holds:
   not yet in the ledger is printed and passes: `make ci-record-close` commits the retaken
   record and two other files and no more (D140), so the retake cannot also carry the ledger,
   and the red run is on the page `docs/CI-RUNS.md` in the meantime. An integration runs
-  `make ci-red-history` once its record is final.
+  `make ci-red-history` before the absence record of its close, from a run record retaken
+  after every pushed head's run has finished (`scripts/close_chain.py`): the ledger is not a
+  file a close writes, so a ledger commit after `make ci-record-close` fails
+  `make check-ci-record-close` and `make check-privacy-receipt CLOSE=1`.
 
 What this is not. It is not a search: a red run that no committed run record listed is not
 here, a commit that was never a pushed head has no hosted run, and only the commits an entry
