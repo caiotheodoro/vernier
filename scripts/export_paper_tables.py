@@ -961,6 +961,8 @@ def _dep_macros(dep: Any) -> str:
     power = dep["gold_selection_power"]["summary"]
     out += _macro("GoldPowDetectMin", f"{power['smallest_detectable_abs_difference_pp_min']:.1f}")
     out += _macro("GoldPowDetectMax", f"{power['smallest_detectable_abs_difference_pp_max']:.1f}")
+    # D201: the cells in which no gold rate above the unlabelled one could have been separated.
+    out += _macro("GoldPowNoHigher", power["n_cells_in_which_no_higher_gold_rate_is_below_alpha"])
     out += _macro("GoldPowPooledN", power["n_pooled_tests"])
     out += _macro("GoldPowPooledNGold", power["pooled_n_gold_min"])
     out += _macro("GoldPowPooledMinP", f"{power['pooled_min_p_point_probability']:.2f}")

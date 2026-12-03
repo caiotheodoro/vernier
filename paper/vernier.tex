@@ -556,7 +556,10 @@ positive rate on the gold frames from its rate on the unlabelled frames (smalles
 $p = \vernierGoldSelMinP{}$; post hoc, same file), which at \vernierGoldSelNMin{} to
 \vernierGoldSelNMax{} gold frames an arm is weak reassurance: the largest difference seen is
 \vernierGoldSelMaxDiff{}\,pp, and the smallest difference a cell's test could have separated
-is \vernierGoldPowDetectMin{} to \vernierGoldPowDetectMax{}\,pp. The three corpora taken
+is \vernierGoldPowDetectMin{} to \vernierGoldPowDetectMax{}\,pp. In
+\vernierGoldPowNoHigher{} of those cells the test could not have separated a gold rate above
+the unlabelled one at any size: the model answers yes so often there that every gold frame
+answering yes would not be below the level. The three corpora taken
 together give \vernierGoldPowPooledN{} exact tests of all \vernierGoldPowPooledNGold{} gold
 frames, one for each task and arm and not independent of one another; none separates the two
 rates either (smallest $p = \vernierGoldPowPooledMinP{}$).
