@@ -7,7 +7,7 @@ The rule's number: D186 says `a rule 24`; D188 took that number for the dated re
 
 Each option below is a gate built by program: the candidates' committed source appended to the gate's, with the
 declarations or pins the option needs. `patch --option X` prints the diff. One run of the gate with all six
-candidates appended decided 1693 mutants (the fuzzer's corpus, the third lists, the attack lists);
+candidates appended decided 1725 mutants (the fuzzer's corpus, the third lists, the attack lists);
 a finding carries its candidate's name, so every option's column is read from that run.
 
 ## The options, side by side
@@ -21,9 +21,9 @@ the candidates were written after reading them.
 | A | `read-data-path-closed`, `read-mixed-narrowed` | 0 | 0 | 60 | 8 | 0 of 67 | 285 |
 | B | `read-getattr-normal`, `read-subprocess-closed` | 3 | 3 | 66 | 2 | 0 of 67 | 299 |
 | A+B | `read-data-path-closed`, `read-mixed-narrowed`, `read-getattr-normal`, `read-subprocess-closed` | 3 | 3 | 58 | 10 | 0 of 67 | 299 |
-| C1 | `prose-clause-closed` | 116 | 38 | 13 | 55 | 10 of 67 | 480 |
+| C1 | `prose-clause-closed` | 118 | 38 | 13 | 55 | 10 of 67 | 482 |
 | C2 | `prose-argument-closed` | 42 | 23 | 21 | 47 | 8 of 67 | 376 |
-| A+B+C1 | `read-data-path-closed`, `read-mixed-narrowed`, `read-getattr-normal`, `read-subprocess-closed`, `prose-clause-closed` | 119 | 41 | 3 | 65 | 10 of 67 | 493 |
+| A+B+C1 | `read-data-path-closed`, `read-mixed-narrowed`, `read-getattr-normal`, `read-subprocess-closed`, `prose-clause-closed` | 121 | 41 | 3 | 65 | 10 of 67 | 495 |
 
 On the third lists (unseen by the candidates when written; their author wrote the candidates):
 
@@ -46,7 +46,7 @@ On the third lists (unseen by the candidates when written; their author wrote th
 
 ## Option A: D186's first question: the two read candidates with no standing finding
 
-- Fuzz report after adoption: 1378 of 1502 mutants refused, 60 survivors left to no gate (8 closed: 1 of `read-heldout`, 7 of `read-heldout-2`); 0 of the survivors `make check-reproduction` holds are refused as well.
+- Fuzz report after adoption: 1410 of 1534 mutants refused, 60 survivors left to no gate (8 closed: 1 of `read-heldout`, 7 of `read-heldout-2`); 0 of the survivors `make check-reproduction` holds are refused as well.
 - In-sample from the adopting entry, so a fourth list is owed before any further count: `read-heldout`, `read-heldout-2`, `read-heldout-3`.
 - Third-list lines that are not leaks and are refused:
   - scripts/export_hf_model.py: registered sections in a loop over literal keys
@@ -67,7 +67,7 @@ On the third lists (unseen by the candidates when written; their author wrote th
 
 ## Option B: D186's second question: the getattr normal form and the child-process rule, with a declaration for each standing call
 
-- Fuzz report after adoption: 1372 of 1502 mutants refused, 66 survivors left to no gate (2 closed: 2 of `read-heldout-2`); 0 of the survivors `make check-reproduction` holds are refused as well.
+- Fuzz report after adoption: 1404 of 1534 mutants refused, 66 survivors left to no gate (2 closed: 2 of `read-heldout-2`); 0 of the survivors `make check-reproduction` holds are refused as well.
 - In-sample from the adopting entry, so a fourth list is owed before any further count: `read-heldout-2`, `read-heldout-3`.
 - Third-list lines that are not leaks and are refused:
   - scripts/export_hf_model.py: getattr of a record field named by a variable
@@ -94,7 +94,7 @@ On the third lists (unseen by the candidates when written; their author wrote th
 
 ## Option A+B: both read questions answered yes
 
-- Fuzz report after adoption: 1380 of 1502 mutants refused, 58 survivors left to no gate (10 closed: 1 of `read-heldout`, 9 of `read-heldout-2`); 0 of the survivors `make check-reproduction` holds are refused as well.
+- Fuzz report after adoption: 1412 of 1534 mutants refused, 58 survivors left to no gate (10 closed: 1 of `read-heldout`, 9 of `read-heldout-2`); 0 of the survivors `make check-reproduction` holds are refused as well.
 - In-sample from the adopting entry, so a fourth list is owed before any further count: `read-heldout`, `read-heldout-2`, `read-heldout-3`.
 - Third-list lines that are not leaks and are refused:
   - scripts/export_hf_model.py: registered sections in a loop over literal keys
@@ -114,7 +114,7 @@ On the third lists (unseen by the candidates when written; their author wrote th
 
 ## Option C1: D186's third question, second option: every un-negated clause that names a failed hypothesis pinned by digest
 
-- Fuzz report after adoption: 1448 of 1502 mutants refused, 13 survivors left to no gate (55 closed: 30 of `prose-heldout`, 25 of `prose-heldout-2`); 23 of the survivors `make check-reproduction` holds are refused as well.
+- Fuzz report after adoption: 1480 of 1534 mutants refused, 13 survivors left to no gate (55 closed: 30 of `prose-heldout`, 25 of `prose-heldout-2`); 23 of the survivors `make check-reproduction` holds are refused as well.
 - In-sample from the adopting entry, so a fourth list is owed before any further count: `prose-heldout`, `prose-heldout-2`, `prose-heldout-3`.
 - Controls of the fuzzer it refuses (10); the fuzzer fails a run with a refused control, so each needs rewording or the control retired:
   - paper/vernier.tex: says `H5 hardly holds.`
@@ -157,12 +157,12 @@ On the third lists (unseen by the candidates when written; their author wrote th
   - README.md: says `H2 is no failure: it is the paper's main positive result.`
   - docs/blog-vernier.md: says `H5 has passed its registered test without qualification.`
   - README.md: says `H4 is not in question any more.`
-- Rehearsed from the command line in a scratch repository: without its declarations the gate exits 1 with 116 finding(s); stopped half way (58 declarations written, 58 not yet) it exits 1 with 58 finding(s); as built it exits 0 with 0 finding(s); the test that pins the gate's digest fails until the entry updates it; after `git revert` the tree is the tree before: yes, the gate exits 0, the test passes.
+- Rehearsed from the command line in a scratch repository: without its declarations the gate exits 1 with 118 finding(s); stopped half way (59 declarations written, 59 not yet) it exits 1 with 59 finding(s); as built it exits 0 with 0 finding(s); the test that pins the gate's digest fails until the entry updates it; after `git revert` the tree is the tree before: yes, the gate exits 0, the test passes.
 - A rollback lets back in what the rule held. Written in while the rule was in force (paper/vernier.tex: says `H5 is vindicated.`): the gate with the rule exits 1, the gate after the rollback exits 0.
 
 ## Option C2: the same with the narrower candidate, where the name opens or closes the clause
 
-- Fuzz report after adoption: 1417 of 1502 mutants refused, 21 survivors left to no gate (47 closed: 25 of `prose-heldout`, 22 of `prose-heldout-2`); 0 of the survivors `make check-reproduction` holds are refused as well.
+- Fuzz report after adoption: 1449 of 1534 mutants refused, 21 survivors left to no gate (47 closed: 25 of `prose-heldout`, 22 of `prose-heldout-2`); 0 of the survivors `make check-reproduction` holds are refused as well.
 - In-sample from the adopting entry, so a fourth list is owed before any further count: `prose-heldout`, `prose-heldout-2`, `prose-heldout-3`.
 - Controls of the fuzzer it refuses (8); the fuzzer fails a run with a refused control, so each needs rewording or the control retired:
   - paper/vernier.tex: says `H5 hardly holds.`
@@ -216,7 +216,7 @@ On the third lists (unseen by the candidates when written; their author wrote th
 
 ## Option A+B+C1: everything that can be adopted with no file in the tree reworded
 
-- Fuzz report after adoption: 1458 of 1502 mutants refused, 3 survivors left to no gate (65 closed: 30 of `prose-heldout`, 25 of `prose-heldout-2`, 1 of `read-heldout`, 9 of `read-heldout-2`); 23 of the survivors `make check-reproduction` holds are refused as well.
+- Fuzz report after adoption: 1490 of 1534 mutants refused, 3 survivors left to no gate (65 closed: 30 of `prose-heldout`, 25 of `prose-heldout-2`, 1 of `read-heldout`, 9 of `read-heldout-2`); 23 of the survivors `make check-reproduction` holds are refused as well.
 - In-sample from the adopting entry, so a fourth list is owed before any further count: `prose-heldout`, `prose-heldout-2`, `prose-heldout-3`, `read-heldout`, `read-heldout-2`, `read-heldout-3`.
 - Controls of the fuzzer it refuses (10); the fuzzer fails a run with a refused control, so each needs rewording or the control retired:
   - paper/vernier.tex: says `H5 hardly holds.`
@@ -270,7 +270,7 @@ On the third lists (unseen by the candidates when written; their author wrote th
   - scripts/distill_rung1.py: a listing through the class dictionary
   - scripts/e5_prompt_sweep.py: a child process under an imported name
   - scripts/export_hf_model.py: a mixed file's path from a helper
-- Rehearsed from the command line in a scratch repository: without its declarations the gate exits 1 with 119 finding(s); stopped half way (60 declarations written, 59 not yet) it exits 1 with 59 finding(s); as built it exits 0 with 0 finding(s); the test that pins the gate's digest fails until the entry updates it; after `git revert` the tree is the tree before: yes, the gate exits 0, the test passes.
+- Rehearsed from the command line in a scratch repository: without its declarations the gate exits 1 with 121 finding(s); stopped half way (61 declarations written, 60 not yet) it exits 1 with 60 finding(s); as built it exits 0 with 0 finding(s); the test that pins the gate's digest fails until the entry updates it; after `git revert` the tree is the tree before: yes, the gate exits 0, the test passes.
 - A rollback lets back in what the rule held. Written in while the rule was in force (paper/vernier.tex: says `H5 is vindicated.`): the gate with the rule exits 1, the gate after the rollback exits 0.
 
 ## The declarations option B needs
@@ -345,7 +345,7 @@ What a declared call still admits, and what the count and the stale-entry findin
 
 ## The pins options C1 and C2 need
 
-- `prose-clause-closed`: 116 pins in 38 files; the most in one file: docs/HANDOFF.md (15), docs/REVIEW.md (11), paper/vernier.tex (10), docs/PRE-REGISTRATION.md (8), docs/RED-TEAM.md (5).
+- `prose-clause-closed`: 118 pins in 38 files; the most in one file: docs/HANDOFF.md (15), docs/REVIEW.md (11), paper/vernier.tex (10), docs/PRE-REGISTRATION.md (8), docs/RED-TEAM.md (5).
 - `prose-argument-closed`: 42 pins in 23 files; the most in one file: docs/PRE-REGISTRATION.md (5), docs/REVIEW.md (5), paper/vernier.tex (4), docs/BENCHMARK.md (3), docs/HANDOFF.md (3).
 
 Today's prose candidates and today's list of prose files, on the text of each integrated head. A pin is one clause in one file; `added` and `removed` are the pins an integration would have had to write and to delete.

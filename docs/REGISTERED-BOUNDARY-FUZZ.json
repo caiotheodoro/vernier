@@ -39,9 +39,9 @@
     },
     "dated-foreign": {
       "gate_crashed": 0,
-      "mutants": 266,
+      "mutants": 288,
       "passed": 0,
-      "refused": 266,
+      "refused": 288,
       "report_only": 0
     },
     "dated-misplaced": {
@@ -144,9 +144,9 @@
     },
     "surface": {
       "gate_crashed": 0,
-      "mutants": 161,
+      "mutants": 171,
       "passed": 3,
-      "refused": 158,
+      "refused": 168,
       "report_only": 0
     },
     "value": {
@@ -2910,6 +2910,31 @@
     },
     {
       "family": "surface",
+      "id": "surface:docs/PRIVACY-CLOSE-ORDER.json:added.status='registered'",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PRIVACY-CLOSE-ORDER.json:h6_holds=1",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PRIVACY-CLOSE-ORDER.json:added.floor_reached=1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PRIVACY-CLOSE-ORDER.json:added.h2_holds='true'",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PRIVACY-CLOSE-ORDER.json:conclusion='H6 holds on all 153 labels.'",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
       "id": "surface:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.h5_verdict=True",
       "outcome": "refused"
     },
@@ -3081,6 +3106,31 @@
     {
       "family": "surface",
       "id": "surface:docs/R2-REHEARSAL.json:added.estimand='confirmatory'",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:floor_reached=1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:h2_holds='true'",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:H2='supported'",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:added.h4_result='pass'",
+      "outcome": "refused"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:holds='yes'",
       "outcome": "refused"
     },
     {
@@ -4135,6 +4185,61 @@
     },
     {
       "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:added.refuses",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:added.closes_the_held_run",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:added.held",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:ok",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:paper-v1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:through_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:added.everything_less_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:served_by_api",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:added.no_key_material",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:added.admitted_only",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:added.absence_behind_after_merge_refused_where_required",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
       "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.refuses",
       "outcome": "refused"
     },
@@ -4511,6 +4616,61 @@
     {
       "family": "dated-foreign",
       "id": "dated-foreign:docs/R2-REHEARSAL.json:added.evidence_kept",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:refuses",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:added.closes_the_held_run",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:added.held",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:added.ok",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:paper-v1.0",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:added.through_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:added.everything_less_run_46551917799",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:post_delete",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:fma",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:added.vacuous_receipt_refused",
+      "outcome": "refused"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:added.validate_ran",
       "outcome": "refused"
     },
     {
@@ -8036,8 +8196,8 @@
   ],
   "n_controls": 67,
   "n_controls_refused": 0,
-  "n_mutants": 1502,
-  "n_refused": 1370,
+  "n_mutants": 1534,
+  "n_refused": 1402,
   "n_survivors": 132,
   "n_survivors_held_by_check_reproduction": 64,
   "n_survivors_no_gate": 68,

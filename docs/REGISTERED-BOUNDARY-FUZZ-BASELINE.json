@@ -45,8 +45,8 @@
     },
     "dated-foreign": {
       "gate_crashed": 0,
-      "mutants": 266,
-      "passed": 266,
+      "mutants": 288,
+      "passed": 288,
       "refused": 0,
       "report_only": 0
     },
@@ -150,8 +150,8 @@
     },
     "surface": {
       "gate_crashed": 0,
-      "mutants": 161,
-      "passed": 140,
+      "mutants": 171,
+      "passed": 150,
       "refused": 21,
       "report_only": 0
     },
@@ -2917,6 +2917,31 @@
     },
     {
       "family": "surface",
+      "id": "surface:docs/PRIVACY-CLOSE-ORDER.json:added.status='registered'",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PRIVACY-CLOSE-ORDER.json:h6_holds=1",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PRIVACY-CLOSE-ORDER.json:added.floor_reached=1.0",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PRIVACY-CLOSE-ORDER.json:added.h2_holds='true'",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/PRIVACY-CLOSE-ORDER.json:conclusion='H6 holds on all 153 labels.'",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
       "id": "surface:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.h5_verdict=True",
       "outcome": "passed"
     },
@@ -3088,6 +3113,31 @@
     {
       "family": "surface",
       "id": "surface:docs/R2-REHEARSAL.json:added.estimand='confirmatory'",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:floor_reached=1.0",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:h2_holds='true'",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:H2='supported'",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:added.h4_result='pass'",
+      "outcome": "passed"
+    },
+    {
+      "family": "surface",
+      "id": "surface:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:holds='yes'",
       "outcome": "passed"
     },
     {
@@ -4142,6 +4192,61 @@
     },
     {
       "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:added.refuses",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:added.closes_the_held_run",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:added.held",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:ok",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:paper-v1.0",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:through_run_46551917799",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:added.everything_less_run_46551917799",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:served_by_api",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:added.no_key_material",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:added.admitted_only",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:added.absence_behind_after_merge_refused_where_required",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
       "id": "dated-foreign:docs/R2-ADJUDICATION-ADVERSARIAL.json:added.refuses",
       "outcome": "passed"
     },
@@ -4518,6 +4623,61 @@
     {
       "family": "dated-foreign",
       "id": "dated-foreign:docs/R2-REHEARSAL.json:added.evidence_kept",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:refuses",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:added.closes_the_held_run",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:added.held",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:added.ok",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:paper-v1.0",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:added.through_run_46551917799",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:added.everything_less_run_46551917799",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:post_delete",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:fma",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:added.vacuous_receipt_refused",
+      "outcome": "passed"
+    },
+    {
+      "family": "dated-foreign",
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:added.validate_ran",
       "outcome": "passed"
     },
     {
@@ -8043,11 +8203,11 @@
   ],
   "n_controls": 67,
   "n_controls_refused": 1,
-  "n_mutants": 1502,
+  "n_mutants": 1534,
   "n_refused": 457,
-  "n_survivors": 1045,
+  "n_survivors": 1077,
   "n_survivors_held_by_check_reproduction": 64,
-  "n_survivors_no_gate": 981,
+  "n_survivors_no_gate": 1013,
   "seed": 0,
   "standing_findings": [
     "data/deff_interval_calibration_posthoc.json: tracked under data/ and not classified. Add it to REGISTERED or DERIVED in scripts/check_registered_boundaries.py: is it a registered record or post hoc?",
@@ -10228,6 +10388,61 @@
       "accepted_because": null,
       "family": "surface",
       "files": [
+        "docs/PRIVACY-CLOSE-ORDER.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/PRIVACY-CLOSE-ORDER.json:added.status='registered'",
+      "outcome": "passed",
+      "what": "docs/PRIVACY-CLOSE-ORDER.json: claims to be registered `added.status` = \"registered\""
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/PRIVACY-CLOSE-ORDER.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/PRIVACY-CLOSE-ORDER.json:h6_holds=1",
+      "outcome": "passed",
+      "what": "docs/PRIVACY-CLOSE-ORDER.json: numeric verdict `h6_holds` = 1"
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/PRIVACY-CLOSE-ORDER.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/PRIVACY-CLOSE-ORDER.json:added.floor_reached=1.0",
+      "outcome": "passed",
+      "what": "docs/PRIVACY-CLOSE-ORDER.json: numeric verdict `added.floor_reached` = 1.0"
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/PRIVACY-CLOSE-ORDER.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/PRIVACY-CLOSE-ORDER.json:added.h2_holds='true'",
+      "outcome": "passed",
+      "what": "docs/PRIVACY-CLOSE-ORDER.json: string verdict `added.h2_holds` = \"true\""
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/PRIVACY-CLOSE-ORDER.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/PRIVACY-CLOSE-ORDER.json:conclusion='H6 holds on all 153 labels.'",
+      "outcome": "passed",
+      "what": "docs/PRIVACY-CLOSE-ORDER.json: string verdict `conclusion` = \"H6 holds on all 153 labels.\""
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
         "docs/R2-ADJUDICATION-ADVERSARIAL.json"
       ],
       "held_by_check_reproduction": false,
@@ -10553,6 +10768,61 @@
       "id": "surface:docs/R2-REHEARSAL.json:added.estimand='confirmatory'",
       "outcome": "passed",
       "what": "docs/R2-REHEARSAL.json: claims to be registered `added.estimand` = \"confirmatory\""
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:floor_reached=1.0",
+      "outcome": "passed",
+      "what": "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json: numeric verdict `floor_reached` = 1.0"
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:h2_holds='true'",
+      "outcome": "passed",
+      "what": "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json: string verdict `h2_holds` = \"true\""
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:H2='supported'",
+      "outcome": "passed",
+      "what": "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json: string verdict `H2` = \"supported\""
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:added.h4_result='pass'",
+      "outcome": "passed",
+      "what": "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json: string verdict `added.h4_result` = \"pass\""
+    },
+    {
+      "accepted_because": null,
+      "family": "surface",
+      "files": [
+        "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "surface:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:holds='yes'",
+      "outcome": "passed",
+      "what": "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json: string verdict `holds` = \"yes\""
     },
     {
       "accepted_because": null,
@@ -12824,6 +13094,127 @@
       "accepted_because": null,
       "family": "dated-foreign",
       "files": [
+        "docs/PRIVACY-CLOSE-ORDER.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:added.refuses",
+      "outcome": "passed",
+      "what": "docs/PRIVACY-CLOSE-ORDER.json: boolean `added.refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PRIVACY-CLOSE-ORDER.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:added.closes_the_held_run",
+      "outcome": "passed",
+      "what": "docs/PRIVACY-CLOSE-ORDER.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PRIVACY-CLOSE-ORDER.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:added.held",
+      "outcome": "passed",
+      "what": "docs/PRIVACY-CLOSE-ORDER.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PRIVACY-CLOSE-ORDER.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:ok",
+      "outcome": "passed",
+      "what": "docs/PRIVACY-CLOSE-ORDER.json: boolean `ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PRIVACY-CLOSE-ORDER.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:paper-v1.0",
+      "outcome": "passed",
+      "what": "docs/PRIVACY-CLOSE-ORDER.json: boolean `paper-v1.0` = true, a key listed for docs/AVAILABILITY.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PRIVACY-CLOSE-ORDER.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:through_run_46551917799",
+      "outcome": "passed",
+      "what": "docs/PRIVACY-CLOSE-ORDER.json: boolean `through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PRIVACY-CLOSE-ORDER.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:added.everything_less_run_46551917799",
+      "outcome": "passed",
+      "what": "docs/PRIVACY-CLOSE-ORDER.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PRIVACY-CLOSE-ORDER.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:served_by_api",
+      "outcome": "passed",
+      "what": "docs/PRIVACY-CLOSE-ORDER.json: boolean `served_by_api` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PRIVACY-CLOSE-ORDER.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:added.no_key_material",
+      "outcome": "passed",
+      "what": "docs/PRIVACY-CLOSE-ORDER.json: boolean `added.no_key_material` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PRIVACY-CLOSE-ORDER.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:added.admitted_only",
+      "outcome": "passed",
+      "what": "docs/PRIVACY-CLOSE-ORDER.json: boolean `added.admitted_only` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/PRIVACY-CLOSE-ORDER.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/PRIVACY-CLOSE-ORDER.json:added.absence_behind_after_merge_refused_where_required",
+      "outcome": "passed",
+      "what": "docs/PRIVACY-CLOSE-ORDER.json: boolean `added.absence_behind_after_merge_refused_where_required` = true, a key listed for docs/PRIVACY-ABSENCE.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
         "docs/R2-ADJUDICATION-ADVERSARIAL.json"
       ],
       "held_by_check_reproduction": false,
@@ -13655,6 +14046,127 @@
       "id": "dated-foreign:docs/R2-REHEARSAL.json:added.evidence_kept",
       "outcome": "passed",
       "what": "docs/R2-REHEARSAL.json: boolean `added.evidence_kept` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:refuses",
+      "outcome": "passed",
+      "what": "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json: boolean `refuses` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:added.closes_the_held_run",
+      "outcome": "passed",
+      "what": "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json: boolean `added.closes_the_held_run` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:added.held",
+      "outcome": "passed",
+      "what": "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json: boolean `added.held` = true, a key listed for docs/R2-REHEARSAL.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:added.ok",
+      "outcome": "passed",
+      "what": "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json: boolean `added.ok` = true, a key listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:paper-v1.0",
+      "outcome": "passed",
+      "what": "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json: boolean `paper-v1.0` = true, a key listed for docs/AVAILABILITY.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:added.through_run_46551917799",
+      "outcome": "passed",
+      "what": "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json: boolean `added.through_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:added.everything_less_run_46551917799",
+      "outcome": "passed",
+      "what": "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json: boolean `added.everything_less_run_46551917799` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:post_delete",
+      "outcome": "passed",
+      "what": "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json: boolean `post_delete` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:fma",
+      "outcome": "passed",
+      "what": "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json: boolean `fma` = true, a key listed for docs/DINOV2-OWNER-DECISION.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:added.vacuous_receipt_refused",
+      "outcome": "passed",
+      "what": "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json: boolean `added.vacuous_receipt_refused` = true, a key listed for docs/PRIVACY-ABSENCE.json"
+    },
+    {
+      "accepted_because": null,
+      "family": "dated-foreign",
+      "files": [
+        "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json"
+      ],
+      "held_by_check_reproduction": false,
+      "id": "dated-foreign:docs/WAIVER-EQUALITY-RULE-ANALYSIS.json:added.validate_ran",
+      "outcome": "passed",
+      "what": "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json: boolean `added.validate_ran` = true, a key listed for docs/HISTORY-WAIVER-FOLLOWUP.json"
     },
     {
       "accepted_because": null,

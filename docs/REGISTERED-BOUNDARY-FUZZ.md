@@ -9,7 +9,7 @@ registered one, or change a registered one. `refused` means `scripts/check_regis
 reported a finding. `report only` means it reported none and its generated report changed. `passed`
 means it saw nothing. Controls are edits that state nothing against a record; the gate must pass them.
 
-- Mutants: 1502; refused: 1370; survivors: 132.
+- Mutants: 1534; refused: 1402; survivors: 132.
 - Of the survivors, 64 are in a file `make check-reproduction` rewrites from the records and compares byte for byte; 68 are left to no gate named here.
 - Controls: 67; refused: 0.
 
@@ -20,7 +20,7 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | companion | 32 | 30 | 2 | 0 | 0 |
 | control | 67 | 0 | 0 | 67 | 0 |
 | copy | 21 | 21 | 0 | 0 | 0 |
-| dated-foreign | 266 | 266 | 0 | 0 | 0 |
+| dated-foreign | 288 | 288 | 0 | 0 | 0 |
 | dated-misplaced | 32 | 32 | 0 | 0 | 0 |
 | hub | 21 | 21 | 0 | 0 | 0 |
 | inject | 210 | 210 | 0 | 0 | 0 |
@@ -35,7 +35,7 @@ means it saw nothing. Controls are edits that state nothing against a record; th
 | record | 33 | 33 | 0 | 0 | 0 |
 | ref | 68 | 67 | 0 | 1 | 0 |
 | section | 40 | 40 | 0 | 0 | 0 |
-| surface | 161 | 158 | 0 | 3 | 0 |
+| surface | 171 | 168 | 0 | 3 | 0 |
 | value | 49 | 0 | 0 | 49 | 0 |
 
 ## Held-out families

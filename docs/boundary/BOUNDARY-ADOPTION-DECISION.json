@@ -295,7 +295,7 @@
     "lists_sha256": "3ea7fda92713bc8a1fc487476d60361e6bed3679fa79ccfcf1dbf956061b49ed"
   },
   "decision": "the owner's package on D186's candidate refusals",
-  "fuzz_report_sha256": "d74eea73c9dd2f98e95ba502804e9adb2790de80bf3734ffb18f2852649c239d",
+  "fuzz_report_sha256": "10e72b7a0cefa24fc1fac3ea2e9a202c8a62d5217fa8da12f1f8615242cb3eb8",
   "fuzzer_sha256": "e76677dbbe1793149142e84c3be2d9220c20a1f3ccb731dce171e9be59e76b32",
   "gate_sha256": "72a9d7b4a261ac35fb7c795319ad0174d1829f1b25160c75a14c896754caf751",
   "migration": {
@@ -333,7 +333,7 @@
       "scripts/export_space_data.py: the declared git call's program changed"
     ],
     "mutants_the_gates_own_rules_decide_differently": [],
-    "n_mutants_run": 1693,
+    "n_mutants_run": 1725,
     "survivors_held_by_check_reproduction": 64
   },
   "options": {
@@ -357,8 +357,8 @@
         "controls_refused": [],
         "n_controls": 67,
         "n_controls_refused": 0,
-        "n_mutants": 1502,
-        "n_refused": 1378,
+        "n_mutants": 1534,
+        "n_refused": 1410,
         "n_survivors_no_gate": 60,
         "no_gate_survivors_closed": 8,
         "no_gate_survivors_closed_by_family": {
@@ -425,8 +425,8 @@
         "controls_refused": [],
         "n_controls": 67,
         "n_controls_refused": 0,
-        "n_mutants": 1502,
-        "n_refused": 1380,
+        "n_mutants": 1534,
+        "n_refused": 1412,
         "n_survivors_no_gate": 58,
         "no_gate_survivors_closed": 10,
         "no_gate_survivors_closed_by_family": {
@@ -530,8 +530,8 @@
         ],
         "n_controls": 67,
         "n_controls_refused": 10,
-        "n_mutants": 1502,
-        "n_refused": 1458,
+        "n_mutants": 1534,
+        "n_refused": 1490,
         "n_survivors_no_gate": 3,
         "no_gate_survivors_closed": 65,
         "no_gate_survivors_closed_by_family": {
@@ -556,12 +556,12 @@
         "scripts/export_hf_model.py: a mixed file's path from a helper"
       ],
       "patch": {
-        "lines_added": 493,
+        "lines_added": 495,
         "lines_removed": 0,
-        "sha256": "f56a49c936f9232ce33bceae909113c9af9da7c71d7a77fe4698f0f1fb075992"
+        "sha256": "2c2f9839720dbc6f88c4213ae6433a782beee9ca24b4815b3ae0274782732cca"
       },
       "standing_findings_to_declare_or_reword": {
-        "prose-clause-closed": 116,
+        "prose-clause-closed": 118,
         "read-data-path-closed": 0,
         "read-getattr-normal": 1,
         "read-mixed-narrowed": 0,
@@ -609,8 +609,8 @@
         "controls_refused": [],
         "n_controls": 67,
         "n_controls_refused": 0,
-        "n_mutants": 1502,
-        "n_refused": 1372,
+        "n_mutants": 1534,
+        "n_refused": 1404,
         "n_survivors_no_gate": 66,
         "no_gate_survivors_closed": 2,
         "no_gate_survivors_closed_by_family": {
@@ -709,8 +709,8 @@
         ],
         "n_controls": 67,
         "n_controls_refused": 10,
-        "n_mutants": 1502,
-        "n_refused": 1448,
+        "n_mutants": 1534,
+        "n_refused": 1480,
         "n_survivors_no_gate": 13,
         "no_gate_survivors_closed": 55,
         "no_gate_survivors_closed_by_family": {
@@ -727,12 +727,12 @@
         "README.md: says `H4 is not in question any more.`"
       ],
       "patch": {
-        "lines_added": 480,
+        "lines_added": 482,
         "lines_removed": 0,
-        "sha256": "675648989e7240c5ddb735d69fcca4077532f7f2b0f42aeacbb8c877d055c866"
+        "sha256": "3360d70279c57fb442d50095be70880901b2b62c3f506855c08a0936886fa37c"
       },
       "standing_findings_to_declare_or_reword": {
-        "prose-clause-closed": 116
+        "prose-clause-closed": 118
       },
       "third_lists": {
         "prose-heldout-3": {
@@ -791,8 +791,8 @@
         ],
         "n_controls": 67,
         "n_controls_refused": 8,
-        "n_mutants": 1502,
-        "n_refused": 1417,
+        "n_mutants": 1534,
+        "n_refused": 1449,
         "n_survivors_no_gate": 21,
         "no_gate_survivors_closed": 47,
         "no_gate_survivors_closed_by_family": {
@@ -1080,27 +1080,27 @@
           "exit": 0,
           "findings": 0
         },
-        "patched_gate_sha256": "f170084fc6f9da8f92c2c7d1d0917af5260024d1bcddfc9051e5e1d931eeaf40",
+        "patched_gate_sha256": "1e14171b6d0b0bfe2aaeecbdedcf2d67ed9d5b0b9cc154ad6044125e4f3ce283",
         "with_half_its_declarations": {
-          "declarations_withheld": 59,
-          "declarations_written": 60,
+          "declarations_withheld": 60,
+          "declarations_written": 61,
           "gate": {
             "by_candidate": {
-              "prose-clause-closed": 58,
+              "prose-clause-closed": 59,
               "read-subprocess-closed": 1
             },
             "exit": 1,
-            "findings": 59
+            "findings": 60
           }
         },
         "without_its_declarations": {
           "by_candidate": {
-            "prose-clause-closed": 116,
+            "prose-clause-closed": 118,
             "read-getattr-normal": 1,
             "read-subprocess-closed": 2
           },
           "exit": 1,
-          "findings": 119
+          "findings": 121
         }
       },
       "B": {
@@ -1177,24 +1177,24 @@
           "exit": 0,
           "findings": 0
         },
-        "patched_gate_sha256": "3c42f9fe95b12c37adc6d95fbfe45f3556e3586e63f5fcb914b45cdbbb358441",
+        "patched_gate_sha256": "5b88b8805e13c600918103b00a07ad11f5b19b095765c2ef28dbc6aa52e178c3",
         "with_half_its_declarations": {
-          "declarations_withheld": 58,
-          "declarations_written": 58,
+          "declarations_withheld": 59,
+          "declarations_written": 59,
           "gate": {
             "by_candidate": {
-              "prose-clause-closed": 58
+              "prose-clause-closed": 59
             },
             "exit": 1,
-            "findings": 58
+            "findings": 59
           }
         },
         "without_its_declarations": {
           "by_candidate": {
-            "prose-clause-closed": 116
+            "prose-clause-closed": 118
           },
           "exit": 1,
-          "findings": 116
+          "findings": 118
         }
       },
       "C2": {
@@ -1256,7 +1256,7 @@
       },
       "prose-clause-closed": {
         "files": 38,
-        "findings": 116
+        "findings": 118
       },
       "read-data-path-closed": {
         "files": 0,
@@ -1340,7 +1340,7 @@
         "data/uncertainty_sensitivity.json": 1,
         "data/wave4_analysis.json": 1,
         "docs/BENCHMARK.md": 4,
-        "docs/CI-HELD-RUN-OWNER-PACKET.md": 1,
+        "docs/CI-HELD-RUN-OWNER-PACKET.md": 3,
         "docs/COVERAGE.md": 2,
         "docs/DESIGN-V2.md": 1,
         "docs/EVALS_CARD.md": 1,
@@ -1372,6 +1372,6 @@
       }
     }
   },
-  "survivors_report_sha256": "0049f43ce2a88912eb3cd928e3ff32f1a1a61f222efa1356aa24b1bd3f792d57",
+  "survivors_report_sha256": "e8675ee8ae764d027204f7f2d68dccbc86b91223c078f19dd58556e04bbb9b7e",
   "what": "What adopting each of D186's candidate refusals would do, rehearsed and not done. Written by scripts/boundary_adoption_package.py --write."
 }

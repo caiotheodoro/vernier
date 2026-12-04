@@ -12,7 +12,7 @@
       "kind": "closed-world; no list of phrasings",
       "no_gate_survivors_refused": 55,
       "standing_files": 38,
-      "standing_findings": 116,
+      "standing_findings": 118,
       "standing_in_the_nine_prose_surfaces": 30,
       "what": "a clause that names a hypothesis whose record says it does not hold carries a negation, a condition or a question"
     },
@@ -164,7 +164,7 @@
       "refused_by_the_gate": 5
     }
   },
-  "fuzz_report_sha256": "d74eea73c9dd2f98e95ba502804e9adb2790de80bf3734ffb18f2852649c239d",
+  "fuzz_report_sha256": "10e72b7a0cefa24fc1fac3ea2e9a202c8a62d5217fa8da12f1f8615242cb3eb8",
   "fuzzer_sha256": "e76677dbbe1793149142e84c3be2d9220c20a1f3ccb731dce171e9be59e76b32",
   "gate_sha256": "72a9d7b4a261ac35fb7c795319ad0174d1829f1b25160c75a14c896754caf751",
   "heldout_3": {
@@ -2189,7 +2189,9 @@
         "**Headline is the guarantee**, per H6:"
       ],
       "docs/CI-HELD-RUN-OWNER-PACKET.md": [
-        "| `docs/observations/ci-runs-held/46605091535/h6-predictions-replay.json` | `6b17cc9786a35ba7e8564da3965523a18fcd1c7d093d98fd66b29b264eed94b6` |"
+        "| `docs/observations/ci-runs-held/46605091535/h6-predictions-replay.json` | `6b17cc9786a35ba7e8564da3965523a18fcd1c7d093d98fd66b29b264eed94b6` |",
+        "- `R docs/observations/ci-runs-held/46605091535/h6-predictions-replay.json -> docs/observations/ci-runs/46605091535/h6-predictions-replay.json`",
+        "- `D docs/observations/ci-runs-held/46605091535/h6-predictions-replay.json`"
       ],
       "docs/COVERAGE.md": [
         "| Is the judge equally accurate across the compared domains | **Partly.** H5's error-rate comparison on the gold sets, n=63/60 (D085).",
