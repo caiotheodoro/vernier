@@ -2,6 +2,7 @@
 
     python3 scripts/paper_rc_reconcile.py           # offline: write docs/PAPER-RC-RECONCILE.{json,md}
     python3 scripts/paper_rc_reconcile.py --check   # offline: both files are what the committed records give, and nothing disagrees
+    python3 scripts/paper_rc_reconcile.py --accounts [--close]   # offline, writes nothing: the four gates of the page accounts as one
 
 Three files answer "who has read which page", each of something else: `docs/PAPER-RC.json` is
 of one commit and may be of an older paper; `docs/PAPER-READ-COVERAGE.json` (D183) counts reads
@@ -18,6 +19,15 @@ writes. With none there, `wording_problems` refuses, in the generated pages and 
 lines of the paper targets, a sentence that speaks of a read by a person, by an author or by
 eye without saying in the same sentence that there is none or that it is a condition, and
 requires each generated page to carry its sentence that says so.
+
+`--accounts` is the one gate `make validate` and the close order ask (`make
+check-paper-read-accounts`, `scripts/close_chain.py` record `paper-read-accounts`): the handoff's
+statement about the candidate record, the two page accounts and this record, each by its own
+check, with one line that gives a program's reads and a person's as two counts. A stale candidate
+record passes when every file calls it stale; it is a rebuild that is owed, not a wrong file. In
+a clone without the candidate commit nothing can be compared: without `--close` that is said
+and passes (as `make check-paper-rc-status` does), with `--close` it is refused, because a
+close is not made on a comparison that did not run.
 
 Builds, measures, tags and uploads nothing; reads no PDF. The record holds no boolean and no
 value in it is a result. Not a candidate record: `make paper-rc` writes that, at a head.
@@ -53,16 +63,44 @@ MUST_SAY = {
     RENDERED: NO_PERSON,
 }
 # a read that is not a program's, spoken of
+_WHO = r"(?:person|people|author|authors|human|humans|owner|maintainer|reviewer|co-?author|co-?authors)"
 _PERSON_READ = re.compile(
-    r"\bby eye\b|\bproof-?read|\bhuman(?:'s)?[- ]read|\bread(?: at reading size)? by (?:a|the|an|its|their) (?:person|author|authors|human)\b"
-    r"|\b(?:a|the|one|every|each) (?:person|author|human)(?:'s| has| have)? read\b|\bauthors (?:have )?read\b",
+    r"\bby eye\b|\bby hand\b|\bproof-?read|\beyeball\w*|\bmanual(?:ly)?[- ](?:read|reviewed|checked|review|check|inspection|inspected)\b"
+    r"|\bvisual(?:ly)?[- ](?:read|reviewed|checked|review|check|inspection|inspected)\b"
+    rf"|\b{_WHO}(?:'s)?[- ](?:read|reviewed|checked|verified|approved|signed)\b"
+    rf"|\b(?:read|reviewed|checked|verified|approved|signed(?: off)?|looked over|gone through|inspected)(?: at reading size)? by (?:a|the|an|its|their|one|each|every|all|both)? ?{_WHO}\b"
+    rf"|\b(?:a|the|one|every|each|its|their) {_WHO}(?:'s| has| have| had)? (?:read|reviewed|checked|signed off|looked over|went through)\b"
+    rf"|\b{_WHO} (?:have |has |had )?(?:read|reviewed|signed off on|looked over|went through)\b"
+    r"|\bsign(?:ed)?[- ]off\b",
     re.I,
 )
-# what makes such a sentence a denial, a count of none, a condition, or the rule for adding one
-_NOT_A_CLAIM = re.compile(
-    r"\b(?:no|not|none|never|nobody|nothing|cannot|only|when|if|unless|until|whether|without|refus\w+|how)\b|\*\*0 of \d+\*\*|: 0\b|\b0 by a person\b",
+# the double negative: "pages no person has read: 0" says a person has read every page
+_NONE_UNREAD = re.compile(
+    rf"\b(?:no|not (?:yet )?read by (?:a|any)|unread by (?:a|any)) {_WHO}\b[^.]*?(?:\*\*0 of \d+\*\*|: 0\b|: \*\*0\*\*|: none\b|\bzero\b)",
     re.I,
 )
+# what makes such a sentence a denial, a condition, or the rule for adding one. It counts only
+# before the words that speak of the read: "The author has read every page and found no defect"
+# denies a defect, not the read.
+_DENIES_BEFORE = re.compile(
+    r"\b(?:no|not|none|never|nobody|nothing|cannot|only|when|if|unless|until|whether|without|refus\w+|how|neither|nor)\b",
+    re.I,
+)
+# after them, only a count of none or the rule that such a read is an attestation
+_DENIES_AFTER = re.compile(
+    r"\*\*0 of \d+\*\*|: 0\b|\b0 by a person\b|\benters the ledger only as\b|\bis (?:not|no)\b|\bdoes not\b|\bexists only as\b",
+    re.I,
+)
+# a count of pages read with no reader named: "27 of 27 pages have been read" lets a program's
+# read pass for anyone's
+_UNNAMED_READ = re.compile(
+    r"\b(?:pages?|paper|candidate|pdf)\b[^.|]*?\b(?:has|have|had|was|were|is|are)(?: all| each| now| fully| already)? (?:been )?read\b(?! (?:at reading size )?by\b)"
+    r"|\b(?:fully|completely|entirely) read\b",
+    re.I,
+)
+_NAMES_A_PROGRAM = re.compile(r"\bprogram(?:'s)?\b", re.I)
+CLOSE_PAGE = "docs/CLOSE-CHAIN.md"  # the close order names the page accounts as a record; what it says of them is scanned too
+NOT_COMPARED = "the candidate commit is not in this clone; the page accounts were not compared"
 _HELP_TARGETS = re.compile(r"^(paper-rc[\w-]*|check-paper-rc[\w-]*|paper-read-[\w-]*|check-paper-read-[\w-]*):.*?## (.*)$", re.M)
 
 
@@ -85,9 +123,25 @@ def sentences(text: str) -> list[str]:
     return out
 
 
+def is_conflation(sentence: str) -> bool:
+    """One sentence speaks of a read that is not a program's, or of a read with no reader named,
+    and nothing before those words denies it or makes it a condition. A heuristic over words:
+    `tests/test_paper_read_accounts.py` lists the sentences it is known not to see."""
+    if _NONE_UNREAD.search(sentence):
+        return True
+    m = _PERSON_READ.search(sentence)
+    cut = m.start() if m else 0
+    if m is None:
+        m = _UNNAMED_READ.search(sentence)
+        if m is None or _NAMES_A_PROGRAM.search(sentence):
+            return False
+        cut = m.end()  # the match runs from the thing read to the verb; a condition between them counts
+    return not (_DENIES_BEFORE.search(sentence[:cut]) or _DENIES_AFTER.search(sentence[cut:]))
+
+
 def conflations(text: str) -> list[str]:
     """Sentences that speak of a person's read and do not deny it or make it a condition."""
-    return [s for s in sentences(text) if _PERSON_READ.search(s) and not _NOT_A_CLAIM.search(s)]
+    return [s for s in sentences(text) if is_conflation(s)]
 
 
 def scanned_texts(repo: Path) -> dict[str, str]:
@@ -95,6 +149,8 @@ def scanned_texts(repo: Path) -> dict[str, str]:
     handoff = (repo / prc.HANDOFF).read_text() if (repo / prc.HANDOFF).exists() else ""
     if handoff.count(prc.STATUS_BEGIN) == 1 and handoff.count(prc.STATUS_END) == 1:
         texts[f"{prc.HANDOFF} (the generated status block)"] = prc._split_handoff(handoff)[1]
+    if (repo / CLOSE_PAGE).exists():
+        texts[CLOSE_PAGE] = (repo / CLOSE_PAGE).read_text()
     makefile = (repo / "Makefile").read_text() if (repo / "Makefile").exists() else ""
     for m in _HELP_TARGETS.finditer(makefile):
         texts[f"Makefile ({m.group(1)})"] = m.group(2)
@@ -306,11 +362,53 @@ def check(repo: Path) -> dict[str, Any]:
     return {"problems": problems, "record": fresh}
 
 
+def accounts_line(rec: dict[str, Any]) -> str:
+    """One line for a gate's output. A program's reads and a person's are two counts of each
+    paper and are never added; a count of none by a person is printed as that."""
+    c, t = rec["candidate_record"], rec["page_account_of_the_tree"]
+    rs, ts = rec["reads_of_the_candidate_records_pages"], rec["reads_of_the_pages_of_the_measured_paper"]
+
+    def side(s: dict[str, Any]) -> str:
+        return f"{s['pages']} pages, a program has read {len(s['a_program']['read'])}, a person {len(s['a_person']['read'])}"
+
+    return f"paper read accounts: candidate record {c['commit'][:12]} {c['state']}: {side(rs)}; page account {t['measurement_is']}: {side(ts)}"
+
+
+def accounts(repo: Path, close: bool = False) -> dict[str, Any]:
+    """The four gates of the page accounts as one answer, offline, writing nothing: the handoff's
+    statement about the candidate record, the coverage of the record's pages, the debt of the
+    tree's pages, and the reconciliation with its wording rules. `compared` is a word, not a
+    boolean a reader could take for a verdict on the paper."""
+    if prc.status_block(repo) is None:
+        return {"compared": "no", "problems": [NOT_COMPARED + "; a close is not made on that"] if close else [], "line": NOT_COMPARED}
+    problems: list[str] = []
+    try:
+        prc.check_status(repo)
+    except prc.CandidateError as e:
+        problems.append(f"make check-paper-rc-status: {str(e).splitlines()[0]}")
+    for name, run in (("make check-paper-read-coverage", cov.check), ("make check-paper-read-debt", debt.check)):
+        try:
+            problems += [f"{name}: {p}" for p in run(repo)["problems"]]
+        except (cov.CoverageError, debt.DebtError, prc.CandidateError, KeyError) as e:
+            problems.append(f"{name}: refused: {e}")
+    res = check(repo)
+    problems += [f"make check-paper-rc-reconcile: {p}" for p in res["problems"]]
+    return {"compared": "yes", "problems": problems, "line": accounts_line(res["record"])}
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     ap.add_argument("--check", action="store_true", help="offline; write nothing")
+    ap.add_argument("--accounts", action="store_true", help="offline; write nothing: the candidate status, both page accounts and the reconciliation")
+    ap.add_argument("--close", action="store_true", help="with --accounts: refuse a clone in which nothing could be compared")
     args = ap.parse_args(argv)
     try:
+        if args.accounts:
+            got = accounts(_ROOT, close=args.close)
+            for p in got["problems"]:
+                print(f"FAIL: {p}", file=sys.stderr)
+            print(got["line"])
+            return 1 if got["problems"] else 0
         if args.check:
             res = check(_ROOT)
             for p in res["problems"]:
