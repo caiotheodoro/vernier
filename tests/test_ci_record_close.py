@@ -669,3 +669,68 @@ def test_the_close_never_pushes_or_rewrites_history() -> None:
     code = source.split('"""', 2)[2]
     for word in ('"push"', '"--amend"', '"reset"', '"rebase"', '"--force"', '"tag"', "--no-verify"):
         assert word not in code, word
+
+
+# --- the order of the runs (scripts/close_runs.py, D203), asked by the close ----------------------
+
+
+def _record_retaken_inside_the_next_close(root: Path) -> tuple[str, str]:
+    """The twelfth close's shape: the order retakes the run record (`make ci-runs-all`) for a red
+    pushed head of this close before `make ci-record-close`, so the record the close replaces
+    names that head and not the one the close before recorded. Returns (the head the close
+    before left, the new head)."""
+    _, left, red = _next_integration(root)
+    (root / crc.SNAPSHOT).write_text(json.dumps(_observation(red, run_id=850, conclusion="failure", jobs={"history": "success", "space": "success", "validate": "failure"}), indent=2, sort_keys=True) + "\n")
+    (root / crc.RENDERED).write_text(ocr.render(json.loads((root / crc.SNAPSHOT).read_text())))
+    crs.write_status(root)
+    _commit(root, "fix")
+    _restamp(root)
+    return left, _git(root, "rev-parse", "HEAD")
+
+
+def test_a_record_retaken_inside_the_close_hides_the_previous_closed_head_from_the_replaced_record_and_not_from_history(tmp_path: Path) -> None:
+    """D203's finding, as a refusal. `previous_close` reads the record being replaced, which names
+    a red head of this close, so it has nothing to ask. The close's shape in history still names
+    the head the close before left, and a reading that lists no run of it writes nothing."""
+    left, head = _record_retaken_inside_the_next_close(tmp_path)
+    reading = _observation(head)
+    block = crc.previous_close(tmp_path, head, json.loads((tmp_path / crc.SNAPSHOT).read_text()), reading)
+    assert not block.get("commits") and crc.previous_close_reasons(block) == []
+    before = _git(tmp_path, "rev-parse", "HEAD")
+    _refused(tmp_path, GitHub(head, reading), f"close runs: no committed record lists a finished run of {left[:12]}, a head an earlier close left, and this reading of the listing lists none")
+    assert _git(tmp_path, "rev-parse", "HEAD") == before and _git(tmp_path, "status", "--porcelain", "--untracked-files=no") == ""
+
+
+def test_the_same_close_goes_on_when_its_reading_lists_the_previous_closed_heads_run_finished_and_not_while_it_runs(tmp_path: Path) -> None:
+    import close_runs
+
+    left, head = _record_retaken_inside_the_next_close(tmp_path)
+    _refused(tmp_path, GitHub(head, _observation(head, other_runs=_left_run(left, status="in_progress", conclusion=None))), f"of {left[:12]}, a head an earlier close left, has not finished in this reading")
+    _close(tmp_path, GitHub(head, _observation(head, other_runs=_left_run(left, conclusion="failure"))))
+    assert crc.check_closed(tmp_path)[0] == []
+    seen = close_runs.witness(tmp_path)
+    # the first closed head is settled by the close's own first commit; the new closed head is owed, and nothing else
+    assert seen["violations"] == [] and seen["owed"] == [_git(tmp_path, "rev-parse", "HEAD")]
+    assert [r["state"] for r in seen["closes"][0]["left_head_runs"]] == ["failure"]
+
+
+def test_a_previous_closed_head_no_reading_lists_goes_by_only_when_asked_and_the_close_says_what_follows(tmp_path: Path) -> None:
+    left, head = _record_retaken_inside_the_next_close(tmp_path)
+    said: list[str] = []
+    assert crc.close_runs_reasons(tmp_path, _observation(head), allow_unlisted=True, say=said.append) == []
+    assert len(said) == 1 and left[:12] in said[0] and "going on as asked" in said[0] and "`make close-runs-witness` fails" in said[0]
+    assert len(crc.close_runs_reasons(tmp_path, _observation(head), say=said.append)) == 1
+
+
+def test_a_run_the_reading_lists_unfinished_on_a_commit_since_the_last_close_refuses(tmp_path: Path) -> None:
+    left, head = _record_retaken_inside_the_next_close(tmp_path)
+    merged = _git(tmp_path, "rev-parse", "worker")
+    going = {**_left_run(left), "worker": [_run(860, merged, status="in_progress", conclusion=None)]}
+    _refused(tmp_path, GitHub(head, _observation(head, other_runs=going)), f"close runs: run 860 of {merged[:12]} has not finished in this reading: it can still end red")
+
+
+def test_the_close_asks_the_order_of_the_runs_before_it_writes() -> None:
+    import inspect
+
+    source = inspect.getsource(crc.close)
+    assert source.index("close_runs_reasons(") < source.index("write_text(")
