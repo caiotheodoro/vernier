@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "what": "what the last full run of scripts/deff_interval_calibration_posthoc.py depended on, wrote and cost. Written by `scripts/deff_interval_freshness.py --regenerate` after the run, in the same process, and by nothing else; `--check` compares the fingerprint with the work tree and simulates nothing",
+  "standing": "an observation of one run; it states no result of the simulation and no verdict",
+  "fingerprint": {
+    "generator": "scripts/deff_interval_calibration_posthoc.py",
+    "code": {
+      "scripts/cluster_posthoc.py": "896ac78b3150667a77cec31f810ea6eab38536d0f118f0ce52ebe5c2f0d21603",
+      "scripts/deff_interval_calibration_posthoc.py": "fb7cc9bf948ace06460e590a56f26c70df5923727a0a92ebfc872e1c2f2657f0",
+      "scripts/deff_jackknife_coverage_posthoc.py": "4cd1ab857a34fe6a981a636e208152afcc33a6c18df5a0e49d1fef7974432bf4",
+      "scripts/h2_design_effect.py": "e6c4edbf62236cc219183557f232654c3c33d7ac1156479e0efeba644e501bb3",
+      "scripts/judge_responses_io.py": "324664b06642b3023638cb909e65cfacaac7d1c2c49b316c23e425a2a98b04ac",
+      "scripts/margin_analysis.py": "29ac9f7f9fd857c884b280cff893dc510dff7e9aa79fbaa704b41502d47eef13",
+      "src/vernier/__init__.py": "1b318b530b4a81faffa41a3efaf5c887897dc2ef238b9bc4a004b7d8c9093847",
+      "src/vernier/agreement/__init__.py": "5dd88495ef7c2c5db8900fd56f6ac8538c46b386fa2c059962bbcf39695d9107",
+      "src/vernier/agreement/core.py": "388fa773bd16746e29f43853f0dcd363a4791f24491275363bd0af9ae2f0c94c",
+      "src/vernier/agreement/dependence.py": "d3c33137ea9af279bb8f70083f64d6d89f4742aa7becfc90431fc3d384b34064",
+      "src/vernier/estimation/__init__.py": "6d869a3953f6c8eb564580394b53324973f80b0ee8b427caf4753672cc539d10",
+      "src/vernier/estimation/bootstrap.py": "bf1ffd921cc9fdbe37294f441bd18d48776e32c5850c49a7d88cd0d72286c6b3",
+      "src/vernier/estimation/disparity.py": "6451d1818fdbb50ef29588aae0e8d3b220d90369f430718f85b9dece44813243",
+      "src/vernier/estimation/ppi.py": "a00fa98fe873dc19315c3e026fdab3035b07a1e4e9744e4e8a4f794ccddaef84",
+      "src/vernier/judges/__init__.py": "42de41523d1898f94041e6b25e395ff1342193391587aa9e1d5997fe78474911",
+      "src/vernier/judges/base.py": "a83dc5cc9d967665c6091b3469d0c15e831aa68e4b44e5f3b0f848b83265bbec",
+      "src/vernier/judges/prompts.py": "d986c39e3358b59f8ab713f2c505b5da47ee8477f5c10bc5cfa17115cacbcdb0",
+      "src/vernier/judges/qwen3vl.py": "2ad7ad1bfb30edd28093f3df4d39666345c9e184755183829ccac73063fc1775",
+      "src/vernier/labels/__init__.py": "877a525512979007d85b6713c3ccaecb803ddf0626a24836d41066c6dee79122",
+      "src/vernier/labels/rules.py": "7f3eb2d2eb8f07da165ecb67a375cd5c76d1ddf0a3b1f19faf42a8cd83cba745",
+      "src/vernier/labels/store.py": "3fc5ba5597a380810a4f53de0eea40a11617712dfee97624637f09833c1a3101",
+      "src/vernier/labels/tool.py": "f3687b8d291c8d09293243d0845cd14e836048c874abfe4a4a3807daa5fcc19a",
+      "src/vernier/models.py": "1476ffe28450e68830eb3c02fd0e7367ed80f7c022f3f1addf64f42b76a90302",
+      "src/vernier/sampling/__init__.py": "5ef08f9c32b425fc8d084eed6a3513805adb847707b4cdb4d107d708f44a46df",
+      "src/vernier/sampling/corpus_frames.py": "7df24a60601afd9f7d5782fec893836e5a7fa1c941f3b76e20f80402b42da5e5",
+      "src/vernier/sampling/draw.py": "4cdb37c47982991f03c1daed748dc6a1862664549f3221275824543868780fa2",
+      "src/vernier/sampling/membership.py": "faa05e677df507652ad02f09e26c97255afe21301ed1d63d20da514b923c1b8f",
+      "src/vernier/sampling/revisions.py": "af6c371aecf53ce153dfd96052d76472e323748247ff141216a697052eb1d1b2"
+    },
+    "inputs": {
+      "data/cluster_posthoc.json": "06e549e3d58ff6a021f91fc956c14ad9f77372449a1ec054475ff77b653499ad",
+      "data/h2_design_effect.S10k-U.json": "0e469961df5a6ac2ef5c85d8f1b9c7b9047b315f70e67abf8c0b7fc1d947d0f8",
+      "data/h2_design_effect.S10k-S.json": "9269ac23dab1c9278ab9639d7f2943248154da17de4dafe2ee523a247d53c6eb",
+      "data/h2_design_effect.S10k-U.S10k-U.responses.jsonl": "a6526d0a67c12d694e5ffff4a2dddb1f451d9fda9e386d890eff3ca74e8f8252",
+      "data/h2_design_effect.S10k-S.S10k-S.responses.jsonl": "5891144f556eb215f9db778d24a277be6275a18f5e41ec648ddafe0d76e2eefc",
+      "data/membership/S10k-U.json": "b7e4d683673c761cc595457b6ad0fb11845fbdbaeeb3b6fbaaadb4fa40dcab8b",
+      "data/membership/S10k-S.json": "1029b0990f76cca131a42aef4f95ecb41b169827112f3d59e53498d67de2c1c9",
+      "data/deff_jackknife_coverage_posthoc.json": "f51315295f72048de403e010534fa0812da49d79b1eebb136a3a31904d30a509"
+    },
+    "artifact": {
+      "path": "data/deff_interval_calibration_posthoc.json",
+      "sha256": "e4005c6dec9a765331aaaa7b6aaf1912b76aa7ca708d66e97e34376e2351e99b",
+      "parts": {
+        "S10k-U/hand_ge1/worker": "bcccd0765c532ca93574d1c17b4190dd0a6e83b343bac92d35fde4e89a446a9a",
+        "S10k-U/hand_ge1/factory": "70b4634e53bd9e6c0174aa307d4d0408c0671e0f2b12775df103f69bad220628",
+        "S10k-U/hand_eq2/worker": "3d6a5c13adb1a18bda217e10924f3db3da8823daa6b7ba01fb6c61f5728100b5",
+        "S10k-U/hand_eq2/factory": "7a4f801317e04714cd3406ecdb2a4c730e1a6f9bf88cdfeca4e58d48e0db1285",
+        "S10k-U/active_manipulation/worker": "9b8d0520d4362b7a369c9dcf1221a3a78ad9c3bb2816c855fe6968a8f82a9bda",
+        "S10k-U/active_manipulation/factory": "dc84647a6ae71543f1245975b40fc20c3e88c0af65777555726c62ea0405298c",
+        "S10k-S/hand_ge1/worker": "575914697fb9772934093e9104b4fa166cdf38184cbfbe21ad98553b2a80092a",
+        "S10k-S/hand_ge1/factory": "79db8cf7f910cc96775be9c97d31cc864041ff2ee16ab3e7ad3f73f7d36a13b8",
+        "S10k-S/hand_eq2/worker": "22da9f29f84d33f81f92c8df54349e4583eb1718086db2e411c5d745824ff1c1",
+        "S10k-S/hand_eq2/factory": "4d445001fa35ad97802f7cb9abb00757bae7577696ea55f70f1a683b2791f4d9",
+        "S10k-S/active_manipulation/worker": "7082e61bb2c84a2fb0411a0e0dad345e1720b281ef0af5750cf12bd80c478f34",
+        "S10k-S/active_manipulation/factory": "16fb56e823103f453ec31b891c8dea98f0687aa783a67603e1972e9fc01f0a1c",
+        "benign_control": "e466b85a734cd3decc48074f471c8c1691fca8d5c12979bd11e431017d808c5a",
+        "summary": "da833b6704b90952e39d4a0fcb4635e816999ebb506053e30a4104591c985319",
+        "header": "8666546b44e92fccd1f4fc926c6815316bbf71f4dc49368a636e169de800c58b"
+      }
+    },
+    "sizes": {
+      "replicates": 400,
+      "inner_resamples": 199,
+      "observed_resamples": 9999,
+      "seed": 20261204
+    }
+  },
+  "environment": {
+    "python": "3.11.18",
+    "machine": "x86_64",
+    "system": "Linux",
+    "numpy": "2.4.3",
+    "scipy": "1.17.1"
+  },
+  "cost": {
+    "what": "one full run in one process, timed around the generator's own functions; processor seconds are the process's user and system time over all its threads. One run on a shared machine, not a benchmark",
+    "wall_seconds": 544.37,
+    "processor_seconds": 318.59,
+    "peak_resident_megabytes": 220.8,
+    "logical_processors": 8,
+    "thread_limit_variables": {
+      "OMP_NUM_THREADS": "unset",
+      "OPENBLAS_NUM_THREADS": "unset",
+      "MKL_NUM_THREADS": "unset"
+    },
+    "load_average_one_minute_before": 13.89,
+    "load_average_one_minute_after": 18.23,
+    "n_cells": 12,
+    "processor_seconds_by_level": {
+      "factory": 38.35,
+      "worker": 275.3
+    },
+    "parts": {
+      "S10k-U/hand_ge1/worker": {
+        "wall_seconds": 66.58,
+        "processor_seconds": 43.24
+      },
+      "S10k-U/hand_ge1/factory": {
+        "wall_seconds": 11.19,
+        "processor_seconds": 6.67
+      },
+      "S10k-U/hand_eq2/worker": {
+        "wall_seconds": 67.72,
+        "processor_seconds": 44.39
+      },
+      "S10k-U/hand_eq2/factory": {
+        "wall_seconds": 9.24,
+        "processor_seconds": 6.01
+      },
+      "S10k-U/active_manipulation/worker": {
+        "wall_seconds": 94.0,
+        "processor_seconds": 46.18
+      },
+      "S10k-U/active_manipulation/factory": {
+        "wall_seconds": 12.59,
+        "processor_seconds": 6.17
+      },
+      "S10k-S/hand_ge1/worker": {
+        "wall_seconds": 86.69,
+        "processor_seconds": 45.86
+      },
+      "S10k-S/hand_ge1/factory": {
+        "wall_seconds": 12.16,
+        "processor_seconds": 6.67
+      },
+      "S10k-S/hand_eq2/worker": {
+        "wall_seconds": 84.75,
+        "processor_seconds": 47.27
+      },
+      "S10k-S/hand_eq2/factory": {
+        "wall_seconds": 13.63,
+        "processor_seconds": 6.9
+      },
+      "S10k-S/active_manipulation/worker": {
+        "wall_seconds": 71.93,
+        "processor_seconds": 48.36
+      },
+      "S10k-S/active_manipulation/factory": {
+        "wall_seconds": 6.96,
+        "processor_seconds": 5.93
+      },
+      "benign_control": {
+        "wall_seconds": 6.07,
+        "processor_seconds": 4.35
+      },
+      "summary": {
+        "wall_seconds": 0.0,
+        "processor_seconds": 0.0
+      }
+    },
+    "cheapest_cell": "S10k-S/active_manipulation/factory",
+    "dearest_cell": "S10k-S/active_manipulation/worker",
+    "n_repository_files_loaded": 26,
+    "n_repository_files_named_by_imports": 28
+  },
+  "run": {
+    "started_utc": "2026-12-04T02:23:55Z",
+    "finished_utc": "2026-12-04T02:33:00Z",
+    "commit": "07f977a679763dcaa9e3e6ac6101282e44ed2919",
+    "paths_differing_from_that_commit": [],
+    "artifact_bytes_equal_the_committed_file_before_the_run": "yes"
+  }
+}
