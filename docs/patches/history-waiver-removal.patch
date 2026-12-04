@@ -19,7 +19,7 @@ diff --git a/docs/HANDOFF.md b/docs/HANDOFF.md
 diff --git a/docs/PRIVACY-CI.md b/docs/PRIVACY-CI.md
 --- a/docs/PRIVACY-CI.md
 +++ b/docs/PRIVACY-CI.md
-@@ -50,52 +50,19 @@
+@@ -51,52 +51,19 @@
  and the SHA-256 of every tracked artifact, frozen input, lockfile and workflow. It has no
  timestamp, so two runs of one commit on one interpreter write the same bytes.
  
