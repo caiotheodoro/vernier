@@ -3,7 +3,7 @@
 The wave-13 verifier's B2 and N3: runs 47194338177 (on `c57fc9c`), 47227292190 (`8169b5e`) and
 47227615101 (`0cff556`) of `hillclimb/w13-integrated-vernier` all failed, the branch has no green
 run, and none of the three was in a committed record. `make ci-red-history-observe` at `0cff556`
-added them (`docs/DECISIONS.md` D211). The run numbers and commit prefixes typed here are the
+added them (`docs/DECISIONS.md` D214). The run numbers and commit prefixes typed here are the
 verifier's and are identifiers; how each run ended, on which jobs and when is read from
 `docs/CI-RED-HISTORY.json` and never typed, except that none of the three may read `success`.
 

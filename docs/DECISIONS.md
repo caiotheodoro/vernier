@@ -6569,7 +6569,7 @@ Written on `hillclimb/w13/vernier-adversarial-w12-statistical-release-audit`, cu
 
 **Reversal.** Each merge is one merge commit and reverts alone, in reverse order; a reverted branch's renumbered entry goes with it and the later numbers stay. Restoring the two registry lines is a revert of one commit and costs the minutes named above. Any revert that adds or removes a `docs/` JSON requires the fuzz reports, the survivors report and the adoption record to be retaken; any revert under `paper/` makes the candidate record stale; and any revert after the close makes every record of the close stale.
 
-## D211 — The three failed runs of the thirteenth integrated branch are in the red-run ledger, read from GitHub at that branch's head; none is green, none was run again, and the branch has no green run; a branch's held runs can be printed in the order they were created (2026-12-04 UTC)
+## D214 — The three failed runs of the thirteenth integrated branch are in the red-run ledger, read from GitHub at that branch's head; none is green, none was run again, and the branch has no green run; a branch's held runs can be printed in the order they were created (2026-12-04 UTC)
 
 Written on `hillclimb/w14/vernier-w13-red-run-ledger-records`, cut from the head of `hillclimb/w13-integrated-vernier` (`0cff556`). Post hoc, and bookkeeping. No earlier entry is edited. No registered analysis, label, membership file, frozen or registered file is changed. The number is this branch's; the integration renumbers.
 

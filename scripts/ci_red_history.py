@@ -72,7 +72,7 @@ it; it refuses when its retake lists a red run this ledger lacks, because the re
 commit) would make the tree differ from the one GitHub passed. Then `--check --strict` passes,
 offline, and says which commits it cannot speak for.
 
-A branch's runs in order (`--chronology`, D211). The page lists a branch's runs newest first and
+A branch's runs in order (`--chronology`, D214). The page lists a branch's runs newest first and
 says nothing of how its pushed heads stand to one another. `--chronology BRANCH` reads the ledger
 and the history and writes nothing: the branch's held runs oldest first, each with its attempt
 and any other attempt written beside it, the commit it ran on and that commit's committer date,
