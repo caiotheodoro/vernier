@@ -888,6 +888,40 @@
     },
     {
       "archived": {
+        "at_commit": "9e6a9d996a846c39012c9dc96f26b4d8a9b82a5e",
+        "utc": "2026-12-04T02:00:55Z"
+      },
+      "bytes": 7891,
+      "cited_as": "vernier-integration-files/failed-rehearsal-{1,2}/",
+      "cited_by": "docs/archive/objects/e2337d29279f9f49a5896b3390de328cfb077ebc23027eb16a85dd7c132341f6.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/1882ebdfe2cd4a6d99ad87156830fbfe8f8b53ee28c755f467ef781e14c0b961.json",
+      "sha256": "1882ebdfe2cd4a6d99ad87156830fbfe8f8b53ee28c755f467ef781e14c0b961",
+      "source": {
+        "file_name": "HISTORY-WAIVER-FOLLOWUP.json",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "HISTORY-WAIVER-FOLLOWUP.json, cited by the wave 13 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "9e6a9d996a846c39012c9dc96f26b4d8a9b82a5e",
+        "utc": "2026-12-04T02:00:56Z"
+      },
+      "bytes": 7786,
+      "cited_as": "vernier-integration-files/failed-rehearsal-{1,2}/",
+      "cited_by": "docs/archive/objects/e2337d29279f9f49a5896b3390de328cfb077ebc23027eb16a85dd7c132341f6.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/70c32d1c07f4d5004a7aa40a0d0d1a20807a15c683e7ef7ef861e25ea56341ce.json",
+      "sha256": "70c32d1c07f4d5004a7aa40a0d0d1a20807a15c683e7ef7ef861e25ea56341ce",
+      "source": {
+        "file_name": "HISTORY-WAIVER-FOLLOWUP.json",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "HISTORY-WAIVER-FOLLOWUP.json, cited by the wave 13 integration report"
+    },
+    {
+      "archived": {
         "at_commit": "6840bd37b17856b80acb9e2a54101e010173158f",
         "utc": "2026-12-02T12:59:56Z"
       },
@@ -902,6 +936,40 @@
         "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
       },
       "title": "HISTORY-WAIVER-FOLLOWUP.json, cited by the wave 8 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "9e6a9d996a846c39012c9dc96f26b4d8a9b82a5e",
+        "utc": "2026-12-04T02:00:56Z"
+      },
+      "bytes": 9100,
+      "cited_as": "vernier-integration-files/failed-rehearsal-{1,2}/",
+      "cited_by": "docs/archive/objects/e2337d29279f9f49a5896b3390de328cfb077ebc23027eb16a85dd7c132341f6.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/413e691eec1569b5ef4aee629dc34152104cd9a1b849c8e7abc85f522b1c00e1.md",
+      "sha256": "413e691eec1569b5ef4aee629dc34152104cd9a1b849c8e7abc85f522b1c00e1",
+      "source": {
+        "file_name": "HISTORY-WAIVER-FOLLOWUP.md",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "HISTORY-WAIVER-FOLLOWUP.md, cited by the wave 13 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "9e6a9d996a846c39012c9dc96f26b4d8a9b82a5e",
+        "utc": "2026-12-04T02:00:55Z"
+      },
+      "bytes": 9169,
+      "cited_as": "vernier-integration-files/failed-rehearsal-{1,2}/",
+      "cited_by": "docs/archive/objects/e2337d29279f9f49a5896b3390de328cfb077ebc23027eb16a85dd7c132341f6.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/74bc3e1b773a1244d6cc82a05629a8368d5c35f7552d28ea06ee3a57a3470ff5.md",
+      "sha256": "74bc3e1b773a1244d6cc82a05629a8368d5c35f7552d28ea06ee3a57a3470ff5",
+      "source": {
+        "file_name": "HISTORY-WAIVER-FOLLOWUP.md",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "HISTORY-WAIVER-FOLLOWUP.md, cited by the wave 13 integration report"
     },
     {
       "archived": {
@@ -956,6 +1024,23 @@
     },
     {
       "archived": {
+        "at_commit": "9e6a9d996a846c39012c9dc96f26b4d8a9b82a5e",
+        "utc": "2026-12-04T02:00:55Z"
+      },
+      "bytes": 142875,
+      "cited_as": "w13-reports/vernier-integration-files/",
+      "cited_by": "docs/archive/objects/e2337d29279f9f49a5896b3390de328cfb077ebc23027eb16a85dd7c132341f6.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/b9f899dfbd14cc3d6e09b6a0db6fbf32d5edd7f99a55093d4a779e504217ea60.log",
+      "sha256": "b9f899dfbd14cc3d6e09b6a0db6fbf32d5edd7f99a55093d4a779e504217ea60",
+      "source": {
+        "file_name": "hosted-47227615101-validate.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "hosted-47227615101-validate.log, cited by the wave 13 integration report"
+    },
+    {
+      "archived": {
         "at_commit": "6840bd37b17856b80acb9e2a54101e010173158f",
         "utc": "2026-12-02T12:59:57Z"
       },
@@ -990,6 +1075,40 @@
     },
     {
       "archived": {
+        "at_commit": "9e6a9d996a846c39012c9dc96f26b4d8a9b82a5e",
+        "utc": "2026-12-04T02:00:55Z"
+      },
+      "bytes": 329,
+      "cited_as": "w13-reports/vernier-integration-files/",
+      "cited_by": "docs/archive/objects/e2337d29279f9f49a5896b3390de328cfb077ebc23027eb16a85dd7c132341f6.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/9d09a513bf32ba1ef749432933b9a55fede045331ce93aa9d22497d7cde7fb52.log",
+      "sha256": "9d09a513bf32ba1ef749432933b9a55fede045331ce93aa9d22497d7cde7fb52",
+      "source": {
+        "file_name": "rehearse.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "rehearse.log, cited by the wave 13 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "9e6a9d996a846c39012c9dc96f26b4d8a9b82a5e",
+        "utc": "2026-12-04T02:00:55Z"
+      },
+      "bytes": 329,
+      "cited_as": "w13-reports/vernier-integration-files/",
+      "cited_by": "docs/archive/objects/e2337d29279f9f49a5896b3390de328cfb077ebc23027eb16a85dd7c132341f6.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/e7190cd430e18c5528edad5bd67f1c3a68931f481d92968c525e9382121ffd04.log",
+      "sha256": "e7190cd430e18c5528edad5bd67f1c3a68931f481d92968c525e9382121ffd04",
+      "source": {
+        "file_name": "rehearse2.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "rehearse2.log, cited by the wave 13 integration report"
+    },
+    {
+      "archived": {
         "at_commit": "6840bd37b17856b80acb9e2a54101e010173158f",
         "utc": "2026-12-02T12:59:56Z"
       },
@@ -1004,6 +1123,23 @@
         "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
       },
       "title": "validate-final-1.log, cited by the wave 8 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "9e6a9d996a846c39012c9dc96f26b4d8a9b82a5e",
+        "utc": "2026-12-04T02:00:54Z"
+      },
+      "bytes": 35404,
+      "cited_as": "validate-final.log",
+      "cited_by": "docs/archive/objects/e2337d29279f9f49a5896b3390de328cfb077ebc23027eb16a85dd7c132341f6.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/71a715a8db6f6dc49c1134f198442326c12eb852f880539867b121047434232c.log",
+      "sha256": "71a715a8db6f6dc49c1134f198442326c12eb852f880539867b121047434232c",
+      "source": {
+        "file_name": "validate-final.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "validate-final.log, cited by the wave 13 integration report"
     },
     {
       "archived": {

@@ -1,0 +1,6 @@
+Thu Dec  3 22:20:57 UTC 2026
+python3 scripts/history_waiver_followup.py rehearse-removal --validate
+history-waiver-followup: wrote docs/HISTORY-WAIVER-FOLLOWUP.json and docs/HISTORY-WAIVER-FOLLOWUP.md; rehearse-removal: DOES NOT HOLD.
+make: *** [Makefile:455: waiver-followup-rehearse] Error 1
+rcR=2
+Thu Dec  3 23:18:03 UTC 2026
