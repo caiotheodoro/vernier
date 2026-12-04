@@ -6569,7 +6569,7 @@ Written on `hillclimb/w13/vernier-adversarial-w12-statistical-release-audit`, cu
 
 **Reversal.** Each merge is one merge commit and reverts alone, in reverse order; a reverted branch's renumbered entry goes with it and the later numbers stay. Restoring the two registry lines is a revert of one commit and costs the minutes named above. Any revert that adds or removes a `docs/` JSON requires the fuzz reports, the survivors report and the adoption record to be retaken; any revert under `paper/` makes the candidate record stale; and any revert after the close makes every record of the close stale.
 
-## D211 — A hostile reading of the thirteenth integrated head and of its verifier: the rehearsal record on file cannot tell the removal from the commit it started on, `CLOSE=1` took "no tracked file differs" from an answer this clone's configuration can silence, and the head that is not green is said in a tracked file (2026-12-04 UTC)
+## D213 — A hostile reading of the thirteenth integrated head and of its verifier: the rehearsal record on file cannot tell the removal from the commit it started on, `CLOSE=1` took "no tracked file differs" from an answer this clone's configuration can silence, and the head that is not green is said in a tracked file (2026-12-04 UTC)
 
 Written on `hillclimb/w14/vernier-adversarial-w13-blocker-close-audit`, cut from the head of `hillclimb/w13-integrated-vernier` (`0cff556`). Post hoc, and tooling. No earlier entry is edited. No registered analysis, label, membership file, frozen or registered file is changed. The number is this branch's; the integration renumbers.
 
