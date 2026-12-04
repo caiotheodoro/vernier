@@ -280,6 +280,7 @@ its fix.
 | `make check-ci-red-history STRICT=1` | no | as above, and fails when the record lists a red run the ledger lacks, or when the ledger cannot be said to reach the commit checked (below) |
 | `make ci-red-history-observe` | yes, read-only | reads every run of the workflow GitHub lists and adds the finished ones that did not conclude `success` on a commit of this history, whichever branch they were pushed to; appends what it read; writes nothing when the listing was not read to its end |
 | `make ci-red-history-plan` | no | prints the horizon, the tail and the next commands in order |
+| `make ci-red-history-chronology BRANCH=<branch>` | no | prints the runs the ledger holds for the branch oldest first, each against the head before it, and whether any observation lists a green run of it; writes nothing |
 | `make ci-red-history-reproduce COMMIT=<sha>` | no | reruns a listed commit's gate at the commit and at its fix in scratch worktrees and writes what it did |
 
 The check is not a prerequisite of `validate`; `tests/test_ci_red_history.py` runs it in `make

@@ -598,13 +598,16 @@ ci-record-previous-close:  ## Offline: which commit the close before this one le
 evidence-archive-settle:  ## Offline: record every pairing of scripts/settlement_plans/wave-$(WAVE).json (or PLAN=<file>), or none. `make evidence-archive-settle WAVE=8`, after evidence-archive-close: an item names a report of the wave by its role, quotes it, and names a run id or the wave's other report with a quotation; the whole plan is held to the archive's rules before anything is written, and what is already recorded is skipped. Each pairing keeps the commit and time it was recorded at.
 	python3 scripts/settlement_plan.py --plan $(or $(PLAN),scripts/settlement_plans/wave-$(WAVE).json)
 
-.PHONY: ci-red-history check-ci-red-history ci-red-history-reproduce ci-red-history-observe ci-red-history-plan
+.PHONY: ci-red-history check-ci-red-history ci-red-history-reproduce ci-red-history-observe ci-red-history-plan ci-red-history-chronology
 
 ci-red-history-observe:  ## NETWORK, read-only (D198): read every run of the workflow GitHub lists, page by page until its count is met, and add to docs/CI-RED-HISTORY.json every finished run that did not conclude success on a commit of this history, whichever branch it was pushed to; append what was read (when, at which commit, how many, which were unfinished) and rewrite the page. Writes nothing when the listing was not read to its end. Commits nothing: commit the two files alone, BEFORE the push that is meant to be closed, so the closed head carries its predecessors' red runs.
 	python3 scripts/ci_red_history.py --observe
 
 ci-red-history-plan:  ## Offline: how far the ledger can be known to reach at HEAD (the nearest observation and the commits after it), and the commands to run next, in order.
 	python3 scripts/ci_red_history.py --plan
+
+ci-red-history-chronology:  ## Offline, writes nothing (D211): the runs the ledger holds for BRANCH, oldest first: each with its attempt and any other attempt beside it, the commit it ran on, whether the head before it is an ancestor and how many commits lie between, and what the observations list of the branch since their predecessors, `success` and not. Says NO GREEN RUN when no observation lists a green run of the branch. The ledger holds when a run was created and not when it ended.
+	python3 scripts/ci_red_history.py --chronology "$(BRANCH)"
 
 ci-red-history:  ## Offline: copy every finished run of docs/CI-RUNS.json that did not conclude success into the ledger docs/CI-RED-HISTORY.json, where a later retake of the run record cannot drop it, and rewrite docs/CI-RED-HISTORY.md. Adds, never changes or removes. Run by an integration before `make privacy-record-absence`, on a run record retaken (`make ci-runs-all`) after every pushed head's run has finished: the ledger is not a file a close writes, so after `make ci-record-close` it cannot change (`make check-close-chain`, docs/CLOSE-CHAIN.md).
 	python3 scripts/ci_red_history.py --update

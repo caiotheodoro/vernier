@@ -17,6 +17,7 @@ not one.
     python3 scripts/ci_red_history.py --reproduce COMMIT       # rerun a listed commit's gate in scratch worktrees, write what it did
     python3 scripts/ci_red_history.py --observe                # NETWORK, read-only: read every run GitHub lists, add the red ones on this history
     python3 scripts/ci_red_history.py --plan                   # offline: how far the ledger can be known to reach, and what to run next
+    python3 scripts/ci_red_history.py --chronology BRANCH      # offline, writes nothing: a branch's held runs in the order they were created
 
 `docs/CI-RED-HISTORY.json` is the ledger, in three lists.
 
@@ -70,6 +71,18 @@ red run. When a pushed head is green, `make ci-record-close` retakes the run rec
 it; it refuses when its retake lists a red run this ledger lacks, because the remedy (a ledger
 commit) would make the tree differ from the one GitHub passed. Then `--check --strict` passes,
 offline, and says which commits it cannot speak for.
+
+A branch's runs in order (`--chronology`, D211). The page lists a branch's runs newest first and
+says nothing of how its pushed heads stand to one another. `--chronology BRANCH` reads the ledger
+and the history and writes nothing: the branch's held runs oldest first, each with its attempt
+and any other attempt written beside it, the commit it ran on and that commit's committer date,
+whether the head before it is an ancestor and how many commits lie between the two, and how long
+after the previous head's run was created the commit was made. It then counts what the
+observations' lists of runs since their predecessors hold for the branch, `success` and not, and
+says `NO GREEN RUN` when none of them lists a `success` run of it and no held run has a green
+attempt written beside it. The ledger holds when a run was
+created and not when it ended, so the order of pushes is what it can give and whether a push
+waited for the run before it is not; a committer date is what the commit says of itself.
 
 `docs/CI-RED-HISTORY.md` is the rendering of the ledger and of nothing else.
 
@@ -1042,6 +1055,129 @@ def check(root: Path, *, strict: bool = False) -> tuple[list[str], list[str]]:
     return errors, notes
 
 
+def _when(text: Any) -> datetime | None:
+    try:
+        return datetime.fromisoformat(str(text).replace("Z", "+00:00")).astimezone(UTC)
+    except ValueError:
+        return None
+
+
+def chronology(root: Path, ledger: dict[str, Any], branch: str, rev: str = "HEAD") -> dict[str, Any]:
+    """The runs the ledger holds for `branch`, oldest first, each against the head before it, and
+    what the observations' lists of runs since their predecessors say of the branch. Offline;
+    reads the ledger given and the history, writes nothing. Every held run is one that did not
+    conclude `success` under the attempt it is entered under: a green run is seen here only where
+    an observation listed it among the runs on the commits after its predecessor's."""
+    why_not = history_available(root)
+    if why_not:
+        raise LedgerError(f"a chronology places runs on commits, and {why_not}")
+    held = sorted((r for r in ledger["red_runs"] if r["branch"] == branch), key=lambda r: (str(r["created_at"]), int(r["run_id"])))
+    if not held:
+        raise LedgerError(f"{LEDGER} holds no run of `{branch}`. Absence from the ledger is not evidence that a branch was green")
+    rows: list[dict[str, Any]] = []
+    for run in held:
+        sha = str(run["head_sha"])
+        shown = _git(root, "show", "-s", "--format=%cI%x00%s", sha)
+        known = shown.returncode == 0
+        date, _, subject = shown.stdout.strip().partition("\x00") if known else ("", "", "")
+        committed = _when(date)
+        row: dict[str, Any] = {
+            "run_id": int(run["run_id"]),
+            "attempt": run.get("attempt"),
+            "conclusion": run.get("conclusion"),
+            "other_attempts": [{"attempt": o["attempt"], "conclusion": o["conclusion"]} for o in run.get("other_attempts", [])],
+            "created_at": run.get("created_at"),
+            "head_sha": sha,
+            "commit_in_this_clone": known,
+            "committed_at": committed.strftime("%Y-%m-%dT%H:%M:%SZ") if committed else None,
+            "subject": subject,
+            "jobs": _jobs_cell(run).replace("<br>", "; "),
+            "in_the_history_of_the_commit_read": known and _git(root, "merge-base", "--is-ancestor", sha, rev).returncode == 0,
+            "previous": None,
+        }
+        if rows:
+            before = rows[-1]
+            both = known and before["commit_in_this_clone"]
+            created_before = _when(before["created_at"])
+            row["previous"] = {
+                "run_id": before["run_id"],
+                "head_sha": before["head_sha"],
+                "same_commit": before["head_sha"] == sha,
+                "is_ancestor": both and _git(root, "merge-base", "--is-ancestor", before["head_sha"], sha).returncode == 0,
+                "commits_between": int(_git(root, "rev-list", "--count", f"{before['head_sha']}..{sha}").stdout.strip() or 0) if both else None,
+                "seconds_from_its_run_created_to_this_commit": int((committed - created_before).total_seconds()) if committed and created_before else None,
+            }
+        rows.append(row)
+    listed: list[dict[str, Any]] = []
+    for seen in ledger.get(OBSERVATIONS, []):
+        runs = [r for r in (seen.get("runs_since_previous_observation") or {}).get("runs", []) if r.get("branch") == branch]
+        if runs:
+            listed.append(
+                {
+                    "observed_at": seen["observed_at"],
+                    "taken_at_commit": seen["taken_at_commit"],
+                    "asked_earlier_attempts": LATER_ATTEMPTS in seen,
+                    "success": sorted(int(r["run_id"]) for r in runs if r.get("state") == "success"),
+                    "not_success": sorted(int(r["run_id"]) for r in runs if r.get("state") != "success"),
+                }
+            )
+    out_of_order = [
+        row["run_id"] for row in rows if row["previous"] and not row["previous"]["same_commit"] and row["previous"]["is_ancestor"] is not True
+    ]
+    return {
+        "branch": branch,
+        "runs": rows,
+        "listed_since_a_previous_observation": listed,
+        "green_runs_listed": sorted(run for seen in listed for run in seen["success"]),
+        "green_on_another_attempt": [row["run_id"] for row in rows if any(o["conclusion"] == "success" for o in row["other_attempts"])],
+        "runs_whose_head_does_not_descend_from_the_head_before": out_of_order,
+    }
+
+
+def chronology_text(found: dict[str, Any]) -> str:
+    branch, rows = found["branch"], found["runs"]
+    lines = [
+        f"ci-red-history: `{branch}`: {len(rows)} run(s) held, oldest first by the time GitHub created them. Each finished without `success`",
+        "  under the attempt it is entered under; a run that was green on its only attempt is not held.",
+    ]
+    for number, row in enumerate(rows, start=1):
+        others = "".join(f"; attempt {o['attempt']} `{o['conclusion']}`" for o in row["other_attempts"])
+        lines.append(f"  {number}. run {row['run_id']}, attempt {row['attempt']} `{row['conclusion']}`{others}, created {row['created_at']}")
+        if not row["commit_in_this_clone"]:
+            lines.append(f"     on {row['head_sha'][:12]}, which this clone does not hold")
+        else:
+            where = "" if row["in_the_history_of_the_commit_read"] else "; NOT in the history of the commit read"
+            lines.append(f"     on {row['head_sha'][:12]}, committed {row['committed_at']} (\"{row['subject'][:60]}\"){where}")
+        lines.append(f"     {row['jobs']}")
+        before = row["previous"]
+        if before is None:
+            lines.append("     the oldest run of the branch the ledger holds")
+        elif before["same_commit"]:
+            lines.append(f"     the same commit as run {before['run_id']}: a second run of one head")
+        elif before["is_ancestor"]:
+            waited = before["seconds_from_its_run_created_to_this_commit"]
+            said = "" if waited is None else f"; committed {waited} s after run {before['run_id']} was created" if waited >= 0 else f"; committed {-waited} s BEFORE run {before['run_id']} was created"
+            lines.append(f"     {before['commits_between']} commit(s) after {before['head_sha'][:12]}, which is its ancestor{said}")
+        else:
+            lines.append(f"     NOT A DESCENDANT of {before['head_sha'][:12]}, the head of run {before['run_id']}: the branch was moved, or the two were created out of order")
+    for seen in found["listed_since_a_previous_observation"]:
+        asked = "asked how earlier attempts ended" if seen["asked_earlier_attempts"] else "read latest attempts only"
+        lines.append(
+            f"  the observation of {seen['observed_at']} at {str(seen['taken_at_commit'])[:12]} ({asked}) lists, on the commits after its predecessor's, "
+            f"{len(seen['success'])} `success` run(s) of the branch and {len(seen['not_success'])} other(s)"
+        )
+    if found["green_on_another_attempt"]:
+        again = ", ".join(str(r) for r in found["green_on_another_attempt"])
+        lines.append(f"  GREEN ON ANOTHER ATTEMPT: {again}. The run was run again; the attempt it is entered under stays as it ended")
+    if found["green_runs_listed"]:
+        lines.append(f"  GREEN RUN LISTED: {', '.join(str(r) for r in found['green_runs_listed'])}. A green run does not make the runs above green")
+    elif not found["green_on_another_attempt"]:
+        lines.append("  NO GREEN RUN: no observation lists a `success` run of this branch among the runs after its predecessor's. A run on an older")
+        lines.append("  commit, or one created or run again after the newest observation, is not something this can speak for.")
+    lines.append("  The ledger holds when a run was created, not when it ended: whether a push waited for the run before it is not known here.")
+    return "\n".join(lines)
+
+
 def plan(root: Path) -> str:
     """Offline: where the ledger stands at HEAD and the next command, in the order that keeps a
     closed head closed."""
@@ -1071,6 +1207,7 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument("--reproduce", metavar="COMMIT", help="rerun a listed gate-red commit's gate at the commit and at its fix, in scratch worktrees")
     mode.add_argument("--observe", action="store_true", help="NETWORK, read-only: read every run GitHub lists and add the red ones on this history to the ledger")
     mode.add_argument("--plan", action="store_true", help="offline: how far the ledger can be known to reach at HEAD, and what to run next")
+    mode.add_argument("--chronology", metavar="BRANCH", help="offline, writes nothing: the runs the ledger holds for BRANCH, oldest first, each against the head before it")
     parser.add_argument("--strict", action="store_true", help=f"with --check: fail when {SNAPSHOT} lists a red run the ledger lacks, or the ledger cannot be said to reach this commit")
     parser.add_argument("--root", type=Path, default=_ROOT, help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
@@ -1101,6 +1238,9 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.plan:
             print(plan(root))
+            return 0
+        if args.chronology:
+            print(chronology_text(chronology(root, load(root), args.chronology)))
             return 0
         ledger = load(root) if (root / LEDGER).is_file() else empty_ledger()
         if args.update:
