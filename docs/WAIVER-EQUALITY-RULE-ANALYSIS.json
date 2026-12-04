@@ -1,0 +1,2779 @@
+{
+ "schema": "vernier.waiver_equality_rule_analysis/1",
+ "decided": "no",
+ "rule_in_this_checkout": {
+  "name": "equality-four",
+  "named_gates": [
+   "check-hf-publish",
+   "check-release-metadata",
+   "test"
+  ],
+  "named_test_files": [
+   "tests/test_check_release_metadata.py",
+   "tests/test_hf_dry_run.py",
+   "tests/test_hf_publish.py",
+   "tests/test_snapshot_freshness.py"
+  ],
+  "fourth": "tests/test_hf_dry_run.py"
+ },
+ "evidence": [
+  {
+   "file": "docs/observations/waiver-rehearsal/followup-record-history.json",
+   "sha256": "61d35edab64f8f5dbfbc21c378076ede70a1d5f5d89d397f44d4430f9a7b2ec0",
+   "origin": "written by scripts/waiver_rule_decision.py harvest from git history (D187's package)"
+  },
+  {
+   "file": "docs/observations/waiver-rehearsal/w12-committed-record-6124d48.json",
+   "sha256": "24beb4f458613af0b46db4a723ccd1f93b7a61dc88f9d0cd009cba5de9dcee5d",
+   "origin": "byte for byte `git show 0f6c895:docs/HISTORY-WAIVER-FOLLOWUP.json`: the record the twelfth close committed, which is still the committed record"
+  },
+  {
+   "file": "docs/observations/waiver-rehearsal/w13-not-held-run-34be031.json",
+   "sha256": "1882ebdfe2cd4a6d99ad87156830fbfe8f8b53ee28c755f467ef781e14c0b961",
+   "origin": "byte for byte the record the thirteenth integration's first rehearsal wrote and did not commit (its report's failed-rehearsal-1)"
+  },
+  {
+   "file": "docs/observations/waiver-rehearsal/w13-not-held-run-8169b5e.json",
+   "sha256": "70c32d1c07f4d5004a7aa40a0d0d1a20807a15c683e7ef7ef861e25ea56341ce",
+   "origin": "byte for byte the record the thirteenth integration's second rehearsal wrote and did not commit (its report's failed-rehearsal-2)"
+  },
+  {
+   "file": "docs/observations/waiver-rehearsal/d178-full-run.json",
+   "sha256": "85c769cfa73b4d9214aa0446a61dd0df081e3ef526f6b5a00a4f0e48c423ab26",
+   "origin": "byte for byte from the unmerged tenth-wave branch (see docs/WAIVER-RULE-DECISION.md)"
+  },
+  {
+   "file": "docs/observations/waiver-rehearsal/fourth-file-probes.json",
+   "sha256": "784ac845f32478ebd7ff5196150f93b34bef897e93a3407ed7f42d9ebe6d2bdc",
+   "origin": "written by scripts/waiver_fourth_file_probe.py collect from this lane's probes"
+  }
+ ],
+ "counts": {
+  "full_rehearsals_on_file": 12,
+  "run_with_four_names": 9,
+  "of_those_the_fourth_failed": 7,
+  "of_those_the_fourth_passed": 2,
+  "probes": 10,
+  "probes_of_a_commit_as_it_is": 7,
+  "probes_of_a_constructed_tree": 3,
+  "runs_with_a_probe_of_their_commit": 6
+ },
+ "probes": [
+  {
+   "id": "w13-rehearsed-8169b5e",
+   "kind": "observed",
+   "commit": "8169b5ef04c10fae977a6391ede8f608c18e6c35",
+   "overlays": [],
+   "removal_applied": "yes",
+   "entry_appended": [
+    "D211"
+   ],
+   "as_committed": {
+    "files_failed": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_failed": [
+     "tests/test_check_release_metadata.py::test_repository_passes",
+     "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+     "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+     "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+    ],
+    "fourth_tests_failed": [],
+    "pytest": [
+     "4 failed, 104 passed, 2 skipped"
+    ],
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "yes",
+    "derived_half_differs_in": []
+   },
+   "after_the_removal": {
+    "files_failed": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_failed": [
+     "tests/test_check_release_metadata.py::test_repository_passes",
+     "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+     "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+     "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+    ],
+    "fourth_tests_failed": [],
+    "pytest": [
+     "4 failed, 104 passed, 2 skipped"
+    ],
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "yes",
+    "derived_half_differs_in": []
+   },
+   "fourth_file_is_since_3f5878d": "yes"
+  },
+  {
+   "id": "head-0cff556",
+   "kind": "observed",
+   "commit": "0cff5563cca694067f1d862a04274ed3f213bc92",
+   "overlays": [],
+   "removal_applied": "yes",
+   "entry_appended": [
+    "D211"
+   ],
+   "as_committed": {
+    "files_failed": [],
+    "tests_failed": [],
+    "fourth_tests_failed": [],
+    "pytest": [
+     "108 passed, 2 skipped"
+    ],
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "yes",
+    "derived_half_differs_in": []
+   },
+   "after_the_removal": {
+    "files_failed": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_failed": [
+     "tests/test_check_release_metadata.py::test_repository_passes",
+     "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+     "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+     "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+    ],
+    "fourth_tests_failed": [],
+    "pytest": [
+     "4 failed, 104 passed, 2 skipped"
+    ],
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "yes",
+    "derived_half_differs_in": []
+   },
+   "fourth_file_is_since_3f5878d": "yes"
+  },
+  {
+   "id": "w12-rehearsed-6124d48",
+   "kind": "observed",
+   "commit": "6124d48684ec826437fba99b8dc2823d6466e3b6",
+   "overlays": [],
+   "removal_applied": "yes",
+   "entry_appended": [
+    "D202"
+   ],
+   "as_committed": {
+    "files_failed": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_failed": [
+     "tests/test_check_release_metadata.py::test_repository_passes",
+     "tests/test_hf_dry_run.py::test_the_committed_plans_derived_half_is_what_this_checkout_derives",
+     "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+     "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+     "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+    ],
+    "fourth_tests_failed": [
+     "tests/test_hf_dry_run.py::test_the_committed_plans_derived_half_is_what_this_checkout_derives"
+    ],
+    "pytest": [
+     "5 failed, 103 passed, 2 skipped"
+    ],
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "no",
+    "derived_half_differs_in": [
+     "targets.dataset.staged"
+    ]
+   },
+   "after_the_removal": {
+    "files_failed": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_failed": [
+     "tests/test_check_release_metadata.py::test_repository_passes",
+     "tests/test_hf_dry_run.py::test_the_committed_plans_derived_half_is_what_this_checkout_derives",
+     "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+     "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+     "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+    ],
+    "fourth_tests_failed": [
+     "tests/test_hf_dry_run.py::test_the_committed_plans_derived_half_is_what_this_checkout_derives"
+    ],
+    "pytest": [
+     "5 failed, 103 passed, 2 skipped"
+    ],
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "no",
+    "derived_half_differs_in": [
+     "targets.dataset.staged"
+    ]
+   },
+   "fourth_file_is_since_3f5878d": "yes"
+  },
+  {
+   "id": "w11-rehearsed-824d2fb",
+   "kind": "observed",
+   "commit": "824d2fb8bea916f04ed0e386d584e7cf9e5e2b1d",
+   "overlays": [],
+   "removal_applied": "yes",
+   "entry_appended": [
+    "D186"
+   ],
+   "as_committed": {
+    "files_failed": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_failed": [
+     "tests/test_check_release_metadata.py::test_repository_passes",
+     "tests/test_check_release_metadata.py::test_scratch_copy_passes",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `package_lock_sha256` is 0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `repo_card_digest` is sha256:0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.dataset.staged_configs` is not what this checkout derives]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.model.check_errors` is not what this checkout derives]",
+     "tests/test_hf_dry_run.py::test_the_committed_plans_derived_half_is_what_this_checkout_derives",
+     "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+     "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+     "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+    ],
+    "fourth_tests_failed": [
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `package_lock_sha256` is 0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `repo_card_digest` is sha256:0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.dataset.staged_configs` is not what this checkout derives]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.model.check_errors` is not what this checkout derives]",
+     "tests/test_hf_dry_run.py::test_the_committed_plans_derived_half_is_what_this_checkout_derives"
+    ],
+    "pytest": [
+     "10 failed, 98 passed, 2 skipped"
+    ],
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "no",
+    "derived_half_differs_in": [
+     "targets.dataset.staged"
+    ]
+   },
+   "after_the_removal": {
+    "files_failed": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_failed": [
+     "tests/test_check_release_metadata.py::test_repository_passes",
+     "tests/test_check_release_metadata.py::test_scratch_copy_passes",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `package_lock_sha256` is 0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `repo_card_digest` is sha256:0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.dataset.staged_configs` is not what this checkout derives]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.model.check_errors` is not what this checkout derives]",
+     "tests/test_hf_dry_run.py::test_the_committed_plans_derived_half_is_what_this_checkout_derives",
+     "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+     "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+     "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+    ],
+    "fourth_tests_failed": [
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `package_lock_sha256` is 0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `repo_card_digest` is sha256:0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.dataset.staged_configs` is not what this checkout derives]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.model.check_errors` is not what this checkout derives]",
+     "tests/test_hf_dry_run.py::test_the_committed_plans_derived_half_is_what_this_checkout_derives"
+    ],
+    "pytest": [
+     "10 failed, 98 passed, 2 skipped"
+    ],
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "no",
+    "derived_half_differs_in": [
+     "targets.dataset.staged"
+    ]
+   },
+   "fourth_file_is_since_3f5878d": "no"
+  },
+  {
+   "id": "w10-full-run-2a376e0",
+   "kind": "observed",
+   "commit": "2a376e065786759519fe8eb6299ec72699e31af2",
+   "overlays": [],
+   "removal_applied": "yes",
+   "entry_appended": [
+    "D179"
+   ],
+   "as_committed": {
+    "files_failed": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_failed": [
+     "tests/test_check_release_metadata.py::test_repository_passes",
+     "tests/test_check_release_metadata.py::test_scratch_copy_passes",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `package_lock_sha256` is 0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `repo_card_digest` is sha256:0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.dataset.staged_configs` is not what this checkout derives]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.model.check_errors` is not what this checkout derives]",
+     "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+     "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+     "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+    ],
+    "fourth_tests_failed": [
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `package_lock_sha256` is 0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `repo_card_digest` is sha256:0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.dataset.staged_configs` is not what this checkout derives]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.model.check_errors` is not what this checkout derives]"
+    ],
+    "pytest": [
+     "9 failed, 99 passed, 2 skipped"
+    ],
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "yes",
+    "derived_half_differs_in": []
+   },
+   "after_the_removal": {
+    "files_failed": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_failed": [
+     "tests/test_check_release_metadata.py::test_repository_passes",
+     "tests/test_check_release_metadata.py::test_scratch_copy_passes",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `package_lock_sha256` is 0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `repo_card_digest` is sha256:0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.dataset.staged_configs` is not what this checkout derives]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.model.check_errors` is not what this checkout derives]",
+     "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+     "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+     "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+    ],
+    "fourth_tests_failed": [
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `package_lock_sha256` is 0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `repo_card_digest` is sha256:0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.dataset.staged_configs` is not what this checkout derives]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.model.check_errors` is not what this checkout derives]"
+    ],
+    "pytest": [
+     "9 failed, 99 passed, 2 skipped"
+    ],
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "yes",
+    "derived_half_differs_in": []
+   },
+   "fourth_file_is_since_3f5878d": "no"
+  },
+  {
+   "id": "d149-first-four-af09baa",
+   "kind": "observed",
+   "commit": "af09baa4ce4344d408c0e4e19e9ed2c8c9e30e43",
+   "overlays": [],
+   "removal_applied": "yes",
+   "entry_appended": [
+    "D150"
+   ],
+   "as_committed": {
+    "files_failed": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_failed": [
+     "tests/test_check_release_metadata.py::test_repository_passes",
+     "tests/test_check_release_metadata.py::test_scratch_copy_passes",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `package_lock_sha256` is 0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `repo_card_digest` is sha256:0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.dataset.staged_configs` is not what this checkout derives]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.model.check_errors` is not what this checkout derives]",
+     "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+     "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+     "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+    ],
+    "fourth_tests_failed": [
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `package_lock_sha256` is 0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `repo_card_digest` is sha256:0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.dataset.staged_configs` is not what this checkout derives]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.model.check_errors` is not what this checkout derives]"
+    ],
+    "pytest": [
+     "9 failed, 99 passed, 2 skipped"
+    ],
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "yes",
+    "derived_half_differs_in": []
+   },
+   "after_the_removal": {
+    "files_failed": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_failed": [
+     "tests/test_check_release_metadata.py::test_repository_passes",
+     "tests/test_check_release_metadata.py::test_scratch_copy_passes",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `package_lock_sha256` is 0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `repo_card_digest` is sha256:0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.dataset.staged_configs` is not what this checkout derives]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.model.check_errors` is not what this checkout derives]",
+     "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+     "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+     "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+    ],
+    "fourth_tests_failed": [
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `package_lock_sha256` is 0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `repo_card_digest` is sha256:0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.dataset.staged_configs` is not what this checkout derives]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.model.check_errors` is not what this checkout derives]"
+    ],
+    "pytest": [
+     "9 failed, 99 passed, 2 skipped"
+    ],
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "yes",
+    "derived_half_differs_in": []
+   },
+   "fourth_file_is_since_3f5878d": "no"
+  },
+  {
+   "id": "w13-rehearsed-34be031",
+   "kind": "observed",
+   "commit": "34be0317b52a725a6fb6bccb084e731af8bd72d7",
+   "overlays": [],
+   "removal_applied": "yes",
+   "entry_appended": [
+    "D211"
+   ],
+   "as_committed": {
+    "files_failed": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_failed": [
+     "tests/test_check_release_metadata.py::test_repository_passes",
+     "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+     "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+     "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+    ],
+    "fourth_tests_failed": [],
+    "pytest": [
+     "4 failed, 104 passed, 2 skipped"
+    ],
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "yes",
+    "derived_half_differs_in": []
+   },
+   "after_the_removal": {
+    "files_failed": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_failed": [
+     "tests/test_check_release_metadata.py::test_repository_passes",
+     "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+     "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+     "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+    ],
+    "fourth_tests_failed": [],
+    "pytest": [
+     "4 failed, 104 passed, 2 skipped"
+    ],
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "yes",
+    "derived_half_differs_in": []
+   },
+   "fourth_file_is_since_3f5878d": "yes"
+  },
+  {
+   "id": "head-with-plan-of-6124d48",
+   "kind": "constructed",
+   "commit": "0cff5563cca694067f1d862a04274ed3f213bc92",
+   "overlays": [
+    {
+     "path": "docs/HF-PUBLISH-PLAN.json",
+     "from_commit": "6124d48684ec826437fba99b8dc2823d6466e3b6"
+    },
+    {
+     "path": "docs/HF-PUBLISH-PLAN.md",
+     "from_commit": "6124d48684ec826437fba99b8dc2823d6466e3b6"
+    }
+   ],
+   "removal_applied": "yes",
+   "entry_appended": [
+    "D211"
+   ],
+   "as_committed": {
+    "files_failed": [
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_failed": [
+     "tests/test_hf_dry_run.py::test_the_committed_plans_derived_half_is_what_this_checkout_derives",
+     "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+     "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+     "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+    ],
+    "fourth_tests_failed": [
+     "tests/test_hf_dry_run.py::test_the_committed_plans_derived_half_is_what_this_checkout_derives"
+    ],
+    "pytest": [
+     "4 failed, 104 passed, 2 skipped"
+    ],
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "no",
+    "derived_half_differs_in": [
+     "targets.dataset.staged"
+    ]
+   },
+   "after_the_removal": {
+    "files_failed": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_failed": [
+     "tests/test_check_release_metadata.py::test_repository_passes",
+     "tests/test_hf_dry_run.py::test_the_committed_plans_derived_half_is_what_this_checkout_derives",
+     "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+     "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+     "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+    ],
+    "fourth_tests_failed": [
+     "tests/test_hf_dry_run.py::test_the_committed_plans_derived_half_is_what_this_checkout_derives"
+    ],
+    "pytest": [
+     "5 failed, 103 passed, 2 skipped"
+    ],
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "no",
+    "derived_half_differs_in": [
+     "targets.dataset.staged"
+    ]
+   },
+   "fourth_file_is_since_3f5878d": "yes"
+  },
+  {
+   "id": "head-with-test-file-before-3f5878d",
+   "kind": "constructed",
+   "commit": "0cff5563cca694067f1d862a04274ed3f213bc92",
+   "overlays": [
+    {
+     "path": "tests/test_hf_dry_run.py",
+     "from_commit": "54368c14600a015fd3ebab67114d52965fc0c62e"
+    }
+   ],
+   "removal_applied": "yes",
+   "entry_appended": [
+    "D211"
+   ],
+   "as_committed": {
+    "files_failed": [],
+    "tests_failed": [],
+    "fourth_tests_failed": [],
+    "pytest": [
+     "108 passed, 2 skipped"
+    ],
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "yes",
+    "derived_half_differs_in": []
+   },
+   "after_the_removal": {
+    "files_failed": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_failed": [
+     "tests/test_check_release_metadata.py::test_repository_passes",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `package_lock_sha256` is 0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `repo_card_digest` is sha256:0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.dataset.staged_configs` is not what this checkout derives]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.model.check_errors` is not what this checkout derives]",
+     "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+     "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+     "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+    ],
+    "fourth_tests_failed": [
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `package_lock_sha256` is 0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `repo_card_digest` is sha256:0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.dataset.staged_configs` is not what this checkout derives]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.model.check_errors` is not what this checkout derives]"
+    ],
+    "pytest": [
+     "8 failed, 100 passed, 2 skipped"
+    ],
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "yes",
+    "derived_half_differs_in": []
+   },
+   "fourth_file_is_since_3f5878d": "no"
+  },
+  {
+   "id": "head-with-plan-of-617f0d5",
+   "kind": "constructed",
+   "commit": "0cff5563cca694067f1d862a04274ed3f213bc92",
+   "overlays": [
+    {
+     "path": "docs/HF-PUBLISH-PLAN.json",
+     "from_commit": "617f0d53954f47e08e66c3b22538c54e5fc51231"
+    },
+    {
+     "path": "docs/HF-PUBLISH-PLAN.md",
+     "from_commit": "617f0d53954f47e08e66c3b22538c54e5fc51231"
+    }
+   ],
+   "removal_applied": "yes",
+   "entry_appended": [
+    "D211"
+   ],
+   "as_committed": {
+    "files_failed": [
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_failed": [
+     "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+     "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+     "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+    ],
+    "fourth_tests_failed": [],
+    "pytest": [
+     "3 failed, 105 passed, 2 skipped"
+    ],
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "yes",
+    "derived_half_differs_in": []
+   },
+   "after_the_removal": {
+    "files_failed": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_failed": [
+     "tests/test_check_release_metadata.py::test_repository_passes",
+     "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+     "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+     "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+    ],
+    "fourth_tests_failed": [],
+    "pytest": [
+     "4 failed, 104 passed, 2 skipped"
+    ],
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "yes",
+    "derived_half_differs_in": []
+   },
+   "fourth_file_is_since_3f5878d": "yes"
+  }
+ ],
+ "chain": [
+  {
+   "statement": "On every probed commit that has the fourth file as it is since `3f5878d`, the tests of that file that fail on the tree the removal leaves are the tests that fail on the commit before the removal: the removal makes no test of the fourth file fail.",
+   "stands": "yes",
+   "read_from": [
+    "w13-rehearsed-8169b5e",
+    "head-0cff556",
+    "w12-rehearsed-6124d48",
+    "w13-rehearsed-34be031"
+   ],
+   "observed": {
+    "w13-rehearsed-8169b5e": {
+     "as_committed": [],
+     "after_the_removal": []
+    },
+    "head-0cff556": {
+     "as_committed": [],
+     "after_the_removal": []
+    },
+    "w12-rehearsed-6124d48": {
+     "as_committed": [
+      "tests/test_hf_dry_run.py::test_the_committed_plans_derived_half_is_what_this_checkout_derives"
+     ],
+     "after_the_removal": [
+      "tests/test_hf_dry_run.py::test_the_committed_plans_derived_half_is_what_this_checkout_derives"
+     ]
+    },
+    "w13-rehearsed-34be031": {
+     "as_committed": [],
+     "after_the_removal": []
+    }
+   }
+  },
+  {
+   "statement": "On every probed commit the removal leaves the plan's derived half as it found it: what differs from the checkout before differs after, and nothing else.",
+   "stands": "yes",
+   "read_from": [
+    "w13-rehearsed-8169b5e",
+    "head-0cff556",
+    "w12-rehearsed-6124d48",
+    "w11-rehearsed-824d2fb",
+    "w10-full-run-2a376e0",
+    "d149-first-four-af09baa",
+    "w13-rehearsed-34be031"
+   ],
+   "observed": {
+    "w13-rehearsed-8169b5e": {
+     "as_committed": [],
+     "after_the_removal": []
+    },
+    "head-0cff556": {
+     "as_committed": [],
+     "after_the_removal": []
+    },
+    "w12-rehearsed-6124d48": {
+     "as_committed": [
+      "targets.dataset.staged"
+     ],
+     "after_the_removal": [
+      "targets.dataset.staged"
+     ]
+    },
+    "w11-rehearsed-824d2fb": {
+     "as_committed": [
+      "targets.dataset.staged"
+     ],
+     "after_the_removal": [
+      "targets.dataset.staged"
+     ]
+    },
+    "w10-full-run-2a376e0": {
+     "as_committed": [],
+     "after_the_removal": []
+    },
+    "d149-first-four-af09baa": {
+     "as_committed": [],
+     "after_the_removal": []
+    },
+    "w13-rehearsed-34be031": {
+     "as_committed": [],
+     "after_the_removal": []
+    }
+   }
+  },
+  {
+   "statement": "On every probed commit that has the fourth file as it was before `3f5878d`, the file's failure cases (its parametrised test) fail on the tree the removal leaves: D149's sentence described the file as it then was.",
+   "stands": "yes",
+   "read_from": [
+    "w11-rehearsed-824d2fb",
+    "w10-full-run-2a376e0",
+    "d149-first-four-af09baa"
+   ],
+   "observed": {
+    "w11-rehearsed-824d2fb": {
+     "as_committed": [
+      "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `package_lock_sha256` is 0; this checkout gives ]",
+      "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `repo_card_digest` is sha256:0; this checkout gives ]",
+      "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.dataset.staged_configs` is not what this checkout derives]",
+      "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.model.check_errors` is not what this checkout derives]",
+      "tests/test_hf_dry_run.py::test_the_committed_plans_derived_half_is_what_this_checkout_derives"
+     ],
+     "after_the_removal": [
+      "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `package_lock_sha256` is 0; this checkout gives ]",
+      "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `repo_card_digest` is sha256:0; this checkout gives ]",
+      "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.dataset.staged_configs` is not what this checkout derives]",
+      "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.model.check_errors` is not what this checkout derives]",
+      "tests/test_hf_dry_run.py::test_the_committed_plans_derived_half_is_what_this_checkout_derives"
+     ]
+    },
+    "w10-full-run-2a376e0": {
+     "as_committed": [
+      "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `package_lock_sha256` is 0; this checkout gives ]",
+      "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `repo_card_digest` is sha256:0; this checkout gives ]",
+      "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.dataset.staged_configs` is not what this checkout derives]",
+      "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.model.check_errors` is not what this checkout derives]"
+     ],
+     "after_the_removal": [
+      "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `package_lock_sha256` is 0; this checkout gives ]",
+      "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `repo_card_digest` is sha256:0; this checkout gives ]",
+      "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.dataset.staged_configs` is not what this checkout derives]",
+      "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.model.check_errors` is not what this checkout derives]"
+     ]
+    },
+    "d149-first-four-af09baa": {
+     "as_committed": [
+      "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `package_lock_sha256` is 0; this checkout gives ]",
+      "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `repo_card_digest` is sha256:0; this checkout gives ]",
+      "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.dataset.staged_configs` is not what this checkout derives]",
+      "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.model.check_errors` is not what this checkout derives]"
+     ],
+     "after_the_removal": [
+      "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `package_lock_sha256` is 0; this checkout gives ]",
+      "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `repo_card_digest` is sha256:0; this checkout gives ]",
+      "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.dataset.staged_configs` is not what this checkout derives]",
+      "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.model.check_errors` is not what this checkout derives]"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "On every one of those commits the failure cases already failed on the commit, before the removal (a rehearsal runs mid-close, on a commit whose snapshots are already behind): before `3f5878d` too, a fourth failure in a rehearsal's record did not show that the removal made it.",
+   "stands": "yes",
+   "read_from": [
+    "w11-rehearsed-824d2fb",
+    "w10-full-run-2a376e0",
+    "d149-first-four-af09baa"
+   ],
+   "observed": {
+    "w11-rehearsed-824d2fb": {
+     "as_committed": [
+      "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `package_lock_sha256` is 0; this checkout gives ]",
+      "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `repo_card_digest` is sha256:0; this checkout gives ]",
+      "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.dataset.staged_configs` is not what this checkout derives]",
+      "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.model.check_errors` is not what this checkout derives]"
+     ],
+     "derived_half_differs_in": [
+      "targets.dataset.staged"
+     ]
+    },
+    "w10-full-run-2a376e0": {
+     "as_committed": [
+      "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `package_lock_sha256` is 0; this checkout gives ]",
+      "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `repo_card_digest` is sha256:0; this checkout gives ]",
+      "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.dataset.staged_configs` is not what this checkout derives]",
+      "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.model.check_errors` is not what this checkout derives]"
+     ],
+     "derived_half_differs_in": []
+    },
+    "d149-first-four-af09baa": {
+     "as_committed": [
+      "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `package_lock_sha256` is 0; this checkout gives ]",
+      "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `repo_card_digest` is sha256:0; this checkout gives ]",
+      "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.dataset.staged_configs` is not what this checkout derives]",
+      "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.model.check_errors` is not what this checkout derives]"
+     ],
+     "derived_half_differs_in": []
+    }
+   }
+  },
+  {
+   "statement": "Constructed: the integrated head with only the fourth file put back as it was before `3f5878d`. The file passes on that tree and after the removal fails in its failure cases and in nothing else, with the plan's derived half still the checkout's: that commit's change to the failure cases, which took the committed snapshots as a passing baseline, is what stopped the removal from failing the file.",
+   "stands": "yes",
+   "read_from": [
+    "head-with-test-file-before-3f5878d"
+   ],
+   "observed": {
+    "as_committed": [],
+    "after_the_removal": [
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `package_lock_sha256` is 0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `repo_card_digest` is sha256:0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.dataset.staged_configs` is not what this checkout derives]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.model.check_errors` is not what this checkout derives]"
+    ]
+   }
+  },
+  {
+   "statement": "On the commit the twelfth close rehearsed, the fourth file already failed before any removal, and the plan's derived half was not the checkout's: the fourth failure that rehearsal recorded was a retake that was due, not the removal's.",
+   "stands": "yes",
+   "read_from": [
+    "w12-rehearsed-6124d48"
+   ],
+   "observed": {
+    "as_committed": [
+     "tests/test_hf_dry_run.py::test_the_committed_plans_derived_half_is_what_this_checkout_derives"
+    ],
+    "after_the_removal": [
+     "tests/test_hf_dry_run.py::test_the_committed_plans_derived_half_is_what_this_checkout_derives"
+    ],
+    "derived_half_differs_in": [
+     "targets.dataset.staged"
+    ]
+   }
+  },
+  {
+   "statement": "Constructed: the integrated head with the publish plan of the commit the twelfth close rehearsed. The fourth file fails before the removal and after it, in the same tests: a plan behind the tree is enough for four files to fail, with or without a removal.",
+   "stands": "yes",
+   "read_from": [
+    "head-with-plan-of-6124d48"
+   ],
+   "observed": {
+    "as_committed": [
+     "tests/test_hf_dry_run.py::test_the_committed_plans_derived_half_is_what_this_checkout_derives"
+    ],
+    "after_the_removal": [
+     "tests/test_hf_dry_run.py::test_the_committed_plans_derived_half_is_what_this_checkout_derives"
+    ]
+   }
+  },
+  {
+   "statement": "On the commits the thirteenth integration rehearsed, on its head, and on its head with the twelfth close's final plan, the fourth file passes before the removal and after it, and the plan's derived half is the checkout's in both states: on this tree no rehearsal can end with four files failing.",
+   "stands": "yes",
+   "read_from": [
+    "w13-rehearsed-8169b5e",
+    "head-0cff556",
+    "w13-rehearsed-34be031",
+    "head-with-plan-of-617f0d5"
+   ],
+   "observed": {
+    "w13-rehearsed-8169b5e": {
+     "fourth_after": [],
+     "files_after": [
+      "tests/test_check_release_metadata.py",
+      "tests/test_hf_publish.py",
+      "tests/test_snapshot_freshness.py"
+     ]
+    },
+    "head-0cff556": {
+     "fourth_after": [],
+     "files_after": [
+      "tests/test_check_release_metadata.py",
+      "tests/test_hf_publish.py",
+      "tests/test_snapshot_freshness.py"
+     ]
+    },
+    "w13-rehearsed-34be031": {
+     "fourth_after": [],
+     "files_after": [
+      "tests/test_check_release_metadata.py",
+      "tests/test_hf_publish.py",
+      "tests/test_snapshot_freshness.py"
+     ]
+    },
+    "head-with-plan-of-617f0d5": {
+     "fourth_after": [],
+     "files_after": [
+      "tests/test_check_release_metadata.py",
+      "tests/test_hf_publish.py",
+      "tests/test_snapshot_freshness.py"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "On at least one probed commit the three other named files already fail before the removal, in the tests that fail after it: on such a commit the list of files that fail does not show that the removal is what made them fail.",
+   "stands": "yes",
+   "read_from": [
+    "w13-rehearsed-8169b5e",
+    "w12-rehearsed-6124d48",
+    "w11-rehearsed-824d2fb",
+    "w10-full-run-2a376e0",
+    "d149-first-four-af09baa",
+    "w13-rehearsed-34be031"
+   ],
+   "observed": {
+    "w13-rehearsed-8169b5e": {
+     "as_committed": [
+      "tests/test_check_release_metadata.py::test_repository_passes",
+      "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+      "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+      "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+     ],
+     "after_the_removal": [
+      "tests/test_check_release_metadata.py::test_repository_passes",
+      "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+      "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+      "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+     ]
+    },
+    "head-0cff556": {
+     "as_committed": [],
+     "after_the_removal": [
+      "tests/test_check_release_metadata.py::test_repository_passes",
+      "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+      "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+      "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+     ]
+    },
+    "w12-rehearsed-6124d48": {
+     "as_committed": [
+      "tests/test_check_release_metadata.py::test_repository_passes",
+      "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+      "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+      "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+     ],
+     "after_the_removal": [
+      "tests/test_check_release_metadata.py::test_repository_passes",
+      "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+      "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+      "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+     ]
+    },
+    "w11-rehearsed-824d2fb": {
+     "as_committed": [
+      "tests/test_check_release_metadata.py::test_repository_passes",
+      "tests/test_check_release_metadata.py::test_scratch_copy_passes",
+      "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+      "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+      "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+     ],
+     "after_the_removal": [
+      "tests/test_check_release_metadata.py::test_repository_passes",
+      "tests/test_check_release_metadata.py::test_scratch_copy_passes",
+      "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+      "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+      "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+     ]
+    },
+    "w10-full-run-2a376e0": {
+     "as_committed": [
+      "tests/test_check_release_metadata.py::test_repository_passes",
+      "tests/test_check_release_metadata.py::test_scratch_copy_passes",
+      "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+      "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+      "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+     ],
+     "after_the_removal": [
+      "tests/test_check_release_metadata.py::test_repository_passes",
+      "tests/test_check_release_metadata.py::test_scratch_copy_passes",
+      "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+      "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+      "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+     ]
+    },
+    "d149-first-four-af09baa": {
+     "as_committed": [
+      "tests/test_check_release_metadata.py::test_repository_passes",
+      "tests/test_check_release_metadata.py::test_scratch_copy_passes",
+      "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+      "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+      "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+     ],
+     "after_the_removal": [
+      "tests/test_check_release_metadata.py::test_repository_passes",
+      "tests/test_check_release_metadata.py::test_scratch_copy_passes",
+      "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+      "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+      "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+     ]
+    },
+    "w13-rehearsed-34be031": {
+     "as_committed": [
+      "tests/test_check_release_metadata.py::test_repository_passes",
+      "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+      "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+      "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+     ],
+     "after_the_removal": [
+      "tests/test_check_release_metadata.py::test_repository_passes",
+      "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+      "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+      "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+     ]
+    }
+   }
+  },
+  {
+   "statement": "On every probed commit on which none of the four files fails before the removal, exactly the three fail after it.",
+   "stands": "yes",
+   "read_from": [
+    "head-0cff556"
+   ],
+   "observed": {
+    "head-0cff556": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ]
+   }
+  },
+  {
+   "statement": "On every probed commit the three other named files fail on the tree the removal leaves.",
+   "stands": "yes",
+   "read_from": [
+    "w13-rehearsed-8169b5e",
+    "head-0cff556",
+    "w12-rehearsed-6124d48",
+    "w11-rehearsed-824d2fb",
+    "w10-full-run-2a376e0",
+    "d149-first-four-af09baa",
+    "w13-rehearsed-34be031"
+   ],
+   "observed": {
+    "w13-rehearsed-8169b5e": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "head-0cff556": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "w12-rehearsed-6124d48": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "w11-rehearsed-824d2fb": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "w10-full-run-2a376e0": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "d149-first-four-af09baa": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "w13-rehearsed-34be031": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ]
+   }
+  }
+ ],
+ "rules": {
+  "equality-four": {
+   "status": "D149; the rule this checkout carries",
+   "says": "the files that fail are exactly the four named",
+   "needs": []
+  },
+  "equality-three": {
+   "status": "the rule before D149 (three names), read with today's names",
+   "says": "the files that fail are exactly the three that hold the dated snapshots' hash of the Space's statistics",
+   "needs": []
+  },
+  "three-required-fourth-free": {
+   "status": "candidate; written here, on no branch",
+   "says": "the three fail, the fourth may fail or pass, nothing else fails",
+   "needs": []
+  },
+  "subset-of-four": {
+   "status": "candidate; written here, on no branch",
+   "says": "nothing outside the four fails; no file is required to fail",
+   "needs": []
+  },
+  "equality-with-baseline": {
+   "status": "candidate; written here, on no branch",
+   "says": "the three fail, and the fourth fails exactly when it already failed on the commit before the removal",
+   "needs": [
+    "the four named files run on the commit as committed, before the removal (one more pytest run of four files)"
+   ]
+  },
+  "equality-with-baseline-by-test": {
+   "status": "candidate; written here, on no branch",
+   "says": "as equality-with-baseline, read test by test: every test that failed on the commit still fails, and every test the removal made fail is in one of the three",
+   "needs": [
+    "the four named files run on the commit as committed",
+    "the failing tests of the four files in both states, by full name (the record keeps file names only)"
+   ]
+  },
+  "clean-baseline-then-three": {
+   "status": "candidate; written here, on no branch",
+   "says": "none of the four fails on the commit before the removal, and exactly the three fail after it: every failure counted is one the removal made",
+   "needs": [
+    "the four named files run on the commit as committed",
+    "a close order in which the publish plan and the availability snapshot are taken before the rehearsal, not after it"
+   ]
+  },
+  "equality-with-derived-half": {
+   "status": "candidate; written here, on no branch",
+   "says": "the three fail, and the fourth fails exactly when the committed plan's derived half is not what the tree the removal leaves derives, asked of scripts/hf_publish.py directly",
+   "needs": [
+    "the dataset and the model staged once more on the tree the removal leaves, outside pytest"
+   ]
+  },
+  "floor-four-and-counterfactual": {
+   "status": "the unmerged rule of the ninth and tenth waves (docs/WAIVER-RULE-DECISION.md)",
+   "says": "the four must fail, and whatever failed must pass once the snapshots' record of the stale file is restated",
+   "needs": [
+    "the counterfactual: the failed files run twice more and the failed gates once more"
+   ]
+  },
+  "floor-three-and-counterfactual": {
+   "status": "candidate; the unmerged rule with its floor lowered to the three",
+   "says": "the three must fail, and whatever failed must pass once the snapshots' record of the stale file is restated",
+   "needs": [
+    "the counterfactual: the failed files run twice more and the failed gates once more"
+   ]
+  }
+ },
+ "runs": [
+  {
+   "id": "committed-record-8cb3747",
+   "what": "a full rehearsal whose record was committed as docs/HISTORY-WAIVER-FOLLOWUP.json",
+   "source": "docs/observations/waiver-rehearsal/followup-record-history.json (record commit f5004ad)",
+   "rehearsed_commit": "8cb3747d5ea48075c8a8485393bd719c02620b5a",
+   "said_then": "holds",
+   "named_then": 3,
+   "pytest": [
+    "5 failed, 1484 passed, 8 skipped"
+   ],
+   "targets_failed": [
+    "check-hf-publish",
+    "check-release-metadata",
+    "test"
+   ],
+   "test_files_failed": [
+    "tests/test_check_release_metadata.py",
+    "tests/test_hf_publish.py",
+    "tests/test_snapshot_freshness.py"
+   ],
+   "fourth_failed": "no",
+   "not_named_and_failed": [],
+   "probed": "no",
+   "readings": {
+    "equality-four": "does not hold",
+    "equality-three": "holds",
+    "three-required-fourth-free": "holds",
+    "subset-of-four": "holds",
+    "equality-with-baseline": "not decidable",
+    "equality-with-baseline-by-test": "not decidable",
+    "clean-baseline-then-three": "not decidable",
+    "equality-with-derived-half": "not decidable",
+    "floor-four-and-counterfactual": "does not hold",
+    "floor-three-and-counterfactual": "not decidable"
+   },
+   "statements": {
+    "equality-four": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_four": "no"
+    },
+    "equality-three": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_three": "yes"
+    },
+    "three-required-fourth-free": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "the_three_failed": "yes",
+     "nothing_outside_the_four_failed": "yes"
+    },
+    "subset-of-four": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "nothing_outside_the_four_failed": "yes"
+    },
+    "equality-with-baseline": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_three_and_what_already_failed_on_the_commit": "not observed"
+    },
+    "equality-with-baseline-by-test": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "the_three_failed": "yes",
+     "nothing_outside_the_four_failed": "yes",
+     "what_failed_on_the_commit_still_fails": "not observed",
+     "every_test_the_removal_made_fail_is_in_the_three": "not observed"
+    },
+    "clean-baseline-then-three": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "none_of_the_four_failed_on_the_commit": "not observed",
+     "files_equal_the_three": "yes"
+    },
+    "equality-with-derived-half": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_three_and_the_fourth_exactly_when_the_derived_half_is_stale": "not observed"
+    },
+    "floor-four-and-counterfactual": {
+     "every_snapshot_gate_failed": "yes",
+     "every_named_snapshot_test_file_failed": "no",
+     "every_failure_passes_once_the_snapshots_describe_the_tree": "not observed",
+     "no_tracked_file_written": "yes"
+    },
+    "floor-three-and-counterfactual": {
+     "every_snapshot_gate_failed": "yes",
+     "the_three_failed": "yes",
+     "every_failure_passes_once_the_snapshots_describe_the_tree": "not observed",
+     "no_tracked_file_written": "yes"
+    }
+   }
+  },
+  {
+   "id": "committed-record-dce33dc",
+   "what": "a full rehearsal whose record was committed as docs/HISTORY-WAIVER-FOLLOWUP.json",
+   "source": "docs/observations/waiver-rehearsal/followup-record-history.json (record commit 2983cad)",
+   "rehearsed_commit": "dce33dcbd4d0862905486c23cb8a02a7f3536496",
+   "said_then": "holds",
+   "named_then": 3,
+   "pytest": [
+    "5 failed, 1652 passed, 9 skipped"
+   ],
+   "targets_failed": [
+    "check-hf-publish",
+    "check-release-metadata",
+    "test"
+   ],
+   "test_files_failed": [
+    "tests/test_check_release_metadata.py",
+    "tests/test_hf_publish.py",
+    "tests/test_snapshot_freshness.py"
+   ],
+   "fourth_failed": "no",
+   "not_named_and_failed": [],
+   "probed": "no",
+   "readings": {
+    "equality-four": "does not hold",
+    "equality-three": "holds",
+    "three-required-fourth-free": "holds",
+    "subset-of-four": "holds",
+    "equality-with-baseline": "not decidable",
+    "equality-with-baseline-by-test": "not decidable",
+    "clean-baseline-then-three": "not decidable",
+    "equality-with-derived-half": "not decidable",
+    "floor-four-and-counterfactual": "does not hold",
+    "floor-three-and-counterfactual": "not decidable"
+   },
+   "statements": {
+    "equality-four": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_four": "no"
+    },
+    "equality-three": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_three": "yes"
+    },
+    "three-required-fourth-free": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "the_three_failed": "yes",
+     "nothing_outside_the_four_failed": "yes"
+    },
+    "subset-of-four": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "nothing_outside_the_four_failed": "yes"
+    },
+    "equality-with-baseline": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_three_and_what_already_failed_on_the_commit": "not observed"
+    },
+    "equality-with-baseline-by-test": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "the_three_failed": "yes",
+     "nothing_outside_the_four_failed": "yes",
+     "what_failed_on_the_commit_still_fails": "not observed",
+     "every_test_the_removal_made_fail_is_in_the_three": "not observed"
+    },
+    "clean-baseline-then-three": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "none_of_the_four_failed_on_the_commit": "not observed",
+     "files_equal_the_three": "yes"
+    },
+    "equality-with-derived-half": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_three_and_the_fourth_exactly_when_the_derived_half_is_stale": "not observed"
+    },
+    "floor-four-and-counterfactual": {
+     "every_snapshot_gate_failed": "yes",
+     "every_named_snapshot_test_file_failed": "no",
+     "every_failure_passes_once_the_snapshots_describe_the_tree": "not observed",
+     "no_tracked_file_written": "yes"
+    },
+    "floor-three-and-counterfactual": {
+     "every_snapshot_gate_failed": "yes",
+     "the_three_failed": "yes",
+     "every_failure_passes_once_the_snapshots_describe_the_tree": "not observed",
+     "no_tracked_file_written": "yes"
+    }
+   }
+  },
+  {
+   "id": "committed-record-af09baa",
+   "what": "a full rehearsal whose record was committed as docs/HISTORY-WAIVER-FOLLOWUP.json",
+   "source": "docs/observations/waiver-rehearsal/followup-record-history.json (record commit 4c335ab)",
+   "rehearsed_commit": "af09baa4ce4344d408c0e4e19e9ed2c8c9e30e43",
+   "said_then": "holds",
+   "named_then": 4,
+   "pytest": [
+    "9 failed, 1811 passed, 11 skipped"
+   ],
+   "targets_failed": [
+    "check-hf-publish",
+    "check-release-metadata",
+    "test"
+   ],
+   "test_files_failed": [
+    "tests/test_check_release_metadata.py",
+    "tests/test_hf_dry_run.py",
+    "tests/test_hf_publish.py",
+    "tests/test_snapshot_freshness.py"
+   ],
+   "fourth_failed": "yes",
+   "not_named_and_failed": [],
+   "probed": "yes",
+   "readings": {
+    "equality-four": "holds",
+    "equality-three": "does not hold",
+    "three-required-fourth-free": "holds",
+    "subset-of-four": "holds",
+    "equality-with-baseline": "holds",
+    "equality-with-baseline-by-test": "holds",
+    "clean-baseline-then-three": "does not hold",
+    "equality-with-derived-half": "does not hold",
+    "floor-four-and-counterfactual": "not decidable",
+    "floor-three-and-counterfactual": "not decidable"
+   },
+   "statements": {
+    "equality-four": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_four": "yes"
+    },
+    "equality-three": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_three": "no"
+    },
+    "three-required-fourth-free": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "the_three_failed": "yes",
+     "nothing_outside_the_four_failed": "yes"
+    },
+    "subset-of-four": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "nothing_outside_the_four_failed": "yes"
+    },
+    "equality-with-baseline": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_three_and_what_already_failed_on_the_commit": "yes"
+    },
+    "equality-with-baseline-by-test": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "the_three_failed": "yes",
+     "nothing_outside_the_four_failed": "yes",
+     "what_failed_on_the_commit_still_fails": "yes",
+     "every_test_the_removal_made_fail_is_in_the_three": "yes",
+     "the_record_and_the_tests_name_the_same_files": "yes"
+    },
+    "clean-baseline-then-three": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "none_of_the_four_failed_on_the_commit": "no",
+     "files_equal_the_three": "no"
+    },
+    "equality-with-derived-half": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_three_and_the_fourth_exactly_when_the_derived_half_is_stale": "no"
+    },
+    "floor-four-and-counterfactual": {
+     "every_snapshot_gate_failed": "yes",
+     "every_named_snapshot_test_file_failed": "yes",
+     "every_failure_passes_once_the_snapshots_describe_the_tree": "not observed",
+     "no_tracked_file_written": "yes"
+    },
+    "floor-three-and-counterfactual": {
+     "every_snapshot_gate_failed": "yes",
+     "the_three_failed": "yes",
+     "every_failure_passes_once_the_snapshots_describe_the_tree": "not observed",
+     "no_tracked_file_written": "yes"
+    }
+   }
+  },
+  {
+   "id": "committed-record-15c0b50",
+   "what": "a full rehearsal whose record was committed as docs/HISTORY-WAIVER-FOLLOWUP.json",
+   "source": "docs/observations/waiver-rehearsal/followup-record-history.json (record commit c4d9dd7)",
+   "rehearsed_commit": "15c0b505a6412796a721755991908a94f0105c53",
+   "said_then": "holds",
+   "named_then": 4,
+   "pytest": [
+    "10 failed, 1889 passed, 12 skipped"
+   ],
+   "targets_failed": [
+    "check-hf-publish",
+    "check-release-metadata",
+    "test"
+   ],
+   "test_files_failed": [
+    "tests/test_check_release_metadata.py",
+    "tests/test_hf_dry_run.py",
+    "tests/test_hf_publish.py",
+    "tests/test_snapshot_freshness.py"
+   ],
+   "fourth_failed": "yes",
+   "not_named_and_failed": [],
+   "probed": "no",
+   "readings": {
+    "equality-four": "holds",
+    "equality-three": "does not hold",
+    "three-required-fourth-free": "holds",
+    "subset-of-four": "holds",
+    "equality-with-baseline": "not decidable",
+    "equality-with-baseline-by-test": "not decidable",
+    "clean-baseline-then-three": "does not hold",
+    "equality-with-derived-half": "not decidable",
+    "floor-four-and-counterfactual": "not decidable",
+    "floor-three-and-counterfactual": "not decidable"
+   },
+   "statements": {
+    "equality-four": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_four": "yes"
+    },
+    "equality-three": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_three": "no"
+    },
+    "three-required-fourth-free": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "the_three_failed": "yes",
+     "nothing_outside_the_four_failed": "yes"
+    },
+    "subset-of-four": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "nothing_outside_the_four_failed": "yes"
+    },
+    "equality-with-baseline": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_three_and_what_already_failed_on_the_commit": "not observed"
+    },
+    "equality-with-baseline-by-test": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "the_three_failed": "yes",
+     "nothing_outside_the_four_failed": "yes",
+     "what_failed_on_the_commit_still_fails": "not observed",
+     "every_test_the_removal_made_fail_is_in_the_three": "not observed"
+    },
+    "clean-baseline-then-three": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "none_of_the_four_failed_on_the_commit": "not observed",
+     "files_equal_the_three": "no"
+    },
+    "equality-with-derived-half": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_three_and_the_fourth_exactly_when_the_derived_half_is_stale": "not observed"
+    },
+    "floor-four-and-counterfactual": {
+     "every_snapshot_gate_failed": "yes",
+     "every_named_snapshot_test_file_failed": "yes",
+     "every_failure_passes_once_the_snapshots_describe_the_tree": "not observed",
+     "no_tracked_file_written": "yes"
+    },
+    "floor-three-and-counterfactual": {
+     "every_snapshot_gate_failed": "yes",
+     "the_three_failed": "yes",
+     "every_failure_passes_once_the_snapshots_describe_the_tree": "not observed",
+     "no_tracked_file_written": "yes"
+    }
+   }
+  },
+  {
+   "id": "committed-record-dbeb797",
+   "what": "a full rehearsal whose record was committed as docs/HISTORY-WAIVER-FOLLOWUP.json",
+   "source": "docs/observations/waiver-rehearsal/followup-record-history.json (record commit 0894b31)",
+   "rehearsed_commit": "dbeb7979babbca06f452d02d0136eefe4420d2e8",
+   "said_then": "holds",
+   "named_then": 4,
+   "pytest": [
+    "10 failed, 1954 passed, 12 skipped"
+   ],
+   "targets_failed": [
+    "check-hf-publish",
+    "check-release-metadata",
+    "test"
+   ],
+   "test_files_failed": [
+    "tests/test_check_release_metadata.py",
+    "tests/test_hf_dry_run.py",
+    "tests/test_hf_publish.py",
+    "tests/test_snapshot_freshness.py"
+   ],
+   "fourth_failed": "yes",
+   "not_named_and_failed": [],
+   "probed": "no",
+   "readings": {
+    "equality-four": "holds",
+    "equality-three": "does not hold",
+    "three-required-fourth-free": "holds",
+    "subset-of-four": "holds",
+    "equality-with-baseline": "not decidable",
+    "equality-with-baseline-by-test": "not decidable",
+    "clean-baseline-then-three": "does not hold",
+    "equality-with-derived-half": "not decidable",
+    "floor-four-and-counterfactual": "not decidable",
+    "floor-three-and-counterfactual": "not decidable"
+   },
+   "statements": {
+    "equality-four": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_four": "yes"
+    },
+    "equality-three": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_three": "no"
+    },
+    "three-required-fourth-free": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "the_three_failed": "yes",
+     "nothing_outside_the_four_failed": "yes"
+    },
+    "subset-of-four": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "nothing_outside_the_four_failed": "yes"
+    },
+    "equality-with-baseline": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_three_and_what_already_failed_on_the_commit": "not observed"
+    },
+    "equality-with-baseline-by-test": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "the_three_failed": "yes",
+     "nothing_outside_the_four_failed": "yes",
+     "what_failed_on_the_commit_still_fails": "not observed",
+     "every_test_the_removal_made_fail_is_in_the_three": "not observed"
+    },
+    "clean-baseline-then-three": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "none_of_the_four_failed_on_the_commit": "not observed",
+     "files_equal_the_three": "no"
+    },
+    "equality-with-derived-half": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_three_and_the_fourth_exactly_when_the_derived_half_is_stale": "not observed"
+    },
+    "floor-four-and-counterfactual": {
+     "every_snapshot_gate_failed": "yes",
+     "every_named_snapshot_test_file_failed": "yes",
+     "every_failure_passes_once_the_snapshots_describe_the_tree": "not observed",
+     "no_tracked_file_written": "yes"
+    },
+    "floor-three-and-counterfactual": {
+     "every_snapshot_gate_failed": "yes",
+     "the_three_failed": "yes",
+     "every_failure_passes_once_the_snapshots_describe_the_tree": "not observed",
+     "no_tracked_file_written": "yes"
+    }
+   }
+  },
+  {
+   "id": "committed-record-722025f",
+   "what": "a full rehearsal whose record was committed as docs/HISTORY-WAIVER-FOLLOWUP.json",
+   "source": "docs/observations/waiver-rehearsal/followup-record-history.json (record commit f1f9109)",
+   "rehearsed_commit": "722025ff6075674486ee836afb02409329ea0d49",
+   "said_then": "holds",
+   "named_then": 4,
+   "pytest": [
+    "10 failed, 2162 passed, 20 skipped"
+   ],
+   "targets_failed": [
+    "check-hf-publish",
+    "check-release-metadata",
+    "test"
+   ],
+   "test_files_failed": [
+    "tests/test_check_release_metadata.py",
+    "tests/test_hf_dry_run.py",
+    "tests/test_hf_publish.py",
+    "tests/test_snapshot_freshness.py"
+   ],
+   "fourth_failed": "yes",
+   "not_named_and_failed": [],
+   "probed": "no",
+   "readings": {
+    "equality-four": "holds",
+    "equality-three": "does not hold",
+    "three-required-fourth-free": "holds",
+    "subset-of-four": "holds",
+    "equality-with-baseline": "not decidable",
+    "equality-with-baseline-by-test": "not decidable",
+    "clean-baseline-then-three": "does not hold",
+    "equality-with-derived-half": "not decidable",
+    "floor-four-and-counterfactual": "not decidable",
+    "floor-three-and-counterfactual": "not decidable"
+   },
+   "statements": {
+    "equality-four": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_four": "yes"
+    },
+    "equality-three": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_three": "no"
+    },
+    "three-required-fourth-free": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "the_three_failed": "yes",
+     "nothing_outside_the_four_failed": "yes"
+    },
+    "subset-of-four": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "nothing_outside_the_four_failed": "yes"
+    },
+    "equality-with-baseline": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_three_and_what_already_failed_on_the_commit": "not observed"
+    },
+    "equality-with-baseline-by-test": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "the_three_failed": "yes",
+     "nothing_outside_the_four_failed": "yes",
+     "what_failed_on_the_commit_still_fails": "not observed",
+     "every_test_the_removal_made_fail_is_in_the_three": "not observed"
+    },
+    "clean-baseline-then-three": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "none_of_the_four_failed_on_the_commit": "not observed",
+     "files_equal_the_three": "no"
+    },
+    "equality-with-derived-half": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_three_and_the_fourth_exactly_when_the_derived_half_is_stale": "not observed"
+    },
+    "floor-four-and-counterfactual": {
+     "every_snapshot_gate_failed": "yes",
+     "every_named_snapshot_test_file_failed": "yes",
+     "every_failure_passes_once_the_snapshots_describe_the_tree": "not observed",
+     "no_tracked_file_written": "yes"
+    },
+    "floor-three-and-counterfactual": {
+     "every_snapshot_gate_failed": "yes",
+     "the_three_failed": "yes",
+     "every_failure_passes_once_the_snapshots_describe_the_tree": "not observed",
+     "no_tracked_file_written": "yes"
+    }
+   }
+  },
+  {
+   "id": "committed-record-995a911",
+   "what": "a full rehearsal whose record was committed as docs/HISTORY-WAIVER-FOLLOWUP.json",
+   "source": "docs/observations/waiver-rehearsal/followup-record-history.json (record commit 2d2a3a2)",
+   "rehearsed_commit": "995a911bfddb1f041d52928a333712b4f3a9a5fe",
+   "said_then": "holds",
+   "named_then": 4,
+   "pytest": [
+    "9 failed, 2387 passed, 20 skipped"
+   ],
+   "targets_failed": [
+    "check-hf-publish",
+    "check-release-metadata",
+    "test"
+   ],
+   "test_files_failed": [
+    "tests/test_check_release_metadata.py",
+    "tests/test_hf_dry_run.py",
+    "tests/test_hf_publish.py",
+    "tests/test_snapshot_freshness.py"
+   ],
+   "fourth_failed": "yes",
+   "not_named_and_failed": [],
+   "probed": "no",
+   "readings": {
+    "equality-four": "holds",
+    "equality-three": "does not hold",
+    "three-required-fourth-free": "holds",
+    "subset-of-four": "holds",
+    "equality-with-baseline": "not decidable",
+    "equality-with-baseline-by-test": "not decidable",
+    "clean-baseline-then-three": "does not hold",
+    "equality-with-derived-half": "not decidable",
+    "floor-four-and-counterfactual": "not decidable",
+    "floor-three-and-counterfactual": "not decidable"
+   },
+   "statements": {
+    "equality-four": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_four": "yes"
+    },
+    "equality-three": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_three": "no"
+    },
+    "three-required-fourth-free": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "the_three_failed": "yes",
+     "nothing_outside_the_four_failed": "yes"
+    },
+    "subset-of-four": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "nothing_outside_the_four_failed": "yes"
+    },
+    "equality-with-baseline": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_three_and_what_already_failed_on_the_commit": "not observed"
+    },
+    "equality-with-baseline-by-test": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "the_three_failed": "yes",
+     "nothing_outside_the_four_failed": "yes",
+     "what_failed_on_the_commit_still_fails": "not observed",
+     "every_test_the_removal_made_fail_is_in_the_three": "not observed"
+    },
+    "clean-baseline-then-three": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "none_of_the_four_failed_on_the_commit": "not observed",
+     "files_equal_the_three": "no"
+    },
+    "equality-with-derived-half": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_three_and_the_fourth_exactly_when_the_derived_half_is_stale": "not observed"
+    },
+    "floor-four-and-counterfactual": {
+     "every_snapshot_gate_failed": "yes",
+     "every_named_snapshot_test_file_failed": "yes",
+     "every_failure_passes_once_the_snapshots_describe_the_tree": "not observed",
+     "no_tracked_file_written": "yes"
+    },
+    "floor-three-and-counterfactual": {
+     "every_snapshot_gate_failed": "yes",
+     "the_three_failed": "yes",
+     "every_failure_passes_once_the_snapshots_describe_the_tree": "not observed",
+     "no_tracked_file_written": "yes"
+    }
+   }
+  },
+  {
+   "id": "committed-record-824d2fb",
+   "what": "a full rehearsal whose record was committed as docs/HISTORY-WAIVER-FOLLOWUP.json",
+   "source": "docs/observations/waiver-rehearsal/followup-record-history.json (record commit a78e464)",
+   "rehearsed_commit": "824d2fb8bea916f04ed0e386d584e7cf9e5e2b1d",
+   "said_then": "holds",
+   "named_then": 4,
+   "pytest": [
+    "10 failed, 2533 passed, 20 skipped"
+   ],
+   "targets_failed": [
+    "check-hf-publish",
+    "check-release-metadata",
+    "test"
+   ],
+   "test_files_failed": [
+    "tests/test_check_release_metadata.py",
+    "tests/test_hf_dry_run.py",
+    "tests/test_hf_publish.py",
+    "tests/test_snapshot_freshness.py"
+   ],
+   "fourth_failed": "yes",
+   "not_named_and_failed": [],
+   "probed": "yes",
+   "readings": {
+    "equality-four": "holds",
+    "equality-three": "does not hold",
+    "three-required-fourth-free": "holds",
+    "subset-of-four": "holds",
+    "equality-with-baseline": "holds",
+    "equality-with-baseline-by-test": "holds",
+    "clean-baseline-then-three": "does not hold",
+    "equality-with-derived-half": "holds",
+    "floor-four-and-counterfactual": "not decidable",
+    "floor-three-and-counterfactual": "not decidable"
+   },
+   "statements": {
+    "equality-four": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_four": "yes"
+    },
+    "equality-three": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_three": "no"
+    },
+    "three-required-fourth-free": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "the_three_failed": "yes",
+     "nothing_outside_the_four_failed": "yes"
+    },
+    "subset-of-four": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "nothing_outside_the_four_failed": "yes"
+    },
+    "equality-with-baseline": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_three_and_what_already_failed_on_the_commit": "yes"
+    },
+    "equality-with-baseline-by-test": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "the_three_failed": "yes",
+     "nothing_outside_the_four_failed": "yes",
+     "what_failed_on_the_commit_still_fails": "yes",
+     "every_test_the_removal_made_fail_is_in_the_three": "yes",
+     "the_record_and_the_tests_name_the_same_files": "yes"
+    },
+    "clean-baseline-then-three": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "none_of_the_four_failed_on_the_commit": "no",
+     "files_equal_the_three": "no"
+    },
+    "equality-with-derived-half": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_three_and_the_fourth_exactly_when_the_derived_half_is_stale": "yes"
+    },
+    "floor-four-and-counterfactual": {
+     "every_snapshot_gate_failed": "yes",
+     "every_named_snapshot_test_file_failed": "yes",
+     "every_failure_passes_once_the_snapshots_describe_the_tree": "not observed",
+     "no_tracked_file_written": "yes"
+    },
+    "floor-three-and-counterfactual": {
+     "every_snapshot_gate_failed": "yes",
+     "the_three_failed": "yes",
+     "every_failure_passes_once_the_snapshots_describe_the_tree": "not observed",
+     "no_tracked_file_written": "yes"
+    }
+   }
+  },
+  {
+   "id": "full-run-2a376e0",
+   "what": "the one full rehearsal under the floor-and-counterfactual rule that ran to its end",
+   "source": "docs/observations/waiver-rehearsal/d178-full-run.json (removal_rehearsal)",
+   "rehearsed_commit": "2a376e065786759519fe8eb6299ec72699e31af2",
+   "said_then": "does not hold",
+   "named_then": null,
+   "pytest": [
+    "10 failed, 2432 passed, 24 skipped"
+   ],
+   "targets_failed": [
+    "check-ci-runs-status",
+    "check-hf-publish",
+    "check-release-metadata",
+    "test"
+   ],
+   "test_files_failed": [
+    "tests/test_check_release_metadata.py",
+    "tests/test_ci_runs_status.py",
+    "tests/test_hf_dry_run.py",
+    "tests/test_hf_publish.py",
+    "tests/test_snapshot_freshness.py"
+   ],
+   "fourth_failed": "yes",
+   "not_named_and_failed": [
+    "check-ci-runs-status",
+    "tests/test_ci_runs_status.py"
+   ],
+   "probed": "yes",
+   "readings": {
+    "equality-four": "does not hold",
+    "equality-three": "does not hold",
+    "three-required-fourth-free": "does not hold",
+    "subset-of-four": "does not hold",
+    "equality-with-baseline": "does not hold",
+    "equality-with-baseline-by-test": "does not hold",
+    "clean-baseline-then-three": "does not hold",
+    "equality-with-derived-half": "does not hold",
+    "floor-four-and-counterfactual": "does not hold",
+    "floor-three-and-counterfactual": "does not hold"
+   },
+   "statements": {
+    "equality-four": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "no",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_four": "no"
+    },
+    "equality-three": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "no",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_three": "no"
+    },
+    "three-required-fourth-free": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "no",
+     "no_tracked_file_written": "yes",
+     "the_three_failed": "yes",
+     "nothing_outside_the_four_failed": "no"
+    },
+    "subset-of-four": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "no",
+     "no_tracked_file_written": "yes",
+     "nothing_outside_the_four_failed": "no"
+    },
+    "equality-with-baseline": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "no",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_three_and_what_already_failed_on_the_commit": "no"
+    },
+    "equality-with-baseline-by-test": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "no",
+     "no_tracked_file_written": "yes",
+     "the_three_failed": "yes",
+     "nothing_outside_the_four_failed": "no",
+     "what_failed_on_the_commit_still_fails": "yes",
+     "every_test_the_removal_made_fail_is_in_the_three": "yes",
+     "the_record_and_the_tests_name_the_same_files": "no"
+    },
+    "clean-baseline-then-three": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "no",
+     "no_tracked_file_written": "yes",
+     "none_of_the_four_failed_on_the_commit": "no",
+     "files_equal_the_three": "no"
+    },
+    "equality-with-derived-half": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "no",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_three_and_the_fourth_exactly_when_the_derived_half_is_stale": "no"
+    },
+    "floor-four-and-counterfactual": {
+     "every_snapshot_gate_failed": "yes",
+     "every_named_snapshot_test_file_failed": "yes",
+     "every_failure_passes_once_the_snapshots_describe_the_tree": "no",
+     "no_tracked_file_written": "yes"
+    },
+    "floor-three-and-counterfactual": {
+     "every_snapshot_gate_failed": "yes",
+     "the_three_failed": "yes",
+     "every_failure_passes_once_the_snapshots_describe_the_tree": "no",
+     "no_tracked_file_written": "yes"
+    }
+   }
+  },
+  {
+   "id": "committed-record-6124d48",
+   "what": "the twelfth close's rehearsal; its record is the committed one",
+   "source": "docs/observations/waiver-rehearsal/w12-committed-record-6124d48.json",
+   "rehearsed_commit": "6124d48684ec826437fba99b8dc2823d6466e3b6",
+   "said_then": "holds",
+   "named_then": 4,
+   "pytest": [
+    "5 failed, 2839 passed, 25 skipped"
+   ],
+   "targets_failed": [
+    "check-hf-publish",
+    "check-release-metadata",
+    "test"
+   ],
+   "test_files_failed": [
+    "tests/test_check_release_metadata.py",
+    "tests/test_hf_dry_run.py",
+    "tests/test_hf_publish.py",
+    "tests/test_snapshot_freshness.py"
+   ],
+   "fourth_failed": "yes",
+   "not_named_and_failed": [],
+   "probed": "yes",
+   "readings": {
+    "equality-four": "holds",
+    "equality-three": "does not hold",
+    "three-required-fourth-free": "holds",
+    "subset-of-four": "holds",
+    "equality-with-baseline": "holds",
+    "equality-with-baseline-by-test": "holds",
+    "clean-baseline-then-three": "does not hold",
+    "equality-with-derived-half": "holds",
+    "floor-four-and-counterfactual": "not decidable",
+    "floor-three-and-counterfactual": "not decidable"
+   },
+   "statements": {
+    "equality-four": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_four": "yes"
+    },
+    "equality-three": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_three": "no"
+    },
+    "three-required-fourth-free": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "the_three_failed": "yes",
+     "nothing_outside_the_four_failed": "yes"
+    },
+    "subset-of-four": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "nothing_outside_the_four_failed": "yes"
+    },
+    "equality-with-baseline": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_three_and_what_already_failed_on_the_commit": "yes"
+    },
+    "equality-with-baseline-by-test": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "the_three_failed": "yes",
+     "nothing_outside_the_four_failed": "yes",
+     "what_failed_on_the_commit_still_fails": "yes",
+     "every_test_the_removal_made_fail_is_in_the_three": "yes",
+     "the_record_and_the_tests_name_the_same_files": "yes"
+    },
+    "clean-baseline-then-three": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "none_of_the_four_failed_on_the_commit": "no",
+     "files_equal_the_three": "no"
+    },
+    "equality-with-derived-half": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_three_and_the_fourth_exactly_when_the_derived_half_is_stale": "yes"
+    },
+    "floor-four-and-counterfactual": {
+     "every_snapshot_gate_failed": "yes",
+     "every_named_snapshot_test_file_failed": "yes",
+     "every_failure_passes_once_the_snapshots_describe_the_tree": "not observed",
+     "no_tracked_file_written": "yes"
+    },
+    "floor-three-and-counterfactual": {
+     "every_snapshot_gate_failed": "yes",
+     "the_three_failed": "yes",
+     "every_failure_passes_once_the_snapshots_describe_the_tree": "not observed",
+     "no_tracked_file_written": "yes"
+    }
+   }
+  },
+  {
+   "id": "not-held-run-34be031",
+   "what": "the thirteenth integration's first rehearsal; its record was not committed",
+   "source": "docs/observations/waiver-rehearsal/w13-not-held-run-34be031.json",
+   "rehearsed_commit": "34be0317b52a725a6fb6bccb084e731af8bd72d7",
+   "said_then": "does not hold",
+   "named_then": 4,
+   "pytest": [
+    "5 failed, 3092 passed, 25 skipped"
+   ],
+   "targets_failed": [
+    "check-ci-runs-status",
+    "check-hf-publish",
+    "check-release-metadata",
+    "test",
+    "typecheck"
+   ],
+   "test_files_failed": [
+    "tests/test_check_release_metadata.py",
+    "tests/test_ci_runs_status.py",
+    "tests/test_hf_publish.py",
+    "tests/test_snapshot_freshness.py"
+   ],
+   "fourth_failed": "no",
+   "not_named_and_failed": [
+    "check-ci-runs-status",
+    "tests/test_ci_runs_status.py",
+    "typecheck"
+   ],
+   "probed": "yes",
+   "readings": {
+    "equality-four": "does not hold",
+    "equality-three": "does not hold",
+    "three-required-fourth-free": "does not hold",
+    "subset-of-four": "does not hold",
+    "equality-with-baseline": "does not hold",
+    "equality-with-baseline-by-test": "does not hold",
+    "clean-baseline-then-three": "does not hold",
+    "equality-with-derived-half": "does not hold",
+    "floor-four-and-counterfactual": "does not hold",
+    "floor-three-and-counterfactual": "not decidable"
+   },
+   "statements": {
+    "equality-four": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "no",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_four": "no"
+    },
+    "equality-three": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "no",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_three": "no"
+    },
+    "three-required-fourth-free": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "no",
+     "no_tracked_file_written": "yes",
+     "the_three_failed": "yes",
+     "nothing_outside_the_four_failed": "no"
+    },
+    "subset-of-four": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "no",
+     "no_tracked_file_written": "yes",
+     "nothing_outside_the_four_failed": "no"
+    },
+    "equality-with-baseline": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "no",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_three_and_what_already_failed_on_the_commit": "no"
+    },
+    "equality-with-baseline-by-test": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "no",
+     "no_tracked_file_written": "yes",
+     "the_three_failed": "yes",
+     "nothing_outside_the_four_failed": "no",
+     "what_failed_on_the_commit_still_fails": "yes",
+     "every_test_the_removal_made_fail_is_in_the_three": "yes",
+     "the_record_and_the_tests_name_the_same_files": "no"
+    },
+    "clean-baseline-then-three": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "no",
+     "no_tracked_file_written": "yes",
+     "none_of_the_four_failed_on_the_commit": "no",
+     "files_equal_the_three": "no"
+    },
+    "equality-with-derived-half": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "no",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_three_and_the_fourth_exactly_when_the_derived_half_is_stale": "no"
+    },
+    "floor-four-and-counterfactual": {
+     "every_snapshot_gate_failed": "yes",
+     "every_named_snapshot_test_file_failed": "no",
+     "every_failure_passes_once_the_snapshots_describe_the_tree": "not observed",
+     "no_tracked_file_written": "yes"
+    },
+    "floor-three-and-counterfactual": {
+     "every_snapshot_gate_failed": "yes",
+     "the_three_failed": "yes",
+     "every_failure_passes_once_the_snapshots_describe_the_tree": "not observed",
+     "no_tracked_file_written": "yes"
+    }
+   }
+  },
+  {
+   "id": "not-held-run-8169b5e",
+   "what": "the thirteenth integration's second rehearsal; its record was not committed",
+   "source": "docs/observations/waiver-rehearsal/w13-not-held-run-8169b5e.json",
+   "rehearsed_commit": "8169b5ef04c10fae977a6391ede8f608c18e6c35",
+   "said_then": "does not hold",
+   "named_then": 4,
+   "pytest": [
+    "4 failed, 3093 passed, 25 skipped"
+   ],
+   "targets_failed": [
+    "check-hf-publish",
+    "check-release-metadata",
+    "test"
+   ],
+   "test_files_failed": [
+    "tests/test_check_release_metadata.py",
+    "tests/test_hf_publish.py",
+    "tests/test_snapshot_freshness.py"
+   ],
+   "fourth_failed": "no",
+   "not_named_and_failed": [],
+   "probed": "yes",
+   "readings": {
+    "equality-four": "does not hold",
+    "equality-three": "holds",
+    "three-required-fourth-free": "holds",
+    "subset-of-four": "holds",
+    "equality-with-baseline": "holds",
+    "equality-with-baseline-by-test": "holds",
+    "clean-baseline-then-three": "does not hold",
+    "equality-with-derived-half": "holds",
+    "floor-four-and-counterfactual": "does not hold",
+    "floor-three-and-counterfactual": "not decidable"
+   },
+   "statements": {
+    "equality-four": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_four": "no"
+    },
+    "equality-three": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_three": "yes"
+    },
+    "three-required-fourth-free": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "the_three_failed": "yes",
+     "nothing_outside_the_four_failed": "yes"
+    },
+    "subset-of-four": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "nothing_outside_the_four_failed": "yes"
+    },
+    "equality-with-baseline": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_three_and_what_already_failed_on_the_commit": "yes"
+    },
+    "equality-with-baseline-by-test": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "the_three_failed": "yes",
+     "nothing_outside_the_four_failed": "yes",
+     "what_failed_on_the_commit_still_fails": "yes",
+     "every_test_the_removal_made_fail_is_in_the_three": "yes",
+     "the_record_and_the_tests_name_the_same_files": "yes"
+    },
+    "clean-baseline-then-three": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "none_of_the_four_failed_on_the_commit": "no",
+     "files_equal_the_three": "yes"
+    },
+    "equality-with-derived-half": {
+     "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+     "no_tracked_file_written": "yes",
+     "files_equal_the_three_and_the_fourth_exactly_when_the_derived_half_is_stale": "yes"
+    },
+    "floor-four-and-counterfactual": {
+     "every_snapshot_gate_failed": "yes",
+     "every_named_snapshot_test_file_failed": "no",
+     "every_failure_passes_once_the_snapshots_describe_the_tree": "not observed",
+     "no_tracked_file_written": "yes"
+    },
+    "floor-three-and-counterfactual": {
+     "every_snapshot_gate_failed": "yes",
+     "the_three_failed": "yes",
+     "every_failure_passes_once_the_snapshots_describe_the_tree": "not observed",
+     "no_tracked_file_written": "yes"
+    }
+   }
+  }
+ ],
+ "controls": {
+  "edited_from": "not-held-run-8169b5e",
+  "cases": [
+   {
+    "id": "as-observed",
+    "label": null,
+    "why": "the run as it was; whether it ought to hold is the question, so it has no label",
+    "readings": {
+     "equality-four": "does not hold",
+     "equality-three": "holds",
+     "three-required-fourth-free": "holds",
+     "subset-of-four": "holds",
+     "equality-with-baseline": "holds",
+     "equality-with-baseline-by-test": "holds",
+     "clean-baseline-then-three": "does not hold",
+     "equality-with-derived-half": "holds",
+     "floor-four-and-counterfactual": "does not hold",
+     "floor-three-and-counterfactual": "not decidable"
+    }
+   },
+   {
+    "id": "the-commit-was-clean",
+    "label": "should hold",
+    "why": "none of the four files fails on the commit, the three fail after the removal and the fourth passes in both: what the probe of the integrated head found on the four files",
+    "readings": {
+     "equality-four": "does not hold",
+     "equality-three": "holds",
+     "three-required-fourth-free": "holds",
+     "subset-of-four": "holds",
+     "equality-with-baseline": "holds",
+     "equality-with-baseline-by-test": "holds",
+     "clean-baseline-then-three": "holds",
+     "equality-with-derived-half": "holds",
+     "floor-four-and-counterfactual": "does not hold",
+     "floor-three-and-counterfactual": "not decidable"
+    }
+   },
+   {
+    "id": "a-core-file-passes",
+    "label": "must refuse",
+    "why": "one of the three files passes: a gate that stopped looking at the snapshots",
+    "readings": {
+     "equality-four": "does not hold",
+     "equality-three": "does not hold",
+     "three-required-fourth-free": "does not hold",
+     "subset-of-four": "holds",
+     "equality-with-baseline": "does not hold",
+     "equality-with-baseline-by-test": "does not hold",
+     "clean-baseline-then-three": "does not hold",
+     "equality-with-derived-half": "does not hold",
+     "floor-four-and-counterfactual": "does not hold",
+     "floor-three-and-counterfactual": "does not hold"
+    }
+   },
+   {
+    "id": "a-snapshot-gate-passes",
+    "label": "must refuse",
+    "why": "one of the two snapshot gates passes",
+    "readings": {
+     "equality-four": "does not hold",
+     "equality-three": "does not hold",
+     "three-required-fourth-free": "does not hold",
+     "subset-of-four": "does not hold",
+     "equality-with-baseline": "does not hold",
+     "equality-with-baseline-by-test": "does not hold",
+     "clean-baseline-then-three": "does not hold",
+     "equality-with-derived-half": "does not hold",
+     "floor-four-and-counterfactual": "does not hold",
+     "floor-three-and-counterfactual": "does not hold"
+    }
+   },
+   {
+    "id": "nothing-fails",
+    "label": "must refuse",
+    "why": "no target and no file fails: the snapshots did not notice the removal",
+    "readings": {
+     "equality-four": "does not hold",
+     "equality-three": "does not hold",
+     "three-required-fourth-free": "does not hold",
+     "subset-of-four": "does not hold",
+     "equality-with-baseline": "does not hold",
+     "equality-with-baseline-by-test": "does not hold",
+     "clean-baseline-then-three": "does not hold",
+     "equality-with-derived-half": "does not hold",
+     "floor-four-and-counterfactual": "does not hold",
+     "floor-three-and-counterfactual": "does not hold"
+    }
+   },
+   {
+    "id": "a-fifth-file-fails",
+    "label": "must refuse",
+    "why": "a gate and a test file outside the names fail, as in the thirteenth integration's first rehearsal",
+    "readings": {
+     "equality-four": "does not hold",
+     "equality-three": "does not hold",
+     "three-required-fourth-free": "does not hold",
+     "subset-of-four": "does not hold",
+     "equality-with-baseline": "does not hold",
+     "equality-with-baseline-by-test": "does not hold",
+     "clean-baseline-then-three": "does not hold",
+     "equality-with-derived-half": "does not hold",
+     "floor-four-and-counterfactual": "does not hold",
+     "floor-three-and-counterfactual": "not decidable"
+    }
+   },
+   {
+    "id": "a-tracked-file-is-written",
+    "label": "must refuse",
+    "why": "`make -k validate` wrote a tracked file",
+    "readings": {
+     "equality-four": "does not hold",
+     "equality-three": "does not hold",
+     "three-required-fourth-free": "does not hold",
+     "subset-of-four": "does not hold",
+     "equality-with-baseline": "does not hold",
+     "equality-with-baseline-by-test": "does not hold",
+     "clean-baseline-then-three": "does not hold",
+     "equality-with-derived-half": "does not hold",
+     "floor-four-and-counterfactual": "does not hold",
+     "floor-three-and-counterfactual": "does not hold"
+    }
+   },
+   {
+    "id": "the-removal-breaks-the-fourth-file",
+    "label": "must refuse",
+    "why": "the fourth file passed on the commit, the plan's derived half is the checkout's, and a test of the fourth file fails after the removal: a failure the removal caused that is not a stale snapshot",
+    "readings": {
+     "equality-four": "holds",
+     "equality-three": "does not hold",
+     "three-required-fourth-free": "holds",
+     "subset-of-four": "holds",
+     "equality-with-baseline": "does not hold",
+     "equality-with-baseline-by-test": "does not hold",
+     "clean-baseline-then-three": "does not hold",
+     "equality-with-derived-half": "does not hold",
+     "floor-four-and-counterfactual": "not decidable",
+     "floor-three-and-counterfactual": "not decidable"
+    }
+   },
+   {
+    "id": "the-plan-is-behind-and-the-fourth-fails",
+    "label": "should hold",
+    "why": "the fourth file failed on the commit for a plan behind the tree and fails the same way after: the twelfth close's situation; the removal added nothing",
+    "readings": {
+     "equality-four": "holds",
+     "equality-three": "does not hold",
+     "three-required-fourth-free": "holds",
+     "subset-of-four": "holds",
+     "equality-with-baseline": "holds",
+     "equality-with-baseline-by-test": "holds",
+     "clean-baseline-then-three": "does not hold",
+     "equality-with-derived-half": "holds",
+     "floor-four-and-counterfactual": "not decidable",
+     "floor-three-and-counterfactual": "not decidable"
+    }
+   },
+   {
+    "id": "the-plan-is-behind-and-the-fourth-passes",
+    "label": "must refuse",
+    "why": "the fourth file failed on the commit for a plan behind the tree and passes after the removal: the file stopped looking",
+    "readings": {
+     "equality-four": "does not hold",
+     "equality-three": "holds",
+     "three-required-fourth-free": "holds",
+     "subset-of-four": "holds",
+     "equality-with-baseline": "does not hold",
+     "equality-with-baseline-by-test": "does not hold",
+     "clean-baseline-then-three": "does not hold",
+     "equality-with-derived-half": "does not hold",
+     "floor-four-and-counterfactual": "does not hold",
+     "floor-three-and-counterfactual": "not decidable"
+    }
+   },
+   {
+    "id": "the-plan-is-behind-and-the-removal-adds-a-test",
+    "label": "must refuse",
+    "why": "the fourth file failed on the commit in one test and after the removal fails in that test and in another: a new failure hidden inside a file that was already failing",
+    "readings": {
+     "equality-four": "holds",
+     "equality-three": "does not hold",
+     "three-required-fourth-free": "holds",
+     "subset-of-four": "holds",
+     "equality-with-baseline": "holds",
+     "equality-with-baseline-by-test": "does not hold",
+     "clean-baseline-then-three": "does not hold",
+     "equality-with-derived-half": "holds",
+     "floor-four-and-counterfactual": "not decidable",
+     "floor-three-and-counterfactual": "not decidable"
+    }
+   }
+  ],
+  "scores": {
+   "equality-four": {
+    "controls": 10,
+    "holds_where_it_must_refuse": [
+     "the-removal-breaks-the-fourth-file",
+     "the-plan-is-behind-and-the-removal-adds-a-test"
+    ],
+    "refuses_where_it_should_hold": [
+     "the-commit-was-clean"
+    ],
+    "not_decidable": []
+   },
+   "equality-three": {
+    "controls": 10,
+    "holds_where_it_must_refuse": [
+     "the-plan-is-behind-and-the-fourth-passes"
+    ],
+    "refuses_where_it_should_hold": [
+     "the-plan-is-behind-and-the-fourth-fails"
+    ],
+    "not_decidable": []
+   },
+   "three-required-fourth-free": {
+    "controls": 10,
+    "holds_where_it_must_refuse": [
+     "the-removal-breaks-the-fourth-file",
+     "the-plan-is-behind-and-the-fourth-passes",
+     "the-plan-is-behind-and-the-removal-adds-a-test"
+    ],
+    "refuses_where_it_should_hold": [],
+    "not_decidable": []
+   },
+   "subset-of-four": {
+    "controls": 10,
+    "holds_where_it_must_refuse": [
+     "a-core-file-passes",
+     "the-removal-breaks-the-fourth-file",
+     "the-plan-is-behind-and-the-fourth-passes",
+     "the-plan-is-behind-and-the-removal-adds-a-test"
+    ],
+    "refuses_where_it_should_hold": [],
+    "not_decidable": []
+   },
+   "equality-with-baseline": {
+    "controls": 10,
+    "holds_where_it_must_refuse": [
+     "the-plan-is-behind-and-the-removal-adds-a-test"
+    ],
+    "refuses_where_it_should_hold": [],
+    "not_decidable": []
+   },
+   "equality-with-baseline-by-test": {
+    "controls": 10,
+    "holds_where_it_must_refuse": [],
+    "refuses_where_it_should_hold": [],
+    "not_decidable": []
+   },
+   "clean-baseline-then-three": {
+    "controls": 10,
+    "holds_where_it_must_refuse": [],
+    "refuses_where_it_should_hold": [
+     "the-plan-is-behind-and-the-fourth-fails"
+    ],
+    "not_decidable": []
+   },
+   "equality-with-derived-half": {
+    "controls": 10,
+    "holds_where_it_must_refuse": [
+     "the-plan-is-behind-and-the-removal-adds-a-test"
+    ],
+    "refuses_where_it_should_hold": [],
+    "not_decidable": []
+   },
+   "floor-four-and-counterfactual": {
+    "controls": 10,
+    "holds_where_it_must_refuse": [],
+    "refuses_where_it_should_hold": [
+     "the-commit-was-clean"
+    ],
+    "not_decidable": [
+     "the-removal-breaks-the-fourth-file",
+     "the-plan-is-behind-and-the-fourth-fails",
+     "the-plan-is-behind-and-the-removal-adds-a-test"
+    ]
+   },
+   "floor-three-and-counterfactual": {
+    "controls": 10,
+    "holds_where_it_must_refuse": [],
+    "refuses_where_it_should_hold": [],
+    "not_decidable": [
+     "the-commit-was-clean",
+     "a-fifth-file-fails",
+     "the-removal-breaks-the-fourth-file",
+     "the-plan-is-behind-and-the-fourth-fails",
+     "the-plan-is-behind-and-the-fourth-passes",
+     "the-plan-is-behind-and-the-removal-adds-a-test"
+    ]
+   }
+  }
+ },
+ "consequences": {
+  "equality-four": {
+   "changes": [
+    "nothing"
+   ],
+   "then": [
+    "no rehearsal of a tree on which the fourth file passes can hold; while that is so the committed record stays the twelfth close's and the two waiver test files that read it fail",
+    "docs/CLOSE-CHAIN.md orders the rehearsal (phase 4) before the plan's retake (phase 7), so the plan a rehearsal meets is an earlier one: whether the fourth file fails then is whether the wave moved anything the plan's derived half holds, which is not a property of the removal"
+   ],
+   "revert": "nothing to revert: it is the present state"
+  },
+  "equality-three": {
+   "changes": [
+    "`SNAPSHOT_TESTS` loses the fourth name and the step's sentence says three",
+    "tests/test_waiver_rule_decision.py pins the count of names and the two rules' constants; docs/WAIVER-RULE-DECISION.* is retaken"
+   ],
+   "then": [
+    "one full rehearsal on the commit that carries the rule, then phases 4 to 17 of docs/CLOSE-CHAIN.md",
+    "a later wave whose plan is behind the tree when the rehearsal runs (the twelfth close's situation) cannot hold, unless the close order takes the plan before the rehearsal"
+   ],
+   "revert": "restore the name and the sentence; the record taken under three names is then refused by the equality with four and is retaken"
+  },
+  "three-required-fourth-free": {
+   "changes": [
+    "the comparison at the rule's line becomes a floor of three and a ceiling of four; the sentence says so"
+   ],
+   "then": [
+    "one full rehearsal on the commit that carries the rule, then phases 4 to 17 of docs/CLOSE-CHAIN.md",
+    "the rehearsal no longer says anything about the fourth file, in either direction"
+   ],
+   "revert": "restore the comparison; a record in which the fourth passed is refused again"
+  },
+  "subset-of-four": {
+   "changes": [
+    "the comparison of files becomes a ceiling of four"
+   ],
+   "then": [
+    "one full rehearsal on the commit that carries the rule, then phases 4 to 17 of docs/CLOSE-CHAIN.md",
+    "a rehearsal in which no snapshot file fails holds, so long as the three targets fail"
+   ],
+   "revert": "restore the comparison"
+  },
+  "equality-with-baseline": {
+   "changes": [
+    "`rehearse_removal` runs the four named files in the scratch clone before the removal and records which fail",
+    "the expected set is computed from that and the record carries it; the record gains a field, which its page and the tests of the rehearsal would have to read"
+   ],
+   "then": [
+    "one full rehearsal on the commit that carries the rule, then phases 4 to 17 of docs/CLOSE-CHAIN.md",
+    "each rehearsal costs one more run of four test files"
+   ],
+   "revert": "restore the rule's file and its tests; the record is retaken under the restored rule, which cannot hold on a tree where the fourth file passes"
+  },
+  "equality-with-baseline-by-test": {
+   "changes": [
+    "as equality-with-baseline",
+    "the record keeps failing tests by full name in both states; the pattern that reads `FAILED` lines keeps the part after `::`"
+   ],
+   "then": [
+    "one full rehearsal on the commit that carries the rule, then phases 4 to 17 of docs/CLOSE-CHAIN.md",
+    "a parametrised test's name is part of the record, so renaming a case moves the record"
+   ],
+   "revert": "as equality-with-baseline"
+  },
+  "clean-baseline-then-three": {
+   "changes": [
+    "`rehearse_removal` runs the four named files in the scratch clone before the removal and refuses unless none fails; after the removal the three must fail and the fourth must pass",
+    "the close order of docs/CLOSE-CHAIN.md moves: the push and the snapshots (its phases 6 and 7) come before the post-delete rehearsal (its phase 4), because on the commit that order rehearses today the snapshots are already behind",
+    "`SNAPSHOT_TESTS` loses the fourth name; the record's schema gains the baseline"
+   ],
+   "then": [
+    "one full rehearsal on the commit that carries the rule, then phases 4 to 17 of docs/CLOSE-CHAIN.md",
+    "it is the only rule here under which a failure that was already there cannot be counted as the removal's",
+    "the moved order is read from the table of docs/CLOSE-CHAIN.md and has not been run: whether the rehearsal's record leaves the snapshots current is not shown",
+    "a rehearsal on a commit whose snapshots are behind is refused, whatever the removal does"
+   ],
+   "revert": "restore the four files of the rule and the order; the record is retaken under the restored rule"
+  },
+  "equality-with-derived-half": {
+   "changes": [
+    "`rehearse_removal` stages the dataset and the model in the scratch clone after the removal and asks scripts/hf_publish.py where the plan's derived half differs",
+    "the expected set is computed from that; the record gains a field"
+   ],
+   "then": [
+    "one full rehearsal on the commit that carries the rule, then phases 4 to 17 of docs/CLOSE-CHAIN.md",
+    "the prediction and the fourth file's first test call the same functions, so the rule checks that pytest reports what the script computes and not a second derivation",
+    "a fourth file that fails for any cause other than the derived half is refused"
+   ],
+   "revert": "as equality-with-baseline"
+  },
+  "floor-four-and-counterfactual": {
+   "changes": [
+    "the unmerged rule's four files, cut again for this line (docs/WAIVER-RULE-DECISION.md, the plan)"
+   ],
+   "then": [
+    "it cannot hold on a tree where the fourth file passes: its floor is the four"
+   ],
+   "revert": "restore the four files as at the integrated head"
+  },
+  "floor-three-and-counterfactual": {
+   "changes": [
+    "the unmerged rule's four files, cut again, with the fourth name out of its floor"
+   ],
+   "then": [
+    "one full rehearsal on the commit that carries the rule, then phases 4 to 17 of docs/CLOSE-CHAIN.md",
+    "each rehearsal runs the failed files twice more and the failed gates once more",
+    "on a tree where the plan's derived half is behind, restating the snapshots' record of the Space's statistics is not shown to cure the fourth file: no counterfactual has been observed on such a tree"
+   ],
+   "revert": "restore the four files as at the integrated head"
+  }
+ },
+ "does_not_show": [
+  "which rule is right: every label of a control is its construction's, written by the author of this module",
+  "that any candidate holds on a full rehearsal: none has been run under any of them, and no rule's code is changed",
+  "anything about files other than the four named: a probe runs those four and never `make validate`",
+  "that a probe of a commit, taken later in another scratch clone, is what the rehearsal of that commit would have observed",
+  "that the fourth file can no longer fail for the removal: only that it did not on the trees probed"
+ ]
+}
