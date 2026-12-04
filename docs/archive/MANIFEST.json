@@ -842,6 +842,51 @@
       "title": "run 47138937184"
     },
     {
+      "backs": [
+        "docs/archive/objects/32b1c0f880fa8b3f31f6586ae8df4432c0fc201f8441e1fcf098d58b71644085.md",
+        "docs/archive/objects/e2337d29279f9f49a5896b3390de328cfb077ebc23027eb16a85dd7c132341f6.md"
+      ],
+      "bytes": 7846,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/6816069ee62d93a3c653e01582d914ee46c8d29a0227164cc992ce1643188c71.json",
+      "sha256": "6816069ee62d93a3c653e01582d914ee46c8d29a0227164cc992ce1643188c71",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/47194338177",
+        "retrieved_utc": "2026-12-04T01:59:44Z"
+      },
+      "title": "run 47194338177"
+    },
+    {
+      "backs": [
+        "docs/archive/objects/32b1c0f880fa8b3f31f6586ae8df4432c0fc201f8441e1fcf098d58b71644085.md",
+        "docs/archive/objects/e2337d29279f9f49a5896b3390de328cfb077ebc23027eb16a85dd7c132341f6.md"
+      ],
+      "bytes": 10286,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/2bc8a6483809e88fc09313060ed0b5b0dac38193cc52a267522d844e9867d6b7.json",
+      "sha256": "2bc8a6483809e88fc09313060ed0b5b0dac38193cc52a267522d844e9867d6b7",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/47227292190",
+        "retrieved_utc": "2026-12-04T01:59:47Z"
+      },
+      "title": "run 47227292190"
+    },
+    {
+      "backs": [
+        "docs/archive/objects/32b1c0f880fa8b3f31f6586ae8df4432c0fc201f8441e1fcf098d58b71644085.md",
+        "docs/archive/objects/e2337d29279f9f49a5896b3390de328cfb077ebc23027eb16a85dd7c132341f6.md"
+      ],
+      "bytes": 8921,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/cf4088b6b7aa47774b864bab05f599988cfcbc483ab51be4213d9337796018dd.json",
+      "sha256": "cf4088b6b7aa47774b864bab05f599988cfcbc483ab51be4213d9337796018dd",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/47227615101",
+        "retrieved_utc": "2026-12-04T01:59:50Z"
+      },
+      "title": "run 47227615101"
+    },
+    {
       "archived": {
         "at_commit": "6840bd37b17856b80acb9e2a54101e010173158f",
         "utc": "2026-12-02T12:59:56Z"
@@ -1136,6 +1181,48 @@
       },
       "title": "wave 12 integration report",
       "wave": 12
+    },
+    {
+      "archived": {
+        "at_commit": "0cff5563cca694067f1d862a04274ed3f213bc92",
+        "utc": "2026-12-04T01:59:43Z"
+      },
+      "bytes": 9259,
+      "describes": {
+        "branch": "hillclimb/w13-integrated-vernier",
+        "commit": "0cff5563cca694067f1d862a04274ed3f213bc92"
+      },
+      "kind": "report",
+      "object": "docs/archive/objects/32b1c0f880fa8b3f31f6586ae8df4432c0fc201f8441e1fcf098d58b71644085.md",
+      "role": "independent-verifier-report",
+      "sha256": "32b1c0f880fa8b3f31f6586ae8df4432c0fc201f8441e1fcf098d58b71644085",
+      "source": {
+        "file_name": "vernier-verifier.md",
+        "written": "outside the repository, about the commit named; not generated from the tree and held to nothing in it"
+      },
+      "title": "wave 13 independent verifier report",
+      "wave": 13
+    },
+    {
+      "archived": {
+        "at_commit": "0cff5563cca694067f1d862a04274ed3f213bc92",
+        "utc": "2026-12-04T01:59:43Z"
+      },
+      "bytes": 11274,
+      "describes": {
+        "branch": "hillclimb/w13-integrated-vernier",
+        "commit": "0cff5563cca694067f1d862a04274ed3f213bc92"
+      },
+      "kind": "report",
+      "object": "docs/archive/objects/e2337d29279f9f49a5896b3390de328cfb077ebc23027eb16a85dd7c132341f6.md",
+      "role": "integration-report",
+      "sha256": "e2337d29279f9f49a5896b3390de328cfb077ebc23027eb16a85dd7c132341f6",
+      "source": {
+        "file_name": "vernier-integration.md",
+        "written": "outside the repository, about the commit named; not generated from the tree and held to nothing in it"
+      },
+      "title": "wave 13 integration report",
+      "wave": 13
     },
     {
       "archived": {
