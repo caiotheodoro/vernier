@@ -28,6 +28,10 @@ LARGE_ALLOWED: tuple[str, ...] = (
     "data/membership/*.json",
     "data/rung1_stored_labels.json",
     "data/h2_design_effect.S10k-*.responses.jsonl",
+    # D221: the decision log is append-only text and no entry may be edited or removed, so it cannot be
+    # brought back under the cap. Named here, by its one path, when the fourteenth integration's entries
+    # took it past the cap. The content checks below (file type, embedded image data) still read it.
+    "docs/DECISIONS.md",
 )
 
 # Name patterns that must never be tracked or staged for release, with the exceptions that are.

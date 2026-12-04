@@ -45,7 +45,7 @@ SCHEMA = "vernier.waiver_equality_rule_analysis/1"
 DIR = wrd.EVIDENCE_DIR
 PROBES = f"{DIR}/fourth-file-probes.json"
 W12_RECORD = f"{DIR}/w12-committed-record-6124d48.json"
-W13_RUNS = (f"{DIR}/w13-not-held-run-34be031.json", f"{DIR}/w13-not-held-run-8169b5e.json")
+W13_RUNS = (f"{DIR}/w13-integration-run-1-34be031.json", f"{DIR}/w13-integration-run-2-8169b5e.json")  # D221: the same bytes two branches imported; kept once
 EVIDENCE = (wrd.RECORD_HISTORY, W12_RECORD, *W13_RUNS, wrd.FULL_RUN, PROBES)
 ORIGINS = {
     wrd.RECORD_HISTORY: "written by scripts/waiver_rule_decision.py harvest from git history (D187's package)",

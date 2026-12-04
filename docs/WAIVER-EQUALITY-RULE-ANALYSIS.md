@@ -276,8 +276,8 @@ Common to every change of rule: the committed record was taken under D149's sent
 |---|---|---|
 | `docs/observations/waiver-rehearsal/followup-record-history.json` | `61d35edab64f8f5dbfbc21c378076ede70a1d5f5d89d397f44d4430f9a7b2ec0` | written by scripts/waiver_rule_decision.py harvest from git history (D187's package) |
 | `docs/observations/waiver-rehearsal/w12-committed-record-6124d48.json` | `24beb4f458613af0b46db4a723ccd1f93b7a61dc88f9d0cd009cba5de9dcee5d` | byte for byte `git show 0f6c895:docs/HISTORY-WAIVER-FOLLOWUP.json`: the record the twelfth close committed, which is still the committed record |
-| `docs/observations/waiver-rehearsal/w13-not-held-run-34be031.json` | `1882ebdfe2cd4a6d99ad87156830fbfe8f8b53ee28c755f467ef781e14c0b961` | byte for byte the record the thirteenth integration's first rehearsal wrote and did not commit (its report's failed-rehearsal-1) |
-| `docs/observations/waiver-rehearsal/w13-not-held-run-8169b5e.json` | `70c32d1c07f4d5004a7aa40a0d0d1a20807a15c683e7ef7ef861e25ea56341ce` | byte for byte the record the thirteenth integration's second rehearsal wrote and did not commit (its report's failed-rehearsal-2) |
+| `docs/observations/waiver-rehearsal/w13-integration-run-1-34be031.json` | `1882ebdfe2cd4a6d99ad87156830fbfe8f8b53ee28c755f467ef781e14c0b961` | byte for byte the record the thirteenth integration's first rehearsal wrote and did not commit (its report's failed-rehearsal-1) |
+| `docs/observations/waiver-rehearsal/w13-integration-run-2-8169b5e.json` | `70c32d1c07f4d5004a7aa40a0d0d1a20807a15c683e7ef7ef861e25ea56341ce` | byte for byte the record the thirteenth integration's second rehearsal wrote and did not commit (its report's failed-rehearsal-2) |
 | `docs/observations/waiver-rehearsal/d178-full-run.json` | `85c769cfa73b4d9214aa0446a61dd0df081e3ef526f6b5a00a4f0e48c423ab26` | byte for byte from the unmerged tenth-wave branch (see docs/WAIVER-RULE-DECISION.md) |
 | `docs/observations/waiver-rehearsal/fourth-file-probes.json` | `784ac845f32478ebd7ff5196150f93b34bef897e93a3407ed7f42d9ebe6d2bdc` | written by scripts/waiver_fourth_file_probe.py collect from this lane's probes |
 

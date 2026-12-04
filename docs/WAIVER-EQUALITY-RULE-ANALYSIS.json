@@ -28,12 +28,12 @@
    "origin": "byte for byte `git show 0f6c895:docs/HISTORY-WAIVER-FOLLOWUP.json`: the record the twelfth close committed, which is still the committed record"
   },
   {
-   "file": "docs/observations/waiver-rehearsal/w13-not-held-run-34be031.json",
+   "file": "docs/observations/waiver-rehearsal/w13-integration-run-1-34be031.json",
    "sha256": "1882ebdfe2cd4a6d99ad87156830fbfe8f8b53ee28c755f467ef781e14c0b961",
    "origin": "byte for byte the record the thirteenth integration's first rehearsal wrote and did not commit (its report's failed-rehearsal-1)"
   },
   {
-   "file": "docs/observations/waiver-rehearsal/w13-not-held-run-8169b5e.json",
+   "file": "docs/observations/waiver-rehearsal/w13-integration-run-2-8169b5e.json",
    "sha256": "70c32d1c07f4d5004a7aa40a0d0d1a20807a15c683e7ef7ef861e25ea56341ce",
    "origin": "byte for byte the record the thirteenth integration's second rehearsal wrote and did not commit (its report's failed-rehearsal-2)"
   },
@@ -2170,7 +2170,7 @@
   {
    "id": "not-held-run-34be031",
    "what": "the thirteenth integration's first rehearsal; its record was not committed",
-   "source": "docs/observations/waiver-rehearsal/w13-not-held-run-34be031.json",
+   "source": "docs/observations/waiver-rehearsal/w13-integration-run-1-34be031.json",
    "rehearsed_commit": "34be0317b52a725a6fb6bccb084e731af8bd72d7",
    "said_then": "does not hold",
    "named_then": 4,
@@ -2273,7 +2273,7 @@
   {
    "id": "not-held-run-8169b5e",
    "what": "the thirteenth integration's second rehearsal; its record was not committed",
-   "source": "docs/observations/waiver-rehearsal/w13-not-held-run-8169b5e.json",
+   "source": "docs/observations/waiver-rehearsal/w13-integration-run-2-8169b5e.json",
    "rehearsed_commit": "8169b5ef04c10fae977a6391ede8f608c18e6c35",
    "said_then": "does not hold",
    "named_then": 4,
