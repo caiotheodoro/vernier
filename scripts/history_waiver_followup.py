@@ -337,6 +337,22 @@ def removal_leaves_only_the_snapshots(targets_failed: list[str], test_files_fail
     return expected is not None and sorted(targets_failed) == sorted((*SNAPSHOT_GATES, "test")) and sorted(test_files_failed) == expected and not written
 
 
+NO_BASELINE_PROBLEM = "removal rehearsal: it was decided by D149's typed list and observed no baseline; the rule in this checkout is D211's. Run `make waiver-followup-rehearse`"
+
+
+def rule_problems_in_checkout(rehearsal: dict[str, Any], *, removal_made: bool) -> list[str]:
+    """D222, for `check`. `rule_problems`, less one reason in one place: once the removal is made
+    (`HISTORY_WAIVERS` is empty) a record with no baseline is not asked to be rehearsed again,
+    because it cannot be: `rehearse-removal` writes nothing then and the record "stays as it was
+    taken". That is the tree the rehearsal's own `make -k validate` runs on, and the record
+    there is the one the rehearsal started from; refusing it for its rule's age made the first
+    rehearsal under D211's rule unable to hold whatever the removal left (the run kept as
+    docs/observations/waiver-rehearsal/w14-integration-run-1-94ca359.json). Before the removal
+    nothing is dropped, and a record whose answer is not the rule's is refused in both places."""
+    problems = rule_problems(rehearsal)
+    return [p for p in problems if p != NO_BASELINE_PROBLEM] if removal_made else problems
+
+
 def rule_problems(rehearsal: dict[str, Any]) -> list[str]:
     """D211, for `check`: a record that ran `make validate` is read again by the rule in this
     checkout, from its own observations. A record decided by a typed list of four carries no
@@ -348,7 +364,7 @@ def rule_problems(rehearsal: dict[str, Any]) -> list[str]:
     if after is None:
         return [f"removal rehearsal: it says `make validate` ran and has no step '{VALIDATE_STEP}'"]
     if BASELINE_STEP not in by_name:
-        return ["removal rehearsal: it was decided by D149's typed list and observed no baseline; the rule in this checkout is D211's. Run `make waiver-followup-rehearse`"]
+        return [NO_BASELINE_PROBLEM]
     baseline = baseline_failed_of(by_name[BASELINE_STEP]["observed"])
     seen = after["observed"]
     now = removal_leaves_only_the_snapshots(seen["targets_failed"], seen["test_files_failed"], seen["also_changed"], baseline)
@@ -833,7 +849,7 @@ def check(root: Path) -> int:
             problems.extend(rehearsed_entry_problems(root, reh))
         if reh.get("validate_narrowed_to"):
             problems.append("removal rehearsal: the record is a narrowed probe, not a rehearsal; run `make waiver-followup-rehearse`")
-        problems.extend(rule_problems(reh))
+        problems.extend(rule_problems_in_checkout(reh, removal_made=not waivers))
     holds_branch = bool(waivers) and all(hwc._exists(root, sha) for sha in waivers)
     if holds_branch and clone:
         fresh = clone_section(root)
@@ -851,6 +867,8 @@ def check(root: Path) -> int:
     print(f"history-waiver-followup: {len(have)} of {len(SECTIONS)} sections recorded ({', '.join(have) or 'none'}); none has a failed check.")
     if not waivers:
         print("history-waiver-followup: HISTORY_WAIVERS is empty, so the record is not compared with this checkout: it is what was observed before the removal.")
+        if reh and NO_BASELINE_PROBLEM in rule_problems(reh):
+            print("history-waiver-followup: that record was decided by D149's typed list and observed no baseline; it is not a record of D211's rule, and with the removal made it cannot be taken again (D222).")
     elif not holds_branch:
         print("history-waiver-followup: this clone does not hold the waived branch, so the clone and github sections were not compared with it.")
     return 0

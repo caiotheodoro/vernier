@@ -172,3 +172,33 @@ def test_the_one_narrowed_probe_on_file_is_a_probe_and_reads_as_the_rule_reads_i
     assert probe["all_ok"] == all(s["ok"] for s in probe["steps"])
     assert probe != hwf.load(_REPO)["removal_rehearsal"]  # and it is not the record
 
+
+
+def test_after_the_removal_a_record_with_no_baseline_is_not_asked_for_again_and_a_wrong_answer_still_is() -> None:
+    """D222. The tree the rehearsal validates has an empty waiver table and holds the record the
+    rehearsal started from. Before the removal nothing is dropped."""
+    old = json.loads((_RUNS / "w12-committed-record-6124d48.json").read_text())
+    old = old.get("removal_rehearsal", old)
+    assert hwf.rule_problems(old) == [hwf.NO_BASELINE_PROBLEM]
+    assert hwf.rule_problems_in_checkout(old, removal_made=False) == [hwf.NO_BASELINE_PROBLEM]
+    assert hwf.rule_problems_in_checkout(old, removal_made=True) == []
+    edited = _record([], [*_REQUIRED, *_FOURTH], True)  # an answer edited to "held"
+    for made in (False, True):
+        (said,) = hwf.rule_problems_in_checkout(edited, removal_made=made)
+        assert "says does not hold" in said
+    assert hwf.rule_problems_in_checkout({"validate_ran": True, "steps": []}, removal_made=True)  # no validate step at all
+
+
+def test_the_fourteenth_integrations_first_full_run_is_on_file_and_did_not_hold_for_the_record_it_started_from() -> None:
+    """The first full run under D211's rule, at 94ca359, kept as written. It observed a baseline,
+    the removal did what it says, and one file beyond the three failed after it: this record's
+    own test, on the record D149's list decided. The rule reads the run as the run reads itself."""
+    run = json.loads((_RUNS / "w14-integration-run-1-94ca359.json").read_text())["removal_rehearsal"]
+    assert run["head_commit"].startswith("94ca359") and run["validate_ran"] and not run["all_ok"]
+    assert [s["step"] for s in run["steps"] if not s["ok"]] == [hwf.VALIDATE_STEP]
+    assert hwf.baseline_failed_of({s["step"]: s for s in run["steps"]}[hwf.BASELINE_STEP]["observed"]) == []
+    seen = run["steps"][-1]["observed"]
+    assert sorted(seen["targets_failed"]) == _GATES and not seen["also_changed"]
+    assert seen["test_files_failed"] == sorted([*_REQUIRED, "tests/test_history_waiver_followup.py"])
+    assert seen["expected_test_files"] == sorted(_REQUIRED)
+    assert hwf.rule_problems(run) == []  # recorded as not held, and the rule says so too
