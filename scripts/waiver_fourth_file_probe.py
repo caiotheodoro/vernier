@@ -138,7 +138,8 @@ def probe(root: Path, ident: str, commit: str, overlays: list[tuple[str, str]], 
     waivers = secret_scan.HISTORY_WAIVERS
     commit = hwc._git(root, "rev-parse", f"{commit}^{{commit}}").strip()
     overlays = [(path, hwc._git(root, "rev-parse", f"{src}^{{commit}}").strip()) for path, src in overlays]
-    reaching = sorted({r["ref"] for sha in waivers for r in hwc.reachability(root, sha)["refs_reaching_blob"]})
+    refs = hwc._refs(root)
+    reaching = sorted(ref for ref, tip in refs.items() if any(sha in hwc._objects(root, tip) for sha in waivers))
     record: dict[str, Any] = {
         "id": ident,
         "commit": commit,
@@ -158,7 +159,7 @@ def probe(root: Path, ident: str, commit: str, overlays: list[tuple[str, str]], 
         # The scratch remote holds the commit under test, every ref that reaches a waived blob,
         # and the commits overlays are read from. It is not the whole remote a rehearsal builds.
         specs = [f"+{commit}:refs/heads/under-test"]
-        specs += [f"+{ref}:refs/heads/{hwc.short_ref(ref)}" for ref in reaching]
+        specs += sorted({f"+{ref}:refs/heads/{hwc.short_ref(ref)}" for ref in reaching if not ref.startswith("refs/tags/")})
         specs += [f"+{src}:refs/heads/overlay-source-{i}" for i, (_, src) in enumerate(overlays)]
         hwc._git(bare, "fetch", "-q", "--no-tags", root.resolve().as_uri(), *specs)
         hwc._git(bare, "symbolic-ref", "HEAD", "refs/heads/under-test")
