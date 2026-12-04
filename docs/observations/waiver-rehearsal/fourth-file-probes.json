@@ -1,0 +1,1236 @@
+{
+ "schema": "vernier.waiver_fourth_file_probes/1",
+ "what": "Probes of the fourth named test file, each in a scratch remote and clone: the file run on a commit as committed and again on the tree the waiver's removal leaves, with the checkout's own account of the plan's derived half beside it. Written by scripts/waiver_fourth_file_probe.py collect from the files probe wrote. A probe with overlays is a constructed tree. None is a rehearsal: `make validate` was not run.",
+ "fourth_file": "tests/test_hf_dry_run.py",
+ "probes": [
+  {
+   "id": "w13-rehearsed-8169b5e",
+   "commit": "8169b5ef04c10fae977a6391ede8f608c18e6c35",
+   "overlays": [],
+   "kind": "observed",
+   "started_utc": "2026-12-04T02:11:06Z",
+   "python": "3.11.18",
+   "probed_by_script_at": "620b0d9a876da6985019136644594a9767b8cd07",
+   "tests": [
+    "tests/test_check_release_metadata.py",
+    "tests/test_hf_dry_run.py",
+    "tests/test_hf_publish.py",
+    "tests/test_snapshot_freshness.py"
+   ],
+   "refs_deleted_on_the_scratch_remote": [
+    "hillclimb/w1/vernier-artifact-release"
+   ],
+   "as_committed": {
+    "tests_asked": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_present": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "pytest_exit": 1,
+    "failed": [
+     "tests/test_check_release_metadata.py::test_repository_passes",
+     "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+     "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+     "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+    ],
+    "files_failed": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "summary": [
+     "4 failed, 104 passed, 2 skipped"
+    ],
+    "log_sha256": "4bf044f5ec68e5f353774df8739f845a9f4288835e1a24320fa6e1e66654ba5f",
+    "derived_half": {
+     "asked": true,
+     "local_part_errors": [],
+     "targets_not_equal": {},
+     "derived_half_is_the_checkouts": true,
+     "plan_built_from_commit": "c57fc9c7c67c50d3d3afb6355a091125928dc592"
+    }
+   },
+   "removal": {
+    "apply_removal_exit": 0,
+    "space_stats_exit": 0,
+    "commit_exit": 0,
+    "files_changed": [
+     "docs/DECISIONS.md",
+     "docs/HANDOFF.md",
+     "docs/HISTORY-WAIVER-CLEANUP.json",
+     "docs/HISTORY-WAIVER-CLEANUP.md",
+     "docs/PRIVACY-CI.md",
+     "docs/patches/history-waiver-removal.patch",
+     "scripts/secret_scan.py",
+     "space/public/data/stats.json"
+    ],
+    "entry_appended": [
+     "D211"
+    ]
+   },
+   "after_the_removal": {
+    "tests_asked": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_present": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "pytest_exit": 1,
+    "failed": [
+     "tests/test_check_release_metadata.py::test_repository_passes",
+     "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+     "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+     "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+    ],
+    "files_failed": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "summary": [
+     "4 failed, 104 passed, 2 skipped"
+    ],
+    "log_sha256": "48bfe2493dbf0caa7decfb489484c7d12ec2e92e49e35458329c08e57cd2f7f4",
+    "derived_half": {
+     "asked": true,
+     "local_part_errors": [],
+     "targets_not_equal": {},
+     "derived_half_is_the_checkouts": true,
+     "plan_built_from_commit": "c57fc9c7c67c50d3d3afb6355a091125928dc592"
+    }
+   },
+   "ended_utc": "2026-12-04T02:31:39Z"
+  },
+  {
+   "id": "head-0cff556",
+   "commit": "0cff5563cca694067f1d862a04274ed3f213bc92",
+   "overlays": [],
+   "kind": "observed",
+   "started_utc": "2026-12-04T02:11:07Z",
+   "python": "3.11.18",
+   "probed_by_script_at": "620b0d9a876da6985019136644594a9767b8cd07",
+   "tests": [
+    "tests/test_check_release_metadata.py",
+    "tests/test_hf_dry_run.py",
+    "tests/test_hf_publish.py",
+    "tests/test_snapshot_freshness.py"
+   ],
+   "refs_deleted_on_the_scratch_remote": [
+    "hillclimb/w1/vernier-artifact-release"
+   ],
+   "as_committed": {
+    "tests_asked": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_present": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "pytest_exit": 0,
+    "failed": [],
+    "files_failed": [],
+    "summary": [
+     "108 passed, 2 skipped"
+    ],
+    "log_sha256": "bd0d8f5ffd5281e07a49cdb122266fad7812d62b32abc6490b6377ca83bdae37",
+    "derived_half": {
+     "asked": true,
+     "local_part_errors": [],
+     "targets_not_equal": {},
+     "derived_half_is_the_checkouts": true,
+     "plan_built_from_commit": "8169b5ef04c10fae977a6391ede8f608c18e6c35"
+    }
+   },
+   "removal": {
+    "apply_removal_exit": 0,
+    "space_stats_exit": 0,
+    "commit_exit": 0,
+    "files_changed": [
+     "docs/DECISIONS.md",
+     "docs/HANDOFF.md",
+     "docs/HISTORY-WAIVER-CLEANUP.json",
+     "docs/HISTORY-WAIVER-CLEANUP.md",
+     "docs/PRIVACY-CI.md",
+     "docs/patches/history-waiver-removal.patch",
+     "scripts/secret_scan.py",
+     "space/public/data/stats.json"
+    ],
+    "entry_appended": [
+     "D211"
+    ]
+   },
+   "after_the_removal": {
+    "tests_asked": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_present": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "pytest_exit": 1,
+    "failed": [
+     "tests/test_check_release_metadata.py::test_repository_passes",
+     "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+     "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+     "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+    ],
+    "files_failed": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "summary": [
+     "4 failed, 104 passed, 2 skipped"
+    ],
+    "log_sha256": "2ff8e71614fafa56567b55379af1a7f4354e82fcd446708879f5bc60f21dc094",
+    "derived_half": {
+     "asked": true,
+     "local_part_errors": [],
+     "targets_not_equal": {},
+     "derived_half_is_the_checkouts": true,
+     "plan_built_from_commit": "8169b5ef04c10fae977a6391ede8f608c18e6c35"
+    }
+   },
+   "ended_utc": "2026-12-04T02:32:04Z"
+  },
+  {
+   "id": "w12-rehearsed-6124d48",
+   "commit": "6124d48684ec826437fba99b8dc2823d6466e3b6",
+   "overlays": [],
+   "kind": "observed",
+   "started_utc": "2026-12-04T02:32:20Z",
+   "python": "3.11.18",
+   "probed_by_script_at": "06f2888891b7a507d63329e4f9dfeefd81401ff9",
+   "tests": [
+    "tests/test_check_release_metadata.py",
+    "tests/test_hf_dry_run.py",
+    "tests/test_hf_publish.py",
+    "tests/test_snapshot_freshness.py"
+   ],
+   "refs_deleted_on_the_scratch_remote": [
+    "hillclimb/w1/vernier-artifact-release"
+   ],
+   "as_committed": {
+    "tests_asked": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_present": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "pytest_exit": 1,
+    "failed": [
+     "tests/test_check_release_metadata.py::test_repository_passes",
+     "tests/test_hf_dry_run.py::test_the_committed_plans_derived_half_is_what_this_checkout_derives",
+     "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+     "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+     "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+    ],
+    "files_failed": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "summary": [
+     "5 failed, 103 passed, 2 skipped"
+    ],
+    "log_sha256": "b7752afe3782f9ff13ccde16d1a4d9d98fe07c5f3586f064911c8c9b592c28b5",
+    "derived_half": {
+     "asked": true,
+     "local_part_errors": [],
+     "targets_not_equal": {
+      "dataset": {
+       "keys": [
+        "staged"
+       ],
+       "staged_files": [
+        "results/judge_error_dependence_posthoc.json"
+       ]
+      }
+     },
+     "derived_half_is_the_checkouts": false,
+     "plan_built_from_commit": "a78e464f8bb87a90a6397971a804b827b1090b9e"
+    }
+   },
+   "removal": {
+    "apply_removal_exit": 0,
+    "space_stats_exit": 0,
+    "commit_exit": 0,
+    "files_changed": [
+     "docs/DECISIONS.md",
+     "docs/HANDOFF.md",
+     "docs/HISTORY-WAIVER-CLEANUP.json",
+     "docs/HISTORY-WAIVER-CLEANUP.md",
+     "docs/PRIVACY-CI.md",
+     "docs/patches/history-waiver-removal.patch",
+     "scripts/secret_scan.py",
+     "space/public/data/stats.json"
+    ],
+    "entry_appended": [
+     "D202"
+    ]
+   },
+   "after_the_removal": {
+    "tests_asked": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_present": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "pytest_exit": 1,
+    "failed": [
+     "tests/test_check_release_metadata.py::test_repository_passes",
+     "tests/test_hf_dry_run.py::test_the_committed_plans_derived_half_is_what_this_checkout_derives",
+     "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+     "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+     "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+    ],
+    "files_failed": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "summary": [
+     "5 failed, 103 passed, 2 skipped"
+    ],
+    "log_sha256": "3814032c9ff17cf7d567e59a167b7678ccb733ab6344f2b9dec13e4f4a3243c8",
+    "derived_half": {
+     "asked": true,
+     "local_part_errors": [],
+     "targets_not_equal": {
+      "dataset": {
+       "keys": [
+        "staged"
+       ],
+       "staged_files": [
+        "results/judge_error_dependence_posthoc.json"
+       ]
+      }
+     },
+     "derived_half_is_the_checkouts": false,
+     "plan_built_from_commit": "a78e464f8bb87a90a6397971a804b827b1090b9e"
+    }
+   },
+   "ended_utc": "2026-12-04T02:41:39Z"
+  },
+  {
+   "id": "w11-rehearsed-824d2fb",
+   "commit": "824d2fb8bea916f04ed0e386d584e7cf9e5e2b1d",
+   "overlays": [],
+   "kind": "observed",
+   "started_utc": "2026-12-04T02:41:45Z",
+   "python": "3.11.18",
+   "probed_by_script_at": "ffbf19ac002abc824f73ec674b521b462dbaa2b1",
+   "tests": [
+    "tests/test_check_release_metadata.py",
+    "tests/test_hf_dry_run.py",
+    "tests/test_hf_publish.py",
+    "tests/test_snapshot_freshness.py"
+   ],
+   "refs_deleted_on_the_scratch_remote": [
+    "hillclimb/w1/vernier-artifact-release"
+   ],
+   "as_committed": {
+    "tests_asked": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_present": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "pytest_exit": 1,
+    "failed": [
+     "tests/test_check_release_metadata.py::test_repository_passes",
+     "tests/test_check_release_metadata.py::test_scratch_copy_passes",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `package_lock_sha256` is 0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `repo_card_digest` is sha256:0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.dataset.staged_configs` is not what this checkout derives]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.model.check_errors` is not what this checkout derives]",
+     "tests/test_hf_dry_run.py::test_the_committed_plans_derived_half_is_what_this_checkout_derives",
+     "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+     "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+     "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+    ],
+    "files_failed": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "summary": [
+     "10 failed, 98 passed, 2 skipped"
+    ],
+    "log_sha256": "8c6c822ad6e2f5229f74af6e9ced8e650ad3dc0795275349cb57167e3c9eca8a",
+    "derived_half": {
+     "asked": true,
+     "local_part_errors": [],
+     "targets_not_equal": {
+      "dataset": {
+       "keys": [
+        "staged"
+       ],
+       "staged_files": [
+        "results/deff_jackknife_coverage_posthoc.json",
+        "results/judge_error_dependence_posthoc.json"
+       ]
+      }
+     },
+     "derived_half_is_the_checkouts": false,
+     "plan_built_from_commit": "2d2a3a206115d10c086f9280c45822e629288961"
+    }
+   },
+   "removal": {
+    "apply_removal_exit": 0,
+    "space_stats_exit": 0,
+    "commit_exit": 0,
+    "files_changed": [
+     "docs/DECISIONS.md",
+     "docs/HANDOFF.md",
+     "docs/HISTORY-WAIVER-CLEANUP.json",
+     "docs/HISTORY-WAIVER-CLEANUP.md",
+     "docs/PRIVACY-CI.md",
+     "docs/patches/history-waiver-removal.patch",
+     "scripts/secret_scan.py",
+     "space/public/data/stats.json"
+    ],
+    "entry_appended": [
+     "D186"
+    ]
+   },
+   "after_the_removal": {
+    "tests_asked": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_present": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "pytest_exit": 1,
+    "failed": [
+     "tests/test_check_release_metadata.py::test_repository_passes",
+     "tests/test_check_release_metadata.py::test_scratch_copy_passes",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `package_lock_sha256` is 0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `repo_card_digest` is sha256:0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.dataset.staged_configs` is not what this checkout derives]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.model.check_errors` is not what this checkout derives]",
+     "tests/test_hf_dry_run.py::test_the_committed_plans_derived_half_is_what_this_checkout_derives",
+     "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+     "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+     "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+    ],
+    "files_failed": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "summary": [
+     "10 failed, 98 passed, 2 skipped"
+    ],
+    "log_sha256": "6dc260fb502cb6006bc99ee772d6599c5f80b2ba57f291fc78f16c8a1c7b0d4c",
+    "derived_half": {
+     "asked": true,
+     "local_part_errors": [],
+     "targets_not_equal": {
+      "dataset": {
+       "keys": [
+        "staged"
+       ],
+       "staged_files": [
+        "results/deff_jackknife_coverage_posthoc.json",
+        "results/judge_error_dependence_posthoc.json"
+       ]
+      }
+     },
+     "derived_half_is_the_checkouts": false,
+     "plan_built_from_commit": "2d2a3a206115d10c086f9280c45822e629288961"
+    }
+   },
+   "ended_utc": "2026-12-04T02:47:49Z"
+  },
+  {
+   "id": "w10-full-run-2a376e0",
+   "commit": "2a376e065786759519fe8eb6299ec72699e31af2",
+   "overlays": [],
+   "kind": "observed",
+   "started_utc": "2026-12-04T02:47:53Z",
+   "python": "3.11.18",
+   "probed_by_script_at": "ffbf19ac002abc824f73ec674b521b462dbaa2b1",
+   "tests": [
+    "tests/test_check_release_metadata.py",
+    "tests/test_hf_dry_run.py",
+    "tests/test_hf_publish.py",
+    "tests/test_snapshot_freshness.py"
+   ],
+   "refs_deleted_on_the_scratch_remote": [
+    "hillclimb/w1/vernier-artifact-release"
+   ],
+   "as_committed": {
+    "tests_asked": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_present": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "pytest_exit": 1,
+    "failed": [
+     "tests/test_check_release_metadata.py::test_repository_passes",
+     "tests/test_check_release_metadata.py::test_scratch_copy_passes",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `package_lock_sha256` is 0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `repo_card_digest` is sha256:0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.dataset.staged_configs` is not what this checkout derives]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.model.check_errors` is not what this checkout derives]",
+     "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+     "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+     "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+    ],
+    "files_failed": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "summary": [
+     "9 failed, 99 passed, 2 skipped"
+    ],
+    "log_sha256": "f8652920c58499c085314d66e569061b996f87e4581aed497191b53fe7291d6d",
+    "derived_half": {
+     "asked": true,
+     "local_part_errors": [],
+     "targets_not_equal": {},
+     "derived_half_is_the_checkouts": true,
+     "plan_built_from_commit": "2d2a3a206115d10c086f9280c45822e629288961"
+    }
+   },
+   "removal": {
+    "apply_removal_exit": 0,
+    "space_stats_exit": 0,
+    "commit_exit": 0,
+    "files_changed": [
+     "docs/DECISIONS.md",
+     "docs/HANDOFF.md",
+     "docs/HISTORY-WAIVER-CLEANUP.json",
+     "docs/HISTORY-WAIVER-CLEANUP.md",
+     "docs/PRIVACY-CI.md",
+     "docs/patches/history-waiver-removal.patch",
+     "scripts/secret_scan.py",
+     "space/public/data/stats.json"
+    ],
+    "entry_appended": [
+     "D179"
+    ]
+   },
+   "after_the_removal": {
+    "tests_asked": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_present": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "pytest_exit": 1,
+    "failed": [
+     "tests/test_check_release_metadata.py::test_repository_passes",
+     "tests/test_check_release_metadata.py::test_scratch_copy_passes",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `package_lock_sha256` is 0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `repo_card_digest` is sha256:0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.dataset.staged_configs` is not what this checkout derives]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.model.check_errors` is not what this checkout derives]",
+     "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+     "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+     "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+    ],
+    "files_failed": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "summary": [
+     "9 failed, 99 passed, 2 skipped"
+    ],
+    "log_sha256": "ffa7b254927190155fee7b22e92d29d21e2cae69e297aee58dc75c6e7d471b1d",
+    "derived_half": {
+     "asked": true,
+     "local_part_errors": [],
+     "targets_not_equal": {},
+     "derived_half_is_the_checkouts": true,
+     "plan_built_from_commit": "2d2a3a206115d10c086f9280c45822e629288961"
+    }
+   },
+   "ended_utc": "2026-12-04T02:53:42Z"
+  },
+  {
+   "id": "d149-first-four-af09baa",
+   "commit": "af09baa4ce4344d408c0e4e19e9ed2c8c9e30e43",
+   "overlays": [],
+   "kind": "observed",
+   "started_utc": "2026-12-04T02:53:46Z",
+   "python": "3.11.18",
+   "probed_by_script_at": "c139815eab6f5b43f87c7846e39be5386f3bb3d7",
+   "tests": [
+    "tests/test_check_release_metadata.py",
+    "tests/test_hf_dry_run.py",
+    "tests/test_hf_publish.py",
+    "tests/test_snapshot_freshness.py"
+   ],
+   "refs_deleted_on_the_scratch_remote": [
+    "hillclimb/w1/vernier-artifact-release"
+   ],
+   "as_committed": {
+    "tests_asked": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_present": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "pytest_exit": 1,
+    "failed": [
+     "tests/test_check_release_metadata.py::test_repository_passes",
+     "tests/test_check_release_metadata.py::test_scratch_copy_passes",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `package_lock_sha256` is 0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `repo_card_digest` is sha256:0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.dataset.staged_configs` is not what this checkout derives]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.model.check_errors` is not what this checkout derives]",
+     "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+     "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+     "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+    ],
+    "files_failed": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "summary": [
+     "9 failed, 99 passed, 2 skipped"
+    ],
+    "log_sha256": "e52277a8cccefef1a41155ab26749a67fff818bdecbbf9f9dcd42fc32dd6b717",
+    "derived_half": {
+     "asked": true,
+     "local_part_errors": [],
+     "targets_not_equal": {},
+     "derived_half_is_the_checkouts": true,
+     "plan_built_from_commit": "19ee2081624e8aa49717cb95f1b8e81c9b08e6cc"
+    }
+   },
+   "removal": {
+    "apply_removal_exit": 0,
+    "space_stats_exit": 0,
+    "commit_exit": 0,
+    "files_changed": [
+     "docs/DECISIONS.md",
+     "docs/HANDOFF.md",
+     "docs/HISTORY-WAIVER-CLEANUP.json",
+     "docs/HISTORY-WAIVER-CLEANUP.md",
+     "docs/PRIVACY-CI.md",
+     "docs/patches/history-waiver-removal.patch",
+     "scripts/secret_scan.py",
+     "space/public/data/stats.json"
+    ],
+    "entry_appended": [
+     "D150"
+    ]
+   },
+   "after_the_removal": {
+    "tests_asked": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_present": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "pytest_exit": 1,
+    "failed": [
+     "tests/test_check_release_metadata.py::test_repository_passes",
+     "tests/test_check_release_metadata.py::test_scratch_copy_passes",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `package_lock_sha256` is 0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `repo_card_digest` is sha256:0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.dataset.staged_configs` is not what this checkout derives]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.model.check_errors` is not what this checkout derives]",
+     "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+     "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+     "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+    ],
+    "files_failed": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "summary": [
+     "9 failed, 99 passed, 2 skipped"
+    ],
+    "log_sha256": "da6453182635bf90df75b2af43128b6f5066767bedddd23b7f27b91b163c5697",
+    "derived_half": {
+     "asked": true,
+     "local_part_errors": [],
+     "targets_not_equal": {},
+     "derived_half_is_the_checkouts": true,
+     "plan_built_from_commit": "19ee2081624e8aa49717cb95f1b8e81c9b08e6cc"
+    }
+   },
+   "ended_utc": "2026-12-04T02:58:52Z"
+  },
+  {
+   "id": "w13-rehearsed-34be031",
+   "commit": "34be0317b52a725a6fb6bccb084e731af8bd72d7",
+   "overlays": [],
+   "kind": "observed",
+   "started_utc": "2026-12-04T02:55:57Z",
+   "python": "3.11.18",
+   "probed_by_script_at": "c139815eab6f5b43f87c7846e39be5386f3bb3d7",
+   "tests": [
+    "tests/test_check_release_metadata.py",
+    "tests/test_hf_dry_run.py",
+    "tests/test_hf_publish.py",
+    "tests/test_snapshot_freshness.py"
+   ],
+   "refs_deleted_on_the_scratch_remote": [
+    "hillclimb/w1/vernier-artifact-release"
+   ],
+   "as_committed": {
+    "tests_asked": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_present": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "pytest_exit": 1,
+    "failed": [
+     "tests/test_check_release_metadata.py::test_repository_passes",
+     "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+     "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+     "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+    ],
+    "files_failed": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "summary": [
+     "4 failed, 104 passed, 2 skipped"
+    ],
+    "log_sha256": "210d6749b287bbf8f04c01fa6ef77cdfefd2c1537b2e8dc7793f3e23d4b33dd0",
+    "derived_half": {
+     "asked": true,
+     "local_part_errors": [],
+     "targets_not_equal": {},
+     "derived_half_is_the_checkouts": true,
+     "plan_built_from_commit": "c57fc9c7c67c50d3d3afb6355a091125928dc592"
+    }
+   },
+   "removal": {
+    "apply_removal_exit": 0,
+    "space_stats_exit": 0,
+    "commit_exit": 0,
+    "files_changed": [
+     "docs/DECISIONS.md",
+     "docs/HANDOFF.md",
+     "docs/HISTORY-WAIVER-CLEANUP.json",
+     "docs/HISTORY-WAIVER-CLEANUP.md",
+     "docs/PRIVACY-CI.md",
+     "docs/patches/history-waiver-removal.patch",
+     "scripts/secret_scan.py",
+     "space/public/data/stats.json"
+    ],
+    "entry_appended": [
+     "D211"
+    ]
+   },
+   "after_the_removal": {
+    "tests_asked": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_present": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "pytest_exit": 1,
+    "failed": [
+     "tests/test_check_release_metadata.py::test_repository_passes",
+     "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+     "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+     "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+    ],
+    "files_failed": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "summary": [
+     "4 failed, 104 passed, 2 skipped"
+    ],
+    "log_sha256": "9d0609e3e167f29b06765c08d6f02bcce968e68441a5101272a549116d1029b7",
+    "derived_half": {
+     "asked": true,
+     "local_part_errors": [],
+     "targets_not_equal": {},
+     "derived_half_is_the_checkouts": true,
+     "plan_built_from_commit": "c57fc9c7c67c50d3d3afb6355a091125928dc592"
+    }
+   },
+   "ended_utc": "2026-12-04T03:02:54Z"
+  },
+  {
+   "id": "head-with-plan-of-6124d48",
+   "commit": "0cff5563cca694067f1d862a04274ed3f213bc92",
+   "overlays": [
+    {
+     "path": "docs/HF-PUBLISH-PLAN.json",
+     "from_commit": "6124d48684ec826437fba99b8dc2823d6466e3b6"
+    },
+    {
+     "path": "docs/HF-PUBLISH-PLAN.md",
+     "from_commit": "6124d48684ec826437fba99b8dc2823d6466e3b6"
+    }
+   ],
+   "kind": "constructed",
+   "started_utc": "2026-12-04T02:31:57Z",
+   "python": "3.11.18",
+   "probed_by_script_at": "06f2888891b7a507d63329e4f9dfeefd81401ff9",
+   "tests": [
+    "tests/test_check_release_metadata.py",
+    "tests/test_hf_dry_run.py",
+    "tests/test_hf_publish.py",
+    "tests/test_snapshot_freshness.py"
+   ],
+   "refs_deleted_on_the_scratch_remote": [
+    "hillclimb/w1/vernier-artifact-release"
+   ],
+   "overlay_changed": [
+    "docs/HF-PUBLISH-PLAN.json",
+    "docs/HF-PUBLISH-PLAN.md"
+   ],
+   "as_committed": {
+    "tests_asked": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_present": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "pytest_exit": 1,
+    "failed": [
+     "tests/test_hf_dry_run.py::test_the_committed_plans_derived_half_is_what_this_checkout_derives",
+     "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+     "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+     "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+    ],
+    "files_failed": [
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "summary": [
+     "4 failed, 104 passed, 2 skipped"
+    ],
+    "log_sha256": "3449a06b706571d530dca45cd66b688b2a9d2f15ba9a63388c285249e6cc61c4",
+    "derived_half": {
+     "asked": true,
+     "local_part_errors": [],
+     "targets_not_equal": {
+      "dataset": {
+       "keys": [
+        "staged"
+       ],
+       "staged_files": [
+        "results/judge_error_dependence_posthoc.json"
+       ]
+      }
+     },
+     "derived_half_is_the_checkouts": false,
+     "plan_built_from_commit": "a78e464f8bb87a90a6397971a804b827b1090b9e"
+    }
+   },
+   "removal": {
+    "apply_removal_exit": 0,
+    "space_stats_exit": 0,
+    "commit_exit": 0,
+    "files_changed": [
+     "docs/DECISIONS.md",
+     "docs/HANDOFF.md",
+     "docs/HISTORY-WAIVER-CLEANUP.json",
+     "docs/HISTORY-WAIVER-CLEANUP.md",
+     "docs/PRIVACY-CI.md",
+     "docs/patches/history-waiver-removal.patch",
+     "scripts/secret_scan.py",
+     "space/public/data/stats.json"
+    ],
+    "entry_appended": [
+     "D211"
+    ]
+   },
+   "after_the_removal": {
+    "tests_asked": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_present": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "pytest_exit": 1,
+    "failed": [
+     "tests/test_check_release_metadata.py::test_repository_passes",
+     "tests/test_hf_dry_run.py::test_the_committed_plans_derived_half_is_what_this_checkout_derives",
+     "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+     "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+     "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+    ],
+    "files_failed": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "summary": [
+     "5 failed, 103 passed, 2 skipped"
+    ],
+    "log_sha256": "34fdf03b4632d574335053ecdcea53b00d9307d703d315e64a996e963dff5aaa",
+    "derived_half": {
+     "asked": true,
+     "local_part_errors": [],
+     "targets_not_equal": {
+      "dataset": {
+       "keys": [
+        "staged"
+       ],
+       "staged_files": [
+        "results/judge_error_dependence_posthoc.json"
+       ]
+      }
+     },
+     "derived_half_is_the_checkouts": false,
+     "plan_built_from_commit": "a78e464f8bb87a90a6397971a804b827b1090b9e"
+    }
+   },
+   "ended_utc": "2026-12-04T02:41:54Z"
+  },
+  {
+   "id": "head-with-test-file-before-3f5878d",
+   "commit": "0cff5563cca694067f1d862a04274ed3f213bc92",
+   "overlays": [
+    {
+     "path": "tests/test_hf_dry_run.py",
+     "from_commit": "54368c14600a015fd3ebab67114d52965fc0c62e"
+    }
+   ],
+   "kind": "constructed",
+   "started_utc": "2026-12-04T02:42:01Z",
+   "python": "3.11.18",
+   "probed_by_script_at": "ffbf19ac002abc824f73ec674b521b462dbaa2b1",
+   "tests": [
+    "tests/test_check_release_metadata.py",
+    "tests/test_hf_dry_run.py",
+    "tests/test_hf_publish.py",
+    "tests/test_snapshot_freshness.py"
+   ],
+   "refs_deleted_on_the_scratch_remote": [
+    "hillclimb/w1/vernier-artifact-release"
+   ],
+   "overlay_changed": [
+    "tests/test_hf_dry_run.py"
+   ],
+   "as_committed": {
+    "tests_asked": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_present": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "pytest_exit": 0,
+    "failed": [],
+    "files_failed": [],
+    "summary": [
+     "108 passed, 2 skipped"
+    ],
+    "log_sha256": "2fcc7ea186d0f24380e9e66e7a19abfb6b59aaf88f184d4570adfc6d46595703",
+    "derived_half": {
+     "asked": true,
+     "local_part_errors": [],
+     "targets_not_equal": {},
+     "derived_half_is_the_checkouts": true,
+     "plan_built_from_commit": "8169b5ef04c10fae977a6391ede8f608c18e6c35"
+    }
+   },
+   "removal": {
+    "apply_removal_exit": 0,
+    "space_stats_exit": 0,
+    "commit_exit": 0,
+    "files_changed": [
+     "docs/DECISIONS.md",
+     "docs/HANDOFF.md",
+     "docs/HISTORY-WAIVER-CLEANUP.json",
+     "docs/HISTORY-WAIVER-CLEANUP.md",
+     "docs/PRIVACY-CI.md",
+     "docs/patches/history-waiver-removal.patch",
+     "scripts/secret_scan.py",
+     "space/public/data/stats.json"
+    ],
+    "entry_appended": [
+     "D211"
+    ]
+   },
+   "after_the_removal": {
+    "tests_asked": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_present": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "pytest_exit": 1,
+    "failed": [
+     "tests/test_check_release_metadata.py::test_repository_passes",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `package_lock_sha256` is 0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `repo_card_digest` is sha256:0; this checkout gives ]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.dataset.staged_configs` is not what this checkout derives]",
+     "tests/test_hf_dry_run.py::test_a_plan_whose_derived_values_this_checkout_does_not_produce_is_refused[<lambda>-plan `targets.model.check_errors` is not what this checkout derives]",
+     "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+     "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+     "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+    ],
+    "files_failed": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "summary": [
+     "8 failed, 100 passed, 2 skipped"
+    ],
+    "log_sha256": "eb2446e356874ca72240b6d8c55c7bcc27e97f344c48d808debc3a76d85188b3",
+    "derived_half": {
+     "asked": true,
+     "local_part_errors": [],
+     "targets_not_equal": {},
+     "derived_half_is_the_checkouts": true,
+     "plan_built_from_commit": "8169b5ef04c10fae977a6391ede8f608c18e6c35"
+    }
+   },
+   "ended_utc": "2026-12-04T02:48:48Z"
+  },
+  {
+   "id": "head-with-plan-of-617f0d5",
+   "commit": "0cff5563cca694067f1d862a04274ed3f213bc92",
+   "overlays": [
+    {
+     "path": "docs/HF-PUBLISH-PLAN.json",
+     "from_commit": "617f0d53954f47e08e66c3b22538c54e5fc51231"
+    },
+    {
+     "path": "docs/HF-PUBLISH-PLAN.md",
+     "from_commit": "617f0d53954f47e08e66c3b22538c54e5fc51231"
+    }
+   ],
+   "kind": "constructed",
+   "started_utc": "2026-12-04T02:48:52Z",
+   "python": "3.11.18",
+   "probed_by_script_at": "ffbf19ac002abc824f73ec674b521b462dbaa2b1",
+   "tests": [
+    "tests/test_check_release_metadata.py",
+    "tests/test_hf_dry_run.py",
+    "tests/test_hf_publish.py",
+    "tests/test_snapshot_freshness.py"
+   ],
+   "refs_deleted_on_the_scratch_remote": [
+    "hillclimb/w1/vernier-artifact-release"
+   ],
+   "overlay_changed": [
+    "docs/HF-PUBLISH-PLAN.json",
+    "docs/HF-PUBLISH-PLAN.md"
+   ],
+   "as_committed": {
+    "tests_asked": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_present": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "pytest_exit": 1,
+    "failed": [
+     "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+     "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+     "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+    ],
+    "files_failed": [
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "summary": [
+     "3 failed, 105 passed, 2 skipped"
+    ],
+    "log_sha256": "2101cda42fa241e8f72318bf1d47ed5a948132575537e06fa828f3d001763405",
+    "derived_half": {
+     "asked": true,
+     "local_part_errors": [],
+     "targets_not_equal": {},
+     "derived_half_is_the_checkouts": true,
+     "plan_built_from_commit": "4b8bdf3c7bbab37abe88e3452577b236bac3d9f2"
+    }
+   },
+   "removal": {
+    "apply_removal_exit": 0,
+    "space_stats_exit": 0,
+    "commit_exit": 0,
+    "files_changed": [
+     "docs/DECISIONS.md",
+     "docs/HANDOFF.md",
+     "docs/HISTORY-WAIVER-CLEANUP.json",
+     "docs/HISTORY-WAIVER-CLEANUP.md",
+     "docs/PRIVACY-CI.md",
+     "docs/patches/history-waiver-removal.patch",
+     "scripts/secret_scan.py",
+     "space/public/data/stats.json"
+    ],
+    "entry_appended": [
+     "D211"
+    ]
+   },
+   "after_the_removal": {
+    "tests_asked": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "tests_present": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_dry_run.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "pytest_exit": 1,
+    "failed": [
+     "tests/test_check_release_metadata.py::test_repository_passes",
+     "tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree",
+     "tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages",
+     "tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree"
+    ],
+    "files_failed": [
+     "tests/test_check_release_metadata.py",
+     "tests/test_hf_publish.py",
+     "tests/test_snapshot_freshness.py"
+    ],
+    "summary": [
+     "4 failed, 104 passed, 2 skipped"
+    ],
+    "log_sha256": "c1e4abc14beaed0612bdb84e6d8a04ad4d6ccdd59fb954dd731e898f066e24e8",
+    "derived_half": {
+     "asked": true,
+     "local_part_errors": [],
+     "targets_not_equal": {},
+     "derived_half_is_the_checkouts": true,
+     "plan_built_from_commit": "4b8bdf3c7bbab37abe88e3452577b236bac3d9f2"
+    }
+   },
+   "ended_utc": "2026-12-04T02:55:52Z"
+  }
+ ]
+}

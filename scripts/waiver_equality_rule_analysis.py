@@ -394,8 +394,8 @@ def chain(rows: list[dict[str, Any]], is_after_change: Callable[[str], bool | No
     )
     behind = [r for r in early if cases(r, "as_committed")]
     link(
-        "On at least one of those commits the failure cases already failed before the removal, with the plan's derived half behind the tree: before `3f5878d` too, a fourth failure in a rehearsal's record did not show that the removal made it.",
-        (bool(behind) and all(r["as_committed"]["derived_half_is_the_checkouts"] is False for r in behind)) if early else None,
+        "On every one of those commits the failure cases already failed on the commit, before the removal (a rehearsal runs mid-close, on a commit whose snapshots are already behind): before `3f5878d` too, a fourth failure in a rehearsal's record did not show that the removal made it.",
+        len(behind) == len(early) if early else None,
         [r["id"] for r in behind],
         {r["id"]: {"as_committed": cases(r, "as_committed"), "derived_half_differs_in": r["as_committed"]["derived_half_differs_in"]} for r in early},
     )
