@@ -1,4 +1,51 @@
 {
+  "not_held": [
+    {
+      "cited_as": ".git/w13-verify/",
+      "cited_by": "docs/archive/objects/32b1c0f880fa8b3f31f6586ae8df4432c0fc201f8441e1fcf098d58b71644085.md",
+      "reason": "removed",
+      "recorded": {
+        "at_commit": "f09393a72707ed0072bba1c57c6ad3fc98ba7694",
+        "utc": "2026-12-04T02:04:39Z"
+      }
+    },
+    {
+      "cited_as": "extra.summary",
+      "cited_by": "docs/archive/objects/32b1c0f880fa8b3f31f6586ae8df4432c0fc201f8441e1fcf098d58b71644085.md",
+      "reason": "removed",
+      "recorded": {
+        "at_commit": "f09393a72707ed0072bba1c57c6ad3fc98ba7694",
+        "utc": "2026-12-04T02:04:39Z"
+      }
+    },
+    {
+      "cited_as": "hf-dry-run-w12plan.log",
+      "cited_by": "docs/archive/objects/32b1c0f880fa8b3f31f6586ae8df4432c0fc201f8441e1fcf098d58b71644085.md",
+      "reason": "removed",
+      "recorded": {
+        "at_commit": "f09393a72707ed0072bba1c57c6ad3fc98ba7694",
+        "utc": "2026-12-04T02:04:39Z"
+      }
+    },
+    {
+      "cited_as": "validate.log",
+      "cited_by": "docs/archive/objects/32b1c0f880fa8b3f31f6586ae8df4432c0fc201f8441e1fcf098d58b71644085.md",
+      "reason": "removed",
+      "recorded": {
+        "at_commit": "f09393a72707ed0072bba1c57c6ad3fc98ba7694",
+        "utc": "2026-12-04T02:04:40Z"
+      }
+    },
+    {
+      "cited_as": ".git/w13-scratch/",
+      "cited_by": "docs/archive/objects/e2337d29279f9f49a5896b3390de328cfb077ebc23027eb16a85dd7c132341f6.md",
+      "reason": "removed",
+      "recorded": {
+        "at_commit": "f09393a72707ed0072bba1c57c6ad3fc98ba7694",
+        "utc": "2026-12-04T02:04:40Z"
+      }
+    }
+  ],
   "objects": [
     {
       "backs": [

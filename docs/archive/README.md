@@ -122,6 +122,24 @@ column on one line is held by the gate.
 | wave 13 integration report [`e2337d29279f`](objects/e2337d29279f9f49a5896b3390de328cfb077ebc23027eb16a85dd7c132341f6.md) | `w13-reports/vernier-integration-files/` | 8 | `rehearse.log` | [`9d09a513bf32`](objects/9d09a513bf32ba1ef749432933b9a55fede045331ce93aa9d22497d7cde7fb52.log) | 329 | 2026-12-04T02:00:55Z |
 | wave 13 integration report [`e2337d29279f`](objects/e2337d29279f9f49a5896b3390de328cfb077ebc23027eb16a85dd7c132341f6.md) | `w13-reports/vernier-integration-files/` | 8 | `rehearse2.log` | [`e7190cd430e1`](objects/e7190cd430e18c5528edad5bd67f1c3a68931f481d92968c525e9382121ffd04.log) | 329 | 2026-12-04T02:00:55Z |
 
+A cited file named `hosted-<run>-<job>.log` is held to the archive's own observation of that run (rule 12):
+
+- [`b9f899dfbd14`](objects/b9f899dfbd14cc3d6e09b6a0db6fbf32d5edd7f99a55093d4a779e504217ea60.log) is the whole log of job `validate` of run 47227615101: its SHA-256 is the one the API served 2026-12-04T01:59:50Z (`b9f899dfbd14cc3d6e09b6a0db6fbf32d5edd7f99a55093d4a779e504217ea60`), and the 7 line(s) kept below are at their numbers in it.
+
+## Cited and not held
+
+What a report names and this archive does not have, in the report's words, with one of a fixed
+list of reasons (rule 13). A statement of absence, dated by its commit; it shows nothing of what
+the file held. The claims that rested on these files rest on the report alone.
+
+| Cited by | As (the report's words) | Line | Why it is not held | Recorded at commit | Recorded (UTC) |
+|---|---|---|---|---|---|
+| wave 13 independent verifier report [`32b1c0f880fa`](objects/32b1c0f880fa8b3f31f6586ae8df4432c0fc201f8441e1fcf098d58b71644085.md) | `.git/w13-verify/` | 9 | the directory that held it was removed from the machine before it was copied | `f09393a72707` | 2026-12-04T02:04:39Z |
+| wave 13 independent verifier report [`32b1c0f880fa`](objects/32b1c0f880fa8b3f31f6586ae8df4432c0fc201f8441e1fcf098d58b71644085.md) | `extra.summary` | 83 | the directory that held it was removed from the machine before it was copied | `f09393a72707` | 2026-12-04T02:04:39Z |
+| wave 13 independent verifier report [`32b1c0f880fa`](objects/32b1c0f880fa8b3f31f6586ae8df4432c0fc201f8441e1fcf098d58b71644085.md) | `hf-dry-run-w12plan.log` | 32 | the directory that held it was removed from the machine before it was copied | `f09393a72707` | 2026-12-04T02:04:39Z |
+| wave 13 independent verifier report [`32b1c0f880fa`](objects/32b1c0f880fa8b3f31f6586ae8df4432c0fc201f8441e1fcf098d58b71644085.md) | `validate.log` | 89 | the directory that held it was removed from the machine before it was copied | `f09393a72707` | 2026-12-04T02:04:40Z |
+| wave 13 integration report [`e2337d29279f`](objects/e2337d29279f9f49a5896b3390de328cfb077ebc23027eb16a85dd7c132341f6.md) | `.git/w13-scratch/` | 8 | the directory that held it was removed from the machine before it was copied | `f09393a72707` | 2026-12-04T02:04:40Z |
+
 ## Runs, as GitHub reported them once finished
 
 One object per run: the run, its jobs and steps, and its artifacts' names and digests, as the API

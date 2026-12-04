@@ -84,8 +84,6 @@ DISPOSITIONS = ("retain", "release", "withdraw")
 NOT_DECIDED = "NOT DECIDED"
 # Rule 11 of the archive allows a lag of one wave and no more.
 MAX_ARCHIVE_LAG = 1
-# A path in a report's backticks that the archive could hold as a cited file.
-_CITED_PATH = re.compile(r"`(\.git/[\w./-]+(?:" + "|".join(re.escape(s) for s in ea.CITED_SUFFIXES) + r"))`")
 
 
 def _sha(data: bytes) -> str:
@@ -420,6 +418,12 @@ def archive_lag(root: Path, env: dict[str, str] | None = None) -> dict[str, Any]
     closures = ea.wave_closure(root, manifest)
     closed = [int(c["wave"]) for c in closures if c["state"] == ea.CLOSED]
     newest = max(closed) if closed else None
+    # The run record is retaken at a close, and a branch cut from an integrated head is not named
+    # like one: both can name an older wave than the archive already holds reports of. A report
+    # of wave N about an ancestor of this commit shows the tree is of that integration at least.
+    reported = [int(c["wave"]) for c in closures if c["commits"] and (gate.history_available(root) is not None or all(ea._is_commit(root, x) and ea._is_ancestor(root, x, "HEAD") for x in c["commits"]))]
+    if reported and (wave is None or max(reported) > wave):
+        wave, where = max(reported), f"{ea.ARCHIVE}/ holds a report of it about a commit this one descends from; the run record names an older wave or none"
     open_waves = {int(c["wave"]): str(c["state"]) for c in closures if c["state"] != ea.CLOSED and int(c["wave"]) >= ea.FIRST_COMPLETE_WAVE}
     return {
         "integration_wave": wave,
@@ -436,18 +440,15 @@ def archive_lag(root: Path, env: dict[str, str] | None = None) -> dict[str, Any]
 
 
 def cited_files(root: Path) -> list[dict[str, Any]]:
-    """For the newest archived wave: every `.git/...` file its reports name in backticks, and whether the archive holds it."""
-    manifest = ea.load_manifest(root)
-    reports = [e for e in manifest["objects"] if e["kind"] == ea.REPORT]
-    if not reports:
-        return []
-    newest = max(int(e["wave"]) for e in reports)
-    held = {(e["cited_by"], e["cited_as"]) for e in manifest["objects"] if e["kind"] == ea.CITED}
-    out = []
-    for entry in sorted((e for e in reports if int(e["wave"]) == newest), key=lambda e: str(e.get("role"))):
-        for path in sorted(set(_CITED_PATH.findall((root / entry["object"]).read_text()))):
-            out.append({"wave": newest, "role": str(entry.get("role")), "cited_as": path, "archived": (entry["object"], path) in held})
-    return out
+    """For the newest archived wave: every scratch file or work directory its reports name in backticks, and what the archive says of it.
+
+    The reading is `scripts/evidence_archive.py::citation_coverage`'s: held, declared not held
+    (rule 13 of the archive), or neither.
+    """
+    return [
+        {"wave": c["wave"], "role": c["role"], "cited_as": c["cited_as"], "archived": c["state"] == "held", "state": c["state"]}
+        for c in ea.citation_coverage(root, ea.load_manifest(root))
+    ]
 
 
 def status(root: Path, env: dict[str, str] | None = None) -> tuple[list[str], list[str]]:
@@ -501,7 +502,9 @@ def status(root: Path, env: dict[str, str] | None = None) -> tuple[list[str], li
         for cited in cited_files(root):
             notes.append(
                 f"archive: wave {cited['wave']} {cited['role'].replace('-', ' ')} names `{cited['cited_as']}`: "
-                f"{'held as a cited file' if cited['archived'] else 'not in the archive (it is on the machine that wrote the report)'}"
+                + {"held": "held as a cited file", "declared not held": "declared not held in the archive's manifest; the claim rests on the report alone"}.get(
+                    cited["state"], "neither held nor declared not held (`make evidence-archive-cite` or `make evidence-archive-not-held`)"
+                )
             )
     return findings, notes
 

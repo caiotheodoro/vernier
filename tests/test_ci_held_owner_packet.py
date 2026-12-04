@@ -328,8 +328,25 @@ def test_the_archive_is_at_most_one_wave_behind_and_holds_the_twelfth_wave_close
     # the twelfth verifier named the held run; the archive backs it
     assert 12 in {n["wave"] for n in packet.reports_naming(_REPO, _HELD)}
     # every scratch log its reports name in backticks, of a kind the archive takes, is held
+    # of the newest wave: every scratch file its reports name is held or is declared not held; none is passed over
     cited = packet.cited_files(_REPO)
-    assert all(c["archived"] for c in cited if c["wave"] == 12)
+    assert cited and all(c["state"] in ("held", "declared not held") for c in cited)
+    assert all(c["archived"] == (c["state"] == "held") for c in cited)
+
+
+def test_an_archive_ahead_of_the_run_record_is_not_a_negative_lag() -> None:
+    """Wave 13 closed no run record, so `docs/CI-RUNS.json` names wave 12 while the archive holds wave 13 closed.
+
+    Read from the run record alone the lag was minus one. The archive's own reports, about a
+    commit this one descends from, say which integration the tree is of at least.
+    """
+    record_only, _ = ea.integration_wave(_REPO, env={})
+    lag = packet.archive_lag(_REPO, env={})
+    assert lag["integration_wave"] >= max(record_only or 0, lag["newest_closed_wave"])
+    assert lag["lag"] >= 0
+    closure = next(c for c in ea.wave_closure(_REPO, ea.load_manifest(_REPO)) if c["wave"] == 13)
+    assert closure["state"] == ea.CLOSED
+    assert 13 in {n["wave"] for n in packet.reports_naming(_REPO, _HELD)}
 
 
 def test_a_tree_two_waves_ahead_of_its_archive_is_refused() -> None:
