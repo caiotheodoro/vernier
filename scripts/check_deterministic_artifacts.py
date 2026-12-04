@@ -95,6 +95,8 @@ GENERATORS: tuple[Generator, ...] = (
     # minutes of one core, this gate runs twice in a hosted run and `check-reproduction` once more, and the hosted
     # job stops at 45 minutes. `python3 scripts/deff_interval_calibration_posthoc.py --check` compares the whole
     # file with a fresh run; `tests/test_deff_interval_calibration_posthoc.py` regenerates one cell in `make test`.
+    # D211: `make check-deff-interval-freshness` (in `validate`, no simulation) fails when the generator, a module
+    # it imports, a file it reads or the file itself is not that of the last full run's receipt.
     Generator("ppi-coverage", ("scripts/ppi_coverage_posthoc.py",), ("data/ppi_coverage_posthoc.json",)),
     # D133: reads the artifact above, so it runs after it.
     Generator("ppi-coverage-profile", ("scripts/ppi_coverage_profile_posthoc.py",), ("data/ppi_coverage_profile_posthoc.json",)),

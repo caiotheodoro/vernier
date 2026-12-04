@@ -90,6 +90,7 @@ STEPS: tuple[Step, ...] = (
     ),
     # D210: data/deff_interval_calibration_posthoc.json (D206) is not a step here; see the same note in
     # scripts/check_deterministic_artifacts.py. Its own `--check` is the whole-file comparison.
+    # D211: `make check-deff-interval-freshness` holds it to the receipt of its last full run.
     Step("ppi-coverage", ("scripts/ppi_coverage_posthoc.py",), ("data/ppi_coverage_posthoc.json",)),
     Step("ppi-coverage-profile", ("scripts/ppi_coverage_profile_posthoc.py",), ("data/ppi_coverage_profile_posthoc.json",)),
     Step("ppi-coverage-surface", ("scripts/ppi_coverage_surface_posthoc.py",), ("data/ppi_coverage_surface_posthoc.json",)),
