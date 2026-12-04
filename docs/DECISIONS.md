@@ -6569,7 +6569,7 @@ Written on `hillclimb/w13/vernier-adversarial-w12-statistical-release-audit`, cu
 
 **Reversal.** Each merge is one merge commit and reverts alone, in reverse order; a reverted branch's renumbered entry goes with it and the later numbers stay. Restoring the two registry lines is a revert of one commit and costs the minutes named above. Any revert that adds or removes a `docs/` JSON requires the fuzz reports, the survivors report and the adoption record to be retaken; any revert under `paper/` makes the candidate record stale; and any revert after the close makes every record of the close stale.
 
-## D211 — The order of a close's runs is asked by the order: a phase before the absence record, a refusal inside `make ci-record-close`, and the witness on the closed head (2026-12-04 UTC)
+## D216 — The order of a close's runs is asked by the order: a phase before the absence record, a refusal inside `make ci-record-close`, and the witness on the closed head (2026-12-04 UTC)
 
 **Status.** Post hoc, and tooling. No registered analysis, label, membership file, frozen or registered file, measurement or paper sentence is changed. Written on a worker branch of the fourteenth wave (`hillclimb/w14/vernier-close-runs-model-wiring`, base `0cff556`); the number is the next free one on that branch and an integration may renumber it. No observation is taken and no record of the close is retaken here; this entry and the added tests make the Space's count and the rehearsal's entry number one step staler, as every entry does.
 
