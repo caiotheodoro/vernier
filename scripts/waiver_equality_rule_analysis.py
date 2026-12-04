@@ -383,16 +383,33 @@ def chain(rows: list[dict[str, Any]], is_after_change: Callable[[str], bool | No
         [r["id"] for r in observed if r["as_committed"]["derived_half_asked"]],
         {r["id"]: {"as_committed": r["as_committed"]["derived_half_differs_in"], "after_the_removal": r["after_the_removal"]["derived_half_differs_in"]} for r in observed if r["as_committed"]["derived_half_asked"]},
     )
+    def cases(r: dict[str, Any], state: str) -> list[str]:
+        return [t for t in r[state]["fourth_tests_failed"] or [] if "[" in t]
+
     link(
-        "On every probed commit that has the fourth file as it was before `3f5878d`, the removal makes a test of the fourth file fail that passed on the commit: D149's sentence described the file as it then was.",
-        all(set(r["after_the_removal"]["fourth_tests_failed"] or []) > set(r["as_committed"]["fourth_tests_failed"] or []) for r in early) if early else None,
+        "On every probed commit that has the fourth file as it was before `3f5878d`, the file's failure cases (its parametrised test) fail on the tree the removal leaves: D149's sentence described the file as it then was.",
+        all(bool(cases(r, "after_the_removal")) for r in early) if early else None,
         [r["id"] for r in early],
         {r["id"]: {"as_committed": r["as_committed"]["fourth_tests_failed"], "after_the_removal": r["after_the_removal"]["fourth_tests_failed"]} for r in early},
     )
+    behind = [r for r in early if cases(r, "as_committed")]
+    link(
+        "On at least one of those commits the failure cases already failed before the removal, with the plan's derived half behind the tree: before `3f5878d` too, a fourth failure in a rehearsal's record did not show that the removal made it.",
+        (bool(behind) and all(r["as_committed"]["derived_half_is_the_checkouts"] is False for r in behind)) if early else None,
+        [r["id"] for r in behind],
+        {r["id"]: {"as_committed": cases(r, "as_committed"), "derived_half_differs_in": r["as_committed"]["derived_half_differs_in"]} for r in early},
+    )
     old_test = _row(rows, "head-with-test-file-before-3f5878d")
     link(
-        "Constructed: the integrated head with only the fourth file put back as it was before `3f5878d`. The file passes on that tree and fails after the removal, so that commit's change to the file is what stopped the removal from failing it.",
-        None if old_test is None else (not old_test["as_committed"]["fourth_tests_failed"] and bool(old_test["after_the_removal"]["fourth_tests_failed"])),
+        "Constructed: the integrated head with only the fourth file put back as it was before `3f5878d`. The file passes on that tree and after the removal fails in its failure cases and in nothing else, with the plan's derived half still the checkout's: that commit's change to the failure cases, which took the committed snapshots as a passing baseline, is what stopped the removal from failing the file.",
+        None
+        if old_test is None
+        else (
+            not old_test["as_committed"]["fourth_tests_failed"]
+            and bool(old_test["after_the_removal"]["fourth_tests_failed"])
+            and all("[" in t for t in old_test["after_the_removal"]["fourth_tests_failed"])
+            and old_test["after_the_removal"]["derived_half_is_the_checkouts"] is True
+        ),
         ["head-with-test-file-before-3f5878d"],
         None if old_test is None else {"as_committed": old_test["as_committed"]["fourth_tests_failed"], "after_the_removal": old_test["after_the_removal"]["fourth_tests_failed"]},
     )
