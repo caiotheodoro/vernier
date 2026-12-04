@@ -515,9 +515,239 @@ def test_this_history_has_no_finding_and_the_twelfth_close_has_the_shape_the_ord
             assert earlier["owed"] is False or earlier is seen["closes"][-1]
 
 
+# --- the wiring: where the order asks the model (N7 of the thirteenth verifier) --------------------
+
+
+def test_the_order_holds_the_runs_between_the_ledger_and_the_absence_record_and_on_the_closed_head() -> (
+    None
+):
+    keys = [p.key for p in cc.ORDER]
+    at = keys.index(cc.RUNS_SETTLED.key)
+    assert keys[at - 1] == "ci-red-ledger" and keys[at + 1] == "privacy-absence"
+    assert cc.RUNS_SETTLED.writes == () and cc.RUNS_SETTLED.retakes == ()
+    assert cc.RUNS_SETTLED.requires == ("ci-red-ledger",)
+    assert cc.RUNS_SETTLED.command == "make close-runs-preclose"
+    assert cc.CLOSED.command.endswith("&& make close-runs-witness")
+    assert "SETTLED" not in cc.CLOSED.command  # on a closed head it fails by construction
+    makefile = (_ROOT / "Makefile").read_text()
+    recipe = makefile.split("\nclose-runs-preclose:", 1)[1].split("\n\n", 1)[0]
+    assert (
+        "python3 scripts/close_runs.py preclose $(if $(CANDIDATE),--candidate)"
+        in recipe
+    )
+
+
+def test_the_absence_record_before_the_runs_are_held_is_free_to_the_chain_and_refused_here() -> (
+    None
+):
+    """`close_chain.violations` has no runs, so it lets the absence record pass the phase that
+    holds them. This walk does not."""
+    moved = cc._moved(cc.ORDER, "privacy-absence", "ci-red-ledger")
+    assert cc.violations(moved) == []
+    order = tuple(
+        q
+        for e in cr.executed(0)
+        if e.key not in ("privacy-absence", "close-runs-settled")
+        for q in (
+            (e, cc.ABSENCE_PHASE, cc.RUNS_SETTLED) if e.key == "ci-red-ledger" else (e,)
+        )
+    )
+    assert cr.phases(order) == moved
+    assert any(
+        "`privacy-absence` is taken and `close-runs-settled` has not held the runs"
+        in line
+        for line in cr.walk(order).violations
+    )
+
+
+@pytest.mark.parametrize("candidates", [0, 1, 2])
+@pytest.mark.parametrize("wide", [False, True])
+def test_every_absence_record_of_an_execution_follows_a_holding_of_the_runs(
+    candidates: int, wide: bool
+) -> None:
+    order = cr.phases(cr.executed(candidates, wide_fix=wide))
+    for at, phase in enumerate(order):
+        if cr.takes_the_absence_record(phase):
+            assert cr.holds_the_runs(order[at - 1]), phase.key
+
+
+def test_the_phase_that_holds_the_runs_does_not_ask_for_the_run_of_a_head_pushed_after_it() -> (
+    None
+):
+    """It is run before the candidate and the closed head are pushed. Held to say something
+    of either, the walk refuses: no commit records its own run."""
+    order = cr.executed(0)
+    for later in ("push-2", "push-3"):
+        claimed = tuple(
+            cr.Holds(e, (later,))
+            if isinstance(e, cc.Phase) and e.key == cc.RUNS_SETTLED.key
+            else e
+            for e in order
+        )
+        assert any(
+            f"`close-runs-settled` holds the run of `{later}`, which is pushed after it: {cr.NO_COMMIT_RECORDS_ITS_OWN_RUN}"
+            in line
+            for line in cr.walk(claimed).violations
+        )
+
+
+# --- before a close, in scratch repositories ------------------------------------------------------
+
+
+def _ledger(
+    red: list[tuple[int, str]] | None = None,
+    unfinished: list[tuple[int, str]] | None = None,
+    at: str = "",
+) -> str:
+    seen = {
+        "observed_at": "2100-01-01T00:00:00Z",
+        "taken_at_commit": at,
+        "unfinished": [
+            {"run_id": i, "head_sha": sha, "status": "in_progress"}
+            for i, sha in unfinished or []
+        ],
+        "runs_since_previous_observation": {"runs": []},
+    }
+    rows = [
+        {"run_id": i, "head_sha": sha, "conclusion": "failure", "created_at": "2020-01-01T00:00:00Z"}
+        for i, sha in red or []
+    ]  # fmt: skip
+    return json.dumps({"red_runs": rows, "observations": [seen] if unfinished else []})
+
+
+def test_before_a_close_a_head_an_earlier_close_left_must_have_a_finished_run_in_a_record_or_in_the_reading(
+    repo: Repo,
+) -> None:
+    _, left = _close(repo, 10)
+    head = repo.commit({"b": "b"})
+    seen = cr.preclose(repo.root)
+    assert seen["owed"] == [left] and seen["previous_closed_head"] == left
+    assert seen["reasons"] == [
+        f"no committed record lists a finished run of {left[:12]}, a head an earlier close left: `make ci-runs-all` with its branch (or `make ci-red-history-observe`) after its run has ended, and commit what it writes"
+    ]
+    assert cr.print_preclose(repo.root) == 1
+    listing = json.loads(_snapshot(head, 12, listed=[(11, left, "failure")]))
+    by_reading = cr.preclose(repo.root, candidate=True, taken=listing)
+    assert by_reading["reasons"] == []
+    assert by_reading["settled_by_the_reading"] == [left]
+    listing["branches"][BRANCH]["runs"][1].update(status="in_progress", conclusion=None)
+    assert cr.preclose(repo.root, candidate=True, taken=listing)["reasons"] == [
+        f"run 11 of {left[:12]}, a head an earlier close left, has not finished in this reading"
+    ]
+    without = json.loads(_snapshot(head, 12))
+    assert [
+        "this reading of the listing lists none" in r
+        for r in cr.preclose(repo.root, candidate=True, taken=without)["reasons"]
+    ] == [True]
+    repo.commit({cc.RUN_RECORD[0]: _snapshot(head, 12, "failure", listed=[(11, left, "success")])})  # fmt: skip
+    repo.commit({cc.LEDGER[0]: _ledger(red=[(12, head)])})
+    assert cr.preclose(repo.root)["reasons"] == []
+    assert cr.print_preclose(repo.root) == 0
+
+
+def test_before_a_close_a_red_run_of_a_head_pushed_since_the_last_close_must_be_in_the_ledger(
+    repo: Repo,
+) -> None:
+    pushed = repo.commit({"b": "b"})
+    repo.commit({cc.RUN_RECORD[0]: _snapshot(pushed, 9, "failure")})
+    # a tree without a ledger has none to be behind
+    assert cr.preclose(repo.root)["reasons"] == []
+    repo.commit({cc.LEDGER[0]: _ledger()})
+    head = repo.git("rev-parse", "HEAD")
+    assert cr.preclose(repo.root)["reasons"] == [
+        f"red run 9 of {pushed[:12]} is not in the ledger at {head[:12]}: `make ci-red-history`, before the absence record"
+    ]
+    repo.commit({cc.LEDGER[0]: _ledger(red=[(9, pushed)])})
+    seen = cr.preclose(repo.root)
+    assert seen["reasons"] == []
+    assert seen["pushed_heads"] == [
+        {"head_sha": pushed, "run_id": 9, "state": "failure"}
+    ]
+
+
+def test_before_a_close_a_run_no_record_lists_finished_can_still_end_red(
+    repo: Repo,
+) -> None:
+    pushed = repo.commit({"b": "b"})
+    at = repo.commit({"c": "c"})
+    repo.commit({cc.LEDGER[0]: _ledger(unfinished=[(9, pushed)], at=at)})
+    want = f"run 9 of {pushed[:12]} is unfinished in every committed record that lists it: it can still end red; retake the record after it ends"
+    assert cr.preclose(repo.root)["reasons"] == [want]
+    head = repo.git("rev-parse", "HEAD")
+    ended = json.loads(_snapshot(head, 12, listed=[(9, pushed, "success")]))
+    assert cr.preclose(repo.root, candidate=True, taken=ended)["reasons"] == []
+    ended["branches"][BRANCH]["runs"][1].update(status="queued", conclusion=None)
+    assert cr.preclose(repo.root, candidate=True, taken=ended)["reasons"] == [
+        want,
+        f"run 9 of {pushed[:12]} has not finished in this reading: it can still end red",
+    ]
+
+
+def test_before_a_close_under_the_order_the_candidate_is_the_stamp_alone_on_the_absence_record_alone(
+    repo: Repo,
+) -> None:
+    repo.commit({"scripts/close_chain.py": "# the order\n"})
+    repo.commit({cc.ABSENCE: "{}\n", "d": "d"})
+    head = repo.commit({cc.STAMP: _stamp("content")})
+    # not asked before the absence record
+    assert cr.preclose(repo.root)["reasons"] == []
+    assert cr.preclose(repo.root, candidate=True)["reasons"] == [
+        f"the commit before the candidate {head[:12]} is not the absence record alone"
+    ]
+    repo.commit({cc.ABSENCE: "{ }\n"})
+    late = repo.commit({"e": "e"})
+    assert cr.preclose(repo.root, candidate=True)["reasons"] == [
+        f"the candidate {late[:12]} is not a commit of the stamp alone"
+    ]
+    repo.commit({cc.ABSENCE: "{}\n"})
+    repo.commit({cc.STAMP: _stamp("again")})
+    assert cr.preclose(repo.root, candidate=True)["reasons"] == []
+    assert cr.print_preclose(repo.root, candidate=True) == 0
+
+
+def test_no_question_asked_before_a_close_is_of_the_heads_own_run(repo: Repo) -> None:
+    """A commit cannot observe itself. Whatever a reading says of the head's own run, red or
+    unfinished, `preclose` has no reason from it (the close asks GitHub for that run), and on
+    a head a close has just left the run that is owed is not a reason either, while
+    `witness --settled` still fails there by construction."""
+    repo.commit({"b": "b"})
+    head = repo.git("rev-parse", "HEAD")
+    for state in ("failure", None):
+        reading = json.loads(_snapshot(head, 12, state or "success"))
+        if state is None:
+            reading["branches"][BRANCH]["runs"][0].update(
+                status="in_progress", conclusion=None
+            )
+        seen = cr.preclose(repo.root, candidate=True, taken=reading)
+        assert seen["reasons"] == [] and seen["pushed_heads"] == []
+    _, left = _close(repo, 10)
+    seen = cr.preclose(repo.root)
+    assert seen["head"] == left and seen["owed"] == [] and seen["reasons"] == []
+    assert cr.witness(repo.root)["owed"] == [left]
+    assert cr.print_witness(repo.root, settled=True) == 1
+
+
+def test_on_this_history_every_owed_closed_head_and_no_other_is_a_reason_of_that_kind() -> (
+    None
+):
+    seen = cr.preclose(_ROOT)
+    if "error" in seen:
+        pytest.skip("this clone's history cannot be read (a shallow clone)")
+    named = [r for r in seen["reasons"] if "a head an earlier close left" in r]
+    assert len(named) == len(seen["owed"])
+    assert all(any(o[:12] in r for r in named) for o in seen["owed"])
+    assert seen["head"] not in seen["owed"]
+    assert all(p["head_sha"] != seen["head"] for p in seen["pushed_heads"])
+
+
 def test_the_make_targets_exist_and_are_no_prerequisite_of_validate() -> None:
     makefile = (_ROOT / "Makefile").read_text()
-    for target in ("check-close-runs", "close-runs-witness", "close-runs-page"):
+    for target in (
+        "check-close-runs",
+        "close-runs-witness",
+        "close-runs-page",
+        "close-runs-preclose",
+    ):
         assert f"\n{target}:" in makefile
     validate = next(
         line for line in makefile.splitlines() if line.startswith("validate:")

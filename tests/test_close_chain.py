@@ -78,6 +78,12 @@ def test_every_single_displacement_of_a_writing_phase_is_refused_or_is_a_known_f
         ("hf-plan-continuity", "ci-runs-record"),
         ("hf-plan-continuity", "ci-red-ledger"),
         ("privacy-absence", "paper-stamp"),
+        # `close-runs-settled` writes nothing and retakes no record, so this walk lets an offline
+        # record pass it, and lets the absence record come before it. The second is not free:
+        # `close_runs.walk` refuses it (tests/test_close_runs.py), since it has the runs this walk lacks.
+        ("runbook-rehearsal", "close-runs-settled"),
+        ("hf-plan-continuity", "close-runs-settled"),
+        ("privacy-absence", "ci-red-ledger"),
     }, sorted(free)
 
 

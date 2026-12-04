@@ -182,6 +182,10 @@ RUN_RECORD_PHASE = Phase(
     what="network, read-only; after the run of every pushed head has finished, so no run it lists can still end red",
 )  # fmt: skip
 LEDGER_PHASE = Phase("ci-red-ledger", "make ci-red-history", LEDGER, retakes=("ci-red-ledger",), what="offline; `make check-ci-red-history STRICT=1` passes after it")
+RUNS_SETTLED = Phase(
+    "close-runs-settled", "make close-runs-preclose", requires=("ci-red-ledger",),
+    what="offline, writes nothing; refuses while a closed head's run is in no committed record, a listed run of a head pushed since the last close is unfinished, or a red one is not in the ledger (`docs/CLOSE-RUNS.md`)",
+)  # fmt: skip
 ABSENCE_PHASE = Phase(
     "privacy-absence", "make privacy-record-absence", (ABSENCE,), retakes=("privacy-absence",), requires=(*VALIDATE_HELD, "hf-plan-continuity", "ci-red-ledger"),
     what="committed alone; `make check-privacy-receipt FRESH=1` passes here and only here",
@@ -195,13 +199,13 @@ CLOSE_RECORD = Phase(
 CLOSE_STAMP = Phase("ci-record-close-stamp", "(the same command, its second commit)", (STAMP_LINE,), retakes=("paper-stamp",))
 PUSH_CLOSED = Phase("push-3", "git push", push=True, requires=ALL_RECORDS, what="the closed head")
 CLOSED = Phase(
-    "closed", "make check-ci-record-close && make check-privacy-receipt CLOSE=1 && make check-ci-red-history STRICT=1 && make check-paper-stamp && make waiver-chain-status",
-    requires=ALL_RECORDS, what="offline, writes nothing; all five exit 0 on the closed head",
+    "closed", "make check-ci-record-close && make check-privacy-receipt CLOSE=1 && make check-ci-red-history STRICT=1 && make check-paper-stamp && make waiver-chain-status && make close-runs-witness",
+    requires=ALL_RECORDS, what="offline, writes nothing; all six exit 0 on the closed head (the last prints its run as owed: no commit records its own run)",
 )  # fmt: skip
 
 ORDER: tuple[Phase, ...] = (
     CONTENT, SPACE_STATS, REMOVAL_PATCH, POST_DELETE, RUNBOOK, PUSH_SNAPSHOT_HEAD, SNAPSHOTS, CONTINUITY_PHASE,
-    RUN_RECORD_PHASE, LEDGER_PHASE, ABSENCE_PHASE, STAMP_PHASE, PUSH_CANDIDATE, CLOSE_RECORD, CLOSE_STAMP, PUSH_CLOSED, CLOSED,
+    RUN_RECORD_PHASE, LEDGER_PHASE, RUNS_SETTLED, ABSENCE_PHASE, STAMP_PHASE, PUSH_CANDIDATE, CLOSE_RECORD, CLOSE_STAMP, PUSH_CLOSED, CLOSED,
 )  # fmt: skip
 
 
@@ -302,6 +306,11 @@ CONTROLS: tuple[Control, ...] = (
         "ledger-never-retaken-after-a-new-red-run", "the run record is retaken (not by the close) after the ledger and the ledger is left",
         _inserted(ORDER, Phase("ci-runs-again", "make ci-runs-all", (*RUN_RECORD, HANDOFF_BLOCK)), "ci-red-ledger"),
         ("`privacy-absence` needs `ci-red-ledger`, which `ci-runs-again` made stale",),
+    ),  # fmt: skip
+    Control(
+        "runs-held-before-the-ledger", "`make close-runs-preclose` run on the run record, before the ledger holds what the record lists",
+        _moved(ORDER, "close-runs-settled", "ci-runs-record"),
+        ("`close-runs-settled` needs `ci-red-ledger`, which no earlier phase has taken",),
     ),  # fmt: skip
     Control(
         "entry-after-the-rehearsal", "a decision entry appended after the post-delete rehearsal (what D194's commit did to the tenth wave's record)",
