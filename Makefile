@@ -118,28 +118,28 @@ check-paper-rc:  ## Offline (D118, D146): docs/PAPER-RC.md is the rendering of i
 paper-read-coverage:  ## (D183) Write docs/PAPER-READ-COVERAGE.{json,md}: which page of the candidate has been read at reading size by which read and by what kind of reader, and which listed defects a program can decide. PDF=path measures the candidate's PDF (refused unless its SHA-256 is the record's; needs poppler); without PDF it rerenders offline from the ledger and the stored measurements.
 	python3 scripts/paper_read_coverage.py $(if $(PDF),--measure $(PDF),--render)
 
-check-paper-read-coverage:  ## Offline (D183): docs/PAPER-READ-COVERAGE.{json,md} are what docs/PAPER-READ-LEDGER.json, the candidate record and the tree give, and the ledger claims no person's read without an attestation. In validate through `make check-paper-read-accounts` (D211), and in `make test` (tests/test_paper_read_coverage.py).
+check-paper-read-coverage:  ## Offline (D183): docs/PAPER-READ-COVERAGE.{json,md} are what docs/PAPER-READ-LEDGER.json, the candidate record and the tree give, and the ledger claims no person's read without an attestation. In validate through `make check-paper-read-accounts` (D217), and in `make test` (tests/test_paper_read_coverage.py).
 	python3 scripts/paper_read_coverage.py --check
 
 paper-read-debt:  ## (D195) Write docs/PAPER-READ-DEBT.{json,md}: of the paper in the tree (not the candidate record), which pages a program has read and which a person has not, by page text digest against the ledger. MEASURE=1 reads the PDF `make paper-source` built (needs poppler; refused if that build is not of the tree's paper); DRAW=dir draws the pages no program has read (PAGES=6-9 for others) for a read; without either it rerenders offline. Builds, tags and uploads nothing.
 	python3 scripts/paper_read_debt.py $(if $(DRAW),--draw $(DRAW) $(if $(PAGES),--pages $(PAGES)),$(if $(MEASURE),--measure,--render))
 
-check-paper-read-debt:  ## Offline (D195): docs/PAPER-READ-DEBT.{json,md} are what the ledger, the candidate record and the tree give, and say so when the paper has changed since they were measured. In validate through `make check-paper-read-accounts` (D211), and in `make test` (tests/test_paper_read_debt.py).
+check-paper-read-debt:  ## Offline (D195): docs/PAPER-READ-DEBT.{json,md} are what the ledger, the candidate record and the tree give, and say so when the paper has changed since they were measured. In validate through `make check-paper-read-accounts` (D217), and in `make test` (tests/test_paper_read_debt.py).
 	python3 scripts/paper_read_debt.py --check
 
 paper-rc-reconcile:  ## Offline (D202): write docs/PAPER-RC-RECONCILE.{json,md}: the candidate record, the two page accounts and the ledger compared from committed files, a program's reads and a person's in separate columns, and which pages of a record rebuilt now would have no read behind them. Reads no PDF; builds, tags and uploads nothing.
 	python3 scripts/paper_rc_reconcile.py
 
-check-paper-rc-reconcile:  ## Offline (D202): docs/PAPER-RC-RECONCILE.{json,md} are what the committed records give, the records do not disagree, and with no attestation in the ledger no generated page or paper help line speaks of a read other than a program's without denying it. In validate through `make check-paper-read-accounts` (D211), and in `make test` (tests/test_paper_rc_reconcile.py).
+check-paper-rc-reconcile:  ## Offline (D202): docs/PAPER-RC-RECONCILE.{json,md} are what the committed records give, the records do not disagree, and with no attestation in the ledger no generated page or paper help line speaks of a read other than a program's without denying it. In validate through `make check-paper-read-accounts` (D217), and in `make test` (tests/test_paper_rc_reconcile.py).
 	python3 scripts/paper_rc_reconcile.py --check
 
-paper-read-accounts:  ## Offline (D211), a phase of the close order (docs/CLOSE-CHAIN.md): rerender, in order, the handoff's statement about the candidate record, docs/PAPER-READ-COVERAGE.{json,md}, docs/PAPER-READ-DEBT.{json,md} and docs/PAPER-RC-RECONCILE.{json,md} from the committed records. After a paper edit they then say the record is stale and the page account is of an earlier paper. Reads no page and no PDF, measures nothing, and writes no read into the ledger: no page gains a reader of either kind by it.
+paper-read-accounts:  ## Offline (D217), a phase of the close order (docs/CLOSE-CHAIN.md): rerender, in order, the handoff's statement about the candidate record, docs/PAPER-READ-COVERAGE.{json,md}, docs/PAPER-READ-DEBT.{json,md} and docs/PAPER-RC-RECONCILE.{json,md} from the committed records. After a paper edit they then say the record is stale and the page account is of an earlier paper. Reads no page and no PDF, measures nothing, and writes no read into the ledger: no page gains a reader of either kind by it.
 	python3 scripts/paper_release_candidate.py --status
 	python3 scripts/paper_read_coverage.py --render
 	python3 scripts/paper_read_debt.py --render
 	python3 scripts/paper_rc_reconcile.py
 
-check-paper-read-accounts:  ## Offline, in validate (D211), writes nothing: the four checks of the page accounts as one (check-paper-rc-status, check-paper-read-coverage, check-paper-read-debt, check-paper-rc-reconcile), with one line that gives a program's reads and a person's as two counts, never added. A stale candidate record passes when every file calls it stale. In a clone without the candidate commit nothing is compared and it says so; CLOSE=1, asked of a closed head, refuses that.
+check-paper-read-accounts:  ## Offline, in validate (D217), writes nothing: the four checks of the page accounts as one (check-paper-rc-status, check-paper-read-coverage, check-paper-read-debt, check-paper-rc-reconcile), with one line that gives a program's reads and a person's as two counts, never added. A stale candidate record passes when every file calls it stale. In a clone without the candidate commit nothing is compared and it says so; CLOSE=1, asked of a closed head, refuses that.
 	python3 scripts/paper_rc_reconcile.py --accounts $(if $(CLOSE),--close)
 
 coverage-accounting: ## Offline: docs/COVERAGE-ACCOUNTING.md and data/coverage_accounting.json still equal a fresh run over the committed records.

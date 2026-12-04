@@ -6569,7 +6569,7 @@ Written on `hillclimb/w13/vernier-adversarial-w12-statistical-release-audit`, cu
 
 **Reversal.** Each merge is one merge commit and reverts alone, in reverse order; a reverted branch's renumbered entry goes with it and the later numbers stay. Restoring the two registry lines is a revert of one commit and costs the minutes named above. Any revert that adds or removes a `docs/` JSON requires the fuzz reports, the survivors report and the adoption record to be retaken; any revert under `paper/` makes the candidate record stale; and any revert after the close makes every record of the close stale.
 
-## D211 — The paper's page accounts are a record of the close order and a gate of `make validate`; a stale record is refused or says it is stale; the wording rule no longer takes a denial of something else for a denial of the read (2026-12-04 UTC)
+## D217 — The paper's page accounts are a record of the close order and a gate of `make validate`; a stale record is refused or says it is stale; the wording rule no longer takes a denial of something else for a denial of the read (2026-12-04 UTC)
 
 Written on `hillclimb/w14/vernier-paper-reconcile-close-wiring`. No earlier entry is edited. This entry types no result; the counts of the tables it speaks of are printed by the commands named beside them. The thirteenth-wave verifier's nonblocking N7 (the paper reconcile record is not wired into the close order or `make validate`) and N1 (no person has read any page; the candidate record is a program's measurement only).
 

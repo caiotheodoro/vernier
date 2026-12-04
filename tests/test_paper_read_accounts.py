@@ -1,4 +1,4 @@
-"""The paper's page accounts as a record of the close order and a gate of `make validate` (D211):
+"""The paper's page accounts as a record of the close order and a gate of `make validate` (D217):
 stale records are refused or say they are stale, and no wording lets a program's read pass
 for a person's. Attacks run in a copy; the tree is not written."""
 
