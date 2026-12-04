@@ -361,7 +361,7 @@ None of this describes the tree it sits in; `docs/archive/README.md` has the obj
   step by step are in that report, not typed here. It is evidence about the rule and none
   about the private text; the choice among A to D stays the owner's.
   The order was then rehearsed against hosted runs that end red (`make privacy-close-order`,
-  `docs/PRIVACY-CLOSE-ORDER.md`, D211): `CLOSE=1` passes at a candidate whose run ended red,
+  `docs/PRIVACY-CLOSE-ORDER.md`, D219): `CLOSE=1` passes at a candidate whose run ended red,
   since git holds no run, so a closed head is `CLOSE=1` beside `make check-ci-record-close`
   and neither alone. `make privacy-close-order-standing` places this head in the order and
   says whether a refusal of `FRESH=1` or `CLOSE=1` here is the order's; at the thirteenth

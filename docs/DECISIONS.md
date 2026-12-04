@@ -6569,7 +6569,7 @@ Written on `hillclimb/w13/vernier-adversarial-w12-statistical-release-audit`, cu
 
 **Reversal.** Each merge is one merge commit and reverts alone, in reverse order; a reverted branch's renumbered entry goes with it and the later numbers stay. Restoring the two registry lines is a revert of one commit and costs the minutes named above. Any revert that adds or removes a `docs/` JSON requires the fuzz reports, the survivors report and the adoption record to be retaken; any revert under `paper/` makes the candidate record stale; and any revert after the close makes every record of the close stale.
 
-## D211 — The close order of the two privacy statements is rehearsed against red heads: the position of a head is read from git, `CLOSE=1` is shown to pass at a red candidate, and a refusal the order predicts is told apart from one it does not (2026-12-04 UTC)
+## D219 — The close order of the two privacy statements is rehearsed against red heads: the position of a head is read from git, `CLOSE=1` is shown to pass at a red candidate, and a refusal the order predicts is told apart from one it does not (2026-12-04 UTC)
 
 **Status.** Post hoc, and bookkeeping about the close of an integration. No registered analysis, label, membership file, frozen or registered file is touched. No content comparison with `docs/private/` has run on any machine, and nothing here simulates one or is evidence about the private text. Written on a worker branch (`hillclimb/w14/vernier-privacy-absence-close-order-deepening`, base `0cff556`); the number is the integration's to keep or move.
 
