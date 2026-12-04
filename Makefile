@@ -592,6 +592,10 @@ ci-held-owner-packet-status:  ## Offline, writes nothing: what moves with every 
 ci-held-owner-packet-observe:  ## NETWORK, read-only GETs: fetch each held run's ci-provenance artifact from GitHub and write docs/observations/held-run-owner-packet/artifact-receipt.json (the zip's digest and each file's; the zip is not kept). A download needs GITHUB_TOKEN; it is sent only to api.github.com and never written. Then `make ci-held-owner-packet`.
 	python3 scripts/ci_held_owner_packet.py --observe-artifacts
 
+.PHONY: ci-held-owner-packet-rehearse
+ci-held-owner-packet-rehearse:  ## Offline, minutes, needs a clean tree: apply each disposition with git in its own clone of HEAD and write docs/observations/held-run-owner-packet/history-rehearsal.json (the paths git reports changed, and four committed gates' exit codes there before and after the generated records are rewritten). Moves nothing in this tree and chooses nothing. Then `make ci-held-owner-packet`.
+	python3 scripts/ci_held_owner_packet.py --rehearse-in-history
+
 BRANCH ?= $(shell git rev-parse --abbrev-ref HEAD)
 CONTAINED_IN ?= $(BRANCH)
 ALSO ?=
@@ -695,6 +699,13 @@ evidence-archive-close:  ## NETWORK, read-only GETs: close a wave in one command
 
 evidence-archive-cite:  ## Offline: archive one file a report cites (a log in its author's work directory), byte for byte, filed under that report. `make evidence-archive-cite FILE=<path> BY=<report object or digest prefix> [AS='<the report's words for it>']`. The gate holds the words to one line of the report (rule 10).
 	python3 scripts/evidence_archive.py add-cited --file $(FILE) --cited-by $(BY) $(if $(AS),--cited-as '$(AS)')
+
+.PHONY: evidence-archive-not-held evidence-archive-citations
+evidence-archive-not-held:  ## Offline: record that a file or directory a report cites is not in the archive. `make evidence-archive-not-held BY=<report object or digest prefix> AS='<the report's words for it>' REASON=<removed|too-large|not-a-kind>`. The gate holds the words to one line of the report and the reason to a fixed list (rule 13); it is a statement of absence, not evidence of what the file held.
+	python3 scripts/evidence_archive.py declare-not-held --cited-by $(BY) --cited-as '$(AS)' --reason $(REASON)
+
+evidence-archive-citations:  ## Offline, writes nothing: every scratch file or work directory the newest wave's reports name in backticks (WAVE=<n> for another), and whether the archive holds it, declares it not held, or neither (exit 1). Read from spelling, so not a gate of validate.
+	python3 scripts/evidence_archive.py citations $(if $(WAVE),--wave $(WAVE))
 
 evidence-archive-status:  ## Offline: rewrite the block of docs/HANDOFF.md that says which wave the archive holds last, how the runs on its commit ended, and whether an integration has been merged since. `make check-evidence-archive` holds it.
 	python3 scripts/evidence_archive.py status --write

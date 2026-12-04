@@ -136,6 +136,34 @@ the archive is for the lines a claim rests on, not for bulk.
     either ends with the file's own name or names a directory (ends with `/`) the file was
     in; it was archived at a commit that descends from the one the report is about.
 
+Three additions of the wave-14 archive lane (w13 verifier N5; no entry of `docs/DECISIONS.md`
+yet, for the reason above: the integration that merges this writes it).
+
+12. **A copy of a hosted log is the log GitHub served.** A cited file named
+    `hosted-<run id>-<job>.log` says what it is. Where the archive's observation of that run
+    kept lines of that job's log, the observation carries the SHA-256, the size and the line
+    count of the whole log as the API served it; the cited file must have that digest, size
+    and count, and every kept line at its number. So a report author's copy and this
+    archive's later download are held to each other, and the kept lines can be read in
+    context. A name that claims a run the archive has no log digest for is refused: nothing
+    says the bytes are that log.
+13. **What a report cites and the archive does not hold is said, in fixed words.** A work
+    directory is deleted with its machine; wave 13's verifier's logs were gone before they
+    were copied. `declare-not-held` records, per report, the report's own words for a file
+    or a directory and one of the reasons in `NOT_HELD_REASONS`; nothing else is typed. The
+    gate holds the words to one line of the report, the reason to that list, and refuses a
+    declaration for a file the archive does hold under the same words. A declaration is a
+    statement of absence by whoever ran the command, dated by its commit. It is not evidence
+    of what the file held.
+
+`citations` (offline) derives, for one wave, every scratch file or work directory a report
+names in backticks (`SCRATCH_CITATION`), and says of each whether it is held, declared not
+held, or neither. It exits 1 on a "neither". It is not part of `--check`: which backticked
+word is a file is a guess from its spelling, and a guess does not fail a gate.
+
+    python3 scripts/evidence_archive.py declare-not-held --cited-by <report> --cited-as <words> --reason <key>
+    python3 scripts/evidence_archive.py citations [--wave <n>]   # offline; default: the newest wave
+
 **An integration cannot close on an unarchived predecessor.** Until now the gate only made
 the handoff *say* the archive was behind (rule 9); wave 8 was integrated, verified and built
 on by thirty workers with its reports in no commit, and the gate was green throughout. Rule 11
@@ -222,6 +250,17 @@ FOREIGN = "of another history"
 # make's error line, a byte-gate refusal.
 DEFAULT_LOG_LINES = r"(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in [0-9.]+s|make(\[\d+\])?: \*\*\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)"
 PROJECT = "vernier"
+# Rule 12: a cited file with this name says it is the whole log of one job of one run.
+_HOSTED_LOG = re.compile(r"hosted-(\d{11})-([A-Za-z0-9_.-]+)\.log")
+# Rule 13: the reasons a cited file is not held. A key is stored; the sentence is printed.
+NOT_HELD_REASONS = {
+    "removed": "the directory that held it was removed from the machine before it was copied",
+    "too-large": f"it is larger than the {CITED_MAX_BYTES} bytes a cited file may have",
+    "not-a-kind": f"it does not end in one of {', '.join(CITED_SUFFIXES)}, or is not text",
+}
+# A backticked word of a report that is spelled like a scratch file or a work directory: a path
+# under .git/, a directory of files written beside the reports, or a bare *.log / *.summary name.
+SCRATCH_CITATION = re.compile(r"`((?:\.git/[\w./{},-]+)|(?:[\w./{},-]*-files/[\w./{},-]*)|(?:[\w.{},-]+\.(?:log|summary)))`")
 _INTEGRATED_BRANCH = re.compile(rf"hillclimb/w(\d+)-integrated-{PROJECT}")
 SETTLED_BY_RUN = "run"
 SETTLED_BY_LOG_LINE = "log-line"
@@ -283,6 +322,8 @@ def _write_manifest(root: Path, manifest: dict[str, Any]) -> None:
     manifest["objects"] = sorted(manifest["objects"], key=lambda e: (e["kind"], str(e.get("wave", "")), e["title"], e["sha256"]))
     if "settlements" in manifest:
         manifest["settlements"] = sorted(manifest["settlements"], key=_settlement_key)
+    if "not_held" in manifest:
+        manifest["not_held"] = sorted(manifest["not_held"], key=_not_held_key)
     (root / MANIFEST).parent.mkdir(parents=True, exist_ok=True)
     (root / MANIFEST).write_text(_dump(manifest))
     (root / INDEX).write_text(render(root, manifest))
@@ -443,6 +484,130 @@ def cited_errors(root: Path, manifest: dict[str, Any], *, head: str | None) -> l
     """Rule 10."""
     reports = {e["object"]: e for e in manifest["objects"] if e.get("kind") == REPORT}
     return [error for entry in manifest["objects"] if entry.get("kind") == CITED for error in _cited_entry_errors(root, reports, entry, head=head)]
+
+
+def hosted_log_errors(root: Path, manifest: dict[str, Any]) -> tuple[list[str], list[dict[str, Any]]]:
+    """Rule 12: (findings, one record per cited file that is a hosted log and is the log the archive saw served)."""
+    observations = _observations(root, manifest)
+    findings: list[str] = []
+    held: list[dict[str, Any]] = []
+    for entry in manifest["objects"]:
+        match = _HOSTED_LOG.fullmatch(str(entry.get("source", {}).get("file_name"))) if entry.get("kind") == CITED else None
+        if match is None:
+            continue
+        rel, run_id, job = str(entry["object"]), match.group(1), match.group(2)
+        blocks = [b for b in (observations.get(run_id, ({}, {}))[1].get("log_excerpts") or []) if b.get("job") == job]
+        if len(blocks) != 1:
+            findings.append(
+                f"{rel}: its name says it is the log of job {job!r} of run {run_id}, and the archive's observation of that run "
+                f"{'has no digest of that log' if not blocks else 'has more than one'}: nothing holds these bytes to what GitHub served"
+            )
+            continue
+        block = blocks[0]
+        path = root / rel
+        data = path.read_bytes() if path.is_file() else b""
+        lines = data.decode("utf-8", errors="replace").splitlines()
+        if sha256(data) != block.get("log_sha256") or len(data) != block.get("log_bytes") or len(lines) != block.get("log_lines"):
+            findings.append(
+                f"{rel}: named as the log of job {job!r} of run {run_id}, and its digest, size or line count is not the one "
+                f"the observation recorded when GitHub served that log (SHA-256 {block.get('log_sha256')})"
+            )
+            continue
+        wrong = [m["line"] for m in block.get("matched") or [] if not (1 <= int(m["line"]) <= len(lines) and lines[int(m["line"]) - 1] == m["text"])]
+        if wrong:
+            findings.append(f"{rel}: kept line(s) {', '.join(str(n) for n in wrong)} of run {run_id}'s job {job!r} are not at those numbers in it")
+            continue
+        held.append({"object": rel, "run": run_id, "job": job, "log_sha256": block["log_sha256"], "served_utc": observations[run_id][1].get("retrieved_utc"), "kept_lines": len(block.get("matched") or [])})
+    return findings, held
+
+
+def _not_held_key(declaration: dict[str, Any]) -> tuple[str, str]:
+    return (str(declaration.get("cited_by")), str(declaration.get("cited_as")))
+
+
+def not_held_errors(root: Path, manifest: dict[str, Any], *, head: str | None) -> list[str]:
+    """Rule 13."""
+    reports = {e["object"]: e for e in manifest["objects"] if e.get("kind") == REPORT}
+    held = {(str(e.get("cited_by")), str(e.get("cited_as"))) for e in manifest["objects"] if e.get("kind") == CITED}
+    findings: list[str] = []
+    seen: set[tuple[str, str]] = set()
+    for declaration in manifest.get("not_held") or []:
+        key = _not_held_key(declaration)
+        name = f"not-held declaration {key[1]!r}"
+        if set(declaration) != {"cited_by", "cited_as", "reason", "recorded"}:
+            findings.append(f"{name}: a declaration has the fields cited_by, cited_as, reason and recorded, and no other: nothing in it is free text")
+        report = reports.get(key[0])
+        if report is None:
+            findings.append(f"{name}: filed under {key[0]!r}, which is not an archived report")
+            continue
+        text = (root / report["object"]).read_text() if (root / report["object"]).is_file() else ""
+        if _quoted_line(text, key[1]) is None:
+            findings.append(f"{name}: the {report['title']} does not have those words on one line")
+        if declaration.get("reason") not in NOT_HELD_REASONS:
+            findings.append(f"{name}: reason {declaration.get('reason')!r} is not one of {', '.join(NOT_HELD_REASONS)}")
+        if key in seen:
+            findings.append(f"{name}: declared twice under one report")
+        seen.add(key)
+        if not key[1].endswith("/") and key in held:
+            findings.append(f"{name}: the archive holds a file under those words of that report; it cannot also be declared not held")
+        at = str((declaration.get("recorded") or {}).get("at_commit"))
+        about = str(report.get("describes", {}).get("commit"))
+        if not _FULL_COMMIT.fullmatch(at):
+            findings.append(f"{name}: no full commit id says when it was recorded")
+        elif head is not None:
+            if not _is_commit(root, at) or not _is_ancestor(root, at, head):
+                findings.append(f"{name}: HEAD does not descend from the commit it was recorded at, {at[:12]}")
+            elif _is_commit(root, about) and not _is_ancestor(root, about, at):
+                findings.append(f"{name}: recorded at {at[:12]}, which does not descend from the commit its report is about, {about[:12]}")
+    return findings
+
+
+def declare_not_held(root: Path, *, cited_by: str, cited_as: str, reason: str, now: str | None = None) -> dict[str, Any]:
+    """Record that a file or directory a report cites is not in the archive, and why. Offline."""
+    why_not = history_available(root)
+    if why_not:
+        raise SystemExit(f"evidence-archive: cannot record here: {why_not}")
+    manifest = load_manifest(root)
+    report = _resolve(manifest, cited_by, REPORT)
+    declaration = {
+        "cited_by": report["object"],
+        "cited_as": cited_as,
+        "reason": reason,
+        "recorded": {"at_commit": _git(root, "rev-parse", "HEAD").stdout.decode().strip(), "utc": now or datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")},
+    }
+    candidate = {**manifest, "not_held": [*(manifest.get("not_held") or []), declaration]}
+    refused = [f for f in not_held_errors(root, candidate, head=declaration["recorded"]["at_commit"]) if f.startswith(f"not-held declaration {cited_as!r}")]
+    if refused:
+        raise SystemExit("evidence-archive: " + "; ".join(refused))
+    manifest["not_held"] = candidate["not_held"]
+    _write_manifest(root, manifest)
+    return declaration
+
+
+def citation_coverage(root: Path, manifest: dict[str, Any], wave: int | None = None) -> list[dict[str, Any]]:
+    """For one wave (default: the newest), every scratch file or directory its reports name, and what the archive says of it.
+
+    `state` is `held` (a cited file is filed under those words, or under a directory they are in,
+    or has that name), `declared not held`, or `neither`. Derived from spelling; see the docstring.
+    """
+    reports = [e for e in manifest["objects"] if e.get("kind") == REPORT and (root / e["object"]).is_file()]
+    if not reports:
+        return []
+    wave = max(int(e["wave"]) for e in reports) if wave is None else wave
+    out: list[dict[str, Any]] = []
+    for report in sorted((e for e in reports if int(e["wave"]) == wave), key=lambda e: str(e.get("role"))):
+        cited = [e for e in manifest["objects"] if e.get("kind") == CITED and e.get("cited_by") == report["object"]]
+        declared = {str(d.get("cited_as")): str(d.get("reason")) for d in manifest.get("not_held") or [] if d.get("cited_by") == report["object"]}
+        for words in sorted(set(SCRATCH_CITATION.findall((root / report["object"]).read_text()))):
+            objects = sorted(
+                str(e["object"])
+                for e in cited
+                if e.get("cited_as") == words or (not words.endswith("/") and "/" not in words and e.get("source", {}).get("file_name") == words) or (words.endswith("/") and str(e.get("cited_as")).endswith(words))
+            )
+            covering = next((d for d in declared if d == words or (d.endswith("/") and words.startswith(d))), None)
+            state = "held" if objects else "declared not held" if covering is not None else "neither"
+            out.append({"wave": wave, "role": str(report.get("role")), "report": report["object"], "cited_as": words, "state": state, "objects": objects, "reason": declared.get(covering) if covering is not None and not objects else None})
+    return out
 
 
 # --- rule 11: which integration this tree is of, and what it must therefore hold -------------
@@ -1236,6 +1401,40 @@ def render(root: Path, manifest: dict[str, Any]) -> str:
                 f"| {report['title'] + ' ' + _short(report['object']) if report else '**no such report**'} | `{entry.get('cited_as')}` | {_quoted_line(text, str(entry.get('cited_as')))} "
                 f"| `{entry['source']['file_name']}` | {_short(entry['object'])} | {entry['bytes']} | {entry['archived']['utc']} |"
             )
+    _, hosted = hosted_log_errors(root, manifest)
+    if hosted:
+        lines += [
+            "",
+            "A cited file named `hosted-<run>-<job>.log` is held to the archive's own observation of that run (rule 12):",
+            "",
+            *[
+                f"- {_short(h['object'])} is the whole log of job `{h['job']}` of run {h['run']}: its SHA-256 is the one the API served "
+                f"{h['served_utc']} (`{h['log_sha256']}`), and the {h['kept_lines']} line(s) kept below are at their numbers in it."
+                for h in hosted
+            ],
+        ]
+    not_held = manifest.get("not_held") or []
+    if not_held:
+        by_report = {e["object"]: e for e in reports}
+        lines += [
+            "",
+            "## Cited and not held",
+            "",
+            "What a report names and this archive does not have, in the report's words, with one of a fixed",
+            "list of reasons (rule 13). A statement of absence, dated by its commit; it shows nothing of what",
+            "the file held. The claims that rested on these files rest on the report alone.",
+            "",
+            "| Cited by | As (the report's words) | Line | Why it is not held | Recorded at commit | Recorded (UTC) |",
+            "|---|---|---|---|---|---|",
+        ]
+        for declaration in sorted(not_held, key=_not_held_key):
+            report = by_report.get(str(declaration.get("cited_by")))
+            text = (root / report["object"]).read_text() if report and (root / report["object"]).is_file() else ""
+            recorded = declaration.get("recorded") or {}
+            lines.append(
+                f"| {report['title'] + ' ' + _short(report['object']) if report else '**no such report**'} | `{declaration.get('cited_as')}` | {_quoted_line(text, str(declaration.get('cited_as')))} "
+                f"| {NOT_HELD_REASONS.get(str(declaration.get('reason')), '**no such reason**')} | `{str(recorded.get('at_commit'))[:12]}` | {recorded.get('utc')} |"
+            )
     lines += [
         "",
         "## Runs, as GitHub reported them once finished",
@@ -1457,6 +1656,11 @@ def check(root: Path) -> tuple[list[str], list[str]]:
     notes += status_notes
     # 10. a cited file is named by the report it is filed under.
     findings += cited_errors(root, manifest, head=head)
+    # 12. a copy of a hosted log is the log GitHub served.
+    hosted_findings, hosted = hosted_log_errors(root, manifest)
+    findings += hosted_findings
+    # 13. what is cited and not held is said in fixed words.
+    findings += not_held_errors(root, manifest, head=head)
     # 11. the tree of an integration holds the closed record of every wave before it.
     lag_findings, lag_notes = lag_errors(root, manifest)
     findings += lag_findings
@@ -1472,6 +1676,8 @@ def check(root: Path) -> tuple[list[str], list[str]]:
     )
     cited = sum(1 for e in entries if e.get("kind") == CITED)
     notes.append(f"{len(entries)} object(s): {len(reports)} report(s), {len(observations)} run observation(s)" + (f", {cited} cited file(s)" if cited else ""))
+    if hosted or manifest.get("not_held"):
+        notes.append(f"{len(hosted)} cited file(s) are whole hosted logs with the digest GitHub served; {len(manifest.get('not_held') or [])} citation(s) declared not held")
     return findings, notes
 
 
@@ -1510,6 +1716,12 @@ def main(argv: list[str] | None = None) -> int:
     settled.add_argument("--log-line", type=int, help="with a run: the number of one kept log line")
     settled.add_argument("--job", help="with --log-line: the job whose log it is, if more than one kept that line number")
     settled.add_argument("--by-quote", help="with a report: part of one line of it, character for character")
+    declare = commands.add_parser("declare-not-held", help="offline: record that a file or directory a report cites is not in the archive, with a reason from a fixed list")
+    declare.add_argument("--cited-by", required=True, help="the report: object path or digest prefix")
+    declare.add_argument("--cited-as", required=True, help="the report's words for it, part of one line of it")
+    declare.add_argument("--reason", required=True, choices=sorted(NOT_HELD_REASONS))
+    citations = commands.add_parser("citations", help="offline: the scratch files a wave's reports name, and whether each is held, declared not held, or neither (exit 1)")
+    citations.add_argument("--wave", type=int, help="default: the newest wave in the archive")
     commands.add_parser("pending", help="offline: runs named without an observation, waves with one role only")
     close = commands.add_parser("close-wave", help="NETWORK, read-only: archive-wave with the files, branch and commit derived, then the handoff block; exits 1 while the wave is open")
     close.add_argument("--wave", type=int, required=True)
@@ -1585,6 +1797,18 @@ def main(argv: list[str] | None = None) -> int:
         rel = add_report(root, args.file, role=args.role, wave=args.wave, branch=args.describes_branch, commit=args.describes_commit, title=args.title)
         print(f"evidence-archive: archived {args.file.name} as {rel}")
         return 0
+    if args.command == "declare-not-held":
+        declaration = declare_not_held(root, cited_by=args.cited_by, cited_as=args.cited_as, reason=args.reason)
+        print(f"evidence-archive: recorded that `{declaration['cited_as']}` is not held: {NOT_HELD_REASONS[declaration['reason']]}")
+        return 0
+    if args.command == "citations":
+        coverage = citation_coverage(root, load_manifest(root), args.wave)
+        for c in coverage:
+            detail = f" ({len(c['objects'])} object(s))" if c["objects"] else f": {NOT_HELD_REASONS.get(str(c['reason']), c['reason'])}" if c["reason"] else ""
+            print(f"evidence-archive: wave {c['wave']} {c['role'].replace('-', ' ')} names `{c['cited_as']}`: {c['state']}{detail}")
+        neither = [c for c in coverage if c["state"] == "neither"]
+        print(f"evidence-archive: {len(coverage)} scratch citation(s) read from spelling; {len(neither)} neither held nor declared not held.")
+        return 1 if neither else 0
     if args.command == "observe-run":
         rel = observe_run(root, args.run_id, log_lines=args.log_lines, for_object=args.for_object)
         print(f"evidence-archive: run {args.run_id} observed and archived as {rel}")

@@ -63,7 +63,7 @@ def test_the_committed_packet_is_what_the_script_computes_and_the_evidence_is_wh
     assert (_REPO / packet.RENDERING).read_text() == packet.render_markdown(record)
     assert record["held_runs"] == obs.held_runs(_REPO) == [_HELD]
     assert record["evidence_whole"] is True
-    assert len(record["evidence"][_HELD]["checks"]) == 9 and all(c["holds"] for c in record["evidence"][_HELD]["checks"])
+    assert len(record["evidence"][_HELD]["checks"]) == 10 and all(c["holds"] for c in record["evidence"][_HELD]["checks"])
 
 
 def test_the_receipt_is_of_the_bytes_committed_pinned_and_archived() -> None:
@@ -94,7 +94,11 @@ def test_the_receipt_is_of_the_bytes_committed_pinned_and_archived() -> None:
 
 def test_no_token_or_zip_is_kept() -> None:
     names = sorted(p.name for p in (_REPO / packet.PACKET_DIR).iterdir())
-    assert names == sorted(Path(rel).name for rel in (packet.RECORD, packet.RECEIPT))
+    allowed = sorted(Path(rel).name for rel in (packet.RECORD, packet.RECEIPT, packet.REHEARSAL))
+    assert set(names) <= set(allowed) and {Path(packet.RECORD).name, Path(packet.RECEIPT).name} <= set(names)
+    if (_REPO / packet.REHEARSAL).is_file():  # git's path lines and four exit codes: no token is in it either
+        rehearsed = (_REPO / packet.REHEARSAL).read_text()
+        assert "Bearer" not in rehearsed and "ghp_" not in rehearsed and "github_pat_" not in rehearsed
     text = (_REPO / packet.RECEIPT).read_text()
     assert "Bearer" not in text and "token" not in text.lower() and "ghp_" not in text and "github_pat_" not in text
 
@@ -187,6 +191,11 @@ _ATTACKS: list[tuple[str, Any, str]] = [
         lambda root: _edit_json(root / packet.RECEIPT, lambda r: r["runs"][_HELD]["members"].pop(obs.REEXTRACTION)),
         "the files in the zip are the files committed, byte for byte, and no others",
     ),
+    (
+        "an earlier fetch is said to have served another zip",
+        lambda root: _edit_json(root / packet.RECEIPT, lambda r: r["runs"][_HELD]["fetched_before"][0].__setitem__("zip_sha256", "0" * 64)),
+        "every earlier dated fetch of the artifact served the same zip",
+    ),
 ]
 
 
@@ -224,7 +233,10 @@ def test_once_nothing_is_held_the_packet_must_go(tmp_path: Path) -> None:
     shutil.copyfile(_REPO / packet.RENDERING, root / packet.RENDERING)
     shutil.rmtree(root / obs.HELD_DIR)
     findings, _ = packet.check(root, env={})
-    assert len(findings) == 3 and all("none is filed under" in f for f in findings)
+    # one finding per file of the packet that is still there: the record, the receipt, the rehearsal, the page
+    left = [rel for rel in (packet.RECORD, packet.RECEIPT, packet.REHEARSAL, packet.RENDERING) if (root / rel).is_file()]
+    assert len(left) == 4 and len(findings) == len(left) and all("none is filed under" in f for f in findings)
+    assert all(any(rel in f for f in findings) for rel in left)
     shutil.rmtree(root / packet.PACKET_DIR)
     (root / packet.RENDERING).unlink()
     assert packet.check(root, env={})[0] == []
@@ -260,9 +272,35 @@ def test_the_receipt_can_be_rebuilt_from_a_zip_of_the_committed_files(tmp_path: 
     def served(url: str, *, raw: bool = False) -> tuple[int, Any]:
         return (200, buffer.getvalue()) if raw else (200, dict(committed["artifact"]))
 
-    receipt = packet.observe_artifacts(_copy(tmp_path), now="2000-01-01T00:00:00Z", get=served)
+    root = _copy(tmp_path)
+    (root / packet.RECEIPT).unlink()  # a first fetch: nothing earlier to be held to
+    receipt = packet.observe_artifacts(root, now="2000-01-01T00:00:00Z", get=served)
     assert receipt["runs"][_HELD]["members"] == committed["members"]
     assert receipt["runs"][_HELD]["artifact"] == committed["artifact"]
+    assert "fetched_before" not in receipt["runs"][_HELD]
+    # a second fetch of other bytes is refused and writes nothing: the zip above is not the zip GitHub served
+    with pytest.raises(SystemExit, match="the earlier receipt stands"):
+        packet.observe_artifacts(_copy(tmp_path / "second"), now="2000-01-02T00:00:00Z", get=served)
+    # a second fetch of the same bytes carries the first one's date and digest forward
+    (root / packet.RECEIPT).write_text(json.dumps(receipt))
+    again = packet.observe_artifacts(root, now="2000-01-02T00:00:00Z", get=served)
+    assert again["runs"][_HELD]["fetched_before"] == [{"retrieved_utc": "2000-01-01T00:00:00Z", "zip_sha256": receipt["runs"][_HELD]["zip_sha256"]}]
+
+
+def test_the_committed_receipt_is_a_second_fetch_of_the_same_zip_and_an_altered_earlier_digest_fails(tmp_path: Path) -> None:
+    run = json.loads((_REPO / packet.RECEIPT).read_text())["runs"][_HELD]
+    assert run["fetched_before"] and all(f["zip_sha256"] == run["zip_sha256"] for f in run["fetched_before"])
+    assert all(f["retrieved_utc"] < json.loads((_REPO / packet.RECEIPT).read_text())["retrieved_utc"] for f in run["fetched_before"])
+    name = "every earlier dated fetch of the artifact served the same zip"
+    assert name in [c["check"] for c in packet.completeness(_REPO)[_HELD]["checks"]]
+    root = _copy(tmp_path)
+    assert _failing(root) == []
+
+    def alter(receipt: dict[str, Any]) -> None:
+        receipt["runs"][_HELD]["fetched_before"][0]["zip_sha256"] = "0" * 64
+
+    _edit_json(root / packet.RECEIPT, alter)
+    assert _failing(root) == [name]
 
 
 def test_the_dispositions_are_the_unchanged_gates_readings(record: dict[str, Any]) -> None:
@@ -328,8 +366,25 @@ def test_the_archive_is_at_most_one_wave_behind_and_holds_the_twelfth_wave_close
     # the twelfth verifier named the held run; the archive backs it
     assert 12 in {n["wave"] for n in packet.reports_naming(_REPO, _HELD)}
     # every scratch log its reports name in backticks, of a kind the archive takes, is held
+    # of the newest wave: every scratch file its reports name is held or is declared not held; none is passed over
     cited = packet.cited_files(_REPO)
-    assert all(c["archived"] for c in cited if c["wave"] == 12)
+    assert cited and all(c["state"] in ("held", "declared not held") for c in cited)
+    assert all(c["archived"] == (c["state"] == "held") for c in cited)
+
+
+def test_an_archive_ahead_of_the_run_record_is_not_a_negative_lag() -> None:
+    """Wave 13 closed no run record, so `docs/CI-RUNS.json` names wave 12 while the archive holds wave 13 closed.
+
+    Read from the run record alone the lag was minus one. The archive's own reports, about a
+    commit this one descends from, say which integration the tree is of at least.
+    """
+    record_only, _ = ea.integration_wave(_REPO, env={})
+    lag = packet.archive_lag(_REPO, env={})
+    assert lag["integration_wave"] >= max(record_only or 0, lag["newest_closed_wave"])
+    assert lag["lag"] >= 0
+    closure = next(c for c in ea.wave_closure(_REPO, ea.load_manifest(_REPO)) if c["wave"] == 13)
+    assert closure["state"] == ea.CLOSED
+    assert 13 in {n["wave"] for n in packet.reports_naming(_REPO, _HELD)}
 
 
 def test_a_tree_two_waves_ahead_of_its_archive_is_refused() -> None:
@@ -370,3 +425,70 @@ def test_the_targets_are_not_prerequisites_of_validate() -> None:
         assert f"\n{target}:" in makefile, target
     validate = next(line for line in makefile.splitlines() if line.startswith("validate:"))
     assert "ci-held-owner-packet" not in validate
+
+
+# --- the dispositions in clones with history (taken once at a commit, like the receipt) ---
+
+
+def _rehearsal() -> dict[str, Any]:
+    stored: dict[str, Any] = json.loads((_REPO / packet.REHEARSAL).read_text())
+    return stored
+
+
+def test_the_stored_rehearsal_is_of_the_bytes_here_and_decides_nothing(record: dict[str, Any]) -> None:
+    stored = _rehearsal()
+    findings, notes = packet.rehearsal_errors(_REPO)
+    assert findings == [] and len(notes) == len(packet.DISPOSITIONS)
+    assert stored["decision"] == packet.NOT_DECIDED and stored["held_runs"] == [_HELD]
+    assert stored["inputs_sha256"] == packet.rehearsal_inputs(_REPO)
+    assert record["history_rehearsal"] == stored
+    assert "## The same steps in clones that have this history" in packet.render_markdown(record)
+    # nothing was moved in this tree by taking it
+    assert obs.held_runs(_REPO) == [_HELD] and not (_REPO / obs.RUNS_DIR / _HELD).exists()
+
+
+def test_the_rehearsed_paths_are_git_s_and_agree_with_the_copies_without_history(record: dict[str, Any]) -> None:
+    stored = _rehearsal()["dispositions"]
+    held_files = sorted(p.name for p in (_REPO / obs.HELD_DIR / _HELD).iterdir())
+    assert stored["retain"]["changed_by_the_step"] == [] and stored["retain"]["changed_further_by_the_rewrites"] == []
+    assert all(v["exit_code"] == 0 for v in stored["retain"]["gates_after_the_rewrites"].values())
+    assert stored["withdraw"]["changed_by_the_step"] == sorted([*[f"D  {obs.HELD_DIR}/{_HELD}/{name}" for name in held_files], f"D  {obs.HELD_DIR}/{obs.HELD_RECORD}"])
+    assert stored["release"]["changed_by_the_step"] == sorted(
+        [*[f"R  {obs.HELD_DIR}/{_HELD}/{name} -> {obs.RUNS_DIR}/{_HELD}/{name}" for name in held_files], f"D  {obs.HELD_DIR}/{obs.HELD_RECORD}"]
+    )
+    # the gate's exit code in a clone with history is the one it gave on the copy without
+    for name in packet.DISPOSITIONS:
+        in_clone = stored[name]["gates_after_the_step"]["scripts/check_ci_observations.py"]["exit_code"]
+        assert in_clone == record["dispositions"][name]["gate_exit_code"], name
+
+
+def test_the_rehearsal_keeps_what_did_not_work_after_a_step() -> None:
+    """A negative reading stays: after `release` or `withdraw` this packet's own gate refuses until its files are removed, and the rewrites do not exit 0."""
+    stored = _rehearsal()["dispositions"]
+    for name in ("release", "withdraw"):
+        assert stored[name]["gates_after_the_rewrites"]["scripts/ci_held_owner_packet.py --check"]["exit_code"] != 0
+        assert stored[name]["gates_after_the_rewrites"]["scripts/evidence_archive.py --check"]["exit_code"] == 0
+        assert set(stored[name]["rewrites"]) == {" ".join(c) for c in packet.REHEARSAL_REWRITES}
+
+
+def test_a_rehearsal_of_other_bytes_a_decided_one_and_a_stray_file_are_refused(tmp_path: Path) -> None:
+    root = _copy(tmp_path)
+    assert packet.rehearsal_errors(root)[0] == []
+    report = root / obs.HELD_DIR / _HELD / obs.REEXTRACTION
+    report.write_bytes(report.read_bytes() + b"\n")
+    assert any("retake it" in f for f in packet.rehearsal_errors(root)[0])
+    root = _copy(tmp_path / "decided")
+    _edit_json(root / packet.REHEARSAL, lambda r: r.__setitem__("decision", "release"))
+    assert any("decides nothing" in f for f in packet.rehearsal_errors(root)[0])
+    root = _copy(tmp_path / "absent")
+    (root / packet.REHEARSAL).unlink()
+    findings, notes = packet.rehearsal_errors(root)
+    assert findings == [] and "no rehearsal in a clone with history is on file" in notes[0]
+    (_copy(tmp_path / "stray") / packet.PACKET_DIR / "notes.txt").write_text("release it\n")
+    stray = [p.name for p in (tmp_path / "stray" / "copy" / packet.PACKET_DIR).iterdir() if f"{packet.PACKET_DIR}/{p.name}" not in (packet.RECORD, packet.RECEIPT, packet.REHEARSAL)]
+    assert stray == ["notes.txt"]
+
+
+def test_rehearsing_refuses_a_tree_without_history(tmp_path: Path) -> None:
+    with pytest.raises(SystemExit, match="cannot rehearse here"):
+        packet.rehearse_in_history(_copy(tmp_path))

@@ -1,0 +1,164 @@
+{
+ "at_commit": "9c500e75fd35f1c245a0b2c423e624b43a00a328",
+ "decision": "NOT DECIDED",
+ "dispositions": {
+  "release": {
+   "changed_by_the_step": [
+    "D  docs/observations/ci-runs-held/held.json",
+    "R  docs/observations/ci-runs-held/46605091535/dinov2-reextraction.json -> docs/observations/ci-runs/46605091535/dinov2-reextraction.json",
+    "R  docs/observations/ci-runs-held/46605091535/h6-predictions-replay.json -> docs/observations/ci-runs/46605091535/h6-predictions-replay.json",
+    "R  docs/observations/ci-runs-held/46605091535/provenance.json -> docs/observations/ci-runs/46605091535/provenance.json"
+   ],
+   "changed_further_by_the_rewrites": [],
+   "gates_after_the_rewrites": {
+    "scripts/check_ci_observations.py": {
+     "exit_code": 1,
+     "last_line": "check-ci-observations: REFUSING, 1 finding(s)."
+    },
+    "scripts/ci_held_owner_packet.py --check": {
+     "exit_code": 1,
+     "last_line": "ci-held-owner-packet: REFUSING, 4 finding(s)."
+    },
+    "scripts/dinov2_owner_decision.py --check": {
+     "exit_code": 1,
+     "last_line": "FileNotFoundError: [Errno 2] No such file or directory: PosixPath('/tmp/dinov2-owner-step-s_dwp6fz/docs/observations/ci-runs-held')"
+    },
+    "scripts/evidence_archive.py --check": {
+     "exit_code": 0,
+     "last_line": "check-evidence-archive: every object under docs/archive/objects/ is its digest, is about a commit of this history, and has its runs on record; every settlement quotes its objects."
+    }
+   },
+   "gates_after_the_step": {
+    "scripts/check_ci_observations.py": {
+     "exit_code": 1,
+     "last_line": "check-ci-observations: REFUSING, 1 finding(s)."
+    },
+    "scripts/ci_held_owner_packet.py --check": {
+     "exit_code": 1,
+     "last_line": "ci-held-owner-packet: REFUSING, 4 finding(s)."
+    },
+    "scripts/dinov2_owner_decision.py --check": {
+     "exit_code": 1,
+     "last_line": "FileNotFoundError: [Errno 2] No such file or directory: PosixPath('/tmp/dinov2-owner-step-kr8bczy2/docs/observations/ci-runs-held')"
+    },
+    "scripts/evidence_archive.py --check": {
+     "exit_code": 0,
+     "last_line": "check-evidence-archive: every object under docs/archive/objects/ is its digest, is about a commit of this history, and has its runs on record; every settlement quotes its objects."
+    }
+   },
+   "git_steps": [
+    "git mv docs/observations/ci-runs-held/46605091535 docs/observations/ci-runs/46605091535",
+    "git rm -q -r docs/observations/ci-runs-held"
+   ],
+   "rewrites": {
+    "scripts/ci_held_owner_packet.py --write": 1,
+    "scripts/dinov2_owner_decision.py --write": 1
+   }
+  },
+  "retain": {
+   "changed_by_the_step": [],
+   "changed_further_by_the_rewrites": [],
+   "gates_after_the_rewrites": {
+    "scripts/check_ci_observations.py": {
+     "exit_code": 0,
+     "last_line": "check-ci-observations: NOT CLOSED: the reports of run(s) 46605091535 are held under docs/observations/ci-runs-held/ because the rule refuses them; `--admit-held` shows the refusal, docs/observations/ci-runs-held/held.json records it, and the dated entry it asks for is the owner's (D164)."
+    },
+    "scripts/ci_held_owner_packet.py --check": {
+     "exit_code": 0,
+     "last_line": "ci-held-owner-packet: NOT DECIDED: run(s) 46605091535 are held; this record states what each disposition does and chooses none. The dated entry is the owner's (D141, D164)."
+    },
+    "scripts/dinov2_owner_decision.py --check": {
+     "exit_code": 0,
+     "last_line": "dinov2-owner-decision: NOT DECIDED: run(s) 46605091535 are held and no option is chosen here; the dated entry that chooses one is the owner's (D141, D164)."
+    },
+    "scripts/evidence_archive.py --check": {
+     "exit_code": 0,
+     "last_line": "check-evidence-archive: every object under docs/archive/objects/ is its digest, is about a commit of this history, and has its runs on record; every settlement quotes its objects."
+    }
+   },
+   "gates_after_the_step": {
+    "scripts/check_ci_observations.py": {
+     "exit_code": 0,
+     "last_line": "check-ci-observations: NOT CLOSED: the reports of run(s) 46605091535 are held under docs/observations/ci-runs-held/ because the rule refuses them; `--admit-held` shows the refusal, docs/observations/ci-runs-held/held.json records it, and the dated entry it asks for is the owner's (D164)."
+    },
+    "scripts/ci_held_owner_packet.py --check": {
+     "exit_code": 0,
+     "last_line": "ci-held-owner-packet: NOT DECIDED: run(s) 46605091535 are held; this record states what each disposition does and chooses none. The dated entry is the owner's (D141, D164)."
+    },
+    "scripts/dinov2_owner_decision.py --check": {
+     "exit_code": 0,
+     "last_line": "dinov2-owner-decision: NOT DECIDED: run(s) 46605091535 are held and no option is chosen here; the dated entry that chooses one is the owner's (D141, D164)."
+    },
+    "scripts/evidence_archive.py --check": {
+     "exit_code": 0,
+     "last_line": "check-evidence-archive: every object under docs/archive/objects/ is its digest, is about a commit of this history, and has its runs on record; every settlement quotes its objects."
+    }
+   },
+   "git_steps": [],
+   "rewrites": {
+    "scripts/ci_held_owner_packet.py --write": 0,
+    "scripts/dinov2_owner_decision.py --write": 0
+   }
+  },
+  "withdraw": {
+   "changed_by_the_step": [
+    "D  docs/observations/ci-runs-held/46605091535/dinov2-reextraction.json",
+    "D  docs/observations/ci-runs-held/46605091535/h6-predictions-replay.json",
+    "D  docs/observations/ci-runs-held/46605091535/provenance.json",
+    "D  docs/observations/ci-runs-held/held.json"
+   ],
+   "changed_further_by_the_rewrites": [],
+   "gates_after_the_rewrites": {
+    "scripts/check_ci_observations.py": {
+     "exit_code": 0,
+     "last_line": "check-ci-observations: the committed CI reports agree with docs/CI-RUNS.json, with their commits and with the tolerances set from them."
+    },
+    "scripts/ci_held_owner_packet.py --check": {
+     "exit_code": 1,
+     "last_line": "ci-held-owner-packet: REFUSING, 4 finding(s)."
+    },
+    "scripts/dinov2_owner_decision.py --check": {
+     "exit_code": 1,
+     "last_line": "FileNotFoundError: [Errno 2] No such file or directory: PosixPath('/tmp/dinov2-owner-step-jo9m9yd6/docs/observations/ci-runs-held')"
+    },
+    "scripts/evidence_archive.py --check": {
+     "exit_code": 0,
+     "last_line": "check-evidence-archive: every object under docs/archive/objects/ is its digest, is about a commit of this history, and has its runs on record; every settlement quotes its objects."
+    }
+   },
+   "gates_after_the_step": {
+    "scripts/check_ci_observations.py": {
+     "exit_code": 0,
+     "last_line": "check-ci-observations: the committed CI reports agree with docs/CI-RUNS.json, with their commits and with the tolerances set from them."
+    },
+    "scripts/ci_held_owner_packet.py --check": {
+     "exit_code": 1,
+     "last_line": "ci-held-owner-packet: REFUSING, 4 finding(s)."
+    },
+    "scripts/dinov2_owner_decision.py --check": {
+     "exit_code": 1,
+     "last_line": "FileNotFoundError: [Errno 2] No such file or directory: PosixPath('/tmp/dinov2-owner-step-fdblcbpa/docs/observations/ci-runs-held')"
+    },
+    "scripts/evidence_archive.py --check": {
+     "exit_code": 0,
+     "last_line": "check-evidence-archive: every object under docs/archive/objects/ is its digest, is about a commit of this history, and has its runs on record; every settlement quotes its objects."
+    }
+   },
+   "git_steps": [
+    "git rm -q -r docs/observations/ci-runs-held"
+   ],
+   "rewrites": {
+    "scripts/ci_held_owner_packet.py --write": 1,
+    "scripts/dinov2_owner_decision.py --write": 1
+   }
+  }
+ },
+ "generated_by": "python3 scripts/ci_held_owner_packet.py --rehearse-in-history",
+ "held_runs": [
+  "46605091535"
+ ],
+ "inputs_sha256": "8e533884b2d02e3f3fff08e2dc70c60d697e7554e464347fa8cf2f703e2eceb8",
+ "not_done_in_the_clones": "tests/test_dinov2_tolerances.py is not edited and no test is run; the commit a clone is of is the one named, so what a later commit changed in a gate is not in it",
+ "schema": "vernier.ci-held-run-history-rehearsal.v1",
+ "taken_utc": "2026-12-04T02:29:38Z"
+}
