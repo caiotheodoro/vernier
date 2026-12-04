@@ -1,0 +1,2233 @@
+{
+  "counts": {
+    "accepted_orders": 13,
+    "answers_that_differ_from_the_model": 0,
+    "commits_asked": 132,
+    "executions": 20,
+    "red_heads_asked": 13,
+    "red_heads_where_close_passes": 10,
+    "red_heads_where_fresh_passes": 0,
+    "refused_orders": 7,
+    "refused_orders_close_passes_at_the_last_head": 5,
+    "rehearsals_that_do_not_hold": 0
+  },
+  "executions": [
+    {
+      "answers_that_differ_from_the_model": 0,
+      "declared": {
+        "ends": "closed-shape",
+        "ends_closed": "closed"
+      },
+      "ends": "closed-shape",
+      "ends_closed": "closed",
+      "events": [
+        "content",
+        "record",
+        "stamp",
+        "push",
+        "run-green",
+        "run-record",
+        "stamp",
+        "push"
+      ],
+      "matches_the_model": "yes",
+      "model_refusals": [],
+      "name": "absence-green-candidate",
+      "run_of_the_last_head": "run-pending",
+      "steps": [
+        {
+          "close": "refused",
+          "event": "content",
+          "fresh": "refused",
+          "position": "no-statement",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "UNATTESTED"
+        },
+        {
+          "close": "passed",
+          "event": "record",
+          "fresh": "passed",
+          "position": "statement-taken",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "candidate",
+          "require": "refused",
+          "run_of_head": "run-green",
+          "stamp": "names-the-content-commit",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "event": "push"
+        },
+        {
+          "event": "run-green"
+        },
+        {
+          "close": "passed",
+          "event": "run-record",
+          "fresh": "refused",
+          "position": "closing",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "closed-shape",
+          "require": "refused",
+          "run_of_head": "run-pending",
+          "stamp": "names-the-content-commit",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "event": "push"
+        }
+      ],
+      "what": "the order of the document on a machine without the directory: the candidate's run ends green"
+    },
+    {
+      "answers_that_differ_from_the_model": 0,
+      "declared": {
+        "ends": "closed-shape",
+        "ends_closed": "closed"
+      },
+      "ends": "closed-shape",
+      "ends_closed": "closed",
+      "events": [
+        "content",
+        "push",
+        "run-red",
+        "content",
+        "record",
+        "stamp",
+        "push",
+        "run-green",
+        "run-record",
+        "stamp",
+        "push"
+      ],
+      "matches_the_model": "yes",
+      "model_refusals": [],
+      "name": "absence-red-head-before-the-record",
+      "run_of_the_last_head": "run-pending",
+      "steps": [
+        {
+          "close": "refused",
+          "event": "content",
+          "fresh": "refused",
+          "position": "no-statement",
+          "require": "refused",
+          "run_of_head": "run-red",
+          "stamp": "stale",
+          "state": "UNATTESTED"
+        },
+        {
+          "event": "push"
+        },
+        {
+          "event": "run-red"
+        },
+        {
+          "close": "refused",
+          "event": "content",
+          "fresh": "refused",
+          "position": "no-statement",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "UNATTESTED"
+        },
+        {
+          "close": "passed",
+          "event": "record",
+          "fresh": "passed",
+          "position": "statement-taken",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "candidate",
+          "require": "refused",
+          "run_of_head": "run-green",
+          "stamp": "names-the-content-commit",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "event": "push"
+        },
+        {
+          "event": "run-green"
+        },
+        {
+          "close": "passed",
+          "event": "run-record",
+          "fresh": "refused",
+          "position": "closing",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "closed-shape",
+          "require": "refused",
+          "run_of_head": "run-pending",
+          "stamp": "names-the-content-commit",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "event": "push"
+        }
+      ],
+      "what": "a head is pushed before any record is taken (the head the snapshots are taken on) and its run ends red; the order goes on"
+    },
+    {
+      "answers_that_differ_from_the_model": 0,
+      "declared": {
+        "ends": "candidate",
+        "ends_closed": "not-closed"
+      },
+      "ends": "candidate",
+      "ends_closed": "not-closed",
+      "events": [
+        "content",
+        "record",
+        "stamp",
+        "push",
+        "run-red"
+      ],
+      "matches_the_model": "yes",
+      "model_refusals": [],
+      "name": "absence-red-candidate-left-as-the-head",
+      "run_of_the_last_head": "run-red",
+      "steps": [
+        {
+          "close": "refused",
+          "event": "content",
+          "fresh": "refused",
+          "position": "no-statement",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "UNATTESTED"
+        },
+        {
+          "close": "passed",
+          "event": "record",
+          "fresh": "passed",
+          "position": "statement-taken",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "candidate",
+          "require": "refused",
+          "run_of_head": "run-red",
+          "stamp": "names-the-content-commit",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "event": "push"
+        },
+        {
+          "event": "run-red"
+        }
+      ],
+      "what": "the candidate's run ends red and nothing is committed after it"
+    },
+    {
+      "answers_that_differ_from_the_model": 0,
+      "declared": {
+        "ends": "closed-shape",
+        "ends_closed": "closed"
+      },
+      "ends": "closed-shape",
+      "ends_closed": "closed",
+      "events": [
+        "content",
+        "record",
+        "stamp",
+        "push",
+        "run-red",
+        "content",
+        "record",
+        "stamp",
+        "push",
+        "run-green",
+        "run-record",
+        "stamp",
+        "push"
+      ],
+      "matches_the_model": "yes",
+      "model_refusals": [],
+      "name": "absence-red-candidate-repaired",
+      "run_of_the_last_head": "run-pending",
+      "steps": [
+        {
+          "close": "refused",
+          "event": "content",
+          "fresh": "refused",
+          "position": "no-statement",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "UNATTESTED"
+        },
+        {
+          "close": "passed",
+          "event": "record",
+          "fresh": "passed",
+          "position": "statement-taken",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "candidate",
+          "require": "refused",
+          "run_of_head": "run-red",
+          "stamp": "names-the-content-commit",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "event": "push"
+        },
+        {
+          "event": "run-red"
+        },
+        {
+          "close": "refused",
+          "event": "content",
+          "fresh": "refused",
+          "position": "behind",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "passed",
+          "event": "record",
+          "fresh": "passed",
+          "position": "statement-taken",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "candidate",
+          "require": "refused",
+          "run_of_head": "run-green",
+          "stamp": "names-the-content-commit",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "event": "push"
+        },
+        {
+          "event": "run-green"
+        },
+        {
+          "close": "passed",
+          "event": "run-record",
+          "fresh": "refused",
+          "position": "closing",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "closed-shape",
+          "require": "refused",
+          "run_of_head": "run-pending",
+          "stamp": "names-the-content-commit",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "event": "push"
+        }
+      ],
+      "what": "the candidate's run ends red; a fix, the record again, the stamp, and the new candidate ends green"
+    },
+    {
+      "answers_that_differ_from_the_model": 0,
+      "declared": {
+        "ends": "closed-shape",
+        "ends_closed": "closed"
+      },
+      "ends": "closed-shape",
+      "ends_closed": "closed",
+      "events": [
+        "content",
+        "record",
+        "stamp",
+        "push",
+        "run-red",
+        "content",
+        "record",
+        "stamp",
+        "push",
+        "run-red",
+        "content",
+        "record",
+        "stamp",
+        "push",
+        "run-green",
+        "run-record",
+        "stamp",
+        "push"
+      ],
+      "matches_the_model": "yes",
+      "model_refusals": [],
+      "name": "absence-two-red-candidates-repaired",
+      "run_of_the_last_head": "run-pending",
+      "steps": [
+        {
+          "close": "refused",
+          "event": "content",
+          "fresh": "refused",
+          "position": "no-statement",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "UNATTESTED"
+        },
+        {
+          "close": "passed",
+          "event": "record",
+          "fresh": "passed",
+          "position": "statement-taken",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "candidate",
+          "require": "refused",
+          "run_of_head": "run-red",
+          "stamp": "names-the-content-commit",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "event": "push"
+        },
+        {
+          "event": "run-red"
+        },
+        {
+          "close": "refused",
+          "event": "content",
+          "fresh": "refused",
+          "position": "behind",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "passed",
+          "event": "record",
+          "fresh": "passed",
+          "position": "statement-taken",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "candidate",
+          "require": "refused",
+          "run_of_head": "run-red",
+          "stamp": "names-the-content-commit",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "event": "push"
+        },
+        {
+          "event": "run-red"
+        },
+        {
+          "close": "refused",
+          "event": "content",
+          "fresh": "refused",
+          "position": "behind",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "passed",
+          "event": "record",
+          "fresh": "passed",
+          "position": "statement-taken",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "candidate",
+          "require": "refused",
+          "run_of_head": "run-green",
+          "stamp": "names-the-content-commit",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "event": "push"
+        },
+        {
+          "event": "run-green"
+        },
+        {
+          "close": "passed",
+          "event": "run-record",
+          "fresh": "refused",
+          "position": "closing",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "closed-shape",
+          "require": "refused",
+          "run_of_head": "run-pending",
+          "stamp": "names-the-content-commit",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "event": "push"
+        }
+      ],
+      "what": "two candidates end red, each repaired with the record retaken"
+    },
+    {
+      "answers_that_differ_from_the_model": 0,
+      "declared": {
+        "ends": "behind",
+        "ends_closed": "not-closed"
+      },
+      "ends": "behind",
+      "ends_closed": "not-closed",
+      "events": [
+        "content",
+        "record",
+        "stamp",
+        "push",
+        "run-green",
+        "run-record",
+        "stamp",
+        "push",
+        "content",
+        "merge",
+        "content",
+        "push",
+        "run-red"
+      ],
+      "matches_the_model": "yes",
+      "model_refusals": [],
+      "name": "red-head-on-the-record-of-the-close-before",
+      "run_of_the_last_head": "run-red",
+      "steps": [
+        {
+          "close": "refused",
+          "event": "content",
+          "fresh": "refused",
+          "position": "no-statement",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "UNATTESTED"
+        },
+        {
+          "close": "passed",
+          "event": "record",
+          "fresh": "passed",
+          "position": "statement-taken",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "candidate",
+          "require": "refused",
+          "run_of_head": "run-green",
+          "stamp": "names-the-content-commit",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "event": "push"
+        },
+        {
+          "event": "run-green"
+        },
+        {
+          "close": "passed",
+          "event": "run-record",
+          "fresh": "refused",
+          "position": "closing",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "closed-shape",
+          "require": "refused",
+          "run_of_head": "run-pending",
+          "stamp": "names-the-content-commit",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "event": "push"
+        },
+        {
+          "close": "refused",
+          "event": "content",
+          "fresh": "refused",
+          "position": "behind",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "refused",
+          "event": "merge",
+          "fresh": "refused",
+          "position": "behind",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "refused",
+          "event": "content",
+          "fresh": "refused",
+          "position": "behind",
+          "require": "refused",
+          "run_of_head": "run-red",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "event": "push"
+        },
+        {
+          "event": "run-red"
+        }
+      ],
+      "what": "a closed head, then the next integration's commits and a merge, pushed, the run red, and no record taken since: the shape of the thirteenth integrated head"
+    },
+    {
+      "answers_that_differ_from_the_model": 0,
+      "declared": {
+        "ends": "closed-shape",
+        "ends_closed": "closed"
+      },
+      "ends": "closed-shape",
+      "ends_closed": "closed",
+      "events": [
+        "content",
+        "record",
+        "stamp",
+        "push",
+        "run-green",
+        "run-record",
+        "stamp",
+        "push",
+        "content",
+        "merge",
+        "content",
+        "push",
+        "run-red",
+        "content",
+        "record",
+        "stamp",
+        "push",
+        "run-green",
+        "run-record",
+        "stamp",
+        "push"
+      ],
+      "matches_the_model": "yes",
+      "model_refusals": [],
+      "name": "red-head-on-the-record-of-the-close-before-then-closed",
+      "run_of_the_last_head": "run-pending",
+      "steps": [
+        {
+          "close": "refused",
+          "event": "content",
+          "fresh": "refused",
+          "position": "no-statement",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "UNATTESTED"
+        },
+        {
+          "close": "passed",
+          "event": "record",
+          "fresh": "passed",
+          "position": "statement-taken",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "candidate",
+          "require": "refused",
+          "run_of_head": "run-green",
+          "stamp": "names-the-content-commit",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "event": "push"
+        },
+        {
+          "event": "run-green"
+        },
+        {
+          "close": "passed",
+          "event": "run-record",
+          "fresh": "refused",
+          "position": "closing",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "closed-shape",
+          "require": "refused",
+          "run_of_head": "run-pending",
+          "stamp": "names-the-content-commit",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "event": "push"
+        },
+        {
+          "close": "refused",
+          "event": "content",
+          "fresh": "refused",
+          "position": "behind",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "refused",
+          "event": "merge",
+          "fresh": "refused",
+          "position": "behind",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "refused",
+          "event": "content",
+          "fresh": "refused",
+          "position": "behind",
+          "require": "refused",
+          "run_of_head": "run-red",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "event": "push"
+        },
+        {
+          "event": "run-red"
+        },
+        {
+          "close": "refused",
+          "event": "content",
+          "fresh": "refused",
+          "position": "behind",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "passed",
+          "event": "record",
+          "fresh": "passed",
+          "position": "statement-taken",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "candidate",
+          "require": "refused",
+          "run_of_head": "run-green",
+          "stamp": "names-the-content-commit",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "event": "push"
+        },
+        {
+          "event": "run-green"
+        },
+        {
+          "close": "passed",
+          "event": "run-record",
+          "fresh": "refused",
+          "position": "closing",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "closed-shape",
+          "require": "refused",
+          "run_of_head": "run-pending",
+          "stamp": "names-the-content-commit",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "event": "push"
+        }
+      ],
+      "what": "the same head, repaired and closed by the order"
+    },
+    {
+      "answers_that_differ_from_the_model": 0,
+      "declared": {
+        "ends": "closed-shape",
+        "ends_closed": "closed"
+      },
+      "ends": "closed-shape",
+      "ends_closed": "closed",
+      "events": [
+        "content",
+        "attest",
+        "stamp",
+        "push",
+        "run-green",
+        "run-record",
+        "stamp",
+        "push"
+      ],
+      "matches_the_model": "yes",
+      "model_refusals": [],
+      "name": "receipt-green-candidate",
+      "run_of_the_last_head": "run-pending",
+      "steps": [
+        {
+          "close": "refused",
+          "event": "content",
+          "fresh": "refused",
+          "position": "no-statement",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "UNATTESTED"
+        },
+        {
+          "close": "passed",
+          "event": "attest",
+          "fresh": "passed",
+          "position": "statement-taken",
+          "require": "passed",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "CURRENT"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "candidate",
+          "require": "refused",
+          "run_of_head": "run-green",
+          "stamp": "names-the-content-commit",
+          "state": "STALE"
+        },
+        {
+          "event": "push"
+        },
+        {
+          "event": "run-green"
+        },
+        {
+          "close": "passed",
+          "event": "run-record",
+          "fresh": "refused",
+          "position": "closing",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "STALE"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "closed-shape",
+          "require": "refused",
+          "run_of_head": "run-pending",
+          "stamp": "names-the-content-commit",
+          "state": "STALE"
+        },
+        {
+          "event": "push"
+        }
+      ],
+      "what": "the owner's choice D: a receipt from the machine that holds the directory, imported alone; the candidate ends green"
+    },
+    {
+      "answers_that_differ_from_the_model": 0,
+      "declared": {
+        "ends": "closed-shape",
+        "ends_closed": "closed"
+      },
+      "ends": "closed-shape",
+      "ends_closed": "closed",
+      "events": [
+        "content",
+        "attest",
+        "stamp",
+        "push",
+        "run-red",
+        "content",
+        "attest",
+        "stamp",
+        "push",
+        "run-green",
+        "run-record",
+        "stamp",
+        "push"
+      ],
+      "matches_the_model": "yes",
+      "model_refusals": [],
+      "name": "receipt-red-candidate-attested-again",
+      "run_of_the_last_head": "run-pending",
+      "steps": [
+        {
+          "close": "refused",
+          "event": "content",
+          "fresh": "refused",
+          "position": "no-statement",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "UNATTESTED"
+        },
+        {
+          "close": "passed",
+          "event": "attest",
+          "fresh": "passed",
+          "position": "statement-taken",
+          "require": "passed",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "CURRENT"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "candidate",
+          "require": "refused",
+          "run_of_head": "run-red",
+          "stamp": "names-the-content-commit",
+          "state": "STALE"
+        },
+        {
+          "event": "push"
+        },
+        {
+          "event": "run-red"
+        },
+        {
+          "close": "refused",
+          "event": "content",
+          "fresh": "refused",
+          "position": "behind",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "STALE"
+        },
+        {
+          "close": "passed",
+          "event": "attest",
+          "fresh": "passed",
+          "position": "statement-taken",
+          "require": "passed",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "CURRENT"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "candidate",
+          "require": "refused",
+          "run_of_head": "run-green",
+          "stamp": "names-the-content-commit",
+          "state": "STALE"
+        },
+        {
+          "event": "push"
+        },
+        {
+          "event": "run-green"
+        },
+        {
+          "close": "passed",
+          "event": "run-record",
+          "fresh": "refused",
+          "position": "closing",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "STALE"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "closed-shape",
+          "require": "refused",
+          "run_of_head": "run-pending",
+          "stamp": "names-the-content-commit",
+          "state": "STALE"
+        },
+        {
+          "event": "push"
+        }
+      ],
+      "what": "a receipt's candidate ends red; a fix, and the machine that holds the directory attests the repaired head"
+    },
+    {
+      "answers_that_differ_from_the_model": 0,
+      "declared": {
+        "ends": "closed-shape",
+        "ends_closed": "closed"
+      },
+      "ends": "closed-shape",
+      "ends_closed": "closed",
+      "events": [
+        "content",
+        "attest",
+        "stamp",
+        "push",
+        "run-red",
+        "content",
+        "record",
+        "stamp",
+        "push",
+        "run-green",
+        "run-record",
+        "stamp",
+        "push"
+      ],
+      "matches_the_model": "yes",
+      "model_refusals": [],
+      "name": "receipt-red-candidate-then-an-absence-record",
+      "run_of_the_last_head": "run-pending",
+      "steps": [
+        {
+          "close": "refused",
+          "event": "content",
+          "fresh": "refused",
+          "position": "no-statement",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "UNATTESTED"
+        },
+        {
+          "close": "passed",
+          "event": "attest",
+          "fresh": "passed",
+          "position": "statement-taken",
+          "require": "passed",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "CURRENT"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "candidate",
+          "require": "refused",
+          "run_of_head": "run-red",
+          "stamp": "names-the-content-commit",
+          "state": "STALE"
+        },
+        {
+          "event": "push"
+        },
+        {
+          "event": "run-red"
+        },
+        {
+          "close": "refused",
+          "event": "content",
+          "fresh": "refused",
+          "position": "behind",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "STALE"
+        },
+        {
+          "close": "passed",
+          "event": "record",
+          "fresh": "passed",
+          "position": "statement-taken",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "STALE"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "candidate",
+          "require": "refused",
+          "run_of_head": "run-green",
+          "stamp": "names-the-content-commit",
+          "state": "STALE"
+        },
+        {
+          "event": "push"
+        },
+        {
+          "event": "run-green"
+        },
+        {
+          "close": "passed",
+          "event": "run-record",
+          "fresh": "refused",
+          "position": "closing",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "STALE"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "closed-shape",
+          "require": "refused",
+          "run_of_head": "run-pending",
+          "stamp": "names-the-content-commit",
+          "state": "STALE"
+        },
+        {
+          "event": "push"
+        }
+      ],
+      "what": "a receipt's candidate ends red; the fix is made where the directory is not, and an absence record is taken on the repaired head: the fix was searched for a canary and compared with nothing"
+    },
+    {
+      "answers_that_differ_from_the_model": 0,
+      "declared": {
+        "ends": "closed-shape",
+        "ends_closed": "closed"
+      },
+      "ends": "closed-shape",
+      "ends_closed": "closed",
+      "events": [
+        "content",
+        "record",
+        "stamp",
+        "push",
+        "run-red",
+        "content",
+        "attest",
+        "stamp",
+        "push",
+        "run-green",
+        "run-record",
+        "stamp",
+        "push"
+      ],
+      "matches_the_model": "yes",
+      "model_refusals": [],
+      "name": "absence-red-candidate-repaired-under-a-receipt",
+      "run_of_the_last_head": "run-pending",
+      "steps": [
+        {
+          "close": "refused",
+          "event": "content",
+          "fresh": "refused",
+          "position": "no-statement",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "UNATTESTED"
+        },
+        {
+          "close": "passed",
+          "event": "record",
+          "fresh": "passed",
+          "position": "statement-taken",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "candidate",
+          "require": "refused",
+          "run_of_head": "run-red",
+          "stamp": "names-the-content-commit",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "event": "push"
+        },
+        {
+          "event": "run-red"
+        },
+        {
+          "close": "refused",
+          "event": "content",
+          "fresh": "refused",
+          "position": "behind",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "passed",
+          "event": "attest",
+          "fresh": "passed",
+          "position": "statement-taken",
+          "require": "passed",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "CURRENT"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "candidate",
+          "require": "refused",
+          "run_of_head": "run-green",
+          "stamp": "names-the-content-commit",
+          "state": "STALE"
+        },
+        {
+          "event": "push"
+        },
+        {
+          "event": "run-green"
+        },
+        {
+          "close": "passed",
+          "event": "run-record",
+          "fresh": "refused",
+          "position": "closing",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "STALE"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "closed-shape",
+          "require": "refused",
+          "run_of_head": "run-pending",
+          "stamp": "names-the-content-commit",
+          "state": "STALE"
+        },
+        {
+          "event": "push"
+        }
+      ],
+      "what": "an absence record's candidate ends red; the repaired head is attested and closed on the receipt"
+    },
+    {
+      "answers_that_differ_from_the_model": 0,
+      "declared": {
+        "ends": "closed-shape",
+        "ends_closed": "closed"
+      },
+      "ends": "closed-shape",
+      "ends_closed": "closed",
+      "events": [
+        "content",
+        "record",
+        "attest",
+        "stamp",
+        "push",
+        "run-green",
+        "run-record",
+        "stamp",
+        "push"
+      ],
+      "matches_the_model": "yes",
+      "model_refusals": [],
+      "name": "record-then-receipt-on-the-same-head",
+      "run_of_the_last_head": "run-pending",
+      "steps": [
+        {
+          "close": "refused",
+          "event": "content",
+          "fresh": "refused",
+          "position": "no-statement",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "UNATTESTED"
+        },
+        {
+          "close": "passed",
+          "event": "record",
+          "fresh": "passed",
+          "position": "statement-taken",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "passed",
+          "event": "attest",
+          "fresh": "passed",
+          "position": "statement-taken",
+          "require": "passed",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "CURRENT"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "candidate",
+          "require": "refused",
+          "run_of_head": "run-green",
+          "stamp": "names-the-content-commit",
+          "state": "STALE"
+        },
+        {
+          "event": "push"
+        },
+        {
+          "event": "run-green"
+        },
+        {
+          "close": "passed",
+          "event": "run-record",
+          "fresh": "refused",
+          "position": "closing",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "STALE"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "closed-shape",
+          "require": "refused",
+          "run_of_head": "run-pending",
+          "stamp": "names-the-content-commit",
+          "state": "STALE"
+        },
+        {
+          "event": "push"
+        }
+      ],
+      "what": "an absence record is taken, and the receipt of the same head arrives before the stamp"
+    },
+    {
+      "answers_that_differ_from_the_model": 0,
+      "declared": {
+        "ends": "closed-shape",
+        "ends_closed": "closed"
+      },
+      "ends": "closed-shape",
+      "ends_closed": "closed",
+      "events": [
+        "content",
+        "attest",
+        "record",
+        "stamp",
+        "push",
+        "run-green",
+        "run-record",
+        "stamp",
+        "push"
+      ],
+      "matches_the_model": "yes",
+      "model_refusals": [],
+      "name": "receipt-then-record-on-the-same-head",
+      "run_of_the_last_head": "run-pending",
+      "steps": [
+        {
+          "close": "refused",
+          "event": "content",
+          "fresh": "refused",
+          "position": "no-statement",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "UNATTESTED"
+        },
+        {
+          "close": "passed",
+          "event": "attest",
+          "fresh": "passed",
+          "position": "statement-taken",
+          "require": "passed",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "CURRENT"
+        },
+        {
+          "close": "passed",
+          "event": "record",
+          "fresh": "passed",
+          "position": "statement-taken",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "STALE"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "candidate",
+          "require": "refused",
+          "run_of_head": "run-green",
+          "stamp": "names-the-content-commit",
+          "state": "STALE"
+        },
+        {
+          "event": "push"
+        },
+        {
+          "event": "run-green"
+        },
+        {
+          "close": "passed",
+          "event": "run-record",
+          "fresh": "refused",
+          "position": "closing",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "STALE"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "closed-shape",
+          "require": "refused",
+          "run_of_head": "run-pending",
+          "stamp": "names-the-content-commit",
+          "state": "STALE"
+        },
+        {
+          "event": "push"
+        }
+      ],
+      "what": "a receipt is committed, and an absence record is taken on top of it before the stamp"
+    },
+    {
+      "answers_that_differ_from_the_model": 0,
+      "close_at_the_last_head": "passed",
+      "declared": {
+        "close_at_the_last_head": "passed",
+        "ends": "closed-shape",
+        "ends_closed": "not-closed",
+        "refused_saying": "a red candidate is not closed"
+      },
+      "ends": "closed-shape",
+      "ends_closed": "not-closed",
+      "events": [
+        "content",
+        "record",
+        "stamp",
+        "push",
+        "run-red",
+        "run-record",
+        "stamp",
+        "push"
+      ],
+      "held_instead_by": "`make check-ci-record-close`, which reads the run of the candidate in the run record; git holds no run, so `CLOSE=1` cannot",
+      "matches_the_model": "yes",
+      "model_refusals": [
+        "event 6: `run-record` on a head whose run ended red: a red candidate is not closed"
+      ],
+      "name": "refused-close-on-a-red-candidate",
+      "run_of_the_last_head": "run-pending",
+      "steps": [
+        {
+          "close": "refused",
+          "event": "content",
+          "fresh": "refused",
+          "position": "no-statement",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "UNATTESTED"
+        },
+        {
+          "close": "passed",
+          "event": "record",
+          "fresh": "passed",
+          "position": "statement-taken",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "candidate",
+          "require": "refused",
+          "run_of_head": "run-red",
+          "stamp": "names-the-content-commit",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "event": "push"
+        },
+        {
+          "event": "run-red"
+        },
+        {
+          "close": "passed",
+          "event": "run-record",
+          "fresh": "refused",
+          "position": "closing",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "closed-shape",
+          "require": "refused",
+          "run_of_head": "run-pending",
+          "stamp": "names-the-content-commit",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "event": "push"
+        }
+      ],
+      "what": "the candidate's run ends red and the run record and the stamp are committed all the same"
+    },
+    {
+      "answers_that_differ_from_the_model": 0,
+      "close_at_the_last_head": "passed",
+      "declared": {
+        "close_at_the_last_head": "passed",
+        "ends": "closed-shape",
+        "ends_closed": "not-closed",
+        "refused_saying": "whose run has not ended"
+      },
+      "ends": "closed-shape",
+      "ends_closed": "not-closed",
+      "events": [
+        "content",
+        "record",
+        "stamp",
+        "push",
+        "run-record",
+        "stamp",
+        "push"
+      ],
+      "held_instead_by": "`make ci-record-close` refuses to write it (WAIT= polls), and `make check-ci-record-close` reads the run's conclusion",
+      "matches_the_model": "yes",
+      "model_refusals": [
+        "event 5: `run-record` on a pushed head whose run has not ended"
+      ],
+      "name": "refused-close-before-the-run-ends",
+      "run_of_the_last_head": "run-pending",
+      "steps": [
+        {
+          "close": "refused",
+          "event": "content",
+          "fresh": "refused",
+          "position": "no-statement",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "UNATTESTED"
+        },
+        {
+          "close": "passed",
+          "event": "record",
+          "fresh": "passed",
+          "position": "statement-taken",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "candidate",
+          "require": "refused",
+          "run_of_head": "run-pending",
+          "stamp": "names-the-content-commit",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "event": "push"
+        },
+        {
+          "close": "passed",
+          "event": "run-record",
+          "fresh": "refused",
+          "position": "closing",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "closed-shape",
+          "require": "refused",
+          "run_of_head": "run-pending",
+          "stamp": "names-the-content-commit",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "event": "push"
+        }
+      ],
+      "what": "the run record is committed while the candidate's run has not ended"
+    },
+    {
+      "answers_that_differ_from_the_model": 0,
+      "close_at_the_last_head": "passed",
+      "declared": {
+        "close_at_the_last_head": "passed",
+        "ends": "closed-shape",
+        "ends_closed": "not-closed",
+        "refused_saying": "not pushed"
+      },
+      "ends": "closed-shape",
+      "ends_closed": "not-closed",
+      "events": [
+        "content",
+        "record",
+        "stamp",
+        "run-record",
+        "stamp"
+      ],
+      "held_instead_by": "`make ci-record-close` refuses a head that is not the pushed one; offline, `make check-ci-record-close` reads the head the record names",
+      "matches_the_model": "yes",
+      "model_refusals": [
+        "event 4: `run-record` on a head that is not pushed: there is no run to record"
+      ],
+      "name": "refused-close-on-a-head-never-pushed",
+      "run_of_the_last_head": "not-pushed",
+      "steps": [
+        {
+          "close": "refused",
+          "event": "content",
+          "fresh": "refused",
+          "position": "no-statement",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "UNATTESTED"
+        },
+        {
+          "close": "passed",
+          "event": "record",
+          "fresh": "passed",
+          "position": "statement-taken",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "candidate",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "names-the-content-commit",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "passed",
+          "event": "run-record",
+          "fresh": "refused",
+          "position": "closing",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "closed-shape",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "names-the-content-commit",
+          "state": "ABSENCE-RECORDED"
+        }
+      ],
+      "what": "the run record is committed on a candidate that was never pushed"
+    },
+    {
+      "answers_that_differ_from_the_model": 0,
+      "close_at_the_last_head": "refused",
+      "declared": {
+        "close_at_the_last_head": "refused",
+        "ends": "behind",
+        "ends_closed": "not-closed",
+        "refused_saying": "`behind`, not `candidate`"
+      },
+      "ends": "behind",
+      "ends_closed": "not-closed",
+      "events": [
+        "content",
+        "record",
+        "stamp",
+        "push",
+        "run-red",
+        "content",
+        "stamp",
+        "push",
+        "run-green",
+        "run-record",
+        "stamp",
+        "push"
+      ],
+      "matches_the_model": "yes",
+      "model_refusals": [
+        "event 10: `run-record` on a head that is `behind`, not `candidate`: the head a close is made on is the stamp alone on the statement alone"
+      ],
+      "name": "refused-fix-with-no-new-statement",
+      "run_of_the_last_head": "run-pending",
+      "steps": [
+        {
+          "close": "refused",
+          "event": "content",
+          "fresh": "refused",
+          "position": "no-statement",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "UNATTESTED"
+        },
+        {
+          "close": "passed",
+          "event": "record",
+          "fresh": "passed",
+          "position": "statement-taken",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "candidate",
+          "require": "refused",
+          "run_of_head": "run-red",
+          "stamp": "names-the-content-commit",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "event": "push"
+        },
+        {
+          "event": "run-red"
+        },
+        {
+          "close": "refused",
+          "event": "content",
+          "fresh": "refused",
+          "position": "behind",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "refused",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "behind",
+          "require": "refused",
+          "run_of_head": "run-green",
+          "stamp": "names-the-content-commit",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "event": "push"
+        },
+        {
+          "event": "run-green"
+        },
+        {
+          "close": "refused",
+          "event": "run-record",
+          "fresh": "refused",
+          "position": "behind",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "refused",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "behind",
+          "require": "refused",
+          "run_of_head": "run-pending",
+          "stamp": "names-the-content-commit",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "event": "push"
+        }
+      ],
+      "what": "a red candidate is repaired and the stamp retaken, with the record left as it was"
+    },
+    {
+      "answers_that_differ_from_the_model": 0,
+      "close_at_the_last_head": "refused",
+      "declared": {
+        "close_at_the_last_head": "refused",
+        "ends": "behind",
+        "ends_closed": "not-closed",
+        "refused_saying": "`behind`, not `candidate`"
+      },
+      "ends": "behind",
+      "ends_closed": "not-closed",
+      "events": [
+        "content",
+        "attest",
+        "stamp",
+        "push",
+        "run-red",
+        "content",
+        "stamp",
+        "push",
+        "run-green",
+        "run-record",
+        "stamp",
+        "push"
+      ],
+      "matches_the_model": "yes",
+      "model_refusals": [
+        "event 10: `run-record` on a head that is `behind`, not `candidate`: the head a close is made on is the stamp alone on the statement alone"
+      ],
+      "name": "refused-receipt-fix-with-no-new-statement",
+      "run_of_the_last_head": "run-pending",
+      "steps": [
+        {
+          "close": "refused",
+          "event": "content",
+          "fresh": "refused",
+          "position": "no-statement",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "UNATTESTED"
+        },
+        {
+          "close": "passed",
+          "event": "attest",
+          "fresh": "passed",
+          "position": "statement-taken",
+          "require": "passed",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "CURRENT"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "candidate",
+          "require": "refused",
+          "run_of_head": "run-red",
+          "stamp": "names-the-content-commit",
+          "state": "STALE"
+        },
+        {
+          "event": "push"
+        },
+        {
+          "event": "run-red"
+        },
+        {
+          "close": "refused",
+          "event": "content",
+          "fresh": "refused",
+          "position": "behind",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "STALE"
+        },
+        {
+          "close": "refused",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "behind",
+          "require": "refused",
+          "run_of_head": "run-green",
+          "stamp": "names-the-content-commit",
+          "state": "STALE"
+        },
+        {
+          "event": "push"
+        },
+        {
+          "event": "run-green"
+        },
+        {
+          "close": "refused",
+          "event": "run-record",
+          "fresh": "refused",
+          "position": "behind",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "STALE"
+        },
+        {
+          "close": "refused",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "behind",
+          "require": "refused",
+          "run_of_head": "run-pending",
+          "stamp": "names-the-content-commit",
+          "state": "STALE"
+        },
+        {
+          "event": "push"
+        }
+      ],
+      "what": "a receipt's red candidate is repaired and the stamp retaken, with no new receipt and no record"
+    },
+    {
+      "answers_that_differ_from_the_model": 0,
+      "close_at_the_last_head": "passed",
+      "declared": {
+        "close_at_the_last_head": "passed",
+        "ends": "residue-out-of-order",
+        "ends_closed": "not-closed",
+        "refused_saying": "`statement-taken`, not `candidate`"
+      },
+      "ends": "residue-out-of-order",
+      "ends_closed": "not-closed",
+      "events": [
+        "content",
+        "stamp",
+        "record",
+        "push",
+        "run-green",
+        "run-record",
+        "stamp",
+        "push"
+      ],
+      "held_instead_by": "`make check-paper-stamp` on the pushed head, where the stamp did not name the content commit; the last head's stamp does",
+      "matches_the_model": "yes",
+      "model_refusals": [
+        "event 6: `run-record` on a head that is `statement-taken`, not `candidate`: the head a close is made on is the stamp alone on the statement alone"
+      ],
+      "name": "refused-record-after-the-stamp",
+      "run_of_the_last_head": "run-pending",
+      "steps": [
+        {
+          "close": "refused",
+          "event": "content",
+          "fresh": "refused",
+          "position": "no-statement",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "UNATTESTED"
+        },
+        {
+          "close": "refused",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "no-statement",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "names-the-content-commit",
+          "state": "UNATTESTED"
+        },
+        {
+          "close": "passed",
+          "event": "record",
+          "fresh": "passed",
+          "position": "statement-taken",
+          "require": "refused",
+          "run_of_head": "run-green",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "event": "push"
+        },
+        {
+          "event": "run-green"
+        },
+        {
+          "close": "passed",
+          "event": "run-record",
+          "fresh": "refused",
+          "position": "residue-out-of-order",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "residue-out-of-order",
+          "require": "refused",
+          "run_of_head": "run-pending",
+          "stamp": "names-the-content-commit",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "event": "push"
+        }
+      ],
+      "what": "the stamp is committed first and the record on top of it: the pushed head's stamp is stale"
+    },
+    {
+      "answers_that_differ_from_the_model": 0,
+      "close_at_the_last_head": "passed",
+      "declared": {
+        "close_at_the_last_head": "passed",
+        "ends": "candidate",
+        "ends_closed": "not-closed",
+        "refused_saying": "a run exists only after its commit is pushed"
+      },
+      "ends": "candidate",
+      "ends_closed": "not-closed",
+      "events": [
+        "content",
+        "run-red",
+        "record",
+        "stamp"
+      ],
+      "held_instead_by": "nothing in a tree: the order is not made of commits alone. `make close-runs-witness` holds a committed record dated before its run",
+      "matches_the_model": "yes",
+      "model_refusals": [
+        "event 2: `run-red` with no pushed head whose run has not ended: a run exists only after its commit is pushed"
+      ],
+      "name": "refused-run-ends-with-no-push",
+      "run_of_the_last_head": "not-pushed",
+      "steps": [
+        {
+          "close": "refused",
+          "event": "content",
+          "fresh": "refused",
+          "position": "no-statement",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "UNATTESTED"
+        },
+        {
+          "event": "run-red"
+        },
+        {
+          "close": "passed",
+          "event": "record",
+          "fresh": "passed",
+          "position": "statement-taken",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "stale",
+          "state": "ABSENCE-RECORDED"
+        },
+        {
+          "close": "passed",
+          "event": "stamp",
+          "fresh": "refused",
+          "position": "candidate",
+          "require": "refused",
+          "run_of_head": "not-pushed",
+          "stamp": "names-the-content-commit",
+          "state": "ABSENCE-RECORDED"
+        }
+      ],
+      "what": "how a run ended is written into the order before any head is pushed"
+    }
+  ],
+  "positions": {
+    "behind": {
+      "expected": {
+        "close": "refused",
+        "fresh": "refused"
+      },
+      "next": "the refusals of `FRESH=1` and `CLOSE=1` are the order's: the statement is of an earlier head. Finish what is not the close's, the red runs of every pushed head in the ledger included, then step 2"
+    },
+    "candidate": {
+      "expected": {
+        "close": "passed",
+        "fresh": "refused"
+      },
+      "next": "wait for the run of this head. Green: `make ci-record-close` (step 4). Red: this head is a refused candidate; the fix is a commit no close writes, the run goes into the run record and the ledger, and the statement is retaken on the repaired head (step 2). `CLOSE=1` passes here whether the run ended green, ended red or has not ended: it does not say the head is closed"
+    },
+    "closed-shape": {
+      "expected": {
+        "close": "passed",
+        "fresh": "refused"
+      },
+      "next": "`make check-ci-record-close` beside `make check-privacy-receipt CLOSE=1`: the first reads how the candidate's run ended, the second cannot"
+    },
+    "closing": {
+      "expected": {
+        "close": "passed",
+        "fresh": "refused"
+      },
+      "next": "the stamp again, alone (the second commit of `make ci-record-close`)"
+    },
+    "no-statement": {
+      "expected": {
+        "close": "refused",
+        "fresh": "refused"
+      },
+      "next": "finish what is not the close's, then `make privacy-record-absence` on the clean head and commit the file alone (step 2)"
+    },
+    "residue-out-of-order": {
+      "expected": {
+        "close": "passed",
+        "fresh": "refused"
+      },
+      "next": "the head pushed before the run record was not the stamp alone on the statement alone; retake the statement and the order from step 2"
+    },
+    "statement-taken": {
+      "expected": {
+        "close": "passed",
+        "fresh": "passed"
+      },
+      "next": "`make paper-tables`, commit the stamp alone, push (step 3). `FRESH=1` holds here and at no later head"
+    }
+  },
+  "schema": "vernier.privacy-close-order/1",
+  "what_this_is": "The close order of the two privacy statements rehearsed in scratch repositories against hosted runs that end red, and a model of it. The repository's docs/private/ is never read. A scratch machine that attests holds one file of synthetic words drawn at run time. No comparison with the real private text ran, and nothing here is evidence about it. How a run ended is an event of the model: no scratch repository has a hosted run."
+}
