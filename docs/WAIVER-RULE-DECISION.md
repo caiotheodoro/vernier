@@ -4,7 +4,9 @@
 
 **This page decides nothing.** `scripts/history_waiver_followup.py rehearse-removal --validate` reads what fails in `make -k validate` on the tree the waiver's removal leaves. Two rules exist for that reading: *equality* with a typed list (`docs/DECISIONS.md` D149), which this checkout carries, and *floor and counterfactual*, written twice on unmerged branches. Which one the rehearsal uses is the owner's decision. This page puts every run on file under both rules, says why the one full run of the second rule did not hold, and gives the next rehearsal as steps.
 
-Rule in this checkout: **equality**. Named gates: `check-hf-publish`, `check-release-metadata`, and `test`. Named test files: `tests/test_check_release_metadata.py`, `tests/test_hf_dry_run.py`, `tests/test_hf_publish.py`, `tests/test_snapshot_freshness.py`.
+**Since this page was written the checkout's rule has changed** (`docs/DECISIONS.md` D211): it is D149's equality with one name, `tests/test_hf_dry_run.py`, expected to fail if and only if it failed on the commit itself before the removal. Wherever this page says the checkout carries *equality*, read that rule as D149 typed it; the readings below are of D149's rule and of the unmerged one, and no run on this page was read by D211's. The full runs D211 rests on are `docs/observations/waiver-rehearsal/w13-integration-run-*.json`.
+
+Rule in this checkout: **equality-with-baseline**. Named gates: `check-hf-publish`, `check-release-metadata`, and `test`. Named test files: `tests/test_check_release_metadata.py`, `tests/test_hf_dry_run.py`, `tests/test_hf_publish.py`, `tests/test_snapshot_freshness.py`.
 
 > In docs/observations/waiver-rehearsal/d171-terminated-run.json and docs/observations/waiver-rehearsal/d178-full-run.json, and in their file names, D171, D172, D178 and D179 are the entries of the unmerged branches that wrote them (readable in docs/DECISIONS.md at de0397c62f59). On this line those numbers are other entries. The files are kept byte for byte.
 

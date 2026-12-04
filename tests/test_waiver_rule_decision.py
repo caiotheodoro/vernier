@@ -102,7 +102,11 @@ def test_the_equality_reading_is_the_rule_in_this_checkout() -> None:
     step = pkg._validate_step(hwf.load(_REPO)["removal_rehearsal"])
     assert step is not None
     reading = pkg.read_case(pkg._case_from_step(step))
-    assert (reading[pkg.EQUALITY]["reading"] == pkg.HOLDS) == step["ok"]
+    if "baseline_test_files_failed" in step["observed"]:  # a record of D211's rule: its own function reads it
+        seen = step["observed"]
+        assert hwf.removal_leaves_only_the_snapshots(seen["targets_failed"], seen["test_files_failed"], seen["also_changed"], seen["baseline_test_files_failed"]) == step["ok"]
+    else:  # a record of D149's typed list
+        assert (reading[pkg.EQUALITY]["reading"] == pkg.HOLDS) == step["ok"]
     assert reading[pkg.FLOOR]["reading"] == pkg.UNDECIDABLE  # no counterfactual was observed under equality
 
 
@@ -170,8 +174,8 @@ def test_the_harvested_records_are_in_this_history() -> None:
 
 
 def test_the_package_changes_nothing() -> None:
-    assert pkg.checkout_rule() == pkg.EQUALITY
-    assert len(hwf.SNAPSHOT_TESTS) == 4
+    assert pkg.checkout_rule() == pkg.BASELINE  # D211 changed the rule, in its own entry; this package did not
+    assert len(hwf.SNAPSHOT_TESTS) == 4 and len(hwf.REQUIRED_SNAPSHOT_TESTS) == 3
     for script in ("history_waiver_followup.py", "history_waiver_owner.py", "waiver_rehearsal_chain.py", "history_waiver_cleanup.py"):
         assert "waiver_rule_decision" not in (_REPO / "scripts" / script).read_text()
     validate = next(line for line in (_REPO / "Makefile").read_text().splitlines() if line.startswith("validate:"))
@@ -200,14 +204,14 @@ def test_preflight_refuses_the_situation_the_tenth_waves_run_was_started_in(tmp_
         asked.append(command)
         return (2 if command == f"make {pkg.CAUSE_GATE}" else 0), ""
 
-    found = pkg.preflight(_REPO, rule=pkg.EQUALITY, keep_log=tmp_path / "validate.log", runner=runner, chain=_chain())
+    found = pkg.preflight(_REPO, rule=pkg.BASELINE, keep_log=tmp_path / "validate.log", runner=runner, chain=_chain())
     assert asked == [f"make {g}" for g in chain.CHEAP_GATES] and f"make {pkg.CAUSE_GATE}" in asked
     assert _answers(found)["the cheap gates pass on this commit"] == "FAILS"
     assert found["verdict"] == pkg.NO_GO
 
 
 def test_preflight_asks_each_prerequisite_and_says_when_the_baseline_was_not_asked(tmp_path: Path) -> None:
-    found = pkg.preflight(_REPO, rule=pkg.EQUALITY, keep_log=tmp_path / "validate.log", runner=lambda root, command: (0, ""), chain=_chain())
+    found = pkg.preflight(_REPO, rule=pkg.BASELINE, keep_log=tmp_path / "validate.log", runner=lambda root, command: (0, ""), chain=_chain())
     answers = _answers(found)
     assert answers["the checkout carries the rule to be rehearsed"] == "ok"
     assert answers["the cheap gates pass on this commit"] == "ok"
@@ -222,13 +226,13 @@ def test_preflight_refuses_the_other_rule_a_log_inside_the_tree_a_stale_patch_an
     found = pkg.preflight(_REPO, rule=pkg.FLOOR, keep_log=_REPO / "docs" / "validate.log", runner=quiet, chain=_chain(stale=("removal-patch", "space-stats"), running={"command": "make x", "pid": 1}))
     answers = _answers(found)
     assert answers["the checkout carries the rule to be rehearsed"] == "FAILS"
-    assert answers["the rule's files here are still the base the unmerged rule was cut from (plan, step 2)"] == "ok"
+    assert answers["the rule's files here are still the base the unmerged rule was cut from (plan, step 2)"] == "FAILS"  # D211 edited the rule's script and tests on this line: the plan's checkout of the unmerged files would lose it
     assert answers["the validate log is kept in a file outside the tree"] == "FAILS"
     assert answers["every record the rehearsal comes after is of this checkout"] == "FAILS"
     assert answers["space/public/data/stats.json is what `make space-stats` writes now"] == "FAILS"
     assert answers["no step of the chain is still running here"] == "FAILS"
     assert found["verdict"] == pkg.NO_GO
-    assert pkg.preflight(_REPO, rule=pkg.EQUALITY, keep_log=None, skip_gates=True, chain=_chain())["verdict"] == pkg.NO_GO  # no log kept
+    assert pkg.preflight(_REPO, rule=pkg.BASELINE, keep_log=None, skip_gates=True, chain=_chain())["verdict"] == pkg.NO_GO  # no log kept
 
 
 _LOG = """\

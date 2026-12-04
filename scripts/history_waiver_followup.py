@@ -20,7 +20,9 @@ with the clone's. `rehearse-removal` builds a scratch remote holding every ref o
 clones it, runs `apply-removal` where it must refuse, deletes the branch on the scratch remote
 only, runs `apply-removal` again, and then runs `make space-stats` and `make -k validate` on
 the tree that leaves. Two gates are expected to fail there and no other: the ones that hold the
-two dated snapshots to the tree (D125), which the new decision entry makes stale.
+two dated snapshots to the tree (D125), which the new decision entry makes stale. Which test
+files are expected to fail is D211's rule: three always, and a fourth exactly when it already
+fails on the commit itself (`expected_test_files`).
 
 `docs/HISTORY-WAIVER-FOLLOWUP.json` is the observation; `docs/HISTORY-WAIVER-FOLLOWUP.md` is
 rendered from it and from nothing else. Each command rewrites its own section and keeps the
@@ -294,11 +296,82 @@ SNAPSHOT_TESTS = (
     "tests/test_hf_publish.py",
     "tests/test_snapshot_freshness.py",
 )
+# D211: three of the four fail because the removal's entry moves the Space's statistics, which
+# both snapshots hash. The fourth compares the plan's dataset and model half with the checkout,
+# which the removal does not write to: it fails on the tree the removal leaves exactly when it
+# fails on the commit rehearsed, and that is observed before the removal, not typed.
+CONDITIONAL_SNAPSHOT_TESTS = ("tests/test_hf_dry_run.py",)
+REQUIRED_SNAPSHOT_TESTS = tuple(t for t in SNAPSHOT_TESTS if t not in CONDITIONAL_SNAPSHOT_TESTS)
+BASELINE_STEP = "the conditional snapshot test files on the commit itself, before the removal"
+VALIDATE_STEP = "make -k validate on the committed tree the removal leaves"
+NARROWED_STEP = "the two snapshot gates and the four snapshot test files on the committed tree the removal leaves"
+RULE = "D211: the three required snapshot test files fail; a conditional one fails if and only if it failed before the removal"
 _MAKE_FAILED = re.compile(r"^make(?:\[\d+\])?: \*\*\* \[[^\]]*?:\d+: ([\w.-]+)\] Error", re.M)
 _PYTEST_SUMMARY = re.compile(r"^=+ (\d[^=]*?) in [\d.]+s(?: \([\d:]+\))? =+$", re.M)
 
 
-def rehearse_removal(root: Path, *, validate: bool, keep_log: Path | None = None) -> dict[str, Any]:  # noqa: PLR0915
+def expected_test_files(baseline_failed: list[str] | None) -> list[str] | None:
+    """D211. The test files that must fail, and no other, on the tree the removal leaves, given
+    the conditional files that failed on the commit itself. `None` when the baseline was not
+    observed to its end, or a file outside the conditional ones is in it: no expectation exists."""
+    if baseline_failed is None or not set(baseline_failed) <= set(CONDITIONAL_SNAPSHOT_TESTS):
+        return None
+    return sorted({*REQUIRED_SNAPSHOT_TESTS, *baseline_failed})
+
+
+def baseline_failed_of(observed: Any) -> list[str] | None:
+    """What a baseline step's observation says failed, or `None` if the run did not end as a
+    pytest run ends (exit 0 or 1, with a summary line) or left the scratch tree changed."""
+    if not isinstance(observed, dict) or observed.get("exit") not in (0, 1) or not observed.get("pytest") or observed.get("changed"):
+        return None
+    failed = observed.get("test_files_failed")
+    if not isinstance(failed, list) or (observed["exit"] == 0) != (not failed):
+        return None
+    return sorted(failed)
+
+
+def removal_leaves_only_the_snapshots(targets_failed: list[str], test_files_failed: list[str], written: list[str], baseline_failed: list[str] | None) -> bool:
+    """The comparison of the step after the removal. Equality on both lists, as D149's was; the
+    list of test files is `expected_test_files` of the baseline and not a constant."""
+    expected = expected_test_files(baseline_failed)
+    return expected is not None and sorted(targets_failed) == sorted((*SNAPSHOT_GATES, "test")) and sorted(test_files_failed) == expected and not written
+
+
+def rule_problems(rehearsal: dict[str, Any]) -> list[str]:
+    """D211, for `check`: a record that ran `make validate` is read again by the rule in this
+    checkout, from its own observations. A record decided by a typed list of four carries no
+    baseline and is refused; so is one whose recorded answer is not the rule's."""
+    if not rehearsal.get("validate_ran"):
+        return []
+    by_name = {s["step"]: s for s in rehearsal["steps"]}
+    after = by_name.get(VALIDATE_STEP)
+    if after is None:
+        return [f"removal rehearsal: it says `make validate` ran and has no step '{VALIDATE_STEP}'"]
+    if BASELINE_STEP not in by_name:
+        return ["removal rehearsal: it was decided by D149's typed list and observed no baseline; the rule in this checkout is D211's. Run `make waiver-followup-rehearse`"]
+    baseline = baseline_failed_of(by_name[BASELINE_STEP]["observed"])
+    seen = after["observed"]
+    now = removal_leaves_only_the_snapshots(seen["targets_failed"], seen["test_files_failed"], seen["also_changed"], baseline)
+    problems = []
+    if seen.get("expected_test_files") != expected_test_files(baseline):
+        problems.append("removal rehearsal: the test files it expected to fail are not the ones D211 gives for its own baseline")
+    if bool(after["ok"]) != now:
+        problems.append(f"removal rehearsal: its validate step is recorded as {'held' if after['ok'] else 'not held'} and D211's rule, on the same observations, says {'holds' if now else 'does not hold'}")
+    return problems
+
+
+def _pytest_files(work: Path, files: tuple[str, ...], env: dict[str, str]) -> dict[str, Any]:
+    run = _sh(work, sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", *files, env=env)
+    log = run.stdout + run.stderr
+    return {
+        "exit": run.returncode,
+        "pytest": re.findall(r"^=*\s*(\d+ (?:passed|failed|skipped|error)[^=\n]*?) in [\d.]+s", run.stdout, re.M),
+        "test_files_failed": sorted(set(re.findall(r"^(?:FAILED|ERROR) (tests/[\w.]+)", log, re.M))),
+        "log_sha256": _sha256(log),
+    }
+
+
+def rehearse_removal(root: Path, *, validate: bool, keep_log: Path | None = None, narrow: bool = False) -> dict[str, Any]:  # noqa: C901, PLR0912, PLR0915
     """Run the runbook's steps 3 to 5 against a scratch remote, and record each expectation.
 
     The scratch remote is a bare repository holding every ref of `root` as a branch or tag; the
@@ -320,6 +393,8 @@ def rehearse_removal(root: Path, *, validate: bool, keep_log: Path | None = None
         "python": ".".join(str(n) for n in sys.version_info[:3]),
         "validate_requested": validate,
     }
+    if narrow:
+        record["validate_narrowed_to"] = {"targets": list(SNAPSHOT_GATES), "test_files": list(SNAPSHOT_TESTS)}
     env = {**os.environ, "PATH": f"{Path(sys.executable).parent}{os.pathsep}{os.environ.get('PATH', '')}"}
     env |= {
         "GIT_AUTHOR_NAME": "rehearsal", "GIT_AUTHOR_EMAIL": "rehearsal@example.invalid",
@@ -344,6 +419,19 @@ def rehearse_removal(root: Path, *, validate: bool, keep_log: Path | None = None
         cleanup = str(work / "scripts" / "history_waiver_cleanup.py")
         tracked = [hwc.SCAN_PATH, hwc.PRIVACY_DOC, hwc.HANDOFF_DOC, hwc.DECISIONS_DOC, hwc.REPORT_JSON, hwc.REPORT_MD]
         before = {p: (work / p).read_text() for p in tracked}
+
+        baseline: list[str] | None = None
+        if validate or narrow:
+            present = tuple(t for t in CONDITIONAL_SNAPSHOT_TESTS if (work / t).exists())
+            seen = _pytest_files(work, present, env) if present else {"exit": 0, "pytest": ["no conditional file exists"], "test_files_failed": [], "log_sha256": _sha256("")}
+            seen["changed"] = hwc._git(work, "status", "--porcelain").splitlines()
+            baseline = baseline_failed_of(seen)
+            step(
+                BASELINE_STEP,
+                "the run ends as a pytest run ends, fails in no file but those asked, and leaves the scratch clone unchanged; whether each fails is the observation D211's rule reads, and either answer is as expected",
+                {"asked": list(present), **seen},
+                expected_test_files(baseline) is not None,
+            )
 
         early = _sh(work, sys.executable, cleanup, "apply-removal", env=env)
         step(
@@ -420,11 +508,36 @@ def rehearse_removal(root: Path, *, validate: bool, keep_log: Path | None = None
             tests_failed = sorted(set(re.findall(r"^FAILED (tests/[\w.]+)::", log, re.M)))
             written = sorted(line[3:] for line in hwc._git(work, "status", "--porcelain").splitlines())
             step(
-                "make -k validate on the committed tree the removal leaves",
-                "the only targets that fail are the two snapshot gates and the test suite, and the only test files with a failure are the four that hold the snapshots; no tracked file is written",
-                {"exit": run.returncode, "pytest": summaries, "targets_failed": failed, "test_files_failed": tests_failed, "also_changed": written, "log_sha256": _sha256(log)},
-                failed == sorted((*SNAPSHOT_GATES, "test")) and tests_failed == list(SNAPSHOT_TESTS) and not written,
-            )
+                VALIDATE_STEP,
+                "the only targets that fail are the two snapshot gates and the test suite; the only test files with a failure are the three that hold the snapshots to the Space's statistics, and the fourth if and only if it failed before the removal (D211); no tracked file is written",
+                {
+                    "exit": run.returncode, "pytest": summaries, "targets_failed": failed, "test_files_failed": tests_failed, "also_changed": written,
+                    "baseline_test_files_failed": baseline, "expected_test_files": expected_test_files(baseline), "rule": RULE, "log_sha256": _sha256(log),
+                },
+                removal_leaves_only_the_snapshots(failed, tests_failed, written, baseline),
+            )  # fmt: skip
+        elif narrow:
+            # A probe, not a rehearsal: the named gates and files only. It says nothing of the
+            # rest of `make validate`, and its record is never the committed one.
+            hwc._git(work, "add", "-A")
+            commit = _sh(work, "git", "commit", "-q", "-m", "narrowed probe: the tree the removal leaves", env=env)
+            step("commit in the scratch clone", "the tree is clean afterwards", {"exit": commit.returncode}, commit.returncode == 0 and not hwc._git(work, "status", "--porcelain").strip())
+            gates = _sh(work, "make", "-k", *SNAPSHOT_GATES, env=env)
+            gate_log = gates.stdout + gates.stderr
+            suite = _pytest_files(work, SNAPSHOT_TESTS, env)
+            if keep_log is not None:
+                keep_log.write_text(gate_log)
+            failed = sorted({*_MAKE_FAILED.findall(gate_log), *(["test"] if suite["exit"] == 1 else [])})
+            written = sorted(line[3:] for line in hwc._git(work, "status", "--porcelain").splitlines())
+            step(
+                NARROWED_STEP,
+                "both gates fail; the three required files fail, and the fourth if and only if it failed before the removal (D211); no tracked file is written. Narrowed: no other gate and no other test file was run",
+                {
+                    "gates_exit": gates.returncode, "pytest_exit": suite["exit"], "pytest": suite["pytest"], "targets_failed": failed, "test_files_failed": suite["test_files_failed"],
+                    "also_changed": written, "baseline_test_files_failed": baseline, "expected_test_files": expected_test_files(baseline), "rule": RULE,
+                },
+                removal_leaves_only_the_snapshots(failed, suite["test_files_failed"], written, baseline),
+            )  # fmt: skip
     record["steps"] = steps
     record["all_ok"] = all(s["ok"] for s in steps)
     record["validate_ran"] = validate
@@ -585,6 +698,15 @@ def render(report: dict[str, Any]) -> str:  # noqa: C901, PLR0912, PLR0915 - one
         w(f"Every step as expected: {_yes(reh['all_ok'])}.\n")
         if not reh["validate_ran"]:
             w("`make validate` was not part of this run.\n")
+        if any(s["step"] == BASELINE_STEP for s in reh["steps"]):
+            w(
+                "The rule the validate step was read by (`docs/DECISIONS.md` D211): "
+                + ", ".join(f"`{t}`" for t in REQUIRED_SNAPSHOT_TESTS)
+                + " must fail; "
+                + ", ".join(f"`{t}`" for t in CONDITIONAL_SNAPSHOT_TESTS)
+                + " must fail if and only if it failed on the commit itself before the removal, which the first step "
+                "observed; no other test file may fail. `make validate` reads the record again by that rule.\n"
+            )
         w(
             f"The removal edit this rehearsed has SHA-256 `{reh['removal_inputs_sha256']}` (the text of "
             "`docs/patches/history-waiver-removal.patch`). `make validate` fails if the patch changes and this "
@@ -709,6 +831,9 @@ def check(root: Path) -> int:
             problems.append("removal rehearsal: the removal edit changed since it was rehearsed; run `make waiver-followup-rehearse`")
         if waivers:
             problems.extend(rehearsed_entry_problems(root, reh))
+        if reh.get("validate_narrowed_to"):
+            problems.append("removal rehearsal: the record is a narrowed probe, not a rehearsal; run `make waiver-followup-rehearse`")
+        problems.extend(rule_problems(reh))
     holds_branch = bool(waivers) and all(hwc._exists(root, sha) for sha in waivers)
     if holds_branch and clone:
         fresh = clone_section(root)
@@ -741,6 +866,7 @@ def main(argv: list[str] | None = None) -> int:
     rehearse = sub.add_parser("rehearse-removal", help="the post-delete path in a scratch remote and clone")
     rehearse.add_argument("--validate", action="store_true", help="also run `make validate` on the tree the removal leaves")
     rehearse.add_argument("--keep-log", type=Path, default=None, help="write the `make validate` output here (not committed)")
+    rehearse.add_argument("--narrow", type=Path, default=None, metavar="OUT", help="a probe, not a rehearsal: the two snapshot gates and the four snapshot test files only; the run is written to OUT and the record is not touched")
     sub.add_parser("render", help="re-render the .md from the committed .json")
     sub.add_parser("check", help="offline consistency of the committed record")
     args = parser.parse_args(argv)
@@ -761,6 +887,15 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "github":
             report["github"] = github_section(root, args.remote)
             ok = all(report["github"]["verdict"].values())
+        elif args.narrow is not None:
+            if args.validate:
+                raise ValueError("--narrow and --validate are two runs; ask for one")
+            if args.narrow.resolve() in ((root / REPORT_JSON).resolve(), (root / REPORT_MD).resolve()):
+                raise ValueError("a narrowed probe is not written where the record is")
+            probe = rehearse_removal(root, validate=False, keep_log=args.keep_log, narrow=True)
+            args.narrow.write_text(json.dumps(probe, indent=2, ensure_ascii=False) + "\n")
+            print(f"history-waiver-followup: wrote {args.narrow}; narrowed probe (not a rehearsal; the record is untouched): {'holds' if probe['all_ok'] else 'DOES NOT HOLD'}.")
+            return 0 if probe["all_ok"] else 1
         else:
             report["removal_rehearsal"] = rehearse_removal(root, validate=args.validate, keep_log=args.keep_log)
             ok = report["removal_rehearsal"]["all_ok"]

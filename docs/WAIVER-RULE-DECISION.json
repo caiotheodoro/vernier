@@ -2,7 +2,7 @@
   "schema": "vernier.waiver_rule_decision/1",
   "generated_by": "python3 scripts/waiver_rule_decision.py --write",
   "decides": "nothing. Neither rule is adopted here and no rule's code is changed",
-  "rule_in_this_checkout": "equality",
+  "rule_in_this_checkout": "equality-with-baseline",
   "named": {
     "gates": [
       "check-hf-publish",
