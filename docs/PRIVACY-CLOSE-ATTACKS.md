@@ -12,9 +12,9 @@ The honest closed head: `CLOSE=1` passed, `FRESH=1` refused, the stamp names the
 
 The honest closed head of a scratch receipt (choice D): the command prints `STALE`, `REQUIRE=1` refused, `FRESH=1` refused, `CLOSE=1` passed, the stamp names the content commit.
 
-Under the rule at `617f0d53954f` (the twelfth integrated head, run the same way) 23 passed `CLOSE=1`; 14 of those are refused here.
+Under the rule at `617f0d53954f` (the twelfth integrated head, run the same way) 26 passed `CLOSE=1`; 16 of those are refused here.
 
-Attacks run: 56. Under the rule at `6ebe5cc6d771` (the eleventh integrated head; the script was read out of git and run as it was) 42 passed `CLOSE=1`. Under this tree's rule 9 pass, each a declared limit; 33 that passed there are refused here. Declared and not met: 0.
+Attacks run: 59. Under the rule at `6ebe5cc6d771` (the eleventh integrated head; the script was read out of git and run as it was) 45 passed `CLOSE=1`. Under this tree's rule 10 pass, each a declared limit; 35 that passed there are refused here. Declared and not met: 0.
 
 ## The residue rule
 
@@ -106,6 +106,14 @@ Attacks run: 56. Under the rule at `6ebe5cc6d771` (the eleventh integrated head;
 | `receipt_committed_with_a_document` | the receipt is committed together with a public paragraph, as the import's printed instruction asks, and the close follows | passed | passed | refused | `receipt_behind_reasons` | names the content commit |
 | `stale_receipt_edit_hidden_by_assume_unchanged` | at the receipt's closed head, an uncommitted edit under an assume-unchanged entry | passed | passed | refused | `close_clone_reasons` | names the content commit |
 | `stale_receipt_then_absence_record` | after the receipt's close a public document is committed, then an absence record alone, then the stamp | passed | passed | passed | the absence record: what entered between the receipt's commit and the record's was searched for a canary and compared with nothing, and the check's note says so | names the content commit |
+
+## This clone's configuration
+
+| attack | what is done | rule at the base | rule at the twelfth head | rule now | refused by, or held instead by | stamp |
+|---|---|---|---|---|---|---|
+| `edit_hidden_by_clean_filter` | an uncommitted edit to a tracked file, hidden by a clean filter set in `.git/config` and `.git/info/attributes` | passed | passed | refused | `unreported_edits` | names the content commit |
+| `executable_bit_hidden_by_file_mode` | a tracked file made executable in the work tree, with `core.fileMode=false` in `.git/config` | passed | passed | refused | `unreported_edits` | names the content commit |
+| `file_ignored_by_configured_rules_file` | an untracked public file that a rules file named by `core.excludesFile` in `.git/config` hides | passed | passed | passed | nothing: as for `.git/info/exclude`, the untracked-file count follows git's ignore rules, and the file is in no commit | names the content commit |
 
 ## The order, step by step
 

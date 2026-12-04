@@ -790,6 +790,46 @@
       "rule_now": "passed",
       "stamp_is_current": true,
       "what": "after the receipt's close a public document is committed, then an absence record alone, then the stamp"
+    },
+    {
+      "declared": "refused",
+      "family": "configuration",
+      "name": "edit_hidden_by_clean_filter",
+      "reasons_now": [
+        "this clone cannot answer for a closed head: 1 tracked file(s) differ from HEAD in their bytes or their executable bit and git reports no edit to them: a filter, a conversion or `core.fileMode` in this clone's configuration stands between the work tree and what git compares"
+      ],
+      "refused_by": "unreported_edits",
+      "rule_at_base": "passed",
+      "rule_at_prior": "passed",
+      "rule_now": "refused",
+      "stamp_is_current": true,
+      "what": "an uncommitted edit to a tracked file, hidden by a clean filter set in `.git/config` and `.git/info/attributes`"
+    },
+    {
+      "declared": "refused",
+      "family": "configuration",
+      "name": "executable_bit_hidden_by_file_mode",
+      "reasons_now": [
+        "this clone cannot answer for a closed head: 1 tracked file(s) differ from HEAD in their bytes or their executable bit and git reports no edit to them: a filter, a conversion or `core.fileMode` in this clone's configuration stands between the work tree and what git compares"
+      ],
+      "refused_by": "unreported_edits",
+      "rule_at_base": "passed",
+      "rule_at_prior": "passed",
+      "rule_now": "refused",
+      "stamp_is_current": true,
+      "what": "a tracked file made executable in the work tree, with `core.fileMode=false` in `.git/config`"
+    },
+    {
+      "declared": "passes: a published limit",
+      "family": "configuration",
+      "held_instead_by": "nothing: as for `.git/info/exclude`, the untracked-file count follows git's ignore rules, and the file is in no commit",
+      "name": "file_ignored_by_configured_rules_file",
+      "reasons_now": [],
+      "rule_at_base": "passed",
+      "rule_at_prior": "passed",
+      "rule_now": "passed",
+      "stamp_is_current": true,
+      "what": "an untracked public file that a rules file named by `core.excludesFile` in `.git/config` hides"
     }
   ],
   "base": {
@@ -799,14 +839,14 @@
   },
   "close_files_the_availability_snapshot_hashed": [],
   "counts": {
-    "attacks": 56,
+    "attacks": 59,
     "declared_and_not_met": 0,
-    "pass_now_as_published_limits": 9,
-    "passed_at_base": 42,
-    "passed_at_base_and_refused_now": 33,
-    "passed_at_prior": 23,
-    "passed_at_prior_and_refused_now": 14,
-    "refused_now": 47
+    "pass_now_as_published_limits": 10,
+    "passed_at_base": 45,
+    "passed_at_base_and_refused_now": 35,
+    "passed_at_prior": 26,
+    "passed_at_prior_and_refused_now": 16,
+    "refused_now": 49
   },
   "order": [
     {

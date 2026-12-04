@@ -146,7 +146,8 @@ def test_what_passed_the_twelfth_heads_rule_is_refused_or_is_a_declared_limit(re
             # Each was written against that head's rule and passed it.
             assert row["rule_at_prior"] == pca.PASSED, row["name"]
             assert row["family"] in {"names", "environment", "private", "receipt"}
-    assert report["counts"]["passed_at_prior_and_refused_now"] == sum(a.expect == pca.MUST_REFUSE for a in pca.W13_ATTACKS)
+    since = (*pca.W13_ATTACKS, *pca.W14_ATTACKS)
+    assert report["counts"]["passed_at_prior_and_refused_now"] == sum(a.expect == pca.MUST_REFUSE for a in since)
     assert {family for family, _ in pca.FAMILIES} == {a.family for a in pca.ATTACKS}
 
 
@@ -207,3 +208,31 @@ def test_the_environment_refusal_lets_a_hooks_own_index_through(tmp_path: Path, 
     assert pr.close_environment_reasons(root) == []
     monkeypatch.setenv("GIT_INDEX_FILE", str(tmp_path / "another-index"))
     assert any("GIT_INDEX_FILE" in reason for reason in pr.close_environment_reasons(root))
+
+
+def test_what_this_clones_configuration_hides_from_git_status_is_refused_from_the_bytes(tmp_path: Path) -> None:
+    """The fourteenth wave's family. A clean filter and `core.fileMode=false` are set in files no
+    push carries; each leaves `git status` silent over a work tree that is not HEAD's, and the
+    twelfth and thirteenth heads' rules read "no tracked file differs" from that silence."""
+    template = pca.build_closed(tmp_path / "closed")
+    assert pr.unreported_edits(template) == []  # the honest closed head: every tracked file is HEAD's, byte for byte
+    names = {a.name for a in pca.W14_ATTACKS}
+    rows = {r["name"]: r for r in pca.run_attacks(template, tmp_path, None, only=names)}
+    assert set(rows) == names == {"edit_hidden_by_clean_filter", "executable_bit_hidden_by_file_mode", "file_ignored_by_configured_rules_file"}
+    for name in ("edit_hidden_by_clean_filter", "executable_bit_hidden_by_file_mode"):
+        assert rows[name]["rule_now"] == pca.REFUSED
+        assert any("git reports no edit to them" in reason for reason in rows[name]["reasons_now"]), rows[name]
+    # The third is a limit, published as one: the rule counts what git does not ignore.
+    assert rows["file_ignored_by_configured_rules_file"]["rule_now"] == pca.PASSED
+
+
+def test_a_plain_edit_and_a_flagged_entry_are_left_to_the_reasons_that_already_name_them(tmp_path: Path) -> None:
+    """`unreported_edits` adds nothing to an edit git reports, or to one the index flags refuse."""
+    root = pca.build_closed(tmp_path / "closed")
+    (root / "README.md").write_text("An edit git reports.\n")
+    assert pr.unreported_edits(root) == []
+    pca._git(root, "checkout", "-q", "--", "README.md")
+    pca._a_assume_unchanged(root)
+    assert pr.unreported_edits(root) == ["README.md"]
+    assert pr.unreported_edits(root, flagged={"README.md"}) == []
+    assert not any("git reports no edit to them" in reason for reason in pr.close_clone_reasons(root))
