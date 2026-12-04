@@ -43,6 +43,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import os
 import re
@@ -677,8 +678,53 @@ def close_clone_reasons(root: Path) -> list[str]:
     hidden = [line for line in pc._git(root, "ls-files", "-v").splitlines() if line[:1].islower() or line[:1] == "S"]
     if hidden:
         reasons.append(f"{len(hidden)} tracked file(s) are marked assume-unchanged or skip-worktree: git does not report an edit to them")
+    unreported = unreported_edits(root, flagged={line[2:] for line in hidden})
+    if unreported:
+        reasons.append(
+            f"{len(unreported)} tracked file(s) differ from HEAD in their bytes or their executable bit and git reports no edit to them: "
+            "a filter, a conversion or `core.fileMode` in this clone's configuration stands between the work tree and what git compares"
+        )
     reasons += close_environment_reasons(root)
     return reasons
+
+
+def unreported_edits(root: Path, *, flagged: set[str] | frozenset[str] = frozenset()) -> list[str]:
+    """Tracked paths whose work-tree file is not HEAD's, read from the bytes and not from git's
+    answer, among the paths `git status` does not list (and that are not in `flagged`, which the
+    caller has already refused).
+
+    `git status` compares what a clean filter, an end-of-line conversion or an encoding
+    conversion makes of a file, and with `core.fileMode=false` it does not compare the
+    executable bit. Each is set in `.git/config` or `.git/info/attributes`, which no push
+    carries: a clone so configured says "no tracked file differs from HEAD" of a work tree that
+    differs. Here the blob id of the file's own bytes is computed without git and compared with
+    the id HEAD's tree records; a link is compared by its target and a submodule entry is left
+    out. A committed `.gitattributes` that converts a file would be reported here on every
+    clone; this repository has none, and one that gains it has to change this function."""
+    nul = chr(0)
+    listed = {line[3:] for line in pc._git(root, "status", "--porcelain", "-z", "--untracked-files=no").split(nul) if line}
+    algorithm = pc._git(root, "rev-parse", "--show-object-format").strip() or "sha1"
+    differing = []
+    for entry in pc._git(root, "ls-tree", "-r", "-z", "HEAD").split(nul):
+        if not entry:
+            continue
+        meta, path = entry.split(chr(9), 1)
+        mode, kind, oid = meta.split(" ")
+        if kind != "blob" or path in listed or path in flagged:
+            continue
+        file = root / path
+        data: bytes | None
+        if mode == "120000":
+            data = os.fsencode(os.readlink(file)) if file.is_symlink() else None
+        elif file.is_symlink() or not file.is_file():
+            data = None
+        else:
+            data = file.read_bytes()
+            if bool(file.stat().st_mode & 0o100) != (mode == "100755"):
+                data = None
+        if data is None or hashlib.new(algorithm, b"blob " + str(len(data)).encode() + bytes(1) + data).hexdigest() != oid:
+            differing.append(path)
+    return differing
 
 
 # Variables that make git read a history, an object store, an index or a work tree other than

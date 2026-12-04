@@ -22,6 +22,10 @@ Since the thirteenth wave four more families ask what the twelfth integrated hea
 commit header, a commit on another ref), git's environment, a machine that holds a
 `docs/private`, and a receipt in the tree (the owner's choice D), with its own step table.
 
+Since the fourteenth wave a family asks what `.git/config` and `.git/info/attributes` hide
+from `git status`, which is where "no tracked file differs from HEAD" was read from: a clean
+filter, `core.fileMode`, and a rules file named by `core.excludesFile`.
+
 The repository's `docs/private/` is never read: every repository here is a scratch one under
 a temporary directory. Most are public histories of public sentences. Where an attack needs
 a machine that holds the directory, the scratch repository gets an empty `docs/private/`, or,
@@ -583,6 +587,49 @@ W13_ATTACKS: tuple[Attack, ...] = (
     Attack("stale_receipt_then_absence_record", "receipt", "after the receipt's close a public document is committed, then an absence record alone, then the stamp", _a_receipt_then_record, expect=LIMIT, limit="the absence record: what entered between the receipt's commit and the record's was searched for a canary and compared with nothing, and the check's note says so", start="receipt"),
 )
 
+# --- the fourteenth wave: what this clone's configuration hides from `git status` ----------------
+
+
+def _info(root: Path) -> Path:
+    info = Path(_git(root, "rev-parse", "--git-common-dir").strip())
+    info = (info if info.is_absolute() else root / info) / "info"
+    info.mkdir(exist_ok=True)
+    return info
+
+
+def _a_clean_filter(root: Path) -> None:
+    """A clean filter that answers with HEAD's bytes whatever the file holds, named for one path
+    in `.git/info/attributes`. `git add` then stores HEAD's blob beside the edited file's stat
+    data, and `git status` and `git diff HEAD` are silent."""
+    _git(root, "config", "filter.asis.clean", "git show HEAD:README.md")
+    (_info(root) / "attributes").write_text("README.md filter=asis\n")
+    (root / "README.md").write_text("An edit to a tracked file that a clean filter of this clone answers for.\n")
+    _git(root, "add", "README.md")
+    if _git(root, "status", "--porcelain").strip() or _git(root, "diff", "--name-only", "HEAD", "--").strip():
+        raise AttackError("the clean filter did not hide the edit: the attack is not the one described")
+
+
+def _a_file_mode(root: Path) -> None:
+    _git(root, "config", "core.fileMode", "false")
+    os.chmod(root / "README.md", 0o755)
+    if _git(root, "status", "--porcelain").strip():
+        raise AttackError("core.fileMode=false did not hide the executable bit: the attack is not the one described")
+
+
+def _a_excludes_file(root: Path) -> None:
+    rules = root.parent / f"{root.name}-excludes"
+    rules.write_text("docs/IGNORED-BY-CONFIG.md\n")
+    _git(root, "config", "core.excludesFile", str(rules))
+    (root / "docs" / "IGNORED-BY-CONFIG.md").write_text("A public file that a rules file named in this clone's configuration ignores.\n")
+
+
+_CONFIGURATION = "configuration"
+W14_ATTACKS: tuple[Attack, ...] = (
+    Attack("edit_hidden_by_clean_filter", _CONFIGURATION, "an uncommitted edit to a tracked file, hidden by a clean filter set in `.git/config` and `.git/info/attributes`", _a_clean_filter, guard="unreported_edits"),
+    Attack("executable_bit_hidden_by_file_mode", _CONFIGURATION, "a tracked file made executable in the work tree, with `core.fileMode=false` in `.git/config`", _a_file_mode, guard="unreported_edits"),
+    Attack("file_ignored_by_configured_rules_file", _CONFIGURATION, "an untracked public file that a rules file named by `core.excludesFile` in `.git/config` hides", _a_excludes_file, expect=LIMIT, limit="nothing: as for `.git/info/exclude`, the untracked-file count follows git's ignore rules, and the file is in no commit"),
+)
+
 _NOT_HELD = "nothing in this rule; the canary search reads the bytes as written"
 ATTACKS: tuple[Attack, ...] = (
     Attack("residue_path_becomes_symlink", "residue", "a commit replaces the rendered run record by a link to another file", _a_symlink, guard="_regular_file_reasons"),
@@ -625,6 +672,7 @@ ATTACKS: tuple[Attack, ...] = (
     Attack("stamp_names_no_commit", "stamp", "a commit writes twelve hexadecimal digits that name no commit into the stamp", _a_stamp_unknown, guard="_stamp_value_reasons"),
     Attack("stamp_committed_with_the_run_record", "stamp", "one commit changes the run record and the stamp", _a_stamp_with_run_record, guard="_shape_reasons"),
     *W13_ATTACKS,
+    *W14_ATTACKS,
 )
 
 
@@ -873,6 +921,7 @@ FAMILIES = (
     ("environment", "The environment of the run"),
     ("private", "A machine that holds `docs/private`"),
     ("receipt", "A receipt in the tree (choice D)"),
+    ("configuration", "This clone's configuration"),
 )
 
 
