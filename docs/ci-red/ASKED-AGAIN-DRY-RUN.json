@@ -1,0 +1,219 @@
+{
+  "attempt_times": [],
+  "concluded_otherwise": 175,
+  "concluded_success": 63,
+  "dry_run": "a dry run of `scripts/ci_red_history.py --observe`: the reading an observation would have made, written beside the ledger and not into it. No check rests on it, and the runs it would have added are not in the ledger",
+  "earlier_readings_asked_again": [
+    {
+      "listed_under_a_later_attempt": [],
+      "observed_at": "2026-12-03T07:30:09Z",
+      "of_them_listed_now": 207,
+      "runs_it_read_on_its_history": 207,
+      "state": "every run it read on its history is listed now",
+      "taken_at_commit": "e16a99585bafa23cfd2b4d0e7560f224201e295e"
+    },
+    {
+      "listed_under_a_later_attempt": [],
+      "observed_at": "2026-12-03T13:29:45Z",
+      "of_them_listed_now": 217,
+      "runs_it_read_on_its_history": 217,
+      "state": "every run it read on its history is listed now",
+      "taken_at_commit": "52d81ac7e3e8b4956aa5e893aaf51387f8163cd8"
+    },
+    {
+      "listed_under_a_later_attempt": [],
+      "observed_at": "2026-12-03T14:13:56Z",
+      "of_them_listed_now": 218,
+      "runs_it_read_on_its_history": 218,
+      "state": "every run it read on its history is listed now",
+      "taken_at_commit": "21d551adaa40eea5ae2b4c075b5163e9a96095d3"
+    }
+  ],
+  "green_on_a_later_attempt": [],
+  "listing": {
+    "http_status": 200,
+    "pages_read": 3,
+    "runs_read": 265,
+    "state": "read to the end",
+    "total_runs": 265
+  },
+  "newest_run_created_at": "2026-12-04T02:13:14Z",
+  "observed_at": "2026-12-04T02:13:19Z",
+  "red_runs_added": [
+    47063824875,
+    47163044484,
+    47163578222,
+    47164031244,
+    47164721627,
+    47164769228,
+    47165910494,
+    47165960933,
+    47167255515,
+    47168172708,
+    47175248740,
+    47177830049,
+    47178877562,
+    47181760209,
+    47182481624,
+    47194338177,
+    47227292190,
+    47227615101
+  ],
+  "red_runs_already_held": 157,
+  "repository": "caiotheodoro/vernier",
+  "runs_of_the_commit_itself": [],
+  "runs_on_other_commits": 27,
+  "runs_on_this_history": 238,
+  "runs_since_previous_observation": {
+    "commits": 62,
+    "previous_observation": {
+      "observed_at": "2026-12-03T14:13:56Z",
+      "taken_at_commit": "21d551adaa40eea5ae2b4c075b5163e9a96095d3"
+    },
+    "runs": [
+      {
+        "attempt": 1,
+        "branch": "hillclimb/w13-integrated-vernier",
+        "head_sha": "0cff5563cca694067f1d862a04274ed3f213bc92",
+        "run_id": 47227615101,
+        "state": "failure"
+      },
+      {
+        "attempt": 1,
+        "branch": "hillclimb/w13-integrated-vernier",
+        "head_sha": "8169b5ef04c10fae977a6391ede8f608c18e6c35",
+        "run_id": 47227292190,
+        "state": "failure"
+      },
+      {
+        "attempt": 1,
+        "branch": "hillclimb/w13-integrated-vernier",
+        "head_sha": "c57fc9c7c67c50d3d3afb6355a091125928dc592",
+        "run_id": 47194338177,
+        "state": "failure"
+      },
+      {
+        "attempt": 1,
+        "branch": "hillclimb/w13/vernier-ppi-jackknife-uncertainty-deepening",
+        "head_sha": "8bdceb675719c807d003cfff6746a6eaebe3b250",
+        "run_id": 47182481624,
+        "state": "failure"
+      },
+      {
+        "attempt": 1,
+        "branch": "hillclimb/w13/vernier-boundary-rule24-package-completion",
+        "head_sha": "b46c7895d150549be03f2ed0137e93699d843c11",
+        "run_id": 47181760209,
+        "state": "failure"
+      },
+      {
+        "attempt": 1,
+        "branch": "hillclimb/w13/vernier-boundary-rule24-package-completion",
+        "head_sha": "46f99a21b8c639b1dfd53343d7dd7bbcc71ec2c3",
+        "run_id": 47178877562,
+        "state": "failure"
+      },
+      {
+        "attempt": 1,
+        "branch": "hillclimb/w13/vernier-ppi-jackknife-uncertainty-deepening",
+        "head_sha": "32e3cc5c3dcda1320541ff35e20341c17c89ac4b",
+        "run_id": 47177830049,
+        "state": "failure"
+      },
+      {
+        "attempt": 1,
+        "branch": "hillclimb/w13/vernier-r2-power-interval-second-derivation",
+        "head_sha": "be9cb8dc3f257bf998aece146a9199f9eaaafda8",
+        "run_id": 47175248740,
+        "state": "failure"
+      },
+      {
+        "attempt": 1,
+        "branch": "hillclimb/w13/vernier-privacy-close-owner-decision-attacks",
+        "head_sha": "99e58857283956bb2a18ac4f0371b2fb8c51cfa4",
+        "run_id": 47168172708,
+        "state": "failure"
+      },
+      {
+        "attempt": 1,
+        "branch": "hillclimb/w13/vernier-h6-negative-diagnostics-posthoc-audit",
+        "head_sha": "eee160fc3e0ec57af52b9175232dfd43ce038b19",
+        "run_id": 47167255515,
+        "state": "failure"
+      },
+      {
+        "attempt": 1,
+        "branch": "hillclimb/w13/vernier-h6-negative-diagnostics-posthoc-audit",
+        "head_sha": "4ebca34edc49c5530fac1d4cfd88a53b8e1191c9",
+        "run_id": 47165960933,
+        "state": "failure"
+      },
+      {
+        "attempt": 1,
+        "branch": "hillclimb/w13/vernier-adversarial-w12-statistical-release-audit",
+        "head_sha": "eafc9452367f5f959d6e51a235602917d293278b",
+        "run_id": 47165910494,
+        "state": "failure"
+      },
+      {
+        "attempt": 1,
+        "branch": "hillclimb/w13/vernier-privacy-close-owner-decision-attacks",
+        "head_sha": "cdc6b9b96c321ad6a411f584ae28171ec90844b1",
+        "run_id": 47164769228,
+        "state": "failure"
+      },
+      {
+        "attempt": 1,
+        "branch": "hillclimb/w13/vernier-ci-observation-46605091535-owner-packet",
+        "head_sha": "9adf75a247df8d9b21ea56b0d0546ed0aad6ab2b",
+        "run_id": 47164721627,
+        "state": "failure"
+      },
+      {
+        "attempt": 1,
+        "branch": "hillclimb/w13/vernier-hf-upload-live-rehearsal-owner-runbook",
+        "head_sha": "8933f69fce3a099036f6a3233d67b2b00ce965da",
+        "run_id": 47164031244,
+        "state": "failure"
+      },
+      {
+        "attempt": 1,
+        "branch": "hillclimb/w13/vernier-ci-close-red-push-order-automation",
+        "head_sha": "f2e773dc18d7f9ca5b069db832487e9f581638f1",
+        "run_id": 47163578222,
+        "state": "failure"
+      },
+      {
+        "attempt": 1,
+        "branch": "hillclimb/w13/vernier-paper-rc-merged-paper-completion",
+        "head_sha": "15a6d6127e38d25ecc12140b6a28ffca66b81cda",
+        "run_id": 47163044484,
+        "state": "failure"
+      },
+      {
+        "attempt": 1,
+        "branch": "hillclimb/w12-integrated-vernier",
+        "head_sha": "617f0d53954f47e08e66c3b22538c54e5fc51231",
+        "run_id": 47138937184,
+        "state": "success"
+      },
+      {
+        "attempt": 1,
+        "branch": "hillclimb/w12-integrated-vernier",
+        "head_sha": "9dadfe96fa39c4b04b897ad67486e50894c73d06",
+        "run_id": 47125036817,
+        "state": "success"
+      },
+      {
+        "attempt": 1,
+        "branch": "hillclimb/w12/vernier-boundary-rule24-owner-decision-package",
+        "head_sha": "ed18d291d7c526258794a5466e90ccdb77015774",
+        "run_id": 47063824875,
+        "state": "failure"
+      }
+    ]
+  },
+  "taken_at_commit": "f2a6051764e0320586e806c431918eb2c40fb170",
+  "unfinished": [],
+  "workflow": ".github/workflows/ci.yml"
+}
