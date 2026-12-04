@@ -2,7 +2,7 @@
  "schema": "vernier.waiver_equality_rule_analysis/1",
  "decided": "no",
  "rule_in_this_checkout": {
-  "name": "equality-four",
+  "name": "equality-with-baseline",
   "named_gates": [
    "check-hf-publish",
    "check-release-metadata",
@@ -1135,7 +1135,7 @@
  ],
  "rules": {
   "equality-four": {
-   "status": "D149; the rule this checkout carries",
+   "status": "D149; the rule the checkout carried where this analysis was written, and that `scripts/history_waiver_followup.py` no longer carries since D211 was merged beside it (D221)",
    "says": "the files that fail are exactly the four named",
    "needs": []
   },
@@ -1155,7 +1155,7 @@
    "needs": []
   },
   "equality-with-baseline": {
-   "status": "candidate; written here, on no branch",
+   "status": "a candidate where this analysis was written; since D211 was merged beside it, the rule `scripts/history_waiver_followup.py` carries, read file by file (D221)",
    "says": "the three fail, and the fourth fails exactly when it already failed on the commit before the removal",
    "needs": [
     "the four named files run on the commit as committed, before the removal (one more pytest run of four files)"

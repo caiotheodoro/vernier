@@ -433,7 +433,7 @@ release: check-paper-stamp  ## Build the deterministic public bundles + RELEASE_
 release-verify: ## Re-hash release/dist/ against its own index and checksums.
 	python3 scripts/build_release.py --verify release/dist
 
-validate: privacy-gate secret-scan check-frozen check-ci-workflow check-ci-observations check-ci-runs-status check-evidence-archive release-hygiene test typecheck fixtures check-stale-prose check-prose-figures check-coverage-caveat check-posthoc-companion coverage-accounting check-release-metadata check-paper-rc-status check-paper-read-accounts check-hf-publish check-deterministic check-reproduction check-r2-rehearsal check-registered-boundaries check-deff-interval-freshness  ## All gates: structure, no placeholders, internal consistency, privacy, secrets, freeze, no stale design language, reproducible artifacts, CI still covering them.
+validate: privacy-gate secret-scan check-frozen check-ci-workflow check-ci-observations check-ci-runs-status check-evidence-archive release-hygiene test typecheck fixtures check-stale-prose check-prose-figures check-coverage-caveat check-posthoc-companion coverage-accounting check-release-metadata check-paper-rc-status check-paper-read-accounts check-hf-publish check-deterministic check-reproduction check-r2-rehearsal check-deff-interval-freshness check-registered-boundaries  ## All gates: structure, no placeholders, internal consistency, privacy, secrets, freeze, no stale design language, reproducible artifacts, CI still covering them.
 
 # docs/PRIVACY-CI.md describes each of the five gates below, what it cannot see, and how CI
 # runs the history-wide forms.

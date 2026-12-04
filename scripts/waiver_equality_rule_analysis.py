@@ -174,7 +174,7 @@ def floor_three_and_counterfactual(obs: dict[str, Any]) -> dict[str, Any]:
 RULES: dict[str, dict[str, Any]] = {
     "equality-four": {
         "fn": equality_four,
-        "status": "D149; the rule this checkout carries",
+        "status": "D149; the rule the checkout carried where this analysis was written, and that `scripts/history_waiver_followup.py` no longer carries since D211 was merged beside it (D221)",
         "says": "the files that fail are exactly the four named",
         "needs": [],
     },
@@ -198,7 +198,7 @@ RULES: dict[str, dict[str, Any]] = {
     },
     "equality-with-baseline": {
         "fn": equality_with_baseline,
-        "status": "candidate; written here, on no branch",
+        "status": "a candidate where this analysis was written; since D211 was merged beside it, the rule `scripts/history_waiver_followup.py` carries, read file by file (D221)",
         "says": "the three fail, and the fourth fails exactly when it already failed on the commit before the removal",
         "needs": ["the four named files run on the commit as committed, before the removal (one more pytest run of four files)"],
     },
@@ -650,7 +650,13 @@ def build(root: Path, is_after_change: Callable[[str], bool | None] | None = Non
     record: dict[str, Any] = _worded({
         "schema": SCHEMA,
         "decided": False,
-        "rule_in_this_checkout": {"name": "equality-four", "named_gates": GATES, "named_test_files": list(hwf.SNAPSHOT_TESTS), "fourth": FOURTH},
+        # D221: the name follows the script the rehearsal runs. D211, merged beside this analysis, made the fourth file conditional on a baseline.
+        "rule_in_this_checkout": {
+            "name": "equality-with-baseline" if tuple(getattr(hwf, "CONDITIONAL_SNAPSHOT_TESTS", ())) == (FOURTH,) else "equality-four",
+            "named_gates": GATES,
+            "named_test_files": list(hwf.SNAPSHOT_TESTS),
+            "fourth": FOURTH,
+        },
         "evidence": [{"file": rel, "sha256": hashlib.sha256((root / rel).read_bytes()).hexdigest(), "origin": ORIGINS[rel]} for rel in EVIDENCE],
         "counts": {
             "full_rehearsals_on_file": len(all_runs),
@@ -714,8 +720,10 @@ def render(record: dict[str, Any]) -> str:  # noqa: C901, PLR0912, PLR0915 - one
     w("# D149's equality rule and the fourth file that passed: an analysis\n")
     w(f"<!-- Rendered by scripts/waiver_equality_rule_analysis.py from {RECORD}. Do not edit: tests/test_waiver_equality_rule_analysis.py fails if this file is not that rendering. -->\n")
     w(
-        "**This page decides nothing and changes no rule.** The post-delete rehearsal (`make waiver-followup-rehearse`) holds when the test files "
+        "**This page decides nothing and changes no rule.** Where it was written, the post-delete rehearsal (`make waiver-followup-rehearse`) held when the test files "
         "that fail on the tree the waiver's removal leaves are exactly the four of `SNAPSHOT_TESTS` in `scripts/history_waiver_followup.py` (D149). "
+        "In this checkout that script carries the rule D211 wrote, which the table below calls `equality-with-baseline`, merged beside this analysis by the "
+        "fourteenth integration (D221); the readings below are unchanged by that, and where they say \"the rule\" of the rehearsal without a name they mean D149's. "
         f"The fourth is `{record['rule_in_this_checkout']['fourth']}`. This page asks what makes that file fail, puts every full rehearsal on file under D149's "
         "rule and under each corrected rule that could be stated, and says what adopting each would change. `docs/WAIVER-RULE-DECISION.md` is the earlier "
         "package on the unmerged counterfactual rule; this page does not replace it.\n"

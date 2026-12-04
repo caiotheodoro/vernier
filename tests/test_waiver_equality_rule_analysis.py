@@ -63,12 +63,17 @@ def test_the_evidence_files_are_the_bytes_the_record_names(record: dict[str, Any
         assert hashlib.sha256((_REPO / e["file"]).read_bytes()).hexdigest() == e["sha256"]
 
 
-def test_the_rule_in_the_checkout_is_still_d149s() -> None:
-    """This lane analyses the rule and does not touch it."""
+def test_the_rule_in_the_checkout_is_named_as_the_script_carries_it(record: dict[str, Any]) -> None:
+    """The analysis does not touch the rule. On its own branch the script carried D149's equality and this test said so
+    by a line of its source. The fourteenth integration merged D211 beside it (D221): the four names are the same, the
+    fourth is conditional on a baseline, and the record names the rule the script carries and not the one it carried."""
     assert hwf.SNAPSHOT_TESTS == ("tests/test_check_release_metadata.py", "tests/test_hf_dry_run.py", "tests/test_hf_publish.py", "tests/test_snapshot_freshness.py")
+    assert hwf.CONDITIONAL_SNAPSHOT_TESTS == (wera.FOURTH,)
+    assert hwf.REQUIRED_SNAPSHOT_TESTS == wera.CORE and len(wera.CORE) == 3
+    assert record["rule_in_this_checkout"]["name"] == "equality-with-baseline"
+    assert record["decided"] == "no"
     source = (_REPO / "scripts" / "history_waiver_followup.py").read_text()
-    assert 'failed == sorted((*SNAPSHOT_GATES, "test")) and tests_failed == list(SNAPSHOT_TESTS) and not written' in source
-    assert wera.FOURTH in hwf.SNAPSHOT_TESTS and len(wera.CORE) == 3
+    assert "tests_failed == list(SNAPSHOT_TESTS)" not in source
 
 
 def test_every_rule_has_its_consequences_and_no_rule_is_marked_chosen(record: dict[str, Any]) -> None:

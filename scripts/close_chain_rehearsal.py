@@ -25,7 +25,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import close_chain  # noqa: E402
 import history_waiver_followup as hwf  # noqa: E402
 
-FIRST, POST_DELETE, CLOSE = 4, "post-delete-rehearsal", "ci-record-close"
+POST_DELETE, CLOSE = "post-delete-rehearsal", "ci-record-close"
+# D221: the walk starts at the post-delete rehearsal wherever the order puts it. D211 typed 4; D216 and D217, merged beside it,
+# each put a phase into the order, and the rehearsal is no longer the fourth. The numbers D211's words carry are its branch's.
+FIRST = next(i for i, p in enumerate(close_chain.ORDER, start=1) if p.key == POST_DELETE)
 SYNTHETIC = "SYNTHETIC placeholder written by scripts/close_chain_rehearsal.py; not a record of anything\n"
 _GATES = sorted((*hwf.SNAPSHOT_GATES, "test"))
 SCENARIOS: dict[str, dict[str, Any]] = {
