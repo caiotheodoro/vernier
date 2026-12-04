@@ -196,6 +196,10 @@ NOT_ASKED_AGAIN = (
     "no later observation in the ledger has asked again about the runs this one read: whether one of them was red before it and "
     "green when it was read is not known"
 )
+DRY_RUN = (
+    "a dry run of `scripts/ci_red_history.py --observe`: the reading an observation would have made, written beside the ledger "
+    "and not into it. No check rests on it, and the runs it would have added are not in the ledger"
+)
 NOT_RERUN = "The claim is the decision entry's; the gate was not rerun on the commit for this page."
 
 _SHA = re.compile(r"[0-9a-f]{40}")
@@ -1455,7 +1459,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(json.dumps(seen, indent=2, sort_keys=True))
                 return 0
             if args.out is not None:
-                args.out.write_text(json.dumps(seen, indent=2, sort_keys=True) + "\n")
+                args.out.write_text(json.dumps({"dry_run": DRY_RUN, **seen}, indent=2, sort_keys=True) + "\n")
             print(
                 f"ci-red-history: {seen['listing']['runs_read']} run(s) read, {seen['runs_on_this_history']} on this history; "
                 f"{len(seen['red_runs_added'])} red run(s) added, {seen['red_runs_already_held']} already held, {len(seen['unfinished'])} unfinished"
