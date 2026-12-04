@@ -903,6 +903,20 @@ under `success` are not listed anywhere on this page.
 | 2026-12-03T13:29:45Z | `52d81ac7e3e8` | 243 of 243 | 217 | 61 | 156 | none | 9 | 147 |
 | 2026-12-03T14:13:56Z | `21d551adaa40` | 244 of 244 | 218 | 61 | 157 | none | 0 | 157 |
 
+### Observations that read the latest attempt alone, and what a later one found
+
+An observation is never rewritten. One that asks for earlier attempts also writes, for each observation
+before it that did not, how many of the runs that one read on its history are listed now, and how each of
+them listed under a second or later attempt stood when that one was taken. Where every run is still listed,
+the later reading has asked what the earlier could not. Where fewer are listed, a run it read is gone from
+GitHub's listing, and whether it was red and run again can no longer be asked by anyone.
+
+| Observation that read latest attempts only | Asked again by the observation of | Runs it read on its history | Of them listed now | Under a second or later attempt | State |
+|---|---|---|---|---|---|
+| 2026-12-03T07:30:09Z | none | | | | no later observation in the ledger has asked again about the runs this one read: whether one of them was red before it and green when it was read is not known |
+| 2026-12-03T13:29:45Z | none | | | | no later observation in the ledger has asked again about the runs this one read: whether one of them was red before it and green when it was read is not known |
+| 2026-12-03T14:13:56Z | none | | | | no later observation in the ledger has asked again about the runs this one read: whether one of them was red before it and green when it was read is not known |
+
 ### What the observation of 2026-12-03T13:29:45Z found after `e16a99585baf`
 
 42 commit(s) lie between the commit the observation of 2026-12-03T07:30:09Z was taken at and

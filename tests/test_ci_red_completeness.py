@@ -550,12 +550,15 @@ def test_an_observation_from_before_this_reading_is_said_to_have_read_latest_att
     hub.push(7, _work(repo, "a"), "failure")
     _observe(repo, hub, 1)
     ledger = json.loads((repo / red.LEDGER).read_text())
-    del ledger[red.OBSERVATIONS][0][red.LATER_ATTEMPTS]  # the form every observation before D209 has
+    for key in (red.LATER_ATTEMPTS, red.ATTEMPT_TIMES, red.ASKED_AGAIN):  # the form every observation before D209 has
+        del ledger[red.OBSERVATIONS][0][key]
     (repo / red.LEDGER).write_text(red.dump(ledger))
     (repo / red.PAGE).write_text(red.render(ledger))
     _commit_ledger(repo)
     errors, notes = red.check(repo, strict=True)
-    assert errors == []
+    # D209 printed the line and passed; since D211 a strict check does not rest on such a reading.
+    assert len(errors) == 1 and "read the latest attempt of each run alone" in errors[0]
+    assert red.check(repo, strict=False)[0] == []
     assert any(n.startswith("LATEST ATTEMPT ONLY") and red.LATEST_ATTEMPT_ONLY in n for n in notes)
     assert "Earlier attempts the observation" not in (repo / red.PAGE).read_text()
 
