@@ -358,6 +358,12 @@ None of this describes the tree it sits in; `docs/archive/README.md` has the obj
   written and is now refused, what still passes and is published as a limit, and the order
   step by step are in that report, not typed here. It is evidence about the rule and none
   about the private text; the choice among A to D stays the owner's.
+  The order was then rehearsed against hosted runs that end red (`make privacy-close-order`,
+  `docs/PRIVACY-CLOSE-ORDER.md`, D219): `CLOSE=1` passes at a candidate whose run ended red,
+  since git holds no run, so a closed head is `CLOSE=1` beside `make check-ci-record-close`
+  and neither alone. `make privacy-close-order-standing` places this head in the order and
+  says whether a refusal of `FRESH=1` or `CLOSE=1` here is the order's; at the thirteenth
+  integrated head, which was red and held the record of the close before, both were.
   `FRESH=1` is unchanged and still fails there. `make privacy-close-plan` says where the
   record stands and the next step. On a worker branch, and at the tenth integrated head, the
   standing is `behind`; the integration retakes the record at that step. Whether to keep this
