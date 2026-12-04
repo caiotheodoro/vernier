@@ -220,7 +220,7 @@
   "46605091535"
  ],
  "history_rehearsal": {
-  "at_commit": "2d913ccf08e5fb71bcd9ad6b8a43dc426da4092c",
+  "at_commit": "9c500e75fd35f1c245a0b2c423e624b43a00a328",
   "decision": "NOT DECIDED",
   "dispositions": {
    "release": {
@@ -238,11 +238,11 @@
      },
      "scripts/ci_held_owner_packet.py --check": {
       "exit_code": 1,
-      "last_line": "ci-held-owner-packet: REFUSING, 3 finding(s)."
+      "last_line": "ci-held-owner-packet: REFUSING, 4 finding(s)."
      },
      "scripts/dinov2_owner_decision.py --check": {
       "exit_code": 1,
-      "last_line": "FileNotFoundError: [Errno 2] No such file or directory: PosixPath('/tmp/dinov2-owner-step-zf6t87j3/docs/observations/ci-runs-held')"
+      "last_line": "FileNotFoundError: [Errno 2] No such file or directory: PosixPath('/tmp/dinov2-owner-step-s_dwp6fz/docs/observations/ci-runs-held')"
      },
      "scripts/evidence_archive.py --check": {
       "exit_code": 0,
@@ -256,11 +256,11 @@
      },
      "scripts/ci_held_owner_packet.py --check": {
       "exit_code": 1,
-      "last_line": "ci-held-owner-packet: REFUSING, 3 finding(s)."
+      "last_line": "ci-held-owner-packet: REFUSING, 4 finding(s)."
      },
      "scripts/dinov2_owner_decision.py --check": {
       "exit_code": 1,
-      "last_line": "FileNotFoundError: [Errno 2] No such file or directory: PosixPath('/tmp/dinov2-owner-step-godjqpe0/docs/observations/ci-runs-held')"
+      "last_line": "FileNotFoundError: [Errno 2] No such file or directory: PosixPath('/tmp/dinov2-owner-step-kr8bczy2/docs/observations/ci-runs-held')"
      },
      "scripts/evidence_archive.py --check": {
       "exit_code": 0,
@@ -336,11 +336,11 @@
      },
      "scripts/ci_held_owner_packet.py --check": {
       "exit_code": 1,
-      "last_line": "ci-held-owner-packet: REFUSING, 3 finding(s)."
+      "last_line": "ci-held-owner-packet: REFUSING, 4 finding(s)."
      },
      "scripts/dinov2_owner_decision.py --check": {
       "exit_code": 1,
-      "last_line": "FileNotFoundError: [Errno 2] No such file or directory: PosixPath('/tmp/dinov2-owner-step-zsqn5k2j/docs/observations/ci-runs-held')"
+      "last_line": "FileNotFoundError: [Errno 2] No such file or directory: PosixPath('/tmp/dinov2-owner-step-jo9m9yd6/docs/observations/ci-runs-held')"
      },
      "scripts/evidence_archive.py --check": {
       "exit_code": 0,
@@ -354,11 +354,11 @@
      },
      "scripts/ci_held_owner_packet.py --check": {
       "exit_code": 1,
-      "last_line": "ci-held-owner-packet: REFUSING, 3 finding(s)."
+      "last_line": "ci-held-owner-packet: REFUSING, 4 finding(s)."
      },
      "scripts/dinov2_owner_decision.py --check": {
       "exit_code": 1,
-      "last_line": "FileNotFoundError: [Errno 2] No such file or directory: PosixPath('/tmp/dinov2-owner-step-joiqk5iq/docs/observations/ci-runs-held')"
+      "last_line": "FileNotFoundError: [Errno 2] No such file or directory: PosixPath('/tmp/dinov2-owner-step-fdblcbpa/docs/observations/ci-runs-held')"
      },
      "scripts/evidence_archive.py --check": {
       "exit_code": 0,
@@ -381,7 +381,7 @@
   "inputs_sha256": "8e533884b2d02e3f3fff08e2dc70c60d697e7554e464347fa8cf2f703e2eceb8",
   "not_done_in_the_clones": "tests/test_dinov2_tolerances.py is not edited and no test is run; the commit a clone is of is the one named, so what a later commit changed in a gate is not in it",
   "schema": "vernier.ci-held-run-history-rehearsal.v1",
-  "taken_utc": "2026-12-04T02:19:33Z"
+  "taken_utc": "2026-12-04T02:29:38Z"
  },
  "not_stored": "the held run's place in docs/CI-RUNS.json, the archived reports that name it, and how far docs/archive/ is behind the newest integration: they move with every integration and are computed by --status and --check",
  "schema": "vernier.ci-held-run-owner-packet.v1",
