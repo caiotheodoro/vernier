@@ -388,9 +388,14 @@ def test_file_is_registered_as_post_hoc_and_regenerated_after_d182s() -> None:
     # choose: about six minutes of one core in each of three places of a hosted run that stops at 45 minutes.
     # What holds the file is said here so that neither list gains or loses it silently: the one-cell
     # regeneration above in `make test`, and the script's own `--check` (whole file, not in `validate`).
+    # D220 closed what that left open: `make check-deff-interval-freshness`, in `validate`, holds the generator,
+    # what it imports, what it reads and the file to the receipt of the last full run
+    # (`tests/test_deff_interval_freshness.py`).
     for module, attribute in ((check_deterministic_artifacts, "GENERATORS"), (check_reproduction, "STEPS")):
         flat = [path for step in getattr(module, attribute) for path in step.outputs]
         assert _REL not in flat and "data/deff_jackknife_coverage_posthoc.json" in flat, attribute
     assert "--check" in (_ROOT / "scripts" / "deff_interval_calibration_posthoc.py").read_text()
     assert f"!{_REL}" in (_ROOT / ".gitignore").read_text().splitlines()
     assert "deff-interval-calibration:" in (_ROOT / "Makefile").read_text()
+    validate = next(line for line in (_ROOT / "Makefile").read_text().splitlines() if line.startswith("validate:"))
+    assert " check-deff-interval-freshness" in validate.split("##")[0]
