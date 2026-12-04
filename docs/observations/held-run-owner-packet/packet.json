@@ -148,7 +148,7 @@
     "digest": "sha256:328c908ba8c433ad0ae8fb554dbfa08eb3c283b2325cf2474545a357727f5596",
     "expired_when_fetched": false,
     "expires_at": "2027-03-01T08:14:12Z",
-    "fetched_utc": "2026-12-03T17:27:37Z",
+    "fetched_utc": "2026-12-04T02:10:54Z",
     "name": "ci-provenance-49975583f786cc37014cba2dbd23f56b6fef7875"
    },
    "checks": [
@@ -184,7 +184,7 @@
     },
     {
      "check": "docs/observations/held-run-owner-packet/artifact-receipt.json has the run",
-     "detail": "retrieved 2026-12-03T17:27:37Z",
+     "detail": "retrieved 2026-12-04T02:10:54Z",
      "holds": true
     },
     {
@@ -195,6 +195,11 @@
     {
      "check": "the files in the zip are the files committed, byte for byte, and no others",
      "detail": "3 of 3 committed file(s) equal; 0 served and not committed",
+     "holds": true
+    },
+    {
+     "check": "every earlier dated fetch of the artifact served the same zip",
+     "detail": "1 earlier fetch(es): 2026-12-03T17:27:37Z",
      "holds": true
     }
    ],

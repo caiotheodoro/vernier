@@ -42,6 +42,18 @@ printed.
 each held run's artifact and its zip. A token in `GITHUB_TOKEN` is sent only to api.github.com
 and is never written (`scripts/evidence_archive.py::_get`). It writes the receipt or nothing.
 
+`--rehearse-in-history` (offline, slow) answers two limits D204 stated of the dispositions: they
+ran on copies without git history, and their lists of files that change were typed here. It
+clones the commit checked out, once per disposition, applies the step with `git mv` / `git rm`,
+and stores in `history-rehearsal.json` what git then reports changed and what each of four
+committed gates exits with in that clone, before and after the two generated records are
+rewritten there. It is taken at a commit, like the receipt, and `--check` does not retake it:
+it refuses it once the held or admitted reports or the tolerance source are no longer the bytes
+it was taken on. It does not edit `tests/test_dinov2_tolerances.py` in the clone and runs no
+test there; which pins move stays a typed line. It chooses nothing.
+
+    python3 scripts/ci_held_owner_packet.py --rehearse-in-history   # offline, minutes: write the rehearsal
+
 What it does not show. That the runner measured correctly: the receipt compares bytes. That the
 artifact will be there tomorrow: a receipt is dated. That a disposition is right: the record
 says what the gate does after each, and the reason for one is the owner's to write.
@@ -55,7 +67,9 @@ import hashlib
 import io
 import json
 import re
+import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import zipfile
@@ -74,6 +88,17 @@ import evidence_archive as ea  # noqa: E402
 PACKET_DIR = f"{obs.OBSERVATIONS_DIR}/held-run-owner-packet"
 RECORD = f"{PACKET_DIR}/packet.json"
 RECEIPT = f"{PACKET_DIR}/artifact-receipt.json"
+REHEARSAL = f"{PACKET_DIR}/history-rehearsal.json"
+REHEARSAL_SCHEMA = "vernier.ci-held-run-history-rehearsal.v1"
+REHEARSED_BY = "python3 scripts/ci_held_owner_packet.py --rehearse-in-history"
+# The committed gates run in each clone, by the command line `make` gives them.
+REHEARSAL_GATES = (
+    ("scripts/check_ci_observations.py",),
+    ("scripts/dinov2_owner_decision.py", "--check"),
+    ("scripts/ci_held_owner_packet.py", "--check"),
+    ("scripts/evidence_archive.py", "--check"),
+)
+REHEARSAL_REWRITES = (("scripts/dinov2_owner_decision.py", "--write"), ("scripts/ci_held_owner_packet.py", "--write"))
 RENDERING = "docs/CI-HELD-RUN-OWNER-PACKET.md"
 SCHEMA = "vernier.ci-held-run-owner-packet.v1"
 RECEIPT_SCHEMA = "vernier.ci-held-run-artifact-receipt.v1"
@@ -122,6 +147,8 @@ def observe_artifacts(root: Path, *, now: str | None = None, get: Any = None) ->
     """Fetch each held run's provenance artifact and say what was served. Writes nothing."""
     get = get or ea._get
     runs: dict[str, Any] = {}
+    before = (_load(root / RECEIPT) or {}).get("runs") or {}
+    before_utc = (_load(root / RECEIPT) or {}).get("retrieved_utc")
     for run in obs.held_runs(root):
         observation = _observation(root, run)
         commit = (obs._run_facts(root, obs.HELD_DIR, run)).get("commit")
@@ -138,7 +165,15 @@ def observe_artifacts(root: Path, *, now: str | None = None, get: Any = None) ->
                 f"ci-held-owner-packet: GitHub answered {code_zip} for the zip of artifact {artifact_id} (expired: {meta.get('expired')}; "
                 "a download needs GITHUB_TOKEN); nothing written"
             )
+        earlier = before.get(run) or {}
+        if earlier and earlier.get("zip_sha256") != _sha(data):
+            raise SystemExit(
+                f"ci-held-owner-packet: GitHub now serves a zip with SHA-256 {_sha(data)} for artifact {artifact_id} of run {run}, and the receipt of "
+                f"{before_utc} has {earlier.get('zip_sha256')}; nothing written, the earlier receipt stands"
+            )
+        fetched_before = [*(earlier.get("fetched_before") or []), *([{"retrieved_utc": before_utc, "zip_sha256": earlier.get("zip_sha256")}] if earlier else [])]
         runs[run] = {
+            **({"fetched_before": fetched_before} if fetched_before else {}),
             "artifact": {key: meta.get(key) for key in ("id", "name", "size_in_bytes", "digest", "expired", "created_at", "expires_at")},
             "api": f"{ea.API}/repos/{ea.REPO}/actions/artifacts/{artifact_id}",
             "zip_sha256": _sha(data),
@@ -225,6 +260,13 @@ def completeness(root: Path) -> dict[str, Any]:
             bool(served) and served == files,
             f"{sum(1 for name in files if served.get(name) == files[name])} of {len(files)} committed file(s) equal; {len(set(served) - set(files))} served and not committed",
         )
+        fetched_before = got.get("fetched_before") or []
+        if fetched_before:
+            add(
+                "every earlier dated fetch of the artifact served the same zip",
+                all(f.get("zip_sha256") == got.get("zip_sha256") for f in fetched_before),
+                f"{len(fetched_before)} earlier fetch(es): {', '.join(str(f.get('retrieved_utc')) for f in fetched_before)}",
+            )
         out[run] = {
             "commit": commit,
             "machine": facts.get("machine"),
@@ -348,6 +390,111 @@ def dispositions(root: Path) -> dict[str, Any]:
     return out
 
 
+# --- the dispositions again, in clones that have this history ----------------------------------------
+
+
+def rehearsal_inputs(root: Path) -> str:
+    """One digest of the bytes a rehearsal is about: the held and admitted reports and the tolerance source."""
+    lines: list[str] = []
+    for top in (obs.HELD_DIR, obs.RUNS_DIR):
+        for path in sorted((root / top).rglob("*")) if (root / top).is_dir() else []:
+            if path.is_file():
+                lines.append(f"{path.relative_to(root).as_posix()} {_sha(path.read_bytes())}")
+    lines.append(f"{obs.TOLERANCE_SOURCE} {_sha((root / obs.TOLERANCE_SOURCE).read_bytes())}")
+    return _sha("\n".join(lines).encode())
+
+
+def _git(root: Path, *args: str) -> str:
+    return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True, check=True).stdout
+
+
+def _changed(clone: Path) -> list[str]:
+    """`git status --porcelain` of a clone, as `XY path` lines, sorted."""
+    return sorted(line for line in _git(clone, "status", "--porcelain").splitlines() if line.strip())
+
+
+def _gates_in(clone: Path) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    env = {k: v for k, v in os.environ.items() if k not in ("GITHUB_HEAD_REF", "GITHUB_REF_NAME", "GITHUB_TOKEN")}
+    for command in REHEARSAL_GATES:
+        ran = subprocess.run([sys.executable, *command], cwd=clone, capture_output=True, text=True, env=env)
+        printed = [line for line in (ran.stdout + ran.stderr).splitlines() if line.strip()]
+        out[" ".join(command)] = {"exit_code": ran.returncode, "last_line": (printed[-1] if printed else "").replace(str(clone), "<clone>")}
+    return out
+
+
+def rehearse_in_history(root: Path, *, now: str | None = None) -> dict[str, Any]:
+    """Each disposition applied with git in a clone of HEAD; what git says changed and what the gates exit with. Offline."""
+    why_not = gate.history_available(root)
+    if why_not:
+        raise SystemExit(f"ci-held-owner-packet: cannot rehearse here: {why_not}")
+    dirty = [line for line in _git(root, "status", "--porcelain").splitlines() if line.strip()]
+    if dirty:
+        raise SystemExit(f"ci-held-owner-packet: {len(dirty)} path(s) differ from the commit checked out; a clone is of the commit, so commit or put them aside first")
+    held = obs.held_runs(root)
+    head = _git(root, "rev-parse", "HEAD").strip()
+    steps: dict[str, list[tuple[str, ...]]] = {
+        "retain": [],
+        "release": [*[("mv", f"{obs.HELD_DIR}/{run}", f"{obs.RUNS_DIR}/{run}") for run in held], ("rm", "-q", "-r", obs.HELD_DIR)],
+        "withdraw": [("rm", "-q", "-r", obs.HELD_DIR)],
+    }
+    out: dict[str, Any] = {}
+    with tempfile.TemporaryDirectory(prefix="held-run-history-") as scratch:
+        for name in DISPOSITIONS:
+            clone = Path(scratch) / name
+            subprocess.run(["git", "clone", "-q", "--shared", str(root), str(clone)], check=True, capture_output=True)
+            for step in steps[name]:
+                _git(clone, *step)
+            after_step = _changed(clone)
+            before = _gates_in(clone)
+            env = {k: v for k, v in os.environ.items() if k not in ("GITHUB_HEAD_REF", "GITHUB_REF_NAME", "GITHUB_TOKEN")}
+            rewrites = {" ".join(c): subprocess.run([sys.executable, *c], cwd=clone, capture_output=True, text=True, env=env).returncode for c in REHEARSAL_REWRITES}
+            after_rewrite = _changed(clone)
+            out[name] = {
+                "git_steps": [" ".join(("git", *step)) for step in steps[name]],
+                "changed_by_the_step": after_step,
+                "gates_after_the_step": before,
+                "rewrites": rewrites,
+                "changed_further_by_the_rewrites": [line for line in after_rewrite if line not in after_step],
+                "gates_after_the_rewrites": _gates_in(clone),
+            }
+    return {
+        "schema": REHEARSAL_SCHEMA,
+        "generated_by": REHEARSED_BY,
+        "at_commit": head,
+        "taken_utc": now or datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "inputs_sha256": rehearsal_inputs(root),
+        "held_runs": held,
+        "decision": NOT_DECIDED,
+        "not_done_in_the_clones": "tests/test_dinov2_tolerances.py is not edited and no test is run; the commit a clone is of is the one named, so what a later commit changed in a gate is not in it",
+        "dispositions": out,
+    }
+
+
+def rehearsal_errors(root: Path) -> tuple[list[str], list[str]]:
+    """(findings, notes) for the stored rehearsal; absent is a note, stale or malformed is a finding."""
+    stored = _load(root / REHEARSAL)
+    if stored is None:
+        return [], [f"no rehearsal in a clone with history is on file (`{REHEARSED_BY}`); the dispositions above ran on copies without it"]
+    findings: list[str] = []
+    if stored.get("schema") != REHEARSAL_SCHEMA or sorted(stored.get("dispositions") or {}) != sorted(DISPOSITIONS) or stored.get("decision") != NOT_DECIDED:
+        findings.append(f"{REHEARSAL} is not a rehearsal of the three dispositions that decides nothing")
+        return findings, []
+    if stored.get("inputs_sha256") != rehearsal_inputs(root):
+        findings.append(f"{REHEARSAL} was taken on other held or admitted reports or another tolerance source than the ones here: retake it with `{REHEARSED_BY}`")
+    if stored.get("held_runs") != obs.held_runs(root):
+        findings.append(f"{REHEARSAL} is of held run(s) {stored.get('held_runs')}, not the ones held here")
+    at = str(stored.get("at_commit"))
+    if gate.history_available(root) is None and not (ea._is_commit(root, at) and ea._is_ancestor(root, at, "HEAD")):
+        findings.append(f"{REHEARSAL} was taken at {at[:12]}, which this commit does not descend from")
+    refusing = {name: sorted(g for g, v in d["gates_after_the_rewrites"].items() if v["exit_code"] != 0) for name, d in stored["dispositions"].items()}
+    notes = [
+        f"rehearsed in clones of {at[:12]} ({stored.get('taken_utc')}): after `{name}` and the rewrites, {len(refusing[name])} of {len(REHEARSAL_GATES)} gate(s) refuse" + (f" ({', '.join(refusing[name])})" if refusing[name] else "")
+        for name in DISPOSITIONS
+    ]
+    return findings, notes
+
+
 # --- the record -----------------------------------------------------------------------------------
 
 
@@ -370,6 +517,7 @@ def build(root: Path) -> dict[str, Any]:
         "evidence": whole,
         "evidence_whole": bool(whole) and all(entry["whole"] for entry in whole.values()),
         "dispositions": dispositions(root) if held else {},
+        **({"history_rehearsal": _load(root / REHEARSAL)} if held and (root / REHEARSAL).is_file() else {}),
         "not_stored": (
             "the held run's place in docs/CI-RUNS.json, the archived reports that name it, and how far docs/archive/ is behind the newest "
             "integration: they move with every integration and are computed by --status and --check"
@@ -593,6 +741,25 @@ def render_markdown(record: dict[str, Any]) -> str:
             ]
         if "what_remains_of_the_run" in d:
             lines += [f"What remains of the run: {d['what_remains_of_the_run']}.", ""]
+    rehearsal = record.get("history_rehearsal")
+    if rehearsal:
+        lines += [
+            "## The same steps in clones that have this history",
+            "",
+            f"From `{REHEARSAL}` (`{REHEARSED_BY}`), taken {rehearsal['taken_utc']} in clones of commit `{rehearsal['at_commit']}`. Each step was applied with git;",
+            "the paths are what `git status --porcelain` then listed, not a list typed here, and each exit code is a committed gate's in that clone.",
+            f"Not done there: {rehearsal['not_done_in_the_clones']}.",
+            "",
+        ]
+        for name in DISPOSITIONS:
+            d = rehearsal["dispositions"][name]
+            lines += [f"### `{name}`, in a clone", "", "Steps: " + ("; ".join(f"`{step}`" for step in d["git_steps"]) or "none") + ".", ""]
+            lines += ["Changed by the step:", "", *[f"- `{line}`" for line in d["changed_by_the_step"]], ""] if d["changed_by_the_step"] else ["The step changes no path.", ""]
+            lines += ["Changed further when the two generated records are rewritten (" + ", ".join(f"`{c}` exit {code}" for c, code in d["rewrites"].items()) + "):", "", *[f"- `{line}`" for line in d["changed_further_by_the_rewrites"]], ""] if d["changed_further_by_the_rewrites"] else ["Rewriting the two generated records changes no further path (" + ", ".join(f"`{c}` exit {code}" for c, code in d["rewrites"].items()) + ").", ""]
+            lines += ["| gate | exit after the step | exit after the rewrites | its last line after the rewrites |", "|---|---|---|---|"]
+            for command, after in d["gates_after_the_rewrites"].items():
+                lines.append(f"| `{command}` | {d['gates_after_the_step'][command]['exit_code']} | {after['exit_code']} | `{after['last_line']}` |")
+            lines.append("")
     lines += [
         "## What is not on this page",
         "",
@@ -609,7 +776,7 @@ def check(root: Path, env: dict[str, str] | None = None) -> tuple[list[str], lis
     findings: list[str] = []
     held = obs.held_runs(root)
     if not held:
-        for rel in (RECORD, RECEIPT, RENDERING):
+        for rel in (RECORD, RECEIPT, REHEARSAL, RENDERING):
             if (root / rel).exists():
                 findings.append(f"{rel} describes a held run and none is filed under {obs.HELD_DIR}/: remove it with the step that emptied the directory")
         return findings, [f"no run is held under {obs.HELD_DIR}/"]
@@ -620,9 +787,9 @@ def check(root: Path, env: dict[str, str] | None = None) -> tuple[list[str], lis
             findings.append(f"{rel} is missing: write it with `{GENERATED_BY}`")
         elif path.read_text() != wanted:
             findings.append(f"{rel} is not what the committed files give now: regenerate it with `{GENERATED_BY}`")
-    stray = sorted(p.name for p in (root / PACKET_DIR).iterdir() if (root / PACKET_DIR).is_dir() and f"{PACKET_DIR}/{p.name}" not in (RECORD, RECEIPT)) if (root / PACKET_DIR).is_dir() else []
+    stray = sorted(p.name for p in (root / PACKET_DIR).iterdir() if (root / PACKET_DIR).is_dir() and f"{PACKET_DIR}/{p.name}" not in (RECORD, RECEIPT, REHEARSAL)) if (root / PACKET_DIR).is_dir() else []
     if stray:
-        findings.append(f"{PACKET_DIR}/ holds {', '.join(stray)}: it holds the record and the receipt, nothing else")
+        findings.append(f"{PACKET_DIR}/ holds {', '.join(stray)}: it holds the record, the receipt and the rehearsal, nothing else")
     receipt = _load(root / RECEIPT) or {}
     extra = sorted(set(receipt.get("runs") or {}) - set(held))
     if extra:
@@ -630,7 +797,8 @@ def check(root: Path, env: dict[str, str] | None = None) -> tuple[list[str], lis
     for run, entry in record["evidence"].items():
         findings += [f"run {run}: does not hold: {c['check']} ({c['detail']})" for c in entry["checks"] if not c["holds"]]
     status_findings, notes = status(root, env)
-    return findings + status_findings, notes
+    rehearsal_findings, rehearsal_notes = rehearsal_errors(root)
+    return findings + status_findings + rehearsal_findings, notes + rehearsal_notes
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -641,8 +809,14 @@ def main(argv: list[str] | None = None) -> int:
     group.add_argument("--check", action="store_true", help="refuse if either is not what is computed now or the held evidence is not whole")
     group.add_argument("--status", action="store_true", help="print what is not stored; refuse nothing but what --check would")
     group.add_argument("--observe-artifacts", action="store_true", help=f"NETWORK, read-only: write {RECEIPT}")
+    group.add_argument("--rehearse-in-history", action="store_true", help=f"offline, minutes: write {REHEARSAL}")
     args = parser.parse_args(argv)
     root = args.root.resolve()
+    if args.rehearse_in_history:
+        rehearsal = rehearse_in_history(root)
+        (root / REHEARSAL).write_text(_dump(rehearsal))
+        print(f"ci-held-owner-packet: wrote {REHEARSAL}, taken in clones of {rehearsal['at_commit'][:12]}; {NOT_DECIDED}")
+        return 0
     if args.observe_artifacts:
         receipt = observe_artifacts(root)
         (root / PACKET_DIR).mkdir(parents=True, exist_ok=True)

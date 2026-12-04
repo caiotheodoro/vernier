@@ -63,7 +63,7 @@ def test_the_committed_packet_is_what_the_script_computes_and_the_evidence_is_wh
     assert (_REPO / packet.RENDERING).read_text() == packet.render_markdown(record)
     assert record["held_runs"] == obs.held_runs(_REPO) == [_HELD]
     assert record["evidence_whole"] is True
-    assert len(record["evidence"][_HELD]["checks"]) == 9 and all(c["holds"] for c in record["evidence"][_HELD]["checks"])
+    assert len(record["evidence"][_HELD]["checks"]) == 10 and all(c["holds"] for c in record["evidence"][_HELD]["checks"])
 
 
 def test_the_receipt_is_of_the_bytes_committed_pinned_and_archived() -> None:
@@ -187,6 +187,11 @@ _ATTACKS: list[tuple[str, Any, str]] = [
         lambda root: _edit_json(root / packet.RECEIPT, lambda r: r["runs"][_HELD]["members"].pop(obs.REEXTRACTION)),
         "the files in the zip are the files committed, byte for byte, and no others",
     ),
+    (
+        "an earlier fetch is said to have served another zip",
+        lambda root: _edit_json(root / packet.RECEIPT, lambda r: r["runs"][_HELD]["fetched_before"][0].__setitem__("zip_sha256", "0" * 64)),
+        "every earlier dated fetch of the artifact served the same zip",
+    ),
 ]
 
 
@@ -260,9 +265,35 @@ def test_the_receipt_can_be_rebuilt_from_a_zip_of_the_committed_files(tmp_path: 
     def served(url: str, *, raw: bool = False) -> tuple[int, Any]:
         return (200, buffer.getvalue()) if raw else (200, dict(committed["artifact"]))
 
-    receipt = packet.observe_artifacts(_copy(tmp_path), now="2000-01-01T00:00:00Z", get=served)
+    root = _copy(tmp_path)
+    (root / packet.RECEIPT).unlink()  # a first fetch: nothing earlier to be held to
+    receipt = packet.observe_artifacts(root, now="2000-01-01T00:00:00Z", get=served)
     assert receipt["runs"][_HELD]["members"] == committed["members"]
     assert receipt["runs"][_HELD]["artifact"] == committed["artifact"]
+    assert "fetched_before" not in receipt["runs"][_HELD]
+    # a second fetch of other bytes is refused and writes nothing: the zip above is not the zip GitHub served
+    with pytest.raises(SystemExit, match="the earlier receipt stands"):
+        packet.observe_artifacts(_copy(tmp_path / "second"), now="2000-01-02T00:00:00Z", get=served)
+    # a second fetch of the same bytes carries the first one's date and digest forward
+    (root / packet.RECEIPT).write_text(json.dumps(receipt))
+    again = packet.observe_artifacts(root, now="2000-01-02T00:00:00Z", get=served)
+    assert again["runs"][_HELD]["fetched_before"] == [{"retrieved_utc": "2000-01-01T00:00:00Z", "zip_sha256": receipt["runs"][_HELD]["zip_sha256"]}]
+
+
+def test_the_committed_receipt_is_a_second_fetch_of_the_same_zip_and_an_altered_earlier_digest_fails(tmp_path: Path) -> None:
+    run = json.loads((_REPO / packet.RECEIPT).read_text())["runs"][_HELD]
+    assert run["fetched_before"] and all(f["zip_sha256"] == run["zip_sha256"] for f in run["fetched_before"])
+    assert all(f["retrieved_utc"] < json.loads((_REPO / packet.RECEIPT).read_text())["retrieved_utc"] for f in run["fetched_before"])
+    name = "every earlier dated fetch of the artifact served the same zip"
+    assert name in [c["check"] for c in packet.completeness(_REPO)[_HELD]["checks"]]
+    root = _copy(tmp_path)
+    assert _failing(root) == []
+
+    def alter(receipt: dict[str, Any]) -> None:
+        receipt["runs"][_HELD]["fetched_before"][0]["zip_sha256"] = "0" * 64
+
+    _edit_json(root / packet.RECEIPT, alter)
+    assert _failing(root) == [name]
 
 
 def test_the_dispositions_are_the_unchanged_gates_readings(record: dict[str, Any]) -> None:
