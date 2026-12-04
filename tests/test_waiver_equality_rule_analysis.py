@@ -95,6 +95,10 @@ def test_every_rule_has_its_consequences_and_no_rule_is_marked_chosen(record: di
         ("equality-with-baseline", _obs(list(hwf.SNAPSHOT_TESTS), base_files=[]), wera.REFUSES),
         ("equality-with-baseline", _obs(list(hwf.SNAPSHOT_TESTS), base_files=[wera.FOURTH, wera.CORE[0]]), wera.HOLDS),
         ("equality-with-baseline", _obs(list(wera.CORE), base_files=[wera.FOURTH]), wera.REFUSES),
+        ("clean-baseline-then-three", _obs(list(wera.CORE)), wera.UNDECIDABLE),
+        ("clean-baseline-then-three", _obs(list(wera.CORE), base_files=[]), wera.HOLDS),
+        ("clean-baseline-then-three", _obs(list(wera.CORE), base_files=list(wera.CORE)), wera.REFUSES),
+        ("clean-baseline-then-three", _obs(list(hwf.SNAPSHOT_TESTS), base_files=[]), wera.REFUSES),
         ("equality-with-derived-half", _obs(list(wera.CORE), derived_stale_after=False), wera.HOLDS),
         ("equality-with-derived-half", _obs(list(wera.CORE), derived_stale_after=True), wera.REFUSES),
         ("equality-with-derived-half", _obs(list(hwf.SNAPSHOT_TESTS), derived_stale_after=True), wera.HOLDS),
@@ -134,11 +138,12 @@ def test_the_controls_are_read_as_the_page_prints_them(record: dict[str, Any]) -
     assert controls["edited_from"] == wera.CONTROL_BASE
     assert [c["id"] for c in controls["cases"]] == [name for name, *_ in wera.CONTROLS]
     labels = {c["id"]: c["label"] for c in controls["cases"]}
-    assert labels["as-observed"] is None and sum(v == wera.SHOULD_HOLD for v in labels.values()) == 1
+    assert labels["as-observed"] is None and sum(v == wera.SHOULD_HOLD for v in labels.values()) == 2
     for rule, score in controls["scores"].items():
         for case in controls["cases"]:
             wrong = case["label"] == wera.MUST_REFUSE and case["readings"][rule] == wera.HOLDS
             assert (case["id"] in score["holds_where_it_must_refuse"]) == wrong
+            assert (case["id"] in score["refuses_where_it_should_hold"]) == (case["label"] == wera.SHOULD_HOLD and case["readings"][rule] == wera.REFUSES)
 
 
 def test_the_two_runs_of_the_thirteenth_integration_are_on_file_and_d149_refuses_both(record: dict[str, Any]) -> None:

@@ -138,6 +138,14 @@ def equality_with_baseline_by_test(obs: dict[str, Any]) -> dict[str, Any]:
     return _verdict(parts)
 
 
+def clean_baseline_then_three(obs: dict[str, Any]) -> dict[str, Any]:
+    base = obs.get("base_files")
+    parts = _common(obs)
+    parts["none_of_the_four_failed_on_the_commit"] = None if base is None else not base
+    parts["files_equal_the_three"] = sorted(obs["files"]) == sorted(CORE)
+    return _verdict(parts)
+
+
 def equality_with_derived_half(obs: dict[str, Any]) -> dict[str, Any]:
     stale = obs.get("derived_stale_after")
     parts = _common(obs)
@@ -199,6 +207,12 @@ RULES: dict[str, dict[str, Any]] = {
         "status": "candidate; written here, on no branch",
         "says": "as equality-with-baseline, read test by test: every test that failed on the commit still fails, and every test the removal made fail is in one of the three",
         "needs": ["the four named files run on the commit as committed", "the failing tests of the four files in both states, by full name (the record keeps file names only)"],
+    },
+    "clean-baseline-then-three": {
+        "fn": clean_baseline_then_three,
+        "status": "candidate; written here, on no branch",
+        "says": "none of the four fails on the commit before the removal, and exactly the three fail after it: every failure counted is one the removal made",
+        "needs": ["the four named files run on the commit as committed", "a close order in which the publish plan and the availability snapshot are taken before the rehearsal, not after it"],
     },
     "equality-with-derived-half": {
         "fn": equality_with_derived_half,
@@ -403,6 +417,23 @@ def chain(rows: list[dict[str, Any]], is_after_change: Callable[[str], bool | No
         [r["id"] for r in w13],
         {r["id"]: {"fourth_after": r["after_the_removal"]["fourth_tests_failed"], "files_after": r["after_the_removal"]["files_failed"]} for r in w13},
     )
+    def core(r: dict[str, Any], state: str) -> list[str]:
+        return [t for t in r[state]["tests_failed"] or [] if t.split("::", 1)[0] in CORE]
+
+    already = [r for r in observed if core(r, "as_committed") and core(r, "as_committed") == core(r, "after_the_removal")]
+    link(
+        "On at least one probed commit the three other named files already fail before the removal, in the tests that fail after it: on such a commit the list of files that fail does not show that the removal is what made them fail.",
+        bool(already) if observed else None,
+        [r["id"] for r in already],
+        {r["id"]: {"as_committed": core(r, "as_committed"), "after_the_removal": core(r, "after_the_removal")} for r in observed},
+    )
+    clean = [r for r in observed if r["as_committed"]["tests_failed"] == []]
+    link(
+        "On every probed commit on which none of the four files fails before the removal, exactly the three fail after it.",
+        all(sorted(r["after_the_removal"]["files_failed"] or []) == sorted(CORE) for r in clean) if clean else None,
+        [r["id"] for r in clean],
+        {r["id"]: r["after_the_removal"]["files_failed"] for r in clean},
+    )
     link(
         "On every probed commit the three other named files fail on the tree the removal leaves.",
         all(set(CORE) <= set(r["after_the_removal"]["files_failed"] or []) for r in observed) if observed else None,
@@ -470,6 +501,10 @@ def _c_plan_behind_and_fourth_passes(o: dict[str, Any]) -> None:
     _stale_before(o)
 
 
+def _c_commit_was_clean(o: dict[str, Any]) -> None:
+    o["base_files"], o["base_tests"] = [], []
+
+
 def _c_plan_behind_and_removal_adds_a_test(o: dict[str, Any]) -> None:
     _c_plan_behind_and_fourth_fails(o)
     o["after_tests"] = sorted({*o["after_tests"], _OTHER_TEST})
@@ -477,6 +512,7 @@ def _c_plan_behind_and_removal_adds_a_test(o: dict[str, Any]) -> None:
 
 CONTROLS: tuple[tuple[str, Callable[[dict[str, Any]], None], str | None, str], ...] = (
     ("as-observed", _c_as_observed, None, "the run as it was; whether it ought to hold is the question, so it has no label"),
+    ("the-commit-was-clean", _c_commit_was_clean, SHOULD_HOLD, "none of the four files fails on the commit, the three fail after the removal and the fourth passes in both: what the probe of the integrated head found on the four files"),
     ("a-core-file-passes", _c_core_file_passes, MUST_REFUSE, "one of the three files passes: a gate that stopped looking at the snapshots"),
     ("a-snapshot-gate-passes", _c_gate_passes, MUST_REFUSE, "one of the two snapshot gates passes"),
     ("nothing-fails", _c_nothing_fails, MUST_REFUSE, "no target and no file fails: the snapshots did not notice the removal"),
@@ -516,7 +552,10 @@ _REHEARSE = "one full rehearsal on the commit that carries the rule, then phases
 CONSEQUENCES: dict[str, dict[str, Any]] = {
     "equality-four": {
         "changes": ["nothing"],
-        "then": ["no rehearsal of a tree on which the fourth file passes can hold, so the record stays the twelfth close's, `make validate` stays red in the two waiver test files and `make ci-record-close` refuses"],
+        "then": [
+            "no rehearsal of a tree on which the fourth file passes can hold; while that is so the committed record stays the twelfth close's and the two waiver test files that read it fail",
+            "docs/CLOSE-CHAIN.md orders the rehearsal (phase 4) before the plan's retake (phase 7), so the plan a rehearsal meets is an earlier one: whether the fourth file fails then is whether the wave moved anything the plan's derived half holds, which is not a property of the removal",
+        ],
         "revert": "nothing to revert: it is the present state",
     },
     "equality-three": {
@@ -535,17 +574,22 @@ CONSEQUENCES: dict[str, dict[str, Any]] = {
         "revert": "restore the comparison",
     },
     "equality-with-baseline": {
-        "changes": ["`rehearse_removal` runs the four named files in the scratch clone before the removal and records which fail", "the expected set is computed from that and the record carries it; the record's schema gains the field, and `check`, the page and both waiver test files read it"],
+        "changes": ["`rehearse_removal` runs the four named files in the scratch clone before the removal and records which fail", "the expected set is computed from that and the record carries it; the record gains a field, which its page and the tests of the rehearsal would have to read"],
         "then": [_REHEARSE, "each rehearsal costs one more run of four test files"],
-        "revert": "restore the four files of the rule; a record with the new field is refused by the old `check` and is retaken, which cannot hold on a tree where the fourth passes",
+        "revert": "restore the rule's file and its tests; the record is retaken under the restored rule, which cannot hold on a tree where the fourth file passes",
     },
     "equality-with-baseline-by-test": {
         "changes": ["as equality-with-baseline", "the record keeps failing tests by full name in both states; the pattern that reads `FAILED` lines keeps the part after `::`"],
         "then": [_REHEARSE, "a parametrised test's name is part of the record, so renaming a case moves the record"],
         "revert": "as equality-with-baseline",
     },
+    "clean-baseline-then-three": {
+        "changes": ["`rehearse_removal` runs the four named files in the scratch clone before the removal and refuses unless none fails; after the removal the three must fail and the fourth must pass", "the close order of docs/CLOSE-CHAIN.md moves: the push and the snapshots (its phases 6 and 7) come before the post-delete rehearsal (its phase 4), because on the commit that order rehearses today the snapshots are already behind", "`SNAPSHOT_TESTS` loses the fourth name; the record's schema gains the baseline"],
+        "then": [_REHEARSE, "it is the only rule here under which a failure that was already there cannot be counted as the removal's", "the moved order is read from the table of docs/CLOSE-CHAIN.md and has not been run: whether the rehearsal's record leaves the snapshots current is not shown", "a rehearsal on a commit whose snapshots are behind is refused, whatever the removal does"],
+        "revert": "restore the four files of the rule and the order; the record is retaken under the restored rule",
+    },
     "equality-with-derived-half": {
-        "changes": ["`rehearse_removal` stages the dataset and the model in the scratch clone after the removal and asks scripts/hf_publish.py where the plan's derived half differs", "the expected set is computed from that; the record's schema gains the field"],
+        "changes": ["`rehearse_removal` stages the dataset and the model in the scratch clone after the removal and asks scripts/hf_publish.py where the plan's derived half differs", "the expected set is computed from that; the record gains a field"],
         "then": [_REHEARSE, "the prediction and the fourth file's first test call the same functions, so the rule checks that pytest reports what the script computes and not a second derivation", "a fourth file that fails for any cause other than the derived half is refused"],
         "revert": "as equality-with-baseline",
     },
