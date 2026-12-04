@@ -155,3 +155,20 @@ def test_a_narrowed_probe_is_never_the_record(tmp_path: Path, capsys: pytest.Cap
     assert "narrowed probe, not a rehearsal" in capsys.readouterr().err
     with pytest.raises(SystemExit):
         hwf.main(["--root", str(tmp_path), "rehearse-removal", "--narrow"])  # needs a path
+
+
+def test_the_one_narrowed_probe_on_file_is_a_probe_and_reads_as_the_rule_reads_it() -> None:
+    """D211's only real observation under its rule: two gates and four files, not `make validate`.
+    It is held to what it is. It makes no record current and the head it was taken on is red."""
+    probe = json.loads((_RUNS / "w14-narrowed-probe-25ca148.json").read_text())
+    assert probe["validate_narrowed_to"] == {"targets": list(hwf.SNAPSHOT_GATES), "test_files": list(hwf.SNAPSHOT_TESTS)}
+    assert probe["validate_ran"] is False and probe["validate_requested"] is False and probe["worktree_clean"]
+    by_name = {s["step"]: s for s in probe["steps"]}
+    assert hwf.VALIDATE_STEP not in by_name  # no full run is in it
+    baseline = hwf.baseline_failed_of(by_name[hwf.BASELINE_STEP]["observed"])
+    seen = by_name[hwf.NARROWED_STEP]["observed"]
+    assert seen["baseline_test_files_failed"] == baseline and seen["expected_test_files"] == hwf.expected_test_files(baseline)
+    assert hwf.removal_leaves_only_the_snapshots(seen["targets_failed"], seen["test_files_failed"], seen["also_changed"], baseline) is by_name[hwf.NARROWED_STEP]["ok"]
+    assert probe["all_ok"] == all(s["ok"] for s in probe["steps"])
+    assert probe != hwf.load(_REPO)["removal_rehearsal"]  # and it is not the record
+
