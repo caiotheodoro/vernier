@@ -120,6 +120,67 @@ Files that change:
 
 What remains of the run: its listing in docs/CI-RUNS.json for as long as that record keeps it, the archived observation under docs/archive/objects/, the earlier commits of this history, and the artifact on GitHub until it expires.
 
+## The same steps in clones that have this history
+
+From `docs/observations/held-run-owner-packet/history-rehearsal.json` (`python3 scripts/ci_held_owner_packet.py --rehearse-in-history`), taken 2026-12-04T02:19:33Z in clones of commit `2d913ccf08e5fb71bcd9ad6b8a43dc426da4092c`. Each step was applied with git;
+the paths are what `git status --porcelain` then listed, not a list typed here, and each exit code is a committed gate's in that clone.
+Not done there: tests/test_dinov2_tolerances.py is not edited and no test is run; the commit a clone is of is the one named, so what a later commit changed in a gate is not in it.
+
+### `retain`, in a clone
+
+Steps: none.
+
+The step changes no path.
+
+Rewriting the two generated records changes no further path (`scripts/ci_held_owner_packet.py --write` exit 0, `scripts/dinov2_owner_decision.py --write` exit 0).
+
+| gate | exit after the step | exit after the rewrites | its last line after the rewrites |
+|---|---|---|---|
+| `scripts/check_ci_observations.py` | 0 | 0 | `check-ci-observations: NOT CLOSED: the reports of run(s) 46605091535 are held under docs/observations/ci-runs-held/ because the rule refuses them; `--admit-held` shows the refusal, docs/observations/ci-runs-held/held.json records it, and the dated entry it asks for is the owner's (D164).` |
+| `scripts/ci_held_owner_packet.py --check` | 0 | 0 | `ci-held-owner-packet: NOT DECIDED: run(s) 46605091535 are held; this record states what each disposition does and chooses none. The dated entry is the owner's (D141, D164).` |
+| `scripts/dinov2_owner_decision.py --check` | 0 | 0 | `dinov2-owner-decision: NOT DECIDED: run(s) 46605091535 are held and no option is chosen here; the dated entry that chooses one is the owner's (D141, D164).` |
+| `scripts/evidence_archive.py --check` | 0 | 0 | `check-evidence-archive: every object under docs/archive/objects/ is its digest, is about a commit of this history, and has its runs on record; every settlement quotes its objects.` |
+
+### `release`, in a clone
+
+Steps: `git mv docs/observations/ci-runs-held/46605091535 docs/observations/ci-runs/46605091535`; `git rm -q -r docs/observations/ci-runs-held`.
+
+Changed by the step:
+
+- `D  docs/observations/ci-runs-held/held.json`
+- `R  docs/observations/ci-runs-held/46605091535/dinov2-reextraction.json -> docs/observations/ci-runs/46605091535/dinov2-reextraction.json`
+- `R  docs/observations/ci-runs-held/46605091535/h6-predictions-replay.json -> docs/observations/ci-runs/46605091535/h6-predictions-replay.json`
+- `R  docs/observations/ci-runs-held/46605091535/provenance.json -> docs/observations/ci-runs/46605091535/provenance.json`
+
+Rewriting the two generated records changes no further path (`scripts/ci_held_owner_packet.py --write` exit 1, `scripts/dinov2_owner_decision.py --write` exit 1).
+
+| gate | exit after the step | exit after the rewrites | its last line after the rewrites |
+|---|---|---|---|
+| `scripts/check_ci_observations.py` | 1 | 1 | `check-ci-observations: REFUSING, 1 finding(s).` |
+| `scripts/ci_held_owner_packet.py --check` | 1 | 1 | `ci-held-owner-packet: REFUSING, 3 finding(s).` |
+| `scripts/dinov2_owner_decision.py --check` | 1 | 1 | `FileNotFoundError: [Errno 2] No such file or directory: PosixPath('/tmp/dinov2-owner-step-zf6t87j3/docs/observations/ci-runs-held')` |
+| `scripts/evidence_archive.py --check` | 0 | 0 | `check-evidence-archive: every object under docs/archive/objects/ is its digest, is about a commit of this history, and has its runs on record; every settlement quotes its objects.` |
+
+### `withdraw`, in a clone
+
+Steps: `git rm -q -r docs/observations/ci-runs-held`.
+
+Changed by the step:
+
+- `D  docs/observations/ci-runs-held/46605091535/dinov2-reextraction.json`
+- `D  docs/observations/ci-runs-held/46605091535/h6-predictions-replay.json`
+- `D  docs/observations/ci-runs-held/46605091535/provenance.json`
+- `D  docs/observations/ci-runs-held/held.json`
+
+Rewriting the two generated records changes no further path (`scripts/ci_held_owner_packet.py --write` exit 1, `scripts/dinov2_owner_decision.py --write` exit 1).
+
+| gate | exit after the step | exit after the rewrites | its last line after the rewrites |
+|---|---|---|---|
+| `scripts/check_ci_observations.py` | 0 | 0 | `check-ci-observations: the committed CI reports agree with docs/CI-RUNS.json, with their commits and with the tolerances set from them.` |
+| `scripts/ci_held_owner_packet.py --check` | 1 | 1 | `ci-held-owner-packet: REFUSING, 3 finding(s).` |
+| `scripts/dinov2_owner_decision.py --check` | 1 | 1 | `FileNotFoundError: [Errno 2] No such file or directory: PosixPath('/tmp/dinov2-owner-step-zsqn5k2j/docs/observations/ci-runs-held')` |
+| `scripts/evidence_archive.py --check` | 0 | 0 | `check-evidence-archive: every object under docs/archive/objects/ is its digest, is about a commit of this history, and has its runs on record; every settlement quotes its objects.` |
+
 ## What is not on this page
 
 - The held run's place in docs/CI-RUNS.json, the archived reports that name it, and how far docs/archive/ is behind the newest integration: they move with every integration and are computed by --status and --check.

@@ -94,7 +94,11 @@ def test_the_receipt_is_of_the_bytes_committed_pinned_and_archived() -> None:
 
 def test_no_token_or_zip_is_kept() -> None:
     names = sorted(p.name for p in (_REPO / packet.PACKET_DIR).iterdir())
-    assert names == sorted(Path(rel).name for rel in (packet.RECORD, packet.RECEIPT))
+    allowed = sorted(Path(rel).name for rel in (packet.RECORD, packet.RECEIPT, packet.REHEARSAL))
+    assert set(names) <= set(allowed) and {Path(packet.RECORD).name, Path(packet.RECEIPT).name} <= set(names)
+    if (_REPO / packet.REHEARSAL).is_file():  # git's path lines and four exit codes: no token is in it either
+        rehearsed = (_REPO / packet.REHEARSAL).read_text()
+        assert "Bearer" not in rehearsed and "ghp_" not in rehearsed and "github_pat_" not in rehearsed
     text = (_REPO / packet.RECEIPT).read_text()
     assert "Bearer" not in text and "token" not in text.lower() and "ghp_" not in text and "github_pat_" not in text
 
@@ -229,7 +233,10 @@ def test_once_nothing_is_held_the_packet_must_go(tmp_path: Path) -> None:
     shutil.copyfile(_REPO / packet.RENDERING, root / packet.RENDERING)
     shutil.rmtree(root / obs.HELD_DIR)
     findings, _ = packet.check(root, env={})
-    assert len(findings) == 3 and all("none is filed under" in f for f in findings)
+    # one finding per file of the packet that is still there: the record, the receipt, the rehearsal, the page
+    left = [rel for rel in (packet.RECORD, packet.RECEIPT, packet.REHEARSAL, packet.RENDERING) if (root / rel).is_file()]
+    assert len(left) == 4 and len(findings) == len(left) and all("none is filed under" in f for f in findings)
+    assert all(any(rel in f for f in findings) for rel in left)
     shutil.rmtree(root / packet.PACKET_DIR)
     (root / packet.RENDERING).unlink()
     assert packet.check(root, env={})[0] == []
@@ -418,3 +425,70 @@ def test_the_targets_are_not_prerequisites_of_validate() -> None:
         assert f"\n{target}:" in makefile, target
     validate = next(line for line in makefile.splitlines() if line.startswith("validate:"))
     assert "ci-held-owner-packet" not in validate
+
+
+# --- the dispositions in clones with history (taken once at a commit, like the receipt) ---
+
+
+def _rehearsal() -> dict[str, Any]:
+    stored: dict[str, Any] = json.loads((_REPO / packet.REHEARSAL).read_text())
+    return stored
+
+
+def test_the_stored_rehearsal_is_of_the_bytes_here_and_decides_nothing(record: dict[str, Any]) -> None:
+    stored = _rehearsal()
+    findings, notes = packet.rehearsal_errors(_REPO)
+    assert findings == [] and len(notes) == len(packet.DISPOSITIONS)
+    assert stored["decision"] == packet.NOT_DECIDED and stored["held_runs"] == [_HELD]
+    assert stored["inputs_sha256"] == packet.rehearsal_inputs(_REPO)
+    assert record["history_rehearsal"] == stored
+    assert "## The same steps in clones that have this history" in packet.render_markdown(record)
+    # nothing was moved in this tree by taking it
+    assert obs.held_runs(_REPO) == [_HELD] and not (_REPO / obs.RUNS_DIR / _HELD).exists()
+
+
+def test_the_rehearsed_paths_are_git_s_and_agree_with_the_copies_without_history(record: dict[str, Any]) -> None:
+    stored = _rehearsal()["dispositions"]
+    held_files = sorted(p.name for p in (_REPO / obs.HELD_DIR / _HELD).iterdir())
+    assert stored["retain"]["changed_by_the_step"] == [] and stored["retain"]["changed_further_by_the_rewrites"] == []
+    assert all(v["exit_code"] == 0 for v in stored["retain"]["gates_after_the_rewrites"].values())
+    assert stored["withdraw"]["changed_by_the_step"] == sorted([*[f"D  {obs.HELD_DIR}/{_HELD}/{name}" for name in held_files], f"D  {obs.HELD_DIR}/{obs.HELD_RECORD}"])
+    assert stored["release"]["changed_by_the_step"] == sorted(
+        [*[f"R  {obs.HELD_DIR}/{_HELD}/{name} -> {obs.RUNS_DIR}/{_HELD}/{name}" for name in held_files], f"D  {obs.HELD_DIR}/{obs.HELD_RECORD}"]
+    )
+    # the gate's exit code in a clone with history is the one it gave on the copy without
+    for name in packet.DISPOSITIONS:
+        in_clone = stored[name]["gates_after_the_step"]["scripts/check_ci_observations.py"]["exit_code"]
+        assert in_clone == record["dispositions"][name]["gate_exit_code"], name
+
+
+def test_the_rehearsal_keeps_what_did_not_work_after_a_step() -> None:
+    """A negative reading stays: after `release` or `withdraw` this packet's own gate refuses until its files are removed, and the rewrites do not exit 0."""
+    stored = _rehearsal()["dispositions"]
+    for name in ("release", "withdraw"):
+        assert stored[name]["gates_after_the_rewrites"]["scripts/ci_held_owner_packet.py --check"]["exit_code"] != 0
+        assert stored[name]["gates_after_the_rewrites"]["scripts/evidence_archive.py --check"]["exit_code"] == 0
+        assert set(stored[name]["rewrites"]) == {" ".join(c) for c in packet.REHEARSAL_REWRITES}
+
+
+def test_a_rehearsal_of_other_bytes_a_decided_one_and_a_stray_file_are_refused(tmp_path: Path) -> None:
+    root = _copy(tmp_path)
+    assert packet.rehearsal_errors(root)[0] == []
+    report = root / obs.HELD_DIR / _HELD / obs.REEXTRACTION
+    report.write_bytes(report.read_bytes() + b"\n")
+    assert any("retake it" in f for f in packet.rehearsal_errors(root)[0])
+    root = _copy(tmp_path / "decided")
+    _edit_json(root / packet.REHEARSAL, lambda r: r.__setitem__("decision", "release"))
+    assert any("decides nothing" in f for f in packet.rehearsal_errors(root)[0])
+    root = _copy(tmp_path / "absent")
+    (root / packet.REHEARSAL).unlink()
+    findings, notes = packet.rehearsal_errors(root)
+    assert findings == [] and "no rehearsal in a clone with history is on file" in notes[0]
+    (_copy(tmp_path / "stray") / packet.PACKET_DIR / "notes.txt").write_text("release it\n")
+    stray = [p.name for p in (tmp_path / "stray" / "copy" / packet.PACKET_DIR).iterdir() if f"{packet.PACKET_DIR}/{p.name}" not in (packet.RECORD, packet.RECEIPT, packet.REHEARSAL)]
+    assert stray == ["notes.txt"]
+
+
+def test_rehearsing_refuses_a_tree_without_history(tmp_path: Path) -> None:
+    with pytest.raises(SystemExit, match="cannot rehearse here"):
+        packet.rehearse_in_history(_copy(tmp_path))

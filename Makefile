@@ -566,6 +566,10 @@ ci-held-owner-packet-status:  ## Offline, writes nothing: what moves with every 
 ci-held-owner-packet-observe:  ## NETWORK, read-only GETs: fetch each held run's ci-provenance artifact from GitHub and write docs/observations/held-run-owner-packet/artifact-receipt.json (the zip's digest and each file's; the zip is not kept). A download needs GITHUB_TOKEN; it is sent only to api.github.com and never written. Then `make ci-held-owner-packet`.
 	python3 scripts/ci_held_owner_packet.py --observe-artifacts
 
+.PHONY: ci-held-owner-packet-rehearse
+ci-held-owner-packet-rehearse:  ## Offline, minutes, needs a clean tree: apply each disposition with git in its own clone of HEAD and write docs/observations/held-run-owner-packet/history-rehearsal.json (the paths git reports changed, and four committed gates' exit codes there before and after the generated records are rewritten). Moves nothing in this tree and chooses nothing. Then `make ci-held-owner-packet`.
+	python3 scripts/ci_held_owner_packet.py --rehearse-in-history
+
 BRANCH ?= $(shell git rev-parse --abbrev-ref HEAD)
 CONTAINED_IN ?= $(BRANCH)
 ALSO ?=
