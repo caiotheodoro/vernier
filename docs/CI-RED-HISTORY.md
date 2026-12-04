@@ -1005,8 +1005,13 @@ under `success` are not listed anywhere on this page.
 | 2026-12-03T13:29:45Z | `52d81ac7e3e8` | 243 of 243 | 217 | 61 | 156 | none | 9 | 147 |
 | 2026-12-03T14:13:56Z | `21d551adaa40` | 244 of 244 | 218 | 61 | 157 | none | 0 | 157 |
 | 2026-12-04T02:00:33Z | `0cff5563cca6` | 263 of 263 | 238 | 63 | 175 | none | 18 | 157 |
+| 2026-12-04T02:12:28Z | `3051a0af53d8` | 264 of 264 | 238 | 63 | 175 | none | 0 | 175 |
 
 ### Earlier attempts the observation of 2026-12-04T02:00:33Z asked for
+
+No finished run on this history was listed as `success` under a second or later attempt, outside the runs the ledger already held.
+
+### Earlier attempts the observation of 2026-12-04T02:12:28Z asked for
 
 No finished run on this history was listed as `success` under a second or later attempt, outside the runs the ledger already held.
 
@@ -1067,3 +1072,9 @@ No finished run on this history was listed as `success` under a second or later 
 | 47138937184 | `617f0d53954f` | `hillclimb/w12-integrated-vernier` | 1 | `success` |
 | 47125036817 | `9dadfe96fa39` | `hillclimb/w12-integrated-vernier` | 1 | `success` |
 | 47063824875 | `ed18d291d7c5` | `hillclimb/w12/vernier-boundary-rule24-owner-decision-package` | 1 | `failure` |
+
+### What the observation of 2026-12-04T02:12:28Z found after `0cff5563cca6`
+
+3 commit(s) lie between the commit the observation of 2026-12-04T02:00:33Z was taken at and
+`3051a0af53d8`. None of their runs could be in the ledger those commits carried. GitHub listed
+0 run(s) on them:

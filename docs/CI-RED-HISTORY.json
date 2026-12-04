@@ -513,6 +513,37 @@
       "taken_at_commit": "0cff5563cca694067f1d862a04274ed3f213bc92",
       "unfinished": [],
       "workflow": ".github/workflows/ci.yml"
+    },
+    {
+      "concluded_otherwise": 175,
+      "concluded_success": 63,
+      "green_on_a_later_attempt": [],
+      "listing": {
+        "http_status": 200,
+        "pages_read": 3,
+        "runs_read": 264,
+        "state": "read to the end",
+        "total_runs": 264
+      },
+      "newest_run_created_at": "2026-12-04T02:08:04Z",
+      "observed_at": "2026-12-04T02:12:28Z",
+      "red_runs_added": [],
+      "red_runs_already_held": 175,
+      "repository": "caiotheodoro/vernier",
+      "runs_of_the_commit_itself": [],
+      "runs_on_other_commits": 26,
+      "runs_on_this_history": 238,
+      "runs_since_previous_observation": {
+        "commits": 3,
+        "previous_observation": {
+          "observed_at": "2026-12-04T02:00:33Z",
+          "taken_at_commit": "0cff5563cca694067f1d862a04274ed3f213bc92"
+        },
+        "runs": []
+      },
+      "taken_at_commit": "3051a0af53d87c717b2ee71cb89304255fcd6456",
+      "unfinished": [],
+      "workflow": ".github/workflows/ci.yml"
     }
   ],
   "red_runs": [
