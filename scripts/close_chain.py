@@ -80,6 +80,20 @@ STAMP_LINE = STAMP + "#revision-line"
 RUN_RECORD_AT_CLOSE = tuple(p + "#retaken-by-the-close" for p in RUN_RECORD)
 CLOSE_WRITES = (*RUN_RECORD_AT_CLOSE, HANDOFF_BLOCK, STAMP_LINE)
 REMOVAL_EDITED = ("scripts/secret_scan.py", "docs/PRIVACY-CI.md", HANDOFF)
+# The paper's page accounts (D183, D195, D202): which page of the candidate record and of the
+# tree's paper a program has read, and that no person has read any. Offline renderings of the
+# candidate record, the ledger of reads and the paper's files.
+PAPER_CANDIDATE = ("docs/PAPER-RC.json", "docs/PAPER-RC.md")
+PAPER_LEDGER = "docs/PAPER-READ-LEDGER.json"
+PAPER_ACCOUNTS = (
+    "docs/PAPER-READ-COVERAGE.json", "docs/PAPER-READ-COVERAGE.md", "docs/PAPER-READ-DEBT.json", "docs/PAPER-READ-DEBT.md",
+    "docs/PAPER-RC-RECONCILE.json", "docs/PAPER-RC-RECONCILE.md",
+)  # fmt: skip
+PAPER_STATUS_BLOCK = HANDOFF + "#paper-rc-status-block"
+# What the candidate record repeats from outside paper/ (`paper_release_candidate.RECORDED_OUTSIDE_PAPER`).
+PAPER_RECORDED_OUTSIDE = ("MEASUREMENT_CARD.json", "CITATION.cff", ".zenodo.json")
+# The other documents a defect listed in the ledger is looked for in (`paper_read_coverage.tree_check`).
+PAPER_DEFECT_DOCUMENTS = ("docs/WRITEUP.md", "docs/blog-vernier.md", "space/README.md")
 
 
 @dataclass(frozen=True)
@@ -123,6 +137,13 @@ RECORDS: tuple[Record, ...] = (
         gate="make waiver-owner-check", why="the runbook's lines as printed, the patch's digest, a post-delete rehearsal of this checkout",
     ),  # fmt: skip
     Record(
+        "paper-read-accounts", PAPER_ACCOUNTS,
+        ("paper/**", *PAPER_RECORDED_OUTSIDE, *PAPER_CANDIDATE, PAPER_LEDGER, "docs/PAPER-READ.md", *PAPER_DEFECT_DOCUMENTS, "docs/DECISIONS.md", HANDOFF, DOC, "Makefile"),
+        tolerates=(STAMP_LINE, HANDOFF_BLOCK),
+        gate="make check-paper-read-accounts CLOSE=1",
+        why="say whether the candidate record is of the tree's paper and count a program's reads of each page by its text digest; a person's reads are a separate count, and it is none while the ledger holds no attestation (D183, D195, D202)",
+    ),  # fmt: skip
+    Record(
         "hf-plan", PLAN,
         (
             "data/**", "CONTRACTS.md", "docs/PRE-REGISTRATION.md", "docs/RUBRIC.md", "MEASUREMENT_CARD.json", "MEASUREMENT_CARD.POSTHOC.json", "space/**",
@@ -157,12 +178,16 @@ RECORDS: tuple[Record, ...] = (
     ),  # fmt: skip
 )
 BY_RECORD = {r.key: r for r in RECORDS}
-VALIDATE_HELD = ("space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "hf-plan", "availability")
+VALIDATE_HELD = ("space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "paper-read-accounts", "hf-plan", "availability")
 ALL_RECORDS = tuple(r.key for r in RECORDS)
 
 CONTENT = Phase(
     "content", "merges, decision entries (the integration's own included), tests, the evidence archive, handoff prose, `make ci-runs-status`",
     writes=("**",), what="everything a person or a merge writes; nothing below survives a second visit here",
+)  # fmt: skip
+PAPER_ACCOUNTS_PHASE = Phase(
+    "paper-read-accounts", "make paper-read-accounts", (PAPER_STATUS_BLOCK, *PAPER_ACCOUNTS), retakes=("paper-read-accounts",),
+    what="offline, rerenders only: after a paper edit it writes that the candidate record is stale and the page account is of an earlier paper. It reads no page; a rebuild of the candidate (`make paper-rc`, with a program's read of the changed pages entered in the ledger) belongs to `content`, and no step of the order stands for a person's read",
 )  # fmt: skip
 SPACE_STATS = Phase("space-stats", "make space-stats", (STATS,), retakes=("space-stats",))
 REMOVAL_PATCH = Phase("removal-patch", "python3 scripts/history_waiver_cleanup.py patch --write", (PATCH,), retakes=("removal-patch",))
@@ -199,12 +224,13 @@ CLOSE_RECORD = Phase(
 CLOSE_STAMP = Phase("ci-record-close-stamp", "(the same command, its second commit)", (STAMP_LINE,), retakes=("paper-stamp",))
 PUSH_CLOSED = Phase("push-3", "git push", push=True, requires=ALL_RECORDS, what="the closed head")
 CLOSED = Phase(
-    "closed", "make check-ci-record-close && make check-privacy-receipt CLOSE=1 && make check-ci-red-history STRICT=1 && make check-paper-stamp && make waiver-chain-status && make close-runs-witness",
-    requires=ALL_RECORDS, what="offline, writes nothing; all six exit 0 on the closed head (the last prints its run as owed: no commit records its own run)",
+    "closed",
+    "make check-ci-record-close && make check-privacy-receipt CLOSE=1 && make check-ci-red-history STRICT=1 && make check-paper-stamp && make waiver-chain-status && make check-paper-read-accounts CLOSE=1 && make close-runs-witness",
+    requires=ALL_RECORDS, what="offline, writes nothing; all seven exit 0 on the closed head (the last prints its run as owed: no commit records its own run)",
 )  # fmt: skip
 
 ORDER: tuple[Phase, ...] = (
-    CONTENT, SPACE_STATS, REMOVAL_PATCH, POST_DELETE, RUNBOOK, PUSH_SNAPSHOT_HEAD, SNAPSHOTS, CONTINUITY_PHASE,
+    CONTENT, PAPER_ACCOUNTS_PHASE, SPACE_STATS, REMOVAL_PATCH, POST_DELETE, RUNBOOK, PUSH_SNAPSHOT_HEAD, SNAPSHOTS, CONTINUITY_PHASE,
     RUN_RECORD_PHASE, LEDGER_PHASE, RUNS_SETTLED, ABSENCE_PHASE, STAMP_PHASE, PUSH_CANDIDATE, CLOSE_RECORD, CLOSE_STAMP, PUSH_CLOSED, CLOSED,
 )  # fmt: skip
 
@@ -363,6 +389,36 @@ CONTROLS: tuple[Control, ...] = (
         ("`privacy-absence` does not stand at the end: `handoff-prose-in-close`", "`ci-run-record` does not stand at the end: `handoff-prose-in-close`"),
     ),  # fmt: skip
     Control(
+        "paper-edit-after-the-page-accounts", "a paper source edited after the page accounts were rendered: they still call the candidate record current and the account the tree's",
+        _inserted(ORDER, _edit("late-paper-edit", "paper/vernier.tex"), "snapshots"),
+        ("needs `paper-read-accounts`, which `late-paper-edit` made stale", "needs `availability`, which `late-paper-edit` made stale"),
+    ),  # fmt: skip
+    Control(
+        "candidate-rebuilt-after-the-page-accounts", "`make paper-rc` rerun after the page accounts: the coverage and the reconciliation are of the previous record's pages (what the thirteenth integration's rebuild at 41e3b2f would have left without their retake)",
+        _inserted(ORDER, Phase("late-rebuild", "make paper-rc", (*PAPER_CANDIDATE, PAPER_STATUS_BLOCK)), "removal-patch"),
+        ("needs `paper-read-accounts`, which `late-rebuild` made stale by writing docs/PAPER-RC.json", "needs `removal-patch`, which `late-rebuild` made stale"),
+    ),  # fmt: skip
+    Control(
+        "ledger-read-entered-after-the-page-accounts", "a read entered in the ledger after the page accounts: the counts of both kinds of reader are the earlier ledger's",
+        _inserted(ORDER, _edit("late-ledger-read", PAPER_LEDGER), "hf-plan-continuity"),
+        ("`privacy-absence` needs `paper-read-accounts`, which `late-ledger-read` made stale",),
+    ),  # fmt: skip
+    Control(
+        "page-accounts-after-the-rehearsals", "the page accounts rendered after the rehearsals: the handoff's statement about the candidate record is rewritten, and the removal patch carries the handoff's line numbers",
+        _moved(ORDER, "paper-read-accounts", "runbook-rehearsal"),
+        ("needs `removal-patch`, which `paper-read-accounts` made stale", "needs `runbook-rehearsal`, which `paper-read-accounts` made stale"),
+    ),  # fmt: skip
+    Control(
+        "page-accounts-after-the-absence-record", "the page accounts rendered once the candidate is pushed, to make a stale record say so on the closed head",
+        _moved(ORDER, "paper-read-accounts", "push-2"),
+        ("`privacy-absence` needs `paper-read-accounts`, which no earlier phase has taken", "`privacy-absence` does not stand at the end: `paper-read-accounts` wrote"),
+    ),  # fmt: skip
+    Control(
+        "close-without-the-page-accounts", "the order as it stood before this record: nothing renders the page accounts and the close does not ask for them",
+        tuple(p for p in ORDER if p.key != "paper-read-accounts"),
+        ("`privacy-absence` needs `paper-read-accounts`, which no earlier phase has taken", "`paper-read-accounts` is never taken"),
+    ),  # fmt: skip
+    Control(
         "close-without-the-second-stamp", "the run record committed and the stamp not retaken (the sixth verifier's blocking finding 2)",
         tuple(p for p in ORDER if p.key != "ci-record-close-stamp"),
         ("`paper-stamp` does not stand at the end: `ci-record-close` wrote docs/CI-RUNS.json",),
@@ -474,6 +530,8 @@ def standings(root: Path) -> dict[str, list[str]]:
 
     problems, _ = wrc.detect(root)
     out: dict[str, list[str]] = {key: list(problems.get(key, [])) for key in ALL_RECORDS if key in problems}
+    said = STANDING_SAYS
+    said.clear()
     branch = _git(root, "symbolic-ref", "--short", "-q", "HEAD")
     snapshot = json.loads((root / RUN_RECORD[0]).read_text())
     ledger = json.loads((root / LEDGER[0]).read_text())
@@ -481,10 +539,22 @@ def standings(root: Path) -> dict[str, list[str]]:
     code, last = _ask(root, "scripts/ci_red_history.py", "--check", "--strict")
     if code != 0:
         out["ci-red-ledger"].append(f"`make check-ci-red-history STRICT=1` exits {code}: {last}")
-    for key, argv in (("privacy-absence", ("scripts/privacy_receipt.py", "close-plan")), ("ci-run-record", ("scripts/ci_record_close.py", "--check"))):
+    for key, argv in (
+        ("paper-read-accounts", ("scripts/paper_rc_reconcile.py", "--accounts", "--close")),
+        ("privacy-absence", ("scripts/privacy_receipt.py", "close-plan")),
+        ("ci-run-record", ("scripts/ci_record_close.py", "--check")),
+    ):
         code, last = _ask(root, *argv)
         out[key] = [] if code == 0 else [f"`python3 {' '.join(argv)}` exits {code}: {last}"]
+        if key == "paper-read-accounts":
+            said[key] = last
     return {key: out.get(key, []) for key in ALL_RECORDS}
+
+
+# What a gate printed for a record that stands, where "of this checkout" alone would say too
+# little: the page accounts stand when they are honest, which a stale candidate record and a
+# count of no read by a person both are. Filled by `standings`, printed by `print_status`.
+STANDING_SAYS: dict[str, str] = {}
 
 
 def next_phase(stale: dict[str, list[str]], order: Sequence[Phase] = ORDER) -> Phase | None:
@@ -495,7 +565,7 @@ def next_phase(stale: dict[str, list[str]], order: Sequence[Phase] = ORDER) -> P
 def print_status(root: Path) -> int:
     stale = standings(root)
     for key in ALL_RECORDS:
-        print(f"  {key}: {'; '.join(stale[key]) or 'of this checkout'}")
+        print(f"  {key}: {'; '.join(stale[key]) or 'of this checkout'}" + (f" ({STANDING_SAYS[key]})" if key in STANDING_SAYS and not stale[key] else ""))
     phase = next_phase(stale)
     if phase is None:
         print("close-chain: every record stands. The closed-head checks: " + CLOSED.command)
@@ -568,6 +638,7 @@ def render() -> str:
         "make check-close-chain                 # offline, pure: the order is clean, every refused order is refused, this page is current",
         "make close-chain-status                # offline, writes nothing: which record is not of this checkout, and the next phase",
         "make close-chain-impact SINCE=<rev>    # offline: which records the commits since <rev> make stale, and the phases to run again",
+        "make check-paper-read-accounts         # offline, in validate: the page accounts are what the committed records give (CLOSE=1 refuses a clone that cannot compare)",
         "```",
         "",
         "## Limits",
@@ -575,6 +646,7 @@ def render() -> str:
         "- The walk is over paths and declared tables. It proves that this order has no step that undoes an earlier one under those tables; it does not run a step.",
         "- `ledger_settled` is necessary, not sufficient: a run rerun on GitHub, or a named branch pushed again between the ledger and the close, is seen only by the close's retake. If that retake lists a red run the ledger lacks, the head is not closed under `STRICT=1`, and the way back is the ledger, a new absence record, the stamp and a new candidate.",
         "- The commits a close makes are pushed and have a run the record cannot show; the next close records it (`scripts/ci_record_close.py`).",
+        "- `paper-read-accounts` stands when the page accounts are what the committed records give. That is a statement about files, not about the paper: a stale candidate record stands when every file calls it stale, and the accounts stand with no page read by a person, which they then say. A program's read of a page is counted by a text digest and is by a program of the kind that wrote most of the text. No phase of this order is a person's read and none can be: that enters the ledger as the person's own attestation (`docs/PAPER-READ.md`).",
         "- No real close has been run through this table. The integration's is the first.",
         "",
     ]

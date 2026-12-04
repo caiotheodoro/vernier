@@ -70,7 +70,12 @@ def test_every_single_displacement_of_a_writing_phase_is_refused_or_is_a_known_f
     # free moves are offline records with no reader among the phases they pass.
     assert {move for move in free if move[0] != "paper-stamp"} == {
         ("space-stats", "removal-patch"),
-        ("removal-patch", "content"),
+        # the page accounts and the Space's counts read nothing of each other, and the removal patch may
+        # trade places with the counts as before. The patch before the page accounts is no longer free
+        # (`("removal-patch", "content")` was, when nothing after `content` wrote the handoff).
+        ("space-stats", "content"),
+        ("paper-read-accounts", "space-stats"),
+        ("removal-patch", "paper-read-accounts"),
         ("runbook-rehearsal", "snapshots"),
         ("runbook-rehearsal", "hf-plan-continuity"),
         ("runbook-rehearsal", "ci-runs-record"),
@@ -98,7 +103,9 @@ def test_a_tolerance_removed_is_a_violation_so_no_tolerance_is_idle() -> None:
 
 def test_impact_follows_a_retake_to_what_it_writes() -> None:
     entry = cc.impact(["docs/DECISIONS.md"])
-    assert entry["redo"][:4] == ["space-stats", "post-delete-rehearsal", "runbook-rehearsal", "snapshots"]
+    # the page accounts read the decision log (a read in the ledger names its entry), and their phase
+    # rewrites the handoff's statement about the candidate record, so the removal patch follows
+    assert entry["redo"][:6] == ["paper-read-accounts", "space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "snapshots"]
     assert {"hf-plan", "availability"} <= set(entry["stale"]) and "hf-plan" not in entry["stale_directly"]
     assert entry["pushes_after"] == ["push-1", "push-2", "push-3"]
     ledger = cc.impact([cc.LEDGER[0]])
