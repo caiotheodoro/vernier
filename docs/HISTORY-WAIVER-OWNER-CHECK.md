@@ -10,7 +10,7 @@ Not recorded. `make waiver-owner-preflight` prints it; `python3 scripts/history_
 
 ## 2. The runbook's command lines, pasted as printed
 
-Run at 2026-12-03T12:37:53Z on commit `0f6c89563973d459f107349b2d4bd6585ec4d353` (work tree clean: yes), Python 3.11.18, git 2.56.0, by `scripts/history_waiver_owner.py rehearse-runbook`. The command lines were read out of the rendered runbook and run one by one through `bash` in a scratch clone whose only remote was a scratch bare repository of 138 refs; git was restricted to the `file` transport. Reaching the blob there before step 3: `hillclimb/w1/vernier-artifact-release`.
+Run at 2026-12-04T09:22:06Z on commit `ae298e0402c44ee7416a7252ac1b7d8e779166a3` (work tree clean: yes), Python 3.11.18, git 2.56.0, by `scripts/history_waiver_owner.py rehearse-runbook`. The command lines were read out of the rendered runbook and run one by one through `bash` in a scratch clone whose only remote was a scratch bare repository of 169 refs; git was restricted to the `file` transport. Reaching the blob there before step 3: `hillclimb/w1/vernier-artifact-release`.
 
 | Step | Expected | Observed | OK |
 |---|---|---|---|
@@ -73,6 +73,6 @@ The lines that were run:
   git push origin refs/heads/hillclimb/w1/vernier-artifact-release
   ```
 
-Digest of the runbook's command lines, step 6's included: `1239221336cbd0765c2e77ae780f0393db8c7baff4c3c8b6d39c9784825a1054`; of the removal edit: `b34dcbfd134efdb51f5d0499bceb7abe06e3f7460752200390502d1a3d2ca1ae`. `make validate` fails if the runbook prints other lines, or the removal edit changes, and this record does not.
+Digest of the runbook's command lines, step 6's included: `1239221336cbd0765c2e77ae780f0393db8c7baff4c3c8b6d39c9784825a1054`; of the removal edit: `1aef12ca4d1aa63837d79b484832ffeb687f7a29507d994267cd86de76ec6c99`. `make validate` fails if the runbook prints other lines, or the removal edit changes, and this record does not.
 
 Limits. A scratch bare repository is not GitHub: it has no branch protection, no pull-request refs and no credentials, so what step 3 was shown to do is delete under a lease and refuse when the lease is stale, in git itself. Step 6 was not run. `make validate` was not run here; section 3 of `docs/HISTORY-WAIVER-FOLLOWUP.md` is the run that includes it. The last two rows put the table back by checking the file out of the previous commit, which is one way to do what the runbook asks; the decision entry a real reversal needs was not written. The run is of one commit.
