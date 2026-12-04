@@ -45,7 +45,7 @@ make agreement                  # data/wave4_analysis.json
 make cluster-posthoc            # data/cluster_posthoc.json
 make deff-jackknife-coverage    # data/deff_jackknife_coverage_posthoc.json (minutes; reads the file above)
 make check-deff-interval-full   # data/deff_interval_calibration_posthoc.json rebuilt and compared, nothing written (minutes; not a step of check-reproduction, D210)
-make deff-interval-calibration  # the same run, writing the file and the receipt of the run, whose timings and date then differ (D211)
+make deff-interval-calibration  # the same run, writing the file and the receipt of the run, whose timings and date then differ (D220)
 make margin                     # data/margin_exploratory.json
 make card                       # MEASUREMENT_CARD.json; exits 1 while the verdict is NOT_VERIFIED
 make paper-tables               # paper/generated/

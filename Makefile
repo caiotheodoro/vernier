@@ -158,13 +158,13 @@ rater-review-sensitivity: ## Post hoc (D142): the direction-of-error tests with 
 deff-jackknife-coverage: ## Post hoc (D182): simulated coverage of D171's normal jackknife intervals on the design effects, in six populations per cell, with alternative intervals for the observed data. Run after `make cluster-posthoc`. `--check` compares without writing.
 	python3 scripts/deff_jackknife_coverage_posthoc.py
 
-deff-interval-calibration: ## Post hoc, exploratory (D206): whether any of ten intervals on a design effect holds its level, and how often each reading of the paper would be made in a population where it is false; ten populations per cell, with controls. Run after `make deff-jackknife-coverage`. Minutes on one core. Writes the file and the receipt of the run (D211), which `make check-deff-interval-freshness` holds the tree to.
+deff-interval-calibration: ## Post hoc, exploratory (D206): whether any of ten intervals on a design effect holds its level, and how often each reading of the paper would be made in a population where it is false; ten populations per cell, with controls. Run after `make deff-jackknife-coverage`. Minutes on one core. Writes the file and the receipt of the run (D220), which `make check-deff-interval-freshness` holds the tree to.
 	python3 scripts/deff_interval_freshness.py --regenerate
 
-check-deff-interval-freshness: ## D211: the generator of data/deff_interval_calibration_posthoc.json, every module it imports, every file it reads and the file itself are those of the last full run, by hash against docs/observations/deff-interval-calibration/receipt.json. Simulates nothing; a second or less. Fails on stale evidence, and only `make deff-interval-calibration` clears it.
+check-deff-interval-freshness: ## D220: the generator of data/deff_interval_calibration_posthoc.json, every module it imports, every file it reads and the file itself are those of the last full run, by hash against docs/observations/deff-interval-calibration/receipt.json. Simulates nothing; a second or less. Fails on stale evidence, and only `make deff-interval-calibration` clears it.
 	python3 scripts/deff_interval_freshness.py --check
 
-check-deff-interval-full: ## D211, minutes on one core, not in validate: one full run of the D206 simulation compared byte for byte with the committed file, and the receipt compared with the tree. Writes nothing. CELL=arm/task/level rebuilds that cell alone.
+check-deff-interval-full: ## D220, minutes on one core, not in validate: one full run of the D206 simulation compared byte for byte with the committed file, and the receipt compared with the tree. Writes nothing. CELL=arm/task/level rebuilds that cell alone.
 	python3 scripts/deff_interval_freshness.py $(if $(CELL),--replay-cell $(CELL),--full-check)
 
 judge-error-dependence: ## Post hoc (D158): agreement between the two judges and the dependence of their errors against the primary labels, with exact tests of independence given the rater's label and the corpus. No label or published figure changes.
