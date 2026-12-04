@@ -54,7 +54,7 @@ asked and what it was told. An attempt it could not read is written as `unread`,
 does not pass on such an observation. An observation without that key was written before this
 and read latest attempts only; the check says so beside the horizon and does not fail on it.
 
-The observations that did not ask (D211). They are not rewritten: an observation is a dated
+The observations that did not ask (D215). They are not rewritten: an observation is a dated
 reading and the append-only rule holds it whole. An observation that asks also writes, under
 `earlier_readings_asked_again`, one block per observation before it that read latest attempts
 only: how many runs that one read on its history, how many of those are listed now (on its
@@ -175,7 +175,7 @@ LATEST_ATTEMPT_ONLY = (
     "on a second or later attempt, if there was one, was not asked how its earlier attempts ended"
 )
 # What an observation that asks for earlier attempts says of the observations before it that did
-# not (D211). Nothing of an earlier observation is rewritten: the later one carries the reckoning.
+# not (D215). Nothing of an earlier observation is rewritten: the later one carries the reckoning.
 ASKED_AGAIN = "earlier_readings_asked_again"
 ATTEMPT_TIMES = "attempt_times"
 REACHED = "every run it read on its history is listed now"
@@ -568,7 +568,7 @@ def _earlier_attempts(fetch: Fetch, run: dict[str, Any]) -> list[dict[str, Any] 
 def _is_that_attempt(body: Any, run: dict[str, Any], number: int) -> bool:
     """Whether `body` can be read as attempt `number` of `run`, ended. An answer about another
     run, another commit or another attempt, or one without an ending (an attempt before a later
-    one has ended, whatever the answer says), is not a reading of how the attempt ended (D211)."""
+    one has ended, whatever the answer says), is not a reading of how the attempt ended (D215)."""
     return (
         isinstance(body, dict)
         and type(body.get("run_attempt")) is int
@@ -726,7 +726,7 @@ def observe(root: Path, *, fetch: Fetch | None = None, now: str | None = None, w
     history = set(_git(root, "rev-list", head).stdout.split())
     ours = [r for r in runs if r.get("head_sha") in history]
     finished = [r for r in ours if r.get("status") == "completed"]
-    # Refusals of D211, each before anything is written. An attempt number is what decides
+    # Refusals of D215, each before anything is written. An attempt number is what decides
     # whether a run listed as `success` is asked about: a listing that gives none for a finished
     # run cannot be read as "first attempt". A reading dated before one the ledger holds, or
     # before a run it lists, has a clock that cannot order it against the others.
@@ -1010,7 +1010,7 @@ def completeness(root: Path, ledger: dict[str, Any], rev: str = "HEAD", snapshot
     ]
     if LATER_ATTEMPTS not in seen:
         reach.append(f"LATEST ATTEMPT ONLY: {LATEST_ATTEMPT_ONLY}")
-        # D211: D209 printed this and passed. A reading that never asked cannot be the one a
+        # D215: D209 printed this and passed. A reading that never asked cannot be the one a
         # strict check rests on, any more than one with an attempt it could not read.
         gaps.append(
             f"the observation of {seen['observed_at']} read the latest attempt of each run alone: a run of this history that failed and was run again "

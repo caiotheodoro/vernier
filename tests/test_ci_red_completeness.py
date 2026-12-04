@@ -556,7 +556,7 @@ def test_an_observation_from_before_this_reading_is_said_to_have_read_latest_att
     (repo / red.PAGE).write_text(red.render(ledger))
     _commit_ledger(repo)
     errors, notes = red.check(repo, strict=True)
-    # D209 printed the line and passed; since D211 a strict check does not rest on such a reading.
+    # D209 printed the line and passed; since D215 a strict check does not rest on such a reading.
     assert len(errors) == 1 and "read the latest attempt of each run alone" in errors[0]
     assert red.check(repo, strict=False)[0] == []
     assert any(n.startswith("LATEST ATTEMPT ONLY") and red.LATEST_ATTEMPT_ONLY in n for n in notes)

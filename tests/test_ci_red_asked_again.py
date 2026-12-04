@@ -1,6 +1,6 @@
 """The observations that read latest attempts only, and what a later observation can say of them.
 
-`scripts/ci_red_history.py`; `docs/DECISIONS.md` D211; the thirteenth verifier's N8. An
+`scripts/ci_red_history.py`; `docs/DECISIONS.md` D215; the thirteenth verifier's N8. An
 observation written before D209 kept the runs GitHub listed without `success` and never asked
 how the earlier attempts of a run listed as `success` had ended. It is not rewritten. Every
 test builds a small repository and a fake of GitHub's endpoints: nothing here reads the network.
