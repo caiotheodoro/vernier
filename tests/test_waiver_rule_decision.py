@@ -107,7 +107,15 @@ def test_the_equality_reading_is_the_rule_in_this_checkout() -> None:
         assert hwf.removal_leaves_only_the_snapshots(seen["targets_failed"], seen["test_files_failed"], seen["also_changed"], seen["baseline_test_files_failed"]) == step["ok"]
     else:  # a record of D149's typed list
         assert (reading[pkg.EQUALITY]["reading"] == pkg.HOLDS) == step["ok"]
-    assert reading[pkg.FLOOR]["reading"] == pkg.UNDECIDABLE  # no counterfactual was observed under equality
+    # No counterfactual is observed by either rule's rehearsal, so the unmerged floor rule cannot say
+    # `holds` of the committed record. Until the fourteenth integration's record (taken at b98baf3
+    # under D211's rule) this line asserted `not decidable` outright, because every committed record
+    # had all four named files failing. That record has three: the conditional fourth file passed
+    # before and after the removal, so the floor's second statement is no, and its reading is
+    # `does not hold`. The assertion now follows the record; the hosted run of d08ef12 failed on the
+    # old one.
+    floor_met = set(hwf.SNAPSHOT_TESTS) <= set(step["observed"]["test_files_failed"])
+    assert reading[pkg.FLOOR]["reading"] == (pkg.UNDECIDABLE if floor_met else pkg.REFUSES)
 
 
 def test_the_readings_of_the_full_run_are_what_its_own_file_says(record: dict[str, Any]) -> None:
@@ -262,7 +270,19 @@ def test_a_baseline_separates_what_the_commit_already_fails_from_what_the_remova
 def test_read_run_names_the_outcome_and_refuses_what_is_not_a_full_rehearsal(tmp_path: Path) -> None:
     found = pkg.read_run(_REPO / pkg.FULL_RUN)
     assert found["outcome"] == "both rules refuse" and found["steps_before_validate_not_as_expected"] == []
-    assert pkg.read_run(_REPO / hwf.REPORT_JSON)["outcome"].startswith("not decidable")
+    # The committed record, read by the two rules of this package (D149's typed equality and the
+    # unmerged floor), neither of which is the rule it was taken under since D211. With all four
+    # named files failing it was `not decidable` (no counterfactual); a record of D211's rule whose
+    # conditional fourth file passed is refused by both, and says of itself that it holds. Asserted
+    # as `not decidable` outright until the fourteenth integration's record made that untrue.
+    on_file = pkg.read_run(_REPO / hwf.REPORT_JSON)
+    step = pkg._validate_step(hwf.load(_REPO)["removal_rehearsal"])
+    assert step is not None
+    if set(hwf.SNAPSHOT_TESTS) <= set(step["observed"]["test_files_failed"]):
+        assert on_file["outcome"].startswith("not decidable")
+    else:
+        assert on_file["outcome"] == "both rules refuse"
+        assert "baseline_test_files_failed" in step["observed"]  # only a record of D211's rule can hold with three
     narrowed = tmp_path / "narrowed.json"
     full = json.loads((_REPO / pkg.FULL_RUN).read_text())["removal_rehearsal"]
     narrowed.write_text(json.dumps({**full, "validate_narrowed_to": {"targets": []}}))
