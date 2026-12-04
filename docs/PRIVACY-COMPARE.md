@@ -525,6 +525,90 @@ tree the receipt governs and nothing is asked of the record, as before. `FRESH=1
 status are unchanged. This is a refusal on the presence of the directory. It reads nothing in it,
 and no content comparison has run on any machine.
 
+### The close order at a red head
+
+The thirteenth integrated head was red on GitHub. It held the absence record of the close
+before it, `FRESH=1` and `CLOSE=1` both refused there, and nothing in the tree said whether
+those refusals were the order's or a finding (that wave's verifier, B2 and N2). The rule above
+reads git, and git does not hold how a hosted run ended; `docs/CLOSE-RUNS.md` places the runs
+of a close and asks nothing of the two privacy statements. `scripts/privacy_close_order.py`
+holds the two together. It changes neither requirement and edits none of the four scripts a
+record hashes. It moves no evidence about the private text: no content comparison has run on
+any machine, and nothing here simulates one.
+
+**Positions.** The position of a head is read from the commits after its newest statement,
+the absence record or the receipt, whichever was committed later (`position_at`, from
+committed objects alone):
+
+| position | the commits after the statement's own | `FRESH=1` | `CLOSE=1` |
+|---|---|---|---|
+| `no-statement` | neither file is in the tree | refuses | refuses |
+| `statement-taken` | none: step 2 | passes | passes |
+| `candidate` | the stamp alone: step 3, the head whose run must end green | refuses | passes |
+| `closing` | the stamp, then a run record | refuses | passes |
+| `closed-shape` | the stamp, a run record, the stamp: what step 4 leaves | refuses | passes |
+| `residue-out-of-order` | only what a close writes, in another order | refuses | passes |
+| `behind` | anything else, a merge included: step 1 again | refuses | refuses |
+
+The two columns are of a machine without the directory and with no receipt that is `CURRENT`.
+`make privacy-close-order-standing` prints the position of this head, how the committed run
+record and the ledger of red runs say its run ended (or that no committed record lists one),
+what the two requirements are expected to do, and the next step. With `VERIFY=1` it asks both
+and exits 1 only when one does not do what the order expects at this position: a refusal at a
+head that is `behind` is the order's and exits 0. With `CLOSED=1` it exits 1 unless the head is
+`closed-shape`. It is offline, writes nothing, and reads nothing at `docs/private` beyond
+whether something sits there, where both requirements refuse whatever the position.
+
+**What a red head is, in this order.** Three kinds, each rehearsed:
+
+- *A head pushed before the record.* `no-statement`, or `behind` on the record of the close
+  before. Both requirements refuse, and the refusal is the order's: the next step is to finish
+  what is not the close's, the red run in the ledger included, and then step 2. This is the
+  thirteenth head, and a test holds that reading to the history: its record is the twelfth
+  close's, and the commits since are merges and commits no close writes, with no record among
+  them.
+- *A candidate whose run ended red.* The stamp alone on the statement alone. `CLOSE=1` passes
+  there, as it does when the run ended green or has not ended: the commits are the same.
+  `CLOSE=1` is therefore not a statement that a head is closed, and at a `candidate` it is not
+  to be read as one. The repair is a commit no close writes, which puts the statement
+  `behind`; the statement is retaken on the repaired head.
+- *A close made on a red candidate*, or before its run ended, or on a head never pushed. The
+  model refuses each; `CLOSE=1` passes at the last head of each, which is `closed-shape`.
+  What holds them is `make check-ci-record-close`, which reads the candidate's run in the run
+  record. A closed head is `closed-shape` under `CLOSE=1` **and** that gate; neither alone.
+
+**The model and the rehearsals.** `walk` takes a list of events (commits: `content`, `merge`,
+`record`, `attest`, `stamp`, `run-record`; and `push`, `run-red`, `run-green`, which no commit
+holds) and says, for every commit, the state the plain command prints, what `REQUIRE=1`,
+`FRESH=1` and `CLOSE=1` do, whether the stamp names the content commit, and the position. It
+refuses a run record on a head that is not a pushed candidate whose run ended green. `make
+privacy-close-order` makes each listed execution commit by commit in a scratch repository,
+asks this tree's rule at every commit, and writes `docs/PRIVACY-CLOSE-ORDER.json` and
+`docs/PRIVACY-CLOSE-ORDER.md`: every answer beside the model's, the orders the model refuses
+with what `CLOSE=1` does at their last head, and the counts, which are the report's and are
+not typed here. `make check-privacy-close-order` and `tests/test_privacy_close_order_red.py`
+regenerate it and compare; the test also breaks the model's residue rule and requires a
+rehearsal to disagree, and walks every short order after a red candidate to show that none
+ends closed without a new statement and a green run after it.
+
+**A receipt at a red head.** The executions with `attest` use two scratch machines: one holds
+a `docs/private/` of synthetic words drawn at run time and attests, the other never holds the
+directory, imports the receipt and is the one asked. A receipt's red candidate is repaired
+either by a new receipt of the repaired head or by an absence record on it; the second passes
+`CLOSE=1` with the repair searched for a canary and compared with nothing (a declared limit,
+`stale_receipt_then_absence_record`). The rehearsals also show that the two files are not
+treated alike on one head: a receipt committed on top of a record is `CURRENT` and governs,
+while a record committed on top of a receipt puts the receipt `STALE` on that commit, since
+the record's file is a public path the comparison did not read. `REQUIRE=1` then fails at a
+head where `FRESH=1` passes. An owner who takes the first receipt and wants `REQUIRE=1` to
+hold on the commit that carries it takes no absence record on top.
+
+**Limits.** How a run ended is typed into each execution; no scratch repository has a hosted
+run, and `make check-ci-record-close` is named as what holds three refused orders without
+being run in one. The model has one line of history. `privacy-close-order-standing` places a
+head by the form of the statement and its place in history; validating the statement is
+`make check-privacy-receipt`'s. Neither command is in `make validate`.
+
 ### Importing a receipt
 
 The owner's steps below assume the receipt is committed on the owner's machine. When it is
