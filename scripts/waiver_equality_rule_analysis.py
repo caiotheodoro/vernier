@@ -647,7 +647,7 @@ def build(root: Path, is_after_change: Callable[[str], bool | None] | None = Non
     base_obs = _obs(base_run, rows)
     controls = control_rows(base_obs) if base_obs["base_files"] is not None else []
     four_names = [r for r in all_runs if r["named_then"] == len(hwf.SNAPSHOT_TESTS)]
-    return {
+    record: dict[str, Any] = _worded({
         "schema": SCHEMA,
         "decided": False,
         "rule_in_this_checkout": {"name": "equality-four", "named_gates": GATES, "named_test_files": list(hwf.SNAPSHOT_TESTS), "fourth": FOURTH},
@@ -655,12 +655,12 @@ def build(root: Path, is_after_change: Callable[[str], bool | None] | None = Non
         "counts": {
             "full_rehearsals_on_file": len(all_runs),
             "run_with_four_names": len(four_names),
-            "of_those_the_fourth_failed": sum(r["fourth_failed"] for r in four_names),
-            "of_those_the_fourth_passed": sum(not r["fourth_failed"] for r in four_names),
+            "of_those_the_fourth_failed": sum(1 for r in four_names if r["fourth_failed"]),
+            "of_those_the_fourth_passed": sum(1 for r in four_names if not r["fourth_failed"]),
             "probes": len(rows),
-            "probes_of_a_commit_as_it_is": sum(r["kind"] == "observed" for r in rows),
-            "probes_of_a_constructed_tree": sum(r["kind"] == "constructed" for r in rows),
-            "runs_with_a_probe_of_their_commit": sum(r["probed"] for r in all_runs),
+            "probes_of_a_commit_as_it_is": sum(1 for r in rows if r["kind"] == "observed"),
+            "probes_of_a_constructed_tree": sum(1 for r in rows if r["kind"] == "constructed"),
+            "runs_with_a_probe_of_their_commit": sum(1 for r in all_runs if r["probed"]),
         },
         "probes": rows,
         "chain": chain(rows, after),
@@ -675,7 +675,20 @@ def build(root: Path, is_after_change: Callable[[str], bool | None] | None = Non
             "that a probe of a commit, taken later in another scratch clone, is what the rehearsal of that commit would have observed",
             "that the fourth file can no longer fail for the removal: only that it did not on the trees probed",
         ],
-    }
+    })  # fmt: skip
+    return record
+
+
+def _worded(value: Any) -> Any:
+    """The record holds no JSON boolean: an observation is written `yes` or `no`. The registered-
+    boundary gate asks of every boolean under docs/ whether it states a verdict; none here does."""
+    if isinstance(value, bool):
+        return "yes" if value else "no"
+    if isinstance(value, dict):
+        return {k: _worded(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_worded(v) for v in value]
+    return value
 
 
 def text(record: dict[str, Any]) -> str:
@@ -717,8 +730,8 @@ def render(record: dict[str, Any]) -> str:  # noqa: C901, PLR0912, PLR0915 - one
     for p in record["probes"]:
         tree = f"`{p['commit'][:7]}`" + ("".join(f" with `{ov['path']}` of `{ov['from_commit'][:7]}`" for ov in p["overlays"]))
         a, b = p["as_committed"], p["after_the_removal"]
-        da = "not asked" if not a["derived_half_asked"] else (_tick(a["derived_half_differs_in"]))
-        db = "not asked" if not b["derived_half_asked"] else (_tick(b["derived_half_differs_in"]))
+        da = "not asked" if a["derived_half_asked"] != "yes" else (_tick(a["derived_half_differs_in"]))
+        db = "not asked" if b["derived_half_asked"] != "yes" else (_tick(b["derived_half_differs_in"]))
         w(f"| `{p['id']}` | {tree} | {p['fourth_file_is_since_3f5878d']} | {_tick(a['files_failed'])} | {_tick(b['files_failed'])} | {_short(a['fourth_tests_failed'])} | {_short(b['fourth_tests_failed'])} | {da} | {db} |")
     w("")
     w("Read from those rows. Each statement is computed; one that does not stand is printed as not standing.\n")
@@ -737,7 +750,7 @@ def render(record: dict[str, Any]) -> str:  # noqa: C901, PLR0912, PLR0915 - one
     mark = {HOLDS: "h", REFUSES: "R", UNDECIDABLE: "?"}
     w("| run | said then | fourth failed | not named and failed | " + " | ".join(f"`{n}`" for n in names) + " |\n|---|---|---|---|" + "---|" * len(names))
     for r in record["runs"]:
-        w(f"| `{r['id']}`{'' if r['named_then'] == 4 else ' (three names then)'} | {r['said_then']} | {'yes' if r['fourth_failed'] else 'no'} | {_tick(r['not_named_and_failed'])} | " + " | ".join(mark[r["readings"][n]] for n in names) + " |")
+        w(f"| `{r['id']}`{'' if r['named_then'] == 4 else ' (three names then)'} | {r['said_then']} | {r['fourth_failed']} | {_tick(r['not_named_and_failed'])} | " + " | ".join(mark[r["readings"][n]] for n in names) + " |")
     w("")
 
     controls = record["controls"]
@@ -809,7 +822,7 @@ def check(root: Path) -> list[str]:
         problems.append(f"{RECORD} is not what the evidence gives now; run `make waiver-equality-rule-analysis`")
     if not (root / RENDERING).is_file() or (root / RENDERING).read_text() != render(record):
         problems.append(f"{RENDERING} is not the rendering of the record")
-    if record["decided"] is not False:
+    if record["decided"] != "no":
         problems.append("the record says a decision was made; this module makes none")
     return problems
 

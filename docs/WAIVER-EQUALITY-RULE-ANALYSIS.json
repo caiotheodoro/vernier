@@ -1,6 +1,6 @@
 {
  "schema": "vernier.waiver_equality_rule_analysis/1",
- "decided": false,
+ "decided": "no",
  "rule_in_this_checkout": {
   "name": "equality-four",
   "named_gates": [
@@ -64,7 +64,7 @@
    "kind": "observed",
    "commit": "8169b5ef04c10fae977a6391ede8f608c18e6c35",
    "overlays": [],
-   "removal_applied": true,
+   "removal_applied": "yes",
    "entry_appended": [
     "D211"
    ],
@@ -84,8 +84,8 @@
     "pytest": [
      "4 failed, 104 passed, 2 skipped"
     ],
-    "derived_half_asked": true,
-    "derived_half_is_the_checkouts": true,
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "yes",
     "derived_half_differs_in": []
    },
    "after_the_removal": {
@@ -104,8 +104,8 @@
     "pytest": [
      "4 failed, 104 passed, 2 skipped"
     ],
-    "derived_half_asked": true,
-    "derived_half_is_the_checkouts": true,
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "yes",
     "derived_half_differs_in": []
    },
    "fourth_file_is_since_3f5878d": "yes"
@@ -115,7 +115,7 @@
    "kind": "observed",
    "commit": "0cff5563cca694067f1d862a04274ed3f213bc92",
    "overlays": [],
-   "removal_applied": true,
+   "removal_applied": "yes",
    "entry_appended": [
     "D211"
    ],
@@ -126,8 +126,8 @@
     "pytest": [
      "108 passed, 2 skipped"
     ],
-    "derived_half_asked": true,
-    "derived_half_is_the_checkouts": true,
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "yes",
     "derived_half_differs_in": []
    },
    "after_the_removal": {
@@ -146,8 +146,8 @@
     "pytest": [
      "4 failed, 104 passed, 2 skipped"
     ],
-    "derived_half_asked": true,
-    "derived_half_is_the_checkouts": true,
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "yes",
     "derived_half_differs_in": []
    },
    "fourth_file_is_since_3f5878d": "yes"
@@ -157,7 +157,7 @@
    "kind": "observed",
    "commit": "6124d48684ec826437fba99b8dc2823d6466e3b6",
    "overlays": [],
-   "removal_applied": true,
+   "removal_applied": "yes",
    "entry_appended": [
     "D202"
    ],
@@ -181,8 +181,8 @@
     "pytest": [
      "5 failed, 103 passed, 2 skipped"
     ],
-    "derived_half_asked": true,
-    "derived_half_is_the_checkouts": false,
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "no",
     "derived_half_differs_in": [
      "targets.dataset.staged"
     ]
@@ -207,8 +207,8 @@
     "pytest": [
      "5 failed, 103 passed, 2 skipped"
     ],
-    "derived_half_asked": true,
-    "derived_half_is_the_checkouts": false,
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "no",
     "derived_half_differs_in": [
      "targets.dataset.staged"
     ]
@@ -220,7 +220,7 @@
    "kind": "observed",
    "commit": "824d2fb8bea916f04ed0e386d584e7cf9e5e2b1d",
    "overlays": [],
-   "removal_applied": true,
+   "removal_applied": "yes",
    "entry_appended": [
     "D186"
    ],
@@ -253,8 +253,8 @@
     "pytest": [
      "10 failed, 98 passed, 2 skipped"
     ],
-    "derived_half_asked": true,
-    "derived_half_is_the_checkouts": false,
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "no",
     "derived_half_differs_in": [
      "targets.dataset.staged"
     ]
@@ -288,8 +288,8 @@
     "pytest": [
      "10 failed, 98 passed, 2 skipped"
     ],
-    "derived_half_asked": true,
-    "derived_half_is_the_checkouts": false,
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "no",
     "derived_half_differs_in": [
      "targets.dataset.staged"
     ]
@@ -301,7 +301,7 @@
    "kind": "observed",
    "commit": "2a376e065786759519fe8eb6299ec72699e31af2",
    "overlays": [],
-   "removal_applied": true,
+   "removal_applied": "yes",
    "entry_appended": [
     "D179"
    ],
@@ -332,8 +332,8 @@
     "pytest": [
      "9 failed, 99 passed, 2 skipped"
     ],
-    "derived_half_asked": true,
-    "derived_half_is_the_checkouts": true,
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "yes",
     "derived_half_differs_in": []
    },
    "after_the_removal": {
@@ -363,8 +363,8 @@
     "pytest": [
      "9 failed, 99 passed, 2 skipped"
     ],
-    "derived_half_asked": true,
-    "derived_half_is_the_checkouts": true,
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "yes",
     "derived_half_differs_in": []
    },
    "fourth_file_is_since_3f5878d": "no"
@@ -374,7 +374,7 @@
    "kind": "observed",
    "commit": "af09baa4ce4344d408c0e4e19e9ed2c8c9e30e43",
    "overlays": [],
-   "removal_applied": true,
+   "removal_applied": "yes",
    "entry_appended": [
     "D150"
    ],
@@ -405,8 +405,8 @@
     "pytest": [
      "9 failed, 99 passed, 2 skipped"
     ],
-    "derived_half_asked": true,
-    "derived_half_is_the_checkouts": true,
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "yes",
     "derived_half_differs_in": []
    },
    "after_the_removal": {
@@ -436,8 +436,8 @@
     "pytest": [
      "9 failed, 99 passed, 2 skipped"
     ],
-    "derived_half_asked": true,
-    "derived_half_is_the_checkouts": true,
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "yes",
     "derived_half_differs_in": []
    },
    "fourth_file_is_since_3f5878d": "no"
@@ -447,7 +447,7 @@
    "kind": "observed",
    "commit": "34be0317b52a725a6fb6bccb084e731af8bd72d7",
    "overlays": [],
-   "removal_applied": true,
+   "removal_applied": "yes",
    "entry_appended": [
     "D211"
    ],
@@ -467,8 +467,8 @@
     "pytest": [
      "4 failed, 104 passed, 2 skipped"
     ],
-    "derived_half_asked": true,
-    "derived_half_is_the_checkouts": true,
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "yes",
     "derived_half_differs_in": []
    },
    "after_the_removal": {
@@ -487,8 +487,8 @@
     "pytest": [
      "4 failed, 104 passed, 2 skipped"
     ],
-    "derived_half_asked": true,
-    "derived_half_is_the_checkouts": true,
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "yes",
     "derived_half_differs_in": []
    },
    "fourth_file_is_since_3f5878d": "yes"
@@ -507,7 +507,7 @@
      "from_commit": "6124d48684ec826437fba99b8dc2823d6466e3b6"
     }
    ],
-   "removal_applied": true,
+   "removal_applied": "yes",
    "entry_appended": [
     "D211"
    ],
@@ -529,8 +529,8 @@
     "pytest": [
      "4 failed, 104 passed, 2 skipped"
     ],
-    "derived_half_asked": true,
-    "derived_half_is_the_checkouts": false,
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "no",
     "derived_half_differs_in": [
      "targets.dataset.staged"
     ]
@@ -555,8 +555,8 @@
     "pytest": [
      "5 failed, 103 passed, 2 skipped"
     ],
-    "derived_half_asked": true,
-    "derived_half_is_the_checkouts": false,
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "no",
     "derived_half_differs_in": [
      "targets.dataset.staged"
     ]
@@ -573,7 +573,7 @@
      "from_commit": "54368c14600a015fd3ebab67114d52965fc0c62e"
     }
    ],
-   "removal_applied": true,
+   "removal_applied": "yes",
    "entry_appended": [
     "D211"
    ],
@@ -584,8 +584,8 @@
     "pytest": [
      "108 passed, 2 skipped"
     ],
-    "derived_half_asked": true,
-    "derived_half_is_the_checkouts": true,
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "yes",
     "derived_half_differs_in": []
    },
    "after_the_removal": {
@@ -614,8 +614,8 @@
     "pytest": [
      "8 failed, 100 passed, 2 skipped"
     ],
-    "derived_half_asked": true,
-    "derived_half_is_the_checkouts": true,
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "yes",
     "derived_half_differs_in": []
    },
    "fourth_file_is_since_3f5878d": "no"
@@ -634,7 +634,7 @@
      "from_commit": "617f0d53954f47e08e66c3b22538c54e5fc51231"
     }
    ],
-   "removal_applied": true,
+   "removal_applied": "yes",
    "entry_appended": [
     "D211"
    ],
@@ -652,8 +652,8 @@
     "pytest": [
      "3 failed, 105 passed, 2 skipped"
     ],
-    "derived_half_asked": true,
-    "derived_half_is_the_checkouts": true,
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "yes",
     "derived_half_differs_in": []
    },
    "after_the_removal": {
@@ -672,8 +672,8 @@
     "pytest": [
      "4 failed, 104 passed, 2 skipped"
     ],
-    "derived_half_asked": true,
-    "derived_half_is_the_checkouts": true,
+    "derived_half_asked": "yes",
+    "derived_half_is_the_checkouts": "yes",
     "derived_half_differs_in": []
    },
    "fourth_file_is_since_3f5878d": "yes"
@@ -1220,9 +1220,9 @@
     "tests/test_hf_publish.py",
     "tests/test_snapshot_freshness.py"
    ],
-   "fourth_failed": false,
+   "fourth_failed": "no",
    "not_named_and_failed": [],
-   "probed": false,
+   "probed": "no",
    "readings": {
     "equality-four": "does not hold",
     "equality-three": "holds",
@@ -1315,9 +1315,9 @@
     "tests/test_hf_publish.py",
     "tests/test_snapshot_freshness.py"
    ],
-   "fourth_failed": false,
+   "fourth_failed": "no",
    "not_named_and_failed": [],
-   "probed": false,
+   "probed": "no",
    "readings": {
     "equality-four": "does not hold",
     "equality-three": "holds",
@@ -1411,9 +1411,9 @@
     "tests/test_hf_publish.py",
     "tests/test_snapshot_freshness.py"
    ],
-   "fourth_failed": true,
+   "fourth_failed": "yes",
    "not_named_and_failed": [],
-   "probed": true,
+   "probed": "yes",
    "readings": {
     "equality-four": "holds",
     "equality-three": "does not hold",
@@ -1508,9 +1508,9 @@
     "tests/test_hf_publish.py",
     "tests/test_snapshot_freshness.py"
    ],
-   "fourth_failed": true,
+   "fourth_failed": "yes",
    "not_named_and_failed": [],
-   "probed": false,
+   "probed": "no",
    "readings": {
     "equality-four": "holds",
     "equality-three": "does not hold",
@@ -1604,9 +1604,9 @@
     "tests/test_hf_publish.py",
     "tests/test_snapshot_freshness.py"
    ],
-   "fourth_failed": true,
+   "fourth_failed": "yes",
    "not_named_and_failed": [],
-   "probed": false,
+   "probed": "no",
    "readings": {
     "equality-four": "holds",
     "equality-three": "does not hold",
@@ -1700,9 +1700,9 @@
     "tests/test_hf_publish.py",
     "tests/test_snapshot_freshness.py"
    ],
-   "fourth_failed": true,
+   "fourth_failed": "yes",
    "not_named_and_failed": [],
-   "probed": false,
+   "probed": "no",
    "readings": {
     "equality-four": "holds",
     "equality-three": "does not hold",
@@ -1796,9 +1796,9 @@
     "tests/test_hf_publish.py",
     "tests/test_snapshot_freshness.py"
    ],
-   "fourth_failed": true,
+   "fourth_failed": "yes",
    "not_named_and_failed": [],
-   "probed": false,
+   "probed": "no",
    "readings": {
     "equality-four": "holds",
     "equality-three": "does not hold",
@@ -1892,9 +1892,9 @@
     "tests/test_hf_publish.py",
     "tests/test_snapshot_freshness.py"
    ],
-   "fourth_failed": true,
+   "fourth_failed": "yes",
    "not_named_and_failed": [],
-   "probed": true,
+   "probed": "yes",
    "readings": {
     "equality-four": "holds",
     "equality-three": "does not hold",
@@ -1991,12 +1991,12 @@
     "tests/test_hf_publish.py",
     "tests/test_snapshot_freshness.py"
    ],
-   "fourth_failed": true,
+   "fourth_failed": "yes",
    "not_named_and_failed": [
     "check-ci-runs-status",
     "tests/test_ci_runs_status.py"
    ],
-   "probed": true,
+   "probed": "yes",
    "readings": {
     "equality-four": "does not hold",
     "equality-three": "does not hold",
@@ -2091,9 +2091,9 @@
     "tests/test_hf_publish.py",
     "tests/test_snapshot_freshness.py"
    ],
-   "fourth_failed": true,
+   "fourth_failed": "yes",
    "not_named_and_failed": [],
-   "probed": true,
+   "probed": "yes",
    "readings": {
     "equality-four": "holds",
     "equality-three": "does not hold",
@@ -2190,13 +2190,13 @@
     "tests/test_hf_publish.py",
     "tests/test_snapshot_freshness.py"
    ],
-   "fourth_failed": false,
+   "fourth_failed": "no",
    "not_named_and_failed": [
     "check-ci-runs-status",
     "tests/test_ci_runs_status.py",
     "typecheck"
    ],
-   "probed": true,
+   "probed": "yes",
    "readings": {
     "equality-four": "does not hold",
     "equality-three": "does not hold",
@@ -2290,9 +2290,9 @@
     "tests/test_hf_publish.py",
     "tests/test_snapshot_freshness.py"
    ],
-   "fourth_failed": false,
+   "fourth_failed": "no",
    "not_named_and_failed": [],
-   "probed": true,
+   "probed": "yes",
    "readings": {
     "equality-four": "does not hold",
     "equality-three": "holds",

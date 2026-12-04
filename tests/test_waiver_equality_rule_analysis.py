@@ -35,7 +35,7 @@ def _obs(files: list[str], **extra: Any) -> dict[str, Any]:
 
 def test_the_page_is_the_rendering_and_the_record_decides_nothing(record: dict[str, Any]) -> None:
     assert (_REPO / wera.RENDERING).read_text() == wera.render(record)
-    assert record["decided"] is False
+    assert record["decided"] == "no"
     assert (_REPO / wera.RENDERING).read_text().rstrip().endswith("was changed to write this page.")
     assert "**NOT DECIDED.**" in (_REPO / wera.RENDERING).read_text()
 
@@ -149,7 +149,7 @@ def test_the_controls_are_read_as_the_page_prints_them(record: dict[str, Any]) -
 def test_the_two_runs_of_the_thirteenth_integration_are_on_file_and_d149_refuses_both(record: dict[str, Any]) -> None:
     runs = {r["id"]: r for r in record["runs"]}
     for ident in ("not-held-run-34be031", "not-held-run-8169b5e"):
-        assert runs[ident]["said_then"] == wera.REFUSES and not runs[ident]["fourth_failed"]
+        assert runs[ident]["said_then"] == wera.REFUSES and runs[ident]["fourth_failed"] == "no"
         assert runs[ident]["readings"]["equality-four"] == wera.REFUSES
     # the first of the two failed outside the names: no rule may hold on it
     assert wera.HOLDS not in runs["not-held-run-34be031"]["readings"].values()
@@ -158,7 +158,7 @@ def test_the_two_runs_of_the_thirteenth_integration_are_on_file_and_d149_refuses
 
 def test_a_chain_statement_is_computed_and_can_fail_to_stand(record: dict[str, Any]) -> None:
     assert all(link["stands"] in ("yes", "no", "not probed") for link in record["chain"])
-    rows = [json.loads(json.dumps(p)) for p in record["probes"]]
+    rows = wera.probe_rows(_REPO)
     for row in rows:
         row["after_the_removal"]["fourth_tests_failed"] = [wera._OTHER_TEST]
         row["as_committed"]["fourth_tests_failed"] = []
@@ -173,3 +173,16 @@ def test_the_probe_reads_whole_test_names_and_refuses_to_write_into_the_tree(cap
     assert parsed["files_failed"] == ["tests/test_hf_dry_run.py", "tests/test_hf_publish.py"] and parsed["summary"] == ["2 failed, 5 passed"]
     assert probe.main(["probe", "--id", "x", "--commit", "HEAD", "--out-dir", str(_REPO / "docs" / "x")]) == 2
     assert "REFUSING" in capsys.readouterr().err
+
+
+def test_the_record_holds_no_json_boolean(record: dict[str, Any]) -> None:
+    """An observation is written yes or no, so nothing in the record can be read as a verdict."""
+
+    def walk(value: Any) -> bool:
+        if isinstance(value, bool):
+            return True
+        if isinstance(value, dict):
+            return any(walk(v) for v in value.values())
+        return isinstance(value, list) and any(walk(v) for v in value)
+
+    assert not walk(record)
