@@ -25,10 +25,10 @@ Each line is an execution `walk` accepts and `close_chain.violations` accepts; *
 
 In full:
 
-- `no-red-candidate`: `content` → `space-stats` → `removal-patch` → `post-delete-rehearsal` → `runbook-rehearsal` → `push-1` → `snapshots` → `hf-plan-continuity` → *run-ends(push-1, failure)* → `ci-runs-record` → `ci-red-ledger` → `privacy-absence` → `paper-stamp` → `push-2` → *run-ends(push-2, success)* → `ci-record-close` → `ci-record-close-stamp` → `push-3` → `closed`
-- `one-red-candidate-narrow-fix`: `content` → `space-stats` → `removal-patch` → `post-delete-rehearsal` → `runbook-rehearsal` → `push-1` → `snapshots` → `hf-plan-continuity` → *run-ends(push-1, failure)* → `ci-runs-record` → `ci-red-ledger` → `privacy-absence` → `paper-stamp` → `push-2` → *run-ends(push-2, failure)* → `fix` → `ci-runs-record/2` → `ci-red-ledger/2` → `privacy-absence/2` → `paper-stamp/2` → `push-2/2` → *run-ends(push-2/2, success)* → `ci-record-close` → `ci-record-close-stamp` → `push-3` → `closed`
-- `two-red-candidates-narrow-fix`: `content` → `space-stats` → `removal-patch` → `post-delete-rehearsal` → `runbook-rehearsal` → `push-1` → `snapshots` → `hf-plan-continuity` → *run-ends(push-1, failure)* → `ci-runs-record` → `ci-red-ledger` → `privacy-absence` → `paper-stamp` → `push-2` → *run-ends(push-2, failure)* → `fix` → `ci-runs-record/2` → `ci-red-ledger/2` → `privacy-absence/2` → `paper-stamp/2` → `push-2/2` → *run-ends(push-2/2, failure)* → `fix` → `ci-runs-record/3` → `ci-red-ledger/3` → `privacy-absence/3` → `paper-stamp/3` → `push-2/3` → *run-ends(push-2/3, success)* → `ci-record-close` → `ci-record-close-stamp` → `push-3` → `closed`
-- `one-red-candidate-wide-fix`: `content` → `space-stats` → `removal-patch` → `post-delete-rehearsal` → `runbook-rehearsal` → `push-1` → `snapshots` → `hf-plan-continuity` → *run-ends(push-1, failure)* → `ci-runs-record` → `ci-red-ledger` → `privacy-absence` → `paper-stamp` → `push-2` → *run-ends(push-2, failure)* → `content/2` → `space-stats/2` → `removal-patch/2` → `post-delete-rehearsal/2` → `runbook-rehearsal/2` → `push-1/2` → `snapshots/2` → `hf-plan-continuity/2` → *run-ends(push-1/2, failure)* → `ci-runs-record/2` → `ci-red-ledger/2` → `privacy-absence/2` → `paper-stamp/2` → `push-2/2` → *run-ends(push-2/2, success)* → `ci-record-close` → `ci-record-close-stamp` → `push-3` → `closed`
+- `no-red-candidate`: `content` → `space-stats` → `removal-patch` → `post-delete-rehearsal` → `runbook-rehearsal` → `push-1` → `snapshots` → `hf-plan-continuity` → *run-ends(push-1, failure)* → `ci-runs-record` → `ci-red-ledger` → `close-runs-settled` → `privacy-absence` → `paper-stamp` → `push-2` → *run-ends(push-2, success)* → `ci-record-close` → `ci-record-close-stamp` → `push-3` → `closed`
+- `one-red-candidate-narrow-fix`: `content` → `space-stats` → `removal-patch` → `post-delete-rehearsal` → `runbook-rehearsal` → `push-1` → `snapshots` → `hf-plan-continuity` → *run-ends(push-1, failure)* → `ci-runs-record` → `ci-red-ledger` → `close-runs-settled` → `privacy-absence` → `paper-stamp` → `push-2` → *run-ends(push-2, failure)* → `fix` → `ci-runs-record/2` → `ci-red-ledger/2` → `close-runs-settled/2` → `privacy-absence/2` → `paper-stamp/2` → `push-2/2` → *run-ends(push-2/2, success)* → `ci-record-close` → `ci-record-close-stamp` → `push-3` → `closed`
+- `two-red-candidates-narrow-fix`: `content` → `space-stats` → `removal-patch` → `post-delete-rehearsal` → `runbook-rehearsal` → `push-1` → `snapshots` → `hf-plan-continuity` → *run-ends(push-1, failure)* → `ci-runs-record` → `ci-red-ledger` → `close-runs-settled` → `privacy-absence` → `paper-stamp` → `push-2` → *run-ends(push-2, failure)* → `fix` → `ci-runs-record/2` → `ci-red-ledger/2` → `close-runs-settled/2` → `privacy-absence/2` → `paper-stamp/2` → `push-2/2` → *run-ends(push-2/2, failure)* → `fix` → `ci-runs-record/3` → `ci-red-ledger/3` → `close-runs-settled/3` → `privacy-absence/3` → `paper-stamp/3` → `push-2/3` → *run-ends(push-2/3, success)* → `ci-record-close` → `ci-record-close-stamp` → `push-3` → `closed`
+- `one-red-candidate-wide-fix`: `content` → `space-stats` → `removal-patch` → `post-delete-rehearsal` → `runbook-rehearsal` → `push-1` → `snapshots` → `hf-plan-continuity` → *run-ends(push-1, failure)* → `ci-runs-record` → `ci-red-ledger` → `close-runs-settled` → `privacy-absence` → `paper-stamp` → `push-2` → *run-ends(push-2, failure)* → `content/2` → `space-stats/2` → `removal-patch/2` → `post-delete-rehearsal/2` → `runbook-rehearsal/2` → `push-1/2` → `snapshots/2` → `hf-plan-continuity/2` → *run-ends(push-1/2, failure)* → `ci-runs-record/2` → `ci-red-ledger/2` → `close-runs-settled/2` → `privacy-absence/2` → `paper-stamp/2` → `push-2/2` → *run-ends(push-2/2, success)* → `ci-record-close` → `ci-record-close-stamp` → `push-3` → `closed`
 
 ## What `walk` holds
 
@@ -36,6 +36,7 @@ In full:
 - A reading puts every finished run in a record; the ledger phase copies the red ones of the last reading into the ledger.
 - `ci-record-close` is refused unless the candidate's run has ended and concluded success, every other red run was in the ledger when the candidate was pushed, and the run of the head the close before left is in a record.
 - After the last phase every run but the last push's is in a record, and the last push's is not.
+- `close-runs-settled` (`make close-runs-preclose`) is refused while a pushed head's run has not ended, is in no record, or ended red and is not in the ledger. The absence record is refused unless that phase has run since the last push, reading of the listing and ledger write: after the absence record no commit may touch the ledger.
 
 ## Orders that are refused
 
@@ -62,10 +63,20 @@ Each is walked and must be refused with the lines shown; `check` fails when one 
 - **`red-candidate-ledgered-after-the-new-candidate-is-pushed`**: the red candidate's run is ledgered, but after the push of the candidate that is closed.
   - `ci-record-close`: the candidate `push-2/2` does not carry the red run of `push-2` in its ledger
 - **`the-previous-closed-head-never-observed`**: a close made without any reading of the listing: the run of the head the close before left is in no record.
+  - `close-runs-settled`: the run of the head the close before left is in no record
   - `ci-record-close` closes while the run of the head the close before left is in no record
   - the run of the head the close before left is in no record at the end, and it is not the last push
 - **`the-previous-closed-head-ended-red-and-is-not-ledgered`**: the head the close before left ended red, the listing is read and the ledger is not written.
   - `ci-record-close`: the candidate `push-2` does not carry the red run of `the head the close before left` in its ledger
+- **`the-absence-record-taken-with-the-runs-not-held`**: `make close-runs-preclose` is left out: the absence record, after which no commit may touch the ledger, is taken on runs no program held to the order.
+  - `privacy-absence` is taken and `close-runs-settled` has not held the runs since a head was pushed, the listing was read or the ledger was written
+- **`the-runs-held-before-the-ledger-is-written`**: `make close-runs-preclose` run on the run record alone, before the ledger holds the first push's red run.
+  - `close-runs-settled`: the red run of `push-1` is not in the ledger
+  - `privacy-absence` is taken and `close-runs-settled` has not held the runs since a head was pushed, the listing was read or the ledger was written
+- **`the-runs-held-while-the-first-run-is-going`**: `make close-runs-preclose` while the run of the snapshot head has not ended, the listing never read.
+  - `close-runs-settled`: the run of `push-1` has not ended
+- **`red-candidate-repaired-and-the-runs-not-held-again`**: a red candidate is repaired, its run read and ledgered, and the new absence record taken without `make close-runs-preclose`.
+  - `privacy-absence/2` is taken and `close-runs-settled` has not held the runs since a head was pushed, the listing was read or the ledger was written
 
 ## The same rules on a history
 
@@ -82,12 +93,24 @@ It exits 1 when
 
 `make close-runs-witness SETTLED=1` also exits 1 while any closed head is owed. It is the check to run after the ledger phase of the next close, not on a closed head: on a closed head it fails by construction.
 
+## Where the order asks it
+
+Three places, each a program's refusal and none a prerequisite of `make validate` (a first pushed head could not pass them; `tests/test_close_runs.py` holds the wiring inside `make test`):
+
+- **`close-runs-settled`**, a phase of `docs/CLOSE-CHAIN.md` between the ledger and the absence record: `make close-runs-preclose`. It exits 1 on any finding above; while a head an earlier close left has no finished run in a committed record; while a run some record lists on a commit since the last close is unfinished in every record that lists it; and when such a run did not conclude success and is not in the ledger at HEAD.
+- **`make ci-record-close`** asks the same of the candidate with its own reading of the listing, before it writes anything (`ci_record_close.close_runs_reasons`): a finished run that reading lists of a head an earlier close left settles it, since the close's first commit will hold it; a run it lists as unfinished on a commit since the last close refuses; and where the candidate carries `scripts/close_chain.py` it must be the stamp alone on the absence record alone. `make close-runs-preclose CANDIDATE=1` is the offline half. That the candidate's own run is green is the close's question to GitHub, as before.
+- **`closed`**, the last phase: `make close-runs-witness` on the closed head, which prints that head's run as `OWED`.
+
+None of the three asks a commit for its own run. The head they are run on is left out of what they read, and its run is read from GitHub by the close or owed to the next one.
+
 ## Commands
 
 ```
 make check-close-runs                # offline, pure: the executions are accepted, every refused order is refused, this page is current
 make close-runs-witness              # offline, writes nothing: every close of this history; exit 1 on a finding
 make close-runs-witness SETTLED=1    # also exit 1 while a closed head's run is in no record
+make close-runs-preclose             # offline, writes nothing: may this head go on to the absence record; exit 1 with the reasons
+make close-runs-preclose CANDIDATE=1 # the same asked of a candidate, with its shape
 make close-runs-page                 # rewrite this page
 ```
 
@@ -96,6 +119,9 @@ make close-runs-page                 # rewrite this page
 - The model has no clock. *run-ends* is placed by hand in each execution; the walk says what follows from where it is placed, not when GitHub finishes.
 - A narrow fix is a path no record of `make validate` reads. `close_chain` reads paths, not bytes, so a repair under `tests/` is a wide fix to it even when the count of tests does not move.
 - The witness sees a pushed head only through a run some committed record lists. A head pushed and never listed, and a run GitHub stopped listing, are not in it.
+- `close-runs-preclose` reads committed records, so it is as late as the last reading committed: a head pushed after that reading has a run it does not see. The close's own reading is the one that sees it.
+- A head GitHub ran nothing on has no run to list. The close accepts its own reading that says so and writes it; the witness goes on printing that head as `OWED`.
+- That `close-runs-preclose` was run is not visible in a history. The model refuses the order without it; the witness holds what the phase would have refused.
 - Dates are the committer's and GitHub's, as recorded. The date rule catches a record written before its run existed, not a forged date.
 - A close before `scripts/close_chain.py` existed is printed and not held to the shape of the candidate or to the ledger.
 - The cause of a red run is not stated. What a head was in the order is its place in history, not why its run failed.

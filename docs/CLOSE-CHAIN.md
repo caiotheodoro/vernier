@@ -43,13 +43,14 @@ places where a step silently undoes an earlier one:
 | 8 | `hf-plan-continuity` | `make hf-plan-continuity` | `hf-plan-continuity` | `hf-plan` | offline; after the commit that holds the plan |
 | 9 | `ci-runs-record` | `make ci-runs-all BRANCH=<this branch> ALSO=<every earlier branch with a red head> && make ci-runs-status` | - | - | network, read-only; after the run of every pushed head has finished, so no run it lists can still end red |
 | 10 | `ci-red-ledger` | `make ci-red-history` | `ci-red-ledger` | - | offline; `make check-ci-red-history STRICT=1` passes after it |
-| 11 | `privacy-absence` | `make privacy-record-absence` | `privacy-absence` | `space-stats`, `removal-patch`, `post-delete-rehearsal`, `runbook-rehearsal`, `hf-plan`, `availability`, `hf-plan-continuity`, `ci-red-ledger` | committed alone; `make check-privacy-receipt FRESH=1` passes here and only here |
-| 12 | `paper-stamp` | `make paper-tables` | `paper-stamp` | - | committed alone |
-| 13 | `push-2` | `git push` | - | `space-stats`, `removal-patch`, `post-delete-rehearsal`, `runbook-rehearsal`, `hf-plan`, `availability`, `privacy-absence` | the head whose hosted run must end green in every job |
-| 14 | `ci-record-close` | `make ci-record-close BRANCH=<this branch> WAIT=<minutes>` | `ci-run-record` | - | HEAD pushed, no commit since; refuses unless the pushed head's run is green; first of its two commits |
-| 15 | `ci-record-close-stamp` | (the same command, its second commit) | `paper-stamp` | - |  |
-| 16 | `push-3` | `git push` | - | every record | the closed head |
-| 17 | `closed` | `make check-ci-record-close && make check-privacy-receipt CLOSE=1 && make check-ci-red-history STRICT=1 && make check-paper-stamp && make waiver-chain-status` | - | every record | offline, writes nothing; all five exit 0 on the closed head |
+| 11 | `close-runs-settled` | `make close-runs-preclose` | - | `ci-red-ledger` | offline, writes nothing; refuses while a closed head's run is in no committed record, a listed run of a head pushed since the last close is unfinished, or a red one is not in the ledger (`docs/CLOSE-RUNS.md`) |
+| 12 | `privacy-absence` | `make privacy-record-absence` | `privacy-absence` | `space-stats`, `removal-patch`, `post-delete-rehearsal`, `runbook-rehearsal`, `hf-plan`, `availability`, `hf-plan-continuity`, `ci-red-ledger` | committed alone; `make check-privacy-receipt FRESH=1` passes here and only here |
+| 13 | `paper-stamp` | `make paper-tables` | `paper-stamp` | - | committed alone |
+| 14 | `push-2` | `git push` | - | `space-stats`, `removal-patch`, `post-delete-rehearsal`, `runbook-rehearsal`, `hf-plan`, `availability`, `privacy-absence` | the head whose hosted run must end green in every job |
+| 15 | `ci-record-close` | `make ci-record-close BRANCH=<this branch> WAIT=<minutes>` | `ci-run-record` | - | HEAD pushed, no commit since; refuses unless the pushed head's run is green; first of its two commits |
+| 16 | `ci-record-close-stamp` | (the same command, its second commit) | `paper-stamp` | - |  |
+| 17 | `push-3` | `git push` | - | every record | the closed head |
+| 18 | `closed` | `make check-ci-record-close && make check-privacy-receipt CLOSE=1 && make check-ci-red-history STRICT=1 && make check-paper-stamp && make waiver-chain-status && make close-runs-witness` | - | every record | offline, writes nothing; all six exit 0 on the closed head (the last prints its run as owed: no commit records its own run) |
 
 Three pushes: the head the snapshots are taken on (red on GitHub by construction: the snapshots are stale on it), the candidate, and the closed head. A hosted run of the candidate that ends red sends the order back to `content` for the fix, and to `ci-runs-record` and `ci-red-ledger` for that run, before a new absence record: the ledger cannot be touched after it.
 
@@ -81,6 +82,8 @@ Each is walked by `violations` and must be refused with the lines shown; `check`
   - `privacy-absence` needs `ci-red-ledger`, which no earlier phase has taken
 - **`ledger-never-retaken-after-a-new-red-run`**: the run record is retaken (not by the close) after the ledger and the ledger is left.
   - `privacy-absence` needs `ci-red-ledger`, which `ci-runs-again` made stale by writing docs/CI-RUNS.json
+- **`runs-held-before-the-ledger`**: `make close-runs-preclose` run on the run record, before the ledger holds what the record lists.
+  - `close-runs-settled` needs `ci-red-ledger`, which no earlier phase has taken
 - **`entry-after-the-rehearsal`**: a decision entry appended after the post-delete rehearsal (what D194's commit did to the tenth wave's record).
   - `privacy-absence` needs `post-delete-rehearsal`, which `late-entry` made stale by writing docs/DECISIONS.md
   - `snapshots` needs `space-stats`, which `late-entry` made stale by writing docs/DECISIONS.md

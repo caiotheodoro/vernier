@@ -654,7 +654,7 @@ close-chain-impact:  ## Offline, writes nothing: which records the commits since
 close-chain-page:  ## Offline: rewrite docs/CLOSE-CHAIN.md from the tables.
 	python3 scripts/close_chain.py render --write
 
-.PHONY: check-close-runs close-runs-witness close-runs-page
+.PHONY: check-close-runs close-runs-witness close-runs-page close-runs-preclose
 # The hosted runs of a close as events in its order (docs/CLOSE-RUNS.md, scripts/close_runs.py). None is a
 # prerequisite of validate: tests/test_close_runs.py holds the model, the page and the refused orders inside `make test`.
 check-close-runs:  ## Offline, pure, writes nothing: the close order with its hosted runs (a push starts one, it ends later) is accepted with no, one and two red candidates, every order that has a commit hold its own run or closes on an unledgered or unfinished run is refused for its reason, and docs/CLOSE-RUNS.md is the rendering.
@@ -662,6 +662,9 @@ check-close-runs:  ## Offline, pure, writes nothing: the close order with its ho
 
 close-runs-witness:  ## Offline, writes nothing, under a minute: every close in this history by its shape, the pushed heads before each candidate with how their runs ended and what each head was in the order, and whether a committed record lists the closed head's run (SETTLED) or none can yet (OWED). Exit 1 on a close or a whole listing made after a closed head whose run is in no record. SETTLED=1 also fails while a run is owed: for the ledger phase of the next close, not for a closed head. ALL=1 lists the heads of merged branches.
 	python3 scripts/close_runs.py witness $(if $(SETTLED),--settled) $(if $(ALL),--all)
+
+close-runs-preclose:  ## Offline, writes nothing, under a minute: the phase `close-runs-settled` of docs/CLOSE-CHAIN.md, run after `make ci-red-history` and before `make privacy-record-absence`. Exit 1 on any finding of the witness, while a head an earlier close left has no finished run in a committed record, while a run a record lists on a commit since the last close is unfinished, or when a red one is not in the ledger at HEAD. CANDIDATE=1 asks it of a candidate (also: the stamp alone on the absence record alone); `make ci-record-close` asks that itself, with its reading of GitHub. Never asks HEAD for its own run.
+	python3 scripts/close_runs.py preclose $(if $(CANDIDATE),--candidate)
 
 close-runs-page:  ## Offline: rewrite docs/CLOSE-RUNS.md from the tables.
 	python3 scripts/close_runs.py render --write

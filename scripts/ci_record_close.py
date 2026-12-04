@@ -75,6 +75,14 @@ the push), and `--close` refuses, with nothing written, when its retake lists a 
 ledger lacks (D198). `--allow-ledger-behind` goes on and says the ledger is behind; `make
 check-ci-red-history STRICT=1` then fails at the closed head until a later head carries them.
 
+The order of the runs. `scripts/close_runs.py` (D203) holds which commit of a close can hold
+which hosted run, and `--close` asks it of the candidate with the retake in memory
+(`close_runs_reasons`), with nothing written when it refuses: a head an earlier close left,
+found by the shape of that close in history and not from the record being replaced, has a
+finished run in a committed record or in the retake; no run listed on a commit since the last
+close is unfinished; a red one a committed record lists is in this head's ledger; and a
+candidate that carries `scripts/close_chain.py` is the stamp alone on the absence record alone.
+
 What this does not hold. The commits the close makes have runs of their own that the record
 cannot show; `--check` shows only that their trees differ from a passed tree in the record
 itself. The next close records how the last of them ended; until then nothing does. Whether GitHub still has the run needs the network. A run that concluded `success`
@@ -545,6 +553,31 @@ def red_ledger_reasons(repo: Path, taken: dict[str, Any], *, allow: bool = False
     ]
 
 
+def close_runs_reasons(repo: Path, taken: dict[str, Any] | None, *, allow_unlisted: bool = False, say: Callable[[str], None] = print) -> list[str]:
+    """Why the order of a close's runs (`scripts/close_runs.py`, D203) does not let this head be
+    closed. `previous_close` above reads the head the close before left from the record being
+    replaced, and the order retakes that record before the close, so it can name a red head of
+    this close and say nothing of the one before (D203). This asks history instead: every close
+    is found by its shape, and each head one left must have a finished run in a committed record
+    or in `taken`; no run listed on a commit since the last close may be unfinished; a red one
+    must be in the ledger; a candidate under the order is the stamp alone on the absence record
+    alone. `allow_unlisted` lets a closed head no reading lists go by, and says so."""
+    import close_runs
+
+    seen = close_runs.preclose(repo, candidate=True, taken=taken)
+    if "error" in seen:
+        return [f"the order of the close's runs cannot be read: {seen['error']}"]
+    out = []
+    for left in seen["no_run_on_github"]:
+        say(f"close runs: GitHub lists no run of {left[:12]}, a head an earlier close left; `make close-runs-witness` goes on printing it as OWED")
+    for reason in seen["reasons"]:
+        if allow_unlisted and "this reading of the listing lists none" in reason:
+            say(f"close runs: {reason}; going on as asked. `make close-runs-witness` fails on the closed head until a record lists it, and after that still says this close was made without it")
+        else:
+            out.append(f"close runs: {reason} (`make close-runs-preclose CANDIDATE=1`, docs/CLOSE-RUNS.md)")
+    return out
+
+
 # --- the network ----------------------------------------------------------------------------
 
 
@@ -707,6 +740,7 @@ def close(
     left = previous_close(repo, head_sha, previous, taken)
     judged += previous_close_reasons(left, allow_unlisted=allow_unlisted_previous_close)
     judged += red_ledger_reasons(repo, taken, allow=allow_ledger_behind, say=say)
+    judged += close_runs_reasons(repo, taken, allow_unlisted=allow_unlisted_previous_close, say=say)
     if judged:
         raise Refusal(judged)
     taken = {**taken, PREVIOUS_CLOSE: left}

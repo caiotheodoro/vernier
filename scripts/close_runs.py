@@ -39,6 +39,7 @@ read, after a closed head and no record lists that head's run.
 
     python3 scripts/close_runs.py check                 # pure: the model, the controls, the page
     python3 scripts/close_runs.py witness [--settled]   # offline: this history; --settled fails while a run is owed
+    python3 scripts/close_runs.py preclose [--candidate]   # offline: may HEAD go on to the absence record, or be closed
     python3 scripts/close_runs.py render [--write|--check]   # docs/CLOSE-RUNS.md
 
 What this is not. It reads no network and observes nothing: `OWED` is what a commit can say
@@ -114,6 +115,20 @@ def is_the_close(phase: cc.Phase) -> bool:
     return "ci-run-record" in phase.retakes
 
 
+def _base(phase: cc.Phase) -> str:
+    """The phase's key without the count of a second visit (`privacy-absence/2`)."""
+    return phase.key.split("/", 1)[0]
+
+
+def holds_the_runs(phase: cc.Phase) -> bool:
+    """`make close-runs-preclose`: the runs of the close so far held to this order, offline."""
+    return _base(phase) == cc.RUNS_SETTLED.key
+
+
+def takes_the_absence_record(phase: cc.Phase) -> bool:
+    return _base(phase) == cc.ABSENCE_PHASE.key
+
+
 @dataclass
 class Walk:
     violations: list[str] = field(default_factory=list)
@@ -133,6 +148,7 @@ def walk(order: Sequence[Event], *, previous: str | None = SUCCESS) -> Walk:
     read: set[str] = set()  # runs the last reading of the listing saw finished
     ledger: set[str] = set()  # red runs the ledger holds
     ledger_at_push: dict[str, frozenset[str]] = {}
+    held = False  # the runs were held to the order, and nothing has moved them since
     if previous is not None:
         pushed.append(PREVIOUS)
         ended[PREVIOUS] = previous
@@ -170,6 +186,28 @@ def walk(order: Sequence[Event], *, previous: str | None = SUCCESS) -> Walk:
             recorded |= read
         if writes_the_ledger(phase):
             ledger |= {push for push in read if ended[push] != SUCCESS}
+        if reads_the_listing(phase) or writes_the_ledger(phase) or phase.push:
+            held = False
+        if holds_the_runs(phase):
+            for push in pushed:
+                where = PREVIOUS if push == PREVIOUS else f"`{push}`"
+                if push not in ended:
+                    out.violations.append(
+                        f"`{phase.key}`: the run of {where} has not ended"
+                    )
+                elif push not in recorded:
+                    out.violations.append(
+                        f"`{phase.key}`: the run of {where} is in no record"
+                    )
+                elif ended[push] != SUCCESS and push not in ledger:
+                    out.violations.append(
+                        f"`{phase.key}`: the red run of {where} is not in the ledger"
+                    )
+            held = True
+        if takes_the_absence_record(phase) and not held:
+            out.violations.append(
+                f"`{phase.key}` is taken and `{cc.RUNS_SETTLED.key}` has not held the runs since a head was pushed, the listing was read or the ledger was written"
+            )
         if is_the_close(phase):
             candidate = next((p for p in reversed(pushed) if p != PREVIOUS), None)
             if candidate is None:
@@ -290,6 +328,7 @@ def executed(red_candidates: int = 0, *, wide_fix: bool = False) -> tuple[Event,
                 for key in (
                     "ci-runs-record",
                     "ci-red-ledger",
+                    "close-runs-settled",
                     "privacy-absence",
                     "paper-stamp",
                     "push-2",
@@ -478,6 +517,7 @@ CONTROLS: tuple[Control, ...] = (
             _replaced(_GREEN, _P1_ENDS, RunEnds("push-1", SUCCESS)), "ci-runs-record"
         ),
         (
+            f"`close-runs-settled`: the run of {PREVIOUS} is in no record",
             f"`ci-record-close` closes while the run of {PREVIOUS} is in no record",
             f"the run of {PREVIOUS} is in no record at the end",
         ),
@@ -490,6 +530,42 @@ CONTROLS: tuple[Control, ...] = (
             f"the candidate `push-2` does not carry the red run of `{PREVIOUS}` in its ledger",
         ),
         previous=FAILURE,
+    ),  # fmt: skip
+    Control(
+        "the-absence-record-taken-with-the-runs-not-held",
+        "`make close-runs-preclose` is left out: the absence record, after which no commit may touch the ledger, is taken on runs no program held to the order",
+        _without(_GREEN, "close-runs-settled"),
+        (
+            "`privacy-absence` is taken and `close-runs-settled` has not held the runs",
+        ),
+    ),  # fmt: skip
+    Control(
+        "the-runs-held-before-the-ledger-is-written",
+        "`make close-runs-preclose` run on the run record alone, before the ledger holds the first push's red run",
+        _replaced(
+            _without(_GREEN, "close-runs-settled"),
+            "ci-red-ledger",
+            cc.RUNS_SETTLED,
+            cc.LEDGER_PHASE,
+        ),
+        (
+            "`close-runs-settled`: the red run of `push-1` is not in the ledger",
+            "`privacy-absence` is taken and `close-runs-settled` has not held the runs",
+        ),
+    ),  # fmt: skip
+    Control(
+        "the-runs-held-while-the-first-run-is-going",
+        "`make close-runs-preclose` while the run of the snapshot head has not ended, the listing never read",
+        _without(_GREEN, _P1_ENDS, "ci-runs-record"),
+        ("`close-runs-settled`: the run of `push-1` has not ended",),
+    ),  # fmt: skip
+    Control(
+        "red-candidate-repaired-and-the-runs-not-held-again",
+        "a red candidate is repaired, its run read and ledgered, and the new absence record taken without `make close-runs-preclose`",
+        _without(_RED, "close-runs-settled/2"),
+        (
+            "`privacy-absence/2` is taken and `close-runs-settled` has not held the runs",
+        ),
     ),  # fmt: skip
 )
 
@@ -764,14 +840,18 @@ def _role(
     return "other pushed head"
 
 
-def witness(root: Path, tip: str = "HEAD") -> dict[str, Any]:
-    """Offline; writes nothing. Each close of `tip`'s history held to the order of its runs."""
+def witness(
+    root: Path, tip: str = "HEAD", *, runs: dict[str, list[dict[str, Any]]] | None = None
+) -> dict[str, Any]:
+    """Offline; writes nothing. Each close of `tip`'s history held to the order of its runs.
+    `runs` is `known_runs(root, tip)` when the caller has it already."""
     head = _git(root, "rev-parse", tip)
     if head is None or _git(root, "rev-parse", "--is-shallow-repository") != "false":
         return {
             "error": "history cannot be read here (no commit, or a shallow clone): nothing is said"
         }
-    runs = known_runs(root, head)
+    if runs is None:
+        runs = known_runs(root, head)
     ledger_now = _json_at(root, head, cc.LEDGER[0]) or {}
     found = closes(root, head)
     violations: list[str] = []
@@ -986,6 +1066,167 @@ def print_witness(root: Path, *, settled: bool = False, every: bool = False) -> 
     return 0
 
 
+# --- before a close: the same rules asked of a head that is not closed yet ------------------------
+
+
+def preclose(
+    root: Path,
+    tip: str = "HEAD",
+    *,
+    candidate: bool = False,
+    taken: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Offline; writes nothing. Why `tip` cannot go on to the next step of a close, by the
+    rules `walk` holds, read from git objects and the committed run records and ledgers.
+
+    Without `candidate` it is the phase `close-runs-settled`, asked before the absence record:
+    the history has no finding; every head an earlier close left has a finished run in a
+    committed record; no run a record lists on a commit since the last close is unfinished in
+    every record that lists it; every such run that did not conclude success is in `tip`'s
+    ledger. With `candidate` it is asked by `make ci-record-close` of the head it is about to
+    close: the same, and where `tip` carries `scripts/close_chain.py`, that `tip` is the stamp
+    alone on the absence record alone. `taken` is the close's reading of GitHub's listing, in
+    memory: a finished run it lists of a head an earlier close left settles that head (the
+    close's first commit will hold it), and a run it lists as unfinished on a commit since the
+    last close is a reason. `tip` is never asked for its own run: no commit records it, and
+    the close reads it from GitHub."""
+    head = _git(root, "rev-parse", tip)
+    if head is None or _git(root, "rev-parse", "--is-shallow-repository") != "false":
+        return {
+            "error": "history cannot be read here (no commit, or a shallow clone): nothing is said"
+        }
+    runs = known_runs(root, head)
+    seen = witness(root, head, runs=runs)
+    reasons: list[str] = list(seen["violations"])
+    read = runs_in_snapshot(taken) if taken else []
+    settled_by_the_reading: list[str] = []
+    no_run: list[str] = []
+    for left in seen["owed"]:
+        if left == head:
+            continue  # `tip` is itself a closed head: its run is owed by construction
+        listed = [r for r in read if r["head_sha"] == left]
+        if listed and all(_finished(r["state"]) for r in listed):
+            settled_by_the_reading.append(left)
+        elif listed:
+            reasons.append(
+                f"run {listed[0]['id']} of {left[:12]}, a head an earlier close left, has not finished in this reading"
+            )
+        elif _no_run_on_github(taken, left):
+            no_run.append(left)  # the close writes that under `previous_close`
+        else:
+            reasons.append(
+                f"no committed record lists a finished run of {left[:12]}, a head an earlier close left"
+                + (
+                    ", and this reading of the listing lists none: name its branch in ALSO or raise RUNS"
+                    if taken is not None
+                    else ": `make ci-runs-all` with its branch (or `make ci-red-history-observe`) after its run has ended, and commit what it writes"
+                )
+            )
+    before = seen["closes"][-1]["left_head"] if seen["closes"] else None
+    span = set(
+        (
+            _git(root, "rev-list", *([f"{before}..{head}"] if before else [head])) or ""
+        ).split()
+    ) - {head}
+    ledger = _json_at(root, head, cc.LEDGER[0])
+    carried = (
+        None
+        if ledger is None
+        else {int(r["run_id"]) for r in ledger.get("red_runs") or []}
+    )
+    finished_in_the_reading = {
+        int(r["id"]) for r in read if _finished(r["state"])
+    }
+    pushed = []
+    for sha in sorted(span & set(runs), key=lambda s: (_date(root, s), s)):
+        for run in runs[sha]:
+            pushed.append(
+                {"head_sha": sha, "run_id": run["id"], "state": run["state"]}
+            )
+            if not run["held_by"]:
+                if run["id"] not in finished_in_the_reading:
+                    reasons.append(
+                        f"run {run['id']} of {sha[:12]} is unfinished in every committed record that lists it: it can still end red; retake the record after it ends"
+                    )
+            elif (
+                run["state"] != SUCCESS
+                and carried is not None
+                and run["id"] not in carried
+            ):
+                reasons.append(
+                    f"red run {run['id']} of {sha[:12]} is not in the ledger at {head[:12]}: `make ci-red-history`, before the absence record"
+                )
+    for run in read:
+        if run["head_sha"] in span and not _finished(run["state"]):
+            reasons.append(
+                f"run {run['id']} of {str(run['head_sha'])[:12]} has not finished in this reading: it can still end red"
+            )
+    under_the_order = (
+        _git(root, "cat-file", "-e", f"{head}:scripts/close_chain.py") is not None
+    )
+    if candidate and under_the_order and before != head:
+        parent = _git(root, "rev-parse", "--verify", "-q", f"{head}^") or ""
+        if _names(root, head) != [cc.STAMP]:
+            reasons.append(
+                f"the candidate {head[:12]} is not a commit of the stamp alone"
+            )
+        elif not parent or _names(root, parent) != [cc.ABSENCE]:
+            reasons.append(
+                f"the commit before the candidate {head[:12]} is not the absence record alone"
+            )
+    return {
+        "head": head,
+        "candidate": candidate,
+        "previous_closed_head": before,
+        "owed": [o for o in seen["owed"] if o != head],
+        "settled_by_the_reading": settled_by_the_reading,
+        "no_run_on_github": no_run,
+        "pushed_heads": pushed,
+        "reasons": list(dict.fromkeys(reasons)),
+    }
+
+
+def _no_run_on_github(taken: dict[str, Any] | None, sha: str) -> bool:
+    """The reading names a remote head at `sha` whose runs were read, and there were none."""
+    heads = [
+        h
+        for h in ((taken or {}).get("remote_heads") or {}).get("heads") or []
+        if h.get("head_sha") == sha
+    ]
+    return bool(heads) and all(
+        h.get("runs_http_status") == 200 and h.get("runs_for_head") == []
+        for h in heads
+    )
+
+
+def print_preclose(root: Path, *, candidate: bool = False) -> int:
+    seen = preclose(root, candidate=candidate)
+    if "error" in seen:
+        print(f"close-runs: {seen['error']}")
+        return 2
+    red = [p for p in seen["pushed_heads"] if _finished(p["state"]) and p["state"] != SUCCESS]
+    for line in seen["reasons"]:
+        print(f"close-runs: {line}", file=sys.stderr)
+    what = "the candidate" if candidate else "the head before the absence record"
+    since = (
+        f"since the closed head {seen['previous_closed_head'][:12]}"
+        if seen["previous_closed_head"]
+        else "in this history (no close before)"
+    )
+    if seen["reasons"]:
+        print(
+            f"close-runs: REFUSING {seen['head'][:12]} as {what}: {len(seen['reasons'])} reason(s).",
+            file=sys.stderr,
+        )
+        return 1
+    print(
+        f"close-runs: {seen['head'][:12]} may go on as {what}: {len(seen['pushed_heads'])} run(s) in committed records on commits {since}, "
+        f"{len(red)} not success and each in the ledger, none unfinished; no earlier closed head is owed a reading. "
+        "The run of this head is not asked: no commit records its own run."
+    )
+    return 0
+
+
 # --- the page -------------------------------------------------------------------------------------
 
 
@@ -1040,6 +1281,8 @@ def render() -> str:
         "- `ci-record-close` is refused unless the candidate's run has ended and concluded success, every other red run was in the ledger when the candidate was pushed, "
         f"and the run of {PREVIOUS} is in a record.",
         "- After the last phase every run but the last push's is in a record, and the last push's is not.",
+        "- `close-runs-settled` (`make close-runs-preclose`) is refused while a pushed head's run has not ended, is in no record, or ended red and is not in the ledger. "
+        "The absence record is refused unless that phase has run since the last push, reading of the listing and ledger write: after the absence record no commit may touch the ledger.",
         "",
         "## Orders that are refused",
         "",
@@ -1073,12 +1316,29 @@ def render() -> str:
         "",
         "`make close-runs-witness SETTLED=1` also exits 1 while any closed head is owed. It is the check to run after the ledger phase of the next close, not on a closed head: on a closed head it fails by construction.",
         "",
+        "## Where the order asks it",
+        "",
+        "Three places, each a program's refusal and none a prerequisite of `make validate` (a first pushed head could not pass them; `tests/test_close_runs.py` holds the wiring inside `make test`):",
+        "",
+        f"- **`{cc.RUNS_SETTLED.key}`**, a phase of `docs/CLOSE-CHAIN.md` between the ledger and the absence record: `{cc.RUNS_SETTLED.command}`. "
+        "It exits 1 on any finding above; while a head an earlier close left has no finished run in a committed record; while a run some record lists on a commit since the last close is unfinished in every record that lists it; "
+        "and when such a run did not conclude success and is not in the ledger at HEAD.",
+        "- **`make ci-record-close`** asks the same of the candidate with its own reading of the listing, before it writes anything "
+        "(`ci_record_close.close_runs_reasons`): a finished run that reading lists of a head an earlier close left settles it, since the close's first commit will hold it; "
+        "a run it lists as unfinished on a commit since the last close refuses; and where the candidate carries `scripts/close_chain.py` it must be the stamp alone on the absence record alone. "
+        "`make close-runs-preclose CANDIDATE=1` is the offline half. That the candidate's own run is green is the close's question to GitHub, as before.",
+        "- **`closed`**, the last phase: `make close-runs-witness` on the closed head, which prints that head's run as `OWED`.",
+        "",
+        "None of the three asks a commit for its own run. The head they are run on is left out of what they read, and its run is read from GitHub by the close or owed to the next one.",
+        "",
         "## Commands",
         "",
         "```",
         "make check-close-runs                # offline, pure: the executions are accepted, every refused order is refused, this page is current",
         "make close-runs-witness              # offline, writes nothing: every close of this history; exit 1 on a finding",
         "make close-runs-witness SETTLED=1    # also exit 1 while a closed head's run is in no record",
+        "make close-runs-preclose             # offline, writes nothing: may this head go on to the absence record; exit 1 with the reasons",
+        "make close-runs-preclose CANDIDATE=1 # the same asked of a candidate, with its shape",
         "make close-runs-page                 # rewrite this page",
         "```",
         "",
@@ -1087,6 +1347,9 @@ def render() -> str:
         "- The model has no clock. *run-ends* is placed by hand in each execution; the walk says what follows from where it is placed, not when GitHub finishes.",
         "- A narrow fix is a path no record of `make validate` reads. `close_chain` reads paths, not bytes, so a repair under `tests/` is a wide fix to it even when the count of tests does not move.",
         "- The witness sees a pushed head only through a run some committed record lists. A head pushed and never listed, and a run GitHub stopped listing, are not in it.",
+        "- `close-runs-preclose` reads committed records, so it is as late as the last reading committed: a head pushed after that reading has a run it does not see. The close's own reading is the one that sees it.",
+        "- A head GitHub ran nothing on has no run to list. The close accepts its own reading that says so and writes it; the witness goes on printing that head as `OWED`.",
+        "- That `close-runs-preclose` was run is not visible in a history. The model refuses the order without it; the witness holds what the phase would have refused.",
         "- Dates are the committer's and GitHub's, as recorded. The date rule catches a record written before its run existed, not a forged date.",
         "- A close before `scripts/close_chain.py` existed is printed and not held to the shape of the candidate or to the ledger.",
         "- The cause of a red run is not stated. What a head was in the order is its place in history, not why its run failed.",
@@ -1112,6 +1375,14 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="list the runs on heads of merged branches too",
     )
+    pre = sub.add_parser(
+        "preclose", help="offline: may this head go on to the absence record"
+    )
+    pre.add_argument(
+        "--candidate",
+        action="store_true",
+        help="ask it of a candidate: also its shape",
+    )
     r = sub.add_parser("render", help=f"print {DOC}")
     r.add_argument("--write", action="store_true")
     r.add_argument("--check", action="store_true")
@@ -1121,6 +1392,8 @@ def main(argv: list[str] | None = None) -> int:
     page = root / DOC
     if args.mode == "witness":
         return print_witness(root, settled=args.settled, every=args.all)
+    if args.mode == "preclose":
+        return print_preclose(root, candidate=args.candidate)
     if args.mode == "render":
         if args.write:
             page.write_text(render())
