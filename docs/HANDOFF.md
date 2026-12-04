@@ -407,7 +407,7 @@ None of this describes the tree it sits in; `docs/archive/README.md` has the obj
   Each disposition is also applied with git in a clone that has this history
   (`make ci-held-owner-packet-rehearse`, record `history-rehearsal.json` beside the receipt): after
   `release` or `withdraw`, `scripts/dinov2_owner_decision.py` ends on an uncaught error and the
-  packet's own gate refuses until its files are removed (D211). Wave 13's reports and red runs are
+  packet's own gate refuses until its files are removed (D218). Wave 13's reports and red runs are
   in `docs/archive/`; what they cite and the archive lacks is declared there.
 - **What that entry can be chosen from is computed, and nothing is chosen (D173).**
   `docs/DINOV2-OWNER-DECISION.md` (record: the `.json` beside it; `make dinov2-owner-decision`)
