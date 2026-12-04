@@ -267,6 +267,15 @@ def _rehearsal_record(root: Path, appended: str = "D003") -> dict[str, Any]:
         "steps": [
             {"step": "s", "expect": "e", "observed": 1, "ok": True},
             {"step": hwf.DECISIONS_STEP, "expect": "one entry appended, numbered next", "observed": {"appended": [appended]}, "ok": True},
+            # D211: a record that ran `make validate` carries the baseline its validate step was read by.
+            {"step": hwf.BASELINE_STEP, "expect": "e", "observed": {"exit": 0, "pytest": ["1 passed"], "test_files_failed": [], "changed": []}, "ok": True},
+            {
+                "step": hwf.VALIDATE_STEP, "expect": "e", "ok": True,
+                "observed": {
+                    "targets_failed": sorted((*hwf.SNAPSHOT_GATES, "test")), "test_files_failed": list(hwf.REQUIRED_SNAPSHOT_TESTS), "also_changed": [],
+                    "baseline_test_files_failed": [], "expected_test_files": list(hwf.REQUIRED_SNAPSHOT_TESTS),
+                },
+            },
         ],
         "removal_inputs_sha256": hwf.removal_inputs_digest(root),
     }  # fmt: skip

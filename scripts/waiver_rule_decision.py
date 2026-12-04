@@ -94,6 +94,9 @@ CAUSE_GATE = "check-ci-runs-status"
 
 EQUALITY, FLOOR = "equality", "floor-and-counterfactual"
 RULES = (EQUALITY, FLOOR)
+# D211: D149's equality with one name made conditional on a baseline observed before the removal.
+# This package was written before it and compares the two rules above; it reads no run by this one.
+BASELINE = "equality-with-baseline"
 HOLDS, REFUSES, UNDECIDABLE = "holds", "does not hold", "not decidable"
 YES, NO, NOT_OBSERVED = "yes", "no", "not observed"
 OBSERVED, CONSTRUCTED = "observed", "constructed"
@@ -597,7 +600,9 @@ def outcome_of(reading: dict[str, Any]) -> str:
 
 
 def checkout_rule() -> str:
-    return FLOOR if hasattr(hwf, "validate_verdict") else EQUALITY
+    if hasattr(hwf, "validate_verdict"):
+        return FLOOR
+    return BASELINE if hasattr(hwf, "CONDITIONAL_SNAPSHOT_TESTS") else EQUALITY
 
 
 def build(root: Path) -> dict[str, Any]:
@@ -678,6 +683,14 @@ def render(record: dict[str, Any]) -> str:  # noqa: C901, PLR0915 - one linear d
         "Which one the rehearsal uses is the owner's decision. This page puts every run on file under both rules, says why the one "
         "full run of the second rule did not hold, and gives the next rehearsal as steps.\n"
     )
+    if record["rule_in_this_checkout"] == BASELINE:
+        w(
+            "**Since this page was written the checkout's rule has changed** (`docs/DECISIONS.md` D211): it is D149's equality with "
+            "one name, `tests/test_hf_dry_run.py`, expected to fail if and only if it failed on the commit itself before the removal. "
+            "Wherever this page says the checkout carries *equality*, read that rule as D149 typed it; the readings below are of "
+            "D149's rule and of the unmerged one, and no run on this page was read by D211's. The full runs D211 rests on are "
+            "`docs/observations/waiver-rehearsal/w13-integration-run-*.json`.\n"
+        )
     w(f"Rule in this checkout: **{record['rule_in_this_checkout']}**. Named gates: {', '.join(f'`{g}`' for g in record['named']['gates'])}, and `test`. Named test files: {', '.join(f'`{t}`' for t in record['named']['test_files'])}.\n")
     w(f"> {record['numbering_note']}\n")
 
@@ -1095,7 +1108,7 @@ def main(argv: list[str] | None = None) -> int:  # noqa: C901, PLR0911, PLR0912
     rc = sub.add_parser("reproduce-cause")
     rc.add_argument("--scratch", type=Path, default=None)
     pf = sub.add_parser("preflight")
-    pf.add_argument("--rule", choices=RULES, required=True)
+    pf.add_argument("--rule", choices=(*RULES, BASELINE), required=True)
     pf.add_argument("--keep-log", type=Path, default=None)
     pf.add_argument("--baseline", type=Path, default=None)
     pf.add_argument("--skip-gates", action="store_true")

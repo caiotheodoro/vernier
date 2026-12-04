@@ -1,0 +1,189 @@
+{
+  "generated_by": "scripts/history_waiver_followup.py rehearse-removal",
+  "observed_at": "2026-12-04T02:26:27Z",
+  "head_commit": "25ca148972b3a3959683ffc413c368b86b555b73",
+  "worktree_clean": true,
+  "removal_inputs_sha256": "e56e120c75bc242a97eae2c1989c8c38264710bb3bd1beeef7d3587a338d30f4",
+  "python": "3.11.18",
+  "validate_requested": false,
+  "validate_narrowed_to": {
+    "targets": [
+      "check-hf-publish",
+      "check-release-metadata"
+    ],
+    "test_files": [
+      "tests/test_check_release_metadata.py",
+      "tests/test_hf_dry_run.py",
+      "tests/test_hf_publish.py",
+      "tests/test_snapshot_freshness.py"
+    ]
+  },
+  "scratch_remote_refs": 150,
+  "refs_deleted_on_the_scratch_remote": [
+    "hillclimb/w1/vernier-artifact-release"
+  ],
+  "steps": [
+    {
+      "step": "the conditional snapshot test files on the commit itself, before the removal",
+      "expect": "the run ends as a pytest run ends, fails in no file but those asked, and leaves the scratch clone unchanged; whether each fails is the observation D211's rule reads, and either answer is as expected",
+      "observed": {
+        "asked": [
+          "tests/test_hf_dry_run.py"
+        ],
+        "exit": 0,
+        "pytest": [
+          "23 passed, 1 skipped"
+        ],
+        "test_files_failed": [],
+        "log_sha256": "5d465cf2ee923aaf75d24a445d34ce3b382aa099bd13a1c433c862b2df8543af",
+        "changed": []
+      },
+      "ok": true
+    },
+    {
+      "step": "apply-removal while the branch exists",
+      "expect": "exit 1, REFUSING, no file changed",
+      "observed": {
+        "exit": 1,
+        "changed": []
+      },
+      "ok": true
+    },
+    {
+      "step": "branch deleted on the scratch remote, scratch clone fetched with --prune",
+      "expect": "no ref of the clone reaches a waived blob",
+      "observed": [],
+      "ok": true
+    },
+    {
+      "step": "apply-removal after the deletion",
+      "expect": "exit 0; exactly the seven files it names change",
+      "observed": {
+        "exit": 0,
+        "changed": [
+          "docs/DECISIONS.md",
+          "docs/HANDOFF.md",
+          "docs/HISTORY-WAIVER-CLEANUP.json",
+          "docs/HISTORY-WAIVER-CLEANUP.md",
+          "docs/PRIVACY-CI.md",
+          "docs/patches/history-waiver-removal.patch",
+          "scripts/secret_scan.py"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "step": "docs/DECISIONS.md",
+      "expect": "the text before is a prefix of the text after; one entry appended, numbered next",
+      "observed": {
+        "appended": [
+          "D212"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "step": "scripts/secret_scan.py and the cleanup report",
+      "expect": "the table is empty; the report gains post_delete and keeps the evidence taken before",
+      "observed": {
+        "table_empty": true,
+        "post_delete": true,
+        "evidence_kept": true
+      },
+      "ok": true
+    },
+    {
+      "step": "the three files the patch covers",
+      "expect": "byte-identical to what docs/patches/history-waiver-removal.patch produces",
+      "observed": true,
+      "ok": true
+    },
+    {
+      "step": "scripts/secret_scan.py --history",
+      "expect": "exit 0, no WAIVED line",
+      "observed": {
+        "exit": 0,
+        "waived_lines": 0
+      },
+      "ok": true
+    },
+    {
+      "step": "history_waiver_cleanup.py verify --check",
+      "expect": "exit 0: the report is the record of the removal",
+      "observed": {
+        "exit": 0
+      },
+      "ok": true
+    },
+    {
+      "step": "apply-removal a second time",
+      "expect": "exit 0, nothing written twice",
+      "observed": {
+        "exit": 0
+      },
+      "ok": true
+    },
+    {
+      "step": "make space-stats",
+      "expect": "exit 0",
+      "observed": {
+        "exit": 0,
+        "also_changed": [
+          "space/public/data/stats.json"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "step": "scripts/snapshot_freshness.py after make space-stats",
+      "expect": "exit 1, naming space/public/data/stats.json alone: the new decision entry changes the Space's statistics, which both dated snapshots hash (D125)",
+      "observed": {
+        "exit": 1,
+        "files_named": [
+          "space/public/data/stats.json"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "step": "commit in the scratch clone",
+      "expect": "the tree is clean afterwards",
+      "observed": {
+        "exit": 0
+      },
+      "ok": true
+    },
+    {
+      "step": "the two snapshot gates and the four snapshot test files on the committed tree the removal leaves",
+      "expect": "both gates fail; the three required files fail, and the fourth if and only if it failed before the removal (D211); no tracked file is written. Narrowed: no other gate and no other test file was run",
+      "observed": {
+        "gates_exit": 2,
+        "pytest_exit": 1,
+        "pytest": [
+          "4 failed, 104 passed, 2 skipped"
+        ],
+        "targets_failed": [
+          "check-hf-publish",
+          "check-release-metadata",
+          "test"
+        ],
+        "test_files_failed": [
+          "tests/test_check_release_metadata.py",
+          "tests/test_hf_publish.py",
+          "tests/test_snapshot_freshness.py"
+        ],
+        "also_changed": [],
+        "baseline_test_files_failed": [],
+        "expected_test_files": [
+          "tests/test_check_release_metadata.py",
+          "tests/test_hf_publish.py",
+          "tests/test_snapshot_freshness.py"
+        ],
+        "rule": "D211: the three required snapshot test files fail; a conditional one fails if and only if it failed before the removal"
+      },
+      "ok": true
+    }
+  ],
+  "all_ok": true,
+  "validate_ran": false
+}

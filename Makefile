@@ -493,8 +493,8 @@ waiver-rule-decision:  ## Offline: rewrite docs/WAIVER-RULE-DECISION.{json,md} f
 check-waiver-rule-decision:  ## Offline, writes nothing: the two files are what `make waiver-rule-decision` writes now and every link of the causal chain stands; ends with NOT DECIDED.
 	python3 scripts/waiver_rule_decision.py --check
 
-waiver-rehearsal-preflight:  ## Offline, writes nothing, about a minute: could a full rehearsal started on this commit be decided by anything but the removal? RULE=equality|floor-and-counterfactual LOG=<file outside the tree> [BASELINE=<file from `waiver_rule_decision.py baseline`>]. Ends in GO or NO-GO; never starts the rehearsal.
-	python3 scripts/waiver_rule_decision.py preflight --rule $(or $(RULE),equality) $(if $(LOG),--keep-log $(LOG),) $(if $(BASELINE),--baseline $(BASELINE),)
+waiver-rehearsal-preflight:  ## Offline, writes nothing, about a minute: could a full rehearsal started on this commit be decided by anything but the removal? RULE=equality-with-baseline|equality|floor-and-counterfactual LOG=<file outside the tree> [BASELINE=<file from `waiver_rule_decision.py baseline`>]. Ends in GO or NO-GO; never starts the rehearsal.
+	python3 scripts/waiver_rule_decision.py preflight --rule $(or $(RULE),equality-with-baseline) $(if $(LOG),--keep-log $(LOG),) $(if $(BASELINE),--baseline $(BASELINE),)
 
 waiver-rehearsal-plan:  ## Offline, writes nothing: the next full rehearsal that could decide the unmerged rule, as steps.
 	python3 scripts/waiver_rule_decision.py plan

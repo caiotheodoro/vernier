@@ -129,6 +129,17 @@ def ready(repo: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path: 
     rehearsal = hwf.rehearse_removal(repo, validate=False)
     assert rehearsal["all_ok"]
     rehearsal["validate_ran"] = True  # stands for the full run: this scratch repository has no gates to run
+    # D211: `check` reads a record that says validate ran by the rule, so the stand-in carries the two steps a full run writes.
+    rehearsal["steps"] += [
+        {"step": hwf.BASELINE_STEP, "expect": "e", "observed": {"exit": 0, "pytest": ["1 passed"], "test_files_failed": [], "changed": []}, "ok": True},
+        {
+            "step": hwf.VALIDATE_STEP, "expect": "e", "ok": True,
+            "observed": {
+                "targets_failed": sorted((*hwf.SNAPSHOT_GATES, "test")), "test_files_failed": list(hwf.REQUIRED_SNAPSHOT_TESTS), "also_changed": [],
+                "baseline_test_files_failed": [], "expected_test_files": list(hwf.REQUIRED_SNAPSHOT_TESTS),
+            },
+        },
+    ]  # fmt: skip
     record = {"schema": 1, "clone": hwf.clone_section(repo), "github": hwf.github_section(repo, "origin", _api(repo), authenticated=False), "removal_rehearsal": rehearsal}
     hwf.write(repo, record)
     _commit(repo, "the follow-up record")
