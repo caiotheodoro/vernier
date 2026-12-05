@@ -322,6 +322,37 @@ def test_the_limit_is_asked_of_the_api_and_recorded_only_when_it_is_not_the_defa
     assert "per_page=10" in asked[-1]
 
 
+def test_an_exact_commit_is_asked_by_sha_kept_out_of_the_branch_heads_and_rendered(monkeypatch: pytest.MonkeyPatch) -> None:
+    sha = "0" * 40
+    asked: list[str] = []
+
+    def fake(url: str) -> tuple[int, object]:
+        asked.append(url)
+        if "head_sha=" in url:
+            return 200, {"total_count": 1, "workflow_runs": [{
+                "id": 44, "html_url": "https://example.invalid/44", "event": "push", "head_sha": sha, "head_branch": "hillclimb/closed",
+                "status": "completed", "conclusion": "success", "created_at": "2000-01-01T00:00:00Z",
+            }]}
+        return 200, {"total_count": 0, "workflow_runs": []}
+
+    monkeypatch.setattr(observe_ci_runs, "_get_json", fake)
+    snapshot = observe_ci_runs.observe([], head_shas=[sha])
+    assert any(f"head_sha={sha}" in url for url in asked)
+    assert "remote_heads" not in snapshot
+    head = snapshot["named_heads"]["heads"][0]
+    assert head["head_sha"] == sha and head["runs_for_head"][0]["head_sha"] == sha
+    assert head["runs_for_head"][0]["created_at"] == "2000-01-01T00:00:00Z"
+    text = observe_ci_runs.render(snapshot)
+    assert "## Commits named exactly" in text and "`000000000000`" in text
+    assert "[44](https://example.invalid/44)" in text and "`hillclimb/closed`" in text
+    assert "Every branch of the remote" not in text
+
+
+def test_a_malformed_exact_commit_is_refused_before_the_network() -> None:
+    with pytest.raises(SystemExit):
+        observe_ci_runs.main(["--head-sha", "abc"])
+
+
 @pytest.mark.parametrize("runs", ["0", "101"])
 def test_a_limit_outside_one_page_of_the_api_is_refused(runs: str) -> None:
     with pytest.raises(SystemExit):

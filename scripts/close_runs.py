@@ -674,21 +674,22 @@ def runs_in_snapshot(snapshot: dict[str, Any]) -> list[dict[str, Any]]:
                     "created_at": run.get("created_at"),
                 }
             )
-    for head in (snapshot.get("remote_heads") or {}).get("heads") or []:
-        for run in head.get("runs_for_head") or []:
-            state = (
-                run.get("conclusion")
-                if run.get("status") == "completed"
-                else run.get("status")
-            )
-            out.append(
-                {
-                    "id": run.get("id"),
-                    "head_sha": head.get("head_sha"),
-                    "state": state,
-                    "created_at": None,
-                }
-            )
+    for source in ("remote_heads", "named_heads"):
+        for head in (snapshot.get(source) or {}).get("heads") or []:
+            for run in head.get("runs_for_head") or []:
+                state = (
+                    run.get("conclusion")
+                    if run.get("status") == "completed"
+                    else run.get("status")
+                )
+                out.append(
+                    {
+                        "id": run.get("id"),
+                        "head_sha": head.get("head_sha"),
+                        "state": state,
+                        "created_at": run.get("created_at"),
+                    }
+                )
     block = snapshot.get("previous_close") or {}
     for run in block.get("runs") or []:
         state = (
@@ -1066,6 +1067,79 @@ def print_witness(root: Path, *, settled: bool = False, every: bool = False) -> 
     return 0
 
 
+# --- settling the owed rows ----------------------------------------------------------------------
+
+
+def settlement_rows(root: Path, tip: str = "HEAD") -> dict[str, Any]:
+    """Offline; writes nothing. The closed heads whose runs are owed, derived from the shape of
+    the closes in history, and the exact-commit reads a later descendant retake needs. No run id is derived or
+    typed here: how a run ended is GitHub's answer to a later observation, never this plan's. When
+    `tip` is itself the closed head it is still printed: it cannot settle itself, and the plan is
+    for the descendant that can."""
+    head = _git(root, "rev-parse", tip)
+    if head is None or _git(root, "rev-parse", "--is-shallow-repository") != "false":
+        return {"error": "history cannot be read here (no commit, or a shallow clone): nothing is said"}
+    seen = witness(root, head)
+    rows = [
+        {
+            "left_head": close["left_head"],
+            "branch": close["branch"],
+            "candidate": close["candidate"],
+            "left_head_committed_at": close.get("left_head_committed_at"),
+        }
+        for close in seen.get("closes", [])
+        if close["owed"]
+    ]
+    shas = [row["left_head"] for row in rows]
+    branches = sorted({row["branch"] for row in rows})
+    return {
+        "head": head,
+        "rows": rows,
+        "head_sha_argument": " ".join(shas),
+        "also_argument": " ".join(branches),
+        "violations": seen.get("violations", []),
+    }
+
+
+def settlement_plan_text(root: Path, tip: str = "HEAD") -> str:
+    """The operator's next-retake plan, with placeholders where the next integration branch goes."""
+    plan = settlement_rows(root, tip)
+    if "error" in plan:
+        return f"close-runs: {plan['error']}"
+    if not plan["rows"]:
+        return (
+            "close-runs: no earlier closed head is owed a reading. No exact-commit settlement read is needed; "
+            "`make ci-record-close` still derives this again rather than trusting this output."
+        )
+    lines = [
+        f"close-runs: {len(plan['rows'])} closed head(s) are owed a reading. They are commits, not branches; read them by exact SHA.",
+        "",
+        "| Owed closed head | Closed on branch | Candidate of that close | Committed |",
+        "|---|---|---|---|",
+        *(
+            f"| `{row['left_head']}` | `{row['branch']}` | `{str(row['candidate'])[:12]}` | {row.get('left_head_committed_at') or 'unknown'} |"
+            for row in plan["rows"]
+        ),
+        "",
+        "The next honest retake is a descendant observation, not an edit of the closed head and not a typed run id:",
+        "",
+        "1. after every pushed head's run has finished, retake the listing with the owed commits named exactly:",
+        f"   `make ci-runs-all BRANCH=<next integration branch> ALSO=\"{plan['also_argument']}\" HEAD_SHA=\"{plan['head_sha_argument']}\" RUNS=10`",
+        "   then `make ci-runs-status` and commit the record and handoff as the close order says;",
+        "2. run `make ci-red-history` and `make close-runs-preclose`: the exact-commit rows, not memory, are what may settle the OWED rows;",
+        "3. at the end, `make ci-record-close` derives the same owed commits again and re-asks them under `named_heads` before writing.",
+        "",
+        "A run the retake does not list, or lists unfinished, is a refusal, not a hole to fill by hand. A failed run is recorded as failed. "
+        "The commit that is pushed last still cannot record its own run; settlement moves the debt forward one close rather than pretending it away.",
+    ]
+    return "\n".join(lines)
+
+
+def print_settlement_plan(root: Path) -> int:
+    print(settlement_plan_text(root))
+    return 0
+
+
 # --- before a close: the same rules asked of a head that is not closed yet ------------------------
 
 
@@ -1190,7 +1264,8 @@ def _no_run_on_github(taken: dict[str, Any] | None, sha: str) -> bool:
     """The reading names a remote head at `sha` whose runs were read, and there were none."""
     heads = [
         h
-        for h in ((taken or {}).get("remote_heads") or {}).get("heads") or []
+        for source in ("remote_heads", "named_heads")
+        for h in ((taken or {}).get(source) or {}).get("heads") or []
         if h.get("head_sha") == sha
     ]
     return bool(heads) and all(
@@ -1331,6 +1406,16 @@ def render() -> str:
         "",
         "None of the three asks a commit for its own run. The head they are run on is left out of what they read, and its run is read from GitHub by the close or owed to the next one.",
         "",
+        "## Settling an owed row",
+        "",
+        "`make close-runs-settlement-plan` derives the owed closed heads from history and prints the exact commits for the next retake. "
+        "A branch name is only a clue: the read is `HEAD_SHA=<full sha>`, which `make ci-runs-all` passes to `observe_ci_runs.py --head-sha`, so it still works if the branch that closed the head moved or was deleted. "
+        "The close itself derives the same rows again and passes them to its own observation; the printed plan is an operator aid, never input authority.",
+        "",
+        "The settlement is honest only because it is late: a descendant commit records a run of an ancestor after that run exists and has finished. "
+        "It is self-reference fraud to write that outcome into the closed head itself, to amend history, or to type a run id into the record. "
+        "The retake therefore reads GitHub, refuses a run it does not list or lists unfinished, records a failed one as failed, and leaves the newest closed head owed to the next close.",
+        "",
         "## Commands",
         "",
         "```",
@@ -1339,6 +1424,7 @@ def render() -> str:
         "make close-runs-witness SETTLED=1    # also exit 1 while a closed head's run is in no record",
         "make close-runs-preclose             # offline, writes nothing: may this head go on to the absence record; exit 1 with the reasons",
         "make close-runs-preclose CANDIDATE=1 # the same asked of a candidate, with its shape",
+        "make close-runs-settlement-plan      # offline: exact commits the next retake must read for owed closed heads",
         "make close-runs-page                 # rewrite this page",
         "```",
         "",
@@ -1375,6 +1461,7 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="list the runs on heads of merged branches too",
     )
+    sub.add_parser("settlement-plan", help="offline: the exact-commit reads that settle owed closed heads")
     pre = sub.add_parser(
         "preclose", help="offline: may this head go on to the absence record"
     )
@@ -1394,6 +1481,8 @@ def main(argv: list[str] | None = None) -> int:
         return print_witness(root, settled=args.settled, every=args.all)
     if args.mode == "preclose":
         return print_preclose(root, candidate=args.candidate)
+    if args.mode == "settlement-plan":
+        return print_settlement_plan(root)
     if args.mode == "render":
         if args.write:
             page.write_text(render())
