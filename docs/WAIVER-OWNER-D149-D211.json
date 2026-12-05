@@ -1,13 +1,13 @@
 {
   "counts": {
-    "full_rehearsals": 14,
+    "full_rehearsals": 15,
     "full_runs_holding_under_d149": 7,
-    "full_runs_holding_under_d211": 5,
+    "full_runs_holding_under_d211": 6,
     "narrowed_probes": 1,
-    "runs_carrying_a_baseline": 3,
+    "runs_carrying_a_baseline": 4,
     "runs_not_decidable_under_d211": 6,
-    "runs_on_file": 15,
-    "runs_where_the_two_rules_differ": 3,
+    "runs_on_file": 16,
+    "runs_where_the_two_rules_differ": 4,
     "runs_with_a_probe_inferred_baseline": 6
   },
   "decided": "no",
@@ -21,7 +21,12 @@
   "evidence": [
     {
       "file": "docs/HISTORY-WAIVER-FOLLOWUP.json",
-      "origin": "the committed record of the waiver rehearsal: the fourteenth close's, taken at b98baf3 under D211's rule, and it holds",
+      "origin": "the committed record of the waiver rehearsal, read live from this checkout; the run row below carries its rehearsed commit",
+      "sha256": "115b268095b40c15fa2335fdc071740eeda68b416e4e6135d824d6023142a3ee"
+    },
+    {
+      "file": "docs/observations/waiver-rehearsal/w14-committed-record-b98baf3.json",
+      "origin": "byte for byte `git show ae298e0402c44ee7416a7252ac1b7d8e779166a3:docs/HISTORY-WAIVER-FOLLOWUP.json`: the fourteenth close's rehearsal record, kept because the committed record has since been retaken",
       "sha256": "01f6de98e2d2411bdfc027c25fbdac7299ada675aec12feba047435a426ec0d0"
     },
     {
@@ -51,7 +56,7 @@
     },
     {
       "file": "docs/observations/waiver-rehearsal/followup-record-history.json",
-      "origin": "written by scripts/waiver_rule_decision.py harvest from git history (D187's package); ends at the twelfth wave's records and does not hold the fourteenth close's, which is read live",
+      "origin": "written by scripts/waiver_rule_decision.py harvest from git history (D187's package); ends at the twelfth wave's records and does not hold the fourteenth close's, which is kept byte for byte in the observation above",
       "sha256": "61d35edab64f8f5dbfbc21c378076ede70a1d5f5d89d397f44d4430f9a7b2ec0"
     },
     {
@@ -712,6 +717,50 @@
         "source": "carried by the run's own baseline step"
       },
       "fourth_failed": "no",
+      "id": "committed-record-b98baf3",
+      "narrowed": "no",
+      "not_named_and_failed": [],
+      "pytest": [
+        "4 failed, 3440 passed, 25 skipped"
+      ],
+      "readings": {
+        "d149-equality": "does not hold",
+        "d211-conditional-baseline": "holds"
+      },
+      "rehearsed_commit": "b98baf303bcdac822105ebddc544c83eb0164eb0",
+      "said_then": "holds",
+      "source": "docs/observations/waiver-rehearsal/w14-committed-record-b98baf3.json",
+      "statements": {
+        "d149-equality": {
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+          "test_files_failed_equal_the_named": "no"
+        },
+        "d211-conditional-baseline": {
+          "files_equal_the_three_and_what_failed_before_the_removal": "yes",
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes"
+        }
+      },
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "the_two_rules": "differ",
+      "what": "the fourteenth close's rehearsal; its record is kept byte for byte here because the committed record has since been retaken"
+    },
+    {
+      "baseline": {
+        "failed": [],
+        "source": "carried by the run's own baseline step"
+      },
+      "fourth_failed": "no",
       "id": "not-held-run-94ca359",
       "narrowed": "no",
       "not_named_and_failed": [
@@ -759,17 +808,17 @@
         "source": "carried by the run's own baseline step"
       },
       "fourth_failed": "no",
-      "id": "committed-record-b98baf3",
+      "id": "committed-record-9a4c826",
       "narrowed": "no",
       "not_named_and_failed": [],
       "pytest": [
-        "4 failed, 3440 passed, 25 skipped"
+        "4 failed, 3534 passed, 25 skipped"
       ],
       "readings": {
         "d149-equality": "does not hold",
         "d211-conditional-baseline": "holds"
       },
-      "rehearsed_commit": "b98baf303bcdac822105ebddc544c83eb0164eb0",
+      "rehearsed_commit": "9a4c826484b814af58719ea6defeb5f8e50367d6",
       "said_then": "holds",
       "source": "docs/HISTORY-WAIVER-FOLLOWUP.json",
       "statements": {
@@ -795,7 +844,7 @@
         "tests/test_snapshot_freshness.py"
       ],
       "the_two_rules": "differ",
-      "what": "the fourteenth close's rehearsal; its record is the committed one today"
+      "what": "the rehearsal whose record is the committed one today"
     },
     {
       "baseline": {
@@ -894,11 +943,16 @@
     },
     {
       "observed": {
+        "files": [
+          "tests/test_check_release_metadata.py",
+          "tests/test_hf_publish.py",
+          "tests/test_snapshot_freshness.py"
+        ],
         "reading": "does not hold"
       },
-      "read_from": "the first statement's reading; D149's comparison is equality with the four",
+      "read_from": "docs/observations/waiver-rehearsal/w14-committed-record-b98baf3.json, read by wrd.equality_reading",
       "stands": "yes",
-      "statement": "If D149 is restored, the committed record is refused by the restored check \u2014 the close of the fourteenth head unwinds, the waiver test files fail again, and no rehearsal can hold until one ends with the fourth file failing."
+      "statement": "If D149 is restored, the fourteenth close's own record is refused by the restored check \u2014 the close of the fourteenth head unwinds, the waiver test files fail again, and no rehearsal can hold until one ends with the fourth file failing."
     },
     {
       "observed": {
@@ -973,7 +1027,8 @@
       "observed": {
         "divergent": [
           "not-held-run-8169b5e",
-          "committed-record-b98baf3"
+          "committed-record-b98baf3",
+          "committed-record-9a4c826"
         ]
       },
       "read_from": "the readings of every full run on file",

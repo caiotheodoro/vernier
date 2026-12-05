@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -50,6 +51,18 @@ def test_the_evidence_files_are_the_bytes_the_record_names(record: dict[str, Any
         assert hashlib.sha256((_REPO / e["file"]).read_bytes()).hexdigest() == e["sha256"]
 
 
+@pytest.mark.skipif(_SHALLOW, reason="needs git history")
+def test_the_fourteenth_close_record_is_byte_for_byte_the_commit_it_names() -> None:
+    """The retaken live record must not rewrite the close the owner is being asked about."""
+    archived = (_REPO / wodp.W14_COMMITTED).read_bytes()
+    in_history = subprocess.run(
+        ["git", "show", "ae298e0402c44ee7416a7252ac1b7d8e779166a3:docs/HISTORY-WAIVER-FOLLOWUP.json"],
+        cwd=_REPO, capture_output=True, check=True,
+    ).stdout
+    assert archived == in_history
+    assert hashlib.sha256(archived).hexdigest() == "01f6de98e2d2411bdfc027c25fbdac7299ada675aec12feba047435a426ec0d0"
+
+
 def test_every_statement_stands(record: dict[str, Any]) -> None:
     """A statement printed as not standing is a finding, not a failure of this test — but on the
     tree this package was written for, every one stands, and one that stops standing says the
@@ -59,15 +72,20 @@ def test_every_statement_stands(record: dict[str, Any]) -> None:
     assert not_standing == []
 
 
-def test_the_committed_record_reads_as_the_package_says(record: dict[str, Any]) -> None:
-    """The exact consequence at the centre of the owner's choice: the close of the fourteenth
-    head rests on a record that holds under D211 and does not hold under D149."""
+def test_the_fourteenth_close_and_the_current_committed_record_read_as_the_package_says(record: dict[str, Any]) -> None:
+    """The exact consequence at the centre of the owner's choice is read from the fourteenth
+    close's preserved bytes, not inferred from the retaken committed record. The current committed
+    record is read beside it, as itself."""
+    w14_close = next(r for r in record["runs"] if r["source"] == wodp.W14_COMMITTED)
     live = next(r for r in record["runs"] if r["source"] == wodp.LIVE_RECORD)
-    assert live["readings"]["d149-equality"] == "does not hold"
-    assert live["readings"]["d211-conditional-baseline"] == "holds"
-    assert live["baseline"]["source"] == "carried by the run's own baseline step"
-    assert live["baseline"]["failed"] == []
-    assert wodp.FOURTH not in live["test_files_failed"]
+    for row in (w14_close, live):
+        assert row["readings"]["d149-equality"] == "does not hold"
+        assert row["readings"]["d211-conditional-baseline"] == "holds"
+        assert row["baseline"]["source"] == "carried by the run's own baseline step"
+        assert row["baseline"]["failed"] == []
+        assert wodp.FOURTH not in row["test_files_failed"]
+    assert w14_close["rehearsed_commit"].startswith("b98baf3")
+    assert live["rehearsed_commit"] != w14_close["rehearsed_commit"]
 
 
 def test_the_implementation_check_is_the_checkouts_own_code(record: dict[str, Any]) -> None:
@@ -89,6 +107,8 @@ def test_the_two_rules_differ_on_real_runs(record: dict[str, Any]) -> None:
     divergent = [r["id"] for r in record["runs"] if r["narrowed"] == "no" and r["the_two_rules"] == "differ"]
     assert "not-held-run-8169b5e" in divergent
     assert "committed-record-b98baf3" in divergent
+    live = next(r for r in record["runs"] if r["source"] == wodp.LIVE_RECORD)
+    assert f"committed-record-{live['rehearsed_commit'][:7]}" in divergent
     w13 = next(r for r in record["runs"] if r["id"] == "not-held-run-8169b5e")
     assert w13["baseline"]["source"].startswith("inferred")
     assert w13["readings"]["d211-conditional-baseline"] == "holds"

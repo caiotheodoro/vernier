@@ -89,6 +89,16 @@ def test_every_single_displacement_of_a_writing_phase_is_refused_or_is_a_known_f
         ("runbook-rehearsal", "close-runs-settled"),
         ("hf-plan-continuity", "close-runs-settled"),
         ("privacy-absence", "ci-red-ledger"),
+        # The owner package reads the post-delete rehearsal, not the runbook's own record, so the
+        # package and the runbook may trade places; like the other offline records it may also be
+        # retaken later provided it stands before the absence record requires it.
+        ("runbook-rehearsal", "waiver-owner-package"),
+        ("waiver-owner-package", "post-delete-rehearsal"),
+        ("waiver-owner-package", "snapshots"),
+        ("waiver-owner-package", "hf-plan-continuity"),
+        ("waiver-owner-package", "ci-runs-record"),
+        ("waiver-owner-package", "ci-red-ledger"),
+        ("waiver-owner-package", "close-runs-settled"),
     }, sorted(free)
 
 
@@ -105,7 +115,7 @@ def test_impact_follows_a_retake_to_what_it_writes() -> None:
     entry = cc.impact(["docs/DECISIONS.md"])
     # the page accounts read the decision log (a read in the ledger names its entry), and their phase
     # rewrites the handoff's statement about the candidate record, so the removal patch follows
-    assert entry["redo"][:6] == ["paper-read-accounts", "space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "snapshots"]
+    assert entry["redo"][:7] == ["paper-read-accounts", "space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package", "snapshots"]
     assert {"hf-plan", "availability"} <= set(entry["stale"]) and "hf-plan" not in entry["stale_directly"]
     assert entry["pushes_after"] == ["push-1", "push-2", "push-3"]
     ledger = cc.impact([cc.LEDGER[0]])
@@ -116,6 +126,38 @@ def test_impact_follows_a_retake_to_what_it_writes() -> None:
 
 
 # --- the tables, held to what they stand for ------------------------------------------------------
+
+
+def test_the_owner_package_is_a_close_record_and_reads_the_rehearsal_not_the_runbook_record() -> None:
+    """B2 of the fifteenth verifier: a post-delete rehearsal silently staled the owner package.
+    The dependency is exact, not decorative: the package reads the rehearsal JSON and the waiver
+    evidence files, and it does not read the runbook rehearsal's owner-check files."""
+    import waiver_owner_decision_package as wodp
+
+    record = cc.BY_RECORD["waiver-owner-package"]
+    phase = next(p for p in cc.ORDER if p.key == "waiver-owner-package")
+    assert cc.WAIVER_OWNER_PACKAGE == (wodp.RECORD, wodp.RENDERING) == record.files == phase.writes
+    assert tuple(wodp.EVIDENCE) == cc.WAIVER_OWNER_EVIDENCE
+    assert all(path in record.reads for path in wodp.EVIDENCE)
+    assert not set(cc.OWNER) & set(wodp.EVIDENCE)
+    assert phase.retakes == ("waiver-owner-package",) and phase.requires == ("post-delete-rehearsal",)
+    impact = cc.impact([wodp.LIVE_RECORD])
+    assert "waiver-owner-package" in impact["stale_directly"]
+    assert impact["redo"][:2] == ["runbook-rehearsal", "waiver-owner-package"]
+
+
+def test_close_chain_status_asks_the_owner_packages_own_gate(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A record in the order is not evidence while `status` merely assumes it stands."""
+    calls: list[tuple[str, ...]] = []
+
+    def ask(root: Path, *argv: str) -> tuple[int, str]:
+        calls.append(argv)
+        return 0, ""
+
+    monkeypatch.setattr(cc, "_ask", ask)
+    found = cc.standings(_ROOT)
+    assert ("scripts/waiver_owner_decision_package.py", "--check") in calls
+    assert found["waiver-owner-package"] == []
 
 
 def test_the_close_writes_are_the_residue_both_closed_head_gates_tolerate() -> None:

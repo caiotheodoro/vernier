@@ -7,8 +7,11 @@ they do not pin the scratch commit hashes, which are git's business.
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
+
+import pytest
 
 _ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(_ROOT / "scripts"))
@@ -27,6 +30,18 @@ def test_two_closed_heads_are_settled_by_descendant_exact_commit_reads_and_the_n
     assert found["settled_states"][first] == ["success"]
     assert found["settled_states"][second] == ["failure"]
     assert found["settled_states"][newest] == []
+
+
+def test_the_production_close_inside_the_rehearsal_needs_no_ambient_git_identity(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The hosted failure shape: no user config and no author/committer variables. Before the
+    rehearsal passed its controlled environment into the close, this control failed exactly as
+    GitHub's clean runner did."""
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", os.devnull)
+    monkeypatch.setenv("GIT_CONFIG_SYSTEM", os.devnull)
+    for key in ("GIT_AUTHOR_NAME", "GIT_AUTHOR_EMAIL", "GIT_COMMITTER_NAME", "GIT_COMMITTER_EMAIL"):
+        monkeypatch.delenv(key, raising=False)
+    found = rehearsal.rehearse()
+    assert len(found["still_owed_by_construction"]) == 12
 
 
 def test_the_rehearsal_is_wired_but_not_a_prerequisite_of_validate() -> None:

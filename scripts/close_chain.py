@@ -64,6 +64,25 @@ DOC = "docs/CLOSE-CHAIN.md"
 STATS = "space/public/data/stats.json"
 FOLLOWUP = ("docs/HISTORY-WAIVER-FOLLOWUP.json", "docs/HISTORY-WAIVER-FOLLOWUP.md")
 OWNER = ("docs/HISTORY-WAIVER-OWNER-CHECK.json", "docs/HISTORY-WAIVER-OWNER-CHECK.md")
+WAIVER_OWNER_PACKAGE = ("docs/WAIVER-OWNER-D149-D211.json", "docs/WAIVER-OWNER-D149-D211.md")
+WAIVER_OWNER_EVIDENCE = (
+    "docs/HISTORY-WAIVER-FOLLOWUP.json",
+    "docs/observations/waiver-rehearsal/w14-committed-record-b98baf3.json",
+    "docs/observations/waiver-rehearsal/w14-integration-run-1-94ca359.json",
+    "docs/observations/waiver-rehearsal/w14-narrowed-probe-25ca148.json",
+    "docs/observations/waiver-rehearsal/w12-committed-record-6124d48.json",
+    "docs/observations/waiver-rehearsal/w13-integration-run-1-34be031.json",
+    "docs/observations/waiver-rehearsal/w13-integration-run-2-8169b5e.json",
+    "docs/observations/waiver-rehearsal/followup-record-history.json",
+    "docs/observations/waiver-rehearsal/fourth-file-probes.json",
+)
+WAIVER_OWNER_READS = (
+    *WAIVER_OWNER_EVIDENCE,
+    "scripts/waiver_owner_decision_package.py",
+    "scripts/history_waiver_followup.py",
+    "scripts/waiver_equality_rule_analysis.py",
+    "scripts/waiver_rule_decision.py",
+)
 PATCH = "docs/patches/history-waiver-removal.patch"
 PLAN = ("docs/HF-PUBLISH-PLAN.json", "docs/HF-PUBLISH-PLAN.md")
 AVAILABILITY = ("docs/AVAILABILITY.json", "docs/AVAILABILITY.md")
@@ -137,6 +156,10 @@ RECORDS: tuple[Record, ...] = (
         gate="make waiver-owner-check", why="the runbook's lines as printed, the patch's digest, a post-delete rehearsal of this checkout",
     ),  # fmt: skip
     Record(
+        "waiver-owner-package", WAIVER_OWNER_PACKAGE, WAIVER_OWNER_READS,
+        gate="make check-waiver-owner-d149-d211", why="reads the post-delete rehearsal's JSON and the waiver run/probe evidence byte for byte; the owner question stays NOT DECIDED",
+    ),  # fmt: skip
+    Record(
         "paper-read-accounts", PAPER_ACCOUNTS,
         ("paper/**", *PAPER_RECORDED_OUTSIDE, *PAPER_CANDIDATE, PAPER_LEDGER, "docs/PAPER-READ.md", *PAPER_DEFECT_DOCUMENTS, "docs/DECISIONS.md", HANDOFF, DOC, "Makefile"),
         tolerates=(STAMP_LINE, HANDOFF_BLOCK),
@@ -178,7 +201,7 @@ RECORDS: tuple[Record, ...] = (
     ),  # fmt: skip
 )
 BY_RECORD = {r.key: r for r in RECORDS}
-VALIDATE_HELD = ("space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "paper-read-accounts", "hf-plan", "availability")
+VALIDATE_HELD = ("space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package", "paper-read-accounts", "hf-plan", "availability")
 ALL_RECORDS = tuple(r.key for r in RECORDS)
 
 CONTENT = Phase(
@@ -196,6 +219,10 @@ POST_DELETE = Phase(
     what="slow, offline; `make -k validate` on the tree the removal leaves. `make waiver-rehearsal-preflight` first",
 )  # fmt: skip
 RUNBOOK = Phase("runbook-rehearsal", "make waiver-runbook-rehearse", OWNER, retakes=("runbook-rehearsal",), requires=("removal-patch", "post-delete-rehearsal"), what="slow, offline")
+WAIVER_OWNER_PACKAGE_PHASE = Phase(
+    "waiver-owner-package", "make waiver-owner-d149-d211", WAIVER_OWNER_PACKAGE, retakes=("waiver-owner-package",), requires=("post-delete-rehearsal",),
+    what="offline; regenerates the owner package after the post-delete rehearsal it reads. It decides nothing",
+)  # fmt: skip
 PUSH_SNAPSHOT_HEAD = Phase("push-1", "git push", push=True, what="the head the snapshots are taken on; its hosted run is red (the snapshots are stale on it) and is ledgered below")
 SNAPSHOTS = Phase(
     "snapshots", "make space && make hf-plan && make availability", (*PLAN, *AVAILABILITY), retakes=("hf-plan", "availability"), requires=("space-stats",), pushed=True,
@@ -230,7 +257,7 @@ CLOSED = Phase(
 )  # fmt: skip
 
 ORDER: tuple[Phase, ...] = (
-    CONTENT, PAPER_ACCOUNTS_PHASE, SPACE_STATS, REMOVAL_PATCH, POST_DELETE, RUNBOOK, PUSH_SNAPSHOT_HEAD, SNAPSHOTS, CONTINUITY_PHASE,
+    CONTENT, PAPER_ACCOUNTS_PHASE, SPACE_STATS, REMOVAL_PATCH, POST_DELETE, RUNBOOK, WAIVER_OWNER_PACKAGE_PHASE, PUSH_SNAPSHOT_HEAD, SNAPSHOTS, CONTINUITY_PHASE,
     RUN_RECORD_PHASE, LEDGER_PHASE, RUNS_SETTLED, ABSENCE_PHASE, STAMP_PHASE, PUSH_CANDIDATE, CLOSE_RECORD, CLOSE_STAMP, PUSH_CLOSED, CLOSED,
 )  # fmt: skip
 
@@ -540,6 +567,7 @@ def standings(root: Path) -> dict[str, list[str]]:
     if code != 0:
         out["ci-red-ledger"].append(f"`make check-ci-red-history STRICT=1` exits {code}: {last}")
     for key, argv in (
+        ("waiver-owner-package", ("scripts/waiver_owner_decision_package.py", "--check")),
         ("paper-read-accounts", ("scripts/paper_rc_reconcile.py", "--accounts", "--close")),
         ("privacy-absence", ("scripts/privacy_receipt.py", "close-plan")),
         ("ci-run-record", ("scripts/ci_record_close.py", "--check")),
