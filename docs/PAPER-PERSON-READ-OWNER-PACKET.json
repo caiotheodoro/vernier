@@ -1,0 +1,529 @@
+{
+  "attestation_schema": {
+    "additional_keys": "refused",
+    "exact_keys": [
+      "name",
+      "date",
+      "pdf_sha256",
+      "pages",
+      "decision_entry",
+      "statement"
+    ],
+    "owner_packet_rules": [
+      "the candidate record is current",
+      "pdf_sha256 equals the candidate record's pdf.sha256",
+      "the formatting command requires every page unless --allow-partial is explicit",
+      "the decision entry is not already used in reads or reads_by_a_person"
+    ],
+    "passing_means": "shape and internal consistency only; never that the named person read anything",
+    "provenance_rules": [
+      "docs/DECISIONS.md holds the decision entry",
+      "that entry contains the same reader name and the same full PDF SHA-256",
+      "exactly one reads element of kind person matches the attestation",
+      "the matching read names the same PDF SHA-256 and exactly the same pages"
+    ],
+    "schema": "vernier-paper-person-read-attestation/1",
+    "types": {
+      "date": "YYYY-MM-DD and a real calendar date",
+      "decision_entry": "D followed by three digits",
+      "name": "non-empty string naming the reader",
+      "pages": "non-empty list of distinct integers, each a page from 1 to 27",
+      "pdf_sha256": "64 lowercase hexadecimal characters",
+      "statement": "non-empty string written by the reader"
+    }
+  },
+  "candidate": {
+    "commit": "41e3b2f3cd45a443ec8018ebd75795ba1b77abaf",
+    "page_read_entry_named_by_record": "D210",
+    "pages": 27,
+    "pdf_file": "vernier-paper-source-paper-v2.1-41e3b2f3cd45.pdf",
+    "pdf_sha256": "cee5721efc8c3c855383ac32c8eda6be1f1768ac985cab08f8ef95cb7739065f",
+    "record_state": "current"
+  },
+  "limits": [
+    "No program can tell who read or whether attention was paid.",
+    "The schema and controls stop malformed or inconsistent claims; they do not stop a deliberate false attestation.",
+    "A full person read is evidence about the read that occurred, not proof that the paper's claims are correct."
+  ],
+  "negative_controls": [
+    {
+      "case": "a program's read relabelled as a person's without an attestation",
+      "evidence": "read D202 is said to be a person's and reads_by_a_person holds no attestation of it",
+      "expected": "refused",
+      "observed": "refused"
+    },
+    {
+      "case": "an attestation without its statement",
+      "evidence": "reads_by_a_person[0] lacks statement",
+      "expected": "refused",
+      "observed": "refused"
+    },
+    {
+      "case": "an attestation whose PDF digest is not hexadecimal",
+      "evidence": "reads_by_a_person[0]: pdf_sha256 must be 64 lowercase hexadecimal characters",
+      "expected": "refused",
+      "observed": "refused"
+    },
+    {
+      "case": "an attestation carrying a key outside the schema",
+      "evidence": "reads_by_a_person[0] holds keys outside the attestation schema: agent_note",
+      "expected": "refused",
+      "observed": "refused"
+    },
+    {
+      "case": "an attestation repeating a page",
+      "evidence": "reads_by_a_person[0]: pages must not repeat a page",
+      "expected": "refused",
+      "observed": "refused"
+    },
+    {
+      "case": "an attestation naming a page outside the PDF",
+      "evidence": "reads_by_a_person[0]: pages must be pages 1 to 27 of the candidate PDF",
+      "expected": "refused",
+      "observed": "refused"
+    },
+    {
+      "case": "an attestation dated on a day that does not exist",
+      "evidence": "reads_by_a_person[0]: date must be a real calendar date",
+      "expected": "refused",
+      "observed": "refused"
+    },
+    {
+      "case": "an attestation with no matching person read",
+      "evidence": "reads_by_a_person[0] has no matching read of kind 'person' in reads",
+      "expected": "refused",
+      "observed": "refused"
+    },
+    {
+      "case": "a matching read covering other pages than the attestation",
+      "evidence": "reads_by_a_person[0]: the matching read's pages are not the attestation's pages",
+      "expected": "refused",
+      "observed": "refused"
+    }
+  ],
+  "owner_execution": {
+    "after_reading": [
+      "Append a new dated decision entry in the first person or naming the reader; it must contain the reader's name, the full PDF SHA-256, the pages read and what was found.",
+      "Write a prospective attestation JSON file outside the tracked tree with exactly the schema keys.",
+      "Run `python3 scripts/paper_person_read_owner_packet.py --format-attestation <file>`; use `--allow-partial` only for an explicitly partial read.",
+      "Only if it validates, paste both printed elements into docs/PAPER-READ-LEDGER.json in the same commit as regenerated accounts.",
+      "Run `make paper-read-accounts`, `make paper-person-read-owner-packet`, and the two check targets before committing."
+    ],
+    "before_reading": [
+      "Run `make check-paper-read-accounts` and stop if the candidate record is stale.",
+      "Use only the PDF named in this packet and verify its SHA-256 in full before reading.",
+      "If the PDF is absent, rebuild it at the candidate commit in a separate worktree and verify the same digest; a digest mismatch means do not read it for this attestation.",
+      "Read every page as printed at reading size, including tables, captions, appendices and references."
+    ],
+    "while_reading": [
+      "Keep notes outside the ledger until the read is finished.",
+      "Do not let a program's read stand in for attention to the page; the program column is context, not credit."
+    ]
+  },
+  "page_accounting": [
+    {
+      "owner_reading_unit": "still required for the full person read",
+      "page": 1,
+      "person_read": "no",
+      "person_read_entries": [],
+      "program_read": "yes",
+      "program_read_entries": [
+        "D183"
+      ],
+      "text_sha256": "f26375462d46a8b009dbd3127e758ed0ba827d2641d64b8564077223125385bf"
+    },
+    {
+      "owner_reading_unit": "still required for the full person read",
+      "page": 2,
+      "person_read": "no",
+      "person_read_entries": [],
+      "program_read": "yes",
+      "program_read_entries": [
+        "D183"
+      ],
+      "text_sha256": "a197b1d5123070c23715f92b08da5701325c38f5cca079cf657737c7260fdd00"
+    },
+    {
+      "owner_reading_unit": "still required for the full person read",
+      "page": 3,
+      "person_read": "no",
+      "person_read_entries": [],
+      "program_read": "yes",
+      "program_read_entries": [
+        "D184"
+      ],
+      "text_sha256": "cee6a5bfd1c7c82dfc25a782e180dad58a0c368fe18d1e64d8f6d2a6f6a013f4"
+    },
+    {
+      "owner_reading_unit": "still required for the full person read",
+      "page": 4,
+      "person_read": "no",
+      "person_read_entries": [],
+      "program_read": "yes",
+      "program_read_entries": [
+        "D183"
+      ],
+      "text_sha256": "85df0ebbe066ba7f2c878a946e8544771c997f30e31db2f0e64c1e3fbaf42a7e"
+    },
+    {
+      "owner_reading_unit": "still required for the full person read",
+      "page": 5,
+      "person_read": "no",
+      "person_read_entries": [],
+      "program_read": "yes",
+      "program_read_entries": [
+        "D183"
+      ],
+      "text_sha256": "94c7eccdb5cd9ac314179bcde8f3cd6cc18f5fe1bcc66b96323366d6d061cb68"
+    },
+    {
+      "owner_reading_unit": "still required for the full person read",
+      "page": 6,
+      "person_read": "no",
+      "person_read_entries": [],
+      "program_read": "yes",
+      "program_read_entries": [
+        "D193"
+      ],
+      "text_sha256": "52acadda13f461ba46d7cc0f330041af59941ccd9571c960d95761d99bccd3df"
+    },
+    {
+      "owner_reading_unit": "still required for the full person read",
+      "page": 7,
+      "person_read": "no",
+      "person_read_entries": [],
+      "program_read": "yes",
+      "program_read_entries": [
+        "D193"
+      ],
+      "text_sha256": "c3fc3ef834f60cf312a9903af08b70bea1fa1109f1ae1c36f59369211c0174dc"
+    },
+    {
+      "owner_reading_unit": "still required for the full person read",
+      "page": 8,
+      "person_read": "no",
+      "person_read_entries": [],
+      "program_read": "yes",
+      "program_read_entries": [
+        "D193"
+      ],
+      "text_sha256": "4061b05c7a3f7594c71c06cf3bc97c81cd1eb541e0d461a98eb81941872c460c"
+    },
+    {
+      "owner_reading_unit": "still required for the full person read",
+      "page": 9,
+      "person_read": "no",
+      "person_read_entries": [],
+      "program_read": "yes",
+      "program_read_entries": [
+        "D202"
+      ],
+      "text_sha256": "c37efb3ba166ad35485a63938be094f7cd1a965aa9eb8137e66864d62bd33efb"
+    },
+    {
+      "owner_reading_unit": "still required for the full person read",
+      "page": 10,
+      "person_read": "no",
+      "person_read_entries": [],
+      "program_read": "yes",
+      "program_read_entries": [
+        "D202"
+      ],
+      "text_sha256": "7a09fbac13a939dd4676412aa35692c4c31ce7bfd9b3636bd5d4b455b8c6cd9a"
+    },
+    {
+      "owner_reading_unit": "still required for the full person read",
+      "page": 11,
+      "person_read": "no",
+      "person_read_entries": [],
+      "program_read": "yes",
+      "program_read_entries": [
+        "D202"
+      ],
+      "text_sha256": "2a448eeebfd356f72cd83b2e380bdff40d72ae098cafc5ce8d06bd613cff6630"
+    },
+    {
+      "owner_reading_unit": "still required for the full person read",
+      "page": 12,
+      "person_read": "no",
+      "person_read_entries": [],
+      "program_read": "yes",
+      "program_read_entries": [
+        "D202"
+      ],
+      "text_sha256": "df1f8c9082e02c9e18e3ce5727e19763f5db36bb7eed3cdd748449531d1711d7"
+    },
+    {
+      "owner_reading_unit": "still required for the full person read",
+      "page": 13,
+      "person_read": "no",
+      "person_read_entries": [],
+      "program_read": "yes",
+      "program_read_entries": [
+        "D202"
+      ],
+      "text_sha256": "a270c7ab588d1ce1493be7746328c407bcc7e221ca36d7bdbf26035ec8dd197b"
+    },
+    {
+      "owner_reading_unit": "still required for the full person read",
+      "page": 14,
+      "person_read": "no",
+      "person_read_entries": [],
+      "program_read": "yes",
+      "program_read_entries": [
+        "D202"
+      ],
+      "text_sha256": "9c20bfafebefa0fea0be8803868b6ab512396470138bae94b146cd73b55a78af"
+    },
+    {
+      "owner_reading_unit": "still required for the full person read",
+      "page": 15,
+      "person_read": "no",
+      "person_read_entries": [],
+      "program_read": "yes",
+      "program_read_entries": [
+        "D202"
+      ],
+      "text_sha256": "048baaa56f3f097a09149252a015ff48975062c2ca2cd5486f8494414aaf0ee2"
+    },
+    {
+      "owner_reading_unit": "still required for the full person read",
+      "page": 16,
+      "person_read": "no",
+      "person_read_entries": [],
+      "program_read": "yes",
+      "program_read_entries": [
+        "D202"
+      ],
+      "text_sha256": "40070070cabfc403c5e10a3cb4d74b87a9cf961f544affc802ead90b5cd91e12"
+    },
+    {
+      "owner_reading_unit": "still required for the full person read",
+      "page": 17,
+      "person_read": "no",
+      "person_read_entries": [],
+      "program_read": "yes",
+      "program_read_entries": [
+        "D202"
+      ],
+      "text_sha256": "9fcbc407dc49c1faeaf97f3bcb14d7c36da4c72cf1f8e8dd97ef90d75d87f6a7"
+    },
+    {
+      "owner_reading_unit": "still required for the full person read",
+      "page": 18,
+      "person_read": "no",
+      "person_read_entries": [],
+      "program_read": "yes",
+      "program_read_entries": [
+        "D202"
+      ],
+      "text_sha256": "21b5ec52e5a6d280cf5d9714f8f54559c6e7a8919d9d7e2246f6532e177f46a6"
+    },
+    {
+      "owner_reading_unit": "still required for the full person read",
+      "page": 19,
+      "person_read": "no",
+      "person_read_entries": [],
+      "program_read": "yes",
+      "program_read_entries": [
+        "D202"
+      ],
+      "text_sha256": "fabf01eacda0eef0b0dc3a175e9fae58a1ee6e03723e176685654f1e51d9680e"
+    },
+    {
+      "owner_reading_unit": "still required for the full person read",
+      "page": 20,
+      "person_read": "no",
+      "person_read_entries": [],
+      "program_read": "yes",
+      "program_read_entries": [
+        "D202"
+      ],
+      "text_sha256": "b515cc7748bcd1f25c76b48d3656c2f9b72b95f1adec38dbda4b42aab0a73237"
+    },
+    {
+      "owner_reading_unit": "still required for the full person read",
+      "page": 21,
+      "person_read": "no",
+      "person_read_entries": [],
+      "program_read": "yes",
+      "program_read_entries": [
+        "D202"
+      ],
+      "text_sha256": "c9d4afefab9ebe93b4f1ca551e62c5cf604228d6b81777ac2fe4a1e916cd5e0e"
+    },
+    {
+      "owner_reading_unit": "still required for the full person read",
+      "page": 22,
+      "person_read": "no",
+      "person_read_entries": [],
+      "program_read": "yes",
+      "program_read_entries": [
+        "D202"
+      ],
+      "text_sha256": "25558f411b90a8e166b51d7e7f71d998375551e6c70acc768d52d0282d28028a"
+    },
+    {
+      "owner_reading_unit": "still required for the full person read",
+      "page": 23,
+      "person_read": "no",
+      "person_read_entries": [],
+      "program_read": "yes",
+      "program_read_entries": [
+        "D202"
+      ],
+      "text_sha256": "58f0d1a777ba8236d00ba8ea9af6324b8a69234ea72ac048bd419e10a90872a2"
+    },
+    {
+      "owner_reading_unit": "still required for the full person read",
+      "page": 24,
+      "person_read": "no",
+      "person_read_entries": [],
+      "program_read": "yes",
+      "program_read_entries": [
+        "D202"
+      ],
+      "text_sha256": "f66a32159687f917b81d898709bd0649215f8229d8bec179422076ef97581296"
+    },
+    {
+      "owner_reading_unit": "still required for the full person read",
+      "page": 25,
+      "person_read": "no",
+      "person_read_entries": [],
+      "program_read": "yes",
+      "program_read_entries": [
+        "D202"
+      ],
+      "text_sha256": "a373a8a8c5d37b75802a09d7128940074b1c5d00ebb634b9dc8ae324b7797c63"
+    },
+    {
+      "owner_reading_unit": "still required for the full person read",
+      "page": 26,
+      "person_read": "no",
+      "person_read_entries": [],
+      "program_read": "yes",
+      "program_read_entries": [
+        "D202"
+      ],
+      "text_sha256": "7568c3730f53bb991f6009ee386008cb75009a4c72c53a93735401956ff15999"
+    },
+    {
+      "owner_reading_unit": "still required for the full person read",
+      "page": 27,
+      "person_read": "no",
+      "person_read_entries": [],
+      "program_read": "yes",
+      "program_read_entries": [
+        "D202"
+      ],
+      "text_sha256": "12acabdd2217423452bca1bdbed78323ec918d09ab44bb7dd3df77ec5c0d2060"
+    }
+  ],
+  "protected_paths_never_part_of_this_package": [
+    "docs/PRE-REGISTRATION.md",
+    "docs/PREREG-V2.md",
+    "docs/RUBRIC.md",
+    "data/membership/",
+    "data/labels/"
+  ],
+  "questions_waiting_for_a_person": [
+    "L2",
+    "L5",
+    "L8",
+    "L14",
+    "L21",
+    "L23",
+    "L25",
+    "L26",
+    "L29",
+    "L30",
+    "L32",
+    "L33",
+    "L34"
+  ],
+  "rollback": {
+    "acceptance": "the regenerated person column reflects only attestations that remain, and the negative controls still refuse malformed input",
+    "not_a_rollback": [
+      "editing the original decision entry",
+      "changing a committed label or frozen input",
+      "deleting the ledger entry without a new dated withdrawal entry",
+      "force-pushing the branch"
+    ],
+    "principle": "rollback is a new commit; pushed history and the original decision entry are not rewritten",
+    "steps": [
+      "Append a new dated decision entry naming the erroneous attestation and why it is withdrawn.",
+      "In the same reversal commit remove the matching object from reads_by_a_person and the matching person object from reads; do not edit the original entry.",
+      "Run `make paper-read-accounts` and `make paper-person-read-owner-packet` so every generated account is rebuilt from the corrected ledger.",
+      "Run `make check-paper-read-accounts` and `make check-paper-person-read-owner-packet`; stop on any refusal.",
+      "Run `make check-frozen` before commit; the rollback must not touch the frozen registrations, rubric, membership manifests or labels.",
+      "Commit and push normally; never force-push a rewrite as rollback."
+    ]
+  },
+  "schema": "vernier-paper-person-read-owner-packet/1",
+  "separation": {
+    "attestations_in_ledger": 0,
+    "combined_total": "not computed",
+    "person_pages_read_at_reading_size": [],
+    "person_pages_still_required": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "person_read_state": "no attestation",
+    "program_pages_read_at_reading_size": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "rule": "a program's read and a person's read are separate columns and are never added"
+  },
+  "what": "The owner's executable packet for the absent full-person read of the paper candidate: page accounting, the attestation schema, negative and rollback controls, and the separation of program from person reads. Not a result."
+}
