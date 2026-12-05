@@ -623,7 +623,7 @@ def test_before_a_close_a_head_an_earlier_close_left_must_have_a_finished_run_in
     seen = cr.preclose(repo.root)
     assert seen["owed"] == [left] and seen["previous_closed_head"] == left
     assert seen["reasons"] == [
-        f"no committed record lists a finished run of {left[:12]}, a head an earlier close left: `make ci-runs-all` with its branch (or `make ci-red-history-observe`) after its run has ended, and commit what it writes"
+        f"no committed run record lists a finished run of {left[:12]}, a head an earlier close left: `make ci-runs-all` with its branch (or `make ci-red-history-observe`) after its run has ended, and commit what it writes"
     ]
     assert cr.print_preclose(repo.root) == 1
     listing = json.loads(_snapshot(head, 12, listed=[(11, left, "failure")]))

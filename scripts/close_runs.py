@@ -1037,7 +1037,7 @@ def print_witness(root: Path, *, settled: bool = False, every: bool = False) -> 
             )
         if close["owed"]:
             print(
-                f"  OWED: no committed record lists a finished run of {left[:12]}; {NO_COMMIT_RECORDS_ITS_OWN_RUN}, and the next reading of the listing lists it"
+                f"  OWED: no committed run record lists a finished run of {left[:12]}; {NO_COMMIT_RECORDS_ITS_OWN_RUN}, and the next reading of the listing lists it"
             )
         for run in close["left_head_runs"]:
             print(
@@ -1115,7 +1115,7 @@ def preclose(
             no_run.append(left)  # the close writes that under `previous_close`
         else:
             reasons.append(
-                f"no committed record lists a finished run of {left[:12]}, a head an earlier close left"
+                f"no committed run record lists a finished run of {left[:12]}, a head an earlier close left"
                 + (
                     ", and this reading of the listing lists none: name its branch in ALSO or raise RUNS"
                     if taken is not None

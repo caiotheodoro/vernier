@@ -181,13 +181,28 @@ def test_the_harvested_records_are_in_this_history() -> None:
         assert again[(row["rehearsed_commit"], row["observed_at"])] == row
 
 
-def test_the_package_changes_nothing() -> None:
+def test_the_package_changes_nothing_and_names_the_rules_authority() -> None:
     assert pkg.checkout_rule() == pkg.BASELINE  # D211 changed the rule, in its own entry; this package did not
+    record = pkg.build(_REPO)
+    assert record["rule_authority"]["owner_adjudicated"] == pkg.NO
+    assert record["rule_authority"]["entries"] == ["D211", "D222"]
+    rendered = (_REPO / pkg.RENDERING).read_text()
+    assert "integration's authority, not the owner's" in rendered
     assert len(hwf.SNAPSHOT_TESTS) == 4 and len(hwf.REQUIRED_SNAPSHOT_TESTS) == 3
     for script in ("history_waiver_followup.py", "history_waiver_owner.py", "waiver_rehearsal_chain.py", "history_waiver_cleanup.py"):
         assert "waiver_rule_decision" not in (_REPO / "scripts" / script).read_text()
     validate = next(line for line in (_REPO / "Makefile").read_text().splitlines() if line.startswith("validate:"))
     assert "waiver-rule-decision" not in validate and "waiver-rehearsal-preflight" not in validate
+
+
+def test_the_late_entry_records_the_assertions_changed_during_the_close() -> None:
+    decisions = (_REPO / "docs" / "DECISIONS.md").read_text()
+    start = decisions.index("## D223 — A hostile reading of the fourteenth close")
+    entry = decisions[start:]
+    assert "`3fb352e` changed two assertions" in entry
+    assert "missing dated record, written late" in entry
+    assert "does not make it owner-approved" in entry
+    assert "N2 is the one finding this entry closes" in entry
 
 
 # --- the preflight --------------------------------------------------------------------------------

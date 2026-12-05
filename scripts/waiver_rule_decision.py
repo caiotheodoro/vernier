@@ -620,6 +620,22 @@ def build(root: Path) -> dict[str, Any]:
         "generated_by": "python3 scripts/waiver_rule_decision.py --write",
         "decides": "nothing. Neither rule is adopted here and no rule's code is changed",
         "rule_in_this_checkout": checkout_rule(),
+        "rule_authority": (
+            {
+                "owner_adjudicated": NO,
+                "entries": ["D211", "D222"],
+                "what": (
+                    "D211 put equality-with-baseline in the rehearsal script on the integration's authority, not the owner's; "
+                    "D222 adjusted one refusal of that check on the same authority. This package compares the two older rules and adopts neither."
+                ),
+            }
+            if checkout_rule() == BASELINE
+            else {
+                "owner_adjudicated": NOT_OBSERVED,
+                "entries": [],
+                "what": "this package was written while the checkout carried D149's equality; authority beyond that is not read here",
+            }
+        ),
         "named": {"gates": list(hwf.SNAPSHOT_GATES), "test_files": list(hwf.SNAPSHOT_TESTS)},
         "evidence_files": [
             {
@@ -678,16 +694,17 @@ def render(record: dict[str, Any]) -> str:  # noqa: C901, PLR0915 - one linear d
     w(f"<!-- Rendered by scripts/waiver_rule_decision.py from {RECORD}. Do not edit: tests/test_waiver_rule_decision.py fails if this file is not that rendering. -->\n")
     w(
         "**This page decides nothing.** `scripts/history_waiver_followup.py rehearse-removal --validate` reads what fails in "
-        "`make -k validate` on the tree the waiver's removal leaves. Two rules exist for that reading: *equality* with a typed list "
-        "(`docs/DECISIONS.md` D149), which this checkout carries, and *floor and counterfactual*, written twice on unmerged branches. "
-        "Which one the rehearsal uses is the owner's decision. This page puts every run on file under both rules, says why the one "
-        "full run of the second rule did not hold, and gives the next rehearsal as steps.\n"
+        "`make -k validate` on the tree the waiver's removal leaves. Two rules are compared here: *equality* with a typed list "
+        "(`docs/DECISIONS.md` D149), which this checkout carried when this package was written, and *floor and counterfactual*, "
+        "written twice on unmerged branches. Which one the rehearsal uses is the owner's decision. This page puts every run on file "
+        "under both rules, says why the one full run of the second rule did not hold, and gives the next rehearsal as steps.\n"
     )
     if record["rule_in_this_checkout"] == BASELINE:
         w(
-            "**Since this page was written the checkout's rule has changed** (`docs/DECISIONS.md` D211): it is D149's equality with "
+            "**Since this page was written the checkout's rule has changed** (`docs/DECISIONS.md` D211, adjusted in D222): it is D149's equality with "
             "one name, `tests/test_hf_dry_run.py`, expected to fail if and only if it failed on the commit itself before the removal. "
-            "Wherever this page says the checkout carries *equality*, read that rule as D149 typed it; the readings below are of "
+            "**That change was made on the integration's authority, not the owner's; this package does not adopt it.** "
+            "Wherever this page speaks of *equality*, read that rule as D149 typed it; the readings below are of "
             "D149's rule and of the unmerged one, and no run on this page was read by D211's. The full runs D211 rests on are "
             "`docs/observations/waiver-rehearsal/w13-integration-run-*.json`.\n"
         )
