@@ -220,7 +220,6 @@ def _close(
         prober=_probe(sha, run_id),
         observer=_observer(scripted, calls),
         stamper=_stamper,
-        git_env=_GIT_ENV,
         sleep=lambda _seconds: None,
         say=lambda _line: None,
         git_env=git_env,

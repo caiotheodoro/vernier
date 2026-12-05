@@ -134,16 +134,16 @@
  ],
  "evidence": [
   {
-   "bytes": 41308,
+   "bytes": 43467,
    "file": "docs/WAIVER-OWNER-D149-D211.json",
    "role": "the waiver-rule owner package",
-   "sha256": "c5ff9d20b984eeb18bdb74f87dd22a2ecd8ee2b7befcc8e469751b887298fa9c"
+   "sha256": "f2812946242ee833a39a15051dd6b7e179b6d98d70ef497705c8cc9b8cd8a02d"
   },
   {
-   "bytes": 20029,
+   "bytes": 20530,
    "file": "docs/WAIVER-OWNER-D149-D211.md",
    "role": "the rendering of the waiver-rule owner package",
-   "sha256": "ac8239e9edc3cf9384ae28c085deac0d675c4673d3b621a5351d9a0c850adc22"
+   "sha256": "086148c1cdd67c3464877e1a6f18027d85f4bc55ea6857bd06db45340e4a042b"
   },
   {
    "bytes": 8945,
@@ -209,25 +209,25 @@
    "bytes": 18955,
    "file": "docs/HF-PUBLISH-PLAN.json",
    "role": "the committed Hub publish plan",
-   "sha256": "cc465a9ad0fd232a1c0ec7fd564271016fc1a9a9e413cae56a1aa063f7f325d9"
+   "sha256": "c224c13ed75b953c5acddd316c63a74431962b13840ab650981c96487854773d"
   },
   {
    "bytes": 11060,
    "file": "docs/HF-PUBLISH-PLAN.md",
    "role": "the rendering of the Hub publish plan",
-   "sha256": "74296edebcfdbb100bed21b0dd139beb16831a99718d8bf16333470a68671a1d"
+   "sha256": "842f1895582803c1548d81d236c2513dab178576042cc2c1c0b05ec787e0947b"
   },
   {
-   "bytes": 64338,
+   "bytes": 66850,
    "file": "docs/HF-PLAN-CONTINUITY.json",
    "role": "the continuity record over committed publish plans",
-   "sha256": "7b8b856d721e515304db2b3d4e1e75b7f6f8ff9b7ed723f8ba26ec5b12bb2937"
+   "sha256": "388eba450ac279c145bd579d096cd3844667728e3fad25703e41f34156735555"
   },
   {
-   "bytes": 6807,
+   "bytes": 6902,
    "file": "docs/HF-PLAN-CONTINUITY.md",
    "role": "the rendering of Hub publish-plan continuity",
-   "sha256": "602d52682e6a25c74c87d60dc16bd59f36d338a8814b2c7b057b095974810a7d"
+   "sha256": "83106b2816bcd62289a2719dc87d8d48d97ce0b9a1790f2965716be59f90364d"
   },
   {
    "bytes": 10769,
@@ -260,16 +260,16 @@
    "sha256": "fe1b38bb9cc4ef5ea4ede8e64ee2e64138fd2b0f8d3ec4e3ff1e79ba6cd8b9b7"
   },
   {
-   "bytes": 12358,
+   "bytes": 18331,
    "file": "docs/AVAILABILITY.json",
    "role": "the dated availability snapshot",
-   "sha256": "c67b1df21bb26d7f715cd3f00021d29322dbab330e5617908b73001b5e9b4dcb"
+   "sha256": "12d3ac03359140bd3602ff5b060787fb2393332c981a6e69712635276bbd1c27"
   },
   {
-   "bytes": 7618,
+   "bytes": 7888,
    "file": "docs/AVAILABILITY.md",
    "role": "the rendering of the availability snapshot",
-   "sha256": "a70810bda385ec3808fdf6d493937b80ca5d2bac2efc76b76637d60bb652de5d"
+   "sha256": "ee02fe3a4e494f7c17b7e92f8e7ca68bf991436520b223215a5455909b28c595"
   },
   {
    "bytes": 4667,
@@ -424,11 +424,11 @@
     }
    },
    "current_facts": {
-    "built_from_commit": "d08ef127f6ecbd8dac547f813c884d0a8b9a52e9",
+    "built_from_commit": "490041b0b7aa9f78979384e882a399b1b24145dc",
     "commits_the_plan_would_send": [
      {
       "add_count": 15,
-      "commit_message": "republish from d08ef127f6ec (docs/HF-PUBLISH-PLAN.md)",
+      "commit_message": "republish from 490041b0b7aa (docs/HF-PUBLISH-PLAN.md)",
       "delete_count": 0,
       "parent_commit": "31f3fc5d3566a224bbb0f37a98ec9a10af7ba400",
       "repo_id": "caiotheodoro/vernier",
@@ -437,7 +437,7 @@
      },
      {
       "add_count": 5,
-      "commit_message": "republish from d08ef127f6ec (docs/HF-PUBLISH-PLAN.md)",
+      "commit_message": "republish from 490041b0b7aa (docs/HF-PUBLISH-PLAN.md)",
       "delete_count": 3,
       "parent_commit": "22b871346b0e670c2a93c97bdf7e491246e708a0",
       "repo_id": "caiotheodoro/vernier",
@@ -446,8 +446,8 @@
      }
     ],
     "credential_present_when_planned": "no",
-    "observed_at": "2026-12-04T09:46:50Z",
-    "package_digest": "sha256:e4ea8b23d3b9ea186ea12b3d187e575f68e458f55af2be828b16aee71de3f766",
+    "observed_at": "2026-12-05T17:40:08Z",
+    "package_digest": "sha256:516039ccd73371d71c887a9ee426a2632b0339637e4a763359fba115414b3955",
     "plans_recording_an_upload": 0,
     "repo_card_digest": "sha256:d36c0ac5d583d26499b9632da89097898356569e30217c9b1e341b026783fe6b",
     "uploaded": "no"
@@ -707,14 +707,14 @@
     "citation_doi": "10.5281/zenodo.24481860",
     "citation_version": "paper-v2.1",
     "citation_version_is_deposited": "no",
-    "compared_against_commit": "d08ef127f6ecbd8dac547f813c884d0a8b9a52e9",
+    "compared_against_commit": "490041b0b7aa9f78979384e882a399b1b24145dc",
     "concept_doi_resolves_to_version": "paper-v2.0",
     "hub_dataset_card_is_repo_card": "no",
     "hub_space_serves_retracted_manipulation_ece": "yes",
     "hub_space_stats_is_repo_stats": "no",
     "latest_deposited_version": "paper-v2.0",
     "main_contains_version_tag": "no",
-    "observed_at": "2026-12-04T10:18:28Z",
+    "observed_at": "2026-12-05T17:40:22Z",
     "prereg_v2_tag_on_github": "no",
     "version_tag_has_uploaded_assets": "no",
     "version_tag_on_github": "yes"
@@ -822,12 +822,12 @@
     "committed_rehearsal_reading_under_d149": "does not hold",
     "committed_rehearsal_reading_under_d211": "holds",
     "decided": "no",
-    "full_rehearsals_on_file": 14,
+    "full_rehearsals_on_file": 15,
     "question": "which rule reads the waiver rehearsal: D149's typed equality of four, or D211's conditional baseline, the rule the checkout carries since the fourteenth integration changed it without the owner",
     "rule_authority": "the owner's since D157; changed on the integration's authority in D211, openly reversible, not adjudicated",
     "rule_in_checkout": "equality-with-baseline",
     "runs_not_decidable_under_d211": 6,
-    "runs_where_the_two_rules_differ": 3
+    "runs_where_the_two_rules_differ": 4
    },
    "evidence_files": [
     "docs/WAIVER-OWNER-D149-D211.json",

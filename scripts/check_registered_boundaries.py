@@ -630,6 +630,19 @@ DATED_BOOLEANS: dict[str, frozenset[str]] = {
         "receipt_from_before_merge_never_current", "sibling_branch_receipt_refused_after_merge",
         "unmerged_branch_receipt_refused"
     }),
+    # scratch-only handling of the red wave-15 push-1 run (D235): booleans are observations of
+    # the synthetic rehearsal, admissions here do not make any real run ledgered or closed
+    "docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json": frozenset({
+        "a contradictory same attempt is detected", "each refused wording example is refused",
+        "ledger adds the run exactly once", "ledger and record agree after the rehearsal update",
+        "push_1_is_the_red_intermediate", "page_carries_run", "real_red_head_is_ancestor_of_synthetic_candidate",
+        "red_attempt_kept", "red_head_is_refused_for_close", "run-record refuses the red head for close",
+        "control_is_semantic_not_style", "contradictory_same_attempt_is_detected", "scratch_repository_removed",
+        "snapshot_is_memory_only", "the order model leaves only push-3 owed",
+        "the red first attempt is immutable in the hypothetical rerun control",
+        "the sample final-report wording passes its own control",
+        "the scratch chronology keeps the red run visible beside synthetic green runs"
+    }),
     # the second rater's tool, rehearsed on synthetic labels
     "docs/R2-REHEARSAL.json": frozenset({
         "byte_identical_before_and_after", "cli_writes_first_rater_extension_labels_to_that_file", "extension_complete",
