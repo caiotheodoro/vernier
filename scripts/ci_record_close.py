@@ -96,12 +96,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
 import time
 import urllib.parse
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -138,12 +139,26 @@ class Refusal(Exception):
         self.reasons = reasons
 
 
-def _git(repo: Path, *args: str) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, check=False)
+def controlled_git_environment(overrides: Mapping[str, str]) -> dict[str, str]:
+    """The process environment for a git subprocess that must not inherit ambient git state.
+
+    Every `GIT_*` variable and `EMAIL` is dropped before `overrides` is applied: an ambient
+    author, committer, `-c` config payload, or hook setting is therefore neither the
+    identity nor part of the configuration of the command. `HOME` is ordinary environment
+    here; a caller that needs a clean home passes one in `overrides`.
+    """
+    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_") and key != "EMAIL"}
+    env.update(overrides)
+    return env
 
 
-def _git_out(repo: Path, *args: str) -> str:
-    done = _git(repo, *args)
+def _git(repo: Path, *args: str, git_env: Mapping[str, str] | None = None) -> subprocess.CompletedProcess[str]:
+    env = controlled_git_environment(git_env) if git_env is not None else None
+    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, check=False, env=env)
+
+
+def _git_out(repo: Path, *args: str, git_env: Mapping[str, str] | None = None) -> str:
+    done = _git(repo, *args, git_env=git_env)
     if done.returncode != 0:
         raise Refusal([f"git {' '.join(args)} failed: {done.stderr.strip()}"])
     return done.stdout.strip()
@@ -685,13 +700,13 @@ def _restore(repo: Path, *paths: str) -> None:
     _git(repo, "checkout", "HEAD", "--", *paths)
 
 
-def _commit(repo: Path, message: str, *paths: str) -> str:
-    _git_out(repo, "add", "--", *paths)
-    _git_out(repo, "commit", "-q", "-m", message, "--", *paths)
-    return _git_out(repo, "rev-parse", "HEAD")
+def _commit(repo: Path, message: str, *paths: str, git_env: Mapping[str, str] | None = None) -> str:
+    _git_out(repo, "add", "--", *paths, git_env=git_env)
+    _git_out(repo, "commit", "-q", "-m", message, "--", *paths, git_env=git_env)
+    return _git_out(repo, "rev-parse", "HEAD", git_env=git_env)
 
 
-def _stamp_step(repo: Path, stamper: Stamper, say: Callable[[str], None]) -> None:
+def _stamp_step(repo: Path, stamper: Stamper, say: Callable[[str], None], git_env: Mapping[str, str] | None = None) -> None:
     import export_paper_tables as ept
 
     if not stamp_reasons(repo):
@@ -711,7 +726,7 @@ def _stamp_step(repo: Path, stamper: Stamper, say: Callable[[str], None]) -> Non
             _restore(repo, *left)
         raise
     rev = ept.content_revision(repo)
-    _commit(repo, f"paper: build stamp names the content commit {rev} (D111)", STAMP)
+    _commit(repo, f"paper: build stamp names the content commit {rev} (D111)", STAMP, git_env=git_env)
     say(f"stamp: committed, names {rev}")
 
 
@@ -728,9 +743,15 @@ def close(
     stamper: Stamper = retake_stamp,
     sleep: Callable[[float], None] = time.sleep,
     say: Callable[[str], None] = print,
+    git_env: Mapping[str, str] | None = None,
 ) -> dict[str, Any]:
     """Record the green run of the pushed HEAD and retake what depends on it. Raises `Refusal`
-    with nothing written when a precondition fails. Returns what the record holds."""
+    with nothing written when a precondition fails. Returns what the record holds.
+
+    `git_env` is a test seam: when given, the close's own git writes run under
+    `controlled_git_environment(git_env)`. The real close passes none and keeps the
+    operator's ordinary git identity and configuration.
+    """
     import observe_ci_runs as ocr
 
     why_not = crs.history_available(repo)
@@ -747,7 +768,7 @@ def close(
     # Already closed, or closed but for the stamp (an interrupted close): no network needed.
     reasons, recorded = record_reasons(repo)
     if recorded is not None and not reasons:
-        _stamp_step(repo, stamper, say)
+        _stamp_step(repo, stamper, say, git_env=git_env)
         final, recorded = check_closed(repo)
         if final or recorded is None:
             raise Refusal(final)
@@ -806,9 +827,10 @@ def close(
         f"ci-runs: the run record retaken for {branch} at {head_sha[:12]}, whose run {run['id']} concluded success in every job; "
         "the handoff says which commit the record is of (make ci-record-close, D140)",
         *RECORD_FILES,
+        git_env=git_env,
     )
     say(f"record: committed, run {run['id']} on {head_sha[:12]}")
-    _stamp_step(repo, stamper, say)
+    _stamp_step(repo, stamper, say, git_env=git_env)
     final, recorded = check_closed(repo)
     if final or recorded is None:
         raise Refusal([f"the close was committed and its own check fails; nothing was pushed: {r}" for r in final])

@@ -14,6 +14,16 @@ in-memory answers standing in for GitHub, and checks the settlement invariant en
 - repeating the close moves the debt to the newest closed head instead of pretending it away.
 
 Nothing here contacts the network. The scripted run ids are rehearsal labels, not evidence.
+
+Git identity is part of the scratch fixture, never of the machine running the rehearsal:
+
+- the scratch repository carries local `user.name` and `user.email` entries;
+- the production close is called with a controlled git environment for its own writes: every
+  ambient `GIT_*` variable and `EMAIL` is stripped, global and system git configuration are
+  `/dev/null`, and `HOME`/`XDG_CONFIG_HOME` are empty scratch directories;
+- the real close is unchanged. `ci_record_close.close` uses this environment only when its
+  test-seam `git_env` argument is supplied; with its default, an operator's ordinary git
+  identity and configuration still apply.
 """
 
 from __future__ import annotations
@@ -36,30 +46,46 @@ import observe_ci_runs as ocr  # noqa: E402
 
 BRANCH = "rehearsal/integrated"
 PREVIOUS = "rehearsal/previous"
-_GIT_ENV = {
-    "GIT_AUTHOR_NAME": "settlement-rehearsal",
-    "GIT_AUTHOR_EMAIL": "rehearsal@example.invalid",
-    "GIT_COMMITTER_NAME": "settlement-rehearsal",
-    "GIT_COMMITTER_EMAIL": "rehearsal@example.invalid",
+NAME = "settlement-rehearsal"
+EMAIL = "rehearsal@example.invalid"
+IDENTITY = f"{NAME} <{EMAIL}>"
+_GIT_CONFIG_ENV = {
     "GIT_CONFIG_GLOBAL": os.devnull,
     "GIT_CONFIG_SYSTEM": os.devnull,
 }
 
 
+def _git_overrides(home: Path, xdg_home: Path) -> dict[str, str]:
+    """The controlled environment additions for rehearsal git commands.
+
+    Identity is deliberately absent: it must come from the scratch repository's local config,
+    so a global identity cannot silently satisfy the production close.
+    """
+    return {
+        **_GIT_CONFIG_ENV,
+        "HOME": str(home),
+        "XDG_CONFIG_HOME": str(xdg_home),
+    }
+
+
 class Scratch:
-    def __init__(self, root: Path) -> None:
+    def __init__(self, root: Path, home: Path, xdg_home: Path) -> None:
         self.root = root
+        self.git_env = _git_overrides(home, xdg_home)
         self.clock = 1_800_000_000
         self.git("init", "-q", "-b", BRANCH)
+        self.git("config", "user.name", NAME)
+        self.git("config", "user.email", EMAIL)
 
     def git(self, *args: str) -> str:
         self.clock += 1
-        env = {
-            **os.environ,
-            **_GIT_ENV,
-            "GIT_AUTHOR_DATE": f"{self.clock} +0000",
-            "GIT_COMMITTER_DATE": f"{self.clock} +0000",
-        }
+        env = crc.controlled_git_environment(
+            {
+                **self.git_env,
+                "GIT_AUTHOR_DATE": f"{self.clock} +0000",
+                "GIT_COMMITTER_DATE": f"{self.clock} +0000",
+            }
+        )
         return subprocess.run(
             ["git", "-C", str(self.root), *args], capture_output=True, text=True, check=True, env=env
         ).stdout.strip()
@@ -181,7 +207,14 @@ def _observer(scripted: dict[str, Any], calls: list[tuple[str, ...]]) -> Any:
     return observe
 
 
-def _close(root: Path, sha: str, run_id: int, scripted: dict[str, Any], calls: list[tuple[str, ...]]) -> dict[str, Any]:
+def _close(
+    root: Path,
+    sha: str,
+    run_id: int,
+    scripted: dict[str, Any],
+    calls: list[tuple[str, ...]],
+    git_env: dict[str, str],
+) -> dict[str, Any]:
     return crc.close(
         root,
         prober=_probe(sha, run_id),
@@ -189,6 +222,7 @@ def _close(root: Path, sha: str, run_id: int, scripted: dict[str, Any], calls: l
         stamper=_stamper,
         sleep=lambda _seconds: None,
         say=lambda _line: None,
+        git_env=git_env,
     )
 
 
@@ -223,7 +257,7 @@ def _owed(scratch: Scratch) -> list[str]:
 def _expect_refusal(scratch: Scratch, sha: str, run_id: int, scripted: dict[str, Any], want: str) -> None:
     before = scratch.git("rev-parse", "HEAD")
     try:
-        _close(scratch.root, sha, run_id, scripted, [])
+        _close(scratch.root, sha, run_id, scripted, [], scratch.git_env)
     except crc.Refusal as exc:
         if not any(want in reason for reason in exc.reasons):
             raise AssertionError(f"refusal lacks {want!r}: {exc.reasons}") from exc
@@ -236,10 +270,17 @@ def _expect_refusal(scratch: Scratch, sha: str, run_id: int, scripted: dict[str,
 def rehearse() -> dict[str, Any]:
     """Run the two-close settlement cycle twice. Returns short SHAs and the exact-SHA calls made."""
     with tempfile.TemporaryDirectory(prefix="vernier-settlement-rehearsal-") as tmp:
-        scratch = Scratch(Path(tmp))
+        base = Path(tmp)
+        home = base / "home"
+        home.mkdir()
+        xdg_home = base / "xdg-home"
+        xdg_home.mkdir()
+        root = base / "repo"
+        root.mkdir()
+        scratch = Scratch(root, home, xdg_home)
         first_candidate = _initial_tree(scratch)
         calls: list[tuple[str, ...]] = []
-        _close(scratch.root, first_candidate, 100, _observation(first_candidate, 100), calls)
+        _close(scratch.root, first_candidate, 100, _observation(first_candidate, 100), calls, scratch.git_env)
         first_left = scratch.git("rev-parse", "HEAD")
         if _owed(scratch) != [first_left]:
             raise AssertionError("the first close did not leave exactly its own closed head owed")
@@ -267,6 +308,7 @@ def rehearse() -> dict[str, Any]:
             200,
             _observation(second_candidate, 200, named_runs={first_left: [settled_run]}),
             calls,
+            scratch.git_env,
         )
         second_left = scratch.git("rev-parse", "HEAD")
         seen = close_runs.witness(scratch.root)
@@ -281,6 +323,7 @@ def rehearse() -> dict[str, Any]:
             300,
             _observation(third_candidate, 300, named_runs={second_left: [second_settled_run]}),
             calls,
+            scratch.git_env,
         )
         third_left = scratch.git("rev-parse", "HEAD")
         seen = close_runs.witness(scratch.root)
@@ -299,12 +342,17 @@ def rehearse() -> dict[str, Any]:
             for run in close["left_head_runs"]:
                 if run["held_by"] == close["left_head"]:
                     raise AssertionError("a closed head held its own run")
+        identities = set(scratch.git("log", "--format=%an <%ae> / %cn <%ce>").splitlines())
+        expected_identity = f"{IDENTITY} / {IDENTITY}"
+        if identities != {expected_identity}:
+            raise AssertionError(f"a scratch commit did not use the fixture identity: {sorted(identities)}")
         return {
             "first_owed_then_settled": first_left[:12],
             "second_owed_then_settled": second_left[:12],
             "still_owed_by_construction": third_left[:12],
             "exact_commit_calls": [tuple(sha[:12] for sha in call) for call in exact_calls],
             "settled_states": {key[:12]: value for key, value in states.items()},
+            "commit_identity": expected_identity,
         }
 
 
