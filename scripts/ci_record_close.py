@@ -256,7 +256,7 @@ def listed_runs(snapshot: dict[str, Any]) -> dict[str, Any]:
 
 def runs_filed(repo: Path) -> dict[str, str]:
     """run id -> the directory under docs/observations/ that committed evidence of it sits in,
-    the runs held under `ci-runs-held/` included (D223: the fourteenth integration's first
+    the runs held under `ci-runs-held/` included (D229: the fourteenth integration's first
     phase-10 retake dropped the held run 46605091535 and the close's own judgement had not
     counted the held directories among the evidence)."""
     import observe_ci_runs as ocr

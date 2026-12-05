@@ -6898,7 +6898,7 @@ Written on `hillclimb/w14/vernier-deff-interval-regeneration-boundary`, cut from
 
 **Reversal.** Revert this entry's commit: `check` is D211's again, the two tests go, the kept run stays as an observation. A record that held only because of this entry is then a record of another check and must be retaken; by the paragraph above it cannot hold until the owner decides otherwise. Reverting D211 (D221's reversal) reverts this with it.
 
-## D223 — A retake of the CI run record carries the previous record forward or is refused: every branch it names, never fewer runs per branch, and no run committed evidence is filed under, a held run among them (2026-12-05 UTC)
+## D229 — A retake of the CI run record carries the previous record forward or is refused: every branch it names, never fewer runs per branch, and no run committed evidence is filed under, a held run among them (2026-12-05 UTC)
 
 **Status.** Tooling, in force. Closes the wave-14 integration's residual finding 5: "`docs/CLOSE-CHAIN.md` phase 10 does not say that `ALSO` must carry every branch the previous record named; `ci-record-close` does this itself, `ci-runs-all` does not." No registered analysis, label, membership file, frozen or registered file is changed; no gate of `make validate` is loosened.
 

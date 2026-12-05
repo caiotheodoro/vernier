@@ -1,4 +1,4 @@
-"""A retake of the CI run record carries the previous record forward, or is refused (D223).
+"""A retake of the CI run record carries the previous record forward, or is refused (D229).
 
 Writing `docs/CI-RUNS.json` replaces the committed record whole. The fourteenth integration's
 first phase-10 retake passed two branches in `ALSO`, so the record named three branches and
@@ -163,7 +163,7 @@ def test_a_run_listed_only_in_a_heads_table_still_counts() -> None:
     assert ocr.dropped_evidence_reasons(tmp, before, after) == []
 
 
-# --- the close counts the held directories among the evidence (D223) ----------------------------
+# --- the close counts the held directories among the evidence (D229) ----------------------------
 
 
 def test_the_close_counts_a_held_run_as_evidence(tmp_path: Path) -> None:

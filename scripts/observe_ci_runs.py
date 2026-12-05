@@ -42,7 +42,7 @@ is. The snapshot says under `unfiltered_listing` how much was read and names eve
 and where; a run that could not be read from its own URL is added as the listing gave it and
 marked, and `scripts/ci_record_close.py` refuses a record that holds one.
 
-Carrying the previous record forward (D223). Writing a new snapshot replaces the committed
+Carrying the previous record forward (D229). Writing a new snapshot replaces the committed
 one whole, so a retake that names fewer branches than the committed record drops those
 branches' runs from it — the fourteenth integration's first phase-10 retake named two branches
 in `ALSO` and dropped the held run 46605091535 with the rest, caught after the fact by the
@@ -671,7 +671,7 @@ def render(snapshot: dict[str, Any]) -> str:
         *green_chain_lead(snapshot),
     ]
     if snapshot.get(CARRIED_KEY):
-        # Optional key (D223): a snapshot without it named only the branches it was asked for.
+        # Optional key (D229): a snapshot without it named only the branches it was asked for.
         lines += [
             "Carried forward from the record this one replaces: " + ", ".join(f"`{b}`" for b in snapshot[CARRIED_KEY]) + ". These",
             "branches are listed because the previous record named them, not because this observation was asked",
@@ -743,8 +743,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--branch", action="append", default=[], help="a branch to observe; repeatable")
     parser.add_argument("--all-branches", action="store_true", help="also record, for the head of every branch of the remote, the runs of the workflow")
     parser.add_argument("--contained-in", metavar="BRANCH", help="with --all-branches: for every head, whether it is an ancestor of this branch's head, and the failed steps of a failed newest run")
-    parser.add_argument("--runs", type=int, default=None, metavar="N", help=f"how many of a named branch's newest runs to record, 1 to 100 (default {RUNS_PER_BRANCH}); never fewer than the committed record had (D223); recorded in the snapshot when it is not the default")
-    parser.add_argument("--drop-branch", action="append", default=[], metavar="BRANCH", help="deliberately drop a branch the committed record names from this retake; repeatable. A run committed evidence is filed under is never dropped (D223)")
+    parser.add_argument("--runs", type=int, default=None, metavar="N", help=f"how many of a named branch's newest runs to record, 1 to 100 (default {RUNS_PER_BRANCH}); never fewer than the committed record had (D229); recorded in the snapshot when it is not the default")
+    parser.add_argument("--drop-branch", action="append", default=[], metavar="BRANCH", help="deliberately drop a branch the committed record names from this retake; repeatable. A run committed evidence is filed under is never dropped (D229)")
     parser.add_argument("--render", action="store_true", help="re-render docs/CI-RUNS.md from the committed json; no network")
     args = parser.parse_args(argv)
     if args.contained_in and not args.all_branches:
@@ -756,7 +756,7 @@ def main(argv: list[str] | None = None) -> int:
     elif not args.branch and not args.all_branches:
         parser.error("name at least one --branch, or --all-branches (or --render)")
     else:
-        # D223: the write replaces the committed record whole, so the branches it names are
+        # D229: the write replaces the committed record whole, so the branches it names are
         # carried forward rather than dropped, and a run committed evidence is filed under is
         # never lost. Both judgements are made before anything is written.
         previous = json.loads(SNAPSHOT_PATH.read_text()) if SNAPSHOT_PATH.is_file() else None

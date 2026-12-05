@@ -194,7 +194,7 @@ recorded yet. `make ci-runs-all` takes `ALSO="branch ..."` for further branches 
 run. Every branch the committed record names is carried forward whether or not it is named, never
 fewer runs per branch than the record had, and a run committed evidence is filed under — a run
 held under `docs/observations/ci-runs-held/` among them — refuses the write rather than drop
-(D223); `ALSO` adds a branch the record does not already name.
+(D229); `ALSO` adds a branch the record does not already name.
 
 **Limits.** No gate reads a decision entry, so a false sentence in one is contradicted by the
 handoff of the same commit and not refused. An integration without a merge commit is not seen.
