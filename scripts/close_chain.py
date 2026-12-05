@@ -203,8 +203,8 @@ SNAPSHOTS = Phase(
 )  # fmt: skip
 CONTINUITY_PHASE = Phase("hf-plan-continuity", "make hf-plan-continuity", CONTINUITY, retakes=("hf-plan-continuity",), requires=("hf-plan",), what="offline; after the commit that holds the plan")
 RUN_RECORD_PHASE = Phase(
-    "ci-runs-record", "make close-runs-settlement-plan && make ci-runs-all BRANCH=<this branch> ALSO=<every earlier branch with a red head> HEAD_SHA=<every owed closed head it prints> && make ci-runs-status", (*RUN_RECORD, HANDOFF_BLOCK),
-    what="network, read-only; after the run of every pushed head has finished, so no run it lists can still end red",
+    "ci-runs-record", "make close-runs-settlement-plan && make ci-runs-all BRANCH=<this branch> HEAD_SHA=<every owed closed head it prints> && make ci-runs-status", (*RUN_RECORD, HANDOFF_BLOCK),
+    what="network, read-only; after the run of every pushed head has finished, so no run it lists can still end red. The retake carries forward every branch the committed record names and never fewer runs per branch than it had (D229): ALSO names only a branch the record does not, HEAD_SHA reads exact owed closed commits (D224), and a run committed evidence is filed under — a held run among them — refuses the write rather than drop",
 )  # fmt: skip
 LEDGER_PHASE = Phase("ci-red-ledger", "make ci-red-history", LEDGER, retakes=("ci-red-ledger",), what="offline; `make check-ci-red-history STRICT=1` passes after it")
 RUNS_SETTLED = Phase(

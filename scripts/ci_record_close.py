@@ -255,25 +255,20 @@ def listed_runs(snapshot: dict[str, Any]) -> dict[str, Any]:
 
 
 def runs_filed(repo: Path) -> dict[str, str]:
-    """run id -> the directory under docs/observations/ that committed evidence of it sits in."""
-    filed: dict[str, str] = {}
-    for rel in OBSERVATION_DIRS:
-        base = repo / rel
-        for directory in sorted(p for p in base.iterdir() if p.is_dir()) if base.is_dir() else []:
-            filed.setdefault(directory.name, f"{rel}/{directory.name}")
-    return filed
+    """run id -> the directory under docs/observations/ that committed evidence of it sits in,
+    the runs held under `ci-runs-held/` included (D229: the fourteenth integration's first
+    phase-10 retake dropped the held run 46605091535 and the close's own judgement had not
+    counted the held directories among the evidence)."""
+    import observe_ci_runs as ocr
+
+    return ocr.evidence_runs(repo)
 
 
 def dropped_run_reasons(repo: Path, previous: dict[str, Any], taken: dict[str, Any]) -> list[str]:
     """A retake must not lose a run committed evidence is filed under (D153)."""
-    before, after = listed_runs(previous), listed_runs(taken)
-    reasons = []
-    for run_id, where in runs_filed(repo).items():
-        if run_id in before and run_id not in after:
-            reasons.append(f"the retake no longer lists run {run_id}, which `{where}/` is filed under: name its branch in ALSO or raise RUNS")
-        elif run_id in before and before[run_id] != after[run_id]:
-            reasons.append(f"the retake lists run {run_id} on {str(after[run_id])[:12]}; the committed record had it on {str(before[run_id])[:12]}")
-    return reasons
+    import observe_ci_runs as ocr
+
+    return ocr.dropped_evidence_reasons(repo, previous, taken)
 
 
 def retake_arguments(previous: dict[str, Any], branch: str, also: list[str], runs: int | None) -> tuple[list[str], int]:

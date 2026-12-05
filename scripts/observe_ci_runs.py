@@ -47,6 +47,21 @@ is. The snapshot says under `unfiltered_listing` how much was read and names eve
 and where; a run that could not be read from its own URL is added as the listing gave it and
 marked, and `scripts/ci_record_close.py` refuses a record that holds one.
 
+Carrying the previous record forward (D229). Writing a new snapshot replaces the committed
+one whole, so a retake that names fewer branches than the committed record drops those
+branches' runs from it — the fourteenth integration's first phase-10 retake named two branches
+in `ALSO` and dropped the held run 46605091535 with the rest, caught after the fact by the
+test subset. So a write carries
+forward every branch the committed record names, whether or not it was asked for: `--branch`
+and `ALSO` add to the record, they do not delimit it. `--drop-branch NAME` removes a branch
+deliberately, and the snapshot says under `carried_forward` which branches are listed because
+the previous record named them. Two things are never dropped silently. The number of runs per
+branch never goes below what the committed record had (raise it with `--runs`; it ratchets),
+and a run that committed evidence under `docs/observations/` is filed under — a run held under
+`ci-runs-held/` among them — must still be listed, on the same commit, or the write is refused
+with nothing written. A branch deleted on the remote still answers the `?branch=` filter, so
+carrying one forward costs nothing but its rows.
+
 A run is recorded for the commit it ran on. Committing this record makes a new commit, whose
 own run is by construction not in the record: the snapshot says which commits it saw.
 
@@ -81,6 +96,10 @@ WORKFLOW_FILE = "ci.yml"
 API = "https://api.github.com"
 RUNS_PER_BRANCH = 5
 UNFILTERED_KEY = "unfiltered_listing"
+CARRIED_KEY = "carried_forward"
+# The directories committed evidence of a run is filed under. `scripts/ci_record_close.py`
+# holds the same list for the close's own judgement of a retake; the held runs are in both.
+EVIDENCE_DIRS = ("docs/observations/ci-runs", "docs/observations/ci-logs", "docs/observations/ci-runs-held")
 UNFILTERED_PAGES = 3  # of 100 runs each, newest first: what the unfiltered reading covers
 OWN_URL, LISTING_ONLY = "the run's own URL", "the unfiltered listing only"
 _UA = "vernier-observe-ci-runs (read-only)"
@@ -350,6 +369,61 @@ def observe(
     # Optional key (D178): a snapshot without it was taken from the filtered listings alone and renders as it always did.
     snapshot[UNFILTERED_KEY] = unfiltered.record()
     return snapshot
+
+
+def evidence_runs(repo: Path) -> dict[str, str]:
+    """run id -> the directory under docs/observations/ that committed evidence of it sits in,
+    the held runs included. `scripts/ci_record_close.py` delegates its own account here."""
+    filed: dict[str, str] = {}
+    for rel in EVIDENCE_DIRS:
+        base = repo / rel
+        for directory in sorted(p for p in base.iterdir() if p.is_dir()) if base.is_dir() else []:
+            filed.setdefault(directory.name, f"{rel}/{directory.name}")
+    return filed
+
+
+def listed_runs(snapshot: dict[str, Any]) -> dict[str, Any]:
+    """run id -> the commit the record lists it on, from every place it lists a run."""
+    runs: dict[str, Any] = {}
+    for record in (snapshot.get("branches") or {}).values():
+        for run in record.get("runs") or []:
+            runs[str(run.get("id"))] = run.get("head_sha")
+    for head in (snapshot.get("remote_heads") or {}).get("heads", []):
+        for run in head.get("runs_for_head") or []:
+            runs.setdefault(str(run.get("id")), head.get("head_sha"))
+    return runs
+
+
+def dropped_evidence_reasons(repo: Path, previous: dict[str, Any], taken: dict[str, Any]) -> list[str]:
+    """Why `taken` cannot replace `previous`: a run committed evidence is filed under — a run
+    held under `ci-runs-held/` among them — would stop being listed, or move to another commit.
+    Empty when no such run is lost. Pure: same judgement before a write and in a test."""
+    before, after = listed_runs(previous), listed_runs(taken)
+    reasons = []
+    for run_id, where in evidence_runs(repo).items():
+        if run_id in before and run_id not in after:
+            reasons.append(
+                f"the retake no longer lists run {run_id}, which `{where}/` is filed under: "
+                "name its branch in ALSO (it is carried forward if the committed record names the branch) or raise RUNS"
+            )
+        elif run_id in before and before[run_id] != after[run_id]:
+            reasons.append(f"the retake lists run {run_id} on {str(after[run_id])[:12]}; the committed record had it on {str(before[run_id])[:12]}")
+    return reasons
+
+
+def retake_plan(previous: dict[str, Any] | None, asked: list[str], dropped: list[str], runs: int) -> tuple[list[str], list[str], int]:
+    """The branches a write observes, the ones carried forward, and the runs per branch.
+
+    Every branch the committed record names is carried forward unless it is named in
+    `dropped`; the runs per branch never go below what the record had. Pure."""
+    if previous is None:
+        return sorted(set(asked)), [], runs
+    named = set((previous.get("branches") or {}))
+    forget = set(dropped)
+    branches = sorted((set(asked) | named) - forget)
+    carried = sorted(named - set(asked) - forget)
+    had = int(previous.get("runs_per_branch") or 0)
+    return branches, carried, max(had, runs)
 
 
 def unfiltered_reasons(snapshot: dict[str, Any]) -> list[str]:
@@ -657,6 +731,15 @@ def render(snapshot: dict[str, Any]) -> str:
         "",
         *green_chain_lead(snapshot),
     ]
+    if snapshot.get(CARRIED_KEY):
+        # Optional key (D229): a snapshot without it named only the branches it was asked for.
+        lines += [
+            "Carried forward from the record this one replaces: " + ", ".join(f"`{b}`" for b in snapshot[CARRIED_KEY]) + ". These",
+            "branches are listed because the previous record named them, not because this observation was asked",
+            "for them: a retake that dropped them would drop their runs with them. A branch is removed only",
+            "deliberately (`--drop-branch`).",
+            "",
+        ]
     for branch, record in snapshot["branches"].items():
         lines += [f"## `{branch}`", ""]
         if record["http_status"] != 200:
@@ -723,13 +806,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--branch", action="append", default=[], help="a branch to observe; repeatable")
     parser.add_argument("--all-branches", action="store_true", help="also record, for the head of every branch of the remote, the runs of the workflow")
     parser.add_argument("--contained-in", metavar="BRANCH", help="with --all-branches: for every head, whether it is an ancestor of this branch's head, and the failed steps of a failed newest run")
-    parser.add_argument("--runs", type=int, default=RUNS_PER_BRANCH, metavar="N", help=f"how many of a named branch's newest runs to record, 1 to 100 (default {RUNS_PER_BRANCH}); recorded in the snapshot when it is not the default")
+    parser.add_argument("--runs", type=int, default=None, metavar="N", help=f"how many of a named branch's newest runs to record, 1 to 100 (default {RUNS_PER_BRANCH}); never fewer than the committed record had (D229); recorded in the snapshot when it is not the default")
     parser.add_argument("--head-sha", action="append", default=[], metavar="SHA", help="an exact commit whose workflow runs are read under named_heads; repeatable")
+    parser.add_argument("--drop-branch", action="append", default=[], metavar="BRANCH", help="deliberately drop a branch the committed record names from this retake; repeatable. A run committed evidence is filed under is never dropped (D229)")
     parser.add_argument("--render", action="store_true", help="re-render docs/CI-RUNS.md from the committed json; no network")
     args = parser.parse_args(argv)
     if args.contained_in and not args.all_branches:
         parser.error("--contained-in needs --all-branches")
-    if not 1 <= args.runs <= 100:
+    if args.runs is not None and not 1 <= args.runs <= 100:
         parser.error("--runs is 1 to 100: one page of the API")
     if args.render:
         snapshot = json.loads(SNAPSHOT_PATH.read_text())
@@ -740,7 +824,27 @@ def main(argv: list[str] | None = None) -> int:
         bad = [sha for sha in args.head_sha if not re.fullmatch(r"[0-9a-f]{40}", sha)]
         if bad:
             parser.error("--head-sha is a full lowercase commit SHA; got " + ", ".join(bad))
-        snapshot = observe(args.branch, all_branches=args.all_branches, contained_in=args.contained_in, runs=args.runs, head_shas=args.head_sha)
+        # D229: the write replaces the committed record whole, so the branches it names are
+        # carried forward rather than dropped, and a run committed evidence is filed under is
+        # never lost. Both judgements are made before anything is written.
+        previous = json.loads(SNAPSHOT_PATH.read_text()) if SNAPSHOT_PATH.is_file() else None
+        branches, carried, runs = retake_plan(previous, args.branch, args.drop_branch, args.runs or RUNS_PER_BRANCH)
+        if carried:
+            print(f"observe-ci-runs: carried forward from the committed record: {', '.join(carried)}")
+        if previous is not None and runs != (args.runs or RUNS_PER_BRANCH):
+            print(f"observe-ci-runs: the committed record had {runs} runs per branch; never fewer")
+        snapshot = observe(branches, all_branches=args.all_branches, contained_in=args.contained_in, runs=runs, head_shas=args.head_sha)
+        if carried:
+            snapshot[CARRIED_KEY] = carried
+        if previous is not None:
+            # The evidence is of the same tree the record sits in: SNAPSHOT_PATH.parents, not
+            # this script's checkout, so a test or a clone both scan their own.
+            reasons = dropped_evidence_reasons(SNAPSHOT_PATH.parent.parent, previous, snapshot)
+            if reasons:
+                for reason in reasons:
+                    print(f"observe-ci-runs: refused: {reason}", file=sys.stderr)
+                print("observe-ci-runs: nothing written", file=sys.stderr)
+                return 1
         SNAPSHOT_PATH.write_text(json.dumps(snapshot, indent=2, sort_keys=True) + "\n")
     RENDERED_PATH.write_text(render(snapshot))
     for branch, record in snapshot["branches"].items():
