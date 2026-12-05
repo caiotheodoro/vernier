@@ -197,8 +197,8 @@ def test_the_package_changes_nothing_and_names_the_rules_authority() -> None:
 
 def test_the_late_entry_records_the_assertions_changed_during_the_close() -> None:
     decisions = (_REPO / "docs" / "DECISIONS.md").read_text()
-    start = decisions.index("## D223 — A hostile reading of the fourteenth close")
-    entry = decisions[start:]
+    start = decisions.index("A hostile reading of the fourteenth close and of its verifier")
+    entry = decisions[start:]  # content, not the lane's temporary entry number: integrations renumber entries
     assert "`3fb352e` changed two assertions" in entry
     assert "missing dated record, written late" in entry
     assert "does not make it owner-approved" in entry
