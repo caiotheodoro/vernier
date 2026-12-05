@@ -102,8 +102,8 @@
   },
   "removal_rehearsal": {
     "generated_by": "scripts/history_waiver_followup.py rehearse-removal --validate",
-    "observed_at": "2026-12-04T07:59:13Z",
-    "head_commit": "b98baf303bcdac822105ebddc544c83eb0164eb0",
+    "observed_at": "2026-12-05T16:03:47Z",
+    "head_commit": "9a4c826484b814af58719ea6defeb5f8e50367d6",
     "worktree_clean": true,
     "removal_inputs_sha256": "1aef12ca4d1aa63837d79b484832ffeb687f7a29507d994267cd86de76ec6c99",
     "python": "3.11.18",
@@ -125,7 +125,7 @@
             "23 passed, 1 skipped"
           ],
           "test_files_failed": [],
-          "log_sha256": "dc78eca67cd282da62de3006d6d13f24dfa2b16fc3129b8db4b854d02cca29b6",
+          "log_sha256": "f9d6ed276a89abd4260909918fd2031892acaac2e38979fcdaca408722129dd8",
           "changed": []
         },
         "ok": true
@@ -167,7 +167,7 @@
         "expect": "the text before is a prefix of the text after; one entry appended, numbered next",
         "observed": {
           "appended": [
-            "D223"
+            "D232"
           ]
         },
         "ok": true
@@ -250,7 +250,7 @@
         "observed": {
           "exit": 2,
           "pytest": [
-            "4 failed, 3440 passed, 25 skipped"
+            "4 failed, 3534 passed, 25 skipped"
           ],
           "targets_failed": [
             "check-hf-publish",
@@ -270,7 +270,7 @@
             "tests/test_snapshot_freshness.py"
           ],
           "rule": "D211: the three required snapshot test files fail; a conditional one fails if and only if it failed before the removal",
-          "log_sha256": "3005a51524a9d45669086cb85281fe42596363b0d81753bdf05b04faba6873c3"
+          "log_sha256": "529ce20999476610ea633c96882aeecb589c95c88890f98b7aa5fa298dc8856f"
         },
         "ok": true
       }
