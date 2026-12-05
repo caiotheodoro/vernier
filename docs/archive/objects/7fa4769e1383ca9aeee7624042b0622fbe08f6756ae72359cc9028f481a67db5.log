@@ -1,0 +1,1360 @@
+﻿2026-12-04T09:46:10.1137108Z Current runner version: '2.338.2'
+2026-12-04T09:46:10.1176385Z ##[group]Runner Image Provisioner
+2026-12-04T09:46:10.1177877Z Hosted Compute Agent
+2026-12-04T09:46:10.1178834Z Version: 20261111.635
+2026-12-04T09:46:10.1179981Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-04T09:46:10.1181289Z Build Date: 2026-11-11T01:49:01Z
+2026-12-04T09:46:10.1182459Z Worker ID: {4d11a40e-55c8-4e91-b65d-025639a05ce7}
+2026-12-04T09:46:10.1183883Z Region: eastus2
+2026-12-04T09:46:10.1184833Z Cloud: Azure
+2026-12-04T09:46:10.1185784Z ##[endgroup]
+2026-12-04T09:46:10.1188297Z ##[group]Operating System
+2026-12-04T09:46:10.1189289Z Ubuntu
+2026-12-04T09:46:10.1190208Z 24.04.5
+2026-12-04T09:46:10.1191129Z LTS
+2026-12-04T09:46:10.1192100Z ##[endgroup]
+2026-12-04T09:46:10.1193146Z ##[group]Runner Image
+2026-12-04T09:46:10.1194392Z Image: ubuntu-24.04
+2026-12-04T09:46:10.1195422Z Version: 20261129.29.1
+2026-12-04T09:46:10.1197887Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-04T09:46:10.1200711Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-04T09:46:10.1202565Z ##[endgroup]
+2026-12-04T09:46:10.1204613Z ##[group]GITHUB_TOKEN Permissions
+2026-12-04T09:46:10.1208238Z Contents: read
+2026-12-04T09:46:10.1209263Z Metadata: read
+2026-12-04T09:46:10.1210265Z ##[endgroup]
+2026-12-04T09:46:10.1213485Z Secret source: Actions
+2026-12-04T09:46:10.1215308Z Cache mode: write
+2026-12-04T09:46:10.1217074Z Prepare workflow directory
+2026-12-04T09:46:10.1805375Z Prepare all required actions
+2026-12-04T09:46:10.1878674Z Getting action download info
+2026-12-04T09:46:10.3942768Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-04T09:46:10.5532384Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-04T09:46:10.6812984Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-04T09:46:10.8871107Z Complete job name: validate
+2026-12-04T09:46:10.9863486Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-04T09:46:10.9864773Z with:
+2026-12-04T09:46:10.9865210Z   fetch-depth: 0
+2026-12-04T09:46:10.9865672Z   persist-credentials: false
+2026-12-04T09:46:10.9866204Z   repository: caiotheodoro/vernier
+2026-12-04T09:46:10.9869985Z   token: ***
+2026-12-04T09:46:10.9870411Z   ssh-strict: true
+2026-12-04T09:46:10.9870846Z   ssh-user: git
+2026-12-04T09:46:10.9871260Z   clean: true
+2026-12-04T09:46:10.9871703Z   sparse-checkout-cone-mode: true
+2026-12-04T09:46:10.9872235Z   fetch-tags: false
+2026-12-04T09:46:10.9872689Z   show-progress: true
+2026-12-04T09:46:10.9873129Z   lfs: false
+2026-12-04T09:46:10.9873531Z   submodules: false
+2026-12-04T09:46:10.9874120Z   set-safe-directory: true
+2026-12-04T09:46:10.9874629Z   allow-unsafe-pr-checkout: false
+2026-12-04T09:46:10.9875476Z env:
+2026-12-04T09:46:10.9875935Z   VERNIER_KEEP_DRIFT: ci-provenance/drift
+2026-12-04T09:46:10.9876486Z ##[endgroup]
+2026-12-04T09:46:11.3182532Z Syncing repository: caiotheodoro/vernier
+2026-12-04T09:46:11.3184800Z ##[group]Getting Git version info
+2026-12-04T09:46:11.3185528Z Working directory is '/home/runner/work/vernier/vernier'
+2026-12-04T09:46:11.3186555Z [command]/usr/bin/git version
+2026-12-04T09:46:11.3272910Z git version 2.56.1
+2026-12-04T09:46:11.3302637Z ##[endgroup]
+2026-12-04T09:46:11.3309375Z Temporarily overriding HOME='/home/runner/work/_temp/d0914ffd-0cc2-42ae-b9eb-97c2360a5079' before making global git config changes
+2026-12-04T09:46:11.3311788Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T09:46:11.3315335Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/vernier/vernier
+2026-12-04T09:46:11.3371938Z Deleting the contents of '/home/runner/work/vernier/vernier'
+2026-12-04T09:46:11.3376563Z ##[group]Initializing the repository
+2026-12-04T09:46:11.3380454Z [command]/usr/bin/git init /home/runner/work/vernier/vernier
+2026-12-04T09:46:11.3549999Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-04T09:46:11.3551555Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-04T09:46:11.3552503Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-04T09:46:11.3553352Z hint: call:
+2026-12-04T09:46:11.3554182Z hint:
+2026-12-04T09:46:11.3555290Z hint: 	git config --global init.defaultBranch <name>
+2026-12-04T09:46:11.3556604Z hint:
+2026-12-04T09:46:11.3557831Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-04T09:46:11.3559917Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-04T09:46:11.3561655Z hint:
+2026-12-04T09:46:11.3562541Z hint: 	git branch -m <name>
+2026-12-04T09:46:11.3563038Z hint:
+2026-12-04T09:46:11.3564172Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-04T09:46:11.3574409Z Initialized empty Git repository in /home/runner/work/vernier/vernier/.git/
+2026-12-04T09:46:11.3589278Z [command]/usr/bin/git remote add origin https://github.com/caiotheodoro/vernier
+2026-12-04T09:46:11.3666513Z ##[endgroup]
+2026-12-04T09:46:11.3667985Z ##[group]Disabling automatic garbage collection
+2026-12-04T09:46:11.3674901Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-04T09:46:11.3714207Z ##[endgroup]
+2026-12-04T09:46:11.3715571Z ##[group]Setting up auth
+2026-12-04T09:46:11.3723141Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T09:46:11.3770802Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T09:46:11.4197267Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T09:46:11.4245129Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T09:46:11.4487836Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T09:46:11.4533528Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T09:46:11.4777711Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-04T09:46:11.4913542Z ##[endgroup]
+2026-12-04T09:46:11.4929181Z ##[group]Fetching the repository
+2026-12-04T09:46:11.4930417Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-04T09:46:12.9826444Z From https://github.com/caiotheodoro/vernier
+2026-12-04T09:46:12.9828308Z  * [new branch]      hillclimb/w1-integrated-vernier -> origin/hillclimb/w1-integrated-vernier
+2026-12-04T09:46:12.9829624Z  * [new branch]      hillclimb/w1/vernier-adversarial -> origin/hillclimb/w1/vernier-adversarial
+2026-12-04T09:46:12.9830970Z  * [new branch]      hillclimb/w1/vernier-artifact-release -> origin/hillclimb/w1/vernier-artifact-release
+2026-12-04T09:46:12.9832285Z  * [new branch]      hillclimb/w1/vernier-coverage -> origin/hillclimb/w1/vernier-coverage
+2026-12-04T09:46:12.9833536Z  * [new branch]      hillclimb/w1/vernier-docs-release -> origin/hillclimb/w1/vernier-docs-release
+2026-12-04T09:46:12.9835282Z  * [new branch]      hillclimb/w1/vernier-negative-result -> origin/hillclimb/w1/vernier-negative-result
+2026-12-04T09:46:12.9836660Z  * [new branch]      hillclimb/w1/vernier-paper-layout -> origin/hillclimb/w1/vernier-paper-layout
+2026-12-04T09:46:12.9838012Z  * [new branch]      hillclimb/w1/vernier-privacy-ci -> origin/hillclimb/w1/vernier-privacy-ci
+2026-12-04T09:46:12.9840011Z  * [new branch]      hillclimb/w1/vernier-r2-tooling -> origin/hillclimb/w1/vernier-r2-tooling
+2026-12-04T09:46:12.9842110Z  * [new branch]      hillclimb/w1/vernier-repro -> origin/hillclimb/w1/vernier-repro
+2026-12-04T09:46:12.9843350Z  * [new branch]      hillclimb/w1/vernier-stats -> origin/hillclimb/w1/vernier-stats
+2026-12-04T09:46:12.9844860Z  * [new branch]      hillclimb/w10-integrated-vernier -> origin/hillclimb/w10-integrated-vernier
+2026-12-04T09:46:12.9846595Z  * [new branch]      hillclimb/w10/vernier-adversarial-w9-statistical-release-audit -> origin/hillclimb/w10/vernier-adversarial-w9-statistical-release-audit
+2026-12-04T09:46:12.9848713Z  * [new branch]      hillclimb/w10/vernier-boundary-heldout-survivor-research -> origin/hillclimb/w10/vernier-boundary-heldout-survivor-research
+2026-12-04T09:46:12.9850613Z  * [new branch]      hillclimb/w10/vernier-ci-indexing-robust-close -> origin/hillclimb/w10/vernier-ci-indexing-robust-close
+2026-12-04T09:46:12.9852258Z  * [new branch]      hillclimb/w10/vernier-dated-booleans-per-file -> origin/hillclimb/w10/vernier-dated-booleans-per-file
+2026-12-04T09:46:12.9854265Z  * [new branch]      hillclimb/w10/vernier-jackknife-coverage-validation -> origin/hillclimb/w10/vernier-jackknife-coverage-validation
+2026-12-04T09:46:12.9857385Z  * [new branch]      hillclimb/w10/vernier-judge-wording-tracked-gate -> origin/hillclimb/w10/vernier-judge-wording-tracked-gate
+2026-12-04T09:46:12.9859375Z  * [new branch]      hillclimb/w10/vernier-paper-rc-eye-read-completion -> origin/hillclimb/w10/vernier-paper-rc-eye-read-completion
+2026-12-04T09:46:12.9861088Z  * [new branch]      hillclimb/w10/vernier-privacy-absence-currentness -> origin/hillclimb/w10/vernier-privacy-absence-currentness
+2026-12-04T09:46:12.9862831Z  * [new branch]      hillclimb/w10/vernier-r2-c1c2-adjudication-design -> origin/hillclimb/w10/vernier-r2-c1c2-adjudication-design
+2026-12-04T09:46:12.9864926Z  * [new branch]      hillclimb/w10/vernier-waiver-d149-full-rehearsal -> origin/hillclimb/w10/vernier-waiver-d149-full-rehearsal
+2026-12-04T09:46:12.9866403Z  * [new branch]      hillclimb/w11-integrated-vernier -> origin/hillclimb/w11-integrated-vernier
+2026-12-04T09:46:12.9868430Z  * [new branch]      hillclimb/w11/vernier-adversarial-w10-statistical-release-audit -> origin/hillclimb/w11/vernier-adversarial-w10-statistical-release-audit
+2026-12-04T09:46:12.9870591Z  * [new branch]      hillclimb/w11/vernier-boundary-survivor-principled-refusals -> origin/hillclimb/w11/vernier-boundary-survivor-principled-refusals
+2026-12-04T09:46:12.9872479Z  * [new branch]      hillclimb/w11/vernier-heavy-tail-qualifier-precision -> origin/hillclimb/w11/vernier-heavy-tail-qualifier-precision
+2026-12-04T09:46:12.9874810Z  * [new branch]      hillclimb/w11/vernier-hf-space-publish-plan-continuity -> origin/hillclimb/w11/vernier-hf-space-publish-plan-continuity
+2026-12-04T09:46:12.9876629Z  * [new branch]      hillclimb/w11/vernier-paper-rc-merged-page-read -> origin/hillclimb/w11/vernier-paper-rc-merged-page-read
+2026-12-04T09:46:12.9878552Z  * [new branch]      hillclimb/w11/vernier-paper-read-dated-boolean-specificity -> origin/hillclimb/w11/vernier-paper-read-dated-boolean-specificity
+2026-12-04T09:46:12.9880548Z  * [new branch]      hillclimb/w11/vernier-privacy-absence-order-protocol -> origin/hillclimb/w11/vernier-privacy-absence-order-protocol
+2026-12-04T09:46:12.9882377Z  * [new branch]      hillclimb/w11/vernier-r2-adjudication-power-separation -> origin/hillclimb/w11/vernier-r2-adjudication-power-separation
+2026-12-04T09:46:12.9884803Z  * [new branch]      hillclimb/w11/vernier-red-intermediate-ci-disclosure-gate -> origin/hillclimb/w11/vernier-red-intermediate-ci-disclosure-gate
+2026-12-04T09:46:12.9886825Z  * [new branch]      hillclimb/w11/vernier-waiver-rule-evidence-decision-package -> origin/hillclimb/w11/vernier-waiver-rule-evidence-decision-package
+2026-12-04T09:46:12.9888563Z  * [new branch]      hillclimb/w12-integrated-vernier -> origin/hillclimb/w12-integrated-vernier
+2026-12-04T09:46:12.9890506Z  * [new branch]      hillclimb/w12/vernier-adversarial-w11-statistical-release-audit -> origin/hillclimb/w12/vernier-adversarial-w11-statistical-release-audit
+2026-12-04T09:46:12.9892565Z  * [new branch]      hillclimb/w12/vernier-boundary-rule24-owner-decision-package -> origin/hillclimb/w12/vernier-boundary-rule24-owner-decision-package
+2026-12-04T09:46:12.9894926Z  * [new branch]      hillclimb/w12/vernier-ci-red-history-completeness-automation -> origin/hillclimb/w12/vernier-ci-red-history-completeness-automation
+2026-12-04T09:46:12.9896772Z  * [new branch]      hillclimb/w12/vernier-hf-upload-operator-runbook -> origin/hillclimb/w12/vernier-hf-upload-operator-runbook
+2026-12-04T09:46:12.9898638Z  * [new branch]      hillclimb/w12/vernier-paper-limitations-deviation-disclosure -> origin/hillclimb/w12/vernier-paper-limitations-deviation-disclosure
+2026-12-04T09:46:12.9900636Z  * [new branch]      hillclimb/w12/vernier-paper-rc-merged-paper-infrastructure -> origin/hillclimb/w12/vernier-paper-rc-merged-paper-infrastructure
+2026-12-04T09:46:12.9902633Z  * [new branch]      hillclimb/w12/vernier-privacy-close-order-owner-decision -> origin/hillclimb/w12/vernier-privacy-close-order-owner-decision
+2026-12-04T09:46:12.9904782Z  * [new branch]      hillclimb/w12/vernier-r2-power-second-derivation -> origin/hillclimb/w12/vernier-r2-power-second-derivation
+2026-12-04T09:46:12.9906626Z  * [new branch]      hillclimb/w12/vernier-snapshot-freshness-rootcause-harness -> origin/hillclimb/w12/vernier-snapshot-freshness-rootcause-harness
+2026-12-04T09:46:12.9908508Z  * [new branch]      hillclimb/w12/vernier-waiver-chain-atomicity-repair -> origin/hillclimb/w12/vernier-waiver-chain-atomicity-repair
+2026-12-04T09:46:12.9910175Z  * [new branch]      hillclimb/w13-integrated-vernier -> origin/hillclimb/w13-integrated-vernier
+2026-12-04T09:46:12.9912910Z  * [new branch]      hillclimb/w13/vernier-adversarial-w12-statistical-release-audit -> origin/hillclimb/w13/vernier-adversarial-w12-statistical-release-audit
+2026-12-04T09:46:12.9915593Z  * [new branch]      hillclimb/w13/vernier-boundary-rule24-package-completion -> origin/hillclimb/w13/vernier-boundary-rule24-package-completion
+2026-12-04T09:46:12.9919834Z  * [new branch]      hillclimb/w13/vernier-ci-close-red-push-order-automation -> origin/hillclimb/w13/vernier-ci-close-red-push-order-automation
+2026-12-04T09:46:12.9924877Z  * [new branch]      hillclimb/w13/vernier-ci-observation-46605091535-owner-packet -> origin/hillclimb/w13/vernier-ci-observation-46605091535-owner-packet
+2026-12-04T09:46:12.9927754Z  * [new branch]      hillclimb/w13/vernier-h6-negative-diagnostics-posthoc-audit -> origin/hillclimb/w13/vernier-h6-negative-diagnostics-posthoc-audit
+2026-12-04T09:46:12.9930967Z  * [new branch]      hillclimb/w13/vernier-hf-upload-live-rehearsal-owner-runbook -> origin/hillclimb/w13/vernier-hf-upload-live-rehearsal-owner-runbook
+2026-12-04T09:46:12.9932968Z  * [new branch]      hillclimb/w13/vernier-paper-rc-merged-paper-completion -> origin/hillclimb/w13/vernier-paper-rc-merged-paper-completion
+2026-12-04T09:46:12.9935505Z  * [new branch]      hillclimb/w13/vernier-ppi-jackknife-uncertainty-deepening -> origin/hillclimb/w13/vernier-ppi-jackknife-uncertainty-deepening
+2026-12-04T09:46:12.9938184Z  * [new branch]      hillclimb/w13/vernier-privacy-close-owner-decision-attacks -> origin/hillclimb/w13/vernier-privacy-close-owner-decision-attacks
+2026-12-04T09:46:12.9940138Z  * [new branch]      hillclimb/w13/vernier-r2-power-interval-second-derivation -> origin/hillclimb/w13/vernier-r2-power-interval-second-derivation
+2026-12-04T09:46:12.9941708Z  * [new branch]      hillclimb/w14-integrated-vernier -> origin/hillclimb/w14-integrated-vernier
+2026-12-04T09:46:12.9943301Z  * [new branch]      hillclimb/w14/vernier-adversarial-w13-blocker-close-audit -> origin/hillclimb/w14/vernier-adversarial-w13-blocker-close-audit
+2026-12-04T09:46:12.9945441Z  * [new branch]      hillclimb/w14/vernier-close-runs-model-wiring -> origin/hillclimb/w14/vernier-close-runs-model-wiring
+2026-12-04T09:46:12.9947568Z  * [new branch]      hillclimb/w14/vernier-deff-interval-regeneration-boundary -> origin/hillclimb/w14/vernier-deff-interval-regeneration-boundary
+2026-12-04T09:46:12.9949717Z  * [new branch]      hillclimb/w14/vernier-history-waiver-close-repair-implementation -> origin/hillclimb/w14/vernier-history-waiver-close-repair-implementation
+2026-12-04T09:46:12.9951773Z  * [new branch]      hillclimb/w14/vernier-history-waiver-equality-rule-analysis -> origin/hillclimb/w14/vernier-history-waiver-equality-rule-analysis
+2026-12-04T09:46:12.9953807Z  * [new branch]      hillclimb/w14/vernier-paper-reconcile-close-wiring -> origin/hillclimb/w14/vernier-paper-reconcile-close-wiring
+2026-12-04T09:46:12.9955766Z  * [new branch]      hillclimb/w14/vernier-privacy-absence-close-order-deepening -> origin/hillclimb/w14/vernier-privacy-absence-close-order-deepening
+2026-12-04T09:46:12.9957694Z  * [new branch]      hillclimb/w14/vernier-red-run-attempt-backfill-hardening -> origin/hillclimb/w14/vernier-red-run-attempt-backfill-hardening
+2026-12-04T09:46:12.9959688Z  * [new branch]      hillclimb/w14/vernier-w13-evidence-archive-held-run-completion -> origin/hillclimb/w14/vernier-w13-evidence-archive-held-run-completion
+2026-12-04T09:46:12.9961527Z  * [new branch]      hillclimb/w14/vernier-w13-red-run-ledger-records -> origin/hillclimb/w14/vernier-w13-red-run-ledger-records
+2026-12-04T09:46:12.9963052Z  * [new branch]      hillclimb/w2-integrated-vernier -> origin/hillclimb/w2-integrated-vernier
+2026-12-04T09:46:12.9964562Z  * [new branch]      hillclimb/w2/vernier-adversarial -> origin/hillclimb/w2/vernier-adversarial
+2026-12-04T09:46:12.9965838Z  * [new branch]      hillclimb/w2/vernier-artifact-scan -> origin/hillclimb/w2/vernier-artifact-scan
+2026-12-04T09:46:12.9967104Z  * [new branch]      hillclimb/w2/vernier-availability -> origin/hillclimb/w2/vernier-availability
+2026-12-04T09:46:12.9968329Z  * [new branch]      hillclimb/w2/vernier-ci-coverage -> origin/hillclimb/w2/vernier-ci-coverage
+2026-12-04T09:46:12.9969471Z  * [new branch]      hillclimb/w2/vernier-h6-153 -> origin/hillclimb/w2/vernier-h6-153
+2026-12-04T09:46:12.9970801Z  * [new branch]      hillclimb/w2/vernier-paper-final -> origin/hillclimb/w2/vernier-paper-final
+2026-12-04T09:46:12.9973286Z  * [new branch]      hillclimb/w2/vernier-provenance-release -> origin/hillclimb/w2/vernier-provenance-release
+2026-12-04T09:46:12.9975963Z  * [new branch]      hillclimb/w2/vernier-r2-readiness -> origin/hillclimb/w2/vernier-r2-readiness
+2026-12-04T09:46:12.9977781Z  * [new branch]      hillclimb/w2/vernier-space-hf-release -> origin/hillclimb/w2/vernier-space-hf-release
+2026-12-04T09:46:12.9979157Z  * [new branch]      hillclimb/w2/vernier-stats-integration -> origin/hillclimb/w2/vernier-stats-integration
+2026-12-04T09:46:12.9980469Z  * [new branch]      hillclimb/w3-integrated-vernier -> origin/hillclimb/w3-integrated-vernier
+2026-12-04T09:46:12.9981737Z  * [new branch]      hillclimb/w3/vernier-adversarial-ppi -> origin/hillclimb/w3/vernier-adversarial-ppi
+2026-12-04T09:46:12.9984389Z  * [new branch]      hillclimb/w3/vernier-artifact-branch-cleanup -> origin/hillclimb/w3/vernier-artifact-branch-cleanup
+2026-12-04T09:46:12.9986369Z  * [new branch]      hillclimb/w3/vernier-availability-refresh -> origin/hillclimb/w3/vernier-availability-refresh
+2026-12-04T09:46:12.9987755Z  * [new branch]      hillclimb/w3/vernier-ci-green-close -> origin/hillclimb/w3/vernier-ci-green-close
+2026-12-04T09:46:12.9989164Z  * [new branch]      hillclimb/w3/vernier-coverage-communication -> origin/hillclimb/w3/vernier-coverage-communication
+2026-12-04T09:46:12.9990630Z  * [new branch]      hillclimb/w3/vernier-dinov2-determinism -> origin/hillclimb/w3/vernier-dinov2-determinism
+2026-12-04T09:46:12.9991981Z  * [new branch]      hillclimb/w3/vernier-hf-publication -> origin/hillclimb/w3/vernier-hf-publication
+2026-12-04T09:46:12.9993431Z  * [new branch]      hillclimb/w3/vernier-paper-release-candidate -> origin/hillclimb/w3/vernier-paper-release-candidate
+2026-12-04T09:46:12.9995579Z  * [new branch]      hillclimb/w3/vernier-r2-rehearsal -> origin/hillclimb/w3/vernier-r2-rehearsal
+2026-12-04T09:46:12.9996960Z  * [new branch]      hillclimb/w3/vernier-registered-boundaries -> origin/hillclimb/w3/vernier-registered-boundaries
+2026-12-04T09:46:12.9998300Z  * [new branch]      hillclimb/w4-integrated-vernier -> origin/hillclimb/w4-integrated-vernier
+2026-12-04T09:46:12.9999559Z  * [new branch]      hillclimb/w4/vernier-adversarial-ppi -> origin/hillclimb/w4/vernier-adversarial-ppi
+2026-12-04T09:46:13.0000979Z  * [new branch]      hillclimb/w4/vernier-artifact-branch-cleanup -> origin/hillclimb/w4/vernier-artifact-branch-cleanup
+2026-12-04T09:46:13.0002475Z  * [new branch]      hillclimb/w4/vernier-availability-refresh -> origin/hillclimb/w4/vernier-availability-refresh
+2026-12-04T09:46:13.0004235Z  * [new branch]      hillclimb/w4/vernier-ci-green-close -> origin/hillclimb/w4/vernier-ci-green-close
+2026-12-04T09:46:13.0005673Z  * [new branch]      hillclimb/w4/vernier-coverage-communication -> origin/hillclimb/w4/vernier-coverage-communication
+2026-12-04T09:46:13.0007182Z  * [new branch]      hillclimb/w4/vernier-dinov2-determinism -> origin/hillclimb/w4/vernier-dinov2-determinism
+2026-12-04T09:46:13.0008538Z  * [new branch]      hillclimb/w4/vernier-hf-publication -> origin/hillclimb/w4/vernier-hf-publication
+2026-12-04T09:46:13.0009975Z  * [new branch]      hillclimb/w4/vernier-paper-release-candidate -> origin/hillclimb/w4/vernier-paper-release-candidate
+2026-12-04T09:46:13.0011392Z  * [new branch]      hillclimb/w4/vernier-r2-rehearsal -> origin/hillclimb/w4/vernier-r2-rehearsal
+2026-12-04T09:46:13.0012767Z  * [new branch]      hillclimb/w4/vernier-registered-boundaries -> origin/hillclimb/w4/vernier-registered-boundaries
+2026-12-04T09:46:13.0014351Z  * [new branch]      hillclimb/w5-integrated-vernier -> origin/hillclimb/w5-integrated-vernier
+2026-12-04T09:46:13.0015746Z  * [new branch]      hillclimb/w5/vernier-adversarial-final-stats -> origin/hillclimb/w5/vernier-adversarial-final-stats
+2026-12-04T09:46:13.0017314Z  * [new branch]      hillclimb/w5/vernier-ci-runs-truth-correction -> origin/hillclimb/w5/vernier-ci-runs-truth-correction
+2026-12-04T09:46:13.0019048Z  * [new branch]      hillclimb/w5/vernier-coverage-caveat-surfaces -> origin/hillclimb/w5/vernier-coverage-caveat-surfaces
+2026-12-04T09:46:13.0020844Z  * [new branch]      hillclimb/w5/vernier-headroom-dedup-reports -> origin/hillclimb/w5/vernier-headroom-dedup-reports
+2026-12-04T09:46:13.0022389Z  * [new branch]      hillclimb/w5/vernier-hf-offline-package-close -> origin/hillclimb/w5/vernier-hf-offline-package-close
+2026-12-04T09:46:13.0024362Z  * [new branch]      hillclimb/w5/vernier-paper-rc-refresh -> origin/hillclimb/w5/vernier-paper-rc-refresh
+2026-12-04T09:46:13.0026023Z  * [new branch]      hillclimb/w5/vernier-ppi-dependence-deepening -> origin/hillclimb/w5/vernier-ppi-dependence-deepening
+2026-12-04T09:46:13.0027594Z  * [new branch]      hillclimb/w5/vernier-r2-c3-boundary-decision -> origin/hillclimb/w5/vernier-r2-c3-boundary-decision
+2026-12-04T09:46:13.0029324Z  * [new branch]      hillclimb/w5/vernier-registered-boundary-fuzz -> origin/hillclimb/w5/vernier-registered-boundary-fuzz
+2026-12-04T09:46:13.0031059Z  * [new branch]      hillclimb/w5/vernier-waiver-removal-validation -> origin/hillclimb/w5/vernier-waiver-removal-validation
+2026-12-04T09:46:13.0032467Z  * [new branch]      hillclimb/w6-integrated-vernier -> origin/hillclimb/w6-integrated-vernier
+2026-12-04T09:46:13.0034062Z  * [new branch]      hillclimb/w6/vernier-ci-runs-final-retake -> origin/hillclimb/w6/vernier-ci-runs-final-retake
+2026-12-04T09:46:13.0035908Z  * [new branch]      hillclimb/w6/vernier-coverage-extra-commits-reconcile -> origin/hillclimb/w6/vernier-coverage-extra-commits-reconcile
+2026-12-04T09:46:13.0037854Z  * [new branch]      hillclimb/w6/vernier-dinov2-green-run-reports -> origin/hillclimb/w6/vernier-dinov2-green-run-reports
+2026-12-04T09:46:13.0039642Z  * [new branch]      hillclimb/w6/vernier-integration-report-evidence-archival -> origin/hillclimb/w6/vernier-integration-report-evidence-archival
+2026-12-04T09:46:13.0041679Z  * [new branch]      hillclimb/w6/vernier-paper-rc-rebuild-d142-prose -> origin/hillclimb/w6/vernier-paper-rc-rebuild-d142-prose
+2026-12-04T09:46:13.0043265Z  * [new branch]      hillclimb/w6/vernier-ppi-crossmachine-redo -> origin/hillclimb/w6/vernier-ppi-crossmachine-redo
+2026-12-04T09:46:13.0045282Z  * [new branch]      hillclimb/w6/vernier-registered-boundary-fuzz-redo -> origin/hillclimb/w6/vernier-registered-boundary-fuzz-redo
+2026-12-04T09:46:13.0047067Z  * [new branch]      hillclimb/w6/vernier-snapshot-tests-widening-decision -> origin/hillclimb/w6/vernier-snapshot-tests-widening-decision
+2026-12-04T09:46:13.0048822Z  * [new branch]      hillclimb/w6/vernier-waiver-followup-record-close -> origin/hillclimb/w6/vernier-waiver-followup-record-close
+2026-12-04T09:46:13.0050540Z  * [new branch]      hillclimb/w6/vernier-waiver-removal-validation-redo -> origin/hillclimb/w6/vernier-waiver-removal-validation-redo
+2026-12-04T09:46:13.0052031Z  * [new branch]      hillclimb/w7-integrated-vernier -> origin/hillclimb/w7-integrated-vernier
+2026-12-04T09:46:13.0053808Z  * [new branch]      hillclimb/w7/vernier-adversarial-statistical-paper-review -> origin/hillclimb/w7/vernier-adversarial-statistical-paper-review
+2026-12-04T09:46:13.0055811Z  * [new branch]      hillclimb/w7/vernier-availability-paper-stamp-green-close -> origin/hillclimb/w7/vernier-availability-paper-stamp-green-close
+2026-12-04T09:46:13.0057593Z  * [new branch]      hillclimb/w7/vernier-boundary-fuzz-completion -> origin/hillclimb/w7/vernier-boundary-fuzz-completion
+2026-12-04T09:46:13.0059247Z  * [new branch]      hillclimb/w7/vernier-dinov2-reports-owner-decision -> origin/hillclimb/w7/vernier-dinov2-reports-owner-decision
+2026-12-04T09:46:13.0061039Z  * [new branch]      hillclimb/w7/vernier-ppi-simulation-independence-audit -> origin/hillclimb/w7/vernier-ppi-simulation-independence-audit
+2026-12-04T09:46:13.0063289Z  * [new branch]      hillclimb/w7/vernier-privacy-comparison-offline-protocol -> origin/hillclimb/w7/vernier-privacy-comparison-offline-protocol
+2026-12-04T09:46:13.0065793Z  * [new branch]      hillclimb/w7/vernier-r2-c1-c2-decision-tooling -> origin/hillclimb/w7/vernier-r2-c1-c2-decision-tooling
+2026-12-04T09:46:13.0067655Z  * [new branch]      hillclimb/w7/vernier-snapshot-tests-widening-resolution -> origin/hillclimb/w7/vernier-snapshot-tests-widening-resolution
+2026-12-04T09:46:13.0070053Z  * [new branch]      hillclimb/w7/vernier-waiver-runbook-rehearsal-completion -> origin/hillclimb/w7/vernier-waiver-runbook-rehearsal-completion
+2026-12-04T09:46:13.0072923Z  * [new branch]      hillclimb/w7/vernier-wave6-evidence-archival -> origin/hillclimb/w7/vernier-wave6-evidence-archival
+2026-12-04T09:46:13.0074766Z  * [new branch]      hillclimb/w8-integrated-vernier -> origin/hillclimb/w8-integrated-vernier
+2026-12-04T09:46:13.0077100Z  * [new branch]      hillclimb/w8/vernier-adversarial-statistical-integration-audit -> origin/hillclimb/w8/vernier-adversarial-statistical-integration-audit
+2026-12-04T09:46:13.0079078Z  * [new branch]      hillclimb/w8/vernier-boundary-fuzz-green-completion -> origin/hillclimb/w8/vernier-boundary-fuzz-green-completion
+2026-12-04T09:46:13.0080779Z  * [new branch]      hillclimb/w8/vernier-ci-record-automation-close -> origin/hillclimb/w8/vernier-ci-record-automation-close
+2026-12-04T09:46:13.0082508Z  * [new branch]      hillclimb/w8/vernier-dinov2-evidence-reimplementation -> origin/hillclimb/w8/vernier-dinov2-evidence-reimplementation
+2026-12-04T09:46:13.0084844Z  * [new branch]      hillclimb/w8/vernier-independent-judge-language-closure -> origin/hillclimb/w8/vernier-independent-judge-language-closure
+2026-12-04T09:46:13.0087019Z  * [new branch]      hillclimb/w8/vernier-integration-status-archive-correction -> origin/hillclimb/w8/vernier-integration-status-archive-correction
+2026-12-04T09:46:13.0088875Z  * [new branch]      hillclimb/w8/vernier-paper-rc-eye-read-preparation -> origin/hillclimb/w8/vernier-paper-rc-eye-read-preparation
+2026-12-04T09:46:13.0090732Z  * [new branch]      hillclimb/w8/vernier-ppi-audit-completion -> origin/hillclimb/w8/vernier-ppi-audit-completion
+2026-12-04T09:46:13.0092364Z  * [new branch]      hillclimb/w8/vernier-snapshot-rule-test-completion -> origin/hillclimb/w8/vernier-snapshot-rule-test-completion
+2026-12-04T09:46:13.0094282Z  * [new branch]      hillclimb/w8/vernier-waiver-rehearsal-chain-automation -> origin/hillclimb/w8/vernier-waiver-rehearsal-chain-automation
+2026-12-04T09:46:13.0095812Z  * [new branch]      hillclimb/w9-integrated-vernier -> origin/hillclimb/w9-integrated-vernier
+2026-12-04T09:46:13.0097397Z  * [new branch]      hillclimb/w9/vernier-adversarial-statistical-release-audit -> origin/hillclimb/w9/vernier-adversarial-statistical-release-audit
+2026-12-04T09:46:13.0099542Z  * [new branch]      hillclimb/w9/vernier-boundary-survivor-hardening -> origin/hillclimb/w9/vernier-boundary-survivor-hardening
+2026-12-04T09:46:13.0102432Z  * [new branch]      hillclimb/w9/vernier-dinov2-owner-rule-decision -> origin/hillclimb/w9/vernier-dinov2-owner-rule-decision
+2026-12-04T09:46:13.0104493Z  * [new branch]      hillclimb/w9/vernier-evidence-archive-wave8 -> origin/hillclimb/w9/vernier-evidence-archive-wave8
+2026-12-04T09:46:13.0106124Z  * [new branch]      hillclimb/w9/vernier-final-ci-record-automation -> origin/hillclimb/w9/vernier-final-ci-record-automation
+2026-12-04T09:46:13.0107882Z  * [new branch]      hillclimb/w9/vernier-independent-judge-qualified-wording -> origin/hillclimb/w9/vernier-independent-judge-qualified-wording
+2026-12-04T09:46:13.0109777Z  * [new branch]      hillclimb/w9/vernier-paper-rc-current-eye-read -> origin/hillclimb/w9/vernier-paper-rc-current-eye-read
+2026-12-04T09:46:13.0111685Z  * [new branch]      hillclimb/w9/vernier-privacy-receipt-attestation -> origin/hillclimb/w9/vernier-privacy-receipt-attestation
+2026-12-04T09:46:13.0113370Z  * [new branch]      hillclimb/w9/vernier-r2-conflict-decision-tooling -> origin/hillclimb/w9/vernier-r2-conflict-decision-tooling
+2026-12-04T09:46:13.0116343Z  * [new branch]      hillclimb/w9/vernier-snapshot-d149-rehearsal-decision -> origin/hillclimb/w9/vernier-snapshot-d149-rehearsal-decision
+2026-12-04T09:46:13.0117657Z  * [new branch]      main       -> origin/main
+2026-12-04T09:46:13.0118791Z  * [new branch]      sprint/v21-v30-refinement -> origin/sprint/v21-v30-refinement
+2026-12-04T09:46:13.0120071Z  * [new tag]         paper-v1.0 -> paper-v1.0
+2026-12-04T09:46:13.0121083Z  * [new tag]         paper-v2.0 -> paper-v2.0
+2026-12-04T09:46:13.0121738Z  * [new tag]         paper-v2.1 -> paper-v2.1
+2026-12-04T09:46:13.0123478Z [command]/usr/bin/git branch --list --remote origin/hillclimb/w14-integrated-vernier
+2026-12-04T09:46:13.0124887Z   origin/hillclimb/w14-integrated-vernier
+2026-12-04T09:46:13.0126424Z [command]/usr/bin/git rev-parse refs/remotes/origin/hillclimb/w14-integrated-vernier
+2026-12-04T09:46:13.0127320Z d08ef127f6ecbd8dac547f813c884d0a8b9a52e9
+2026-12-04T09:46:13.0128786Z ##[endgroup]
+2026-12-04T09:46:13.0129580Z ##[group]Determining the checkout info
+2026-12-04T09:46:13.0130670Z ##[endgroup]
+2026-12-04T09:46:13.0131212Z [command]/usr/bin/git sparse-checkout disable
+2026-12-04T09:46:13.0132673Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-04T09:46:13.0134652Z ##[group]Checking out the ref
+2026-12-04T09:46:13.0135836Z [command]/usr/bin/git checkout --progress --force -B hillclimb/w14-integrated-vernier refs/remotes/origin/hillclimb/w14-integrated-vernier
+2026-12-04T09:46:13.2054494Z Switched to a new branch 'hillclimb/w14-integrated-vernier'
+2026-12-04T09:46:13.2059196Z branch 'hillclimb/w14-integrated-vernier' set up to track 'origin/hillclimb/w14-integrated-vernier'.
+2026-12-04T09:46:13.2094040Z ##[endgroup]
+2026-12-04T09:46:13.2153258Z [command]/usr/bin/git log -1 --format=%H
+2026-12-04T09:46:13.2189707Z d08ef127f6ecbd8dac547f813c884d0a8b9a52e9
+2026-12-04T09:46:13.2200366Z ##[group]Removing auth
+2026-12-04T09:46:13.2204898Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T09:46:13.2246047Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T09:46:13.2489614Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T09:46:13.2525984Z http.https://github.com/.extraheader
+2026-12-04T09:46:13.2534254Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-04T09:46:13.2580429Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T09:46:13.2827087Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T09:46:13.2872948Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T09:46:13.3121598Z ##[endgroup]
+2026-12-04T09:46:13.3476305Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+2026-12-04T09:46:13.3477593Z with:
+2026-12-04T09:46:13.3478121Z   python-version: 3.11
+2026-12-04T09:46:13.3478750Z   check-latest: false
+2026-12-04T09:46:13.3488187Z   token: ***
+2026-12-04T09:46:13.3488776Z   update-environment: true
+2026-12-04T09:46:13.3489492Z   allow-prereleases: false
+2026-12-04T09:46:13.3490193Z   freethreaded: false
+2026-12-04T09:46:13.3490773Z env:
+2026-12-04T09:46:13.3491349Z   VERNIER_KEEP_DRIFT: ci-provenance/drift
+2026-12-04T09:46:13.3492176Z ##[endgroup]
+2026-12-04T09:46:13.4947943Z ##[group]Installed versions
+2026-12-04T09:46:13.5292761Z (node:2584) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-04T09:46:13.5296909Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-04T09:46:13.5299122Z Successfully set up CPython (3.11.18)
+2026-12-04T09:46:13.5301254Z ##[endgroup]
+2026-12-04T09:46:13.5453123Z ##[group]Run python -m pip install --upgrade pip
+2026-12-04T09:46:13.5454637Z [36;1mpython -m pip install --upgrade pip[0m
+2026-12-04T09:46:13.6158998Z shell: /usr/bin/bash -e {0}
+2026-12-04T09:46:13.6159775Z env:
+2026-12-04T09:46:13.6160344Z   VERNIER_KEEP_DRIFT: ci-provenance/drift
+2026-12-04T09:46:13.6161419Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T09:46:13.6162827Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-04T09:46:13.6164392Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T09:46:13.6165616Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T09:46:13.6166841Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T09:46:13.6168094Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-04T09:46:13.6169109Z ##[endgroup]
+2026-12-04T09:46:16.6782555Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (26.3)
+2026-12-04T09:46:17.0161909Z ##[group]Run pip install -e ".[dev,data,stats,probes,judges,cloud]" -c constraints.txt
+2026-12-04T09:46:17.0162632Z [36;1mpip install -e ".[dev,data,stats,probes,judges,cloud]" -c constraints.txt[0m
+2026-12-04T09:46:17.0208414Z shell: /usr/bin/bash -e {0}
+2026-12-04T09:46:17.0208738Z env:
+2026-12-04T09:46:17.0209021Z   VERNIER_KEEP_DRIFT: ci-provenance/drift
+2026-12-04T09:46:17.0209432Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T09:46:17.0209935Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-04T09:46:17.0210422Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T09:46:17.0210865Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T09:46:17.0211307Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T09:46:17.0211750Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-04T09:46:17.0212410Z ##[endgroup]
+2026-12-04T09:46:17.8619009Z Obtaining file:///home/runner/work/vernier/vernier
+2026-12-04T09:46:17.8637867Z   Installing build dependencies: started
+2026-12-04T09:46:19.1542044Z   Installing build dependencies: finished with status 'done'
+2026-12-04T09:46:19.1548132Z   Checking if build backend supports build_editable: started
+2026-12-04T09:46:19.2012508Z   Checking if build backend supports build_editable: finished with status 'done'
+2026-12-04T09:46:19.2019772Z   Getting requirements to build editable: started
+2026-12-04T09:46:19.3451755Z   Getting requirements to build editable: finished with status 'done'
+2026-12-04T09:46:19.3462310Z   Installing backend dependencies: started
+2026-12-04T09:46:20.1393846Z   Installing backend dependencies: finished with status 'done'
+2026-12-04T09:46:20.1402573Z   Preparing editable metadata (pyproject.toml): started
+2026-12-04T09:46:20.3526642Z   Preparing editable metadata (pyproject.toml): finished with status 'done'
+2026-12-04T09:46:20.5372918Z Collecting pydantic>=2.7 (from vernier==0.0.0)
+2026-12-04T09:46:20.5949793Z   Downloading pydantic-2.12.5-py3-none-any.whl.metadata (90 kB)
+2026-12-04T09:46:20.8122381Z Collecting modal>=1.0 (from vernier==0.0.0)
+2026-12-04T09:46:20.8209863Z   Downloading modal-1.5.5-py3-none-any.whl.metadata (2.5 kB)
+2026-12-04T09:46:20.8657518Z Collecting huggingface-hub>=0.35 (from vernier==0.0.0)
+2026-12-04T09:46:20.8756084Z   Downloading huggingface_hub-1.28.0-py3-none-any.whl.metadata (16 kB)
+2026-12-04T09:46:21.0741408Z Collecting pillow>=10 (from vernier==0.0.0)
+2026-12-04T09:46:21.0826954Z   Downloading pillow-12.3.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+2026-12-04T09:46:21.1701039Z Collecting pyarrow>=17 (from vernier==0.0.0)
+2026-12-04T09:46:21.1774287Z   Downloading pyarrow-23.0.1-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.1 kB)
+2026-12-04T09:46:21.2888219Z Collecting mypy>=1.10 (from vernier==0.0.0)
+2026-12-04T09:46:21.2970627Z   Downloading mypy-2.1.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+2026-12-04T09:46:21.3272433Z Collecting pytest>=8.0 (from vernier==0.0.0)
+2026-12-04T09:46:21.3352539Z   Downloading pytest-8.3.3-py3-none-any.whl.metadata (7.5 kB)
+2026-12-04T09:46:21.3779813Z Collecting pyyaml>=6.0 (from vernier==0.0.0)
+2026-12-04T09:46:21.3859606Z   Downloading pyyaml-6.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+2026-12-04T09:46:21.4591722Z Collecting openai<3,>=1.0 (from vernier==0.0.0)
+2026-12-04T09:46:21.4671040Z   Downloading openai-2.32.0-py3-none-any.whl.metadata (31 kB)
+2026-12-04T09:46:21.4926846Z Collecting joblib>=1.3 (from vernier==0.0.0)
+2026-12-04T09:46:21.5002651Z   Downloading joblib-1.5.3-py3-none-any.whl.metadata (5.5 kB)
+2026-12-04T09:46:21.6960569Z Collecting numpy>=1.26 (from vernier==0.0.0)
+2026-12-04T09:46:21.7034576Z   Downloading numpy-2.4.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+2026-12-04T09:46:21.7867630Z Collecting scikit-learn>=1.4 (from vernier==0.0.0)
+2026-12-04T09:46:21.7943537Z   Downloading scikit_learn-1.8.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (11 kB)
+2026-12-04T09:46:21.9627229Z Collecting scipy>=1.11 (from vernier==0.0.0)
+2026-12-04T09:46:21.9702438Z   Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+2026-12-04T09:46:22.0395960Z Collecting torch>=2.0 (from vernier==0.0.0)
+2026-12-04T09:46:22.0474561Z   Downloading torch-2.14.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (37 kB)
+2026-12-04T09:46:22.0887210Z Collecting transformers>=4.40 (from vernier==0.0.0)
+2026-12-04T09:46:22.0963190Z   Downloading transformers-5.16.1-py3-none-any.whl.metadata (32 kB)
+2026-12-04T09:46:22.1448952Z Collecting anyio<5,>=3.5.0 (from openai<3,>=1.0->vernier==0.0.0)
+2026-12-04T09:46:22.1523404Z   Downloading anyio-4.15.0-py3-none-any.whl.metadata (4.7 kB)
+2026-12-04T09:46:22.1673531Z Collecting distro<2,>=1.7.0 (from openai<3,>=1.0->vernier==0.0.0)
+2026-12-04T09:46:22.1750514Z   Downloading distro-1.9.0-py3-none-any.whl.metadata (6.8 kB)
+2026-12-04T09:46:22.1965127Z Collecting httpx<1,>=0.23.0 (from openai<3,>=1.0->vernier==0.0.0)
+2026-12-04T09:46:22.2044084Z   Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+2026-12-04T09:46:22.3046797Z Collecting jiter<1,>=0.10.0 (from openai<3,>=1.0->vernier==0.0.0)
+2026-12-04T09:46:22.3127501Z   Downloading jiter-0.16.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.2 kB)
+2026-12-04T09:46:22.3277539Z Collecting sniffio (from openai<3,>=1.0->vernier==0.0.0)
+2026-12-04T09:46:22.3350593Z   Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+2026-12-04T09:46:22.3622847Z Collecting tqdm>4 (from openai<3,>=1.0->vernier==0.0.0)
+2026-12-04T09:46:22.3697113Z   Downloading tqdm-4.70.0-py3-none-any.whl.metadata (57 kB)
+2026-12-04T09:46:22.3959045Z Collecting typing-extensions<5,>=4.11 (from openai<3,>=1.0->vernier==0.0.0)
+2026-12-04T09:46:22.4033049Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-04T09:46:22.4219323Z Collecting idna>=2.8 (from anyio<5,>=3.5.0->openai<3,>=1.0->vernier==0.0.0)
+2026-12-04T09:46:22.4292875Z   Downloading idna-3.19-py3-none-any.whl.metadata (9.2 kB)
+2026-12-04T09:46:22.4512287Z Collecting certifi (from httpx<1,>=0.23.0->openai<3,>=1.0->vernier==0.0.0)
+2026-12-04T09:46:22.4583953Z   Downloading certifi-2026.7.22-py3-none-any.whl.metadata (2.5 kB)
+2026-12-04T09:46:22.4774735Z Collecting httpcore==1.* (from httpx<1,>=0.23.0->openai<3,>=1.0->vernier==0.0.0)
+2026-12-04T09:46:22.4847468Z   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+2026-12-04T09:46:22.5012048Z Collecting h11>=0.16 (from httpcore==1.*->httpx<1,>=0.23.0->openai<3,>=1.0->vernier==0.0.0)
+2026-12-04T09:46:22.5082126Z   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+2026-12-04T09:46:22.5229653Z Collecting annotated-types>=0.6.0 (from pydantic>=2.7->vernier==0.0.0)
+2026-12-04T09:46:22.5300762Z   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+2026-12-04T09:46:23.2624937Z Collecting pydantic-core==2.41.5 (from pydantic>=2.7->vernier==0.0.0)
+2026-12-04T09:46:23.2703363Z   Downloading pydantic_core-2.41.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.3 kB)
+2026-12-04T09:46:23.2882496Z Collecting typing-inspection>=0.4.2 (from pydantic>=2.7->vernier==0.0.0)
+2026-12-04T09:46:23.2936581Z   Downloading typing_inspection-0.4.4-py3-none-any.whl.metadata (2.6 kB)
+2026-12-04T09:46:23.3154318Z Collecting click<9.0.0,>=8.4.2 (from huggingface-hub>=0.35->vernier==0.0.0)
+2026-12-04T09:46:23.3231556Z   Downloading click-8.5.0-py3-none-any.whl.metadata (2.6 kB)
+2026-12-04T09:46:23.3485521Z Collecting filelock>=3.10.0 (from huggingface-hub>=0.35->vernier==0.0.0)
+2026-12-04T09:46:23.3570420Z   Downloading filelock-3.32.5-py3-none-any.whl.metadata (2.0 kB)
+2026-12-04T09:46:23.3776453Z Collecting fsspec>=2023.5.0 (from huggingface-hub>=0.35->vernier==0.0.0)
+2026-12-04T09:46:23.3849204Z   Downloading fsspec-2026.7.0-py3-none-any.whl.metadata (10 kB)
+2026-12-04T09:46:23.4398214Z Collecting hf-xet<2.0.0,>=1.5.2 (from huggingface-hub>=0.35->vernier==0.0.0)
+2026-12-04T09:46:23.4470969Z   Downloading hf_xet-1.6.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+2026-12-04T09:46:23.4578093Z Collecting packaging>=20.9 (from huggingface-hub>=0.35->vernier==0.0.0)
+2026-12-04T09:46:23.4650395Z   Downloading packaging-26.3-py3-none-any.whl.metadata (3.5 kB)
+2026-12-04T09:46:23.9898958Z Collecting aiohttp (from modal>=1.0->vernier==0.0.0)
+2026-12-04T09:46:23.9974841Z   Downloading aiohttp-3.14.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+2026-12-04T09:46:24.0750141Z Collecting cbor2 (from modal>=1.0->vernier==0.0.0)
+2026-12-04T09:46:24.0831947Z   Downloading cbor2-6.1.4-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+2026-12-04T09:46:24.1005973Z Collecting grpclib<0.4.10,>=0.4.7 (from modal>=1.0->vernier==0.0.0)
+2026-12-04T09:46:24.1091538Z   Downloading grpclib-0.4.9-py3-none-any.whl.metadata (6.1 kB)
+2026-12-04T09:46:24.3099498Z Collecting protobuf!=4.24.0,<7.0,>=3.19 (from modal>=1.0->vernier==0.0.0)
+2026-12-04T09:46:24.3180760Z   Downloading protobuf-6.33.6-cp39-abi3-manylinux2014_x86_64.whl.metadata (593 bytes)
+2026-12-04T09:46:24.3513140Z Collecting rich>=12.0.0 (from modal>=1.0->vernier==0.0.0)
+2026-12-04T09:46:24.3588501Z   Downloading rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+2026-12-04T09:46:24.3799514Z Collecting synchronicity~=0.12.5 (from modal>=1.0->vernier==0.0.0)
+2026-12-04T09:46:24.3882434Z   Downloading synchronicity-0.12.5-py3-none-any.whl.metadata (14 kB)
+2026-12-04T09:46:24.4034390Z Collecting toml (from modal>=1.0->vernier==0.0.0)
+2026-12-04T09:46:24.4106877Z   Downloading toml-0.10.2-py2.py3-none-any.whl.metadata (7.1 kB)
+2026-12-04T09:46:24.4251455Z Collecting types-certifi (from modal>=1.0->vernier==0.0.0)
+2026-12-04T09:46:24.4324026Z   Downloading types_certifi-2021.10.8.3-py3-none-any.whl.metadata (1.4 kB)
+2026-12-04T09:46:24.4484871Z Collecting types-toml (from modal>=1.0->vernier==0.0.0)
+2026-12-04T09:46:24.4555803Z   Downloading types_toml-0.10.8.20260518-py3-none-any.whl.metadata (1.7 kB)
+2026-12-04T09:46:24.5310822Z Collecting watchfiles (from modal>=1.0->vernier==0.0.0)
+2026-12-04T09:46:24.5396885Z   Downloading watchfiles-1.2.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+2026-12-04T09:46:24.5593376Z Collecting h2<5,>=3.1.0 (from grpclib<0.4.10,>=0.4.7->modal>=1.0->vernier==0.0.0)
+2026-12-04T09:46:24.5665222Z   Downloading h2-4.4.1-py3-none-any.whl.metadata (3.8 kB)
+2026-12-04T09:46:24.8168440Z Collecting multidict (from grpclib<0.4.10,>=0.4.7->modal>=1.0->vernier==0.0.0)
+2026-12-04T09:46:24.8244153Z   Downloading multidict-6.7.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.3 kB)
+2026-12-04T09:46:24.8420339Z Collecting hyperframe<7,>=6.1 (from h2<5,>=3.1.0->grpclib<0.4.10,>=0.4.7->modal>=1.0->vernier==0.0.0)
+2026-12-04T09:46:24.8498194Z   Downloading hyperframe-6.1.0-py3-none-any.whl.metadata (4.3 kB)
+2026-12-04T09:46:24.8662613Z Collecting hpack<5,>=4.2 (from h2<5,>=3.1.0->grpclib<0.4.10,>=0.4.7->modal>=1.0->vernier==0.0.0)
+2026-12-04T09:46:24.8745135Z   Downloading hpack-4.2.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-04T09:46:24.8943893Z Collecting mypy_extensions>=1.0.0 (from mypy>=1.10->vernier==0.0.0)
+2026-12-04T09:46:24.9016433Z   Downloading mypy_extensions-1.1.0-py3-none-any.whl.metadata (1.1 kB)
+2026-12-04T09:46:24.9097027Z Collecting pathspec>=1.0.0 (from mypy>=1.10->vernier==0.0.0)
+2026-12-04T09:46:24.9112947Z   Using cached pathspec-1.1.1-py3-none-any.whl.metadata (14 kB)
+2026-12-04T09:46:25.1147749Z Collecting librt>=0.11.0 (from mypy>=1.10->vernier==0.0.0)
+2026-12-04T09:46:25.1240612Z   Downloading librt-0.15.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (1.3 kB)
+2026-12-04T09:46:25.1791191Z Collecting ast-serialize<1.0.0,>=0.3.0 (from mypy>=1.10->vernier==0.0.0)
+2026-12-04T09:46:25.1875948Z   Downloading ast_serialize-0.9.0-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (1.4 kB)
+2026-12-04T09:46:25.2073034Z Collecting iniconfig (from pytest>=8.0->vernier==0.0.0)
+2026-12-04T09:46:25.2145839Z   Downloading iniconfig-2.3.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-04T09:46:25.2227745Z Collecting pluggy<2,>=1.5 (from pytest>=8.0->vernier==0.0.0)
+2026-12-04T09:46:25.2300181Z   Downloading pluggy-1.6.0-py3-none-any.whl.metadata (4.8 kB)
+2026-12-04T09:46:25.2525105Z Collecting markdown-it-py>=2.2.0 (from rich>=12.0.0->modal>=1.0->vernier==0.0.0)
+2026-12-04T09:46:25.2597676Z   Downloading markdown_it_py-4.2.0-py3-none-any.whl.metadata (7.4 kB)
+2026-12-04T09:46:25.2830965Z Collecting pygments<3.0.0,>=2.13.0 (from rich>=12.0.0->modal>=1.0->vernier==0.0.0)
+2026-12-04T09:46:25.2903166Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-04T09:46:25.3062200Z Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich>=12.0.0->modal>=1.0->vernier==0.0.0)
+2026-12-04T09:46:25.3135649Z   Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+2026-12-04T09:46:25.3310846Z Collecting threadpoolctl>=3.2.0 (from scikit-learn>=1.4->vernier==0.0.0)
+2026-12-04T09:46:25.3386353Z   Downloading threadpoolctl-3.6.0-py3-none-any.whl.metadata (13 kB)
+2026-12-04T09:46:25.4123164Z Collecting setuptools>=77.0.3 (from torch>=2.0->vernier==0.0.0)
+2026-12-04T09:46:25.4200886Z   Downloading setuptools-84.0.0-py3-none-any.whl.metadata (6.6 kB)
+2026-12-04T09:46:25.4415863Z Collecting sympy>=1.13.3 (from torch>=2.0->vernier==0.0.0)
+2026-12-04T09:46:25.4486274Z   Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+2026-12-04T09:46:25.4707641Z Collecting networkx>=2.5.1 (from torch>=2.0->vernier==0.0.0)
+2026-12-04T09:46:25.4780272Z   Downloading networkx-3.6.1-py3-none-any.whl.metadata (6.8 kB)
+2026-12-04T09:46:25.4970852Z Collecting jinja2 (from torch>=2.0->vernier==0.0.0)
+2026-12-04T09:46:25.5044463Z   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+2026-12-04T09:46:25.5201675Z Collecting cuda-toolkit==13.0.3 (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch>=2.0->vernier==0.0.0)
+2026-12-04T09:46:25.5283809Z   Downloading cuda_toolkit-13.0.3.0-py2.py3-none-any.whl.metadata (17 kB)
+2026-12-04T09:46:25.5831612Z Collecting cuda-bindings<14,>=13.0.3 (from torch>=2.0->vernier==0.0.0)
+2026-12-04T09:46:25.5913106Z   Downloading cuda_bindings-13.3.1-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (2.5 kB)
+2026-12-04T09:46:25.6101405Z Collecting nvidia-cudnn-cu13==9.24.0.43 (from torch>=2.0->vernier==0.0.0)
+2026-12-04T09:46:25.6172493Z   Downloading nvidia_cudnn_cu13-9.24.0.43-py3-none-manylinux_2_27_x86_64.whl.metadata (1.9 kB)
+2026-12-04T09:46:25.6309913Z Collecting nvidia-cusparselt-cu13==0.8.1 (from torch>=2.0->vernier==0.0.0)
+2026-12-04T09:46:25.6379120Z   Downloading nvidia_cusparselt_cu13-0.8.1-py3-none-manylinux2014_x86_64.whl.metadata (12 kB)
+2026-12-04T09:46:25.6521104Z Collecting nvidia-nccl-cu13==2.30.7 (from torch>=2.0->vernier==0.0.0)
+2026-12-04T09:46:25.6590625Z   Downloading nvidia_nccl_cu13-2.30.7-py3-none-manylinux_2_18_x86_64.whl.metadata (2.1 kB)
+2026-12-04T09:46:25.6726305Z Collecting nvidia-nvshmem-cu13==3.4.5 (from torch>=2.0->vernier==0.0.0)
+2026-12-04T09:46:25.6795203Z   Downloading nvidia_nvshmem_cu13-3.4.5-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.1 kB)
+2026-12-04T09:46:25.7007214Z Collecting triton~=3.8.0 (from torch>=2.0->vernier==0.0.0)
+2026-12-04T09:46:25.7089660Z   Downloading triton-3.8.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (978 bytes)
+2026-12-04T09:46:25.7351009Z Collecting nvidia-cublas==13.1.1.3.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch>=2.0->vernier==0.0.0)
+2026-12-04T09:46:25.7431411Z   Downloading nvidia_cublas-13.1.1.3-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)
+2026-12-04T09:46:25.7587599Z Collecting nvidia-cuda-nvrtc==13.0.88.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch>=2.0->vernier==0.0.0)
+2026-12-04T09:46:25.7661303Z   Downloading nvidia_cuda_nvrtc-13.0.88-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.7 kB)
+2026-12-04T09:46:25.7831898Z Collecting nvidia-cuda-runtime==13.0.96.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch>=2.0->vernier==0.0.0)
+2026-12-04T09:46:25.7903086Z   Downloading nvidia_cuda_runtime-13.0.96-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+2026-12-04T09:46:25.8065200Z Collecting nvidia-cufft==12.0.0.61.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch>=2.0->vernier==0.0.0)
+2026-12-04T09:46:25.8135600Z   Downloading nvidia_cufft-12.0.0.61-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+2026-12-04T09:46:25.8302112Z Collecting nvidia-nvjitlink<14,>=13.0.88 (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch>=2.0->vernier==0.0.0)
+2026-12-04T09:46:25.8384408Z   Downloading nvidia_nvjitlink-13.3.33-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.8 kB)
+2026-12-04T09:46:25.8543949Z Collecting nvidia-cufile==1.15.1.6.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch>=2.0->vernier==0.0.0)
+2026-12-04T09:46:25.8614675Z   Downloading nvidia_cufile-1.15.1.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+2026-12-04T09:46:25.8775029Z Collecting nvidia-cuda-cupti==13.0.85.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch>=2.0->vernier==0.0.0)
+2026-12-04T09:46:25.8863174Z   Downloading nvidia_cuda_cupti-13.0.85-py3-none-manylinux_2_25_x86_64.whl.metadata (1.7 kB)
+2026-12-04T09:46:25.9026864Z Collecting nvidia-curand==10.4.0.35.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch>=2.0->vernier==0.0.0)
+2026-12-04T09:46:25.9100035Z   Downloading nvidia_curand-10.4.0.35-py3-none-manylinux_2_27_x86_64.whl.metadata (1.7 kB)
+2026-12-04T09:46:25.9266659Z Collecting nvidia-cusolver==12.0.4.66.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch>=2.0->vernier==0.0.0)
+2026-12-04T09:46:25.9340261Z   Downloading nvidia_cusolver-12.0.4.66-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)
+2026-12-04T09:46:25.9511035Z Collecting nvidia-cusparse==12.6.3.3.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch>=2.0->vernier==0.0.0)
+2026-12-04T09:46:25.9582706Z   Downloading nvidia_cusparse-12.6.3.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+2026-12-04T09:46:25.9774644Z Collecting nvidia-nvtx==13.0.85.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch>=2.0->vernier==0.0.0)
+2026-12-04T09:46:25.9856780Z   Downloading nvidia_nvtx-13.0.85-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl.metadata (1.8 kB)
+2026-12-04T09:46:26.0042926Z Collecting cuda-pathfinder>=1.4.2 (from cuda-bindings<14,>=13.0.3->torch>=2.0->vernier==0.0.0)
+2026-12-04T09:46:26.0135544Z   Downloading cuda_pathfinder-1.8.1-py3-none-any.whl.metadata (1.9 kB)
+2026-12-04T09:46:26.0427708Z Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch>=2.0->vernier==0.0.0)
+2026-12-04T09:46:26.0500908Z   Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+2026-12-04T09:46:26.5325151Z Collecting regex>=2025.10.22 (from transformers>=4.40->vernier==0.0.0)
+2026-12-04T09:46:26.5413395Z   Downloading regex-2026.9.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+2026-12-04T09:46:26.6707713Z Collecting tokenizers<0.24.0,>=0.23.1 (from transformers>=4.40->vernier==0.0.0)
+2026-12-04T09:46:26.6784053Z   Downloading tokenizers-0.23.2-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (9.8 kB)
+2026-12-04T09:46:26.6996670Z Collecting typer (from transformers>=4.40->vernier==0.0.0)
+2026-12-04T09:46:26.7079164Z   Downloading typer-0.27.2-py3-none-any.whl.metadata (16 kB)
+2026-12-04T09:46:26.8982952Z Collecting safetensors>=0.8.0 (from transformers>=4.40->vernier==0.0.0)
+2026-12-04T09:46:26.9057878Z   Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
+2026-12-04T09:46:26.9330439Z Collecting aiohappyeyeballs>=2.5.0 (from aiohttp->modal>=1.0->vernier==0.0.0)
+2026-12-04T09:46:26.9408610Z   Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+2026-12-04T09:46:26.9553025Z Collecting aiosignal>=1.4.0 (from aiohttp->modal>=1.0->vernier==0.0.0)
+2026-12-04T09:46:26.9624301Z   Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+2026-12-04T09:46:26.9796570Z Collecting attrs>=17.3.0 (from aiohttp->modal>=1.0->vernier==0.0.0)
+2026-12-04T09:46:26.9867348Z   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+2026-12-04T09:46:27.0500466Z Collecting frozenlist>=1.1.1 (from aiohttp->modal>=1.0->vernier==0.0.0)
+2026-12-04T09:46:27.0573962Z   Downloading frozenlist-1.8.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+2026-12-04T09:46:27.1261774Z Collecting propcache>=0.2.0 (from aiohttp->modal>=1.0->vernier==0.0.0)
+2026-12-04T09:46:27.1336155Z   Downloading propcache-0.5.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+2026-12-04T09:46:27.3628373Z Collecting yarl<2.0,>=1.17.0 (from aiohttp->modal>=1.0->vernier==0.0.0)
+2026-12-04T09:46:27.3704875Z   Downloading yarl-1.24.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (103 kB)
+2026-12-04T09:46:27.4491536Z Collecting MarkupSafe>=2.0 (from jinja2->torch>=2.0->vernier==0.0.0)
+2026-12-04T09:46:27.4564906Z   Downloading markupsafe-3.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+2026-12-04T09:46:27.4750028Z Collecting shellingham>=1.3.0 (from typer->transformers>=4.40->vernier==0.0.0)
+2026-12-04T09:46:27.4822434Z   Downloading shellingham-1.5.4-py2.py3-none-any.whl.metadata (3.5 kB)
+2026-12-04T09:46:27.4970574Z Collecting annotated-doc>=0.0.2 (from typer->transformers>=4.40->vernier==0.0.0)
+2026-12-04T09:46:27.5044073Z   Downloading annotated_doc-0.0.5-py3-none-any.whl.metadata (6.5 kB)
+2026-12-04T09:46:27.5232698Z Downloading openai-2.32.0-py3-none-any.whl (1.2 MB)
+2026-12-04T09:46:27.5957895Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 18.4 MB/s  0:00:00
+2026-12-04T09:46:27.6031372Z Downloading anyio-4.15.0-py3-none-any.whl (131 kB)
+2026-12-04T09:46:27.6174541Z Downloading distro-1.9.0-py3-none-any.whl (20 kB)
+2026-12-04T09:46:27.6262175Z Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+2026-12-04T09:46:27.6365500Z Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+2026-12-04T09:46:27.6467324Z Downloading jiter-0.16.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (347 kB)
+2026-12-04T09:46:27.6675874Z Downloading pydantic-2.12.5-py3-none-any.whl (463 kB)
+2026-12-04T09:46:27.6905272Z Downloading pydantic_core-2.41.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.1 MB)
+2026-12-04T09:46:27.7437235Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 40.5 MB/s  0:00:00
+2026-12-04T09:46:27.7510387Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-04T09:46:27.7602551Z Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+2026-12-04T09:46:27.7691665Z Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+2026-12-04T09:46:27.7779699Z Downloading huggingface_hub-1.28.0-py3-none-any.whl (793 kB)
+2026-12-04T09:46:27.7952516Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 793.2/793.2 kB 51.8 MB/s  0:00:00
+2026-12-04T09:46:27.8021892Z Downloading click-8.5.0-py3-none-any.whl (125 kB)
+2026-12-04T09:46:27.8113806Z Downloading hf_xet-1.6.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.5 MB)
+2026-12-04T09:46:27.8732818Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.5/4.5 MB 73.4 MB/s  0:00:00
+2026-12-04T09:46:27.8803813Z Downloading filelock-3.32.5-py3-none-any.whl (100 kB)
+2026-12-04T09:46:27.8899451Z Downloading fsspec-2026.7.0-py3-none-any.whl (206 kB)
+2026-12-04T09:46:27.8994193Z Downloading idna-3.19-py3-none-any.whl (68 kB)
+2026-12-04T09:46:27.9082345Z Downloading joblib-1.5.3-py3-none-any.whl (309 kB)
+2026-12-04T09:46:27.9191977Z Downloading modal-1.5.5-py3-none-any.whl (985 kB)
+2026-12-04T09:46:27.9323504Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 985.2/985.2 kB 74.2 MB/s  0:00:00
+2026-12-04T09:46:27.9393274Z Downloading grpclib-0.4.9-py3-none-any.whl (77 kB)
+2026-12-04T09:46:27.9488927Z Downloading h2-4.4.1-py3-none-any.whl (62 kB)
+2026-12-04T09:46:27.9579771Z Downloading hpack-4.2.0-py3-none-any.whl (34 kB)
+2026-12-04T09:46:27.9667384Z Downloading hyperframe-6.1.0-py3-none-any.whl (13 kB)
+2026-12-04T09:46:27.9761384Z Downloading protobuf-6.33.6-cp39-abi3-manylinux2014_x86_64.whl (323 kB)
+2026-12-04T09:46:27.9868746Z Downloading synchronicity-0.12.5-py3-none-any.whl (41 kB)
+2026-12-04T09:46:27.9980087Z Downloading mypy-2.1.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (14.9 MB)
+2026-12-04T09:46:28.1029179Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14.9/14.9 MB 142.9 MB/s  0:00:00
+2026-12-04T09:46:28.1103183Z Downloading ast_serialize-0.9.0-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.3 MB)
+2026-12-04T09:46:28.1179727Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 188.7 MB/s  0:00:00
+2026-12-04T09:46:28.1248973Z Downloading librt-0.15.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (516 kB)
+2026-12-04T09:46:28.1360385Z Downloading mypy_extensions-1.1.0-py3-none-any.whl (5.0 kB)
+2026-12-04T09:46:28.1450274Z Downloading numpy-2.4.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+2026-12-04T09:46:28.2178121Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 237.0 MB/s  0:00:00
+2026-12-04T09:46:28.2249362Z Downloading packaging-26.3-py3-none-any.whl (129 kB)
+2026-12-04T09:46:28.2286033Z Using cached pathspec-1.1.1-py3-none-any.whl (57 kB)
+2026-12-04T09:46:28.2461477Z Downloading pillow-12.3.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.9 MB)
+2026-12-04T09:46:28.2736313Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.9/6.9 MB 268.9 MB/s  0:00:00
+2026-12-04T09:46:28.2811169Z Downloading pyarrow-23.0.1-cp311-cp311-manylinux_2_28_x86_64.whl (47.6 MB)
+2026-12-04T09:46:28.4135059Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 47.6/47.6 MB 364.8 MB/s  0:00:00
+2026-12-04T09:46:28.4207440Z Downloading pytest-8.3.3-py3-none-any.whl (342 kB)
+2026-12-04T09:46:28.4306951Z Downloading pluggy-1.6.0-py3-none-any.whl (20 kB)
+2026-12-04T09:46:28.4394626Z Downloading pyyaml-6.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (806 kB)
+2026-12-04T09:46:28.4448382Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 806.6/806.6 kB 168.1 MB/s  0:00:00
+2026-12-04T09:46:28.4517959Z Downloading rich-15.0.0-py3-none-any.whl (310 kB)
+2026-12-04T09:46:28.4621544Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-12-04T09:46:28.4684423Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 236.9 MB/s  0:00:00
+2026-12-04T09:46:28.4754460Z Downloading markdown_it_py-4.2.0-py3-none-any.whl (91 kB)
+2026-12-04T09:46:28.4845025Z Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+2026-12-04T09:46:28.4930250Z Downloading scikit_learn-1.8.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.1 MB)
+2026-12-04T09:46:28.5287718Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.1/9.1 MB 270.9 MB/s  0:00:00
+2026-12-04T09:46:28.5359351Z Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+2026-12-04T09:46:28.6325033Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 373.3 MB/s  0:00:00
+2026-12-04T09:46:28.6398107Z Downloading threadpoolctl-3.6.0-py3-none-any.whl (18 kB)
+2026-12-04T09:46:28.6526882Z Downloading torch-2.14.0-cp311-cp311-manylinux_2_28_x86_64.whl (554.6 MB)
+2026-12-04T09:46:32.1965447Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 554.6/554.6 MB 95.7 MB/s  0:00:03
+2026-12-04T09:46:32.2162615Z Downloading cuda_toolkit-13.0.3.0-py2.py3-none-any.whl (2.5 kB)
+2026-12-04T09:46:32.2258985Z Downloading nvidia_cudnn_cu13-9.24.0.43-py3-none-manylinux_2_27_x86_64.whl (553.1 MB)
+2026-12-04T09:46:35.3440075Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 553.1/553.1 MB 98.2 MB/s  0:00:03
+2026-12-04T09:46:35.3554984Z Downloading nvidia_cusparselt_cu13-0.8.1-py3-none-manylinux2014_x86_64.whl (170.1 MB)
+2026-12-04T09:46:35.9690304Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 170.1/170.1 MB 278.5 MB/s  0:00:00
+2026-12-04T09:46:35.9763501Z Downloading nvidia_nccl_cu13-2.30.7-py3-none-manylinux_2_18_x86_64.whl (216.0 MB)
+2026-12-04T09:46:36.7310405Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 216.0/216.0 MB 286.8 MB/s  0:00:00
+2026-12-04T09:46:36.7391086Z Downloading nvidia_nvshmem_cu13-3.4.5-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (60.4 MB)
+2026-12-04T09:46:36.9094347Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.4/60.4 MB 358.5 MB/s  0:00:00
+2026-12-04T09:46:36.9182872Z Downloading cuda_bindings-13.3.1-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (6.7 MB)
+2026-12-04T09:46:36.9395497Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.7/6.7 MB 341.5 MB/s  0:00:00
+2026-12-04T09:46:36.9471378Z Downloading nvidia_cublas-13.1.1.3-py3-none-manylinux_2_27_x86_64.whl (423.1 MB)
+2026-12-04T09:46:41.3866839Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 423.1/423.1 MB 62.6 MB/s  0:00:04
+2026-12-04T09:46:41.3941540Z Downloading nvidia_cuda_cupti-13.0.85-py3-none-manylinux_2_25_x86_64.whl (10.7 MB)
+2026-12-04T09:46:41.4291553Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.7/10.7 MB 322.7 MB/s  0:00:00
+2026-12-04T09:46:41.4372179Z Downloading nvidia_cuda_nvrtc-13.0.88-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (90.2 MB)
+2026-12-04T09:46:41.7090925Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 90.2/90.2 MB 334.4 MB/s  0:00:00
+2026-12-04T09:46:41.7164838Z Downloading nvidia_cuda_runtime-13.0.96-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.2 MB)
+2026-12-04T09:46:41.7281377Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 216.9 MB/s  0:00:00
+2026-12-04T09:46:41.7357901Z Downloading nvidia_cufft-12.0.0.61-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (214.1 MB)
+2026-12-04T09:46:42.4684919Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 214.1/214.1 MB 292.9 MB/s  0:00:00
+2026-12-04T09:46:42.4764792Z Downloading nvidia_cufile-1.15.1.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.2 MB)
+2026-12-04T09:46:42.4832178Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 215.2 MB/s  0:00:00
+2026-12-04T09:46:42.4907499Z Downloading nvidia_curand-10.4.0.35-py3-none-manylinux_2_27_x86_64.whl (59.5 MB)
+2026-12-04T09:46:42.6862688Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 59.5/59.5 MB 307.5 MB/s  0:00:00
+2026-12-04T09:46:42.6940677Z Downloading nvidia_cusolver-12.0.4.66-py3-none-manylinux_2_27_x86_64.whl (200.9 MB)
+2026-12-04T09:46:43.4191229Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 200.9/200.9 MB 277.8 MB/s  0:00:00
+2026-12-04T09:46:43.4271065Z Downloading nvidia_cusparse-12.6.3.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (145.9 MB)
+2026-12-04T09:46:43.9181825Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 145.9/145.9 MB 298.3 MB/s  0:00:00
+2026-12-04T09:46:43.9264131Z Downloading nvidia_nvjitlink-13.3.33-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (40.7 MB)
+2026-12-04T09:46:44.0685002Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.7/40.7 MB 290.5 MB/s  0:00:00
+2026-12-04T09:46:44.0804137Z Downloading nvidia_nvtx-13.0.85-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl (148 kB)
+2026-12-04T09:46:44.0928046Z Downloading triton-3.8.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (247.9 MB)
+2026-12-04T09:46:45.9759813Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 247.9/247.9 MB 131.7 MB/s  0:00:01
+2026-12-04T09:46:45.9837130Z Downloading cuda_pathfinder-1.8.1-py3-none-any.whl (62 kB)
+2026-12-04T09:46:45.9934679Z Downloading networkx-3.6.1-py3-none-any.whl (2.1 MB)
+2026-12-04T09:46:46.0028758Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 254.6 MB/s  0:00:00
+2026-12-04T09:46:46.0126812Z Downloading setuptools-84.0.0-py3-none-any.whl (818 kB)
+2026-12-04T09:46:46.0191921Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 818.2/818.2 kB 138.3 MB/s  0:00:00
+2026-12-04T09:46:46.0265434Z Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+2026-12-04T09:46:46.0487648Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 306.8 MB/s  0:00:00
+2026-12-04T09:46:46.0562271Z Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+2026-12-04T09:46:46.0614995Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 87.7 MB/s  0:00:00
+2026-12-04T09:46:46.0689785Z Downloading tqdm-4.70.0-py3-none-any.whl (80 kB)
+2026-12-04T09:46:46.0794595Z Downloading transformers-5.16.1-py3-none-any.whl (12.1 MB)
+2026-12-04T09:46:46.1220961Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.1/12.1 MB 299.1 MB/s  0:00:00
+2026-12-04T09:46:46.1298375Z Downloading tokenizers-0.23.2-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.4 MB)
+2026-12-04T09:46:46.1432148Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.4/3.4 MB 290.0 MB/s  0:00:00
+2026-12-04T09:46:46.1657886Z Downloading regex-2026.9.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (801 kB)
+2026-12-04T09:46:46.1714382Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 801.1/801.1 kB 156.7 MB/s  0:00:00
+2026-12-04T09:46:46.1788547Z Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (516 kB)
+2026-12-04T09:46:46.1892313Z Downloading typing_inspection-0.4.4-py3-none-any.whl (14 kB)
+2026-12-04T09:46:46.1989228Z Downloading aiohttp-3.14.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.8 MB)
+2026-12-04T09:46:46.2085062Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 211.7 MB/s  0:00:00
+2026-12-04T09:46:46.2158038Z Downloading multidict-6.7.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (246 kB)
+2026-12-04T09:46:46.2255028Z Downloading yarl-1.24.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (111 kB)
+2026-12-04T09:46:46.2349370Z Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+2026-12-04T09:46:46.2441099Z Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+2026-12-04T09:46:46.2530658Z Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+2026-12-04T09:46:46.2635110Z Downloading frozenlist-1.8.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (231 kB)
+2026-12-04T09:46:46.2734093Z Downloading propcache-0.5.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (58 kB)
+2026-12-04T09:46:46.2841696Z Downloading cbor2-6.1.4-cp311-cp311-manylinux_2_28_x86_64.whl (464 kB)
+2026-12-04T09:46:46.2950308Z Downloading certifi-2026.7.22-py3-none-any.whl (136 kB)
+2026-12-04T09:46:46.3043105Z Downloading iniconfig-2.3.0-py3-none-any.whl (7.5 kB)
+2026-12-04T09:46:46.3132452Z Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+2026-12-04T09:46:46.3230763Z Downloading markupsafe-3.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+2026-12-04T09:46:46.3322305Z Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+2026-12-04T09:46:46.3412490Z Downloading toml-0.10.2-py2.py3-none-any.whl (16 kB)
+2026-12-04T09:46:46.3502888Z Downloading typer-0.27.2-py3-none-any.whl (123 kB)
+2026-12-04T09:46:46.3601543Z Downloading annotated_doc-0.0.5-py3-none-any.whl (5.3 kB)
+2026-12-04T09:46:46.3695263Z Downloading shellingham-1.5.4-py2.py3-none-any.whl (9.8 kB)
+2026-12-04T09:46:46.3793107Z Downloading types_certifi-2021.10.8.3-py3-none-any.whl (2.1 kB)
+2026-12-04T09:46:46.3885540Z Downloading types_toml-0.10.8.20260518-py3-none-any.whl (9.7 kB)
+2026-12-04T09:46:46.3978194Z Downloading watchfiles-1.2.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (456 kB)
+2026-12-04T09:46:49.0408581Z Building wheels for collected packages: vernier
+2026-12-04T09:46:49.0419312Z   Building editable for vernier (pyproject.toml): started
+2026-12-04T09:46:49.0759427Z   Building editable for vernier (pyproject.toml): finished with status 'done'
+2026-12-04T09:46:49.0764382Z   Created wheel for vernier: filename=vernier-0.0.0-py3-none-any.whl size=5514 sha256=45f806dd643ed25a454e088b1f2a7a1ad0a1222c5ce28082d2ee961bf97f51ef
+2026-12-04T09:46:49.0765788Z   Stored in directory: /tmp/pip-ephem-wheel-cache-yhthyt41/wheels/c1/dc/5e/78acfa31c32fb6f88222051c0882704fc36fa1ba97e6b0b1b0
+2026-12-04T09:46:49.0780454Z Successfully built vernier
+2026-12-04T09:46:49.3332344Z Installing collected packages: types-certifi, nvidia-cusparselt-cu13, mpmath, cuda-toolkit, typing-extensions, types-toml, triton, tqdm, toml, threadpoolctl, sympy, sniffio, shellingham, setuptools, safetensors, regex, pyyaml, pygments, pyarrow, protobuf, propcache, pluggy, pillow, pathspec, packaging, nvidia-nvtx, nvidia-nvshmem-cu13, nvidia-nvjitlink, nvidia-nccl-cu13, nvidia-curand, nvidia-cufile, nvidia-cuda-runtime, nvidia-cuda-nvrtc, nvidia-cuda-cupti, numpy, networkx, mypy_extensions, multidict, mdurl, MarkupSafe, librt, joblib, jiter, iniconfig, idna, hyperframe, hpack, hf-xet, h11, fsspec, frozenlist, filelock, distro, cuda-pathfinder, click, certifi, cbor2, attrs, ast-serialize, annotated-types, annotated-doc, aiohappyeyeballs, yarl, typing-inspection, synchronicity, scipy, pytest, pydantic-core, nvidia-cusparse, nvidia-cufft, nvidia-cublas, mypy, markdown-it-py, jinja2, httpcore, h2, cuda-bindings, anyio, aiosignal, watchfiles, scikit-learn, rich, pydantic, nvidia-cusolver, nvidia-cudnn-cu13, httpx, grpclib, aiohttp, vernier, typer, openai, modal, huggingface-hub, torch, tokenizers, transformers
+2026-12-04T09:46:58.9611762Z   Attempting uninstall: setuptools
+2026-12-04T09:46:58.9627544Z     Found existing installation: setuptools 79.0.1
+2026-12-04T09:46:59.1443304Z     Uninstalling setuptools-79.0.1:
+2026-12-04T09:46:59.1976311Z       Successfully uninstalled setuptools-79.0.1
+2026-12-04T09:47:44.4351561Z 
+2026-12-04T09:47:44.4394877Z Successfully installed MarkupSafe-3.0.3 aiohappyeyeballs-2.7.1 aiohttp-3.14.3 aiosignal-1.4.0 annotated-doc-0.0.5 annotated-types-0.8.0 anyio-4.15.0 ast-serialize-0.9.0 attrs-26.1.0 cbor2-6.1.4 certifi-2026.7.22 click-8.5.0 cuda-bindings-13.3.1 cuda-pathfinder-1.8.1 cuda-toolkit-13.0.3.0 distro-1.9.0 filelock-3.32.5 frozenlist-1.8.0 fsspec-2026.7.0 grpclib-0.4.9 h11-0.16.0 h2-4.4.1 hf-xet-1.6.0 hpack-4.2.0 httpcore-1.0.9 httpx-0.28.1 huggingface-hub-1.28.0 hyperframe-6.1.0 idna-3.19 iniconfig-2.3.0 jinja2-3.1.6 jiter-0.16.0 joblib-1.5.3 librt-0.15.0 markdown-it-py-4.2.0 mdurl-0.1.2 modal-1.5.5 mpmath-1.3.0 multidict-6.7.1 mypy-2.1.0 mypy_extensions-1.1.0 networkx-3.6.1 numpy-2.4.3 nvidia-cublas-13.1.1.3 nvidia-cuda-cupti-13.0.85 nvidia-cuda-nvrtc-13.0.88 nvidia-cuda-runtime-13.0.96 nvidia-cudnn-cu13-9.24.0.43 nvidia-cufft-12.0.0.61 nvidia-cufile-1.15.1.6 nvidia-curand-10.4.0.35 nvidia-cusolver-12.0.4.66 nvidia-cusparse-12.6.3.3 nvidia-cusparselt-cu13-0.8.1 nvidia-nccl-cu13-2.30.7 nvidia-nvjitlink-13.3.33 nvidia-nvshmem-cu13-3.4.5 nvidia-nvtx-13.0.85 openai-2.32.0 packaging-26.3 pathspec-1.1.1 pillow-12.3.0 pluggy-1.6.0 propcache-0.5.2 protobuf-6.33.6 pyarrow-23.0.1 pydantic-2.12.5 pydantic-core-2.41.5 pygments-2.21.0 pytest-8.3.3 pyyaml-6.0.3 regex-2026.9.3 rich-15.0.0 safetensors-0.8.0 scikit-learn-1.8.0 scipy-1.17.1 setuptools-84.0.0 shellingham-1.5.4 sniffio-1.3.1 sympy-1.14.0 synchronicity-0.12.5 threadpoolctl-3.6.0 tokenizers-0.23.2 toml-0.10.2 torch-2.14.0 tqdm-4.70.0 transformers-5.16.1 triton-3.8.0 typer-0.27.2 types-certifi-2021.10.8.3 types-toml-0.10.8.20260518 typing-extensions-4.16.0 typing-inspection-0.4.4 vernier-0.0.0 watchfiles-1.2.0 yarl-1.24.5
+2026-12-04T09:47:45.0497577Z ##[group]Run base="$(python scripts/ci_freeze_base.py)"
+2026-12-04T09:47:45.0498030Z [36;1mbase="$(python scripts/ci_freeze_base.py)"[0m
+2026-12-04T09:47:45.0498353Z [36;1mif [ -n "$base" ]; then[0m
+2026-12-04T09:47:45.0498665Z [36;1m  python scripts/check_frozen.py --base "$base"[0m
+2026-12-04T09:47:45.0499073Z [36;1m  python scripts/check_registered_boundaries.py --base "$base"[0m
+2026-12-04T09:47:45.0499427Z [36;1melse[0m
+2026-12-04T09:47:45.0499644Z [36;1m  python scripts/check_frozen.py[0m
+2026-12-04T09:47:45.0499967Z [36;1m  python scripts/check_registered_boundaries.py[0m
+2026-12-04T09:47:45.0500259Z [36;1mfi[0m
+2026-12-04T09:47:45.0543168Z shell: /usr/bin/bash -e {0}
+2026-12-04T09:47:45.0543421Z env:
+2026-12-04T09:47:45.0544132Z   VERNIER_KEEP_DRIFT: ci-provenance/drift
+2026-12-04T09:47:45.0544610Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T09:47:45.0545050Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-04T09:47:45.0545502Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T09:47:45.0545874Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T09:47:45.0546252Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T09:47:45.0546628Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-04T09:47:45.0546974Z   BEFORE_SHA: 0000000000000000000000000000000000000000
+2026-12-04T09:47:45.0547256Z   DEFAULT_BRANCH: main
+2026-12-04T09:47:45.0547461Z ##[endgroup]
+2026-12-04T09:47:45.1099692Z ci-freeze-base: origin/main [default-branch] hillclimb/w14-integrated-vernier is not main: every commit it adds is checked
+2026-12-04T09:47:45.1907531Z check-frozen: 25 frozen files match docs/FROZEN.sha256, and none changed since origin/main.
+2026-12-04T09:47:48.2023821Z check-registered-boundaries: 9 locked files match docs/REGISTERED-RECORDS.sha256, and none changed since origin/main; 8 registered sections match docs/REGISTERED-SECTIONS.sha256; 14 post-hoc artifacts are labelled, their verdict copies equal the records, every boolean in a derived artifact is accounted for, no surface or prose file states a verdict against its record, 2 post-hoc companions are labelled, verdict-free and named by no registered surface, and no source on a registered verdict's path names a post-hoc artifact.
+2026-12-04T09:47:48.2173888Z ##[group]Run python scripts/check_ci_workflow.py --list-branches
+2026-12-04T09:47:48.2174401Z [36;1mpython scripts/check_ci_workflow.py --list-branches[0m
+2026-12-04T09:47:48.2218017Z shell: /usr/bin/bash -e {0}
+2026-12-04T09:47:48.2218269Z env:
+2026-12-04T09:47:48.2218479Z   VERNIER_KEEP_DRIFT: ci-provenance/drift
+2026-12-04T09:47:48.2218831Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T09:47:48.2219276Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-04T09:47:48.2219708Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T09:47:48.2220083Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T09:47:48.2220460Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T09:47:48.2220842Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-04T09:47:48.2221164Z ##[endgroup]
+2026-12-04T09:47:48.3343417Z check-ci-workflow: runs on push  hillclimb/w1-integrated-vernier
+2026-12-04T09:47:48.3344249Z check-ci-workflow: runs on push  hillclimb/w1/vernier-adversarial
+2026-12-04T09:47:48.3344755Z check-ci-workflow: runs on push  hillclimb/w1/vernier-artifact-release
+2026-12-04T09:47:48.3345238Z check-ci-workflow: runs on push  hillclimb/w1/vernier-coverage
+2026-12-04T09:47:48.3345695Z check-ci-workflow: runs on push  hillclimb/w1/vernier-docs-release
+2026-12-04T09:47:48.3346172Z check-ci-workflow: runs on push  hillclimb/w1/vernier-negative-result
+2026-12-04T09:47:48.3346668Z check-ci-workflow: runs on push  hillclimb/w1/vernier-paper-layout
+2026-12-04T09:47:48.3347133Z check-ci-workflow: runs on push  hillclimb/w1/vernier-privacy-ci
+2026-12-04T09:47:48.3347575Z check-ci-workflow: runs on push  hillclimb/w1/vernier-r2-tooling
+2026-12-04T09:47:48.3347997Z check-ci-workflow: runs on push  hillclimb/w1/vernier-repro
+2026-12-04T09:47:48.3348404Z check-ci-workflow: runs on push  hillclimb/w1/vernier-stats
+2026-12-04T09:47:48.3348839Z check-ci-workflow: runs on push  hillclimb/w10-integrated-vernier
+2026-12-04T09:47:48.3349408Z check-ci-workflow: runs on push  hillclimb/w10/vernier-adversarial-w9-statistical-release-audit
+2026-12-04T09:47:48.3350104Z check-ci-workflow: runs on push  hillclimb/w10/vernier-boundary-heldout-survivor-research
+2026-12-04T09:47:48.3350782Z check-ci-workflow: runs on push  hillclimb/w10/vernier-ci-indexing-robust-close
+2026-12-04T09:47:48.3351496Z check-ci-workflow: runs on push  hillclimb/w10/vernier-dated-booleans-per-file
+2026-12-04T09:47:48.3352073Z check-ci-workflow: runs on push  hillclimb/w10/vernier-jackknife-coverage-validation
+2026-12-04T09:47:48.3352650Z check-ci-workflow: runs on push  hillclimb/w10/vernier-judge-wording-tracked-gate
+2026-12-04T09:47:48.3353259Z check-ci-workflow: runs on push  hillclimb/w10/vernier-paper-rc-eye-read-completion
+2026-12-04T09:47:48.3354121Z check-ci-workflow: runs on push  hillclimb/w10/vernier-privacy-absence-currentness
+2026-12-04T09:47:48.3354705Z check-ci-workflow: runs on push  hillclimb/w10/vernier-r2-c1c2-adjudication-design
+2026-12-04T09:47:48.3355283Z check-ci-workflow: runs on push  hillclimb/w10/vernier-waiver-d149-full-rehearsal
+2026-12-04T09:47:48.3355796Z check-ci-workflow: runs on push  hillclimb/w11-integrated-vernier
+2026-12-04T09:47:48.3356630Z check-ci-workflow: runs on push  hillclimb/w11/vernier-adversarial-w10-statistical-release-audit
+2026-12-04T09:47:48.3357312Z check-ci-workflow: runs on push  hillclimb/w11/vernier-boundary-survivor-principled-refusals
+2026-12-04T09:47:48.3358291Z check-ci-workflow: runs on push  hillclimb/w11/vernier-heavy-tail-qualifier-precision
+2026-12-04T09:47:48.3358902Z check-ci-workflow: runs on push  hillclimb/w11/vernier-hf-space-publish-plan-continuity
+2026-12-04T09:47:48.3359498Z check-ci-workflow: runs on push  hillclimb/w11/vernier-paper-rc-merged-page-read
+2026-12-04T09:47:48.3360108Z check-ci-workflow: runs on push  hillclimb/w11/vernier-paper-read-dated-boolean-specificity
+2026-12-04T09:47:48.3360943Z check-ci-workflow: runs on push  hillclimb/w11/vernier-privacy-absence-order-protocol
+2026-12-04T09:47:48.3361524Z check-ci-workflow: runs on push  hillclimb/w11/vernier-r2-adjudication-power-separation
+2026-12-04T09:47:48.3362115Z check-ci-workflow: runs on push  hillclimb/w11/vernier-red-intermediate-ci-disclosure-gate
+2026-12-04T09:47:48.3362741Z check-ci-workflow: runs on push  hillclimb/w11/vernier-waiver-rule-evidence-decision-package
+2026-12-04T09:47:48.3363282Z check-ci-workflow: runs on push  hillclimb/w12-integrated-vernier
+2026-12-04T09:47:48.3364224Z check-ci-workflow: runs on push  hillclimb/w12/vernier-adversarial-w11-statistical-release-audit
+2026-12-04T09:47:48.3364898Z check-ci-workflow: runs on push  hillclimb/w12/vernier-boundary-rule24-owner-decision-package
+2026-12-04T09:47:48.3365541Z check-ci-workflow: runs on push  hillclimb/w12/vernier-ci-red-history-completeness-automation
+2026-12-04T09:47:48.3366124Z check-ci-workflow: runs on push  hillclimb/w12/vernier-hf-upload-operator-runbook
+2026-12-04T09:47:48.3366713Z check-ci-workflow: runs on push  hillclimb/w12/vernier-paper-limitations-deviation-disclosure
+2026-12-04T09:47:48.3367341Z check-ci-workflow: runs on push  hillclimb/w12/vernier-paper-rc-merged-paper-infrastructure
+2026-12-04T09:47:48.3367943Z check-ci-workflow: runs on push  hillclimb/w12/vernier-privacy-close-order-owner-decision
+2026-12-04T09:47:48.3368506Z check-ci-workflow: runs on push  hillclimb/w12/vernier-r2-power-second-derivation
+2026-12-04T09:47:48.3369082Z check-ci-workflow: runs on push  hillclimb/w12/vernier-snapshot-freshness-rootcause-harness
+2026-12-04T09:47:48.3369663Z check-ci-workflow: runs on push  hillclimb/w12/vernier-waiver-chain-atomicity-repair
+2026-12-04T09:47:48.3370166Z check-ci-workflow: runs on push  hillclimb/w13-integrated-vernier
+2026-12-04T09:47:48.3370716Z check-ci-workflow: runs on push  hillclimb/w13/vernier-adversarial-w12-statistical-release-audit
+2026-12-04T09:47:48.3371341Z check-ci-workflow: runs on push  hillclimb/w13/vernier-boundary-rule24-package-completion
+2026-12-04T09:47:48.3371935Z check-ci-workflow: runs on push  hillclimb/w13/vernier-ci-close-red-push-order-automation
+2026-12-04T09:47:48.3372537Z check-ci-workflow: runs on push  hillclimb/w13/vernier-ci-observation-46605091535-owner-packet
+2026-12-04T09:47:48.3373153Z check-ci-workflow: runs on push  hillclimb/w13/vernier-h6-negative-diagnostics-posthoc-audit
+2026-12-04T09:47:48.3373961Z check-ci-workflow: runs on push  hillclimb/w13/vernier-hf-upload-live-rehearsal-owner-runbook
+2026-12-04T09:47:48.3374576Z check-ci-workflow: runs on push  hillclimb/w13/vernier-paper-rc-merged-paper-completion
+2026-12-04T09:47:48.3375162Z check-ci-workflow: runs on push  hillclimb/w13/vernier-ppi-jackknife-uncertainty-deepening
+2026-12-04T09:47:48.3375766Z check-ci-workflow: runs on push  hillclimb/w13/vernier-privacy-close-owner-decision-attacks
+2026-12-04T09:47:48.3376372Z check-ci-workflow: runs on push  hillclimb/w13/vernier-r2-power-interval-second-derivation
+2026-12-04T09:47:48.3376897Z check-ci-workflow: runs on push  hillclimb/w14-integrated-vernier
+2026-12-04T09:47:48.3377399Z check-ci-workflow: runs on push  hillclimb/w14/vernier-adversarial-w13-blocker-close-audit
+2026-12-04T09:47:48.3377955Z check-ci-workflow: runs on push  hillclimb/w14/vernier-close-runs-model-wiring
+2026-12-04T09:47:48.3378511Z check-ci-workflow: runs on push  hillclimb/w14/vernier-deff-interval-regeneration-boundary
+2026-12-04T09:47:48.3379139Z check-ci-workflow: runs on push  hillclimb/w14/vernier-history-waiver-close-repair-implementation
+2026-12-04T09:47:48.3380020Z check-ci-workflow: runs on push  hillclimb/w14/vernier-history-waiver-equality-rule-analysis
+2026-12-04T09:47:48.3380616Z check-ci-workflow: runs on push  hillclimb/w14/vernier-paper-reconcile-close-wiring
+2026-12-04T09:47:48.3381198Z check-ci-workflow: runs on push  hillclimb/w14/vernier-privacy-absence-close-order-deepening
+2026-12-04T09:47:48.3381801Z check-ci-workflow: runs on push  hillclimb/w14/vernier-red-run-attempt-backfill-hardening
+2026-12-04T09:47:48.3382578Z check-ci-workflow: runs on push  hillclimb/w14/vernier-w13-evidence-archive-held-run-completion
+2026-12-04T09:47:48.3383189Z check-ci-workflow: runs on push  hillclimb/w14/vernier-w13-red-run-ledger-records
+2026-12-04T09:47:48.3383880Z check-ci-workflow: runs on push  hillclimb/w2-integrated-vernier
+2026-12-04T09:47:48.3384326Z check-ci-workflow: runs on push  hillclimb/w2/vernier-adversarial
+2026-12-04T09:47:48.3384763Z check-ci-workflow: runs on push  hillclimb/w2/vernier-artifact-scan
+2026-12-04T09:47:48.3385218Z check-ci-workflow: runs on push  hillclimb/w2/vernier-availability
+2026-12-04T09:47:48.3385646Z check-ci-workflow: runs on push  hillclimb/w2/vernier-ci-coverage
+2026-12-04T09:47:48.3386056Z check-ci-workflow: runs on push  hillclimb/w2/vernier-h6-153
+2026-12-04T09:47:48.3386463Z check-ci-workflow: runs on push  hillclimb/w2/vernier-paper-final
+2026-12-04T09:47:48.3386918Z check-ci-workflow: runs on push  hillclimb/w2/vernier-provenance-release
+2026-12-04T09:47:48.3387386Z check-ci-workflow: runs on push  hillclimb/w2/vernier-r2-readiness
+2026-12-04T09:47:48.3387840Z check-ci-workflow: runs on push  hillclimb/w2/vernier-space-hf-release
+2026-12-04T09:47:48.3388504Z check-ci-workflow: runs on push  hillclimb/w2/vernier-stats-integration
+2026-12-04T09:47:48.3388959Z check-ci-workflow: runs on push  hillclimb/w3-integrated-vernier
+2026-12-04T09:47:48.3389399Z check-ci-workflow: runs on push  hillclimb/w3/vernier-adversarial-ppi
+2026-12-04T09:47:48.3389898Z check-ci-workflow: runs on push  hillclimb/w3/vernier-artifact-branch-cleanup
+2026-12-04T09:47:48.3390412Z check-ci-workflow: runs on push  hillclimb/w3/vernier-availability-refresh
+2026-12-04T09:47:48.3390886Z check-ci-workflow: runs on push  hillclimb/w3/vernier-ci-green-close
+2026-12-04T09:47:48.3391364Z check-ci-workflow: runs on push  hillclimb/w3/vernier-coverage-communication
+2026-12-04T09:47:48.3391851Z check-ci-workflow: runs on push  hillclimb/w3/vernier-dinov2-determinism
+2026-12-04T09:47:48.3392312Z check-ci-workflow: runs on push  hillclimb/w3/vernier-hf-publication
+2026-12-04T09:47:48.3392800Z check-ci-workflow: runs on push  hillclimb/w3/vernier-paper-release-candidate
+2026-12-04T09:47:48.3393275Z check-ci-workflow: runs on push  hillclimb/w3/vernier-r2-rehearsal
+2026-12-04T09:47:48.3394066Z check-ci-workflow: runs on push  hillclimb/w3/vernier-registered-boundaries
+2026-12-04T09:47:48.3394761Z check-ci-workflow: runs on push  hillclimb/w4-integrated-vernier
+2026-12-04T09:47:48.3395254Z check-ci-workflow: runs on push  hillclimb/w4/vernier-adversarial-ppi
+2026-12-04T09:47:48.3395748Z check-ci-workflow: runs on push  hillclimb/w4/vernier-artifact-branch-cleanup
+2026-12-04T09:47:48.3396254Z check-ci-workflow: runs on push  hillclimb/w4/vernier-availability-refresh
+2026-12-04T09:47:48.3396727Z check-ci-workflow: runs on push  hillclimb/w4/vernier-ci-green-close
+2026-12-04T09:47:48.3397203Z check-ci-workflow: runs on push  hillclimb/w4/vernier-coverage-communication
+2026-12-04T09:47:48.3397693Z check-ci-workflow: runs on push  hillclimb/w4/vernier-dinov2-determinism
+2026-12-04T09:47:48.3398166Z check-ci-workflow: runs on push  hillclimb/w4/vernier-hf-publication
+2026-12-04T09:47:48.3398801Z check-ci-workflow: runs on push  hillclimb/w4/vernier-paper-release-candidate
+2026-12-04T09:47:48.3399384Z check-ci-workflow: runs on push  hillclimb/w4/vernier-r2-rehearsal
+2026-12-04T09:47:48.3400093Z check-ci-workflow: runs on push  hillclimb/w4/vernier-registered-boundaries
+2026-12-04T09:47:48.3400683Z check-ci-workflow: runs on push  hillclimb/w5-integrated-vernier
+2026-12-04T09:47:48.3401468Z check-ci-workflow: runs on push  hillclimb/w5/vernier-adversarial-final-stats
+2026-12-04T09:47:48.3402146Z check-ci-workflow: runs on push  hillclimb/w5/vernier-ci-runs-truth-correction
+2026-12-04T09:47:48.3402777Z check-ci-workflow: runs on push  hillclimb/w5/vernier-coverage-caveat-surfaces
+2026-12-04T09:47:48.3403372Z check-ci-workflow: runs on push  hillclimb/w5/vernier-headroom-dedup-reports
+2026-12-04T09:47:48.3404382Z check-ci-workflow: runs on push  hillclimb/w5/vernier-hf-offline-package-close
+2026-12-04T09:47:48.3415823Z check-ci-workflow: runs on push  hillclimb/w5/vernier-paper-rc-refresh
+2026-12-04T09:47:48.3416375Z check-ci-workflow: runs on push  hillclimb/w5/vernier-ppi-dependence-deepening
+2026-12-04T09:47:48.3416911Z check-ci-workflow: runs on push  hillclimb/w5/vernier-r2-c3-boundary-decision
+2026-12-04T09:47:48.3417425Z check-ci-workflow: runs on push  hillclimb/w5/vernier-registered-boundary-fuzz
+2026-12-04T09:47:48.3417947Z check-ci-workflow: runs on push  hillclimb/w5/vernier-waiver-removal-validation
+2026-12-04T09:47:48.3418429Z check-ci-workflow: runs on push  hillclimb/w6-integrated-vernier
+2026-12-04T09:47:48.3418888Z check-ci-workflow: runs on push  hillclimb/w6/vernier-ci-runs-final-retake
+2026-12-04T09:47:48.3419424Z check-ci-workflow: runs on push  hillclimb/w6/vernier-coverage-extra-commits-reconcile
+2026-12-04T09:47:48.3419984Z check-ci-workflow: runs on push  hillclimb/w6/vernier-dinov2-green-run-reports
+2026-12-04T09:47:48.3420549Z check-ci-workflow: runs on push  hillclimb/w6/vernier-integration-report-evidence-archival
+2026-12-04T09:47:48.3421136Z check-ci-workflow: runs on push  hillclimb/w6/vernier-paper-rc-rebuild-d142-prose
+2026-12-04T09:47:48.3421684Z check-ci-workflow: runs on push  hillclimb/w6/vernier-ppi-crossmachine-redo
+2026-12-04T09:47:48.3422309Z check-ci-workflow: runs on push  hillclimb/w6/vernier-registered-boundary-fuzz-redo
+2026-12-04T09:47:48.3422867Z check-ci-workflow: runs on push  hillclimb/w6/vernier-snapshot-tests-widening-decision
+2026-12-04T09:47:48.3423429Z check-ci-workflow: runs on push  hillclimb/w6/vernier-waiver-followup-record-close
+2026-12-04T09:47:48.3424386Z check-ci-workflow: runs on push  hillclimb/w6/vernier-waiver-removal-validation-redo
+2026-12-04T09:47:48.3424902Z check-ci-workflow: runs on push  hillclimb/w7-integrated-vernier
+2026-12-04T09:47:48.3425418Z check-ci-workflow: runs on push  hillclimb/w7/vernier-adversarial-statistical-paper-review
+2026-12-04T09:47:48.3426038Z check-ci-workflow: runs on push  hillclimb/w7/vernier-availability-paper-stamp-green-close
+2026-12-04T09:47:48.3426605Z check-ci-workflow: runs on push  hillclimb/w7/vernier-boundary-fuzz-completion
+2026-12-04T09:47:48.3427130Z check-ci-workflow: runs on push  hillclimb/w7/vernier-dinov2-reports-owner-decision
+2026-12-04T09:47:48.3427689Z check-ci-workflow: runs on push  hillclimb/w7/vernier-ppi-simulation-independence-audit
+2026-12-04T09:47:48.3428274Z check-ci-workflow: runs on push  hillclimb/w7/vernier-privacy-comparison-offline-protocol
+2026-12-04T09:47:48.3428842Z check-ci-workflow: runs on push  hillclimb/w7/vernier-r2-c1-c2-decision-tooling
+2026-12-04T09:47:48.3429384Z check-ci-workflow: runs on push  hillclimb/w7/vernier-snapshot-tests-widening-resolution
+2026-12-04T09:47:48.3429964Z check-ci-workflow: runs on push  hillclimb/w7/vernier-waiver-runbook-rehearsal-completion
+2026-12-04T09:47:48.3430521Z check-ci-workflow: runs on push  hillclimb/w7/vernier-wave6-evidence-archival
+2026-12-04T09:47:48.3430993Z check-ci-workflow: runs on push  hillclimb/w8-integrated-vernier
+2026-12-04T09:47:48.3431527Z check-ci-workflow: runs on push  hillclimb/w8/vernier-adversarial-statistical-integration-audit
+2026-12-04T09:47:48.3432131Z check-ci-workflow: runs on push  hillclimb/w8/vernier-boundary-fuzz-green-completion
+2026-12-04T09:47:48.3432669Z check-ci-workflow: runs on push  hillclimb/w8/vernier-ci-record-automation-close
+2026-12-04T09:47:48.3433210Z check-ci-workflow: runs on push  hillclimb/w8/vernier-dinov2-evidence-reimplementation
+2026-12-04T09:47:48.3434333Z check-ci-workflow: runs on push  hillclimb/w8/vernier-independent-judge-language-closure
+2026-12-04T09:47:48.3434930Z check-ci-workflow: runs on push  hillclimb/w8/vernier-integration-status-archive-correction
+2026-12-04T09:47:48.3435520Z check-ci-workflow: runs on push  hillclimb/w8/vernier-paper-rc-eye-read-preparation
+2026-12-04T09:47:48.3436038Z check-ci-workflow: runs on push  hillclimb/w8/vernier-ppi-audit-completion
+2026-12-04T09:47:48.3436699Z check-ci-workflow: runs on push  hillclimb/w8/vernier-snapshot-rule-test-completion
+2026-12-04T09:47:48.3437257Z check-ci-workflow: runs on push  hillclimb/w8/vernier-waiver-rehearsal-chain-automation
+2026-12-04T09:47:48.3437758Z check-ci-workflow: runs on push  hillclimb/w9-integrated-vernier
+2026-12-04T09:47:48.3438265Z check-ci-workflow: runs on push  hillclimb/w9/vernier-adversarial-statistical-release-audit
+2026-12-04T09:47:48.3438841Z check-ci-workflow: runs on push  hillclimb/w9/vernier-boundary-survivor-hardening
+2026-12-04T09:47:48.3439375Z check-ci-workflow: runs on push  hillclimb/w9/vernier-dinov2-owner-rule-decision
+2026-12-04T09:47:48.3439897Z check-ci-workflow: runs on push  hillclimb/w9/vernier-evidence-archive-wave8
+2026-12-04T09:47:48.3440412Z check-ci-workflow: runs on push  hillclimb/w9/vernier-final-ci-record-automation
+2026-12-04T09:47:48.3440968Z check-ci-workflow: runs on push  hillclimb/w9/vernier-independent-judge-qualified-wording
+2026-12-04T09:47:48.3441525Z check-ci-workflow: runs on push  hillclimb/w9/vernier-paper-rc-current-eye-read
+2026-12-04T09:47:48.3442054Z check-ci-workflow: runs on push  hillclimb/w9/vernier-privacy-receipt-attestation
+2026-12-04T09:47:48.3442586Z check-ci-workflow: runs on push  hillclimb/w9/vernier-r2-conflict-decision-tooling
+2026-12-04T09:47:48.3443127Z check-ci-workflow: runs on push  hillclimb/w9/vernier-snapshot-d149-rehearsal-decision
+2026-12-04T09:47:48.3443564Z check-ci-workflow: runs on push  main
+2026-12-04T09:47:48.3444191Z check-ci-workflow: runs on push  sprint/v21-v30-refinement
+2026-12-04T09:47:48.3445020Z check-ci-workflow: .github/workflows/ci.yml triggers on push, pull_request, workflow_dispatch; 11 named branches start a run on push; 16 required steps present, in order, none skippable or non-fatal.
+2026-12-04T09:47:48.3508527Z ##[group]Run python scripts/ppi_surface_independence_audit.py --observe ci-provenance/ppi-surface-stages.json --observe-small
+2026-12-04T09:47:48.3509440Z [36;1mpython scripts/ppi_surface_independence_audit.py --observe ci-provenance/ppi-surface-stages.json --observe-small[0m
+2026-12-04T09:47:48.3553056Z shell: /usr/bin/bash -e {0}
+2026-12-04T09:47:48.3553305Z env:
+2026-12-04T09:47:48.3553526Z   VERNIER_KEEP_DRIFT: ci-provenance/drift
+2026-12-04T09:47:48.3554172Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T09:47:48.3554610Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-04T09:47:48.3555032Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T09:47:48.3555420Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T09:47:48.3555794Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T09:47:48.3556178Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-04T09:47:48.3556531Z ##[endgroup]
+2026-12-04T09:48:05.7012203Z {
+2026-12-04T09:48:05.7012600Z  "libm_probe_identical": false,
+2026-12-04T09:48:05.7012996Z  "library_inputs_identical": true,
+2026-12-04T09:48:05.7013272Z  "draws_identical": true,
+2026-12-04T09:48:05.7013518Z  "estimates_identical": true,
+2026-12-04T09:48:05.7013992Z  "targets_identical": true,
+2026-12-04T09:48:05.7014244Z  "simulated_blocks_identical": true,
+2026-12-04T09:48:05.7014511Z  "artifact_identical": true
+2026-12-04T09:48:05.7014734Z }
+2026-12-04T09:48:05.7688097Z ##[group]Run make validate
+2026-12-04T09:48:05.7688393Z [36;1mmake validate[0m
+2026-12-04T09:48:05.7730010Z shell: /usr/bin/bash -e {0}
+2026-12-04T09:48:05.7730253Z env:
+2026-12-04T09:48:05.7730679Z   VERNIER_KEEP_DRIFT: ci-provenance/drift
+2026-12-04T09:48:05.7731038Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T09:48:05.7731467Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-04T09:48:05.7731896Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T09:48:05.7732275Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T09:48:05.7732660Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T09:48:05.7733058Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-04T09:48:05.7733383Z ##[endgroup]
+2026-12-04T09:48:05.7843001Z python3 scripts/privacy_gate.py
+2026-12-04T09:48:06.0311924Z privacy-gate: note: docs/private/ is absent here: the content-leak check had nothing to compare
+2026-12-04T09:48:06.0313005Z privacy-gate: docs/private/ is ignored, untracked and unstageable; see notes above for what was not checked.
+2026-12-04T09:48:06.0372265Z python3 scripts/secret_scan.py
+2026-12-04T09:48:21.6318741Z secret-scan: 745 tracked text files scanned against 11 rules.
+2026-12-04T09:48:21.6319627Z secret-scan: no credential-shaped string found.
+2026-12-04T09:48:21.6416136Z python3 scripts/check_frozen.py
+2026-12-04T09:48:21.7050584Z check-frozen: 25 frozen files match docs/FROZEN.sha256.
+2026-12-04T09:48:21.7116183Z python3 scripts/build_release.py --check-frozen
+2026-12-04T09:48:21.7967388Z frozen inputs: 21 files equal release/FROZEN-INPUTS.sha256
+2026-12-04T09:48:21.8064255Z python3 scripts/check_ci_workflow.py
+2026-12-04T09:48:21.8910356Z check-ci-workflow: .github/workflows/ci.yml triggers on push, pull_request, workflow_dispatch; 11 named branches start a run on push; 16 required steps present, in order, none skippable or non-fatal.
+2026-12-04T09:48:21.9005624Z python3 scripts/check_ci_observations.py
+2026-12-04T09:48:23.3430146Z check-ci-observations: run 46551917799 on e2ad2bdb0324: recorded conclusion success; runner CPU AMD EPYC 9V74 80-Core Processor; artifact digests 84 of 84 match
+2026-12-04T09:48:23.3432446Z check-ci-observations: run 46579251759 on a6693f4818f8: recorded conclusion success; runner CPU AMD EPYC 9V45 96-Core Processor; artifact digests 85 of 85 match
+2026-12-04T09:48:23.3434539Z check-ci-observations: run 46611510692 on fdcdbc8366c0: recorded conclusion success; runner CPU Intel(R) Xeon(R) 6975P-C; artifact digests 87 of 87 match
+2026-12-04T09:48:23.3436407Z check-ci-observations: HELD run 46605091535 on 49975583f786: recorded conclusion success; runner CPU AMD EPYC 7763 64-Core Processor; artifact digests 88 of 88 match
+2026-12-04T09:48:23.3438197Z check-ci-observations: log excerpt of run 46609274616, job validate, on e750efb67683: recorded conclusion failure; 30 line(s), digest as recorded
+2026-12-04T09:48:23.3440355Z check-ci-observations: FEATURE_ABS_TOL = 0.0005; largest committed measurement 7.677e-05 (7 value(s), largest in docs/observations/ci-runs/46611510692/dinov2-reextraction.json); ratio 6.51, held to 5-10x; 3 machines on file differ by 1.47x
+2026-12-04T09:48:23.3443246Z check-ci-observations: PROBA_ABS_TOL = 0.0002; largest committed measurement 2.081e-05 (16 value(s), largest in docs/observations/ci-runs/46611510692/dinov2-reextraction.json#h6_a8_predictions.holdout); ratio 9.61, held to 5-10x; 3 machines on file differ by 1.75x
+2026-12-04T09:48:23.3446548Z check-ci-observations: REPLAY_ABS_TOL = 1e-09; largest committed measurement 2.887e-15 (24 value(s), largest in docs/observations/ci-runs/46551917799/dinov2-reextraction.json#h6_a8_predictions.holdout); ratio 3.46e+05, held above 10000x
+2026-12-04T09:48:23.3450165Z check-ci-observations: HELD, not admitted (run 46605091535; D164): with it the rule refuses. FEATURE_ABS_TOL: the 4 machines on file differ from each other by 6.78x, more than the 5x kept for the machines that are not: the rule itself is to be reopened in a dated entry
+2026-12-04T09:48:23.3452480Z check-ci-observations: the committed CI reports agree with docs/CI-RUNS.json, with their commits and with the tolerances set from them.
+2026-12-04T09:48:23.3455646Z check-ci-observations: NOT CLOSED: the reports of run(s) 46605091535 are held under docs/observations/ci-runs-held/ because the rule refuses them; `--admit-held` shows the refusal, docs/observations/ci-runs-held/held.json records it, and the dated entry it asks for is the owner's (D164).
+2026-12-04T09:48:23.3537979Z python3 scripts/ci_runs_status.py --check
+2026-12-04T09:48:23.4245286Z ci-runs-status: the record predates an integration, and the handoff says so
+2026-12-04T09:48:23.4339279Z python3 scripts/evidence_archive.py --check
+2026-12-04T09:48:24.3637387Z check-evidence-archive: wave 10 independent verifier report (22a1a1b739bb) about e45674f648fa: 7 run(s) named, 7 with an observation in the archive
+2026-12-04T09:48:24.3638758Z check-evidence-archive: wave 10 integration report (3f67b4791246) about e45674f648fa: 7 run(s) named, 7 with an observation in the archive
+2026-12-04T09:48:24.3640030Z check-evidence-archive: wave 11 independent verifier report (6ee239e204c6) about 6ebe5cc6d771: 3 run(s) named, 3 with an observation in the archive
+2026-12-04T09:48:24.3641308Z check-evidence-archive: wave 11 integration report (b4992a612ba1) about 6ebe5cc6d771: 0 run(s) named, 0 with an observation in the archive
+2026-12-04T09:48:24.3642563Z check-evidence-archive: wave 12 independent verifier report (becd66c7becd) about 617f0d53954f: 5 run(s) named, 5 with an observation in the archive
+2026-12-04T09:48:24.3644226Z check-evidence-archive: wave 12 integration report (82848977f1ab) about 617f0d53954f: 4 run(s) named, 4 with an observation in the archive
+2026-12-04T09:48:24.3645522Z check-evidence-archive: wave 13 independent verifier report (32b1c0f880fa) about 0cff5563cca6: 5 run(s) named, 5 with an observation in the archive
+2026-12-04T09:48:24.3646802Z check-evidence-archive: wave 13 integration report (e2337d29279f) about 0cff5563cca6: 5 run(s) named, 5 with an observation in the archive
+2026-12-04T09:48:24.3648034Z check-evidence-archive: wave 4 independent verifier report (00afc84f00c8) about a6693f4818f8: 2 run(s) named, 2 with an observation in the archive
+2026-12-04T09:48:24.3649016Z check-evidence-archive: wave 5 independent verifier report (c906419f3ba1) about fdcdbc8366c0: 9 run(s) named, 9 with an observation in the archive
+2026-12-04T09:48:24.3649950Z check-evidence-archive: wave 5 integration report (b73bede91b49) about fdcdbc8366c0: 21 run(s) named, 21 with an observation in the archive
+2026-12-04T09:48:24.3650885Z check-evidence-archive: wave 6 independent verifier report (6dee0bc96fcd) about c96135c127d0: 6 run(s) named, 6 with an observation in the archive
+2026-12-04T09:48:24.3651809Z check-evidence-archive: wave 6 integration report (edd1b789545d) about c96135c127d0: 11 run(s) named, 11 with an observation in the archive
+2026-12-04T09:48:24.3652769Z check-evidence-archive: wave 7 independent verifier report (56ca49616bae) about 72dfe94372da: 5 run(s) named, 5 with an observation in the archive
+2026-12-04T09:48:24.3653845Z check-evidence-archive: wave 7 integration report (bca7aa0ed2f1) about 72dfe94372da: 6 run(s) named, 6 with an observation in the archive
+2026-12-04T09:48:24.3654783Z check-evidence-archive: wave 8 independent verifier report (a5ac974c0e1a) about 7a4da8d5ff00: 3 run(s) named, 3 with an observation in the archive
+2026-12-04T09:48:24.3655725Z check-evidence-archive: wave 8 integration report (7878119dec0a) about 7a4da8d5ff00: 2 run(s) named, 2 with an observation in the archive
+2026-12-04T09:48:24.3656636Z check-evidence-archive: wave 9 independent verifier report (5ef6fe094119) about d649a6cbc911: 4 run(s) named, 4 with an observation in the archive
+2026-12-04T09:48:24.3657558Z check-evidence-archive: wave 9 integration report (c259708a88f4) about d649a6cbc911: 5 run(s) named, 5 with an observation in the archive
+2026-12-04T09:48:24.3658688Z check-evidence-archive: the handoff says where the archive stands: predates an integration
+2026-12-04T09:48:24.3659510Z check-evidence-archive: the newest integration this tree is of is wave 14 ($GITHUB_REF_NAME; the branch checked out); waves 5 to 13 are closed in the archive
+2026-12-04T09:48:24.3660400Z check-evidence-archive: wave 4 has no integration report in the archive
+2026-12-04T09:48:24.3661031Z check-evidence-archive: wave 4: record open: no integration report; runs on its commit: 46579251759 completed / success
+2026-12-04T09:48:24.3661725Z check-evidence-archive: wave 5: record closed; runs on its commit: 46611510692 completed / success
+2026-12-04T09:48:24.3662343Z check-evidence-archive: wave 6: record closed; runs on its commit: 46649749234 completed / failure
+2026-12-04T09:48:24.3662956Z check-evidence-archive: wave 7: record closed; runs on its commit: 46823591312 completed / success
+2026-12-04T09:48:24.3665326Z check-evidence-archive: wave 8: record closed; runs on its commit: 46870554235 completed / success, 46890228866 completed / success
+2026-12-04T09:48:24.3666083Z check-evidence-archive: wave 9: record closed; runs on its commit: 46941354201 completed / success
+2026-12-04T09:48:24.3666704Z check-evidence-archive: wave 10: record closed; runs on its commit: 47021550147 completed / success
+2026-12-04T09:48:24.3667326Z check-evidence-archive: wave 11: record closed; runs on its commit: 47043914618 completed / failure
+2026-12-04T09:48:24.3667928Z check-evidence-archive: wave 12: record closed; runs on its commit: 47138937184 completed / success
+2026-12-04T09:48:24.3668534Z check-evidence-archive: wave 13: record closed; runs on its commit: 47227615101 completed / failure
+2026-12-04T09:48:24.3669282Z check-evidence-archive: 6 report line(s) call a run unfinished; 5 observed run(s) on a report's commit are not named by it; 30 settlement(s)
+2026-12-04T09:48:24.3670010Z check-evidence-archive: 98 object(s): 19 report(s), 61 run observation(s), 18 cited file(s)
+2026-12-04T09:48:24.3670703Z check-evidence-archive: 1 cited file(s) are whole hosted logs with the digest GitHub served; 5 citation(s) declared not held
+2026-12-04T09:48:24.3671684Z check-evidence-archive: every object under docs/archive/objects/ is its digest, is about a commit of this history, and has its runs on record; every settlement quotes its objects.
+2026-12-04T09:48:24.3759911Z python3 scripts/check_release_hygiene.py
+2026-12-04T09:48:26.0337949Z release-hygiene: 748 tracked files, 64336604 bytes; release trees present: none.
+2026-12-04T09:48:26.0339041Z release-hygiene: nothing oversized, ignored-but-tracked, credential-named or image-bearing.
+2026-12-04T09:48:26.0406959Z python3 -m pytest
+2026-12-04T09:48:36.7256461Z ============================= test session starts ==============================
+2026-12-04T09:48:36.7257386Z platform linux -- Python 3.11.18, pytest-8.3.3, pluggy-1.6.0
+2026-12-04T09:48:36.7258107Z rootdir: /home/runner/work/vernier/vernier
+2026-12-04T09:48:36.7258678Z configfile: pyproject.toml
+2026-12-04T09:48:36.7259173Z testpaths: tests
+2026-12-04T09:48:36.7259580Z plugins: anyio-4.15.0
+2026-12-04T09:48:36.7259965Z collected 3469 items
+2026-12-04T09:48:36.7260140Z 
+2026-12-04T09:48:36.7460107Z tests/agreement/test_core.py ..................                          [  0%]
+2026-12-04T09:48:36.7496914Z tests/agreement/test_dependence.py ....                                  [  0%]
+2026-12-04T09:48:36.7631982Z tests/calibration/test_init.py ..................                        [  1%]
+2026-12-04T09:48:36.7897605Z tests/distil/test_cascade.py ..............                              [  1%]
+2026-12-04T09:48:36.8494827Z tests/distil/test_linear_probe.py ..........                             [  1%]
+2026-12-04T09:48:37.3144025Z tests/estimation/test_agreement_ci.py ........                           [  2%]
+2026-12-04T09:48:37.6454325Z tests/estimation/test_bootstrap.py .........                             [  2%]
+2026-12-04T09:48:37.6498133Z tests/estimation/test_disparity.py ......                                [  2%]
+2026-12-04T09:48:37.6783088Z tests/estimation/test_ppi.py ............                                [  2%]
+2026-12-04T09:48:45.1537005Z tests/test_boundary_adoption_package.py ..............                   [  3%]
+2026-12-04T09:48:45.2236957Z tests/test_boundary_survivor_prototypes.py ........                      [  3%]
+2026-12-04T09:48:45.2315834Z tests/test_build_corpus_manifest.py .....                                [  3%]
+2026-12-04T09:48:46.3842498Z tests/test_build_paper_source.py .................                       [  4%]
+2026-12-04T09:48:56.5376329Z tests/test_build_release.py ......................                       [  4%]
+2026-12-04T09:48:56.5482869Z tests/test_card.py ............                                          [  5%]
+2026-12-04T09:49:06.3136233Z tests/test_check_corpus_manifest.py .....                                [  5%]
+2026-12-04T09:49:06.3967689Z tests/test_check_eval_parquets.py .......                                [  5%]
+2026-12-04T09:49:07.3906675Z tests/test_check_judge_independence_wording.py ......................... [  6%]
+2026-12-04T09:49:07.7902226Z ............................................                             [  7%]
+2026-12-04T09:49:07.8027974Z tests/test_check_label_rules.py .....                                    [  7%]
+2026-12-04T09:49:08.2292994Z tests/test_check_prose_figures.py ..........                             [  7%]
+2026-12-04T09:49:08.6880526Z tests/test_check_release_metadata.py F........................           [  8%]
+2026-12-04T09:49:08.7736125Z tests/test_check_reproduction.py ...........                             [  8%]
+2026-12-04T09:49:08.7894410Z tests/test_check_stale_prose.py ...........                              [  9%]
+2026-12-04T09:49:09.1017647Z tests/test_ci_coverage.py .............................................. [ 10%]
+2026-12-04T09:49:10.0499363Z ........................................................................ [ 12%]
+2026-12-04T09:49:10.3922005Z ......                                                                   [ 12%]
+2026-12-04T09:49:20.4631863Z tests/test_ci_held_owner_packet.py ..................................... [ 13%]
+2026-12-04T09:49:20.4841327Z .                                                                        [ 13%]
+2026-12-04T09:49:21.9831585Z tests/test_ci_indexing_lag.py ......................                     [ 14%]
+2026-12-04T09:49:24.3547865Z tests/test_ci_observations.py .......................................... [ 15%]
+2026-12-04T09:49:24.4628058Z .....                                                                    [ 15%]
+2026-12-04T09:49:36.2007757Z tests/test_ci_record_close.py .......................................... [ 17%]
+2026-12-04T09:49:39.8659823Z .................                                                        [ 17%]
+2026-12-04T09:49:42.1491089Z tests/test_ci_red_asked_again.py ....................................... [ 18%]
+2026-12-04T09:49:43.6315062Z ...................                                                      [ 19%]
+2026-12-04T09:49:45.6448205Z tests/test_ci_red_completeness.py ..................................     [ 20%]
+2026-12-04T09:49:46.6304459Z tests/test_ci_red_history.py ..............................              [ 21%]
+2026-12-04T09:49:47.7421685Z tests/test_ci_red_w13_runs.py .......................................... [ 22%]
+2026-12-04T09:49:47.9780586Z .....                                                                    [ 22%]
+2026-12-04T09:49:48.8064093Z tests/test_ci_runs_status.py ................                            [ 22%]
+2026-12-04T09:49:49.3237394Z tests/test_close_chain.py .......................................        [ 24%]
+2026-12-04T09:49:49.8494380Z tests/test_close_chain_rehearsal.py ...                                  [ 24%]
+2026-12-04T09:49:51.8116782Z tests/test_close_runs.py ............................................... [ 25%]
+2026-12-04T09:50:11.2646594Z ..................                                                       [ 26%]
+2026-12-04T09:50:35.9677877Z tests/test_cluster_posthoc.py ................                           [ 26%]
+2026-12-04T09:50:37.3137790Z tests/test_coverage_accounting.py ......................                 [ 27%]
+2026-12-04T09:50:37.3358952Z tests/test_d186_counts_against_the_survivors_record.py ..                [ 27%]
+2026-12-04T09:50:45.5517471Z tests/test_deff_interval_calibration_posthoc.py .......................  [ 27%]
+2026-12-04T09:50:46.2670111Z tests/test_deff_interval_freshness.py .................................. [ 28%]
+2026-12-04T09:50:46.2742024Z ...                                                                      [ 28%]
+2026-12-04T09:50:48.8281220Z tests/test_deff_jackknife_coverage_posthoc.py .......................    [ 29%]
+2026-12-04T09:50:49.2422052Z tests/test_deterministic_drift_evidence.py ...........                   [ 29%]
+2026-12-04T09:51:02.5537075Z tests/test_dinov2_owner_decision.py ....................                 [ 30%]
+2026-12-04T09:51:07.3989583Z tests/test_dinov2_reextraction.py ..............................         [ 31%]
+2026-12-04T09:51:10.2331121Z tests/test_dinov2_tolerances.py ...........................              [ 32%]
+2026-12-04T09:51:10.2412588Z tests/test_distill_rung1.py .........                                    [ 32%]
+2026-12-04T09:51:10.2476136Z tests/test_draw_all_samples.py ...                                       [ 32%]
+2026-12-04T09:51:10.2534834Z tests/test_e2_replication.py ........                                    [ 32%]
+2026-12-04T09:51:10.2688682Z tests/test_e2_replication_checkpoint.py ........                         [ 32%]
+2026-12-04T09:51:10.2754327Z tests/test_e2_replication_resume.py ....                                 [ 33%]
+2026-12-04T09:51:10.2798688Z tests/test_e5_prompt_sweep.py ......                                     [ 33%]
+2026-12-04T09:51:10.2949224Z tests/test_e5_prompt_sweep_checkpoint.py ......                          [ 33%]
+2026-12-04T09:51:10.3280716Z tests/test_emit_card.py ......................                           [ 33%]
+2026-12-04T09:51:15.1927138Z tests/test_evidence_archive.py ......................................... [ 35%]
+2026-12-04T09:51:16.1980601Z ......                                                                   [ 35%]
+2026-12-04T09:51:20.2485614Z tests/test_evidence_archive_completeness.py ................             [ 35%]
+2026-12-04T09:51:23.5150088Z tests/test_export_hf_dataset.py .......                                  [ 36%]
+2026-12-04T09:51:23.7207074Z tests/test_export_paper_tables.py .................................s.... [ 37%]
+2026-12-04T09:51:25.3527164Z ...................s...s                                                 [ 37%]
+2026-12-04T09:51:27.6321149Z tests/test_export_space_data.py ..s..............................        [ 38%]
+2026-12-04T09:51:27.7829670Z tests/test_export_space_thumbnails.py ...........s..                     [ 39%]
+2026-12-04T09:53:13.0292702Z tests/test_fuzz_registered_boundaries.py ............................... [ 40%]
+2026-12-04T09:53:13.0312193Z                                                                          [ 40%]
+2026-12-04T09:53:13.0371843Z tests/test_generate_rung1_labels.py ...                                  [ 40%]
+2026-12-04T09:53:13.6965192Z tests/test_h2_design_effect.py ..........                                [ 40%]
+2026-12-04T09:54:22.0737923Z tests/test_h6_all_labels_posthoc.py .................                    [ 40%]
+2026-12-04T09:54:49.3730579Z tests/test_h6_negative_diagnostics.py ..............                     [ 41%]
+2026-12-04T09:54:49.8590113Z tests/test_h6_posthoc_audit.py .................                         [ 41%]
+2026-12-04T09:56:14.0479768Z tests/test_hf_dry_run.py .....................s..                        [ 42%]
+2026-12-04T09:56:14.3281744Z tests/test_hf_operator.py ................................               [ 43%]
+2026-12-04T09:56:17.1219014Z tests/test_hf_plan_continuity.py ....................                    [ 43%]
+2026-12-04T09:56:34.0809742Z tests/test_hf_publish.py .............F..................s               [ 44%]
+2026-12-04T09:57:02.1774103Z tests/test_hf_rebuild_package.py ......s........                         [ 45%]
+2026-12-04T09:57:07.1418042Z tests/test_history_waiver_cleanup.py ...............                     [ 45%]
+2026-12-04T09:57:13.2051828Z tests/test_history_waiver_followup.py .........................          [ 46%]
+2026-12-04T09:57:32.9844604Z tests/test_history_waiver_owner.py .................                     [ 47%]
+2026-12-04T09:57:33.0306192Z tests/test_human_labels_cli.py ...............................           [ 47%]
+2026-12-04T09:58:59.7196414Z tests/test_inter_rater_v2.py ................................            [ 48%]
+2026-12-04T10:01:06.5577444Z tests/test_inter_rater_v2_blinding.py ........................           [ 49%]
+2026-12-04T10:01:06.8265545Z tests/test_judge_concurrency.py ....                                     [ 49%]
+2026-12-04T10:01:08.4859373Z tests/test_judge_error_dependence_posthoc.py ........................... [ 50%]
+2026-12-04T10:01:09.3459125Z ...........                                                              [ 50%]
+2026-12-04T10:01:09.3539246Z tests/test_judge_gold_sets.py ...                                        [ 50%]
+2026-12-04T10:01:09.3666704Z tests/test_judge_responses_io.py ......                                  [ 50%]
+2026-12-04T10:01:09.3690712Z tests/test_judge_test_retest.py ...                                      [ 51%]
+2026-12-04T10:01:09.3872039Z tests/test_judges_base.py ..........................                     [ 51%]
+2026-12-04T10:01:09.4044396Z tests/test_judges_prompts.py ........................                    [ 52%]
+2026-12-04T10:01:09.4673155Z tests/test_judges_qwen3vl.py .....................                       [ 53%]
+2026-12-04T10:01:09.4886367Z tests/test_labels_store.py ........                                      [ 53%]
+2026-12-04T10:01:09.5062582Z tests/test_labels_tool.py ............                                   [ 53%]
+2026-12-04T10:01:09.5171067Z tests/test_margin_analysis.py .......                                    [ 53%]
+2026-12-04T10:01:09.5492538Z tests/test_models.py ............................................        [ 55%]
+2026-12-04T10:01:09.6338537Z tests/test_net_overcall_posthoc.py ...............                       [ 55%]
+2026-12-04T10:01:09.6682746Z tests/test_paper_eye_read_wording.py ..........                          [ 55%]
+2026-12-04T10:01:09.7352129Z tests/test_paper_limitations_disclosure.py ..............                [ 56%]
+2026-12-04T10:01:10.2328406Z tests/test_paper_rc_reconcile.py ........................                [ 56%]
+2026-12-04T10:01:18.1659294Z tests/test_paper_read_accounts.py ...................................... [ 58%]
+2026-12-04T10:01:18.2025501Z ......................                                                   [ 58%]
+2026-12-04T10:01:18.7169241Z tests/test_paper_read_coverage.py ................                       [ 59%]
+2026-12-04T10:01:19.2564107Z tests/test_paper_read_debt.py ............                               [ 59%]
+2026-12-04T10:01:20.0250641Z tests/test_paper_release_candidate.py .................................. [ 60%]
+2026-12-04T10:01:20.0764484Z ........                                                                 [ 60%]
+2026-12-04T10:01:20.0827284Z tests/test_paper_review_sensitivity_wording.py ......                    [ 60%]
+2026-12-04T10:02:29.6598945Z tests/test_posthoc_companion.py ..................................       [ 61%]
+2026-12-04T10:02:30.1271457Z tests/test_power_simulation.py .........                                 [ 62%]
+2026-12-04T10:02:40.9034174Z tests/test_ppi_coverage_posthoc.py .......................               [ 62%]
+2026-12-04T10:02:44.3286952Z tests/test_ppi_coverage_profile_posthoc.py .................             [ 63%]
+2026-12-04T10:02:53.2252298Z tests/test_ppi_coverage_surface_posthoc.py ....................          [ 63%]
+2026-12-04T10:03:06.3005577Z tests/test_ppi_surface_crossmachine.py ............                      [ 64%]
+2026-12-04T10:03:33.7834944Z tests/test_ppi_surface_independence.py .........................         [ 64%]
+2026-12-04T10:03:35.1307907Z tests/test_privacy_ci_gates.py ......................................... [ 66%]
+2026-12-04T10:03:52.6978959Z ...............                                                          [ 66%]
+2026-12-04T10:04:42.9182523Z tests/test_privacy_close_attacks.py ..............................       [ 67%]
+2026-12-04T10:05:54.8076028Z tests/test_privacy_close_order.py ..........................             [ 68%]
+2026-12-04T10:09:38.6771118Z tests/test_privacy_close_order_red.py ..............                     [ 68%]
+2026-12-04T10:09:46.5531831Z tests/test_privacy_compare.py ........................................   [ 69%]
+2026-12-04T10:10:14.7468970Z tests/test_privacy_receipt.py .......................................... [ 70%]
+2026-12-04T10:10:27.6708183Z .....................                                                    [ 71%]
+2026-12-04T10:10:43.1576215Z tests/test_prose_gate_mutations.py ..................................... [ 72%]
+2026-12-04T10:10:59.4894524Z ................................................                         [ 73%]
+2026-12-04T10:10:59.5711737Z tests/test_published_labels.py ........                                  [ 74%]
+2026-12-04T10:11:18.2257385Z tests/test_r2_adjudication.py ................                           [ 74%]
+2026-12-04T10:11:20.8381790Z tests/test_r2_audit.py ..............................................    [ 76%]
+2026-12-04T10:11:21.7624068Z tests/test_r2_conflicts.py .....................                         [ 76%]
+2026-12-04T10:11:40.3680660Z tests/test_r2_power.py .........                                         [ 76%]
+2026-12-04T10:11:44.2465663Z tests/test_r2_power_interval_rederive.py ............................... [ 77%]
+2026-12-04T10:13:18.0602515Z ............................                                             [ 78%]
+2026-12-04T10:13:32.7695757Z tests/test_r2_power_rederive.py ....................                     [ 79%]
+2026-12-04T10:13:34.2551967Z tests/test_r2_preflight.py ..........................                    [ 79%]
+2026-12-04T10:13:34.3834701Z tests/test_r2_rehearsal.py ...............                               [ 80%]
+2026-12-04T10:13:35.6959750Z tests/test_r2_ternary_tolerance_third_route.py ....                      [ 80%]
+2026-12-04T10:13:35.9984711Z tests/test_rater_review_sensitivity_posthoc.py ................          [ 80%]
+2026-12-04T10:13:37.7020056Z tests/test_reconcile_worker_branch.py ................                   [ 81%]
+2026-12-04T10:16:16.1229929Z tests/test_registered_boundaries.py .................................... [ 82%]
+2026-12-04T10:21:39.9906637Z ........................................................................ [ 84%]
+2026-12-04T10:25:31.6769487Z ........................................................................ [ 86%]
+2026-12-04T10:25:44.1315633Z ............................................                             [ 87%]
+2026-12-04T10:25:44.3002517Z tests/test_render_coverage_caveat.py ..................................  [ 88%]
+2026-12-04T10:25:44.3729801Z tests/test_review_labels_cli.py .........                                [ 89%]
+2026-12-04T10:25:44.3777673Z tests/test_rubric_pilot_check.py ......                                  [ 89%]
+2026-12-04T10:25:50.0408825Z tests/test_sampling_corpus_frames.py ............                        [ 89%]
+2026-12-04T10:25:50.1247791Z tests/test_sampling_draw.py ....................................         [ 90%]
+2026-12-04T10:25:50.1404180Z tests/test_sampling_membership.py ......                                 [ 90%]
+2026-12-04T10:25:50.1451989Z tests/test_sampling_revisions.py .......                                 [ 91%]
+2026-12-04T10:25:50.3241529Z tests/test_settlement_plan.py ....                                       [ 91%]
+2026-12-04T10:25:50.6412971Z tests/test_snapshot_claims.py .........................................  [ 92%]
+2026-12-04T10:25:52.5791072Z tests/test_snapshot_freshness.py FF..........................            [ 93%]
+2026-12-04T10:25:55.4355866Z tests/test_snapshot_rootcause.py .......................                 [ 93%]
+2026-12-04T10:26:09.4391352Z tests/test_uncertainty_sensitivity.py ......................             [ 94%]
+2026-12-04T10:26:09.5522971Z tests/test_v21_bugfixes.py ........................                      [ 95%]
+2026-12-04T10:26:10.3236444Z tests/test_v2_r2_cli.py ................................................ [ 96%]
+2026-12-04T10:26:10.3421727Z ....                                                                     [ 96%]
+2026-12-04T10:26:10.4772420Z tests/test_waiver_equality_rule_analysis.py ............................ [ 97%]
+2026-12-04T10:26:10.4879444Z ..........                                                               [ 97%]
+2026-12-04T10:26:11.5367157Z tests/test_waiver_rehearsal_baseline.py ....                             [ 97%]
+2026-12-04T10:26:21.2659396Z tests/test_waiver_rehearsal_chain.py .....................               [ 98%]
+2026-12-04T10:26:21.3036595Z tests/test_waiver_rule_baseline.py ............................          [ 99%]
+2026-12-04T10:26:21.4898773Z tests/test_waiver_rule_decision.py .....F..........F.                    [ 99%]
+2026-12-04T10:26:21.8680480Z tests/test_wave4_analysis.py .........                                   [100%]
+2026-12-04T10:26:21.8681055Z 
+2026-12-04T10:26:21.8681273Z =================================== FAILURES ===================================
+2026-12-04T10:26:21.8681919Z ____________________________ test_repository_passes ____________________________
+2026-12-04T10:26:21.8682353Z 
+2026-12-04T10:26:21.8685309Z     def test_repository_passes() -> None:
+2026-12-04T10:26:21.8685792Z >       assert crm.run() == []
+2026-12-04T10:26:21.8686445Z E       AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+2026-12-04T10:26:21.8687018Z E         
+2026-12-04T10:26:21.8688584Z E         Left contains one more item: 'docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at 8169b5ef04c1; the file has changed since: run `make availability` on the committed tree and commit the snapshot'
+2026-12-04T10:26:21.8690178Z E         
+2026-12-04T10:26:21.8690484Z E         Full diff:
+2026-12-04T10:26:21.8690829Z E         - []
+2026-12-04T10:26:21.8691156Z E         + [
+2026-12-04T10:26:21.8691785Z E         +     'docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space '
+2026-12-04T10:26:21.8692617Z E         +     '`data/stats.json`) as it was at 8169b5ef04c1; the file has changed since: '
+2026-12-04T10:26:21.8693471Z E         +     'run `make availability` on the committed tree and commit the snapshot',
+2026-12-04T10:26:21.8694264Z E         + ]
+2026-12-04T10:26:21.8694444Z 
+2026-12-04T10:26:21.8694664Z tests/test_check_release_metadata.py:63: AssertionError
+2026-12-04T10:26:21.8695304Z ________________ test_offline_gate_passes_on_the_committed_tree ________________
+2026-12-04T10:26:21.8695753Z 
+2026-12-04T10:26:21.8696021Z     def test_offline_gate_passes_on_the_committed_tree() -> None:
+2026-12-04T10:26:21.8696565Z >       assert hf_publish.check() == []
+2026-12-04T10:26:21.8697114Z E       AssertionError: assert ['docs/HF-PUB...mit the plan'] == []
+2026-12-04T10:26:21.8697627Z E         
+2026-12-04T10:26:21.8698955Z E         Left contains one more item: 'docs/HF-PUBLISH-PLAN.json staged Space `data/stats.json` at 8169b5ef04c1; `space/public/data/stats.json` has changed since: run `make space` and `make hf-plan` on the committed tree and commit the plan'
+2026-12-04T10:26:21.8700390Z E         
+2026-12-04T10:26:21.8700666Z E         Full diff:
+2026-12-04T10:26:21.8700974Z E         - []
+2026-12-04T10:26:21.8701259Z E         + [
+2026-12-04T10:26:21.8701781Z E         +     'docs/HF-PUBLISH-PLAN.json staged Space `data/stats.json` at 8169b5ef04c1; '
+2026-12-04T10:26:21.8702653Z E         +     '`space/public/data/stats.json` has changed since: run `make space` and '
+2026-12-04T10:26:21.8703417Z E         +     '`make hf-plan` on the committed tree and commit the plan',
+2026-12-04T10:26:21.8704096Z E         + ]
+2026-12-04T10:26:21.8704630Z 
+2026-12-04T10:26:21.8704841Z tests/test_hf_publish.py:223: AssertionError
+2026-12-04T10:26:21.8705525Z _______________ test_the_committed_snapshots_describe_this_tree ________________
+2026-12-04T10:26:21.8706223Z 
+2026-12-04T10:26:21.8706510Z     def test_the_committed_snapshots_describe_this_tree() -> None:
+2026-12-04T10:26:21.8707055Z >       assert sf.availability_errors() == []
+2026-12-04T10:26:21.8707732Z E       AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+2026-12-04T10:26:21.8708291Z E         
+2026-12-04T10:26:21.8709622Z E         Left contains one more item: 'docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at 8169b5ef04c1; the file has changed since: run `make availability` on the committed tree and commit the snapshot'
+2026-12-04T10:26:21.8711056Z E         
+2026-12-04T10:26:21.8711321Z E         Full diff:
+2026-12-04T10:26:21.8711613Z E         - []
+2026-12-04T10:26:21.8711876Z E         + [
+2026-12-04T10:26:21.8712377Z E         +     'docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space '
+2026-12-04T10:26:21.8713173Z E         +     '`data/stats.json`) as it was at 8169b5ef04c1; the file has changed since: '
+2026-12-04T10:26:21.8714173Z E         +     'run `make availability` on the committed tree and commit the snapshot',
+2026-12-04T10:26:21.8714744Z E         + ]
+2026-12-04T10:26:21.8714899Z 
+2026-12-04T10:26:21.8715102Z tests/test_snapshot_freshness.py:113: AssertionError
+2026-12-04T10:26:21.8715752Z ____ test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages _____
+2026-12-04T10:26:21.8716215Z 
+2026-12-04T10:26:21.8716578Z tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_the_committed_plan_staged0')
+2026-12-04T10:26:21.8717087Z 
+2026-12-04T10:26:21.8717506Z     def test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages(tmp_path: Path) -> None:
+2026-12-04T10:26:21.8718544Z         trees = {"dataset": hf_publish.stage_dataset(tmp_path / "ds"), "model": hf_publish.stage_model(tmp_path / "m")}
+2026-12-04T10:26:21.8719546Z         staged = {n: {p: e["sha256"] for p, e in hf_publish.manifest(t).items()} for n, t in trees.items()}
+2026-12-04T10:26:21.8720262Z >       assert sf.plan_errors(_ROOT, None, staged) == []
+2026-12-04T10:26:21.8720845Z E       AssertionError: assert ['docs/HF-PUB...mit the plan'] == []
+2026-12-04T10:26:21.8721341Z E         
+2026-12-04T10:26:21.8722584Z E         Left contains one more item: 'docs/HF-PUBLISH-PLAN.json staged Space `data/stats.json` at 8169b5ef04c1; `space/public/data/stats.json` has changed since: run `make space` and `make hf-plan` on the committed tree and commit the plan'
+2026-12-04T10:26:21.8724136Z E         
+2026-12-04T10:26:21.8724399Z E         Full diff:
+2026-12-04T10:26:21.8724693Z E         - []
+2026-12-04T10:26:21.8724987Z E         + [
+2026-12-04T10:26:21.8725477Z E         +     'docs/HF-PUBLISH-PLAN.json staged Space `data/stats.json` at 8169b5ef04c1; '
+2026-12-04T10:26:21.8726300Z E         +     '`space/public/data/stats.json` has changed since: run `make space` and '
+2026-12-04T10:26:21.8727006Z E         +     '`make hf-plan` on the committed tree and commit the plan',
+2026-12-04T10:26:21.8727499Z E         + ]
+2026-12-04T10:26:21.8727666Z 
+2026-12-04T10:26:21.8727859Z tests/test_snapshot_freshness.py:121: AssertionError
+2026-12-04T10:26:21.8728480Z ____________ test_the_equality_reading_is_the_rule_in_this_checkout ____________
+2026-12-04T10:26:21.8728929Z 
+2026-12-04T10:26:21.8729200Z     def test_the_equality_reading_is_the_rule_in_this_checkout() -> None:
+2026-12-04T10:26:21.8730037Z         """The committed record's validate step was decided by `rehearse_removal`'s own comparison."""
+2026-12-04T10:26:21.8730908Z         step = pkg._validate_step(hwf.load(_REPO)["removal_rehearsal"])
+2026-12-04T10:26:21.8731481Z         assert step is not None
+2026-12-04T10:26:21.8731967Z         reading = pkg.read_case(pkg._case_from_step(step))
+2026-12-04T10:26:21.8733077Z         if "baseline_test_files_failed" in step["observed"]:  # a record of D211's rule: its own function reads it
+2026-12-04T10:26:21.8734115Z             seen = step["observed"]
+2026-12-04T10:26:21.8735266Z             assert hwf.removal_leaves_only_the_snapshots(seen["targets_failed"], seen["test_files_failed"], seen["also_changed"], seen["baseline_test_files_failed"]) == step["ok"]
+2026-12-04T10:26:21.8736710Z         else:  # a record of D149's typed list
+2026-12-04T10:26:21.8737364Z             assert (reading[pkg.EQUALITY]["reading"] == pkg.HOLDS) == step["ok"]
+2026-12-04T10:26:21.8738358Z >       assert reading[pkg.FLOOR]["reading"] == pkg.UNDECIDABLE  # no counterfactual was observed under equality
+2026-12-04T10:26:21.8776705Z E       AssertionError: assert 'does not hold' == 'not decidable'
+2026-12-04T10:26:21.8777087Z E         
+2026-12-04T10:26:21.8777299Z E         - not decidable
+2026-12-04T10:26:21.8777539Z E         + does not hold
+2026-12-04T10:26:21.8777673Z 
+2026-12-04T10:26:21.8777849Z tests/test_waiver_rule_decision.py:110: AssertionError
+2026-12-04T10:26:21.8778555Z ___ test_read_run_names_the_outcome_and_refuses_what_is_not_a_full_rehearsal ___
+2026-12-04T10:26:21.8778950Z 
+2026-12-04T10:26:21.8779338Z tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_read_run_names_the_outcom0')
+2026-12-04T10:26:21.8779921Z 
+2026-12-04T10:26:21.8780452Z     def test_read_run_names_the_outcome_and_refuses_what_is_not_a_full_rehearsal(tmp_path: Path) -> None:
+2026-12-04T10:26:21.8781332Z         found = pkg.read_run(_REPO / pkg.FULL_RUN)
+2026-12-04T10:26:21.8782136Z         assert found["outcome"] == "both rules refuse" and found["steps_before_validate_not_as_expected"] == []
+2026-12-04T10:26:21.8783065Z >       assert pkg.read_run(_REPO / hwf.REPORT_JSON)["outcome"].startswith("not decidable")
+2026-12-04T10:26:21.8783946Z E       AssertionError: assert False
+2026-12-04T10:26:21.8784613Z E        +  where False = <built-in method startswith of str object at 0x7f58a600b2d0>('not decidable')
+2026-12-04T10:26:21.8785595Z E        +    where <built-in method startswith of str object at 0x7f58a600b2d0> = 'both rules refuse'.startswith
+2026-12-04T10:26:21.8786195Z 
+2026-12-04T10:26:21.8786396Z tests/test_waiver_rule_decision.py:265: AssertionError
+2026-12-04T10:26:21.8786956Z =========================== short test summary info ============================
+2026-12-04T10:26:21.8788035Z FAILED tests/test_check_release_metadata.py::test_repository_passes - AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+2026-12-04T10:26:21.8788961Z   
+2026-12-04T10:26:21.8790223Z   Left contains one more item: 'docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at 8169b5ef04c1; the file has changed since: run `make availability` on the committed tree and commit the snapshot'
+2026-12-04T10:26:21.8791612Z   
+2026-12-04T10:26:21.8791850Z   Full diff:
+2026-12-04T10:26:21.8792102Z   - []
+2026-12-04T10:26:21.8792364Z   + [
+2026-12-04T10:26:21.8792840Z   +     'docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space '
+2026-12-04T10:26:21.8793582Z   +     '`data/stats.json`) as it was at 8169b5ef04c1; the file has changed since: '
+2026-12-04T10:26:21.8794457Z   +     'run `make availability` on the committed tree and commit the snapshot',
+2026-12-04T10:26:21.8795000Z   + ]
+2026-12-04T10:26:21.8795779Z FAILED tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree - AssertionError: assert ['docs/HF-PUB...mit the plan'] == []
+2026-12-04T10:26:21.8796641Z   
+2026-12-04T10:26:21.8797817Z   Left contains one more item: 'docs/HF-PUBLISH-PLAN.json staged Space `data/stats.json` at 8169b5ef04c1; `space/public/data/stats.json` has changed since: run `make space` and `make hf-plan` on the committed tree and commit the plan'
+2026-12-04T10:26:21.8799112Z   
+2026-12-04T10:26:21.8799350Z   Full diff:
+2026-12-04T10:26:21.8799599Z   - []
+2026-12-04T10:26:21.8799832Z   + [
+2026-12-04T10:26:21.8800268Z   +     'docs/HF-PUBLISH-PLAN.json staged Space `data/stats.json` at 8169b5ef04c1; '
+2026-12-04T10:26:21.8801258Z   +     '`space/public/data/stats.json` has changed since: run `make space` and '
+2026-12-04T10:26:21.8801923Z   +     '`make hf-plan` on the committed tree and commit the plan',
+2026-12-04T10:26:21.8802382Z   + ]
+2026-12-04T10:26:21.8803389Z FAILED tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree - AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+2026-12-04T10:26:21.8804477Z   
+2026-12-04T10:26:21.8805749Z   Left contains one more item: 'docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at 8169b5ef04c1; the file has changed since: run `make availability` on the committed tree and commit the snapshot'
+2026-12-04T10:26:21.8807151Z   
+2026-12-04T10:26:21.8807386Z   Full diff:
+2026-12-04T10:26:21.8807642Z   - []
+2026-12-04T10:26:21.8807882Z   + [
+2026-12-04T10:26:21.8808334Z   +     'docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space '
+2026-12-04T10:26:21.8809076Z   +     '`data/stats.json`) as it was at 8169b5ef04c1; the file has changed since: '
+2026-12-04T10:26:21.8809785Z   +     'run `make availability` on the committed tree and commit the snapshot',
+2026-12-04T10:26:21.8810316Z   + ]
+2026-12-04T10:26:21.8811267Z FAILED tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages - AssertionError: assert ['docs/HF-PUB...mit the plan'] == []
+2026-12-04T10:26:21.8812319Z   
+2026-12-04T10:26:21.8813536Z   Left contains one more item: 'docs/HF-PUBLISH-PLAN.json staged Space `data/stats.json` at 8169b5ef04c1; `space/public/data/stats.json` has changed since: run `make space` and `make hf-plan` on the committed tree and commit the plan'
+2026-12-04T10:26:21.8815024Z   
+2026-12-04T10:26:21.8815265Z   Full diff:
+2026-12-04T10:26:21.8815522Z   - []
+2026-12-04T10:26:21.8815763Z   + [
+2026-12-04T10:26:21.8816224Z   +     'docs/HF-PUBLISH-PLAN.json staged Space `data/stats.json` at 8169b5ef04c1; '
+2026-12-04T10:26:21.8817009Z   +     '`space/public/data/stats.json` has changed since: run `make space` and '
+2026-12-04T10:26:21.8817670Z   +     '`make hf-plan` on the committed tree and commit the plan',
+2026-12-04T10:26:21.8818184Z   + ]
+2026-12-04T10:26:21.8819029Z FAILED tests/test_waiver_rule_decision.py::test_the_equality_reading_is_the_rule_in_this_checkout - AssertionError: assert 'does not hold' == 'not decidable'
+2026-12-04T10:26:21.8820062Z   
+2026-12-04T10:26:21.8820309Z   - not decidable
+2026-12-04T10:26:21.8820592Z   + does not hold
+2026-12-04T10:26:21.8821418Z FAILED tests/test_waiver_rule_decision.py::test_read_run_names_the_outcome_and_refuses_what_is_not_a_full_rehearsal - AssertionError: assert False
+2026-12-04T10:26:21.8822597Z  +  where False = <built-in method startswith of str object at 0x7f58a600b2d0>('not decidable')
+2026-12-04T10:26:21.8823513Z  +    where <built-in method startswith of str object at 0x7f58a600b2d0> = 'both rules refuse'.startswith
+2026-12-04T10:26:21.8824519Z ============ 6 failed, 3455 passed, 8 skipped in 2275.38s (0:37:55) ============
+2026-12-04T10:26:23.2322687Z make: *** [Makefile:77: test] Error 1
+2026-12-04T10:26:23.2368953Z ##[error]Process completed with exit code 2.
+2026-12-04T10:26:23.2472752Z ##[group]Run python scripts/ci_provenance.py --out ci-provenance/provenance.json
+2026-12-04T10:26:23.2473414Z [36;1mpython scripts/ci_provenance.py --out ci-provenance/provenance.json[0m
+2026-12-04T10:26:23.3257052Z shell: /usr/bin/bash -e {0}
+2026-12-04T10:26:23.3257426Z env:
+2026-12-04T10:26:23.3257734Z   VERNIER_KEEP_DRIFT: ci-provenance/drift
+2026-12-04T10:26:23.3258246Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T10:26:23.3258878Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-04T10:26:23.3259491Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T10:26:23.3260041Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T10:26:23.3260590Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T10:26:23.3261138Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-04T10:26:23.3261598Z ##[endgroup]
+2026-12-04T10:26:23.4690307Z ci-provenance: 91 artifacts at d08ef127f6ec -> ci-provenance/provenance.json
+2026-12-04T10:26:23.4887363Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-04T10:26:23.4887858Z with:
+2026-12-04T10:26:23.4888144Z   name: ci-provenance-d08ef127f6ecbd8dac547f813c884d0a8b9a52e9
+2026-12-04T10:26:23.4888509Z   path: ci-provenance/
+2026-12-04T10:26:23.4888732Z   if-no-files-found: error
+2026-12-04T10:26:23.4888962Z   compression-level: 6
+2026-12-04T10:26:23.4889173Z   overwrite: false
+2026-12-04T10:26:23.4889383Z   include-hidden-files: false
+2026-12-04T10:26:23.4889607Z env:
+2026-12-04T10:26:23.4889809Z   VERNIER_KEEP_DRIFT: ci-provenance/drift
+2026-12-04T10:26:23.4890146Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T10:26:23.4890571Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-04T10:26:23.4890995Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T10:26:23.4891373Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T10:26:23.4891795Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-04T10:26:23.4892187Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-04T10:26:23.4892506Z ##[endgroup]
+2026-12-04T10:26:23.6813583Z (node:171327) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-04T10:26:23.6814779Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-04T10:26:23.6891538Z With the provided path, there will be 2 files uploaded
+2026-12-04T10:26:23.6898870Z Artifact name is valid!
+2026-12-04T10:26:23.6899743Z Root directory input is valid!
+2026-12-04T10:26:23.9270972Z Beginning upload of artifact content to blob storage
+2026-12-04T10:26:23.9530654Z (node:171327) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-04T10:26:23.9809151Z Uploaded bytes 8227
+2026-12-04T10:26:23.9948833Z Finished uploading artifact content to blob storage!
+2026-12-04T10:26:23.9949731Z SHA256 digest of uploaded artifact zip is 98bb6c6a0e80cf11c04495d38530953ab30854afaf88197d41795065104abd4f
+2026-12-04T10:26:23.9951881Z Finalizing artifact upload
+2026-12-04T10:26:24.3073102Z Artifact ci-provenance-d08ef127f6ecbd8dac547f813c884d0a8b9a52e9.zip successfully finalized. Artifact ID 15830594051
+2026-12-04T10:26:24.3075740Z Artifact ci-provenance-d08ef127f6ecbd8dac547f813c884d0a8b9a52e9 has been successfully uploaded! Final size is 8227 bytes. Artifact ID is 15830594051
+2026-12-04T10:26:24.3082501Z Artifact download URL: https://github.com/caiotheodoro/vernier/actions/runs/47309593633/artifacts/15830594051
+2026-12-04T10:26:24.3327516Z Post job cleanup.
+2026-12-04T10:26:24.4271905Z [command]/usr/bin/git version
+2026-12-04T10:26:24.4320175Z git version 2.56.1
+2026-12-04T10:26:24.4362174Z Temporarily overriding HOME='/home/runner/work/_temp/3bb84ccb-27c7-4bc8-9396-8a1fb61ce69f' before making global git config changes
+2026-12-04T10:26:24.4363598Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T10:26:24.4368962Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/vernier/vernier
+2026-12-04T10:26:24.4418089Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T10:26:24.4460962Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T10:26:24.4895161Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T10:26:24.4948717Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T10:26:24.5354327Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T10:26:24.5417596Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T10:26:24.5849367Z Cleaning up orphan processes
+2026-12-04T10:26:24.6451329Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

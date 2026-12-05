@@ -1,0 +1,1091 @@
+start=2026-12-04T13:11:13Z head=95d95b8b4c1bc27192a7c6b358bbb3e269829328 python=Python 3.15.2
+python3 scripts/privacy_gate.py
+privacy-gate: note: docs/private/ is absent here: the content-leak check had nothing to compare
+privacy-gate: docs/private/ is ignored, untracked and unstageable; see notes above for what was not checked.
+python3 scripts/secret_scan.py
+secret-scan: 745 tracked text files scanned against 11 rules.
+secret-scan: no credential-shaped string found.
+python3 scripts/check_frozen.py
+check-frozen: 25 frozen files match docs/FROZEN.sha256.
+python3 scripts/build_release.py --check-frozen
+frozen inputs: 21 files equal release/FROZEN-INPUTS.sha256
+python3 scripts/check_ci_workflow.py
+check-ci-workflow: .github/workflows/ci.yml triggers on push, pull_request, workflow_dispatch; 11 named branches start a run on push; 16 required steps present, in order, none skippable or non-fatal.
+python3 scripts/check_ci_observations.py
+check-ci-observations: run 46551917799 on e2ad2bdb0324: recorded conclusion success; runner CPU AMD EPYC 9V74 80-Core Processor; artifact digests 84 of 84 match
+check-ci-observations: run 46579251759 on a6693f4818f8: recorded conclusion success; runner CPU AMD EPYC 9V45 96-Core Processor; artifact digests 85 of 85 match
+check-ci-observations: run 46611510692 on fdcdbc8366c0: recorded conclusion success; runner CPU Intel(R) Xeon(R) 6975P-C; artifact digests 87 of 87 match
+check-ci-observations: HELD run 46605091535 on 49975583f786: recorded conclusion success; runner CPU AMD EPYC 7763 64-Core Processor; artifact digests 88 of 88 match
+check-ci-observations: log excerpt of run 46609274616, job validate, on e750efb67683: recorded conclusion failure; 30 line(s), digest as recorded
+check-ci-observations: FEATURE_ABS_TOL = 0.0005; largest committed measurement 7.677e-05 (7 value(s), largest in docs/observations/ci-runs/46611510692/dinov2-reextraction.json); ratio 6.51, held to 5-10x; 3 machines on file differ by 1.47x
+check-ci-observations: PROBA_ABS_TOL = 0.0002; largest committed measurement 2.081e-05 (16 value(s), largest in docs/observations/ci-runs/46611510692/dinov2-reextraction.json#h6_a8_predictions.holdout); ratio 9.61, held to 5-10x; 3 machines on file differ by 1.75x
+check-ci-observations: REPLAY_ABS_TOL = 1e-09; largest committed measurement 2.887e-15 (24 value(s), largest in docs/observations/ci-runs/46551917799/dinov2-reextraction.json#h6_a8_predictions.holdout); ratio 3.46e+05, held above 10000x
+check-ci-observations: HELD, not admitted (run 46605091535; D164): with it the rule refuses. FEATURE_ABS_TOL: the 4 machines on file differ from each other by 6.78x, more than the 5x kept for the machines that are not: the rule itself is to be reopened in a dated entry
+check-ci-observations: the committed CI reports agree with docs/CI-RUNS.json, with their commits and with the tolerances set from them.
+check-ci-observations: NOT CLOSED: the reports of run(s) 46605091535 are held under docs/observations/ci-runs-held/ because the rule refuses them; `--admit-held` shows the refusal, docs/observations/ci-runs-held/held.json records it, and the dated entry it asks for is the owner's (D164).
+python3 scripts/ci_runs_status.py --check
+ci-runs-status: the record is of this line of history, and the handoff says so
+python3 scripts/evidence_archive.py --check
+check-evidence-archive: wave 10 independent verifier report (22a1a1b739bb) about e45674f648fa: 7 run(s) named, 7 with an observation in the archive
+check-evidence-archive: wave 10 integration report (3f67b4791246) about e45674f648fa: 7 run(s) named, 7 with an observation in the archive
+check-evidence-archive: wave 11 independent verifier report (6ee239e204c6) about 6ebe5cc6d771: 3 run(s) named, 3 with an observation in the archive
+check-evidence-archive: wave 11 integration report (b4992a612ba1) about 6ebe5cc6d771: 0 run(s) named, 0 with an observation in the archive
+check-evidence-archive: wave 12 independent verifier report (becd66c7becd) about 617f0d53954f: 5 run(s) named, 5 with an observation in the archive
+check-evidence-archive: wave 12 integration report (82848977f1ab) about 617f0d53954f: 4 run(s) named, 4 with an observation in the archive
+check-evidence-archive: wave 13 independent verifier report (32b1c0f880fa) about 0cff5563cca6: 5 run(s) named, 5 with an observation in the archive
+check-evidence-archive: wave 13 integration report (e2337d29279f) about 0cff5563cca6: 5 run(s) named, 5 with an observation in the archive
+check-evidence-archive: wave 4 independent verifier report (00afc84f00c8) about a6693f4818f8: 2 run(s) named, 2 with an observation in the archive
+check-evidence-archive: wave 5 independent verifier report (c906419f3ba1) about fdcdbc8366c0: 9 run(s) named, 9 with an observation in the archive
+check-evidence-archive: wave 5 integration report (b73bede91b49) about fdcdbc8366c0: 21 run(s) named, 21 with an observation in the archive
+check-evidence-archive: wave 6 independent verifier report (6dee0bc96fcd) about c96135c127d0: 6 run(s) named, 6 with an observation in the archive
+check-evidence-archive: wave 6 integration report (edd1b789545d) about c96135c127d0: 11 run(s) named, 11 with an observation in the archive
+check-evidence-archive: wave 7 independent verifier report (56ca49616bae) about 72dfe94372da: 5 run(s) named, 5 with an observation in the archive
+check-evidence-archive: wave 7 integration report (bca7aa0ed2f1) about 72dfe94372da: 6 run(s) named, 6 with an observation in the archive
+check-evidence-archive: wave 8 independent verifier report (a5ac974c0e1a) about 7a4da8d5ff00: 3 run(s) named, 3 with an observation in the archive
+check-evidence-archive: wave 8 integration report (7878119dec0a) about 7a4da8d5ff00: 2 run(s) named, 2 with an observation in the archive
+check-evidence-archive: wave 9 independent verifier report (5ef6fe094119) about d649a6cbc911: 4 run(s) named, 4 with an observation in the archive
+check-evidence-archive: wave 9 integration report (c259708a88f4) about d649a6cbc911: 5 run(s) named, 5 with an observation in the archive
+check-evidence-archive: the handoff says where the archive stands: predates an integration
+check-evidence-archive: the newest integration this tree is of is wave 14 (docs/CI-RUNS.json records its runs; docs/CI-RUNS.json was taken on it; the branch checked out); waves 5 to 13 are closed in the archive
+check-evidence-archive: wave 4 has no integration report in the archive
+check-evidence-archive: wave 4: record open: no integration report; runs on its commit: 46579251759 completed / success
+check-evidence-archive: wave 5: record closed; runs on its commit: 46611510692 completed / success
+check-evidence-archive: wave 6: record closed; runs on its commit: 46649749234 completed / failure
+check-evidence-archive: wave 7: record closed; runs on its commit: 46823591312 completed / success
+check-evidence-archive: wave 8: record closed; runs on its commit: 46870554235 completed / success, 46890228866 completed / success
+check-evidence-archive: wave 9: record closed; runs on its commit: 46941354201 completed / success
+check-evidence-archive: wave 10: record closed; runs on its commit: 47021550147 completed / success
+check-evidence-archive: wave 11: record closed; runs on its commit: 47043914618 completed / failure
+check-evidence-archive: wave 12: record closed; runs on its commit: 47138937184 completed / success
+check-evidence-archive: wave 13: record closed; runs on its commit: 47227615101 completed / failure
+check-evidence-archive: 6 report line(s) call a run unfinished; 5 observed run(s) on a report's commit are not named by it; 30 settlement(s)
+check-evidence-archive: 98 object(s): 19 report(s), 61 run observation(s), 18 cited file(s)
+check-evidence-archive: 1 cited file(s) are whole hosted logs with the digest GitHub served; 5 citation(s) declared not held
+check-evidence-archive: every object under docs/archive/objects/ is its digest, is about a commit of this history, and has its runs on record; every settlement quotes its objects.
+python3 scripts/check_release_hygiene.py
+release-hygiene: 748 tracked files, 64461602 bytes; release trees present: none.
+release-hygiene: nothing oversized, ignored-but-tracked, credential-named or image-bearing.
+python3 -m pytest
+============================= test session starts ==============================
+platform linux -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/ubuntu/repos/w14-shared-work/vernier-verifier
+configfile: pyproject.toml
+testpaths: tests
+collected 2176 items / 64 errors
+
+==================================== ERRORS ====================================
+________________ ERROR collecting tests/distil/test_cascade.py _________________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/distil/test_cascade.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/distil/test_cascade.py:23: in <module>
+    from vernier.distil.cascade import AbstentionCascade, CoverageAndFloor, _wilson_lower_bound
+src/vernier/distil/__init__.py:4: in <module>
+    from vernier.distil.cascade import AbstentionCascade, CoverageAndFloor
+src/vernier/distil/cascade.py:14: in <module>
+    from scipy.stats import norm
+E   ModuleNotFoundError: No module named 'scipy'. Did you mean: 'copy'?
+______________ ERROR collecting tests/distil/test_linear_probe.py ______________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/distil/test_linear_probe.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/distil/test_linear_probe.py:12: in <module>
+    import numpy as np
+E   ModuleNotFoundError: No module named 'numpy'. Did you mean: 'runpy'?
+____________ ERROR collecting tests/estimation/test_agreement_ci.py ____________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/estimation/test_agreement_ci.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/estimation/test_agreement_ci.py:16: in <module>
+    from vernier.estimation.agreement_ci import ac1_bootstrap_ci, intra_rater_ac1_bootstrap_ci
+src/vernier/estimation/__init__.py:20: in <module>
+    from vernier.estimation.bootstrap import (
+src/vernier/estimation/bootstrap.py:9: in <module>
+    import numpy as np
+E   ModuleNotFoundError: No module named 'numpy'. Did you mean: 'runpy'?
+_____________ ERROR collecting tests/estimation/test_bootstrap.py ______________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/estimation/test_bootstrap.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/estimation/test_bootstrap.py:10: in <module>
+    import numpy as np
+E   ModuleNotFoundError: No module named 'numpy'. Did you mean: 'runpy'?
+_____________ ERROR collecting tests/estimation/test_disparity.py ______________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/estimation/test_disparity.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/estimation/test_disparity.py:13: in <module>
+    from vernier.estimation.disparity import participant_count_disparity
+src/vernier/estimation/__init__.py:20: in <module>
+    from vernier.estimation.bootstrap import (
+src/vernier/estimation/bootstrap.py:9: in <module>
+    import numpy as np
+E   ModuleNotFoundError: No module named 'numpy'. Did you mean: 'runpy'?
+________________ ERROR collecting tests/estimation/test_ppi.py _________________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/estimation/test_ppi.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/estimation/test_ppi.py:22: in <module>
+    from vernier.estimation import ppi as ppi_mod
+src/vernier/estimation/__init__.py:20: in <module>
+    from vernier.estimation.bootstrap import (
+src/vernier/estimation/bootstrap.py:9: in <module>
+    import numpy as np
+E   ModuleNotFoundError: No module named 'numpy'. Did you mean: 'runpy'?
+______________ ERROR collecting tests/test_check_eval_parquets.py ______________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_check_eval_parquets.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_check_eval_parquets.py:7: in <module>
+    import pyarrow as pa
+E   ModuleNotFoundError: No module named 'pyarrow'
+_______________ ERROR collecting tests/test_check_label_rules.py _______________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_check_label_rules.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_check_label_rules.py:11: in <module>
+    from check_label_rules import check  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/check_label_rules.py:21: in <module>
+    from vernier.labels.rules import rule_violations  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/vernier/labels/__init__.py:3: in <module>
+    from vernier.labels.tool import next_frame, record_label
+src/vernier/labels/tool.py:22: in <module>
+    from vernier.sampling.draw import SampleName
+src/vernier/sampling/__init__.py:14: in <module>
+    from vernier.sampling.draw import (
+src/vernier/sampling/draw.py:39: in <module>
+    import pyarrow.parquet as pq
+E   ModuleNotFoundError: No module named 'pyarrow'
+________________ ERROR collecting tests/test_cluster_posthoc.py ________________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_cluster_posthoc.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_cluster_posthoc.py:16: in <module>
+    import cluster_posthoc  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^
+scripts/cluster_posthoc.py:42: in <module>
+    from scipy.stats import fisher_exact, norm
+E   ModuleNotFoundError: No module named 'scipy'. Did you mean: 'copy'?
+_______ ERROR collecting tests/test_deff_interval_calibration_posthoc.py _______
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_deff_interval_calibration_posthoc.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_deff_interval_calibration_posthoc.py:12: in <module>
+    import numpy as np
+E   ModuleNotFoundError: No module named 'numpy'. Did you mean: 'runpy'?
+________ ERROR collecting tests/test_deff_jackknife_coverage_posthoc.py ________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_deff_jackknife_coverage_posthoc.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_deff_jackknife_coverage_posthoc.py:11: in <module>
+    import numpy as np
+E   ModuleNotFoundError: No module named 'numpy'. Did you mean: 'runpy'?
+______________ ERROR collecting tests/test_dinov2_reextraction.py ______________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_dinov2_reextraction.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_dinov2_reextraction.py:23: in <module>
+    import check_dinov2_reextraction as rex  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/check_dinov2_reextraction.py:50: in <module>
+    import h6_a8_audit  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^
+scripts/h6_a8_audit.py:43: in <module>
+    from vernier.sampling.membership import load_membership  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/vernier/sampling/__init__.py:14: in <module>
+    from vernier.sampling.draw import (
+src/vernier/sampling/draw.py:39: in <module>
+    import pyarrow.parquet as pq
+E   ModuleNotFoundError: No module named 'pyarrow'
+_______________ ERROR collecting tests/test_dinov2_tolerances.py _______________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_dinov2_tolerances.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_dinov2_tolerances.py:27: in <module>
+    import check_dinov2_reextraction as rex  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/check_dinov2_reextraction.py:50: in <module>
+    import h6_a8_audit  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^
+scripts/h6_a8_audit.py:43: in <module>
+    from vernier.sampling.membership import load_membership  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/vernier/sampling/__init__.py:14: in <module>
+    from vernier.sampling.draw import (
+src/vernier/sampling/draw.py:39: in <module>
+    import pyarrow.parquet as pq
+E   ModuleNotFoundError: No module named 'pyarrow'
+_________________ ERROR collecting tests/test_distill_rung1.py _________________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_distill_rung1.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_distill_rung1.py:18: in <module>
+    from distill_rung1 import (  # noqa: E402
+scripts/distill_rung1.py:48: in <module>
+    from vernier.distil.cascade import AbstentionCascade
+src/vernier/distil/__init__.py:4: in <module>
+    from vernier.distil.cascade import AbstentionCascade, CoverageAndFloor
+src/vernier/distil/cascade.py:14: in <module>
+    from scipy.stats import norm
+E   ModuleNotFoundError: No module named 'scipy'. Did you mean: 'copy'?
+_______________ ERROR collecting tests/test_draw_all_samples.py ________________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_draw_all_samples.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_draw_all_samples.py:17: in <module>
+    import draw_all_samples as das_mod  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/draw_all_samples.py:29: in <module>
+    from vernier.sampling.draw import SampleName, draw_sample
+src/vernier/sampling/__init__.py:14: in <module>
+    from vernier.sampling.draw import (
+src/vernier/sampling/draw.py:39: in <module>
+    import pyarrow.parquet as pq
+E   ModuleNotFoundError: No module named 'pyarrow'
+________________ ERROR collecting tests/test_e2_replication.py _________________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_e2_replication.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_e2_replication.py:18: in <module>
+    from e2_replication import _h1, _h1b, _run_variant  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/e2_replication.py:30: in <module>
+    from published_labels import published_labels_for_sample
+scripts/published_labels.py:13: in <module>
+    import pyarrow.parquet as pq
+E   ModuleNotFoundError: No module named 'pyarrow'
+___________ ERROR collecting tests/test_e2_replication_checkpoint.py ___________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_e2_replication_checkpoint.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_e2_replication_checkpoint.py:15: in <module>
+    from e2_replication import _run_variant  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/e2_replication.py:30: in <module>
+    from published_labels import published_labels_for_sample
+scripts/published_labels.py:13: in <module>
+    import pyarrow.parquet as pq
+E   ModuleNotFoundError: No module named 'pyarrow'
+_____________ ERROR collecting tests/test_e2_replication_resume.py _____________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_e2_replication_resume.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_e2_replication_resume.py:19: in <module>
+    from e2_replication import _resume_decision  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/e2_replication.py:30: in <module>
+    from published_labels import published_labels_for_sample
+scripts/published_labels.py:13: in <module>
+    import pyarrow.parquet as pq
+E   ModuleNotFoundError: No module named 'pyarrow'
+________________ ERROR collecting tests/test_e5_prompt_sweep.py ________________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_e5_prompt_sweep.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_e5_prompt_sweep.py:16: in <module>
+    from e5_prompt_sweep import _ipr_par, _rates_per_variant  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/e5_prompt_sweep.py:39: in <module>
+    from vernier.judges.base import JudgeAdapter
+src/vernier/judges/__init__.py:7: in <module>
+    from vernier.judges.qwen3vl import Qwen3VLJudge
+src/vernier/judges/qwen3vl.py:39: in <module>
+    import openai
+E   ModuleNotFoundError: No module named 'openai'
+__________ ERROR collecting tests/test_e5_prompt_sweep_checkpoint.py ___________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_e5_prompt_sweep_checkpoint.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_e5_prompt_sweep_checkpoint.py:18: in <module>
+    from e5_prompt_sweep import _rates_per_variant  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/e5_prompt_sweep.py:41: in <module>
+    from vernier.judges.qwen3vl import Qwen3VLJudge
+src/vernier/judges/__init__.py:7: in <module>
+    from vernier.judges.qwen3vl import Qwen3VLJudge
+src/vernier/judges/qwen3vl.py:39: in <module>
+    import openai
+E   ModuleNotFoundError: No module named 'openai'
+___________________ ERROR collecting tests/test_emit_card.py ___________________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_emit_card.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_emit_card.py:19: in <module>
+    import emit_card  # noqa: E402
+    ^^^^^^^^^^^^^^^^
+scripts/emit_card.py:65: in <module>
+    from vernier.estimation.agreement_ci import ac1_bootstrap_ci
+src/vernier/estimation/__init__.py:20: in <module>
+    from vernier.estimation.bootstrap import (
+src/vernier/estimation/bootstrap.py:9: in <module>
+    import numpy as np
+E   ModuleNotFoundError: No module named 'numpy'. Did you mean: 'runpy'?
+_______________ ERROR collecting tests/test_export_space_data.py _______________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_export_space_data.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_export_space_data.py:24: in <module>
+    import export_space_data  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/export_space_data.py:55: in <module>
+    from wave4_analysis import _PUBLISHED as _WAVE4_PUBLISHED  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/wave4_analysis.py:56: in <module>
+    from scipy.stats import norm
+E   ModuleNotFoundError: No module named 'scipy'. Did you mean: 'copy'?
+____________ ERROR collecting tests/test_export_space_thumbnails.py ____________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_export_space_thumbnails.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_export_space_thumbnails.py:26: in <module>
+    import export_space_thumbnails  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/export_space_thumbnails.py:41: in <module>
+    from vernier.sampling.draw import _EVAL_HF_REPO, _EVAL_PARQUET_FILENAME  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/vernier/sampling/__init__.py:14: in <module>
+    from vernier.sampling.draw import (
+src/vernier/sampling/draw.py:39: in <module>
+    import pyarrow.parquet as pq
+E   ModuleNotFoundError: No module named 'pyarrow'
+_____________ ERROR collecting tests/test_generate_rung1_labels.py _____________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_generate_rung1_labels.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_generate_rung1_labels.py:18: in <module>
+    import generate_rung1_labels as rung1_mod  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/generate_rung1_labels.py:37: in <module>
+    from published_labels import published_labels_for_sample
+scripts/published_labels.py:13: in <module>
+    import pyarrow.parquet as pq
+E   ModuleNotFoundError: No module named 'pyarrow'
+_______________ ERROR collecting tests/test_h2_design_effect.py ________________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_h2_design_effect.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_h2_design_effect.py:20: in <module>
+    from h2_design_effect import (  # noqa: E402
+scripts/h2_design_effect.py:41: in <module>
+    from vernier.estimation.bootstrap import (
+src/vernier/estimation/__init__.py:20: in <module>
+    from vernier.estimation.bootstrap import (
+src/vernier/estimation/bootstrap.py:9: in <module>
+    import numpy as np
+E   ModuleNotFoundError: No module named 'numpy'. Did you mean: 'runpy'?
+_____________ ERROR collecting tests/test_h6_all_labels_posthoc.py _____________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_h6_all_labels_posthoc.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_h6_all_labels_posthoc.py:20: in <module>
+    from h6_all_labels_posthoc import (  # noqa: E402
+scripts/h6_all_labels_posthoc.py:50: in <module>
+    from distill_rung1 import split_gold_for_calibration_and_eval  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/distill_rung1.py:48: in <module>
+    from vernier.distil.cascade import AbstentionCascade
+src/vernier/distil/__init__.py:4: in <module>
+    from vernier.distil.cascade import AbstentionCascade, CoverageAndFloor
+src/vernier/distil/cascade.py:14: in <module>
+    from scipy.stats import norm
+E   ModuleNotFoundError: No module named 'scipy'. Did you mean: 'copy'?
+____________ ERROR collecting tests/test_h6_negative_diagnostics.py ____________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_h6_negative_diagnostics.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_h6_negative_diagnostics.py:13: in <module>
+    from h6_negative_diagnostics import (  # noqa: E402
+scripts/h6_negative_diagnostics.py:34: in <module>
+    import numpy as np
+E   ModuleNotFoundError: No module named 'numpy'. Did you mean: 'runpy'?
+_______________ ERROR collecting tests/test_h6_posthoc_audit.py ________________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_h6_posthoc_audit.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_h6_posthoc_audit.py:12: in <module>
+    from scipy.stats import beta, binom
+E   ModuleNotFoundError: No module named 'scipy'. Did you mean: 'copy'?
+_______________ ERROR collecting tests/test_human_labels_cli.py ________________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_human_labels_cli.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_human_labels_cli.py:18: in <module>
+    import human_labels_cli as cli_mod  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/human_labels_cli.py:102: in <module>
+    from vernier.labels.audit import AuditLog, AuditLogError, sha256_bytes, sha256_file
+src/vernier/labels/__init__.py:3: in <module>
+    from vernier.labels.tool import next_frame, record_label
+src/vernier/labels/tool.py:22: in <module>
+    from vernier.sampling.draw import SampleName
+src/vernier/sampling/__init__.py:14: in <module>
+    from vernier.sampling.draw import (
+src/vernier/sampling/draw.py:39: in <module>
+    import pyarrow.parquet as pq
+E   ModuleNotFoundError: No module named 'pyarrow'
+________________ ERROR collecting tests/test_inter_rater_v2.py _________________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_inter_rater_v2.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_inter_rater_v2.py:22: in <module>
+    import inter_rater_v2 as irv  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/inter_rater_v2.py:47: in <module>
+    import margin_analysis  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^
+scripts/margin_analysis.py:34: in <module>
+    from scipy.stats import norm  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'scipy'. Did you mean: 'copy'?
+____________ ERROR collecting tests/test_inter_rater_v2_blinding.py ____________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_inter_rater_v2_blinding.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_inter_rater_v2_blinding.py:33: in <module>
+    import inter_rater_v2 as irv  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/inter_rater_v2.py:47: in <module>
+    import margin_analysis  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^
+scripts/margin_analysis.py:34: in <module>
+    from scipy.stats import norm  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'scipy'. Did you mean: 'copy'?
+________ ERROR collecting tests/test_judge_error_dependence_posthoc.py _________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_judge_error_dependence_posthoc.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_judge_error_dependence_posthoc.py:15: in <module>
+    from scipy.stats import fisher_exact, hypergeom
+E   ModuleNotFoundError: No module named 'scipy'. Did you mean: 'copy'?
+________________ ERROR collecting tests/test_judge_gold_sets.py ________________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_judge_gold_sets.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_judge_gold_sets.py:17: in <module>
+    from judge_gold_sets import _judge_sample  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/judge_gold_sets.py:32: in <module>
+    from vernier.judges.qwen3vl import Qwen3VLJudge
+src/vernier/judges/__init__.py:7: in <module>
+    from vernier.judges.qwen3vl import Qwen3VLJudge
+src/vernier/judges/qwen3vl.py:39: in <module>
+    import openai
+E   ModuleNotFoundError: No module named 'openai'
+_______________ ERROR collecting tests/test_judge_test_retest.py _______________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_judge_test_retest.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_judge_test_retest.py:14: in <module>
+    from judge_test_retest import _run_retest  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/judge_test_retest.py:27: in <module>
+    from vernier.judges.qwen3vl import Qwen3VLJudge
+src/vernier/judges/__init__.py:7: in <module>
+    from vernier.judges.qwen3vl import Qwen3VLJudge
+src/vernier/judges/qwen3vl.py:39: in <module>
+    import openai
+E   ModuleNotFoundError: No module named 'openai'
+________________ ERROR collecting tests/test_judges_qwen3vl.py _________________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_judges_qwen3vl.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_judges_qwen3vl.py:23: in <module>
+    import openai
+E   ModuleNotFoundError: No module named 'openai'
+__________________ ERROR collecting tests/test_labels_tool.py __________________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_labels_tool.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_labels_tool.py:18: in <module>
+    from vernier.labels import tool as tool_mod
+src/vernier/labels/__init__.py:3: in <module>
+    from vernier.labels.tool import next_frame, record_label
+src/vernier/labels/tool.py:22: in <module>
+    from vernier.sampling.draw import SampleName
+src/vernier/sampling/__init__.py:14: in <module>
+    from vernier.sampling.draw import (
+src/vernier/sampling/draw.py:39: in <module>
+    import pyarrow.parquet as pq
+E   ModuleNotFoundError: No module named 'pyarrow'
+________________ ERROR collecting tests/test_margin_analysis.py ________________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_margin_analysis.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_margin_analysis.py:12: in <module>
+    from margin_analysis import (  # noqa: E402
+scripts/margin_analysis.py:34: in <module>
+    from scipy.stats import norm  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'scipy'. Did you mean: 'copy'?
+_____________ ERROR collecting tests/test_net_overcall_posthoc.py ______________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_net_overcall_posthoc.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_net_overcall_posthoc.py:15: in <module>
+    from net_overcall_posthoc import ALPHA, paired_cell, render, run  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/net_overcall_posthoc.py:39: in <module>
+    from scipy.stats import binomtest
+E   ModuleNotFoundError: No module named 'scipy'. Did you mean: 'copy'?
+_______________ ERROR collecting tests/test_power_simulation.py ________________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_power_simulation.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_power_simulation.py:10: in <module>
+    from power_simulation import (  # noqa: E402
+scripts/power_simulation.py:32: in <module>
+    import numpy as np
+E   ModuleNotFoundError: No module named 'numpy'. Did you mean: 'runpy'?
+_____________ ERROR collecting tests/test_ppi_coverage_posthoc.py ______________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_ppi_coverage_posthoc.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ppi_coverage_posthoc.py:10: in <module>
+    import numpy as np
+E   ModuleNotFoundError: No module named 'numpy'. Did you mean: 'runpy'?
+_________ ERROR collecting tests/test_ppi_coverage_profile_posthoc.py __________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_ppi_coverage_profile_posthoc.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ppi_coverage_profile_posthoc.py:10: in <module>
+    import numpy as np
+E   ModuleNotFoundError: No module named 'numpy'. Did you mean: 'runpy'?
+_________ ERROR collecting tests/test_ppi_coverage_surface_posthoc.py __________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_ppi_coverage_surface_posthoc.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ppi_coverage_surface_posthoc.py:11: in <module>
+    import numpy as np
+E   ModuleNotFoundError: No module named 'numpy'. Did you mean: 'runpy'?
+___________ ERROR collecting tests/test_ppi_surface_crossmachine.py ____________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_ppi_surface_crossmachine.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ppi_surface_crossmachine.py:21: in <module>
+    import numpy as np
+E   ModuleNotFoundError: No module named 'numpy'. Did you mean: 'runpy'?
+___________ ERROR collecting tests/test_ppi_surface_independence.py ____________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_ppi_surface_independence.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_ppi_surface_independence.py:23: in <module>
+    import numpy as np
+E   ModuleNotFoundError: No module named 'numpy'. Did you mean: 'runpy'?
+_______________ ERROR collecting tests/test_published_labels.py ________________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_published_labels.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_published_labels.py:16: in <module>
+    import pyarrow as pa
+E   ModuleNotFoundError: No module named 'pyarrow'
+________________ ERROR collecting tests/test_r2_adjudication.py ________________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_r2_adjudication.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_r2_adjudication.py:26: in <module>
+    import human_labels_cli as cli_mod  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/human_labels_cli.py:102: in <module>
+    from vernier.labels.audit import AuditLog, AuditLogError, sha256_bytes, sha256_file
+src/vernier/labels/__init__.py:3: in <module>
+    from vernier.labels.tool import next_frame, record_label
+src/vernier/labels/tool.py:22: in <module>
+    from vernier.sampling.draw import SampleName
+src/vernier/sampling/__init__.py:14: in <module>
+    from vernier.sampling.draw import (
+src/vernier/sampling/draw.py:39: in <module>
+    import pyarrow.parquet as pq
+E   ModuleNotFoundError: No module named 'pyarrow'
+___________________ ERROR collecting tests/test_r2_audit.py ____________________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_r2_audit.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_r2_audit.py:26: in <module>
+    import human_labels_cli as cli_mod  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/human_labels_cli.py:102: in <module>
+    from vernier.labels.audit import AuditLog, AuditLogError, sha256_bytes, sha256_file
+src/vernier/labels/__init__.py:3: in <module>
+    from vernier.labels.tool import next_frame, record_label
+src/vernier/labels/tool.py:22: in <module>
+    from vernier.sampling.draw import SampleName
+src/vernier/sampling/__init__.py:14: in <module>
+    from vernier.sampling.draw import (
+src/vernier/sampling/draw.py:39: in <module>
+    import pyarrow.parquet as pq
+E   ModuleNotFoundError: No module named 'pyarrow'
+_________________ ERROR collecting tests/test_r2_conflicts.py __________________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_r2_conflicts.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_r2_conflicts.py:28: in <module>
+    import human_labels_cli as cli_mod  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/human_labels_cli.py:102: in <module>
+    from vernier.labels.audit import AuditLog, AuditLogError, sha256_bytes, sha256_file
+src/vernier/labels/__init__.py:3: in <module>
+    from vernier.labels.tool import next_frame, record_label
+src/vernier/labels/tool.py:22: in <module>
+    from vernier.sampling.draw import SampleName
+src/vernier/sampling/__init__.py:14: in <module>
+    from vernier.sampling.draw import (
+src/vernier/sampling/draw.py:39: in <module>
+    import pyarrow.parquet as pq
+E   ModuleNotFoundError: No module named 'pyarrow'
+___________________ ERROR collecting tests/test_r2_power.py ____________________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_r2_power.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_r2_power.py:19: in <module>
+    from scipy.stats import fisher_exact
+E   ModuleNotFoundError: No module named 'scipy'. Did you mean: 'copy'?
+__________ ERROR collecting tests/test_r2_power_interval_rederive.py ___________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_r2_power_interval_rederive.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_r2_power_interval_rederive.py:23: in <module>
+    import numpy as np
+E   ModuleNotFoundError: No module named 'numpy'. Did you mean: 'runpy'?
+_______________ ERROR collecting tests/test_r2_power_rederive.py _______________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_r2_power_rederive.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_r2_power_rederive.py:24: in <module>
+    import numpy as np
+E   ModuleNotFoundError: No module named 'numpy'. Did you mean: 'runpy'?
+_________________ ERROR collecting tests/test_r2_preflight.py __________________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_r2_preflight.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_r2_preflight.py:25: in <module>
+    import human_labels_cli as cli_mod  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/human_labels_cli.py:102: in <module>
+    from vernier.labels.audit import AuditLog, AuditLogError, sha256_bytes, sha256_file
+src/vernier/labels/__init__.py:3: in <module>
+    from vernier.labels.tool import next_frame, record_label
+src/vernier/labels/tool.py:22: in <module>
+    from vernier.sampling.draw import SampleName
+src/vernier/sampling/__init__.py:14: in <module>
+    from vernier.sampling.draw import (
+src/vernier/sampling/draw.py:39: in <module>
+    import pyarrow.parquet as pq
+E   ModuleNotFoundError: No module named 'pyarrow'
+_________________ ERROR collecting tests/test_r2_rehearsal.py __________________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_r2_rehearsal.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_r2_rehearsal.py:18: in <module>
+    import r2_audit as audit_mod  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/r2_audit.py:45: in <module>
+    import human_labels_cli as cli_mod  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/human_labels_cli.py:102: in <module>
+    from vernier.labels.audit import AuditLog, AuditLogError, sha256_bytes, sha256_file
+src/vernier/labels/__init__.py:3: in <module>
+    from vernier.labels.tool import next_frame, record_label
+src/vernier/labels/tool.py:22: in <module>
+    from vernier.sampling.draw import SampleName
+src/vernier/sampling/__init__.py:14: in <module>
+    from vernier.sampling.draw import (
+src/vernier/sampling/draw.py:39: in <module>
+    import pyarrow.parquet as pq
+E   ModuleNotFoundError: No module named 'pyarrow'
+_______ ERROR collecting tests/test_rater_review_sensitivity_posthoc.py ________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_rater_review_sensitivity_posthoc.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_rater_review_sensitivity_posthoc.py:16: in <module>
+    import rater_review_sensitivity_posthoc as rrs  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/rater_review_sensitivity_posthoc.py:41: in <module>
+    from scipy.stats import binomtest, fisher_exact
+E   ModuleNotFoundError: No module named 'scipy'. Did you mean: 'copy'?
+_____________ ERROR collecting tests/test_registered_boundaries.py _____________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_registered_boundaries.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_registered_boundaries.py:29: in <module>
+    from distill_rung1 import REGISTERED_RECORD_PATH, refusal_to_replace_registered_record  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/distill_rung1.py:48: in <module>
+    from vernier.distil.cascade import AbstentionCascade
+src/vernier/distil/__init__.py:4: in <module>
+    from vernier.distil.cascade import AbstentionCascade, CoverageAndFloor
+src/vernier/distil/cascade.py:14: in <module>
+    from scipy.stats import norm
+E   ModuleNotFoundError: No module named 'scipy'. Did you mean: 'copy'?
+_______________ ERROR collecting tests/test_review_labels_cli.py _______________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_review_labels_cli.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_review_labels_cli.py:19: in <module>
+    import review_labels_cli as cli  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/review_labels_cli.py:50: in <module>
+    from vernier.labels.tool import record_label
+src/vernier/labels/__init__.py:3: in <module>
+    from vernier.labels.tool import next_frame, record_label
+src/vernier/labels/tool.py:22: in <module>
+    from vernier.sampling.draw import SampleName
+src/vernier/sampling/__init__.py:14: in <module>
+    from vernier.sampling.draw import (
+src/vernier/sampling/draw.py:39: in <module>
+    import pyarrow.parquet as pq
+E   ModuleNotFoundError: No module named 'pyarrow'
+____________ ERROR collecting tests/test_sampling_corpus_frames.py _____________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_sampling_corpus_frames.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_sampling_corpus_frames.py:14: in <module>
+    from vernier.sampling.corpus_frames import (
+src/vernier/sampling/__init__.py:14: in <module>
+    from vernier.sampling.draw import (
+src/vernier/sampling/draw.py:39: in <module>
+    import pyarrow.parquet as pq
+E   ModuleNotFoundError: No module named 'pyarrow'
+_________________ ERROR collecting tests/test_sampling_draw.py _________________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_sampling_draw.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_sampling_draw.py:17: in <module>
+    from vernier.sampling import draw as draw_mod
+src/vernier/sampling/__init__.py:14: in <module>
+    from vernier.sampling.draw import (
+src/vernier/sampling/draw.py:39: in <module>
+    import pyarrow.parquet as pq
+E   ModuleNotFoundError: No module named 'pyarrow'
+______________ ERROR collecting tests/test_sampling_membership.py ______________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_sampling_membership.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_sampling_membership.py:15: in <module>
+    from vernier.sampling.membership import (
+src/vernier/sampling/__init__.py:14: in <module>
+    from vernier.sampling.draw import (
+src/vernier/sampling/draw.py:39: in <module>
+    import pyarrow.parquet as pq
+E   ModuleNotFoundError: No module named 'pyarrow'
+______________ ERROR collecting tests/test_sampling_revisions.py _______________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_sampling_revisions.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_sampling_revisions.py:5: in <module>
+    from vernier.sampling.revisions import PINNED_REVISIONS, assert_pinned_revision
+src/vernier/sampling/__init__.py:14: in <module>
+    from vernier.sampling.draw import (
+src/vernier/sampling/draw.py:39: in <module>
+    import pyarrow.parquet as pq
+E   ModuleNotFoundError: No module named 'pyarrow'
+____________ ERROR collecting tests/test_uncertainty_sensitivity.py ____________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_uncertainty_sensitivity.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_uncertainty_sensitivity.py:16: in <module>
+    import uncertainty_sensitivity as us  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/uncertainty_sensitivity.py:55: in <module>
+    import numpy as np
+E   ModuleNotFoundError: No module named 'numpy'. Did you mean: 'runpy'?
+_________________ ERROR collecting tests/test_v21_bugfixes.py __________________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_v21_bugfixes.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_v21_bugfixes.py:32: in <module>
+    from cluster_posthoc import (  # noqa: E402
+scripts/cluster_posthoc.py:42: in <module>
+    from scipy.stats import fisher_exact, norm
+E   ModuleNotFoundError: No module named 'scipy'. Did you mean: 'copy'?
+___________________ ERROR collecting tests/test_v2_r2_cli.py ___________________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_v2_r2_cli.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_v2_r2_cli.py:31: in <module>
+    import human_labels_cli as cli_mod  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/human_labels_cli.py:102: in <module>
+    from vernier.labels.audit import AuditLog, AuditLogError, sha256_bytes, sha256_file
+src/vernier/labels/__init__.py:3: in <module>
+    from vernier.labels.tool import next_frame, record_label
+src/vernier/labels/tool.py:22: in <module>
+    from vernier.sampling.draw import SampleName
+src/vernier/sampling/__init__.py:14: in <module>
+    from vernier.sampling.draw import (
+src/vernier/sampling/draw.py:39: in <module>
+    import pyarrow.parquet as pq
+E   ModuleNotFoundError: No module named 'pyarrow'
+________________ ERROR collecting tests/test_wave4_analysis.py _________________
+ImportError while importing test module '/home/ubuntu/repos/w14-shared-work/vernier-verifier/tests/test_wave4_analysis.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../../.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_wave4_analysis.py:15: in <module>
+    from wave4_analysis import (  # noqa: E402
+scripts/wave4_analysis.py:56: in <module>
+    from scipy.stats import norm
+E   ModuleNotFoundError: No module named 'scipy'. Did you mean: 'copy'?
+=========================== short test summary info ============================
+ERROR tests/distil/test_cascade.py
+ERROR tests/distil/test_linear_probe.py
+ERROR tests/estimation/test_agreement_ci.py
+ERROR tests/estimation/test_bootstrap.py
+ERROR tests/estimation/test_disparity.py
+ERROR tests/estimation/test_ppi.py
+ERROR tests/test_check_eval_parquets.py
+ERROR tests/test_check_label_rules.py
+ERROR tests/test_cluster_posthoc.py
+ERROR tests/test_deff_interval_calibration_posthoc.py
+ERROR tests/test_deff_jackknife_coverage_posthoc.py
+ERROR tests/test_dinov2_reextraction.py
+ERROR tests/test_dinov2_tolerances.py
+ERROR tests/test_distill_rung1.py
+ERROR tests/test_draw_all_samples.py
+ERROR tests/test_e2_replication.py
+ERROR tests/test_e2_replication_checkpoint.py
+ERROR tests/test_e2_replication_resume.py
+ERROR tests/test_e5_prompt_sweep.py
+ERROR tests/test_e5_prompt_sweep_checkpoint.py
+ERROR tests/test_emit_card.py
+ERROR tests/test_export_space_data.py
+ERROR tests/test_export_space_thumbnails.py
+ERROR tests/test_generate_rung1_labels.py
+ERROR tests/test_h2_design_effect.py
+ERROR tests/test_h6_all_labels_posthoc.py
+ERROR tests/test_h6_negative_diagnostics.py
+ERROR tests/test_h6_posthoc_audit.py
+ERROR tests/test_human_labels_cli.py
+ERROR tests/test_inter_rater_v2.py
+ERROR tests/test_inter_rater_v2_blinding.py
+ERROR tests/test_judge_error_dependence_posthoc.py
+ERROR tests/test_judge_gold_sets.py
+ERROR tests/test_judge_test_retest.py
+ERROR tests/test_judges_qwen3vl.py
+ERROR tests/test_labels_tool.py
+ERROR tests/test_margin_analysis.py
+ERROR tests/test_net_overcall_posthoc.py
+ERROR tests/test_power_simulation.py
+ERROR tests/test_ppi_coverage_posthoc.py
+ERROR tests/test_ppi_coverage_profile_posthoc.py
+ERROR tests/test_ppi_coverage_surface_posthoc.py
+ERROR tests/test_ppi_surface_crossmachine.py
+ERROR tests/test_ppi_surface_independence.py
+ERROR tests/test_published_labels.py
+ERROR tests/test_r2_adjudication.py
+ERROR tests/test_r2_audit.py
+ERROR tests/test_r2_conflicts.py
+ERROR tests/test_r2_power.py
+ERROR tests/test_r2_power_interval_rederive.py
+ERROR tests/test_r2_power_rederive.py
+ERROR tests/test_r2_preflight.py
+ERROR tests/test_r2_rehearsal.py
+ERROR tests/test_rater_review_sensitivity_posthoc.py
+ERROR tests/test_registered_boundaries.py
+ERROR tests/test_review_labels_cli.py
+ERROR tests/test_sampling_corpus_frames.py
+ERROR tests/test_sampling_draw.py
+ERROR tests/test_sampling_membership.py
+ERROR tests/test_sampling_revisions.py
+ERROR tests/test_uncertainty_sensitivity.py
+ERROR tests/test_v21_bugfixes.py
+ERROR tests/test_v2_r2_cli.py
+ERROR tests/test_wave4_analysis.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 64 errors during collection !!!!!!!!!!!!!!!!!!!
+============================== 64 errors in 9.89s ==============================
+make: *** [Makefile:77: test] Error 2
+rc=2 end=2026-12-04T13:11:43Z

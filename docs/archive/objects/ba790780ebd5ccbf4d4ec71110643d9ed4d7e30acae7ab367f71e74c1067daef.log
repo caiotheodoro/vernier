@@ -1,0 +1,8 @@
+python3 scripts/ci_red_history.py --check --strict
+check-ci-red-history: 7 committed version(s) of the ledger read: none held an entry the ledger lacks
+check-ci-red-history: HORIZON: the observation of 2026-12-04T10:32:54Z, taken at 38dbc8d29a11, read 279 run(s) of the workflow, 254 of them on commits of that history; every one that had finished without `success` is in the ledger
+check-ci-red-history: ASKED AGAIN: the observation of 2026-12-04T10:32:54Z found every one of the 207 run(s) the observation of 2026-12-03T07:30:09Z read on its history still listed, 0 of them under a second or later attempt
+check-ci-red-history: ASKED AGAIN: the observation of 2026-12-04T10:32:54Z found every one of the 217 run(s) the observation of 2026-12-03T13:29:45Z read on its history still listed, 0 of them under a second or later attempt
+check-ci-red-history: ASKED AGAIN: the observation of 2026-12-04T10:32:54Z found every one of the 218 run(s) the observation of 2026-12-03T14:13:56Z read on its history still listed, 0 of them under a second or later attempt
+check-ci-red-history: UNOBSERVED TAIL: 2 commit(s) after 38dbc8d29a11, each changing only the record of runs. No commit records its own run. A run of a tail commit, once pushed, is in no committed file until the next observation lists it
+check-ci-red-history: 191 red run(s) on 119 branch(es) and 1 gate-red commit(s) are kept, and docs/CI-RED-HISTORY.md says so

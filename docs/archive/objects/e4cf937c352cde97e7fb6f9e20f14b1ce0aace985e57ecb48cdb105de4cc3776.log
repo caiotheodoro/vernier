@@ -1,0 +1,140 @@
+### make check-ci-record-close
+python3 scripts/ci_record_close.py --check
+ci-record-close: closed: run 47322167089 (attempt 1; jobs history, space, validate) concluded success on 5350b4c86ab2, the head of `hillclimb/w14-integrated-vernier` when observed 2026-12-04T12:01:00Z. This tree is that commit's apart from the record, the handoff's status block and the paper stamp; the commits that hold them have runs the record cannot show.
+rc=0 :: make check-ci-record-close
+### make check-privacy-receipt CLOSE=1
+python3 scripts/privacy_receipt.py status   --require-absence-of-close
+privacy-receipt: note: canary scan: tracked files and release trees, 4387 reachable blobs
+privacy-receipt: note: docs/PRIVACY-COMPARE.json is absent: no operator-local comparison is recorded for any commit of this history
+privacy-receipt: note: absence record taken 2026-12-04T11:02:45Z for commit 0c8ebaa4592d: no content comparison ran there; 4 public path(s) changed since; the record is BEHIND this tree by 4 commit(s), 0 of them merge(s), and 5 blob(s) entered this history after the record's search
+privacy-receipt: note: standing in the close order: close-residue. This tree is the record's apart from what a close writes: 3 commit(s) after the record's own, no merge, changing only docs/CI-RUNS.json, docs/CI-RUNS.md, docs/HANDOFF.md, paper/generated/provenance.tex (5 blob(s)). The record's machine did not read those; the record is not retaken for them
+privacy-receipt: note: this tree records no comparison of docs/private/ with any commit of this history
+privacy-receipt: note: --require-absence-of-close: the record is close-residue; this run's privacy gate (history required) and canary search found nothing in this tree and history, the close residue and every commit's message and identity included. No content comparison ran
+privacy-receipt: no canary found. Operator-local comparison: ABSENCE-RECORDED.
+rc=0 :: make check-privacy-receipt CLOSE=1
+### make check-ci-red-history STRICT=1
+python3 scripts/ci_red_history.py --check --strict
+check-ci-red-history: 7 committed version(s) of the ledger read: none held an entry the ledger lacks
+check-ci-red-history: HORIZON: the observation of 2026-12-04T10:32:54Z, taken at 38dbc8d29a11, read 279 run(s) of the workflow, 254 of them on commits of that history; every one that had finished without `success` is in the ledger
+check-ci-red-history: ASKED AGAIN: the observation of 2026-12-04T10:32:54Z found every one of the 207 run(s) the observation of 2026-12-03T07:30:09Z read on its history still listed, 0 of them under a second or later attempt
+check-ci-red-history: ASKED AGAIN: the observation of 2026-12-04T10:32:54Z found every one of the 217 run(s) the observation of 2026-12-03T13:29:45Z read on its history still listed, 0 of them under a second or later attempt
+check-ci-red-history: ASKED AGAIN: the observation of 2026-12-04T10:32:54Z found every one of the 218 run(s) the observation of 2026-12-03T14:13:56Z read on its history still listed, 0 of them under a second or later attempt
+check-ci-red-history: RUN RECORD, ONE BRANCH: the commits from 38dbc8d29a11 to 5350b4c86ab2 are more than a record of runs, and the run record observed 2026-12-04T12:01:00Z lists the runs of `hillclimb/w14-integrated-vernier` on them without a gap (1 run(s)). A run of one of those commits on another branch is in no observation until the next one
+check-ci-red-history: UNOBSERVED TAIL: the commits after the run record's head, each changing only the record of runs. No commit records its own run. A run of a tail commit, once pushed, is in no committed file until the next observation lists it
+check-ci-red-history: 191 red run(s) on 119 branch(es) and 1 gate-red commit(s) are kept, and docs/CI-RED-HISTORY.md says so
+rc=0 :: make check-ci-red-history STRICT=1
+### make check-paper-stamp
+python3 scripts/export_paper_tables.py --check-stamp
+paper stamp: 1ac36646919d is the content commit; `make paper` leaves the tree clean
+rc=0 :: make check-paper-stamp
+### make waiver-chain-status
+python3 scripts/waiver_rehearsal_chain.py status 
+  space-stats: of this checkout
+  removal-patch: of this checkout
+  cleanup-evidence: of this checkout
+  followup-clone: of this checkout
+  followup-github: of this checkout
+  post-delete-rehearsal: of this checkout
+  runbook-rehearsal: of this checkout
+  hf-plan: of this checkout
+  availability: of this checkout
+  hf-plan-continuity: of this checkout
+  paper-stamp: of this checkout
+  (cleanup-evidence: rendering and commit only; --deep reruns `make waiver-cleanup-check`, minutes)
+  (hf-plan, availability, paper-stamp: asked of the tree as it stands; every commit above them moves them, so ask again after each; hf-plan-continuity moves only when the plan is retaken)
+waiver-chain: nothing to retake: every record is of this checkout.
+rc=0 :: make waiver-chain-status
+### make check-paper-read-accounts CLOSE=1
+python3 scripts/paper_rc_reconcile.py --accounts --close
+paper read accounts: candidate record 41e3b2f3cd45 current: 27 pages, a program has read 27, a person 0; page account of the paper in this tree: 27 pages, a program has read 27, a person 0
+rc=0 :: make check-paper-read-accounts CLOSE=1
+### make close-runs-witness
+python3 scripts/close_runs.py witness  
+close of `hillclimb/w7/vernier-availability-paper-stamp-green-close`: candidate fa385ad7c64f (run 46807497136, success), closed head 423ed084817d [before the order of docs/CLOSE-CHAIN.md]
+    66 run(s) on heads of merged branches, 53 not success, 0 of those not in the candidate's ledger (`--all` lists them)
+    b3f675139ae8 run 33911723174 `failure` (other pushed head)
+    eaa93be0fd89 run 33911736231 `failure` (other pushed head)
+    f41547f180f9 run 33914268342 `failure` (other pushed head)
+    219a84982876 run 33915147910 `failure` (other pushed head)
+    901a73ef3154 run 33915214542 `failure` (other pushed head)
+    b37845f9d4ec run 33934368451 `failure` (other pushed head)
+    8c9c629b963b run 33935386066 `failure` (other pushed head)
+    b7f28671cde2 run 33954679414 `success` (other pushed head)
+    6647248a12a1 run 33984751903 `success` (other pushed head)
+    cf4e85c3871b run 33986709173 `success` (other pushed head)
+    08a2377aad27 run 33992476768 `success` (other pushed head)
+    713641b05a4b run 33993386229 `success` (other pushed head)
+    bd078f6b850d run 33995179914 `success` (other pushed head)
+    d33402be5a0d run 45111174116 `success` (other pushed head)
+    6b69dc1f8d97 run 45260209614 `failure` (other pushed head)
+    a0185d56ea16 run 45260863678 `success` (other pushed head)
+    2ae67d2995b4 run 45262841663 `success` (other pushed head)
+    31602859aa0e run 46505198819 `failure` (other pushed head)
+    4aec94cdef57 run 46548165817 `failure` (snapshot head)
+    f23ae28ad81e run 46548351427 `failure` (other pushed head)
+    94d94a38ea51 run 46551805728 `failure` (snapshot head)
+    e2ad2bdb0324 run 46551917799 `success` (other pushed head)
+    893f574c0bf0 run 46574848544 `failure` (snapshot head)
+    a6693f4818f8 run 46579251759 `success` (other pushed head)
+    19ee2081624e run 46598972347 `failure` (snapshot head)
+    e674b83306f4 run 46600131084 `failure` (other pushed head)
+    41240cc2fb99 run 46601886945 `failure` (other pushed head)
+    af09baa4ce43 run 46601927069 `failure` (snapshot head)
+    26b95d28bb93 run 46602143342 `failure` (other pushed head)
+    49975583f786 run 46605091535 `success` (other pushed head)
+    e750efb67683 run 46609274616 `failure` (other pushed head)
+    baf0258841be run 46611425464 `failure` (snapshot head)
+    fdcdbc8366c0 run 46611510692 `success` (other pushed head)
+    fdcdbc8366c0 run 46638263611 `success` (other pushed head)
+    c4d9dd7c5f66 run 46649468973 `failure` (other pushed head)
+    c96135c127d0 run 46649749234 `failure` (other pushed head)
+    fa385ad7c64f run 46807497136 `success` (candidate)
+  SETTLED: run 46810898182 of 423ed084817d `success`, first held by 04df477771fa in docs/CI-RUNS.json
+close of `hillclimb/w8-integrated-vernier`: candidate 4f5f0e99fa1f (run 46865104738, success), closed head 7a4da8d5ff00 [before the order of docs/CLOSE-CHAIN.md]
+    16 run(s) on heads of merged branches, 16 not success, 0 of those not in the candidate's ledger (`--all` lists them)
+    dbeb7979babb run 46822923123 `failure` (other pushed head)
+    0894b31f704a run 46823393021 `failure` (other pushed head)
+    6ca4220a393e run 46823498277 `failure` (other pushed head)
+    72dfe94372da run 46823591312 `success` (other pushed head)
+    f1f9109c48bb run 46864796310 `failure` (other pushed head)
+    a2c72873e358 run 46864946636 `failure` (other pushed head)
+    4f5f0e99fa1f run 46865104738 `success` (candidate)
+  SETTLED: run 46870554235 of 7a4da8d5ff00 `success`, first held by ae035d43ec06 in docs/CI-RUNS.json
+  SETTLED: run 46890228866 of 7a4da8d5ff00 `success`, first held by ae035d43ec06 in docs/CI-RUNS.json
+close of `hillclimb/w9-integrated-vernier`: candidate 775d3100e00c (run 46933091350, success), closed head d649a6cbc911 [before the order of docs/CLOSE-CHAIN.md]
+    14 run(s) on heads of merged branches, 14 not success, 0 of those not in the candidate's ledger (`--all` lists them)
+    36ccab7d0a91 run 46913428645 `failure` (other pushed head)
+    b1ad5f2f7b4e run 46913614469 `failure` (other pushed head)
+    995a911bfddb run 46914800576 `failure` (other pushed head)
+    2d2a3a206115 run 46924827972 `failure` (other pushed head)
+    92414c3e5389 run 46926034594 `failure` (other pushed head)
+    fa268b7e3f00 run 46926212125 `failure` (other pushed head)
+    775d3100e00c run 46933091350 `success` (candidate)
+  SETTLED: run 46941354201 of d649a6cbc911 `success`, first held by 59bce6a1605f in docs/CI-RUNS.json
+close of `hillclimb/w10-integrated-vernier`: candidate 8d1ca9e4bb13 (run 47015329533, success), closed head e45674f648fa [before the order of docs/CLOSE-CHAIN.md]
+    13 run(s) on heads of merged branches, 13 not success, 0 of those not in the candidate's ledger (`--all` lists them)
+    f20452be94b7 run 46990470155 `failure` (other pushed head)
+    824d2fb8bea9 run 47001772776 `failure` (refused candidate)
+    a78e464f8bb8 run 47008478802 `failure` (other pushed head)
+    724dab0db410 run 47010077933 `failure` (other pushed head)
+    8d1ca9e4bb13 run 47015329533 `success` (candidate)
+  SETTLED: run 47021550147 of e45674f648fa `success`, first held by 0782e2220b53 in docs/CI-RUNS.json
+close of `hillclimb/w12-integrated-vernier`: candidate 9dadfe96fa39 (run 47125036817, success), closed head 617f0d53954f
+    19 run(s) on heads of merged branches, 19 not success, 0 of those not in the candidate's ledger (`--all` lists them)
+    a127ac6a632d run 47042796773 `failure` (other pushed head; in the candidate's ledger)
+    ced9f24e92c4 run 47043798109 `failure` (other pushed head; in the candidate's ledger)
+    6ebe5cc6d771 run 47043914618 `failure` (other pushed head; in the candidate's ledger)
+    4b8bdf3c7bba run 47110318401 `failure` (snapshot head; in the candidate's ledger)
+    acc3fa20632c run 47117401499 `failure` (refused candidate; in the candidate's ledger)
+    9dadfe96fa39 run 47125036817 `success` (candidate)
+  SETTLED: run 47138937184 of 617f0d53954f `success`, first held by e438c7ecabf8 in docs/CI-RED-HISTORY.json
+close of `hillclimb/w14-integrated-vernier`: candidate 5350b4c86ab2 (run 47322167089, success), closed head 95d95b8b4c1b
+    30 run(s) on heads of merged branches, 30 not success, 0 of those not in the candidate's ledger (`--all` lists them)
+    c57fc9c7c67c run 47194338177 `failure` (snapshot head; in the candidate's ledger)
+    8169b5ef04c1 run 47227292190 `failure` (snapshot head; in the candidate's ledger)
+    0cff5563cca6 run 47227615101 `failure` (other pushed head; in the candidate's ledger)
+    d08ef127f6ec run 47309593633 `failure` (snapshot head; in the candidate's ledger)
+    5350b4c86ab2 run 47322167089 `success` (candidate)
+  OWED: no committed record lists a finished run of 95d95b8b4c1b; no commit records its own run, and the next reading of the listing lists it
+close-runs: 6 close(s) read; 1 closed head(s) owed a reading (95d95b8b4c1b).
+rc=0 :: make close-runs-witness

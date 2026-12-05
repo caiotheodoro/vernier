@@ -1,0 +1,396 @@
+start=2026-12-04T13:12:27Z head=95d95b8b4c1bc27192a7c6b358bbb3e269829328 python=Python 3.11.18 venv=/home/ubuntu/venvs/w14-vernier
+python3 scripts/privacy_gate.py
+privacy-gate: note: docs/private/ is absent here: the content-leak check had nothing to compare
+privacy-gate: docs/private/ is ignored, untracked and unstageable; see notes above for what was not checked.
+python3 scripts/secret_scan.py
+secret-scan: 745 tracked text files scanned against 11 rules.
+secret-scan: no credential-shaped string found.
+python3 scripts/check_frozen.py
+check-frozen: 25 frozen files match docs/FROZEN.sha256.
+python3 scripts/build_release.py --check-frozen
+frozen inputs: 21 files equal release/FROZEN-INPUTS.sha256
+python3 scripts/check_ci_workflow.py
+check-ci-workflow: .github/workflows/ci.yml triggers on push, pull_request, workflow_dispatch; 11 named branches start a run on push; 16 required steps present, in order, none skippable or non-fatal.
+python3 scripts/check_ci_observations.py
+check-ci-observations: run 46551917799 on e2ad2bdb0324: recorded conclusion success; runner CPU AMD EPYC 9V74 80-Core Processor; artifact digests 84 of 84 match
+check-ci-observations: run 46579251759 on a6693f4818f8: recorded conclusion success; runner CPU AMD EPYC 9V45 96-Core Processor; artifact digests 85 of 85 match
+check-ci-observations: run 46611510692 on fdcdbc8366c0: recorded conclusion success; runner CPU Intel(R) Xeon(R) 6975P-C; artifact digests 87 of 87 match
+check-ci-observations: HELD run 46605091535 on 49975583f786: recorded conclusion success; runner CPU AMD EPYC 7763 64-Core Processor; artifact digests 88 of 88 match
+check-ci-observations: log excerpt of run 46609274616, job validate, on e750efb67683: recorded conclusion failure; 30 line(s), digest as recorded
+check-ci-observations: FEATURE_ABS_TOL = 0.0005; largest committed measurement 7.677e-05 (7 value(s), largest in docs/observations/ci-runs/46611510692/dinov2-reextraction.json); ratio 6.51, held to 5-10x; 3 machines on file differ by 1.47x
+check-ci-observations: PROBA_ABS_TOL = 0.0002; largest committed measurement 2.081e-05 (16 value(s), largest in docs/observations/ci-runs/46611510692/dinov2-reextraction.json#h6_a8_predictions.holdout); ratio 9.61, held to 5-10x; 3 machines on file differ by 1.75x
+check-ci-observations: REPLAY_ABS_TOL = 1e-09; largest committed measurement 2.887e-15 (24 value(s), largest in docs/observations/ci-runs/46551917799/dinov2-reextraction.json#h6_a8_predictions.holdout); ratio 3.46e+05, held above 10000x
+check-ci-observations: HELD, not admitted (run 46605091535; D164): with it the rule refuses. FEATURE_ABS_TOL: the 4 machines on file differ from each other by 6.78x, more than the 5x kept for the machines that are not: the rule itself is to be reopened in a dated entry
+check-ci-observations: the committed CI reports agree with docs/CI-RUNS.json, with their commits and with the tolerances set from them.
+check-ci-observations: NOT CLOSED: the reports of run(s) 46605091535 are held under docs/observations/ci-runs-held/ because the rule refuses them; `--admit-held` shows the refusal, docs/observations/ci-runs-held/held.json records it, and the dated entry it asks for is the owner's (D164).
+python3 scripts/ci_runs_status.py --check
+ci-runs-status: the record is of this line of history, and the handoff says so
+python3 scripts/evidence_archive.py --check
+check-evidence-archive: wave 10 independent verifier report (22a1a1b739bb) about e45674f648fa: 7 run(s) named, 7 with an observation in the archive
+check-evidence-archive: wave 10 integration report (3f67b4791246) about e45674f648fa: 7 run(s) named, 7 with an observation in the archive
+check-evidence-archive: wave 11 independent verifier report (6ee239e204c6) about 6ebe5cc6d771: 3 run(s) named, 3 with an observation in the archive
+check-evidence-archive: wave 11 integration report (b4992a612ba1) about 6ebe5cc6d771: 0 run(s) named, 0 with an observation in the archive
+check-evidence-archive: wave 12 independent verifier report (becd66c7becd) about 617f0d53954f: 5 run(s) named, 5 with an observation in the archive
+check-evidence-archive: wave 12 integration report (82848977f1ab) about 617f0d53954f: 4 run(s) named, 4 with an observation in the archive
+check-evidence-archive: wave 13 independent verifier report (32b1c0f880fa) about 0cff5563cca6: 5 run(s) named, 5 with an observation in the archive
+check-evidence-archive: wave 13 integration report (e2337d29279f) about 0cff5563cca6: 5 run(s) named, 5 with an observation in the archive
+check-evidence-archive: wave 4 independent verifier report (00afc84f00c8) about a6693f4818f8: 2 run(s) named, 2 with an observation in the archive
+check-evidence-archive: wave 5 independent verifier report (c906419f3ba1) about fdcdbc8366c0: 9 run(s) named, 9 with an observation in the archive
+check-evidence-archive: wave 5 integration report (b73bede91b49) about fdcdbc8366c0: 21 run(s) named, 21 with an observation in the archive
+check-evidence-archive: wave 6 independent verifier report (6dee0bc96fcd) about c96135c127d0: 6 run(s) named, 6 with an observation in the archive
+check-evidence-archive: wave 6 integration report (edd1b789545d) about c96135c127d0: 11 run(s) named, 11 with an observation in the archive
+check-evidence-archive: wave 7 independent verifier report (56ca49616bae) about 72dfe94372da: 5 run(s) named, 5 with an observation in the archive
+check-evidence-archive: wave 7 integration report (bca7aa0ed2f1) about 72dfe94372da: 6 run(s) named, 6 with an observation in the archive
+check-evidence-archive: wave 8 independent verifier report (a5ac974c0e1a) about 7a4da8d5ff00: 3 run(s) named, 3 with an observation in the archive
+check-evidence-archive: wave 8 integration report (7878119dec0a) about 7a4da8d5ff00: 2 run(s) named, 2 with an observation in the archive
+check-evidence-archive: wave 9 independent verifier report (5ef6fe094119) about d649a6cbc911: 4 run(s) named, 4 with an observation in the archive
+check-evidence-archive: wave 9 integration report (c259708a88f4) about d649a6cbc911: 5 run(s) named, 5 with an observation in the archive
+check-evidence-archive: the handoff says where the archive stands: predates an integration
+check-evidence-archive: the newest integration this tree is of is wave 14 (docs/CI-RUNS.json records its runs; docs/CI-RUNS.json was taken on it; the branch checked out); waves 5 to 13 are closed in the archive
+check-evidence-archive: wave 4 has no integration report in the archive
+check-evidence-archive: wave 4: record open: no integration report; runs on its commit: 46579251759 completed / success
+check-evidence-archive: wave 5: record closed; runs on its commit: 46611510692 completed / success
+check-evidence-archive: wave 6: record closed; runs on its commit: 46649749234 completed / failure
+check-evidence-archive: wave 7: record closed; runs on its commit: 46823591312 completed / success
+check-evidence-archive: wave 8: record closed; runs on its commit: 46870554235 completed / success, 46890228866 completed / success
+check-evidence-archive: wave 9: record closed; runs on its commit: 46941354201 completed / success
+check-evidence-archive: wave 10: record closed; runs on its commit: 47021550147 completed / success
+check-evidence-archive: wave 11: record closed; runs on its commit: 47043914618 completed / failure
+check-evidence-archive: wave 12: record closed; runs on its commit: 47138937184 completed / success
+check-evidence-archive: wave 13: record closed; runs on its commit: 47227615101 completed / failure
+check-evidence-archive: 6 report line(s) call a run unfinished; 5 observed run(s) on a report's commit are not named by it; 30 settlement(s)
+check-evidence-archive: 98 object(s): 19 report(s), 61 run observation(s), 18 cited file(s)
+check-evidence-archive: 1 cited file(s) are whole hosted logs with the digest GitHub served; 5 citation(s) declared not held
+check-evidence-archive: every object under docs/archive/objects/ is its digest, is about a commit of this history, and has its runs on record; every settlement quotes its objects.
+python3 scripts/check_release_hygiene.py
+release-hygiene: 748 tracked files, 64461602 bytes; release trees present: none.
+release-hygiene: nothing oversized, ignored-but-tracked, credential-named or image-bearing.
+python3 -m pytest
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-8.3.3, pluggy-1.6.0
+rootdir: /home/ubuntu/repos/w14-shared-work/vernier-verifier
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.15.0
+collected 3469 items
+
+tests/agreement/test_core.py ..................                          [  0%]
+tests/agreement/test_dependence.py ....                                  [  0%]
+tests/calibration/test_init.py ..................                        [  1%]
+tests/distil/test_cascade.py ..............                              [  1%]
+tests/distil/test_linear_probe.py ..........                             [  1%]
+tests/estimation/test_agreement_ci.py ........                           [  2%]
+tests/estimation/test_bootstrap.py .........                             [  2%]
+tests/estimation/test_disparity.py ......                                [  2%]
+tests/estimation/test_ppi.py ............                                [  2%]
+tests/test_boundary_adoption_package.py ..............                   [  3%]
+tests/test_boundary_survivor_prototypes.py ........                      [  3%]
+tests/test_build_corpus_manifest.py .....                                [  3%]
+tests/test_build_paper_source.py .................                       [  4%]
+tests/test_build_release.py ......................                       [  4%]
+tests/test_card.py ............                                          [  5%]
+tests/test_check_corpus_manifest.py .....                                [  5%]
+tests/test_check_eval_parquets.py .......                                [  5%]
+tests/test_check_judge_independence_wording.py ......................... [  6%]
+............................................                             [  7%]
+tests/test_check_label_rules.py .....                                    [  7%]
+tests/test_check_prose_figures.py ..........                             [  7%]
+tests/test_check_release_metadata.py .........................           [  8%]
+tests/test_check_reproduction.py ...........                             [  8%]
+tests/test_check_stale_prose.py ...........                              [  9%]
+tests/test_ci_coverage.py .............................................. [ 10%]
+........................................................................ [ 12%]
+......                                                                   [ 12%]
+tests/test_ci_held_owner_packet.py ..................................... [ 13%]
+.                                                                        [ 13%]
+tests/test_ci_indexing_lag.py ......................                     [ 14%]
+tests/test_ci_observations.py .......................................... [ 15%]
+.....                                                                    [ 15%]
+tests/test_ci_record_close.py .......................................... [ 17%]
+.................                                                        [ 17%]
+tests/test_ci_red_asked_again.py ....................................... [ 18%]
+...................                                                      [ 19%]
+tests/test_ci_red_completeness.py ..................................     [ 20%]
+tests/test_ci_red_history.py ..............................              [ 21%]
+tests/test_ci_red_w13_runs.py .......................................... [ 22%]
+.....                                                                    [ 22%]
+tests/test_ci_runs_status.py ................                            [ 22%]
+tests/test_close_chain.py .......................................        [ 24%]
+tests/test_close_chain_rehearsal.py ...                                  [ 24%]
+tests/test_close_runs.py ............................................... [ 25%]
+..................                                                       [ 26%]
+tests/test_cluster_posthoc.py ................                           [ 26%]
+tests/test_coverage_accounting.py ......................                 [ 27%]
+tests/test_d186_counts_against_the_survivors_record.py ..                [ 27%]
+tests/test_deff_interval_calibration_posthoc.py .......................  [ 27%]
+tests/test_deff_interval_freshness.py .................................. [ 28%]
+...                                                                      [ 28%]
+tests/test_deff_jackknife_coverage_posthoc.py .......................    [ 29%]
+tests/test_deterministic_drift_evidence.py ...........                   [ 29%]
+tests/test_dinov2_owner_decision.py ....................                 [ 30%]
+tests/test_dinov2_reextraction.py ..............................         [ 31%]
+tests/test_dinov2_tolerances.py ...........................              [ 32%]
+tests/test_distill_rung1.py .........                                    [ 32%]
+tests/test_draw_all_samples.py ...                                       [ 32%]
+tests/test_e2_replication.py ........                                    [ 32%]
+tests/test_e2_replication_checkpoint.py ........                         [ 32%]
+tests/test_e2_replication_resume.py ....                                 [ 33%]
+tests/test_e5_prompt_sweep.py ......                                     [ 33%]
+tests/test_e5_prompt_sweep_checkpoint.py ......                          [ 33%]
+tests/test_emit_card.py ......................                           [ 33%]
+tests/test_evidence_archive.py ......................................... [ 35%]
+......                                                                   [ 35%]
+tests/test_evidence_archive_completeness.py ................             [ 35%]
+tests/test_export_hf_dataset.py .......                                  [ 36%]
+tests/test_export_paper_tables.py ...................................... [ 37%]
+...................s....                                                 [ 37%]
+tests/test_export_space_data.py .................................        [ 38%]
+tests/test_export_space_thumbnails.py ..............                     [ 39%]
+tests/test_fuzz_registered_boundaries.py ............................... [ 40%]
+                                                                         [ 40%]
+tests/test_generate_rung1_labels.py ...                                  [ 40%]
+tests/test_h2_design_effect.py ..........                                [ 40%]
+tests/test_h6_all_labels_posthoc.py .................                    [ 40%]
+tests/test_h6_negative_diagnostics.py ..............                     [ 41%]
+tests/test_h6_posthoc_audit.py .................                         [ 41%]
+tests/test_hf_dry_run.py .....................s..                        [ 42%]
+tests/test_hf_operator.py ................................               [ 43%]
+tests/test_hf_plan_continuity.py ....................                    [ 43%]
+tests/test_hf_publish.py ................................s               [ 44%]
+tests/test_hf_rebuild_package.py ......s........                         [ 45%]
+tests/test_history_waiver_cleanup.py ...............                     [ 45%]
+tests/test_history_waiver_followup.py .........................          [ 46%]
+tests/test_history_waiver_owner.py .................                     [ 47%]
+tests/test_human_labels_cli.py ...............................           [ 47%]
+tests/test_inter_rater_v2.py ................................            [ 48%]
+tests/test_inter_rater_v2_blinding.py ........................           [ 49%]
+tests/test_judge_concurrency.py ....                                     [ 49%]
+tests/test_judge_error_dependence_posthoc.py ........................... [ 50%]
+...........                                                              [ 50%]
+tests/test_judge_gold_sets.py ...                                        [ 50%]
+tests/test_judge_responses_io.py ......                                  [ 50%]
+tests/test_judge_test_retest.py ...                                      [ 51%]
+tests/test_judges_base.py ..........................                     [ 51%]
+tests/test_judges_prompts.py ........................                    [ 52%]
+tests/test_judges_qwen3vl.py .....................                       [ 53%]
+tests/test_labels_store.py ........                                      [ 53%]
+tests/test_labels_tool.py ............                                   [ 53%]
+tests/test_margin_analysis.py .......                                    [ 53%]
+tests/test_models.py ............................................        [ 55%]
+tests/test_net_overcall_posthoc.py ...............                       [ 55%]
+tests/test_paper_eye_read_wording.py ..........                          [ 55%]
+tests/test_paper_limitations_disclosure.py ..............                [ 56%]
+tests/test_paper_rc_reconcile.py ........................                [ 56%]
+tests/test_paper_read_accounts.py ...................................... [ 58%]
+......................                                                   [ 58%]
+tests/test_paper_read_coverage.py ................                       [ 59%]
+tests/test_paper_read_debt.py ............                               [ 59%]
+tests/test_paper_release_candidate.py .................................. [ 60%]
+........                                                                 [ 60%]
+tests/test_paper_review_sensitivity_wording.py ......                    [ 60%]
+tests/test_posthoc_companion.py ..................................       [ 61%]
+tests/test_power_simulation.py .........                                 [ 62%]
+tests/test_ppi_coverage_posthoc.py .......................               [ 62%]
+tests/test_ppi_coverage_profile_posthoc.py .................             [ 63%]
+tests/test_ppi_coverage_surface_posthoc.py ....................          [ 63%]
+tests/test_ppi_surface_crossmachine.py ............                      [ 64%]
+tests/test_ppi_surface_independence.py .........................         [ 64%]
+tests/test_privacy_ci_gates.py ......................................... [ 66%]
+...............                                                          [ 66%]
+tests/test_privacy_close_attacks.py ..............................       [ 67%]
+tests/test_privacy_close_order.py ..........................             [ 68%]
+tests/test_privacy_close_order_red.py ..............                     [ 68%]
+tests/test_privacy_compare.py ........................................   [ 69%]
+tests/test_privacy_receipt.py .......................................... [ 70%]
+.....................                                                    [ 71%]
+tests/test_prose_gate_mutations.py ..................................... [ 72%]
+................................................                         [ 73%]
+tests/test_published_labels.py ........                                  [ 74%]
+tests/test_r2_adjudication.py ................                           [ 74%]
+tests/test_r2_audit.py ..............................................    [ 76%]
+tests/test_r2_conflicts.py .....................                         [ 76%]
+tests/test_r2_power.py .........                                         [ 76%]
+tests/test_r2_power_interval_rederive.py ............................... [ 77%]
+............................                                             [ 78%]
+tests/test_r2_power_rederive.py ....................                     [ 79%]
+tests/test_r2_preflight.py ..........................                    [ 79%]
+tests/test_r2_rehearsal.py ...............                               [ 80%]
+tests/test_r2_ternary_tolerance_third_route.py ....                      [ 80%]
+tests/test_rater_review_sensitivity_posthoc.py ................          [ 80%]
+tests/test_reconcile_worker_branch.py ................                   [ 81%]
+tests/test_registered_boundaries.py .................................... [ 82%]
+........................................................................ [ 84%]
+........................................................................ [ 86%]
+............................................                             [ 87%]
+tests/test_render_coverage_caveat.py ..................................  [ 88%]
+tests/test_review_labels_cli.py .........                                [ 89%]
+tests/test_rubric_pilot_check.py ......                                  [ 89%]
+tests/test_sampling_corpus_frames.py ............                        [ 89%]
+tests/test_sampling_draw.py ....................................         [ 90%]
+tests/test_sampling_membership.py ......                                 [ 90%]
+tests/test_sampling_revisions.py .......                                 [ 91%]
+tests/test_settlement_plan.py ....                                       [ 91%]
+tests/test_snapshot_claims.py .........................................  [ 92%]
+tests/test_snapshot_freshness.py ............................            [ 93%]
+tests/test_snapshot_rootcause.py .......................                 [ 93%]
+tests/test_uncertainty_sensitivity.py ......................             [ 94%]
+tests/test_v21_bugfixes.py ........................                      [ 95%]
+tests/test_v2_r2_cli.py ................................................ [ 96%]
+....                                                                     [ 96%]
+tests/test_waiver_equality_rule_analysis.py ............................ [ 97%]
+..........                                                               [ 97%]
+tests/test_waiver_rehearsal_baseline.py ....                             [ 97%]
+tests/test_waiver_rehearsal_chain.py .....................               [ 98%]
+tests/test_waiver_rule_baseline.py ............................          [ 99%]
+tests/test_waiver_rule_decision.py ..................                    [ 99%]
+tests/test_wave4_analysis.py .........                                   [100%]
+
+================= 3465 passed, 4 skipped in 2529.20s (0:42:09) =================
+python3 -m mypy src/vernier tests scripts cloud
+Success: no issues found in 310 source files
+python3 scripts/generate_fixtures.py
+wrote tests/fixtures/valid/FrameRef.json
+wrote tests/fixtures/valid/FrameRef__eval_arm_no_provenance.json
+wrote tests/fixtures/valid/JudgeResponse__ok.json
+wrote tests/fixtures/valid/JudgeResponse__refused.json
+wrote tests/fixtures/valid/JudgeResponse__unparseable.json
+wrote tests/fixtures/valid/JudgeResponse__timeout.json
+wrote tests/fixtures/valid/JudgeResponse__error.json
+wrote tests/fixtures/valid/HumanLabel.json
+wrote tests/fixtures/valid/AgreementResult.json
+wrote tests/fixtures/valid/PrevalenceEstimate__clustered.json
+wrote tests/fixtures/valid/PrevalenceEstimate__unclustered.json
+wrote tests/fixtures/valid/CalibrationReport.json
+wrote tests/fixtures/valid/ProbeResult.json
+wrote tests/fixtures/valid/MeasurementCard.json
+wrote tests/fixtures/malformed/FrameRef__missing_worker_id.json
+wrote tests/fixtures/malformed/FrameRef__partial_provenance_null.json
+wrote tests/fixtures/malformed/FrameRef__null_provenance_missing_reason.json
+wrote tests/fixtures/malformed/JudgeResponse__hands_visible_out_of_range.json
+wrote tests/fixtures/malformed/JudgeResponse__ok_with_null_hands_visible.json
+wrote tests/fixtures/malformed/JudgeResponse__ok_with_null_manipulation.json
+wrote tests/fixtures/malformed/JudgeResponse__refused_with_non_null_manipulation.json
+wrote tests/fixtures/malformed/JudgeResponse__unknown_status.json
+wrote tests/fixtures/malformed/HumanLabel__tag_outside_closed_list.json
+wrote tests/fixtures/malformed/HumanLabel__difficulty_outside_closed_list.json
+wrote tests/fixtures/malformed/PPIBlock__unclustered_missing_reason.json
+wrote tests/fixtures/malformed/PPIBlock__clustered_with_stray_reason.json
+wrote tests/fixtures/malformed/Confidence__none_kind_with_value.json
+wrote tests/fixtures/malformed/Confidence__verbalized_missing_value.json
+wrote tests/fixtures/malformed/Confidence__value_out_of_range.json
+wrote tests/fixtures/malformed/AgreementCI__cluster_bootstrap_missing_clusters.json
+wrote tests/fixtures/malformed/AgreementCI__cluster_bootstrap_missing_b.json
+wrote tests/fixtures/malformed/AgreementCI__iid_with_stray_clusters.json
+wrote tests/fixtures/malformed/AgreementCI__iid_with_stray_b.json
+wrote tests/fixtures/malformed/PPIBlock__clustered_missing_cluster_by.json
+python3 scripts/check_stale_prose.py
+check-stale-prose: no stale design language found
+python3 scripts/check_prose_figures.py
+check-prose-figures: 133 pins, 22 table cells, 182 paper macros and 75 anchored phrases agree with their sources; all 576 numbers typed into the paper are accounted for
+python3 scripts/render_coverage_caveat.py --check
+check-coverage-caveat: 4 documents carry the caveat as data/ppi_coverage_posthoc.json renders it
+python3 scripts/emit_posthoc_companion.py --check
+check-posthoc-companion: 2 post-hoc companions are what MEASUREMENT_CARD.json and data/ppi_coverage_posthoc.json render
+python3 scripts/coverage_accounting.py --check
+coverage-accounting: data/coverage_accounting.json and docs/COVERAGE-ACCOUNTING.md match the committed records.
+python3 scripts/check_release_metadata.py
+check-release-metadata: 8 checks over 6 release documents agree
+python3 scripts/paper_release_candidate.py --check-status
+paper release candidate record: current
+python3 scripts/paper_rc_reconcile.py --accounts 
+paper read accounts: candidate record 41e3b2f3cd45 current: 27 pages, a program has read 27, a person 0; page account of the paper in this tree: 27 pages, a program has read 27, a person 0
+python3 scripts/hf_publish.py --check
+hf-publish check: ok
+python3 scripts/check_deterministic_artifacts.py 
+deterministic-artifacts: fixtures: regenerates byte for byte
+deterministic-artifacts: v2-manifests: regenerates byte for byte
+deterministic-artifacts: agreement: regenerates byte for byte
+deterministic-artifacts: margin: regenerates byte for byte
+deterministic-artifacts: cluster-posthoc: regenerates byte for byte
+deterministic-artifacts: net-overcall: regenerates byte for byte
+deterministic-artifacts: rater-review-sensitivity: regenerates byte for byte
+deterministic-artifacts: judge-error-dependence: regenerates byte for byte
+deterministic-artifacts: deff-jackknife-coverage: regenerates byte for byte
+deterministic-artifacts: ppi-coverage: regenerates byte for byte
+deterministic-artifacts: ppi-coverage-profile: regenerates byte for byte
+deterministic-artifacts: ppi-coverage-surface: regenerates byte for byte
+deterministic-artifacts: coverage-caveat: regenerates byte for byte
+deterministic-artifacts: h6-diagnostics: regenerates byte for byte
+deterministic-artifacts: uncertainty: regenerates byte for byte
+deterministic-artifacts: h6-all-labels: regenerates byte for byte
+deterministic-artifacts: card: regenerates byte for byte
+deterministic-artifacts: posthoc-companion: regenerates byte for byte
+deterministic-artifacts: paper-tables: regenerates byte for byte
+deterministic-artifacts: space-stats: regenerates byte for byte
+deterministic-artifacts: registered-boundaries: regenerates byte for byte
+h6-predictions-replay: h6_a8_predictions.holdout: 150 frames, 0 class change(s), 150 confidence(s) bit-identical, max abs confidence diff 0.000e+00 (tolerance 1e-09)
+h6-predictions-replay: h6_a8_predictions.gold: 93 frames, 0 class change(s), 93 confidence(s) bit-identical, max abs confidence diff 0.000e+00 (tolerance 1e-09)
+h6-predictions-replay: h6_all_labels_predictions.gold: 153 frames, 0 class change(s), 153 confidence(s) bit-identical, max abs confidence diff 0.000e+00 (tolerance 1e-09)
+h6-predictions-replay: the committed predictions are the committed probe's on the committed features.
+deterministic-artifacts: h6-predictions-replay: agrees within its stated tolerances
+deterministic-artifacts: not run: ['h2-replay-S10k-U', 'h2-replay-S10k-S', 'dinov2-reextraction']
+deterministic-artifacts: 21 generator(s) reproduce the committed bytes; 1 numeric check(s) agree.
+python3 scripts/check_reproduction.py
+ok     fixtures: exit 0 as expected, 34 file(s) byte-identical
+ok     agreement: exit 0 as expected, 1 file(s) byte-identical
+ok     cluster-posthoc: exit 0 as expected, 1 file(s) byte-identical
+ok     margin: exit 0 as expected, 1 file(s) byte-identical
+ok     net-overcall: exit 0 as expected, 1 file(s) byte-identical
+ok     rater-review-sensitivity: exit 0 as expected, 1 file(s) byte-identical
+ok     judge-error-dependence: exit 0 as expected, 1 file(s) byte-identical
+ok     deff-jackknife-coverage: exit 0 as expected, 1 file(s) byte-identical
+ok     ppi-coverage: exit 0 as expected, 1 file(s) byte-identical
+ok     ppi-coverage-profile: exit 0 as expected, 1 file(s) byte-identical
+ok     ppi-coverage-surface: exit 0 as expected, 1 file(s) byte-identical
+ok     h6-diagnostics: exit 0 as expected, 2 file(s) byte-identical
+ok     uncertainty: exit 0 as expected, 2 file(s) byte-identical
+ok     h6-all-labels: exit 0 as expected, 2 file(s) byte-identical
+ok     h6-predictions-replay: exit 0 as expected, a check that writes nothing
+ok     card: exit 1 as expected, 1 file(s) byte-identical
+ok     posthoc-companion: exit 0 as expected, 4 file(s) byte-identical
+ok     paper-tables: exit 0 as expected, 23 file(s) byte-identical
+ok     space-stats: exit 0 as expected, 1 file(s) byte-identical
+ok     registered-boundaries: exit 0 as expected, 4 file(s) byte-identical
+check-reproduction: 20 offline step(s) regenerate the committed files byte for byte
+python3 scripts/r2_rehearsal.py --check
+ as_documented  inputs
+ as_documented  preflight
+ as_documented  no_viewer
+ as_documented  analysis_on_empty_store
+ as_documented  rater_id_model_or_path
+ as_documented  first_rater_id
+ open_conflict  first_rater_extension_meets_the_freeze
+                - did not hold: the file a first-rater extension label is appended to is not a sealed file
+ as_documented  session
+ as_documented  registered_manifest_changed
+ as_documented  rubric_changed
+ as_documented  pass_file_edited
+ as_documented  audit_log_edited
+ as_documented  audit_log_cut_mid_line
+ as_documented  audit_log_last_event_removed
+ as_documented  audit_log_last_label_event_removed
+ as_documented  audit_log_deleted
+ as_documented  log_rewritten_with_recomputed_hashes
+ as_documented  killed_between_label_and_log
+ as_documented  image_fetch_fails
+ as_documented  clock_goes_backwards
+ as_documented  rater_id_changes
+ as_documented  committed_mid_pass
+ as_documented  stray_json_in_the_store
+ as_documented  interrupt_and_resume_to_the_end
+ as_documented  finish_stage
+ as_documented  retest_gap
+ open_conflict  second_stage_same_rater
+                - did not hold: make check-frozen passes at the end of the second stage
+ open_conflict  consensus_pass_mechanics
+                - did not hold: make r2-audit RATER=adjudication exits 0
+ as_documented  analysis_before_the_second_rater_has_finished
+ as_documented  analysis_after_the_first_stage
+ as_documented  consensus_pass_on_the_manifest_the_analysis_wrote
+r2-rehearsal: 31 steps, 28 as documented, 3 open conflict(s), 0 differ -- no label written
+r2-rehearsal: the committed record is what this run writes
+python3 scripts/deff_interval_freshness.py --check
+check-deff-interval-freshness: 28 source files, 8 inputs and 15 parts of data/deff_interval_calibration_posthoc.json are those of the full run of 2026-12-04T02:33:00Z; nothing was simulated here.
+python3 scripts/check_registered_boundaries.py
+check-registered-boundaries: 9 locked files match docs/REGISTERED-RECORDS.sha256; 8 registered sections match docs/REGISTERED-SECTIONS.sha256; 14 post-hoc artifacts are labelled, their verdict copies equal the records, every boolean in a derived artifact is accounted for, no surface or prose file states a verdict against its record, 2 post-hoc companions are labelled, verdict-free and named by no registered surface, and no source on a registered verdict's path names a post-hoc artifact.
+rc=0 end=2026-12-04T14:05:23Z

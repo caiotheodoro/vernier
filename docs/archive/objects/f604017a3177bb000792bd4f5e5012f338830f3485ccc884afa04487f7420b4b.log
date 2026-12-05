@@ -1,0 +1,4 @@
+python3 scripts/privacy_receipt.py record-absence
+privacy-receipt: docs/private/ is absent here. NO content comparison ran. Canary search: 786 public files, 4381 reachable blobs, nothing found.
+privacy-receipt: wrote docs/PRIVACY-ABSENCE.json for commit 0c8ebaa4592d; commit it alone, on top of that commit. It is not a receipt.
+rc=0

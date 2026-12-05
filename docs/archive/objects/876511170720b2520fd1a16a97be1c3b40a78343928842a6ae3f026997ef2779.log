@@ -1,0 +1,10 @@
+python3 scripts/ci_red_history.py --update
+ci-red-history: 1 run(s) added, 176 kept
+rc=0
+python3 scripts/ci_red_history.py --observe
+ci-red-history: 279 run(s) read, 254 on this history; 15 red run(s) added, 176 already held, 0 unfinished
+ci-red-history: the observation of 2026-12-03T07:30:09Z read latest attempts only: 207 of the 207 run(s) it read on its history are listed now, 0 under a second or later attempt (every run it read on its history is listed now)
+ci-red-history: the observation of 2026-12-03T13:29:45Z read latest attempts only: 217 of the 217 run(s) it read on its history are listed now, 0 under a second or later attempt (every run it read on its history is listed now)
+ci-red-history: the observation of 2026-12-03T14:13:56Z read latest attempts only: 218 of the 218 run(s) it read on its history are listed now, 0 under a second or later attempt (every run it read on its history is listed now)
+ci-red-history: nothing was committed. Commit docs/CI-RED-HISTORY.json and docs/CI-RED-HISTORY.md alone, before the next push.
+rc=0
