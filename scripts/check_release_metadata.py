@@ -32,6 +32,10 @@ What it holds, and to what:
    vendor's listing) agrees with the committed snapshot; the documents that make each such
    claim still make it in a known wording; and every tracked document naming a snapshot is
    either held or exempted with a reason (`scripts/snapshot_claims.py`, D136).
+9. Where a DOI-resolution record carries the additive evidence introduced after the first
+   schema-2 observations, a record id is present only with terminal HTTP-200 Zenodo evidence;
+   a redirect target remains a candidate and an unresolved answer carries its uncertainty
+   (D223).
 
 What it does not hold: whether the hosts still serve what the snapshot observed. That needs
 the network (`make availability`); of the far side, a snapshot is a dated observation.
@@ -51,7 +55,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import snapshot_claims  # noqa: E402
 import snapshot_freshness  # noqa: E402
-from check_availability import render  # noqa: E402
+from check_availability import _zenodo_record_id, render  # noqa: E402
 
 _ROOT = Path(__file__).resolve().parent.parent
 
@@ -250,6 +254,83 @@ def check_snapshot_freshness(errors: list[str], root: Path) -> None:
     errors.extend(snapshot_claims.classification_errors(root))
 
 
+_DOI_DETAIL_KEYS = {
+    "record_id_evidence",
+    "candidate_record_id",
+    "candidate_record_ids",
+    "final_url",
+    "redirect_chain",
+    "attempts",
+    "n_attempts",
+    "network_error",
+    "redirect_error",
+    "redirect_limit_exceeded",
+    "unfetched_url",
+    "uncertainty",
+}
+
+
+def check_doi_resolution_uncertainty(errors: list[str], root: Path) -> None:
+    """Keep additive DOI-resolution evidence uncertainty-preserving (D223).
+
+    Schema-2 observations written before the hardening carry only a status and a record id;
+    they are dated observations and are not rewritten or reinterpreted here. Once any additive
+    field is present, the record must not promote a redirect candidate to a fetched fact: a
+    non-null `record_id` needs HTTP 200 at the same Zenodo `/records/<id>` URL it claims as
+    evidence, while an unresolved answer needs an explicit uncertainty and coherent attempt
+    and candidate lists.
+    """
+    snapshot = json.loads((root / "docs/AVAILABILITY.json").read_text())
+    resolution = snapshot.get("zenodo", {}).get("doi_resolution", {})
+    if not isinstance(resolution, dict):
+        errors.append("docs/AVAILABILITY.json zenodo.doi_resolution is not an object")
+        return
+    for doi, entry in resolution.items():
+        if not isinstance(entry, dict):
+            errors.append(f"DOI {doi}: resolution entry is not an object")
+            continue
+        if not any(key in entry for key in _DOI_DETAIL_KEYS):
+            continue  # a pre-hardening schema-2 observation: preserve it, do not reinterpret it
+        prefix = f"DOI {doi}"
+        record_id = entry.get("record_id")
+        if record_id is not None:
+            if entry.get("http_status") != 200:
+                errors.append(f"{prefix}: record_id {record_id} is asserted without terminal HTTP 200")
+            if entry.get("record_id_evidence") != "terminal_http_200_zenodo_record_url":
+                errors.append(f"{prefix}: record_id {record_id} does not name terminal-200 evidence")
+            if _zenodo_record_id(entry.get("final_url")) != record_id:
+                errors.append(f"{prefix}: record_id {record_id} is not the record id of the terminal URL")
+            if entry.get("uncertainty") is not None:
+                errors.append(f"{prefix}: a confirmed record_id cannot also carry uncertainty")
+        else:
+            uncertainty = entry.get("uncertainty")
+            if not isinstance(uncertainty, str) or not uncertainty.strip():
+                errors.append(f"{prefix}: no record_id and no explicit uncertainty")
+
+        candidates = entry.get("candidate_record_ids")
+        if not isinstance(candidates, list) or not all(isinstance(candidate, dict) for candidate in candidates):
+            errors.append(f"{prefix}: candidate_record_ids is not a list of objects")
+            candidates = []
+        for candidate in candidates:
+            candidate_id = candidate.get("record_id")
+            if candidate.get("source") not in {"redirect_location", "final_url"}:
+                errors.append(f"{prefix}: candidate {candidate_id} has unknown evidence source")
+            if not isinstance(candidate_id, str) or _zenodo_record_id(candidate.get("url")) != candidate_id:
+                errors.append(f"{prefix}: candidate {candidate_id} is not the Zenodo record id of its URL")
+        first_candidate = candidates[0].get("record_id") if candidates else None
+        if entry.get("candidate_record_id") != first_candidate:
+            errors.append(f"{prefix}: candidate_record_id is not the first candidate_record_ids entry")
+
+        attempts = entry.get("attempts")
+        n_attempts = entry.get("n_attempts")
+        if not isinstance(attempts, list) or not all(isinstance(attempt, dict) for attempt in attempts):
+            errors.append(f"{prefix}: attempts is not a list of objects")
+        elif not isinstance(n_attempts, int) or n_attempts != len(attempts) or n_attempts < 1:
+            errors.append(f"{prefix}: n_attempts does not count the recorded attempts")
+        if not isinstance(entry.get("redirect_chain"), list):
+            errors.append(f"{prefix}: redirect_chain is not a list")
+
+
 def make_targets(makefile: str) -> dict[str, bool]:
     """Target name -> whether its recipe does something (False for a `$(NOT_YET)` stub)."""
     return {m.group(1): "$(NOT_YET)" not in m.group(2) for m in _TARGET.finditer(makefile)}
@@ -281,6 +362,7 @@ CHECKS = (
     check_dois,
     check_checkout_against_tag,
     check_snapshot_freshness,
+    check_doi_resolution_uncertainty,
     check_reproduction_commands,
     check_paths,
 )
