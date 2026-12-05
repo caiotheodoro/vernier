@@ -552,7 +552,7 @@ DATED_BOOLEANS: dict[str, frozenset[str]] = {
         "contains_github_main", "contains_version_tag", "gated", "hub_dataset_card_is_repo_card",
         "hub_space_serves_retracted_manipulation_ece", "hub_space_stats_is_repo_stats", "identical",
         "main_contains_version_tag", "on_hub", "paper_source_is_version_tag_source", "prereg_v2_tag_on_github",
-        "private", "serves_retracted_manipulation_ece", "shallow_clone", "version_tag_has_uploaded_assets",
+        "private", "redirect_limit_exceeded", "serves_retracted_manipulation_ece", "shallow_clone", "version_tag_has_uploaded_assets",
         "version_tag_on_github"
     }),
     # which commit the recorded workflow runs are of
