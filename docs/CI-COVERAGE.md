@@ -191,7 +191,10 @@ statements into `docs/HANDOFF.md`:
 carry the statement the history supports. A record behind an integration passes when the
 handoff says it is behind: the first push of an integrated head cannot have its own run
 recorded yet. `make ci-runs-all` takes `ALSO="branch ..."` for further branches to list run by
-run.
+run. Every branch the committed record names is carried forward whether or not it is named, never
+fewer runs per branch than the record had, and a run committed evidence is filed under — a run
+held under `docs/observations/ci-runs-held/` among them — refuses the write rather than drop
+(D223); `ALSO` adds a branch the record does not already name.
 
 **Limits.** No gate reads a decision entry, so a false sentence in one is contradicted by the
 handoff of the same commit and not refused. An integration without a merge commit is not seen.
@@ -219,7 +222,8 @@ changes; when GitHub's head of the branch is not this commit; when that commit h
 run that has not finished (`WAIT=minutes` polls it), or a run that did not conclude `success`;
 when the full observation, judged in memory, does not list that run with every job `success`;
 and when the retake would no longer list a run that a directory under
-`docs/observations/ci-runs/` or `docs/observations/ci-logs/` is filed under. It names the
+`docs/observations/ci-runs/`, `docs/observations/ci-logs/` or `docs/observations/ci-runs-held/` is
+filed under. It names the
 branches the committed record names plus the current one and `ALSO`, with at least as many runs
 per branch as the committed record had. After writing it runs `check-ci-workflow`'s rendering
 check, `check-ci-observations` and `check-ci-runs-status` on the three files and restores them
