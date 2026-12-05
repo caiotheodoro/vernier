@@ -24,7 +24,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -217,7 +217,7 @@ def _next_candidate(scratch: Scratch, name: str) -> str:
 
 
 def _owed(scratch: Scratch) -> list[str]:
-    return close_runs.witness(scratch.root)["owed"]
+    return cast(list[str], close_runs.witness(scratch.root)["owed"])
 
 
 def _expect_refusal(scratch: Scratch, sha: str, run_id: int, scripted: dict[str, Any], want: str) -> None:

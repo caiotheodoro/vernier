@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 _REPO = Path(__file__).resolve().parent.parent
 MANIFEST = _REPO / "docs" / "archive" / "MANIFEST.json"
@@ -23,7 +23,7 @@ FINAL_RUN = 47331056123
 
 
 def _manifest() -> dict[str, Any]:
-    return json.loads(MANIFEST.read_text())
+    return cast(dict[str, Any], json.loads(MANIFEST.read_text()))
 
 
 def _entries(kind: str) -> list[dict[str, Any]]:
@@ -31,7 +31,7 @@ def _entries(kind: str) -> list[dict[str, Any]]:
 
 
 def _object(entry: dict[str, Any]) -> Path:
-    return _REPO / entry["object"]
+    return cast(Path, _REPO / entry["object"])
 
 
 def _reports() -> dict[str, dict[str, Any]]:
@@ -54,7 +54,7 @@ def _run_observation(run_id: int) -> dict[str, Any]:
     wanted = f"run {run_id}"
     found = [e for e in _entries("ci-run-observation") if e.get("title") == wanted]
     assert len(found) == 1, f"{wanted}: {len(found)} observations"
-    return json.loads(_object(found[0]).read_text())
+    return cast(dict[str, Any], json.loads(_object(found[0]).read_text()))
 
 
 def test_both_wave_14_reports_are_archived_against_the_same_closed_head() -> None:
