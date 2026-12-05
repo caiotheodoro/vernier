@@ -3,8 +3,8 @@
   "preflight": null,
   "runbook_rehearsal": {
     "generated_by": "scripts/history_waiver_owner.py rehearse-runbook",
-    "observed_at": "2026-12-04T09:22:06Z",
-    "head_commit": "ae298e0402c44ee7416a7252ac1b7d8e779166a3",
+    "observed_at": "2026-12-05T17:11:19Z",
+    "head_commit": "e4e5a673271410f6b347081efe87894731305062",
     "worktree_clean": true,
     "removal_inputs_sha256": "1aef12ca4d1aa63837d79b484832ffeb687f7a29507d994267cd86de76ec6c99",
     "runbook_sha256": "1239221336cbd0765c2e77ae780f0393db8c7baff4c3c8b6d39c9784825a1054",

@@ -10,7 +10,7 @@ Not recorded. `make waiver-owner-preflight` prints it; `python3 scripts/history_
 
 ## 2. The runbook's command lines, pasted as printed
 
-Run at 2026-12-04T09:22:06Z on commit `ae298e0402c44ee7416a7252ac1b7d8e779166a3` (work tree clean: yes), Python 3.11.18, git 2.56.0, by `scripts/history_waiver_owner.py rehearse-runbook`. The command lines were read out of the rendered runbook and run one by one through `bash` in a scratch clone whose only remote was a scratch bare repository of 169 refs; git was restricted to the `file` transport. Reaching the blob there before step 3: `hillclimb/w1/vernier-artifact-release`.
+Run at 2026-12-05T17:11:19Z on commit `e4e5a673271410f6b347081efe87894731305062` (work tree clean: yes), Python 3.11.18, git 2.56.0, by `scripts/history_waiver_owner.py rehearse-runbook`. The command lines were read out of the rendered runbook and run one by one through `bash` in a scratch clone whose only remote was a scratch bare repository of 169 refs; git was restricted to the `file` transport. Reaching the blob there before step 3: `hillclimb/w1/vernier-artifact-release`.
 
 | Step | Expected | Observed | OK |
 |---|---|---|---|
