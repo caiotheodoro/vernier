@@ -142,10 +142,10 @@ paper-read-accounts:  ## Offline (D217), a phase of the close order (docs/CLOSE-
 check-paper-read-accounts:  ## Offline, in validate (D217), writes nothing: the four checks of the page accounts as one (check-paper-rc-status, check-paper-read-coverage, check-paper-read-debt, check-paper-rc-reconcile), with one line that gives a program's reads and a person's as two counts, never added. A stale candidate record passes when every file calls it stale. In a clone without the candidate commit nothing is compared and it says so; CLOSE=1, asked of a closed head, refuses that.
 	python3 scripts/paper_rc_reconcile.py --accounts $(if $(CLOSE),--close)
 
-paper-person-read-owner-packet:  ## Offline (D223): write docs/PAPER-PERSON-READ-OWNER-PACKET.{json,md}, the owner's executable packet for the absent full-person paper read: page accounting, attestation schema, negative and rollback controls. Reads no page, writes no attestation, and simulates no person's read.
+paper-person-read-owner-packet:  ## Offline (D225): write docs/PAPER-PERSON-READ-OWNER-PACKET.{json,md}, the owner's executable packet for the absent full-person paper read: page accounting, attestation schema, negative and rollback controls. Reads no page, writes no attestation, and simulates no person's read.
 	python3 scripts/paper_person_read_owner_packet.py --write
 
-check-paper-person-read-owner-packet:  ## Offline (D223): the owner packet is what the committed records give, holds no boolean, and every malformed-attestation control is refused. Writes nothing and records no read. Not a prerequisite of validate: tests/test_paper_person_read_owner_packet.py holds it inside `make test`.
+check-paper-person-read-owner-packet:  ## Offline (D225): the owner packet is what the committed records give, holds no boolean, and every malformed-attestation control is refused. Writes nothing and records no read. Not a prerequisite of validate: tests/test_paper_person_read_owner_packet.py holds it inside `make test`.
 	python3 scripts/paper_person_read_owner_packet.py --check
 
 coverage-accounting: ## Offline: docs/COVERAGE-ACCOUNTING.md and data/coverage_accounting.json still equal a fresh run over the committed records.

@@ -6898,7 +6898,7 @@ Written on `hillclimb/w14/vernier-deff-interval-regeneration-boundary`, cut from
 
 **Reversal.** Revert this entry's commit: `check` is D211's again, the two tests go, the kept run stays as an observation. A record that held only because of this entry is then a record of another check and must be retaken; by the paragraph above it cannot hold until the owner decides otherwise. Reverting D211 (D221's reversal) reverts this with it.
 
-## D223 — The absent read of the paper by a person is an executable owner packet: page accounting, an attestation schema, negative and rollback controls; none is recorded or simulated (2026-12-05 UTC)
+## D225 — The absent read of the paper by a person is an executable owner packet: page accounting, an attestation schema, negative and rollback controls; none is recorded or simulated (2026-12-05 UTC)
 
 Written on `hillclimb/w15/vernier-human-paper-read-attestation-package`. No earlier entry is edited. This entry types no result. It answers the fourteenth-wave verifier's nonblocking N4: the tree measured and displayed that no person had read the paper, but the owner's way to make that read enter the repository remained prose split across `docs/PAPER-READ.md` and the ledger checks.
 

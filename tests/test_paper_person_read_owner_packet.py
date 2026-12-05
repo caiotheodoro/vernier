@@ -1,4 +1,4 @@
-"""The owner packet for the absent person read of the paper (D223).
+"""The owner packet for the absent person read of the paper (D225).
 
 The positive formatting fixture is marked as a schema fixture and asserts no read. It exists to
 test the executable shape checks; nothing here writes the ledger or simulates a human read.

@@ -665,7 +665,7 @@ unchanged: no person has read any page.
 ## A read by a person
 
 None is recorded. When an author reads the candidate, `docs/PAPER-PERSON-READ-OWNER-PACKET.md`
-(`make paper-person-read-owner-packet`, D223) is the executable packet: it names the PDF and
+(`make paper-person-read-owner-packet`, D225) is the executable packet: it names the PDF and
 each page's digest, states the attestation schema, and holds the rollback controls. In short:
 
 1. Read the PDF whose SHA-256 is `pdf.sha256` in `docs/PAPER-RC.json`, at reading size and as
