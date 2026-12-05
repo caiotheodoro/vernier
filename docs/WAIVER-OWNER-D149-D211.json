@@ -21,7 +21,7 @@
   "evidence": [
     {
       "file": "docs/HISTORY-WAIVER-FOLLOWUP.json",
-      "origin": "the committed record of the waiver rehearsal, read live from this checkout; the run row below carries its rehearsed commit",
+      "origin": "the committed record of the waiver rehearsal: observed at 2026-12-05T16:03:47Z on 9a4c826 and read live",
       "sha256": "115b268095b40c15fa2335fdc071740eeda68b416e4e6135d824d6023142a3ee"
     },
     {
@@ -56,7 +56,7 @@
     },
     {
       "file": "docs/observations/waiver-rehearsal/followup-record-history.json",
-      "origin": "written by scripts/waiver_rule_decision.py harvest from git history (D187's package); ends at the twelfth wave's records and does not hold the fourteenth close's, which is kept byte for byte in the observation above",
+      "origin": "written by scripts/waiver_rule_decision.py harvest from git history (D187's package); ends at the twelfth wave's records and does not hold the current committed rehearsal, which is read live",
       "sha256": "61d35edab64f8f5dbfbc21c378076ede70a1d5f5d89d397f44d4430f9a7b2ec0"
     },
     {

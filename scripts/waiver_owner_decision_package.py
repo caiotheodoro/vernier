@@ -57,6 +57,15 @@ W14_RUN = f"{DIR}/w14-integration-run-1-94ca359.json"
 W14_COMMITTED = f"{DIR}/w14-committed-record-b98baf3.json"
 W14_PROBE = f"{DIR}/w14-narrowed-probe-25ca148.json"
 EVIDENCE = (LIVE_RECORD, W14_COMMITTED, W14_RUN, W14_PROBE, wera.W12_RECORD, *wera.W13_RUNS, wrd.RECORD_HISTORY, wera.PROBES)
+
+
+def live_origin(rehearsal: dict[str, Any]) -> str:
+    """Provenance of the committed rehearsal record, computed from that record."""
+    commit = str(rehearsal.get("head_commit") or "unrecorded")
+    observed = rehearsal.get("observed_at") or "an unrecorded time"
+    return f"the committed record of the waiver rehearsal: observed at {observed} on {commit[:7]} and read live"
+
+
 ORIGINS = {
     LIVE_RECORD: "the committed record of the waiver rehearsal, read live from this checkout; the run row below carries its rehearsed commit",
     W14_COMMITTED: "byte for byte `git show ae298e0402c44ee7416a7252ac1b7d8e779166a3:docs/HISTORY-WAIVER-FOLLOWUP.json`: the fourteenth close's rehearsal record, kept because the committed record has since been retaken",
@@ -65,7 +74,7 @@ ORIGINS = {
     wera.W12_RECORD: wera.ORIGINS[wera.W12_RECORD],
     wera.W13_RUNS[0]: wera.ORIGINS[wera.W13_RUNS[0]],
     wera.W13_RUNS[1]: wera.ORIGINS[wera.W13_RUNS[1]],
-    wrd.RECORD_HISTORY: "written by scripts/waiver_rule_decision.py harvest from git history (D187's package); ends at the twelfth wave's records and does not hold the fourteenth close's, which is kept byte for byte in the observation above",
+    wrd.RECORD_HISTORY: "written by scripts/waiver_rule_decision.py harvest from git history (D187's package); ends at the twelfth wave's records and does not hold the current committed rehearsal, which is read live",
     wera.PROBES: wera.ORIGINS[wera.PROBES],
 }
 
@@ -428,7 +437,14 @@ def build(root: Path) -> dict[str, Any]:
             "name": "equality-with-baseline" if tuple(getattr(hwf, "CONDITIONAL_SNAPSHOT_TESTS", ())) == (FOURTH,) else "equality-four",
             "whose": "the owner's since D157; changed on the integration's authority in D211, openly reversible, not adjudicated",
         },
-        "evidence": [{"file": rel, "sha256": hashlib.sha256((root / rel).read_bytes()).hexdigest(), "origin": ORIGINS[rel]} for rel in EVIDENCE],
+        "evidence": [
+            {
+                "file": rel,
+                "sha256": hashlib.sha256((root / rel).read_bytes()).hexdigest(),
+                "origin": live_origin(_load(root, LIVE_RECORD)["removal_rehearsal"]) if rel == LIVE_RECORD else ORIGINS[rel],
+            }
+            for rel in EVIDENCE
+        ],
         "runs": rows,
         "counts": {
             "runs_on_file": len(rows),
