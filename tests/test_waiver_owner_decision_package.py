@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import shutil
 import sys
 from pathlib import Path
 from typing import Any
@@ -17,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 import history_waiver_followup as hwf  # noqa: E402
 import waiver_owner_decision_package as wodp  # noqa: E402
+import waiver_rule_decision as wrd  # noqa: E402
 
 _REPO = Path(__file__).resolve().parent.parent
 _SHALLOW = not (_REPO / ".git").exists()
@@ -48,6 +50,42 @@ def test_the_evidence_files_are_the_bytes_the_record_names(record: dict[str, Any
     assert [e["file"] for e in record["evidence"]] == list(wodp.EVIDENCE)
     for e in record["evidence"]:
         assert hashlib.sha256((_REPO / e["file"]).read_bytes()).hexdigest() == e["sha256"]
+
+
+def test_the_committed_records_provenance_is_computed_from_the_record_not_a_prior_rehearsal(record: dict[str, Any]) -> None:
+    """B2's package-side regression: a retaken rehearsal must not be described with the commit
+    or wave of the record it replaced. The provenance sentence is generated from the live record."""
+    rehearsal = json.loads((_REPO / wodp.LIVE_RECORD).read_text())["removal_rehearsal"]
+    evidence = next(e for e in record["evidence"] if e["file"] == wodp.LIVE_RECORD)
+    live = next(r for r in record["runs"] if r["source"] == wodp.LIVE_RECORD)
+    short = rehearsal["head_commit"][:7]
+    assert live["rehearsed_commit"] == rehearsal["head_commit"]
+    assert live["id"] == f"committed-record-{short}"
+    assert short in evidence["origin"] and rehearsal["observed_at"] in evidence["origin"]
+    assert "fourteenth close" not in evidence["origin"]
+    assert live["what"] == "the rehearsal whose record is the committed one today"
+    assert evidence["origin"] == wodp.live_origin(rehearsal)
+
+
+def test_a_retaken_rehearsal_regenerates_the_live_row_and_provenance_in_scratch(tmp_path: Path) -> None:
+    """No close-order or checkout state is trusted here: copy the package's evidence to a scratch
+    tree, change only the committed rehearsal's commit and observation time, rebuild, and the live
+    row and provenance must move. This is the regeneration the fifteenth close omitted."""
+    for rel in (*wodp.EVIDENCE, *wrd.EVIDENCE, "scripts/history_waiver_followup.py"):
+        (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(_REPO / rel, tmp_path / rel)
+    before = wodp.build(tmp_path)
+    followup = json.loads((tmp_path / wodp.LIVE_RECORD).read_text())
+    followup["removal_rehearsal"]["head_commit"] = "f" * 40
+    followup["removal_rehearsal"]["observed_at"] = "2026-12-06T00:00:00Z"
+    (tmp_path / wodp.LIVE_RECORD).write_text(json.dumps(followup, indent=1) + "\n")
+    after = wodp.build(tmp_path)
+    live_before = next(r for r in before["runs"] if r["source"] == wodp.LIVE_RECORD)
+    live_after = next(r for r in after["runs"] if r["source"] == wodp.LIVE_RECORD)
+    assert live_after["id"] == "committed-record-fffffff" != live_before["id"]
+    origin = next(e["origin"] for e in after["evidence"] if e["file"] == wodp.LIVE_RECORD)
+    assert "fffffff" in origin and "2026-12-06T00:00:00Z" in origin
+    assert live_before["rehearsed_commit"][:7] not in origin
 
 
 def test_every_statement_stands(record: dict[str, Any]) -> None:
@@ -87,8 +125,9 @@ def test_the_two_rules_differ_on_real_runs(record: dict[str, Any]) -> None:
     the package names them. The thirteenth integration's second run — refused in its wave — reads
     holds under D211 with a probe-inferred baseline, and the label says the inference is a probe's."""
     divergent = [r["id"] for r in record["runs"] if r["narrowed"] == "no" and r["the_two_rules"] == "differ"]
+    live = next(r for r in record["runs"] if r["source"] == wodp.LIVE_RECORD)
     assert "not-held-run-8169b5e" in divergent
-    assert "committed-record-b98baf3" in divergent
+    assert live["id"] in divergent
     w13 = next(r for r in record["runs"] if r["id"] == "not-held-run-8169b5e")
     assert w13["baseline"]["source"].startswith("inferred")
     assert w13["readings"]["d211-conditional-baseline"] == "holds"

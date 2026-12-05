@@ -31,7 +31,7 @@ Rule in this checkout: **equality-with-baseline** — the owner's since D157; ch
 | `not-held-run-34be031` | `34be031` | does not hold | no | nothing failed (probe-inferred) | does not hold | does not hold | agree |
 | `not-held-run-8169b5e` | `8169b5e` | does not hold | no | nothing failed (probe-inferred) | does not hold | holds | differ |
 | `not-held-run-94ca359` | `94ca359` | does not hold | no | nothing failed | does not hold | does not hold | agree |
-| `committed-record-b98baf3` | `b98baf3` | holds | no | nothing failed | does not hold | holds | differ |
+| `committed-record-9a4c826` | `9a4c826` | holds | no | nothing failed | does not hold | holds | differ |
 | `narrowed-probe-25ca148` | `25ca148` | holds | no | nothing failed | does not hold | holds | differ |
 
 - `committed-record-8cb3747`: a full rehearsal whose record was committed as docs/HISTORY-WAIVER-FOLLOWUP.json. Source: docs/observations/waiver-rehearsal/followup-record-history.json (record commit f5004ad).
@@ -47,7 +47,7 @@ Rule in this checkout: **equality-with-baseline** — the owner's since D157; ch
 - `not-held-run-34be031`: the thirteenth integration's first rehearsal; its record was not committed. Source: docs/observations/waiver-rehearsal/w13-integration-run-1-34be031.json. Not named and failed: check-ci-runs-status, tests/test_ci_runs_status.py, typecheck.
 - `not-held-run-8169b5e`: the thirteenth integration's second rehearsal; its record was not committed. Source: docs/observations/waiver-rehearsal/w13-integration-run-2-8169b5e.json.
 - `not-held-run-94ca359`: the fourteenth integration's first full rehearsal; its record was not committed (D222). Source: docs/observations/waiver-rehearsal/w14-integration-run-1-94ca359.json. Not named and failed: tests/test_history_waiver_followup.py.
-- `committed-record-b98baf3`: the fourteenth close's rehearsal; its record is the committed one today. Source: docs/HISTORY-WAIVER-FOLLOWUP.json.
+- `committed-record-9a4c826`: the rehearsal whose record is the committed one today. Source: docs/HISTORY-WAIVER-FOLLOWUP.json.
 - `narrowed-probe-25ca148`: a narrowed run: two gates and four test files only; not a rehearsal and never the record. Source: docs/observations/waiver-rehearsal/w14-narrowed-probe-25ca148.json.
 
 ## The checkout's own check, run on the records
@@ -86,7 +86,7 @@ Each computed; a statement that does not stand is printed as not standing.
 8. On the probed commits where none of the fourth file's tests fails before the removal (the thirteenth wave's rehearsals and head), none fails after it either: on such trees no rehearsal can end with the four files D149 names. On the twelfth close's commit the file failed in both states, which is the only shape in which D149 can still hold — for a failure that is not the removal's.  
    *Read from* docs/observations/waiver-rehearsal/fourth-file-probes.json, the same probes. *Stands:* yes. *Observed:* `{"head-0cff556": {"after": [], "before": []}, "w12-rehearsed-6124d48": {"after": ["tests/test_hf_dry_run.py::test_the_committed_plans_derived_half_is_what_this_checkout_derives"], "before": ["tests/test_hf_dry_run.py::test_the_committed_plans_derived_half_is_what_this_checkout_derives"]}, "w13-rehearsed-34be031": {"after": [], "before": []}, "w13-rehearsed-8169b5e": {"after": [], "before": []}}`
 9. On file there is at least one full run the two rules read differently, so the choice between them is not empty.  
-   *Read from* the readings of every full run on file. *Stands:* yes. *Observed:* `{"divergent": ["not-held-run-8169b5e", "committed-record-b98baf3"]}`
+   *Read from* the readings of every full run on file. *Stands:* yes. *Observed:* `{"divergent": ["not-held-run-8169b5e", "committed-record-9a4c826"]}`
 
 ## The options
 

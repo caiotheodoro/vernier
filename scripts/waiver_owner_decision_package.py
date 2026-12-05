@@ -56,14 +56,24 @@ LIVE_RECORD = "docs/HISTORY-WAIVER-FOLLOWUP.json"
 W14_RUN = f"{DIR}/w14-integration-run-1-94ca359.json"
 W14_PROBE = f"{DIR}/w14-narrowed-probe-25ca148.json"
 EVIDENCE = (LIVE_RECORD, W14_RUN, W14_PROBE, wera.W12_RECORD, *wera.W13_RUNS, wrd.RECORD_HISTORY, wera.PROBES)
+
+
+def live_origin(rehearsal: dict[str, Any]) -> str:
+    """Provenance of the committed rehearsal record, computed from that record. A hardcoded
+    commit or wave number here is exactly how a retaken rehearsal leaves the package telling
+    the old story beside the new hash."""
+    commit = str(rehearsal.get("head_commit") or "unrecorded")
+    observed = rehearsal.get("observed_at") or "an unrecorded time"
+    return f"the committed record of the waiver rehearsal: observed at {observed} on {commit[:7]} and read live"
+
+
 ORIGINS = {
-    LIVE_RECORD: "the committed record of the waiver rehearsal: the fourteenth close's, taken at b98baf3 under D211's rule, and it holds",
     W14_RUN: "byte for byte the record the fourteenth integration's first rehearsal wrote and did not commit (D222 keeps it)",
     W14_PROBE: "byte for byte the narrowed probe D211's branch ran on 25ca148: two gates and four files, not a rehearsal",
     wera.W12_RECORD: wera.ORIGINS[wera.W12_RECORD],
     wera.W13_RUNS[0]: wera.ORIGINS[wera.W13_RUNS[0]],
     wera.W13_RUNS[1]: wera.ORIGINS[wera.W13_RUNS[1]],
-    wrd.RECORD_HISTORY: "written by scripts/waiver_rule_decision.py harvest from git history (D187's package); ends at the twelfth wave's records and does not hold the fourteenth close's, which is read live",
+    wrd.RECORD_HISTORY: "written by scripts/waiver_rule_decision.py harvest from git history (D187's package); ends before the current committed record, which is read live",
     wera.PROBES: wera.ORIGINS[wera.PROBES],
 }
 
@@ -166,7 +176,7 @@ def runs(root: Path) -> list[dict[str, Any]]:
     parsed = _parse_full_run(live)
     out.append({
         "id": f"committed-record-{parsed['rehearsed_commit'][:7]}",
-        "what": "the fourteenth close's rehearsal; its record is the committed one today",
+        "what": "the rehearsal whose record is the committed one today",
         "source": LIVE_RECORD,
         "narrowed": False,
         **parsed,
@@ -424,7 +434,14 @@ def build(root: Path) -> dict[str, Any]:
             "name": "equality-with-baseline" if tuple(getattr(hwf, "CONDITIONAL_SNAPSHOT_TESTS", ())) == (FOURTH,) else "equality-four",
             "whose": "the owner's since D157; changed on the integration's authority in D211, openly reversible, not adjudicated",
         },
-        "evidence": [{"file": rel, "sha256": hashlib.sha256((root / rel).read_bytes()).hexdigest(), "origin": ORIGINS[rel]} for rel in EVIDENCE],
+        "evidence": [
+            {
+                "file": rel,
+                "sha256": hashlib.sha256((root / rel).read_bytes()).hexdigest(),
+                "origin": live_origin(_load(root, LIVE_RECORD)["removal_rehearsal"]) if rel == LIVE_RECORD else ORIGINS[rel],
+            }
+            for rel in EVIDENCE
+        ],
         "runs": rows,
         "counts": {
             "runs_on_file": len(rows),
