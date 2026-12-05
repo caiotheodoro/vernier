@@ -2475,6 +2475,8 @@
     "docs/UPSTREAM-FINDINGS.md",
     "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json",
     "docs/WAIVER-EQUALITY-RULE-ANALYSIS.md",
+    "docs/WAIVER-OWNER-D149-D211.json",
+    "docs/WAIVER-OWNER-D149-D211.md",
     "docs/WAIVER-REHEARSAL-CHAIN.md",
     "docs/WAIVER-RULE-DECISION.json",
     "docs/WAIVER-RULE-DECISION.md",
@@ -2745,6 +2747,7 @@
     "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json",
     "docs/REGISTERED-BOUNDARY-FUZZ.json",
     "docs/WAIVER-EQUALITY-RULE-ANALYSIS.json",
+    "docs/WAIVER-OWNER-D149-D211.json",
     "docs/WAIVER-RULE-DECISION.json",
     "space/public/data/frames.json",
     "space/public/data/stats.json"

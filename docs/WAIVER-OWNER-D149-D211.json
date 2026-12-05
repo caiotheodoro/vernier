@@ -1,0 +1,988 @@
+{
+  "counts": {
+    "full_rehearsals": 14,
+    "full_runs_holding_under_d149": 7,
+    "full_runs_holding_under_d211": 5,
+    "narrowed_probes": 1,
+    "runs_carrying_a_baseline": 3,
+    "runs_not_decidable_under_d211": 6,
+    "runs_on_file": 15,
+    "runs_where_the_two_rules_differ": 3,
+    "runs_with_a_probe_inferred_baseline": 6
+  },
+  "decided": "no",
+  "does_not_show": [
+    "which option is right: the rule is the owner's, and this page reads runs and code, nothing else",
+    "that a probe-inferred baseline is what the rehearsal of that commit would have observed: the probe ran later, in another scratch clone, on four files and no gate",
+    "that a rehearsal under a restored D149 can never hold again: only that it cannot on the trees probed, and that whether the fourth file fails is a property of the wave, not of the removal",
+    "anything about the floor-and-counterfactual rule of the ninth and tenth waves or the other candidates of docs/WAIVER-EQUALITY-RULE-ANALYSIS.md: they are not the question the owner is asked, and those pages carry them",
+    "that the narrowed probe is a rehearsal: it runs two gates and four files and cannot see a fifth file or another gate failing"
+  ],
+  "evidence": [
+    {
+      "file": "docs/HISTORY-WAIVER-FOLLOWUP.json",
+      "origin": "the committed record of the waiver rehearsal: the fourteenth close's, taken at b98baf3 under D211's rule, and it holds",
+      "sha256": "01f6de98e2d2411bdfc027c25fbdac7299ada675aec12feba047435a426ec0d0"
+    },
+    {
+      "file": "docs/observations/waiver-rehearsal/w14-integration-run-1-94ca359.json",
+      "origin": "byte for byte the record the fourteenth integration's first rehearsal wrote and did not commit (D222 keeps it)",
+      "sha256": "0d55f562811e412116fb757578a9131a49deee1d3eaf185397a73f43cad112a6"
+    },
+    {
+      "file": "docs/observations/waiver-rehearsal/w14-narrowed-probe-25ca148.json",
+      "origin": "byte for byte the narrowed probe D211's branch ran on 25ca148: two gates and four files, not a rehearsal",
+      "sha256": "23fc49e7be3094ea96f8aac68e11286406fbe85f1a0035ea26eefe1b7a25ac8c"
+    },
+    {
+      "file": "docs/observations/waiver-rehearsal/w12-committed-record-6124d48.json",
+      "origin": "byte for byte `git show 0f6c895:docs/HISTORY-WAIVER-FOLLOWUP.json`: the record the twelfth close committed, which is still the committed record",
+      "sha256": "24beb4f458613af0b46db4a723ccd1f93b7a61dc88f9d0cd009cba5de9dcee5d"
+    },
+    {
+      "file": "docs/observations/waiver-rehearsal/w13-integration-run-1-34be031.json",
+      "origin": "byte for byte the record the thirteenth integration's first rehearsal wrote and did not commit (its report's failed-rehearsal-1)",
+      "sha256": "1882ebdfe2cd4a6d99ad87156830fbfe8f8b53ee28c755f467ef781e14c0b961"
+    },
+    {
+      "file": "docs/observations/waiver-rehearsal/w13-integration-run-2-8169b5e.json",
+      "origin": "byte for byte the record the thirteenth integration's second rehearsal wrote and did not commit (its report's failed-rehearsal-2)",
+      "sha256": "70c32d1c07f4d5004a7aa40a0d0d1a20807a15c683e7ef7ef861e25ea56341ce"
+    },
+    {
+      "file": "docs/observations/waiver-rehearsal/followup-record-history.json",
+      "origin": "written by scripts/waiver_rule_decision.py harvest from git history (D187's package); ends at the twelfth wave's records and does not hold the fourteenth close's, which is read live",
+      "sha256": "61d35edab64f8f5dbfbc21c378076ede70a1d5f5d89d397f44d4430f9a7b2ec0"
+    },
+    {
+      "file": "docs/observations/waiver-rehearsal/fourth-file-probes.json",
+      "origin": "written by scripts/waiver_fourth_file_probe.py collect from this lane's probes",
+      "sha256": "784ac845f32478ebd7ff5196150f93b34bef897e93a3407ed7f42d9ebe6d2bdc"
+    }
+  ],
+  "implementation_check": {
+    "the committed record": {
+      "file": "docs/HISTORY-WAIVER-FOLLOWUP.json",
+      "rule_problems_before_the_removal": [],
+      "rule_problems_on_the_tree_the_removal_leaves": []
+    },
+    "the fourteenth integration's first run": {
+      "file": "docs/observations/waiver-rehearsal/w14-integration-run-1-94ca359.json",
+      "rule_problems_before_the_removal": [],
+      "rule_problems_on_the_tree_the_removal_leaves": []
+    },
+    "the thirteenth integration's second run": {
+      "file": "docs/observations/waiver-rehearsal/w13-integration-run-2-8169b5e.json",
+      "rule_problems_before_the_removal": [
+        "removal rehearsal: it was decided by D149's typed list and observed no baseline; the rule in this checkout is D211's. Run `make waiver-followup-rehearse`"
+      ],
+      "rule_problems_on_the_tree_the_removal_leaves": []
+    },
+    "the twelfth close's record": {
+      "file": "docs/observations/waiver-rehearsal/w12-committed-record-6124d48.json",
+      "rule_problems_before_the_removal": [
+        "removal rehearsal: it was decided by D149's typed list and observed no baseline; the rule in this checkout is D211's. Run `make waiver-followup-rehearse`"
+      ],
+      "rule_problems_on_the_tree_the_removal_leaves": []
+    }
+  },
+  "options": {
+    "affirm-d211": {
+      "exact_consequences": [
+        "the committed record stays accepted and the fourteenth close stands; nothing is retaken",
+        "D222's disclosed one-place loosening stands with it: on the tree the removal leaves, a record taken under D149's list is not refused for having no baseline, because it cannot be rehearsed again there",
+        "a failure of the conditional file that was already there before the removal is counted as expected and cannot be told from the removal's own work at file granularity: the rule reads files, not tests (the by-test variant of docs/WAIVER-EQUALITY-RULE-ANALYSIS.md is not adopted)",
+        "the baseline is observed by the rehearsal itself, in its own scratch clone, on the same machine: a baseline that did not end as a pytest run ends, or that left the clone changed, gives no expectation and the step does not hold",
+        "the thirteenth wave's first not-held run stays not held under it, as under D149: a gate and test files of the commit's own failed. The second reads differently: with a baseline inferred from the probe of its commit it reads holds, where D149 refused it \u2014 it was never committed, and the inference is a probe's, not what the rehearsal observed"
+      ],
+      "reversal_path": "the owner's later entry reversing the adoption; then the reversal of D211 below. Until one is written the checkout does not move.",
+      "what_it_accepts_that_d149_refuses": "a rehearsal of a wave that moves nothing the publish plan's derived half holds, where the fourth file passes before and after the removal \u2014 the fourteenth wave's case, and by the probes every wave on a tree like this one",
+      "what_it_is": "the owner writes a dated entry adopting the conditional-baseline rule D211 implemented: the three required files must fail, the fourth fails if and only if it failed on the commit itself, observed by the rehearsal's baseline step. No code changes: it is the rule the checkout already carries.",
+      "what_it_refuses_that_d149_accepts": [
+        "a rehearsal where the fourth file fails only after the removal without having failed before it (D149 could not tell this case either: its equality is blind to direction, but it never faces the case because it requires the failure)",
+        "a rehearsal where the fourth file failed before the removal and passes after it: the file stopped looking, and D211 alone of the two refuses it"
+      ]
+    },
+    "neither": {
+      "exact_consequences": [
+        "as affirm-d211 in the tree, with the authority question open",
+        "every later wave rehearses under a rule the owner has not spoken on"
+      ],
+      "reversal_path": "nothing to reverse: no entry was written and the tree is as the integration left it. The question stays open until the owner writes one of the two entries above.",
+      "what_it_is": "no entry is written: the rule the checkout carries stays D211's, adopted on the integration's authority and openly reversible, and the question stays on the owner's list. This is the state the fourteenth verifier's N1 describes."
+    },
+    "restore-d149": {
+      "exact_consequences": [
+        "the committed record \u2014 three files failing, no fourth \u2014 is refused by the restored equality: tests/test_history_waiver_followup.py and tests/test_history_waiver_owner.py fail again, the close of the fourteenth head unwinds, and the head is red as the thirteenth was",
+        "no new rehearsal can hold on a tree where the fourth file passes before the removal and after it, which the probes say is every probed commit of this tree since 3f5878d: the close stays blocked until a wave moves a file the publish plan's derived half holds \u2014 a property of the wave, not of the removal, which is the impossibility D212 states",
+        "D222's loosening goes with D222: nothing is loosened, and nothing can hold either",
+        "the kept runs under docs/observations/waiver-rehearsal/ stay; they are observations"
+      ],
+      "reversal_path": "reverting the reverts restores D211 exactly as it is; the entries stay, as the record that the choice was made and unmade.",
+      "what_it_costs": "the fourteenth close, redone from phase 4 once a rehearsal can hold; the twelfth close's record pattern, in which the fourth file's failure was a retake that was due and not the removal's, becomes the only shape of a holding rehearsal again",
+      "what_it_is": "the owner writes a dated entry reversing D211, then reverts D211's code commit and D222's commit. `SNAPSHOT_TESTS` is again compared for equality with the typed four; the baseline step, the narrowed probe and the scratch walk go."
+    }
+  },
+  "question": "which rule reads the waiver rehearsal: D149's typed equality of four, or D211's conditional baseline, the rule the checkout carries since the fourteenth integration changed it without the owner",
+  "readiness": {
+    "affirm-d211": {
+      "in_the_tree": {
+        "D222's variant for the tree the removal leaves is implemented": "yes",
+        "a narrowed probe exists that is never the record": "yes",
+        "check reads a committed record again by the rule and refuses one with no baseline": "yes",
+        "the baseline step is part of the rehearsal": "yes",
+        "the rule is implemented in scripts/history_waiver_followup.py": "yes"
+      },
+      "test_files": {
+        "tests/test_history_waiver_followup.py": "yes",
+        "tests/test_history_waiver_owner.py": "yes",
+        "tests/test_waiver_equality_rule_analysis.py": "yes",
+        "tests/test_waiver_rule_baseline.py": "yes",
+        "tests/test_waiver_rule_decision.py": "yes"
+      }
+    },
+    "restore-d149": {
+      "in_the_tree": {
+        "D211's code commit is in this clone's history and reverts in one step": "yes",
+        "D222's commit is in this clone's history and reverts in one step": "yes",
+        "the typed equality of four is implemented in this checkout": "no"
+      }
+    }
+  },
+  "runs": [
+    {
+      "baseline": {
+        "failed": null,
+        "source": null
+      },
+      "fourth_failed": "no",
+      "id": "committed-record-8cb3747",
+      "narrowed": "no",
+      "not_named_and_failed": [],
+      "pytest": [
+        "5 failed, 1484 passed, 8 skipped"
+      ],
+      "readings": {
+        "d149-equality": "does not hold",
+        "d211-conditional-baseline": "not decidable"
+      },
+      "rehearsed_commit": "8cb3747d5ea48075c8a8485393bd719c02620b5a",
+      "said_then": "holds",
+      "source": "docs/observations/waiver-rehearsal/followup-record-history.json (record commit f5004ad)",
+      "statements": {
+        "d149-equality": {
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+          "test_files_failed_equal_the_named": "no"
+        },
+        "d211-conditional-baseline": {
+          "files_equal_the_three_and_what_failed_before_the_removal": "not observed",
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes"
+        }
+      },
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "the_two_rules": "cannot be compared: one is not decidable",
+      "what": "a full rehearsal whose record was committed as docs/HISTORY-WAIVER-FOLLOWUP.json"
+    },
+    {
+      "baseline": {
+        "failed": null,
+        "source": null
+      },
+      "fourth_failed": "no",
+      "id": "committed-record-dce33dc",
+      "narrowed": "no",
+      "not_named_and_failed": [],
+      "pytest": [
+        "5 failed, 1652 passed, 9 skipped"
+      ],
+      "readings": {
+        "d149-equality": "does not hold",
+        "d211-conditional-baseline": "not decidable"
+      },
+      "rehearsed_commit": "dce33dcbd4d0862905486c23cb8a02a7f3536496",
+      "said_then": "holds",
+      "source": "docs/observations/waiver-rehearsal/followup-record-history.json (record commit 2983cad)",
+      "statements": {
+        "d149-equality": {
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+          "test_files_failed_equal_the_named": "no"
+        },
+        "d211-conditional-baseline": {
+          "files_equal_the_three_and_what_failed_before_the_removal": "not observed",
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes"
+        }
+      },
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "the_two_rules": "cannot be compared: one is not decidable",
+      "what": "a full rehearsal whose record was committed as docs/HISTORY-WAIVER-FOLLOWUP.json"
+    },
+    {
+      "baseline": {
+        "failed": [
+          "tests/test_hf_dry_run.py"
+        ],
+        "source": "inferred from d149-first-four-af09baa: a probe of the commit taken later, in another scratch clone, on the four files only"
+      },
+      "fourth_failed": "yes",
+      "id": "committed-record-af09baa",
+      "narrowed": "no",
+      "not_named_and_failed": [],
+      "pytest": [
+        "9 failed, 1811 passed, 11 skipped"
+      ],
+      "readings": {
+        "d149-equality": "holds",
+        "d211-conditional-baseline": "holds"
+      },
+      "rehearsed_commit": "af09baa4ce4344d408c0e4e19e9ed2c8c9e30e43",
+      "said_then": "holds",
+      "source": "docs/observations/waiver-rehearsal/followup-record-history.json (record commit 4c335ab)",
+      "statements": {
+        "d149-equality": {
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+          "test_files_failed_equal_the_named": "yes"
+        },
+        "d211-conditional-baseline": {
+          "files_equal_the_three_and_what_failed_before_the_removal": "yes",
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes"
+        }
+      },
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_dry_run.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "the_two_rules": "agree",
+      "what": "a full rehearsal whose record was committed as docs/HISTORY-WAIVER-FOLLOWUP.json"
+    },
+    {
+      "baseline": {
+        "failed": null,
+        "source": null
+      },
+      "fourth_failed": "yes",
+      "id": "committed-record-15c0b50",
+      "narrowed": "no",
+      "not_named_and_failed": [],
+      "pytest": [
+        "10 failed, 1889 passed, 12 skipped"
+      ],
+      "readings": {
+        "d149-equality": "holds",
+        "d211-conditional-baseline": "not decidable"
+      },
+      "rehearsed_commit": "15c0b505a6412796a721755991908a94f0105c53",
+      "said_then": "holds",
+      "source": "docs/observations/waiver-rehearsal/followup-record-history.json (record commit c4d9dd7)",
+      "statements": {
+        "d149-equality": {
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+          "test_files_failed_equal_the_named": "yes"
+        },
+        "d211-conditional-baseline": {
+          "files_equal_the_three_and_what_failed_before_the_removal": "not observed",
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes"
+        }
+      },
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_dry_run.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "the_two_rules": "cannot be compared: one is not decidable",
+      "what": "a full rehearsal whose record was committed as docs/HISTORY-WAIVER-FOLLOWUP.json"
+    },
+    {
+      "baseline": {
+        "failed": null,
+        "source": null
+      },
+      "fourth_failed": "yes",
+      "id": "committed-record-dbeb797",
+      "narrowed": "no",
+      "not_named_and_failed": [],
+      "pytest": [
+        "10 failed, 1954 passed, 12 skipped"
+      ],
+      "readings": {
+        "d149-equality": "holds",
+        "d211-conditional-baseline": "not decidable"
+      },
+      "rehearsed_commit": "dbeb7979babbca06f452d02d0136eefe4420d2e8",
+      "said_then": "holds",
+      "source": "docs/observations/waiver-rehearsal/followup-record-history.json (record commit 0894b31)",
+      "statements": {
+        "d149-equality": {
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+          "test_files_failed_equal_the_named": "yes"
+        },
+        "d211-conditional-baseline": {
+          "files_equal_the_three_and_what_failed_before_the_removal": "not observed",
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes"
+        }
+      },
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_dry_run.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "the_two_rules": "cannot be compared: one is not decidable",
+      "what": "a full rehearsal whose record was committed as docs/HISTORY-WAIVER-FOLLOWUP.json"
+    },
+    {
+      "baseline": {
+        "failed": null,
+        "source": null
+      },
+      "fourth_failed": "yes",
+      "id": "committed-record-722025f",
+      "narrowed": "no",
+      "not_named_and_failed": [],
+      "pytest": [
+        "10 failed, 2162 passed, 20 skipped"
+      ],
+      "readings": {
+        "d149-equality": "holds",
+        "d211-conditional-baseline": "not decidable"
+      },
+      "rehearsed_commit": "722025ff6075674486ee836afb02409329ea0d49",
+      "said_then": "holds",
+      "source": "docs/observations/waiver-rehearsal/followup-record-history.json (record commit f1f9109)",
+      "statements": {
+        "d149-equality": {
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+          "test_files_failed_equal_the_named": "yes"
+        },
+        "d211-conditional-baseline": {
+          "files_equal_the_three_and_what_failed_before_the_removal": "not observed",
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes"
+        }
+      },
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_dry_run.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "the_two_rules": "cannot be compared: one is not decidable",
+      "what": "a full rehearsal whose record was committed as docs/HISTORY-WAIVER-FOLLOWUP.json"
+    },
+    {
+      "baseline": {
+        "failed": null,
+        "source": null
+      },
+      "fourth_failed": "yes",
+      "id": "committed-record-995a911",
+      "narrowed": "no",
+      "not_named_and_failed": [],
+      "pytest": [
+        "9 failed, 2387 passed, 20 skipped"
+      ],
+      "readings": {
+        "d149-equality": "holds",
+        "d211-conditional-baseline": "not decidable"
+      },
+      "rehearsed_commit": "995a911bfddb1f041d52928a333712b4f3a9a5fe",
+      "said_then": "holds",
+      "source": "docs/observations/waiver-rehearsal/followup-record-history.json (record commit 2d2a3a2)",
+      "statements": {
+        "d149-equality": {
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+          "test_files_failed_equal_the_named": "yes"
+        },
+        "d211-conditional-baseline": {
+          "files_equal_the_three_and_what_failed_before_the_removal": "not observed",
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes"
+        }
+      },
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_dry_run.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "the_two_rules": "cannot be compared: one is not decidable",
+      "what": "a full rehearsal whose record was committed as docs/HISTORY-WAIVER-FOLLOWUP.json"
+    },
+    {
+      "baseline": {
+        "failed": [
+          "tests/test_hf_dry_run.py"
+        ],
+        "source": "inferred from w11-rehearsed-824d2fb: a probe of the commit taken later, in another scratch clone, on the four files only"
+      },
+      "fourth_failed": "yes",
+      "id": "committed-record-824d2fb",
+      "narrowed": "no",
+      "not_named_and_failed": [],
+      "pytest": [
+        "10 failed, 2533 passed, 20 skipped"
+      ],
+      "readings": {
+        "d149-equality": "holds",
+        "d211-conditional-baseline": "holds"
+      },
+      "rehearsed_commit": "824d2fb8bea916f04ed0e386d584e7cf9e5e2b1d",
+      "said_then": "holds",
+      "source": "docs/observations/waiver-rehearsal/followup-record-history.json (record commit a78e464)",
+      "statements": {
+        "d149-equality": {
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+          "test_files_failed_equal_the_named": "yes"
+        },
+        "d211-conditional-baseline": {
+          "files_equal_the_three_and_what_failed_before_the_removal": "yes",
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes"
+        }
+      },
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_dry_run.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "the_two_rules": "agree",
+      "what": "a full rehearsal whose record was committed as docs/HISTORY-WAIVER-FOLLOWUP.json"
+    },
+    {
+      "baseline": {
+        "failed": [
+          "tests/test_hf_dry_run.py"
+        ],
+        "source": "inferred from w10-full-run-2a376e0: a probe of the commit taken later, in another scratch clone, on the four files only"
+      },
+      "fourth_failed": "yes",
+      "id": "full-run-2a376e0",
+      "narrowed": "no",
+      "not_named_and_failed": [
+        "check-ci-runs-status",
+        "tests/test_ci_runs_status.py"
+      ],
+      "pytest": [
+        "10 failed, 2432 passed, 24 skipped"
+      ],
+      "readings": {
+        "d149-equality": "does not hold",
+        "d211-conditional-baseline": "does not hold"
+      },
+      "rehearsed_commit": "2a376e065786759519fe8eb6299ec72699e31af2",
+      "said_then": "does not hold",
+      "source": "docs/observations/waiver-rehearsal/d178-full-run.json (removal_rehearsal)",
+      "statements": {
+        "d149-equality": {
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "no",
+          "test_files_failed_equal_the_named": "no"
+        },
+        "d211-conditional-baseline": {
+          "files_equal_the_three_and_what_failed_before_the_removal": "no",
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "no"
+        }
+      },
+      "targets_failed": [
+        "check-ci-runs-status",
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_ci_runs_status.py",
+        "tests/test_hf_dry_run.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "the_two_rules": "agree",
+      "what": "the one full rehearsal under the floor-and-counterfactual rule that ran to its end"
+    },
+    {
+      "baseline": {
+        "failed": [
+          "tests/test_hf_dry_run.py"
+        ],
+        "source": "inferred from w12-rehearsed-6124d48: a probe of the commit taken later, in another scratch clone, on the four files only"
+      },
+      "fourth_failed": "yes",
+      "id": "committed-record-6124d48",
+      "narrowed": "no",
+      "not_named_and_failed": [],
+      "pytest": [
+        "5 failed, 2839 passed, 25 skipped"
+      ],
+      "readings": {
+        "d149-equality": "holds",
+        "d211-conditional-baseline": "holds"
+      },
+      "rehearsed_commit": "6124d48684ec826437fba99b8dc2823d6466e3b6",
+      "said_then": "holds",
+      "source": "docs/observations/waiver-rehearsal/w12-committed-record-6124d48.json",
+      "statements": {
+        "d149-equality": {
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+          "test_files_failed_equal_the_named": "yes"
+        },
+        "d211-conditional-baseline": {
+          "files_equal_the_three_and_what_failed_before_the_removal": "yes",
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes"
+        }
+      },
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_dry_run.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "the_two_rules": "agree",
+      "what": "the twelfth close's rehearsal; its record is the committed one"
+    },
+    {
+      "baseline": {
+        "failed": [],
+        "source": "inferred from w13-rehearsed-34be031: a probe of the commit taken later, in another scratch clone, on the four files only"
+      },
+      "fourth_failed": "no",
+      "id": "not-held-run-34be031",
+      "narrowed": "no",
+      "not_named_and_failed": [
+        "check-ci-runs-status",
+        "tests/test_ci_runs_status.py",
+        "typecheck"
+      ],
+      "pytest": [
+        "5 failed, 3092 passed, 25 skipped"
+      ],
+      "readings": {
+        "d149-equality": "does not hold",
+        "d211-conditional-baseline": "does not hold"
+      },
+      "rehearsed_commit": "34be0317b52a725a6fb6bccb084e731af8bd72d7",
+      "said_then": "does not hold",
+      "source": "docs/observations/waiver-rehearsal/w13-integration-run-1-34be031.json",
+      "statements": {
+        "d149-equality": {
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "no",
+          "test_files_failed_equal_the_named": "no"
+        },
+        "d211-conditional-baseline": {
+          "files_equal_the_three_and_what_failed_before_the_removal": "no",
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "no"
+        }
+      },
+      "targets_failed": [
+        "check-ci-runs-status",
+        "check-hf-publish",
+        "check-release-metadata",
+        "test",
+        "typecheck"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_ci_runs_status.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "the_two_rules": "agree",
+      "what": "the thirteenth integration's first rehearsal; its record was not committed"
+    },
+    {
+      "baseline": {
+        "failed": [],
+        "source": "inferred from w13-rehearsed-8169b5e: a probe of the commit taken later, in another scratch clone, on the four files only"
+      },
+      "fourth_failed": "no",
+      "id": "not-held-run-8169b5e",
+      "narrowed": "no",
+      "not_named_and_failed": [],
+      "pytest": [
+        "4 failed, 3093 passed, 25 skipped"
+      ],
+      "readings": {
+        "d149-equality": "does not hold",
+        "d211-conditional-baseline": "holds"
+      },
+      "rehearsed_commit": "8169b5ef04c10fae977a6391ede8f608c18e6c35",
+      "said_then": "does not hold",
+      "source": "docs/observations/waiver-rehearsal/w13-integration-run-2-8169b5e.json",
+      "statements": {
+        "d149-equality": {
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+          "test_files_failed_equal_the_named": "no"
+        },
+        "d211-conditional-baseline": {
+          "files_equal_the_three_and_what_failed_before_the_removal": "yes",
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes"
+        }
+      },
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "the_two_rules": "differ",
+      "what": "the thirteenth integration's second rehearsal; its record was not committed"
+    },
+    {
+      "baseline": {
+        "failed": [],
+        "source": "carried by the run's own baseline step"
+      },
+      "fourth_failed": "no",
+      "id": "not-held-run-94ca359",
+      "narrowed": "no",
+      "not_named_and_failed": [
+        "tests/test_history_waiver_followup.py"
+      ],
+      "pytest": [
+        "5 failed, 3437 passed, 25 skipped"
+      ],
+      "readings": {
+        "d149-equality": "does not hold",
+        "d211-conditional-baseline": "does not hold"
+      },
+      "rehearsed_commit": "94ca35905921092411dd0b483f9725f111a4dc76",
+      "said_then": "does not hold",
+      "source": "docs/observations/waiver-rehearsal/w14-integration-run-1-94ca359.json",
+      "statements": {
+        "d149-equality": {
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+          "test_files_failed_equal_the_named": "no"
+        },
+        "d211-conditional-baseline": {
+          "files_equal_the_three_and_what_failed_before_the_removal": "no",
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes"
+        }
+      },
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_publish.py",
+        "tests/test_history_waiver_followup.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "the_two_rules": "agree",
+      "what": "the fourteenth integration's first full rehearsal; its record was not committed (D222)"
+    },
+    {
+      "baseline": {
+        "failed": [],
+        "source": "carried by the run's own baseline step"
+      },
+      "fourth_failed": "no",
+      "id": "committed-record-b98baf3",
+      "narrowed": "no",
+      "not_named_and_failed": [],
+      "pytest": [
+        "4 failed, 3440 passed, 25 skipped"
+      ],
+      "readings": {
+        "d149-equality": "does not hold",
+        "d211-conditional-baseline": "holds"
+      },
+      "rehearsed_commit": "b98baf303bcdac822105ebddc544c83eb0164eb0",
+      "said_then": "holds",
+      "source": "docs/HISTORY-WAIVER-FOLLOWUP.json",
+      "statements": {
+        "d149-equality": {
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+          "test_files_failed_equal_the_named": "no"
+        },
+        "d211-conditional-baseline": {
+          "files_equal_the_three_and_what_failed_before_the_removal": "yes",
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes"
+        }
+      },
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "the_two_rules": "differ",
+      "what": "the fourteenth close's rehearsal; its record is the committed one today"
+    },
+    {
+      "baseline": {
+        "failed": [],
+        "source": "carried by the run's own baseline step"
+      },
+      "fourth_failed": "no",
+      "id": "narrowed-probe-25ca148",
+      "narrowed": "yes",
+      "not_named_and_failed": [],
+      "pytest": [
+        "4 failed, 104 passed, 2 skipped"
+      ],
+      "readings": {
+        "d149-equality": "does not hold",
+        "d211-conditional-baseline": "holds"
+      },
+      "rehearsed_commit": "25ca148972b3a3959683ffc413c368b86b555b73",
+      "said_then": "holds",
+      "source": "docs/observations/waiver-rehearsal/w14-narrowed-probe-25ca148.json",
+      "statements": {
+        "d149-equality": {
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+          "test_files_failed_equal_the_named": "no"
+        },
+        "d211-conditional-baseline": {
+          "files_equal_the_three_and_what_failed_before_the_removal": "yes",
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes"
+        }
+      },
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py"
+      ],
+      "the_two_rules": "differ",
+      "what": "a narrowed run: two gates and four test files only; not a rehearsal and never the record"
+    }
+  ],
+  "schema": "vernier.waiver_owner_decision_package/1",
+  "statements": [
+    {
+      "observed": {
+        "files": [
+          "tests/test_check_release_metadata.py",
+          "tests/test_hf_publish.py",
+          "tests/test_snapshot_freshness.py"
+        ],
+        "reading": "does not hold"
+      },
+      "read_from": "docs/HISTORY-WAIVER-FOLLOWUP.json, read by wrd.equality_reading",
+      "stands": "yes",
+      "statement": "Under D149's typed equality of four the committed record does not hold: three files failed on the tree the removal left, not four."
+    },
+    {
+      "observed": {
+        "baseline": {
+          "failed": [],
+          "source": "carried by the run's own baseline step"
+        },
+        "files": [
+          "tests/test_check_release_metadata.py",
+          "tests/test_hf_publish.py",
+          "tests/test_snapshot_freshness.py"
+        ],
+        "reading": "holds"
+      },
+      "read_from": "docs/HISTORY-WAIVER-FOLLOWUP.json, read by the rule with the record's own baseline step",
+      "stands": "yes",
+      "statement": "Under D211's conditional-baseline rule the committed record holds, from its own carried baseline: nothing of the conditional file failed before the removal, and it did not fail after it."
+    },
+    {
+      "observed": {
+        "problems": []
+      },
+      "read_from": "scripts/history_waiver_followup.py rule_problems, run on the committed record",
+      "stands": "yes",
+      "statement": "The checkout's own `check` accepts the committed record on this tree: `rule_problems` returns nothing for it."
+    },
+    {
+      "observed": {
+        "D211's code commit is in this clone's history and reverts in one step": "yes",
+        "D222's commit is in this clone's history and reverts in one step": "yes",
+        "the typed equality of four is implemented in this checkout": "no"
+      },
+      "read_from": "git cat-file of the two commits; the source of scripts/history_waiver_followup.py",
+      "stands": "yes",
+      "statement": "Restoring D149 is two reverts of commits this clone holds (D211's code commit and D222's), and the typed equality is not in the tree today."
+    },
+    {
+      "observed": {
+        "reading": "does not hold"
+      },
+      "read_from": "the first statement's reading; D149's comparison is equality with the four",
+      "stands": "yes",
+      "statement": "If D149 is restored, the committed record is refused by the restored check \u2014 the close of the fourteenth head unwinds, the waiver test files fail again, and no rehearsal can hold until one ends with the fourth file failing."
+    },
+    {
+      "observed": {
+        "d149": "does not hold",
+        "d211": "does not hold",
+        "files": [
+          "tests/test_check_release_metadata.py",
+          "tests/test_hf_publish.py",
+          "tests/test_history_waiver_followup.py",
+          "tests/test_snapshot_freshness.py"
+        ]
+      },
+      "read_from": "docs/observations/waiver-rehearsal/w14-integration-run-1-94ca359.json, read under both rules",
+      "stands": "yes",
+      "statement": "The fourteenth integration's first full rehearsal does not hold under either rule, for a failure that is neither rule's: tests/test_history_waiver_followup.py failed on the tree the removal left, because the record the rehearsal started from was the twelfth close's."
+    },
+    {
+      "observed": {
+        "head-0cff556": {
+          "after": [],
+          "before": []
+        },
+        "w12-rehearsed-6124d48": {
+          "after": [
+            "tests/test_hf_dry_run.py::test_the_committed_plans_derived_half_is_what_this_checkout_derives"
+          ],
+          "before": [
+            "tests/test_hf_dry_run.py::test_the_committed_plans_derived_half_is_what_this_checkout_derives"
+          ]
+        },
+        "w13-rehearsed-34be031": {
+          "after": [],
+          "before": []
+        },
+        "w13-rehearsed-8169b5e": {
+          "after": [],
+          "before": []
+        }
+      },
+      "read_from": "docs/observations/waiver-rehearsal/fourth-file-probes.json, the chain of docs/WAIVER-EQUALITY-RULE-ANALYSIS.md",
+      "stands": "yes",
+      "statement": "On every probed commit that carries the fourth file as it is since 3f5878d, the removal adds no failing test to the fourth file: the tests of it that fail before the removal are the tests that fail after it."
+    },
+    {
+      "observed": {
+        "head-0cff556": {
+          "after": [],
+          "before": []
+        },
+        "w12-rehearsed-6124d48": {
+          "after": [
+            "tests/test_hf_dry_run.py::test_the_committed_plans_derived_half_is_what_this_checkout_derives"
+          ],
+          "before": [
+            "tests/test_hf_dry_run.py::test_the_committed_plans_derived_half_is_what_this_checkout_derives"
+          ]
+        },
+        "w13-rehearsed-34be031": {
+          "after": [],
+          "before": []
+        },
+        "w13-rehearsed-8169b5e": {
+          "after": [],
+          "before": []
+        }
+      },
+      "read_from": "docs/observations/waiver-rehearsal/fourth-file-probes.json, the same probes",
+      "stands": "yes",
+      "statement": "On the probed commits where none of the fourth file's tests fails before the removal (the thirteenth wave's rehearsals and head), none fails after it either: on such trees no rehearsal can end with the four files D149 names. On the twelfth close's commit the file failed in both states, which is the only shape in which D149 can still hold \u2014 for a failure that is not the removal's."
+    },
+    {
+      "observed": {
+        "divergent": [
+          "not-held-run-8169b5e",
+          "committed-record-b98baf3"
+        ]
+      },
+      "read_from": "the readings of every full run on file",
+      "stands": "yes",
+      "statement": "On file there is at least one full run the two rules read differently, so the choice between them is not empty."
+    }
+  ],
+  "the_rule_in_this_checkout": {
+    "name": "equality-with-baseline",
+    "whose": "the owner's since D157; changed on the integration's authority in D211, openly reversible, not adjudicated"
+  }
+}
