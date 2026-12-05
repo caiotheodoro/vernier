@@ -1,12 +1,12 @@
 {
  "checkout": {
-  "commit": "d08ef127f6ecbd8dac547f813c884d0a8b9a52e9",
-  "commits_ahead_of_github_main": 777,
-  "commits_ahead_of_version_tag": 765,
+  "commit": "490041b0b7aa9f78979384e882a399b1b24145dc",
+  "commits_ahead_of_github_main": 840,
+  "commits_ahead_of_version_tag": 828,
   "contains_github_main": true,
   "contains_version_tag": true,
   "github_branches_containing_commit": [
-   "hillclimb/w14-integrated-vernier"
+   "hillclimb/w15-integrated-vernier"
   ],
   "metadata_files_changed_since_version_tag": [
    ".zenodo.json",
@@ -28,10 +28,10 @@
   "shallow_clone": false,
   "version_tag": "paper-v2.1"
  },
- "compared_against_commit": "d08ef127f6ecbd8dac547f813c884d0a8b9a52e9",
+ "compared_against_commit": "490041b0b7aa9f78979384e882a399b1b24145dc",
  "github": {
   "main": "2ae67d2995b4426e926432b6be148c3af548ac81",
-  "n_branches": 156,
+  "n_branches": 167,
   "releases": {
    "assets": {
     "paper-v1.0": {
@@ -219,7 +219,7 @@
      "identical": false,
      "on_hub": true,
      "repo_path": "space/public/data/stats.json",
-     "repo_sha256": "782605dfec038648c05b251f1b3a865e94b802d1857829aa8b448b04b5ea96ff"
+     "repo_sha256": "8d709d82843b1355faaea1584a84c56492960dab0404b8939c1dac9f41502d91"
     }
    },
    "gated": false,
@@ -239,10 +239,10 @@
   "https://github.com/caiotheodoro/vernier": 200,
   "https://huggingface.co/collections/caiotheodoro/vernier-same-judge-same-6pp-on-2-hands-both-releases-6a9b1bc9fac182a7a2d9c997": 200
  },
- "observed_at": "2026-12-04T10:18:28Z",
+ "observed_at": "2026-12-05T17:40:22Z",
  "release": {
-  "checkout_commits_ahead_of_github_main": 777,
-  "checkout_commits_ahead_of_version_tag": 765,
+  "checkout_commits_ahead_of_github_main": 840,
+  "checkout_commits_ahead_of_version_tag": 828,
   "checkout_is_version_tag": false,
   "checkout_on_a_github_branch": true,
   "citation_doi": "10.5281/zenodo.24481860",
@@ -311,17 +311,240 @@
   "concept_doi": "10.5281/zenodo.24453956",
   "doi_resolution": {
    "10.5281/zenodo.24453956": {
+    "attempts": [
+     {
+      "attempt": 1,
+      "chain": [
+       {
+        "http_status": 302,
+        "location": "https://zenodo.org/doi/10.5281/zenodo.24453956",
+        "url": "https://doi.org/10.5281/zenodo.24453956"
+       },
+       {
+        "http_status": 302,
+        "location": "https://zenodo.org/records/24481860",
+        "url": "https://zenodo.org/doi/10.5281/zenodo.24453956"
+       },
+       {
+        "http_status": 200,
+        "location": null,
+        "url": "https://zenodo.org/records/24481860"
+       }
+      ],
+      "final_url": "https://zenodo.org/records/24481860",
+      "http_status": 200,
+      "network_error": null,
+      "redirect_count": 2,
+      "redirect_error": null,
+      "redirect_limit_exceeded": false,
+      "unfetched_url": null
+     }
+    ],
+    "candidate_record_id": "24481860",
+    "candidate_record_ids": [
+     {
+      "record_id": "24481860",
+      "source": "redirect_location",
+      "url": "https://zenodo.org/records/24481860"
+     },
+     {
+      "record_id": "24481860",
+      "source": "final_url",
+      "url": "https://zenodo.org/records/24481860"
+     }
+    ],
+    "final_url": "https://zenodo.org/records/24481860",
     "http_status": 200,
-    "record_id": "24481860"
+    "n_attempts": 1,
+    "network_error": null,
+    "record_id": "24481860",
+    "record_id_evidence": "terminal_http_200_zenodo_record_url",
+    "redirect_chain": [
+     {
+      "http_status": 302,
+      "location": "https://zenodo.org/doi/10.5281/zenodo.24453956",
+      "url": "https://doi.org/10.5281/zenodo.24453956"
+     },
+     {
+      "http_status": 302,
+      "location": "https://zenodo.org/records/24481860",
+      "url": "https://zenodo.org/doi/10.5281/zenodo.24453956"
+     },
+     {
+      "http_status": 200,
+      "location": null,
+      "url": "https://zenodo.org/records/24481860"
+     }
+    ],
+    "redirect_error": null,
+    "redirect_limit_exceeded": false,
+    "uncertainty": null,
+    "unfetched_url": null
    },
    "10.5281/zenodo.24453957": {
+    "attempts": [
+     {
+      "attempt": 1,
+      "chain": [
+       {
+        "http_status": 302,
+        "location": "https://zenodo.org/doi/10.5281/zenodo.24453957",
+        "url": "https://doi.org/10.5281/zenodo.24453957"
+       },
+       {
+        "http_status": 302,
+        "location": "https://zenodo.org/records/24453957",
+        "url": "https://zenodo.org/doi/10.5281/zenodo.24453957"
+       },
+       {
+        "http_status": 200,
+        "location": null,
+        "url": "https://zenodo.org/records/24453957"
+       }
+      ],
+      "final_url": "https://zenodo.org/records/24453957",
+      "http_status": 200,
+      "network_error": null,
+      "redirect_count": 2,
+      "redirect_error": null,
+      "redirect_limit_exceeded": false,
+      "unfetched_url": null
+     }
+    ],
+    "candidate_record_id": "24453957",
+    "candidate_record_ids": [
+     {
+      "record_id": "24453957",
+      "source": "redirect_location",
+      "url": "https://zenodo.org/records/24453957"
+     },
+     {
+      "record_id": "24453957",
+      "source": "final_url",
+      "url": "https://zenodo.org/records/24453957"
+     }
+    ],
+    "final_url": "https://zenodo.org/records/24453957",
     "http_status": 200,
-    "record_id": "24453957"
+    "n_attempts": 1,
+    "network_error": null,
+    "record_id": "24453957",
+    "record_id_evidence": "terminal_http_200_zenodo_record_url",
+    "redirect_chain": [
+     {
+      "http_status": 302,
+      "location": "https://zenodo.org/doi/10.5281/zenodo.24453957",
+      "url": "https://doi.org/10.5281/zenodo.24453957"
+     },
+     {
+      "http_status": 302,
+      "location": "https://zenodo.org/records/24453957",
+      "url": "https://zenodo.org/doi/10.5281/zenodo.24453957"
+     },
+     {
+      "http_status": 200,
+      "location": null,
+      "url": "https://zenodo.org/records/24453957"
+     }
+    ],
+    "redirect_error": null,
+    "redirect_limit_exceeded": false,
+    "uncertainty": null,
+    "unfetched_url": null
    },
    "10.5281/zenodo.24481860": {
-    "http_status": 302,
-    "record_id": null
+    "attempts": [
+     {
+      "attempt": 1,
+      "chain": [
+       {
+        "http_status": 302,
+        "location": "https://zenodo.org/doi/10.5281/zenodo.24481860",
+        "url": "https://doi.org/10.5281/zenodo.24481860"
+       },
+       {
+        "http_status": 302,
+        "location": "https://zenodo.org/records/24481860",
+        "url": "https://zenodo.org/doi/10.5281/zenodo.24481860"
+       },
+       {
+        "http_status": 200,
+        "location": null,
+        "url": "https://zenodo.org/records/24481860"
+       }
+      ],
+      "final_url": "https://zenodo.org/records/24481860",
+      "http_status": 200,
+      "network_error": null,
+      "redirect_count": 2,
+      "redirect_error": null,
+      "redirect_limit_exceeded": false,
+      "unfetched_url": null
+     }
+    ],
+    "candidate_record_id": "24481860",
+    "candidate_record_ids": [
+     {
+      "record_id": "24481860",
+      "source": "redirect_location",
+      "url": "https://zenodo.org/records/24481860"
+     },
+     {
+      "record_id": "24481860",
+      "source": "final_url",
+      "url": "https://zenodo.org/records/24481860"
+     }
+    ],
+    "final_url": "https://zenodo.org/records/24481860",
+    "http_status": 200,
+    "n_attempts": 1,
+    "network_error": null,
+    "record_id": "24481860",
+    "record_id_evidence": "terminal_http_200_zenodo_record_url",
+    "redirect_chain": [
+     {
+      "http_status": 302,
+      "location": "https://zenodo.org/doi/10.5281/zenodo.24481860",
+      "url": "https://doi.org/10.5281/zenodo.24481860"
+     },
+     {
+      "http_status": 302,
+      "location": "https://zenodo.org/records/24481860",
+      "url": "https://zenodo.org/doi/10.5281/zenodo.24481860"
+     },
+     {
+      "http_status": 200,
+      "location": null,
+      "url": "https://zenodo.org/records/24481860"
+     }
+    ],
+    "redirect_error": null,
+    "redirect_limit_exceeded": false,
+    "uncertainty": null,
+    "unfetched_url": null
    }
+  },
+  "probe_policy": {
+   "max_redirects": 10,
+   "redirect_statuses": [
+    301,
+    302,
+    303,
+    307,
+    308
+   ],
+   "retry_attempts": 3,
+   "retry_backoff_multiplier": 2,
+   "retry_backoff_seconds": 0.5,
+   "retryable_http_statuses": [
+    408,
+    425,
+    429,
+    500,
+    502,
+    503,
+    504
+   ]
   },
   "records": [
    {
