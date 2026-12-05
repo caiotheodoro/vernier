@@ -54,16 +54,18 @@ SCHEMA = "vernier.waiver_owner_decision_package/1"
 DIR = wrd.EVIDENCE_DIR
 LIVE_RECORD = "docs/HISTORY-WAIVER-FOLLOWUP.json"
 W14_RUN = f"{DIR}/w14-integration-run-1-94ca359.json"
+W14_COMMITTED = f"{DIR}/w14-committed-record-b98baf3.json"
 W14_PROBE = f"{DIR}/w14-narrowed-probe-25ca148.json"
-EVIDENCE = (LIVE_RECORD, W14_RUN, W14_PROBE, wera.W12_RECORD, *wera.W13_RUNS, wrd.RECORD_HISTORY, wera.PROBES)
+EVIDENCE = (LIVE_RECORD, W14_COMMITTED, W14_RUN, W14_PROBE, wera.W12_RECORD, *wera.W13_RUNS, wrd.RECORD_HISTORY, wera.PROBES)
 ORIGINS = {
-    LIVE_RECORD: "the committed record of the waiver rehearsal: the fourteenth close's, taken at b98baf3 under D211's rule, and it holds",
+    LIVE_RECORD: "the committed record of the waiver rehearsal, read live from this checkout; the run row below carries its rehearsed commit",
+    W14_COMMITTED: "byte for byte `git show ae298e0402c44ee7416a7252ac1b7d8e779166a3:docs/HISTORY-WAIVER-FOLLOWUP.json`: the fourteenth close's rehearsal record, kept because the committed record has since been retaken",
     W14_RUN: "byte for byte the record the fourteenth integration's first rehearsal wrote and did not commit (D222 keeps it)",
     W14_PROBE: "byte for byte the narrowed probe D211's branch ran on 25ca148: two gates and four files, not a rehearsal",
     wera.W12_RECORD: wera.ORIGINS[wera.W12_RECORD],
     wera.W13_RUNS[0]: wera.ORIGINS[wera.W13_RUNS[0]],
     wera.W13_RUNS[1]: wera.ORIGINS[wera.W13_RUNS[1]],
-    wrd.RECORD_HISTORY: "written by scripts/waiver_rule_decision.py harvest from git history (D187's package); ends at the twelfth wave's records and does not hold the fourteenth close's, which is read live",
+    wrd.RECORD_HISTORY: "written by scripts/waiver_rule_decision.py harvest from git history (D187's package); ends at the twelfth wave's records and does not hold the fourteenth close's, which is kept byte for byte in the observation above",
     wera.PROBES: wera.ORIGINS[wera.PROBES],
 }
 
@@ -158,6 +160,7 @@ def runs(root: Path) -> list[dict[str, Any]]:
             "pytest": case.get("pytest"),
         })
     for rel, ident, what in (
+        (W14_COMMITTED, "committed-record-b98baf3", "the fourteenth close's rehearsal; its record is kept byte for byte here because the committed record has since been retaken"),
         (W14_RUN, "not-held-run-94ca359", "the fourteenth integration's first full rehearsal; its record was not committed (D222)"),
     ):
         parsed = _parse_full_run(_load(root, rel)["removal_rehearsal"])
@@ -166,7 +169,7 @@ def runs(root: Path) -> list[dict[str, Any]]:
     parsed = _parse_full_run(live)
     out.append({
         "id": f"committed-record-{parsed['rehearsed_commit'][:7]}",
-        "what": "the fourteenth close's rehearsal; its record is the committed one today",
+        "what": "the rehearsal whose record is the committed one today",
         "source": LIVE_RECORD,
         "narrowed": False,
         **parsed,
@@ -328,11 +331,12 @@ def statements(rows: list[dict[str, Any]], impl: dict[str, Any], probe_rows: lis
         "git cat-file of the two commits; the source of scripts/history_waiver_followup.py",
         restorable,
     ))
+    w14_close = next((r for r in rows if r["source"] == W14_COMMITTED), None)
     out.append(link(
-        "If D149 is restored, the committed record is refused by the restored check — the close of the fourteenth head unwinds, the waiver test files fail again, and no rehearsal can hold until one ends with the fourth file failing.",
-        live["readings"]["d149-equality"] == REFUSES,
-        "the first statement's reading; D149's comparison is equality with the four",
-        {"reading": live["readings"]["d149-equality"]},
+        "If D149 is restored, the fourteenth close's own record is refused by the restored check — the close of the fourteenth head unwinds, the waiver test files fail again, and no rehearsal can hold until one ends with the fourth file failing.",
+        None if w14_close is None else w14_close["readings"]["d149-equality"] == REFUSES,
+        f"{W14_COMMITTED}, read by wrd.equality_reading",
+        None if w14_close is None else {"reading": w14_close["readings"]["d149-equality"], "files": w14_close["test_files_failed"]},
     ))
     w14 = next((r for r in rows if r["id"] == "not-held-run-94ca359"), None)
     out.append(link(
