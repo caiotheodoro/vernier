@@ -124,7 +124,7 @@ What remains of the run: its listing in docs/CI-RUNS.json for as long as that re
 
 ## The same steps in clones that have this history
 
-From `docs/observations/held-run-owner-packet/history-rehearsal.json` (`python3 scripts/ci_held_owner_packet.py --rehearse-in-history`), taken 2026-12-05T12:05:24Z in clones of commit `64549f11819b5c6c7636493bf2d31d1783967c34`. Each step was applied with git;
+From `docs/observations/held-run-owner-packet/history-rehearsal.json` (`python3 scripts/ci_held_owner_packet.py --rehearse-in-history`), taken 2026-12-05T12:07:59Z in clones of commit `1df4713ebbb66db4feeed74e25b58306199a6fb4`. Each step was applied with git;
 the paths are what `git status --porcelain` then listed, not a list typed here, and each exit code is a committed gate's in that clone.
 Not done there: tests/test_dinov2_tolerances.py is not edited and no test is run; the commit a clone is of is the one named, so what a later commit changed in a gate is not in it.
 
@@ -134,9 +134,7 @@ Steps: none.
 
 The step changes no path.
 
-Changed further when the two generated records are rewritten (`scripts/ci_held_owner_packet.py --write` exit 1, `scripts/dinov2_owner_decision.py --write` exit 0):
-
-- ` M docs/observations/held-run-owner-packet/packet.json`
+Rewriting the two generated records changes no further path (`scripts/ci_held_owner_packet.py --write` exit 1, `scripts/dinov2_owner_decision.py --write` exit 0).
 
 Completion steps: none.
 
@@ -145,7 +143,7 @@ Completion changes no further path.
 | gate | exit after the step | exit after the rewrites | exit after completion | its last line after completion |
 |---|---|---|---|---|
 | `scripts/check_ci_observations.py` | 0 | 0 | 0 | `check-ci-observations: NOT CLOSED: the reports of run(s) 46605091535 are held under docs/observations/ci-runs-held/ because the rule refuses them; `--admit-held` shows the refusal, docs/observations/ci-runs-held/held.json records it, and the dated entry it asks for is the owner's (D164).` |
-| `scripts/ci_held_owner_packet.py --check` | 1 | 1 | 1 | `KeyError: 'completion_steps'` |
+| `scripts/ci_held_owner_packet.py --check` | 1 | 1 | 1 | `ci-held-owner-packet: REFUSING, 1 finding(s).` |
 | `scripts/dinov2_owner_decision.py --check` | 0 | 0 | 0 | `dinov2-owner-decision: NOT DECIDED: run(s) 46605091535 are held and no option is chosen here; the dated entry that chooses one is the owner's (D141, D164).` |
 | `scripts/evidence_archive.py --check` | 0 | 0 | 0 | `check-evidence-archive: every object under docs/archive/objects/ is its digest, is about a commit of this history, and has its runs on record; every settlement quotes its objects.` |
 
@@ -177,7 +175,7 @@ Changed by completion:
 | gate | exit after the step | exit after the rewrites | exit after completion | its last line after completion |
 |---|---|---|---|---|
 | `scripts/check_ci_observations.py` | 1 | 1 | 1 | `check-ci-observations: REFUSING, 1 finding(s).` |
-| `scripts/ci_held_owner_packet.py --check` | 1 | 0 | 0 | `ci-held-owner-packet: no run is held under docs/observations/ci-runs-held/` |
+| `scripts/ci_held_owner_packet.py --check` | 1 | 1 | 0 | `ci-held-owner-packet: no run is held under docs/observations/ci-runs-held/` |
 | `scripts/dinov2_owner_decision.py --check` | 1 | 0 | 0 | `dinov2-owner-decision: nothing is held under docs/observations/ci-runs-held/.` |
 | `scripts/evidence_archive.py --check` | 0 | 0 | 0 | `check-evidence-archive: every object under docs/archive/objects/ is its digest, is about a commit of this history, and has its runs on record; every settlement quotes its objects.` |
 
@@ -209,7 +207,7 @@ Changed by completion:
 | gate | exit after the step | exit after the rewrites | exit after completion | its last line after completion |
 |---|---|---|---|---|
 | `scripts/check_ci_observations.py` | 0 | 0 | 0 | `check-ci-observations: the committed CI reports agree with docs/CI-RUNS.json, with their commits and with the tolerances set from them.` |
-| `scripts/ci_held_owner_packet.py --check` | 1 | 0 | 0 | `ci-held-owner-packet: no run is held under docs/observations/ci-runs-held/` |
+| `scripts/ci_held_owner_packet.py --check` | 1 | 1 | 0 | `ci-held-owner-packet: no run is held under docs/observations/ci-runs-held/` |
 | `scripts/dinov2_owner_decision.py --check` | 1 | 0 | 0 | `dinov2-owner-decision: nothing is held under docs/observations/ci-runs-held/.` |
 | `scripts/evidence_archive.py --check` | 0 | 0 | 0 | `check-evidence-archive: every object under docs/archive/objects/ is its digest, is about a commit of this history, and has its runs on record; every settlement quotes its objects.` |
 

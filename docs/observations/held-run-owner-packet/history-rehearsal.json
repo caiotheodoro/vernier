@@ -1,5 +1,5 @@
 {
- "at_commit": "64549f11819b5c6c7636493bf2d31d1783967c34",
+ "at_commit": "1df4713ebbb66db4feeed74e25b58306199a6fb4",
  "decision": "NOT DECIDED",
  "dispositions": {
   "release": {
@@ -47,8 +47,8 @@
      "last_line": "check-ci-observations: REFUSING, 1 finding(s)."
     },
     "scripts/ci_held_owner_packet.py --check": {
-     "exit_code": 0,
-     "last_line": "ci-held-owner-packet: no run is held under docs/observations/ci-runs-held/"
+     "exit_code": 1,
+     "last_line": "ci-held-owner-packet: REFUSING, 4 finding(s)."
     },
     "scripts/dinov2_owner_decision.py --check": {
      "exit_code": 0,
@@ -89,9 +89,7 @@
   "retain": {
    "changed_by_completion": [],
    "changed_by_the_step": [],
-   "changed_further_by_the_rewrites": [
-    " M docs/observations/held-run-owner-packet/packet.json"
-   ],
+   "changed_further_by_the_rewrites": [],
    "completion_steps": [],
    "gates_after_completion": {
     "scripts/check_ci_observations.py": {
@@ -100,7 +98,7 @@
     },
     "scripts/ci_held_owner_packet.py --check": {
      "exit_code": 1,
-     "last_line": "KeyError: 'completion_steps'"
+     "last_line": "ci-held-owner-packet: REFUSING, 1 finding(s)."
     },
     "scripts/dinov2_owner_decision.py --check": {
      "exit_code": 0,
@@ -118,7 +116,7 @@
     },
     "scripts/ci_held_owner_packet.py --check": {
      "exit_code": 1,
-     "last_line": "KeyError: 'completion_steps'"
+     "last_line": "ci-held-owner-packet: REFUSING, 1 finding(s)."
     },
     "scripts/dinov2_owner_decision.py --check": {
      "exit_code": 0,
@@ -136,7 +134,7 @@
     },
     "scripts/ci_held_owner_packet.py --check": {
      "exit_code": 1,
-     "last_line": "KeyError: 'completion_steps'"
+     "last_line": "ci-held-owner-packet: REFUSING, 1 finding(s)."
     },
     "scripts/dinov2_owner_decision.py --check": {
      "exit_code": 0,
@@ -198,8 +196,8 @@
      "last_line": "check-ci-observations: the committed CI reports agree with docs/CI-RUNS.json, with their commits and with the tolerances set from them."
     },
     "scripts/ci_held_owner_packet.py --check": {
-     "exit_code": 0,
-     "last_line": "ci-held-owner-packet: no run is held under docs/observations/ci-runs-held/"
+     "exit_code": 1,
+     "last_line": "ci-held-owner-packet: REFUSING, 4 finding(s)."
     },
     "scripts/dinov2_owner_decision.py --check": {
      "exit_code": 0,
@@ -244,13 +242,13 @@
  "input_files": {
   "scripts/check_ci_observations.py": "f3dcce2a3d6e214eb754f9556e718521ef4d841e5f5abf0f66c52de0a06087e3",
   "scripts/check_dinov2_reextraction.py": "4c9c237b30881aac94dc7408f3eba8bd87d887b5732ebdba87039f4b0bd9b99c",
-  "scripts/ci_held_owner_packet.py": "4bf5e8172bd1ec65f9a34ec4ec68d6fa2951bde5e9a79036a7debede0b6884b8",
+  "scripts/ci_held_owner_packet.py": "ba87aac0284628c015bb3c49d34c9f24ad9b9886d0b5c5187926f883f34c3cf8",
   "scripts/dinov2_observations.py": "054eb45c963feedf3824ba176461e3d6c78af8d7982ddae4a12c9530b1f74a45",
   "scripts/dinov2_owner_decision.py": "ed72d7f7eba4288290deb9879a3706d7b3e11883d3953bb7b21b94cf68654190",
   "scripts/evidence_archive.py": "9da2933f433e5b8ef6d37c4ec0d31f266e14fedf7d86beb7f2be4c40fbfc9ea6"
  },
- "inputs_sha256": "5461d83001c5dbaec938b27434cc49f196464eb7f7641b8d8fdae82e045618a3",
+ "inputs_sha256": "658e9e6923abff509d743c624c17f91300c2fb00f1703448ccb15b00bbe641da",
  "not_done_in_the_clones": "tests/test_dinov2_tolerances.py is not edited and no test is run; the commit a clone is of is the one named, so what a later commit changed in a gate is not in it",
  "schema": "vernier.ci-held-run-history-rehearsal.v2",
- "taken_utc": "2026-12-05T12:05:24Z"
+ "taken_utc": "2026-12-05T12:07:59Z"
 }
