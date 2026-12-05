@@ -11,7 +11,7 @@ import json
 import sys
 import urllib.error
 from pathlib import Path
-from typing import Callable
+from typing import Any, Callable
 
 import pytest
 
@@ -201,6 +201,7 @@ def test_negative_control_fake_non_http_redirect_is_not_followed_or_interpreted(
     assert resolution["candidate_record_id"] is None
     assert resolution["redirect_error"] is not None
     assert "scheme is not http/https" in str(resolution["uncertainty"])
+    assert ca._zenodo_record_id("ftp://zenodo.org/records/24481860") is None
 
 
 def test_conflicting_redirect_candidates_are_all_kept_but_only_the_terminal_200_confirms(
@@ -279,14 +280,14 @@ def _resolution_gate_errors(tmp_path: Path, resolution: dict[str, object]) -> li
     doi = snapshot["zenodo"]["records"][-1]["doi"]
     snapshot["zenodo"]["doi_resolution"][doi] = resolution
     docs = tmp_path / "docs"
-    docs.mkdir()
+    docs.mkdir(exist_ok=True)
     (docs / "AVAILABILITY.json").write_text(json.dumps(snapshot))
     errors: list[str] = []
     crm.check_doi_resolution_uncertainty(errors, tmp_path)
     return errors
 
 
-def _valid_uncertain_resolution() -> dict[str, object]:
+def _valid_uncertain_resolution() -> dict[str, Any]:
     return {
         "http_status": None,
         "record_id": None,
@@ -322,6 +323,22 @@ def _valid_uncertain_resolution() -> dict[str, object]:
 def test_resolution_gate_accepts_an_uncertain_candidate_without_promoting_it(tmp_path: Path) -> None:
     assert _resolution_gate_errors(tmp_path, _valid_uncertain_resolution()) == []
 
+    confirmed = _valid_uncertain_resolution()
+    confirmed.update(
+        http_status=200,
+        record_id="24481860",
+        record_id_evidence="terminal_http_200_zenodo_record_url",
+        final_url="https://zenodo.org/records/24481860",
+        network_error=None,
+        uncertainty=None,
+    )
+    confirmed["candidate_record_ids"].append(
+        {"record_id": "24481860", "source": "final_url", "url": "https://zenodo.org/records/24481860"}
+    )
+    assert _resolution_gate_errors(tmp_path, confirmed) == []
+    confirmed["candidate_record_ids"].pop()
+    assert any("final_url candidate" in error for error in _resolution_gate_errors(tmp_path, confirmed))
+
 
 def test_resolution_gate_refuses_a_candidate_promoted_without_terminal_200(tmp_path: Path) -> None:
     resolution = _valid_uncertain_resolution()
@@ -352,7 +369,7 @@ def test_resolution_gate_preserves_pre_hardening_schema_2_entries_without_reinte
     errors: list[str] = []
     snapshot = json.loads((_ROOT / "docs/AVAILABILITY.json").read_text())
     docs = tmp_path / "docs"
-    docs.mkdir()
+    docs.mkdir(exist_ok=True)
     (docs / "AVAILABILITY.json").write_text(json.dumps(snapshot))
     crm.check_doi_resolution_uncertainty(errors, tmp_path)
     assert errors == []

@@ -320,6 +320,13 @@ def check_doi_resolution_uncertainty(errors: list[str], root: Path) -> None:
         first_candidate = candidates[0].get("record_id") if candidates else None
         if entry.get("candidate_record_id") != first_candidate:
             errors.append(f"{prefix}: candidate_record_id is not the first candidate_record_ids entry")
+        if record_id is not None and not any(
+            candidate.get("record_id") == record_id
+            and candidate.get("source") == "final_url"
+            and candidate.get("url") == entry.get("final_url")
+            for candidate in candidates
+        ):
+            errors.append(f"{prefix}: record_id {record_id} is not backed by a final_url candidate")
 
         attempts = entry.get("attempts")
         n_attempts = entry.get("n_attempts")

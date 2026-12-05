@@ -450,12 +450,15 @@ def _zenodo_record_id(url: object) -> str | None:
     """A Zenodo record id in a Zenodo `/records/<id>` URL, and nowhere else.
 
     DOI resolution can end on a broker page, a search page, or another host. A number in such
-    a URL is not evidence about which Zenodo record the DOI names, so only the canonical host
-    and path shape are interpreted. Non-strings are malformed evidence, not record ids.
+    a URL is not evidence about which Zenodo record the DOI names, so only an http(s) URL on
+    the canonical host with the canonical path shape is interpreted. Non-strings are malformed
+    evidence, not record ids.
     """
     if not isinstance(url, str) or not url:
         return None
     parsed = urllib.parse.urlparse(url)
+    if parsed.scheme.lower() not in {"http", "https"}:
+        return None
     if parsed.netloc.lower() not in {"zenodo.org", "www.zenodo.org"}:
         return None
     match = re.fullmatch(r"/records/(\d+)(?:/.*)?", parsed.path)
