@@ -1,4 +1,4 @@
-"""Phases 4 to 17 of `docs/CLOSE-CHAIN.md`, walked in a scratch repository with synthetic records (D211).
+"""The post-delete rehearsal through the close of `docs/CLOSE-CHAIN.md`, walked in a scratch repository with synthetic records (D211).
 
     python3 scripts/close_chain_rehearsal.py            # three scenarios; writes nothing in this checkout
 
@@ -33,8 +33,8 @@ SYNTHETIC = "SYNTHETIC placeholder written by scripts/close_chain_rehearsal.py; 
 _GATES = sorted((*hwf.SNAPSHOT_GATES, "test"))
 SCENARIOS: dict[str, dict[str, Any]] = {
     "holds": {"baseline": [], "failed": list(hwf.REQUIRED_SNAPSHOT_TESTS), "candidate_run": "success"},
-    "phase 4 refuses: the fourth file fails only after the removal": {"baseline": [], "failed": list(hwf.SNAPSHOT_TESTS), "candidate_run": "success"},
-    "phase 14 refuses: the candidate's hosted run is red": {"baseline": [], "failed": list(hwf.REQUIRED_SNAPSHOT_TESTS), "candidate_run": "failure"},
+    "post-delete refuses: the fourth file fails only after the removal": {"baseline": [], "failed": list(hwf.SNAPSHOT_TESTS), "candidate_run": "success"},
+    "close refuses: the candidate's hosted run is red": {"baseline": [], "failed": list(hwf.REQUIRED_SNAPSHOT_TESTS), "candidate_run": "failure"},
 }
 
 
@@ -91,7 +91,7 @@ def main() -> int:
             ended = bool(last and last["number"] == len(close_chain.ORDER) and last["head_is_on_the_remote"])
             print(f"close-chain-rehearsal: [{name}] walked phases {FIRST} to {last['number'] if last else '-'}; pushes: {found['pushes']}; the last head is on the scratch remote: {'yes' if ended else 'NO'}.")
             problems += [] if ended else [name]
-    print("close-chain-rehearsal: this shows the order's bookkeeping only. The real phase 4 is `make waiver-followup-rehearse`, and the real phase 14 asks GitHub.")
+    print("close-chain-rehearsal: this shows the order's bookkeeping only. The real post-delete rehearsal is `make waiver-followup-rehearse`, and the real close asks GitHub.")
     return 1 if problems else 0
 
 

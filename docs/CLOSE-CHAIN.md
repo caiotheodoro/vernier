@@ -40,7 +40,7 @@ places where a step silently undoes an earlier one:
 | 5 | `post-delete-rehearsal` | `make waiver-followup-rehearse` | `post-delete-rehearsal` | `space-stats`, `removal-patch` | slow, offline; `make -k validate` on the tree the removal leaves. `make waiver-rehearsal-preflight` first |
 | 6 | `runbook-rehearsal` | `make waiver-runbook-rehearse` | `runbook-rehearsal` | `removal-patch`, `post-delete-rehearsal` | slow, offline |
 | 7 | `waiver-owner-package` | `make waiver-owner-d149-d211` | `waiver-owner-package` | `post-delete-rehearsal` | offline; regenerates the owner package after the post-delete rehearsal it reads. It decides nothing |
-| 8 | `push-1` | `git push` | - | - | the head the snapshots are taken on; its hosted run is red (the snapshots are stale on it) and is ledgered below |
+| 8 | `push-1` | `git push` | - | `space-stats`, `removal-patch`, `post-delete-rehearsal`, `runbook-rehearsal`, `waiver-owner-package`, `paper-read-accounts` | the head the snapshots are taken on; its hosted run is red (the snapshots are stale on it) and is ledgered below |
 | 9 | `snapshots` | `make space && make hf-plan && make availability` | `hf-plan`, `availability` | `space-stats` | HEAD pushed, no commit since; network, read-only; both on the one pushed head, one commit of the four files |
 | 10 | `hf-plan-continuity` | `make hf-plan-continuity` | `hf-plan-continuity` | `hf-plan` | offline; after the commit that holds the plan |
 | 11 | `ci-runs-record` | `make close-runs-settlement-plan && make ci-runs-all BRANCH=<this branch> HEAD_SHA=<every owed closed head it prints> && make ci-runs-status` | - | - | network, read-only; after the run of every pushed head has finished, so no run it lists can still end red. The retake carries forward every branch the committed record names and never fewer runs per branch than it had (D229): ALSO names only a branch the record does not, HEAD_SHA reads exact owed closed commits (D224), and a run committed evidence is filed under — a held run among them — refuses the write rather than drop |
@@ -90,7 +90,7 @@ Each is walked by `violations` and must be refused with the lines shown; `check`
   - `close-runs-settled` needs `ci-red-ledger`, which no earlier phase has taken
 - **`entry-after-the-rehearsal`**: a decision entry appended after the post-delete rehearsal (what D194's commit did to the tenth wave's record).
   - `waiver-owner-package` needs `post-delete-rehearsal`, which `late-entry` made stale by writing docs/DECISIONS.md
-  - `snapshots` needs `space-stats`, which `late-entry` made stale by writing docs/DECISIONS.md
+  - `push-1` needs `space-stats`, which `late-entry` made stale by writing docs/DECISIONS.md
 - **`test-added-after-the-snapshots`**: a test file added after the snapshots: the Space counts tests, and both snapshots hash the count.
   - `privacy-absence` needs `space-stats`, which `late-test` made stale by writing tests/test_added_late.py
 - **`space-stats-after-the-snapshots`**: `make space-stats` rerun after the snapshots.
@@ -119,13 +119,13 @@ Each is walked by `violations` and must be refused with the lines shown; `check`
   - `privacy-absence` needs `paper-read-accounts`, which `late-paper-edit` made stale by writing paper/vernier.tex
   - `privacy-absence` needs `availability`, which `late-paper-edit` made stale by writing paper/vernier.tex
 - **`candidate-rebuilt-after-the-page-accounts`**: `make paper-rc` rerun after the page accounts: the coverage and the reconciliation are of the previous record's pages (what the thirteenth integration's rebuild at 41e3b2f would have left without their retake).
-  - `privacy-absence` needs `paper-read-accounts`, which `late-rebuild` made stale by writing docs/PAPER-RC.json
+  - `push-1` needs `paper-read-accounts`, which `late-rebuild` made stale by writing docs/PAPER-RC.json
   - `post-delete-rehearsal` needs `removal-patch`, which `late-rebuild` made stale by writing docs/HANDOFF.md#paper-rc-status-block
 - **`ledger-read-entered-after-the-page-accounts`**: a read entered in the ledger after the page accounts: the counts of both kinds of reader are the earlier ledger's.
   - `privacy-absence` needs `paper-read-accounts`, which `late-ledger-read` made stale by writing docs/PAPER-READ-LEDGER.json
 - **`page-accounts-after-the-rehearsals`**: the page accounts rendered after the rehearsals: the handoff's statement about the candidate record is rewritten, and the removal patch carries the handoff's line numbers.
-  - `privacy-absence` needs `removal-patch`, which `paper-read-accounts` made stale by writing docs/HANDOFF.md#paper-rc-status-block
-  - `privacy-absence` needs `runbook-rehearsal`, which `paper-read-accounts` made stale by writing docs/HANDOFF.md#paper-rc-status-block
+  - `push-1` needs `removal-patch`, which `paper-read-accounts` made stale by writing docs/HANDOFF.md#paper-rc-status-block
+  - `push-1` needs `runbook-rehearsal`, which `paper-read-accounts` made stale by writing docs/HANDOFF.md#paper-rc-status-block
 - **`page-accounts-after-the-absence-record`**: the page accounts rendered once the candidate is pushed, to make a stale record say so on the closed head.
   - `privacy-absence` needs `paper-read-accounts`, which no earlier phase has taken
   - `privacy-absence` does not stand at the end: `paper-read-accounts` wrote docs/HANDOFF.md#paper-rc-status-block after it
@@ -134,6 +134,10 @@ Each is walked by `violations` and must be refused with the lines shown; `check`
   - `paper-read-accounts` is never taken
 - **`close-without-the-second-stamp`**: the run record committed and the stamp not retaken (the sixth verifier's blocking finding 2).
   - `paper-stamp` does not stand at the end: `ci-record-close` wrote docs/CI-RUNS.json#retaken-by-the-close after it
+- **`owner-package-never-retaken-after-the-rehearsal`**: the post-delete rehearsal is retaken and the waiver owner package is not: the fifteenth close's stale generated artifact, repeated.
+  - `push-1` needs `waiver-owner-package`, which no earlier phase has taken
+  - `privacy-absence` needs `waiver-owner-package`, which no earlier phase has taken
+  - `waiver-owner-package` is never taken
 
 ## Commands
 

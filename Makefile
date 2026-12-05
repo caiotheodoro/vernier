@@ -686,6 +686,18 @@ close-chain-impact:  ## Offline, writes nothing: which records the commits since
 close-chain-page:  ## Offline: rewrite docs/CLOSE-CHAIN.md from the tables.
 	python3 scripts/close_chain.py render --write
 
+.PHONY: check-close-restart close-restart-rehearsal close-restart-page
+# Restarting an interrupted close (docs/CLOSE-RESTART.md, scripts/close_restart.py). None is a
+# prerequisite of validate: tests/test_close_restart.py holds the rules, the page and the scratch rehearsal inside `make test`.
+check-close-restart:  ## Offline, pure, writes nothing: the restart decision rules fire their controls and docs/CLOSE-RESTART.md is the rendering.
+	python3 scripts/close_restart.py check
+
+close-restart-rehearsal:  ## Offline, scratch git only: rehearse refusal of the w15-shaped red continuation, a content repair, and a wide restart through three synthetic pushes.
+	python3 scripts/close_restart.py rehearse
+
+close-restart-page:  ## Offline: rewrite docs/CLOSE-RESTART.md from the restart tables and the frozen locks.
+	python3 scripts/close_restart.py render --write
+
 .PHONY: check-close-runs close-runs-witness close-runs-page close-runs-preclose close-runs-settlement-plan close-head-settlement-rehearsal
 # The hosted runs of a close as events in its order (docs/CLOSE-RUNS.md, scripts/close_runs.py). None is a
 # prerequisite of validate: tests/test_close_runs.py holds the model, the page and the refused orders inside `make test`.

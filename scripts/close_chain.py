@@ -202,6 +202,8 @@ RECORDS: tuple[Record, ...] = (
 )
 BY_RECORD = {r.key: r for r in RECORDS}
 VALIDATE_HELD = ("space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package", "paper-read-accounts", "hf-plan", "availability")
+# The dated snapshots cannot be of HEAD before push-1; every other validate-held record can and must be.
+PRE_PUSH_VALIDATE_HELD = tuple(key for key in VALIDATE_HELD if key not in ("hf-plan", "availability"))
 ALL_RECORDS = tuple(r.key for r in RECORDS)
 
 CONTENT = Phase(
@@ -223,7 +225,7 @@ WAIVER_OWNER_PACKAGE_PHASE = Phase(
     "waiver-owner-package", "make waiver-owner-d149-d211", WAIVER_OWNER_PACKAGE, retakes=("waiver-owner-package",), requires=("post-delete-rehearsal",),
     what="offline; regenerates the owner package after the post-delete rehearsal it reads. It decides nothing",
 )  # fmt: skip
-PUSH_SNAPSHOT_HEAD = Phase("push-1", "git push", push=True, what="the head the snapshots are taken on; its hosted run is red (the snapshots are stale on it) and is ledgered below")
+PUSH_SNAPSHOT_HEAD = Phase("push-1", "git push", push=True, requires=PRE_PUSH_VALIDATE_HELD, what="the head the snapshots are taken on; its hosted run is red (the snapshots are stale on it) and is ledgered below")
 SNAPSHOTS = Phase(
     "snapshots", "make space && make hf-plan && make availability", (*PLAN, *AVAILABILITY), retakes=("hf-plan", "availability"), requires=("space-stats",), pushed=True,
     what="network, read-only; both on the one pushed head, one commit of the four files",
@@ -450,6 +452,11 @@ CONTROLS: tuple[Control, ...] = (
         tuple(p for p in ORDER if p.key != "ci-record-close-stamp"),
         ("`paper-stamp` does not stand at the end: `ci-record-close` wrote docs/CI-RUNS.json",),
     ),  # fmt: skip
+    Control(
+        "owner-package-never-retaken-after-the-rehearsal", "the post-delete rehearsal is retaken and the waiver owner package is not: the fifteenth close's stale generated artifact, repeated",
+        tuple(p for p in ORDER if p.key != "waiver-owner-package"),
+        ("`push-1` needs `waiver-owner-package`, which no earlier phase has taken", "`privacy-absence` needs `waiver-owner-package`, which no earlier phase has taken", "`waiver-owner-package` is never taken"),
+    ),  # fmt: skip
 )
 
 
@@ -569,6 +576,7 @@ def standings(root: Path) -> dict[str, list[str]]:
     for key, argv in (
         ("waiver-owner-package", ("scripts/waiver_owner_decision_package.py", "--check")),
         ("paper-read-accounts", ("scripts/paper_rc_reconcile.py", "--accounts", "--close")),
+        ("waiver-owner-package", ("scripts/waiver_owner_decision_package.py", "--check")),
         ("privacy-absence", ("scripts/privacy_receipt.py", "close-plan")),
         ("ci-run-record", ("scripts/ci_record_close.py", "--check")),
     ):
