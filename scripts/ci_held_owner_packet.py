@@ -487,6 +487,7 @@ def rehearse_in_history(root: Path, *, now: str | None = None) -> dict[str, Any]
             env = {k: v for k, v in os.environ.items() if k not in ("GITHUB_HEAD_REF", "GITHUB_REF_NAME", "GITHUB_TOKEN")}
             rewrites = {" ".join(c): subprocess.run([sys.executable, *c], cwd=clone, capture_output=True, text=True, env=env).returncode for c in REHEARSAL_REWRITES}
             after_rewrite = _changed(clone)
+            gates_after_rewrite = _gates_in(clone)
             # The disposition is complete only when the packet that described the open choice is
             # gone as well. `retain` has no such step; for the other two this is the difference
             # between the gate refusing stale open-decision files and the post-decision state.
@@ -502,7 +503,7 @@ def rehearse_in_history(root: Path, *, now: str | None = None) -> dict[str, Any]
                 "gates_after_the_step": before,
                 "rewrites": rewrites,
                 "changed_further_by_the_rewrites": [line for line in after_rewrite if line not in after_step],
-                "gates_after_the_rewrites": _gates_in(clone),
+                "gates_after_the_rewrites": gates_after_rewrite,
                 "completion_steps": [" ".join(("git", *step)) for step in completion_steps],
                 "changed_by_completion": [line for line in after_completion if line not in after_rewrite],
                 "gates_after_completion": _gates_in(clone),
