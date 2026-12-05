@@ -446,7 +446,9 @@ def _rehearse(root: Path) -> dict[str, Any]:
         moved = obs.held_runs(copy)
         for run in moved:
             shutil.move(str(copy / obs.HELD_DIR / run), str(copy / obs.RUNS_DIR / run))
-        shutil.rmtree(copy / obs.HELD_DIR)
+        # After a disposition has already been taken there is no held directory to remove:
+        # the owner's step is a no-op here, not an exception.
+        shutil.rmtree(copy / obs.HELD_DIR, ignore_errors=True)
         gate_findings, _ = gate.check(copy)
         admitted = obs.collect(copy)
         return {
@@ -465,6 +467,8 @@ def _rehearse(root: Path) -> dict[str, Any]:
 
 
 def _steps(option: str, held: list[str]) -> list[str]:
+    if not held:
+        return []
     move = [f"git mv {obs.HELD_DIR}/{run} {obs.RUNS_DIR}/{run}" for run in held] + [
         f"git rm {obs.HELD_DIR}/{obs.HELD_RECORD}",
         "tests/test_dinov2_tolerances.py: move the held run's pins from _HELD_PINNED to _PINNED under their new paths, and "
@@ -527,15 +531,20 @@ def build(root: Path) -> dict[str, Any]:
             "owner_steps": _steps(option, held),
         }
     del next_machine["refused_nothing_d141_passes"]
+    what_this_is = (
+        "What the owner's decision on D141's comparison between machines can be read from, computed from the committed "
+        "reports and the committed rule. It decides nothing: the rule, its factors and the tolerances are as committed, "
+        "the held run is held, and `make check-ci-observations` ends with NOT CLOSED until a dated entry of the owner's "
+        "says which option holds. No option is recommended here."
+        if held
+        else "What the owner's decision on D141's comparison between machines can be read from, computed from the committed "
+        f"reports and the committed rule. No run is held under {obs.HELD_DIR}/ in this tree. The record is arithmetic on "
+        "the reports that remain; it decides nothing and recommends nothing."
+    )
     return {
         "schema": SCHEMA,
         "generated_by": GENERATED_BY,
-        "what_this_is": (
-            "What the owner's decision on D141's comparison between machines can be read from, computed from the committed "
-            "reports and the committed rule. It decides nothing: the rule, its factors and the tolerances are as committed, "
-            "the held run is held, and `make check-ci-observations` ends with NOT CLOSED until a dated entry of the owner's "
-            "says which option holds. No option is recommended here."
-        ),
+        "what_this_is": what_this_is,
         "rule": {"headroom_min": obs.HEADROOM_MIN, "headroom_max": obs.HEADROOM_MAX, "source": "scripts/dinov2_observations.py"},
         "held_runs": held,
         "evidence": _evidence(root),
@@ -638,7 +647,9 @@ def render_markdown(record: dict[str, Any]) -> str:
         "Each keeps D141's two band checks and differs in the comparison between machines. \"Weaker\" means: passes on everything "
         "committed, where D141 refuses.",
         "",
-        "| option | edits the rule | refuses on what is admitted | refuses on everything committed | weaker than D141 on this evidence | ever refuses where D141 passes | closes the held run |",
+        "| option | edits the rule | refuses on what is admitted | refuses on everything committed | weaker than D141 on this evidence | ever refuses where D141 passes | "
+        + ("closes the held run" if held else "passes on everything committed")
+        + " |",
         "|---|---|---|---|---|---|---|",
     ]
     for option, o in record["options"].items():
@@ -761,6 +772,8 @@ def main(argv: list[str] | None = None) -> int:
             f"dinov2-owner-decision: NOT DECIDED: run(s) {', '.join(held)} are held and no option is chosen here; "
             "the dated entry that chooses one is the owner's (D141, D164)."
         )
+    else:
+        print(f"dinov2-owner-decision: nothing is held under {obs.HELD_DIR}/.")
     return 0
 
 
