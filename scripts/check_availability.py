@@ -27,7 +27,7 @@ Schema 2 (D116) adds three things schema 1 could not say. Where the checkout the
 taken from stands against the version tag and against GitHub `main`: how many commits ahead,
 and whether the paper source is still the tagged one. Whether GitHub carries release assets
 for each tag, and whether an asset is the file Zenodo holds. And which record the concept DOI
-and each version DOI resolve to. D223 extends schema 2 additively: a newly observed DOI
+and each version DOI resolve to. D227 extends schema 2 additively: a newly observed DOI
 resolution also carries its redirect chain, retry attempts, candidate record ids and the
 uncertainty that keeps a redirect target from being reported as a fetched record. Committed
 schema-2 observations without those additive fields still render as they did.

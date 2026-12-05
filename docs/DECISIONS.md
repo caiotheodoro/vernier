@@ -6898,7 +6898,7 @@ Written on `hillclimb/w14/vernier-deff-interval-regeneration-boundary`, cut from
 
 **Reversal.** Revert this entry's commit: `check` is D211's again, the two tests go, the kept run stays as an observation. A record that held only because of this entry is then a record of another check and must be retaken; by the paragraph above it cannot hold until the owner decides otherwise. Reverting D211 (D221's reversal) reverts this with it.
 
-## D223 — Zenodo DOI probing keeps retries, redirect chains, candidate record ids and uncertainty inside the tree; the old 302 observation is preserved, not explained away (2026-12-05 UTC)
+## D227 — Zenodo DOI probing keeps retries, redirect chains, candidate record ids and uncertainty inside the tree; the old 302 observation is preserved, not explained away (2026-12-05 UTC)
 
 **Status.** Post hoc, tooling. This answers the wave-14 verifier's nonblocking finding N7 as probe hardening, not as a new availability fact. No registered analysis, label, membership file, frozen or registered file, deposit, tag or external object is changed.
 

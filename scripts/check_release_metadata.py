@@ -35,7 +35,7 @@ What it holds, and to what:
 9. Where a DOI-resolution record carries the additive evidence introduced after the first
    schema-2 observations, a record id is present only with terminal HTTP-200 Zenodo evidence;
    a redirect target remains a candidate and an unresolved answer carries its uncertainty
-   (D223).
+   (D227).
 
 What it does not hold: whether the hosts still serve what the snapshot observed. That needs
 the network (`make availability`); of the far side, a snapshot is a dated observation.
@@ -271,7 +271,7 @@ _DOI_DETAIL_KEYS = {
 
 
 def check_doi_resolution_uncertainty(errors: list[str], root: Path) -> None:
-    """Keep additive DOI-resolution evidence uncertainty-preserving (D223).
+    """Keep additive DOI-resolution evidence uncertainty-preserving (D227).
 
     Schema-2 observations written before the hardening carry only a status and a record id;
     they are dated observations and are not rewritten or reinterpreted here. Once any additive
