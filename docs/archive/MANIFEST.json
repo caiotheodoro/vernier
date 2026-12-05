@@ -979,6 +979,21 @@
       "title": "run 47331056123"
     },
     {
+      "backs": [
+        "docs/archive/objects/2f001234ef6d4bb803f9a8fe7fad560aafe3485202eda8e9d4237b6830585a62.md",
+        "docs/archive/objects/b10e57f50ee9ede5ea29c8e72cb6c706846c85a777692a3582f66f7ec144948a.md"
+      ],
+      "bytes": 10336,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/d459089a7c852feca4906c09a272f399c98cf88a242f9b3e08ae19034a9a445e.json",
+      "sha256": "d459089a7c852feca4906c09a272f399c98cf88a242f9b3e08ae19034a9a445e",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/47548913490",
+        "retrieved_utc": "2026-12-05T20:36:56Z"
+      },
+      "title": "run 47548913490"
+    },
+    {
       "archived": {
         "at_commit": "9e6a9d996a846c39012c9dc96f26b4d8a9b82a5e",
         "utc": "2026-12-04T02:00:55Z"
@@ -1850,6 +1865,48 @@
       },
       "title": "wave 14 integration report",
       "wave": 14
+    },
+    {
+      "archived": {
+        "at_commit": "4948c5bd6650d6ab3ce4f426ae91570664b176dc",
+        "utc": "2026-12-05T20:36:31Z"
+      },
+      "bytes": 19504,
+      "describes": {
+        "branch": "hillclimb/w15-integrated-vernier",
+        "commit": "490041b0b7aa9f78979384e882a399b1b24145dc"
+      },
+      "kind": "report",
+      "object": "docs/archive/objects/2f001234ef6d4bb803f9a8fe7fad560aafe3485202eda8e9d4237b6830585a62.md",
+      "role": "independent-verifier-report",
+      "sha256": "2f001234ef6d4bb803f9a8fe7fad560aafe3485202eda8e9d4237b6830585a62",
+      "source": {
+        "file_name": "vernier-verifier.md",
+        "written": "outside the repository, about the commit named; not generated from the tree and held to nothing in it"
+      },
+      "title": "wave 15 independent verifier report",
+      "wave": 15
+    },
+    {
+      "archived": {
+        "at_commit": "4948c5bd6650d6ab3ce4f426ae91570664b176dc",
+        "utc": "2026-12-05T20:36:31Z"
+      },
+      "bytes": 2914,
+      "describes": {
+        "branch": "hillclimb/w15-integrated-vernier",
+        "commit": "490041b0b7aa9f78979384e882a399b1b24145dc"
+      },
+      "kind": "report",
+      "object": "docs/archive/objects/b10e57f50ee9ede5ea29c8e72cb6c706846c85a777692a3582f66f7ec144948a.md",
+      "role": "integration-report",
+      "sha256": "b10e57f50ee9ede5ea29c8e72cb6c706846c85a777692a3582f66f7ec144948a",
+      "source": {
+        "file_name": "vernier-integration.md",
+        "written": "outside the repository, about the commit named; not generated from the tree and held to nothing in it"
+      },
+      "title": "wave 15 integration report",
+      "wave": 15
     },
     {
       "archived": {
