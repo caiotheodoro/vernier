@@ -25,7 +25,7 @@ and the closing sentence say. A red head that is *not* contained is listed by na
 writes N into the snapshot so the rendering states the limit it was taken with. A branch pushed
 more than five times loses its older runs from a default record each time it is retaken.
 
-`--head-sha SHA` (D223) asks the workflow's runs for one exact commit, whether or not a branch
+`--head-sha SHA` (D224) asks the workflow's runs for one exact commit, whether or not a branch
 still points at it. A closed head is a commit, not a branch name: recording its run later must
 not depend on the branch it was pushed to surviving or staying still. The answer goes under
 `named_heads`, beside and never inside the table of remote branch heads.

@@ -37,7 +37,7 @@ an entry without that block says the claim is the entry's and was not rerun.
 A run the record lists only under `named_heads` (an exact-commit read of a closed head) is not
 copied by `--update`: that row carries no jobs or attempt. It is still compared with the ledger,
 so a red one the ledger lacks refuses the close; `ci-red-history-observe`, which reads the run
-directly, is the remedy (D223).
+directly, is the remedy (D224).
 
 `observations` is written by `--observe` (D198), one entry per reading of GitHub. The run record
 lists a bounded number of runs for the branches it names, so a red run on a branch it does not

@@ -6898,7 +6898,7 @@ Written on `hillclimb/w14/vernier-deff-interval-regeneration-boundary`, cut from
 
 **Reversal.** Revert this entry's commit: `check` is D211's again, the two tests go, the kept run stays as an observation. A record that held only because of this entry is then a record of another check and must be retaken; by the paragraph above it cannot hold until the owner decides otherwise. Reverting D211 (D221's reversal) reverts this with it.
 
-## D223 — Closed-head runs are settled by exact-commit retakes in descendant records; the retake is wired and rehearsed, not taken here (2026-12-05 UTC)
+## D224 — Closed-head runs are settled by exact-commit retakes in descendant records; the retake is wired and rehearsed, not taken here (2026-12-05 UTC)
 
 **Status.** Post hoc, tooling and close-order design. No registered analysis, label, membership file, frozen input or registered file is changed. This entry does not record the run of `95d95b8b4c1b`; the fourteenth closed head remains `OWED` until a later committed observation lists a finished run of it.
 
