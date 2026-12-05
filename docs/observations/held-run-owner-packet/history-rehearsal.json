@@ -1,5 +1,5 @@
 {
- "at_commit": "0c03b613cd99c81a529039f111cbdf0f5742cc48",
+ "at_commit": "e90c98116182c17089cb110488b1ddbb733c3099",
  "decision": "NOT DECIDED",
  "dispositions": {
   "release": {
@@ -37,8 +37,8 @@
      "last_line": "dinov2-owner-decision: nothing is held under docs/observations/ci-runs-held/."
     },
     "scripts/evidence_archive.py --check": {
-     "exit_code": 1,
-     "last_line": "check-evidence-archive: REFUSING, 3 finding(s)."
+     "exit_code": 0,
+     "last_line": "check-evidence-archive: every object under docs/archive/objects/ is its digest, is about a commit of this history, and has its runs on record; every settlement quotes its objects."
     }
    },
    "gates_after_the_rewrites": {
@@ -55,8 +55,8 @@
      "last_line": "dinov2-owner-decision: nothing is held under docs/observations/ci-runs-held/."
     },
     "scripts/evidence_archive.py --check": {
-     "exit_code": 1,
-     "last_line": "check-evidence-archive: REFUSING, 3 finding(s)."
+     "exit_code": 0,
+     "last_line": "check-evidence-archive: every object under docs/archive/objects/ is its digest, is about a commit of this history, and has its runs on record; every settlement quotes its objects."
     }
    },
    "gates_after_the_step": {
@@ -73,8 +73,8 @@
      "last_line": "dinov2-owner-decision: REFUSING, 2 finding(s)."
     },
     "scripts/evidence_archive.py --check": {
-     "exit_code": 1,
-     "last_line": "check-evidence-archive: REFUSING, 3 finding(s)."
+     "exit_code": 0,
+     "last_line": "check-evidence-archive: every object under docs/archive/objects/ is its digest, is about a commit of this history, and has its runs on record; every settlement quotes its objects."
     }
    },
    "git_steps": [
@@ -97,16 +97,16 @@
      "last_line": "check-ci-observations: NOT CLOSED: the reports of run(s) 46605091535 are held under docs/observations/ci-runs-held/ because the rule refuses them; `--admit-held` shows the refusal, docs/observations/ci-runs-held/held.json records it, and the dated entry it asks for is the owner's (D164)."
     },
     "scripts/ci_held_owner_packet.py --check": {
-     "exit_code": 1,
-     "last_line": "ci-held-owner-packet: REFUSING, 1 finding(s)."
+     "exit_code": 0,
+     "last_line": "ci-held-owner-packet: NOT DECIDED: run(s) 46605091535 are held; this record states what each disposition does and chooses none. The dated entry is the owner's (D141, D164)."
     },
     "scripts/dinov2_owner_decision.py --check": {
      "exit_code": 0,
      "last_line": "dinov2-owner-decision: NOT DECIDED: run(s) 46605091535 are held and no option is chosen here; the dated entry that chooses one is the owner's (D141, D164)."
     },
     "scripts/evidence_archive.py --check": {
-     "exit_code": 1,
-     "last_line": "check-evidence-archive: REFUSING, 3 finding(s)."
+     "exit_code": 0,
+     "last_line": "check-evidence-archive: every object under docs/archive/objects/ is its digest, is about a commit of this history, and has its runs on record; every settlement quotes its objects."
     }
    },
    "gates_after_the_rewrites": {
@@ -115,16 +115,16 @@
      "last_line": "check-ci-observations: NOT CLOSED: the reports of run(s) 46605091535 are held under docs/observations/ci-runs-held/ because the rule refuses them; `--admit-held` shows the refusal, docs/observations/ci-runs-held/held.json records it, and the dated entry it asks for is the owner's (D164)."
     },
     "scripts/ci_held_owner_packet.py --check": {
-     "exit_code": 1,
-     "last_line": "ci-held-owner-packet: REFUSING, 1 finding(s)."
+     "exit_code": 0,
+     "last_line": "ci-held-owner-packet: NOT DECIDED: run(s) 46605091535 are held; this record states what each disposition does and chooses none. The dated entry is the owner's (D141, D164)."
     },
     "scripts/dinov2_owner_decision.py --check": {
      "exit_code": 0,
      "last_line": "dinov2-owner-decision: NOT DECIDED: run(s) 46605091535 are held and no option is chosen here; the dated entry that chooses one is the owner's (D141, D164)."
     },
     "scripts/evidence_archive.py --check": {
-     "exit_code": 1,
-     "last_line": "check-evidence-archive: REFUSING, 3 finding(s)."
+     "exit_code": 0,
+     "last_line": "check-evidence-archive: every object under docs/archive/objects/ is its digest, is about a commit of this history, and has its runs on record; every settlement quotes its objects."
     }
    },
    "gates_after_the_step": {
@@ -133,21 +133,21 @@
      "last_line": "check-ci-observations: NOT CLOSED: the reports of run(s) 46605091535 are held under docs/observations/ci-runs-held/ because the rule refuses them; `--admit-held` shows the refusal, docs/observations/ci-runs-held/held.json records it, and the dated entry it asks for is the owner's (D164)."
     },
     "scripts/ci_held_owner_packet.py --check": {
-     "exit_code": 1,
-     "last_line": "ci-held-owner-packet: REFUSING, 1 finding(s)."
+     "exit_code": 0,
+     "last_line": "ci-held-owner-packet: NOT DECIDED: run(s) 46605091535 are held; this record states what each disposition does and chooses none. The dated entry is the owner's (D141, D164)."
     },
     "scripts/dinov2_owner_decision.py --check": {
      "exit_code": 0,
      "last_line": "dinov2-owner-decision: NOT DECIDED: run(s) 46605091535 are held and no option is chosen here; the dated entry that chooses one is the owner's (D141, D164)."
     },
     "scripts/evidence_archive.py --check": {
-     "exit_code": 1,
-     "last_line": "check-evidence-archive: REFUSING, 3 finding(s)."
+     "exit_code": 0,
+     "last_line": "check-evidence-archive: every object under docs/archive/objects/ is its digest, is about a commit of this history, and has its runs on record; every settlement quotes its objects."
     }
    },
    "git_steps": [],
    "rewrites": {
-    "scripts/ci_held_owner_packet.py --write": 1,
+    "scripts/ci_held_owner_packet.py --write": 0,
     "scripts/dinov2_owner_decision.py --write": 0
    }
   },
@@ -186,8 +186,8 @@
      "last_line": "dinov2-owner-decision: nothing is held under docs/observations/ci-runs-held/."
     },
     "scripts/evidence_archive.py --check": {
-     "exit_code": 1,
-     "last_line": "check-evidence-archive: REFUSING, 3 finding(s)."
+     "exit_code": 0,
+     "last_line": "check-evidence-archive: every object under docs/archive/objects/ is its digest, is about a commit of this history, and has its runs on record; every settlement quotes its objects."
     }
    },
    "gates_after_the_rewrites": {
@@ -204,8 +204,8 @@
      "last_line": "dinov2-owner-decision: nothing is held under docs/observations/ci-runs-held/."
     },
     "scripts/evidence_archive.py --check": {
-     "exit_code": 1,
-     "last_line": "check-evidence-archive: REFUSING, 3 finding(s)."
+     "exit_code": 0,
+     "last_line": "check-evidence-archive: every object under docs/archive/objects/ is its digest, is about a commit of this history, and has its runs on record; every settlement quotes its objects."
     }
    },
    "gates_after_the_step": {
@@ -222,8 +222,8 @@
      "last_line": "dinov2-owner-decision: REFUSING, 2 finding(s)."
     },
     "scripts/evidence_archive.py --check": {
-     "exit_code": 1,
-     "last_line": "check-evidence-archive: REFUSING, 3 finding(s)."
+     "exit_code": 0,
+     "last_line": "check-evidence-archive: every object under docs/archive/objects/ is its digest, is about a commit of this history, and has its runs on record; every settlement quotes its objects."
     }
    },
    "git_steps": [
@@ -250,5 +250,5 @@
  "inputs_sha256": "dbf556da5a9a52b27c05cc5645cfed5c72a46a3d0ae9774e1b06a01aaf8d54b1",
  "not_done_in_the_clones": "tests/test_dinov2_tolerances.py is not edited and no test is run; the commit a clone is of is the one named, so what a later commit changed in a gate is not in it",
  "schema": "vernier.ci-held-run-history-rehearsal.v2",
- "taken_utc": "2026-12-05T13:07:26Z"
+ "taken_utc": "2026-12-05T13:26:40Z"
 }
