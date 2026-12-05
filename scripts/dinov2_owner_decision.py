@@ -785,7 +785,7 @@ def main(argv: list[str] | None = None) -> int:
             "the dated entry that chooses one is the owner's (D141, D164)."
         )
     else:
-        print("dinov2-owner-decision: nothing is held; the package records the committed reports as they stand and chooses nothing.")
+        print(f"dinov2-owner-decision: nothing is held under {obs.HELD_DIR}/.")
     return 0
 
 

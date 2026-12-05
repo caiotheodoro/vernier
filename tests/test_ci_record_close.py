@@ -729,7 +729,7 @@ def test_a_record_retaken_inside_the_close_hides_the_previous_closed_head_from_t
     block = crc.previous_close(tmp_path, head, json.loads((tmp_path / crc.SNAPSHOT).read_text()), reading)
     assert not block.get("commits") and crc.previous_close_reasons(block) == []
     before = _git(tmp_path, "rev-parse", "HEAD")
-    _refused(tmp_path, GitHub(head, reading), f"close runs: no committed record lists a finished run of {left[:12]}, a head an earlier close left, and this reading of the listing lists none")
+    _refused(tmp_path, GitHub(head, reading), f"close runs: no committed run record lists a finished run of {left[:12]}, a head an earlier close left, and this reading of the listing lists none")
     assert _git(tmp_path, "rev-parse", "HEAD") == before and _git(tmp_path, "status", "--porcelain", "--untracked-files=no") == ""
 
 
