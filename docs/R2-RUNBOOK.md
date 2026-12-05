@@ -37,6 +37,7 @@ be a plain name that names no model.
 | `make r2-audit RATER=<r2>` | the strict audit, any time, read-only. |
 | `make r2-audit-export RATER=<r2> STAGE=<name>` | the strict audit written once to `data/labels/<r2>/audit_export.<STAGE>.json`. |
 | `make r2-rehearsal` | `scripts/r2_rehearsal.py`: every command above and every failure mode it can provoke, in a scratch checkout with nobody answering. Writes `docs/R2-REHEARSAL.{json,md}` and no label. |
+| `docs/R2-EXECUTION-READINESS.md` | the operator-only recruitment, screening, exact-command, audit-continuity and power-implications package. It is generated, decides nothing, and is not for the rater. |
 | this file | order of work, session notes, failure modes. |
 
 ## Before the rater arrives
