@@ -9,7 +9,8 @@ and `docs/CI-HELD-RUN-OWNER-PACKET.md`. These tests hold:
 - each completeness check fails when the thing it reads is altered in a copy (a check that
   cannot fail is not a check);
 - the three dispositions are the unchanged gate's readings, and `release` agrees with the
-  rehearsal `docs/DINOV2-OWNER-DECISION.json` records;
+  rehearsal `docs/DINOV2-OWNER-DECISION.json` records; in clones with history they are
+  rehearsed through the packet-removal completion state, with the stale intermediate kept visible;
 - what moves with every integration is not stored, and the archive is no more than one wave behind;
 - nothing was decided: the run is still held, no rule or gate knows the packet, no entry of
   `docs/DECISIONS.md` chooses a disposition, and the target is not a prerequisite of `validate`.
@@ -46,7 +47,7 @@ def _copy(tmp_path: Path) -> Path:
     root = tmp_path / "copy"
     shutil.copytree(_REPO / obs.OBSERVATIONS_DIR, root / obs.OBSERVATIONS_DIR)
     shutil.copytree(_REPO / ea.ARCHIVE, root / ea.ARCHIVE)
-    for rel in (gate.SNAPSHOT, obs.TOLERANCE_SOURCE):
+    for rel in {gate.SNAPSHOT, obs.TOLERANCE_SOURCE, *packet.REHEARSAL_INPUT_FILES}:
         (root / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(_REPO / rel, root / rel)
     return root
@@ -63,7 +64,7 @@ def test_the_committed_packet_is_what_the_script_computes_and_the_evidence_is_wh
     assert (_REPO / packet.RENDERING).read_text() == packet.render_markdown(record)
     assert record["held_runs"] == obs.held_runs(_REPO) == [_HELD]
     assert record["evidence_whole"] is True
-    assert len(record["evidence"][_HELD]["checks"]) == 10 and all(c["holds"] for c in record["evidence"][_HELD]["checks"])
+    assert len(record["evidence"][_HELD]["checks"]) == 12 and all(c["holds"] for c in record["evidence"][_HELD]["checks"])
 
 
 def test_the_receipt_is_of_the_bytes_committed_pinned_and_archived() -> None:
@@ -125,6 +126,16 @@ def _drop_observation(root: Path) -> None:
     _edit_json(root / ea.MANIFEST, lambda m: m.__setitem__("objects", [e for e in m["objects"] if e["object"] != rel]))
 
 
+def _drop_observation_backing(root: Path) -> None:
+    rel = ea._observations(root, ea.load_manifest(root))[_HELD][0]["object"]
+
+    def edit(manifest: dict[str, Any]) -> None:
+        entry = next(e for e in manifest["objects"] if e["object"] == rel)
+        entry["backs"] = []
+
+    _edit_json(root / ea.MANIFEST, edit)
+
+
 _ATTACKS: list[tuple[str, Any, str]] = [
     (
         "a held report is edited",
@@ -155,6 +166,16 @@ _ATTACKS: list[tuple[str, Any, str]] = [
         "the archived observation is of an unfinished run",
         lambda root: _edit_json(_observation_path(root), lambda b: b["run"].__setitem__("status", "in_progress")),
         f"{ea.ARCHIVE}/ holds GitHub's answer for the run: finished, on that commit",
+    ),
+    (
+        "the archived observation object is edited without changing its JSON",
+        lambda root: _observation_path(root).write_bytes(_observation_path(root).read_bytes() + b"\n"),
+        "the archived observation object is named by the digest of its bytes",
+    ),
+    (
+        "the archived observation backs no report that names the run",
+        _drop_observation_backing,
+        "the archived observation is filed as backing an archived report that names the run",
     ),
     (
         "the archive and the run record disagree on how the run ended",
@@ -441,6 +462,8 @@ def test_the_stored_rehearsal_is_of_the_bytes_here_and_decides_nothing(record: d
     assert findings == [] and len(notes) == len(packet.DISPOSITIONS)
     assert stored["decision"] == packet.NOT_DECIDED and stored["held_runs"] == [_HELD]
     assert stored["inputs_sha256"] == packet.rehearsal_inputs(_REPO)
+    assert stored["input_files"] == packet.rehearsal_input_files(_REPO)
+    assert set(stored["input_files"]) == set(packet.REHEARSAL_INPUT_FILES)
     assert record["history_rehearsal"] == stored
     assert "## The same steps in clones that have this history" in packet.render_markdown(record)
     # nothing was moved in this tree by taking it
@@ -462,13 +485,27 @@ def test_the_rehearsed_paths_are_git_s_and_agree_with_the_copies_without_history
         assert in_clone == record["dispositions"][name]["gate_exit_code"], name
 
 
-def test_the_rehearsal_keeps_what_did_not_work_after_a_step() -> None:
-    """A negative reading stays: after `release` or `withdraw` this packet's own gate refuses until its files are removed, and the rewrites do not exit 0."""
+def test_the_rehearsal_shows_the_stale_packet_and_the_completed_post_decision_state() -> None:
+    """The negative intermediate state stays visible: the packet refuses until its files are removed; completion is then rehearsed."""
+    assert "FileNotFoundError" not in json.dumps(_rehearsal())
     stored = _rehearsal()["dispositions"]
+    rm_packet = f"git rm -q -r {packet.PACKET_DIR}"
+    rm_page = f"git rm -q {packet.RENDERING}"
     for name in ("release", "withdraw"):
         assert stored[name]["gates_after_the_rewrites"]["scripts/ci_held_owner_packet.py --check"]["exit_code"] != 0
-        assert stored[name]["gates_after_the_rewrites"]["scripts/evidence_archive.py --check"]["exit_code"] == 0
+        assert stored[name]["gates_after_the_rewrites"]["scripts/dinov2_owner_decision.py --check"]["exit_code"] == 0
+        assert stored[name]["rewrites"]["scripts/dinov2_owner_decision.py --write"] == 0
+        assert stored[name]["completion_steps"] == [rm_packet, rm_page]
+        assert any(line.startswith(f"D  {packet.PACKET_DIR}/") for line in stored[name]["changed_by_completion"])
+        assert any(line == f"D  {packet.RENDERING}" for line in stored[name]["changed_by_completion"])
+        final = stored[name]["gates_after_completion"]
+        assert final["scripts/ci_held_owner_packet.py --check"]["exit_code"] == 0
+        assert final["scripts/dinov2_owner_decision.py --check"]["exit_code"] == 0
+        assert final["scripts/evidence_archive.py --check"]["exit_code"] == 0
         assert set(stored[name]["rewrites"]) == {" ".join(c) for c in packet.REHEARSAL_REWRITES}
+    assert stored["release"]["gates_after_completion"]["scripts/check_ci_observations.py"]["exit_code"] == 1
+    assert stored["withdraw"]["gates_after_completion"]["scripts/check_ci_observations.py"]["exit_code"] == 0
+    assert stored["retain"]["completion_steps"] == [] and all(v["exit_code"] == 0 for v in stored["retain"]["gates_after_completion"].values())
 
 
 def test_a_rehearsal_of_other_bytes_a_decided_one_and_a_stray_file_are_refused(tmp_path: Path) -> None:
@@ -477,6 +514,10 @@ def test_a_rehearsal_of_other_bytes_a_decided_one_and_a_stray_file_are_refused(t
     report = root / obs.HELD_DIR / _HELD / obs.REEXTRACTION
     report.write_bytes(report.read_bytes() + b"\n")
     assert any("retake it" in f for f in packet.rehearsal_errors(root)[0])
+    root = _copy(tmp_path / "program")
+    program = root / "scripts" / "dinov2_owner_decision.py"
+    program.write_text(program.read_text() + "\n# a changed gate program\n")
+    assert any("gate programs" in f and "retake it" in f for f in packet.rehearsal_errors(root)[0])
     root = _copy(tmp_path / "decided")
     _edit_json(root / packet.REHEARSAL, lambda r: r.__setitem__("decision", "release"))
     assert any("decides nothing" in f for f in packet.rehearsal_errors(root)[0])

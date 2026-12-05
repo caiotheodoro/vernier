@@ -408,14 +408,18 @@ None of this describes the tree it sits in; `docs/archive/README.md` has the obj
   artifact receipt under `docs/observations/held-run-owner-packet/`; `make ci-held-owner-packet`,
   `make check-ci-held-owner-packet`) says whether the held evidence is whole and what the
   unchanged gate does after keeping the run held, filing it beside the others, or removing it.
-  The receipt is dated and was read from GitHub once (`make ci-held-owner-packet-observe`); the
+  The receipt is dated, was read from GitHub by `make ci-held-owner-packet-observe`, and keeps each
+  earlier dated fetch beside the digest served again; a refetch serving other bytes is refused. The
   artifact's expiry is on the page. `make ci-held-owner-packet-status` prints what moves with
   every integration and is stored nowhere. It chooses no disposition and writes no entry.
   Each disposition is also applied with git in a clone that has this history
-  (`make ci-held-owner-packet-rehearse`, record `history-rehearsal.json` beside the receipt): after
-  `release` or `withdraw`, `scripts/dinov2_owner_decision.py` ends on an uncaught error and the
-  packet's own gate refuses until its files are removed (D218). Wave 13's reports and red runs are
-  in `docs/archive/`; what they cite and the archive lacks is declared there.
+  (`make ci-held-owner-packet-rehearse`, record `history-rehearsal.json` beside the receipt), and the
+  rehearsal continues through the post-decision removal of the packet's own files (D226). The
+  intermediate state stays visible: after `release` or `withdraw` and before that removal the packet
+  refuses as a stale open-decision record; after it, the owner-decision package regenerates and says
+  nothing is held. Which gates then pass or refuse is in the generated table; it recommends none.
+  Wave 13's reports and red runs are in `docs/archive/`; what they cite and the archive lacks is
+  declared there.
 - **What that entry can be chosen from is computed, and nothing is chosen (D173).**
   `docs/DINOV2-OWNER-DECISION.md` (record: the `.json` beside it; `make dinov2-owner-decision`)
   holds each run's evidence, the spread between machines split into what raised the largest

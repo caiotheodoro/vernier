@@ -131,6 +131,35 @@ def test_a_stale_or_missing_file_is_refused(tmp_path: Path) -> None:
     assert any(pkg.RENDERING in finding and "missing" in finding for finding in pkg.check(tmp_path))
 
 
+def _copy_observations(tmp_path: Path) -> Path:
+    root = tmp_path / "copy"
+    shutil.copytree(_REPO / obs.OBSERVATIONS_DIR, root / obs.OBSERVATIONS_DIR)
+    for rel in (gate.SNAPSHOT, obs.TOLERANCE_SOURCE):
+        (root / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(_REPO / rel, root / rel)
+    return root
+
+
+@pytest.mark.parametrize("disposition", ["release", "withdraw"])
+def test_nothing_held_is_a_first_class_post_decision_state(tmp_path: Path, capsys: pytest.CaptureFixture[str], disposition: str) -> None:
+    """D218's uncaught path: once the held directory is gone, the package regenerates and says so."""
+    root = _copy_observations(tmp_path)
+    if disposition == "release":
+        shutil.move(str(root / obs.HELD_DIR / "46605091535"), str(root / obs.RUNS_DIR / "46605091535"))
+    shutil.rmtree(root / obs.HELD_DIR)
+    built = pkg.build(root)
+    assert built["held_runs"] == [] and f"No run is held under {obs.HELD_DIR}/" in built["what_this_is"]
+    assert built["after_the_owner_step"]["runs_moved"] == []
+    assert all(not entry["owner_steps"] for entry in built["options"].values())
+    assert pkg.main(["--root", str(root), "--write"]) == 0
+    assert "nothing is held" in capsys.readouterr().out
+    assert pkg.check(root) == []
+    assert pkg.main(["--root", str(root), "--check"]) == 0
+    lines = capsys.readouterr().out.strip().splitlines()
+    assert lines[-1] == f"dinov2-owner-decision: nothing is held under {obs.HELD_DIR}/."
+    assert "passes on everything committed" in (root / pkg.RENDERING).read_text()
+
+
 def test_its_reading_of_d141_is_the_rules_own(record: dict[str, Any]) -> None:
     admitted = obs.collect(_REPO)
     everything = admitted + obs.collect_held(_REPO)

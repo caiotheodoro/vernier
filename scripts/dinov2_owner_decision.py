@@ -538,15 +538,20 @@ def build(root: Path) -> dict[str, Any]:
             "owner_steps": _steps(option, held),
         }
     del next_machine["refused_nothing_d141_passes"]
+    what_this_is = (
+        "What the owner's decision on D141's comparison between machines can be read from, computed from the committed "
+        "reports and the committed rule. It decides nothing: the rule, its factors and the tolerances are as committed, "
+        "the held run is held, and `make check-ci-observations` ends with NOT CLOSED until a dated entry of the owner's "
+        "says which option holds. No option is recommended here."
+        if held
+        else "What the owner's decision on D141's comparison between machines can be read from, computed from the committed "
+        f"reports and the committed rule. No run is held under {obs.HELD_DIR}/ in this tree. The record is arithmetic on "
+        "the reports that remain; it decides nothing and recommends nothing."
+    )
     return {
         "schema": SCHEMA,
         "generated_by": GENERATED_BY,
-        "what_this_is": (
-            "What the owner's decision on D141's comparison between machines can be read from, computed from the committed "
-            "reports and the committed rule. It decides nothing: the rule, its factors and the tolerances are as committed, "
-            "the held run is held, and `make check-ci-observations` ends with NOT CLOSED until a dated entry of the owner's "
-            "says which option holds. No option is recommended here."
-        ),
+        "what_this_is": what_this_is,
         "rule": {"headroom_min": obs.HEADROOM_MIN, "headroom_max": obs.HEADROOM_MAX, "source": "scripts/dinov2_observations.py"},
         "held_runs": held,
         "evidence": _evidence(root),
@@ -649,7 +654,9 @@ def render_markdown(record: dict[str, Any]) -> str:
         "Each keeps D141's two band checks and differs in the comparison between machines. \"Weaker\" means: passes on everything "
         "committed, where D141 refuses.",
         "",
-        "| option | edits the rule | refuses on what is admitted | refuses on everything committed | weaker than D141 on this evidence | ever refuses where D141 passes | closes the held run |",
+        "| option | edits the rule | refuses on what is admitted | refuses on everything committed | weaker than D141 on this evidence | ever refuses where D141 passes | "
+        + ("closes the held run" if held else "passes on everything committed")
+        + " |",
         "|---|---|---|---|---|---|---|",
     ]
     for option, o in record["options"].items():

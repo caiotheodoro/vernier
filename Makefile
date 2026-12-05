@@ -611,7 +611,7 @@ ci-held-owner-packet-observe:  ## NETWORK, read-only GETs: fetch each held run's
 	python3 scripts/ci_held_owner_packet.py --observe-artifacts
 
 .PHONY: ci-held-owner-packet-rehearse
-ci-held-owner-packet-rehearse:  ## Offline, minutes, needs a clean tree: apply each disposition with git in its own clone of HEAD and write docs/observations/held-run-owner-packet/history-rehearsal.json (the paths git reports changed, and four committed gates' exit codes there before and after the generated records are rewritten). Moves nothing in this tree and chooses nothing. Then `make ci-held-owner-packet`.
+ci-held-owner-packet-rehearse:  ## Offline, minutes, needs a clean tree: apply each disposition with git in its own clone of HEAD and write docs/observations/held-run-owner-packet/history-rehearsal.json (the paths git reports changed, and four committed gates' exit codes after the step, after the generated records are rewritten, and after the packet-removal completion step when nothing is held). Moves nothing in this tree and chooses nothing. Then `make ci-held-owner-packet`.
 	python3 scripts/ci_held_owner_packet.py --rehearse-in-history
 
 BRANCH ?= $(shell git rev-parse --abbrev-ref HEAD)
