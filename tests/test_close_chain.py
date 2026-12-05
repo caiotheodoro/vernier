@@ -28,6 +28,7 @@ import hf_plan_continuity as hpc  # noqa: E402
 import privacy_receipt as pr  # noqa: E402
 import secret_scan  # noqa: E402
 import snapshot_freshness as sf  # noqa: E402
+import waiver_owner_decision_package as wodp  # noqa: E402
 import waiver_rehearsal_chain as wrc  # noqa: E402
 
 # --- the walk -------------------------------------------------------------------------------------
@@ -76,19 +77,24 @@ def test_every_single_displacement_of_a_writing_phase_is_refused_or_is_a_known_f
         ("space-stats", "content"),
         ("paper-read-accounts", "space-stats"),
         ("removal-patch", "paper-read-accounts"),
-        ("runbook-rehearsal", "snapshots"),
-        ("runbook-rehearsal", "hf-plan-continuity"),
-        ("runbook-rehearsal", "ci-runs-record"),
-        ("runbook-rehearsal", "ci-red-ledger"),
         ("hf-plan-continuity", "ci-runs-record"),
         ("hf-plan-continuity", "ci-red-ledger"),
         ("privacy-absence", "paper-stamp"),
         # `close-runs-settled` writes nothing and retakes no record, so this walk lets an offline
         # record pass it, and lets the absence record come before it. The second is not free:
         # `close_runs.walk` refuses it (tests/test_close_runs.py), since it has the runs this walk lacks.
-        ("runbook-rehearsal", "close-runs-settled"),
+        # The runbook rehearsal is not free across these phases any longer: the owner package reads
+        # its record, so moving the rehearsal later would leave the package behind (B2's cascade).
         ("hf-plan-continuity", "close-runs-settled"),
         ("privacy-absence", "ci-red-ledger"),
+        # The owner package is cheap and offline. The walk lets it move across network and
+        # run-record phases that neither read it nor write anything it reads; the close's own
+        # order still keeps it immediately after the rehearsals and long before the candidate.
+        ("waiver-owner-package", "snapshots"),
+        ("waiver-owner-package", "hf-plan-continuity"),
+        ("waiver-owner-package", "ci-runs-record"),
+        ("waiver-owner-package", "ci-red-ledger"),
+        ("waiver-owner-package", "close-runs-settled"),
     }, sorted(free)
 
 
@@ -105,7 +111,7 @@ def test_impact_follows_a_retake_to_what_it_writes() -> None:
     entry = cc.impact(["docs/DECISIONS.md"])
     # the page accounts read the decision log (a read in the ledger names its entry), and their phase
     # rewrites the handoff's statement about the candidate record, so the removal patch follows
-    assert entry["redo"][:6] == ["paper-read-accounts", "space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "snapshots"]
+    assert entry["redo"][:7] == ["paper-read-accounts", "space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package", "snapshots"]
     assert {"hf-plan", "availability"} <= set(entry["stale"]) and "hf-plan" not in entry["stale_directly"]
     assert entry["pushes_after"] == ["push-1", "push-2", "push-3"]
     ledger = cc.impact([cc.LEDGER[0]])
@@ -113,6 +119,21 @@ def test_impact_follows_a_retake_to_what_it_writes() -> None:
     assert cc.impact([cc.HANDOFF_BLOCK])["stale_directly"].keys() == {"paper-stamp"}
     assert "removal-patch" in cc.impact([cc.HANDOFF])["stale_directly"]
     assert cc.impact([])["redo"] == []
+
+
+def test_either_rehearsal_record_cascades_to_the_owner_package_before_the_close() -> None:
+    """B2's regression in the dependency model: a retaken rehearsal cannot leave the owner
+    package behind. The runbook record is deliberately a wide read of the package, so its
+    retake forces the cheap regeneration too even when the package's bytes would not move."""
+    for path, upstream in ((cc.FOLLOWUP[0], "runbook-rehearsal"), (cc.OWNER[0], None)):
+        found = cc.impact([path])
+        assert "waiver-owner-package" in found["stale_directly"], (path, found)
+        redo = found["redo"]
+        assert "waiver-owner-package" in redo
+        if upstream is not None:
+            assert redo.index(upstream) < redo.index("waiver-owner-package"), redo
+        assert redo.index("waiver-owner-package") < redo.index("privacy-absence") < redo.index("ci-record-close"), redo
+        assert "push-2" in found["pushes_after"] and "push-3" in found["pushes_after"]
 
 
 # --- the tables, held to what they stand for ------------------------------------------------------
@@ -147,6 +168,26 @@ def test_the_phases_write_what_the_waiver_chain_declares_and_keep_its_order() ->
     for phase in cc.ORDER:
         for target in re.findall(r"make ([a-z0-9-]+)", phase.command):
             assert re.search(rf"^{re.escape(target)}:", makefile, re.M), (phase.key, target)
+
+
+def test_the_owner_package_is_a_close_record_after_both_rehearsals_and_its_reads_cover_the_generator() -> None:
+    record = cc.BY_RECORD["waiver-owner-package"]
+    phase = next(p for p in cc.ORDER if p.key == "waiver-owner-package")
+    assert record.files == cc.OWNER_PACKAGE == (wodp.RECORD, wodp.RENDERING)
+    assert record.gate == "make check-waiver-owner-d149-d211"
+    assert phase.command == "make waiver-owner-d149-d211" and phase.writes == record.files and phase.retakes == (record.key,)
+    assert set(phase.requires) == {"post-delete-rehearsal", "runbook-rehearsal"}
+    order = [p.key for p in cc.ORDER]
+    assert order.index("runbook-rehearsal") < order.index(record.key) < order.index("push-1")
+    assert record.key in cc.VALIDATE_HELD and record.key in cc.PUSH_CANDIDATE.requires and record.key in cc.ABSENCE_PHASE.requires
+    for rel in (*wodp.EVIDENCE, *cc.OWNER):
+        assert cc.hits(record, rel), rel
+    for rel in (
+        "scripts/history_waiver_followup.py", "scripts/waiver_equality_rule_analysis.py",
+        "scripts/waiver_rule_decision.py", "scripts/waiver_owner_decision_package.py",
+        "tests/test_history_waiver_followup.py", "tests/test_waiver_rule_decision.py",
+    ):
+        assert cc.hits(record, rel), rel
 
 
 def test_the_plan_reads_every_tracked_file_it_staged_and_every_space_build_input() -> None:

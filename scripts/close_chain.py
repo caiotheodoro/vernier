@@ -64,6 +64,7 @@ DOC = "docs/CLOSE-CHAIN.md"
 STATS = "space/public/data/stats.json"
 FOLLOWUP = ("docs/HISTORY-WAIVER-FOLLOWUP.json", "docs/HISTORY-WAIVER-FOLLOWUP.md")
 OWNER = ("docs/HISTORY-WAIVER-OWNER-CHECK.json", "docs/HISTORY-WAIVER-OWNER-CHECK.md")
+OWNER_PACKAGE = ("docs/WAIVER-OWNER-D149-D211.json", "docs/WAIVER-OWNER-D149-D211.md")
 PATCH = "docs/patches/history-waiver-removal.patch"
 PLAN = ("docs/HF-PUBLISH-PLAN.json", "docs/HF-PUBLISH-PLAN.md")
 AVAILABILITY = ("docs/AVAILABILITY.json", "docs/AVAILABILITY.md")
@@ -137,6 +138,16 @@ RECORDS: tuple[Record, ...] = (
         gate="make waiver-owner-check", why="the runbook's lines as printed, the patch's digest, a post-delete rehearsal of this checkout",
     ),  # fmt: skip
     Record(
+        "waiver-owner-package", OWNER_PACKAGE,
+        (
+            *FOLLOWUP, *OWNER, "docs/observations/waiver-rehearsal/**",
+            "scripts/history_waiver_followup.py", "scripts/waiver_equality_rule_analysis.py", "scripts/waiver_rule_decision.py", "scripts/waiver_owner_decision_package.py",
+            "tests/test_history_waiver_*.py", "tests/test_waiver_*.py",
+        ),
+        gate="make check-waiver-owner-d149-d211",
+        why="the owner package's rehearsal and probe evidence; the runbook record is a deliberate wide read, so retaking either rehearsal forces this cheap regeneration before the close",
+    ),  # fmt: skip
+    Record(
         "paper-read-accounts", PAPER_ACCOUNTS,
         ("paper/**", *PAPER_RECORDED_OUTSIDE, *PAPER_CANDIDATE, PAPER_LEDGER, "docs/PAPER-READ.md", *PAPER_DEFECT_DOCUMENTS, "docs/DECISIONS.md", HANDOFF, DOC, "Makefile"),
         tolerates=(STAMP_LINE, HANDOFF_BLOCK),
@@ -178,7 +189,7 @@ RECORDS: tuple[Record, ...] = (
     ),  # fmt: skip
 )
 BY_RECORD = {r.key: r for r in RECORDS}
-VALIDATE_HELD = ("space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "paper-read-accounts", "hf-plan", "availability")
+VALIDATE_HELD = ("space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package", "paper-read-accounts", "hf-plan", "availability")
 ALL_RECORDS = tuple(r.key for r in RECORDS)
 
 CONTENT = Phase(
@@ -196,6 +207,10 @@ POST_DELETE = Phase(
     what="slow, offline; `make -k validate` on the tree the removal leaves. `make waiver-rehearsal-preflight` first",
 )  # fmt: skip
 RUNBOOK = Phase("runbook-rehearsal", "make waiver-runbook-rehearse", OWNER, retakes=("runbook-rehearsal",), requires=("removal-patch", "post-delete-rehearsal"), what="slow, offline")
+WAIVER_OWNER_PACKAGE = Phase(
+    "waiver-owner-package", "make waiver-owner-d149-d211", OWNER_PACKAGE, retakes=("waiver-owner-package",), requires=("post-delete-rehearsal", "runbook-rehearsal"),
+    what="offline, cheap; after either rehearsal so the owner package cannot carry a rehearsal record that has been retaken",
+)  # fmt: skip
 PUSH_SNAPSHOT_HEAD = Phase("push-1", "git push", push=True, what="the head the snapshots are taken on; its hosted run is red (the snapshots are stale on it) and is ledgered below")
 SNAPSHOTS = Phase(
     "snapshots", "make space && make hf-plan && make availability", (*PLAN, *AVAILABILITY), retakes=("hf-plan", "availability"), requires=("space-stats",), pushed=True,
@@ -225,12 +240,12 @@ CLOSE_STAMP = Phase("ci-record-close-stamp", "(the same command, its second comm
 PUSH_CLOSED = Phase("push-3", "git push", push=True, requires=ALL_RECORDS, what="the closed head")
 CLOSED = Phase(
     "closed",
-    "make check-ci-record-close && make check-privacy-receipt CLOSE=1 && make check-ci-red-history STRICT=1 && make check-paper-stamp && make waiver-chain-status && make check-paper-read-accounts CLOSE=1 && make close-runs-witness",
-    requires=ALL_RECORDS, what="offline, writes nothing; all seven exit 0 on the closed head (the last prints its run as owed: no commit records its own run)",
+    "make check-ci-record-close && make check-privacy-receipt CLOSE=1 && make check-ci-red-history STRICT=1 && make check-paper-stamp && make waiver-chain-status && make check-waiver-owner-d149-d211 && make check-paper-read-accounts CLOSE=1 && make close-runs-witness",
+    requires=ALL_RECORDS, what="offline, writes nothing; all eight exit 0 on the closed head (the last prints its run as owed: no commit records its own run)",
 )  # fmt: skip
 
 ORDER: tuple[Phase, ...] = (
-    CONTENT, PAPER_ACCOUNTS_PHASE, SPACE_STATS, REMOVAL_PATCH, POST_DELETE, RUNBOOK, PUSH_SNAPSHOT_HEAD, SNAPSHOTS, CONTINUITY_PHASE,
+    CONTENT, PAPER_ACCOUNTS_PHASE, SPACE_STATS, REMOVAL_PATCH, POST_DELETE, RUNBOOK, WAIVER_OWNER_PACKAGE, PUSH_SNAPSHOT_HEAD, SNAPSHOTS, CONTINUITY_PHASE,
     RUN_RECORD_PHASE, LEDGER_PHASE, RUNS_SETTLED, ABSENCE_PHASE, STAMP_PHASE, PUSH_CANDIDATE, CLOSE_RECORD, CLOSE_STAMP, PUSH_CLOSED, CLOSED,
 )  # fmt: skip
 
@@ -342,6 +357,21 @@ CONTROLS: tuple[Control, ...] = (
         "entry-after-the-rehearsal", "a decision entry appended after the post-delete rehearsal (what D194's commit did to the tenth wave's record)",
         _inserted(ORDER, _edit("late-entry", "docs/DECISIONS.md"), "runbook-rehearsal"),
         ("needs `post-delete-rehearsal`, which `late-entry` made stale", "needs `space-stats`, which `late-entry` made stale"),
+    ),  # fmt: skip
+    Control(
+        "close-without-the-owner-package", "the close as wave 15 ran it: the owner package is never retaken after the waiver rehearsals (the fifteenth verifier's B2)",
+        tuple(p for p in ORDER if p.key != "waiver-owner-package"),
+        ("`privacy-absence` needs `waiver-owner-package`, which no earlier phase has taken", "`waiver-owner-package` is never taken"),
+    ),  # fmt: skip
+    Control(
+        "post-delete-rehearsal-after-the-owner-package", "the post-delete rehearsal retaken after the owner package and the package left as it was",
+        _inserted(ORDER, Phase("late-post-delete-rehearsal", "make waiver-followup-rehearse", FOLLOWUP), "waiver-owner-package"),
+        ("needs `waiver-owner-package`, which `late-post-delete-rehearsal` made stale", "`waiver-owner-package` does not stand at the end"),
+    ),  # fmt: skip
+    Control(
+        "runbook-rehearsal-after-the-owner-package", "the runbook rehearsal retaken after the owner package and the package left as it was",
+        _inserted(ORDER, Phase("late-runbook-rehearsal", "make waiver-runbook-rehearse", OWNER), "waiver-owner-package"),
+        ("needs `waiver-owner-package`, which `late-runbook-rehearsal` made stale", "`waiver-owner-package` does not stand at the end"),
     ),  # fmt: skip
     Control(
         "test-added-after-the-snapshots", "a test file added after the snapshots: the Space counts tests, and both snapshots hash the count",
@@ -540,6 +570,7 @@ def standings(root: Path) -> dict[str, list[str]]:
     if code != 0:
         out["ci-red-ledger"].append(f"`make check-ci-red-history STRICT=1` exits {code}: {last}")
     for key, argv in (
+        ("waiver-owner-package", ("scripts/waiver_owner_decision_package.py", "--check")),
         ("paper-read-accounts", ("scripts/paper_rc_reconcile.py", "--accounts", "--close")),
         ("privacy-absence", ("scripts/privacy_receipt.py", "close-plan")),
         ("ci-run-record", ("scripts/ci_record_close.py", "--check")),
