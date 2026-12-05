@@ -1,0 +1,5 @@
+start=2026-12-04T09:22:06Z
+python3 scripts/history_waiver_owner.py rehearse-runbook
+history-waiver-owner: wrote docs/HISTORY-WAIVER-OWNER-CHECK.json and docs/HISTORY-WAIVER-OWNER-CHECK.md; the runbook as printed: holds.
+rc=0
+end=2026-12-04T09:44:49Z

@@ -934,6 +934,51 @@
       "title": "run 47227615101"
     },
     {
+      "backs": [
+        "docs/archive/objects/34cb66e26a9b4e4840f1a40111fe6b247419c6f220fdbdd18f286dfb26ef3fed.md",
+        "docs/archive/objects/447453fc75ab38076f43e6e110194a949ade03980f70955041bf5b25cb0ff2d6.md"
+      ],
+      "bytes": 9471,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/33b0e1ee77bb124a4a184133bcbac08afa9763db238562d42c0d644dca235098.json",
+      "sha256": "33b0e1ee77bb124a4a184133bcbac08afa9763db238562d42c0d644dca235098",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/47309593633",
+        "retrieved_utc": "2026-12-05T12:06:13Z"
+      },
+      "title": "run 47309593633"
+    },
+    {
+      "backs": [
+        "docs/archive/objects/34cb66e26a9b4e4840f1a40111fe6b247419c6f220fdbdd18f286dfb26ef3fed.md",
+        "docs/archive/objects/447453fc75ab38076f43e6e110194a949ade03980f70955041bf5b25cb0ff2d6.md"
+      ],
+      "bytes": 6901,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/0336f2b58836cbce3fab9e6a9d7c90c348e9be733eb4066b4185037f5cc9aa1c.json",
+      "sha256": "0336f2b58836cbce3fab9e6a9d7c90c348e9be733eb4066b4185037f5cc9aa1c",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/47322167089",
+        "retrieved_utc": "2026-12-05T12:06:15Z"
+      },
+      "title": "run 47322167089"
+    },
+    {
+      "backs": [
+        "docs/archive/objects/34cb66e26a9b4e4840f1a40111fe6b247419c6f220fdbdd18f286dfb26ef3fed.md",
+        "docs/archive/objects/447453fc75ab38076f43e6e110194a949ade03980f70955041bf5b25cb0ff2d6.md"
+      ],
+      "bytes": 6901,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/1f9717e6fc53fd42fc1aa155744331d5f00c4c633690d27e7f59ea763195d0ca.json",
+      "sha256": "1f9717e6fc53fd42fc1aa155744331d5f00c4c633690d27e7f59ea763195d0ca",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/47331056123",
+        "retrieved_utc": "2026-12-05T12:06:16Z"
+      },
+      "title": "run 47331056123"
+    },
+    {
       "archived": {
         "at_commit": "9e6a9d996a846c39012c9dc96f26b4d8a9b82a5e",
         "utc": "2026-12-04T02:00:55Z"
@@ -1037,6 +1082,210 @@
     },
     {
       "archived": {
+        "at_commit": "95d95b8b4c1bc27192a7c6b358bbb3e269829328",
+        "utc": "2026-12-05T12:07:04Z"
+      },
+      "bytes": 6783,
+      "cited_as": ".git/w14-int/NOTES.md",
+      "cited_by": "docs/archive/objects/34cb66e26a9b4e4840f1a40111fe6b247419c6f220fdbdd18f286dfb26ef3fed.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/5f44c6136e8c86ccf47bb6d82f3efa8689726d2162db97ada7b6f275948621f0.md",
+      "sha256": "5f44c6136e8c86ccf47bb6d82f3efa8689726d2162db97ada7b6f275948621f0",
+      "source": {
+        "file_name": "NOTES.md",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "NOTES.md, cited by the wave 14 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "95d95b8b4c1bc27192a7c6b358bbb3e269829328",
+        "utc": "2026-12-05T12:07:00Z"
+      },
+      "bytes": 43226,
+      "cited_as": "baseline-b98baf3.log",
+      "cited_by": "docs/archive/objects/34cb66e26a9b4e4840f1a40111fe6b247419c6f220fdbdd18f286dfb26ef3fed.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/4adbbf678537a5dc1e17851d4f326e4442804d20fb280f183d2a8c195fd81d54.log",
+      "sha256": "4adbbf678537a5dc1e17851d4f326e4442804d20fb280f183d2a8c195fd81d54",
+      "source": {
+        "file_name": "baseline-b98baf3.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "baseline-b98baf3.log, cited by the wave 14 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "95d95b8b4c1bc27192a7c6b358bbb3e269829328",
+        "utc": "2026-12-05T12:07:01Z"
+      },
+      "bytes": 16193,
+      "cited_as": "c10-ci-runs.log",
+      "cited_by": "docs/archive/objects/34cb66e26a9b4e4840f1a40111fe6b247419c6f220fdbdd18f286dfb26ef3fed.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/c9eab65668302afbd8a9f03afa1513e71b5064e50a4787b57598d8337c5345a2.log",
+      "sha256": "c9eab65668302afbd8a9f03afa1513e71b5064e50a4787b57598d8337c5345a2",
+      "source": {
+        "file_name": "c10-ci-runs.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "c10-ci-runs.log, cited by the wave 14 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "95d95b8b4c1bc27192a7c6b358bbb3e269829328",
+        "utc": "2026-12-05T12:07:01Z"
+      },
+      "bytes": 17875,
+      "cited_as": "c10b-ci-runs.log",
+      "cited_by": "docs/archive/objects/34cb66e26a9b4e4840f1a40111fe6b247419c6f220fdbdd18f286dfb26ef3fed.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/60ebfec37926f485b64bf884072b3ca9fe825899bec42de33da2e55d0de5a66d.log",
+      "sha256": "60ebfec37926f485b64bf884072b3ca9fe825899bec42de33da2e55d0de5a66d",
+      "source": {
+        "file_name": "c10b-ci-runs.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "c10b-ci-runs.log, cited by the wave 14 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "95d95b8b4c1bc27192a7c6b358bbb3e269829328",
+        "utc": "2026-12-05T12:07:01Z"
+      },
+      "bytes": 1052,
+      "cited_as": "c11-ledger.log",
+      "cited_by": "docs/archive/objects/34cb66e26a9b4e4840f1a40111fe6b247419c6f220fdbdd18f286dfb26ef3fed.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/876511170720b2520fd1a16a97be1c3b40a78343928842a6ae3f026997ef2779.log",
+      "sha256": "876511170720b2520fd1a16a97be1c3b40a78343928842a6ae3f026997ef2779",
+      "source": {
+        "file_name": "c11-ledger.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "c11-ledger.log, cited by the wave 14 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "95d95b8b4c1bc27192a7c6b358bbb3e269829328",
+        "utc": "2026-12-05T12:07:01Z"
+      },
+      "bytes": 1421,
+      "cited_as": "c11b-strict.log",
+      "cited_by": "docs/archive/objects/34cb66e26a9b4e4840f1a40111fe6b247419c6f220fdbdd18f286dfb26ef3fed.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/ba790780ebd5ccbf4d4ec71110643d9ed4d7e30acae7ab367f71e74c1067daef.log",
+      "sha256": "ba790780ebd5ccbf4d4ec71110643d9ed4d7e30acae7ab367f71e74c1067daef",
+      "source": {
+        "file_name": "c11b-strict.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "c11b-strict.log, cited by the wave 14 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "95d95b8b4c1bc27192a7c6b358bbb3e269829328",
+        "utc": "2026-12-05T12:07:02Z"
+      },
+      "bytes": 334,
+      "cited_as": "c13-absence.log",
+      "cited_by": "docs/archive/objects/34cb66e26a9b4e4840f1a40111fe6b247419c6f220fdbdd18f286dfb26ef3fed.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/f604017a3177bb000792bd4f5e5012f338830f3485ccc884afa04487f7420b4b.log",
+      "sha256": "f604017a3177bb000792bd4f5e5012f338830f3485ccc884afa04487f7420b4b",
+      "source": {
+        "file_name": "c13-absence.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "c13-absence.log, cited by the wave 14 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "95d95b8b4c1bc27192a7c6b358bbb3e269829328",
+        "utc": "2026-12-05T12:07:02Z"
+      },
+      "bytes": 78,
+      "cited_as": "c14-paper.log",
+      "cited_by": "docs/archive/objects/34cb66e26a9b4e4840f1a40111fe6b247419c6f220fdbdd18f286dfb26ef3fed.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/ecfc372df067ae8969c72c581aa13a5c4309bb504f3995424839cb29a74c51a4.log",
+      "sha256": "ecfc372df067ae8969c72c581aa13a5c4309bb504f3995424839cb29a74c51a4",
+      "source": {
+        "file_name": "c14-paper.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "c14-paper.log, cited by the wave 14 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "95d95b8b4c1bc27192a7c6b358bbb3e269829328",
+        "utc": "2026-12-05T12:07:02Z"
+      },
+      "bytes": 753,
+      "cited_as": "c16-close.log",
+      "cited_by": "docs/archive/objects/34cb66e26a9b4e4840f1a40111fe6b247419c6f220fdbdd18f286dfb26ef3fed.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/5393323e23358797197aea236a524de8ab2b607512c4700bf849de6050fa1356.log",
+      "sha256": "5393323e23358797197aea236a524de8ab2b607512c4700bf849de6050fa1356",
+      "source": {
+        "file_name": "c16-close.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "c16-close.log, cited by the wave 14 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "95d95b8b4c1bc27192a7c6b358bbb3e269829328",
+        "utc": "2026-12-05T12:07:02Z"
+      },
+      "bytes": 12145,
+      "cited_as": "c19-closed.log",
+      "cited_by": "docs/archive/objects/34cb66e26a9b4e4840f1a40111fe6b247419c6f220fdbdd18f286dfb26ef3fed.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/e4cf937c352cde97e7fb6f9e20f14b1ce0aace985e57ecb48cdb105de4cc3776.log",
+      "sha256": "e4cf937c352cde97e7fb6f9e20f14b1ce0aace985e57ecb48cdb105de4cc3776",
+      "source": {
+        "file_name": "c19-closed.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "c19-closed.log, cited by the wave 14 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "95d95b8b4c1bc27192a7c6b358bbb3e269829328",
+        "utc": "2026-12-05T12:07:03Z"
+      },
+      "bytes": 184,
+      "cited_as": "c2-rehearse.log",
+      "cited_by": "docs/archive/objects/34cb66e26a9b4e4840f1a40111fe6b247419c6f220fdbdd18f286dfb26ef3fed.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/a15cd1b24f281157368f6a4ebc0989bc9c0c6bd3845945d43ab5b83b7a726022.log",
+      "sha256": "a15cd1b24f281157368f6a4ebc0989bc9c0c6bd3845945d43ab5b83b7a726022",
+      "source": {
+        "file_name": "c2-rehearse.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "c2-rehearse.log, cited by the wave 14 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "95d95b8b4c1bc27192a7c6b358bbb3e269829328",
+        "utc": "2026-12-05T12:07:03Z"
+      },
+      "bytes": 250,
+      "cited_as": "c6b-runbook.log",
+      "cited_by": "docs/archive/objects/34cb66e26a9b4e4840f1a40111fe6b247419c6f220fdbdd18f286dfb26ef3fed.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/ab7e246e2f06f48e48d455fe428e4504ca14636dc655101dca7a1482e05b9ad2.log",
+      "sha256": "ab7e246e2f06f48e48d455fe428e4504ca14636dc655101dca7a1482e05b9ad2",
+      "source": {
+        "file_name": "c6b-runbook.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "c6b-runbook.log, cited by the wave 14 integration report"
+    },
+    {
+      "archived": {
         "at_commit": "617f0d53954f47e08e66c3b22538c54e5fc51231",
         "utc": "2026-12-03T17:20:40Z"
       },
@@ -1088,6 +1337,23 @@
     },
     {
       "archived": {
+        "at_commit": "95d95b8b4c1bc27192a7c6b358bbb3e269829328",
+        "utc": "2026-12-05T12:07:03Z"
+      },
+      "bytes": 152339,
+      "cited_as": "hosted-47309593633-validate.log",
+      "cited_by": "docs/archive/objects/34cb66e26a9b4e4840f1a40111fe6b247419c6f220fdbdd18f286dfb26ef3fed.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/7fa4769e1383ca9aeee7624042b0622fbe08f6756ae72359cc9028f481a67db5.log",
+      "sha256": "7fa4769e1383ca9aeee7624042b0622fbe08f6756ae72359cc9028f481a67db5",
+      "source": {
+        "file_name": "hosted-47309593633-validate.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "hosted-47309593633-validate.log, cited by the wave 14 integration report"
+    },
+    {
+      "archived": {
         "at_commit": "6840bd37b17856b80acb9e2a54101e010173158f",
         "utc": "2026-12-02T12:59:57Z"
       },
@@ -1105,6 +1371,57 @@
     },
     {
       "archived": {
+        "at_commit": "95d95b8b4c1bc27192a7c6b358bbb3e269829328",
+        "utc": "2026-12-05T12:07:05Z"
+      },
+      "bytes": 32210,
+      "cited_as": "logs/orchestrator-validate-95d95b8.log",
+      "cited_by": "docs/archive/objects/447453fc75ab38076f43e6e110194a949ade03980f70955041bf5b25cb0ff2d6.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/73e707c45074e2672b631383a89500d33576fcb96835e450abe6e6572d370d59.log",
+      "sha256": "73e707c45074e2672b631383a89500d33576fcb96835e450abe6e6572d370d59",
+      "source": {
+        "file_name": "orchestrator-validate-95d95b8.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "orchestrator-validate-95d95b8.log, cited by the wave 14 independent verifier report"
+    },
+    {
+      "archived": {
+        "at_commit": "95d95b8b4c1bc27192a7c6b358bbb3e269829328",
+        "utc": "2026-12-05T12:07:05Z"
+      },
+      "bytes": 70352,
+      "cited_as": "logs/orchestrator-validate-95d95b8.python315-missing-deps-rc2.log",
+      "cited_by": "docs/archive/objects/447453fc75ab38076f43e6e110194a949ade03980f70955041bf5b25cb0ff2d6.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/8b7e124d5f15e902507024290455a439365afbcdba4f8f4ee2451beac1ed3a86.log",
+      "sha256": "8b7e124d5f15e902507024290455a439365afbcdba4f8f4ee2451beac1ed3a86",
+      "source": {
+        "file_name": "orchestrator-validate-95d95b8.python315-missing-deps-rc2.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "orchestrator-validate-95d95b8.python315-missing-deps-rc2.log, cited by the wave 14 independent verifier report"
+    },
+    {
+      "archived": {
+        "at_commit": "95d95b8b4c1bc27192a7c6b358bbb3e269829328",
+        "utc": "2026-12-05T12:07:05Z"
+      },
+      "bytes": 63082,
+      "cited_as": "logs/orchestrator-validate-95d95b8.system-python-rc2.log",
+      "cited_by": "docs/archive/objects/447453fc75ab38076f43e6e110194a949ade03980f70955041bf5b25cb0ff2d6.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/7fcce0ced1a406a79b2908596756654f42235cf2d1764c4d5da7b95ec233a383.log",
+      "sha256": "7fcce0ced1a406a79b2908596756654f42235cf2d1764c4d5da7b95ec233a383",
+      "source": {
+        "file_name": "orchestrator-validate-95d95b8.system-python-rc2.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "orchestrator-validate-95d95b8.system-python-rc2.log, cited by the wave 14 independent verifier report"
+    },
+    {
+      "archived": {
         "at_commit": "6840bd37b17856b80acb9e2a54101e010173158f",
         "utc": "2026-12-02T12:59:56Z"
       },
@@ -1119,6 +1436,23 @@
         "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
       },
       "title": "pytest-full-1.log, cited by the wave 8 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "95d95b8b4c1bc27192a7c6b358bbb3e269829328",
+        "utc": "2026-12-05T12:07:03Z"
+      },
+      "bytes": 35905,
+      "cited_as": "rehearse-validate-b98baf3.log",
+      "cited_by": "docs/archive/objects/34cb66e26a9b4e4840f1a40111fe6b247419c6f220fdbdd18f286dfb26ef3fed.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/3005a51524a9d45669086cb85281fe42596363b0d81753bdf05b04faba6873c3.log",
+      "sha256": "3005a51524a9d45669086cb85281fe42596363b0d81753bdf05b04faba6873c3",
+      "source": {
+        "file_name": "rehearse-validate-b98baf3.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "rehearse-validate-b98baf3.log, cited by the wave 14 integration report"
     },
     {
       "archived": {
@@ -1153,6 +1487,74 @@
         "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
       },
       "title": "rehearse2.log, cited by the wave 13 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "95d95b8b4c1bc27192a7c6b358bbb3e269829328",
+        "utc": "2026-12-05T12:07:05Z"
+      },
+      "bytes": 46222,
+      "cited_as": ".git/w14-verify/runs.json",
+      "cited_by": "docs/archive/objects/447453fc75ab38076f43e6e110194a949ade03980f70955041bf5b25cb0ff2d6.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/9673744daf076dccaaac34a4aa94470446ae2fea9e1894e6757e695c69bbc2f9.json",
+      "sha256": "9673744daf076dccaaac34a4aa94470446ae2fea9e1894e6757e695c69bbc2f9",
+      "source": {
+        "file_name": "runs.json",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "runs.json, cited by the wave 14 independent verifier report"
+    },
+    {
+      "archived": {
+        "at_commit": "95d95b8b4c1bc27192a7c6b358bbb3e269829328",
+        "utc": "2026-12-05T12:07:04Z"
+      },
+      "bytes": 1500,
+      "cited_as": "subset2.log",
+      "cited_by": "docs/archive/objects/34cb66e26a9b4e4840f1a40111fe6b247419c6f220fdbdd18f286dfb26ef3fed.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/bc27488307b9cdee3869bb7a3f21830c4e1d35202cc2a2ede7105b00c5389c81.log",
+      "sha256": "bc27488307b9cdee3869bb7a3f21830c4e1d35202cc2a2ede7105b00c5389c81",
+      "source": {
+        "file_name": "subset2.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "subset2.log, cited by the wave 14 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "95d95b8b4c1bc27192a7c6b358bbb3e269829328",
+        "utc": "2026-12-05T12:07:04Z"
+      },
+      "bytes": 1570,
+      "cited_as": "subset3.log",
+      "cited_by": "docs/archive/objects/34cb66e26a9b4e4840f1a40111fe6b247419c6f220fdbdd18f286dfb26ef3fed.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/439063b80da3aa69ab8f9c21d524cb7e8fa8e30fe7604b41e52948d3ece64824.log",
+      "sha256": "439063b80da3aa69ab8f9c21d524cb7e8fa8e30fe7604b41e52948d3ece64824",
+      "source": {
+        "file_name": "subset3.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "subset3.log, cited by the wave 14 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "95d95b8b4c1bc27192a7c6b358bbb3e269829328",
+        "utc": "2026-12-05T12:07:04Z"
+      },
+      "bytes": 32072,
+      "cited_as": "validate-5350b4c.log",
+      "cited_by": "docs/archive/objects/34cb66e26a9b4e4840f1a40111fe6b247419c6f220fdbdd18f286dfb26ef3fed.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/194f2943d028db8030eae0ceca69ed5d356bc911ed31c7dead5ab0c001eb0d87.log",
+      "sha256": "194f2943d028db8030eae0ceca69ed5d356bc911ed31c7dead5ab0c001eb0d87",
+      "source": {
+        "file_name": "validate-5350b4c.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "validate-5350b4c.log, cited by the wave 14 integration report"
     },
     {
       "archived": {
@@ -1406,6 +1808,48 @@
       },
       "title": "wave 13 integration report",
       "wave": 13
+    },
+    {
+      "archived": {
+        "at_commit": "95d95b8b4c1bc27192a7c6b358bbb3e269829328",
+        "utc": "2026-12-05T12:06:11Z"
+      },
+      "bytes": 13509,
+      "describes": {
+        "branch": "hillclimb/w14-integrated-vernier",
+        "commit": "95d95b8b4c1bc27192a7c6b358bbb3e269829328"
+      },
+      "kind": "report",
+      "object": "docs/archive/objects/447453fc75ab38076f43e6e110194a949ade03980f70955041bf5b25cb0ff2d6.md",
+      "role": "independent-verifier-report",
+      "sha256": "447453fc75ab38076f43e6e110194a949ade03980f70955041bf5b25cb0ff2d6",
+      "source": {
+        "file_name": "vernier-verifier.md",
+        "written": "outside the repository, about the commit named; not generated from the tree and held to nothing in it"
+      },
+      "title": "wave 14 independent verifier report",
+      "wave": 14
+    },
+    {
+      "archived": {
+        "at_commit": "95d95b8b4c1bc27192a7c6b358bbb3e269829328",
+        "utc": "2026-12-05T12:06:11Z"
+      },
+      "bytes": 17833,
+      "describes": {
+        "branch": "hillclimb/w14-integrated-vernier",
+        "commit": "95d95b8b4c1bc27192a7c6b358bbb3e269829328"
+      },
+      "kind": "report",
+      "object": "docs/archive/objects/34cb66e26a9b4e4840f1a40111fe6b247419c6f220fdbdd18f286dfb26ef3fed.md",
+      "role": "integration-report",
+      "sha256": "34cb66e26a9b4e4840f1a40111fe6b247419c6f220fdbdd18f286dfb26ef3fed",
+      "source": {
+        "file_name": "vernier-integration.md",
+        "written": "outside the repository, about the commit named; not generated from the tree and held to nothing in it"
+      },
+      "title": "wave 14 integration report",
+      "wave": 14
     },
     {
       "archived": {

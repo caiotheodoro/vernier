@@ -1,0 +1,168 @@
+python3 scripts/observe_ci_runs.py --branch "hillclimb/w14-integrated-vernier" --branch "hillclimb/w13-integrated-vernier" --branch "hillclimb/w12/vernier-boundary-rule24-owner-decision-package" --runs 5 --all-branches --contained-in "hillclimb/w14-integrated-vernier"
+observe-ci-runs: hillclimb/w12/vernier-boundary-rule24-owner-decision-package: push ed18d291d7c5 completed/failure
+observe-ci-runs: hillclimb/w13-integrated-vernier: push 0cff5563cca6 completed/failure
+observe-ci-runs: hillclimb/w14-integrated-vernier: push d08ef127f6ec completed/failure
+observe-ci-runs: head of hillclimb/w1-integrated-vernier (2c3876da0fa0): no run
+observe-ci-runs: head of hillclimb/w1/vernier-adversarial (92fc4bc5a944): no run
+observe-ci-runs: head of hillclimb/w1/vernier-artifact-release (6fc2a3ae0a2e): no run
+observe-ci-runs: head of hillclimb/w1/vernier-coverage (dc146a4b0db0): no run
+observe-ci-runs: head of hillclimb/w1/vernier-docs-release (a191256c8f6a): no run
+observe-ci-runs: head of hillclimb/w1/vernier-negative-result (2c581fd4697c): no run
+observe-ci-runs: head of hillclimb/w1/vernier-paper-layout (840f9d35ad71): no run
+observe-ci-runs: head of hillclimb/w1/vernier-privacy-ci (c9747f887b24): no run
+observe-ci-runs: head of hillclimb/w1/vernier-r2-tooling (fbfa60ef2cea): no run
+observe-ci-runs: head of hillclimb/w1/vernier-repro (c4b078d74e60): no run
+observe-ci-runs: head of hillclimb/w1/vernier-stats (ed52dd93b6e4): no run
+observe-ci-runs: head of hillclimb/w10-integrated-vernier (e45674f648fa): success
+observe-ci-runs: head of hillclimb/w10/vernier-adversarial-w9-statistical-release-audit (4d9ae1669205): failure
+observe-ci-runs: head of hillclimb/w10/vernier-boundary-heldout-survivor-research (8530539938c7): failure
+observe-ci-runs: head of hillclimb/w10/vernier-ci-indexing-robust-close (dc9669bef621): failure
+observe-ci-runs: head of hillclimb/w10/vernier-dated-booleans-per-file (0716878ac1e3): failure
+observe-ci-runs: head of hillclimb/w10/vernier-jackknife-coverage-validation (c6dbac5394f4): failure
+observe-ci-runs: head of hillclimb/w10/vernier-judge-wording-tracked-gate (48b8e894ff13): failure
+observe-ci-runs: head of hillclimb/w10/vernier-paper-rc-eye-read-completion (4441e8d06f6f): failure
+observe-ci-runs: head of hillclimb/w10/vernier-privacy-absence-currentness (a5b3536a4f13): failure
+observe-ci-runs: head of hillclimb/w10/vernier-r2-c1c2-adjudication-design (0bf4f0c93748): failure
+observe-ci-runs: head of hillclimb/w10/vernier-waiver-d149-full-rehearsal (de0397c62f59): failure
+observe-ci-runs: head of hillclimb/w11-integrated-vernier (6ebe5cc6d771): failure
+observe-ci-runs: head of hillclimb/w11/vernier-adversarial-w10-statistical-release-audit (1328f4b76ea0): failure
+observe-ci-runs: head of hillclimb/w11/vernier-boundary-survivor-principled-refusals (71b0f51e6a01): failure
+observe-ci-runs: head of hillclimb/w11/vernier-heavy-tail-qualifier-precision (ba98598f7876): failure
+observe-ci-runs: head of hillclimb/w11/vernier-hf-space-publish-plan-continuity (5f3140529d12): failure
+observe-ci-runs: head of hillclimb/w11/vernier-paper-rc-merged-page-read (5e8e2918deea): failure
+observe-ci-runs: head of hillclimb/w11/vernier-paper-read-dated-boolean-specificity (57fec446aca4): failure
+observe-ci-runs: head of hillclimb/w11/vernier-privacy-absence-order-protocol (6da8e9cd9bcb): failure
+observe-ci-runs: head of hillclimb/w11/vernier-r2-adjudication-power-separation (c2d79d73b3bf): failure
+observe-ci-runs: head of hillclimb/w11/vernier-red-intermediate-ci-disclosure-gate (60a6dc4d84bb): failure
+observe-ci-runs: head of hillclimb/w11/vernier-waiver-rule-evidence-decision-package (bc99200e6096): failure
+observe-ci-runs: head of hillclimb/w12-integrated-vernier (617f0d53954f): success
+observe-ci-runs: head of hillclimb/w12/vernier-adversarial-w11-statistical-release-audit (7937f847b722): failure
+observe-ci-runs: head of hillclimb/w12/vernier-boundary-rule24-owner-decision-package (ed18d291d7c5): failure
+observe-ci-runs: head of hillclimb/w12/vernier-ci-red-history-completeness-automation (fb48266e7a00): failure
+observe-ci-runs: head of hillclimb/w12/vernier-hf-upload-operator-runbook (774b7d89cc12): failure
+observe-ci-runs: head of hillclimb/w12/vernier-paper-limitations-deviation-disclosure (59e884eb1d95): failure
+observe-ci-runs: head of hillclimb/w12/vernier-paper-rc-merged-paper-infrastructure (1d0f6f321123): failure
+observe-ci-runs: head of hillclimb/w12/vernier-privacy-close-order-owner-decision (7b0860bf2df8): failure
+observe-ci-runs: head of hillclimb/w12/vernier-r2-power-second-derivation (9668bbc8215b): failure
+observe-ci-runs: head of hillclimb/w12/vernier-snapshot-freshness-rootcause-harness (cd116daa070c): failure
+observe-ci-runs: head of hillclimb/w12/vernier-waiver-chain-atomicity-repair (0bfb779892da): failure
+observe-ci-runs: head of hillclimb/w13-integrated-vernier (0cff5563cca6): failure
+observe-ci-runs: head of hillclimb/w13/vernier-adversarial-w12-statistical-release-audit (eafc9452367f): failure
+observe-ci-runs: head of hillclimb/w13/vernier-boundary-rule24-package-completion (b46c7895d150): failure
+observe-ci-runs: head of hillclimb/w13/vernier-ci-close-red-push-order-automation (f2e773dc18d7): failure
+observe-ci-runs: head of hillclimb/w13/vernier-ci-observation-46605091535-owner-packet (9adf75a247df): failure
+observe-ci-runs: head of hillclimb/w13/vernier-h6-negative-diagnostics-posthoc-audit (eee160fc3e0e): failure
+observe-ci-runs: head of hillclimb/w13/vernier-hf-upload-live-rehearsal-owner-runbook (8933f69fce3a): failure
+observe-ci-runs: head of hillclimb/w13/vernier-paper-rc-merged-paper-completion (15a6d6127e38): failure
+observe-ci-runs: head of hillclimb/w13/vernier-ppi-jackknife-uncertainty-deepening (8bdceb675719): failure
+observe-ci-runs: head of hillclimb/w13/vernier-privacy-close-owner-decision-attacks (99e588572839): failure
+observe-ci-runs: head of hillclimb/w13/vernier-r2-power-interval-second-derivation (be9cb8dc3f25): failure
+observe-ci-runs: head of hillclimb/w14-integrated-vernier (d08ef127f6ec): failure
+observe-ci-runs: head of hillclimb/w14/vernier-adversarial-w13-blocker-close-audit (efeae62cced0): failure
+observe-ci-runs: head of hillclimb/w14/vernier-close-runs-model-wiring (ab07fce37f41): failure
+observe-ci-runs: head of hillclimb/w14/vernier-deff-interval-regeneration-boundary (db53854a160a): failure
+observe-ci-runs: head of hillclimb/w14/vernier-history-waiver-close-repair-implementation (79fac6409c7a): failure
+observe-ci-runs: head of hillclimb/w14/vernier-history-waiver-equality-rule-analysis (3b3e78704b29): failure
+observe-ci-runs: head of hillclimb/w14/vernier-paper-reconcile-close-wiring (946509983ecb): failure
+observe-ci-runs: head of hillclimb/w14/vernier-privacy-absence-close-order-deepening (a03120260bc6): failure
+observe-ci-runs: head of hillclimb/w14/vernier-red-run-attempt-backfill-hardening (56a5c359b9b0): failure
+observe-ci-runs: head of hillclimb/w14/vernier-w13-evidence-archive-held-run-completion (de09df8e5e0d): failure
+observe-ci-runs: head of hillclimb/w14/vernier-w13-red-run-ledger-records (e8b32d7ce5e2): failure
+observe-ci-runs: head of hillclimb/w2-integrated-vernier (31602859aa0e): failure
+observe-ci-runs: head of hillclimb/w2/vernier-adversarial (5079f26d73f0): no run
+observe-ci-runs: head of hillclimb/w2/vernier-artifact-scan (afd4c8a21b07): no run
+observe-ci-runs: head of hillclimb/w2/vernier-availability (7ea92c8db9c7): no run
+observe-ci-runs: head of hillclimb/w2/vernier-ci-coverage (d2bd4eaad97d): failure
+observe-ci-runs: head of hillclimb/w2/vernier-h6-153 (8baac03fa67a): no run
+observe-ci-runs: head of hillclimb/w2/vernier-paper-final (f468b6974721): no run
+observe-ci-runs: head of hillclimb/w2/vernier-provenance-release (656e94cdb3af): no run
+observe-ci-runs: head of hillclimb/w2/vernier-r2-readiness (b9f1c197738c): no run
+observe-ci-runs: head of hillclimb/w2/vernier-space-hf-release (f8efefe201ad): no run
+observe-ci-runs: head of hillclimb/w2/vernier-stats-integration (6610009c4c5c): no run
+observe-ci-runs: head of hillclimb/w3-integrated-vernier (e2ad2bdb0324): success
+observe-ci-runs: head of hillclimb/w3/vernier-adversarial-ppi (2945b5400ea5): failure
+observe-ci-runs: head of hillclimb/w3/vernier-artifact-branch-cleanup (fd8e8a3e037b): failure
+observe-ci-runs: head of hillclimb/w3/vernier-availability-refresh (9d47d6a3e3b6): failure
+observe-ci-runs: head of hillclimb/w3/vernier-ci-green-close (daa420d6f400): failure
+observe-ci-runs: head of hillclimb/w3/vernier-coverage-communication (63f4c2cdbfd6): failure
+observe-ci-runs: head of hillclimb/w3/vernier-dinov2-determinism (439726541aa8): failure
+observe-ci-runs: head of hillclimb/w3/vernier-hf-publication (762e9e70a8c5): failure
+observe-ci-runs: head of hillclimb/w3/vernier-paper-release-candidate (46576a3722b9): failure
+observe-ci-runs: head of hillclimb/w3/vernier-r2-rehearsal (6805a3c5fab1): failure
+observe-ci-runs: head of hillclimb/w3/vernier-registered-boundaries (251e22b59e5a): failure
+observe-ci-runs: head of hillclimb/w4-integrated-vernier (a6693f4818f8): success
+observe-ci-runs: head of hillclimb/w4/vernier-adversarial-ppi (3f2d9da6703a): failure
+observe-ci-runs: head of hillclimb/w4/vernier-artifact-branch-cleanup (f5004ad10c4a): success
+observe-ci-runs: head of hillclimb/w4/vernier-availability-refresh (f5759d24e3e0): success
+observe-ci-runs: head of hillclimb/w4/vernier-ci-green-close (3831a0c9f826): success
+observe-ci-runs: head of hillclimb/w4/vernier-coverage-communication (edddd52ab07c): failure
+observe-ci-runs: head of hillclimb/w4/vernier-dinov2-determinism (61b875a6e1bc): failure
+observe-ci-runs: head of hillclimb/w4/vernier-hf-publication (72e7582c0676): success
+observe-ci-runs: head of hillclimb/w4/vernier-paper-release-candidate (bbea26209df7): success
+observe-ci-runs: head of hillclimb/w4/vernier-r2-rehearsal (3e0cdb744a54): failure
+observe-ci-runs: head of hillclimb/w4/vernier-registered-boundaries (43a6ef3271fc): success
+observe-ci-runs: head of hillclimb/w5-integrated-vernier (fdcdbc8366c0): success
+observe-ci-runs: head of hillclimb/w5/vernier-adversarial-final-stats (96cf5ccb0da8): success
+observe-ci-runs: head of hillclimb/w5/vernier-ci-runs-truth-correction (b9772d213b37): success
+observe-ci-runs: head of hillclimb/w5/vernier-coverage-caveat-surfaces (950521721f7d): success
+observe-ci-runs: head of hillclimb/w5/vernier-headroom-dedup-reports (8f02f620211a): success
+observe-ci-runs: head of hillclimb/w5/vernier-hf-offline-package-close (fdb48d195a88): failure
+observe-ci-runs: head of hillclimb/w5/vernier-paper-rc-refresh (02c56d555448): failure
+observe-ci-runs: head of hillclimb/w5/vernier-ppi-dependence-deepening (24e7b6b8b5ca): failure
+observe-ci-runs: head of hillclimb/w5/vernier-r2-c3-boundary-decision (8847fabef205): failure
+observe-ci-runs: head of hillclimb/w5/vernier-registered-boundary-fuzz (18e44a2dce8e): failure
+observe-ci-runs: head of hillclimb/w5/vernier-waiver-removal-validation (12689777b5c9): failure
+observe-ci-runs: head of hillclimb/w6-integrated-vernier (c96135c127d0): failure
+observe-ci-runs: head of hillclimb/w6/vernier-ci-runs-final-retake (090a5346cce9): success
+observe-ci-runs: head of hillclimb/w6/vernier-coverage-extra-commits-reconcile (17db43213074): success
+observe-ci-runs: head of hillclimb/w6/vernier-dinov2-green-run-reports (d6cf82dde239): failure
+observe-ci-runs: head of hillclimb/w6/vernier-integration-report-evidence-archival (979ea0578e18): success
+observe-ci-runs: head of hillclimb/w6/vernier-paper-rc-rebuild-d142-prose (053d3cd56213): success
+observe-ci-runs: head of hillclimb/w6/vernier-ppi-crossmachine-redo (6ab18475b2c8): failure
+observe-ci-runs: head of hillclimb/w6/vernier-registered-boundary-fuzz-redo (c51c25dd3ad4): failure
+observe-ci-runs: head of hillclimb/w6/vernier-snapshot-tests-widening-decision (f72c377485e5): failure
+observe-ci-runs: head of hillclimb/w6/vernier-waiver-followup-record-close (6f702a1926c5): failure
+observe-ci-runs: head of hillclimb/w6/vernier-waiver-removal-validation-redo (73f33bc5a670): failure
+observe-ci-runs: head of hillclimb/w7-integrated-vernier (72dfe94372da): success
+observe-ci-runs: head of hillclimb/w7/vernier-adversarial-statistical-paper-review (9d78f0923200): failure
+observe-ci-runs: head of hillclimb/w7/vernier-availability-paper-stamp-green-close (423ed084817d): success
+observe-ci-runs: head of hillclimb/w7/vernier-boundary-fuzz-completion (46228ccb506a): failure
+observe-ci-runs: head of hillclimb/w7/vernier-dinov2-reports-owner-decision (49e64c5cd197): failure
+observe-ci-runs: head of hillclimb/w7/vernier-ppi-simulation-independence-audit (9a0dd076adb5): failure
+observe-ci-runs: head of hillclimb/w7/vernier-privacy-comparison-offline-protocol (7608d36c46ed): failure
+observe-ci-runs: head of hillclimb/w7/vernier-r2-c1-c2-decision-tooling (275cded3db5d): failure
+observe-ci-runs: head of hillclimb/w7/vernier-snapshot-tests-widening-resolution (9744b8e42ab0): failure
+observe-ci-runs: head of hillclimb/w7/vernier-waiver-runbook-rehearsal-completion (3a90b3303b63): failure
+observe-ci-runs: head of hillclimb/w7/vernier-wave6-evidence-archival (70419dbaf294): failure
+observe-ci-runs: head of hillclimb/w8-integrated-vernier (7a4da8d5ff00): success
+observe-ci-runs: head of hillclimb/w8/vernier-adversarial-statistical-integration-audit (4e1d0cc0dc67): failure
+observe-ci-runs: head of hillclimb/w8/vernier-boundary-fuzz-green-completion (1dc1b6bdfe48): failure
+observe-ci-runs: head of hillclimb/w8/vernier-ci-record-automation-close (4d5bf0d77b30): failure
+observe-ci-runs: head of hillclimb/w8/vernier-dinov2-evidence-reimplementation (db09b335c0f3): failure
+observe-ci-runs: head of hillclimb/w8/vernier-independent-judge-language-closure (01b70b55c860): failure
+observe-ci-runs: head of hillclimb/w8/vernier-integration-status-archive-correction (22d92370e609): failure
+observe-ci-runs: head of hillclimb/w8/vernier-paper-rc-eye-read-preparation (59d9d44c7671): failure
+observe-ci-runs: head of hillclimb/w8/vernier-ppi-audit-completion (183325a60688): failure
+observe-ci-runs: head of hillclimb/w8/vernier-snapshot-rule-test-completion (4b38f7a1a317): failure
+observe-ci-runs: head of hillclimb/w8/vernier-waiver-rehearsal-chain-automation (a000b2129d0b): failure
+observe-ci-runs: head of hillclimb/w9-integrated-vernier (d649a6cbc911): success
+observe-ci-runs: head of hillclimb/w9/vernier-adversarial-statistical-release-audit (a19c515ef98f): failure
+observe-ci-runs: head of hillclimb/w9/vernier-boundary-survivor-hardening (cfcca74262a5): failure
+observe-ci-runs: head of hillclimb/w9/vernier-dinov2-owner-rule-decision (082482552220): failure
+observe-ci-runs: head of hillclimb/w9/vernier-evidence-archive-wave8 (1cf91834ac92): failure
+observe-ci-runs: head of hillclimb/w9/vernier-final-ci-record-automation (76474f4b3ef7): failure
+observe-ci-runs: head of hillclimb/w9/vernier-independent-judge-qualified-wording (e7cd6c705577): failure
+observe-ci-runs: head of hillclimb/w9/vernier-paper-rc-current-eye-read (9039f315e9cd): failure
+observe-ci-runs: head of hillclimb/w9/vernier-privacy-receipt-attestation (7f6eaed32316): failure
+observe-ci-runs: head of hillclimb/w9/vernier-r2-conflict-decision-tooling (3085be390e31): failure
+observe-ci-runs: head of hillclimb/w9/vernier-snapshot-d149-rehearsal-decision (b8ba8f803292): failure
+observe-ci-runs: head of main (2ae67d2995b4): success
+observe-ci-runs: head of sprint/v21-v30-refinement (b08d4fa83c33): no run
+python3 scripts/ci_runs_status.py --write
+<!-- ci-runs-status:begin (generated by scripts/ci_runs_status.py --write; do not edit) -->
+`docs/CI-RUNS.md` was taken for `hillclimb/w14-integrated-vernier` at `d08ef127f6ec`, whose newest run then stood at `failure` (run 47309593633).
+**That branch is not a chain of green commits:** 1 of the 1 run the record lists for it did not conclude `success` (47309593633 on `d08ef127f6ec` (`failure`)), each on a commit that was pushed to it; `docs/CI-RED-HISTORY.md` keeps them.
+**The record is of this line of history:** no merge commit lies between that commit and this one.
+The commits made after it, this one included, have runs the record does not show.
+<!-- ci-runs-status:end -->
+rc=0

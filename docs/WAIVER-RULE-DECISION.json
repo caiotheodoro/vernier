@@ -3,6 +3,14 @@
   "generated_by": "python3 scripts/waiver_rule_decision.py --write",
   "decides": "nothing. Neither rule is adopted here and no rule's code is changed",
   "rule_in_this_checkout": "equality-with-baseline",
+  "rule_authority": {
+    "owner_adjudicated": "no",
+    "entries": [
+      "D211",
+      "D222"
+    ],
+    "what": "D211 put equality-with-baseline in the rehearsal script on the integration's authority, not the owner's; D222 adjusted one refusal of that check on the same authority. This package compares the two older rules and adopts neither."
+  },
   "named": {
     "gates": [
       "check-hf-publish",

@@ -1,0 +1,7 @@
+python3 scripts/ci_record_close.py --close --wait 10  --runs 10 
+observing 16 named branches (10 runs each) and every remote head, contained in `hillclimb/w14-integrated-vernier`
+record: committed, run 47322167089 on 5350b4c86ab2
+stamp: committed, names 1ac36646919d
+ci-record-close: closed: run 47322167089 (attempt 1; jobs history, space, validate) concluded success on 5350b4c86ab2, the head of `hillclimb/w14-integrated-vernier` when observed 2026-12-04T12:01:00Z. This tree is that commit's apart from the record, the handoff's status block and the paper stamp; the commits that hold them have runs the record cannot show.
+ci-record-close: nothing was pushed. Push the branch; the run of the pushed commits is not in the record and cannot be.
+rc=0

@@ -1,0 +1,22 @@
+........................................................................ [  5%]
+........................................................................ [ 10%]
+..........................F
+=================================== FAILURES ===================================
+_ test_the_committed_packet_is_what_the_script_computes_and_the_evidence_is_whole _
+
+record = {'decision': {'status': 'NOT DECIDED', 'whose': "the repository's owner's, in a dated entry of docs/DECISIONS.md (D141...5596', 'holds': True}, ...], 'commit': '49975583f786cc37014cba2dbd23f56b6fef7875', ...}}, 'evidence_whole': False, ...}
+
+    def test_the_committed_packet_is_what_the_script_computes_and_the_evidence_is_whole(record: dict[str, Any]) -> None:
+        findings, notes = packet.check(_REPO)
+>       assert findings == []
+E       AssertionError: assert ['docs/observ...oes not have'] == []
+E         
+E         Left contains 5 more items, first extra item: 'docs/observations/held-run-owner-packet/packet.json is not what the committed files give now: regenerate it with `python3 scripts/ci_held_owner_packet.py --write`'
+E         Use -v to get more diff
+
+test_ci_held_owner_packet.py:61: AssertionError
+=========================== short test summary info ============================
+FAILED test_ci_held_owner_packet.py::test_the_committed_packet_is_what_the_script_computes_and_the_evidence_is_whole
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 170 passed in 13.11s
+rc=1
