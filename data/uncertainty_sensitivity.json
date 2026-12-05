@@ -1,5 +1,6 @@
 {
   "decision": "D108",
+  "extended_by": "D232",
   "status": "post_hoc_exploratory",
   "B": 10000,
   "seed": 777,
@@ -503,6 +504,1915 @@
           }
         }
       }
+    }
+  },
+  "ppi_cluster_variance": {
+    "what": "PPI++ printed variance split into its gold and unlabelled terms, inflated by the committed cluster design-effect sensitivity, with a normal-scale coverage benchmark and the committed Monte Carlo clustered-frame coverage beside it",
+    "level": 0.95,
+    "z": 1.959963985,
+    "inputs_read_not_written": [
+      "data/ppi_coverage_posthoc.json",
+      "data/ppi_coverage_profile_posthoc.json",
+      "data/cluster_posthoc.json",
+      "data/margin_exploratory.json",
+      "data/judge_error_dependence_posthoc.json"
+    ],
+    "model": "true variance = gold_deff * gold term + unlabelled_deff * unlabelled term; the interval keeps the printed independent-frame standard error; normal-scale coverage is 2*Phi(z/se_inflation_ratio)-1 for a centred normal estimate",
+    "not_a_correction": "The normal-scale figure is exact only inside that narrow variance-only model. It does not include small-sample discreteness, empty gold cells, estimation of lambda, bias, dependence between gold and unlabelled frames, or the shape of real clusters. Ego4D is absent because no design effect is committed for it. No interval is corrected and no registered verdict is re-decided.",
+    "summary": {
+      "n_prevalence_cells": 12,
+      "n_prevalence_cluster_scenario_rows": 16,
+      "n_margin_cluster_scenario_rows": 12,
+      "max_abs_diff_from_committed_printed_se": 4.959251759e-12,
+      "max_se_inflation_ratio_prevalence": 1.246124655,
+      "max_se_inflation_ratio_margin": 1.113377377,
+      "min_normal_scale_coverage_prevalence": 0.8842458541,
+      "min_normal_scale_coverage_margin": 0.9216561023,
+      "min_monte_carlo_coverage_both_clustered_compared": 0.427605,
+      "max_monte_carlo_drop_from_clustering": 0.44499,
+      "max_variance_only_coverage_minus_monte_carlo_both": 0.46783926,
+      "min_variance_only_coverage_minus_monte_carlo_both": 0.004723876756
+    },
+    "prevalence": {
+      "open_judge_gold_pool": {
+        "egocentric-10k": {
+          "hand_count": {
+            "table_judge_by_rater": [
+              [
+                3,
+                0
+              ],
+              [
+                2,
+                58
+              ]
+            ],
+            "n_gold": 63,
+            "n_unlabelled": 137,
+            "lambda": 0.9666666667,
+            "gold_variance": 0.0004949650111,
+            "unlabelled_variance": 0.0002877371845,
+            "printed_variance": 0.0007827021956,
+            "printed_se": 0.02797681532,
+            "gold_share_of_printed_variance": 0.6323797402,
+            "unlabelled_share_of_printed_variance": 0.3676202598,
+            "committed_printed_se": 0.02797681532,
+            "abs_diff_from_committed_printed_se": 2.400347282e-12,
+            "cluster_scenarios": {
+              "egocentric_committed_model1": {
+                "printed_variance": 0.0007827021956,
+                "gold_only": {
+                  "gold_deff": 1.002235552,
+                  "unlabelled_deff": 1.0,
+                  "inflated_variance": 0.0007838087156,
+                  "variance_inflation_factor": 1.001413718,
+                  "se_inflation_ratio": 1.000706609,
+                  "normal_scale_coverage": 0.9498380103,
+                  "nominal_coverage_minus_normal_scale_pp": 0.01619897452
+                },
+                "unlabelled_only": {
+                  "gold_deff": 1.0,
+                  "unlabelled_deff": 1.004903792,
+                  "inflated_variance": 0.0007841131989,
+                  "variance_inflation_factor": 1.001802733,
+                  "se_inflation_ratio": 1.000900961,
+                  "normal_scale_coverage": 0.9497934184,
+                  "nominal_coverage_minus_normal_scale_pp": 0.02065815871
+                },
+                "both": {
+                  "gold_deff": 1.002235552,
+                  "unlabelled_deff": 1.004903792,
+                  "inflated_variance": 0.0007852197189,
+                  "variance_inflation_factor": 1.003216451,
+                  "se_inflation_ratio": 1.001606934,
+                  "normal_scale_coverage": 0.9496313069,
+                  "nominal_coverage_minus_normal_scale_pp": 0.03686931454
+                },
+                "scenario": "egocentric_committed_model1",
+                "mc_comparison": {
+                  "plug_in": {
+                    "coverage_independent_frames_monte_carlo": 0.89314,
+                    "coverage_both_clustered_monte_carlo": 0.8921,
+                    "monte_carlo_drop_from_clustering": 0.00104,
+                    "variance_only_drop_from_nominal": 0.0003686931454,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.05753130685,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.05753130685
+                  },
+                  "lower_bound": {
+                    "coverage_independent_frames_monte_carlo": 0.85604,
+                    "coverage_both_clustered_monte_carlo": 0.85416,
+                    "monte_carlo_drop_from_clustering": 0.00188,
+                    "variance_only_drop_from_nominal": 0.0003686931454,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.09547130685,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.09547130685
+                  }
+                }
+              }
+            }
+          },
+          "manipulation": {
+            "table_judge_by_rater": [
+              [
+                6,
+                0
+              ],
+              [
+                3,
+                54
+              ]
+            ],
+            "n_gold": 63,
+            "n_unlabelled": 137,
+            "lambda": 0.9473684211,
+            "gold_variance": 0.0007276255154,
+            "unlabelled_variance": 0.0006054676066,
+            "printed_variance": 0.001333093122,
+            "printed_se": 0.03651154779,
+            "gold_share_of_printed_variance": 0.5458174702,
+            "unlabelled_share_of_printed_variance": 0.4541825298,
+            "committed_printed_se": 0.03651154779,
+            "abs_diff_from_committed_printed_se": 1.669983596e-13,
+            "cluster_scenarios": {
+              "egocentric_committed_model1": {
+                "printed_variance": 0.001333093122,
+                "gold_only": {
+                  "gold_deff": 1.00405312,
+                  "unlabelled_deff": 1.0,
+                  "inflated_variance": 0.001336042276,
+                  "variance_inflation_factor": 1.002212264,
+                  "se_inflation_ratio": 1.001105521,
+                  "normal_scale_coverage": 0.9497464672,
+                  "nominal_coverage_minus_normal_scale_pp": 0.02535328086
+                },
+                "unlabelled_only": {
+                  "gold_deff": 1.0,
+                  "unlabelled_deff": 1.008890715,
+                  "inflated_variance": 0.001338476162,
+                  "variance_inflation_factor": 1.004038007,
+                  "se_inflation_ratio": 1.00201697,
+                  "normal_scale_coverage": 0.9495370551,
+                  "nominal_coverage_minus_normal_scale_pp": 0.0462944893
+                },
+                "both": {
+                  "gold_deff": 1.00405312,
+                  "unlabelled_deff": 1.008890715,
+                  "inflated_variance": 0.001341425315,
+                  "variance_inflation_factor": 1.006250271,
+                  "se_inflation_ratio": 1.003120268,
+                  "normal_scale_coverage": 0.9492830987,
+                  "nominal_coverage_minus_normal_scale_pp": 0.07169013425
+                },
+                "scenario": "egocentric_committed_model1",
+                "mc_comparison": {
+                  "plug_in": {
+                    "coverage_independent_frames_monte_carlo": 0.931435,
+                    "coverage_both_clustered_monte_carlo": 0.930735,
+                    "monte_carlo_drop_from_clustering": 0.0007,
+                    "variance_only_drop_from_nominal": 0.0007169013425,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.01854809866,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.01854809866
+                  },
+                  "lower_bound": {
+                    "coverage_independent_frames_monte_carlo": 0.934995,
+                    "coverage_both_clustered_monte_carlo": 0.934005,
+                    "monte_carlo_drop_from_clustering": 0.00099,
+                    "variance_only_drop_from_nominal": 0.0007169013425,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.01527809866,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.01527809866
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ego4d": {
+          "hand_count": {
+            "table_judge_by_rater": [
+              [
+                9,
+                0
+              ],
+              [
+                2,
+                19
+              ]
+            ],
+            "n_gold": 30,
+            "n_unlabelled": 170,
+            "lambda": 0.9047619048,
+            "gold_variance": 0.002079912425,
+            "unlabelled_variance": 0.001060094533,
+            "printed_variance": 0.003140006958,
+            "printed_se": 0.05603576499,
+            "gold_share_of_printed_variance": 0.6623910242,
+            "unlabelled_share_of_printed_variance": 0.3376089758,
+            "committed_printed_se": 0.05603576499,
+            "abs_diff_from_committed_printed_se": 3.935463067e-13,
+            "cluster_scenarios": {
+              "status": "not_computed",
+              "why": "no design effect is committed for Ego4D; the evaluation frames carry no cluster id"
+            }
+          },
+          "manipulation": {
+            "table_judge_by_rater": [
+              [
+                9,
+                0
+              ],
+              [
+                4,
+                17
+              ]
+            ],
+            "n_gold": 30,
+            "n_unlabelled": 170,
+            "lambda": 0.8095238095,
+            "gold_variance": 0.00372194855,
+            "unlabelled_variance": 0.0009157509158,
+            "printed_variance": 0.004637699465,
+            "printed_se": 0.06810065686,
+            "gold_share_of_printed_variance": 0.8025419882,
+            "unlabelled_share_of_printed_variance": 0.1974580118,
+            "committed_printed_se": 0.06810065686,
+            "abs_diff_from_committed_printed_se": 3.834085827e-12,
+            "cluster_scenarios": {
+              "status": "not_computed",
+              "why": "no design effect is committed for Ego4D; the evaluation frames carry no cluster id"
+            }
+          }
+        },
+        "epic-kitchens-100": {
+          "hand_count": {
+            "table_judge_by_rater": [
+              [
+                6,
+                0
+              ],
+              [
+                2,
+                52
+              ]
+            ],
+            "n_gold": 60,
+            "n_unlabelled": 140,
+            "lambda": 0.962962963,
+            "gold_variance": 0.0005440468717,
+            "unlabelled_variance": 0.0004424779652,
+            "printed_variance": 0.000986524837,
+            "printed_se": 0.03140899293,
+            "gold_share_of_printed_variance": 0.5514781294,
+            "unlabelled_share_of_printed_variance": 0.4485218706,
+            "committed_printed_se": 0.03140899293,
+            "abs_diff_from_committed_printed_se": 1.199859656e-12,
+            "cluster_scenarios": {
+              "epic_k37_low_0.02": {
+                "printed_variance": 0.000986524837,
+                "gold_only": {
+                  "gold_deff": 1.031891892,
+                  "unlabelled_deff": 1.0,
+                  "inflated_variance": 0.001003875521,
+                  "variance_inflation_factor": 1.017587681,
+                  "se_inflation_ratio": 1.008755511,
+                  "normal_scale_coverage": 0.9479780954,
+                  "nominal_coverage_minus_normal_scale_pp": 0.2021904625
+                },
+                "unlabelled_only": {
+                  "gold_deff": 1.0,
+                  "unlabelled_deff": 1.075135135,
+                  "inflated_variance": 0.001019770479,
+                  "variance_inflation_factor": 1.033699751,
+                  "se_inflation_ratio": 1.016710259,
+                  "normal_scale_coverage": 0.9461138661,
+                  "nominal_coverage_minus_normal_scale_pp": 0.3886133875
+                },
+                "both": {
+                  "gold_deff": 1.031891892,
+                  "unlabelled_deff": 1.075135135,
+                  "inflated_variance": 0.001037121163,
+                  "variance_inflation_factor": 1.051287432,
+                  "se_inflation_ratio": 1.025323087,
+                  "normal_scale_coverage": 0.9440670185,
+                  "nominal_coverage_minus_normal_scale_pp": 0.5932981456
+                },
+                "scenario": "epic_k37_low_0.02",
+                "rho_epic": 0.02,
+                "mc_comparison": {
+                  "plug_in": {
+                    "coverage_independent_frames_monte_carlo": 0.930315,
+                    "coverage_both_clustered_monte_carlo": 0.92571,
+                    "monte_carlo_drop_from_clustering": 0.004605,
+                    "variance_only_drop_from_nominal": 0.005932981456,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.01835701854,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.01835701854
+                  },
+                  "lower_bound": {
+                    "coverage_independent_frames_monte_carlo": 0.940895,
+                    "coverage_both_clustered_monte_carlo": 0.931685,
+                    "monte_carlo_drop_from_clustering": 0.00921,
+                    "variance_only_drop_from_nominal": 0.005932981456,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.01238201854,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.01238201854
+                  }
+                }
+              },
+              "epic_k37_matched_ego_anova": {
+                "printed_variance": 0.000986524837,
+                "gold_only": {
+                  "gold_deff": 1.061986476,
+                  "unlabelled_deff": 1.0,
+                  "inflated_variance": 0.001020248385,
+                  "variance_inflation_factor": 1.034184186,
+                  "se_inflation_ratio": 1.016948468,
+                  "normal_scale_coverage": 0.9460576488,
+                  "nominal_coverage_minus_normal_scale_pp": 0.3942351238
+                },
+                "unlabelled_only": {
+                  "gold_deff": 1.0,
+                  "unlabelled_deff": 1.146035936,
+                  "inflated_variance": 0.001051142521,
+                  "variance_inflation_factor": 1.065500311,
+                  "se_inflation_ratio": 1.032230745,
+                  "normal_scale_coverage": 0.9424046667,
+                  "nominal_coverage_minus_normal_scale_pp": 0.7595333321
+                },
+                "both": {
+                  "gold_deff": 1.061986476,
+                  "unlabelled_deff": 1.146035936,
+                  "inflated_variance": 0.001084866069,
+                  "variance_inflation_factor": 1.099684497,
+                  "se_inflation_ratio": 1.048658427,
+                  "normal_scale_coverage": 0.9383800226,
+                  "nominal_coverage_minus_normal_scale_pp": 1.16199774
+                },
+                "scenario": "epic_k37_matched_ego_anova",
+                "rho_epic": 0.03887287503,
+                "mc_comparison": {
+                  "plug_in": {
+                    "coverage_independent_frames_monte_carlo": 0.930315,
+                    "coverage_both_clustered_monte_carlo": 0.918345,
+                    "monte_carlo_drop_from_clustering": 0.01197,
+                    "variance_only_drop_from_nominal": 0.0116199774,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.0200350226,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.0200350226
+                  },
+                  "lower_bound": {
+                    "coverage_independent_frames_monte_carlo": 0.940895,
+                    "coverage_both_clustered_monte_carlo": 0.924375,
+                    "monte_carlo_drop_from_clustering": 0.01652,
+                    "variance_only_drop_from_nominal": 0.0116199774,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.0140050226,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.0140050226
+                  }
+                }
+              },
+              "epic_k37_high_0.10": {
+                "printed_variance": 0.000986524837,
+                "gold_only": {
+                  "gold_deff": 1.159459459,
+                  "unlabelled_deff": 1.0,
+                  "inflated_variance": 0.001073278257,
+                  "variance_inflation_factor": 1.087938404,
+                  "se_inflation_ratio": 1.043042858,
+                  "normal_scale_coverage": 0.9397668235,
+                  "nominal_coverage_minus_normal_scale_pp": 1.023317653
+                },
+                "unlabelled_only": {
+                  "gold_deff": 1.0,
+                  "unlabelled_deff": 1.375675676,
+                  "inflated_variance": 0.001152753046,
+                  "variance_inflation_factor": 1.168498757,
+                  "se_inflation_ratio": 1.08097121,
+                  "normal_scale_coverage": 0.9301914585,
+                  "nominal_coverage_minus_normal_scale_pp": 1.980854152
+                },
+                "both": {
+                  "gold_deff": 1.159459459,
+                  "unlabelled_deff": 1.375675676,
+                  "inflated_variance": 0.001239506465,
+                  "variance_inflation_factor": 1.256437161,
+                  "se_inflation_ratio": 1.120909078,
+                  "normal_scale_coverage": 0.91963092,
+                  "nominal_coverage_minus_normal_scale_pp": 3.036908001
+                },
+                "scenario": "epic_k37_high_0.10",
+                "rho_epic": 0.1,
+                "mc_comparison": {
+                  "plug_in": {
+                    "coverage_independent_frames_monte_carlo": 0.930315,
+                    "coverage_both_clustered_monte_carlo": 0.897735,
+                    "monte_carlo_drop_from_clustering": 0.03258,
+                    "variance_only_drop_from_nominal": 0.03036908001,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.02189591999,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.02189591999
+                  },
+                  "lower_bound": {
+                    "coverage_independent_frames_monte_carlo": 0.940895,
+                    "coverage_both_clustered_monte_carlo": 0.89883,
+                    "monte_carlo_drop_from_clustering": 0.042065,
+                    "variance_only_drop_from_nominal": 0.03036908001,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.02080091999,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.02080091999
+                  }
+                }
+              }
+            }
+          },
+          "manipulation": {
+            "table_judge_by_rater": [
+              [
+                8,
+                2
+              ],
+              [
+                3,
+                47
+              ]
+            ],
+            "n_gold": 60,
+            "n_unlabelled": 140,
+            "lambda": 0.74,
+            "gold_variance": 0.001248587571,
+            "unlabelled_variance": 0.0003768719718,
+            "printed_variance": 0.001625459542,
+            "printed_se": 0.04031698826,
+            "gold_share_of_printed_variance": 0.7681443543,
+            "unlabelled_share_of_printed_variance": 0.2318556457,
+            "committed_printed_se": 0.04031698826,
+            "abs_diff_from_committed_printed_se": 9.276190926e-13,
+            "cluster_scenarios": {
+              "epic_k37_low_0.02": {
+                "printed_variance": 0.001625459542,
+                "gold_only": {
+                  "gold_deff": 1.031891892,
+                  "unlabelled_deff": 1.0,
+                  "inflated_variance": 0.001665279362,
+                  "variance_inflation_factor": 1.024497577,
+                  "se_inflation_ratio": 1.012174677,
+                  "normal_scale_coverage": 0.9471799332,
+                  "nominal_coverage_minus_normal_scale_pp": 0.2820066766
+                },
+                "unlabelled_only": {
+                  "gold_deff": 1.0,
+                  "unlabelled_deff": 1.075135135,
+                  "inflated_variance": 0.001653775869,
+                  "variance_inflation_factor": 1.017420505,
+                  "se_inflation_ratio": 1.008672645,
+                  "normal_scale_coverage": 0.9479973802,
+                  "nominal_coverage_minus_normal_scale_pp": 0.2002619833
+                },
+                "both": {
+                  "gold_deff": 1.031891892,
+                  "unlabelled_deff": 1.075135135,
+                  "inflated_variance": 0.001693595689,
+                  "variance_inflation_factor": 1.041918082,
+                  "se_inflation_ratio": 1.020743887,
+                  "normal_scale_coverage": 0.9451588936,
+                  "nominal_coverage_minus_normal_scale_pp": 0.4841106443
+                },
+                "scenario": "epic_k37_low_0.02",
+                "rho_epic": 0.02,
+                "mc_comparison": {
+                  "plug_in": {
+                    "coverage_independent_frames_monte_carlo": 0.930295,
+                    "coverage_both_clustered_monte_carlo": 0.92476,
+                    "monte_carlo_drop_from_clustering": 0.005535,
+                    "variance_only_drop_from_nominal": 0.004841106443,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.02039889356,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.02039889356
+                  },
+                  "lower_bound": {
+                    "coverage_independent_frames_monte_carlo": 0.932225,
+                    "coverage_both_clustered_monte_carlo": 0.925025,
+                    "monte_carlo_drop_from_clustering": 0.0072,
+                    "variance_only_drop_from_nominal": 0.004841106443,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.02013389356,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.02013389356
+                  }
+                }
+              },
+              "epic_k37_matched_ego_anova": {
+                "printed_variance": 0.001625459542,
+                "gold_only": {
+                  "gold_deff": 1.112383257,
+                  "unlabelled_deff": 1.0,
+                  "inflated_variance": 0.00176577988,
+                  "variance_inflation_factor": 1.086326564,
+                  "se_inflation_ratio": 1.04226991,
+                  "normal_scale_coverage": 0.9399568224,
+                  "nominal_coverage_minus_normal_scale_pp": 1.004317756
+                },
+                "unlabelled_only": {
+                  "gold_deff": 1.0,
+                  "unlabelled_deff": 1.264767335,
+                  "inflated_variance": 0.00172524293,
+                  "variance_inflation_factor": 1.061387801,
+                  "se_inflation_ratio": 1.03023677,
+                  "normal_scale_coverage": 0.9428863878,
+                  "nominal_coverage_minus_normal_scale_pp": 0.7113612171
+                },
+                "both": {
+                  "gold_deff": 1.112383257,
+                  "unlabelled_deff": 1.264767335,
+                  "inflated_variance": 0.001865563268,
+                  "variance_inflation_factor": 1.147714366,
+                  "se_inflation_ratio": 1.071314317,
+                  "normal_scale_coverage": 0.9326744841,
+                  "nominal_coverage_minus_normal_scale_pp": 1.732551586
+                },
+                "scenario": "epic_k37_matched_ego_anova",
+                "rho_epic": 0.07047763598,
+                "mc_comparison": {
+                  "plug_in": {
+                    "coverage_independent_frames_monte_carlo": 0.930295,
+                    "coverage_both_clustered_monte_carlo": 0.9097,
+                    "monte_carlo_drop_from_clustering": 0.020595,
+                    "variance_only_drop_from_nominal": 0.01732551586,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.02297448414,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.02297448414
+                  },
+                  "lower_bound": {
+                    "coverage_independent_frames_monte_carlo": 0.932225,
+                    "coverage_both_clustered_monte_carlo": 0.90415,
+                    "monte_carlo_drop_from_clustering": 0.028075,
+                    "variance_only_drop_from_nominal": 0.01732551586,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.02852448414,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.02852448414
+                  }
+                }
+              },
+              "epic_k37_high_0.10": {
+                "printed_variance": 0.001625459542,
+                "gold_only": {
+                  "gold_deff": 1.159459459,
+                  "unlabelled_deff": 1.0,
+                  "inflated_variance": 0.001824558641,
+                  "variance_inflation_factor": 1.122487883,
+                  "se_inflation_ratio": 1.059475287,
+                  "normal_scale_coverage": 0.9356775671,
+                  "nominal_coverage_minus_normal_scale_pp": 1.432243287
+                },
+                "unlabelled_only": {
+                  "gold_deff": 1.0,
+                  "unlabelled_deff": 1.375675676,
+                  "inflated_variance": 0.001767041175,
+                  "variance_inflation_factor": 1.087102526,
+                  "se_inflation_ratio": 1.042642089,
+                  "normal_scale_coverage": 0.9398653637,
+                  "nominal_coverage_minus_normal_scale_pp": 1.013463632
+                },
+                "both": {
+                  "gold_deff": 1.159459459,
+                  "unlabelled_deff": 1.375675676,
+                  "inflated_variance": 0.001966140274,
+                  "variance_inflation_factor": 1.20959041,
+                  "se_inflation_ratio": 1.099813807,
+                  "normal_scale_coverage": 0.925264969,
+                  "nominal_coverage_minus_normal_scale_pp": 2.473503104
+                },
+                "scenario": "epic_k37_high_0.10",
+                "rho_epic": 0.1,
+                "mc_comparison": {
+                  "plug_in": {
+                    "coverage_independent_frames_monte_carlo": 0.930295,
+                    "coverage_both_clustered_monte_carlo": 0.90033,
+                    "monte_carlo_drop_from_clustering": 0.029965,
+                    "variance_only_drop_from_nominal": 0.02473503104,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.02493496896,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.02493496896
+                  },
+                  "lower_bound": {
+                    "coverage_independent_frames_monte_carlo": 0.932225,
+                    "coverage_both_clustered_monte_carlo": 0.891775,
+                    "monte_carlo_drop_from_clustering": 0.04045,
+                    "variance_only_drop_from_nominal": 0.02473503104,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.03348996896,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.03348996896
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "vendor_full_arm": {
+        "egocentric-10k": {
+          "hand_count": {
+            "table_judge_by_rater": [
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                58
+              ]
+            ],
+            "n_gold": 63,
+            "n_unlabelled": 9800,
+            "lambda": 0.9508196721,
+            "gold_variance": 0.0007302762459,
+            "unlabelled_variance": 3.15109532e-06,
+            "printed_variance": 0.0007334273412,
+            "printed_se": 0.0270818637,
+            "gold_share_of_printed_variance": 0.9957036026,
+            "unlabelled_share_of_printed_variance": 0.004296397398,
+            "committed_printed_se": 0.0270818637,
+            "abs_diff_from_committed_printed_se": 4.959251759e-12,
+            "cluster_scenarios": {
+              "egocentric_committed_model1": {
+                "printed_variance": 0.0007334273412,
+                "gold_only": {
+                  "gold_deff": 1.002235552,
+                  "unlabelled_deff": 1.0,
+                  "inflated_variance": 0.0007350599117,
+                  "variance_inflation_factor": 1.002225947,
+                  "se_inflation_ratio": 1.001112355,
+                  "normal_scale_coverage": 0.9497448983,
+                  "nominal_coverage_minus_normal_scale_pp": 0.0255101709
+                },
+                "unlabelled_only": {
+                  "gold_deff": 1.0,
+                  "unlabelled_deff": 1.353325428,
+                  "inflated_variance": 0.0007345407033,
+                  "variance_inflation_factor": 1.001518026,
+                  "se_inflation_ratio": 1.000758725,
+                  "normal_scale_coverage": 0.9498260543,
+                  "nominal_coverage_minus_normal_scale_pp": 0.01739456674
+                },
+                "both": {
+                  "gold_deff": 1.002235552,
+                  "unlabelled_deff": 1.353325428,
+                  "inflated_variance": 0.0007361732738,
+                  "variance_inflation_factor": 1.003743974,
+                  "se_inflation_ratio": 1.001870238,
+                  "normal_scale_coverage": 0.9495707913,
+                  "nominal_coverage_minus_normal_scale_pp": 0.04292086645
+                },
+                "scenario": "egocentric_committed_model1",
+                "mc_comparison": {
+                  "plug_in": {
+                    "coverage_independent_frames_monte_carlo": 0.841765,
+                    "coverage_both_clustered_monte_carlo": 0.84253,
+                    "monte_carlo_drop_from_clustering": -0.000765,
+                    "variance_only_drop_from_nominal": 0.0004292086645,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.1070407913,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.1070407913
+                  },
+                  "lower_bound": {
+                    "coverage_independent_frames_monte_carlo": 0.524315,
+                    "coverage_both_clustered_monte_carlo": 0.525225,
+                    "monte_carlo_drop_from_clustering": -0.00091,
+                    "variance_only_drop_from_nominal": 0.0004292086645,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.4243457913,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.4243457913
+                  }
+                }
+              }
+            }
+          },
+          "manipulation": {
+            "table_judge_by_rater": [
+              [
+                3,
+                1
+              ],
+              [
+                6,
+                53
+              ]
+            ],
+            "n_gold": 63,
+            "n_unlabelled": 9800,
+            "lambda": 0.6483050847,
+            "gold_variance": 0.001571897212,
+            "unlabelled_variance": 3.274046541e-06,
+            "printed_variance": 0.001575171258,
+            "printed_se": 0.03968842726,
+            "gold_share_of_printed_variance": 0.9979214663,
+            "unlabelled_share_of_printed_variance": 0.002078533698,
+            "committed_printed_se": 0.03968842726,
+            "abs_diff_from_committed_printed_se": 3.029271278e-12,
+            "cluster_scenarios": {
+              "egocentric_committed_model1": {
+                "printed_variance": 0.001575171258,
+                "gold_only": {
+                  "gold_deff": 1.00405312,
+                  "unlabelled_deff": 1.0,
+                  "inflated_variance": 0.001581542346,
+                  "variance_inflation_factor": 1.004044695,
+                  "se_inflation_ratio": 1.002020307,
+                  "normal_scale_coverage": 0.9495362877,
+                  "nominal_coverage_minus_normal_scale_pp": 0.04637122967
+                },
+                "unlabelled_only": {
+                  "gold_deff": 1.0,
+                  "unlabelled_deff": 1.640589123,
+                  "inflated_variance": 0.001577268577,
+                  "variance_inflation_factor": 1.001331486,
+                  "se_inflation_ratio": 1.000665522,
+                  "normal_scale_coverage": 0.9498474353,
+                  "nominal_coverage_minus_normal_scale_pp": 0.01525646627
+                },
+                "both": {
+                  "gold_deff": 1.00405312,
+                  "unlabelled_deff": 1.640589123,
+                  "inflated_variance": 0.001583639665,
+                  "variance_inflation_factor": 1.005376182,
+                  "se_inflation_ratio": 1.002684488,
+                  "normal_scale_coverage": 0.9493834671,
+                  "nominal_coverage_minus_normal_scale_pp": 0.06165329355
+                },
+                "scenario": "egocentric_committed_model1",
+                "mc_comparison": {
+                  "plug_in": {
+                    "coverage_independent_frames_monte_carlo": 0.921025,
+                    "coverage_both_clustered_monte_carlo": 0.920595,
+                    "monte_carlo_drop_from_clustering": 0.00043,
+                    "variance_only_drop_from_nominal": 0.0006165329355,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.02878846706,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.02878846706
+                  },
+                  "lower_bound": {
+                    "coverage_independent_frames_monte_carlo": 0.91859,
+                    "coverage_both_clustered_monte_carlo": 0.9147,
+                    "monte_carlo_drop_from_clustering": 0.00389,
+                    "variance_only_drop_from_nominal": 0.0006165329355,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.03468346706,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.03468346706
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ego4d": {
+          "hand_count": {
+            "table_judge_by_rater": [
+              [
+                7,
+                0
+              ],
+              [
+                4,
+                19
+              ]
+            ],
+            "n_gold": 30,
+            "n_unlabelled": 9800,
+            "lambda": 0.8260869565,
+            "gold_variance": 0.00379810095,
+            "unlabelled_variance": 1.532957384e-05,
+            "printed_variance": 0.003813430523,
+            "printed_se": 0.06175297987,
+            "gold_share_of_printed_variance": 0.9959801093,
+            "unlabelled_share_of_printed_variance": 0.004019890685,
+            "committed_printed_se": 0.06175297987,
+            "abs_diff_from_committed_printed_se": 4.361865036e-12,
+            "cluster_scenarios": {
+              "status": "not_computed",
+              "why": "no design effect is committed for Ego4D; the evaluation frames carry no cluster id"
+            }
+          },
+          "manipulation": {
+            "table_judge_by_rater": [
+              [
+                10,
+                1
+              ],
+              [
+                3,
+                16
+              ]
+            ],
+            "n_gold": 30,
+            "n_unlabelled": 9800,
+            "lambda": 0.7511961722,
+            "gold_variance": 0.003948743332,
+            "unlabelled_variance": 1.439671868e-05,
+            "printed_variance": 0.00396314005,
+            "printed_se": 0.06295347528,
+            "gold_share_of_printed_variance": 0.9963673455,
+            "unlabelled_share_of_printed_variance": 0.003632654537,
+            "committed_printed_se": 0.06295347528,
+            "abs_diff_from_committed_printed_se": 4.26353397e-12,
+            "cluster_scenarios": {
+              "status": "not_computed",
+              "why": "no design effect is committed for Ego4D; the evaluation frames carry no cluster id"
+            }
+          }
+        },
+        "epic-kitchens-100": {
+          "hand_count": {
+            "table_judge_by_rater": [
+              [
+                6,
+                0
+              ],
+              [
+                2,
+                52
+              ]
+            ],
+            "n_gold": 60,
+            "n_unlabelled": 9800,
+            "lambda": 0.962962963,
+            "gold_variance": 0.0005440468717,
+            "unlabelled_variance": 8.253077296e-06,
+            "printed_variance": 0.000552299949,
+            "printed_se": 0.02350106272,
+            "gold_share_of_printed_variance": 0.9850568929,
+            "unlabelled_share_of_printed_variance": 0.01494310711,
+            "committed_printed_se": 0.02350106272,
+            "abs_diff_from_committed_printed_se": 1.217997925e-12,
+            "cluster_scenarios": {
+              "epic_k37_low_0.02": {
+                "printed_variance": 0.000552299949,
+                "gold_only": {
+                  "gold_deff": 1.031891892,
+                  "unlabelled_deff": 1.0,
+                  "inflated_variance": 0.0005696506331,
+                  "variance_inflation_factor": 1.031415328,
+                  "se_inflation_ratio": 1.015586199,
+                  "normal_scale_coverage": 0.9463788399,
+                  "nominal_coverage_minus_normal_scale_pp": 0.3621160091
+                },
+                "unlabelled_only": {
+                  "gold_deff": 1.0,
+                  "unlabelled_deff": 6.296756757,
+                  "inflated_variance": 0.000596014492,
+                  "variance_inflation_factor": 1.079150004,
+                  "se_inflation_ratio": 1.038821449,
+                  "normal_scale_coverage": 0.9408018457,
+                  "nominal_coverage_minus_normal_scale_pp": 0.9198154259
+                },
+                "both": {
+                  "gold_deff": 1.031891892,
+                  "unlabelled_deff": 6.296756757,
+                  "inflated_variance": 0.000613365176,
+                  "variance_inflation_factor": 1.110565332,
+                  "se_inflation_ratio": 1.053833636,
+                  "normal_scale_coverage": 0.9370921071,
+                  "nominal_coverage_minus_normal_scale_pp": 1.290789288
+                },
+                "scenario": "epic_k37_low_0.02",
+                "rho_epic": 0.02,
+                "mc_comparison": {
+                  "plug_in": {
+                    "coverage_independent_frames_monte_carlo": 0.86696,
+                    "coverage_both_clustered_monte_carlo": 0.85753,
+                    "monte_carlo_drop_from_clustering": 0.00943,
+                    "variance_only_drop_from_nominal": 0.01290789288,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.07956210712,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.07956210712
+                  },
+                  "lower_bound": {
+                    "coverage_independent_frames_monte_carlo": 0.63593,
+                    "coverage_both_clustered_monte_carlo": 0.596425,
+                    "monte_carlo_drop_from_clustering": 0.039505,
+                    "variance_only_drop_from_nominal": 0.01290789288,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.3406671071,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.3406671071
+                  }
+                }
+              },
+              "epic_k37_matched_ego_anova": {
+                "printed_variance": 0.000552299949,
+                "gold_only": {
+                  "gold_deff": 1.061986476,
+                  "unlabelled_deff": 1.0,
+                  "inflated_variance": 0.0005860234974,
+                  "variance_inflation_factor": 1.061060205,
+                  "se_inflation_ratio": 1.030077767,
+                  "normal_scale_coverage": 0.9429247363,
+                  "nominal_coverage_minus_normal_scale_pp": 0.7075263678
+                },
+                "unlabelled_only": {
+                  "gold_deff": 1.0,
+                  "unlabelled_deff": 11.29500817,
+                  "inflated_variance": 0.0006372654472,
+                  "variance_inflation_factor": 1.15383941,
+                  "se_inflation_ratio": 1.074169172,
+                  "normal_scale_coverage": 0.9319434948,
+                  "nominal_coverage_minus_normal_scale_pp": 1.805650515
+                },
+                "both": {
+                  "gold_deff": 1.061986476,
+                  "unlabelled_deff": 11.29500817,
+                  "inflated_variance": 0.0006709889956,
+                  "variance_inflation_factor": 1.214899615,
+                  "se_inflation_ratio": 1.102224848,
+                  "normal_scale_coverage": 0.9246271638,
+                  "nominal_coverage_minus_normal_scale_pp": 2.537283615
+                },
+                "scenario": "epic_k37_matched_ego_anova",
+                "rho_epic": 0.03887287503,
+                "mc_comparison": {
+                  "plug_in": {
+                    "coverage_independent_frames_monte_carlo": 0.86696,
+                    "coverage_both_clustered_monte_carlo": 0.8436,
+                    "monte_carlo_drop_from_clustering": 0.02336,
+                    "variance_only_drop_from_nominal": 0.02537283615,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.08102716385,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.08102716385
+                  },
+                  "lower_bound": {
+                    "coverage_independent_frames_monte_carlo": 0.63593,
+                    "coverage_both_clustered_monte_carlo": 0.548185,
+                    "monte_carlo_drop_from_clustering": 0.087745,
+                    "variance_only_drop_from_nominal": 0.02537283615,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.3764421638,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.3764421638
+                  }
+                }
+              },
+              "epic_k37_high_0.10": {
+                "printed_variance": 0.000552299949,
+                "gold_only": {
+                  "gold_deff": 1.159459459,
+                  "unlabelled_deff": 1.0,
+                  "inflated_variance": 0.0006390533689,
+                  "variance_inflation_factor": 1.157076639,
+                  "se_inflation_ratio": 1.075674969,
+                  "normal_scale_coverage": 0.9315568893,
+                  "nominal_coverage_minus_normal_scale_pp": 1.844311069
+                },
+                "unlabelled_only": {
+                  "gold_deff": 1.0,
+                  "unlabelled_deff": 27.48378378,
+                  "inflated_variance": 0.0007708726637,
+                  "variance_inflation_factor": 1.395750018,
+                  "se_inflation_ratio": 1.181418646,
+                  "normal_scale_coverage": 0.9028825789,
+                  "nominal_coverage_minus_normal_scale_pp": 4.711742113
+                },
+                "both": {
+                  "gold_deff": 1.159459459,
+                  "unlabelled_deff": 27.48378378,
+                  "inflated_variance": 0.0008576260835,
+                  "variance_inflation_factor": 1.552826657,
+                  "se_inflation_ratio": 1.246124655,
+                  "normal_scale_coverage": 0.8842458541,
+                  "nominal_coverage_minus_normal_scale_pp": 6.575414594
+                },
+                "scenario": "epic_k37_high_0.10",
+                "rho_epic": 0.1,
+                "mc_comparison": {
+                  "plug_in": {
+                    "coverage_independent_frames_monte_carlo": 0.86696,
+                    "coverage_both_clustered_monte_carlo": 0.796795,
+                    "monte_carlo_drop_from_clustering": 0.070165,
+                    "variance_only_drop_from_nominal": 0.06575414594,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.08745085406,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.08745085406
+                  },
+                  "lower_bound": {
+                    "coverage_independent_frames_monte_carlo": 0.63593,
+                    "coverage_both_clustered_monte_carlo": 0.445935,
+                    "monte_carlo_drop_from_clustering": 0.189995,
+                    "variance_only_drop_from_nominal": 0.06575414594,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.4383108541,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.4383108541
+                  }
+                }
+              }
+            }
+          },
+          "manipulation": {
+            "table_judge_by_rater": [
+              [
+                10,
+                2
+              ],
+              [
+                1,
+                47
+              ]
+            ],
+            "n_gold": 60,
+            "n_unlabelled": 9800,
+            "lambda": 0.8125,
+            "gold_variance": 0.0007474105461,
+            "unlabelled_variance": 8.575201343e-06,
+            "printed_variance": 0.0007559857475,
+            "printed_se": 0.02749519499,
+            "gold_share_of_printed_variance": 0.9886569272,
+            "unlabelled_share_of_printed_variance": 0.01134307276,
+            "committed_printed_se": 0.02749519499,
+            "abs_diff_from_committed_printed_se": 1.01866085e-12,
+            "cluster_scenarios": {
+              "epic_k37_low_0.02": {
+                "printed_variance": 0.0007559857475,
+                "gold_only": {
+                  "gold_deff": 1.031891892,
+                  "unlabelled_deff": 1.0,
+                  "inflated_variance": 0.0007798220839,
+                  "variance_inflation_factor": 1.03153014,
+                  "se_inflation_ratio": 1.015642723,
+                  "normal_scale_coverage": 0.9463655277,
+                  "nominal_coverage_minus_normal_scale_pp": 0.3634472252
+                },
+                "unlabelled_only": {
+                  "gold_deff": 1.0,
+                  "unlabelled_deff": 6.296756757,
+                  "inflated_variance": 0.0008014065031,
+                  "variance_inflation_factor": 1.060081497,
+                  "se_inflation_ratio": 1.029602592,
+                  "normal_scale_coverage": 0.9430392823,
+                  "nominal_coverage_minus_normal_scale_pp": 0.6960717682
+                },
+                "both": {
+                  "gold_deff": 1.031891892,
+                  "unlabelled_deff": 6.296756757,
+                  "inflated_variance": 0.0008252428396,
+                  "variance_inflation_factor": 1.091611637,
+                  "se_inflation_ratio": 1.0448022,
+                  "normal_scale_coverage": 0.9393335555,
+                  "nominal_coverage_minus_normal_scale_pp": 1.066644449
+                },
+                "scenario": "epic_k37_low_0.02",
+                "rho_epic": 0.02,
+                "mc_comparison": {
+                  "plug_in": {
+                    "coverage_independent_frames_monte_carlo": 0.907165,
+                    "coverage_both_clustered_monte_carlo": 0.87673,
+                    "monte_carlo_drop_from_clustering": 0.030435,
+                    "variance_only_drop_from_nominal": 0.01066644449,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.06260355551,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.06260355551
+                  },
+                  "lower_bound": {
+                    "coverage_independent_frames_monte_carlo": 0.872595,
+                    "coverage_both_clustered_monte_carlo": 0.648355,
+                    "monte_carlo_drop_from_clustering": 0.22424,
+                    "variance_only_drop_from_nominal": 0.01066644449,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.2909785555,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.2909785555
+                  }
+                }
+              },
+              "epic_k37_matched_ego_anova": {
+                "printed_variance": 0.0007559857475,
+                "gold_only": {
+                  "gold_deff": 1.112383257,
+                  "unlabelled_deff": 1.0,
+                  "inflated_variance": 0.000839982179,
+                  "variance_inflation_factor": 1.111108486,
+                  "se_inflation_ratio": 1.054091308,
+                  "normal_scale_coverage": 0.9370277385,
+                  "nominal_coverage_minus_normal_scale_pp": 1.297226153
+                },
+                "unlabelled_only": {
+                  "gold_deff": 1.0,
+                  "unlabelled_deff": 19.66514473,
+                  "inflated_variance": 0.0009160431216,
+                  "variance_inflation_factor": 1.211720095,
+                  "se_inflation_ratio": 1.100781584,
+                  "normal_scale_coverage": 0.9250091542,
+                  "nominal_coverage_minus_normal_scale_pp": 2.499084582
+                },
+                "both": {
+                  "gold_deff": 1.112383257,
+                  "unlabelled_deff": 19.66514473,
+                  "inflated_variance": 0.001000039553,
+                  "variance_inflation_factor": 1.32282858,
+                  "se_inflation_ratio": 1.150142852,
+                  "normal_scale_coverage": 0.9116384947,
+                  "nominal_coverage_minus_normal_scale_pp": 3.836150526
+                },
+                "scenario": "epic_k37_matched_ego_anova",
+                "rho_epic": 0.07047763598,
+                "mc_comparison": {
+                  "plug_in": {
+                    "coverage_independent_frames_monte_carlo": 0.907165,
+                    "coverage_both_clustered_monte_carlo": 0.821525,
+                    "monte_carlo_drop_from_clustering": 0.08564,
+                    "variance_only_drop_from_nominal": 0.03836150526,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.09011349474,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.09011349474
+                  },
+                  "lower_bound": {
+                    "coverage_independent_frames_monte_carlo": 0.872595,
+                    "coverage_both_clustered_monte_carlo": 0.47715,
+                    "monte_carlo_drop_from_clustering": 0.395445,
+                    "variance_only_drop_from_nominal": 0.03836150526,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.4344884947,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.4344884947
+                  }
+                }
+              },
+              "epic_k37_high_0.10": {
+                "printed_variance": 0.0007559857475,
+                "gold_only": {
+                  "gold_deff": 1.159459459,
+                  "unlabelled_deff": 1.0,
+                  "inflated_variance": 0.0008751674288,
+                  "variance_inflation_factor": 1.157650699,
+                  "se_inflation_ratio": 1.075941773,
+                  "normal_scale_coverage": 0.9314883141,
+                  "nominal_coverage_minus_normal_scale_pp": 1.851168586
+                },
+                "unlabelled_only": {
+                  "gold_deff": 1.0,
+                  "unlabelled_deff": 27.48378378,
+                  "inflated_variance": 0.0009830895257,
+                  "variance_inflation_factor": 1.300407487,
+                  "se_inflation_ratio": 1.140354106,
+                  "normal_scale_coverage": 0.91433696,
+                  "nominal_coverage_minus_normal_scale_pp": 3.566303999
+                },
+                "both": {
+                  "gold_deff": 1.159459459,
+                  "unlabelled_deff": 27.48378378,
+                  "inflated_variance": 0.001102271207,
+                  "variance_inflation_factor": 1.458058185,
+                  "se_inflation_ratio": 1.207500801,
+                  "normal_scale_coverage": 0.89544426,
+                  "nominal_coverage_minus_normal_scale_pp": 5.455573998
+                },
+                "scenario": "epic_k37_high_0.10",
+                "rho_epic": 0.1,
+                "mc_comparison": {
+                  "plug_in": {
+                    "coverage_independent_frames_monte_carlo": 0.907165,
+                    "coverage_both_clustered_monte_carlo": 0.796965,
+                    "monte_carlo_drop_from_clustering": 0.1102,
+                    "variance_only_drop_from_nominal": 0.05455573998,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.09847926002,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.09847926002
+                  },
+                  "lower_bound": {
+                    "coverage_independent_frames_monte_carlo": 0.872595,
+                    "coverage_both_clustered_monte_carlo": 0.427605,
+                    "monte_carlo_drop_from_clustering": 0.44499,
+                    "variance_only_drop_from_nominal": 0.05455573998,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.46783926,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.46783926
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "margins": {
+      "egocentric-10k_minus_epic-kitchens-100": {
+        "open_judge_gold_pool": {
+          "hand_count": {
+            "left_corpus": "egocentric-10k",
+            "right_corpus": "epic-kitchens-100",
+            "gold_variance_sum": 0.001039011883,
+            "unlabelled_variance_sum": 0.0007302151497,
+            "printed_variance": 0.001769227033,
+            "printed_se": 0.04206218055,
+            "gold_share_of_printed_variance": 0.5872688263,
+            "unlabelled_share_of_printed_variance": 0.4127311737,
+            "committed_printed_se": 0.04206218055,
+            "abs_diff_from_committed_printed_se": 4.163336342e-17,
+            "cluster_scenarios": {
+              "epic_k37_low_0.02": {
+                "printed_variance": 0.001769227033,
+                "gold_only": {
+                  "gold_deff": 1.01776419,
+                  "unlabelled_deff": 1.0,
+                  "inflated_variance": 0.001787684237,
+                  "variance_inflation_factor": 1.010432355,
+                  "se_inflation_ratio": 1.005202644,
+                  "normal_scale_coverage": 0.9488023953,
+                  "nominal_coverage_minus_normal_scale_pp": 0.1197604669
+                },
+                "unlabelled_only": {
+                  "gold_deff": 1.0,
+                  "unlabelled_deff": 1.047460868,
+                  "inflated_variance": 0.001803883677,
+                  "variance_inflation_factor": 1.01958858,
+                  "se_inflation_ratio": 1.00974679,
+                  "normal_scale_coverage": 0.9477471839,
+                  "nominal_coverage_minus_normal_scale_pp": 0.2252816148
+                },
+                "both": {
+                  "gold_deff": 1.01776419,
+                  "unlabelled_deff": 1.047460868,
+                  "inflated_variance": 0.001822340882,
+                  "variance_inflation_factor": 1.030020935,
+                  "se_inflation_ratio": 1.01489947,
+                  "normal_scale_coverage": 0.9465404735,
+                  "nominal_coverage_minus_normal_scale_pp": 0.3459526507
+                },
+                "scenario": "epic_k37_low_0.02",
+                "rho_epic": 0.02,
+                "component_weighted_design_effects": {
+                  "gold": 1.01776419,
+                  "unlabelled": 1.047460868
+                },
+                "mc_comparison": {
+                  "plug_in": {
+                    "coverage_independent_frames_monte_carlo": 0.936605,
+                    "coverage_both_clustered_monte_carlo": 0.9335,
+                    "monte_carlo_drop_from_clustering": 0.003105,
+                    "variance_only_drop_from_nominal": 0.003459526507,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.01304047349,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.01304047349
+                  },
+                  "lower_bound": {
+                    "coverage_independent_frames_monte_carlo": 0.926215,
+                    "coverage_both_clustered_monte_carlo": 0.9193,
+                    "monte_carlo_drop_from_clustering": 0.006915,
+                    "variance_only_drop_from_nominal": 0.003459526507,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.02724047349,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.02724047349
+                  }
+                }
+              },
+              "epic_k37_matched_ego_anova": {
+                "printed_variance": 0.001769227033,
+                "gold_only": {
+                  "gold_deff": 1.0335223,
+                  "unlabelled_deff": 1.0,
+                  "inflated_variance": 0.001804057101,
+                  "variance_inflation_factor": 1.019686602,
+                  "se_inflation_ratio": 1.009795327,
+                  "normal_scale_coverage": 0.9477358672,
+                  "nominal_coverage_minus_normal_scale_pp": 0.2264132771
+                },
+                "unlabelled_only": {
+                  "gold_deff": 1.0,
+                  "unlabelled_deff": 1.090423606,
+                  "inflated_variance": 0.00183525572,
+                  "variance_inflation_factor": 1.037320641,
+                  "se_inflation_ratio": 1.018489392,
+                  "normal_scale_coverage": 0.9456934448,
+                  "nominal_coverage_minus_normal_scale_pp": 0.4306555191
+                },
+                "both": {
+                  "gold_deff": 1.0335223,
+                  "unlabelled_deff": 1.090423606,
+                  "inflated_variance": 0.001870085788,
+                  "variance_inflation_factor": 1.057007243,
+                  "se_inflation_ratio": 1.028108576,
+                  "normal_scale_coverage": 0.9433988713,
+                  "nominal_coverage_minus_normal_scale_pp": 0.6601128661
+                },
+                "scenario": "epic_k37_matched_ego_anova",
+                "rho_epic": 0.03887287503,
+                "component_weighted_design_effects": {
+                  "gold": 1.0335223,
+                  "unlabelled": 1.090423606
+                },
+                "mc_comparison": {
+                  "plug_in": {
+                    "coverage_independent_frames_monte_carlo": 0.936605,
+                    "coverage_both_clustered_monte_carlo": 0.929265,
+                    "monte_carlo_drop_from_clustering": 0.00734,
+                    "variance_only_drop_from_nominal": 0.006601128661,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.01413387134,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.01413387134
+                  },
+                  "lower_bound": {
+                    "coverage_independent_frames_monte_carlo": 0.926215,
+                    "coverage_both_clustered_monte_carlo": 0.915125,
+                    "monte_carlo_drop_from_clustering": 0.01109,
+                    "variance_only_drop_from_nominal": 0.006601128661,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.02827387134,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.02827387134
+                  }
+                }
+              },
+              "epic_k37_high_0.10": {
+                "printed_variance": 0.001769227033,
+                "gold_only": {
+                  "gold_deff": 1.084561054,
+                  "unlabelled_deff": 1.0,
+                  "inflated_variance": 0.001857086972,
+                  "variance_inflation_factor": 1.049660071,
+                  "se_inflation_ratio": 1.024529195,
+                  "normal_scale_coverage": 0.9442568999,
+                  "nominal_coverage_minus_normal_scale_pp": 0.5743100082
+                },
+                "unlabelled_only": {
+                  "gold_deff": 1.0,
+                  "unlabelled_deff": 1.229575095,
+                  "inflated_variance": 0.001936866245,
+                  "variance_inflation_factor": 1.094752798,
+                  "se_inflation_ratio": 1.046304353,
+                  "normal_scale_coverage": 0.9389627463,
+                  "nominal_coverage_minus_normal_scale_pp": 1.103725371
+                },
+                "both": {
+                  "gold_deff": 1.084561054,
+                  "unlabelled_deff": 1.229575095,
+                  "inflated_variance": 0.002024726184,
+                  "variance_inflation_factor": 1.144412869,
+                  "se_inflation_ratio": 1.069772345,
+                  "normal_scale_coverage": 0.9330682208,
+                  "nominal_coverage_minus_normal_scale_pp": 1.69317792
+                },
+                "scenario": "epic_k37_high_0.10",
+                "rho_epic": 0.1,
+                "component_weighted_design_effects": {
+                  "gold": 1.084561054,
+                  "unlabelled": 1.229575095
+                },
+                "mc_comparison": {
+                  "plug_in": {
+                    "coverage_independent_frames_monte_carlo": 0.936605,
+                    "coverage_both_clustered_monte_carlo": 0.9172,
+                    "monte_carlo_drop_from_clustering": 0.019405,
+                    "variance_only_drop_from_nominal": 0.0169317792,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.0158682208,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.0158682208
+                  },
+                  "lower_bound": {
+                    "coverage_independent_frames_monte_carlo": 0.926215,
+                    "coverage_both_clustered_monte_carlo": 0.89846,
+                    "monte_carlo_drop_from_clustering": 0.027755,
+                    "variance_only_drop_from_nominal": 0.0169317792,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.0346082208,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.0346082208
+                  }
+                }
+              }
+            }
+          },
+          "manipulation": {
+            "left_corpus": "egocentric-10k",
+            "right_corpus": "epic-kitchens-100",
+            "gold_variance_sum": 0.001976213086,
+            "unlabelled_variance_sum": 0.0009823395784,
+            "printed_variance": 0.002958552664,
+            "printed_se": 0.05439257913,
+            "gold_share_of_printed_variance": 0.667966168,
+            "unlabelled_share_of_printed_variance": 0.332033832,
+            "committed_printed_se": 0.05439257913,
+            "abs_diff_from_committed_printed_se": 1.387778781e-17,
+            "cluster_scenarios": {
+              "epic_k37_low_0.02": {
+                "printed_variance": 0.002958552664,
+                "gold_only": {
+                  "gold_deff": 1.021641884,
+                  "unlabelled_deff": 1.0,
+                  "inflated_variance": 0.003001321638,
+                  "variance_inflation_factor": 1.014456046,
+                  "se_inflation_ratio": 1.007202088,
+                  "normal_scale_coverage": 0.9483391444,
+                  "nominal_coverage_minus_normal_scale_pp": 0.1660855553
+                },
+                "unlabelled_only": {
+                  "gold_deff": 1.0,
+                  "unlabelled_deff": 1.034305211,
+                  "inflated_variance": 0.002992252031,
+                  "variance_inflation_factor": 1.011390491,
+                  "se_inflation_ratio": 1.005679119,
+                  "normal_scale_coverage": 0.9486921508,
+                  "nominal_coverage_minus_normal_scale_pp": 0.1307849192
+                },
+                "both": {
+                  "gold_deff": 1.021641884,
+                  "unlabelled_deff": 1.034305211,
+                  "inflated_variance": 0.003035021004,
+                  "variance_inflation_factor": 1.025846537,
+                  "se_inflation_ratio": 1.012840825,
+                  "normal_scale_coverage": 0.9470238768,
+                  "nominal_coverage_minus_normal_scale_pp": 0.2976123244
+                },
+                "scenario": "epic_k37_low_0.02",
+                "rho_epic": 0.02,
+                "component_weighted_design_effects": {
+                  "gold": 1.021641884,
+                  "unlabelled": 1.034305211
+                },
+                "mc_comparison": {
+                  "plug_in": {
+                    "coverage_independent_frames_monte_carlo": 0.94371,
+                    "coverage_both_clustered_monte_carlo": 0.94088,
+                    "monte_carlo_drop_from_clustering": 0.00283,
+                    "variance_only_drop_from_nominal": 0.002976123244,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.006143876756,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.006143876756
+                  },
+                  "lower_bound": {
+                    "coverage_independent_frames_monte_carlo": 0.94649,
+                    "coverage_both_clustered_monte_carlo": 0.9423,
+                    "monte_carlo_drop_from_clustering": 0.00419,
+                    "variance_only_drop_from_nominal": 0.002976123244,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.004723876756,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.004723876756
+                  }
+                }
+              },
+              "epic_k37_matched_ego_anova": {
+                "printed_variance": 0.002958552664,
+                "gold_only": {
+                  "gold_deff": 1.072496985,
+                  "unlabelled_deff": 1.0,
+                  "inflated_variance": 0.003101822156,
+                  "variance_inflation_factor": 1.048425534,
+                  "se_inflation_ratio": 1.023926527,
+                  "normal_scale_coverage": 0.9444008817,
+                  "nominal_coverage_minus_normal_scale_pp": 0.5599118329
+                },
+                "unlabelled_only": {
+                  "gold_deff": 1.0,
+                  "unlabelled_deff": 1.107057101,
+                  "inflated_variance": 0.003063719092,
+                  "variance_inflation_factor": 1.03554658,
+                  "se_inflation_ratio": 1.017618091,
+                  "normal_scale_coverage": 0.9458994962,
+                  "nominal_coverage_minus_normal_scale_pp": 0.4100503818
+                },
+                "both": {
+                  "gold_deff": 1.072496985,
+                  "unlabelled_deff": 1.107057101,
+                  "inflated_variance": 0.003206988583,
+                  "variance_inflation_factor": 1.083972113,
+                  "se_inflation_ratio": 1.041139814,
+                  "normal_scale_coverage": 0.9402342223,
+                  "nominal_coverage_minus_normal_scale_pp": 0.9765777743
+                },
+                "scenario": "epic_k37_matched_ego_anova",
+                "rho_epic": 0.07047763598,
+                "component_weighted_design_effects": {
+                  "gold": 1.072496985,
+                  "unlabelled": 1.107057101
+                },
+                "mc_comparison": {
+                  "plug_in": {
+                    "coverage_independent_frames_monte_carlo": 0.94371,
+                    "coverage_both_clustered_monte_carlo": 0.93374,
+                    "monte_carlo_drop_from_clustering": 0.00997,
+                    "variance_only_drop_from_nominal": 0.009765777743,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.006494222257,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.006494222257
+                  },
+                  "lower_bound": {
+                    "coverage_independent_frames_monte_carlo": 0.94649,
+                    "coverage_both_clustered_monte_carlo": 0.93193,
+                    "monte_carlo_drop_from_clustering": 0.01456,
+                    "variance_only_drop_from_nominal": 0.009765777743,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.008304222257,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.008304222257
+                  }
+                }
+              },
+              "epic_k37_high_0.10": {
+                "printed_variance": 0.002958552664,
+                "gold_only": {
+                  "gold_deff": 1.102240114,
+                  "unlabelled_deff": 1.0,
+                  "inflated_variance": 0.003160600917,
+                  "variance_inflation_factor": 1.068292937,
+                  "se_inflation_ratio": 1.033582574,
+                  "normal_scale_coverage": 0.9420772289,
+                  "nominal_coverage_minus_normal_scale_pp": 0.7922771054
+                },
+                "unlabelled_only": {
+                  "gold_deff": 1.0,
+                  "unlabelled_deff": 1.149606792,
+                  "inflated_variance": 0.003105517337,
+                  "variance_inflation_factor": 1.049674516,
+                  "se_inflation_ratio": 1.024536245,
+                  "normal_scale_coverage": 0.9442552148,
+                  "nominal_coverage_minus_normal_scale_pp": 0.574478516
+                },
+                "both": {
+                  "gold_deff": 1.102240114,
+                  "unlabelled_deff": 1.149606792,
+                  "inflated_variance": 0.003307565589,
+                  "variance_inflation_factor": 1.117967454,
+                  "se_inflation_ratio": 1.057339801,
+                  "normal_scale_coverage": 0.9362142794,
+                  "nominal_coverage_minus_normal_scale_pp": 1.378572057
+                },
+                "scenario": "epic_k37_high_0.10",
+                "rho_epic": 0.1,
+                "component_weighted_design_effects": {
+                  "gold": 1.102240114,
+                  "unlabelled": 1.149606792
+                },
+                "mc_comparison": {
+                  "plug_in": {
+                    "coverage_independent_frames_monte_carlo": 0.94371,
+                    "coverage_both_clustered_monte_carlo": 0.928535,
+                    "monte_carlo_drop_from_clustering": 0.015175,
+                    "variance_only_drop_from_nominal": 0.01378572057,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.007679279428,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.007679279428
+                  },
+                  "lower_bound": {
+                    "coverage_independent_frames_monte_carlo": 0.94649,
+                    "coverage_both_clustered_monte_carlo": 0.92589,
+                    "monte_carlo_drop_from_clustering": 0.0206,
+                    "variance_only_drop_from_nominal": 0.01378572057,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.01032427943,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.01032427943
+                  }
+                }
+              }
+            }
+          }
+        },
+        "vendor_full_arm": {
+          "hand_count": {
+            "left_corpus": "egocentric-10k",
+            "right_corpus": "epic-kitchens-100",
+            "gold_variance_sum": 0.001274323118,
+            "unlabelled_variance_sum": 1.140417262e-05,
+            "printed_variance": 0.00128572729,
+            "printed_se": 0.03585703962,
+            "gold_share_of_printed_variance": 0.9911301777,
+            "unlabelled_share_of_printed_variance": 0.00886982232,
+            "committed_printed_se": 0.03585703962,
+            "abs_diff_from_committed_printed_se": 2.775557562e-17,
+            "cluster_scenarios": {
+              "epic_k37_low_0.02": {
+                "printed_variance": 0.00128572729,
+                "gold_only": {
+                  "gold_deff": 1.014896736,
+                  "unlabelled_deff": 1.0,
+                  "inflated_variance": 0.001304710545,
+                  "variance_inflation_factor": 1.014764604,
+                  "se_inflation_ratio": 1.007355252,
+                  "normal_scale_coverage": 0.9483035898,
+                  "nominal_coverage_minus_normal_scale_pp": 0.1696410173
+                },
+                "unlabelled_only": {
+                  "gold_deff": 1.0,
+                  "unlabelled_deff": 4.930833612,
+                  "inflated_variance": 0.001330555195,
+                  "variance_inflation_factor": 1.034865796,
+                  "se_inflation_ratio": 1.017283538,
+                  "normal_scale_coverage": 0.9459785338,
+                  "nominal_coverage_minus_normal_scale_pp": 0.4021466209
+                },
+                "both": {
+                  "gold_deff": 1.014896736,
+                  "unlabelled_deff": 4.930833612,
+                  "inflated_variance": 0.00134953845,
+                  "variance_inflation_factor": 1.0496304,
+                  "se_inflation_ratio": 1.024514714,
+                  "normal_scale_coverage": 0.944260361,
+                  "nominal_coverage_minus_normal_scale_pp": 0.5739638959
+                },
+                "scenario": "epic_k37_low_0.02",
+                "rho_epic": 0.02,
+                "component_weighted_design_effects": {
+                  "gold": 1.014896736,
+                  "unlabelled": 4.930833612
+                },
+                "mc_comparison": {
+                  "plug_in": {
+                    "coverage_independent_frames_monte_carlo": 0.923365,
+                    "coverage_both_clustered_monte_carlo": 0.91888,
+                    "monte_carlo_drop_from_clustering": 0.004485,
+                    "variance_only_drop_from_nominal": 0.005739638959,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.02538036104,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.02538036104
+                  },
+                  "lower_bound": {
+                    "coverage_independent_frames_monte_carlo": 0.801985,
+                    "coverage_both_clustered_monte_carlo": 0.773695,
+                    "monte_carlo_drop_from_clustering": 0.02829,
+                    "variance_only_drop_from_nominal": 0.005739638959,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.170565361,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.170565361
+                  }
+                }
+              },
+              "epic_k37_matched_ego_anova": {
+                "printed_variance": 0.00128572729,
+                "gold_only": {
+                  "gold_deff": 1.027745019,
+                  "unlabelled_deff": 1.0,
+                  "inflated_variance": 0.001321083409,
+                  "variance_inflation_factor": 1.027498925,
+                  "se_inflation_ratio": 1.013656217,
+                  "normal_scale_coverage": 0.9468326136,
+                  "nominal_coverage_minus_normal_scale_pp": 0.3167386445
+                },
+                "unlabelled_only": {
+                  "gold_deff": 1.0,
+                  "unlabelled_deff": 8.548014502,
+                  "inflated_variance": 0.001371806151,
+                  "variance_inflation_factor": 1.066949548,
+                  "se_inflation_ratio": 1.032932499,
+                  "normal_scale_coverage": 0.9422347746,
+                  "nominal_coverage_minus_normal_scale_pp": 0.7765225353
+                },
+                "both": {
+                  "gold_deff": 1.027745019,
+                  "unlabelled_deff": 8.548014502,
+                  "inflated_variance": 0.001407162269,
+                  "variance_inflation_factor": 1.094448473,
+                  "se_inflation_ratio": 1.046158914,
+                  "normal_scale_coverage": 0.9389986834,
+                  "nominal_coverage_minus_normal_scale_pp": 1.100131664
+                },
+                "scenario": "epic_k37_matched_ego_anova",
+                "rho_epic": 0.03887287503,
+                "component_weighted_design_effects": {
+                  "gold": 1.027745019,
+                  "unlabelled": 8.548014502
+                },
+                "mc_comparison": {
+                  "plug_in": {
+                    "coverage_independent_frames_monte_carlo": 0.923365,
+                    "coverage_both_clustered_monte_carlo": 0.91353,
+                    "monte_carlo_drop_from_clustering": 0.009835,
+                    "variance_only_drop_from_nominal": 0.01100131664,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.02546868336,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.02546868336
+                  },
+                  "lower_bound": {
+                    "coverage_independent_frames_monte_carlo": 0.801985,
+                    "coverage_both_clustered_monte_carlo": 0.74746,
+                    "monte_carlo_drop_from_clustering": 0.054525,
+                    "variance_only_drop_from_nominal": 0.01100131664,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.1915386834,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.1915386834
+                  }
+                }
+              },
+              "epic_k37_high_0.10": {
+                "printed_variance": 0.00128572729,
+                "gold_only": {
+                  "gold_deff": 1.069359167,
+                  "unlabelled_deff": 1.0,
+                  "inflated_variance": 0.001374113281,
+                  "variance_inflation_factor": 1.068743964,
+                  "se_inflation_ratio": 1.033800737,
+                  "normal_scale_coverage": 0.9420243217,
+                  "nominal_coverage_minus_normal_scale_pp": 0.7975678319
+                },
+                "unlabelled_only": {
+                  "gold_deff": 1.0,
+                  "unlabelled_deff": 20.26365762,
+                  "inflated_variance": 0.001505413367,
+                  "variance_inflation_factor": 1.17086522,
+                  "se_inflation_ratio": 1.082065257,
+                  "normal_scale_coverage": 0.9299083172,
+                  "nominal_coverage_minus_normal_scale_pp": 2.009168278
+                },
+                "both": {
+                  "gold_deff": 1.069359167,
+                  "unlabelled_deff": 20.26365762,
+                  "inflated_variance": 0.001593799357,
+                  "variance_inflation_factor": 1.239609184,
+                  "se_inflation_ratio": 1.113377377,
+                  "normal_scale_coverage": 0.9216561023,
+                  "nominal_coverage_minus_normal_scale_pp": 2.834389768
+                },
+                "scenario": "epic_k37_high_0.10",
+                "rho_epic": 0.1,
+                "component_weighted_design_effects": {
+                  "gold": 1.069359167,
+                  "unlabelled": 20.26365762
+                },
+                "mc_comparison": {
+                  "plug_in": {
+                    "coverage_independent_frames_monte_carlo": 0.923365,
+                    "coverage_both_clustered_monte_carlo": 0.89369,
+                    "monte_carlo_drop_from_clustering": 0.029675,
+                    "variance_only_drop_from_nominal": 0.02834389768,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.02796610232,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.02796610232
+                  },
+                  "lower_bound": {
+                    "coverage_independent_frames_monte_carlo": 0.801985,
+                    "coverage_both_clustered_monte_carlo": 0.677575,
+                    "monte_carlo_drop_from_clustering": 0.12441,
+                    "variance_only_drop_from_nominal": 0.02834389768,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.2440811023,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.2440811023
+                  }
+                }
+              }
+            }
+          },
+          "manipulation": {
+            "left_corpus": "egocentric-10k",
+            "right_corpus": "epic-kitchens-100",
+            "gold_variance_sum": 0.002319307758,
+            "unlabelled_variance_sum": 1.184924788e-05,
+            "printed_variance": 0.002331157006,
+            "printed_se": 0.04828205677,
+            "gold_share_of_printed_variance": 0.9949170099,
+            "unlabelled_share_of_printed_variance": 0.005082990058,
+            "committed_printed_se": 0.04828205677,
+            "abs_diff_from_committed_printed_se": 0.0,
+            "cluster_scenarios": {
+              "epic_k37_low_0.02": {
+                "printed_variance": 0.002331157006,
+                "gold_only": {
+                  "gold_deff": 1.013024328,
+                  "unlabelled_deff": 1.0,
+                  "inflated_variance": 0.00236136443,
+                  "variance_inflation_factor": 1.012958125,
+                  "se_inflation_ratio": 1.006458208,
+                  "normal_scale_coverage": 0.9485116866,
+                  "nominal_coverage_minus_normal_scale_pp": 0.148831335
+                },
+                "unlabelled_only": {
+                  "gold_deff": 1.0,
+                  "unlabelled_deff": 5.0102186,
+                  "inflated_variance": 0.00237867508,
+                  "variance_inflation_factor": 1.020383901,
+                  "se_inflation_ratio": 1.010140535,
+                  "normal_scale_coverage": 0.9476553522,
+                  "nominal_coverage_minus_normal_scale_pp": 0.2344647772
+                },
+                "both": {
+                  "gold_deff": 1.013024328,
+                  "unlabelled_deff": 5.0102186,
+                  "inflated_variance": 0.002408882504,
+                  "variance_inflation_factor": 1.033342027,
+                  "se_inflation_ratio": 1.016534321,
+                  "normal_scale_coverage": 0.9461553731,
+                  "nominal_coverage_minus_normal_scale_pp": 0.3844626903
+                },
+                "scenario": "epic_k37_low_0.02",
+                "rho_epic": 0.02,
+                "component_weighted_design_effects": {
+                  "gold": 1.013024328,
+                  "unlabelled": 5.0102186
+                },
+                "mc_comparison": {
+                  "plug_in": {
+                    "coverage_independent_frames_monte_carlo": 0.929615,
+                    "coverage_both_clustered_monte_carlo": 0.925875,
+                    "monte_carlo_drop_from_clustering": 0.00374,
+                    "variance_only_drop_from_nominal": 0.003844626903,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.0202803731,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.0202803731
+                  },
+                  "lower_bound": {
+                    "coverage_independent_frames_monte_carlo": 0.90371,
+                    "coverage_both_clustered_monte_carlo": 0.880255,
+                    "monte_carlo_drop_from_clustering": 0.023455,
+                    "variance_only_drop_from_nominal": 0.003844626903,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.0659003731,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.0659003731
+                  }
+                }
+              },
+              "epic_k37_matched_ego_anova": {
+                "printed_variance": 0.002331157006,
+                "gold_only": {
+                  "gold_deff": 1.038963143,
+                  "unlabelled_deff": 1.0,
+                  "inflated_variance": 0.002421524525,
+                  "variance_inflation_factor": 1.038765094,
+                  "se_inflation_ratio": 1.01919826,
+                  "normal_scale_coverage": 0.9455255848,
+                  "nominal_coverage_minus_normal_scale_pp": 0.4474415163
+                },
+                "unlabelled_only": {
+                  "gold_deff": 1.0,
+                  "unlabelled_deff": 14.68480889,
+                  "inflated_variance": 0.002493311698,
+                  "variance_inflation_factor": 1.069559748,
+                  "se_inflation_ratio": 1.034195217,
+                  "normal_scale_coverage": 0.94192861,
+                  "nominal_coverage_minus_normal_scale_pp": 0.8071389966
+                },
+                "both": {
+                  "gold_deff": 1.038963143,
+                  "unlabelled_deff": 14.68480889,
+                  "inflated_variance": 0.002583679218,
+                  "variance_inflation_factor": 1.108324841,
+                  "se_inflation_ratio": 1.05277008,
+                  "normal_scale_coverage": 0.9373575488,
+                  "nominal_coverage_minus_normal_scale_pp": 1.264245124
+                },
+                "scenario": "epic_k37_matched_ego_anova",
+                "rho_epic": 0.07047763598,
+                "component_weighted_design_effects": {
+                  "gold": 1.038963143,
+                  "unlabelled": 14.68480889
+                },
+                "mc_comparison": {
+                  "plug_in": {
+                    "coverage_independent_frames_monte_carlo": 0.929615,
+                    "coverage_both_clustered_monte_carlo": 0.915495,
+                    "monte_carlo_drop_from_clustering": 0.01412,
+                    "variance_only_drop_from_nominal": 0.01264245124,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.02186254876,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.02186254876
+                  },
+                  "lower_bound": {
+                    "coverage_independent_frames_monte_carlo": 0.90371,
+                    "coverage_both_clustered_monte_carlo": 0.858665,
+                    "monte_carlo_drop_from_clustering": 0.045045,
+                    "variance_only_drop_from_nominal": 0.01264245124,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.07869254876,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.07869254876
+                  }
+                }
+              },
+              "epic_k37_high_0.10": {
+                "printed_variance": 0.002331157006,
+                "gold_only": {
+                  "gold_deff": 1.054133725,
+                  "unlabelled_deff": 1.0,
+                  "inflated_variance": 0.002456709775,
+                  "variance_inflation_factor": 1.053858564,
+                  "se_inflation_ratio": 1.026576137,
+                  "normal_scale_coverage": 0.9437668219,
+                  "nominal_coverage_minus_normal_scale_pp": 0.6233178074
+                },
+                "unlabelled_only": {
+                  "gold_deff": 1.0,
+                  "unlabelled_deff": 20.34309241,
+                  "inflated_variance": 0.002560358102,
+                  "variance_inflation_factor": 1.098320746,
+                  "se_inflation_ratio": 1.04800799,
+                  "normal_scale_coverage": 0.9385412272,
+                  "nominal_coverage_minus_normal_scale_pp": 1.145877277
+                },
+                "both": {
+                  "gold_deff": 1.054133725,
+                  "unlabelled_deff": 20.34309241,
+                  "inflated_variance": 0.002685910872,
+                  "variance_inflation_factor": 1.152179311,
+                  "se_inflation_ratio": 1.073396157,
+                  "normal_scale_coverage": 0.932141683,
+                  "nominal_coverage_minus_normal_scale_pp": 1.785831703
+                },
+                "scenario": "epic_k37_high_0.10",
+                "rho_epic": 0.1,
+                "component_weighted_design_effects": {
+                  "gold": 1.054133725,
+                  "unlabelled": 20.34309241
+                },
+                "mc_comparison": {
+                  "plug_in": {
+                    "coverage_independent_frames_monte_carlo": 0.929615,
+                    "coverage_both_clustered_monte_carlo": 0.91006,
+                    "monte_carlo_drop_from_clustering": 0.019555,
+                    "variance_only_drop_from_nominal": 0.01785831703,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.02208168297,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.02208168297
+                  },
+                  "lower_bound": {
+                    "coverage_independent_frames_monte_carlo": 0.90371,
+                    "coverage_both_clustered_monte_carlo": 0.84556,
+                    "monte_carlo_drop_from_clustering": 0.05815,
+                    "variance_only_drop_from_nominal": 0.01785831703,
+                    "monte_carlo_both_minus_variance_only_coverage": -0.08658168297,
+                    "variance_only_coverage_minus_monte_carlo_both": 0.08658168297
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "judge_agreement_upper_bound": {
+      "what": "The vendor's stored labels and the live open judge are not two independent opinions. Agreement between them is therefore an upper bound on judge reliability, not a measurement of it. These counts are copied so the boundary is visible beside the interval audit; they decide nothing.",
+      "source": "data/judge_error_dependence_posthoc.json",
+      "overcall_frames": {
+        "hand_ge1": {
+          "vendor": 9,
+          "open": 6,
+          "sum_over_judges": 15,
+          "shared": 4,
+          "distinct": 11,
+          "share_of_open_overcalls_also_vendor": 0.6666666667,
+          "share_of_vendor_overcalls_also_open": 0.4444444444
+        },
+        "manipulation": {
+          "vendor": 10,
+          "open": 10,
+          "sum_over_judges": 20,
+          "shared": 6,
+          "distinct": 14,
+          "share_of_open_overcalls_also_vendor": 0.6,
+          "share_of_vendor_overcalls_also_open": 0.6
+        }
+      },
+      "exact_tests_below_alpha": [
+        "manipulation.errors_given_rater_label",
+        "manipulation.errors_given_rater_label_and_corpus",
+        "manipulation.overcalls_given_rater_negative",
+        "manipulation.overcalls_given_rater_negative_and_corpus"
+      ],
+      "exact_tests_not_below_alpha": [
+        "hand_ge1.errors_given_rater_label",
+        "hand_ge1.errors_given_rater_label_and_corpus",
+        "hand_ge1.overcalls_given_rater_negative",
+        "hand_ge1.overcalls_given_rater_negative_and_corpus"
+      ]
+    },
+    "registered_posthoc_boundary": {
+      "registered_records_read_not_written": [
+        "data/e2_full_n10000.json",
+        "data/e5_full_n2000.json",
+        "data/h2_design_effect.S10k-U.json",
+        "data/h2_design_effect.S10k-S.json",
+        "data/rung1_distillation.json",
+        "data/wave4_analysis.json"
+      ],
+      "boundary_statement": "Registered hypotheses and verdicts stay in their frozen or locked records. This block is a post-hoc sensitivity audit built from committed artifacts; it is evidence about fragility, not a replacement estimand, correction, registration or verdict."
     }
   },
   "prompt_variants": {

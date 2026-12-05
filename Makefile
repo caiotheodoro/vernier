@@ -221,7 +221,7 @@ h6-diagnostics: ## EXPLORATORY (D104): why H6 failed and where the result stops,
 h6-all-labels: ## POST HOC (D114): the committed probe and cascade rule on all 153 primary labels; never writes the registered record data/rung1_distillation.json. `H6_ALL_ARGS=--extract` re-derives the predictions (network)
 	python3 scripts/h6_all_labels_posthoc.py $(H6_ALL_ARGS)
 
-uncertainty: ## EXPLORATORY (D108): cluster-robust/jackknife design effects, prompt-variant bounds, abstention and calibration views; writes data/uncertainty_sensitivity.json and docs/UNCERTAINTY-SENSITIVITY.md
+uncertainty: ## EXPLORATORY (D108, extended by D232): cluster-robust/jackknife design effects, prompt-variant bounds, abstention/calibration and PPI++ variance-only cluster decomposition; writes data/uncertainty_sensitivity.json and docs/UNCERTAINTY-SENSITIVITY.md
 	python3 scripts/uncertainty_sensitivity.py
 
 inter-rater-v2: ## docs/PREREG-V2.md R2-G1/R2-G2: inter-rater agreement and error direction against the second rater. Usage: make inter-rater-v2 RATER=<r2> [R1=caio] [ADJUDICATION_SKIPPED=1]

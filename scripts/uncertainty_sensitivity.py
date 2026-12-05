@@ -63,6 +63,7 @@ sys.path.insert(0, str(_ROOT / "scripts"))
 from cluster_posthoc import _load_jsonl_responses, canonicalise  # noqa: E402
 from h2_design_effect import HEADLINE_TASKS, outcomes_from_responses  # noqa: E402
 from h6_a8_audit import reproduce_gold_split  # noqa: E402
+import ppi_coverage_posthoc as ppi_cov  # noqa: E402
 from margin_analysis import _SAMPLES, _load_judged, _load_labels  # noqa: E402
 
 from vernier.calibration import ece, reliability_bins  # noqa: E402
@@ -863,13 +864,346 @@ def _probe_abstention(*, B: int, seed: int) -> dict[str, Any]:
     }
 
 
+# --------------------------------------------------------------------------------------
+# Block D: PPI++ printed variance under cluster design effects (D232)
+# --------------------------------------------------------------------------------------
+
+
+def ppi_variance_components(
+    table: list[list[int]], unl_pos: int, big_n: int
+) -> dict[str, float]:
+    """The two terms of the printed PPI++ variance at one observed table.
+
+    This is the arithmetic of `ppi_coverage_posthoc.ppi_from_counts`, with the gold-residual
+    and unlabelled-judge terms returned separately. It changes no estimator and inflates no
+    term by itself.
+    """
+    n00, n01, n10, n11 = (float(table[0][0]), float(table[0][1]), float(table[1][0]), float(table[1][1]))
+    n = n00 + n01 + n10 + n11
+    if n <= 1.0 or big_n <= 1:
+        raise ValueError("need at least two gold and two unlabelled frames")
+    mean_f = (n10 + n11) / n
+    mean_y = (n01 + n11) / n
+    var_f = n / (n - 1.0) * mean_f * (1.0 - mean_f)
+    cov = n / (n - 1.0) * (n11 / n - mean_f * mean_y)
+    lam = min(max(cov / var_f if var_f > 0.0 else 0.0, 0.0), 1.0)
+    mean_unl = float(unl_pos) / big_n
+    mean_r = (n01 + n10 * (-lam) + n11 * (1.0 - lam)) / n
+    mean_r2 = (n01 + n10 * lam**2 + n11 * (1.0 - lam) ** 2) / n
+    var_resid = n / (n - 1.0) * max(mean_r2 - mean_r**2, 0.0)
+    var_unl = big_n / (big_n - 1.0) * mean_unl * (1.0 - mean_unl)
+    gold = var_resid / n
+    unl = lam**2 * var_unl / big_n
+    total = gold + unl
+    return {
+        "lambda": lam,
+        "gold_variance": gold,
+        "unlabelled_variance": unl,
+        "printed_variance": total,
+        "printed_se": math.sqrt(total),
+        "gold_share_of_printed_variance": gold / total if total > 0.0 else 0.0,
+        "unlabelled_share_of_printed_variance": unl / total if total > 0.0 else 0.0,
+    }
+
+
+def normal_scale_coverage(se_inflation_ratio: float, z: float = _Z) -> float:
+    """Coverage of a fixed `z`-times-printed-SE interval when the estimate is centred normal
+    and its true standard error is `se_inflation_ratio` times the printed one.
+
+    This is a variance-only benchmark, not a corrected coverage claim for PPI++.
+    """
+    if se_inflation_ratio <= 0.0 or not math.isfinite(se_inflation_ratio):
+        raise ValueError("se_inflation_ratio must be positive and finite")
+    return 2.0 * float(norm.cdf(z / se_inflation_ratio)) - 1.0
+
+
+def _inflated_variance_view(gold: float, unl: float, gold_deff: float, unl_deff: float) -> dict[str, Any]:
+    total = gold + unl
+    if total <= 0.0:
+        raise ValueError("the printed PPI++ variance is zero")
+
+    def one(dg: float, du: float) -> dict[str, float]:
+        inflated = dg * gold + du * unl
+        ratio = math.sqrt(inflated / total)
+        coverage = normal_scale_coverage(ratio)
+        return {
+            "gold_deff": dg,
+            "unlabelled_deff": du,
+            "inflated_variance": inflated,
+            "variance_inflation_factor": inflated / total,
+            "se_inflation_ratio": ratio,
+            "normal_scale_coverage": coverage,
+            "nominal_coverage_minus_normal_scale_pp": (ppi_cov.LEVEL - coverage) * 100.0,
+        }
+
+    return {
+        "printed_variance": total,
+        "gold_only": one(gold_deff, 1.0),
+        "unlabelled_only": one(1.0, unl_deff),
+        "both": one(gold_deff, unl_deff),
+    }
+
+
+def _mc_variance_comparison(normal_row: dict[str, Any], mc_row: dict[str, Any]) -> dict[str, Any]:
+    """Set one Monte Carlo clustered-coverage row beside the variance-only benchmark."""
+    independent = float(mc_row["coverage_independent_frames"])
+    both = float(mc_row["coverage_both_clustered"])
+    benchmark = float(normal_row["both"]["normal_scale_coverage"])
+    return {
+        "coverage_independent_frames_monte_carlo": independent,
+        "coverage_both_clustered_monte_carlo": both,
+        "monte_carlo_drop_from_clustering": independent - both,
+        "variance_only_drop_from_nominal": float(normal_row["both"]["nominal_coverage_minus_normal_scale_pp"]) / 100.0,
+        "monte_carlo_both_minus_variance_only_coverage": both - benchmark,
+        "variance_only_coverage_minus_monte_carlo_both": benchmark - both,
+    }
+
+
+def _ppi_cluster_variance() -> dict[str, Any]:
+    """Variance-only decomposition of the printed PPI++ intervals under the committed
+    design-effect sensitivity, reconciled to the Monte Carlo clustered-frame rows.
+
+    No frame is redrawn here. The normal-scale number answers one narrow question: if the
+    estimator were centred normal and clustering merely multiplied the two variance terms,
+    what coverage would the printed critical value have? Differences between it and the
+    committed simulation are evidence about everything that narrow question leaves out;
+    they are not a corrected interval and not a verdict.
+    """
+    tables = ppi_cov.observed_tables()
+    d119 = json.loads((_DATA / "ppi_coverage_posthoc.json").read_text())
+    profile = json.loads((_DATA / "ppi_coverage_profile_posthoc.json").read_text())
+    cluster = json.loads((_DATA / "cluster_posthoc.json").read_text())["evaluation_cluster_sensitivity"]["arms"]
+    margins_committed = json.loads((_DATA / "margin_exploratory.json").read_text())
+    comparisons = {
+        "open_judge_gold_pool": margins_committed["comparisons"],
+        "vendor_full_arm": margins_committed["vendor_full_arm"]["comparisons"],
+    }
+    key = "egocentric-10k_minus_epic-kitchens-100"
+    ego, epic = ppi_cov._EGO, ppi_cov._EPIC
+
+    prevalence: dict[str, Any] = {}
+    margin_rows_all: list[dict[str, Any]] = []
+    prevalence_rows_all: list[dict[str, Any]] = []
+    se_diffs: list[float] = []
+    scenario_rows: list[dict[str, Any]] = []
+
+    for arm in ppi_cov.JUDGE_ARMS:
+        arm_key = ppi_cov._CLUSTER_ARM[arm]
+        prevalence[arm] = {}
+        for corpus, per_task in tables[arm].items():
+            prevalence[arm][corpus] = {}
+            for task in ppi_cov.TASKS:
+                cell = per_task[task]
+                comp = ppi_variance_components(
+                    cell["table_judge_by_rater"], cell["unlabelled_judge_positive"], cell["n_unlabelled"]
+                )
+                committed_se = float(d119["prevalence"][arm][corpus][task]["observed"]["se"])
+                se_diff = abs(float(comp["printed_se"]) - committed_se)
+                se_diffs.append(se_diff)
+                out: dict[str, Any] = {
+                    "table_judge_by_rater": cell["table_judge_by_rater"],
+                    "n_gold": cell["n_gold"],
+                    "n_unlabelled": cell["n_unlabelled"],
+                    **comp,
+                    "committed_printed_se": committed_se,
+                    "abs_diff_from_committed_printed_se": se_diff,
+                }
+                if corpus == ego:
+                    deffs = cluster[arm_key]["egocentric_10k_prevalence"][task]
+                    row = _inflated_variance_view(
+                        float(comp["gold_variance"]), float(comp["unlabelled_variance"]),
+                        float(deffs["model1_ego_deff_gold"]), float(deffs["model1_ego_deff_unl"]),
+                    )
+                    row["scenario"] = "egocentric_committed_model1"
+                    row["mc_comparison"] = {
+                        scenario: _mc_variance_comparison(
+                            row, profile["gold_clustering"]["arms"][arm][task]["egocentric_10k_prevalence"]["scenarios"][scenario]
+                        )
+                        for scenario in ("plug_in", "lower_bound")
+                    }
+                    out["cluster_scenarios"] = {"egocentric_committed_model1": row}
+                    prevalence_rows_all.append(row)
+                    scenario_rows.append({"kind": "prevalence", **row})
+                elif corpus == epic:
+                    scenarios: dict[str, Any] = {}
+                    prof_rows = profile["gold_clustering"]["arms"][arm][task]["epic_grid"]
+                    cl_rows = cluster[arm_key]["egocentric_minus_epic_margin"][task]["model1_epic_k37_grid"]
+                    for prof_point, cl_point in zip(prof_rows, cl_rows, strict=True):
+                        name = f"epic_k37_{cl_point['scenario']}"
+                        row = _inflated_variance_view(
+                            float(comp["gold_variance"]), float(comp["unlabelled_variance"]),
+                            float(cl_point["epic_deff_gold"]), float(cl_point["epic_deff_unl"]),
+                        )
+                        row["scenario"] = name
+                        row["rho_epic"] = float(cl_point["rho_epic"])
+                        row["mc_comparison"] = {
+                            scenario: _mc_variance_comparison(row, prof_point["epic_prevalence"][scenario])
+                            for scenario in ("plug_in", "lower_bound")
+                        }
+                        scenarios[name] = row
+                        prevalence_rows_all.append(row)
+                        scenario_rows.append({"kind": "prevalence", **row})
+                    out["cluster_scenarios"] = scenarios
+                else:
+                    out["cluster_scenarios"] = {
+                        "status": "not_computed",
+                        "why": "no design effect is committed for Ego4D; the evaluation frames carry no cluster id",
+                    }
+                prevalence[arm][corpus][task] = out
+
+    margins: dict[str, Any] = {key: {}}
+    for arm in ppi_cov.JUDGE_ARMS:
+        arm_key = ppi_cov._CLUSTER_ARM[arm]
+        margins[key][arm] = {}
+        for task in ppi_cov.TASKS:
+            parts = {}
+            for side, corpus in (("left", ego), ("right", epic)):
+                cell = tables[arm][corpus][task]
+                parts[side] = ppi_variance_components(
+                    cell["table_judge_by_rater"], cell["unlabelled_judge_positive"], cell["n_unlabelled"]
+                )
+            gold = sum(float(p["gold_variance"]) for p in parts.values())
+            unl = sum(float(p["unlabelled_variance"]) for p in parts.values())
+            total = gold + unl
+            committed_se = float(comparisons[arm][key][task]["se_pp"]) / 100.0
+            se_diff = abs(math.sqrt(total) - committed_se)
+            se_diffs.append(se_diff)
+            base_out: dict[str, Any] = {
+                "left_corpus": ego,
+                "right_corpus": epic,
+                "gold_variance_sum": gold,
+                "unlabelled_variance_sum": unl,
+                "printed_variance": total,
+                "printed_se": math.sqrt(total),
+                "gold_share_of_printed_variance": gold / total,
+                "unlabelled_share_of_printed_variance": unl / total,
+                "committed_printed_se": committed_se,
+                "abs_diff_from_committed_printed_se": se_diff,
+                "cluster_scenarios": {},
+            }
+            ego_deffs = cluster[arm_key]["egocentric_10k_prevalence"][task]
+            prof_rows = profile["gold_clustering"]["arms"][arm][task]["epic_grid"]
+            cl_rows = cluster[arm_key]["egocentric_minus_epic_margin"][task]["model1_epic_k37_grid"]
+            for prof_point, cl_point in zip(prof_rows, cl_rows, strict=True):
+                name = f"epic_k37_{cl_point['scenario']}"
+                combined_gold_deff = (
+                    float(ego_deffs["model1_ego_deff_gold"]) * float(parts["left"]["gold_variance"])
+                    + float(cl_point["epic_deff_gold"]) * float(parts["right"]["gold_variance"])
+                ) / gold
+                combined_unl_deff = (
+                    float(ego_deffs["model1_ego_deff_unl"]) * float(parts["left"]["unlabelled_variance"])
+                    + float(cl_point["epic_deff_unl"]) * float(parts["right"]["unlabelled_variance"])
+                ) / unl
+                row = _inflated_variance_view(gold, unl, combined_gold_deff, combined_unl_deff)
+                row["scenario"] = name
+                row["rho_epic"] = float(cl_point["rho_epic"])
+                row["component_weighted_design_effects"] = {
+                    "gold": combined_gold_deff,
+                    "unlabelled": combined_unl_deff,
+                }
+                row["mc_comparison"] = {
+                    scenario: _mc_variance_comparison(row, prof_point["margin"][scenario])
+                    for scenario in ("plug_in", "lower_bound")
+                }
+                base_out["cluster_scenarios"][name] = row
+                margin_rows_all.append(row)
+                scenario_rows.append({"kind": "margin", **row})
+            margins[key][arm][task] = base_out
+
+    mc_comparisons = [
+        comp
+        for row in scenario_rows
+        for comp in row["mc_comparison"].values()
+    ]
+    summary = {
+        "n_prevalence_cells": sum(
+            1 for arm in prevalence.values() for corpus in arm.values() for _task in corpus.values()
+        ),
+        "n_prevalence_cluster_scenario_rows": len(prevalence_rows_all),
+        "n_margin_cluster_scenario_rows": len(margin_rows_all),
+        "max_abs_diff_from_committed_printed_se": max(se_diffs),
+        "max_se_inflation_ratio_prevalence": max(r["both"]["se_inflation_ratio"] for r in prevalence_rows_all),
+        "max_se_inflation_ratio_margin": max(r["both"]["se_inflation_ratio"] for r in margin_rows_all),
+        "min_normal_scale_coverage_prevalence": min(r["both"]["normal_scale_coverage"] for r in prevalence_rows_all),
+        "min_normal_scale_coverage_margin": min(r["both"]["normal_scale_coverage"] for r in margin_rows_all),
+        "min_monte_carlo_coverage_both_clustered_compared": min(c["coverage_both_clustered_monte_carlo"] for c in mc_comparisons),
+        "max_monte_carlo_drop_from_clustering": max(c["monte_carlo_drop_from_clustering"] for c in mc_comparisons),
+        "max_variance_only_coverage_minus_monte_carlo_both": max(c["variance_only_coverage_minus_monte_carlo_both"] for c in mc_comparisons),
+        "min_variance_only_coverage_minus_monte_carlo_both": min(c["variance_only_coverage_minus_monte_carlo_both"] for c in mc_comparisons),
+    }
+
+    dependence = json.loads((_DATA / "judge_error_dependence_posthoc.json").read_text())
+    overcalls = {
+        task: dependence["error_dependence"][task]["overcall_frames"]
+        for task in ("hand_ge1", "manipulation")
+    }
+    return {
+        "what": (
+            "PPI++ printed variance split into its gold and unlabelled terms, inflated by the committed "
+            "cluster design-effect sensitivity, with a normal-scale coverage benchmark and the committed "
+            "Monte Carlo clustered-frame coverage beside it"
+        ),
+        "level": ppi_cov.LEVEL,
+        "z": _Z,
+        "inputs_read_not_written": [
+            "data/ppi_coverage_posthoc.json",
+            "data/ppi_coverage_profile_posthoc.json",
+            "data/cluster_posthoc.json",
+            "data/margin_exploratory.json",
+            "data/judge_error_dependence_posthoc.json",
+        ],
+        "model": (
+            "true variance = gold_deff * gold term + unlabelled_deff * unlabelled term; the interval keeps the "
+            "printed independent-frame standard error; normal-scale coverage is 2*Phi(z/se_inflation_ratio)-1 "
+            "for a centred normal estimate"
+        ),
+        "not_a_correction": (
+            "The normal-scale figure is exact only inside that narrow variance-only model. It does not include "
+            "small-sample discreteness, empty gold cells, estimation of lambda, bias, dependence between gold and "
+            "unlabelled frames, or the shape of real clusters. Ego4D is absent because no design effect is "
+            "committed for it. No interval is corrected and no registered verdict is re-decided."
+        ),
+        "summary": summary,
+        "prevalence": prevalence,
+        "margins": margins,
+        "judge_agreement_upper_bound": {
+            "what": (
+                "The vendor's stored labels and the live open judge are not two independent opinions. Agreement "
+                "between them is therefore an upper bound on judge reliability, not a measurement of it. These "
+                "counts are copied so the boundary is visible beside the interval audit; they decide nothing."
+            ),
+            "source": "data/judge_error_dependence_posthoc.json",
+            "overcall_frames": overcalls,
+            "exact_tests_below_alpha": dependence["summary"]["exact_tests_below_alpha"],
+            "exact_tests_not_below_alpha": dependence["summary"]["exact_tests_not_below_alpha"],
+        },
+        "registered_posthoc_boundary": {
+            "registered_records_read_not_written": [
+                "data/e2_full_n10000.json",
+                "data/e5_full_n2000.json",
+                "data/h2_design_effect.S10k-U.json",
+                "data/h2_design_effect.S10k-S.json",
+                "data/rung1_distillation.json",
+                "data/wave4_analysis.json",
+            ],
+            "boundary_statement": (
+                "Registered hypotheses and verdicts stay in their frozen or locked records. This block is a "
+                "post-hoc sensitivity audit built from committed artifacts; it is evidence about fragility, "
+                "not a replacement estimand, correction, registration or verdict."
+            ),
+        },
+    }
+
+
 def run(*, B: int = CLUSTER_BOOTSTRAP_B, seed: int = CLUSTER_BOOTSTRAP_SEED) -> dict[str, Any]:
     payload = {
         "decision": "D108",
+        "extended_by": "D232",
         "status": "post_hoc_exploratory",
         "B": B,
         "seed": seed,
         "clustering": _clustering(),
+        "ppi_cluster_variance": _ppi_cluster_variance(),
         "prompt_variants": _prompt_variants(),
         "abstention_calibration": {
             "judge_non_response": _non_response(),
@@ -922,7 +1256,7 @@ def render_report(p: dict[str, Any]) -> str:
     )
     w("")
     w(
-        "Post hoc and exploratory (`docs/DECISIONS.md` D108). Nothing here re-decides a registered "
+        f"Post hoc and exploratory (`docs/DECISIONS.md` D108, extended by {p['extended_by']}). Nothing here re-decides a registered "
         "hypothesis; each table is a sensitivity view of a number that is already committed. "
         "Every figure is formatted from `data/uncertainty_sensitivity.json`, which "
         "`scripts/uncertainty_sensitivity.py` computes from committed artifacts with no judge call."
@@ -1180,6 +1514,89 @@ def render_report(p: dict[str, Any]) -> str:
     w(
         f"Floor {_num(ev['floor_search']['floor'])}, target coverage {_pct(ev['target_coverage'], 0)}%. "
         "The teacher-fidelity row scores agreement with a judge's stored labels, not accuracy."
+    )
+    w("")
+
+    pv2 = p["ppi_cluster_variance"]
+    w("## 4. PPI++ intervals: variance-only cluster decomposition")
+    w("")
+    w(
+        f"{pv2['what']}. The model is: {pv2['model']}. "
+        f"{pv2['not_a_correction']}"
+    )
+    w("")
+    s = pv2["summary"]
+    w(
+        f"The largest standard-error inflation is {_num(s['max_se_inflation_ratio_prevalence'])} for a prevalence row "
+        f"and {_num(s['max_se_inflation_ratio_margin'])} for the Egocentric-10K-minus-EPIC margin. The lowest "
+        f"variance-only coverage is {_pct(s['min_normal_scale_coverage_prevalence'])}% (prevalence) and "
+        f"{_pct(s['min_normal_scale_coverage_margin'])}% (margin). Across the plug-in and lower-bound "
+        f"population comparisons carried in the artifact, the lowest committed Monte Carlo coverage is "
+        f"{_pct(s['min_monte_carlo_coverage_both_clustered_compared'])}%; the largest amount by "
+        f"which that Monte Carlo coverage sits below the variance-only benchmark is "
+        f"{_pct(s['max_variance_only_coverage_minus_monte_carlo_both'])} pp."
+    )
+    w("")
+    w("`MC` is the committed clustered-frame simulation. The tables show the plug-in population; the JSON also carries the more pessimistic lower-bound population. `benchmark - MC` is positive where the simulation covers less than the narrow variance-only model; it is not a measure of error in either calculation.")
+    w("")
+    w("| arm | corpus | task | cluster scenario | gold share of printed variance % | unlabelled deff | SE inflation | variance-only coverage % | MC both clustered % | benchmark - MC pp |")
+    w("|---|---|---|---|---|---|---|---|---|---|")
+    for arm, by_corpus in pv2["prevalence"].items():
+        for corpus, by_task in by_corpus.items():
+            for task, cell in by_task.items():
+                scenarios = cell["cluster_scenarios"]
+                if "status" in scenarios:
+                    continue
+                for scenario, row in scenarios.items():
+                    mc = row["mc_comparison"]["plug_in"]
+                    w(
+                        f"| {arm} | {corpus} | {task} | {scenario} | {_pct(cell['gold_share_of_printed_variance'])} "
+                        f"| {_num(row['both']['unlabelled_deff'])} | {_num(row['both']['se_inflation_ratio'], 3)} "
+                        f"| {_pct(row['both']['normal_scale_coverage'])} | {_pct(mc['coverage_both_clustered_monte_carlo'])} "
+                        f"| {mc['variance_only_coverage_minus_monte_carlo_both'] * 100:+.2f} |"
+                    )
+    w("")
+    w("Egocentric-10K minus EPIC-KITCHENS-100, same columns; the design effects are weighted by each corpus's contribution to the summed gold and unlabelled variance terms:")
+    w("")
+    w("| arm | task | cluster scenario | gold share % | weighted unlabelled deff | SE inflation | variance-only coverage % | MC both clustered % | benchmark - MC pp |")
+    w("|---|---|---|---|---|---|---|---|---|")
+    margin_block = pv2["margins"]["egocentric-10k_minus_epic-kitchens-100"]
+    for arm, by_task in margin_block.items():
+        for task, cell in by_task.items():
+            for scenario, row in cell["cluster_scenarios"].items():
+                mc = row["mc_comparison"]["plug_in"]
+                w(
+                    f"| {arm} | {task} | {scenario} | {_pct(cell['gold_share_of_printed_variance'])} "
+                    f"| {_num(row['component_weighted_design_effects']['unlabelled'])} | {_num(row['both']['se_inflation_ratio'], 3)} "
+                    f"| {_pct(row['both']['normal_scale_coverage'])} | {_pct(mc['coverage_both_clustered_monte_carlo'])} "
+                    f"| {mc['variance_only_coverage_minus_monte_carlo_both'] * 100:+.2f} |"
+                )
+    w("")
+    w("Ego4D has no row: no design effect is committed for it, and the evaluation frames carry no cluster id. The variance-only rows are therefore a sensitivity surface, not a measurement of the evaluation release's actual clustering.")
+    w("")
+
+    w("## 5. Registered/post-hoc boundary and judge agreement")
+    w("")
+    boundary = pv2["registered_posthoc_boundary"]
+    w(boundary["boundary_statement"])
+    w("")
+    w("Registered records read, not written:")
+    w("")
+    for source in boundary["registered_records_read_not_written"]:
+        w(f"- `{source}`")
+    w("")
+    jag = pv2["judge_agreement_upper_bound"]
+    w(jag["what"])
+    w("")
+    w("| task | shared over-calls | vendor over-calls | open-judge over-calls | distinct over-call frames |")
+    w("|---|---|---|---|---|")
+    for task, row in jag["overcall_frames"].items():
+        w(f"| {task} | {row['shared']} | {row['vendor']} | {row['open']} | {row['distinct']} |")
+    w("")
+    w(
+        f"The dependence artifact lists {len(jag['exact_tests_below_alpha'])} exact tests below alpha and "
+        f"{len(jag['exact_tests_not_below_alpha'])} not below alpha in its own post-hoc analysis. This report does not "
+        "turn that mixture into a verdict about judge independence; it keeps the upper-bound meaning of agreement explicit."
     )
     w("")
     return "\n".join(out)
