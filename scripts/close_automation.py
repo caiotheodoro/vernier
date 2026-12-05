@@ -248,6 +248,7 @@ def candidate_steps(branch: str, *, remote: str, wait_minutes: float) -> tuple[S
         Step(
             "ci-record-close",
             (("make", "ci-record-close", f"WAIT={wait_minutes}"),),
+            (cc.RUN_RECORD[0], cc.RUN_RECORD[1], cc.HANDOFF, cc.STAMP),
             kind="close-command",
         ),
         Step("push-3", (("git", "push", remote, f"HEAD:refs/heads/{branch}"),), kind="push"),

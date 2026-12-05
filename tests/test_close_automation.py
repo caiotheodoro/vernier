@@ -143,6 +143,22 @@ def test_wide_red_candidate_recovery_restarts_the_whole_close_order() -> None:
     assert ca.recovery_order(wide_fix=True)[0] == "content"
 
 
+def test_operational_steps_are_in_the_close_order_and_close_writes_are_declared_for_resume() -> None:
+    before = ca.phase10_steps("integration/test", remote="origin", also=[], head_shas=[], runs=10)
+    assert [step.key for step in before] == [
+        "ci-runs-record",
+        "ci-red-ledger",
+        "close-runs-settled",
+        "privacy-absence",
+        "paper-stamp",
+        "push-2",
+    ]
+    after = ca.candidate_steps("integration/test", remote="origin", wait_minutes=1)
+    assert [step.key for step in after] == ["ci-record-close", "push-3", "closed"]
+    assert after[0].writes == (cc.RUN_RECORD[0], cc.RUN_RECORD[1], cc.HANDOFF, cc.STAMP)
+    assert after[0].kind == "close-command"
+
+
 def _git(repo: Path, *args: str) -> str:
     env = {
         **os.environ,
