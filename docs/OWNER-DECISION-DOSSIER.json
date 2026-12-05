@@ -1,0 +1,844 @@
+{
+ "consistency_checks": [
+  {
+   "answer": "yes",
+   "observed": [
+    "held-run",
+    "hub-upload",
+    "human-paper-read",
+    "private-comparison",
+    "publication-state",
+    "waiver-branch-deletion",
+    "waiver-rule"
+   ],
+   "read_from": "the dossier builder",
+   "statement": "all seven owner questions are present exactly once"
+  },
+  {
+   "answer": "yes",
+   "observed": {
+    "d149": "does not hold",
+    "d211": "holds"
+   },
+   "read_from": "docs/WAIVER-OWNER-D149-D211.json",
+   "statement": "the committed waiver rehearsal reads differently under D149 and D211"
+  },
+  {
+   "answer": "yes",
+   "observed": {
+    "decision_status": "NOT DECIDED",
+    "evidence_whole": "yes"
+   },
+   "read_from": "docs/observations/held-run-owner-packet/packet.json",
+   "statement": "the held-run evidence is whole and its disposition is still undecided"
+  },
+  {
+   "answer": "yes",
+   "observed": {
+    "attestations": 0,
+    "person_pages": 0
+   },
+   "read_from": "docs/PAPER-PERSON-READ-OWNER-PACKET.json",
+   "statement": "no person's paper-read attestation is recorded"
+  },
+  {
+   "answer": "yes",
+   "observed": {
+    "comparison_ran": "no",
+    "receipt_in_tree": "no"
+   },
+   "read_from": "docs/PRIVACY-ABSENCE.json",
+   "statement": "no real private-content comparison or receipt is present in this clone"
+  },
+  {
+   "answer": "yes",
+   "observed": {
+    "plans_recording_an_upload": 0,
+    "uploaded": "no"
+   },
+   "read_from": "docs/HF-PUBLISH-PLAN.json; docs/HF-PLAN-CONTINUITY.json",
+   "statement": "no committed Hub publish plan records an upload"
+  },
+  {
+   "answer": "yes",
+   "observed": {
+    "post_delete": "none",
+    "refs": [
+     "refs/heads/hillclimb/w1/vernier-artifact-release"
+    ]
+   },
+   "read_from": "docs/HISTORY-WAIVER-CLEANUP.json",
+   "statement": "the waiver branch deletion is still not executed in the committed remote observation"
+  },
+  {
+   "answer": "yes",
+   "observed": {
+    "citation_version": "paper-v2.1",
+    "deposits_to": "paper-v2.0"
+   },
+   "read_from": "docs/AVAILABILITY.json",
+   "statement": "the cited paper version is not the deposited version in the availability snapshot"
+  }
+ ],
+ "decided": "no",
+ "dependency_links": [
+  {
+   "evidence": "docs/WAIVER-OWNER-D149-D211.json; docs/HISTORY-WAIVER-OWNER-CHECK.json",
+   "exact_consequence": "affirming D211 leaves the committed rehearsal accepted; restoring D149 makes that record fail the restored equality and unwinds the close that would use it",
+   "kind": "direct ordering dependency",
+   "link": "waiver-rule -> waiver-branch-deletion",
+   "reading": "the same post-delete rehearsal is the evidence for the deletion path and the object the two waiver rules read differently"
+  },
+  {
+   "evidence": "docs/HISTORY-WAIVER-OWNER-CHECK.json",
+   "exact_consequence": "after a real deletion the availability and Hub-plan evidence in this dossier no longer describes the tree until retaken",
+   "kind": "retake dependency",
+   "link": "waiver-branch-deletion -> publication-state",
+   "reading": "the deletion rehearsal's own postdelete step says the dated snapshots are stale after the removal"
+  },
+  {
+   "evidence": "docs/PRIVACY-COMPARISON-PATH.json; docs/PRIVACY-ABSENCE.json",
+   "exact_consequence": "the availability snapshot can describe what is public, but it is not evidence that private content was compared",
+   "kind": "publication boundary",
+   "link": "private-comparison -> publication-state",
+   "reading": "the privacy path says publication requires operator attestation at the commit being published, or an explicit owner decision to rely on an unverifiable attestation"
+  },
+  {
+   "evidence": "docs/HF-PUBLISH-PLAN.json; docs/AVAILABILITY.json",
+   "exact_consequence": "uploading changes the public Hub state the next availability snapshot observes; not uploading leaves the differences and the retracted-ECE service as observed",
+   "kind": "direct state dependency",
+   "link": "hub-upload -> publication-state",
+   "reading": "the upload plan is not uploaded and the availability snapshot independently observes stale Hub bytes"
+  },
+  {
+   "evidence": "docs/PAPER-PERSON-READ-OWNER-PACKET.json; docs/AVAILABILITY.json",
+   "exact_consequence": "the dossier finds no committed rule that makes one act a prerequisite of the other; choosing an order remains an owner decision outside this dossier",
+   "kind": "coexisting debts, no precedence found",
+   "link": "human-paper-read -> publication-state",
+   "reading": "the person-read packet says no attestation exists while availability says the cited paper version is not deposited"
+  },
+  {
+   "evidence": "docs/observations/held-run-owner-packet/packet.json; docs/AVAILABILITY.json",
+   "exact_consequence": "treating the held run as a publication blocker, or as irrelevant to publication, would be a new owner decision rather than a fact this dossier can copy",
+   "kind": "no direct dependency found in the evidence",
+   "link": "held-run -> publication-state",
+   "reading": "the held-run packet prices dispositions of CI evidence and the availability snapshot prices publication state; neither names the other"
+  },
+  {
+   "evidence": "docs/WAIVER-OWNER-D149-D211.json; docs/observations/held-run-owner-packet/packet.json",
+   "exact_consequence": "deciding one does not decide the other; any sequencing is the owner's, not a dependency established here",
+   "kind": "independent owner questions",
+   "link": "waiver-rule -> held-run",
+   "reading": "both packets print NOT DECIDED, but neither evidence set makes the other's disposition depend on its own"
+  }
+ ],
+ "evidence": [
+  {
+   "bytes": 41308,
+   "file": "docs/WAIVER-OWNER-D149-D211.json",
+   "role": "the waiver-rule owner package",
+   "sha256": "c5ff9d20b984eeb18bdb74f87dd22a2ecd8ee2b7befcc8e469751b887298fa9c"
+  },
+  {
+   "bytes": 20029,
+   "file": "docs/WAIVER-OWNER-D149-D211.md",
+   "role": "the rendering of the waiver-rule owner package",
+   "sha256": "ac8239e9edc3cf9384ae28c085deac0d675c4673d3b621a5351d9a0c850adc22"
+  },
+  {
+   "bytes": 8945,
+   "file": "docs/HISTORY-WAIVER-FOLLOWUP.json",
+   "role": "the committed post-delete waiver rehearsal record",
+   "sha256": "115b268095b40c15fa2335fdc071740eeda68b416e4e6135d824d6023142a3ee"
+  },
+  {
+   "bytes": 22567,
+   "file": "docs/observations/held-run-owner-packet/packet.json",
+   "role": "the held-run owner packet",
+   "sha256": "d2d62a41ecef229570ac98fdf5c59abdbaf10724b551a7e57965c8eb1838529b"
+  },
+  {
+   "bytes": 1618,
+   "file": "docs/observations/held-run-owner-packet/artifact-receipt.json",
+   "role": "the dated artifact receipt binding held bytes to GitHub",
+   "sha256": "6e8d8fa6d1f5399f4c37bdb976067aa7b2441f63a09709b62ac0d2dc9690e0d1"
+  },
+  {
+   "bytes": 12480,
+   "file": "docs/observations/held-run-owner-packet/history-rehearsal.json",
+   "role": "the in-history rehearsal of the held-run dispositions",
+   "sha256": "adf1a01da475d87e33c7e50dbe9004c730b293f713afcd62db4cc88b27753e2c"
+  },
+  {
+   "bytes": 14777,
+   "file": "docs/CI-HELD-RUN-OWNER-PACKET.md",
+   "role": "the rendering of the held-run owner packet",
+   "sha256": "198620ce7eaec79c49ad3cb93c3553a2023e8e0957941323d81491c5187488b6"
+  },
+  {
+   "bytes": 17377,
+   "file": "docs/PAPER-PERSON-READ-OWNER-PACKET.json",
+   "role": "the executable packet for the paper read by a person",
+   "sha256": "736087761858b18c9f4f758319763bfdde5dcaf14a2d2a0d4ff0bf9a6a20471d"
+  },
+  {
+   "bytes": 11478,
+   "file": "docs/PAPER-PERSON-READ-OWNER-PACKET.md",
+   "role": "the rendering of the paper person-read packet",
+   "sha256": "c3ebd8c373f07d2033ca90bc6e06d1755e87c01ae3257d26fe802e2a4976e27a"
+  },
+  {
+   "bytes": 1778,
+   "file": "docs/PRIVACY-ABSENCE.json",
+   "role": "the dated privacy absence record of this clone",
+   "sha256": "47de17370ff608e5be91346924e2dd7f7fa52475e89dc3aef2d5a985caa1e36d"
+  },
+  {
+   "bytes": 12439,
+   "file": "docs/PRIVACY-COMPARISON-PATH.json",
+   "role": "the synthetic private-comparison transport rehearsal",
+   "sha256": "3000a6a3fb04cd66e35da5f511153f29b4edad7280b9fafc27ecdacff940403b"
+  },
+  {
+   "bytes": 10681,
+   "file": "docs/PRIVACY-COMPARISON-PATH.md",
+   "role": "the rendering of the privacy-comparison path",
+   "sha256": "70334004f7052079bbebec22314cbf5db4dca39fc929f7a0d4d354cb1f668fd1"
+  },
+  {
+   "bytes": 18955,
+   "file": "docs/HF-PUBLISH-PLAN.json",
+   "role": "the committed Hub publish plan",
+   "sha256": "cc465a9ad0fd232a1c0ec7fd564271016fc1a9a9e413cae56a1aa063f7f325d9"
+  },
+  {
+   "bytes": 11060,
+   "file": "docs/HF-PUBLISH-PLAN.md",
+   "role": "the rendering of the Hub publish plan",
+   "sha256": "74296edebcfdbb100bed21b0dd139beb16831a99718d8bf16333470a68671a1d"
+  },
+  {
+   "bytes": 64338,
+   "file": "docs/HF-PLAN-CONTINUITY.json",
+   "role": "the continuity record over committed publish plans",
+   "sha256": "7b8b856d721e515304db2b3d4e1e75b7f6f8ff9b7ed723f8ba26ec5b12bb2937"
+  },
+  {
+   "bytes": 6807,
+   "file": "docs/HF-PLAN-CONTINUITY.md",
+   "role": "the rendering of Hub publish-plan continuity",
+   "sha256": "602d52682e6a25c74c87d60dc16bd59f36d338a8814b2c7b057b095974810a7d"
+  },
+  {
+   "bytes": 10769,
+   "file": "docs/HF-PUBLISH-RUNBOOK.md",
+   "role": "the owner's Hub upload and rollback runbook",
+   "sha256": "44c69d8f30cc2d977976fffd4f7c9dfd39504a2d778e4244261ec5750d55b877"
+  },
+  {
+   "bytes": 13258,
+   "file": "docs/HISTORY-WAIVER-CLEANUP.json",
+   "role": "the waiver cleanup evidence and deletion rehearsal",
+   "sha256": "3bc134c47810799754d477817adf6513df835774372bae213c2cbcc8e0fa79f3"
+  },
+  {
+   "bytes": 11463,
+   "file": "docs/HISTORY-WAIVER-CLEANUP.md",
+   "role": "the waiver branch deletion runbook",
+   "sha256": "c1fd4586cfd839bb6aba2b530349df3478b4e4d31b9d6db7f5a31434476871b4"
+  },
+  {
+   "bytes": 6683,
+   "file": "docs/HISTORY-WAIVER-OWNER-CHECK.json",
+   "role": "the scratch runbook rehearsal for the waiver branch deletion",
+   "sha256": "e2b92051002b449bbbc84d838b74a6004fc63c517c34a231488c6d2ce73ddd12"
+  },
+  {
+   "bytes": 6322,
+   "file": "docs/HISTORY-WAIVER-OWNER-CHECK.md",
+   "role": "the rendering of the waiver owner check",
+   "sha256": "fe1b38bb9cc4ef5ea4ede8e64ee2e64138fd2b0f8d3ec4e3ff1e79ba6cd8b9b7"
+  },
+  {
+   "bytes": 12358,
+   "file": "docs/AVAILABILITY.json",
+   "role": "the dated availability snapshot",
+   "sha256": "c67b1df21bb26d7f715cd3f00021d29322dbab330e5617908b73001b5e9b4dcb"
+  },
+  {
+   "bytes": 7618,
+   "file": "docs/AVAILABILITY.md",
+   "role": "the rendering of the availability snapshot",
+   "sha256": "a70810bda385ec3808fdf6d493937b80ca5d2bac2efc76b76637d60bb652de5d"
+  },
+  {
+   "bytes": 4667,
+   "file": "docs/observations/hf-rollback/rollback-dry-run-a78e464f8bb8.json",
+   "role": "a dated Hub rollback snapshot or dry-run observation",
+   "sha256": "5c17436895a0376c82cabd984a6102e6566b9e1947e93c6418c35629ca0ed459"
+  },
+  {
+   "bytes": 10686,
+   "file": "docs/observations/hf-rollback/snapshot-a78e464f8bb8.json",
+   "role": "a dated Hub rollback snapshot or dry-run observation",
+   "sha256": "1afcbcd8cca897ad03cd1dcd602691a017e4550031f46806fdc18fb9b84def9b"
+  }
+ ],
+ "generated_by": "python3 scripts/owner_decision_dossier.py --write",
+ "limits": [
+  "a hash binds this dossier to the bytes it read; it does not refresh a dated network observation",
+  "the dossier does not decide precedence where the evidence sets do not state one",
+  "no private content, paper page, credential, Hub API or remote branch operation is read or performed here",
+  "the presence of a reversal path is not permission to rewrite history; every reversal that commits is a new commit"
+ ],
+ "protected_paths_not_read_or_written": [
+  "docs/PRE-REGISTRATION.md",
+  "docs/PREREG-V2.md",
+  "docs/PREREG-V2.md.sha256",
+  "docs/RUBRIC.md",
+  "data/membership/",
+  "data/labels/"
+ ],
+ "questions": {
+  "held-run": {
+   "choices": {
+    "release": {
+     "exact_consequences": {
+      "admitted_after": [
+       "46551917799",
+       "46579251759",
+       "46605091535",
+       "46611510692"
+      ],
+      "ends_not_closed": "no",
+      "files_that_change": [
+       "docs/observations/ci-runs-held/46605091535/ -> docs/observations/ci-runs/46605091535/ (git mv)",
+       "docs/observations/ci-runs-held/held.json (git rm)",
+       "tests/test_dinov2_tolerances.py (the held run's pins move to the admitted ones under their new paths; the tests that name a held run go)",
+       "docs/DINOV2-OWNER-DECISION.json, docs/DINOV2-OWNER-DECISION.md (`python3 scripts/dinov2_owner_decision.py --write`)",
+       "docs/observations/held-run-owner-packet/, docs/CI-HELD-RUN-OWNER-PACKET.md (git rm: nothing is held, and `--check` says so)"
+      ],
+      "gate_exit_code": 1,
+      "gate_last_line": "check-ci-observations: REFUSING, 1 finding(s).",
+      "held_after": [],
+      "what_remains_of_the_run": "not applicable"
+     },
+     "reversal": "no one-command rollback is named in the packet; any reversal is a new owner-entered commit that reverses the file moves and regenerated records, while pushed and archived history stays",
+     "what_it_is": "each held run is filed under docs/observations/ci-runs/ and docs/observations/ci-runs-held/ is removed: the step D164 leaves to the owner"
+    },
+    "retain": {
+     "exact_consequences": {
+      "admitted_after": [
+       "46551917799",
+       "46579251759",
+       "46611510692"
+      ],
+      "ends_not_closed": "yes",
+      "files_that_change": [],
+      "gate_exit_code": 0,
+      "gate_last_line": "check-ci-observations: NOT CLOSED: the reports of run(s) 46605091535 are held under docs/observations/ci-runs-held/ because the rule refuses them; `--admit-held` shows the refusal, docs/observations/ci-runs-held/held.json records it, and the dated entry it asks for is the owner's (D164).",
+      "held_after": [
+       "46605091535"
+      ],
+      "what_remains_of_the_run": "not applicable"
+     },
+     "reversal": "nothing to reverse: no file moves and no decision is written",
+     "what_it_is": "nothing moves: the reports stay under docs/observations/ci-runs-held/"
+    },
+    "withdraw": {
+     "exact_consequences": {
+      "admitted_after": [
+       "46551917799",
+       "46579251759",
+       "46611510692"
+      ],
+      "ends_not_closed": "no",
+      "files_that_change": [
+       "docs/observations/ci-runs-held/46605091535/ (git rm)",
+       "docs/observations/ci-runs-held/held.json (git rm)",
+       "tests/test_dinov2_tolerances.py (the held run's pins and the tests that name a held run go)",
+       "docs/DINOV2-OWNER-DECISION.json, docs/DINOV2-OWNER-DECISION.md (`python3 scripts/dinov2_owner_decision.py --write`)",
+       "docs/observations/held-run-owner-packet/, docs/CI-HELD-RUN-OWNER-PACKET.md (git rm)"
+      ],
+      "gate_exit_code": 0,
+      "gate_last_line": "check-ci-observations: the committed CI reports agree with docs/CI-RUNS.json, with their commits and with the tolerances set from them.",
+      "held_after": [],
+      "what_remains_of_the_run": "its listing in docs/CI-RUNS.json for as long as that record keeps it, the archived observation under docs/archive/objects/, the earlier commits of this history, and the artifact on GitHub until it expires"
+     },
+     "reversal": "no one-command rollback is named in the packet; the run's bytes remain in earlier commits, the archived observation and GitHub's artifact until expiry, so restoration is possible only as a new owner-entered commit",
+     "what_it_is": "the directory docs/observations/ci-runs-held/ is removed and nothing is filed in its place: the reports leave the tree"
+    }
+   },
+   "current_facts": {
+    "artifact_digest": "sha256:328c908ba8c433ad0ae8fb554dbfa08eb3c283b2325cf2474545a357727f5596",
+    "artifact_expires_at": "2027-03-01T08:14:12Z",
+    "artifact_fetched_utc": "2026-12-04T02:10:54Z",
+    "commit": "49975583f786cc37014cba2dbd23f56b6fef7875",
+    "decision_owner": "the repository's owner's, in a dated entry of docs/DECISIONS.md (D141, D164)",
+    "decision_status": "NOT DECIDED",
+    "evidence_whole": "yes",
+    "held_file_sha256": {
+     "dinov2-reextraction.json": "87d4448fbd37ee81356d4953d79badd6325cb2edfa1b4fe18802049ebf75dd02",
+     "h6-predictions-replay.json": "6b17cc9786a35ba7e8564da3965523a18fcd1c7d093d98fd66b29b264eed94b6",
+     "provenance.json": "e29d8e5aa0340cb8662255b4d2dde438ff30895b4ab2d869c1738f3f34462647"
+    },
+    "held_runs": [
+     "46605091535"
+    ],
+    "machine": "AMD EPYC 7763 64-Core Processor",
+    "runner_reported_result": "pass"
+   },
+   "evidence_files": [
+    "docs/observations/held-run-owner-packet/packet.json",
+    "docs/observations/held-run-owner-packet/artifact-receipt.json",
+    "docs/observations/held-run-owner-packet/history-rehearsal.json",
+    "docs/CI-HELD-RUN-OWNER-PACKET.md"
+   ],
+   "owner_evidence": "docs/observations/held-run-owner-packet/packet.json",
+   "state": "open: the packet prints NOT DECIDED",
+   "title": "What to do with held CI run 46605091535"
+  },
+  "hub-upload": {
+   "choices": {
+    "do-not-upload": {
+     "exact_consequences": [
+      "the dataset, model and Space continue to serve the bytes the availability snapshot observed",
+      "the Space continues to serve the retracted manipulation ECE until some other change removes it"
+     ],
+     "reversal": "nothing to reverse: no upload commit exists",
+     "what_it_is": "the package remains staged and no Hub head changes"
+    },
+    "upload-the-committed-package": {
+     "exact_consequences": [
+      "2 commit(s) listed in the plan are sent, each to the parent revision the plan names",
+      "the dataset and Space heads change; the model has no commit because its actions are empty",
+      "docs/HF-PUBLISH-PLAN.{json,md}, continuity and availability must be retaken and committed afterwards"
+     ],
+     "reversal": [
+      "the rollback is a further commit from the pre-upload snapshot, not a deletion of the upload commit",
+      "what the upload published stays readable at the revision the upload created",
+      "the rollback refuses to restore a file carrying the retracted manipulation ECE unless that refusal is explicitly overridden",
+      "fixing forward is a corrected tree, a retaken plan and another upload"
+     ],
+     "what_it_is": "the owner runs the runbook's credentialed upload step after the offline package, rollback snapshot and preflight all agree"
+    }
+   },
+   "current_facts": {
+    "built_from_commit": "d08ef127f6ecbd8dac547f813c884d0a8b9a52e9",
+    "commits_the_plan_would_send": [
+     {
+      "add_count": 15,
+      "commit_message": "republish from d08ef127f6ec (docs/HF-PUBLISH-PLAN.md)",
+      "delete_count": 0,
+      "parent_commit": "31f3fc5d3566a224bbb0f37a98ec9a10af7ba400",
+      "repo_id": "caiotheodoro/vernier",
+      "repo_type": "dataset",
+      "target": "dataset"
+     },
+     {
+      "add_count": 5,
+      "commit_message": "republish from d08ef127f6ec (docs/HF-PUBLISH-PLAN.md)",
+      "delete_count": 3,
+      "parent_commit": "22b871346b0e670c2a93c97bdf7e491246e708a0",
+      "repo_id": "caiotheodoro/vernier",
+      "repo_type": "space",
+      "target": "space"
+     }
+    ],
+    "credential_present_when_planned": "no",
+    "observed_at": "2026-12-04T09:46:50Z",
+    "package_digest": "sha256:e4ea8b23d3b9ea186ea12b3d187e575f68e458f55af2be828b16aee71de3f766",
+    "plans_recording_an_upload": 0,
+    "repo_card_digest": "sha256:d36c0ac5d583d26499b9632da89097898356569e30217c9b1e341b026783fe6b",
+    "uploaded": "no"
+   },
+   "evidence_files": [
+    "docs/HF-PUBLISH-PLAN.json",
+    "docs/HF-PUBLISH-PLAN.md",
+    "docs/HF-PLAN-CONTINUITY.json",
+    "docs/HF-PLAN-CONTINUITY.md",
+    "docs/HF-PUBLISH-RUNBOOK.md"
+   ],
+   "exact_consequences_of_upload": {
+    "partial_upload": "the commits are not one transaction; a commit the Hub refuses leaves earlier accepted commits published",
+    "public_visibility": [
+     "a commit is readable by anyone when the Hub accepts it; there is no draft or Hub-side review step",
+     "the upload adds commits and removes none; replaced or deleted files remain readable at the revisions that held them",
+     "the retracted manipulation ECE leaves each head that serves it but is not erased from Hub history"
+    ],
+    "targets": {
+     "dataset": {
+      "add": [
+       "MEASUREMENT_CARD.POSTHOC.json",
+       "results/cluster_posthoc.json",
+       "results/deff_jackknife_coverage_posthoc.json",
+       "results/judge_error_dependence_posthoc.json",
+       "results/net_overcall_posthoc.json",
+       "results/ppi_coverage_posthoc.json",
+       "results/rater_review_sensitivity_posthoc.json"
+      ],
+      "check_errors": [],
+      "delete": [],
+      "hub_revision": "31f3fc5d3566a224bbb0f37a98ec9a10af7ba400",
+      "keep_count": 1,
+      "unchanged_count": 12,
+      "update": [
+       "CONTRACTS.md",
+       "MEASUREMENT_CARD.json",
+       "README.md",
+       "data/gold_judged.jsonl",
+       "data/results.jsonl",
+       "data/stored_labels.jsonl",
+       "results/margin_exploratory.json",
+       "results/wave4_analysis.json"
+      ]
+     },
+     "model": {
+      "add": [],
+      "check_errors": [],
+      "delete": [],
+      "hub_revision": "e3e5a498a46a8b4c2411b76c8e61aa6673237c6d",
+      "keep_count": 1,
+      "unchanged_count": 3,
+      "update": []
+     },
+     "space": {
+      "add": [
+       "assets/index-BpZbnZUa.js",
+       "data/posthoc_caveats.json"
+      ],
+      "check_errors": [],
+      "delete": [
+       "assets/index-C-P85JSu.js",
+       "assets/index-CxvEzmUg.js",
+       "assets/index-yT0RyvUQ.js"
+      ],
+      "hub_revision": "22b871346b0e670c2a93c97bdf7e491246e708a0",
+      "keep_count": 1,
+      "unchanged_count": 4,
+      "update": [
+       "README.md",
+       "data/stats.json",
+       "index.html"
+      ]
+     }
+    }
+   },
+   "owner_evidence": "docs/HF-PUBLISH-PLAN.json",
+   "state": "open: the plan is a dry run and uploaded is no",
+   "title": "The staged Hub upload"
+  },
+  "human-paper-read": {
+   "choices": {
+    "leave-the-debt-open": {
+     "exact_consequences": [
+      "27 pages remain in person_pages_still_required",
+      "a program's read and a person's read are separate columns and are never added"
+     ],
+     "reversal": "nothing to reverse: no ledger object was added",
+     "what_it_is": "no attestation is written; the person column remains empty and program reads are not credit"
+    },
+    "record-the-full-read": {
+     "exact_consequences": [
+      "Append a new dated decision entry in the first person or naming the reader; it must contain the reader's name, the full PDF SHA-256, the pages read and what was found.",
+      "Write a prospective attestation JSON file outside the tracked tree with exactly the schema keys.",
+      "Run `python3 scripts/paper_person_read_owner_packet.py --format-attestation <file>`; use `--allow-partial` only for an explicitly partial read.",
+      "Only if it validates, paste both printed elements into docs/PAPER-READ-LEDGER.json in the same commit as regenerated accounts.",
+      "Run `make paper-read-accounts`, `make paper-person-read-owner-packet`, and the two check targets before committing."
+     ],
+     "reversal": [
+      "Append a new dated decision entry naming the erroneous attestation and why it is withdrawn.",
+      "In the same reversal commit remove the matching object from reads_by_a_person and the matching person object from reads; do not edit the original entry.",
+      "Run `make paper-read-accounts` and `make paper-person-read-owner-packet` so every generated account is rebuilt from the corrected ledger.",
+      "Run `make check-paper-read-accounts` and `make check-paper-person-read-owner-packet`; stop on any refusal.",
+      "Run `make check-frozen` before commit; the rollback must not touch the frozen registrations, rubric, membership manifests or labels.",
+      "Commit and push normally; never force-push a rewrite as rollback."
+     ],
+     "rollback_acceptance": "the regenerated person column reflects only attestations that remain, and the negative controls still refuse malformed input",
+     "what_it_is": "the named person reads every page of exactly the candidate PDF and writes the dated entry and attestation the packet validates"
+    }
+   },
+   "current_facts": {
+    "attestations_in_ledger": 0,
+    "candidate_commit": "41e3b2f3cd45a443ec8018ebd75795ba1b77abaf",
+    "candidate_record_state": "current",
+    "negative_controls_observed": [
+     "refused"
+    ],
+    "page_read_entry_named_by_record": "D210",
+    "pages": 27,
+    "pdf_file": "vernier-paper-source-paper-v2.1-41e3b2f3cd45.pdf",
+    "pdf_sha256": "cee5721efc8c3c855383ac32c8eda6be1f1768ac985cab08f8ef95cb7739065f",
+    "person_pages_read": 0,
+    "person_pages_still_required": 27,
+    "person_read_state": "no attestation",
+    "program_pages_read": 27
+   },
+   "evidence_files": [
+    "docs/PAPER-PERSON-READ-OWNER-PACKET.json",
+    "docs/PAPER-PERSON-READ-OWNER-PACKET.md"
+   ],
+   "owner_evidence": "docs/PAPER-PERSON-READ-OWNER-PACKET.json",
+   "state": "open: no person attestation is in the ledger",
+   "title": "The paper read no person has recorded"
+  },
+  "private-comparison": {
+   "choices": {
+    "choose-a-document-order-before-a-real-receipt": {
+     "exact_consequences": [
+      {
+       "exact_consequence": "the edited document is a public path the comparison did not read",
+       "observed_in_the_synthetic_rehearsal": "STALE; REQUIRE=1 refuses",
+       "order": "edit the protocol document after the receipt",
+       "reversal": "nothing is reversed inside the receipt path; the order is chosen before the real receipt is taken"
+      },
+      {
+       "exact_consequence": "technically sufficient, but the preparation commit fails today's paragraph pin until the receipt carrier exists; whether a local unpushed preparation commit is acceptable, and what wording is honest there, remain the operator's decision",
+       "observed_in_the_synthetic_rehearsal": "CURRENT at the receipt's carrier commit in the scratch path",
+       "order": "edit it before attestation, then commit the receipt alone",
+       "reversal": "nothing is reversed inside the receipt path; the order is chosen before the real receipt is taken"
+      },
+      {
+       "exact_consequence": "not CURRENT, because the document in the commit is not the document the comparison read",
+       "observed_in_the_synthetic_rehearsal": "already rehearsed as receipt_committed_with_a_document in docs/PRIVACY-CLOSE-ATTACKS.md",
+       "order": "edit it together with the receipt",
+       "reversal": "nothing is reversed inside the receipt path; the order is chosen before the real receipt is taken"
+      }
+     ],
+     "reversal": "not applicable in the current tree: no real receipt exists to withdraw",
+     "what_it_is": "the owner chooses which ordering of protocol edit and receipt is honest before taking the first real receipt"
+    },
+    "leave-the-comparison-unrun": {
+     "exact_consequences": [
+      "comparison_ran stays no in the absence record",
+      "publication cannot claim a true private-content comparison on this evidence"
+     ],
+     "reversal": "nothing to reverse: no receipt or comparison artifact was created",
+     "what_it_is": "no private content is read or compared; the absence record remains only an absence record"
+    }
+   },
+   "current_facts": {
+    "canary_findings": 0,
+    "comparison_ran": "no",
+    "gate_findings": 0,
+    "private_present_in_this_clone": "no",
+    "receipt_in_tree": "no",
+    "synthetic_rehearsals_failed": 0,
+    "synthetic_rehearsals_held": 21,
+    "what_the_rehearsal_is_not": "The rehearsal uses synthetic text and scratch clones only; it is not evidence that the real docs/private/ has ever been compared."
+   },
+   "evidence_files": [
+    "docs/PRIVACY-ABSENCE.json",
+    "docs/PRIVACY-COMPARISON-PATH.json",
+    "docs/PRIVACY-COMPARISON-PATH.md"
+   ],
+   "owner_evidence": "docs/PRIVACY-COMPARISON-PATH.json",
+   "publication_boundary": [
+    "A receipt is evidence of operator attestation, not proof transferable to a keyless clone.",
+    "The shared machine's correct output is CURRENT only together with the note that the keyed commitment was not verified.",
+    "The key holder refuses a schema-valid receipt it did not write; the keyless clone accepts the same bytes only as unverifiable.",
+    "Therefore publication requires operator attestation at the commit being published, or an explicit decision to rely on an unverifiable attestation."
+   ],
+   "safe_path": [
+    {
+     "action": "put the operator and the shared clone on the same clean full commit; the private directory exists only on the operator",
+     "boundary": "a private path in a shared clone, or a tracked file differing from HEAD on the operator, stops the path",
+     "stage": "prepare"
+    },
+    {
+     "action": "run make privacy-plant PER_FILE=1 on the operator",
+     "boundary": "canary values and the key remain under docs/private/; the canary shape is public but no value is",
+     "stage": "plant"
+    },
+    {
+     "action": "exercise git add -A before attestation and require no private path to be staged, tracked or shown",
+     "boundary": "if one is, stop; do not commit, push or attest",
+     "stage": "control the dangerous git step"
+    },
+    {
+     "action": "run make privacy-attest on the operator",
+     "boundary": "any finding refuses and writes no receipt; locations and digests may be printed, private text may not",
+     "stage": "attest"
+    },
+    {
+     "action": "either commit docs/PRIVACY-COMPARE.json alone on the operator and pull it, or copy that one public file to the shared clone and run the import dry run before the import",
+     "boundary": "nothing is copied out of docs/private/; the receipt is byte-scanned and held to the closed schema before it is placed",
+     "stage": "carry only the receipt"
+    },
+    {
+     "action": "run make check-privacy-compare REQUIRE=1 on the shared clone",
+     "boundary": "CURRENT is a binding and freshness statement only where the note says the keyed commitment was not verified; honesty is attested by the operator, not proved to the clone",
+     "stage": "read the attestation boundary honestly"
+    },
+    {
+     "action": "run make privacy-scan-tree DIR=<download-or-build> on the operator before using that directory as a publication check",
+     "boundary": "a clean scan is about that local directory only; it does not prove what a host serves",
+     "stage": "scan what would be published"
+    },
+    {
+     "action": "choose the receipt-state paragraph order before taking the real receipt",
+     "boundary": "the rehearsal shows the order constraints and the transient pin failure; it does not make that operator decision",
+     "stage": "resolve the document order explicitly"
+    }
+   ],
+   "state": "open: no real comparison or receipt exists in this clone",
+   "title": "The private-content comparison that has not run"
+  },
+  "publication-state": {
+   "choices": {
+    "change-publication-state": {
+     "exact_consequences": [
+      "the availability snapshot is stale immediately after the act and must be retaken before it describes the tree",
+      "external publication acts are forward-only in this evidence: the dossier finds no artifact that erases a Zenodo deposit, a GitHub release object or a Hub revision"
+     ],
+     "reversal": "no reversal mechanism is established by the evidence files; correction would be a new forward act with its own dated entry",
+     "what_it_is": "one or more separate owner acts: deposit, release asset, tag visibility correction or Hub upload; this dossier does not choose among them"
+    },
+    "leave-publication-as-observed": {
+     "exact_consequences": [
+      "the mismatch between the cited version and the deposited version remains",
+      "the availability snapshot remains a dated observation, not a correction"
+     ],
+     "reversal": "nothing to reverse: no publication action was taken",
+     "what_it_is": "no deposit, release asset, tag operation or Hub upload is made"
+    }
+   },
+   "current_facts": {
+    "citation_doi": "10.5281/zenodo.24481860",
+    "citation_version": "paper-v2.1",
+    "citation_version_is_deposited": "no",
+    "compared_against_commit": "d08ef127f6ecbd8dac547f813c884d0a8b9a52e9",
+    "concept_doi_resolves_to_version": "paper-v2.0",
+    "hub_dataset_card_is_repo_card": "no",
+    "hub_space_serves_retracted_manipulation_ece": "yes",
+    "hub_space_stats_is_repo_stats": "no",
+    "latest_deposited_version": "paper-v2.0",
+    "main_contains_version_tag": "no",
+    "observed_at": "2026-12-04T10:18:28Z",
+    "prereg_v2_tag_on_github": "no",
+    "version_tag_has_uploaded_assets": "no",
+    "version_tag_on_github": "yes"
+   },
+   "evidence_files": [
+    "docs/AVAILABILITY.json",
+    "docs/AVAILABILITY.md"
+   ],
+   "exact_consequences_if_left_as_observed": [
+    "citation metadata names paper-v2.1 while the concept DOI resolves to paper-v2.0",
+    "paper-v2.1 has a GitHub tag in the snapshot but no uploaded release assets and no deposit",
+    "the prereg-v2 tag is not observed on GitHub",
+    "Hub copies differ from this repository and the Space serves the retracted manipulation ECE"
+   ],
+   "owner_evidence": "docs/AVAILABILITY.json",
+   "state": "open as an owner decision: the evidence records mismatches and no correcting act",
+   "title": "The publication and availability state"
+  },
+  "waiver-branch-deletion": {
+   "choices": {
+    "delete-the-branch-and-remove-the-waiver": {
+     "exact_consequences": [
+      "in the scratch rehearsal, the deletion step held: every line exits 0; no ref of the scratch remote or of the scratch clone reaches the blob",
+      "the removal edit is rehearsed to change these files: docs/DECISIONS.md, docs/HANDOFF.md, docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-CLEANUP.md, docs/PRIVACY-CI.md, docs/patches/history-waiver-removal.patch, scripts/secret_scan.py",
+      "in the scratch rehearsal, the post-step-5 state was: the removal is whole; only step 6 is left, because the dated snapshots no longer describe the tree",
+      "the dated snapshots are stale after the removal and must be retaken in the close order"
+     ],
+     "reversal": [
+      "the recovery bundle is made before deletion and the rehearsed way back is:",
+      "git fetch ../vernier-artifact-release-6fc2a3a.bundle refs/remotes/origin/hillclimb/w1/vernier-artifact-release:refs/heads/hillclimb/w1/vernier-artifact-release",
+      "git push origin refs/heads/hillclimb/w1/vernier-artifact-release",
+      "every line exits 0; the scratch remote has the branch at the same tip and the blob with the pinned SHA-256",
+      "restoring the branch makes the strict scan refuse the blob again unless the waiver table is also restored by a new commit"
+     ],
+     "what_it_is": "the owner runs the rehearsed runbook: preflight, recovery bundle, leased remote deletion, removal edit, scan, commit, push and snapshot retakes"
+    },
+    "leave-the-branch-in-place": {
+     "exact_consequences": [
+      "the single remote ref reaching the waived blob remains the one the cleanup record names",
+      "the strict scan continues to need the waiver row while that ref exists"
+     ],
+     "reversal": "nothing to reverse: no remote deletion or removal edit was made",
+     "what_it_is": "no remote ref is deleted and the waiver remains necessary to the history scan"
+    }
+   },
+   "current_facts": {
+    "branch_still_reaching_the_blob": [
+     "refs/heads/hillclimb/w1/vernier-artifact-release"
+    ],
+    "branch_tip": [
+     "6fc2a3ae0a2e11dd5d592d31b71d825fbaa20351"
+    ],
+    "post_delete_record": "none",
+    "preflight_record": "none",
+    "removal_inputs_sha256": "1aef12ca4d1aa63837d79b484832ffeb687f7a29507d994267cd86de76ec6c99",
+    "runbook_sha256": "1239221336cbd0765c2e77ae780f0393db8c7baff4c3c8b6d39c9784825a1054",
+    "scratch_run_observed_at": "2026-12-05T17:11:19Z",
+    "waived_blob": "6369911b794d47a14b1fc47b3594b9a0767d5f87",
+    "waived_blob_sha256": "9377338bfcb54af7ef010d0b4b0d5f49fab0beae1658e0eafef08109efd7c933"
+   },
+   "evidence_files": [
+    "docs/HISTORY-WAIVER-CLEANUP.json",
+    "docs/HISTORY-WAIVER-CLEANUP.md",
+    "docs/HISTORY-WAIVER-OWNER-CHECK.json",
+    "docs/HISTORY-WAIVER-OWNER-CHECK.md"
+   ],
+   "owner_evidence": "docs/HISTORY-WAIVER-OWNER-CHECK.json",
+   "state": "open: the remote observation still names the branch and post_delete is empty",
+   "title": "The waiver branch deletion"
+  },
+  "waiver-rule": {
+   "choices": {
+    "affirm-d211": {
+     "exact_consequences": [
+      "the committed record stays accepted and the fourteenth close stands; nothing is retaken",
+      "D222's disclosed one-place loosening stands with it: on the tree the removal leaves, a record taken under D149's list is not refused for having no baseline, because it cannot be rehearsed again there",
+      "a failure of the conditional file that was already there before the removal is counted as expected and cannot be told from the removal's own work at file granularity: the rule reads files, not tests (the by-test variant of docs/WAIVER-EQUALITY-RULE-ANALYSIS.md is not adopted)",
+      "the baseline is observed by the rehearsal itself, in its own scratch clone, on the same machine: a baseline that did not end as a pytest run ends, or that left the clone changed, gives no expectation and the step does not hold",
+      "the thirteenth wave's first not-held run stays not held under it, as under D149: a gate and test files of the commit's own failed. The second reads differently: with a baseline inferred from the probe of its commit it reads holds, where D149 refused it — it was never committed, and the inference is a probe's, not what the rehearsal observed"
+     ],
+     "reversal": "the owner's later entry reversing the adoption; then the reversal of D211 below. Until one is written the checkout does not move.",
+     "what_it_is": "the owner writes a dated entry adopting the conditional-baseline rule D211 implemented: the three required files must fail, the fourth fails if and only if it failed on the commit itself, observed by the rehearsal's baseline step. No code changes: it is the rule the checkout already carries."
+    },
+    "neither": {
+     "exact_consequences": [
+      "as affirm-d211 in the tree, with the authority question open",
+      "every later wave rehearses under a rule the owner has not spoken on"
+     ],
+     "reversal": "nothing to reverse: no entry was written and the tree is as the integration left it. The question stays open until the owner writes one of the two entries above.",
+     "what_it_is": "no entry is written: the rule the checkout carries stays D211's, adopted on the integration's authority and openly reversible, and the question stays on the owner's list. This is the state the fourteenth verifier's N1 describes."
+    },
+    "restore-d149": {
+     "exact_consequences": [
+      "the committed record — three files failing, no fourth — is refused by the restored equality: tests/test_history_waiver_followup.py and tests/test_history_waiver_owner.py fail again, the close of the fourteenth head unwinds, and the head is red as the thirteenth was",
+      "no new rehearsal can hold on a tree where the fourth file passes before the removal and after it, which the probes say is every probed commit of this tree since 3f5878d: the close stays blocked until a wave moves a file the publish plan's derived half holds — a property of the wave, not of the removal, which is the impossibility D212 states",
+      "D222's loosening goes with D222: nothing is loosened, and nothing can hold either",
+      "the kept runs under docs/observations/waiver-rehearsal/ stay; they are observations"
+     ],
+     "reversal": "reverting the reverts restores D211 exactly as it is; the entries stay, as the record that the choice was made and unmade.",
+     "what_it_is": "the owner writes a dated entry reversing D211, then reverts D211's code commit and D222's commit. `SNAPSHOT_TESTS` is again compared for equality with the typed four; the baseline step, the narrowed probe and the scratch walk go."
+    }
+   },
+   "current_facts": {
+    "committed_rehearsal_baseline_source": "carried by the run's own baseline step",
+    "committed_rehearsal_reading_under_d149": "does not hold",
+    "committed_rehearsal_reading_under_d211": "holds",
+    "decided": "no",
+    "full_rehearsals_on_file": 14,
+    "question": "which rule reads the waiver rehearsal: D149's typed equality of four, or D211's conditional baseline, the rule the checkout carries since the fourteenth integration changed it without the owner",
+    "rule_authority": "the owner's since D157; changed on the integration's authority in D211, openly reversible, not adjudicated",
+    "rule_in_checkout": "equality-with-baseline",
+    "runs_not_decidable_under_d211": 6,
+    "runs_where_the_two_rules_differ": 3
+   },
+   "evidence_files": [
+    "docs/WAIVER-OWNER-D149-D211.json",
+    "docs/WAIVER-OWNER-D149-D211.md",
+    "docs/HISTORY-WAIVER-FOLLOWUP.json"
+   ],
+   "owner_evidence": "docs/WAIVER-OWNER-D149-D211.json",
+   "state": "open: the package prints NOT DECIDED",
+   "title": "Which rule reads the history-waiver rehearsal"
+  }
+ },
+ "schema": "vernier.owner-decision-consolidation-dossier/1",
+ "what": "one generated consolidation of seven open owner decisions, with exact consequences, evidence hashes, links and reversals copied or derived from committed artifacts; procedural evidence only"
+}
