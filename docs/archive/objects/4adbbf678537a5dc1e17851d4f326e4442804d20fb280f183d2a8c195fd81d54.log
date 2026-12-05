@@ -297,7 +297,7 @@ E        +    where <function check at 0x7889057bd6c0> = hwf.check
 tests/test_history_waiver_followup.py:219: AssertionError
 ----------------------------- Captured stderr call -----------------------------
 history-waiver-followup: removal rehearsal: the removal edit changed since it was rehearsed; run `make waiver-followup-rehearse`
-history-waiver-followup: removal rehearsal: it appended D202, and the next free entry in docs/DECISIONS.md is now D223; run `make waiver-followup-rehearse`
+history-waiver-followup: removal rehearsal: it appended D202, and the next free entry in docs/DECISIONS.md is now D230; run `make waiver-followup-rehearse`
 history-waiver-followup: removal rehearsal: it was decided by D149's typed list and observed no baseline; the rule in this checkout is D211's. Run `make waiver-followup-rehearse`
 history-waiver-followup: clone: the committed judgement is not what this clone shows
 _ test_no_recorded_check_failed_and_the_rehearsal_is_of_the_removal_as_it_stands _
@@ -330,9 +330,9 @@ _ test_the_committed_record_names_the_next_free_entry_and_commits_in_this_histor
             expected = f"D{hwc._next_decision((_REPO / hwc.DECISIONS_DOC).read_text()):03d}"
 >           assert hwf.rehearsed_entry(rehearsal) == [expected], "run `make waiver-followup-rehearse`"
 E           AssertionError: run `make waiver-followup-rehearse`
-E           assert ['D202'] == ['D223']
+E           assert ['D202'] == ['D230']
 E             
-E             At index 0 diff: 'D202' != 'D223'
+E             At index 0 diff: 'D202' != 'D230'
 E             Use -v to get more diff
 
 tests/test_history_waiver_followup.py:406: AssertionError

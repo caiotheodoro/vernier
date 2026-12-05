@@ -6898,7 +6898,7 @@ Written on `hillclimb/w14/vernier-deff-interval-regeneration-boundary`, cut from
 
 **Reversal.** Revert this entry's commit: `check` is D211's again, the two tests go, the kept run stays as an observation. A record that held only because of this entry is then a record of another check and must be retaken; by the paragraph above it cannot hold until the owner decides otherwise. Reverting D211 (D221's reversal) reverts this with it.
 
-## D223 — A hostile reading of the fourteenth close and of its verifier: the validation evidence is archived, the waiver rule's authority is stated where the rule is packaged, and the two assertions changed at `3fb352e` are entered late (2026-12-05 UTC)
+## D230 — A hostile reading of the fourteenth close and of its verifier: the validation evidence is archived, the waiver rule's authority is stated where the rule is packaged, and the two assertions changed at `3fb352e` are entered late (2026-12-05 UTC)
 
 Written on `hillclimb/w15/vernier-adversarial-w14-close-chain-audit`, cut from `95d95b8` (`hillclimb/w14-integrated-vernier`). Post hoc, audit and tooling. No registered analysis, label, membership file, frozen or registered file is changed. This entry decides no owner question.
 
