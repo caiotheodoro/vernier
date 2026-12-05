@@ -833,7 +833,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"observe-ci-runs: carried forward from the committed record: {', '.join(carried)}")
         if previous is not None and runs != (args.runs or RUNS_PER_BRANCH):
             print(f"observe-ci-runs: the committed record had {runs} runs per branch; never fewer")
-        snapshot = observe(branches, all_branches=args.all_branches, contained_in=args.contained_in, runs=runs, head_shas=args.head_sha)
+        observe_exact = {"head_shas": args.head_sha} if args.head_sha else {}
+        snapshot = observe(branches, all_branches=args.all_branches, contained_in=args.contained_in, runs=runs, **observe_exact)
         if carried:
             snapshot[CARRIED_KEY] = carried
         if previous is not None:
