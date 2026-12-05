@@ -414,7 +414,7 @@ None of this describes the tree it sits in; `docs/archive/README.md` has the obj
   every integration and is stored nowhere. It chooses no disposition and writes no entry.
   Each disposition is also applied with git in a clone that has this history
   (`make ci-held-owner-packet-rehearse`, record `history-rehearsal.json` beside the receipt), and the
-  rehearsal continues through the post-decision removal of the packet's own files (D223). The
+  rehearsal continues through the post-decision removal of the packet's own files (D226). The
   intermediate state stays visible: after `release` or `withdraw` and before that removal the packet
   refuses as a stale open-decision record; after it, the owner-decision package regenerates and says
   nothing is held. Which gates then pass or refuse is in the generated table; it recommends none.

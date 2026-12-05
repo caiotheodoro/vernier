@@ -6898,7 +6898,7 @@ Written on `hillclimb/w14/vernier-deff-interval-regeneration-boundary`, cut from
 
 **Reversal.** Revert this entry's commit: `check` is D211's again, the two tests go, the kept run stays as an observation. A record that held only because of this entry is then a record of another check and must be retaken; by the paragraph above it cannot hold until the owner decides otherwise. Reverting D211 (D221's reversal) reverts this with it.
 
-## D223 — The held run's owner packet is carried through the post-decision state: the owner-decision package regenerates when nothing is held, the archive evidence is tied to its object and backing report, and each disposition rehearsal ends after the packet's own removal; the run remains NOT DECIDED (2026-12-05 UTC)
+## D226 — The held run's owner packet is carried through the post-decision state: the owner-decision package regenerates when nothing is held, the archive evidence is tied to its object and backing report, and each disposition rehearsal ends after the packet's own removal; the run remains NOT DECIDED (2026-12-05 UTC)
 
 **Status.** Post hoc tooling, on no path to a registered verdict. Written on `hillclimb/w15/vernier-held-run-owner-packet-completion`; the number is the integration's to keep or move. This is the fourteenth verifier's N6 companion, not the owner's entry. Run 46605091535 remains held under D164, D141's rule and tolerances are unchanged, and no disposition or comparison between machines is chosen here.
 
