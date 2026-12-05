@@ -56,7 +56,7 @@ superseded run is cancelled now.
 | Job | Runs | Needs installed |
 |---|---|---|
 | `history` | the privacy gate with `--require-history`, the secret scan with `--history` | nothing: standard library |
-| `validate` | the freeze gate against the resolved base, the CI-coverage gate, `make validate`, the slow deterministic generators, the clean-tree check, the provenance record | the locked environment |
+| `validate` | the freeze gate against the resolved base, the CI-coverage gate, `make validate` under the `validation-log-v2` envelope (the separate `validation-log` artifact, D232), the slow deterministic generators, the clean-tree check, the provenance record | the locked environment |
 | `space` | `npm ci`, `npm run build`, the hygiene gate over `space/dist/`, and the built files against the hashes in `docs/HF-PUBLISH-PLAN.json` (D137); then the publish package rebuilt from the runner's checkout, verified, its upload path run dry, and its dataset loaded against `docs/HF-DATASET-LOAD.json` (D145) | node, and Python with `datasets` |
 
 Until D110 the two history gates were the first steps of `validate`, and a refusal there

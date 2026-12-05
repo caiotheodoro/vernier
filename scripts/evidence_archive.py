@@ -155,6 +155,15 @@ yet, for the reason above: the integration that merges this writes it).
     declaration for a file the archive does hold under the same words. A declaration is a
     statement of absence by whoever ran the command, dated by its commit. It is not evidence
     of what the file held.
+14. **A local validation/orchestrator log names what produced it.** A cited `.log` whose
+    name contains a `validate`/`validation` segment, or starts `orchestrator-`, carries the
+    `validation-log-v2` envelope of `scripts/validation_log.py`: first line start, full head,
+    interpreter version and executable, working directory, dirty bit and command; last line
+    return code and end. `add-cited` refuses one without it. Raw hosted logs are the one
+    exception because rule 12 requires the bytes GitHub served; their attribution is the run
+    observation and artifact provenance, not an edited log. The ten already archived objects
+    in `LEGACY_UNPROVENANCED_VALIDATION_LOGS` remain byte-for-byte legacy evidence: the gate
+    exempts exactly those digests and never upgrades them into canonical logs.
 
 `citations` (offline) derives, for one wave, every scratch file or work directory a report
 names in backticks (`SCRATCH_CITATION`), and says of each whether it is held, declared not
@@ -206,6 +215,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+import validation_log as vlog
+
 _ROOT = Path(__file__).resolve().parent.parent
 
 ARCHIVE = "docs/archive"
@@ -252,6 +263,22 @@ DEFAULT_LOG_LINES = r"(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in 
 PROJECT = "vernier"
 # Rule 12: a cited file with this name says it is the whole log of one job of one run.
 _HOSTED_LOG = re.compile(r"hosted-(\d{11})-([A-Za-z0-9_.-]+)\.log")
+# Rule 14: the unprovenanced validation logs already archived when the rule was adopted.
+# Adding a digest here is a deliberate dated decision, never a convenience bypass in add-cited.
+LEGACY_UNPROVENANCED_VALIDATION_LOGS = frozenset(
+    {
+        "73e707c45074e2672b631383a89500d33576fcb96835e450abe6e6572d370d59",  # orchestrator-validate-95d95b8.log
+        "8b7e124d5f15e902507024290455a439365afbcdba4f8f4ee2451beac1ed3a86",  # orchestrator-validate-95d95b8.python315-missing-deps-rc2.log
+        "7fcce0ced1a406a79b2908596756654f42235cf2d1764c4d5da7b95ec233a383",  # orchestrator-validate-95d95b8.system-python-rc2.log
+        "3005a51524a9d45669086cb85281fe42596363b0d81753bdf05b04faba6873c3",  # rehearse-validate-b98baf3.log
+        "194f2943d028db8030eae0ceca69ed5d356bc911ed31c7dead5ab0c001eb0d87",  # validate-5350b4c.log
+        "514e0c892cb8aa4a7f0f2b7b10b0c68f885eb1b76a82063f94e9b1f34a20510f",  # validate-final-1.log
+        "71a715a8db6f6dc49c1134f198442326c12eb852f880539867b121047434232c",  # validate-final.log
+        "a6b694ae262406fb83843e78495a5a3b453011f1d2308914ffac2bab25ac00a3",  # validate-final2.log
+        "04f9f166596e10461e5e043c3736f23068598b61964b23652776dd383aafd809",  # validate.log
+        "4e586c871cfafd3721774acb85f9eb7d4bbee39f97ee3d0f6d481cd6940b2d48",  # validate.log
+    }
+)
 # Rule 13: the reasons a cited file is not held. A key is stored; the sentence is printed.
 NOT_HELD_REASONS = {
     "removed": "the directory that held it was removed from the machine before it was copied",
@@ -428,7 +455,15 @@ def add_cited(root: Path, source: Path, *, cited_by: str, cited_as: str | None, 
         raise SystemExit(f"evidence-archive: {source.name} is {len(data)} bytes; a cited file is at most {CITED_MAX_BYTES}")
     if source.suffix not in CITED_SUFFIXES:
         raise SystemExit(f"evidence-archive: a cited file ends in one of {', '.join(CITED_SUFFIXES)}")
-    data.decode("utf-8")  # text only; anything else is refused here
+    text_data = data.decode("utf-8")  # text only; anything else is refused here
+    if vlog.is_validation_log_name(source.name):
+        provenance = vlog.validate_text(text_data)
+        if provenance:
+            raise SystemExit(
+                "evidence-archive: a local validation/orchestrator log must carry the validation-log-v2 envelope "
+                f"(first failure: {provenance[0]}); take it with `python3 scripts/validation_log.py run --output <log> -- <command>`. "
+                "A historical log is declared not held, or its digest is added to the legacy list only by a dated decision."
+            )
     words = cited_as if cited_as is not None else source.name
     entry = {
         "sha256": sha256(data),
@@ -484,6 +519,29 @@ def cited_errors(root: Path, manifest: dict[str, Any], *, head: str | None) -> l
     """Rule 10."""
     reports = {e["object"]: e for e in manifest["objects"] if e.get("kind") == REPORT}
     return [error for entry in manifest["objects"] if entry.get("kind") == CITED for error in _cited_entry_errors(root, reports, entry, head=head)]
+
+
+def validation_log_provenance_errors(root: Path, manifest: dict[str, Any]) -> tuple[list[str], int]:
+    """Rule 14: (findings, how many archived validation logs are exactly the legacy exceptions)."""
+    findings: list[str] = []
+    legacy = 0
+    for entry in manifest["objects"]:
+        if entry.get("kind") != CITED or not vlog.is_validation_log_name(str(entry.get("source", {}).get("file_name"))):
+            continue
+        rel = str(entry["object"])
+        path = root / rel
+        text = path.read_text(errors="replace") if path.is_file() else ""
+        problems = vlog.validate_text(text)
+        if not problems:
+            continue
+        if str(entry.get("sha256")) in LEGACY_UNPROVENANCED_VALIDATION_LOGS:
+            legacy += 1
+            continue
+        findings.append(
+            f"{rel}: a local validation/orchestrator log does not carry the validation-log-v2 head/interpreter/command envelope "
+            f"(first failure: {problems[0]}), and its digest is not one of the ten legacy objects"
+        )
+    return findings, legacy
 
 
 def hosted_log_errors(root: Path, manifest: dict[str, Any]) -> tuple[list[str], list[dict[str, Any]]]:
@@ -1659,6 +1717,9 @@ def check(root: Path) -> tuple[list[str], list[str]]:
     # 12. a copy of a hosted log is the log GitHub served.
     hosted_findings, hosted = hosted_log_errors(root, manifest)
     findings += hosted_findings
+    # 14. a local validation/orchestrator log names what produced it.
+    validation_findings, legacy_validation_logs = validation_log_provenance_errors(root, manifest)
+    findings += validation_findings
     # 13. what is cited and not held is said in fixed words.
     findings += not_held_errors(root, manifest, head=head)
     # 11. the tree of an integration holds the closed record of every wave before it.
@@ -1678,6 +1739,8 @@ def check(root: Path) -> tuple[list[str], list[str]]:
     notes.append(f"{len(entries)} object(s): {len(reports)} report(s), {len(observations)} run observation(s)" + (f", {cited} cited file(s)" if cited else ""))
     if hosted or manifest.get("not_held"):
         notes.append(f"{len(hosted)} cited file(s) are whole hosted logs with the digest GitHub served; {len(manifest.get('not_held') or [])} citation(s) declared not held")
+    if legacy_validation_logs:
+        notes.append(f"{legacy_validation_logs} validation/orchestrator log(s) are legacy evidence without the v2 envelope; exempt by digest, not upgraded")
     return findings, notes
 
 

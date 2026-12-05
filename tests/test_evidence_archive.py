@@ -23,6 +23,7 @@ sys.path.insert(0, str(_REPO / "scripts"))
 
 import evidence_archive as ea  # noqa: E402
 import snapshot_claims as sc  # noqa: E402
+import validation_log as vlog  # noqa: E402
 
 RUN_A = 46000000001
 RUN_B = 46000000002
@@ -792,6 +793,12 @@ def test_makefile_wires_the_closure_commands() -> None:
 def _log(tmp_path: Path, name: str = "validate.log", text: str = "pytest: 3 passed\nRC=0\n") -> Path:
     path = tmp_path / "scratch" / name
     path.parent.mkdir(exist_ok=True)
+    if vlog.is_validation_log_name(name) and not text.startswith(vlog.FORMAT):
+        text = (
+            f"{vlog.FORMAT} start=2026-01-01T00:00:00Z head={'0' * 40} python=Python 3.11.18 "
+            f"python_executable=/usr/bin/python3 cwd=/tmp/repo worktree=clean command=make validate\n{text}"
+            f"{vlog.FORMAT} rc=0 end=2026-01-01T00:00:01Z\n"
+        )
     path.write_text(text)
     return path
 

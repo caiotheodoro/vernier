@@ -54,6 +54,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import history_waiver_cleanup as hwc  # noqa: E402
 import secret_scan  # noqa: E402
+import validation_log as vlog  # noqa: E402
 
 _ROOT = Path(__file__).resolve().parent.parent
 REPORT_JSON = Path("docs/HISTORY-WAIVER-FOLLOWUP.json")
@@ -515,8 +516,17 @@ def rehearse_removal(root: Path, *, validate: bool, keep_log: Path | None = None
             commit = _sh(work, "git", "commit", "-q", "-m", "secret-scan: remove the history waiver; its branch is deleted", env=env)
             clean = hwc._git(work, "status", "--porcelain").strip() == ""
             step("commit in the scratch clone", "the tree is clean afterwards", {"exit": commit.returncode, "clean": clean}, commit.returncode == 0 and clean)
+            validate_started = vlog.utc_now()
+            validate_header = vlog.provenance_header(["make", "-k", "validate"], work, started_at=validate_started)
             run = _sh(work, "make", "-k", "validate", env=env)
-            log = run.stdout + run.stderr
+            log = vlog.wrap_captured_output(
+                ["make", "-k", "validate"],
+                work,
+                run.stdout + run.stderr,
+                run.returncode,
+                started_at=validate_started,
+                header_line=validate_header,
+            )
             if keep_log is not None:
                 keep_log.write_text(log)
             summaries = _PYTEST_SUMMARY.findall(run.stdout)
@@ -538,8 +548,18 @@ def rehearse_removal(root: Path, *, validate: bool, keep_log: Path | None = None
             hwc._git(work, "add", "-A")
             commit = _sh(work, "git", "commit", "-q", "-m", "narrowed probe: the tree the removal leaves", env=env)
             step("commit in the scratch clone", "the tree is clean afterwards", {"exit": commit.returncode}, commit.returncode == 0 and not hwc._git(work, "status", "--porcelain").strip())
+            gates_started = vlog.utc_now()
+            gates_command = ["make", "-k", *SNAPSHOT_GATES]
+            gates_header = vlog.provenance_header(gates_command, work, started_at=gates_started)
             gates = _sh(work, "make", "-k", *SNAPSHOT_GATES, env=env)
-            gate_log = gates.stdout + gates.stderr
+            gate_log = vlog.wrap_captured_output(
+                gates_command,
+                work,
+                gates.stdout + gates.stderr,
+                gates.returncode,
+                started_at=gates_started,
+                header_line=gates_header,
+            )
             suite = _pytest_files(work, SNAPSHOT_TESTS, env)
             if keep_log is not None:
                 keep_log.write_text(gate_log)

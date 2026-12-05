@@ -137,10 +137,13 @@ the `docs/DECISIONS.md` entry it was made under.
   the event names is not in the clone.
 - `scripts/check_ci_workflow.py` runs as a step and in `make validate`: a trigger, a required
   step or one of the lines above cannot be removed without it failing.
-- After `make validate`, the deterministic gate runs again with the slow generators and the
-  DINOv2 re-extraction (D127), keeping what a refusal regenerated (D126), and
+- `make validate` runs through `scripts/validation_log.py`, so `validation-log/validate.log`
+  carries the validation-log-v2 head/interpreter/command envelope and the wrapper exits with
+  `make`'s own status (D232). It is uploaded as an artifact of its own, not folded into the
+  `ci-provenance` reports whose committed observation shape predates it. After validation, the deterministic gate runs again with the slow
+  generators and the DINOv2 re-extraction (D127), keeping what a refusal regenerated (D126), and
   `git diff --exit-code` requires the tree to be what was checked out.
-- The provenance record is uploaded as an artifact, on failure too.
+- The provenance record and the validation log are uploaded as artifacts, on failure too.
 - The Space job runs the release-hygiene gate over the built `space/dist/`.
 
 ## What these gates do not do

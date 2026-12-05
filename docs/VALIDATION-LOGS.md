@@ -1,0 +1,76 @@
+# Validation-log provenance
+
+D232 adopts one evidence rule: a new local validation or orchestrator log must say what produced it before anyone has to trust surrounding prose. The format is `validation-log-v2`, implemented by `scripts/validation_log.py`.
+
+## The envelope
+
+The first line is one line and the command is its last field:
+
+```text
+validation-log-v2 start=<UTC> head=<full commit> python=Python <version> python_executable=<interpreter> cwd=<directory> worktree=<clean|dirty> command=<argv>
+```
+
+The command's combined output follows. The last line is:
+
+```text
+validation-log-v2 rc=<exit status> end=<UTC>
+```
+
+`head` is read from git before the command starts. `python` and `python_executable` are the interpreter running the wrapper; for this repository that is the interpreter whose environment runs the gates. `worktree` is the pre-command dirty bit. A log with `worktree=dirty` is evidence of that dirty work tree, not evidence of the clean commit named by `head`; do not prose-upgrade it.
+
+## Take a local validation log
+
+For the full local validation use:
+
+```bash
+make validate-log
+```
+
+That writes under the ignored `scratch/` directory and runs `make -k validate`. For any other validation command, or for a log outside the tree, use the wrapper directly:
+
+```bash
+python3 scripts/validation_log.py run --output /tmp/validate-example.log -- make -k validate
+python3 scripts/validation_log.py check /tmp/validate-example.log
+```
+
+The wrapper uses no shell, streams output while the command runs, and exits with the command's status. Do not return to `tee`, a bare redirect, or a hand-written first line. Do not put secrets in the command line: they would become part of the evidence.
+
+## Orchestrators that capture output
+
+An orchestrator that runs validation inside a scratch clone must take provenance before the command starts, not after the command has had a chance to change the tree. The pattern is:
+
+```python
+started = vlog.utc_now()
+header = vlog.provenance_header(command, work, started_at=started)
+run = run_the_command_somehow()
+log = vlog.wrap_captured_output(command, work, run.stdout + run.stderr, run.returncode, started_at=started, header_line=header)
+```
+
+`scripts/history_waiver_followup.py` uses this pattern for its captured validation and narrowed-gate logs. The digest recorded beside such a log is the digest of the wrapped bytes a reader can inspect.
+
+## Hosted evidence is not edited
+
+A raw GitHub log is evidence only as the bytes GitHub served. Never prepend or append provenance to a `hosted-<run>-<job>.log` copy: rule 12 of the evidence archive holds that file to the served digest, size, line count and kept line numbers. Its attribution comes from the run observation (run id, job, head commit and conclusion) plus the uploaded CI provenance artifact.
+
+The CI validate job now invokes the wrapper. As a result:
+
+- the canonical file `validation-log/validate.log` is uploaded as its own artifact, separate from the `ci-provenance` reports whose committed observation shape predates this rule;
+- the same header and trailer are streamed into the visible GitHub step output;
+- the raw whole-job log remains unedited and still follows the hosted-log rule.
+
+## Migration rule for old logs
+
+The archive already contains older validation logs in several weaker shapes. They remain byte-for-byte legacy evidence. The gate exempts exactly the digests enumerated in `LEGACY_UNPROVENANCED_VALIDATION_LOGS`; it does not describe those objects as canonical and it does not let the absence of one old header justify the next one.
+
+When writing or verifying a new report:
+
+1. run new local validation through the wrapper;
+2. cite the canonical file, and archive it with `add-cited` if the report relies on it;
+3. cite raw hosted logs only under the hosted naming rule, with the run observation behind them;
+4. if an old local log was never archived, do not invent an envelope for it — declare it not held, or make any exceptional legacy digest addition explicitly in a dated decision entry.
+
+`add-cited` refuses a new local file whose name marks it as validation/orchestrator evidence when the envelope is absent or malformed. That refusal is the migration enforcement point: future evidence is attributable without trusting the report author's memory.
+
+## What this does not prove
+
+The envelope does not prove that a command measured what its name claims, that the dirty bit covers every side effect outside git, or that nobody edited the log between the run and archiving. The archive's content address covers post-archiving edits; CI's artifact and run observation cover the hosted path. The envelope closes the narrower gap D230 left visible: a local validation log no longer has to be anonymous about head, interpreter and command.

@@ -31,6 +31,10 @@ make install-hooks              # the privacy gate as a pre-commit hook
 make validate                   # tests, mypy, prose gates, and check-reproduction below
 ```
 
+When the output itself will be cited as validation evidence rather than merely rerun locally, use
+`make validate-log` instead; it writes the self-attributing envelope defined in
+`docs/VALIDATION-LOGS.md`.
+
 With `uv`, `uv venv --python 3.11 .venv && uv pip install -e ".[dev,data,stats,probes,judges,cloud]" -c constraints.txt`
 does what `make setup` does. An interpreter older than 3.11 is refused by the install, not by
 a test, so a bare `python3 -m pytest` on such a system fails on imports.
