@@ -315,7 +315,7 @@ def test_the_h2_column_says_which_level_and_which_threshold_it_compares(committe
     )
 
 
-# ---- D232: PPI++ variance-only cluster decomposition ---------------------------------
+# ---- D239: PPI++ variance-only cluster decomposition ---------------------------------
 
 
 def test_ppi_variance_components_rebuild_the_estimators_printed_se() -> None:
@@ -374,8 +374,8 @@ def test_ppi_cluster_variance_block_reconciles_inputs_and_copies_no_verdict(comm
 
 
 def test_d232_boundary_is_generated_and_judge_agreement_counts_match_their_source(committed: dict[str, Any]) -> None:
-    assert committed["extended_by"] == "D232"
-    assert "## D232" in (_ROOT / "docs" / "DECISIONS.md").read_text()
+    assert committed["extended_by"] == "D239"
+    assert "## D239" in (_ROOT / "docs" / "DECISIONS.md").read_text()
     block = committed["ppi_cluster_variance"]
     dep = json.loads((_ROOT / "data" / "judge_error_dependence_posthoc.json").read_text())
     for task, row in block["judge_agreement_upper_bound"]["overcall_frames"].items():

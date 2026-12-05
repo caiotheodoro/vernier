@@ -473,7 +473,7 @@ commit's, the build stamp aside (`make check-paper-rc`).
   r2-audit-export`; no decision entry of its own, recorded in D117). No label was created.
   Open for the owner: whether handing the rater sheet to the rater is inside PREREG-V2's
   "reads `docs/RUBRIC.md` and nothing else"; the runbook lists two alternatives.
-- **R2 execution readiness is packaged without labels (D232).** `docs/R2-EXECUTION-READINESS.md`
+- **R2 execution readiness is packaged without labels (D238).** `docs/R2-EXECUTION-READINESS.md`
   is an operator-only generated package for recruitment, blinding attestations, frozen-input
   hash verification, audit continuity, power implications and exact commands. It decides none
   of the rater-sheet, C1, C2 or exposure-handling questions and simulates no label.

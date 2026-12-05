@@ -1,6 +1,6 @@
 {
   "decision": "D108",
-  "extended_by": "D232",
+  "extended_by": "D239",
   "status": "post_hoc_exploratory",
   "B": 10000,
   "seed": 777,

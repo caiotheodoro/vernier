@@ -1,6 +1,6 @@
 # Validation-log provenance
 
-D232 adopts one evidence rule: a new local validation or orchestrator log must say what produced it before anyone has to trust surrounding prose. The format is `validation-log-v2`, implemented by `scripts/validation_log.py`.
+D236 adopts one evidence rule: a new local validation or orchestrator log must say what produced it before anyone has to trust surrounding prose. The format is `validation-log-v2`, implemented by `scripts/validation_log.py`.
 
 ## The envelope
 

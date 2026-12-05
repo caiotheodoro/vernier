@@ -865,7 +865,7 @@ def _probe_abstention(*, B: int, seed: int) -> dict[str, Any]:
 
 
 # --------------------------------------------------------------------------------------
-# Block D: PPI++ printed variance under cluster design effects (D232)
+# Block D: PPI++ printed variance under cluster design effects (D239)
 # --------------------------------------------------------------------------------------
 
 
@@ -1198,7 +1198,7 @@ def _ppi_cluster_variance() -> dict[str, Any]:
 def run(*, B: int = CLUSTER_BOOTSTRAP_B, seed: int = CLUSTER_BOOTSTRAP_SEED) -> dict[str, Any]:
     payload = {
         "decision": "D108",
-        "extended_by": "D232",
+        "extended_by": "D239",
         "status": "post_hoc_exploratory",
         "B": B,
         "seed": seed,

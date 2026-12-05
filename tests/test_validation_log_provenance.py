@@ -1,4 +1,4 @@
-"""Validation logs are self-attributing evidence, not bare output (D232).
+"""Validation logs are self-attributing evidence, not bare output (D236).
 
 The canonical envelope is small on purpose: full head, interpreter, working directory, dirty
 bit and command on the first line; return code and end time on the last. These tests pin the
