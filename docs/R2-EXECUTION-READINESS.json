@@ -1,0 +1,431 @@
+{
+  "audience": "operator only; not for the rater because it names operator-only power arithmetic and first-rater category margins",
+  "audit_continuity": {
+    "operator_rule": "copy packet, import-report and export digests into the decision entry when they are produced, not retrospectively",
+    "what_the_export_pins": "the strict audit state, the number of log events and the last log hash at the end of a stage; PRIOR verifies that a later log extends the earlier pinned prefix",
+    "what_the_import_check_adds": "grew-only evolution, added records attested by CLI events, sessions on the packet stage, and completion when COMPLETE=1",
+    "what_the_log_proves": "append-only continuity unless the pass file and log are rewritten together; it is a hash chain, not a signature",
+    "what_the_stage_packet_pins": "the input bytes, the seeded order digest, the initial pass-file bytes, the audit-log length and last hash before the stage"
+  },
+  "blinding_checks": {
+    "human_attested": [
+      {
+        "ask": "Have you seen anyone else's answers for these frames, or any automated answer for them?",
+        "topic": "prior exposure",
+        "write_down": "the answer, the date, and what was seen if anything was; never the answer content"
+      },
+      {
+        "ask": "Have you read the project paper, write-up, blog post, Space page, or repository?",
+        "topic": "project exposure",
+        "write_down": "the answer and enough detail to describe the exposure without reproducing project content"
+      },
+      {
+        "ask": "Has anyone told you what answers are expected, how often any answer occurs, or which outcome the project hopes for?",
+        "topic": "expectation exposure",
+        "write_down": "the answer and the kind of source, in words that transmit neither the expectation nor a direct identifier onward"
+      },
+      {
+        "ask": "Are you alone at the screen, and will you avoid opening anything else while labelling?",
+        "topic": "session isolation",
+        "write_down": "the answer at the first session and every later change"
+      },
+      {
+        "ask": "Are you a co-author or otherwise connected to the project?",
+        "topic": "project connection",
+        "write_down": "the answer; a connection is disclosed, not hidden"
+      }
+    ],
+    "impossible_for_a_program": [
+      "what the rater read or saw outside the labelling process",
+      "who typed, or whether attention was paid",
+      "whether the viewer displayed the newly written image rather than a stale one",
+      "whether the machine clock was correct rather than merely monotonic",
+      "whether the operator or rater discussed a frame outside the recorded protocol"
+    ],
+    "machine_checkable": [
+      {
+        "checked_by": "scripts/r2_audit.py: manifests_blind, manifests_from_frozen_pools",
+        "operator_command": "make r2-preflight RATER=$R2",
+        "property": "the registered manifests carry frame identity only and are disjoint"
+      },
+      {
+        "checked_by": "scripts/r2_audit.py: labelling_path_blind; tests/test_inter_rater_v2_blinding.py",
+        "operator_command": "make r2-audit",
+        "property": "the labelling path imports no judge module and holds no path to a judge artifact"
+      },
+      {
+        "checked_by": "scripts/human_labels_cli.py: _validate_rater_id; scripts/r2_preflight.py: rater_id",
+        "operator_command": "make r2-preflight RATER=$R2",
+        "property": "a rater id naming a model or resolving as a path is refused"
+      },
+      {
+        "checked_by": "scripts/r2_preflight.py: cli_rehearsal, real_store_untouched",
+        "operator_command": "make r2-preflight RATER=$R2",
+        "property": "a zero-frame dry run writes only session_start/session_end in a scratch store"
+      },
+      {
+        "checked_by": "scripts/r2_audit.py: audit_chain",
+        "operator_command": "make r2-audit RATER=$R2",
+        "property": "the audit log's hash chain verifies and no event carries an answer field"
+      },
+      {
+        "checked_by": "scripts/inter_rater_v2.py; tests/test_inter_rater_v2_blinding.py",
+        "operator_command": "make inter-rater-v2 RATER=$R2  # only after the stage audit; an early run is not part of the order",
+        "property": "before both raters finish a manifest, the analysis compares no answers and writes no adjudication manifest"
+      }
+    ]
+  },
+  "command_blocks": [
+    {
+      "commands": [
+        "git status --porcelain -- docs/RUBRIC.md docs/PREREG-V2.md data/membership scripts/human_labels_cli.py src/vernier/labels",
+        "sha256sum -c docs/PREREG-V2.md.sha256",
+        "sha256sum -c docs/R2-INPUTS.sha256",
+        "python3 scripts/build_v2_r2_manifests.py --check"
+      ],
+      "phase": "before approaching a candidate",
+      "stop_if": "any line is dirty, any hash fails, or the manifest builder does not reproduce the registered bytes"
+    },
+    {
+      "commands": [
+        ": \"${R2:?set R2 to the pseudonymous rater id first}\"",
+        "make r2-verify-inputs",
+        "make r2-preflight RATER=$R2 IMAGES=1",
+        "mkdir -p scratch/r2-operator/$R2/V2-R2-153.primary",
+        "make r2-stage-packet RATER=$R2 MANIFEST=V2-R2-153 OUT=scratch/r2-operator/$R2/V2-R2-153.primary"
+      ],
+      "phase": "machine preparation before the first session",
+      "stop_if": "preflight has any failure or warning, or the packet command refuses the stage"
+    },
+    {
+      "commands": [
+        ": \"${R2:?set R2 to the pseudonymous rater id first}\"",
+        "python3 scripts/human_labels_cli.py --rater $R2 --pass primary --frame-manifest data/membership/V2-R2-153.json",
+        "make r2-audit RATER=$R2",
+        "make r2-import-check PACKET=scratch/r2-operator/$R2/V2-R2-153.primary/packet.json"
+      ],
+      "phase": "one labelling session",
+      "stop_if": "the audit or import check exits non-zero; do not begin another session until the cause is recorded"
+    },
+    {
+      "commands": [
+        ": \"${R2:?set R2 to the pseudonymous rater id first}\"",
+        "make r2-import-check PACKET=scratch/r2-operator/$R2/V2-R2-153.primary/packet.json COMPLETE=1 OUT=scratch/r2-operator/$R2/V2-R2-153.primary/import.json",
+        "make r2-consistency RATER=$R2 OUT=scratch/r2-operator/$R2/V2-R2-153.primary/consistency.json",
+        "make check-label-rules",
+        "make r2-audit-export RATER=$R2 STAGE=V2-R2-153.primary",
+        "git add data/labels/$R2/",
+        "python3 scripts/check_frozen.py --write",
+        "make check-frozen",
+        "git add docs/FROZEN.sha256 && git commit"
+      ],
+      "phase": "finishing the 153-frame stage",
+      "stop_if": "any command exits non-zero; never edit a label file or audit log to make a check pass"
+    },
+    {
+      "commands": [
+        ": \"${R2:?set R2 to the pseudonymous rater id first}\"",
+        "make inter-rater-v2 RATER=$R2"
+      ],
+      "phase": "analysis only after the stage audit and export",
+      "stop_if": "the strict audit, complete import check, consistency check or export has not passed"
+    },
+    {
+      "commands": [
+        ": \"${R2:?set R2 to the pseudonymous rater id first}\"",
+        "make r2-preflight RATER=$R2 MANIFEST=V2-EXTRA-117 IMAGES=1",
+        "mkdir -p scratch/r2-operator/$R2/V2-EXTRA-117.primary",
+        "make r2-stage-packet RATER=$R2 MANIFEST=V2-EXTRA-117 OUT=scratch/r2-operator/$R2/V2-EXTRA-117.primary",
+        "make r2-audit-export RATER=$R2 STAGE=V2-EXTRA-117.primary PRIOR=data/labels/$R2/audit_export.V2-R2-153.primary.json"
+      ],
+      "phase": "audit continuity if a later extension stage is authorised",
+      "stop_if": "the owner has not chosen a C1 option before the first extension label; the export command is shown here for the end of that stage, not to run now"
+    },
+    {
+      "commands": [
+        ": \"${R2:?set R2 to the pseudonymous rater id first}\"",
+        ": \"${C1OPT:?set C1OPT to the owner-chosen C1 option first}\"",
+        ": \"${C2OPT:?set C2OPT to the owner-chosen C2 option first}\"",
+        "make r2-adjudication-packet RATER=$R2 MANIFEST=V2-ADJUDICATE-153 OUT=scratch/r2-operator/$R2/V2-ADJUDICATE-153.primary C1=$C1OPT C2=$C2OPT",
+        "python3 scripts/human_labels_cli.py --rater adjudication --pass primary --frame-manifest data/membership/V2-ADJUDICATE-153.json",
+        "python3 scripts/r2_audit.py --rater adjudication",
+        "make r2-import-check PACKET=scratch/r2-operator/$R2/V2-ADJUDICATE-153.primary/packet.json COMPLETE=1 OUT=scratch/r2-operator/$R2/V2-ADJUDICATE-153.primary/import.json"
+      ],
+      "phase": "consensus pass only after the analysis writes its manifest",
+      "stop_if": "the owner has not chosen C1 and C2, or either rater has opened judge output for a disagreement before consensus is complete"
+    }
+  ],
+  "commands_by_phase": {
+    "analysis only after the stage audit and export": [
+      ": \"${R2:?set R2 to the pseudonymous rater id first}\"",
+      "make inter-rater-v2 RATER=$R2"
+    ],
+    "audit continuity if a later extension stage is authorised": [
+      ": \"${R2:?set R2 to the pseudonymous rater id first}\"",
+      "make r2-preflight RATER=$R2 MANIFEST=V2-EXTRA-117 IMAGES=1",
+      "mkdir -p scratch/r2-operator/$R2/V2-EXTRA-117.primary",
+      "make r2-stage-packet RATER=$R2 MANIFEST=V2-EXTRA-117 OUT=scratch/r2-operator/$R2/V2-EXTRA-117.primary",
+      "make r2-audit-export RATER=$R2 STAGE=V2-EXTRA-117.primary PRIOR=data/labels/$R2/audit_export.V2-R2-153.primary.json"
+    ],
+    "before approaching a candidate": [
+      "git status --porcelain -- docs/RUBRIC.md docs/PREREG-V2.md data/membership scripts/human_labels_cli.py src/vernier/labels",
+      "sha256sum -c docs/PREREG-V2.md.sha256",
+      "sha256sum -c docs/R2-INPUTS.sha256",
+      "python3 scripts/build_v2_r2_manifests.py --check"
+    ],
+    "consensus pass only after the analysis writes its manifest": [
+      ": \"${R2:?set R2 to the pseudonymous rater id first}\"",
+      ": \"${C1OPT:?set C1OPT to the owner-chosen C1 option first}\"",
+      ": \"${C2OPT:?set C2OPT to the owner-chosen C2 option first}\"",
+      "make r2-adjudication-packet RATER=$R2 MANIFEST=V2-ADJUDICATE-153 OUT=scratch/r2-operator/$R2/V2-ADJUDICATE-153.primary C1=$C1OPT C2=$C2OPT",
+      "python3 scripts/human_labels_cli.py --rater adjudication --pass primary --frame-manifest data/membership/V2-ADJUDICATE-153.json",
+      "python3 scripts/r2_audit.py --rater adjudication",
+      "make r2-import-check PACKET=scratch/r2-operator/$R2/V2-ADJUDICATE-153.primary/packet.json COMPLETE=1 OUT=scratch/r2-operator/$R2/V2-ADJUDICATE-153.primary/import.json"
+    ],
+    "finishing the 153-frame stage": [
+      ": \"${R2:?set R2 to the pseudonymous rater id first}\"",
+      "make r2-import-check PACKET=scratch/r2-operator/$R2/V2-R2-153.primary/packet.json COMPLETE=1 OUT=scratch/r2-operator/$R2/V2-R2-153.primary/import.json",
+      "make r2-consistency RATER=$R2 OUT=scratch/r2-operator/$R2/V2-R2-153.primary/consistency.json",
+      "make check-label-rules",
+      "make r2-audit-export RATER=$R2 STAGE=V2-R2-153.primary",
+      "git add data/labels/$R2/",
+      "python3 scripts/check_frozen.py --write",
+      "make check-frozen",
+      "git add docs/FROZEN.sha256 && git commit"
+    ],
+    "machine preparation before the first session": [
+      ": \"${R2:?set R2 to the pseudonymous rater id first}\"",
+      "make r2-verify-inputs",
+      "make r2-preflight RATER=$R2 IMAGES=1",
+      "mkdir -p scratch/r2-operator/$R2/V2-R2-153.primary",
+      "make r2-stage-packet RATER=$R2 MANIFEST=V2-R2-153 OUT=scratch/r2-operator/$R2/V2-R2-153.primary"
+    ],
+    "one labelling session": [
+      ": \"${R2:?set R2 to the pseudonymous rater id first}\"",
+      "python3 scripts/human_labels_cli.py --rater $R2 --pass primary --frame-manifest data/membership/V2-R2-153.json",
+      "make r2-audit RATER=$R2",
+      "make r2-import-check PACKET=scratch/r2-operator/$R2/V2-R2-153.primary/packet.json"
+    ]
+  },
+  "decides": "nothing",
+  "frozen_input_verification": {
+    "inputs_sha256_file_sha256": "a41e4d0bd23091229284c6485fccf11f248736cf9c9cb2823fd93ebb74d369eb",
+    "prereg_sidecar": {
+      "actual_sha256": "6d5287eb50665cab415d143564f89c541dbc8e4a831fbb1fd959639d0b6ef5fc",
+      "comparison": "match",
+      "file": "docs/PREREG-V2.md",
+      "recorded_sha256": "6d5287eb50665cab415d143564f89c541dbc8e4a831fbb1fd959639d0b6ef5fc"
+    },
+    "rows": [
+      {
+        "actual_sha256": "103b350d2a12f9b224d72b8c6c965c9261182e637b62a8ae2fe608a973bf23f1",
+        "comparison": "match",
+        "file": "data/membership/V2-EXTRA-117.json",
+        "recorded_sha256": "103b350d2a12f9b224d72b8c6c965c9261182e637b62a8ae2fe608a973bf23f1"
+      },
+      {
+        "actual_sha256": "616b2a94ef0c1235eedb1cfd6458a44e06e64595192585691e568f787941616e",
+        "comparison": "match",
+        "file": "data/membership/V2-R2-153.json",
+        "recorded_sha256": "616b2a94ef0c1235eedb1cfd6458a44e06e64595192585691e568f787941616e"
+      },
+      {
+        "actual_sha256": "6d5287eb50665cab415d143564f89c541dbc8e4a831fbb1fd959639d0b6ef5fc",
+        "comparison": "match",
+        "file": "docs/PREREG-V2.md",
+        "recorded_sha256": "6d5287eb50665cab415d143564f89c541dbc8e4a831fbb1fd959639d0b6ef5fc"
+      },
+      {
+        "actual_sha256": "2bd3165ce6e6dc517b137bab056c03b41d659bc65808b4f8e089bf309a729603",
+        "comparison": "match",
+        "file": "docs/RUBRIC.md",
+        "recorded_sha256": "2bd3165ce6e6dc517b137bab056c03b41d659bc65808b4f8e089bf309a729603"
+      }
+    ],
+    "summary": "all_match"
+  },
+  "manifest_shape": {
+    "V2-EXTRA-117": {
+      "duplicate_frame_ids": 0,
+      "file": "data/membership/V2-EXTRA-117.json",
+      "record_key_shapes": 1,
+      "records": 117,
+      "samples": {
+        "G200-ego": 57,
+        "G200-epic": 60
+      },
+      "sha256": "103b350d2a12f9b224d72b8c6c965c9261182e637b62a8ae2fe608a973bf23f1",
+      "unique_frame_ids": 117
+    },
+    "V2-R2-153": {
+      "duplicate_frame_ids": 0,
+      "file": "data/membership/V2-R2-153.json",
+      "record_key_shapes": 1,
+      "records": 153,
+      "samples": {
+        "G200-ego": 63,
+        "G200-ego4d": 30,
+        "G200-epic": 60
+      },
+      "sha256": "616b2a94ef0c1235eedb1cfd6458a44e06e64595192585691e568f787941616e",
+      "unique_frame_ids": 153
+    },
+    "overlap_frame_ids_between_manifests": 0
+  },
+  "no_label_statement": "no human label is read, written, simulated or required; the package is built before any second-rater label exists",
+  "not_a_substitute_for": [
+    "docs/PREREG-V2.md, which is the specification and wins over this package",
+    "the owner's decision entry for C1, C2 and the rater-sheet question",
+    "the strict audit, stage packet, import check and frozen-input commands themselves"
+  ],
+  "open_owner_decisions": [
+    "whether docs/R2-RATER-SHEET.md may be handed to the rater under the registration's 'reads docs/RUBRIC.md and nothing else' sentence",
+    "C1: how a pass file sealed after one stage is carried into the extension stage",
+    "C2: what the consensus pass is held to when the strict auditor's presentation_order warning is inherent",
+    "how any candidate exposure discovered during screening is handled before the first label"
+  ],
+  "power_implications": {
+    "consensus_workload": {
+      "absolute_possible_frames_between": [
+        0,
+        153
+      ],
+      "at_the_largest_grid_shares_where_each_task_meets_the_bar_with_probability_0.95": {
+        "active_manipulation": 12,
+        "ternary_hand_count": 16
+      },
+      "expected_frames_to_adjudicate_between": [
+        24.5,
+        42.8
+      ],
+      "n": 153
+    },
+    "limits": "frames are taken as independent, which the registration's Fisher test also assumes and the clustering of frames within workers does not grant; the per-corpus tables carry no verdict and are not sized here; the verdict against consensus gold has the same arithmetic at the consensus margin",
+    "not_computed": [
+      "the probability of each sentence for the ternary hand count: the limit of the bootstrap is not a small enumeration there, and a nested simulation of the registered interval was not run",
+      "M-V2's interval width at 120 gold frames per arm: it needs stored labels paired with gold, which this script does not read; docs/DESIGN-V2.md holds the sizing the registration was written from",
+      "any model of why two raters differ: frame difficulty, a rubric rule read two ways, rule 12 linking the two answers",
+      "R2-G1's per-corpus and per-batch intervals, which carry no threshold"
+    ],
+    "r2_g1_exact_tolerance": {
+      "active_manipulation": {
+        "ac1_range_at_those": [
+          [
+            0.7067,
+            0.7801
+          ],
+          [
+            0.563,
+            0.6929
+          ]
+        ],
+        "bar_met_by_every_answer_vector_up_to_disagreeing_frames": 26,
+        "bar_met_by_no_answer_vector_from_disagreeing_frames": 37,
+        "method": "exact over every answer vector",
+        "n": 153,
+        "raw_agreement_at_those": [
+          0.8301,
+          0.7582
+        ]
+      },
+      "ternary_hand_count": {
+        "ac1_range_at_those": [
+          [
+            0.7067,
+            0.7404
+          ],
+          [
+            0.6474,
+            0.6942
+          ]
+        ],
+        "bar_met_by_every_answer_vector_up_to_disagreeing_frames": 31,
+        "bar_met_by_no_answer_vector_from_disagreeing_frames": 37,
+        "method": "exact over every answer vector, for every count of disagreeing frames up to the outer bound's",
+        "n": 153,
+        "raw_agreement_at_those": [
+          0.7974,
+          0.7582
+        ]
+      }
+    },
+    "r2_g2_power_at_first_rater_reference_margins": [
+      {
+        "reference_no_frames": 33,
+        "smallest_overcall_rate_percent_with_power_at_least_0_8_by_undercall_rate_percent": {
+          "0": 9,
+          "10": 32,
+          "2": 17,
+          "20": 46,
+          "5": 23
+        },
+        "task_at_first_rater_margin": "active manipulation"
+      },
+      {
+        "reference_no_frames": 24,
+        "smallest_overcall_rate_percent_with_power_at_least_0_8_by_undercall_rate_percent": {
+          "0": 12,
+          "10": 35,
+          "2": 19,
+          "20": 50,
+          "5": 26
+        },
+        "task_at_first_rater_margin": "at least one hand"
+      }
+    ],
+    "reading": "planning arithmetic only; no disagreement rate or error rate is claimed likely, and none of this may be told to the rater",
+    "registered_bar": "AC1 >= 0.70 on the point estimate, on ternary hand count and on manipulation, over all frames of V2-R2-153 (docs/PREREG-V2.md, R2-G1)",
+    "source_files": [
+      "docs/R2-ADJUDICATION-DESIGN.json",
+      "docs/R2-POWER-DESIGN.json"
+    ]
+  },
+  "record_kind": "operator_execution_readiness_package",
+  "recruitment_package": {
+    "operator_rules": [
+      "Use a pseudonymous plain rater id of lowercase letters, digits and hyphens, chosen before the dry run; do not commit a legal name, email address, telephone number or other direct identifier.",
+      "Do not give a candidate a repository checkout. The checkout contains the first rater's labels, judge outputs and result documents.",
+      "Do not quote aggregate results, category counts, power numbers or expected outcomes in recruitment material.",
+      "Ask the screening questions before the candidate reads the rubric. If any answer reveals exposure, stop before the first label and put the handling before the owner; this package does not decide whether that exposure disqualifies or becomes a recorded deviation.",
+      "Keep screening answers and scheduling/privacy arrangements out of git except for the blinding answers the runbook requires in SESSION-NOTES.md, written without direct identifiers.",
+      "Tell the candidate that independent labelling may be followed by a joint review session whose length is unknown. Do not say that review frames are selected because of disagreement before the registered analysis has reached that stage."
+    ],
+    "rater_safe_invitation_text": "You are being asked to annotate egocentric image frames for a measurement study. You would inspect one image at a time and answer questions about visible hands and object manipulation by following a written rubric.\n\nYou may be eligible only if you have not seen anyone else's answers for these frames, any automated answer for them, or project write-ups about them. Please do not search for the project, its repository, its paper, or its results before deciding: finding them can itself create exposure.\n\nThe work can be split across sessions. Breaks are yours to take, and there is no target pace. After independent annotation is complete, you may be asked to return for a joint review session; whether that happens and how long it takes cannot be known in advance.\n\nBefore starting, ask the operator anything you need to know about scheduling, compensation, privacy, withdrawal, or whether this work is appropriate for you. You may decline or stop. Do not discuss individual frames with anyone until the operator tells you the whole study is finished.",
+    "screening_questions": [
+      {
+        "ask": "Have you seen anyone else's answers for these frames, or any automated answer for them?",
+        "topic": "prior exposure",
+        "write_down": "the answer, the date, and what was seen if anything was; never the answer content"
+      },
+      {
+        "ask": "Have you read the project paper, write-up, blog post, Space page, or repository?",
+        "topic": "project exposure",
+        "write_down": "the answer and enough detail to describe the exposure without reproducing project content"
+      },
+      {
+        "ask": "Has anyone told you what answers are expected, how often any answer occurs, or which outcome the project hopes for?",
+        "topic": "expectation exposure",
+        "write_down": "the answer and the kind of source, in words that transmit neither the expectation nor a direct identifier onward"
+      },
+      {
+        "ask": "Are you alone at the screen, and will you avoid opening anything else while labelling?",
+        "topic": "session isolation",
+        "write_down": "the answer at the first session and every later change"
+      },
+      {
+        "ask": "Are you a co-author or otherwise connected to the project?",
+        "topic": "project connection",
+        "write_down": "the answer; a connection is disclosed, not hidden"
+      }
+    ]
+  },
+  "schema": "vernier.r2_execution_readiness/1",
+  "supporting_document_sha256": {
+    "docs/R2-CONFLICTS.md": "61e70275412b1004b2ea36e0fe62c543a2e80dcac5e3e2586c6263cd0f591966",
+    "docs/R2-OWNER-PACKET.md": "30341330cf2dd0af6a1689870c7c31ac7d9f26029370172d499d37036f564a03",
+    "docs/R2-RATER-SHEET.md": "9d610ec2cd1089393db5ab635d085ba4d94e060ff1e767356bb83cd185e457e8",
+    "docs/R2-RUNBOOK.md": "3a376d134816003ed33f7d0e911989932408b9a36e2bcbc8b5cee75f5440661e",
+    "docs/R2-TOOLING.md": "40ca979e256082c5930714d50efc89ba993b324ac2e032809803151657081a92"
+  },
+  "written_by": "scripts/r2_execution_readiness.py"
+}
