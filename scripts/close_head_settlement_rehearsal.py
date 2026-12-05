@@ -187,6 +187,7 @@ def _close(root: Path, sha: str, run_id: int, scripted: dict[str, Any], calls: l
         prober=_probe(sha, run_id),
         observer=_observer(scripted, calls),
         stamper=_stamper,
+        git_env=_GIT_ENV,
         sleep=lambda _seconds: None,
         say=lambda _line: None,
     )

@@ -96,12 +96,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
 import time
 import urllib.parse
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -127,6 +128,7 @@ _STATUS_BLOCK = re.compile(re.escape(crs.STATUS_BEGIN) + r".*?" + re.escape(crs.
 Observer = Callable[..., dict[str, Any]]
 Prober = Callable[[str], dict[str, Any]]
 Stamper = Callable[[Path], None]
+GitEnv = Mapping[str, str] | None
 Gate = Callable[[Path], list[str]]
 
 
@@ -685,13 +687,18 @@ def _restore(repo: Path, *paths: str) -> None:
     _git(repo, "checkout", "HEAD", "--", *paths)
 
 
-def _commit(repo: Path, message: str, *paths: str) -> str:
+def _commit(repo: Path, message: str, *paths: str, git_env: GitEnv = None) -> str:
     _git_out(repo, "add", "--", *paths)
-    _git_out(repo, "commit", "-q", "-m", message, "--", *paths)
+    env = dict(os.environ)
+    if git_env is not None:
+        env.update(git_env)
+    done = subprocess.run(["git", "-C", str(repo), "commit", "-q", "-m", message, "--", *paths], capture_output=True, text=True, check=False, env=env)
+    if done.returncode != 0:
+        raise Refusal([f"git commit failed: {done.stderr.strip()}"])
     return _git_out(repo, "rev-parse", "HEAD")
 
 
-def _stamp_step(repo: Path, stamper: Stamper, say: Callable[[str], None]) -> None:
+def _stamp_step(repo: Path, stamper: Stamper, say: Callable[[str], None], git_env: GitEnv = None) -> None:
     import export_paper_tables as ept
 
     if not stamp_reasons(repo):
@@ -711,7 +718,7 @@ def _stamp_step(repo: Path, stamper: Stamper, say: Callable[[str], None]) -> Non
             _restore(repo, *left)
         raise
     rev = ept.content_revision(repo)
-    _commit(repo, f"paper: build stamp names the content commit {rev} (D111)", STAMP)
+    _commit(repo, f"paper: build stamp names the content commit {rev} (D111)", STAMP, git_env=git_env)
     say(f"stamp: committed, names {rev}")
 
 
@@ -726,6 +733,7 @@ def close(
     prober: Prober = probe_github,
     observer: Observer = observe_github,
     stamper: Stamper = retake_stamp,
+    git_env: GitEnv = None,
     sleep: Callable[[float], None] = time.sleep,
     say: Callable[[str], None] = print,
 ) -> dict[str, Any]:
@@ -747,7 +755,7 @@ def close(
     # Already closed, or closed but for the stamp (an interrupted close): no network needed.
     reasons, recorded = record_reasons(repo)
     if recorded is not None and not reasons:
-        _stamp_step(repo, stamper, say)
+        _stamp_step(repo, stamper, say, git_env=git_env)
         final, recorded = check_closed(repo)
         if final or recorded is None:
             raise Refusal(final)
@@ -806,9 +814,10 @@ def close(
         f"ci-runs: the run record retaken for {branch} at {head_sha[:12]}, whose run {run['id']} concluded success in every job; "
         "the handoff says which commit the record is of (make ci-record-close, D140)",
         *RECORD_FILES,
+        git_env=git_env,
     )
     say(f"record: committed, run {run['id']} on {head_sha[:12]}")
-    _stamp_step(repo, stamper, say)
+    _stamp_step(repo, stamper, say, git_env=git_env)
     final, recorded = check_closed(repo)
     if final or recorded is None:
         raise Refusal([f"the close was committed and its own check fails; nothing was pushed: {r}" for r in final])
