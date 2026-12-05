@@ -1416,6 +1416,11 @@ def render() -> str:
         "It is self-reference fraud to write that outcome into the closed head itself, to amend history, or to type a run id into the record. "
         "The retake therefore reads GitHub, refuses a run it does not list or lists unfinished, records a failed one as failed, and leaves the newest closed head owed to the next close.",
         "",
+        "`make close-head-settlement-rehearsal` is clean-environment reproducible. Its scratch repository carries local `user.name`/`user.email` entries; "
+        "the production close is called through its explicit `git_env` test seam, which strips ambient `GIT_*` variables and `EMAIL` from the close's own git writes and replaces them with an empty scratch "
+        "`HOME`/`XDG_CONFIG_HOME` plus `/dev/null` global and system configuration. The real close passes no `git_env`: it neither installs nor hides an operator identity, "
+        "so a real checkout still uses the operator's ordinary git configuration.",
+        "",
         "## Commands",
         "",
         "```",

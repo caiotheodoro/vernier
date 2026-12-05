@@ -140,12 +140,26 @@ class Refusal(Exception):
         self.reasons = reasons
 
 
-def _git(repo: Path, *args: str) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, check=False)
+def controlled_git_environment(overrides: Mapping[str, str]) -> dict[str, str]:
+    """The process environment for a git subprocess that must not inherit ambient git state.
+
+    Every `GIT_*` variable and `EMAIL` is dropped before `overrides` is applied: an ambient
+    author, committer, `-c` config payload, or hook setting is therefore neither the
+    identity nor part of the configuration of the command. `HOME` is ordinary environment
+    here; a caller that needs a clean home passes one in `overrides`.
+    """
+    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_") and key != "EMAIL"}
+    env.update(overrides)
+    return env
 
 
-def _git_out(repo: Path, *args: str) -> str:
-    done = _git(repo, *args)
+def _git(repo: Path, *args: str, git_env: Mapping[str, str] | None = None) -> subprocess.CompletedProcess[str]:
+    env = controlled_git_environment(git_env) if git_env is not None else None
+    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, check=False, env=env)
+
+
+def _git_out(repo: Path, *args: str, git_env: Mapping[str, str] | None = None) -> str:
+    done = _git(repo, *args, git_env=git_env)
     if done.returncode != 0:
         raise Refusal([f"git {' '.join(args)} failed: {done.stderr.strip()}"])
     return done.stdout.strip()
@@ -687,18 +701,13 @@ def _restore(repo: Path, *paths: str) -> None:
     _git(repo, "checkout", "HEAD", "--", *paths)
 
 
-def _commit(repo: Path, message: str, *paths: str, git_env: GitEnv = None) -> str:
-    _git_out(repo, "add", "--", *paths)
-    env = dict(os.environ)
-    if git_env is not None:
-        env.update(git_env)
-    done = subprocess.run(["git", "-C", str(repo), "commit", "-q", "-m", message, "--", *paths], capture_output=True, text=True, check=False, env=env)
-    if done.returncode != 0:
-        raise Refusal([f"git commit failed: {done.stderr.strip()}"])
-    return _git_out(repo, "rev-parse", "HEAD")
+def _commit(repo: Path, message: str, *paths: str, git_env: Mapping[str, str] | None = None) -> str:
+    _git_out(repo, "add", "--", *paths, git_env=git_env)
+    _git_out(repo, "commit", "-q", "-m", message, "--", *paths, git_env=git_env)
+    return _git_out(repo, "rev-parse", "HEAD", git_env=git_env)
 
 
-def _stamp_step(repo: Path, stamper: Stamper, say: Callable[[str], None], git_env: GitEnv = None) -> None:
+def _stamp_step(repo: Path, stamper: Stamper, say: Callable[[str], None], git_env: Mapping[str, str] | None = None) -> None:
     import export_paper_tables as ept
 
     if not stamp_reasons(repo):
@@ -733,12 +742,17 @@ def close(
     prober: Prober = probe_github,
     observer: Observer = observe_github,
     stamper: Stamper = retake_stamp,
-    git_env: GitEnv = None,
     sleep: Callable[[float], None] = time.sleep,
     say: Callable[[str], None] = print,
+    git_env: Mapping[str, str] | None = None,
 ) -> dict[str, Any]:
     """Record the green run of the pushed HEAD and retake what depends on it. Raises `Refusal`
-    with nothing written when a precondition fails. Returns what the record holds."""
+    with nothing written when a precondition fails. Returns what the record holds.
+
+    `git_env` is a test seam: when given, the close's own git writes run under
+    `controlled_git_environment(git_env)`. The real close passes none and keeps the
+    operator's ordinary git identity and configuration.
+    """
     import observe_ci_runs as ocr
 
     why_not = crs.history_available(repo)
