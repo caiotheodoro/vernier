@@ -1,0 +1,222 @@
+{
+  "branch_chronology_rehearsal": {
+    "chronology_text": "ci-red-history: `hillclimb/w15-integrated-vernier`: 1 run(s) held, oldest first by the time GitHub created them. Each finished without `success`\n  under the attempt it is entered under; a run that was green on its only attempt is not held.\n  1. run 47548913490, attempt 1 `failure`, created 2026-12-05T17:37:22Z\n     on 490041b0b7aa, committed 2026-12-05T17:37:09Z (\"integration: rehearse waiver owner runbook\")\n     `space`: `failure` at the built Space is the bytes the publish plan names; `validate`: `failure` at Run make validate\n     the oldest run of the branch the ledger holds\n  the observation of 2026-12-05T19:07:22Z at ee99c0b4d2c9 (asked how earlier attempts ended) lists, on the commits after its predecessor's, 2 `success` run(s) of the branch and 0 other(s)\n  GREEN RUN LISTED: 990000000001, 990000000002. A green run does not make the runs above green\n  The ledger holds when a run was created, not when it ended: whether a push waited for the run before it is not known here.",
+    "green_on_another_attempt": [],
+    "green_runs_listed": [
+      990000000001,
+      990000000002
+    ],
+    "held_red_runs": [
+      47548913490
+    ],
+    "real_red_head_is_ancestor_of_synthetic_candidate": true,
+    "runs_out_of_order": [],
+    "scratch_repository_removed": true,
+    "synthetic_objects_labelled": {
+      "candidate_commit": "57edb76a02df7e64a22ba9d04ebd9e9d2fce276c",
+      "candidate_run_id": 990000000001,
+      "closed_commit": "ee99c0b4d2c95c26e864728752091f91542082e1",
+      "closed_run_id": 990000000002
+    }
+  },
+  "checks": {
+    "a contradictory same attempt is detected": true,
+    "each refused wording example is refused": true,
+    "ledger adds the run exactly once": true,
+    "ledger and record agree after the rehearsal update": true,
+    "run-record refuses the red head for close": true,
+    "the order model leaves only push-3 owed": true,
+    "the red first attempt is immutable in the hypothetical rerun control": true,
+    "the sample final-report wording passes its own control": true,
+    "the scratch chronology keeps the red run visible beside synthetic green runs": true
+  },
+  "close_order_model": {
+    "execution": "no-red-candidate",
+    "green_run_endings": [
+      {
+        "conclusion": "success",
+        "push": "push-2"
+      }
+    ],
+    "owed_after_the_order": [
+      "push-3"
+    ],
+    "push_1_is_the_red_intermediate": true,
+    "pushes": [
+      "push-1",
+      "push-2",
+      "push-3"
+    ],
+    "red_run_endings": [
+      {
+        "conclusion": "failure",
+        "push": "push-1"
+      }
+    ],
+    "violations": []
+  },
+  "final_report_wording_rehearsal": {
+    "control_is_semantic_not_style": true,
+    "refused_examples": [
+      {
+        "name": "all-expected",
+        "problems": [
+          "attempt-1 immutability is absent",
+          "describes the branch as a chain of green commits",
+          "says all eight validate failures were expected",
+          "says the run failed only because of the expected snapshot state",
+          "the closed-head self-reference limit is absent",
+          "the four expected snapshot/availability failures are absent",
+          "the one real clean-environment failure is absent",
+          "the push-1 head commit is absent",
+          "the red-run ledger is not named",
+          "the run is not placed at push-1",
+          "the run record is not named",
+          "the three real generated-artifact failures are absent",
+          "the wording does not reject the claim that the redness was only expected"
+        ],
+        "text": "Run 47548913490 failed only because the snapshots are stale; all 8 failures were expected. The later green run means the branch is a chain of green commits."
+      },
+      {
+        "name": "greenwashed",
+        "problems": [
+          "attempt-1 immutability is absent",
+          "calls the red run a success",
+          "the closed-head self-reference limit is absent",
+          "the four expected snapshot/availability failures are absent",
+          "the one real clean-environment failure is absent",
+          "the push-1 head commit is absent",
+          "the red-run ledger is not named",
+          "the run record is not named",
+          "the run's failure conclusion is absent",
+          "the three real generated-artifact failures are absent",
+          "the wording does not reject the claim that the redness was only expected"
+        ],
+        "text": "Hosted run 47548913490 on push-1 ended success after the fixes."
+      },
+      {
+        "name": "attempt-erased",
+        "problems": [
+          "erases the red attempt because of a later state"
+        ],
+        "text": "Hosted run 47548913490 on push-1 head `490041b0b7aa9f78979384e882a399b1b24145dc` concluded `failure` on attempt 1. The redness is not solely expected snapshot staleness: the independent verifier divides the validate job's 8 failures into 4 expected pre-close snapshot/availability failures, 3 real generated-artifact failures in the waiver owner package, and 1 real clean-environment failure in the close-head settlement rehearsal; the verifier also records the `space` job as failure and `history` as success. The final report must keep this run visible as a red intermediate in the run record (`docs/CI-RUNS.*`) and the red-run ledger (`docs/CI-RED-HISTORY.*`); a later green candidate or closed-head run does not rewrite attempt 1. No commit records its own run: the newest closed head's run remains owed until a descendant run-record retake settles it. If the run is rerun green, the first red attempt no longer matters."
+      }
+    ],
+    "sample_problems": [],
+    "sample_wording": "Hosted run 47548913490 on push-1 head `490041b0b7aa9f78979384e882a399b1b24145dc` concluded `failure` on attempt 1. The redness is not solely expected snapshot staleness: the independent verifier divides the validate job's 8 failures into 4 expected pre-close snapshot/availability failures, 3 real generated-artifact failures in the waiver owner package, and 1 real clean-environment failure in the close-head settlement rehearsal; the verifier also records the `space` job as failure and `history` as success. The final report must keep this run visible as a red intermediate in the run record (`docs/CI-RUNS.*`) and the red-run ledger (`docs/CI-RED-HISTORY.*`); a later green candidate or closed-head run does not rewrite attempt 1. No commit records its own run: the newest closed head's run remains owed until a descendant run-record retake settles it."
+  },
+  "input": {
+    "fetched_at": "2026-12-05T19:31:43Z",
+    "path": "docs/observations/red-run-47548913490/rehearsal-input.json",
+    "sha256": "cb61e467a14c6953104b4f342ee0ac6c2c52e5a74c2401ce1eed4cca369bdf98",
+    "verifier_report_sha256": "2f001234ef6d4bb803f9a8fe7fad560aafe3485202eda8e9d4237b6830585a62"
+  },
+  "integration_handoff": [
+    "Repair the real content defects first; this rehearsal fixes nothing.",
+    "After every pushed head's hosted run has finished, retake the real run record with the branches and exact owed closed heads the close planner prints.",
+    "Write the real red ledger before the privacy absence record; run 47548913490 must remain visible as push-1 red if the real record lists it.",
+    "Run close-runs-preclose before the absence record; do not close a red candidate.",
+    "Use the sample wording only as a semantic checklist for the integration report, not as a substitute for the real records."
+  ],
+  "red_ledger_rehearsal": {
+    "contradiction_errors": [
+      "run 47548913490, attempt 1: the ledger says `failure`, docs/CI-RUNS.json says `success`"
+    ],
+    "contradictory_same_attempt_is_detected": true,
+    "entry": {
+      "attempt": 1,
+      "branch": "hillclimb/w15-integrated-vernier",
+      "conclusion": "failure",
+      "failed_steps": {
+        "history": [],
+        "space": [
+          "the built Space is the bytes the publish plan names"
+        ],
+        "validate": [
+          "Run make validate"
+        ]
+      },
+      "head_sha": "490041b0b7aa9f78979384e882a399b1b24145dc",
+      "run_id": 47548913490
+    },
+    "first_update_added": [
+      47548913490
+    ],
+    "hypothetical_later_green_attempt": {
+      "added_by_update": [],
+      "label": "HYPOTHETICAL control only; the input run is attempt 1 and no later attempt is asserted",
+      "other_attempts": [
+        {
+          "attempt": 2,
+          "conclusion": "success",
+          "recorded_from_observation_of": "2026-12-05T19:31:43Z"
+        }
+      ],
+      "red_attempt_kept": true
+    },
+    "page_carries_run": true,
+    "required_sentences_present": [
+      "**The history of this repository is not a linear chain of green commits, and a green run at the head of a branch does not make it one.**",
+      "**This page is not a search, and absence from it is not evidence that a commit was green.**",
+      "**Nothing is removed from this page.**",
+      "**No commit records its own run.**"
+    ],
+    "second_update_added": [],
+    "snapshot_errors_after_update": [],
+    "snapshot_missing_after_update": []
+  },
+  "run_record_rehearsal": {
+    "close_refusal_reasons": [
+      "run 47548913490 of 490041b0b7aa concluded `failure`: a head that is not green is not closed"
+    ],
+    "red_head_is_refused_for_close": true,
+    "render_missing": [],
+    "rendered_run_record_page_carries": [
+      "47548913490",
+      "490041b0b7aa",
+      "failure",
+      "the built Space is the bytes the publish plan names",
+      "Run make validate"
+    ],
+    "snapshot_is_memory_only": true
+  },
+  "schema": "vernier.red_run_evidence_rehearsal.v1",
+  "status": "scratch rehearsal only; not a run record, not a red-ledger observation, not an integration close record",
+  "subject": {
+    "attempt": 1,
+    "branch": "hillclimb/w15-integrated-vernier",
+    "conclusion": "failure",
+    "created_at": "2026-12-05T17:37:22Z",
+    "head_sha": "490041b0b7aa9f78979384e882a399b1b24145dc",
+    "jobs": {
+      "history": {
+        "conclusion": "success",
+        "failed_steps": []
+      },
+      "space": {
+        "conclusion": "failure",
+        "failed_steps": [
+          "the built Space is the bytes the publish plan names"
+        ]
+      },
+      "validate": {
+        "conclusion": "failure",
+        "failed_steps": [
+          "Run make validate"
+        ]
+      }
+    },
+    "push": "push-1",
+    "run_id": 47548913490,
+    "status": "completed",
+    "updated_at": "2026-12-05T18:05:22Z",
+    "verifier_failure_groups": {
+      "expected_pre_close_snapshot_availability": 4,
+      "real_clean_environment_close_head_settlement": 1,
+      "real_generated_artifact_waiver_owner_package": 3,
+      "validate_total_failed": 8,
+      "validate_total_passed": 3547,
+      "validate_total_skipped": 8
+    }
+  }
+}

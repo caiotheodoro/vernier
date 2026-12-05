@@ -704,6 +704,13 @@ close-runs-settlement-plan:  ## Offline, writes nothing: derive every closed hea
 close-head-settlement-rehearsal:  ## Offline, seconds, writes nothing here: rehearse two successive closes in scratch repositories with scripted GitHub answers; an owed closed head is asked for by exact SHA, a missing or unfinished answer is refused, a finished answer settles only from a descendant commit, and the newest closed head remains OWED.
 	python3 scripts/close_head_settlement_rehearsal.py
 
+.PHONY: red-run-evidence-rehearsal check-red-run-evidence-rehearsal
+red-run-evidence-rehearsal:  ## Offline, seconds: rewrite docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.{json,md} from the committed API/verifier excerpt. Scratch only; never writes docs/CI-RUNS.* or docs/CI-RED-HISTORY.*.
+	python3 scripts/red_run_evidence_rehearsal.py --write
+
+check-red-run-evidence-rehearsal:  ## Offline, seconds: the red-run evidence rehearsal packet is a fresh deterministic scratch rehearsal. Also held by tests/test_red_run_evidence_rehearsal.py inside make test.
+	python3 scripts/red_run_evidence_rehearsal.py --check
+
 close-runs-page:  ## Offline: rewrite docs/CLOSE-RUNS.md from the tables.
 	python3 scripts/close_runs.py render --write
 
