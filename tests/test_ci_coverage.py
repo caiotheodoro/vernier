@@ -150,10 +150,10 @@ def test_removing_a_required_command_is_named(command: str) -> None:
 @pytest.mark.parametrize(
     ("old", "new", "expected"),
     [
-        ("      - run: make validate\n", "      - run: make validate || true\n", "swallows a failure"),
-        ("      - run: make validate\n", "      - run: make validate\n        continue-on-error: true\n", "continue-on-error"),
-        ("      - run: make validate\n", "      - run: make validate\n        if: github.ref == 'refs/heads/main'\n", "is conditional"),
-        ("      - run: make validate\n", "      - run: make test\n", "no longer runs `make validate`"),
+        ("        run: python scripts/validation_log.py run --output validation-log/validate.log -- make validate\n", "        run: python scripts/validation_log.py run --output validation-log/validate.log -- make validate || true\n", "swallows a failure"),
+        ("        run: python scripts/validation_log.py run --output validation-log/validate.log -- make validate\n", "        run: python scripts/validation_log.py run --output validation-log/validate.log -- make validate\n        continue-on-error: true\n", "continue-on-error"),
+        ("        run: python scripts/validation_log.py run --output validation-log/validate.log -- make validate\n", "        run: python scripts/validation_log.py run --output validation-log/validate.log -- make validate\n        if: github.ref == 'refs/heads/main'\n", "is conditional"),
+        ("        run: python scripts/validation_log.py run --output validation-log/validate.log -- make validate\n", "        run: python scripts/validation_log.py run --output validation-log/validate.log -- make test\n", "no longer runs `make validate`"),
         ("        run: python scripts/secret_scan.py --history\n", "        run: python scripts/secret_scan.py\n", "no longer runs `python scripts/secret_scan.py --history`"),
         ("        run: python scripts/privacy_gate.py --require-history\n", "        run: python scripts/privacy_gate.py\n", "no longer runs `python scripts/privacy_gate.py --require-history`"),
         ("--slow --require-claimed-python ", "--slow ", "no longer runs `python scripts/check_deterministic_artifacts.py --slow --require-claimed-python`"),
@@ -170,7 +170,7 @@ def test_a_gate_that_can_no_longer_fail_the_run_is_named(old: str, new: str, exp
 
 
 def test_a_gate_moved_after_the_one_it_must_precede_is_named() -> None:
-    step = "      - run: make validate\n"
+    step = "      - name: make validate (self-attributing validation log)\n        run: python scripts/validation_log.py run --output validation-log/validate.log -- make validate\n"
     moved = _mutate(step, "").replace("      - name: provenance record\n", step + "      - name: provenance record\n", 1)
     assert "before a gate it must follow" in _findings(moved)
 

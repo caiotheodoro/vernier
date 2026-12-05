@@ -99,7 +99,10 @@ jobs:
       - name: ppi surface stage record (an observation, never a verdict)
         run: python scripts/ppi_surface_independence_audit.py --observe ci-provenance/ppi-surface-stages.json --observe-small
 
-      - run: make validate
+      # D232: the same validation output is streamed to GitHub and written as a
+      # validation-log-v2 artifact. The wrapper exits with make's status; it does not swallow it.
+      - name: make validate (self-attributing validation log)
+        run: python scripts/validation_log.py run --output validation-log/validate.log -- make validate
 
       # `--slow` adds the check that needs the network: the DINOv2 features are re-extracted on
       # this runner and compared with the committed ones (bit-identical inputs, identical
@@ -120,6 +123,15 @@ jobs:
           name: ci-provenance-${{ github.sha }}
           # The drift directory and the re-extraction report exist only if that step wrote them.
           path: ci-provenance/
+          if-no-files-found: error
+      # Separate from ci-provenance: the observation gate's committed report directories keep
+      # their pre-D232 shape, while the hosted validation log is still durable evidence.
+      - name: validation log artifact
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: validation-log-${{ github.sha }}
+          path: validation-log/validate.log
           if-no-files-found: error
 
   # The Space is ~2,000 lines of TypeScript that no gate touched until D073's rebuild.

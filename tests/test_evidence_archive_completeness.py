@@ -24,6 +24,7 @@ _REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_REPO / "scripts"))
 
 import evidence_archive as ea  # noqa: E402
+import validation_log as vlog  # noqa: E402
 
 RUN = 46000000007
 LOG = b"collected 3 items\nFAILED tests/test_x.py::test_y - assert 1 == 2\n=== 1 failed, 2 passed in 0.10s ===\nmake: *** [Makefile:1: test] Error 1\n"
@@ -80,7 +81,12 @@ def whole(tmp_path: Path) -> tuple[Path, dict[str, str]]:
     hosted.write_bytes(LOG)
     names["hosted"] = ea.add_cited(root, hosted, cited_by=names["integration"], cited_as=None, now=NOW)
     local = tmp_path / "validate-final.log"
-    local.write_text("rc 2\n")
+    local.write_text(
+        f"{vlog.FORMAT} start=2026-01-01T00:00:00Z head={'0' * 40} python=Python 3.11.18 "
+        "python_executable=/usr/bin/python3 cwd=/tmp/repo worktree=clean command=make validate\n"
+        "rc 2\n"
+        f"{vlog.FORMAT} rc=2 end=2026-01-01T00:00:01Z\n"
+    )
     names["local"] = ea.add_cited(root, local, cited_by=names["integration"], cited_as=None, now=NOW)
     _commit_all(root, "archive")
     return root, names

@@ -96,9 +96,11 @@ data/e2_smoke_n20.json
 data/e5_smoke_n5.json
 data/rung1_smoke*.json
 
-# --- results are committed; scratch is not ---
+# --- results are committed; scratch and per-run CI evidence staging are not ---
 scratch/
 .tmp/
+ci-provenance/
+validation-log/
 
 # --- python ---
 __pycache__/
