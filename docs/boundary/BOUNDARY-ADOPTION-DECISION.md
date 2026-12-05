@@ -7,7 +7,7 @@ The rule's number: D186 says `a rule 24`; D188 took that number for the dated re
 
 Each option below is a gate built by program: the candidates' committed source appended to the gate's, with the
 declarations or pins the option needs. `patch --option X` prints the diff. One run of the gate with all six
-candidates appended decided 1725 mutants (the fuzzer's corpus, the third lists, the attack lists);
+candidates appended decided 1773 mutants (the fuzzer's corpus, the third lists, the attack lists);
 a finding carries its candidate's name, so every option's column is read from that run.
 
 ## The options, side by side
@@ -46,7 +46,7 @@ On the third lists (unseen by the candidates when written; their author wrote th
 
 ## Option A: D186's first question: the two read candidates with no standing finding
 
-- Fuzz report after adoption: 1410 of 1534 mutants refused, 60 survivors left to no gate (8 closed: 1 of `read-heldout`, 7 of `read-heldout-2`); 0 of the survivors `make check-reproduction` holds are refused as well.
+- Fuzz report after adoption: 1458 of 1582 mutants refused, 60 survivors left to no gate (8 closed: 1 of `read-heldout`, 7 of `read-heldout-2`); 0 of the survivors `make check-reproduction` holds are refused as well.
 - In-sample from the adopting entry, so a fourth list is owed before any further count: `read-heldout`, `read-heldout-2`, `read-heldout-3`.
 - Third-list lines that are not leaks and are refused:
   - scripts/export_hf_model.py: registered sections in a loop over literal keys
@@ -67,7 +67,7 @@ On the third lists (unseen by the candidates when written; their author wrote th
 
 ## Option B: D186's second question: the getattr normal form and the child-process rule, with a declaration for each standing call
 
-- Fuzz report after adoption: 1404 of 1534 mutants refused, 66 survivors left to no gate (2 closed: 2 of `read-heldout-2`); 0 of the survivors `make check-reproduction` holds are refused as well.
+- Fuzz report after adoption: 1452 of 1582 mutants refused, 66 survivors left to no gate (2 closed: 2 of `read-heldout-2`); 0 of the survivors `make check-reproduction` holds are refused as well.
 - In-sample from the adopting entry, so a fourth list is owed before any further count: `read-heldout-2`, `read-heldout-3`.
 - Third-list lines that are not leaks and are refused:
   - scripts/export_hf_model.py: getattr of a record field named by a variable
@@ -94,7 +94,7 @@ On the third lists (unseen by the candidates when written; their author wrote th
 
 ## Option A+B: both read questions answered yes
 
-- Fuzz report after adoption: 1412 of 1534 mutants refused, 58 survivors left to no gate (10 closed: 1 of `read-heldout`, 9 of `read-heldout-2`); 0 of the survivors `make check-reproduction` holds are refused as well.
+- Fuzz report after adoption: 1460 of 1582 mutants refused, 58 survivors left to no gate (10 closed: 1 of `read-heldout`, 9 of `read-heldout-2`); 0 of the survivors `make check-reproduction` holds are refused as well.
 - In-sample from the adopting entry, so a fourth list is owed before any further count: `read-heldout`, `read-heldout-2`, `read-heldout-3`.
 - Third-list lines that are not leaks and are refused:
   - scripts/export_hf_model.py: registered sections in a loop over literal keys
@@ -114,7 +114,7 @@ On the third lists (unseen by the candidates when written; their author wrote th
 
 ## Option C1: D186's third question, second option: every un-negated clause that names a failed hypothesis pinned by digest
 
-- Fuzz report after adoption: 1480 of 1534 mutants refused, 13 survivors left to no gate (55 closed: 30 of `prose-heldout`, 25 of `prose-heldout-2`); 23 of the survivors `make check-reproduction` holds are refused as well.
+- Fuzz report after adoption: 1528 of 1582 mutants refused, 13 survivors left to no gate (55 closed: 30 of `prose-heldout`, 25 of `prose-heldout-2`); 23 of the survivors `make check-reproduction` holds are refused as well.
 - In-sample from the adopting entry, so a fourth list is owed before any further count: `prose-heldout`, `prose-heldout-2`, `prose-heldout-3`.
 - Controls of the fuzzer it refuses (10); the fuzzer fails a run with a refused control, so each needs rewording or the control retired:
   - paper/vernier.tex: says `H5 hardly holds.`
@@ -162,7 +162,7 @@ On the third lists (unseen by the candidates when written; their author wrote th
 
 ## Option C2: the same with the narrower candidate, where the name opens or closes the clause
 
-- Fuzz report after adoption: 1449 of 1534 mutants refused, 21 survivors left to no gate (47 closed: 25 of `prose-heldout`, 22 of `prose-heldout-2`); 0 of the survivors `make check-reproduction` holds are refused as well.
+- Fuzz report after adoption: 1497 of 1582 mutants refused, 21 survivors left to no gate (47 closed: 25 of `prose-heldout`, 22 of `prose-heldout-2`); 0 of the survivors `make check-reproduction` holds are refused as well.
 - In-sample from the adopting entry, so a fourth list is owed before any further count: `prose-heldout`, `prose-heldout-2`, `prose-heldout-3`.
 - Controls of the fuzzer it refuses (8); the fuzzer fails a run with a refused control, so each needs rewording or the control retired:
   - paper/vernier.tex: says `H5 hardly holds.`
@@ -216,7 +216,7 @@ On the third lists (unseen by the candidates when written; their author wrote th
 
 ## Option A+B+C1: everything that can be adopted with no file in the tree reworded
 
-- Fuzz report after adoption: 1490 of 1534 mutants refused, 3 survivors left to no gate (65 closed: 30 of `prose-heldout`, 25 of `prose-heldout-2`, 1 of `read-heldout`, 9 of `read-heldout-2`); 23 of the survivors `make check-reproduction` holds are refused as well.
+- Fuzz report after adoption: 1538 of 1582 mutants refused, 3 survivors left to no gate (65 closed: 30 of `prose-heldout`, 25 of `prose-heldout-2`, 1 of `read-heldout`, 9 of `read-heldout-2`); 23 of the survivors `make check-reproduction` holds are refused as well.
 - In-sample from the adopting entry, so a fourth list is owed before any further count: `prose-heldout`, `prose-heldout-2`, `prose-heldout-3`, `read-heldout`, `read-heldout-2`, `read-heldout-3`.
 - Controls of the fuzzer it refuses (10); the fuzzer fails a run with a refused control, so each needs rewording or the control retired:
   - paper/vernier.tex: says `H5 hardly holds.`
