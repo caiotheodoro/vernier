@@ -1,4 +1,4 @@
-"""D211: the scratch walk of phases 4 to 17 with synthetic records. Bookkeeping, not a close."""
+"""D211: the scratch walk from the post-delete rehearsal through the close with synthetic records. Bookkeeping, not a close."""
 
 from __future__ import annotations
 
@@ -28,9 +28,9 @@ def test_the_walk_that_holds_makes_the_orders_three_pushes_and_ends_on_the_remot
 
 
 def test_a_refusal_at_phase_4_or_at_the_close_leaves_no_commit_and_no_push() -> None:
-    early = ccr.walk(ccr.SCENARIOS["phase 4 refuses: the fourth file fails only after the removal"])
+    early = ccr.walk(ccr.SCENARIOS["post-delete refuses: the fourth file fails only after the removal"])
     assert early["stopped"] and "post-delete-rehearsal" in early["stopped"] and early["phases"] == [] and early["pushes"] == 0 and early["nothing_left_behind"]
-    red = ccr.walk(ccr.SCENARIOS["phase 14 refuses: the candidate's hosted run is red"])
+    red = ccr.walk(ccr.SCENARIOS["close refuses: the candidate's hosted run is red"])
     assert red["stopped"] and "ci-record-close" in red["stopped"] and red["nothing_left_behind"]
     assert red["pushes"] == 2 and red["phases"][-1]["phase"] == "push-2"  # the candidate was pushed; the closed head never is
 

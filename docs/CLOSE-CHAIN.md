@@ -39,19 +39,20 @@ places where a step silently undoes an earlier one:
 | 4 | `removal-patch` | `python3 scripts/history_waiver_cleanup.py patch --write` | `removal-patch` | - |  |
 | 5 | `post-delete-rehearsal` | `make waiver-followup-rehearse` | `post-delete-rehearsal` | `space-stats`, `removal-patch` | slow, offline; `make -k validate` on the tree the removal leaves. `make waiver-rehearsal-preflight` first |
 | 6 | `runbook-rehearsal` | `make waiver-runbook-rehearse` | `runbook-rehearsal` | `removal-patch`, `post-delete-rehearsal` | slow, offline |
-| 7 | `push-1` | `git push` | - | - | the head the snapshots are taken on; its hosted run is red (the snapshots are stale on it) and is ledgered below |
-| 8 | `snapshots` | `make space && make hf-plan && make availability` | `hf-plan`, `availability` | `space-stats` | HEAD pushed, no commit since; network, read-only; both on the one pushed head, one commit of the four files |
-| 9 | `hf-plan-continuity` | `make hf-plan-continuity` | `hf-plan-continuity` | `hf-plan` | offline; after the commit that holds the plan |
-| 10 | `ci-runs-record` | `make close-runs-settlement-plan && make ci-runs-all BRANCH=<this branch> HEAD_SHA=<every owed closed head it prints> && make ci-runs-status` | - | - | network, read-only; after the run of every pushed head has finished, so no run it lists can still end red. The retake carries forward every branch the committed record names and never fewer runs per branch than it had (D229): ALSO names only a branch the record does not, HEAD_SHA reads exact owed closed commits (D224), and a run committed evidence is filed under — a held run among them — refuses the write rather than drop |
-| 11 | `ci-red-ledger` | `make ci-red-history` | `ci-red-ledger` | - | offline; `make check-ci-red-history STRICT=1` passes after it |
-| 12 | `close-runs-settled` | `make close-runs-preclose` | - | `ci-red-ledger` | offline, writes nothing; refuses while a closed head's run is in no committed record, a listed run of a head pushed since the last close is unfinished, or a red one is not in the ledger (`docs/CLOSE-RUNS.md`) |
-| 13 | `privacy-absence` | `make privacy-record-absence` | `privacy-absence` | `space-stats`, `removal-patch`, `post-delete-rehearsal`, `runbook-rehearsal`, `paper-read-accounts`, `hf-plan`, `availability`, `hf-plan-continuity`, `ci-red-ledger` | committed alone; `make check-privacy-receipt FRESH=1` passes here and only here |
-| 14 | `paper-stamp` | `make paper-tables` | `paper-stamp` | - | committed alone |
-| 15 | `push-2` | `git push` | - | `space-stats`, `removal-patch`, `post-delete-rehearsal`, `runbook-rehearsal`, `paper-read-accounts`, `hf-plan`, `availability`, `privacy-absence` | the head whose hosted run must end green in every job |
-| 16 | `ci-record-close` | `make ci-record-close BRANCH=<this branch> WAIT=<minutes>` | `ci-run-record` | - | HEAD pushed, no commit since; refuses unless the pushed head's run is green; first of its two commits |
-| 17 | `ci-record-close-stamp` | (the same command, its second commit) | `paper-stamp` | - |  |
-| 18 | `push-3` | `git push` | - | every record | the closed head |
-| 19 | `closed` | `make check-ci-record-close && make check-privacy-receipt CLOSE=1 && make check-ci-red-history STRICT=1 && make check-paper-stamp && make waiver-chain-status && make check-paper-read-accounts CLOSE=1 && make close-runs-witness` | - | every record | offline, writes nothing; all seven exit 0 on the closed head (the last prints its run as owed: no commit records its own run) |
+| 7 | `waiver-owner-package` | `make waiver-owner-d149-d211` | `waiver-owner-package` | `post-delete-rehearsal`, `runbook-rehearsal` | offline; after the rehearsal records it reads, before any head is pushed as validated content |
+| 8 | `push-1` | `git push` | - | `space-stats`, `removal-patch`, `post-delete-rehearsal`, `runbook-rehearsal`, `waiver-owner-package`, `paper-read-accounts` | the head the snapshots are taken on; its hosted run is red (the snapshots are stale on it) and is ledgered below |
+| 9 | `snapshots` | `make space && make hf-plan && make availability` | `hf-plan`, `availability` | `space-stats` | HEAD pushed, no commit since; network, read-only; both on the one pushed head, one commit of the four files |
+| 10 | `hf-plan-continuity` | `make hf-plan-continuity` | `hf-plan-continuity` | `hf-plan` | offline; after the commit that holds the plan |
+| 11 | `ci-runs-record` | `make close-runs-settlement-plan && make ci-runs-all BRANCH=<this branch> HEAD_SHA=<every owed closed head it prints> && make ci-runs-status` | - | - | network, read-only; after the run of every pushed head has finished, so no run it lists can still end red. The retake carries forward every branch the committed record names and never fewer runs per branch than it had (D229): ALSO names only a branch the record does not, HEAD_SHA reads exact owed closed commits (D224), and a run committed evidence is filed under — a held run among them — refuses the write rather than drop |
+| 12 | `ci-red-ledger` | `make ci-red-history` | `ci-red-ledger` | - | offline; `make check-ci-red-history STRICT=1` passes after it |
+| 13 | `close-runs-settled` | `make close-runs-preclose` | - | `ci-red-ledger` | offline, writes nothing; refuses while a closed head's run is in no committed record, a listed run of a head pushed since the last close is unfinished, or a red one is not in the ledger (`docs/CLOSE-RUNS.md`) |
+| 14 | `privacy-absence` | `make privacy-record-absence` | `privacy-absence` | `space-stats`, `removal-patch`, `post-delete-rehearsal`, `runbook-rehearsal`, `waiver-owner-package`, `paper-read-accounts`, `hf-plan`, `availability`, `hf-plan-continuity`, `ci-red-ledger` | committed alone; `make check-privacy-receipt FRESH=1` passes here and only here |
+| 15 | `paper-stamp` | `make paper-tables` | `paper-stamp` | - | committed alone |
+| 16 | `push-2` | `git push` | - | `space-stats`, `removal-patch`, `post-delete-rehearsal`, `runbook-rehearsal`, `waiver-owner-package`, `paper-read-accounts`, `hf-plan`, `availability`, `privacy-absence` | the head whose hosted run must end green in every job |
+| 17 | `ci-record-close` | `make ci-record-close BRANCH=<this branch> WAIT=<minutes>` | `ci-run-record` | - | HEAD pushed, no commit since; refuses unless the pushed head's run is green; first of its two commits |
+| 18 | `ci-record-close-stamp` | (the same command, its second commit) | `paper-stamp` | - |  |
+| 19 | `push-3` | `git push` | - | every record | the closed head |
+| 20 | `closed` | `make check-ci-record-close && make check-privacy-receipt CLOSE=1 && make check-ci-red-history STRICT=1 && make check-paper-stamp && make waiver-chain-status && make check-paper-read-accounts CLOSE=1 && make close-runs-witness` | - | every record | offline, writes nothing; all seven exit 0 on the closed head (the last prints its run as owed: no commit records its own run) |
 
 Three pushes: the head the snapshots are taken on (red on GitHub by construction: the snapshots are stale on it), the candidate, and the closed head. A hosted run of the candidate that ends red sends the order back to `content` for the fix, and to `ci-runs-record` and `ci-red-ledger` for that run, before a new absence record: the ledger cannot be touched after it.
 
@@ -63,6 +64,7 @@ Three pushes: the head the snapshots are taken on (red on GitHub by construction
 | `removal-patch` | `docs/patches/history-waiver-removal.patch` | `scripts/secret_scan.py`, `docs/PRIVACY-CI.md`, `docs/HANDOFF.md` | `docs/HANDOFF.md#ci-runs-status-block` | `make waiver-chain-status` | a unified diff with line numbers of the three files the removal edits |
 | `post-delete-rehearsal` | `docs/HISTORY-WAIVER-FOLLOWUP.json`, `docs/HISTORY-WAIVER-FOLLOWUP.md` | `docs/DECISIONS.md`, `docs/patches/history-waiver-removal.patch`, `scripts/secret_scan.py`, `docs/PRIVACY-CI.md`, `docs/HANDOFF.md` | `docs/HANDOFF.md#ci-runs-status-block` | `make waiver-followup-check` | names the entry number the removal would take (D156) and the patch's digest |
 | `runbook-rehearsal` | `docs/HISTORY-WAIVER-OWNER-CHECK.json`, `docs/HISTORY-WAIVER-OWNER-CHECK.md` | `docs/patches/history-waiver-removal.patch`, `scripts/secret_scan.py`, `docs/PRIVACY-CI.md`, `docs/HANDOFF.md`, `docs/HISTORY-WAIVER-FOLLOWUP.json`, `docs/HISTORY-WAIVER-FOLLOWUP.md`, `docs/HISTORY-WAIVER-CLEANUP.json` | `docs/HANDOFF.md#ci-runs-status-block` | `make waiver-owner-check` | the runbook's lines as printed, the patch's digest, a post-delete rehearsal of this checkout |
+| `waiver-owner-package` | `docs/WAIVER-OWNER-D149-D211.json`, `docs/WAIVER-OWNER-D149-D211.md` | `docs/HISTORY-WAIVER-FOLLOWUP.json`, `docs/observations/waiver-rehearsal/**`, `scripts/history_waiver_followup.py`, `scripts/waiver_equality_rule_analysis.py`, `scripts/waiver_rule_decision.py`, `scripts/waiver_owner_decision_package.py`, `tests/test_waiver_rule_baseline.py`, `tests/test_history_waiver_followup.py`, `tests/test_history_waiver_owner.py`, `tests/test_waiver_rule_decision.py`, `tests/test_waiver_equality_rule_analysis.py` | - | `make check-waiver-owner-d149-d211` | the owner package reads the committed rehearsal and the waiver evidence; a retaken rehearsal leaves it stale even when every older close record stands |
 | `paper-read-accounts` | `docs/PAPER-READ-COVERAGE.json`, `docs/PAPER-READ-COVERAGE.md`, `docs/PAPER-READ-DEBT.json`, `docs/PAPER-READ-DEBT.md`, `docs/PAPER-RC-RECONCILE.json`, `docs/PAPER-RC-RECONCILE.md` | `paper/**`, `MEASUREMENT_CARD.json`, `CITATION.cff`, `.zenodo.json`, `docs/PAPER-RC.json`, `docs/PAPER-RC.md`, `docs/PAPER-READ-LEDGER.json`, `docs/PAPER-READ.md`, `docs/WRITEUP.md`, `docs/blog-vernier.md`, `space/README.md`, `docs/DECISIONS.md`, `docs/HANDOFF.md`, `docs/CLOSE-CHAIN.md`, `Makefile` | `paper/generated/provenance.tex#revision-line`, `docs/HANDOFF.md#ci-runs-status-block` | `make check-paper-read-accounts CLOSE=1` | say whether the candidate record is of the tree's paper and count a program's reads of each page by its text digest; a person's reads are a separate count, and it is none while the ledger holds no attestation (D183, D195, D202) |
 | `hf-plan` | `docs/HF-PUBLISH-PLAN.json`, `docs/HF-PUBLISH-PLAN.md` | `data/**`, `CONTRACTS.md`, `docs/PRE-REGISTRATION.md`, `docs/RUBRIC.md`, `MEASUREMENT_CARD.json`, `MEASUREMENT_CARD.POSTHOC.json`, `space/**`, `scripts/export_hf_dataset.py`, `scripts/export_hf_model.py`, `scripts/export_space_data.py`, `scripts/hf_publish.py` | - | `make check-hf-publish` | every staged dataset and model file, the tracked Space files and the Space build (D125, D145) |
 | `availability` | `docs/AVAILABILITY.json`, `docs/AVAILABILITY.md` | `data/**`, `MEASUREMENT_CARD.json`, `space/public/data/**`, `paper/**`, `CITATION.cff`, `.zenodo.json` | `paper/generated/provenance.tex#revision-line` | `make check-release-metadata` | the files it compared with the Hub, the card digest, the names under paper/ that differ from the tag (D125) |
@@ -87,8 +89,8 @@ Each is walked by `violations` and must be refused with the lines shown; `check`
 - **`runs-held-before-the-ledger`**: `make close-runs-preclose` run on the run record, before the ledger holds what the record lists.
   - `close-runs-settled` needs `ci-red-ledger`, which no earlier phase has taken
 - **`entry-after-the-rehearsal`**: a decision entry appended after the post-delete rehearsal (what D194's commit did to the tenth wave's record).
-  - `privacy-absence` needs `post-delete-rehearsal`, which `late-entry` made stale by writing docs/DECISIONS.md
-  - `snapshots` needs `space-stats`, which `late-entry` made stale by writing docs/DECISIONS.md
+  - `waiver-owner-package` needs `post-delete-rehearsal`, which `late-entry` made stale by writing docs/DECISIONS.md
+  - `push-1` needs `space-stats`, which `late-entry` made stale by writing docs/DECISIONS.md
 - **`test-added-after-the-snapshots`**: a test file added after the snapshots: the Space counts tests, and both snapshots hash the count.
   - `privacy-absence` needs `space-stats`, which `late-test` made stale by writing tests/test_added_late.py
 - **`space-stats-after-the-snapshots`**: `make space-stats` rerun after the snapshots.
@@ -117,13 +119,13 @@ Each is walked by `violations` and must be refused with the lines shown; `check`
   - `privacy-absence` needs `paper-read-accounts`, which `late-paper-edit` made stale by writing paper/vernier.tex
   - `privacy-absence` needs `availability`, which `late-paper-edit` made stale by writing paper/vernier.tex
 - **`candidate-rebuilt-after-the-page-accounts`**: `make paper-rc` rerun after the page accounts: the coverage and the reconciliation are of the previous record's pages (what the thirteenth integration's rebuild at 41e3b2f would have left without their retake).
-  - `privacy-absence` needs `paper-read-accounts`, which `late-rebuild` made stale by writing docs/PAPER-RC.json
+  - `push-1` needs `paper-read-accounts`, which `late-rebuild` made stale by writing docs/PAPER-RC.json
   - `post-delete-rehearsal` needs `removal-patch`, which `late-rebuild` made stale by writing docs/HANDOFF.md#paper-rc-status-block
 - **`ledger-read-entered-after-the-page-accounts`**: a read entered in the ledger after the page accounts: the counts of both kinds of reader are the earlier ledger's.
   - `privacy-absence` needs `paper-read-accounts`, which `late-ledger-read` made stale by writing docs/PAPER-READ-LEDGER.json
 - **`page-accounts-after-the-rehearsals`**: the page accounts rendered after the rehearsals: the handoff's statement about the candidate record is rewritten, and the removal patch carries the handoff's line numbers.
-  - `privacy-absence` needs `removal-patch`, which `paper-read-accounts` made stale by writing docs/HANDOFF.md#paper-rc-status-block
-  - `privacy-absence` needs `runbook-rehearsal`, which `paper-read-accounts` made stale by writing docs/HANDOFF.md#paper-rc-status-block
+  - `push-1` needs `removal-patch`, which `paper-read-accounts` made stale by writing docs/HANDOFF.md#paper-rc-status-block
+  - `waiver-owner-package` needs `runbook-rehearsal`, which `paper-read-accounts` made stale by writing docs/HANDOFF.md#paper-rc-status-block
 - **`page-accounts-after-the-absence-record`**: the page accounts rendered once the candidate is pushed, to make a stale record say so on the closed head.
   - `privacy-absence` needs `paper-read-accounts`, which no earlier phase has taken
   - `privacy-absence` does not stand at the end: `paper-read-accounts` wrote docs/HANDOFF.md#paper-rc-status-block after it
@@ -132,6 +134,10 @@ Each is walked by `violations` and must be refused with the lines shown; `check`
   - `paper-read-accounts` is never taken
 - **`close-without-the-second-stamp`**: the run record committed and the stamp not retaken (the sixth verifier's blocking finding 2).
   - `paper-stamp` does not stand at the end: `ci-record-close` wrote docs/CI-RUNS.json#retaken-by-the-close after it
+- **`owner-package-never-retaken-after-the-rehearsal`**: the post-delete rehearsal is retaken and the waiver owner package is not: the fifteenth close's stale generated artifact, repeated.
+  - `push-1` needs `waiver-owner-package`, which no earlier phase has taken
+  - `privacy-absence` needs `waiver-owner-package`, which no earlier phase has taken
+  - `waiver-owner-package` is never taken
 
 ## Commands
 

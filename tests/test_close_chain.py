@@ -28,6 +28,7 @@ import hf_plan_continuity as hpc  # noqa: E402
 import privacy_receipt as pr  # noqa: E402
 import secret_scan  # noqa: E402
 import snapshot_freshness as sf  # noqa: E402
+import waiver_owner_decision_package as wodp  # noqa: E402
 import waiver_rehearsal_chain as wrc  # noqa: E402
 
 # --- the walk -------------------------------------------------------------------------------------
@@ -67,7 +68,9 @@ def test_every_single_displacement_of_a_writing_phase_is_refused_or_is_a_known_f
                 free.add((phase.key, after))
     # The first stamp is free everywhere in the walk, because the close retakes the stamp: it is
     # in the order for the pushed candidate's footer, not for the closed head. Apart from it, the
-    # free moves are offline records with no reader among the phases they pass.
+    # free moves are offline records with no reader among the phases they pass. The rehearsals and
+    # the waiver owner package are not free across push-1: the pushed head is expected to validate
+    # with them current, and only the dated snapshots are allowed to be stale on it.
     assert {move for move in free if move[0] != "paper-stamp"} == {
         ("space-stats", "removal-patch"),
         # the page accounts and the Space's counts read nothing of each other, and the removal patch may
@@ -76,17 +79,12 @@ def test_every_single_displacement_of_a_writing_phase_is_refused_or_is_a_known_f
         ("space-stats", "content"),
         ("paper-read-accounts", "space-stats"),
         ("removal-patch", "paper-read-accounts"),
-        ("runbook-rehearsal", "snapshots"),
-        ("runbook-rehearsal", "hf-plan-continuity"),
-        ("runbook-rehearsal", "ci-runs-record"),
-        ("runbook-rehearsal", "ci-red-ledger"),
         ("hf-plan-continuity", "ci-runs-record"),
         ("hf-plan-continuity", "ci-red-ledger"),
         ("privacy-absence", "paper-stamp"),
         # `close-runs-settled` writes nothing and retakes no record, so this walk lets an offline
         # record pass it, and lets the absence record come before it. The second is not free:
         # `close_runs.walk` refuses it (tests/test_close_runs.py), since it has the runs this walk lacks.
-        ("runbook-rehearsal", "close-runs-settled"),
         ("hf-plan-continuity", "close-runs-settled"),
         ("privacy-absence", "ci-red-ledger"),
     }, sorted(free)
@@ -105,7 +103,7 @@ def test_impact_follows_a_retake_to_what_it_writes() -> None:
     entry = cc.impact(["docs/DECISIONS.md"])
     # the page accounts read the decision log (a read in the ledger names its entry), and their phase
     # rewrites the handoff's statement about the candidate record, so the removal patch follows
-    assert entry["redo"][:6] == ["paper-read-accounts", "space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "snapshots"]
+    assert entry["redo"][:7] == ["paper-read-accounts", "space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package", "snapshots"]
     assert {"hf-plan", "availability"} <= set(entry["stale"]) and "hf-plan" not in entry["stale_directly"]
     assert entry["pushes_after"] == ["push-1", "push-2", "push-3"]
     ledger = cc.impact([cc.LEDGER[0]])
@@ -147,6 +145,22 @@ def test_the_phases_write_what_the_waiver_chain_declares_and_keep_its_order() ->
     for phase in cc.ORDER:
         for target in re.findall(r"make ([a-z0-9-]+)", phase.command):
             assert re.search(rf"^{re.escape(target)}:", makefile, re.M), (phase.key, target)
+
+
+def test_the_waiver_owner_package_record_reads_the_package_scripts_evidence_and_outputs() -> None:
+    record = cc.BY_RECORD["waiver-owner-package"]
+    assert record.files == (wodp.RECORD, wodp.RENDERING) == cc.WAIVER_OWNER_PACKAGE
+    for rel in wodp.EVIDENCE:
+        assert cc.hits(record, rel), rel
+    for rel in (
+        "scripts/history_waiver_followup.py",
+        "scripts/waiver_equality_rule_analysis.py",
+        "scripts/waiver_rule_decision.py",
+        "scripts/waiver_owner_decision_package.py",
+    ):
+        assert cc.hits(record, rel), rel
+    phase = next(p for p in cc.ORDER if p.key == "waiver-owner-package")
+    assert phase.command == "make waiver-owner-d149-d211" and phase.writes == cc.WAIVER_OWNER_PACKAGE
 
 
 def test_the_plan_reads_every_tracked_file_it_staged_and_every_space_build_input() -> None:

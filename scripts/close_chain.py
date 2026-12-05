@@ -64,6 +64,7 @@ DOC = "docs/CLOSE-CHAIN.md"
 STATS = "space/public/data/stats.json"
 FOLLOWUP = ("docs/HISTORY-WAIVER-FOLLOWUP.json", "docs/HISTORY-WAIVER-FOLLOWUP.md")
 OWNER = ("docs/HISTORY-WAIVER-OWNER-CHECK.json", "docs/HISTORY-WAIVER-OWNER-CHECK.md")
+WAIVER_OWNER_PACKAGE = ("docs/WAIVER-OWNER-D149-D211.json", "docs/WAIVER-OWNER-D149-D211.md")
 PATCH = "docs/patches/history-waiver-removal.patch"
 PLAN = ("docs/HF-PUBLISH-PLAN.json", "docs/HF-PUBLISH-PLAN.md")
 AVAILABILITY = ("docs/AVAILABILITY.json", "docs/AVAILABILITY.md")
@@ -137,6 +138,16 @@ RECORDS: tuple[Record, ...] = (
         gate="make waiver-owner-check", why="the runbook's lines as printed, the patch's digest, a post-delete rehearsal of this checkout",
     ),  # fmt: skip
     Record(
+        "waiver-owner-package", WAIVER_OWNER_PACKAGE,
+        (
+            FOLLOWUP[0], "docs/observations/waiver-rehearsal/**",
+            "scripts/history_waiver_followup.py", "scripts/waiver_equality_rule_analysis.py", "scripts/waiver_rule_decision.py", "scripts/waiver_owner_decision_package.py",
+            "tests/test_waiver_rule_baseline.py", "tests/test_history_waiver_followup.py", "tests/test_history_waiver_owner.py", "tests/test_waiver_rule_decision.py", "tests/test_waiver_equality_rule_analysis.py",
+        ),
+        gate="make check-waiver-owner-d149-d211",
+        why="the owner package reads the committed rehearsal and the waiver evidence; a retaken rehearsal leaves it stale even when every older close record stands",
+    ),  # fmt: skip
+    Record(
         "paper-read-accounts", PAPER_ACCOUNTS,
         ("paper/**", *PAPER_RECORDED_OUTSIDE, *PAPER_CANDIDATE, PAPER_LEDGER, "docs/PAPER-READ.md", *PAPER_DEFECT_DOCUMENTS, "docs/DECISIONS.md", HANDOFF, DOC, "Makefile"),
         tolerates=(STAMP_LINE, HANDOFF_BLOCK),
@@ -178,7 +189,9 @@ RECORDS: tuple[Record, ...] = (
     ),  # fmt: skip
 )
 BY_RECORD = {r.key: r for r in RECORDS}
-VALIDATE_HELD = ("space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "paper-read-accounts", "hf-plan", "availability")
+VALIDATE_HELD = ("space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package", "paper-read-accounts", "hf-plan", "availability")
+# The dated snapshots cannot be of HEAD before push-1; every other validate-held record can and must be.
+PRE_PUSH_VALIDATE_HELD = tuple(key for key in VALIDATE_HELD if key not in ("hf-plan", "availability"))
 ALL_RECORDS = tuple(r.key for r in RECORDS)
 
 CONTENT = Phase(
@@ -196,7 +209,11 @@ POST_DELETE = Phase(
     what="slow, offline; `make -k validate` on the tree the removal leaves. `make waiver-rehearsal-preflight` first",
 )  # fmt: skip
 RUNBOOK = Phase("runbook-rehearsal", "make waiver-runbook-rehearse", OWNER, retakes=("runbook-rehearsal",), requires=("removal-patch", "post-delete-rehearsal"), what="slow, offline")
-PUSH_SNAPSHOT_HEAD = Phase("push-1", "git push", push=True, what="the head the snapshots are taken on; its hosted run is red (the snapshots are stale on it) and is ledgered below")
+WAIVER_OWNER_PHASE = Phase(
+    "waiver-owner-package", "make waiver-owner-d149-d211", WAIVER_OWNER_PACKAGE, retakes=("waiver-owner-package",), requires=("post-delete-rehearsal", "runbook-rehearsal"),
+    what="offline; after the rehearsal records it reads, before any head is pushed as validated content",
+)  # fmt: skip
+PUSH_SNAPSHOT_HEAD = Phase("push-1", "git push", push=True, requires=PRE_PUSH_VALIDATE_HELD, what="the head the snapshots are taken on; its hosted run is red (the snapshots are stale on it) and is ledgered below")
 SNAPSHOTS = Phase(
     "snapshots", "make space && make hf-plan && make availability", (*PLAN, *AVAILABILITY), retakes=("hf-plan", "availability"), requires=("space-stats",), pushed=True,
     what="network, read-only; both on the one pushed head, one commit of the four files",
@@ -230,7 +247,7 @@ CLOSED = Phase(
 )  # fmt: skip
 
 ORDER: tuple[Phase, ...] = (
-    CONTENT, PAPER_ACCOUNTS_PHASE, SPACE_STATS, REMOVAL_PATCH, POST_DELETE, RUNBOOK, PUSH_SNAPSHOT_HEAD, SNAPSHOTS, CONTINUITY_PHASE,
+    CONTENT, PAPER_ACCOUNTS_PHASE, SPACE_STATS, REMOVAL_PATCH, POST_DELETE, RUNBOOK, WAIVER_OWNER_PHASE, PUSH_SNAPSHOT_HEAD, SNAPSHOTS, CONTINUITY_PHASE,
     RUN_RECORD_PHASE, LEDGER_PHASE, RUNS_SETTLED, ABSENCE_PHASE, STAMP_PHASE, PUSH_CANDIDATE, CLOSE_RECORD, CLOSE_STAMP, PUSH_CLOSED, CLOSED,
 )  # fmt: skip
 
@@ -423,6 +440,11 @@ CONTROLS: tuple[Control, ...] = (
         tuple(p for p in ORDER if p.key != "ci-record-close-stamp"),
         ("`paper-stamp` does not stand at the end: `ci-record-close` wrote docs/CI-RUNS.json",),
     ),  # fmt: skip
+    Control(
+        "owner-package-never-retaken-after-the-rehearsal", "the post-delete rehearsal is retaken and the waiver owner package is not: the fifteenth close's stale generated artifact, repeated",
+        tuple(p for p in ORDER if p.key != "waiver-owner-package"),
+        ("`push-1` needs `waiver-owner-package`, which no earlier phase has taken", "`privacy-absence` needs `waiver-owner-package`, which no earlier phase has taken", "`waiver-owner-package` is never taken"),
+    ),  # fmt: skip
 )
 
 
@@ -541,6 +563,7 @@ def standings(root: Path) -> dict[str, list[str]]:
         out["ci-red-ledger"].append(f"`make check-ci-red-history STRICT=1` exits {code}: {last}")
     for key, argv in (
         ("paper-read-accounts", ("scripts/paper_rc_reconcile.py", "--accounts", "--close")),
+        ("waiver-owner-package", ("scripts/waiver_owner_decision_package.py", "--check")),
         ("privacy-absence", ("scripts/privacy_receipt.py", "close-plan")),
         ("ci-run-record", ("scripts/ci_record_close.py", "--check")),
     ):
