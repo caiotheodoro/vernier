@@ -1,5 +1,5 @@
 {
- "at_commit": "1df4713ebbb66db4feeed74e25b58306199a6fb4",
+ "at_commit": "0d5d4a7cafd025abe1bbe8b1f2e50c5dc1364c0d",
  "decision": "NOT DECIDED",
  "dispositions": {
   "release": {
@@ -97,8 +97,8 @@
      "last_line": "check-ci-observations: NOT CLOSED: the reports of run(s) 46605091535 are held under docs/observations/ci-runs-held/ because the rule refuses them; `--admit-held` shows the refusal, docs/observations/ci-runs-held/held.json records it, and the dated entry it asks for is the owner's (D164)."
     },
     "scripts/ci_held_owner_packet.py --check": {
-     "exit_code": 1,
-     "last_line": "ci-held-owner-packet: REFUSING, 1 finding(s)."
+     "exit_code": 0,
+     "last_line": "ci-held-owner-packet: NOT DECIDED: run(s) 46605091535 are held; this record states what each disposition does and chooses none. The dated entry is the owner's (D141, D164)."
     },
     "scripts/dinov2_owner_decision.py --check": {
      "exit_code": 0,
@@ -115,8 +115,8 @@
      "last_line": "check-ci-observations: NOT CLOSED: the reports of run(s) 46605091535 are held under docs/observations/ci-runs-held/ because the rule refuses them; `--admit-held` shows the refusal, docs/observations/ci-runs-held/held.json records it, and the dated entry it asks for is the owner's (D164)."
     },
     "scripts/ci_held_owner_packet.py --check": {
-     "exit_code": 1,
-     "last_line": "ci-held-owner-packet: REFUSING, 1 finding(s)."
+     "exit_code": 0,
+     "last_line": "ci-held-owner-packet: NOT DECIDED: run(s) 46605091535 are held; this record states what each disposition does and chooses none. The dated entry is the owner's (D141, D164)."
     },
     "scripts/dinov2_owner_decision.py --check": {
      "exit_code": 0,
@@ -133,8 +133,8 @@
      "last_line": "check-ci-observations: NOT CLOSED: the reports of run(s) 46605091535 are held under docs/observations/ci-runs-held/ because the rule refuses them; `--admit-held` shows the refusal, docs/observations/ci-runs-held/held.json records it, and the dated entry it asks for is the owner's (D164)."
     },
     "scripts/ci_held_owner_packet.py --check": {
-     "exit_code": 1,
-     "last_line": "ci-held-owner-packet: REFUSING, 1 finding(s)."
+     "exit_code": 0,
+     "last_line": "ci-held-owner-packet: NOT DECIDED: run(s) 46605091535 are held; this record states what each disposition does and chooses none. The dated entry is the owner's (D141, D164)."
     },
     "scripts/dinov2_owner_decision.py --check": {
      "exit_code": 0,
@@ -147,7 +147,7 @@
    },
    "git_steps": [],
    "rewrites": {
-    "scripts/ci_held_owner_packet.py --write": 1,
+    "scripts/ci_held_owner_packet.py --write": 0,
     "scripts/dinov2_owner_decision.py --write": 0
    }
   },
@@ -250,5 +250,5 @@
  "inputs_sha256": "658e9e6923abff509d743c624c17f91300c2fb00f1703448ccb15b00bbe641da",
  "not_done_in_the_clones": "tests/test_dinov2_tolerances.py is not edited and no test is run; the commit a clone is of is the one named, so what a later commit changed in a gate is not in it",
  "schema": "vernier.ci-held-run-history-rehearsal.v2",
- "taken_utc": "2026-12-05T12:07:59Z"
+ "taken_utc": "2026-12-05T12:09:26Z"
 }

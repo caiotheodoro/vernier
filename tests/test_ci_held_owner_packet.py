@@ -9,7 +9,8 @@ and `docs/CI-HELD-RUN-OWNER-PACKET.md`. These tests hold:
 - each completeness check fails when the thing it reads is altered in a copy (a check that
   cannot fail is not a check);
 - the three dispositions are the unchanged gate's readings, and `release` agrees with the
-  rehearsal `docs/DINOV2-OWNER-DECISION.json` records;
+  rehearsal `docs/DINOV2-OWNER-DECISION.json` records; in clones with history they are
+  rehearsed through the packet-removal completion state, with the stale intermediate kept visible;
 - what moves with every integration is not stored, and the archive is no more than one wave behind;
 - nothing was decided: the run is still held, no rule or gate knows the packet, no entry of
   `docs/DECISIONS.md` chooses a disposition, and the target is not a prerequisite of `validate`.
@@ -486,11 +487,14 @@ def test_the_rehearsed_paths_are_git_s_and_agree_with_the_copies_without_history
 
 def test_the_rehearsal_shows_the_stale_packet_and_the_completed_post_decision_state() -> None:
     """The negative intermediate state stays visible: the packet refuses until its files are removed; completion is then rehearsed."""
+    assert "FileNotFoundError" not in json.dumps(_rehearsal())
     stored = _rehearsal()["dispositions"]
     rm_packet = f"git rm -q -r {packet.PACKET_DIR}"
     rm_page = f"git rm -q {packet.RENDERING}"
     for name in ("release", "withdraw"):
         assert stored[name]["gates_after_the_rewrites"]["scripts/ci_held_owner_packet.py --check"]["exit_code"] != 0
+        assert stored[name]["gates_after_the_rewrites"]["scripts/dinov2_owner_decision.py --check"]["exit_code"] == 0
+        assert stored[name]["rewrites"]["scripts/dinov2_owner_decision.py --write"] == 0
         assert stored[name]["completion_steps"] == [rm_packet, rm_page]
         assert any(line.startswith(f"D  {packet.PACKET_DIR}/") for line in stored[name]["changed_by_completion"])
         assert any(line == f"D  {packet.RENDERING}" for line in stored[name]["changed_by_completion"])
