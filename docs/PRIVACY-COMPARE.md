@@ -750,6 +750,30 @@ text by the same key.
   a step someone takes against what was uploaded. Section 3 gives that step a command; it does
   not download anything and no download has been scanned.
 
+## The first-comparison path, rehearsed end to end
+
+The sections above define the pieces; `docs/PRIVACY-COMPARISON-PATH.md` rehearses them as one
+operator path. `make privacy-comparison-path` builds scratch repositories only: one scratch
+operator holds synthetic private sentences and synthetic canaries, and the shared clones never
+hold the directory. It runs the operator-facing commands rather than only their Python
+functions: planting, attestation, accidental `git add -A`, courier import with its dry run,
+operator commit and pull, a schema-valid forged receipt, a clean and a contaminated published
+tree, and planted verbatim, reflowed and canary-carrying leaks.
+`make check-privacy-comparison-path` regenerates the report and compares it byte for byte; the
+test of the same name holds it.
+
+The rehearsal adds three things the piecemeal controls did not make one path of. It scans the
+receipt, shared work trees, ref names, reachable objects and captured command output for the
+random synthetic token, the random private file name, every synthetic canary value and the HMAC
+key; it shows the exact attestation boundary in one run, because the keyless clone accepts the
+forged schema-valid receipt only as unverifiable while the key holder refuses it; and it puts
+the receipt-state paragraph's circularity next to the two orderings a scratch repository can
+actually reach. It does not choose the paragraph's wording, does not relax the test that pins
+it, and does not make any claim about the real `docs/private/`: no real private file is read
+and no true content comparison has run here. The lane that added it changed no measurement,
+sample, label, prompt, statistic or stopping rule, claimed no decision number and left
+`docs/DECISIONS.md` untouched; the entry is the integration's to number.
+
 ## Owner's steps
 
 On the machine that holds `docs/private/`, at the commit to be published, with a full clone:

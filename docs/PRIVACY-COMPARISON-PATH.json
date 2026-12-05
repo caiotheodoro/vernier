@@ -1,0 +1,273 @@
+{
+  "attestation_boundary": [
+    "A receipt is evidence of operator attestation, not proof transferable to a keyless clone.",
+    "The shared machine's correct output is CURRENT only together with the note that the keyed commitment was not verified.",
+    "The key holder refuses a schema-valid receipt it did not write; the keyless clone accepts the same bytes only as unverifiable.",
+    "Therefore publication requires operator attestation at the commit being published, or an explicit decision to rely on an unverifiable attestation."
+  ],
+  "counts": {
+    "failed": 0,
+    "held": 21,
+    "rehearsals": 21
+  },
+  "document_order_reading": [
+    {
+      "meaning": "the edited document is a public path the comparison did not read",
+      "observed": "STALE; REQUIRE=1 refuses",
+      "order": "edit the protocol document after the receipt"
+    },
+    {
+      "meaning": "technically sufficient, but the preparation commit fails today's paragraph pin until the receipt carrier exists; whether a local unpushed preparation commit is acceptable, and what wording is honest there, remain the operator's decision",
+      "observed": "CURRENT at the receipt's carrier commit in the scratch path",
+      "order": "edit it before attestation, then commit the receipt alone"
+    },
+    {
+      "meaning": "not CURRENT, because the document in the commit is not the document the comparison read",
+      "observed": "already rehearsed as receipt_committed_with_a_document in docs/PRIVACY-CLOSE-ATTACKS.md",
+      "order": "edit it together with the receipt"
+    }
+  ],
+  "limits": [
+    "The rehearsal uses synthetic text and scratch clones only; it is not evidence that the real docs/private/ has ever been compared.",
+    "It does not choose the wording that resolves the receipt-state paragraph circularity, and it changes neither the receipt schema nor the close-order rule.",
+    "Canary absence proves only that planted canary lines were not copied; a paraphrase, an encoded copy or a fragment below the word-run window can still escape detection.",
+    "The object scan covers refs reachable in the scratch shared clones. It cannot inspect a second clone, a remote fork, or objects never referenced.",
+    "No upload is performed or fetched here; the published-tree rehearsal scans a local directory standing for a download."
+  ],
+  "rehearsals": [
+    {
+      "command": "git add -A",
+      "expected": "nothing private staged, tracked or shown",
+      "group": "end-to-end",
+      "name": "private-files-stay-out-of-git",
+      "observed": "nothing private staged, tracked or shown",
+      "result": "held"
+    },
+    {
+      "command": "make privacy-attest",
+      "expected": "exit zero and write the receipt",
+      "group": "end-to-end",
+      "name": "operator-attestation",
+      "observed": "exit zero and wrote the receipt",
+      "result": "held"
+    },
+    {
+      "command": "receipt schema and byte scan",
+      "expected": "no token, file name, key or canary value",
+      "group": "exposure",
+      "name": "receipt-carries-no-private-material",
+      "observed": "none found",
+      "result": "held"
+    },
+    {
+      "command": "make privacy-import-receipt RECEIPT=<outbox> DRY=1",
+      "expected": "validate and write nothing",
+      "group": "courier-path",
+      "name": "import-dry-run",
+      "observed": "validated and wrote nothing",
+      "result": "held"
+    },
+    {
+      "command": "make privacy-import-receipt RECEIPT=<outbox>",
+      "expected": "place the same bytes",
+      "group": "courier-path",
+      "name": "import-receipt",
+      "observed": "same bytes placed",
+      "result": "held"
+    },
+    {
+      "command": "make check-privacy-compare REQUIRE=1",
+      "expected": "CURRENT, with the keyed commitment explicitly unverified",
+      "group": "courier-path",
+      "name": "courier-clone-current-but-unverified",
+      "observed": "CURRENT and unverified",
+      "result": "held"
+    },
+    {
+      "command": "git add receipt && git commit",
+      "expected": "the receipt is the commit's only path",
+      "group": "courier-path",
+      "name": "imported-receipt-commits-alone",
+      "observed": "only path",
+      "result": "held"
+    },
+    {
+      "command": "git add receipt && git commit",
+      "expected": "the receipt is the commit's only path",
+      "group": "operator-path",
+      "name": "operator-receipt-commits-alone",
+      "observed": "only path",
+      "result": "held"
+    },
+    {
+      "command": "git pull --ff-only && make check-privacy-compare REQUIRE=1",
+      "expected": "CURRENT, with the keyed commitment explicitly unverified",
+      "group": "operator-path",
+      "name": "pulled-receipt-current-but-unverified",
+      "observed": "CURRENT and unverified",
+      "result": "held"
+    },
+    {
+      "command": "work-tree, ref, object and transcript scan",
+      "expected": "no synthetic token, private file name, key or canary value",
+      "group": "exposure",
+      "name": "nothing-private-crosses-to-shared-clones",
+      "observed": "none found",
+      "result": "held"
+    },
+    {
+      "command": "plant the synthetic token in a scratch public file",
+      "expected": "the scan finds it in the work tree, in a reachable blob and as a private path",
+      "group": "exposure",
+      "name": "exposure-scan-positive-control",
+      "observed": "all three found",
+      "result": "held"
+    },
+    {
+      "command": "make privacy-import-receipt RECEIPT=<forged> DRY=1",
+      "expected": "accepted as unverifiable on the clone and refused by the key holder",
+      "group": "attestation-boundary",
+      "name": "forgery-boundary",
+      "observed": "the boundary held",
+      "result": "held"
+    },
+    {
+      "command": "make privacy-scan-tree DIR=<download>",
+      "expected": "exit zero on public files",
+      "group": "published-tree",
+      "name": "clean-download-scan",
+      "observed": "exit zero",
+      "result": "held"
+    },
+    {
+      "command": "make privacy-scan-tree DIR=<download>",
+      "expected": "refuse without printing the sentence",
+      "group": "published-tree",
+      "name": "private-content-in-download-refused",
+      "observed": "refused",
+      "result": "held"
+    },
+    {
+      "command": "make privacy-scan-tree DIR=<download>",
+      "expected": "refuse and print only the token digest",
+      "group": "published-tree",
+      "name": "copied-canary-in-download-refused",
+      "observed": "refused without the token",
+      "result": "held"
+    },
+    {
+      "command": "edit docs/PRIVACY-COMPARE.md after the receipt",
+      "expected": "the receipt is STALE and REQUIRE=1 refuses",
+      "group": "document-order",
+      "name": "document-edited-after-receipt",
+      "observed": "STALE and refused",
+      "result": "held"
+    },
+    {
+      "command": "plant the leak, commit it, then make privacy-attest",
+      "expected": "refuse with `private line` and write no receipt",
+      "group": "negative",
+      "name": "verbatim-leak",
+      "observed": "refused without exposing content",
+      "result": "held"
+    },
+    {
+      "command": "plant the leak, commit it, then make privacy-attest",
+      "expected": "refuse with `private word run` and write no receipt",
+      "group": "negative",
+      "name": "reflowed-leak",
+      "observed": "refused without exposing content",
+      "result": "held"
+    },
+    {
+      "command": "plant the leak, commit it, then make privacy-attest",
+      "expected": "refuse with `canary in public file` and write no receipt",
+      "group": "negative",
+      "name": "canary-copy",
+      "observed": "refused without exposing content",
+      "result": "held"
+    },
+    {
+      "command": "evaluate the paragraph pin before and after the receipt carrier",
+      "expected": "the preparation commit fails the pin and the receipt carrier passes it",
+      "group": "document-order",
+      "name": "document-pin-fails-only-in-preparation-gap",
+      "observed": "that shape held",
+      "result": "held"
+    },
+    {
+      "command": "edit the document, commit it, attest, then commit the receipt alone",
+      "expected": "the receipt can be CURRENT at its own carrier commit",
+      "group": "document-order",
+      "name": "state-independent-document-edit-before-receipt",
+      "observed": "CURRENT",
+      "result": "held"
+    }
+  ],
+  "rehearsed_safe_path": [
+    {
+      "action": "put the operator and the shared clone on the same clean full commit; the private directory exists only on the operator",
+      "boundary": "a private path in a shared clone, or a tracked file differing from HEAD on the operator, stops the path",
+      "stage": "prepare"
+    },
+    {
+      "action": "run make privacy-plant PER_FILE=1 on the operator",
+      "boundary": "canary values and the key remain under docs/private/; the canary shape is public but no value is",
+      "stage": "plant"
+    },
+    {
+      "action": "exercise git add -A before attestation and require no private path to be staged, tracked or shown",
+      "boundary": "if one is, stop; do not commit, push or attest",
+      "stage": "control the dangerous git step"
+    },
+    {
+      "action": "run make privacy-attest on the operator",
+      "boundary": "any finding refuses and writes no receipt; locations and digests may be printed, private text may not",
+      "stage": "attest"
+    },
+    {
+      "action": "either commit docs/PRIVACY-COMPARE.json alone on the operator and pull it, or copy that one public file to the shared clone and run the import dry run before the import",
+      "boundary": "nothing is copied out of docs/private/; the receipt is byte-scanned and held to the closed schema before it is placed",
+      "stage": "carry only the receipt"
+    },
+    {
+      "action": "run make check-privacy-compare REQUIRE=1 on the shared clone",
+      "boundary": "CURRENT is a binding and freshness statement only where the note says the keyed commitment was not verified; honesty is attested by the operator, not proved to the clone",
+      "stage": "read the attestation boundary honestly"
+    },
+    {
+      "action": "run make privacy-scan-tree DIR=<download-or-build> on the operator before using that directory as a publication check",
+      "boundary": "a clean scan is about that local directory only; it does not prove what a host serves",
+      "stage": "scan what would be published"
+    },
+    {
+      "action": "choose the receipt-state paragraph order before taking the real receipt",
+      "boundary": "the rehearsal shows the order constraints and the transient pin failure; it does not make that operator decision",
+      "stage": "resolve the document order explicitly"
+    }
+  ],
+  "roles": [
+    {
+      "can_verify": "the keyed receipt commitment and whether the private corpus changed after the receipt",
+      "machine_has": "docs/private/, the per-file canaries and the HMAC key",
+      "may_send": "the public history and, as the only comparison artifact, docs/PRIVACY-COMPARE.json after the comparison finds nothing",
+      "never_sends": "private text, private file names or counts, canary values, the HMAC key, or files copied out of docs/private/",
+      "role": "operator machine"
+    },
+    {
+      "cannot_verify": "that the comparison honestly ran; a schema-valid typed receipt is indistinguishable without the key",
+      "machine_has": "the public clone and perhaps an imported receipt",
+      "may_verify": "the receipt's closed schema, exact bytes, commit binding, tool digests, zero-finding fields, blob counts and canary absence",
+      "must_do": "say the keyed commitment was not verified and never treat an absence record as a comparison",
+      "role": "shared or integration machine"
+    },
+    {
+      "cannot_verify": "that the scanned bytes are what a host serves; it is a scan of one local directory",
+      "machine_has": "a download or build output, not necessarily a checkout",
+      "may_verify": "canary absence anywhere and, only on the operator machine, whole-line and word-run absence",
+      "role": "published tree scan"
+    }
+  ],
+  "schema": "vernier.privacy-comparison-path/1",
+  "what_this_is": "A command-level rehearsal of the first docs/private content-comparison path in scratch repositories. One scratch operator holds synthetic private sentences and synthetic canaries; the shared clones never do. No real docs/private file is read, no real comparison is claimed, and raw command output is not copied here."
+}
