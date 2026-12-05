@@ -271,6 +271,27 @@ def test_a_later_retake_that_lists_the_closed_heads_run_settles_it_and_names_the
     assert cr.print_witness(repo.root, settled=True) == 0
 
 
+def test_the_settlement_plan_derives_the_exact_owed_commit_and_never_a_run_id(repo: Repo) -> None:
+    _, left = _close(repo, 10)
+    plan = cr.settlement_rows(repo.root)
+    assert plan["rows"] == [
+        {
+            "left_head": left,
+            "branch": BRANCH,
+            "candidate": plan["rows"][0]["candidate"],
+            "left_head_committed_at": plan["rows"][0]["left_head_committed_at"],
+        }
+    ]
+    assert plan["head_sha_argument"] == left and plan["also_argument"] == BRANCH
+    text = cr.settlement_plan_text(repo.root)
+    assert f'HEAD_SHA="{left}"' in text and "make ci-runs-all" in text
+    assert "run 10" not in text and "run_id" not in text  # no run id is settlement input
+    repo.commit({"b": "b"})
+    repo.commit({cc.RUN_RECORD[0]: _snapshot(repo.git("rev-parse", "HEAD"), 12, "failure", listed=[(11, left, "success")])})
+    assert cr.settlement_rows(repo.root)["rows"] == []
+    assert "no earlier closed head is owed" in cr.settlement_plan_text(repo.root)
+
+
 def test_a_run_listed_as_unfinished_does_not_settle_the_closed_head(repo: Repo) -> None:
     _, left = _close(repo, 10)
     at = repo.commit({"b": "b"})
@@ -747,6 +768,8 @@ def test_the_make_targets_exist_and_are_no_prerequisite_of_validate() -> None:
         "close-runs-witness",
         "close-runs-page",
         "close-runs-preclose",
+        "close-runs-settlement-plan",
+        "close-head-settlement-rehearsal",
     ):
         assert f"\n{target}:" in makefile
     validate = next(

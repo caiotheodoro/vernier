@@ -24,8 +24,8 @@ What `--close` does, and where it stops:
    and concluded `success`. `--wait MINUTES` polls a run that has not finished; nothing else
    is retried.
 3. Takes the full observation in memory (`scripts/observe_ci_runs.py`, the branches the
-   committed record names plus this one, at least as many runs per branch as it had) and
-   judges it before writing: the branch head it names is this commit, the run of this commit
+   committed record names plus this one, at least as many runs per branch as it had, and every
+   owed closed head by exact commit) and judges it before writing: the branch head it names is this commit, the run of this commit
    is in the branch's table with every job `success`, and every run the committed reports and
    log excerpts under `docs/observations/` are filed under is still listed for the same commit.
    A judgement that fails writes nothing.
@@ -66,8 +66,8 @@ that was for the branch itself, and it must be green too. Before the ninth wave 
 of the commit was looked up in the branch's table, where another branch's run never is, and
 the close refused with "raise RUNS", which no value of RUNS could satisfy.
 
-The red runs before the green one. The retake lists the branch's earlier runs, and the ones
-that were not green belong in `docs/CI-RED-HISTORY.json` (`scripts/ci_red_history.py`). The
+The red runs before the green one. The retake lists the branch's earlier runs and the exact-commit
+rows of owed closed heads; the ones that were not green belong in `docs/CI-RED-HISTORY.json` (`scripts/ci_red_history.py`). The
 close cannot put them there: a ledger commit after the green head would make the tree differ
 from the one GitHub passed, and `--check` would then refuse the head. So the ledger has to
 hold them already, in the pushed head itself (`make ci-red-history-observe`, committed before
@@ -85,7 +85,7 @@ candidate that carries `scripts/close_chain.py` is the stamp alone on the absenc
 
 What this does not hold. The commits the close makes have runs of their own that the record
 cannot show; `--check` shows only that their trees differ from a passed tree in the record
-itself. The next close records how the last of them ended; until then nothing does. Whether GitHub still has the run needs the network. A run that concluded `success`
+itself. The next close records how the last of them ended; until then nothing does. Whether GitHub still has the run needs the network. The retake asks for every owed closed head by exact commit SHA (`named_heads`), so the answer does not depend on the branch it was pushed to surviving or still pointing there. A run that concluded `success`
 because the workflow no longer runs a gate is `scripts/check_ci_workflow.py`'s to catch, not
 this script's. The availability snapshot, the publish plan and the paper candidate record are
 not retaken here: none of them hashes a file the close writes, and step 4 runs the gate that
@@ -124,7 +124,7 @@ POLL_SECONDS = 60
 _REV_LINE = re.compile(r"\\newcommand\{\\vernierGitRev\}\{[^}]*\}")
 _STATUS_BLOCK = re.compile(re.escape(crs.STATUS_BEGIN) + r".*?" + re.escape(crs.STATUS_END), re.DOTALL)
 
-Observer = Callable[[list[str], str, int], dict[str, Any]]
+Observer = Callable[..., dict[str, Any]]
 Prober = Callable[[str], dict[str, Any]]
 Stamper = Callable[[Path], None]
 Gate = Callable[[Path], list[str]]
@@ -430,14 +430,20 @@ def runs_on(snapshot: dict[str, Any], sha: str) -> list[dict[str, Any]]:
                     "listed_under": f"the runs of `{branch}`",
                     "jobs": None if jobs is None else [{"name": j.get("name"), "conclusion": j.get("conclusion")} for j in jobs],
                 }  # fmt: skip
-    for head in (snapshot.get("remote_heads") or {}).get("heads", []):
-        for run in (head.get("runs_for_head") or []) if head.get("head_sha") == sha else []:
-            if str(run.get("id")) not in found:
-                found[str(run.get("id"))] = {
-                    "id": run.get("id"), "url": run.get("url"), "event": run.get("event"), "status": run.get("status"),
-                    "conclusion": run.get("conclusion"), "attempt": None, "created_at": None,
-                    "listed_under": f"the head of `{head.get('branch')}`" + _pushed_as(run, head), "jobs": None,
-                }  # fmt: skip
+    for source in ("remote_heads", "named_heads"):
+        for head in (snapshot.get(source) or {}).get("heads", []):
+            for run in (head.get("runs_for_head") or []) if head.get("head_sha") == sha else []:
+                if str(run.get("id")) not in found:
+                    where = (
+                        f"the head of `{head.get('branch')}`" + _pushed_as(run, head)
+                        if source == "remote_heads"
+                        else f"the exact-commit read of `{sha[:12]}`" + _pushed_as(run, head)
+                    )
+                    found[str(run.get("id"))] = {
+                        "id": run.get("id"), "url": run.get("url"), "event": run.get("event"), "status": run.get("status"),
+                        "conclusion": run.get("conclusion"), "attempt": None, "created_at": run.get("created_at"),
+                        "listed_under": where, "jobs": None,
+                    }  # fmt: skip
     return sorted(found.values(), key=lambda run: (len(str(run["id"])), str(run["id"])), reverse=True)
 
 
@@ -448,8 +454,13 @@ def _pushed_as(run: dict[str, Any], head: dict[str, Any]) -> str:
 
 
 def _github_has_no_run(snapshot: dict[str, Any], sha: str) -> bool:
-    """A remote head at `sha` whose runs were read, and there were none."""
-    heads = [h for h in (snapshot.get("remote_heads") or {}).get("heads", []) if h.get("head_sha") == sha]
+    """A remote or exactly named head at `sha` whose runs were read, and there were none."""
+    heads = [
+        h
+        for source in ("remote_heads", "named_heads")
+        for h in (snapshot.get(source) or {}).get("heads", [])
+        if h.get("head_sha") == sha
+    ]
     return bool(heads) and all(h.get("runs_http_status") == 200 and h.get("runs_for_head") == [] for h in heads)
 
 
@@ -530,6 +541,35 @@ def previous_close_sentence(block: dict[str, Any] | None) -> str:
     return f" The head the previous close left, {left}: NOT LISTED, the record does not say how its run ended."
 
 
+
+
+def owed_closed_heads(repo: Path, tip: str = "HEAD") -> list[dict[str, Any]]:
+    """Closed heads whose finished runs no committed record lists, newest close last, with the
+    branch their close was made on. Derived from history by `close_runs.witness`; `tip` itself is
+    left out when it is the closed head, since no commit can record its own run."""
+    import close_runs
+
+    head = _git_out(repo, "rev-parse", tip)
+    seen = close_runs.witness(repo, head)
+    if "error" in seen:
+        return []
+    return [
+        {
+            "left_head": close["left_head"],
+            "branch": close["branch"],
+            "candidate": close["candidate"],
+            "left_head_committed_at": close.get("left_head_committed_at"),
+        }
+        for close in seen["closes"]
+        if close["owed"] and close["left_head"] != head
+    ]
+
+
+def owed_closed_head_shas(repo: Path, tip: str = "HEAD") -> list[str]:
+    """The exact commits a retake must ask GitHub about to settle every owed closed head."""
+    return [row["left_head"] for row in owed_closed_heads(repo, tip)]
+
+
 def red_ledger_reasons(repo: Path, taken: dict[str, Any], *, allow: bool = False, say: Callable[[str], None] = print) -> list[str]:
     """Why the retake cannot be committed over this head: it lists a red run the ledger of the
     head does not hold, or one the ledger contradicts. A tree without a ledger has none to be behind."""
@@ -601,10 +641,10 @@ def probe_github(branch: str) -> dict[str, Any]:
     return {"http_status": code, "head_sha": sha, "runs": runs, ocr.UNFILTERED_KEY: unfiltered.record()}
 
 
-def observe_github(branches: list[str], contained_in: str, runs: int) -> dict[str, Any]:
+def observe_github(branches: list[str], contained_in: str, runs: int, *, head_shas: list[str] | None = None) -> dict[str, Any]:
     import observe_ci_runs as ocr
 
-    return ocr.observe(branches, all_branches=True, contained_in=contained_in, runs=runs)
+    return ocr.observe(branches, all_branches=True, contained_in=contained_in, runs=runs, head_shas=head_shas)
 
 
 def probe_reasons(probe: dict[str, Any], branch: str, head_sha: str) -> tuple[list[str], bool]:
@@ -734,8 +774,10 @@ def close(
 
     previous = json.loads((repo / SNAPSHOT).read_text()) if (repo / SNAPSHOT).is_file() else {}
     branches, per_branch = retake_arguments(previous, branch, also or [], runs)
-    say(f"observing {len(branches)} named branches ({per_branch} runs each) and every remote head, contained in `{branch}`")
-    taken = observer(branches, branch, per_branch)
+    settlement_shas = owed_closed_head_shas(repo)
+    owed_word = f", and {len(settlement_shas)} owed closed head(s) by exact commit" if settlement_shas else ""
+    say(f"observing {len(branches)} named branches ({per_branch} runs each) and every remote head{owed_word}, contained in `{branch}`")
+    taken = observer(branches, branch, per_branch, head_shas=settlement_shas)
     judged = green_run_reasons(taken, branch, head_sha) + dropped_run_reasons(repo, previous, taken)
     left = previous_close(repo, head_sha, previous, taken)
     judged += previous_close_reasons(left, allow_unlisted=allow_unlisted_previous_close)
@@ -806,10 +848,15 @@ def plan(repo: Path) -> str:
     branches, per_branch = retake_arguments(previous, branch, [], None)
     filed = runs_filed(repo)
     lines += previous_close_plan(repo, previous)
+    owed = owed_closed_heads(repo)
     lines += [
-        f"`--close` on a pushed, green `{branch}` would: observe {len(branches)} named branches ({per_branch} runs each) and every remote head;",
+        f"`--close` on a pushed, green `{branch}` would: observe {len(branches)} named branches ({per_branch} runs each), every remote head, and {len(owed)} owed closed head(s) by exact commit;",
         f"  keep listed the {len(filed)} run(s) committed evidence is filed under ({', '.join(sorted(filed)) or 'none'});",
         f"  commit {', '.join(RECORD_FILES)}; then commit {STAMP} alone. It pushes nothing.",
+    ]
+    lines += [
+        f"  exact-commit settlement read: `{row['left_head']}` (closed on `{row['branch']}`)."
+        for row in owed
     ]
     return "\n".join(lines)
 

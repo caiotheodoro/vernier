@@ -34,6 +34,11 @@ commit. `--reproduce` checks the commit and the commit that fixed it out in two 
 worktrees, runs the gate's command in each, and writes the two exit codes and the last lines;
 an entry without that block says the claim is the entry's and was not rerun.
 
+A run the record lists only under `named_heads` (an exact-commit read of a closed head) is not
+copied by `--update`: that row carries no jobs or attempt. It is still compared with the ledger,
+so a red one the ledger lacks refuses the close; `ci-red-history-observe`, which reads the run
+directly, is the remedy (D224).
+
 `observations` is written by `--observe` (D198), one entry per reading of GitHub. The run record
 lists a bounded number of runs for the branches it names, so a red run on a branch it does not
 name, or older than its window, never reached the ledger; and `--strict` compared the ledger with
@@ -330,24 +335,44 @@ def update(ledger: dict[str, Any], snapshot: dict[str, Any]) -> list[int]:
     return added
 
 
+def _rows_listed(snapshot: dict[str, Any]) -> list[tuple[str, dict[str, Any]]]:
+    """Every run row the run record lists, branch tables first and exact-commit reads after them.
+    An exact row carries no jobs or attempt, so `--update` does not copy it; the detailed reading
+    of `ci-red-history-observe` is the remedy. It still counts against the ledger here: a red run
+    the record shows cannot be passed over because it was asked by SHA rather than by branch."""
+    rows = [
+        (branch, run)
+        for branch, record in (snapshot.get("branches") or {}).items()
+        for run in record.get("runs") or []
+    ]
+    for head in ((snapshot.get("named_heads") or {}).get("heads") or []):
+        sha = str(head.get("head_sha"))
+        for run in head.get("runs_for_head") or []:
+            branch = str(run.get("head_branch") or f"exact commit {sha[:12]}")
+            rows.append((branch, {**run, "head_sha": run.get("head_sha") or sha}))
+    return rows
+
+
 def snapshot_errors(ledger: dict[str, Any], snapshot: dict[str, Any]) -> tuple[list[str], list[str]]:
     """(contradictions between ledger and run record, red runs of the record not in the ledger)."""
     held = {int(r["run_id"]): r for r in ledger["red_runs"]}
-    errors, missing = [], []
-    for branch, record in (snapshot.get("branches") or {}).items():
-        for run in record.get("runs") or []:
-            have = held.get(int(run["id"]))
-            if have is None:
-                if is_red(run):
-                    missing.append(f"run {run['id']} on {str(run['head_sha'])[:12]} ({branch}, {run.get('conclusion')})")
-                continue
-            if have["head_sha"] != run["head_sha"]:
-                errors.append(f"run {run['id']}: the ledger says commit {have['head_sha'][:12]}, {SNAPSHOT} says {str(run['head_sha'])[:12]}")
-            attempts = {have.get("attempt"): have.get("conclusion"), **{o["attempt"]: o["conclusion"] for o in have.get("other_attempts", [])}}
-            if run.get("attempt") in attempts and run.get("status") == "completed" and attempts[run.get("attempt")] != run.get("conclusion"):
-                errors.append(
-                    f"run {run['id']}, attempt {run.get('attempt')}: the ledger says `{attempts[run.get('attempt')]}`, {SNAPSHOT} says `{run.get('conclusion')}`"
-                )
+    errors, missing, seen = [], [], set()
+    for branch, run in _rows_listed(snapshot):
+        if run.get("id") is None or int(run["id"]) in seen:
+            continue
+        seen.add(int(run["id"]))
+        have = held.get(int(run["id"]))
+        if have is None:
+            if is_red(run):
+                missing.append(f"run {run['id']} on {str(run['head_sha'])[:12]} ({branch}, {run.get('conclusion')})")
+            continue
+        if have["head_sha"] != run["head_sha"]:
+            errors.append(f"run {run['id']}: the ledger says commit {have['head_sha'][:12]}, {SNAPSHOT} says {str(run['head_sha'])[:12]}")
+        attempts = {have.get("attempt"): have.get("conclusion"), **{o["attempt"]: o["conclusion"] for o in have.get("other_attempts", [])}}
+        if run.get("attempt") in attempts and run.get("status") == "completed" and attempts[run.get("attempt")] != run.get("conclusion"):
+            errors.append(
+                f"run {run['id']}, attempt {run.get('attempt')}: the ledger says `{attempts[run.get('attempt')]}`, {SNAPSHOT} says `{run.get('conclusion')}`"
+            )
     return errors, missing
 
 

@@ -274,6 +274,19 @@ def test_a_ledger_that_contradicts_the_record_is_refused() -> None:
     assert len(errors) == 1 and "commit" in errors[0]
 
 
+def test_a_red_run_listed_only_by_exact_commit_counts_against_the_ledger_once() -> None:
+    sha = "e" * 40
+    exact = {"id": 9, "event": "push", "head_branch": "hillclimb/closed", "status": "completed", "conclusion": "failure"}
+    record = _record()
+    record["named_heads"] = {"heads": [{"head_sha": sha, "runs_for_head": [exact]}]}
+    _, missing = red.snapshot_errors(red.empty_ledger(), record)
+    assert missing == [f"run 9 on {sha[:12]} (hillclimb/closed, failure)"]
+    # The same run can be in the branch table and in the exact-commit read; it is one run, not two debts.
+    record["branches"]["x"]["runs"].append(_run(9, "e", "failure"))
+    _, missing = red.snapshot_errors(red.empty_ledger(), record)
+    assert len(missing) == 1
+
+
 def _git(root: Path, *args: str) -> str:
     env = {
         **os.environ,

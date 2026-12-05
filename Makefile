@@ -617,12 +617,13 @@ ci-held-owner-packet-rehearse:  ## Offline, minutes, needs a clean tree: apply e
 BRANCH ?= $(shell git rev-parse --abbrev-ref HEAD)
 CONTAINED_IN ?= $(BRANCH)
 ALSO ?=
+HEAD_SHA ?=
 RUNS ?= 5
 ci-runs:  ## NETWORK, read-only: record which runs of the validation workflow GitHub has for BRANCH in docs/CI-RUNS.{json,md} (D110). Not part of validate.
 	python3 scripts/observe_ci_runs.py --branch "$(BRANCH)"
 
-ci-runs-all:  ## NETWORK, read-only: as ci-runs, plus every remote branch's head: its run, the steps a failed run failed at, and whether the head is an ancestor of CONTAINED_IN (D126, D131). ALSO="b1 b2" lists the runs of further branches (D140). RUNS=n records each named branch's n newest runs and not 5 (D153). Not part of validate.
-	python3 scripts/observe_ci_runs.py --branch "$(BRANCH)" $(foreach b,$(ALSO),--branch "$(b)") --runs $(RUNS) --all-branches --contained-in "$(CONTAINED_IN)"
+ci-runs-all:  ## NETWORK, read-only: as ci-runs, plus every remote branch's head: its run, the steps a failed run failed at, and whether the head is an ancestor of CONTAINED_IN (D126, D131). ALSO="b1 b2" lists the runs of further branches (D140). HEAD_SHA="sha ..." reads exact commits under named_heads, for settling closed heads after their branch moves or is deleted (D224). RUNS=n records each named branch's n newest runs and not 5 (D153). Not part of validate.
+	python3 scripts/observe_ci_runs.py --branch "$(BRANCH)" $(foreach b,$(ALSO),--branch "$(b)") $(foreach s,$(HEAD_SHA),--head-sha "$(s)") --runs $(RUNS) --all-branches --contained-in "$(CONTAINED_IN)"
 
 ci-runs-status:  ## Offline (D140): write into docs/HANDOFF.md which branch head docs/CI-RUNS.md was taken for and whether a merge commit lies between it and HEAD. Run after a merge, and after ci-runs-all.
 	python3 scripts/ci_runs_status.py --write
@@ -632,7 +633,7 @@ check-ci-runs-status:  ## Offline, in validate (D140): docs/HANDOFF.md says of t
 
 WAIT ?= 0
 ALLOW_LEDGER_BEHIND ?=
-ci-record-close:  ## NETWORK, read-only, and two local commits; pushes nothing. On the pushed head of BRANCH whose run concluded success in every job: retake docs/CI-RUNS.{json,md} for it (the branches the record names plus ALSO, never fewer RUNS than it had), rewrite the handoff's status block, commit those three files, then retake the paper stamp and commit it alone. A run GitHub's filtered listings do not show yet is read from the unfiltered listing and its own URL (D178). Refuses with nothing written when the head is not the pushed one, its run is absent, unfinished (WAIT=minutes polls) or not green, or the retake would drop a run committed reports are filed under. Also refuses when the retake lists a red run docs/CI-RED-HISTORY.json lacks: run `make ci-red-history-observe` and commit before the push that is closed (D198; ALLOW_LEDGER_BEHIND=1 goes on and says the ledger is behind). Run by the integration on its final head, not on a worker branch.
+ci-record-close:  ## NETWORK, read-only, and two local commits; pushes nothing. On the pushed head of BRANCH whose run concluded success in every job: retake docs/CI-RUNS.{json,md} for it (the branches the record names plus ALSO, never fewer RUNS than it had, and every closed head still owed by exact commit SHA), rewrite the handoff's status block, commit those three files, then retake the paper stamp and commit it alone. A run GitHub's filtered listings do not show yet is read from the unfiltered listing and its own URL (D178). Refuses with nothing written when the head is not the pushed one, its run is absent, unfinished (WAIT=minutes polls) or not green, or the retake would drop a run committed reports are filed under. Also refuses when the retake lists a red run docs/CI-RED-HISTORY.json lacks: run `make ci-red-history-observe` and commit before the push that is closed (D198; ALLOW_LEDGER_BEHIND=1 goes on and says the ledger is behind). Run by the integration on its final head, not on a worker branch.
 	python3 scripts/ci_record_close.py --close --wait $(WAIT) $(foreach b,$(ALSO),--also "$(b)") $(if $(filter-out 5,$(RUNS)),--runs $(RUNS)) $(if $(ALLOW_LEDGER_BEHIND),--allow-ledger-behind)
 
 check-ci-record-close:  ## Offline, strict, NOT in validate: the record names a head with a green run in every job, no merge lies between that head and HEAD, and the tree at HEAD is that head's apart from the record, the handoff's status block and the paper stamp's revision line. Fails on a stale record even when the handoff says it is stale. The gate for a final head; the first push of an integrated head cannot pass it (D139, D140).
@@ -685,7 +686,7 @@ close-chain-impact:  ## Offline, writes nothing: which records the commits since
 close-chain-page:  ## Offline: rewrite docs/CLOSE-CHAIN.md from the tables.
 	python3 scripts/close_chain.py render --write
 
-.PHONY: check-close-runs close-runs-witness close-runs-page close-runs-preclose
+.PHONY: check-close-runs close-runs-witness close-runs-page close-runs-preclose close-runs-settlement-plan close-head-settlement-rehearsal
 # The hosted runs of a close as events in its order (docs/CLOSE-RUNS.md, scripts/close_runs.py). None is a
 # prerequisite of validate: tests/test_close_runs.py holds the model, the page and the refused orders inside `make test`.
 check-close-runs:  ## Offline, pure, writes nothing: the close order with its hosted runs (a push starts one, it ends later) is accepted with no, one and two red candidates, every order that has a commit hold its own run or closes on an unledgered or unfinished run is refused for its reason, and docs/CLOSE-RUNS.md is the rendering.
@@ -696,6 +697,12 @@ close-runs-witness:  ## Offline, writes nothing, under a minute: every close in 
 
 close-runs-preclose:  ## Offline, writes nothing, under a minute: the phase `close-runs-settled` of docs/CLOSE-CHAIN.md, run after `make ci-red-history` and before `make privacy-record-absence`. Exit 1 on any finding of the witness, while a head an earlier close left has no finished run in a committed record, while a run a record lists on a commit since the last close is unfinished, or when a red one is not in the ledger at HEAD. CANDIDATE=1 asks it of a candidate (also: the stamp alone on the absence record alone); `make ci-record-close` asks that itself, with its reading of GitHub. Never asks HEAD for its own run.
 	python3 scripts/close_runs.py preclose $(if $(CANDIDATE),--candidate)
+
+close-runs-settlement-plan:  ## Offline, writes nothing: derive every closed head whose run is still OWED and print the exact HEAD_SHA values the next honest run-record retake must read. No run id is typed or inferred here; a missing or unfinished run remains a refusal.
+	python3 scripts/close_runs.py settlement-plan
+
+close-head-settlement-rehearsal:  ## Offline, seconds, writes nothing here: rehearse two successive closes in scratch repositories with scripted GitHub answers; an owed closed head is asked for by exact SHA, a missing or unfinished answer is refused, a finished answer settles only from a descendant commit, and the newest closed head remains OWED.
+	python3 scripts/close_head_settlement_rehearsal.py
 
 close-runs-page:  ## Offline: rewrite docs/CLOSE-RUNS.md from the tables.
 	python3 scripts/close_runs.py render --write

@@ -76,6 +76,7 @@ def _observation(
     jobs: dict[str, str] | None = None,
     no_run: bool = False,
     other_runs: dict[str, list[dict[str, Any]]] | None = None,
+    named_runs: dict[str, list[dict[str, Any]]] | None = None,
 ) -> dict[str, Any]:
     """What `observe_ci_runs.observe(..., all_branches=True, contained_in=branch)` returns, in full shape."""
     run = _run(run_id, sha, conclusion=conclusion, status=status, jobs=jobs)
@@ -83,6 +84,12 @@ def _observation(
     branches = {branch: {"http_status": 200, "total_runs": 0 if no_run else 1, "runs": [] if no_run else [run]}}
     for name, runs in (other_runs or {}).items():
         branches[name] = {"http_status": 200, "total_runs": len(runs), "runs": runs}
+    named = {
+        "heads": [
+            {"head_sha": head_sha, "runs_http_status": 200, "runs_for_head": runs}
+            for head_sha, runs in sorted((named_runs or {}).items())
+        ]
+    }
     return {
         "schema": "vernier.ci_runs/1", "observed_at": "2026-01-01T00:10:00Z", "repository": "o/r", "workflow": ".github/workflows/ci.yml",
         "runs_per_branch": 10, "branches": dict(sorted(branches.items())),  # as the observer returns them
@@ -90,6 +97,7 @@ def _observation(
             "http_status": 200, "push_filter": ["hillclimb/**"], "contained_in": {"branch": branch, "head_sha": sha},
             "heads": [{"branch": branch, "head_sha": sha, "push_filter_matches": True, "runs_http_status": 200, "runs_for_head": head_runs, "ancestor_of_containing_head": True}],
         },
+        **({"named_heads": named} if named_runs is not None else {}),
     }  # fmt: skip
 
 
@@ -100,7 +108,7 @@ class GitHub:
         self.head_sha, self.observation = head_sha, observation
         self.scripted = list(probes or [])
         self.probe_calls = 0
-        self.observe_calls: list[tuple[list[str], str, int]] = []
+        self.observe_calls: list[tuple[list[str], str, int, tuple[str, ...]]] = []
 
     def probe(self, branch: str) -> dict[str, Any]:
         self.probe_calls += 1
@@ -110,8 +118,8 @@ class GitHub:
         runs = [{"id": r["id"], "status": r["status"], "conclusion": r["conclusion"]} for r in head["runs_for_head"]]
         return {"http_status": 200, "head_sha": self.head_sha, "runs": runs}
 
-    def observe(self, branches: list[str], contained_in: str, runs: int) -> dict[str, Any]:
-        self.observe_calls.append((branches, contained_in, runs))
+    def observe(self, branches: list[str], contained_in: str, runs: int, *, head_shas: list[str] | None = None) -> dict[str, Any]:
+        self.observe_calls.append((branches, contained_in, runs, tuple(head_shas or ())))
         return self.observation
 
 
@@ -189,7 +197,7 @@ def test_close_keeps_every_branch_the_record_named_and_never_fewer_runs(tmp_path
     head = _integrated(tmp_path)
     github = GitHub(head, _observation(head))
     _close(tmp_path, github, also=["extra"], runs=3)
-    assert github.observe_calls == [(sorted([BRANCH, "extra", "hillclimb/w8-close"]), BRANCH, 10)]
+    assert github.observe_calls == [(sorted([BRANCH, "extra", "hillclimb/w8-close"]), BRANCH, 10, ())]
     assert crc.retake_arguments({"runs_per_branch": 25, "branches": {"x": {}}}, "b", [], 12) == (["b", "x"], 25)
     assert crc.retake_arguments({}, "b", [], 40) == (["b"], 40)
 
@@ -498,6 +506,30 @@ def test_the_next_close_records_the_run_of_the_head_the_previous_close_left(tmp_
     assert "after the fact" in page and "not when the run ended" in page and "- run 801, job `validate`: `success`" in page
     assert crc.check_closed(tmp_path)[0] == []
     assert f"The head the previous close left, {left[:12]}" in crc.closed_sentence(done) and "after the fact: run 801 `success`" in crc.closed_sentence(done)
+
+
+def test_the_next_close_asks_for_an_owed_closed_head_by_exact_commit_and_can_settle_it_without_its_branch(tmp_path: Path) -> None:
+    """A branch name is movable evidence; the closed head is not. The retake derives the owed
+    commit from history, asks GitHub for that SHA, and a run found only there settles it."""
+    _, left, head = _next_integration(tmp_path)
+    named = {
+        left: [
+            {
+                "id": 801, "url": "https://example.invalid/runs/801", "event": "push", "head_branch": PREVIOUS,
+                "status": "completed", "conclusion": "success", "created_at": "2026-01-01T00:01:00Z",
+            }
+        ]
+    }
+    github = GitHub(head, _observation(head, named_runs=named))
+    done = _close(tmp_path, github)
+    assert github.observe_calls[0][3] == (left,)
+    written = json.loads((tmp_path / crc.SNAPSHOT).read_text())
+    assert written["named_heads"]["heads"][0]["head_sha"] == left
+    block = written[crc.PREVIOUS_CLOSE]
+    assert block["answer"] == crc.LISTED and block["runs"][0]["id"] == 801
+    assert block["runs"][0]["listed_under"].startswith(f"the exact-commit read of `{left[:12]}`")
+    assert crc.check_closed(tmp_path)[0] == []
+    assert "run 801 `success`" in crc.closed_sentence(done)
 
 
 def test_refuses_a_retake_that_does_not_list_the_run_of_the_head_the_previous_close_left(tmp_path: Path) -> None:

@@ -7,7 +7,7 @@ been observed running on GitHub" open. This script is the observation (`docs/DEC
 D110):
 
     python3 scripts/observe_ci_runs.py --branch <name> [--branch <name> ...]
-    python3 scripts/observe_ci_runs.py --all-branches [--branch <name> ...]
+    python3 scripts/observe_ci_runs.py --all-branches [--branch <name> ...] [--head-sha <sha> ...]
     python3 scripts/observe_ci_runs.py --render      # re-render the .md from the committed .json
 
 `--all-branches` (D126) also asks which branches the remote has and, for the head commit of
@@ -24,6 +24,11 @@ and the closing sentence say. A red head that is *not* contained is listed by na
 `--runs N` (D153) records the N newest runs of each named branch and not the default five, and
 writes N into the snapshot so the rendering states the limit it was taken with. A branch pushed
 more than five times loses its older runs from a default record each time it is retaken.
+
+`--head-sha SHA` (D224) asks the workflow's runs for one exact commit, whether or not a branch
+still points at it. A closed head is a commit, not a branch name: recording its run later must
+not depend on the branch it was pushed to surviving or staying still. The answer goes under
+`named_heads`, beside and never inside the table of remote branch heads.
 
 `docs/CI-RUNS.json` is what the API answered, with its timestamp; `docs/CI-RUNS.md` is rendered
 from it and from nothing else, so no run id, conclusion or count in it is typed. It needs the
@@ -236,6 +241,35 @@ def _is_ancestor(sha: str, of_sha: str) -> bool | None:
     return bool(body["ahead_by"] == 0)
 
 
+def observe_named_heads(head_shas: list[str], unfiltered: Unfiltered | None = None) -> dict[str, Any]:
+    """The workflow's runs for exact commits, newest first. Unlike a branch table this does not
+    move when a branch does; it is how a closed head's owed run can be settled after the fact."""
+    heads: list[dict[str, Any]] = []
+    for sha in sorted(set(head_shas)):
+        query = urllib.parse.urlencode({"head_sha": sha, "per_page": RUNS_PER_BRANCH})
+        run_code, run_body = _get_json(f"{API}/repos/{REPO}/actions/workflows/{WORKFLOW_FILE}/runs?{query}")
+        runs = None
+        if run_code == 200 and isinstance(run_body, dict):
+            listed = run_body.get("workflow_runs") or []
+            if unfiltered is not None:
+                listed = unfiltered.merge(listed, "head_sha", sha, f"the exact commit `{sha[:12]}`", RUNS_PER_BRANCH)
+            runs = [
+                {
+                    "id": run.get("id"),
+                    "url": run.get("html_url"),
+                    "event": run.get("event"),
+                    "head_sha": sha,
+                    "head_branch": run.get("head_branch"),
+                    "status": run.get("status"),
+                    "conclusion": run.get("conclusion"),
+                    "created_at": run.get("created_at"),
+                }
+                for run in listed
+            ]
+        heads.append({"head_sha": sha, "runs_http_status": run_code, "runs_for_head": runs})
+    return {"heads": heads}
+
+
 def observe_heads(contained_in: str | None = None, unfiltered: Unfiltered | None = None) -> dict[str, Any]:
     """Every branch of the remote, and the runs of the workflow for the commit it points at."""
     import check_ci_workflow
@@ -292,7 +326,7 @@ def observe_heads(contained_in: str | None = None, unfiltered: Unfiltered | None
 
 
 def observe(
-    branches: list[str], *, all_branches: bool = False, contained_in: str | None = None, runs: int = RUNS_PER_BRANCH
+    branches: list[str], *, all_branches: bool = False, contained_in: str | None = None, runs: int = RUNS_PER_BRANCH, head_shas: list[str] | None = None
 ) -> dict[str, Any]:
     # Read first, so that a run that starts during the observation is at worst missing from it.
     unfiltered = Unfiltered()
@@ -310,6 +344,9 @@ def observe(
     if all_branches:
         # Optional key: a snapshot without it renders exactly as it did before D126.
         snapshot["remote_heads"] = observe_heads(contained_in, unfiltered)
+    if head_shas:
+        # Optional key: a snapshot without it renders exactly as it did before exact-commit reads existed.
+        snapshot["named_heads"] = observe_named_heads(head_shas, unfiltered)
     # Optional key (D178): a snapshot without it was taken from the filtered listings alone and renders as it always did.
     snapshot[UNFILTERED_KEY] = unfiltered.record()
     return snapshot
@@ -328,6 +365,30 @@ def unfiltered_reasons(snapshot: dict[str, Any]) -> list[str]:
         for added in record.get("added") or []
         if added.get("read_from") != OWN_URL
     ]
+
+
+def _render_named_heads(record: dict[str, Any]) -> list[str]:
+    """Exact-commit reads (`--head-sha`), rendered separately from movable branch heads."""
+    lines = [
+        "## Commits named exactly",
+        "",
+        "These rows were asked by commit SHA, not by branch. A branch can move or be deleted; a closed",
+        "head is a commit, and a later record settles its owed run only by reading that commit.",
+        "",
+        "| Commit | Runs read | Newest run | Its event | Started by a push to | Status | Conclusion | Created |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for head in record.get("heads") or []:
+        runs = head.get("runs_for_head")
+        newest = runs[0] if runs else None
+        link = f"[{newest['id']}]({newest['url']})" if newest and newest.get("url") else (str(newest["id"]) if newest else "—")
+        lines.append(
+            f"| `{str(head.get('head_sha'))[:12]}` | {'not read' if runs is None else len(runs)} | {link} | "
+            f"{_cell(newest.get('event')) if newest else '—'} | {_cell(newest.get('head_branch')) if newest else '—'} | "
+            f"{_cell(newest.get('status')) if newest else '—'} | {_cell(newest.get('conclusion')) if newest else '—'} | {_cell(newest.get('created_at')) if newest else '—'} |"
+        )
+    lines.append("")
+    return lines
 
 
 def _render_unfiltered(record: dict[str, Any]) -> list[str]:
@@ -647,6 +708,8 @@ def render(snapshot: dict[str, Any]) -> str:
             ]
     if "remote_heads" in snapshot:
         lines += _render_heads(snapshot["remote_heads"])
+    if "named_heads" in snapshot:
+        lines += _render_named_heads(snapshot["named_heads"])
     if isinstance(snapshot.get(UNFILTERED_KEY), dict):
         lines += _render_unfiltered(snapshot[UNFILTERED_KEY])
     if snapshot.get("previous_close"):
@@ -661,6 +724,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--all-branches", action="store_true", help="also record, for the head of every branch of the remote, the runs of the workflow")
     parser.add_argument("--contained-in", metavar="BRANCH", help="with --all-branches: for every head, whether it is an ancestor of this branch's head, and the failed steps of a failed newest run")
     parser.add_argument("--runs", type=int, default=RUNS_PER_BRANCH, metavar="N", help=f"how many of a named branch's newest runs to record, 1 to 100 (default {RUNS_PER_BRANCH}); recorded in the snapshot when it is not the default")
+    parser.add_argument("--head-sha", action="append", default=[], metavar="SHA", help="an exact commit whose workflow runs are read under named_heads; repeatable")
     parser.add_argument("--render", action="store_true", help="re-render docs/CI-RUNS.md from the committed json; no network")
     args = parser.parse_args(argv)
     if args.contained_in and not args.all_branches:
@@ -669,10 +733,14 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--runs is 1 to 100: one page of the API")
     if args.render:
         snapshot = json.loads(SNAPSHOT_PATH.read_text())
-    elif not args.branch and not args.all_branches:
-        parser.error("name at least one --branch, or --all-branches (or --render)")
+    elif not args.branch and not args.all_branches and not args.head_sha:
+        parser.error("name at least one --branch, --head-sha, or --all-branches (or --render)")
     else:
-        snapshot = observe(args.branch, all_branches=args.all_branches, contained_in=args.contained_in, runs=args.runs)
+        import re
+        bad = [sha for sha in args.head_sha if not re.fullmatch(r"[0-9a-f]{40}", sha)]
+        if bad:
+            parser.error("--head-sha is a full lowercase commit SHA; got " + ", ".join(bad))
+        snapshot = observe(args.branch, all_branches=args.all_branches, contained_in=args.contained_in, runs=args.runs, head_shas=args.head_sha)
         SNAPSHOT_PATH.write_text(json.dumps(snapshot, indent=2, sort_keys=True) + "\n")
     RENDERED_PATH.write_text(render(snapshot))
     for branch, record in snapshot["branches"].items():
@@ -681,6 +749,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"observe-ci-runs: {branch}: {state}")
     for head in snapshot.get("remote_heads", {}).get("heads", []):
         print(f"observe-ci-runs: head of {head['branch']} ({head['head_sha'][:12]}): {head_state(head)}")
+    for head in snapshot.get("named_heads", {}).get("heads", []):
+        print(f"observe-ci-runs: exact commit {head['head_sha'][:12]}: {head_state(head)}")
     return 0
 
 

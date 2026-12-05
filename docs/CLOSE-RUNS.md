@@ -103,6 +103,12 @@ Three places, each a program's refusal and none a prerequisite of `make validate
 
 None of the three asks a commit for its own run. The head they are run on is left out of what they read, and its run is read from GitHub by the close or owed to the next one.
 
+## Settling an owed row
+
+`make close-runs-settlement-plan` derives the owed closed heads from history and prints the exact commits for the next retake. A branch name is only a clue: the read is `HEAD_SHA=<full sha>`, which `make ci-runs-all` passes to `observe_ci_runs.py --head-sha`, so it still works if the branch that closed the head moved or was deleted. The close itself derives the same rows again and passes them to its own observation; the printed plan is an operator aid, never input authority.
+
+The settlement is honest only because it is late: a descendant commit records a run of an ancestor after that run exists and has finished. It is self-reference fraud to write that outcome into the closed head itself, to amend history, or to type a run id into the record. The retake therefore reads GitHub, refuses a run it does not list or lists unfinished, records a failed one as failed, and leaves the newest closed head owed to the next close.
+
 ## Commands
 
 ```
@@ -111,6 +117,7 @@ make close-runs-witness              # offline, writes nothing: every close of t
 make close-runs-witness SETTLED=1    # also exit 1 while a closed head's run is in no record
 make close-runs-preclose             # offline, writes nothing: may this head go on to the absence record; exit 1 with the reasons
 make close-runs-preclose CANDIDATE=1 # the same asked of a candidate, with its shape
+make close-runs-settlement-plan      # offline: exact commits the next retake must read for owed closed heads
 make close-runs-page                 # rewrite this page
 ```
 
