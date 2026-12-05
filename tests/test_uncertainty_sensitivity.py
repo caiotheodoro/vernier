@@ -313,3 +313,77 @@ def test_the_h2_column_says_which_level_and_which_threshold_it_compares(committe
         t["factory"]["deff_linearised"] >= t["h2_threshold"] and not t["worker_deff_reaches_h2_threshold_any_estimator"]
         for t in tasks
     )
+
+
+# ---- D232: PPI++ variance-only cluster decomposition ---------------------------------
+
+
+def test_ppi_variance_components_rebuild_the_estimators_printed_se() -> None:
+    import numpy as np
+    import ppi_coverage_posthoc as ppi_cov
+
+    table = [[3, 0], [2, 58]]
+    unl_pos, big_n = 131, 137
+    comp = us.ppi_variance_components(table, unl_pos, big_n)
+    counts = [np.array([float(table[i][j])]) for i in (0, 1) for j in (0, 1)]
+    _theta, se = ppi_cov.ppi_from_counts(counts[0], counts[1], counts[2], counts[3], np.array([float(unl_pos)]), big_n)
+    assert comp["printed_se"] == pytest.approx(float(se[0]), abs=1e-12)
+    assert comp["gold_variance"] + comp["unlabelled_variance"] == pytest.approx(comp["printed_variance"])
+    assert comp["gold_share_of_printed_variance"] + comp["unlabelled_share_of_printed_variance"] == pytest.approx(1.0)
+
+
+def test_normal_scale_coverage_is_nominal_without_inflation_and_falls_with_inflation() -> None:
+    assert us.normal_scale_coverage(1.0) == pytest.approx(0.95)
+    assert us.normal_scale_coverage(1.1) < us.normal_scale_coverage(1.05) < 0.95
+    with pytest.raises(ValueError):
+        us.normal_scale_coverage(0.0)
+
+
+def test_ppi_cluster_variance_block_reconciles_inputs_and_copies_no_verdict(committed: dict[str, Any]) -> None:
+    block = committed["ppi_cluster_variance"]
+    assert block["summary"]["max_abs_diff_from_committed_printed_se"] < 1e-10
+    assert block["summary"]["min_normal_scale_coverage_prevalence"] < 0.95
+    cluster = json.loads((_ROOT / "data" / "cluster_posthoc.json").read_text())["evaluation_cluster_sensitivity"]["arms"]
+    profile = json.loads((_ROOT / "data" / "ppi_coverage_profile_posthoc.json").read_text())["gold_clustering"]["arms"]
+    for arm in ("open_judge_gold_pool", "vendor_full_arm"):
+        arm_key = {"open_judge_gold_pool": "open_judge_arm", "vendor_full_arm": "vendor_full_arm"}[arm]
+        for task in ("hand_count", "manipulation"):
+            ego = block["prevalence"][arm]["egocentric-10k"][task]
+            row = ego["cluster_scenarios"]["egocentric_committed_model1"]
+            committed_deffs = cluster[arm_key]["egocentric_10k_prevalence"][task]
+            assert row["both"]["gold_deff"] == pytest.approx(committed_deffs["model1_ego_deff_gold"])
+            assert row["both"]["unlabelled_deff"] == pytest.approx(committed_deffs["model1_ego_deff_unl"])
+            mc = row["mc_comparison"]["plug_in"]
+            committed_mc = profile[arm][task]["egocentric_10k_prevalence"]["scenarios"]["plug_in"]
+            assert mc["coverage_independent_frames_monte_carlo"] == committed_mc["coverage_independent_frames"]
+            assert mc["coverage_both_clustered_monte_carlo"] == committed_mc["coverage_both_clustered"]
+            assert row["both"]["normal_scale_coverage"] == pytest.approx(
+                us.normal_scale_coverage(row["both"]["se_inflation_ratio"]), abs=2e-10
+            )
+            epic_rows = block["prevalence"][arm]["epic-kitchens-100"][task]["cluster_scenarios"]
+            assert len(epic_rows) == 3
+            assert all(r["both"]["se_inflation_ratio"] >= 1.0 for r in epic_rows.values())
+            ego4d = block["prevalence"][arm]["ego4d"][task]["cluster_scenarios"]
+            assert ego4d["status"] == "not_computed"
+            margin_rows = block["margins"]["egocentric-10k_minus_epic-kitchens-100"][arm][task]["cluster_scenarios"]
+            assert len(margin_rows) == 3
+            for row_m in margin_rows.values():
+                assert row_m["printed_variance"] == pytest.approx(
+                    block["margins"]["egocentric-10k_minus_epic-kitchens-100"][arm][task]["printed_variance"]
+                )
+
+
+def test_d232_boundary_is_generated_and_judge_agreement_counts_match_their_source(committed: dict[str, Any]) -> None:
+    assert committed["extended_by"] == "D232"
+    assert "## D232" in (_ROOT / "docs" / "DECISIONS.md").read_text()
+    block = committed["ppi_cluster_variance"]
+    dep = json.loads((_ROOT / "data" / "judge_error_dependence_posthoc.json").read_text())
+    for task, row in block["judge_agreement_upper_bound"]["overcall_frames"].items():
+        assert row == dep["error_dependence"][task]["overcall_frames"]
+    assert block["judge_agreement_upper_bound"]["exact_tests_below_alpha"] == dep["summary"]["exact_tests_below_alpha"]
+    text = _REPORT.read_text()
+    assert "## 4. PPI++ intervals: variance-only cluster decomposition" in text
+    assert "## 5. Registered/post-hoc boundary and judge agreement" in text
+    assert "not two independent opinions" in text
+    assert "not a measurement of it" in text
+    assert "No interval is corrected and no registered verdict is re-decided" in text
