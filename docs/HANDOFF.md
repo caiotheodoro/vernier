@@ -408,7 +408,8 @@ None of this describes the tree it sits in; `docs/archive/README.md` has the obj
   artifact receipt under `docs/observations/held-run-owner-packet/`; `make ci-held-owner-packet`,
   `make check-ci-held-owner-packet`) says whether the held evidence is whole and what the
   unchanged gate does after keeping the run held, filing it beside the others, or removing it.
-  The receipt is dated and was read from GitHub once (`make ci-held-owner-packet-observe`); the
+  The receipt is dated, was read from GitHub by `make ci-held-owner-packet-observe`, and keeps each
+  earlier dated fetch beside the digest served again; a refetch serving other bytes is refused. The
   artifact's expiry is on the page. `make ci-held-owner-packet-status` prints what moves with
   every integration and is stored nowhere. It chooses no disposition and writes no entry.
   Each disposition is also applied with git in a clone that has this history
