@@ -27,22 +27,29 @@ Schema 2 (D116) adds three things schema 1 could not say. Where the checkout the
 taken from stands against the version tag and against GitHub `main`: how many commits ahead,
 and whether the paper source is still the tagged one. Whether GitHub carries release assets
 for each tag, and whether an asset is the file Zenodo holds. And which record the concept DOI
-and each version DOI resolve to.
+and each version DOI resolve to. D227 extends schema 2 additively: a newly observed DOI
+resolution also carries its redirect chain, retry attempts, candidate record ids and the
+uncertainty that keeps a redirect target from being reported as a fetched record. Committed
+schema-2 observations without those additive fields still render as they did.
 """
 
 from __future__ import annotations
 
 import argparse
 import hashlib
+import http.client
 import json
 import re
+import ssl
 import subprocess
 import sys
+import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 _ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -98,15 +105,197 @@ _SPACE_COPIES = {
 # Zenodo answers 403 to urllib's default agent; the request is still an anonymous GET.
 _UA = "Mozilla/5.0 (X11; Linux x86_64) vernier-availability-probe"
 
+# Every request this probe makes is an idempotent anonymous GET, so a network-layer failure
+# and a small set of transient HTTP statuses are retried inside the tree. This is the
+# semantics the wave-14 probe had only in an out-of-tree wrapper (the wave-14 verifier's N7):
+# an observation either records how many attempts it took or fails loudly; it is never the
+# product of an unrecorded outer retry loop.
+_RETRY_ATTEMPTS = 3
+_RETRY_BACKOFF_SECONDS = 0.5
+_RETRYABLE_STATUSES = {408, 425, 429, 500, 502, 503, 504}
+_REDIRECT_STATUSES = {301, 302, 303, 307, 308}
+_MAX_REDIRECTS = 10
+_NETWORK_ERRORS = (urllib.error.URLError, TimeoutError, ConnectionError, ssl.SSLError, http.client.HTTPException)
 
-def _get_final(url: str, timeout: float = 60.0) -> tuple[int, bytes, str]:
-    """Status, body, and the URL the request ended at after redirects."""
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Make redirects visible instead of letting urllib collapse them into one answer."""
+
+    def redirect_request(
+        self,
+        req: urllib.request.Request,
+        fp: Any,
+        code: int,
+        msg: str,
+        headers: Any,
+        newurl: str,
+    ) -> urllib.request.Request | None:
+        return None
+
+
+_OPENER = urllib.request.build_opener(_NoRedirect)
+
+
+def _open_once(url: str, timeout: float) -> tuple[int, bytes, str | None]:
+    """One HTTP response, with redirects returned as responses rather than followed."""
     request = urllib.request.Request(url, headers={"User-Agent": _UA})
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
-            return int(response.status), response.read(), str(response.geturl())
+        with _OPENER.open(request, timeout=timeout) as response:
+            return int(response.status), response.read(), response.headers.get("Location")
     except urllib.error.HTTPError as error:
-        return int(error.code), b"", str(error.geturl() or url)
+        # HTTPError is file-like; close it as a response. As before, an error status carries no body.
+        location = error.headers.get("Location") if error.headers is not None else None
+        error.close()
+        return int(error.code), b"", location
+
+
+def _error_record(error: BaseException) -> dict[str, str]:
+    message = str(error).replace("\n", " ")[:240]
+    return {"type": type(error).__name__, "message": message}
+
+
+def _redirect_target(url: str, location: str) -> tuple[str | None, str | None]:
+    target = urllib.parse.urljoin(url, location)
+    if urllib.parse.urlparse(target).scheme.lower() not in {"http", "https"}:
+        return None, f"redirect scheme is not http/https: {urllib.parse.urlparse(target).scheme or 'none'}"
+    return target, None
+
+
+def _follow_redirects_once(url: str, timeout: float) -> dict[str, Any]:
+    """Resolve one attempt manually, keeping each redirect and the first network error."""
+    chain: list[dict[str, Any]] = []
+    current = url
+    for _ in range(_MAX_REDIRECTS + 1):
+        entry: dict[str, Any] = {"url": current, "http_status": None, "location": None}
+        try:
+            status, body, location = _open_once(current, timeout)
+        except _NETWORK_ERRORS as error:
+            entry["error"] = _error_record(error)
+            chain.append(entry)
+            return {
+                "chain": chain,
+                "http_status": None,
+                "body": b"",
+                "final_url": None,
+                "network_error": entry["error"],
+                "redirect_error": None,
+                "redirect_limit_exceeded": False,
+                "unfetched_url": current,
+            }
+        entry.update(http_status=status, location=location)
+        chain.append(entry)
+        if status not in _REDIRECT_STATUSES:
+            return {
+                "chain": chain,
+                "http_status": status,
+                "body": body,
+                "final_url": current,
+                "network_error": None,
+                "redirect_error": None,
+                "redirect_limit_exceeded": False,
+                "unfetched_url": None,
+            }
+        if location is None:
+            return {
+                "chain": chain,
+                "http_status": status,
+                "body": body,
+                "final_url": current,
+                "network_error": None,
+                "redirect_error": "redirect response has no Location header",
+                "redirect_limit_exceeded": False,
+                "unfetched_url": None,
+            }
+        target, redirect_error = _redirect_target(current, location)
+        if target is None:
+            return {
+                "chain": chain,
+                "http_status": status,
+                "body": body,
+                "final_url": current,
+                "network_error": None,
+                "redirect_error": redirect_error,
+                "redirect_limit_exceeded": False,
+                "unfetched_url": None,
+            }
+        current = target
+    return {
+        "chain": chain,
+        "http_status": chain[-1]["http_status"] if chain else None,
+        "body": b"",
+        "final_url": chain[-1]["url"] if chain else None,
+        "network_error": None,
+        "redirect_error": f"more than {_MAX_REDIRECTS} redirects",
+        "redirect_limit_exceeded": True,
+        "unfetched_url": current,
+    }
+
+
+def _fetch_report(
+    url: str,
+    timeout: float = 60.0,
+    attempts: int = _RETRY_ATTEMPTS,
+    sleep: Callable[[float], None] = time.sleep,
+) -> dict[str, Any]:
+    """Fetch with bounded retries, returning the evidence rather than only a bare status.
+
+    A redirect response, a 404 and other ordinary HTTP answers are observations and are not
+    retried. Network-layer failures and the transient statuses in `_RETRYABLE_STATUSES` are.
+    The complete chain is kept for the last attempt and a compact chain for every attempt,
+    because a retry that changed the answer is itself part of the evidence.
+    """
+    outcomes: list[dict[str, Any]] = []
+    outcome: dict[str, Any] | None = None
+    for attempt in range(1, attempts + 1):
+        outcome = _follow_redirects_once(url, timeout)
+        redirect_count = sum(1 for entry in outcome["chain"] if entry["http_status"] in _REDIRECT_STATUSES)
+        outcomes.append(
+            {
+                "attempt": attempt,
+                "http_status": outcome["http_status"],
+                "final_url": outcome["final_url"],
+                "redirect_count": redirect_count,
+                "chain": outcome["chain"],
+                "network_error": outcome["network_error"],
+                "redirect_error": outcome["redirect_error"],
+                "redirect_limit_exceeded": outcome["redirect_limit_exceeded"],
+                "unfetched_url": outcome["unfetched_url"],
+            }
+        )
+        retryable = outcome["network_error"] is not None or outcome["http_status"] in _RETRYABLE_STATUSES
+        if not retryable or attempt == attempts:
+            break
+        sleep(_RETRY_BACKOFF_SECONDS * (2 ** (attempt - 1)))
+    assert outcome is not None  # attempts is a positive constant at every call site
+    return {
+        "url": url,
+        "http_status": outcome["http_status"],
+        "body": outcome["body"],
+        "final_url": outcome["final_url"],
+        "redirect_chain": outcome["chain"],
+        "attempts": outcomes,
+        "n_attempts": len(outcomes),
+        "network_error": outcome["network_error"],
+        "redirect_error": outcome["redirect_error"],
+        "redirect_limit_exceeded": outcome["redirect_limit_exceeded"],
+        "unfetched_url": outcome["unfetched_url"],
+    }
+
+
+def _get_final(url: str, timeout: float = 60.0) -> tuple[int, bytes, str]:
+    """Status, body, and the URL the request ended at after redirects.
+
+    Network errors still fail the probe after the in-tree retries are exhausted; no outer
+    wrapper is needed for the transient failures, and no number of hidden attempts is collapsed
+    into a single success.
+    """
+    report = _fetch_report(url, timeout)
+    if report["network_error"] is not None:
+        error = report["network_error"]
+        raise RuntimeError(
+            f"GET {url} failed after {report['n_attempts']} attempt(s): {error['type']}: {error['message']}"
+        )
+    return int(report["http_status"]), report["body"], str(report["final_url"] or url)
 
 
 def _get(url: str, timeout: float = 60.0) -> tuple[int, bytes]:
@@ -257,6 +446,101 @@ def probe_checkout(github: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _zenodo_record_id(url: object) -> str | None:
+    """A Zenodo record id in a Zenodo `/records/<id>` URL, and nowhere else.
+
+    DOI resolution can end on a broker page, a search page, or another host. A number in such
+    a URL is not evidence about which Zenodo record the DOI names, so only an http(s) URL on
+    the canonical host with the canonical path shape is interpreted. Non-strings are malformed
+    evidence, not record ids.
+    """
+    if not isinstance(url, str) or not url:
+        return None
+    parsed = urllib.parse.urlparse(url)
+    if parsed.scheme.lower() not in {"http", "https"}:
+        return None
+    if parsed.netloc.lower() not in {"zenodo.org", "www.zenodo.org"}:
+        return None
+    match = re.fullmatch(r"/records/(\d+)(?:/.*)?", parsed.path)
+    return match.group(1) if match else None
+
+
+def interpret_doi_resolution(report: dict[str, Any]) -> dict[str, Any]:
+    """Turn a fetch report into an uncertainty-preserving DOI resolution record.
+
+    `record_id` is promoted only when the fetched terminal response is HTTP 200 at a Zenodo
+    `/records/<id>` URL. A record id seen only in a redirect `Location` remains a candidate:
+    it may be exactly the right interpretation, but when the redirect target was not fetched
+    (the wave-14 verifier's 302/no-record-id observation) the probe does not know that Zenodo
+    served that record. The raw chain is kept so a later reader can distinguish the two.
+    """
+    status = report["http_status"]
+    final_url = report["final_url"]
+    final_record = _zenodo_record_id(final_url)
+    confirmed = final_record if status == 200 and final_record else None
+
+    candidates: list[dict[str, str]] = []
+    seen: set[tuple[str, str]] = set()
+
+    def add_candidate(record_id: str, source: str, url: str) -> None:
+        key = (record_id, source)
+        if key not in seen:
+            seen.add(key)
+            candidates.append({"record_id": record_id, "source": source, "url": url})
+
+    for entry in report["redirect_chain"]:
+        location = entry.get("location")
+        if location:
+            target = urllib.parse.urljoin(str(entry["url"]), str(location))
+            record_id = _zenodo_record_id(target)
+            if record_id:
+                add_candidate(record_id, "redirect_location", target)
+    if final_record and final_url:
+        add_candidate(final_record, "final_url", str(final_url))
+
+    network_error = report["network_error"]
+    redirect_error = report["redirect_error"]
+    if confirmed:
+        uncertainty = None
+    elif network_error is not None:
+        uncertainty = (
+            "network error remained after the recorded retries; no HTTP 200 Zenodo record page was fetched, "
+            "so no resolution is established"
+        )
+    elif redirect_error is not None:
+        uncertainty = f"{redirect_error}; no HTTP 200 Zenodo record page was fetched, so no resolution is established"
+    elif status in _REDIRECT_STATUSES:
+        uncertainty = (
+            "the terminal response was a redirect; a candidate record id may be visible in its Location, "
+            "but no HTTP 200 Zenodo record page was fetched"
+        )
+    elif status is None:
+        uncertainty = "no HTTP response was recorded, so no resolution is established"
+    elif status != 200:
+        uncertainty = f"the terminal response was HTTP {status}, not a fetched Zenodo record page"
+    elif not final_record:
+        uncertainty = "the terminal HTTP 200 URL is not a Zenodo /records/<id> URL"
+    else:
+        uncertainty = "the evidence does not establish an HTTP 200 Zenodo record page"
+
+    return {
+        "http_status": status,
+        "record_id": confirmed,
+        "record_id_evidence": "terminal_http_200_zenodo_record_url" if confirmed else "none",
+        "candidate_record_id": candidates[0]["record_id"] if candidates else None,
+        "candidate_record_ids": candidates,
+        "final_url": final_url,
+        "redirect_chain": report["redirect_chain"],
+        "attempts": report["attempts"],
+        "n_attempts": report["n_attempts"],
+        "network_error": network_error,
+        "redirect_error": redirect_error,
+        "redirect_limit_exceeded": report["redirect_limit_exceeded"],
+        "unfetched_url": report["unfetched_url"],
+        "uncertainty": uncertainty,
+    }
+
+
 def probe_zenodo() -> dict[str, Any]:
     status, listing = _get_json(
         f"https://zenodo.org/api/records?q=conceptrecid:{CONCEPT_RECID}&all_versions=true&sort=version"
@@ -285,10 +569,20 @@ def probe_zenodo() -> dict[str, Any]:
     concept_doi = f"10.5281/zenodo.{CONCEPT_RECID}"
     resolution = {}
     for doi in (concept_doi, *(r["doi"] for r in records)):
-        status, _, final = _get_final(f"https://doi.org/{doi}")
-        match = re.search(r"/records/(\d+)", final)
-        resolution[doi] = {"http_status": status, "record_id": match.group(1) if match else None}
-    return {"concept_doi": concept_doi, "records": records, "doi_resolution": resolution}
+        resolution[doi] = interpret_doi_resolution(_fetch_report(f"https://doi.org/{doi}"))
+    return {
+        "concept_doi": concept_doi,
+        "records": records,
+        "doi_resolution": resolution,
+        "probe_policy": {
+            "retry_attempts": _RETRY_ATTEMPTS,
+            "retry_backoff_seconds": _RETRY_BACKOFF_SECONDS,
+            "retry_backoff_multiplier": 2,
+            "retryable_http_statuses": sorted(_RETRYABLE_STATUSES),
+            "max_redirects": _MAX_REDIRECTS,
+            "redirect_statuses": sorted(_REDIRECT_STATUSES),
+        },
+    }
 
 
 def _compare_copies(base: str, copies: dict[str, str], listed: set[str]) -> dict[str, Any]:
@@ -575,16 +869,35 @@ def render(snapshot: dict[str, Any]) -> str:
                 f"{record['publication_date']} | {record['n_creators']} | `{f['key']}` ({f['size']} bytes) | "
                 f"`{f['checksum'].removeprefix('md5:')}` |"
             )
+    detailed_doi = any("uncertainty" in entry or "candidate_record_id" in entry for entry in zen["doi_resolution"].values())
+    if detailed_doi:
+        doi_rows = [
+            "| DOI | HTTP status | Resolves to record | Candidate record | Evidence for the record | Attempts | Uncertainty |",
+            "|---|---|---|---|---|---|---|",
+            *[
+                f"| `{doi}` | {entry['http_status'] if entry['http_status'] is not None else 'no response'} | {entry['record_id'] or 'none'} | "
+                f"{entry.get('candidate_record_id') or 'none'} | {entry.get('record_id_evidence') or 'not recorded'} | "
+                f"{entry.get('n_attempts') or 'not recorded'} | "
+                f"{str(entry.get('uncertainty') or 'none').replace('|', '&#124;')} |"
+                for doi, entry in zen["doi_resolution"].items()
+            ],
+        ]
+    else:
+        # Schema-2 observations already committed do not carry per-attempt evidence. Keep their
+        # rendering byte-stable: retaking a snapshot, not editing history, is what adds detail.
+        doi_rows = [
+            "| DOI | HTTP status | Resolves to record |",
+            "|---|---|---|",
+            *[
+                f"| `{doi}` | {entry['http_status']} | {entry['record_id'] or 'none'} |"
+                for doi, entry in zen["doi_resolution"].items()
+            ],
+        ]
     lines += [
         "",
         "### DOI resolution",
         "",
-        "| DOI | HTTP status | Resolves to record |",
-        "|---|---|---|",
-        *[
-            f"| `{doi}` | {entry['http_status']} | {entry['record_id'] or 'none'} |"
-            for doi, entry in zen["doi_resolution"].items()
-        ],
+        *doi_rows,
         "",
         "## GitHub",
         "",
