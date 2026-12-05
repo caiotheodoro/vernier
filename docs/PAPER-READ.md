@@ -664,18 +664,26 @@ unchanged: no person has read any page.
 
 ## A read by a person
 
-None is recorded. When an author reads the candidate:
+None is recorded. When an author reads the candidate, `docs/PAPER-PERSON-READ-OWNER-PACKET.md`
+(`make paper-person-read-owner-packet`, D223) is the executable packet: it names the PDF and
+each page's digest, states the attestation schema, and holds the rollback controls. In short:
 
-1. Read the PDF whose SHA-256 is `pdf.sha256` in `docs/PAPER-RC.json`.
+1. Read the PDF whose SHA-256 is `pdf.sha256` in `docs/PAPER-RC.json`, at reading size and as
+   printed. The packet's first table is the page accounting for that read; a program's read of
+   the same words is not credit toward it.
 2. Write a decision entry, in the first person or naming the reader, that contains the
    reader's name, that SHA-256 in full, the pages read and what was found.
-3. Add to `reads_by_a_person` in `docs/PAPER-READ-LEDGER.json` an object with `name`, `date`,
-   `pdf_sha256`, `pages`, `decision_entry` and `statement`, and to `reads` a read with
-   `"reader_kind": "person"`, the same entry and SHA-256, and the page text digests of the
-   pages read (from `docs/PAPER-RC.json`, `inspection.pages[].text_sha256`).
-4. `make paper-read-coverage`, commit.
+3. Write the prospective attestation outside the tracked tree with exactly the keys `name`,
+   `date`, `pdf_sha256`, `pages`, `decision_entry` and `statement`, then run
+   `python3 scripts/paper_person_read_owner_packet.py --format-attestation <file>`. It prints
+   the attestation element and the matching `reads` element, with the page text digests of the
+   pages read (from `docs/PAPER-RC.json`, `inspection.pages[].text_sha256`), or refuses. It
+   writes neither.
+4. Only if it validates, add both printed elements to `docs/PAPER-READ-LEDGER.json`; then
+   `make paper-read-accounts`, `make paper-person-read-owner-packet`, commit.
 
-`make check-paper-read-coverage` refuses a person's read without that attestation and an
-attestation whose entry does not hold the name and the SHA-256. It cannot tell who typed the
-entry; the commit's author and the repository's history are what stand behind it. No agent
-working on this repository adds one.
+`make check-paper-read-coverage` refuses a person's read without that attestation, an
+attestation whose entry does not hold the name and the SHA-256, and one whose shape, pages or
+matching read fail the schema. It cannot tell who typed the entry or whether the read happened;
+the commit's author and the repository's history are what stand behind it. No agent working on
+this repository adds one.

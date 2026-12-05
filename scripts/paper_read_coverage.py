@@ -44,6 +44,7 @@ import re
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -383,31 +384,93 @@ def measure(repo: Path, pdf: Path) -> dict[str, Any]:
 # ── the ledger ──────────────────────────────────────────────────────────────────────────────
 
 
-def ledger_problems(repo: Path, ledger: dict[str, Any]) -> list[str]:
-    """What makes a ledger unusable. The rules about people are the point of this function."""
+def attestation_shape_problems(repo: Path, a: Any, label: str, candidate_pages: int) -> list[str]:
+    """Every shape and provenance rule of one attestation, except its pairing with a read.
+
+    This is the executable schema named in the person-read owner packet. Passing it means only
+    that the object is well formed and points at a decision entry that contains the same name
+    and PDF digest; it is not evidence that the named person read a page."""
+    out: list[str] = []
+    if not isinstance(a, dict):
+        return [f"{label} must be an object"]
+    missing = [k for k in ATTESTATION_KEYS if not a.get(k)]
+    if missing:
+        return [f"{label} lacks {', '.join(missing)}"]
+    extra = sorted(set(a) - set(ATTESTATION_KEYS))
+    if extra:
+        out.append(f"{label} holds keys outside the attestation schema: {', '.join(extra)}")
+    if not isinstance(a["name"], str) or not a["name"].strip():
+        out.append(f"{label}: name must be a non-empty string")
+    if not isinstance(a["date"], str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", a["date"]):
+        out.append(f"{label}: date must be YYYY-MM-DD")
+    else:
+        try:
+            date.fromisoformat(a["date"])
+        except ValueError:
+            out.append(f"{label}: date must be a real calendar date")
+    if not isinstance(a["pdf_sha256"], str) or not re.fullmatch(r"[0-9a-f]{64}", a["pdf_sha256"]):
+        out.append(f"{label}: pdf_sha256 must be 64 lowercase hexadecimal characters")
+    pages = a["pages"]
+    if not isinstance(pages, list) or not pages or any(not isinstance(p, int) or isinstance(p, bool) for p in pages):
+        out.append(f"{label}: pages must be a non-empty list of integer page numbers")
+    elif len(set(pages)) != len(pages):
+        out.append(f"{label}: pages must not repeat a page")
+    elif candidate_pages and any(p < 1 or p > candidate_pages for p in pages):
+        out.append(f"{label}: pages must be pages 1 to {candidate_pages} of the candidate PDF")
+    if not isinstance(a["decision_entry"], str) or not re.fullmatch(r"D\d{3}", a["decision_entry"]):
+        out.append(f"{label}: decision_entry must be D followed by three digits")
+    if not isinstance(a["statement"], str) or not a["statement"].strip():
+        out.append(f"{label}: statement must be a non-empty string")
+    entry = prc.read_entry_text(repo, a["decision_entry"]) if isinstance(a["decision_entry"], str) else None
+    if entry is None:
+        out.append(f"{label} names {a['decision_entry']}, which docs/DECISIONS.md does not hold")
+    elif isinstance(a["pdf_sha256"], str) and isinstance(a["name"], str) and (a["pdf_sha256"] not in entry or a["name"] not in entry):
+        out.append(
+            f"{label}: entry {a['decision_entry']} does not contain both the person's name and the "
+            f"PDF's SHA-256 {a['pdf_sha256']}; an attestation is the person's own statement in the decision log"
+        )
+    return out
+
+
+def ledger_problems(repo: Path, ledger: dict[str, Any]) -> list[str]:  # noqa: C901, PLR0912
+    """What makes a ledger unusable. The rules about people are the point of this function.
+
+    An attestation is a small statement-shaped object, not a free-form note: exact keys,
+    typed values, a real date, the candidate PDF's digest, distinct in-range pages, and exactly
+    one matching read of kind `person`. These are shape controls only; they cannot establish
+    that the named person read anything."""
     out: list[str] = []
     if ledger.get("schema") != LEDGER_SCHEMA:
         out.append(f"schema is {ledger.get('schema')!r}, not {LEDGER_SCHEMA!r}")
     decisions = (repo / "docs" / "DECISIONS.md").read_text() if (repo / "docs" / "DECISIONS.md").exists() else ""
     attested = ledger.get("reads_by_a_person", [])
+    if not isinstance(attested, list):
+        out.append("reads_by_a_person must be a list")
+        attested = []
+    candidate_pages = 0
+    rc_path = repo / prc.RECORD
+    if rc_path.exists():
+        try:
+            candidate_pages = int(json.loads(rc_path.read_text())["pdf"]["pages"])
+        except (KeyError, TypeError, ValueError, json.JSONDecodeError):
+            out.append(f"{prc.RECORD} does not give the candidate PDF's page count")
+    well_formed: dict[int, dict[str, Any]] = {}
     for i, a in enumerate(attested):
-        missing = [k for k in ATTESTATION_KEYS if not a.get(k)]
-        if missing:
-            out.append(f"reads_by_a_person[{i}] lacks {', '.join(missing)}")
-            continue
-        entry = prc.read_entry_text(repo, a["decision_entry"])
-        if entry is None:
-            out.append(f"reads_by_a_person[{i}] names {a['decision_entry']}, which docs/DECISIONS.md does not hold")
-        elif a["pdf_sha256"] not in entry or a["name"] not in entry:
-            out.append(
-                f"reads_by_a_person[{i}]: entry {a['decision_entry']} does not contain both the person's name and the "
-                f"PDF's SHA-256 {a['pdf_sha256']}; an attestation is the person's own statement in the decision log"
-            )
+        label = f"reads_by_a_person[{i}]"
+        before = len(out)
+        out.extend(attestation_shape_problems(repo, a, label, candidate_pages))
+        if isinstance(a, dict) and all(a.get(k) for k in ATTESTATION_KEYS):
+            well_formed[i] = a
+        elif len(out) == before:
+            out.append(f"{label} must be an object holding every attestation key")
     seen = set()
+    person_reads: list[dict[str, Any]] = []
     for r in ledger.get("reads", []):
         tag = r.get("entry", "?")
         if r.get("reader_kind") not in READER_KINDS:
             out.append(f"read {tag}: reader_kind must be one of {READER_KINDS}")
+        if r.get("reader_kind") == "person":
+            person_reads.append(r)
         if r.get("reader_kind") == "person" and not any(
             a.get("decision_entry") == tag and a.get("pdf_sha256") == r.get("pdf_sha256") for a in attested
         ):
@@ -419,8 +482,30 @@ def ledger_problems(repo: Path, ledger: dict[str, Any]) -> list[str]:
             out.append(f"read {tag}: no such entry in docs/DECISIONS.md")
         pages = r.get("pages_at_reading_size", [])
         digests = r.get("page_text_sha256", {})
-        if sorted(int(p) for p in digests) != sorted(pages):
+        if not isinstance(pages, list) or any(not isinstance(p, int) or isinstance(p, bool) for p in pages):
+            out.append(f"read {tag}: pages_at_reading_size must be a list of integer page numbers")
+        elif len(set(pages)) != len(pages):
+            out.append(f"read {tag}: pages_at_reading_size must not repeat a page")
+        if not isinstance(digests, dict) or any(
+            not re.fullmatch(r"\d+", str(p)) or not isinstance(d, str) or not re.fullmatch(r"[0-9a-f]{64}", d)
+            for p, d in digests.items()
+        ):
+            out.append(f"read {tag}: page_text_sha256 must map page numbers to 64 lowercase hexadecimal digests")
+        elif sorted(int(p) for p in digests) != sorted(pages):
             out.append(f"read {tag}: page_text_sha256 must hold exactly the pages in pages_at_reading_size")
+    for i, a in well_formed.items():
+        label = f"reads_by_a_person[{i}]"
+        matches = [r for r in person_reads if r.get("entry") == a["decision_entry"]]
+        if not matches:
+            out.append(f"{label} has no matching read of kind 'person' in reads")
+        elif len(matches) != 1:
+            out.append(f"{label} has more than one matching read of kind 'person' in reads")
+        else:
+            read = matches[0]
+            if read.get("pdf_sha256") != a["pdf_sha256"]:
+                out.append(f"{label}: the matching read names another PDF SHA-256")
+            if sorted(read.get("pages_at_reading_size", [])) != sorted(a["pages"]):
+                out.append(f"{label}: the matching read's pages are not the attestation's pages")
     ids = [d.get("id") for d in ledger.get("defects", [])]
     if len(set(ids)) != len(ids):
         out.append("a defect id is listed twice")
