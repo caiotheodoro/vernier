@@ -404,7 +404,9 @@ def test_the_second_lists_were_committed_alone_after_rule_23_and_are_unedited() 
 # with its two boolean keys. Neither second list writes into that record; that entry says the same two things.
 # D206 changed it again: one line in DERIVED for data/deff_interval_calibration_posthoc.json, as D182's did.
 # Neither second list writes into that file; that entry says the same two things.
-_GATE_SINCE_THE_SECOND_LISTS = ("72a9d7b4a261ac35fb7c795319ad0174d1829f1b25160c75a14c896754caf751", "D206")
+# D242 changed it again: rule 24 now has per-record dated boolean keys for the synthetic red-run rehearsal
+# record. Neither second list writes into that record; that entry says the same two things.
+_GATE_SINCE_THE_SECOND_LISTS = ("f47eb9b26306dfb6c1b92c4f73da26111043f718b16f16545f23da84340facc9", "D242")
 
 
 def test_the_gate_is_the_one_the_second_lists_were_written_against_or_an_entry_says_what_changed_it(report: dict[str, Any]) -> None:

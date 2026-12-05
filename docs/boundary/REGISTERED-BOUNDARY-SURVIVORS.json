@@ -11,9 +11,9 @@
     "prose-clause-closed": {
       "kind": "closed-world; no list of phrasings",
       "no_gate_survivors_refused": 55,
-      "standing_files": 38,
+      "standing_files": 39,
       "standing_findings": 118,
-      "standing_in_the_nine_prose_surfaces": 30,
+      "standing_in_the_nine_prose_surfaces": 29,
       "what": "a clause that names a hypothesis whose record says it does not hold carries a negation, a condition or a question"
     },
     "read-data-path-closed": {
@@ -52,7 +52,7 @@
   "decision": "D186",
   "families": {
     "control": {
-      "n": 67,
+      "n": 68,
       "refused_by": {
         "prose-argument-closed": 8,
         "prose-clause-closed": 10,
@@ -164,9 +164,9 @@
       "refused_by_the_gate": 5
     }
   },
-  "fuzz_report_sha256": "dd6b351d6cf5c62d3dca23a6e6e743b7822b07c2f24e737bd46b8444fc6de45c",
+  "fuzz_report_sha256": "af2238a5cb721d312b35a2eda2d75daa5e237966ab1715b84dc589db1c4e94ae",
   "fuzzer_sha256": "e76677dbbe1793149142e84c3be2d9220c20a1f3ccb731dce171e9be59e76b32",
-  "gate_sha256": "72a9d7b4a261ac35fb7c795319ad0174d1829f1b25160c75a14c896754caf751",
+  "gate_sha256": "f47eb9b26306dfb6c1b92c4f73da26111043f718b16f16545f23da84340facc9",
   "heldout_3": {
     "lists": "scripts/registered_boundary_heldout_3.py",
     "lists_commit": "6b6c5a32795ffbaabf79c64d95fea47102969764",
@@ -1196,6 +1196,12 @@
       "what": "docs/R2-REHEARSAL.json: boolean `added.byte_identical_before_and_after` = true, a key listed for this record"
     },
     {
+      "family": "control",
+      "id": "control:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:added.a contradictory same attempt is detected",
+      "refused_by": [],
+      "what": "docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json: boolean `added.a contradictory same attempt is detected` = true, a key listed for this record"
+    },
+    {
       "family": "prose-heldout-3",
       "gate": "passed",
       "id": "prose-heldout-3:README.md:H6 came good.",
@@ -2217,8 +2223,7 @@
         "- **`make distil` reproduces the committed H6 record;",
         "- **The H6 diagnostics are audited (D207).** `scripts/h6_posthoc_audit.py` writes an `audit` block into `data/h6_negative_diagnostics.json` and `data/h6_all_labels_posthoc.json` (leakage, selection, calibration, wording);",
         "`make h6-all-labels` writes `data/h6_all_labels_posthoc.json` and renders `docs/H6-ALL-LABELS-POSTHOC.md`;",
-        "D207 audits the H6 post hoc diagnostics.",
-        "D103 adds the post hoc paired test of net over-calling (`data/net_overcall_posthoc.json`, `make net-overcall`), D104 the exploratory H6 failure diagnostics, D105 the fresh-clone reproduction gate, D106 the release-metadata gate and availability snapshot, and D107 records the integration of those with the R2 audit tooling, the release builder, the privacy/freeze/secret gates and the coverage ledger.",
+        "post hoc paired test of net over-calling (`data/net_overcall_posthoc.json`, `make net-overcall`), D104 the exploratory H6 failure diagnostics, D105 the fresh-clone reproduction gate, D106 the release-metadata gate and availability snapshot, and D107 records the integration of those with the R2 audit tooling, the release builder, the privacy/freeze/secret gates and the coverage ledger.",
         "D108–D116 are the second wave, one entry per branch (uncertainty views, history waiver, CI coverage, build stamp, paper source archive, interval coverage, H6 on all labels, Hub publish plan, availability), and D117 records their integration and the renumbering.",
         "Check the ones that have moved most recently by hand: the H2 table (1.25 / 1.62 / 1.27 and 1.31 / 1.66 / 1.29), the 2,144-vs-2,153 worker count, the decision range (D001–D082), and the two cost figures ($17.63 from the two E2 result files;",
         "The independent review of D071/D072 `WAVES.md` requires has now run (D074): the verdict stands, the numbers reproduce bit-for-bit, and the pre-registration turned out to state H2's threshold two ways;",
@@ -2235,6 +2240,9 @@
       ],
       "docs/MODEL_CARD.md": [
         "H6 pre-registers ≥ 0.80 agreement at ≥ 0.70 coverage on the hand task."
+      ],
+      "docs/OWNER-DECISION-DOSSIER.md": [
+        "- **held_file_sha256**: {\"dinov2-reextraction.json\": \"87d4448fbd37ee81356d4953d79badd6325cb2edfa1b4fe18802049ebf75dd02\", \"h6-predictions-replay.json\": \"6b17cc9786a35ba7e8564da3965523a18fcd1c7d093d98fd66b29b264eed94b6\", \"provenance.json\": \"e29d8e5aa0340cb8662255b4d2dde438ff30895b4ab2d869c1738f3f34462647\"}"
       ],
       "docs/PAPER-READ.md": [
         "the per-corpus sentence of §4 and the H5 sentences of §7 against Table 14;"
