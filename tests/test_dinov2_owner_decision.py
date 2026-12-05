@@ -10,7 +10,9 @@ record, all applied to the same committed reports. These tests hold four things:
 - no alternative is stricter than D141 anywhere it was tried, and the record says of each one
   that passes on the held evidence that it is weaker there;
 - the package changes nothing: the rule module and the gate do not import it, the held run is
-  still held, and the gate still ends with NOT CLOSED.
+  still held, and the gate still ends with NOT CLOSED;
+- a scratch tree with no held-run directory — absent, withdrawn or released — is written and
+  checked without an uncaught error, while the committed run stays held.
 """
 
 from __future__ import annotations
@@ -34,6 +36,73 @@ import dinov2_owner_decision as pkg  # noqa: E402
 @pytest.fixture(scope="module")
 def record() -> dict[str, Any]:
     return pkg.build(_REPO)
+
+
+def _scratch_observation_tree(tmp_path: Path) -> Path:
+    """A small copy of everything the package reads, so a disposition can be rehearsed without touching the held run."""
+    root = tmp_path / "tree"
+    shutil.copytree(_REPO / obs.OBSERVATIONS_DIR, root / obs.OBSERVATIONS_DIR)
+    for rel in (gate.SNAPSHOT, obs.TOLERANCE_SOURCE, pkg.RECORD, pkg.RENDERING):
+        (root / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(_REPO / rel, root / rel)
+    return root
+
+
+def test_the_present_state_is_the_committed_state_and_is_not_rewritten_here(record: dict[str, Any]) -> None:
+    assert obs.held_runs(_REPO) == ["46605091535"]
+    assert record["held_runs"] == ["46605091535"]
+    assert record["after_the_owner_step"]["runs_moved"] == ["46605091535"]
+    assert all(entry["owner_steps"] for entry in record["options"].values())
+
+
+@pytest.mark.parametrize("state", ["absent", "withdrawn", "released"])
+def test_an_absent_held_run_is_written_and_checked_without_an_uncaught_error(
+    state: str, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """The disposition is made only in the scratch tree.
+
+    `absent` is a tree without the held directory or the package's own outputs; `withdrawn` removes the
+    whole held directory from the committed shape; `released` moves the run beside the admitted runs and
+    removes the held directory. The package does not infer or choose either disposition: in each one it
+    must compute the tree in front of it, say that nothing is held, and leave refusal wording to its
+    ordinary generated-file check."""
+    root = _scratch_observation_tree(tmp_path)
+    run = "46605091535"
+    if state == "absent":
+        shutil.rmtree(root / obs.HELD_DIR)
+        (root / pkg.RECORD).unlink()
+        (root / pkg.RENDERING).unlink()
+    elif state == "withdrawn":
+        shutil.rmtree(root / obs.HELD_DIR)
+    else:
+        shutil.move(str(root / obs.HELD_DIR / run), str(root / obs.RUNS_DIR / run))
+        shutil.rmtree(root / obs.HELD_DIR)
+
+    assert pkg.main(["--root", str(root), "--check"]) == 1
+    first = capsys.readouterr()
+    assert "FileNotFoundError" not in first.err + first.out
+    assert "Traceback" not in first.err + first.out
+    if state == "absent":
+        assert "is missing" in first.err
+    else:
+        assert "is not what the committed reports and the rule give now" in first.err
+
+    assert pkg.main(["--root", str(root), "--write"]) == 0
+    written = capsys.readouterr()
+    assert "nothing is held" in written.out
+    assert "NOT DECIDED" not in written.out
+    assert "FileNotFoundError" not in written.err + written.out
+    assert "Traceback" not in written.err + written.out
+
+    record = json.loads((root / pkg.RECORD).read_text())
+    assert "None: no run is held" in (root / pkg.RENDERING).read_text()
+    assert record["held_runs"] == []
+    assert record["after_the_owner_step"]["runs_moved"] == []
+    assert all(entry["owner_steps"] == [] for entry in record["options"].values())
+    if state == "released":
+        assert record["evidence"]["runs"][run]["filed_under"] == obs.RUNS_DIR
+    else:
+        assert run not in record["evidence"]["runs"]
 
 
 def test_the_committed_package_is_what_the_script_computes(record: dict[str, Any]) -> None:

@@ -446,15 +446,24 @@ def _rehearse(root: Path) -> dict[str, Any]:
         moved = obs.held_runs(copy)
         for run in moved:
             shutil.move(str(copy / obs.HELD_DIR / run), str(copy / obs.RUNS_DIR / run))
-        shutil.rmtree(copy / obs.HELD_DIR)
+        held_dir = copy / obs.HELD_DIR
+        if held_dir.exists():
+            shutil.rmtree(held_dir)
         gate_findings, _ = gate.check(copy)
         admitted = obs.collect(copy)
+        what = (
+            f"a scratch copy of {obs.OBSERVATIONS_DIR}/, {gate.SNAPSHOT} and {obs.TOLERANCE_SOURCE}; the held run(s) moved to "
+            f"{obs.RUNS_DIR}/ and {obs.HELD_DIR}/ removed, which is the step D164 leaves to the owner. The copy has no git "
+            "history, so the gate does not check artifact digests against their commits there; the committed tree's gate does"
+        )
+        if not moved:
+            what = (
+                f"a scratch copy of {obs.OBSERVATIONS_DIR}/, {gate.SNAPSHOT} and {obs.TOLERANCE_SOURCE}; no run is filed under "
+                f"{obs.HELD_DIR}/, so nothing moves. The copy has no git history, so the gate does not check artifact digests "
+                "against their commits there; the committed tree's gate does"
+            )
         return {
-            "what": (
-                f"a scratch copy of {obs.OBSERVATIONS_DIR}/, {gate.SNAPSHOT} and {obs.TOLERANCE_SOURCE}; the held run(s) moved to "
-                f"{obs.RUNS_DIR}/ and {obs.HELD_DIR}/ removed, which is the step D164 leaves to the owner. The copy has no git "
-                "history, so the gate does not check artifact digests against their commits there; the committed tree's gate does"
-            ),
+            "what": what,
             "runs_moved": moved,
             "unchanged_gate": {"refuses": bool(gate_findings), "findings": gate_findings},
             "options": {option: _verdict(option, copy, admitted) for option in OPTIONS},
@@ -465,6 +474,8 @@ def _rehearse(root: Path) -> dict[str, Any]:
 
 
 def _steps(option: str, held: list[str]) -> list[str]:
+    if not held:
+        return []
     move = [f"git mv {obs.HELD_DIR}/{run} {obs.RUNS_DIR}/{run}" for run in held] + [
         f"git rm {obs.HELD_DIR}/{obs.HELD_RECORD}",
         "tests/test_dinov2_tolerances.py: move the held run's pins from _HELD_PINNED to _PINNED under their new paths, and "
@@ -659,7 +670,10 @@ def render_markdown(record: dict[str, Any]) -> str:
         lines += [f"- In arrival order: {order}.", "- A machine not on file, feature difference accepted:"]
         for label in ("admitted_only", "everything_committed"):
             lines.append(f"  - on {label.replace('_', ' ')}: {_intervals(record['next_machine'][label]['feature'][option])}")
-        lines += ["", "The owner's steps:", ""] + [f"{i}. {step}" for i, step in enumerate(o["owner_steps"], 1)] + [""]
+        step_lines = [f"{i}. {step}" for i, step in enumerate(o["owner_steps"], 1)]
+        if not step_lines:
+            step_lines = ["- None: no run is held; the package records the tree and chooses nothing."]
+        lines += ["", "The owner's steps:", ""] + step_lines + [""]
     refit = record["affirm_and_refit"]
     lines += [
         "## Affirming D141 and resetting the constants",
@@ -704,6 +718,8 @@ def render_markdown(record: dict[str, Any]) -> str:
 def template(option: str, record: dict[str, Any]) -> str:
     o = record["options"][option]
     steps = "\n".join(f"{i}. {step}" for i, step in enumerate(o["owner_steps"], 1))
+    if not steps:
+        steps = "No steps: no run is held; the package records the tree and chooses nothing."
     return (
         f"## D<next> — The owner's decision on D141's comparison between machines: `{option}` (<date> UTC)\n\n"
         f"Decided by the repository's owner. Option `{option}` of `{RECORD}`: {o['compares']}.\n\n"
@@ -761,6 +777,8 @@ def main(argv: list[str] | None = None) -> int:
             f"dinov2-owner-decision: NOT DECIDED: run(s) {', '.join(held)} are held and no option is chosen here; "
             "the dated entry that chooses one is the owner's (D141, D164)."
         )
+    else:
+        print("dinov2-owner-decision: nothing is held; the package records the committed reports as they stand and chooses nothing.")
     return 0
 
 
