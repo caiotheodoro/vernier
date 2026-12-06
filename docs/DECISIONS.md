@@ -7994,7 +7994,7 @@ Written on `hillclimb/w20-integrated-vernier`, cut from `7f300c3aa5ced6d8d917c6a
 
 **Reversal.** Revert the integration merge and integration-authored commits in reverse order. The accepted lanes, archive-closure objects, citation completeness rows, generated readiness packets, held-run rehearsal output and this composition account leave the branch together. Reversal does not erase GitHub-hosted failures already observed, does not make run `47658619664` or any worker run green, does not decide any owner or held-run question, and does not close wave 20.
 
-## D283 — The red-ledger close tail is one strict ordered operation, and wave 20's finished red evidence is carried forward without a close claim (2026-12-06 UTC)
+## D285 — The red-ledger close tail is one strict ordered operation, and wave 20's finished red evidence is carried forward without a close claim (2026-12-06 UTC)
 
 Written on `hillclimb/w21/vernier-redledger-strict-tail-closechain-endgame`, cut from `8104946be5b91b0400ca157ff956a7d3e8ae935b` (`hillclimb/w20-integrated-vernier`). Post hoc close-order tooling and hosted-run evidence accounting only. No registered analysis, label, membership file, frozen input, registered record, registered section or lock file is changed. No owner question, waiver question, held-run disposition, publication, deposit, tag, pull-request, arXiv or close question is decided; all remain NOT DECIDED. No red hosted run is represented as green.
 
