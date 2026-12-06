@@ -102,13 +102,13 @@
   },
   "removal_rehearsal": {
     "generated_by": "scripts/history_waiver_followup.py rehearse-removal --validate",
-    "observed_at": "2026-12-06T08:59:03Z",
-    "head_commit": "c498f335552b943fe97b364b6dc02b2142a90cbd",
+    "observed_at": "2026-12-06T21:49:49Z",
+    "head_commit": "6469fa7840d6bdb78c087f94a07c99e7e6a60634",
     "worktree_clean": true,
-    "removal_inputs_sha256": "f372e2c1989180aebaa47ca7e5e496db81e06b3dd1299dc8cdc55f7a9ab0b9a1",
+    "removal_inputs_sha256": "93b818efcfa4ec1f50ae94037e3dba5ea4bce975743b5153276826004aebbf67",
     "python": "3.11.18",
     "validate_requested": true,
-    "scratch_remote_refs": 165,
+    "scratch_remote_refs": 236,
     "refs_deleted_on_the_scratch_remote": [
       "hillclimb/w1/vernier-artifact-release"
     ],
@@ -125,7 +125,7 @@
             "23 passed, 1 skipped"
           ],
           "test_files_failed": [],
-          "log_sha256": "6eb84a8dead19d0a99505bea209594c04e8045e338f722edf8828d7633b2ecdf",
+          "log_sha256": "8250d34774ad5077c9f0799c0e87fe7d9f80e3d6ceae4cc980e31306bfacbfbd",
           "changed": []
         },
         "ok": true
@@ -169,7 +169,7 @@
         "expect": "the text before is a prefix of the text after; one entry appended, numbered next",
         "observed": {
           "appended": [
-            "D262"
+            "D292"
           ]
         },
         "ok": true
@@ -269,7 +269,7 @@
         "observed": {
           "exit": 2,
           "pytest": [
-            "4 failed, 3776 passed, 25 skipped"
+            "12 failed, 3972 passed, 26 skipped"
           ],
           "targets_failed": [
             "check-hf-publish",
@@ -278,10 +278,17 @@
           ],
           "test_files_failed": [
             "tests/test_check_release_metadata.py",
+            "tests/test_close_verifier_adversarial_audit.py",
+            "tests/test_heldrun_rehearsal_execution_readiness.py",
             "tests/test_hf_publish.py",
-            "tests/test_snapshot_freshness.py"
+            "tests/test_owner_publication_cascade.py",
+            "tests/test_snapshot_freshness.py",
+            "tests/test_validation_log_hosted_artifact.py",
+            "tests/test_w20_integration_audit.py"
           ],
-          "also_changed": [],
+          "also_changed": [
+            "docs/POSTDELETE-EXECUTION-READINESS.json"
+          ],
           "baseline_test_files_failed": [],
           "expected_test_files": [
             "tests/test_check_release_metadata.py",
@@ -289,12 +296,12 @@
             "tests/test_snapshot_freshness.py"
           ],
           "rule": "D211: the three required snapshot test files fail; a conditional one fails if and only if it failed before the removal",
-          "log_sha256": "684da2e15e7d2925c8c8cbc60381764d77ac220b71fd600123981596180de1f2"
+          "log_sha256": "ef359416374659e411de725fb2985465207556e45341b6452371ea1113edf9a9"
         },
-        "ok": true
+        "ok": false
       }
     ],
-    "all_ok": true,
+    "all_ok": false,
     "validate_ran": true
   }
 }
