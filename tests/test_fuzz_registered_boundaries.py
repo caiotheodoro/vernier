@@ -290,7 +290,10 @@ def test_the_baseline_corpus_has_no_missing_or_extra_mutant_keys(report: dict[st
 
 
 def test_the_rules_1_22_corpus_has_no_missing_or_extra_mutant_keys(report: dict[str, Any]) -> None:
-    before = json.loads((_ROOT / _BEFORE_JSON).read_text())
+    before_path = _ROOT / _BEFORE_JSON
+    before = json.loads(before_path.read_text())
+    assert before_path.stat().st_size <= 1 << 20, "the dated comparison is release evidence; compact JSON keeps it inside the tracked-file cap"
+    assert json.dumps(before, indent=0, sort_keys=True) + "\n" == before_path.read_text()
     _assert_no_missing_or_extra_mutant_keys(report, before, "the rules-1-22 comparison")
 
 
@@ -343,6 +346,8 @@ def test_the_makefile_runs_the_fuzzer_and_validate_does_not() -> None:
     ):
         block = makefile.split(f"\n{target}:", 1)[1].split("\n\n", 1)[0] + "\n"
         assert command in block, target
+    rules_block = makefile.split("\nregistered-boundary-fuzz-rules-1-22:", 1)[1].split("\n\n", 1)[0]
+    assert f"python3 scripts/compact_json.py {_BEFORE_JSON}" in rules_block
     validate = makefile.split("\nvalidate:", 1)[1].split("\n", 1)[0]
     assert "registered-boundary-fuzz" not in validate
     assert "check-registered-boundaries" in validate
@@ -455,6 +460,9 @@ _CONTROLS_THE_EARLIER_GATE_REFUSES = (
     # admitted under rule 24 in D242); the rules-1-22 gate has neither the record nor a per-record
     # list that would admit the control.
     "control:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:added.a contradictory same attempt is detected",
+    # The wave-16 red-run rehearsal record is the same kind of later admission under D243: the
+    # earlier gate has neither the record nor its per-record key list.
+    "control:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.close_judgement_refuses_every_red_head",
 )
 
 
@@ -477,8 +485,8 @@ def test_the_first_read_list_is_counted_under_the_gate_it_was_held_out_against()
     # The other controls are exactly the tuple above. Each adds or turns over a boolean its own
     # record's current list allows, under a key or record added after the earlier gate was committed:
     # the privacy-absence key in the tenth wave (D185), the privacy-close-attacks record whose control
-    # stopped adding a finding under D188, and the synthetic red-run rehearsal record admitted in D242. The earlier
-    # gate's single list has none of those keys and refuses each control.
+    # stopped adding a finding under D188, and the two red-run rehearsal records admitted in D242/D243. The earlier
+    # gate's single list has none of those keys or records and refuses each control.
     controls_before = [m for m in before["mutants"] if m["family"] == "control"]
     controls_now = [m for m in now["mutants"] if m["family"] == "control"]
     differ = [b["id"] for b, n in zip(controls_before, controls_now, strict=True) if b != n]

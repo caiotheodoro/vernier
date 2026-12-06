@@ -7,16 +7,28 @@ reordered so a later negation wins (it has happened here: see the `responses.jso
 promises that no image leaves except the Space's thumbnail atlas, and
 `scripts/export_hf_dataset.py` promises "No image bytes, ever". Those are checked here by
 content (magic bytes and embedded base64), not by file extension.
+
+The single binary shape understood here is the evidence archive's hosted validation-log zip.
+It is not an extension allowlist: digest name, manifest classification, artifact digest/size,
+single canonical UTF-8 log member, bounded decompression and embedded-image scanning are all
+checked below, and every other zip remains forbidden.
 """
 
 from __future__ import annotations
 
 import argparse
 import fnmatch
+import hashlib
+import io
+import json
 import re
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
+from typing import Any
+
+import evidence_archive
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 
@@ -72,6 +84,79 @@ _MAGIC: tuple[tuple[bytes, int, str], ...] = (
 _EMBEDDED = re.compile(
     rb"(?:data:image/[a-z0-9.+-]+;base64,|(?<![A-Za-z0-9+/])(?:/9j/4AAQ|iVBORw0KGgo|UklGR))[A-Za-z0-9+/]{64,}"
 )
+# Rule 15 of the evidence archive is the one binary exception this gate understands. The
+# exception is evidentiary, not a general zip allowlist: the object name must be the digest of
+# the served bytes, the manifest must file those bytes as a hosted validation-log artifact, the
+# zip must hold exactly one canonical UTF-8 validate.log, and that log must not smuggle the
+# image data this gate exists to keep out. `evidence_archive` reads the member too; the small
+# independent read here is deliberate, because release hygiene runs in the pre-commit gate where
+# the archive's richer provenance checks do not.
+_ARCHIVE_VALIDATION_ZIP = re.compile(r"^docs/archive/objects/([0-9a-f]{64})\.zip$")
+MAX_VALIDATION_LOG_MEMBER_BYTES = 16 << 20
+
+
+def _archived_validation_log_findings(root: Path, rel: str, data: bytes) -> list[str] | None:
+    """Findings for the narrow hosted-validation-log zip exception, or None when `rel` is not one."""
+    match = _ARCHIVE_VALIDATION_ZIP.fullmatch(rel)
+    if match is None:
+        return None
+    findings: list[str] = []
+    digest = hashlib.sha256(data).hexdigest()
+    if digest != match.group(1):
+        findings.append(f"{rel}: archive object name is not the SHA-256 of the zip bytes")
+    manifest_path = root / evidence_archive.MANIFEST
+    entries: list[dict[str, Any]] = []
+    if not manifest_path.is_file():
+        findings.append(f"{rel}: {evidence_archive.MANIFEST} is absent, so nothing classifies the zip as validation evidence")
+    else:
+        try:
+            manifest = json.loads(manifest_path.read_text())
+        except json.JSONDecodeError as exc:
+            findings.append(f"{rel}: {evidence_archive.MANIFEST} is not readable JSON: {exc}")
+            manifest = {}
+        objects = manifest.get("objects", []) if isinstance(manifest, dict) else []
+        if not isinstance(manifest, dict) or not isinstance(objects, list):
+            findings.append(f"{rel}: {evidence_archive.MANIFEST} does not hold an object list")
+            objects = []
+        entries = [
+            entry for entry in objects
+            if isinstance(entry, dict) and entry.get("object") == rel and entry.get("kind") == evidence_archive.HOSTED_VALIDATION_LOG
+        ]
+        if len(entries) != 1:
+            findings.append(f"{rel}: the evidence manifest files it as a hosted validation-log artifact {len(entries)} time(s), not once")
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as zipped:
+            infos = [info for info in zipped.infolist() if not info.is_dir()]
+            if len(infos) == 1 and infos[0].file_size > MAX_VALIDATION_LOG_MEMBER_BYTES:
+                findings.append(f"{rel}: validate.log decompresses to {infos[0].file_size} bytes, over the {MAX_VALIDATION_LOG_MEMBER_BYTES}-byte inspection cap")
+                return findings
+    except (OSError, RuntimeError, zipfile.BadZipFile):
+        pass  # the archive inspector below reports the unreadable zip precisely
+    facts, internal = evidence_archive.inspect_hosted_validation_log_zip(data)
+    findings.extend(f"{rel}: {finding}" for finding in internal)
+    if entries:
+        if entries[0].get("sha256") != digest or entries[0].get("bytes") != len(data):
+            findings.append(f"{rel}: the manifest object digest or byte count is not the zip bytes")
+        artifact_value = entries[0].get("artifact")
+        artifact: dict[str, Any] = artifact_value if isinstance(artifact_value, dict) else {}
+        if artifact.get("digest") != f"sha256:{digest}" or artifact.get("size_in_bytes") != len(data):
+            findings.append(f"{rel}: the manifest's artifact digest or byte count is not the zip bytes")
+    if internal:
+        return findings
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as zipped:
+            info = next(item for item in zipped.infolist() if not item.is_dir())
+            if info.file_size > MAX_VALIDATION_LOG_MEMBER_BYTES:
+                findings.append(f"{rel}: validate.log decompresses to {info.file_size} bytes, over the {MAX_VALIDATION_LOG_MEMBER_BYTES}-byte inspection cap")
+            else:
+                payload = zipped.read(info)
+                if _EMBEDDED.search(payload):
+                    findings.append(f"{rel}: validate.log embeds base64 image data")
+    except (StopIteration, OSError, RuntimeError, zipfile.BadZipFile) as exc:
+        findings.append(f"{rel}: could not inspect the archived validation log member: {exc}")
+    if facts.get("zip_sha256") != digest:
+        findings.append(f"{rel}: the archive inspector and release hygiene disagree on the zip digest")
+    return findings
 
 
 def _matches(path: str, globs: tuple[str, ...]) -> bool:
@@ -99,7 +184,10 @@ def check_file(root: Path, rel: str, *, size_cap: bool) -> list[str]:
     allowed = _matches(rel, ALLOWED_PATHS)
     if path.is_symlink():
         return [f"{rel}: symlink (a release copy may follow it out of the tree)"]
-    if _matches(rel.lower(), FORBIDDEN_NAMES) and not allowed:
+    archived_validation = _archived_validation_log_findings(root, rel, path.read_bytes()) if rel.startswith("docs/archive/objects/") else None
+    if archived_validation is not None:
+        findings.extend(archived_validation)
+    elif _matches(rel.lower(), FORBIDDEN_NAMES) and not allowed:
         findings.append(f"{rel}: forbidden file type")
     size = path.stat().st_size
     if size_cap and size > MAX_TRACKED_BYTES and not _matches(rel, LARGE_ALLOWED):

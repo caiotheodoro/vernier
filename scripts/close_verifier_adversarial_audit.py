@@ -226,13 +226,25 @@ def _comparison(main: dict[str, Any], other: dict[str, Any]) -> dict[str, Any]:
 
 
 def boundary_surfaces(root: Path) -> dict[str, Any]:
-    """The corpus consistency of the committed fuzz reports and the pinned adoption sentence."""
+    """The corpus consistency of the committed fuzz reports and the D246 adoption-provenance state.
+
+    D246 deliberately changed the adoption control: the immutable decision entry is history and is
+    not edited when a retaken adoption record moves. Requiring the current generated sentence to
+    appear verbatim in that old entry would therefore mark the intended design incomplete forever.
+    The current control is whether the generated provenance record is fresh, whether the adoption
+    inputs it names still match this tree, and whether its historical/current relation is disclosed.
+    """
     main = _load_json(root, FUZZ)
     baseline = _load_json(root, FUZZ_BASELINE)
     rules = _load_json(root, FUZZ_RULES_1_22)
-    decisions = (root / DECISIONS).read_text()
-    figures = adoption.decision_figures(json.loads((root / adoption.REPORT_JSON).read_text()))
+    report = json.loads((root / adoption.REPORT_JSON).read_text())
+    figures = adoption.decision_figures(report)
     count = re.search(r"One run decided (\d+) mutants;", figures)
+    provenance = adoption.build_provenance(root, report)
+    provenance_json = adoption.render_provenance_json(provenance)
+    provenance_md = adoption.render_provenance_md(provenance)
+    inputs = provenance["adoption_surface"]["input_digests"]
+    differing_inputs = sorted(name for name, row in inputs.items() if row["relation"] != "matches")
     out: dict[str, Any] = {
         "main_report": {
             "mutant_rows": len(main.get("mutants") or []),
@@ -241,15 +253,24 @@ def boundary_surfaces(root: Path) -> dict[str, Any]:
         },
         "baseline_comparison": _comparison(main, baseline),
         "rules_1_22_comparison": _comparison(main, rules),
-        "adoption_figures": {
-            "mutants_in_generated_sentence": int(count.group(1)) if count else None,
-            "generated_sentence_is_in_decision_entry": figures in decisions,
+        "adoption_provenance": {
+            "mutants_in_current_generated_sentence": int(count.group(1)) if count else None,
+            "historical_sentence_source": "extracted from the immutable adoption decision entry",
+            "relation": provenance["relation"],
+            "mutant_count_delta": provenance["mutant_count_delta"],
+            "provenance_json_is_current": (root / adoption.PROVENANCE_JSON).read_text() == provenance_json,
+            "provenance_md_is_current": (root / adoption.PROVENANCE_MD).read_text() == provenance_md,
+            "input_digests_all_match": not differing_inputs,
+            "input_digests_differing": differing_inputs,
         },
     }
+    adoption_state = out["adoption_provenance"]
     out["retake_incomplete"] = bool(
         not out["baseline_comparison"]["same_corpus_in_order"]
         or not out["rules_1_22_comparison"]["same_corpus_in_order"]
-        or not out["adoption_figures"]["generated_sentence_is_in_decision_entry"]
+        or not adoption_state["provenance_json_is_current"]
+        or not adoption_state["provenance_md_is_current"]
+        or not adoption_state["input_digests_all_match"]
     )
     return out
 
@@ -408,7 +429,10 @@ def render_md(report: dict[str, Any]) -> str:
         f"- Held-run in-history rehearsal fresh: {_yes_no(held['fresh'])}; findings: {held['finding_count']}.",
         f"- Boundary baseline corpus same as main report: {_yes_no(boundary['baseline_comparison']['same_corpus_in_order'])}; "
         f"rules-1-22 corpus same: {_yes_no(boundary['rules_1_22_comparison']['same_corpus_in_order'])}.",
-        f"- Boundary adoption generated sentence is in its decision entry: {_yes_no(boundary['adoption_figures']['generated_sentence_is_in_decision_entry'])}.",
+        f"- Boundary adoption provenance current (JSON/Markdown): {_yes_no(boundary['adoption_provenance']['provenance_json_is_current'])}/"
+        f"{_yes_no(boundary['adoption_provenance']['provenance_md_is_current'])}; input digests all match: "
+        f"{_yes_no(boundary['adoption_provenance']['input_digests_all_match'])}; historical/current relation: "
+        f"{boundary['adoption_provenance']['relation']} (delta {boundary['adoption_provenance']['mutant_count_delta']}).",
         f"- Owner-decision dossier is a close-chain record: {_yes_no(cascade['represented_as_a_close_chain_record'])}; "
         f"cascade gap: {_yes_no(cascade['cascade_gap'])}.",
         f"- Strict mypy is declared and the Makefile target covers src/tests/scripts/cloud: "
