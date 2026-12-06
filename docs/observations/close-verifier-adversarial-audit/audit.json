@@ -75,17 +75,17 @@
     "scientific_verdicts_moved": "none"
   },
   "held_run_owner_packet": {
-    "finding_count": 1,
-    "first_finding": "docs/observations/held-run-owner-packet/history-rehearsal.json was taken on other reports, tolerance source or gate programs than the ones here (gate/tolerance program input(s): changed scripts/evidence_archive.py): retake it with `python3 scripts/ci_held_owner_packet.py --rehearse-in-history`",
-    "fresh": false,
+    "finding_count": 0,
+    "first_finding": null,
+    "fresh": true,
     "notes": [
-      "rehearsed in clones of ee676a8d810d (2026-12-06T03:43:59Z): after `retain`, the rewrites and completion, 0 of 4 gate(s) refuse",
-      "rehearsed in clones of ee676a8d810d (2026-12-06T03:43:59Z): after `release`, the rewrites and completion, 1 of 4 gate(s) refuse (scripts/check_ci_observations.py)",
-      "rehearsed in clones of ee676a8d810d (2026-12-06T03:43:59Z): after `withdraw`, the rewrites and completion, 0 of 4 gate(s) refuse"
+      "rehearsed in clones of 0cbc42a8ec30 (2026-12-06T08:49:00Z): after `retain`, the rewrites and completion, 0 of 4 gate(s) refuse",
+      "rehearsed in clones of 0cbc42a8ec30 (2026-12-06T08:49:00Z): after `release`, the rewrites and completion, 1 of 4 gate(s) refuse (scripts/check_ci_observations.py)",
+      "rehearsed in clones of 0cbc42a8ec30 (2026-12-06T08:49:00Z): after `withdraw`, the rewrites and completion, 0 of 4 gate(s) refuse"
     ],
-    "rehearsal_commit": "ee676a8d810db0d5023e55c6aa46da03d9d947c9",
+    "rehearsal_commit": "0cbc42a8ec30772c04d98b650e0da40a9f9fa85a",
     "rehearsal_present": true,
-    "rehearsal_taken_utc": "2026-12-06T03:43:59Z",
+    "rehearsal_taken_utc": "2026-12-06T08:49:00Z",
     "what": "Freshness is the packet's own input digest check. This audit does not run the multi-clone rehearsal; it reports whether the committed rehearsal is of the bytes here."
   },
   "input": {
@@ -96,8 +96,7 @@
     "verdict": "needs-fix"
   },
   "open_items": [
-    "B1:red-run-evidence-not-carried",
-    "B2:held-run-history-rehearsal-stale"
+    "B1:red-run-evidence-not-carried"
   ],
   "owner_decision_dossier_cascade": {
     "cascade_gap": false,
