@@ -3,10 +3,10 @@
   "preflight": null,
   "runbook_rehearsal": {
     "generated_by": "scripts/history_waiver_owner.py rehearse-runbook",
-    "observed_at": "2026-12-05T17:11:19Z",
-    "head_commit": "e4e5a673271410f6b347081efe87894731305062",
+    "observed_at": "2026-12-06T10:23:33Z",
+    "head_commit": "3e107a9ac51c0b92692a74701fcb961eab9001a1",
     "worktree_clean": true,
-    "removal_inputs_sha256": "1aef12ca4d1aa63837d79b484832ffeb687f7a29507d994267cd86de76ec6c99",
+    "removal_inputs_sha256": "f372e2c1989180aebaa47ca7e5e496db81e06b3dd1299dc8cdc55f7a9ab0b9a1",
     "runbook_sha256": "1239221336cbd0765c2e77ae780f0393db8c7baff4c3c8b6d39c9784825a1054",
     "commands": {
       "1": [
@@ -41,7 +41,7 @@
     },
     "python": "3.11.18",
     "git": "2.56.0",
-    "scratch_remote_refs": 169,
+    "scratch_remote_refs": 165,
     "refs_reaching_the_blob_on_the_scratch_remote": [
       "hillclimb/w1/vernier-artifact-release"
     ],
@@ -55,7 +55,8 @@
             0,
             0
           ],
-          "tip_as_expected": true
+          "tip_as_expected": true,
+          "said": "ing ref is stale (`git fetch origin --prune` was run)\n  --   GitHub's API: forks, pull requests, branch protection, compare (not required for a GO)  [\"not asked: the remote is not a GitHub repository\"]\n  note: HEAD is 1 commit(s) past the commit the post-delete path was rehearsed on; 2 file(s) differ, 0 of them code or gate configuration.\nhistory-waiver-owner: GO. Every check holds. This command deleted nothing; the next steps are the owner's:\n    git bundle create ../vernier-artifact-release-6fc2a3a.bundle origin/hillclimb/w1/vernier-artifact-release ^b08d4fa83c33b95534af2bfad3a230e0f064a9a3\n    git bundle verify ../vernier-artifact-release-6fc2a3a.bundle\n    sha256sum ../vernier-artifact-release-6fc2a3a.bundle\n    python3 scripts/history_waiver_owner.py bundle ../vernier-artifact-release-6fc2a3a.bundle\n    git push origin --delete --force-with-lease=refs/heads/hillclimb/w1/vernier-artifact-release:6fc2a3ae0a2e11dd5d592d31b71d825fbaa20351 refs/heads/hillclimb/w1/vernier-artifact-release\n    git fetch origin --prune\n  then steps 4 to 6 of docs/HISTORY-WAIVER-CLEANUP.md.\nmake[1]: Leaving directory '/tmp/vernier-waiver-runbook-6crmcn95/work'\n\n6fc2a3ae0a2e11dd5d592d31b71d825fbaa20351\n"
         },
         "ok": true
       },
@@ -116,7 +117,7 @@
       },
       {
         "step": "step 4 as printed",
-        "expect": "every line exits 0; exactly the seven files the removal names change; the postdelete check, which the step runs, passes on the tree it leaves",
+        "expect": "every line exits 0; exactly the seven removal files plus the cascaded owner-dossier files change; the postdelete check, which the step runs, passes on the tree it leaves",
         "observed": {
           "exits": [
             0,
@@ -127,6 +128,8 @@
             "docs/HANDOFF.md",
             "docs/HISTORY-WAIVER-CLEANUP.json",
             "docs/HISTORY-WAIVER-CLEANUP.md",
+            "docs/OWNER-DECISION-DOSSIER.json",
+            "docs/OWNER-DECISION-DOSSIER.md",
             "docs/PRIVACY-CI.md",
             "docs/patches/history-waiver-removal.patch",
             "scripts/secret_scan.py"
