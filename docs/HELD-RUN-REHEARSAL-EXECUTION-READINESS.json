@@ -2,7 +2,7 @@
  "authority_inputs": [
   {
    "path": "Makefile",
-   "sha256": "85ab2d4f80ea29c91d32b8b5b34780ddfae497bea45510527f88c2e9b1164a40"
+   "sha256": "9bcc9c3b9def4b65895d07d774911593d8c764261b6f63488d8c71148bbe255d"
   },
   {
    "path": "scripts/heldrun_rehearsal_execution_readiness.py",
@@ -18,7 +18,7 @@
   },
   {
    "path": "scripts/close_chain.py",
-   "sha256": "f82c4834eeeeb8124adbf90d9433f2e97fb9cb041d2bab7388e89782eb306587"
+   "sha256": "0755d8b0e1b05b13085e87405d45ff9004fb781d782a8587b650d6e5f2d89b47"
   },
   {
    "path": "scripts/dinov2_owner_decision.py",

@@ -196,14 +196,15 @@ def test_this_repository_holds_the_real_wave_sixteen_hosted_validation_log_artif
     entries = [e for e in manifest["objects"] if e.get("kind") == ea.HOSTED_VALIDATION_LOG]
     by_run = {str((e.get("run") or {}).get("id")): e for e in entries}
     # The three wave-sixteen artifacts the test was written against, plus the wave-eighteen
-    # push-one run 47645210443 archived red under D265/D267: the archive grows by accretion and
-    # no entry is rewritten.
-    assert sorted(by_run) == ["47569991540", "47571117296", "47571313754", "47645210443"]
+    # push-one run 47645210443 archived red under D265/D267 and the wave-twenty final run
+    # 47685294283 archived red under D284: the archive grows by accretion and no entry is rewritten.
+    assert sorted(by_run) == ["47569991540", "47571117296", "47571313754", "47645210443", "47685294283"]
     expected_heads = {
         "47569991540": "724980b4f708adb4871bfb40861de0d93c1d53af",
         "47571117296": "a88a8b6eeee6230c1fb38cc8cce66f4e9afda2b9",
         "47571313754": "e2aeade1dd323d93c058d0de84d11a562cf87cc1",
         "47645210443": "aabe389e4964d91ab38764eb3cf306085f792b4f",
+        "47685294283": "8104946be5b91b0400ca157ff956a7d3e8ae935b",
     }
     for run_id, head in expected_heads.items():
         entry = by_run[run_id]
@@ -213,7 +214,7 @@ def test_this_repository_holds_the_real_wave_sixteen_hosted_validation_log_artif
         assert entry["validation_log"]["provenance"]["rc"] == "2"
         assert entry["artifact"]["digest"] == "sha256:" + entry["sha256"]
     findings, held = ea.hosted_validation_log_errors(_REPO, manifest)
-    assert findings == [] and len(held) == 4
+    assert findings == [] and len(held) == 5
     index = (_REPO / ea.INDEX).read_text()
     assert "| 47571313754 | `e2aeade1dd32` |" in index and "| 2 | failure |" in index
 
