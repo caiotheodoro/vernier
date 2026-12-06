@@ -834,6 +834,13 @@ def build(root: Path) -> dict[str, Any]:
         "consistency_checks": consistency_checks(questions),
         "evidence": evidence_files(root),
         "positional_inputs": positional_inputs(root),
+        "semantic_inputs_not_byte_pinned": [
+            {
+                "file": PRIVACY_ABSENCE,
+                "fields_read": ["private.present", "private.comparison_ran", "receipt_in_tree", "findings.canary", "findings.gate"],
+                "why_not_byte_pinned": "the close rewrites the absence record after the dossier; pinning its bytes would make the green-candidate order circular",
+            }
+        ],
         "protected_paths_not_read_or_written": list(PROTECTED_PATHS),
         "limits": [
             "a hash binds this dossier to the byte-pinned evidence it read; it does not refresh a dated network observation",

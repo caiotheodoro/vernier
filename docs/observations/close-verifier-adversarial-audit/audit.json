@@ -76,16 +76,16 @@
   },
   "held_run_owner_packet": {
     "finding_count": 1,
-    "first_finding": "docs/observations/held-run-owner-packet/history-rehearsal.json was taken on other reports, tolerance source or gate programs than the ones here: retake it with `python3 scripts/ci_held_owner_packet.py --rehearse-in-history`",
+    "first_finding": "docs/observations/held-run-owner-packet/history-rehearsal.json was taken on other reports, tolerance source or gate programs than the ones here (gate/tolerance program input(s): changed scripts/evidence_archive.py): retake it with `python3 scripts/ci_held_owner_packet.py --rehearse-in-history`",
     "fresh": false,
     "notes": [
-      "rehearsed in clones of e90c98116182 (2026-12-05T13:26:40Z): after `retain`, the rewrites and completion, 0 of 4 gate(s) refuse",
-      "rehearsed in clones of e90c98116182 (2026-12-05T13:26:40Z): after `release`, the rewrites and completion, 1 of 4 gate(s) refuse (scripts/check_ci_observations.py)",
-      "rehearsed in clones of e90c98116182 (2026-12-05T13:26:40Z): after `withdraw`, the rewrites and completion, 0 of 4 gate(s) refuse"
+      "rehearsed in clones of d837af70936c (2026-12-06T02:11:34Z): after `retain`, the rewrites and completion, 0 of 4 gate(s) refuse",
+      "rehearsed in clones of d837af70936c (2026-12-06T02:11:34Z): after `release`, the rewrites and completion, 1 of 4 gate(s) refuse (scripts/check_ci_observations.py)",
+      "rehearsed in clones of d837af70936c (2026-12-06T02:11:34Z): after `withdraw`, the rewrites and completion, 0 of 4 gate(s) refuse"
     ],
-    "rehearsal_commit": "e90c98116182c17089cb110488b1ddbb733c3099",
+    "rehearsal_commit": "d837af70936c7e42341e507ce81501651926a531",
     "rehearsal_present": true,
-    "rehearsal_taken_utc": "2026-12-05T13:26:40Z",
+    "rehearsal_taken_utc": "2026-12-06T02:11:34Z",
     "what": "Freshness is the packet's own input digest check. This audit does not run the multi-clone rehearsal; it reports whether the committed rehearsal is of the bytes here."
   },
   "input": {
@@ -97,12 +97,10 @@
   },
   "open_items": [
     "B1:red-run-evidence-not-carried",
-    "B2:held-run-history-rehearsal-stale",
-    "B3:registered-boundary-retake-incomplete",
-    "B4-cascade:owner-dossier-outside-close-chain"
+    "B2:held-run-history-rehearsal-stale"
   ],
   "owner_decision_dossier_cascade": {
-    "cascade_gap": true,
+    "cascade_gap": false,
     "close_chain_records_whose_files_the_dossier_reads": {
       "availability": [
         "docs/AVAILABILITY.json",
@@ -119,9 +117,6 @@
       "post-delete-rehearsal": [
         "docs/HISTORY-WAIVER-FOLLOWUP.json"
       ],
-      "privacy-absence": [
-        "docs/PRIVACY-ABSENCE.json"
-      ],
       "runbook-rehearsal": [
         "docs/HISTORY-WAIVER-OWNER-CHECK.json",
         "docs/HISTORY-WAIVER-OWNER-CHECK.md"
@@ -136,7 +131,7 @@
       "docs/OWNER-DECISION-DOSSIER.md"
     ],
     "phases_after_the_dossier_that_rewrite_its_inputs": [],
-    "represented_as_a_close_chain_record": false,
+    "represented_as_a_close_chain_record": true,
     "what": "A gap means a close-chain phase can rewrite evidence the dossier hashes while no close-chain record retakes or requires the dossier. It says nothing about which redesign is right."
   },
   "registered_boundary": {
@@ -146,23 +141,23 @@
     },
     "baseline_comparison": {
       "gate_differs_from_main": true,
-      "ids_missing_from_comparison": 212,
-      "ids_only_in_comparison": 163,
-      "mutant_rows": 1649,
-      "same_corpus_in_order": false
+      "ids_missing_from_comparison": 0,
+      "ids_only_in_comparison": 0,
+      "mutant_rows": 1698,
+      "same_corpus_in_order": true
     },
     "main_report": {
       "mutant_rows": 1698,
       "non_control_mutants": 1630,
       "survivor_rows": 132
     },
-    "retake_incomplete": true,
+    "retake_incomplete": false,
     "rules_1_22_comparison": {
       "gate_differs_from_main": true,
-      "ids_missing_from_comparison": 212,
-      "ids_only_in_comparison": 163,
-      "mutant_rows": 1649,
-      "same_corpus_in_order": false
+      "ids_missing_from_comparison": 0,
+      "ids_only_in_comparison": 0,
+      "mutant_rows": 1698,
+      "same_corpus_in_order": true
     }
   },
   "schema": "vernier.close-verifier-adversarial-audit/1",

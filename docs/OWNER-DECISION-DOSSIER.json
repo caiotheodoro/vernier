@@ -852,5 +852,18 @@
   }
  },
  "schema": "vernier.owner-decision-consolidation-dossier/1",
+ "semantic_inputs_not_byte_pinned": [
+  {
+   "fields_read": [
+    "private.present",
+    "private.comparison_ran",
+    "receipt_in_tree",
+    "findings.canary",
+    "findings.gate"
+   ],
+   "file": "docs/PRIVACY-ABSENCE.json",
+   "why_not_byte_pinned": "the close rewrites the absence record after the dossier; pinning its bytes would make the green-candidate order circular"
+  }
+ ],
  "what": "one generated consolidation of seven open owner decisions, with exact consequences, evidence hashes, links and reversals copied or derived from committed artifacts; procedural evidence only"
 }
