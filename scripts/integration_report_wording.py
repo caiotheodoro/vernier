@@ -192,7 +192,24 @@ def _near_negation_or_criticism(segment: str, start: int) -> bool:
         "do not say",
         "does not mean",
     )
-    return any(marker in prefix for marker in markers)
+    if any(marker in prefix for marker in markers):
+        return True
+    # Verifier reports discuss the bad wording as wording. Quotation alone is not enough --
+    # a report can quote itself approvingly -- but quotation plus explicit metalinguistic
+    # evaluation is a mention, not an assertion.
+    lower = segment.lower()
+    evaluative = (
+        "calls the branch",
+        "says push-1",
+        "too strong",
+        "should not be read",
+        "cannot be read",
+        "as a final characterization",
+        "the framing problem",
+        "the wording risk",
+    )
+    quoted = any(mark in segment for mark in ("“", "”", '"', "'"))
+    return quoted and any(marker in lower for marker in evaluative)
 
 
 def _positive_match(segment: str, pattern: str) -> re.Match[str] | None:

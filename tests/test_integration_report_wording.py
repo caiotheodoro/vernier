@@ -125,6 +125,14 @@ def test_negated_vague_terms_in_disclaimers_are_not_assertions(ledger: dict[str,
     assert wording.wording_problems(text, ledger) == []
 
 
+def test_metalinguistic_criticism_is_not_a_positive_assertion(ledger: dict[str, Any]) -> None:
+    text = (
+        "The integration report calls the branch “soundly preserved” and says push-1 was “already red in effect”; "
+        "that wording is too strong. “Sound integration” should not be read as validation-green or close-ready."
+    )
+    assert wording.wording_problems(text, ledger) == []
+
+
 def test_a_ledgered_red_attempt_cannot_be_called_successful() -> None:
     ledger = _ledger([_red_row(12345678, 1, "failure")])
     text = "Hosted run 12345678 attempt 1 succeeded."
