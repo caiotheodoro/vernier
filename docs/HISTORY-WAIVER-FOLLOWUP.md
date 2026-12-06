@@ -45,26 +45,28 @@ Held to the checkout, in part: what GitHub answered cannot be asked again offlin
 
 ## 3. The whole post-delete path, rehearsed
 
-Run at 2026-12-06T02:37:52Z on commit `8aa3b7decaaef89b48d87a576d6d87cdbfb970e8` (work tree clean: yes), Python 3.11.18, by `scripts/history_waiver_followup.py rehearse-removal`. A scratch bare repository stood for the remote, with 154 refs: every ref of the clone, and one more for the commit under test. A clone of it stood for the owner's. Deleted, on the scratch remote only: `hillclimb/w1/vernier-artifact-release`. The steps are the runbook's 3 to 5.
+Run at 2026-12-05T16:03:47Z on commit `9a4c826484b814af58719ea6defeb5f8e50367d6` (work tree clean: yes), Python 3.11.18, by `scripts/history_waiver_followup.py rehearse-removal --validate`. A scratch bare repository stood for the remote, with 169 refs: every ref of the clone, and one more for the commit under test. A clone of it stood for the owner's. Deleted, on the scratch remote only: `hillclimb/w1/vernier-artifact-release`. The steps are the runbook's 3 to 5.
 
 | Step | Expected | Observed | OK |
 |---|---|---|---|
+| the conditional snapshot test files on the commit itself, before the removal | the run ends as a pytest run ends, fails in no file but those asked, and leaves the scratch clone unchanged; whether each fails is the observation D211's rule reads, and either answer is as expected | `{"asked": ["tests/test_hf_dry_run.py"], "exit": 0, "pytest": ["23 passed, 1 skipped"], "test_files_failed": [], "log_sha256": "f9d6ed276a89abd4260909918fd2031892acaac2e38979fcdaca408722129dd8", "changed": []}` | yes |
 | apply-removal while the branch exists | exit 1, REFUSING, no file changed | `{"exit": 1, "changed": []}` | yes |
 | branch deleted on the scratch remote, scratch clone fetched with --prune | no ref of the clone reaches a waived blob | `[]` | yes |
-| apply-removal after the deletion | exit 0; exactly the seven removal files plus the cascaded owner-dossier files change | `{"exit": 0, "changed": ["docs/DECISIONS.md", "docs/HANDOFF.md", "docs/HISTORY-WAIVER-CLEANUP.json", "docs/HISTORY-WAIVER-CLEANUP.md", "docs/OWNER-DECISION-DOSSIER.json", "docs/OWNER-DECISION-DOSSIER.md", "docs/PRIVACY-CI.md", "docs/patches/history-waiver-removal.patch", "scripts/secret_scan.py"]}` | yes |
-| docs/DECISIONS.md | the text before is a prefix of the text after; one entry appended, numbered next | `{"appended": ["D244"]}` | yes |
+| apply-removal after the deletion | exit 0; exactly the seven files it names change | `{"exit": 0, "changed": ["docs/DECISIONS.md", "docs/HANDOFF.md", "docs/HISTORY-WAIVER-CLEANUP.json", "docs/HISTORY-WAIVER-CLEANUP.md", "docs/PRIVACY-CI.md", "docs/patches/history-waiver-removal.patch", "scripts/secret_scan.py"]}` | yes |
+| docs/DECISIONS.md | the text before is a prefix of the text after; one entry appended, numbered next | `{"appended": ["D232"]}` | yes |
 | scripts/secret_scan.py and the cleanup report | the table is empty; the report gains post_delete and keeps the evidence taken before | `{"table_empty": true, "post_delete": true, "evidence_kept": true}` | yes |
 | the three files the patch covers | byte-identical to what docs/patches/history-waiver-removal.patch produces | `true` | yes |
 | scripts/secret_scan.py --history | exit 0, no WAIVED line | `{"exit": 0, "waived_lines": 0}` | yes |
 | history_waiver_cleanup.py verify --check | exit 0: the report is the record of the removal | `{"exit": 0}` | yes |
-| post-delete cascade | the removal retook every file the cascade model declares, and each cascaded artifact's own checker passes on the tree left | `{"exit": 0, "files": ["docs/OWNER-DECISION-DOSSIER.json", "docs/OWNER-DECISION-DOSSIER.md"], "declared": ["docs/OWNER-DECISION-DOSSIER.json", "docs/OWNER-DECISION-DOSSIER.md"], "said": "post-delete-cascade: every cascaded artifact is current"}` | yes |
 | apply-removal a second time | exit 0, nothing written twice | `{"exit": 0}` | yes |
 | make space-stats | exit 0 | `{"exit": 0, "also_changed": ["space/public/data/stats.json"]}` | yes |
 | scripts/snapshot_freshness.py after make space-stats | exit 1, naming space/public/data/stats.json alone: the new decision entry changes the Space's statistics, which both dated snapshots hash (D125) | `{"exit": 1, "files_named": ["space/public/data/stats.json"]}` | yes |
+| commit in the scratch clone | the tree is clean afterwards | `{"exit": 0, "clean": true}` | yes |
+| make -k validate on the committed tree the removal leaves | the only targets that fail are the two snapshot gates and the test suite; the only test files with a failure are the three that hold the snapshots to the Space's statistics, and the fourth if and only if it failed before the removal (D211); no tracked file is written | `{"exit": 2, "pytest": ["4 failed, 3534 passed, 25 skipped"], "targets_failed": ["check-hf-publish", "check-release-metadata", "test"], "test_files_failed": ["tests/test_check_release_metadata.py", "tests/test_hf_publish.py", "tests/test_snapshot_freshness.py"], "also_changed": [], "baseline_test_files_failed": [], "expected_test_files": ["tests/test_check_release_metadata.py", "tests/test_hf_publish.py", "tests/test_snapshot_freshness.py"], "rule": "D211: the three required snapshot test files fail; a conditional one fails if and only if it failed before the removal", "log_sha256": "529ce20999476610ea633c96882aeecb589c95c88890f98b7aa5fa298dc8856f"}` | yes |
 
 Every step as expected: yes.
 
-`make validate` was not part of this run.
+The rule the validate step was read by (`docs/DECISIONS.md` D211): `tests/test_check_release_metadata.py`, `tests/test_hf_publish.py`, `tests/test_snapshot_freshness.py` must fail; `tests/test_hf_dry_run.py` must fail if and only if it failed on the commit itself before the removal, which the first step observed; no other test file may fail. `make validate` reads the record again by that rule.
 
 The removal edit this rehearsed has SHA-256 `1aef12ca4d1aa63837d79b484832ffeb687f7a29507d994267cd86de76ec6c99` (the text of `docs/patches/history-waiver-removal.patch`). `make validate` fails if the patch changes and this record does not.
 
