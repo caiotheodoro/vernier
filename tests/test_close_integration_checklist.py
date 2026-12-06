@@ -110,6 +110,12 @@ def test_the_push_rows_name_the_executable_freshness_gates() -> None:
     assert "make close-push-check PUSH=push-3" in rows["push-3"]["proceed_only_when"]
 
 
+def test_the_red_ledger_row_is_network_read_and_names_the_strict_tail_in_order() -> None:
+    row = {row["key"]: row for row in cic.steps()}["ci-red-ledger"]
+    assert row["kind"] == "network-read"
+    assert row["command"] == "make ci-red-history-observe && make ci-red-history && make check-ci-red-history STRICT=1"
+
+
 def test_the_owed_red_enumeration_matches_the_committed_evidence() -> None:
     owed = cic.owed_red_evidence(_ROOT)
     rehearsal = json.loads((_ROOT / cic.W16_REHEARSAL).read_text())

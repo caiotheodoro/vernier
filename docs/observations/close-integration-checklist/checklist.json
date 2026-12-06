@@ -732,7 +732,7 @@
   {
    "command": "make ci-red-history-observe && make ci-red-history && make check-ci-red-history STRICT=1",
    "key": "ci-red-ledger",
-   "kind": "offline-write",
+   "kind": "network-read",
    "proceed_only_when": "`make check-ci-red-history STRICT=1` exits 0; every finished non-success run is copied exactly once",
    "requires": [],
    "retakes": [
