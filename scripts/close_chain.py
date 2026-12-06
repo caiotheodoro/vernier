@@ -332,10 +332,6 @@ RUN_RECORD_PHASE = Phase(
     what="network, read-only; after the run of every pushed head has finished, so no run it lists can still end red. The retake carries forward every branch the committed record names and never fewer runs per branch than it had (D229): ALSO names only a branch the record does not, HEAD_SHA reads exact owed closed commits (D224), and a run committed evidence is filed under — a held run among them — refuses the write rather than drop",
 )  # fmt: skip
 LEDGER_PHASE = Phase("ci-red-ledger", "make ci-red-history", LEDGER, retakes=("ci-red-ledger",), what="offline; `make check-ci-red-history STRICT=1` passes after it")
-CHECKLIST_PHASE = Phase(
-    "close-integration-checklist", "make close-integration-checklist", CHECKLIST, retakes=("close-integration-checklist",), requires=("ci-red-ledger",),
-    what="offline; immediately after the ledger because the checklist renders which rehearsed and recorded red runs the ledger carries",
-)  # fmt: skip
 AUDIT_AFTER_LEDGER_PHASE = Phase(
     "close-verifier-adversarial-audit-after-ledger", "make close-verifier-adversarial-audit", ADVERSARIAL_AUDIT, retakes=("close-verifier-adversarial-audit",), requires=("ci-red-ledger",),
     what="offline, seconds; the dependency-aware fixed-point retake after the run record and ledger move. The write is repeated by the target until a second rewrite moves no byte",

@@ -10,7 +10,9 @@ from __future__ import annotations
 
 import json
 import sys
+from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -136,7 +138,7 @@ def test_check_exits_zero_on_the_committed_tree() -> None:
     assert cic.check(_ROOT) == 0
 
 
-def _with_run_record_mutation(mutate) -> str:
+def _with_run_record_mutation(mutate: Callable[[dict[str, Any]], None]) -> str:
     """Render the checklist with `docs/CI-RUNS.json` mutated in memory, restoring the bytes."""
     path = _ROOT / cic.CI_RUNS
     original = path.read_bytes()
@@ -149,7 +151,7 @@ def _with_run_record_mutation(mutate) -> str:
         path.write_bytes(original)
 
 
-def _appended_run(record: dict, conclusion: str) -> None:
+def _appended_run(record: dict[str, Any], conclusion: str) -> None:
     branch = sorted(record["branches"])[0]
     runs = record["branches"][branch].get("runs") or []
     added = dict(runs[0])
@@ -166,7 +168,7 @@ def test_the_close_own_green_retake_cannot_stale_the_checklist_fixed_point() -> 
     this property the walk could never produce a head whose committed checklist is current."""
     base = cic.render_json(_ROOT)
 
-    def green_retake(record: dict) -> None:
+    def green_retake(record: dict[str, Any]) -> None:
         record["observed_at"] = "2100-01-01T00:00:00Z"
         _appended_run(record, "success")
 
