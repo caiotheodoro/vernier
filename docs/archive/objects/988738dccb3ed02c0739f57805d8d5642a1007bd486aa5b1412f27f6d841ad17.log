@@ -1,0 +1,403 @@
+FFFFFFFFFFFFFFFFFFFFFFFFF                                                [100%]
+=================================== FAILURES ===================================
+_ test_the_record_is_of_this_gate_these_candidates_these_reports_and_these_lists _
+
+report = {'adopted': 'nothing', 'attack_outcomes': {'adoption-declaration-attack': [{'expectation': 'met', 'expected': 'refused...fc487476d60361e6bed3679fa79ccfcf1dbf956061b49ed'}, 'decision': "the owner's package on D186's candidate refusals", ...}
+
+    def test_the_record_is_of_this_gate_these_candidates_these_reports_and_these_lists(report: dict[str, Any]) -> None:
+        hint = "run `make registered-boundary-adoption`"
+>       assert report["gate_sha256"] == _sha(package.GATE), hint
+E       AssertionError: run `make registered-boundary-adoption`
+E       assert '1703a59feb1b...ef281ad08cb74' == '89541b1af8ac...0e54d77d6ef4b'
+E         
+E         - 89541b1af8ac88c79bec25a67a9288792949f901e1cea50250b0e54d77d6ef4b
+E         + 1703a59feb1b2e73248ad709ab185d284293514277695ac0750ef281ad08cb74
+
+tests/test_boundary_adoption_package.py:45: AssertionError
+_ test_the_provenance_record_is_the_committed_entry_beside_the_current_record __
+
+report = {'adopted': 'nothing', 'attack_outcomes': {'adoption-declaration-attack': [{'expectation': 'met', 'expected': 'refused...fc487476d60361e6bed3679fa79ccfcf1dbf956061b49ed'}, 'decision': "the owner's package on D186's candidate refusals", ...}
+
+    def test_the_provenance_record_is_the_committed_entry_beside_the_current_record(report: dict[str, Any]) -> None:
+        provenance = package.build_provenance(_ROOT, report)
+>       assert (_ROOT / package.PROVENANCE_JSON).read_text() == package.render_provenance_json(provenance), "run `make registered-boundary-adoption-provenance`"
+E       AssertionError: run `make registered-boundary-adoption-provenance`
+E       assert '{\n  "adopte... state."\n}\n' == '{\n  "adopte... state."\n}\n'
+E         
+E         Skipping 1533 identical leading characters in diff, use -v to show
+E         Skipping 4924 identical trailing characters in diff, use -v to show
+E         - lation": "differs",
+E         ?           ^^^^ -
+E         + lation": "matches",
+E         ?           ^^^^^...
+E         
+E         ...Full output truncated (3 lines hidden), use '-vv' to show
+
+tests/test_boundary_adoption_package.py:280: AssertionError
+___ test_the_provenance_control_surfaces_input_and_wording_drift_in_scratch ____
+
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-10572/test_the_provenance_control_su0')
+report = {'adopted': 'nothing', 'attack_outcomes': {'adoption-declaration-attack': [{'expectation': 'met', 'expected': 'refused...fc487476d60361e6bed3679fa79ccfcf1dbf956061b49ed'}, 'decision': "the owner's package on D186's candidate refusals", ...}
+
+    def test_the_provenance_control_surfaces_input_and_wording_drift_in_scratch(tmp_path: Path, report: dict[str, Any]) -> None:
+        """A scratch negative control: rewriting history or moving an adoption input changes the generated provenance."""
+        inputs = (
+            package.SELF, package.GATE, "scripts/fuzz_registered_boundaries.py", fuzz.REPORT_JSON,
+            proto.SELF, proto.REPORT_JSON, package.ATTACKS, package.REPORT_JSON, package.REPORT_MD, "docs/DECISIONS.md",
+        )
+        for rel in inputs:
+            (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+            (tmp_path / rel).write_bytes((_ROOT / rel).read_bytes())
+        base = package.build_provenance(tmp_path, report)
+>       assert {row["relation"] for row in base["adoption_surface"]["input_digests"].values()} == {"matches"}
+E       AssertionError: assert {'differs', 'matches'} == {'matches'}
+E         
+E         Extra items in the left set:
+E         'differs'
+E         Use -v to get more diff
+
+tests/test_boundary_adoption_package.py:325: AssertionError
+_ test_the_report_is_of_this_gate_this_fuzz_report_these_candidates_and_these_lists _
+
+report = {'candidates': {'prose-argument-closed': {'kind': 'closed-world; no list of phrasings; position stands in for grammar'..._by_the_gate': 1}, ...}, 'fuzz_report_sha256': '56227ca442e6a808cc052b963549ddd005c1e523cbd44107ca264eb4997b4e6f', ...}
+
+    def test_the_report_is_of_this_gate_this_fuzz_report_these_candidates_and_these_lists(report: dict[str, Any]) -> None:
+        hint = "run `make registered-boundary-survivors`"
+>       assert report["gate_sha256"] == _sha("scripts/check_registered_boundaries.py"), hint
+E       AssertionError: run `make registered-boundary-survivors`
+E       assert '1703a59feb1b...ef281ad08cb74' == '89541b1af8ac...0e54d77d6ef4b'
+E         
+E         - 89541b1af8ac88c79bec25a67a9288792949f901e1cea50250b0e54d77d6ef4b
+E         + 1703a59feb1b2e73248ad709ab185d284293514277695ac0750ef281ad08cb74
+
+tests/test_boundary_survivor_prototypes.py:46: AssertionError
+____________________________ test_repository_passes ____________________________
+
+    def test_repository_passes() -> None:
+>       assert crm.run() == []
+E       AssertionError: assert ['docs/observ...ot_claims.py'] == []
+E         
+E         Left contains one more item: 'docs/observations/waiver-rehearsal/w19-failed-HISTORY-WAIVER-FOLLOWUP.md names a dated snapshot and is neither held to it nor exempted with a reason: add it to CLAIM_DOCS or NOT_HELD in scripts/snapshot_claims.py'
+E         Use -v to get more diff
+
+tests/test_check_release_metadata.py:63: AssertionError
+________ test_the_handoff_block_names_the_red_runs_beside_the_green_one ________
+
+    def test_the_handoff_block_names_the_red_runs_beside_the_green_one() -> None:
+        handoff = (_REPO / "docs" / "HANDOFF.md").read_text()
+        block = handoff.split(ci_runs_status.STATUS_BEGIN, 1)[1].split(ci_runs_status.STATUS_END, 1)[0]
+>       line = ci_runs_status.red_line(_snapshot(), ci_runs_status.recorded_head(_snapshot())["branch"])  # type: ignore[index]
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_ci_red_history.py:164: TypeError
+_ test_the_owner_package_is_a_close_record_and_reads_the_rehearsal_not_the_runbook_record _
+
+    def test_the_owner_package_is_a_close_record_and_reads_the_rehearsal_not_the_runbook_record() -> None:
+        """B2 of the fifteenth verifier: a post-delete rehearsal silently staled the owner package.
+        The dependency is exact, not decorative: the package reads the rehearsal JSON and the waiver
+        evidence files, and it does not read the runbook rehearsal's owner-check files."""
+        import waiver_owner_decision_package as wodp
+    
+        record = cc.BY_RECORD["waiver-owner-package"]
+        phase = next(p for p in cc.ORDER if p.key == "waiver-owner-package")
+        assert cc.WAIVER_OWNER_PACKAGE == (wodp.RECORD, wodp.RENDERING) == record.files == phase.writes
+>       assert tuple(wodp.EVIDENCE) == cc.WAIVER_OWNER_EVIDENCE
+E       AssertionError: assert ('docs/HISTOR...48.json', ...) == ('docs/HISTOR...31.json', ...)
+E         
+E         At index 4 diff: 'docs/observations/waiver-rehearsal/w19-failed-HISTORY-WAIVER-FOLLOWUP.json' != 'docs/observations/waiver-rehearsal/w12-committed-record-6124d48.json'
+E         Left contains one more item: 'docs/observations/waiver-rehearsal/fourth-file-probes.json'
+E         Use -v to get more diff
+
+tests/test_close_chain.py:158: AssertionError
+_ test_the_waiver_owner_package_record_reads_the_package_scripts_evidence_and_outputs _
+
+    def test_the_waiver_owner_package_record_reads_the_package_scripts_evidence_and_outputs() -> None:
+        record = cc.BY_RECORD["waiver-owner-package"]
+        assert record.files == (wodp.RECORD, wodp.RENDERING) == cc.WAIVER_OWNER_PACKAGE
+        for rel in wodp.EVIDENCE:
+>           assert cc.hits(record, rel), rel
+E           AssertionError: docs/observations/waiver-rehearsal/w19-failed-HISTORY-WAIVER-FOLLOWUP.json
+E           assert False
+E            +  where False = <function hits at 0x7d66c637b240>(Record(key='waiver-owner-package', files=('docs/WAIVER-OWNER-D149-D211.json', 'docs/WAIVER-OWNER-D149-D211.md'), reads...he post-delete rehearsal's JSON and the waiver run/probe evidence byte for byte; the owner question stays NOT DECIDED"), 'docs/observations/waiver-rehearsal/w19-failed-HISTORY-WAIVER-FOLLOWUP.json')
+E            +    where <function hits at 0x7d66c637b240> = cc.hits
+
+tests/test_close_chain.py:295: AssertionError
+_________ test_the_committed_packet_is_current_and_says_what_it_is_not _________
+
+    def test_the_committed_packet_is_current_and_says_what_it_is_not() -> None:
+>       assert audit.check(_REPO) == []
+E       AssertionError: assert ['docs/observ...ead the diff'] == []
+E         
+E         Left contains 2 more items, first extra item: 'docs/observations/close-verifier-adversarial-audit/audit.json is stale; run `python3 scripts/close_verifier_adversarial_audit.py --write` and read the diff'
+E         Use -v to get more diff
+
+tests/test_close_verifier_adversarial_audit.py:40: AssertionError
+_______ test_the_boundary_row_uses_d246_provenance_not_verbatim_history ________
+
+    def test_the_boundary_row_uses_d246_provenance_not_verbatim_history() -> None:
+        """The D205 entry is immutable history; a disclosed `differs` relation is not a retake failure."""
+        boundary = audit.boundary_surfaces(_REPO)
+        provenance = boundary["adoption_figures"]["provenance"]
+        assert "generated_sentence_is_in_decision_entry" not in boundary["adoption_figures"]
+        assert provenance["relation"] == "differs"
+        assert provenance["mutant_count_delta"] != 0
+>       assert provenance["current"] is True
+E       assert False is True
+
+tests/test_close_verifier_adversarial_audit.py:185: AssertionError
+___ test_the_boundary_provenance_control_fires_on_staleness_and_input_drift ____
+
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-10572/test_the_boundary_provenance_c0')
+
+    def test_the_boundary_provenance_control_fires_on_staleness_and_input_drift(tmp_path: Path) -> None:
+        """Scratch attacks: copying the current tree is green, while staleness or input drift is not."""
+        _copy_boundary_tree(tmp_path)
+        copied = audit.boundary_surfaces(tmp_path)
+>       assert copied["adoption_figures"]["provenance"]["current"] is True
+E       assert False is True
+
+tests/test_close_verifier_adversarial_audit.py:218: AssertionError
+____________ test_the_report_was_run_with_this_gate_and_this_fuzzer ____________
+
+report = {'controls_refused': [], 'decision': 'D167', 'families': {'alternative': {'gate_crashed': 0, 'mutants': 10, 'passed': ...69, 'refused': 0, ...}, ...}, 'fuzzer_sha256': 'e76677dbbe1793149142e84c3be2d9220c20a1f3ccb731dce171e9be59e76b32', ...}
+
+    def test_the_report_was_run_with_this_gate_and_this_fuzzer(report: dict[str, Any]) -> None:
+>       assert report["gate_sha256"] == _sha("scripts/check_registered_boundaries.py"), _RERUN
+E       AssertionError: rerun `make registered-boundary-fuzz` (and `make registered-boundary-fuzz-baseline`) and read the diff
+E       assert '1703a59feb1b...ef281ad08cb74' == '89541b1af8ac...0e54d77d6ef4b'
+E         
+E         - 89541b1af8ac88c79bec25a67a9288792949f901e1cea50250b0e54d77d6ef4b
+E         + 1703a59feb1b2e73248ad709ab185d284293514277695ac0750ef281ad08cb74
+
+tests/test_fuzz_registered_boundaries.py:56: AssertionError
+_ test_the_gate_is_the_one_the_second_lists_were_written_against_or_an_entry_says_what_changed_it _
+
+report = {'controls_refused': [], 'decision': 'D167', 'families': {'alternative': {'gate_crashed': 0, 'mutants': 10, 'passed': ...69, 'refused': 0, ...}, ...}, 'fuzzer_sha256': 'e76677dbbe1793149142e84c3be2d9220c20a1f3ccb731dce171e9be59e76b32', ...}
+
+    def test_the_gate_is_the_one_the_second_lists_were_written_against_or_an_entry_says_what_changed_it(report: dict[str, Any]) -> None:
+        """Fails on any later change to the gate. That is the point: the entry that changes it says whether a
+        line of the lists was the reason, moves that family's line in `HELDOUT_STATUS` if so, and updates this test."""
+        digest, entry = _GATE_SINCE_THE_SECOND_LISTS
+        assert digest != fuzz.HELDOUT_2_GATE_SHA256
+>       assert _sha("scripts/check_registered_boundaries.py") == digest
+E       AssertionError: assert '89541b1af8ac...0e54d77d6ef4b' == '1703a59feb1b...ef281ad08cb74'
+E         
+E         - 1703a59feb1b2e73248ad709ab185d284293514277695ac0750ef281ad08cb74
+E         + 89541b1af8ac88c79bec25a67a9288792949f901e1cea50250b0e54d77d6ef4b
+
+tests/test_fuzz_registered_boundaries.py:451: AssertionError
+_ test_every_dated_record_with_admitted_booleans_has_one_passing_control_in_the_corpus _
+
+report = {'controls_refused': [], 'decision': 'D167', 'families': {'alternative': {'gate_crashed': 0, 'mutants': 10, 'passed': ...69, 'refused': 0, ...}, ...}, 'fuzzer_sha256': 'e76677dbbe1793149142e84c3be2d9220c20a1f3ccb731dce171e9be59e76b32', ...}
+
+    def test_every_dated_record_with_admitted_booleans_has_one_passing_control_in_the_corpus(report: dict[str, Any]) -> None:
+        """Future-record regression coverage: the corpus cannot gain an admitted dated record with no control.
+    
+        The fuzzer deliberately writes one benign control for each dated record that has a rule-19 key list.
+        This test counts those records from the gate and the work tree rather than pinning today's fifteen,
+        so a newly admitted record is expected automatically. The committed report must carry exactly one
+        passing control for each, and the control must exercise a key the gate currently admits for that record.
+        """
+        tracked = gate.tracked_files(_ROOT)
+        expected_records = sorted(
+            rel for rel in fuzz._dated_records(tracked) if gate.DATED_BOOLEANS.get(rel) and (_ROOT / rel).is_file()
+        )
+        generated = [
+            m for m in fuzz.generate(gate, _ROOT, tracked, report["seed"])
+            if m.family == "control" and m.control and m.id.startswith("control:docs/") and m.id.split(":", 2)[1].endswith(".json")
+        ]
+        rows = {m["id"]: m for m in report["mutants"] if m["family"] == "control"}
+        assert sorted({m.id.split(":", 2)[1] for m in generated}) == expected_records
+        for rel in expected_records:
+            mine = [m for m in generated if m.id.split(":", 2)[1] == rel]
+            assert len(mine) == 1, rel
+            mutant = mine[0]
+>           assert mutant.id in rows, f"{rel}: generated control is absent from the committed report; {_RERUN}"
+E           AssertionError: docs/POSTDELETE-NEGATIVE-EVIDENCE.json: generated control is absent from the committed report; rerun `make registered-boundary-fuzz` (and `make registered-boundary-fuzz-baseline`) and read the diff
+E           assert 'control:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:added.all_ok' in {'control:AGENTS.md:H4 is not supported.': {'family': 'control', 'id': 'control:AGENTS.md:H4 is not supported.', 'outc...ds.': {'family': 'control', 'id': 'control:AGENTS.md:If the second rater agrees, H4 holds.', 'outcome': 'passed'}, ...}
+E            +  where 'control:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:added.all_ok' = Mutant(id='control:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:added.all_ok', family='control', what='docs/POSTDELETE-NEGAT...TDELETE-NEGATIVE-EVIDENCE.json',), apply=<function _json_edit.<locals>.apply at 0x7d66c5ade8e0>, control=True, adds=()).id
+
+tests/test_fuzz_registered_boundaries.py:629: AssertionError
+__ test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes ___
+
+    def test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes() -> None:
+        assert (_REPO / hwf.REPORT_MD).read_text() == hwf.render(_record())
+>       assert hwf.check(_REPO) == 0
+E       AssertionError: assert 1 == 0
+E        +  where 1 = <function check at 0x7d66c6056660>(PosixPath('/home/ubuntu/repos/w20-shared-work/vernier-verifier'))
+E        +    where <function check at 0x7d66c6056660> = hwf.check
+
+tests/test_history_waiver_followup.py:241: AssertionError
+----------------------------- Captured stderr call -----------------------------
+history-waiver-followup: removal rehearsal: the removal edit changed since it was rehearsed; run `make waiver-followup-rehearse`
+history-waiver-followup: removal rehearsal: it appended D262, and the next free entry in docs/DECISIONS.md is now D283; run `make waiver-followup-rehearse`
+_ test_no_recorded_check_failed_and_the_rehearsal_is_of_the_removal_as_it_stands _
+
+    def test_no_recorded_check_failed_and_the_rehearsal_is_of_the_removal_as_it_stands() -> None:
+        record = _record()
+        assert record["clone"] and record["clone"]["rules_at_head"]
+        if record["github"]:
+            assert all(record["github"]["verdict"].values())
+        rehearsal = record["removal_rehearsal"]
+        if rehearsal:
+            assert rehearsal["all_ok"] and all(s["ok"] for s in rehearsal["steps"])
+            if secret_scan.HISTORY_WAIVERS:
+>               assert rehearsal["removal_inputs_sha256"] == hwf.removal_inputs_digest(_REPO), "run `make waiver-followup-rehearse`"
+E               AssertionError: run `make waiver-followup-rehearse`
+E               assert 'f372e2c19891...55f7a9ab0b9a1' == '93b818efcfa4...826004aebbf67'
+E                 
+E                 - 93b818efcfa4ec1f50ae94037e3dba5ea4bce975743b5153276826004aebbf67
+E                 + f372e2c1989180aebaa47ca7e5e496db81e06b3dd1299dc8cdc55f7a9ab0b9a1
+
+tests/test_history_waiver_followup.py:253: AssertionError
+_ test_the_committed_record_names_the_next_free_entry_and_commits_in_this_history _
+
+    def test_the_committed_record_names_the_next_free_entry_and_commits_in_this_history() -> None:
+        record = _record()
+        if not secret_scan.HISTORY_WAIVERS:
+            pytest.skip("the waiver is removed: the record is what was observed before it")
+        rehearsal = record["removal_rehearsal"]
+        if rehearsal:
+            expected = f"D{hwc._next_decision((_REPO / hwc.DECISIONS_DOC).read_text()):03d}"
+>           assert hwf.rehearsed_entry(rehearsal) == [expected], "run `make waiver-followup-rehearse`"
+E           AssertionError: run `make waiver-followup-rehearse`
+E           assert ['D262'] == ['D283']
+E             
+E             At index 0 diff: 'D262' != 'D283'
+E             Use -v to get more diff
+
+tests/test_history_waiver_followup.py:477: AssertionError
+__ test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes ___
+
+    def test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes() -> None:
+        assert (_REPO / hwo.REPORT_MD).read_text() == hwo.render(hwo.load(_REPO))
+>       assert hwo.check(_REPO) == 0
+E       AssertionError: assert 1 == 0
+E        +  where 1 = <function check at 0x7d66c60caac0>(PosixPath('/home/ubuntu/repos/w20-shared-work/vernier-verifier'))
+E        +    where <function check at 0x7d66c60caac0> = hwo.check
+
+tests/test_history_waiver_owner.py:298: AssertionError
+----------------------------- Captured stderr call -----------------------------
+history-waiver-owner: runbook rehearsal: the removal edit changed since it was rehearsed; run `make waiver-runbook-rehearse`
+_ test_no_recorded_step_failed_and_the_rehearsal_is_of_the_runbook_as_it_prints_now _
+
+    def test_no_recorded_step_failed_and_the_rehearsal_is_of_the_runbook_as_it_prints_now() -> None:
+        record = hwo.load(_REPO)
+        rehearsal = record["runbook_rehearsal"]
+        assert rehearsal and rehearsal["all_ok"] and all(s["ok"] for s in rehearsal["steps"])
+        assert rehearsal["worktree_clean"]
+        if secret_scan.HISTORY_WAIVERS:
+            assert rehearsal["runbook_sha256"] == hwo.runbook_digest(hwo.current_runbook(_REPO)), "run `make waiver-runbook-rehearse`"
+>           assert rehearsal["removal_inputs_sha256"] == hwf.removal_inputs_digest(_REPO), "run `make waiver-runbook-rehearse`"
+E           AssertionError: run `make waiver-runbook-rehearse`
+E           assert 'f372e2c19891...55f7a9ab0b9a1' == '93b818efcfa4...826004aebbf67'
+E             
+E             - 93b818efcfa4ec1f50ae94037e3dba5ea4bce975743b5153276826004aebbf67
+E             + f372e2c1989180aebaa47ca7e5e496db81e06b3dd1299dc8cdc55f7a9ab0b9a1
+
+tests/test_history_waiver_owner.py:308: AssertionError
+_________ test_the_record_and_page_are_exactly_what_the_evidence_gives _________
+
+    def test_the_record_and_page_are_exactly_what_the_evidence_gives() -> None:
+        dossier = odd.build(_REPO)
+>       assert (_REPO / odd.RECORD).read_text() == odd._text(dossier)
+E       assert '{\n "consist...ce only"\n}\n' == '{\n "consist...ce only"\n}\n'
+E         
+E         Skipping 8144 identical leading characters in diff, use -v to show
+E         Skipping 9311 identical trailing characters in diff, use -v to show
+E         - sha256": "e431c17a04a6989e855e4e66081ed484e15c2efe5010dd28c78e23e1a78200f2"
+E         + sha256": "132340a38b47458c1d41df9a4b62663ccd9c5460e70a0c63a09baf9436871bed"
+E             },
+E             {...
+E         
+E         ...Full output truncated (546 lines hidden), use '-vv' to show
+
+tests/test_owner_decision_dossier.py:33: AssertionError
+______________ test_every_evidence_hash_is_of_the_committed_bytes ______________
+
+    def test_every_evidence_hash_is_of_the_committed_bytes() -> None:
+        record = _record()
+        assert len(record["evidence"]) == len({row["file"] for row in record["evidence"]})
+        for row in record["evidence"]:
+            data = (_REPO / row["file"]).read_bytes()
+>           assert hashlib.sha256(data).hexdigest() == row["sha256"]
+E           AssertionError: assert 'e431c17a04a6...e23e1a78200f2' == '132340a38b47...baf9436871bed'
+E             
+E             - 132340a38b47458c1d41df9a4b62663ccd9c5460e70a0c63a09baf9436871bed
+E             + e431c17a04a6989e855e4e66081ed484e15c2efe5010dd28c78e23e1a78200f2
+
+tests/test_owner_decision_dossier.py:131: AssertionError
+__________________ test_the_cascaded_artifact_is_current_here __________________
+
+    def test_the_cascaded_artifact_is_current_here() -> None:
+>       assert pdc.check(_REPO) == []
+E       AssertionError: assert ['docs/OWNER-...DOSSIER.json'] == []
+E         
+E         Left contains 2 more items, first extra item: 'docs/OWNER-DECISION-DOSSIER.json is not what the evidence gives'
+E         Use -v to get more diff
+
+tests/test_post_delete_cascade.py:34: AssertionError
+_____ test_retake_reports_byte_identical_files_without_inventing_a_change ______
+
+    def test_retake_reports_byte_identical_files_without_inventing_a_change() -> None:
+        result = pdc.retake(_REPO)
+        assert result["ok"]
+>       assert result["artifacts"][0]["changed"] == []
+E       AssertionError: assert ['docs/OWNER-...N-DOSSIER.md'] == []
+E         
+E         Left contains 2 more items, first extra item: 'docs/OWNER-DECISION-DOSSIER.json'
+E         Use -v to get more diff
+
+tests/test_post_delete_cascade.py:40: AssertionError
+_______ test_the_committed_documents_agree_with_the_committed_snapshots ________
+
+    def test_the_committed_documents_agree_with_the_committed_snapshots() -> None:
+        assert sc.claim_errors() == []
+>       assert sc.classification_errors() == []
+E       AssertionError: assert ['docs/observ...ot_claims.py'] == []
+E         
+E         Left contains one more item: 'docs/observations/waiver-rehearsal/w19-failed-HISTORY-WAIVER-FOLLOWUP.md names a dated snapshot and is neither held to it nor exempted with a reason: add it to CLAIM_DOCS or NOT_HELD in scripts/snapshot_claims.py'
+E         Use -v to get more diff
+
+tests/test_snapshot_claims.py:76: AssertionError
+___________________ test_no_document_is_both_held_and_exempt ___________________
+
+    def test_no_document_is_both_held_and_exempt() -> None:
+        assert not set(sc.CLAIM_DOCS) & set(sc.NOT_HELD)
+        assert all((_ROOT / rel).is_file() for rel in sc.NOT_HELD), "an exemption for a file that no longer exists"
+        # D151: an object of the evidence archive is classified by being its own digest, not by a list.
+        archived = {rel for rel in sc.named_in() if evidence_archive.is_object(_ROOT, rel)}
+>       assert set(sc.named_in()) <= set(sc.CLAIM_DOCS) | set(sc.NOT_HELD) | archived
+E       AssertionError: assert {'AGENTS.md',...HAIN.md', ...} <= {'AGENTS.md',...HAIN.md', ...}
+E         
+E         Extra items in the left set:
+E         'docs/observations/waiver-rehearsal/w19-failed-HISTORY-WAIVER-FOLLOWUP.md'
+
+tests/test_snapshot_claims.py:243: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_boundary_adoption_package.py::test_the_record_is_of_this_gate_these_candidates_these_reports_and_these_lists
+FAILED tests/test_boundary_adoption_package.py::test_the_provenance_record_is_the_committed_entry_beside_the_current_record
+FAILED tests/test_boundary_adoption_package.py::test_the_provenance_control_surfaces_input_and_wording_drift_in_scratch
+FAILED tests/test_boundary_survivor_prototypes.py::test_the_report_is_of_this_gate_this_fuzz_report_these_candidates_and_these_lists
+FAILED tests/test_check_release_metadata.py::test_repository_passes - Asserti...
+FAILED tests/test_ci_red_history.py::test_the_handoff_block_names_the_red_runs_beside_the_green_one
+FAILED tests/test_close_chain.py::test_the_owner_package_is_a_close_record_and_reads_the_rehearsal_not_the_runbook_record
+FAILED tests/test_close_chain.py::test_the_waiver_owner_package_record_reads_the_package_scripts_evidence_and_outputs
+FAILED tests/test_close_verifier_adversarial_audit.py::test_the_committed_packet_is_current_and_says_what_it_is_not
+FAILED tests/test_close_verifier_adversarial_audit.py::test_the_boundary_row_uses_d246_provenance_not_verbatim_history
+FAILED tests/test_close_verifier_adversarial_audit.py::test_the_boundary_provenance_control_fires_on_staleness_and_input_drift
+FAILED tests/test_fuzz_registered_boundaries.py::test_the_report_was_run_with_this_gate_and_this_fuzzer
+FAILED tests/test_fuzz_registered_boundaries.py::test_the_gate_is_the_one_the_second_lists_were_written_against_or_an_entry_says_what_changed_it
+FAILED tests/test_fuzz_registered_boundaries.py::test_every_dated_record_with_admitted_booleans_has_one_passing_control_in_the_corpus
+FAILED tests/test_history_waiver_followup.py::test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes
+FAILED tests/test_history_waiver_followup.py::test_no_recorded_check_failed_and_the_rehearsal_is_of_the_removal_as_it_stands
+FAILED tests/test_history_waiver_followup.py::test_the_committed_record_names_the_next_free_entry_and_commits_in_this_history
+FAILED tests/test_history_waiver_owner.py::test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes
+FAILED tests/test_history_waiver_owner.py::test_no_recorded_step_failed_and_the_rehearsal_is_of_the_runbook_as_it_prints_now
+FAILED tests/test_owner_decision_dossier.py::test_the_record_and_page_are_exactly_what_the_evidence_gives
+FAILED tests/test_owner_decision_dossier.py::test_every_evidence_hash_is_of_the_committed_bytes
+FAILED tests/test_post_delete_cascade.py::test_the_cascaded_artifact_is_current_here
+FAILED tests/test_post_delete_cascade.py::test_retake_reports_byte_identical_files_without_inventing_a_change
+FAILED tests/test_snapshot_claims.py::test_the_committed_documents_agree_with_the_committed_snapshots
+FAILED tests/test_snapshot_claims.py::test_no_document_is_both_held_and_exempt
+25 failed in 9.78s

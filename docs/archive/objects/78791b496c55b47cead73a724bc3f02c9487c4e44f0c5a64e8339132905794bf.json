@@ -1,0 +1,361 @@
+{
+  "artifacts": [
+    {
+      "created_at": "2026-12-06T17:32:34Z",
+      "digest": "sha256:ec8128a23f75248f3b57bee7f7dbff46bc5360c21ceb20739acdf186be4abe56",
+      "expired": false,
+      "expires_at": "2027-03-06T17:03:50Z",
+      "id": 16000537172,
+      "name": "ci-provenance-7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+      "size_in_bytes": 8266
+    },
+    {
+      "created_at": "2026-12-06T17:32:35Z",
+      "digest": "sha256:91da3633dd21872b41bd19c12419342405da9427404adcbcb8df68fb2951d5d6",
+      "expired": false,
+      "expires_at": "2027-03-06T17:03:50Z",
+      "id": 16000392201,
+      "name": "validation-log-7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+      "size_in_bytes": 52406
+    }
+  ],
+  "jobs": [
+    {
+      "completed_at": "2026-12-06T17:05:47Z",
+      "conclusion": "success",
+      "id": 146168374561,
+      "name": "history",
+      "started_at": "2026-12-06T17:03:53Z",
+      "status": "completed",
+      "steps": [
+        {
+          "conclusion": "success",
+          "name": "Set up job"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+        },
+        {
+          "conclusion": "success",
+          "name": "privacy gate (work tree and full history)"
+        },
+        {
+          "conclusion": "success",
+          "name": "secret scan (work tree and full history)"
+        },
+        {
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+        },
+        {
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+        },
+        {
+          "conclusion": "success",
+          "name": "Complete job"
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-12-06T17:04:26Z",
+      "conclusion": "failure",
+      "id": 146168374359,
+      "name": "space",
+      "started_at": "2026-12-06T17:03:53Z",
+      "status": "completed",
+      "steps": [
+        {
+          "conclusion": "success",
+          "name": "Set up job"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run npm ci"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run npm run build"
+        },
+        {
+          "conclusion": "success",
+          "name": "release hygiene on the built Space"
+        },
+        {
+          "conclusion": "failure",
+          "name": "the built Space is the bytes the publish plan names"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "install what staging and loading the package need"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "the publish package rebuilds offline as the plan's bytes"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "the rebuilt package verifies"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "the upload path, dry, issues the plan's commits and sends nothing"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "every dataset config in the package loads as the committed record says"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020"
+        },
+        {
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+        },
+        {
+          "conclusion": "success",
+          "name": "Complete job"
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-12-06T17:32:39Z",
+      "conclusion": "failure",
+      "id": 146168374559,
+      "name": "validate",
+      "started_at": "2026-12-06T17:03:53Z",
+      "status": "completed",
+      "steps": [
+        {
+          "conclusion": "success",
+          "name": "Set up job"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run python -m pip install --upgrade pip"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run pip install -e \".[dev,data,stats,probes,judges,cloud]\" -c constraints.txt"
+        },
+        {
+          "conclusion": "success",
+          "name": "freeze gate (manifest, and no frozen path or registered record changed since the base)"
+        },
+        {
+          "conclusion": "success",
+          "name": "the workflow still covers what it must (triggers, required steps, hardening)"
+        },
+        {
+          "conclusion": "success",
+          "name": "ppi surface stage record (an observation, never a verdict)"
+        },
+        {
+          "conclusion": "failure",
+          "name": "make validate (self-attributing validation log)"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "deterministic artifacts, and the DINOv2 re-extraction against the committed features"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "nothing the gates ran left the tree changed"
+        },
+        {
+          "conclusion": "success",
+          "name": "provenance record"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+        },
+        {
+          "conclusion": "success",
+          "name": "validation log artifact"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+        },
+        {
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+        },
+        {
+          "conclusion": "success",
+          "name": "Complete job"
+        }
+      ]
+    }
+  ],
+  "log_excerpts": [
+    {
+      "job": "space",
+      "job_id": 146168374359,
+      "log_bytes": 20852,
+      "log_lines": 251,
+      "log_sha256": "362b1f3b8cd518a62855ac5a3ce763290ce9ad6dcb73ad017a30eabeb3e7a300",
+      "matched": [
+        {
+          "line": 237,
+          "text": "2026-12-06T17:04:24.6344724Z ##[error]Process completed with exit code 1."
+        }
+      ],
+      "pattern": "(^|\\s)(FAILED|ERROR) tests/|=+ .*\\d+ (failed|passed).* in [0-9.]+s|make(\\[\\d+\\])?: \\*\\*\\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)|check-registered-boundaries:|##\\[error\\]"
+    },
+    {
+      "job": "validate",
+      "job_id": 146168374559,
+      "log_bytes": 453254,
+      "log_lines": 4582,
+      "log_sha256": "12fe968571723d0b46d1a8889cb3b5b7a61f8aa63be24b2a39b1351790198717",
+      "matched": [
+        {
+          "line": 751,
+          "text": "2026-12-06T17:05:40.8503667Z check-registered-boundaries: 9 locked files match docs/REGISTERED-RECORDS.sha256, and none changed since origin/main; 8 registered sections match docs/REGISTERED-SECTIONS.sha256; 14 post-hoc artifacts are labelled, their verdict copies equal the records, every boolean in a derived artifact is accounted for, no surface or prose file states a verdict against its record, 2 post-hoc companions are labelled, verdict-free and named by no registered surface, and no source on a registered verdict's path names a post-hoc artifact."
+        },
+        {
+          "line": 3048,
+          "text": "2026-12-06T17:32:31.7724855Z FAILED tests/test_check_release_metadata.py::test_repository_passes - AssertionError: assert ['docs/AVAILA...the snapshot'] == []"
+        },
+        {
+          "line": 3059,
+          "text": "2026-12-06T17:32:31.7726143Z FAILED tests/test_ci_held_owner_packet.py::test_the_committed_packet_is_what_the_script_computes_and_the_evidence_is_whole - AssertionError: assert ['docs/observ...-in-history`'] == []"
+        },
+        {
+          "line": 3072,
+          "text": "2026-12-06T17:32:31.7727636Z FAILED tests/test_ci_held_owner_packet.py::test_check_refuses_a_stale_record_a_stray_file_and_a_receipt_of_a_run_not_held - AssertionError: assert ['docs/observ...-in-history`'] == []"
+        },
+        {
+          "line": 3085,
+          "text": "2026-12-06T17:32:31.7729549Z FAILED tests/test_ci_held_owner_packet.py::test_the_archive_is_at_most_one_wave_behind_and_holds_the_twelfth_wave_closed - AssertionError: assert ([{'archived': False, 'cited_as': '.git/close-execution/check-hf-publish-before-availability.log', 'role': 'independent...ution/c498f335552b-20261206T085052Z/pytest-tmp-prune.log', 'role': 'integration-report', 'state': 'neither', ...}, ...] and False)"
+        },
+        {
+          "line": 3087,
+          "text": "2026-12-06T17:32:31.7730043Z FAILED tests/test_ci_held_owner_packet.py::test_nothing_was_decided_and_nothing_knows_the_packet - AssertionError: assert 1 == 0"
+        },
+        {
+          "line": 3090,
+          "text": "2026-12-06T17:32:31.7730476Z FAILED tests/test_ci_held_owner_packet.py::test_the_stored_rehearsal_is_of_the_bytes_here_and_decides_nothing - AssertionError: assert (['docs/observ...-in-history`'] == []"
+        },
+        {
+          "line": 3103,
+          "text": "2026-12-06T17:32:31.7731936Z FAILED tests/test_ci_held_owner_packet.py::test_a_rehearsal_of_other_bytes_a_decided_one_and_a_stray_file_are_refused - AssertionError: assert ['docs/observ...-in-history`'] == []"
+        },
+        {
+          "line": 3116,
+          "text": "2026-12-06T17:32:31.7733464Z FAILED tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree - AssertionError: assert ['docs/HF-PUB...mit the plan'] == []"
+        },
+        {
+          "line": 3127,
+          "text": "2026-12-06T17:32:31.7734733Z FAILED tests/test_history_waiver_followup.py::test_the_page_is_the_rendering_of_the_record_and_the_offline_check_passes - AssertionError: assert 1 == 0"
+        },
+        {
+          "line": 3130,
+          "text": "2026-12-06T17:32:31.7735324Z FAILED tests/test_history_waiver_followup.py::test_the_committed_record_names_the_next_free_entry_and_commits_in_this_history - AssertionError: run `make waiver-followup-rehearse`"
+        },
+        {
+          "line": 3142,
+          "text": "2026-12-06T17:32:31.7736146Z FAILED tests/test_history_waiver_owner.py::test_the_runbook_pasted_as_printed_runs_to_the_end_and_back_and_leaves_the_repository_alone - assert ('/tmp/pytest...sted_as_pri0' not in '{\"generated...l_ok\": true}'"
+        },
+        {
+          "line": 3150,
+          "text": "2026-12-06T17:32:31.7741556Z FAILED tests/test_owner_decision_dossier.py::test_the_record_and_page_are_exactly_what_the_evidence_gives - assert '{\\n \"consist...ce only\"\\n}\\n' == '{\\n \"consist...ce only\"\\n}\\n'"
+        },
+        {
+          "line": 3903,
+          "text": "2026-12-06T17:32:31.7819457Z FAILED tests/test_owner_decision_dossier.py::test_every_evidence_hash_is_of_the_committed_bytes - AssertionError: assert 'ff9dc0838a36...2bd78e8acaead' == 'f2812946242e...8cc9b8cd8a02d'"
+        },
+        {
+          "line": 3907,
+          "text": "2026-12-06T17:32:31.7819933Z FAILED tests/test_post_delete_cascade.py::test_the_cascaded_artifact_is_current_here - AssertionError: assert ['docs/OWNER-...DOSSIER.json'] == []"
+        },
+        {
+          "line": 3918,
+          "text": "2026-12-06T17:32:31.7820896Z FAILED tests/test_post_delete_cascade.py::test_retake_reports_byte_identical_files_without_inventing_a_change - AssertionError: assert ['docs/OWNER-...N-DOSSIER.md'] == []"
+        },
+        {
+          "line": 3928,
+          "text": "2026-12-06T17:32:31.7821709Z FAILED tests/test_postdelete_execution_readiness.py::test_committed_generated_files_are_current - assert '{\\n  \"author...iness/1\"\\n}\\n' == '{\\n  \"author...iness/1\"\\n}\\n'"
+        },
+        {
+          "line": 4466,
+          "text": "2026-12-06T17:32:31.7869945Z FAILED tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree - AssertionError: assert ['docs/AVAILA...the snapshot'] == []"
+        },
+        {
+          "line": 4477,
+          "text": "2026-12-06T17:32:31.7871268Z FAILED tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages - AssertionError: assert ['docs/HF-PUB...mit the plan'] == []"
+        },
+        {
+          "line": 4488,
+          "text": "2026-12-06T17:32:31.7872703Z FAILED tests/test_w17_red_run_ledgering_rehearsal.py::test_the_real_close_order_places_the_red_ledger_before_the_order_gate_and_privacy_record - ValueError: 'close-verifier-adversarial-audit' is not in list"
+        },
+        {
+          "line": 4489,
+          "text": "2026-12-06T17:32:31.7872995Z FAILED tests/test_w17_red_run_ledgering_rehearsal.py::test_the_committed_packet_is_a_fresh_deterministic_rehearsal - ValueError: 'close-verifier-adversarial-audit' is not in list"
+        },
+        {
+          "line": 4490,
+          "text": "2026-12-06T17:32:31.7878734Z =========== 20 failed, 3866 passed, 10 skipped in 1589.39s (0:26:29) ==========="
+        },
+        {
+          "line": 4491,
+          "text": "2026-12-06T17:32:33.2509220Z make: *** [Makefile:77: test] Error 1"
+        },
+        {
+          "line": 4493,
+          "text": "2026-12-06T17:32:33.2611355Z ##[error]Process completed with exit code 2."
+        }
+      ],
+      "pattern": "(^|\\s)(FAILED|ERROR) tests/|=+ .*\\d+ (failed|passed).* in [0-9.]+s|make(\\[\\d+\\])?: \\*\\*\\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)|check-registered-boundaries:|##\\[error\\]"
+    }
+  ],
+  "repository": "caiotheodoro/vernier",
+  "retrieved_utc": "2026-12-06T20:47:17Z",
+  "run": {
+    "conclusion": "failure",
+    "created_at": "2026-12-06T17:03:49Z",
+    "event": "push",
+    "head_branch": "hillclimb/w20/vernier-hf-space-zendodo-snapshot-execution-readiness",
+    "head_sha": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+    "html_url": "https://github.com/caiotheodoro/vernier/actions/runs/47676804292",
+    "id": 47676804292,
+    "path": ".github/workflows/ci.yml",
+    "run_attempt": 1,
+    "run_number": 357,
+    "status": "completed",
+    "updated_at": "2026-12-06T17:32:39Z"
+  },
+  "schema": "vernier.evidence_archive.ci_run.v1"
+}
