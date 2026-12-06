@@ -213,6 +213,26 @@ def test_postdelete_says_the_removal_is_not_whole_while_the_waiver_is_in_place(r
     assert not result["removal_whole"] and "`HISTORY_WAIVERS` in scripts/secret_scan.py is empty" in result["checks_failed"]
 
 
+def test_the_scratch_shell_is_not_a_recursive_make_and_ephemeral_paths_are_normalized(monkeypatch: pytest.MonkeyPatch) -> None:
+    for name in hwo._MAKE_INHERITED:
+        monkeypatch.setenv(name, "1")
+    env = hwo._scratch_env()
+    for name in hwo._MAKE_INHERITED:
+        assert name not in env
+    scratch = Path("/tmp/vernier-waiver-runbook-xqz15550")
+    said = (
+        "make[1]: Leaving directory '/tmp/vernier-waiver-runbook-xqz15550/work'\n"
+        "From file:///tmp/vernier-waiver-runbook-xqz15550/remote.git\n"
+        "abc123\n"
+    )
+    assert hwo._portable_output(said, scratch) == (
+        "make[1]: Leaving directory '<scratch>/work'\n"
+        "From file://<scratch>/remote.git\n"
+        "abc123\n"
+    )
+    assert hwo._portable_output("/tmp/not-the-scratch\n", scratch) == "/tmp/not-the-scratch\n"
+
+
 @_needs_waiver
 def test_the_runbook_pasted_as_printed_runs_to_the_end_and_back_and_leaves_the_repository_alone(ready: Path, tmp_path: Path) -> None:
     refs_before, remote_before = _git(ready, "for-each-ref"), _git(Path(_git(ready, "remote", "get-url", "origin").strip()), "for-each-ref")

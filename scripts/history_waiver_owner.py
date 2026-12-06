@@ -415,9 +415,15 @@ def print_postdelete(result: dict[str, Any]) -> None:
 # --- the runbook's command lines, run as printed, in a scratch remote and clone --------------------
 
 
+_MAKE_INHERITED = ("MAKEFLAGS", "MFLAGS", "MAKELEVEL", "MAKEOVERRIDES", "MAKE_TERMOUT", "MAKE_TERMERR")
+
+
 def _scratch_env() -> dict[str, str]:
     env = {**os.environ, "PATH": f"{Path(sys.executable).parent}{os.pathsep}{os.environ.get('PATH', '')}"}
-    for name in ("GITHUB_TOKEN", "GH_TOKEN", "HF_TOKEN"):
+    # A pasted command is judged as the owner types it in a shell, not as a recursive recipe of
+    # whichever make invocation happened to run the tests. GNU make otherwise inherits MAKELEVEL
+    # or -w through MAKEFLAGS and prints Entering/Leaving lines carrying the scratch path.
+    for name in ("GITHUB_TOKEN", "GH_TOKEN", "HF_TOKEN", *_MAKE_INHERITED):
         env.pop(name, None)
     return env | {
         "GIT_AUTHOR_NAME": "rehearsal", "GIT_AUTHOR_EMAIL": "rehearsal@example.invalid",
@@ -426,6 +432,21 @@ def _scratch_env() -> dict[str, str]:
         "GIT_ALLOW_PROTOCOL": "file", "GIT_TERMINAL_PROMPT": "0",
         "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1",
     }  # fmt: skip
+
+
+SCRATCH_PATH_PLACEHOLDER = "<scratch>"
+
+
+def _portable_output(text: str, scratch: Path) -> str:
+    """Captured output with the rehearsal's ephemeral directory replaced by a stable label.
+
+    The path is where the scratch happened to be, not part of what the pasted line means. Git and
+    make spell it differently (remote URL, working directory, bundle error), so exact replacement
+    is done before any output is recorded rather than each consumer guessing at tool formatting.
+    """
+    for path in dict.fromkeys((str(scratch), str(scratch.resolve()))):
+        text = text.replace(path, SCRATCH_PATH_PLACEHOLDER)
+    return text
 
 
 def _only_remote_is(work: Path, bare: Path) -> bool:
@@ -461,6 +482,9 @@ def rehearse_runbook(root: Path) -> dict[str, Any]:  # noqa: PLR0915 - one linea
         "commands": {key: lines for key, lines in commands.items() if key != NOT_RUN},
         "python": ".".join(str(n) for n in sys.version_info[:3]),
         "git": subprocess.run(["git", "--version"], capture_output=True, text=True, check=True).stdout.strip().removeprefix("git version "),
+        "output_path_normalization": (
+            f"exact occurrences of the scratch temporary directory are recorded as {SCRATCH_PATH_PLACEHOLDER}"
+        ),
     }
     env = _scratch_env()
     with tempfile.TemporaryDirectory(prefix="vernier-waiver-runbook-") as tmp:
@@ -488,7 +512,7 @@ def rehearse_runbook(root: Path) -> dict[str, Any]:  # noqa: PLR0915 - one linea
             codes = []
             for line in commands.get(key, []):
                 done = subprocess.run(["bash", "-c", line], cwd=work, capture_output=True, text=True, check=False, env=env)
-                outputs[key].append(done.stdout + done.stderr)
+                outputs[key].append(_portable_output(done.stdout + done.stderr, Path(tmp)))
                 codes.append(done.returncode)
             return codes
 
@@ -769,6 +793,8 @@ def render(report: dict[str, Any]) -> str:
             "restricted to the `file` transport. Reaching the blob there before step 3: "
             f"{', '.join(f'`{r}`' for r in reh['refs_reaching_the_blob_on_the_scratch_remote']) or 'nothing'}.\n"
         )
+        if reh.get("output_path_normalization"):
+            w(f"Captured command output is normalized before it is recorded: {reh['output_path_normalization']}.\n")
         w("| Step | Expected | Observed | OK |\n|---|---|---|---|")
         for s in reh["steps"]:
             w(f"| {s['step']} | {s['expect']} | `{json.dumps(s['observed'])}` | {_yes(s['ok'])} |")
