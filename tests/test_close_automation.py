@@ -334,3 +334,113 @@ def test_an_interrupted_step_refuses_unrelated_work_instead_of_deleting_it(repo:
     with pytest.raises(ca.Refusal, match="unrelated changes"):
         ca.CloseAutomation(repo, "integration/test", runner=_ok_runner)._run_steps((step,), resume=True)
     assert (repo / "unrelated.txt").read_text() == "someone else's work\n"
+
+
+def _push_fixture_remote(repo: Path) -> Path:
+    bare = repo.parent / f"{repo.name}-fixture-remote.git"
+    _git(repo.parent, "init", "-q", "--bare", str(bare))
+    _git(repo, "remote", "add", "origin", str(bare))
+    _git(repo, "push", "-q", "-u", "origin", "integration/test")
+    return bare
+
+
+def _write_close_snapshot_files(repo: Path, which: str = "both") -> None:
+    files = {
+        cc.PLAN[0]: '{"synthetic": "plan"}\n',
+        cc.PLAN[1]: "synthetic plan page\n",
+        cc.AVAILABILITY[0]: '{"synthetic": "availability"}\n',
+        cc.AVAILABILITY[1]: "synthetic availability page\n",
+    }
+    if which == "plan":
+        files = {key: value for key, value in files.items() if key in cc.PLAN}
+    for rel, text in files.items():
+        path = repo / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
+
+
+def test_snapshot_steps_run_both_probes_before_one_exact_four_file_commit(repo: Path) -> None:
+    bare = _push_fixture_remote(repo)
+    pushed = _git(repo, "rev-parse", "HEAD")
+    calls: list[tuple[str, ...]] = []
+
+    def runner(repo: Path, argv: tuple[str, ...]) -> subprocess.CompletedProcess[str]:
+        calls.append(argv)
+        if argv[:2] == ("make", "hf-plan"):
+            _write_close_snapshot_files(repo, "plan")
+        if argv[:2] == ("make", "availability"):
+            _write_close_snapshot_files(repo, "both")
+        return subprocess.CompletedProcess(argv, 0, "", "")
+
+    state = ca.CloseAutomation(repo, "integration/test", runner=runner).run_snapshots()
+
+    fixed = (
+        "python3",
+        "scripts/snapshot_fixed_point.py",
+        "--branch",
+        "integration/test",
+        "--remote",
+        "origin",
+    )
+    assert calls == [
+        ("make", "space"),
+        ("make", "hf-plan"),
+        ("make", "availability"),
+        (*fixed, "--check-precommit"),
+        (*fixed, "--check-postcommit"),
+    ]
+    assert _git(repo, "rev-parse", "HEAD^") == pushed
+    changed = set(_git(repo, "diff", "--name-only", pushed, "HEAD", "--").splitlines())
+    assert changed == set((*cc.PLAN, *cc.AVAILABILITY))
+    assert _git(repo, "log", "-1", "--format=%B").strip() == ca.SNAPSHOT_COMMIT_MESSAGE
+    assert state["steps"]["snapshots"]["done"] is True
+    assert state["steps"]["snapshot-byte-fixed-point"]["done"] is True
+    assert _git(bare, "rev-parse", "refs/heads/integration/test") == pushed  # no publication and no push
+
+
+def test_snapshot_phase_refuses_a_head_the_remote_does_not_serve(repo: Path) -> None:
+    _push_fixture_remote(repo)
+    (repo / "ahead.txt").write_text("not pushed\n")
+    _git(repo, "add", "ahead.txt")
+    _git(repo, "commit", "-q", "-m", "unpushed repair")
+    calls: list[tuple[str, ...]] = []
+
+    def runner(_repo: Path, argv: tuple[str, ...]) -> subprocess.CompletedProcess[str]:
+        calls.append(argv)
+        return subprocess.CompletedProcess(argv, 0, "", "")
+
+    with pytest.raises(ca.Refusal, match="local HEAD"):
+        ca.CloseAutomation(repo, "integration/test", runner=runner).run_snapshots()
+    assert calls == []
+
+
+def test_an_availability_failure_leaves_no_half_snapshot_commit_and_resume_repairs_it(repo: Path) -> None:
+    _push_fixture_remote(repo)
+    pushed = _git(repo, "rev-parse", "HEAD")
+
+    def failing_runner(repo: Path, argv: tuple[str, ...]) -> subprocess.CompletedProcess[str]:
+        if argv[:2] == ("make", "hf-plan"):
+            _write_close_snapshot_files(repo, "plan")
+        if argv[:2] == ("make", "availability"):
+            return subprocess.CompletedProcess(argv, 1, "", "zenodo timed out")
+        return subprocess.CompletedProcess(argv, 0, "", "")
+
+    with pytest.raises(ca.Refusal, match="availability"):
+        ca.CloseAutomation(repo, "integration/test", runner=failing_runner).run_snapshots()
+    assert _git(repo, "rev-parse", "HEAD") == pushed
+    assert ca.load_state(repo, "integration/test")["in_progress"]["step"] == "snapshots"
+    assert set(ca._changed(repo)) == set(cc.PLAN)
+
+    def succeeding_runner(repo: Path, argv: tuple[str, ...]) -> subprocess.CompletedProcess[str]:
+        if argv[:2] == ("make", "hf-plan"):
+            _write_close_snapshot_files(repo, "plan")
+        if argv[:2] == ("make", "availability"):
+            _write_close_snapshot_files(repo, "both")
+        return subprocess.CompletedProcess(argv, 0, "", "")
+
+    state = ca.CloseAutomation(repo, "integration/test", runner=succeeding_runner).run_snapshots(resume=True)
+    assert state["steps"]["snapshots"]["done"] is True
+    assert "in_progress" not in state
+    assert _git(repo, "rev-list", "--count", f"{pushed}..HEAD") == "1"
+    changed = set(_git(repo, "diff", "--name-only", pushed, "HEAD", "--").splitlines())
+    assert changed == set((*cc.PLAN, *cc.AVAILABILITY))

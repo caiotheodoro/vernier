@@ -797,13 +797,16 @@ check-close-verifier-adversarial-audit:  ## Offline, seconds: the adversarial cl
 close-runs-page:  ## Offline: rewrite docs/CLOSE-RUNS.md from the tables.
 	python3 scripts/close_runs.py render --write
 
-.PHONY: close-automation-plan close-automation-phase10 close-automation-close
+.PHONY: close-automation-plan close-automation-snapshots close-automation-phase10 close-automation-close
 # The resumable operational controller for the close (scripts/close_automation.py, D233). It is not
 # a gate and does not replace one: the same make targets write and check the records. Its extra rule
 # is that completed is not success; a candidate is closed only when its newest run is completed with
 # conclusion success. A red candidate is pushed history, ledgered and repaired forward, never closed.
 close-automation-plan:  ## Offline, writes nothing: print the exact forward recovery order after a red candidate. WIDE=1 prints the whole-order restart for a fix that moves validate-held records.
 	python3 scripts/close_automation.py recovery-plan $(if $(WIDE),--wide-fix,)
+
+close-automation-snapshots:  ## NETWORK, read-only git/Hub/Zenodo probes plus one local commit: phase 9 as one resumable operation. Both snapshots are taken on the pushed head, checked against the built Space before commit, committed as exactly their four files, and checked again after it. Uploads nothing. RESUME=1 restores only an interrupted step's declared files.
+	python3 scripts/close_automation.py run-snapshots --branch "$(BRANCH)" --remote "$(or $(REMOTE),origin)" $(if $(RESUME),--resume,)
 
 close-automation-phase10:  ## NETWORK, read-only GitHub plus local commits and one push: wait for the pushed snapshot head's run to finish (red is recorded, not called success), then run phases 10-15 with resumable state under .git. RESUME=1 restores only an interrupted step's declared generated files.
 	python3 scripts/close_automation.py run-phase10 --branch "$(BRANCH)" --remote "$(or $(REMOTE),origin)" --timeout-minutes "$(or $(WAIT),180)" $(if $(RESUME),--resume,) $(if $(WIDE),--wide-restart,)
