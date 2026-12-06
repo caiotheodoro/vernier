@@ -22,9 +22,9 @@ What is rehearsed:
 - the real commits are already in this history, so the branch chronologies need no synthetic red
   or green commits; no green run is invented;
 - the production close-endgame order is printed exactly where the integration must use it: repair
-  forward, retake `docs/CI-RUNS.*`, write `docs/CI-RED-HISTORY.*`, retake the checklist/audit
-  artifacts the ledger moves, and only then run `close-runs-settled` and take the privacy
-  absence record; and
+  forward, retake `docs/CI-RUNS.*`, write `docs/CI-RED-HISTORY.*`, retake the adversarial audit
+  the ledger moves, run `close-runs-settled`, regenerate the integration checklist, and only then
+  take the privacy absence record; and
 - close-report wording carries every red row and does not call the redness wholly expected, green,
   erased, or irrelevant.
 
@@ -59,7 +59,7 @@ import w16_red_runs_evidence_rehearsal as w16  # noqa: E402
 INPUT = "docs/observations/red-runs-wave17/rehearsal-input.json"
 OUT_JSON = "docs/observations/red-runs-wave17/rehearsal.json"
 OUT_MD = "docs/observations/red-runs-wave17/rehearsal.md"
-SCHEMA = "vernier.w17_red_run_ledgering_rehearsal.v1"
+SCHEMA = "vernier.w17_red_run_ledgering_rehearsal.v2"
 EXPECTED_REPORT_SHA256 = "f45566b72fad8c0ef08e1a889b612be98c40208a65da48c728ad00242d8aaac3"
 EXPECTED_W16_INPUT_SHA256 = "4c31a6eb25d9ec44838063b8d87451e6e99b4adedb93e7870ee1a8c219221c40"
 W17_BRANCH = "hillclimb/w17-integrated-vernier"
@@ -433,9 +433,9 @@ def rehearse_order_model() -> dict[str, Any]:
     The `close_runs.executed(2)` model remains a control for red candidates repaired forward; it
     is not a claim that the five owed historical rows were all close candidates. The real order
     preparation is the narrow endgame tail: after the content repair, the run record is retaken,
-    the red ledger is written from it, the checklist/audit artifacts the ledger moves are retaken,
-    the offline run-order gate runs, and only then the privacy absence record and candidate path
-    continue.
+    the red ledger is written from it, the adversarial audit the ledger moves is retaken, the
+    offline run-order gate runs, the integration checklist is regenerated, and only then the
+    privacy absence record and candidate path continue.
     """
     order = close_runs.executed(2)
     walked = close_runs.walk(order)
@@ -455,13 +455,14 @@ def rehearse_order_model() -> dict[str, Any]:
         "close_endgame_order_control_failures": close_endgame.order_control_failures(),
         "run_record_is_before_red_ledger": tail.index("ci-runs-record") < tail.index("ci-red-ledger"),
         "red_ledger_is_before_checklist": tail.index("ci-red-ledger") < tail.index("close-integration-checklist"),
-        "checklist_is_before_adversarial_audit": tail.index("close-integration-checklist") < tail.index("close-verifier-adversarial-audit"),
-        "ledger_moved_artifacts_are_before_run_order_gate": tail.index("close-verifier-adversarial-audit") < tail.index("close-runs-settled"),
+        "red_ledger_is_before_adversarial_audit_after_ledger": tail.index("ci-red-ledger") < tail.index("close-verifier-adversarial-audit-after-ledger"),
+        "adversarial_audit_after_ledger_is_before_run_order_gate": tail.index("close-verifier-adversarial-audit-after-ledger") < tail.index("close-runs-settled"),
+        "run_order_gate_is_before_checklist": tail.index("close-runs-settled") < tail.index("close-integration-checklist"),
         "red_ledger_is_before_run_order_gate": tail.index("ci-red-ledger") < tail.index("close-runs-settled"),
         "red_ledger_is_before_privacy_absence": tail.index("ci-red-ledger") < tail.index("privacy-absence"),
         "candidate_close_is_behind_completed_success_gate": tail.index("wait-completed-success(push-2)") < tail.index("ci-record-close"),
         "completed_failure_is_not_green": close_endgame.green_gate_reason("completed", "failure") is not None,
-        "red_ledger_order_in_wide_restart": wide.index("ci-runs-record") < wide.index("ci-red-ledger") < wide.index("close-integration-checklist") < wide.index("close-verifier-adversarial-audit") < wide.index("close-runs-settled") < wide.index("privacy-absence"),
+        "red_ledger_order_in_wide_restart": wide.index("ci-runs-record") < wide.index("ci-red-ledger") < wide.index("close-verifier-adversarial-audit-after-ledger") < wide.index("close-runs-settled") < wide.index("close-integration-checklist") < wide.index("privacy-absence"),
         "lane_does_not_classify_repair_as_narrow_or_wide": True,
     }
 
@@ -490,7 +491,7 @@ def sample_close_report_wording(found: dict[str, Any]) -> str:
         f"{release['oversize_json']} is {release['oversize_bytes']} bytes, over the tracked-file cap, and "
         f"{release['forbidden_zip_objects']} archived zip objects are forbidden file types; `history` succeeds. The validate job never reaches the test suite, "
         f"while the verifier's separate focused batch ended {evidence['focused_batch']['passed']} passed and {evidence['focused_batch']['failed']} failed. "
-        "Whether the repair is a narrow fix or a wide restart, once the close reaches hosted-run evidence the invariant order is `ci-runs-record`, then `ci-red-ledger`, then `close-integration-checklist` and `close-verifier-adversarial-audit`, then `close-runs-settled`, then the privacy absence record; "
+        "Whether the repair is a narrow fix or a wide restart, once the close reaches hosted-run evidence the invariant order is `ci-runs-record`, then `ci-red-ledger`, then `close-verifier-adversarial-audit-after-ledger`, then `close-runs-settled`, then `close-integration-checklist`, then the privacy absence record; "
         "these rows must remain visible in the run record (`docs/CI-RUNS.*`) and the red-run ledger (`docs/CI-RED-HISTORY.*`), "
         "and the close report and final integration report must carry them. A later green candidate or closed-head run does not rewrite attempt 1 "
         "of any red run. No commit records its own run: the newest closed head's run remains owed until a descendant run-record retake settles it."
@@ -523,7 +524,7 @@ def close_report_wording_problems(text: str, found: dict[str, Any]) -> list[str]
         (str(release["oversize_bytes"]) in text and str(release["forbidden_zip_objects"]) in text, "the wave-17 release-hygiene counts are absent"),
         ("never reaches the test suite" in lower or "never reached the test suite" in lower, "the fact that wave-17 validate never reached the test suite is absent"),
         (str(evidence["focused_batch"]["passed"]) in text and str(evidence["focused_batch"]["failed"]) in text, "the verifier's focused-batch counts are absent"),
-        ("ci-runs-record" in lower and "ci-red-ledger" in lower and "close-integration-checklist" in lower and "close-verifier-adversarial-audit" in lower and "close-runs-settled" in lower and "privacy absence" in lower, "the real close ordering is absent"),
+        ("ci-runs-record" in lower and "ci-red-ledger" in lower and "close-integration-checklist" in lower and "close-verifier-adversarial-audit-after-ledger" in lower and "close-runs-settled" in lower and "privacy absence" in lower, "the real close ordering is absent"),
         ("run record" in lower or "docs/ci-runs" in lower, "the run record is not named"),
         ("red-run ledger" in lower or "docs/ci-red-history" in lower, "the red-run ledger is not named"),
         ("close report" in lower and "final integration report" in lower, "the close report or final integration report is not named"),
@@ -596,7 +597,7 @@ def rehearse(root: Path) -> dict[str, Any]:
         "wave17_chronology_keeps_real_red_commit": chronologies[W17_BRANCH]["held_red_runs"] == [W17_ID] and chronologies[W17_BRANCH]["every_commit_in_this_history"],
         "no_synthetic_green_run_invented": all(not chronology["green_runs_listed"] for chronology in chronologies.values()),
         "order_model_carries_red_candidates_forward": order["three_red_candidates_are_modelled"] and order["owed_after_the_order"] == ["push-3"] and not order["violations"],
-        "real_close_order_places_red_ledger_before_privacy": order["run_record_is_before_red_ledger"] and order["red_ledger_is_before_checklist"] and order["checklist_is_before_adversarial_audit"] and order["ledger_moved_artifacts_are_before_run_order_gate"] and order["red_ledger_is_before_run_order_gate"] and order["red_ledger_is_before_privacy_absence"] and order["red_ledger_order_in_wide_restart"],
+        "real_close_order_places_red_ledger_before_privacy": order["run_record_is_before_red_ledger"] and order["red_ledger_is_before_checklist"] and order["red_ledger_is_before_adversarial_audit_after_ledger"] and order["adversarial_audit_after_ledger_is_before_run_order_gate"] and order["run_order_gate_is_before_checklist"] and order["red_ledger_is_before_run_order_gate"] and order["red_ledger_is_before_privacy_absence"] and order["red_ledger_order_in_wide_restart"],
         "close_endgame_controls_have_no_failure": order["close_endgame_order_control_failures"] == [],
         "completed_failure_is_not_closeable": order["completed_failure_is_not_green"],
         "sample_close_report_wording_passes_control": wording["sample_problems"] == [],
@@ -632,9 +633,9 @@ def rehearse(root: Path) -> dict[str, Any]:
         "close_report_wording_rehearsal": wording,
         "integration_handoff": [
             "Repair the real content defects first; this rehearsal fixes nothing and does not make release hygiene green.",
-            "After the repair is classified by the real close controller, follow its order exactly. In either repair class the hosted-evidence tail is `ci-runs-record`, `ci-red-ledger`, `close-integration-checklist`, `close-verifier-adversarial-audit`, `close-runs-settled`, `privacy-absence`, `paper-stamp`, `push-2`, the completed-plus-success gate, `ci-record-close`, `ci-record-close-stamp`, `push-3`, and the closed checks; a validate-held repair uses the wide restart before that tail.",
+            "After the repair is classified by the real close controller, follow its order exactly. In either repair class the hosted-evidence tail is `ci-runs-record`, `ci-red-ledger`, `close-verifier-adversarial-audit-after-ledger`, `close-runs-settled`, `close-integration-checklist`, `privacy-absence`, `paper-stamp`, the push-2 freshness gate, `push-2`, the completed-plus-success gate, `ci-record-close`, `ci-record-close-stamp`, the push-3 freshness gate, `push-3`, and the closed checks; a validate-held repair uses the wide restart before that tail.",
             "At the real run-record phase, retake `docs/CI-RUNS.*` with the branches and exact owed closed heads the close planner prints; include the wave-15 rescue branch, all three wave-16 pushed heads and wave-17 pushed head whenever the observation lists them.",
-            "Write the real red ledger and retake the checklist/audit artifacts it moves before `close-runs-settled` and before the privacy absence record. Runs 47559219413, 47569991540, 47571117296, 47571313754 and 47604959066 must remain visible as first-attempt failures whenever the real record or whole-listing observation lists them.",
+            "Write the real red ledger, retake the adversarial audit before `close-runs-settled`, and regenerate the checklist after settlement and before the privacy absence record. Runs 47559219413, 47569991540, 47571117296, 47571313754 and 47604959066 must remain visible as first-attempt failures whenever the real record or whole-listing observation lists them.",
             "Run close-runs-preclose before the absence record; do not close a red candidate, and do not treat `completed` without conclusion `success` as green.",
             "Use the sample wording only as a semantic checklist for the close report and final integration report, not as a substitute for the real records.",
             "Never erase red history: a later green attempt, candidate or closed head is additional evidence beside the red first attempts, never a rewrite of them.",
@@ -737,7 +738,7 @@ def render_markdown(result: dict[str, Any]) -> str:
         "\n".join(result["close_order_model"]["real_close_tail_after_forward_repair"]),
         "```",
         "",
-        "In particular `ci-runs-record` precedes `ci-red-ledger`; `ci-red-ledger` precedes `close-integration-checklist` and `close-verifier-adversarial-audit`; both precede `close-runs-settled` and `privacy-absence`; and the candidate close is behind the completed-plus-success gate. The same ordering holds inside the wide restart; this rehearsal deliberately does not classify the coming repair as narrow or wide.",
+        "In particular `ci-runs-record` precedes `ci-red-ledger`; `ci-red-ledger` precedes `close-verifier-adversarial-audit-after-ledger`; that audit retake precedes `close-runs-settled`; settlement precedes `close-integration-checklist`; and both ledger-moved artifacts are settled before `privacy-absence`. The candidate close is behind the completed-plus-success gate. The same ordering holds inside the wide restart; this rehearsal deliberately does not classify the coming repair as narrow or wide.",
         "",
         "If the repair moves a validate-held record, the production wide restart order is:",
         "",

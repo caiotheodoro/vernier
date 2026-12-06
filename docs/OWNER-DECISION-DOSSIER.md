@@ -336,9 +336,9 @@ Current facts:
 - **branch_tip**: ["6fc2a3ae0a2e11dd5d592d31b71d825fbaa20351"]
 - **post_delete_record**: none
 - **preflight_record**: none
-- **removal_inputs_sha256**: 1aef12ca4d1aa63837d79b484832ffeb687f7a29507d994267cd86de76ec6c99
+- **removal_inputs_sha256**: f372e2c1989180aebaa47ca7e5e496db81e06b3dd1299dc8cdc55f7a9ab0b9a1
 - **runbook_sha256**: 1239221336cbd0765c2e77ae780f0393db8c7baff4c3c8b6d39c9784825a1054
-- **scratch_run_observed_at**: 2026-12-05T17:11:19Z
+- **scratch_run_observed_at**: 2026-12-06T10:23:33Z
 - **waived_blob**: 6369911b794d47a14b1fc47b3594b9a0767d5f87
 - **waived_blob_sha256**: 9377338bfcb54af7ef010d0b4b0d5f49fab0beae1658e0eafef08109efd7c933
 
@@ -350,7 +350,7 @@ the owner runs the rehearsed runbook: preflight, recovery bundle, leased remote 
 
 Exact consequences:
 - in the scratch rehearsal, the deletion step held: every line exits 0; no ref of the scratch remote or of the scratch clone reaches the blob
-- the removal edit is rehearsed to change these files: docs/DECISIONS.md, docs/HANDOFF.md, docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-CLEANUP.md, docs/PRIVACY-CI.md, docs/patches/history-waiver-removal.patch, scripts/secret_scan.py
+- the removal edit is rehearsed to change these files: docs/DECISIONS.md, docs/HANDOFF.md, docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-CLEANUP.md, docs/OWNER-DECISION-DOSSIER.json, docs/OWNER-DECISION-DOSSIER.md, docs/PRIVACY-CI.md, docs/patches/history-waiver-removal.patch, scripts/secret_scan.py
 - in the scratch rehearsal, the post-step-5 state was: the removal is whole; only step 6 is left, because the dated snapshots no longer describe the tree
 - the dated snapshots are stale after the removal and must be retaken in the close order
 
@@ -485,9 +485,9 @@ Reversal:
 
 | file | SHA-256 | bytes | role |
 |---|---|---:|---|
-| `docs/WAIVER-OWNER-D149-D211.json` | `f2812946242ee833a39a15051dd6b7e179b6d98d70ef497705c8cc9b8cd8a02d` | 43467 | the waiver-rule owner package |
-| `docs/WAIVER-OWNER-D149-D211.md` | `086148c1cdd67c3464877e1a6f18027d85f4bc55ea6857bd06db45340e4a042b` | 20530 | the rendering of the waiver-rule owner package |
-| `docs/HISTORY-WAIVER-FOLLOWUP.json` | `115b268095b40c15fa2335fdc071740eeda68b416e4e6135d824d6023142a3ee` | 8945 | the committed post-delete waiver rehearsal record |
+| `docs/WAIVER-OWNER-D149-D211.json` | `ff9dc0838a36898593b058340c62d9d37412cbe5e6f651f626f2bd78e8acaead` | 43467 | the waiver-rule owner package |
+| `docs/WAIVER-OWNER-D149-D211.md` | `8c44033a2583a91684f7d97c77fd2d65ff5176d449168938a51e69049356f42e` | 20530 | the rendering of the waiver-rule owner package |
+| `docs/HISTORY-WAIVER-FOLLOWUP.json` | `2424d6abca70fa27e5fb910d2d392a4a7539e00df69ca7889e3c767732bc4484` | 9682 | the committed post-delete waiver rehearsal record |
 | `docs/observations/held-run-owner-packet/packet.json` | `f3dfe2b45bcaf46b6b89bd5c5c4897e92609f32a05d89e7e78d4821784b59d1a` | 24825 | the held-run owner packet |
 | `docs/observations/held-run-owner-packet/artifact-receipt.json` | `6e8d8fa6d1f5399f4c37bdb976067aa7b2441f63a09709b62ac0d2dc9690e0d1` | 1618 | the dated artifact receipt binding held bytes to GitHub |
 | `docs/observations/held-run-owner-packet/history-rehearsal.json` | `2f7c8514f36abc434630fa5ade15b1605fc4f9e26077aaeb0775d080071acb5a` | 14721 | the in-history rehearsal of the held-run dispositions |
@@ -503,8 +503,8 @@ Reversal:
 | `docs/HF-PUBLISH-RUNBOOK.md` | `44c69d8f30cc2d977976fffd4f7c9dfd39504a2d778e4244261ec5750d55b877` | 10769 | the owner's Hub upload and rollback runbook |
 | `docs/HISTORY-WAIVER-CLEANUP.json` | `3bc134c47810799754d477817adf6513df835774372bae213c2cbcc8e0fa79f3` | 13258 | the waiver cleanup evidence and deletion rehearsal |
 | `docs/HISTORY-WAIVER-CLEANUP.md` | `9b9d82c750b61c2632372c0882ce2fd0017ccec2865faba8e762480e10766efe` | 11805 | the waiver branch deletion runbook |
-| `docs/HISTORY-WAIVER-OWNER-CHECK.json` | `e2b92051002b449bbbc84d838b74a6004fc63c517c34a231488c6d2ce73ddd12` | 6683 | the scratch runbook rehearsal for the waiver branch deletion |
-| `docs/HISTORY-WAIVER-OWNER-CHECK.md` | `fe1b38bb9cc4ef5ea4ede8e64ee2e64138fd2b0f8d3ec4e3ff1e79ba6cd8b9b7` | 6322 | the rendering of the waiver owner check |
+| `docs/HISTORY-WAIVER-OWNER-CHECK.json` | `29c3d702f6c607362e156f9efe1badf9b05265d865aa50a45c53df2a3656bd3e` | 8043 | the scratch runbook rehearsal for the waiver branch deletion |
+| `docs/HISTORY-WAIVER-OWNER-CHECK.md` | `4578631747c42f826314198d76c27c4e8e80df499006011dc48ea901a68b7ac1` | 7648 | the rendering of the waiver owner check |
 | `docs/AVAILABILITY.json` | `12d3ac03359140bd3602ff5b060787fb2393332c981a6e69712635276bbd1c27` | 18331 | the dated availability snapshot |
 | `docs/AVAILABILITY.md` | `ee02fe3a4e494f7c17b7e92f8e7ca68bf991436520b223215a5455909b28c595` | 7888 | the rendering of the availability snapshot |
 | `docs/observations/hf-rollback/rollback-dry-run-a78e464f8bb8.json` | `5c17436895a0376c82cabd984a6102e6566b9e1947e93c6418c35629ca0ed459` | 4667 | a dated Hub rollback snapshot or dry-run observation |
