@@ -88,13 +88,19 @@ def test_the_wave18_red_in_effect_sentence_is_refused(ledger: dict[str, Any]) ->
 
 
 def test_precise_time_bound_job_and_run_wording_passes(ledger: dict[str, Any]) -> None:
+    # The run this example named while it was still in progress has since finished red and been
+    # ledgered, so the same sentence is now a ledger contradiction the control must refuse (pinned
+    # as a negative below). The positive example uses a run the ledger does not name.
     text = (
-        "At the final API check before this report was written, hosted run 47645210443 on head "
+        "At the final API check before this report was written, hosted run 99999999999 on head "
         "`aabe389e4964d91ab38764eb3cf306085f792b4f` was status `in_progress`; the `space` job had failed "
         "in the stale-snapshot step and the `validate` job was still running. No run conclusion, red-ledger "
         "entry, hosted green conclusion, soundness claim, or close readiness is inferred from those job states."
     )
     assert wording.wording_problems(text, ledger) == []
+    if any(str(row.get("run_id")) == "47645210443" for row in ledger.get("red_runs") or []):
+        contradicting = text.replace("99999999999", "47645210443")
+        assert wording.wording_problems(contradicting, ledger) != [], "the ledgered finished run contradicts the unfinished wording"
 
 
 def test_an_unfinished_status_needs_a_time_or_event(ledger: dict[str, Any]) -> None:
