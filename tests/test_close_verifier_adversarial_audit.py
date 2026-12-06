@@ -16,7 +16,10 @@ from typing import Any, Callable
 _REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_REPO / "scripts"))
 
+import boundary_adoption_package as adoption_package  # noqa: E402
+import boundary_survivor_prototypes as proto  # noqa: E402
 import close_verifier_adversarial_audit as audit  # noqa: E402
+import fuzz_registered_boundaries as fuzz  # noqa: E402
 import owner_decision_dossier as dossier  # noqa: E402
 
 
@@ -31,6 +34,7 @@ def test_the_committed_verifier_input_is_the_one_this_audit_expects() -> None:
 def test_the_committed_packet_is_current_and_says_what_it_is_not() -> None:
     assert audit.check(_REPO) == []
     report = audit.build(_REPO)
+    assert report["schema"] == "vernier.close-verifier-adversarial-audit/2"
     assert json.loads((_REPO / audit.OUT_JSON).read_text()) == json.loads(audit.render_json(report))
     assert (_REPO / audit.OUT_MD).read_text() == audit.render_md(report)
     assert report["decisions"] == {
@@ -63,6 +67,90 @@ def test_open_items_follow_the_tree_evidence_whichever_way_the_repairs_go() -> N
         "B4-cascade:owner-dossier-outside-close-chain",
     }
     assert set(report["open_items"]) <= allowed
+
+
+def _copy_boundary_surface_inputs(root: Path) -> dict[str, Any]:
+    """A scratch tree with every input the audit's boundary surface reads, byte for byte."""
+    inputs = (
+        audit.FUZZ,
+        audit.FUZZ_BASELINE,
+        audit.FUZZ_RULES_1_22,
+        adoption_package.SELF,
+        adoption_package.GATE,
+        "scripts/fuzz_registered_boundaries.py",
+        fuzz.REPORT_JSON,
+        proto.SELF,
+        proto.REPORT_JSON,
+        adoption_package.ATTACKS,
+        adoption_package.REPORT_JSON,
+        adoption_package.REPORT_MD,
+        adoption_package.PROVENANCE_JSON,
+        adoption_package.PROVENANCE_MD,
+        "docs/DECISIONS.md",
+    )
+    for rel in inputs:
+        path = root / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes((_REPO / rel).read_bytes())
+    loaded: dict[str, Any] = json.loads((_REPO / adoption_package.REPORT_JSON).read_text())
+    return loaded
+
+
+def test_d246_provenance_difference_is_disclosed_not_a_verbatim_retake_failure(tmp_path: Path) -> None:
+    _copy_boundary_surface_inputs(tmp_path)
+    boundary = audit.boundary_surfaces(tmp_path)
+    provenance = boundary["adoption_provenance"]
+    assert provenance["relation"] == "differs"
+    assert provenance["current_differs_from_immutable_history"] is True
+    assert provenance["historical_decision_entry"]["matches_pinned_immutable_bytes"] is True
+    assert provenance["provenance_json_is_current"] is True
+    assert provenance["provenance_markdown_is_current"] is True
+    assert boundary["retake_incomplete"] is False
+
+
+def test_rewritten_immutable_history_is_refused_even_when_provenance_is_fresh(tmp_path: Path) -> None:
+    report = _copy_boundary_surface_inputs(tmp_path)
+    decisions = tmp_path / "docs" / "DECISIONS.md"
+    historical = adoption_package.figures_in_entry(adoption_package.adoption_decision_entry(tmp_path))
+    current = adoption_package.decision_figures(report)
+    rewritten = decisions.read_text().replace(historical, current, 1)
+    assert rewritten != decisions.read_text()
+    decisions.write_text(rewritten)
+    for rel, text in adoption_package.provenance_texts(tmp_path, report).items():
+        (tmp_path / rel).write_text(text)
+
+    boundary = audit.boundary_surfaces(tmp_path)
+    provenance = boundary["adoption_provenance"]
+    assert provenance["relation"] == "matches"
+    assert provenance["current_differs_from_immutable_history"] is False
+    assert provenance["provenance_json_is_current"] is True
+    assert provenance["provenance_markdown_is_current"] is True
+    assert provenance["historical_decision_entry"]["matches_pinned_immutable_bytes"] is False
+    assert provenance["historical_decision_entry"]["figures_match_pinned_immutable_bytes"] is False
+    assert boundary["retake_incomplete"] is True
+
+
+def test_current_provenance_must_be_fresh_and_its_inputs_must_match(tmp_path: Path) -> None:
+    _copy_boundary_surface_inputs(tmp_path)
+    (tmp_path / adoption_package.PROVENANCE_JSON).write_text("{}")
+    boundary = audit.boundary_surfaces(tmp_path)
+    provenance = boundary["adoption_provenance"]
+    assert provenance["provenance_json_is_current"] is False
+    assert provenance["provenance_markdown_is_current"] is True
+    assert boundary["retake_incomplete"] is True
+
+    _copy_boundary_surface_inputs(tmp_path)
+    gate = tmp_path / adoption_package.GATE
+    gate.write_text(gate.read_text() + "\n")
+    adoption_report = json.loads((tmp_path / adoption_package.REPORT_JSON).read_text())
+    for rel, text in adoption_package.provenance_texts(tmp_path, adoption_report).items():
+        (tmp_path / rel).write_text(text)
+    boundary = audit.boundary_surfaces(tmp_path)
+    provenance = boundary["adoption_provenance"]
+    assert provenance["provenance_json_is_current"] is True
+    assert provenance["input_digests_all_match"] is False
+    assert provenance["input_digests_differing"] == ["gate"]
+    assert boundary["retake_incomplete"] is True
 
 
 def _write_json(root: Path, rel: str, payload: dict[str, Any]) -> None:

@@ -20,6 +20,7 @@ verdict on the scientific hypotheses: it is evidence about procedural close clai
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -37,7 +38,7 @@ import owner_decision_dossier as dossier  # noqa: E402
 INPUT = "docs/observations/close-verifier-adversarial-audit/w16-verifier-input.json"
 OUT_JSON = "docs/observations/close-verifier-adversarial-audit/audit.json"
 OUT_MD = "docs/observations/close-verifier-adversarial-audit/audit.md"
-SCHEMA = "vernier.close-verifier-adversarial-audit/1"
+SCHEMA = "vernier.close-verifier-adversarial-audit/2"
 INPUT_SCHEMA = "vernier.close-verifier-adversarial-audit-input/1"
 FUZZ = "docs/REGISTERED-BOUNDARY-FUZZ.json"
 FUZZ_BASELINE = "docs/REGISTERED-BOUNDARY-FUZZ-BASELINE.json"
@@ -45,7 +46,6 @@ FUZZ_RULES_1_22 = "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json"
 CI_RUNS = "docs/CI-RUNS.json"
 CI_RED = "docs/CI-RED-HISTORY.json"
 HANDOFF = "docs/HANDOFF.md"
-DECISIONS = "docs/DECISIONS.md"
 PYPROJECT = "pyproject.toml"
 EXPECTED_HEAD = "e2aeade1dd323d93c058d0de84d11a562cf87cc1"
 EXPECTED_RUNS = {
@@ -225,14 +225,64 @@ def _comparison(main: dict[str, Any], other: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+# D246 made the D205 adoption figures paragraph immutable history. These digests are the
+# bytes that history had when the generated-provenance control was introduced; rewriting the
+# old entry to look current is an attack on history, not a retake of evidence.
+IMMUTABLE_ADOPTION_ENTRY_SHA256 = "caa06411a7a67e983ac0b90ea96ccb8ba45d91274a2a9882d92151a2fac1fc34"
+IMMUTABLE_ADOPTION_FIGURES_SHA256 = "9d0fcd7e51c5d05eb58e605cb1d5f0332efd21ffcf522d0dac067c83aed50987"
+
+
+def _sha_text(text: str) -> str:
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def _text_if_present(root: Path, rel: str) -> str | None:
+    path = root / rel
+    return path.read_text() if path.is_file() else None
+
+
 def boundary_surfaces(root: Path) -> dict[str, Any]:
-    """The corpus consistency of the committed fuzz reports and the pinned adoption sentence."""
+    """The fuzz corpus consistency plus D246's immutable-history/current-provenance semantics."""
     main = _load_json(root, FUZZ)
     baseline = _load_json(root, FUZZ_BASELINE)
     rules = _load_json(root, FUZZ_RULES_1_22)
-    decisions = (root / DECISIONS).read_text()
-    figures = adoption.decision_figures(json.loads((root / adoption.REPORT_JSON).read_text()))
-    count = re.search(r"One run decided (\d+) mutants;", figures)
+    report = json.loads((root / adoption.REPORT_JSON).read_text())
+    figures = adoption.decision_figures(report)
+    entry = adoption.adoption_decision_entry(root)
+    historical = adoption.figures_in_entry(entry)
+    provenance = adoption.build_provenance(root, report)
+    fresh = adoption.provenance_texts(root, report)
+    committed_json = _text_if_present(root, adoption.PROVENANCE_JSON)
+    committed_md = _text_if_present(root, adoption.PROVENANCE_MD)
+    differing_inputs = sorted(
+        name for name, row in provenance["adoption_surface"]["input_digests"].items() if row["relation"] != "matches"
+    )
+    entry_sha256 = _sha_text(entry)
+    historical_sha256 = _sha_text(historical)
+    adoption_provenance = {
+        "schema": provenance["schema"],
+        "historical_decision_entry": {
+            "sha256": entry_sha256,
+            "pinned_sha256": IMMUTABLE_ADOPTION_ENTRY_SHA256,
+            "matches_pinned_immutable_bytes": entry_sha256 == IMMUTABLE_ADOPTION_ENTRY_SHA256,
+            "figures_sha256": historical_sha256,
+            "pinned_figures_sha256": IMMUTABLE_ADOPTION_FIGURES_SHA256,
+            "figures_match_pinned_immutable_bytes": historical_sha256 == IMMUTABLE_ADOPTION_FIGURES_SHA256,
+            "mutants_run": provenance["decision_entry"]["figures"]["mutants_run"],
+        },
+        "current_generated_figures": {
+            "sha256": _sha_text(figures),
+            "mutants_run": report["migration"]["n_mutants_run"],
+        },
+        "relation": provenance["relation"],
+        "mutant_count_delta": provenance["mutant_count_delta"],
+        "current_differs_from_immutable_history": figures != historical,
+        "provenance_json_is_current": committed_json == fresh[adoption.PROVENANCE_JSON],
+        "provenance_markdown_is_current": committed_md == fresh[adoption.PROVENANCE_MD],
+        "input_digests_all_match": not differing_inputs,
+        "input_digests_differing": differing_inputs,
+        "what": "D246 semantics: the old decision entry is immutable history pinned by digest, while the generated provenance record carries the current adoption figures beside it. A `differs` relation is disclosed evidence, not a verbatim-match failure; stale provenance, drifted inputs or rewritten history are failures.",
+    }
     out: dict[str, Any] = {
         "main_report": {
             "mutant_rows": len(main.get("mutants") or []),
@@ -241,15 +291,16 @@ def boundary_surfaces(root: Path) -> dict[str, Any]:
         },
         "baseline_comparison": _comparison(main, baseline),
         "rules_1_22_comparison": _comparison(main, rules),
-        "adoption_figures": {
-            "mutants_in_generated_sentence": int(count.group(1)) if count else None,
-            "generated_sentence_is_in_decision_entry": figures in decisions,
-        },
+        "adoption_provenance": adoption_provenance,
     }
     out["retake_incomplete"] = bool(
         not out["baseline_comparison"]["same_corpus_in_order"]
         or not out["rules_1_22_comparison"]["same_corpus_in_order"]
-        or not out["adoption_figures"]["generated_sentence_is_in_decision_entry"]
+        or not adoption_provenance["historical_decision_entry"]["matches_pinned_immutable_bytes"]
+        or not adoption_provenance["historical_decision_entry"]["figures_match_pinned_immutable_bytes"]
+        or not adoption_provenance["provenance_json_is_current"]
+        or not adoption_provenance["provenance_markdown_is_current"]
+        or not adoption_provenance["input_digests_all_match"]
     )
     return out
 
@@ -408,7 +459,13 @@ def render_md(report: dict[str, Any]) -> str:
         f"- Held-run in-history rehearsal fresh: {_yes_no(held['fresh'])}; findings: {held['finding_count']}.",
         f"- Boundary baseline corpus same as main report: {_yes_no(boundary['baseline_comparison']['same_corpus_in_order'])}; "
         f"rules-1-22 corpus same: {_yes_no(boundary['rules_1_22_comparison']['same_corpus_in_order'])}.",
-        f"- Boundary adoption generated sentence is in its decision entry: {_yes_no(boundary['adoption_figures']['generated_sentence_is_in_decision_entry'])}.",
+        f"- Boundary adoption provenance JSON/Markdown current: {_yes_no(boundary['adoption_provenance']['provenance_json_is_current'])}/"
+        f"{_yes_no(boundary['adoption_provenance']['provenance_markdown_is_current'])}; input digests all match: "
+        f"{_yes_no(boundary['adoption_provenance']['input_digests_all_match'])}.",
+        f"- Boundary adoption relation is `{boundary['adoption_provenance']['relation']}`; a disclosed difference between immutable history and the current generated record is not a verbatim-match failure.",
+        f"- Immutable adoption decision entry/figures match their pinned history: "
+        f"{_yes_no(boundary['adoption_provenance']['historical_decision_entry']['matches_pinned_immutable_bytes'])}/"
+        f"{_yes_no(boundary['adoption_provenance']['historical_decision_entry']['figures_match_pinned_immutable_bytes'])}.",
         f"- Owner-decision dossier is a close-chain record: {_yes_no(cascade['represented_as_a_close_chain_record'])}; "
         f"cascade gap: {_yes_no(cascade['cascade_gap'])}.",
         f"- Strict mypy is declared and the Makefile target covers src/tests/scripts/cloud: "

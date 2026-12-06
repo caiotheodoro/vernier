@@ -75,17 +75,17 @@
     "scientific_verdicts_moved": "none"
   },
   "held_run_owner_packet": {
-    "finding_count": 1,
-    "first_finding": "docs/observations/held-run-owner-packet/history-rehearsal.json was taken on other reports, tolerance source or gate programs than the ones here (gate/tolerance program input(s): changed scripts/evidence_archive.py): retake it with `python3 scripts/ci_held_owner_packet.py --rehearse-in-history`",
-    "fresh": false,
+    "finding_count": 0,
+    "first_finding": null,
+    "fresh": true,
     "notes": [
-      "rehearsed in clones of d837af70936c (2026-12-06T02:11:34Z): after `retain`, the rewrites and completion, 0 of 4 gate(s) refuse",
-      "rehearsed in clones of d837af70936c (2026-12-06T02:11:34Z): after `release`, the rewrites and completion, 1 of 4 gate(s) refuse (scripts/check_ci_observations.py)",
-      "rehearsed in clones of d837af70936c (2026-12-06T02:11:34Z): after `withdraw`, the rewrites and completion, 0 of 4 gate(s) refuse"
+      "rehearsed in clones of ee676a8d810d (2026-12-06T03:43:59Z): after `retain`, the rewrites and completion, 0 of 4 gate(s) refuse",
+      "rehearsed in clones of ee676a8d810d (2026-12-06T03:43:59Z): after `release`, the rewrites and completion, 1 of 4 gate(s) refuse (scripts/check_ci_observations.py)",
+      "rehearsed in clones of ee676a8d810d (2026-12-06T03:43:59Z): after `withdraw`, the rewrites and completion, 0 of 4 gate(s) refuse"
     ],
-    "rehearsal_commit": "d837af70936c7e42341e507ce81501651926a531",
+    "rehearsal_commit": "ee676a8d810db0d5023e55c6aa46da03d9d947c9",
     "rehearsal_present": true,
-    "rehearsal_taken_utc": "2026-12-06T02:11:34Z",
+    "rehearsal_taken_utc": "2026-12-06T03:43:59Z",
     "what": "Freshness is the packet's own input digest check. This audit does not run the multi-clone rehearsal; it reports whether the committed rehearsal is of the bytes here."
   },
   "input": {
@@ -96,8 +96,7 @@
     "verdict": "needs-fix"
   },
   "open_items": [
-    "B1:red-run-evidence-not-carried",
-    "B2:held-run-history-rehearsal-stale"
+    "B1:red-run-evidence-not-carried"
   ],
   "owner_decision_dossier_cascade": {
     "cascade_gap": false,
@@ -135,20 +134,40 @@
     "what": "A gap means a close-chain phase can rewrite evidence the dossier hashes while no close-chain record retakes or requires the dossier. It says nothing about which redesign is right."
   },
   "registered_boundary": {
-    "adoption_figures": {
-      "generated_sentence_is_in_decision_entry": true,
-      "mutants_in_generated_sentence": 1822
+    "adoption_provenance": {
+      "current_differs_from_immutable_history": true,
+      "current_generated_figures": {
+        "mutants_run": 1839,
+        "sha256": "bf9377dc860ca06f42bc56282fbb190e4c6b05837096340cbb586914dfaaf82e"
+      },
+      "historical_decision_entry": {
+        "figures_match_pinned_immutable_bytes": true,
+        "figures_sha256": "9d0fcd7e51c5d05eb58e605cb1d5f0332efd21ffcf522d0dac067c83aed50987",
+        "matches_pinned_immutable_bytes": true,
+        "mutants_run": 1773,
+        "pinned_figures_sha256": "9d0fcd7e51c5d05eb58e605cb1d5f0332efd21ffcf522d0dac067c83aed50987",
+        "pinned_sha256": "caa06411a7a67e983ac0b90ea96ccb8ba45d91274a2a9882d92151a2fac1fc34",
+        "sha256": "caa06411a7a67e983ac0b90ea96ccb8ba45d91274a2a9882d92151a2fac1fc34"
+      },
+      "input_digests_all_match": true,
+      "input_digests_differing": [],
+      "mutant_count_delta": 66,
+      "provenance_json_is_current": true,
+      "provenance_markdown_is_current": true,
+      "relation": "differs",
+      "schema": "vernier.boundary_adoption_provenance/1",
+      "what": "D246 semantics: the old decision entry is immutable history pinned by digest, while the generated provenance record carries the current adoption figures beside it. A `differs` relation is disclosed evidence, not a verbatim-match failure; stale provenance, drifted inputs or rewritten history are failures."
     },
     "baseline_comparison": {
       "gate_differs_from_main": true,
       "ids_missing_from_comparison": 0,
       "ids_only_in_comparison": 0,
-      "mutant_rows": 1698,
+      "mutant_rows": 1715,
       "same_corpus_in_order": true
     },
     "main_report": {
-      "mutant_rows": 1698,
-      "non_control_mutants": 1630,
+      "mutant_rows": 1715,
+      "non_control_mutants": 1646,
       "survivor_rows": 132
     },
     "retake_incomplete": false,
@@ -156,11 +175,11 @@
       "gate_differs_from_main": true,
       "ids_missing_from_comparison": 0,
       "ids_only_in_comparison": 0,
-      "mutant_rows": 1698,
+      "mutant_rows": 1715,
       "same_corpus_in_order": true
     }
   },
-  "schema": "vernier.close-verifier-adversarial-audit/1",
+  "schema": "vernier.close-verifier-adversarial-audit/2",
   "strict_typecheck_claim": {
     "independent_verifier_result": "Success: no issues found in 334 source files",
     "independent_verifier_scope": "repository-wide strict mypy at the pushed head, reported by the independent verifier",
