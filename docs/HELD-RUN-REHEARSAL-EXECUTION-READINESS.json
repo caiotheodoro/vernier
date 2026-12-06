@@ -1,0 +1,231 @@
+{
+ "authority_inputs": [
+  {
+   "path": "Makefile",
+   "sha256": "8460d076e597c97cce72a3b9add8a47e1fdd49c1918396593244567ea50f21b8"
+  },
+  {
+   "path": "scripts/heldrun_rehearsal_execution_readiness.py",
+   "sha256": "1f3a37590507747d6bad6d3328e513b53b799a309bb7848895fe59f43ca25ed6"
+  },
+  {
+   "path": "scripts/ci_held_owner_packet.py",
+   "sha256": "e5e550ee0140234d4f40b6bdbd64698597f77712909575151c9c7ee584e651a4"
+  },
+  {
+   "path": "scripts/owner_decision_dossier.py",
+   "sha256": "e5ef1f3331911ef2a990b6f574cb6e988f2e993281c7d69466ac2247bf294d9b"
+  },
+  {
+   "path": "scripts/close_chain.py",
+   "sha256": "b5849b3f41afab2c365c3cd89f32d5d00d719e1a7011d054ec2f0dfd9f6ca072"
+  },
+  {
+   "path": "scripts/dinov2_owner_decision.py",
+   "sha256": "879405d44ee2b0df66794d345de2b2c8fc588987234f768ed9632f94c27c6b72"
+  },
+  {
+   "path": "scripts/check_ci_observations.py",
+   "sha256": "f3dcce2a3d6e214eb754f9556e718521ef4d841e5f5abf0f66c52de0a06087e3"
+  },
+  {
+   "path": "scripts/dinov2_observations.py",
+   "sha256": "054eb45c963feedf3824ba176461e3d6c78af8d7982ddae4a12c9530b1f74a45"
+  },
+  {
+   "path": "scripts/evidence_archive.py",
+   "sha256": "da9a65824ad9bbf0b89fcaa3a72602f0985bb4d5dcbdcc35607d28edf6025257"
+  },
+  {
+   "path": "scripts/check_dinov2_reextraction.py",
+   "sha256": "4c9c237b30881aac94dc7408f3eba8bd87d887b5732ebdba87039f4b0bd9b99c"
+  }
+ ],
+ "close_order_position": {
+  "close_verifier_adversarial_audit_position": 8,
+  "existing_phase_for_this_retake": "no",
+  "integration_safe_insertion": "immediately before close-verifier-adversarial-audit, after final content",
+  "order_keys": [
+   "content",
+   "paper-read-accounts",
+   "space-stats",
+   "removal-patch",
+   "post-delete-rehearsal",
+   "runbook-rehearsal",
+   "waiver-owner-package",
+   "close-verifier-adversarial-audit",
+   "push-1",
+   "snapshots",
+   "hf-plan-continuity",
+   "owner-decision-dossier",
+   "ci-runs-record",
+   "ci-red-ledger",
+   "close-verifier-adversarial-audit-after-ledger",
+   "close-runs-settled",
+   "close-integration-checklist",
+   "privacy-absence",
+   "paper-stamp",
+   "push-2",
+   "ci-record-close",
+   "ci-record-close-stamp",
+   "push-3",
+   "closed"
+  ],
+  "owner_decision_dossier_position": 12,
+  "why": "the pre-push adversarial audit reads the rehearsal freshness, and the owner dossier byte-pins the rehearsal, packet and rendering; the retake is independent of the post-delete, runbook, waiver-owner, snapshot and continuity artifacts that precede the dossier"
+ },
+ "decision": {
+  "owner_decision_remains": "the repository owner's dated entry",
+  "status": "NOT DECIDED",
+  "written_here": "none"
+ },
+ "execution_commands": {
+  "bootstrap_commit_clean_input": [
+   "git rm -q docs/observations/held-run-owner-packet/history-rehearsal.json",
+   "python3 scripts/ci_held_owner_packet.py --write > \"$LOGDIR/gates/bootstrap-packet-write.log\" 2>&1",
+   "python3 scripts/ci_held_owner_packet.py --check > \"$LOGDIR/gates/bootstrap-packet-check.log\" 2>&1",
+   "git add docs/observations/held-run-owner-packet/packet.json docs/CI-HELD-RUN-OWNER-PACKET.md",
+   "python3 scripts/heldrun_rehearsal_execution_readiness.py --verify-bootstrap-stage 2>&1 | tee \"$LOGDIR/bootstrap-stage-verify.log\"",
+   "git diff --cached --check",
+   "git commit -m \"held-run rehearsal: stage a clean retake input\" > \"$LOGDIR/bootstrap-commit.log\" 2>&1",
+   "BOOTSTRAP_HEAD=\"$(git rev-parse HEAD)\"",
+   "printf 'bootstrap_head=%s\\n' \"$BOOTSTRAP_HEAD\" >> \"$LOGDIR/execution-context.txt\""
+  ],
+  "failure_or_interruption_branch": [
+   "test -n \"${BOOTSTRAP_HEAD:-}\"",
+   "printf 'failure_or_interruption_exit=%s\\n' \"${rc:-missing}\" >> \"$LOGDIR/execution-context.txt\"",
+   "test ! -e docs/observations/held-run-owner-packet/history-rehearsal.json || cp docs/observations/held-run-owner-packet/history-rehearsal.json \"$LOGDIR/failed-history-rehearsal.json\"",
+   "git diff -- docs/observations/held-run-owner-packet docs/CI-HELD-RUN-OWNER-PACKET.md docs/OWNER-DECISION-DOSSIER.json docs/OWNER-DECISION-DOSSIER.md > \"$LOGDIR/failure-uncommitted.diff\"",
+   "git restore --source=HEAD -- docs/observations/held-run-owner-packet/packet.json docs/CI-HELD-RUN-OWNER-PACKET.md docs/OWNER-DECISION-DOSSIER.json docs/OWNER-DECISION-DOSSIER.md",
+   "rm -f docs/observations/held-run-owner-packet/history-rehearsal.json",
+   "printf 'aborting after the bootstrap commit requires a forward revert of that commit; never reset or rewrite it\\n' | tee \"$LOGDIR/failure-rollback.txt\""
+  ],
+  "post_success_readonly_checks": [
+   "python3 scripts/ci_held_owner_packet.py --check > \"$LOGDIR/gates/postcommit-packet-check.log\" 2>&1",
+   "python3 scripts/owner_decision_dossier.py --check > \"$LOGDIR/gates/postcommit-dossier-check.log\" 2>&1",
+   "python3 scripts/heldrun_rehearsal_execution_readiness.py --preflight 2>&1 | tee \"$LOGDIR/postcommit-preflight.log\"",
+   "python3 scripts/close_chain.py status > \"$LOGDIR/close-chain-status-after.log\" 2>&1 || true",
+   "cat \"$LOGDIR/close-chain-status-after.log\""
+  ],
+  "setup_lock_logs_and_preflight": [
+   "test \"$(git rev-parse --is-inside-work-tree)\" = true",
+   "ROOT=\"$(git rev-parse --show-toplevel)\"",
+   "cd \"$ROOT\"",
+   "START_HEAD12=\"$(git rev-parse --short=12 HEAD)\"",
+   "SESSION=\"$(date -u +%Y%m%dT%H%M%SZ)\"",
+   "LOGDIR=\"$ROOT/.git/heldrun-rehearsal-retake/$START_HEAD12-$SESSION\"",
+   "mkdir -p \"$LOGDIR/gates\" \"$LOGDIR/pre-retake/held-run-owner-packet\"",
+   "printf 'head=%s\\nstarted_utc=%s\\n' \"$(git rev-parse HEAD)\" \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\" > \"$LOGDIR/execution-context.txt\"",
+   "git status --porcelain > \"$LOGDIR/status-before.txt\"",
+   "test ! -s \"$LOGDIR/status-before.txt\"",
+   "python3 -c 'import sys; raise SystemExit(0 if sys.version_info[:2] == (3, 11) else \"python3 is not Python 3.11\")'",
+   "set -o pipefail",
+   "exec 8>\"$LOGDIR/heldrun-rehearsal.lock\"",
+   "flock -n 8",
+   "python3 scripts/heldrun_rehearsal_execution_readiness.py --preflight 2>&1 | tee \"$LOGDIR/preflight.log\"",
+   "cp docs/observations/held-run-owner-packet/packet.json docs/observations/held-run-owner-packet/history-rehearsal.json docs/observations/held-run-owner-packet/artifact-receipt.json \"$LOGDIR/pre-retake/held-run-owner-packet/\"",
+   "cp docs/CI-HELD-RUN-OWNER-PACKET.md docs/OWNER-DECISION-DOSSIER.json docs/OWNER-DECISION-DOSSIER.md \"$LOGDIR/pre-retake/\""
+  ],
+  "success_branch_regenerate_check_stage_commit": [
+   "test \"$rc\" -eq 0",
+   "python3 scripts/ci_held_owner_packet.py --write > \"$LOGDIR/gates/retake-packet-write.log\" 2>&1",
+   "python3 scripts/owner_decision_dossier.py --write > \"$LOGDIR/gates/retake-dossier-write.log\" 2>&1",
+   "python3 scripts/ci_held_owner_packet.py --check > \"$LOGDIR/gates/retake-packet-check.log\" 2>&1",
+   "python3 scripts/owner_decision_dossier.py --check > \"$LOGDIR/gates/retake-dossier-check.log\" 2>&1",
+   "python3 scripts/evidence_archive.py --check > \"$LOGDIR/gates/evidence-archive-check.log\" 2>&1",
+   "python3 -m pytest -q -p no:cacheprovider tests/test_ci_held_owner_packet.py::test_the_committed_packet_is_what_the_script_computes_and_the_evidence_is_whole tests/test_ci_held_owner_packet.py::test_the_stored_rehearsal_is_of_the_bytes_here_and_decides_nothing tests/test_ci_held_owner_packet.py::test_the_rehearsed_paths_are_git_s_and_agree_with_the_copies_without_history tests/test_ci_held_owner_packet.py::test_the_rehearsal_shows_the_stale_packet_and_the_completed_post_decision_state tests/test_ci_held_owner_packet.py::test_a_rehearsal_of_other_bytes_a_decided_one_and_a_stray_file_are_refused tests/test_ci_held_owner_packet.py::test_packet_retake_hash_consequences_and_rollback_are_explicit > \"$LOGDIR/gates/focused-packet-tests.log\" 2>&1",
+   "git add docs/observations/held-run-owner-packet/history-rehearsal.json docs/observations/held-run-owner-packet/packet.json docs/CI-HELD-RUN-OWNER-PACKET.md docs/OWNER-DECISION-DOSSIER.json docs/OWNER-DECISION-DOSSIER.md",
+   "python3 scripts/heldrun_rehearsal_execution_readiness.py --verify-retake-stage 2>&1 | tee \"$LOGDIR/retake-stage-verify.log\"",
+   "git diff --cached --check",
+   "git commit -m \"held-run rehearsal: retake the in-history dispositions\" > \"$LOGDIR/retake-commit.log\" 2>&1",
+   "printf 'retake_head=%s\\n' \"$(git rev-parse HEAD)\" >> \"$LOGDIR/execution-context.txt\""
+  ],
+  "the_one_in_history_rehearsal": [
+   "python3 scripts/ci_held_owner_packet.py --rehearse-in-history > \"$LOGDIR/rehearsal.log\" 2>&1",
+   "rc=$?",
+   "printf 'rehearsal_exit=%s\\n' \"$rc\" | tee \"$LOGDIR/rehearsal.exit\"",
+   "cat \"$LOGDIR/rehearsal.log\""
+  ]
+ },
+ "fingerprint_contract": {
+  "input_files": [
+   "scripts/ci_held_owner_packet.py",
+   "scripts/dinov2_owner_decision.py",
+   "scripts/check_ci_observations.py",
+   "scripts/dinov2_observations.py",
+   "scripts/evidence_archive.py",
+   "scripts/check_dinov2_reextraction.py"
+  ],
+  "live_drift_is_not_stored": "a successful retake must not make this package false; staleness is live state, not part of the procedure's bytes",
+  "live_drift_is_printed_by": "python3 scripts/heldrun_rehearsal_execution_readiness.py --preflight",
+  "retake_trigger": "ci_held_owner_packet.rehearsal_input_drift names any added, removed or changed program or report input"
+ },
+ "generated_by": "python3 scripts/heldrun_rehearsal_execution_readiness.py --write",
+ "non_claims": [
+  "this package is not evidence that the rehearsal has been retaken on this tree",
+  "the bootstrap commit is input scaffolding, not a valid final evidence state: it must be followed by the measured retake or reversed forward",
+  "the focused pytest command is a freshness check for the packet only, not broad validation and not a claim that the independent archive-citation defect is repaired",
+  "a fresh rehearsal does not decide the held run, choose a disposition, reopen D141, close the integration or make any hosted red run green",
+  "the artifact receipt is unchanged by design; byte provenance already observed from GitHub is not re-observed by an offline rehearsal"
+ ],
+ "path_contract": {
+  "artifact_receipt": {
+   "path": "docs/observations/held-run-owner-packet/artifact-receipt.json",
+   "role": "copied into the durable log before starting; never rewritten by the offline retake"
+  },
+  "bootstrap_commit_message": "held-run rehearsal: stage a clean retake input",
+  "bootstrap_stage_exactly": {
+   "D": [
+    "docs/observations/held-run-owner-packet/history-rehearsal.json"
+   ],
+   "M": [
+    "docs/observations/held-run-owner-packet/packet.json",
+    "docs/CI-HELD-RUN-OWNER-PACKET.md"
+   ]
+  },
+  "files_written_by_the_bootstrap_commit": [
+   "docs/observations/held-run-owner-packet/history-rehearsal.json",
+   "docs/observations/held-run-owner-packet/packet.json",
+   "docs/CI-HELD-RUN-OWNER-PACKET.md"
+  ],
+  "files_written_by_the_retake_commit": [
+   "docs/observations/held-run-owner-packet/history-rehearsal.json",
+   "docs/observations/held-run-owner-packet/packet.json",
+   "docs/CI-HELD-RUN-OWNER-PACKET.md",
+   "docs/OWNER-DECISION-DOSSIER.json",
+   "docs/OWNER-DECISION-DOSSIER.md"
+  ],
+  "retake_commit_message": "held-run rehearsal: retake the in-history dispositions",
+  "retake_stage_exactly": {
+   "A": [
+    "docs/observations/held-run-owner-packet/history-rehearsal.json"
+   ],
+   "M": [
+    "docs/observations/held-run-owner-packet/packet.json",
+    "docs/CI-HELD-RUN-OWNER-PACKET.md",
+    "docs/OWNER-DECISION-DOSSIER.json",
+    "docs/OWNER-DECISION-DOSSIER.md"
+   ]
+  }
+ },
+ "purpose": "an integration-safe, offline execution package for retaking the held-run owner packet's in-history rehearsal after a fingerprinted gate/tolerance program changes; it builds the exact two-commit path and runs no heavyweight command itself",
+ "refusal_controls": [
+  "refuse to start while any tracked file is dirty: the rehearsal clones the commit, not the worktree",
+  "refuse to start without git history, without a held run, without a v3 rehearsal marked NOT DECIDED, or after any owner disposition is written",
+  "refuse to start when python3 is not Python 3.11, because the committed gates are developed and checked under that version",
+  "refuse concurrent execution with a shell flock under .git; never run two multi-clone rehearsals together",
+  "do not execute the heavy command from --write, --check or --preflight",
+  "never use the network, never fetch the artifact again and never edit the receipt during the retake",
+  "do not regenerate the owner dossier in the bootstrap commit: it byte-pins the rehearsal file that commit deliberately removes; its stale intermediate state is explicit and is repaired in the retake commit",
+  "never edit a frozen input, label, membership manifest, registered record or scientific result artifact to make a gate pass",
+  "never treat the release disposition's remaining CI-observations refusal as a defect of the rehearsal: it is the D141 owner-entry consequence the packet exists to show"
+ ],
+ "rollback_controls": [
+  "the bootstrap commit is a real commit once made; the failure branch first requires BOOTSTRAP_HEAD so it cannot be misapplied before that commit, and if the rehearsal cannot be completed the commit is left or reversed with a new revert commit, never reset or rewrite it",
+  "a nonzero rehearsal exit is evidence: preserve the log and any partial rehearsal JSON under the .git log directory before restoring uncommitted generated files",
+  "git restore is limited to uncommitted generated packet and dossier files in the failure branch; no pushed or archived evidence is rewritten",
+  "a successful retake is reversed only by new commits restoring the prior rehearsal, packet, rendering and dossier bytes together"
+ ],
+ "schema": "vernier.heldrun-rehearsal-execution-readiness/1",
+ "two_commit_reason": "a stale committed rehearsal is a finding inside every clone the rehearsal would measure, while an absent rehearsal is only a note; the bootstrap commit removes the stale record and regenerates only the packet and its rendering so the clones measure a clean input commit; the dossier cannot be regenerated there because it byte-pins the absent rehearsal, and the four rehearsed gates do not include it. The retake commit restores the freshly measured record and then regenerates the dossier"
+}
