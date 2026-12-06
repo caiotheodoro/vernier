@@ -191,6 +191,7 @@ def recovery_order(*, wide_fix: bool = False) -> tuple[str, ...]:
         "ci-runs-record",
         "ci-red-ledger",
         "close-runs-settled",
+        "close-integration-checklist",
         "privacy-absence",
         "paper-stamp",
         "push-2",
@@ -253,6 +254,12 @@ def phase10_steps(
         ),
         Step("close-runs-settled", (("make", "close-runs-preclose"),)),
         Step(
+            "close-integration-checklist",
+            (("make", "close-integration-checklist"),),
+            (cc.CHECKLIST[0], cc.CHECKLIST[1]),
+            "integration: regenerate close-integration checklist of the settled ledger",
+        ),
+        Step(
             "privacy-absence",
             (("make", "privacy-record-absence"),),
             (cc.ABSENCE,),
@@ -289,6 +296,7 @@ def candidate_steps(branch: str, *, remote: str, wait_minutes: float) -> tuple[S
                 ("make", "check-owner-decision-dossier"),
                 ("make", "check-paper-read-accounts", "CLOSE=1"),
                 ("make", "close-runs-witness"),
+                ("make", "check-close-integration-checklist"),
             ),
         ),
     )

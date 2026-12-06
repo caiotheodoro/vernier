@@ -140,6 +140,7 @@ The invariant hosted-evidence close tail after forward repair is:
 ci-runs-record
 ci-red-ledger
 close-runs-settled
+close-integration-checklist
 privacy-absence
 paper-stamp
 push-2
@@ -170,6 +171,7 @@ wait-finished-and-classified(push-1)
 ci-runs-record
 ci-red-ledger
 close-runs-settled
+close-integration-checklist
 privacy-absence
 paper-stamp
 push-2

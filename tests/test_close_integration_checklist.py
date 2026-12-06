@@ -126,3 +126,63 @@ def test_the_checklist_invents_no_green_run_and_ledgers_nothing() -> None:
 
 def test_check_exits_zero_on_the_committed_tree() -> None:
     assert cic.check(_ROOT) == 0
+
+
+def _with_run_record_mutation(mutate) -> str:
+    """Render the checklist with `docs/CI-RUNS.json` mutated in memory, restoring the bytes."""
+    path = _ROOT / cic.CI_RUNS
+    original = path.read_bytes()
+    try:
+        record = json.loads(original)
+        mutate(record)
+        path.write_text(json.dumps(record))
+        return cic.render_json(_ROOT)
+    finally:
+        path.write_bytes(original)
+
+
+def _appended_run(record: dict, conclusion: str) -> None:
+    branch = sorted(record["branches"])[0]
+    runs = record["branches"][branch].get("runs") or []
+    added = dict(runs[0])
+    added["id"] = max(run["id"] for payload in record["branches"].values() for run in (payload.get("runs") or [])) + 1
+    added["status"] = "completed"
+    added["conclusion"] = conclusion
+    runs.append(added)
+
+
+def test_the_close_own_green_retake_cannot_stale_the_checklist_fixed_point() -> None:
+    """The fixed point the close order relies on: the checklist is regenerated once, after the
+    settled ledger, and the close's own green-gated run-record retake — a renewed observation
+    timestamp and the candidate's success row — leaves a fresh render byte-identical. Without
+    this property the walk could never produce a head whose committed checklist is current."""
+    base = cic.render_json(_ROOT)
+
+    def green_retake(record: dict) -> None:
+        record["observed_at"] = "2100-01-01T00:00:00Z"
+        _appended_run(record, "success")
+
+    assert _with_run_record_mutation(green_retake) == base
+
+
+def test_a_red_addition_does_stale_the_checklist_so_the_fixed_point_test_is_not_vacuous() -> None:
+    base = cic.render_json(_ROOT)
+    assert _with_run_record_mutation(lambda record: _appended_run(record, "failure")) != base
+
+
+def test_the_checklist_is_a_close_record_retaken_between_the_settled_ledger_and_the_absence_record() -> None:
+    """The wave-18 verifier's close-order finding: the ledger retake left the checklist stale
+    and no close-chain phase retook it. The phase and record are wired, not prose."""
+    keys = [phase.key for phase in cc.ORDER]
+    at = keys.index("close-integration-checklist")
+    assert keys[at - 1] == "close-runs-settled" and keys[at + 1] == "privacy-absence"
+    phase = next(phase for phase in cc.ORDER if phase.key == "close-integration-checklist")
+    assert phase.retakes == ("close-integration-checklist",) and phase.requires == ("ci-red-ledger",)
+    assert tuple(phase.writes) == tuple(cc.CHECKLIST) == (cic.OUT_JSON, cic.OUT_MD)
+    record = cc.BY_RECORD["close-integration-checklist"]
+    assert record.files == tuple(cc.CHECKLIST)
+    assert cic.CI_RUNS in record.reads and cic.CI_RED in record.reads and cic.W16_REHEARSAL in record.reads
+    # the close's green-gated retake is tolerated; anything else that moves the ledger or the
+    # record stales the checklist and is caught by `close_chain.violations`
+    assert cc.RUN_RECORD_AT_CLOSE[0] in record.tolerates
+    assert cc.violations(cc.ORDER) == []

@@ -83,14 +83,20 @@ def test_every_single_displacement_of_a_writing_phase_is_refused_or_is_a_known_f
         ("removal-patch", "paper-read-accounts"),
         ("privacy-absence", "paper-stamp"),
         # `close-runs-settled` writes nothing and retakes no record, so this walk lets an offline
-        # record pass it, and lets the absence record come before it. The second is not free:
-        # `close_runs.walk` refuses it (tests/test_close_runs.py), since it has the runs this walk lacks.
-        ("privacy-absence", "ci-red-ledger"),
-        # The owner dossier may move across the run-record, ledger and offline settled gate,
-        # whose writes it does not read, but not across the privacy absence record that requires it.
+        # record pass it. It no longer lets the absence record before it: the checklist regeneration
+        # between them writes after the moved record and stales it. The exchange is still refused by
+        # `close_runs.walk` (tests/test_close_runs.py), which has the runs this walk lacks.
+        # The checklist regeneration itself may pass the offline settled gate in this record-only
+        # walk: the gate writes nothing the checklist reads. The stricter ordering — the checklist
+        # is of the settled ledger — is the checklist module's own invariant
+        # (`close_integration_checklist.ORDERING_INVARIANTS`), enforced by its check.
+        ("close-integration-checklist", "ci-red-ledger"),
+        # The owner dossier may move across the run-record, ledger, offline settled gate and checklist
+        # regeneration, whose writes it does not read, but not across the privacy absence record that requires it.
         ("owner-decision-dossier", "ci-runs-record"),
         ("owner-decision-dossier", "ci-red-ledger"),
         ("owner-decision-dossier", "close-runs-settled"),
+        ("owner-decision-dossier", "close-integration-checklist"),
         # The owner package reads the post-delete rehearsal, not the runbook's own record, so the
         # package and the runbook may trade places before push-1. The stricter push-1 requirement
         # means it is not free across that push or at any later point in the order.
@@ -116,7 +122,7 @@ def test_impact_follows_a_retake_to_what_it_writes() -> None:
     assert {"hf-plan", "availability"} <= set(entry["stale"]) and "hf-plan" not in entry["stale_directly"]
     assert entry["pushes_after"] == ["push-1", "push-2", "push-3"]
     ledger = cc.impact([cc.LEDGER[0]])
-    assert ledger["redo"] == ["privacy-absence", "paper-stamp", "ci-record-close", "ci-record-close-stamp"]
+    assert ledger["redo"] == ["close-integration-checklist", "privacy-absence", "paper-stamp", "ci-record-close", "ci-record-close-stamp"]
     assert cc.impact([cc.HANDOFF_BLOCK])["stale_directly"].keys() == {"paper-stamp"}
     assert "removal-patch" in cc.impact([cc.HANDOFF])["stale_directly"]
     assert cc.impact([])["redo"] == []

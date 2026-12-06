@@ -35,18 +35,19 @@ After a narrow forward repair, the order is:
 | 2 | `ci-runs-record` | retake the hosted-run listing only after every pushed head's run has finished |
 | 3 | `ci-red-ledger` | copy every finished non-success run into the append-only red ledger |
 | 4 | `close-runs-settled` | offline refusal control: no owed, unfinished or unledgered red run remains in scope |
-| 5 | `privacy-absence` | new absence record, committed alone after the ledger is settled |
-| 6 | `paper-stamp` | new paper stamp, committed alone after the absence record |
-| 7 | `push-2` | push the candidate; this starts a new hosted run |
-| 8 | `wait-completed-success(push-2)` | wait for the newest candidate run; continue only on completed+success |
-| 9 | `ci-record-close` | the close command retakes the run record only behind the green-only gate |
-| 10 | `ci-record-close-stamp` | the same close's second commit retakes the stamp |
-| 11 | `push-3` | push the closed head; its own run remains owed to the next reading |
-| 12 | `closed` | offline closed-head checks only; no claim is made about push-3's later hosted run |
+| 5 | `close-integration-checklist` | regenerate the walkable checklist so its owed-red enumeration is of the settled ledger |
+| 6 | `privacy-absence` | new absence record, committed alone after the ledger is settled |
+| 7 | `paper-stamp` | new paper stamp, committed alone after the absence record |
+| 8 | `push-2` | push the candidate; this starts a new hosted run |
+| 9 | `wait-completed-success(push-2)` | wait for the newest candidate run; continue only on completed+success |
+| 10 | `ci-record-close` | the close command retakes the run record only behind the green-only gate |
+| 11 | `ci-record-close-stamp` | the same close's second commit retakes the stamp |
+| 12 | `push-3` | push the closed head; its own run remains owed to the next reading |
+| 13 | `closed` | offline closed-head checks only; no claim is made about push-3's later hosted run |
 
 The wide order is the whole close order, not a shortcut:
 
-`content` → `paper-read-accounts` → `space-stats` → `removal-patch` → `post-delete-rehearsal` → `runbook-rehearsal` → `waiver-owner-package` → `push-1` → `snapshots` → `hf-plan-continuity` → `owner-decision-dossier` → `wait-finished-and-classified(push-1)` → `ci-runs-record` → `ci-red-ledger` → `close-runs-settled` → `privacy-absence` → `paper-stamp` → `push-2` → `wait-completed-success(push-2)` → `ci-record-close` → `ci-record-close-stamp` → `push-3` → `closed`
+`content` → `paper-read-accounts` → `space-stats` → `removal-patch` → `post-delete-rehearsal` → `runbook-rehearsal` → `waiver-owner-package` → `push-1` → `snapshots` → `hf-plan-continuity` → `owner-decision-dossier` → `wait-finished-and-classified(push-1)` → `ci-runs-record` → `ci-red-ledger` → `close-runs-settled` → `close-integration-checklist` → `privacy-absence` → `paper-stamp` → `push-2` → `wait-completed-success(push-2)` → `ci-record-close` → `ci-record-close-stamp` → `push-3` → `closed`
 
 ## Refusal controls held by programs
 

@@ -99,6 +99,10 @@ AVAILABILITY = ("docs/AVAILABILITY.json", "docs/AVAILABILITY.md")
 CONTINUITY = ("docs/HF-PLAN-CONTINUITY.json", "docs/HF-PLAN-CONTINUITY.md")
 RUN_RECORD = ("docs/CI-RUNS.json", "docs/CI-RUNS.md")
 LEDGER = ("docs/CI-RED-HISTORY.json", "docs/CI-RED-HISTORY.md")
+CHECKLIST = (
+    "docs/observations/close-integration-checklist/checklist.json",
+    "docs/observations/close-integration-checklist/checklist.md",
+)
 ABSENCE = "docs/PRIVACY-ABSENCE.json"
 STAMP = "paper/generated/provenance.tex"
 HANDOFF = "docs/HANDOFF.md"
@@ -202,6 +206,16 @@ RECORDS: tuple[Record, ...] = (
         gate="make check-ci-red-history STRICT=1", why="every red run the run record lists; the close's retake is tolerated because it refuses a red head, and only if it adds no other red run",
     ),  # fmt: skip
     Record(
+        "close-integration-checklist", CHECKLIST,
+        (
+            RUN_RECORD[0], LEDGER[0], "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json",
+            "scripts/close_integration_checklist.py", "scripts/close_chain.py", "scripts/close_endgame.py", "scripts/close_automation.py",
+        ),
+        tolerates=(RUN_RECORD_AT_CLOSE[0],),
+        gate="python3 scripts/close_integration_checklist.py check",
+        why="the walkable checklist is of the settled ledger: it is regenerated after the ledger and settlement, before the absence record. The close's own run-record retake is tolerated because it refuses a red head, adds no red run, and the checklist carries no volatile observation metadata that retake could move",
+    ),  # fmt: skip
+    Record(
         "privacy-absence", (ABSENCE,), ("**",), tolerates=CLOSE_WRITES,
         gate="make check-privacy-receipt CLOSE=1", why="of the tree its search ran on; behind by anything but what a close writes is `behind`",
     ),  # fmt: skip
@@ -260,6 +274,10 @@ RUNS_SETTLED = Phase(
     "close-runs-settled", "make close-runs-preclose", requires=("ci-red-ledger",),
     what="offline, writes nothing; refuses while a closed head's run is in no committed record, a listed run of a head pushed since the last close is unfinished, or a red one is not in the ledger (`docs/CLOSE-RUNS.md`)",
 )  # fmt: skip
+CHECKLIST_PHASE = Phase(
+    "close-integration-checklist", "make close-integration-checklist", CHECKLIST, retakes=("close-integration-checklist",), requires=("ci-red-ledger",),
+    what="offline; regenerates the walkable checklist after the ledger is settled, so the owed-red enumeration it carries is of the final ledger. Without this phase the ledger retake leaves the committed checklist stale with no step that retakes it",
+)  # fmt: skip
 ABSENCE_PHASE = Phase(
     "privacy-absence", "make privacy-record-absence", (ABSENCE,), retakes=("privacy-absence",), requires=(*VALIDATE_HELD, "hf-plan-continuity", "ci-red-ledger"),
     what="committed alone; `make check-privacy-receipt FRESH=1` passes here and only here",
@@ -274,13 +292,13 @@ CLOSE_STAMP = Phase("ci-record-close-stamp", "(the same command, its second comm
 PUSH_CLOSED = Phase("push-3", "git push", push=True, requires=ALL_RECORDS, what="the closed head")
 CLOSED = Phase(
     "closed",
-    "make check-ci-record-close && make check-privacy-receipt CLOSE=1 && make check-ci-red-history STRICT=1 && make check-paper-stamp && make waiver-chain-status && make check-owner-decision-dossier && make check-paper-read-accounts CLOSE=1 && make close-runs-witness",
+    "make check-ci-record-close && make check-privacy-receipt CLOSE=1 && make check-ci-red-history STRICT=1 && make check-paper-stamp && make waiver-chain-status && make check-owner-decision-dossier && make check-paper-read-accounts CLOSE=1 && make close-runs-witness && make check-close-integration-checklist",
     requires=ALL_RECORDS, what="offline, writes nothing; every check exits 0 on the closed head (the last prints its run as owed: no commit records its own run)",
 )  # fmt: skip
 
 ORDER: tuple[Phase, ...] = (
     CONTENT, PAPER_ACCOUNTS_PHASE, SPACE_STATS, REMOVAL_PATCH, POST_DELETE, RUNBOOK, WAIVER_OWNER_PACKAGE_PHASE, PUSH_SNAPSHOT_HEAD, SNAPSHOTS, CONTINUITY_PHASE,
-    OWNER_DOSSIER_PHASE, RUN_RECORD_PHASE, LEDGER_PHASE, RUNS_SETTLED, ABSENCE_PHASE, STAMP_PHASE, PUSH_CANDIDATE, CLOSE_RECORD, CLOSE_STAMP, PUSH_CLOSED, CLOSED,
+    OWNER_DOSSIER_PHASE, RUN_RECORD_PHASE, LEDGER_PHASE, RUNS_SETTLED, CHECKLIST_PHASE, ABSENCE_PHASE, STAMP_PHASE, PUSH_CANDIDATE, CLOSE_RECORD, CLOSE_STAMP, PUSH_CLOSED, CLOSED,
 )  # fmt: skip
 
 

@@ -293,12 +293,13 @@
   }
  ],
  "green_rule": "only status `completed` with conclusion `success` on the candidate's own newest run admits ci-record-close",
- "ledger_ordering_rule": "ledger first, absence second, stamp third, candidate push fourth; the ledger is never retaken after the absence record or the close",
+ "ledger_ordering_rule": "ledger first, checklist regeneration second, absence third, stamp fourth, candidate push fifth; the ledger is never retaken after the absence record or the close",
  "narrow_tail": [
   "fix",
   "ci-runs-record",
   "ci-red-ledger",
   "close-runs-settled",
+  "close-integration-checklist",
   "privacy-absence",
   "paper-stamp",
   "push-2",
@@ -378,6 +379,24 @@
    "why": "settlement is proven after the ledger, never before it"
   },
   {
+   "earlier": "ci-red-ledger",
+   "holds": true,
+   "later": "close-integration-checklist",
+   "why": "the checklist is regenerated after the ledger whose state it enumerates"
+  },
+  {
+   "earlier": "close-runs-settled",
+   "holds": true,
+   "later": "close-integration-checklist",
+   "why": "the checklist is of the settled ledger, not of one a refused gate still owes"
+  },
+  {
+   "earlier": "close-integration-checklist",
+   "holds": true,
+   "later": "privacy-absence",
+   "why": "the absence record is committed after the final checklist regeneration; nothing later in the walk may stale it"
+  },
+  {
    "earlier": "close-runs-settled",
    "holds": true,
    "later": "privacy-absence",
@@ -433,8 +452,7 @@
   }
  ],
  "owed_red_evidence": {
-  "coverage_note": "only as current as the committed artifacts: any head pushed after the run record's newest observation is invisible here and enters through the real `ci-runs-record` retake; the ledger phase copies every finished non-success run the retaken record lists, in push order, before the privacy absence record",
-  "record_newest_observation": "2026-12-04T12:01:00Z",
+  "coverage_note": "only as current as the committed artifacts: any head pushed after the run record's newest observation is invisible here and enters through the real `ci-runs-record` retake; the ledger phase copies every finished non-success run the retaken record lists, in push order, before the privacy absence record. The record's observation timestamp is deliberately not carried here: the close's own green-gated retake renews it without adding a red run, and a checklist that carried it could never survive the close it describes \u2014 the fixed point is that everything this enumeration depends on is final once the ledger is settled",
   "recorded_red_runs_unledgered": [],
   "rehearsed_red_runs": [
    {
@@ -444,8 +462,8 @@
     "evidenced_by": "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json",
     "head_sha": "8b7c9bcdb7c75abea5e3aeb0a386efdf5fbfff47",
     "in_committed_run_record": false,
-    "ledgered": false,
-    "owed_to_the_real_close": true,
+    "ledgered": true,
+    "owed_to_the_real_close": false,
     "run_id": 47559219413
    },
    {
@@ -455,8 +473,8 @@
     "evidenced_by": "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json",
     "head_sha": "724980b4f708adb4871bfb40861de0d93c1d53af",
     "in_committed_run_record": false,
-    "ledgered": false,
-    "owed_to_the_real_close": true,
+    "ledgered": true,
+    "owed_to_the_real_close": false,
     "run_id": 47569991540
    },
    {
@@ -466,8 +484,8 @@
     "evidenced_by": "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json",
     "head_sha": "a88a8b6eeee6230c1fb38cc8cce66f4e9afda2b9",
     "in_committed_run_record": false,
-    "ledgered": false,
-    "owed_to_the_real_close": true,
+    "ledgered": true,
+    "owed_to_the_real_close": false,
     "run_id": 47571117296
    },
    {
@@ -477,17 +495,12 @@
     "evidenced_by": "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json",
     "head_sha": "e2aeade1dd323d93c058d0de84d11a562cf87cc1",
     "in_committed_run_record": false,
-    "ledgered": false,
-    "owed_to_the_real_close": true,
+    "ledgered": true,
+    "owed_to_the_real_close": false,
     "run_id": 47571313754
    }
   ],
-  "rehearsed_unledgered": [
-   47559219413,
-   47569991540,
-   47571117296,
-   47571313754
-  ]
+  "rehearsed_unledgered": []
  },
  "schema": "vernier.close-integration-checklist/1",
  "steps": [
@@ -689,6 +702,20 @@
    "what": "offline, writes nothing; refuses while a closed head's run is in no committed record, a listed run of a head pushed since the last close is unfinished, or a red one is not in the ledger (`docs/CLOSE-RUNS.md`)"
   },
   {
+   "command": "make close-integration-checklist",
+   "key": "close-integration-checklist",
+   "kind": "offline-write",
+   "proceed_only_when": "the ledger is settled and final: this regeneration is the only retake of the checklist in the walk, and nothing after it \u2014 the absence record, the stamp, or the close's own green-gated run-record retake \u2014 may change what it enumerates",
+   "requires": [
+    "ci-red-ledger"
+   ],
+   "retakes": [
+    "close-integration-checklist"
+   ],
+   "step": 16,
+   "what": "offline; regenerates the walkable checklist after the ledger is settled, so the owed-red enumeration it carries is of the final ledger. Without this phase the ledger retake leaves the committed checklist stale with no step that retakes it"
+  },
+  {
    "command": "make privacy-record-absence",
    "key": "privacy-absence",
    "kind": "offline-write",
@@ -709,7 +736,7 @@
    "retakes": [
     "privacy-absence"
    ],
-   "step": 16,
+   "step": 17,
    "what": "committed alone; `make check-privacy-receipt FRESH=1` passes here and only here"
   },
   {
@@ -721,7 +748,7 @@
    "retakes": [
     "paper-stamp"
    ],
-   "step": 17,
+   "step": 18,
    "what": "committed alone"
   },
   {
@@ -742,7 +769,7 @@
     "privacy-absence"
    ],
    "retakes": [],
-   "step": 18,
+   "step": 19,
    "what": "the head whose hosted run must end green in every job"
   },
   {
@@ -752,7 +779,7 @@
    "proceed_only_when": "the newest candidate run is status `completed` AND conclusion `success`; every other answer is red or unfinished and refuses the close \u2014 `completed` alone is never green",
    "requires": [],
    "retakes": [],
-   "step": 19,
+   "step": 20,
    "what": ""
   },
   {
@@ -764,7 +791,7 @@
    "retakes": [
     "ci-run-record"
    ],
-   "step": 20,
+   "step": 21,
    "what": "refuses unless the pushed head's run is green; first of its two commits"
   },
   {
@@ -776,7 +803,7 @@
    "retakes": [
     "paper-stamp"
    ],
-   "step": 21,
+   "step": 22,
    "what": ""
   },
   {
@@ -796,16 +823,17 @@
     "availability",
     "hf-plan-continuity",
     "ci-red-ledger",
+    "close-integration-checklist",
     "privacy-absence",
     "paper-stamp",
     "ci-run-record"
    ],
    "retakes": [],
-   "step": 22,
+   "step": 23,
    "what": "the closed head"
   },
   {
-   "command": "make check-ci-record-close && make check-privacy-receipt CLOSE=1 && make check-ci-red-history STRICT=1 && make check-paper-stamp && make waiver-chain-status && make check-owner-decision-dossier && make check-paper-read-accounts CLOSE=1 && make close-runs-witness",
+   "command": "make check-ci-record-close && make check-privacy-receipt CLOSE=1 && make check-ci-red-history STRICT=1 && make check-paper-stamp && make waiver-chain-status && make check-owner-decision-dossier && make check-paper-read-accounts CLOSE=1 && make close-runs-witness && make check-close-integration-checklist",
    "key": "closed",
    "kind": "offline-gate",
    "proceed_only_when": "every closed-head check exits 0; no claim is made about push-3's later hosted run",
@@ -821,12 +849,13 @@
     "availability",
     "hf-plan-continuity",
     "ci-red-ledger",
+    "close-integration-checklist",
     "privacy-absence",
     "paper-stamp",
     "ci-run-record"
    ],
    "retakes": [],
-   "step": 23,
+   "step": 24,
    "what": "offline, writes nothing; every check exits 0 on the closed head (the last prints its run as owed: no commit records its own run)"
   }
  ],
@@ -846,6 +875,7 @@
   "ci-runs-record",
   "ci-red-ledger",
   "close-runs-settled",
+  "close-integration-checklist",
   "privacy-absence",
   "paper-stamp",
   "push-2",
