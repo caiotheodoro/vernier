@@ -4380,6 +4380,11 @@
       ],
       "total_runs": 1
     },
+    "hillclimb/w20-integrated-vernier": {
+      "http_status": 200,
+      "runs": [],
+      "total_runs": 0
+    },
     "hillclimb/w3-integrated-vernier": {
       "http_status": 200,
       "runs": [
@@ -12094,6 +12099,7 @@
     "hillclimb/w12/vernier-boundary-rule24-owner-decision-package",
     "hillclimb/w13-integrated-vernier",
     "hillclimb/w14-integrated-vernier",
+    "hillclimb/w19-integrated-vernier",
     "hillclimb/w2-integrated-vernier",
     "hillclimb/w3-integrated-vernier",
     "hillclimb/w4-integrated-vernier",
@@ -12105,15 +12111,15 @@
     "hillclimb/w9-integrated-vernier",
     "main"
   ],
-  "observed_at": "2026-12-06T17:07:34Z",
+  "observed_at": "2026-12-06T18:02:39Z",
   "remote_heads": {
     "contained_in": {
-      "branch": "hillclimb/w19-integrated-vernier",
-      "head_sha": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585"
+      "branch": "hillclimb/w20-integrated-vernier",
+      "head_sha": null
     },
     "heads": [
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w1-integrated-vernier",
         "head_sha": "2c3876da0fa0a411f424a942e7ab5382942d85e0",
         "push_filter_matches": true,
@@ -12121,7 +12127,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w1/vernier-adversarial",
         "head_sha": "92fc4bc5a9441fe864cbabdf2c8cacc51008f704",
         "push_filter_matches": true,
@@ -12129,7 +12135,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": false,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w1/vernier-artifact-release",
         "head_sha": "6fc2a3ae0a2e11dd5d592d31b71d825fbaa20351",
         "push_filter_matches": true,
@@ -12137,7 +12143,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w1/vernier-coverage",
         "head_sha": "dc146a4b0db04c8603b056b45a674f2be93444a7",
         "push_filter_matches": true,
@@ -12145,7 +12151,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w1/vernier-docs-release",
         "head_sha": "a191256c8f6a0f3544e99a89f5b903789697db72",
         "push_filter_matches": true,
@@ -12153,7 +12159,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w1/vernier-negative-result",
         "head_sha": "2c581fd4697cde8866a71e7fa84aa6972ee78b94",
         "push_filter_matches": true,
@@ -12161,7 +12167,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w1/vernier-paper-layout",
         "head_sha": "840f9d35ad71fc25e176ecd2953de5599ab5e46f",
         "push_filter_matches": true,
@@ -12169,7 +12175,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w1/vernier-privacy-ci",
         "head_sha": "c9747f887b24f5cfc0fbe61b0f9a2b546ec80bfd",
         "push_filter_matches": true,
@@ -12177,7 +12183,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w1/vernier-r2-tooling",
         "head_sha": "fbfa60ef2cea565699e315e257676471fec8482d",
         "push_filter_matches": true,
@@ -12185,7 +12191,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w1/vernier-repro",
         "head_sha": "c4b078d74e6027ec466609416f35b1c5d32b32eb",
         "push_filter_matches": true,
@@ -12193,7 +12199,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": false,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w1/vernier-stats",
         "head_sha": "ed52dd93b6e4398edea20e674b64eb259c17c55d",
         "push_filter_matches": true,
@@ -12201,7 +12207,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w10-integrated-vernier",
         "head_sha": "e45674f648fa67e6d2f6312a7bb1c3ecf9f986ed",
         "push_filter_matches": true,
@@ -12218,7 +12224,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w10/vernier-adversarial-w9-statistical-release-audit",
         "head_sha": "4d9ae1669205f7453b5ef5af344b7252f106f900",
         "push_filter_matches": true,
@@ -12239,7 +12245,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w10/vernier-boundary-heldout-survivor-research",
         "head_sha": "8530539938c706a03e068e9686aa2dddb8b1d642",
         "push_filter_matches": true,
@@ -12260,7 +12266,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w10/vernier-ci-indexing-robust-close",
         "head_sha": "dc9669bef621fd0b223e33020cc8a9b090a04e9d",
         "push_filter_matches": true,
@@ -12280,7 +12286,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w10/vernier-dated-booleans-per-file",
         "head_sha": "0716878ac1e3d173bcc480a2e324dba94b03e49f",
         "push_filter_matches": true,
@@ -12301,7 +12307,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w10/vernier-jackknife-coverage-validation",
         "head_sha": "c6dbac5394f4f2e4f0cbab61bef3e9719216d80e",
         "push_filter_matches": true,
@@ -12322,7 +12328,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w10/vernier-judge-wording-tracked-gate",
         "head_sha": "48b8e894ff133a38572ca4eae0d585927ef8c1e8",
         "push_filter_matches": true,
@@ -12342,7 +12348,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w10/vernier-paper-rc-eye-read-completion",
         "head_sha": "4441e8d06f6fa875ebb1e5dd2ef6c43315c6f315",
         "push_filter_matches": true,
@@ -12363,7 +12369,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w10/vernier-privacy-absence-currentness",
         "head_sha": "a5b3536a4f131ac087e99383087b2195ce463d48",
         "push_filter_matches": true,
@@ -12384,7 +12390,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w10/vernier-r2-c1c2-adjudication-design",
         "head_sha": "0bf4f0c93748c8edf585b0988c31b967fe83e519",
         "push_filter_matches": true,
@@ -12404,7 +12410,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": false,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w10/vernier-waiver-d149-full-rehearsal",
         "head_sha": "de0397c62f59c98ea96b8de046d6b06e12892120",
         "push_filter_matches": true,
@@ -12425,7 +12431,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w11-integrated-vernier",
         "head_sha": "6ebe5cc6d7714dc1c66ac88b556f2e5593756571",
         "push_filter_matches": true,
@@ -12446,7 +12452,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w11/vernier-adversarial-w10-statistical-release-audit",
         "head_sha": "1328f4b76ea0285ee411390ce52a3ffdd7375419",
         "push_filter_matches": true,
@@ -12467,7 +12473,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w11/vernier-boundary-survivor-principled-refusals",
         "head_sha": "71b0f51e6a01910365a45e737773997c3ec4a3d7",
         "push_filter_matches": true,
@@ -12487,7 +12493,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w11/vernier-heavy-tail-qualifier-precision",
         "head_sha": "ba98598f78764c466996658aabc5a82f17e3df38",
         "push_filter_matches": true,
@@ -12507,7 +12513,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w11/vernier-hf-space-publish-plan-continuity",
         "head_sha": "5f3140529d127fe7637fa3c8f868244bf5d139e5",
         "push_filter_matches": true,
@@ -12527,7 +12533,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w11/vernier-paper-rc-merged-page-read",
         "head_sha": "5e8e2918deea52ddaa1164537022703e31bedfc1",
         "push_filter_matches": true,
@@ -12548,7 +12554,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w11/vernier-paper-read-dated-boolean-specificity",
         "head_sha": "57fec446aca4c0b5b2a283aa34c39ee7011c0c6e",
         "push_filter_matches": true,
@@ -12569,7 +12575,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w11/vernier-privacy-absence-order-protocol",
         "head_sha": "6da8e9cd9bcb0d5174a6ff8c267904ccb1a22b6a",
         "push_filter_matches": true,
@@ -12589,7 +12595,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w11/vernier-r2-adjudication-power-separation",
         "head_sha": "c2d79d73b3bf7427617ce157ea6004c0f19d6449",
         "push_filter_matches": true,
@@ -12609,7 +12615,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w11/vernier-red-intermediate-ci-disclosure-gate",
         "head_sha": "60a6dc4d84bb014cb707bbd44c1fa1d0a6c5cbd1",
         "push_filter_matches": true,
@@ -12629,7 +12635,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w11/vernier-waiver-rule-evidence-decision-package",
         "head_sha": "bc99200e609634e7d5790505b517503b865aaa69",
         "push_filter_matches": true,
@@ -12650,7 +12656,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w12-integrated-vernier",
         "head_sha": "617f0d53954f47e08e66c3b22538c54e5fc51231",
         "push_filter_matches": true,
@@ -12667,7 +12673,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": false,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w12/vernier-adversarial-w11-statistical-release-audit",
         "head_sha": "7937f847b722a6cb2c54a04fe66f29cc2c4cf716",
         "push_filter_matches": true,
@@ -12688,7 +12694,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w12/vernier-boundary-rule24-owner-decision-package",
         "head_sha": "ed18d291d7c526258794a5466e90ccdb77015774",
         "push_filter_matches": true,
@@ -12709,7 +12715,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w12/vernier-ci-red-history-completeness-automation",
         "head_sha": "fb48266e7a00b9671dbde182cd9821c21163a4db",
         "push_filter_matches": true,
@@ -12730,7 +12736,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w12/vernier-hf-upload-operator-runbook",
         "head_sha": "774b7d89cc1265f11072e02aebbca485f3978c6f",
         "push_filter_matches": true,
@@ -12751,7 +12757,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w12/vernier-paper-limitations-deviation-disclosure",
         "head_sha": "59e884eb1d95ab9275c25741d1dad9cfd6571aac",
         "push_filter_matches": true,
@@ -12772,7 +12778,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w12/vernier-paper-rc-merged-paper-infrastructure",
         "head_sha": "1d0f6f32112395c904c1b972f1de7d5d1fe2575f",
         "push_filter_matches": true,
@@ -12793,7 +12799,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w12/vernier-privacy-close-order-owner-decision",
         "head_sha": "7b0860bf2df887b18c3da4f1b788351da39240cf",
         "push_filter_matches": true,
@@ -12814,7 +12820,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w12/vernier-r2-power-second-derivation",
         "head_sha": "9668bbc8215b105ec4f3a405a74c7b2e7fac0bb0",
         "push_filter_matches": true,
@@ -12835,7 +12841,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w12/vernier-snapshot-freshness-rootcause-harness",
         "head_sha": "cd116daa070cdffd957e5ff4506f413d5121d120",
         "push_filter_matches": true,
@@ -12856,7 +12862,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w12/vernier-waiver-chain-atomicity-repair",
         "head_sha": "0bfb779892da1e6a2895f162f532959c547dff14",
         "push_filter_matches": true,
@@ -12877,7 +12883,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w13-integrated-vernier",
         "head_sha": "0cff5563cca694067f1d862a04274ed3f213bc92",
         "push_filter_matches": true,
@@ -12897,7 +12903,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w13/vernier-adversarial-w12-statistical-release-audit",
         "head_sha": "eafc9452367f5f959d6e51a235602917d293278b",
         "push_filter_matches": true,
@@ -12917,7 +12923,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w13/vernier-boundary-rule24-package-completion",
         "head_sha": "b46c7895d150549be03f2ed0137e93699d843c11",
         "push_filter_matches": true,
@@ -12937,7 +12943,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w13/vernier-ci-close-red-push-order-automation",
         "head_sha": "f2e773dc18d7f9ca5b069db832487e9f581638f1",
         "push_filter_matches": true,
@@ -12957,7 +12963,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w13/vernier-ci-observation-46605091535-owner-packet",
         "head_sha": "9adf75a247df8d9b21ea56b0d0546ed0aad6ab2b",
         "push_filter_matches": true,
@@ -12977,7 +12983,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w13/vernier-h6-negative-diagnostics-posthoc-audit",
         "head_sha": "eee160fc3e0ec57af52b9175232dfd43ce038b19",
         "push_filter_matches": true,
@@ -12997,7 +13003,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w13/vernier-hf-upload-live-rehearsal-owner-runbook",
         "head_sha": "8933f69fce3a099036f6a3233d67b2b00ce965da",
         "push_filter_matches": true,
@@ -13017,7 +13023,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w13/vernier-paper-rc-merged-paper-completion",
         "head_sha": "15a6d6127e38d25ecc12140b6a28ffca66b81cda",
         "push_filter_matches": true,
@@ -13038,7 +13044,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w13/vernier-ppi-jackknife-uncertainty-deepening",
         "head_sha": "8bdceb675719c807d003cfff6746a6eaebe3b250",
         "push_filter_matches": true,
@@ -13059,7 +13065,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w13/vernier-privacy-close-owner-decision-attacks",
         "head_sha": "99e58857283956bb2a18ac4f0371b2fb8c51cfa4",
         "push_filter_matches": true,
@@ -13079,7 +13085,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w13/vernier-r2-power-interval-second-derivation",
         "head_sha": "be9cb8dc3f257bf998aece146a9199f9eaaafda8",
         "push_filter_matches": true,
@@ -13099,7 +13105,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w14-integrated-vernier",
         "head_sha": "95d95b8b4c1bc27192a7c6b358bbb3e269829328",
         "push_filter_matches": true,
@@ -13116,7 +13122,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w14/vernier-adversarial-w13-blocker-close-audit",
         "head_sha": "efeae62cced01dcabb949058142633b681a48792",
         "push_filter_matches": true,
@@ -13136,7 +13142,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w14/vernier-close-runs-model-wiring",
         "head_sha": "ab07fce37f41e4ae9634fb97ab404774461feb54",
         "push_filter_matches": true,
@@ -13156,7 +13162,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w14/vernier-deff-interval-regeneration-boundary",
         "head_sha": "db53854a160ad68b9f1df573fd1b5070aad72258",
         "push_filter_matches": true,
@@ -13177,7 +13183,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w14/vernier-history-waiver-close-repair-implementation",
         "head_sha": "79fac6409c7ab1a932a2dbf14713eb3f97be36d5",
         "push_filter_matches": true,
@@ -13198,7 +13204,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w14/vernier-history-waiver-equality-rule-analysis",
         "head_sha": "3b3e78704b29c56abb3ce2681e9f0b769b34d93c",
         "push_filter_matches": true,
@@ -13218,7 +13224,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w14/vernier-paper-reconcile-close-wiring",
         "head_sha": "946509983ecb29baea96179d78a57a7d0a0899b4",
         "push_filter_matches": true,
@@ -13238,7 +13244,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w14/vernier-privacy-absence-close-order-deepening",
         "head_sha": "a03120260bc6fb536c1d2c101dd9ccb8f036d81b",
         "push_filter_matches": true,
@@ -13258,7 +13264,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w14/vernier-red-run-attempt-backfill-hardening",
         "head_sha": "56a5c359b9b041ba4e2b1e837d189bf149e0b1a3",
         "push_filter_matches": true,
@@ -13278,7 +13284,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w14/vernier-w13-evidence-archive-held-run-completion",
         "head_sha": "de09df8e5e0d5aede4429c35cca6d244d58ec6fc",
         "push_filter_matches": true,
@@ -13298,7 +13304,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w14/vernier-w13-red-run-ledger-records",
         "head_sha": "e8b32d7ce5e21644f8a462084745d91a9cf3e6ca",
         "push_filter_matches": true,
@@ -13318,7 +13324,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w15-integrated-vernier",
         "head_sha": "490041b0b7aa9f78979384e882a399b1b24145dc",
         "push_filter_matches": true,
@@ -13339,7 +13345,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w15/vernier-adversarial-w14-close-chain-audit",
         "head_sha": "952d46ac90819f50e5bbde40728091a9352ef573",
         "push_filter_matches": true,
@@ -13359,7 +13365,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w15/vernier-close-chain-also-semantics-repair",
         "head_sha": "a2cf38e16e5f8be4369304a9f49ebaf57deaa2c7",
         "push_filter_matches": true,
@@ -13379,7 +13385,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w15/vernier-closed-head-run-settlement-design",
         "head_sha": "521959fc711b4ce0d1e4455871c274cc4b19e87a",
         "push_filter_matches": true,
@@ -13399,7 +13405,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w15/vernier-decision-entry-3fb352e-assertion-repair",
         "head_sha": "cba9998591b9a63c9e965d69982a507bdff0668f",
         "push_filter_matches": true,
@@ -13420,7 +13426,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w15/vernier-dinov2-owner-decision-error-repair",
         "head_sha": "87c8b70c67fc0c4323e8ef07c761430bce4f9ff1",
         "push_filter_matches": true,
@@ -13440,7 +13446,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w15/vernier-held-run-owner-packet-completion",
         "head_sha": "d88ce0aa8810d225f27b71602a67d83253d05a2e",
         "push_filter_matches": true,
@@ -13460,7 +13466,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w15/vernier-human-paper-read-attestation-package",
         "head_sha": "fc792a5a77b97ba83a345726380f044dfde1167b",
         "push_filter_matches": true,
@@ -13481,7 +13487,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w15/vernier-integration-local-rescue",
         "head_sha": "8b7c9bcdb7c75abea5e3aeb0a386efdf5fbfff47",
         "push_filter_matches": true,
@@ -13501,7 +13507,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w15/vernier-privacy-content-comparison-path-design",
         "head_sha": "6d971915e41947144b77d8c0a962f368bc4a2944",
         "push_filter_matches": true,
@@ -13521,7 +13527,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w15/vernier-waiver-rule-owner-decision-package",
         "head_sha": "381cb94b03a2a8a552c89cad63a99997526050d9",
         "push_filter_matches": true,
@@ -13541,7 +13547,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w15/vernier-zenodo-availability-probe-hardening",
         "head_sha": "da9b4690fa73cdc782cef1eab1241b5a5d4ffc9b",
         "push_filter_matches": true,
@@ -13562,7 +13568,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w16-integrated-vernier",
         "head_sha": "e2aeade1dd323d93c058d0de84d11a562cf87cc1",
         "push_filter_matches": true,
@@ -13583,7 +13589,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w16/vernier-adversarial-w15-close-verifier-audit",
         "head_sha": "f5959453c9bf3976b3fddd00ee923d8a2ee2d42d",
         "push_filter_matches": true,
@@ -13603,7 +13609,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w16/vernier-close-automation-red-conclusion-hazard",
         "head_sha": "e84b2f4d79b311d5003f63893af7a77e41235548",
         "push_filter_matches": true,
@@ -13624,7 +13630,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w16/vernier-close-restart-phase-design",
         "head_sha": "808f1715165d3a9969c4783be5195f8acd8f195c",
         "push_filter_matches": true,
@@ -13645,7 +13651,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w16/vernier-owner-decision-consolidation-dossier",
         "head_sha": "8ab71228efbb324b0c845a76f9dbabd439213862",
         "push_filter_matches": true,
@@ -13666,7 +13672,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w16/vernier-ppi-cluster-uncertainty-scientific-depth",
         "head_sha": "2f321ae8e866652954db9e8e9fa987066c2d7e76",
         "push_filter_matches": true,
@@ -13687,7 +13693,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w16/vernier-r2-second-rater-execution-readiness",
         "head_sha": "c1bcb4fb64adc57b39d2e631856c5260eb92c0ad",
         "push_filter_matches": true,
@@ -13708,7 +13714,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w16/vernier-red-run-47548913490-evidence-ledger",
         "head_sha": "aca057c2484970d00a1e9c8bb7153e807266f1c0",
         "push_filter_matches": true,
@@ -13729,7 +13735,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w16/vernier-settlement-clean-git-identity-repair",
         "head_sha": "cfb182f101b12fad196d245bf11642c1a9866f83",
         "push_filter_matches": true,
@@ -13750,7 +13756,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w16/vernier-validation-log-provenance-hardening",
         "head_sha": "5dc69674ea837c17304554f258bd3ff6219f3f2c",
         "push_filter_matches": true,
@@ -13772,7 +13778,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w16/vernier-waiver-owner-package-cascade-repair",
         "head_sha": "9b117b4c24aa400662c5163d3ab26d2cff8aa537",
         "push_filter_matches": true,
@@ -13793,7 +13799,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w17-integrated-vernier",
         "head_sha": "a3fe20ab6b7ad74ecb112788992641ba19a420bf",
         "push_filter_matches": true,
@@ -13814,7 +13820,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w17/vernier-adversarial-w16-close-verifier-audit",
         "head_sha": "e8ab1772b445d3a169756edd8356693a1b879686",
         "push_filter_matches": true,
@@ -13835,7 +13841,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w17/vernier-boundary-adoption-d205-sentence-cascade",
         "head_sha": "f4f69d1345be4e795be8cef1d7facc75e22813fe",
         "push_filter_matches": true,
@@ -13856,7 +13862,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w17/vernier-boundary-fuzz-baseline-retake-completion",
         "head_sha": "240561ec40ae1a3f53e9df2957da8250f92535e3",
         "push_filter_matches": true,
@@ -13877,7 +13883,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w17/vernier-held-run-owner-packet-rehearsal-retake",
         "head_sha": "83b5e5d5cf2ef34d3e9ae07722125c2b47c53ef1",
         "push_filter_matches": true,
@@ -13898,7 +13904,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": false,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w17/vernier-owner-dossier-closechain-dependency-repair",
         "head_sha": "62f4348258ae0847d035374a2023ea92a31b8131",
         "push_filter_matches": true,
@@ -13919,7 +13925,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w17/vernier-postdelete-rehearsal-cascade-design",
         "head_sha": "371d354a48ed9c222ef95183306575c6940af13d",
         "push_filter_matches": true,
@@ -13940,7 +13946,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w17/vernier-real-close-green-validation-endgame-design",
         "head_sha": "40558a1da58b0ae2afd7c986317cf71ade1645ef",
         "push_filter_matches": true,
@@ -13962,7 +13968,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w17/vernier-red-close-heads-ledgering-run-record",
         "head_sha": "9b64ef72f49be0a45e922d306d6f46dff0b86501",
         "push_filter_matches": true,
@@ -13984,7 +13990,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w17/vernier-registered-one-word-key-table-repair",
         "head_sha": "cb9182f0e32f8e1854ed9d57394024c4311e6147",
         "push_filter_matches": true,
@@ -14005,7 +14011,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w17/vernier-validation-log-hosted-artifact-observation",
         "head_sha": "177bff9b2c0af8b2c03ad4b74abbed8c70cb4939",
         "push_filter_matches": true,
@@ -14026,7 +14032,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w18-integrated-vernier",
         "head_sha": "aabe389e4964d91ab38764eb3cf306085f792b4f",
         "push_filter_matches": true,
@@ -14047,7 +14053,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": false,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w18/vernier-adversarial-audit-adoption-semantics-update",
         "head_sha": "85b78cc5aa1267ab5adf9e5a93112b57f0be4b74",
         "push_filter_matches": true,
@@ -14068,7 +14074,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w18/vernier-adversarial-w17-close-verifier-audit",
         "head_sha": "338e7c314a7ba4847fa1ca549b826b29fd5a5f0e",
         "push_filter_matches": true,
@@ -14089,7 +14095,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w18/vernier-archive-index-snapshot-claims-classification",
         "head_sha": "3cbbb15fcd6d735d4a1fe6a1485a840206745654",
         "push_filter_matches": true,
@@ -14110,7 +14116,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w18/vernier-boundary-rules-json-size-cap-repair",
         "head_sha": "53a55b7e994ac9b7a36fb18a7b1afcde7d8aee6b",
         "push_filter_matches": true,
@@ -14131,7 +14137,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w18/vernier-close-chain-endgame-execution-planning",
         "head_sha": "bae7c04cc7ae1b4e13ad13d19ca4076a40ca1ca4",
         "push_filter_matches": true,
@@ -14152,7 +14158,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w18/vernier-fuzz-control-pin-adversarial-audit-repair",
         "head_sha": "f42332f5aef39091a56490de17451017d518789f",
         "push_filter_matches": true,
@@ -14173,7 +14179,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w18/vernier-integration-report-falseprecision-correction",
         "head_sha": "0d51d40c47e900522bd8d3eeb20a828a758a5be4",
         "push_filter_matches": true,
@@ -14194,7 +14200,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w18/vernier-real-postdelete-validation-rehearsal-execution-readiness",
         "head_sha": "a32d8730dfcab72d707bd71074491cd40ac38290",
         "push_filter_matches": true,
@@ -14216,7 +14222,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w18/vernier-red-w17-run-ledgering-rehearsal-extension",
         "head_sha": "cbe723d579717e02b3184f0ba2a7fd5c85fb8d79",
         "push_filter_matches": true,
@@ -14237,7 +14243,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w18/vernier-release-hygiene-zip-artifact-policy-repair",
         "head_sha": "100c1c9a7bf4c29312262fe9b7ae9848125baa8e",
         "push_filter_matches": true,
@@ -14258,17 +14264,21 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w19-integrated-vernier",
         "head_sha": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
         "push_filter_matches": true,
         "runs_for_head": [
           {
-            "conclusion": null,
+            "conclusion": "failure",
             "event": "push",
+            "failed_steps": [
+              "space: the built Space is the bytes the publish plan names",
+              "validate: make validate (self-attributing validation log)"
+            ],
             "head_branch": "hillclimb/w20/vernier-hf-space-zendodo-snapshot-execution-readiness",
             "id": 47676804292,
-            "status": "in_progress",
+            "status": "completed",
             "url": "https://github.com/caiotheodoro/vernier/actions/runs/47676804292"
           },
           {
@@ -14283,7 +14293,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w19/vernier-adversarial-audit-artifact-fixedpoint",
         "head_sha": "62509ddbec9d5aca664e96af9322fc2dafd86955",
         "push_filter_matches": true,
@@ -14304,7 +14314,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w19/vernier-adversarial-w18-close-verifier-audit",
         "head_sha": "7c7666b032206f7dd8619c08d419d939af071428",
         "push_filter_matches": true,
@@ -14325,7 +14335,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w19/vernier-close-integration-checklist-fixedpoint",
         "head_sha": "626c24fc56723b542d4f749137f7f475144052ea",
         "push_filter_matches": true,
@@ -14346,7 +14356,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w19/vernier-hf-space-publish-plan-bytes-repair",
         "head_sha": "3b26cc74c7f98e8cfd3cf2fb83f9950ff833b867",
         "push_filter_matches": true,
@@ -14367,7 +14377,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w19/vernier-history-waiver-owner-followup-logical-repair",
         "head_sha": "e767d4f16d284b049f8b73c4cb85c32439ad566e",
         "push_filter_matches": true,
@@ -14388,7 +14398,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w19/vernier-hosted-red-15fails-6errors-logical-repair",
         "head_sha": "b75f4bc132579a37981e494208e3ceb3d616f075",
         "push_filter_matches": true,
@@ -14409,7 +14419,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w19/vernier-integration-precision-mirror-hygiene",
         "head_sha": "0e449e45b73e91b523d475e3a38968def7aebd64",
         "push_filter_matches": true,
@@ -14430,7 +14440,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w19/vernier-owner-dossier-availability-order-repair",
         "head_sha": "66be00f250acfe0ed81d7944a3c825076096d9d1",
         "push_filter_matches": true,
@@ -14451,7 +14461,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w19/vernier-red-ledger-close-chain-continuation",
         "head_sha": "11ad7bbdf9e2aeec8882ba9ecd0361d3e1f75e09",
         "push_filter_matches": true,
@@ -14472,7 +14482,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w19/vernier-waiver-clone-dependent-judgement-repair",
         "head_sha": "81bd40a88f7e9d9869315844f688be5d5c0cd91f",
         "push_filter_matches": true,
@@ -14493,7 +14503,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w2-integrated-vernier",
         "head_sha": "31602859aa0e6e9258f8a1184493fdf4ea94d257",
         "push_filter_matches": true,
@@ -14513,7 +14523,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w2/vernier-adversarial",
         "head_sha": "5079f26d73f0dd2839a3f5b2d8c665d9d0492f09",
         "push_filter_matches": true,
@@ -14521,7 +14531,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w2/vernier-artifact-scan",
         "head_sha": "afd4c8a21b07c49d83f3ac099a07b507f4a686af",
         "push_filter_matches": true,
@@ -14529,7 +14539,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w2/vernier-availability",
         "head_sha": "7ea92c8db9c7005430f2506d3a2fb266ea1b6bf2",
         "push_filter_matches": true,
@@ -14537,7 +14547,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w2/vernier-ci-coverage",
         "head_sha": "d2bd4eaad97d3ea3d83b672e9fe0b65beb8c7e2e",
         "push_filter_matches": true,
@@ -14558,7 +14568,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w2/vernier-h6-153",
         "head_sha": "8baac03fa67af3b98805e547a197e269edae7173",
         "push_filter_matches": true,
@@ -14566,7 +14576,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w2/vernier-paper-final",
         "head_sha": "f468b69747219eb849302aaf5033f11fbd560853",
         "push_filter_matches": true,
@@ -14574,7 +14584,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w2/vernier-provenance-release",
         "head_sha": "656e94cdb3af1782759a64f90c576f822df9995c",
         "push_filter_matches": true,
@@ -14582,7 +14592,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w2/vernier-r2-readiness",
         "head_sha": "b9f1c197738c936ac74a1d2661e80a422a0419fa",
         "push_filter_matches": true,
@@ -14590,7 +14600,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w2/vernier-space-hf-release",
         "head_sha": "f8efefe201add0790b6d57ff797c5f3d67b9d801",
         "push_filter_matches": true,
@@ -14598,7 +14608,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w2/vernier-stats-integration",
         "head_sha": "6610009c4c5cc0d89b4ef166d15ed2b58b88cef0",
         "push_filter_matches": true,
@@ -14606,58 +14616,214 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": false,
+        "ancestor_of_containing_head": null,
+        "branch": "hillclimb/w20/vernier-adversarial-w19-close-verifier-audit",
+        "head_sha": "94871ed0ee08c4b501534d418b42acd976a9d35d",
+        "push_filter_matches": true,
+        "runs_for_head": [
+          {
+            "conclusion": "failure",
+            "event": "push",
+            "failed_steps": [
+              "history: secret scan (work tree and full history)",
+              "space: the built Space is the bytes the publish plan names",
+              "validate: make validate (self-attributing validation log)"
+            ],
+            "head_branch": "hillclimb/w20/vernier-adversarial-w19-close-verifier-audit",
+            "id": 47679650724,
+            "status": "completed",
+            "url": "https://github.com/caiotheodoro/vernier/actions/runs/47679650724"
+          }
+        ],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": null,
+        "branch": "hillclimb/w20/vernier-heldrun-packet-rehearsal-retake-readiness",
+        "head_sha": "7f5904cdf37e9d7e20370bdf55fe8f8476a17231",
+        "push_filter_matches": true,
+        "runs_for_head": [
+          {
+            "conclusion": "failure",
+            "event": "push",
+            "failed_steps": [
+              "space: the built Space is the bytes the publish plan names",
+              "validate: make validate (self-attributing validation log)"
+            ],
+            "head_branch": "hillclimb/w20/vernier-heldrun-packet-rehearsal-retake-readiness",
+            "id": 47679116953,
+            "status": "completed",
+            "url": "https://github.com/caiotheodoro/vernier/actions/runs/47679116953"
+          }
+        ],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w20/vernier-hf-space-zendodo-snapshot-execution-readiness",
         "head_sha": "b3a9325d9c7073e102fab534e079bd1b8f5ed51c",
         "push_filter_matches": true,
         "runs_for_head": [
           {
-            "conclusion": null,
+            "conclusion": "failure",
             "event": "push",
+            "failed_steps": [
+              "validate: make validate (self-attributing validation log)"
+            ],
             "head_branch": "hillclimb/w20/vernier-hf-space-zendodo-snapshot-execution-readiness",
             "id": 47677412345,
-            "status": "in_progress",
+            "status": "completed",
             "url": "https://github.com/caiotheodoro/vernier/actions/runs/47677412345"
           }
         ],
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": false,
-        "branch": "hillclimb/w20/vernier-strict-typecheck-checklist-annotations",
-        "head_sha": "124365ce38ec0c09c2f6f9710295c725fdeb0c11",
+        "ancestor_of_containing_head": null,
+        "branch": "hillclimb/w20/vernier-integration-report-wording-decision-mapping-repair",
+        "head_sha": "d162c1b2dcfba6b007a3752c2c84c87c7bf20bcd",
         "push_filter_matches": true,
         "runs_for_head": [
           {
             "conclusion": null,
             "event": "push",
+            "head_branch": "hillclimb/w20/vernier-integration-report-wording-decision-mapping-repair",
+            "id": 47678871858,
+            "status": "in_progress",
+            "url": "https://github.com/caiotheodoro/vernier/actions/runs/47678871858"
+          }
+        ],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": null,
+        "branch": "hillclimb/w20/vernier-owner-runbook-portability-git-output-repair",
+        "head_sha": "88c0e63bce076f7e991f1f29b0bf621dda00807c",
+        "push_filter_matches": true,
+        "runs_for_head": [
+          {
+            "conclusion": "failure",
+            "event": "push",
+            "failed_steps": [
+              "space: the built Space is the bytes the publish plan names",
+              "validate: make validate (self-attributing validation log)"
+            ],
+            "head_branch": "hillclimb/w20/vernier-owner-runbook-portability-git-output-repair",
+            "id": 47677935789,
+            "status": "completed",
+            "url": "https://github.com/caiotheodoro/vernier/actions/runs/47677935789"
+          }
+        ],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": null,
+        "branch": "hillclimb/w20/vernier-postdelete-negative-evidence-analysis",
+        "head_sha": "9d31a66cd5fddb78d19b0ce651b80211ac64b844",
+        "push_filter_matches": true,
+        "runs_for_head": [
+          {
+            "conclusion": "failure",
+            "event": "push",
+            "failed_steps": [
+              "space: the built Space is the bytes the publish plan names",
+              "validate: freeze gate (manifest, and no frozen path or registered record changed since the base)",
+              "validate: validation log artifact"
+            ],
+            "head_branch": "hillclimb/w20/vernier-postdelete-negative-evidence-analysis",
+            "id": 47679248970,
+            "status": "completed",
+            "url": "https://github.com/caiotheodoro/vernier/actions/runs/47679248970"
+          }
+        ],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": null,
+        "branch": "hillclimb/w20/vernier-postdelete-readiness-generated-fixedpoint",
+        "head_sha": "17fdb5ba20c9f76706fc88a427ef84624a0837b8",
+        "push_filter_matches": true,
+        "runs_for_head": [
+          {
+            "conclusion": "failure",
+            "event": "push",
+            "failed_steps": [
+              "space: the built Space is the bytes the publish plan names",
+              "validate: make validate (self-attributing validation log)"
+            ],
+            "head_branch": "hillclimb/w20/vernier-postdelete-readiness-generated-fixedpoint",
+            "id": 47678367782,
+            "status": "completed",
+            "url": "https://github.com/caiotheodoro/vernier/actions/runs/47678367782"
+          }
+        ],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": null,
+        "branch": "hillclimb/w20/vernier-red-run-47658619664-ledger-continuation",
+        "head_sha": "264bf5b26591722b705f454ca292367d57fe2a79",
+        "push_filter_matches": true,
+        "runs_for_head": [
+          {
+            "conclusion": "failure",
+            "event": "push",
+            "failed_steps": [
+              "space: the built Space is the bytes the publish plan names",
+              "validate: make validate (self-attributing validation log)"
+            ],
+            "head_branch": "hillclimb/w20/vernier-red-run-47658619664-ledger-continuation",
+            "id": 47678150238,
+            "status": "completed",
+            "url": "https://github.com/caiotheodoro/vernier/actions/runs/47678150238"
+          }
+        ],
+        "runs_http_status": 200
+      },
+      {
+        "ancestor_of_containing_head": null,
+        "branch": "hillclimb/w20/vernier-strict-typecheck-checklist-annotations",
+        "head_sha": "124365ce38ec0c09c2f6f9710295c725fdeb0c11",
+        "push_filter_matches": true,
+        "runs_for_head": [
+          {
+            "conclusion": "failure",
+            "event": "push",
+            "failed_steps": [
+              "space: the built Space is the bytes the publish plan names",
+              "validate: make validate (self-attributing validation log)"
+            ],
             "head_branch": "hillclimb/w20/vernier-strict-typecheck-checklist-annotations",
             "id": 47677246408,
-            "status": "in_progress",
+            "status": "completed",
             "url": "https://github.com/caiotheodoro/vernier/actions/runs/47677246408"
           }
         ],
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": false,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w20/vernier-w17-rehearsal-audit-key-reconciliation",
         "head_sha": "3de128f3301189707fd193a1612c82ba357c4c53",
         "push_filter_matches": true,
         "runs_for_head": [
           {
-            "conclusion": null,
+            "conclusion": "failure",
             "event": "push",
+            "failed_steps": [
+              "space: the built Space is the bytes the publish plan names",
+              "validate: make validate (self-attributing validation log)"
+            ],
             "head_branch": "hillclimb/w20/vernier-w17-rehearsal-audit-key-reconciliation",
             "id": 47677099162,
-            "status": "in_progress",
+            "status": "completed",
             "url": "https://github.com/caiotheodoro/vernier/actions/runs/47677099162"
           }
         ],
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w3-integrated-vernier",
         "head_sha": "e2ad2bdb0324c6302e3da5dfd64195595ece38fd",
         "push_filter_matches": true,
@@ -14674,7 +14840,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w3/vernier-adversarial-ppi",
         "head_sha": "2945b5400ea57767bfbb9171780d960979959853",
         "push_filter_matches": true,
@@ -14694,7 +14860,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w3/vernier-artifact-branch-cleanup",
         "head_sha": "fd8e8a3e037bc4220603685dfb6907e038cdd206",
         "push_filter_matches": true,
@@ -14714,7 +14880,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w3/vernier-availability-refresh",
         "head_sha": "9d47d6a3e3b65415f9360b78e18e0353ca12b443",
         "push_filter_matches": true,
@@ -14734,7 +14900,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w3/vernier-ci-green-close",
         "head_sha": "daa420d6f400584f3130abdafa03730171edad8a",
         "push_filter_matches": true,
@@ -14754,7 +14920,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w3/vernier-coverage-communication",
         "head_sha": "63f4c2cdbfd6180163d0e551cf529d5371b14198",
         "push_filter_matches": true,
@@ -14774,7 +14940,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w3/vernier-dinov2-determinism",
         "head_sha": "439726541aa8c4a8a219fd6425878b0ed97008ed",
         "push_filter_matches": true,
@@ -14794,7 +14960,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w3/vernier-hf-publication",
         "head_sha": "762e9e70a8c565975d82ac6ef94d78a771a62c05",
         "push_filter_matches": true,
@@ -14814,7 +14980,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w3/vernier-paper-release-candidate",
         "head_sha": "46576a3722b9b535dd50f3e32d2e9ca9ba7616ff",
         "push_filter_matches": true,
@@ -14834,7 +15000,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w3/vernier-r2-rehearsal",
         "head_sha": "6805a3c5fab1400788b0f3e4132be2ece633d8c8",
         "push_filter_matches": true,
@@ -14854,7 +15020,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w3/vernier-registered-boundaries",
         "head_sha": "251e22b59e5aaebbe6071cae24d06eea6818387b",
         "push_filter_matches": true,
@@ -14874,7 +15040,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w4-integrated-vernier",
         "head_sha": "a6693f4818f8cc3fb3ce149d5de0e0a0acc75aa8",
         "push_filter_matches": true,
@@ -14891,7 +15057,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w4/vernier-adversarial-ppi",
         "head_sha": "3f2d9da6703a9a49ef86ce81195d3349a8cadedf",
         "push_filter_matches": true,
@@ -14911,7 +15077,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w4/vernier-artifact-branch-cleanup",
         "head_sha": "f5004ad10c4a9b909a6d836ea6f8a9ee9e837a39",
         "push_filter_matches": true,
@@ -14928,7 +15094,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w4/vernier-availability-refresh",
         "head_sha": "f5759d24e3e083a4d0ebef058c7ebda052fb7061",
         "push_filter_matches": true,
@@ -14945,7 +15111,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w4/vernier-ci-green-close",
         "head_sha": "3831a0c9f826bbb3fe040efe738cf213230c73d0",
         "push_filter_matches": true,
@@ -14962,7 +15128,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w4/vernier-coverage-communication",
         "head_sha": "edddd52ab07c107bdd246305327e4d5f1c45007d",
         "push_filter_matches": true,
@@ -14982,7 +15148,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w4/vernier-dinov2-determinism",
         "head_sha": "61b875a6e1bc29a9b7026180002973b67eae7214",
         "push_filter_matches": true,
@@ -15002,7 +15168,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w4/vernier-hf-publication",
         "head_sha": "72e7582c0676b6c051b2cd74fa6c57cf334682ea",
         "push_filter_matches": true,
@@ -15019,7 +15185,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w4/vernier-paper-release-candidate",
         "head_sha": "bbea26209df7711fdab60abd12c51965e49ed131",
         "push_filter_matches": true,
@@ -15036,7 +15202,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w4/vernier-r2-rehearsal",
         "head_sha": "3e0cdb744a54938e5c2deb6df763ce0ea98ad60b",
         "push_filter_matches": true,
@@ -15056,7 +15222,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w4/vernier-registered-boundaries",
         "head_sha": "43a6ef3271fc120a9c9d090cf9bfb8458c201978",
         "push_filter_matches": true,
@@ -15073,7 +15239,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w5-integrated-vernier",
         "head_sha": "fdcdbc8366c04e8bf7588632831a3e9494dc8b32",
         "push_filter_matches": true,
@@ -15098,7 +15264,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w5/vernier-adversarial-final-stats",
         "head_sha": "96cf5ccb0da85a4e9c34964a38602ed649b36760",
         "push_filter_matches": true,
@@ -15115,7 +15281,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w5/vernier-ci-runs-truth-correction",
         "head_sha": "b9772d213b37f2765844889e63e43bd7431e4f62",
         "push_filter_matches": true,
@@ -15132,7 +15298,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": false,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w5/vernier-coverage-caveat-surfaces",
         "head_sha": "950521721f7db01aabdac7f4ce8451d3c243142a",
         "push_filter_matches": true,
@@ -15149,7 +15315,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w5/vernier-headroom-dedup-reports",
         "head_sha": "8f02f620211af76ee5acf029a31556367c5df0fe",
         "push_filter_matches": true,
@@ -15166,7 +15332,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w5/vernier-hf-offline-package-close",
         "head_sha": "fdb48d195a8889eefcde4e9307a0d364b897afd6",
         "push_filter_matches": true,
@@ -15186,7 +15352,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w5/vernier-paper-rc-refresh",
         "head_sha": "02c56d5554482354476a62fd6d177eb98a8ac18f",
         "push_filter_matches": true,
@@ -15207,7 +15373,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w5/vernier-ppi-dependence-deepening",
         "head_sha": "24e7b6b8b5ca9f3a879e9d4553ffeb1398fd7070",
         "push_filter_matches": true,
@@ -15227,7 +15393,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w5/vernier-r2-c3-boundary-decision",
         "head_sha": "8847fabef205ca3c085f8e1263a5802fd0acc12a",
         "push_filter_matches": true,
@@ -15247,7 +15413,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": false,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w5/vernier-registered-boundary-fuzz",
         "head_sha": "18e44a2dce8ee3206b08e05c8fac85210025a7ba",
         "push_filter_matches": true,
@@ -15267,7 +15433,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": false,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w5/vernier-waiver-removal-validation",
         "head_sha": "12689777b5c9d9bf64b46fb990d41da7f7074af3",
         "push_filter_matches": true,
@@ -15287,7 +15453,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w6-integrated-vernier",
         "head_sha": "c96135c127d0e735f4126f28924056169064436f",
         "push_filter_matches": true,
@@ -15307,7 +15473,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w6/vernier-ci-runs-final-retake",
         "head_sha": "090a5346cce974031b79a6577ecf36182909c0f8",
         "push_filter_matches": true,
@@ -15324,7 +15490,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w6/vernier-coverage-extra-commits-reconcile",
         "head_sha": "17db4321307448e5b01d1739abb581a686b840b7",
         "push_filter_matches": true,
@@ -15341,7 +15507,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": false,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w6/vernier-dinov2-green-run-reports",
         "head_sha": "d6cf82dde239127fc2b0bcd9a1f40df3e339862a",
         "push_filter_matches": true,
@@ -15361,7 +15527,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w6/vernier-integration-report-evidence-archival",
         "head_sha": "979ea0578e18c67fa56ba1cf5e8c85cbe4275525",
         "push_filter_matches": true,
@@ -15378,7 +15544,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w6/vernier-paper-rc-rebuild-d142-prose",
         "head_sha": "053d3cd56213879c80402dfd38578660531a7e9c",
         "push_filter_matches": true,
@@ -15395,7 +15561,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w6/vernier-ppi-crossmachine-redo",
         "head_sha": "6ab18475b2c83ee213f086a943107e9f721de823",
         "push_filter_matches": true,
@@ -15416,7 +15582,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": false,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w6/vernier-registered-boundary-fuzz-redo",
         "head_sha": "c51c25dd3ad4dc3d7a01316aa6d12be838295537",
         "push_filter_matches": true,
@@ -15436,7 +15602,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": false,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w6/vernier-snapshot-tests-widening-decision",
         "head_sha": "f72c377485e55a2b6f9bf9aa3dfdc0b1b664d5bc",
         "push_filter_matches": true,
@@ -15456,7 +15622,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w6/vernier-waiver-followup-record-close",
         "head_sha": "6f702a1926c5b1583ccca2ce223d63a3a43a852a",
         "push_filter_matches": true,
@@ -15477,7 +15643,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": false,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w6/vernier-waiver-removal-validation-redo",
         "head_sha": "73f33bc5a670e2b1cbea14612ef9f0ae1dfcd3db",
         "push_filter_matches": true,
@@ -15497,7 +15663,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w7-integrated-vernier",
         "head_sha": "72dfe94372da67a33f5a37ca679a09167b69e2da",
         "push_filter_matches": true,
@@ -15514,7 +15680,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w7/vernier-adversarial-statistical-paper-review",
         "head_sha": "9d78f09232005467ed1ed0e7673c2985c0e38653",
         "push_filter_matches": true,
@@ -15535,7 +15701,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w7/vernier-availability-paper-stamp-green-close",
         "head_sha": "423ed084817d269d788dd7abfaed58616b8497be",
         "push_filter_matches": true,
@@ -15552,7 +15718,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w7/vernier-boundary-fuzz-completion",
         "head_sha": "46228ccb506a04a5cba8cc0a98bf77d2e951914e",
         "push_filter_matches": true,
@@ -15572,7 +15738,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": false,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w7/vernier-dinov2-reports-owner-decision",
         "head_sha": "49e64c5cd1976df9f96b60c149d2e98f488ba176",
         "push_filter_matches": true,
@@ -15593,7 +15759,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": false,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w7/vernier-ppi-simulation-independence-audit",
         "head_sha": "9a0dd076adb5e76db858d6d5738770e1902741aa",
         "push_filter_matches": true,
@@ -15613,7 +15779,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w7/vernier-privacy-comparison-offline-protocol",
         "head_sha": "7608d36c46ed870292326f7dd728eb5665b6b104",
         "push_filter_matches": true,
@@ -15633,7 +15799,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": false,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w7/vernier-r2-c1-c2-decision-tooling",
         "head_sha": "275cded3db5dc1e29ffeef01ca3ae923e64e0089",
         "push_filter_matches": true,
@@ -15653,7 +15819,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": false,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w7/vernier-snapshot-tests-widening-resolution",
         "head_sha": "9744b8e42ab0a806198e7a20ac04ed4e0fce511d",
         "push_filter_matches": true,
@@ -15673,7 +15839,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w7/vernier-waiver-runbook-rehearsal-completion",
         "head_sha": "3a90b3303b63b4a190397f506eb3024112219706",
         "push_filter_matches": true,
@@ -15693,7 +15859,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w7/vernier-wave6-evidence-archival",
         "head_sha": "70419dbaf294f54af92195543e1f0a1179511cbe",
         "push_filter_matches": true,
@@ -15714,7 +15880,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w8-integrated-vernier",
         "head_sha": "7a4da8d5ff007a04291a426e7160d2c71df9c875",
         "push_filter_matches": true,
@@ -15739,7 +15905,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w8/vernier-adversarial-statistical-integration-audit",
         "head_sha": "4e1d0cc0dc67d072139c303e127038974411b6ba",
         "push_filter_matches": true,
@@ -15760,7 +15926,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w8/vernier-boundary-fuzz-green-completion",
         "head_sha": "1dc1b6bdfe48b0e3e4239c3810c3ffa570824308",
         "push_filter_matches": true,
@@ -15781,7 +15947,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w8/vernier-ci-record-automation-close",
         "head_sha": "4d5bf0d77b30530dca74ca097df1981d8b8427b7",
         "push_filter_matches": true,
@@ -15801,7 +15967,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w8/vernier-dinov2-evidence-reimplementation",
         "head_sha": "db09b335c0f38431bb9d754f4c4395743ba261be",
         "push_filter_matches": true,
@@ -15822,7 +15988,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": false,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w8/vernier-independent-judge-language-closure",
         "head_sha": "01b70b55c860afe6eeda7d446c67dfa6b130620d",
         "push_filter_matches": true,
@@ -15843,7 +16009,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w8/vernier-integration-status-archive-correction",
         "head_sha": "22d92370e60928d05fcbae0cb381e34421999b13",
         "push_filter_matches": true,
@@ -15863,7 +16029,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w8/vernier-paper-rc-eye-read-preparation",
         "head_sha": "59d9d44c7671f84b80c821b732fc899266245556",
         "push_filter_matches": true,
@@ -15884,7 +16050,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w8/vernier-ppi-audit-completion",
         "head_sha": "183325a60688d3d119149bd66e2d4ff3231caca2",
         "push_filter_matches": true,
@@ -15904,7 +16070,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": false,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w8/vernier-snapshot-rule-test-completion",
         "head_sha": "4b38f7a1a3174aefa62d4605f9cc6adb7e0e833d",
         "push_filter_matches": true,
@@ -15924,7 +16090,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w8/vernier-waiver-rehearsal-chain-automation",
         "head_sha": "a000b2129d0b463280fe5b1c290c8fbf47558e93",
         "push_filter_matches": true,
@@ -15945,7 +16111,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w9-integrated-vernier",
         "head_sha": "d649a6cbc911effc341b03667946b882b184473b",
         "push_filter_matches": true,
@@ -15962,7 +16128,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w9/vernier-adversarial-statistical-release-audit",
         "head_sha": "a19c515ef98fa0c2fa47609c16d3aa5002fa71c1",
         "push_filter_matches": true,
@@ -15983,7 +16149,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w9/vernier-boundary-survivor-hardening",
         "head_sha": "cfcca74262a5ee634629dfbb1848729d0549f399",
         "push_filter_matches": true,
@@ -16004,7 +16170,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w9/vernier-dinov2-owner-rule-decision",
         "head_sha": "082482552220e344fd5e9642bc55d22d0a975dce",
         "push_filter_matches": true,
@@ -16025,7 +16191,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w9/vernier-evidence-archive-wave8",
         "head_sha": "1cf91834ac92a3ed1de80cc047940fcbc8060696",
         "push_filter_matches": true,
@@ -16045,7 +16211,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w9/vernier-final-ci-record-automation",
         "head_sha": "76474f4b3ef78d0a07d38ca97ed6cad0568bd3c9",
         "push_filter_matches": true,
@@ -16065,7 +16231,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w9/vernier-independent-judge-qualified-wording",
         "head_sha": "e7cd6c7055774647f11b9c76090e062cf041f8e3",
         "push_filter_matches": true,
@@ -16085,7 +16251,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w9/vernier-paper-rc-current-eye-read",
         "head_sha": "9039f315e9cda0aac5034d7df50e6f9c23ee7cc1",
         "push_filter_matches": true,
@@ -16106,7 +16272,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w9/vernier-privacy-receipt-attestation",
         "head_sha": "7f6eaed3231685264737ef88d24ad4aa639cfab0",
         "push_filter_matches": true,
@@ -16127,7 +16293,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w9/vernier-r2-conflict-decision-tooling",
         "head_sha": "3085be390e31a694e9d7239466a864ce61dd750d",
         "push_filter_matches": true,
@@ -16147,7 +16313,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": false,
+        "ancestor_of_containing_head": null,
         "branch": "hillclimb/w9/vernier-snapshot-d149-rehearsal-decision",
         "head_sha": "b8ba8f803292e0a083b7809ff2351d0c2c4348bf",
         "push_filter_matches": true,
@@ -16168,7 +16334,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "main",
         "head_sha": "2ae67d2995b4426e926432b6be148c3af548ac81",
         "push_filter_matches": true,
@@ -16185,7 +16351,7 @@
         "runs_http_status": 200
       },
       {
-        "ancestor_of_containing_head": true,
+        "ancestor_of_containing_head": null,
         "branch": "sprint/v21-v30-refinement",
         "head_sha": "b08d4fa83c33b95534af2bfad3a230e0f064a9a3",
         "push_filter_matches": true,
@@ -16210,7 +16376,7 @@
     "http_status": 200,
     "pages_read": 3,
     "runs_read": 300,
-    "total_runs": 358
+    "total_runs": 370
   },
   "workflow": ".github/workflows/ci.yml"
 }
