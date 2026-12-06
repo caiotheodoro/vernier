@@ -897,7 +897,7 @@ integration-composition-report:  ## Offline, clone-local, writes nothing, not in
 	python3 scripts/integration_composition_report.py --check-wave19-artifact
 	python3 scripts/integration_composition_report.py --base aabe389e4964d91ab38764eb3cf306085f792b4f --head 7f300c3aa5ced6d8d917c6a1b2703bdc34909585 --wave 19 --integration-entry D271 --emit-block
 
-integration-report-finalization:  ## Offline, clone-local, writes nothing, not in validate (D283): check the wave-20 decision-date correction and machine-final integration-report replacement against committed exact evidence.
+integration-report-finalization:  ## Offline, clone-local, writes nothing, not in validate (D288): check the wave-20 decision-date correction and machine-final integration-report replacement against committed exact evidence.
 	python3 scripts/decision_date_provenance.py --check-artifact
 	python3 scripts/integration_report_finalization.py --check-final
 
