@@ -273,6 +273,27 @@ def test_no_committed_pattern_overlaps_another(report: dict[str, Any]) -> None:
 
 # --- the dated comparison -----------------------------------------------------------------------
 
+def _mutant_keys(report: dict[str, Any]) -> set[tuple[str, str]]:
+    return {(m["id"], m["family"]) for m in report["mutants"]}
+
+
+def _assert_no_missing_or_extra_mutant_keys(report: dict[str, Any], comparison: dict[str, Any], label: str) -> None:
+    """A corpus-equality failure names the missing keys first; a bare tuple diff hid them in 1,600 lines."""
+    missing = sorted(_mutant_keys(report) - _mutant_keys(comparison))
+    extra = sorted(_mutant_keys(comparison) - _mutant_keys(report))
+    assert missing == [], f"{label} is missing {len(missing)} mutant key(s) from the current corpus; first: {missing[:3]}; {_RERUN}"
+    assert extra == [], f"{label} carries {len(extra)} mutant key(s) no longer in the current corpus; first: {extra[:3]}; {_RERUN}"
+
+
+def test_the_baseline_corpus_has_no_missing_or_extra_mutant_keys(report: dict[str, Any], baseline: dict[str, Any]) -> None:
+    _assert_no_missing_or_extra_mutant_keys(report, baseline, "the baseline comparison")
+
+
+def test_the_rules_1_22_corpus_has_no_missing_or_extra_mutant_keys(report: dict[str, Any]) -> None:
+    before = json.loads((_ROOT / _BEFORE_JSON).read_text())
+    _assert_no_missing_or_extra_mutant_keys(report, before, "the rules-1-22 comparison")
+
+
 def test_the_baseline_is_the_same_corpus_against_an_earlier_gate(report: dict[str, Any], baseline: dict[str, Any]) -> None:
     assert [(m["id"], m["family"]) for m in baseline["mutants"]] == [(m["id"], m["family"]) for m in report["mutants"]], _RERUN
     assert baseline["fuzzer_sha256"] == report["fuzzer_sha256"], _RERUN
@@ -429,6 +450,10 @@ def test_the_gate_is_the_one_the_second_lists_were_written_against_or_an_entry_s
 _CONTROLS_THE_EARLIER_GATE_REFUSES = (
     "control:docs/PRIVACY-ABSENCE.json:added.absence_behind_after_merge_refused_where_required",
     "control:docs/PRIVACY-CLOSE-ATTACKS.json:added.helpers_are_the_bases_bytes",
+    # The synthetic red-run rehearsal record and its admitted keys are wave-16 additions (D235,
+    # admitted under rule 24 in D242); the rules-1-22 gate has neither the record nor a per-record
+    # list that would admit the control.
+    "control:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:added.a contradictory same attempt is detected",
 )
 
 
@@ -448,11 +473,11 @@ def test_the_first_read_list_is_counted_under_the_gate_it_was_held_out_against()
     # Rule 23 changed no prose rule: both prose lists come out the same under either gate.
     for family in ("prose-heldout", "prose-heldout-2", "prose"):
         assert [m for m in before["mutants"] if m["family"] == family] == [m for m in now["mutants"] if m["family"] == family], family
-    # The controls come out the same too, but for one. It adds to a dated record a boolean under a key that
-    # record's own list allows, and the key arrived in the tenth wave, after the earlier gate was committed
-    # (the privacy record's schema /2); that gate's single list does not have it and refuses it (D185). D183's
-    # page was a second until D188: its control now turns over a boolean the record holds, which the earlier
-    # gate refuses in the committed record already, so the control adds no finding under it.
+    # The other controls are exactly the tuple above. Each adds or turns over a boolean its own
+    # record's current list allows, under a key or record added after the earlier gate was committed:
+    # the privacy-absence key in the tenth wave (D185), the privacy-close-attacks record whose control
+    # stopped adding a finding under D188, and the synthetic red-run rehearsal record admitted in D242. The earlier
+    # gate's single list has none of those keys and refuses each control.
     controls_before = [m for m in before["mutants"] if m["family"] == "control"]
     controls_now = [m for m in now["mutants"] if m["family"] == "control"]
     differ = [b["id"] for b, n in zip(controls_before, controls_now, strict=True) if b != n]
