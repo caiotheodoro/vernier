@@ -660,8 +660,10 @@ def render(report: dict[str, Any]) -> str:  # noqa: C901, PLR0912, PLR0915 - one
             "cleanup report's line check, not here.\n"
         )
         w(
-            "Held to the checkout: `make validate` judges the Makefile again in a clone that holds the branch and "
-            "fails if the table above is not what it finds, or if the commit named above is not in `HEAD`'s "
+            "Held to the checkout: `make validate` re-makes the judgement from the recorded tip in any clone that "
+            "holds the branch's commits — the judgement is of commit contents, not of which refs a clone happens "
+            "to hold — and fails if the table above is not what it finds, if a ref of the clone reaches the waived "
+            "blob at a tip the record does not judge, or if the commit named above is not in `HEAD`'s "
             "history (D156).\n"
         )
 
@@ -841,6 +843,62 @@ def github_clone_half_problems(root: Path, gh: dict[str, Any]) -> list[str]:
     return problems
 
 
+JUDGEMENT_KEYS = (
+    "targets_the_branch_defined",
+    "targets_not_defined_at_head",
+    "prerequisites_the_branch_added",
+    "prerequisites_not_at_head",
+    "rules_at_head",
+)
+
+
+def clone_section_problems(root: Path, clone: dict[str, Any]) -> list[str]:
+    """D156, held to commit contents rather than to this clone's ref enumeration. The judgement
+    of a hand-merged Makefile is a pure function of three file texts: the file at the merge base
+    of the recorded tip with `HEAD`, at the tip, and at `HEAD`. None of that depends on which
+    refs a clone happens to hold, so the check re-makes it from the tips the record names. A
+    clone that holds the objects but reaches the blob through other refs, or through none — a
+    partial clone, a mirror, a fresh clone whose fetch did not take the branch — still verifies
+    the record; the partial-verifier-clone shape (objects present, the branch ref absent) is not
+    a failure. Refs are how `make waiver-followup-clone` discovers the tips when the evidence is
+    taken, and they stay in the record as evidence of that discovery; they are not part of what
+    is re-verified. What enumeration still owes the record: a tip the refs of this clone reach a
+    waived blob with that the record does not judge — the branch moved, or a carrier the
+    observation did not see — is reported, and the evidence is to be taken again."""
+    problems: list[str] = []
+    head = hwc._git(root, "rev-parse", "HEAD").strip()
+    recorded: set[str] = set()
+    for j in clone["makefiles"]:
+        tip, path = j["tip"], j["path"]
+        recorded.add(tip)
+        if not hwc._exists(root, tip):
+            problems.append(
+                f"clone: the tip `{tip[:12]}` whose `{path}` was judged is not an object of this clone, so the "
+                "judgement cannot be re-made here; use a clone that holds the branch's commits"
+            )
+            continue
+        found = hwc.integration(root, tip)
+        texts = [hwc._show(root, rev, path) or "" for rev in (found["merge_base_with_head"], tip, head)]
+        fresh = makefile_judgement(*texts)
+        problems.extend(
+            f"clone: `{path}` at `{tip[:12]}`: {key} is recorded as {json.dumps(j.get(key))} and this clone computes "
+            f"{json.dumps(fresh[key])}; run `make waiver-followup-clone`"
+            for key in JUDGEMENT_KEYS
+            if fresh[key] != j.get(key)
+        )
+    for sha in sorted(secret_scan.HISTORY_WAIVERS):
+        if not hwc._exists(root, sha):
+            continue
+        for ref in hwc.reachability(root, sha)["refs_reaching_blob"]:
+            for tip in ref["tips"]:
+                if tip not in recorded:
+                    problems.append(
+                        f"clone: `{ref['ref']}` reaches the waived blob at `{tip[:12]}`, a tip the record does not "
+                        "judge; run `make waiver-followup-clone`"
+                    )
+    return problems
+
+
 _RETAKE = {"clone": "waiver-followup-clone", "github": "waiver-followup-github", "removal_rehearsal": "waiver-followup-rehearse"}
 
 
@@ -886,9 +944,7 @@ def check(root: Path) -> int:
         problems.extend(rule_problems_in_checkout(reh, removal_made=not waivers))
     holds_branch = bool(waivers) and all(hwc._exists(root, sha) for sha in waivers)
     if holds_branch and clone:
-        fresh = clone_section(root)
-        if fresh["makefiles"] != clone["makefiles"]:
-            problems.append("clone: the committed judgement is not what this clone shows")
+        problems.extend(clone_section_problems(root, clone))
     if holds_branch and gh:
         problems.extend(github_clone_half_problems(root, gh))
     if holds_branch:

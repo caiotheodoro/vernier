@@ -19,7 +19,7 @@ Every rule the branch added to a hand-merged Makefile is at `HEAD`: yes.
 
 Limit: rules only. Help text after `##` and comments are not compared, and a recipe is compared by the cleanup report's line check, not here.
 
-Held to the checkout: `make validate` judges the Makefile again in a clone that holds the branch and fails if the table above is not what it finds, or if the commit named above is not in `HEAD`'s history (D156).
+Held to the checkout: `make validate` re-makes the judgement from the recorded tip in any clone that holds the branch's commits — the judgement is of commit contents, not of which refs a clone happens to hold — and fails if the table above is not what it finds, if a ref of the clone reaches the waived blob at a tip the record does not judge, or if the commit named above is not in `HEAD`'s history (D156).
 
 ## 2. GitHub, beyond the ref listing
 
