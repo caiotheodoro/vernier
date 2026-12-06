@@ -135,10 +135,10 @@
   },
   "registered_boundary": {
     "adoption_figures": {
-      "mutants_in_generated_sentence": 1839,
+      "mutants_in_generated_sentence": 1888,
       "provenance": {
         "current": true,
-        "current_mutants": 1839,
+        "current_mutants": 1888,
         "error": null,
         "historical_mutants": 1773,
         "input_digest_relations": {
@@ -154,7 +154,7 @@
         "json_present": true,
         "markdown_current": true,
         "markdown_present": true,
-        "mutant_count_delta": 66,
+        "mutant_count_delta": 115,
         "relation": "differs",
         "schema": "vernier.boundary_adoption_provenance/1",
         "semantics": "D246: the historical decision paragraph is immutable; a differs relation is disclosed provenance, not by itself an incomplete retake."
@@ -164,12 +164,12 @@
       "gate_differs_from_main": true,
       "ids_missing_from_comparison": 0,
       "ids_only_in_comparison": 0,
-      "mutant_rows": 1715,
+      "mutant_rows": 1764,
       "same_corpus_in_order": true
     },
     "main_report": {
-      "mutant_rows": 1715,
-      "non_control_mutants": 1646,
+      "mutant_rows": 1764,
+      "non_control_mutants": 1694,
       "survivor_rows": 132
     },
     "retake_incomplete": false,
@@ -177,7 +177,7 @@
       "gate_differs_from_main": true,
       "ids_missing_from_comparison": 0,
       "ids_only_in_comparison": 0,
-      "mutant_rows": 1715,
+      "mutant_rows": 1764,
       "same_corpus_in_order": true
     }
   },
