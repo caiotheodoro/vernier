@@ -41,6 +41,9 @@ def single_member_payload(data: bytes, member: str = VALIDATION_LOG_MEMBER) -> t
 class _MemberLayout:
     flag_bits: int
     compress_type: int
+    crc: int
+    compressed_size: int
+    file_size: int
     filename: bytes
     extra_length: int
     compressed_start: int
@@ -61,9 +64,9 @@ def _member_layout(data: bytes, info: zipfile.ZipInfo) -> _MemberLayout | None:
             compress_type,
             _mod_time,
             _mod_date,
-            _crc,
-            _compressed_size,
-            _file_size,
+            crc,
+            compressed_size,
+            file_size,
             filename_length,
             extra_length,
         ) = struct.unpack_from("<5H3I2H", data, offset + 4)
@@ -92,6 +95,9 @@ def _member_layout(data: bytes, info: zipfile.ZipInfo) -> _MemberLayout | None:
     return _MemberLayout(
         flag_bits=flag_bits,
         compress_type=compress_type,
+        crc=crc,
+        compressed_size=compressed_size,
+        file_size=file_size,
         filename=filename,
         extra_length=extra_length,
         compressed_start=compressed_start,
@@ -120,6 +126,52 @@ def _compressed_stream_findings(info: zipfile.ZipInfo, compressed: bytes) -> lis
     return findings
 
 
+def _central_directory_findings(data: bytes, info: zipfile.ZipInfo, member: str, start: int, eocd: int) -> list[str]:
+    """Whether the one central-directory record ends exactly at the EOCD record."""
+    if start < 0 or start + 46 > len(data) or data[start : start + 4] != b"PK\x01\x02":
+        return ["the central-directory member header is unreadable"]
+    try:
+        (
+            _version_made,
+            _version_needed,
+            _flag_bits,
+            _compress_type,
+            _mod_time,
+            _mod_date,
+            _crc,
+            _compressed_size,
+            _file_size,
+            filename_length,
+            extra_length,
+            comment_length,
+            disk_start,
+            _internal_attributes,
+            _external_attributes,
+            local_header_offset,
+        ) = struct.unpack_from("<6H3I5H2I", data, start + 4)
+    except struct.error:
+        return ["the central-directory member header is unreadable"]
+    findings = []
+    name_start = start + 46
+    name_end = name_start + filename_length
+    end = name_end + extra_length + comment_length
+    if end > len(data):
+        return ["the central-directory member header is unreadable"]
+    if data[name_start:name_end] != member.encode("utf-8"):
+        findings.append("the central-directory member name is not the archive member name")
+    if extra_length:
+        findings.append("the member carries a central-directory extra field")
+    if comment_length:
+        findings.append("the member carries a comment")
+    if disk_start:
+        findings.append("the member is recorded as starting on another disk")
+    if local_header_offset != info.header_offset:
+        findings.append("the central-directory and member local-header offsets disagree")
+    if eocd >= 0 and end != eocd:
+        findings.append("bytes or padding follow the central-directory member record")
+    return findings
+
+
 def simple_container_findings(data: bytes, member: str = VALIDATION_LOG_MEMBER) -> list[str]:
     """Why zip bytes are not the simple container release hygiene is willing to exempt.
 
@@ -131,6 +183,7 @@ def simple_container_findings(data: bytes, member: str = VALIDATION_LOG_MEMBER) 
     fresh dated decision, not something silently admitted here.
     """
     findings: list[str] = []
+    eocd = data.rfind(b"PK\x05\x06")
     try:
         with zipfile.ZipFile(io.BytesIO(data)) as archive:
             infos = [info for info in archive.infolist() if not info.is_dir()]
@@ -148,6 +201,13 @@ def simple_container_findings(data: bytes, member: str = VALIDATION_LOG_MEMBER) 
                 else:
                     if layout.flag_bits != info.flag_bits or layout.compress_type != info.compress_type:
                         findings.append("the local and central member metadata disagree")
+                    local_sizes = (layout.crc, layout.compressed_size, layout.file_size)
+                    central_sizes = (info.CRC, info.compress_size, info.file_size)
+                    if layout.flag_bits & 0x8:
+                        if local_sizes != (0, 0, 0):
+                            findings.append("the data-descriptor member carries nonzero local CRC or sizes")
+                    elif local_sizes != central_sizes:
+                        findings.append("the local and central member CRC or sizes disagree")
                     if layout.filename != member.encode("utf-8"):
                         findings.append("the local member name is not the central member name")
                     if layout.extra_length:
@@ -158,13 +218,13 @@ def simple_container_findings(data: bytes, member: str = VALIDATION_LOG_MEMBER) 
                         findings.append("bytes or padding separate the member from the central directory")
                     compressed = data[layout.compressed_start : layout.compressed_end]
                     findings.extend(_compressed_stream_findings(info, compressed))
+                findings.extend(_central_directory_findings(data, info, member, archive.start_dir, eocd))
             if archive.comment:
                 findings.append("the archive carries a comment")
     except (OSError, RuntimeError, zipfile.BadZipFile):
         return findings
     if not data.startswith(b"PK\x03\x04"):
         findings.append("bytes precede the first local member header")
-    eocd = data.rfind(b"PK\x05\x06")
     if eocd < 0 or eocd + 22 + _comment_length(data, eocd) != len(data):
         findings.append("bytes follow the end of the central directory")
     return findings

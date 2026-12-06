@@ -535,7 +535,18 @@ def test_release_hygiene_exempts_a_simple_rule15_validation_log_zip(repo: Path) 
     assert hygiene._is_exempted_validation_log_zip(rel, data, hygiene._hosted_validation_log_entries(repo))
 
 
-@pytest.mark.parametrize("case", ["unregistered", "extra-member", "embedded-image", "trailing-bytes", "archive-comment"])
+@pytest.mark.parametrize(
+    "case",
+    [
+        "unregistered",
+        "extra-member",
+        "embedded-image",
+        "trailing-bytes",
+        "archive-comment",
+        "central-padding",
+        "local-size-mismatch",
+    ],
+)
 def test_release_hygiene_does_not_exempt_a_zip_outside_the_narrow_rule15_shape(repo: Path, case: str) -> None:
     body = "ok\n"
     if case == "embedded-image":
@@ -548,6 +559,13 @@ def test_release_hygiene_does_not_exempt_a_zip_outside_the_narrow_rule15_shape(r
     )
     if case == "trailing-bytes":
         data += b"trailing"
+    if case == "central-padding":
+        eocd = data.rfind(b"PK\x05\x06")
+        data = data[:eocd] + b"x" + data[eocd:]
+    if case == "local-size-mismatch":
+        mutable = bytearray(data)
+        mutable[18:22] = (int.from_bytes(mutable[18:22], "little") + 1).to_bytes(4, "little")
+        data = bytes(mutable)
     entry = None if case == "unregistered" else _validation_zip_entry(data, payload)
     rel = _stage_validation_zip(repo, data, entry)
     findings, _, _ = hygiene.check_tracked(repo)
