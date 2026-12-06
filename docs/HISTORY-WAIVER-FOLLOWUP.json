@@ -102,13 +102,13 @@
   },
   "removal_rehearsal": {
     "generated_by": "scripts/history_waiver_followup.py rehearse-removal --validate",
-    "observed_at": "2026-12-05T16:03:47Z",
-    "head_commit": "9a4c826484b814af58719ea6defeb5f8e50367d6",
+    "observed_at": "2026-12-06T08:59:03Z",
+    "head_commit": "c498f335552b943fe97b364b6dc02b2142a90cbd",
     "worktree_clean": true,
-    "removal_inputs_sha256": "1aef12ca4d1aa63837d79b484832ffeb687f7a29507d994267cd86de76ec6c99",
+    "removal_inputs_sha256": "f372e2c1989180aebaa47ca7e5e496db81e06b3dd1299dc8cdc55f7a9ab0b9a1",
     "python": "3.11.18",
     "validate_requested": true,
-    "scratch_remote_refs": 169,
+    "scratch_remote_refs": 165,
     "refs_deleted_on_the_scratch_remote": [
       "hillclimb/w1/vernier-artifact-release"
     ],
@@ -125,7 +125,7 @@
             "23 passed, 1 skipped"
           ],
           "test_files_failed": [],
-          "log_sha256": "f9d6ed276a89abd4260909918fd2031892acaac2e38979fcdaca408722129dd8",
+          "log_sha256": "6eb84a8dead19d0a99505bea209594c04e8045e338f722edf8828d7633b2ecdf",
           "changed": []
         },
         "ok": true
@@ -147,7 +147,7 @@
       },
       {
         "step": "apply-removal after the deletion",
-        "expect": "exit 0; exactly the seven files it names change",
+        "expect": "exit 0; exactly the seven removal files plus the cascaded owner-dossier files change",
         "observed": {
           "exit": 0,
           "changed": [
@@ -155,6 +155,8 @@
             "docs/HANDOFF.md",
             "docs/HISTORY-WAIVER-CLEANUP.json",
             "docs/HISTORY-WAIVER-CLEANUP.md",
+            "docs/OWNER-DECISION-DOSSIER.json",
+            "docs/OWNER-DECISION-DOSSIER.md",
             "docs/PRIVACY-CI.md",
             "docs/patches/history-waiver-removal.patch",
             "scripts/secret_scan.py"
@@ -167,7 +169,7 @@
         "expect": "the text before is a prefix of the text after; one entry appended, numbered next",
         "observed": {
           "appended": [
-            "D232"
+            "D262"
           ]
         },
         "ok": true
@@ -202,6 +204,23 @@
         "expect": "exit 0: the report is the record of the removal",
         "observed": {
           "exit": 0
+        },
+        "ok": true
+      },
+      {
+        "step": "post-delete cascade",
+        "expect": "the removal retook every file the cascade model declares, and each cascaded artifact's own checker passes on the tree left",
+        "observed": {
+          "exit": 0,
+          "files": [
+            "docs/OWNER-DECISION-DOSSIER.json",
+            "docs/OWNER-DECISION-DOSSIER.md"
+          ],
+          "declared": [
+            "docs/OWNER-DECISION-DOSSIER.json",
+            "docs/OWNER-DECISION-DOSSIER.md"
+          ],
+          "said": "post-delete-cascade: every cascaded artifact is current"
         },
         "ok": true
       },
@@ -250,7 +269,7 @@
         "observed": {
           "exit": 2,
           "pytest": [
-            "4 failed, 3534 passed, 25 skipped"
+            "4 failed, 3776 passed, 25 skipped"
           ],
           "targets_failed": [
             "check-hf-publish",
@@ -270,7 +289,7 @@
             "tests/test_snapshot_freshness.py"
           ],
           "rule": "D211: the three required snapshot test files fail; a conditional one fails if and only if it failed before the removal",
-          "log_sha256": "529ce20999476610ea633c96882aeecb589c95c88890f98b7aa5fa298dc8856f"
+          "log_sha256": "684da2e15e7d2925c8c8cbc60381764d77ac220b71fd600123981596180de1f2"
         },
         "ok": true
       }
