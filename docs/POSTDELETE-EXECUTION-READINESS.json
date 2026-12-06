@@ -2,7 +2,7 @@
   "authority_inputs": [
     {
       "path": "Makefile",
-      "sha256": "dade106a98b0b5cc0cd86a5e0382daf97e05e137ae6674b4d6bdf31d0510fc5c"
+      "sha256": "ddd0adaa53d00c41e4ec68633280ad66670dee5ab6c6835a5051a606082c11c6"
     },
     {
       "path": "scripts/close_chain.py",
