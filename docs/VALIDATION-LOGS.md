@@ -58,6 +58,18 @@ The CI validate job now invokes the wrapper. As a result:
 - the same header and trailer are streamed into the visible GitHub step output;
 - the raw whole-job log remains unedited and still follows the hosted-log rule.
 
+## Observe the hosted validation-log artifact
+
+GitHub's artifact is the durable form of the canonical file, but the artifact service is not itself the archive. Once a run has finished, observe it read-only:
+
+```bash
+make evidence-archive-observe-validation-log RUN=<run id>   # needs GITHUB_TOKEN for the zip download
+```
+
+The command downloads the one artifact named `validation-log-<run head>` and stores the zip byte for byte under `docs/archive/objects/`. It never unzips onto disk and never edits the bytes into a more convenient log. The manifest records what the API said of the run, artifact, validate job and step; `make check-evidence-archive` then reopens the zip only in memory and holds it to rule 15 of `scripts/evidence_archive.py`: exactly one `validate.log`, a canonical v2 envelope, the same head as the run and artifact name, `worktree=clean`, command `make validate`, and a return code consistent with the validate step's conclusion. If a later archive run-observation disagrees on a stable run or artifact field, the gate fails.
+
+A failure run is still observable. The artifact of a red run is evidence of a red validation: its trailer keeps the nonzero return code, and neither the observer nor the archive rule rewrites it into success. If GitHub serves no artifact, serves more than one, serves bytes whose digest or size contradicts its own artifact record, or serves a zip whose log is malformed or inconsistent, the command writes nothing.
+
 ## Migration rule for old logs
 
 The archive already contains older validation logs in several weaker shapes. They remain byte-for-byte legacy evidence. The gate exempts exactly the digests enumerated in `LEGACY_UNPROVENANCED_VALIDATION_LOGS`; it does not describe those objects as canonical and it does not let the absence of one old header justify the next one.

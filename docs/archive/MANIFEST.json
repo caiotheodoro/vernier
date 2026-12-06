@@ -1657,6 +1657,159 @@
       "title": "validate.log, cited by the wave 8 independent verifier report"
     },
     {
+      "artifact": {
+        "created_at": "2026-12-05T21:55:59Z",
+        "digest": "sha256:78283fd8cc9ab62d731cccd73ad28c5031a484cce933ff817049ff09a54c63bf",
+        "expired": false,
+        "expires_at": "2027-03-05T21:14:02Z",
+        "id": 15956000400,
+        "name": "validation-log-724980b4f708adb4871bfb40861de0d93c1d53af",
+        "size_in_bytes": 12053
+      },
+      "bytes": 12053,
+      "kind": "hosted-validation-log-artifact",
+      "object": "docs/archive/objects/78283fd8cc9ab62d731cccd73ad28c5031a484cce933ff817049ff09a54c63bf.zip",
+      "run": {
+        "conclusion": "failure",
+        "head_branch": "hillclimb/w16-integrated-vernier",
+        "head_sha": "724980b4f708adb4871bfb40861de0d93c1d53af",
+        "id": 47569991540,
+        "status": "completed",
+        "validate_job": {
+          "conclusion": "failure",
+          "name": "validate",
+          "step": "make validate (self-attributing validation log)",
+          "step_conclusion": "failure"
+        }
+      },
+      "sha256": "78283fd8cc9ab62d731cccd73ad28c5031a484cce933ff817049ff09a54c63bf",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/artifacts/15956000400",
+        "retrieved_utc": "2026-12-06T02:13:47Z",
+        "zip_api": "https://api.github.com/repos/caiotheodoro/vernier/actions/artifacts/15956000400/zip"
+      },
+      "title": "validation log artifact of run 47569991540",
+      "validation_log": {
+        "bytes": 67311,
+        "lines": 1042,
+        "member": "validate.log",
+        "provenance": {
+          "command": "make validate",
+          "cwd": "/home/runner/work/vernier/vernier",
+          "end": "2026-12-05T21:55:57Z",
+          "head": "724980b4f708adb4871bfb40861de0d93c1d53af",
+          "python": "Python 3.11.18",
+          "python_executable": "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python",
+          "rc": "2",
+          "start": "2026-12-05T21:15:55Z",
+          "worktree": "clean"
+        },
+        "sha256": "7f7b0bc92e95dd253d2f30e8f4fb3d690091c8b5a966261140e2216988319b6b"
+      }
+    },
+    {
+      "artifact": {
+        "created_at": "2026-12-05T21:53:24Z",
+        "digest": "sha256:ec1998f5b97b1650830cb685d2c4f9b8e6e8fcd252a80ed336484557f55833ee",
+        "expired": false,
+        "expires_at": "2027-03-05T21:25:41Z",
+        "id": 15955231492,
+        "name": "validation-log-a88a8b6eeee6230c1fb38cc8cce66f4e9afda2b9",
+        "size_in_bytes": 94663
+      },
+      "bytes": 94663,
+      "kind": "hosted-validation-log-artifact",
+      "object": "docs/archive/objects/ec1998f5b97b1650830cb685d2c4f9b8e6e8fcd252a80ed336484557f55833ee.zip",
+      "run": {
+        "conclusion": "failure",
+        "head_branch": "hillclimb/w16-integrated-vernier",
+        "head_sha": "a88a8b6eeee6230c1fb38cc8cce66f4e9afda2b9",
+        "id": 47571117296,
+        "status": "completed",
+        "validate_job": {
+          "conclusion": "failure",
+          "name": "validate",
+          "step": "make validate (self-attributing validation log)",
+          "step_conclusion": "failure"
+        }
+      },
+      "sha256": "ec1998f5b97b1650830cb685d2c4f9b8e6e8fcd252a80ed336484557f55833ee",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/artifacts/15955231492",
+        "retrieved_utc": "2026-12-06T02:13:49Z",
+        "zip_api": "https://api.github.com/repos/caiotheodoro/vernier/actions/artifacts/15955231492/zip"
+      },
+      "title": "validation log artifact of run 47571117296",
+      "validation_log": {
+        "bytes": 971612,
+        "lines": 20265,
+        "member": "validate.log",
+        "provenance": {
+          "command": "make validate",
+          "cwd": "/home/runner/work/vernier/vernier",
+          "end": "2026-12-05T21:53:22Z",
+          "head": "a88a8b6eeee6230c1fb38cc8cce66f4e9afda2b9",
+          "python": "Python 3.11.18",
+          "python_executable": "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python",
+          "rc": "2",
+          "start": "2026-12-05T21:28:06Z",
+          "worktree": "clean"
+        },
+        "sha256": "d797edd30b929caf9a0787471a86dc7c1da5bfb45b73ca790df33091c513888b"
+      }
+    },
+    {
+      "artifact": {
+        "created_at": "2026-12-05T22:10:03Z",
+        "digest": "sha256:2f7c98b49566ccd26aa1c67e76d0d36c62dc3cf26d82bed6cc491d1fcfb41935",
+        "expired": false,
+        "expires_at": "2027-03-05T21:27:48Z",
+        "id": 15955598469,
+        "name": "validation-log-e2aeade1dd323d93c058d0de84d11a562cf87cc1",
+        "size_in_bytes": 94451
+      },
+      "bytes": 94451,
+      "kind": "hosted-validation-log-artifact",
+      "object": "docs/archive/objects/2f7c98b49566ccd26aa1c67e76d0d36c62dc3cf26d82bed6cc491d1fcfb41935.zip",
+      "run": {
+        "conclusion": "failure",
+        "head_branch": "hillclimb/w16-integrated-vernier",
+        "head_sha": "e2aeade1dd323d93c058d0de84d11a562cf87cc1",
+        "id": 47571313754,
+        "status": "completed",
+        "validate_job": {
+          "conclusion": "failure",
+          "name": "validate",
+          "step": "make validate (self-attributing validation log)",
+          "step_conclusion": "failure"
+        }
+      },
+      "sha256": "2f7c98b49566ccd26aa1c67e76d0d36c62dc3cf26d82bed6cc491d1fcfb41935",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/artifacts/15955598469",
+        "retrieved_utc": "2026-12-06T02:08:34Z",
+        "zip_api": "https://api.github.com/repos/caiotheodoro/vernier/actions/artifacts/15955598469/zip"
+      },
+      "title": "validation log artifact of run 47571313754",
+      "validation_log": {
+        "bytes": 970688,
+        "lines": 20234,
+        "member": "validate.log",
+        "provenance": {
+          "command": "make validate",
+          "cwd": "/home/runner/work/vernier/vernier",
+          "end": "2026-12-05T22:10:00Z",
+          "head": "e2aeade1dd323d93c058d0de84d11a562cf87cc1",
+          "python": "Python 3.11.18",
+          "python_executable": "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python",
+          "rc": "2",
+          "start": "2026-12-05T21:30:11Z",
+          "worktree": "clean"
+        },
+        "sha256": "e7d35f547cc6aa3364c7079db46465ac114c0f84ce242fe1916855ecca6668de"
+      }
+    },
+    {
       "archived": {
         "at_commit": "45ef6382da7def03af760911559ff8065cd5222b",
         "utc": "2026-12-03T03:41:46Z"
