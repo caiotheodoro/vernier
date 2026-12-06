@@ -46,6 +46,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import history_waiver_cleanup as hwc  # noqa: E402
 import history_waiver_followup as hwf  # noqa: E402
 import history_waiver_owner as hwo  # noqa: E402
+import owner_decision_dossier as odd  # noqa: E402
 import secret_scan  # noqa: E402
 
 _ROOT = Path(__file__).resolve().parent.parent
@@ -83,6 +84,11 @@ STEPS: tuple[Step, ...] = (
         RUNBOOK, "make waiver-runbook-rehearse", (str(hwo.REPORT_JSON), str(hwo.REPORT_MD)),
         after=("removal-patch", "cleanup-evidence", "followup-clone", "followup-github", POST_DELETE), slow=True, clean=True,
         what="the runbook's lines pasted as printed; its step 1 is the preflight, which needs every record above",
+    ),  # fmt: skip
+    Step(
+        "owner-decision-dossier", "make owner-decision-dossier", (odd.RECORD, odd.RENDERED),
+        after=(POST_DELETE, RUNBOOK), clean=True,
+        what="the dossier byte-hashes the rehearsal, cleanup, runbook and snapshot evidence; retaken again if the snapshots move it",
     ),  # fmt: skip
     Step("hf-plan", "make hf-plan", ("docs/HF-PUBLISH-PLAN.json", "docs/HF-PUBLISH-PLAN.md"), after=("space-stats",), network=True, clean=True, what="dated snapshot (D125); build the Space first"),
     Step("availability", "make availability", ("docs/AVAILABILITY.json", "docs/AVAILABILITY.md"), after=("space-stats", "hf-plan"), network=True, clean=True, what="dated snapshot (D125)"),
@@ -177,6 +183,10 @@ def detect(root: Path, *, deep: bool = False) -> tuple[Problems, set[str]]:  # n
     stamp = _py(root, "scripts/export_paper_tables.py", "--check-stamp")
     if stamp.returncode != 0:
         problems["paper-stamp"].append(_reason(stamp, "`make check-paper-stamp`"))
+
+    dossier = _py(root, "scripts/owner_decision_dossier.py", "--check")
+    if dossier.returncode != 0:
+        problems["owner-decision-dossier"].append(_reason(dossier, "`make check-owner-decision-dossier`"))
 
     if not waivers:
         return problems, unusable  # the waiver is removed: the four records are what was observed before

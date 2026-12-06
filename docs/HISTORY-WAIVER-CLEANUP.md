@@ -126,14 +126,14 @@ Order matters. If the waiver is removed while the branch exists, the `history` j
    git fetch origin --prune
    ```
 
-4. Remove the waiver. The command refuses unless no ref here or on the remote reaches the blob and the scan passes with no waiver. It empties `HISTORY_WAIVERS`, updates `docs/PRIVACY-CI.md` and `docs/HANDOFF.md`, appends a decision entry holding what it observed, and records the observation in this page's JSON. The second command writes nothing: it checks that the removal is whole and prints which steps are left.
+4. Remove the waiver. The command refuses unless no ref here or on the remote reaches the blob and the scan passes with no waiver. It empties `HISTORY_WAIVERS`, updates `docs/PRIVACY-CI.md` and `docs/HANDOFF.md`, appends a decision entry holding what it observed, records the observation in this page's JSON, and retakes the small generated-artifact cascade that observation invalidates (`scripts/post_delete_cascade.py`; today the owner-decision dossier). The second command writes nothing: it checks that the removal is whole and prints which steps are left.
 
    ```
    make waiver-removal
    make waiver-owner-postdelete
    ```
 
-5. Rebuild the Space's statistics and commit on a branch CI runs on. Step 4 added a decision entry and the Space's statistics count them. Do not expect `make validate` to pass yet: `docs/AVAILABILITY.json` and `docs/HF-PUBLISH-PLAN.json` hash `space/public/data/stats.json`, so `check-release-metadata` and `check-hf-publish` fail until step 6 (D125; `docs/HISTORY-WAIVER-FOLLOWUP.md` has the rehearsal that showed it).
+5. Rebuild the Space's statistics and commit on a branch CI runs on. Step 4 added a decision entry and the Space's statistics count them. Do not expect `make validate` to pass yet: `docs/AVAILABILITY.json` and `docs/HF-PUBLISH-PLAN.json` hash `space/public/data/stats.json`, so `check-release-metadata` and `check-hf-publish` fail until step 6 (D125; `docs/HISTORY-WAIVER-FOLLOWUP.md` has the rehearsal that showed it). The owner-decision dossier is not one of the allowed failures: step 4's cascade retake leaves it current before this commit.
 
    ```
    python3 scripts/secret_scan.py --history   # no WAIVED line, exit 0
@@ -154,7 +154,7 @@ Order matters. If the waiver is removed while the branch exists, the `history` j
    git push
    ```
 
-Without `make`: `git apply docs/patches/history-waiver-removal.patch` makes the same three file edits as step 4, checks nothing, and writes no decision entry or observation. Use it only after step 3, write the entry by hand, and delete the patch file in the same commit.
+Without `make`: `git apply docs/patches/history-waiver-removal.patch` makes the same three file edits as step 4, checks nothing, and writes no decision entry, observation or cascaded artifact. Use it only after step 3, write the entry by hand, run `python3 scripts/post_delete_cascade.py --write`, and delete the patch file in the same commit.
 
 ### Putting the branch back
 

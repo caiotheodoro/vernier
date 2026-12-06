@@ -188,12 +188,6 @@
    "sha256": "c3ebd8c373f07d2033ca90bc6e06d1755e87c01ae3257d26fe802e2a4976e27a"
   },
   {
-   "bytes": 1778,
-   "file": "docs/PRIVACY-ABSENCE.json",
-   "role": "the dated privacy absence record of this clone",
-   "sha256": "47de17370ff608e5be91346924e2dd7f7fa52475e89dc3aef2d5a985caa1e36d"
-  },
-  {
    "bytes": 12439,
    "file": "docs/PRIVACY-COMPARISON-PATH.json",
    "role": "the synthetic private-comparison transport rehearsal",
@@ -242,10 +236,10 @@
    "sha256": "3bc134c47810799754d477817adf6513df835774372bae213c2cbcc8e0fa79f3"
   },
   {
-   "bytes": 11463,
+   "bytes": 11805,
    "file": "docs/HISTORY-WAIVER-CLEANUP.md",
    "role": "the waiver branch deletion runbook",
-   "sha256": "c1fd4586cfd839bb6aba2b530349df3478b4e4d31b9d6db7f5a31434476871b4"
+   "sha256": "9b9d82c750b61c2632372c0882ce2fd0017ccec2865faba8e762480e10766efe"
   },
   {
    "bytes": 6683,
@@ -286,10 +280,26 @@
  ],
  "generated_by": "python3 scripts/owner_decision_dossier.py --write",
  "limits": [
-  "a hash binds this dossier to the bytes it read; it does not refresh a dated network observation",
+  "a hash binds this dossier to the bytes of each fixed evidence file; it does not refresh a dated network observation",
+  "the privacy absence record is a positional input read through its printed semantic projection, not byte-pinned, so a close-order retake with unchanged meaning does not create a fixed point",
   "the dossier does not decide precedence where the evidence sets do not state one",
   "no private content, paper page, credential, Hub API or remote branch operation is read or performed here",
   "the presence of a reversal path is not permission to rewrite history; every reversal that commits is a new commit"
+ ],
+ "positional_inputs": [
+  {
+   "file": "docs/PRIVACY-ABSENCE.json",
+   "projection": {
+    "canary_findings": 0,
+    "comparison_ran": "no",
+    "gate_findings": 0,
+    "private_present_in_this_clone": "no",
+    "receipt_in_tree": "no"
+   },
+   "projection_sha256": "a46fdbe0b33bce1f9efe0f089d47e605b624c806f71d8b868d42d4602b36f175",
+   "role": "the close-order privacy absence position, read by meaning rather than pinned by bytes",
+   "why_not_byte_hashed": "the close retakes the absence record after the dossier's other inputs; pinning its bytes would make the dossier and the absence record stale in a circle even when this meaning did not change"
+  }
  ],
  "protected_paths_not_read_or_written": [
   "docs/PRE-REGISTRATION.md",
@@ -628,11 +638,13 @@
     "what_the_rehearsal_is_not": "The rehearsal uses synthetic text and scratch clones only; it is not evidence that the real docs/private/ has ever been compared."
    },
    "evidence_files": [
-    "docs/PRIVACY-ABSENCE.json",
     "docs/PRIVACY-COMPARISON-PATH.json",
     "docs/PRIVACY-COMPARISON-PATH.md"
    ],
    "owner_evidence": "docs/PRIVACY-COMPARISON-PATH.json",
+   "positional_inputs": [
+    "docs/PRIVACY-ABSENCE.json"
+   ],
    "publication_boundary": [
     "A receipt is evidence of operator attestation, not proof transferable to a keyless clone.",
     "The shared machine's correct output is CURRENT only together with the note that the keyed commitment was not verified.",

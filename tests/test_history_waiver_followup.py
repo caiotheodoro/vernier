@@ -23,6 +23,7 @@ sys.path.insert(0, str(_REPO / "scripts"))
 
 import history_waiver_cleanup as hwc  # noqa: E402
 import history_waiver_followup as hwf  # noqa: E402
+import owner_decision_dossier as odd  # noqa: E402
 import secret_scan  # noqa: E402
 
 from tests.test_history_waiver_cleanup import _blob_id, _commit, _git, _waiver, _with_docs, repo  # noqa: E402, F401
@@ -142,6 +143,22 @@ def test_a_file_github_holds_under_another_blob_id_breaks_the_agreement(with_rem
 # --- the post-delete path, end to end on a scratch remote -------------------------------------------
 
 
+def _copy_owner_cascade_fixture(root: Path) -> None:
+    """The real scripts and small evidence files the post-delete cascade needs in the scratch tree."""
+    for rel in (*odd.EVIDENCE_PATHS, odd.PRIVACY_ABSENCE):
+        source = _REPO / rel
+        if source.is_file():
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(source, root / rel)
+    rollback = _REPO / "docs" / "observations" / "hf-rollback"
+    for source in rollback.glob("*.json"):
+        rel = source.relative_to(_REPO)
+        (root / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(source, root / rel)
+    for name in ("owner_decision_dossier.py", "post_delete_cascade.py", "validation_log.py"):
+        shutil.copy(_REPO / "scripts" / name, root / "scripts" / name)
+
+
 def _removal_ready(root: Path) -> None:
     """Make the scratch repository one `apply-removal` can run in: the cleanup script, a waiver
     table naming this repository's blob, the docs and report the removal edits, a stats target."""
@@ -167,7 +184,13 @@ def _removal_ready(root: Path) -> None:
         "import sys\nprint('  docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space) as it was; changed')\nsys.exit(1)\n"
     )
     waivers = {_blob_id(root): fixture}
-    evidence: dict[str, Any] = {"schema": 1, "generated_by": "test", "head_commit": "0" * 40, "remote_observation": None, "post_delete": None}
+    _copy_owner_cascade_fixture(root)
+    remote_observation = {
+        "observed_at": "fixture", "repository": "fixture", "refs_listed": 1, "refs_by_kind": {"heads": 1, "tags": 0}, "listing_sha256": "0" * 64,
+        "refs_reaching_a_waived_blob": [{"ref": "refs/heads/side", "tip": _git(root, "rev-parse", "side").strip()}],
+        "refs_whose_tip_this_clone_lacks": [], "tracking_refs_not_matching_remote": [],
+    }
+    evidence: dict[str, Any] = {"schema": 1, "generated_by": "test", "head_commit": "0" * 40, "remote_observation": remote_observation, "post_delete": None}
     evidence["clone"] = hwc.clone_evidence(root, waivers, with_rehearsal=False)
     (root / hwc.REPORT_JSON).write_text(json.dumps(evidence))
     (root / hwc.REPORT_MD).write_text(hwc.render(evidence))
@@ -186,7 +209,7 @@ def test_the_post_delete_path_runs_end_to_end_on_a_scratch_remote_and_leaves_the
     refs_before, status_before = _git(repo, "for-each-ref"), _git(repo, "status", "--porcelain")
     record = hwf.rehearse_removal(repo, validate=False)
     assert [s for s in record["steps"] if not s["ok"]] == []
-    assert record["all_ok"] and len(record["steps"]) == 11 and record["validate_ran"] is False
+    assert record["all_ok"] and len(record["steps"]) == 12 and record["validate_ran"] is False
     assert record["refs_deleted_on_the_scratch_remote"] == ["side"] and record["worktree_clean"]
     assert _git(repo, "for-each-ref") == refs_before and _git(repo, "status", "--porcelain") == status_before
     assert not hwc.waiver_table_is_empty((repo / hwc.SCAN_PATH).read_text())
