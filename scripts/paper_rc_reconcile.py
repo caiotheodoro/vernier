@@ -123,13 +123,30 @@ def sentences(text: str) -> list[str]:
     return out
 
 
+def _person_read_match(sentence: str) -> re.Match[str] | None:
+    """The first person-read wording that is prose, not a fragment of a hyphenated artifact name.
+
+    `docs/PAPER-PERSON-READ-OWNER-PACKET.json` is a file name, not a claim that a person read the
+    paper. It still contains the literal hyphenated fragment the broad wording scan looks for. A
+    fragment embedded between two more hyphens is therefore not a prose match; a person-read claim
+    in ordinary words still is.
+    """
+    for match in _PERSON_READ.finditer(sentence):
+        before = sentence[match.start() - 1] if match.start() else ""
+        after = sentence[match.end()] if match.end() < len(sentence) else ""
+        if before == "-" and after == "-":
+            continue
+        return match
+    return None
+
+
 def is_conflation(sentence: str) -> bool:
     """One sentence speaks of a read that is not a program's, or of a read with no reader named,
     and nothing before those words denies it or makes it a condition. A heuristic over words:
     `tests/test_paper_read_accounts.py` lists the sentences it is known not to see."""
     if _NONE_UNREAD.search(sentence):
         return True
-    m = _PERSON_READ.search(sentence)
+    m = _person_read_match(sentence)
     cut = m.start() if m else 0
     if m is None:
         m = _UNNAMED_READ.search(sentence)

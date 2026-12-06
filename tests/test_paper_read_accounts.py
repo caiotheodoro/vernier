@@ -393,6 +393,13 @@ def test_the_sentences_the_scan_is_declared_not_to_see_are_still_not_seen(senten
     assert rec.conflations(sentence) == []
 
 
+def test_a_hyphenated_artifact_name_is_not_a_person_read_claim() -> None:
+    artifact = "`docs/PAPER-PERSON-READ-OWNER-PACKET.json` is the packet's file name."
+    claim = "The packet was person-read before publication."
+    assert rec.conflations(artifact) == []
+    assert rec.conflations(claim) == [claim]
+
+
 def test_the_scan_reads_the_close_page_and_the_help_lines_of_both_new_targets() -> None:
     texts = rec.scanned_texts(_REPO)
     assert rec.CLOSE_PAGE in texts

@@ -994,6 +994,65 @@
       "title": "run 47548913490"
     },
     {
+      "backs": [
+        "docs/archive/objects/79dd99369dd27a1d7c4459a2b98a83bf458146130b7bf03caa15a8524e2a9fb5.md",
+        "docs/archive/objects/bb9522310932308be803a4657a5bec3e7fcaef5304bcfdf40bd1acfbb989221e.md"
+      ],
+      "bytes": 7312,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/f0682704cec81c659f993fb460b81632e306a49efad1345bcb6814d3b6b3af69.json",
+      "sha256": "f0682704cec81c659f993fb460b81632e306a49efad1345bcb6814d3b6b3af69",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/47559219413",
+        "retrieved_utc": "2026-12-06T03:10:17Z"
+      },
+      "title": "run 47559219413"
+    },
+    {
+      "backs": [
+        "docs/archive/objects/79dd99369dd27a1d7c4459a2b98a83bf458146130b7bf03caa15a8524e2a9fb5.md",
+        "docs/archive/objects/bb9522310932308be803a4657a5bec3e7fcaef5304bcfdf40bd1acfbb989221e.md"
+      ],
+      "bytes": 13303,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/0ab39af43566a0ef2326e57c3fd568943c59a7d90ef90f456f7b3c88cccd04c4.json",
+      "sha256": "0ab39af43566a0ef2326e57c3fd568943c59a7d90ef90f456f7b3c88cccd04c4",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/47569991540",
+        "retrieved_utc": "2026-12-06T03:10:19Z"
+      },
+      "title": "run 47569991540"
+    },
+    {
+      "backs": [
+        "docs/archive/objects/79dd99369dd27a1d7c4459a2b98a83bf458146130b7bf03caa15a8524e2a9fb5.md",
+        "docs/archive/objects/bb9522310932308be803a4657a5bec3e7fcaef5304bcfdf40bd1acfbb989221e.md"
+      ],
+      "bytes": 14069,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/ab3a7d4e5229fd045e413f638d17a9f16d19733bdf88e4cdfe903cbdaab3d536.json",
+      "sha256": "ab3a7d4e5229fd045e413f638d17a9f16d19733bdf88e4cdfe903cbdaab3d536",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/47571117296",
+        "retrieved_utc": "2026-12-06T03:10:21Z"
+      },
+      "title": "run 47571117296"
+    },
+    {
+      "backs": [
+        "docs/archive/objects/79dd99369dd27a1d7c4459a2b98a83bf458146130b7bf03caa15a8524e2a9fb5.md"
+      ],
+      "bytes": 13634,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/2dcdbfdc9840252a6853fb8ffbec9f56dfa937c873c6d2f7d01663aa31ccbfe6.json",
+      "sha256": "2dcdbfdc9840252a6853fb8ffbec9f56dfa937c873c6d2f7d01663aa31ccbfe6",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/47571313754",
+        "retrieved_utc": "2026-12-06T03:10:25Z"
+      },
+      "title": "run 47571313754"
+    },
+    {
       "archived": {
         "at_commit": "9e6a9d996a846c39012c9dc96f26b4d8a9b82a5e",
         "utc": "2026-12-04T02:00:55Z"
@@ -2060,6 +2119,48 @@
       },
       "title": "wave 15 integration report",
       "wave": 15
+    },
+    {
+      "archived": {
+        "at_commit": "53b1b81f24a1f7609b83b1251011ad2ca651397c",
+        "utc": "2026-12-06T03:10:15Z"
+      },
+      "bytes": 19397,
+      "describes": {
+        "branch": "hillclimb/w16-integrated-vernier",
+        "commit": "e2aeade1dd323d93c058d0de84d11a562cf87cc1"
+      },
+      "kind": "report",
+      "object": "docs/archive/objects/79dd99369dd27a1d7c4459a2b98a83bf458146130b7bf03caa15a8524e2a9fb5.md",
+      "role": "independent-verifier-report",
+      "sha256": "79dd99369dd27a1d7c4459a2b98a83bf458146130b7bf03caa15a8524e2a9fb5",
+      "source": {
+        "file_name": "vernier-verifier.md",
+        "written": "outside the repository, about the commit named; not generated from the tree and held to nothing in it"
+      },
+      "title": "wave 16 independent verifier report",
+      "wave": 16
+    },
+    {
+      "archived": {
+        "at_commit": "53b1b81f24a1f7609b83b1251011ad2ca651397c",
+        "utc": "2026-12-06T03:10:15Z"
+      },
+      "bytes": 7754,
+      "describes": {
+        "branch": "hillclimb/w16-integrated-vernier",
+        "commit": "e2aeade1dd323d93c058d0de84d11a562cf87cc1"
+      },
+      "kind": "report",
+      "object": "docs/archive/objects/bb9522310932308be803a4657a5bec3e7fcaef5304bcfdf40bd1acfbb989221e.md",
+      "role": "integration-report",
+      "sha256": "bb9522310932308be803a4657a5bec3e7fcaef5304bcfdf40bd1acfbb989221e",
+      "source": {
+        "file_name": "vernier-integrator.md",
+        "written": "outside the repository, about the commit named; not generated from the tree and held to nothing in it"
+      },
+      "title": "wave 16 integration report",
+      "wave": 16
     },
     {
       "archived": {
