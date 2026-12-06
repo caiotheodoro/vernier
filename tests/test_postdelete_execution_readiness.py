@@ -4,6 +4,7 @@ resource provenance and the guarantee that building the package runs no heavywei
 
 from __future__ import annotations
 
+import hashlib
 import json
 import shutil
 import subprocess
@@ -21,6 +22,7 @@ import close_chain as cc  # noqa: E402
 import history_waiver_followup as hwf  # noqa: E402
 import postdelete_execution_readiness as mod  # noqa: E402
 import postdelete_readiness_inputs as inputs  # noqa: E402
+import waiver_interruption_evidence as wie  # noqa: E402
 
 
 def test_committed_generated_files_are_current() -> None:
@@ -286,3 +288,103 @@ def test_preflight_runs_only_cheap_local_fact_commands(monkeypatch: pytest.Monke
     assert not any(any(word in part for part in cmd for word in forbidden) for cmd in calls)
     assert [row["answer"] for row in found["checks"]].count("FAILS") <= 1  # Python may not be 3.11 in a lightweight worker venv.
     assert found["runs_no_heavy_command"] is True
+
+
+def test_wave20_interruption_evidence_is_byte_exact_and_not_a_completion() -> None:
+    data = (_REPO / wie.LOG_PATH).read_bytes()
+    artifact = json.loads((_REPO / wie.OUT_PATH).read_text())
+    assert wie.check(_REPO) == []
+    assert artifact["evidence_file"]["sha256"] == hashlib.sha256(data).hexdigest()
+    assert artifact["evidence_file"]["bytes"] == len(data)
+    assert artifact["parse"]["command_lines"] == 1
+    assert artifact["parse"]["make_terminated_lines"] == 1
+    assert artifact["parse"]["completion_marker_lines"] == 0
+    assert artifact["parse"]["record_write_marker_lines"] == 0
+    assert artifact["parse"]["unrecognized_lines"] == 0
+    assert artifact["classification"] == "interrupted_before_completion"
+    assert artifact["reading"] == {
+        "completed_record_written": False,
+        "count_as_a_run_under_d149_or_d211": False,
+        "evidence_kind": "interruption",
+        "negative_completion": False,
+        "positive_completion": False,
+    }
+    assert b"Terminated" in data
+    assert b"DOES NOT HOLD" not in data
+
+
+def test_interruption_evidence_generation_invokes_no_rehearsal_or_subprocess(monkeypatch: pytest.MonkeyPatch) -> None:
+    def forbidden(*args: Any, **kwargs: Any) -> subprocess.CompletedProcess[str]:
+        raise AssertionError(f"interruption evidence construction invoked a subprocess: {args!r} {kwargs!r}")
+
+    monkeypatch.setattr(subprocess, "run", forbidden)
+    artifact = wie.build(_REPO)
+    assert artifact["classification"] == "interrupted_before_completion"
+    makefile = (_REPO / "Makefile").read_text()
+    section = makefile[makefile.index("waiver-interruption-evidence:"):makefile.index("# The integration execution package")]
+    assert "rehearse-removal" not in section
+    assert "--validate" not in section
+    assert "make waiver-followup-rehearse" not in section
+
+
+def test_the_package_binds_the_interruption_as_interruption_not_negative_completion() -> None:
+    record = mod.record(_REPO)
+    prior = record["prior_interrupted_attempt"]
+    artifact = json.loads((_REPO / wie.OUT_PATH).read_text())
+    assert prior["artifact"] == str(wie.OUT_PATH)
+    assert prior["artifact_sha256"] == hashlib.sha256((_REPO / wie.OUT_PATH).read_bytes()).hexdigest()
+    assert prior["classification"] == "interrupted_before_completion"
+    assert prior["evidence_kind"] == "interruption"
+    assert "Neither a positive nor a negative completion" in prior["completion_reading"]
+    assert "never count them as a completed DOES-NOT-HOLD run" in prior["preservation_rule"]
+    assert artifact["reading"]["negative_completion"] is False
+    assert any("never folded into the run ledger as a completed negative rehearsal" in item for item in record["rollback_controls"])
+    assert any("worker-only lane" in item for item in record["refusal_controls"])
+    cheap = record["execution_commands"]["cheap_gates_before_the_long_run"]
+    assert cheap[0] == 'make check-waiver-interruption-evidence > "$LOGDIR/gates/check-waiver-interruption-evidence.log" 2>&1'
+
+
+def test_close_order_retake_contract_has_exact_commit_boundaries() -> None:
+    record = mod.record(_REPO)
+    contract = record["close_order_retake_contract"]
+    units = contract["ordered_units"]
+    assert [unit["unit"] for unit in units] == [
+        "pre-rehearsal records",
+        "post-delete rehearsal",
+        "runbook rehearsal",
+        "waiver owner package",
+    ]
+    postdelete = units[1]
+    runbook = units[2]
+    owner_package = units[3]
+    assert postdelete["close_phase_position"] < runbook["close_phase_position"] < owner_package["close_phase_position"]
+    assert "before starting the runbook rehearsal" in postdelete["commit_boundary"]
+    assert "docs/HISTORY-WAIVER-FOLLOWUP.json" in postdelete["commit_boundary"]
+    assert "docs/HISTORY-WAIVER-OWNER-CHECK.json" in runbook["commit_boundary"]
+    assert "before regenerating the waiver owner package" in runbook["commit_boundary"]
+    assert "docs/WAIVER-OWNER-D149-D211.json" in owner_package["commit_boundary"]
+    assert "final integration content" in contract["scope_gate"]
+    assert "deliberately outside the pre-push heavyweight retake" in contract["owner_dossier_boundary"]
+
+
+def test_ordered_cascade_commits_runbook_before_owner_package_and_never_executes_here() -> None:
+    commands = mod.record(_REPO)["execution_commands"]["ordered_cascade_after_success"]
+    runbook = next(i for i, command in enumerate(commands) if command.startswith("make waiver-runbook-rehearse"))
+    runbook_commit = next(i for i, command in enumerate(commands) if "runbook-rehearsal: retaken" in command)
+    owner_package = next(i for i, command in enumerate(commands) if command.startswith("make waiver-owner-d149-d211"))
+    owner_commit = next(i for i, command in enumerate(commands) if "waiver-owner-package: retaken" in command)
+    assert runbook < runbook_commit < owner_package < owner_commit
+    assert not any(command.startswith("git push") for command in commands)
+    assert mod.record(_REPO)["close_order_retake_contract"]["scope_gate"].startswith("Execute the heavyweight units only in the integration checkout")
+
+
+def test_interruption_inputs_join_the_dependency_closed_surface() -> None:
+    surface = set(mod.authority_input_paths(_REPO))
+    assert inputs.W20_INTERRUPTED_RUN in surface
+    assert inputs.W20_INTERRUPTED_LOG in surface
+    assert Path("scripts/waiver_interruption_evidence.py") in surface
+    record = mod.record(_REPO)
+    paths = {row["path"] for row in record["authority_inputs"]}
+    assert str(inputs.W20_INTERRUPTED_RUN) in paths
+    assert str(inputs.W20_INTERRUPTED_LOG) in paths
+    assert "scripts/waiver_interruption_evidence.py" in paths

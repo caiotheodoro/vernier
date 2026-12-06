@@ -1,0 +1,39 @@
+{
+  "classification": "interrupted_before_completion",
+  "evidence_file": {
+    "bytes": 133,
+    "origin": "harvested byte-for-byte from /tmp/w20-waiver-followup-rehearse.log before that external file can be lost",
+    "path": "docs/observations/waiver-rehearsal/w20-interrupted-waiver-followup-rehearse.log",
+    "sha256": "7b6f764e18126e9050ed82b12a355bba23a4897e8c380b300a091903dbf6639b"
+  },
+  "generated_by": "python3 scripts/waiver_interruption_evidence.py --write",
+  "parse": {
+    "command_lines": 1,
+    "completion_marker_lines": 0,
+    "line_count": 2,
+    "make_terminated_lines": 1,
+    "makefile_line_in_terminated_message": 485,
+    "record_write_marker_lines": 0,
+    "unrecognized_lines": 0
+  },
+  "preservation_rule": "Keep these bytes as interruption evidence; never count them as a completed DOES-NOT-HOLD run, a passed rehearsal, or a rehearsal outcome under either owner rule",
+  "reading": {
+    "completed_record_written": false,
+    "count_as_a_run_under_d149_or_d211": false,
+    "evidence_kind": "interruption",
+    "negative_completion": false,
+    "positive_completion": false
+  },
+  "retake_consequence": "The stale committed rehearsal still has to be retaken in close order on final integration content; this interruption neither excuses nor negatively completes that retake",
+  "schema": "vernier.waiver_interrupted_rehearsal_evidence/1",
+  "what_the_bytes_do_not_show": [
+    "how far the scratch rehearsal or its validation progressed",
+    "whether the rehearsal would have held or not held",
+    "a finished positive or negative post-delete rehearsal"
+  ],
+  "what_the_bytes_show": [
+    "the exact make recipe line that started the post-delete rehearsal",
+    "make reporting `Terminated` for the waiver-followup-rehearse target",
+    "no completed harness verdict and no line saying that the followup record was written"
+  ]
+}

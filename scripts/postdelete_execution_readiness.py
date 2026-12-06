@@ -33,6 +33,7 @@ import history_waiver_followup as hwf  # noqa: E402
 import post_delete_cascade as pdc  # noqa: E402
 import postdelete_readiness_inputs as inputs  # noqa: E402
 import secret_scan  # noqa: E402
+import waiver_interruption_evidence as wie  # noqa: E402
 
 _ROOT = Path(__file__).resolve().parent.parent
 JSON_PATH = inputs.JSON_PATH
@@ -62,6 +63,7 @@ SETUP_COMMANDS = [
 ]
 
 CHEAP_GATE_COMMANDS = [
+    'make check-waiver-interruption-evidence > "$LOGDIR/gates/check-waiver-interruption-evidence.log" 2>&1',
     'make check-ci-runs-status > "$LOGDIR/gates/check-ci-runs-status.log" 2>&1',
     'make check-paper-rc-status > "$LOGDIR/gates/check-paper-rc-status.log" 2>&1',
     'make check-registered-boundaries > "$LOGDIR/gates/check-registered-boundaries.log" 2>&1',
@@ -131,12 +133,15 @@ REFUSAL_CONTROLS = [
     "never delete, force-push, reset, rebase or rewrite the real remote branch; the only branch deletion in the rehearsal is inside its scratch remote",
     "never edit frozen inputs, labels, membership manifests, registered records or scientific result artifacts to make a gate pass",
     "do not require check-hf-publish or check-release-metadata to pass before the rehearsal: the D211 expectation is exactly that those snapshot gates fail on the scratch post-removal tree",
+    "do not execute either heavyweight rehearsal in a worker-only lane merely because this package exists; the scope gate is the integration checkout at final integration content",
+    "do not count the preserved wave-20 terminated make output as a rehearsal outcome: it is interruption evidence only and neither excuses nor negatively completes the retake",
 ]
 
 ROLLBACK_CONTROLS = [
     "a zero wrapper exit plus a passing waiver-followup check is the only success branch; commit exactly the two followup files",
     "a nonzero wrapper exit is evidence, not a green result: preserve the rewritten JSON under docs/observations/waiver-rehearsal/ before restoring the two tracked followup files to HEAD",
     "an interruption before the record is rewritten has no record to preserve; keep the external logs, restore any partial tracked write, and return to content rather than guessing",
+    "the committed wave-20 interruption bytes are the canonical example of that rule: they are preserved byte-for-byte and are never folded into the run ledger as a completed negative rehearsal",
     "git restore is permitted only for the two uncommitted followup artifacts in the failure branch; never use reset, rebase or a pushed-history rewrite as rollback",
     "a failure observation committed under docs/observations/waiver-rehearsal/ is content and sends the close back to the content phase; it is never folded into the committed rehearsal record as a pass",
 ]
@@ -146,6 +151,7 @@ NON_CLAIMS = [
     "the narrowed probe is not a rehearsal and says nothing about gates or test files it did not run",
     "the resource figures are a scheduling budget derived from committed historical evidence, not a measurement of the future run",
     "a successful rehearsal does not close the integration, validate the pushed candidate, ledger red hosted runs, decide the waiver owner question or decide any scientific question",
+    "this package does not execute the heavyweight rehearsals itself and does not convert the interrupted wave-20 attempt into either negative or positive completion evidence",
 ]
 
 
@@ -190,6 +196,73 @@ def _phase_excerpt() -> list[dict[str, Any]]:
         {"position": positions[key], "phase": key, "command": next(p.command for p in cc.ORDER if p.key == key)}
         for key in wanted
     ]
+
+
+def _interruption_evidence(root: Path) -> dict[str, Any]:
+    """The preserved wave-20 terminated attempt, read through its own generated evidence object.
+
+    Every truth value stays in the observation artifact under `docs/observations/`; this
+    top-level readiness JSON carries the classification and rule as strings so the readiness
+    package does not gain a new dated-snapshot boolean surface.
+    """
+    observed = json.loads((root / inputs.W20_INTERRUPTED_RUN).read_text())
+    log_bytes = (root / inputs.W20_INTERRUPTED_LOG).read_bytes()
+    return {
+        "artifact": str(inputs.W20_INTERRUPTED_RUN),
+        "artifact_sha256": _sha256_file(root, inputs.W20_INTERRUPTED_RUN),
+        "log": str(inputs.W20_INTERRUPTED_LOG),
+        "log_sha256": sha256_bytes(log_bytes),
+        "log_bytes": len(log_bytes),
+        "classification": observed["classification"],
+        "evidence_kind": observed["reading"]["evidence_kind"],
+        "completion_reading": "Neither a positive nor a negative completion; no completed record write is evidenced",
+        "preservation_rule": observed["preservation_rule"],
+        "retake_consequence": observed["retake_consequence"],
+        "contrast": "The wave-19 record under docs/observations/waiver-rehearsal/w19-failed-HISTORY-WAIVER-FOLLOWUP.json is completed negative evidence; the wave-20 terminated make output is interruption evidence only",
+    }
+
+
+def _retake_contract() -> dict[str, Any]:
+    """The commit-boundary order this package exists to make executable.
+
+    The order is the one encoded in `close_chain.ORDER` and explained by
+    `history_waiver_owner.retake_order`: the post-delete rehearsal may run while the runbook
+    record is merely stale, but the runbook rehearsal's pasted preflight cannot be current
+    until the post-delete record has been retaken and committed.
+    """
+    positions = {row["phase"]: row["position"] for row in _phase_excerpt()}
+    return {
+        "scope_gate": "Execute the heavyweight units only in the integration checkout after the final integration content and pre-rehearsal records are committed; preparing or regenerating this package is not execution",
+        "lawful_order_proof": "The runbook rehearsal's step 1 is the preflight and needs the post-delete record of the current removal edit; the post-delete rehearsal's scratch validation needs only an existing runbook record with no failed step, so post-delete lawfully precedes runbook when both are stale",
+        "ordered_units": [
+            {
+                "unit": "pre-rehearsal records",
+                "command_block": "pre_rehearsal_record_retakes",
+                "commit_boundary": "commit exactly the declared paper-account, Space-statistics and removal-patch files if they moved, before any heavyweight rehearsal",
+                "close_phases": ["paper-read-accounts", "space-stats", "removal-patch"],
+            },
+            {
+                "unit": "post-delete rehearsal",
+                "command_block": "the_one_full_rehearsal",
+                "close_phase_position": positions["post-delete-rehearsal"],
+                "commit_boundary": "on success, commit exactly docs/HISTORY-WAIVER-FOLLOWUP.json and docs/HISTORY-WAIVER-FOLLOWUP.md before starting the runbook rehearsal; on failure or interruption follow the preservation branch and stop",
+            },
+            {
+                "unit": "runbook rehearsal",
+                "command_block": "ordered_cascade_after_success",
+                "close_phase_position": positions["runbook-rehearsal"],
+                "commit_boundary": "commit exactly docs/HISTORY-WAIVER-OWNER-CHECK.json and docs/HISTORY-WAIVER-OWNER-CHECK.md before regenerating the waiver owner package",
+            },
+            {
+                "unit": "waiver owner package",
+                "command_block": "ordered_cascade_after_success",
+                "close_phase_position": positions["waiver-owner-package"],
+                "commit_boundary": "commit exactly docs/WAIVER-OWNER-D149-D211.json and docs/WAIVER-OWNER-D149-D211.md, then hand control back to close_chain.py status",
+            },
+        ],
+        "owner_dossier_boundary": "The owner-decision dossier is deliberately outside the pre-push heavyweight retake: it hash-pins snapshot evidence retaken later, and the close order retakes it after those snapshots rather than hiding its interim staleness",
+        "stop_condition": "After the waiver owner package commit, stop and ask close_chain.py status; this package does not push, retake snapshots, ledger hosted runs or close the integration",
+    }
 
 
 def _cascades() -> dict[str, Any]:
@@ -330,9 +403,11 @@ def record(root: Path) -> dict[str, Any]:
     return {
         "schema": SCHEMA,
         "generated_by": "python3 scripts/postdelete_execution_readiness.py --write",
-        "purpose": "exact integration execution package for the real full post-delete validation rehearsal; the worker that wrote it did not run the rehearsal",
+        "purpose": "exact integration close-order retake package for the real full post-delete validation rehearsal and the runbook rehearsal that lawfully follows it; the worker that wrote it did not run either rehearsal",
         "authority_inputs": _authority_rows(root),
         "dependency_contract": _dependency_contract(root),
+        "prior_interrupted_attempt": _interruption_evidence(root),
+        "close_order_retake_contract": _retake_contract(),
         "close_order_excerpt": _phase_excerpt(),
         "execution_commands": {
             "setup_lock_logs_and_resources": SETUP_COMMANDS,
@@ -381,7 +456,7 @@ def render_md(record: dict[str, Any]) -> str:
         "",
         f"Generated by `python3 scripts/postdelete_execution_readiness.py --write` from `{JSON_PATH}`'s inputs; do not edit. `tests/test_postdelete_execution_readiness.py` holds this file and the JSON byte for byte.",
         "",
-        "**This is an execution package, not evidence of execution.** No real post-delete validation rehearsal was run to produce it. It exists because the wave-17 verifier's B4 evidence was intentionally absent: the real full rehearsal still has to be run on final integration content.",
+        "**This is an execution package, not evidence of execution.** No real post-delete validation rehearsal was run to produce it. It exists because the wave-17 verifier's B4 evidence was intentionally absent; the wave-20 verifier's B4 then found the same operational chain stale after the removal edit and the prior in-process rehearsal terminated rather than completed.",
         "",
         "## Dependency-closed regeneration",
         "",
@@ -394,6 +469,36 @@ def render_md(record: dict[str, Any]) -> str:
         f"- fixed point: {dep['fixed_point']}.",
         "",
         "The JSON's `authority_inputs` table is the byte-pin table produced by that dependency closure. A composition that edits any one of those files — including a transitive sibling import added after this package was first written — makes the committed package stale; regeneration is the fixed-point write above, never a hand edit of the hash table.",
+        "",
+        "## Prior interrupted attempt, preserved as interruption",
+        "",
+    ]
+    interrupted = record["prior_interrupted_attempt"]
+    lines += [
+        f"The wave-20 wrapper bytes are committed at `{interrupted['log']}` ({interrupted['log_bytes']} bytes, sha256 `{interrupted['log_sha256']}`) and classified by `{interrupted['artifact']}` as `{interrupted['classification']}` / `{interrupted['evidence_kind']}`. {interrupted['completion_reading']}.",
+        "",
+        interrupted["preservation_rule"] + ".",
+        "",
+        interrupted["contrast"] + ".",
+        "",
+        interrupted["retake_consequence"] + ".",
+        "",
+        "## Close-order retake contract",
+        "",
+        record["close_order_retake_contract"]["scope_gate"] + ".",
+        "",
+        record["close_order_retake_contract"]["lawful_order_proof"] + ".",
+        "",
+        "| unit | command block | commit boundary |",
+        "|---|---|---|",
+    ]
+    for unit in record["close_order_retake_contract"]["ordered_units"]:
+        lines.append(f"| `{unit['unit']}` | `{unit['command_block']}` | {unit['commit_boundary']} |")
+    lines += [
+        "",
+        record["close_order_retake_contract"]["owner_dossier_boundary"] + ".",
+        "",
+        record["close_order_retake_contract"]["stop_condition"] + ".",
         "",
         "## Close-order position",
         "",
@@ -567,6 +672,7 @@ def check(root: Path) -> list[str]:
     rec = record(root)
     surface = inputs.dependency_surface_problems(authority_input_paths(root))
     problems = ["dependency surface: " + problem for problem in surface]
+    problems.extend("wave-20 interruption evidence: " + problem for problem in wie.check(root))
     problems.extend(authority_pin_drift(root))
     for path, expected in ((JSON_PATH, render_json(rec)), (MD_PATH, render_md(rec))):
         if not (root / path).exists():
