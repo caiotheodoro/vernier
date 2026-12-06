@@ -1,0 +1,5 @@
+0 47684720018 in_progress None
+1 47684720018 in_progress None
+2 47684720018 in_progress None
+3 47684720018 completed failure
+{"id": 47684720018, "status": "completed", "conclusion": "failure", "url": "https://github.com/caiotheodoro/vernier/actions/runs/47684720018", "created_at": "2026-12-06T18:21:13Z", "updated_at": "2026-12-06T18:23:55Z"}

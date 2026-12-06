@@ -1,0 +1,290 @@
+{
+  "artifacts": [
+    {
+      "created_at": "2026-12-06T18:23:00Z",
+      "digest": "sha256:9d65510670946cf7735543199ba81d16e90dc19daf5dae8386a9355e1e4876b3",
+      "expired": false,
+      "expires_at": "2027-03-06T18:21:13Z",
+      "id": 16003020491,
+      "name": "ci-provenance-a73c58f006ea5d3af311f031cfaced4a40e91b9b",
+      "size_in_bytes": 4885
+    }
+  ],
+  "jobs": [
+    {
+      "completed_at": "2026-12-06T18:23:54Z",
+      "conclusion": "success",
+      "id": 146193558263,
+      "name": "history",
+      "started_at": "2026-12-06T18:21:16Z",
+      "status": "completed",
+      "steps": [
+        {
+          "conclusion": "success",
+          "name": "Set up job"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+        },
+        {
+          "conclusion": "success",
+          "name": "privacy gate (work tree and full history)"
+        },
+        {
+          "conclusion": "success",
+          "name": "secret scan (work tree and full history)"
+        },
+        {
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+        },
+        {
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+        },
+        {
+          "conclusion": "success",
+          "name": "Complete job"
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-12-06T18:22:17Z",
+      "conclusion": "success",
+      "id": 146193558214,
+      "name": "space",
+      "started_at": "2026-12-06T18:21:16Z",
+      "status": "completed",
+      "steps": [
+        {
+          "conclusion": "success",
+          "name": "Set up job"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run npm ci"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run npm run build"
+        },
+        {
+          "conclusion": "success",
+          "name": "release hygiene on the built Space"
+        },
+        {
+          "conclusion": "success",
+          "name": "the built Space is the bytes the publish plan names"
+        },
+        {
+          "conclusion": "success",
+          "name": "install what staging and loading the package need"
+        },
+        {
+          "conclusion": "success",
+          "name": "the publish package rebuilds offline as the plan's bytes"
+        },
+        {
+          "conclusion": "success",
+          "name": "the rebuilt package verifies"
+        },
+        {
+          "conclusion": "success",
+          "name": "the upload path, dry, issues the plan's commits and sends nothing"
+        },
+        {
+          "conclusion": "success",
+          "name": "every dataset config in the package loads as the committed record says"
+        },
+        {
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+        },
+        {
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020"
+        },
+        {
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+        },
+        {
+          "conclusion": "success",
+          "name": "Complete job"
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-12-06T18:23:02Z",
+      "conclusion": "failure",
+      "id": 146193557867,
+      "name": "validate",
+      "started_at": "2026-12-06T18:21:16Z",
+      "status": "completed",
+      "steps": [
+        {
+          "conclusion": "success",
+          "name": "Set up job"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run python -m pip install --upgrade pip"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run pip install -e \".[dev,data,stats,probes,judges,cloud]\" -c constraints.txt"
+        },
+        {
+          "conclusion": "failure",
+          "name": "freeze gate (manifest, and no frozen path or registered record changed since the base)"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "the workflow still covers what it must (triggers, required steps, hardening)"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "ppi surface stage record (an observation, never a verdict)"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "make validate (self-attributing validation log)"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "deterministic artifacts, and the DINOv2 re-extraction against the committed features"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "nothing the gates ran left the tree changed"
+        },
+        {
+          "conclusion": "success",
+          "name": "provenance record"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+        },
+        {
+          "conclusion": "failure",
+          "name": "validation log artifact"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+        },
+        {
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+        },
+        {
+          "conclusion": "success",
+          "name": "Complete job"
+        }
+      ]
+    }
+  ],
+  "log_excerpts": [
+    {
+      "job": "validate",
+      "job_id": 146193557867,
+      "log_bytes": 104833,
+      "log_lines": 849,
+      "log_sha256": "3df1b64aa4cb3289fbbc5e59d9d9ee5c19092dcce6f67f4ae04309daa2d7aeb6",
+      "matched": [
+        {
+          "line": 761,
+          "text": "2026-12-06T18:22:58.8224030Z check-registered-boundaries: docs/POSTDELETE-NEGATIVE-EVIDENCE.json: boolean `negative_record.validate_ran` is under a key not listed in DATED_BOOLEANS for this record (it is listed for docs/HISTORY-WAIVER-FOLLOWUP.json, and a key is admitted only in its own record). A dated record states what a command observed; if that is what this is, add the key under `docs/POSTDELETE-NEGATIVE-EVIDENCE.json` in scripts/check_registered_boundaries.py"
+        },
+        {
+          "line": 762,
+          "text": "2026-12-06T18:22:58.8230141Z check-registered-boundaries: docs/POSTDELETE-NEGATIVE-EVIDENCE.json: boolean `negative_record.all_ok` is under a key not listed in DATED_BOOLEANS for this record (it is listed for docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-FOLLOWUP.json, docs/HISTORY-WAIVER-OWNER-CHECK.json, and a key is admitted only in its own record). A dated record states what a command observed; if that is what this is, add the key under `docs/POSTDELETE-NEGATIVE-EVIDENCE.json` in scripts/check_registered_boundaries.py"
+        },
+        {
+          "line": 763,
+          "text": "2026-12-06T18:22:58.8234815Z check-registered-boundaries: docs/POSTDELETE-NEGATIVE-EVIDENCE.json: boolean `negative_record.wrapper_says_does_not_hold` is under a key not listed in DATED_BOOLEANS for this record. A dated record states what a command observed; if that is what this is, add the key under `docs/POSTDELETE-NEGATIVE-EVIDENCE.json` in scripts/check_registered_boundaries.py"
+        },
+        {
+          "line": 764,
+          "text": "2026-12-06T18:22:58.8238880Z check-registered-boundaries: docs/POSTDELETE-NEGATIVE-EVIDENCE.json: boolean `negative_record.worktree_clean_in_originating_checkout` is under a key not listed in DATED_BOOLEANS for this record. A dated record states what a command observed; if that is what this is, add the key under `docs/POSTDELETE-NEGATIVE-EVIDENCE.json` in scripts/check_registered_boundaries.py"
+        },
+        {
+          "line": 765,
+          "text": "2026-12-06T18:22:58.8242799Z check-registered-boundaries: docs/POSTDELETE-NEGATIVE-EVIDENCE.json: boolean `mechanics.all_steps_before_validate_ok` is under a key not listed in DATED_BOOLEANS for this record. A dated record states what a command observed; if that is what this is, add the key under `docs/POSTDELETE-NEGATIVE-EVIDENCE.json` in scripts/check_registered_boundaries.py"
+        },
+        {
+          "line": 766,
+          "text": "2026-12-06T18:22:58.8247529Z check-registered-boundaries: docs/POSTDELETE-NEGATIVE-EVIDENCE.json: boolean `validation_shape.conditional_hf_dry_run.failed_before_removal` is under a key not listed in DATED_BOOLEANS for this record. A dated record states what a command observed; if that is what this is, add the key under `docs/POSTDELETE-NEGATIVE-EVIDENCE.json` in scripts/check_registered_boundaries.py"
+        },
+        {
+          "line": 767,
+          "text": "2026-12-06T18:22:58.8251600Z check-registered-boundaries: docs/POSTDELETE-NEGATIVE-EVIDENCE.json: boolean `validation_shape.conditional_hf_dry_run.failed_after_removal` is under a key not listed in DATED_BOOLEANS for this record. A dated record states what a command observed; if that is what this is, add the key under `docs/POSTDELETE-NEGATIVE-EVIDENCE.json` in scripts/check_registered_boundaries.py"
+        },
+        {
+          "line": 768,
+          "text": "2026-12-06T18:22:58.8254490Z check-registered-boundaries: docs/REGISTERED-BOUNDARIES.json: differs from a fresh run; regenerate with --write and read the diff"
+        },
+        {
+          "line": 769,
+          "text": "2026-12-06T18:22:58.8256040Z check-registered-boundaries: docs/REGISTERED-BOUNDARIES.md: differs from a fresh run; regenerate with --write and read the diff"
+        },
+        {
+          "line": 770,
+          "text": "2026-12-06T18:22:58.8257190Z check-registered-boundaries: REFUSING, 9 finding(s)."
+        },
+        {
+          "line": 771,
+          "text": "2026-12-06T18:22:58.8355688Z ##[error]Process completed with exit code 1."
+        },
+        {
+          "line": 835,
+          "text": "2026-12-06T18:23:00.4518985Z ##[error]No files were found with the provided path: validation-log/validate.log. No artifacts will be uploaded."
+        }
+      ],
+      "pattern": "(^|\\s)(FAILED|ERROR) tests/|=+ .*\\d+ (failed|passed).* in [0-9.]+s|make(\\[\\d+\\])?: \\*\\*\\* |deterministic-artifacts: (DRIFT|REFUSING|.*differ)|check-registered-boundaries:|##\\[error\\]"
+    }
+  ],
+  "repository": "caiotheodoro/vernier",
+  "retrieved_utc": "2026-12-06T20:47:10Z",
+  "run": {
+    "conclusion": "failure",
+    "created_at": "2026-12-06T18:21:13Z",
+    "event": "push",
+    "head_branch": "hillclimb/w20-integrated-vernier",
+    "head_sha": "a73c58f006ea5d3af311f031cfaced4a40e91b9b",
+    "html_url": "https://github.com/caiotheodoro/vernier/actions/runs/47684720018",
+    "id": 47684720018,
+    "path": ".github/workflows/ci.yml",
+    "run_attempt": 1,
+    "run_number": 372,
+    "status": "completed",
+    "updated_at": "2026-12-06T18:23:55Z"
+  },
+  "schema": "vernier.evidence_archive.ci_run.v1"
+}

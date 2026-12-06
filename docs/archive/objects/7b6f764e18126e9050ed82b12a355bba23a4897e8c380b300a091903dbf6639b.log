@@ -1,0 +1,2 @@
+python3 scripts/history_waiver_followup.py rehearse-removal --validate
+make: *** [Makefile:485: waiver-followup-rehearse] Terminated
