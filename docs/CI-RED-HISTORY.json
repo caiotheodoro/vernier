@@ -1563,6 +1563,90 @@
       "taken_at_commit": "d33f0fccfd88c831d5392d050839c41a30341f9c",
       "unfinished": [],
       "workflow": ".github/workflows/ci.yml"
+    },
+    {
+      "attempt_times": [],
+      "concluded_otherwise": 264,
+      "concluded_success": 65,
+      "earlier_readings_asked_again": [
+        {
+          "listed_under_a_later_attempt": [],
+          "observed_at": "2026-12-03T07:30:09Z",
+          "of_them_listed_now": 207,
+          "runs_it_read_on_its_history": 207,
+          "state": "every run it read on its history is listed now",
+          "taken_at_commit": "e16a99585bafa23cfd2b4d0e7560f224201e295e"
+        },
+        {
+          "listed_under_a_later_attempt": [],
+          "observed_at": "2026-12-03T13:29:45Z",
+          "of_them_listed_now": 217,
+          "runs_it_read_on_its_history": 217,
+          "state": "every run it read on its history is listed now",
+          "taken_at_commit": "52d81ac7e3e8b4956aa5e893aaf51387f8163cd8"
+        },
+        {
+          "listed_under_a_later_attempt": [],
+          "observed_at": "2026-12-03T14:13:56Z",
+          "of_them_listed_now": 218,
+          "runs_it_read_on_its_history": 218,
+          "state": "every run it read on its history is listed now",
+          "taken_at_commit": "21d551adaa40eea5ae2b4c075b5163e9a96095d3"
+        }
+      ],
+      "green_on_a_later_attempt": [],
+      "listing": {
+        "http_status": 200,
+        "pages_read": 4,
+        "runs_read": 368,
+        "state": "read to the end",
+        "total_runs": 368
+      },
+      "newest_run_created_at": "2026-12-06T17:26:20Z",
+      "observed_at": "2026-12-06T17:26:32Z",
+      "red_runs_added": [
+        47658619664
+      ],
+      "red_runs_already_held": 263,
+      "repository": "caiotheodoro/vernier",
+      "runs_of_the_commit_itself": [
+        47676804292,
+        47658619664
+      ],
+      "runs_on_other_commits": 38,
+      "runs_on_this_history": 330,
+      "runs_since_previous_observation": {
+        "commits": 1,
+        "previous_observation": {
+          "observed_at": "2026-12-06T14:03:08Z",
+          "taken_at_commit": "d33f0fccfd88c831d5392d050839c41a30341f9c"
+        },
+        "runs": [
+          {
+            "attempt": 1,
+            "branch": "hillclimb/w20/vernier-hf-space-zendodo-snapshot-execution-readiness",
+            "head_sha": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+            "run_id": 47676804292,
+            "state": "in_progress"
+          },
+          {
+            "attempt": 1,
+            "branch": "hillclimb/w19-integrated-vernier",
+            "head_sha": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+            "run_id": 47658619664,
+            "state": "failure"
+          }
+        ]
+      },
+      "taken_at_commit": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+      "unfinished": [
+        {
+          "head_sha": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+          "run_id": 47676804292,
+          "status": "in_progress"
+        }
+      ],
+      "workflow": ".github/workflows/ci.yml"
     }
   ],
   "red_runs": [
@@ -5768,6 +5852,38 @@
       "recorded_from_observation_of": "2026-12-06T11:41:08Z",
       "run_id": 47617110555,
       "url": "https://github.com/caiotheodoro/vernier/actions/runs/47617110555"
+    },
+    {
+      "attempt": 1,
+      "branch": "hillclimb/w19-integrated-vernier",
+      "conclusion": "failure",
+      "created_at": "2026-12-06T14:04:06Z",
+      "event": "push",
+      "head_sha": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "failed_steps": [],
+          "name": "history"
+        },
+        {
+          "conclusion": "failure",
+          "failed_steps": [
+            "the built Space is the bytes the publish plan names"
+          ],
+          "name": "space"
+        },
+        {
+          "conclusion": "failure",
+          "failed_steps": [
+            "make validate (self-attributing validation log)"
+          ],
+          "name": "validate"
+        }
+      ],
+      "recorded_from_observation_of": "2026-12-06T17:26:32Z",
+      "run_id": 47658619664,
+      "url": "https://github.com/caiotheodoro/vernier/actions/runs/47658619664"
     },
     {
       "attempt": 1,

@@ -4,7 +4,7 @@
      `make check-ci-red-history` fails if this file is not the rendering of that one. -->
 
 **The history of this repository is not a linear chain of green commits, and a green run at the head of a branch does not make it one.**
-This page keeps 263 hosted run(s) of `.github/workflows/ci.yml`, on 172 branch(es), that finished with a conclusion other than
+This page keeps 264 hosted run(s) of `.github/workflows/ci.yml`, on 173 branch(es), that finished with a conclusion other than
 `success`, and 1 commit(s) that a decision entry says were made while a gate refused them. Each run
 ran on a commit that was pushed; a checkout of an intermediate commit, a bisect or a reading of the
 Actions tab can land on any of them. `docs/CI-RUNS.md` is the dated record of what GitHub ran; this
@@ -842,6 +842,14 @@ when this page is not the rendering of the ledger.
 | [47617343492](https://github.com/caiotheodoro/vernier/actions/runs/47617343492) | `100c1c9a7bf4` | `push` | 1 | `failure` | `space`: `failure` at release hygiene on the built Space<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T06:19:35Z | 2026-12-06T11:41:08Z |
 | [47617110555](https://github.com/caiotheodoro/vernier/actions/runs/47617110555) | `b202e2614e37` | `push` | 1 | `failure` | `space`: `failure` at release hygiene on the built Space<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T06:16:46Z | 2026-12-06T11:41:08Z |
 
+### `hillclimb/w19-integrated-vernier`
+
+1 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [47658619664](https://github.com/caiotheodoro/vernier/actions/runs/47658619664) | `7f300c3aa5ce` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T14:04:06Z | 2026-12-06T17:26:32Z |
+
 ### `hillclimb/w19/vernier-adversarial-audit-artifact-fixedpoint`
 
 1 run(s). Newest first.
@@ -1547,6 +1555,7 @@ under `success` are not listed anywhere on this page.
 | 2026-12-06T12:39:05Z | `aabe389e4964` | 342 of 342 | 315 | 65 | 250 | none | 1 | 249 |
 | 2026-12-06T13:01:41Z | `f33eb0d2192e` | 353 of 353 | 315 | 65 | 250 | none | 0 | 250 |
 | 2026-12-06T14:03:08Z | `d33f0fccfd88` | 355 of 355 | 328 | 65 | 263 | none | 13 | 250 |
+| 2026-12-06T17:26:32Z | `7f300c3aa5ce` | 368 of 368 | 330 | 65 | 264 | 47676804292 on `7f300c3aa5ce` (`in_progress`) | 1 | 263 |
 
 ### Earlier attempts the observation of 2026-12-04T02:00:33Z asked for
 
@@ -1576,6 +1585,10 @@ No finished run on this history was listed as `success` under a second or later 
 
 No finished run on this history was listed as `success` under a second or later attempt, outside the runs the ledger already held.
 
+### Earlier attempts the observation of 2026-12-06T17:26:32Z asked for
+
+No finished run on this history was listed as `success` under a second or later attempt, outside the runs the ledger already held.
+
 ### Observations that read the latest attempt alone, and what a later one found
 
 An observation is never rewritten. One that asks for earlier attempts also writes, for each observation
@@ -1591,16 +1604,19 @@ GitHub's listing, and whether it was red and run again can no longer be asked by
 | 2026-12-03T07:30:09Z | 2026-12-06T12:39:05Z | 207 | 207 | 0 | every run it read on its history is listed now |
 | 2026-12-03T07:30:09Z | 2026-12-06T13:01:41Z | 207 | 207 | 0 | every run it read on its history is listed now |
 | 2026-12-03T07:30:09Z | 2026-12-06T14:03:08Z | 207 | 207 | 0 | every run it read on its history is listed now |
+| 2026-12-03T07:30:09Z | 2026-12-06T17:26:32Z | 207 | 207 | 0 | every run it read on its history is listed now |
 | 2026-12-03T13:29:45Z | 2026-12-04T10:32:54Z | 217 | 217 | 0 | every run it read on its history is listed now |
 | 2026-12-03T13:29:45Z | 2026-12-06T11:41:08Z | 217 | 217 | 0 | every run it read on its history is listed now |
 | 2026-12-03T13:29:45Z | 2026-12-06T12:39:05Z | 217 | 217 | 0 | every run it read on its history is listed now |
 | 2026-12-03T13:29:45Z | 2026-12-06T13:01:41Z | 217 | 217 | 0 | every run it read on its history is listed now |
 | 2026-12-03T13:29:45Z | 2026-12-06T14:03:08Z | 217 | 217 | 0 | every run it read on its history is listed now |
+| 2026-12-03T13:29:45Z | 2026-12-06T17:26:32Z | 217 | 217 | 0 | every run it read on its history is listed now |
 | 2026-12-03T14:13:56Z | 2026-12-04T10:32:54Z | 218 | 218 | 0 | every run it read on its history is listed now |
 | 2026-12-03T14:13:56Z | 2026-12-06T11:41:08Z | 218 | 218 | 0 | every run it read on its history is listed now |
 | 2026-12-03T14:13:56Z | 2026-12-06T12:39:05Z | 218 | 218 | 0 | every run it read on its history is listed now |
 | 2026-12-03T14:13:56Z | 2026-12-06T13:01:41Z | 218 | 218 | 0 | every run it read on its history is listed now |
 | 2026-12-03T14:13:56Z | 2026-12-06T14:03:08Z | 218 | 218 | 0 | every run it read on its history is listed now |
+| 2026-12-03T14:13:56Z | 2026-12-06T17:26:32Z | 218 | 218 | 0 | every run it read on its history is listed now |
 
 No run is recorded as having ended without `success` before one of these observations while the ledger it wrote did not hold it.
 
@@ -1799,3 +1815,14 @@ No run is recorded as having ended without `success` before one of these observa
 | 47651622222 | `08529029a54f` | `hillclimb/w19/vernier-hosted-red-15fails-6errors-logical-repair` | 1 | `failure` |
 | 47651464485 | `c3438c4899e1` | `hillclimb/w19/vernier-adversarial-w18-close-verifier-audit` | 1 | `failure` |
 | 47651180625 | `e767d4f16d28` | `hillclimb/w19/vernier-history-waiver-owner-followup-logical-repair` | 1 | `failure` |
+
+### What the observation of 2026-12-06T17:26:32Z found after `d33f0fccfd88`
+
+1 commit(s) lie between the commit the observation of 2026-12-06T14:03:08Z was taken at and
+`7f300c3aa5ce`. None of their runs could be in the ledger those commits carried. GitHub listed
+2 run(s) on them:
+
+| Run | Commit | Branch | Attempt | How it stood |
+|---|---|---|---|---|
+| 47676804292 | `7f300c3aa5ce` | `hillclimb/w20/vernier-hf-space-zendodo-snapshot-execution-readiness` | 1 | `in_progress` |
+| 47658619664 | `7f300c3aa5ce` | `hillclimb/w19-integrated-vernier` | 1 | `failure` |
