@@ -1,8 +1,8 @@
 {
  "checkout": {
-  "commit": "0bb5acdf398a728970ea510d6708988238438e67",
-  "commits_ahead_of_github_main": 1017,
-  "commits_ahead_of_version_tag": 1005,
+  "commit": "530cf1b012dfdaa341448eb2190ae341dbf70af3",
+  "commits_ahead_of_github_main": 1019,
+  "commits_ahead_of_version_tag": 1007,
   "contains_github_main": true,
   "contains_version_tag": true,
   "github_branches_containing_commit": [
@@ -28,7 +28,7 @@
   "shallow_clone": false,
   "version_tag": "paper-v2.1"
  },
- "compared_against_commit": "0bb5acdf398a728970ea510d6708988238438e67",
+ "compared_against_commit": "530cf1b012dfdaa341448eb2190ae341dbf70af3",
  "github": {
   "main": "2ae67d2995b4426e926432b6be148c3af548ac81",
   "n_branches": 223,
@@ -239,10 +239,10 @@
   "https://github.com/caiotheodoro/vernier": 200,
   "https://huggingface.co/collections/caiotheodoro/vernier-same-judge-same-6pp-on-2-hands-both-releases-6a9b1bc9fac182a7a2d9c997": 200
  },
- "observed_at": "2026-12-06T18:21:04Z",
+ "observed_at": "2026-12-06T18:26:27Z",
  "release": {
-  "checkout_commits_ahead_of_github_main": 1017,
-  "checkout_commits_ahead_of_version_tag": 1005,
+  "checkout_commits_ahead_of_github_main": 1019,
+  "checkout_commits_ahead_of_version_tag": 1007,
   "checkout_is_version_tag": false,
   "checkout_on_a_github_branch": true,
   "citation_doi": "10.5281/zenodo.24481860",
