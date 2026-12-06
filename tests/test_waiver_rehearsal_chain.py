@@ -22,6 +22,7 @@ sys.path.insert(0, str(_REPO / "scripts"))
 import history_waiver_cleanup as hwc  # noqa: E402
 import history_waiver_followup as hwf  # noqa: E402
 import history_waiver_owner as hwo  # noqa: E402
+import owner_decision_dossier as odd  # noqa: E402
 import secret_scan  # noqa: E402
 import waiver_rehearsal_chain as chain  # noqa: E402
 
@@ -69,7 +70,7 @@ def test_nothing_stale_is_no_order_and_an_appended_entry_is_the_post_delete_rehe
     assert chain.order(_problems()) == {"stale": [], "order": [], "blocked": {}, "recheck": []}
     found = chain.order(_problems("space-stats", POST))
     assert found["order"] == ["space-stats", POST] and not found["blocked"]
-    assert found["recheck"] == [RUN, "hf-plan", "availability", "hf-plan-continuity", "paper-stamp"]
+    assert found["recheck"] == [RUN, "owner-decision-dossier", "hf-plan", "availability", "hf-plan-continuity", "paper-stamp"]
 
 
 def test_the_post_delete_rehearsal_goes_first_and_an_unusable_runbook_record_leaves_no_order() -> None:

@@ -25,6 +25,7 @@ import ci_red_history as red  # noqa: E402
 import close_chain as cc  # noqa: E402
 import history_waiver_cleanup as hwc  # noqa: E402
 import hf_plan_continuity as hpc  # noqa: E402
+import owner_decision_dossier as odd  # noqa: E402
 import privacy_receipt as pr  # noqa: E402
 import secret_scan  # noqa: E402
 import snapshot_freshness as sf  # noqa: E402
@@ -79,14 +80,17 @@ def test_every_single_displacement_of_a_writing_phase_is_refused_or_is_a_known_f
         ("space-stats", "content"),
         ("paper-read-accounts", "space-stats"),
         ("removal-patch", "paper-read-accounts"),
-        ("hf-plan-continuity", "ci-runs-record"),
-        ("hf-plan-continuity", "ci-red-ledger"),
         ("privacy-absence", "paper-stamp"),
         # `close-runs-settled` writes nothing and retakes no record, so this walk lets an offline
         # record pass it, and lets the absence record come before it. The second is not free:
         # `close_runs.walk` refuses it (tests/test_close_runs.py), since it has the runs this walk lacks.
-        ("hf-plan-continuity", "close-runs-settled"),
         ("privacy-absence", "ci-red-ledger"),
+        # The dossier reads neither the run record nor the red ledger, so the walk lets its second
+        # retake slide across those offline steps. It may not cross the absence record: that record
+        # reads the whole tree, and the fixed-point control below pins the boundary.
+        ("owner-decision-dossier", "ci-runs-record"),
+        ("owner-decision-dossier", "ci-red-ledger"),
+        ("owner-decision-dossier", "close-runs-settled"),
         # The owner package reads the post-delete rehearsal, not the runbook's own record, so the
         # package and the runbook may trade places before push-1. The stricter push-1 requirement
         # means it is not free across that push or at any later point in the order.
@@ -108,7 +112,10 @@ def test_impact_follows_a_retake_to_what_it_writes() -> None:
     entry = cc.impact(["docs/DECISIONS.md"])
     # the page accounts read the decision log (a read in the ledger names its entry), and their phase
     # rewrites the handoff's statement about the candidate record, so the removal patch follows
-    assert entry["redo"][:7] == ["paper-read-accounts", "space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package", "snapshots"]
+    assert entry["redo"][:10] == [
+        "paper-read-accounts", "space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package",
+        "owner-dossier-prepush", "snapshots", "hf-plan-continuity", "owner-decision-dossier",
+    ]
     assert {"hf-plan", "availability"} <= set(entry["stale"]) and "hf-plan" not in entry["stale_directly"]
     assert entry["pushes_after"] == ["push-1", "push-2", "push-3"]
     ledger = cc.impact([cc.LEDGER[0]])
@@ -139,6 +146,27 @@ def test_the_owner_package_is_a_close_record_and_reads_the_rehearsal_not_the_run
     assert impact["redo"][:2] == ["runbook-rehearsal", "waiver-owner-package"]
 
 
+def test_the_owner_dossier_is_cascaded_before_push_and_after_the_snapshots() -> None:
+    """Verifier B4: the dossier hashes the post-delete rehearsal and the snapshot evidence.
+    It is retaken once so push-1 validates no extra stale artifact, and again after the snapshots
+    change those bytes. Its only circular input, the privacy absence record, is positional."""
+    record = cc.BY_RECORD["owner-decision-dossier"]
+    phases = [p for p in cc.ORDER if p.retakes == ("owner-decision-dossier",)]
+    assert [p.key for p in phases] == ["owner-dossier-prepush", "owner-decision-dossier"]
+    order = [p.key for p in cc.ORDER]
+    assert order.index("owner-dossier-prepush") < order.index("push-1")
+    assert order.index("snapshots") < order.index("owner-decision-dossier") < order.index("privacy-absence")
+    assert record.files == (odd.RECORD, odd.RENDERED)
+    assert "docs/HISTORY-WAIVER-FOLLOWUP.json" in record.reads
+    assert "docs/HISTORY-WAIVER-CLEANUP.json" in record.reads
+    assert "docs/AVAILABILITY.json" in record.reads
+    assert odd.PRIVACY_ABSENCE not in record.reads
+    assert odd.PRIVACY_ABSENCE not in odd.EVIDENCE_PATHS
+    impact = cc.impact(["docs/HISTORY-WAIVER-FOLLOWUP.json"])
+    assert "owner-decision-dossier" in impact["stale_directly"]
+    assert impact["redo"][:4] == ["runbook-rehearsal", "waiver-owner-package", "owner-dossier-prepush", "owner-decision-dossier"]
+
+
 def test_close_chain_status_asks_the_owner_packages_own_gate(monkeypatch: pytest.MonkeyPatch) -> None:
     """A record in the order is not evidence while `status` merely assumes it stands."""
     calls: list[tuple[str, ...]] = []
@@ -150,7 +178,8 @@ def test_close_chain_status_asks_the_owner_packages_own_gate(monkeypatch: pytest
     monkeypatch.setattr(cc, "_ask", ask)
     found = cc.standings(_ROOT)
     assert ("scripts/waiver_owner_decision_package.py", "--check") in calls
-    assert found["waiver-owner-package"] == []
+    assert ("scripts/owner_decision_dossier.py", "--check") in calls
+    assert found["waiver-owner-package"] == [] and found["owner-decision-dossier"] == []
 
 
 def test_the_close_writes_are_the_residue_both_closed_head_gates_tolerate() -> None:

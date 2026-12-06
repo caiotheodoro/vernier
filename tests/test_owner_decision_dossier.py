@@ -45,8 +45,12 @@ def test_exactly_the_seven_lane_questions_are_present() -> None:
     record = _record()
     assert sorted(record["questions"]) == sorted(odd.QUESTION_ORDER)
     assert len(record["questions"]) == 7
-    for question in record["questions"].values():
-        assert question["state"].startswith("open")
+    deletion_post = json.loads((_REPO / odd.WAIVER_CLEANUP).read_text()).get("post_delete") is not None
+    for name, question in record["questions"].items():
+        if name != "waiver-branch-deletion" or not deletion_post:
+            assert question["state"].startswith("open")
+        else:
+            assert question["state"].startswith("recorded:")
         assert question["choices"], question["title"]
         assert question["evidence_files"], question["title"]
         for choice in question["choices"].values():
@@ -89,9 +93,16 @@ def test_the_paper_read_private_comparison_upload_deletion_and_publication_state
     hub = questions["hub-upload"]["current_facts"]
     assert hub["uploaded"] == "no"
     assert hub["plans_recording_an_upload"] == 0
-    deletion = questions["waiver-branch-deletion"]["current_facts"]
+    deletion_question = questions["waiver-branch-deletion"]
+    deletion = deletion_question["current_facts"]
     assert deletion["branch_still_reaching_the_blob"] == ["refs/heads/hillclimb/w1/vernier-artifact-release"]
-    assert deletion["post_delete_record"] == "none"
+    cleanup_post = json.loads((_REPO / odd.WAIVER_CLEANUP).read_text()).get("post_delete")
+    if cleanup_post is None:
+        assert deletion["post_delete_record"] == "none" and deletion_question["state"].startswith("open:")
+    else:
+        assert deletion["post_delete_record"] == "present" and deletion_question["state"].startswith("recorded:")
+        assert deletion["post_delete_decision"] == cleanup_post["decision"]
+        assert sorted(deletion_question["choices"]) == ["leave-the-removal-in-place", "restore-the-branch-and-waiver"]
     publication = questions["publication-state"]["current_facts"]
     assert publication["citation_version"] == "paper-v2.1"
     assert publication["citation_version_is_deposited"] == "no"
@@ -125,6 +136,24 @@ def test_no_protected_or_frozen_input_is_evidence() -> None:
     for row in _record()["evidence"]:
         assert row["file"] not in protected_files
         assert not any(row["file"].startswith(directory) for directory in protected_dirs)
+
+
+def test_privacy_absence_is_a_positional_semantic_input_not_a_byte_hash() -> None:
+    record = _record()
+    assert odd.PRIVACY_ABSENCE not in odd.EVIDENCE_PATHS
+    assert odd.PRIVACY_ABSENCE not in [row["file"] for row in record["evidence"]]
+    positional = record["positional_inputs"]
+    assert [row["file"] for row in positional] == [odd.PRIVACY_ABSENCE]
+    projection = positional[0]["projection"]
+    absence = json.loads((_REPO / odd.PRIVACY_ABSENCE).read_text())
+    assert projection == odd.privacy_absence_projection(absence)
+    moved_position = json.loads(json.dumps(absence))
+    moved_position["observed_at"] = "another time"
+    moved_position["commit"] = "0" * 40
+    assert odd.privacy_absence_projection(moved_position) == projection
+    moved_meaning = json.loads(json.dumps(absence))
+    moved_meaning["findings"]["canary"] += 1
+    assert odd.privacy_absence_projection(moved_meaning) != projection
 
 
 def test_the_record_holds_no_json_boolean() -> None:

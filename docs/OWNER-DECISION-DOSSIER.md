@@ -473,6 +473,12 @@ Reversal:
 - exact consequence: deciding one does not decide the other; any sequencing is the owner's, not a dependency established here
 - evidence: `docs/WAIVER-OWNER-D149-D211.json; docs/observations/held-run-owner-packet/packet.json`
 
+## Positional inputs
+
+- `docs/PRIVACY-ABSENCE.json` — the close-order privacy absence position, read by meaning rather than pinned by bytes. Projection SHA-256 `a46fdbe0b33bce1f9efe0f089d47e605b624c806f71d8b868d42d4602b36f175`.
+  - projection: `{"canary_findings": 0, "comparison_ran": "no", "gate_findings": 0, "private_present_in_this_clone": "no", "receipt_in_tree": "no"}`
+  - why not byte-hashed: the close retakes the absence record after the dossier's other inputs; pinning its bytes would make the dossier and the absence record stale in a circle even when this meaning did not change
+
 ## Evidence hashes
 
 | file | SHA-256 | bytes | role |
@@ -486,7 +492,6 @@ Reversal:
 | `docs/CI-HELD-RUN-OWNER-PACKET.md` | `198620ce7eaec79c49ad3cb93c3553a2023e8e0957941323d81491c5187488b6` | 14777 | the rendering of the held-run owner packet |
 | `docs/PAPER-PERSON-READ-OWNER-PACKET.json` | `736087761858b18c9f4f758319763bfdde5dcaf14a2d2a0d4ff0bf9a6a20471d` | 17377 | the executable packet for the paper read by a person |
 | `docs/PAPER-PERSON-READ-OWNER-PACKET.md` | `c3ebd8c373f07d2033ca90bc6e06d1755e87c01ae3257d26fe802e2a4976e27a` | 11478 | the rendering of the paper person-read packet |
-| `docs/PRIVACY-ABSENCE.json` | `47de17370ff608e5be91346924e2dd7f7fa52475e89dc3aef2d5a985caa1e36d` | 1778 | the dated privacy absence record of this clone |
 | `docs/PRIVACY-COMPARISON-PATH.json` | `3000a6a3fb04cd66e35da5f511153f29b4edad7280b9fafc27ecdacff940403b` | 12439 | the synthetic private-comparison transport rehearsal |
 | `docs/PRIVACY-COMPARISON-PATH.md` | `70334004f7052079bbebec22314cbf5db4dca39fc929f7a0d4d354cb1f668fd1` | 10681 | the rendering of the privacy-comparison path |
 | `docs/HF-PUBLISH-PLAN.json` | `c224c13ed75b953c5acddd316c63a74431962b13840ab650981c96487854773d` | 18955 | the committed Hub publish plan |
@@ -495,7 +500,7 @@ Reversal:
 | `docs/HF-PLAN-CONTINUITY.md` | `83106b2816bcd62289a2719dc87d8d48d97ce0b9a1790f2965716be59f90364d` | 6902 | the rendering of Hub publish-plan continuity |
 | `docs/HF-PUBLISH-RUNBOOK.md` | `44c69d8f30cc2d977976fffd4f7c9dfd39504a2d778e4244261ec5750d55b877` | 10769 | the owner's Hub upload and rollback runbook |
 | `docs/HISTORY-WAIVER-CLEANUP.json` | `3bc134c47810799754d477817adf6513df835774372bae213c2cbcc8e0fa79f3` | 13258 | the waiver cleanup evidence and deletion rehearsal |
-| `docs/HISTORY-WAIVER-CLEANUP.md` | `c1fd4586cfd839bb6aba2b530349df3478b4e4d31b9d6db7f5a31434476871b4` | 11463 | the waiver branch deletion runbook |
+| `docs/HISTORY-WAIVER-CLEANUP.md` | `9b9d82c750b61c2632372c0882ce2fd0017ccec2865faba8e762480e10766efe` | 11805 | the waiver branch deletion runbook |
 | `docs/HISTORY-WAIVER-OWNER-CHECK.json` | `e2b92051002b449bbbc84d838b74a6004fc63c517c34a231488c6d2ce73ddd12` | 6683 | the scratch runbook rehearsal for the waiver branch deletion |
 | `docs/HISTORY-WAIVER-OWNER-CHECK.md` | `fe1b38bb9cc4ef5ea4ede8e64ee2e64138fd2b0f8d3ec4e3ff1e79ba6cd8b9b7` | 6322 | the rendering of the waiver owner check |
 | `docs/AVAILABILITY.json` | `12d3ac03359140bd3602ff5b060787fb2393332c981a6e69712635276bbd1c27` | 18331 | the dated availability snapshot |
@@ -505,7 +510,8 @@ Reversal:
 
 ## Limits
 
-- a hash binds this dossier to the bytes it read; it does not refresh a dated network observation
+- a hash binds this dossier to the bytes of each fixed evidence file; it does not refresh a dated network observation
+- the privacy absence record is a positional input read through its printed semantic projection, not byte-pinned, so a close-order retake with unchanged meaning does not create a fixed point
 - the dossier does not decide precedence where the evidence sets do not state one
 - no private content, paper page, credential, Hub API or remote branch operation is read or performed here
 - the presence of a reversal path is not permission to rewrite history; every reversal that commits is a new commit

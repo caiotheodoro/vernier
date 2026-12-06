@@ -48,6 +48,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import history_waiver_cleanup as hwc  # noqa: E402
 import history_waiver_followup as hwf  # noqa: E402
+import post_delete_cascade as pdc  # noqa: E402
 import secret_scan  # noqa: E402
 
 _ROOT = Path(__file__).resolve().parent.parent
@@ -500,7 +501,11 @@ def rehearse_runbook(root: Path) -> dict[str, Any]:  # noqa: PLR0915 - one linea
         codes = paste("1")
         wanted = next((expected_in(line) for line in commands.get("1", []) if expected_in(line)), None)
         printed = outputs["1"][-1].strip() if outputs.get("1") else ""
-        step("step 1 as printed", "every line exits 0 and the last prints the tip the page expects", {"exits": codes, "tip_as_expected": printed == wanted}, bool(codes) and not any(codes) and wanted is not None and printed == wanted)
+        step(
+            "step 1 as printed", "every line exits 0 and the last prints the tip the page expects",
+            {"exits": codes, "tip_as_expected": printed == wanted, "said": "\n".join(outputs["1"])[-1200:]},
+            bool(codes) and not any(codes) and wanted is not None and printed == wanted,
+        )
 
         codes = paste("2")
         bundles = sorted(p.name for p in Path(tmp).glob("*.bundle"))
@@ -540,12 +545,12 @@ def rehearse_runbook(root: Path) -> dict[str, Any]:  # noqa: PLR0915 - one linea
             len(codes) == 1 + len(after) and not any(codes) and not reaching(bare) and not reaching(work),
         )
 
-        tracked = sorted(str(p) for p in (hwc.SCAN_PATH, hwc.PRIVACY_DOC, hwc.HANDOFF_DOC, hwc.DECISIONS_DOC, hwc.REPORT_JSON, hwc.REPORT_MD, hwc.PATCH_PATH))
+        tracked = sorted(str(p) for p in (hwc.SCAN_PATH, hwc.PRIVACY_DOC, hwc.HANDOFF_DOC, hwc.DECISIONS_DOC, hwc.REPORT_JSON, hwc.REPORT_MD, hwc.PATCH_PATH, *pdc.WRITES))
         codes = paste("4")
         changed = _porcelain(work)
         step(
             "step 4 as printed",
-            "every line exits 0; exactly the seven files the removal names change; the postdelete check, which the step runs, passes on the tree it leaves",
+            "every line exits 0; exactly the seven removal files plus the cascaded owner-dossier files change; the postdelete check, which the step runs, passes on the tree it leaves",
             {"exits": codes, "changed": changed, "table_empty": hwc.waiver_table_is_empty((work / hwc.SCAN_PATH).read_text())},
             bool(codes) and not any(codes) and changed == tracked and hwc.waiver_table_is_empty((work / hwc.SCAN_PATH).read_text()),
         )

@@ -3,7 +3,9 @@
     python3 scripts/owner_decision_dossier.py --write   # write docs/OWNER-DECISION-DOSSIER.{json,md}
     python3 scripts/owner_decision_dossier.py --check   # both files are what the committed evidence gives
 
-The dossier links seven owner questions that otherwise live in separate packets:
+The dossier links seven owner questions that otherwise live in separate packets. Six remain open in
+the pre-delete tree; the waiver-branch deletion becomes a recorded removal observation after the
+cleanup report carries `post_delete`, with restoration still a separate forward owner act:
 
 - which rule reads the history-waiver rehearsal;
 - what to do with held CI run 46605091535;
@@ -14,15 +16,19 @@ The dossier links seven owner questions that otherwise live in separate packets:
 - the publication state the availability snapshot observes.
 
 It copies consequences and reversal instructions only from the committed packet, runbook or rehearsal
-that owns the question, converts booleans to words, and hashes every evidence file it reads. It decides
+that owns the question, converts booleans to words, and hashes every fixed evidence file byte for byte.
+`docs/PRIVACY-ABSENCE.json` is instead a positional input: the dossier prints and hashes a small
+semantic projection of it, so a close-order retake whose position bytes move but whose privacy-relevant
+meaning does not cannot make a fixed point. It decides
 nothing, recommends nothing, reads no private path, reads no paper page, uploads nothing, deletes no
 branch and writes no decision entry. The output JSON deliberately carries no JSON boolean: the
 registered-boundary gate admits booleans in dated `docs/*.json` records only by a list in that gate,
 and this dossier needs none.
 
 The evidence files are artifacts, not oracles. A hash proves which bytes this dossier read, not that
-the artifact's observation is still true today. Dated observations say when they were taken inside
-their own records.
+the artifact's observation is still true today. The positional projection proves which privacy-relevant
+position was read, not which exact absence-record bytes were current. Dated observations say when they
+were taken inside their own records.
 """
 
 from __future__ import annotations
@@ -75,7 +81,6 @@ FIXED_EVIDENCE: tuple[tuple[str, str], ...] = (
     (HELD_PACKET_MD, "the rendering of the held-run owner packet"),
     (PAPER_PACKET, "the executable packet for the paper read by a person"),
     (PAPER_PACKET_MD, "the rendering of the paper person-read packet"),
-    (PRIVACY_ABSENCE, "the dated privacy absence record of this clone"),
     (PRIVACY_PATH, "the synthetic private-comparison transport rehearsal"),
     (PRIVACY_PATH_MD, "the rendering of the privacy-comparison path"),
     (HF_PLAN, "the committed Hub publish plan"),
@@ -90,6 +95,16 @@ FIXED_EVIDENCE: tuple[tuple[str, str], ...] = (
     (AVAILABILITY, "the dated availability snapshot"),
     (AVAILABILITY_MD, "the rendering of the availability snapshot"),
 )
+
+
+# The dossier reads every artifact above byte for byte. `docs/PRIVACY-ABSENCE.json` is the one
+# exception, and the exception is the close-order fixed point B4 exposed: the absence record is
+# rewritten late in every close even when its semantic answer is unchanged. Byte-pinning it here
+# would make the dossier stale after the absence record and make the absence record behind after
+# the dossier. It is therefore read through `privacy_absence_projection` only; a retaken absence
+# record with the same meaning leaves this dossier byte-identical, while a changed meaning moves it.
+EVIDENCE_PATHS = tuple(rel for rel, _role in FIXED_EVIDENCE)
+
 
 PROTECTED_PATHS = (
     "docs/PRE-REGISTRATION.md",
@@ -324,8 +339,43 @@ def human_paper_read(root: Path) -> dict[str, Any]:
 # --- private-content comparison -------------------------------------------------------------------
 
 
-def private_comparison(root: Path) -> dict[str, Any]:
+def privacy_absence_projection(absence: dict[str, Any]) -> dict[str, Any]:
+    """The semantic part of the positional absence record this dossier depends on.
+
+    Commit ids, timestamps, machine provenance and search-position details deliberately stay out:
+    they move on every close-order retake without changing the owner-visible answer. The counts are
+    part of the answer because a changed search result must move the dossier.
+    """
+    return {
+        "private_present_in_this_clone": _yes_no(absence["private"]["present"]),
+        "comparison_ran": _yes_no(absence["private"]["comparison_ran"]),
+        "receipt_in_tree": _yes_no(absence.get("receipt_in_tree")),
+        "canary_findings": int(absence["findings"]["canary"]),
+        "gate_findings": int(absence["findings"]["gate"]),
+    }
+
+
+def positional_inputs(root: Path) -> list[dict[str, Any]]:
+    """Inputs read semantically rather than byte-pinned, with the projection hashed instead."""
     absence = _load(root, PRIVACY_ABSENCE)
+    projection = privacy_absence_projection(absence)
+    encoded = json.dumps(projection, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return [
+        {
+            "file": PRIVACY_ABSENCE,
+            "role": "the close-order privacy absence position, read by meaning rather than pinned by bytes",
+            "projection": projection,
+            "projection_sha256": hashlib.sha256(encoded.encode()).hexdigest(),
+            "why_not_byte_hashed": (
+                "the close retakes the absence record after the dossier's other inputs; pinning its bytes would "
+                "make the dossier and the absence record stale in a circle even when this meaning did not change"
+            ),
+        }
+    ]
+
+
+def private_comparison(root: Path) -> dict[str, Any]:
+    absence_projection = privacy_absence_projection(_load(root, PRIVACY_ABSENCE))
     path = _load(root, PRIVACY_PATH)
     document_orders = []
     for row in path["document_order_reading"]:
@@ -342,11 +392,7 @@ def private_comparison(root: Path) -> dict[str, Any]:
         "state": "open: no real comparison or receipt exists in this clone",
         "owner_evidence": PRIVACY_PATH,
         "current_facts": {
-            "private_present_in_this_clone": _yes_no(absence["private"]["present"]),
-            "comparison_ran": _yes_no(absence["private"]["comparison_ran"]),
-            "receipt_in_tree": _yes_no(absence.get("receipt_in_tree")),
-            "canary_findings": int(absence["findings"]["canary"]),
-            "gate_findings": int(absence["findings"]["gate"]),
+            **absence_projection,
             "synthetic_rehearsals_held": int(path["counts"]["held"]),
             "synthetic_rehearsals_failed": int(path["counts"]["failed"]),
             "what_the_rehearsal_is_not": str(path["limits"][0]),
@@ -371,7 +417,8 @@ def private_comparison(root: Path) -> dict[str, Any]:
                 "reversal": "nothing to reverse: no receipt or comparison artifact was created",
             },
         },
-        "evidence_files": [PRIVACY_ABSENCE, PRIVACY_PATH, PRIVACY_PATH_MD],
+        "evidence_files": [PRIVACY_PATH, PRIVACY_PATH_MD],
+        "positional_inputs": [PRIVACY_ABSENCE],
     }
 
 
@@ -484,48 +531,82 @@ def waiver_branch_deletion(root: Path) -> dict[str, Any]:
     removal_step = _step(steps, "step 4 as printed")
     after_five = _step(steps, "postdelete, called after step 5")
     restore_step = _step(steps, '"Putting the branch back"')
-    refs = cleanup["remote_observation"]["refs_reaching_a_waived_blob"]
+    refs = (cleanup.get("remote_observation") or {}).get("refs_reaching_a_waived_blob") or []
     changed = _strings((removal_step.get("observed") or {}).get("changed"))
+    post = cleanup.get("post_delete")
+    facts = {
+        "branch_still_reaching_the_blob": _strings([str(row["ref"]) for row in refs]),
+        "branch_tip": _strings([str(row["tip"]) for row in refs]),
+        "post_delete_record": "present" if post is not None else "none",
+        "preflight_record": "present" if owner.get("preflight") is not None else "none",
+        "waived_blob": str(cleanup["clone"]["waivers"][0]["blob"]),
+        "waived_blob_sha256": str(cleanup["clone"]["waivers"][0]["waiver"]["blob_sha256"]),
+        "runbook_sha256": str(rehearsal["runbook_sha256"]),
+        "removal_inputs_sha256": str(rehearsal["removal_inputs_sha256"]),
+        "scratch_run_observed_at": str(rehearsal["observed_at"]),
+    }
+    pre_choices = {
+        "delete-the-branch-and-remove-the-waiver": {
+            "what_it_is": "the owner runs the rehearsed runbook: preflight, recovery bundle, leased remote deletion, removal edit, scan, commit, push and snapshot retakes",
+            "exact_consequences": [
+                f"in the scratch rehearsal, the deletion step held: {delete_step['expect']}",
+                f"the removal edit is rehearsed to change these files: {', '.join(changed)}",
+                f"in the scratch rehearsal, the post-step-5 state was: {after_five['expect']}",
+                "the dated snapshots are stale after the removal and must be retaken in the close order",
+            ],
+            "reversal": [
+                "the recovery bundle is made before deletion and the rehearsed way back is:",
+                *_strings(rehearsal["commands"]["restore"]),
+                str(restore_step["expect"]),
+                "restoring the branch makes the strict scan refuse the blob again unless the waiver table is also restored by a new commit",
+            ],
+        },
+        "leave-the-branch-in-place": {
+            "what_it_is": "no remote ref is deleted and the waiver remains necessary to the history scan",
+            "exact_consequences": [
+                "the single remote ref reaching the waived blob remains the one the cleanup record names",
+                "the strict scan continues to need the waiver row while that ref exists",
+            ],
+            "reversal": "nothing to reverse: no remote deletion or removal edit was made",
+        },
+    }
+    if post is None:
+        state = "open: the remote observation still names the branch and post_delete is empty"
+        choices = pre_choices
+    else:
+        facts["post_delete_decision"] = str(post.get("decision", "not observed"))
+        facts["post_delete_observed_at"] = str(post.get("observed_at", "not observed"))
+        state = (
+            "recorded: post_delete is present in the cleanup report, so the deletion and removal step is no longer open in this tree; "
+            "restoring the branch remains a separate forward owner act"
+        )
+        choices = {
+            "leave-the-removal-in-place": {
+                "what_it_is": "no ref is restored and the empty waiver table remains the state of the scan",
+                "exact_consequences": [
+                    f"the cleanup report keeps the post-delete observation recorded as {post.get('decision', 'not observed')}",
+                    "the strict history scan continues without the waived row while no restored ref reaches the blob",
+                    "the dated snapshots and close records still have to be retaken in their own order",
+                ],
+                "reversal": "nothing to reverse in this choice: no restore ref or waiver-table commit is written",
+            },
+            "restore-the-branch-and-waiver": {
+                "what_it_is": "a new owner act puts the branch back from the recovery bundle or another clone and restores the waiver row by a new commit",
+                "exact_consequences": [
+                    "the strict scan refuses the blob again until the waiver table is restored",
+                    "the post-delete observation remains in history; restoration does not erase it",
+                    "the rehearsal's way back is copied here as evidence, not as permission:",
+                    *_strings(rehearsal["commands"]["restore"]),
+                ],
+                "reversal": "the restoration itself is forward-only in the evidence; removing the branch again would be another owner deletion under the runbook, not a rewrite",
+            },
+        }
     return {
         "title": "The waiver branch deletion",
-        "state": "open: the remote observation still names the branch and post_delete is empty",
+        "state": state,
         "owner_evidence": WAIVER_OWNER_CHECK,
-        "current_facts": {
-            "branch_still_reaching_the_blob": _strings([str(row["ref"]) for row in refs]),
-            "branch_tip": _strings([str(row["tip"]) for row in refs]),
-            "post_delete_record": "present" if cleanup.get("post_delete") is not None else "none",
-            "preflight_record": "present" if owner.get("preflight") is not None else "none",
-            "waived_blob": str(cleanup["clone"]["waivers"][0]["blob"]),
-            "waived_blob_sha256": str(cleanup["clone"]["waivers"][0]["waiver"]["blob_sha256"]),
-            "runbook_sha256": str(rehearsal["runbook_sha256"]),
-            "removal_inputs_sha256": str(rehearsal["removal_inputs_sha256"]),
-            "scratch_run_observed_at": str(rehearsal["observed_at"]),
-        },
-        "choices": {
-            "delete-the-branch-and-remove-the-waiver": {
-                "what_it_is": "the owner runs the rehearsed runbook: preflight, recovery bundle, leased remote deletion, removal edit, scan, commit, push and snapshot retakes",
-                "exact_consequences": [
-                    f"in the scratch rehearsal, the deletion step held: {delete_step['expect']}",
-                    f"the removal edit is rehearsed to change these files: {', '.join(changed)}",
-                    f"in the scratch rehearsal, the post-step-5 state was: {after_five['expect']}",
-                    "the dated snapshots are stale after the removal and must be retaken in the close order",
-                ],
-                "reversal": [
-                    "the recovery bundle is made before deletion and the rehearsed way back is:",
-                    *_strings(rehearsal["commands"]["restore"]),
-                    str(restore_step["expect"]),
-                    "restoring the branch makes the strict scan refuse the blob again unless the waiver table is also restored by a new commit",
-                ],
-            },
-            "leave-the-branch-in-place": {
-                "what_it_is": "no remote ref is deleted and the waiver remains necessary to the history scan",
-                "exact_consequences": [
-                    "the single remote ref reaching the waived blob remains the one the cleanup record names",
-                    "the strict scan continues to need the waiver row while that ref exists",
-                ],
-                "reversal": "nothing to reverse: no remote deletion or removal edit was made",
-            },
-        },
+        "current_facts": facts,
+        "choices": choices,
         "evidence_files": [WAIVER_CLEANUP, WAIVER_CLEANUP_MD, WAIVER_OWNER_CHECK, WAIVER_OWNER_CHECK_MD],
     }
 
@@ -691,8 +772,16 @@ def consistency_checks(questions: dict[str, Any]) -> list[dict[str, Any]]:
             {"uploaded": hub["uploaded"], "plans_recording_an_upload": hub["plans_recording_an_upload"]},
         ),
         (
-            "the waiver branch deletion is still not executed in the committed remote observation",
-            bool(deletion["branch_still_reaching_the_blob"]) and deletion["post_delete_record"] == "none",
+            (
+                "the waiver branch deletion is still not executed in the committed remote observation"
+                if deletion["post_delete_record"] == "none"
+                else "the recorded post-delete state is represented as recorded rather than still open"
+            ),
+            (
+                bool(deletion["branch_still_reaching_the_blob"]) and deletion["post_delete_record"] == "none"
+                if deletion["post_delete_record"] == "none"
+                else str(questions["waiver-branch-deletion"]["state"]).startswith("recorded:") and bool(deletion.get("post_delete_decision"))
+            ),
             WAIVER_CLEANUP,
             {"refs": deletion["branch_still_reaching_the_blob"], "post_delete": deletion["post_delete_record"]},
         ),
@@ -735,9 +824,11 @@ def build(root: Path) -> dict[str, Any]:
         "dependency_links": dependency_links(),
         "consistency_checks": consistency_checks(questions),
         "evidence": evidence_files(root),
+        "positional_inputs": positional_inputs(root),
         "protected_paths_not_read_or_written": list(PROTECTED_PATHS),
         "limits": [
-            "a hash binds this dossier to the bytes it read; it does not refresh a dated network observation",
+            "a hash binds this dossier to the bytes of each fixed evidence file; it does not refresh a dated network observation",
+            "the privacy absence record is a positional input read through its printed semantic projection, not byte-pinned, so a close-order retake with unchanged meaning does not create a fixed point",
             "the dossier does not decide precedence where the evidence sets do not state one",
             "no private content, paper page, credential, Hub API or remote branch operation is read or performed here",
             "the presence of a reversal path is not permission to rewrite history; every reversal that commits is a new commit",
@@ -856,7 +947,16 @@ def render(dossier: dict[str, Any]) -> str:
                 "",
             ]
         )
-    lines.extend(["## Evidence hashes", "", "| file | SHA-256 | bytes | role |", "|---|---|---:|---|"])
+    lines.extend(["## Positional inputs", ""])
+    for entry in dossier["positional_inputs"]:
+        lines.extend(
+            [
+                f"- `{entry['file']}` — {entry['role']}. Projection SHA-256 `{entry['projection_sha256']}`.",
+                f"  - projection: `{json.dumps(entry['projection'], sort_keys=True, ensure_ascii=False)}`",
+                f"  - why not byte-hashed: {entry['why_not_byte_hashed']}",
+            ]
+        )
+    lines.extend(["", "## Evidence hashes", "", "| file | SHA-256 | bytes | role |", "|---|---|---:|---|"])
     for entry in dossier["evidence"]:
         lines.append(f"| `{entry['file']}` | `{entry['sha256']}` | {entry['bytes']} | {entry['role']} |")
     lines.extend(["", "## Limits", ""])

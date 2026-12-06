@@ -28,6 +28,7 @@ _REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_REPO / "scripts"))
 
 import history_waiver_cleanup as hwc  # noqa: E402
+import owner_decision_dossier as odd  # noqa: E402
 import secret_scan  # noqa: E402
 
 _HEADER = "-----BEGIN " + "OPENSSH PRIVATE KEY-----"
@@ -175,10 +176,21 @@ def test_a_second_finding_only_the_branch_reaches_is_counted(repo: Path) -> None
 
 
 def _with_docs(repo: Path) -> None:
-    """Give the scratch repository the two doc files and the waiver table the patch edits."""
+    """Give the scratch repository the doc files, waiver table and owner-dossier evidence the removal edits."""
     (repo / "docs").mkdir(exist_ok=True)
     for path in (hwc.PRIVACY_DOC, hwc.HANDOFF_DOC):
         shutil.copy(_REPO / path, repo / path)
+    for rel in (*odd.EVIDENCE_PATHS, odd.PRIVACY_ABSENCE):
+        source = _REPO / rel
+        if source.is_file():
+            (repo / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(source, repo / rel)
+    for source in (_REPO / "docs" / "observations" / "hf-rollback").glob("*.json"):
+        rel = source.relative_to(_REPO)
+        (repo / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(source, repo / rel)
+    for name in ("owner_decision_dossier.py", "post_delete_cascade.py"):
+        shutil.copy(_REPO / "scripts" / name, repo / "scripts" / name)
     _commit(repo, "docs")
 
 

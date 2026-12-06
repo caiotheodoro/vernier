@@ -41,6 +41,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import post_delete_cascade as pdc  # noqa: E402
 import secret_scan  # noqa: E402
 
 _ROOT = Path(__file__).resolve().parent.parent
@@ -668,7 +669,20 @@ def apply_removal(root: Path, waivers: Waivers, remote: str | None, *, dry_run: 
     spent = root / PATCH_PATH
     if spent.exists():
         spent.unlink()
-    print(f"history-waiver-cleanup: waiver removed; {post['decision']} appended. Next: steps 5 and 6 of {REPORT_MD}.")
+    cascade = pdc.retake(root)
+    if not cascade["ok"]:
+        failed = [row["key"] for row in cascade["artifacts"] if not row["ok"]]
+        print(
+            f"history-waiver-cleanup: waiver removed and {post['decision']} appended, but the post-delete cascade failed for "
+            f"{', '.join(failed)}. Repair that artifact and rerun `python3 scripts/post_delete_cascade.py --write` before validating.",
+            file=sys.stderr,
+        )
+        return 2
+    moved = [path for row in cascade["artifacts"] for path in row["changed"]]
+    print(
+        f"history-waiver-cleanup: waiver removed; {post['decision']} appended; post-delete cascade retook "
+        f"{len(moved)} file(s). Next: steps 5 and 6 of {REPORT_MD}."
+    )
     return 0
 
 
@@ -865,14 +879,16 @@ def render(report: dict[str, Any]) -> str:  # noqa: C901, PLR0912, PLR0915 - one
                 (
                     "Remove the waiver. The command refuses unless no ref here or on the remote reaches the blob and the scan passes with no waiver. "
                     "It empties `HISTORY_WAIVERS`, updates `docs/PRIVACY-CI.md` and `docs/HANDOFF.md`, appends a decision entry holding what it observed, "
-                    "and records the observation in this page's JSON. The second command writes nothing: it checks that the removal is whole "
+                    "records the observation in this page's JSON, and retakes the small generated-artifact cascade that observation invalidates "
+                    "(`scripts/post_delete_cascade.py`; today the owner-decision dossier). The second command writes nothing: it checks that the removal is whole "
                     "and prints which steps are left.",
                     "make waiver-removal\nmake waiver-owner-postdelete",
                 ),
                 (
                     "Rebuild the Space's statistics and commit on a branch CI runs on. Step 4 added a decision entry and the Space's statistics count them. "
                     "Do not expect `make validate` to pass yet: `docs/AVAILABILITY.json` and `docs/HF-PUBLISH-PLAN.json` hash `space/public/data/stats.json`, "
-                    "so `check-release-metadata` and `check-hf-publish` fail until step 6 (D125; `docs/HISTORY-WAIVER-FOLLOWUP.md` has the rehearsal that showed it).",
+                    "so `check-release-metadata` and `check-hf-publish` fail until step 6 (D125; `docs/HISTORY-WAIVER-FOLLOWUP.md` has the rehearsal that showed it). "
+                    "The owner-decision dossier is not one of the allowed failures: step 4's cascade retake leaves it current before this commit.",
                     "python3 scripts/secret_scan.py --history   # no WAIVED line, exit 0\nmake space-stats\n"
                     "git add -A && git commit -m 'secret-scan: remove the history waiver; its branch is deleted'\ngit push",
                 ),
@@ -891,8 +907,8 @@ def render(report: dict[str, Any]) -> str:  # noqa: C901, PLR0912, PLR0915 - one
                 w("   ```\n")
             w(
                 f"Without `make`: `git apply {PATCH_PATH}` makes the same three file edits as step 4, checks "
-                "nothing, and writes no decision entry or observation. Use it only after step 3, write the entry by "
-                "hand, and delete the patch file in the same commit.\n"
+                "nothing, and writes no decision entry, observation or cascaded artifact. Use it only after step 3, write the entry by "
+                "hand, run `python3 scripts/post_delete_cascade.py --write`, and delete the patch file in the same commit.\n"
             )
             w("### Putting the branch back\n")
             w("```")
