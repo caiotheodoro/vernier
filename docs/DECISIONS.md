@@ -7551,7 +7551,7 @@ Written on `hillclimb/w18/vernier-release-hygiene-zip-artifact-policy-repair`, c
 **Reversal.** Revert this lane's commits in reverse order. The container helper, release-hygiene exemption, nested privacy/secret scans, regression tests, documentation and this entry go together. Reverting makes the three committed validation-log artifact zips forbidden release-hygiene types again and removes the nested scans added here; it does not alter their archived bytes, their rule-15 evidence status in earlier history, the red hosted runs they evidence, or the separate over-cap boundary-fuzz finding.
 
 
-## D252 — The rules-1-22 boundary-fuzz comparison is losslessly whitespace-compacted under the tracked-file cap (2026-12-06 UTC)
+## D253 — The rules-1-22 boundary-fuzz comparison is losslessly whitespace-compacted under the tracked-file cap (2026-12-06 UTC)
 
 Written on `hillclimb/w18/vernier-boundary-rules-json-size-cap-repair`. Post hoc evidence representation and release-hygiene repair. No registered analysis, label, membership file, frozen input, registered record, registered section or lock file is changed, and no owner question is decided.
 
