@@ -19,6 +19,8 @@ JSON_PATH = Path("docs/POSTDELETE-EXECUTION-READINESS.json")
 MD_PATH = Path("docs/POSTDELETE-EXECUTION-READINESS.md")
 OUTPUTS = (JSON_PATH, MD_PATH)
 FULL_RUN = Path("docs/observations/waiver-rehearsal/d178-full-run.json")
+W20_INTERRUPTED_RUN = Path("docs/observations/waiver-rehearsal/w20-interrupted-run.json")
+W20_INTERRUPTED_LOG = Path("docs/observations/waiver-rehearsal/w20-interrupted-waiver-followup-rehearse.log")
 MAKEFILE = Path("Makefile")
 
 # The generator itself determines the rendering. `waiver_rule_decision.py` is also an entry
@@ -29,7 +31,7 @@ SCRIPT_ENTRYPOINTS = (
     Path("scripts/postdelete_execution_readiness.py"),
     Path("scripts/waiver_rule_decision.py"),
 )
-NON_SCRIPT_INPUTS = (MAKEFILE, FULL_RUN)
+NON_SCRIPT_INPUTS = (MAKEFILE, FULL_RUN, W20_INTERRUPTED_RUN, W20_INTERRUPTED_LOG)
 
 # Representatives of every semantic dependency class. These are not the whole surface; they
 # are the inputs whose absence cannot be justified merely because a static import was edited.
@@ -44,6 +46,8 @@ REQUIRED_INPUTS = (
     Path("scripts/waiver_rule_decision.py"),
     Path("scripts/post_delete_cascade.py"),
     FULL_RUN,
+    W20_INTERRUPTED_RUN,
+    W20_INTERRUPTED_LOG,
 )
 
 
@@ -85,7 +89,7 @@ def script_dependency_closure(root: Path, entrypoints: tuple[Path, ...] = SCRIPT
 
 def authority_input_paths(root: Path) -> tuple[Path, ...]:
     """Every repository file whose bytes pin the generated readiness package."""
-    paths = [MAKEFILE, *script_dependency_closure(root), FULL_RUN]
+    paths = [*NON_SCRIPT_INPUTS, *script_dependency_closure(root)]
     return tuple(dict.fromkeys(paths))
 
 
