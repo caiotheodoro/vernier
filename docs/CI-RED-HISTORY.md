@@ -957,10 +957,10 @@ when this page is not the rendering of the ledger.
 
 | Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
 |---|---|---|---|---|---|---|---|
-| [47685294283](https://github.com/caiotheodoro/vernier/actions/runs/47685294283) | `8104946be5b9` | `push` | 1 | `failure` | `validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T18:26:37Z | 2026-12-06T20:41:10Z |
-| [47685178886](https://github.com/caiotheodoro/vernier/actions/runs/47685178886) | `530cf1b012df` | `push` | 1 | `failure` | `validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T18:25:31Z | 2026-12-06T20:41:10Z |
-| [47684720018](https://github.com/caiotheodoro/vernier/actions/runs/47684720018) | `a73c58f006ea` | `push` | 1 | `failure` | `validate`: `failure` at freeze gate (manifest, and no frozen path or registered record changed since the base); validation log artifact | 2026-12-06T18:21:13Z | 2026-12-06T20:41:10Z |
-| [47684539339](https://github.com/caiotheodoro/vernier/actions/runs/47684539339) | `0bb5acdf398a` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at freeze gate (manifest, and no frozen path or registered record changed since the base); validation log artifact | 2026-12-06T18:19:33Z | 2026-12-06T20:41:10Z |
+| [47685294283](https://github.com/caiotheodoro/vernier/actions/runs/47685294283) | `8104946be5b9` | `push` | 1 | `failure` | `validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T18:26:37Z | 2026-12-06T20:54:05Z |
+| [47685178886](https://github.com/caiotheodoro/vernier/actions/runs/47685178886) | `530cf1b012df` | `push` | 1 | `failure` | `validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T18:25:31Z | 2026-12-06T20:54:05Z |
+| [47684720018](https://github.com/caiotheodoro/vernier/actions/runs/47684720018) | `a73c58f006ea` | `push` | 1 | `failure` | `validate`: `failure` at freeze gate (manifest, and no frozen path or registered record changed since the base); validation log artifact | 2026-12-06T18:21:13Z | 2026-12-06T20:54:05Z |
+| [47684539339](https://github.com/caiotheodoro/vernier/actions/runs/47684539339) | `0bb5acdf398a` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at freeze gate (manifest, and no frozen path or registered record changed since the base); validation log artifact | 2026-12-06T18:19:33Z | 2026-12-06T20:54:05Z |
 
 ### `hillclimb/w20/vernier-adversarial-w19-close-verifier-audit`
 
@@ -968,7 +968,7 @@ when this page is not the rendering of the ledger.
 
 | Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
 |---|---|---|---|---|---|---|---|
-| [47679650724](https://github.com/caiotheodoro/vernier/actions/runs/47679650724) | `94871ed0ee08` | `push` | 1 | `failure` | `history`: `failure` at secret scan (work tree and full history)<br>`space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T17:31:43Z | 2026-12-06T20:51:17Z |
+| [47679650724](https://github.com/caiotheodoro/vernier/actions/runs/47679650724) | `94871ed0ee08` | `push` | 1 | `failure` | `history`: `failure` at secret scan (work tree and full history)<br>`space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T17:31:43Z | 2026-12-06T20:54:05Z |
 
 ### `hillclimb/w20/vernier-heldrun-packet-rehearsal-retake-readiness`
 
@@ -976,7 +976,7 @@ when this page is not the rendering of the ledger.
 
 | Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
 |---|---|---|---|---|---|---|---|
-| [47679116953](https://github.com/caiotheodoro/vernier/actions/runs/47679116953) | `7f5904cdf37e` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T17:26:20Z | 2026-12-06T20:51:17Z |
+| [47679116953](https://github.com/caiotheodoro/vernier/actions/runs/47679116953) | `7f5904cdf37e` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T17:26:20Z | 2026-12-06T20:54:05Z |
 
 ### `hillclimb/w20/vernier-hf-space-zendodo-snapshot-execution-readiness`
 
@@ -984,9 +984,9 @@ when this page is not the rendering of the ledger.
 
 | Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
 |---|---|---|---|---|---|---|---|
-| [47677412345](https://github.com/caiotheodoro/vernier/actions/runs/47677412345) | `b3a9325d9c70` | `push` | 1 | `failure` | `validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T17:09:45Z | 2026-12-06T20:51:17Z |
-| [47677259681](https://github.com/caiotheodoro/vernier/actions/runs/47677259681) | `18c950235d47` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T17:08:14Z | 2026-12-06T20:51:17Z |
-| [47676804292](https://github.com/caiotheodoro/vernier/actions/runs/47676804292) | `7f300c3aa5ce` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T17:03:49Z | 2026-12-06T20:51:17Z |
+| [47677412345](https://github.com/caiotheodoro/vernier/actions/runs/47677412345) | `b3a9325d9c70` | `push` | 1 | `failure` | `validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T17:09:45Z | 2026-12-06T20:54:05Z |
+| [47677259681](https://github.com/caiotheodoro/vernier/actions/runs/47677259681) | `18c950235d47` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T17:08:14Z | 2026-12-06T20:54:05Z |
+| [47676804292](https://github.com/caiotheodoro/vernier/actions/runs/47676804292) | `7f300c3aa5ce` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T17:03:49Z | 2026-12-06T20:54:05Z |
 
 ### `hillclimb/w20/vernier-integration-report-wording-decision-mapping-repair`
 
@@ -994,8 +994,8 @@ when this page is not the rendering of the ledger.
 
 | Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
 |---|---|---|---|---|---|---|---|
-| [47678871858](https://github.com/caiotheodoro/vernier/actions/runs/47678871858) | `d162c1b2dcfb` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T17:23:53Z | 2026-12-06T20:51:17Z |
-| [47678641462](https://github.com/caiotheodoro/vernier/actions/runs/47678641462) | `b8fb3f837eae` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T17:21:38Z | 2026-12-06T20:51:17Z |
+| [47678871858](https://github.com/caiotheodoro/vernier/actions/runs/47678871858) | `d162c1b2dcfb` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T17:23:53Z | 2026-12-06T20:54:05Z |
+| [47678641462](https://github.com/caiotheodoro/vernier/actions/runs/47678641462) | `b8fb3f837eae` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T17:21:38Z | 2026-12-06T20:54:05Z |
 
 ### `hillclimb/w20/vernier-owner-runbook-portability-git-output-repair`
 
@@ -1003,7 +1003,7 @@ when this page is not the rendering of the ledger.
 
 | Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
 |---|---|---|---|---|---|---|---|
-| [47677935789](https://github.com/caiotheodoro/vernier/actions/runs/47677935789) | `88c0e63bce07` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T17:14:50Z | 2026-12-06T20:51:17Z |
+| [47677935789](https://github.com/caiotheodoro/vernier/actions/runs/47677935789) | `88c0e63bce07` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T17:14:50Z | 2026-12-06T20:54:05Z |
 
 ### `hillclimb/w20/vernier-postdelete-negative-evidence-analysis`
 
@@ -1011,7 +1011,7 @@ when this page is not the rendering of the ledger.
 
 | Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
 |---|---|---|---|---|---|---|---|
-| [47679248970](https://github.com/caiotheodoro/vernier/actions/runs/47679248970) | `9d31a66cd5fd` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at freeze gate (manifest, and no frozen path or registered record changed since the base); validation log artifact | 2026-12-06T17:27:43Z | 2026-12-06T20:51:17Z |
+| [47679248970](https://github.com/caiotheodoro/vernier/actions/runs/47679248970) | `9d31a66cd5fd` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at freeze gate (manifest, and no frozen path or registered record changed since the base); validation log artifact | 2026-12-06T17:27:43Z | 2026-12-06T20:54:05Z |
 
 ### `hillclimb/w20/vernier-postdelete-readiness-generated-fixedpoint`
 
@@ -1019,8 +1019,8 @@ when this page is not the rendering of the ledger.
 
 | Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
 |---|---|---|---|---|---|---|---|
-| [47678367782](https://github.com/caiotheodoro/vernier/actions/runs/47678367782) | `17fdb5ba20c9` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T17:19:04Z | 2026-12-06T20:51:17Z |
-| [47678233384](https://github.com/caiotheodoro/vernier/actions/runs/47678233384) | `55075a42498a` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T17:17:43Z | 2026-12-06T20:51:17Z |
+| [47678367782](https://github.com/caiotheodoro/vernier/actions/runs/47678367782) | `17fdb5ba20c9` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T17:19:04Z | 2026-12-06T20:54:05Z |
+| [47678233384](https://github.com/caiotheodoro/vernier/actions/runs/47678233384) | `55075a42498a` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T17:17:43Z | 2026-12-06T20:54:05Z |
 
 ### `hillclimb/w20/vernier-red-run-47658619664-ledger-continuation`
 
@@ -1028,7 +1028,7 @@ when this page is not the rendering of the ledger.
 
 | Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
 |---|---|---|---|---|---|---|---|
-| [47678150238](https://github.com/caiotheodoro/vernier/actions/runs/47678150238) | `264bf5b26591` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T17:16:56Z | 2026-12-06T20:51:17Z |
+| [47678150238](https://github.com/caiotheodoro/vernier/actions/runs/47678150238) | `264bf5b26591` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T17:16:56Z | 2026-12-06T20:54:05Z |
 
 ### `hillclimb/w20/vernier-strict-typecheck-checklist-annotations`
 
@@ -1036,7 +1036,7 @@ when this page is not the rendering of the ledger.
 
 | Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
 |---|---|---|---|---|---|---|---|
-| [47677246408](https://github.com/caiotheodoro/vernier/actions/runs/47677246408) | `124365ce38ec` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T17:08:07Z | 2026-12-06T20:51:17Z |
+| [47677246408](https://github.com/caiotheodoro/vernier/actions/runs/47677246408) | `124365ce38ec` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T17:08:07Z | 2026-12-06T20:54:05Z |
 
 ### `hillclimb/w20/vernier-w17-rehearsal-audit-key-reconciliation`
 
@@ -1044,7 +1044,7 @@ when this page is not the rendering of the ledger.
 
 | Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
 |---|---|---|---|---|---|---|---|
-| [47677099162](https://github.com/caiotheodoro/vernier/actions/runs/47677099162) | `3de128f33011` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T17:06:42Z | 2026-12-06T20:51:17Z |
+| [47677099162](https://github.com/caiotheodoro/vernier/actions/runs/47677099162) | `3de128f33011` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T17:06:42Z | 2026-12-06T20:54:05Z |
 
 ### `hillclimb/w3-integrated-vernier`
 
@@ -1651,7 +1651,8 @@ under `success` are not listed anywhere on this page.
 | 2026-12-06T13:01:41Z | `f33eb0d2192e` | 353 of 353 | 315 | 65 | 250 | none | 0 | 250 |
 | 2026-12-06T14:03:08Z | `d33f0fccfd88` | 355 of 355 | 328 | 65 | 263 | none | 13 | 250 |
 | 2026-12-06T17:14:24Z | `2e25eaea5fca` | 361 of 361 | 330 | 65 | 264 | 47676804292 on `7f300c3aa5ce` (`in_progress`) | 0 | 264 |
-| 2026-12-06T20:51:17Z | `8965e13e6fbe` | 377 of 377 | 347 | 65 | 282 | none | 14 | 268 |
+| 2026-12-06T20:54:05Z | `122f1b09e3d9` | 378 of 378 | 347 | 65 | 282 | none | 18 | 264 |
+| 2026-12-06T20:56:16Z | `5a7c28883b28` | 379 of 379 | 347 | 65 | 282 | none | 0 | 282 |
 
 ### Earlier attempts the observation of 2026-12-04T02:00:33Z asked for
 
@@ -1685,7 +1686,11 @@ No finished run on this history was listed as `success` under a second or later 
 
 No finished run on this history was listed as `success` under a second or later attempt, outside the runs the ledger already held.
 
-### Earlier attempts the observation of 2026-12-06T20:51:17Z asked for
+### Earlier attempts the observation of 2026-12-06T20:54:05Z asked for
+
+No finished run on this history was listed as `success` under a second or later attempt, outside the runs the ledger already held.
+
+### Earlier attempts the observation of 2026-12-06T20:56:16Z asked for
 
 No finished run on this history was listed as `success` under a second or later attempt, outside the runs the ledger already held.
 
@@ -1705,21 +1710,24 @@ GitHub's listing, and whether it was red and run again can no longer be asked by
 | 2026-12-03T07:30:09Z | 2026-12-06T13:01:41Z | 207 | 207 | 0 | every run it read on its history is listed now |
 | 2026-12-03T07:30:09Z | 2026-12-06T14:03:08Z | 207 | 207 | 0 | every run it read on its history is listed now |
 | 2026-12-03T07:30:09Z | 2026-12-06T17:14:24Z | 207 | 207 | 0 | every run it read on its history is listed now |
-| 2026-12-03T07:30:09Z | 2026-12-06T20:51:17Z | 207 | 207 | 0 | every run it read on its history is listed now |
+| 2026-12-03T07:30:09Z | 2026-12-06T20:54:05Z | 207 | 207 | 0 | every run it read on its history is listed now |
+| 2026-12-03T07:30:09Z | 2026-12-06T20:56:16Z | 207 | 207 | 0 | every run it read on its history is listed now |
 | 2026-12-03T13:29:45Z | 2026-12-04T10:32:54Z | 217 | 217 | 0 | every run it read on its history is listed now |
 | 2026-12-03T13:29:45Z | 2026-12-06T11:41:08Z | 217 | 217 | 0 | every run it read on its history is listed now |
 | 2026-12-03T13:29:45Z | 2026-12-06T12:39:05Z | 217 | 217 | 0 | every run it read on its history is listed now |
 | 2026-12-03T13:29:45Z | 2026-12-06T13:01:41Z | 217 | 217 | 0 | every run it read on its history is listed now |
 | 2026-12-03T13:29:45Z | 2026-12-06T14:03:08Z | 217 | 217 | 0 | every run it read on its history is listed now |
 | 2026-12-03T13:29:45Z | 2026-12-06T17:14:24Z | 217 | 217 | 0 | every run it read on its history is listed now |
-| 2026-12-03T13:29:45Z | 2026-12-06T20:51:17Z | 217 | 217 | 0 | every run it read on its history is listed now |
+| 2026-12-03T13:29:45Z | 2026-12-06T20:54:05Z | 217 | 217 | 0 | every run it read on its history is listed now |
+| 2026-12-03T13:29:45Z | 2026-12-06T20:56:16Z | 217 | 217 | 0 | every run it read on its history is listed now |
 | 2026-12-03T14:13:56Z | 2026-12-04T10:32:54Z | 218 | 218 | 0 | every run it read on its history is listed now |
 | 2026-12-03T14:13:56Z | 2026-12-06T11:41:08Z | 218 | 218 | 0 | every run it read on its history is listed now |
 | 2026-12-03T14:13:56Z | 2026-12-06T12:39:05Z | 218 | 218 | 0 | every run it read on its history is listed now |
 | 2026-12-03T14:13:56Z | 2026-12-06T13:01:41Z | 218 | 218 | 0 | every run it read on its history is listed now |
 | 2026-12-03T14:13:56Z | 2026-12-06T14:03:08Z | 218 | 218 | 0 | every run it read on its history is listed now |
 | 2026-12-03T14:13:56Z | 2026-12-06T17:14:24Z | 218 | 218 | 0 | every run it read on its history is listed now |
-| 2026-12-03T14:13:56Z | 2026-12-06T20:51:17Z | 218 | 218 | 0 | every run it read on its history is listed now |
+| 2026-12-03T14:13:56Z | 2026-12-06T20:54:05Z | 218 | 218 | 0 | every run it read on its history is listed now |
+| 2026-12-03T14:13:56Z | 2026-12-06T20:56:16Z | 218 | 218 | 0 | every run it read on its history is listed now |
 
 No run is recorded as having ended without `success` before one of these observations while the ledger it wrote did not hold it.
 
@@ -1930,10 +1938,10 @@ No run is recorded as having ended without `success` before one of these observa
 | 47676804292 | `7f300c3aa5ce` | `hillclimb/w20/vernier-hf-space-zendodo-snapshot-execution-readiness` | 1 | `in_progress` |
 | 47658619664 | `7f300c3aa5ce` | `hillclimb/w19-integrated-vernier` | 1 | `failure` |
 
-### What the observation of 2026-12-06T20:51:17Z found after `2e25eaea5fca`
+### What the observation of 2026-12-06T20:54:05Z found after `2e25eaea5fca`
 
-45 commit(s) lie between the commit the observation of 2026-12-06T17:14:24Z was taken at and
-`8965e13e6fbe`. None of their runs could be in the ledger those commits carried. GitHub listed
+46 commit(s) lie between the commit the observation of 2026-12-06T17:14:24Z was taken at and
+`122f1b09e3d9`. None of their runs could be in the ledger those commits carried. GitHub listed
 17 run(s) on them:
 
 | Run | Commit | Branch | Attempt | How it stood |
@@ -1955,3 +1963,9 @@ No run is recorded as having ended without `success` before one of these observa
 | 47677259681 | `18c950235d47` | `hillclimb/w20/vernier-hf-space-zendodo-snapshot-execution-readiness` | 1 | `failure` |
 | 47677246408 | `124365ce38ec` | `hillclimb/w20/vernier-strict-typecheck-checklist-annotations` | 1 | `failure` |
 | 47677099162 | `3de128f33011` | `hillclimb/w20/vernier-w17-rehearsal-audit-key-reconciliation` | 1 | `failure` |
+
+### What the observation of 2026-12-06T20:56:16Z found after `122f1b09e3d9`
+
+2 commit(s) lie between the commit the observation of 2026-12-06T20:54:05Z was taken at and
+`5a7c28883b28`. None of their runs could be in the ledger those commits carried. GitHub listed
+0 run(s) on them:

@@ -1128,7 +1128,7 @@ def settlement_plan_text(root: Path, tip: str = "HEAD") -> str:
         "1. after every pushed head's run has finished, retake the listing with the owed commits named exactly:",
         f"   `make ci-runs-all BRANCH=<next integration branch> ALSO=\"{plan['also_argument']}\" HEAD_SHA=\"{plan['head_sha_argument']}\" RUNS=10`",
         "   then `make ci-runs-status` and commit the record and handoff as the close order says;",
-        "2. run `make ci-red-history` and `make close-runs-preclose`: the exact-commit rows, not memory, are what may settle the OWED rows;",
+        "2. run the strict ledger tail (`make ci-red-history-observe`, then `make ci-red-history`, then `make check-ci-red-history STRICT=1`) and `make close-runs-preclose`: the exact-commit rows, not memory, are what may settle the OWED rows;",
         "3. at the end, `make ci-record-close` derives the same owed commits again and re-asks them under `named_heads` before writing.",
         "",
         "A run the retake does not list, or lists unfinished, is a refusal, not a hole to fill by hand. A failed run is recorded as failed. "

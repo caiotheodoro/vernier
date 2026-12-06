@@ -287,6 +287,9 @@ def phase10_steps(
     not the narrow repair the operator classified. The ledger-dependent close checklist and
     adversarial audit are regenerated immediately after the ledger in both passes, before the
     privacy tail; the two pushes are separately behind `close-push-check` admission gates.
+    The ledger step itself is the strict tail in order: a whole-listing live observation at
+    the content head, then the offline copy from the run record, then the strict ledger gate,
+    all before the ledger/page commit that the strict horizon must see as record-only.
     """
     observe = ["make", "ci-runs-all", f"BRANCH={branch}", f"RUNS={runs}"]
     if also:
@@ -321,9 +324,13 @@ def phase10_steps(
         ),
         Step(
             "ci-red-ledger",
-            (("make", "ci-red-history"),),
+            (
+                ("make", "ci-red-history-observe"),
+                ("make", "ci-red-history"),
+                ("make", "check-ci-red-history", "STRICT=1"),
+            ),
             (cc.LEDGER[0], cc.LEDGER[1]),
-            "integration: ledger pushed red runs",
+            "integration: observe and ledger pushed red runs",
         ),
         Step(
             "close-verifier-adversarial-audit-after-ledger",

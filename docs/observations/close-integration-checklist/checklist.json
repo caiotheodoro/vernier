@@ -511,7 +511,7 @@
     "created_at": "2026-12-05T21:14:02Z",
     "evidenced_by": "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json",
     "head_sha": "724980b4f708adb4871bfb40861de0d93c1d53af",
-    "in_committed_run_record": false,
+    "in_committed_run_record": true,
     "ledgered": true,
     "owed_to_the_real_close": false,
     "run_id": 47569991540
@@ -522,7 +522,7 @@
     "created_at": "2026-12-05T21:25:41Z",
     "evidenced_by": "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json",
     "head_sha": "a88a8b6eeee6230c1fb38cc8cce66f4e9afda2b9",
-    "in_committed_run_record": false,
+    "in_committed_run_record": true,
     "ledgered": true,
     "owed_to_the_real_close": false,
     "run_id": 47571117296
@@ -533,7 +533,7 @@
     "created_at": "2026-12-05T21:27:48Z",
     "evidenced_by": "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json",
     "head_sha": "e2aeade1dd323d93c058d0de84d11a562cf87cc1",
-    "in_committed_run_record": false,
+    "in_committed_run_record": true,
     "ledgered": true,
     "owed_to_the_real_close": false,
     "run_id": 47571313754
@@ -730,16 +730,16 @@
    "what": "network, read-only; after the run of every pushed head has finished, so no run it lists can still end red. The retake carries forward every branch the committed record names and never fewer runs per branch than it had (D229): ALSO names only a branch the record does not, HEAD_SHA reads exact owed closed commits (D224), and a run committed evidence is filed under \u2014 a held run among them \u2014 refuses the write rather than drop"
   },
   {
-   "command": "make ci-red-history",
+   "command": "make ci-red-history-observe && make ci-red-history && make check-ci-red-history STRICT=1",
    "key": "ci-red-ledger",
-   "kind": "offline-write",
+   "kind": "network-read",
    "proceed_only_when": "`make check-ci-red-history STRICT=1` exits 0; every finished non-success run is copied exactly once",
    "requires": [],
    "retakes": [
     "ci-red-ledger"
    ],
    "step": 15,
-   "what": "offline; `make check-ci-red-history STRICT=1` passes after it"
+   "what": "network, read-only, then offline; the whole-listing observation is taken at the content head before the ledger commit, the run record's finished red rows are copied second, and `make check-ci-red-history STRICT=1` passes before the ledger files are committed alone"
   },
   {
    "command": "make close-verifier-adversarial-audit",

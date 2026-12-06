@@ -1677,12 +1677,12 @@
       "listing": {
         "http_status": 200,
         "pages_read": 4,
-        "runs_read": 377,
+        "runs_read": 378,
         "state": "read to the end",
-        "total_runs": 377
+        "total_runs": 378
       },
-      "newest_run_created_at": "2026-12-06T20:49:58Z",
-      "observed_at": "2026-12-06T20:51:17Z",
+      "newest_run_created_at": "2026-12-06T20:52:23Z",
+      "observed_at": "2026-12-06T20:54:05Z",
       "red_runs_added": [
         47676804292,
         47677099162,
@@ -1697,15 +1697,19 @@
         47678871858,
         47679116953,
         47679248970,
-        47679650724
+        47679650724,
+        47684539339,
+        47684720018,
+        47685178886,
+        47685294283
       ],
-      "red_runs_already_held": 268,
+      "red_runs_already_held": 264,
       "repository": "caiotheodoro/vernier",
       "runs_of_the_commit_itself": [],
-      "runs_on_other_commits": 30,
+      "runs_on_other_commits": 31,
       "runs_on_this_history": 347,
       "runs_since_previous_observation": {
-        "commits": 45,
+        "commits": 46,
         "previous_observation": {
           "observed_at": "2026-12-06T17:14:24Z",
           "taken_at_commit": "2e25eaea5fcaaeff3274810b85ac09dfc8a983db"
@@ -1832,7 +1836,65 @@
           }
         ]
       },
-      "taken_at_commit": "8965e13e6fbef205bd5a8e51f1bbb293e5b440db",
+      "taken_at_commit": "122f1b09e3d992304ad4cf6fcc89d636cbf56d7f",
+      "unfinished": [],
+      "workflow": ".github/workflows/ci.yml"
+    },
+    {
+      "attempt_times": [],
+      "concluded_otherwise": 282,
+      "concluded_success": 65,
+      "earlier_readings_asked_again": [
+        {
+          "listed_under_a_later_attempt": [],
+          "observed_at": "2026-12-03T07:30:09Z",
+          "of_them_listed_now": 207,
+          "runs_it_read_on_its_history": 207,
+          "state": "every run it read on its history is listed now",
+          "taken_at_commit": "e16a99585bafa23cfd2b4d0e7560f224201e295e"
+        },
+        {
+          "listed_under_a_later_attempt": [],
+          "observed_at": "2026-12-03T13:29:45Z",
+          "of_them_listed_now": 217,
+          "runs_it_read_on_its_history": 217,
+          "state": "every run it read on its history is listed now",
+          "taken_at_commit": "52d81ac7e3e8b4956aa5e893aaf51387f8163cd8"
+        },
+        {
+          "listed_under_a_later_attempt": [],
+          "observed_at": "2026-12-03T14:13:56Z",
+          "of_them_listed_now": 218,
+          "runs_it_read_on_its_history": 218,
+          "state": "every run it read on its history is listed now",
+          "taken_at_commit": "21d551adaa40eea5ae2b4c075b5163e9a96095d3"
+        }
+      ],
+      "green_on_a_later_attempt": [],
+      "listing": {
+        "http_status": 200,
+        "pages_read": 4,
+        "runs_read": 379,
+        "state": "read to the end",
+        "total_runs": 379
+      },
+      "newest_run_created_at": "2026-12-06T20:54:42Z",
+      "observed_at": "2026-12-06T20:56:16Z",
+      "red_runs_added": [],
+      "red_runs_already_held": 282,
+      "repository": "caiotheodoro/vernier",
+      "runs_of_the_commit_itself": [],
+      "runs_on_other_commits": 32,
+      "runs_on_this_history": 347,
+      "runs_since_previous_observation": {
+        "commits": 2,
+        "previous_observation": {
+          "observed_at": "2026-12-06T20:54:05Z",
+          "taken_at_commit": "122f1b09e3d992304ad4cf6fcc89d636cbf56d7f"
+        },
+        "runs": []
+      },
+      "taken_at_commit": "5a7c28883b287951adfab2a2bcaefea3055a7410",
       "unfinished": [],
       "workflow": ".github/workflows/ci.yml"
     }
@@ -6634,7 +6696,7 @@
           "name": "validate"
         }
       ],
-      "recorded_from_observation_of": "2026-12-06T20:41:10Z",
+      "recorded_from_observation_of": "2026-12-06T20:54:05Z",
       "run_id": 47685294283,
       "url": "https://github.com/caiotheodoro/vernier/actions/runs/47685294283"
     },
@@ -6664,7 +6726,7 @@
           "name": "validate"
         }
       ],
-      "recorded_from_observation_of": "2026-12-06T20:41:10Z",
+      "recorded_from_observation_of": "2026-12-06T20:54:05Z",
       "run_id": 47685178886,
       "url": "https://github.com/caiotheodoro/vernier/actions/runs/47685178886"
     },
@@ -6695,7 +6757,7 @@
           "name": "validate"
         }
       ],
-      "recorded_from_observation_of": "2026-12-06T20:41:10Z",
+      "recorded_from_observation_of": "2026-12-06T20:54:05Z",
       "run_id": 47684720018,
       "url": "https://github.com/caiotheodoro/vernier/actions/runs/47684720018"
     },
@@ -6728,7 +6790,7 @@
           "name": "validate"
         }
       ],
-      "recorded_from_observation_of": "2026-12-06T20:41:10Z",
+      "recorded_from_observation_of": "2026-12-06T20:54:05Z",
       "run_id": 47684539339,
       "url": "https://github.com/caiotheodoro/vernier/actions/runs/47684539339"
     },
@@ -6762,7 +6824,7 @@
           "name": "validate"
         }
       ],
-      "recorded_from_observation_of": "2026-12-06T20:51:17Z",
+      "recorded_from_observation_of": "2026-12-06T20:54:05Z",
       "run_id": 47679650724,
       "url": "https://github.com/caiotheodoro/vernier/actions/runs/47679650724"
     },
@@ -6794,7 +6856,7 @@
           "name": "validate"
         }
       ],
-      "recorded_from_observation_of": "2026-12-06T20:51:17Z",
+      "recorded_from_observation_of": "2026-12-06T20:54:05Z",
       "run_id": 47679116953,
       "url": "https://github.com/caiotheodoro/vernier/actions/runs/47679116953"
     },
@@ -6824,7 +6886,7 @@
           "name": "validate"
         }
       ],
-      "recorded_from_observation_of": "2026-12-06T20:51:17Z",
+      "recorded_from_observation_of": "2026-12-06T20:54:05Z",
       "run_id": 47677412345,
       "url": "https://github.com/caiotheodoro/vernier/actions/runs/47677412345"
     },
@@ -6856,7 +6918,7 @@
           "name": "validate"
         }
       ],
-      "recorded_from_observation_of": "2026-12-06T20:51:17Z",
+      "recorded_from_observation_of": "2026-12-06T20:54:05Z",
       "run_id": 47677259681,
       "url": "https://github.com/caiotheodoro/vernier/actions/runs/47677259681"
     },
@@ -6888,7 +6950,7 @@
           "name": "validate"
         }
       ],
-      "recorded_from_observation_of": "2026-12-06T20:51:17Z",
+      "recorded_from_observation_of": "2026-12-06T20:54:05Z",
       "run_id": 47676804292,
       "url": "https://github.com/caiotheodoro/vernier/actions/runs/47676804292"
     },
@@ -6920,7 +6982,7 @@
           "name": "validate"
         }
       ],
-      "recorded_from_observation_of": "2026-12-06T20:51:17Z",
+      "recorded_from_observation_of": "2026-12-06T20:54:05Z",
       "run_id": 47678871858,
       "url": "https://github.com/caiotheodoro/vernier/actions/runs/47678871858"
     },
@@ -6952,7 +7014,7 @@
           "name": "validate"
         }
       ],
-      "recorded_from_observation_of": "2026-12-06T20:51:17Z",
+      "recorded_from_observation_of": "2026-12-06T20:54:05Z",
       "run_id": 47678641462,
       "url": "https://github.com/caiotheodoro/vernier/actions/runs/47678641462"
     },
@@ -6984,7 +7046,7 @@
           "name": "validate"
         }
       ],
-      "recorded_from_observation_of": "2026-12-06T20:51:17Z",
+      "recorded_from_observation_of": "2026-12-06T20:54:05Z",
       "run_id": 47677935789,
       "url": "https://github.com/caiotheodoro/vernier/actions/runs/47677935789"
     },
@@ -7017,7 +7079,7 @@
           "name": "validate"
         }
       ],
-      "recorded_from_observation_of": "2026-12-06T20:51:17Z",
+      "recorded_from_observation_of": "2026-12-06T20:54:05Z",
       "run_id": 47679248970,
       "url": "https://github.com/caiotheodoro/vernier/actions/runs/47679248970"
     },
@@ -7049,7 +7111,7 @@
           "name": "validate"
         }
       ],
-      "recorded_from_observation_of": "2026-12-06T20:51:17Z",
+      "recorded_from_observation_of": "2026-12-06T20:54:05Z",
       "run_id": 47678367782,
       "url": "https://github.com/caiotheodoro/vernier/actions/runs/47678367782"
     },
@@ -7081,7 +7143,7 @@
           "name": "validate"
         }
       ],
-      "recorded_from_observation_of": "2026-12-06T20:51:17Z",
+      "recorded_from_observation_of": "2026-12-06T20:54:05Z",
       "run_id": 47678233384,
       "url": "https://github.com/caiotheodoro/vernier/actions/runs/47678233384"
     },
@@ -7113,7 +7175,7 @@
           "name": "validate"
         }
       ],
-      "recorded_from_observation_of": "2026-12-06T20:51:17Z",
+      "recorded_from_observation_of": "2026-12-06T20:54:05Z",
       "run_id": 47678150238,
       "url": "https://github.com/caiotheodoro/vernier/actions/runs/47678150238"
     },
@@ -7145,7 +7207,7 @@
           "name": "validate"
         }
       ],
-      "recorded_from_observation_of": "2026-12-06T20:51:17Z",
+      "recorded_from_observation_of": "2026-12-06T20:54:05Z",
       "run_id": 47677246408,
       "url": "https://github.com/caiotheodoro/vernier/actions/runs/47677246408"
     },
@@ -7177,7 +7239,7 @@
           "name": "validate"
         }
       ],
-      "recorded_from_observation_of": "2026-12-06T20:51:17Z",
+      "recorded_from_observation_of": "2026-12-06T20:54:05Z",
       "run_id": 47677099162,
       "url": "https://github.com/caiotheodoro/vernier/actions/runs/47677099162"
     },

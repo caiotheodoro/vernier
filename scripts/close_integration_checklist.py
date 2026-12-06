@@ -170,7 +170,7 @@ def _kind(key: str, phase: cc.Phase | None) -> str:
         return "gate"
     if phase.push:
         return "push"
-    if phase.pushed or "<this branch>" in phase.command or phase.key in ("ci-runs-record", "ci-record-close"):
+    if phase.pushed or "<this branch>" in phase.command or "ci-red-history-observe" in phase.command or phase.key in ("ci-runs-record", "ci-record-close"):
         return "network-read"
     if phase.writes:
         return "offline-write"

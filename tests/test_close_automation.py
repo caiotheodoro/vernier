@@ -180,6 +180,14 @@ def test_the_automation_never_pushes_a_candidate_or_closed_head_with_stale_close
     keys = [step.key for step in before]
     assert keys.index("owner-decision-dossier") < keys.index("privacy-absence") < keys.index("paper-stamp") < keys.index("push-2-freshness-gate") < keys.index("push-2")
     assert keys.index("ci-red-ledger") < keys.index("close-verifier-adversarial-audit-after-ledger") < keys.index("close-runs-settled") < keys.index("privacy-absence")
+    ledger = before[keys.index("ci-red-ledger")]
+    assert ledger.commands == (
+        ("make", "ci-red-history-observe"),
+        ("make", "ci-red-history"),
+        ("make", "check-ci-red-history", "STRICT=1"),
+    )
+    assert ledger.writes == (cc.LEDGER[0], cc.LEDGER[1])
+    assert ledger.commit_message == "integration: observe and ledger pushed red runs"
     artifacts = before[keys.index("close-verifier-adversarial-audit-after-ledger")]
     assert artifacts.commands == (("make", "close-verifier-adversarial-audit"),)
     assert artifacts.commit_message == "integration: retake adversarial close audit after red ledger"
@@ -283,7 +291,14 @@ def test_recovery_cannot_restart_without_a_forward_fix_commit(repo: Path) -> Non
     _git(repo, "commit", "-q", "-m", "fix the red candidate")
     automation.run_phase10(timeout_minutes=1)
     assert calls[0][:2] == ("make", "check-owner-decision-dossier")
-    assert [argv[:2] for argv in calls[1:4]] == [("make", "ci-runs-all"), ("make", "ci-runs-status"), ("make", "ci-red-history")]
+    assert [argv[:2] for argv in calls[1:6]] == [
+        ("make", "ci-runs-all"),
+        ("make", "ci-runs-status"),
+        ("make", "ci-red-history-observe"),
+        ("make", "ci-red-history"),
+        ("make", "check-ci-red-history"),
+    ]
+    assert calls[5][2:] == ("STRICT=1",)
     assert calls[-1][:2] == ("git", "push")
 
 
