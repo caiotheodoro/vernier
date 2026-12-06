@@ -7,7 +7,8 @@ one was committed and later removed, so it is still in history; or its *text* wa
 public document. Each is a separate check here, and each fails closed.
 
 A finding never prints private content: a leaked line is reported as the public file and line
-that carries it plus a 12-hex digest of the private line.
+that carries it plus a 12-hex digest of the private line. A one-member hosted validation-log
+zip is scanned through its in-memory `validate.log` member rather than as opaque outer bytes (D252).
 """
 
 from __future__ import annotations
@@ -19,6 +20,8 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+
+import validation_log_zip as vzip
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 
@@ -145,20 +148,32 @@ def check_content_leak(root: Path) -> list[str]:
     findings = []
     for path in _public_files(root):
         try:
-            text = path.read_text(encoding="utf-8")
-        except (UnicodeDecodeError, OSError):
+            data = path.read_bytes()
+        except OSError:
             continue
-        for number, raw in enumerate(text.splitlines(), start=1):
-            norm = _normalise(raw)
-            if len(norm) < MIN_LEAK_CHARS:
+        rel = path.relative_to(root).as_posix()
+        payload, payload_error = vzip.single_member_payload(data)
+        texts: list[tuple[str, str]] = []
+        if payload_error is None and payload is not None:
+            # A rule-15 artifact is a binary zip outside and one text validation log inside.
+            # Scanning only the outer bytes would let a private line hide in the compressed log.
+            texts.append((f"{rel}!{vzip.VALIDATION_LOG_MEMBER}", payload.decode("utf-8", errors="replace")))
+        else:
+            try:
+                texts.append((rel, data.decode("utf-8")))
+            except UnicodeDecodeError:
                 continue
-            digest = private.get(norm)
-            if digest is None:
-                # A private line quoted inside a longer public line.
-                digest = next((d for line, d in private.items() if line in norm), None)
-            if digest is not None:
-                rel = path.relative_to(root)
-                findings.append(f"private text in public file: {rel}:{number} (line digest {digest})")
+        for label, text in texts:
+            for number, raw in enumerate(text.splitlines(), start=1):
+                norm = _normalise(raw)
+                if len(norm) < MIN_LEAK_CHARS:
+                    continue
+                digest = private.get(norm)
+                if digest is None:
+                    # A private line quoted inside a longer public line.
+                    digest = next((d for line, d in private.items() if line in norm), None)
+                if digest is not None:
+                    findings.append(f"private text in public file: {label}:{number} (line digest {digest})")
     return findings
 
 

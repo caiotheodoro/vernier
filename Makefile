@@ -851,7 +851,7 @@ evidence-archive-pending:  ## Offline (D159): runs an archived report names with
 check-branch-reconcile:  ## Offline, writes nothing (D152): recompute every record under docs/observations/branch-reconcile/ from its three commits. Says so, and passes, when a clone lacks them; REQUIRE=1 fails instead.
 	python3 scripts/reconcile_worker_branch.py check $(if $(REQUIRE),--require-commits,)
 
-release-hygiene:  ## Nothing oversized, ignored-but-tracked, credential-named or image-bearing is tracked or staged under hf/ or space/dist/.
+release-hygiene:  ## Nothing oversized, ignored-but-tracked, credential-named or image-bearing is tracked or staged under hf/ or space/dist/. The only zip exception is the narrow rule-15 hosted-validation-log evidence shape (D252).
 	python3 scripts/check_release_hygiene.py
 
 check-deterministic:  ## Regenerate every deterministic artifact and compare with the committed bytes (tree restored afterwards). SLOW=1 adds the network half: the DINOv2 re-extraction, compared numerically (D127).

@@ -217,7 +217,6 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import io
 import json
 import os
 import re
@@ -225,13 +224,13 @@ import subprocess
 import sys
 import urllib.error
 import urllib.request
-import zipfile
 from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 import validation_log as vlog
+import validation_log_zip as vzip
 
 _ROOT = Path(__file__).resolve().parent.parent
 
@@ -643,15 +642,9 @@ def inspect_hosted_validation_log_zip(data: bytes) -> tuple[dict[str, Any], list
     into an artifact this rule vouches for.
     """
     facts: dict[str, Any] = {"zip_sha256": sha256(data), "zip_bytes": len(data)}
-    try:
-        with zipfile.ZipFile(io.BytesIO(data)) as archive:
-            infos = [info for info in archive.infolist() if not info.is_dir()]
-            if len(infos) != 1 or infos[0].filename != VALIDATION_LOG_MEMBER:
-                names = ", ".join(info.filename for info in infos) or "none"
-                return facts, [f"the zip does not hold exactly one member named {VALIDATION_LOG_MEMBER} (members: {names})"]
-            payload = archive.read(infos[0])
-    except (OSError, RuntimeError, zipfile.BadZipFile) as exc:
-        return facts, [f"the artifact bytes are not a readable zip: {exc}"]
+    payload, container_error = vzip.single_member_payload(data, VALIDATION_LOG_MEMBER)
+    if container_error is not None or payload is None:
+        return facts, [container_error or "the artifact bytes are not a readable zip"]
     facts["member"] = {
         "name": VALIDATION_LOG_MEMBER,
         "sha256": sha256(payload),

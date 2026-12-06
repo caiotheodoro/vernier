@@ -13,12 +13,15 @@ from __future__ import annotations
 
 import dataclasses
 import hashlib
+import io
 import json
 import os
 import re
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -29,8 +32,10 @@ import check_deterministic_artifacts as det  # noqa: E402
 import check_frozen  # noqa: E402
 import check_release_hygiene as hygiene  # noqa: E402
 import ci_provenance  # noqa: E402
+import evidence_archive  # noqa: E402
 import privacy_gate  # noqa: E402
 import secret_scan  # noqa: E402
+import validation_log as vlog  # noqa: E402
 
 
 def _git(root: Path, *args: str) -> str:
@@ -124,6 +129,16 @@ def test_privacy_gate_fails_on_private_text_quoted_in_a_public_file_without_prin
     captured = capsys.readouterr()
     assert "private text in public file: docs/WRITEUP.md:2" in captured.err
     assert "outreach" not in (captured.out + captured.err).lower()
+
+
+def test_privacy_gate_scans_the_validate_log_inside_a_one_member_zip(repo: Path) -> None:
+    _with_private(repo)
+    payload = f"prefix\n{_PRIVATE_LINE}\n".encode()
+    (repo / "docs" / "artifact.zip").write_bytes(_zip_member_bytes(payload))
+    _git(repo, "add", "docs/artifact.zip")
+    findings, _ = privacy_gate.run(repo, require_history=True)
+    assert any(f.startswith("private text in public file: docs/artifact.zip!validate.log:2") for f in findings)
+    assert all(_PRIVATE_LINE not in f for f in findings)
 
 
 def test_privacy_gate_scans_untracked_release_trees(repo: Path) -> None:
@@ -223,6 +238,18 @@ def test_secret_scan_worktree_and_history(repo: Path, capsys: pytest.CaptureFixt
     captured = capsys.readouterr()
     assert "huggingface-token: blob " in captured.err and "(cloud.sh):1" in captured.err
     assert secret not in captured.out + captured.err
+
+
+def test_secret_scan_scans_the_validate_log_inside_a_one_member_zip_in_worktree_and_history(repo: Path) -> None:
+    secret = _SECRETS["github-token"]
+    payload = f"output\ntoken: {secret}\n".encode()
+    (repo / "artifact.zip").write_bytes(_zip_member_bytes(payload))
+    _commit(repo, "zipped log")
+    worktree, _ = secret_scan.scan_worktree(repo)
+    assert any(f.rule == "github-token" and f.where == "artifact.zip!validate.log:2" for f in worktree)
+    history, _, _ = secret_scan.scan_history(repo, {})
+    assert any(f.rule == "github-token" and "(artifact.zip!validate.log):2" in f.where for f in history)
+    assert all(secret not in f.render() for f in [*worktree, *history])
 
 
 def _side_branch_fixture(repo: Path, body: str) -> str:
@@ -407,11 +434,159 @@ def test_freeze_gate_fails_without_a_manifest(repo: Path) -> None:
 # --- release hygiene -----------------------------------------------------------------------------
 
 _JPEG = b"\xff\xd8\xff\xe0" + b"\x00" * 64
+_VZIP_HEAD = "a" * 40
+_VZIP_RUN_ID = 47569991540
+_VZIP_ARTIFACT_ID = 123456789
+
+
+def _zip_member_bytes(payload: bytes, *, extra_member: bool = False, comment: bytes = b"") -> bytes:
+    out = io.BytesIO()
+    with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr("validate.log", payload)
+        if extra_member:
+            archive.writestr("extra.txt", b"extra\n")
+        archive.comment = comment
+    return out.getvalue()
+
+
+def _canonical_validation_log(body: str = "ok\n") -> bytes:
+    text = (
+        f"validation-log-v2 start=2026-01-01T00:00:00Z head={_VZIP_HEAD} python=Python 3.11.9 "
+        "python_executable=/usr/bin/python cwd=/tmp/repo worktree=clean command=make validate\n"
+        + body
+        + "validation-log-v2 rc=0 end=2026-01-01T00:00:01Z\n"
+    )
+    return text.encode()
+
+
+def _validation_zip_entry(data: bytes, payload: bytes) -> dict[str, Any]:
+    digest = hashlib.sha256(data).hexdigest()
+    payload_digest = hashlib.sha256(payload).hexdigest()
+    provenance = vlog.parse_provenance(payload.decode())
+    assert provenance is not None
+    artifact_name = f"validation-log-{_VZIP_HEAD}"
+    return {
+        "object": f"docs/archive/objects/{digest}.zip",
+        "sha256": digest,
+        "bytes": len(data),
+        "kind": evidence_archive.HOSTED_VALIDATION_LOG,
+        "title": f"validation log artifact of run {_VZIP_RUN_ID}",
+        "run": {
+            "id": _VZIP_RUN_ID,
+            "head_branch": "hillclimb/test",
+            "head_sha": _VZIP_HEAD,
+            "status": "completed",
+            "conclusion": "success",
+            "validate_job": {
+                "name": "validate",
+                "conclusion": "success",
+                "step": evidence_archive.VALIDATE_STEP_NAME,
+                "step_conclusion": "success",
+            },
+        },
+        "artifact": {
+            "id": _VZIP_ARTIFACT_ID,
+            "name": artifact_name,
+            "size_in_bytes": len(data),
+            "digest": f"sha256:{digest}",
+            "expired": False,
+            "created_at": "2026-01-01T00:00:02Z",
+            "expires_at": "2026-02-01T00:00:02Z",
+        },
+        "validation_log": {
+            "member": "validate.log",
+            "sha256": payload_digest,
+            "bytes": len(payload),
+            "lines": len(payload.splitlines()),
+            "provenance": provenance,
+        },
+        "source": {
+            "api": f"https://api.github.com/repos/caiotheodoro/vernier/actions/artifacts/{_VZIP_ARTIFACT_ID}",
+            "zip_api": f"https://api.github.com/repos/caiotheodoro/vernier/actions/artifacts/{_VZIP_ARTIFACT_ID}/zip",
+            "retrieved_utc": "2026-01-01T00:00:03Z",
+        },
+    }
+
+
+def _stage_validation_zip(repo: Path, data: bytes, entry: dict[str, Any] | None, *, object_path: str | None = None) -> str:
+    rel = object_path or (str(entry["object"]) if entry is not None else f"docs/archive/objects/{hashlib.sha256(data).hexdigest()}.zip")
+    path = repo / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+    objects = [] if entry is None else [entry]
+    (repo / "docs" / "archive").mkdir(parents=True, exist_ok=True)
+    (repo / "docs" / "archive" / "MANIFEST.json").write_text(json.dumps({"schema": "test", "objects": objects}) + "\n")
+    _git(repo, "add", "-A")
+    return rel
 
 
 def test_release_hygiene_passes_on_a_clean_repo(repo: Path) -> None:
     findings, n_tracked, _ = hygiene.check_tracked(repo)
     assert findings == [] and n_tracked == 2
+
+
+def test_release_hygiene_exempts_a_simple_rule15_validation_log_zip(repo: Path) -> None:
+    payload = _canonical_validation_log()
+    data = _zip_member_bytes(payload)
+    entry = _validation_zip_entry(data, payload)
+    rel = _stage_validation_zip(repo, data, entry)
+    findings, _, _ = hygiene.check_tracked(repo)
+    assert findings == [], findings
+    assert hygiene._is_exempted_validation_log_zip(rel, data, hygiene._hosted_validation_log_entries(repo))
+
+
+@pytest.mark.parametrize(
+    "case",
+    [
+        "unregistered",
+        "extra-member",
+        "embedded-image",
+        "trailing-bytes",
+        "archive-comment",
+        "central-padding",
+        "local-size-mismatch",
+    ],
+)
+def test_release_hygiene_does_not_exempt_a_zip_outside_the_narrow_rule15_shape(repo: Path, case: str) -> None:
+    body = "ok\n"
+    if case == "embedded-image":
+        body = "/9j/4AAQ" + "A" * 80 + "\n"
+    payload = _canonical_validation_log(body)
+    data = _zip_member_bytes(
+        payload,
+        extra_member=case == "extra-member",
+        comment=b"comment" if case == "archive-comment" else b"",
+    )
+    if case == "trailing-bytes":
+        data += b"trailing"
+    if case == "central-padding":
+        eocd = data.rfind(b"PK\x05\x06")
+        data = data[:eocd] + b"x" + data[eocd:]
+    if case == "local-size-mismatch":
+        mutable = bytearray(data)
+        mutable[18:22] = (int.from_bytes(mutable[18:22], "little") + 1).to_bytes(4, "little")
+        data = bytes(mutable)
+    entry = None if case == "unregistered" else _validation_zip_entry(data, payload)
+    rel = _stage_validation_zip(repo, data, entry)
+    findings, _, _ = hygiene.check_tracked(repo)
+    assert f"{rel}: forbidden file type" in findings
+
+
+def test_release_hygiene_does_not_exempt_the_right_zip_under_the_wrong_content_address(repo: Path) -> None:
+    payload = _canonical_validation_log()
+    data = _zip_member_bytes(payload)
+    entry = _validation_zip_entry(data, payload)
+    wrong = f"docs/archive/objects/{'0' * 64}.zip"
+    entry["object"] = wrong
+    rel = _stage_validation_zip(repo, data, entry, object_path=wrong)
+    findings, _, _ = hygiene.check_tracked(repo)
+    assert f"{rel}: forbidden file type" in findings
+
+
+def test_the_committed_rule15_validation_log_zips_are_not_release_hygiene_findings() -> None:
+    findings, _, _ = hygiene.check_tracked(_REPO)
+    zip_findings = [f for f in findings if f.startswith("docs/archive/objects/") and f.endswith(": forbidden file type")]
+    assert zip_findings == []
 
 
 def test_release_hygiene_fails_on_a_force_added_ignored_file(repo: Path) -> None:
