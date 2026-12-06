@@ -7490,7 +7490,7 @@ Written on `hillclimb/w18/vernier-red-w17-run-ledgering-rehearsal-extension`, cu
 **Reversal.** Revert this lane's commits in reverse order. The input excerpt, rehearsal script, generated packet, tests, Makefile targets, retaken Space statistics and this entry go together. No real run-record or red-ledger entry needs undoing because this lane wrote none. Reverting does not make any of the five hosted runs green, does not erase their pushed history, and does not close the verifier's blocking findings; it only removes this scratch preparation for handling them truthfully.
 
 
-## D252 — The real post-delete validation rehearsal has an exact integration execution package, still unexecuted (2026-12-06 UTC)
+## D255 — The real post-delete validation rehearsal has an exact integration execution package, still unexecuted (2026-12-06 UTC)
 
 Written on `hillclimb/w18/vernier-real-postdelete-validation-rehearsal-execution-readiness`, from the pushed seventeenth-integration head. Post hoc operational and audit infrastructure only. No registered analysis, label, membership file, frozen input, registered record, registered section or lock file is changed; no owner question, waiver question, held-run disposition or scientific result is decided. This entry does **not** close the wave-17 verifier's B4: no real post-delete validation rehearsal was run on wave-17 or wave-18 content in this lane.
 
