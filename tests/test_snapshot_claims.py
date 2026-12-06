@@ -242,6 +242,9 @@ def test_no_document_is_both_held_and_exempt() -> None:
     archived = {rel for rel in sc.named_in() if evidence_archive.is_object(_ROOT, rel)}
     assert set(sc.named_in()) <= set(sc.CLAIM_DOCS) | set(sc.NOT_HELD) | archived
     assert not archived & (set(sc.CLAIM_DOCS) | set(sc.NOT_HELD))
+    negative = "docs/observations/waiver-rehearsal/w19-failed-HISTORY-WAIVER-FOLLOWUP.md"
+    assert negative in sc.named_in() and negative in sc.NOT_HELD and negative not in sc.CLAIM_DOCS
+    assert "negative evidence" in sc.NOT_HELD[negative]
 
 
 def test_the_archive_index_is_classified_as_an_index_not_as_an_archived_object() -> None:
