@@ -52,7 +52,7 @@
   "decision": "D186",
   "families": {
     "control": {
-      "n": 68,
+      "n": 69,
       "refused_by": {
         "prose-argument-closed": 8,
         "prose-clause-closed": 10,
@@ -164,9 +164,9 @@
       "refused_by_the_gate": 5
     }
   },
-  "fuzz_report_sha256": "af2238a5cb721d312b35a2eda2d75daa5e237966ab1715b84dc589db1c4e94ae",
+  "fuzz_report_sha256": "56227ca442e6a808cc052b963549ddd005c1e523cbd44107ca264eb4997b4e6f",
   "fuzzer_sha256": "e76677dbbe1793149142e84c3be2d9220c20a1f3ccb731dce171e9be59e76b32",
-  "gate_sha256": "f47eb9b26306dfb6c1b92c4f73da26111043f718b16f16545f23da84340facc9",
+  "gate_sha256": "1703a59feb1b2e73248ad709ab185d284293514277695ac0750ef281ad08cb74",
   "heldout_3": {
     "lists": "scripts/registered_boundary_heldout_3.py",
     "lists_commit": "6b6c5a32795ffbaabf79c64d95fea47102969764",
@@ -1200,6 +1200,12 @@
       "id": "control:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:added.a contradictory same attempt is detected",
       "refused_by": [],
       "what": "docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json: boolean `added.a contradictory same attempt is detected` = true, a key listed for this record"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.close_judgement_refuses_every_red_head",
+      "refused_by": [],
+      "what": "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json: boolean `added.close_judgement_refuses_every_red_head` = true, a key listed for this record"
     },
     {
       "family": "prose-heldout-3",

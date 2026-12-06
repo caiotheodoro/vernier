@@ -186,9 +186,9 @@ def _with_docs(repo: Path) -> None:
             (repo / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(source, repo / rel)
     for source in (_REPO / "docs" / "observations" / "hf-rollback").glob("*.json"):
-        rel = source.relative_to(_REPO)
-        (repo / rel).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy(source, repo / rel)
+        rollback_rel = source.relative_to(_REPO)
+        (repo / rollback_rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(source, repo / rollback_rel)
     for name in ("owner_decision_dossier.py", "post_delete_cascade.py"):
         shutil.copy(_REPO / "scripts" / name, repo / "scripts" / name)
     _commit(repo, "docs")

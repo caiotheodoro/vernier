@@ -1716,6 +1716,46 @@
       "title": "validate.log, cited by the wave 8 independent verifier report"
     },
     {
+      "also_cited_by": [
+        "docs/archive/objects/bb9522310932308be803a4657a5bec3e7fcaef5304bcfdf40bd1acfbb989221e.md"
+      ],
+      "archived": {
+        "at_commit": "33659eefb284bdb18002536ed29e081ae9dc4fc5",
+        "utc": "2026-12-06T03:20:50Z"
+      },
+      "bytes": 135,
+      "cited_as": "/tmp/w16-postdelete-rehearsal.log",
+      "cited_by": "docs/archive/objects/79dd99369dd27a1d7c4459a2b98a83bf458146130b7bf03caa15a8524e2a9fb5.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/46eadbabdb8baa0c65dd0637ad2ad46cc330b727a1a902e77babf44d9c6872b5.log",
+      "sha256": "46eadbabdb8baa0c65dd0637ad2ad46cc330b727a1a902e77babf44d9c6872b5",
+      "source": {
+        "file_name": "w16-postdelete-rehearsal.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "w16-postdelete-rehearsal.log, cited by the wave 16 independent verifier report"
+    },
+    {
+      "also_cited_by": [
+        "docs/archive/objects/bb9522310932308be803a4657a5bec3e7fcaef5304bcfdf40bd1acfbb989221e.md"
+      ],
+      "archived": {
+        "at_commit": "33659eefb284bdb18002536ed29e081ae9dc4fc5",
+        "utc": "2026-12-06T03:20:51Z"
+      },
+      "bytes": 58109,
+      "cited_as": "/tmp/w16-waiver-validate.log",
+      "cited_by": "docs/archive/objects/79dd99369dd27a1d7c4459a2b98a83bf458146130b7bf03caa15a8524e2a9fb5.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/f186836fb2953690774f5271c78edd77c506f592b0a787a3b3ff00544f8908de.log",
+      "sha256": "f186836fb2953690774f5271c78edd77c506f592b0a787a3b3ff00544f8908de",
+      "source": {
+        "file_name": "w16-waiver-validate.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "w16-waiver-validate.log, cited by the wave 16 independent verifier report"
+    },
+    {
       "artifact": {
         "created_at": "2026-12-05T21:55:59Z",
         "digest": "sha256:78283fd8cc9ab62d731cccd73ad28c5031a484cce933ff817049ff09a54c63bf",

@@ -131,10 +131,12 @@ author read those bytes. It is the file found under the name the report gives, o
 that wrote the report, and the manifest dates the copy. Size is capped (`CITED_MAX_BYTES`):
 the archive is for the lines a claim rests on, not for bulk.
 
-10. **A cited file is named by the report it is filed under.** Its `cited_by` is one archived
-    report; its `cited_as` is, character for character, part of one line of that report, and
-    either ends with the file's own name or names a directory (ends with `/`) the file was
-    in; it was archived at a commit that descends from the one the report is about.
+10. **A cited file is named by every report it is filed under.** Its `cited_by` is one archived
+    report; when two reports cite the same bytes under the same words, the later report is in
+    `also_cited_by` rather than duplicating the content-addressed object. Every associated report
+    is archived; the entry's `cited_as` is, character for character, part of one line of each,
+    and either ends with the file's own name or names a directory (ends with `/`) the file was
+    in; it was archived at a commit that descends from the one the primary report is about.
 
 Three additions of the wave-14 archive lane (w13 verifier N5; no entry of `docs/DECISIONS.md`
 yet, for the reason above: the integration that merges this writes it).
@@ -306,7 +308,7 @@ NOT_HELD_REASONS = {
 }
 # A backticked word of a report that is spelled like a scratch file or a work directory: a path
 # under .git/, a directory of files written beside the reports, or a bare *.log / *.summary name.
-SCRATCH_CITATION = re.compile(r"`((?:\.git/[\w./{},-]+)|(?:[\w./{},-]*-files/[\w./{},-]*)|(?:[\w.{},-]+\.(?:log|summary)))`")
+SCRATCH_CITATION = re.compile(r"`((?:\.git/[\w./{},-]+)|(?:[\w./{},-]*-files/[\w./{},-]*)|(?:(?:/[\w./{},-]+|[\w.{},-]+)\.(?:log|summary)))(?::\d+(?:-\d+)?)?`")
 _INTEGRATED_BRANCH = re.compile(rf"hillclimb/w(\d+)-integrated-{PROJECT}")
 SETTLED_BY_RUN = "run"
 SETTLED_BY_LOG_LINE = "log-line"
@@ -460,6 +462,11 @@ def add_report(root: Path, source: Path, *, role: str, wave: int, branch: str, c
     return rel
 
 
+def _cited_reports(entry: dict[str, Any]) -> list[str]:
+    """Every report object a cited-file entry is filed under, primary first."""
+    return [str(entry.get("cited_by")), *[str(x) for x in entry.get("also_cited_by") or []]]
+
+
 def add_cited(root: Path, source: Path, *, cited_by: str, cited_as: str | None, now: str | None = None) -> str:
     """Archive one file a report cites, byte for byte, filed under that report. Offline."""
     why_not = history_available(root)
@@ -495,8 +502,27 @@ def add_cited(root: Path, source: Path, *, cited_by: str, cited_as: str | None, 
         "archived": {"at_commit": _git(root, "rev-parse", "HEAD").stdout.decode().strip(), "utc": now or datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")},
     }
     entry["object"] = f"{OBJECTS}/{entry['sha256']}{source.suffix}"
-    if any(e["sha256"] == entry["sha256"] for e in manifest["objects"]):
-        raise SystemExit(f"evidence-archive: these bytes are already archived as {entry['object']}")
+    existing = next((e for e in manifest["objects"] if e["sha256"] == entry["sha256"]), None)
+    if existing is not None:
+        same_citation = (
+            existing.get("kind") == CITED
+            and str(existing.get("object")) == str(entry["object"])
+            and str(existing.get("cited_as")) == str(entry["cited_as"])
+            and str((existing.get("source") or {}).get("file_name")) == str(entry["source"]["file_name"])
+        )
+        if not same_citation:
+            raise SystemExit(f"evidence-archive: these bytes are already archived as {entry['object']}")
+        if report["object"] in _cited_reports(existing):
+            raise SystemExit(f"evidence-archive: these bytes are already filed under that report as {entry['object']}")
+        before = list(existing.get("also_cited_by") or [])
+        existing["also_cited_by"] = [*before, report["object"]]
+        reports = {e["object"]: e for e in manifest["objects"] if e.get("kind") == REPORT}
+        refused = _cited_entry_errors(root, reports, existing, head=str(entry["archived"]["at_commit"]))
+        if refused:
+            existing["also_cited_by"] = before
+            raise SystemExit("evidence-archive: " + "; ".join(refused))
+        _write_manifest(root, manifest)
+        return str(existing["object"])
     refused = _cited_entry_errors(root, {report["object"]: report}, entry, head=str(entry["archived"]["at_commit"]))
     if refused:
         raise SystemExit("evidence-archive: " + "; ".join(refused))
@@ -509,28 +535,36 @@ def add_cited(root: Path, source: Path, *, cited_by: str, cited_as: str | None, 
 def _cited_entry_errors(root: Path, reports: dict[str, dict[str, Any]], entry: dict[str, Any], *, head: str | None) -> list[str]:
     """Rule 10, for one entry. `reports` is object path -> manifest entry of every archived report."""
     rel = str(entry.get("object"))
-    report = reports.get(str(entry.get("cited_by")))
-    if report is None:
+    associations = _cited_reports(entry)
+    errors: list[str] = []
+    if not associations or not associations[0] or associations[0] == "None":
         return [f"{rel}: a cited file is filed under one archived report, and {entry.get('cited_by')!r} is not one"]
-    errors = []
+    if len(set(associations)) != len(associations) or not isinstance(entry.get("also_cited_by") or [], list):
+        errors.append(f"{rel}: the reports a cited file is filed under repeat or are not a list")
     words = str(entry.get("cited_as"))
     name = str(entry.get("source", {}).get("file_name"))
-    text = (root / report["object"]).read_text() if (root / report["object"]).is_file() else ""
-    if _quoted_line(text, words) is None:
-        errors.append(f"{rel}: the {report['title']} does not have the words {words!r} on one line: it does not cite this file under that name")
     if not name or "/" in name or not (words.endswith("/") or words.endswith(name)):
         errors.append(f"{rel}: the words it is cited as, {words!r}, neither end with the file's name ({name!r}) nor name a directory")
     if entry.get("source", {}).get("written") != CITED_WRITTEN or Path(rel).suffix not in CITED_SUFFIXES or int(entry.get("bytes") or 0) > CITED_MAX_BYTES:
         errors.append(f"{rel}: not a cited file as `add-cited` writes one (the provenance sentence, the suffix or the size)")
     at = str(entry.get("archived", {}).get("at_commit"))
-    about = str(report.get("describes", {}).get("commit"))
-    if not _FULL_COMMIT.fullmatch(at):
-        errors.append(f"{rel}: the manifest does not give the commit it was archived at as a full id")
-    elif head is not None:
-        if not _is_commit(root, at) or not _is_ancestor(root, at, head):
-            errors.append(f"{rel}: HEAD does not descend from the commit it was archived at, {at[:12]}")
-        elif _is_commit(root, about) and not _is_ancestor(root, about, at):
-            errors.append(f"{rel}: archived at {at[:12]}, which does not descend from the commit its report is about, {about[:12]}")
+    for index, report_key in enumerate(associations):
+        report = reports.get(report_key)
+        if report is None:
+            errors.append(f"{rel}: a cited file is filed under one archived report, and {report_key!r} is not one")
+            continue
+        text = (root / report["object"]).read_text() if (root / report["object"]).is_file() else ""
+        if _quoted_line(text, words) is None:
+            errors.append(f"{rel}: the {report['title']} does not have the words {words!r} on one line: it does not cite this file under that name")
+        if index == 0:
+            about = str(report.get("describes", {}).get("commit"))
+            if not _FULL_COMMIT.fullmatch(at):
+                errors.append(f"{rel}: the manifest does not give the commit it was archived at as a full id")
+            elif head is not None:
+                if not _is_commit(root, at) or not _is_ancestor(root, at, head):
+                    errors.append(f"{rel}: HEAD does not descend from the commit it was archived at, {at[:12]}")
+                elif _is_commit(root, about) and not _is_ancestor(root, about, at):
+                    errors.append(f"{rel}: archived at {at[:12]}, which does not descend from the commit its report is about, {about[:12]}")
     return errors
 
 
@@ -882,7 +916,7 @@ def _not_held_key(declaration: dict[str, Any]) -> tuple[str, str]:
 def not_held_errors(root: Path, manifest: dict[str, Any], *, head: str | None) -> list[str]:
     """Rule 13."""
     reports = {e["object"]: e for e in manifest["objects"] if e.get("kind") == REPORT}
-    held = {(str(e.get("cited_by")), str(e.get("cited_as"))) for e in manifest["objects"] if e.get("kind") == CITED}
+    held = {(report, str(e.get("cited_as"))) for e in manifest["objects"] if e.get("kind") == CITED for report in _cited_reports(e)}
     findings: list[str] = []
     seen: set[tuple[str, str]] = set()
     for declaration in manifest.get("not_held") or []:
@@ -950,7 +984,7 @@ def citation_coverage(root: Path, manifest: dict[str, Any], wave: int | None = N
     wave = max(int(e["wave"]) for e in reports) if wave is None else wave
     out: list[dict[str, Any]] = []
     for report in sorted((e for e in reports if int(e["wave"]) == wave), key=lambda e: str(e.get("role"))):
-        cited = [e for e in manifest["objects"] if e.get("kind") == CITED and e.get("cited_by") == report["object"]]
+        cited = [e for e in manifest["objects"] if e.get("kind") == CITED and report["object"] in _cited_reports(e)]
         declared = {str(d.get("cited_as")): str(d.get("reason")) for d in manifest.get("not_held") or [] if d.get("cited_by") == report["object"]}
         for words in sorted(set(SCRATCH_CITATION.findall((root / report["object"]).read_text()))):
             objects = sorted(
@@ -1749,10 +1783,12 @@ def render(root: Path, manifest: dict[str, Any]) -> str:
             "|---|---|---|---|---|---|---|",
         ]
         for entry in sorted(cited, key=lambda e: (str(e.get("cited_by")), str(e.get("cited_as")), e["source"]["file_name"], e["sha256"])):
-            report = by_object.get(str(entry.get("cited_by")))
-            text = (root / report["object"]).read_text() if report and (root / report["object"]).is_file() else ""
+            entry_reports = [by_object.get(key) for key in _cited_reports(entry)]
+            report_names = "; ".join(r["title"] + " " + _short(r["object"]) for r in entry_reports if r) or "**no such report**"
+            primary = entry_reports[0]
+            text = (root / primary["object"]).read_text() if primary and (root / primary["object"]).is_file() else ""
             lines.append(
-                f"| {report['title'] + ' ' + _short(report['object']) if report else '**no such report**'} | `{entry.get('cited_as')}` | {_quoted_line(text, str(entry.get('cited_as')))} "
+                f"| {report_names} | `{entry.get('cited_as')}` | {_quoted_line(text, str(entry.get('cited_as')))} "
                 f"| `{entry['source']['file_name']}` | {_short(entry['object'])} | {entry['bytes']} | {entry['archived']['utc']} |"
             )
     _, hosted = hosted_log_errors(root, manifest)

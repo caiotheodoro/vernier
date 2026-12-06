@@ -152,9 +152,9 @@ def _copy_owner_cascade_fixture(root: Path) -> None:
             shutil.copy(source, root / rel)
     rollback = _REPO / "docs" / "observations" / "hf-rollback"
     for source in rollback.glob("*.json"):
-        rel = source.relative_to(_REPO)
-        (root / rel).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy(source, root / rel)
+        rollback_rel = source.relative_to(_REPO)
+        (root / rollback_rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(source, root / rollback_rel)
     for name in ("owner_decision_dossier.py", "post_delete_cascade.py", "validation_log.py"):
         shutil.copy(_REPO / "scripts" / name, root / "scripts" / name)
 

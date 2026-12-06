@@ -15,10 +15,10 @@
         "worktree_sha256": "a28074ebc2ab1deddc58b93e10142ba6069d4fa150354f2309b08ca5f892a4af"
       },
       "fuzz_report": {
-        "committed_report_sha256": "af2238a5cb721d312b35a2eda2d75daa5e237966ab1715b84dc589db1c4e94ae",
+        "committed_report_sha256": "56227ca442e6a808cc052b963549ddd005c1e523cbd44107ca264eb4997b4e6f",
         "path": "docs/REGISTERED-BOUNDARY-FUZZ.json",
         "relation": "matches",
-        "worktree_sha256": "af2238a5cb721d312b35a2eda2d75daa5e237966ab1715b84dc589db1c4e94ae"
+        "worktree_sha256": "56227ca442e6a808cc052b963549ddd005c1e523cbd44107ca264eb4997b4e6f"
       },
       "fuzzer": {
         "committed_report_sha256": "e76677dbbe1793149142e84c3be2d9220c20a1f3ccb731dce171e9be59e76b32",
@@ -27,42 +27,42 @@
         "worktree_sha256": "e76677dbbe1793149142e84c3be2d9220c20a1f3ccb731dce171e9be59e76b32"
       },
       "gate": {
-        "committed_report_sha256": "f47eb9b26306dfb6c1b92c4f73da26111043f718b16f16545f23da84340facc9",
+        "committed_report_sha256": "1703a59feb1b2e73248ad709ab185d284293514277695ac0750ef281ad08cb74",
         "path": "scripts/check_registered_boundaries.py",
         "relation": "matches",
-        "worktree_sha256": "f47eb9b26306dfb6c1b92c4f73da26111043f718b16f16545f23da84340facc9"
+        "worktree_sha256": "1703a59feb1b2e73248ad709ab185d284293514277695ac0750ef281ad08cb74"
       },
       "survivors_report": {
-        "committed_report_sha256": "8d42adcf7a9e61c431b6132e47af7842df4983692be2f83d59d3b5e28699043d",
+        "committed_report_sha256": "7f2d1fbf3a9195e6bf2983ac0cc7e107f565fc2e23985aea77e30f474ff8c425",
         "path": "docs/boundary/REGISTERED-BOUNDARY-SURVIVORS.json",
         "relation": "matches",
-        "worktree_sha256": "8d42adcf7a9e61c431b6132e47af7842df4983692be2f83d59d3b5e28699043d"
+        "worktree_sha256": "7f2d1fbf3a9195e6bf2983ac0cc7e107f565fc2e23985aea77e30f474ff8c425"
       }
     },
     "json": "docs/boundary/BOUNDARY-ADOPTION-DECISION.json",
-    "json_sha256": "05d09d6248b2b195994f9e8a8095ede100f7ca6d85b81b264c50a54b96d7f1d9",
+    "json_sha256": "e403989ba97c1e71c2e878aa3beb64c04caac15412abc8c2df7e0b07006df335",
     "markdown": "docs/boundary/BOUNDARY-ADOPTION-DECISION.md",
-    "markdown_sha256": "2fcd98db3b6660e1e2213476293723d8725b15403dc4ed53582d25660270ac5f"
+    "markdown_sha256": "0c05ee3e687122b50772acfed88becf21d8e840a3111d158e9d8f74dace24191"
   },
   "current_figures": {
-    "mutants_run": 1822,
-    "sha256": "943305230aa18a1e7c20b5603e59af315072417eec4bf610ba99b4c6f6d62baf",
-    "text": "One run decided 1822 mutants; the gate's own rules decided 0 of them differently with the rule appended, and a candidate decided 0 differently inside the gate than the survivors report says it does beside it. A: 0 standing, 8 survivors closed and 60 left, 0 controls refused, tree after revert the tree before: yes; B: 3 standing, 2 survivors closed and 66 left, 0 controls refused, half way 1 findings for 1 declarations not yet written, tree after revert the tree before: yes; A+B: 3 standing, 10 survivors closed and 58 left, 0 controls refused, half way 1 findings for 1 declarations not yet written, tree after revert the tree before: yes; C1: 118 standing, 55 survivors closed and 13 left, 10 controls refused, half way 59 findings for 59 declarations not yet written, tree after revert the tree before: yes; C2: 42 standing, 47 survivors closed and 21 left, 8 controls refused, half way 21 findings for 21 declarations not yet written, tree after revert the tree before: yes; A+B+C1: 121 standing, 65 survivors closed and 3 left, 10 controls refused, half way 60 findings for 60 declarations not yet written, tree after revert the tree before: yes. Of the 28 attack and rewrite lines 15 pass, 0 against what their author expected and 3 where no expectation was stated. From w6 to w12 the pins of `prose-clause-closed` went from 110 to 113."
+    "mutants_run": 1839,
+    "sha256": "bf9377dc860ca06f42bc56282fbb190e4c6b05837096340cbb586914dfaaf82e",
+    "text": "One run decided 1839 mutants; the gate's own rules decided 0 of them differently with the rule appended, and a candidate decided 0 differently inside the gate than the survivors report says it does beside it. A: 0 standing, 8 survivors closed and 60 left, 0 controls refused, tree after revert the tree before: yes; B: 3 standing, 2 survivors closed and 66 left, 0 controls refused, half way 1 findings for 1 declarations not yet written, tree after revert the tree before: yes; A+B: 3 standing, 10 survivors closed and 58 left, 0 controls refused, half way 1 findings for 1 declarations not yet written, tree after revert the tree before: yes; C1: 118 standing, 55 survivors closed and 13 left, 10 controls refused, half way 59 findings for 59 declarations not yet written, tree after revert the tree before: yes; C2: 42 standing, 47 survivors closed and 21 left, 8 controls refused, half way 21 findings for 21 declarations not yet written, tree after revert the tree before: yes; A+B+C1: 121 standing, 65 survivors closed and 3 left, 10 controls refused, half way 60 findings for 60 declarations not yet written, tree after revert the tree before: yes. Of the 28 attack and rewrite lines 15 pass, 0 against what their author expected and 3 where no expectation was stated. From w6 to w12 the pins of `prose-clause-closed` went from 110 to 113."
   },
   "decision_entry": {
     "figures": {
-      "mutants_run": 1773,
-      "sha256": "9d0fcd7e51c5d05eb58e605cb1d5f0332efd21ffcf522d0dac067c83aed50987",
-      "text": "One run decided 1773 mutants; the gate's own rules decided 0 of them differently with the rule appended, and a candidate decided 0 differently inside the gate than the survivors report says it does beside it. A: 0 standing, 8 survivors closed and 60 left, 0 controls refused, tree after revert the tree before: yes; B: 3 standing, 2 survivors closed and 66 left, 0 controls refused, half way 1 findings for 1 declarations not yet written, tree after revert the tree before: yes; A+B: 3 standing, 10 survivors closed and 58 left, 0 controls refused, half way 1 findings for 1 declarations not yet written, tree after revert the tree before: yes; C1: 118 standing, 55 survivors closed and 13 left, 10 controls refused, half way 59 findings for 59 declarations not yet written, tree after revert the tree before: yes; C2: 42 standing, 47 survivors closed and 21 left, 8 controls refused, half way 21 findings for 21 declarations not yet written, tree after revert the tree before: yes; A+B+C1: 121 standing, 65 survivors closed and 3 left, 10 controls refused, half way 60 findings for 60 declarations not yet written, tree after revert the tree before: yes. Of the 28 attack and rewrite lines 15 pass, 0 against what their author expected and 3 where no expectation was stated. From w6 to w12 the pins of `prose-clause-closed` went from 110 to 113."
+      "mutants_run": 1822,
+      "sha256": "943305230aa18a1e7c20b5603e59af315072417eec4bf610ba99b4c6f6d62baf",
+      "text": "One run decided 1822 mutants; the gate's own rules decided 0 of them differently with the rule appended, and a candidate decided 0 differently inside the gate than the survivors report says it does beside it. A: 0 standing, 8 survivors closed and 60 left, 0 controls refused, tree after revert the tree before: yes; B: 3 standing, 2 survivors closed and 66 left, 0 controls refused, half way 1 findings for 1 declarations not yet written, tree after revert the tree before: yes; A+B: 3 standing, 10 survivors closed and 58 left, 0 controls refused, half way 1 findings for 1 declarations not yet written, tree after revert the tree before: yes; C1: 118 standing, 55 survivors closed and 13 left, 10 controls refused, half way 59 findings for 59 declarations not yet written, tree after revert the tree before: yes; C2: 42 standing, 47 survivors closed and 21 left, 8 controls refused, half way 21 findings for 21 declarations not yet written, tree after revert the tree before: yes; A+B+C1: 121 standing, 65 survivors closed and 3 left, 10 controls refused, half way 60 findings for 60 declarations not yet written, tree after revert the tree before: yes. Of the 28 attack and rewrite lines 15 pass, 0 against what their author expected and 3 where no expectation was stated. From w6 to w12 the pins of `prose-clause-closed` went from 110 to 113."
     },
     "heading": "## D205 — Nothing is adopted; the owner's package on D186's candidate refusals is finished: the gate each choice would make is built by program, run on every mutant, written into a scratch repository, stopped half way, and reverted; the record of that run is committed; nothing is adopted and no gate is moved (2026-12-03 UTC)",
     "named_by": "the owner's package on D186's candidate refusals",
-    "sha256": "caa06411a7a67e983ac0b90ea96ccb8ba45d91274a2a9882d92151a2fac1fc34"
+    "sha256": "21ec12d7669399ca5b0f1716e1fd42a5c1f3dd0f8dee17ec8d1de1fb6fcc3a13"
   },
   "decision_log": "docs/DECISIONS.md",
   "generated_by": "scripts/boundary_adoption_package.py",
-  "generator_sha256": "81c9a19e23f26a97265f83565b3e21f036932f72f200d08fe373bb433b0b7a57",
-  "mutant_count_delta": 49,
+  "generator_sha256": "8362b4e42eacdf760ab8e7e841b8d180dc31a4ed1661a343fd85a296b4152adf",
+  "mutant_count_delta": 17,
   "relation": "differs",
   "rewrite_command": "scripts/boundary_adoption_package.py provenance --write",
   "rule": "The old entry is never edited to match the current record. If this record is stale it is regenerated; if the relation changes, a new dated entry says so.",

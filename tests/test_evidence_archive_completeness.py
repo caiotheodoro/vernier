@@ -334,6 +334,18 @@ def test_this_repository_says_which_of_wave_thirteen_s_cited_files_it_does_not_h
     assert held and ea.not_held_errors(_REPO, manifest, head=None) == []
 
 
+def test_wave_sixteen_scratch_logs_are_one_object_filed_under_both_reports() -> None:
+    manifest = ea.load_manifest(_REPO)
+    reports = {str(e["role"]): e for e in manifest["objects"] if e["kind"] == ea.REPORT and int(e["wave"]) == 16}
+    assert sorted(reports) == sorted(ea.ROLES)
+    both = {reports[role]["object"] for role in ea.ROLES}
+    coverage = ea.citation_coverage(_REPO, manifest, 16)
+    assert coverage and all(c["state"] == "held" for c in coverage)
+    for name in ("w16-postdelete-rehearsal.log", "w16-waiver-validate.log"):
+        entry = next(e for e in manifest["objects"] if e.get("kind") == ea.CITED and e.get("source", {}).get("file_name") == name)
+        assert {entry["cited_by"], *(entry.get("also_cited_by") or [])} == both
+
+
 def test_removing_a_wave_thirteen_object_from_a_copy_of_this_archive_is_refused(tmp_path: Path) -> None:
     """The controls above, on the real manifest: without history, so only rules 1, 3, 5, 12 and 13 speak."""
     import shutil

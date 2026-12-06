@@ -811,7 +811,7 @@ def figures_in_entry(entry: str) -> str:
     whole = re.findall(r"One run decided \d+ mutants;[^\n]*", entry)
     if len(whole) != 1:
         raise RuntimeError(f"the adoption decision entry carries {len(whole)} generated figures paragraphs; expected one")
-    return whole[0]
+    return str(whole[0])
 
 
 def _mutants_in_figures(figures: str) -> int:
