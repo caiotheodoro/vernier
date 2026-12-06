@@ -459,18 +459,90 @@ def test_the_gate_is_the_one_the_second_lists_were_written_against_or_an_entry_s
 
 # D201: the second is of the same kind. docs/PRIVACY-CLOSE-ATTACKS.json and its two boolean keys arrived in the
 # twelfth wave; the record pins no place (rule 24 has no entry for it), so its control adds a boolean under a
-# listed key, and the earlier gate's single list has neither the record nor the key.
-_CONTROLS_THE_EARLIER_GATE_REFUSES = (
-    "control:docs/PRIVACY-ABSENCE.json:added.absence_behind_after_merge_refused_where_required",
-    "control:docs/PRIVACY-CLOSE-ATTACKS.json:added.helpers_are_the_bases_bytes",
-    # The synthetic red-run rehearsal record and its admitted keys are wave-16 additions (D235,
-    # admitted under rule 24 in D242); the rules-1-22 gate has neither the record nor a per-record
-    # list that would admit the control.
-    "control:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:added.a contradictory same attempt is detected",
-    # The wave-16 red-run rehearsal record is the same kind of later admission under D243: the
-    # earlier gate has neither the record nor its per-record key list.
-    "control:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.close_judgement_refuses_every_red_head",
-)
+# listed key, and the earlier gate's single list has neither the record nor the key. D242 and D243 are the two
+# synthetic red-run rehearsal records of the sixteenth and seventeenth waves. Each admission is accounted here by
+# record, key and decision entry: a future control the earlier gate refuses is not merged into this table silently,
+# and a difference outside the table fails the comparison below with the control id visible.
+_CONTROL_ADMISSIONS_AFTER_RULES_1_22: dict[str, dict[str, str]] = {
+    "control:docs/PRIVACY-ABSENCE.json:added.absence_behind_after_merge_refused_where_required": {
+        "record": "docs/PRIVACY-ABSENCE.json",
+        "key": "absence_behind_after_merge_refused_where_required",
+        "decision": "D185",
+        "why": "the privacy-absence schema /2 merge-history controls were admitted per record",
+    },
+    "control:docs/PRIVACY-CLOSE-ATTACKS.json:added.helpers_are_the_bases_bytes": {
+        "record": "docs/PRIVACY-CLOSE-ATTACKS.json",
+        "key": "helpers_are_the_bases_bytes",
+        "decision": "D201",
+        "why": "the close-attack scratch record and its two observation keys were admitted per record",
+    },
+    "control:docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json:added.a contradictory same attempt is detected": {
+        "record": "docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json",
+        "key": "a contradictory same attempt is detected",
+        "decision": "D242",
+        "why": "the synthetic wave-15 red-run rehearsal record was admitted as dated scratch evidence",
+    },
+    "control:docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json:added.close_judgement_refuses_every_red_head": {
+        "record": "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json",
+        "key": "close_judgement_refuses_every_red_head",
+        "decision": "D243",
+        "why": "the synthetic wave-16 red-runs rehearsal record was admitted as dated scratch evidence",
+    },
+}
+_CONTROLS_THE_EARLIER_GATE_REFUSES = tuple(sorted(_CONTROL_ADMISSIONS_AFTER_RULES_1_22))
+
+
+def _decision_section(decisions: str, number: str) -> str:
+    start = decisions.index(f"\n## {number} ")
+    end = decisions.find("\n## D", start + 1)
+    return decisions[start:] if end == -1 else decisions[start:end]
+
+
+def _control_accounting_problems(
+    differing: list[tuple[dict[str, Any], dict[str, Any]]], admissions: dict[str, dict[str, str]]
+) -> list[str]:
+    """How the control accounting fails, with no differing control folded away or renamed.
+
+    `differing` is the unfiltered list of control rows whose whole row differs between the rules-1-22
+    report and the current report. A row absent from the admissions table is named; a stale table entry
+    is named; and a row whose direction is not refused-then/passed-now is named separately. The test
+    below fails on the first problem list rather than comparing a filtered subset.
+    """
+    ids = {str(before["id"]) for before, _now in differing}
+    problems = [f"differing control has no admission account: {mutant_id}" for mutant_id in sorted(ids - set(admissions))]
+    problems += [f"admission account names no differing control: {mutant_id}" for mutant_id in sorted(set(admissions) - ids)]
+    for before, now in differing:
+        mutant_id = str(before["id"])
+        if (before["outcome"], now["outcome"]) != ("refused", "passed"):
+            problems.append(
+                f"control {mutant_id} moves {before['outcome']} -> {now['outcome']}, not refused -> passed"
+            )
+    return problems
+
+
+def test_control_accounting_names_missing_stale_and_wrongly_directed_controls() -> None:
+    """Regression control for the pin itself: a future admitted control cannot be hidden by filtering."""
+    admissions = {"control:docs/X.json:added.ok": {"record": "docs/X.json", "key": "ok", "decision": "D000", "why": "made up"}}
+    differing = [
+        ({"id": "control:docs/X.json:added.ok", "outcome": "refused"}, {"id": "control:docs/X.json:added.ok", "outcome": "report_only"}),
+        ({"id": "control:docs/Y.json:added.new", "outcome": "refused"}, {"id": "control:docs/Y.json:added.new", "outcome": "passed"}),
+    ]
+    assert _control_accounting_problems(differing, admissions) == [
+        "differing control has no admission account: control:docs/Y.json:added.new",
+        "control control:docs/X.json:added.ok moves refused -> report_only, not refused -> passed",
+    ]
+    differing.pop(1)
+    assert _control_accounting_problems(differing, admissions) == [
+        "control control:docs/X.json:added.ok moves refused -> report_only, not refused -> passed",
+    ]
+    differing[0] = (
+        {"id": "control:docs/X.json:added.ok", "outcome": "refused"},
+        {"id": "control:docs/X.json:added.ok", "outcome": "passed"},
+    )
+    assert _control_accounting_problems(differing, admissions) == []
+    assert _control_accounting_problems([], admissions) == [
+        "admission account names no differing control: control:docs/X.json:added.ok",
+    ]
 
 
 def test_the_first_read_list_is_counted_under_the_gate_it_was_held_out_against() -> None:
@@ -489,21 +561,77 @@ def test_the_first_read_list_is_counted_under_the_gate_it_was_held_out_against()
     # Rule 23 changed no prose rule: both prose lists come out the same under either gate.
     for family in ("prose-heldout", "prose-heldout-2", "prose"):
         assert [m for m in before["mutants"] if m["family"] == family] == [m for m in now["mutants"] if m["family"] == family], family
-    # The other controls are exactly the tuple above. Each adds or turns over a boolean its own
+    # The other controls are exactly the admissions table above. Each adds or turns over a boolean its own
     # record's current list allows, under a key or record added after the earlier gate was committed:
     # the privacy-absence key in the tenth wave (D185), the privacy-close-attacks record whose control
-    # stopped adding a finding under D188, and the two red-run rehearsal records admitted in D242/D243. The earlier
-    # gate's single list has none of those keys or records and refuses each control.
+    # stopped adding a finding under D188, and the synthetic red-run rehearsal records admitted in D242
+    # and D243. The earlier gate's single list has none of those keys and refuses each control. Nothing
+    # is filtered out of `differ`: a new admitted control appears here as an extra id until it is openly
+    # accounted in the table.
     controls_before = [m for m in before["mutants"] if m["family"] == "control"]
     controls_now = [m for m in now["mutants"] if m["family"] == "control"]
-    differ = [b["id"] for b, n in zip(controls_before, controls_now, strict=True) if b != n]
+    differing = [pair for pair in zip(controls_before, controls_now, strict=True) if pair[0] != pair[1]]
+    differ = [b["id"] for b, _n in differing]
     assert differ == sorted(_CONTROLS_THE_EARLIER_GATE_REFUSES)
     assert differ == [m["id"] for m in controls_before if m["outcome"] == "refused"]
+    assert _control_accounting_problems(differing, _CONTROL_ADMISSIONS_AFTER_RULES_1_22) == []
     # No leak the earlier gate refused gets through this one. (The control above is not a leak: a control is
     # a change the gate should let through.)
     refused_before = {m["id"] for m in before["mutants"] if m["outcome"] == "refused" and m["family"] != "control"}
     assert refused_before <= {m["id"] for m in now["mutants"] if m["outcome"] == "refused"}
     assert now["n_controls_refused"] == 0
+
+
+def test_every_differing_control_admission_is_openly_accounted_to_a_decision() -> None:
+    """The pin is a table of admissions, not four opaque strings.
+
+    When a future dated-record admission makes another control differ under the rules-1-22 gate, this
+    test requires the table entry added for it to name the record, the admitted key the control exercises,
+    the decision entry, and why that admission exists. The entry itself must name the record and carry the
+    standing held-out-list disclaimer; otherwise a gate relaxation could be accounted here without the
+    provenance the boundary rules require.
+    """
+    decisions = (_ROOT / "docs" / "DECISIONS.md").read_text()
+    for mutant_id, admission in _CONTROL_ADMISSIONS_AFTER_RULES_1_22.items():
+        assert set(admission) == {"record", "key", "decision", "why"}
+        record, key, decision = admission["record"], admission["key"], admission["decision"]
+        assert mutant_id.startswith(f"control:{record}:") and key in mutant_id
+        assert gate.dated_boolean_admitted(record, key), (record, key)
+        assert admission["why"] and decision.startswith("D") and decision[1:].isdigit()
+        section = _decision_section(decisions, decision)
+        assert record.removesuffix(".json") in section, (decision, record)
+        assert "No line of the second held-out lists, and no outcome of either held-out family, was a reason" in section
+        assert "no prose rule and no part of rule 23 changed" in section
+
+
+def test_every_dated_record_with_admitted_booleans_has_one_passing_control_in_the_corpus(report: dict[str, Any]) -> None:
+    """Future-record regression coverage: the corpus cannot gain an admitted dated record with no control.
+
+    The fuzzer deliberately writes one benign control for each dated record that has a rule-19 key list.
+    This test counts those records from the gate and the work tree rather than pinning today's fifteen,
+    so a newly admitted record is expected automatically. The committed report must carry exactly one
+    passing control for each, and the control must exercise a key the gate currently admits for that record.
+    """
+    tracked = gate.tracked_files(_ROOT)
+    expected_records = sorted(
+        rel for rel in fuzz._dated_records(tracked) if gate.DATED_BOOLEANS.get(rel) and (_ROOT / rel).is_file()
+    )
+    generated = [
+        m for m in fuzz.generate(gate, _ROOT, tracked, report["seed"])
+        if m.family == "control" and m.control and m.id.startswith("control:docs/") and m.id.split(":", 2)[1].endswith(".json")
+    ]
+    rows = {m["id"]: m for m in report["mutants"] if m["family"] == "control"}
+    assert sorted({m.id.split(":", 2)[1] for m in generated}) == expected_records
+    for rel in expected_records:
+        mine = [m for m in generated if m.id.split(":", 2)[1] == rel]
+        assert len(mine) == 1, rel
+        mutant = mine[0]
+        assert mutant.id in rows, f"{rel}: generated control is absent from the committed report; {_RERUN}"
+        assert rows[mutant.id]["outcome"] == "passed"
+        found = re.search(r"boolean `(.+?)`", mutant.what)
+        assert found is not None, mutant.what
+        key = found.group(1).rpartition(".")[2]
+        assert key in gate.DATED_BOOLEANS[rel], (rel, key)
 
 
 

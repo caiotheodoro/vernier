@@ -9,6 +9,7 @@ run. They do not rerun the heavy rehearsals or the mutation fuzz.
 from __future__ import annotations
 
 import json
+import shutil
 import sys
 from pathlib import Path
 from typing import Any, Callable
@@ -16,7 +17,10 @@ from typing import Any, Callable
 _REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_REPO / "scripts"))
 
+import boundary_adoption_package as adoption_package  # noqa: E402
+import boundary_survivor_prototypes as proto  # noqa: E402
 import close_verifier_adversarial_audit as audit  # noqa: E402
+import fuzz_registered_boundaries as fuzz  # noqa: E402
 import owner_decision_dossier as dossier  # noqa: E402
 
 
@@ -63,6 +67,79 @@ def test_open_items_follow_the_tree_evidence_whichever_way_the_repairs_go() -> N
         "B4-cascade:owner-dossier-outside-close-chain",
     }
     assert set(report["open_items"]) <= allowed
+
+
+def test_the_boundary_row_uses_d246_provenance_not_verbatim_history() -> None:
+    """The D205 entry is immutable history; a disclosed `differs` relation is not a retake failure."""
+    boundary = audit.boundary_surfaces(_REPO)
+    provenance = boundary["adoption_figures"]["provenance"]
+    assert "generated_sentence_is_in_decision_entry" not in boundary["adoption_figures"]
+    assert provenance["relation"] == "differs"
+    assert provenance["mutant_count_delta"] != 0
+    assert provenance["current"] is True
+    assert provenance["input_digests_all_match"] is True
+    assert provenance["error"] is None
+    assert boundary["retake_incomplete"] is False
+
+
+def _copy_boundary_tree(root: Path) -> None:
+    inputs = (
+        audit.FUZZ,
+        audit.FUZZ_BASELINE,
+        audit.FUZZ_RULES_1_22,
+        audit.DECISIONS,
+        adoption_package.SELF,
+        adoption_package.GATE,
+        "scripts/fuzz_registered_boundaries.py",
+        fuzz.REPORT_JSON,
+        proto.SELF,
+        proto.REPORT_JSON,
+        adoption_package.ATTACKS,
+        adoption_package.REPORT_JSON,
+        adoption_package.REPORT_MD,
+        adoption_package.PROVENANCE_JSON,
+        adoption_package.PROVENANCE_MD,
+    )
+    for rel in sorted(set(inputs)):
+        (root / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(_REPO / rel, root / rel)
+
+
+def test_the_boundary_provenance_control_fires_on_staleness_and_input_drift(tmp_path: Path) -> None:
+    """Scratch attacks: copying the current tree is green, while staleness or input drift is not."""
+    _copy_boundary_tree(tmp_path)
+    copied = audit.boundary_surfaces(tmp_path)
+    assert copied["adoption_figures"]["provenance"]["current"] is True
+    assert copied["retake_incomplete"] is False
+
+    provenance_path = tmp_path / adoption_package.PROVENANCE_JSON
+    original = provenance_path.read_bytes()
+    provenance_path.write_bytes(original + b"\n")
+    stale = audit.boundary_surfaces(tmp_path)
+    assert stale["adoption_figures"]["provenance"]["json_current"] is False
+    assert stale["adoption_figures"]["provenance"]["current"] is False
+    assert stale["retake_incomplete"] is True
+
+    provenance_path.write_bytes(original)
+    gate_path = tmp_path / adoption_package.GATE
+    gate_path.write_text(gate_path.read_text() + "\n")
+    drifted = audit.boundary_surfaces(tmp_path)
+    provenance = drifted["adoption_figures"]["provenance"]
+    assert provenance["input_digest_relations"]["gate"] == "differs"
+    assert provenance["input_digests_all_match"] is False
+    assert drifted["retake_incomplete"] is True
+    assert provenance["relation"] == "differs", "input drift is the failure; the disclosed wording difference is not hidden"
+
+
+def test_a_missing_boundary_provenance_file_is_incomplete_not_a_match(tmp_path: Path) -> None:
+    _copy_boundary_tree(tmp_path)
+    (tmp_path / adoption_package.PROVENANCE_MD).unlink()
+    found = audit.boundary_surfaces(tmp_path)
+    provenance = found["adoption_figures"]["provenance"]
+    assert provenance["markdown_present"] is False
+    assert provenance["markdown_current"] is False
+    assert provenance["current"] is False
+    assert found["retake_incomplete"] is True
 
 
 def _write_json(root: Path, rel: str, payload: dict[str, Any]) -> None:

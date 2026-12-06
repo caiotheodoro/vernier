@@ -134,15 +134,31 @@
     "what": "A gap means a close-chain phase can rewrite evidence the dossier hashes while no close-chain record retakes or requires the dossier. It says nothing about which redesign is right."
   },
   "registered_boundary": {
-    "adoption_provenance": {
-      "historical_sentence_source": "extracted from the immutable adoption decision entry",
-      "input_digests_all_match": true,
-      "input_digests_differing": [],
-      "mutant_count_delta": 66,
-      "mutants_in_current_generated_sentence": 1839,
-      "provenance_json_is_current": true,
-      "provenance_md_is_current": true,
-      "relation": "differs"
+    "adoption_figures": {
+      "mutants_in_generated_sentence": 1839,
+      "provenance": {
+        "current": true,
+        "current_mutants": 1839,
+        "error": null,
+        "historical_mutants": 1773,
+        "input_digest_relations": {
+          "attack_lists": "matches",
+          "candidates": "matches",
+          "fuzz_report": "matches",
+          "fuzzer": "matches",
+          "gate": "matches",
+          "survivors_report": "matches"
+        },
+        "input_digests_all_match": true,
+        "json_current": true,
+        "json_present": true,
+        "markdown_current": true,
+        "markdown_present": true,
+        "mutant_count_delta": 66,
+        "relation": "differs",
+        "schema": "vernier.boundary_adoption_provenance/1",
+        "semantics": "D246: the historical decision paragraph is immutable; a differs relation is disclosed provenance, not by itself an incomplete retake."
+      }
     },
     "baseline_comparison": {
       "gate_differs_from_main": true,
@@ -165,7 +181,7 @@
       "same_corpus_in_order": true
     }
   },
-  "schema": "vernier.close-verifier-adversarial-audit/1",
+  "schema": "vernier.close-verifier-adversarial-audit/2",
   "strict_typecheck_claim": {
     "independent_verifier_result": "Success: no issues found in 334 source files",
     "independent_verifier_scope": "repository-wide strict mypy at the pushed head, reported by the independent verifier",

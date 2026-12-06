@@ -21,7 +21,7 @@ The audit is procedural. It decides no owner question, closes no wave and moves 
 
 - Held-run in-history rehearsal fresh: yes; findings: 0.
 - Boundary baseline corpus same as main report: yes; rules-1-22 corpus same: yes.
-- Boundary adoption provenance current (JSON/Markdown): yes/yes; input digests all match: yes; historical/current relation: differs (delta 66).
+- Boundary adoption provenance current: yes; relation: differs (disclosed immutable-history difference, not itself an incomplete retake); input digests all match: yes.
 - Owner-decision dossier is a close-chain record: yes; cascade gap: no.
 - Strict mypy is declared and the Makefile target covers src/tests/scripts/cloud: yes; the verifier's scoped repository-wide result is carried, not re-run repository-wide here.
 
