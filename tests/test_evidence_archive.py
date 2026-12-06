@@ -58,6 +58,7 @@ def _no_branch_from_the_workflow(monkeypatch: pytest.MonkeyPatch) -> None:
     """Rule 11 reads the branch a workflow run is for. The small repositories below are of no integration; the tests of rule 11 pass `env`."""
     monkeypatch.delenv("GITHUB_HEAD_REF", raising=False)
     monkeypatch.delenv("GITHUB_REF_NAME", raising=False)
+    monkeypatch.delenv("GITHUB_WORKSPACE", raising=False)
 
 
 @pytest.fixture
@@ -960,6 +961,24 @@ def test_the_workflow_run_of_an_integrated_branch_is_held_before_any_run_record_
     assert len(findings) == 1 and "the integration of wave 7" in findings[0] and "$GITHUB_REF_NAME" in findings[0] and "WAVE=6" in findings[0]
     monkeypatch.setenv("GITHUB_REF_NAME", "hillclimb/w7/vernier-a-worker-lane")  # a worker of wave 7 is not held to wave 6
     assert _findings(root) == []
+
+
+def test_the_workflow_variables_describe_the_workflows_own_checkout_not_any_root(
+    repo: tuple[Path, str, str], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Hosted CI exports GITHUB_REF_NAME for the real checkout at GITHUB_WORKSPACE. A small synthetic
+    repository evaluated in the same job (run 47645210443 on aabe389) must not inherit that wave."""
+    root, _, _ = repo
+    _closed_wave(root, tmp_path, 5, 46000000005)
+    _record_runs_of(root, "hillclimb/w5-integrated-vernier")
+    assert _findings(root) == []
+    monkeypatch.setenv("GITHUB_REF_NAME", "hillclimb/w7-integrated-vernier")
+    monkeypatch.setenv("GITHUB_WORKSPACE", str(tmp_path / "the-workflows-own-checkout"))  # not this root
+    assert _findings(root) == []
+    assert ea.integration_wave(root)[0] == 5  # only the run record speaks, not the workflow
+    monkeypatch.setenv("GITHUB_WORKSPACE", str(root))  # the workflow's checkout *is* this root: the variable counts
+    findings = _findings(root)
+    assert len(findings) == 1 and "$GITHUB_REF_NAME" in findings[0]
 
 
 def test_this_repository_holds_the_eighth_wave_closed_with_the_files_its_reports_cite() -> None:

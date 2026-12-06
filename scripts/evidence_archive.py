@@ -995,6 +995,13 @@ def citation_coverage(root: Path, manifest: dict[str, Any], wave: int | None = N
 # --- rule 11: which integration this tree is of, and what it must therefore hold -------------
 
 
+def _same_path(a: Path, b: Path) -> bool:
+    try:
+        return a.resolve() == b.resolve()
+    except OSError:
+        return False
+
+
 def _branch_names(root: Path, env: dict[str, str] | None = None) -> list[tuple[str, str]]:
     """(branch, where the name was read) for every place this tree or this process names a branch it is of."""
     names: list[tuple[str, str]] = []
@@ -1006,8 +1013,14 @@ def _branch_names(root: Path, env: dict[str, str] | None = None) -> list[tuple[s
         if contained:
             names.append((str(contained), f"{CI_RUNS} was taken on it"))
     env = dict(os.environ) if env is None else env
+    # The workflow variables name the branch of the workflow's own checkout (`GITHUB_WORKSPACE`),
+    # not of any root this checker is pointed at. A synthetic fixture root evaluated under hosted CI
+    # must not inherit the integration wave of the real repository, so the variables count only when
+    # no workspace is named (a local shell exporting them by hand) or the workspace is this root.
+    workspace = env.get("GITHUB_WORKSPACE")
+    workflow_is_this_root = not workspace or _same_path(root, Path(workspace))
     for variable in ("GITHUB_HEAD_REF", "GITHUB_REF_NAME"):
-        if env.get(variable):
+        if env.get(variable) and workflow_is_this_root:
             names.append((env[variable], f"${variable}"))
     if history_available(root) is None:
         checked_out = _git(root, "rev-parse", "--abbrev-ref", "HEAD")
