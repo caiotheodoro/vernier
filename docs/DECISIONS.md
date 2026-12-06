@@ -7994,7 +7994,7 @@ Written on `hillclimb/w20-integrated-vernier`, cut from `7f300c3aa5ced6d8d917c6a
 
 **Reversal.** Revert the integration merge and integration-authored commits in reverse order. The accepted lanes, archive-closure objects, citation completeness rows, generated readiness packets, held-run rehearsal output and this composition account leave the branch together. Reversal does not erase GitHub-hosted failures already observed, does not make run `47658619664` or any worker run green, does not decide any owner or held-run question, and does not close wave 20.
 
-## D284 — The post-delete negative-evidence boolean admission is openly accounted and the downstream registered-boundary evidence is retaken; nothing is adopted and no owner question is decided (2026-12-06 UTC)
+## D283 — The post-delete negative-evidence boolean admission is openly accounted and the downstream registered-boundary evidence is retaken; nothing is adopted and no owner question is decided (2026-12-06 UTC)
 
 Written on `hillclimb/w21/vernier-registered-boundary-downstream-cascade-repair`, cut from `8104946be5b91b0400ca157ff956a7d3e8ae935b` (`hillclimb/w20-integrated-vernier`). **Post hoc procedural evidence repair only.** No registered analysis, label, membership file, frozen input, registered record, registered section or lock file is changed. No owner question, waiver question, held-run disposition, publication, deposit, tag, pull-request or arXiv question is decided; all remain NOT DECIDED. No hosted red run is represented as green.
 
@@ -8010,7 +8010,7 @@ Written on `hillclimb/w21/vernier-registered-boundary-downstream-cascade-repair`
 
 **Reversal.** Revert this lane's commits in reverse order. The decision-controlled sentinel/accounting update, regenerated boundary evidence, adversarial-audit packet, Space statistics retake and this entry leave together. That restores the stale downstream evidence exactly as evidence of the former incomplete repair; it does not make any hosted run green, erase the negative postdelete rehearsal, decide an owner question, publish anything, or change a frozen input.
 
-## D285 — Wave-20 red hosted runs are recorded, ledgered and archived as failures, without closing or repairing the integration (2026-12-06 UTC)
+## D284 — Wave-20 red hosted runs are recorded, ledgered and archived as failures, without closing or repairing the integration (2026-12-06 UTC)
 
 Written on `hillclimb/w21/vernier-wave20-redrun-ledger-archive-completion`, cut from `8104946be5b91b0400ca157ff956a7d3e8ae935b` (`hillclimb/w20-integrated-vernier`). **Post hoc hosted-run evidence accounting only.** No registered analysis, label, membership file, frozen input, registered record, registered section or lock file is changed. No owner question, waiver question, held-run disposition, publication, deposit, tag, pull-request or arXiv question is decided; all remain NOT DECIDED. No red hosted run is represented as green, and no validate failure is repaired or excused by this entry.
 
