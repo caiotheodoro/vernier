@@ -518,6 +518,15 @@ def test_a_commit_id_that_is_eleven_digits_and_a_letter_is_not_read_as_a_run() -
     assert ea._run_ids("a53058120030 53058120030a 1.53058120030 530581200301") == []
 
 
+def test_only_the_identifier_explicitly_called_a_hypothetical_run_is_not_an_evidence_reference() -> None:
+    text = (
+        "Run 46000000001 is evidence. The wording control was replaced with hypothetical run\n"
+        "  99999999999 plus a negative pin; run 46000000002 remains a real reference.\n"
+    )
+    assert ea._run_ids(text) == ["46000000001", "46000000002"]
+    assert ea._run_ids("Run 99999999999 completed failure.") == ["99999999999"]
+
+
 # --- closing a wave: the derived record, the handoff block, and one command -------------------
 
 
@@ -694,13 +703,14 @@ def test_the_run_the_fifth_integration_report_left_open_is_concluded_by_an_obser
     assert f"| {run_id} |" in (_REPO / ea.INDEX).read_text()
 
 
-def test_the_narrowed_run_id_pattern_reads_from_every_archived_report_the_ids_d151_s_read() -> None:
+def test_the_narrowed_run_id_pattern_reads_every_archived_report_run_reference_except_marked_synthetic_controls() -> None:
     former = re.compile(r"(?<![\d.])\d{11}(?![\d.])")  # D151's pattern, before D159
     reports = [e for e in _manifest(_REPO)["objects"] if e["kind"] == ea.REPORT]
     assert reports
     for report in reports:
         text = (_REPO / report["object"]).read_text()
-        assert ea._run_ids(text) == sorted(set(former.findall(text))), report["title"]
+        hypothetical = set(ea._HYPOTHETICAL_RUN_ID.findall(text))
+        assert ea._run_ids(text) == sorted(set(former.findall(text)) - hypothetical), report["title"]
 
 
 def test_the_sixth_wave_s_reports_are_held_and_the_integration_report_s_status_is_answered_from_objects() -> None:

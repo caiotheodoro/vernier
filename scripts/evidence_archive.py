@@ -47,8 +47,10 @@ only to api.github.com and is never written; a job's log needs one.
    that exists, the report's text names it (by a prefix of seven or more characters), the
    archive was written at a commit that descends from it, and HEAD descends from both. In a
    checkout without history, or a shallow one, the ancestry checks cannot run and say so.
-3. **Every run a report names is backed by an observation in the archive.** Each run id in a
-   report's text has a run observation here. `docs/CI-RUNS.json` is not accepted in its place:
+3. **Every run a report names as evidence is backed by an observation in the archive.** Each
+   run id in a report's text has a run observation here, apart from an identifier the report
+   itself marks in the exact words `hypothetical run <id>`: that is a synthetic control, not a
+   hosted-run claim. `docs/CI-RUNS.json` is not accepted in its place:
    it keeps the newest few runs of a branch and drops the rest at the next retake. A run that
    is in both must have the same commit and conclusion in both.
 4. **A run observation is of a finished run**, names the full commit it ran on, and is filed
@@ -264,6 +266,10 @@ _FULL_COMMIT = re.compile(r"[0-9a-f]{40}")
 # not part of a hexadecimal word (D159): a commit id cut to twelve characters is eleven digits
 # and a letter about once in a few hundred times, and no run answers to it.
 _RUN_ID = re.compile(r"(?<![\da-f.])\d{11}(?![\da-f.])")
+# A report may discuss a synthetic control rather than name a hosted run as evidence. The
+# exact phrase is narrow on purpose: only the identifier in `hypothetical run <id>` is
+# excluded, never the other run ids in the same report or paragraph.
+_HYPOTHETICAL_RUN_ID = re.compile(r"\bhypothetical\s+run\s+(?<![\da-f.])(\d{11})(?![\da-f.])", re.IGNORECASE)
 # Words by which a report says a run it names had not ended when the report was written.
 _UNFINISHED = re.compile(
     r"in[ _-]progress|not (?:yet )?(?:finished|concluded|completed)|unfinished|still running|queued|no conclusion|unobserved|read to completion",
@@ -391,7 +397,8 @@ def _store(root: Path, data: bytes, suffix: str) -> str:
 
 
 def _run_ids(text: str) -> list[str]:
-    return sorted(set(_RUN_ID.findall(text)))
+    hypothetical = set(_HYPOTHETICAL_RUN_ID.findall(text))
+    return sorted(set(_RUN_ID.findall(text)) - hypothetical)
 
 
 def _ci_runs(root: Path) -> dict[str, dict[str, Any]]:

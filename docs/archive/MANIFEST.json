@@ -1166,6 +1166,21 @@
       "title": "run 47645210443"
     },
     {
+      "backs": [
+        "docs/archive/objects/22c007ae2475949f0e5013db51e5c9a6b3b7d8aaa13ceda06d66465ae4f89ff2.md",
+        "docs/archive/objects/48e2c8eddc672334b28231becd30640337b5f7109a6d0d18f14f9c3f3eb810ba.md"
+      ],
+      "bytes": 14010,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/ef8906ee45600b05512dab63e6a0f20acdc8f13ed96d8bac962fab995c255169.json",
+      "sha256": "ef8906ee45600b05512dab63e6a0f20acdc8f13ed96d8bac962fab995c255169",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/47658619664",
+        "retrieved_utc": "2026-12-06T17:57:14Z"
+      },
+      "title": "run 47658619664"
+    },
+    {
       "archived": {
         "at_commit": "9e6a9d996a846c39012c9dc96f26b4d8a9b82a5e",
         "utc": "2026-12-04T02:00:55Z"
@@ -3024,6 +3039,48 @@
       },
       "title": "wave 18 integration report",
       "wave": 18
+    },
+    {
+      "archived": {
+        "at_commit": "9f69c0a3fab554f90249c4e6d82c27f99f5448af",
+        "utc": "2026-12-06T17:56:08Z"
+      },
+      "bytes": 28042,
+      "describes": {
+        "branch": "hillclimb/w19-integrated-vernier",
+        "commit": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585"
+      },
+      "kind": "report",
+      "object": "docs/archive/objects/22c007ae2475949f0e5013db51e5c9a6b3b7d8aaa13ceda06d66465ae4f89ff2.md",
+      "role": "independent-verifier-report",
+      "sha256": "22c007ae2475949f0e5013db51e5c9a6b3b7d8aaa13ceda06d66465ae4f89ff2",
+      "source": {
+        "file_name": "vernier-verifier.md",
+        "written": "outside the repository, about the commit named; not generated from the tree and held to nothing in it"
+      },
+      "title": "wave 19 independent verifier report",
+      "wave": 19
+    },
+    {
+      "archived": {
+        "at_commit": "9f69c0a3fab554f90249c4e6d82c27f99f5448af",
+        "utc": "2026-12-06T17:56:08Z"
+      },
+      "bytes": 8849,
+      "describes": {
+        "branch": "hillclimb/w19-integrated-vernier",
+        "commit": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585"
+      },
+      "kind": "report",
+      "object": "docs/archive/objects/48e2c8eddc672334b28231becd30640337b5f7109a6d0d18f14f9c3f3eb810ba.md",
+      "role": "integration-report",
+      "sha256": "48e2c8eddc672334b28231becd30640337b5f7109a6d0d18f14f9c3f3eb810ba",
+      "source": {
+        "file_name": "vernier-integration.md",
+        "written": "outside the repository, about the commit named; not generated from the tree and held to nothing in it"
+      },
+      "title": "wave 19 integration report",
+      "wave": 19
     },
     {
       "archived": {
