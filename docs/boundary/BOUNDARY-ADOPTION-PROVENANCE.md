@@ -11,11 +11,11 @@ disclosed here; it is not repaired by rewriting the old entry.
 
 | Surface | Mutants run | SHA-256 |
 |---|---:|---|
-| Decision-entry figures | 1822 | `943305230aa18a1e7c20b5603e59af315072417eec4bf610ba99b4c6f6d62baf` |
+| Decision-entry figures | 1773 | `9d0fcd7e51c5d05eb58e605cb1d5f0332efd21ffcf522d0dac067c83aed50987` |
 | Current generated figures | 1839 | `bf9377dc860ca06f42bc56282fbb190e4c6b05837096340cbb586914dfaaf82e` |
 
-The mutant-count delta, current less historical, is 17.
-The decision entry (`## D205 — Nothing is adopted; the owner's package on D186's candidate refusals is finished: the gate each choice would make is built by program, run on every mutant, written into a scratch repository, stopped half way, and reverted; the record of that run is committed; nothing is adopted and no gate is moved (2026-12-03 UTC)`) has SHA-256 `21ec12d7669399ca5b0f1716e1fd42a5c1f3dd0f8dee17ec8d1de1fb6fcc3a13`;
+The mutant-count delta, current less historical, is 66.
+The decision entry (`## D205 — Nothing is adopted; the owner's package on D186's candidate refusals is finished: the gate each choice would make is built by program, run on every mutant, written into a scratch repository, stopped half way, and reverted; the record of that run is committed; nothing is adopted and no gate is moved (2026-12-03 UTC)`) has SHA-256 `caa06411a7a67e983ac0b90ea96ccb8ba45d91274a2a9882d92151a2fac1fc34`;
 the adoption surface has JSON SHA-256 `e403989ba97c1e71c2e878aa3beb64c04caac15412abc8c2df7e0b07006df335` and Markdown SHA-256 `0c05ee3e687122b50772acfed88becf21d8e840a3111d158e9d8f74dace24191`.
 Every input digest named in the adoption record matches this tree.
 
@@ -30,7 +30,7 @@ Every input digest named in the adoption record matches this tree.
 
 ## Historical decision-entry figures (immutable)
 
-One run decided 1822 mutants; the gate's own rules decided 0 of them differently with the rule appended, and a candidate decided 0 differently inside the gate than the survivors report says it does beside it. A: 0 standing, 8 survivors closed and 60 left, 0 controls refused, tree after revert the tree before: yes; B: 3 standing, 2 survivors closed and 66 left, 0 controls refused, half way 1 findings for 1 declarations not yet written, tree after revert the tree before: yes; A+B: 3 standing, 10 survivors closed and 58 left, 0 controls refused, half way 1 findings for 1 declarations not yet written, tree after revert the tree before: yes; C1: 118 standing, 55 survivors closed and 13 left, 10 controls refused, half way 59 findings for 59 declarations not yet written, tree after revert the tree before: yes; C2: 42 standing, 47 survivors closed and 21 left, 8 controls refused, half way 21 findings for 21 declarations not yet written, tree after revert the tree before: yes; A+B+C1: 121 standing, 65 survivors closed and 3 left, 10 controls refused, half way 60 findings for 60 declarations not yet written, tree after revert the tree before: yes. Of the 28 attack and rewrite lines 15 pass, 0 against what their author expected and 3 where no expectation was stated. From w6 to w12 the pins of `prose-clause-closed` went from 110 to 113.
+One run decided 1773 mutants; the gate's own rules decided 0 of them differently with the rule appended, and a candidate decided 0 differently inside the gate than the survivors report says it does beside it. A: 0 standing, 8 survivors closed and 60 left, 0 controls refused, tree after revert the tree before: yes; B: 3 standing, 2 survivors closed and 66 left, 0 controls refused, half way 1 findings for 1 declarations not yet written, tree after revert the tree before: yes; A+B: 3 standing, 10 survivors closed and 58 left, 0 controls refused, half way 1 findings for 1 declarations not yet written, tree after revert the tree before: yes; C1: 118 standing, 55 survivors closed and 13 left, 10 controls refused, half way 59 findings for 59 declarations not yet written, tree after revert the tree before: yes; C2: 42 standing, 47 survivors closed and 21 left, 8 controls refused, half way 21 findings for 21 declarations not yet written, tree after revert the tree before: yes; A+B+C1: 121 standing, 65 survivors closed and 3 left, 10 controls refused, half way 60 findings for 60 declarations not yet written, tree after revert the tree before: yes. Of the 28 attack and rewrite lines 15 pass, 0 against what their author expected and 3 where no expectation was stated. From w6 to w12 the pins of `prose-clause-closed` went from 110 to 113.
 
 ## Current generated figures
 
