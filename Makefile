@@ -738,6 +738,13 @@ red-run-evidence-rehearsal:  ## Offline, seconds: rewrite docs/RED-RUN-475489134
 check-red-run-evidence-rehearsal:  ## Offline, seconds: the red-run evidence rehearsal packet is a fresh deterministic scratch rehearsal. Also held by tests/test_red_run_evidence_rehearsal.py inside make test.
 	python3 scripts/red_run_evidence_rehearsal.py --check
 
+.PHONY: w16-red-runs-evidence-rehearsal check-w16-red-runs-evidence-rehearsal
+w16-red-runs-evidence-rehearsal:  ## Offline, seconds: rewrite docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.{json,md} from the committed API/verifier excerpt. Scratch only; never writes docs/CI-RUNS.* or docs/CI-RED-HISTORY.*.
+	python3 scripts/w16_red_runs_evidence_rehearsal.py --write
+
+check-w16-red-runs-evidence-rehearsal:  ## Offline, seconds: the wave-16 red-runs evidence rehearsal packet is a fresh deterministic scratch rehearsal. Also held by tests/test_w16_red_runs_evidence_rehearsal.py inside make test.
+	python3 scripts/w16_red_runs_evidence_rehearsal.py --check
+
 close-runs-page:  ## Offline: rewrite docs/CLOSE-RUNS.md from the tables.
 	python3 scripts/close_runs.py render --write
 
