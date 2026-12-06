@@ -4,7 +4,7 @@
      `make check-ci-red-history` fails if this file is not the rendering of that one. -->
 
 **The history of this repository is not a linear chain of green commits, and a green run at the head of a branch does not make it one.**
-This page keeps 249 hosted run(s) of `.github/workflows/ci.yml`, on 162 branch(es), that finished with a conclusion other than
+This page keeps 250 hosted run(s) of `.github/workflows/ci.yml`, on 162 branch(es), that finished with a conclusion other than
 `success`, and 1 commit(s) that a decision entry says were made while a gate refused them. Each run
 ran on a commit that was pushed; a checkout of an intermediate commit, a bisect or a reading of the
 Actions tab can land on any of them. `docs/CI-RUNS.md` is the dated record of what GitHub ran; this
@@ -757,10 +757,11 @@ when this page is not the rendering of the ledger.
 
 ### `hillclimb/w18-integrated-vernier`
 
-4 run(s). Newest first.
+5 run(s). Newest first.
 
 | Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
 |---|---|---|---|---|---|---|---|
+| [47645210443](https://github.com/caiotheodoro/vernier/actions/runs/47645210443) | `aabe389e4964` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T11:42:07Z | 2026-12-06T12:39:05Z |
 | [47641499017](https://github.com/caiotheodoro/vernier/actions/runs/47641499017) | `f69872cd00a6` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T11:00:59Z | 2026-12-06T11:41:08Z |
 | [47638411524](https://github.com/caiotheodoro/vernier/actions/runs/47638411524) | `3e107a9ac51c` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T10:25:59Z | 2026-12-06T11:41:08Z |
 | [47630389814](https://github.com/caiotheodoro/vernier/actions/runs/47630389814) | `c498f335552b` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T08:55:37Z | 2026-12-06T11:41:08Z |
@@ -1460,6 +1461,8 @@ under `success` are not listed anywhere on this page.
 | 2026-12-04T02:12:28Z | `3051a0af53d8` | 264 of 264 | 238 | 63 | 175 | none | 0 | 175 |
 | 2026-12-04T10:32:54Z | `38dbc8d29a11` | 279 of 279 | 254 | 63 | 191 | none | 15 | 176 |
 | 2026-12-06T11:41:08Z | `f69872cd00a6` | 341 of 341 | 314 | 65 | 249 | none | 58 | 191 |
+| 2026-12-06T12:39:05Z | `aabe389e4964` | 342 of 342 | 315 | 65 | 250 | none | 1 | 249 |
+| 2026-12-06T13:01:41Z | `f33eb0d2192e` | 353 of 353 | 315 | 65 | 250 | none | 0 | 250 |
 
 ### Earlier attempts the observation of 2026-12-04T02:00:33Z asked for
 
@@ -1477,6 +1480,14 @@ No finished run on this history was listed as `success` under a second or later 
 
 No finished run on this history was listed as `success` under a second or later attempt, outside the runs the ledger already held.
 
+### Earlier attempts the observation of 2026-12-06T12:39:05Z asked for
+
+No finished run on this history was listed as `success` under a second or later attempt, outside the runs the ledger already held.
+
+### Earlier attempts the observation of 2026-12-06T13:01:41Z asked for
+
+No finished run on this history was listed as `success` under a second or later attempt, outside the runs the ledger already held.
+
 ### Observations that read the latest attempt alone, and what a later one found
 
 An observation is never rewritten. One that asks for earlier attempts also writes, for each observation
@@ -1489,10 +1500,16 @@ GitHub's listing, and whether it was red and run again can no longer be asked by
 |---|---|---|---|---|---|
 | 2026-12-03T07:30:09Z | 2026-12-04T10:32:54Z | 207 | 207 | 0 | every run it read on its history is listed now |
 | 2026-12-03T07:30:09Z | 2026-12-06T11:41:08Z | 207 | 207 | 0 | every run it read on its history is listed now |
+| 2026-12-03T07:30:09Z | 2026-12-06T12:39:05Z | 207 | 207 | 0 | every run it read on its history is listed now |
+| 2026-12-03T07:30:09Z | 2026-12-06T13:01:41Z | 207 | 207 | 0 | every run it read on its history is listed now |
 | 2026-12-03T13:29:45Z | 2026-12-04T10:32:54Z | 217 | 217 | 0 | every run it read on its history is listed now |
 | 2026-12-03T13:29:45Z | 2026-12-06T11:41:08Z | 217 | 217 | 0 | every run it read on its history is listed now |
+| 2026-12-03T13:29:45Z | 2026-12-06T12:39:05Z | 217 | 217 | 0 | every run it read on its history is listed now |
+| 2026-12-03T13:29:45Z | 2026-12-06T13:01:41Z | 217 | 217 | 0 | every run it read on its history is listed now |
 | 2026-12-03T14:13:56Z | 2026-12-04T10:32:54Z | 218 | 218 | 0 | every run it read on its history is listed now |
 | 2026-12-03T14:13:56Z | 2026-12-06T11:41:08Z | 218 | 218 | 0 | every run it read on its history is listed now |
+| 2026-12-03T14:13:56Z | 2026-12-06T12:39:05Z | 218 | 218 | 0 | every run it read on its history is listed now |
+| 2026-12-03T14:13:56Z | 2026-12-06T13:01:41Z | 218 | 218 | 0 | every run it read on its history is listed now |
 
 No run is recorded as having ended without `success` before one of these observations while the ledger it wrote did not hold it.
 
@@ -1653,3 +1670,19 @@ No run is recorded as having ended without `success` before one of these observa
 | 47518258264 | `cba9998591b9` | `hillclimb/w15/vernier-decision-entry-3fb352e-assertion-repair` | 1 | `failure` |
 | 47331056123 | `95d95b8b4c1b` | `hillclimb/w14-integrated-vernier` | 1 | `success` |
 | 47322167089 | `5350b4c86ab2` | `hillclimb/w14-integrated-vernier` | 1 | `success` |
+
+### What the observation of 2026-12-06T12:39:05Z found after `f69872cd00a6`
+
+1 commit(s) lie between the commit the observation of 2026-12-06T11:41:08Z was taken at and
+`aabe389e4964`. None of their runs could be in the ledger those commits carried. GitHub listed
+1 run(s) on them:
+
+| Run | Commit | Branch | Attempt | How it stood |
+|---|---|---|---|---|
+| 47645210443 | `aabe389e4964` | `hillclimb/w18-integrated-vernier` | 1 | `failure` |
+
+### What the observation of 2026-12-06T13:01:41Z found after `aabe389e4964`
+
+2 commit(s) lie between the commit the observation of 2026-12-06T12:39:05Z was taken at and
+`f33eb0d2192e`. None of their runs could be in the ledger those commits carried. GitHub listed
+0 run(s) on them:

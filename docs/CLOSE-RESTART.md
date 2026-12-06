@@ -73,7 +73,7 @@ A repair path that hits any of these is refused. The list is read from the two f
 - never close a red candidate: a failed run of `push-2` sends the order to `content`, then the run record and red ledger are retaken before a new absence record.
 - never read or retake the run record while a pushed head's run is unfinished.
 - never edit a frozen input, a frozen lock, a label, a membership file, or a content-addressed evidence-archive object during the repair.
-- never retake the red-run ledger after the privacy absence record or the close; ledger first, absence second, candidate third.
+- never retake the red-run ledger after the privacy absence record or the close; ledger first, its moved procedural artifacts second, absence third, candidate fourth.
 - never keep an old absence record or stamp across a repair commit; both are retaken in their own phases.
 
 ## Scratch rehearsal
@@ -84,5 +84,5 @@ A repair path that hits any of these is refused. The list is read from the two f
 
 - The planner does not parse a GitHub log. A person or a separate classifier supplies the controlled failure classes; absence of classification is not the expected-red class. Its shell exit status is zero only for `continue-close-order`; waiting, returning to content and refusals are nonzero even when the plan printed cleanly.
 - Path impact is deliberately conservative. It can say a record is stale because a path it reads changed; it cannot prove that the bytes changed the record.
-- A narrow restart at `ci-runs-record` is not a shortcut around the ledger. The red run is still recorded and ledgered before a new privacy absence record.
+- A narrow restart at `ci-runs-record` is not a shortcut around the ledger. The red run is still recorded and ledgered, and the checklist/audit artifacts the ledger moves are retaken, before a new privacy absence record.
 - This artifact changes no owner decision, scientific result, label, membership file, registered record or frozen input.

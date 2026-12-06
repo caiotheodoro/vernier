@@ -14,8 +14,9 @@ is never evidence that a candidate may be closed. This module makes the distinct
 - every other completed conclusion, including a missing one, is terminal `red` for that poll;
 - a red candidate is not passed to `make ci-record-close`. The automation records the red run
   in its state and stops with the exact forward-recovery order of `scripts/close_runs.py`:
-  fix first, then the run record, the red ledger, the offline run-order gate, a new absence
-  record, a new stamp and only then a new candidate push. A wide content fix restarts the
+  fix first, then the run record, the red ledger, the two procedural artifacts the ledger
+  moves, the offline run-order gate, a new absence record, a new stamp and only then a new
+  candidate push. A wide content fix restarts the
   whole close order instead.
 
 State is written atomically under `.git/close-automation-state.json` before each step and after
@@ -176,8 +177,9 @@ def wait_for_hosted_run(
 def recovery_order(*, wide_fix: bool = False) -> tuple[str, ...]:
     """The forward order after a red candidate, in the same keys `close_runs.executed` models.
 
-    Narrow fix: repair content, then retake the run record and red ledger before a new absence
-    record or candidate exists. Wide fix: the whole close order starts again, including push-1.
+    Narrow fix: repair content, then retake the run record, red ledger and the two procedural
+    artifacts the ledger moves before a new absence record or candidate exists. Wide fix: the
+    whole close order starts again, including push-1.
     The red candidate itself is never rolled back out of the pushed history.
     """
     close_tail = (
@@ -192,6 +194,8 @@ def recovery_order(*, wide_fix: bool = False) -> tuple[str, ...]:
         "fix",
         "ci-runs-record",
         "ci-red-ledger",
+        "close-integration-checklist",
+        "close-verifier-adversarial-audit",
         "close-runs-settled",
         "privacy-absence",
         "paper-stamp",
@@ -299,6 +303,18 @@ def phase10_steps(
             (cc.LEDGER[0], cc.LEDGER[1]),
             "integration: ledger pushed red runs",
         ),
+        Step(
+            "close-integration-checklist",
+            (("make", "close-integration-checklist"),),
+            cc.CHECKLIST,
+            "integration: retake close checklist after red ledger",
+        ),
+        Step(
+            "close-verifier-adversarial-audit",
+            (("make", "close-verifier-adversarial-audit"),),
+            cc.ADVERSARIAL_AUDIT,
+            "integration: retake adversarial close audit after red ledger",
+        ),
         Step("close-runs-settled", (("make", "close-runs-preclose"),)),
         Step(
             "privacy-absence",
@@ -332,6 +348,8 @@ def candidate_steps(branch: str, *, remote: str, wait_minutes: float) -> tuple[S
                 ("make", "check-ci-record-close"),
                 ("make", "check-privacy-receipt", "CLOSE=1"),
                 ("make", "check-ci-red-history", "STRICT=1"),
+                ("make", "check-close-integration-checklist"),
+                ("make", "check-close-verifier-adversarial-audit"),
                 ("make", "check-paper-stamp"),
                 ("make", "waiver-chain-status"),
                 ("make", "check-owner-decision-dossier"),

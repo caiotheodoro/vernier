@@ -13,9 +13,10 @@ machine-checked orderings the close lives or dies by:
   not green; a missing, cancelled, failed, timed-out, neutral, skipped or action-required
   conclusion is red, and an unfinished run is only unfinished. The truth table below is
   exhaustive and generated from `close_endgame.green_gate_reason`, not written down by hand.
-- **red-ledger ordering.** The run record is retaken first, the red ledger second, the offline
-  settlement gate third, the privacy absence record fourth, the paper stamp fifth, and the
-  candidate push sixth. The ledger is never retaken after the absence record or the close.
+- **red-ledger ordering.** The run record is retaken first, the red ledger second, the two
+  procedural artifacts whose contents compare red evidence with that ledger third and fourth,
+  the offline settlement gate fifth, the privacy absence record sixth, the paper stamp seventh,
+  and the candidate push eighth. The ledger is never retaken after the absence record or the close.
   Every invariant is verified by position in the actual composed order at render and check
   time; a regression in any of the composed scripts fails this checklist rather than the
   checklist drifting to meet it.
@@ -69,6 +70,9 @@ ORDERING_INVARIANTS: tuple[tuple[str, str, str], ...] = (
     ("owner-decision-dossier", "ci-runs-record", "the dossier retake precedes the run-record/privacy tail"),
     (FIRST_PUSH_GATE, "ci-runs-record", "the listing is not read while any pushed head's run is unfinished"),
     ("ci-runs-record", "ci-red-ledger", "the listing is retaken before the ledger so every finished red run is in view"),
+    ("ci-red-ledger", "close-integration-checklist", "the checklist is retaken after the ledger whose red-run coverage it renders"),
+    ("close-integration-checklist", "close-verifier-adversarial-audit", "the adversarial audit is retaken after the same ledger before settlement"),
+    ("close-verifier-adversarial-audit", "close-runs-settled", "both ledger-moved procedural artifacts are retaken before settlement"),
     ("ci-red-ledger", "close-runs-settled", "settlement is proven after the ledger, never before it"),
     ("close-runs-settled", "privacy-absence", "the absence record is committed after the ledger is settled"),
     ("ci-red-ledger", "privacy-absence", "the ledger is never retaken after the absence record or the close"),
@@ -186,6 +190,10 @@ def _proceed(key: str, phase: cc.Phase | None) -> str:
         return "only after the run of every pushed head has finished; retakes carry forward every branch the record names"
     if phase.key == "ci-red-ledger":
         return "`make check-ci-red-history STRICT=1` exits 0; every finished non-success run is copied exactly once"
+    if phase.key == "close-integration-checklist":
+        return "the checklist is regenerated only after the ledger it renders; its own check exits 0 before settlement continues"
+    if phase.key == "close-verifier-adversarial-audit":
+        return "the audit is regenerated after the same ledger move; its own check exits 0 before settlement continues"
     if phase.key == "close-runs-settled":
         return "refuses while a red run is unledgered, a listed run is unfinished, or a closed head's run is in no record"
     if phase.key == "privacy-absence":
@@ -311,7 +319,7 @@ def render_json(root: Path) -> str:
         "green_gate_truth_table": gate_rows,
         "green_gate_findings": green_gate_findings(gate_rows),
         "owed_red_evidence": owed_red_evidence(root),
-        "ledger_ordering_rule": "ledger first, absence second, stamp third, candidate push fourth; the ledger is never retaken after the absence record or the close",
+        "ledger_ordering_rule": "ledger first, ledger-moved procedural artifacts second, absence third, stamp fourth, candidate push fifth; the ledger is never retaken after the absence record or the close",
         "green_rule": "only status `completed` with conclusion `success` on the candidate's own newest run admits ci-record-close",
     }
     return json.dumps(payload, indent=1, sort_keys=True) + "\n"
@@ -346,7 +354,7 @@ def render_md(root: Path) -> str:
         lines.append(f"| `{status}` | " + " | ".join(cells) + " |")
     lines += [
         "",
-        "**Red-ledger ordering.** Ledger first, absence second, stamp third, candidate push fourth. The ledger is never retaken after the privacy absence record or the close, and settlement is proven after the ledger, never before it. Each invariant below is verified by position in the composed order at render time; a regression in any composed script fails `python3 scripts/close_integration_checklist.py check`.",
+        "**Red-ledger ordering.** Ledger first, the checklist and adversarial-audit retakes second, absence third, stamp fourth, candidate push fifth. The ledger is never retaken after the privacy absence record or the close, and settlement is proven after the ledger and its moved artifacts, never before them. Each invariant below is verified by position in the composed order at render time; a regression in any composed script fails `python3 scripts/close_integration_checklist.py check`.",
         "",
         "| earlier | later | why |",
         "|---|---|---|",

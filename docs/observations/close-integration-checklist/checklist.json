@@ -293,11 +293,13 @@
   }
  ],
  "green_rule": "only status `completed` with conclusion `success` on the candidate's own newest run admits ci-record-close",
- "ledger_ordering_rule": "ledger first, absence second, stamp third, candidate push fourth; the ledger is never retaken after the absence record or the close",
+ "ledger_ordering_rule": "ledger first, ledger-moved procedural artifacts second, absence third, stamp fourth, candidate push fifth; the ledger is never retaken after the absence record or the close",
  "narrow_tail": [
   "fix",
   "ci-runs-record",
   "ci-red-ledger",
+  "close-integration-checklist",
+  "close-verifier-adversarial-audit",
   "close-runs-settled",
   "privacy-absence",
   "paper-stamp",
@@ -370,6 +372,24 @@
    "holds": true,
    "later": "ci-red-ledger",
    "why": "the listing is retaken before the ledger so every finished red run is in view"
+  },
+  {
+   "earlier": "ci-red-ledger",
+   "holds": true,
+   "later": "close-integration-checklist",
+   "why": "the checklist is retaken after the ledger whose red-run coverage it renders"
+  },
+  {
+   "earlier": "close-integration-checklist",
+   "holds": true,
+   "later": "close-verifier-adversarial-audit",
+   "why": "the adversarial audit is retaken after the same ledger before settlement"
+  },
+  {
+   "earlier": "close-verifier-adversarial-audit",
+   "holds": true,
+   "later": "close-runs-settled",
+   "why": "both ledger-moved procedural artifacts are retaken before settlement"
   },
   {
    "earlier": "ci-red-ledger",
@@ -672,6 +692,34 @@
    "what": "offline; `make check-ci-red-history STRICT=1` passes after it"
   },
   {
+   "command": "make close-integration-checklist",
+   "key": "close-integration-checklist",
+   "kind": "offline-write",
+   "proceed_only_when": "the checklist is regenerated only after the ledger it renders; its own check exits 0 before settlement continues",
+   "requires": [
+    "ci-red-ledger"
+   ],
+   "retakes": [
+    "close-integration-checklist"
+   ],
+   "step": 15,
+   "what": "offline; immediately after the ledger because the checklist renders which rehearsed and recorded red runs the ledger carries"
+  },
+  {
+   "command": "make close-verifier-adversarial-audit",
+   "key": "close-verifier-adversarial-audit",
+   "kind": "offline-write",
+   "proceed_only_when": "the audit is regenerated after the same ledger move; its own check exits 0 before settlement continues",
+   "requires": [
+    "ci-red-ledger"
+   ],
+   "retakes": [
+    "close-verifier-adversarial-audit"
+   ],
+   "step": 16,
+   "what": "offline; immediately after the ledger because the audit compares the red close evidence in the run record with the ledger"
+  },
+  {
    "command": "make close-runs-preclose",
    "key": "close-runs-settled",
    "kind": "offline-gate",
@@ -680,7 +728,7 @@
     "ci-red-ledger"
    ],
    "retakes": [],
-   "step": 15,
+   "step": 17,
    "what": "offline, writes nothing; refuses while a closed head's run is in no committed record, a listed run of a head pushed since the last close is unfinished, or a red one is not in the ledger (`docs/CLOSE-RUNS.md`)"
   },
   {
@@ -699,12 +747,14 @@
     "hf-plan",
     "availability",
     "hf-plan-continuity",
-    "ci-red-ledger"
+    "ci-red-ledger",
+    "close-integration-checklist",
+    "close-verifier-adversarial-audit"
    ],
    "retakes": [
     "privacy-absence"
    ],
-   "step": 16,
+   "step": 18,
    "what": "committed alone; `make check-privacy-receipt FRESH=1` passes here and only here"
   },
   {
@@ -716,7 +766,7 @@
    "retakes": [
     "paper-stamp"
    ],
-   "step": 17,
+   "step": 19,
    "what": "committed alone"
   },
   {
@@ -737,7 +787,7 @@
     "privacy-absence"
    ],
    "retakes": [],
-   "step": 18,
+   "step": 20,
    "what": "the head whose hosted run must end green in every job"
   },
   {
@@ -747,7 +797,7 @@
    "proceed_only_when": "the newest candidate run is status `completed` AND conclusion `success`; every other answer is red or unfinished and refuses the close \u2014 `completed` alone is never green",
    "requires": [],
    "retakes": [],
-   "step": 19,
+   "step": 21,
    "what": ""
   },
   {
@@ -759,7 +809,7 @@
    "retakes": [
     "ci-run-record"
    ],
-   "step": 20,
+   "step": 22,
    "what": "refuses unless the pushed head's run is green; first of its two commits"
   },
   {
@@ -771,7 +821,7 @@
    "retakes": [
     "paper-stamp"
    ],
-   "step": 21,
+   "step": 23,
    "what": ""
   },
   {
@@ -791,16 +841,18 @@
     "availability",
     "hf-plan-continuity",
     "ci-red-ledger",
+    "close-integration-checklist",
+    "close-verifier-adversarial-audit",
     "privacy-absence",
     "paper-stamp",
     "ci-run-record"
    ],
    "retakes": [],
-   "step": 22,
+   "step": 24,
    "what": "the closed head"
   },
   {
-   "command": "make check-ci-record-close && make check-privacy-receipt CLOSE=1 && make check-ci-red-history STRICT=1 && make check-paper-stamp && make waiver-chain-status && make check-owner-decision-dossier && make check-paper-read-accounts CLOSE=1 && make close-runs-witness",
+   "command": "make check-ci-record-close && make check-privacy-receipt CLOSE=1 && make check-ci-red-history STRICT=1 && make check-close-integration-checklist && make check-close-verifier-adversarial-audit && make check-paper-stamp && make waiver-chain-status && make check-owner-decision-dossier && make check-paper-read-accounts CLOSE=1 && make close-runs-witness",
    "key": "closed",
    "kind": "offline-gate",
    "proceed_only_when": "every closed-head check exits 0; no claim is made about push-3's later hosted run",
@@ -816,12 +868,14 @@
     "availability",
     "hf-plan-continuity",
     "ci-red-ledger",
+    "close-integration-checklist",
+    "close-verifier-adversarial-audit",
     "privacy-absence",
     "paper-stamp",
     "ci-run-record"
    ],
    "retakes": [],
-   "step": 23,
+   "step": 25,
    "what": "offline, writes nothing; every check exits 0 on the closed head (the last prints its run as owed: no commit records its own run)"
   }
  ],
@@ -840,6 +894,8 @@
   "wait-finished-and-classified(push-1)",
   "ci-runs-record",
   "ci-red-ledger",
+  "close-integration-checklist",
+  "close-verifier-adversarial-audit",
   "close-runs-settled",
   "privacy-absence",
   "paper-stamp",

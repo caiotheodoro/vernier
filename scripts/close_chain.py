@@ -99,6 +99,52 @@ AVAILABILITY = ("docs/AVAILABILITY.json", "docs/AVAILABILITY.md")
 CONTINUITY = ("docs/HF-PLAN-CONTINUITY.json", "docs/HF-PLAN-CONTINUITY.md")
 RUN_RECORD = ("docs/CI-RUNS.json", "docs/CI-RUNS.md")
 LEDGER = ("docs/CI-RED-HISTORY.json", "docs/CI-RED-HISTORY.md")
+# The two procedural artifacts the ledger moves. They are close-order records of what the
+# run record and ledger carried when they were rendered, so their retake is part of the close
+# rather than an untracked side commit after the ledger.
+CHECKLIST = (
+    "docs/observations/close-integration-checklist/checklist.json",
+    "docs/observations/close-integration-checklist/checklist.md",
+)
+ADVERSARIAL_AUDIT = (
+    "docs/observations/close-verifier-adversarial-audit/audit.json",
+    "docs/observations/close-verifier-adversarial-audit/audit.md",
+)
+W16_REHEARSAL = "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json"
+AUDIT_INPUT = "docs/observations/close-verifier-adversarial-audit/w16-verifier-input.json"
+CHECKLIST_READS = (
+    RUN_RECORD[0],
+    LEDGER[0],
+    W16_REHEARSAL,
+    "scripts/close_chain.py",
+    "scripts/close_endgame.py",
+    "scripts/close_runs.py",
+    "scripts/close_automation.py",
+    "scripts/close_integration_checklist.py",
+)
+AUDIT_READS = (
+    AUDIT_INPUT,
+    RUN_RECORD[0],
+    LEDGER[0],
+    "docs/HANDOFF.md",
+    "docs/DECISIONS.md",
+    "docs/REGISTERED-BOUNDARY-FUZZ.json",
+    "docs/REGISTERED-BOUNDARY-FUZZ-BASELINE.json",
+    "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json",
+    "docs/boundary/**",
+    "docs/observations/held-run-owner-packet/**",
+    "scripts/close_verifier_adversarial_audit.py",
+    "scripts/close_chain.py",
+    "scripts/ci_held_owner_packet.py",
+    "scripts/owner_decision_dossier.py",
+    "scripts/boundary_adoption_package.py",
+    "scripts/check_registered_boundaries.py",
+    "scripts/fuzz_registered_boundaries.py",
+    "scripts/registered_boundary_adoption_attacks.py",
+    "scripts/boundary_survivor_prototypes.py",
+    "pyproject.toml",
+    "Makefile",
+)
 ABSENCE = "docs/PRIVACY-ABSENCE.json"
 STAMP = "paper/generated/provenance.tex"
 HANDOFF = "docs/HANDOFF.md"
@@ -202,6 +248,14 @@ RECORDS: tuple[Record, ...] = (
         gate="make check-ci-red-history STRICT=1", why="every red run the run record lists; the close's retake is tolerated because it refuses a red head, and only if it adds no other red run",
     ),  # fmt: skip
     Record(
+        "close-integration-checklist", CHECKLIST, CHECKLIST_READS, tolerates=(RUN_RECORD_AT_CLOSE[0],),
+        gate="make check-close-integration-checklist", why="the walkable close order and its owed-red evidence; the ledger comparison in it is exactly why it is retaken immediately after the ledger",
+    ),  # fmt: skip
+    Record(
+        "close-verifier-adversarial-audit", ADVERSARIAL_AUDIT, AUDIT_READS, tolerates=(RUN_RECORD_AT_CLOSE[0], HANDOFF_BLOCK),
+        gate="make check-close-verifier-adversarial-audit", why="the adversarial procedural audit of close evidence; it reads the run record and ledger and therefore cannot stay current across a ledger retake. The close's generated run-status block is tolerated: the audit is evidence as of its pre-close retake, and the block's transient predates/current wording is posture rather than red-run evidence",
+    ),  # fmt: skip
+    Record(
         "privacy-absence", (ABSENCE,), ("**",), tolerates=CLOSE_WRITES,
         gate="make check-privacy-receipt CLOSE=1", why="of the tree its search ran on; behind by anything but what a close writes is `behind`",
     ),  # fmt: skip
@@ -256,12 +310,20 @@ RUN_RECORD_PHASE = Phase(
     what="network, read-only; after the run of every pushed head has finished, so no run it lists can still end red. The retake carries forward every branch the committed record names and never fewer runs per branch than it had (D229): ALSO names only a branch the record does not, HEAD_SHA reads exact owed closed commits (D224), and a run committed evidence is filed under — a held run among them — refuses the write rather than drop",
 )  # fmt: skip
 LEDGER_PHASE = Phase("ci-red-ledger", "make ci-red-history", LEDGER, retakes=("ci-red-ledger",), what="offline; `make check-ci-red-history STRICT=1` passes after it")
+CHECKLIST_PHASE = Phase(
+    "close-integration-checklist", "make close-integration-checklist", CHECKLIST, retakes=("close-integration-checklist",), requires=("ci-red-ledger",),
+    what="offline; immediately after the ledger because the checklist renders which rehearsed and recorded red runs the ledger carries",
+)  # fmt: skip
+ADVERSARIAL_AUDIT_PHASE = Phase(
+    "close-verifier-adversarial-audit", "make close-verifier-adversarial-audit", ADVERSARIAL_AUDIT, retakes=("close-verifier-adversarial-audit",), requires=("ci-red-ledger",),
+    what="offline; immediately after the ledger because the audit compares the red close evidence in the run record with the ledger",
+)  # fmt: skip
 RUNS_SETTLED = Phase(
     "close-runs-settled", "make close-runs-preclose", requires=("ci-red-ledger",),
     what="offline, writes nothing; refuses while a closed head's run is in no committed record, a listed run of a head pushed since the last close is unfinished, or a red one is not in the ledger (`docs/CLOSE-RUNS.md`)",
 )  # fmt: skip
 ABSENCE_PHASE = Phase(
-    "privacy-absence", "make privacy-record-absence", (ABSENCE,), retakes=("privacy-absence",), requires=(*VALIDATE_HELD, "hf-plan-continuity", "ci-red-ledger"),
+    "privacy-absence", "make privacy-record-absence", (ABSENCE,), retakes=("privacy-absence",), requires=(*VALIDATE_HELD, "hf-plan-continuity", "ci-red-ledger", "close-integration-checklist", "close-verifier-adversarial-audit"),
     what="committed alone; `make check-privacy-receipt FRESH=1` passes here and only here",
 )  # fmt: skip
 STAMP_PHASE = Phase("paper-stamp", "make paper-tables", (STAMP_LINE,), retakes=("paper-stamp",), what="committed alone")
@@ -274,13 +336,13 @@ CLOSE_STAMP = Phase("ci-record-close-stamp", "(the same command, its second comm
 PUSH_CLOSED = Phase("push-3", "git push", push=True, requires=ALL_RECORDS, what="the closed head")
 CLOSED = Phase(
     "closed",
-    "make check-ci-record-close && make check-privacy-receipt CLOSE=1 && make check-ci-red-history STRICT=1 && make check-paper-stamp && make waiver-chain-status && make check-owner-decision-dossier && make check-paper-read-accounts CLOSE=1 && make close-runs-witness",
+    "make check-ci-record-close && make check-privacy-receipt CLOSE=1 && make check-ci-red-history STRICT=1 && make check-close-integration-checklist && make check-close-verifier-adversarial-audit && make check-paper-stamp && make waiver-chain-status && make check-owner-decision-dossier && make check-paper-read-accounts CLOSE=1 && make close-runs-witness",
     requires=ALL_RECORDS, what="offline, writes nothing; every check exits 0 on the closed head (the last prints its run as owed: no commit records its own run)",
 )  # fmt: skip
 
 ORDER: tuple[Phase, ...] = (
     CONTENT, PAPER_ACCOUNTS_PHASE, SPACE_STATS, REMOVAL_PATCH, POST_DELETE, RUNBOOK, WAIVER_OWNER_PACKAGE_PHASE, PUSH_SNAPSHOT_HEAD, SNAPSHOTS, CONTINUITY_PHASE,
-    OWNER_DOSSIER_PHASE, RUN_RECORD_PHASE, LEDGER_PHASE, RUNS_SETTLED, ABSENCE_PHASE, STAMP_PHASE, PUSH_CANDIDATE, CLOSE_RECORD, CLOSE_STAMP, PUSH_CLOSED, CLOSED,
+    OWNER_DOSSIER_PHASE, RUN_RECORD_PHASE, LEDGER_PHASE, CHECKLIST_PHASE, ADVERSARIAL_AUDIT_PHASE, RUNS_SETTLED, ABSENCE_PHASE, STAMP_PHASE, PUSH_CANDIDATE, CLOSE_RECORD, CLOSE_STAMP, PUSH_CLOSED, CLOSED,
 )  # fmt: skip
 
 
@@ -371,6 +433,13 @@ class Control:
 
 # Orders that have been written down, run, or are one slip away. Each must be refused, and for
 # the reason given: a control that stops firing means the model no longer sees that circle.
+
+
+def cc_order_with_both_before_ledger() -> tuple[Phase, ...]:
+    """The close order with both ledger-moved procedural artifacts incorrectly before the ledger."""
+    order = _moved(ORDER, "close-integration-checklist", "ci-runs-record")
+    return _moved(order, "close-verifier-adversarial-audit", "close-integration-checklist")
+
 CONTROLS: tuple[Control, ...] = (
     Control(
         "ledger-after-the-close", "`make ci-red-history` once the run record is final, as its docstring said before this table",
@@ -476,6 +545,21 @@ CONTROLS: tuple[Control, ...] = (
         "owner-package-never-retaken-after-the-rehearsal", "the post-delete rehearsal is retaken and the waiver owner package is not: the fifteenth close's stale generated artifact, repeated",
         tuple(p for p in ORDER if p.key != "waiver-owner-package"),
         ("`push-1` needs `waiver-owner-package`, which no earlier phase has taken", "`privacy-absence` needs `waiver-owner-package`, which no earlier phase has taken", "`waiver-owner-package` is never taken"),
+    ),  # fmt: skip
+    Control(
+        "ledger-moved-artifacts-never-retaken", "the red ledger is retaken and the checklist/audit that render its evidence are left stale (the eighteenth verifier's blocking finding B2)",
+        tuple(p for p in ORDER if p.key not in ("close-integration-checklist", "close-verifier-adversarial-audit")),
+        ("`privacy-absence` needs `close-integration-checklist`, which no earlier phase has taken", "`privacy-absence` needs `close-verifier-adversarial-audit`, which no earlier phase has taken", "`close-integration-checklist` is never taken", "`close-verifier-adversarial-audit` is never taken"),
+    ),  # fmt: skip
+    Control(
+        "ledger-moved-artifacts-before-the-ledger", "the checklist/audit are rendered before the ledger and then presented as evidence of the ledger's state",
+        cc_order_with_both_before_ledger(),
+        ("needs `ci-red-ledger`, which no earlier phase has taken", "which `ci-red-ledger` made stale by writing docs/CI-RED-HISTORY.json", "does not stand at the end: `ci-red-ledger` wrote docs/CI-RED-HISTORY.json"),
+    ),  # fmt: skip
+    Control(
+        "ledger-retaken-after-its-moved-artifacts", "the ledger is moved after the artifacts that compare red evidence with it, so their ledgered rows are of the old ledger",
+        _moved(ORDER, "ci-red-ledger", "close-verifier-adversarial-audit"),
+        ("`privacy-absence` needs `close-integration-checklist`, which `ci-red-ledger` made stale", "`privacy-absence` needs `close-verifier-adversarial-audit`, which `ci-red-ledger` made stale", "`close-integration-checklist` does not stand at the end: `ci-red-ledger` wrote docs/CI-RED-HISTORY.json"),
     ),  # fmt: skip
 )
 
@@ -598,6 +682,8 @@ def standings(root: Path) -> dict[str, list[str]]:
         ("paper-read-accounts", ("scripts/paper_rc_reconcile.py", "--accounts", "--close")),
         ("waiver-owner-package", ("scripts/waiver_owner_decision_package.py", "--check")),
         ("owner-decision-dossier", ("scripts/owner_decision_dossier.py", "--check")),
+        ("close-integration-checklist", ("scripts/close_integration_checklist.py", "check")),
+        ("close-verifier-adversarial-audit", ("scripts/close_verifier_adversarial_audit.py", "--check")),
         ("privacy-absence", ("scripts/privacy_receipt.py", "close-plan")),
         ("ci-run-record", ("scripts/ci_record_close.py", "--check")),
     ):

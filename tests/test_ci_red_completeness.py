@@ -220,6 +220,28 @@ def test_work_committed_after_the_observation_is_refused_by_strict(repo: Path) -
     assert _strict(repo) == []
 
 
+def test_only_the_generated_ledger_moved_close_artifacts_are_record_only(repo: Path) -> None:
+    """The strict horizon admits the artifact *outputs* because the close retakes them after the
+    ledger; it does not admit their generators or inputs, which are content."""
+    hub = GitHub()
+    hub.push(1, _work(repo, "a"), "failure")
+    _observe(repo, hub, 1)
+    _commit_ledger(repo)
+    for rel in red.RECORD_ONLY:
+        if rel.startswith("docs/observations/"):
+            path = repo / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("generated\n" if rel.endswith(".md") else "{}\n")
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-q", "-m", "retake generated close artifacts")
+    assert _strict(repo) == []
+    (repo / "scripts").mkdir()
+    (repo / "scripts" / "close_integration_checklist.py").write_text("content\n")
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-q", "-m", "edit a generator")
+    assert any("more than a record of runs" in line for line in _strict(repo))
+
+
 def test_a_merge_after_the_observation_is_refused_by_strict(repo: Path) -> None:
     hub = GitHub()
     hub.push(1, _work(repo, "a"), "failure")

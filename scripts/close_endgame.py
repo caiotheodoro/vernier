@@ -6,8 +6,9 @@ small endgame contract an operator can check before using them together after re
 
 - never restart the retired `/tmp/w15-close-phase10.sh` poller: it treated `completed` as enough;
 - compute the restart phase from the run classification and the repair diff, never from memory;
-- after a narrow repair, retake the run record, then the red ledger, then the offline run-order
-  gate, then the privacy absence record, then the paper stamp, and only then push a candidate;
+- after a narrow repair, retake the run record, then the red ledger, then the two procedural
+  artifacts the ledger moves, then the offline run-order gate, the privacy absence record,
+  the paper stamp, and only then push a candidate;
 - after a repair that moves validate-held records, restart widely through the whole close order,
   including the post-snapshot owner-dossier retake;
 - `ci-record-close` has a green-only gate: the newest candidate run must be both `completed` and
@@ -52,6 +53,8 @@ CLOSED_CHECKS = "offline-closed-head-checks"
 NARROW_TAIL = (
     "ci-runs-record",
     "ci-red-ledger",
+    "close-integration-checklist",
+    "close-verifier-adversarial-audit",
     "close-runs-settled",
     "privacy-absence",
     "paper-stamp",
@@ -121,6 +124,9 @@ def order_control_failures() -> list[str]:
     narrow = endgame_order()
     for earlier, later, why in (
         ("ci-runs-record", "ci-red-ledger", "the listing is retaken before the ledger so every finished red run is in view"),
+        ("ci-red-ledger", "close-integration-checklist", "the checklist is retaken immediately after the ledger it renders"),
+        ("close-integration-checklist", "close-verifier-adversarial-audit", "the audit retake follows the same ledger before settlement"),
+        ("close-verifier-adversarial-audit", "privacy-absence", "the ledger-moved procedural artifacts are settled before the absence record"),
         ("ci-red-ledger", "privacy-absence", "the ledger cannot move after the absence record"),
         ("privacy-absence", "paper-stamp", "the stamp names the content commit the absence record is part of"),
         ("paper-stamp", "push-2", "the candidate carries the final stamp"),
@@ -236,7 +242,7 @@ def rehearse_red_candidate_endgame() -> dict[str, Any]:
         _git(work, "commit", "-q", "-m", "synthetic content before the close")
         _git(work, "push", "-q", "origin", f"HEAD:{branch}")
 
-        first_cycle = ("ci-runs-record", "ci-red-ledger", "close-runs-settled", "privacy-absence", "paper-stamp", "push-2")
+        first_cycle = ("ci-runs-record", "ci-red-ledger", "close-integration-checklist", "close-verifier-adversarial-audit", "close-runs-settled", "privacy-absence", "paper-stamp", "push-2")
         for key in first_cycle:
             _synthetic_phase(work, branch, _phase_by_key(key), f"first candidate cycle: {key} (synthetic)")
         red_head = _git(work, "rev-parse", "HEAD")
@@ -289,6 +295,9 @@ def rehearse_red_candidate_endgame() -> dict[str, Any]:
             "first_candidate_cycle": list(first_cycle),
             "recovery_tail_after_repair": list(recovery_tail),
             "record_before_ledger": positions["ci-runs-record"] < positions["ci-red-ledger"],
+            "ledger_before_checklist": positions["ci-red-ledger"] < positions["close-integration-checklist"],
+            "checklist_before_adversarial_audit": positions["close-integration-checklist"] < positions["close-verifier-adversarial-audit"],
+            "ledger_moved_artifacts_before_settlement": positions["close-verifier-adversarial-audit"] < positions["close-runs-settled"],
             "ledger_before_privacy_absence": positions["ci-red-ledger"] < positions["privacy-absence"],
             "privacy_absence_before_stamp": positions["privacy-absence"] < positions["paper-stamp"],
             "stamp_before_candidate_push": positions["paper-stamp"] < positions["push-2"],
@@ -322,7 +331,7 @@ def render() -> str:
         f"- Never restart `{LEGACY_POLLER}` or a copy of it. Its defect was semantic: `completed` ended its wait even when the conclusion was not `success`.",
         "- Never treat `completed` as green. The candidate gate is exactly status `completed` plus conclusion `success`; a missing conclusion, cancellation, failure, timeout or action-required answer is red, and an unfinished run is only unfinished.",
         "- Never close the red candidate that is already pushed. Repair forward; do not reset, force-push or edit pushed red history.",
-        "- Never retake the red ledger after the privacy absence record or close. Ledger first, absence second, stamp third, candidate push fourth.",
+        "- Never retake the red ledger after the privacy absence record or close. Ledger first, the two artifacts it moves second, absence third, stamp fourth, candidate push fifth.",
         "- Never keep an old owner-decision dossier across the snapshot retake. It is regenerated after the publish-plan/availability continuity records and before the run-record/privacy tail.",
         "",
         "## Correct restart phase",
@@ -351,6 +360,8 @@ def render() -> str:
         "fix": "the content repair commit; forward-only",
         "ci-runs-record": "retake the hosted-run listing only after every pushed head's run has finished",
         "ci-red-ledger": "copy every finished non-success run into the append-only red ledger",
+        "close-integration-checklist": "retake the executable checklist after the ledger move it renders",
+        "close-verifier-adversarial-audit": "retake the adversarial close-evidence audit after the same ledger move",
         "close-runs-settled": "offline refusal control: no owed, unfinished or unledgered red run remains in scope",
         "privacy-absence": "new absence record, committed alone after the ledger is settled",
         "paper-stamp": "new paper stamp, committed alone after the absence record",
@@ -434,7 +445,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     print("close-endgame-rehearsal: SYNTHETIC. No real close command, make target, network operation or hosted run was used.")
     print(
         "close-endgame-rehearsal: legacy restart and red close were refused without moving HEAD or the scratch remote; "
-        "the forward repair walked the exact record/ledger/privacy/stamp/push tail and the synthetic green gate preceded the close."
+        "the forward repair walked the exact record/ledger/procedural-artifact/privacy/stamp/push tail and the synthetic green gate preceded the close."
     )
     print("close-endgame-rehearsal: tail: " + ", ".join(found["recovery_tail_after_repair"]))
     return 0

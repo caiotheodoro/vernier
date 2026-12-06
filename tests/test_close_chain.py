@@ -83,13 +83,27 @@ def test_every_single_displacement_of_a_writing_phase_is_refused_or_is_a_known_f
         ("removal-patch", "paper-read-accounts"),
         ("privacy-absence", "paper-stamp"),
         # `close-runs-settled` writes nothing and retakes no record, so this walk lets an offline
-        # record pass it, and lets the absence record come before it. The second is not free:
-        # `close_runs.walk` refuses it (tests/test_close_runs.py), since it has the runs this walk lacks.
-        ("privacy-absence", "ci-red-ledger"),
-        # The owner dossier may move across the run-record, ledger and offline settled gate,
-        # whose writes it does not read, but not across the privacy absence record that requires it.
+        # record pass it, and lets the absence record come before it once the ledger-moved artifacts
+        # are taken. That absence-before-settlement move is not free: `close_runs.walk` refuses it
+        # (tests/test_close_runs.py), since it has the runs this walk lacks. Moving the absence
+        # record all the way back to the ledger is now refused even by this walk because the
+        # checklist/audit retakes have not happened.
+        # The checklist and audit are independent renderings after the ledger. The path-only walk
+        # therefore lets them trade places with each other and with the no-write settled gate, but
+        # not cross the ledger before them or the absence record after them. The executable
+        # checklist pins the canonical stricter order inside that envelope.
+        ("close-verifier-adversarial-audit", "ci-red-ledger"),
+        ("close-integration-checklist", "close-verifier-adversarial-audit"),
+        ("close-integration-checklist", "close-runs-settled"),
+        ("close-verifier-adversarial-audit", "close-runs-settled"),
+        ("privacy-absence", "close-verifier-adversarial-audit"),
+        # The owner dossier may move across the run-record, ledger, ledger-moved artifacts and
+        # offline settled gate, whose writes it does not read, but not across the privacy absence
+        # record that requires it.
         ("owner-decision-dossier", "ci-runs-record"),
         ("owner-decision-dossier", "ci-red-ledger"),
+        ("owner-decision-dossier", "close-integration-checklist"),
+        ("owner-decision-dossier", "close-verifier-adversarial-audit"),
         ("owner-decision-dossier", "close-runs-settled"),
         # The owner package reads the post-delete rehearsal, not the runbook's own record, so the
         # package and the runbook may trade places before push-1. The stricter push-1 requirement
@@ -116,7 +130,7 @@ def test_impact_follows_a_retake_to_what_it_writes() -> None:
     assert {"hf-plan", "availability"} <= set(entry["stale"]) and "hf-plan" not in entry["stale_directly"]
     assert entry["pushes_after"] == ["push-1", "push-2", "push-3"]
     ledger = cc.impact([cc.LEDGER[0]])
-    assert ledger["redo"] == ["privacy-absence", "paper-stamp", "ci-record-close", "ci-record-close-stamp"]
+    assert ledger["redo"] == ["close-integration-checklist", "close-verifier-adversarial-audit", "privacy-absence", "paper-stamp", "ci-record-close", "ci-record-close-stamp"]
     assert cc.impact([cc.HANDOFF_BLOCK])["stale_directly"].keys() == {"paper-stamp"}
     assert "removal-patch" in cc.impact([cc.HANDOFF])["stale_directly"]
     assert cc.impact([])["redo"] == []
@@ -169,6 +183,47 @@ def _record_semantic_inputs() -> list[dict[str, object]]:
 
     loaded = json.loads((_ROOT / odd.RECORD).read_text())
     return list(loaded["semantic_inputs_not_byte_pinned"])
+
+
+def test_the_ledger_moved_close_artifacts_are_records_retaken_between_ledger_and_settlement() -> None:
+    """Wave-18 verifier B2: the ledger commit cannot leave the checklist/audit stale with no owner."""
+    keys = [p.key for p in cc.ORDER]
+    for key, files, gate in (
+        ("close-integration-checklist", cc.CHECKLIST, "make check-close-integration-checklist"),
+        ("close-verifier-adversarial-audit", cc.ADVERSARIAL_AUDIT, "make check-close-verifier-adversarial-audit"),
+    ):
+        record = cc.BY_RECORD[key]
+        phase = next(p for p in cc.ORDER if p.key == key)
+        assert record.files == files == phase.writes
+        assert phase.retakes == (key,) and phase.requires == ("ci-red-ledger",)
+        assert record.gate == gate
+        assert cc.RUN_RECORD[0] in record.reads and cc.LEDGER[0] in record.reads
+        assert keys.index("ci-red-ledger") < keys.index(key) < keys.index("close-runs-settled") < keys.index("privacy-absence")
+    absence = next(p for p in cc.ORDER if p.key == "privacy-absence")
+    assert {"close-integration-checklist", "close-verifier-adversarial-audit"} <= set(absence.requires)
+    assert "ledger-moved-artifacts-never-retaken" in {control.key for control in cc.CONTROLS}
+    assert "ledger-moved-artifacts-before-the-ledger" in {control.key for control in cc.CONTROLS}
+    assert "ledger-retaken-after-its-moved-artifacts" in {control.key for control in cc.CONTROLS}
+    # The close's green-only run-record retake adds no red row, so both artifacts tolerate it;
+    # prose in the handoff is never tolerated.
+    for key in ("close-integration-checklist", "close-verifier-adversarial-audit"):
+        record = cc.BY_RECORD[key]
+        assert cc.RUN_RECORD_AT_CLOSE[0] in record.tolerates
+        assert cc.HANDOFF not in record.tolerates
+
+
+def test_the_ledger_moved_artifact_read_tables_name_their_real_inputs() -> None:
+    import close_integration_checklist as cic
+    import close_verifier_adversarial_audit as cva
+
+    checklist = cc.BY_RECORD["close-integration-checklist"]
+    assert cc.CHECKLIST == (cic.OUT_JSON, cic.OUT_MD)
+    for rel in (cic.CI_RUNS, cic.CI_RED, cic.W16_REHEARSAL, "scripts/close_integration_checklist.py", "scripts/close_endgame.py", "scripts/close_chain.py"):
+        assert cc.hits(checklist, rel), rel
+    audit_record = cc.BY_RECORD["close-verifier-adversarial-audit"]
+    assert cc.ADVERSARIAL_AUDIT == (cva.OUT_JSON, cva.OUT_MD)
+    for rel in (cva.INPUT, cva.CI_RUNS, cva.CI_RED, cva.HANDOFF, cva.FUZZ, cva.FUZZ_BASELINE, cva.FUZZ_RULES_1_22, "scripts/close_verifier_adversarial_audit.py"):
+        assert cc.hits(audit_record, rel), rel
 
 
 def test_close_chain_status_asks_the_owner_packages_own_gate(monkeypatch: pytest.MonkeyPatch) -> None:

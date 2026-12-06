@@ -328,6 +328,8 @@ def executed(red_candidates: int = 0, *, wide_fix: bool = False) -> tuple[Event,
                 for key in (
                     "ci-runs-record",
                     "ci-red-ledger",
+                    "close-integration-checklist",
+                    "close-verifier-adversarial-audit",
                     "close-runs-settled",
                     "privacy-absence",
                     "paper-stamp",
@@ -1395,7 +1397,7 @@ def render() -> str:
         "",
         "Three places, each a program's refusal and none a prerequisite of `make validate` (a first pushed head could not pass them; `tests/test_close_runs.py` holds the wiring inside `make test`):",
         "",
-        f"- **`{cc.RUNS_SETTLED.key}`**, a phase of `docs/CLOSE-CHAIN.md` between the ledger and the absence record: `{cc.RUNS_SETTLED.command}`. "
+        f"- **`{cc.RUNS_SETTLED.key}`**, a phase of `docs/CLOSE-CHAIN.md` after the ledger and its moved procedural artifacts, before the absence record: `{cc.RUNS_SETTLED.command}`. "
         "It exits 1 on any finding above; while a head an earlier close left has no finished run in a committed record; while a run some record lists on a commit since the last close is unfinished in every record that lists it; "
         "and when such a run did not conclude success and is not in the ledger at HEAD.",
         "- **`make ci-record-close`** asks the same of the candidate with its own reading of the listing, before it writes anything "
