@@ -1088,9 +1088,50 @@ _ONE_WORD_KEYS_LISTED_BEFORE_D188 = {
     "docs/R2-REHEARSAL.json": {"held"},
 }
 
+# D242 admitted the red-run rehearsal record in the gate's registry. These sentence-shaped keys contain
+# no underscore, so the lexical pin below treats them with the least-specific one-word keys; enter each
+# explicitly, with the admitting decision, rather than letting the registry admit them silently.
+_ONE_WORD_KEY_ADMISSIONS_AFTER_D188 = {
+    "docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json": {
+        "a contradictory same attempt is detected": "D242",
+        "each refused wording example is refused": "D242",
+        "ledger adds the run exactly once": "D242",
+        "ledger and record agree after the rehearsal update": "D242",
+        "run-record refuses the red head for close": "D242",
+        "the order model leaves only push-3 owed": "D242",
+        "the red first attempt is immutable in the hypothetical rerun control": "D242",
+        "the sample final-report wording passes its own control": "D242",
+        "the scratch chronology keeps the red run visible beside synthetic green runs": "D242",
+    },
+}
+
+
+def _open_one_word_key_table() -> dict[str, set[str]]:
+    table = {rel: set(keys) for rel, keys in _ONE_WORD_KEYS_LISTED_BEFORE_D188.items()}
+    for rel, admissions in _ONE_WORD_KEY_ADMISSIONS_AFTER_D188.items():
+        overlap = table.get(rel, set()) & set(admissions)
+        if overlap:
+            raise AssertionError(f"{rel}: one-word keys listed both before and after D188: {sorted(overlap)}")
+        table.setdefault(rel, set()).update(admissions)
+    return table
+
+
+_OPEN_ONE_WORD_KEY_TABLE = _open_one_word_key_table()
+
 
 def test_no_dated_record_gains_a_one_word_boolean_key() -> None:
     one_word = {rel: {key for key in keys if "_" not in key} for rel, keys in gate.DATED_BOOLEANS.items()}
-    assert {rel: keys for rel, keys in one_word.items() if keys} == _ONE_WORD_KEYS_LISTED_BEFORE_D188
-    assert _READ not in _ONE_WORD_KEYS_LISTED_BEFORE_D188
+    assert {rel: keys for rel, keys in one_word.items() if keys} == _OPEN_ONE_WORD_KEY_TABLE
+    assert _READ not in _OPEN_ONE_WORD_KEY_TABLE
     assert all(len(key.split("_")) >= 2 for key in gate.DATED_BOOLEANS[_READ])
+
+
+def test_post_d188_one_word_key_admissions_are_open_and_present() -> None:
+    """The post-D188 table is machine-readable provenance, not a silent widening of rule 19."""
+    decisions = (_ROOT / "docs/DECISIONS.md").read_text()
+    for rel, admissions in _ONE_WORD_KEY_ADMISSIONS_AFTER_D188.items():
+        assert rel in gate.DATED_BOOLEANS, rel
+        assert set(admissions) <= set(gate.DATED_BOOLEANS[rel]), rel
+        assert all(decision.startswith("D") and decision[1:].isdigit() for decision in admissions.values())
+        assert all(f"## {decision} —" in decisions for decision in admissions.values())
+        assert not set(admissions) & _ONE_WORD_KEYS_LISTED_BEFORE_D188.get(rel, set())
