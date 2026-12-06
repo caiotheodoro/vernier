@@ -8,8 +8,8 @@ Rule in this checkout: **equality-with-baseline** — the owner's since D157; ch
 
 ## What is on file
 
-- Runs on file: 16, of which 15 full rehearsals and 1 narrowed probe (not a rehearsal).
-- Runs carrying their own baseline step: 4; runs whose baseline is inferred from a probe of the commit: 6; runs not decidable under D211 for want of any baseline: 6.
+- Runs on file: 17, of which 16 full rehearsals and 1 narrowed probe (not a rehearsal).
+- Runs carrying their own baseline step: 5; runs whose baseline is inferred from a probe of the commit: 6; runs not decidable under D211 for want of any baseline: 6.
 - Full runs holding under D149's equality: 7; under D211's conditional baseline: 6.
 - Runs the two rules read differently: 4.
 - Survivorship: a rehearsal's record is committed as the record only when it holds; the ones that did not hold are kept as observations or are in docs/DECISIONS.md as prose.
@@ -32,6 +32,7 @@ Rule in this checkout: **equality-with-baseline** — the owner's since D157; ch
 | `not-held-run-8169b5e` | `8169b5e` | does not hold | no | nothing failed (probe-inferred) | does not hold | holds | differ |
 | `committed-record-b98baf3` | `b98baf3` | holds | no | nothing failed | does not hold | holds | differ |
 | `not-held-run-94ca359` | `94ca359` | does not hold | no | nothing failed | does not hold | does not hold | agree |
+| `not-held-run-9ab0a65` | `9ab0a65` | does not hold | no | nothing failed | does not hold | does not hold | agree |
 | `committed-record-c498f33` | `c498f33` | holds | no | nothing failed | does not hold | holds | differ |
 | `narrowed-probe-25ca148` | `25ca148` | holds | no | nothing failed | does not hold | holds | differ |
 
@@ -49,6 +50,7 @@ Rule in this checkout: **equality-with-baseline** — the owner's since D157; ch
 - `not-held-run-8169b5e`: the thirteenth integration's second rehearsal; its record was not committed. Source: docs/observations/waiver-rehearsal/w13-integration-run-2-8169b5e.json.
 - `committed-record-b98baf3`: the fourteenth close's rehearsal; its record is kept byte for byte here because the committed record has since been retaken. Source: docs/observations/waiver-rehearsal/w14-committed-record-b98baf3.json.
 - `not-held-run-94ca359`: the fourteenth integration's first full rehearsal; its record was not committed (D222). Source: docs/observations/waiver-rehearsal/w14-integration-run-1-94ca359.json. Not named and failed: tests/test_history_waiver_followup.py.
+- `not-held-run-9ab0a65`: the wave-19 integration's completed full rehearsal; it did not hold, so its record was not committed and is kept byte for byte here. Source: docs/observations/waiver-rehearsal/w19-failed-HISTORY-WAIVER-FOLLOWUP.json. Not named and failed: tests/test_ci_held_owner_packet.py, tests/test_integration_report_wording.py, tests/test_postdelete_execution_readiness.py, tests/test_validation_log_hosted_artifact.py, tests/test_w17_red_run_ledgering_rehearsal.py, typecheck.
 - `committed-record-c498f33`: the rehearsal whose record is the committed one today. Source: docs/HISTORY-WAIVER-FOLLOWUP.json.
 - `narrowed-probe-25ca148`: a narrowed run: two gates and four test files only; not a rehearsal and never the record. Source: docs/observations/waiver-rehearsal/w14-narrowed-probe-25ca148.json.
 
@@ -65,6 +67,8 @@ Not a reimplementation: `rule_problems` and its `removal_made` variant of `scrip
   on the tree the removal leaves it answers 0 problem(s)
 - **the twelfth close's record** (docs/observations/waiver-rehearsal/w12-committed-record-6124d48.json): before the removal the check answers 1 problem(s):
   - removal rehearsal: it was decided by D149's typed list and observed no baseline; the rule in this checkout is D211's. Run `make waiver-followup-rehearse`
+  on the tree the removal leaves it answers 0 problem(s)
+- **the wave-19 integration's completed not-held run** (docs/observations/waiver-rehearsal/w19-failed-HISTORY-WAIVER-FOLLOWUP.json): before the removal the check answers 0 problem(s)
   on the tree the removal leaves it answers 0 problem(s)
 
 ## Statements this page stands on

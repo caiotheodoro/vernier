@@ -2,15 +2,15 @@
   "authority_inputs": [
     {
       "path": "Makefile",
-      "sha256": "ddd0adaa53d00c41e4ec68633280ad66670dee5ab6c6835a5051a606082c11c6"
+      "sha256": "2e43c04b44e214fecc3217df63200c393b27468db656bb9ef425896e8556642f"
     },
     {
       "path": "scripts/close_chain.py",
-      "sha256": "bbddb3ac562f2b8cfd6770e904ceec164bb35d0162f6284f5ce4da5fbf099aec"
+      "sha256": "b5849b3f41afab2c365c3cd89f32d5d00d719e1a7011d054ec2f0dfd9f6ca072"
     },
     {
       "path": "scripts/history_waiver_followup.py",
-      "sha256": "78200ffbaaabd064dc6432437572cf5c7a4eee883cf48d255df37fd901f21e06"
+      "sha256": "10ab7720093cbb1978d5bc2c7320342e7111c53f38e6e9f8dbee9d5d9f8f039a"
     },
     {
       "path": "scripts/history_waiver_cleanup.py",
@@ -18,11 +18,11 @@
     },
     {
       "path": "scripts/waiver_rehearsal_chain.py",
-      "sha256": "a87867fe9bbba8b39e1cca5b9945f08fe4d544634dfac10a50d32497b9adef10"
+      "sha256": "03fc4562abe30350e50e88bde79be27ba3a761b8c5a32a0fc6cf6a8140d5c062"
     },
     {
       "path": "scripts/waiver_rule_decision.py",
-      "sha256": "2f5cae92016628b7b882024ea519d51dc64af16b86acfc72fe1bcfbc8cb354e4"
+      "sha256": "66fd90df2040390cac4430e2f0455f9235d96d596495369feb90dfadc4618ca7"
     },
     {
       "path": "scripts/post_delete_cascade.py",
@@ -72,7 +72,7 @@
     {
       "command": "git push",
       "phase": "push-1",
-      "position": 8
+      "position": 9
     }
   ],
   "durable_log_layout": {
@@ -227,9 +227,11 @@
         "post-delete-rehearsal",
         "runbook-rehearsal",
         "waiver-owner-package",
+        "close-verifier-adversarial-audit",
         "snapshots",
         "hf-plan-continuity",
         "owner-decision-dossier",
+        "close-verifier-adversarial-audit-after-ledger",
         "privacy-absence",
         "paper-stamp",
         "ci-record-close",
@@ -246,12 +248,16 @@
         "hf-plan",
         "availability",
         "hf-plan-continuity",
+        "close-verifier-adversarial-audit",
         "privacy-absence",
         "paper-stamp",
         "ci-run-record"
       ],
       "stale_directly": {
         "ci-run-record": [
+          "docs/DECISIONS.md"
+        ],
+        "close-verifier-adversarial-audit": [
           "docs/DECISIONS.md"
         ],
         "paper-read-accounts": [

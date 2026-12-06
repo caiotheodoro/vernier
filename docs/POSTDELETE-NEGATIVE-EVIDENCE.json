@@ -1,0 +1,182 @@
+{
+  "schema": "vernier.postdelete_negative_evidence/1",
+  "generated_by": "python3 scripts/postdelete_negative_evidence.py --write",
+  "decides": "nothing. This artifact preserves and classifies negative evidence; it does not retake the rehearsal, adopt a rule, or claim a close",
+  "evidence_files": [
+    {
+      "path": "docs/observations/waiver-rehearsal/w19-failed-HISTORY-WAIVER-FOLLOWUP.json",
+      "sha256": "4ff4f812890bf6d2c7184114240ea78b7f9341be3a3acd0efe03530995bad04d",
+      "bytes": 9998,
+      "origin": "the integrator checkout's exact uncommitted docs/HISTORY-WAIVER-FOLLOWUP.json after the failed rehearsal"
+    },
+    {
+      "path": "docs/observations/waiver-rehearsal/w19-failed-HISTORY-WAIVER-FOLLOWUP.md",
+      "sha256": "5daa6b6899bf915ff78c72f51c6957fc848bcf43957f7747a7fc2a44920f8974",
+      "bytes": 11332,
+      "origin": "the integrator checkout's exact uncommitted rendered followup page after the failed rehearsal"
+    },
+    {
+      "path": "docs/observations/waiver-rehearsal/w19-postdelete-wrapper.log",
+      "sha256": "46eadbabdb8baa0c65dd0637ad2ad46cc330b727a1a902e77babf44d9c6872b5",
+      "bytes": 135,
+      "origin": "the exact outer wrapper output preserved as /tmp/w19-waiver-rehearse.log"
+    }
+  ],
+  "negative_record": {
+    "head_commit": "9ab0a654f9ec62493af2a41f70f9ff9ef8c6ccf0",
+    "observed_at": "2026-12-06T13:59:13Z",
+    "python": "3.11.18",
+    "validate_ran": true,
+    "all_ok": false,
+    "wrapper_says_does_not_hold": true,
+    "worktree_clean_in_originating_checkout": false,
+    "scope": "a rehearsal of 9ab0a654f9ec62493af2a41f70f9ff9ef8c6ccf0, which is an ancestor of but not the final wave-19 integrated head 7f300c3aa5ced6d8d917c6a1b2703bdc34909585; it is not a measurement of that final head",
+    "commits_between_rehearsal_and_wave19_integrated_head": [
+      "f42603616360d00359ead159d8e3e296fb3b1960",
+      "d33f0fccfd88c831d5392d050839c41a30341f9c",
+      "7f300c3aa5ced6d8d917c6a1b2703bdc34909585"
+    ]
+  },
+  "mechanics": {
+    "steps_before_validate": 14,
+    "steps_before_validate_ok": 14,
+    "all_steps_before_validate_ok": true,
+    "failed_steps": [
+      "make -k validate on the committed tree the removal leaves"
+    ],
+    "reading": "the removal mechanics, cascade, commit and expected snapshot-freshness probe were as expected; the red step is the full validation step"
+  },
+  "validation_shape": {
+    "exit": 2,
+    "pytest_summary": [
+      "17 failed, 3854 passed, 25 skipped"
+    ],
+    "targets_expected_by_d211": [
+      "check-hf-publish",
+      "check-release-metadata",
+      "test"
+    ],
+    "targets_failed": [
+      "check-hf-publish",
+      "check-release-metadata",
+      "test",
+      "typecheck"
+    ],
+    "unexpected_targets": [
+      "typecheck"
+    ],
+    "missing_expected_targets": [],
+    "test_files_expected_by_the_record": [
+      "tests/test_check_release_metadata.py",
+      "tests/test_hf_publish.py",
+      "tests/test_snapshot_freshness.py"
+    ],
+    "test_files_failed": [
+      "tests/test_check_release_metadata.py",
+      "tests/test_ci_held_owner_packet.py",
+      "tests/test_hf_publish.py",
+      "tests/test_integration_report_wording.py",
+      "tests/test_postdelete_execution_readiness.py",
+      "tests/test_snapshot_freshness.py",
+      "tests/test_validation_log_hosted_artifact.py",
+      "tests/test_w17_red_run_ledgering_rehearsal.py"
+    ],
+    "unexpected_test_files": [
+      "tests/test_ci_held_owner_packet.py",
+      "tests/test_integration_report_wording.py",
+      "tests/test_postdelete_execution_readiness.py",
+      "tests/test_validation_log_hosted_artifact.py",
+      "tests/test_w17_red_run_ledgering_rehearsal.py"
+    ],
+    "missing_expected_test_files": [],
+    "baseline_test_files_failed": [],
+    "conditional_hf_dry_run": {
+      "failed_before_removal": false,
+      "failed_after_removal": false,
+      "reading": "passed both sides of the removal in this run, exactly as D211's conditional rule requires when the baseline is clean"
+    },
+    "tracked_files_written": [],
+    "validate_log_sha256_in_record": "202d70d4e6b74b3b94ef17a28c96541a775eeb9d9dd443da2c4bc991065bbb5f"
+  },
+  "failure_classification": [
+    {
+      "item": "check-hf-publish",
+      "classification": "expected post-delete snapshot casualty",
+      "wave19_integrated_head": "expected before the close snapshots are retaken",
+      "basis": "D211: the removal appends a decision entry, moving the Space statistics hashed by the publish plan"
+    },
+    {
+      "item": "check-release-metadata",
+      "classification": "expected post-delete snapshot casualty",
+      "wave19_integrated_head": "expected before the close snapshots are retaken",
+      "basis": "D211: the removal appends a decision entry, moving the Space statistics hashed by release metadata"
+    },
+    {
+      "item": "test",
+      "classification": "expected target, but with unexpected test-file failures inside it",
+      "wave19_integrated_head": "the target is expected whenever the snapshot casualties exist; its extra files are classified below",
+      "basis": "the D211 rule expects `test` because the snapshot files fail; equality of the target list fails only when another target also fails"
+    },
+    {
+      "item": "typecheck",
+      "classification": "unexpected strict-typecheck composition defect",
+      "wave19_integrated_head": "still open",
+      "basis": "verifier finding B1: strict mypy failed on the new close-integration-checklist test annotations"
+    },
+    {
+      "item": "tests/test_check_release_metadata.py",
+      "classification": "expected post-delete snapshot casualty",
+      "wave19_integrated_head": "expected before the close snapshots are retaken",
+      "basis": "D211 required snapshot test file"
+    },
+    {
+      "item": "tests/test_ci_held_owner_packet.py",
+      "classification": "unexpected held-run evidence/archive composition defect",
+      "wave19_integrated_head": "still open",
+      "basis": "verifier finding B2: the held-run history rehearsal was stale and twelve wave-18 cited files were neither held nor declared not held"
+    },
+    {
+      "item": "tests/test_hf_publish.py",
+      "classification": "expected post-delete snapshot casualty",
+      "wave19_integrated_head": "expected before the close snapshots are retaken",
+      "basis": "D211 required snapshot test file"
+    },
+    {
+      "item": "tests/test_integration_report_wording.py",
+      "classification": "unexpected stale time-bound wording expectation after the red ledger moved",
+      "wave19_integrated_head": "superseded before the final wave-19 head; not evidence about that head without a retake",
+      "basis": "commits f426036 and d33f0fc repaired the self-test and examples after the rehearsed commit; the verifier's focused final-head batch passed"
+    },
+    {
+      "item": "tests/test_postdelete_execution_readiness.py",
+      "classification": "unexpected generated procedural-artifact currency defect",
+      "wave19_integrated_head": "still open",
+      "basis": "verifier finding B2: the execution-readiness package pinned older hashes of close-chain and waiver scripts"
+    },
+    {
+      "item": "tests/test_snapshot_freshness.py",
+      "classification": "expected post-delete snapshot casualty",
+      "wave19_integrated_head": "expected before the close snapshots are retaken",
+      "basis": "D211 required snapshot test file"
+    },
+    {
+      "item": "tests/test_validation_log_hosted_artifact.py",
+      "classification": "unexpected accreted hosted-artifact census expectation",
+      "wave19_integrated_head": "superseded before the final wave-19 head; not evidence about that head without a retake",
+      "basis": "commit d33f0fc repaired the census after the rehearsed commit; the verifier's focused final-head batch passed"
+    },
+    {
+      "item": "tests/test_w17_red_run_ledgering_rehearsal.py",
+      "classification": "unexpected unreconciled close-order key composition defect",
+      "wave19_integrated_head": "still open",
+      "basis": "verifier finding B2: the wave-17 rehearsal indexed the old adversarial-audit phase key after the post-ledger retake was renamed"
+    }
+  ],
+  "limits": [
+    "the detailed validation log bytes were not harvested with the record; only its SHA-256 is in the record, so no line-level log verification is possible from the committed evidence",
+    "the pytest summary in the record names no errors, but the preserved evidence cannot independently rule out ERROR lines because the full log is absent",
+    "the originating integrator worktree was dirty; the rehearsal harness says the scratch tree is the committed HEAD, so this is a provenance limitation rather than evidence that dirty files entered the scratch tree",
+    "two unexpected test files had targeted repairs in commits after the rehearsed commit, so this record overstates the final wave-19 head if read without its scope",
+    "the record is negative evidence about the wave-19 composition at the rehearsed commit, not proof that the removal mechanics failed and not a final-head post-delete verdict"
+  ]
+}

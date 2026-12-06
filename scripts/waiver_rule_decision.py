@@ -74,7 +74,9 @@ FULL_RUN = f"{EVIDENCE_DIR}/d178-full-run.json"
 TERMINATED_RUN = f"{EVIDENCE_DIR}/d171-terminated-run.json"
 RECORD_HISTORY = f"{EVIDENCE_DIR}/followup-record-history.json"
 CAUSE = f"{EVIDENCE_DIR}/cause-reproduction.json"
-EVIDENCE = (TERMINATED_RUN, FULL_RUN, RECORD_HISTORY, CAUSE)
+W19_NEGATIVE = f"{EVIDENCE_DIR}/w19-failed-HISTORY-WAIVER-FOLLOWUP.json"
+W19_NEGATIVE_ANALYSIS = "docs/POSTDELETE-NEGATIVE-EVIDENCE.md"
+EVIDENCE = (TERMINATED_RUN, FULL_RUN, RECORD_HISTORY, CAUSE, W19_NEGATIVE)
 
 # The unmerged branch the two run files are taken from, byte for byte, and the commits they name.
 # In those two files "D171", "D172", "D178" and "D179" are that branch's entries (readable at the
@@ -309,6 +311,20 @@ def cases(root: Path) -> list[dict[str, Any]]:
         "said_then": HOLDS if step["ok"] else REFUSES,
         "seconds_start_to_end": _seconds(full["started_utc"], full["ended_utc"]),
         **_case_from_step(step),
+    })  # fmt: skip
+    w19 = _load(root, W19_NEGATIVE)
+    w19_step = _validate_step(w19["removal_rehearsal"])
+    if w19_step is None:
+        raise PackageError(f"{W19_NEGATIVE} holds no validate step")
+    out.append({
+        "id": f"not-held-run-{w19['removal_rehearsal']['head_commit'][:7]}",
+        "kind": OBSERVED,
+        "what": "the wave-19 integration's completed full rehearsal under D211's equality-with-baseline rule; it did not hold, so its record was left uncommitted and is preserved byte for byte here",
+        "source": W19_NEGATIVE,
+        "rehearsed_commit": w19["removal_rehearsal"]["head_commit"],
+        "decided_then_by": "D211's equality-with-baseline rule",
+        "said_then": HOLDS if w19_step["ok"] else REFUSES,
+        **_case_from_step(w19_step),
     })  # fmt: skip
     return out
 
@@ -642,7 +658,13 @@ def build(root: Path) -> dict[str, Any]:
                 "path": rel,
                 "sha256": _sha256((root / rel).read_bytes()),
                 "git_blob": git_blob_id((root / rel).read_bytes()),
-                "origin": f"byte for byte from {SOURCE_BRANCH} at {SOURCE_COMMIT}" if rel in IMPORTED else "written by this script from git history or from scratch worktrees",
+                "origin": (
+                    f"byte for byte from {SOURCE_BRANCH} at {SOURCE_COMMIT}"
+                    if rel in IMPORTED
+                    else "the wave-19 integrator checkout's exact uncommitted record after a rehearsal that did not hold"
+                    if rel == W19_NEGATIVE
+                    else "written by this script from git history or from scratch worktrees"
+                ),
             }
             for rel in EVIDENCE
         ],
@@ -663,7 +685,8 @@ def build(root: Path) -> dict[str, Any]:
             "full_run_seconds_start_to_end": full["seconds_start_to_end"],
             "survivorship": (
                 "a rehearsal's record is committed as the record only when it holds, so the committed records are not a sample of rehearsals: "
-                "the ones that did not hold are in docs/DECISIONS.md as prose (D149, D170) and in the two run files here"
+                "the ones that did not hold are in docs/DECISIONS.md as prose (D149, D170), in the two run files here, and in the preserved wave-19 record "
+                f"{W19_NEGATIVE}; the wave-19 record is read here as an observation and is classified in {W19_NEGATIVE_ANALYSIS}"
             ),
         },
         "causal_chain": chain,

@@ -1,12 +1,12 @@
 {
   "counts": {
-    "full_rehearsals": 15,
+    "full_rehearsals": 16,
     "full_runs_holding_under_d149": 7,
     "full_runs_holding_under_d211": 6,
     "narrowed_probes": 1,
-    "runs_carrying_a_baseline": 4,
+    "runs_carrying_a_baseline": 5,
     "runs_not_decidable_under_d211": 6,
-    "runs_on_file": 16,
+    "runs_on_file": 17,
     "runs_where_the_two_rules_differ": 4,
     "runs_with_a_probe_inferred_baseline": 6
   },
@@ -38,6 +38,11 @@
       "file": "docs/observations/waiver-rehearsal/w14-narrowed-probe-25ca148.json",
       "origin": "byte for byte the narrowed probe D211's branch ran on 25ca148: two gates and four files, not a rehearsal",
       "sha256": "23fc49e7be3094ea96f8aac68e11286406fbe85f1a0035ea26eefe1b7a25ac8c"
+    },
+    {
+      "file": "docs/observations/waiver-rehearsal/w19-failed-HISTORY-WAIVER-FOLLOWUP.json",
+      "origin": "byte for byte the wave-19 integrator checkout's uncommitted record after a completed full rehearsal that did not hold; preserved so the negative evidence cannot vanish with the dirty checkout",
+      "sha256": "4ff4f812890bf6d2c7184114240ea78b7f9341be3a3acd0efe03530995bad04d"
     },
     {
       "file": "docs/observations/waiver-rehearsal/w12-committed-record-6124d48.json",
@@ -88,6 +93,11 @@
       "rule_problems_before_the_removal": [
         "removal rehearsal: it was decided by D149's typed list and observed no baseline; the rule in this checkout is D211's. Run `make waiver-followup-rehearse`"
       ],
+      "rule_problems_on_the_tree_the_removal_leaves": []
+    },
+    "the wave-19 integration's completed not-held run": {
+      "file": "docs/observations/waiver-rehearsal/w19-failed-HISTORY-WAIVER-FOLLOWUP.json",
+      "rule_problems_before_the_removal": [],
       "rule_problems_on_the_tree_the_removal_leaves": []
     }
   },
@@ -801,6 +811,63 @@
       ],
       "the_two_rules": "agree",
       "what": "the fourteenth integration's first full rehearsal; its record was not committed (D222)"
+    },
+    {
+      "baseline": {
+        "failed": [],
+        "source": "carried by the run's own baseline step"
+      },
+      "fourth_failed": "no",
+      "id": "not-held-run-9ab0a65",
+      "narrowed": "no",
+      "not_named_and_failed": [
+        "tests/test_ci_held_owner_packet.py",
+        "tests/test_integration_report_wording.py",
+        "tests/test_postdelete_execution_readiness.py",
+        "tests/test_validation_log_hosted_artifact.py",
+        "tests/test_w17_red_run_ledgering_rehearsal.py",
+        "typecheck"
+      ],
+      "pytest": [
+        "17 failed, 3854 passed, 25 skipped"
+      ],
+      "readings": {
+        "d149-equality": "does not hold",
+        "d211-conditional-baseline": "does not hold"
+      },
+      "rehearsed_commit": "9ab0a654f9ec62493af2a41f70f9ff9ef8c6ccf0",
+      "said_then": "does not hold",
+      "source": "docs/observations/waiver-rehearsal/w19-failed-HISTORY-WAIVER-FOLLOWUP.json",
+      "statements": {
+        "d149-equality": {
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "no",
+          "test_files_failed_equal_the_named": "no"
+        },
+        "d211-conditional-baseline": {
+          "files_equal_the_three_and_what_failed_before_the_removal": "no",
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "no"
+        }
+      },
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test",
+        "typecheck"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_ci_held_owner_packet.py",
+        "tests/test_hf_publish.py",
+        "tests/test_integration_report_wording.py",
+        "tests/test_postdelete_execution_readiness.py",
+        "tests/test_snapshot_freshness.py",
+        "tests/test_validation_log_hosted_artifact.py",
+        "tests/test_w17_red_run_ledgering_rehearsal.py"
+      ],
+      "the_two_rules": "agree",
+      "what": "the wave-19 integration's completed full rehearsal; it did not hold, so its record was not committed and is kept byte for byte here"
     },
     {
       "baseline": {
