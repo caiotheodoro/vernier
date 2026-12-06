@@ -598,6 +598,11 @@ DATED_BOOLEANS: dict[str, frozenset[str]] = {
         "all_ok", "blob_as_pinned", "branch_still_on_the_scratch_remote", "clean", "ok", "pushed", "removal_whole",
         "said_stale", "same_tip", "snapshots_stale", "table_empty", "tip_as_expected", "waived", "worktree_clean"
     }),
+    # the preserved negative evidence of the completed wave-19 post-delete rehearsal
+    "docs/POSTDELETE-NEGATIVE-EVIDENCE.json": frozenset({
+        "all_ok", "all_steps_before_validate_ok", "failed_after_removal", "failed_before_removal", "validate_ran",
+        "worktree_clean_in_originating_checkout", "wrapper_says_does_not_hold"
+    }),
     # D183: which page of the paper candidate a recorded read covers, what a program measured on the
     # candidate PDF (headers, floats, reference notes, whether the printed cells of two tables follow from
     # each other), and whether a listed defect of wording or layout is still in the tree. Each is about the
