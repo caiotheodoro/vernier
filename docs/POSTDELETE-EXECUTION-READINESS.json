@@ -70,7 +70,7 @@
     },
     {
       "path": "scripts/evidence_archive.py",
-      "sha256": "beb5e1e6558f567e15a7b1e989cf18ff4b1cbd3004a532e6b2a5fa83b6e70745"
+      "sha256": "be5af34ac2071fb93e61cb23e799209811130631034f348c80644a7f635d3071"
     },
     {
       "path": "docs/observations/waiver-rehearsal/d178-full-run.json",
