@@ -560,10 +560,12 @@ def main(argv: list[str] | None = None) -> int:
             print(sentence)
     if args.run_block:
         try:
-            record: dict[str, Any] = json.loads(args.run_block.read_text(encoding="utf-8"))
-            for sentence in hosted_run_block(record):
+            loaded: Any = json.loads(args.run_block.read_text(encoding="utf-8"))
+            if not isinstance(loaded, dict):
+                raise ValueError(f"top-level JSON value is {type(loaded).__name__}, not an object")
+            for sentence in hosted_run_block(loaded):
                 print(sentence)
-        except (json.JSONDecodeError, ValueError) as exc:
+        except (OSError, json.JSONDecodeError, ValueError) as exc:
             print(f"integration-report-wording: REFUSING to render the run block: {exc}", file=sys.stderr)
             status = 2
     if args.self_test:

@@ -303,6 +303,15 @@ def test_the_cli_renders_a_run_block_and_refuses_a_bad_record(tmp_path: Path) ->
     )
     assert result.returncode == 2
     assert "REFUSING" in result.stderr
+    not_object = tmp_path / "list.json"
+    not_object.write_text("[]", encoding="utf-8")
+    result = subprocess.run(
+        [PYTHON, str(_REPO / "scripts" / "integration_report_wording.py"), "--run-block", str(not_object)],
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 2
+    assert "not an object" in result.stderr
 
 
 def test_soft_wrapping_cannot_hide_a_creation_time_status_claim() -> None:

@@ -13,6 +13,11 @@ module removes the need to transcribe either fact:
 * an accepted-checkpoints section of a report is refused when its order, annotations, or a
   universal ``every lane appended`` sentence contradicts that machine-derived mapping.
 
+The merge evidence proves merge order, not acceptance after a later revert. The control is
+therefore for integrations whose first-parent worker merges are the accepted checkpoints (as
+D271 states for wave 19). A merged-then-reverted lane needs an explicit integration decision
+outside this derivation rather than a silent relabelling as accepted.
+
 The committed wave-19 block under ``docs/observations/integration-composition/`` is a
 correction artifact for a report that lives outside this repository. Generating it again is
 byte-deterministic. The artifact does not rewrite the outside report and does not decide that
