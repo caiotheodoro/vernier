@@ -79,19 +79,21 @@ def test_every_single_displacement_of_a_writing_phase_is_refused_or_is_a_known_f
         ("space-stats", "content"),
         ("paper-read-accounts", "space-stats"),
         ("removal-patch", "paper-read-accounts"),
-        ("hf-plan-continuity", "ci-runs-record"),
-        ("hf-plan-continuity", "ci-red-ledger"),
         ("privacy-absence", "paper-stamp"),
-        # `close-runs-settled` writes nothing and retakes no record, so this walk lets an offline
-        # record pass it, and lets the absence record come before it. The second is not free:
-        # `close_runs.walk` refuses it (tests/test_close_runs.py), since it has the runs this walk lacks.
-        ("hf-plan-continuity", "close-runs-settled"),
         ("privacy-absence", "ci-red-ledger"),
         # The owner package reads the post-delete rehearsal, not the runbook's own record, so the
         # package and the runbook may trade places before push-1. The stricter push-1 requirement
         # means it is not free across that push or at any later point in the order.
         ("runbook-rehearsal", "waiver-owner-package"),
         ("waiver-owner-package", "post-delete-rehearsal"),
+        # The dossier is after the snapshots and continuity record because it hashes them. It may
+        # trade places with the run-record retake, the ledger and the run-settlement check: none
+        # writes an input of the dossier. It is not free across the privacy absence record, which
+        # no close content may follow, or back across the evidence it reads. The same dependency
+        # removes the continuity record's old free moves across those phases.
+        ("owner-decision-dossier", "ci-runs-record"),
+        ("owner-decision-dossier", "ci-red-ledger"),
+        ("owner-decision-dossier", "close-runs-settled"),
     }, sorted(free)
 
 
@@ -139,6 +141,33 @@ def test_the_owner_package_is_a_close_record_and_reads_the_rehearsal_not_the_run
     assert impact["redo"][:2] == ["runbook-rehearsal", "waiver-owner-package"]
 
 
+def test_the_owner_dossier_is_a_close_record_after_the_evidence_it_hashes() -> None:
+    """B4 of the sixteenth verifier: the dossier hashes the post-delete rehearsal, so the close
+    order must say when it is regenerated. It also hashes the retaken Hub/publication records, so
+    its place is after those snapshots; the close-late privacy absence record is outside its evidence
+    boundary rather than a hidden circular input."""
+    import owner_decision_dossier as odd
+
+    record = cc.BY_RECORD["owner-decision-dossier"]
+    phase = next(p for p in cc.ORDER if p.key == "owner-decision-dossier")
+    order = [p.key for p in cc.ORDER]
+    assert cc.OWNER_DOSSIER == (odd.RECORD, odd.RENDERED) == record.files == phase.writes
+    assert record.reads == tuple(rel for rel, _role in odd.FIXED_EVIDENCE) + (
+        "docs/observations/hf-rollback/*.json",
+        "scripts/owner_decision_dossier.py",
+    )
+    assert odd.PRIVACY_ABSENCE not in record.reads
+    assert phase.retakes == ("owner-decision-dossier",)
+    assert set(("waiver-owner-package", "hf-plan", "availability", "hf-plan-continuity")) <= set(phase.requires)
+    assert order.index("hf-plan-continuity") < order.index("owner-decision-dossier") < order.index("ci-runs-record") < order.index("privacy-absence")
+    impact = cc.impact([odd.WAIVER_REHEARSAL])
+    assert "owner-decision-dossier" in impact["stale_directly"]
+    assert impact["redo"].index("waiver-owner-package") < impact["redo"].index("owner-decision-dossier")
+    assert impact["redo"].index("owner-decision-dossier") < impact["redo"].index("privacy-absence")
+    assert "owner-decision-dossier" in cc.impact([odd.HF_PLAN])["stale_directly"]
+    assert "owner-decision-dossier" in cc.impact([odd.AVAILABILITY])["stale_directly"]
+
+
 def test_close_chain_status_asks_the_owner_packages_own_gate(monkeypatch: pytest.MonkeyPatch) -> None:
     """A record in the order is not evidence while `status` merely assumes it stands."""
     calls: list[tuple[str, ...]] = []
@@ -150,7 +179,9 @@ def test_close_chain_status_asks_the_owner_packages_own_gate(monkeypatch: pytest
     monkeypatch.setattr(cc, "_ask", ask)
     found = cc.standings(_ROOT)
     assert ("scripts/waiver_owner_decision_package.py", "--check") in calls
+    assert ("scripts/owner_decision_dossier.py", "--check") in calls
     assert found["waiver-owner-package"] == []
+    assert found["owner-decision-dossier"] == []
 
 
 def test_the_close_writes_are_the_residue_both_closed_head_gates_tolerate() -> None:

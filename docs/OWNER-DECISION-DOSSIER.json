@@ -1,4 +1,10 @@
 {
+ "close_late_evidence_not_read": [
+  {
+   "file": "docs/PRIVACY-ABSENCE.json",
+   "reason": "close-late evidence: retaken after the dated snapshots in the close order; reading it here would make this dossier impossible to keep current without widening the privacy close residue"
+  }
+ ],
  "consistency_checks": [
   {
    "answer": "yes",
@@ -44,11 +50,10 @@
   {
    "answer": "yes",
    "observed": {
-    "comparison_ran": "no",
-    "receipt_in_tree": "no"
+    "what_the_rehearsal_is_not": "The rehearsal uses synthetic text and scratch clones only; it is not evidence that the real docs/private/ has ever been compared."
    },
-   "read_from": "docs/PRIVACY-ABSENCE.json",
-   "statement": "no real private-content comparison or receipt is present in this clone"
+   "read_from": "docs/PRIVACY-COMPARISON-PATH.json",
+   "statement": "the private-comparison evidence in scope says it is not evidence of a real comparison"
   },
   {
    "answer": "yes",
@@ -97,7 +102,7 @@
    "reading": "the deletion rehearsal's own postdelete step says the dated snapshots are stale after the removal"
   },
   {
-   "evidence": "docs/PRIVACY-COMPARISON-PATH.json; docs/PRIVACY-ABSENCE.json",
+   "evidence": "docs/PRIVACY-COMPARISON-PATH.json",
    "exact_consequence": "the availability snapshot can describe what is public, but it is not evidence that private content was compared",
    "kind": "publication boundary",
    "link": "private-comparison -> publication-state",
@@ -186,12 +191,6 @@
    "file": "docs/PAPER-PERSON-READ-OWNER-PACKET.md",
    "role": "the rendering of the paper person-read packet",
    "sha256": "c3ebd8c373f07d2033ca90bc6e06d1755e87c01ae3257d26fe802e2a4976e27a"
-  },
-  {
-   "bytes": 1778,
-   "file": "docs/PRIVACY-ABSENCE.json",
-   "role": "the dated privacy absence record of this clone",
-   "sha256": "47de17370ff608e5be91346924e2dd7f7fa52475e89dc3aef2d5a985caa1e36d"
   },
   {
    "bytes": 12439,
@@ -287,6 +286,7 @@
  "generated_by": "python3 scripts/owner_decision_dossier.py --write",
  "limits": [
   "a hash binds this dossier to the bytes it read; it does not refresh a dated network observation",
+  "the close-late privacy absence record is named but not read, so this dossier does not consolidate its current absence or receipt state",
   "the dossier does not decide precedence where the evidence sets do not state one",
   "no private content, paper page, credential, Hub API or remote branch operation is read or performed here",
   "the presence of a reversal path is not permission to rewrite history; every reversal that commits is a new commit"
@@ -610,25 +610,22 @@
     },
     "leave-the-comparison-unrun": {
      "exact_consequences": [
-      "comparison_ran stays no in the absence record",
-      "publication cannot claim a true private-content comparison on this evidence"
+      "this dossier continues to carry no evidence that a real comparison or receipt has run",
+      "publication cannot claim a true private-content comparison on this dossier's evidence"
      ],
      "reversal": "nothing to reverse: no receipt or comparison artifact was created",
-     "what_it_is": "no private content is read or compared; the absence record remains only an absence record"
+     "what_it_is": "no private content is read or compared; this dossier continues to consolidate no real-run evidence"
     }
    },
    "current_facts": {
-    "canary_findings": 0,
-    "comparison_ran": "no",
-    "gate_findings": 0,
-    "private_present_in_this_clone": "no",
-    "receipt_in_tree": "no",
+    "close_late_absence_record": "docs/PRIVACY-ABSENCE.json",
+    "close_late_absence_record_read": "no",
+    "real_comparison_evidence_consolidated": "none",
     "synthetic_rehearsals_failed": 0,
     "synthetic_rehearsals_held": 21,
     "what_the_rehearsal_is_not": "The rehearsal uses synthetic text and scratch clones only; it is not evidence that the real docs/private/ has ever been compared."
    },
    "evidence_files": [
-    "docs/PRIVACY-ABSENCE.json",
     "docs/PRIVACY-COMPARISON-PATH.json",
     "docs/PRIVACY-COMPARISON-PATH.md"
    ],
@@ -681,8 +678,8 @@
      "stage": "resolve the document order explicitly"
     }
    ],
-   "state": "open: no real comparison or receipt exists in this clone",
-   "title": "The private-content comparison that has not run"
+   "state": "open: the synthetic transport path is rehearsed; this dossier carries no real-run evidence",
+   "title": "The private-content comparison with no real-run evidence consolidated here"
   },
   "publication-state": {
    "choices": {

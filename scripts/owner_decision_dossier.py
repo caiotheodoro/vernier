@@ -23,6 +23,14 @@ and this dossier needs none.
 The evidence files are artifacts, not oracles. A hash proves which bytes this dossier read, not that
 the artifact's observation is still true today. Dated observations say when they were taken inside
 their own records.
+
+`docs/PRIVACY-ABSENCE.json` is deliberately outside the evidence boundary. It is a close-late
+record: the close retakes it after the dated snapshots and before the stamp, while this dossier is
+part of the candidate content validated before that point. A dossier that read the absence record
+could not be current both before and after that retake without making the privacy close residue
+weaker. The private-comparison question therefore consolidates the synthetic transport path and
+says exactly what real-run evidence this dossier does not carry; the absence record remains held by
+its own close-order gate.
 """
 
 from __future__ import annotations
@@ -75,7 +83,6 @@ FIXED_EVIDENCE: tuple[tuple[str, str], ...] = (
     (HELD_PACKET_MD, "the rendering of the held-run owner packet"),
     (PAPER_PACKET, "the executable packet for the paper read by a person"),
     (PAPER_PACKET_MD, "the rendering of the paper person-read packet"),
-    (PRIVACY_ABSENCE, "the dated privacy absence record of this clone"),
     (PRIVACY_PATH, "the synthetic private-comparison transport rehearsal"),
     (PRIVACY_PATH_MD, "the rendering of the privacy-comparison path"),
     (HF_PLAN, "the committed Hub publish plan"),
@@ -89,6 +96,16 @@ FIXED_EVIDENCE: tuple[tuple[str, str], ...] = (
     (WAIVER_OWNER_CHECK_MD, "the rendering of the waiver owner check"),
     (AVAILABILITY, "the dated availability snapshot"),
     (AVAILABILITY_MD, "the rendering of the availability snapshot"),
+)
+
+CLOSE_LATE_EVIDENCE_NOT_READ: tuple[dict[str, str], ...] = (
+    {
+        "file": PRIVACY_ABSENCE,
+        "reason": (
+            "close-late evidence: retaken after the dated snapshots in the close order; reading it here "
+            "would make this dossier impossible to keep current without widening the privacy close residue"
+        ),
+    },
 )
 
 PROTECTED_PATHS = (
@@ -325,7 +342,6 @@ def human_paper_read(root: Path) -> dict[str, Any]:
 
 
 def private_comparison(root: Path) -> dict[str, Any]:
-    absence = _load(root, PRIVACY_ABSENCE)
     path = _load(root, PRIVACY_PATH)
     document_orders = []
     for row in path["document_order_reading"]:
@@ -338,15 +354,13 @@ def private_comparison(root: Path) -> dict[str, Any]:
             }
         )
     return {
-        "title": "The private-content comparison that has not run",
-        "state": "open: no real comparison or receipt exists in this clone",
+        "title": "The private-content comparison with no real-run evidence consolidated here",
+        "state": "open: the synthetic transport path is rehearsed; this dossier carries no real-run evidence",
         "owner_evidence": PRIVACY_PATH,
         "current_facts": {
-            "private_present_in_this_clone": _yes_no(absence["private"]["present"]),
-            "comparison_ran": _yes_no(absence["private"]["comparison_ran"]),
-            "receipt_in_tree": _yes_no(absence.get("receipt_in_tree")),
-            "canary_findings": int(absence["findings"]["canary"]),
-            "gate_findings": int(absence["findings"]["gate"]),
+            "real_comparison_evidence_consolidated": "none",
+            "close_late_absence_record": PRIVACY_ABSENCE,
+            "close_late_absence_record_read": "no",
             "synthetic_rehearsals_held": int(path["counts"]["held"]),
             "synthetic_rehearsals_failed": int(path["counts"]["failed"]),
             "what_the_rehearsal_is_not": str(path["limits"][0]),
@@ -363,15 +377,15 @@ def private_comparison(root: Path) -> dict[str, Any]:
                 "reversal": "not applicable in the current tree: no real receipt exists to withdraw",
             },
             "leave-the-comparison-unrun": {
-                "what_it_is": "no private content is read or compared; the absence record remains only an absence record",
+                "what_it_is": "no private content is read or compared; this dossier continues to consolidate no real-run evidence",
                 "exact_consequences": [
-                    "comparison_ran stays no in the absence record",
-                    "publication cannot claim a true private-content comparison on this evidence",
+                    "this dossier continues to carry no evidence that a real comparison or receipt has run",
+                    "publication cannot claim a true private-content comparison on this dossier's evidence",
                 ],
                 "reversal": "nothing to reverse: no receipt or comparison artifact was created",
             },
         },
-        "evidence_files": [PRIVACY_ABSENCE, PRIVACY_PATH, PRIVACY_PATH_MD],
+        "evidence_files": [PRIVACY_PATH, PRIVACY_PATH_MD],
     }
 
 
@@ -609,7 +623,7 @@ def dependency_links() -> list[dict[str, str]]:
             "kind": "publication boundary",
             "reading": "the privacy path says publication requires operator attestation at the commit being published, or an explicit owner decision to rely on an unverifiable attestation",
             "exact_consequence": "the availability snapshot can describe what is public, but it is not evidence that private content was compared",
-            "evidence": f"{PRIVACY_PATH}; {PRIVACY_ABSENCE}",
+            "evidence": PRIVACY_PATH,
         },
         {
             "link": "hub-upload -> publication-state",
@@ -679,10 +693,11 @@ def consistency_checks(questions: dict[str, Any]) -> list[dict[str, Any]]:
             {"attestations": paper["attestations_in_ledger"], "person_pages": paper["person_pages_read"]},
         ),
         (
-            "no real private-content comparison or receipt is present in this clone",
-            privacy["comparison_ran"] == "no" and privacy["receipt_in_tree"] == "no",
-            PRIVACY_ABSENCE,
-            {"comparison_ran": privacy["comparison_ran"], "receipt_in_tree": privacy["receipt_in_tree"]},
+            "the private-comparison evidence in scope says it is not evidence of a real comparison",
+            "not evidence that the real docs/private/ has ever been compared" in privacy["what_the_rehearsal_is_not"]
+            and privacy["real_comparison_evidence_consolidated"] == "none",
+            PRIVACY_PATH,
+            {"what_the_rehearsal_is_not": privacy["what_the_rehearsal_is_not"]},
         ),
         (
             "no committed Hub publish plan records an upload",
@@ -735,9 +750,11 @@ def build(root: Path) -> dict[str, Any]:
         "dependency_links": dependency_links(),
         "consistency_checks": consistency_checks(questions),
         "evidence": evidence_files(root),
+        "close_late_evidence_not_read": list(CLOSE_LATE_EVIDENCE_NOT_READ),
         "protected_paths_not_read_or_written": list(PROTECTED_PATHS),
         "limits": [
             "a hash binds this dossier to the bytes it read; it does not refresh a dated network observation",
+            "the close-late privacy absence record is named but not read, so this dossier does not consolidate its current absence or receipt state",
             "the dossier does not decide precedence where the evidence sets do not state one",
             "no private content, paper page, credential, Hub API or remote branch operation is read or performed here",
             "the presence of a reversal path is not permission to rewrite history; every reversal that commits is a new commit",
@@ -859,6 +876,9 @@ def render(dossier: dict[str, Any]) -> str:
     lines.extend(["## Evidence hashes", "", "| file | SHA-256 | bytes | role |", "|---|---|---:|---|"])
     for entry in dossier["evidence"]:
         lines.append(f"| `{entry['file']}` | `{entry['sha256']}` | {entry['bytes']} | {entry['role']} |")
+    lines.extend(["", "## Close-late evidence not read", "", "| file | why it is outside the evidence boundary |", "|---|---|"])
+    for entry in dossier["close_late_evidence_not_read"]:
+        lines.append(f"| `{entry['file']}` | {entry['reason']} |")
     lines.extend(["", "## Limits", ""])
     _bullet(lines, [str(item) for item in dossier["limits"]])
     lines.extend(

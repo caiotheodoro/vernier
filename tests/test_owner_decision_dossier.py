@@ -83,9 +83,10 @@ def test_the_paper_read_private_comparison_upload_deletion_and_publication_state
     assert paper["person_pages_read"] == 0
     assert paper["person_pages_still_required"] == 27
     privacy = questions["private-comparison"]["current_facts"]
-    assert privacy["comparison_ran"] == "no"
-    assert privacy["receipt_in_tree"] == "no"
+    assert privacy["real_comparison_evidence_consolidated"] == "none"
+    assert privacy["close_late_absence_record_read"] == "no"
     assert privacy["synthetic_rehearsals_failed"] == 0
+    assert "not evidence that the real docs/private/ has ever been compared" in privacy["what_the_rehearsal_is_not"]
     hub = questions["hub-upload"]["current_facts"]
     assert hub["uploaded"] == "no"
     assert hub["plans_recording_an_upload"] == 0
@@ -117,6 +118,24 @@ def test_every_evidence_hash_is_of_the_committed_bytes() -> None:
         data = (_REPO / row["file"]).read_bytes()
         assert hashlib.sha256(data).hexdigest() == row["sha256"]
         assert len(data) == row["bytes"]
+
+
+def test_the_close_late_absence_record_is_named_but_not_evidence() -> None:
+    record = _record()
+    assert odd.PRIVACY_ABSENCE not in {row["file"] for row in record["evidence"]}
+    assert record["close_late_evidence_not_read"] == [
+        {
+            "file": odd.PRIVACY_ABSENCE,
+            "reason": (
+                "close-late evidence: retaken after the dated snapshots in the close order; reading it here "
+                "would make this dossier impossible to keep current without widening the privacy close residue"
+            ),
+        }
+    ]
+    assert "does not consolidate its current absence or receipt state" in "\n".join(record["limits"])
+    page = (_REPO / odd.RENDERED).read_text()
+    assert "## Close-late evidence not read" in page
+    assert "`docs/PRIVACY-ABSENCE.json`" in page and "without widening the privacy close residue" in page
 
 
 def test_no_protected_or_frozen_input_is_evidence() -> None:
