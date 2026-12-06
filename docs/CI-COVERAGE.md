@@ -322,7 +322,7 @@ The order, for a branch that will be closed:
 | Step | Command | Why here |
 |---|---|---|
 | 1 | push; wait for the run | a run exists only after the push |
-| 2 | if it is red: fix, then `make ci-red-history-observe`, commit the two files alone | the next pushed head carries every earlier red run; a ledger commit after a green head would change the tree GitHub passed |
+| 2 | if it is red: fix, then `make ci-red-history-observe`, `make ci-red-history` and `make check-ci-red-history STRICT=1`; commit the two files alone | the next pushed head carries every earlier red run; a ledger commit after a green head would change the tree GitHub passed |
 | 3 | push; repeat from 1 until a head is green | |
 | 4 | `make ci-record-close` | refuses when its retake lists a red run the head's ledger lacks (`ALLOW_LEDGER_BEHIND=1` goes on and says so) |
 | 5 | `make check-ci-record-close`, `make check-ci-red-history STRICT=1` | both offline; the second names the commits it cannot speak for |

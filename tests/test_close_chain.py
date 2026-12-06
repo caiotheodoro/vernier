@@ -393,6 +393,16 @@ def test_the_red_ledgers_own_account_no_longer_says_after_the_record_is_final() 
     assert "once its run record is final" not in line and "before `make privacy-record-absence`" in line
 
 
+def test_the_red_ledger_phase_is_the_strict_live_tail_in_the_only_safe_order() -> None:
+    """B4: a close that copies the record offline but never re-observes the workflow cannot reach HEAD strictly."""
+    phase = next(p for p in cc.ORDER if p.key == "ci-red-ledger")
+    commands = [part.strip() for part in phase.command.split("&&")]
+    assert commands == ["make ci-red-history-observe", "make ci-red-history", "make check-ci-red-history STRICT=1"]
+    assert tuple(phase.writes) == cc.LEDGER
+    assert "whole-listing observation" in (phase.what or "")
+    assert "before the ledger commit" in (phase.what or "")
+
+
 # --- the ledger before the absence record ---------------------------------------------------------
 
 

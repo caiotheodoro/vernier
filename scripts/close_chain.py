@@ -331,7 +331,10 @@ RUN_RECORD_PHASE = Phase(
     "ci-runs-record", "make close-runs-settlement-plan && make ci-runs-all BRANCH=<this branch> HEAD_SHA=<every owed closed head it prints> && make ci-runs-status", (*RUN_RECORD, HANDOFF_BLOCK),
     what="network, read-only; after the run of every pushed head has finished, so no run it lists can still end red. The retake carries forward every branch the committed record names and never fewer runs per branch than it had (D229): ALSO names only a branch the record does not, HEAD_SHA reads exact owed closed commits (D224), and a run committed evidence is filed under — a held run among them — refuses the write rather than drop",
 )  # fmt: skip
-LEDGER_PHASE = Phase("ci-red-ledger", "make ci-red-history", LEDGER, retakes=("ci-red-ledger",), what="offline; `make check-ci-red-history STRICT=1` passes after it")
+LEDGER_PHASE = Phase(
+    "ci-red-ledger", "make ci-red-history-observe && make ci-red-history && make check-ci-red-history STRICT=1", LEDGER, retakes=("ci-red-ledger",),
+    what="network, read-only, then offline; the whole-listing observation is taken at the content head before the ledger commit, the run record's finished red rows are copied second, and `make check-ci-red-history STRICT=1` passes before the ledger files are committed alone",
+)
 AUDIT_AFTER_LEDGER_PHASE = Phase(
     "close-verifier-adversarial-audit-after-ledger", "make close-verifier-adversarial-audit", ADVERSARIAL_AUDIT, retakes=("close-verifier-adversarial-audit",), requires=("ci-red-ledger",),
     what="offline, seconds; the dependency-aware fixed-point retake after the run record and ledger move. The write is repeated by the target until a second rewrite moves no byte",
