@@ -841,6 +841,13 @@ close-verifier-adversarial-audit:  ## Offline, seconds: regenerate the nested ad
 check-close-verifier-adversarial-audit:  ## Offline, seconds: the adversarial close-evidence audit packet is current. Also held by tests/test_close_verifier_adversarial_audit.py inside make test.
 	python3 scripts/close_verifier_adversarial_audit.py --check
 
+.PHONY: w20-integration-audit check-w20-integration-audit
+w20-integration-audit:  ## Offline, seconds: regenerate the hostile wave-20 integration audit twice and refuse unless the second write moves no byte. Procedural evidence only; decides, archives and ledgers nothing.
+	python3 scripts/w20_integration_audit.py --write
+
+check-w20-integration-audit:  ## Offline, seconds: the hostile wave-20 integration audit is current. Also held by tests/test_w20_integration_audit.py inside make test.
+	python3 scripts/w20_integration_audit.py --check
+
 close-runs-page:  ## Offline: rewrite docs/CLOSE-RUNS.md from the tables.
 	python3 scripts/close_runs.py render --write
 

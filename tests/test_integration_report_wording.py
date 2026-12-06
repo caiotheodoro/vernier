@@ -108,6 +108,17 @@ def test_an_unfinished_status_needs_a_time_or_event(ledger: dict[str, Any]) -> N
     assert wording.wording_problems("As of the final API check, hosted run 12345678 was in_progress.", ledger) == []
 
 
+def test_an_initial_state_superseded_in_the_same_sentence_is_exact_historical_evidence(ledger: dict[str, Any]) -> None:
+    """Wave-20 verifier N3: the report's parenthetical is history, not a stale current status."""
+    exact = (
+        "All ten worker-head runs are now known completed/failure (the one initially in progress, "
+        "47678871858, completed failure at 2026-12-06T18:07:26Z); these are ledgering evidence, not integration success evidence."
+    )
+    assert wording.wording_problems(exact, ledger) == []
+    still_unbound = "The run initially in progress, 47678871858, matters here."
+    assert any("no observation time" in problem for problem in wording.wording_problems(still_unbound, ledger))
+
+
 def test_completed_alone_is_not_green(ledger: dict[str, Any]) -> None:
     text = "Hosted run 12345678 completed, therefore the candidate is green and can be closed."
     assert any("`completed` alone is not green" in p for p in wording.wording_problems(text, ledger))

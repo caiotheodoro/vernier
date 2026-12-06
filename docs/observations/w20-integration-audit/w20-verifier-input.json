@@ -1,0 +1,82 @@
+{
+  "schema": "vernier.w20-integration-audit-input/1",
+  "source": {
+    "path": "/home/ubuntu/repos/hillclimb-notes/w20-reports/vernier-verifier.md",
+    "sha256": "2da171197b1ba608dc013f9cadb4b8a91226d743c5357f5bc7f9b38a32cb8061",
+    "bytes": 32110,
+    "note": "The wave-20 independent verifier report found on disk. This input pins provenance and machine-readable claims; it does not edit the source."
+  },
+  "integration_report": {
+    "path": "/home/ubuntu/repos/hillclimb-notes/w20-reports/vernier-integration.md",
+    "sha256": "2629c4a5641ca43af2ac2f5e6c477b518462e9888ff4d4f5d5b8189186e20127",
+    "bytes": 8178,
+    "draft": true,
+    "final_run_status_when_written": "in_progress",
+    "final_run_no_conclusion_claimed": true
+  },
+  "base_commit": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+  "integration_head": "8104946be5b91b0400ca157ff956a7d3e8ae935b",
+  "snapshot_parent": "530cf1b012dfdaa341448eb2190ae341dbf70af3",
+  "verdict": "needs-fix",
+  "hosted_runs": [
+    {
+      "id": 47684720018,
+      "head": "a73c58f006ea5d3af311f031cfaced4a40e91b9b",
+      "conclusion": "failure",
+      "validate": "failure",
+      "kind": "first snapshot head"
+    },
+    {
+      "id": 47685294283,
+      "head": "8104946be5b91b0400ca157ff956a7d3e8ae935b",
+      "conclusion": "failure",
+      "validate": "failure",
+      "kind": "final snapshot head"
+    }
+  ],
+  "final_validate_summary": {
+    "failed": 25,
+    "passed": 3920,
+    "skipped": 10
+  },
+  "failure_classification": {
+    "substantive_or_generated_provenance": 14,
+    "operational_cascade_or_currency": 11,
+    "test_files": [
+      "test_boundary_adoption_package.py",
+      "test_boundary_survivor_prototypes.py",
+      "test_check_release_metadata.py",
+      "test_ci_red_history.py",
+      "test_close_chain.py",
+      "test_close_verifier_adversarial_audit.py",
+      "test_fuzz_registered_boundaries.py",
+      "test_history_waiver_followup.py",
+      "test_history_waiver_owner.py",
+      "test_owner_decision_dossier.py",
+      "test_post_delete_cascade.py",
+      "test_snapshot_claims.py"
+    ]
+  },
+  "blocking_findings": [
+    {"id": "B1", "title": "exact final head is red, with substantive defects beyond the disclosed cascade"},
+    {"id": "B2", "title": "registered-boundary repair was narrow in code but incomplete in downstream evidence"},
+    {"id": "B3", "title": "negative-evidence integration is only half-composed"},
+    {"id": "B4", "title": "final operational evidence chain is incomplete and strict red ledger refuses the tail"}
+  ],
+  "nonblocking_focus": [
+    "draft report and commit-scoped claims",
+    "wrong or future decision dates",
+    "in-progress wording control calibration",
+    "bare mirror debt",
+    "archive whitespace noise",
+    "deterministic-gate scope"
+  ],
+  "independent_positive_checks": {
+    "typecheck": "Success: no issues found in 367 source files",
+    "privacy_gate": "passed",
+    "secret_scan_worktree": "passed",
+    "secret_scan_history": "passed",
+    "evidence_archive": "passed",
+    "frozen_inputs": "unchanged and check-frozen passed"
+  }
+}
