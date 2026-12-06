@@ -1,0 +1,53 @@
+python3 scripts/evidence_archive.py --check
+check-evidence-archive: wave 10 independent verifier report (22a1a1b739bb) about e45674f648fa: 7 run(s) named, 7 with an observation in the archive
+check-evidence-archive: wave 10 integration report (3f67b4791246) about e45674f648fa: 7 run(s) named, 7 with an observation in the archive
+check-evidence-archive: wave 11 independent verifier report (6ee239e204c6) about 6ebe5cc6d771: 3 run(s) named, 3 with an observation in the archive
+check-evidence-archive: wave 11 integration report (b4992a612ba1) about 6ebe5cc6d771: 0 run(s) named, 0 with an observation in the archive
+check-evidence-archive: wave 12 independent verifier report (becd66c7becd) about 617f0d53954f: 5 run(s) named, 5 with an observation in the archive
+check-evidence-archive: wave 12 integration report (82848977f1ab) about 617f0d53954f: 4 run(s) named, 4 with an observation in the archive
+check-evidence-archive: wave 13 independent verifier report (32b1c0f880fa) about 0cff5563cca6: 5 run(s) named, 5 with an observation in the archive
+check-evidence-archive: wave 13 integration report (e2337d29279f) about 0cff5563cca6: 5 run(s) named, 5 with an observation in the archive
+check-evidence-archive: wave 14 independent verifier report (447453fc75ab) about 95d95b8b4c1b: 5 run(s) named, 5 with an observation in the archive
+check-evidence-archive: wave 14 integration report (34cb66e26a9b) about 95d95b8b4c1b: 4 run(s) named, 4 with an observation in the archive
+check-evidence-archive: wave 15 independent verifier report (2f001234ef6d) about 490041b0b7aa: 2 run(s) named, 2 with an observation in the archive
+check-evidence-archive: wave 15 integration report (b10e57f50ee9) about 490041b0b7aa: 2 run(s) named, 2 with an observation in the archive
+check-evidence-archive: wave 16 independent verifier report (79dd99369dd2) about e2aeade1dd32: 4 run(s) named, 4 with an observation in the archive
+check-evidence-archive: wave 16 integration report (bb9522310932) about e2aeade1dd32: 4 run(s) named, 4 with an observation in the archive
+check-evidence-archive: wave 17 independent verifier report (f45566b72fad) about a3fe20ab6b7a: 1 run(s) named, 1 with an observation in the archive
+check-evidence-archive: wave 17 integration report (a62de140523a) about a3fe20ab6b7a: 5 run(s) named, 5 with an observation in the archive
+check-evidence-archive: wave 4 independent verifier report (00afc84f00c8) about a6693f4818f8: 2 run(s) named, 2 with an observation in the archive
+check-evidence-archive: wave 5 independent verifier report (c906419f3ba1) about fdcdbc8366c0: 9 run(s) named, 9 with an observation in the archive
+check-evidence-archive: wave 5 integration report (b73bede91b49) about fdcdbc8366c0: 21 run(s) named, 21 with an observation in the archive
+check-evidence-archive: wave 6 independent verifier report (6dee0bc96fcd) about c96135c127d0: 6 run(s) named, 6 with an observation in the archive
+check-evidence-archive: wave 6 integration report (edd1b789545d) about c96135c127d0: 11 run(s) named, 11 with an observation in the archive
+check-evidence-archive: wave 7 independent verifier report (56ca49616bae) about 72dfe94372da: 5 run(s) named, 5 with an observation in the archive
+check-evidence-archive: wave 7 integration report (bca7aa0ed2f1) about 72dfe94372da: 6 run(s) named, 6 with an observation in the archive
+check-evidence-archive: wave 8 independent verifier report (a5ac974c0e1a) about 7a4da8d5ff00: 3 run(s) named, 3 with an observation in the archive
+check-evidence-archive: wave 8 integration report (7878119dec0a) about 7a4da8d5ff00: 2 run(s) named, 2 with an observation in the archive
+check-evidence-archive: wave 9 independent verifier report (5ef6fe094119) about d649a6cbc911: 4 run(s) named, 4 with an observation in the archive
+check-evidence-archive: wave 9 integration report (c259708a88f4) about d649a6cbc911: 5 run(s) named, 5 with an observation in the archive
+check-evidence-archive: the handoff says where the archive stands: predates an integration
+check-evidence-archive: the newest integration this tree is of is wave 18 (the branch checked out); waves 5 to 17 are closed in the archive
+check-evidence-archive: wave 4 has no integration report in the archive
+check-evidence-archive: wave 4: record open: no integration report; runs on its commit: 46579251759 completed / success
+check-evidence-archive: wave 5: record closed; runs on its commit: 46611510692 completed / success
+check-evidence-archive: wave 6: record closed; runs on its commit: 46649749234 completed / failure
+check-evidence-archive: wave 7: record closed; runs on its commit: 46823591312 completed / success
+check-evidence-archive: wave 8: record closed; runs on its commit: 46870554235 completed / success, 46890228866 completed / success
+check-evidence-archive: wave 9: record closed; runs on its commit: 46941354201 completed / success
+check-evidence-archive: wave 10: record closed; runs on its commit: 47021550147 completed / success
+check-evidence-archive: wave 11: record closed; runs on its commit: 47043914618 completed / failure
+check-evidence-archive: wave 12: record closed; runs on its commit: 47138937184 completed / success
+check-evidence-archive: wave 13: record closed; runs on its commit: 47227615101 completed / failure
+check-evidence-archive: wave 14: record closed; runs on its commit: 47331056123 completed / success
+check-evidence-archive: wave 15: record closed; runs on its commit: 47548913490 completed / failure
+check-evidence-archive: wave 16: record closed; runs on its commit: 47571313754 completed / failure
+check-evidence-archive: wave 17: record closed; runs on its commit: 47604959066 completed / failure
+check-evidence-archive: 11 report line(s) call a run unfinished; 6 observed run(s) on a report's commit are not named by it; 30 settlement(s)
+check-evidence-archive: 141 object(s): 27 report(s), 70 run observation(s), 41 cited file(s), 3 hosted validation-log artifact(s)
+check-evidence-archive: 2 cited file(s) are whole hosted logs with the digest GitHub served; 5 citation(s) declared not held
+check-evidence-archive: 10 validation/orchestrator log(s) are legacy evidence without the v2 envelope; exempt by digest, not upgraded
+check-evidence-archive: every object under docs/archive/objects/ is its digest, is about a commit of this history, and has its runs on record; every settlement quotes its objects.
+python3 scripts/privacy_gate.py
+privacy-gate: note: docs/private/ is absent here: the content-leak check had nothing to compare
+privacy-gate: docs/private/ is ignored, untracked and unstageable; see notes above for what was not checked.

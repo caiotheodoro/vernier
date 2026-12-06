@@ -1,0 +1,2 @@
+python3 scripts/paper_release_candidate.py --check-status
+paper release candidate record: current

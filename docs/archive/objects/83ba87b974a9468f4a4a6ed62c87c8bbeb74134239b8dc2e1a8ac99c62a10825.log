@@ -1,0 +1,812 @@
+validation-log-v2 start=2026-12-06T07:33:05Z head=5737f79e077ebcceee31d3e72bc37b9bd59726e3 python=Python 3.11.18 python_executable=/home/ubuntu/venvs/w14-vernier/bin/python3 cwd=/tmp/vernier-waiver-removal-goiix99g/work worktree=clean command=make -k validate
+python3 scripts/privacy_gate.py
+privacy-gate: note: docs/private/ is absent here: the content-leak check had nothing to compare
+privacy-gate: docs/private/ is ignored, untracked and unstageable; see notes above for what was not checked.
+python3 scripts/secret_scan.py
+secret-scan: 859 tracked text files scanned against 11 rules.
+secret-scan: no credential-shaped string found.
+python3 scripts/check_frozen.py
+check-frozen: 25 frozen files match docs/FROZEN.sha256.
+python3 scripts/build_release.py --check-frozen
+frozen inputs: 21 files equal release/FROZEN-INPUTS.sha256
+python3 scripts/check_ci_workflow.py
+check-ci-workflow: .github/workflows/ci.yml triggers on push, pull_request, workflow_dispatch; 11 named branches start a run on push; 16 required steps present, in order, none skippable or non-fatal.
+python3 scripts/check_ci_observations.py
+check-ci-observations: run 46551917799 on e2ad2bdb0324: recorded conclusion success; runner CPU AMD EPYC 9V74 80-Core Processor; artifact digests 84 of 84 match
+check-ci-observations: run 46579251759 on a6693f4818f8: recorded conclusion success; runner CPU AMD EPYC 9V45 96-Core Processor; artifact digests 85 of 85 match
+check-ci-observations: run 46611510692 on fdcdbc8366c0: recorded conclusion success; runner CPU Intel(R) Xeon(R) 6975P-C; artifact digests 87 of 87 match
+check-ci-observations: HELD run 46605091535 on 49975583f786: recorded conclusion success; runner CPU AMD EPYC 7763 64-Core Processor; artifact digests 88 of 88 match
+check-ci-observations: log excerpt of run 46609274616, job validate, on e750efb67683: recorded conclusion failure; 30 line(s), digest as recorded
+check-ci-observations: FEATURE_ABS_TOL = 0.0005; largest committed measurement 7.677e-05 (7 value(s), largest in docs/observations/ci-runs/46611510692/dinov2-reextraction.json); ratio 6.51, held to 5-10x; 3 machines on file differ by 1.47x
+check-ci-observations: PROBA_ABS_TOL = 0.0002; largest committed measurement 2.081e-05 (16 value(s), largest in docs/observations/ci-runs/46611510692/dinov2-reextraction.json#h6_a8_predictions.holdout); ratio 9.61, held to 5-10x; 3 machines on file differ by 1.75x
+check-ci-observations: REPLAY_ABS_TOL = 1e-09; largest committed measurement 2.887e-15 (24 value(s), largest in docs/observations/ci-runs/46551917799/dinov2-reextraction.json#h6_a8_predictions.holdout); ratio 3.46e+05, held above 10000x
+check-ci-observations: HELD, not admitted (run 46605091535; D164): with it the rule refuses. FEATURE_ABS_TOL: the 4 machines on file differ from each other by 6.78x, more than the 5x kept for the machines that are not: the rule itself is to be reopened in a dated entry
+check-ci-observations: the committed CI reports agree with docs/CI-RUNS.json, with their commits and with the tolerances set from them.
+check-ci-observations: NOT CLOSED: the reports of run(s) 46605091535 are held under docs/observations/ci-runs-held/ because the rule refuses them; `--admit-held` shows the refusal, docs/observations/ci-runs-held/held.json records it, and the dated entry it asks for is the owner's (D164).
+python3 scripts/ci_runs_status.py --check
+ci-runs-status: the record predates an integration, and the handoff says so
+python3 scripts/evidence_archive.py --check
+check-evidence-archive: wave 10 independent verifier report (22a1a1b739bb) about e45674f648fa: 7 run(s) named, 7 with an observation in the archive
+check-evidence-archive: wave 10 integration report (3f67b4791246) about e45674f648fa: 7 run(s) named, 7 with an observation in the archive
+check-evidence-archive: wave 11 independent verifier report (6ee239e204c6) about 6ebe5cc6d771: 3 run(s) named, 3 with an observation in the archive
+check-evidence-archive: wave 11 integration report (b4992a612ba1) about 6ebe5cc6d771: 0 run(s) named, 0 with an observation in the archive
+check-evidence-archive: wave 12 independent verifier report (becd66c7becd) about 617f0d53954f: 5 run(s) named, 5 with an observation in the archive
+check-evidence-archive: wave 12 integration report (82848977f1ab) about 617f0d53954f: 4 run(s) named, 4 with an observation in the archive
+check-evidence-archive: wave 13 independent verifier report (32b1c0f880fa) about 0cff5563cca6: 5 run(s) named, 5 with an observation in the archive
+check-evidence-archive: wave 13 integration report (e2337d29279f) about 0cff5563cca6: 5 run(s) named, 5 with an observation in the archive
+check-evidence-archive: wave 14 independent verifier report (447453fc75ab) about 95d95b8b4c1b: 5 run(s) named, 5 with an observation in the archive
+check-evidence-archive: wave 14 integration report (34cb66e26a9b) about 95d95b8b4c1b: 4 run(s) named, 4 with an observation in the archive
+check-evidence-archive: wave 15 independent verifier report (2f001234ef6d) about 490041b0b7aa: 2 run(s) named, 2 with an observation in the archive
+check-evidence-archive: wave 15 integration report (b10e57f50ee9) about 490041b0b7aa: 2 run(s) named, 2 with an observation in the archive
+check-evidence-archive: wave 16 independent verifier report (79dd99369dd2) about e2aeade1dd32: 4 run(s) named, 4 with an observation in the archive
+check-evidence-archive: wave 16 integration report (bb9522310932) about e2aeade1dd32: 4 run(s) named, 4 with an observation in the archive
+check-evidence-archive: wave 17 independent verifier report (f45566b72fad) about a3fe20ab6b7a: 1 run(s) named, 1 with an observation in the archive
+check-evidence-archive: wave 17 integration report (a62de140523a) about a3fe20ab6b7a: 5 run(s) named, 5 with an observation in the archive
+check-evidence-archive: wave 4 independent verifier report (00afc84f00c8) about a6693f4818f8: 2 run(s) named, 2 with an observation in the archive
+check-evidence-archive: wave 5 independent verifier report (c906419f3ba1) about fdcdbc8366c0: 9 run(s) named, 9 with an observation in the archive
+check-evidence-archive: wave 5 integration report (b73bede91b49) about fdcdbc8366c0: 21 run(s) named, 21 with an observation in the archive
+check-evidence-archive: wave 6 independent verifier report (6dee0bc96fcd) about c96135c127d0: 6 run(s) named, 6 with an observation in the archive
+check-evidence-archive: wave 6 integration report (edd1b789545d) about c96135c127d0: 11 run(s) named, 11 with an observation in the archive
+check-evidence-archive: wave 7 independent verifier report (56ca49616bae) about 72dfe94372da: 5 run(s) named, 5 with an observation in the archive
+check-evidence-archive: wave 7 integration report (bca7aa0ed2f1) about 72dfe94372da: 6 run(s) named, 6 with an observation in the archive
+check-evidence-archive: wave 8 independent verifier report (a5ac974c0e1a) about 7a4da8d5ff00: 3 run(s) named, 3 with an observation in the archive
+check-evidence-archive: wave 8 integration report (7878119dec0a) about 7a4da8d5ff00: 2 run(s) named, 2 with an observation in the archive
+check-evidence-archive: wave 9 independent verifier report (5ef6fe094119) about d649a6cbc911: 4 run(s) named, 4 with an observation in the archive
+check-evidence-archive: wave 9 integration report (c259708a88f4) about d649a6cbc911: 5 run(s) named, 5 with an observation in the archive
+check-evidence-archive: the handoff says where the archive stands: predates an integration
+check-evidence-archive: the newest integration this tree is of is wave 14 (docs/CI-RUNS.json records its runs; docs/CI-RUNS.json was taken on it); waves 5 to 13 are closed in the archive
+check-evidence-archive: wave 4 has no integration report in the archive
+check-evidence-archive: wave 4: record open: no integration report; runs on its commit: 46579251759 completed / success
+check-evidence-archive: wave 5: record closed; runs on its commit: 46611510692 completed / success
+check-evidence-archive: wave 6: record closed; runs on its commit: 46649749234 completed / failure
+check-evidence-archive: wave 7: record closed; runs on its commit: 46823591312 completed / success
+check-evidence-archive: wave 8: record closed; runs on its commit: 46870554235 completed / success, 46890228866 completed / success
+check-evidence-archive: wave 9: record closed; runs on its commit: 46941354201 completed / success
+check-evidence-archive: wave 10: record closed; runs on its commit: 47021550147 completed / success
+check-evidence-archive: wave 11: record closed; runs on its commit: 47043914618 completed / failure
+check-evidence-archive: wave 12: record closed; runs on its commit: 47138937184 completed / success
+check-evidence-archive: wave 13: record closed; runs on its commit: 47227615101 completed / failure
+check-evidence-archive: wave 14: record closed; runs on its commit: 47331056123 completed / success
+check-evidence-archive: wave 15: record closed; runs on its commit: 47548913490 completed / failure
+check-evidence-archive: wave 16: record closed; runs on its commit: 47571313754 completed / failure
+check-evidence-archive: wave 17: record closed; runs on its commit: 47604959066 completed / failure
+check-evidence-archive: 11 report line(s) call a run unfinished; 6 observed run(s) on a report's commit are not named by it; 30 settlement(s)
+check-evidence-archive: 141 object(s): 27 report(s), 70 run observation(s), 41 cited file(s), 3 hosted validation-log artifact(s)
+check-evidence-archive: 2 cited file(s) are whole hosted logs with the digest GitHub served; 5 citation(s) declared not held
+check-evidence-archive: 10 validation/orchestrator log(s) are legacy evidence without the v2 envelope; exempt by digest, not upgraded
+check-evidence-archive: every object under docs/archive/objects/ is its digest, is about a commit of this history, and has its runs on record; every settlement quotes its objects.
+python3 scripts/check_release_hygiene.py
+release-hygiene: 865 tracked files, 67661870 bytes; release trees present: none.
+release-hygiene: nothing oversized, ignored-but-tracked, credential-named or image-bearing.
+python3 -m pytest
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-8.3.3, pluggy-1.6.0
+rootdir: /tmp/vernier-waiver-removal-goiix99g/work
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.15.0
+collected 3803 items
+
+tests/agreement/test_core.py ..................                          [  0%]
+tests/agreement/test_dependence.py ....                                  [  0%]
+tests/calibration/test_init.py ..................                        [  1%]
+tests/distil/test_cascade.py ..............                              [  1%]
+tests/distil/test_linear_probe.py ..........                             [  1%]
+tests/estimation/test_agreement_ci.py ........                           [  1%]
+tests/estimation/test_bootstrap.py .........                             [  2%]
+tests/estimation/test_disparity.py ......                                [  2%]
+tests/estimation/test_ppi.py ............                                [  2%]
+tests/test_availability_zenodo_probe.py .....................            [  3%]
+tests/test_boundary_adoption_package.py ...................              [  3%]
+tests/test_boundary_survivor_prototypes.py ........                      [  3%]
+tests/test_build_corpus_manifest.py .....                                [  3%]
+tests/test_build_paper_source.py .................                       [  4%]
+tests/test_build_release.py ......................                       [  5%]
+tests/test_card.py ............                                          [  5%]
+tests/test_check_corpus_manifest.py .....                                [  5%]
+tests/test_check_eval_parquets.py .......                                [  5%]
+tests/test_check_judge_independence_wording.py ......................... [  6%]
+............................................                             [  7%]
+tests/test_check_label_rules.py .....                                    [  7%]
+tests/test_check_prose_figures.py ..........                             [  7%]
+tests/test_check_release_metadata.py F........................           [  8%]
+tests/test_check_reproduction.py ...........                             [  8%]
+tests/test_check_stale_prose.py ...........                              [  9%]
+tests/test_ci_coverage.py .............................................. [ 10%]
+........................................................................ [ 12%]
+........                                                                 [ 12%]
+tests/test_ci_held_owner_packet.py F....................F.......F...F.F. [ 13%]
+.F..                                                                     [ 13%]
+tests/test_ci_indexing_lag.py ......................                     [ 14%]
+tests/test_ci_observations.py .......................................... [ 15%]
+.....                                                                    [ 15%]
+tests/test_ci_record_close.py .......................................... [ 16%]
+..................                                                       [ 16%]
+tests/test_ci_red_asked_again.py ....................................... [ 17%]
+...................                                                      [ 18%]
+tests/test_ci_red_completeness.py ..................................     [ 19%]
+tests/test_ci_red_history.py ...............................             [ 20%]
+tests/test_ci_red_w13_runs.py .......................................... [ 21%]
+.....                                                                    [ 21%]
+tests/test_ci_runs_carry_forward.py .................                    [ 21%]
+tests/test_ci_runs_status.py ................                            [ 22%]
+tests/test_close_automation.py .......................                   [ 22%]
+tests/test_close_chain.py ...................................ss.......   [ 23%]
+tests/test_close_chain_rehearsal.py ...                                  [ 24%]
+tests/test_close_endgame.py ...............                              [ 24%]
+tests/test_close_head_settlement_rehearsal.py ....                       [ 24%]
+tests/test_close_integration_checklist.py .............................. [ 25%]
+..                                                                       [ 25%]
+tests/test_close_restart.py ..........                                   [ 25%]
+tests/test_close_runs.py ............................................... [ 26%]
+...................                                                      [ 27%]
+tests/test_close_verifier_adversarial_audit.py ............              [ 27%]
+tests/test_cluster_posthoc.py ................                           [ 28%]
+tests/test_coverage_accounting.py ......................                 [ 28%]
+tests/test_d186_counts_against_the_survivors_record.py ..                [ 28%]
+tests/test_decision_entry_3fb352e_assertion_repair.py ..                 [ 28%]
+tests/test_deff_interval_calibration_posthoc.py .......................  [ 29%]
+tests/test_deff_interval_freshness.py .................................. [ 30%]
+...                                                                      [ 30%]
+tests/test_deff_jackknife_coverage_posthoc.py .......................    [ 31%]
+tests/test_deterministic_drift_evidence.py ...........                   [ 31%]
+tests/test_dinov2_owner_decision.py ..........................           [ 31%]
+tests/test_dinov2_reextraction.py ..............................         [ 32%]
+tests/test_dinov2_tolerances.py ...........................              [ 33%]
+tests/test_distill_rung1.py .........                                    [ 33%]
+tests/test_draw_all_samples.py ...                                       [ 33%]
+tests/test_e2_replication.py ........                                    [ 33%]
+tests/test_e2_replication_checkpoint.py ........                         [ 34%]
+tests/test_e2_replication_resume.py ....                                 [ 34%]
+tests/test_e5_prompt_sweep.py ......                                     [ 34%]
+tests/test_e5_prompt_sweep_checkpoint.py ......                          [ 34%]
+tests/test_emit_card.py ......................                           [ 35%]
+tests/test_evidence_archive.py ......................................... [ 36%]
+......                                                                   [ 36%]
+tests/test_evidence_archive_completeness.py .................            [ 36%]
+tests/test_export_hf_dataset.py .......                                  [ 37%]
+tests/test_export_paper_tables.py ...................................... [ 38%]
+...................s...s                                                 [ 38%]
+tests/test_export_space_data.py .................................        [ 39%]
+tests/test_export_space_thumbnails.py ..............                     [ 39%]
+tests/test_fuzz_registered_boundaries.py ............................... [ 40%]
+......                                                                   [ 40%]
+tests/test_generate_rung1_labels.py ...                                  [ 40%]
+tests/test_h2_design_effect.py ..........                                [ 41%]
+tests/test_h6_all_labels_posthoc.py .................                    [ 41%]
+tests/test_h6_negative_diagnostics.py ..............                     [ 42%]
+tests/test_h6_posthoc_audit.py .................                         [ 42%]
+tests/test_held_run_report_wording.py .................                  [ 42%]
+tests/test_hf_dry_run.py .....................s..                        [ 43%]
+tests/test_hf_operator.py ................................               [ 44%]
+tests/test_hf_plan_continuity.py ....................                    [ 44%]
+tests/test_hf_publish.py .............F..................s               [ 45%]
+tests/test_hf_rebuild_package.py ......s........                         [ 46%]
+tests/test_history_waiver_cleanup.py ......s..s....s                     [ 46%]
+tests/test_history_waiver_followup.py ............ss...s.....s.          [ 47%]
+tests/test_history_waiver_owner.py .sssssss.......s.                     [ 47%]
+tests/test_human_labels_cli.py ...............................           [ 48%]
+tests/test_inter_rater_v2.py ................................            [ 49%]
+tests/test_inter_rater_v2_blinding.py ........................           [ 50%]
+tests/test_judge_concurrency.py ....                                     [ 50%]
+tests/test_judge_error_dependence_posthoc.py ........................... [ 50%]
+...........                                                              [ 51%]
+tests/test_judge_gold_sets.py ...                                        [ 51%]
+tests/test_judge_responses_io.py ......                                  [ 51%]
+tests/test_judge_test_retest.py ...                                      [ 51%]
+tests/test_judges_base.py ..........................                     [ 52%]
+tests/test_judges_prompts.py ........................                    [ 52%]
+tests/test_judges_qwen3vl.py .....................                       [ 53%]
+tests/test_labels_store.py ........                                      [ 53%]
+tests/test_labels_tool.py ............                                   [ 53%]
+tests/test_margin_analysis.py .......                                    [ 54%]
+tests/test_models.py ............................................        [ 55%]
+tests/test_net_overcall_posthoc.py ...............                       [ 55%]
+tests/test_owner_decision_dossier.py .............                       [ 55%]
+tests/test_paper_eye_read_wording.py ..........                          [ 56%]
+tests/test_paper_limitations_disclosure.py ..............                [ 56%]
+tests/test_paper_person_read_owner_packet.py .............               [ 56%]
+tests/test_paper_rc_reconcile.py ........................                [ 57%]
+tests/test_paper_read_accounts.py ...................................... [ 58%]
+.......................                                                  [ 59%]
+tests/test_paper_read_coverage.py ................                       [ 59%]
+tests/test_paper_read_debt.py ............                               [ 59%]
+tests/test_paper_release_candidate.py .................................. [ 60%]
+........                                                                 [ 60%]
+tests/test_paper_review_sensitivity_wording.py ......                    [ 61%]
+tests/test_post_delete_cascade.py ....                                   [ 61%]
+tests/test_postdelete_execution_readiness.py .............               [ 61%]
+tests/test_posthoc_companion.py ..................................       [ 62%]
+tests/test_power_simulation.py .........                                 [ 62%]
+tests/test_ppi_coverage_posthoc.py .......................               [ 63%]
+tests/test_ppi_coverage_profile_posthoc.py .................             [ 63%]
+tests/test_ppi_coverage_surface_posthoc.py ....................          [ 64%]
+tests/test_ppi_surface_crossmachine.py ............                      [ 64%]
+tests/test_ppi_surface_independence.py .........................         [ 65%]
+tests/test_privacy_ci_gates.py ......................................... [ 66%]
+...........................                                              [ 67%]
+tests/test_privacy_close_attacks.py ..s...........................       [ 67%]
+tests/test_privacy_close_order.py ..........................             [ 68%]
+tests/test_privacy_close_order_red.py ..............                     [ 68%]
+tests/test_privacy_compare.py ........................................   [ 69%]
+tests/test_privacy_comparison_path.py EEEEE.E                            [ 70%]
+tests/test_privacy_receipt.py .......................................... [ 71%]
+.....................                                                    [ 71%]
+tests/test_prose_gate_mutations.py ..................................... [ 72%]
+................................................                         [ 73%]
+tests/test_published_labels.py ........                                  [ 74%]
+tests/test_r2_adjudication.py ................                           [ 74%]
+tests/test_r2_audit.py ..............................................    [ 75%]
+tests/test_r2_conflicts.py .....................                         [ 76%]
+tests/test_r2_execution_readiness.py .........                           [ 76%]
+tests/test_r2_power.py .........                                         [ 76%]
+tests/test_r2_power_interval_rederive.py ............................... [ 77%]
+............................                                             [ 78%]
+tests/test_r2_power_rederive.py ....................                     [ 78%]
+tests/test_r2_preflight.py ..........................                    [ 79%]
+tests/test_r2_rehearsal.py ...............                               [ 80%]
+tests/test_r2_ternary_tolerance_third_route.py ....                      [ 80%]
+tests/test_rater_review_sensitivity_posthoc.py ................          [ 80%]
+tests/test_reconcile_worker_branch.py ................                   [ 80%]
+tests/test_red_run_evidence_rehearsal.py .......                         [ 81%]
+tests/test_registered_boundaries.py .................................... [ 82%]
+........................................................................ [ 83%]
+........................................................................ [ 85%]
+.............................................                            [ 87%]
+tests/test_render_coverage_caveat.py ..................................  [ 87%]
+tests/test_review_labels_cli.py .........                                [ 88%]
+tests/test_rubric_pilot_check.py ......                                  [ 88%]
+tests/test_sampling_corpus_frames.py ............                        [ 88%]
+tests/test_sampling_draw.py ....................................         [ 89%]
+tests/test_sampling_membership.py ......                                 [ 89%]
+tests/test_sampling_revisions.py .......                                 [ 89%]
+tests/test_settlement_plan.py ....                                       [ 90%]
+tests/test_snapshot_claims.py .......................................... [ 91%]
+                                                                         [ 91%]
+tests/test_snapshot_freshness.py FF..........................            [ 91%]
+tests/test_snapshot_rootcause.py ...............ss......                 [ 92%]
+tests/test_uncertainty_sensitivity.py ..........................         [ 93%]
+tests/test_v21_bugfixes.py ........................                      [ 93%]
+tests/test_v2_r2_cli.py ................................................ [ 95%]
+....                                                                     [ 95%]
+tests/test_validation_log_hosted_artifact.py .......                     [ 95%]
+tests/test_validation_log_provenance.py ......................           [ 95%]
+tests/test_w14_validation_provenance.py ......                           [ 96%]
+tests/test_w16_red_runs_evidence_rehearsal.py ........                   [ 96%]
+tests/test_w17_red_run_ledgering_rehearsal.py ........                   [ 96%]
+tests/test_waiver_equality_rule_analysis.py ............................ [ 97%]
+..........                                                               [ 97%]
+tests/test_waiver_owner_decision_package.py .............                [ 97%]
+tests/test_waiver_rehearsal_baseline.py ....                             [ 97%]
+tests/test_waiver_rehearsal_chain.py .....................               [ 98%]
+tests/test_waiver_rule_baseline.py ............................          [ 99%]
+tests/test_waiver_rule_decision.py ...................                   [ 99%]
+tests/test_wave4_analysis.py .........                                   [100%]
+
+==================================== ERRORS ====================================
+___ ERROR at setup of test_the_committed_report_is_what_this_tree_generates ____
+
+    @pytest.fixture(scope="module")
+    def report() -> dict[str, Any]:
+>       return pcp.build_report()
+
+tests/test_privacy_comparison_path.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/privacy_comparison_path.py:487: in build_report
+    _honest_end_to_end(honest_base, rows)
+scripts/privacy_comparison_path.py:260: in _honest_end_to_end
+    material = _write_private(operator, token, transcript)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+operator = PosixPath('/tmp/privacy-comparison-path-qx08ggnh/honest/honest-operator')
+token = 'syntheticaf812a3540b0dada'
+transcript = ["make[1]: Entering directory '/tmp/privacy-comparison-path-qx08ggnh/honest/honest-operator'\npython3 scripts/privacy_...ip\nModuleNotFoundError: No module named \'validation_log_zip\'\nmake[1]: *** [Makefile:877: privacy-plant] Error 1\n']
+
+    def _write_private(operator: Path, token: str, transcript: list[str]) -> dict[str, Any]:
+        private = operator / PRIVATE_DIR
+        private.mkdir(parents=True)
+        filename = f"operator-note-{token}.md"
+        words = [f"{word}{token}" for word in _WORDS]
+        sentence = " ".join(words) + "."
+        second = f"A second synthetic private sentence {token} with enough length and enough distinct words for the comparison."
+        (private / filename).write_text(f"# synthetic\n\n{sentence}\n", encoding="utf-8")
+        (private / f"loose-{token}.txt").write_text(second + "\n", encoding="utf-8")
+        proc = _make(operator, "privacy-plant", transcript, "PER_FILE=1")
+        if proc.returncode != 0:
+>           raise RehearsalFailed("privacy-plant failed in the scratch operator")
+E           privacy_comparison_path.RehearsalFailed: privacy-plant failed in the scratch operator
+
+scripts/privacy_comparison_path.py:217: RehearsalFailed
+___ ERROR at setup of test_every_rehearsal_held_and_the_counts_are_the_rows ____
+
+    @pytest.fixture(scope="module")
+    def report() -> dict[str, Any]:
+>       return pcp.build_report()
+
+tests/test_privacy_comparison_path.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/privacy_comparison_path.py:487: in build_report
+    _honest_end_to_end(honest_base, rows)
+scripts/privacy_comparison_path.py:260: in _honest_end_to_end
+    material = _write_private(operator, token, transcript)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+operator = PosixPath('/tmp/privacy-comparison-path-qx08ggnh/honest/honest-operator')
+token = 'syntheticaf812a3540b0dada'
+transcript = ["make[1]: Entering directory '/tmp/privacy-comparison-path-qx08ggnh/honest/honest-operator'\npython3 scripts/privacy_...ip\nModuleNotFoundError: No module named \'validation_log_zip\'\nmake[1]: *** [Makefile:877: privacy-plant] Error 1\n']
+
+    def _write_private(operator: Path, token: str, transcript: list[str]) -> dict[str, Any]:
+        private = operator / PRIVATE_DIR
+        private.mkdir(parents=True)
+        filename = f"operator-note-{token}.md"
+        words = [f"{word}{token}" for word in _WORDS]
+        sentence = " ".join(words) + "."
+        second = f"A second synthetic private sentence {token} with enough length and enough distinct words for the comparison."
+        (private / filename).write_text(f"# synthetic\n\n{sentence}\n", encoding="utf-8")
+        (private / f"loose-{token}.txt").write_text(second + "\n", encoding="utf-8")
+        proc = _make(operator, "privacy-plant", transcript, "PER_FILE=1")
+        if proc.returncode != 0:
+>           raise RehearsalFailed("privacy-plant failed in the scratch operator")
+E           privacy_comparison_path.RehearsalFailed: privacy-plant failed in the scratch operator
+
+scripts/privacy_comparison_path.py:217: RehearsalFailed
+_ ERROR at setup of test_the_path_covers_transport_exposure_attestation_leaks_and_document_order _
+
+    @pytest.fixture(scope="module")
+    def report() -> dict[str, Any]:
+>       return pcp.build_report()
+
+tests/test_privacy_comparison_path.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/privacy_comparison_path.py:487: in build_report
+    _honest_end_to_end(honest_base, rows)
+scripts/privacy_comparison_path.py:260: in _honest_end_to_end
+    material = _write_private(operator, token, transcript)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+operator = PosixPath('/tmp/privacy-comparison-path-qx08ggnh/honest/honest-operator')
+token = 'syntheticaf812a3540b0dada'
+transcript = ["make[1]: Entering directory '/tmp/privacy-comparison-path-qx08ggnh/honest/honest-operator'\npython3 scripts/privacy_...ip\nModuleNotFoundError: No module named \'validation_log_zip\'\nmake[1]: *** [Makefile:877: privacy-plant] Error 1\n']
+
+    def _write_private(operator: Path, token: str, transcript: list[str]) -> dict[str, Any]:
+        private = operator / PRIVATE_DIR
+        private.mkdir(parents=True)
+        filename = f"operator-note-{token}.md"
+        words = [f"{word}{token}" for word in _WORDS]
+        sentence = " ".join(words) + "."
+        second = f"A second synthetic private sentence {token} with enough length and enough distinct words for the comparison."
+        (private / filename).write_text(f"# synthetic\n\n{sentence}\n", encoding="utf-8")
+        (private / f"loose-{token}.txt").write_text(second + "\n", encoding="utf-8")
+        proc = _make(operator, "privacy-plant", transcript, "PER_FILE=1")
+        if proc.returncode != 0:
+>           raise RehearsalFailed("privacy-plant failed in the scratch operator")
+E           privacy_comparison_path.RehearsalFailed: privacy-plant failed in the scratch operator
+
+scripts/privacy_comparison_path.py:217: RehearsalFailed
+_ ERROR at setup of test_the_json_report_has_no_boolean_and_no_secret_shaped_string _
+
+    @pytest.fixture(scope="module")
+    def report() -> dict[str, Any]:
+>       return pcp.build_report()
+
+tests/test_privacy_comparison_path.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/privacy_comparison_path.py:487: in build_report
+    _honest_end_to_end(honest_base, rows)
+scripts/privacy_comparison_path.py:260: in _honest_end_to_end
+    material = _write_private(operator, token, transcript)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+operator = PosixPath('/tmp/privacy-comparison-path-qx08ggnh/honest/honest-operator')
+token = 'syntheticaf812a3540b0dada'
+transcript = ["make[1]: Entering directory '/tmp/privacy-comparison-path-qx08ggnh/honest/honest-operator'\npython3 scripts/privacy_...ip\nModuleNotFoundError: No module named \'validation_log_zip\'\nmake[1]: *** [Makefile:877: privacy-plant] Error 1\n']
+
+    def _write_private(operator: Path, token: str, transcript: list[str]) -> dict[str, Any]:
+        private = operator / PRIVATE_DIR
+        private.mkdir(parents=True)
+        filename = f"operator-note-{token}.md"
+        words = [f"{word}{token}" for word in _WORDS]
+        sentence = " ".join(words) + "."
+        second = f"A second synthetic private sentence {token} with enough length and enough distinct words for the comparison."
+        (private / filename).write_text(f"# synthetic\n\n{sentence}\n", encoding="utf-8")
+        (private / f"loose-{token}.txt").write_text(second + "\n", encoding="utf-8")
+        proc = _make(operator, "privacy-plant", transcript, "PER_FILE=1")
+        if proc.returncode != 0:
+>           raise RehearsalFailed("privacy-plant failed in the scratch operator")
+E           privacy_comparison_path.RehearsalFailed: privacy-plant failed in the scratch operator
+
+scripts/privacy_comparison_path.py:217: RehearsalFailed
+_ ERROR at setup of test_the_report_says_what_it_is_not_and_preserves_the_operator_boundary _
+
+    @pytest.fixture(scope="module")
+    def report() -> dict[str, Any]:
+>       return pcp.build_report()
+
+tests/test_privacy_comparison_path.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/privacy_comparison_path.py:487: in build_report
+    _honest_end_to_end(honest_base, rows)
+scripts/privacy_comparison_path.py:260: in _honest_end_to_end
+    material = _write_private(operator, token, transcript)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+operator = PosixPath('/tmp/privacy-comparison-path-qx08ggnh/honest/honest-operator')
+token = 'syntheticaf812a3540b0dada'
+transcript = ["make[1]: Entering directory '/tmp/privacy-comparison-path-qx08ggnh/honest/honest-operator'\npython3 scripts/privacy_...ip\nModuleNotFoundError: No module named \'validation_log_zip\'\nmake[1]: *** [Makefile:877: privacy-plant] Error 1\n']
+
+    def _write_private(operator: Path, token: str, transcript: list[str]) -> dict[str, Any]:
+        private = operator / PRIVATE_DIR
+        private.mkdir(parents=True)
+        filename = f"operator-note-{token}.md"
+        words = [f"{word}{token}" for word in _WORDS]
+        sentence = " ".join(words) + "."
+        second = f"A second synthetic private sentence {token} with enough length and enough distinct words for the comparison."
+        (private / filename).write_text(f"# synthetic\n\n{sentence}\n", encoding="utf-8")
+        (private / f"loose-{token}.txt").write_text(second + "\n", encoding="utf-8")
+        proc = _make(operator, "privacy-plant", transcript, "PER_FILE=1")
+        if proc.returncode != 0:
+>           raise RehearsalFailed("privacy-plant failed in the scratch operator")
+E           privacy_comparison_path.RehearsalFailed: privacy-plant failed in the scratch operator
+
+scripts/privacy_comparison_path.py:217: RehearsalFailed
+_ ERROR at setup of test_the_script_is_scratch_only_and_the_report_schema_is_closed _
+
+    @pytest.fixture(scope="module")
+    def report() -> dict[str, Any]:
+>       return pcp.build_report()
+
+tests/test_privacy_comparison_path.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/privacy_comparison_path.py:487: in build_report
+    _honest_end_to_end(honest_base, rows)
+scripts/privacy_comparison_path.py:260: in _honest_end_to_end
+    material = _write_private(operator, token, transcript)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+operator = PosixPath('/tmp/privacy-comparison-path-qx08ggnh/honest/honest-operator')
+token = 'syntheticaf812a3540b0dada'
+transcript = ["make[1]: Entering directory '/tmp/privacy-comparison-path-qx08ggnh/honest/honest-operator'\npython3 scripts/privacy_...ip\nModuleNotFoundError: No module named \'validation_log_zip\'\nmake[1]: *** [Makefile:877: privacy-plant] Error 1\n']
+
+    def _write_private(operator: Path, token: str, transcript: list[str]) -> dict[str, Any]:
+        private = operator / PRIVATE_DIR
+        private.mkdir(parents=True)
+        filename = f"operator-note-{token}.md"
+        words = [f"{word}{token}" for word in _WORDS]
+        sentence = " ".join(words) + "."
+        second = f"A second synthetic private sentence {token} with enough length and enough distinct words for the comparison."
+        (private / filename).write_text(f"# synthetic\n\n{sentence}\n", encoding="utf-8")
+        (private / f"loose-{token}.txt").write_text(second + "\n", encoding="utf-8")
+        proc = _make(operator, "privacy-plant", transcript, "PER_FILE=1")
+        if proc.returncode != 0:
+>           raise RehearsalFailed("privacy-plant failed in the scratch operator")
+E           privacy_comparison_path.RehearsalFailed: privacy-plant failed in the scratch operator
+
+scripts/privacy_comparison_path.py:217: RehearsalFailed
+=================================== FAILURES ===================================
+____________________________ test_repository_passes ____________________________
+
+    def test_repository_passes() -> None:
+>       assert crm.run() == []
+E       AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+E         
+E         Left contains one more item: 'docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at 490041b0b7aa; the file has changed since: run `make availability` on the committed tree and commit the snapshot'
+E         Use -v to get more diff
+
+tests/test_check_release_metadata.py:63: AssertionError
+_ test_the_committed_packet_is_what_the_script_computes_and_the_evidence_is_whole _
+
+record = {'decision': {'status': 'NOT DECIDED', 'whose': "the repository's owner's, in a dated entry of docs/DECISIONS.md (D141...rt(s)', 'holds': True}, ...], 'commit': '49975583f786cc37014cba2dbd23f56b6fef7875', ...}}, 'evidence_whole': True, ...}
+
+    def test_the_committed_packet_is_what_the_script_computes_and_the_evidence_is_whole(record: dict[str, Any]) -> None:
+        findings, notes = packet.check(_REPO)
+>       assert findings == []
+E       AssertionError: assert ['docs/observ...-in-history`'] == []
+E         
+E         Left contains one more item: 'docs/observations/held-run-owner-packet/history-rehearsal.json was taken on other reports, tolerance source or gate p...: changed scripts/evidence_archive.py): retake it with `python3 scripts/ci_held_owner_packet.py --rehearse-in-history`'
+E         Use -v to get more diff
+
+tests/test_ci_held_owner_packet.py:62: AssertionError
+_ test_check_refuses_a_stale_record_a_stray_file_and_a_receipt_of_a_run_not_held _
+
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-9903/test_check_refuses_a_stale_rec0')
+
+    def test_check_refuses_a_stale_record_a_stray_file_and_a_receipt_of_a_run_not_held(tmp_path: Path) -> None:
+        root = _copy(tmp_path)
+        (root / packet.RENDERING).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(_REPO / packet.RENDERING, root / packet.RENDERING)
+>       assert packet.check(root, env={})[0] == []
+E       AssertionError: assert ['docs/observ...-in-history`'] == []
+E         
+E         Left contains one more item: 'docs/observations/held-run-owner-packet/history-rehearsal.json was taken on other reports, tolerance source or gate p...: changed scripts/evidence_archive.py): retake it with `python3 scripts/ci_held_owner_packet.py --rehearse-in-history`'
+E         Use -v to get more diff
+
+tests/test_ci_held_owner_packet.py:242: AssertionError
+_ test_the_archive_is_at_most_one_wave_behind_and_holds_the_twelfth_wave_closed _
+
+    def test_the_archive_is_at_most_one_wave_behind_and_holds_the_twelfth_wave_closed() -> None:
+        lag = packet.archive_lag(_REPO, env={})
+        assert lag["integration_wave"] is not None and lag["newest_closed_wave"] is not None
+        assert 0 <= lag["lag"] <= packet.MAX_ARCHIVE_LAG
+        assert (lag["next_command"] is None) == (lag["lag"] == 0)
+        assert lag["open_waves"] == {}
+        closure = next(c for c in ea.wave_closure(_REPO, ea.load_manifest(_REPO)) if c["wave"] == 12)
+        assert closure["state"] == ea.CLOSED and closure["runs_lacking"] == [] and sorted(closure["roles"]) == sorted(ea.ROLES)
+        # the twelfth verifier named the held run; the archive backs it
+        assert 12 in {n["wave"] for n in packet.reports_naming(_REPO, _HELD)}
+        # every scratch log its reports name in backticks, of a kind the archive takes, is held
+        # of the newest wave: every scratch file its reports name is held or is declared not held; none is passed over
+        cited = packet.cited_files(_REPO)
+>       assert cited and all(c["state"] in ("held", "declared not held") for c in cited)
+E       AssertionError: assert ([{'archived': False, 'cited_as': '/tmp/w17-adoption2.log', 'role': 'independent-verifier-report', 'state': 'neither', ...'neither', ...}, {'archived': False, 'cited_as': '/tmp/...log', 'role': 'integration-report', 'state': 'neither', ...}] and False)
+E        +  where False = all(<generator object test_the_archive_is_at_most_one_wave_behind_and_holds_the_twelfth_wave_closed.<locals>.<genexpr> at 0x7933048d6c20>)
+
+tests/test_ci_held_owner_packet.py:392: AssertionError
+____________ test_nothing_was_decided_and_nothing_knows_the_packet _____________
+
+capsys = <_pytest.capture.CaptureFixture object at 0x7932f6806050>
+record = {'decision': {'status': 'NOT DECIDED', 'whose': "the repository's owner's, in a dated entry of docs/DECISIONS.md (D141...rt(s)', 'holds': True}, ...], 'commit': '49975583f786cc37014cba2dbd23f56b6fef7875', ...}}, 'evidence_whole': True, ...}
+
+    def test_nothing_was_decided_and_nothing_knows_the_packet(capsys: pytest.CaptureFixture[str], record: dict[str, Any]) -> None:
+        assert record["decision"] == {"status": packet.NOT_DECIDED, "whose": record["decision"]["whose"], "written_here": "none"}
+        for rel in ("scripts/dinov2_observations.py", "scripts/check_ci_observations.py", "scripts/check_dinov2_reextraction.py", "scripts/dinov2_owner_decision.py", "scripts/evidence_archive.py"):
+            assert "ci_held_owner_packet" not in (_REPO / rel).read_text(), rel
+        assert obs.HEADROOM_MIN == 5.0 and obs.HEADROOM_MAX == 10.0
+        assert obs.held_runs(_REPO) == [_HELD]
+>       assert packet.main(["--check"]) == 0
+E       AssertionError: assert 1 == 0
+E        +  where 1 = <function main at 0x793306a62980>(['--check'])
+E        +    where <function main at 0x793306a62980> = packet.main
+
+tests/test_ci_held_owner_packet.py:434: AssertionError
+----------------------------- Captured stdout call -----------------------------
+ci-held-owner-packet: evidence hashes: the owner dossier's byte bindings of this packet are current
+ci-held-owner-packet: evidence rollback: a mistaken retake is reversed only by a new commit that restores the prior rehearsal, packet and dossier bytes; the superseded rehearsal remains in git history and no pushed or archived evidence is rewritten
+ci-held-owner-packet: run 46605091535: docs/CI-RUNS.json lists it under hillclimb/w5-integrated-vernier, 4 of 9 from the newest, 10 kept per branch: 6 newer run(s) of that branch before a retake drops it
+ci-held-owner-packet: run 46605091535: named by 11 archived report(s) (waves 5, 8, 12, 13, 14, 15); observation in the archive: yes
+ci-held-owner-packet: run 46605091535: artifact digests in its provenance record against the bytes at its commit: 88 of 88 match
+ci-held-owner-packet: archive: the newest integration this tree is of is wave 17 (docs/archive/ holds a report of it about a commit this one descends from; the run record names an older wave or none); the newest wave closed in docs/archive/ is wave 17: 0 wave(s) behind
+ci-held-owner-packet: archive: wave 17 independent verifier report names `/tmp/w17-adoption2.log`: neither held nor declared not held (`make evidence-archive-cite` or `make evidence-archive-not-held`)
+ci-held-owner-packet: archive: wave 17 independent verifier report names `/tmp/w17-held-rehearse.log`: neither held nor declared not held (`make evidence-archive-cite` or `make evidence-archive-not-held`)
+ci-held-owner-packet: archive: wave 17 independent verifier report names `/tmp/w17-push.log`: neither held nor declared not held (`make evidence-archive-cite` or `make evidence-archive-not-held`)
+ci-held-owner-packet: archive: wave 17 independent verifier report names `/tmp/w17-space-job.log`: neither held nor declared not held (`make evidence-archive-cite` or `make evidence-archive-not-held`)
+ci-held-owner-packet: archive: wave 17 independent verifier report names `/tmp/w17-validate-job.log`: neither held nor declared not held (`make evidence-archive-cite` or `make evidence-archive-not-held`)
+ci-held-owner-packet: archive: wave 17 integration report names `/tmp/...log`: neither held nor declared not held (`make evidence-archive-cite` or `make evidence-archive-not-held`)
+ci-held-owner-packet: rehearsed in clones of ee676a8d810d (2026-12-06T03:43:59Z): after `retain`, the rewrites and completion, 0 of 4 gate(s) refuse
+ci-held-owner-packet: rehearsed in clones of ee676a8d810d (2026-12-06T03:43:59Z): after `release`, the rewrites and completion, 1 of 4 gate(s) refuse (scripts/check_ci_observations.py)
+ci-held-owner-packet: rehearsed in clones of ee676a8d810d (2026-12-06T03:43:59Z): after `withdraw`, the rewrites and completion, 0 of 4 gate(s) refuse
+----------------------------- Captured stderr call -----------------------------
+ci-held-owner-packet: docs/observations/held-run-owner-packet/history-rehearsal.json was taken on other reports, tolerance source or gate programs than the ones here (gate/tolerance program input(s): changed scripts/evidence_archive.py): retake it with `python3 scripts/ci_held_owner_packet.py --rehearse-in-history`
+ci-held-owner-packet: REFUSING, 1 finding(s).
+______ test_the_stored_rehearsal_is_of_the_bytes_here_and_decides_nothing ______
+
+record = {'decision': {'status': 'NOT DECIDED', 'whose': "the repository's owner's, in a dated entry of docs/DECISIONS.md (D141...rt(s)', 'holds': True}, ...], 'commit': '49975583f786cc37014cba2dbd23f56b6fef7875', ...}}, 'evidence_whole': True, ...}
+
+    def test_the_stored_rehearsal_is_of_the_bytes_here_and_decides_nothing(record: dict[str, Any]) -> None:
+        stored = _rehearsal()
+        findings, notes = packet.rehearsal_errors(_REPO)
+>       assert findings == [] and len(notes) == len(packet.DISPOSITIONS)
+E       AssertionError: assert (['docs/observ...-in-history`'] == []
+E         
+E         Left contains one more item: 'docs/observations/held-run-owner-packet/history-rehearsal.json was taken on other reports, tolerance source or gate p...: changed scripts/evidence_archive.py): retake it with `python3 scripts/ci_held_owner_packet.py --rehearse-in-history`'
+E         Use -v to get more diff)
+
+tests/test_ci_held_owner_packet.py:462: AssertionError
+__ test_a_rehearsal_of_other_bytes_a_decided_one_and_a_stray_file_are_refused __
+
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-9903/test_a_rehearsal_of_other_byte0')
+
+    def test_a_rehearsal_of_other_bytes_a_decided_one_and_a_stray_file_are_refused(tmp_path: Path) -> None:
+        root = _copy(tmp_path)
+>       assert packet.rehearsal_errors(root)[0] == []
+E       AssertionError: assert ['docs/observ...-in-history`'] == []
+E         
+E         Left contains one more item: 'docs/observations/held-run-owner-packet/history-rehearsal.json was taken on other reports, tolerance source or gate p...: changed scripts/evidence_archive.py): retake it with `python3 scripts/ci_held_owner_packet.py --rehearse-in-history`'
+E         Use -v to get more diff
+
+tests/test_ci_held_owner_packet.py:516: AssertionError
+________________ test_offline_gate_passes_on_the_committed_tree ________________
+
+    def test_offline_gate_passes_on_the_committed_tree() -> None:
+>       assert hf_publish.check() == []
+E       AssertionError: assert ['docs/HF-PUB...mit the plan'] == []
+E         
+E         Left contains one more item: 'docs/HF-PUBLISH-PLAN.json staged Space `data/stats.json` at 490041b0b7aa; `space/public/data/stats.json` has changed since: run `make space` and `make hf-plan` on the committed tree and commit the plan'
+E         Use -v to get more diff
+
+tests/test_hf_publish.py:223: AssertionError
+_______________ test_the_committed_snapshots_describe_this_tree ________________
+
+    def test_the_committed_snapshots_describe_this_tree() -> None:
+>       assert sf.availability_errors() == []
+E       AssertionError: assert ['docs/AVAILA...the snapshot'] == []
+E         
+E         Left contains one more item: 'docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at 490041b0b7aa; the file has changed since: run `make availability` on the committed tree and commit the snapshot'
+E         Use -v to get more diff
+
+tests/test_snapshot_freshness.py:113: AssertionError
+____ test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages _____
+
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-9903/test_the_committed_plan_staged0')
+
+    def test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages(tmp_path: Path) -> None:
+        trees = {"dataset": hf_publish.stage_dataset(tmp_path / "ds"), "model": hf_publish.stage_model(tmp_path / "m")}
+        staged = {n: {p: e["sha256"] for p, e in hf_publish.manifest(t).items()} for n, t in trees.items()}
+>       assert sf.plan_errors(_ROOT, None, staged) == []
+E       AssertionError: assert ['docs/HF-PUB...mit the plan'] == []
+E         
+E         Left contains one more item: 'docs/HF-PUBLISH-PLAN.json staged Space `data/stats.json` at 490041b0b7aa; `space/public/data/stats.json` has changed since: run `make space` and `make hf-plan` on the committed tree and commit the plan'
+E         Use -v to get more diff
+
+tests/test_snapshot_freshness.py:121: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_check_release_metadata.py::test_repository_passes - Asserti...
+FAILED tests/test_ci_held_owner_packet.py::test_the_committed_packet_is_what_the_script_computes_and_the_evidence_is_whole
+FAILED tests/test_ci_held_owner_packet.py::test_check_refuses_a_stale_record_a_stray_file_and_a_receipt_of_a_run_not_held
+FAILED tests/test_ci_held_owner_packet.py::test_the_archive_is_at_most_one_wave_behind_and_holds_the_twelfth_wave_closed
+FAILED tests/test_ci_held_owner_packet.py::test_nothing_was_decided_and_nothing_knows_the_packet
+FAILED tests/test_ci_held_owner_packet.py::test_the_stored_rehearsal_is_of_the_bytes_here_and_decides_nothing
+FAILED tests/test_ci_held_owner_packet.py::test_a_rehearsal_of_other_bytes_a_decided_one_and_a_stray_file_are_refused
+FAILED tests/test_hf_publish.py::test_offline_gate_passes_on_the_committed_tree
+FAILED tests/test_snapshot_freshness.py::test_the_committed_snapshots_describe_this_tree
+FAILED tests/test_snapshot_freshness.py::test_the_committed_plan_staged_the_dataset_and_model_this_tree_stages
+ERROR tests/test_privacy_comparison_path.py::test_the_committed_report_is_what_this_tree_generates
+ERROR tests/test_privacy_comparison_path.py::test_every_rehearsal_held_and_the_counts_are_the_rows
+ERROR tests/test_privacy_comparison_path.py::test_the_path_covers_transport_exposure_attestation_leaks_and_document_order
+ERROR tests/test_privacy_comparison_path.py::test_the_json_report_has_no_boolean_and_no_secret_shaped_string
+ERROR tests/test_privacy_comparison_path.py::test_the_report_says_what_it_is_not_and_preserves_the_operator_boundary
+ERROR tests/test_privacy_comparison_path.py::test_the_script_is_scratch_only_and_the_report_schema_is_closed
+====== 10 failed, 3762 passed, 25 skipped, 6 errors in 2778.69s (0:46:18) ======
+python3 -m mypy src/vernier tests scripts cloud
+Success: no issues found in 353 source files
+python3 scripts/generate_fixtures.py
+wrote tests/fixtures/valid/FrameRef.json
+wrote tests/fixtures/valid/FrameRef__eval_arm_no_provenance.json
+wrote tests/fixtures/valid/JudgeResponse__ok.json
+wrote tests/fixtures/valid/JudgeResponse__refused.json
+wrote tests/fixtures/valid/JudgeResponse__unparseable.json
+wrote tests/fixtures/valid/JudgeResponse__timeout.json
+wrote tests/fixtures/valid/JudgeResponse__error.json
+wrote tests/fixtures/valid/HumanLabel.json
+wrote tests/fixtures/valid/AgreementResult.json
+wrote tests/fixtures/valid/PrevalenceEstimate__clustered.json
+wrote tests/fixtures/valid/PrevalenceEstimate__unclustered.json
+wrote tests/fixtures/valid/CalibrationReport.json
+wrote tests/fixtures/valid/ProbeResult.json
+wrote tests/fixtures/valid/MeasurementCard.json
+wrote tests/fixtures/malformed/FrameRef__missing_worker_id.json
+wrote tests/fixtures/malformed/FrameRef__partial_provenance_null.json
+wrote tests/fixtures/malformed/FrameRef__null_provenance_missing_reason.json
+wrote tests/fixtures/malformed/JudgeResponse__hands_visible_out_of_range.json
+wrote tests/fixtures/malformed/JudgeResponse__ok_with_null_hands_visible.json
+wrote tests/fixtures/malformed/JudgeResponse__ok_with_null_manipulation.json
+wrote tests/fixtures/malformed/JudgeResponse__refused_with_non_null_manipulation.json
+wrote tests/fixtures/malformed/JudgeResponse__unknown_status.json
+wrote tests/fixtures/malformed/HumanLabel__tag_outside_closed_list.json
+wrote tests/fixtures/malformed/HumanLabel__difficulty_outside_closed_list.json
+wrote tests/fixtures/malformed/PPIBlock__unclustered_missing_reason.json
+wrote tests/fixtures/malformed/PPIBlock__clustered_with_stray_reason.json
+wrote tests/fixtures/malformed/Confidence__none_kind_with_value.json
+wrote tests/fixtures/malformed/Confidence__verbalized_missing_value.json
+wrote tests/fixtures/malformed/Confidence__value_out_of_range.json
+wrote tests/fixtures/malformed/AgreementCI__cluster_bootstrap_missing_clusters.json
+wrote tests/fixtures/malformed/AgreementCI__cluster_bootstrap_missing_b.json
+wrote tests/fixtures/malformed/AgreementCI__iid_with_stray_clusters.json
+wrote tests/fixtures/malformed/AgreementCI__iid_with_stray_b.json
+wrote tests/fixtures/malformed/PPIBlock__clustered_missing_cluster_by.json
+python3 scripts/check_stale_prose.py
+check-stale-prose: no stale design language found
+python3 scripts/check_prose_figures.py
+check-prose-figures: 133 pins, 22 table cells, 182 paper macros and 75 anchored phrases agree with their sources; all 576 numbers typed into the paper are accounted for
+python3 scripts/render_coverage_caveat.py --check
+check-coverage-caveat: 4 documents carry the caveat as data/ppi_coverage_posthoc.json renders it
+python3 scripts/emit_posthoc_companion.py --check
+check-posthoc-companion: 2 post-hoc companions are what MEASUREMENT_CARD.json and data/ppi_coverage_posthoc.json render
+python3 scripts/coverage_accounting.py --check
+coverage-accounting: data/coverage_accounting.json and docs/COVERAGE-ACCOUNTING.md match the committed records.
+python3 scripts/check_release_metadata.py
+check-release-metadata: FAILING
+  docs/AVAILABILITY.json compared `space/public/data/stats.json` (Hub space `data/stats.json`) as it was at 490041b0b7aa; the file has changed since: run `make availability` on the committed tree and commit the snapshot
+python3 scripts/paper_release_candidate.py --check-status
+paper release candidate record: current
+python3 scripts/paper_rc_reconcile.py --accounts 
+paper read accounts: candidate record 41e3b2f3cd45 current: 27 pages, a program has read 27, a person 0; page account of the paper in this tree: 27 pages, a program has read 27, a person 0
+python3 scripts/hf_publish.py --check
+hf-publish check: FAIL
+python3 scripts/check_deterministic_artifacts.py 
+deterministic-artifacts: fixtures: regenerates byte for byte
+deterministic-artifacts: v2-manifests: regenerates byte for byte
+deterministic-artifacts: agreement: regenerates byte for byte
+deterministic-artifacts: margin: regenerates byte for byte
+deterministic-artifacts: cluster-posthoc: regenerates byte for byte
+deterministic-artifacts: net-overcall: regenerates byte for byte
+deterministic-artifacts: rater-review-sensitivity: regenerates byte for byte
+deterministic-artifacts: judge-error-dependence: regenerates byte for byte
+deterministic-artifacts: deff-jackknife-coverage: regenerates byte for byte
+deterministic-artifacts: ppi-coverage: regenerates byte for byte
+deterministic-artifacts: ppi-coverage-profile: regenerates byte for byte
+deterministic-artifacts: ppi-coverage-surface: regenerates byte for byte
+deterministic-artifacts: coverage-caveat: regenerates byte for byte
+deterministic-artifacts: h6-diagnostics: regenerates byte for byte
+deterministic-artifacts: uncertainty: regenerates byte for byte
+deterministic-artifacts: h6-all-labels: regenerates byte for byte
+deterministic-artifacts: card: regenerates byte for byte
+deterministic-artifacts: posthoc-companion: regenerates byte for byte
+deterministic-artifacts: paper-tables: regenerates byte for byte
+deterministic-artifacts: space-stats: regenerates byte for byte
+deterministic-artifacts: registered-boundaries: regenerates byte for byte
+h6-predictions-replay: h6_a8_predictions.holdout: 150 frames, 0 class change(s), 150 confidence(s) bit-identical, max abs confidence diff 0.000e+00 (tolerance 1e-09)
+h6-predictions-replay: h6_a8_predictions.gold: 93 frames, 0 class change(s), 93 confidence(s) bit-identical, max abs confidence diff 0.000e+00 (tolerance 1e-09)
+h6-predictions-replay: h6_all_labels_predictions.gold: 153 frames, 0 class change(s), 153 confidence(s) bit-identical, max abs confidence diff 0.000e+00 (tolerance 1e-09)
+h6-predictions-replay: the committed predictions are the committed probe's on the committed features.
+deterministic-artifacts: h6-predictions-replay: agrees within its stated tolerances
+deterministic-artifacts: not run: ['h2-replay-S10k-U', 'h2-replay-S10k-S', 'dinov2-reextraction']
+deterministic-artifacts: 21 generator(s) reproduce the committed bytes; 1 numeric check(s) agree.
+python3 scripts/check_reproduction.py
+ok     fixtures: exit 0 as expected, 34 file(s) byte-identical
+ok     agreement: exit 0 as expected, 1 file(s) byte-identical
+ok     cluster-posthoc: exit 0 as expected, 1 file(s) byte-identical
+ok     margin: exit 0 as expected, 1 file(s) byte-identical
+ok     net-overcall: exit 0 as expected, 1 file(s) byte-identical
+ok     rater-review-sensitivity: exit 0 as expected, 1 file(s) byte-identical
+ok     judge-error-dependence: exit 0 as expected, 1 file(s) byte-identical
+ok     deff-jackknife-coverage: exit 0 as expected, 1 file(s) byte-identical
+ok     ppi-coverage: exit 0 as expected, 1 file(s) byte-identical
+ok     ppi-coverage-profile: exit 0 as expected, 1 file(s) byte-identical
+ok     ppi-coverage-surface: exit 0 as expected, 1 file(s) byte-identical
+ok     h6-diagnostics: exit 0 as expected, 2 file(s) byte-identical
+ok     uncertainty: exit 0 as expected, 2 file(s) byte-identical
+ok     h6-all-labels: exit 0 as expected, 2 file(s) byte-identical
+ok     h6-predictions-replay: exit 0 as expected, a check that writes nothing
+ok     card: exit 1 as expected, 1 file(s) byte-identical
+ok     posthoc-companion: exit 0 as expected, 4 file(s) byte-identical
+ok     paper-tables: exit 0 as expected, 23 file(s) byte-identical
+ok     space-stats: exit 0 as expected, 1 file(s) byte-identical
+ok     registered-boundaries: exit 0 as expected, 4 file(s) byte-identical
+check-reproduction: 20 offline step(s) regenerate the committed files byte for byte
+python3 scripts/r2_rehearsal.py --check
+ as_documented  inputs
+ as_documented  preflight
+ as_documented  no_viewer
+ as_documented  analysis_on_empty_store
+ as_documented  rater_id_model_or_path
+ as_documented  first_rater_id
+ open_conflict  first_rater_extension_meets_the_freeze
+                - did not hold: the file a first-rater extension label is appended to is not a sealed file
+ as_documented  session
+ as_documented  registered_manifest_changed
+ as_documented  rubric_changed
+ as_documented  pass_file_edited
+ as_documented  audit_log_edited
+ as_documented  audit_log_cut_mid_line
+ as_documented  audit_log_last_event_removed
+ as_documented  audit_log_last_label_event_removed
+ as_documented  audit_log_deleted
+ as_documented  log_rewritten_with_recomputed_hashes
+ as_documented  killed_between_label_and_log
+ as_documented  image_fetch_fails
+ as_documented  clock_goes_backwards
+ as_documented  rater_id_changes
+ as_documented  committed_mid_pass
+ as_documented  stray_json_in_the_store
+ as_documented  interrupt_and_resume_to_the_end
+ as_documented  finish_stage
+ as_documented  retest_gap
+ open_conflict  second_stage_same_rater
+                - did not hold: make check-frozen passes at the end of the second stage
+ open_conflict  consensus_pass_mechanics
+                - did not hold: make r2-audit RATER=adjudication exits 0
+ as_documented  analysis_before_the_second_rater_has_finished
+ as_documented  analysis_after_the_first_stage
+ as_documented  consensus_pass_on_the_manifest_the_analysis_wrote
+r2-rehearsal: 31 steps, 28 as documented, 3 open conflict(s), 0 differ -- no label written
+r2-rehearsal: the committed record is what this run writes
+python3 scripts/deff_interval_freshness.py --check
+check-deff-interval-freshness: 28 source files, 8 inputs and 15 parts of data/deff_interval_calibration_posthoc.json are those of the full run of 2026-12-04T02:33:00Z; nothing was simulated here.
+python3 scripts/check_registered_boundaries.py
+check-registered-boundaries: 9 locked files match docs/REGISTERED-RECORDS.sha256; 8 registered sections match docs/REGISTERED-SECTIONS.sha256; 14 post-hoc artifacts are labelled, their verdict copies equal the records, every boolean in a derived artifact is accounted for, no surface or prose file states a verdict against its record, 2 post-hoc companions are labelled, verdict-free and named by no registered surface, and no source on a registered verdict's path names a post-hoc artifact.
+make: *** [Makefile:77: test] Error 1
+make: *** [Makefile:437: check-release-metadata] Error 1
+hf-publish: docs/HF-PUBLISH-PLAN.json staged Space `data/stats.json` at 490041b0b7aa; `space/public/data/stats.json` has changed since: run `make space` and `make hf-plan` on the committed tree and commit the plan
+make: *** [Makefile:424: check-hf-publish] Error 1
+make: Target 'validate' not remade because of errors.
+validation-log-v2 rc=2 end=2026-12-06T08:32:18Z

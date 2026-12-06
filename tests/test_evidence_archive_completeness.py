@@ -121,6 +121,40 @@ def test_the_complete_archive_passes_and_its_wave_is_closed(whole: tuple[Path, d
     assert f"is the whole log of job `validate` of run {RUN}" in (root / ea.INDEX).read_text()
 
 
+def test_byte_identical_logs_can_be_cited_under_different_spellings_and_reports(tmp_path: Path) -> None:
+    """Repeated attempts can leave byte-identical logs; the object is stored once, the citations are not collapsed."""
+    root = tmp_path / "repo"
+    root.mkdir()
+    _git(root, "init", "-q", "-b", "main")
+    (root / "a").write_text("a")
+    sha = _commit_all(root, "a")
+    integration = tmp_path / "integration.md"
+    integration.write_text(f"# integration\nHead {sha}. The first attempt is `first.log`.\n")
+    verifier = tmp_path / "verifier.md"
+    verifier.write_text(f"# verifier\nHead {sha}. The retry is `second.log`.\n")
+    integration_obj = ea.add_report(root, integration, role=ea.ROLES[0], wave=1, branch="integrated", commit=sha, title=None, now=NOW)
+    verifier_obj = ea.add_report(root, verifier, role=ea.ROLES[1], wave=1, branch="integrated", commit=sha, title=None, now=NOW)
+    first = tmp_path / "first.log"
+    second = tmp_path / "second.log"
+    first.write_bytes(b"same output\n")
+    second.write_bytes(b"same output\n")
+
+    first_obj = ea.add_cited(root, first, cited_by=integration_obj, cited_as="first.log", now=NOW)
+    second_obj = ea.add_cited(root, second, cited_by=verifier_obj, cited_as="second.log", now=NOW)
+
+    assert second_obj == first_obj
+    manifest = _manifest(root)
+    entry = next(e for e in manifest["objects"] if e.get("object") == first_obj)
+    assert entry["citations"] == [
+        {"report": integration_obj, "cited_as": "first.log", "file_name": "first.log"},
+        {"report": verifier_obj, "cited_as": "second.log", "file_name": "second.log"},
+    ]
+    assert "also_cited_by" not in entry
+    assert ea.cited_errors(root, manifest, head=sha) == []
+    states = {row["cited_as"]: row["state"] for row in ea.citation_coverage(root, manifest, wave=1)}
+    assert states["first.log"] == states["second.log"] == "held"
+
+
 # --- negative controls: one thing taken away, the index re-rendered so only the rule in question can object ---
 
 
@@ -344,7 +378,15 @@ def test_wave_sixteen_scratch_logs_are_one_object_filed_under_both_reports() -> 
     assert coverage and all(c["state"] == "held" for c in coverage)
     for name in ("w16-postdelete-rehearsal.log", "w16-waiver-validate.log"):
         entry = next(e for e in manifest["objects"] if e.get("kind") == ea.CITED and e.get("source", {}).get("file_name") == name)
-        assert {entry["cited_by"], *(entry.get("also_cited_by") or [])} == both
+        rows = ea._citation_rows(entry)
+        assert both <= {report for report, _words, _file_name in rows}
+    wave18_integration = next(e for e in manifest["objects"] if e["kind"] == ea.REPORT and int(e["wave"]) == 18 and e["role"] == ea.ROLES[0])
+    rehearsed = next(e for e in manifest["objects"] if e.get("kind") == ea.CITED and e.get("source", {}).get("file_name") == "w16-postdelete-rehearsal.log")
+    assert (
+        wave18_integration["object"],
+        ".git/postdelete-execution/9b0ee8195d09-20261206T071259Z/",
+        "postdelete-wrapper.log",
+    ) in ea._citation_rows(rehearsed)
 
 
 def test_removing_a_wave_thirteen_object_from_a_copy_of_this_archive_is_refused(tmp_path: Path) -> None:

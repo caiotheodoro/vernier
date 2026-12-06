@@ -1,0 +1,2 @@
+python3 scripts/ci_runs_status.py --check
+ci-runs-status: the record predates an integration, and the handoff says so

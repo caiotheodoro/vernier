@@ -1,0 +1,5 @@
+git_bytes=14577664
+object_bytes_with_alternates=29330483
+tree_bytes=69451776
+free_bytes=16841842688
+scratch_copy_budget_bytes=128112742

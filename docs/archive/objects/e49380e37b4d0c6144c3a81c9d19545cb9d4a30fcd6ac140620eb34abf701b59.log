@@ -1,0 +1,7 @@
+2026-12-06T10:07:14Z
+completed test_each_mutation_is_refused tmpdirs pruned while pytest was in a later test; no active fixture evidence deleted
+4204	total
+130
+2026-12-06T10:07:17Z
+4.6G	/tmp/pytest-of-ubuntu/pytest-9968
+/dev/root       124G   81G   44G  65% /

@@ -1,0 +1,2 @@
+python3 scripts/export_space_data.py --stats-only
+wrote /home/ubuntu/repos/w18-shared-work/vernier-integrator/space/public/data/stats.json (corpora ['egocentric-10k', 'ego4d', 'epic-kitchens-100', 'egocentric-100k'])

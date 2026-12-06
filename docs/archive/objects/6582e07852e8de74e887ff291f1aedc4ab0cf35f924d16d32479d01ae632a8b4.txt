@@ -1,0 +1,46 @@
+{
+  "checks": [
+    {
+      "answer": "ok",
+      "check": "run from the repository checkout",
+      "detail": "/home/ubuntu/repos/w18-shared-work/vernier-integrator"
+    },
+    {
+      "answer": "ok",
+      "check": "no tracked file is dirty",
+      "detail": "clean"
+    },
+    {
+      "answer": "ok",
+      "check": "no untracked nonignored file is present",
+      "detail": "clean"
+    },
+    {
+      "answer": "ok",
+      "check": "python3 is Python 3.11",
+      "detail": "3.11.18"
+    },
+    {
+      "answer": "ok",
+      "check": "PYTHONPATH names src",
+      "detail": "src"
+    },
+    {
+      "answer": "ok",
+      "check": "the history waiver still exists to rehearse against",
+      "detail": "1 waived blob(s)"
+    },
+    {
+      "answer": "ok",
+      "check": "the execution package is current",
+      "detail": "current"
+    },
+    {
+      "answer": "ok",
+      "check": "free disk meets the scratch-copy budget",
+      "detail": "free=16841838592 scratch_copy_budget=128172032 git=14581760 object_with_alternates=29360128 tree=69451776"
+    }
+  ],
+  "runs_no_heavy_command": true,
+  "verdict": "GO"
+}

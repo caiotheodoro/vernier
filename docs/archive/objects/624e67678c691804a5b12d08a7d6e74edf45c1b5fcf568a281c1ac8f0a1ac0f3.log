@@ -1,0 +1,7 @@
+python3 scripts/evidence_archive.py close-wave --wave 17 --reports-dir /home/ubuntu/repos/hillclimb-notes/w17-reports   --describes-branch hillclimb/w17-integrated-vernier --describes-commit a3fe20ab6b7ad74ecb112788992641ba19a420bf 
+evidence-archive: archived vernier-integration.md as docs/archive/objects/a62de140523ab1574117e6f3760a6e0f62f88fe1dce6639f5a65fe523e2713a1.md
+evidence-archive: archived vernier-verifier.md as docs/archive/objects/f45566b72fad8c0ef08e1a889b612be98c40208a65da48c728ad00242d8aaac3.md
+evidence-archive: run 47604959066 observed and archived as docs/archive/objects/b9952ee6c3d3520e509fe9aef2b093b8a60a0a457785740de63f90a76fcba4c9.json
+evidence-archive: wave 17 is about a3fe20ab6b7a of hillclimb/w17-integrated-vernier
+evidence-archive: rewrote the status block of docs/HANDOFF.md
+evidence-archive: wave 17 is closed. `settle` pairs any sentence of a report that later evidence answers; then commit docs/archive/ and docs/HANDOFF.md.

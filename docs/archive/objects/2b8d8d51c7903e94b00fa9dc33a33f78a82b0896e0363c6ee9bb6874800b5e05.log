@@ -1,0 +1,23 @@
+python3 scripts/waiver_rehearsal_chain.py narrow
+{
+ "head_commit": "c932987be92983fd6e97a6c478de4420a66d5bed",
+ "refs_deleted_on_the_scratch_remote": [
+  "hillclimb/w1/vernier-artifact-release"
+ ],
+ "apply_removal_exit": 0,
+ "space_stats_exit": 0,
+ "commit_exit": 0,
+ "tests": [
+  "tests/test_history_waiver_cleanup.py",
+  "tests/test_history_waiver_followup.py",
+  "tests/test_history_waiver_owner.py",
+  "tests/test_waiver_rehearsal_chain.py"
+ ],
+ "pytest_exit": 0,
+ "pytest": [
+  "63 passed, 15 skipped"
+ ],
+ "failed": [],
+ "log": ".tmp/waiver-rehearsal-chain/narrow-pytest.log",
+ "ok": true
+}
