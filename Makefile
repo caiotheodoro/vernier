@@ -728,6 +728,17 @@ close-endgame-rehearsal:  ## Offline, scratch git only: rehearse a red candidate
 close-endgame-page:  ## Offline: rewrite docs/CLOSE-ENDGAME.md from the endgame tables.
 	python3 scripts/close_endgame.py render --write
 
+.PHONY: check-close-integration-checklist close-integration-checklist
+# The consolidated endgame dependency graph as a walkable integration checklist
+# (docs/observations/close-integration-checklist/, scripts/close_integration_checklist.py). Not a
+# prerequisite of validate: tests/test_close_integration_checklist.py holds the artifacts and the
+# mutation-tested ordering invariants inside `make test`.
+check-close-integration-checklist:  ## Offline, pure, writes nothing: the composed wide close order keeps every red-ledger and no-green-before-success invariant, the green gate admits exactly completed+success, and both committed checklist artifacts are the current rendering.
+	python3 scripts/close_integration_checklist.py check
+
+close-integration-checklist:  ## Offline: rewrite the close integration checklist artifacts from the composed close order.
+	python3 scripts/close_integration_checklist.py render --write
+
 .PHONY: check-close-runs close-runs-witness close-runs-page close-runs-preclose close-runs-settlement-plan close-head-settlement-rehearsal
 # The hosted runs of a close as events in its order (docs/CLOSE-RUNS.md, scripts/close_runs.py). None is a
 # prerequisite of validate: tests/test_close_runs.py holds the model, the page and the refused orders inside `make test`.
