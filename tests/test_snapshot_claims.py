@@ -245,6 +245,9 @@ def test_no_document_is_both_held_and_exempt() -> None:
     negative = "docs/observations/waiver-rehearsal/w19-failed-HISTORY-WAIVER-FOLLOWUP.md"
     assert negative in sc.named_in() and negative in sc.NOT_HELD and negative not in sc.CLAIM_DOCS
     assert "negative evidence" in sc.NOT_HELD[negative]
+    w21_negative = "docs/observations/waiver-rehearsal/w21-failed-HISTORY-WAIVER-FOLLOWUP.md"
+    assert w21_negative in sc.named_in() and w21_negative in sc.NOT_HELD and w21_negative not in sc.CLAIM_DOCS
+    assert "negative evidence" in sc.NOT_HELD[w21_negative]
 
 
 def test_the_archive_index_is_classified_as_an_index_not_as_an_archived_object() -> None:
