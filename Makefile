@@ -433,7 +433,7 @@ snapshot-status:  ## Offline (D125, D136): print the commit and time of each dat
 snapshot-rootcause:  ## Offline, writes nothing, not a gate: for each dated record that is stale (the availability snapshot, the publish plan, the removal rehearsal's entry number), whether every stale value was its commit's and which later commits moved it (a retake is due), or the record did not describe the commit it names (a defect a retake would hide). Exit 0 fresh, 1 retake due, 2 defect. Ask it before retaking; JSON=1 prints the account as JSON.
 	python3 scripts/snapshot_rootcause.py $(if $(JSON),--json,)
 
-postrepair-snapshot-rehearsal:  ## Offline, writes the committed evidence, never the real tree's snapshots (D283): rehearse the post-repair four-file snapshot in a scratch clone — detection of the invalidation, simulated probe writes with genuine renderers, the exact-four-file commit, both fixed-point checks, and the negative control. SCRATCH= sets the scratch path. Uploads nothing.
+postrepair-snapshot-rehearsal:  ## Offline, writes the committed evidence, never the real tree's snapshots (D289): rehearse the post-repair four-file snapshot in a scratch clone — detection of the invalidation, simulated probe writes with genuine renderers, the exact-four-file commit, both fixed-point checks, and the negative control. SCRATCH= sets the scratch path. Uploads nothing.
 	python3 scripts/postrepair_snapshot_rehearsal.py --run "$(or $(SCRATCH),/tmp/postrepair-snapshot-rehearsal-scratch)"
 
 check-postrepair-snapshot-rehearsal:  ## Offline, writes nothing: the committed rehearsal evidence holds and its .md is the rendering of its .json. Runs no rehearsal.
