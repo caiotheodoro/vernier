@@ -24,6 +24,8 @@ def test_the_narrow_tail_is_the_exact_record_ledger_privacy_stamp_push_order() -
     assert ce.narrow_tail() == (
         "ci-runs-record",
         "ci-red-ledger",
+        "close-integration-checklist",
+        "close-verifier-adversarial-audit",
         "close-runs-settled",
         "privacy-absence",
         "paper-stamp",
@@ -86,7 +88,7 @@ def test_the_scratch_end_to_end_rehearsal_walks_the_contract_and_every_control_h
     for key, value in found.items():
         if key.endswith("_refused_before_any_move") or key.endswith("_before_repair") or key.startswith(("record_before", "ledger_before", "privacy_absence_before", "stamp_before", "green_gate_before", "second_stamp_before", "synthetic_closed_checks", "ended_clean", "scratch_repository", "repair_was")):
             assert value is True or value == "yes", (key, value)
-    assert found["first_candidate_cycle"][:2] == ["ci-runs-record", "ci-red-ledger"]
+    assert found["first_candidate_cycle"][:4] == ["ci-runs-record", "ci-red-ledger", "close-integration-checklist", "close-verifier-adversarial-audit"]
     assert found["legacy_restart_refused_before_any_move"] == "yes"
     assert found["red_candidate_close_refused_before_repair"] == "yes"
 
@@ -110,6 +112,6 @@ def test_the_page_is_the_rendering_and_names_the_required_controls() -> None:
     assert ce.main(["check"]) == 0
 
 
-@pytest.mark.parametrize("key", ["ci-runs-record", "ci-red-ledger", "privacy-absence", "paper-stamp", "push-2", "ci-record-close", "ci-record-close-stamp", "push-3"])
+@pytest.mark.parametrize("key", ["ci-runs-record", "ci-red-ledger", "close-integration-checklist", "close-verifier-adversarial-audit", "privacy-absence", "paper-stamp", "push-2", "ci-record-close", "ci-record-close-stamp", "push-3"])
 def test_every_tail_key_is_a_real_close_phase(key: str) -> None:
     assert key in {phase.key for phase in cc.ORDER}

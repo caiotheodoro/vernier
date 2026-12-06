@@ -19,7 +19,7 @@ Start from `make close-chain-status`, not from memory: it names which records ar
 | `waiting` | refuses | refuses | refuses | refuses | refuses | refuses | refuses | refuses |
 | `pending` | refuses | refuses | refuses | refuses | refuses | refuses | refuses | refuses |
 
-**Red-ledger ordering.** Ledger first, absence second, stamp third, candidate push fourth. The ledger is never retaken after the privacy absence record or the close, and settlement is proven after the ledger, never before it. Each invariant below is verified by position in the composed order at render time; a regression in any composed script fails `python3 scripts/close_integration_checklist.py check`.
+**Red-ledger ordering.** Ledger first, the checklist and adversarial-audit retakes second, absence third, stamp fourth, candidate push fifth. The ledger is never retaken after the privacy absence record or the close, and settlement is proven after the ledger and its moved artifacts, never before them. Each invariant below is verified by position in the composed order at render time; a regression in any composed script fails `python3 scripts/close_integration_checklist.py check`.
 
 | earlier | later | why |
 |---|---|---|
@@ -33,6 +33,9 @@ Start from `make close-chain-status`, not from memory: it names which records ar
 | `owner-decision-dossier` | `ci-runs-record` | the dossier retake precedes the run-record/privacy tail |
 | `wait-finished-and-classified(push-1)` | `ci-runs-record` | the listing is not read while any pushed head's run is unfinished |
 | `ci-runs-record` | `ci-red-ledger` | the listing is retaken before the ledger so every finished red run is in view |
+| `ci-red-ledger` | `close-integration-checklist` | the checklist is retaken after the ledger whose red-run coverage it renders |
+| `close-integration-checklist` | `close-verifier-adversarial-audit` | the adversarial audit is retaken after the same ledger before settlement |
+| `close-verifier-adversarial-audit` | `close-runs-settled` | both ledger-moved procedural artifacts are retaken before settlement |
 | `ci-red-ledger` | `close-runs-settled` | settlement is proven after the ledger, never before it |
 | `close-runs-settled` | `privacy-absence` | the absence record is committed after the ledger is settled |
 | `ci-red-ledger` | `privacy-absence` | the ledger is never retaken after the absence record or the close |
@@ -64,15 +67,17 @@ Composed-order findings at render time: 0; `close_chain.violations` of the commi
 | 12 | `wait-finished-and-classified(push-1)` | hosted-gate | `(observe the hosted run; write nothing)` | every pushed head's hosted run has finished and each is classified; an unfinished run blocks, and a red one is owed to the ledger below rather than hidden |
 | 13 | `ci-runs-record` | network-read | `make close-runs-settlement-plan && make ci-runs-all BRANCH=<this branch> HEAD_SHA=<every owed closed head it prints> && make ci-runs-status` | only after the run of every pushed head has finished; retakes carry forward every branch the record names |
 | 14 | `ci-red-ledger` | offline-write | `make ci-red-history` | `make check-ci-red-history STRICT=1` exits 0; every finished non-success run is copied exactly once |
-| 15 | `close-runs-settled` | offline-gate | `make close-runs-preclose` | refuses while a red run is unledgered, a listed run is unfinished, or a closed head's run is in no record |
-| 16 | `privacy-absence` | offline-write | `make privacy-record-absence` | committed alone; `make check-privacy-receipt FRESH=1` passes here and only here |
-| 17 | `paper-stamp` | offline-write | `make paper-tables` | committed alone, immediately after the absence record |
-| 18 | `push-2` | push | `git push` | every validate-held record is of this head, the ledger is settled behind it, the absence record and stamp are the last two content commits; the push starts a hosted run that owes the green gate |
-| 19 | `wait-completed-success(push-2)` | hosted-gate | `(observe the hosted run; write nothing)` | the newest candidate run is status `completed` AND conclusion `success`; every other answer is red or unfinished and refuses the close — `completed` alone is never green |
-| 20 | `ci-record-close` | network-read | `make ci-record-close BRANCH=<this branch> WAIT=<minutes>` | the green gate has already admitted this exact candidate head; the command itself refuses a red head |
-| 21 | `ci-record-close-stamp` | offline-write | `(the same command, its second commit)` | the phase command exits 0 and the records it retakes are of this head |
-| 22 | `push-3` | push | `git push` | both close commits exist; the closed head's own run remains owed to the next reading |
-| 23 | `closed` | offline-gate | `make check-ci-record-close && make check-privacy-receipt CLOSE=1 && make check-ci-red-history STRICT=1 && make check-paper-stamp && make waiver-chain-status && make check-owner-decision-dossier && make check-paper-read-accounts CLOSE=1 && make close-runs-witness` | every closed-head check exits 0; no claim is made about push-3's later hosted run |
+| 15 | `close-integration-checklist` | offline-write | `make close-integration-checklist` | the checklist is regenerated only after the ledger it renders; its own check exits 0 before settlement continues |
+| 16 | `close-verifier-adversarial-audit` | offline-write | `make close-verifier-adversarial-audit` | the audit is regenerated after the same ledger move; its own check exits 0 before settlement continues |
+| 17 | `close-runs-settled` | offline-gate | `make close-runs-preclose` | refuses while a red run is unledgered, a listed run is unfinished, or a closed head's run is in no record |
+| 18 | `privacy-absence` | offline-write | `make privacy-record-absence` | committed alone; `make check-privacy-receipt FRESH=1` passes here and only here |
+| 19 | `paper-stamp` | offline-write | `make paper-tables` | committed alone, immediately after the absence record |
+| 20 | `push-2` | push | `git push` | every validate-held record is of this head, the ledger is settled behind it, the absence record and stamp are the last two content commits; the push starts a hosted run that owes the green gate |
+| 21 | `wait-completed-success(push-2)` | hosted-gate | `(observe the hosted run; write nothing)` | the newest candidate run is status `completed` AND conclusion `success`; every other answer is red or unfinished and refuses the close — `completed` alone is never green |
+| 22 | `ci-record-close` | network-read | `make ci-record-close BRANCH=<this branch> WAIT=<minutes>` | the green gate has already admitted this exact candidate head; the command itself refuses a red head |
+| 23 | `ci-record-close-stamp` | offline-write | `(the same command, its second commit)` | the phase command exits 0 and the records it retakes are of this head |
+| 24 | `push-3` | push | `git push` | both close commits exist; the closed head's own run remains owed to the next reading |
+| 25 | `closed` | offline-gate | `make check-ci-record-close && make check-privacy-receipt CLOSE=1 && make check-ci-red-history STRICT=1 && make check-close-integration-checklist && make check-close-verifier-adversarial-audit && make check-paper-stamp && make waiver-chain-status && make check-owner-decision-dossier && make check-paper-read-accounts CLOSE=1 && make close-runs-witness` | every closed-head check exits 0; no claim is made about push-3's later hosted run |
 
 ## Owed red evidence at render time
 
@@ -80,12 +85,12 @@ Derived from committed artifacts only — the wave-16 red-run evidence rehearsal
 
 | run | branch | head | conclusion | in the committed run record | ledgered |
 |---:|---|---|---|---|---|
-| 47559219413 | `hillclimb/w15/vernier-integration-local-rescue` | `8b7c9bcdb7c7` | `failure` | no | **no — owed** |
-| 47569991540 | `hillclimb/w16-integrated-vernier` | `724980b4f708` | `failure` | no | **no — owed** |
-| 47571117296 | `hillclimb/w16-integrated-vernier` | `a88a8b6eeee6` | `failure` | no | **no — owed** |
-| 47571313754 | `hillclimb/w16-integrated-vernier` | `e2aeade1dd32` | `failure` | no | **no — owed** |
+| 47559219413 | `hillclimb/w15/vernier-integration-local-rescue` | `8b7c9bcdb7c7` | `failure` | no | yes |
+| 47569991540 | `hillclimb/w16-integrated-vernier` | `724980b4f708` | `failure` | no | yes |
+| 47571117296 | `hillclimb/w16-integrated-vernier` | `a88a8b6eeee6` | `failure` | no | yes |
+| 47571313754 | `hillclimb/w16-integrated-vernier` | `e2aeade1dd32` | `failure` | no | yes |
 
-Rehearsed and unledgered: 4 run(s). Recorded red runs the committed ledger does not hold: 0. only as current as the committed artifacts: any head pushed after the run record's newest observation is invisible here and enters through the real `ci-runs-record` retake; the ledger phase copies every finished non-success run the retaken record lists, in push order, before the privacy absence record.
+Rehearsed and unledgered: 0 run(s). Recorded red runs the committed ledger does not hold: 0. only as current as the committed artifacts: any head pushed after the run record's newest observation is invisible here and enters through the real `ci-runs-record` retake; the ledger phase copies every finished non-success run the retaken record lists, in push order, before the privacy absence record.
 
 ## Limits
 

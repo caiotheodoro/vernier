@@ -44,7 +44,7 @@ def test_the_lane_order_holds_post_delete_then_runbook_package_pushes_snapshots_
     assert at("post-delete-rehearsal") < at("runbook-rehearsal") < at("waiver-owner-package")
     assert at("waiver-owner-package") < at("push-1") < at("snapshots")
     assert at("snapshots") < at("hf-plan-continuity") < at("owner-decision-dossier") < at("ci-runs-record")
-    assert at("ci-runs-record") < at("ci-red-ledger") < at("close-runs-settled") < at("privacy-absence")
+    assert at("ci-runs-record") < at("ci-red-ledger") < at("close-integration-checklist") < at("close-verifier-adversarial-audit") < at("close-runs-settled") < at("privacy-absence")
     assert at("privacy-absence") < at("paper-stamp") < at("push-2")
     assert at("push-2") < at(cic.CANDIDATE_GREEN_GATE) < at("ci-record-close") < at("ci-record-close-stamp") < at("push-3") < at("closed")
 
@@ -62,10 +62,11 @@ def test_inverting_each_invariant_is_a_finding(earlier: str, later: str) -> None
     assert any(f"`{earlier}` is not before `{later}`" in finding for finding in findings)
 
 
-def test_dropping_a_phase_is_a_finding_not_silent_passage() -> None:
-    keys = [key for key in cic.wide_order() if key != "ci-red-ledger"]
+@pytest.mark.parametrize("dropped", ["ci-red-ledger", "close-integration-checklist", "close-verifier-adversarial-audit"])
+def test_dropping_a_phase_is_a_finding_not_silent_passage(dropped: str) -> None:
+    keys = [key for key in cic.wide_order() if key != dropped]
     findings = cic.ordering_findings(keys)
-    assert any("`ci-red-ledger` is not in the order at all" in finding for finding in findings)
+    assert any(f"`{dropped}` is not in the order at all" in finding for finding in findings)
 
 
 def test_the_green_gate_admits_exactly_completed_success_and_nothing_else() -> None:

@@ -83,8 +83,9 @@ the ledger inside a commit never holds that commit's own run, and no ordering of
 changes that. What the ledger can say is where its knowledge ends: the newest observation taken
 at an ancestor of the commit checked (the horizon), and the commits after it (the tail). The
 tail is honest when every commit in it changes only what a record of runs is made of: this
-ledger and its page, the run record, the handoff's status block and the paper stamp's revision
-line. Such a commit, pushed, has a run nothing committed can show until the next observation,
+ledger and its page, the run record, the handoff's status block, the paper stamp's revision
+line, and the two generated close-order artifacts whose contents the ledger moves. Such a
+commit, pushed, has a run nothing committed can show until the next observation,
 which lists it under `runs_since_previous_observation`, green or red. A tail that holds any
 other change, or a merge, is work whose runs nobody has looked for.
 
@@ -171,8 +172,17 @@ RUN_RECORD_PAGE = "docs/CI-RUNS.md"
 HANDOFF = "docs/HANDOFF.md"
 STAMP = "paper/generated/provenance.tex"
 # What a commit may change and still be a record of runs and nothing else. The handoff and the
-# stamp are held to their generated parts by `scripts/ci_record_close.py`'s own rule.
-RECORD_ONLY = (LEDGER, PAGE, SNAPSHOT, RUN_RECORD_PAGE, HANDOFF, STAMP)
+# stamp are held to their generated parts by `scripts/ci_record_close.py`'s own rule. The two
+# close-order observation artifacts are admitted narrowly because the close order regenerates
+# them from the run record/ledger immediately after the ledger and before the absence record;
+# their generators and inputs are not admitted.
+CLOSE_ARTIFACT_OUTPUTS = (
+    "docs/observations/close-integration-checklist/checklist.json",
+    "docs/observations/close-integration-checklist/checklist.md",
+    "docs/observations/close-verifier-adversarial-audit/audit.json",
+    "docs/observations/close-verifier-adversarial-audit/audit.md",
+)
+RECORD_ONLY = (LEDGER, PAGE, SNAPSHOT, RUN_RECORD_PAGE, HANDOFF, STAMP, *CLOSE_ARTIFACT_OUTPUTS)
 MAX_PAGES = 100  # of 100 runs each: far above what the repository has; a listing longer than this is refused, not cut
 COMPLETE, INCOMPLETE = "read to the end", "not read to the end"
 Fetch = Callable[[str], tuple[int, Any]]
@@ -978,7 +988,11 @@ def _beyond_the_record(root: Path, base: str, rev: str) -> list[str]:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import ci_record_close
 
-        reasons += [r for r in ci_record_close.tree_delta_reasons(root, base, rev) if not r.startswith((f"`{LEDGER}`", f"`{PAGE}`"))]
+        reasons += [
+            r
+            for r in ci_record_close.tree_delta_reasons(root, base, rev)
+            if not r.startswith((f"`{LEDGER}`", f"`{PAGE}`", *(f"`{path}`" for path in CLOSE_ARTIFACT_OUTPUTS)))
+        ]
     return reasons
 
 
