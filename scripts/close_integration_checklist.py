@@ -68,6 +68,8 @@ ORDERING_INVARIANTS: tuple[tuple[str, str, str], ...] = (
     ("content", "post-delete-rehearsal", "the removal rehearsal validates the tree the content phase left"),
     ("post-delete-rehearsal", "runbook-rehearsal", "the runbook rehearsal reads the post-delete rehearsal"),
     ("runbook-rehearsal", "waiver-owner-package", "the owner package is regenerated after the rehearsals it reads"),
+    ("waiver-owner-package", "close-verifier-adversarial-audit", "the cheap procedural audit is proven current after the rehearsals, before any head is exposed to hosted validation"),
+    ("close-verifier-adversarial-audit", "push-1", "the first pushed head validates with the adversarial close-evidence audit current"),
     ("waiver-owner-package", "push-1", "the first push carries the validate-held owner package"),
     ("push-1", "snapshots", "the dated snapshots are of the pushed head and cannot predate it"),
     ("snapshots", "hf-plan-continuity", "continuity is recorded after the plan the commit holds"),

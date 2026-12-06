@@ -100,21 +100,15 @@ def test_every_single_displacement_of_a_writing_phase_is_refused_or_is_a_known_f
         ("close-verifier-adversarial-audit", "removal-patch"),
         ("close-verifier-adversarial-audit", "post-delete-rehearsal"),
         ("close-verifier-adversarial-audit", "runbook-rehearsal"),
-        ("runbook-rehearsal", "close-verifier-adversarial-audit"),
-        ("waiver-owner-package", "close-verifier-adversarial-audit"),
         # The owner dossier may move across the run-record, ledger, ledger-moved artifacts and
-        # offline settled gate, whose writes it does not read, but not across the privacy absence
-        # record that requires it.
+        # offline settled gate, whose writes it does not read — but only later, never earlier
+        # than the snapshots and continuity record it hash-pins, and never across the privacy
+        # absence record that requires it.
         ("owner-decision-dossier", "ci-runs-record"),
         ("owner-decision-dossier", "ci-red-ledger"),
         ("owner-decision-dossier", "close-verifier-adversarial-audit-after-ledger"),
         ("owner-decision-dossier", "close-runs-settled"),
         ("owner-decision-dossier", "close-integration-checklist"),
-        ("owner-decision-dossier", "ci-runs-record"),
-        ("owner-decision-dossier", "ci-red-ledger"),
-        ("owner-decision-dossier", "close-integration-checklist"),
-        ("owner-decision-dossier", "close-verifier-adversarial-audit"),
-        ("owner-decision-dossier", "close-runs-settled"),
         # The owner package reads the post-delete rehearsal, not the runbook's own record, so the
         # package, audit and runbook may trade places before push-1. The stricter push-1 requirement
         # means none is free across that push or at any later point in the order.
@@ -143,7 +137,7 @@ def test_impact_follows_a_retake_to_what_it_writes() -> None:
     assert {"hf-plan", "availability"} <= set(entry["stale"]) and "hf-plan" not in entry["stale_directly"]
     assert entry["pushes_after"] == ["push-1", "push-2", "push-3"]
     ledger = cc.impact([cc.LEDGER[0]])
-    assert ledger["redo"] == ["close-verifier-adversarial-audit-after-ledger", "close-integration-checklist", "privacy-absence", "paper-stamp", "ci-record-close", "ci-record-close-stamp"]
+    assert ledger["redo"] == ["close-verifier-adversarial-audit", "close-verifier-adversarial-audit-after-ledger", "close-integration-checklist", "privacy-absence", "paper-stamp", "ci-record-close", "ci-record-close-stamp"]
     assert cc.impact([cc.HANDOFF_BLOCK])["stale_directly"].keys() == {"paper-stamp"}
     assert "removal-patch" in cc.impact([cc.HANDOFF])["stale_directly"]
     assert cc.impact([])["redo"] == []
@@ -198,20 +192,30 @@ def _record_semantic_inputs() -> list[dict[str, object]]:
     return list(loaded["semantic_inputs_not_byte_pinned"])
 
 
-def test_the_ledger_moved_close_artifacts_are_records_retaken_between_ledger_and_settlement() -> None:
+def test_the_ledger_moved_close_artifacts_are_records_retaken_between_ledger_and_the_absence_record() -> None:
     """Wave-18 verifier B2: the ledger commit cannot leave the checklist/audit stale with no owner."""
     keys = [p.key for p in cc.ORDER]
-    for key, files, gate in (
-        ("close-integration-checklist", cc.CHECKLIST, "make check-close-integration-checklist"),
-        ("close-verifier-adversarial-audit", cc.ADVERSARIAL_AUDIT, "make check-close-verifier-adversarial-audit"),
-    ):
-        record = cc.BY_RECORD[key]
-        phase = next(p for p in cc.ORDER if p.key == key)
-        assert record.files == files == phase.writes
-        assert phase.retakes == (key,) and phase.requires == ("ci-red-ledger",)
-        assert record.gate == gate
-        assert cc.RUN_RECORD[0] in record.reads and cc.LEDGER[0] in record.reads
-        assert keys.index("ci-red-ledger") < keys.index(key) < keys.index("close-runs-settled") < keys.index("privacy-absence")
+    # The checklist: one record, one post-settlement regeneration phase. It is of the settled
+    # ledger, so it stands between the write-free settlement gate and the absence record.
+    record = cc.BY_RECORD["close-integration-checklist"]
+    phase = next(p for p in cc.ORDER if p.key == "close-integration-checklist")
+    assert record.files == cc.CHECKLIST == phase.writes
+    assert phase.retakes == ("close-integration-checklist",) and phase.requires == ("ci-red-ledger",)
+    assert record.gate == "make check-close-integration-checklist"
+    assert cc.RUN_RECORD[0] in record.reads and cc.LEDGER[0] in record.reads
+    assert keys.index("ci-red-ledger") < keys.index("close-runs-settled") < keys.index("close-integration-checklist") < keys.index("privacy-absence")
+    # The audit: one record, two phases — a cheap pre-push currency proof and the post-ledger
+    # retake that carries it across the ledger move. Both write the same artifact.
+    audit_record = cc.BY_RECORD["close-verifier-adversarial-audit"]
+    pre_push = next(p for p in cc.ORDER if p.key == "close-verifier-adversarial-audit")
+    after_ledger = next(p for p in cc.ORDER if p.key == "close-verifier-adversarial-audit-after-ledger")
+    assert audit_record.files == cc.ADVERSARIAL_AUDIT == pre_push.writes == after_ledger.writes
+    assert pre_push.retakes == after_ledger.retakes == ("close-verifier-adversarial-audit",)
+    assert after_ledger.requires == ("ci-red-ledger",)
+    assert audit_record.gate == "make check-close-verifier-adversarial-audit"
+    assert cc.RUN_RECORD[0] in audit_record.reads and cc.LEDGER[0] in audit_record.reads
+    assert keys.index(pre_push.key) < keys.index("push-1")
+    assert keys.index("ci-red-ledger") < keys.index("close-verifier-adversarial-audit-after-ledger") < keys.index("close-runs-settled") < keys.index("privacy-absence")
     absence = next(p for p in cc.ORDER if p.key == "privacy-absence")
     assert {"close-integration-checklist", "close-verifier-adversarial-audit"} <= set(absence.requires)
     assert "ledger-moved-artifacts-never-retaken" in {control.key for control in cc.CONTROLS}
@@ -220,9 +224,9 @@ def test_the_ledger_moved_close_artifacts_are_records_retaken_between_ledger_and
     # The close's green-only run-record retake adds no red row, so both artifacts tolerate it;
     # prose in the handoff is never tolerated.
     for key in ("close-integration-checklist", "close-verifier-adversarial-audit"):
-        record = cc.BY_RECORD[key]
-        assert cc.RUN_RECORD_AT_CLOSE[0] in record.tolerates
-        assert cc.HANDOFF not in record.tolerates
+        rec = cc.BY_RECORD[key]
+        assert cc.RUN_RECORD_AT_CLOSE[0] in rec.tolerates
+        assert cc.HANDOFF not in rec.tolerates
 
 
 def test_the_ledger_moved_artifact_read_tables_name_their_real_inputs() -> None:
