@@ -58,6 +58,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+import close_verifier_audit_inputs as cva
 import owner_decision_dossier as odd
 
 _ROOT = Path(__file__).resolve().parent.parent
@@ -99,6 +100,8 @@ AVAILABILITY = ("docs/AVAILABILITY.json", "docs/AVAILABILITY.md")
 CONTINUITY = ("docs/HF-PLAN-CONTINUITY.json", "docs/HF-PLAN-CONTINUITY.md")
 RUN_RECORD = ("docs/CI-RUNS.json", "docs/CI-RUNS.md")
 LEDGER = ("docs/CI-RED-HISTORY.json", "docs/CI-RED-HISTORY.md")
+ADVERSARIAL_AUDIT = cva.OUTPUTS
+ADVERSARIAL_AUDIT_READS = cva.READS
 ABSENCE = "docs/PRIVACY-ABSENCE.json"
 STAMP = "paper/generated/provenance.tex"
 HANDOFF = "docs/HANDOFF.md"
@@ -202,6 +205,12 @@ RECORDS: tuple[Record, ...] = (
         gate="make check-ci-red-history STRICT=1", why="every red run the run record lists; the close's retake is tolerated because it refuses a red head, and only if it adds no other red run",
     ),  # fmt: skip
     Record(
+        "close-verifier-adversarial-audit", ADVERSARIAL_AUDIT, ADVERSARIAL_AUDIT_READS,
+        tolerates=(RUN_RECORD_AT_CLOSE[0], HANDOFF_BLOCK),
+        gate="make check-close-verifier-adversarial-audit",
+        why="the procedural audit reads the run record, red ledger, boundary/held-run freshness surfaces and handoff posture; the close's green-gated run-record retake and status block are tolerated because they cannot add red evidence or change that posture by construction",
+    ),  # fmt: skip
+    Record(
         "privacy-absence", (ABSENCE,), ("**",), tolerates=CLOSE_WRITES,
         gate="make check-privacy-receipt CLOSE=1", why="of the tree its search ran on; behind by anything but what a close writes is `behind`",
     ),  # fmt: skip
@@ -215,7 +224,7 @@ RECORDS: tuple[Record, ...] = (
     ),  # fmt: skip
 )
 BY_RECORD = {r.key: r for r in RECORDS}
-VALIDATE_HELD = ("space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package", "paper-read-accounts", "owner-decision-dossier", "hf-plan", "availability")
+VALIDATE_HELD = ("space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package", "paper-read-accounts", "owner-decision-dossier", "hf-plan", "availability", "close-verifier-adversarial-audit")
 # The dated snapshots cannot be of HEAD before push-1. The owner dossier is retaken only after
 # those snapshots because it hash-pins them; before push-1 it is part of the content validation
 # state, not a record this order can have retaken.
@@ -241,6 +250,10 @@ WAIVER_OWNER_PACKAGE_PHASE = Phase(
     "waiver-owner-package", "make waiver-owner-d149-d211", WAIVER_OWNER_PACKAGE, retakes=("waiver-owner-package",), requires=("post-delete-rehearsal",),
     what="offline; regenerates the owner package after the post-delete rehearsal it reads. It decides nothing",
 )  # fmt: skip
+AUDIT_PRE_PUSH_PHASE = Phase(
+    "close-verifier-adversarial-audit", "make close-verifier-adversarial-audit", ADVERSARIAL_AUDIT, retakes=("close-verifier-adversarial-audit",),
+    what="offline, seconds; prove the procedural audit is current before the first pushed head is asked to validate. It decides and ledgers nothing",
+)  # fmt: skip
 PUSH_SNAPSHOT_HEAD = Phase("push-1", "git push", push=True, requires=PRE_PUSH_VALIDATE_HELD, what="the head the snapshots are taken on; its hosted run is red (the snapshots are stale on it) and is ledgered below")
 SNAPSHOTS = Phase(
     "snapshots", "make space && make hf-plan && make availability", (*PLAN, *AVAILABILITY), retakes=("hf-plan", "availability"), requires=("space-stats",), pushed=True,
@@ -256,6 +269,10 @@ RUN_RECORD_PHASE = Phase(
     what="network, read-only; after the run of every pushed head has finished, so no run it lists can still end red. The retake carries forward every branch the committed record names and never fewer runs per branch than it had (D229): ALSO names only a branch the record does not, HEAD_SHA reads exact owed closed commits (D224), and a run committed evidence is filed under — a held run among them — refuses the write rather than drop",
 )  # fmt: skip
 LEDGER_PHASE = Phase("ci-red-ledger", "make ci-red-history", LEDGER, retakes=("ci-red-ledger",), what="offline; `make check-ci-red-history STRICT=1` passes after it")
+AUDIT_AFTER_LEDGER_PHASE = Phase(
+    "close-verifier-adversarial-audit-after-ledger", "make close-verifier-adversarial-audit", ADVERSARIAL_AUDIT, retakes=("close-verifier-adversarial-audit",), requires=("ci-red-ledger",),
+    what="offline, seconds; the dependency-aware fixed-point retake after the run record and ledger move. The write is repeated by the target until a second rewrite moves no byte",
+)  # fmt: skip
 RUNS_SETTLED = Phase(
     "close-runs-settled", "make close-runs-preclose", requires=("ci-red-ledger",),
     what="offline, writes nothing; refuses while a closed head's run is in no committed record, a listed run of a head pushed since the last close is unfinished, or a red one is not in the ledger (`docs/CLOSE-RUNS.md`)",
@@ -274,13 +291,13 @@ CLOSE_STAMP = Phase("ci-record-close-stamp", "(the same command, its second comm
 PUSH_CLOSED = Phase("push-3", "git push", push=True, requires=ALL_RECORDS, what="the closed head")
 CLOSED = Phase(
     "closed",
-    "make check-ci-record-close && make check-privacy-receipt CLOSE=1 && make check-ci-red-history STRICT=1 && make check-paper-stamp && make waiver-chain-status && make check-owner-decision-dossier && make check-paper-read-accounts CLOSE=1 && make close-runs-witness",
+    "make check-ci-record-close && make check-privacy-receipt CLOSE=1 && make check-ci-red-history STRICT=1 && make check-paper-stamp && make waiver-chain-status && make check-owner-decision-dossier && make check-paper-read-accounts CLOSE=1 && make check-close-verifier-adversarial-audit && make close-runs-witness",
     requires=ALL_RECORDS, what="offline, writes nothing; every check exits 0 on the closed head (the last prints its run as owed: no commit records its own run)",
 )  # fmt: skip
 
 ORDER: tuple[Phase, ...] = (
-    CONTENT, PAPER_ACCOUNTS_PHASE, SPACE_STATS, REMOVAL_PATCH, POST_DELETE, RUNBOOK, WAIVER_OWNER_PACKAGE_PHASE, PUSH_SNAPSHOT_HEAD, SNAPSHOTS, CONTINUITY_PHASE,
-    OWNER_DOSSIER_PHASE, RUN_RECORD_PHASE, LEDGER_PHASE, RUNS_SETTLED, ABSENCE_PHASE, STAMP_PHASE, PUSH_CANDIDATE, CLOSE_RECORD, CLOSE_STAMP, PUSH_CLOSED, CLOSED,
+    CONTENT, PAPER_ACCOUNTS_PHASE, SPACE_STATS, REMOVAL_PATCH, POST_DELETE, RUNBOOK, WAIVER_OWNER_PACKAGE_PHASE, AUDIT_PRE_PUSH_PHASE, PUSH_SNAPSHOT_HEAD, SNAPSHOTS, CONTINUITY_PHASE,
+    OWNER_DOSSIER_PHASE, RUN_RECORD_PHASE, LEDGER_PHASE, AUDIT_AFTER_LEDGER_PHASE, RUNS_SETTLED, ABSENCE_PHASE, STAMP_PHASE, PUSH_CANDIDATE, CLOSE_RECORD, CLOSE_STAMP, PUSH_CLOSED, CLOSED,
 )  # fmt: skip
 
 
@@ -477,6 +494,16 @@ CONTROLS: tuple[Control, ...] = (
         tuple(p for p in ORDER if p.key != "waiver-owner-package"),
         ("`push-1` needs `waiver-owner-package`, which no earlier phase has taken", "`privacy-absence` needs `waiver-owner-package`, which no earlier phase has taken", "`waiver-owner-package` is never taken"),
     ),  # fmt: skip
+    Control(
+        "adversarial-audit-never-current-before-the-first-push", "the cheap procedural audit is left unowned before validation is asked of push-1",
+        tuple(p for p in ORDER if p.key != "close-verifier-adversarial-audit"),
+        ("`push-1` needs `close-verifier-adversarial-audit`, which no earlier phase has taken",),
+    ),  # fmt: skip
+    Control(
+        "adversarial-audit-never-retaken-after-the-ledger", "the run record and red ledger move, and the adversarial audit they invalidate is not retaken: the eighteenth verifier's B2, repeated",
+        tuple(p for p in ORDER if p.key != "close-verifier-adversarial-audit-after-ledger"),
+        ("`privacy-absence` needs `close-verifier-adversarial-audit`, which `ci-runs-record` made stale", "`close-verifier-adversarial-audit` does not stand at the end: `ci-runs-record` wrote docs/CI-RUNS.json after it"),
+    ),  # fmt: skip
 )
 
 
@@ -598,6 +625,7 @@ def standings(root: Path) -> dict[str, list[str]]:
         ("paper-read-accounts", ("scripts/paper_rc_reconcile.py", "--accounts", "--close")),
         ("waiver-owner-package", ("scripts/waiver_owner_decision_package.py", "--check")),
         ("owner-decision-dossier", ("scripts/owner_decision_dossier.py", "--check")),
+        ("close-verifier-adversarial-audit", ("scripts/close_verifier_adversarial_audit.py", "--check")),
         ("privacy-absence", ("scripts/privacy_receipt.py", "close-plan")),
         ("ci-run-record", ("scripts/ci_record_close.py", "--check")),
     ):

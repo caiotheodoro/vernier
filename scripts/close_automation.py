@@ -190,6 +190,7 @@ def recovery_order(*, wide_fix: bool = False) -> tuple[str, ...]:
         "fix",
         "ci-runs-record",
         "ci-red-ledger",
+        "close-verifier-adversarial-audit-after-ledger",
         "close-runs-settled",
         "privacy-absence",
         "paper-stamp",
@@ -251,6 +252,12 @@ def phase10_steps(
             (cc.LEDGER[0], cc.LEDGER[1]),
             "integration: ledger pushed red runs",
         ),
+        Step(
+            "close-verifier-adversarial-audit-after-ledger",
+            (("make", "close-verifier-adversarial-audit"),),
+            cc.ADVERSARIAL_AUDIT,
+            "integration: retake adversarial close audit after red ledger",
+        ),
         Step("close-runs-settled", (("make", "close-runs-preclose"),)),
         Step(
             "privacy-absence",
@@ -288,6 +295,7 @@ def candidate_steps(branch: str, *, remote: str, wait_minutes: float) -> tuple[S
                 ("make", "waiver-chain-status"),
                 ("make", "check-owner-decision-dossier"),
                 ("make", "check-paper-read-accounts", "CLOSE=1"),
+                ("make", "check-close-verifier-adversarial-audit"),
                 ("make", "close-runs-witness"),
             ),
         ),

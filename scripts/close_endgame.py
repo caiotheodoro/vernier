@@ -6,8 +6,9 @@ small endgame contract an operator can check before using them together after re
 
 - never restart the retired `/tmp/w15-close-phase10.sh` poller: it treated `completed` as enough;
 - compute the restart phase from the run classification and the repair diff, never from memory;
-- after a narrow repair, retake the run record, then the red ledger, then the offline run-order
-  gate, then the privacy absence record, then the paper stamp, and only then push a candidate;
+- after a narrow repair, retake the run record, then the red ledger, then the adversarial audit
+  those two inputs invalidate, then the offline run-order gate, the privacy absence record and
+  the paper stamp, and only then push a candidate;
 - after a repair that moves validate-held records, restart widely through the whole close order,
   including the post-snapshot owner-dossier retake;
 - `ci-record-close` has a green-only gate: the newest candidate run must be both `completed` and
@@ -52,6 +53,7 @@ CLOSED_CHECKS = "offline-closed-head-checks"
 NARROW_TAIL = (
     "ci-runs-record",
     "ci-red-ledger",
+    "close-verifier-adversarial-audit-after-ledger",
     "close-runs-settled",
     "privacy-absence",
     "paper-stamp",
@@ -236,7 +238,7 @@ def rehearse_red_candidate_endgame() -> dict[str, Any]:
         _git(work, "commit", "-q", "-m", "synthetic content before the close")
         _git(work, "push", "-q", "origin", f"HEAD:{branch}")
 
-        first_cycle = ("ci-runs-record", "ci-red-ledger", "close-runs-settled", "privacy-absence", "paper-stamp", "push-2")
+        first_cycle = ("ci-runs-record", "ci-red-ledger", "close-verifier-adversarial-audit-after-ledger", "close-runs-settled", "privacy-absence", "paper-stamp", "push-2")
         for key in first_cycle:
             _synthetic_phase(work, branch, _phase_by_key(key), f"first candidate cycle: {key} (synthetic)")
         red_head = _git(work, "rev-parse", "HEAD")

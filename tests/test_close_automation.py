@@ -126,10 +126,11 @@ def _phases_after_first_red_candidate(events: tuple[cr.Event, ...]) -> tuple[str
 
 def test_narrow_red_candidate_recovery_is_exactly_the_order_the_close_runs_model_accepts() -> None:
     assert ca.recovery_order() == _phases_after_first_red_candidate(cr.executed(1))
-    assert ca.recovery_order()[:7] == (
+    assert ca.recovery_order()[:8] == (
         "fix",
         "ci-runs-record",
         "ci-red-ledger",
+        "close-verifier-adversarial-audit-after-ledger",
         "close-runs-settled",
         "privacy-absence",
         "paper-stamp",
@@ -149,6 +150,7 @@ def test_operational_steps_are_in_the_close_order_and_close_writes_are_declared_
         "owner-decision-dossier",
         "ci-runs-record",
         "ci-red-ledger",
+        "close-verifier-adversarial-audit-after-ledger",
         "close-runs-settled",
         "privacy-absence",
         "paper-stamp",

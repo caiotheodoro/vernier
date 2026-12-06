@@ -788,7 +788,7 @@ check-w17-red-run-ledgering-rehearsal:  ## Offline, seconds: the five-run red-le
 	python3 scripts/w17_red_run_ledgering_rehearsal.py --check
 
 .PHONY: close-verifier-adversarial-audit check-close-verifier-adversarial-audit
-close-verifier-adversarial-audit:  ## Offline, seconds: rewrite the nested adversarial audit packet for the wave-16 verifier's close findings. Procedural evidence only; decides and ledgers nothing.
+close-verifier-adversarial-audit:  ## Offline, seconds: regenerate the nested adversarial audit packet twice and refuse unless the second write moves no byte. Procedural evidence only; decides and ledgers nothing.
 	python3 scripts/close_verifier_adversarial_audit.py --write
 
 check-close-verifier-adversarial-audit:  ## Offline, seconds: the adversarial close-evidence audit packet is current. Also held by tests/test_close_verifier_adversarial_audit.py inside make test.

@@ -328,6 +328,7 @@ def executed(red_candidates: int = 0, *, wide_fix: bool = False) -> tuple[Event,
                 for key in (
                     "ci-runs-record",
                     "ci-red-ledger",
+                    "close-verifier-adversarial-audit-after-ledger",
                     "close-runs-settled",
                     "privacy-absence",
                     "paper-stamp",
