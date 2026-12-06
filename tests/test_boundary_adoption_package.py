@@ -1,5 +1,5 @@
 """The owner's package on D186's candidates (the entry of docs/DECISIONS.md that `package.DECISION` names): the record is of this tree, its counts add up, the gates it
-builds are the committed candidates appended and nothing else, and nothing is adopted."""
+builds are the committed candidates appended and nothing else, nothing is adopted, and generated provenance keeps the immutable decision wording beside the current record."""
 
 from __future__ import annotations
 
@@ -260,10 +260,90 @@ def test_the_decision_is_named_by_its_heading_and_one_heading_carries_the_phrase
     assert not any(ch.isdigit() for ch in package.DECISION.replace("D186", ""))  # no number an integration could move
 
 
-def test_the_decision_entry_carries_the_records_counts_and_no_others_of_its_own(report: dict[str, Any]) -> None:
-    text = (_ROOT / "docs" / "DECISIONS.md").read_text()
-    start = text.index(next(line for line in text.splitlines() if line.startswith("## D") and package.DECISION in line))
-    following = text.find("\n## D", start + 1)
-    entry = text[start:following if following != -1 else len(text)]
-    assert package.decision_figures(report) in entry, "run `python3 scripts/boundary_adoption_package.py figures` and paste its line"
+# The decision entry is history. These digests pin the bytes the thirteenth integration left in it; a repair that
+# edits the entry to match a later generated record fails here instead of silently rewriting history.
+D205_ENTRY_SHA256 = "caa06411a7a67e983ac0b90ea96ccb8ba45d91274a2a9882d92151a2fac1fc34"
+D205_FIGURES_SHA256 = "9d0fcd7e51c5d05eb58e605cb1d5f0332efd21ffcf522d0dac067c83aed50987"
+
+
+def test_the_decision_entry_is_immutable_history_not_a_live_copy_of_the_record(report: dict[str, Any]) -> None:
+    entry = package.adoption_decision_entry(_ROOT)
+    historical = package.figures_in_entry(entry)
+    assert hashlib.sha256(entry.encode()).hexdigest() == D205_ENTRY_SHA256
+    assert hashlib.sha256(historical.encode()).hexdigest() == D205_FIGURES_SHA256
+    assert package.decision_figures(report) != historical, "the provenance record, not a rewrite of the entry, carries a changed current state"
     assert "**Adopted: nothing.**" in entry and package.REPORT_JSON in entry
+
+
+def test_the_provenance_record_is_the_committed_entry_beside_the_current_record(report: dict[str, Any]) -> None:
+    provenance = package.build_provenance(_ROOT, report)
+    assert (_ROOT / package.PROVENANCE_JSON).read_text() == package.render_provenance_json(provenance), "run `make registered-boundary-adoption-provenance`"
+    assert (_ROOT / package.PROVENANCE_MD).read_text() == package.render_provenance_md(provenance), "run `make registered-boundary-adoption-provenance`"
+    assert provenance["schema"] == package.PROVENANCE_SCHEMA
+    assert provenance["generator_sha256"] == _sha(package.SELF)
+    assert provenance["decision_entry"]["sha256"] == D205_ENTRY_SHA256
+    assert provenance["decision_entry"]["figures"]["sha256"] == D205_FIGURES_SHA256
+    assert provenance["current_figures"]["text"] == package.decision_figures(report)
+    assert provenance["current_figures"]["mutants_run"] == report["migration"]["n_mutants_run"]
+    assert provenance["adoption_surface"]["json_sha256"] == _sha(package.REPORT_JSON)
+    assert provenance["adoption_surface"]["markdown_sha256"] == _sha(package.REPORT_MD)
+    inputs = provenance["adoption_surface"]["input_digests"]
+    assert set(inputs) == {"gate", "fuzzer", "fuzz_report", "candidates", "survivors_report", "attack_lists"}
+    assert {name: row["relation"] for name, row in inputs.items()} == {name: "matches" for name in inputs}, "retake the adoption record, not only its provenance"
+    assert provenance["relation"] == "differs", "a change in this relation is new history and needs its own dated entry"
+    assert provenance["mutant_count_delta"] == report["migration"]["n_mutants_run"] - provenance["decision_entry"]["figures"]["mutants_run"]
+
+
+def test_the_provenance_record_holds_no_boolean(report: dict[str, Any]) -> None:
+    def walk(obj: Any) -> list[bool]:
+        if isinstance(obj, bool):
+            return [obj]
+        if isinstance(obj, dict):
+            return [b for v in obj.values() for b in walk(v)]
+        return [b for v in obj for b in walk(v)] if isinstance(obj, list) else []
+    assert walk(package.build_provenance(_ROOT, report)) == []
+
+
+def test_a_full_retake_cannot_carry_the_old_surface_digest_forward(report: dict[str, Any]) -> None:
+    fresh = {package.REPORT_JSON: package.render_json(report) + "\n", package.REPORT_MD: package.render_md(report) + "\n"}
+    provenance = package.build_provenance(_ROOT, report, fresh)
+    assert provenance["adoption_surface"]["json_sha256"] == hashlib.sha256(fresh[package.REPORT_JSON].encode()).hexdigest()
+    assert provenance["adoption_surface"]["markdown_sha256"] == hashlib.sha256(fresh[package.REPORT_MD].encode()).hexdigest()
+    assert provenance["adoption_surface"]["json_sha256"] != _sha(package.REPORT_JSON)
+
+
+def test_the_provenance_control_surfaces_input_and_wording_drift_in_scratch(tmp_path: Path, report: dict[str, Any]) -> None:
+    """A scratch negative control: rewriting history or moving an adoption input changes the generated provenance."""
+    inputs = (
+        package.SELF, package.GATE, "scripts/fuzz_registered_boundaries.py", fuzz.REPORT_JSON,
+        proto.SELF, proto.REPORT_JSON, package.ATTACKS, package.REPORT_JSON, package.REPORT_MD, "docs/DECISIONS.md",
+    )
+    for rel in inputs:
+        (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / rel).write_bytes((_ROOT / rel).read_bytes())
+    base = package.build_provenance(tmp_path, report)
+    assert {row["relation"] for row in base["adoption_surface"]["input_digests"].values()} == {"matches"}
+
+    (tmp_path / package.GATE).write_text((tmp_path / package.GATE).read_text() + "\n")
+    moved_input = package.build_provenance(tmp_path, report)
+    assert moved_input["adoption_surface"]["input_digests"]["gate"]["relation"] == "differs"
+    assert moved_input["adoption_surface"]["input_digests"]["fuzzer"]["relation"] == "matches"
+
+    decisions = tmp_path / "docs" / "DECISIONS.md"
+    historical = base["decision_entry"]["figures"]["text"]
+    rewritten = decisions.read_text().replace(historical, base["current_figures"]["text"], 1)
+    assert rewritten != decisions.read_text()
+    decisions.write_text(rewritten)
+    rewritten_history = package.build_provenance(tmp_path, report)
+    assert rewritten_history["relation"] == "matches"
+    assert rewritten_history["decision_entry"]["sha256"] != D205_ENTRY_SHA256
+
+
+def test_the_provenance_decision_entry_discloses_the_control_without_transcribing_the_counts() -> None:
+    text = (_ROOT / "docs" / "DECISIONS.md").read_text()
+    entry = package.decision_entry(text, package.PROVENANCE_DECISION)
+    assert package.PROVENANCE_JSON in entry and package.PROVENANCE_MD in entry
+    assert "not edited" in entry and "immutable" in entry
+    assert "`differs`" in entry  # a dated disclosure of the state this entry was written under, not a live figure
+    assert "One run decided" not in entry
+    assert "1773" not in entry and "1822" not in entry  # the generated provenance record carries the counts

@@ -31,9 +31,13 @@ What is run.
 
     python3 scripts/boundary_adoption_package.py --write | (nothing: compare)
     python3 scripts/boundary_adoption_package.py patch --option A|B|A+B|C1|C2   # the diff to the gate, to stdout
+    python3 scripts/boundary_adoption_package.py provenance [--write]            # the cheap provenance cascade only
 
-Writes `docs/boundary/BOUNDARY-ADOPTION-DECISION.{json,md}`. The record holds no boolean: it is
-a dated record under `docs/`, and it states no verdict.
+Writes `docs/boundary/BOUNDARY-ADOPTION-DECISION.{json,md}` and, as generated provenance,
+`docs/boundary/BOUNDARY-ADOPTION-PROVENANCE.{json,md}`. The adoption record holds no boolean: it is
+a dated record under `docs/`, and it states no verdict. The provenance record puts the immutable
+figures paragraph of the decision entry beside the current generated paragraph; it does not edit
+the old entry to make them agree.
 """
 
 from __future__ import annotations
@@ -67,10 +71,16 @@ GATE = "scripts/check_registered_boundaries.py"
 ATTACKS = "scripts/registered_boundary_adoption_attacks.py"
 REPORT_JSON = "docs/boundary/BOUNDARY-ADOPTION-DECISION.json"
 REPORT_MD = "docs/boundary/BOUNDARY-ADOPTION-DECISION.md"
+PROVENANCE_JSON = "docs/boundary/BOUNDARY-ADOPTION-PROVENANCE.json"
+PROVENANCE_MD = "docs/boundary/BOUNDARY-ADOPTION-PROVENANCE.md"
 SCHEMA = "vernier.boundary_adoption_decision/1"
+PROVENANCE_SCHEMA = "vernier.boundary_adoption_provenance/1"
+DECISIONS = "docs/DECISIONS.md"
 # The entry of docs/DECISIONS.md this package is entered under, named by a phrase of its heading and not by its number:
 # an integration that renumbers the entry does not make the record stale. A test holds the phrase to one heading.
 DECISION = "the owner's package on D186's candidate refusals"
+# The entry that discloses the generated-provenance control, also named by a phrase so an integration can renumber it.
+PROVENANCE_DECISION = "generated provenance for the boundary adoption decision"
 RULE = "rule 25"
 # The commit that added ATTACKS and nothing else, before this file existed.
 ATTACKS_COMMIT = "56468331bf75a1695ee193bb3357836d5f964bd7"
@@ -776,18 +786,207 @@ def decision_figures(report: dict[str, Any]) -> str:
     )
 
 
+# --- generated provenance: the immutable decision wording beside the current record ------------
+
+_FIGURES = re.compile(r"One run decided (\d+) mutants;[^\n]*")
+
+
+def decision_entry(text: str, heading_phrase: str) -> str:
+    """One entry of docs/DECISIONS.md, heading included, up to the next heading; exactly one heading may carry the phrase."""
+    starts = [m.start() for m in re.finditer(rf"^## D\d+ — [^\n]*{re.escape(heading_phrase)}[^\n]*$", text, re.MULTILINE)]
+    if len(starts) != 1:
+        raise RuntimeError(f"{DECISIONS} has {len(starts)} headings naming {heading_phrase!r}; expected one")
+    start = starts[0]
+    following = text.find("\n## D", start + 1)
+    return text[start:following if following != -1 else len(text)]
+
+
+def adoption_decision_entry(root: Path) -> str:
+    """The package's historical decision entry as committed. It is input to the provenance record, never edited by it."""
+    return decision_entry((root / DECISIONS).read_text(), DECISION)
+
+
+def figures_in_entry(entry: str) -> str:
+    """The generated figures paragraph inside an entry. One entry carries exactly one, so a pasted current copy is a defect."""
+    whole = re.findall(r"One run decided \d+ mutants;[^\n]*", entry)
+    if len(whole) != 1:
+        raise RuntimeError(f"the adoption decision entry carries {len(whole)} generated figures paragraphs; expected one")
+    return whole[0]
+
+
+def _mutants_in_figures(figures: str) -> int:
+    match = _FIGURES.fullmatch(figures)
+    if match is None:
+        raise RuntimeError("a figures paragraph does not begin with the generated mutant count")
+    return int(match.group(1))
+
+
+def _input_digest_row(root: Path, path: str, committed_sha256: str) -> dict[str, str]:
+    """One input digest of the committed adoption report beside the digest of that input in this tree."""
+    worktree = _sha(root, path)
+    return {
+        "path": path,
+        "committed_report_sha256": committed_sha256,
+        "worktree_sha256": worktree,
+        "relation": "matches" if worktree == committed_sha256 else "differs",
+    }
+
+
+def build_provenance(root: Path, report: dict[str, Any], adoption_texts: dict[str, str] | None = None) -> dict[str, Any]:
+    """The immutable paragraph of the decision entry beside the figures of an adoption record.
+
+    With no `adoption_texts` the surface digest is of the committed files; the full package passes the fresh renderings
+    it is about to write, so a retake cannot carry the previous surface's digest forward. This record is deliberately
+    generated from the committed decision log and adoption record. It does not decide whether the two agree; it writes
+    down whether they do, so a drift is disclosed rather than repaired by rewriting an old entry. It carries no boolean.
+    """
+    entry = adoption_decision_entry(root)
+    historical = figures_in_entry(entry)
+    current = decision_figures(report)
+    historical_mutants = _mutants_in_figures(historical)
+    current_mutants = _mutants_in_figures(current)
+    recorded_mutants = report["migration"]["n_mutants_run"]
+    if recorded_mutants != current_mutants:
+        raise RuntimeError(
+            f"the committed record says {recorded_mutants} mutants in migration.n_mutants_run "
+            f"but its generated figures say {current_mutants}"
+        )
+    json_sha256 = _digest(adoption_texts[REPORT_JSON]) if adoption_texts is not None else _sha(root, REPORT_JSON)
+    markdown_sha256 = _digest(adoption_texts[REPORT_MD]) if adoption_texts is not None else _sha(root, REPORT_MD)
+    return {
+        "schema": PROVENANCE_SCHEMA,
+        "what": "The immutable generated-count paragraph of the adoption decision entry beside the current generated adoption record. "
+                "A decision entry is history and is not edited; the record is the current generated state.",
+        "generated_by": SELF,
+        "rewrite_command": f"{SELF} provenance --write",
+        "generator_sha256": _sha(root, SELF),
+        "decision_log": DECISIONS,
+        "decision_entry": {
+            "heading": entry.splitlines()[0],
+            "named_by": DECISION,
+            "sha256": _digest(entry),
+            "figures": {"text": historical, "sha256": _digest(historical), "mutants_run": historical_mutants},
+        },
+        "adoption_surface": {
+            "json": REPORT_JSON,
+            "json_sha256": json_sha256,
+            "markdown": REPORT_MD,
+            "markdown_sha256": markdown_sha256,
+            "input_digests": {
+                "gate": _input_digest_row(root, GATE, report["gate_sha256"]),
+                "fuzzer": _input_digest_row(root, "scripts/fuzz_registered_boundaries.py", report["fuzzer_sha256"]),
+                "fuzz_report": _input_digest_row(root, fuzz.REPORT_JSON, report["fuzz_report_sha256"]),
+                "candidates": _input_digest_row(root, proto.SELF, report["prototypes_sha256"]),
+                "survivors_report": _input_digest_row(root, proto.REPORT_JSON, report["survivors_report_sha256"]),
+                "attack_lists": _input_digest_row(root, ATTACKS, report["attacks"]["lists_sha256"]),
+            },
+        },
+        "current_figures": {"text": current, "sha256": _digest(current), "mutants_run": current_mutants},
+        "relation": "matches" if historical == current else "differs",
+        "mutant_count_delta": current_mutants - historical_mutants,
+        "rule": "The old entry is never edited to match the current record. If this record is stale it is regenerated; "
+                "if the relation changes, a new dated entry says so.",
+        "adopted": report["adopted"],
+    }
+
+
+def render_provenance_json(provenance: dict[str, Any]) -> str:
+    return json.dumps(provenance, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
+
+
+def render_provenance_md(provenance: dict[str, Any]) -> str:
+    historical = provenance["decision_entry"]["figures"]
+    current = provenance["current_figures"]
+    surface = provenance["adoption_surface"]
+    inputs = surface["input_digests"]
+    differing_inputs = sorted(name for name, row in inputs.items() if row["relation"] != "matches")
+    input_sentence = (
+        "Every input digest named in the adoption record matches this tree."
+        if not differing_inputs else
+        "The adoption record is stale against these inputs in this tree: " + ", ".join(f"`{name}`" for name in differing_inputs) + "."
+    )
+    lines = [
+        "# Registered boundary adoption: decision wording provenance",
+        "",
+        f"Generated by `{provenance['generated_by']}`; rewrite with `{provenance['rewrite_command']}`. Do not edit.",
+        "",
+        f"**Relation: {provenance['relation']}.** The historical decision paragraph and the current generated paragraph "
+        + ("are the same bytes." if provenance["relation"] == "matches" else "are not the same bytes."),
+        "",
+        "A decision entry is history and is not edited to match a retaken generated record. The historical paragraph below is",
+        "therefore evidence of what the package's decision entry said of its tree. The current generated state is the committed",
+        f"adoption record (`{REPORT_JSON}` and `{REPORT_MD}`), and `python3 {SELF} figures` prints its paragraph. A difference is",
+        "disclosed here; it is not repaired by rewriting the old entry.",
+        "",
+        "| Surface | Mutants run | SHA-256 |",
+        "|---|---:|---|",
+        f"| Decision-entry figures | {historical['mutants_run']} | `{historical['sha256']}` |",
+        f"| Current generated figures | {current['mutants_run']} | `{current['sha256']}` |",
+        "",
+        f"The mutant-count delta, current less historical, is {provenance['mutant_count_delta']}.",
+        f"The decision entry (`{provenance['decision_entry']['heading']}`) has SHA-256 `{provenance['decision_entry']['sha256']}`;",
+        f"the adoption surface has JSON SHA-256 `{surface['json_sha256']}` and Markdown SHA-256 `{surface['markdown_sha256']}`.",
+        input_sentence,
+        "",
+        "| Adoption input | Path | Digest relation |",
+        "|---|---|---|",
+        *[f"| `{name}` | {row['path']} | {row['relation']} |" for name, row in sorted(inputs.items())],
+        "",
+        "## Historical decision-entry figures (immutable)",
+        "",
+        historical["text"],
+        "",
+        "## Current generated figures",
+        "",
+        current["text"],
+        "",
+        "## Drift control",
+        "",
+        provenance["rule"],
+        f"`make registered-boundary-adoption-provenance` rewrites this record from the committed inputs; `make check-registered-boundary-adoption-provenance` compares it byte for byte.",
+        f"The full adoption retake (`make registered-boundary-adoption`) also writes it, so the adoption surface and this provenance record cascade together.",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def provenance_texts(root: Path, report: dict[str, Any], adoption_texts: dict[str, str] | None = None) -> dict[str, str]:
+    provenance = build_provenance(root, report, adoption_texts)
+    return {
+        PROVENANCE_JSON: render_provenance_json(provenance),
+        PROVENANCE_MD: render_provenance_md(provenance),
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
-    parser.add_argument("command", nargs="?", choices=("patch", "figures"), help="patch: print the diff an option makes to the gate; "
-                        "figures: print, from the committed record, the paragraph of counts the decision entry carries")
+    parser.add_argument("command", nargs="?", choices=("patch", "figures", "provenance"),
+                        help="patch: print the diff an option makes to the gate; "
+                        "figures: print, from the committed record, the current generated paragraph of counts; "
+                        "provenance: write or compare the immutable-entry/current-record provenance record")
     parser.add_argument("--option", choices=tuple(OPTIONS), default="A")
-    parser.add_argument("--write", action="store_true", help=f"rewrite {REPORT_JSON} and {REPORT_MD}")
+    parser.add_argument("--write", action="store_true", help=f"rewrite {REPORT_JSON}, {REPORT_MD} and their provenance record")
     parser.add_argument("--seed", type=int, default=fuzz.DEFAULT_SEED)
     args = parser.parse_args(argv)
     root = _REPO_ROOT
     if args.command == "figures":
         print(decision_figures(json.loads((root / REPORT_JSON).read_text())))
         return 0
+    if args.command == "provenance":
+        report = json.loads((root / REPORT_JSON).read_text())
+        try:
+            texts = provenance_texts(root, report)
+        except RuntimeError as exc:
+            print(f"boundary-adoption-provenance: could not run: {exc}", file=sys.stderr)
+            return 2
+        if args.write:
+            for rel, text in texts.items():
+                (root / rel).write_text(text)
+            print(f"wrote {PROVENANCE_JSON} and {PROVENANCE_MD}")
+            return 0
+        stale = [rel for rel, fresh in texts.items() if not (root / rel).is_file() or (root / rel).read_text() != fresh]
+        for rel in stale:
+            print(f"{rel} differs from a fresh rendering; `make registered-boundary-adoption-provenance` rewrites it", file=sys.stderr)
+        return 1 if stale else 0
     if args.command == "patch":
         sys.stdout.write(gate_patch(root, args.option, declarations(standing(root, gate.tracked_files(root)))))
         return 0
@@ -795,16 +994,17 @@ def main(argv: list[str] | None = None) -> int:
         scratch = root / ".git" / "boundary-adoption-scratch"
         scratch.mkdir(exist_ok=True)
         report = build(root, args.seed, scratch)
+        adoption_texts = {REPORT_JSON: render_json(report), REPORT_MD: render_md(report)}
+        texts = {**adoption_texts, **provenance_texts(root, report, adoption_texts)}
     except RuntimeError as exc:
         print(f"boundary-adoption-package: could not run: {exc}", file=sys.stderr)
         return 2
-    text, page = render_json(report), render_md(report)
     if args.write:
-        (root / REPORT_JSON).write_text(text)
-        (root / REPORT_MD).write_text(page)
-        print(f"wrote {REPORT_JSON} and {REPORT_MD}")
+        for rel, text in texts.items():
+            (root / rel).write_text(text)
+        print(f"wrote {REPORT_JSON}, {REPORT_MD} and their provenance record")
         return 0
-    stale = [rel for rel, fresh in ((REPORT_JSON, text), (REPORT_MD, page)) if not (root / rel).is_file() or (root / rel).read_text() != fresh]
+    stale = [rel for rel, fresh in texts.items() if not (root / rel).is_file() or (root / rel).read_text() != fresh]
     for rel in stale:
         print(f"{rel} differs from a fresh run; `make registered-boundary-adoption` rewrites it", file=sys.stderr)
     return 1 if stale else 0
