@@ -439,8 +439,9 @@ def test_the_second_lists_were_committed_alone_after_rule_23_and_are_unedited() 
 # Neither second list writes into that file; that entry says the same two things.
 # D242 changed it again: rule 24 now has per-record dated boolean keys for the synthetic red-run rehearsal
 # record. D243 changed only the same key table for the wave-16 red-run rehearsal. Neither second list writes
-# into either record; those entries say the same two things.
-_GATE_SINCE_THE_SECOND_LISTS = ("1703a59feb1b2e73248ad709ab185d284293514277695ac0750ef281ad08cb74", "D243")
+# into either record; those entries say the same two things. D283 accounts for the wave-20 admission of the
+# preserved post-delete negative evidence record under rule 19; neither second list writes into that record.
+_GATE_SINCE_THE_SECOND_LISTS = ("89541b1af8ac88c79bec25a67a9288792949f901e1cea50250b0e54d77d6ef4b", "D283")
 
 
 def test_the_gate_is_the_one_the_second_lists_were_written_against_or_an_entry_says_what_changed_it(report: dict[str, Any]) -> None:
@@ -487,6 +488,12 @@ _CONTROL_ADMISSIONS_AFTER_RULES_1_22: dict[str, dict[str, str]] = {
         "key": "close_judgement_refuses_every_red_head",
         "decision": "D243",
         "why": "the synthetic wave-16 red-runs rehearsal record was admitted as dated scratch evidence",
+    },
+    "control:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:added.all_ok": {
+        "record": "docs/POSTDELETE-NEGATIVE-EVIDENCE.json",
+        "key": "all_ok",
+        "decision": "D283",
+        "why": "the preserved negative post-delete rehearsal evidence was admitted as a dated record",
     },
 }
 _CONTROLS_THE_EARLIER_GATE_REFUSES = tuple(sorted(_CONTROL_ADMISSIONS_AFTER_RULES_1_22))

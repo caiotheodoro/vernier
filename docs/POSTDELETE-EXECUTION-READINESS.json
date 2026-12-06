@@ -14,7 +14,7 @@
     },
     {
       "path": "scripts/close_chain.py",
-      "sha256": "f82c4834eeeeb8124adbf90d9433f2e97fb9cb041d2bab7388e89782eb306587"
+      "sha256": "e63a13ef0828d081302eaf2c1d1b21d23cd616127a1437f5a855e10493022445"
     },
     {
       "path": "scripts/history_waiver_followup.py",
@@ -62,7 +62,7 @@
     },
     {
       "path": "scripts/snapshot_claims.py",
-      "sha256": "47c512475b724fb89d09b89d38ad9a8b6366e40c291d9116a3332349c151410c"
+      "sha256": "3ef5bcdb9017c5205909ef9faa9166daf08fd9c41e1b86d74366970c64694d8c"
     },
     {
       "path": "scripts/history_waiver_owner.py",

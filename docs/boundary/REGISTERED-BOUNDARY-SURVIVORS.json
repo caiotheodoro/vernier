@@ -52,7 +52,7 @@
   "decision": "D186",
   "families": {
     "control": {
-      "n": 69,
+      "n": 70,
       "refused_by": {
         "prose-argument-closed": 8,
         "prose-clause-closed": 10,
@@ -164,9 +164,9 @@
       "refused_by_the_gate": 5
     }
   },
-  "fuzz_report_sha256": "56227ca442e6a808cc052b963549ddd005c1e523cbd44107ca264eb4997b4e6f",
+  "fuzz_report_sha256": "714cee87cc15e5edbfa2499856dca1c3b9bef057d2763e0a8f48f20b41be59d4",
   "fuzzer_sha256": "e76677dbbe1793149142e84c3be2d9220c20a1f3ccb731dce171e9be59e76b32",
-  "gate_sha256": "1703a59feb1b2e73248ad709ab185d284293514277695ac0750ef281ad08cb74",
+  "gate_sha256": "89541b1af8ac88c79bec25a67a9288792949f901e1cea50250b0e54d77d6ef4b",
   "heldout_3": {
     "lists": "scripts/registered_boundary_heldout_3.py",
     "lists_commit": "6b6c5a32795ffbaabf79c64d95fea47102969764",
@@ -1176,6 +1176,12 @@
       "id": "control:docs/PAPER-READ-COVERAGE.json:defects.0.a_program_can_decide_it",
       "refused_by": [],
       "what": "docs/PAPER-READ-COVERAGE.json: boolean `defects.0.a_program_can_decide_it` turned over, a key listed for this record, at a place listed for it"
+    },
+    {
+      "family": "control",
+      "id": "control:docs/POSTDELETE-NEGATIVE-EVIDENCE.json:added.all_ok",
+      "refused_by": [],
+      "what": "docs/POSTDELETE-NEGATIVE-EVIDENCE.json: boolean `added.all_ok` = true, a key listed for this record"
     },
     {
       "family": "control",
