@@ -152,10 +152,10 @@
    "sha256": "115b268095b40c15fa2335fdc071740eeda68b416e4e6135d824d6023142a3ee"
   },
   {
-   "bytes": 24677,
+   "bytes": 24444,
    "file": "docs/observations/held-run-owner-packet/packet.json",
    "role": "the held-run owner packet",
-   "sha256": "21ced2730b71564f84a1318d1d4d5880c9043b3d9a5790601186718386832ca0"
+   "sha256": "1e2daa58b75692297890a1edef46e1f020862377abb29504854db35073f1bcc6"
   },
   {
    "bytes": 1618,
@@ -164,16 +164,16 @@
    "sha256": "6e8d8fa6d1f5399f4c37bdb976067aa7b2441f63a09709b62ac0d2dc9690e0d1"
   },
   {
-   "bytes": 14575,
+   "bytes": 14340,
    "file": "docs/observations/held-run-owner-packet/history-rehearsal.json",
    "role": "the in-history rehearsal of the held-run dispositions",
-   "sha256": "9fe291b97defd2006a20e0f91e70521a9af0d4f771a5973229e785f08956b585"
+   "sha256": "f4cf0d8103796d836e32f0d379147e413d1971ae31006e8a54aea70ac7788659"
   },
   {
-   "bytes": 14637,
+   "bytes": 14650,
    "file": "docs/CI-HELD-RUN-OWNER-PACKET.md",
    "role": "the rendering of the held-run owner packet",
-   "sha256": "376d0e2ae296617e587af59cd157b622ecfcd2d2959979f400737aa75d4523b6"
+   "sha256": "4aac1252f26eee37b6f8327e54d1027e0f50a3722c637cfec9bb5579890b3aeb"
   },
   {
    "bytes": 17377,
