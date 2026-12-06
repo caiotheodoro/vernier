@@ -214,3 +214,112 @@ def test_the_cli_refuses_a_ledger_shape_it_cannot_read(tmp_path: Path) -> None:
     target.write_text(json.dumps({"schema": "other"}), encoding="utf-8")
     result = subprocess.run([PYTHON, str(_REPO / "scripts" / "integration_report_wording.py"), "--root", str(root), "--summary"], capture_output=True, text=True)
     assert result.returncode == 2
+
+
+def _run_observation(**overrides: Any) -> dict[str, Any]:
+    record: dict[str, Any] = {
+        "schema": wording.RUN_OBSERVATION_SCHEMA,
+        "run_id": 99999999999,
+        "attempt": 1,
+        "head_sha": "a" * 40,
+        "status": "in_progress",
+        "conclusion": None,
+        "created_at": "2026-01-01T00:00:00Z",
+        "observed_at": "2026-01-01T00:05:00Z",
+        "source": "read-only GitHub API GET",
+    }
+    record.update(overrides)
+    return record
+
+
+def test_the_wave19_creation_timestamp_sentence_is_refused_as_a_missing_observation(ledger: dict[str, Any]) -> None:
+    problems = wording.wording_problems(wording.WAVE19_CREATION_TIME_CLAIM, ledger)
+    assert any("creation time is not the observation time" in problem for problem in problems)
+
+
+def test_a_generated_unfinished_run_block_is_precise_and_passes() -> None:
+    ledger = _ledger([])
+    record = _run_observation()
+    assert wording.hosted_run_record_problems(record) == []
+    block = "\n".join(wording.hosted_run_block(record))
+    assert "observation recorded at 2026-01-01T00:05:00Z" in block
+    assert "creation time was 2026-01-01T00:00:00Z" in block
+    assert "neither red nor green" in block
+    assert wording.wording_problems(block, ledger) == []
+
+
+def test_a_creation_time_copied_into_observed_at_is_refused_before_rendering() -> None:
+    record = _run_observation(observed_at="2026-01-01T00:00:00Z")
+    assert any("identical to created_at" in problem for problem in wording.hosted_run_record_problems(record))
+    try:
+        wording.hosted_run_block(record)
+    except ValueError as exc:
+        assert "identical to created_at" in str(exc)
+    else:
+        raise AssertionError("a creation timestamp copied into observed_at rendered a block")
+
+
+def test_a_completed_failure_run_block_is_exact_and_not_green() -> None:
+    record = _run_observation(status="completed", conclusion="failure", observed_at="2026-01-01T00:06:00Z")
+    block = "\n".join(wording.hosted_run_block(record))
+    assert "status `completed` with conclusion `failure`" in block
+    assert "any other conclusion is not green" in block
+    assert wording.wording_problems(block, _ledger([])) == []
+
+
+def test_the_run_record_shape_is_strict() -> None:
+    assert wording.hosted_run_record_problems(_run_observation(run_id="99999999999")) != []
+    assert wording.hosted_run_record_problems(_run_observation(attempt=0)) != []
+    assert wording.hosted_run_record_problems(_run_observation(head_sha="a" * 7)) != []
+    assert wording.hosted_run_record_problems(_run_observation(status="completed")) != []
+    assert wording.hosted_run_record_problems(_run_observation(conclusion="failure")) != []
+    assert wording.hosted_run_record_problems(_run_observation(observed_at="yesterday")) != []
+    without_created = _run_observation()
+    without_created.pop("created_at")
+    assert wording.hosted_run_record_problems(without_created) != []
+
+
+def test_neither_red_nor_green_is_a_disclaimer_not_a_job_to_run_promotion() -> None:
+    text = "An unfinished run is neither red nor green, and no job or step state is promoted to a run conclusion."
+    assert wording.wording_problems(text, _ledger([])) == []
+
+
+def test_the_cli_renders_a_run_block_and_refuses_a_bad_record(tmp_path: Path) -> None:
+    good = tmp_path / "run.json"
+    good.write_text(json.dumps(_run_observation()), encoding="utf-8")
+    result = subprocess.run(
+        [PYTHON, str(_REPO / "scripts" / "integration_report_wording.py"), "--run-block", str(good)],
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0
+    assert "observation recorded at" in result.stdout
+    bad = tmp_path / "bad.json"
+    bad.write_text(json.dumps(_run_observation(observed_at="2026-01-01T00:00:00Z")), encoding="utf-8")
+    result = subprocess.run(
+        [PYTHON, str(_REPO / "scripts" / "integration_report_wording.py"), "--run-block", str(bad)],
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 2
+    assert "REFUSING" in result.stderr
+
+
+def test_soft_wrapping_cannot_hide_a_creation_time_status_claim() -> None:
+    text = (
+        "Push of head `7f300c3` triggered hosted run **47658619664** (created 2026-12-06T14:04:06Z), status\n"
+        "`in_progress` at report time.\n"
+    )
+    problems = wording.wording_problems(text, _ledger([]))
+    assert any("creation time is not the observation time" in problem for problem in problems)
+
+
+def test_metalinguistic_discussion_of_a_ledgered_unfinished_example_is_not_a_fresh_status_claim() -> None:
+    text = (
+        "The self-test's old positive example named run 47645210443 as `in_progress`, which became a ledger "
+        "contradiction when the run was ledgered as finished failure; the example was replaced."
+    )
+    ledger = _ledger([_red_row(47645210443, 1, "failure")])
+    assert wording.wording_problems(text, ledger) == []
+    direct = "Hosted run 47645210443 was `in_progress` at the final check."
+    assert any("contradicts it" in problem for problem in wording.wording_problems(direct, ledger))

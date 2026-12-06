@@ -13,6 +13,7 @@ repository; the control is therefore a linter and a generator of replacement wor
 rewrite tool and not a gate on anybody's prose:
 
     python3 scripts/integration_report_wording.py --summary             # canonical generated wording
+    python3 scripts/integration_report_wording.py --run-block FILE      # exact block from an observation record
     python3 scripts/integration_report_wording.py --lint-report FILE    # refuse contradicted/imprecise claims
     python3 scripts/integration_report_wording.py --self-test           # labelled negatives must fail
 
@@ -21,7 +22,7 @@ observation in `docs/CI-RED-HISTORY.json` and the executable green gate in
 `scripts/close_endgame.py`. It never treats the ledger as a live GitHub observation. Its first
 sentence is explicitly time-bounded, and it says what the observation cannot cover.
 
-`--lint-report` refuses four semantic classes:
+`--lint-report` reads soft-wrapped Markdown as logical lines and refuses five semantic classes:
 
 - vague positive branch verdicts such as "sound integration", "soundly preserved",
   "validation-green" or "close-ready" when they stand in for exact gate/run states;
@@ -30,7 +31,10 @@ sentence is explicitly time-bounded, and it says what the observation cannot cov
   observation time or event, the defect that makes a status sentence go stale silently;
 - a claim contradicted by the committed red ledger, such as calling a ledgered attempt 1 red
   run successful or still unfinished. A newer outside observation may add evidence, but it may
-  not contradict the immutable committed row without explaining that it is a later attempt.
+  not contradict the immutable committed row without explaining that it is a later attempt;
+- a run creation timestamp used as if it were the time an unfinished status was observed.
+  `--run-block` therefore requires a machine-readable observation record with an explicit
+  `observed_at`; it refuses a record whose observation time is merely copied from `created_at`.
 
 The control is deliberately conservative and small. A report can pass by saying nothing about
 hosted runs at all; passing therefore means no detected contradiction or false precision, not
@@ -60,6 +64,13 @@ WAVE18_RED_IN_EFFECT_CLAIM = (
     "The true push-1 run `47645210443` was still in progress when the availability blocker was last evaluated. "
     "It is already red in effect because its `space` job failed in the expected stale-snapshot step, "
     "but it must not be ledgered as finished until the hosted run actually finishes."
+)
+# The wave-19 report's status sentence gave the hosted run's creation timestamp while calling
+# the status true "at report time". The verifier correctly read that as a missing observation
+# time. It is carried here as a labelled negative; the outside report itself is not rewritten.
+WAVE19_CREATION_TIME_CLAIM = (
+    "Push of head `7f300c3` triggered hosted run **47658619664** (created 2026-12-06T14:04:06Z), "
+    "status `in_progress` at report time."
 )
 
 _UNFINISHED = r"(?:in[_ -]?progress|queued|requested|waiting|pending)"
@@ -124,6 +135,99 @@ def red_attempts(ledger: dict[str, Any]) -> dict[tuple[int, int], dict[str, Any]
     return {(int(run["run_id"]), int(run["attempt"])): run for run in ledger["red_runs"]}
 
 
+RUN_OBSERVATION_SCHEMA = "vernier.hosted_run_observation.v1"
+_UNFINISHED_STATUSES = {"in_progress", "queued", "requested", "waiting", "pending"}
+_TIMESTAMP = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
+
+
+def hosted_run_record_problems(record: dict[str, Any]) -> list[str]:
+    """Shape problems in the machine-readable evidence behind a generated run paragraph."""
+    problems: list[str] = []
+    if record.get("schema") != RUN_OBSERVATION_SCHEMA:
+        problems.append(f"schema is {record.get('schema')!r}, not {RUN_OBSERVATION_SCHEMA!r}")
+    for key in ("run_id", "attempt"):
+        if isinstance(record.get(key), bool) or not isinstance(record.get(key), int) or int(record.get(key, 0)) <= 0:
+            problems.append(f"{key} is missing or is not a positive integer")
+    required_strings = ("head_sha", "status", "created_at", "observed_at")
+    for key in required_strings:
+        if not isinstance(record.get(key), str) or not str(record.get(key)):
+            problems.append(f"{key} is missing or is not a non-empty string")
+    head_sha = record.get("head_sha")
+    if isinstance(head_sha, str) and not re.fullmatch(r"[0-9a-f]{40}", head_sha):
+        problems.append("head_sha is not a full lowercase commit hash")
+    conclusion = record.get("conclusion")
+    if conclusion is not None and not isinstance(conclusion, str):
+        problems.append("conclusion is neither null nor a string")
+    for key in ("created_at", "updated_at", "source"):
+        if key in record and record[key] is not None and not isinstance(record[key], str):
+            problems.append(f"{key} is neither null nor a string")
+    for key in ("observed_at", "created_at", "updated_at"):
+        value = record.get(key)
+        if isinstance(value, str) and not _TIMESTAMP.match(value):
+            problems.append(f"{key} is not an exact UTC ISO-8601 second timestamp")
+    status = record.get("status")
+    if isinstance(status, str) and status not in _UNFINISHED_STATUSES and status != "completed":
+        problems.append(f"status {status!r} is not a hosted-run status this control can render exactly")
+    if isinstance(conclusion, str) and conclusion not in {
+        "success",
+        "failure",
+        "cancelled",
+        "skipped",
+        "timed_out",
+        "action_required",
+        "neutral",
+        "stale",
+        "startup_failure",
+    }:
+        problems.append(f"conclusion {conclusion!r} is not a hosted-run conclusion this control can render exactly")
+    if status in _UNFINISHED_STATUSES and conclusion is not None:
+        problems.append("an unfinished run record cannot carry a conclusion")
+    if status == "completed" and not isinstance(conclusion, str):
+        problems.append("a completed run record must carry its exact conclusion")
+    created_at = record.get("created_at")
+    observed_at = record.get("observed_at")
+    if (
+        status in _UNFINISHED_STATUSES
+        and isinstance(created_at, str)
+        and isinstance(observed_at, str)
+        and created_at == observed_at
+    ):
+        problems.append("observed_at is identical to created_at; a creation time is not evidence of when the unfinished status was read")
+    return problems
+
+
+def hosted_run_block(record: dict[str, Any]) -> list[str]:
+    """A precise report paragraph generated from an observation record, never from memory."""
+    problems = hosted_run_record_problems(record)
+    if problems:
+        raise ValueError("cannot render a hosted-run block: " + "; ".join(problems))
+    source = record.get("source")
+    evidence = f" ({source})" if isinstance(source, str) and source else ""
+    created = record.get("created_at")
+    created_sentence = (
+        f" Its creation time was {created}; the creation time is not the observation time."
+        if isinstance(created, str)
+        else ""
+    )
+    if record["status"] in _UNFINISHED_STATUSES:
+        return [
+            (
+                f"At the hosted-run API observation recorded at {record['observed_at']}{evidence}, run {record['run_id']} "
+                f"attempt {record['attempt']} on head `{record['head_sha']}` was status `{record['status']}` with no conclusion."
+                f"{created_sentence} An unfinished run is neither red nor green, and no job or step state is promoted "
+                "to a run conclusion."
+            )
+        ]
+    return [
+        (
+            f"At the hosted-run API observation recorded at {record['observed_at']}{evidence}, run {record['run_id']} "
+            f"attempt {record['attempt']} on head `{record['head_sha']}` was status `completed` with conclusion `{record['conclusion']}`."
+            f"{created_sentence} The executable green gate admits only status `completed` with conclusion `success`; "
+            "any other conclusion is not green, and even that exact pair is not by itself a close or owner decision."
+        )
+    ]
+
+
 def canonical_summary(ledger: dict[str, Any]) -> list[str]:
     """Replacement wording generated from evidence and executable close semantics."""
     observation = latest_observation(ledger)
@@ -159,9 +263,39 @@ def canonical_summary(ledger: dict[str, Any]) -> list[str]:
 
 
 def _segments(text: str) -> list[str]:
-    """Lines and sentences, the units in which a temporal qualification normally applies."""
+    """Markdown-aware sentences, the units in which temporal qualification normally applies.
+
+    Reports are soft-wrapped. Splitting first at every newline would put `status` and
+    `in_progress` in different fake sentences and let the creation-time defect escape; joining
+    every line indiscriminately would merge separate bullets. Headings, list items and table
+    rows therefore start logical lines, while continuation text is joined before sentence
+    splitting.
+    """
+    logical: list[str] = []
+    current = ""
+    structural = re.compile(r"^(?:[-*+]\s+|\d+\.\s+|#+\s+|\||>\s*)")
+
+    def flush() -> None:
+        nonlocal current
+        if current.strip():
+            logical.append(current.strip())
+        current = ""
+
+    for raw in text.splitlines():
+        stripped = raw.strip()
+        if not stripped:
+            flush()
+            continue
+        if structural.match(stripped):
+            flush()
+            current = stripped
+        elif current:
+            current += " " + stripped
+        else:
+            current = stripped
+    flush()
     segments: list[str] = []
-    for line in text.splitlines():
+    for line in logical:
         segments.extend(part.strip() for part in re.split(r"(?<=[.!?])\s+", line) if part.strip())
     return segments
 
@@ -220,6 +354,35 @@ def _positive_match(segment: str, pattern: str) -> re.Match[str] | None:
     return None
 
 
+def _metalinguistic_run_status(segment: str) -> bool:
+    """Whether an unfinished status is being discussed as wording/evidence, not asserted.
+
+    Integration and verifier reports legitimately quote the control's examples and explain that an
+    old `in_progress` sentence became a ledger contradiction. That mention is not a fresh claim
+    that the run is unfinished. Quotation alone is insufficient; the sentence must carry explicit
+    metalinguistic or contradiction vocabulary.
+    """
+    lower = segment.lower()
+    markers = (
+        "positive example",
+        "negative example",
+        "old example",
+        "self-test",
+        "labelled negative",
+        "labeled negative",
+        "wording",
+        "sentence",
+        "ledger contradiction",
+        "contradiction the control",
+        "contradicts it",
+        "control must refuse",
+        "is refused",
+        "are refused",
+    )
+    marked_status = any(mark in segment for mark in ("`", "“", "”", '"', "'"))
+    return marked_status and any(marker in lower for marker in markers)
+
+
 def _run_ids(segment: str) -> list[int]:
     return [int(match.group(1)) for match in _RUN_ID.finditer(segment)]
 
@@ -258,7 +421,8 @@ def wording_problems(text: str, ledger: dict[str, Any]) -> list[str]:
                 r"\brun\b[^.!?]{0,100}\b(?:is|was|already|therefore|thus|so)\b[^.!?]{0,40}\b(?:red|failure|failed|green|success)\b",
                 lower,
             )
-            if promotion and not _near_negation_or_criticism(segment, promotion.start()):
+            negated_outcome = bool(re.search(r"\b(?:is|was)\s+(?:neither|not|never)\b", promotion.group(0))) if promotion else False
+            if promotion and not negated_outcome and not _near_negation_or_criticism(segment, promotion.start()):
                 problems.append(
                     "job or step evidence is promoted to a run outcome; name the job/step state separately from the run's status and conclusion"
                 )
@@ -266,10 +430,19 @@ def wording_problems(text: str, ledger: dict[str, Any]) -> list[str]:
         specific_run_status = bool(_run_ids(segment)) or bool(
             re.search(r"\b(?:hosted|push-\d+|integration|candidate)\s+run\b|\bthe\s+run\s+(?:is|was|remains|remained)\b", lower)
         )
-        if re.search(_UNFINISHED, lower) and specific_run_status and "gate says" not in lower:
+        if re.search(_UNFINISHED, lower) and specific_run_status and "gate says" not in lower and not _metalinguistic_run_status(segment):
             if not _TEMPORAL_BINDING.search(segment):
                 problems.append(
                     "an unfinished hosted-run status has no observation time or event; bind it with `as of`, `at the ... check`, or the exact observation"
+                )
+            creation_time = re.search(r"\bcreated(?:_at)?\b[^.!?]{0,80}\d{4}-\d{2}-\d{2}t", lower)
+            observed_timestamp = re.search(r"\bobserv(?:ed|ation)\b[^.!?]{0,100}\d{4}-\d{2}-\d{2}t", lower) or re.search(
+                r"\d{4}-\d{2}-\d{2}t[^.!?]{0,100}\bobserv(?:ed|ation)\b",
+                lower,
+            )
+            if creation_time and not observed_timestamp:
+                problems.append(
+                    "the only timestamp tied to an unfinished status is the run creation time; a creation time is not the observation time or API read time"
                 )
             for run_id in _run_ids(segment):
                 key = (run_id, _attempt(segment))
@@ -335,6 +508,7 @@ def self_test(ledger: dict[str, Any]) -> list[str]:
             "unbound-status",
             "Hosted run 12345678 is in_progress.",
         ),
+        ("wave-19 creation-time-as-observation", WAVE19_CREATION_TIME_CLAIM),
     ):
         if not wording_problems(text, ledger):
             failures.append(f"{name} is not refused")
@@ -368,11 +542,12 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=_REPO_ROOT)
     parser.add_argument("--summary", action="store_true", help="print canonical precise wording generated from committed evidence")
+    parser.add_argument("--run-block", metavar="FILE", type=Path, help="print exact run wording generated from a hosted-run observation JSON record")
     parser.add_argument("--lint-report", metavar="FILE", type=Path, help="refuse imprecise or contradicted hosted-run wording in FILE")
     parser.add_argument("--self-test", action="store_true", help="the control refuses its labelled negatives")
     args = parser.parse_args(argv)
-    if not (args.summary or args.lint_report or args.self_test):
-        parser.error("one of --summary, --lint-report, --self-test is required")
+    if not (args.summary or args.run_block or args.lint_report or args.self_test):
+        parser.error("one of --summary, --run-block, --lint-report, --self-test is required")
     ledger = load_red_ledger(args.root)
     shape = red_ledger_problems(ledger)
     if shape:
@@ -383,6 +558,14 @@ def main(argv: list[str] | None = None) -> int:
     if args.summary:
         for sentence in canonical_summary(ledger):
             print(sentence)
+    if args.run_block:
+        try:
+            record: dict[str, Any] = json.loads(args.run_block.read_text(encoding="utf-8"))
+            for sentence in hosted_run_block(record):
+                print(sentence)
+        except (json.JSONDecodeError, ValueError) as exc:
+            print(f"integration-report-wording: REFUSING to render the run block: {exc}", file=sys.stderr)
+            status = 2
     if args.self_test:
         failures = self_test(ledger)
         if failures:
