@@ -51,6 +51,7 @@ def _commit_all(root: Path, message: str) -> str:
 def _no_branch_from_the_workflow(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("GITHUB_HEAD_REF", raising=False)
     monkeypatch.delenv("GITHUB_REF_NAME", raising=False)
+    monkeypatch.delenv("GITHUB_WORKSPACE", raising=False)
 
 
 def _observation(sha: str) -> dict[str, Any]:

@@ -444,8 +444,8 @@
     "evidenced_by": "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json",
     "head_sha": "8b7c9bcdb7c75abea5e3aeb0a386efdf5fbfff47",
     "in_committed_run_record": false,
-    "ledgered": false,
-    "owed_to_the_real_close": true,
+    "ledgered": true,
+    "owed_to_the_real_close": false,
     "run_id": 47559219413
    },
    {
@@ -455,8 +455,8 @@
     "evidenced_by": "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json",
     "head_sha": "724980b4f708adb4871bfb40861de0d93c1d53af",
     "in_committed_run_record": false,
-    "ledgered": false,
-    "owed_to_the_real_close": true,
+    "ledgered": true,
+    "owed_to_the_real_close": false,
     "run_id": 47569991540
    },
    {
@@ -466,8 +466,8 @@
     "evidenced_by": "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json",
     "head_sha": "a88a8b6eeee6230c1fb38cc8cce66f4e9afda2b9",
     "in_committed_run_record": false,
-    "ledgered": false,
-    "owed_to_the_real_close": true,
+    "ledgered": true,
+    "owed_to_the_real_close": false,
     "run_id": 47571117296
    },
    {
@@ -477,17 +477,12 @@
     "evidenced_by": "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json",
     "head_sha": "e2aeade1dd323d93c058d0de84d11a562cf87cc1",
     "in_committed_run_record": false,
-    "ledgered": false,
-    "owed_to_the_real_close": true,
+    "ledgered": true,
+    "owed_to_the_real_close": false,
     "run_id": 47571313754
    }
   ],
-  "rehearsed_unledgered": [
-   47559219413,
-   47569991540,
-   47571117296,
-   47571313754
-  ]
+  "rehearsed_unledgered": []
  },
  "schema": "vernier.close-integration-checklist/1",
  "steps": [
