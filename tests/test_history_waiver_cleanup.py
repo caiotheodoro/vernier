@@ -70,7 +70,8 @@ def repo(tmp_path: Path) -> Path:
     for sub in ("scripts", "docs", "tests"):
         (root / sub).mkdir(parents=True)
     _git(root, "init", "-q", "-b", "main")
-    # The real scanner and the real docs sections, so the removal patch has something to apply to.
+    # The real scanner, its zip-container dependency and the real docs sections, so the removal
+    # patch has something to apply to and a patched scanner can still run in the scratch tree.
     shutil.copy(_REPO / hwc.SCAN_PATH, root / hwc.SCAN_PATH)
     # The scanner imports `validation_log_zip` (D252): a subprocess run in the scratch tree resolves
     # imports from the scratch `scripts/`, so the dependency must travel with the scanner.

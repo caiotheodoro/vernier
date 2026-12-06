@@ -24,6 +24,11 @@ sys.path.insert(0, str(_REPO / "scripts"))
 
 import evidence_archive as ea  # noqa: E402
 
+# Rule 11 intentionally reads the branch a hosted workflow is for. These repositories are synthetic
+# fixtures of the artifact rule, not that workflow's tree, so the archive tests' isolation fixture
+# keeps the hosted variables out of them (the same failure shape as run 46926212125).
+from tests.test_evidence_archive import _no_branch_from_the_workflow  # noqa: E402, F401
+
 RUN = 46000000001
 HEAD = "a" * 40
 ARTIFACT_ID = 99123
