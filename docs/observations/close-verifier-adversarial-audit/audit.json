@@ -1,7 +1,7 @@
 {
   "close_status": {
     "handoff_honesty": {
-      "ci_runs_predates_integration_is_visible": true,
+      "ci_runs_predates_integration_is_visible": false,
       "close_overclaim_found": false,
       "evidence_archive_predates_integration_is_visible": true,
       "overclaim_phrases_found": [],
@@ -41,23 +41,23 @@
           "faithfully_carried": false,
           "head": "e2aeade1dd323d93c058d0de84d11a562cf87cc1",
           "in_red_ledger": true,
-          "in_run_record": false,
+          "in_run_record": true,
           "kind": "wave-16 integration push",
           "red_ledger_conclusion": "failure",
           "run_id": 47571313754,
-          "run_record_conclusion": null,
-          "run_record_status": null
+          "run_record_conclusion": "failure",
+          "run_record_status": "completed"
         },
         {
           "faithfully_carried": false,
           "head": "8b7c9bcdb7c75abea5e3aeb0a386efdf5fbfff47",
           "in_red_ledger": true,
-          "in_run_record": false,
+          "in_run_record": true,
           "kind": "wave-15 rescue",
           "red_ledger_conclusion": "failure",
           "run_id": 47559219413,
-          "run_record_conclusion": null,
-          "run_record_status": null
+          "run_record_conclusion": "failure",
+          "run_record_status": "completed"
         }
       ],
       "runs_not_faithfully_carried": [
