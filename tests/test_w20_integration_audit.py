@@ -50,7 +50,7 @@ def test_the_committed_packet_is_current_and_says_what_it_is_not(report: dict[st
     page = (_REPO / audit.OUT_MD).read_text()
     assert "decides no owner question, closes no wave" in page
     assert "not validation-green evidence" in page
-    assert "no hosted run was observed or ledgered" in page
+    assert "originating worker lane observed or ledgered no hosted run" in page
 
 
 def test_b3s_two_composition_omissions_are_repaired_in_the_tree(report: dict[str, Any]) -> None:
@@ -67,28 +67,37 @@ def test_b3s_two_composition_omissions_are_repaired_in_the_tree(report: dict[str
 def test_the_boundary_digest_and_corpus_debt_is_derived_not_asserted(report: dict[str, Any]) -> None:
     boundary = report["registered_boundary_generated_provenance"]
     assert boundary["postdelete_boolean_admission_present_in_gate"] is True
-    assert len(boundary["artifacts_with_stale_gate_digest"]) == 3
-    assert boundary["test_sentinel"]["matches_current_gate"] is False
-    assert boundary["postdelete_negative_evidence_mutant_rows_in_committed_fuzz_report"] == 0
-    assert boundary["retake_incomplete"] is True
-    assert "B2:registered-boundary-downstream-evidence-stale" in report["open_items"]
+    assert boundary["artifacts_with_stale_gate_digest"] == []
+    assert boundary["test_sentinel"]["matches_current_gate"] is True
+    assert boundary["test_sentinel"]["entry"] == "D283"
+    assert boundary["postdelete_negative_evidence_mutant_rows_in_committed_fuzz_report"] > 0
+    assert boundary["retake_incomplete"] is False
+    assert "B2:registered-boundary-downstream-evidence-stale" not in report["open_items"]
 
 
-def test_the_red_tail_and_operational_cascade_remain_open_without_greenwashing(report: dict[str, Any]) -> None:
+def test_the_red_tail_is_carried_and_the_operational_cascade_is_not_greenwashed(report: dict[str, Any]) -> None:
     red = report["red_tail_evidence"]
-    assert red["runs_not_faithfully_carried"] == [47684720018, 47685294283]
-    assert red["red_evidence_owed"] is True
+    assert red["runs_not_faithfully_carried"] == []
+    assert red["red_evidence_owed"] is False
     cascade = report["operational_cascade"]
-    assert cascade["operational_cascade_still_open"] is True
-    assert {row["passes"] for row in cascade["checks"].values()} == {False}
-    assert "B4:red-tail-and-operational-cascade-incomplete" in report["open_items"]
+    assert set(cascade["checks"]) == {
+        "postdelete_rehearsal_currency",
+        "runbook_rehearsal_currency",
+        "owner_dossier_currency",
+        "strict_red_ledger",
+    }
+    # The operational cascade is time-bound integration state, not a permanent truth: if any
+    # currency check fails the audit must carry B4, and if all pass it must not.
+    assert cascade["operational_cascade_still_open"] is any(not row["passes"] for row in cascade["checks"].values())
+    assert ("B4:red-tail-and-operational-cascade-incomplete" in report["open_items"]) is cascade["operational_cascade_still_open"]
 
 
-def test_archive_wave20_absence_is_distinct_from_existing_archive_correctness(report: dict[str, Any]) -> None:
+def test_archive_wave20_closure_is_distinct_from_existing_archive_correctness(report: dict[str, Any]) -> None:
     archive = report["evidence_archive"]
     assert archive["existing_archive_check_findings"] == []
-    assert archive["wave20_object_count"] == 0
-    assert archive["wave20_closure_state"] == "absent"
+    assert archive["wave20_object_count"] > 0
+    assert archive["wave20_closure_state"] == "closed"
+    assert archive["wave20_archive_closed"] is True
     assert archive["archive_correctness_supports_verifier"] is True
 
 
@@ -158,11 +167,19 @@ def test_the_input_pin_attacks_are_detected() -> None:
 
 
 def test_open_items_are_exactly_the_machine_derived_residual_debt(report: dict[str, Any]) -> None:
-    assert report["open_items"] == [
-        "B2:registered-boundary-downstream-evidence-stale",
-        "B4:red-tail-and-operational-cascade-incomplete",
-    ]
+    expected = []
+    if report["registered_boundary_generated_provenance"]["retake_incomplete"]:
+        expected.append("B2:registered-boundary-downstream-evidence-stale")
+    if not report["negative_evidence_composition"]["b3_composition_repaired"]:
+        expected.append("B3:negative-evidence-composition-incomplete")
+    if report["red_tail_evidence"]["red_evidence_owed"] or report["operational_cascade"]["operational_cascade_still_open"]:
+        expected.append("B4:red-tail-and-operational-cascade-incomplete")
+    if any(report["mirror_and_decision_provenance"]["decision_date_defects_still_present"].values()):
+        expected.append("N2:wave20-decision-date-defects-still-present")
+    assert report["open_items"] == expected
+    assert "B2:registered-boundary-downstream-evidence-stale" not in report["open_items"]
     assert "B3:negative-evidence-composition-incomplete" not in report["open_items"]
+    assert "N2:wave20-decision-date-defects-still-present" not in report["open_items"]
 
 
 def test_the_makefile_targets_are_wired_and_validate_is_not_redefined_here() -> None:

@@ -8,15 +8,15 @@ This packet decides no owner question, closes no wave, archives no report and le
 - Verifier verdict carried: `needs-fix` at `8104946be5b91b0400ca157ff956a7d3e8ae935b`.
 - Final validate census carried from the pinned report: 25 failed, 3920 passed, 10 skipped.
 - Verifier split: 14 substantive/generated-provenance failures against 11 operational cascade/currency failures.
-- Hostile re-read: supported in direction: boundary digest/corpus defects and red-tail debt remain machine-visible; the two B3 composition omissions were real and are repaired in this lane; the remaining rehearsal/dossier failures are cascade currency, not independent scientific findings.
+- Hostile re-read: supported in direction: the pinned wave-20 report was red; in this tree the boundary downstream retake is complete, the negative-evidence composition is repaired, wave-20 red-run carriage is complete, and the operational cascade is still open.
 
 ## Machine-checked surfaces
 
 - Negative evidence composed into close-chain owner dependencies: yes; generated markdown classified: yes.
-- Registered-boundary downstream retake incomplete: yes; stale digest artifacts: 3; postdelete mutant rows in the committed fuzz report: 0.
-- Wave-20 red evidence still owed: yes; runs not faithfully carried: 47684720018, 47685294283.
-- Operational cascade still open: yes; check exit codes: postdelete_rehearsal_currency=1, runbook_rehearsal_currency=1, owner_dossier_currency=1, strict_red_ledger=1.
-- Existing evidence-archive check findings: 0; wave-20 archive objects: 0 (`absent`).
+- Registered-boundary downstream retake incomplete: no; stale digest artifacts: 0; postdelete mutant rows in the committed fuzz report: 17.
+- Wave-20 red evidence still owed: no; runs not faithfully carried: none.
+- Operational cascade still open: yes; check exit codes: postdelete_rehearsal_currency=1, runbook_rehearsal_currency=1, owner_dossier_currency=0, strict_red_ledger=1.
+- Existing evidence-archive check findings: 0; wave-20 archive objects: 2 (`closed`).
 - Secret waiver narrow: yes; one `credential-assignment` waiver at one content-addressed object and digest `ac1ae4862946`, with 6 occurrence(s) inside those exact bytes; synthetic-control generator present: yes.
 - Historical snapshot fixed point structurally supported: yes; exactly four snapshot files: yes. This is not validation-green evidence.
 - Mirror debt transparently carried rather than hidden: yes; wave-20 decision-date defects still present: no.
@@ -25,7 +25,6 @@ This packet decides no owner question, closes no wave, archives no report and le
 
 ## Open items derived from this tree
 
-- `B2:registered-boundary-downstream-evidence-stale`
 - `B4:red-tail-and-operational-cascade-incomplete`
 
 ## Corrections implemented in this lane
@@ -35,10 +34,10 @@ This packet decides no owner question, closes no wave, archives no report and le
 - the integration-report wording control now recognizes an initially-unfinished run superseded by an exact completion timestamp in the same sentence as historical evidence, while still refusing an unbound unfinished status.
 - the wave-16 close adversarial packet is regenerated so it visibly carries the registered-boundary retake debt instead of retaining a pre-repair green-shaped surface.
 
-## Not done here
+## Not done by the originating worker lane
 
-- no hosted run was observed or ledgered.
-- no wave-20 report was archived.
-- no mutation-fuzz, survivor or adoption package was rerun.
-- no postdelete or runbook rehearsal was rerun.
-- no owner, held-run, waiver, publication, deposit, tag, pull-request or close decision was made.
+- the originating worker lane observed or ledgered no hosted run.
+- the originating worker lane archived no wave-20 report.
+- the originating worker lane reran no mutation-fuzz, survivor or adoption package.
+- the originating worker lane reran no postdelete or runbook rehearsal.
+- the originating worker lane made no owner, held-run, waiver, publication, deposit, tag, pull-request or close decision.

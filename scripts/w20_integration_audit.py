@@ -248,8 +248,9 @@ def archive_surface(root: Path) -> dict[str, Any]:
         "existing_archive_check_findings": findings,
         "wave20_object_count": len(wave20_entries),
         "wave20_closure_state": wave20_closure.get("state") if wave20_closure else "absent",
-        "archive_correctness_supports_verifier": not findings and not wave20_entries,
-        "what": "A correct archive of waves through 19 is not a closed wave-20 archive. The verifier's archive praise and its red-run archive debt are compatible, not contradictory.",
+        "wave20_archive_closed": bool(wave20_closure and wave20_closure.get("state") == "closed"),
+        "archive_correctness_supports_verifier": not findings,
+        "what": "Existing-archive correctness is distinct from the wave-20 closure state. Before the wave-20 archive lane, correctness without wave-20 objects corroborated archive debt; after it, correctness with a closed wave-20 record corroborates the repair. Neither is a validation verdict.",
     }
 
 
@@ -468,7 +469,13 @@ def build(root: Path) -> dict[str, Any]:
             "verifier_substantive_or_generated_provenance_failures": found["failure_classification"]["substantive_or_generated_provenance"],
             "verifier_operational_cascade_or_currency_failures": found["failure_classification"]["operational_cascade_or_currency"],
             "test_files": found["failure_classification"]["test_files"],
-            "challenge_result": "supported in direction: boundary digest/corpus defects and red-tail debt remain machine-visible; the two B3 composition omissions were real and are repaired in this lane; the remaining rehearsal/dossier failures are cascade currency, not independent scientific findings",
+            "challenge_result": (
+                "supported in direction: the pinned wave-20 report was red; in this tree "
+                + ("the boundary downstream retake is complete" if not boundary["retake_incomplete"] else "boundary downstream debt remains machine-visible")
+                + ", the negative-evidence composition is " + ("repaired" if composition["b3_composition_repaired"] else "still incomplete")
+                + ", wave-20 red-run carriage is " + ("incomplete" if red["red_evidence_owed"] else "complete")
+                + ", and the operational cascade is " + ("still open" if cascade["operational_cascade_still_open"] else "currently closed")
+            ),
         },
         "negative_evidence_composition": composition,
         "registered_boundary_generated_provenance": boundary,
@@ -489,11 +496,11 @@ def build(root: Path) -> dict[str, Any]:
             "the wave-16 close adversarial packet is regenerated so it visibly carries the registered-boundary retake debt instead of retaining a pre-repair green-shaped surface",
         ],
         "not_done_here": [
-            "no hosted run was observed or ledgered",
-            "no wave-20 report was archived",
-            "no mutation-fuzz, survivor or adoption package was rerun",
-            "no postdelete or runbook rehearsal was rerun",
-            "no owner, held-run, waiver, publication, deposit, tag, pull-request or close decision was made",
+            "the originating worker lane observed or ledgered no hosted run",
+            "the originating worker lane archived no wave-20 report",
+            "the originating worker lane reran no mutation-fuzz, survivor or adoption package",
+            "the originating worker lane reran no postdelete or runbook rehearsal",
+            "the originating worker lane made no owner, held-run, waiver, publication, deposit, tag, pull-request or close decision",
         ],
     }
 
@@ -559,7 +566,7 @@ def render_md(report: dict[str, Any]) -> str:
         "",
         *[f"- {item}." for item in report["corrections_implemented_in_this_lane"]],
         "",
-        "## Not done here",
+        "## Not done by the originating worker lane",
         "",
         *[f"- {item}." for item in report["not_done_here"]],
         "",

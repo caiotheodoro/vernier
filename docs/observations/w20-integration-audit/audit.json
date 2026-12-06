@@ -25,12 +25,13 @@
     "archive_correctness_supports_verifier": true,
     "existing_archive_check_finding_count": 0,
     "existing_archive_check_findings": [],
-    "wave20_closure_state": "absent",
-    "wave20_object_count": 0,
-    "what": "A correct archive of waves through 19 is not a closed wave-20 archive. The verifier's archive praise and its red-run archive debt are compatible, not contradictory."
+    "wave20_archive_closed": true,
+    "wave20_closure_state": "closed",
+    "wave20_object_count": 2,
+    "what": "Existing-archive correctness is distinct from the wave-20 closure state. Before the wave-20 archive lane, correctness without wave-20 objects corroborated archive debt; after it, correctness with a closed wave-20 record corroborates the repair. Neither is a validation verdict."
   },
   "failure_classification": {
-    "challenge_result": "supported in direction: boundary digest/corpus defects and red-tail debt remain machine-visible; the two B3 composition omissions were real and are repaired in this lane; the remaining rehearsal/dossier failures are cascade currency, not independent scientific findings",
+    "challenge_result": "supported in direction: the pinned wave-20 report was red; in this tree the boundary downstream retake is complete, the negative-evidence composition is repaired, wave-20 red-run carriage is complete, and the operational cascade is still open",
     "test_files": [
       "test_boundary_adoption_package.py",
       "test_boundary_survivor_prototypes.py",
@@ -88,22 +89,21 @@
     "what": "B3 was not about whether the negative rehearsal was good news. It was about composition: every procedural consumer has to know the evidence object exists. These booleans are derived, not typed."
   },
   "not_done_here": [
-    "no hosted run was observed or ledgered",
-    "no wave-20 report was archived",
-    "no mutation-fuzz, survivor or adoption package was rerun",
-    "no postdelete or runbook rehearsal was rerun",
-    "no owner, held-run, waiver, publication, deposit, tag, pull-request or close decision was made"
+    "the originating worker lane observed or ledgered no hosted run",
+    "the originating worker lane archived no wave-20 report",
+    "the originating worker lane reran no mutation-fuzz, survivor or adoption package",
+    "the originating worker lane reran no postdelete or runbook rehearsal",
+    "the originating worker lane made no owner, held-run, waiver, publication, deposit, tag, pull-request or close decision"
   ],
   "open_items": [
-    "B2:registered-boundary-downstream-evidence-stale",
     "B4:red-tail-and-operational-cascade-incomplete"
   ],
   "operational_cascade": {
     "checks": {
       "owner_dossier_currency": {
-        "exit_code": 1,
-        "passes": false,
-        "refusal_mentions_rehearsal_or_retake": true
+        "exit_code": 0,
+        "passes": true,
+        "refusal_mentions_rehearsal_or_retake": false
       },
       "postdelete_rehearsal_currency": {
         "exit_code": 1,
@@ -151,62 +151,55 @@
     "what": "The audit verifies boundaries; it does not evaluate which owner answer would be right."
   },
   "red_tail_evidence": {
-    "red_evidence_owed": true,
+    "red_evidence_owed": false,
     "runs": [
       {
-        "faithfully_carried": false,
+        "faithfully_carried": true,
         "head": "a73c58f006ea5d3af311f031cfaced4a40e91b9b",
-        "in_red_ledger": false,
-        "in_run_record": false,
+        "in_red_ledger": true,
+        "in_run_record": true,
         "kind": "first snapshot head",
         "run_id": 47684720018
       },
       {
-        "faithfully_carried": false,
+        "faithfully_carried": true,
         "head": "8104946be5b91b0400ca157ff956a7d3e8ae935b",
-        "in_red_ledger": false,
-        "in_run_record": false,
+        "in_red_ledger": true,
+        "in_run_record": true,
         "kind": "final snapshot head",
         "run_id": 47685294283
       }
     ],
-    "runs_not_faithfully_carried": [
-      47684720018,
-      47685294283
-    ],
+    "runs_not_faithfully_carried": [],
     "what": "The verifier says both runs finished red. Faithful carriage requires both the mutable run record and the append-only red ledger; absence here is evidence debt, not a claim the runs were green."
   },
   "registered_boundary_generated_provenance": {
     "artifacts": [
       {
         "file": "docs/REGISTERED-BOUNDARY-FUZZ.json",
-        "matches_current_gate": false,
-        "pinned_gate_sha256": "1703a59feb1b2e73248ad709ab185d284293514277695ac0750ef281ad08cb74"
+        "matches_current_gate": true,
+        "pinned_gate_sha256": "89541b1af8ac88c79bec25a67a9288792949f901e1cea50250b0e54d77d6ef4b"
       },
       {
         "file": "docs/boundary/BOUNDARY-ADOPTION-DECISION.json",
-        "matches_current_gate": false,
-        "pinned_gate_sha256": "1703a59feb1b2e73248ad709ab185d284293514277695ac0750ef281ad08cb74"
+        "matches_current_gate": true,
+        "pinned_gate_sha256": "89541b1af8ac88c79bec25a67a9288792949f901e1cea50250b0e54d77d6ef4b"
       },
       {
         "file": "docs/boundary/REGISTERED-BOUNDARY-SURVIVORS.json",
-        "matches_current_gate": false,
-        "pinned_gate_sha256": "1703a59feb1b2e73248ad709ab185d284293514277695ac0750ef281ad08cb74"
+        "matches_current_gate": true,
+        "pinned_gate_sha256": "89541b1af8ac88c79bec25a67a9288792949f901e1cea50250b0e54d77d6ef4b"
       }
     ],
-    "artifacts_with_stale_gate_digest": [
-      "docs/REGISTERED-BOUNDARY-FUZZ.json",
-      "docs/boundary/BOUNDARY-ADOPTION-DECISION.json",
-      "docs/boundary/REGISTERED-BOUNDARY-SURVIVORS.json"
-    ],
+    "artifacts_with_stale_gate_digest": [],
     "current_gate_sha256": "89541b1af8ac88c79bec25a67a9288792949f901e1cea50250b0e54d77d6ef4b",
     "postdelete_boolean_admission_present_in_gate": true,
-    "postdelete_negative_evidence_mutant_rows_in_committed_fuzz_report": 0,
-    "retake_incomplete": true,
+    "postdelete_negative_evidence_mutant_rows_in_committed_fuzz_report": 17,
+    "retake_incomplete": false,
     "test_sentinel": {
-      "digest": "1703a59feb1b2e73248ad709ab185d284293514277695ac0750ef281ad08cb74",
-      "entry": "D243",
-      "matches_current_gate": false
+      "digest": "89541b1af8ac88c79bec25a67a9288792949f901e1cea50250b0e54d77d6ef4b",
+      "entry": "D283",
+      "matches_current_gate": true
     },
     "what": "The narrow gate repair can be correct while every downstream artifact that pins its digest is stale. This section checks digests and corpus coverage only; it does not run the fuzz or adoption rehearsals."
   },
