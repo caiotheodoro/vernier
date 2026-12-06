@@ -7994,7 +7994,7 @@ Written on `hillclimb/w20-integrated-vernier`, cut from `7f300c3aa5ced6d8d917c6a
 
 **Reversal.** Revert the integration merge and integration-authored commits in reverse order. The accepted lanes, archive-closure objects, citation completeness rows, generated readiness packets, held-run rehearsal output and this composition account leave the branch together. Reversal does not erase GitHub-hosted failures already observed, does not make run `47658619664` or any worker run green, does not decide any owner or held-run question, and does not close wave 20.
 
-## D283 — The twentieth verifier's needs-fix verdict is hostile-audited as machine-visible procedural debt; negative evidence is composed narrowly, report wording is calibrated, and wrong wave-20 decision dates are corrected (2026-12-06 UTC)
+## D290 — The twentieth verifier's needs-fix verdict is hostile-audited as machine-visible procedural debt; negative evidence is composed narrowly, report wording is calibrated, and wrong wave-20 decision dates are corrected (2026-12-06 UTC)
 
 Written on `hillclimb/w21/vernier-adversarial-w20-verifier-integration-audit`, cut from `8104946be5b91b0400ca157ff956a7d3e8ae935b` (`hillclimb/w20-integrated-vernier`). Post hoc procedural audit and narrow composition repair only. No registered analysis, label, membership file, frozen input, registered record, registered section or lock file is changed. No owner question, waiver question, held-run disposition, publication, deposit, tag, pull-request, arXiv or close question is decided; all owner and held-run states remain NOT DECIDED. No red hosted run is represented as green.
 
