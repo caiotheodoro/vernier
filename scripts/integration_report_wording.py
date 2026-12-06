@@ -342,13 +342,25 @@ def self_test(ledger: dict[str, Any]) -> list[str]:
     if wording_problems(generated, ledger):
         failures.append("the canonical generated wording does not pass its own control")
     precise = (
-        "At the final API check before this report was written, hosted run 47645210443 on head "
+        # A hypothetical run the committed ledger does not name: precise, time-bound, job/run-separating
+        # wording about an unfinished run is exactly what this control must accept. The wave-18 lane's
+        # positive example named real run 47645210443 while it was still in progress; that run has since
+        # finished red and been ledgered, so the same sentence is now a ledger contradiction and is
+        # pinned as a negative below. A positive example may not name a ledgered run for an unfinished
+        # status: by the control's own design that is a contradiction, not a style preference.
+        "At the final API check before this report was written, hosted run 99999999999 on head "
         "`aabe389e4964d91ab38764eb3cf306085f792b4f` was status `in_progress`; the `space` job had failed "
         "in the stale-snapshot step and the `validate` job was still running. No run conclusion, red-ledger "
         "entry, hosted green conclusion, soundness claim, or close readiness is inferred from those job states."
     )
     if wording_problems(precise, ledger):
         failures.append("precise time-bound job/run wording is refused")
+    ledgered_finished = (
+        "Hosted run 47645210443 was status `in_progress` at the final API check before this report was written."
+    )
+    finished_rows = [row for row in ledger.get("red_runs") or [] if str(row.get("run_id")) == "47645210443"]
+    if finished_rows and not wording_problems(ledgered_finished, ledger):
+        failures.append("unfinished wording about a run the ledger records as finished is not refused")
     return failures
 
 
