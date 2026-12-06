@@ -66,7 +66,9 @@ def test_bootstrap_add_command_does_not_name_the_deleted_rehearsal_path() -> Non
     adds = [command for command in mod.BOOTSTRAP_COMMANDS if command.startswith("git add ")]
     assert len(adds) == 1
     assert packet.REHEARSAL not in adds[0]
-    assert packet.RECORD in adds[0] and dossier.RECORD in adds[0]
+    assert packet.RECORD in adds[0] and packet.RENDERING in adds[0]
+    assert dossier.RECORD not in adds[0] and dossier.RENDERED not in adds[0]
+    assert not any("owner_decision_dossier" in command for command in mod.BOOTSTRAP_COMMANDS)
 
 
 def test_exact_path_contract_is_derived_from_the_real_packet_and_dossier_constants() -> None:
@@ -78,16 +80,17 @@ def test_exact_path_contract_is_derived_from_the_real_packet_and_dossier_constan
         dossier.RECORD,
         dossier.RENDERED,
     ]
-    assert contract["files_written_by_the_two_evidence_commits"] == expected
+    assert contract["files_written_by_the_bootstrap_commit"] == expected[:3]
+    assert contract["files_written_by_the_retake_commit"] == expected
     assert contract["bootstrap_stage_exactly"] == {
         "D": [packet.REHEARSAL],
-        "M": [packet.RECORD, packet.RENDERING, dossier.RECORD, dossier.RENDERED],
+        "M": [packet.RECORD, packet.RENDERING],
     }
     assert contract["retake_stage_exactly"] == {
         "A": [packet.REHEARSAL],
         "M": [packet.RECORD, packet.RENDERING, dossier.RECORD, dossier.RENDERED],
     }
-    assert packet.RECEIPT not in contract["files_written_by_the_two_evidence_commits"]
+    assert packet.RECEIPT not in contract["files_written_by_the_retake_commit"]
 
 
 def test_close_order_insertion_is_before_the_first_artifact_that_reads_the_rehearsal() -> None:
@@ -101,7 +104,7 @@ def test_close_order_insertion_is_before_the_first_artifact_that_reads_the_rehea
 
 
 def test_stage_verification_accepts_only_the_exact_staged_statuses(monkeypatch: pytest.MonkeyPatch) -> None:
-    rows = [f"D\t{packet.REHEARSAL}", *[f"M\t{path}" for path in (packet.RECORD, packet.RENDERING, dossier.RECORD, dossier.RENDERED)]]
+    rows = [f"D\t{packet.REHEARSAL}", *[f"M\t{path}" for path in (packet.RECORD, packet.RENDERING)]]
 
     def fake_git(root: Path, *args: str) -> Any:
         assert args[:3] == ("diff", "--cached", "--name-status")

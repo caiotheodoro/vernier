@@ -9,8 +9,8 @@ The package is the exact two-commit procedure for the one heavyweight retake:
 The procedure is two commits because the rehearsal is self-referential: a stale committed
 rehearsal makes the packet gate refuse inside every scratch clone, while an absent rehearsal is
 only a note. The first commit therefore stages a clean input by removing the stale rehearsal and
-regenerating the packet/dossier; the second reruns the rehearsal in clones of that clean commit
-and restores the freshly measured record. Neither commit chooses `retain`, `release` or
+regenerating only the packet and its rendering; the second reruns the rehearsal in clones of that clean commit,
+restores the freshly measured record, and regenerates the dossier that byte-pins it. Neither commit chooses `retain`, `release` or
 `withdraw`; the held-run owner decision remains NOT DECIDED.
 
 `--preflight` is cheap and local. It reports the live fingerprint drift but stores none of it in
@@ -50,7 +50,8 @@ HELD_PACKET = packet.RECORD
 HELD_PACKET_MD = packet.RENDERING
 DOSSIER_JSON = dossier.RECORD
 DOSSIER_MD = dossier.RENDERED
-REWRITE_PATHS = (HELD_REHEARSAL, HELD_PACKET, HELD_PACKET_MD, DOSSIER_JSON, DOSSIER_MD)
+BOOTSTRAP_PATHS = (HELD_REHEARSAL, HELD_PACKET, HELD_PACKET_MD)
+RETAKE_PATHS = (HELD_REHEARSAL, HELD_PACKET, HELD_PACKET_MD, DOSSIER_JSON, DOSSIER_MD)
 
 AUTHORITY_INPUTS = (
     "Makefile",
@@ -87,10 +88,8 @@ SETUP_COMMANDS = [
 BOOTSTRAP_COMMANDS = [
     'git rm -q docs/observations/held-run-owner-packet/history-rehearsal.json',
     'python3 scripts/ci_held_owner_packet.py --write > "$LOGDIR/gates/bootstrap-packet-write.log" 2>&1',
-    'python3 scripts/owner_decision_dossier.py --write > "$LOGDIR/gates/bootstrap-dossier-write.log" 2>&1',
     'python3 scripts/ci_held_owner_packet.py --check > "$LOGDIR/gates/bootstrap-packet-check.log" 2>&1',
-    'python3 scripts/owner_decision_dossier.py --check > "$LOGDIR/gates/bootstrap-dossier-check.log" 2>&1',
-    'git add docs/observations/held-run-owner-packet/packet.json docs/CI-HELD-RUN-OWNER-PACKET.md docs/OWNER-DECISION-DOSSIER.json docs/OWNER-DECISION-DOSSIER.md',
+    'git add docs/observations/held-run-owner-packet/packet.json docs/CI-HELD-RUN-OWNER-PACKET.md',
     'python3 scripts/heldrun_rehearsal_execution_readiness.py --verify-bootstrap-stage 2>&1 | tee "$LOGDIR/bootstrap-stage-verify.log"',
     'git diff --cached --check',
     'git commit -m "held-run rehearsal: stage a clean retake input" > "$LOGDIR/bootstrap-commit.log" 2>&1',
@@ -145,6 +144,7 @@ REFUSAL_CONTROLS = [
     "refuse concurrent execution with a shell flock under .git; never run two multi-clone rehearsals together",
     "do not execute the heavy command from --write, --check or --preflight",
     "never use the network, never fetch the artifact again and never edit the receipt during the retake",
+    "do not regenerate the owner dossier in the bootstrap commit: it byte-pins the rehearsal file that commit deliberately removes; its stale intermediate state is explicit and is repaired in the retake commit",
     "never edit a frozen input, label, membership manifest, registered record or scientific result artifact to make a gate pass",
     "never treat the release disposition's remaining CI-observations refusal as a defect of the rehearsal: it is the D141 owner-entry consequence the packet exists to show",
 ]
@@ -158,6 +158,7 @@ ROLLBACK_CONTROLS = [
 
 NON_CLAIMS = [
     "this package is not evidence that the rehearsal has been retaken on this tree",
+    "the bootstrap commit is input scaffolding, not a valid final evidence state: it must be followed by the measured retake or reversed forward",
     "the focused pytest command is a freshness check for the packet only, not broad validation and not a claim that the independent archive-citation defect is repaired",
     "a fresh rehearsal does not decide the held run, choose a disposition, reopen D141, close the integration or make any hosted red run green",
     "the artifact receipt is unchanged by design; byte provenance already observed from GitHub is not re-observed by an offline rehearsal",
@@ -204,9 +205,10 @@ def close_order_position(root: Path) -> dict[str, Any]:
 
 def path_contract() -> dict[str, Any]:
     return {
-        "files_written_by_the_two_evidence_commits": list(REWRITE_PATHS),
+        "files_written_by_the_bootstrap_commit": list(BOOTSTRAP_PATHS),
+        "files_written_by_the_retake_commit": list(RETAKE_PATHS),
         "artifact_receipt": {"path": packet.RECEIPT, "role": "copied into the durable log before starting; never rewritten by the offline retake"},
-        "bootstrap_stage_exactly": {"D": [HELD_REHEARSAL], "M": [HELD_PACKET, HELD_PACKET_MD, DOSSIER_JSON, DOSSIER_MD]},
+        "bootstrap_stage_exactly": {"D": [HELD_REHEARSAL], "M": [HELD_PACKET, HELD_PACKET_MD]},
         "retake_stage_exactly": {"A": [HELD_REHEARSAL], "M": [HELD_PACKET, HELD_PACKET_MD, DOSSIER_JSON, DOSSIER_MD]},
         "bootstrap_commit_message": BOOTSTRAP_MESSAGE,
         "retake_commit_message": RETAKE_MESSAGE,
@@ -231,7 +233,7 @@ def record(root: Path) -> dict[str, Any]:
         "close_order_position": close_order_position(root),
         "two_commit_reason": (
             "a stale committed rehearsal is a finding inside every clone the rehearsal would measure, while an absent rehearsal is only a note; "
-            "the bootstrap commit removes the stale record and regenerates the packet/dossier so the clones measure a clean input commit, then the retake commit restores the freshly measured record"
+            "the bootstrap commit removes the stale record and regenerates only the packet and its rendering so the clones measure a clean input commit; the dossier cannot be regenerated there because it byte-pins the absent rehearsal, and the four rehearsed gates do not include it. The retake commit restores the freshly measured record and then regenerates the dossier"
         ),
         "path_contract": path_contract(),
         "execution_commands": {
