@@ -124,7 +124,7 @@ What remains of the run: its listing in docs/CI-RUNS.json for as long as that re
 
 ## The same steps in clones that have this history
 
-From `docs/observations/held-run-owner-packet/history-rehearsal.json` (`python3 scripts/ci_held_owner_packet.py --rehearse-in-history`), taken 2026-12-05T13:26:40Z in clones of commit `e90c98116182c17089cb110488b1ddbb733c3099`. Each step was applied with git;
+From `docs/observations/held-run-owner-packet/history-rehearsal.json` (`python3 scripts/ci_held_owner_packet.py --rehearse-in-history`), taken 2026-12-06T02:11:34Z in clones of commit `d837af70936c7e42341e507ce81501651926a531`. Each step was applied with git;
 the paths are what `git status --porcelain` then listed, not a list typed here, and each exit code is a committed gate's in that clone.
 Not done there: tests/test_dinov2_tolerances.py is not edited and no test is run; the commit a clone is of is the one named, so what a later commit changed in a gate is not in it.
 
@@ -169,7 +169,6 @@ Changed by completion:
 
 - `D  docs/CI-HELD-RUN-OWNER-PACKET.md`
 - `D  docs/observations/held-run-owner-packet/artifact-receipt.json`
-- `D  docs/observations/held-run-owner-packet/history-rehearsal.json`
 - `D  docs/observations/held-run-owner-packet/packet.json`
 
 | gate | exit after the step | exit after the rewrites | exit after completion | its last line after completion |
@@ -201,7 +200,6 @@ Changed by completion:
 
 - `D  docs/CI-HELD-RUN-OWNER-PACKET.md`
 - `D  docs/observations/held-run-owner-packet/artifact-receipt.json`
-- `D  docs/observations/held-run-owner-packet/history-rehearsal.json`
 - `D  docs/observations/held-run-owner-packet/packet.json`
 
 | gate | exit after the step | exit after the rewrites | exit after completion | its last line after completion |

@@ -1,12 +1,11 @@
 {
- "at_commit": "e90c98116182c17089cb110488b1ddbb733c3099",
+ "at_commit": "d837af70936c7e42341e507ce81501651926a531",
  "decision": "NOT DECIDED",
  "dispositions": {
   "release": {
    "changed_by_completion": [
     "D  docs/CI-HELD-RUN-OWNER-PACKET.md",
     "D  docs/observations/held-run-owner-packet/artifact-receipt.json",
-    "D  docs/observations/held-run-owner-packet/history-rehearsal.json",
     "D  docs/observations/held-run-owner-packet/packet.json"
    ],
    "changed_by_the_step": [
@@ -48,7 +47,7 @@
     },
     "scripts/ci_held_owner_packet.py --check": {
      "exit_code": 1,
-     "last_line": "ci-held-owner-packet: REFUSING, 4 finding(s)."
+     "last_line": "ci-held-owner-packet: REFUSING, 3 finding(s)."
     },
     "scripts/dinov2_owner_decision.py --check": {
      "exit_code": 0,
@@ -66,7 +65,7 @@
     },
     "scripts/ci_held_owner_packet.py --check": {
      "exit_code": 1,
-     "last_line": "ci-held-owner-packet: REFUSING, 4 finding(s)."
+     "last_line": "ci-held-owner-packet: REFUSING, 3 finding(s)."
     },
     "scripts/dinov2_owner_decision.py --check": {
      "exit_code": 1,
@@ -155,7 +154,6 @@
    "changed_by_completion": [
     "D  docs/CI-HELD-RUN-OWNER-PACKET.md",
     "D  docs/observations/held-run-owner-packet/artifact-receipt.json",
-    "D  docs/observations/held-run-owner-packet/history-rehearsal.json",
     "D  docs/observations/held-run-owner-packet/packet.json"
    ],
    "changed_by_the_step": [
@@ -197,7 +195,7 @@
     },
     "scripts/ci_held_owner_packet.py --check": {
      "exit_code": 1,
-     "last_line": "ci-held-owner-packet: REFUSING, 4 finding(s)."
+     "last_line": "ci-held-owner-packet: REFUSING, 3 finding(s)."
     },
     "scripts/dinov2_owner_decision.py --check": {
      "exit_code": 0,
@@ -215,7 +213,7 @@
     },
     "scripts/ci_held_owner_packet.py --check": {
      "exit_code": 1,
-     "last_line": "ci-held-owner-packet: REFUSING, 4 finding(s)."
+     "last_line": "ci-held-owner-packet: REFUSING, 3 finding(s)."
     },
     "scripts/dinov2_owner_decision.py --check": {
      "exit_code": 1,
@@ -239,16 +237,33 @@
  "held_runs": [
   "46605091535"
  ],
+ "input_dependency_detection": "input_files fingerprints the gate/tolerance programs; report_files fingerprints every held or admitted report byte string; rehearsal_input_drift names added, removed and changed inputs instead of only comparing the aggregate digest",
  "input_files": {
   "scripts/check_ci_observations.py": "f3dcce2a3d6e214eb754f9556e718521ef4d841e5f5abf0f66c52de0a06087e3",
   "scripts/check_dinov2_reextraction.py": "4c9c237b30881aac94dc7408f3eba8bd87d887b5732ebdba87039f4b0bd9b99c",
-  "scripts/ci_held_owner_packet.py": "ba87aac0284628c015bb3c49d34c9f24ad9b9886d0b5c5187926f883f34c3cf8",
+  "scripts/ci_held_owner_packet.py": "e5e550ee0140234d4f40b6bdbd64698597f77712909575151c9c7ee584e651a4",
   "scripts/dinov2_observations.py": "054eb45c963feedf3824ba176461e3d6c78af8d7982ddae4a12c9530b1f74a45",
   "scripts/dinov2_owner_decision.py": "879405d44ee2b0df66794d345de2b2c8fc588987234f768ed9632f94c27c6b72",
-  "scripts/evidence_archive.py": "9da2933f433e5b8ef6d37c4ec0d31f266e14fedf7d86beb7f2be4c40fbfc9ea6"
+  "scripts/evidence_archive.py": "74f6a6b39147027deb37a0107ad2c80b3ff2313bbcee440ff874948902b98581"
  },
- "inputs_sha256": "dbf556da5a9a52b27c05cc5645cfed5c72a46a3d0ae9774e1b06a01aaf8d54b1",
+ "inputs_sha256": "fff3633ffe1004260a5775c07c15381197cf528454ccbfee1c774988374798c4",
  "not_done_in_the_clones": "tests/test_dinov2_tolerances.py is not edited and no test is run; the commit a clone is of is the one named, so what a later commit changed in a gate is not in it",
- "schema": "vernier.ci-held-run-history-rehearsal.v2",
- "taken_utc": "2026-12-05T13:26:40Z"
+ "report_files": {
+  "docs/observations/ci-runs-held/46605091535/dinov2-reextraction.json": "87d4448fbd37ee81356d4953d79badd6325cb2edfa1b4fe18802049ebf75dd02",
+  "docs/observations/ci-runs-held/46605091535/h6-predictions-replay.json": "6b17cc9786a35ba7e8564da3965523a18fcd1c7d093d98fd66b29b264eed94b6",
+  "docs/observations/ci-runs-held/46605091535/provenance.json": "e29d8e5aa0340cb8662255b4d2dde438ff30895b4ab2d869c1738f3f34462647",
+  "docs/observations/ci-runs-held/held.json": "26933f1f6e03c21ac4f754ba524e5df3d36d29afcb0d9cb78c9f9081c495c3d2",
+  "docs/observations/ci-runs/46551917799/dinov2-reextraction.json": "40b016fd24530c33c03890a308bf11c2cdaa42b3c6b49860b447b40058ce5eca",
+  "docs/observations/ci-runs/46551917799/h6-predictions-replay.json": "c20d3f3e4dab2dfd436fe4f83027d29bed1256d8aa3a4d6e341bfbdcfc067dcf",
+  "docs/observations/ci-runs/46551917799/provenance.json": "e512e1e313dd6424eba56f20a6ecff16711075d51c39f5d09ea5097e4a08d2b6",
+  "docs/observations/ci-runs/46579251759/dinov2-reextraction.json": "ad66d22ff4c8830658063226e7f60a56ed93c125fff6b66812a1c92a92261312",
+  "docs/observations/ci-runs/46579251759/h6-predictions-replay.json": "8baf222e11cfff66f9436f14d46841ecd1dffb13d7d14f30501eb8b58a3faaa2",
+  "docs/observations/ci-runs/46579251759/provenance.json": "7db7d0aeab7df2b4b277f9f069e0f82bf7d3c2ef0c5b947369fb415a30f3726f",
+  "docs/observations/ci-runs/46611510692/dinov2-reextraction.json": "d14e68c3b0426c1d3e2ea04be1c1bc73729446ccdcc2d64ceb6656f989ddfe0e",
+  "docs/observations/ci-runs/46611510692/h6-predictions-replay.json": "cdaceaf7b6e3b12928972c6e138c1da9b351fa3efdbf8faee3d43f446a1237ad",
+  "docs/observations/ci-runs/46611510692/provenance.json": "3a37e43552ad5f8ca4217482c32e86248f1090055b3c2f7760eb7ee9c8a96e67"
+ },
+ "retake_rollback": "if this retake itself is wrong, reverse it with a new commit restoring the prior rehearsal, packet and dependent dossier bytes; never rewrite the earlier committed rehearsal or any pushed evidence",
+ "schema": "vernier.ci-held-run-history-rehearsal.v3",
+ "taken_utc": "2026-12-06T02:11:34Z"
 }
