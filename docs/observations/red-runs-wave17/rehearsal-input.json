@@ -1,0 +1,453 @@
+{
+  "fetched_at": "2026-12-06T05:55:18Z",
+  "github_api": {
+    "fields": "selected fields returned by the GitHub Actions API; no log text is included",
+    "jobs_urls": {
+      "47604959066": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/47604959066/jobs?per_page=100"
+    },
+    "run_urls": {
+      "47604959066": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/47604959066"
+    }
+  },
+  "purpose": "Input to a scratch rehearsal of evidence handling for the wave-17 red pushed head, extending the wave-16 rehearsal to the full five-run red set the real close owes. It is not docs/CI-RUNS.json, not docs/CI-RED-HISTORY.json, and not an observation appended to either.",
+  "repository": "caiotheodoro/vernier",
+  "schema": "vernier.w17_red_run_rehearsal_input.v1",
+  "verifier_report": {
+    "path": "/home/ubuntu/repos/hillclimb-notes/w17-reports/vernier-verifier.md",
+    "quotes": [
+      "Run `47604959066` completed failure.",
+      "The wave-17 push adds run `47604959066` as a fifth completed red run owed to the real close.",
+      "The wave-15 rescue, three wave-16 heads and now the wave-17 pushed head are all completed red pushed history absent from the real run record/red ledger.",
+      "`docs/CI-RUNS.json` and `docs/CI-RED-HISTORY.json` still lack all four older runs",
+      "both hosted jobs fail release hygiene because wave-17 content added forbidden zip artifacts and pushed a boundary comparison JSON over the tracked-file cap",
+      "`docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json` is 1,080,777 bytes, over the 1 MiB cap and not in `LARGE_ALLOWED`",
+      "three `docs/archive/objects/*.zip` hosted validation-log artifacts are forbidden file types",
+      "The independent focused batch ended **207 passed, 2 failed**.",
+      "disclosure is not completion",
+      "a3fe20ab6b7ad74ecb112788992641ba19a420bf"
+    ],
+    "sha256": "f45566b72fad8c0ef08e1a889b612be98c40208a65da48c728ad00242d8aaac3",
+    "status": "authoritative wave-17 independent verification, verdict needs-fix",
+    "wave17_run_evidence": {
+      "failing_steps": {
+        "space": "release hygiene on the built Space",
+        "validate": "make validate (self-attributing validation log)"
+      },
+      "focused_batch": {
+        "failed": 2,
+        "passed": 207
+      },
+      "release_hygiene_refusals": {
+        "forbidden_zip_objects": 3,
+        "oversize_bytes": 1080777,
+        "oversize_json": "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json"
+      },
+      "validate_never_reached_the_test_suite": true
+    }
+  },
+  "w16_input": {
+    "carries": "the three red wave-16 pushed heads and the wave-15 rescue run, validated there against the wave-16 verifier report",
+    "path": "docs/observations/red-runs-wave16/rehearsal-input.json",
+    "sha256": "4c31a6eb25d9ec44838063b8d87451e6e99b4adedb93e7870ee1a8c219221c40"
+  },
+  "wave17_run": {
+    "jobs": [
+      {
+        "completed_at": "2026-12-06T03:49:00Z",
+        "conclusion": "success",
+        "html_url": "https://github.com/caiotheodoro/vernier/actions/runs/47604959066/job/145941366001",
+        "id": 145941366001,
+        "name": "history",
+        "run_id": 47604959066,
+        "started_at": "2026-12-06T03:46:52Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-06T03:46:54Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-06T03:46:53Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:46:57Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "number": 2,
+            "started_at": "2026-12-06T03:46:54Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:46:57Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "number": 3,
+            "started_at": "2026-12-06T03:46:57Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:46:58Z",
+            "conclusion": "success",
+            "name": "privacy gate (work tree and full history)",
+            "number": 4,
+            "started_at": "2026-12-06T03:46:57Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:48:57Z",
+            "conclusion": "success",
+            "name": "secret scan (work tree and full history)",
+            "number": 5,
+            "started_at": "2026-12-06T03:46:58Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:48:57Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "number": 9,
+            "started_at": "2026-12-06T03:48:57Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:48:57Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "number": 10,
+            "started_at": "2026-12-06T03:48:57Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:48:57Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 11,
+            "started_at": "2026-12-06T03:48:57Z",
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "completed_at": "2026-12-06T03:47:27Z",
+        "conclusion": "failure",
+        "html_url": "https://github.com/caiotheodoro/vernier/actions/runs/47604959066/job/145941365799",
+        "id": 145941365799,
+        "name": "space",
+        "run_id": 47604959066,
+        "started_at": "2026-12-06T03:46:53Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-06T03:46:56Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-06T03:46:54Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:47:01Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "number": 2,
+            "started_at": "2026-12-06T03:46:56Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:47:10Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+            "number": 3,
+            "started_at": "2026-12-06T03:47:01Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:47:10Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "number": 4,
+            "started_at": "2026-12-06T03:47:10Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:47:18Z",
+            "conclusion": "success",
+            "name": "Run npm ci",
+            "number": 5,
+            "started_at": "2026-12-06T03:47:10Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:47:22Z",
+            "conclusion": "success",
+            "name": "Run npm run build",
+            "number": 6,
+            "started_at": "2026-12-06T03:47:18Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:47:25Z",
+            "conclusion": "failure",
+            "name": "release hygiene on the built Space",
+            "number": 7,
+            "started_at": "2026-12-06T03:47:22Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:47:25Z",
+            "conclusion": "skipped",
+            "name": "the built Space is the bytes the publish plan names",
+            "number": 8,
+            "started_at": "2026-12-06T03:47:25Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:47:25Z",
+            "conclusion": "skipped",
+            "name": "install what staging and loading the package need",
+            "number": 9,
+            "started_at": "2026-12-06T03:47:25Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:47:25Z",
+            "conclusion": "skipped",
+            "name": "the publish package rebuilds offline as the plan's bytes",
+            "number": 10,
+            "started_at": "2026-12-06T03:47:25Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:47:25Z",
+            "conclusion": "skipped",
+            "name": "the rebuilt package verifies",
+            "number": 11,
+            "started_at": "2026-12-06T03:47:25Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:47:25Z",
+            "conclusion": "skipped",
+            "name": "the upload path, dry, issues the plan's commits and sends nothing",
+            "number": 12,
+            "started_at": "2026-12-06T03:47:25Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:47:25Z",
+            "conclusion": "skipped",
+            "name": "every dataset config in the package loads as the committed record says",
+            "number": 13,
+            "started_at": "2026-12-06T03:47:25Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:47:25Z",
+            "conclusion": "skipped",
+            "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "number": 24,
+            "started_at": "2026-12-06T03:47:25Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:47:25Z",
+            "conclusion": "skipped",
+            "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+            "number": 25,
+            "started_at": "2026-12-06T03:47:25Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:47:25Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "number": 26,
+            "started_at": "2026-12-06T03:47:25Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:47:25Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 27,
+            "started_at": "2026-12-06T03:47:25Z",
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "completed_at": "2026-12-06T03:49:13Z",
+        "conclusion": "failure",
+        "html_url": "https://github.com/caiotheodoro/vernier/actions/runs/47604959066/job/145941365967",
+        "id": 145941365967,
+        "name": "validate",
+        "run_id": 47604959066,
+        "started_at": "2026-12-06T03:46:52Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-06T03:46:53Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-06T03:46:53Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:46:56Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "number": 2,
+            "started_at": "2026-12-06T03:46:53Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:46:56Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "number": 3,
+            "started_at": "2026-12-06T03:46:56Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:46:56Z",
+            "conclusion": "success",
+            "name": "Run python -m pip install --upgrade pip",
+            "number": 4,
+            "started_at": "2026-12-06T03:46:56Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:48:42Z",
+            "conclusion": "success",
+            "name": "Run pip install -e \".[dev,data,stats,probes,judges,cloud]\" -c constraints.txt",
+            "number": 5,
+            "started_at": "2026-12-06T03:46:56Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:48:45Z",
+            "conclusion": "success",
+            "name": "freeze gate (manifest, and no frozen path or registered record changed since the base)",
+            "number": 6,
+            "started_at": "2026-12-06T03:48:42Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:48:45Z",
+            "conclusion": "success",
+            "name": "the workflow still covers what it must (triggers, required steps, hardening)",
+            "number": 7,
+            "started_at": "2026-12-06T03:48:45Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:48:53Z",
+            "conclusion": "success",
+            "name": "ppi surface stage record (an observation, never a verdict)",
+            "number": 8,
+            "started_at": "2026-12-06T03:48:45Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:49:09Z",
+            "conclusion": "failure",
+            "name": "make validate (self-attributing validation log)",
+            "number": 9,
+            "started_at": "2026-12-06T03:48:53Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:49:09Z",
+            "conclusion": "skipped",
+            "name": "deterministic artifacts, and the DINOv2 re-extraction against the committed features",
+            "number": 10,
+            "started_at": "2026-12-06T03:49:09Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:49:09Z",
+            "conclusion": "skipped",
+            "name": "nothing the gates ran left the tree changed",
+            "number": 11,
+            "started_at": "2026-12-06T03:49:09Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:49:10Z",
+            "conclusion": "success",
+            "name": "provenance record",
+            "number": 12,
+            "started_at": "2026-12-06T03:49:09Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:49:10Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "number": 13,
+            "started_at": "2026-12-06T03:49:10Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:49:11Z",
+            "conclusion": "success",
+            "name": "validation log artifact",
+            "number": 14,
+            "started_at": "2026-12-06T03:49:10Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:49:11Z",
+            "conclusion": "skipped",
+            "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+            "number": 27,
+            "started_at": "2026-12-06T03:49:11Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:49:11Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "number": 28,
+            "started_at": "2026-12-06T03:49:11Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-06T03:49:11Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 29,
+            "started_at": "2026-12-06T03:49:11Z",
+            "status": "completed"
+          }
+        ]
+      }
+    ],
+    "run": {
+      "conclusion": "failure",
+      "created_at": "2026-12-06T03:46:49Z",
+      "display_title": "integrate: account for the seventeenth wave composition",
+      "event": "push",
+      "head_branch": "hillclimb/w17-integrated-vernier",
+      "head_sha": "a3fe20ab6b7ad74ecb112788992641ba19a420bf",
+      "html_url": "https://github.com/caiotheodoro/vernier/actions/runs/47604959066",
+      "id": 47604959066,
+      "jobs_url": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/47604959066/jobs",
+      "logs_url": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/47604959066/logs",
+      "name": "validate",
+      "path": ".github/workflows/ci.yml",
+      "previous_attempt_url": null,
+      "pull_requests": [],
+      "run_attempt": 1,
+      "run_number": 324,
+      "run_started_at": "2026-12-06T03:46:49Z",
+      "status": "completed",
+      "updated_at": "2026-12-06T03:49:13Z",
+      "url": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/47604959066",
+      "workflow_id": 350462907
+    }
+  },
+  "workflow": ".github/workflows/ci.yml"
+}

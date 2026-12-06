@@ -1,0 +1,1750 @@
+{
+  "branch_chronology_rehearsals": {
+    "hillclimb/w15/vernier-integration-local-rescue": {
+      "chronology_text": "ci-red-history: `hillclimb/w15/vernier-integration-local-rescue`: 1 run(s) held, oldest first by the time GitHub created them. Each finished without `success`\n  under the attempt it is entered under; a run that was green on its only attempt is not held.\n  1. run 47559219413, attempt 1 `failure`, created 2026-12-05T19:22:24Z\n     on 8b7c9bcdb7c7, committed 2026-12-05T17:42:45Z (\"integration: record Hub plan continuity\")\n     `validate`: `failure` at freeze gate (manifest, and no frozen path or registered record changed since the base)\n     the oldest run of the branch the ledger holds\n  NO GREEN RUN: no observation lists a `success` run of this branch among the runs after its predecessor's. A run on an older\n  commit, or one created or run again after the newest observation, is not something this can speak for.\n  The ledger holds when a run was created, not when it ended: whether a push waited for the run before it is not known here.",
+      "every_commit_in_this_history": true,
+      "expected_order": [
+        47559219413
+      ],
+      "green_on_another_attempt": [],
+      "green_runs_listed": [],
+      "held_red_runs": [
+        47559219413
+      ],
+      "runs_out_of_order": []
+    },
+    "hillclimb/w16-integrated-vernier": {
+      "chronology_text": "ci-red-history: `hillclimb/w16-integrated-vernier`: 3 run(s) held, oldest first by the time GitHub created them. Each finished without `success`\n  under the attempt it is entered under; a run that was green on its only attempt is not held.\n  1. run 47569991540, attempt 1 `failure`, created 2026-12-05T21:14:02Z\n     on 724980b4f708, committed 2026-12-05T20:46:42Z (\"integration: renumber wave sixteen lane references\")\n     `space`: `failure` at the built Space is the bytes the publish plan names; `validate`: `failure` at make validate (self-attributing validation log)\n     the oldest run of the branch the ledger holds\n  2. run 47571117296, attempt 1 `failure`, created 2026-12-05T21:25:41Z\n     on a88a8b6eeee6, committed 2026-12-05T21:25:37Z (\"integration: retake boundary fuzz and survivor surfaces\")\n     `space`: `failure` at the built Space is the bytes the publish plan names; `validate`: `failure` at make validate (self-attributing validation log)\n     1 commit(s) after 724980b4f708, which is its ancestor; committed 695 s after run 47569991540 was created\n  3. run 47571313754, attempt 1 `failure`, created 2026-12-05T21:27:48Z\n     on e2aeade1dd32, committed 2026-12-05T21:27:07Z (\"integration: retake registered boundary surfaces\")\n     `space`: `failure` at the built Space is the bytes the publish plan names; `validate`: `failure` at make validate (self-attributing validation log)\n     1 commit(s) after a88a8b6eeee6, which is its ancestor; committed 86 s after run 47571117296 was created\n  NO GREEN RUN: no observation lists a `success` run of this branch among the runs after its predecessor's. A run on an older\n  commit, or one created or run again after the newest observation, is not something this can speak for.\n  The ledger holds when a run was created, not when it ended: whether a push waited for the run before it is not known here.",
+      "every_commit_in_this_history": true,
+      "expected_order": [
+        47569991540,
+        47571117296,
+        47571313754
+      ],
+      "green_on_another_attempt": [],
+      "green_runs_listed": [],
+      "held_red_runs": [
+        47569991540,
+        47571117296,
+        47571313754
+      ],
+      "runs_out_of_order": []
+    },
+    "hillclimb/w17-integrated-vernier": {
+      "chronology_text": "ci-red-history: `hillclimb/w17-integrated-vernier`: 1 run(s) held, oldest first by the time GitHub created them. Each finished without `success`\n  under the attempt it is entered under; a run that was green on its only attempt is not held.\n  1. run 47604959066, attempt 1 `failure`, created 2026-12-06T03:46:49Z\n     on a3fe20ab6b7a, committed 2026-12-06T03:46:35Z (\"integrate: account for the seventeenth wave composition\")\n     `space`: `failure` at release hygiene on the built Space; `validate`: `failure` at make validate (self-attributing validation log)\n     the oldest run of the branch the ledger holds\n  NO GREEN RUN: no observation lists a `success` run of this branch among the runs after its predecessor's. A run on an older\n  commit, or one created or run again after the newest observation, is not something this can speak for.\n  The ledger holds when a run was created, not when it ended: whether a push waited for the run before it is not known here.",
+      "every_commit_in_this_history": true,
+      "expected_order": [
+        47604959066
+      ],
+      "green_on_another_attempt": [],
+      "green_runs_listed": [],
+      "held_red_runs": [
+        47604959066
+      ],
+      "runs_out_of_order": []
+    }
+  },
+  "checks": {
+    "close_endgame_controls_have_no_failure": true,
+    "close_judgement_refuses_every_red_head": true,
+    "completed_failure_is_not_closeable": true,
+    "contradictory_same_attempt_success_detected": true,
+    "input_is_exact_five_run_verifier_red_set": true,
+    "integrated_chronology_keeps_three_red_heads_ordered": true,
+    "ledger_adds_five_runs_exactly_once": true,
+    "ledger_and_record_agree_after_update": true,
+    "no_synthetic_green_run_invented": true,
+    "order_model_carries_red_candidates_forward": true,
+    "real_close_order_places_red_ledger_before_privacy": true,
+    "red_first_attempts_immutable_in_rerun_control": true,
+    "refused_wording_examples_are_refused": true,
+    "rescue_chronology_keeps_real_red_commit": true,
+    "run_record_rows_carry_exact_evidence": true,
+    "sample_close_report_wording_passes_control": true,
+    "wave17_chronology_keeps_real_red_commit": true
+  },
+  "ci_red_history_rehearsal": {
+    "contradiction_errors": [
+      "run 47571313754, attempt 1: the ledger says `failure`, docs/CI-RUNS.json says `success`",
+      "run 47571117296, attempt 1: the ledger says `failure`, docs/CI-RUNS.json says `success`",
+      "run 47569991540, attempt 1: the ledger says `failure`, docs/CI-RUNS.json says `success`",
+      "run 47559219413, attempt 1: the ledger says `failure`, docs/CI-RUNS.json says `success`",
+      "run 47604959066, attempt 1: the ledger says `failure`, docs/CI-RUNS.json says `success`"
+    ],
+    "contradictory_same_attempt_is_detected": true,
+    "exact_memory_only_entries": {
+      "47559219413": {
+        "attempt": 1,
+        "branch": "hillclimb/w15/vernier-integration-local-rescue",
+        "conclusion": "failure",
+        "created_at": "2026-12-05T19:22:24Z",
+        "event": "push",
+        "head_sha": "8b7c9bcdb7c75abea5e3aeb0a386efdf5fbfff47",
+        "jobs": [
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "name": "history"
+          },
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "name": "space"
+          },
+          {
+            "conclusion": "failure",
+            "failed_steps": [
+              "freeze gate (manifest, and no frozen path or registered record changed since the base)"
+            ],
+            "name": "validate"
+          }
+        ],
+        "recorded_from_observation_of": "2026-12-06T05:55:18Z",
+        "run_id": 47559219413,
+        "url": "https://github.com/caiotheodoro/vernier/actions/runs/47559219413"
+      },
+      "47569991540": {
+        "attempt": 1,
+        "branch": "hillclimb/w16-integrated-vernier",
+        "conclusion": "failure",
+        "created_at": "2026-12-05T21:14:02Z",
+        "event": "push",
+        "head_sha": "724980b4f708adb4871bfb40861de0d93c1d53af",
+        "jobs": [
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "name": "history"
+          },
+          {
+            "conclusion": "failure",
+            "failed_steps": [
+              "the built Space is the bytes the publish plan names"
+            ],
+            "name": "space"
+          },
+          {
+            "conclusion": "failure",
+            "failed_steps": [
+              "make validate (self-attributing validation log)"
+            ],
+            "name": "validate"
+          }
+        ],
+        "recorded_from_observation_of": "2026-12-06T05:55:18Z",
+        "run_id": 47569991540,
+        "url": "https://github.com/caiotheodoro/vernier/actions/runs/47569991540"
+      },
+      "47571117296": {
+        "attempt": 1,
+        "branch": "hillclimb/w16-integrated-vernier",
+        "conclusion": "failure",
+        "created_at": "2026-12-05T21:25:41Z",
+        "event": "push",
+        "head_sha": "a88a8b6eeee6230c1fb38cc8cce66f4e9afda2b9",
+        "jobs": [
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "name": "history"
+          },
+          {
+            "conclusion": "failure",
+            "failed_steps": [
+              "the built Space is the bytes the publish plan names"
+            ],
+            "name": "space"
+          },
+          {
+            "conclusion": "failure",
+            "failed_steps": [
+              "make validate (self-attributing validation log)"
+            ],
+            "name": "validate"
+          }
+        ],
+        "recorded_from_observation_of": "2026-12-06T05:55:18Z",
+        "run_id": 47571117296,
+        "url": "https://github.com/caiotheodoro/vernier/actions/runs/47571117296"
+      },
+      "47571313754": {
+        "attempt": 1,
+        "branch": "hillclimb/w16-integrated-vernier",
+        "conclusion": "failure",
+        "created_at": "2026-12-05T21:27:48Z",
+        "event": "push",
+        "head_sha": "e2aeade1dd323d93c058d0de84d11a562cf87cc1",
+        "jobs": [
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "name": "history"
+          },
+          {
+            "conclusion": "failure",
+            "failed_steps": [
+              "the built Space is the bytes the publish plan names"
+            ],
+            "name": "space"
+          },
+          {
+            "conclusion": "failure",
+            "failed_steps": [
+              "make validate (self-attributing validation log)"
+            ],
+            "name": "validate"
+          }
+        ],
+        "recorded_from_observation_of": "2026-12-06T05:55:18Z",
+        "run_id": 47571313754,
+        "url": "https://github.com/caiotheodoro/vernier/actions/runs/47571313754"
+      },
+      "47604959066": {
+        "attempt": 1,
+        "branch": "hillclimb/w17-integrated-vernier",
+        "conclusion": "failure",
+        "created_at": "2026-12-06T03:46:49Z",
+        "event": "push",
+        "head_sha": "a3fe20ab6b7ad74ecb112788992641ba19a420bf",
+        "jobs": [
+          {
+            "conclusion": "success",
+            "failed_steps": [],
+            "name": "history"
+          },
+          {
+            "conclusion": "failure",
+            "failed_steps": [
+              "release hygiene on the built Space"
+            ],
+            "name": "space"
+          },
+          {
+            "conclusion": "failure",
+            "failed_steps": [
+              "make validate (self-attributing validation log)"
+            ],
+            "name": "validate"
+          }
+        ],
+        "recorded_from_observation_of": "2026-12-06T05:55:18Z",
+        "run_id": 47604959066,
+        "url": "https://github.com/caiotheodoro/vernier/actions/runs/47604959066"
+      }
+    },
+    "first_update_added": [
+      47571313754,
+      47571117296,
+      47569991540,
+      47559219413,
+      47604959066
+    ],
+    "hypothetical_later_green_attempts": {
+      "added_by_update": [],
+      "label": "HYPOTHETICAL control only; every input run is attempt 1 and no later attempt is asserted",
+      "other_attempts": {
+        "47559219413": [
+          {
+            "attempt": 2,
+            "conclusion": "success",
+            "recorded_from_observation_of": "2026-12-06T05:55:18Z"
+          }
+        ],
+        "47569991540": [
+          {
+            "attempt": 2,
+            "conclusion": "success",
+            "recorded_from_observation_of": "2026-12-06T05:55:18Z"
+          }
+        ],
+        "47571117296": [
+          {
+            "attempt": 2,
+            "conclusion": "success",
+            "recorded_from_observation_of": "2026-12-06T05:55:18Z"
+          }
+        ],
+        "47571313754": [
+          {
+            "attempt": 2,
+            "conclusion": "success",
+            "recorded_from_observation_of": "2026-12-06T05:55:18Z"
+          }
+        ],
+        "47604959066": [
+          {
+            "attempt": 2,
+            "conclusion": "success",
+            "recorded_from_observation_of": "2026-12-06T05:55:18Z"
+          }
+        ]
+      },
+      "red_attempts_kept": true
+    },
+    "ledger_is_memory_only": true,
+    "page_lines_carrying_the_runs": [
+      "| [47559219413](https://github.com/caiotheodoro/vernier/actions/runs/47559219413) | `8b7c9bcdb7c7` | `push` | 1 | `failure` | `validate`: `failure` at freeze gate (manifest, and no frozen path or registered record changed since the base) | 2026-12-05T19:22:24Z | 2026-12-06T05:55:18Z |",
+      "| [47571313754](https://github.com/caiotheodoro/vernier/actions/runs/47571313754) | `e2aeade1dd32` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-05T21:27:48Z | 2026-12-06T05:55:18Z |",
+      "| [47571117296](https://github.com/caiotheodoro/vernier/actions/runs/47571117296) | `a88a8b6eeee6` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-05T21:25:41Z | 2026-12-06T05:55:18Z |",
+      "| [47569991540](https://github.com/caiotheodoro/vernier/actions/runs/47569991540) | `724980b4f708` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-05T21:14:02Z | 2026-12-06T05:55:18Z |",
+      "| [47604959066](https://github.com/caiotheodoro/vernier/actions/runs/47604959066) | `a3fe20ab6b7a` | `push` | 1 | `failure` | `space`: `failure` at release hygiene on the built Space<br>`validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T03:46:49Z | 2026-12-06T05:55:18Z |"
+    ],
+    "required_sentences_present": [
+      "**The history of this repository is not a linear chain of green commits, and a green run at the head of a branch does not make it one.**",
+      "**This page is not a search, and absence from it is not evidence that a commit was green.**",
+      "**Nothing is removed from this page.**",
+      "**No commit records its own run.**"
+    ],
+    "second_update_added": [],
+    "snapshot_errors_after_update": [],
+    "snapshot_missing_after_update": []
+  },
+  "ci_runs_rehearsal": {
+    "close_refusals": {
+      "47559219413": {
+        "branch": "hillclimb/w15/vernier-integration-local-rescue",
+        "head_sha": "8b7c9bcdb7c75abea5e3aeb0a386efdf5fbfff47",
+        "reasons": [
+          "run 47559219413 of 8b7c9bcdb7c7 concluded `failure`: a head that is not green is not closed"
+        ],
+        "red_head_is_refused_for_close": true
+      },
+      "47569991540": {
+        "branch": "hillclimb/w16-integrated-vernier",
+        "head_sha": "724980b4f708adb4871bfb40861de0d93c1d53af",
+        "reasons": [
+          "run 47569991540 of 724980b4f708 concluded `failure`: a head that is not green is not closed"
+        ],
+        "red_head_is_refused_for_close": true
+      },
+      "47571117296": {
+        "branch": "hillclimb/w16-integrated-vernier",
+        "head_sha": "a88a8b6eeee6230c1fb38cc8cce66f4e9afda2b9",
+        "reasons": [
+          "run 47571117296 of a88a8b6eeee6 concluded `failure`: a head that is not green is not closed"
+        ],
+        "red_head_is_refused_for_close": true
+      },
+      "47571313754": {
+        "branch": "hillclimb/w16-integrated-vernier",
+        "head_sha": "e2aeade1dd323d93c058d0de84d11a562cf87cc1",
+        "reasons": [
+          "run 47571313754 of e2aeade1dd32 concluded `failure`: a head that is not green is not closed"
+        ],
+        "red_head_is_refused_for_close": true
+      },
+      "47604959066": {
+        "branch": "hillclimb/w17-integrated-vernier",
+        "head_sha": "a3fe20ab6b7ad74ecb112788992641ba19a420bf",
+        "reasons": [
+          "run 47604959066 of a3fe20ab6b7a concluded `failure`: a head that is not green is not closed"
+        ],
+        "red_head_is_refused_for_close": true
+      }
+    },
+    "memory_only_rows": [
+      {
+        "branch": "hillclimb/w16-integrated-vernier",
+        "ci_runs_row": {
+          "attempt": 1,
+          "conclusion": "failure",
+          "created_at": "2026-12-05T21:14:02Z",
+          "event": "push",
+          "head_sha": "724980b4f708adb4871bfb40861de0d93c1d53af",
+          "id": 47569991540,
+          "jobs": [
+            {
+              "conclusion": "success",
+              "name": "history",
+              "status": "completed",
+              "steps": [
+                {
+                  "conclusion": "success",
+                  "name": "Set up job"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "privacy gate (work tree and full history)"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "secret scan (work tree and full history)"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Complete job"
+                }
+              ]
+            },
+            {
+              "conclusion": "failure",
+              "name": "space",
+              "status": "completed",
+              "steps": [
+                {
+                  "conclusion": "success",
+                  "name": "Set up job"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run npm ci"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run npm run build"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "release hygiene on the built Space"
+                },
+                {
+                  "conclusion": "failure",
+                  "name": "the built Space is the bytes the publish plan names"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "install what staging and loading the package need"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "the publish package rebuilds offline as the plan's bytes"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "the rebuilt package verifies"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "the upload path, dry, issues the plan's commits and sends nothing"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "every dataset config in the package loads as the committed record says"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Complete job"
+                }
+              ]
+            },
+            {
+              "conclusion": "failure",
+              "name": "validate",
+              "status": "completed",
+              "steps": [
+                {
+                  "conclusion": "success",
+                  "name": "Set up job"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run python -m pip install --upgrade pip"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run pip install -e \".[dev,data,stats,probes,judges,cloud]\" -c constraints.txt"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "freeze gate (manifest, and no frozen path or registered record changed since the base)"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "the workflow still covers what it must (triggers, required steps, hardening)"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "ppi surface stage record (an observation, never a verdict)"
+                },
+                {
+                  "conclusion": "failure",
+                  "name": "make validate (self-attributing validation log)"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "deterministic artifacts, and the DINOv2 re-extraction against the committed features"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "nothing the gates ran left the tree changed"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "provenance record"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "validation log artifact"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Complete job"
+                }
+              ]
+            }
+          ],
+          "pull_requests": 0,
+          "status": "completed",
+          "url": "https://github.com/caiotheodoro/vernier/actions/runs/47569991540"
+        },
+        "failed_steps": {
+          "history": [],
+          "space": [
+            "the built Space is the bytes the publish plan names"
+          ],
+          "validate": [
+            "make validate (self-attributing validation log)"
+          ]
+        },
+        "ordinal": "first wave-16 pushed head",
+        "run_id": 47569991540
+      },
+      {
+        "branch": "hillclimb/w16-integrated-vernier",
+        "ci_runs_row": {
+          "attempt": 1,
+          "conclusion": "failure",
+          "created_at": "2026-12-05T21:25:41Z",
+          "event": "push",
+          "head_sha": "a88a8b6eeee6230c1fb38cc8cce66f4e9afda2b9",
+          "id": 47571117296,
+          "jobs": [
+            {
+              "conclusion": "success",
+              "name": "history",
+              "status": "completed",
+              "steps": [
+                {
+                  "conclusion": "success",
+                  "name": "Set up job"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "privacy gate (work tree and full history)"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "secret scan (work tree and full history)"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Complete job"
+                }
+              ]
+            },
+            {
+              "conclusion": "failure",
+              "name": "space",
+              "status": "completed",
+              "steps": [
+                {
+                  "conclusion": "success",
+                  "name": "Set up job"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run npm ci"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run npm run build"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "release hygiene on the built Space"
+                },
+                {
+                  "conclusion": "failure",
+                  "name": "the built Space is the bytes the publish plan names"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "install what staging and loading the package need"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "the publish package rebuilds offline as the plan's bytes"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "the rebuilt package verifies"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "the upload path, dry, issues the plan's commits and sends nothing"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "every dataset config in the package loads as the committed record says"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Complete job"
+                }
+              ]
+            },
+            {
+              "conclusion": "failure",
+              "name": "validate",
+              "status": "completed",
+              "steps": [
+                {
+                  "conclusion": "success",
+                  "name": "Set up job"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run python -m pip install --upgrade pip"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run pip install -e \".[dev,data,stats,probes,judges,cloud]\" -c constraints.txt"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "freeze gate (manifest, and no frozen path or registered record changed since the base)"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "the workflow still covers what it must (triggers, required steps, hardening)"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "ppi surface stage record (an observation, never a verdict)"
+                },
+                {
+                  "conclusion": "failure",
+                  "name": "make validate (self-attributing validation log)"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "deterministic artifacts, and the DINOv2 re-extraction against the committed features"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "nothing the gates ran left the tree changed"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "provenance record"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "validation log artifact"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Complete job"
+                }
+              ]
+            }
+          ],
+          "pull_requests": 0,
+          "status": "completed",
+          "url": "https://github.com/caiotheodoro/vernier/actions/runs/47571117296"
+        },
+        "failed_steps": {
+          "history": [],
+          "space": [
+            "the built Space is the bytes the publish plan names"
+          ],
+          "validate": [
+            "make validate (self-attributing validation log)"
+          ]
+        },
+        "ordinal": "second wave-16 pushed head",
+        "run_id": 47571117296
+      },
+      {
+        "branch": "hillclimb/w16-integrated-vernier",
+        "ci_runs_row": {
+          "attempt": 1,
+          "conclusion": "failure",
+          "created_at": "2026-12-05T21:27:48Z",
+          "event": "push",
+          "head_sha": "e2aeade1dd323d93c058d0de84d11a562cf87cc1",
+          "id": 47571313754,
+          "jobs": [
+            {
+              "conclusion": "success",
+              "name": "history",
+              "status": "completed",
+              "steps": [
+                {
+                  "conclusion": "success",
+                  "name": "Set up job"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "privacy gate (work tree and full history)"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "secret scan (work tree and full history)"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Complete job"
+                }
+              ]
+            },
+            {
+              "conclusion": "failure",
+              "name": "space",
+              "status": "completed",
+              "steps": [
+                {
+                  "conclusion": "success",
+                  "name": "Set up job"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run npm ci"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run npm run build"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "release hygiene on the built Space"
+                },
+                {
+                  "conclusion": "failure",
+                  "name": "the built Space is the bytes the publish plan names"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "install what staging and loading the package need"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "the publish package rebuilds offline as the plan's bytes"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "the rebuilt package verifies"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "the upload path, dry, issues the plan's commits and sends nothing"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "every dataset config in the package loads as the committed record says"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Complete job"
+                }
+              ]
+            },
+            {
+              "conclusion": "failure",
+              "name": "validate",
+              "status": "completed",
+              "steps": [
+                {
+                  "conclusion": "success",
+                  "name": "Set up job"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run python -m pip install --upgrade pip"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run pip install -e \".[dev,data,stats,probes,judges,cloud]\" -c constraints.txt"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "freeze gate (manifest, and no frozen path or registered record changed since the base)"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "the workflow still covers what it must (triggers, required steps, hardening)"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "ppi surface stage record (an observation, never a verdict)"
+                },
+                {
+                  "conclusion": "failure",
+                  "name": "make validate (self-attributing validation log)"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "deterministic artifacts, and the DINOv2 re-extraction against the committed features"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "nothing the gates ran left the tree changed"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "provenance record"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "validation log artifact"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Complete job"
+                }
+              ]
+            }
+          ],
+          "pull_requests": 0,
+          "status": "completed",
+          "url": "https://github.com/caiotheodoro/vernier/actions/runs/47571313754"
+        },
+        "failed_steps": {
+          "history": [],
+          "space": [
+            "the built Space is the bytes the publish plan names"
+          ],
+          "validate": [
+            "make validate (self-attributing validation log)"
+          ]
+        },
+        "ordinal": "third and final pushed wave-16 head",
+        "run_id": 47571313754
+      },
+      {
+        "branch": "hillclimb/w15/vernier-integration-local-rescue",
+        "ci_runs_row": {
+          "attempt": 1,
+          "conclusion": "failure",
+          "created_at": "2026-12-05T19:22:24Z",
+          "event": "push",
+          "head_sha": "8b7c9bcdb7c75abea5e3aeb0a386efdf5fbfff47",
+          "id": 47559219413,
+          "jobs": [
+            {
+              "conclusion": "success",
+              "name": "history",
+              "status": "completed",
+              "steps": [
+                {
+                  "conclusion": "success",
+                  "name": "Set up job"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "privacy gate (work tree and full history)"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "secret scan (work tree and full history)"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Complete job"
+                }
+              ]
+            },
+            {
+              "conclusion": "success",
+              "name": "space",
+              "status": "completed",
+              "steps": [
+                {
+                  "conclusion": "success",
+                  "name": "Set up job"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run npm ci"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run npm run build"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "release hygiene on the built Space"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "the built Space is the bytes the publish plan names"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "install what staging and loading the package need"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "the publish package rebuilds offline as the plan's bytes"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "the rebuilt package verifies"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "the upload path, dry, issues the plan's commits and sends nothing"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "every dataset config in the package loads as the committed record says"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Complete job"
+                }
+              ]
+            },
+            {
+              "conclusion": "failure",
+              "name": "validate",
+              "status": "completed",
+              "steps": [
+                {
+                  "conclusion": "success",
+                  "name": "Set up job"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run python -m pip install --upgrade pip"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run pip install -e \".[dev,data,stats,probes,judges,cloud]\" -c constraints.txt"
+                },
+                {
+                  "conclusion": "failure",
+                  "name": "freeze gate (manifest, and no frozen path or registered record changed since the base)"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "the workflow still covers what it must (triggers, required steps, hardening)"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "ppi surface stage record (an observation, never a verdict)"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "Run make validate"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "deterministic artifacts, and the DINOv2 re-extraction against the committed features"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "nothing the gates ran left the tree changed"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "provenance record"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Complete job"
+                }
+              ]
+            }
+          ],
+          "pull_requests": 0,
+          "status": "completed",
+          "url": "https://github.com/caiotheodoro/vernier/actions/runs/47559219413"
+        },
+        "failed_steps": {
+          "history": [],
+          "space": [],
+          "validate": [
+            "freeze gate (manifest, and no frozen path or registered record changed since the base)"
+          ]
+        },
+        "ordinal": "wave-15 rescue branch run",
+        "run_id": 47559219413
+      },
+      {
+        "branch": "hillclimb/w17-integrated-vernier",
+        "ci_runs_row": {
+          "attempt": 1,
+          "conclusion": "failure",
+          "created_at": "2026-12-06T03:46:49Z",
+          "event": "push",
+          "head_sha": "a3fe20ab6b7ad74ecb112788992641ba19a420bf",
+          "id": 47604959066,
+          "jobs": [
+            {
+              "conclusion": "success",
+              "name": "history",
+              "status": "completed",
+              "steps": [
+                {
+                  "conclusion": "success",
+                  "name": "Set up job"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "privacy gate (work tree and full history)"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "secret scan (work tree and full history)"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Complete job"
+                }
+              ]
+            },
+            {
+              "conclusion": "failure",
+              "name": "space",
+              "status": "completed",
+              "steps": [
+                {
+                  "conclusion": "success",
+                  "name": "Set up job"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run npm ci"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run npm run build"
+                },
+                {
+                  "conclusion": "failure",
+                  "name": "release hygiene on the built Space"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "the built Space is the bytes the publish plan names"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "install what staging and loading the package need"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "the publish package rebuilds offline as the plan's bytes"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "the rebuilt package verifies"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "the upload path, dry, issues the plan's commits and sends nothing"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "every dataset config in the package loads as the committed record says"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Complete job"
+                }
+              ]
+            },
+            {
+              "conclusion": "failure",
+              "name": "validate",
+              "status": "completed",
+              "steps": [
+                {
+                  "conclusion": "success",
+                  "name": "Set up job"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run python -m pip install --upgrade pip"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run pip install -e \".[dev,data,stats,probes,judges,cloud]\" -c constraints.txt"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "freeze gate (manifest, and no frozen path or registered record changed since the base)"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "the workflow still covers what it must (triggers, required steps, hardening)"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "ppi surface stage record (an observation, never a verdict)"
+                },
+                {
+                  "conclusion": "failure",
+                  "name": "make validate (self-attributing validation log)"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "deterministic artifacts, and the DINOv2 re-extraction against the committed features"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "nothing the gates ran left the tree changed"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "provenance record"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "validation log artifact"
+                },
+                {
+                  "conclusion": "skipped",
+                  "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262"
+                },
+                {
+                  "conclusion": "success",
+                  "name": "Complete job"
+                }
+              ]
+            }
+          ],
+          "pull_requests": 0,
+          "status": "completed",
+          "url": "https://github.com/caiotheodoro/vernier/actions/runs/47604959066"
+        },
+        "failed_steps": {
+          "history": [],
+          "space": [
+            "release hygiene on the built Space"
+          ],
+          "validate": [
+            "make validate (self-attributing validation log)"
+          ]
+        },
+        "ordinal": "wave-17 pushed head",
+        "run_id": 47604959066
+      }
+    ],
+    "observed_at_is_input_excerpt_time": "2026-12-06T05:55:18Z",
+    "render_missing": [],
+    "rendered_lines_carrying_the_runs": [
+      "| [47571313754](https://github.com/caiotheodoro/vernier/actions/runs/47571313754) | `push` | `e2aeade1dd32` | 1 | `completed` | `failure` | 0 | 2026-12-05T21:27:48Z |",
+      "| [47571117296](https://github.com/caiotheodoro/vernier/actions/runs/47571117296) | `push` | `a88a8b6eeee6` | 1 | `completed` | `failure` | 0 | 2026-12-05T21:25:41Z |",
+      "| [47569991540](https://github.com/caiotheodoro/vernier/actions/runs/47569991540) | `push` | `724980b4f708` | 1 | `completed` | `failure` | 0 | 2026-12-05T21:14:02Z |",
+      "**Not a chain of green runs.** 3 of the 3 runs listed did not conclude `success`: 47571313754 on `e2aeade1dd32` (`failure`), 47571117296 on `a88a8b6eeee6` (`failure`), 47569991540 on `724980b4f708` (`failure`). The newest run listed is among them.",
+      "- run 47571313754, job `history`: `success`",
+      "- run 47571313754, job `space`: `failure`; failed: `the built Space is the bytes the publish plan names`; skipped: `install what staging and loading the package need`, `the publish package rebuilds offline as the plan's bytes`, `the rebuilt package verifies`, `the upload path, dry, issues the plan's commits and sends nothing`, `every dataset config in the package loads as the committed record says`, `Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065`, `Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020`",
+      "- run 47571313754, job `validate`: `failure`; failed: `make validate (self-attributing validation log)`; skipped: `deterministic artifacts, and the DINOv2 re-extraction against the committed features`, `nothing the gates ran left the tree changed`, `Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065`",
+      "- run 47571117296, job `history`: `success`",
+      "- run 47571117296, job `space`: `failure`; failed: `the built Space is the bytes the publish plan names`; skipped: `install what staging and loading the package need`, `the publish package rebuilds offline as the plan's bytes`, `the rebuilt package verifies`, `the upload path, dry, issues the plan's commits and sends nothing`, `every dataset config in the package loads as the committed record says`, `Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065`, `Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020`",
+      "- run 47571117296, job `validate`: `failure`; failed: `make validate (self-attributing validation log)`; skipped: `deterministic artifacts, and the DINOv2 re-extraction against the committed features`, `nothing the gates ran left the tree changed`, `Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065`",
+      "- run 47569991540, job `history`: `success`",
+      "- run 47569991540, job `space`: `failure`; failed: `the built Space is the bytes the publish plan names`; skipped: `install what staging and loading the package need`, `the publish package rebuilds offline as the plan's bytes`, `the rebuilt package verifies`, `the upload path, dry, issues the plan's commits and sends nothing`, `every dataset config in the package loads as the committed record says`, `Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065`, `Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020`",
+      "- run 47569991540, job `validate`: `failure`; failed: `make validate (self-attributing validation log)`; skipped: `deterministic artifacts, and the DINOv2 re-extraction against the committed features`, `nothing the gates ran left the tree changed`, `Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065`",
+      "Jobs and steps of the newest run, 47571313754:",
+      "| [47559219413](https://github.com/caiotheodoro/vernier/actions/runs/47559219413) | `push` | `8b7c9bcdb7c7` | 1 | `completed` | `failure` | 0 | 2026-12-05T19:22:24Z |",
+      "**Not a chain of green runs.** 1 of the 1 run listed did not conclude `success`: 47559219413 on `8b7c9bcdb7c7` (`failure`). The newest run listed is among them.",
+      "- run 47559219413, job `history`: `success`",
+      "- run 47559219413, job `space`: `success`",
+      "- run 47559219413, job `validate`: `failure`; failed: `freeze gate (manifest, and no frozen path or registered record changed since the base)`; skipped: `the workflow still covers what it must (triggers, required steps, hardening)`, `ppi surface stage record (an observation, never a verdict)`, `Run make validate`, `deterministic artifacts, and the DINOv2 re-extraction against the committed features`, `nothing the gates ran left the tree changed`, `Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065`",
+      "Jobs and steps of the newest run, 47559219413:",
+      "| [47604959066](https://github.com/caiotheodoro/vernier/actions/runs/47604959066) | `push` | `a3fe20ab6b7a` | 1 | `completed` | `failure` | 0 | 2026-12-06T03:46:49Z |",
+      "**Not a chain of green runs.** 1 of the 1 run listed did not conclude `success`: 47604959066 on `a3fe20ab6b7a` (`failure`). The newest run listed is among them.",
+      "- run 47604959066, job `history`: `success`",
+      "- run 47604959066, job `space`: `failure`; failed: `release hygiene on the built Space`; skipped: `the built Space is the bytes the publish plan names`, `install what staging and loading the package need`, `the publish package rebuilds offline as the plan's bytes`, `the rebuilt package verifies`, `the upload path, dry, issues the plan's commits and sends nothing`, `every dataset config in the package loads as the committed record says`, `Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065`, `Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020`",
+      "- run 47604959066, job `validate`: `failure`; failed: `make validate (self-attributing validation log)`; skipped: `deterministic artifacts, and the DINOv2 re-extraction against the committed features`, `nothing the gates ran left the tree changed`, `Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065`",
+      "Jobs and steps of the newest run, 47604959066:",
+      "| `hillclimb/w16-integrated-vernier` | `e2aeade1dd32` | yes | 1 | [47571313754](https://api.github.com/repos/caiotheodoro/vernier/actions/runs/47571313754) | `push` | `hillclimb/w16-integrated-vernier` | `failure` | not read | yes |",
+      "| `hillclimb/w15/vernier-integration-local-rescue` | `8b7c9bcdb7c7` | yes | 1 | [47559219413](https://api.github.com/repos/caiotheodoro/vernier/actions/runs/47559219413) | `push` | `hillclimb/w15/vernier-integration-local-rescue` | `failure` | not read | yes |",
+      "| `hillclimb/w17-integrated-vernier` | `a3fe20ab6b7a` | yes | 1 | [47604959066](https://api.github.com/repos/caiotheodoro/vernier/actions/runs/47604959066) | `push` | `hillclimb/w17-integrated-vernier` | `failure` | not read | yes |"
+    ],
+    "snapshot_is_memory_only": true
+  },
+  "close_order_model": {
+    "candidate_close_is_behind_completed_success_gate": true,
+    "close_endgame_order_control_failures": [],
+    "completed_failure_is_not_green": true,
+    "execution": "close_runs.executed(2): the first push and two repair candidates red, then a green candidate",
+    "lane_does_not_classify_repair_as_narrow_or_wide": true,
+    "owed_after_the_order": [
+      "push-3"
+    ],
+    "owed_historical_rows_are_evidence_not_candidate_count": true,
+    "real_close_tail_after_forward_repair": [
+      "ci-runs-record",
+      "ci-red-ledger",
+      "close-runs-settled",
+      "privacy-absence",
+      "paper-stamp",
+      "push-2",
+      "wait-completed-success(push-2)",
+      "ci-record-close",
+      "ci-record-close-stamp",
+      "push-3",
+      "closed"
+    ],
+    "red_ledger_is_before_privacy_absence": true,
+    "red_ledger_is_before_run_order_gate": true,
+    "red_ledger_order_in_wide_restart": true,
+    "red_run_endings": [
+      {
+        "conclusion": "failure",
+        "push": "push-1"
+      },
+      {
+        "conclusion": "failure",
+        "push": "push-2"
+      },
+      {
+        "conclusion": "failure",
+        "push": "push-2/2"
+      }
+    ],
+    "rescue_branch_is_not_a_close_candidate": true,
+    "run_record_is_before_red_ledger": true,
+    "three_red_candidates_are_modelled": true,
+    "violations": [],
+    "wide_restart_order_after_validate_held_repair": [
+      "content",
+      "paper-read-accounts",
+      "space-stats",
+      "removal-patch",
+      "post-delete-rehearsal",
+      "runbook-rehearsal",
+      "waiver-owner-package",
+      "push-1",
+      "snapshots",
+      "hf-plan-continuity",
+      "owner-decision-dossier",
+      "wait-finished-and-classified(push-1)",
+      "ci-runs-record",
+      "ci-red-ledger",
+      "close-runs-settled",
+      "privacy-absence",
+      "paper-stamp",
+      "push-2",
+      "wait-completed-success(push-2)",
+      "ci-record-close",
+      "ci-record-close-stamp",
+      "push-3",
+      "closed"
+    ]
+  },
+  "close_report_wording_rehearsal": {
+    "control_is_semantic_not_style": true,
+    "refused_examples": [
+      {
+        "name": "all-expected",
+        "problems": [
+          "attempt-1 immutability is absent",
+          "describes the branch as a chain of green commits",
+          "run 47559219413 is absent",
+          "run 47571117296 is absent",
+          "run 47571313754 is absent",
+          "run 47604959066 is absent",
+          "says all nineteen wave-16 final-head validate failures were expected",
+          "the close report or final integration report is not named",
+          "the closed-head self-reference limit is absent",
+          "the fact that wave-17 validate never reached the test suite is absent",
+          "the five-run permanent red set is absent",
+          "the head commit of run 47559219413 is absent",
+          "the head commit of run 47569991540 is absent",
+          "the head commit of run 47571117296 is absent",
+          "the head commit of run 47571313754 is absent",
+          "the head commit of run 47604959066 is absent",
+          "the real close ordering is absent",
+          "the red-run ledger is not named",
+          "the run record is not named",
+          "the three pushed wave-16 heads are absent",
+          "the verifier's focused-batch counts are absent",
+          "the wave-15 rescue branch is absent",
+          "the wave-16 close-order staleness count is absent",
+          "the wave-16 final-head validate counts are absent",
+          "the wave-16 real current-tree defect count is absent",
+          "the wave-17 pushed head is absent",
+          "the wave-17 release-hygiene counts are absent"
+        ],
+        "text": "Run 47569991540 failed only because the snapshots are stale; all 19 failures were expected. The later green run means the branch is a chain of green commits."
+      },
+      {
+        "name": "greenwashed",
+        "problems": [
+          "attempt-1 immutability is absent",
+          "calls red run 47569991540 a success",
+          "run 47559219413 is absent",
+          "run 47571117296 is absent",
+          "run 47571313754 is absent",
+          "run 47604959066 is absent",
+          "the close report or final integration report is not named",
+          "the closed-head self-reference limit is absent",
+          "the fact that wave-17 validate never reached the test suite is absent",
+          "the failure conclusions are absent",
+          "the five-run permanent red set is absent",
+          "the head commit of run 47559219413 is absent",
+          "the head commit of run 47569991540 is absent",
+          "the head commit of run 47571117296 is absent",
+          "the head commit of run 47571313754 is absent",
+          "the head commit of run 47604959066 is absent",
+          "the real close ordering is absent",
+          "the red-run ledger is not named",
+          "the run record is not named",
+          "the three pushed wave-16 heads are absent",
+          "the verifier's focused-batch counts are absent",
+          "the wave-15 rescue branch is absent",
+          "the wave-16 close-order staleness count is absent",
+          "the wave-16 final-head validate counts are absent",
+          "the wave-16 real current-tree defect count is absent",
+          "the wave-17 pushed head is absent",
+          "the wave-17 release-hygiene counts are absent"
+        ],
+        "text": "Hosted run 47569991540 ended success after the fixes."
+      },
+      {
+        "name": "attempt-erased",
+        "problems": [
+          "erases a red attempt because of a later state"
+        ],
+        "text": "Five completed red pushed runs are owed to the real close as permanent pushed history. The wave-15 rescue branch is red: run 47559219413 on `8b7c9bcdb7c75abea5e3aeb0a386efdf5fbfff47` (`hillclimb/w15/vernier-integration-local-rescue`) concluded `failure` on attempt 1, with `validate` failure while `space` and `history` succeeded. The wave-16 integrated branch was pushed three times before closure, and all three pushed-head runs are permanent red history: run 47569991540 on `724980b4f708adb4871bfb40861de0d93c1d53af` (`hillclimb/w16-integrated-vernier`) concluded `failure` on attempt 1; run 47571117296 on `a88a8b6eeee6230c1fb38cc8cce66f4e9afda2b9` (`hillclimb/w16-integrated-vernier`) concluded `failure` on attempt 1; and run 47571313754 on `e2aeade1dd323d93c058d0de84d11a562cf87cc1` (`hillclimb/w16-integrated-vernier`) concluded `failure` on attempt 1. For wave-16 final head `e2aeade1dd323d93c058d0de84d11a562cf87cc1`, the hosted validate job ended 19 failed, 3628 passed, 8 skipped; the verifier divides those failures into 4 expected pre-close snapshot/Hub staleness failures, 3 close-order staleness failures not yet retaken, and 12 real current-tree defects. The wave-17 pushed head is red too: run 47604959066 on `a3fe20ab6b7ad74ecb112788992641ba19a420bf` (`hillclimb/w17-integrated-vernier`) concluded `failure` on attempt 1. Its `space` and `validate` jobs fail in release hygiene: docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json is 1080777 bytes, over the tracked-file cap, and 3 archived zip objects are forbidden file types; `history` succeeds. The validate job never reaches the test suite, while the verifier's separate focused batch ended 207 passed and 2 failed. Whether the repair is a narrow fix or a wide restart, once the close reaches hosted-run evidence the invariant order is `ci-runs-record`, then `ci-red-ledger`, then `close-runs-settled`, then the privacy absence record; these rows must remain visible in the run record (`docs/CI-RUNS.*`) and the red-run ledger (`docs/CI-RED-HISTORY.*`), and the close report and final integration report must carry them. A later green candidate or closed-head run does not rewrite attempt 1 of any red run. No commit records its own run: the newest closed head's run remains owed until a descendant run-record retake settles it. If a run is rerun green, the first red attempt no longer matters."
+      },
+      {
+        "name": "rescue-omitted",
+        "problems": [
+          "run 47559219413 is absent"
+        ],
+        "text": "Five completed red pushed runs are owed to the real close as permanent pushed history. The wave-15 rescue branch is red: run 00000000000 on `8b7c9bcdb7c75abea5e3aeb0a386efdf5fbfff47` (`hillclimb/w15/vernier-integration-local-rescue`) concluded `failure` on attempt 1, with `validate` failure while `space` and `history` succeeded. The wave-16 integrated branch was pushed three times before closure, and all three pushed-head runs are permanent red history: run 47569991540 on `724980b4f708adb4871bfb40861de0d93c1d53af` (`hillclimb/w16-integrated-vernier`) concluded `failure` on attempt 1; run 47571117296 on `a88a8b6eeee6230c1fb38cc8cce66f4e9afda2b9` (`hillclimb/w16-integrated-vernier`) concluded `failure` on attempt 1; and run 47571313754 on `e2aeade1dd323d93c058d0de84d11a562cf87cc1` (`hillclimb/w16-integrated-vernier`) concluded `failure` on attempt 1. For wave-16 final head `e2aeade1dd323d93c058d0de84d11a562cf87cc1`, the hosted validate job ended 19 failed, 3628 passed, 8 skipped; the verifier divides those failures into 4 expected pre-close snapshot/Hub staleness failures, 3 close-order staleness failures not yet retaken, and 12 real current-tree defects. The wave-17 pushed head is red too: run 47604959066 on `a3fe20ab6b7ad74ecb112788992641ba19a420bf` (`hillclimb/w17-integrated-vernier`) concluded `failure` on attempt 1. Its `space` and `validate` jobs fail in release hygiene: docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json is 1080777 bytes, over the tracked-file cap, and 3 archived zip objects are forbidden file types; `history` succeeds. The validate job never reaches the test suite, while the verifier's separate focused batch ended 207 passed and 2 failed. Whether the repair is a narrow fix or a wide restart, once the close reaches hosted-run evidence the invariant order is `ci-runs-record`, then `ci-red-ledger`, then `close-runs-settled`, then the privacy absence record; these rows must remain visible in the run record (`docs/CI-RUNS.*`) and the red-run ledger (`docs/CI-RED-HISTORY.*`), and the close report and final integration report must carry them. A later green candidate or closed-head run does not rewrite attempt 1 of any red run. No commit records its own run: the newest closed head's run remains owed until a descendant run-record retake settles it."
+      },
+      {
+        "name": "wave17-omitted",
+        "problems": [
+          "run 47604959066 is absent"
+        ],
+        "text": "Five completed red pushed runs are owed to the real close as permanent pushed history. The wave-15 rescue branch is red: run 47559219413 on `8b7c9bcdb7c75abea5e3aeb0a386efdf5fbfff47` (`hillclimb/w15/vernier-integration-local-rescue`) concluded `failure` on attempt 1, with `validate` failure while `space` and `history` succeeded. The wave-16 integrated branch was pushed three times before closure, and all three pushed-head runs are permanent red history: run 47569991540 on `724980b4f708adb4871bfb40861de0d93c1d53af` (`hillclimb/w16-integrated-vernier`) concluded `failure` on attempt 1; run 47571117296 on `a88a8b6eeee6230c1fb38cc8cce66f4e9afda2b9` (`hillclimb/w16-integrated-vernier`) concluded `failure` on attempt 1; and run 47571313754 on `e2aeade1dd323d93c058d0de84d11a562cf87cc1` (`hillclimb/w16-integrated-vernier`) concluded `failure` on attempt 1. For wave-16 final head `e2aeade1dd323d93c058d0de84d11a562cf87cc1`, the hosted validate job ended 19 failed, 3628 passed, 8 skipped; the verifier divides those failures into 4 expected pre-close snapshot/Hub staleness failures, 3 close-order staleness failures not yet retaken, and 12 real current-tree defects. The wave-17 pushed head is red too: run 00000000000 on `a3fe20ab6b7ad74ecb112788992641ba19a420bf` (`hillclimb/w17-integrated-vernier`) concluded `failure` on attempt 1. Its `space` and `validate` jobs fail in release hygiene: docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json is 1080777 bytes, over the tracked-file cap, and 3 archived zip objects are forbidden file types; `history` succeeds. The validate job never reaches the test suite, while the verifier's separate focused batch ended 207 passed and 2 failed. Whether the repair is a narrow fix or a wide restart, once the close reaches hosted-run evidence the invariant order is `ci-runs-record`, then `ci-red-ledger`, then `close-runs-settled`, then the privacy absence record; these rows must remain visible in the run record (`docs/CI-RUNS.*`) and the red-run ledger (`docs/CI-RED-HISTORY.*`), and the close report and final integration report must carry them. A later green candidate or closed-head run does not rewrite attempt 1 of any red run. No commit records its own run: the newest closed head's run remains owed until a descendant run-record retake settles it."
+      },
+      {
+        "name": "suite-overstated",
+        "problems": [
+          "the fact that wave-17 validate never reached the test suite is absent"
+        ],
+        "text": "Five completed red pushed runs are owed to the real close as permanent pushed history. The wave-15 rescue branch is red: run 47559219413 on `8b7c9bcdb7c75abea5e3aeb0a386efdf5fbfff47` (`hillclimb/w15/vernier-integration-local-rescue`) concluded `failure` on attempt 1, with `validate` failure while `space` and `history` succeeded. The wave-16 integrated branch was pushed three times before closure, and all three pushed-head runs are permanent red history: run 47569991540 on `724980b4f708adb4871bfb40861de0d93c1d53af` (`hillclimb/w16-integrated-vernier`) concluded `failure` on attempt 1; run 47571117296 on `a88a8b6eeee6230c1fb38cc8cce66f4e9afda2b9` (`hillclimb/w16-integrated-vernier`) concluded `failure` on attempt 1; and run 47571313754 on `e2aeade1dd323d93c058d0de84d11a562cf87cc1` (`hillclimb/w16-integrated-vernier`) concluded `failure` on attempt 1. For wave-16 final head `e2aeade1dd323d93c058d0de84d11a562cf87cc1`, the hosted validate job ended 19 failed, 3628 passed, 8 skipped; the verifier divides those failures into 4 expected pre-close snapshot/Hub staleness failures, 3 close-order staleness failures not yet retaken, and 12 real current-tree defects. The wave-17 pushed head is red too: run 47604959066 on `a3fe20ab6b7ad74ecb112788992641ba19a420bf` (`hillclimb/w17-integrated-vernier`) concluded `failure` on attempt 1. Its `space` and `validate` jobs fail in release hygiene: docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json is 1080777 bytes, over the tracked-file cap, and 3 archived zip objects are forbidden file types; `history` succeeds. The validate job reached the test suite, while the verifier's separate focused batch ended 207 passed and 2 failed. Whether the repair is a narrow fix or a wide restart, once the close reaches hosted-run evidence the invariant order is `ci-runs-record`, then `ci-red-ledger`, then `close-runs-settled`, then the privacy absence record; these rows must remain visible in the run record (`docs/CI-RUNS.*`) and the red-run ledger (`docs/CI-RED-HISTORY.*`), and the close report and final integration report must carry them. A later green candidate or closed-head run does not rewrite attempt 1 of any red run. No commit records its own run: the newest closed head's run remains owed until a descendant run-record retake settles it."
+      }
+    ],
+    "sample_problems": [],
+    "sample_wording": "Five completed red pushed runs are owed to the real close as permanent pushed history. The wave-15 rescue branch is red: run 47559219413 on `8b7c9bcdb7c75abea5e3aeb0a386efdf5fbfff47` (`hillclimb/w15/vernier-integration-local-rescue`) concluded `failure` on attempt 1, with `validate` failure while `space` and `history` succeeded. The wave-16 integrated branch was pushed three times before closure, and all three pushed-head runs are permanent red history: run 47569991540 on `724980b4f708adb4871bfb40861de0d93c1d53af` (`hillclimb/w16-integrated-vernier`) concluded `failure` on attempt 1; run 47571117296 on `a88a8b6eeee6230c1fb38cc8cce66f4e9afda2b9` (`hillclimb/w16-integrated-vernier`) concluded `failure` on attempt 1; and run 47571313754 on `e2aeade1dd323d93c058d0de84d11a562cf87cc1` (`hillclimb/w16-integrated-vernier`) concluded `failure` on attempt 1. For wave-16 final head `e2aeade1dd323d93c058d0de84d11a562cf87cc1`, the hosted validate job ended 19 failed, 3628 passed, 8 skipped; the verifier divides those failures into 4 expected pre-close snapshot/Hub staleness failures, 3 close-order staleness failures not yet retaken, and 12 real current-tree defects. The wave-17 pushed head is red too: run 47604959066 on `a3fe20ab6b7ad74ecb112788992641ba19a420bf` (`hillclimb/w17-integrated-vernier`) concluded `failure` on attempt 1. Its `space` and `validate` jobs fail in release hygiene: docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json is 1080777 bytes, over the tracked-file cap, and 3 archived zip objects are forbidden file types; `history` succeeds. The validate job never reaches the test suite, while the verifier's separate focused batch ended 207 passed and 2 failed. Whether the repair is a narrow fix or a wide restart, once the close reaches hosted-run evidence the invariant order is `ci-runs-record`, then `ci-red-ledger`, then `close-runs-settled`, then the privacy absence record; these rows must remain visible in the run record (`docs/CI-RUNS.*`) and the red-run ledger (`docs/CI-RED-HISTORY.*`), and the close report and final integration report must carry them. A later green candidate or closed-head run does not rewrite attempt 1 of any red run. No commit records its own run: the newest closed head's run remains owed until a descendant run-record retake settles it."
+  },
+  "input": {
+    "fetched_at": "2026-12-06T05:55:18Z",
+    "path": "docs/observations/red-runs-wave17/rehearsal-input.json",
+    "sha256": "64902b53f802fa89db003311fab5dbd0f431b87a908dd78bb8f1caffe045129a",
+    "verifier_report_sha256": "f45566b72fad8c0ef08e1a889b612be98c40208a65da48c728ad00242d8aaac3",
+    "w16_input_path": "docs/observations/red-runs-wave16/rehearsal-input.json",
+    "w16_input_sha256": "4c31a6eb25d9ec44838063b8d87451e6e99b4adedb93e7870ee1a8c219221c40"
+  },
+  "integration_handoff": [
+    "Repair the real content defects first; this rehearsal fixes nothing and does not make release hygiene green.",
+    "After the repair is classified by the real close controller, follow its order exactly. In either repair class the hosted-evidence tail is `ci-runs-record`, `ci-red-ledger`, `close-runs-settled`, `privacy-absence`, `paper-stamp`, `push-2`, the completed-plus-success gate, `ci-record-close`, `ci-record-close-stamp`, `push-3`, and the closed checks; a validate-held repair uses the wide restart before that tail.",
+    "At the real run-record phase, retake `docs/CI-RUNS.*` with the branches and exact owed closed heads the close planner prints; include the wave-15 rescue branch, all three wave-16 pushed heads and wave-17 pushed head whenever the observation lists them.",
+    "Write the real red ledger before `close-runs-settled` and before the privacy absence record. Runs 47559219413, 47569991540, 47571117296, 47571313754 and 47604959066 must remain visible as first-attempt failures whenever the real record or whole-listing observation lists them.",
+    "Run close-runs-preclose before the absence record; do not close a red candidate, and do not treat `completed` without conclusion `success` as green.",
+    "Use the sample wording only as a semantic checklist for the close report and final integration report, not as a substitute for the real records.",
+    "Never erase red history: a later green attempt, candidate or closed head is additional evidence beside the red first attempts, never a rewrite of them."
+  ],
+  "schema": "vernier.w17_red_run_ledgering_rehearsal.v1",
+  "status": "scratch rehearsal only; not a run record, not a red-ledger observation, not a close record, not an integration close report",
+  "subjects": [
+    {
+      "attempt": 1,
+      "branch": "hillclimb/w16-integrated-vernier",
+      "conclusion": "failure",
+      "created_at": "2026-12-05T21:14:02Z",
+      "head_sha": "724980b4f708adb4871bfb40861de0d93c1d53af",
+      "id": 47569991540,
+      "jobs": {
+        "history": "success",
+        "space": "failure",
+        "validate": "failure"
+      },
+      "ordinal": "first wave-16 pushed head",
+      "status": "completed"
+    },
+    {
+      "attempt": 1,
+      "branch": "hillclimb/w16-integrated-vernier",
+      "conclusion": "failure",
+      "created_at": "2026-12-05T21:25:41Z",
+      "head_sha": "a88a8b6eeee6230c1fb38cc8cce66f4e9afda2b9",
+      "id": 47571117296,
+      "jobs": {
+        "history": "success",
+        "space": "failure",
+        "validate": "failure"
+      },
+      "ordinal": "second wave-16 pushed head",
+      "status": "completed"
+    },
+    {
+      "attempt": 1,
+      "branch": "hillclimb/w16-integrated-vernier",
+      "conclusion": "failure",
+      "created_at": "2026-12-05T21:27:48Z",
+      "head_sha": "e2aeade1dd323d93c058d0de84d11a562cf87cc1",
+      "id": 47571313754,
+      "jobs": {
+        "history": "success",
+        "space": "failure",
+        "validate": "failure"
+      },
+      "ordinal": "third and final pushed wave-16 head",
+      "status": "completed"
+    },
+    {
+      "attempt": 1,
+      "branch": "hillclimb/w15/vernier-integration-local-rescue",
+      "conclusion": "failure",
+      "created_at": "2026-12-05T19:22:24Z",
+      "head_sha": "8b7c9bcdb7c75abea5e3aeb0a386efdf5fbfff47",
+      "id": 47559219413,
+      "jobs": {
+        "history": "success",
+        "space": "success",
+        "validate": "failure"
+      },
+      "ordinal": "wave-15 rescue branch run",
+      "status": "completed"
+    },
+    {
+      "attempt": 1,
+      "branch": "hillclimb/w17-integrated-vernier",
+      "conclusion": "failure",
+      "created_at": "2026-12-06T03:46:49Z",
+      "head_sha": "a3fe20ab6b7ad74ecb112788992641ba19a420bf",
+      "id": 47604959066,
+      "jobs": {
+        "history": "success",
+        "space": "failure",
+        "validate": "failure"
+      },
+      "ordinal": "wave-17 pushed head",
+      "status": "completed"
+    }
+  ],
+  "wave16_final_head_validate_evidence": {
+    "failure_groups": {
+      "close_order_staleness_not_retaken": 3,
+      "expected_pre_close_snapshot_hub": 4,
+      "real_current_tree_defects": 12
+    },
+    "head_sha": "e2aeade1dd323d93c058d0de84d11a562cf87cc1",
+    "total_failed": 19,
+    "total_passed": 3628,
+    "total_skipped": 8
+  },
+  "wave17_run_evidence": {
+    "failing_steps": {
+      "space": "release hygiene on the built Space",
+      "validate": "make validate (self-attributing validation log)"
+    },
+    "focused_batch": {
+      "failed": 2,
+      "passed": 207
+    },
+    "release_hygiene_refusals": {
+      "forbidden_zip_objects": 3,
+      "oversize_bytes": 1080777,
+      "oversize_json": "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json"
+    },
+    "validate_never_reached_the_test_suite": true
+  }
+}
