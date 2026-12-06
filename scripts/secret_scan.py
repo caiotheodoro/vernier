@@ -2,6 +2,8 @@
 
 `.gitignore` keeps `.env` out; nothing checked that a credential was not pasted into a tracked
 script, a cloud launcher, a notebook cell or a doc. This does, with no dependency beyond git.
+A one-member hosted validation-log zip is binary outside but text evidence inside, so its
+`validate.log` member is scanned in memory rather than skipped with other binary blobs (D252).
 
 A finding prints the rule, the location and a 12-hex digest of the match -- never the match.
 The rules are provider token shapes plus one assignment rule for the variables
@@ -18,6 +20,8 @@ import sys
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from pathlib import Path
+
+import validation_log_zip as vzip
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 
@@ -146,6 +150,19 @@ def _git(root: Path, *args: str) -> bytes:
     return proc.stdout
 
 
+def _validation_log_zip_text(data: bytes) -> str | None:
+    """The text of a one-member `validate.log` zip, if these bytes are that container.
+
+    Rule-15 validation-log artifacts are binary zip blobs whose evidence content is one text
+    log. Scanning only the outer bytes would silently skip that text. This helper does not
+    admit the file anywhere; release hygiene and the evidence archive decide that separately.
+    """
+    payload, error = vzip.single_member_payload(data)
+    if error is not None or payload is None:
+        return None
+    return payload.decode("utf-8", errors="replace")
+
+
 def scan_worktree(root: Path) -> tuple[list[Finding], int]:
     findings: list[Finding] = []
     scanned = 0
@@ -154,10 +171,17 @@ def scan_worktree(root: Path) -> tuple[list[Finding], int]:
         if not path.is_file() or path.is_symlink():
             continue
         data = path.read_bytes()
+        scan_path = rel
         if _is_binary(data):
-            continue
-        scanned += 1
-        findings.extend(scan_text(data.decode("utf-8", errors="replace"), rel))
+            nested = _validation_log_zip_text(data)
+            if nested is None:
+                continue
+            text = nested
+            scan_path = f"{rel}!{vzip.VALIDATION_LOG_MEMBER}"
+        else:
+            scanned += 1
+            text = data.decode("utf-8", errors="replace")
+        findings.extend(scan_text(text, scan_path))
     return findings, scanned
 
 
@@ -212,12 +236,18 @@ def scan_history(
     waived: list[Finding] = []
     scanned = 0
     for sha, data in _cat_blobs(root, blobs):
-        if _is_binary(data):
-            continue
-        scanned += 1
         path = blobs[sha]
-        text = data.decode("utf-8", errors="replace")
-        for finding in scan_text(text, path, where=f"blob {sha[:12]} ({path})"):
+        scan_path = path
+        if _is_binary(data):
+            nested = _validation_log_zip_text(data)
+            if nested is None:
+                continue
+            text = nested
+            scan_path = f"{path}!{vzip.VALIDATION_LOG_MEMBER}"
+        else:
+            scanned += 1
+            text = data.decode("utf-8", errors="replace")
+        for finding in scan_text(text, scan_path, where=f"blob {sha[:12]} ({scan_path})"):
             (waived if _waived(sha, data, finding, waivers) else findings).append(finding)
     return findings, scanned, waived
 

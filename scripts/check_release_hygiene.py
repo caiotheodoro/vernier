@@ -7,16 +7,27 @@ reordered so a later negation wins (it has happened here: see the `responses.jso
 promises that no image leaves except the Space's thumbnail atlas, and
 `scripts/export_hf_dataset.py` promises "No image bytes, ever". Those are checked here by
 content (magic bytes and embedded base64), not by file extension.
+
+The one archive-container exception is not textual on the outside: a rule-15 hosted
+validation-log artifact zip whose evidence payload is exactly one text `validate.log` (D252).
+That exception is scoped by content address, manifest kind, evidence semantics and container
+shape below; it is not a general permission to track zips.
 """
 
 from __future__ import annotations
 
 import argparse
 import fnmatch
+import hashlib
+import json
 import re
 import subprocess
 import sys
 from pathlib import Path
+from typing import Any
+
+import evidence_archive
+import validation_log_zip as vzip
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 
@@ -54,6 +65,71 @@ ALLOWED_PATHS: tuple[str, ...] = (
     "hf/package/model/*.joblib",
     "hf/package/space/atlas/*.webp",
 )
+
+# D252: one evidence-archive shape is exempt from the archive-extension rule. This is not a
+# general zip allowlist: the path must be the content-addressed object name of exactly one
+# manifest entry of kind `hosted-validation-log-artifact`, the entry and bytes must pass rule
+# 15 as `check-evidence-archive` defines it, and the container must be the simple one-member
+# shape whose text payload the privacy and secret scans also read. A zip failing any of that
+# remains forbidden even under docs/archive/objects/.
+_ARCHIVE_ZIP_OBJECT = re.compile(r"^docs/archive/objects/([0-9a-f]{64})\.zip$")
+
+
+def _hosted_validation_log_entries(root: Path) -> dict[str, list[dict[str, Any]]]:
+    """Manifest entries for hosted validation-log artifacts, indexed by object path.
+
+    A missing or malformed manifest simply means no exemptions; `check-evidence-archive` owns
+    the finding about the manifest itself.
+    """
+    try:
+        manifest = json.loads((root / evidence_archive.MANIFEST).read_text())
+    except (OSError, json.JSONDecodeError):
+        return {}
+    if not isinstance(manifest, dict):
+        return {}
+    objects = manifest.get("objects")
+    if not isinstance(objects, list):
+        return {}
+    entries: dict[str, list[dict[str, Any]]] = {}
+    for entry in objects:
+        if not isinstance(entry, dict) or entry.get("kind") != evidence_archive.HOSTED_VALIDATION_LOG:
+            continue
+        rel = entry.get("object")
+        if isinstance(rel, str):
+            entries.setdefault(rel, []).append(entry)
+    return entries
+
+
+def _is_exempted_validation_log_zip(rel: str, data: bytes, entries: dict[str, list[dict[str, Any]]]) -> bool:
+    """Whether `rel` is the narrow rule-15 evidence shape D252 exempts from `*.zip`."""
+    match = _ARCHIVE_ZIP_OBJECT.fullmatch(rel)
+    digest = hashlib.sha256(data).hexdigest()
+    if match is None or match.group(1) != digest:
+        return False
+    matching = entries.get(rel, [])
+    if len(matching) != 1:
+        return False
+    entry = matching[0]
+    if entry.get("sha256") != digest or entry.get("bytes") != len(data):
+        return False
+    # Rule 15 is the evidence semantics: exact served bytes, exactly one validate.log,
+    # canonical v2 provenance, API/run/artifact self-consistency and step/exit agreement.
+    # Passing it here does not replace `make check-evidence-archive`; it prevents this gate
+    # from admitting a zip merely because it sits under the archive directory.
+    if evidence_archive.hosted_validation_log_fields_errors(entry, data, {}):
+        return False
+    payload, container_error = vzip.single_member_payload(data)
+    if container_error is not None or payload is None:
+        return False
+    if vzip.simple_container_findings(data):
+        return False
+    # The payload is the text the privacy and secret scans read nested inside the zip. A NUL
+    # or inlined image makes the member non-textual for this gate even if a validator would
+    # tolerate those bytes in command output.
+    if b"\0" in payload[:8192] or _EMBEDDED.search(payload):
+        return False
+    return True
+
 
 # Trees built on this machine and published from it. Untracked, so scanned from disk if present.
 RELEASE_DIRS: tuple[str, ...] = ("hf", "space/dist")
@@ -93,18 +169,26 @@ def sniff(data: bytes) -> str | None:
     return None
 
 
-def check_file(root: Path, rel: str, *, size_cap: bool) -> list[str]:
+def check_file(
+    root: Path,
+    rel: str,
+    *,
+    size_cap: bool,
+    validation_log_entries: dict[str, list[dict[str, Any]]] | None = None,
+) -> list[str]:
     path = root / rel
     findings = []
     allowed = _matches(rel, ALLOWED_PATHS)
     if path.is_symlink():
         return [f"{rel}: symlink (a release copy may follow it out of the tree)"]
-    if _matches(rel.lower(), FORBIDDEN_NAMES) and not allowed:
+    data = path.read_bytes()
+    entries = validation_log_entries if validation_log_entries is not None else _hosted_validation_log_entries(root)
+    exempted_validation_log = _is_exempted_validation_log_zip(rel, data, entries)
+    if _matches(rel.lower(), FORBIDDEN_NAMES) and not (allowed or exempted_validation_log):
         findings.append(f"{rel}: forbidden file type")
     size = path.stat().st_size
     if size_cap and size > MAX_TRACKED_BYTES and not _matches(rel, LARGE_ALLOWED):
         findings.append(f"{rel}: {size} bytes exceeds the {MAX_TRACKED_BYTES}-byte cap and is not in LARGE_ALLOWED")
-    data = path.read_bytes()
     kind = sniff(data)
     if kind and not allowed:
         findings.append(f"{rel}: content is a {kind}, whatever its name says")
@@ -119,9 +203,10 @@ def check_tracked(root: Path) -> tuple[list[str], int, int]:
     for rel in _git_z(root, "ls-files", "-z", "-i", "-c", "--exclude-standard"):
         findings.append(f"{rel}: tracked although .gitignore ignores it")
     tracked = [p for p in _git_z(root, "ls-files", "-z") if (root / p).exists() or (root / p).is_symlink()]
+    validation_log_entries = _hosted_validation_log_entries(root)
     total = 0
     for rel in tracked:
-        findings.extend(check_file(root, rel, size_cap=True))
+        findings.extend(check_file(root, rel, size_cap=True, validation_log_entries=validation_log_entries))
         if not (root / rel).is_symlink():
             total += (root / rel).stat().st_size
     return findings, len(tracked), total
