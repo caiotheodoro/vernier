@@ -1,14 +1,16 @@
 """Execution-readiness package for the real post-delete validation rehearsal.
 
-    python3 scripts/postdelete_execution_readiness.py --write      # rewrite the package
-    python3 scripts/postdelete_execution_readiness.py --check      # byte-for-byte check
+    python3 scripts/postdelete_execution_readiness.py --write      # dependency-closed fixed-point rewrite
+    python3 scripts/postdelete_execution_readiness.py --check      # byte-for-byte and input-pin check
     python3 scripts/postdelete_execution_readiness.py --preflight  # cheap local readiness only
 
 The package binds the close-order position, the exact operator commands, the cascades those
 commands make stale, the failure branch, the log layout and the resource budget of the one
 heavyweight step: `history_waiver_followup.py rehearse-removal --validate`. It does not run
-that step. `--preflight` is deliberately limited to local facts and never invokes a test suite,
-a rehearsal, a network read or `make validate`.
+that step. The write side pins the transitive sibling-import dependency closure of its script
+entry points, refuses a dependency mutation during regeneration, and admits only two consecutive
+byte-identical writes. `--preflight` is deliberately limited to local facts and never invokes a
+test suite, a rehearsal, a network read or `make validate`.
 """
 
 from __future__ import annotations
@@ -19,6 +21,7 @@ import json
 import os
 import subprocess
 import sys
+from collections.abc import Callable
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -28,24 +31,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import close_chain as cc  # noqa: E402
 import history_waiver_followup as hwf  # noqa: E402
 import post_delete_cascade as pdc  # noqa: E402
+import postdelete_readiness_inputs as inputs  # noqa: E402
 import secret_scan  # noqa: E402
 
 _ROOT = Path(__file__).resolve().parent.parent
-JSON_PATH = Path("docs/POSTDELETE-EXECUTION-READINESS.json")
-MD_PATH = Path("docs/POSTDELETE-EXECUTION-READINESS.md")
+JSON_PATH = inputs.JSON_PATH
+MD_PATH = inputs.MD_PATH
 SCHEMA = "vernier.postdelete_execution_readiness/1"
-FULL_RUN = Path("docs/observations/waiver-rehearsal/d178-full-run.json")
-
-AUTHORITY_INPUTS = (
-    Path("Makefile"),
-    Path("scripts/close_chain.py"),
-    Path("scripts/history_waiver_followup.py"),
-    Path("scripts/history_waiver_cleanup.py"),
-    Path("scripts/waiver_rehearsal_chain.py"),
-    Path("scripts/waiver_rule_decision.py"),
-    Path("scripts/post_delete_cascade.py"),
-    FULL_RUN,
-)
+FULL_RUN = inputs.FULL_RUN
 
 # Every command is written for bash in the integration checkout. Variables set in the first
 # block are part of the command contract: later blocks use the same LOGDIR and do not rediscover it.
@@ -156,6 +149,10 @@ NON_CLAIMS = [
 ]
 
 
+class ReadinessError(RuntimeError):
+    """A regeneration control fired; the package it leaves is not admitted as current."""
+
+
 def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -258,6 +255,60 @@ def _resource_budget(root: Path) -> dict[str, Any]:
     }
 
 
+def authority_input_paths(root: Path) -> tuple[Path, ...]:
+    """The current dependency-closed input surface under `root`."""
+    return inputs.authority_input_paths(root)
+
+
+def _authority_rows(root: Path) -> list[dict[str, str]]:
+    return [{"path": str(path), "sha256": _sha256_file(root, path)} for path in authority_input_paths(root)]
+
+
+def _authority_fingerprint(root: Path) -> str:
+    return json.dumps(_authority_rows(root), sort_keys=True)
+
+
+def authority_pin_drift(root: Path) -> list[str]:
+    """Exactly which authority-input pins of the committed JSON are not of this tree.
+
+    This diagnostic reads the committed artifact as evidence and compares its pin table with
+    the dependency closure computed now. It is deliberately more specific than the byte check:
+    a merge that moves `Makefile`, `close_chain.py`, or a transitive history script is named by
+    path rather than hidden inside one whole-file JSON diff.
+    """
+    path = root / JSON_PATH
+    if not path.exists():
+        return [f"{JSON_PATH} is missing"]
+    try:
+        committed = json.loads(path.read_text())
+        rows = committed["authority_inputs"]
+        old = {str(row["path"]): str(row["sha256"]) for row in rows}
+    except (KeyError, TypeError, ValueError, json.JSONDecodeError) as exc:
+        return [f"{JSON_PATH} has no readable authority-input pin table: {exc}"]
+    new = {row["path"]: row["sha256"] for row in _authority_rows(root)}
+    problems: list[str] = []
+    for rel in sorted(set(old) & set(new)):
+        if old[rel] != new[rel]:
+            problems.append(f"authority input pin is stale: {rel} (committed {old[rel]}, current {new[rel]})")
+    for rel in sorted(set(new) - set(old)):
+        problems.append(f"authority input is missing from the committed pin table: {rel}")
+    for rel in sorted(set(old) - set(new)):
+        problems.append(f"committed pin table names a path outside the current dependency surface: {rel}")
+    return problems
+
+
+def _dependency_contract(root: Path) -> dict[str, Any]:
+    paths = authority_input_paths(root)
+    return {
+        "script_entrypoints": [str(path) for path in inputs.SCRIPT_ENTRYPOINTS],
+        "non_script_inputs": [str(path) for path in inputs.NON_SCRIPT_INPUTS],
+        "outputs": [str(path) for path in inputs.OUTPUTS],
+        "input_count": len(paths),
+        "discovery": "the script inputs are the transitive closure of repository sibling imports reachable from the entry points; Makefile and the committed full-run evidence are explicit non-script inputs",
+        "fixed_point": "`--write` regenerates twice, refuses if an authority input moves during either write, and admits the package only when the second write moves no output byte and the check is clean",
+    }
+
+
 def _expectations() -> dict[str, Any]:
     return {
         "validate_targets_failed_exactly": [*hwf.SNAPSHOT_GATES, "test"],
@@ -280,10 +331,8 @@ def record(root: Path) -> dict[str, Any]:
         "schema": SCHEMA,
         "generated_by": "python3 scripts/postdelete_execution_readiness.py --write",
         "purpose": "exact integration execution package for the real full post-delete validation rehearsal; the worker that wrote it did not run the rehearsal",
-        "authority_inputs": [
-            {"path": str(path), "sha256": _sha256_file(root, path)}
-            for path in AUTHORITY_INPUTS
-        ],
+        "authority_inputs": _authority_rows(root),
+        "dependency_contract": _dependency_contract(root),
         "close_order_excerpt": _phase_excerpt(),
         "execution_commands": {
             "setup_lock_logs_and_resources": SETUP_COMMANDS,
@@ -333,6 +382,18 @@ def render_md(record: dict[str, Any]) -> str:
         f"Generated by `python3 scripts/postdelete_execution_readiness.py --write` from `{JSON_PATH}`'s inputs; do not edit. `tests/test_postdelete_execution_readiness.py` holds this file and the JSON byte for byte.",
         "",
         "**This is an execution package, not evidence of execution.** No real post-delete validation rehearsal was run to produce it. It exists because the wave-17 verifier's B4 evidence was intentionally absent: the real full rehearsal still has to be run on final integration content.",
+        "",
+        "## Dependency-closed regeneration",
+        "",
+    ]
+    dep = record["dependency_contract"]
+    lines += [
+        f"- script entry points: {', '.join(f'`{x}`' for x in dep['script_entrypoints'])}",
+        f"- explicit non-script inputs: {', '.join(f'`{x}`' for x in dep['non_script_inputs'])}",
+        f"- dependency surface: {dep['input_count']} files. {dep['discovery']}.",
+        f"- fixed point: {dep['fixed_point']}.",
+        "",
+        "The JSON's `authority_inputs` table is the byte-pin table produced by that dependency closure. A composition that edits any one of those files — including a transitive sibling import added after this package was first written — makes the committed package stale; regeneration is the fixed-point write above, never a hand edit of the hash table.",
         "",
         "## Close-order position",
         "",
@@ -459,14 +520,54 @@ def render_md(record: dict[str, Any]) -> str:
 
 
 def write(root: Path) -> None:
+    """One deterministic rewrite. `write_fixed_point` is the admission path."""
     rec = record(root)
-    (root / JSON_PATH).write_text(render_json(rec))
-    (root / MD_PATH).write_text(render_md(rec))
+    for path, text in ((JSON_PATH, render_json(rec)), (MD_PATH, render_md(rec))):
+        target = root / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text)
+
+
+def _output_bytes(root: Path) -> tuple[bytes, bytes]:
+    return ((root / JSON_PATH).read_bytes(), (root / MD_PATH).read_bytes())
+
+
+def _write_once_with_still_inputs(root: Path, writer: Callable[[Path], None]) -> None:
+    """Run one writer while proving its dependency surface did not move underneath it."""
+    before = _authority_fingerprint(root)
+    writer(root)
+    after = _authority_fingerprint(root)
+    if before != after:
+        raise ReadinessError("an authority input moved while the package was regenerating; discard this write and retry from still inputs")
+
+
+def write_fixed_point(root: Path, write_once: Callable[[Path], None] | None = None) -> None:
+    """Regenerate twice against a still dependency surface and admit only a byte fixed point.
+
+    The first write is what makes a stale package current. The second is evidence rather than
+    ceremony: if a future edit lets the package read one of its own outputs, or a dependency
+    closure oscillates, the two writes can differ. A mutation of any authority input during a
+    write is refused because the output would not be a rendering of one still input state. The
+    injectable writer exists so mutation tests can attack both controls without touching the
+    repository.
+    """
+    writer = write if write_once is None else write_once
+    _write_once_with_still_inputs(root, writer)
+    first = _output_bytes(root)
+    _write_once_with_still_inputs(root, writer)
+    second = _output_bytes(root)
+    if first != second:
+        raise ReadinessError("two consecutive regenerations differ; the readiness package is not a byte fixed point")
+    problems = check(root)
+    if problems:
+        raise ReadinessError("the fixed-point write did not leave a current package: " + "; ".join(problems))
 
 
 def check(root: Path) -> list[str]:
     rec = record(root)
-    problems = []
+    surface = inputs.dependency_surface_problems(authority_input_paths(root))
+    problems = ["dependency surface: " + problem for problem in surface]
+    problems.extend(authority_pin_drift(root))
     for path, expected in ((JSON_PATH, render_json(rec)), (MD_PATH, render_md(rec))):
         if not (root / path).exists():
             problems.append(f"{path} is missing")
@@ -577,8 +678,13 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     root = args.root.resolve()
     if args.write:
-        write(root)
-        print(f"postdelete-execution-readiness: wrote {JSON_PATH} and {MD_PATH}; no rehearsal run")
+        try:
+            write_fixed_point(root)
+        except ReadinessError as exc:
+            print(f"postdelete-execution-readiness: REFUSING, {exc}", file=sys.stderr)
+            return 2
+        count = len(authority_input_paths(root))
+        print(f"postdelete-execution-readiness: wrote {JSON_PATH} and {MD_PATH}; {count} dependency-closed inputs; the second rewrite moved no byte; no rehearsal run")
         return 0
     if args.preflight:
         found = preflight(root)

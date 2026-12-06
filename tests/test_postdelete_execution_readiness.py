@@ -5,6 +5,7 @@ resource provenance and the guarantee that building the package runs no heavywei
 from __future__ import annotations
 
 import json
+import shutil
 import subprocess
 import sys
 from datetime import datetime
@@ -19,6 +20,7 @@ sys.path.insert(0, str(_REPO / "scripts"))
 import close_chain as cc  # noqa: E402
 import history_waiver_followup as hwf  # noqa: E402
 import postdelete_execution_readiness as mod  # noqa: E402
+import postdelete_readiness_inputs as inputs  # noqa: E402
 
 
 def test_committed_generated_files_are_current() -> None:
@@ -26,6 +28,119 @@ def test_committed_generated_files_are_current() -> None:
     assert (_REPO / mod.JSON_PATH).read_text() == mod.render_json(record)
     assert (_REPO / mod.MD_PATH).read_text() == mod.render_md(record)
     assert mod.check(_REPO) == []
+
+
+def _copy_authority_inputs(root: Path) -> None:
+    """A scratch tree holding exactly the current dependency-closed input files."""
+    for rel in mod.authority_input_paths(_REPO):
+        target = root / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(_REPO / rel, target)
+
+
+def test_dependency_closure_follows_transitive_sibling_imports(tmp_path: Path) -> None:
+    scripts = tmp_path / "scripts"
+    scripts.mkdir()
+    (scripts / "alpha.py").write_text("import os\nimport beta\n")
+    (scripts / "beta.py").write_text("import sys\nimport gamma\n")
+    (scripts / "gamma.py").write_text("VALUE = 1\n")
+    closure = inputs.script_dependency_closure(tmp_path, (Path("scripts/alpha.py"),))
+    assert closure == (Path("scripts/alpha.py"), Path("scripts/beta.py"), Path("scripts/gamma.py"))
+
+
+def test_dependency_surface_mutation_controls() -> None:
+    surface = mod.authority_input_paths(_REPO)
+    assert inputs.dependency_surface_problems(surface) == []
+    for removed in inputs.REQUIRED_INPUTS:
+        mutated = tuple(path for path in surface if path != removed)
+        problems = inputs.dependency_surface_problems(mutated)
+        assert problems and str(removed) in problems[0], removed
+    duplicated = inputs.dependency_surface_problems((*surface, surface[0]))
+    assert any("listed more than once" in problem for problem in duplicated)
+    self_referential = inputs.dependency_surface_problems((*surface, mod.JSON_PATH))
+    assert any("output(s) are also inputs" in problem for problem in self_referential)
+
+
+@pytest.mark.parametrize(
+    "rel",
+    [
+        "Makefile",
+        "scripts/close_chain.py",
+        "scripts/history_waiver_followup.py",
+        "scripts/validation_log_zip.py",
+        "scripts/evidence_archive.py",
+    ],
+)
+def test_a_mutated_direct_or_transitive_authority_input_is_named_by_pin_drift(tmp_path: Path, rel: str) -> None:
+    _copy_authority_inputs(tmp_path)
+    (tmp_path / mod.JSON_PATH).parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(_REPO / mod.JSON_PATH, tmp_path / mod.JSON_PATH)
+    target = tmp_path / rel
+    target.write_text(target.read_text() + "\n# dependency mutation control\n")
+    drift = mod.authority_pin_drift(tmp_path)
+    assert any(problem.startswith(f"authority input pin is stale: {rel} ") for problem in drift), drift
+
+
+def test_a_new_sibling_import_joins_the_surface_and_is_reported_as_a_missing_pin(tmp_path: Path) -> None:
+    _copy_authority_inputs(tmp_path)
+    (tmp_path / mod.JSON_PATH).parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(_REPO / mod.JSON_PATH, tmp_path / mod.JSON_PATH)
+    close_chain = tmp_path / "scripts/close_chain.py"
+    close_chain.write_text(close_chain.read_text() + "\nimport zz_new_dependency\n")
+    (tmp_path / "scripts/zz_new_dependency.py").write_text("VALUE = 1\n")
+    drift = mod.authority_pin_drift(tmp_path)
+    assert any("authority input is missing from the committed pin table: scripts/zz_new_dependency.py" in problem for problem in drift), drift
+
+
+def test_removing_a_transitive_import_is_reported_as_an_extra_committed_pin(tmp_path: Path) -> None:
+    _copy_authority_inputs(tmp_path)
+    (tmp_path / mod.JSON_PATH).parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(_REPO / mod.JSON_PATH, tmp_path / mod.JSON_PATH)
+    close_chain = tmp_path / "scripts/close_chain.py"
+    close_chain.write_text(close_chain.read_text().replace("import close_verifier_audit_inputs as cva", "# mutation: removed cva import", 1))
+    drift = mod.authority_pin_drift(tmp_path)
+    assert any("committed pin table names a path outside the current dependency surface: scripts/close_verifier_audit_inputs.py" in problem for problem in drift), drift
+
+
+def test_fixed_point_write_in_scratch_is_current_and_byte_identical(tmp_path: Path) -> None:
+    _copy_authority_inputs(tmp_path)
+    mod.write_fixed_point(tmp_path)
+    assert mod.check(tmp_path) == []
+    assert (tmp_path / mod.JSON_PATH).read_bytes() == (_REPO / mod.JSON_PATH).read_bytes()
+    assert (tmp_path / mod.MD_PATH).read_bytes() == (_REPO / mod.MD_PATH).read_bytes()
+
+
+def test_the_fixed_point_writer_refuses_an_oscillating_regeneration(tmp_path: Path) -> None:
+    _copy_authority_inputs(tmp_path)
+    calls = 0
+
+    def oscillate(root: Path) -> None:
+        nonlocal calls
+        calls += 1
+        marker = str(calls % 2)
+        (root / mod.JSON_PATH).parent.mkdir(parents=True, exist_ok=True)
+        (root / mod.JSON_PATH).write_text(marker)
+        (root / mod.MD_PATH).write_text(marker)
+
+    with pytest.raises(mod.ReadinessError, match="not a byte fixed point"):
+        mod.write_fixed_point(tmp_path, oscillate)
+    assert calls == 2
+
+
+def test_the_fixed_point_writer_refuses_an_authority_input_mutation_during_write(tmp_path: Path) -> None:
+    _copy_authority_inputs(tmp_path)
+    calls = 0
+
+    def racing_write(root: Path) -> None:
+        nonlocal calls
+        calls += 1
+        makefile = root / "Makefile"
+        makefile.write_text(makefile.read_text() + "# racing composition edit\n")
+        mod.write(root)
+
+    with pytest.raises(mod.ReadinessError, match="authority input moved"):
+        mod.write_fixed_point(tmp_path, racing_write)
+    assert calls == 1
 
 
 def test_building_the_record_invokes_no_subprocess(monkeypatch: pytest.MonkeyPatch) -> None:
