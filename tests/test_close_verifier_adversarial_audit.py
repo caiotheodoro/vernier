@@ -290,6 +290,30 @@ def test_red_run_evidence_requires_both_the_run_record_and_the_red_ledger(tmp_pa
     assert rows[0]["faithfully_carried"] is False
 
 
+def test_a_remote_head_row_uses_the_heads_commit_when_the_run_row_omits_it(tmp_path: Path) -> None:
+    """`observe_heads` stores the commit beside the head, not inside each compact run row."""
+    found = audit.load_input(_REPO)
+    rescue = next(run for run in found["hosted_runs"] if int(run["id"]) == 47559219413)
+    run_id = int(rescue["id"])
+    snapshot = {
+        "remote_heads": {
+            "heads": [
+                {
+                    "branch": "hillclimb/w15/vernier-integration-local-rescue",
+                    "head_sha": rescue["head"],
+                    "runs_for_head": [{"id": run_id, "status": "completed", "conclusion": "failure", "head_branch": "hillclimb/w15/vernier-integration-local-rescue"}],
+                }
+            ]
+        }
+    }
+    ledger = {"red_runs": [{"run_id": run_id, "conclusion": "failure", "head_sha": rescue["head"]}]}
+    _write_json(tmp_path, audit.CI_RUNS, snapshot)
+    _write_json(tmp_path, audit.CI_RED, ledger)
+    rows = audit.red_run_evidence(tmp_path, {"hosted_runs": [rescue]})["runs"]
+    assert rows[0]["in_run_record"] is True
+    assert rows[0]["faithfully_carried"] is True
+
+
 def test_the_handoff_overclaim_control_fires_in_scratch(tmp_path: Path) -> None:
     red = {"red_evidence_owed": True}
     (tmp_path / audit.HANDOFF).parent.mkdir(parents=True, exist_ok=True)

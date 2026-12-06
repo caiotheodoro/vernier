@@ -139,7 +139,10 @@ def _run_rows(snapshot: dict[str, Any]) -> dict[int, dict[str, Any]]:
                 run_id = int(run["id"])
             except (KeyError, TypeError, ValueError):
                 continue
-            rows.setdefault(run_id, {**run, "branch": branch})
+            row = {**run, "branch": branch}
+            if not row.get("head_sha"):
+                row["head_sha"] = head.get("head_sha")
+            rows.setdefault(run_id, row)
     return rows
 
 
