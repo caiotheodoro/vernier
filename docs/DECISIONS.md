@@ -7994,7 +7994,7 @@ Written on `hillclimb/w20-integrated-vernier`, cut from `7f300c3aa5ced6d8d917c6a
 
 **Reversal.** Revert the integration merge and integration-authored commits in reverse order. The accepted lanes, archive-closure objects, citation completeness rows, generated readiness packets, held-run rehearsal output and this composition account leave the branch together. Reversal does not erase GitHub-hosted failures already observed, does not make run `47658619664` or any worker run green, does not decide any owner or held-run question, and does not close wave 20.
 
-## D283 — Wave-20 red hosted runs are recorded, ledgered and archived as failures, without closing or repairing the integration (2026-12-06 UTC)
+## D285 — Wave-20 red hosted runs are recorded, ledgered and archived as failures, without closing or repairing the integration (2026-12-06 UTC)
 
 Written on `hillclimb/w21/vernier-wave20-redrun-ledger-archive-completion`, cut from `8104946be5b91b0400ca157ff956a7d3e8ae935b` (`hillclimb/w20-integrated-vernier`). **Post hoc hosted-run evidence accounting only.** No registered analysis, label, membership file, frozen input, registered record, registered section or lock file is changed. No owner question, waiver question, held-run disposition, publication, deposit, tag, pull-request or arXiv question is decided; all remain NOT DECIDED. No red hosted run is represented as green, and no validate failure is repaired or excused by this entry.
 
