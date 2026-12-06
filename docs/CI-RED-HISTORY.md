@@ -4,7 +4,7 @@
      `make check-ci-red-history` fails if this file is not the rendering of that one. -->
 
 **The history of this repository is not a linear chain of green commits, and a green run at the head of a branch does not make it one.**
-This page keeps 264 hosted run(s) of `.github/workflows/ci.yml`, on 173 branch(es), that finished with a conclusion other than
+This page keeps 268 hosted run(s) of `.github/workflows/ci.yml`, on 174 branch(es), that finished with a conclusion other than
 `success`, and 1 commit(s) that a decision entry says were made while a gate refused them. Each run
 ran on a commit that was pushed; a checkout of an intermediate commit, a bisect or a reading of the
 Actions tab can land on any of them. `docs/CI-RUNS.md` is the dated record of what GitHub ran; this
@@ -950,6 +950,17 @@ when this page is not the rendering of the ledger.
 | [46498255085](https://github.com/caiotheodoro/vernier/actions/runs/46498255085) | `d2bd4eaad97d` | `push` | 1 | `failure` | `history`: `failure` at secret scan (work tree and full history)<br>`validate`: `failure` at deterministic artifacts, including the slow generators | 2026-11-30T19:43:01Z | 2026-12-03T07:30:09Z |
 | [46494153684](https://github.com/caiotheodoro/vernier/actions/runs/46494153684) | `c7a0a9b54ec7` | `push` | 1 | `failure` | `history`: `failure` at secret scan (work tree and full history)<br>`validate`: `failure` at deterministic artifacts, including the slow generators | 2026-11-30T19:20:35Z | 2026-12-03T07:30:09Z |
 | [46491181303](https://github.com/caiotheodoro/vernier/actions/runs/46491181303) | `44792c9ce84d` | `push` | 1 | `failure` | `validate`: `failure` at secret scan (work tree and full history) | 2026-11-30T19:04:22Z | 2026-12-03T07:30:09Z |
+
+### `hillclimb/w20-integrated-vernier`
+
+4 run(s). Newest first.
+
+| Run | Commit | Event | Attempt | Conclusion | Jobs that did not succeed, and the steps that failed | Created | Copied from the record observed |
+|---|---|---|---|---|---|---|---|
+| [47685294283](https://github.com/caiotheodoro/vernier/actions/runs/47685294283) | `8104946be5b9` | `push` | 1 | `failure` | `validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T18:26:37Z | 2026-12-06T21:02:58Z |
+| [47685178886](https://github.com/caiotheodoro/vernier/actions/runs/47685178886) | `530cf1b012df` | `push` | 1 | `failure` | `validate`: `failure` at make validate (self-attributing validation log) | 2026-12-06T18:25:31Z | 2026-12-06T21:02:58Z |
+| [47684720018](https://github.com/caiotheodoro/vernier/actions/runs/47684720018) | `a73c58f006ea` | `push` | 1 | `failure` | `validate`: `failure` at freeze gate (manifest, and no frozen path or registered record changed since the base); validation log artifact | 2026-12-06T18:21:13Z | 2026-12-06T21:02:58Z |
+| [47684539339](https://github.com/caiotheodoro/vernier/actions/runs/47684539339) | `0bb5acdf398a` | `push` | 1 | `failure` | `space`: `failure` at the built Space is the bytes the publish plan names<br>`validate`: `failure` at freeze gate (manifest, and no frozen path or registered record changed since the base); validation log artifact | 2026-12-06T18:19:33Z | 2026-12-06T21:02:58Z |
 
 ### `hillclimb/w3-integrated-vernier`
 

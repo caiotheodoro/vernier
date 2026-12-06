@@ -6417,6 +6417,130 @@
     },
     {
       "attempt": 1,
+      "branch": "hillclimb/w20-integrated-vernier",
+      "conclusion": "failure",
+      "created_at": "2026-12-06T18:26:37Z",
+      "event": "push",
+      "head_sha": "8104946be5b91b0400ca157ff956a7d3e8ae935b",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "failed_steps": [],
+          "name": "history"
+        },
+        {
+          "conclusion": "success",
+          "failed_steps": [],
+          "name": "space"
+        },
+        {
+          "conclusion": "failure",
+          "failed_steps": [
+            "make validate (self-attributing validation log)"
+          ],
+          "name": "validate"
+        }
+      ],
+      "recorded_from_observation_of": "2026-12-06T21:02:58Z",
+      "run_id": 47685294283,
+      "url": "https://github.com/caiotheodoro/vernier/actions/runs/47685294283"
+    },
+    {
+      "attempt": 1,
+      "branch": "hillclimb/w20-integrated-vernier",
+      "conclusion": "failure",
+      "created_at": "2026-12-06T18:25:31Z",
+      "event": "push",
+      "head_sha": "530cf1b012dfdaa341448eb2190ae341dbf70af3",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "failed_steps": [],
+          "name": "history"
+        },
+        {
+          "conclusion": "success",
+          "failed_steps": [],
+          "name": "space"
+        },
+        {
+          "conclusion": "failure",
+          "failed_steps": [
+            "make validate (self-attributing validation log)"
+          ],
+          "name": "validate"
+        }
+      ],
+      "recorded_from_observation_of": "2026-12-06T21:02:58Z",
+      "run_id": 47685178886,
+      "url": "https://github.com/caiotheodoro/vernier/actions/runs/47685178886"
+    },
+    {
+      "attempt": 1,
+      "branch": "hillclimb/w20-integrated-vernier",
+      "conclusion": "failure",
+      "created_at": "2026-12-06T18:21:13Z",
+      "event": "push",
+      "head_sha": "a73c58f006ea5d3af311f031cfaced4a40e91b9b",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "failed_steps": [],
+          "name": "history"
+        },
+        {
+          "conclusion": "success",
+          "failed_steps": [],
+          "name": "space"
+        },
+        {
+          "conclusion": "failure",
+          "failed_steps": [
+            "freeze gate (manifest, and no frozen path or registered record changed since the base)",
+            "validation log artifact"
+          ],
+          "name": "validate"
+        }
+      ],
+      "recorded_from_observation_of": "2026-12-06T21:02:58Z",
+      "run_id": 47684720018,
+      "url": "https://github.com/caiotheodoro/vernier/actions/runs/47684720018"
+    },
+    {
+      "attempt": 1,
+      "branch": "hillclimb/w20-integrated-vernier",
+      "conclusion": "failure",
+      "created_at": "2026-12-06T18:19:33Z",
+      "event": "push",
+      "head_sha": "0bb5acdf398a728970ea510d6708988238438e67",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "failed_steps": [],
+          "name": "history"
+        },
+        {
+          "conclusion": "failure",
+          "failed_steps": [
+            "the built Space is the bytes the publish plan names"
+          ],
+          "name": "space"
+        },
+        {
+          "conclusion": "failure",
+          "failed_steps": [
+            "freeze gate (manifest, and no frozen path or registered record changed since the base)",
+            "validation log artifact"
+          ],
+          "name": "validate"
+        }
+      ],
+      "recorded_from_observation_of": "2026-12-06T21:02:58Z",
+      "run_id": 47684539339,
+      "url": "https://github.com/caiotheodoro/vernier/actions/runs/47684539339"
+    },
+    {
+      "attempt": 1,
       "branch": "hillclimb/w3-integrated-vernier",
       "conclusion": "failure",
       "created_at": "2026-12-01T01:14:57Z",
