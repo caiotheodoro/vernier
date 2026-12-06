@@ -81,6 +81,27 @@ def test_a_mutated_direct_or_transitive_authority_input_is_named_by_pin_drift(tm
     assert any(problem.startswith(f"authority input pin is stale: {rel} ") for problem in drift), drift
 
 
+def test_a_new_sibling_import_joins_the_surface_and_is_reported_as_a_missing_pin(tmp_path: Path) -> None:
+    _copy_authority_inputs(tmp_path)
+    (tmp_path / mod.JSON_PATH).parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(_REPO / mod.JSON_PATH, tmp_path / mod.JSON_PATH)
+    close_chain = tmp_path / "scripts/close_chain.py"
+    close_chain.write_text(close_chain.read_text() + "\nimport zz_new_dependency\n")
+    (tmp_path / "scripts/zz_new_dependency.py").write_text("VALUE = 1\n")
+    drift = mod.authority_pin_drift(tmp_path)
+    assert any("authority input is missing from the committed pin table: scripts/zz_new_dependency.py" in problem for problem in drift), drift
+
+
+def test_removing_a_transitive_import_is_reported_as_an_extra_committed_pin(tmp_path: Path) -> None:
+    _copy_authority_inputs(tmp_path)
+    (tmp_path / mod.JSON_PATH).parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(_REPO / mod.JSON_PATH, tmp_path / mod.JSON_PATH)
+    close_chain = tmp_path / "scripts/close_chain.py"
+    close_chain.write_text(close_chain.read_text().replace("import close_verifier_audit_inputs as cva", "# mutation: removed cva import", 1))
+    drift = mod.authority_pin_drift(tmp_path)
+    assert any("committed pin table names a path outside the current dependency surface: scripts/close_verifier_audit_inputs.py" in problem for problem in drift), drift
+
+
 def test_fixed_point_write_in_scratch_is_current_and_byte_identical(tmp_path: Path) -> None:
     _copy_authority_inputs(tmp_path)
     mod.write_fixed_point(tmp_path)
