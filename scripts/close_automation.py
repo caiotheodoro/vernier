@@ -1,7 +1,8 @@
 """Operate the close without turning a finished red hosted run into a green one.
 
-    python3 scripts/close_automation.py recovery-plan          # offline: the order after a red candidate
-    python3 scripts/close_automation.py run-phase10 --branch B # NETWORK: phases 10-15, resumable
+    python3 scripts/close_automation.py recovery-plan             # offline: the order after a red candidate
+    python3 scripts/close_automation.py run-snapshots --branch B  # NETWORK: phase 9, resumable; publishes nothing
+    python3 scripts/close_automation.py run-phase10 --branch B    # NETWORK: phases 10-15, resumable
     python3 scripts/close_automation.py close-candidate --branch B  # NETWORK: phases 16-19, resumable
 
 The wave-15 close was continued by a temporary shell script whose polling loop stopped when a
@@ -48,6 +49,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ci_record_close as crc  # noqa: E402
 import close_chain as cc  # noqa: E402
 import close_runs as cr  # noqa: E402
+import snapshot_fixed_point as sfp  # noqa: E402
 
 COMPLETED = "completed"
 SUCCESS = "success"
@@ -196,6 +198,52 @@ def recovery_order(*, wide_fix: bool = False) -> tuple[str, ...]:
         "push-2",
         *close_tail,
     )
+
+
+SNAPSHOT_COMMIT_MESSAGE = "integration: retake publish plan and availability snapshot"
+
+
+def snapshot_steps(branch: str, remote: str) -> tuple[Step, ...]:
+    """Phase 9 as one atomic, resumable operation.
+
+    The conceptual close order already says `make space && make hf-plan && make availability`
+    and one commit of the four snapshot files. This is the operational form of that sentence:
+    the fixed-point check runs after both probes and before anything is committed, the commit
+    is exactly the four files (or is refused by `_commit_exact`), and a second check runs after
+    it. The checks also ask the remote for the branch head, so a push racing either probe is
+    red rather than silently baked into the snapshots. No step contacts the Hub for
+    publication; the probes are read-only observations.
+    """
+    fixed = (
+        "python3",
+        "scripts/snapshot_fixed_point.py",
+        "--branch",
+        branch,
+        "--remote",
+        remote,
+    )
+    return (
+        Step(
+            "snapshots",
+            (
+                ("make", "space"),
+                ("make", "hf-plan"),
+                ("make", "availability"),
+                (*fixed, "--check-precommit"),
+            ),
+            (*cc.PLAN, *cc.AVAILABILITY),
+            SNAPSHOT_COMMIT_MESSAGE,
+        ),
+        Step(
+            "snapshot-byte-fixed-point",
+            ((*fixed, "--check-postcommit"),),
+        ),
+    )
+
+
+def pushed_head_errors(repo: Path, branch: str, remote: str) -> list[str]:
+    """Why local HEAD is not exactly the branch head the remote serves."""
+    return sfp.pushed_head_errors(repo, branch, remote)
 
 
 def phase10_steps(
@@ -540,6 +588,21 @@ class CloseAutomation:
         self.say(f"hosted run {report.run.run_id}: completed / {report.run.conclusion} ({word})")
         return report
 
+    def run_snapshots(self, *, remote: str = "origin", resume: bool = False) -> dict[str, Any]:
+        """Phase 9: both dated snapshots on the pushed head, one exact commit, then the byte check.
+
+        The pushed-head equality precondition applies only to a fresh start. An interrupted
+        step is resumed under the state machine instead: requiring equality there would make a
+        correctly made snapshot commit impossible to validate, because that commit is
+        deliberately one ahead of the pushed head.
+        """
+        state = load_state(self.repo, self.branch)
+        if not state.get("in_progress") and not _step_done(state, "snapshots"):
+            errors = pushed_head_errors(self.repo, self.branch, remote)
+            if errors:
+                raise Refusal(errors)
+        return self._run_steps(snapshot_steps(self.branch, remote), resume=resume)
+
     def run_phase10(
         self,
         *,
@@ -637,6 +700,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="mode", required=True)
     plan = sub.add_parser("recovery-plan", help="offline: print the forward order after a red candidate")
     plan.add_argument("--wide-fix", action="store_true")
+    snap = sub.add_parser("run-snapshots", help="NETWORK, read-only probes plus one local commit: phase 9 with its byte fixed point")
+    snap.add_argument("--branch", required=True)
+    snap.add_argument("--remote", default="origin")
+    snap.add_argument("--resume", action="store_true", help="restore only the interrupted step's declared generated files and retry")
     for name in ("run-phase10", "close-candidate"):
         p = sub.add_parser(name)
         p.add_argument("--branch", required=True)
@@ -652,7 +719,9 @@ def main(argv: Sequence[str] | None = None) -> int:
                 print(key)
             return 0
         automation = CloseAutomation(args.root, args.branch)
-        if args.mode == "run-phase10":
+        if args.mode == "run-snapshots":
+            automation.run_snapshots(remote=args.remote, resume=args.resume)
+        elif args.mode == "run-phase10":
             automation.run_phase10(remote=args.remote, timeout_minutes=args.timeout_minutes, resume=args.resume, wide_restart=getattr(args, "wide_restart", False))
         else:
             automation.close_candidate(remote=args.remote, wait_minutes=args.timeout_minutes, resume=args.resume)
