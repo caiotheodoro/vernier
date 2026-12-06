@@ -1,0 +1,257 @@
+{
+  "corrections_implemented_in_this_lane": [
+    "the wave-19 negative postdelete evidence is now in the close-chain waiver-owner evidence dependency tuple in the same position as the owner package's own evidence list",
+    "the generated markdown half of that negative evidence is explicitly classified in the snapshot-claims control as dated negative evidence rather than a current snapshot observation",
+    "the integration-report wording control now recognizes an initially-unfinished run superseded by an exact completion timestamp in the same sentence as historical evidence, while still refusing an unbound unfinished status",
+    "the wave-16 close adversarial packet is regenerated so it visibly carries the registered-boundary retake debt instead of retaining a pre-repair green-shaped surface"
+  ],
+  "draft_report_boundary": {
+    "draft": true,
+    "draft_boundary_intact_in_input": true,
+    "final_run_no_conclusion_claimed": true,
+    "final_run_status_when_written": "in_progress",
+    "independent_positive_checks_carried": {
+      "evidence_archive": "passed",
+      "frozen_inputs": "unchanged and check-frozen passed",
+      "privacy_gate": "passed",
+      "secret_scan_history": "passed",
+      "secret_scan_worktree": "passed",
+      "typecheck": "Success: no issues found in 367 source files"
+    },
+    "integration_report_sha256": "2629c4a5641ca43af2ac2f5e6c477b518462e9888ff4d4f5d5b8189186e20127",
+    "what": "The input pins a draft report. A true intermediate claim is not a final-head claim; completed later evidence can supersede an honestly time-bound in-progress sentence without making the original report dishonest."
+  },
+  "evidence_archive": {
+    "archive_correctness_supports_verifier": true,
+    "existing_archive_check_finding_count": 0,
+    "existing_archive_check_findings": [],
+    "wave20_closure_state": "absent",
+    "wave20_object_count": 0,
+    "what": "A correct archive of waves through 19 is not a closed wave-20 archive. The verifier's archive praise and its red-run archive debt are compatible, not contradictory."
+  },
+  "failure_classification": {
+    "challenge_result": "supported in direction: boundary digest/corpus defects and red-tail debt remain machine-visible; the two B3 composition omissions were real and are repaired in this lane; the remaining rehearsal/dossier failures are cascade currency, not independent scientific findings",
+    "test_files": [
+      "test_boundary_adoption_package.py",
+      "test_boundary_survivor_prototypes.py",
+      "test_check_release_metadata.py",
+      "test_ci_red_history.py",
+      "test_close_chain.py",
+      "test_close_verifier_adversarial_audit.py",
+      "test_fuzz_registered_boundaries.py",
+      "test_history_waiver_followup.py",
+      "test_history_waiver_owner.py",
+      "test_owner_decision_dossier.py",
+      "test_post_delete_cascade.py",
+      "test_snapshot_claims.py"
+    ],
+    "verifier_final_validate_summary": {
+      "failed": 25,
+      "passed": 3920,
+      "skipped": 10
+    },
+    "verifier_operational_cascade_or_currency_failures": 11,
+    "verifier_substantive_or_generated_provenance_failures": 14
+  },
+  "frozen_inputs": {
+    "base_commit": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+    "frozen_inputs_unchanged": true,
+    "frozen_paths_changed_in_integration_range": [],
+    "integration_head": "8104946be5b91b0400ca157ff956a7d3e8ae935b",
+    "what": "A diff check over the audited integration range, not a rerun of every frozen-content control."
+  },
+  "input": {
+    "base_commit": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+    "file": "docs/observations/w20-integration-audit/w20-verifier-input.json",
+    "integration_head": "8104946be5b91b0400ca157ff956a7d3e8ae935b",
+    "integration_report_sha256": "2629c4a5641ca43af2ac2f5e6c477b518462e9888ff4d4f5d5b8189186e20127",
+    "source_bytes": 32110,
+    "source_sha256": "2da171197b1ba608dc013f9cadb4b8a91226d743c5357f5bc7f9b38a32cb8061",
+    "verdict": "needs-fix"
+  },
+  "mirror_and_decision_provenance": {
+    "decision_date_defects_still_present": {
+      "D272_header_2026_12_08": false,
+      "D278_header_2026_12_07": false
+    },
+    "mirror_debt_transparently_carried_in_decisions": true,
+    "what": "The audit does not mutate or re-observe any shared bare mirror. It checks whether the repository hides the debt. Transparency is not synchronization: the mirror remains operator/integration debt."
+  },
+  "negative_evidence_composition": {
+    "b3_composition_repaired": true,
+    "markdown_classified_in_snapshot_claims": true,
+    "negative_evidence_json": "docs/observations/waiver-rehearsal/w19-failed-HISTORY-WAIVER-FOLLOWUP.json",
+    "negative_evidence_markdown": "docs/observations/waiver-rehearsal/w19-failed-HISTORY-WAIVER-FOLLOWUP.md",
+    "owner_package_and_close_chain_evidence_equal": true,
+    "snapshot_classification_error_count": 0,
+    "snapshot_classification_errors": [],
+    "what": "B3 was not about whether the negative rehearsal was good news. It was about composition: every procedural consumer has to know the evidence object exists. These booleans are derived, not typed."
+  },
+  "not_done_here": [
+    "no hosted run was observed or ledgered",
+    "no wave-20 report was archived",
+    "no mutation-fuzz, survivor or adoption package was rerun",
+    "no postdelete or runbook rehearsal was rerun",
+    "no owner, held-run, waiver, publication, deposit, tag, pull-request or close decision was made"
+  ],
+  "open_items": [
+    "B2:registered-boundary-downstream-evidence-stale",
+    "B4:red-tail-and-operational-cascade-incomplete"
+  ],
+  "operational_cascade": {
+    "checks": {
+      "owner_dossier_currency": {
+        "exit_code": 1,
+        "passes": false,
+        "refusal_mentions_rehearsal_or_retake": true
+      },
+      "postdelete_rehearsal_currency": {
+        "exit_code": 1,
+        "passes": false,
+        "refusal_mentions_rehearsal_or_retake": true
+      },
+      "runbook_rehearsal_currency": {
+        "exit_code": 1,
+        "passes": false,
+        "refusal_mentions_rehearsal_or_retake": true
+      },
+      "strict_red_ledger": {
+        "exit_code": 1,
+        "passes": false,
+        "refusal_mentions_rehearsal_or_retake": true
+      }
+    },
+    "operational_cascade_still_open": true,
+    "what": "These are lightweight currency checks only. Passing them would not perform the heavyweight rehearsals they demand; failing them here corroborates the cascade half of the verifier's classification."
+  },
+  "owner_and_held_boundaries": {
+    "all_questions_open_or_not_decided": true,
+    "held_boundaries_intact": true,
+    "held_packet_decision_status": "NOT DECIDED",
+    "held_rehearsal_decision": "NOT DECIDED",
+    "owner_dossier_decided": "no",
+    "question_states": {
+      "held-run": "NOT DECIDED",
+      "hub-upload": "open: the plan is a dry run and uploaded is no",
+      "human-paper-read": "open: no person attestation is in the ledger",
+      "private-comparison": "open: no real comparison or receipt exists in this clone",
+      "publication-state": "open as an owner decision: the evidence records mismatches and no correcting act",
+      "waiver-branch-deletion": "open: the remote observation still names the branch and post_delete is empty",
+      "waiver-rule": "open: the package prints NOT DECIDED"
+    },
+    "questions_open_or_not_decided": [
+      "held-run",
+      "hub-upload",
+      "human-paper-read",
+      "private-comparison",
+      "publication-state",
+      "waiver-branch-deletion",
+      "waiver-rule"
+    ],
+    "what": "The audit verifies boundaries; it does not evaluate which owner answer would be right."
+  },
+  "red_tail_evidence": {
+    "red_evidence_owed": true,
+    "runs": [
+      {
+        "faithfully_carried": false,
+        "head": "a73c58f006ea5d3af311f031cfaced4a40e91b9b",
+        "in_red_ledger": false,
+        "in_run_record": false,
+        "kind": "first snapshot head",
+        "run_id": 47684720018
+      },
+      {
+        "faithfully_carried": false,
+        "head": "8104946be5b91b0400ca157ff956a7d3e8ae935b",
+        "in_red_ledger": false,
+        "in_run_record": false,
+        "kind": "final snapshot head",
+        "run_id": 47685294283
+      }
+    ],
+    "runs_not_faithfully_carried": [
+      47684720018,
+      47685294283
+    ],
+    "what": "The verifier says both runs finished red. Faithful carriage requires both the mutable run record and the append-only red ledger; absence here is evidence debt, not a claim the runs were green."
+  },
+  "registered_boundary_generated_provenance": {
+    "artifacts": [
+      {
+        "file": "docs/REGISTERED-BOUNDARY-FUZZ.json",
+        "matches_current_gate": false,
+        "pinned_gate_sha256": "1703a59feb1b2e73248ad709ab185d284293514277695ac0750ef281ad08cb74"
+      },
+      {
+        "file": "docs/boundary/BOUNDARY-ADOPTION-DECISION.json",
+        "matches_current_gate": false,
+        "pinned_gate_sha256": "1703a59feb1b2e73248ad709ab185d284293514277695ac0750ef281ad08cb74"
+      },
+      {
+        "file": "docs/boundary/REGISTERED-BOUNDARY-SURVIVORS.json",
+        "matches_current_gate": false,
+        "pinned_gate_sha256": "1703a59feb1b2e73248ad709ab185d284293514277695ac0750ef281ad08cb74"
+      }
+    ],
+    "artifacts_with_stale_gate_digest": [
+      "docs/REGISTERED-BOUNDARY-FUZZ.json",
+      "docs/boundary/BOUNDARY-ADOPTION-DECISION.json",
+      "docs/boundary/REGISTERED-BOUNDARY-SURVIVORS.json"
+    ],
+    "current_gate_sha256": "89541b1af8ac88c79bec25a67a9288792949f901e1cea50250b0e54d77d6ef4b",
+    "postdelete_boolean_admission_present_in_gate": true,
+    "postdelete_negative_evidence_mutant_rows_in_committed_fuzz_report": 0,
+    "retake_incomplete": true,
+    "test_sentinel": {
+      "digest": "1703a59feb1b2e73248ad709ab185d284293514277695ac0750ef281ad08cb74",
+      "entry": "D243",
+      "matches_current_gate": false
+    },
+    "what": "The narrow gate repair can be correct while every downstream artifact that pins its digest is stale. This section checks digests and corpus coverage only; it does not run the fuzz or adoption rehearsals."
+  },
+  "schema": "vernier.w20-integration-audit/1",
+  "secret_waiver": {
+    "full_history_scan_rerun_by_this_audit": "no",
+    "narrow": true,
+    "synthetic_positive_control_generator_present": true,
+    "waiver": {
+      "lines_inside_those_bytes": [
+        302,
+        335,
+        368,
+        401,
+        434,
+        467
+      ],
+      "match_digest": "ac1ae4862946",
+      "matching_occurrences_inside_those_bytes": 6,
+      "path": "docs/archive/objects/83ba87b974a9468f4a4a6ed62c87c8bbeb74134239b8dc2e1a8ac99c62a10825.log",
+      "path_exists": true,
+      "path_is_its_own_content_digest": true,
+      "reason": "archived postdelete validation evidence: the value is a random synthetic positive-control token generated inside the test, not a credential; the archive object path is content-addressed, so this waiver covers those bytes only",
+      "reason_mentions_synthetic_positive_control": true,
+      "rule": "credential-assignment"
+    },
+    "what": "Narrow means one credential shape at one content-addressed path and one match digest. Occurrences inside those exact bytes are counted; the secret-shaped string does not appear in this packet.",
+    "worktree_waiver_count": 1
+  },
+  "snapshot_fixed_point": {
+    "actual_parent": "530cf1b012dfdaa341448eb2190ae341dbf70af3",
+    "availability_names_parent": true,
+    "changed_exactly_the_four_snapshot_files": true,
+    "changed_files": [
+      "docs/AVAILABILITY.json",
+      "docs/AVAILABILITY.md",
+      "docs/HF-PUBLISH-PLAN.json",
+      "docs/HF-PUBLISH-PLAN.md"
+    ],
+    "commit": "8104946be5b91b0400ca157ff956a7d3e8ae935b",
+    "parent": "530cf1b012dfdaa341448eb2190ae341dbf70af3",
+    "parent_matches_input": true,
+    "plan_names_parent": true,
+    "structural_fixed_point_supported": true,
+    "what": "This is a byte/composition fixed point of one historical commit. It is not validation-green evidence, not a claim about later lane heads, and not proof that a post-push `--branch` invocation should pass after the remote moved."
+  },
+  "what": "Hostile procedural audit of the wave-20 integration verifier at the pinned needs-fix report. It separates corroborated substantive defects from cascade currency and records which smallest corrections this lane made; it is not a close verdict."
+}

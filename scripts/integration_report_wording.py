@@ -383,6 +383,25 @@ def _metalinguistic_run_status(segment: str) -> bool:
     return marked_status and any(marker in lower for marker in markers)
 
 
+def _historical_unfinished_status(segment: str) -> bool:
+    """An initial unfinished state already superseded in the same sentence.
+
+    `the one initially in progress, 123, completed failure at <timestamp>` is not a stale claim
+    that the run is unfinished now: the exact completion event is the temporal binding. This is
+    deliberately narrower than treating any mention of completion as binding; the unfinished
+    wording must be marked as initial/prior and the same segment must carry an exact completion
+    timestamp.
+    """
+    lower = segment.lower()
+    prior_unfinished = re.search(r"\b(?:initially|previously|then|at first)\s+" + _UNFINISHED, lower)
+    completed_timestamp = re.search(
+        r"\bcompleted(?:\s+(?:failure|success|cancelled|timed_out|action_required|neutral|skipped))?\s+at\s+"
+        r"\d{4}-\d{2}-\d{2}t\d{2}:\d{2}:\d{2}z\b",
+        lower,
+    )
+    return bool(prior_unfinished and completed_timestamp)
+
+
 def _run_ids(segment: str) -> list[int]:
     return [int(match.group(1)) for match in _RUN_ID.finditer(segment)]
 
@@ -430,7 +449,13 @@ def wording_problems(text: str, ledger: dict[str, Any]) -> list[str]:
         specific_run_status = bool(_run_ids(segment)) or bool(
             re.search(r"\b(?:hosted|push-\d+|integration|candidate)\s+run\b|\bthe\s+run\s+(?:is|was|remains|remained)\b", lower)
         )
-        if re.search(_UNFINISHED, lower) and specific_run_status and "gate says" not in lower and not _metalinguistic_run_status(segment):
+        if (
+            re.search(_UNFINISHED, lower)
+            and specific_run_status
+            and "gate says" not in lower
+            and not _metalinguistic_run_status(segment)
+            and not _historical_unfinished_status(segment)
+        ):
             if not _TEMPORAL_BINDING.search(segment):
                 problems.append(
                     "an unfinished hosted-run status has no observation time or event; bind it with `as of`, `at the ... check`, or the exact observation"
