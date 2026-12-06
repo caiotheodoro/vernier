@@ -95,21 +95,32 @@ def test_the_real_commits_are_visible_in_branch_chronologies_without_inventing_g
     assert [path.read_bytes() if path.exists() else None for path in ledger_paths] == before
 
 
-def test_the_real_close_order_places_the_red_ledger_before_the_order_gate_and_privacy_record() -> None:
+def test_the_real_close_order_uses_the_postledger_audit_before_the_order_gate_and_the_checklist_before_privacy() -> None:
     order = rehearsal.rehearse_order_model()
     tail = order["real_close_tail_after_forward_repair"]
     assert tail == list(close_endgame.NARROW_TAIL)
+    assert "close-verifier-adversarial-audit" not in tail
+    assert "close-verifier-adversarial-audit-after-ledger" in tail
     assert order["close_endgame_order_control_failures"] == []
     assert order["run_record_is_before_red_ledger"]
+    assert order["red_ledger_is_before_postledger_audit"]
+    assert order["postledger_audit_is_before_run_order_gate"]
+    assert order["run_order_gate_is_before_checklist"]
+    assert order["red_ledger_is_before_checklist"]
+    assert order["checklist_is_before_privacy_absence"]
     assert order["red_ledger_is_before_run_order_gate"]
     assert order["red_ledger_is_before_privacy_absence"]
+    assert order["prepush_audit_is_before_initial_push"]
+    assert order["prepush_audit_is_distinct_from_postledger_retake"]
     assert order["candidate_close_is_behind_completed_success_gate"]
     assert order["completed_failure_is_not_green"]
-    assert tail.index("ci-runs-record") < tail.index("ci-red-ledger") < tail.index("close-runs-settled") < tail.index("privacy-absence")
+    assert tail.index("ci-runs-record") < tail.index("ci-red-ledger") < tail.index("close-verifier-adversarial-audit-after-ledger") < tail.index("close-runs-settled") < tail.index("close-integration-checklist") < tail.index("privacy-absence")
     wide = order["wide_restart_order_after_validate_held_repair"]
     assert wide[0] == "content"
+    assert wide.index("close-verifier-adversarial-audit") < wide.index("push-1")
+    assert wide.index("close-verifier-adversarial-audit") < wide.index("close-verifier-adversarial-audit-after-ledger")
     assert wide.index("wait-finished-and-classified(push-1)") < wide.index("ci-runs-record")
-    assert wide.index("ci-runs-record") < wide.index("ci-red-ledger") < wide.index("close-runs-settled") < wide.index("privacy-absence")
+    assert wide.index("ci-runs-record") < wide.index("ci-red-ledger") < wide.index("close-verifier-adversarial-audit-after-ledger") < wide.index("close-runs-settled") < wide.index("close-integration-checklist") < wide.index("privacy-absence")
     assert order["red_ledger_order_in_wide_restart"]
     assert order["lane_does_not_classify_repair_as_narrow_or_wide"]
     assert order["owed_historical_rows_are_evidence_not_candidate_count"]
@@ -121,11 +132,14 @@ def test_the_close_report_wording_controls_carry_wave17_and_refuse_omissions() -
     assert "run 47604959066" in wording["sample_wording"]
     assert "never reaches the test suite" in wording["sample_wording"]
     assert "ci-runs-record" in wording["sample_wording"] and "ci-red-ledger" in wording["sample_wording"]
+    assert "`close-verifier-adversarial-audit` current before `push-1`" in wording["sample_wording"]
+    assert "close-verifier-adversarial-audit-after-ledger" in wording["sample_wording"]
     assert "Whether the repair is a narrow fix or a wide restart" in wording["sample_wording"]
     by_name = {example["name"]: example["problems"] for example in wording["refused_examples"]}
     assert by_name["all-expected"] and by_name["greenwashed"] and by_name["attempt-erased"]
     assert any("run 47559219413 is absent" in problem for problem in by_name["rescue-omitted"])
     assert any("run 47604959066 is absent" in problem for problem in by_name["wave17-omitted"])
+    assert "the post-ledger adversarial-audit retake is absent" in by_name["postledger-audit-omitted"]
     assert by_name["suite-overstated"]
 
 
