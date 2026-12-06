@@ -59,7 +59,7 @@ import w16_red_runs_evidence_rehearsal as w16  # noqa: E402
 INPUT = "docs/observations/red-runs-wave17/rehearsal-input.json"
 OUT_JSON = "docs/observations/red-runs-wave17/rehearsal.json"
 OUT_MD = "docs/observations/red-runs-wave17/rehearsal.md"
-SCHEMA = "vernier.w17_red_run_ledgering_rehearsal.v1"
+SCHEMA = "vernier.w17_red_run_ledgering_rehearsal.v2"
 EXPECTED_REPORT_SHA256 = "f45566b72fad8c0ef08e1a889b612be98c40208a65da48c728ad00242d8aaac3"
 EXPECTED_W16_INPUT_SHA256 = "4c31a6eb25d9ec44838063b8d87451e6e99b4adedb93e7870ee1a8c219221c40"
 W17_BRANCH = "hillclimb/w17-integrated-vernier"

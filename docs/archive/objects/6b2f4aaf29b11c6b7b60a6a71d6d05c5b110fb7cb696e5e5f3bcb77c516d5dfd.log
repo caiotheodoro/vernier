@@ -1,0 +1,24 @@
+python3 scripts/check_availability.py
+Traceback (most recent call last):
+  File "/home/ubuntu/repos/w18-shared-work/vernier-integrator/scripts/check_availability.py", line 1006, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/ubuntu/repos/w18-shared-work/vernier-integrator/scripts/check_availability.py", line 995, in main
+    snapshot = probe()
+               ^^^^^^^
+  File "/home/ubuntu/repos/w18-shared-work/vernier-integrator/scripts/check_availability.py", line 751, in probe
+    zenodo = probe_zenodo()
+             ^^^^^^^^^^^^^^
+  File "/home/ubuntu/repos/w18-shared-work/vernier-integrator/scripts/check_availability.py", line 545, in probe_zenodo
+    status, listing = _get_json(
+                      ^^^^^^^^^^
+  File "/home/ubuntu/repos/w18-shared-work/vernier-integrator/scripts/check_availability.py", line 307, in _get_json
+    status, body = _get(url)
+                   ^^^^^^^^^
+  File "/home/ubuntu/repos/w18-shared-work/vernier-integrator/scripts/check_availability.py", line 302, in _get
+    status, body, _ = _get_final(url, timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/repos/w18-shared-work/vernier-integrator/scripts/check_availability.py", line 295, in _get_final
+    raise RuntimeError(
+RuntimeError: GET https://zenodo.org/api/records?q=conceptrecid:24453956&all_versions=true&sort=version failed after 3 attempt(s): TimeoutError: The read operation timed out
+make: *** [Makefile:427: availability] Error 1

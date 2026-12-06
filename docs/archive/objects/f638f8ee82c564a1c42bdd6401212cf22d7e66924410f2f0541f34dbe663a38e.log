@@ -1,0 +1,2 @@
+python3 scripts/check_registered_boundaries.py
+check-registered-boundaries: 9 locked files match docs/REGISTERED-RECORDS.sha256; 8 registered sections match docs/REGISTERED-SECTIONS.sha256; 14 post-hoc artifacts are labelled, their verdict copies equal the records, every boolean in a derived artifact is accounted for, no surface or prose file states a verdict against its record, 2 post-hoc companions are labelled, verdict-free and named by no registered surface, and no source on a registered verdict's path names a post-hoc artifact.

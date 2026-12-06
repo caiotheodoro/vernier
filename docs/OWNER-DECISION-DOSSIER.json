@@ -137,19 +137,19 @@
    "bytes": 43467,
    "file": "docs/WAIVER-OWNER-D149-D211.json",
    "role": "the waiver-rule owner package",
-   "sha256": "f2812946242ee833a39a15051dd6b7e179b6d98d70ef497705c8cc9b8cd8a02d"
+   "sha256": "ff9dc0838a36898593b058340c62d9d37412cbe5e6f651f626f2bd78e8acaead"
   },
   {
    "bytes": 20530,
    "file": "docs/WAIVER-OWNER-D149-D211.md",
    "role": "the rendering of the waiver-rule owner package",
-   "sha256": "086148c1cdd67c3464877e1a6f18027d85f4bc55ea6857bd06db45340e4a042b"
+   "sha256": "8c44033a2583a91684f7d97c77fd2d65ff5176d449168938a51e69049356f42e"
   },
   {
-   "bytes": 8945,
+   "bytes": 9682,
    "file": "docs/HISTORY-WAIVER-FOLLOWUP.json",
    "role": "the committed post-delete waiver rehearsal record",
-   "sha256": "115b268095b40c15fa2335fdc071740eeda68b416e4e6135d824d6023142a3ee"
+   "sha256": "2424d6abca70fa27e5fb910d2d392a4a7539e00df69ca7889e3c767732bc4484"
   },
   {
    "bytes": 24825,
@@ -242,16 +242,16 @@
    "sha256": "9b9d82c750b61c2632372c0882ce2fd0017ccec2865faba8e762480e10766efe"
   },
   {
-   "bytes": 6683,
+   "bytes": 8043,
    "file": "docs/HISTORY-WAIVER-OWNER-CHECK.json",
    "role": "the scratch runbook rehearsal for the waiver branch deletion",
-   "sha256": "e2b92051002b449bbbc84d838b74a6004fc63c517c34a231488c6d2ce73ddd12"
+   "sha256": "29c3d702f6c607362e156f9efe1badf9b05265d865aa50a45c53df2a3656bd3e"
   },
   {
-   "bytes": 6322,
+   "bytes": 7648,
    "file": "docs/HISTORY-WAIVER-OWNER-CHECK.md",
    "role": "the rendering of the waiver owner check",
-   "sha256": "fe1b38bb9cc4ef5ea4ede8e64ee2e64138fd2b0f8d3ec4e3ff1e79ba6cd8b9b7"
+   "sha256": "4578631747c42f826314198d76c27c4e8e80df499006011dc48ea901a68b7ac1"
   },
   {
    "bytes": 18331,
@@ -750,7 +750,7 @@
     "delete-the-branch-and-remove-the-waiver": {
      "exact_consequences": [
       "in the scratch rehearsal, the deletion step held: every line exits 0; no ref of the scratch remote or of the scratch clone reaches the blob",
-      "the removal edit is rehearsed to change these files: docs/DECISIONS.md, docs/HANDOFF.md, docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-CLEANUP.md, docs/PRIVACY-CI.md, docs/patches/history-waiver-removal.patch, scripts/secret_scan.py",
+      "the removal edit is rehearsed to change these files: docs/DECISIONS.md, docs/HANDOFF.md, docs/HISTORY-WAIVER-CLEANUP.json, docs/HISTORY-WAIVER-CLEANUP.md, docs/OWNER-DECISION-DOSSIER.json, docs/OWNER-DECISION-DOSSIER.md, docs/PRIVACY-CI.md, docs/patches/history-waiver-removal.patch, scripts/secret_scan.py",
       "in the scratch rehearsal, the post-step-5 state was: the removal is whole; only step 6 is left, because the dated snapshots no longer describe the tree",
       "the dated snapshots are stale after the removal and must be retaken in the close order"
      ],
@@ -781,9 +781,9 @@
     ],
     "post_delete_record": "none",
     "preflight_record": "none",
-    "removal_inputs_sha256": "1aef12ca4d1aa63837d79b484832ffeb687f7a29507d994267cd86de76ec6c99",
+    "removal_inputs_sha256": "f372e2c1989180aebaa47ca7e5e496db81e06b3dd1299dc8cdc55f7a9ab0b9a1",
     "runbook_sha256": "1239221336cbd0765c2e77ae780f0393db8c7baff4c3c8b6d39c9784825a1054",
-    "scratch_run_observed_at": "2026-12-05T17:11:19Z",
+    "scratch_run_observed_at": "2026-12-06T10:23:33Z",
     "waived_blob": "6369911b794d47a14b1fc47b3594b9a0767d5f87",
     "waived_blob_sha256": "9377338bfcb54af7ef010d0b4b0d5f49fab0beae1658e0eafef08109efd7c933"
    },

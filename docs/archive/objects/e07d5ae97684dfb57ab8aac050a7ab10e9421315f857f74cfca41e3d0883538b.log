@@ -1,0 +1,2 @@
+python3 scripts/hf_publish.py --check
+hf-publish check: ok

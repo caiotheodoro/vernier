@@ -37,12 +37,30 @@
       }
     },
     {
+      "cited_as": "/tmp/w17-validate-job.log",
+      "cited_by": "docs/archive/objects/c46bda183bacfb031bd29a97fe69819c7248e8c4487814dd82ea375d71efa111.md",
+      "reason": "unprovenanced",
+      "recorded": {
+        "at_commit": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+        "utc": "2026-12-06T17:14:35Z"
+      }
+    },
+    {
       "cited_as": ".git/w13-scratch/",
       "cited_by": "docs/archive/objects/e2337d29279f9f49a5896b3390de328cfb077ebc23027eb16a85dd7c132341f6.md",
       "reason": "removed",
       "recorded": {
         "at_commit": "f09393a72707ed0072bba1c57c6ad3fc98ba7694",
         "utc": "2026-12-04T02:04:40Z"
+      }
+    },
+    {
+      "cited_as": "/tmp/w18-push1-validate-job.log",
+      "cited_by": "docs/archive/objects/eed98f2275f3f4eeed9593381650c8eb7425e0d828679b2c4b3f2c11267a264e.md",
+      "reason": "too-large",
+      "recorded": {
+        "at_commit": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+        "utc": "2026-12-06T17:14:34Z"
       }
     },
     {
@@ -1268,6 +1286,57 @@
     },
     {
       "archived": {
+        "at_commit": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+        "utc": "2026-12-06T17:17:30Z"
+      },
+      "bytes": 463,
+      "cited_as": ".git/postdelete-execution/9b0ee8195d09-20261206T071259Z/",
+      "cited_by": "docs/archive/objects/c46bda183bacfb031bd29a97fe69819c7248e8c4487814dd82ea375d71efa111.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/534bbeed18e15cd836b834bb86480a6d195819943a30b26e495bdab59d825d93.log",
+      "sha256": "534bbeed18e15cd836b834bb86480a6d195819943a30b26e495bdab59d825d93",
+      "source": {
+        "file_name": "archive-wave17-commit.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "archive-wave17-commit.log, cited by the wave 18 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+        "utc": "2026-12-06T17:14:35Z"
+      },
+      "bytes": 1488,
+      "citations": [
+        {
+          "cited_as": "availability-push1-attempt1.log",
+          "file_name": "availability-push1-attempt1.log",
+          "report": "docs/archive/objects/c46bda183bacfb031bd29a97fe69819c7248e8c4487814dd82ea375d71efa111.md"
+        },
+        {
+          "cited_as": "availability-retry.log",
+          "file_name": "availability-retry.log",
+          "report": "docs/archive/objects/c46bda183bacfb031bd29a97fe69819c7248e8c4487814dd82ea375d71efa111.md"
+        },
+        {
+          "cited_as": "availability.log",
+          "file_name": "availability.log",
+          "report": "docs/archive/objects/c46bda183bacfb031bd29a97fe69819c7248e8c4487814dd82ea375d71efa111.md"
+        }
+      ],
+      "cited_as": "availability-push1-attempt1.log",
+      "cited_by": "docs/archive/objects/c46bda183bacfb031bd29a97fe69819c7248e8c4487814dd82ea375d71efa111.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/6b2f4aaf29b11c6b7b60a6a71d6d05c5b110fb7cb696e5e5f3bcb77c516d5dfd.log",
+      "sha256": "6b2f4aaf29b11c6b7b60a6a71d6d05c5b110fb7cb696e5e5f3bcb77c516d5dfd",
+      "source": {
+        "file_name": "availability-push1-attempt1.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "availability-push1-attempt1.log, cited by the wave 18 integration report"
+    },
+    {
+      "archived": {
         "at_commit": "95d95b8b4c1bc27192a7c6b358bbb3e269829328",
         "utc": "2026-12-05T12:07:00Z"
       },
@@ -1455,6 +1524,108 @@
     },
     {
       "archived": {
+        "at_commit": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+        "utc": "2026-12-06T17:17:31Z"
+      },
+      "bytes": 118,
+      "cited_as": ".git/postdelete-execution/9b0ee8195d09-20261206T071259Z/",
+      "cited_by": "docs/archive/objects/c46bda183bacfb031bd29a97fe69819c7248e8c4487814dd82ea375d71efa111.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/c656709ad0da5c30c57f9d01d7e967dda4944275a7369ffc464315ee7ec0373d.log",
+      "sha256": "c656709ad0da5c30c57f9d01d7e967dda4944275a7369ffc464315ee7ec0373d",
+      "source": {
+        "file_name": "check-ci-runs-status.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "check-ci-runs-status.log, cited by the wave 18 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+        "utc": "2026-12-06T17:17:31Z"
+      },
+      "bytes": 172,
+      "cited_as": ".git/postdelete-execution/9b0ee8195d09-20261206T071259Z/",
+      "cited_by": "docs/archive/objects/c46bda183bacfb031bd29a97fe69819c7248e8c4487814dd82ea375d71efa111.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/0080d9bb3ee43ecb41e740d58d43b8aad012d002d9c020123a012b9d8d0091f9.log",
+      "sha256": "0080d9bb3ee43ecb41e740d58d43b8aad012d002d9c020123a012b9d8d0091f9",
+      "source": {
+        "file_name": "check-close-verifier-adversarial-audit.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "check-close-verifier-adversarial-audit.log, cited by the wave 18 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+        "utc": "2026-12-06T17:17:31Z"
+      },
+      "bytes": 6378,
+      "cited_as": ".git/postdelete-execution/9b0ee8195d09-20261206T071259Z/",
+      "cited_by": "docs/archive/objects/c46bda183bacfb031bd29a97fe69819c7248e8c4487814dd82ea375d71efa111.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/e5c35794c859e43f3a15e5ae2d39eb085659d05f0078f271e7daed1c5d711d43.log",
+      "sha256": "e5c35794c859e43f3a15e5ae2d39eb085659d05f0078f271e7daed1c5d711d43",
+      "source": {
+        "file_name": "check-evidence-archive.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "check-evidence-archive.log, cited by the wave 18 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+        "utc": "2026-12-06T17:14:34Z"
+      },
+      "bytes": 59,
+      "cited_as": ".git/close-execution/check-hf-publish-before-availability.log",
+      "cited_by": "docs/archive/objects/eed98f2275f3f4eeed9593381650c8eb7425e0d828679b2c4b3f2c11267a264e.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/e07d5ae97684dfb57ab8aac050a7ab10e9421315f857f74cfca41e3d0883538b.log",
+      "sha256": "e07d5ae97684dfb57ab8aac050a7ab10e9421315f857f74cfca41e3d0883538b",
+      "source": {
+        "file_name": "check-hf-publish-before-availability.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "check-hf-publish-before-availability.log, cited by the wave 18 independent verifier report"
+    },
+    {
+      "archived": {
+        "at_commit": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+        "utc": "2026-12-06T17:17:31Z"
+      },
+      "bytes": 98,
+      "cited_as": ".git/postdelete-execution/9b0ee8195d09-20261206T071259Z/",
+      "cited_by": "docs/archive/objects/c46bda183bacfb031bd29a97fe69819c7248e8c4487814dd82ea375d71efa111.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/0810458ef7112a96ec4cfe1bf8eb795fffe014f20c2807b188046be8bcfe9a80.log",
+      "sha256": "0810458ef7112a96ec4cfe1bf8eb795fffe014f20c2807b188046be8bcfe9a80",
+      "source": {
+        "file_name": "check-paper-rc-status.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "check-paper-rc-status.log, cited by the wave 18 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+        "utc": "2026-12-06T17:17:32Z"
+      },
+      "bytes": 539,
+      "cited_as": ".git/postdelete-execution/9b0ee8195d09-20261206T071259Z/",
+      "cited_by": "docs/archive/objects/c46bda183bacfb031bd29a97fe69819c7248e8c4487814dd82ea375d71efa111.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/f638f8ee82c564a1c42bdd6401212cf22d7e66924410f2f0541f34dbe663a38e.log",
+      "sha256": "f638f8ee82c564a1c42bdd6401212cf22d7e66924410f2f0541f34dbe663a38e",
+      "source": {
+        "file_name": "check-registered-boundaries.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "check-registered-boundaries.log, cited by the wave 18 integration report"
+    },
+    {
+      "archived": {
         "at_commit": "617f0d53954f47e08e66c3b22538c54e5fc51231",
         "utc": "2026-12-03T17:20:40Z"
       },
@@ -1469,6 +1640,91 @@
         "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
       },
       "title": "closed-narrow-tests.log, cited by the wave 12 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+        "utc": "2026-12-06T17:17:32Z"
+      },
+      "bytes": 6615,
+      "cited_as": ".git/postdelete-execution/9b0ee8195d09-20261206T071259Z/",
+      "cited_by": "docs/archive/objects/c46bda183bacfb031bd29a97fe69819c7248e8c4487814dd82ea375d71efa111.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/2a1f000c45fbb3196f8bcb9fb21e7ac4c2c3328b0e9180baec584eec224122ab.log",
+      "sha256": "2a1f000c45fbb3196f8bcb9fb21e7ac4c2c3328b0e9180baec584eec224122ab",
+      "source": {
+        "file_name": "evidence-archive-after-wave17.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "evidence-archive-after-wave17.log, cited by the wave 18 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+        "utc": "2026-12-06T17:17:30Z"
+      },
+      "bytes": 963,
+      "cited_as": ".git/postdelete-execution/9b0ee8195d09-20261206T071259Z/",
+      "cited_by": "docs/archive/objects/c46bda183bacfb031bd29a97fe69819c7248e8c4487814dd82ea375d71efa111.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/624e67678c691804a5b12d08a7d6e74edf45c1b5fcf568a281c1ac8f0a1ac0f3.log",
+      "sha256": "624e67678c691804a5b12d08a7d6e74edf45c1b5fcf568a281c1ac8f0a1ac0f3",
+      "source": {
+        "file_name": "evidence-archive-wave17.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "evidence-archive-wave17.log, cited by the wave 18 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+        "utc": "2026-12-06T17:17:30Z"
+      },
+      "bytes": 79,
+      "cited_as": ".git/postdelete-execution/9b0ee8195d09-20261206T071259Z/",
+      "cited_by": "docs/archive/objects/c46bda183bacfb031bd29a97fe69819c7248e8c4487814dd82ea375d71efa111.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/6a60b472e4a6ac96d4592728509be21957b4b5605b08f110d71d36e5021f3d5b.txt",
+      "sha256": "6a60b472e4a6ac96d4592728509be21957b4b5605b08f110d71d36e5021f3d5b",
+      "source": {
+        "file_name": "execution-context.txt",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "execution-context.txt, cited by the wave 18 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+        "utc": "2026-12-06T17:17:31Z"
+      },
+      "bytes": 9745,
+      "cited_as": ".git/postdelete-execution/9b0ee8195d09-20261206T071259Z/",
+      "cited_by": "docs/archive/objects/c46bda183bacfb031bd29a97fe69819c7248e8c4487814dd82ea375d71efa111.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/4c8d4d047441498ca855ff17e182a43296c0d61b53b77afd425174a77779608a.json",
+      "sha256": "4c8d4d047441498ca855ff17e182a43296c0d61b53b77afd425174a77779608a",
+      "source": {
+        "file_name": "failed-HISTORY-WAIVER-FOLLOWUP.json",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "failed-HISTORY-WAIVER-FOLLOWUP.json, cited by the wave 18 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+        "utc": "2026-12-06T17:17:31Z"
+      },
+      "bytes": 10941,
+      "cited_as": ".git/postdelete-execution/9b0ee8195d09-20261206T071259Z/",
+      "cited_by": "docs/archive/objects/c46bda183bacfb031bd29a97fe69819c7248e8c4487814dd82ea375d71efa111.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/672ca382ecf9c876385f4cf13d391dcdaa3f1bd8f811ac40aadc622c1aa0e218.md",
+      "sha256": "672ca382ecf9c876385f4cf13d391dcdaa3f1bd8f811ac40aadc622c1aa0e218",
+      "source": {
+        "file_name": "failed-HISTORY-WAIVER-FOLLOWUP.md",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "failed-HISTORY-WAIVER-FOLLOWUP.md, cited by the wave 18 integration report"
     },
     {
       "archived": {
@@ -1540,6 +1796,23 @@
     },
     {
       "archived": {
+        "at_commit": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+        "utc": "2026-12-06T17:17:33Z"
+      },
+      "bytes": 597,
+      "cited_as": ".git/postdelete-execution/9b0ee8195d09-20261206T071259Z/",
+      "cited_by": "docs/archive/objects/c46bda183bacfb031bd29a97fe69819c7248e8c4487814dd82ea375d71efa111.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/2b8d8d51c7903e94b00fa9dc33a33f78a82b0896e0363c6ee9bb6874800b5e05.log",
+      "sha256": "2b8d8d51c7903e94b00fa9dc33a33f78a82b0896e0363c6ee9bb6874800b5e05",
+      "source": {
+        "file_name": "narrow-probe.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "narrow-probe.log, cited by the wave 18 integration report"
+    },
+    {
+      "archived": {
         "at_commit": "95d95b8b4c1bc27192a7c6b358bbb3e269829328",
         "utc": "2026-12-05T12:07:05Z"
       },
@@ -1591,6 +1864,108 @@
     },
     {
       "archived": {
+        "at_commit": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+        "utc": "2026-12-06T17:17:33Z"
+      },
+      "bytes": 1969,
+      "cited_as": ".git/postdelete-execution/9b0ee8195d09-20261206T071259Z/",
+      "cited_by": "docs/archive/objects/c46bda183bacfb031bd29a97fe69819c7248e8c4487814dd82ea375d71efa111.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/ca21b0ed1a453492bccee4d3288211e56a321a0c84b90961971f3a54e373f22e.log",
+      "sha256": "ca21b0ed1a453492bccee4d3288211e56a321a0c84b90961971f3a54e373f22e",
+      "source": {
+        "file_name": "paper-read-accounts.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "paper-read-accounts.log, cited by the wave 18 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+        "utc": "2026-12-06T17:17:33Z"
+      },
+      "bytes": 63245,
+      "cited_as": ".git/postdelete-execution/9b0ee8195d09-20261206T071259Z/",
+      "cited_by": "docs/archive/objects/c46bda183bacfb031bd29a97fe69819c7248e8c4487814dd82ea375d71efa111.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/83ba87b974a9468f4a4a6ed62c87c8bbeb74134239b8dc2e1a8ac99c62a10825.log",
+      "sha256": "83ba87b974a9468f4a4a6ed62c87c8bbeb74134239b8dc2e1a8ac99c62a10825",
+      "source": {
+        "file_name": "postdelete-validate.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "postdelete-validate.log, cited by the wave 18 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+        "utc": "2026-12-06T17:20:16Z"
+      },
+      "bytes": 1117,
+      "cited_as": ".git/postdelete-execution/9b0ee8195d09-20261206T071259Z/",
+      "cited_by": "docs/archive/objects/c46bda183bacfb031bd29a97fe69819c7248e8c4487814dd82ea375d71efa111.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/6582e07852e8de74e887ff291f1aedc4ab0cf35f924d16d32479d01ae632a8b4.txt",
+      "sha256": "6582e07852e8de74e887ff291f1aedc4ab0cf35f924d16d32479d01ae632a8b4",
+      "source": {
+        "file_name": "preflight-initial.txt",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "preflight-initial.txt, cited by the wave 18 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+        "utc": "2026-12-06T17:20:16Z"
+      },
+      "bytes": 2127,
+      "cited_as": ".git/postdelete-execution/9b0ee8195d09-20261206T071259Z/",
+      "cited_by": "docs/archive/objects/c46bda183bacfb031bd29a97fe69819c7248e8c4487814dd82ea375d71efa111.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/2dfe0da660cd4adc6f3409266e88a4ced7f116c8acc5278795dcd2918439b20c.log",
+      "sha256": "2dfe0da660cd4adc6f3409266e88a4ced7f116c8acc5278795dcd2918439b20c",
+      "source": {
+        "file_name": "preflight.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "preflight.log, cited by the wave 18 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+        "utc": "2026-12-06T17:20:16Z"
+      },
+      "bytes": 129,
+      "cited_as": ".git/postdelete-execution/9b0ee8195d09-20261206T071259Z/",
+      "cited_by": "docs/archive/objects/c46bda183bacfb031bd29a97fe69819c7248e8c4487814dd82ea375d71efa111.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/4bf35bc377b4ec7ff69975edb34e6bf7376270cd34f1d210c9c7ca92adfaf9e6.log",
+      "sha256": "4bf35bc377b4ec7ff69975edb34e6bf7376270cd34f1d210c9c7ca92adfaf9e6",
+      "source": {
+        "file_name": "prerecords-commit.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "prerecords-commit.log, cited by the wave 18 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+        "utc": "2026-12-06T17:17:32Z"
+      },
+      "bytes": 237,
+      "cited_as": ".git/postdelete-execution/9b0ee8195d09-20261206T071259Z/",
+      "cited_by": "docs/archive/objects/c46bda183bacfb031bd29a97fe69819c7248e8c4487814dd82ea375d71efa111.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/3bd2bbc38e9d46266c6ac432b504d736b548305f82834905fd1aba36066f0764.log",
+      "sha256": "3bd2bbc38e9d46266c6ac432b504d736b548305f82834905fd1aba36066f0764",
+      "source": {
+        "file_name": "privacy-before-prerecords-commit.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "privacy-before-prerecords-commit.log, cited by the wave 18 integration report"
+    },
+    {
+      "archived": {
         "at_commit": "6840bd37b17856b80acb9e2a54101e010173158f",
         "utc": "2026-12-02T12:59:56Z"
       },
@@ -1605,6 +1980,23 @@
         "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
       },
       "title": "pytest-full-1.log, cited by the wave 8 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+        "utc": "2026-12-06T17:14:34Z"
+      },
+      "bytes": 260,
+      "cited_as": ".git/postdelete-execution/c498f335552b-20261206T085052Z/pytest-tmp-prune.log",
+      "cited_by": "docs/archive/objects/c46bda183bacfb031bd29a97fe69819c7248e8c4487814dd82ea375d71efa111.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/e49380e37b4d0c6144c3a81c9d19545cb9d4a30fcd6ac140620eb34abf701b59.log",
+      "sha256": "e49380e37b4d0c6144c3a81c9d19545cb9d4a30fcd6ac140620eb34abf701b59",
+      "source": {
+        "file_name": "pytest-tmp-prune.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "pytest-tmp-prune.log, cited by the wave 18 integration report"
     },
     {
       "archived": {
@@ -1659,6 +2051,40 @@
     },
     {
       "archived": {
+        "at_commit": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+        "utc": "2026-12-06T17:17:32Z"
+      },
+      "bytes": 214,
+      "cited_as": ".git/postdelete-execution/9b0ee8195d09-20261206T071259Z/",
+      "cited_by": "docs/archive/objects/c46bda183bacfb031bd29a97fe69819c7248e8c4487814dd82ea375d71efa111.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/0261ed34df47ac2b3e54fe6ad28f956b96736b734cb5cfa3c908dfe656105dbb.log",
+      "sha256": "0261ed34df47ac2b3e54fe6ad28f956b96736b734cb5cfa3c908dfe656105dbb",
+      "source": {
+        "file_name": "release-hygiene.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "release-hygiene.log, cited by the wave 18 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+        "utc": "2026-12-06T17:20:16Z"
+      },
+      "bytes": 136,
+      "cited_as": ".git/postdelete-execution/9b0ee8195d09-20261206T071259Z/",
+      "cited_by": "docs/archive/objects/c46bda183bacfb031bd29a97fe69819c7248e8c4487814dd82ea375d71efa111.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/011eb13ba8c1c17c806827001e26ddef90898ea026e4913d50c3b805b3aaa3b9.txt",
+      "sha256": "011eb13ba8c1c17c806827001e26ddef90898ea026e4913d50c3b805b3aaa3b9",
+      "source": {
+        "file_name": "resource-preflight.txt",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "resource-preflight.txt, cited by the wave 18 integration report"
+    },
+    {
+      "archived": {
         "at_commit": "95d95b8b4c1bc27192a7c6b358bbb3e269829328",
         "utc": "2026-12-05T12:07:05Z"
       },
@@ -1673,6 +2099,40 @@
         "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
       },
       "title": "runs.json, cited by the wave 14 independent verifier report"
+    },
+    {
+      "archived": {
+        "at_commit": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+        "utc": "2026-12-06T17:14:34Z"
+      },
+      "bytes": 143,
+      "cited_as": ".git/close-execution/snapshot-incomplete-note.txt",
+      "cited_by": "docs/archive/objects/c46bda183bacfb031bd29a97fe69819c7248e8c4487814dd82ea375d71efa111.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/ef05a9e7d7f697944e4d816214080de67e2d33af1119b810b7758294e693dd05.txt",
+      "sha256": "ef05a9e7d7f697944e4d816214080de67e2d33af1119b810b7758294e693dd05",
+      "source": {
+        "file_name": "snapshot-incomplete-note.txt",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "snapshot-incomplete-note.txt, cited by the wave 18 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+        "utc": "2026-12-06T17:20:17Z"
+      },
+      "bytes": 217,
+      "cited_as": ".git/postdelete-execution/9b0ee8195d09-20261206T071259Z/",
+      "cited_by": "docs/archive/objects/c46bda183bacfb031bd29a97fe69819c7248e8c4487814dd82ea375d71efa111.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/43a94cbceeba2f3c56f7aae97e780befc60c804ff6ebfd573b602d80184c58e8.log",
+      "sha256": "43a94cbceeba2f3c56f7aae97e780befc60c804ff6ebfd573b602d80184c58e8",
+      "source": {
+        "file_name": "space-stats.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "space-stats.log, cited by the wave 18 integration report"
     },
     {
       "archived": {
@@ -1707,6 +2167,23 @@
         "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
       },
       "title": "subset3.log, cited by the wave 14 integration report"
+    },
+    {
+      "archived": {
+        "at_commit": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+        "utc": "2026-12-06T17:17:32Z"
+      },
+      "bytes": 93,
+      "cited_as": ".git/postdelete-execution/9b0ee8195d09-20261206T071259Z/",
+      "cited_by": "docs/archive/objects/c46bda183bacfb031bd29a97fe69819c7248e8c4487814dd82ea375d71efa111.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/a492ec95f6463e40163391faffb9835c1748b3f692b608df3340276f209bfa2d.log",
+      "sha256": "a492ec95f6463e40163391faffb9835c1748b3f692b608df3340276f209bfa2d",
+      "source": {
+        "file_name": "typecheck.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "typecheck.log, cited by the wave 18 integration report"
     },
     {
       "archived": {
@@ -1811,14 +2288,28 @@
       "title": "validate.log, cited by the wave 8 independent verifier report"
     },
     {
-      "also_cited_by": [
-        "docs/archive/objects/bb9522310932308be803a4657a5bec3e7fcaef5304bcfdf40bd1acfbb989221e.md"
-      ],
       "archived": {
         "at_commit": "33659eefb284bdb18002536ed29e081ae9dc4fc5",
         "utc": "2026-12-06T03:20:50Z"
       },
       "bytes": 135,
+      "citations": [
+        {
+          "cited_as": "/tmp/w16-postdelete-rehearsal.log",
+          "file_name": "w16-postdelete-rehearsal.log",
+          "report": "docs/archive/objects/79dd99369dd27a1d7c4459a2b98a83bf458146130b7bf03caa15a8524e2a9fb5.md"
+        },
+        {
+          "cited_as": "/tmp/w16-postdelete-rehearsal.log",
+          "file_name": "w16-postdelete-rehearsal.log",
+          "report": "docs/archive/objects/bb9522310932308be803a4657a5bec3e7fcaef5304bcfdf40bd1acfbb989221e.md"
+        },
+        {
+          "cited_as": ".git/postdelete-execution/9b0ee8195d09-20261206T071259Z/",
+          "file_name": "postdelete-wrapper.log",
+          "report": "docs/archive/objects/c46bda183bacfb031bd29a97fe69819c7248e8c4487814dd82ea375d71efa111.md"
+        }
+      ],
       "cited_as": "/tmp/w16-postdelete-rehearsal.log",
       "cited_by": "docs/archive/objects/79dd99369dd27a1d7c4459a2b98a83bf458146130b7bf03caa15a8524e2a9fb5.md",
       "kind": "cited-file",
@@ -1866,6 +2357,23 @@
         "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
       },
       "title": "w17-adoption2.log, cited by the wave 17 independent verifier report"
+    },
+    {
+      "archived": {
+        "at_commit": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+        "utc": "2026-12-06T17:17:32Z"
+      },
+      "bytes": 111,
+      "cited_as": ".git/postdelete-execution/9b0ee8195d09-20261206T071259Z/",
+      "cited_by": "docs/archive/objects/c46bda183bacfb031bd29a97fe69819c7248e8c4487814dd82ea375d71efa111.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/3f93d3045299d23c119158c62ccc5616cb94d5d3d48276406564d41ea6dd2762.log",
+      "sha256": "3f93d3045299d23c119158c62ccc5616cb94d5d3d48276406564d41ea6dd2762",
+      "source": {
+        "file_name": "w17-focused-tests.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "w17-focused-tests.log, cited by the wave 18 integration report"
     },
     {
       "archived": {
@@ -1917,6 +2425,23 @@
         "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
       },
       "title": "w17-space-job.log, cited by the wave 17 independent verifier report"
+    },
+    {
+      "archived": {
+        "at_commit": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+        "utc": "2026-12-06T17:14:34Z"
+      },
+      "bytes": 352,
+      "cited_as": "/tmp/w18-focused-final.log",
+      "cited_by": "docs/archive/objects/eed98f2275f3f4eeed9593381650c8eb7425e0d828679b2c4b3f2c11267a264e.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/8ddd203dba257acf9d600ebd4d3d534310747f2d319f8bedc8143317805f9453.log",
+      "sha256": "8ddd203dba257acf9d600ebd4d3d534310747f2d319f8bedc8143317805f9453",
+      "source": {
+        "file_name": "w18-focused-final.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "w18-focused-final.log, cited by the wave 18 independent verifier report"
     },
     {
       "artifact": {

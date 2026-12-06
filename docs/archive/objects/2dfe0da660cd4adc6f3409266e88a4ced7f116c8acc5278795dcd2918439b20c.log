@@ -1,0 +1,16 @@
+python3 scripts/waiver_rule_decision.py preflight --rule equality-with-baseline --keep-log .git/postdelete-execution/9b0ee8195d09-20261206T071259Z/postdelete-validate.log 
+waiver-rehearsal-preflight: HEAD c932987be929, rule `equality-with-baseline`
+  [       ok] the work tree has no change to a tracked file: clean: the rehearsal tests HEAD as committed
+  [       ok] the checkout carries the rule to be rehearsed: asked for `equality-with-baseline`; scripts/history_waiver_followup.py carries `equality-with-baseline`
+  [       ok] Python is the minor version the runs on file used: this is 3.11; the full run on file used 3.11.18
+  [       ok] PYTHONPATH names src: PYTHONPATH='src'; the runs on file had `src`
+  [       ok] the validate log is kept in a file outside the tree: .git/postdelete-execution/9b0ee8195d09-20261206T071259Z/postdelete-validate.log
+  [       ok] no step of the chain is still running here: none
+  [       ok] the cheap gates pass on this commit: check-ci-runs-status, check-paper-rc-status, check-registered-boundaries, check-evidence-archive. Merge commits since the run record's commit: 38
+  [       ok] every record the rehearsal comes after is of this checkout: removal-patch
+  [       ok] the rehearsal is not blocked by a record it needs: the runbook record exists and holds no failed step
+  [       ok] space/public/data/stats.json is what `make space-stats` writes now: current
+  [not asked] nothing but the snapshots' and the waiver's own files fails on this commit before the removal: no --baseline: only the cheap gates were asked. Any other gate or test file that already fails here would be read as left by the removal
+waiver-rehearsal-preflight: GO (partial: nothing but the snapshots' and the waiver's own files fails on this commit before the removal was not asked).
+  the rehearsal, one process, not to be stopped from outside: python3 scripts/history_waiver_followup.py rehearse-removal --validate --keep-log .git/postdelete-execution/9b0ee8195d09-20261206T071259Z/postdelete-validate.log
+  then: python3 scripts/waiver_rule_decision.py read-run docs/HISTORY-WAIVER-FOLLOWUP.json

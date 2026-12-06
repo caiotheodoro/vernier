@@ -1668,7 +1668,7 @@
     "Use the sample wording only as a semantic checklist for the close report and final integration report, not as a substitute for the real records.",
     "Never erase red history: a later green attempt, candidate or closed head is additional evidence beside the red first attempts, never a rewrite of them."
   ],
-  "schema": "vernier.w17_red_run_ledgering_rehearsal.v1",
+  "schema": "vernier.w17_red_run_ledgering_rehearsal.v2",
   "status": "scratch rehearsal only; not a run record, not a red-ledger observation, not a close record, not an integration close report",
   "subjects": [
     {
