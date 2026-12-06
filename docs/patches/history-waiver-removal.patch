@@ -86,7 +86,7 @@ diff --git a/docs/PRIVACY-CI.md b/docs/PRIVACY-CI.md
 diff --git a/scripts/secret_scan.py b/scripts/secret_scan.py
 --- a/scripts/secret_scan.py
 +++ b/scripts/secret_scan.py
-@@ -73,20 +73,10 @@
+@@ -83,20 +83,10 @@
      reason: str
  
  
