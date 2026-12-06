@@ -37,14 +37,14 @@ git status --porcelain > "$LOGDIR/status-before.txt"
 test ! -s "$LOGDIR/status-before.txt"
 python3 -c 'import sys; raise SystemExit(0 if sys.version_info[:2] == (3, 11) else "python3 is not Python 3.11")'
 case ":${PYTHONPATH:-}:" in *:src:*) ;; *) export PYTHONPATH="src${PYTHONPATH:+:$PYTHONPATH}" ;; esac
-GIT_BYTES="$(du -sb .git | cut -f1)"; OBJECT_BYTES="$GIT_BYTES"
+GIT_BYTES="$(du -sB1 .git | cut -f1)"; OBJECT_BYTES="$GIT_BYTES"
 if test -f .git/objects/info/alternates; then
   while IFS= read -r ALT; do
     case "$ALT" in /*) ALTDIR="$ALT" ;; *) ALTDIR="$ROOT/.git/objects/$ALT" ;; esac
     test ! -d "$ALTDIR" || OBJECT_BYTES=$((OBJECT_BYTES + $(du -sb "$ALTDIR" | cut -f1)))
   done < .git/objects/info/alternates
 fi
-TREE_BYTES="$(du -sb --exclude=.git . | cut -f1)"; FREE_BYTES="$(df -B1 --output=avail . | tail -n 1 | tr -d ' ')"; MIN_BYTES=$((2 * OBJECT_BYTES + TREE_BYTES)); printf 'git_bytes=%s\nobject_bytes_with_alternates=%s\ntree_bytes=%s\nfree_bytes=%s\nscratch_copy_budget_bytes=%s\n' "$GIT_BYTES" "$OBJECT_BYTES" "$TREE_BYTES" "$FREE_BYTES" "$MIN_BYTES" > "$LOGDIR/resource-preflight.txt"; test "$FREE_BYTES" -ge "$MIN_BYTES"
+TREE_BYTES="$(git ls-files -z | xargs -0 du -cB1 -- 2>/dev/null | tail -n 1 | cut -f1)"; FREE_BYTES="$(df -B1 --output=avail . | tail -n 1 | tr -d ' ')"; MIN_BYTES=$((2 * OBJECT_BYTES + TREE_BYTES)); printf 'git_bytes=%s\nobject_bytes_with_alternates=%s\ntree_bytes=%s\nfree_bytes=%s\nscratch_copy_budget_bytes=%s\n' "$GIT_BYTES" "$OBJECT_BYTES" "$TREE_BYTES" "$FREE_BYTES" "$MIN_BYTES" > "$LOGDIR/resource-preflight.txt"; test "$FREE_BYTES" -ge "$MIN_BYTES"
 exec 9>"$LOGDIR/rehearsal.lock"
 flock -n 9
 python3 scripts/postdelete_execution_readiness.py --preflight
@@ -215,7 +215,7 @@ Inside the scratch removal itself, the post-delete cascade model declares:
 - committed full-run evidence: `docs/observations/waiver-rehearsal/d178-full-run.json` (`2026-12-02T20:27:46Z` to `2026-12-02T21:14:41Z`, 2815 seconds, wrapper exit 1).
 - scheduling reservation: 5630 seconds. twice the measured start-to-end seconds of the committed completed full-run evidence file; a reservation for shared-machine contention and added content, not a timeout and never a kill signal.
 - process budget: 1 operator shell; 0 concurrent rehearsals or validations.
-- disk preflight: `free_bytes >= 2 * bytes(.git plus object alternates) + bytes(worktree without .git)`. the rehearsal builds one bare scratch copy of the refs and one non-local scratch clone with a checkout; object alternates are counted because a shared clone hides them outside .git. This is a conservative scratch-copy bound, not a promise that validation needs no more.
+- disk preflight: `free_bytes >= 2 * bytes(.git plus object alternates) + bytes(tracked checkout files)`. the rehearsal builds one bare scratch copy of the refs and one non-local scratch clone with a checkout; object alternates are counted because a shared clone hides them outside .git. This is a conservative scratch-copy bound, not a promise that validation needs no more.
 - memory: no committed memory measurement exists; none is invented here.
 - not included: an optional complete baseline validation of the pre-removal commit would be a second full validation and is outside this package's minimum execution path.
 

@@ -62,7 +62,7 @@ SETUP_COMMANDS = [
     'test ! -s "$LOGDIR/status-before.txt"',
     'python3 -c \'import sys; raise SystemExit(0 if sys.version_info[:2] == (3, 11) else "python3 is not Python 3.11")\'',
     'case ":${PYTHONPATH:-}:" in *:src:*) ;; *) export PYTHONPATH="src${PYTHONPATH:+:$PYTHONPATH}" ;; esac',
-    'GIT_BYTES="$(du -sb .git | cut -f1)"; OBJECT_BYTES="$GIT_BYTES"\nif test -f .git/objects/info/alternates; then\n  while IFS= read -r ALT; do\n    case "$ALT" in /*) ALTDIR="$ALT" ;; *) ALTDIR="$ROOT/.git/objects/$ALT" ;; esac\n    test ! -d "$ALTDIR" || OBJECT_BYTES=$((OBJECT_BYTES + $(du -sb "$ALTDIR" | cut -f1)))\n  done < .git/objects/info/alternates\nfi\nTREE_BYTES="$(du -sb --exclude=.git . | cut -f1)"; FREE_BYTES="$(df -B1 --output=avail . | tail -n 1 | tr -d \' \')"; MIN_BYTES=$((2 * OBJECT_BYTES + TREE_BYTES)); printf \'git_bytes=%s\\nobject_bytes_with_alternates=%s\\ntree_bytes=%s\\nfree_bytes=%s\\nscratch_copy_budget_bytes=%s\\n\' "$GIT_BYTES" "$OBJECT_BYTES" "$TREE_BYTES" "$FREE_BYTES" "$MIN_BYTES" > "$LOGDIR/resource-preflight.txt"; test "$FREE_BYTES" -ge "$MIN_BYTES"',
+    'GIT_BYTES="$(du -sB1 .git | cut -f1)"; OBJECT_BYTES="$GIT_BYTES"\nif test -f .git/objects/info/alternates; then\n  while IFS= read -r ALT; do\n    case "$ALT" in /*) ALTDIR="$ALT" ;; *) ALTDIR="$ROOT/.git/objects/$ALT" ;; esac\n    test ! -d "$ALTDIR" || OBJECT_BYTES=$((OBJECT_BYTES + $(du -sb "$ALTDIR" | cut -f1)))\n  done < .git/objects/info/alternates\nfi\nTREE_BYTES="$(git ls-files -z | xargs -0 du -cB1 -- 2>/dev/null | tail -n 1 | cut -f1)"; FREE_BYTES="$(df -B1 --output=avail . | tail -n 1 | tr -d \' \')"; MIN_BYTES=$((2 * OBJECT_BYTES + TREE_BYTES)); printf \'git_bytes=%s\\nobject_bytes_with_alternates=%s\\ntree_bytes=%s\\nfree_bytes=%s\\nscratch_copy_budget_bytes=%s\\n\' "$GIT_BYTES" "$OBJECT_BYTES" "$TREE_BYTES" "$FREE_BYTES" "$MIN_BYTES" > "$LOGDIR/resource-preflight.txt"; test "$FREE_BYTES" -ge "$MIN_BYTES"',
     'exec 9>"$LOGDIR/rehearsal.lock"',
     'flock -n 9',
     'python3 scripts/postdelete_execution_readiness.py --preflight',
@@ -250,7 +250,7 @@ def _resource_budget(root: Path) -> dict[str, Any]:
             "control": "the shell flock in the setup block; the package adds no parallelism of its own and does not constrain child processes beyond the repository's own commands",
         },
         "disk": {
-            "preflight_formula": "free_bytes >= 2 * bytes(.git plus object alternates) + bytes(worktree without .git)",
+            "preflight_formula": "free_bytes >= 2 * bytes(.git plus object alternates) + bytes(tracked checkout files)",
             "why": "the rehearsal builds one bare scratch copy of the refs and one non-local scratch clone with a checkout; object alternates are counted because a shared clone hides them outside .git. This is a conservative scratch-copy bound, not a promise that validation needs no more",
         },
         "memory": "no committed memory measurement exists; none is invented here",
@@ -476,13 +476,39 @@ def check(root: Path) -> list[str]:
 
 
 def _du_bytes(root: Path, *args: str) -> int | None:
-    done = subprocess.run(["du", "-sb", *args], cwd=root, capture_output=True, text=True, check=False)
+    done = subprocess.run(["du", "-sB1", *args], cwd=root, capture_output=True, text=True, check=False)
     if done.returncode != 0:
         return None
     try:
         return int(done.stdout.split()[0])
     except (IndexError, ValueError):
         return None
+
+
+def _tracked_tree_bytes(root: Path) -> int | None:
+    try:
+        done = subprocess.run(
+            ["git", "ls-files", "-z"],
+            cwd=root,
+            capture_output=True,
+            text=True,
+            timeout=20,
+            check=False,
+        )
+    except (FileNotFoundError, OSError, subprocess.SubprocessError):
+        return None
+    if done.returncode != 0:
+        return None
+    total = 0
+    for rel in done.stdout.split("\0"):
+        if not rel:
+            continue
+        try:
+            info = (root / rel).stat()
+            total += info.st_blocks * 512
+        except OSError:
+            return None
+    return total
 
 
 def _object_bytes_with_alternates(root: Path) -> int | None:
@@ -524,7 +550,7 @@ def preflight(root: Path) -> dict[str, Any]:
     ask("the execution package is current", not problems, "; ".join(problems) or "current")
     git_bytes = _du_bytes(root, ".git")
     object_bytes = _object_bytes_with_alternates(root)
-    tree_bytes = _du_bytes(root, "--exclude=.git", ".")
+    tree_bytes = _tracked_tree_bytes(root)
     df = subprocess.run(["df", "-B1", "--output=avail", "."], cwd=root, capture_output=True, text=True, check=False)
     free = None
     if df.returncode == 0:
