@@ -21,8 +21,8 @@
   "evidence": [
     {
       "file": "docs/HISTORY-WAIVER-FOLLOWUP.json",
-      "origin": "the committed record of the waiver rehearsal: observed at 2026-12-05T16:03:47Z on 9a4c826 and read live",
-      "sha256": "115b268095b40c15fa2335fdc071740eeda68b416e4e6135d824d6023142a3ee"
+      "origin": "the committed record of the waiver rehearsal: observed at 2026-12-06T08:59:03Z on c498f33 and read live",
+      "sha256": "2424d6abca70fa27e5fb910d2d392a4a7539e00df69ca7889e3c767732bc4484"
     },
     {
       "file": "docs/observations/waiver-rehearsal/w14-committed-record-b98baf3.json",
@@ -808,17 +808,17 @@
         "source": "carried by the run's own baseline step"
       },
       "fourth_failed": "no",
-      "id": "committed-record-9a4c826",
+      "id": "committed-record-c498f33",
       "narrowed": "no",
       "not_named_and_failed": [],
       "pytest": [
-        "4 failed, 3534 passed, 25 skipped"
+        "4 failed, 3776 passed, 25 skipped"
       ],
       "readings": {
         "d149-equality": "does not hold",
         "d211-conditional-baseline": "holds"
       },
-      "rehearsed_commit": "9a4c826484b814af58719ea6defeb5f8e50367d6",
+      "rehearsed_commit": "c498f335552b943fe97b364b6dc02b2142a90cbd",
       "said_then": "holds",
       "source": "docs/HISTORY-WAIVER-FOLLOWUP.json",
       "statements": {
@@ -1028,7 +1028,7 @@
         "divergent": [
           "not-held-run-8169b5e",
           "committed-record-b98baf3",
-          "committed-record-9a4c826"
+          "committed-record-c498f33"
         ]
       },
       "read_from": "the readings of every full run on file",
