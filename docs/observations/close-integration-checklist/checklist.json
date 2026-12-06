@@ -511,7 +511,7 @@
     "created_at": "2026-12-05T21:14:02Z",
     "evidenced_by": "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json",
     "head_sha": "724980b4f708adb4871bfb40861de0d93c1d53af",
-    "in_committed_run_record": false,
+    "in_committed_run_record": true,
     "ledgered": true,
     "owed_to_the_real_close": false,
     "run_id": 47569991540
@@ -522,7 +522,7 @@
     "created_at": "2026-12-05T21:25:41Z",
     "evidenced_by": "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json",
     "head_sha": "a88a8b6eeee6230c1fb38cc8cce66f4e9afda2b9",
-    "in_committed_run_record": false,
+    "in_committed_run_record": true,
     "ledgered": true,
     "owed_to_the_real_close": false,
     "run_id": 47571117296
@@ -533,7 +533,7 @@
     "created_at": "2026-12-05T21:27:48Z",
     "evidenced_by": "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json",
     "head_sha": "e2aeade1dd323d93c058d0de84d11a562cf87cc1",
-    "in_committed_run_record": false,
+    "in_committed_run_record": true,
     "ledgered": true,
     "owed_to_the_real_close": false,
     "run_id": 47571313754

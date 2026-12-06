@@ -95,9 +95,9 @@ Derived from committed artifacts only — the wave-16 red-run evidence rehearsal
 | run | branch | head | conclusion | in the committed run record | ledgered |
 |---:|---|---|---|---|---|
 | 47559219413 | `hillclimb/w15/vernier-integration-local-rescue` | `8b7c9bcdb7c7` | `failure` | no | yes |
-| 47569991540 | `hillclimb/w16-integrated-vernier` | `724980b4f708` | `failure` | no | yes |
-| 47571117296 | `hillclimb/w16-integrated-vernier` | `a88a8b6eeee6` | `failure` | no | yes |
-| 47571313754 | `hillclimb/w16-integrated-vernier` | `e2aeade1dd32` | `failure` | no | yes |
+| 47569991540 | `hillclimb/w16-integrated-vernier` | `724980b4f708` | `failure` | yes | yes |
+| 47571117296 | `hillclimb/w16-integrated-vernier` | `a88a8b6eeee6` | `failure` | yes | yes |
+| 47571313754 | `hillclimb/w16-integrated-vernier` | `e2aeade1dd32` | `failure` | yes | yes |
 
 Rehearsed and unledgered: 0 run(s). Recorded red runs the committed ledger does not hold: 0. only as current as the committed artifacts: any head pushed after the run record's newest observation is invisible here and enters through the real `ci-runs-record` retake; the ledger phase copies every finished non-success run the retaken record lists, in push order, before the privacy absence record. The record's observation timestamp is deliberately not carried here: the close's own green-gated retake renews it without adding a red run, and a checklist that carried it could never survive the close it describes — the fixed point is that everything this enumeration depends on is final once the ledger is settled.
 
