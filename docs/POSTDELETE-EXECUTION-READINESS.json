@@ -2,31 +2,75 @@
   "authority_inputs": [
     {
       "path": "Makefile",
-      "sha256": "ddd0adaa53d00c41e4ec68633280ad66670dee5ab6c6835a5051a606082c11c6"
+      "sha256": "d70858aa1f2438983062544db5a4c260164152ae4f455963ac481a421dd4d52b"
     },
     {
-      "path": "scripts/close_chain.py",
-      "sha256": "bbddb3ac562f2b8cfd6770e904ceec164bb35d0162f6284f5ce4da5fbf099aec"
-    },
-    {
-      "path": "scripts/history_waiver_followup.py",
-      "sha256": "78200ffbaaabd064dc6432437572cf5c7a4eee883cf48d255df37fd901f21e06"
-    },
-    {
-      "path": "scripts/history_waiver_cleanup.py",
-      "sha256": "6a778befd37cd4e22526607a03a87629e0c715c3b81245ab0c722fef4d1440d9"
-    },
-    {
-      "path": "scripts/waiver_rehearsal_chain.py",
-      "sha256": "a87867fe9bbba8b39e1cca5b9945f08fe4d544634dfac10a50d32497b9adef10"
+      "path": "scripts/postdelete_execution_readiness.py",
+      "sha256": "91e5b5e53db50b091b5615ea33ba756fd2b2a40252c8b7d1af3cdac5d78b50b7"
     },
     {
       "path": "scripts/waiver_rule_decision.py",
       "sha256": "2f5cae92016628b7b882024ea519d51dc64af16b86acfc72fe1bcfbc8cb354e4"
     },
     {
+      "path": "scripts/close_chain.py",
+      "sha256": "b5849b3f41afab2c365c3cd89f32d5d00d719e1a7011d054ec2f0dfd9f6ca072"
+    },
+    {
+      "path": "scripts/history_waiver_followup.py",
+      "sha256": "10ab7720093cbb1978d5bc2c7320342e7111c53f38e6e9f8dbee9d5d9f8f039a"
+    },
+    {
       "path": "scripts/post_delete_cascade.py",
       "sha256": "26fa422857f65722d5a3aad536a7ad478aaec80f3c0ed5164bb1fd37ef5a7521"
+    },
+    {
+      "path": "scripts/postdelete_readiness_inputs.py",
+      "sha256": "bfbd449e7e1bbbbef6a4de1a30df017e5e1414a37965c579b81eca3ff5c4862f"
+    },
+    {
+      "path": "scripts/secret_scan.py",
+      "sha256": "03ba6cc945e996e71dd86ef259a9a54af2c35006ba3e40e93867ac82f40d0fd2"
+    },
+    {
+      "path": "scripts/snapshot_freshness.py",
+      "sha256": "625d7b7707d7a539a4fc94d353251d6590a792f6b314203d888880dc2dd3a7dc"
+    },
+    {
+      "path": "scripts/waiver_rehearsal_chain.py",
+      "sha256": "03fc4562abe30350e50e88bde79be27ba3a761b8c5a32a0fc6cf6a8140d5c062"
+    },
+    {
+      "path": "scripts/close_verifier_audit_inputs.py",
+      "sha256": "01c5d081a1f89f5c8a35f51b876dc66992a61d1828581af94ce63f841d744fcd"
+    },
+    {
+      "path": "scripts/owner_decision_dossier.py",
+      "sha256": "e5ef1f3331911ef2a990b6f574cb6e988f2e993281c7d69466ac2247bf294d9b"
+    },
+    {
+      "path": "scripts/history_waiver_cleanup.py",
+      "sha256": "6a778befd37cd4e22526607a03a87629e0c715c3b81245ab0c722fef4d1440d9"
+    },
+    {
+      "path": "scripts/validation_log.py",
+      "sha256": "b10d72581a2e743820534ca7041050d50d33f8f9a4af0250c10abf1dac9d3a5d"
+    },
+    {
+      "path": "scripts/validation_log_zip.py",
+      "sha256": "7003b5639a2c5bdb2fed368cdc4d8b219f35315de4537799647f60c416777a34"
+    },
+    {
+      "path": "scripts/snapshot_claims.py",
+      "sha256": "47c512475b724fb89d09b89d38ad9a8b6366e40c291d9116a3332349c151410c"
+    },
+    {
+      "path": "scripts/history_waiver_owner.py",
+      "sha256": "7d48bd5e4af8e40f7cc8ff65725d52b9c2eb3e5649de724ff78b50e84c9ba550"
+    },
+    {
+      "path": "scripts/evidence_archive.py",
+      "sha256": "da9a65824ad9bbf0b89fcaa3a72602f0985bb4d5dcbdcc35607d28edf6025257"
     },
     {
       "path": "docs/observations/waiver-rehearsal/d178-full-run.json",
@@ -72,9 +116,26 @@
     {
       "command": "git push",
       "phase": "push-1",
-      "position": 8
+      "position": 9
     }
   ],
+  "dependency_contract": {
+    "discovery": "the script inputs are the transitive closure of repository sibling imports reachable from the entry points; Makefile and the committed full-run evidence are explicit non-script inputs",
+    "fixed_point": "`--write` regenerates twice, refuses if an authority input moves during either write, and admits the package only when the second write moves no output byte and the check is clean",
+    "input_count": 19,
+    "non_script_inputs": [
+      "Makefile",
+      "docs/observations/waiver-rehearsal/d178-full-run.json"
+    ],
+    "outputs": [
+      "docs/POSTDELETE-EXECUTION-READINESS.json",
+      "docs/POSTDELETE-EXECUTION-READINESS.md"
+    ],
+    "script_entrypoints": [
+      "scripts/postdelete_execution_readiness.py",
+      "scripts/waiver_rule_decision.py"
+    ]
+  },
   "durable_log_layout": {
     "files": [
       "execution-context.txt",
@@ -227,9 +288,11 @@
         "post-delete-rehearsal",
         "runbook-rehearsal",
         "waiver-owner-package",
+        "close-verifier-adversarial-audit",
         "snapshots",
         "hf-plan-continuity",
         "owner-decision-dossier",
+        "close-verifier-adversarial-audit-after-ledger",
         "privacy-absence",
         "paper-stamp",
         "ci-record-close",
@@ -246,12 +309,16 @@
         "hf-plan",
         "availability",
         "hf-plan-continuity",
+        "close-verifier-adversarial-audit",
         "privacy-absence",
         "paper-stamp",
         "ci-run-record"
       ],
       "stale_directly": {
         "ci-run-record": [
+          "docs/DECISIONS.md"
+        ],
+        "close-verifier-adversarial-audit": [
           "docs/DECISIONS.md"
         ],
         "paper-read-accounts": [

@@ -1,0 +1,112 @@
+"""Dependency surface of the post-delete execution-readiness package.
+
+This module is deliberately dependency-free so the generator, its tests and any close-order
+tooling can share one exact input surface. The surface is not a hand-maintained list of the
+scripts that happened to matter once: the script half is the transitive closure of sibling
+Python modules reachable from the generator and from the scripts its operator commands invoke.
+That is the dependency-aware property the artifact pins: when a merge adds an import anywhere
+in that closure, the new file joins the pinned surface and the committed package is stale until
+regenerated.
+"""
+
+from __future__ import annotations
+
+import ast
+import fnmatch
+from pathlib import Path
+
+JSON_PATH = Path("docs/POSTDELETE-EXECUTION-READINESS.json")
+MD_PATH = Path("docs/POSTDELETE-EXECUTION-READINESS.md")
+OUTPUTS = (JSON_PATH, MD_PATH)
+FULL_RUN = Path("docs/observations/waiver-rehearsal/d178-full-run.json")
+MAKEFILE = Path("Makefile")
+
+# The generator itself determines the rendering. `waiver_rule_decision.py` is also an entry
+# point because the exact success-branch operator command invokes it even though the renderer
+# does not import it. Every sibling module reachable from either file is discovered, not typed
+# out again here.
+SCRIPT_ENTRYPOINTS = (
+    Path("scripts/postdelete_execution_readiness.py"),
+    Path("scripts/waiver_rule_decision.py"),
+)
+NON_SCRIPT_INPUTS = (MAKEFILE, FULL_RUN)
+
+# Representatives of every semantic dependency class. These are not the whole surface; they
+# are the inputs whose absence cannot be justified merely because a static import was edited.
+REQUIRED_INPUTS = (
+    MAKEFILE,
+    Path("scripts/postdelete_execution_readiness.py"),
+    Path("scripts/postdelete_readiness_inputs.py"),
+    Path("scripts/close_chain.py"),
+    Path("scripts/history_waiver_followup.py"),
+    Path("scripts/history_waiver_cleanup.py"),
+    Path("scripts/waiver_rehearsal_chain.py"),
+    Path("scripts/waiver_rule_decision.py"),
+    Path("scripts/post_delete_cascade.py"),
+    FULL_RUN,
+)
+
+
+def sibling_imports(source: Path, scripts_dir: Path) -> list[Path]:
+    """Sibling script modules imported by `source`, in deterministic order."""
+    tree = ast.parse(source.read_text(), filename=str(source))
+    names: set[str] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            names.update(alias.name.split(".")[0] for alias in node.names)
+        elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+            names.add(node.module.split(".")[0])
+    return sorted(Path("scripts") / f"{name}.py" for name in names if (scripts_dir / f"{name}.py").is_file())
+
+
+def script_dependency_closure(root: Path, entrypoints: tuple[Path, ...] = SCRIPT_ENTRYPOINTS) -> tuple[Path, ...]:
+    """The transitive sibling-import closure of the script entry points under `root`.
+
+    Only imports that resolve to files beside the entry point count. Standard-library and
+    package imports are environment dependencies, not repository-authored inputs of this
+    generated package. Missing entry points are errors rather than silently narrow surfaces.
+    """
+    scripts_dir = root / "scripts"
+    queue = list(dict.fromkeys(entrypoints))
+    seen: list[Path] = []
+    while queue:
+        rel = queue.pop(0)
+        if rel in seen:
+            continue
+        source = root / rel
+        if not source.is_file():
+            raise FileNotFoundError(f"dependency entry point is missing: {rel}")
+        seen.append(rel)
+        for dep in sibling_imports(source, scripts_dir):
+            if dep not in seen and dep not in queue:
+                queue.append(dep)
+    return tuple(seen)
+
+
+def authority_input_paths(root: Path) -> tuple[Path, ...]:
+    """Every repository file whose bytes pin the generated readiness package."""
+    paths = [MAKEFILE, *script_dependency_closure(root), FULL_RUN]
+    return tuple(dict.fromkeys(paths))
+
+
+def dependency_surface_problems(
+    inputs: tuple[Path, ...],
+    outputs: tuple[Path, ...] = OUTPUTS,
+    required: tuple[Path, ...] = REQUIRED_INPUTS,
+) -> list[str]:
+    """Why a claimed input surface cannot be the readiness package's fixed-point surface."""
+    problems: list[str] = []
+    missing = [str(path) for path in required if path not in inputs]
+    if missing:
+        problems.append("required input(s) missing: " + ", ".join(missing))
+    duplicated = sorted(str(path) for path in set(inputs) if inputs.count(path) != 1)
+    if duplicated:
+        problems.append("input(s) listed more than once: " + ", ".join(duplicated))
+    self_referential = [
+        str(output)
+        for output in outputs
+        if any(fnmatch.fnmatchcase(str(output), str(pattern)) for pattern in inputs)
+    ]
+    if self_referential:
+        problems.append("output(s) are also inputs: " + ", ".join(self_referential))
+    return problems

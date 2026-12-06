@@ -504,10 +504,10 @@ waiver-owner-check:  ## Offline, writes nothing: the owner-check page is the ren
 
 # The integration execution package for the real post-delete validation rehearsal. These
 # targets only write or check the package; neither starts the rehearsal.
-postdelete-execution-readiness:  ## Offline: rewrite docs/POSTDELETE-EXECUTION-READINESS.{json,md}; runs no rehearsal.
+postdelete-execution-readiness:  ## Offline: dependency-closed fixed-point rewrite of docs/POSTDELETE-EXECUTION-READINESS.{json,md}; runs no rehearsal.
 	python3 scripts/postdelete_execution_readiness.py --write
 
-check-postdelete-execution-readiness:  ## Offline, writes nothing: the package is current; runs no rehearsal.
+check-postdelete-execution-readiness:  ## Offline, writes nothing: the dependency-closed package is current; runs no rehearsal.
 	python3 scripts/postdelete_execution_readiness.py --check
 
 # Every record a waiver change or a decision entry makes stale, the order to retake them in, and
