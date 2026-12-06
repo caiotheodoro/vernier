@@ -48,17 +48,23 @@ DOC = "docs/CLOSE-ENDGAME.md"
 LEGACY_POLLER = "/tmp/w15-close-phase10.sh"
 FIRST_PUSH_GATE = "wait-finished-and-classified(push-1)"
 CANDIDATE_GREEN_GATE = "wait-completed-success(push-2)"
+PROCEDURAL_ARTIFACTS = "close-procedural-artifacts"
+PUSH2_FRESHNESS_GATE = "push-2-freshness-gate"
+PUSH3_FRESHNESS_GATE = "push-3-freshness-gate"
 CLOSED_CHECKS = "offline-closed-head-checks"
 NARROW_TAIL = (
     "ci-runs-record",
     "ci-red-ledger",
+    PROCEDURAL_ARTIFACTS,
     "close-runs-settled",
     "privacy-absence",
     "paper-stamp",
+    PUSH2_FRESHNESS_GATE,
     "push-2",
     CANDIDATE_GREEN_GATE,
     "ci-record-close",
     "ci-record-close-stamp",
+    PUSH3_FRESHNESS_GATE,
     "push-3",
     "closed",
 )
@@ -80,8 +86,14 @@ def endgame_order(*, wide_fix: bool = False) -> tuple[str, ...]:
     for key in keys:
         if wide_fix and key == "ci-runs-record":
             out.append(FIRST_PUSH_GATE)
+        if key == "close-runs-settled" and PROCEDURAL_ARTIFACTS not in keys:
+            out.append(PROCEDURAL_ARTIFACTS)
+        if key == "push-2" and PUSH2_FRESHNESS_GATE not in keys:
+            out.append(PUSH2_FRESHNESS_GATE)
         if key == "ci-record-close":
             out.append(CANDIDATE_GREEN_GATE)
+        if key == "push-3" and PUSH3_FRESHNESS_GATE not in keys:
+            out.append(PUSH3_FRESHNESS_GATE)
         out.append(key)
     return tuple(out)
 
@@ -121,12 +133,16 @@ def order_control_failures() -> list[str]:
     narrow = endgame_order()
     for earlier, later, why in (
         ("ci-runs-record", "ci-red-ledger", "the listing is retaken before the ledger so every finished red run is in view"),
+        ("ci-red-ledger", PROCEDURAL_ARTIFACTS, "ledger-dependent procedural artifacts are retaken immediately after the ledger"),
+        (PROCEDURAL_ARTIFACTS, "close-runs-settled", "the artifact retake is before settlement and the privacy tail"),
         ("ci-red-ledger", "privacy-absence", "the ledger cannot move after the absence record"),
         ("privacy-absence", "paper-stamp", "the stamp names the content commit the absence record is part of"),
-        ("paper-stamp", "push-2", "the candidate carries the final stamp"),
+        ("paper-stamp", PUSH2_FRESHNESS_GATE, "the candidate freshness gate is after the final stamp"),
+        (PUSH2_FRESHNESS_GATE, "push-2", "the candidate cannot be pushed before its generated-record admission check"),
         (CANDIDATE_GREEN_GATE, "ci-record-close", "the close command is behind the green-only gate"),
         ("ci-record-close", "ci-record-close-stamp", "the close's run-record commit is followed by the second stamp"),
-        ("ci-record-close-stamp", "push-3", "the closed head is pushed only after both close commits exist"),
+        ("ci-record-close-stamp", PUSH3_FRESHNESS_GATE, "the closed-head freshness gate is after the second stamp"),
+        (PUSH3_FRESHNESS_GATE, "push-3", "the closed head cannot be pushed before its generated-record admission check"),
     ):
         if narrow.index(earlier) >= narrow.index(later):
             out.append(f"{why}: `{earlier}` is not before `{later}`")
@@ -153,7 +169,11 @@ def order_control_failures() -> list[str]:
         for event in cr.executed(1)
         if not isinstance(event, cr.RunEnds)
     )
-    automation_keys = tuple(key for key in narrow if key not in {CANDIDATE_GREEN_GATE})
+    automation_keys = tuple(
+        key
+        for key in narrow
+        if key not in {CANDIDATE_GREEN_GATE, PROCEDURAL_ARTIFACTS, PUSH2_FRESHNESS_GATE, PUSH3_FRESHNESS_GATE}
+    )
     if automation_keys not in (model_keys,):
         # `executed` numbers repeated phases (`privacy-absence/2`); compare after stripping those.
         stripped = tuple(key.split("/", 1)[0] for key in model_keys)
@@ -217,6 +237,24 @@ def _phase_by_key(key: str) -> cc.Phase:
     return next(phase for phase in cc.ORDER if phase.key == key)
 
 
+def _synthetic_ordered_step(work: Path, branch: str, key: str, label: str) -> bool:
+    """Do the bookkeeping shape of one tail key, including non-`close_chain` operational gates.
+
+    The artifact retake is a commit-shaped step in the real automation, so the scratch rehearsal
+    gives it a synthetic file and commit. The admission gates write nothing, exactly like the real
+    `make close-push-check` steps they stand for.
+    """
+    if key in (PUSH2_FRESHNESS_GATE, PUSH3_FRESHNESS_GATE):
+        return False
+    if key == PROCEDURAL_ARTIFACTS:
+        path = work / "close-procedural-artifacts.synthetic"
+        path.write_text(SYNTHETIC + label + "\n")
+        _git(work, "add", "--", path.name)
+        _git(work, "commit", "-q", "-m", label)
+        return True
+    return _synthetic_phase(work, branch, _phase_by_key(key), label)
+
+
 def rehearse_red_candidate_endgame() -> dict[str, Any]:
     """Scratch end-to-end recovery from one red candidate to one synthetically green close.
 
@@ -236,9 +274,18 @@ def rehearse_red_candidate_endgame() -> dict[str, Any]:
         _git(work, "commit", "-q", "-m", "synthetic content before the close")
         _git(work, "push", "-q", "origin", f"HEAD:{branch}")
 
-        first_cycle = ("ci-runs-record", "ci-red-ledger", "close-runs-settled", "privacy-absence", "paper-stamp", "push-2")
+        first_cycle = (
+            "ci-runs-record",
+            "ci-red-ledger",
+            PROCEDURAL_ARTIFACTS,
+            "close-runs-settled",
+            "privacy-absence",
+            "paper-stamp",
+            PUSH2_FRESHNESS_GATE,
+            "push-2",
+        )
         for key in first_cycle:
-            _synthetic_phase(work, branch, _phase_by_key(key), f"first candidate cycle: {key} (synthetic)")
+            _synthetic_ordered_step(work, branch, key, f"first candidate cycle: {key} (synthetic)")
         red_head = _git(work, "rev-parse", "HEAD")
         red_remote = _git(bare, "rev-parse", branch)
 
@@ -260,7 +307,7 @@ def rehearse_red_candidate_endgame() -> dict[str, Any]:
 
         walked: list[str] = []
         for key in first_cycle:
-            _synthetic_phase(work, branch, _phase_by_key(key), f"recovery cycle: {key} (synthetic)")
+            _synthetic_ordered_step(work, branch, key, f"recovery cycle: {key} (synthetic)")
             walked.append(key)
         if green_gate_reason("completed", "failure") is None:
             raise AssertionError("a second red answer was accepted at the candidate gate")
@@ -268,8 +315,8 @@ def rehearse_red_candidate_endgame() -> dict[str, Any]:
         if gate_before_close is not None:
             raise AssertionError(f"completed+success was not accepted at the candidate gate: {gate_before_close}")
         walked.append(CANDIDATE_GREEN_GATE)
-        for key in ("ci-record-close", "ci-record-close-stamp", "push-3", "closed"):
-            _synthetic_phase(work, branch, _phase_by_key(key), f"recovery close: {key} (synthetic)")
+        for key in ("ci-record-close", "ci-record-close-stamp", PUSH3_FRESHNESS_GATE, "push-3", "closed"):
+            _synthetic_ordered_step(work, branch, key, f"recovery close: {key} (synthetic)")
             walked.append(key)
 
         clean = not _git(work, "status", "--porcelain")
@@ -324,6 +371,7 @@ def render() -> str:
         "- Never close the red candidate that is already pushed. Repair forward; do not reset, force-push or edit pushed red history.",
         "- Never retake the red ledger after the privacy absence record or close. Ledger first, absence second, stamp third, candidate push fourth.",
         "- Never keep an old owner-decision dossier across the snapshot retake. It is regenerated after the publish-plan/availability continuity records and before the run-record/privacy tail.",
+        "- Never push the candidate or the closed head on memory. `make close-push-check PUSH=push-2` must exit 0 before the candidate push, and `make close-push-check PUSH=push-3` before the final push; the first push alone may carry the not-yet-taken snapshots and dossier stale.",
         "",
         "## Correct restart phase",
         "",
@@ -351,13 +399,16 @@ def render() -> str:
         "fix": "the content repair commit; forward-only",
         "ci-runs-record": "retake the hosted-run listing only after every pushed head's run has finished",
         "ci-red-ledger": "copy every finished non-success run into the append-only red ledger",
+        PROCEDURAL_ARTIFACTS: "retake the ledger-dependent checklist and adversarial audit before the privacy tail",
         "close-runs-settled": "offline refusal control: no owed, unfinished or unledgered red run remains in scope",
         "privacy-absence": "new absence record, committed alone after the ledger is settled",
         "paper-stamp": "new paper stamp, committed alone after the absence record",
+        PUSH2_FRESHNESS_GATE: "offline admission proof that no required generated record is stale on the candidate",
         "push-2": "push the candidate; this starts a new hosted run",
         CANDIDATE_GREEN_GATE: "wait for the newest candidate run; continue only on completed+success",
         "ci-record-close": "the close command retakes the run record only behind the green-only gate",
         "ci-record-close-stamp": "the same close's second commit retakes the stamp",
+        PUSH3_FRESHNESS_GATE: "offline admission proof that every close record stands on the closed head",
         "push-3": "push the closed head; its own run remains owed to the next reading",
         "closed": "offline closed-head checks only; no claim is made about push-3's later hosted run",
     }

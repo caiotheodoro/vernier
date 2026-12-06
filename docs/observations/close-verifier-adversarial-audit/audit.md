@@ -12,10 +12,10 @@ The audit is procedural. It decides no owner question, closes no wave and moves 
 
 | Run | Head | In run record | In red ledger | Faithfully carried |
 |---:|---|---|---|---|
-| 47569991540 | `724980b4f708` | no | no | no |
-| 47571117296 | `a88a8b6eeee6` | no | no | no |
-| 47571313754 | `e2aeade1dd32` | no | no | no |
-| 47559219413 | `8b7c9bcdb7c7` | no | no | no |
+| 47569991540 | `724980b4f708` | no | yes | no |
+| 47571117296 | `a88a8b6eeee6` | no | yes | no |
+| 47571313754 | `e2aeade1dd32` | no | yes | no |
+| 47559219413 | `8b7c9bcdb7c7` | no | yes | no |
 
 ## Focused freshness and consistency challenges
 

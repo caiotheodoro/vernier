@@ -12,10 +12,12 @@ is never evidence that a candidate may be closed. This module makes the distinct
 - `classify_run` returns `green` only for status `completed` *and* conclusion `success`;
 - every other completed conclusion, including a missing one, is terminal `red` for that poll;
 - a red candidate is not passed to `make ci-record-close`. The automation records the red run
-  in its state and stops with the exact forward-recovery order of `scripts/close_runs.py`:
-  fix first, then the run record, the red ledger, the offline run-order gate, a new absence
-  record, a new stamp and only then a new candidate push. A wide content fix restarts the
-  whole close order instead.
+  in its state and stops with the exact forward-recovery order of `scripts/close_runs.py`,
+  plus the operational generated-artifact/push-admission gates that model does not write:
+  fix first, then the run record, the red ledger, the ledger-dependent checklist/audit retake,
+  the offline run-order gate, a new absence record, a new stamp, the executable push freshness
+  gate, and only then a new candidate push. A wide content fix restarts the whole close order
+  instead.
 
 State is written atomically under `.git/close-automation-state.json` before each step and after
 it. An interruption therefore leaves a precise in-progress record rather than a shell script
@@ -171,8 +173,27 @@ def wait_for_hosted_run(
         sleep(poll_seconds)
 
 
+def _with_operational_gates(keys: Sequence[str]) -> tuple[str, ...]:
+    """Close-run keys plus the operational artifact/admission steps the pure run model does not write.
+
+    The model in `close_runs` proves hosted-run and ledger causality. These additional keys are
+    local, offline ordering obligations: regenerate ledger-dependent procedural artifacts before
+    the privacy tail, and prove generated-record freshness before either final push.
+    """
+    out: list[str] = []
+    for key in keys:
+        if key == "close-runs-settled":
+            out.append("close-procedural-artifacts")
+        if key == "push-2":
+            out.append("push-2-freshness-gate")
+        if key == "push-3":
+            out.append("push-3-freshness-gate")
+        out.append(key)
+    return tuple(out)
+
+
 def recovery_order(*, wide_fix: bool = False) -> tuple[str, ...]:
-    """The forward order after a red candidate, in the same keys `close_runs.executed` models.
+    """The forward order after a red candidate, including operational no-write/admission gates.
 
     Narrow fix: repair content, then retake the run record and red ledger before a new absence
     record or candidate exists. Wide fix: the whole close order starts again, including push-1.
@@ -185,16 +206,18 @@ def recovery_order(*, wide_fix: bool = False) -> tuple[str, ...]:
         "closed",
     )
     if wide_fix:
-        return tuple(p.key for p in cc.ORDER)
-    return (
-        "fix",
-        "ci-runs-record",
-        "ci-red-ledger",
-        "close-runs-settled",
-        "privacy-absence",
-        "paper-stamp",
-        "push-2",
-        *close_tail,
+        return _with_operational_gates(tuple(p.key for p in cc.ORDER))
+    return _with_operational_gates(
+        (
+            "fix",
+            "ci-runs-record",
+            "ci-red-ledger",
+            "close-runs-settled",
+            "privacy-absence",
+            "paper-stamp",
+            "push-2",
+            *close_tail,
+        )
     )
 
 
@@ -212,7 +235,9 @@ def phase10_steps(
     The owner dossier is regenerated in an initial or wide pass, immediately after the snapshot
     continuity phase it hash-pins. In a narrow red-candidate recovery it must already be current;
     the step is then a no-write gate, because silently regenerating it would mean the repair was
-    not the narrow repair the operator classified.
+    not the narrow repair the operator classified. The ledger-dependent close checklist and
+    adversarial audit are regenerated immediately after the ledger in both passes, before the
+    privacy tail; the two pushes are separately behind `close-push-check` admission gates.
     """
     observe = ["make", "ci-runs-all", f"BRANCH={branch}", f"RUNS={runs}"]
     if also:
@@ -251,6 +276,17 @@ def phase10_steps(
             (cc.LEDGER[0], cc.LEDGER[1]),
             "integration: ledger pushed red runs",
         ),
+        Step(
+            "close-procedural-artifacts",
+            (("make", "close-integration-checklist"), ("make", "close-verifier-adversarial-audit")),
+            (
+                "docs/observations/close-integration-checklist/checklist.json",
+                "docs/observations/close-integration-checklist/checklist.md",
+                "docs/observations/close-verifier-adversarial-audit/audit.json",
+                "docs/observations/close-verifier-adversarial-audit/audit.md",
+            ),
+            "integration: retake close procedural artifacts after red ledger",
+        ),
         Step("close-runs-settled", (("make", "close-runs-preclose"),)),
         Step(
             "privacy-absence",
@@ -264,6 +300,11 @@ def phase10_steps(
             (cc.STAMP,),
             "integration: stamp paper candidate",
         ),
+        Step(
+            "push-2-freshness-gate",
+            (("make", "close-push-check", "PUSH=push-2"),),
+            kind="commands",
+        ),
         Step("push-2", (("git", "push", remote, f"HEAD:refs/heads/{branch}"),), kind="push"),
     )
 
@@ -276,6 +317,11 @@ def candidate_steps(branch: str, *, remote: str, wait_minutes: float) -> tuple[S
             (("make", "ci-record-close", f"WAIT={wait_minutes}"),),
             (cc.RUN_RECORD[0], cc.RUN_RECORD[1], cc.HANDOFF, cc.STAMP),
             kind="close-command",
+        ),
+        Step(
+            "push-3-freshness-gate",
+            (("make", "close-push-check", "PUSH=push-3"),),
+            kind="commands",
         ),
         Step("push-3", (("git", "push", remote, f"HEAD:refs/heads/{branch}"),), kind="push"),
         Step(

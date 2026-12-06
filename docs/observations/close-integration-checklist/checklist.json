@@ -298,13 +298,16 @@
   "fix",
   "ci-runs-record",
   "ci-red-ledger",
+  "close-procedural-artifacts",
   "close-runs-settled",
   "privacy-absence",
   "paper-stamp",
+  "push-2-freshness-gate",
   "push-2",
   "wait-completed-success(push-2)",
   "ci-record-close",
   "ci-record-close-stamp",
+  "push-3-freshness-gate",
   "push-3",
   "closed"
  ],
@@ -374,6 +377,18 @@
   {
    "earlier": "ci-red-ledger",
    "holds": true,
+   "later": "close-procedural-artifacts",
+   "why": "ledger-dependent procedural artifacts are retaken immediately after the ledger"
+  },
+  {
+   "earlier": "close-procedural-artifacts",
+   "holds": true,
+   "later": "close-runs-settled",
+   "why": "the artifact retake is before settlement and the privacy tail"
+  },
+  {
+   "earlier": "ci-red-ledger",
+   "holds": true,
    "later": "close-runs-settled",
    "why": "settlement is proven after the ledger, never before it"
   },
@@ -398,8 +413,14 @@
   {
    "earlier": "paper-stamp",
    "holds": true,
+   "later": "push-2-freshness-gate",
+   "why": "the candidate freshness gate is after the final stamp"
+  },
+  {
+   "earlier": "push-2-freshness-gate",
+   "holds": true,
    "later": "push-2",
-   "why": "the candidate carries the final stamp"
+   "why": "the candidate cannot be pushed before its generated-record admission check"
   },
   {
    "earlier": "push-2",
@@ -422,8 +443,14 @@
   {
    "earlier": "ci-record-close-stamp",
    "holds": true,
+   "later": "push-3-freshness-gate",
+   "why": "the closed-head freshness gate is after the second stamp"
+  },
+  {
+   "earlier": "push-3-freshness-gate",
+   "holds": true,
    "later": "push-3",
-   "why": "the closed head is pushed only after both close commits exist"
+   "why": "the closed head cannot be pushed before its generated-record admission check"
   },
   {
    "earlier": "push-3",
@@ -444,8 +471,8 @@
     "evidenced_by": "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json",
     "head_sha": "8b7c9bcdb7c75abea5e3aeb0a386efdf5fbfff47",
     "in_committed_run_record": false,
-    "ledgered": false,
-    "owed_to_the_real_close": true,
+    "ledgered": true,
+    "owed_to_the_real_close": false,
     "run_id": 47559219413
    },
    {
@@ -455,8 +482,8 @@
     "evidenced_by": "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json",
     "head_sha": "724980b4f708adb4871bfb40861de0d93c1d53af",
     "in_committed_run_record": false,
-    "ledgered": false,
-    "owed_to_the_real_close": true,
+    "ledgered": true,
+    "owed_to_the_real_close": false,
     "run_id": 47569991540
    },
    {
@@ -466,8 +493,8 @@
     "evidenced_by": "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json",
     "head_sha": "a88a8b6eeee6230c1fb38cc8cce66f4e9afda2b9",
     "in_committed_run_record": false,
-    "ledgered": false,
-    "owed_to_the_real_close": true,
+    "ledgered": true,
+    "owed_to_the_real_close": false,
     "run_id": 47571117296
    },
    {
@@ -477,17 +504,12 @@
     "evidenced_by": "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json",
     "head_sha": "e2aeade1dd323d93c058d0de84d11a562cf87cc1",
     "in_committed_run_record": false,
-    "ledgered": false,
-    "owed_to_the_real_close": true,
+    "ledgered": true,
+    "owed_to_the_real_close": false,
     "run_id": 47571313754
    }
   ],
-  "rehearsed_unledgered": [
-   47559219413,
-   47569991540,
-   47571117296,
-   47571313754
-  ]
+  "rehearsed_unledgered": []
  },
  "schema": "vernier.close-integration-checklist/1",
  "steps": [
@@ -677,6 +699,16 @@
    "what": "offline; `make check-ci-red-history STRICT=1` passes after it"
   },
   {
+   "command": "make close-integration-checklist && make close-verifier-adversarial-audit",
+   "key": "close-procedural-artifacts",
+   "kind": "offline-gate",
+   "proceed_only_when": "`make close-integration-checklist` and `make close-verifier-adversarial-audit` have rerun after the red-ledger retake and before settlement/privacy; a byte-identical rendering is fine, a stale one is not",
+   "requires": [],
+   "retakes": [],
+   "step": 15,
+   "what": ""
+  },
+  {
    "command": "make close-runs-preclose",
    "key": "close-runs-settled",
    "kind": "offline-gate",
@@ -685,7 +717,7 @@
     "ci-red-ledger"
    ],
    "retakes": [],
-   "step": 15,
+   "step": 16,
    "what": "offline, writes nothing; refuses while a closed head's run is in no committed record, a listed run of a head pushed since the last close is unfinished, or a red one is not in the ledger (`docs/CLOSE-RUNS.md`)"
   },
   {
@@ -709,7 +741,7 @@
    "retakes": [
     "privacy-absence"
    ],
-   "step": 16,
+   "step": 17,
    "what": "committed alone; `make check-privacy-receipt FRESH=1` passes here and only here"
   },
   {
@@ -721,14 +753,24 @@
    "retakes": [
     "paper-stamp"
    ],
-   "step": 17,
+   "step": 18,
    "what": "committed alone"
+  },
+  {
+   "command": "make close-push-check PUSH=push-2",
+   "key": "push-2-freshness-gate",
+   "kind": "offline-gate",
+   "proceed_only_when": "`make close-push-check PUSH=push-2` exits 0; it writes nothing",
+   "requires": [],
+   "retakes": [],
+   "step": 19,
+   "what": ""
   },
   {
    "command": "git push",
    "key": "push-2",
    "kind": "push",
-   "proceed_only_when": "every validate-held record is of this head, the ledger is settled behind it, the absence record and stamp are the last two content commits; the push starts a hosted run that owes the green gate",
+   "proceed_only_when": "`make close-push-check PUSH=push-2` exits 0: every validate-held record is of this head, including the post-snapshot owner dossier and availability snapshot; the ledger is settled behind it, the absence record and stamp are the last two content commits; the push starts a hosted run that owes the green gate",
    "requires": [
     "space-stats",
     "removal-patch",
@@ -742,7 +784,7 @@
     "privacy-absence"
    ],
    "retakes": [],
-   "step": 18,
+   "step": 20,
    "what": "the head whose hosted run must end green in every job"
   },
   {
@@ -752,7 +794,7 @@
    "proceed_only_when": "the newest candidate run is status `completed` AND conclusion `success`; every other answer is red or unfinished and refuses the close \u2014 `completed` alone is never green",
    "requires": [],
    "retakes": [],
-   "step": 19,
+   "step": 21,
    "what": ""
   },
   {
@@ -764,7 +806,7 @@
    "retakes": [
     "ci-run-record"
    ],
-   "step": 20,
+   "step": 22,
    "what": "refuses unless the pushed head's run is green; first of its two commits"
   },
   {
@@ -776,14 +818,24 @@
    "retakes": [
     "paper-stamp"
    ],
-   "step": 21,
+   "step": 23,
+   "what": ""
+  },
+  {
+   "command": "make close-push-check PUSH=push-3",
+   "key": "push-3-freshness-gate",
+   "kind": "offline-gate",
+   "proceed_only_when": "`make close-push-check PUSH=push-3` exits 0; it writes nothing",
+   "requires": [],
+   "retakes": [],
+   "step": 24,
    "what": ""
   },
   {
    "command": "git push",
    "key": "push-3",
    "kind": "push",
-   "proceed_only_when": "both close commits exist; the closed head's own run remains owed to the next reading",
+   "proceed_only_when": "`make close-push-check PUSH=push-3` exits 0: both close commits exist and every close record stands; the closed head's own run remains owed to the next reading",
    "requires": [
     "space-stats",
     "removal-patch",
@@ -801,7 +853,7 @@
     "ci-run-record"
    ],
    "retakes": [],
-   "step": 22,
+   "step": 25,
    "what": "the closed head"
   },
   {
@@ -826,7 +878,7 @@
     "ci-run-record"
    ],
    "retakes": [],
-   "step": 23,
+   "step": 26,
    "what": "offline, writes nothing; every check exits 0 on the closed head (the last prints its run as owed: no commit records its own run)"
   }
  ],
@@ -845,13 +897,16 @@
   "wait-finished-and-classified(push-1)",
   "ci-runs-record",
   "ci-red-ledger",
+  "close-procedural-artifacts",
   "close-runs-settled",
   "privacy-absence",
   "paper-stamp",
+  "push-2-freshness-gate",
   "push-2",
   "wait-completed-success(push-2)",
   "ci-record-close",
   "ci-record-close-stamp",
+  "push-3-freshness-gate",
   "push-3",
   "closed"
  ]

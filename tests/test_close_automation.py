@@ -124,23 +124,33 @@ def _phases_after_first_red_candidate(events: tuple[cr.Event, ...]) -> tuple[str
     )
 
 
-def test_narrow_red_candidate_recovery_is_exactly_the_order_the_close_runs_model_accepts() -> None:
-    assert ca.recovery_order() == _phases_after_first_red_candidate(cr.executed(1))
-    assert ca.recovery_order()[:7] == (
+def test_narrow_red_candidate_recovery_is_the_close_runs_model_plus_explicit_no_write_operational_gates() -> None:
+    operational = {"close-procedural-artifacts", "push-2-freshness-gate", "push-3-freshness-gate"}
+    assert tuple(key for key in ca.recovery_order() if key not in operational) == _phases_after_first_red_candidate(cr.executed(1))
+    assert ca.recovery_order()[:10] == (
         "fix",
         "ci-runs-record",
         "ci-red-ledger",
+        "close-procedural-artifacts",
         "close-runs-settled",
         "privacy-absence",
         "paper-stamp",
+        "push-2-freshness-gate",
         "push-2",
+        "ci-record-close",
     )
     assert ca.recovery_order().index("fix") < ca.recovery_order().index("ci-runs-record") < ca.recovery_order().index("ci-red-ledger") < ca.recovery_order().index("privacy-absence") < ca.recovery_order().index("push-2")
+    assert ca.recovery_order().index("ci-red-ledger") < ca.recovery_order().index("close-procedural-artifacts") < ca.recovery_order().index("privacy-absence")
+    assert ca.recovery_order().index("paper-stamp") < ca.recovery_order().index("push-2-freshness-gate") < ca.recovery_order().index("push-2")
+    assert ca.recovery_order().index("ci-record-close-stamp") < ca.recovery_order().index("push-3-freshness-gate") < ca.recovery_order().index("push-3")
 
 
-def test_wide_red_candidate_recovery_restarts_the_whole_close_order() -> None:
-    assert ca.recovery_order(wide_fix=True) == tuple(p.key for p in cc.ORDER)
+def test_wide_red_candidate_recovery_restarts_the_whole_close_order_with_the_same_operational_gates() -> None:
+    operational = {"close-procedural-artifacts", "push-2-freshness-gate", "push-3-freshness-gate"}
+    assert tuple(key for key in ca.recovery_order(wide_fix=True) if key not in operational) == tuple(p.key for p in cc.ORDER)
     assert ca.recovery_order(wide_fix=True)[0] == "content"
+    assert ca.recovery_order(wide_fix=True).index("ci-red-ledger") < ca.recovery_order(wide_fix=True).index("close-procedural-artifacts") < ca.recovery_order(wide_fix=True).index("privacy-absence")
+    assert ca.recovery_order(wide_fix=True).index("paper-stamp") < ca.recovery_order(wide_fix=True).index("push-2-freshness-gate") < ca.recovery_order(wide_fix=True).index("push-2")
 
 
 def test_operational_steps_are_in_the_close_order_and_close_writes_are_declared_for_resume() -> None:
@@ -149,15 +159,36 @@ def test_operational_steps_are_in_the_close_order_and_close_writes_are_declared_
         "owner-decision-dossier",
         "ci-runs-record",
         "ci-red-ledger",
+        "close-procedural-artifacts",
         "close-runs-settled",
         "privacy-absence",
         "paper-stamp",
+        "push-2-freshness-gate",
         "push-2",
     ]
     after = ca.candidate_steps("integration/test", remote="origin", wait_minutes=1)
-    assert [step.key for step in after] == ["ci-record-close", "push-3", "closed"]
+    assert [step.key for step in after] == ["ci-record-close", "push-3-freshness-gate", "push-3", "closed"]
     assert after[0].writes == (cc.RUN_RECORD[0], cc.RUN_RECORD[1], cc.HANDOFF, cc.STAMP)
     assert after[0].kind == "close-command"
+
+
+def test_the_automation_never_pushes_a_candidate_or_closed_head_with_stale_close_records() -> None:
+    """The executable repair for the snapshot/dossier close-order hole: generation and admission
+    are separate steps, and the push step is physically after the admission gate in the controller."""
+    before = ca.phase10_steps("integration/test", remote="origin", also=[], head_shas=[], runs=10)
+    keys = [step.key for step in before]
+    assert keys.index("owner-decision-dossier") < keys.index("privacy-absence") < keys.index("paper-stamp") < keys.index("push-2-freshness-gate") < keys.index("push-2")
+    assert keys.index("ci-red-ledger") < keys.index("close-procedural-artifacts") < keys.index("close-runs-settled") < keys.index("privacy-absence")
+    artifacts = before[keys.index("close-procedural-artifacts")]
+    assert artifacts.commands == (("make", "close-integration-checklist"), ("make", "close-verifier-adversarial-audit"))
+    assert artifacts.commit_message == "integration: retake close procedural artifacts after red ledger"
+    gate = before[keys.index("push-2-freshness-gate")]
+    assert gate.commands == (("make", "close-push-check", "PUSH=push-2"),)
+    assert gate.writes == ()
+    after = ca.candidate_steps("integration/test", remote="origin", wait_minutes=1)
+    keys = [step.key for step in after]
+    assert keys.index("ci-record-close") < keys.index("push-3-freshness-gate") < keys.index("push-3")
+    assert after[keys.index("push-3-freshness-gate")].commands == (("make", "close-push-check", "PUSH=push-3"),)
 
 
 def _git(repo: Path, *args: str) -> str:

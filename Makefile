@@ -797,6 +797,10 @@ check-close-verifier-adversarial-audit:  ## Offline, seconds: the adversarial cl
 close-runs-page:  ## Offline: rewrite docs/CLOSE-RUNS.md from the tables.
 	python3 scripts/close_runs.py render --write
 
+.PHONY: close-push-check
+close-push-check:  ## Offline, writes nothing: admit PUSH=push-1, push-2 or push-3 only when every generated close record that push carries is current. The candidate/closed admissions include the post-snapshot owner dossier and availability snapshot.
+	python3 scripts/close_chain.py push-check "$(PUSH)"
+
 .PHONY: close-automation-plan close-automation-phase10 close-automation-close
 # The resumable operational controller for the close (scripts/close_automation.py, D233). It is not
 # a gate and does not replace one: the same make targets write and check the records. Its extra rule
