@@ -1,0 +1,173 @@
+"""The post-delete execution-readiness package: executable instructions, exact cascades,
+resource provenance and the guarantee that building the package runs no heavyweight command.
+"""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+_REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(_REPO / "scripts"))
+
+import close_chain as cc  # noqa: E402
+import history_waiver_followup as hwf  # noqa: E402
+import postdelete_execution_readiness as mod  # noqa: E402
+
+
+def test_committed_generated_files_are_current() -> None:
+    record = mod.record(_REPO)
+    assert (_REPO / mod.JSON_PATH).read_text() == mod.render_json(record)
+    assert (_REPO / mod.MD_PATH).read_text() == mod.render_md(record)
+    assert mod.check(_REPO) == []
+
+
+def test_building_the_record_invokes_no_subprocess(monkeypatch: pytest.MonkeyPatch) -> None:
+    def forbidden(*args: Any, **kwargs: Any) -> subprocess.CompletedProcess[str]:
+        raise AssertionError(f"record construction invoked a subprocess: {args!r} {kwargs!r}")
+
+    monkeypatch.setattr(subprocess, "run", forbidden)
+    assert mod.record(_REPO)["schema"] == mod.SCHEMA
+
+
+def test_close_order_excerpt_is_the_real_close_order_prefix() -> None:
+    rows = mod.record(_REPO)["close_order_excerpt"]
+    assert [row["phase"] for row in rows] == [
+        "content", "paper-read-accounts", "space-stats", "removal-patch",
+        "post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package", "push-1",
+    ]
+    positions = {phase.key: index for index, phase in enumerate(cc.ORDER, 1)}
+    assert all(row["position"] == positions[row["phase"]] for row in rows)
+    assert rows[4]["command"] == "make waiver-followup-rehearse"
+
+
+def test_every_command_block_is_valid_bash_syntax() -> None:
+    for name, block in mod.record(_REPO)["execution_commands"].items():
+        script = "\n".join(block) + "\n"
+        done = subprocess.run(["bash", "-n"], input=script, capture_output=True, text=True, check=False)
+        assert done.returncode == 0, f"{name}: {done.stderr}"
+
+
+def test_exact_rehearsal_command_is_logged_full_validation_not_the_make_alias() -> None:
+    commands = mod.record(_REPO)["execution_commands"]
+    rehearsal = commands["the_one_full_rehearsal"]
+    assert rehearsal[0] == 'python3 scripts/history_waiver_followup.py rehearse-removal --validate --keep-log "$LOGDIR/postdelete-validate.log" > "$LOGDIR/postdelete-wrapper.log" 2>&1'
+    assert "--validate" in rehearsal[0] and "--keep-log" in rehearsal[0]
+    assert not any("timeout" in command or "make -k validate" in command for command in rehearsal)
+    flat = [command for block in commands.values() for command in block]
+    assert not any(command.startswith("git push") for command in flat)
+    assert not any(command.startswith("make waiver-followup-rehearse") for command in flat)
+
+
+def test_generated_pre_rehearsal_commit_uses_real_git_paths() -> None:
+    commands = mod.record(_REPO)["execution_commands"]["pre_rehearsal_record_retakes"]
+    commit = next(command for command in commands if command.startswith("if ! git diff --quiet"))
+    assert "#" not in commit
+    assert "docs/HANDOFF.md " in commit
+    inputs = {row["path"] for row in mod.record(_REPO)["authority_inputs"]}
+    assert "Makefile" in inputs
+
+
+def test_makefile_exposes_generation_and_check_without_running_the_rehearsal() -> None:
+    makefile = (_REPO / "Makefile").read_text()
+    assert "postdelete-execution-readiness:" in makefile
+    assert "check-postdelete-execution-readiness:" in makefile
+    section = makefile[makefile.index("postdelete-execution-readiness:"):makefile.index("# Every record a waiver change or a decision entry makes stale")]
+    assert "rehearse-removal" not in section
+    assert "--validate" not in section
+
+
+def test_ordering_and_durable_log_contract() -> None:
+    commands = mod.record(_REPO)["execution_commands"]
+    assert list(commands) == [
+        "setup_lock_logs_and_resources", "pre_rehearsal_record_retakes", "cheap_gates_before_the_long_run",
+        "preflight_and_narrowed_probe", "the_one_full_rehearsal", "success_branch",
+        "failure_or_interruption_branch", "ordered_cascade_after_success",
+    ]
+    setup = commands["setup_lock_logs_and_resources"]
+    assert any(command == 'LOGDIR="$ROOT/.git/postdelete-execution/$START_HEAD12-$SESSION"' for command in setup)
+    assert any(command == "flock -n 9" for command in setup)
+    assert any("resource-preflight.txt" in command and "2 * OBJECT_BYTES + TREE_BYTES" in command for command in setup)
+    preflight = commands["preflight_and_narrowed_probe"]
+    assert preflight[0].startswith("make waiver-rehearsal-preflight RULE=equality-with-baseline ")
+    assert 'LOG="$LOGDIR/postdelete-validate.log"' in preflight[0]
+    assert preflight[-1] == 'make waiver-chain-narrow > "$LOGDIR/narrow-probe.log" 2>&1'
+
+
+def test_expected_stale_cascades_are_close_chain_impacts_not_transcribed() -> None:
+    cascades = mod.record(_REPO)["expected_stale_cascades"]
+    followup = cc.impact(list(cc.FOLLOWUP))
+    assert cascades["postdelete_record_written"]["stale"] == followup["stale"]
+    assert cascades["postdelete_record_written"]["redo"] == followup["redo"]
+    assert cascades["postdelete_record_written"]["stale_directly"] == followup["stale_directly"]
+    assert "runbook-rehearsal" in followup["stale"]
+    assert "waiver-owner-package" in followup["stale"]
+    assert "owner-decision-dossier" in followup["stale"]
+    runbook = cc.impact(list(cc.OWNER))
+    assert cascades["runbook_record_written"]["stale"] == runbook["stale"]
+    assert cascades["waiver_owner_package_written"]["redo"] == cc.impact(list(cc.WAIVER_OWNER_PACKAGE))["redo"]
+
+
+def test_expected_validation_shape_comes_from_the_rehearsal_rule_constants() -> None:
+    exp = mod.record(_REPO)["expected_rehearsal_observation"]
+    assert exp["validate_targets_failed_exactly"] == [*hwf.SNAPSHOT_GATES, "test"]
+    assert exp["required_test_files_failed"] == list(hwf.REQUIRED_SNAPSHOT_TESTS)
+    assert exp["conditional_test_files"] == list(hwf.CONDITIONAL_SNAPSHOT_TESTS)
+    assert exp["conditional_rule"] == hwf.RULE
+    assert exp["tracked_files_written_by_validate"] == []
+    assert exp["snapshot_stale_file_named_exactly"] == [hwf.SPACE_STATS]
+
+
+def test_resource_budget_is_derived_from_committed_full_run_evidence() -> None:
+    record = mod.record(_REPO)["resource_budget"]
+    full = json.loads((_REPO / mod.FULL_RUN).read_text())
+    start = datetime.fromisoformat(full["started_utc"].replace("Z", "+00:00"))
+    end = datetime.fromisoformat(full["ended_utc"].replace("Z", "+00:00"))
+    elapsed = int((end - start).total_seconds())
+    assert record["historical_evidence"]["elapsed_seconds"] == elapsed
+    assert record["wall_clock"]["scheduling_reservation_seconds"] == elapsed * 2
+    assert record["wall_clock"]["hard_timeout"].startswith("none")
+    assert record["processes"]["operator_shells"] == 1
+    assert record["processes"]["concurrent_rehearsals_or_validations"] == 0
+    assert "no committed memory measurement" in record["memory"]
+
+
+def test_rollback_branch_preserves_failure_before_controlled_restore() -> None:
+    commands = mod.record(_REPO)["execution_commands"]["failure_or_interruption_branch"]
+    fragment = next(command for command in commands if "git restore --source=HEAD" in command)
+    assert fragment.index("cp docs/HISTORY-WAIVER-FOLLOWUP.json") < fragment.index("git restore --source=HEAD")
+    assert "docs/observations/waiver-rehearsal/$FAILID.json" in fragment
+    controls = mod.record(_REPO)["rollback_controls"]
+    assert any("never use reset, rebase or a pushed-history rewrite" in item for item in controls)
+    assert any("return to content" in item for item in controls)
+
+
+def test_preflight_runs_only_cheap_local_fact_commands(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls: list[list[str]] = []
+
+    def fake_run(cmd: list[str], **kwargs: Any) -> subprocess.CompletedProcess[str]:
+        calls.append(cmd)
+        stdout = ""
+        if cmd[:3] == ["git", "rev-parse", "--show-toplevel"]:
+            stdout = str(_REPO) + "\n"
+        elif cmd[:2] == ["git", "status"]:
+            stdout = ""
+        elif cmd[0] == "du":
+            stdout = "100\t" + cmd[-1] + "\n"
+        elif cmd[0] == "df":
+            stdout = "Avail\n1000000\n"
+        return subprocess.CompletedProcess(cmd, 0, stdout=stdout, stderr="")
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    monkeypatch.setenv("PYTHONPATH", "src")
+    found = mod.preflight(_REPO)
+    forbidden = ("make", "pytest", "rehearse-removal", "waiver-chain-narrow")
+    assert not any(any(word in part for part in cmd for word in forbidden) for cmd in calls)
+    assert [row["answer"] for row in found["checks"]].count("FAILS") <= 1  # Python may not be 3.11 in a lightweight worker venv.
+    assert found["runs_no_heavy_command"] is True
