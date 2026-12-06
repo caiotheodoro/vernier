@@ -155,7 +155,8 @@ def _copy_owner_cascade_fixture(root: Path) -> None:
         rollback_rel = source.relative_to(_REPO)
         (root / rollback_rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(source, root / rollback_rel)
-    for name in ("owner_decision_dossier.py", "post_delete_cascade.py", "validation_log.py"):
+    for name in ("owner_decision_dossier.py", "post_delete_cascade.py", "validation_log.py", "validation_log_zip.py"):
+        # validation_log_zip.py: `secret_scan` imports it since the zip repair, and the copied `secret_scan` is what the subprocesses load
         shutil.copy(_REPO / "scripts" / name, root / "scripts" / name)
 
 
@@ -395,6 +396,55 @@ def test_a_github_section_whose_clone_half_moved_fails_the_offline_check(with_re
         branch[key] = kept
     hwf.write(with_remote, record)
     assert hwf.check(with_remote) == 0
+
+
+def test_the_clone_judgement_is_verified_from_commit_objects_not_ref_enumeration(with_remote: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """The wave-18 verifier's N4: in a clone that holds the objects but reaches the waived blob
+    through no ref — a partial clone, a mirror — ref enumeration finds nothing to judge, and the
+    old full-equality check failed against a sound record. The judgement is of commit contents,
+    so it is re-made from the tips the record names."""
+    record = _sections_of(with_remote)
+    assert hwf.check(with_remote) == 0
+    assert hwf.clone_section_problems(with_remote, record["clone"]) == []
+    _git(with_remote, "branch", "-D", "side")
+    assert hwf.clone_section(with_remote)["makefiles"] == [], "enumeration now finds nothing, and that is not evidence against the record"
+    assert hwf.check(with_remote) == 0, capsys.readouterr().err
+
+
+def test_a_tip_this_clone_reaches_the_blob_with_that_the_record_does_not_judge_fails_the_check(with_remote: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """What enumeration still owes the record: the branch moved after the evidence was taken."""
+    _sections_of(with_remote)
+    _git(with_remote, "checkout", "-q", "side")
+    (with_remote / "docs" / "more.md").write_text("more\n")
+    _git(with_remote, "add", "docs/more.md")  # not `_commit`'s `add -A`: the record stays untracked, as the check reads it
+    _git(with_remote, "commit", "-q", "-m", "side: moved after the evidence")
+    _git(with_remote, "checkout", "-q", "main")
+    assert hwf.check(with_remote) == 1
+    err = capsys.readouterr().err
+    assert "a tip the record does not judge" in err and "waiver-followup-clone" in err
+
+
+def test_a_recorded_judgement_that_is_not_what_the_objects_show_fails_the_check(with_remote: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    record = _sections_of(with_remote)
+    entry = record["clone"]["makefiles"][0]
+    kept = entry["targets_not_defined_at_head"]
+    entry["targets_not_defined_at_head"] = ["release"]
+    hwf.write(with_remote, record)
+    assert hwf.check(with_remote) == 1
+    err = capsys.readouterr().err
+    assert "targets_not_defined_at_head is recorded as" in err and "waiver-followup-clone" in err
+    entry["targets_not_defined_at_head"] = kept
+    hwf.write(with_remote, record)
+    assert hwf.check(with_remote) == 0
+
+
+def test_a_recorded_tip_the_clone_does_not_hold_cannot_be_reverified(with_remote: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    record = _sections_of(with_remote)
+    entry = record["clone"]["makefiles"][0]
+    kept, entry["tip"] = entry["tip"], "5" * 40
+    hwf.write(with_remote, record)
+    assert hwf.check(with_remote) == 1
+    assert "is not an object of this clone" in capsys.readouterr().err
 
 
 @pytest.mark.parametrize("section", ["clone", "github"])

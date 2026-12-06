@@ -214,8 +214,8 @@ def detect(root: Path, *, deep: bool = False) -> tuple[Problems, set[str]]:  # n
     else:
         if not clone["rules_at_head"]:
             problems["followup-clone"].append("a rule the branch added is not at HEAD")
-        if holds_branch and hwf.clone_section(root)["makefiles"] != clone["makefiles"]:
-            problems["followup-clone"].append("the committed judgement is not what this clone shows")
+        if holds_branch:
+            problems["followup-clone"].extend(hwf.clone_section_problems(root, clone))
         if holds_branch and not _ancestor(root, clone["head_commit"]):
             problems["followup-clone"].append("it was observed on a commit that is not in HEAD's history")
     if not gh:

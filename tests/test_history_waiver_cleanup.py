@@ -189,7 +189,8 @@ def _with_docs(repo: Path) -> None:
         rollback_rel = source.relative_to(_REPO)
         (repo / rollback_rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(source, repo / rollback_rel)
-    for name in ("owner_decision_dossier.py", "post_delete_cascade.py"):
+    for name in ("owner_decision_dossier.py", "post_delete_cascade.py", "validation_log_zip.py"):
+        # validation_log_zip.py: the copied `secret_scan` imports it since the zip repair, and the scan runs as a subprocess here
         shutil.copy(_REPO / "scripts" / name, repo / "scripts" / name)
     _commit(repo, "docs")
 
