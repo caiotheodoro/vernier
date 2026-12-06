@@ -2,7 +2,7 @@
   "authority_inputs": [
     {
       "path": "Makefile",
-      "sha256": "85ab2d4f80ea29c91d32b8b5b34780ddfae497bea45510527f88c2e9b1164a40"
+      "sha256": "7c89c1988cc17aec17de0f7739c91515c35903dfaf9c65f3ce0b32874e420ea8"
     },
     {
       "path": "scripts/postdelete_execution_readiness.py",
@@ -62,7 +62,7 @@
     },
     {
       "path": "scripts/snapshot_claims.py",
-      "sha256": "47c512475b724fb89d09b89d38ad9a8b6366e40c291d9116a3332349c151410c"
+      "sha256": "64859f6a329f805d18c2ca955e9affdfb5d31170d11e3c9f116bf9f8978611ca"
     },
     {
       "path": "scripts/history_waiver_owner.py",
