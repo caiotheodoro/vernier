@@ -480,10 +480,10 @@ Reversal:
 | `docs/WAIVER-OWNER-D149-D211.json` | `f2812946242ee833a39a15051dd6b7e179b6d98d70ef497705c8cc9b8cd8a02d` | 43467 | the waiver-rule owner package |
 | `docs/WAIVER-OWNER-D149-D211.md` | `086148c1cdd67c3464877e1a6f18027d85f4bc55ea6857bd06db45340e4a042b` | 20530 | the rendering of the waiver-rule owner package |
 | `docs/HISTORY-WAIVER-FOLLOWUP.json` | `115b268095b40c15fa2335fdc071740eeda68b416e4e6135d824d6023142a3ee` | 8945 | the committed post-delete waiver rehearsal record |
-| `docs/observations/held-run-owner-packet/packet.json` | `d2d62a41ecef229570ac98fdf5c59abdbaf10724b551a7e57965c8eb1838529b` | 22567 | the held-run owner packet |
+| `docs/observations/held-run-owner-packet/packet.json` | `e1dbe47e8955003ebbed9b3dd84359f36e8b4945640e958a19504b339c2f9f51` | 24677 | the held-run owner packet |
 | `docs/observations/held-run-owner-packet/artifact-receipt.json` | `6e8d8fa6d1f5399f4c37bdb976067aa7b2441f63a09709b62ac0d2dc9690e0d1` | 1618 | the dated artifact receipt binding held bytes to GitHub |
-| `docs/observations/held-run-owner-packet/history-rehearsal.json` | `adf1a01da475d87e33c7e50dbe9004c730b293f713afcd62db4cc88b27753e2c` | 12480 | the in-history rehearsal of the held-run dispositions |
-| `docs/CI-HELD-RUN-OWNER-PACKET.md` | `198620ce7eaec79c49ad3cb93c3553a2023e8e0957941323d81491c5187488b6` | 14777 | the rendering of the held-run owner packet |
+| `docs/observations/held-run-owner-packet/history-rehearsal.json` | `331f926de89785e9f100427a816b896e2447d7291f23831cd2a1c5f64d89b7f2` | 14575 | the in-history rehearsal of the held-run dispositions |
+| `docs/CI-HELD-RUN-OWNER-PACKET.md` | `ebf12d098b6c382a54351f559f8b0e884940a37c0e8f013d9f9717998b671d84` | 14637 | the rendering of the held-run owner packet |
 | `docs/PAPER-PERSON-READ-OWNER-PACKET.json` | `736087761858b18c9f4f758319763bfdde5dcaf14a2d2a0d4ff0bf9a6a20471d` | 17377 | the executable packet for the paper read by a person |
 | `docs/PAPER-PERSON-READ-OWNER-PACKET.md` | `c3ebd8c373f07d2033ca90bc6e06d1755e87c01ae3257d26fe802e2a4976e27a` | 11478 | the rendering of the paper person-read packet |
 | `docs/PRIVACY-ABSENCE.json` | `47de17370ff608e5be91346924e2dd7f7fa52475e89dc3aef2d5a985caa1e36d` | 1778 | the dated privacy absence record of this clone |

@@ -551,6 +551,6 @@ def test_packet_retake_hash_consequences_and_rollback_are_explicit() -> None:
     assert sorted(by_file) == sorted([packet.RECORD, packet.RECEIPT, packet.REHEARSAL, packet.RENDERING])
     assert all(row["bound_by"] == "docs/OWNER-DECISION-DOSSIER.json" for row in by_file.values())
     assert consequences["stale"] == [] and all(row["binding_is_current"] for row in by_file.values())
-    assert "new commit" in consequences["rollback"] and "never rewrite" in consequences["rollback"]
+    assert "new commit" in consequences["rollback"] and "no pushed or archived evidence is rewritten" in consequences["rollback"]
     findings, notes = packet.status(_REPO, env={})
     assert findings == [] and any("evidence hashes" in note for note in notes) and any("evidence rollback" in note for note in notes)
