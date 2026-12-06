@@ -433,3 +433,7 @@ def test_makefile_targets_and_hook_run_the_script() -> None:
     for target in ("privacy-plant", "privacy-attest", "check-privacy-compare", "privacy-compare-self-test", "privacy-scan-tree"):
         assert f"\n{target}:" in makefile
     assert "check-privacy-compare" in (_ROOT / "scripts" / "pre-commit").read_text()
+
+def test_the_protocol_tools_include_the_validation_log_zip_dependency() -> None:
+    """privacy_gate and secret_scan import the zip reader; scratch operators must receive it."""
+    assert "scripts/validation_log_zip.py" in pc.TOOLS

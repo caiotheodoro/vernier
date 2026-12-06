@@ -304,10 +304,11 @@ NOT_HELD_REASONS = {
     "removed": "the directory that held it was removed from the machine before it was copied",
     "too-large": f"it is larger than the {CITED_MAX_BYTES} bytes a cited file may have",
     "not-a-kind": f"it does not end in one of {', '.join(CITED_SUFFIXES)}, or is not text",
+    "unprovenanced": "it is a historical validation or orchestrator log without the validation-log-v2 provenance envelope",
 }
 # A backticked word of a report that is spelled like a scratch file or a work directory: a path
 # under .git/, a directory of files written beside the reports, or a bare *.log / *.summary name.
-SCRATCH_CITATION = re.compile(r"`((?:\.git/[\w./{},-]+)|(?:[\w./{},-]*-files/[\w./{},-]*)|(?:(?:/[\w./{},-]+|[\w.{},-]+)\.(?:log|summary)))(?::\d+(?:-\d+)?)?`")
+SCRATCH_CITATION = re.compile(r"`((?![^`]*\.\.\.)(?:\.git/[\w./{},-]+)|(?![^`]*\.\.\.)(?:[\w./{},-]*-files/[\w./{},-]*)|(?![^`]*\.\.\.)(?:(?:/[\w./{},-]+|[\w.{},-]+)\.(?:log|summary)))(?::\d+(?:-\d+)?)?`")
 _INTEGRATED_BRANCH = re.compile(rf"hillclimb/w(\d+)-integrated-{PROJECT}")
 SETTLED_BY_RUN = "run"
 SETTLED_BY_LOG_LINE = "log-line"

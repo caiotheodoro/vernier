@@ -44,6 +44,15 @@
         "at_commit": "f09393a72707ed0072bba1c57c6ad3fc98ba7694",
         "utc": "2026-12-04T02:04:40Z"
       }
+    },
+    {
+      "cited_as": "/tmp/w17-validate-job.log",
+      "cited_by": "docs/archive/objects/f45566b72fad8c0ef08e1a889b612be98c40208a65da48c728ad00242d8aaac3.md",
+      "reason": "unprovenanced",
+      "recorded": {
+        "at_commit": "c932987be92983fd6e97a6c478de4420a66d5bed",
+        "utc": "2026-12-06T08:38:44Z"
+      }
     }
   ],
   "objects": [
@@ -1769,6 +1778,74 @@
         "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
       },
       "title": "w16-waiver-validate.log, cited by the wave 16 independent verifier report"
+    },
+    {
+      "archived": {
+        "at_commit": "c932987be92983fd6e97a6c478de4420a66d5bed",
+        "utc": "2026-12-06T08:37:18Z"
+      },
+      "bytes": 183,
+      "cited_as": "/tmp/w17-adoption2.log",
+      "cited_by": "docs/archive/objects/f45566b72fad8c0ef08e1a889b612be98c40208a65da48c728ad00242d8aaac3.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/c7032c9bfcb92fefcc94eebd6d13125f552d1adee3808a9219068d9248480b13.log",
+      "sha256": "c7032c9bfcb92fefcc94eebd6d13125f552d1adee3808a9219068d9248480b13",
+      "source": {
+        "file_name": "w17-adoption2.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "w17-adoption2.log, cited by the wave 17 independent verifier report"
+    },
+    {
+      "archived": {
+        "at_commit": "c932987be92983fd6e97a6c478de4420a66d5bed",
+        "utc": "2026-12-06T08:37:18Z"
+      },
+      "bytes": 142,
+      "cited_as": "/tmp/w17-held-rehearse.log",
+      "cited_by": "docs/archive/objects/f45566b72fad8c0ef08e1a889b612be98c40208a65da48c728ad00242d8aaac3.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/03812abf6611b2f102db1521e0c0b0c5180e23f53c5cba38afdb92688c7ce295.log",
+      "sha256": "03812abf6611b2f102db1521e0c0b0c5180e23f53c5cba38afdb92688c7ce295",
+      "source": {
+        "file_name": "w17-held-rehearse.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "w17-held-rehearse.log, cited by the wave 17 independent verifier report"
+    },
+    {
+      "archived": {
+        "at_commit": "c932987be92983fd6e97a6c478de4420a66d5bed",
+        "utc": "2026-12-06T08:37:18Z"
+      },
+      "bytes": 491,
+      "cited_as": "/tmp/w17-push.log",
+      "cited_by": "docs/archive/objects/f45566b72fad8c0ef08e1a889b612be98c40208a65da48c728ad00242d8aaac3.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/3b5d50acc1dd934a0ddda57f6e584e1b4b4525c67a1bfce410008590f9bbd0c1.log",
+      "sha256": "3b5d50acc1dd934a0ddda57f6e584e1b4b4525c67a1bfce410008590f9bbd0c1",
+      "source": {
+        "file_name": "w17-push.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "w17-push.log, cited by the wave 17 independent verifier report"
+    },
+    {
+      "archived": {
+        "at_commit": "c932987be92983fd6e97a6c478de4420a66d5bed",
+        "utc": "2026-12-06T08:37:19Z"
+      },
+      "bytes": 20175,
+      "cited_as": "/tmp/w17-space-job.log",
+      "cited_by": "docs/archive/objects/f45566b72fad8c0ef08e1a889b612be98c40208a65da48c728ad00242d8aaac3.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/f56f34ad2891ebf74f99b05a7a3db4d0d9e7bfdfe0b847ae247ee5f82a99729e.log",
+      "sha256": "f56f34ad2891ebf74f99b05a7a3db4d0d9e7bfdfe0b847ae247ee5f82a99729e",
+      "source": {
+        "file_name": "w17-space-job.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "w17-space-job.log, cited by the wave 17 independent verifier report"
     },
     {
       "artifact": {

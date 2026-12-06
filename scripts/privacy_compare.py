@@ -55,7 +55,7 @@ RECEIPT = "docs/PRIVACY-COMPARE.json"
 PRIVATE_DIR = privacy_gate.PRIVATE_DIR
 KEY_FILE = f"{PRIVATE_DIR}/.privacy-compare-key"
 CANARY_FILE = f"{PRIVATE_DIR}/.vernier-canary"
-TOOLS = ("scripts/privacy_compare.py", "scripts/privacy_gate.py", "scripts/secret_scan.py")
+TOOLS = ("scripts/privacy_compare.py", "scripts/privacy_gate.py", "scripts/secret_scan.py", "scripts/validation_log_zip.py")
 
 # The canary shape. Public by design: a token is 128 random bits and says nothing about the
 # file it sits in. No file in this repository may contain a string of this shape; tests and

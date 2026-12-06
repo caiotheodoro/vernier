@@ -371,6 +371,13 @@ def test_removing_a_wave_thirteen_object_from_a_copy_of_this_archive_is_refused(
     assert ea.check(root)[0] == baseline
 
 
+def test_an_ellipsis_is_an_elision_not_a_scratch_file_citation() -> None:
+    """`/tmp/...log` is prose shorthand; absolute logs beside it remain citations."""
+    text = "absolute `/tmp/w17-validate-job.log`; shorthand `/tmp/...log`; range `/tmp/w17-space-job.log:224-229`."
+    assert ea.SCRATCH_CITATION.findall(text) == ["/tmp/w17-validate-job.log", "/tmp/w17-space-job.log"]
+    assert "unprovenanced" in ea.NOT_HELD_REASONS and "validation-log-v2" in ea.NOT_HELD_REASONS["unprovenanced"]
+
+
 def test_makefile_wires_the_two_commands_and_validate_is_unchanged() -> None:
     makefile = (_REPO / "Makefile").read_text()
     assert "\nevidence-archive-not-held:" in makefile and "declare-not-held" in makefile

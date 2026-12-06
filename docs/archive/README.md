@@ -168,6 +168,10 @@ column on one line is held by the gate.
 | wave 13 integration report [`e2337d29279f`](objects/e2337d29279f9f49a5896b3390de328cfb077ebc23027eb16a85dd7c132341f6.md) | `w13-reports/vernier-integration-files/` | 8 | `hosted-47227615101-validate.log` | [`b9f899dfbd14`](objects/b9f899dfbd14cc3d6e09b6a0db6fbf32d5edd7f99a55093d4a779e504217ea60.log) | 142875 | 2026-12-04T02:00:55Z |
 | wave 13 integration report [`e2337d29279f`](objects/e2337d29279f9f49a5896b3390de328cfb077ebc23027eb16a85dd7c132341f6.md) | `w13-reports/vernier-integration-files/` | 8 | `rehearse.log` | [`9d09a513bf32`](objects/9d09a513bf32ba1ef749432933b9a55fede045331ce93aa9d22497d7cde7fb52.log) | 329 | 2026-12-04T02:00:55Z |
 | wave 13 integration report [`e2337d29279f`](objects/e2337d29279f9f49a5896b3390de328cfb077ebc23027eb16a85dd7c132341f6.md) | `w13-reports/vernier-integration-files/` | 8 | `rehearse2.log` | [`e7190cd430e1`](objects/e7190cd430e18c5528edad5bd67f1c3a68931f481d92968c525e9382121ffd04.log) | 329 | 2026-12-04T02:00:55Z |
+| wave 17 independent verifier report [`f45566b72fad`](objects/f45566b72fad8c0ef08e1a889b612be98c40208a65da48c728ad00242d8aaac3.md) | `/tmp/w17-adoption2.log` | 13 | `w17-adoption2.log` | [`c7032c9bfcb9`](objects/c7032c9bfcb92fefcc94eebd6d13125f552d1adee3808a9219068d9248480b13.log) | 183 | 2026-12-06T08:37:18Z |
+| wave 17 independent verifier report [`f45566b72fad`](objects/f45566b72fad8c0ef08e1a889b612be98c40208a65da48c728ad00242d8aaac3.md) | `/tmp/w17-held-rehearse.log` | 13 | `w17-held-rehearse.log` | [`03812abf6611`](objects/03812abf6611b2f102db1521e0c0b0c5180e23f53c5cba38afdb92688c7ce295.log) | 142 | 2026-12-06T08:37:18Z |
+| wave 17 independent verifier report [`f45566b72fad`](objects/f45566b72fad8c0ef08e1a889b612be98c40208a65da48c728ad00242d8aaac3.md) | `/tmp/w17-push.log` | 13 | `w17-push.log` | [`3b5d50acc1dd`](objects/3b5d50acc1dd934a0ddda57f6e584e1b4b4525c67a1bfce410008590f9bbd0c1.log) | 491 | 2026-12-06T08:37:18Z |
+| wave 17 independent verifier report [`f45566b72fad`](objects/f45566b72fad8c0ef08e1a889b612be98c40208a65da48c728ad00242d8aaac3.md) | `/tmp/w17-space-job.log` | 57 | `w17-space-job.log` | [`f56f34ad2891`](objects/f56f34ad2891ebf74f99b05a7a3db4d0d9e7bfdfe0b847ae247ee5f82a99729e.log) | 20175 | 2026-12-06T08:37:19Z |
 
 A cited file named `hosted-<run>-<job>.log` is held to the archive's own observation of that run (rule 12):
 
@@ -201,6 +205,7 @@ the file held. The claims that rested on these files rest on the report alone.
 | wave 13 independent verifier report [`32b1c0f880fa`](objects/32b1c0f880fa8b3f31f6586ae8df4432c0fc201f8441e1fcf098d58b71644085.md) | `hf-dry-run-w12plan.log` | 32 | the directory that held it was removed from the machine before it was copied | `f09393a72707` | 2026-12-04T02:04:39Z |
 | wave 13 independent verifier report [`32b1c0f880fa`](objects/32b1c0f880fa8b3f31f6586ae8df4432c0fc201f8441e1fcf098d58b71644085.md) | `validate.log` | 89 | the directory that held it was removed from the machine before it was copied | `f09393a72707` | 2026-12-04T02:04:40Z |
 | wave 13 integration report [`e2337d29279f`](objects/e2337d29279f9f49a5896b3390de328cfb077ebc23027eb16a85dd7c132341f6.md) | `.git/w13-scratch/` | 8 | the directory that held it was removed from the machine before it was copied | `f09393a72707` | 2026-12-04T02:04:40Z |
+| wave 17 independent verifier report [`f45566b72fad`](objects/f45566b72fad8c0ef08e1a889b612be98c40208a65da48c728ad00242d8aaac3.md) | `/tmp/w17-validate-job.log` | 52 | it is a historical validation or orchestrator log without the validation-log-v2 provenance envelope | `c932987be929` | 2026-12-06T08:38:44Z |
 
 ## Runs, as GitHub reported them once finished
 

@@ -1,0 +1,244 @@
+﻿2026-12-06T03:46:54.2747842Z Current runner version: '2.338.2'
+2026-12-06T03:46:54.2767899Z ##[group]Runner Image Provisioner
+2026-12-06T03:46:54.2768605Z Hosted Compute Agent
+2026-12-06T03:46:54.2769035Z Version: 20261111.635
+2026-12-06T03:46:54.2769539Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T03:46:54.2770451Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T03:46:54.2770982Z Worker ID: {12ea007e-1315-43cf-8914-a7c02b334c0a}
+2026-12-06T03:46:54.2771522Z Region: us-west-2
+2026-12-06T03:46:54.2771919Z Cloud: AWS
+2026-12-06T03:46:54.2772328Z ##[endgroup]
+2026-12-06T03:46:54.2773337Z ##[group]Operating System
+2026-12-06T03:46:54.2773776Z Ubuntu
+2026-12-06T03:46:54.2774170Z 24.04.5
+2026-12-06T03:46:54.2774526Z LTS
+2026-12-06T03:46:54.2774891Z ##[endgroup]
+2026-12-06T03:46:54.2775327Z ##[group]Runner Image
+2026-12-06T03:46:54.2775748Z Image: ubuntu-24.04
+2026-12-06T03:46:54.2776216Z Version: 20261129.29.1
+2026-12-06T03:46:54.2777198Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-06T03:46:54.2778452Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-06T03:46:54.2779181Z ##[endgroup]
+2026-12-06T03:46:54.2779999Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T03:46:54.2781817Z Contents: read
+2026-12-06T03:46:54.2782286Z Metadata: read
+2026-12-06T03:46:54.2782680Z ##[endgroup]
+2026-12-06T03:46:54.2784191Z Secret source: Actions
+2026-12-06T03:46:54.2784849Z Cache mode: write
+2026-12-06T03:46:54.2785369Z Prepare workflow directory
+2026-12-06T03:46:54.3028741Z Prepare all required actions
+2026-12-06T03:46:54.3067131Z Getting action download info
+2026-12-06T03:46:54.6320541Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-06T03:46:55.8843509Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-06T03:46:56.0953716Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-06T03:46:56.4457661Z Complete job name: space
+2026-12-06T03:46:56.5279065Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T03:46:56.5280850Z with:
+2026-12-06T03:46:56.5281601Z   persist-credentials: false
+2026-12-06T03:46:56.5282744Z   repository: caiotheodoro/vernier
+2026-12-06T03:46:56.5288796Z   token: ***
+2026-12-06T03:46:56.5289545Z   ssh-strict: true
+2026-12-06T03:46:56.5290481Z   ssh-user: git
+2026-12-06T03:46:56.5291214Z   clean: true
+2026-12-06T03:46:56.5291991Z   sparse-checkout-cone-mode: true
+2026-12-06T03:46:56.5292923Z   fetch-depth: 1
+2026-12-06T03:46:56.5293649Z   fetch-tags: false
+2026-12-06T03:46:56.5294405Z   show-progress: true
+2026-12-06T03:46:56.5295166Z   lfs: false
+2026-12-06T03:46:56.5295871Z   submodules: false
+2026-12-06T03:46:56.5296767Z   set-safe-directory: true
+2026-12-06T03:46:56.5297628Z   allow-unsafe-pr-checkout: false
+2026-12-06T03:46:56.5298747Z ##[endgroup]
+2026-12-06T03:46:59.7621359Z Syncing repository: caiotheodoro/vernier
+2026-12-06T03:46:59.7622877Z ##[group]Getting Git version info
+2026-12-06T03:46:59.7623358Z Working directory is '/home/runner/work/vernier/vernier'
+2026-12-06T03:46:59.7624218Z [command]/usr/bin/git version
+2026-12-06T03:46:59.9510223Z git version 2.56.1
+2026-12-06T03:46:59.9525147Z ##[endgroup]
+2026-12-06T03:46:59.9538507Z Temporarily overriding HOME='/home/runner/work/_temp/28acb703-3100-46a6-8445-6d98e234da6c' before making global git config changes
+2026-12-06T03:46:59.9539492Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T03:46:59.9542907Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/vernier/vernier
+2026-12-06T03:46:59.9596444Z Deleting the contents of '/home/runner/work/vernier/vernier'
+2026-12-06T03:46:59.9599621Z ##[group]Initializing the repository
+2026-12-06T03:46:59.9603199Z [command]/usr/bin/git init /home/runner/work/vernier/vernier
+2026-12-06T03:47:00.0649277Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T03:47:00.0649907Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T03:47:00.0650791Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T03:47:00.0651224Z hint: call:
+2026-12-06T03:47:00.0651486Z hint:
+2026-12-06T03:47:00.0651848Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T03:47:00.0652158Z hint:
+2026-12-06T03:47:00.0652650Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T03:47:00.0653129Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T03:47:00.0653501Z hint:
+2026-12-06T03:47:00.0653776Z hint: 	git branch -m <name>
+2026-12-06T03:47:00.0654171Z hint:
+2026-12-06T03:47:00.0654583Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T03:47:00.0664489Z Initialized empty Git repository in /home/runner/work/vernier/vernier/.git/
+2026-12-06T03:47:00.0675318Z [command]/usr/bin/git remote add origin https://github.com/caiotheodoro/vernier
+2026-12-06T03:47:00.0726825Z ##[endgroup]
+2026-12-06T03:47:00.0727355Z ##[group]Disabling automatic garbage collection
+2026-12-06T03:47:00.0729817Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T03:47:00.0754713Z ##[endgroup]
+2026-12-06T03:47:00.0760192Z ##[group]Setting up auth
+2026-12-06T03:47:00.0761023Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T03:47:00.0789180Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T03:47:00.3724460Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T03:47:00.3751304Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T03:47:00.3909360Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T03:47:00.3934909Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T03:47:00.4090902Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T03:47:00.4122160Z ##[endgroup]
+2026-12-06T03:47:00.4122914Z ##[group]Fetching the repository
+2026-12-06T03:47:00.4136366Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a3fe20ab6b7ad74ecb112788992641ba19a420bf:refs/remotes/origin/hillclimb/w17-integrated-vernier
+2026-12-06T03:47:01.7484496Z From https://github.com/caiotheodoro/vernier
+2026-12-06T03:47:01.7485200Z  * [new ref]         a3fe20ab6b7ad74ecb112788992641ba19a420bf -> origin/hillclimb/w17-integrated-vernier
+2026-12-06T03:47:01.7490372Z ##[endgroup]
+2026-12-06T03:47:01.7491085Z ##[group]Determining the checkout info
+2026-12-06T03:47:01.7491945Z ##[endgroup]
+2026-12-06T03:47:01.7499006Z [command]/usr/bin/git sparse-checkout disable
+2026-12-06T03:47:01.7570979Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-06T03:47:01.7594180Z ##[group]Checking out the ref
+2026-12-06T03:47:01.7598532Z [command]/usr/bin/git checkout --progress --force -B hillclimb/w17-integrated-vernier refs/remotes/origin/hillclimb/w17-integrated-vernier
+2026-12-06T03:47:01.9184023Z Switched to a new branch 'hillclimb/w17-integrated-vernier'
+2026-12-06T03:47:01.9191154Z branch 'hillclimb/w17-integrated-vernier' set up to track 'origin/hillclimb/w17-integrated-vernier'.
+2026-12-06T03:47:01.9207085Z ##[endgroup]
+2026-12-06T03:47:01.9245730Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T03:47:01.9265535Z a3fe20ab6b7ad74ecb112788992641ba19a420bf
+2026-12-06T03:47:01.9273081Z ##[group]Removing auth
+2026-12-06T03:47:01.9276301Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T03:47:01.9300401Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T03:47:01.9458148Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T03:47:01.9479762Z http.https://github.com/.extraheader
+2026-12-06T03:47:01.9484779Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T03:47:01.9506944Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T03:47:01.9660822Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T03:47:01.9683052Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T03:47:01.9831233Z ##[endgroup]
+2026-12-06T03:47:02.0034198Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-06T03:47:02.0034608Z with:
+2026-12-06T03:47:02.0034859Z   node-version: 22
+2026-12-06T03:47:02.0035085Z   cache: npm
+2026-12-06T03:47:02.0035331Z   cache-dependency-path: space/package-lock.json
+2026-12-06T03:47:02.0035602Z   always-auth: false
+2026-12-06T03:47:02.0035868Z   check-latest: false
+2026-12-06T03:47:02.0037588Z   token: ***
+2026-12-06T03:47:02.0037846Z ##[endgroup]
+2026-12-06T03:47:02.1541423Z (node:2222) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T03:47:02.1542186Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T03:47:02.1553465Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-06T03:47:02.1554309Z ##[group]Environment details
+2026-12-06T03:47:06.1001355Z node: v22.23.5
+2026-12-06T03:47:06.1001777Z npm: 10.9.9
+2026-12-06T03:47:06.1002246Z yarn: 1.22.22
+2026-12-06T03:47:06.1003404Z ##[endgroup]
+2026-12-06T03:47:06.1013296Z [command]/opt/hostedtoolcache/node/22.23.5/x64/bin/npm config get cache
+2026-12-06T03:47:06.3796062Z /home/runner/.npm
+2026-12-06T03:47:06.7318432Z Cache hit for: node-cache-Linux-x64-npm-dea9225b199b4fc234aa0b8dfbf0f500c526e5ce31804ccc9ff4b6b7fb5388fb
+2026-12-06T03:47:06.7404160Z (node:2222) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T03:47:08.0830219Z Received 0 of 158228734 (0.0%), 0.0 MBs/sec
+2026-12-06T03:47:09.0827555Z Received 46137344 of 158228734 (29.2%), 22.0 MBs/sec
+2026-12-06T03:47:10.0831752Z Received 141451518 of 158228734 (89.4%), 45.0 MBs/sec
+2026-12-06T03:47:10.1926143Z Received 158228734 of 158228734 (100.0%), 48.5 MBs/sec
+2026-12-06T03:47:10.1927038Z Cache Size: ~151 MB (158228734 B)
+2026-12-06T03:47:10.2058451Z [command]/usr/bin/tar -xf /home/runner/work/_temp/a2766cf8-82ec-4cc4-bcfd-13dc162faabf/cache.tzst -P -C /home/runner/work/vernier/vernier --use-compress-program unzstd
+2026-12-06T03:47:10.3346132Z Cache restored successfully
+2026-12-06T03:47:10.3415533Z Cache restored from key: node-cache-Linux-x64-npm-dea9225b199b4fc234aa0b8dfbf0f500c526e5ce31804ccc9ff4b6b7fb5388fb
+2026-12-06T03:47:10.3563227Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+2026-12-06T03:47:10.3563915Z with:
+2026-12-06T03:47:10.3564151Z   python-version: 3.11
+2026-12-06T03:47:10.3564392Z   check-latest: false
+2026-12-06T03:47:10.3566238Z   token: ***
+2026-12-06T03:47:10.3566483Z   update-environment: true
+2026-12-06T03:47:10.3566740Z   allow-prereleases: false
+2026-12-06T03:47:10.3567015Z   freethreaded: false
+2026-12-06T03:47:10.3567324Z ##[endgroup]
+2026-12-06T03:47:10.4603057Z ##[group]Installed versions
+2026-12-06T03:47:10.5951015Z (node:2273) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T03:47:10.5951992Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T03:47:10.5952597Z Successfully set up CPython (3.11.18)
+2026-12-06T03:47:10.5953248Z ##[endgroup]
+2026-12-06T03:47:10.6067429Z ##[group]Run npm ci
+2026-12-06T03:47:10.6067826Z [36;1mnpm ci[0m
+2026-12-06T03:47:11.2442867Z shell: /usr/bin/bash -e {0}
+2026-12-06T03:47:11.2443388Z env:
+2026-12-06T03:47:11.2443693Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T03:47:11.2444091Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-06T03:47:11.2444497Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T03:47:11.2444894Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T03:47:11.2445275Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T03:47:11.2445622Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-06T03:47:11.2445967Z ##[endgroup]
+2026-12-06T03:47:18.1488535Z 
+2026-12-06T03:47:18.1489523Z added 131 packages, and audited 132 packages in 7s
+2026-12-06T03:47:18.1489827Z 
+2026-12-06T03:47:18.1507081Z 16 packages are looking for funding
+2026-12-06T03:47:18.1507611Z   run `npm fund` for details
+2026-12-06T03:47:18.2276147Z 
+2026-12-06T03:47:18.2277297Z 4 vulnerabilities (3 high, 1 critical)
+2026-12-06T03:47:18.2277593Z 
+2026-12-06T03:47:18.2278012Z To address all issues, run:
+2026-12-06T03:47:18.2278276Z   npm audit fix
+2026-12-06T03:47:18.2278418Z 
+2026-12-06T03:47:18.2278562Z Run `npm audit` for details.
+2026-12-06T03:47:18.2690618Z ##[group]Run npm run build
+2026-12-06T03:47:18.2690943Z [36;1mnpm run build[0m
+2026-12-06T03:47:18.2720798Z shell: /usr/bin/bash -e {0}
+2026-12-06T03:47:18.2721103Z env:
+2026-12-06T03:47:18.2721461Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T03:47:18.2721987Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-06T03:47:18.2722390Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T03:47:18.2722781Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T03:47:18.2723111Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T03:47:18.2723482Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-06T03:47:18.2723810Z ##[endgroup]
+2026-12-06T03:47:18.3463748Z 
+2026-12-06T03:47:18.3464252Z > vernier-space@0.1.0 build
+2026-12-06T03:47:18.3464858Z > tsc --noEmit -p tsconfig.json && vite build
+2026-12-06T03:47:18.3465142Z 
+2026-12-06T03:47:20.5066965Z [36mvite v6.4.3 [32mbuilding for production...[36m[39m
+2026-12-06T03:47:20.5507985Z transforming...
+2026-12-06T03:47:22.2368890Z [32m✓[39m 633 modules transformed.
+2026-12-06T03:47:22.5649406Z rendering chunks...
+2026-12-06T03:47:22.5722056Z computing gzip size...
+2026-12-06T03:47:22.5861612Z [2mdist/[22m[32mindex.html                 [39m[1m[2m  0.96 kB[22m[1m[22m[2m │ gzip:   0.53 kB[22m
+2026-12-06T03:47:22.5862626Z [2mdist/[22m[2massets/[22m[35mindex-DC8o_Aew.css  [39m[1m[2m 15.10 kB[22m[1m[22m[2m │ gzip:   3.60 kB[22m
+2026-12-06T03:47:22.5863528Z [2mdist/[22m[2massets/[22m[36mindex-BpZbnZUa.js   [39m[1m[33m591.89 kB[39m[22m[2m │ gzip: 178.91 kB[22m
+2026-12-06T03:47:22.5864222Z [33m
+2026-12-06T03:47:22.5864631Z (!) Some chunks are larger than 500 kB after minification. Consider:
+2026-12-06T03:47:22.5865127Z - Using dynamic import() to code-split the application
+2026-12-06T03:47:22.5866053Z - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+2026-12-06T03:47:22.5866921Z - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+2026-12-06T03:47:22.5867623Z [32m✓ built in 2.06s[39m
+2026-12-06T03:47:22.6164536Z ##[group]Run python scripts/check_release_hygiene.py
+2026-12-06T03:47:22.6165146Z [36;1mpython scripts/check_release_hygiene.py[0m
+2026-12-06T03:47:22.6196355Z shell: /usr/bin/bash -e {0}
+2026-12-06T03:47:22.6196770Z env:
+2026-12-06T03:47:22.6197067Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T03:47:22.6197471Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-06T03:47:22.6197846Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T03:47:22.6198212Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T03:47:22.6198555Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-06T03:47:22.6198911Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-06T03:47:22.6199214Z ##[endgroup]
+2026-12-06T03:47:24.9986168Z release-hygiene: docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json: 1080777 bytes exceeds the 1048576-byte cap and is not in LARGE_ALLOWED
+2026-12-06T03:47:24.9987404Z release-hygiene: 846 tracked files, 67257765 bytes; release trees present: ['space/dist'].
+2026-12-06T03:47:24.9988263Z release-hygiene: docs/archive/objects/2f7c98b49566ccd26aa1c67e76d0d36c62dc3cf26d82bed6cc491d1fcfb41935.zip: forbidden file type
+2026-12-06T03:47:24.9989038Z release-hygiene: docs/archive/objects/78283fd8cc9ab62d731cccd73ad28c5031a484cce933ff817049ff09a54c63bf.zip: forbidden file type
+2026-12-06T03:47:24.9989804Z release-hygiene: docs/archive/objects/ec1998f5b97b1650830cb685d2c4f9b8e6e8fcd252a80ed336484557f55833ee.zip: forbidden file type
+2026-12-06T03:47:24.9990660Z release-hygiene: REFUSING, 4 finding(s).
+2026-12-06T03:47:25.0053624Z ##[error]Process completed with exit code 1.
+2026-12-06T03:47:25.0171626Z Post job cleanup.
+2026-12-06T03:47:25.0839753Z [command]/usr/bin/git version
+2026-12-06T03:47:25.0870470Z git version 2.56.1
+2026-12-06T03:47:25.0901156Z Temporarily overriding HOME='/home/runner/work/_temp/396c299a-a799-4988-abc3-1cb41298e2a0' before making global git config changes
+2026-12-06T03:47:25.0902179Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T03:47:25.0906326Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/vernier/vernier
+2026-12-06T03:47:25.0939174Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T03:47:25.0964015Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T03:47:25.1150750Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T03:47:25.1181558Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T03:47:25.1358734Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T03:47:25.1393982Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T03:47:25.1728708Z Cleaning up orphan processes
+2026-12-06T03:47:25.2005588Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
