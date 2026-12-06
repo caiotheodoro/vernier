@@ -1,0 +1,571 @@
+"""Execution-readiness package for the real post-delete validation rehearsal.
+
+    python3 scripts/postdelete_execution_readiness.py --write      # rewrite the package
+    python3 scripts/postdelete_execution_readiness.py --check      # byte-for-byte check
+    python3 scripts/postdelete_execution_readiness.py --preflight  # cheap local readiness only
+
+The package binds the close-order position, the exact operator commands, the cascades those
+commands make stale, the failure branch, the log layout and the resource budget of the one
+heavyweight step: `history_waiver_followup.py rehearse-removal --validate`. It does not run
+that step. `--preflight` is deliberately limited to local facts and never invokes a test suite,
+a rehearsal, a network read or `make validate`.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import subprocess
+import sys
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import close_chain as cc  # noqa: E402
+import history_waiver_followup as hwf  # noqa: E402
+import post_delete_cascade as pdc  # noqa: E402
+import secret_scan  # noqa: E402
+
+_ROOT = Path(__file__).resolve().parent.parent
+JSON_PATH = Path("docs/POSTDELETE-EXECUTION-READINESS.json")
+MD_PATH = Path("docs/POSTDELETE-EXECUTION-READINESS.md")
+SCHEMA = "vernier.postdelete_execution_readiness/1"
+FULL_RUN = Path("docs/observations/waiver-rehearsal/d178-full-run.json")
+
+AUTHORITY_INPUTS = (
+    Path("Makefile"),
+    Path("scripts/close_chain.py"),
+    Path("scripts/history_waiver_followup.py"),
+    Path("scripts/history_waiver_cleanup.py"),
+    Path("scripts/waiver_rehearsal_chain.py"),
+    Path("scripts/waiver_rule_decision.py"),
+    Path("scripts/post_delete_cascade.py"),
+    FULL_RUN,
+)
+
+# Every command is written for bash in the integration checkout. Variables set in the first
+# block are part of the command contract: later blocks use the same LOGDIR and do not rediscover it.
+SETUP_COMMANDS = [
+    'test "$(git rev-parse --is-inside-work-tree)" = true',
+    'ROOT="$(git rev-parse --show-toplevel)"',
+    'cd "$ROOT"',
+    'START_HEAD12="$(git rev-parse --short=12 HEAD)"',
+    'SESSION="$(date -u +%Y%m%dT%H%M%SZ)"',
+    'LOGDIR="$ROOT/.git/postdelete-execution/$START_HEAD12-$SESSION"',
+    'mkdir -p "$LOGDIR/gates"',
+    'printf \'head=%s\\nstarted_utc=%s\\n\' "$(git rev-parse HEAD)" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$LOGDIR/execution-context.txt"',
+    'git status --porcelain > "$LOGDIR/status-before.txt"',
+    'test ! -s "$LOGDIR/status-before.txt"',
+    'python3 -c \'import sys; raise SystemExit(0 if sys.version_info[:2] == (3, 11) else "python3 is not Python 3.11")\'',
+    'case ":${PYTHONPATH:-}:" in *:src:*) ;; *) export PYTHONPATH="src${PYTHONPATH:+:$PYTHONPATH}" ;; esac',
+    'GIT_BYTES="$(du -sb .git | cut -f1)"; OBJECT_BYTES="$GIT_BYTES"\nif test -f .git/objects/info/alternates; then\n  while IFS= read -r ALT; do\n    case "$ALT" in /*) ALTDIR="$ALT" ;; *) ALTDIR="$ROOT/.git/objects/$ALT" ;; esac\n    test ! -d "$ALTDIR" || OBJECT_BYTES=$((OBJECT_BYTES + $(du -sb "$ALTDIR" | cut -f1)))\n  done < .git/objects/info/alternates\nfi\nTREE_BYTES="$(du -sb --exclude=.git . | cut -f1)"; FREE_BYTES="$(df -B1 --output=avail . | tail -n 1 | tr -d \' \')"; MIN_BYTES=$((2 * OBJECT_BYTES + TREE_BYTES)); printf \'git_bytes=%s\\nobject_bytes_with_alternates=%s\\ntree_bytes=%s\\nfree_bytes=%s\\nscratch_copy_budget_bytes=%s\\n\' "$GIT_BYTES" "$OBJECT_BYTES" "$TREE_BYTES" "$FREE_BYTES" "$MIN_BYTES" > "$LOGDIR/resource-preflight.txt"; test "$FREE_BYTES" -ge "$MIN_BYTES"',
+    'exec 9>"$LOGDIR/rehearsal.lock"',
+    'flock -n 9',
+    'python3 scripts/postdelete_execution_readiness.py --preflight',
+]
+
+CHEAP_GATE_COMMANDS = [
+    'make check-ci-runs-status > "$LOGDIR/gates/check-ci-runs-status.log" 2>&1',
+    'make check-paper-rc-status > "$LOGDIR/gates/check-paper-rc-status.log" 2>&1',
+    'make check-registered-boundaries > "$LOGDIR/gates/check-registered-boundaries.log" 2>&1',
+    'make check-evidence-archive > "$LOGDIR/gates/check-evidence-archive.log" 2>&1',
+    'make release-hygiene > "$LOGDIR/gates/release-hygiene.log" 2>&1',
+    'make check-close-verifier-adversarial-audit > "$LOGDIR/gates/check-close-verifier-adversarial-audit.log" 2>&1',
+    'python3 -m pytest -q -p no:cacheprovider tests/test_fuzz_registered_boundaries.py tests/test_close_verifier_adversarial_audit.py > "$LOGDIR/gates/w17-focused-tests.log" 2>&1',
+]
+
+PRE_REHEARSAL_RECORD_COMMANDS = [
+    'make paper-read-accounts > "$LOGDIR/paper-read-accounts.log" 2>&1',
+    'make space-stats > "$LOGDIR/space-stats.log" 2>&1',
+    'python3 scripts/history_waiver_cleanup.py patch --write > "$LOGDIR/removal-patch.log" 2>&1',
+]
+
+PREFLIGHT_COMMANDS = [
+    'make waiver-rehearsal-preflight RULE=equality-with-baseline LOG="$LOGDIR/postdelete-validate.log" > "$LOGDIR/preflight.log" 2>&1',
+    'cat "$LOGDIR/preflight.log"',
+    'make waiver-chain-narrow > "$LOGDIR/narrow-probe.log" 2>&1',
+]
+
+REHEARSAL_COMMANDS = [
+    'python3 scripts/history_waiver_followup.py rehearse-removal --validate --keep-log "$LOGDIR/postdelete-validate.log" > "$LOGDIR/postdelete-wrapper.log" 2>&1',
+    'rc=$?',
+    'printf \'exit=%s\\n\' "$rc" | tee "$LOGDIR/postdelete-wrapper.exit"',
+    'cat "$LOGDIR/postdelete-wrapper.log"',
+]
+
+SUCCESS_COMMANDS = [
+    'test "$rc" -eq 0',
+    'make waiver-followup-check > "$LOGDIR/post-rehearsal-check.log" 2>&1',
+    'python3 scripts/waiver_rule_decision.py read-run docs/HISTORY-WAIVER-FOLLOWUP.json > "$LOGDIR/read-run.log" 2>&1',
+    'git diff --check -- docs/HISTORY-WAIVER-FOLLOWUP.json docs/HISTORY-WAIVER-FOLLOWUP.md',
+    'git add docs/HISTORY-WAIVER-FOLLOWUP.json docs/HISTORY-WAIVER-FOLLOWUP.md',
+    'git commit -m "post-delete-rehearsal: retaken on final integration content" > "$LOGDIR/postdelete-commit.log" 2>&1',
+]
+
+FAILURE_COMMANDS = [
+    'printf \'failure_or_interruption_exit=%s\\n\' "${rc:-missing}" >> "$LOGDIR/execution-context.txt"',
+    'if git diff --quiet -- docs/HISTORY-WAIVER-FOLLOWUP.json docs/HISTORY-WAIVER-FOLLOWUP.md; then\n  printf \'no rewritten followup record to preserve\\n\' | tee "$LOGDIR/failure-preservation.txt"\nelse\n  FAILID="postdelete-failed-$(git rev-parse --short=12 HEAD)-$(date -u +%Y%m%dT%H%M%SZ)"\n  cp docs/HISTORY-WAIVER-FOLLOWUP.json "docs/observations/waiver-rehearsal/$FAILID.json"\n  printf \'%s\\n\' "docs/observations/waiver-rehearsal/$FAILID.json" | tee "$LOGDIR/failure-preservation.txt"\n  git diff -- docs/HISTORY-WAIVER-FOLLOWUP.json docs/HISTORY-WAIVER-FOLLOWUP.md > "$LOGDIR/failed-followup.diff"\n  git restore --source=HEAD -- docs/HISTORY-WAIVER-FOLLOWUP.json docs/HISTORY-WAIVER-FOLLOWUP.md\nfi',
+    'git status --porcelain -- docs/HISTORY-WAIVER-FOLLOWUP.json docs/HISTORY-WAIVER-FOLLOWUP.md docs/observations/waiver-rehearsal | tee "$LOGDIR/failure-status.txt"',
+]
+
+CASCADE_COMMANDS = [
+    'make waiver-runbook-rehearse > "$LOGDIR/runbook-rehearsal.log" 2>&1',
+    'make waiver-owner-check > "$LOGDIR/runbook-check.log" 2>&1',
+    'git diff --check -- docs/HISTORY-WAIVER-OWNER-CHECK.json docs/HISTORY-WAIVER-OWNER-CHECK.md',
+    'git add docs/HISTORY-WAIVER-OWNER-CHECK.json docs/HISTORY-WAIVER-OWNER-CHECK.md',
+    'git commit -m "runbook-rehearsal: retaken after post-delete rehearsal" > "$LOGDIR/runbook-commit.log" 2>&1',
+    'make waiver-owner-d149-d211 > "$LOGDIR/waiver-owner-package.log" 2>&1',
+    'make check-waiver-owner-d149-d211 > "$LOGDIR/waiver-owner-package-check.log" 2>&1',
+    'git diff --check -- docs/WAIVER-OWNER-D149-D211.json docs/WAIVER-OWNER-D149-D211.md',
+    'git add docs/WAIVER-OWNER-D149-D211.json docs/WAIVER-OWNER-D149-D211.md',
+    'git commit -m "waiver-owner-package: retaken after post-delete rehearsal" > "$LOGDIR/waiver-owner-package-commit.log" 2>&1',
+    'python3 scripts/postdelete_execution_readiness.py --check',
+    'python3 scripts/close_chain.py status > "$LOGDIR/close-chain-status-after.log" 2>&1 || true',
+    'cat "$LOGDIR/close-chain-status-after.log"',
+]
+
+REFUSAL_CONTROLS = [
+    "refuse to start while any tracked file is dirty: the rehearsal tests HEAD as committed",
+    "refuse to start when python3 is not Python 3.11 or PYTHONPATH does not contain src; the committed preflight asks the same two facts",
+    "refuse to start when the shell flock is already held; never run two narrow probes, rehearsals or validations concurrently",
+    "stop on preflight NO-GO; a GO without a baseline is a partial preflight and is not represented as a full-validation baseline",
+    "stop on a nonzero narrowed probe; it is a probe, not evidence, and the full rehearsal is not started after it",
+    "never wrap the full rehearsal in timeout and never stop it merely because it is silent or long; the committed run evidence warns that it shows little CPU while children work",
+    "never delete, force-push, reset, rebase or rewrite the real remote branch; the only branch deletion in the rehearsal is inside its scratch remote",
+    "never edit frozen inputs, labels, membership manifests, registered records or scientific result artifacts to make a gate pass",
+    "do not require check-hf-publish or check-release-metadata to pass before the rehearsal: the D211 expectation is exactly that those snapshot gates fail on the scratch post-removal tree",
+]
+
+ROLLBACK_CONTROLS = [
+    "a zero wrapper exit plus a passing waiver-followup check is the only success branch; commit exactly the two followup files",
+    "a nonzero wrapper exit is evidence, not a green result: preserve the rewritten JSON under docs/observations/waiver-rehearsal/ before restoring the two tracked followup files to HEAD",
+    "an interruption before the record is rewritten has no record to preserve; keep the external logs, restore any partial tracked write, and return to content rather than guessing",
+    "git restore is permitted only for the two uncommitted followup artifacts in the failure branch; never use reset, rebase or a pushed-history rewrite as rollback",
+    "a failure observation committed under docs/observations/waiver-rehearsal/ is content and sends the close back to the content phase; it is never folded into the committed rehearsal record as a pass",
+]
+
+NON_CLAIMS = [
+    "this package is not evidence that the wave-17 or wave-18 content has been rehearsed",
+    "the narrowed probe is not a rehearsal and says nothing about gates or test files it did not run",
+    "the resource figures are a scheduling budget derived from committed historical evidence, not a measurement of the future run",
+    "a successful rehearsal does not close the integration, validate the pushed candidate, ledger red hosted runs, decide the waiver owner question or decide any scientific question",
+]
+
+
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def _sha256_file(root: Path, rel: Path) -> str:
+    return sha256_bytes((root / rel).read_bytes())
+
+
+def _shell_out(root: Path, *argv: str) -> tuple[int, str]:
+    done = subprocess.run(list(argv), cwd=root, capture_output=True, text=True, check=False)
+    return done.returncode, done.stdout.strip()
+
+
+def _seconds_iso(start: str, end: str) -> int:
+    first = datetime.fromisoformat(start.replace("Z", "+00:00"))
+    second = datetime.fromisoformat(end.replace("Z", "+00:00"))
+    return int((second - first).total_seconds())
+
+
+def _commit_if_moved_command(paths: tuple[str, ...], message: str) -> str:
+    # The close model uses `path#part` for a write narrower than a file. Git needs the file.
+    paths = tuple(dict.fromkeys(path.split("#", 1)[0] for path in paths))
+    joined = " ".join(paths)
+    return f'if ! git diff --quiet -- {joined}; then git add {joined} && git commit -m "{message}"; fi'
+
+
+def _pre_rehearsal_commit_command() -> str:
+    return _commit_if_moved_command(tuple(cc.PAPER_ACCOUNTS_PHASE.writes) + tuple(cc.SPACE_STATS.writes) + tuple(cc.REMOVAL_PATCH.writes), "close: retake pre-rehearsal records")
+
+
+def _phase_excerpt() -> list[dict[str, Any]]:
+    wanted = ("content", "paper-read-accounts", "space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package", "push-1")
+    positions = {phase.key: index for index, phase in enumerate(cc.ORDER, 1)}
+    return [
+        {"position": positions[key], "phase": key, "command": next(p.command for p in cc.ORDER if p.key == key)}
+        for key in wanted
+    ]
+
+
+def _cascades() -> dict[str, Any]:
+    return {
+        "final_content_entry": {
+            "paths_changed": ["docs/DECISIONS.md"],
+            **cc.impact(["docs/DECISIONS.md"]),
+            "meaning": "a final integration entry makes the Space statistics, paper accounts and the post-delete rehearsal stale before the rehearsal starts; retake exactly the pre-rehearsal records first",
+        },
+        "postdelete_record_written": {
+            "paths_changed": list(cc.FOLLOWUP),
+            **cc.impact(list(cc.FOLLOWUP)),
+            "meaning": "the rehearsal output directly invalidates the runbook rehearsal, waiver owner package and owner dossier; the close order retakes only the first two before push-1 and leaves the dossier for its post-snapshot phase",
+        },
+        "runbook_record_written": {
+            "paths_changed": list(cc.OWNER),
+            **cc.impact(list(cc.OWNER)),
+            "meaning": "the runbook retake invalidates the owner dossier and the broad close tail; it does not require another post-delete rehearsal",
+        },
+        "waiver_owner_package_written": {
+            "paths_changed": list(cc.WAIVER_OWNER_PACKAGE),
+            **cc.impact(list(cc.WAIVER_OWNER_PACKAGE)),
+            "meaning": "the owner package is an input to the owner dossier; the dossier remains stale until after the publish-plan, availability and continuity records",
+        },
+        "inside_the_scratch_removal": {
+            "cascade_model": pdc.plan(),
+            "meaning": "apply-removal itself retakes the generated cascade on the tree the removal leaves; this is inside the rehearsal and is not the same as the integration checkout's later owner-dossier phase",
+        },
+    }
+
+
+def _resource_budget(root: Path) -> dict[str, Any]:
+    full = json.loads((root / FULL_RUN).read_text())
+    elapsed = _seconds_iso(full["started_utc"], full["ended_utc"])
+    return {
+        "historical_evidence": {
+            "file": str(FULL_RUN),
+            "sha256": _sha256_file(root, FULL_RUN),
+            "head_commit": full["head_commit"],
+            "python": full["python"],
+            "started_utc": full["started_utc"],
+            "ended_utc": full["ended_utc"],
+            "elapsed_seconds": elapsed,
+            "wrapper_exit": full["wrapper_exit"],
+        },
+        "wall_clock": {
+            "scheduling_reservation_seconds": elapsed * 2,
+            "basis": "twice the measured start-to-end seconds of the committed completed full-run evidence file; a reservation for shared-machine contention and added content, not a timeout and never a kill signal",
+            "applies_to": "the full rehearsal step only; the cheap gates, preflight, narrowed probe and cascade retakes are additional time for which no committed measurement is invented",
+            "hard_timeout": "none: do not stop the rehearsal from outside merely because this budget is exhausted; inspect the preserved logs and process state first",
+        },
+        "processes": {
+            "operator_shells": 1,
+            "concurrent_rehearsals_or_validations": 0,
+            "control": "the shell flock in the setup block; the package adds no parallelism of its own and does not constrain child processes beyond the repository's own commands",
+        },
+        "disk": {
+            "preflight_formula": "free_bytes >= 2 * bytes(.git plus object alternates) + bytes(worktree without .git)",
+            "why": "the rehearsal builds one bare scratch copy of the refs and one non-local scratch clone with a checkout; object alternates are counted because a shared clone hides them outside .git. This is a conservative scratch-copy bound, not a promise that validation needs no more",
+        },
+        "memory": "no committed memory measurement exists; none is invented here",
+        "not_included": "an optional complete baseline validation of the pre-removal commit would be a second full validation and is outside this package's minimum execution path",
+    }
+
+
+def _expectations() -> dict[str, Any]:
+    return {
+        "validate_targets_failed_exactly": [*hwf.SNAPSHOT_GATES, "test"],
+        "required_test_files_failed": list(hwf.REQUIRED_SNAPSHOT_TESTS),
+        "conditional_test_files": list(hwf.CONDITIONAL_SNAPSHOT_TESTS),
+        "conditional_rule": hwf.RULE,
+        "tracked_files_written_by_validate": [],
+        "snapshot_stale_file_named_exactly": [hwf.SPACE_STATS],
+        "wrapper_exit_meaning": {
+            "0": "every rehearsal step, including the expected post-removal validation shape, was as expected; continue on the success branch",
+            "1": "the run reached its end and wrote a record that does not hold; preserve it as failed evidence",
+            "2": "the harness could not run or hit an internal refusal; preserve logs, inspect before any rerun",
+        },
+        "validate_exit_is_not_the_verdict": "make -k validate is expected to exit nonzero inside the scratch tree because the two snapshot gates fail; the rehearsal verdict is the step-by-step record, not that exit code alone",
+    }
+
+
+def record(root: Path) -> dict[str, Any]:
+    return {
+        "schema": SCHEMA,
+        "generated_by": "python3 scripts/postdelete_execution_readiness.py --write",
+        "purpose": "exact integration execution package for the real full post-delete validation rehearsal; the worker that wrote it did not run the rehearsal",
+        "authority_inputs": [
+            {"path": str(path), "sha256": _sha256_file(root, path)}
+            for path in AUTHORITY_INPUTS
+        ],
+        "close_order_excerpt": _phase_excerpt(),
+        "execution_commands": {
+            "setup_lock_logs_and_resources": SETUP_COMMANDS,
+            "pre_rehearsal_record_retakes": [*PRE_REHEARSAL_RECORD_COMMANDS, _pre_rehearsal_commit_command(), 'git status --porcelain > "$LOGDIR/status-after-prerecords.txt"', 'test ! -s "$LOGDIR/status-after-prerecords.txt"'],
+            "cheap_gates_before_the_long_run": CHEAP_GATE_COMMANDS,
+            "preflight_and_narrowed_probe": PREFLIGHT_COMMANDS,
+            "the_one_full_rehearsal": REHEARSAL_COMMANDS,
+            "success_branch": SUCCESS_COMMANDS,
+            "failure_or_interruption_branch": FAILURE_COMMANDS,
+            "ordered_cascade_after_success": CASCADE_COMMANDS,
+        },
+        "expected_stale_cascades": _cascades(),
+        "expected_rehearsal_observation": _expectations(),
+        "resource_budget": _resource_budget(root),
+        "durable_log_layout": {
+            "root": ".git/postdelete-execution/$START_HEAD12-$SESSION/ (both shell variables are set by the setup block; .git is intentionally outside the work tree for the preflight's keep-log rule)",
+            "files": [
+                "execution-context.txt", "status-before.txt", "resource-preflight.txt", "rehearsal.lock", "gates/*.log",
+                "paper-read-accounts.log", "space-stats.log", "removal-patch.log", "preflight.log", "narrow-probe.log",
+                "postdelete-validate.log", "postdelete-wrapper.log", "postdelete-wrapper.exit", "post-rehearsal-check.log", "read-run.log",
+                "failure-preservation.txt", "failed-followup.diff", "failure-status.txt", "runbook-rehearsal.log", "runbook-check.log",
+                "waiver-owner-package.log", "waiver-owner-package-check.log", "close-chain-status-after.log",
+            ],
+            "retention": "do not delete before the integration close is finished; failure evidence that must be cited is copied into docs/observations/waiver-rehearsal/ by the failure branch rather than left only under .git",
+        },
+        "refusal_controls": REFUSAL_CONTROLS,
+        "rollback_controls": ROLLBACK_CONTROLS,
+        "non_claims": NON_CLAIMS,
+    }
+
+
+def render_json(record: dict[str, Any]) -> str:
+    return json.dumps(record, indent=2, sort_keys=True) + "\n"
+
+
+def _commands(lines: list[str], commands: list[str]) -> None:
+    lines.append("```bash")
+    lines.extend(commands)
+    lines.append("```")
+    lines.append("")
+
+
+def render_md(record: dict[str, Any]) -> str:
+    lines = [
+        "# Post-delete validation rehearsal: integration execution readiness",
+        "",
+        f"Generated by `python3 scripts/postdelete_execution_readiness.py --write` from `{JSON_PATH}`'s inputs; do not edit. `tests/test_postdelete_execution_readiness.py` holds this file and the JSON byte for byte.",
+        "",
+        "**This is an execution package, not evidence of execution.** No real post-delete validation rehearsal was run to produce it. It exists because the wave-17 verifier's B4 evidence was intentionally absent: the real full rehearsal still has to be run on final integration content.",
+        "",
+        "## Close-order position",
+        "",
+        "| position | phase | command |",
+        "|---:|---|---|",
+    ]
+    for row in record["close_order_excerpt"]:
+        command = row["command"] if "`" in row["command"] else f"`{row['command']}`"
+        lines.append(f"| {row['position']} | `{row['phase']}` | {command} |")
+    lines += [
+        "",
+        "The package covers the final-content preludes, the full post-delete rehearsal and the two cascade retakes before `push-1`. It then hands control back to `close_chain.py status`; it does not execute pushes, snapshots, owner decisions, privacy/stamp close phases or hosted-run waiting.",
+        "",
+        "## Exact commands",
+        "",
+        "Run in bash from the integration checkout root. The first block sets shell variables used by later blocks. Every redirection path is literal once those variables are set.",
+        "",
+        "### 1. Setup, lock, durable logs and resource preflight",
+    ]
+    _commands(lines, record["execution_commands"]["setup_lock_logs_and_resources"])
+    lines += [
+        "The disk comparison is a lower bound for the scratch bare repository plus one non-local scratch clone and checkout. It is not a promise about every temporary artifact validation may write.",
+        "",
+        "### 2. Close-order records that must precede the rehearsal",
+    ]
+    _commands(lines, record["execution_commands"]["pre_rehearsal_record_retakes"])
+    lines += [
+        "The conditional commit is limited to the declared generated files of `paper-read-accounts`, `space-stats` and `removal-patch`. If any other tracked file is dirty, the clean-tree test refuses the rehearsal.",
+        "",
+        "### 3. Cheap gates before spending the long run",
+    ]
+    _commands(lines, record["execution_commands"]["cheap_gates_before_the_long_run"])
+    lines += [
+        "Stop at the first nonzero gate. These gates are not a substitute for `make validate`; they are the known cheap ways to avoid spending the full rehearsal on a tree already red for reasons unrelated to deletion.",
+        "",
+        "### 4. Preflight and narrowed probe",
+    ]
+    _commands(lines, record["execution_commands"]["preflight_and_narrowed_probe"])
+    lines += [
+        "The preflight must print GO. Its log path is under `.git`, which the preflight treats as outside the work tree. The narrowed probe is mandatory as a cheap control but is never evidence of the full validation shape.",
+        "",
+        "### 5. The one full post-delete validation rehearsal",
+    ]
+    _commands(lines, record["execution_commands"]["the_one_full_rehearsal"])
+    lines += [
+        "Do not wrap this in `timeout`. Do not stop it merely because it is silent. `postdelete-validate.log` is the validation-log-v2 evidence written inside the scratch rehearsal; `postdelete-wrapper.log` is the outer harness output. The command is the `make waiver-followup-rehearse` recipe spelled out with its `--keep-log` argument so the validation log is durable; it is not a different rehearsal.",
+        "",
+        "### 6. Success branch only",
+    ]
+    _commands(lines, record["execution_commands"]["success_branch"])
+    lines += [
+        "### 7. Failure or interruption branch",
+    ]
+    _commands(lines, record["execution_commands"]["failure_or_interruption_branch"])
+    lines += [
+        "After this branch, stop the close and return to the content phase. The copied observation is failed evidence; it is not a passed rehearsal record.",
+        "",
+        "### 8. Ordered cascade after a successful rehearsal",
+    ]
+    _commands(lines, record["execution_commands"]["ordered_cascade_after_success"])
+    lines += [
+        "The owner-decision dossier is deliberately **not** retaken here. It hash-pins snapshot evidence that is retaken only after `push-1`; retaking it now would create work that the close order immediately invalidates. Its staleness is expected and is carried by the cascade table below.",
+        "",
+        "## Expected validation shape inside the scratch post-delete tree",
+        "",
+    ]
+    exp = record["expected_rehearsal_observation"]
+    lines += [
+        f"- failing make targets, exactly: {', '.join(f'`{x}`' for x in exp['validate_targets_failed_exactly'])}",
+        f"- required failing test files: {', '.join(f'`{x}`' for x in exp['required_test_files_failed'])}",
+        f"- conditional files: {', '.join(f'`{x}`' for x in exp['conditional_test_files'])}; rule: {exp['conditional_rule']}",
+        "- tracked files written by validation: none",
+        f"- the snapshot freshness probe names exactly `{hwf.SPACE_STATS}`",
+        f"- wrapper exits: `{json.dumps(exp['wrapper_exit_meaning'], sort_keys=True)}`",
+        "",
+        exp["validate_exit_is_not_the_verdict"] + ".",
+        "",
+        "## Expected stale cascades",
+        "",
+        "| trigger | directly stale | ordered retakes the model prints | meaning |",
+        "|---|---|---|---|",
+    ]
+    for key, row in record["expected_stale_cascades"].items():
+        if key == "inside_the_scratch_removal":
+            continue
+        direct = ", ".join(f"`{x}`" for x in row["stale_directly"]) or "none"
+        redo = ", ".join(f"`{x}`" for x in row["redo"]) or "none"
+        lines.append(f"| `{key}` | {direct} | {redo} | {row['meaning']} |")
+    lines += [
+        "",
+        "Inside the scratch removal itself, the post-delete cascade model declares:",
+        "",
+        "```json",
+        json.dumps(record["expected_stale_cascades"]["inside_the_scratch_removal"]["cascade_model"], indent=2, sort_keys=True),
+        "```",
+        "",
+        "## Resource budget",
+        "",
+    ]
+    res = record["resource_budget"]
+    hist = res["historical_evidence"]
+    lines += [
+        f"- committed full-run evidence: `{res['historical_evidence']['file']}` (`{hist['started_utc']}` to `{hist['ended_utc']}`, {hist['elapsed_seconds']} seconds, wrapper exit {hist['wrapper_exit']}).",
+        f"- scheduling reservation: {res['wall_clock']['scheduling_reservation_seconds']} seconds. {res['wall_clock']['basis']}.",
+        f"- process budget: {res['processes']['operator_shells']} operator shell; {res['processes']['concurrent_rehearsals_or_validations']} concurrent rehearsals or validations.",
+        f"- disk preflight: `{res['disk']['preflight_formula']}`. {res['disk']['why']}.",
+        f"- memory: {res['memory']}.",
+        f"- not included: {res['not_included']}.",
+        "",
+        "## Durable logs",
+        "",
+        f"Root: `{record['durable_log_layout']['root']}`.",
+        "",
+    ]
+    lines.extend(f"- `{name}`" for name in record["durable_log_layout"]["files"])
+    lines += ["", record["durable_log_layout"]["retention"], "", "## Refusal controls", ""]
+    lines.extend(f"- {item}" for item in record["refusal_controls"])
+    lines += ["", "## Rollback controls", ""]
+    lines.extend(f"- {item}" for item in record["rollback_controls"])
+    lines += ["", "## What this package does not claim", ""]
+    lines.extend(f"- {item}" for item in record["non_claims"])
+    lines.append("")
+    return "\n".join(lines)
+
+
+def write(root: Path) -> None:
+    rec = record(root)
+    (root / JSON_PATH).write_text(render_json(rec))
+    (root / MD_PATH).write_text(render_md(rec))
+
+
+def check(root: Path) -> list[str]:
+    rec = record(root)
+    problems = []
+    for path, expected in ((JSON_PATH, render_json(rec)), (MD_PATH, render_md(rec))):
+        if not (root / path).exists():
+            problems.append(f"{path} is missing")
+        elif (root / path).read_text() != expected:
+            problems.append(f"{path} is not what the generator writes")
+    return problems
+
+
+def _du_bytes(root: Path, *args: str) -> int | None:
+    done = subprocess.run(["du", "-sb", *args], cwd=root, capture_output=True, text=True, check=False)
+    if done.returncode != 0:
+        return None
+    try:
+        return int(done.stdout.split()[0])
+    except (IndexError, ValueError):
+        return None
+
+
+def _object_bytes_with_alternates(root: Path) -> int | None:
+    total = _du_bytes(root, ".git")
+    if total is None:
+        return None
+    alternates = root / ".git/objects/info/alternates"
+    if alternates.is_file():
+        for line in alternates.read_text().splitlines():
+            if not line.strip():
+                continue
+            candidate = Path(line.strip())
+            path = candidate if candidate.is_absolute() else root / ".git/objects" / candidate
+            if path.is_dir():
+                size = _du_bytes(root, str(path))
+                if size is None:
+                    return None
+                total += size
+    return total
+
+
+def preflight(root: Path) -> dict[str, Any]:
+    """Cheap local readiness facts only. No gate, test, rehearsal or network command is run."""
+    checks: list[dict[str, str]] = []
+
+    def ask(name: str, ok: bool, detail: str) -> None:
+        checks.append({"check": name, "answer": "ok" if ok else "FAILS", "detail": detail})
+
+    rc, top = _shell_out(root, "git", "rev-parse", "--show-toplevel")
+    ask("run from the repository checkout", rc == 0 and Path(top).resolve() == root.resolve(), top or f"git exited {rc}")
+    rc, dirty = _shell_out(root, "git", "status", "--porcelain", "--untracked-files=no")
+    ask("no tracked file is dirty", rc == 0 and not dirty, dirty or "clean")
+    rc, untracked = _shell_out(root, "git", "status", "--porcelain")
+    ask("no untracked nonignored file is present", rc == 0 and not untracked, untracked or "clean")
+    ask("python3 is Python 3.11", sys.version_info[:2] == (3, 11), ".".join(str(x) for x in sys.version_info[:3]))
+    ask("PYTHONPATH names src", "src" in os.environ.get("PYTHONPATH", "").split(os.pathsep), os.environ.get("PYTHONPATH", "") or "unset")
+    ask("the history waiver still exists to rehearse against", bool(secret_scan.HISTORY_WAIVERS), f"{len(secret_scan.HISTORY_WAIVERS)} waived blob(s)")
+    problems = check(root)
+    ask("the execution package is current", not problems, "; ".join(problems) or "current")
+    git_bytes = _du_bytes(root, ".git")
+    object_bytes = _object_bytes_with_alternates(root)
+    tree_bytes = _du_bytes(root, "--exclude=.git", ".")
+    df = subprocess.run(["df", "-B1", "--output=avail", "."], cwd=root, capture_output=True, text=True, check=False)
+    free = None
+    if df.returncode == 0:
+        try:
+            free = int(df.stdout.splitlines()[-1].strip())
+        except (IndexError, ValueError):
+            free = None
+    minimum = None if object_bytes is None or tree_bytes is None else 2 * object_bytes + tree_bytes
+    ask(
+        "free disk meets the scratch-copy budget",
+        free is not None and minimum is not None and free >= minimum,
+        f"free={free} scratch_copy_budget={minimum} git={git_bytes} object_with_alternates={object_bytes} tree={tree_bytes}",
+    )
+    return {"verdict": "GO" if all(row["answer"] == "ok" for row in checks) else "NO-GO", "checks": checks, "runs_no_heavy_command": True}
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
+    parser.add_argument("--root", type=Path, default=_ROOT)
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--write", action="store_true")
+    group.add_argument("--check", action="store_true")
+    group.add_argument("--preflight", action="store_true")
+    args = parser.parse_args(argv)
+    root = args.root.resolve()
+    if args.write:
+        write(root)
+        print(f"postdelete-execution-readiness: wrote {JSON_PATH} and {MD_PATH}; no rehearsal run")
+        return 0
+    if args.preflight:
+        found = preflight(root)
+        print(json.dumps(found, indent=2, sort_keys=True))
+        return 0 if found["verdict"] == "GO" else 1
+    problems = check(root)
+    for problem in problems:
+        print(f"postdelete-execution-readiness: {problem}", file=sys.stderr)
+    if problems:
+        return 1
+    print("postdelete-execution-readiness: package current; no rehearsal run")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

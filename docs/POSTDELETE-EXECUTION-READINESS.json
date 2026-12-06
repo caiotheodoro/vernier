@@ -1,0 +1,526 @@
+{
+  "authority_inputs": [
+    {
+      "path": "Makefile",
+      "sha256": "dade106a98b0b5cc0cd86a5e0382daf97e05e137ae6674b4d6bdf31d0510fc5c"
+    },
+    {
+      "path": "scripts/close_chain.py",
+      "sha256": "df77fd46bc299eb3a9cfe044d500960eae5ce19bd40ad2159fcb729b64b5942f"
+    },
+    {
+      "path": "scripts/history_waiver_followup.py",
+      "sha256": "78200ffbaaabd064dc6432437572cf5c7a4eee883cf48d255df37fd901f21e06"
+    },
+    {
+      "path": "scripts/history_waiver_cleanup.py",
+      "sha256": "6a778befd37cd4e22526607a03a87629e0c715c3b81245ab0c722fef4d1440d9"
+    },
+    {
+      "path": "scripts/waiver_rehearsal_chain.py",
+      "sha256": "a87867fe9bbba8b39e1cca5b9945f08fe4d544634dfac10a50d32497b9adef10"
+    },
+    {
+      "path": "scripts/waiver_rule_decision.py",
+      "sha256": "2f5cae92016628b7b882024ea519d51dc64af16b86acfc72fe1bcfbc8cb354e4"
+    },
+    {
+      "path": "scripts/post_delete_cascade.py",
+      "sha256": "26fa422857f65722d5a3aad536a7ad478aaec80f3c0ed5164bb1fd37ef5a7521"
+    },
+    {
+      "path": "docs/observations/waiver-rehearsal/d178-full-run.json",
+      "sha256": "85c769cfa73b4d9214aa0446a61dd0df081e3ef526f6b5a00a4f0e48c423ab26"
+    }
+  ],
+  "close_order_excerpt": [
+    {
+      "command": "merges, decision entries (the integration's own included), tests, the evidence archive, handoff prose, `make ci-runs-status`",
+      "phase": "content",
+      "position": 1
+    },
+    {
+      "command": "make paper-read-accounts",
+      "phase": "paper-read-accounts",
+      "position": 2
+    },
+    {
+      "command": "make space-stats",
+      "phase": "space-stats",
+      "position": 3
+    },
+    {
+      "command": "python3 scripts/history_waiver_cleanup.py patch --write",
+      "phase": "removal-patch",
+      "position": 4
+    },
+    {
+      "command": "make waiver-followup-rehearse",
+      "phase": "post-delete-rehearsal",
+      "position": 5
+    },
+    {
+      "command": "make waiver-runbook-rehearse",
+      "phase": "runbook-rehearsal",
+      "position": 6
+    },
+    {
+      "command": "make waiver-owner-d149-d211",
+      "phase": "waiver-owner-package",
+      "position": 7
+    },
+    {
+      "command": "git push",
+      "phase": "push-1",
+      "position": 8
+    }
+  ],
+  "durable_log_layout": {
+    "files": [
+      "execution-context.txt",
+      "status-before.txt",
+      "resource-preflight.txt",
+      "rehearsal.lock",
+      "gates/*.log",
+      "paper-read-accounts.log",
+      "space-stats.log",
+      "removal-patch.log",
+      "preflight.log",
+      "narrow-probe.log",
+      "postdelete-validate.log",
+      "postdelete-wrapper.log",
+      "postdelete-wrapper.exit",
+      "post-rehearsal-check.log",
+      "read-run.log",
+      "failure-preservation.txt",
+      "failed-followup.diff",
+      "failure-status.txt",
+      "runbook-rehearsal.log",
+      "runbook-check.log",
+      "waiver-owner-package.log",
+      "waiver-owner-package-check.log",
+      "close-chain-status-after.log"
+    ],
+    "retention": "do not delete before the integration close is finished; failure evidence that must be cited is copied into docs/observations/waiver-rehearsal/ by the failure branch rather than left only under .git",
+    "root": ".git/postdelete-execution/$START_HEAD12-$SESSION/ (both shell variables are set by the setup block; .git is intentionally outside the work tree for the preflight's keep-log rule)"
+  },
+  "execution_commands": {
+    "cheap_gates_before_the_long_run": [
+      "make check-ci-runs-status > \"$LOGDIR/gates/check-ci-runs-status.log\" 2>&1",
+      "make check-paper-rc-status > \"$LOGDIR/gates/check-paper-rc-status.log\" 2>&1",
+      "make check-registered-boundaries > \"$LOGDIR/gates/check-registered-boundaries.log\" 2>&1",
+      "make check-evidence-archive > \"$LOGDIR/gates/check-evidence-archive.log\" 2>&1",
+      "make release-hygiene > \"$LOGDIR/gates/release-hygiene.log\" 2>&1",
+      "make check-close-verifier-adversarial-audit > \"$LOGDIR/gates/check-close-verifier-adversarial-audit.log\" 2>&1",
+      "python3 -m pytest -q -p no:cacheprovider tests/test_fuzz_registered_boundaries.py tests/test_close_verifier_adversarial_audit.py > \"$LOGDIR/gates/w17-focused-tests.log\" 2>&1"
+    ],
+    "failure_or_interruption_branch": [
+      "printf 'failure_or_interruption_exit=%s\\n' \"${rc:-missing}\" >> \"$LOGDIR/execution-context.txt\"",
+      "if git diff --quiet -- docs/HISTORY-WAIVER-FOLLOWUP.json docs/HISTORY-WAIVER-FOLLOWUP.md; then\n  printf 'no rewritten followup record to preserve\\n' | tee \"$LOGDIR/failure-preservation.txt\"\nelse\n  FAILID=\"postdelete-failed-$(git rev-parse --short=12 HEAD)-$(date -u +%Y%m%dT%H%M%SZ)\"\n  cp docs/HISTORY-WAIVER-FOLLOWUP.json \"docs/observations/waiver-rehearsal/$FAILID.json\"\n  printf '%s\\n' \"docs/observations/waiver-rehearsal/$FAILID.json\" | tee \"$LOGDIR/failure-preservation.txt\"\n  git diff -- docs/HISTORY-WAIVER-FOLLOWUP.json docs/HISTORY-WAIVER-FOLLOWUP.md > \"$LOGDIR/failed-followup.diff\"\n  git restore --source=HEAD -- docs/HISTORY-WAIVER-FOLLOWUP.json docs/HISTORY-WAIVER-FOLLOWUP.md\nfi",
+      "git status --porcelain -- docs/HISTORY-WAIVER-FOLLOWUP.json docs/HISTORY-WAIVER-FOLLOWUP.md docs/observations/waiver-rehearsal | tee \"$LOGDIR/failure-status.txt\""
+    ],
+    "ordered_cascade_after_success": [
+      "make waiver-runbook-rehearse > \"$LOGDIR/runbook-rehearsal.log\" 2>&1",
+      "make waiver-owner-check > \"$LOGDIR/runbook-check.log\" 2>&1",
+      "git diff --check -- docs/HISTORY-WAIVER-OWNER-CHECK.json docs/HISTORY-WAIVER-OWNER-CHECK.md",
+      "git add docs/HISTORY-WAIVER-OWNER-CHECK.json docs/HISTORY-WAIVER-OWNER-CHECK.md",
+      "git commit -m \"runbook-rehearsal: retaken after post-delete rehearsal\" > \"$LOGDIR/runbook-commit.log\" 2>&1",
+      "make waiver-owner-d149-d211 > \"$LOGDIR/waiver-owner-package.log\" 2>&1",
+      "make check-waiver-owner-d149-d211 > \"$LOGDIR/waiver-owner-package-check.log\" 2>&1",
+      "git diff --check -- docs/WAIVER-OWNER-D149-D211.json docs/WAIVER-OWNER-D149-D211.md",
+      "git add docs/WAIVER-OWNER-D149-D211.json docs/WAIVER-OWNER-D149-D211.md",
+      "git commit -m \"waiver-owner-package: retaken after post-delete rehearsal\" > \"$LOGDIR/waiver-owner-package-commit.log\" 2>&1",
+      "python3 scripts/postdelete_execution_readiness.py --check",
+      "python3 scripts/close_chain.py status > \"$LOGDIR/close-chain-status-after.log\" 2>&1 || true",
+      "cat \"$LOGDIR/close-chain-status-after.log\""
+    ],
+    "pre_rehearsal_record_retakes": [
+      "make paper-read-accounts > \"$LOGDIR/paper-read-accounts.log\" 2>&1",
+      "make space-stats > \"$LOGDIR/space-stats.log\" 2>&1",
+      "python3 scripts/history_waiver_cleanup.py patch --write > \"$LOGDIR/removal-patch.log\" 2>&1",
+      "if ! git diff --quiet -- docs/HANDOFF.md docs/PAPER-READ-COVERAGE.json docs/PAPER-READ-COVERAGE.md docs/PAPER-READ-DEBT.json docs/PAPER-READ-DEBT.md docs/PAPER-RC-RECONCILE.json docs/PAPER-RC-RECONCILE.md space/public/data/stats.json docs/patches/history-waiver-removal.patch; then git add docs/HANDOFF.md docs/PAPER-READ-COVERAGE.json docs/PAPER-READ-COVERAGE.md docs/PAPER-READ-DEBT.json docs/PAPER-READ-DEBT.md docs/PAPER-RC-RECONCILE.json docs/PAPER-RC-RECONCILE.md space/public/data/stats.json docs/patches/history-waiver-removal.patch && git commit -m \"close: retake pre-rehearsal records\"; fi",
+      "git status --porcelain > \"$LOGDIR/status-after-prerecords.txt\"",
+      "test ! -s \"$LOGDIR/status-after-prerecords.txt\""
+    ],
+    "preflight_and_narrowed_probe": [
+      "make waiver-rehearsal-preflight RULE=equality-with-baseline LOG=\"$LOGDIR/postdelete-validate.log\" > \"$LOGDIR/preflight.log\" 2>&1",
+      "cat \"$LOGDIR/preflight.log\"",
+      "make waiver-chain-narrow > \"$LOGDIR/narrow-probe.log\" 2>&1"
+    ],
+    "setup_lock_logs_and_resources": [
+      "test \"$(git rev-parse --is-inside-work-tree)\" = true",
+      "ROOT=\"$(git rev-parse --show-toplevel)\"",
+      "cd \"$ROOT\"",
+      "START_HEAD12=\"$(git rev-parse --short=12 HEAD)\"",
+      "SESSION=\"$(date -u +%Y%m%dT%H%M%SZ)\"",
+      "LOGDIR=\"$ROOT/.git/postdelete-execution/$START_HEAD12-$SESSION\"",
+      "mkdir -p \"$LOGDIR/gates\"",
+      "printf 'head=%s\\nstarted_utc=%s\\n' \"$(git rev-parse HEAD)\" \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\" > \"$LOGDIR/execution-context.txt\"",
+      "git status --porcelain > \"$LOGDIR/status-before.txt\"",
+      "test ! -s \"$LOGDIR/status-before.txt\"",
+      "python3 -c 'import sys; raise SystemExit(0 if sys.version_info[:2] == (3, 11) else \"python3 is not Python 3.11\")'",
+      "case \":${PYTHONPATH:-}:\" in *:src:*) ;; *) export PYTHONPATH=\"src${PYTHONPATH:+:$PYTHONPATH}\" ;; esac",
+      "GIT_BYTES=\"$(du -sb .git | cut -f1)\"; OBJECT_BYTES=\"$GIT_BYTES\"\nif test -f .git/objects/info/alternates; then\n  while IFS= read -r ALT; do\n    case \"$ALT\" in /*) ALTDIR=\"$ALT\" ;; *) ALTDIR=\"$ROOT/.git/objects/$ALT\" ;; esac\n    test ! -d \"$ALTDIR\" || OBJECT_BYTES=$((OBJECT_BYTES + $(du -sb \"$ALTDIR\" | cut -f1)))\n  done < .git/objects/info/alternates\nfi\nTREE_BYTES=\"$(du -sb --exclude=.git . | cut -f1)\"; FREE_BYTES=\"$(df -B1 --output=avail . | tail -n 1 | tr -d ' ')\"; MIN_BYTES=$((2 * OBJECT_BYTES + TREE_BYTES)); printf 'git_bytes=%s\\nobject_bytes_with_alternates=%s\\ntree_bytes=%s\\nfree_bytes=%s\\nscratch_copy_budget_bytes=%s\\n' \"$GIT_BYTES\" \"$OBJECT_BYTES\" \"$TREE_BYTES\" \"$FREE_BYTES\" \"$MIN_BYTES\" > \"$LOGDIR/resource-preflight.txt\"; test \"$FREE_BYTES\" -ge \"$MIN_BYTES\"",
+      "exec 9>\"$LOGDIR/rehearsal.lock\"",
+      "flock -n 9",
+      "python3 scripts/postdelete_execution_readiness.py --preflight"
+    ],
+    "success_branch": [
+      "test \"$rc\" -eq 0",
+      "make waiver-followup-check > \"$LOGDIR/post-rehearsal-check.log\" 2>&1",
+      "python3 scripts/waiver_rule_decision.py read-run docs/HISTORY-WAIVER-FOLLOWUP.json > \"$LOGDIR/read-run.log\" 2>&1",
+      "git diff --check -- docs/HISTORY-WAIVER-FOLLOWUP.json docs/HISTORY-WAIVER-FOLLOWUP.md",
+      "git add docs/HISTORY-WAIVER-FOLLOWUP.json docs/HISTORY-WAIVER-FOLLOWUP.md",
+      "git commit -m \"post-delete-rehearsal: retaken on final integration content\" > \"$LOGDIR/postdelete-commit.log\" 2>&1"
+    ],
+    "the_one_full_rehearsal": [
+      "python3 scripts/history_waiver_followup.py rehearse-removal --validate --keep-log \"$LOGDIR/postdelete-validate.log\" > \"$LOGDIR/postdelete-wrapper.log\" 2>&1",
+      "rc=$?",
+      "printf 'exit=%s\\n' \"$rc\" | tee \"$LOGDIR/postdelete-wrapper.exit\"",
+      "cat \"$LOGDIR/postdelete-wrapper.log\""
+    ]
+  },
+  "expected_rehearsal_observation": {
+    "conditional_rule": "D211: the three required snapshot test files fail; a conditional one fails if and only if it failed before the removal",
+    "conditional_test_files": [
+      "tests/test_hf_dry_run.py"
+    ],
+    "required_test_files_failed": [
+      "tests/test_check_release_metadata.py",
+      "tests/test_hf_publish.py",
+      "tests/test_snapshot_freshness.py"
+    ],
+    "snapshot_stale_file_named_exactly": [
+      "space/public/data/stats.json"
+    ],
+    "tracked_files_written_by_validate": [],
+    "validate_exit_is_not_the_verdict": "make -k validate is expected to exit nonzero inside the scratch tree because the two snapshot gates fail; the rehearsal verdict is the step-by-step record, not that exit code alone",
+    "validate_targets_failed_exactly": [
+      "check-hf-publish",
+      "check-release-metadata",
+      "test"
+    ],
+    "wrapper_exit_meaning": {
+      "0": "every rehearsal step, including the expected post-removal validation shape, was as expected; continue on the success branch",
+      "1": "the run reached its end and wrote a record that does not hold; preserve it as failed evidence",
+      "2": "the harness could not run or hit an internal refusal; preserve logs, inspect before any rerun"
+    }
+  },
+  "expected_stale_cascades": {
+    "final_content_entry": {
+      "meaning": "a final integration entry makes the Space statistics, paper accounts and the post-delete rehearsal stale before the rehearsal starts; retake exactly the pre-rehearsal records first",
+      "paths": [
+        "docs/DECISIONS.md"
+      ],
+      "paths_changed": [
+        "docs/DECISIONS.md"
+      ],
+      "pushes_after": [
+        "push-1",
+        "push-2",
+        "push-3"
+      ],
+      "redo": [
+        "paper-read-accounts",
+        "space-stats",
+        "removal-patch",
+        "post-delete-rehearsal",
+        "runbook-rehearsal",
+        "waiver-owner-package",
+        "snapshots",
+        "hf-plan-continuity",
+        "owner-decision-dossier",
+        "privacy-absence",
+        "paper-stamp",
+        "ci-record-close",
+        "ci-record-close-stamp"
+      ],
+      "stale": [
+        "space-stats",
+        "removal-patch",
+        "post-delete-rehearsal",
+        "runbook-rehearsal",
+        "waiver-owner-package",
+        "owner-decision-dossier",
+        "paper-read-accounts",
+        "hf-plan",
+        "availability",
+        "hf-plan-continuity",
+        "privacy-absence",
+        "paper-stamp",
+        "ci-run-record"
+      ],
+      "stale_directly": {
+        "ci-run-record": [
+          "docs/DECISIONS.md"
+        ],
+        "paper-read-accounts": [
+          "docs/DECISIONS.md"
+        ],
+        "paper-stamp": [
+          "docs/DECISIONS.md"
+        ],
+        "post-delete-rehearsal": [
+          "docs/DECISIONS.md"
+        ],
+        "privacy-absence": [
+          "docs/DECISIONS.md"
+        ],
+        "space-stats": [
+          "docs/DECISIONS.md"
+        ]
+      }
+    },
+    "inside_the_scratch_removal": {
+      "cascade_model": {
+        "artifacts": [
+          {
+            "checker": "python3 scripts/owner_decision_dossier.py --check",
+            "direct_inputs": [
+              "docs/WAIVER-OWNER-D149-D211.json",
+              "docs/WAIVER-OWNER-D149-D211.md",
+              "docs/HISTORY-WAIVER-FOLLOWUP.json",
+              "docs/observations/held-run-owner-packet/packet.json",
+              "docs/observations/held-run-owner-packet/artifact-receipt.json",
+              "docs/observations/held-run-owner-packet/history-rehearsal.json",
+              "docs/CI-HELD-RUN-OWNER-PACKET.md",
+              "docs/PAPER-PERSON-READ-OWNER-PACKET.json",
+              "docs/PAPER-PERSON-READ-OWNER-PACKET.md",
+              "docs/PRIVACY-COMPARISON-PATH.json",
+              "docs/PRIVACY-COMPARISON-PATH.md",
+              "docs/HF-PUBLISH-PLAN.json",
+              "docs/HF-PUBLISH-PLAN.md",
+              "docs/HF-PLAN-CONTINUITY.json",
+              "docs/HF-PLAN-CONTINUITY.md",
+              "docs/HF-PUBLISH-RUNBOOK.md",
+              "docs/HISTORY-WAIVER-CLEANUP.json",
+              "docs/HISTORY-WAIVER-CLEANUP.md",
+              "docs/HISTORY-WAIVER-OWNER-CHECK.json",
+              "docs/HISTORY-WAIVER-OWNER-CHECK.md",
+              "docs/AVAILABILITY.json",
+              "docs/AVAILABILITY.md",
+              "docs/PRIVACY-ABSENCE.json",
+              "docs/observations/hf-rollback/*.json",
+              "scripts/owner_decision_dossier.py"
+            ],
+            "files": [
+              "docs/OWNER-DECISION-DOSSIER.json",
+              "docs/OWNER-DECISION-DOSSIER.md"
+            ],
+            "generator": "python3 scripts/owner_decision_dossier.py --write",
+            "key": "owner-decision-dossier",
+            "why": "the dossier hashes the cleanup report and quotes the waiver-deletion state the post-delete observation changes"
+          }
+        ],
+        "not_a_rule_change": "the D211 reading of the post-removal validation failures is unchanged",
+        "rule": "retake in this order after the removal observation is written and before validating the tree the removal leaves"
+      },
+      "meaning": "apply-removal itself retakes the generated cascade on the tree the removal leaves; this is inside the rehearsal and is not the same as the integration checkout's later owner-dossier phase"
+    },
+    "postdelete_record_written": {
+      "meaning": "the rehearsal output directly invalidates the runbook rehearsal, waiver owner package and owner dossier; the close order retakes only the first two before push-1 and leaves the dossier for its post-snapshot phase",
+      "paths": [
+        "docs/HISTORY-WAIVER-FOLLOWUP.json",
+        "docs/HISTORY-WAIVER-FOLLOWUP.md"
+      ],
+      "paths_changed": [
+        "docs/HISTORY-WAIVER-FOLLOWUP.json",
+        "docs/HISTORY-WAIVER-FOLLOWUP.md"
+      ],
+      "pushes_after": [
+        "push-1",
+        "push-2",
+        "push-3"
+      ],
+      "redo": [
+        "runbook-rehearsal",
+        "waiver-owner-package",
+        "owner-decision-dossier",
+        "privacy-absence",
+        "paper-stamp",
+        "ci-record-close",
+        "ci-record-close-stamp"
+      ],
+      "stale": [
+        "runbook-rehearsal",
+        "waiver-owner-package",
+        "owner-decision-dossier",
+        "privacy-absence",
+        "paper-stamp",
+        "ci-run-record"
+      ],
+      "stale_directly": {
+        "ci-run-record": [
+          "docs/HISTORY-WAIVER-FOLLOWUP.json",
+          "docs/HISTORY-WAIVER-FOLLOWUP.md"
+        ],
+        "owner-decision-dossier": [
+          "docs/HISTORY-WAIVER-FOLLOWUP.json"
+        ],
+        "paper-stamp": [
+          "docs/HISTORY-WAIVER-FOLLOWUP.json",
+          "docs/HISTORY-WAIVER-FOLLOWUP.md"
+        ],
+        "privacy-absence": [
+          "docs/HISTORY-WAIVER-FOLLOWUP.json",
+          "docs/HISTORY-WAIVER-FOLLOWUP.md"
+        ],
+        "runbook-rehearsal": [
+          "docs/HISTORY-WAIVER-FOLLOWUP.json",
+          "docs/HISTORY-WAIVER-FOLLOWUP.md"
+        ],
+        "waiver-owner-package": [
+          "docs/HISTORY-WAIVER-FOLLOWUP.json"
+        ]
+      }
+    },
+    "runbook_record_written": {
+      "meaning": "the runbook retake invalidates the owner dossier and the broad close tail; it does not require another post-delete rehearsal",
+      "paths": [
+        "docs/HISTORY-WAIVER-OWNER-CHECK.json",
+        "docs/HISTORY-WAIVER-OWNER-CHECK.md"
+      ],
+      "paths_changed": [
+        "docs/HISTORY-WAIVER-OWNER-CHECK.json",
+        "docs/HISTORY-WAIVER-OWNER-CHECK.md"
+      ],
+      "pushes_after": [
+        "push-2",
+        "push-3"
+      ],
+      "redo": [
+        "owner-decision-dossier",
+        "privacy-absence",
+        "paper-stamp",
+        "ci-record-close",
+        "ci-record-close-stamp"
+      ],
+      "stale": [
+        "owner-decision-dossier",
+        "privacy-absence",
+        "paper-stamp",
+        "ci-run-record"
+      ],
+      "stale_directly": {
+        "ci-run-record": [
+          "docs/HISTORY-WAIVER-OWNER-CHECK.json",
+          "docs/HISTORY-WAIVER-OWNER-CHECK.md"
+        ],
+        "owner-decision-dossier": [
+          "docs/HISTORY-WAIVER-OWNER-CHECK.json",
+          "docs/HISTORY-WAIVER-OWNER-CHECK.md"
+        ],
+        "paper-stamp": [
+          "docs/HISTORY-WAIVER-OWNER-CHECK.json",
+          "docs/HISTORY-WAIVER-OWNER-CHECK.md"
+        ],
+        "privacy-absence": [
+          "docs/HISTORY-WAIVER-OWNER-CHECK.json",
+          "docs/HISTORY-WAIVER-OWNER-CHECK.md"
+        ]
+      }
+    },
+    "waiver_owner_package_written": {
+      "meaning": "the owner package is an input to the owner dossier; the dossier remains stale until after the publish-plan, availability and continuity records",
+      "paths": [
+        "docs/WAIVER-OWNER-D149-D211.json",
+        "docs/WAIVER-OWNER-D149-D211.md"
+      ],
+      "paths_changed": [
+        "docs/WAIVER-OWNER-D149-D211.json",
+        "docs/WAIVER-OWNER-D149-D211.md"
+      ],
+      "pushes_after": [
+        "push-2",
+        "push-3"
+      ],
+      "redo": [
+        "owner-decision-dossier",
+        "privacy-absence",
+        "paper-stamp",
+        "ci-record-close",
+        "ci-record-close-stamp"
+      ],
+      "stale": [
+        "owner-decision-dossier",
+        "privacy-absence",
+        "paper-stamp",
+        "ci-run-record"
+      ],
+      "stale_directly": {
+        "ci-run-record": [
+          "docs/WAIVER-OWNER-D149-D211.json",
+          "docs/WAIVER-OWNER-D149-D211.md"
+        ],
+        "owner-decision-dossier": [
+          "docs/WAIVER-OWNER-D149-D211.json",
+          "docs/WAIVER-OWNER-D149-D211.md"
+        ],
+        "paper-stamp": [
+          "docs/WAIVER-OWNER-D149-D211.json",
+          "docs/WAIVER-OWNER-D149-D211.md"
+        ],
+        "privacy-absence": [
+          "docs/WAIVER-OWNER-D149-D211.json",
+          "docs/WAIVER-OWNER-D149-D211.md"
+        ]
+      }
+    }
+  },
+  "generated_by": "python3 scripts/postdelete_execution_readiness.py --write",
+  "non_claims": [
+    "this package is not evidence that the wave-17 or wave-18 content has been rehearsed",
+    "the narrowed probe is not a rehearsal and says nothing about gates or test files it did not run",
+    "the resource figures are a scheduling budget derived from committed historical evidence, not a measurement of the future run",
+    "a successful rehearsal does not close the integration, validate the pushed candidate, ledger red hosted runs, decide the waiver owner question or decide any scientific question"
+  ],
+  "purpose": "exact integration execution package for the real full post-delete validation rehearsal; the worker that wrote it did not run the rehearsal",
+  "refusal_controls": [
+    "refuse to start while any tracked file is dirty: the rehearsal tests HEAD as committed",
+    "refuse to start when python3 is not Python 3.11 or PYTHONPATH does not contain src; the committed preflight asks the same two facts",
+    "refuse to start when the shell flock is already held; never run two narrow probes, rehearsals or validations concurrently",
+    "stop on preflight NO-GO; a GO without a baseline is a partial preflight and is not represented as a full-validation baseline",
+    "stop on a nonzero narrowed probe; it is a probe, not evidence, and the full rehearsal is not started after it",
+    "never wrap the full rehearsal in timeout and never stop it merely because it is silent or long; the committed run evidence warns that it shows little CPU while children work",
+    "never delete, force-push, reset, rebase or rewrite the real remote branch; the only branch deletion in the rehearsal is inside its scratch remote",
+    "never edit frozen inputs, labels, membership manifests, registered records or scientific result artifacts to make a gate pass",
+    "do not require check-hf-publish or check-release-metadata to pass before the rehearsal: the D211 expectation is exactly that those snapshot gates fail on the scratch post-removal tree"
+  ],
+  "resource_budget": {
+    "disk": {
+      "preflight_formula": "free_bytes >= 2 * bytes(.git plus object alternates) + bytes(worktree without .git)",
+      "why": "the rehearsal builds one bare scratch copy of the refs and one non-local scratch clone with a checkout; object alternates are counted because a shared clone hides them outside .git. This is a conservative scratch-copy bound, not a promise that validation needs no more"
+    },
+    "historical_evidence": {
+      "elapsed_seconds": 2815,
+      "ended_utc": "2026-12-02T21:14:41Z",
+      "file": "docs/observations/waiver-rehearsal/d178-full-run.json",
+      "head_commit": "2a376e065786759519fe8eb6299ec72699e31af2",
+      "python": "3.11.18",
+      "sha256": "85c769cfa73b4d9214aa0446a61dd0df081e3ef526f6b5a00a4f0e48c423ab26",
+      "started_utc": "2026-12-02T20:27:46Z",
+      "wrapper_exit": 1
+    },
+    "memory": "no committed memory measurement exists; none is invented here",
+    "not_included": "an optional complete baseline validation of the pre-removal commit would be a second full validation and is outside this package's minimum execution path",
+    "processes": {
+      "concurrent_rehearsals_or_validations": 0,
+      "control": "the shell flock in the setup block; the package adds no parallelism of its own and does not constrain child processes beyond the repository's own commands",
+      "operator_shells": 1
+    },
+    "wall_clock": {
+      "applies_to": "the full rehearsal step only; the cheap gates, preflight, narrowed probe and cascade retakes are additional time for which no committed measurement is invented",
+      "basis": "twice the measured start-to-end seconds of the committed completed full-run evidence file; a reservation for shared-machine contention and added content, not a timeout and never a kill signal",
+      "hard_timeout": "none: do not stop the rehearsal from outside merely because this budget is exhausted; inspect the preserved logs and process state first",
+      "scheduling_reservation_seconds": 5630
+    }
+  },
+  "rollback_controls": [
+    "a zero wrapper exit plus a passing waiver-followup check is the only success branch; commit exactly the two followup files",
+    "a nonzero wrapper exit is evidence, not a green result: preserve the rewritten JSON under docs/observations/waiver-rehearsal/ before restoring the two tracked followup files to HEAD",
+    "an interruption before the record is rewritten has no record to preserve; keep the external logs, restore any partial tracked write, and return to content rather than guessing",
+    "git restore is permitted only for the two uncommitted followup artifacts in the failure branch; never use reset, rebase or a pushed-history rewrite as rollback",
+    "a failure observation committed under docs/observations/waiver-rehearsal/ is content and sends the close back to the content phase; it is never folded into the committed rehearsal record as a pass"
+  ],
+  "schema": "vernier.postdelete_execution_readiness/1"
+}
