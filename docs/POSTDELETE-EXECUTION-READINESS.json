@@ -78,7 +78,7 @@
     },
     {
       "path": "scripts/snapshot_claims.py",
-      "sha256": "2c523219e95b19ea2e6c2edd7e15ef4fdfb07a453fd429f315c72d604a1b28f8"
+      "sha256": "9e2ff60634a6651b0cef8c7f39f870c1937f3527b0d216741d90f35df7db2d92"
     },
     {
       "path": "scripts/history_waiver_owner.py",
