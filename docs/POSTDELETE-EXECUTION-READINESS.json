@@ -2,7 +2,7 @@
   "authority_inputs": [
     {
       "path": "Makefile",
-      "sha256": "d70858aa1f2438983062544db5a4c260164152ae4f455963ac481a421dd4d52b"
+      "sha256": "492fc81a22c0a274f54c059cea2e4467c595aee41db523fb2eeea89aa0d7e4ed"
     },
     {
       "path": "scripts/postdelete_execution_readiness.py",
@@ -10,11 +10,11 @@
     },
     {
       "path": "scripts/waiver_rule_decision.py",
-      "sha256": "2f5cae92016628b7b882024ea519d51dc64af16b86acfc72fe1bcfbc8cb354e4"
+      "sha256": "66fd90df2040390cac4430e2f0455f9235d96d596495369feb90dfadc4618ca7"
     },
     {
       "path": "scripts/close_chain.py",
-      "sha256": "b5849b3f41afab2c365c3cd89f32d5d00d719e1a7011d054ec2f0dfd9f6ca072"
+      "sha256": "f82c4834eeeeb8124adbf90d9433f2e97fb9cb041d2bab7388e89782eb306587"
     },
     {
       "path": "scripts/history_waiver_followup.py",
@@ -66,7 +66,7 @@
     },
     {
       "path": "scripts/history_waiver_owner.py",
-      "sha256": "7d48bd5e4af8e40f7cc8ff65725d52b9c2eb3e5649de724ff78b50e84c9ba550"
+      "sha256": "827b8937094b22fedd0807e50c6d29bdff564ffb7b5d7de3b605d9409bcf3869"
     },
     {
       "path": "scripts/evidence_archive.py",
