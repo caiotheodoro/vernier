@@ -134,16 +134,16 @@
  ],
  "evidence": [
   {
-   "bytes": 43467,
+   "bytes": 46276,
    "file": "docs/WAIVER-OWNER-D149-D211.json",
    "role": "the waiver-rule owner package",
-   "sha256": "ff9dc0838a36898593b058340c62d9d37412cbe5e6f651f626f2bd78e8acaead"
+   "sha256": "e04d099806c017217fe93d15030cca369014a9fde7785292768df83ee2bd4c63"
   },
   {
-   "bytes": 20530,
+   "bytes": 21380,
    "file": "docs/WAIVER-OWNER-D149-D211.md",
    "role": "the rendering of the waiver-rule owner package",
-   "sha256": "8c44033a2583a91684f7d97c77fd2d65ff5176d449168938a51e69049356f42e"
+   "sha256": "d12d5c737f3fe1f1d08094227992533526b0b01f6d33a4352159261eb825c215"
   },
   {
    "bytes": 9682,
@@ -152,10 +152,10 @@
    "sha256": "2424d6abca70fa27e5fb910d2d392a4a7539e00df69ca7889e3c767732bc4484"
   },
   {
-   "bytes": 24825,
+   "bytes": 24677,
    "file": "docs/observations/held-run-owner-packet/packet.json",
    "role": "the held-run owner packet",
-   "sha256": "f3dfe2b45bcaf46b6b89bd5c5c4897e92609f32a05d89e7e78d4821784b59d1a"
+   "sha256": "78a4e459eb62b5f4f155ad085857b05e95a13156e21a8f115788f31e29ed1b4e"
   },
   {
    "bytes": 1618,
@@ -164,16 +164,16 @@
    "sha256": "6e8d8fa6d1f5399f4c37bdb976067aa7b2441f63a09709b62ac0d2dc9690e0d1"
   },
   {
-   "bytes": 14721,
+   "bytes": 14575,
    "file": "docs/observations/held-run-owner-packet/history-rehearsal.json",
    "role": "the in-history rehearsal of the held-run dispositions",
-   "sha256": "2f7c8514f36abc434630fa5ade15b1605fc4f9e26077aaeb0775d080071acb5a"
+   "sha256": "7b052b0c5e9c58499c1ec9e7eaa7f832e29d765621b75af41ea5900e1284d622"
   },
   {
-   "bytes": 14777,
+   "bytes": 14637,
    "file": "docs/CI-HELD-RUN-OWNER-PACKET.md",
    "role": "the rendering of the held-run owner packet",
-   "sha256": "0fcad90a446acd0b71c97c58ae0e3338e01274477bf9d6456ed5bfd42bd85095"
+   "sha256": "a8b740665b79c02e101fe7abf6f35bd0c9c09a07d43fb745229d453fb2647720"
   },
   {
    "bytes": 17377,
@@ -203,13 +203,13 @@
    "bytes": 18955,
    "file": "docs/HF-PUBLISH-PLAN.json",
    "role": "the committed Hub publish plan",
-   "sha256": "c224c13ed75b953c5acddd316c63a74431962b13840ab650981c96487854773d"
+   "sha256": "132340a38b47458c1d41df9a4b62663ccd9c5460e70a0c63a09baf9436871bed"
   },
   {
    "bytes": 11060,
    "file": "docs/HF-PUBLISH-PLAN.md",
    "role": "the rendering of the Hub publish plan",
-   "sha256": "842f1895582803c1548d81d236c2513dab178576042cc2c1c0b05ec787e0947b"
+   "sha256": "02e669d0411c6acf68b9992fdf76b0ed39e303b1901e3f09d9bf7ebd7664291f"
   },
   {
    "bytes": 66850,
@@ -254,16 +254,16 @@
    "sha256": "4578631747c42f826314198d76c27c4e8e80df499006011dc48ea901a68b7ac1"
   },
   {
-   "bytes": 18331,
+   "bytes": 18366,
    "file": "docs/AVAILABILITY.json",
    "role": "the dated availability snapshot",
-   "sha256": "12d3ac03359140bd3602ff5b060787fb2393332c981a6e69712635276bbd1c27"
+   "sha256": "5231213d6aff614f40504a41efee4022bdf2ad8b82d27ebafc7e5b42be1c44e7"
   },
   {
-   "bytes": 7888,
+   "bytes": 7923,
    "file": "docs/AVAILABILITY.md",
    "role": "the rendering of the availability snapshot",
-   "sha256": "ee02fe3a4e494f7c17b7e92f8e7ca68bf991436520b223215a5455909b28c595"
+   "sha256": "397f7fe5ce138a711eea79ce966aec57c20f648f5a3300098f54d2b00653b6c7"
   },
   {
    "bytes": 4667,
@@ -434,11 +434,11 @@
     }
    },
    "current_facts": {
-    "built_from_commit": "490041b0b7aa9f78979384e882a399b1b24145dc",
+    "built_from_commit": "18c950235d47f4e9570ceab08036a5fa87b8fb24",
     "commits_the_plan_would_send": [
      {
       "add_count": 15,
-      "commit_message": "republish from 490041b0b7aa (docs/HF-PUBLISH-PLAN.md)",
+      "commit_message": "republish from 18c950235d47 (docs/HF-PUBLISH-PLAN.md)",
       "delete_count": 0,
       "parent_commit": "31f3fc5d3566a224bbb0f37a98ec9a10af7ba400",
       "repo_id": "caiotheodoro/vernier",
@@ -447,7 +447,7 @@
      },
      {
       "add_count": 5,
-      "commit_message": "republish from 490041b0b7aa (docs/HF-PUBLISH-PLAN.md)",
+      "commit_message": "republish from 18c950235d47 (docs/HF-PUBLISH-PLAN.md)",
       "delete_count": 3,
       "parent_commit": "22b871346b0e670c2a93c97bdf7e491246e708a0",
       "repo_id": "caiotheodoro/vernier",
@@ -456,8 +456,8 @@
      }
     ],
     "credential_present_when_planned": "no",
-    "observed_at": "2026-12-05T17:40:08Z",
-    "package_digest": "sha256:516039ccd73371d71c887a9ee426a2632b0339637e4a763359fba115414b3955",
+    "observed_at": "2026-12-06T17:09:01Z",
+    "package_digest": "sha256:888081b18a5dbcb4c4b4d6a8bcec4ded3d0ac822e5dc1011342f6751fcea4ccb",
     "plans_recording_an_upload": 0,
     "repo_card_digest": "sha256:d36c0ac5d583d26499b9632da89097898356569e30217c9b1e341b026783fe6b",
     "uploaded": "no"
@@ -719,14 +719,14 @@
     "citation_doi": "10.5281/zenodo.24481860",
     "citation_version": "paper-v2.1",
     "citation_version_is_deposited": "no",
-    "compared_against_commit": "490041b0b7aa9f78979384e882a399b1b24145dc",
+    "compared_against_commit": "18c950235d47f4e9570ceab08036a5fa87b8fb24",
     "concept_doi_resolves_to_version": "paper-v2.0",
     "hub_dataset_card_is_repo_card": "no",
     "hub_space_serves_retracted_manipulation_ece": "yes",
     "hub_space_stats_is_repo_stats": "no",
     "latest_deposited_version": "paper-v2.0",
     "main_contains_version_tag": "no",
-    "observed_at": "2026-12-05T17:40:22Z",
+    "observed_at": "2026-12-06T17:09:15Z",
     "prereg_v2_tag_on_github": "no",
     "version_tag_has_uploaded_assets": "no",
     "version_tag_on_github": "yes"
@@ -834,7 +834,7 @@
     "committed_rehearsal_reading_under_d149": "does not hold",
     "committed_rehearsal_reading_under_d211": "holds",
     "decided": "no",
-    "full_rehearsals_on_file": 15,
+    "full_rehearsals_on_file": 16,
     "question": "which rule reads the waiver rehearsal: D149's typed equality of four, or D211's conditional baseline, the rule the checkout carries since the fourteenth integration changed it without the owner",
     "rule_authority": "the owner's since D157; changed on the integration's authority in D211, openly reversible, not adjudicated",
     "rule_in_checkout": "equality-with-baseline",
