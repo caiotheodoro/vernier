@@ -1,0 +1,32 @@
+{
+  "base": "7f300c3aa5ced6d8d917c6a1b2703bdc34909585",
+  "corrections": [
+    {
+      "branch": "hillclimb/w20/vernier-strict-typecheck-checklist-annotations",
+      "corrected_heading_date": "2026-12-06",
+      "entry": "D272",
+      "evidence_utc_date": "2026-12-06",
+      "incorrect_heading_date": "2026-12-08",
+      "merge_commit": "c914489c819be5cde730f50f9b3cbb247d8cfc4d",
+      "merge_committed_at": "2026-12-06T17:49:21Z",
+      "worker_head": "124365ce38ec0c09c2f6f9710295c725fdeb0c11",
+      "worker_head_committed_at": "2026-12-06T17:08:00Z"
+    },
+    {
+      "branch": "hillclimb/w20/vernier-integration-report-wording-decision-mapping-repair",
+      "corrected_heading_date": "2026-12-06",
+      "entry": "D278",
+      "evidence_utc_date": "2026-12-06",
+      "incorrect_heading_date": "2026-12-07",
+      "merge_commit": "1826e3687719496ec349b697ad5def55f3ada527",
+      "merge_committed_at": "2026-12-06T17:51:46Z",
+      "worker_head": "d162c1b2dcfba6b007a3752c2c84c87c7bf20bcd",
+      "worker_head_committed_at": "2026-12-06T17:23:49Z"
+    }
+  ],
+  "meaning": "The pre-correction heading date is preserved as evidence. The corrected heading is the shared UTC calendar date of the worker-head and integration-merge committer timestamps; no entry content or scientific result is rewritten.",
+  "pre_correction_decisions_sha256": "50bf9aa6b9763b949906238687864ef6c63dba7c079ebf115d07728ae6253b28",
+  "pre_correction_head": "8104946be5b91b0400ca157ff956a7d3e8ae935b",
+  "schema": "vernier.decision_date_provenance_correction.v1",
+  "wave": 20
+}

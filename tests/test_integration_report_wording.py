@@ -323,6 +323,22 @@ def test_soft_wrapping_cannot_hide_a_creation_time_status_claim() -> None:
     assert any("creation time is not the observation time" in problem for problem in problems)
 
 
+def test_a_completed_transition_from_an_initial_unfinished_reading_is_precise_history() -> None:
+    # This is the wave-20 report construction the verifier N3 named: the parenthetical is
+    # historical because the same sentence gives the exact completed failure and timestamp.
+    text = (
+        "All ten worker-head runs are now known completed/failure (the one initially in progress, "
+        "47678871858, completed failure at 2026-12-06T18:07:26Z); these are ledgering evidence, "
+        "not integration success evidence."
+    )
+    assert wording.wording_problems(text, _ledger([])) == []
+
+
+def test_an_initial_unfinished_reading_without_the_completion_half_is_still_refused() -> None:
+    text = "The worker run initially in progress was 47678871858."
+    assert any("no observation time" in problem for problem in wording.wording_problems(text, _ledger([])))
+
+
 def test_metalinguistic_discussion_of_a_ledgered_unfinished_example_is_not_a_fresh_status_claim() -> None:
     text = (
         "The self-test's old positive example named run 47645210443 as `in_progress`, which became a ledger "
