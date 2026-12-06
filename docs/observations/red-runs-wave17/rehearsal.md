@@ -139,21 +139,22 @@ The invariant hosted-evidence close tail after forward repair is:
 ```text
 ci-runs-record
 ci-red-ledger
-close-integration-checklist
-close-verifier-adversarial-audit
+close-verifier-adversarial-audit-after-ledger
 close-runs-settled
 close-integration-checklist
 privacy-absence
 paper-stamp
+push-2-freshness-gate
 push-2
 wait-completed-success(push-2)
 ci-record-close
 ci-record-close-stamp
+push-3-freshness-gate
 push-3
 closed
 ```
 
-In particular `ci-runs-record` precedes `ci-red-ledger`; `ci-red-ledger` precedes `close-integration-checklist` and `close-verifier-adversarial-audit`; both precede `close-runs-settled` and `privacy-absence`; and the candidate close is behind the completed-plus-success gate. The same ordering holds inside the wide restart; this rehearsal deliberately does not classify the coming repair as narrow or wide.
+In particular `ci-runs-record` precedes `ci-red-ledger`; `ci-red-ledger` precedes `close-verifier-adversarial-audit-after-ledger`; the post-ledger audit precedes `close-runs-settled`; settlement precedes `close-integration-checklist`; and both ledger-moved procedural artifacts precede `privacy-absence`. The candidate close is behind the completed-plus-success gate. In the wide restart the distinct pre-push `close-verifier-adversarial-audit` currency phase precedes `push-1`, while the same hosted-evidence tail ordering holds after the ledger; this rehearsal deliberately does not classify the coming repair as narrow or wide.
 
 If the repair moves a validate-held record, the production wide restart order is:
 
@@ -165,6 +166,7 @@ removal-patch
 post-delete-rehearsal
 runbook-rehearsal
 waiver-owner-package
+close-verifier-adversarial-audit
 push-1
 snapshots
 hf-plan-continuity
@@ -172,16 +174,17 @@ owner-decision-dossier
 wait-finished-and-classified(push-1)
 ci-runs-record
 ci-red-ledger
-close-integration-checklist
-close-verifier-adversarial-audit
+close-verifier-adversarial-audit-after-ledger
 close-runs-settled
 close-integration-checklist
 privacy-absence
 paper-stamp
+push-2-freshness-gate
 push-2
 wait-completed-success(push-2)
 ci-record-close
 ci-record-close-stamp
+push-3-freshness-gate
 push-3
 closed
 ```
@@ -190,7 +193,7 @@ closed
 
 Sample wording that passes the semantic control (still not the close report):
 
-> Five completed red pushed runs are owed to the real close as permanent pushed history. The wave-15 rescue branch is red: run 47559219413 on `8b7c9bcdb7c75abea5e3aeb0a386efdf5fbfff47` (`hillclimb/w15/vernier-integration-local-rescue`) concluded `failure` on attempt 1, with `validate` failure while `space` and `history` succeeded. The wave-16 integrated branch was pushed three times before closure, and all three pushed-head runs are permanent red history: run 47569991540 on `724980b4f708adb4871bfb40861de0d93c1d53af` (`hillclimb/w16-integrated-vernier`) concluded `failure` on attempt 1; run 47571117296 on `a88a8b6eeee6230c1fb38cc8cce66f4e9afda2b9` (`hillclimb/w16-integrated-vernier`) concluded `failure` on attempt 1; and run 47571313754 on `e2aeade1dd323d93c058d0de84d11a562cf87cc1` (`hillclimb/w16-integrated-vernier`) concluded `failure` on attempt 1. For wave-16 final head `e2aeade1dd323d93c058d0de84d11a562cf87cc1`, the hosted validate job ended 19 failed, 3628 passed, 8 skipped; the verifier divides those failures into 4 expected pre-close snapshot/Hub staleness failures, 3 close-order staleness failures not yet retaken, and 12 real current-tree defects. The wave-17 pushed head is red too: run 47604959066 on `a3fe20ab6b7ad74ecb112788992641ba19a420bf` (`hillclimb/w17-integrated-vernier`) concluded `failure` on attempt 1. Its `space` and `validate` jobs fail in release hygiene: docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json is 1080777 bytes, over the tracked-file cap, and 3 archived zip objects are forbidden file types; `history` succeeds. The validate job never reaches the test suite, while the verifier's separate focused batch ended 207 passed and 2 failed. Whether the repair is a narrow fix or a wide restart, once the close reaches hosted-run evidence the invariant order is `ci-runs-record`, then `ci-red-ledger`, then `close-integration-checklist` and `close-verifier-adversarial-audit`, then `close-runs-settled`, then the privacy absence record; these rows must remain visible in the run record (`docs/CI-RUNS.*`) and the red-run ledger (`docs/CI-RED-HISTORY.*`), and the close report and final integration report must carry them. A later green candidate or closed-head run does not rewrite attempt 1 of any red run. No commit records its own run: the newest closed head's run remains owed until a descendant run-record retake settles it.
+> Five completed red pushed runs are owed to the real close as permanent pushed history. The wave-15 rescue branch is red: run 47559219413 on `8b7c9bcdb7c75abea5e3aeb0a386efdf5fbfff47` (`hillclimb/w15/vernier-integration-local-rescue`) concluded `failure` on attempt 1, with `validate` failure while `space` and `history` succeeded. The wave-16 integrated branch was pushed three times before closure, and all three pushed-head runs are permanent red history: run 47569991540 on `724980b4f708adb4871bfb40861de0d93c1d53af` (`hillclimb/w16-integrated-vernier`) concluded `failure` on attempt 1; run 47571117296 on `a88a8b6eeee6230c1fb38cc8cce66f4e9afda2b9` (`hillclimb/w16-integrated-vernier`) concluded `failure` on attempt 1; and run 47571313754 on `e2aeade1dd323d93c058d0de84d11a562cf87cc1` (`hillclimb/w16-integrated-vernier`) concluded `failure` on attempt 1. For wave-16 final head `e2aeade1dd323d93c058d0de84d11a562cf87cc1`, the hosted validate job ended 19 failed, 3628 passed, 8 skipped; the verifier divides those failures into 4 expected pre-close snapshot/Hub staleness failures, 3 close-order staleness failures not yet retaken, and 12 real current-tree defects. The wave-17 pushed head is red too: run 47604959066 on `a3fe20ab6b7ad74ecb112788992641ba19a420bf` (`hillclimb/w17-integrated-vernier`) concluded `failure` on attempt 1. Its `space` and `validate` jobs fail in release hygiene: docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json is 1080777 bytes, over the tracked-file cap, and 3 archived zip objects are forbidden file types; `history` succeeds. The validate job never reaches the test suite, while the verifier's separate focused batch ended 207 passed and 2 failed. Whether the repair is a narrow fix or a wide restart, the wide order proves `close-verifier-adversarial-audit` current before `push-1`; once the close reaches hosted-run evidence the invariant order is `ci-runs-record`, then `ci-red-ledger`, then `close-verifier-adversarial-audit-after-ledger`, then `close-runs-settled`, then `close-integration-checklist`, then the privacy absence record; these rows must remain visible in the run record (`docs/CI-RUNS.*`) and the red-run ledger (`docs/CI-RED-HISTORY.*`), and the close report and final integration report must carry them. A later green candidate or closed-head run does not rewrite attempt 1 of any red run. No commit records its own run: the newest closed head's run remains owed until a descendant run-record retake settles it.
 
 Refused examples and the first problems the control finds:
 
@@ -199,6 +202,7 @@ Refused examples and the first problems the control finds:
 - `attempt-erased`: erases a red attempt because of a later state
 - `rescue-omitted`: run 47559219413 is absent
 - `wave17-omitted`: run 47604959066 is absent
+- `postledger-audit-omitted`: the post-ledger adversarial-audit retake is absent
 - `suite-overstated`: the fact that wave-17 validate never reached the test suite is absent
 
 ## Checks
@@ -224,9 +228,9 @@ Refused examples and the first problems the control finds:
 ## Integration handoff
 
 1. Repair the real content defects first; this rehearsal fixes nothing and does not make release hygiene green.
-2. After the repair is classified by the real close controller, follow its order exactly. In either repair class the hosted-evidence tail is `ci-runs-record`, `ci-red-ledger`, `close-integration-checklist`, `close-verifier-adversarial-audit`, `close-runs-settled`, `privacy-absence`, `paper-stamp`, `push-2`, the completed-plus-success gate, `ci-record-close`, `ci-record-close-stamp`, `push-3`, and the closed checks; a validate-held repair uses the wide restart before that tail.
+2. After the repair is classified by the real close controller, follow its order exactly. In either repair class the hosted-evidence tail is `ci-runs-record`, `ci-red-ledger`, `close-verifier-adversarial-audit-after-ledger`, `close-runs-settled`, `close-integration-checklist`, `privacy-absence`, `paper-stamp`, `push-2-freshness-gate`, `push-2`, the completed-plus-success gate, `ci-record-close`, `ci-record-close-stamp`, `push-3-freshness-gate`, `push-3`, and the closed checks; a validate-held repair uses the wide restart before that tail, including the separate pre-push `close-verifier-adversarial-audit` currency phase.
 3. At the real run-record phase, retake `docs/CI-RUNS.*` with the branches and exact owed closed heads the close planner prints; include the wave-15 rescue branch, all three wave-16 pushed heads and wave-17 pushed head whenever the observation lists them.
-4. Write the real red ledger and retake the checklist/audit artifacts it moves before `close-runs-settled` and before the privacy absence record. Runs 47559219413, 47569991540, 47571117296, 47571313754 and 47604959066 must remain visible as first-attempt failures whenever the real record or whole-listing observation lists them.
+4. Write the real red ledger, retake the adversarial audit in `close-verifier-adversarial-audit-after-ledger` before `close-runs-settled`, and regenerate the checklist after settlement and before the privacy absence record. Runs 47559219413, 47569991540, 47571117296, 47571313754 and 47604959066 must remain visible as first-attempt failures whenever the real record or whole-listing observation lists them.
 5. Run close-runs-preclose before the absence record; do not close a red candidate, and do not treat `completed` without conclusion `success` as green.
 6. Use the sample wording only as a semantic checklist for the close report and final integration report, not as a substitute for the real records.
 7. Never erase red history: a later green attempt, candidate or closed head is additional evidence beside the red first attempts, never a rewrite of them.
