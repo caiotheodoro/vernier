@@ -23,7 +23,7 @@ The w15-shaped input is a completed red run of `push-1` whose classes contain ex
 - resume after the content repair at: `space-stats`
 - restart kind: `wide`
 - a new snapshot push is required: `true`
-- retake phases after content: `space-stats`, `waiver-owner-package`, `snapshots`, `hf-plan-continuity`, `privacy-absence`, `paper-stamp`, `ci-record-close`, `ci-record-close-stamp`
+- retake phases after content: `space-stats`, `waiver-owner-package`, `snapshots`, `hf-plan-continuity`, `owner-decision-dossier`, `privacy-absence`, `paper-stamp`, `ci-record-close`, `ci-record-close-stamp`
 
 If the same repair also writes the decision log — as an openly recorded process repair ordinarily does — the computed first retake moves earlier, to `paper-read-accounts`. That difference is the point of the design: the restart phase is computed from the actual repair diff, never memorized from the last failure.
 

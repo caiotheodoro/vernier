@@ -280,7 +280,7 @@
  ],
  "generated_by": "python3 scripts/owner_decision_dossier.py --write",
  "limits": [
-  "a hash binds this dossier to the bytes of each fixed evidence file; it does not refresh a dated network observation",
+  "a hash binds this dossier to the byte-pinned evidence it read; it does not refresh a dated network observation",
   "the privacy absence record is a positional input read through its printed semantic projection, not byte-pinned, so a close-order retake with unchanged meaning does not create a fixed point",
   "the dossier does not decide precedence where the evidence sets do not state one",
   "no private content, paper page, credential, Hub API or remote branch operation is read or performed here",

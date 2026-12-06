@@ -25,7 +25,6 @@ import ci_red_history as red  # noqa: E402
 import close_chain as cc  # noqa: E402
 import history_waiver_cleanup as hwc  # noqa: E402
 import hf_plan_continuity as hpc  # noqa: E402
-import owner_decision_dossier as odd  # noqa: E402
 import privacy_receipt as pr  # noqa: E402
 import secret_scan  # noqa: E402
 import snapshot_freshness as sf  # noqa: E402
@@ -71,7 +70,9 @@ def test_every_single_displacement_of_a_writing_phase_is_refused_or_is_a_known_f
     # in the order for the pushed candidate's footer, not for the closed head. Apart from it, the
     # free moves are offline records with no reader among the phases they pass. The rehearsals and
     # the waiver owner package are not free across push-1: the pushed head is expected to validate
-    # with them current, and only the dated snapshots are allowed to be stale on it.
+    # with them current, and only the dated snapshots are allowed to be stale on it. The plan
+    # continuity record is no longer free across the run-record phases, because the owner dossier
+    # hash-pins it and must be retaken after it.
     assert {move for move in free if move[0] != "paper-stamp"} == {
         ("space-stats", "removal-patch"),
         # the page accounts and the Space's counts read nothing of each other, and the removal patch may
@@ -85,9 +86,8 @@ def test_every_single_displacement_of_a_writing_phase_is_refused_or_is_a_known_f
         # record pass it, and lets the absence record come before it. The second is not free:
         # `close_runs.walk` refuses it (tests/test_close_runs.py), since it has the runs this walk lacks.
         ("privacy-absence", "ci-red-ledger"),
-        # The dossier reads neither the run record nor the red ledger, so the walk lets its second
-        # retake slide across those offline steps. It may not cross the absence record: that record
-        # reads the whole tree, and the fixed-point control below pins the boundary.
+        # The owner dossier may move across the run-record, ledger and offline settled gate,
+        # whose writes it does not read, but not across the privacy absence record that requires it.
         ("owner-decision-dossier", "ci-runs-record"),
         ("owner-decision-dossier", "ci-red-ledger"),
         ("owner-decision-dossier", "close-runs-settled"),
@@ -112,10 +112,7 @@ def test_impact_follows_a_retake_to_what_it_writes() -> None:
     entry = cc.impact(["docs/DECISIONS.md"])
     # the page accounts read the decision log (a read in the ledger names its entry), and their phase
     # rewrites the handoff's statement about the candidate record, so the removal patch follows
-    assert entry["redo"][:10] == [
-        "paper-read-accounts", "space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package",
-        "owner-dossier-prepush", "snapshots", "hf-plan-continuity", "owner-decision-dossier",
-    ]
+    assert entry["redo"][:7] == ["paper-read-accounts", "space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package", "snapshots"]
     assert {"hf-plan", "availability"} <= set(entry["stale"]) and "hf-plan" not in entry["stale_directly"]
     assert entry["pushes_after"] == ["push-1", "push-2", "push-3"]
     ledger = cc.impact([cc.LEDGER[0]])
@@ -146,25 +143,32 @@ def test_the_owner_package_is_a_close_record_and_reads_the_rehearsal_not_the_run
     assert impact["redo"][:2] == ["runbook-rehearsal", "waiver-owner-package"]
 
 
-def test_the_owner_dossier_is_cascaded_before_push_and_after_the_snapshots() -> None:
-    """Verifier B4: the dossier hashes the post-delete rehearsal and the snapshot evidence.
-    It is retaken once so push-1 validates no extra stale artifact, and again after the snapshots
-    change those bytes. Its only circular input, the privacy absence record, is positional."""
+def test_the_owner_decision_dossier_is_a_post_snapshot_close_record_without_a_privacy_hash_circle() -> None:
+    """B4 of the sixteenth verifier: the dossier must be retaken after the snapshots, but it
+    cannot byte-pin the absence record that the close itself later rewrites."""
+    import owner_decision_dossier as odd
+
     record = cc.BY_RECORD["owner-decision-dossier"]
-    phases = [p for p in cc.ORDER if p.retakes == ("owner-decision-dossier",)]
-    assert [p.key for p in phases] == ["owner-dossier-prepush", "owner-decision-dossier"]
-    order = [p.key for p in cc.ORDER]
-    assert order.index("owner-dossier-prepush") < order.index("push-1")
-    assert order.index("snapshots") < order.index("owner-decision-dossier") < order.index("privacy-absence")
-    assert record.files == (odd.RECORD, odd.RENDERED)
-    assert "docs/HISTORY-WAIVER-FOLLOWUP.json" in record.reads
-    assert "docs/HISTORY-WAIVER-CLEANUP.json" in record.reads
-    assert "docs/AVAILABILITY.json" in record.reads
-    assert odd.PRIVACY_ABSENCE not in record.reads
-    assert odd.PRIVACY_ABSENCE not in odd.EVIDENCE_PATHS
-    impact = cc.impact(["docs/HISTORY-WAIVER-FOLLOWUP.json"])
-    assert "owner-decision-dossier" in impact["stale_directly"]
-    assert impact["redo"][:4] == ["runbook-rehearsal", "waiver-owner-package", "owner-dossier-prepush", "owner-decision-dossier"]
+    phase = next(p for p in cc.ORDER if p.key == "owner-decision-dossier")
+    keys = [p.key for p in cc.ORDER]
+    assert cc.OWNER_DOSSIER == (odd.RECORD, odd.RENDERED) == record.files == phase.writes
+    assert phase.command == "make owner-decision-dossier" and phase.retakes == ("owner-decision-dossier",)
+    assert keys.index("hf-plan-continuity") < keys.index("owner-decision-dossier") < keys.index("ci-runs-record") < keys.index("privacy-absence")
+    assert "owner-decision-dossier" in cc.VALIDATE_HELD and "owner-decision-dossier" not in cc.PRE_PUSH_VALIDATE_HELD
+    for rel in (odd.HF_PLAN, odd.HF_CONTINUITY, odd.AVAILABILITY, "scripts/owner_decision_dossier.py"):
+        assert cc.hits(record, rel), rel
+    assert not cc.hits(record, odd.PRIVACY_ABSENCE)
+    assert odd.PRIVACY_ABSENCE not in {row["file"] for row in odd.evidence_files(_ROOT)}
+    semantic = _record_semantic_inputs()
+    assert semantic and semantic[0]["file"] == odd.PRIVACY_ABSENCE
+
+
+def _record_semantic_inputs() -> list[dict[str, object]]:
+    import json
+    import owner_decision_dossier as odd
+
+    loaded = json.loads((_ROOT / odd.RECORD).read_text())
+    return list(loaded["semantic_inputs_not_byte_pinned"])
 
 
 def test_close_chain_status_asks_the_owner_packages_own_gate(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -178,8 +182,7 @@ def test_close_chain_status_asks_the_owner_packages_own_gate(monkeypatch: pytest
     monkeypatch.setattr(cc, "_ask", ask)
     found = cc.standings(_ROOT)
     assert ("scripts/waiver_owner_decision_package.py", "--check") in calls
-    assert ("scripts/owner_decision_dossier.py", "--check") in calls
-    assert found["waiver-owner-package"] == [] and found["owner-decision-dossier"] == []
+    assert found["waiver-owner-package"] == []
 
 
 def test_the_close_writes_are_the_residue_both_closed_head_gates_tolerate() -> None:
