@@ -1073,9 +1073,10 @@ def test_rule_24_on_a_made_up_table(monkeypatch: pytest.MonkeyPatch, tmp_path: P
     assert _UNLISTED in found and "(it is listed for docs/A.json, " in found
 
 
-# One-word keys say least about what was observed. Those listed before D188, by record; a new one is a
-# decision somebody makes here, in the open, and none is the paper-read record's.
-_ONE_WORD_KEYS_LISTED_BEFORE_D188 = {
+# One-word keys say least about what was observed. Those listed here, by record, are the ones a
+# decision has entered in the open; a new one is a decision somebody makes here, and none is the
+# paper-read record's.
+_ONE_WORD_KEYS_LISTED_IN_THE_OPEN = {
     "docs/AVAILABILITY.json": {"gated", "identical", "private"},
     "docs/DINOV2-OWNER-DECISION.json": {"avx", "avx2", "avx512bw", "avx512f", "avx512vl", "fma", "refuses"},
     "docs/HF-DATASET-LOAD.json": {"loaded"},
@@ -1085,12 +1086,23 @@ _ONE_WORD_KEYS_LISTED_BEFORE_D188 = {
     "docs/HISTORY-WAIVER-OWNER-CHECK.json": {"clean", "ok", "pushed", "waived"},
     "docs/PAPER-RC.json": {"deposited", "stamped", "tagged", "uploaded"},
     "docs/PRIVACY-ABSENCE.json": {"present"},
+    "docs/RED-RUN-47548913490-EVIDENCE-REHEARSAL.json": {
+        "a contradictory same attempt is detected",
+        "each refused wording example is refused",
+        "ledger adds the run exactly once",
+        "ledger and record agree after the rehearsal update",
+        "run-record refuses the red head for close",
+        "the order model leaves only push-3 owed",
+        "the red first attempt is immutable in the hypothetical rerun control",
+        "the sample final-report wording passes its own control",
+        "the scratch chronology keeps the red run visible beside synthetic green runs",
+    },
     "docs/R2-REHEARSAL.json": {"held"},
 }
 
 
 def test_no_dated_record_gains_a_one_word_boolean_key() -> None:
     one_word = {rel: {key for key in keys if "_" not in key} for rel, keys in gate.DATED_BOOLEANS.items()}
-    assert {rel: keys for rel, keys in one_word.items() if keys} == _ONE_WORD_KEYS_LISTED_BEFORE_D188
-    assert _READ not in _ONE_WORD_KEYS_LISTED_BEFORE_D188
+    assert {rel: keys for rel, keys in one_word.items() if keys} == _ONE_WORD_KEYS_LISTED_IN_THE_OPEN
+    assert _READ not in _ONE_WORD_KEYS_LISTED_IN_THE_OPEN
     assert all(len(key.split("_")) >= 2 for key in gate.DATED_BOOLEANS[_READ])
