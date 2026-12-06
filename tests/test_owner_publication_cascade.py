@@ -1,4 +1,4 @@
-"""The dependency-aware owner/postdelete/publication cascade (`scripts/owner_publication_cascade.py`, D283)."""
+"""The dependency-aware owner/postdelete/publication cascade (`scripts/owner_publication_cascade.py`, D287)."""
 
 from __future__ import annotations
 

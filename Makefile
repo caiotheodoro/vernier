@@ -580,7 +580,7 @@ check-owner-decision-dossier:  ## Offline, writes nothing: the dossier is what t
 	python3 scripts/owner_decision_dossier.py --check
 
 # The integration-checkout cascade of the owner/postdelete/publication generated artifacts
-# (D283): one dependency-aware retake order for everything the final snapshot retake of a close
+# (D287): one dependency-aware retake order for everything the final snapshot retake of a close
 # order makes stale, and a commit-scoped account of why any of them is stale. Distinct from
 # scripts/post_delete_cascade.py, which is the cascade inside the scratch waiver-removal
 # rehearsal and is not widened. None of these is part of validate; none decides an owner question.
