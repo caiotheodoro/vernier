@@ -47,6 +47,12 @@
       "sha256": "0680b3a0bc43a1dbe62aa8cd40019b6002fabab41b012d1b845659eecdf72b68",
       "git_blob": "d72f37e64eb1386a81b0bd15e803559a3f5d8c5a",
       "origin": "written by this script from git history or from scratch worktrees"
+    },
+    {
+      "path": "docs/observations/waiver-rehearsal/w19-failed-HISTORY-WAIVER-FOLLOWUP.json",
+      "sha256": "4ff4f812890bf6d2c7184114240ea78b7f9341be3a3acd0efe03530995bad04d",
+      "git_blob": "601c963f5e4a2110c60d49d3accc7fee0cb926af",
+      "origin": "the wave-19 integrator checkout's exact uncommitted record after a rehearsal that did not hold"
     }
   ],
   "numbering_note": "In docs/observations/waiver-rehearsal/d171-terminated-run.json and docs/observations/waiver-rehearsal/d178-full-run.json, and in their file names, D171, D172, D178 and D179 are the entries of the unmerged branches that wrote them (readable in docs/DECISIONS.md at de0397c62f59). On this line those numbers are other entries. The files are kept byte for byte.",
@@ -561,19 +567,78 @@
         "reading": "does not hold"
       },
       "the_two_rules": "agree"
+    },
+    {
+      "id": "not-held-run-9ab0a65",
+      "kind": "observed",
+      "what": "the wave-19 integration's completed full rehearsal under D211's equality-with-baseline rule; it did not hold, so its record was left uncommitted and is preserved byte for byte here",
+      "source": "docs/observations/waiver-rehearsal/w19-failed-HISTORY-WAIVER-FOLLOWUP.json",
+      "rehearsed_commit": "9ab0a654f9ec62493af2a41f70f9ff9ef8c6ccf0",
+      "decided_then_by": "D211's equality-with-baseline rule",
+      "said_then": "does not hold",
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test",
+        "typecheck"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_ci_held_owner_packet.py",
+        "tests/test_hf_publish.py",
+        "tests/test_integration_report_wording.py",
+        "tests/test_postdelete_execution_readiness.py",
+        "tests/test_snapshot_freshness.py",
+        "tests/test_validation_log_hosted_artifact.py",
+        "tests/test_w17_red_run_ledgering_rehearsal.py"
+      ],
+      "tracked_files_written": [],
+      "pytest": [
+        "17 failed, 3854 passed, 25 skipped"
+      ],
+      "counterfactual_observed": "no",
+      "not_named_and_failed": [
+        "tests/test_ci_held_owner_packet.py",
+        "tests/test_integration_report_wording.py",
+        "tests/test_postdelete_execution_readiness.py",
+        "tests/test_validation_log_hosted_artifact.py",
+        "tests/test_w17_red_run_ledgering_rehearsal.py",
+        "typecheck"
+      ],
+      "named_and_passed": [
+        "tests/test_hf_dry_run.py"
+      ],
+      "equality": {
+        "statements": {
+          "targets_failed_equal_the_snapshot_gates_and_test": "no",
+          "test_files_failed_equal_the_named": "no",
+          "no_tracked_file_written": "yes"
+        },
+        "reading": "does not hold"
+      },
+      "floor-and-counterfactual": {
+        "statements": {
+          "every_snapshot_gate_failed": "yes",
+          "every_named_snapshot_test_file_failed": "no",
+          "every_failure_passes_once_the_snapshots_describe_the_tree": "not observed",
+          "no_tracked_file_written": "yes"
+        },
+        "reading": "does not hold"
+      },
+      "the_two_rules": "agree"
     }
   ],
   "summary": {
-    "runs_on_file": 11,
+    "runs_on_file": 12,
     "committed_records_of_the_equality_rule": 8,
     "of_those_said_to_hold_when_committed": 8,
     "of_those_failing_exactly_the_names_of_today": 6,
     "full_runs_with_a_counterfactual_observed_to_its_end": 1,
     "full_runs_that_hold_under_floor_and_counterfactual": 0,
-    "runs_on_which_both_rules_are_decidable": 2,
+    "runs_on_which_both_rules_are_decidable": 3,
     "runs_on_which_the_two_rules_differ": [],
     "full_run_seconds_start_to_end": 2815,
-    "survivorship": "a rehearsal's record is committed as the record only when it holds, so the committed records are not a sample of rehearsals: the ones that did not hold are in docs/DECISIONS.md as prose (D149, D170) and in the two run files here"
+    "survivorship": "a rehearsal's record is committed as the record only when it holds, so the committed records are not a sample of rehearsals: the ones that did not hold are in docs/DECISIONS.md as prose (D149, D170), in the two run files here, and in the preserved wave-19 record docs/observations/waiver-rehearsal/w19-failed-HISTORY-WAIVER-FOLLOWUP.json; the wave-19 record is read here as an observation and is classified in docs/POSTDELETE-NEGATIVE-EVIDENCE.md"
   },
   "causal_chain": [
     {
