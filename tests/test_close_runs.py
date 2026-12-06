@@ -544,7 +544,7 @@ def test_the_order_holds_the_runs_between_the_ledger_and_the_absence_record_and_
 ):
     keys = [p.key for p in cc.ORDER]
     at = keys.index(cc.RUNS_SETTLED.key)
-    assert keys.index("ci-red-ledger") < keys.index("close-integration-checklist") < keys.index("close-verifier-adversarial-audit") < at
+    assert keys.index("ci-red-ledger") < keys.index("close-integration-checklist") < keys.index("close-verifier-adversarial-audit-after-ledger") < at
     assert keys[at + 1] == "privacy-absence"
     assert cc.RUNS_SETTLED.writes == () and cc.RUNS_SETTLED.retakes == ()
     assert cc.RUNS_SETTLED.requires == ("ci-red-ledger",)
@@ -564,14 +564,14 @@ def test_the_absence_record_before_the_runs_are_held_is_free_to_the_chain_and_re
 ):
     """`close_chain.violations` has no runs, so it lets the absence record pass the phase that
     holds them. This walk does not."""
-    moved = cc._moved(cc.ORDER, "privacy-absence", "close-verifier-adversarial-audit")
+    moved = cc._moved(cc.ORDER, "privacy-absence", "close-verifier-adversarial-audit-after-ledger")
     assert cc.violations(moved) == []
     order = tuple(
         q
         for e in cr.executed(0)
         if e.key != "privacy-absence"
         for q in (
-            (e, cc.ABSENCE_PHASE) if e.key == "close-verifier-adversarial-audit" else (e,)
+            (e, cc.ABSENCE_PHASE) if e.key == "close-verifier-adversarial-audit-after-ledger" else (e,)
         )
     )
     assert cr.phases(order) == moved

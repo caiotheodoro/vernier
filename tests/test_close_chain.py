@@ -92,11 +92,11 @@ def test_every_single_displacement_of_a_writing_phase_is_refused_or_is_a_known_f
         # therefore lets them trade places with each other and with the no-write settled gate, but
         # not cross the ledger before them or the absence record after them. The executable
         # checklist pins the canonical stricter order inside that envelope.
-        ("close-verifier-adversarial-audit", "ci-red-ledger"),
-        ("close-integration-checklist", "close-verifier-adversarial-audit"),
+        ("close-verifier-adversarial-audit-after-ledger", "ci-red-ledger"),
+        ("close-integration-checklist", "close-verifier-adversarial-audit-after-ledger"),
         ("close-integration-checklist", "close-runs-settled"),
-        ("close-verifier-adversarial-audit", "close-runs-settled"),
-        ("privacy-absence", "close-verifier-adversarial-audit"),
+        ("close-verifier-adversarial-audit-after-ledger", "close-runs-settled"),
+        ("privacy-absence", "close-verifier-adversarial-audit-after-ledger"),
         # The owner dossier may move across the run-record, ledger, ledger-moved artifacts and
         # offline settled gate, whose writes it does not read, but not across the privacy absence
         # record that requires it.
@@ -105,10 +105,23 @@ def test_every_single_displacement_of_a_writing_phase_is_refused_or_is_a_known_f
         ("owner-decision-dossier", "close-integration-checklist"),
         ("owner-decision-dossier", "close-verifier-adversarial-audit"),
         ("owner-decision-dossier", "close-runs-settled"),
+        ("owner-decision-dossier", "close-verifier-adversarial-audit-after-ledger"),
+        # The adversarial audit reads none of the waiver rehearsal outputs. Its pre-push retake
+        # may therefore trade places with those offline records, but not cross push-1; its
+        # post-ledger retake may cross only the write-free settled gate in this path-only walk.
+        ("close-verifier-adversarial-audit", "paper-read-accounts"),
+        ("close-verifier-adversarial-audit", "space-stats"),
+        ("close-verifier-adversarial-audit", "removal-patch"),
+        ("close-verifier-adversarial-audit", "post-delete-rehearsal"),
+        ("close-verifier-adversarial-audit", "runbook-rehearsal"),
+        ("close-verifier-adversarial-audit-after-ledger", "close-runs-settled"),
+        ("privacy-absence", "close-verifier-adversarial-audit-after-ledger"),
         # The owner package reads the post-delete rehearsal, not the runbook's own record, so the
-        # package and the runbook may trade places before push-1. The stricter push-1 requirement
-        # means it is not free across that push or at any later point in the order.
+        # package, audit and runbook may trade places before push-1. The stricter push-1 requirement
+        # means none is free across that push or at any later point in the order.
+        ("runbook-rehearsal", "close-verifier-adversarial-audit"),
         ("runbook-rehearsal", "waiver-owner-package"),
+        ("waiver-owner-package", "close-verifier-adversarial-audit"),
         ("waiver-owner-package", "post-delete-rehearsal"),
     }, sorted(free)
 
@@ -126,11 +139,12 @@ def test_impact_follows_a_retake_to_what_it_writes() -> None:
     entry = cc.impact(["docs/DECISIONS.md"])
     # the page accounts read the decision log (a read in the ledger names its entry), and their phase
     # rewrites the handoff's statement about the candidate record, so the removal patch follows
-    assert entry["redo"][:7] == ["paper-read-accounts", "space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package", "snapshots"]
+    assert entry["redo"][:8] == ["paper-read-accounts", "space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package", "close-verifier-adversarial-audit", "snapshots"]
+    assert "close-verifier-adversarial-audit-after-ledger" in entry["redo"]
     assert {"hf-plan", "availability"} <= set(entry["stale"]) and "hf-plan" not in entry["stale_directly"]
     assert entry["pushes_after"] == ["push-1", "push-2", "push-3"]
     ledger = cc.impact([cc.LEDGER[0]])
-    assert ledger["redo"] == ["close-integration-checklist", "close-verifier-adversarial-audit", "privacy-absence", "paper-stamp", "ci-record-close", "ci-record-close-stamp"]
+    assert ledger["redo"] == ["close-integration-checklist", "close-verifier-adversarial-audit-after-ledger", "privacy-absence", "paper-stamp", "ci-record-close", "ci-record-close-stamp"]
     assert cc.impact([cc.HANDOFF_BLOCK])["stale_directly"].keys() == {"paper-stamp"}
     assert "removal-patch" in cc.impact([cc.HANDOFF])["stale_directly"]
     assert cc.impact([])["redo"] == []

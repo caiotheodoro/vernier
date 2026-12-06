@@ -11,6 +11,8 @@ from __future__ import annotations
 import json
 import shutil
 import sys
+
+import pytest
 from pathlib import Path
 from typing import Any, Callable
 
@@ -19,7 +21,9 @@ sys.path.insert(0, str(_REPO / "scripts"))
 
 import boundary_adoption_package as adoption_package  # noqa: E402
 import boundary_survivor_prototypes as proto  # noqa: E402
+import close_chain as cc  # noqa: E402
 import close_verifier_adversarial_audit as audit  # noqa: E402
+import close_verifier_audit_inputs as audit_inputs  # noqa: E402
 import fuzz_registered_boundaries as fuzz  # noqa: E402
 import owner_decision_dossier as dossier  # noqa: E402
 
@@ -45,6 +49,108 @@ def test_the_committed_packet_is_current_and_says_what_it_is_not() -> None:
     page = (_REPO / audit.OUT_MD).read_text()
     assert "decides no owner question, closes no wave" in page
     assert "not re-run repository-wide here" in page
+
+
+def test_the_close_chain_models_the_audit_as_a_dependency_complete_fixed_point_record() -> None:
+    """B2 of the wave-18 verifier: the ledger may not move without an owned audit retake."""
+    record = cc.BY_RECORD["close-verifier-adversarial-audit"]
+    assert record.files == audit_inputs.OUTPUTS == (audit.OUT_JSON, audit.OUT_MD)
+    assert record.reads == audit_inputs.READS
+    assert audit_inputs.dependency_surface_problems(record.reads, record.files) == []
+    assert not set(record.files) & set(record.reads)
+    assert record.gate == "make check-close-verifier-adversarial-audit"
+
+    keys = [phase.key for phase in cc.ORDER]
+    early = keys.index("close-verifier-adversarial-audit")
+    after_ledger = keys.index("close-verifier-adversarial-audit-after-ledger")
+    assert early < keys.index("push-1")
+    assert keys.index("ci-red-ledger") < after_ledger < keys.index("close-runs-settled") < keys.index("privacy-absence")
+    first = next(phase for phase in cc.ORDER if phase.key == "close-verifier-adversarial-audit")
+    second = next(phase for phase in cc.ORDER if phase.key == "close-verifier-adversarial-audit-after-ledger")
+    assert first.retakes == second.retakes == (record.key,)
+    assert first.writes == second.writes == record.files
+    assert second.requires == ("ci-red-ledger",)
+    assert record.key in cc.PRE_PUSH_VALIDATE_HELD and record.key in cc.VALIDATE_HELD
+
+
+def test_the_audit_dependency_cascade_is_ledger_aware_but_the_close_writes_do_not_circle() -> None:
+    record = cc.BY_RECORD["close-verifier-adversarial-audit"]
+    assert cc.hits(record, cc.RUN_RECORD[0])
+    assert cc.hits(record, cc.LEDGER[0])
+    assert cc.hits(record, cc.HANDOFF)
+    # The close's own retake is a green-gated projection of the same record, and the status
+    # block is a rendering of it. Tolerating those narrow writes is what makes the fixed point
+    # non-circular; an ordinary edit of either file still cascades through the audit.
+    assert not cc.hits(record, cc.RUN_RECORD_AT_CLOSE[0])
+    assert not cc.hits(record, cc.HANDOFF_BLOCK)
+
+    run_record = cc.impact([cc.RUN_RECORD[0]])
+    assert run_record["redo"].index("ci-red-ledger") < run_record["redo"].index("close-verifier-adversarial-audit-after-ledger")
+    assert run_record["redo"].index("close-verifier-adversarial-audit-after-ledger") < run_record["redo"].index("privacy-absence")
+    ledger = cc.impact([cc.LEDGER[0]])
+    assert "close-verifier-adversarial-audit" in ledger["stale_directly"]
+    assert "close-verifier-adversarial-audit-after-ledger" in ledger["redo"]
+
+
+def test_the_tolerated_close_writes_are_semantic_projections_not_hidden_bytes(tmp_path: Path) -> None:
+    """The non-circular tolerance is justified by the audit's projection, not by ignoring files."""
+    red = {"red_evidence_owed": True}
+    begin = "**The record predates an integration:**\n"
+    first = begin + "**That branch is not a chain of green commits:** 2 of the 4 runs did not conclude `success`.\n"
+    second = begin + "**That branch is not a chain of green commits:** 2 of the 5 runs did not conclude `success`.\n"
+    (tmp_path / audit.HANDOFF).parent.mkdir(parents=True, exist_ok=True)
+    (tmp_path / audit.HANDOFF).write_text(first)
+    before = audit.handoff_honesty(tmp_path, red)
+    (tmp_path / audit.HANDOFF).write_text(second)
+    after = audit.handoff_honesty(tmp_path, red)
+    assert before == after
+    (tmp_path / audit.HANDOFF).write_text(second.replace("**The record predates an integration:**\n", ""))
+    assert audit.handoff_honesty(tmp_path, red) != before
+
+    found = audit.load_input(_REPO)
+    run = found["hosted_runs"][0]
+    run_id = int(run["id"])
+    snapshot = {
+        "branches": {
+            "hillclimb/w16-integrated-vernier": {
+                "runs": [
+                    {"id": run_id, "status": "completed", "conclusion": "failure", "head_sha": run["head"]},
+                    {"id": run_id + 1, "status": "completed", "conclusion": "success", "head_sha": "f" * 40},
+                ],
+            },
+        },
+    }
+    ledger = {"red_runs": [{"run_id": run_id, "conclusion": "failure", "head_sha": run["head"]}]}
+    _write_json(tmp_path, audit.CI_RUNS, snapshot)
+    _write_json(tmp_path, audit.CI_RED, ledger)
+    rows = audit.red_run_evidence(tmp_path, {"hosted_runs": [run]})["runs"]
+    assert len(rows) == 1 and rows[0]["run_id"] == run_id
+
+
+def test_the_dependency_surface_control_fires_on_each_representative_mutation() -> None:
+    assert audit_inputs.dependency_surface_problems() == []
+    for removed in audit_inputs.REQUIRED:
+        mutated = tuple(path for path in audit_inputs.READS if path != removed)
+        problems = audit_inputs.dependency_surface_problems(mutated)
+        assert problems and removed in problems[0], removed
+    self_referential = audit_inputs.dependency_surface_problems((*audit_inputs.READS, audit_inputs.OUT_JSON))
+    assert any("output(s) are also inputs" in problem for problem in self_referential)
+
+
+def test_the_fixed_point_writer_refuses_an_oscillating_regeneration(tmp_path: Path) -> None:
+    calls = 0
+
+    def oscillate(root: Path) -> None:
+        nonlocal calls
+        calls += 1
+        marker = str(calls % 2)
+        (root / audit.OUT_JSON).parent.mkdir(parents=True, exist_ok=True)
+        (root / audit.OUT_JSON).write_text(marker)
+        (root / audit.OUT_MD).write_text(marker)
+
+    with pytest.raises(audit.AuditError, match="not a byte fixed point"):
+        audit.write_fixed_point(tmp_path, oscillate)
+    assert calls == 2
 
 
 def test_open_items_follow_the_tree_evidence_whichever_way_the_repairs_go() -> None:

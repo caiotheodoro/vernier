@@ -24,7 +24,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 _ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -32,11 +32,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import boundary_adoption_package as adoption  # noqa: E402
 import ci_held_owner_packet as held_packet  # noqa: E402
 import close_chain  # noqa: E402
+import close_verifier_audit_inputs as audit_inputs  # noqa: E402
 import owner_decision_dossier as dossier  # noqa: E402
 
-INPUT = "docs/observations/close-verifier-adversarial-audit/w16-verifier-input.json"
-OUT_JSON = "docs/observations/close-verifier-adversarial-audit/audit.json"
-OUT_MD = "docs/observations/close-verifier-adversarial-audit/audit.md"
+INPUT = audit_inputs.INPUT
+OUT_JSON = audit_inputs.OUT_JSON
+OUT_MD = audit_inputs.OUT_MD
 SCHEMA = "vernier.close-verifier-adversarial-audit/2"
 INPUT_SCHEMA = "vernier.close-verifier-adversarial-audit-input/1"
 FUZZ = "docs/REGISTERED-BOUNDARY-FUZZ.json"
@@ -511,6 +512,32 @@ def write(root: Path) -> None:
         path.write_text(text)
 
 
+def _output_bytes(root: Path) -> tuple[bytes, bytes]:
+    return ((root / OUT_JSON).read_bytes(), (root / OUT_MD).read_bytes())
+
+
+def write_fixed_point(root: Path, write_once: Callable[[Path], None] | None = None) -> None:
+    """Regenerate twice and require the second regeneration to move no byte.
+
+    The audit is cheap enough that the fixed point can be proved rather than assumed. This is
+    not decorative while the close order retakes it after the red ledger: if a future edit lets
+    the packet read its own output, one rewrite can legitimately change the input of the next.
+    Two identical consecutive writes are the narrow evidence that regeneration has reached a
+    byte fixed point in this tree. The injectable writer exists so tests can attack the control
+    with an oscillating writer instead of merely trusting the happy path.
+    """
+    writer = write if write_once is None else write_once
+    writer(root)
+    first = _output_bytes(root)
+    writer(root)
+    second = _output_bytes(root)
+    if first != second:
+        raise AuditError("two consecutive regenerations differ; the audit packet is not a byte fixed point")
+    findings = check(root)
+    if findings:
+        raise AuditError("the fixed-point write did not leave a current packet: " + "; ".join(findings))
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     parser.add_argument("--root", type=Path, default=_ROOT)
@@ -521,8 +548,8 @@ def main(argv: list[str] | None = None) -> int:
     root = args.root.resolve()
     try:
         if args.write:
-            write(root)
-            print(f"close-verifier-adversarial-audit: wrote {OUT_JSON} and {OUT_MD}")
+            write_fixed_point(root)
+            print(f"close-verifier-adversarial-audit: wrote {OUT_JSON} and {OUT_MD}; the second rewrite moved no byte")
             return 0
         findings = check(root)
     except AuditError as exc:

@@ -54,7 +54,7 @@ NARROW_TAIL = (
     "ci-runs-record",
     "ci-red-ledger",
     "close-integration-checklist",
-    "close-verifier-adversarial-audit",
+    "close-verifier-adversarial-audit-after-ledger",
     "close-runs-settled",
     "privacy-absence",
     "paper-stamp",
@@ -125,8 +125,8 @@ def order_control_failures() -> list[str]:
     for earlier, later, why in (
         ("ci-runs-record", "ci-red-ledger", "the listing is retaken before the ledger so every finished red run is in view"),
         ("ci-red-ledger", "close-integration-checklist", "the checklist is retaken immediately after the ledger it renders"),
-        ("close-integration-checklist", "close-verifier-adversarial-audit", "the audit retake follows the same ledger before settlement"),
-        ("close-verifier-adversarial-audit", "privacy-absence", "the ledger-moved procedural artifacts are settled before the absence record"),
+        ("close-integration-checklist", "close-verifier-adversarial-audit-after-ledger", "the audit retake follows the same ledger before settlement"),
+        ("close-verifier-adversarial-audit-after-ledger", "privacy-absence", "the ledger-moved procedural artifacts are settled before the absence record"),
         ("ci-red-ledger", "privacy-absence", "the ledger cannot move after the absence record"),
         ("privacy-absence", "paper-stamp", "the stamp names the content commit the absence record is part of"),
         ("paper-stamp", "push-2", "the candidate carries the final stamp"),
@@ -242,7 +242,7 @@ def rehearse_red_candidate_endgame() -> dict[str, Any]:
         _git(work, "commit", "-q", "-m", "synthetic content before the close")
         _git(work, "push", "-q", "origin", f"HEAD:{branch}")
 
-        first_cycle = ("ci-runs-record", "ci-red-ledger", "close-integration-checklist", "close-verifier-adversarial-audit", "close-runs-settled", "privacy-absence", "paper-stamp", "push-2")
+        first_cycle = ("ci-runs-record", "ci-red-ledger", "close-integration-checklist", "close-verifier-adversarial-audit-after-ledger", "close-runs-settled", "privacy-absence", "paper-stamp", "push-2")
         for key in first_cycle:
             _synthetic_phase(work, branch, _phase_by_key(key), f"first candidate cycle: {key} (synthetic)")
         red_head = _git(work, "rev-parse", "HEAD")
@@ -296,8 +296,8 @@ def rehearse_red_candidate_endgame() -> dict[str, Any]:
             "recovery_tail_after_repair": list(recovery_tail),
             "record_before_ledger": positions["ci-runs-record"] < positions["ci-red-ledger"],
             "ledger_before_checklist": positions["ci-red-ledger"] < positions["close-integration-checklist"],
-            "checklist_before_adversarial_audit": positions["close-integration-checklist"] < positions["close-verifier-adversarial-audit"],
-            "ledger_moved_artifacts_before_settlement": positions["close-verifier-adversarial-audit"] < positions["close-runs-settled"],
+            "checklist_before_adversarial_audit": positions["close-integration-checklist"] < positions["close-verifier-adversarial-audit-after-ledger"],
+            "ledger_moved_artifacts_before_settlement": positions["close-verifier-adversarial-audit-after-ledger"] < positions["close-runs-settled"],
             "ledger_before_privacy_absence": positions["ci-red-ledger"] < positions["privacy-absence"],
             "privacy_absence_before_stamp": positions["privacy-absence"] < positions["paper-stamp"],
             "stamp_before_candidate_push": positions["paper-stamp"] < positions["push-2"],
@@ -361,7 +361,7 @@ def render() -> str:
         "ci-runs-record": "retake the hosted-run listing only after every pushed head's run has finished",
         "ci-red-ledger": "copy every finished non-success run into the append-only red ledger",
         "close-integration-checklist": "retake the executable checklist after the ledger move it renders",
-        "close-verifier-adversarial-audit": "retake the adversarial close-evidence audit after the same ledger move",
+        "close-verifier-adversarial-audit-after-ledger": "retake the adversarial close-evidence audit after the same ledger move",
         "close-runs-settled": "offline refusal control: no owed, unfinished or unledgered red run remains in scope",
         "privacy-absence": "new absence record, committed alone after the ledger is settled",
         "paper-stamp": "new paper stamp, committed alone after the absence record",

@@ -25,7 +25,7 @@ def test_the_narrow_tail_is_the_exact_record_ledger_privacy_stamp_push_order() -
         "ci-runs-record",
         "ci-red-ledger",
         "close-integration-checklist",
-        "close-verifier-adversarial-audit",
+        "close-verifier-adversarial-audit-after-ledger",
         "close-runs-settled",
         "privacy-absence",
         "paper-stamp",
@@ -112,6 +112,6 @@ def test_the_page_is_the_rendering_and_names_the_required_controls() -> None:
     assert ce.main(["check"]) == 0
 
 
-@pytest.mark.parametrize("key", ["ci-runs-record", "ci-red-ledger", "close-integration-checklist", "close-verifier-adversarial-audit", "privacy-absence", "paper-stamp", "push-2", "ci-record-close", "ci-record-close-stamp", "push-3"])
+@pytest.mark.parametrize("key", ["ci-runs-record", "ci-red-ledger", "close-integration-checklist", "close-verifier-adversarial-audit-after-ledger", "privacy-absence", "paper-stamp", "push-2", "ci-record-close", "ci-record-close-stamp", "push-3"])
 def test_every_tail_key_is_a_real_close_phase(key: str) -> None:
     assert key in {phase.key for phase in cc.ORDER}
