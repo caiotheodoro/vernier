@@ -1,0 +1,858 @@
+{
+ "close_chain_order_violations": [],
+ "generated_by": "python3 scripts/close_integration_checklist.py render --write",
+ "green_gate_findings": [],
+ "green_gate_truth_table": [
+  {
+   "admits_close": true,
+   "conclusion": "success",
+   "refusal": null,
+   "status": "completed"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "failure",
+   "refusal": "the candidate run completed with conclusion `failure`; only `success` may be closed",
+   "status": "completed"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "cancelled",
+   "refusal": "the candidate run completed with conclusion `cancelled`; only `success` may be closed",
+   "status": "completed"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "skipped",
+   "refusal": "the candidate run completed with conclusion `skipped`; only `success` may be closed",
+   "status": "completed"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "timed_out",
+   "refusal": "the candidate run completed with conclusion `timed_out`; only `success` may be closed",
+   "status": "completed"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "action_required",
+   "refusal": "the candidate run completed with conclusion `action_required`; only `success` may be closed",
+   "status": "completed"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "neutral",
+   "refusal": "the candidate run completed with conclusion `neutral`; only `success` may be closed",
+   "status": "completed"
+  },
+  {
+   "admits_close": false,
+   "conclusion": null,
+   "refusal": "the candidate run completed with conclusion `None`; only `success` may be closed",
+   "status": "completed"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "success",
+   "refusal": "the candidate run is `in_progress`; completion is not yet known, and success written early is not evidence",
+   "status": "in_progress"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "failure",
+   "refusal": "the candidate run is `in_progress`; completion is not yet known, and success written early is not evidence",
+   "status": "in_progress"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "cancelled",
+   "refusal": "the candidate run is `in_progress`; completion is not yet known, and success written early is not evidence",
+   "status": "in_progress"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "skipped",
+   "refusal": "the candidate run is `in_progress`; completion is not yet known, and success written early is not evidence",
+   "status": "in_progress"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "timed_out",
+   "refusal": "the candidate run is `in_progress`; completion is not yet known, and success written early is not evidence",
+   "status": "in_progress"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "action_required",
+   "refusal": "the candidate run is `in_progress`; completion is not yet known, and success written early is not evidence",
+   "status": "in_progress"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "neutral",
+   "refusal": "the candidate run is `in_progress`; completion is not yet known, and success written early is not evidence",
+   "status": "in_progress"
+  },
+  {
+   "admits_close": false,
+   "conclusion": null,
+   "refusal": "the candidate run is `in_progress`; completion is not yet known, and success written early is not evidence",
+   "status": "in_progress"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "success",
+   "refusal": "the candidate run is `queued`; completion is not yet known, and success written early is not evidence",
+   "status": "queued"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "failure",
+   "refusal": "the candidate run is `queued`; completion is not yet known, and success written early is not evidence",
+   "status": "queued"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "cancelled",
+   "refusal": "the candidate run is `queued`; completion is not yet known, and success written early is not evidence",
+   "status": "queued"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "skipped",
+   "refusal": "the candidate run is `queued`; completion is not yet known, and success written early is not evidence",
+   "status": "queued"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "timed_out",
+   "refusal": "the candidate run is `queued`; completion is not yet known, and success written early is not evidence",
+   "status": "queued"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "action_required",
+   "refusal": "the candidate run is `queued`; completion is not yet known, and success written early is not evidence",
+   "status": "queued"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "neutral",
+   "refusal": "the candidate run is `queued`; completion is not yet known, and success written early is not evidence",
+   "status": "queued"
+  },
+  {
+   "admits_close": false,
+   "conclusion": null,
+   "refusal": "the candidate run is `queued`; completion is not yet known, and success written early is not evidence",
+   "status": "queued"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "success",
+   "refusal": "the candidate run is `requested`; completion is not yet known, and success written early is not evidence",
+   "status": "requested"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "failure",
+   "refusal": "the candidate run is `requested`; completion is not yet known, and success written early is not evidence",
+   "status": "requested"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "cancelled",
+   "refusal": "the candidate run is `requested`; completion is not yet known, and success written early is not evidence",
+   "status": "requested"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "skipped",
+   "refusal": "the candidate run is `requested`; completion is not yet known, and success written early is not evidence",
+   "status": "requested"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "timed_out",
+   "refusal": "the candidate run is `requested`; completion is not yet known, and success written early is not evidence",
+   "status": "requested"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "action_required",
+   "refusal": "the candidate run is `requested`; completion is not yet known, and success written early is not evidence",
+   "status": "requested"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "neutral",
+   "refusal": "the candidate run is `requested`; completion is not yet known, and success written early is not evidence",
+   "status": "requested"
+  },
+  {
+   "admits_close": false,
+   "conclusion": null,
+   "refusal": "the candidate run is `requested`; completion is not yet known, and success written early is not evidence",
+   "status": "requested"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "success",
+   "refusal": "the candidate run is `waiting`; completion is not yet known, and success written early is not evidence",
+   "status": "waiting"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "failure",
+   "refusal": "the candidate run is `waiting`; completion is not yet known, and success written early is not evidence",
+   "status": "waiting"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "cancelled",
+   "refusal": "the candidate run is `waiting`; completion is not yet known, and success written early is not evidence",
+   "status": "waiting"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "skipped",
+   "refusal": "the candidate run is `waiting`; completion is not yet known, and success written early is not evidence",
+   "status": "waiting"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "timed_out",
+   "refusal": "the candidate run is `waiting`; completion is not yet known, and success written early is not evidence",
+   "status": "waiting"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "action_required",
+   "refusal": "the candidate run is `waiting`; completion is not yet known, and success written early is not evidence",
+   "status": "waiting"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "neutral",
+   "refusal": "the candidate run is `waiting`; completion is not yet known, and success written early is not evidence",
+   "status": "waiting"
+  },
+  {
+   "admits_close": false,
+   "conclusion": null,
+   "refusal": "the candidate run is `waiting`; completion is not yet known, and success written early is not evidence",
+   "status": "waiting"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "success",
+   "refusal": "the candidate run is `pending`; completion is not yet known, and success written early is not evidence",
+   "status": "pending"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "failure",
+   "refusal": "the candidate run is `pending`; completion is not yet known, and success written early is not evidence",
+   "status": "pending"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "cancelled",
+   "refusal": "the candidate run is `pending`; completion is not yet known, and success written early is not evidence",
+   "status": "pending"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "skipped",
+   "refusal": "the candidate run is `pending`; completion is not yet known, and success written early is not evidence",
+   "status": "pending"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "timed_out",
+   "refusal": "the candidate run is `pending`; completion is not yet known, and success written early is not evidence",
+   "status": "pending"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "action_required",
+   "refusal": "the candidate run is `pending`; completion is not yet known, and success written early is not evidence",
+   "status": "pending"
+  },
+  {
+   "admits_close": false,
+   "conclusion": "neutral",
+   "refusal": "the candidate run is `pending`; completion is not yet known, and success written early is not evidence",
+   "status": "pending"
+  },
+  {
+   "admits_close": false,
+   "conclusion": null,
+   "refusal": "the candidate run is `pending`; completion is not yet known, and success written early is not evidence",
+   "status": "pending"
+  }
+ ],
+ "green_rule": "only status `completed` with conclusion `success` on the candidate's own newest run admits ci-record-close",
+ "ledger_ordering_rule": "ledger first, absence second, stamp third, candidate push fourth; the ledger is never retaken after the absence record or the close",
+ "narrow_tail": [
+  "fix",
+  "ci-runs-record",
+  "ci-red-ledger",
+  "close-runs-settled",
+  "privacy-absence",
+  "paper-stamp",
+  "push-2",
+  "wait-completed-success(push-2)",
+  "ci-record-close",
+  "ci-record-close-stamp",
+  "push-3",
+  "closed"
+ ],
+ "nature": "operational control flow; not a measurement, not a close, not evidence that any close has happened",
+ "ordering_findings": [],
+ "ordering_invariants": [
+  {
+   "earlier": "content",
+   "holds": true,
+   "later": "post-delete-rehearsal",
+   "why": "the removal rehearsal validates the tree the content phase left"
+  },
+  {
+   "earlier": "post-delete-rehearsal",
+   "holds": true,
+   "later": "runbook-rehearsal",
+   "why": "the runbook rehearsal reads the post-delete rehearsal"
+  },
+  {
+   "earlier": "runbook-rehearsal",
+   "holds": true,
+   "later": "waiver-owner-package",
+   "why": "the owner package is regenerated after the rehearsals it reads"
+  },
+  {
+   "earlier": "waiver-owner-package",
+   "holds": true,
+   "later": "push-1",
+   "why": "the first push carries the validate-held owner package"
+  },
+  {
+   "earlier": "push-1",
+   "holds": true,
+   "later": "snapshots",
+   "why": "the dated snapshots are of the pushed head and cannot predate it"
+  },
+  {
+   "earlier": "snapshots",
+   "holds": true,
+   "later": "hf-plan-continuity",
+   "why": "continuity is recorded after the plan the commit holds"
+  },
+  {
+   "earlier": "hf-plan-continuity",
+   "holds": true,
+   "later": "owner-decision-dossier",
+   "why": "the dossier hash-pins the snapshots and is retaken after them"
+  },
+  {
+   "earlier": "owner-decision-dossier",
+   "holds": true,
+   "later": "ci-runs-record",
+   "why": "the dossier retake precedes the run-record/privacy tail"
+  },
+  {
+   "earlier": "wait-finished-and-classified(push-1)",
+   "holds": true,
+   "later": "ci-runs-record",
+   "why": "the listing is not read while any pushed head's run is unfinished"
+  },
+  {
+   "earlier": "ci-runs-record",
+   "holds": true,
+   "later": "ci-red-ledger",
+   "why": "the listing is retaken before the ledger so every finished red run is in view"
+  },
+  {
+   "earlier": "ci-red-ledger",
+   "holds": true,
+   "later": "close-runs-settled",
+   "why": "settlement is proven after the ledger, never before it"
+  },
+  {
+   "earlier": "close-runs-settled",
+   "holds": true,
+   "later": "privacy-absence",
+   "why": "the absence record is committed after the ledger is settled"
+  },
+  {
+   "earlier": "ci-red-ledger",
+   "holds": true,
+   "later": "privacy-absence",
+   "why": "the ledger is never retaken after the absence record or the close"
+  },
+  {
+   "earlier": "privacy-absence",
+   "holds": true,
+   "later": "paper-stamp",
+   "why": "the stamp names the content commit the absence record is part of"
+  },
+  {
+   "earlier": "paper-stamp",
+   "holds": true,
+   "later": "push-2",
+   "why": "the candidate carries the final stamp"
+  },
+  {
+   "earlier": "push-2",
+   "holds": true,
+   "later": "wait-completed-success(push-2)",
+   "why": "the candidate's own run is the only run the green gate reads"
+  },
+  {
+   "earlier": "wait-completed-success(push-2)",
+   "holds": true,
+   "later": "ci-record-close",
+   "why": "the close command is behind the green-only gate; completed alone is not green"
+  },
+  {
+   "earlier": "ci-record-close",
+   "holds": true,
+   "later": "ci-record-close-stamp",
+   "why": "the close's run-record commit is followed by the second stamp"
+  },
+  {
+   "earlier": "ci-record-close-stamp",
+   "holds": true,
+   "later": "push-3",
+   "why": "the closed head is pushed only after both close commits exist"
+  },
+  {
+   "earlier": "push-3",
+   "holds": true,
+   "later": "closed",
+   "why": "the offline closed-head checks are last; push-3's own run stays owed"
+  }
+ ],
+ "owed_red_evidence": {
+  "coverage_note": "only as current as the committed artifacts: any head pushed after the run record's newest observation is invisible here and enters through the real `ci-runs-record` retake; the ledger phase copies every finished non-success run the retaken record lists, in push order, before the privacy absence record",
+  "record_newest_observation": "2026-12-04T12:01:00Z",
+  "recorded_red_runs_unledgered": [],
+  "rehearsed_red_runs": [
+   {
+    "branch": "hillclimb/w15/vernier-integration-local-rescue",
+    "conclusion": "failure",
+    "created_at": "2026-12-05T19:22:24Z",
+    "evidenced_by": "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json",
+    "head_sha": "8b7c9bcdb7c75abea5e3aeb0a386efdf5fbfff47",
+    "in_committed_run_record": false,
+    "ledgered": false,
+    "owed_to_the_real_close": true,
+    "run_id": 47559219413
+   },
+   {
+    "branch": "hillclimb/w16-integrated-vernier",
+    "conclusion": "failure",
+    "created_at": "2026-12-05T21:14:02Z",
+    "evidenced_by": "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json",
+    "head_sha": "724980b4f708adb4871bfb40861de0d93c1d53af",
+    "in_committed_run_record": false,
+    "ledgered": false,
+    "owed_to_the_real_close": true,
+    "run_id": 47569991540
+   },
+   {
+    "branch": "hillclimb/w16-integrated-vernier",
+    "conclusion": "failure",
+    "created_at": "2026-12-05T21:25:41Z",
+    "evidenced_by": "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json",
+    "head_sha": "a88a8b6eeee6230c1fb38cc8cce66f4e9afda2b9",
+    "in_committed_run_record": false,
+    "ledgered": false,
+    "owed_to_the_real_close": true,
+    "run_id": 47571117296
+   },
+   {
+    "branch": "hillclimb/w16-integrated-vernier",
+    "conclusion": "failure",
+    "created_at": "2026-12-05T21:27:48Z",
+    "evidenced_by": "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json",
+    "head_sha": "e2aeade1dd323d93c058d0de84d11a562cf87cc1",
+    "in_committed_run_record": false,
+    "ledgered": false,
+    "owed_to_the_real_close": true,
+    "run_id": 47571313754
+   }
+  ],
+  "rehearsed_unledgered": [
+   47559219413,
+   47569991540,
+   47571117296,
+   47571313754
+  ]
+ },
+ "schema": "vernier.close-integration-checklist/1",
+ "steps": [
+  {
+   "command": "merges, decision entries (the integration's own included), tests, the evidence archive, handoff prose, `make ci-runs-status`",
+   "key": "content",
+   "kind": "offline-write",
+   "proceed_only_when": "the phase command exits 0 and the records it retakes are of this head",
+   "requires": [],
+   "retakes": [],
+   "step": 1,
+   "what": "everything a person or a merge writes; nothing below survives a second visit here"
+  },
+  {
+   "command": "make paper-read-accounts",
+   "key": "paper-read-accounts",
+   "kind": "offline-write",
+   "proceed_only_when": "the phase command exits 0 and the records it retakes are of this head",
+   "requires": [],
+   "retakes": [
+    "paper-read-accounts"
+   ],
+   "step": 2,
+   "what": "offline, rerenders only: after a paper edit it writes that the candidate record is stale and the page account is of an earlier paper. It reads no page; a rebuild of the candidate (`make paper-rc`, with a program's read of the changed pages entered in the ledger) belongs to `content`, and no step of the order stands for a person's read"
+  },
+  {
+   "command": "make space-stats",
+   "key": "space-stats",
+   "kind": "offline-write",
+   "proceed_only_when": "the phase command exits 0 and the records it retakes are of this head",
+   "requires": [],
+   "retakes": [
+    "space-stats"
+   ],
+   "step": 3,
+   "what": ""
+  },
+  {
+   "command": "python3 scripts/history_waiver_cleanup.py patch --write",
+   "key": "removal-patch",
+   "kind": "offline-write",
+   "proceed_only_when": "the phase command exits 0 and the records it retakes are of this head",
+   "requires": [],
+   "retakes": [
+    "removal-patch"
+   ],
+   "step": 4,
+   "what": ""
+  },
+  {
+   "command": "make waiver-followup-rehearse",
+   "key": "post-delete-rehearsal",
+   "kind": "offline-write",
+   "proceed_only_when": "the phase command exits 0 and the records it retakes are of this head",
+   "requires": [
+    "space-stats",
+    "removal-patch"
+   ],
+   "retakes": [
+    "post-delete-rehearsal"
+   ],
+   "step": 5,
+   "what": "slow, offline; `make -k validate` on the tree the removal leaves. `make waiver-rehearsal-preflight` first"
+  },
+  {
+   "command": "make waiver-runbook-rehearse",
+   "key": "runbook-rehearsal",
+   "kind": "offline-write",
+   "proceed_only_when": "the phase command exits 0 and the records it retakes are of this head",
+   "requires": [
+    "removal-patch",
+    "post-delete-rehearsal"
+   ],
+   "retakes": [
+    "runbook-rehearsal"
+   ],
+   "step": 6,
+   "what": "slow, offline"
+  },
+  {
+   "command": "make waiver-owner-d149-d211",
+   "key": "waiver-owner-package",
+   "kind": "offline-write",
+   "proceed_only_when": "the phase command exits 0 and the records it retakes are of this head",
+   "requires": [
+    "post-delete-rehearsal"
+   ],
+   "retakes": [
+    "waiver-owner-package"
+   ],
+   "step": 7,
+   "what": "offline; regenerates the owner package after the post-delete rehearsal it reads. It decides nothing"
+  },
+  {
+   "command": "git push",
+   "key": "push-1",
+   "kind": "push",
+   "proceed_only_when": "the validate-held records this push carries are of this head",
+   "requires": [
+    "space-stats",
+    "removal-patch",
+    "post-delete-rehearsal",
+    "runbook-rehearsal",
+    "waiver-owner-package",
+    "paper-read-accounts"
+   ],
+   "retakes": [],
+   "step": 8,
+   "what": "the head the snapshots are taken on; its hosted run is red (the snapshots are stale on it) and is ledgered below"
+  },
+  {
+   "command": "make space && make hf-plan && make availability",
+   "key": "snapshots",
+   "kind": "network-read",
+   "proceed_only_when": "the phase command exits 0 and the records it retakes are of this head",
+   "requires": [
+    "space-stats"
+   ],
+   "retakes": [
+    "hf-plan",
+    "availability"
+   ],
+   "step": 9,
+   "what": "network, read-only; both on the one pushed head, one commit of the four files"
+  },
+  {
+   "command": "make hf-plan-continuity",
+   "key": "hf-plan-continuity",
+   "kind": "offline-write",
+   "proceed_only_when": "the phase command exits 0 and the records it retakes are of this head",
+   "requires": [
+    "hf-plan"
+   ],
+   "retakes": [
+    "hf-plan-continuity"
+   ],
+   "step": 10,
+   "what": "offline; after the commit that holds the plan"
+  },
+  {
+   "command": "make owner-decision-dossier",
+   "key": "owner-decision-dossier",
+   "kind": "offline-write",
+   "proceed_only_when": "the phase command exits 0 and the records it retakes are of this head",
+   "requires": [
+    "waiver-owner-package",
+    "hf-plan",
+    "availability",
+    "hf-plan-continuity"
+   ],
+   "retakes": [
+    "owner-decision-dossier"
+   ],
+   "step": 11,
+   "what": "offline; after the snapshots it hash-pins. It decides nothing and does not byte-pin the privacy absence record, so the later absence rewrite cannot circle back into it"
+  },
+  {
+   "command": "(observe the hosted run; write nothing)",
+   "key": "wait-finished-and-classified(push-1)",
+   "kind": "hosted-gate",
+   "proceed_only_when": "every pushed head's hosted run has finished and each is classified; an unfinished run blocks, and a red one is owed to the ledger below rather than hidden",
+   "requires": [],
+   "retakes": [],
+   "step": 12,
+   "what": ""
+  },
+  {
+   "command": "make close-runs-settlement-plan && make ci-runs-all BRANCH=<this branch> HEAD_SHA=<every owed closed head it prints> && make ci-runs-status",
+   "key": "ci-runs-record",
+   "kind": "network-read",
+   "proceed_only_when": "only after the run of every pushed head has finished; retakes carry forward every branch the record names",
+   "requires": [],
+   "retakes": [],
+   "step": 13,
+   "what": "network, read-only; after the run of every pushed head has finished, so no run it lists can still end red. The retake carries forward every branch the committed record names and never fewer runs per branch than it had (D229): ALSO names only a branch the record does not, HEAD_SHA reads exact owed closed commits (D224), and a run committed evidence is filed under \u2014 a held run among them \u2014 refuses the write rather than drop"
+  },
+  {
+   "command": "make ci-red-history",
+   "key": "ci-red-ledger",
+   "kind": "offline-write",
+   "proceed_only_when": "`make check-ci-red-history STRICT=1` exits 0; every finished non-success run is copied exactly once",
+   "requires": [],
+   "retakes": [
+    "ci-red-ledger"
+   ],
+   "step": 14,
+   "what": "offline; `make check-ci-red-history STRICT=1` passes after it"
+  },
+  {
+   "command": "make close-runs-preclose",
+   "key": "close-runs-settled",
+   "kind": "offline-gate",
+   "proceed_only_when": "refuses while a red run is unledgered, a listed run is unfinished, or a closed head's run is in no record",
+   "requires": [
+    "ci-red-ledger"
+   ],
+   "retakes": [],
+   "step": 15,
+   "what": "offline, writes nothing; refuses while a closed head's run is in no committed record, a listed run of a head pushed since the last close is unfinished, or a red one is not in the ledger (`docs/CLOSE-RUNS.md`)"
+  },
+  {
+   "command": "make privacy-record-absence",
+   "key": "privacy-absence",
+   "kind": "offline-write",
+   "proceed_only_when": "committed alone; `make check-privacy-receipt FRESH=1` passes here and only here",
+   "requires": [
+    "space-stats",
+    "removal-patch",
+    "post-delete-rehearsal",
+    "runbook-rehearsal",
+    "waiver-owner-package",
+    "paper-read-accounts",
+    "owner-decision-dossier",
+    "hf-plan",
+    "availability",
+    "hf-plan-continuity",
+    "ci-red-ledger"
+   ],
+   "retakes": [
+    "privacy-absence"
+   ],
+   "step": 16,
+   "what": "committed alone; `make check-privacy-receipt FRESH=1` passes here and only here"
+  },
+  {
+   "command": "make paper-tables",
+   "key": "paper-stamp",
+   "kind": "offline-write",
+   "proceed_only_when": "committed alone, immediately after the absence record",
+   "requires": [],
+   "retakes": [
+    "paper-stamp"
+   ],
+   "step": 17,
+   "what": "committed alone"
+  },
+  {
+   "command": "git push",
+   "key": "push-2",
+   "kind": "push",
+   "proceed_only_when": "every validate-held record is of this head, the ledger is settled behind it, the absence record and stamp are the last two content commits; the push starts a hosted run that owes the green gate",
+   "requires": [
+    "space-stats",
+    "removal-patch",
+    "post-delete-rehearsal",
+    "runbook-rehearsal",
+    "waiver-owner-package",
+    "paper-read-accounts",
+    "owner-decision-dossier",
+    "hf-plan",
+    "availability",
+    "privacy-absence"
+   ],
+   "retakes": [],
+   "step": 18,
+   "what": "the head whose hosted run must end green in every job"
+  },
+  {
+   "command": "(observe the hosted run; write nothing)",
+   "key": "wait-completed-success(push-2)",
+   "kind": "hosted-gate",
+   "proceed_only_when": "the newest candidate run is status `completed` AND conclusion `success`; every other answer is red or unfinished and refuses the close \u2014 `completed` alone is never green",
+   "requires": [],
+   "retakes": [],
+   "step": 19,
+   "what": ""
+  },
+  {
+   "command": "make ci-record-close BRANCH=<this branch> WAIT=<minutes>",
+   "key": "ci-record-close",
+   "kind": "network-read",
+   "proceed_only_when": "the green gate has already admitted this exact candidate head; the command itself refuses a red head",
+   "requires": [],
+   "retakes": [
+    "ci-run-record"
+   ],
+   "step": 20,
+   "what": "refuses unless the pushed head's run is green; first of its two commits"
+  },
+  {
+   "command": "(the same command, its second commit)",
+   "key": "ci-record-close-stamp",
+   "kind": "offline-write",
+   "proceed_only_when": "the phase command exits 0 and the records it retakes are of this head",
+   "requires": [],
+   "retakes": [
+    "paper-stamp"
+   ],
+   "step": 21,
+   "what": ""
+  },
+  {
+   "command": "git push",
+   "key": "push-3",
+   "kind": "push",
+   "proceed_only_when": "both close commits exist; the closed head's own run remains owed to the next reading",
+   "requires": [
+    "space-stats",
+    "removal-patch",
+    "post-delete-rehearsal",
+    "runbook-rehearsal",
+    "waiver-owner-package",
+    "owner-decision-dossier",
+    "paper-read-accounts",
+    "hf-plan",
+    "availability",
+    "hf-plan-continuity",
+    "ci-red-ledger",
+    "privacy-absence",
+    "paper-stamp",
+    "ci-run-record"
+   ],
+   "retakes": [],
+   "step": 22,
+   "what": "the closed head"
+  },
+  {
+   "command": "make check-ci-record-close && make check-privacy-receipt CLOSE=1 && make check-ci-red-history STRICT=1 && make check-paper-stamp && make waiver-chain-status && make check-owner-decision-dossier && make check-paper-read-accounts CLOSE=1 && make close-runs-witness",
+   "key": "closed",
+   "kind": "offline-gate",
+   "proceed_only_when": "every closed-head check exits 0; no claim is made about push-3's later hosted run",
+   "requires": [
+    "space-stats",
+    "removal-patch",
+    "post-delete-rehearsal",
+    "runbook-rehearsal",
+    "waiver-owner-package",
+    "owner-decision-dossier",
+    "paper-read-accounts",
+    "hf-plan",
+    "availability",
+    "hf-plan-continuity",
+    "ci-red-ledger",
+    "privacy-absence",
+    "paper-stamp",
+    "ci-run-record"
+   ],
+   "retakes": [],
+   "step": 23,
+   "what": "offline, writes nothing; every check exits 0 on the closed head (the last prints its run as owed: no commit records its own run)"
+  }
+ ],
+ "wide_order": [
+  "content",
+  "paper-read-accounts",
+  "space-stats",
+  "removal-patch",
+  "post-delete-rehearsal",
+  "runbook-rehearsal",
+  "waiver-owner-package",
+  "push-1",
+  "snapshots",
+  "hf-plan-continuity",
+  "owner-decision-dossier",
+  "wait-finished-and-classified(push-1)",
+  "ci-runs-record",
+  "ci-red-ledger",
+  "close-runs-settled",
+  "privacy-absence",
+  "paper-stamp",
+  "push-2",
+  "wait-completed-success(push-2)",
+  "ci-record-close",
+  "ci-record-close-stamp",
+  "push-3",
+  "closed"
+ ]
+}
