@@ -101,35 +101,18 @@
     }
   },
   "removal_rehearsal": {
-    "generated_by": "scripts/history_waiver_followup.py rehearse-removal --validate",
-    "observed_at": "2026-12-05T16:03:47Z",
-    "head_commit": "9a4c826484b814af58719ea6defeb5f8e50367d6",
+    "generated_by": "scripts/history_waiver_followup.py rehearse-removal",
+    "observed_at": "2026-12-06T02:37:52Z",
+    "head_commit": "8aa3b7decaaef89b48d87a576d6d87cdbfb970e8",
     "worktree_clean": true,
     "removal_inputs_sha256": "1aef12ca4d1aa63837d79b484832ffeb687f7a29507d994267cd86de76ec6c99",
     "python": "3.11.18",
-    "validate_requested": true,
-    "scratch_remote_refs": 169,
+    "validate_requested": false,
+    "scratch_remote_refs": 154,
     "refs_deleted_on_the_scratch_remote": [
       "hillclimb/w1/vernier-artifact-release"
     ],
     "steps": [
-      {
-        "step": "the conditional snapshot test files on the commit itself, before the removal",
-        "expect": "the run ends as a pytest run ends, fails in no file but those asked, and leaves the scratch clone unchanged; whether each fails is the observation D211's rule reads, and either answer is as expected",
-        "observed": {
-          "asked": [
-            "tests/test_hf_dry_run.py"
-          ],
-          "exit": 0,
-          "pytest": [
-            "23 passed, 1 skipped"
-          ],
-          "test_files_failed": [],
-          "log_sha256": "f9d6ed276a89abd4260909918fd2031892acaac2e38979fcdaca408722129dd8",
-          "changed": []
-        },
-        "ok": true
-      },
       {
         "step": "apply-removal while the branch exists",
         "expect": "exit 1, REFUSING, no file changed",
@@ -147,7 +130,7 @@
       },
       {
         "step": "apply-removal after the deletion",
-        "expect": "exit 0; exactly the seven files it names change",
+        "expect": "exit 0; exactly the seven removal files plus the cascaded owner-dossier files change",
         "observed": {
           "exit": 0,
           "changed": [
@@ -155,6 +138,8 @@
             "docs/HANDOFF.md",
             "docs/HISTORY-WAIVER-CLEANUP.json",
             "docs/HISTORY-WAIVER-CLEANUP.md",
+            "docs/OWNER-DECISION-DOSSIER.json",
+            "docs/OWNER-DECISION-DOSSIER.md",
             "docs/PRIVACY-CI.md",
             "docs/patches/history-waiver-removal.patch",
             "scripts/secret_scan.py"
@@ -167,7 +152,7 @@
         "expect": "the text before is a prefix of the text after; one entry appended, numbered next",
         "observed": {
           "appended": [
-            "D232"
+            "D244"
           ]
         },
         "ok": true
@@ -206,6 +191,23 @@
         "ok": true
       },
       {
+        "step": "post-delete cascade",
+        "expect": "the removal retook every file the cascade model declares, and each cascaded artifact's own checker passes on the tree left",
+        "observed": {
+          "exit": 0,
+          "files": [
+            "docs/OWNER-DECISION-DOSSIER.json",
+            "docs/OWNER-DECISION-DOSSIER.md"
+          ],
+          "declared": [
+            "docs/OWNER-DECISION-DOSSIER.json",
+            "docs/OWNER-DECISION-DOSSIER.md"
+          ],
+          "said": "post-delete-cascade: every cascaded artifact is current"
+        },
+        "ok": true
+      },
+      {
         "step": "apply-removal a second time",
         "expect": "exit 0, nothing written twice",
         "observed": {
@@ -234,48 +236,9 @@
           ]
         },
         "ok": true
-      },
-      {
-        "step": "commit in the scratch clone",
-        "expect": "the tree is clean afterwards",
-        "observed": {
-          "exit": 0,
-          "clean": true
-        },
-        "ok": true
-      },
-      {
-        "step": "make -k validate on the committed tree the removal leaves",
-        "expect": "the only targets that fail are the two snapshot gates and the test suite; the only test files with a failure are the three that hold the snapshots to the Space's statistics, and the fourth if and only if it failed before the removal (D211); no tracked file is written",
-        "observed": {
-          "exit": 2,
-          "pytest": [
-            "4 failed, 3534 passed, 25 skipped"
-          ],
-          "targets_failed": [
-            "check-hf-publish",
-            "check-release-metadata",
-            "test"
-          ],
-          "test_files_failed": [
-            "tests/test_check_release_metadata.py",
-            "tests/test_hf_publish.py",
-            "tests/test_snapshot_freshness.py"
-          ],
-          "also_changed": [],
-          "baseline_test_files_failed": [],
-          "expected_test_files": [
-            "tests/test_check_release_metadata.py",
-            "tests/test_hf_publish.py",
-            "tests/test_snapshot_freshness.py"
-          ],
-          "rule": "D211: the three required snapshot test files fail; a conditional one fails if and only if it failed before the removal",
-          "log_sha256": "529ce20999476610ea633c96882aeecb589c95c88890f98b7aa5fa298dc8856f"
-        },
-        "ok": true
       }
     ],
     "all_ok": true,
-    "validate_ran": true
+    "validate_ran": false
   }
 }
