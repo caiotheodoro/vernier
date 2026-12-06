@@ -51,9 +51,19 @@ RULES: dict[str, re.Pattern[str]] = {
 # The assignment rule's bare form only makes sense where `KEY=value` is the file's syntax.
 _BARE_ASSIGNMENT_SUFFIXES = (".env", ".sh", ".yml", ".yaml", ".toml", ".cfg", ".ini", ".example")
 
-# (rule, path, 12-hex digest of the match) -> reason. Empty: nothing in this repository has
-# needed a waiver. An entry is a published statement that a secret-shaped string is not one.
-ALLOWLIST: dict[tuple[str, str, str], str] = {}
+# (rule, path, 12-hex digest of the match) -> reason. An entry is a published statement that
+# a secret-shaped string is not one, narrowed to one path and one digest.
+ALLOWLIST: dict[tuple[str, str, str], str] = {
+    (
+        "credential-assignment",
+        "docs/archive/objects/83ba87b974a9468f4a4a6ed62c87c8bbeb74134239b8dc2e1a8ac99c62a10825.log",
+        "ac1ae4862946",
+    ): (
+        "archived postdelete validation evidence: the value is a random synthetic positive-control "
+        "token generated inside the test, not a credential; the archive object path is content-addressed, "
+        "so this waiver covers those bytes only"
+    ),
+}
 
 
 @dataclass(frozen=True)
