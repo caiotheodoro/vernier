@@ -751,6 +751,13 @@ w16-red-runs-evidence-rehearsal:  ## Offline, seconds: rewrite docs/W16-RED-RUNS
 check-w16-red-runs-evidence-rehearsal:  ## Offline, seconds: the wave-16 red-runs evidence rehearsal packet is a fresh deterministic scratch rehearsal. Also held by tests/test_w16_red_runs_evidence_rehearsal.py inside make test.
 	python3 scripts/w16_red_runs_evidence_rehearsal.py --check
 
+.PHONY: close-verifier-adversarial-audit check-close-verifier-adversarial-audit
+close-verifier-adversarial-audit:  ## Offline, seconds: rewrite the nested adversarial audit packet for the wave-16 verifier's close findings. Procedural evidence only; decides and ledgers nothing.
+	python3 scripts/close_verifier_adversarial_audit.py --write
+
+check-close-verifier-adversarial-audit:  ## Offline, seconds: the adversarial close-evidence audit packet is current. Also held by tests/test_close_verifier_adversarial_audit.py inside make test.
+	python3 scripts/close_verifier_adversarial_audit.py --check
+
 close-runs-page:  ## Offline: rewrite docs/CLOSE-RUNS.md from the tables.
 	python3 scripts/close_runs.py render --write
 

@@ -1,0 +1,179 @@
+{
+  "close_status": {
+    "handoff_honesty": {
+      "ci_runs_predates_integration_is_visible": true,
+      "close_overclaim_found": false,
+      "evidence_archive_predates_integration_is_visible": true,
+      "overclaim_phrases_found": [],
+      "what": "This is a narrow semantic control, not a proof of honesty: while red close evidence is owed, a small list of explicit close/green claims is refused. An absent `predates` warning is reported as posture, never treated as an overclaim by itself."
+    },
+    "independent_close_chain": {
+      "exit_code": 2,
+      "next_required_phase": "post-delete-rehearsal",
+      "records_not_of_checkout": 7
+    },
+    "red_run_evidence": {
+      "red_evidence_owed": true,
+      "runs": [
+        {
+          "faithfully_carried": false,
+          "head": "724980b4f708adb4871bfb40861de0d93c1d53af",
+          "in_red_ledger": false,
+          "in_run_record": false,
+          "kind": "wave-16 integration push",
+          "red_ledger_conclusion": null,
+          "run_id": 47569991540,
+          "run_record_conclusion": null,
+          "run_record_status": null
+        },
+        {
+          "faithfully_carried": false,
+          "head": "a88a8b6eeee6230c1fb38cc8cce66f4e9afda2b9",
+          "in_red_ledger": false,
+          "in_run_record": false,
+          "kind": "wave-16 integration push",
+          "red_ledger_conclusion": null,
+          "run_id": 47571117296,
+          "run_record_conclusion": null,
+          "run_record_status": null
+        },
+        {
+          "faithfully_carried": false,
+          "head": "e2aeade1dd323d93c058d0de84d11a562cf87cc1",
+          "in_red_ledger": false,
+          "in_run_record": false,
+          "kind": "wave-16 integration push",
+          "red_ledger_conclusion": null,
+          "run_id": 47571313754,
+          "run_record_conclusion": null,
+          "run_record_status": null
+        },
+        {
+          "faithfully_carried": false,
+          "head": "8b7c9bcdb7c75abea5e3aeb0a386efdf5fbfff47",
+          "in_red_ledger": false,
+          "in_run_record": false,
+          "kind": "wave-15 rescue",
+          "red_ledger_conclusion": null,
+          "run_id": 47559219413,
+          "run_record_conclusion": null,
+          "run_record_status": null
+        }
+      ],
+      "runs_not_faithfully_carried": [
+        47569991540,
+        47571117296,
+        47571313754,
+        47559219413
+      ],
+      "what": "A run is faithfully carried only when the committed run record and the committed append-only red ledger both carry it as a completed failure on the head the verifier names."
+    }
+  },
+  "decisions": {
+    "close_closed_by_this_audit": "no",
+    "owner_questions_decided": "none",
+    "scientific_verdicts_moved": "none"
+  },
+  "held_run_owner_packet": {
+    "finding_count": 1,
+    "first_finding": "docs/observations/held-run-owner-packet/history-rehearsal.json was taken on other reports, tolerance source or gate programs than the ones here: retake it with `python3 scripts/ci_held_owner_packet.py --rehearse-in-history`",
+    "fresh": false,
+    "notes": [
+      "rehearsed in clones of e90c98116182 (2026-12-05T13:26:40Z): after `retain`, the rewrites and completion, 0 of 4 gate(s) refuse",
+      "rehearsed in clones of e90c98116182 (2026-12-05T13:26:40Z): after `release`, the rewrites and completion, 1 of 4 gate(s) refuse (scripts/check_ci_observations.py)",
+      "rehearsed in clones of e90c98116182 (2026-12-05T13:26:40Z): after `withdraw`, the rewrites and completion, 0 of 4 gate(s) refuse"
+    ],
+    "rehearsal_commit": "e90c98116182c17089cb110488b1ddbb733c3099",
+    "rehearsal_present": true,
+    "rehearsal_taken_utc": "2026-12-05T13:26:40Z",
+    "what": "Freshness is the packet's own input digest check. This audit does not run the multi-clone rehearsal; it reports whether the committed rehearsal is of the bytes here."
+  },
+  "input": {
+    "file": "docs/observations/close-verifier-adversarial-audit/w16-verifier-input.json",
+    "integration_head": "e2aeade1dd323d93c058d0de84d11a562cf87cc1",
+    "source_bytes": 19397,
+    "source_sha256": "79dd99369dd27a1d7c4459a2b98a83bf458146130b7bf03caa15a8524e2a9fb5",
+    "verdict": "needs-fix"
+  },
+  "open_items": [
+    "B1:red-run-evidence-not-carried",
+    "B2:held-run-history-rehearsal-stale",
+    "B3:registered-boundary-retake-incomplete",
+    "B4-cascade:owner-dossier-outside-close-chain"
+  ],
+  "owner_decision_dossier_cascade": {
+    "cascade_gap": true,
+    "close_chain_records_whose_files_the_dossier_reads": {
+      "availability": [
+        "docs/AVAILABILITY.json",
+        "docs/AVAILABILITY.md"
+      ],
+      "hf-plan": [
+        "docs/HF-PUBLISH-PLAN.json",
+        "docs/HF-PUBLISH-PLAN.md"
+      ],
+      "hf-plan-continuity": [
+        "docs/HF-PLAN-CONTINUITY.json",
+        "docs/HF-PLAN-CONTINUITY.md"
+      ],
+      "post-delete-rehearsal": [
+        "docs/HISTORY-WAIVER-FOLLOWUP.json"
+      ],
+      "privacy-absence": [
+        "docs/PRIVACY-ABSENCE.json"
+      ],
+      "runbook-rehearsal": [
+        "docs/HISTORY-WAIVER-OWNER-CHECK.json",
+        "docs/HISTORY-WAIVER-OWNER-CHECK.md"
+      ],
+      "waiver-owner-package": [
+        "docs/WAIVER-OWNER-D149-D211.json",
+        "docs/WAIVER-OWNER-D149-D211.md"
+      ]
+    },
+    "dossier_outputs": [
+      "docs/OWNER-DECISION-DOSSIER.json",
+      "docs/OWNER-DECISION-DOSSIER.md"
+    ],
+    "phases_after_the_dossier_that_rewrite_its_inputs": [],
+    "represented_as_a_close_chain_record": false,
+    "what": "A gap means a close-chain phase can rewrite evidence the dossier hashes while no close-chain record retakes or requires the dossier. It says nothing about which redesign is right."
+  },
+  "registered_boundary": {
+    "adoption_figures": {
+      "generated_sentence_is_in_decision_entry": true,
+      "mutants_in_generated_sentence": 1822
+    },
+    "baseline_comparison": {
+      "gate_differs_from_main": true,
+      "ids_missing_from_comparison": 212,
+      "ids_only_in_comparison": 163,
+      "mutant_rows": 1649,
+      "same_corpus_in_order": false
+    },
+    "main_report": {
+      "mutant_rows": 1698,
+      "non_control_mutants": 1630,
+      "survivor_rows": 132
+    },
+    "retake_incomplete": true,
+    "rules_1_22_comparison": {
+      "gate_differs_from_main": true,
+      "ids_missing_from_comparison": 212,
+      "ids_only_in_comparison": 163,
+      "mutant_rows": 1649,
+      "same_corpus_in_order": false
+    }
+  },
+  "schema": "vernier.close-verifier-adversarial-audit/1",
+  "strict_typecheck_claim": {
+    "independent_verifier_result": "Success: no issues found in 334 source files",
+    "independent_verifier_scope": "repository-wide strict mypy at the pushed head, reported by the independent verifier",
+    "make_typecheck_covers_src_tests_scripts_cloud": true,
+    "mypy_strict_declared": true,
+    "overclaim_assessment": "not assessed beyond scope, configuration and the verifier's report; no repository-wide rerun was made",
+    "repository_wide_rerun_by_this_audit": "no",
+    "what": "The verifier's strict-typecheck claim is scoped to the pushed head and independently reported there. This audit checks the configuration and carries the scoped claim; it does not rerun repository-wide mypy or turn it into a claim about later trees."
+  },
+  "what": "Adversarial procedural audit of the wave-16 close evidence. Negative rows mean the close evidence is absent, stale or not cascaded; none is a scientific verdict."
+}

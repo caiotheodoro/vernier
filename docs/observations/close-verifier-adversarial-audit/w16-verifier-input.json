@@ -1,0 +1,100 @@
+{
+  "schema": "vernier.close-verifier-adversarial-audit-input/1",
+  "source": {
+    "path": "/home/ubuntu/repos/hillclimb-notes/w16-reports/vernier-verifier.md",
+    "sha256": "79dd99369dd27a1d7c4459a2b98a83bf458146130b7bf03caa15a8524e2a9fb5",
+    "bytes": 19397,
+    "note": "The wave-16 independent verifier report found on disk. The user-facing instruction named a w17-reports path that did not exist when this input was taken; no sentence of the source is edited here."
+  },
+  "integration_head": "e2aeade1dd323d93c058d0de84d11a562cf87cc1",
+  "verdict": "needs-fix",
+  "hosted_runs": [
+    {
+      "id": 47569991540,
+      "head": "724980b4f708adb4871bfb40861de0d93c1d53af",
+      "conclusion": "failure",
+      "validate": "failure",
+      "space": "failure",
+      "history": "success"
+    },
+    {
+      "id": 47571117296,
+      "head": "a88a8b6eeee6230c1fb38cc8cce66f4e9afda2b9",
+      "conclusion": "failure",
+      "validate": "failure",
+      "space": "failure",
+      "history": "success"
+    },
+    {
+      "id": 47571313754,
+      "head": "e2aeade1dd323d93c058d0de84d11a562cf87cc1",
+      "conclusion": "failure",
+      "validate": "failure",
+      "space": "failure",
+      "history": "success"
+    },
+    {
+      "id": 47559219413,
+      "head": "8b7c9bcdb7c75abea5e3aeb0a386efdf5fbfff47",
+      "conclusion": "failure",
+      "validate": "failure",
+      "space": "failure",
+      "history": "success",
+      "kind": "wave-15 rescue"
+    }
+  ],
+  "blocking_findings": [
+    {
+      "id": "B1",
+      "title": "The close is not merely unfinished: all pushed wave-16 heads are red and the red evidence is not yet ledgered"
+    },
+    {
+      "id": "B2",
+      "title": "The held-run owner packet is stale at the committed head"
+    },
+    {
+      "id": "B3",
+      "title": "The registered-boundary retake was incomplete and internally inconsistent"
+    },
+    {
+      "id": "B4",
+      "title": "The real post-delete rehearsal does not hold after the wave-16 content"
+    }
+  ],
+  "nonblocking_findings_note": "The nonblocking rows below are short paraphrases for orientation; the pinned source digest, not these paraphrases, is the authority.",
+  "nonblocking_findings": [
+    {
+      "id": "N1",
+      "title": "The integrator report is fundamentally honest, with selective emphasis"
+    },
+    {
+      "id": "N2",
+      "title": "The integrator worktree contains uncommitted failed rehearsal output"
+    },
+    {
+      "id": "N3",
+      "title": "No person-read, private-comparison, owner-waiver, held-run, Hub-upload or publication owner debt is solved by this wave"
+    },
+    {
+      "id": "N4",
+      "title": "The verifier did not rerun broad validation because completed hosted and rehearsal evidence already existed"
+    }
+  ],
+  "focused_failure_groups": {
+    "held_run_owner_packet_tests": 6,
+    "registered_boundary_fuzz_comparison_tests": 4,
+    "boundary_adoption_decision_entry_tests": 1,
+    "one_word_boolean_pin_tests": 1
+  },
+  "independent_checks": {
+    "typecheck": {
+      "result": "Success: no issues found in 334 source files",
+      "scope": "repository-wide strict mypy at the pushed head, reported by the independent verifier"
+    },
+    "close_chain_status": {
+      "exit_code": 2,
+      "records_not_of_checkout": 7,
+      "next_required_phase": "post-delete-rehearsal"
+    }
+  }
+}
