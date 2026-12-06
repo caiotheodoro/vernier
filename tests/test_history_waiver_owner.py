@@ -26,7 +26,7 @@ import history_waiver_followup as hwf  # noqa: E402
 import history_waiver_owner as hwo  # noqa: E402
 import secret_scan  # noqa: E402
 
-from tests.test_history_waiver_cleanup import _blob_id, _commit, _git, _waiver, repo  # noqa: E402, F401
+from tests.test_history_waiver_cleanup import _blob_id, _commit, _git, _waiver, copy_scripts, repo  # noqa: E402, F401
 from tests.test_history_waiver_followup import _api, _removal_ready  # noqa: E402
 
 _needs_waiver = pytest.mark.skipif(not secret_scan.HISTORY_WAIVERS, reason="the waiver is removed: there is no deletion left to prepare")
@@ -114,8 +114,7 @@ def ready(repo: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path: 
     """`repo`, able to run the removal, with a remote that has every branch, the two scripts
     the runbook calls, and a follow-up record of its own taken on a commit `HEAD` descends from."""
     _removal_ready(repo)
-    for name in ("history_waiver_followup.py", "history_waiver_owner.py"):
-        shutil.copy(_REPO / "scripts" / name, repo / "scripts" / name)
+    copy_scripts(repo, "history_waiver_followup.py", "history_waiver_owner.py")
     (repo / "Makefile").write_text((repo / "Makefile").read_text() + _TARGETS)
     evidence = json.loads((repo / hwc.REPORT_JSON).read_text())
     evidence["head_commit"] = _git(repo, "rev-parse", "HEAD").strip()  # the fixture's placeholder is no commit

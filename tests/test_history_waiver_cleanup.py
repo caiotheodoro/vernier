@@ -13,6 +13,7 @@ file does not trip the scan.
 
 from __future__ import annotations
 
+import ast
 import hashlib
 import json
 import os
@@ -62,6 +63,42 @@ def _waiver(body: str = _FIXTURE) -> secret_scan.HistoryWaiver:
     )
 
 
+def _sibling_imports(source: Path) -> list[str]:
+    """The modules the script imports that exist as sibling files of it: its own dependency fan-out."""
+    tree = ast.parse(source.read_text())
+    names: set[str] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            names.update(alias.name.split(".")[0] for alias in node.names)
+        elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+            names.add(node.module.split(".")[0])
+    return sorted(n + ".py" for n in names if (_REPO / "scripts" / (n + ".py")).is_file())
+
+
+def copy_scripts(root: Path, *names: str) -> None:
+    """Copy the named scripts into the scratch tree, with every sibling module they import,
+    recursively. A scratch subprocess runs the copied script the way the repository runs the real
+    one, so a module the real script can import must be importable there too; a copied list that
+    names the entry points but not their imports is how the rehearsal dies with ModuleNotFoundError
+    while every direct assertion passes (the wave-18 zip repair added `validation_log_zip` to the
+    scanner without this copy following it). A file the fixture already placed is not overwritten:
+    `_removal_ready` rewrites the waiver pins of the scratch `secret_scan.py` and a closure copy
+    must not revert that edit."""
+    queue = list(names)
+    seen: set[str] = set()
+    while queue:
+        name = queue.pop(0)
+        if name in seen:
+            continue
+        seen.add(name)
+        source = _REPO / "scripts" / name
+        destination = root / "scripts" / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        if not destination.exists():
+            shutil.copy(source, destination)
+        queue.extend(sibling for sibling in _sibling_imports(source) if sibling not in seen)
+
+
 @pytest.fixture
 def repo(tmp_path: Path) -> Path:
     """main, plus a branch `side` of two commits: the first holds the key header in a fixture,
@@ -71,7 +108,7 @@ def repo(tmp_path: Path) -> Path:
         (root / sub).mkdir(parents=True)
     _git(root, "init", "-q", "-b", "main")
     # The real scanner and the real docs sections, so the removal patch has something to apply to.
-    shutil.copy(_REPO / hwc.SCAN_PATH, root / hwc.SCAN_PATH)
+    copy_scripts(root, Path(hwc.SCAN_PATH).name)
     (root / "Makefile").write_text("validate: test\n\ntest:\n\tpytest\n")
     _commit(root, "init")
     _git(root, "checkout", "-q", "-b", "side")
@@ -189,8 +226,7 @@ def _with_docs(repo: Path) -> None:
         rollback_rel = source.relative_to(_REPO)
         (repo / rollback_rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(source, repo / rollback_rel)
-    for name in ("owner_decision_dossier.py", "post_delete_cascade.py"):
-        shutil.copy(_REPO / "scripts" / name, repo / "scripts" / name)
+    copy_scripts(repo, "owner_decision_dossier.py", "post_delete_cascade.py")
     _commit(repo, "docs")
 
 

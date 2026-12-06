@@ -26,7 +26,7 @@ import history_waiver_followup as hwf  # noqa: E402
 import owner_decision_dossier as odd  # noqa: E402
 import secret_scan  # noqa: E402
 
-from tests.test_history_waiver_cleanup import _blob_id, _commit, _git, _waiver, _with_docs, repo  # noqa: E402, F401
+from tests.test_history_waiver_cleanup import _blob_id, _commit, _git, _waiver, _with_docs, copy_scripts, repo  # noqa: E402, F401
 
 # --- the Makefile, by rule ------------------------------------------------------------------------
 
@@ -155,8 +155,7 @@ def _copy_owner_cascade_fixture(root: Path) -> None:
         rollback_rel = source.relative_to(_REPO)
         (root / rollback_rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(source, root / rollback_rel)
-    for name in ("owner_decision_dossier.py", "post_delete_cascade.py", "validation_log.py"):
-        shutil.copy(_REPO / "scripts" / name, root / "scripts" / name)
+    copy_scripts(root, "owner_decision_dossier.py", "post_delete_cascade.py", "validation_log.py")
 
 
 def _removal_ready(root: Path) -> None:
@@ -175,7 +174,7 @@ def _removal_ready(root: Path) -> None:
         assert scan.count(old) == 1
         scan = scan.replace(old, new)
     (root / hwc.SCAN_PATH).write_text(scan)
-    shutil.copy(_REPO / "scripts" / "history_waiver_cleanup.py", root / "scripts" / "history_waiver_cleanup.py")
+    copy_scripts(root, "history_waiver_cleanup.py")
     (root / hwc.DECISIONS_DOC).write_text("# Decisions\n\n## D001 — first (2026-01-01 UTC)\n\nText.\n")
     (root / "Makefile").write_text((root / "Makefile").read_text() + "\nspace-stats:\n\t@true\n")
     (root / ".gitignore").write_text("__pycache__/\n")
