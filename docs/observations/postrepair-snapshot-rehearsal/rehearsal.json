@@ -1,0 +1,87 @@
+{
+ "lane_head_at_clone": "8104946be5b91b0400ca157ff956a7d3e8ae935b",
+ "outcome": {
+  "invalidation_detected_before_retake": true,
+  "negative_control_breaks_fixed_point": true,
+  "postcommit_fixed_point_ok": true,
+  "precommit_fixed_point_ok": true,
+  "rehearsal_holds": true,
+  "snapshot_commit_exactly_four_files": true,
+  "snapshot_commit_message": "integration: retake publish plan and availability snapshot"
+ },
+ "probe_writes": "simulated",
+ "rehearsed_at": "2026-12-06T20:40:09+00:00",
+ "schema": 1,
+ "simulation_note": "the two network probe writes are stand-ins: only the commit and timestamp fields of the two .json files were edited, and both .md files were regenerated with the genuine offline renderers; the invalidation detection, the fixed-point checks, the exact-four-file commit discipline and the negative control are the genuine scripts running on a genuine git clone",
+ "source_head": "1b26f8975773c8613152c83c5438ef410383f2f1",
+ "steps": [
+  {
+   "name": "simulated-composition-repair",
+   "note": "one content commit after the snapshot head, standing in for integration repairs"
+  },
+  {
+   "copied": true,
+   "name": "space-build-carried",
+   "note": "space/dist copied; no rehearsal commit touches a Space build input"
+  },
+  {
+   "branch": "postrepair-rehearsal-close",
+   "head": "1b26f8975773c8613152c83c5438ef410383f2f1",
+   "name": "content-head-pushed"
+  },
+  {
+   "errors": [
+    "commits after the snapshot head changed files outside the four snapshot files: docs/rehearsal-composition-repair.txt"
+   ],
+   "exit_code": 1,
+   "expect": "nonempty errors naming commits outside the four snapshot files",
+   "mode": "postcommit",
+   "name": "invalidation-detected",
+   "ok": false
+  },
+  {
+   "name": "simulated-probe-writes",
+   "notes": [
+    "docs/HF-PUBLISH-PLAN.json: built_from_commit set to scratch head 1b26f8975773 (simulated probe write)",
+    "docs/AVAILABILITY.json: compared_against_commit set to scratch head 1b26f8975773 (simulated probe write)"
+   ]
+  },
+  {
+   "errors": [],
+   "exit_code": 0,
+   "mode": "precommit",
+   "name": "precommit-fixed-point",
+   "ok": true
+  },
+  {
+   "commit": "7a0df4766070cc0eaeee27b723205501153757ec",
+   "exactly_the_four_files": true,
+   "files": [
+    "docs/AVAILABILITY.json",
+    "docs/AVAILABILITY.md",
+    "docs/HF-PUBLISH-PLAN.json",
+    "docs/HF-PUBLISH-PLAN.md"
+   ],
+   "message": "integration: retake publish plan and availability snapshot",
+   "name": "snapshot-commit"
+  },
+  {
+   "errors": [],
+   "exit_code": 0,
+   "mode": "postcommit",
+   "name": "postcommit-fixed-point",
+   "ok": true
+  },
+  {
+   "errors": [
+    "commits after the snapshot head changed files outside the four snapshot files: docs/rehearsal-negative-control.txt"
+   ],
+   "exit_code": 1,
+   "expect": "the fixed point breaks again on one further content commit",
+   "mode": "postcommit",
+   "name": "negative-control-invalidation",
+   "ok": false
+  }
+ ],
+ "upload_or_publication": "none: every step is local; the only remote is a scratch bare repository"
+}
