@@ -53,7 +53,7 @@ def repo(tmp_path: Path) -> Path:
     _git(root, "init", "-q", "-b", "main")
     (root / ".gitignore").write_text("docs/private/\n")
     (root / "README.md").write_text("A public sentence that is comfortably longer than forty characters.\n")
-    for tool in pc.TOOLS:
+    for tool in (*pc.TOOLS, *pc.TOOL_DEPENDENCIES):
         shutil.copy(_ROOT / tool, root / tool)
     _commit(root, "init")
     return root
@@ -434,6 +434,7 @@ def test_makefile_targets_and_hook_run_the_script() -> None:
         assert f"\n{target}:" in makefile
     assert "check-privacy-compare" in (_ROOT / "scripts" / "pre-commit").read_text()
 
-def test_the_protocol_tools_include_the_validation_log_zip_dependency() -> None:
+def test_scratch_operators_receive_the_validation_log_zip_dependency() -> None:
     """privacy_gate and secret_scan import the zip reader; scratch operators must receive it."""
-    assert "scripts/validation_log_zip.py" in pc.TOOLS
+    assert "scripts/validation_log_zip.py" in pc.TOOL_DEPENDENCIES
+    assert "scripts/validation_log_zip.py" not in pc.TOOLS

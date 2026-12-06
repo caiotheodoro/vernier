@@ -1218,7 +1218,7 @@ def _scratch_repo(base: Path, name: str = "operator") -> Path:
     (root / ".gitignore").write_text("docs/private/\n")
     (root / "README.md").write_text("A public sentence that has nothing to do with any private file at all.\n")
     (root / "docs" / "INDEX.md").write_text("A public document, so that a clone has a docs directory to write into.\n")
-    for tool in ABSENCE_TOOLS:
+    for tool in (*ABSENCE_TOOLS, *pc.TOOL_DEPENDENCIES):
         shutil.copy(_REPO_ROOT / tool, root / tool)
     pc._st_git(root, "add", "-A")
     pc._st_git(root, "commit", "-q", "-m", "init")
