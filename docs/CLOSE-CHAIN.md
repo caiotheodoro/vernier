@@ -59,6 +59,8 @@ places where a step silently undoes an earlier one:
 
 Three pushes: the head the snapshots are taken on (red on GitHub by construction: the snapshots are stale on it), the candidate, and the closed head. A hosted run of the candidate that ends red sends the order back to `content` for the fix, and to `ci-runs-record` and `ci-red-ledger` for that run, before a new absence record: the ledger cannot be touched after it.
 
+Push admission is executable, not memory. `python3 scripts/close_chain.py push-check push-1` requires only the records that can be of the snapshot head; it deliberately does not require the two dated snapshots, their continuity record or the owner dossier, which cannot describe that head before it exists. `push-check push-2` requires those post-snapshot records too, together with the settled ledger, privacy absence record and paper stamp. `push-check push-3` requires every record. The first admission set is an exception caused by commit ordering, not a licence for a later push to carry the same staleness. Every admission also asks the close-integration checklist and adversarial-audit freshness checks; the close automation retakes both immediately after the red ledger, before the offline settlement gate and privacy absence record.
+
 ## The records
 
 | Record | Files | A change here makes it stale | Tolerated | Gate | Why |
@@ -163,6 +165,7 @@ Each is walked by `violations` and must be refused with the lines shown; `check`
 ```
 make check-close-chain                 # offline, pure: the order is clean, every refused order is refused, this page is current
 make close-chain-status                # offline, writes nothing: which record is not of this checkout, and the next phase
+make close-push-check PUSH=push-2      # offline, writes nothing: refuse the push if a required generated record is stale
 make close-chain-impact SINCE=<rev>    # offline: which records the commits since <rev> make stale, and the phases to run again
 make check-paper-read-accounts         # offline, in validate: the page accounts are what the committed records give (CLOSE=1 refuses a clone that cannot compare)
 ```

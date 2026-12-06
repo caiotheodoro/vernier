@@ -56,7 +56,7 @@ import sys
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, Mapping
 
 import close_verifier_audit_inputs as cva
 import owner_decision_dossier as odd
@@ -253,6 +253,46 @@ VALIDATE_HELD = ("space-stats", "removal-patch", "post-delete-rehearsal", "runbo
 # state, not a record this order can have retaken.
 PRE_PUSH_VALIDATE_HELD = tuple(key for key in VALIDATE_HELD if key not in ("hf-plan", "availability", "owner-decision-dossier"))
 ALL_RECORDS = tuple(r.key for r in RECORDS)
+SNAPSHOT_ORDERED_RECORDS = ("hf-plan", "availability", "hf-plan-continuity", "owner-decision-dossier")
+
+
+def _dedupe(keys: Iterable[str]) -> tuple[str, ...]:
+    """Keys in first-use order. The push tables are data, so duplication is a table bug."""
+    out: list[str] = []
+    for key in keys:
+        if key not in out:
+            out.append(key)
+    return tuple(out)
+
+
+# The executable admission set for each push. `Phase.requires` is the minimum the path walk
+# needs; the push gate is deliberately stricter for the candidate and the closed head because
+# a push is the point of no return after which staleness is hosted evidence. In particular
+# push-2 is admitted only when the post-snapshot owner dossier, the two dated snapshots and
+# their continuity record all stand: a red push-1 may carry those records stale by construction,
+# but a candidate may not.
+PUSH_GATE_RECORDS = {
+    "push-1": PRE_PUSH_VALIDATE_HELD,
+    "push-2": _dedupe((*VALIDATE_HELD, "hf-plan-continuity", "ci-red-ledger", "privacy-absence", "paper-stamp")),
+    "push-3": ALL_RECORDS,
+}
+
+# Generated close-evidence artifacts that are not close records in their own right but are
+# inside `make test`. The ledger phase can make both stale; the automation retakes them after
+# the ledger, and every push admission asks their checks so an operator who bypassed that step
+# cannot push the staleness silently.
+PROCEDURAL_GENERATED_CHECKS: tuple[tuple[str, tuple[str, ...], str], ...] = (
+    (
+        "close-integration-checklist",
+        ("scripts/close_integration_checklist.py", "check"),
+        "make close-integration-checklist",
+    ),
+    (
+        "close-verifier-adversarial-audit",
+        ("scripts/close_verifier_adversarial_audit.py", "--check"),
+        "make close-verifier-adversarial-audit",
+    ),
+)
 
 CONTENT = Phase(
     "content", "merges, decision entries (the integration's own included), tests, the evidence archive, handoff prose, `make ci-runs-status`",
@@ -330,6 +370,83 @@ ORDER: tuple[Phase, ...] = (
     CONTENT, PAPER_ACCOUNTS_PHASE, SPACE_STATS, REMOVAL_PATCH, POST_DELETE, RUNBOOK, WAIVER_OWNER_PACKAGE_PHASE, AUDIT_PRE_PUSH_PHASE, PUSH_SNAPSHOT_HEAD, SNAPSHOTS, CONTINUITY_PHASE,
     OWNER_DOSSIER_PHASE, RUN_RECORD_PHASE, LEDGER_PHASE, AUDIT_AFTER_LEDGER_PHASE, RUNS_SETTLED, CHECKLIST_PHASE, ABSENCE_PHASE, STAMP_PHASE, PUSH_CANDIDATE, CLOSE_RECORD, CLOSE_STAMP, PUSH_CLOSED, CLOSED,
 )  # fmt: skip
+
+
+# --- executable push admission --------------------------------------------------------------------
+
+
+def push_gate_table_errors() -> list[str]:
+    """Pure. The executable admission tables agree with the close order they enforce.
+
+    The first pushed head is the one place the dated snapshots and the dossier may be stale:
+    those records cannot name a commit before it exists. The candidate and closed heads have no
+    such excuse. This function is deliberately conservative: a record admitted by the table
+    must exist, be retaken before that push, and include every record the push phase already
+    declares as required.
+    """
+    out: list[str] = []
+    pushes = [phase for phase in ORDER if phase.push]
+    if set(PUSH_GATE_RECORDS) != {phase.key for phase in pushes}:
+        out.append(f"push admission keys are {sorted(PUSH_GATE_RECORDS)}, not the order's pushes {[p.key for p in pushes]}")
+    keys = [phase.key for phase in ORDER]
+    retaken_at: dict[str, int] = {}
+    for index, phase in enumerate(ORDER):
+        for key in phase.retakes:
+            retaken_at.setdefault(key, index)
+    for phase in pushes:
+        required = PUSH_GATE_RECORDS.get(phase.key, ())
+        if len(required) != len(set(required)):
+            out.append(f"`{phase.key}` admission records contain a duplicate")
+        for key in required:
+            if key not in BY_RECORD:
+                out.append(f"`{phase.key}` admission names `{key}`, which is not a record")
+            elif retaken_at.get(key, len(keys)) >= keys.index(phase.key):
+                out.append(f"`{phase.key}` requires `{key}`, but no earlier phase retakes it")
+        for key in phase.requires:
+            if key not in required:
+                out.append(f"`{phase.key}` declares `{key}` as required, but executable admission omits it")
+    first = PUSH_GATE_RECORDS.get("push-1", ())
+    candidate = PUSH_GATE_RECORDS.get("push-2", ())
+    closed = PUSH_GATE_RECORDS.get("push-3", ())
+    for key in SNAPSHOT_ORDERED_RECORDS:
+        if key in first:
+            out.append(f"push-1 admission requires `{key}`, which cannot describe that head before it is pushed")
+        if key not in candidate:
+            out.append(f"push-2 admission omits post-snapshot record `{key}`")
+    if closed != ALL_RECORDS:
+        out.append("push-3 admission is not every close record")
+    return out
+
+
+def push_refusals(
+    stale: Mapping[str, Sequence[str]],
+    push_key: str,
+    procedural: Sequence[Mapping[str, Any]] = (),
+) -> list[str]:
+    """Pure. Why `push_key` may not happen on a tree with these record standings.
+
+    A missing record key is a refusal, not a pass: admission is positive evidence that every
+    required generated artifact was evaluated as current. The caller supplies the standings so
+    this function is testable without a repository. `procedural` rows are the already-executed
+    freshness checks of close-evidence artifacts that are not close records themselves.
+    """
+    if push_key not in PUSH_GATE_RECORDS:
+        raise ValueError(f"unknown push `{push_key}`; expected one of {', '.join(PUSH_GATE_RECORDS)}")
+    out: list[str] = []
+    for key in PUSH_GATE_RECORDS[push_key]:
+        if key not in stale:
+            out.append(f"`{push_key}` needs `{key}`, which was not evaluated")
+            continue
+        for reason in stale[key]:
+            out.append(f"`{push_key}` needs `{key}`, which is not of this checkout: {reason}")
+    for row in procedural:
+        reasons = [str(reason) for reason in row.get("why_not", [])]
+        for reason in reasons:
+            out.append(
+                f"`{push_key}` needs generated artifact `{row.get('check')}` to be current: {reason}; "
+                f"retake it with `{row.get('retake')}` after the red-ledger retake and before the privacy absence record"
+            )
+    return out
 
 
 # --- the walk -------------------------------------------------------------------------------------
@@ -572,6 +689,7 @@ def table_errors() -> list[str]:
             owners = [r.key for r in RECORDS if _bare(write) in r.files]
             if owners and not set(owners) & set(phase.retakes) and phase.key != "ci-runs-record":
                 out.append(f"phase `{phase.key}` writes {write}, a file of `{owners[0]}`, and does not retake it")
+    out += push_gate_table_errors()
     return out
 
 
@@ -680,6 +798,20 @@ def standings(root: Path) -> dict[str, list[str]]:
     return {key: out.get(key, []) for key in ALL_RECORDS}
 
 
+def procedural_generated_rows(root: Path) -> list[dict[str, Any]]:
+    """Offline freshness rows for generated close-evidence artifacts outside the record table.
+
+    Each row is produced by that artifact's own check, never by a simpler proxy here. A string
+    `stands` field is deliberate: the machine-readable push report needs no JSON boolean.
+    """
+    rows: list[dict[str, Any]] = []
+    for key, argv, retake in PROCEDURAL_GENERATED_CHECKS:
+        code, last = _ask(root, *argv)
+        why = [] if code == 0 else [f"`python3 {' '.join(argv)}` exits {code}: {last}"]
+        rows.append({"check": key, "command": " ".join(argv), "retake": retake, "stands": "yes" if code == 0 else "no", "why_not": why})
+    return rows
+
+
 # What a gate printed for a record that stands, where "of this checkout" alone would say too
 # little: the page accounts stand when they are honest, which a stale candidate record and a
 # count of no read by a person both are. Filled by `standings`, printed by `print_status`.
@@ -689,6 +821,55 @@ STANDING_SAYS: dict[str, str] = {}
 def next_phase(stale: dict[str, list[str]], order: Sequence[Phase] = ORDER) -> Phase | None:
     """The first phase of the order that retakes a record which is not of this checkout."""
     return next((p for p in order if any(stale.get(key) for key in p.retakes)), None)
+
+
+def push_report(root: Path, push_key: str) -> dict[str, Any]:
+    """The executable admission report for one push. Offline and writes nothing.
+
+    The report is machine-readable but intentionally uses `stands` as the strings `yes`/`no`
+    rather than JSON booleans, in the same style as the owner dossier: it is operational
+    evidence, not a registered record, and no boolean is needed. `standings` asks each record's
+    own gate; this function does not restate freshness with a weaker rule of its own.
+    """
+    stale = standings(root)
+    procedural = procedural_generated_rows(root)
+    refusals = push_refusals(stale, push_key, procedural)
+    rows = [
+        {
+            "record": key,
+            "stands": "no" if stale.get(key) else "yes",
+            "why_not": list(stale.get(key, [])),
+        }
+        for key in PUSH_GATE_RECORDS[push_key]
+    ]
+    return {
+        "schema": "vernier.close-push-admission/1",
+        "push": push_key,
+        "branch": _git(root, "symbolic-ref", "--short", "-q", "HEAD"),
+        "head": _git(root, "rev-parse", "HEAD"),
+        "required_records": rows,
+        "procedural_generated_artifacts": procedural,
+        "refusals": refusals,
+        "admission": "refused" if refusals else "admitted",
+        "rule": (
+            "push-1 may carry the dated snapshots, their continuity record and the owner dossier stale because "
+            "they cannot describe the head before it exists; push-2 and push-3 may not carry any required generated record stale"
+        ),
+    }
+
+
+def print_push_check(root: Path, push_key: str, *, as_json: bool = False) -> int:
+    """Print `push_report`; exit 1 exactly when the push is refused."""
+    report = push_report(root, push_key)
+    if as_json:
+        print(json.dumps(report, indent=1, sort_keys=True))
+    elif report["refusals"]:
+        print(f"close-push-check {push_key}: REFUSING")
+        for refusal in report["refusals"]:
+            print(f"  {refusal}")
+    else:
+        print(f"close-push-check {push_key}: admitted; {len(report['required_records'])} required record(s) stand")
+    return 1 if report["refusals"] else 0
 
 
 def print_status(root: Path) -> int:
@@ -739,6 +920,8 @@ def render() -> str:
         "",
         "Three pushes: the head the snapshots are taken on (red on GitHub by construction: the snapshots are stale on it), the candidate, and the closed head. A hosted run of the candidate that ends red sends the order back to `content` for the fix, and to `ci-runs-record` and `ci-red-ledger` for that run, before a new absence record: the ledger cannot be touched after it.",
         "",
+        "Push admission is executable, not memory. `python3 scripts/close_chain.py push-check push-1` requires only the records that can be of the snapshot head; it deliberately does not require the two dated snapshots, their continuity record or the owner dossier, which cannot describe that head before it exists. `push-check push-2` requires those post-snapshot records too, together with the settled ledger, privacy absence record and paper stamp. `push-check push-3` requires every record. The first admission set is an exception caused by commit ordering, not a licence for a later push to carry the same staleness. Every admission also asks the close-integration checklist and adversarial-audit freshness checks; the close automation retakes both immediately after the red ledger, before the offline settlement gate and privacy absence record.",
+        "",
         "## The records",
         "",
         "| Record | Files | A change here makes it stale | Tolerated | Gate | Why |",
@@ -766,6 +949,7 @@ def render() -> str:
         "```",
         "make check-close-chain                 # offline, pure: the order is clean, every refused order is refused, this page is current",
         "make close-chain-status                # offline, writes nothing: which record is not of this checkout, and the next phase",
+        "make close-push-check PUSH=push-2      # offline, writes nothing: refuse the push if a required generated record is stale",
         "make close-chain-impact SINCE=<rev>    # offline: which records the commits since <rev> make stale, and the phases to run again",
         "make check-paper-read-accounts         # offline, in validate: the page accounts are what the committed records give (CLOSE=1 refuses a clone that cannot compare)",
         "```",
@@ -788,6 +972,9 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("check")
     sub.add_parser("status")
+    push = sub.add_parser("push-check")
+    push.add_argument("push", choices=tuple(PUSH_GATE_RECORDS))
+    push.add_argument("--json", action="store_true")
     imp = sub.add_parser("impact")
     imp.add_argument("paths", nargs="*")
     imp.add_argument("--since", default=None)
@@ -807,6 +994,8 @@ def main(argv: list[str] | None = None) -> int:
         return 1 if errors else 0
     if args.command == "status":
         return print_status(root)
+    if args.command == "push-check":
+        return print_push_check(root, args.push, as_json=args.json)
     if args.command == "impact":
         paths = list(args.paths)
         if args.since:

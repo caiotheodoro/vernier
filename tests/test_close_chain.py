@@ -422,6 +422,68 @@ def test_next_phase_is_the_first_in_the_order_that_retakes_a_stale_record() -> N
     assert cc.next_phase(none | {"ci-run-record": ["x"]}) is cc.CLOSE_RECORD
 
 
+# --- executable push admission --------------------------------------------------------------------
+
+
+def test_push_admission_tables_are_sound_and_distinguish_the_snapshot_head_from_later_pushes() -> None:
+    """push-1 has a principled exception because the snapshots cannot name their own commit;
+    push-2 and push-3 have no such exception. The candidate admission is stricter than the bare
+    path-walk requirement precisely so a stale availability snapshot or owner dossier cannot be
+    carried silently onto the head that is supposed to validate green."""
+    assert cc.push_gate_table_errors() == []
+    assert cc.PUSH_GATE_RECORDS["push-1"] == cc.PRE_PUSH_VALIDATE_HELD
+    for key in cc.SNAPSHOT_ORDERED_RECORDS:
+        assert key not in cc.PUSH_GATE_RECORDS["push-1"]
+        assert key in cc.PUSH_GATE_RECORDS["push-2"]
+    assert {"ci-red-ledger", "privacy-absence", "paper-stamp"} <= set(cc.PUSH_GATE_RECORDS["push-2"])
+    assert cc.PUSH_GATE_RECORDS["push-3"] == cc.ALL_RECORDS
+    for phase in cc.ORDER:
+        if phase.push:
+            assert set(phase.requires) <= set(cc.PUSH_GATE_RECORDS[phase.key])
+
+
+def test_push_refusals_name_the_stale_snapshot_or_dossier_and_never_pass_an_unevaluated_record() -> None:
+    none: dict[str, list[str]] = {key: [] for key in cc.ALL_RECORDS}
+    assert cc.push_refusals(none, "push-2") == []
+    stale = none | {"availability": ["docs/AVAILABILITY.json is not of this checkout"]}
+    assert cc.push_refusals(stale, "push-1") == []
+    refused = cc.push_refusals(stale, "push-2")
+    assert len(refused) == 1 and "`push-2` needs `availability`" in refused[0] and "not of this checkout" in refused[0]
+    dossier = none | {"owner-decision-dossier": ["the dossier pins older snapshot bytes"]}
+    assert any("owner-decision-dossier" in line for line in cc.push_refusals(dossier, "push-2"))
+    missing = cc.push_refusals({}, "push-2")
+    assert missing and all("was not evaluated" in line for line in missing)
+    procedural = [{"check": "close-integration-checklist", "why_not": ["check exits 1"], "retake": "make close-integration-checklist"}]
+    procedural_refusal = cc.push_refusals(none, "push-2", procedural)
+    assert len(procedural_refusal) == 1
+    assert "generated artifact `close-integration-checklist`" in procedural_refusal[0]
+    assert "after the red-ledger retake and before the privacy absence record" in procedural_refusal[0]
+    with pytest.raises(ValueError, match="unknown push"):
+        cc.push_refusals(none, "push-4")
+
+
+def test_the_machine_readable_push_report_is_admission_evidence_and_writes_nothing(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    standings: dict[str, list[str]] = {key: [] for key in cc.ALL_RECORDS}
+    standings["availability"] = ["stale snapshot"]
+    monkeypatch.setattr(cc, "standings", lambda _root: standings)
+    monkeypatch.setattr(
+        cc,
+        "procedural_generated_rows",
+        lambda _root: [{"check": "close-integration-checklist", "command": "check", "retake": "retake", "stands": "yes", "why_not": []}],
+    )
+    monkeypatch.setattr(cc, "_git", lambda _root, *args: "branch-name" if args[0] == "symbolic-ref" else "f" * 40)
+    report = cc.push_report(_ROOT, "push-2")
+    assert report["schema"] == "vernier.close-push-admission/1"
+    assert report["admission"] == "refused"
+    assert report["branch"] == "branch-name"
+    row = next(row for row in report["required_records"] if row["record"] == "availability")
+    assert row["stands"] == "no" and row["why_not"] == ["stale snapshot"]
+    assert report["procedural_generated_artifacts"][0]["check"] == "close-integration-checklist"
+    assert cc.print_push_check(_ROOT, "push-2", as_json=True) == 1
+    printed = json.loads(capsys.readouterr().out)
+    assert printed["push"] == "push-2" and printed["refusals"]
+
+
 # --- the two gates of a closed head, asked in a scratch repository --------------------------------
 
 

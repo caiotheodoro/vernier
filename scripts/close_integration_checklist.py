@@ -57,6 +57,8 @@ CI_RED = "docs/CI-RED-HISTORY.json"
 
 FIRST_PUSH_GATE = ce.FIRST_PUSH_GATE
 CANDIDATE_GREEN_GATE = ce.CANDIDATE_GREEN_GATE
+PUSH2_FRESHNESS_GATE = ce.PUSH2_FRESHNESS_GATE
+PUSH3_FRESHNESS_GATE = ce.PUSH3_FRESHNESS_GATE
 
 # The dependency chain the lane is executed in: post-delete rehearsal, then the runbook and
 # owner package, then the pushes/snapshots/dossier/run-record/red-ledger/privacy/stamp/close
@@ -73,9 +75,8 @@ ORDERING_INVARIANTS: tuple[tuple[str, str, str], ...] = (
     ("owner-decision-dossier", "ci-runs-record", "the dossier retake precedes the run-record/privacy tail"),
     (FIRST_PUSH_GATE, "ci-runs-record", "the listing is not read while any pushed head's run is unfinished"),
     ("ci-runs-record", "ci-red-ledger", "the listing is retaken before the ledger so every finished red run is in view"),
-    ("ci-red-ledger", "close-integration-checklist", "the checklist is retaken after the ledger whose red-run coverage it renders"),
-    ("close-integration-checklist", "close-verifier-adversarial-audit", "the adversarial audit is retaken after the same ledger before settlement"),
-    ("close-verifier-adversarial-audit", "close-runs-settled", "both ledger-moved procedural artifacts are retaken before settlement"),
+    ("ci-red-ledger", "close-verifier-adversarial-audit-after-ledger", "the adversarial audit is retaken after the ledger whose red-run coverage it compares"),
+    ("close-verifier-adversarial-audit-after-ledger", "close-runs-settled", "the ledger-moved audit retake is before settlement"),
     ("ci-red-ledger", "close-runs-settled", "settlement is proven after the ledger, never before it"),
     ("ci-red-ledger", "close-integration-checklist", "the checklist is regenerated after the ledger whose state it enumerates"),
     ("close-runs-settled", "close-integration-checklist", "the checklist is of the settled ledger, not of one a refused gate still owes"),
@@ -83,11 +84,13 @@ ORDERING_INVARIANTS: tuple[tuple[str, str, str], ...] = (
     ("close-runs-settled", "privacy-absence", "the absence record is committed after the ledger is settled"),
     ("ci-red-ledger", "privacy-absence", "the ledger is never retaken after the absence record or the close"),
     ("privacy-absence", "paper-stamp", "the stamp names the content commit the absence record is part of"),
-    ("paper-stamp", "push-2", "the candidate carries the final stamp"),
+    ("paper-stamp", PUSH2_FRESHNESS_GATE, "the candidate freshness gate is after the final stamp"),
+    (PUSH2_FRESHNESS_GATE, "push-2", "the candidate cannot be pushed before its generated-record admission check"),
     ("push-2", CANDIDATE_GREEN_GATE, "the candidate's own run is the only run the green gate reads"),
     (CANDIDATE_GREEN_GATE, "ci-record-close", "the close command is behind the green-only gate; completed alone is not green"),
     ("ci-record-close", "ci-record-close-stamp", "the close's run-record commit is followed by the second stamp"),
-    ("ci-record-close-stamp", "push-3", "the closed head is pushed only after both close commits exist"),
+    ("ci-record-close-stamp", PUSH3_FRESHNESS_GATE, "the closed-head freshness gate is after the second stamp"),
+    (PUSH3_FRESHNESS_GATE, "push-3", "the closed head cannot be pushed before its generated-record admission check"),
     ("push-3", "closed", "the offline closed-head checks are last; push-3's own run stays owed"),
 )
 
@@ -159,6 +162,8 @@ def green_gate_findings(rows: Sequence[dict[str, Any]] | None = None) -> list[st
 def _kind(key: str, phase: cc.Phase | None) -> str:
     if key in (FIRST_PUSH_GATE, CANDIDATE_GREEN_GATE):
         return "hosted-gate"
+    if key in (PUSH2_FRESHNESS_GATE, PUSH3_FRESHNESS_GATE):
+        return "offline-gate"
     if phase is None:
         return "gate"
     if phase.push:
@@ -181,24 +186,30 @@ def _proceed(key: str, phase: cc.Phase | None) -> str:
             "the newest candidate run is status `completed` AND conclusion `success`; every other answer is red "
             "or unfinished and refuses the close — `completed` alone is never green"
         )
+    if key == PUSH2_FRESHNESS_GATE:
+        return "`make close-push-check PUSH=push-2` exits 0; it writes nothing"
+    if key == PUSH3_FRESHNESS_GATE:
+        return "`make close-push-check PUSH=push-3` exits 0; it writes nothing"
     if phase is None:
         return "the gate's own checks exit 0"
     if phase.push:
         if key == "push-2":
             return (
-                "every validate-held record is of this head, the ledger is settled behind it, the absence record "
-                "and stamp are the last two content commits; the push starts a hosted run that owes the green gate"
+                "`make close-push-check PUSH=push-2` exits 0: every validate-held record is of this head, including "
+                "the post-snapshot owner dossier and availability snapshot; the ledger is settled behind it, the absence "
+                "record and stamp are the last two content commits; the push starts a hosted run that owes the green gate"
             )
         if key == "push-3":
-            return "both close commits exist; the closed head's own run remains owed to the next reading"
+            return (
+                "`make close-push-check PUSH=push-3` exits 0: both close commits exist and every close record stands; "
+                "the closed head's own run remains owed to the next reading"
+            )
         return "the validate-held records this push carries are of this head"
     if phase.key == "ci-runs-record":
         return "only after the run of every pushed head has finished; retakes carry forward every branch the record names"
     if phase.key == "ci-red-ledger":
         return "`make check-ci-red-history STRICT=1` exits 0; every finished non-success run is copied exactly once"
-    if phase.key == "close-integration-checklist":
-        return "the checklist is regenerated only after the ledger it renders; its own check exits 0 before settlement continues"
-    if phase.key == "close-verifier-adversarial-audit":
+    if phase.key == "close-verifier-adversarial-audit-after-ledger":
         return "the audit is regenerated after the same ledger move; its own check exits 0 before settlement continues"
     if phase.key == "close-runs-settled":
         return "refuses while a red run is unledgered, a listed run is unfinished, or a closed head's run is in no record"
@@ -223,6 +234,10 @@ def steps() -> list[dict[str, Any]]:
     """One row per step of the wide close order, derived from the composed phase objects."""
     by_key = {phase.key: phase for phase in cc.ORDER}
     rows: list[dict[str, Any]] = []
+    commands = {
+        PUSH2_FRESHNESS_GATE: "make close-push-check PUSH=push-2",
+        PUSH3_FRESHNESS_GATE: "make close-push-check PUSH=push-3",
+    }
     for index, key in enumerate(wide_order(), 1):
         phase = by_key.get(key)
         rows.append(
@@ -230,7 +245,7 @@ def steps() -> list[dict[str, Any]]:
                 "step": index,
                 "key": key,
                 "kind": _kind(key, phase),
-                "command": phase.command if phase is not None else "(observe the hosted run; write nothing)",
+                "command": phase.command if phase is not None else commands.get(key, "(observe the hosted run; write nothing)"),
                 "requires": list(phase.requires) if phase is not None else [],
                 "retakes": list(phase.retakes) if phase is not None else [],
                 "proceed_only_when": _proceed(key, phase),

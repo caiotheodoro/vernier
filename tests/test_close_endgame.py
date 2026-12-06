@@ -24,28 +24,43 @@ def test_the_narrow_tail_is_the_exact_record_ledger_privacy_stamp_push_order() -
     assert ce.narrow_tail() == (
         "ci-runs-record",
         "ci-red-ledger",
+<<<<<<< HEAD
         "close-integration-checklist",
         "close-verifier-adversarial-audit-after-ledger",
+||||||| aabe389
+=======
+        ce.PROCEDURAL_ARTIFACTS,
+>>>>>>> origin/hillclimb/w19/vernier-owner-dossier-availability-order-repair
         "close-runs-settled",
         "close-integration-checklist",
         "privacy-absence",
         "paper-stamp",
+        ce.PUSH2_FRESHNESS_GATE,
         "push-2",
         ce.CANDIDATE_GREEN_GATE,
         "ci-record-close",
         "ci-record-close-stamp",
+        ce.PUSH3_FRESHNESS_GATE,
         "push-3",
         "closed",
     )
     tail = ce.narrow_tail()
+<<<<<<< HEAD
     assert tail.index("ci-runs-record") < tail.index("ci-red-ledger") < tail.index("close-integration-checklist") < tail.index("privacy-absence") < tail.index("paper-stamp") < tail.index("push-2")
     assert tail.index(ce.CANDIDATE_GREEN_GATE) < tail.index("ci-record-close") < tail.index("ci-record-close-stamp") < tail.index("push-3")
+||||||| aabe389
+    assert tail.index("ci-runs-record") < tail.index("ci-red-ledger") < tail.index("privacy-absence") < tail.index("paper-stamp") < tail.index("push-2")
+    assert tail.index(ce.CANDIDATE_GREEN_GATE) < tail.index("ci-record-close") < tail.index("ci-record-close-stamp") < tail.index("push-3")
+=======
+    assert tail.index("ci-runs-record") < tail.index("ci-red-ledger") < tail.index(ce.PROCEDURAL_ARTIFACTS) < tail.index("privacy-absence") < tail.index("paper-stamp") < tail.index(ce.PUSH2_FRESHNESS_GATE) < tail.index("push-2")
+    assert tail.index(ce.CANDIDATE_GREEN_GATE) < tail.index("ci-record-close") < tail.index("ci-record-close-stamp") < tail.index(ce.PUSH3_FRESHNESS_GATE) < tail.index("push-3")
+>>>>>>> origin/hillclimb/w19/vernier-owner-dossier-availability-order-repair
 
 
 def test_the_wide_endgame_is_the_whole_close_order_with_explicit_run_gates() -> None:
     wide = ce.endgame_order(wide_fix=True)
     close_keys = [phase.key for phase in cc.ORDER]
-    assert [key for key in wide if key not in {ce.FIRST_PUSH_GATE, ce.CANDIDATE_GREEN_GATE}] == close_keys
+    assert [key for key in wide if key not in {ce.FIRST_PUSH_GATE, ce.CANDIDATE_GREEN_GATE, ce.PROCEDURAL_ARTIFACTS, ce.PUSH2_FRESHNESS_GATE, ce.PUSH3_FRESHNESS_GATE}] == close_keys
     assert wide.index("push-1") < wide.index(ce.FIRST_PUSH_GATE) < wide.index("ci-runs-record")
     assert wide.index("owner-decision-dossier") < wide.index("ci-runs-record") < wide.index("privacy-absence")
     assert wide.index(ce.CANDIDATE_GREEN_GATE) < wide.index("ci-record-close")
@@ -78,7 +93,7 @@ def test_the_endgame_order_does_not_invent_a_parallel_red_candidate_recovery() -
         for event in cr.executed(1)
         if not isinstance(event, cr.RunEnds)
     )
-    mine = tuple(key for key in ce.endgame_order() if key != ce.CANDIDATE_GREEN_GATE)
+    mine = tuple(key for key in ce.endgame_order() if key not in {ce.CANDIDATE_GREEN_GATE, ce.PROCEDURAL_ARTIFACTS, ce.PUSH2_FRESHNESS_GATE, ce.PUSH3_FRESHNESS_GATE})
     assert mine == model[model.index("fix") :]
     assert ce.order_control_failures() == []
 
