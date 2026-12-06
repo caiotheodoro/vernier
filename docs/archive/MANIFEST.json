@@ -2001,6 +2001,57 @@
       }
     },
     {
+      "artifact": {
+        "created_at": "2026-12-06T12:11:00Z",
+        "digest": "sha256:394ea144578fd9b4d333c01700e1e3dd493f8f89fbda851cf51e799880030cbd",
+        "expired": false,
+        "expires_at": "2027-03-06T11:42:08Z",
+        "id": 15986364854,
+        "name": "validation-log-aabe389e4964d91ab38764eb3cf306085f792b4f",
+        "size_in_bytes": 42992
+      },
+      "bytes": 42992,
+      "kind": "hosted-validation-log-artifact",
+      "object": "docs/archive/objects/394ea144578fd9b4d333c01700e1e3dd493f8f89fbda851cf51e799880030cbd.zip",
+      "run": {
+        "conclusion": "failure",
+        "head_branch": "hillclimb/w18-integrated-vernier",
+        "head_sha": "aabe389e4964d91ab38764eb3cf306085f792b4f",
+        "id": 47645210443,
+        "status": "completed",
+        "validate_job": {
+          "conclusion": "failure",
+          "name": "validate",
+          "step": "make validate (self-attributing validation log)",
+          "step_conclusion": "failure"
+        }
+      },
+      "sha256": "394ea144578fd9b4d333c01700e1e3dd493f8f89fbda851cf51e799880030cbd",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/artifacts/15986364854",
+        "retrieved_utc": "2026-12-06T12:45:12Z",
+        "zip_api": "https://api.github.com/repos/caiotheodoro/vernier/actions/artifacts/15986364854/zip"
+      },
+      "title": "validation log artifact of run 47645210443",
+      "validation_log": {
+        "bytes": 201707,
+        "lines": 3592,
+        "member": "validate.log",
+        "provenance": {
+          "command": "make validate",
+          "cwd": "/home/runner/work/vernier/vernier",
+          "end": "2026-12-06T12:10:59Z",
+          "head": "aabe389e4964d91ab38764eb3cf306085f792b4f",
+          "python": "Python 3.11.18",
+          "python_executable": "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python",
+          "rc": "2",
+          "start": "2026-12-06T11:44:02Z",
+          "worktree": "clean"
+        },
+        "sha256": "6455b05391c01311fd3904dfb012cfc9c3860d450452999d2a334bbeb1ba7439"
+      }
+    },
+    {
       "archived": {
         "at_commit": "45ef6382da7def03af760911559ff8065cd5222b",
         "utc": "2026-12-03T03:41:46Z"
