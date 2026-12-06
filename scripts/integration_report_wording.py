@@ -383,6 +383,29 @@ def _metalinguistic_run_status(segment: str) -> bool:
     return marked_status and any(marker in lower for marker in markers)
 
 
+def _historical_unfinished_transition(segment: str) -> bool:
+    """Whether the sentence narrates a completed transition from an earlier unfinished state.
+
+    A report may honestly say that a run was `in_progress` when first read and later completed
+    with an exact conclusion and timestamp. That is not a stale claim that the run is still
+    unfinished. The construction is narrow on purpose: both sides of the transition and an
+    exact UTC timestamp must be present in the same sentence, in that order.
+    """
+    lower = segment.lower()
+    initial = re.search(
+        r"\b(?:initially|at first|when first (?:read|observed|seen))\b[^.!?]{0,80}" + _UNFINISHED,
+        lower,
+    )
+    if initial is None:
+        return False
+    completion = re.search(
+        r"\bcompleted\b[^.!?]{0,50}\b(?:failure|success|cancelled|timed_out|neutral|skipped)\b"
+        r"[^.!?]{0,80}\d{4}-\d{2}-\d{2}t\d{2}:\d{2}:\d{2}z",
+        lower[initial.end() :],
+    )
+    return completion is not None
+
+
 def _run_ids(segment: str) -> list[int]:
     return [int(match.group(1)) for match in _RUN_ID.finditer(segment)]
 
@@ -430,7 +453,13 @@ def wording_problems(text: str, ledger: dict[str, Any]) -> list[str]:
         specific_run_status = bool(_run_ids(segment)) or bool(
             re.search(r"\b(?:hosted|push-\d+|integration|candidate)\s+run\b|\bthe\s+run\s+(?:is|was|remains|remained)\b", lower)
         )
-        if re.search(_UNFINISHED, lower) and specific_run_status and "gate says" not in lower and not _metalinguistic_run_status(segment):
+        if (
+            re.search(_UNFINISHED, lower)
+            and specific_run_status
+            and "gate says" not in lower
+            and not _metalinguistic_run_status(segment)
+            and not _historical_unfinished_transition(segment)
+        ):
             if not _TEMPORAL_BINDING.search(segment):
                 problems.append(
                     "an unfinished hosted-run status has no observation time or event; bind it with `as of`, `at the ... check`, or the exact observation"

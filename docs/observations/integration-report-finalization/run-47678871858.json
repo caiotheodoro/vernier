@@ -1,0 +1,15 @@
+{
+  "attempt": 1,
+  "branch": "hillclimb/w20/vernier-integration-report-wording-decision-mapping-repair",
+  "conclusion": "failure",
+  "created_at": "2026-12-06T17:23:53Z",
+  "event": "push",
+  "head_sha": "d162c1b2dcfba6b007a3752c2c84c87c7bf20bcd",
+  "observed_at": "2026-12-06T20:39:48Z",
+  "run_id": 47678871858,
+  "schema": "vernier.hosted_run_observation.v1",
+  "source": "read-only GitHub Actions run API GET",
+  "status": "completed",
+  "updated_at": "2026-12-06T18:07:26Z",
+  "url": "https://github.com/caiotheodoro/vernier/actions/runs/47678871858"
+}
