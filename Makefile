@@ -604,9 +604,9 @@ registered-boundary-adoption-provenance:  ## Rewrite only the cheap generated pr
 check-registered-boundary-adoption-provenance:  ## Compare that provenance record byte for byte with a fresh rendering from the committed decision entry and adoption record.
 	python3 scripts/boundary_adoption_package.py provenance
 
-registered-boundary-fuzz-rules-1-22:  ## D180: today's mutants against the gate before rule 23 (d649a6c), then lossless JSON whitespace compaction (D252). A dated comparison; no gate regenerates it.
+registered-boundary-fuzz-rules-1-22:  ## D180: today's mutants against the gate before rule 23 (d649a6c), then lossless JSON whitespace compaction (D253). A dated comparison; no gate regenerates it.
 	python3 scripts/fuzz_registered_boundaries.py --gate-rev d649a6cbc911effc341b03667946b882b184473b --out docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json
-	python3 -c 'import json, pathlib; p = pathlib.Path("docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json"); p.write_text(json.dumps(json.loads(p.read_text()), sort_keys=True, indent=0, separators=(",", ":")) + "\n")'
+	python3 scripts/compact_json.py docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json
 
 h2-replay:  ## D121, offline, minutes: recompute both registered H2 records from the committed responses and the frozen membership files; `make check-deterministic SLOW=1` compares the bytes.
 	python3 scripts/h2_design_effect.py --replay --sample S10k-U --n 10000 --out data/h2_design_effect.S10k-U.json

@@ -623,6 +623,58 @@ def test_release_hygiene_enforces_the_size_cap_with_its_allowlist(repo: Path) ->
     assert len(findings) == 1 and findings[0].startswith("data/scratch_dump.json: ")
 
 
+def test_release_hygiene_admits_only_the_archived_validation_log_zip_shape(repo: Path) -> None:
+    """The zip exception is evidentiary, not a zip allowlist: digest-named, manifest-classified,
+    exactly one canonical text log, and still scanned for embedded image data."""
+
+    def artifact(payload: str) -> tuple[str, bytes]:
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_DEFLATED) as zipped:
+            zipped.writestr("validate.log", payload)
+        data = buffer.getvalue()
+        return f"docs/archive/objects/{hashlib.sha256(data).hexdigest()}.zip", data
+
+    def write_case(rel: str, data: bytes, *, manifest: bool = True) -> None:
+        path = repo / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+        digest = hashlib.sha256(data).hexdigest()
+        entry = {"object": rel, "kind": evidence_archive.HOSTED_VALIDATION_LOG, "sha256": digest, "bytes": len(data), "artifact": {"digest": "sha256:" + digest, "size_in_bytes": len(data)}} if manifest else {}
+        (repo / evidence_archive.MANIFEST).parent.mkdir(parents=True, exist_ok=True)
+        (repo / evidence_archive.MANIFEST).write_text(json.dumps({"objects": [entry] if entry else []}))
+
+    log = (
+        "validation-log-v2 start=2026-01-01T00:00:00Z head=" + "0" * 40 +
+        " python=Python 3.15.2 python_executable=/usr/bin/python cwd=/tmp/repo worktree=clean command=make validate\n"
+        "output\nvalidation-log-v2 rc=0 end=2026-01-01T00:00:01Z\n"
+    )
+    rel, data = artifact(log)
+    write_case(rel, data)
+    _git(repo, "add", "-A")
+    findings, _, _ = hygiene.check_tracked(repo)
+    assert not any(rel in finding for finding in findings)
+
+    write_case(rel, data, manifest=False)
+    _git(repo, "add", "-A")
+    findings, _, _ = hygiene.check_tracked(repo)
+    assert any(rel in finding and "files it as a hosted validation-log artifact 0 time(s)" in finding for finding in findings)
+
+    (repo / rel).unlink()
+    hidden_rel, hidden = artifact(log.replace("output\n", "output\ndata:image/jpeg;base64,/9j/4AAQ" + "A" * 80 + "\n"))
+    write_case(hidden_rel, hidden)
+    _git(repo, "add", "-A")
+    findings, _, _ = hygiene.check_tracked(repo)
+    assert any(hidden_rel in finding and "validate.log embeds base64 image data" in finding for finding in findings)
+
+    (repo / hidden_rel).unlink()
+    large_log = log.replace("output\n", "output\n" * ((hygiene.MAX_VALIDATION_LOG_MEMBER_BYTES // len("output\n")) + 1))
+    large_rel, large = artifact(large_log)
+    write_case(large_rel, large)
+    _git(repo, "add", "-A")
+    findings, _, _ = hygiene.check_tracked(repo)
+    assert any(large_rel in finding and "over the" in finding and "inspection cap" in finding for finding in findings)
+
+
 def test_release_hygiene_scans_staged_release_trees_for_frames(repo: Path) -> None:
     staged = repo / "hf" / "dataset"
     staged.mkdir(parents=True)
