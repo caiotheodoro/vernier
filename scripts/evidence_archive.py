@@ -165,6 +165,18 @@ yet, for the reason above: the integration that merges this writes it).
     in `LEGACY_UNPROVENANCED_VALIDATION_LOGS` remain byte-for-byte legacy evidence: the gate
     exempts exactly those digests and never upgrades them into canonical logs.
 
+15. **A hosted validation-log artifact is the zip GitHub served.** `observe-validation-log`
+    downloads the one artifact named `validation-log-<run head>` of a finished run, writes the
+    zip byte for byte as the object, and records the API's artifact metadata in the manifest.
+    The object is never unzipped onto disk. Offline, rule 15 recomputes the zip digest and
+    size, requires exactly one member named `validate.log`, parses that member as canonical
+    `validation-log-v2`, and requires the log's head, clean worktree bit and `make validate`
+    command to agree with the run and artifact name. The recorded validate-step conclusion
+    must agree with the log's exit status (`success` exactly when it is zero). If a run
+    observation is archived later, the stable run and artifact fields must agree with it.
+    This binds artifact bytes to their self-attributing provenance; it is not proof that the
+    validation passed, and a nonzero exit is archived red rather than repaired.
+
 `citations` (offline) derives, for one wave, every scratch file or work directory a report
 names in backticks (`SCRATCH_CITATION`), and says of each whether it is held, declared not
 held, or neither. It exits 1 on a "neither". It is not part of `--check`: which backticked
@@ -203,6 +215,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
 import os
 import re
@@ -210,6 +223,7 @@ import subprocess
 import sys
 import urllib.error
 import urllib.request
+import zipfile
 from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
@@ -263,6 +277,11 @@ DEFAULT_LOG_LINES = r"(^|\s)(FAILED|ERROR) tests/|=+ .*\d+ (failed|passed).* in 
 PROJECT = "vernier"
 # Rule 12: a cited file with this name says it is the whole log of one job of one run.
 _HOSTED_LOG = re.compile(r"hosted-(\d{11})-([A-Za-z0-9_.-]+)\.log")
+# Rule 15: the zip of a hosted `validation-log-<commit>` artifact, exactly as served.
+HOSTED_VALIDATION_LOG = "hosted-validation-log-artifact"
+VALIDATION_LOG_ARTIFACT_PREFIX = "validation-log-"
+VALIDATION_LOG_MEMBER = "validate.log"
+VALIDATE_STEP_NAME = "make validate (self-attributing validation log)"
 # Rule 14: the unprovenanced validation logs already archived when the rule was adopted.
 # Adding a digest here is a deliberate dated decision, never a convenience bypass in add-cited.
 LEGACY_UNPROVENANCED_VALIDATION_LOGS = frozenset(
@@ -577,6 +596,283 @@ def hosted_log_errors(root: Path, manifest: dict[str, Any]) -> tuple[list[str], 
             continue
         held.append({"object": rel, "run": run_id, "job": job, "log_sha256": block["log_sha256"], "served_utc": observations[run_id][1].get("retrieved_utc"), "kept_lines": len(block.get("matched") or [])})
     return findings, held
+
+
+# --- rule 15: a hosted validation-log artifact -----------------------------------------------
+
+
+def inspect_hosted_validation_log_zip(data: bytes) -> tuple[dict[str, Any], list[str]]:
+    """The facts one served artifact zip carries inside itself, and why it is not acceptable.
+
+    Nothing is extracted to disk. The only acceptable member layout today is exactly one file
+    named `validate.log`; an extra member is not ignored, because it would be evidence smuggled
+    into an artifact this rule vouches for.
+    """
+    facts: dict[str, Any] = {"zip_sha256": sha256(data), "zip_bytes": len(data)}
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            infos = [info for info in archive.infolist() if not info.is_dir()]
+            if len(infos) != 1 or infos[0].filename != VALIDATION_LOG_MEMBER:
+                names = ", ".join(info.filename for info in infos) or "none"
+                return facts, [f"the zip does not hold exactly one member named {VALIDATION_LOG_MEMBER} (members: {names})"]
+            payload = archive.read(infos[0])
+    except (OSError, RuntimeError, zipfile.BadZipFile) as exc:
+        return facts, [f"the artifact bytes are not a readable zip: {exc}"]
+    facts["member"] = {
+        "name": VALIDATION_LOG_MEMBER,
+        "sha256": sha256(payload),
+        "bytes": len(payload),
+        "lines": len(payload.splitlines()),
+    }
+    try:
+        text = payload.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        return facts, [f"{VALIDATION_LOG_MEMBER} is not UTF-8 text: {exc}"]
+    findings = [f"{VALIDATION_LOG_MEMBER} is not canonical {vlog.FORMAT}: {finding}" for finding in vlog.validate_text(text)]
+    fields = vlog.parse_provenance(text)
+    if fields is not None:
+        facts["provenance"] = fields
+    return facts, findings
+
+
+def _dict_block(value: Any) -> dict[str, Any]:
+    return value if isinstance(value, dict) else {}
+
+
+def hosted_validation_log_fields_errors(entry: dict[str, Any], data: bytes, observations: dict[str, tuple[dict[str, Any], dict[str, Any]]]) -> list[str]:
+    """Rule 15's internal consistency checks for one manifest entry and its zip bytes."""
+    rel = str(entry.get("object"))
+    findings: list[str] = []
+    expected: dict[str, set[str]] = {
+        "": {"object", "sha256", "bytes", "kind", "title", "run", "artifact", "validation_log", "source"},
+        "run": {"id", "head_branch", "head_sha", "status", "conclusion", "validate_job"},
+        "run.validate_job": {"name", "conclusion", "step", "step_conclusion"},
+        "artifact": {"id", "name", "size_in_bytes", "digest", "expired", "created_at", "expires_at"},
+        "validation_log": {"member", "sha256", "bytes", "lines", "provenance"},
+        "source": {"api", "zip_api", "retrieved_utc"},
+    }
+    run_block = _dict_block(entry.get("run"))
+    blocks: dict[str, dict[str, Any]] = {
+        "": entry,
+        "run": run_block,
+        "run.validate_job": _dict_block(run_block.get("validate_job")),
+        "artifact": _dict_block(entry.get("artifact")),
+        "validation_log": _dict_block(entry.get("validation_log")),
+        "source": _dict_block(entry.get("source")),
+    }
+    for label, keys in expected.items():
+        if set(blocks[label]) != keys:
+            name = "the entry" if not label else f"its {label} block"
+            findings.append(f"{rel}: {name} does not have exactly the fields rule 15 records")
+    if entry.get("kind") != HOSTED_VALIDATION_LOG:
+        findings.append(f"{rel}: kind {entry.get('kind')!r} is not {HOSTED_VALIDATION_LOG!r}")
+
+    run = blocks["run"]
+    job = blocks["run.validate_job"]
+    artifact = blocks["artifact"]
+    recorded_log = blocks["validation_log"]
+    source = blocks["source"]
+    run_id = str(run.get("id"))
+    if not isinstance(run.get("id"), int) or not re.fullmatch(r"\d{11}", run_id):
+        findings.append(f"{rel}: the run id is not the eleven-digit integer the API gives")
+    if not rel.endswith(".zip"):
+        findings.append(f"{rel}: a hosted validation-log artifact object is the served zip and ends in .zip")
+    if entry.get("title") != f"validation log artifact of run {run_id}":
+        findings.append(f"{rel}: its title is not the fixed title of run {run_id}'s validation-log artifact")
+    if run.get("status") != "completed" or not run.get("conclusion"):
+        findings.append(f"{rel}: run {run_id} was {run.get('status')} when its artifact was observed; an unfinished run is not evidence")
+    head = str(run.get("head_sha"))
+    if not _FULL_COMMIT.fullmatch(head):
+        findings.append(f"{rel}: run {run_id} names no full head commit")
+    if job.get("name") != "validate" or job.get("step") != VALIDATE_STEP_NAME:
+        findings.append(f"{rel}: it does not record the validate job's `{VALIDATE_STEP_NAME}` step")
+    conclusions = {"success", "failure", "neutral", "cancelled", "skipped", "timed_out", "action_required"}
+    if job.get("conclusion") not in conclusions or job.get("step_conclusion") not in conclusions:
+        findings.append(f"{rel}: the validate job or step conclusion is not a GitHub conclusion")
+    if not isinstance(artifact.get("id"), int) or not isinstance(artifact.get("size_in_bytes"), int) or not isinstance(artifact.get("expired"), bool):
+        findings.append(f"{rel}: the artifact id, size or expired flag is not the type the API gives")
+    expected_name = f"{VALIDATION_LOG_ARTIFACT_PREFIX}{head}"
+    if artifact.get("name") != expected_name:
+        findings.append(f"{rel}: the artifact is named {artifact.get('name')!r}, not {expected_name!r}")
+    if not str(source.get("api", "")).endswith(f"/actions/artifacts/{artifact.get('id')}") or not str(source.get("zip_api", "")).endswith(f"/actions/artifacts/{artifact.get('id')}/zip"):
+        findings.append(f"{rel}: the recorded API URLs are not the URLs of artifact {artifact.get('id')}")
+    try:
+        datetime.strptime(str(source.get("retrieved_utc")), "%Y-%m-%dT%H:%M:%SZ")
+    except ValueError:
+        findings.append(f"{rel}: the retrieval time is not UTC in YYYY-MM-DDTHH:MM:SSZ form")
+
+    facts, internal = inspect_hosted_validation_log_zip(data)
+    findings += [f"{rel}: {finding}" for finding in internal]
+    if artifact.get("digest") != f"sha256:{facts['zip_sha256']}":
+        findings.append(f"{rel}: the API digest is not the SHA-256 of the zip bytes archived")
+    if artifact.get("size_in_bytes") != facts["zip_bytes"]:
+        findings.append(f"{rel}: the API size is not the size of the zip bytes archived")
+    member = facts.get("member") or {}
+    if recorded_log.get("member") != VALIDATION_LOG_MEMBER or recorded_log.get("sha256") != member.get("sha256") or recorded_log.get("bytes") != member.get("bytes") or recorded_log.get("lines") != member.get("lines"):
+        findings.append(f"{rel}: the manifest's member digest, size or line count is not the validate.log inside the zip")
+    provenance = facts.get("provenance") if isinstance(facts.get("provenance"), dict) else {}
+    if recorded_log.get("provenance") != provenance:
+        findings.append(f"{rel}: the manifest's validation-log provenance is not the provenance inside validate.log")
+    if provenance:
+        if provenance.get("head") != head:
+            findings.append(f"{rel}: validate.log is of head {str(provenance.get('head'))[:12]}, while the run is of {head[:12]}")
+        if provenance.get("worktree") != "clean":
+            findings.append(f"{rel}: the hosted validation log says worktree={provenance.get('worktree')}, not clean")
+        if provenance.get("command") != "make validate":
+            findings.append(f"{rel}: the hosted validation log's command is {provenance.get('command')!r}, not 'make validate'")
+        try:
+            rc = int(str(provenance.get("rc")))
+        except ValueError:
+            rc = 0 if job.get("step_conclusion") == "failure" else 1
+            findings.append(f"{rel}: the validation-log return code is not an integer")
+        if (job.get("step_conclusion") == "success") != (rc == 0):
+            findings.append(f"{rel}: the validate step is {job.get('step_conclusion')} while validation-log-v2 rc={rc}")
+
+    held = observations.get(run_id)
+    if held is not None:
+        body = held[1]
+        observed_run = body.get("run") or {}
+        for key in ("head_branch", "head_sha", "status", "conclusion"):
+            if observed_run.get(key) != run.get(key):
+                findings.append(f"{rel}: the archived run observation gives {key} as {observed_run.get(key)!r}, not {run.get(key)!r}")
+        same = [a for a in body.get("artifacts") or [] if a.get("id") == artifact.get("id")]
+        if len(same) != 1:
+            findings.append(f"{rel}: the archived run observation does not name artifact {artifact.get('id')} once")
+        else:
+            for key in ("name", "size_in_bytes", "digest", "created_at", "expires_at"):
+                if same[0].get(key) != artifact.get(key):
+                    findings.append(f"{rel}: the archived run observation gives artifact {key} as {same[0].get(key)!r}, not {artifact.get(key)!r}")
+    return findings
+
+
+def hosted_validation_log_errors(root: Path, manifest: dict[str, Any]) -> tuple[list[str], list[dict[str, Any]]]:
+    """Rule 15: (findings, one record per hosted validation-log artifact that passes)."""
+    observations = _observations(root, manifest)
+    findings: list[str] = []
+    held: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for entry in manifest["objects"]:
+        if entry.get("kind") != HOSTED_VALIDATION_LOG:
+            continue
+        rel = str(entry["object"])
+        run_id = str((entry.get("run") or {}).get("id"))
+        if run_id in seen:
+            findings.append(f"{rel}: a second hosted validation-log artifact of run {run_id}")
+        seen.add(run_id)
+        path = root / rel
+        data = path.read_bytes() if path.is_file() else b""
+        before = len(findings)
+        findings += hosted_validation_log_fields_errors(entry, data, observations)
+        if len(findings) == before:
+            provenance = (entry.get("validation_log") or {}).get("provenance") or {}
+            held.append(
+                {
+                    "object": rel,
+                    "run": run_id,
+                    "head": str((entry.get("run") or {}).get("head_sha")),
+                    "artifact": (entry.get("artifact") or {}).get("name"),
+                    "rc": provenance.get("rc"),
+                    "conclusion": (entry.get("run") or {}).get("conclusion"),
+                    "retrieved_utc": (entry.get("source") or {}).get("retrieved_utc"),
+                }
+            )
+    return findings, held
+
+
+def file_hosted_validation_log_artifact(root: Path, entry: dict[str, Any], data: bytes) -> str:
+    """Store one already verified artifact zip and list it in the manifest."""
+    manifest = load_manifest(root)
+    run_id = str((entry.get("run") or {}).get("id"))
+    if any(e.get("kind") == HOSTED_VALIDATION_LOG and str((e.get("run") or {}).get("id")) == run_id for e in manifest["objects"]):
+        raise SystemExit(f"evidence-archive: run {run_id} already has a hosted validation-log artifact; a second one would be a second answer")
+    if any(e["sha256"] == sha256(data) for e in manifest["objects"]):
+        raise SystemExit("evidence-archive: these artifact bytes are already archived")
+    rel = _store(root, data, ".zip")
+    entry["object"] = rel
+    entry["sha256"] = sha256(data)
+    entry["bytes"] = len(data)
+    manifest["objects"].append(entry)
+    _write_manifest(root, manifest)
+    return rel
+
+
+def _validate_step_from_jobs(jobs: list[dict[str, Any]]) -> dict[str, Any]:
+    matches = []
+    for job in jobs:
+        if job.get("name") != "validate":
+            continue
+        steps = [step for step in job.get("steps") or [] if step.get("name") == VALIDATE_STEP_NAME]
+        if len(steps) == 1:
+            matches.append((job, steps[0]))
+    if len(matches) != 1:
+        raise SystemExit(f"evidence-archive: the run has {len(matches)} validate job(s) with the step `{VALIDATE_STEP_NAME}`; nothing written")
+    job, step = matches[0]
+    return {"name": str(job.get("name")), "conclusion": job.get("conclusion"), "step": VALIDATE_STEP_NAME, "step_conclusion": step.get("conclusion")}
+
+
+def observe_validation_log_artifact(root: Path, run_id: int, *, now: str | None = None, get: Callable[..., tuple[int, Any]] | None = None) -> str:
+    """NETWORK, read-only: archive the zip of the validation-log artifact of one finished run."""
+    get = get or _get
+    code, run = get(f"{API}/repos/{REPO}/actions/runs/{run_id}")
+    if code != 200 or not isinstance(run, dict):
+        raise SystemExit(f"evidence-archive: GitHub answered {code} for run {run_id}; nothing written")
+    if run.get("status") != "completed":
+        raise SystemExit(f"evidence-archive: run {run_id} is {run.get('status')}, not completed; an artifact observation of it would be stale when it ends. Nothing written")
+    head = str(run.get("head_sha"))
+    expected_name = f"{VALIDATION_LOG_ARTIFACT_PREFIX}{head}"
+    code_artifacts, artifacts = get(f"{API}/repos/{REPO}/actions/runs/{run_id}/artifacts?per_page=100")
+    code_jobs, jobs = get(f"{API}/repos/{REPO}/actions/runs/{run_id}/jobs?per_page=100")
+    if code_artifacts != 200 or code_jobs != 200:
+        raise SystemExit(f"evidence-archive: GitHub answered {code_artifacts} for artifacts and {code_jobs} for jobs of run {run_id}; nothing written")
+    listed = [a for a in artifacts.get("artifacts") or [] if a.get("name") == expected_name]
+    if len(listed) != 1:
+        raise SystemExit(f"evidence-archive: run {run_id} has {len(listed)} artifact(s) named {expected_name}; nothing written")
+    artifact_id = listed[0].get("id")
+    code_meta, meta = get(f"{API}/repos/{REPO}/actions/artifacts/{artifact_id}")
+    if code_meta != 200 or not isinstance(meta, dict):
+        raise SystemExit(f"evidence-archive: GitHub answered {code_meta} for artifact {artifact_id}; nothing written")
+    for key in ("id", "name", "size_in_bytes", "digest", "created_at", "expires_at"):
+        if meta.get(key) != listed[0].get(key):
+            raise SystemExit(f"evidence-archive: GitHub's artifact listing and artifact record disagree on {key} for artifact {artifact_id}; nothing written")
+    code_zip, data = get(f"{API}/repos/{REPO}/actions/artifacts/{artifact_id}/zip", raw=True)
+    if code_zip != 200 or not isinstance(data, bytes):
+        raise SystemExit(f"evidence-archive: GitHub answered {code_zip} for the zip of artifact {artifact_id} (expired: {meta.get('expired')}; a download needs GITHUB_TOKEN); nothing written")
+    validate_job = _validate_step_from_jobs(jobs.get("jobs") or [])
+    retrieved = now or datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    facts, internal = inspect_hosted_validation_log_zip(data)
+    member = facts.get("member") or {}
+    entry = {
+        "object": f"{OBJECTS}/{facts['zip_sha256']}.zip",
+        "sha256": str(facts["zip_sha256"]),
+        "bytes": len(data),
+        "kind": HOSTED_VALIDATION_LOG,
+        "title": f"validation log artifact of run {run_id}",
+        "run": {
+            "id": int(run_id),
+            "head_branch": run.get("head_branch"),
+            "head_sha": head,
+            "status": run.get("status"),
+            "conclusion": run.get("conclusion"),
+            "validate_job": validate_job,
+        },
+        "artifact": {key: meta.get(key) for key in ("id", "name", "size_in_bytes", "digest", "expired", "created_at", "expires_at")},
+        "validation_log": {
+            "member": VALIDATION_LOG_MEMBER,
+            "sha256": member.get("sha256"),
+            "bytes": member.get("bytes"),
+            "lines": member.get("lines"),
+            "provenance": facts.get("provenance") or {},
+        },
+        "source": {
+            "api": f"{API}/repos/{REPO}/actions/artifacts/{artifact_id}",
+            "zip_api": f"{API}/repos/{REPO}/actions/artifacts/{artifact_id}/zip",
+            "retrieved_utc": retrieved,
+        },
+    }
+    errors = internal + hosted_validation_log_fields_errors(entry, data, {})
+    if errors:
+        raise SystemExit(f"evidence-archive: the artifact GitHub served is not acceptable under rule 15; nothing written (first failure: {errors[0]})")
+    return file_hosted_validation_log_artifact(root, entry, data)
 
 
 def _not_held_key(declaration: dict[str, Any]) -> tuple[str, str]:
@@ -1471,6 +1767,26 @@ def render(root: Path, manifest: dict[str, Any]) -> str:
                 for h in hosted
             ],
         ]
+    _, validation_artifacts = hosted_validation_log_errors(root, manifest)
+    if validation_artifacts:
+        lines += [
+            "",
+            "## Hosted validation-log artifacts",
+            "",
+            "The object is the artifact zip exactly as GitHub served it, named by the zip's own SHA-256.",
+            "The gate opens it only in memory: it must hold exactly one canonical `validation-log-v2`",
+            "`validate.log`, whose head, clean-worktree bit, command and exit status agree with the run",
+            "and validate-step metadata recorded when the artifact was fetched (rule 15). The conclusion",
+            "below is the workflow run's, not a validation verdict typed here.",
+            "",
+            "| Run | Head | Artifact | validate.log rc | Run conclusion | Zip object | Retrieved (UTC) |",
+            "|---|---|---|---|---|---|---|",
+        ]
+        for artifact in validation_artifacts:
+            lines.append(
+                f"| {artifact['run']} | `{artifact['head'][:12]}` | `{artifact['artifact']}` | {artifact['rc']} | {artifact['conclusion']} "
+                f"| {_short(artifact['object'])} | {artifact['retrieved_utc']} |"
+            )
     not_held = manifest.get("not_held") or []
     if not_held:
         by_report = {e["object"]: e for e in reports}
@@ -1616,7 +1932,7 @@ def check(root: Path) -> tuple[list[str], list[str]]:
         data = path.read_bytes()
         if entry.get("sha256") != sha256(data) or entry.get("bytes") != len(data) or not entry["object"].startswith(f"{OBJECTS}/{entry.get('sha256')}"):
             findings.append(f"{entry['object']}: the manifest's digest, size or path is not the file's")
-        if entry.get("kind") not in (REPORT, RUN, CITED):
+        if entry.get("kind") not in (REPORT, RUN, CITED, HOSTED_VALIDATION_LOG):
             findings.append(f"{entry['object']}: kind {entry.get('kind')!r} is not one this archive holds")
 
     why_not = history_available(root)
@@ -1720,6 +2036,9 @@ def check(root: Path) -> tuple[list[str], list[str]]:
     # 14. a local validation/orchestrator log names what produced it.
     validation_findings, legacy_validation_logs = validation_log_provenance_errors(root, manifest)
     findings += validation_findings
+    # 15. a hosted validation-log artifact is the zip GitHub served, with its v2 provenance.
+    validation_artifact_findings, validation_artifacts = hosted_validation_log_errors(root, manifest)
+    findings += validation_artifact_findings
     # 13. what is cited and not held is said in fixed words.
     findings += not_held_errors(root, manifest, head=head)
     # 11. the tree of an integration holds the closed record of every wave before it.
@@ -1736,7 +2055,11 @@ def check(root: Path) -> tuple[list[str], list[str]]:
         f"{len(manifest.get('settlements') or [])} settlement(s)"
     )
     cited = sum(1 for e in entries if e.get("kind") == CITED)
-    notes.append(f"{len(entries)} object(s): {len(reports)} report(s), {len(observations)} run observation(s)" + (f", {cited} cited file(s)" if cited else ""))
+    notes.append(
+        f"{len(entries)} object(s): {len(reports)} report(s), {len(observations)} run observation(s)"
+        + (f", {cited} cited file(s)" if cited else "")
+        + (f", {len(validation_artifacts)} hosted validation-log artifact(s)" if validation_artifacts else "")
+    )
     if hosted or manifest.get("not_held"):
         notes.append(f"{len(hosted)} cited file(s) are whole hosted logs with the digest GitHub served; {len(manifest.get('not_held') or [])} citation(s) declared not held")
     if legacy_validation_logs:
@@ -1765,6 +2088,8 @@ def main(argv: list[str] | None = None) -> int:
     observe.add_argument("run_id", type=int)
     observe.add_argument("--log-lines", help="regex; keep the matching lines of each failed job's log (needs GITHUB_TOKEN)")
     observe.add_argument("--for", dest="for_object", help="file it under this report only (object path or digest prefix)")
+    observe_vlog = commands.add_parser("observe-validation-log", help="NETWORK, read-only: archive the validation-log artifact zip of one finished run")
+    observe_vlog.add_argument("run_id", type=int)
     wave = commands.add_parser("archive-wave", help="NETWORK, read-only: archive a wave's reports and observe every run the archive names and lacks; repeatable")
     wave.add_argument("--wave", type=int, required=True)
     wave.add_argument("--describes-branch", required=True)
@@ -1875,6 +2200,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "observe-run":
         rel = observe_run(root, args.run_id, log_lines=args.log_lines, for_object=args.for_object)
         print(f"evidence-archive: run {args.run_id} observed and archived as {rel}")
+        return 0
+    if args.command == "observe-validation-log":
+        rel = observe_validation_log_artifact(root, args.run_id)
+        print(f"evidence-archive: validation-log artifact of run {args.run_id} observed and archived as {rel}")
         return 0
     if args.render:
         (root / INDEX).write_text(render(root, load_manifest(root)))

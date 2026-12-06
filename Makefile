@@ -773,6 +773,10 @@ evidence-archive-close:  ## NETWORK, read-only GETs: close a wave in one command
 evidence-archive-cite:  ## Offline: archive one file a report cites (a log in its author's work directory), byte for byte, filed under that report. `make evidence-archive-cite FILE=<path> BY=<report object or digest prefix> [AS='<the report's words for it>']`. The gate holds the words to one line of the report (rule 10).
 	python3 scripts/evidence_archive.py add-cited --file $(FILE) --cited-by $(BY) $(if $(AS),--cited-as '$(AS)')
 
+.PHONY: evidence-archive-observe-validation-log
+evidence-archive-observe-validation-log:  ## NETWORK, read-only GETs (rule 15): archive the exact validation-log artifact zip of one finished run. `make evidence-archive-observe-validation-log RUN=<run id>`; a download needs GITHUB_TOKEN. Refuses an unfinished run, a missing or ambiguous artifact, a changed zip, a noncanonical log and any head/command/step mismatch; writes nothing then.
+	python3 scripts/evidence_archive.py observe-validation-log $(RUN)
+
 .PHONY: evidence-archive-not-held evidence-archive-citations
 evidence-archive-not-held:  ## Offline: record that a file or directory a report cites is not in the archive. `make evidence-archive-not-held BY=<report object or digest prefix> AS='<the report's words for it>' REASON=<removed|too-large|not-a-kind>`. The gate holds the words to one line of the report and the reason to a fixed list (rule 13); it is a statement of absence, not evidence of what the file held.
 	python3 scripts/evidence_archive.py declare-not-held --cited-by $(BY) --cited-as '$(AS)' --reason $(REASON)

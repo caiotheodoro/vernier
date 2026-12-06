@@ -160,6 +160,20 @@ A cited file named `hosted-<run>-<job>.log` is held to the archive's own observa
 - [`b9f899dfbd14`](objects/b9f899dfbd14cc3d6e09b6a0db6fbf32d5edd7f99a55093d4a779e504217ea60.log) is the whole log of job `validate` of run 47227615101: its SHA-256 is the one the API served 2026-12-04T01:59:50Z (`b9f899dfbd14cc3d6e09b6a0db6fbf32d5edd7f99a55093d4a779e504217ea60`), and the 7 line(s) kept below are at their numbers in it.
 - [`7fa4769e1383`](objects/7fa4769e1383ca9aeee7624042b0622fbe08f6756ae72359cc9028f481a67db5.log) is the whole log of job `validate` of run 47309593633: its SHA-256 is the one the API served 2026-12-05T12:06:13Z (`7fa4769e1383ca9aeee7624042b0622fbe08f6756ae72359cc9028f481a67db5`), and the 8 line(s) kept below are at their numbers in it.
 
+## Hosted validation-log artifacts
+
+The object is the artifact zip exactly as GitHub served it, named by the zip's own SHA-256.
+The gate opens it only in memory: it must hold exactly one canonical `validation-log-v2`
+`validate.log`, whose head, clean-worktree bit, command and exit status agree with the run
+and validate-step metadata recorded when the artifact was fetched (rule 15). The conclusion
+below is the workflow run's, not a validation verdict typed here.
+
+| Run | Head | Artifact | validate.log rc | Run conclusion | Zip object | Retrieved (UTC) |
+|---|---|---|---|---|---|---|
+| 47569991540 | `724980b4f708` | `validation-log-724980b4f708adb4871bfb40861de0d93c1d53af` | 2 | failure | [`78283fd8cc9a`](objects/78283fd8cc9ab62d731cccd73ad28c5031a484cce933ff817049ff09a54c63bf.zip) | 2026-12-06T02:13:47Z |
+| 47571117296 | `a88a8b6eeee6` | `validation-log-a88a8b6eeee6230c1fb38cc8cce66f4e9afda2b9` | 2 | failure | [`ec1998f5b97b`](objects/ec1998f5b97b1650830cb685d2c4f9b8e6e8fcd252a80ed336484557f55833ee.zip) | 2026-12-06T02:13:49Z |
+| 47571313754 | `e2aeade1dd32` | `validation-log-e2aeade1dd323d93c058d0de84d11a562cf87cc1` | 2 | failure | [`2f7c98b49566`](objects/2f7c98b49566ccd26aa1c67e76d0d36c62dc3cf26d82bed6cc491d1fcfb41935.zip) | 2026-12-06T02:08:34Z |
+
 ## Cited and not held
 
 What a report names and this archive does not have, in the report's words, with one of a fixed
