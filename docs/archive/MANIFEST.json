@@ -1,6 +1,15 @@
 {
   "not_held": [
     {
+      "cited_as": "/tmp/w18-push1-validate-job.log",
+      "cited_by": "docs/archive/objects/22c007ae2475949f0e5013db51e5c9a6b3b7d8aaa13ceda06d66465ae4f89ff2.md",
+      "reason": "too-large",
+      "recorded": {
+        "at_commit": "e762eea10a2a4056dddaf10d81b7b08c39f80c04",
+        "utc": "2026-12-06T18:01:54Z"
+      }
+    },
+    {
       "cited_as": ".git/w13-verify/",
       "cited_by": "docs/archive/objects/32b1c0f880fa8b3f31f6586ae8df4432c0fc201f8441e1fcf098d58b71644085.md",
       "reason": "removed",
@@ -1594,6 +1603,18 @@
         "utc": "2026-12-06T17:14:34Z"
       },
       "bytes": 59,
+      "citations": [
+        {
+          "cited_as": ".git/close-execution/check-hf-publish-before-availability.log",
+          "file_name": "check-hf-publish-before-availability.log",
+          "report": "docs/archive/objects/eed98f2275f3f4eeed9593381650c8eb7425e0d828679b2c4b3f2c11267a264e.md"
+        },
+        {
+          "cited_as": ".git/close-execution/check-hf-publish-before-availability.log",
+          "file_name": "check-hf-publish-before-availability.log",
+          "report": "docs/archive/objects/22c007ae2475949f0e5013db51e5c9a6b3b7d8aaa13ceda06d66465ae4f89ff2.md"
+        }
+      ],
       "cited_as": ".git/close-execution/check-hf-publish-before-availability.log",
       "cited_by": "docs/archive/objects/eed98f2275f3f4eeed9593381650c8eb7425e0d828679b2c4b3f2c11267a264e.md",
       "kind": "cited-file",
@@ -2323,6 +2344,11 @@
           "cited_as": ".git/postdelete-execution/9b0ee8195d09-20261206T071259Z/",
           "file_name": "postdelete-wrapper.log",
           "report": "docs/archive/objects/c46bda183bacfb031bd29a97fe69819c7248e8c4487814dd82ea375d71efa111.md"
+        },
+        {
+          "cited_as": "/tmp/w19-waiver-rehearse.log",
+          "file_name": "w19-waiver-rehearse.log",
+          "report": "docs/archive/objects/22c007ae2475949f0e5013db51e5c9a6b3b7d8aaa13ceda06d66465ae4f89ff2.md"
         }
       ],
       "cited_as": "/tmp/w16-postdelete-rehearsal.log",
@@ -2447,6 +2473,18 @@
         "utc": "2026-12-06T17:14:34Z"
       },
       "bytes": 352,
+      "citations": [
+        {
+          "cited_as": "/tmp/w18-focused-final.log",
+          "file_name": "w18-focused-final.log",
+          "report": "docs/archive/objects/eed98f2275f3f4eeed9593381650c8eb7425e0d828679b2c4b3f2c11267a264e.md"
+        },
+        {
+          "cited_as": "/tmp/w18-focused-final.log",
+          "file_name": "w18-focused-final.log",
+          "report": "docs/archive/objects/22c007ae2475949f0e5013db51e5c9a6b3b7d8aaa13ceda06d66465ae4f89ff2.md"
+        }
+      ],
       "cited_as": "/tmp/w18-focused-final.log",
       "cited_by": "docs/archive/objects/eed98f2275f3f4eeed9593381650c8eb7425e0d828679b2c4b3f2c11267a264e.md",
       "kind": "cited-file",
@@ -2457,6 +2495,35 @@
         "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
       },
       "title": "w18-focused-final.log, cited by the wave 18 independent verifier report"
+    },
+    {
+      "archived": {
+        "at_commit": "e762eea10a2a4056dddaf10d81b7b08c39f80c04",
+        "utc": "2026-12-06T18:01:54Z"
+      },
+      "bytes": 2140,
+      "citations": [
+        {
+          "cited_as": "/tmp/w19-full-pytest.log",
+          "file_name": "w19-full-pytest.log",
+          "report": "docs/archive/objects/22c007ae2475949f0e5013db51e5c9a6b3b7d8aaa13ceda06d66465ae4f89ff2.md"
+        },
+        {
+          "cited_as": "/tmp/w19-full-pytest.log",
+          "file_name": "w19-full-pytest.log",
+          "report": "docs/archive/objects/48e2c8eddc672334b28231becd30640337b5f7109a6d0d18f14f9c3f3eb810ba.md"
+        }
+      ],
+      "cited_as": "/tmp/w19-full-pytest.log",
+      "cited_by": "docs/archive/objects/22c007ae2475949f0e5013db51e5c9a6b3b7d8aaa13ceda06d66465ae4f89ff2.md",
+      "kind": "cited-file",
+      "object": "docs/archive/objects/d5cfe8a50f5146886113e76c53c299a5bd89ede07b30fc9f7b9039358ba747a6.log",
+      "sha256": "d5cfe8a50f5146886113e76c53c299a5bd89ede07b30fc9f7b9039358ba747a6",
+      "source": {
+        "file_name": "w19-full-pytest.log",
+        "written": "outside the repository, on the machine that wrote the report that cites it; copied when archived, which is after the report was written"
+      },
+      "title": "w19-full-pytest.log, cited by the wave 19 independent verifier report"
     },
     {
       "artifact": {
