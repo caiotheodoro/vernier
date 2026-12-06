@@ -643,6 +643,22 @@ DATED_BOOLEANS: dict[str, frozenset[str]] = {
         "the sample final-report wording passes its own control",
         "the scratch chronology keeps the red run visible beside synthetic green runs"
     }),
+    # scratch-only handling of the red wave-16 pushed heads and wave-15 rescue run (D243):
+    # booleans are observations of the synthetic rehearsal, admissions here do not make any
+    # real run ledgered or closed; every key is multi-word so D188's one-word table is unchanged
+    "docs/W16-RED-RUNS-EVIDENCE-REHEARSAL.json": frozenset({
+        "close_judgement_refuses_every_red_head", "contradictory_same_attempt_is_detected",
+        "contradictory_same_attempt_success_detected", "control_is_semantic_not_style",
+        "every_commit_in_this_history", "input_is_exact_verifier_red_set",
+        "integrated_chronology_keeps_three_red_heads_ordered", "ledger_adds_four_runs_exactly_once",
+        "ledger_and_record_agree_after_update", "ledger_is_memory_only", "no_synthetic_green_run_invented",
+        "order_model_carries_three_red_candidates_forward", "red_attempts_kept",
+        "red_first_attempts_immutable_in_rerun_control", "red_head_is_refused_for_close",
+        "refused_wording_examples_are_refused", "rescue_branch_is_not_a_close_candidate",
+        "rescue_chronology_keeps_real_red_commit", "run_record_rows_carry_exact_evidence",
+        "sample_close_report_wording_passes_control", "snapshot_is_memory_only",
+        "three_red_candidates_are_modelled"
+    }),
     # the second rater's tool, rehearsed on synthetic labels
     "docs/R2-REHEARSAL.json": frozenset({
         "byte_identical_before_and_after", "cli_writes_first_rater_extension_labels_to_that_file", "extension_complete",
