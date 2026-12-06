@@ -70,8 +70,10 @@ def repo(tmp_path: Path) -> Path:
     for sub in ("scripts", "docs", "tests"):
         (root / sub).mkdir(parents=True)
     _git(root, "init", "-q", "-b", "main")
-    # The real scanner and the real docs sections, so the removal patch has something to apply to.
+    # The real scanner, its zip-container dependency and the real docs sections, so the removal
+    # patch has something to apply to and a patched scanner can still run in the scratch tree.
     shutil.copy(_REPO / hwc.SCAN_PATH, root / hwc.SCAN_PATH)
+    shutil.copy(_REPO / "scripts" / "validation_log_zip.py", root / "scripts" / "validation_log_zip.py")
     (root / "Makefile").write_text("validate: test\n\ntest:\n\tpytest\n")
     _commit(root, "init")
     _git(root, "checkout", "-q", "-b", "side")
