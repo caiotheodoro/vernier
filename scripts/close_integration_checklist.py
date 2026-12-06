@@ -13,12 +13,15 @@ machine-checked orderings the close lives or dies by:
   not green; a missing, cancelled, failed, timed-out, neutral, skipped or action-required
   conclusion is red, and an unfinished run is only unfinished. The truth table below is
   exhaustive and generated from `close_endgame.green_gate_reason`, not written down by hand.
-- **red-ledger ordering.** The run record is retaken first, the red ledger second, the two
-  procedural artifacts whose contents compare red evidence with that ledger third and fourth,
-  the offline settlement gate fifth, the privacy absence record sixth, the paper stamp seventh,
-  and the candidate push eighth. The ledger is never retaken after the absence record or the close.
-  Every invariant is verified by position in the actual composed order at render and check
-  time; a regression in any of the composed scripts fails this checklist rather than the
+- **red-ledger ordering.** The run record is retaken first, the red ledger second, the
+  adversarial audit retake third, the offline settlement gate fourth, this checklist's
+  regeneration fifth, the privacy absence record sixth, the paper stamp seventh, and the
+  candidate push eighth. The ledger is never retaken after the absence record or the close,
+  and the checklist is never regenerated after it either: its owed-red enumeration depends
+  only on artifacts that are final once the ledger is settled, so the one regeneration
+  survives the close it describes — the fixed point the close order relies on. Every
+  invariant is verified by position in the actual composed order at render and check time;
+  a regression in any of the composed scripts fails this checklist rather than the
   checklist drifting to meet it.
 
     python3 scripts/close_integration_checklist.py check      # pure controls and both artifacts
@@ -74,6 +77,9 @@ ORDERING_INVARIANTS: tuple[tuple[str, str, str], ...] = (
     ("close-integration-checklist", "close-verifier-adversarial-audit", "the adversarial audit is retaken after the same ledger before settlement"),
     ("close-verifier-adversarial-audit", "close-runs-settled", "both ledger-moved procedural artifacts are retaken before settlement"),
     ("ci-red-ledger", "close-runs-settled", "settlement is proven after the ledger, never before it"),
+    ("ci-red-ledger", "close-integration-checklist", "the checklist is regenerated after the ledger whose state it enumerates"),
+    ("close-runs-settled", "close-integration-checklist", "the checklist is of the settled ledger, not of one a refused gate still owes"),
+    ("close-integration-checklist", "privacy-absence", "the absence record is committed after the final checklist regeneration; nothing later in the walk may stale it"),
     ("close-runs-settled", "privacy-absence", "the absence record is committed after the ledger is settled"),
     ("ci-red-ledger", "privacy-absence", "the ledger is never retaken after the absence record or the close"),
     ("privacy-absence", "paper-stamp", "the stamp names the content commit the absence record is part of"),
@@ -196,6 +202,12 @@ def _proceed(key: str, phase: cc.Phase | None) -> str:
         return "the audit is regenerated after the same ledger move; its own check exits 0 before settlement continues"
     if phase.key == "close-runs-settled":
         return "refuses while a red run is unledgered, a listed run is unfinished, or a closed head's run is in no record"
+    if phase.key == "close-integration-checklist":
+        return (
+            "the ledger is settled and final: this regeneration is the only retake of the checklist in the walk, "
+            "and nothing after it — the absence record, the stamp, or the close's own green-gated run-record retake — "
+            "may change what it enumerates"
+        )
     if phase.key == "privacy-absence":
         return "committed alone; `make check-privacy-receipt FRESH=1` passes here and only here"
     if phase.key == "paper-stamp":
@@ -284,11 +296,14 @@ def owed_red_evidence(root: Path) -> dict[str, Any]:
         "rehearsed_red_runs": rehearsed,
         "rehearsed_unledgered": [row["run_id"] for row in rehearsed if not row["ledgered"]],
         "recorded_red_runs_unledgered": sorted(row["run_id"] for row in unledgered_recorded),
-        "record_newest_observation": record.get("observed_at"),
         "coverage_note": (
             "only as current as the committed artifacts: any head pushed after the run record's newest observation "
             "is invisible here and enters through the real `ci-runs-record` retake; the ledger phase copies every "
-            "finished non-success run the retaken record lists, in push order, before the privacy absence record"
+            "finished non-success run the retaken record lists, in push order, before the privacy absence record. "
+            "The record's observation timestamp is deliberately not carried here: the close's own green-gated retake "
+            "renews it without adding a red run, and a checklist that carried it could never survive the close it "
+            "describes — the fixed point is that everything this enumeration depends on is final once the ledger "
+            "is settled"
         ),
     }
 
@@ -319,7 +334,7 @@ def render_json(root: Path) -> str:
         "green_gate_truth_table": gate_rows,
         "green_gate_findings": green_gate_findings(gate_rows),
         "owed_red_evidence": owed_red_evidence(root),
-        "ledger_ordering_rule": "ledger first, ledger-moved procedural artifacts second, absence third, stamp fourth, candidate push fifth; the ledger is never retaken after the absence record or the close",
+        "ledger_ordering_rule": "ledger first, ledger-moved procedural artifacts and checklist regeneration next, absence then, stamp then, candidate push last; the ledger is never retaken after the absence record or the close",
         "green_rule": "only status `completed` with conclusion `success` on the candidate's own newest run admits ci-record-close",
     }
     return json.dumps(payload, indent=1, sort_keys=True) + "\n"
@@ -411,7 +426,7 @@ def check(root: Path) -> int:
     if chain_violations:
         problems.append(f"close_chain.violations of the committed order is not empty: {chain_violations!r}")
     narrow = ce.endgame_order()
-    for earlier, later in (("ci-runs-record", "ci-red-ledger"), ("ci-red-ledger", "privacy-absence"), ("privacy-absence", "paper-stamp"), ("paper-stamp", "push-2"), (CANDIDATE_GREEN_GATE, "ci-record-close")):
+    for earlier, later in (("ci-runs-record", "ci-red-ledger"), ("ci-red-ledger", "close-integration-checklist"), ("close-integration-checklist", "privacy-absence"), ("ci-red-ledger", "privacy-absence"), ("privacy-absence", "paper-stamp"), ("paper-stamp", "push-2"), (CANDIDATE_GREEN_GATE, "ci-record-close")):
         if narrow.index(earlier) >= narrow.index(later):
             problems.append(f"the narrow recovery order inverts `{earlier}` and `{later}`")
     for path, expected in ((root / OUT_JSON, render_json(root)), (root / OUT_MD, render_md(root))):

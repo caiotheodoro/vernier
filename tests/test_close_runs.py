@@ -544,12 +544,16 @@ def test_the_order_holds_the_runs_between_the_ledger_and_the_absence_record_and_
 ):
     keys = [p.key for p in cc.ORDER]
     at = keys.index(cc.RUNS_SETTLED.key)
-    assert keys.index("ci-red-ledger") < keys.index("close-integration-checklist") < keys.index("close-verifier-adversarial-audit-after-ledger") < at
-    assert keys[at + 1] == "privacy-absence"
+    assert keys.index("ci-red-ledger") < keys.index("close-verifier-adversarial-audit-after-ledger") < at
+    assert keys[at + 1] == "close-integration-checklist"
+    # the checklist regeneration is the one phase between the holding of the runs and the
+    # absence record; it reads the settled ledger and neither pushes, reads the listing nor
+    # writes the ledger, so the holding carries through it (`close_runs.walk`)
+    assert keys[at + 2] == "privacy-absence"
     assert cc.RUNS_SETTLED.writes == () and cc.RUNS_SETTLED.retakes == ()
     assert cc.RUNS_SETTLED.requires == ("ci-red-ledger",)
     assert cc.RUNS_SETTLED.command == "make close-runs-preclose"
-    assert cc.CLOSED.command.endswith("&& make close-runs-witness")
+    assert cc.CLOSED.command.endswith("&& make close-runs-witness && make check-close-integration-checklist")
     assert "SETTLED" not in cc.CLOSED.command  # on a closed head it fails by construction
     makefile = (_ROOT / "Makefile").read_text()
     recipe = makefile.split("\nclose-runs-preclose:", 1)[1].split("\n\n", 1)[0]
@@ -564,14 +568,17 @@ def test_the_absence_record_before_the_runs_are_held_is_free_to_the_chain_and_re
 ):
     """`close_chain.violations` has no runs, so it lets the absence record pass the phase that
     holds them. This walk does not."""
-    moved = cc._moved(cc.ORDER, "privacy-absence", "close-verifier-adversarial-audit-after-ledger")
+    # the absence record moves ahead of the holding, with the checklist regeneration ahead of
+    # it so no write of the walk stales it: the chain, which has no runs, accepts exactly that
+    moved = cc._moved(cc.ORDER, "close-integration-checklist", "close-verifier-adversarial-audit-after-ledger")
+    moved = cc._moved(moved, "privacy-absence", "close-integration-checklist")
     assert cc.violations(moved) == []
     order = tuple(
         q
         for e in cr.executed(0)
-        if e.key != "privacy-absence"
+        if e.key not in ("privacy-absence", "close-integration-checklist")
         for q in (
-            (e, cc.ABSENCE_PHASE) if e.key == "close-verifier-adversarial-audit-after-ledger" else (e,)
+            (e, cc.CHECKLIST_PHASE, cc.ABSENCE_PHASE) if e.key == "close-verifier-adversarial-audit-after-ledger" else (e,)
         )
     )
     assert cr.phases(order) == moved
@@ -590,7 +597,12 @@ def test_every_absence_record_of_an_execution_follows_a_holding_of_the_runs(
     order = cr.phases(cr.executed(candidates, wide_fix=wide))
     for at, phase in enumerate(order):
         if cr.takes_the_absence_record(phase):
-            assert cr.holds_the_runs(order[at - 1]), phase.key
+            before = at - 1
+            # only the checklist regeneration may sit between the holding of the runs and the
+            # absence record: it writes no run evidence, so the holding carries through it
+            while order[before].key.split("/", 1)[0] == "close-integration-checklist":
+                before -= 1
+            assert cr.holds_the_runs(order[before]), phase.key
 
 
 def test_the_phase_that_holds_the_runs_does_not_ask_for_the_run_of_a_head_pushed_after_it() -> (

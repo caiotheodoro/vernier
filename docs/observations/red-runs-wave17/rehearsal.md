@@ -142,6 +142,7 @@ ci-red-ledger
 close-integration-checklist
 close-verifier-adversarial-audit
 close-runs-settled
+close-integration-checklist
 privacy-absence
 paper-stamp
 push-2
@@ -174,6 +175,7 @@ ci-red-ledger
 close-integration-checklist
 close-verifier-adversarial-audit
 close-runs-settled
+close-integration-checklist
 privacy-absence
 paper-stamp
 push-2

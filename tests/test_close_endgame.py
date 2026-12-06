@@ -27,6 +27,7 @@ def test_the_narrow_tail_is_the_exact_record_ledger_privacy_stamp_push_order() -
         "close-integration-checklist",
         "close-verifier-adversarial-audit-after-ledger",
         "close-runs-settled",
+        "close-integration-checklist",
         "privacy-absence",
         "paper-stamp",
         "push-2",
@@ -37,7 +38,7 @@ def test_the_narrow_tail_is_the_exact_record_ledger_privacy_stamp_push_order() -
         "closed",
     )
     tail = ce.narrow_tail()
-    assert tail.index("ci-runs-record") < tail.index("ci-red-ledger") < tail.index("privacy-absence") < tail.index("paper-stamp") < tail.index("push-2")
+    assert tail.index("ci-runs-record") < tail.index("ci-red-ledger") < tail.index("close-integration-checklist") < tail.index("privacy-absence") < tail.index("paper-stamp") < tail.index("push-2")
     assert tail.index(ce.CANDIDATE_GREEN_GATE) < tail.index("ci-record-close") < tail.index("ci-record-close-stamp") < tail.index("push-3")
 
 

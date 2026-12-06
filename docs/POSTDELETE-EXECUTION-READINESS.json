@@ -6,7 +6,7 @@
     },
     {
       "path": "scripts/close_chain.py",
-      "sha256": "df77fd46bc299eb3a9cfe044d500960eae5ce19bd40ad2159fcb729b64b5942f"
+      "sha256": "bbddb3ac562f2b8cfd6770e904ceec164bb35d0162f6284f5ce4da5fbf099aec"
     },
     {
       "path": "scripts/history_waiver_followup.py",

@@ -56,6 +56,7 @@ NARROW_TAIL = (
     "close-integration-checklist",
     "close-verifier-adversarial-audit-after-ledger",
     "close-runs-settled",
+    "close-integration-checklist",
     "privacy-absence",
     "paper-stamp",
     "push-2",
@@ -124,9 +125,10 @@ def order_control_failures() -> list[str]:
     narrow = endgame_order()
     for earlier, later, why in (
         ("ci-runs-record", "ci-red-ledger", "the listing is retaken before the ledger so every finished red run is in view"),
-        ("ci-red-ledger", "close-integration-checklist", "the checklist is retaken immediately after the ledger it renders"),
-        ("close-integration-checklist", "close-verifier-adversarial-audit-after-ledger", "the audit retake follows the same ledger before settlement"),
+        ("ci-red-ledger", "close-verifier-adversarial-audit-after-ledger", "the audit retake follows the ledger it compares evidence with"),
         ("close-verifier-adversarial-audit-after-ledger", "privacy-absence", "the ledger-moved procedural artifacts are settled before the absence record"),
+        ("ci-red-ledger", "close-integration-checklist", "the checklist is regenerated after the ledger it enumerates"),
+        ("close-integration-checklist", "privacy-absence", "the absence record is committed after the final checklist regeneration"),
         ("ci-red-ledger", "privacy-absence", "the ledger cannot move after the absence record"),
         ("privacy-absence", "paper-stamp", "the stamp names the content commit the absence record is part of"),
         ("paper-stamp", "push-2", "the candidate carries the final stamp"),
@@ -242,7 +244,7 @@ def rehearse_red_candidate_endgame() -> dict[str, Any]:
         _git(work, "commit", "-q", "-m", "synthetic content before the close")
         _git(work, "push", "-q", "origin", f"HEAD:{branch}")
 
-        first_cycle = ("ci-runs-record", "ci-red-ledger", "close-integration-checklist", "close-verifier-adversarial-audit-after-ledger", "close-runs-settled", "privacy-absence", "paper-stamp", "push-2")
+        first_cycle = ("ci-runs-record", "ci-red-ledger", "close-verifier-adversarial-audit-after-ledger", "close-runs-settled", "close-integration-checklist", "privacy-absence", "paper-stamp", "push-2")
         for key in first_cycle:
             _synthetic_phase(work, branch, _phase_by_key(key), f"first candidate cycle: {key} (synthetic)")
         red_head = _git(work, "rev-parse", "HEAD")
@@ -363,6 +365,7 @@ def render() -> str:
         "close-integration-checklist": "retake the executable checklist after the ledger move it renders",
         "close-verifier-adversarial-audit-after-ledger": "retake the adversarial close-evidence audit after the same ledger move",
         "close-runs-settled": "offline refusal control: no owed, unfinished or unledgered red run remains in scope",
+        "close-integration-checklist": "regenerate the walkable checklist so its owed-red enumeration is of the settled ledger",
         "privacy-absence": "new absence record, committed alone after the ledger is settled",
         "paper-stamp": "new paper stamp, committed alone after the absence record",
         "push-2": "push the candidate; this starts a new hosted run",
