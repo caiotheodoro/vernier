@@ -294,6 +294,13 @@ def test_the_rules_1_22_corpus_has_no_missing_or_extra_mutant_keys(report: dict[
     _assert_no_missing_or_extra_mutant_keys(report, before, "the rules-1-22 comparison")
 
 
+def test_the_rules_1_22_json_is_losslessly_compacted_under_the_tracked_file_cap() -> None:
+    """D252. The comparison stays ordinary JSON, but its insignificant whitespace is not tracked."""
+    raw = (_ROOT / _BEFORE_JSON).read_text()
+    assert len(raw.encode()) <= 1 << 20
+    assert raw == json.dumps(json.loads(raw), sort_keys=True, indent=0, separators=(",", ":")) + "\n"
+
+
 def test_the_baseline_is_the_same_corpus_against_an_earlier_gate(report: dict[str, Any], baseline: dict[str, Any]) -> None:
     assert [(m["id"], m["family"]) for m in baseline["mutants"]] == [(m["id"], m["family"]) for m in report["mutants"]], _RERUN
     assert baseline["fuzzer_sha256"] == report["fuzzer_sha256"], _RERUN
@@ -343,6 +350,8 @@ def test_the_makefile_runs_the_fuzzer_and_validate_does_not() -> None:
     ):
         block = makefile.split(f"\n{target}:", 1)[1].split("\n\n", 1)[0] + "\n"
         assert command in block, target
+    rules_block = makefile.split("\nregistered-boundary-fuzz-rules-1-22:", 1)[1].split("\n\n", 1)[0]
+    assert 'separators=(",", ":")' in rules_block and 'sort_keys=True' in rules_block and 'indent=0' in rules_block
     validate = makefile.split("\nvalidate:", 1)[1].split("\n", 1)[0]
     assert "registered-boundary-fuzz" not in validate
     assert "check-registered-boundaries" in validate
