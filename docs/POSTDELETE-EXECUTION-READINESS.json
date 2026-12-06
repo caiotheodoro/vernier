@@ -34,7 +34,7 @@
     },
     {
       "path": "scripts/post_delete_cascade.py",
-      "sha256": "26fa422857f65722d5a3aad536a7ad478aaec80f3c0ed5164bb1fd37ef5a7521"
+      "sha256": "6efc2efb3d51b0c5a970372a7a8c46c09a5f199bd2b6fa7163de8e645e84c1d7"
     },
     {
       "path": "scripts/postdelete_readiness_inputs.py",
@@ -392,6 +392,25 @@
     "inside_the_scratch_removal": {
       "cascade_model": {
         "artifacts": [
+          {
+            "checker": "python3 scripts/postdelete_execution_readiness.py --check",
+            "direct_inputs": [
+              "Makefile",
+              "docs/HISTORY-WAIVER-FOLLOWUP.json",
+              "docs/HISTORY-WAIVER-OWNER-CHECK.json",
+              "scripts/postdelete_execution_readiness.py",
+              "scripts/postdelete_readiness_inputs.py",
+              "scripts/post_delete_cascade.py",
+              "scripts/secret_scan.py"
+            ],
+            "files": [
+              "docs/POSTDELETE-EXECUTION-READINESS.json",
+              "docs/POSTDELETE-EXECUTION-READINESS.md"
+            ],
+            "generator": "python3 scripts/postdelete_execution_readiness.py --write",
+            "key": "postdelete-execution-readiness",
+            "why": "the readiness package byte-pins the transitive waiver-removal script closure, including the scan table the removal empties"
+          },
           {
             "checker": "python3 scripts/owner_decision_dossier.py --check",
             "direct_inputs": [

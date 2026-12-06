@@ -205,6 +205,25 @@ Inside the scratch removal itself, the post-delete cascade model declares:
 {
   "artifacts": [
     {
+      "checker": "python3 scripts/postdelete_execution_readiness.py --check",
+      "direct_inputs": [
+        "Makefile",
+        "docs/HISTORY-WAIVER-FOLLOWUP.json",
+        "docs/HISTORY-WAIVER-OWNER-CHECK.json",
+        "scripts/postdelete_execution_readiness.py",
+        "scripts/postdelete_readiness_inputs.py",
+        "scripts/post_delete_cascade.py",
+        "scripts/secret_scan.py"
+      ],
+      "files": [
+        "docs/POSTDELETE-EXECUTION-READINESS.json",
+        "docs/POSTDELETE-EXECUTION-READINESS.md"
+      ],
+      "generator": "python3 scripts/postdelete_execution_readiness.py --write",
+      "key": "postdelete-execution-readiness",
+      "why": "the readiness package byte-pins the transitive waiver-removal script closure, including the scan table the removal empties"
+    },
+    {
       "checker": "python3 scripts/owner_decision_dossier.py --check",
       "direct_inputs": [
         "docs/WAIVER-OWNER-D149-D211.json",

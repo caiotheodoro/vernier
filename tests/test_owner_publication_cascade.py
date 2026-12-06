@@ -60,10 +60,10 @@ def test_the_external_roots_are_network_or_rehearsal_retakes_never_written_here(
     assert "network" in roots["docs/AVAILABILITY.json"]
 
 
-def test_the_scratch_removal_cascade_is_not_widened_by_this_model() -> None:
+def test_the_scratch_removal_cascade_is_the_explicit_postdelete_subset() -> None:
     import post_delete_cascade as pdc
 
-    assert [a.key for a in pdc.ARTIFACTS] == ["owner-decision-dossier"]
+    assert [a.key for a in pdc.ARTIFACTS] == ["postdelete-execution-readiness", "owner-decision-dossier"]
     assert "scratch" in opc.plan()["scope"]
     assert "post_delete_cascade.py" in opc.plan()["scope"]
 

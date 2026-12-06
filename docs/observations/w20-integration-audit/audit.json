@@ -130,6 +130,7 @@
     "held_packet_decision_status": "NOT DECIDED",
     "held_rehearsal_decision": "NOT DECIDED",
     "owner_dossier_decided": "no",
+    "owner_question_shape": "pre-delete",
     "question_states": {
       "held-run": "NOT DECIDED",
       "hub-upload": "open: the plan is a dry run and uploaded is no",
@@ -148,7 +149,8 @@
       "waiver-branch-deletion",
       "waiver-rule"
     ],
-    "what": "The audit verifies boundaries; it does not evaluate which owner answer would be right."
+    "waiver_branch_deletion_recorded_postdelete": false,
+    "what": "The audit verifies boundaries; it does not evaluate which owner answer would be right. In the hypothetical post-removal tree the branch-deletion question is a recorded operational act, while the waiver-rule and held-run questions must remain undecided."
   },
   "red_tail_evidence": {
     "red_evidence_owed": false,

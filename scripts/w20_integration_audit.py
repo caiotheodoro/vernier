@@ -356,20 +356,26 @@ def owner_boundaries(root: Path) -> dict[str, Any]:
     questions = dossier.get("questions") or {}
     states = {key: str((value.get("current_facts") or {}).get("decision_status") or value.get("state")) for key, value in questions.items()}
     open_states = {key: value for key, value in states.items() if "NOT DECIDED" in value or value.startswith("open")}
+    deletion_state = states.get("waiver-branch-deletion", "")
+    deletion_recorded = deletion_state.startswith("recorded: post_delete is present")
+    pre_delete_shape = len(open_states) == len(states) and bool(states)
+    post_delete_shape = deletion_recorded and len(open_states) == len(states) - 1 and "waiver-branch-deletion" not in open_states
     return {
         "owner_dossier_decided": dossier.get("decided"),
         "question_states": states,
         "questions_open_or_not_decided": sorted(open_states),
-        "all_questions_open_or_not_decided": len(open_states) == len(states) and bool(states),
+        "all_questions_open_or_not_decided": pre_delete_shape,
+        "waiver_branch_deletion_recorded_postdelete": deletion_recorded,
+        "owner_question_shape": "pre-delete" if pre_delete_shape else ("post-delete-recorded" if post_delete_shape else "invalid"),
         "held_packet_decision_status": (packet.get("decision") or {}).get("status"),
         "held_rehearsal_decision": rehearsal.get("decision"),
         "held_boundaries_intact": bool(
             dossier.get("decided") == "no"
-            and len(open_states) == len(states)
+            and (pre_delete_shape or post_delete_shape)
             and (packet.get("decision") or {}).get("status") == "NOT DECIDED"
             and rehearsal.get("decision") == "NOT DECIDED"
         ),
-        "what": "The audit verifies boundaries; it does not evaluate which owner answer would be right.",
+        "what": "The audit verifies boundaries; it does not evaluate which owner answer would be right. In the hypothetical post-removal tree the branch-deletion question is a recorded operational act, while the waiver-rule and held-run questions must remain undecided.",
     }
 
 
