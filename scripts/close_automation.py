@@ -205,14 +205,40 @@ def phase10_steps(
     also: Sequence[str],
     head_shas: Sequence[str],
     runs: int,
+    include_owner_dossier: bool = True,
 ) -> tuple[Step, ...]:
-    """Phases 10-15 of the close as idempotent automation steps."""
+    """Phases 10-15 of the close as idempotent automation steps.
+
+    The owner dossier is regenerated in an initial or wide pass, immediately after the snapshot
+    continuity phase it hash-pins. In a narrow red-candidate recovery it must already be current;
+    the step is then a no-write gate, because silently regenerating it would mean the repair was
+    not the narrow repair the operator classified.
+    """
     observe = ["make", "ci-runs-all", f"BRANCH={branch}", f"RUNS={runs}"]
     if also:
         observe.append(f"ALSO={' '.join(sorted(set(also)))}")
     if head_shas:
         observe.append(f"HEAD_SHA={' '.join(head_shas)}")
+    owner_steps: tuple[Step, ...]
+    if include_owner_dossier:
+        owner_steps = (
+            Step(
+                "owner-decision-dossier",
+                (("make", "owner-decision-dossier"),),
+                cc.OWNER_DOSSIER,
+                "integration: retake owner decision dossier after snapshots",
+            ),
+        )
+    else:
+        owner_steps = (
+            Step(
+                "owner-decision-dossier-current",
+                (("make", "check-owner-decision-dossier"),),
+                kind="commands",
+            ),
+        )
     return (
+        *owner_steps,
         Step(
             "ci-runs-record",
             (tuple(observe), ("make", "ci-runs-status")),
@@ -260,6 +286,7 @@ def candidate_steps(branch: str, *, remote: str, wait_minutes: float) -> tuple[S
                 ("make", "check-ci-red-history", "STRICT=1"),
                 ("make", "check-paper-stamp"),
                 ("make", "waiver-chain-status"),
+                ("make", "check-owner-decision-dossier"),
                 ("make", "check-paper-read-accounts", "CLOSE=1"),
                 ("make", "close-runs-witness"),
             ),
@@ -520,6 +547,7 @@ class CloseAutomation:
         runs: int = 10,
         timeout_minutes: float = 180,
         resume: bool = False,
+        wide_restart: bool = False,
     ) -> dict[str, Any]:
         """Wait for the first pushed head to finish, then execute phases 10-15 in order.
 
@@ -555,6 +583,7 @@ class CloseAutomation:
             also=rows.get("also_argument", "").split(),
             head_shas=rows.get("head_sha_argument", "").split(),
             runs=runs,
+            include_owner_dossier=not state.get("red_candidates") or wide_restart,
         )
         return self._run_steps(steps, resume=resume)
 
@@ -614,6 +643,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         p.add_argument("--remote", default="origin")
         p.add_argument("--timeout-minutes", type=float, default=180.0)
         p.add_argument("--resume", action="store_true", help="restore only the interrupted step's declared generated files and retry")
+        if name == "run-phase10":
+            p.add_argument("--wide-restart", action="store_true", help="the red candidate was repaired through the whole close order, so regenerate the post-snapshot owner dossier rather than only gate it")
     args = parser.parse_args(argv)
     try:
         if args.mode == "recovery-plan":
@@ -622,7 +653,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 0
         automation = CloseAutomation(args.root, args.branch)
         if args.mode == "run-phase10":
-            automation.run_phase10(remote=args.remote, timeout_minutes=args.timeout_minutes, resume=args.resume)
+            automation.run_phase10(remote=args.remote, timeout_minutes=args.timeout_minutes, resume=args.resume, wide_restart=getattr(args, "wide_restart", False))
         else:
             automation.close_candidate(remote=args.remote, wait_minutes=args.timeout_minutes, resume=args.resume)
         return 0

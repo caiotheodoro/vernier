@@ -70,7 +70,9 @@ def test_every_single_displacement_of_a_writing_phase_is_refused_or_is_a_known_f
     # in the order for the pushed candidate's footer, not for the closed head. Apart from it, the
     # free moves are offline records with no reader among the phases they pass. The rehearsals and
     # the waiver owner package are not free across push-1: the pushed head is expected to validate
-    # with them current, and only the dated snapshots are allowed to be stale on it.
+    # with them current, and only the dated snapshots are allowed to be stale on it. The plan
+    # continuity record is no longer free across the run-record phases, because the owner dossier
+    # hash-pins it and must be retaken after it.
     assert {move for move in free if move[0] != "paper-stamp"} == {
         ("space-stats", "removal-patch"),
         # the page accounts and the Space's counts read nothing of each other, and the removal patch may
@@ -79,14 +81,16 @@ def test_every_single_displacement_of_a_writing_phase_is_refused_or_is_a_known_f
         ("space-stats", "content"),
         ("paper-read-accounts", "space-stats"),
         ("removal-patch", "paper-read-accounts"),
-        ("hf-plan-continuity", "ci-runs-record"),
-        ("hf-plan-continuity", "ci-red-ledger"),
         ("privacy-absence", "paper-stamp"),
         # `close-runs-settled` writes nothing and retakes no record, so this walk lets an offline
         # record pass it, and lets the absence record come before it. The second is not free:
         # `close_runs.walk` refuses it (tests/test_close_runs.py), since it has the runs this walk lacks.
-        ("hf-plan-continuity", "close-runs-settled"),
         ("privacy-absence", "ci-red-ledger"),
+        # The owner dossier may move across the run-record, ledger and offline settled gate,
+        # whose writes it does not read, but not across the privacy absence record that requires it.
+        ("owner-decision-dossier", "ci-runs-record"),
+        ("owner-decision-dossier", "ci-red-ledger"),
+        ("owner-decision-dossier", "close-runs-settled"),
         # The owner package reads the post-delete rehearsal, not the runbook's own record, so the
         # package and the runbook may trade places before push-1. The stricter push-1 requirement
         # means it is not free across that push or at any later point in the order.
@@ -137,6 +141,34 @@ def test_the_owner_package_is_a_close_record_and_reads_the_rehearsal_not_the_run
     impact = cc.impact([wodp.LIVE_RECORD])
     assert "waiver-owner-package" in impact["stale_directly"]
     assert impact["redo"][:2] == ["runbook-rehearsal", "waiver-owner-package"]
+
+
+def test_the_owner_decision_dossier_is_a_post_snapshot_close_record_without_a_privacy_hash_circle() -> None:
+    """B4 of the sixteenth verifier: the dossier must be retaken after the snapshots, but it
+    cannot byte-pin the absence record that the close itself later rewrites."""
+    import owner_decision_dossier as odd
+
+    record = cc.BY_RECORD["owner-decision-dossier"]
+    phase = next(p for p in cc.ORDER if p.key == "owner-decision-dossier")
+    keys = [p.key for p in cc.ORDER]
+    assert cc.OWNER_DOSSIER == (odd.RECORD, odd.RENDERED) == record.files == phase.writes
+    assert phase.command == "make owner-decision-dossier" and phase.retakes == ("owner-decision-dossier",)
+    assert keys.index("hf-plan-continuity") < keys.index("owner-decision-dossier") < keys.index("ci-runs-record") < keys.index("privacy-absence")
+    assert "owner-decision-dossier" in cc.VALIDATE_HELD and "owner-decision-dossier" not in cc.PRE_PUSH_VALIDATE_HELD
+    for rel in (odd.HF_PLAN, odd.HF_CONTINUITY, odd.AVAILABILITY, "scripts/owner_decision_dossier.py"):
+        assert cc.hits(record, rel), rel
+    assert not cc.hits(record, odd.PRIVACY_ABSENCE)
+    assert odd.PRIVACY_ABSENCE not in {row["file"] for row in odd.evidence_files(_ROOT)}
+    semantic = _record_semantic_inputs()
+    assert semantic and semantic[0]["file"] == odd.PRIVACY_ABSENCE
+
+
+def _record_semantic_inputs() -> list[dict[str, object]]:
+    import json
+    import owner_decision_dossier as odd
+
+    loaded = json.loads((_ROOT / odd.RECORD).read_text())
+    return list(loaded["semantic_inputs_not_byte_pinned"])
 
 
 def test_close_chain_status_asks_the_owner_packages_own_gate(monkeypatch: pytest.MonkeyPatch) -> None:

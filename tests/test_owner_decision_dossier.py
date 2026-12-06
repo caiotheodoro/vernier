@@ -1,9 +1,11 @@
 """The owner-decision consolidation dossier links seven open questions and decides none.
 
 The dossier is an audit artifact: every consequence and reversal is copied or derived from the
-packet that owns the question, every evidence file is hashed, and the output carries no JSON
-boolean for the registered-boundary gate to classify. These tests hold the generated files to
-the evidence and pin the seven open states so a silent decision or a stale input fails loudly.
+packet that owns the question, every byte-pinned evidence file is hashed, and the output carries no JSON
+boolean for the registered-boundary gate to classify. The privacy absence record is a stable-field
+semantic input rather than a byte-pinned one, because the close must rewrite it after this dossier.
+These tests hold the generated files to the evidence and pin the seven open states so a silent
+decision or a stale input fails loudly.
 """
 
 from __future__ import annotations
@@ -117,6 +119,20 @@ def test_every_evidence_hash_is_of_the_committed_bytes() -> None:
         data = (_REPO / row["file"]).read_bytes()
         assert hashlib.sha256(data).hexdigest() == row["sha256"]
         assert len(data) == row["bytes"]
+
+
+def test_the_privacy_absence_record_is_semantic_input_not_byte_pinned_evidence() -> None:
+    """The close-order repair: the dossier may read stable absence fields, but cannot hash-pin
+    the record whose later rewrite it must survive without a circular dependency."""
+    record = _record()
+    pinned = {row["file"] for row in record["evidence"]}
+    assert odd.PRIVACY_ABSENCE not in pinned
+    semantic = record["semantic_inputs_not_byte_pinned"]
+    assert [row["file"] for row in semantic] == [odd.PRIVACY_ABSENCE]
+    assert "circular" in semantic[0]["why_not_byte_pinned"]
+    privacy = record["questions"]["private-comparison"]
+    assert odd.PRIVACY_ABSENCE not in privacy["evidence_files"]
+    assert privacy["current_facts"]["comparison_ran"] == "no"
 
 
 def test_no_protected_or_frozen_input_is_evidence() -> None:

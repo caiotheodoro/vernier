@@ -701,7 +701,7 @@ close-chain-impact:  ## Offline, writes nothing: which records the commits since
 close-chain-page:  ## Offline: rewrite docs/CLOSE-CHAIN.md from the tables.
 	python3 scripts/close_chain.py render --write
 
-.PHONY: check-close-restart close-restart-rehearsal close-restart-page
+.PHONY: check-close-restart close-restart-rehearsal close-restart-page check-close-endgame close-endgame-rehearsal close-endgame-page
 # Restarting an interrupted close (docs/CLOSE-RESTART.md, scripts/close_restart.py). None is a
 # prerequisite of validate: tests/test_close_restart.py holds the rules, the page and the scratch rehearsal inside `make test`.
 check-close-restart:  ## Offline, pure, writes nothing: the restart decision rules fire their controls and docs/CLOSE-RESTART.md is the rendering.
@@ -712,6 +712,15 @@ close-restart-rehearsal:  ## Offline, scratch git only: rehearse refusal of the 
 
 close-restart-page:  ## Offline: rewrite docs/CLOSE-RESTART.md from the restart tables and the frozen locks.
 	python3 scripts/close_restart.py render --write
+
+check-close-endgame:  ## Offline, pure, writes nothing: the post-red close endgame keeps the exact run-record/red-ledger/privacy/stamp/push order, refuses the retired completed-only poller, admits only completed+success at the candidate gate, and docs/CLOSE-ENDGAME.md is current.
+	python3 scripts/close_endgame.py check
+
+close-endgame-rehearsal:  ## Offline, scratch git only: rehearse a red candidate repaired forward to a synthetic green close. No real close command, make target, network operation or hosted run.
+	python3 scripts/close_endgame.py rehearse
+
+close-endgame-page:  ## Offline: rewrite docs/CLOSE-ENDGAME.md from the endgame tables.
+	python3 scripts/close_endgame.py render --write
 
 .PHONY: check-close-runs close-runs-witness close-runs-page close-runs-preclose close-runs-settlement-plan close-head-settlement-rehearsal
 # The hosted runs of a close as events in its order (docs/CLOSE-RUNS.md, scripts/close_runs.py). None is a
@@ -750,7 +759,7 @@ close-automation-plan:  ## Offline, writes nothing: print the exact forward reco
 	python3 scripts/close_automation.py recovery-plan $(if $(WIDE),--wide-fix,)
 
 close-automation-phase10:  ## NETWORK, read-only GitHub plus local commits and one push: wait for the pushed snapshot head's run to finish (red is recorded, not called success), then run phases 10-15 with resumable state under .git. RESUME=1 restores only an interrupted step's declared generated files.
-	python3 scripts/close_automation.py run-phase10 --branch "$(BRANCH)" --remote "$(or $(REMOTE),origin)" --timeout-minutes "$(or $(WAIT),180)" $(if $(RESUME),--resume,)
+	python3 scripts/close_automation.py run-phase10 --branch "$(BRANCH)" --remote "$(or $(REMOTE),origin)" --timeout-minutes "$(or $(WAIT),180)" $(if $(RESUME),--resume,) $(if $(WIDE),--wide-restart,)
 
 close-automation-close:  ## NETWORK, read-only GitHub plus local close commits and one push: close phases 16-19 only if the pushed candidate's newest run is completed with conclusion success; a red candidate exits 3 and prints the forward recovery order. RESUME=1 resumes an interrupted step conservatively.
 	python3 scripts/close_automation.py close-candidate --branch "$(BRANCH)" --remote "$(or $(REMOTE),origin)" --timeout-minutes "$(or $(WAIT),180)" $(if $(RESUME),--resume,)

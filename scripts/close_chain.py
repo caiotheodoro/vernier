@@ -58,6 +58,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+import owner_decision_dossier as odd
+
 _ROOT = Path(__file__).resolve().parent.parent
 DOC = "docs/CLOSE-CHAIN.md"
 
@@ -65,6 +67,14 @@ STATS = "space/public/data/stats.json"
 FOLLOWUP = ("docs/HISTORY-WAIVER-FOLLOWUP.json", "docs/HISTORY-WAIVER-FOLLOWUP.md")
 OWNER = ("docs/HISTORY-WAIVER-OWNER-CHECK.json", "docs/HISTORY-WAIVER-OWNER-CHECK.md")
 WAIVER_OWNER_PACKAGE = ("docs/WAIVER-OWNER-D149-D211.json", "docs/WAIVER-OWNER-D149-D211.md")
+OWNER_DOSSIER = (odd.RECORD, odd.RENDERED)
+# Every byte-pinned evidence input of the owner dossier, plus the rollback observations its
+# generator globs and the generator itself. `docs/PRIVACY-ABSENCE.json` is deliberately absent:
+# the dossier reads only stable fields from it because byte-pinning it would make the close circular.
+OWNER_DOSSIER_READS = tuple(rel for rel, _role in odd.FIXED_EVIDENCE) + (
+    "docs/observations/hf-rollback/**",
+    "scripts/owner_decision_dossier.py",
+)
 WAIVER_OWNER_EVIDENCE = (
     "docs/HISTORY-WAIVER-FOLLOWUP.json",
     "docs/observations/waiver-rehearsal/w14-committed-record-b98baf3.json",
@@ -160,6 +170,10 @@ RECORDS: tuple[Record, ...] = (
         gate="make check-waiver-owner-d149-d211", why="reads the post-delete rehearsal's JSON and the waiver run/probe evidence byte for byte; the owner question stays NOT DECIDED",
     ),  # fmt: skip
     Record(
+        "owner-decision-dossier", OWNER_DOSSIER, OWNER_DOSSIER_READS,
+        gate="make check-owner-decision-dossier", why="hash-pins the snapshot and owner evidence after those snapshots are retaken; the privacy absence record is a stable-field input, not byte-pinned, so the close has no hash circle",
+    ),  # fmt: skip
+    Record(
         "paper-read-accounts", PAPER_ACCOUNTS,
         ("paper/**", *PAPER_RECORDED_OUTSIDE, *PAPER_CANDIDATE, PAPER_LEDGER, "docs/PAPER-READ.md", *PAPER_DEFECT_DOCUMENTS, "docs/DECISIONS.md", HANDOFF, DOC, "Makefile"),
         tolerates=(STAMP_LINE, HANDOFF_BLOCK),
@@ -201,9 +215,11 @@ RECORDS: tuple[Record, ...] = (
     ),  # fmt: skip
 )
 BY_RECORD = {r.key: r for r in RECORDS}
-VALIDATE_HELD = ("space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package", "paper-read-accounts", "hf-plan", "availability")
-# The dated snapshots cannot be of HEAD before push-1; every other validate-held record can and must be.
-PRE_PUSH_VALIDATE_HELD = tuple(key for key in VALIDATE_HELD if key not in ("hf-plan", "availability"))
+VALIDATE_HELD = ("space-stats", "removal-patch", "post-delete-rehearsal", "runbook-rehearsal", "waiver-owner-package", "paper-read-accounts", "owner-decision-dossier", "hf-plan", "availability")
+# The dated snapshots cannot be of HEAD before push-1. The owner dossier is retaken only after
+# those snapshots because it hash-pins them; before push-1 it is part of the content validation
+# state, not a record this order can have retaken.
+PRE_PUSH_VALIDATE_HELD = tuple(key for key in VALIDATE_HELD if key not in ("hf-plan", "availability", "owner-decision-dossier"))
 ALL_RECORDS = tuple(r.key for r in RECORDS)
 
 CONTENT = Phase(
@@ -231,6 +247,10 @@ SNAPSHOTS = Phase(
     what="network, read-only; both on the one pushed head, one commit of the four files",
 )  # fmt: skip
 CONTINUITY_PHASE = Phase("hf-plan-continuity", "make hf-plan-continuity", CONTINUITY, retakes=("hf-plan-continuity",), requires=("hf-plan",), what="offline; after the commit that holds the plan")
+OWNER_DOSSIER_PHASE = Phase(
+    "owner-decision-dossier", "make owner-decision-dossier", OWNER_DOSSIER, retakes=("owner-decision-dossier",), requires=("waiver-owner-package", "hf-plan", "availability", "hf-plan-continuity"),
+    what="offline; after the snapshots it hash-pins. It decides nothing and does not byte-pin the privacy absence record, so the later absence rewrite cannot circle back into it",
+)  # fmt: skip
 RUN_RECORD_PHASE = Phase(
     "ci-runs-record", "make close-runs-settlement-plan && make ci-runs-all BRANCH=<this branch> HEAD_SHA=<every owed closed head it prints> && make ci-runs-status", (*RUN_RECORD, HANDOFF_BLOCK),
     what="network, read-only; after the run of every pushed head has finished, so no run it lists can still end red. The retake carries forward every branch the committed record names and never fewer runs per branch than it had (D229): ALSO names only a branch the record does not, HEAD_SHA reads exact owed closed commits (D224), and a run committed evidence is filed under — a held run among them — refuses the write rather than drop",
@@ -254,13 +274,13 @@ CLOSE_STAMP = Phase("ci-record-close-stamp", "(the same command, its second comm
 PUSH_CLOSED = Phase("push-3", "git push", push=True, requires=ALL_RECORDS, what="the closed head")
 CLOSED = Phase(
     "closed",
-    "make check-ci-record-close && make check-privacy-receipt CLOSE=1 && make check-ci-red-history STRICT=1 && make check-paper-stamp && make waiver-chain-status && make check-paper-read-accounts CLOSE=1 && make close-runs-witness",
-    requires=ALL_RECORDS, what="offline, writes nothing; all seven exit 0 on the closed head (the last prints its run as owed: no commit records its own run)",
+    "make check-ci-record-close && make check-privacy-receipt CLOSE=1 && make check-ci-red-history STRICT=1 && make check-paper-stamp && make waiver-chain-status && make check-owner-decision-dossier && make check-paper-read-accounts CLOSE=1 && make close-runs-witness",
+    requires=ALL_RECORDS, what="offline, writes nothing; every check exits 0 on the closed head (the last prints its run as owed: no commit records its own run)",
 )  # fmt: skip
 
 ORDER: tuple[Phase, ...] = (
     CONTENT, PAPER_ACCOUNTS_PHASE, SPACE_STATS, REMOVAL_PATCH, POST_DELETE, RUNBOOK, WAIVER_OWNER_PACKAGE_PHASE, PUSH_SNAPSHOT_HEAD, SNAPSHOTS, CONTINUITY_PHASE,
-    RUN_RECORD_PHASE, LEDGER_PHASE, RUNS_SETTLED, ABSENCE_PHASE, STAMP_PHASE, PUSH_CANDIDATE, CLOSE_RECORD, CLOSE_STAMP, PUSH_CLOSED, CLOSED,
+    OWNER_DOSSIER_PHASE, RUN_RECORD_PHASE, LEDGER_PHASE, RUNS_SETTLED, ABSENCE_PHASE, STAMP_PHASE, PUSH_CANDIDATE, CLOSE_RECORD, CLOSE_STAMP, PUSH_CLOSED, CLOSED,
 )  # fmt: skip
 
 
@@ -577,6 +597,7 @@ def standings(root: Path) -> dict[str, list[str]]:
         ("waiver-owner-package", ("scripts/waiver_owner_decision_package.py", "--check")),
         ("paper-read-accounts", ("scripts/paper_rc_reconcile.py", "--accounts", "--close")),
         ("waiver-owner-package", ("scripts/waiver_owner_decision_package.py", "--check")),
+        ("owner-decision-dossier", ("scripts/owner_decision_dossier.py", "--check")),
         ("privacy-absence", ("scripts/privacy_receipt.py", "close-plan")),
         ("ci-run-record", ("scripts/ci_record_close.py", "--check")),
     ):

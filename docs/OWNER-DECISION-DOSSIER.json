@@ -188,12 +188,6 @@
    "sha256": "c3ebd8c373f07d2033ca90bc6e06d1755e87c01ae3257d26fe802e2a4976e27a"
   },
   {
-   "bytes": 1778,
-   "file": "docs/PRIVACY-ABSENCE.json",
-   "role": "the dated privacy absence record of this clone",
-   "sha256": "47de17370ff608e5be91346924e2dd7f7fa52475e89dc3aef2d5a985caa1e36d"
-  },
-  {
    "bytes": 12439,
    "file": "docs/PRIVACY-COMPARISON-PATH.json",
    "role": "the synthetic private-comparison transport rehearsal",
@@ -286,7 +280,8 @@
  ],
  "generated_by": "python3 scripts/owner_decision_dossier.py --write",
  "limits": [
-  "a hash binds this dossier to the bytes it read; it does not refresh a dated network observation",
+  "a hash binds this dossier to the byte-pinned evidence it read; it does not refresh a dated network observation",
+  "the privacy absence record is read only for stable semantic fields and is not byte-pinned, because the close must rewrite it after this dossier",
   "the dossier does not decide precedence where the evidence sets do not state one",
   "no private content, paper page, credential, Hub API or remote branch operation is read or performed here",
   "the presence of a reversal path is not permission to rewrite history; every reversal that commits is a new commit"
@@ -628,7 +623,6 @@
     "what_the_rehearsal_is_not": "The rehearsal uses synthetic text and scratch clones only; it is not evidence that the real docs/private/ has ever been compared."
    },
    "evidence_files": [
-    "docs/PRIVACY-ABSENCE.json",
     "docs/PRIVACY-COMPARISON-PATH.json",
     "docs/PRIVACY-COMPARISON-PATH.md"
    ],
@@ -840,5 +834,18 @@
   }
  },
  "schema": "vernier.owner-decision-consolidation-dossier/1",
+ "semantic_inputs_not_byte_pinned": [
+  {
+   "fields_read": [
+    "private.present",
+    "private.comparison_ran",
+    "receipt_in_tree",
+    "findings.canary",
+    "findings.gate"
+   ],
+   "file": "docs/PRIVACY-ABSENCE.json",
+   "why_not_byte_pinned": "the close rewrites the absence record after the dossier; pinning its bytes would make the green-candidate order circular"
+  }
+ ],
  "what": "one generated consolidation of seven open owner decisions, with exact consequences, evidence hashes, links and reversals copied or derived from committed artifacts; procedural evidence only"
 }

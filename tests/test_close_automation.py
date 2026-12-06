@@ -146,6 +146,7 @@ def test_wide_red_candidate_recovery_restarts_the_whole_close_order() -> None:
 def test_operational_steps_are_in_the_close_order_and_close_writes_are_declared_for_resume() -> None:
     before = ca.phase10_steps("integration/test", remote="origin", also=[], head_shas=[], runs=10)
     assert [step.key for step in before] == [
+        "owner-decision-dossier",
         "ci-runs-record",
         "ci-red-ledger",
         "close-runs-settled",
@@ -246,9 +247,29 @@ def test_recovery_cannot_restart_without_a_forward_fix_commit(repo: Path) -> Non
     _git(repo, "add", "fix.txt")
     _git(repo, "commit", "-q", "-m", "fix the red candidate")
     automation.run_phase10(timeout_minutes=1)
-    assert calls[0][:2] == ("make", "ci-runs-all")
-    assert [argv[:2] for argv in calls[:3]] == [("make", "ci-runs-all"), ("make", "ci-runs-status"), ("make", "ci-red-history")]
+    assert calls[0][:2] == ("make", "check-owner-decision-dossier")
+    assert [argv[:2] for argv in calls[1:4]] == [("make", "ci-runs-all"), ("make", "ci-runs-status"), ("make", "ci-red-history")]
     assert calls[-1][:2] == ("git", "push")
+
+
+def test_a_wide_recovery_regenerates_the_post_snapshot_owner_dossier(repo: Path) -> None:
+    head = _git(repo, "rev-parse", "HEAD")
+    probe = lambda _branch: {"http_status": 200, "head_sha": head, "runs": [{"id": 903, "status": "completed", "conclusion": "failure"}]}
+    calls: list[tuple[str, ...]] = []
+
+    def recording_runner(_repo: Path, argv: tuple[str, ...]) -> subprocess.CompletedProcess[str]:
+        calls.append(argv)
+        return subprocess.CompletedProcess(argv, 0, "", "")
+
+    automation = ca.CloseAutomation(repo, "integration/test", runner=recording_runner, prober=probe, sleep=lambda _s: None)
+    with pytest.raises(ca.RedCandidate):
+        automation.close_candidate(wait_minutes=1)
+    (repo / "fix.txt").write_text("the wide repair is already behind this synthetic head\n")
+    _git(repo, "add", "fix.txt")
+    _git(repo, "commit", "-q", "-m", "repair through the wide order")
+    automation.run_phase10(timeout_minutes=1, wide_restart=True)
+    assert calls[0][:2] == ("make", "owner-decision-dossier")
+    assert calls[1][:2] == ("make", "ci-runs-all")
 
 
 def test_interrupted_generation_resumes_by_restoring_only_declared_files(repo: Path) -> None:
