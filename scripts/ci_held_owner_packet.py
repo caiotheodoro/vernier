@@ -50,9 +50,13 @@ committed gates exits with in that clone: after the step, after the two generate
 rewritten there, and after the post-decision completion step that removes this packet when
 nothing is held. It is taken at a commit, like the receipt, and `--check` does not retake it:
 it refuses it once the held or admitted reports, the tolerance source, or one of the gate
-programs whose outcome it records is no longer the bytes it was taken on. It does not edit
-`tests/test_dinov2_tolerances.py` in the clone and runs no test there; which pins move stays a
-typed line. It chooses nothing.
+programs whose outcome it records is no longer the bytes it was taken on. Version 3 fingerprints
+those report files and gate programs separately, so the refusal names the added, removed or
+changed dependency rather than only showing one opaque aggregate digest. A retake moves the
+byte bindings the owner-decision dossier keeps of this packet; `--status` and `--check` print
+that consequence and the rollback rule (a new restoring commit, never rewritten evidence). It
+does not edit `tests/test_dinov2_tolerances.py` in the clone and runs no test there; which pins
+move stays a typed line. It chooses nothing.
 
     python3 scripts/ci_held_owner_packet.py --rehearse-in-history   # offline, minutes: write the rehearsal
 
@@ -91,7 +95,7 @@ PACKET_DIR = f"{obs.OBSERVATIONS_DIR}/held-run-owner-packet"
 RECORD = f"{PACKET_DIR}/packet.json"
 RECEIPT = f"{PACKET_DIR}/artifact-receipt.json"
 REHEARSAL = f"{PACKET_DIR}/history-rehearsal.json"
-REHEARSAL_SCHEMA = "vernier.ci-held-run-history-rehearsal.v2"
+REHEARSAL_SCHEMA = "vernier.ci-held-run-history-rehearsal.v3"
 REHEARSED_BY = "python3 scripts/ci_held_owner_packet.py --rehearse-in-history"
 # A rehearsal is stale when any program whose outcome it records changes, not only when the
 # reports do. These are the gate scripts run in the clones and the rule source they import/read;
@@ -427,16 +431,86 @@ def rehearsal_input_files(root: Path) -> dict[str, str]:
     return {rel: _sha((root / rel).read_bytes()) for rel in REHEARSAL_INPUT_FILES}
 
 
-def rehearsal_inputs(root: Path) -> str:
-    """One digest of the bytes a rehearsal is about: the reports, the tolerance source, and the gate programs."""
-    lines: list[str] = []
+def rehearsal_report_files(root: Path) -> dict[str, str]:
+    """Every held or admitted report byte string the rehearsal reads, each by digest."""
+    out: dict[str, str] = {}
     for top in (obs.HELD_DIR, obs.RUNS_DIR):
         for path in sorted((root / top).rglob("*")) if (root / top).is_dir() else []:
             if path.is_file():
-                lines.append(f"{path.relative_to(root).as_posix()} {_sha(path.read_bytes())}")
-    for rel, digest in rehearsal_input_files(root).items():
-        lines.append(f"program {rel} {digest}")
+                out[path.relative_to(root).as_posix()] = _sha(path.read_bytes())
+    return out
+
+
+def rehearsal_inputs(root: Path) -> str:
+    """One digest of the bytes a rehearsal is about: the reports, the tolerance source, and the gate programs."""
+    lines = [f"report {rel} {digest}" for rel, digest in rehearsal_report_files(root).items()]
+    lines += [f"program {rel} {digest}" for rel, digest in rehearsal_input_files(root).items()]
     return _sha("\n".join(lines).encode())
+
+
+def rehearsal_input_drift(root: Path, stored: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Exactly which fingerprinted inputs of the stored rehearsal differ now.
+
+    The aggregate `inputs_sha256` can say only that a rehearsal is stale. This comparison is the
+    dependency detection the retake uses: gate/tolerance programs are compared against
+    `input_files`, and v3 rehearsals also carry every report file under `report_files` so a report
+    edit is named rather than hidden inside the aggregate.
+    """
+    stored = stored if stored is not None else (_load(root / REHEARSAL) or {})
+    old_programs = {str(k): str(v) for k, v in (stored.get("input_files") or {}).items()}
+    new_programs = rehearsal_input_files(root)
+    old_reports = {str(k): str(v) for k, v in (stored.get("report_files") or {}).items()}
+    new_reports = rehearsal_report_files(root)
+
+    def diff(old: dict[str, str], new: dict[str, str]) -> dict[str, Any]:
+        keys = sorted(set(old) | set(new))
+        return {
+            "changed": sorted(k for k in keys if k in old and k in new and old[k] != new[k]),
+            "added": sorted(k for k in keys if k not in old and k in new),
+            "removed": sorted(k for k in keys if k in old and k not in new),
+        }
+
+    programs = diff(old_programs, new_programs)
+    reports = diff(old_reports, new_reports)
+    return {
+        "programs": programs,
+        "report_files": reports,
+        "report_fingerprint_recorded": bool(stored.get("report_files")),
+        "stale": bool(any(programs.values()) or any(reports.values()) or not stored.get("report_files")),
+    }
+
+
+def evidence_hash_consequences(root: Path) -> dict[str, Any]:
+    """Which downstream evidence hash bindings this packet's files move.
+
+    The owner-decision dossier binds the packet byte for byte. This function does not make the
+    dossier an oracle and does not regenerate it; it names the fingerprint consequence honestly so
+    a retake cannot be mistaken for a no-op. Missing dossier evidence is reported, not invented.
+    """
+    dossier = _load(root / "docs/OWNER-DECISION-DOSSIER.json") or {}
+    recorded = {str(e.get("file")): e for e in dossier.get("evidence") or [] if isinstance(e, dict)}
+    rows: list[dict[str, Any]] = []
+    for rel in (RECORD, RECEIPT, REHEARSAL, RENDERING):
+        path = root / rel
+        current = {"sha256": _sha(path.read_bytes()), "bytes": len(path.read_bytes())} if path.is_file() else None
+        kept = recorded.get(rel)
+        rows.append(
+            {
+                "file": rel,
+                "bound_by": "docs/OWNER-DECISION-DOSSIER.json" if kept else "no committed dossier binding found",
+                "current_sha256": current["sha256"] if current else None,
+                "bound_sha256": kept.get("sha256") if kept else None,
+                "binding_is_current": bool(current and kept and kept.get("sha256") == current["sha256"] and kept.get("bytes") == current["bytes"]),
+            }
+        )
+    return {
+        "files": rows,
+        "stale": [row["file"] for row in rows if row["current_sha256"] is not None and not row["binding_is_current"]],
+        "rollback": (
+            "a mistaken retake is reversed only by a new commit that restores the prior rehearsal, packet and dossier bytes; "
+            "the superseded rehearsal remains in git history and no pushed or archived evidence is rewritten"
+        ),
+    }
 
 
 def _git(root: Path, *args: str) -> str:
@@ -515,6 +589,9 @@ def rehearse_in_history(root: Path, *, now: str | None = None) -> dict[str, Any]
         "taken_utc": now or datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "inputs_sha256": rehearsal_inputs(root),
         "input_files": rehearsal_input_files(root),
+        "report_files": rehearsal_report_files(root),
+        "input_dependency_detection": "input_files fingerprints the gate/tolerance programs; report_files fingerprints every held or admitted report byte string; rehearsal_input_drift names added, removed and changed inputs instead of only comparing the aggregate digest",
+        "retake_rollback": "if this retake itself is wrong, reverse it with a new commit restoring the prior rehearsal, packet and dependent dossier bytes; never rewrite the earlier committed rehearsal or any pushed evidence",
         "held_runs": held,
         "decision": NOT_DECIDED,
         "not_done_in_the_clones": "tests/test_dinov2_tolerances.py is not edited and no test is run; the commit a clone is of is the one named, so what a later commit changed in a gate is not in it",
@@ -537,8 +614,17 @@ def rehearsal_errors(root: Path) -> tuple[list[str], list[str]]:
     ):
         findings.append(f"{REHEARSAL} is not a rehearsal of the three dispositions through completion that decides nothing")
         return findings, []
-    if stored.get("inputs_sha256") != rehearsal_inputs(root) or stored.get("input_files") != rehearsal_input_files(root):
-        findings.append(f"{REHEARSAL} was taken on other reports, tolerance source or gate programs than the ones here: retake it with `{REHEARSED_BY}`")
+    if stored.get("inputs_sha256") != rehearsal_inputs(root) or stored.get("input_files") != rehearsal_input_files(root) or stored.get("report_files") != rehearsal_report_files(root):
+        drift = rehearsal_input_drift(root, stored)
+        parts: list[str] = []
+        for label, group in (("gate/tolerance program", drift["programs"]), ("report", drift["report_files"])):
+            changed = [f"{kind} {', '.join(group[kind])}" for kind in ("changed", "added", "removed") if group[kind]]
+            if changed:
+                parts.append(f"{label} input(s): " + "; ".join(changed))
+        if not drift["report_fingerprint_recorded"]:
+            parts.append("the stored rehearsal has no per-report fingerprint, so report drift cannot be isolated")
+        detail = "; ".join(parts) or "the aggregate fingerprint differs"
+        findings.append(f"{REHEARSAL} was taken on other reports, tolerance source or gate programs than the ones here ({detail}): retake it with `{REHEARSED_BY}`")
     if stored.get("held_runs") != obs.held_runs(root):
         findings.append(f"{REHEARSAL} is of held run(s) {stored.get('held_runs')}, not the ones held here")
     at = str(stored.get("at_commit"))
@@ -662,6 +748,16 @@ def status(root: Path, env: dict[str, str] | None = None) -> tuple[list[str], li
     findings: list[str] = []
     notes: list[str] = []
     why_not = gate.history_available(root)
+    consequences = evidence_hash_consequences(root)
+    if consequences["stale"]:
+        notes.append(
+            "evidence hashes: retaking or regenerating this packet moves the owner dossier's byte binding for "
+            + ", ".join(consequences["stale"])
+            + "; regenerate the dossier after the packet retake, or roll both back together"
+        )
+    else:
+        notes.append("evidence hashes: the owner dossier's byte bindings of this packet are current")
+    notes.append("evidence rollback: " + str(consequences["rollback"]))
     for run in obs.held_runs(root):
         margin = run_record_margin(root, run)
         if margin is None:

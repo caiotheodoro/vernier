@@ -463,7 +463,10 @@ def test_the_stored_rehearsal_is_of_the_bytes_here_and_decides_nothing(record: d
     assert stored["decision"] == packet.NOT_DECIDED and stored["held_runs"] == [_HELD]
     assert stored["inputs_sha256"] == packet.rehearsal_inputs(_REPO)
     assert stored["input_files"] == packet.rehearsal_input_files(_REPO)
+    assert stored["report_files"] == packet.rehearsal_report_files(_REPO)
     assert set(stored["input_files"]) == set(packet.REHEARSAL_INPUT_FILES)
+    assert stored["input_dependency_detection"].startswith("input_files fingerprints")
+    assert "new commit" in stored["retake_rollback"] and "never rewrite" in stored["retake_rollback"]
     assert record["history_rehearsal"] == stored
     assert "## The same steps in clones that have this history" in packet.render_markdown(record)
     # nothing was moved in this tree by taking it
@@ -513,11 +516,18 @@ def test_a_rehearsal_of_other_bytes_a_decided_one_and_a_stray_file_are_refused(t
     assert packet.rehearsal_errors(root)[0] == []
     report = root / obs.HELD_DIR / _HELD / obs.REEXTRACTION
     report.write_bytes(report.read_bytes() + b"\n")
-    assert any("retake it" in f for f in packet.rehearsal_errors(root)[0])
+    findings = packet.rehearsal_errors(root)[0]
+    assert any("retake it" in f and str(report.relative_to(root)) in f and "changed" in f for f in findings)
+    drift = packet.rehearsal_input_drift(root)
+    assert drift["report_files"]["changed"] == [str(report.relative_to(root))]
+    assert drift["programs"] == {"changed": [], "added": [], "removed": []}
     root = _copy(tmp_path / "program")
     program = root / "scripts" / "dinov2_owner_decision.py"
     program.write_text(program.read_text() + "\n# a changed gate program\n")
-    assert any("gate programs" in f and "retake it" in f for f in packet.rehearsal_errors(root)[0])
+    findings = packet.rehearsal_errors(root)[0]
+    assert any("gate programs" in f and "scripts/dinov2_owner_decision.py" in f and "retake it" in f for f in findings)
+    drift = packet.rehearsal_input_drift(root)
+    assert drift["programs"]["changed"] == ["scripts/dinov2_owner_decision.py"]
     root = _copy(tmp_path / "decided")
     _edit_json(root / packet.REHEARSAL, lambda r: r.__setitem__("decision", "release"))
     assert any("decides nothing" in f for f in packet.rehearsal_errors(root)[0])
@@ -533,3 +543,14 @@ def test_a_rehearsal_of_other_bytes_a_decided_one_and_a_stray_file_are_refused(t
 def test_rehearsing_refuses_a_tree_without_history(tmp_path: Path) -> None:
     with pytest.raises(SystemExit, match="cannot rehearse here"):
         packet.rehearse_in_history(_copy(tmp_path))
+
+
+def test_packet_retake_hash_consequences_and_rollback_are_explicit() -> None:
+    consequences = packet.evidence_hash_consequences(_REPO)
+    by_file = {row["file"]: row for row in consequences["files"]}
+    assert sorted(by_file) == sorted([packet.RECORD, packet.RECEIPT, packet.REHEARSAL, packet.RENDERING])
+    assert all(row["bound_by"] == "docs/OWNER-DECISION-DOSSIER.json" for row in by_file.values())
+    assert consequences["stale"] == [] and all(row["binding_is_current"] for row in by_file.values())
+    assert "new commit" in consequences["rollback"] and "never rewrite" in consequences["rollback"]
+    findings, notes = packet.status(_REPO, env={})
+    assert findings == [] and any("evidence hashes" in note for note in notes) and any("evidence rollback" in note for note in notes)
