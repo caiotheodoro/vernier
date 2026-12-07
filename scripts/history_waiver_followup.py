@@ -80,6 +80,41 @@ def removal_inputs_digest(root: Path) -> str:
     return _sha256(hwc.build_patch(root, secret_scan.HISTORY_WAIVERS))
 
 
+REMOVAL_EDIT_PATHS = (
+    hwc.SCAN_PATH,
+    hwc.PRIVACY_DOC,
+    hwc.HANDOFF_DOC,
+    hwc.DECISIONS_DOC,
+    hwc.REPORT_JSON,
+    hwc.REPORT_MD,
+    hwc.PATCH_PATH,
+)
+
+
+def removal_file_shape(changed: list[str], cascade_writes: tuple[str, ...] = ()) -> dict[str, Any]:
+    """Classify the files `apply-removal` moved without demanding motion from a byte fixed point.
+
+    The seven removal files are required: six edited/deleted evidence files plus the spent patch.
+    A cascaded artifact is different: it is regenerated because an input moved, but a correct
+    regeneration can be byte-identical (the execution-readiness Markdown, for example, does not
+    print every hash its JSON carries). Requiring it to appear in the moved-file list mistakes a
+    fixed point for a missing retake. The check here is therefore exact about the core edit,
+    closed against any unrelated write, and explicit about which cascaded outputs moved.
+    """
+    moved = set(changed)
+    core = {str(path) for path in REMOVAL_EDIT_PATHS}
+    cascade = set(cascade_writes)
+    missing_core = sorted(core - moved)
+    unexpected = sorted(moved - core - cascade)
+    return {
+        "missing_removal_files": missing_core,
+        "unexpected_files": unexpected,
+        "moved_cascade_files": sorted(moved & cascade),
+        "byte_identical_cascade_files": sorted(cascade - moved),
+        "holds": not missing_core and not unexpected,
+    }
+
+
 # --- the hand-merged Makefile, judged ------------------------------------------------------------
 
 _RULE = re.compile(r"^([A-Za-z0-9_.][A-Za-z0-9_.\- ]*?)\s*:(?!=)([^#\n]*)")
@@ -435,7 +470,7 @@ def rehearse_removal(root: Path, *, validate: bool, keep_log: Path | None = None
         record["refs_deleted_on_the_scratch_remote"] = [hwc.short_ref(ref) for ref in doomed]
         subprocess.run(["git", "clone", "-q", "--no-local", str(bare), str(work)], check=True, capture_output=True)
         cleanup = str(work / "scripts" / "history_waiver_cleanup.py")
-        tracked = [hwc.SCAN_PATH, hwc.PRIVACY_DOC, hwc.HANDOFF_DOC, hwc.DECISIONS_DOC, hwc.REPORT_JSON, hwc.REPORT_MD]
+        tracked = list(REMOVAL_EDIT_PATHS[:-1])
         before = {p: (work / p).read_text() for p in tracked}
 
         baseline: list[str] | None = None
@@ -467,12 +502,12 @@ def rehearse_removal(root: Path, *, validate: bool, keep_log: Path | None = None
 
         late = _sh(work, sys.executable, cleanup, "apply-removal", env=env)
         changed = sorted(line[3:] for line in hwc._git(work, "status", "--porcelain").splitlines())
-        expected = sorted(str(p) for p in [*tracked, hwc.PATCH_PATH, *pdc.WRITES])
+        file_shape = removal_file_shape(changed, pdc.WRITES)
         step(
             "apply-removal after the deletion",
-            "exit 0; exactly the seven removal files plus the cascaded owner-dossier files change",
-            {"exit": late.returncode, "changed": changed},
-            late.returncode == 0 and changed == expected,
+            "exit 0; the seven removal files change, no unrelated file changes, and each cascaded artifact is either moved or byte-identical",
+            {"exit": late.returncode, "changed": changed, "file_shape": file_shape},
+            late.returncode == 0 and file_shape["holds"],
         )
         decisions = (work / hwc.DECISIONS_DOC).read_text()
         entry = re.findall(r"^## (D\d{3}) — The history waiver is removed", decisions, re.M)
@@ -502,11 +537,16 @@ def rehearse_removal(root: Path, *, validate: bool, keep_log: Path | None = None
         step("history_waiver_cleanup.py verify --check", "exit 0: the report is the record of the removal", {"exit": check.returncode}, check.returncode == 0)
         cascade = _sh(work, sys.executable, str(work / "scripts" / "post_delete_cascade.py"), "--check", env=env)
         cascade_files = sorted(set(changed) & set(pdc.WRITES))
+        missing_cascade_files = sorted(path for path in pdc.WRITES if not (work / path).is_file())
+        byte_identical_cascade_files = sorted(path for path in pdc.WRITES if path not in cascade_files and path not in missing_cascade_files)
         step(
             "post-delete cascade",
-            "the removal retook every file the cascade model declares, and each cascaded artifact's own checker passes on the tree left",
-            {"exit": cascade.returncode, "files": cascade_files, "declared": list(pdc.WRITES), "said": (cascade.stdout + cascade.stderr).strip()[-300:]},
-            cascade.returncode == 0 and cascade_files == sorted(pdc.WRITES),
+            "the removal retook the cascade, every declared output exists, byte-identical fixed-point outputs are distinguished from moved outputs, and each cascaded artifact's own checker passes on the tree left",
+            {
+                "exit": cascade.returncode, "files": cascade_files, "byte_identical_files": byte_identical_cascade_files,
+                "missing_files": missing_cascade_files, "declared": list(pdc.WRITES), "said": (cascade.stdout + cascade.stderr).strip()[-300:],
+            },
+            cascade.returncode == 0 and not missing_cascade_files,
         )
         again = _sh(work, sys.executable, cleanup, "apply-removal", env=env)
         unchanged = sorted(line[3:] for line in hwc._git(work, "status", "--porcelain").splitlines()) == changed

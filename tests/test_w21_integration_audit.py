@@ -100,7 +100,11 @@ def test_red_static_close_checkpoint_mirror_and_frozen_surfaces_are_derived(repo
 
     rejection = report["checkpoint_rejection"]
     assert rejection["integration_head_is_ancestor_of_this_audit_branch"] is True
-    assert rejection["rejected_head_is_ancestor"] is not True
+    assert rejection["rejected_head_object_evidence"] == "pinned-input"
+    assert rejection["rejected_head_ancestry_recomputed"] is False
+    assert rejection["rejected_head_is_ancestor"] is False
+    assert rejection["rejected_lane_file_count"] == 27
+    assert rejection["contains_completed_close_execution_evidence"] is False
     assert rejection["rejection_supported"] is True
 
     mirror = report["mirror_and_object_provenance_debt"]
@@ -118,11 +122,28 @@ def test_the_input_pin_attacks_are_detected() -> None:
         lambda found: found["hosted_runs"][1]["summary"].__setitem__("errors", 0),
         lambda found: found.__setitem__("accepted_checkpoint_count", 8),
         lambda found: found["fixture_diagnosis_in_verifier"].__setitem__("missing_entry_point", "scripts/other.py"),
+        lambda found: found["rejected_checkpoint"]["object_evidence"].__setitem__("is_ancestor_of_integration_head", True),
+        lambda found: found["rejected_checkpoint"]["object_evidence"].__setitem__("diff_file_count_from_base", 0),
+        lambda found: found["rejected_checkpoint"]["object_evidence"].__setitem__("contains_completed_close_execution_evidence", True),
     )
     for attack in attacks:
         found = json.loads(json.dumps(original))
         attack(found)
         assert audit.input_problems(found), attack
+
+
+def test_checkpoint_rejection_never_asks_whether_the_rejected_object_is_in_this_clone(report: dict[str, Any], monkeypatch: pytest.MonkeyPatch) -> None:
+    """Regression for the fresh-clone defect: object-database provenance cannot change the bytes."""
+    original = audit._git_ok
+
+    def no_object_database_probe(root: Path, *args: str) -> bool:
+        if args[:1] == ("cat-file",):
+            raise AssertionError("the rejected lane object is pinned input, not clone-local state")
+        return original(root, *args)
+
+    monkeypatch.setattr(audit, "_git_ok", no_object_database_probe)
+    rebuilt = audit.build(_REPO)
+    assert rebuilt["checkpoint_rejection"] == report["checkpoint_rejection"]
 
 
 def test_open_items_keep_the_unfinished_close_and_report_correction_visible(report: dict[str, Any]) -> None:

@@ -125,6 +125,15 @@ def input_problems(found: dict[str, Any]) -> list[str]:
         problems.append("the final validate census is not the verifier's 12/3983/9/6 census")
     if {row.get("id") for row in found.get("blocking_findings") or []} != {"B1", "B2", "B3"}:
         problems.append("the blocking findings are not B1 through B3")
+    rejected_object = (found.get("rejected_checkpoint") or {}).get("object_evidence") or {}
+    expected_rejected_object = {
+        "base_commit": EXPECTED_BASE,
+        "contains_completed_close_execution_evidence": False,
+        "diff_file_count_from_base": 27,
+        "is_ancestor_of_integration_head": False,
+    }
+    if any(rejected_object.get(key) != value for key, value in expected_rejected_object.items()):
+        problems.append("the rejected-checkpoint object evidence is not the pinned clone-independent evidence")
     if found.get("accepted_checkpoint_count") != 9:
         problems.append("the accepted checkpoint count is not nine")
     if (found.get("fixture_diagnosis_in_verifier") or {}).get("missing_entry_point") != "scripts/waiver_rule_decision.py":
@@ -259,22 +268,30 @@ def close_feasibility(root: Path) -> dict[str, Any]:
 
 
 def checkpoint_rejection(root: Path, found: dict[str, Any]) -> dict[str, Any]:
+    """The rejected-lane facts are pinned input, never incidental object-database state.
+
+    A normal full clone fetches the rejected public lane while the intentionally incomplete
+    shared mirror does not. A byte-pinned artifact cannot depend on that accident. The rejected
+    object's ancestry, diff width and absence of close-execution evidence are therefore declared
+    input facts; the only recomputation left here is whether this audit branch really descends
+    from the integration head, which every checkout of the branch can answer from its own history.
+    """
     rejected = found["rejected_checkpoint"]["head"]
-    object_present = _git_ok(root, "cat-file", "-e", f"{rejected}^{{commit}}")
-    is_ancestor = _git_ok(root, "merge-base", "--is-ancestor", rejected, "HEAD") if object_present else None
+    object_evidence = found["rejected_checkpoint"]["object_evidence"]
     integration_is_ancestor = _git_ok(root, "merge-base", "--is-ancestor", found["integration_head"], "HEAD")
-    files = _git(root, "diff", "--name-only", found["base_commit"], rejected).splitlines() if object_present else []
-    ancestry_supports = (is_ancestor is False) if object_present else None
+    is_ancestor = object_evidence["is_ancestor_of_integration_head"]
+    file_count = object_evidence["diff_file_count_from_base"]
+    close_evidence = object_evidence["contains_completed_close_execution_evidence"]
     return {
         "rejected_head": rejected,
-        "rejected_head_object_present_in_this_clone": object_present,
+        "rejected_head_object_evidence": "pinned-input",
         "rejected_head_is_ancestor": is_ancestor,
-        "rejected_head_ancestry_recomputed": object_present,
+        "rejected_head_ancestry_recomputed": False,
         "integration_head_is_ancestor_of_this_audit_branch": integration_is_ancestor,
-        "rejected_lane_file_count": len(files) if object_present else None,
-        "contains_completed_close_execution_evidence": any(path.startswith("docs/observations/waiver-rehearsal/w21-second") for path in files) if object_present else None,
-        "rejection_supported": bool((ancestry_supports is not False) and integration_is_ancestor),
-        "challenge": "Rejection is credible only because the lane was a partial duplicate and carried no missing heavyweight close execution; rejection of the lane is not rejection of the obligation to repair hosted redness. When the rejected object is absent from a clone, ancestry is not recomputed and the pinned verifier input is the provenance boundary.",
+        "rejected_lane_file_count": file_count,
+        "contains_completed_close_execution_evidence": close_evidence,
+        "rejection_supported": bool(is_ancestor is False and file_count > 0 and close_evidence is False and integration_is_ancestor),
+        "challenge": "Rejection is credible only because the lane was a partial duplicate and carried no missing heavyweight close execution; rejection of the lane is not rejection of the obligation to repair hosted redness. The rejected object's facts are pinned input precisely so object presence or absence in a clone cannot change the committed audit bytes.",
     }
 
 

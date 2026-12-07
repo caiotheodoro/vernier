@@ -219,6 +219,21 @@ def _removal_ready(root: Path) -> None:
     _commit(root, "ready for the removal")
 
 
+def test_removal_file_shape_requires_the_core_edit_but_not_motion_from_a_cascade_fixed_point() -> None:
+    core = [str(path) for path in hwf.REMOVAL_EDIT_PATHS]
+    cascade = ("docs/cascade-one.json", "docs/cascade-two.md")
+    shape = hwf.removal_file_shape([*core, "docs/cascade-one.json"], cascade)
+    assert shape["holds"] is True
+    assert shape["moved_cascade_files"] == ["docs/cascade-one.json"]
+    assert shape["byte_identical_cascade_files"] == ["docs/cascade-two.md"]
+    assert shape["missing_removal_files"] == [] and shape["unexpected_files"] == []
+
+    missing_core = hwf.removal_file_shape(core[:-1], cascade)
+    assert missing_core["holds"] is False and missing_core["missing_removal_files"] == [core[-1]]
+    unrelated = hwf.removal_file_shape([*core, "docs/unrelated"], cascade)
+    assert unrelated["holds"] is False and unrelated["unexpected_files"] == ["docs/unrelated"]
+
+
 def test_the_post_delete_path_runs_end_to_end_on_a_scratch_remote_and_leaves_the_repository_alone(
     repo: Path, monkeypatch: pytest.MonkeyPatch  # noqa: F811
 ) -> None:
@@ -255,12 +270,13 @@ def test_a_removal_that_leaves_the_tree_wrong_is_reported_not_passed(repo: Path,
 
 def test_the_second_wave21_interrupted_attempt_is_preserved_without_a_completion_reading() -> None:
     evidence = json.loads((_REPO / "docs/observations/waiver-rehearsal/w21-second-interrupted-run.json").read_text())
-    preserved = _REPO / evidence["preserved_stdout"]["path"]
+    stdout_copy = evidence["evidence_files"]["stdout_copy"]
+    preserved = _REPO / stdout_copy["path"]
     assert evidence["classification"] == "interrupted_before_completion"
     assert preserved.read_bytes() == b""
-    assert evidence["preserved_stdout"]["bytes"] == 0
-    assert evidence["harvest_observations"]["keep_log"]["exists_at_harvest"] is False
-    assert evidence["harvest_observations"]["process_table"]["live_rehearsal_process_matches_at_harvest"] == 0
+    assert stdout_copy["bytes"] == 0
+    assert evidence["parse"]["conditions"]["keep_log_was_absent"] is True
+    assert evidence["parse"]["conditions"]["no_matching_live_process_at_harvest"] is True
     for key in ("positive_completion", "negative_completion", "completed_record_written", "count_as_a_run_under_d149_or_d211"):
         assert evidence["reading"][key] is False
     assert evidence["reading"]["evidence_kind"] == "interruption"
