@@ -25,6 +25,7 @@ sys.path.insert(0, str(_REPO / "scripts"))
 import history_waiver_cleanup as hwc  # noqa: E402
 import history_waiver_followup as hwf  # noqa: E402
 import owner_decision_dossier as odd  # noqa: E402
+import post_delete_cascade as pdc  # noqa: E402
 import postdelete_readiness_inputs as readiness_inputs  # noqa: E402
 import secret_scan  # noqa: E402
 
@@ -155,8 +156,8 @@ def test_a_file_github_holds_under_another_blob_id_breaks_the_agreement(with_rem
 
 
 def _copy_owner_cascade_fixture(root: Path) -> None:
-    """The real scripts and small evidence files the post-delete cascade needs in the scratch tree."""
-    for rel in (*odd.EVIDENCE_PATHS, odd.PRIVACY_ABSENCE):
+    """The real scripts, evidence and pre-existing outputs the post-delete cascade needs."""
+    for rel in (*odd.EVIDENCE_PATHS, odd.PRIVACY_ABSENCE, *pdc.WRITES):
         source = _REPO / rel
         if source.is_file():
             (root / rel).parent.mkdir(parents=True, exist_ok=True)
@@ -177,6 +178,8 @@ def test_the_owner_cascade_fixture_copies_the_same_readiness_authority_surface(r
     assert missing == []
     assert readiness_inputs.script_dependency_closure(repo)
     assert (repo / "scripts" / "waiver_rule_decision.py").is_file()
+    for rel in pdc.WRITES:
+        assert (repo / rel).is_file(), "the scratch fixture must start with the tracked cascade outputs, as the real clone does"
 
 
 def _removal_ready(root: Path) -> None:
@@ -216,6 +219,12 @@ def _removal_ready(root: Path) -> None:
     (root / hwc.REPORT_MD).write_text(hwc.render(evidence))
     (root / hwc.PATCH_PATH).parent.mkdir()
     (root / hwc.PATCH_PATH).write_text(hwc.build_patch(root, waivers))
+    # A real clone starts with cascade outputs generated from its own pre-removal inputs, not
+    # with the parent repository's bytes. Retaking them here isolates what the removal itself
+    # moves: without this, a byte difference caused by the fixture would masquerade as a cascade
+    # consequence and the byte-identical-output regression could not be observed.
+    cascade = pdc.retake(root)
+    assert cascade["ok"], cascade
     _commit(root, "ready for the removal")
 
 
@@ -230,6 +239,13 @@ def test_the_post_delete_path_runs_end_to_end_on_a_scratch_remote_and_leaves_the
     record = hwf.rehearse_removal(repo, validate=False)
     assert [s for s in record["steps"] if not s["ok"]] == []
     assert record["all_ok"] and len(record["steps"]) == 12 and record["validate_ran"] is False
+    removal_step = next(s for s in record["steps"] if s["step"] == "apply-removal after the deletion")
+    shape = removal_step["observed"]["shape"]
+    assert str(readiness_inputs.MD_PATH) in shape["cascade_byte_identical"], shape
+    assert str(readiness_inputs.JSON_PATH) in shape["cascade_moved"]
+    cascade_step = next(s for s in record["steps"] if s["step"] == "post-delete cascade")
+    assert str(readiness_inputs.MD_PATH) in cascade_step["observed"]["byte_identical"]
+    assert cascade_step["observed"]["missing_outputs"] == []
     assert record["refs_deleted_on_the_scratch_remote"] == ["side"] and record["worktree_clean"]
     assert _git(repo, "for-each-ref") == refs_before and _git(repo, "status", "--porcelain") == status_before
     assert not hwc.waiver_table_is_empty((repo / hwc.SCAN_PATH).read_text())

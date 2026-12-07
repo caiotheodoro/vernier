@@ -569,14 +569,17 @@ def rehearse_runbook(root: Path) -> dict[str, Any]:  # noqa: PLR0915 - one linea
             len(codes) == 1 + len(after) and not any(codes) and not reaching(bare) and not reaching(work),
         )
 
-        tracked = sorted(str(p) for p in (hwc.SCAN_PATH, hwc.PRIVACY_DOC, hwc.HANDOFF_DOC, hwc.DECISIONS_DOC, hwc.REPORT_JSON, hwc.REPORT_MD, hwc.PATCH_PATH, *pdc.WRITES))
+        removal_files = sorted(str(p) for p in (hwc.SCAN_PATH, hwc.PRIVACY_DOC, hwc.HANDOFF_DOC, hwc.DECISIONS_DOC, hwc.REPORT_JSON, hwc.REPORT_MD, hwc.PATCH_PATH))
+        cascade_before = pdc.output_hashes(work)
         codes = paste("4")
+        cascade_after = pdc.output_hashes(work)
         changed = _porcelain(work)
+        shape = pdc.post_removal_file_shape(changed, removal_files, cascade_before, cascade_after)
         step(
             "step 4 as printed",
-            "every line exits 0; exactly the seven removal files plus the cascaded owner-dossier files change; the postdelete check, which the step runs, passes on the tree it leaves",
-            {"exits": codes, "changed": changed, "table_empty": hwc.waiver_table_is_empty((work / hwc.SCAN_PATH).read_text())},
-            bool(codes) and not any(codes) and changed == tracked and hwc.waiver_table_is_empty((work / hwc.SCAN_PATH).read_text()),
+            "every line exits 0; every removal-edit file changes, no unrelated file changes, cascade outputs move exactly when their bytes differ, and the postdelete check passes on the tree it leaves",
+            {"exits": codes, "changed": changed, "shape": shape, "table_empty": hwc.waiver_table_is_empty((work / hwc.SCAN_PATH).read_text())},
+            bool(codes) and not any(codes) and shape["ok"] and hwc.waiver_table_is_empty((work / hwc.SCAN_PATH).read_text()),
         )
         after_removal = postdelete(work, "origin")
         step(

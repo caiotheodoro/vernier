@@ -54,11 +54,11 @@
     },
     {
       "path": "scripts/history_waiver_followup.py",
-      "sha256": "10ab7720093cbb1978d5bc2c7320342e7111c53f38e6e9f8dbee9d5d9f8f039a"
+      "sha256": "4bb5e1c086db8c20c8887d255a1e9813cfc60b26195315b1f537279a672ef31c"
     },
     {
       "path": "scripts/post_delete_cascade.py",
-      "sha256": "6efc2efb3d51b0c5a970372a7a8c46c09a5f199bd2b6fa7163de8e645e84c1d7"
+      "sha256": "85fefe57157045fcf683db08e66de687208b4be2fbbdefc6ef9ecaa6974bfdbc"
     },
     {
       "path": "scripts/postdelete_readiness_inputs.py",
@@ -98,7 +98,7 @@
     },
     {
       "path": "scripts/history_waiver_cleanup.py",
-      "sha256": "6a778befd37cd4e22526607a03a87629e0c715c3b81245ab0c722fef4d1440d9"
+      "sha256": "bcece4bce0e547e935eceef363bd07d4029c919281962e61d066a5a294c25d5e"
     },
     {
       "path": "scripts/validation_log.py",
@@ -114,7 +114,7 @@
     },
     {
       "path": "scripts/history_waiver_owner.py",
-      "sha256": "827b8937094b22fedd0807e50c6d29bdff564ffb7b5d7de3b605d9409bcf3869"
+      "sha256": "8fbf80a381d5c9d0dbfad6f2f6747c89f6bc1c1f2c1f59056d19ebf1da03cdab"
     },
     {
       "path": "scripts/evidence_archive.py",
@@ -489,6 +489,7 @@
           }
         ],
         "not_a_rule_change": "the D211 reading of the post-removal validation failures is unchanged",
+        "output_shape_rule": "every declared output is regenerated and checked current; a regenerated output whose bytes do not differ is byte-identical evidence, not a missing moved file, while a byte-moved output absent from the moved-file list is a shape failure",
         "rule": "retake in this order after the removal observation is written and before validating the tree the removal leaves"
       },
       "meaning": "apply-removal itself retakes the generated cascade on the tree the removal leaves; this is inside the rehearsal and is not the same as the integration checkout's later owner-dossier phase"
