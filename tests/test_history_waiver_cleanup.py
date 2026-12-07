@@ -30,6 +30,7 @@ sys.path.insert(0, str(_REPO / "scripts"))
 
 import history_waiver_cleanup as hwc  # noqa: E402
 import owner_decision_dossier as odd  # noqa: E402
+import postdelete_readiness_inputs as pri  # noqa: E402
 import secret_scan  # noqa: E402
 
 _HEADER = "-----BEGIN " + "OPENSSH PRIVATE KEY-----"
@@ -86,6 +87,7 @@ def copy_scripts(root: Path, *names: str) -> None:
     must not revert that edit."""
     queue = list(names)
     seen: set[str] = set()
+    readiness_entrypoints = {path.name for path in pri.SCRIPT_ENTRYPOINTS}
     while queue:
         name = queue.pop(0)
         if name in seen:
@@ -97,6 +99,18 @@ def copy_scripts(root: Path, *names: str) -> None:
         if not destination.exists():
             shutil.copy(source, destination)
         queue.extend(sibling for sibling in _sibling_imports(source) if sibling not in seen)
+        if name in readiness_entrypoints:
+            # The readiness package pins operator entry points as well as imports:
+            # `waiver_rule_decision.py` is invoked by the success branch even though no module
+            # imports it. Copy the complete entry-point and non-script-input contract, not merely
+            # the import closure. A file the fixture already wrote (the scratch Makefile above all)
+            # is still not overwritten.
+            queue.extend(entrypoint for entrypoint in readiness_entrypoints if entrypoint not in seen)
+            for rel in pri.NON_SCRIPT_INPUTS:
+                destination = root / rel
+                if not destination.exists():
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy(_REPO / rel, destination)
 
 
 @pytest.fixture
