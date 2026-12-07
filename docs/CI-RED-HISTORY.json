@@ -1897,6 +1897,156 @@
       "taken_at_commit": "5a7c28883b287951adfab2a2bcaefea3055a7410",
       "unfinished": [],
       "workflow": ".github/workflows/ci.yml"
+    },
+    {
+      "attempt_times": [],
+      "concluded_otherwise": 293,
+      "concluded_success": 65,
+      "earlier_readings_asked_again": [
+        {
+          "listed_under_a_later_attempt": [],
+          "observed_at": "2026-12-03T07:30:09Z",
+          "of_them_listed_now": 207,
+          "runs_it_read_on_its_history": 207,
+          "state": "every run it read on its history is listed now",
+          "taken_at_commit": "e16a99585bafa23cfd2b4d0e7560f224201e295e"
+        },
+        {
+          "listed_under_a_later_attempt": [],
+          "observed_at": "2026-12-03T13:29:45Z",
+          "of_them_listed_now": 217,
+          "runs_it_read_on_its_history": 217,
+          "state": "every run it read on its history is listed now",
+          "taken_at_commit": "52d81ac7e3e8b4956aa5e893aaf51387f8163cd8"
+        },
+        {
+          "listed_under_a_later_attempt": [],
+          "observed_at": "2026-12-03T14:13:56Z",
+          "of_them_listed_now": 218,
+          "runs_it_read_on_its_history": 218,
+          "state": "every run it read on its history is listed now",
+          "taken_at_commit": "21d551adaa40eea5ae2b4c075b5163e9a96095d3"
+        }
+      ],
+      "green_on_a_later_attempt": [],
+      "listing": {
+        "http_status": 200,
+        "pages_read": 4,
+        "runs_read": 388,
+        "state": "read to the end",
+        "total_runs": 388
+      },
+      "newest_run_created_at": "2026-12-07T00:57:07Z",
+      "observed_at": "2026-12-07T01:04:45Z",
+      "red_runs_added": [
+        47698843308,
+        47699414933,
+        47700063787,
+        47700319289,
+        47700550635,
+        47700803197,
+        47701000164,
+        47701039927,
+        47702737302,
+        47710021766,
+        47716097675
+      ],
+      "red_runs_already_held": 282,
+      "repository": "caiotheodoro/vernier",
+      "runs_of_the_commit_itself": [
+        47716097675
+      ],
+      "runs_on_other_commits": 30,
+      "runs_on_this_history": 358,
+      "runs_since_previous_observation": {
+        "commits": 41,
+        "previous_observation": {
+          "observed_at": "2026-12-06T20:56:16Z",
+          "taken_at_commit": "5a7c28883b287951adfab2a2bcaefea3055a7410"
+        },
+        "runs": [
+          {
+            "attempt": 1,
+            "branch": "hillclimb/w21-integrated-vernier",
+            "head_sha": "57f460fb3a802855eb807810be62fdbbe6125ee1",
+            "run_id": 47716097675,
+            "state": "failure"
+          },
+          {
+            "attempt": 1,
+            "branch": "hillclimb/w21-integrated-vernier",
+            "head_sha": "6469fa7840d6bdb78c087f94a07c99e7e6a60634",
+            "run_id": 47710021766,
+            "state": "failure"
+          },
+          {
+            "attempt": 1,
+            "branch": "hillclimb/w21/vernier-registered-boundary-downstream-cascade-repair",
+            "head_sha": "28e475e294892b6bc974b395b299ab4618691d43",
+            "run_id": 47702737302,
+            "state": "failure"
+          },
+          {
+            "attempt": 1,
+            "branch": "hillclimb/w21/vernier-redledger-strict-tail-closechain-endgame",
+            "head_sha": "f100acaf718f9f21645b6690f49d627985d5a236",
+            "run_id": 47701039927,
+            "state": "failure"
+          },
+          {
+            "attempt": 1,
+            "branch": "hillclimb/w21/vernier-adversarial-w20-verifier-integration-audit",
+            "head_sha": "de77833f94b854f860b8fd0d6e22926278d18cda",
+            "run_id": 47701000164,
+            "state": "failure"
+          },
+          {
+            "attempt": 1,
+            "branch": "hillclimb/w21/vernier-waiver-followup-runbook-rehearsal-closeorder",
+            "head_sha": "06b0fce7b17b44843e6777c872be5bb6b67db218",
+            "run_id": 47700803197,
+            "state": "failure"
+          },
+          {
+            "attempt": 1,
+            "branch": "hillclimb/w21/vernier-wave20-redrun-ledger-archive-completion",
+            "head_sha": "7f17047df950b3907b65a8b4fa433d9c6638977f",
+            "run_id": 47700550635,
+            "state": "failure"
+          },
+          {
+            "attempt": 1,
+            "branch": "hillclimb/w21/vernier-integration-report-finalization-dates-wording",
+            "head_sha": "09517c1bbb8f24536b64076438050fa6adc8e9b2",
+            "run_id": 47700319289,
+            "state": "failure"
+          },
+          {
+            "attempt": 1,
+            "branch": "hillclimb/w21/vernier-owner-dossier-postdelete-publication-currency",
+            "head_sha": "7d643eff7dfeb3fb855d53ea995b18ab80e76a12",
+            "run_id": 47700063787,
+            "state": "failure"
+          },
+          {
+            "attempt": 1,
+            "branch": "hillclimb/w21/vernier-snapshot-fixedpoint-postrepair-rehearsal",
+            "head_sha": "143739842c7727a17b4524716453fe41dc87c04a",
+            "run_id": 47699414933,
+            "state": "failure"
+          },
+          {
+            "attempt": 1,
+            "branch": "hillclimb/w21/vernier-negative-evidence-composition-completion",
+            "head_sha": "77f90ca375d339c441855d63416320d1788db272",
+            "run_id": 47698843308,
+            "state": "failure"
+          }
+        ]
+      },
+      "taken_at_commit": "57f460fb3a802855eb807810be62fdbbe6125ee1",
+      "unfinished": [],
+      "workflow": ".github/workflows/ci.yml"
     }
   ],
   "red_runs": [
@@ -7242,6 +7392,352 @@
       "recorded_from_observation_of": "2026-12-06T20:54:05Z",
       "run_id": 47677099162,
       "url": "https://github.com/caiotheodoro/vernier/actions/runs/47677099162"
+    },
+    {
+      "attempt": 1,
+      "branch": "hillclimb/w21-integrated-vernier",
+      "conclusion": "failure",
+      "created_at": "2026-12-06T23:25:11Z",
+      "event": "push",
+      "head_sha": "57f460fb3a802855eb807810be62fdbbe6125ee1",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "failed_steps": [],
+          "name": "history"
+        },
+        {
+          "conclusion": "failure",
+          "failed_steps": [
+            "the built Space is the bytes the publish plan names"
+          ],
+          "name": "space"
+        },
+        {
+          "conclusion": "failure",
+          "failed_steps": [
+            "make validate (self-attributing validation log)"
+          ],
+          "name": "validate"
+        }
+      ],
+      "recorded_from_observation_of": "2026-12-07T01:04:45Z",
+      "run_id": 47716097675,
+      "url": "https://github.com/caiotheodoro/vernier/actions/runs/47716097675"
+    },
+    {
+      "attempt": 1,
+      "branch": "hillclimb/w21-integrated-vernier",
+      "conclusion": "failure",
+      "created_at": "2026-12-06T22:25:38Z",
+      "event": "push",
+      "head_sha": "6469fa7840d6bdb78c087f94a07c99e7e6a60634",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "failed_steps": [],
+          "name": "history"
+        },
+        {
+          "conclusion": "failure",
+          "failed_steps": [
+            "the built Space is the bytes the publish plan names"
+          ],
+          "name": "space"
+        },
+        {
+          "conclusion": "failure",
+          "failed_steps": [
+            "make validate (self-attributing validation log)"
+          ],
+          "name": "validate"
+        }
+      ],
+      "recorded_from_observation_of": "2026-12-07T01:04:45Z",
+      "run_id": 47710021766,
+      "url": "https://github.com/caiotheodoro/vernier/actions/runs/47710021766"
+    },
+    {
+      "attempt": 1,
+      "branch": "hillclimb/w21/vernier-adversarial-w20-verifier-integration-audit",
+      "conclusion": "failure",
+      "created_at": "2026-12-06T20:59:16Z",
+      "event": "push",
+      "head_sha": "de77833f94b854f860b8fd0d6e22926278d18cda",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "failed_steps": [],
+          "name": "history"
+        },
+        {
+          "conclusion": "failure",
+          "failed_steps": [
+            "the built Space is the bytes the publish plan names"
+          ],
+          "name": "space"
+        },
+        {
+          "conclusion": "failure",
+          "failed_steps": [
+            "make validate (self-attributing validation log)"
+          ],
+          "name": "validate"
+        }
+      ],
+      "recorded_from_observation_of": "2026-12-07T01:04:45Z",
+      "run_id": 47701000164,
+      "url": "https://github.com/caiotheodoro/vernier/actions/runs/47701000164"
+    },
+    {
+      "attempt": 1,
+      "branch": "hillclimb/w21/vernier-integration-report-finalization-dates-wording",
+      "conclusion": "failure",
+      "created_at": "2026-12-06T20:52:23Z",
+      "event": "push",
+      "head_sha": "09517c1bbb8f24536b64076438050fa6adc8e9b2",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "failed_steps": [],
+          "name": "history"
+        },
+        {
+          "conclusion": "failure",
+          "failed_steps": [
+            "the built Space is the bytes the publish plan names"
+          ],
+          "name": "space"
+        },
+        {
+          "conclusion": "failure",
+          "failed_steps": [
+            "make validate (self-attributing validation log)"
+          ],
+          "name": "validate"
+        }
+      ],
+      "recorded_from_observation_of": "2026-12-07T01:04:45Z",
+      "run_id": 47700319289,
+      "url": "https://github.com/caiotheodoro/vernier/actions/runs/47700319289"
+    },
+    {
+      "attempt": 1,
+      "branch": "hillclimb/w21/vernier-negative-evidence-composition-completion",
+      "conclusion": "failure",
+      "created_at": "2026-12-06T20:38:01Z",
+      "event": "push",
+      "head_sha": "77f90ca375d339c441855d63416320d1788db272",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "failed_steps": [],
+          "name": "history"
+        },
+        {
+          "conclusion": "success",
+          "failed_steps": [],
+          "name": "space"
+        },
+        {
+          "conclusion": "failure",
+          "failed_steps": [
+            "make validate (self-attributing validation log)"
+          ],
+          "name": "validate"
+        }
+      ],
+      "recorded_from_observation_of": "2026-12-07T01:04:45Z",
+      "run_id": 47698843308,
+      "url": "https://github.com/caiotheodoro/vernier/actions/runs/47698843308"
+    },
+    {
+      "attempt": 1,
+      "branch": "hillclimb/w21/vernier-owner-dossier-postdelete-publication-currency",
+      "conclusion": "failure",
+      "created_at": "2026-12-06T20:49:58Z",
+      "event": "push",
+      "head_sha": "7d643eff7dfeb3fb855d53ea995b18ab80e76a12",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "failed_steps": [],
+          "name": "history"
+        },
+        {
+          "conclusion": "success",
+          "failed_steps": [],
+          "name": "space"
+        },
+        {
+          "conclusion": "failure",
+          "failed_steps": [
+            "make validate (self-attributing validation log)"
+          ],
+          "name": "validate"
+        }
+      ],
+      "recorded_from_observation_of": "2026-12-07T01:04:45Z",
+      "run_id": 47700063787,
+      "url": "https://github.com/caiotheodoro/vernier/actions/runs/47700063787"
+    },
+    {
+      "attempt": 1,
+      "branch": "hillclimb/w21/vernier-redledger-strict-tail-closechain-endgame",
+      "conclusion": "failure",
+      "created_at": "2026-12-06T20:59:42Z",
+      "event": "push",
+      "head_sha": "f100acaf718f9f21645b6690f49d627985d5a236",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "failed_steps": [],
+          "name": "history"
+        },
+        {
+          "conclusion": "failure",
+          "failed_steps": [
+            "the built Space is the bytes the publish plan names"
+          ],
+          "name": "space"
+        },
+        {
+          "conclusion": "failure",
+          "failed_steps": [
+            "make validate (self-attributing validation log)"
+          ],
+          "name": "validate"
+        }
+      ],
+      "recorded_from_observation_of": "2026-12-07T01:04:45Z",
+      "run_id": 47701039927,
+      "url": "https://github.com/caiotheodoro/vernier/actions/runs/47701039927"
+    },
+    {
+      "attempt": 1,
+      "branch": "hillclimb/w21/vernier-registered-boundary-downstream-cascade-repair",
+      "conclusion": "failure",
+      "created_at": "2026-12-06T21:15:27Z",
+      "event": "push",
+      "head_sha": "28e475e294892b6bc974b395b299ab4618691d43",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "failed_steps": [],
+          "name": "history"
+        },
+        {
+          "conclusion": "failure",
+          "failed_steps": [
+            "the built Space is the bytes the publish plan names"
+          ],
+          "name": "space"
+        },
+        {
+          "conclusion": "failure",
+          "failed_steps": [
+            "make validate (self-attributing validation log)"
+          ],
+          "name": "validate"
+        }
+      ],
+      "recorded_from_observation_of": "2026-12-07T01:04:45Z",
+      "run_id": 47702737302,
+      "url": "https://github.com/caiotheodoro/vernier/actions/runs/47702737302"
+    },
+    {
+      "attempt": 1,
+      "branch": "hillclimb/w21/vernier-snapshot-fixedpoint-postrepair-rehearsal",
+      "conclusion": "failure",
+      "created_at": "2026-12-06T20:43:36Z",
+      "event": "push",
+      "head_sha": "143739842c7727a17b4524716453fe41dc87c04a",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "failed_steps": [],
+          "name": "history"
+        },
+        {
+          "conclusion": "success",
+          "failed_steps": [],
+          "name": "space"
+        },
+        {
+          "conclusion": "failure",
+          "failed_steps": [
+            "make validate (self-attributing validation log)"
+          ],
+          "name": "validate"
+        }
+      ],
+      "recorded_from_observation_of": "2026-12-07T01:04:45Z",
+      "run_id": 47699414933,
+      "url": "https://github.com/caiotheodoro/vernier/actions/runs/47699414933"
+    },
+    {
+      "attempt": 1,
+      "branch": "hillclimb/w21/vernier-waiver-followup-runbook-rehearsal-closeorder",
+      "conclusion": "failure",
+      "created_at": "2026-12-06T20:57:13Z",
+      "event": "push",
+      "head_sha": "06b0fce7b17b44843e6777c872be5bb6b67db218",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "failed_steps": [],
+          "name": "history"
+        },
+        {
+          "conclusion": "failure",
+          "failed_steps": [
+            "the built Space is the bytes the publish plan names"
+          ],
+          "name": "space"
+        },
+        {
+          "conclusion": "failure",
+          "failed_steps": [
+            "make validate (self-attributing validation log)"
+          ],
+          "name": "validate"
+        }
+      ],
+      "recorded_from_observation_of": "2026-12-07T01:04:45Z",
+      "run_id": 47700803197,
+      "url": "https://github.com/caiotheodoro/vernier/actions/runs/47700803197"
+    },
+    {
+      "attempt": 1,
+      "branch": "hillclimb/w21/vernier-wave20-redrun-ledger-archive-completion",
+      "conclusion": "failure",
+      "created_at": "2026-12-06T20:54:42Z",
+      "event": "push",
+      "head_sha": "7f17047df950b3907b65a8b4fa433d9c6638977f",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "failed_steps": [],
+          "name": "history"
+        },
+        {
+          "conclusion": "failure",
+          "failed_steps": [
+            "the built Space is the bytes the publish plan names"
+          ],
+          "name": "space"
+        },
+        {
+          "conclusion": "failure",
+          "failed_steps": [
+            "make validate (self-attributing validation log)"
+          ],
+          "name": "validate"
+        }
+      ],
+      "recorded_from_observation_of": "2026-12-07T01:04:45Z",
+      "run_id": 47700550635,
+      "url": "https://github.com/caiotheodoro/vernier/actions/runs/47700550635"
     },
     {
       "attempt": 1,
