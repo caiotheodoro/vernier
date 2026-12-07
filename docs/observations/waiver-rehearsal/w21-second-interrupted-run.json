@@ -1,0 +1,60 @@
+{
+  "schema": "vernier.waiver_second_interrupted_rehearsal_evidence/1",
+  "generated_by": "wave-22 heavy-postdelete-rehearsal-retake-execution one-time harvest of external machine state",
+  "harvested_at_utc": "2026-12-07T00:54:44Z",
+  "classification": "interrupted_before_completion",
+  "reading": {
+    "positive_completion": false,
+    "negative_completion": false,
+    "completed_record_written": false,
+    "count_as_a_run_under_d149_or_d211": false,
+    "evidence_kind": "interruption"
+  },
+  "source_attempt": {
+    "integration_head": "57f460fb3a802855eb807810be62fdbbe6125ee1",
+    "command": "PATH=$PWD/.venv/bin:$PATH PYTHONPATH=src python3 scripts/history_waiver_followup.py rehearse-removal --validate --keep-log /tmp/w21-waiver-preflight3.log",
+    "launched_after": "clean-tree preflight at the same head returned GO, partial only because no baseline probe was requested"
+  },
+  "preserved_stdout": {
+    "path": "docs/observations/waiver-rehearsal/w21-second-interrupted-followup-rehearsal.out",
+    "origin": "/tmp/w21-followup-rehearsal-second.out",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "mtime_utc": "2026-12-06T23:18:53.405585172Z"
+  },
+  "harvest_observations": {
+    "keep_log": {
+      "path": "/tmp/w21-waiver-preflight3.log",
+      "exists_at_harvest": false
+    },
+    "scratch_worktree": {
+      "path": "/tmp/vernier-waiver-removal-n2n17uwb/work",
+      "exists_at_harvest": true,
+      "head": "5c663d2d892dadb09c98e167d2f66e6454dbb8de",
+      "head_parent": "57f460fb3a802855eb807810be62fdbbe6125ee1",
+      "head_subject": "secret-scan: remove the history waiver; its branch is deleted",
+      "status_porcelain_lines": 0,
+      "git_index_mtime_utc": "2026-12-07T00:01:40.853265058Z",
+      "git_index_bytes": 111942
+    },
+    "process_table": {
+      "live_rehearsal_process_matches_at_harvest": 0,
+      "matches": []
+    }
+  },
+  "what_the_evidence_shows": [
+    "the outer stdout file exists and is zero bytes",
+    "the keep-log path named by the launch command did not exist at harvest time",
+    "the surviving scratch worktree reached the post-removal commit whose parent is the integration head",
+    "no live rehearse-removal process was present in the process table at harvest time",
+    "no final wrapper line and no rewritten followup record are evidenced"
+  ],
+  "what_the_evidence_does_not_show": [
+    "a finished positive post-delete rehearsal",
+    "a finished negative post-delete rehearsal",
+    "the final validation shape or exit status",
+    "how every validation child ended"
+  ],
+  "preservation_rule": "Keep these bytes and this harvest as interruption evidence; never count them as a completed DOES-NOT-HOLD run, a passed rehearsal, or a rehearsal outcome under either owner rule",
+  "retake_consequence": "The post-delete rehearsal still has to be retaken in close order on final integration content after the fixture repair; this interruption neither excuses nor negatively completes that retake"
+}

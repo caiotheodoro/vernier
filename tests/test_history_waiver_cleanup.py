@@ -226,7 +226,26 @@ def _with_docs(repo: Path) -> None:
         rollback_rel = source.relative_to(_REPO)
         (repo / rollback_rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(source, repo / rollback_rel)
-    copy_scripts(repo, "owner_decision_dossier.py", "post_delete_cascade.py")
+    # `post_delete_cascade.py` checks the readiness package, whose input contract has two
+    # operator entry points. Only one is reachable through Python imports; copy both halves
+    # of that contract explicitly or the scratch cascade fails before exercising the removal.
+    copy_scripts(
+        repo,
+        "owner_decision_dossier.py",
+        "post_delete_cascade.py",
+        "postdelete_execution_readiness.py",
+        "waiver_rule_decision.py",
+    )
+    # The readiness generator's contract also has explicit non-script inputs: the historical
+    # full-run evidence and the wave-20 interruption classification it renders into the package.
+    for rel in (
+        "docs/observations/waiver-rehearsal/d178-full-run.json",
+        "docs/observations/waiver-rehearsal/w20-interrupted-run.json",
+        "docs/observations/waiver-rehearsal/w20-interrupted-waiver-followup-rehearse.log",
+    ):
+        source = _REPO / rel
+        (repo / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(source, repo / rel)
     _commit(repo, "docs")
 
 

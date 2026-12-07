@@ -232,6 +232,19 @@ def test_a_removal_that_leaves_the_tree_wrong_is_reported_not_passed(repo: Path,
 # --- the committed record ---------------------------------------------------------------------------
 
 
+def test_the_second_wave21_interrupted_attempt_is_preserved_without_a_completion_reading() -> None:
+    evidence = json.loads((_REPO / "docs/observations/waiver-rehearsal/w21-second-interrupted-run.json").read_text())
+    preserved = _REPO / evidence["preserved_stdout"]["path"]
+    assert evidence["classification"] == "interrupted_before_completion"
+    assert preserved.read_bytes() == b""
+    assert evidence["preserved_stdout"]["bytes"] == 0
+    assert evidence["harvest_observations"]["keep_log"]["exists_at_harvest"] is False
+    assert evidence["harvest_observations"]["process_table"]["live_rehearsal_process_matches_at_harvest"] == 0
+    for key in ("positive_completion", "negative_completion", "completed_record_written", "count_as_a_run_under_d149_or_d211"):
+        assert evidence["reading"][key] is False
+    assert evidence["reading"]["evidence_kind"] == "interruption"
+
+
 def _record() -> dict[str, Any]:
     return hwf.load(_REPO)
 
