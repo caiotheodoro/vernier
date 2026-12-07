@@ -598,6 +598,14 @@ DATED_BOOLEANS: dict[str, frozenset[str]] = {
         "all_ok", "blob_as_pinned", "branch_still_on_the_scratch_remote", "clean", "ok", "pushed", "removal_whole",
         "said_stale", "same_tip", "snapshots_stale", "table_empty", "tip_as_expected", "waived", "worktree_clean"
     }),
+    # the heavyweight validation dependency contract and the dated wave-22 log classification:
+    # whether the workflow carries the install command, whether a declared module is heavyweight
+    # or in the probes extra, and what the preserved negative record/log contained. None is a
+    # registered-analysis outcome; each is procedural evidence about validation provisioning.
+    "docs/HEAVYWEIGHT-ENVIRONMENT-CONTRACT.json": frozenset({
+        "all_ok", "ci_workflow_carries_install_command", "declared_in_probes_extra", "failed_in_log",
+        "heavyweight", "mypy_output_present", "validate_ran"
+    }),
     # the preserved negative evidence of the completed wave-19 post-delete rehearsal
     "docs/POSTDELETE-NEGATIVE-EVIDENCE.json": frozenset({
         "all_ok", "all_steps_before_validate_ok", "failed_after_removal", "failed_before_removal", "validate_ran",

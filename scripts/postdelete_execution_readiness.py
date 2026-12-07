@@ -62,6 +62,7 @@ SETUP_COMMANDS = [
     'exec 9>"$LOGDIR/rehearsal.lock"',
     'flock -n 9',
     'python3 scripts/postdelete_execution_readiness.py --preflight',
+    'python3 scripts/heavyweight_environment_contract.py --probe',
 ]
 
 CHEAP_GATE_COMMANDS = [
@@ -73,6 +74,7 @@ CHEAP_GATE_COMMANDS = [
     'make check-evidence-archive > "$LOGDIR/gates/check-evidence-archive.log" 2>&1',
     'make release-hygiene > "$LOGDIR/gates/release-hygiene.log" 2>&1',
     'make check-close-verifier-adversarial-audit > "$LOGDIR/gates/check-close-verifier-adversarial-audit.log" 2>&1',
+    'make check-heavyweight-environment-contract > "$LOGDIR/gates/check-heavyweight-environment-contract.log" 2>&1',
     'python3 -m pytest -q -p no:cacheprovider tests/test_fuzz_registered_boundaries.py tests/test_close_verifier_adversarial_audit.py > "$LOGDIR/gates/w17-focused-tests.log" 2>&1',
 ]
 
@@ -129,6 +131,7 @@ CASCADE_COMMANDS = [
 REFUSAL_CONTROLS = [
     "refuse to start while any tracked file is dirty: the rehearsal tests HEAD as committed",
     "refuse to start when python3 is not Python 3.11 or PYTHONPATH does not contain src; the committed preflight asks the same two facts",
+    "refuse to start when the heavyweight environment probe lacks a declared validation dependency; that is provisioning NO-GO evidence, never a scientific validation failure",
     "refuse to start when the shell flock is already held; never run two narrow probes, rehearsals or validations concurrently",
     "stop on preflight NO-GO; a GO without a baseline is a partial preflight and is not represented as a full-validation baseline",
     "stop on a nonzero narrowed probe; it is a probe, not evidence, and the full rehearsal is not started after it",

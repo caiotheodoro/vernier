@@ -159,6 +159,7 @@ def test_the_owner_package_is_a_close_record_and_reads_the_rehearsal_not_the_run
     assert wodp.W19_FAILED in cc.WAIVER_OWNER_EVIDENCE, "the preserved wave-19 negative rehearsal evidence is part of the close dependency, not only prose"
     assert wodp.W21_FAILED in cc.WAIVER_OWNER_EVIDENCE, "the preserved first wave-21 negative rehearsal evidence is part of the close dependency, not only prose"
     assert wodp.W22_FAILED in cc.WAIVER_OWNER_EVIDENCE, "the preserved wave-22 negative retake evidence is part of the close dependency, not only prose"
+    assert wodp.W23_FAILED in cc.WAIVER_OWNER_EVIDENCE, "the preserved wave-23 negative retake evidence is part of the close dependency, not only prose"
     assert all(path in record.reads for path in wodp.EVIDENCE)
     assert not set(cc.OWNER) & set(wodp.EVIDENCE)
     assert phase.retakes == ("waiver-owner-package",) and phase.requires == ("post-delete-rehearsal",)

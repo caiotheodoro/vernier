@@ -84,6 +84,7 @@ WAIVER_OWNER_EVIDENCE = (
     "docs/observations/waiver-rehearsal/w19-failed-HISTORY-WAIVER-FOLLOWUP.json",
     "docs/observations/waiver-rehearsal/w21-failed-HISTORY-WAIVER-FOLLOWUP.json",
     "docs/observations/waiver-rehearsal/postdelete-failed-6af3dc85abfb-20261207T023654Z.json",
+    "docs/observations/waiver-rehearsal/postdelete-failed-172c7976e291-20261207T080746Z.json",
     "docs/observations/waiver-rehearsal/w12-committed-record-6124d48.json",
     "docs/observations/waiver-rehearsal/w13-integration-run-1-34be031.json",
     "docs/observations/waiver-rehearsal/w13-integration-run-2-8169b5e.json",

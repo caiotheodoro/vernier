@@ -7,8 +7,9 @@ cannot be typed into existence. They run no rehearsal, hosted observation or bro
 
 from __future__ import annotations
 
-import copy
+import hashlib
 import json
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any, Callable
@@ -25,6 +26,50 @@ import w21_integration_audit as audit  # noqa: E402
 import waiver_owner_decision_package as wodp  # noqa: E402
 
 
+def _git(cwd: Path, *args: str) -> str:
+    done = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, check=False)
+    assert done.returncode == 0, (args, done.stderr or done.stdout)
+    return done.stdout.strip()
+
+
+def _commit_file(root: Path, rel: str, text: str, message: str) -> str:
+    path = root / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text)
+    _git(root, "add", rel)
+    _git(root, "commit", "-q", "-m", message)
+    return _git(root, "rev-parse", "HEAD")
+
+
+def _seed_rejected_object_graph(tmp_path: Path) -> tuple[Path, dict[str, str]]:
+    seed = tmp_path / "seed"
+    seed.mkdir()
+    _git(seed, "init", "-q", "--initial-branch=main")
+    _git(seed, "config", "user.name", "audit-test")
+    _git(seed, "config", "user.email", "audit-test@example.invalid")
+    base = _commit_file(seed, "base.txt", "base\n", "base")
+    _git(seed, "checkout", "-q", "-b", "rejected")
+    rejected = _commit_file(seed, "rejected.txt", "rejected\n", "rejected lane")
+    _git(seed, "checkout", "-q", "main")
+    integration = _commit_file(seed, "integration.txt", "integration\n", "integration")
+    head = _commit_file(seed, "head.txt", "head\n", "audit branch")
+    return seed, {"base": base, "rejected": rejected, "integration": integration, "head": head}
+
+
+def _object_probe_clone(tmp_path: Path, name: str, seed: Path, include_rejected: bool) -> Path:
+    root = tmp_path / name
+    done = subprocess.run(
+        ["git", "clone", "-q", "--no-checkout", "--single-branch", "--branch", "main", seed.as_uri(), str(root)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert done.returncode == 0, done.stderr or done.stdout
+    if include_rejected:
+        _git(root, "fetch", "-q", seed.as_uri(), "refs/heads/rejected:refs/remotes/origin/rejected")
+    return root
+
+
 @pytest.fixture(scope="module")
 def report() -> dict[str, Any]:
     return audit.build(_REPO)
@@ -38,6 +83,17 @@ def test_the_committed_verifier_input_is_the_one_this_audit_expects() -> None:
     assert all(row["conclusion"] == "failure" for row in found["hosted_runs"])
     assert found["hosted_runs"][1]["summary"] == {"failed": 12, "passed": 3983, "skipped": 9, "errors": 6}
     assert {row["id"] for row in found["blocking_findings"]} == {"B1", "B2", "B3"}
+
+
+def test_the_rejected_object_evidence_is_a_declared_structurally_valid_input() -> None:
+    verifier_input = audit.load_input(_REPO)
+    evidence = audit.load_rejected_evidence(_REPO)
+    assert audit.rejected_evidence_problems(evidence, verifier_input) == []
+    assert evidence["rejected_head"] == audit.REJECTED_HEAD
+    assert evidence["rejected_head_is_ancestor_of_integration_head"] is False
+    assert evidence["contains_completed_close_execution_evidence"] is False
+    assert evidence["rejected_lane_file_count"] == len(evidence["rejected_lane_files"])
+    assert "docs/observations/waiver-rehearsal/w21-second" not in "\n".join(evidence["rejected_lane_files"])
 
 
 def test_the_committed_packet_is_current_and_says_what_it_is_not(report: dict[str, Any]) -> None:
@@ -101,13 +157,14 @@ def test_red_static_close_checkpoint_mirror_and_frozen_surfaces_are_derived(repo
 
     rejection = report["checkpoint_rejection"]
     assert rejection["integration_head_is_ancestor_of_this_audit_branch"] is True
-    assert rejection["rejected_head_is_ancestor"] is False
-    assert rejection["rejected_lane_file_count"] == 27
-    assert rejection["rejected_lane_commit_count"] == 2
+    assert rejection["rejected_head_is_ancestor_of_integration_head"] is False
+    assert "rejected_head_is_ancestor" not in rejection
+    assert rejection["rejected_head_ancestry_evidence"] == "pinned_object_present_derivation"
+    assert rejection["rejected_evidence_input"] == audit.REJECTED_EVIDENCE
+    assert rejection["rejected_evidence_sha256"] == hashlib.sha256((_REPO / audit.REJECTED_EVIDENCE).read_bytes()).hexdigest()
+    assert rejection["rejected_lane_file_count"] == len(rejection["rejected_lane_files"])
     assert rejection["contains_completed_close_execution_evidence"] is False
-    assert rejection["local_object_database_probe_used"] is False
-    assert rejection["rejected_head_ancestry_recomputed_in_this_clone"] is False
-    assert rejection["evidence_input"] == audit.REJECTED_EVIDENCE
+    assert "rejected_head_object_present_in_this_clone" not in rejection
     assert rejection["rejection_supported"] is True
 
     mirror = report["mirror_and_object_provenance_debt"]
@@ -116,71 +173,54 @@ def test_red_static_close_checkpoint_mirror_and_frozen_surfaces_are_derived(repo
     assert report["frozen_inputs"]["frozen_inputs_unchanged"] is True
 
 
-def test_checkpoint_rejection_is_identical_in_object_present_and_object_absent_clones(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Wave-22 verifier B2: incidental object-database contents cannot move the byte-pinned audit."""
-    found = audit.load_input(_REPO)
-    original_ok = audit._git_ok
-    original_git = audit._git
+def test_checkpoint_rejection_is_identical_in_object_present_and_object_absent_clones(tmp_path: Path) -> None:
+    seed, commits = _seed_rejected_object_graph(tmp_path)
+    present = _object_probe_clone(tmp_path, "object-present", seed, include_rejected=True)
+    absent = _object_probe_clone(tmp_path, "object-absent", seed, include_rejected=False)
 
-    def force_object_presence(present: bool) -> None:
-        def fake_ok(root: Path, *args: str) -> bool:
-            if args[:2] == ("cat-file", "-e") and audit.REJECTED_HEAD in args[2]:
-                return present
-            return original_ok(root, *args)
+    present_probe = subprocess.run(["git", "cat-file", "-e", f"{commits['rejected']}^{{commit}}"], cwd=present, capture_output=True)
+    absent_probe = subprocess.run(["git", "cat-file", "-e", f"{commits['rejected']}^{{commit}}"], cwd=absent, capture_output=True)
+    assert present_probe.returncode == 0
+    assert absent_probe.returncode != 0
 
-        def fake_git(root: Path, *args: str) -> str:
-            if args and args[0] == "diff" and audit.REJECTED_HEAD in args:
-                return "simulated/object-dependent-path\n"
-            return original_git(root, *args)
-
-        monkeypatch.setattr(audit, "_git_ok", fake_ok)
-        monkeypatch.setattr(audit, "_git", fake_git)
-
-    force_object_presence(True)
-    object_present = audit.checkpoint_rejection(_REPO, found)
-    force_object_presence(False)
-    object_absent = audit.checkpoint_rejection(_REPO, found)
-    assert object_present == object_absent
-    assert object_present["local_object_database_probe_used"] is False
-    assert "object_present_in_this_clone" not in object_present
-
-
-def test_the_rejected_checkpoint_evidence_is_the_declared_provenance_input() -> None:
-    found = audit.load_input(_REPO)
-    evidence = audit.rejected_checkpoint_evidence(_REPO, found)
-    lane = evidence["rejected_checkpoint"]
-    assert evidence["schema"] == audit.REJECTED_EVIDENCE_SCHEMA
-    assert lane["head"] == audit.REJECTED_HEAD
-    assert lane["is_ancestor_of_integration_head"] is False
-    assert lane["file_count"] == len(lane["files"]) == 27
-    assert lane["commit_count_after_base"] == len(lane["commits"]) == 2
-    assert lane["contains_completed_close_execution_evidence"] is False
-    assert not any(path.startswith("docs/observations/waiver-rehearsal/w21-second") for path in lane["files"])
+    found = {
+        "base_commit": commits["base"],
+        "integration_head": commits["integration"],
+        "rejected_checkpoint": {"head": commits["rejected"]},
+    }
+    evidence = {
+        "rejected_head_is_ancestor_of_integration_head": False,
+        "rejected_lane_files": ["rejected.txt"],
+        "contains_completed_close_execution_evidence": False,
+    }
+    present_row = audit.checkpoint_rejection(present, found, evidence, "0" * 64)
+    absent_row = audit.checkpoint_rejection(absent, found, evidence, "0" * 64)
+    assert absent_probe.returncode != present_probe.returncode
+    assert present_row == absent_row
+    assert present_row["rejection_supported"] is True
+    assert "rejected_head_object_present_in_this_clone" not in present_row
 
 
-def test_rejected_checkpoint_evidence_attacks_are_detected(monkeypatch: pytest.MonkeyPatch) -> None:
-    found = audit.load_input(_REPO)
-    original_load = audit._load_json
-    original = audit.rejected_checkpoint_evidence(_REPO, found)
+def test_the_rejected_evidence_input_attacks_are_detected() -> None:
+    verifier_input = audit.load_input(_REPO)
+    original = audit.load_rejected_evidence(_REPO)
     attacks: tuple[Callable[[dict[str, Any]], None], ...] = (
-        lambda evidence: evidence.__setitem__("schema", "other"),
-        lambda evidence: evidence["rejected_checkpoint"].__setitem__("is_ancestor_of_integration_head", True),
-        lambda evidence: evidence["rejected_checkpoint"].__setitem__("file_count", 1),
-        lambda evidence: evidence["rejected_checkpoint"].__setitem__("contains_completed_close_execution_evidence", True),
-        lambda evidence: evidence["rejected_checkpoint"]["files"].append("docs/observations/waiver-rehearsal/w21-second-interrupted-run.json"),
+        lambda found: found.__setitem__("rejected_head", "0" * 40),
+        lambda found: found.__setitem__("lane", "other-lane"),
+        lambda found: found.__setitem__("base_commit", "0" * 40),
+        lambda found: found.__setitem__("integration_head", "0" * 40),
+        lambda found: found.__setitem__("generated_by", "typed by hand"),
+        lambda found: found.__setitem__("evidence_kind", "clone-local convenience"),
+        lambda found: found.__setitem__("derivation_commands", []),
+        lambda found: found.__setitem__("rejected_head_is_ancestor_of_integration_head", True),
+        lambda found: found.__setitem__("rejected_lane_file_count", found["rejected_lane_file_count"] + 1),
+        lambda found: found["rejected_lane_files"].append("docs/observations/waiver-rehearsal/w21-second-run.json"),
+        lambda found: found["rejected_lane_files"].append(found["rejected_lane_files"][0]),
     )
     for attack in attacks:
-        mutant = copy.deepcopy(original)
-        attack(mutant)
-
-        def fake_load(root: Path, rel: str, mutant: dict[str, Any] = mutant) -> dict[str, Any]:
-            if rel == audit.REJECTED_EVIDENCE:
-                return mutant
-            return original_load(root, rel)
-
-        monkeypatch.setattr(audit, "_load_json", fake_load)
-        with pytest.raises(audit.AuditError, match=audit.REJECTED_EVIDENCE):
-            audit.rejected_checkpoint_evidence(_REPO, found)
+        found = json.loads(json.dumps(original))
+        attack(found)
+        assert audit.rejected_evidence_problems(found, verifier_input), attack
 
 
 def test_the_input_pin_attacks_are_detected() -> None:
@@ -192,6 +232,9 @@ def test_the_input_pin_attacks_are_detected() -> None:
         lambda found: found["hosted_runs"][1]["summary"].__setitem__("errors", 0),
         lambda found: found.__setitem__("accepted_checkpoint_count", 8),
         lambda found: found["fixture_diagnosis_in_verifier"].__setitem__("missing_entry_point", "scripts/other.py"),
+        lambda found: found["rejected_checkpoint"].__setitem__("head", "0" * 40),
+        lambda found: found["rejected_checkpoint"].__setitem__("lane", "other-lane"),
+        lambda found: found["rejected_checkpoint"].__setitem__("reason", "rejected without a recorded reason"),
     )
     for attack in attacks:
         found = json.loads(json.dumps(original))

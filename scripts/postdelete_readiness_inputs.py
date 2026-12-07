@@ -43,6 +43,7 @@ MAKEFILE = Path("Makefile")
 SCRIPT_ENTRYPOINTS = (
     Path("scripts/postdelete_execution_readiness.py"),
     Path("scripts/waiver_rule_decision.py"),
+    Path("scripts/heavyweight_environment_contract.py"),
 )
 NON_SCRIPT_INPUTS = (MAKEFILE, FULL_RUN, W20_INTERRUPTED_RUN, W20_INTERRUPTED_LOG, *W21_INTERRUPTED_INPUTS, *W21_SECOND_INTERRUPTED_INPUTS)
 
@@ -58,6 +59,7 @@ REQUIRED_INPUTS = (
     Path("scripts/waiver_rehearsal_chain.py"),
     Path("scripts/waiver_rule_decision.py"),
     Path("scripts/post_delete_cascade.py"),
+    Path("scripts/heavyweight_environment_contract.py"),
     FULL_RUN,
     W20_INTERRUPTED_RUN,
     W20_INTERRUPTED_LOG,

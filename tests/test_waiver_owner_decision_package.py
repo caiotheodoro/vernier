@@ -149,6 +149,26 @@ def test_the_wave22_negative_retake_is_composed_with_its_prevalidation_failures_
     assert live["rehearsed_commit"] != row["rehearsed_commit"], "the negative retake is beside the live record, never a substitute for a later lawful rehearsal"
 
 
+def test_the_wave23_negative_retake_is_composed_without_erasing_what_held(record: dict[str, Any]) -> None:
+    row = next(r for r in record["runs"] if r["id"] == "not-held-run-172c797")
+    assert row["source"] == wodp.W23_FAILED
+    assert row["rehearsed_commit"] == "172c7976e291e2c08b2f52165722616441c452ea"
+    assert row["said_then"] == "does not hold"
+    assert row["baseline"] == {"failed": [], "source": "carried by the run's own baseline step"}
+    assert row["readings"] == {"d149-equality": "does not hold", "d211-conditional-baseline": "does not hold"}
+    assert row["the_two_rules"] == "agree"
+    assert row["failed_steps_before_validate"] == []
+    assert row["failed_steps"] == ["make -k validate on the committed tree the removal leaves"]
+    assert "typecheck" not in row["not_named_and_failed"]
+    assert "tests/test_ci_held_owner_packet.py" in row["not_named_and_failed"]
+    assert "tests/test_close_verifier_adversarial_audit.py" in row["not_named_and_failed"]
+    assert "tests/test_heldrun_rehearsal_execution_readiness.py" in row["not_named_and_failed"]
+    assert "tests/test_w20_integration_audit.py" in row["not_named_and_failed"]
+    assert record["implementation_check"]["the wave-23 completed not-held repaired retake"]["rule_problems_before_the_removal"] == []
+    live = next(r for r in record["runs"] if r["source"] == wodp.LIVE_RECORD)
+    assert live["rehearsed_commit"] != row["rehearsed_commit"], "the newest negative retake is evidence, never a substitute for a later lawful rehearsal"
+
+
 def test_no_run_without_a_baseline_is_decidable_under_d211(record: dict[str, Any]) -> None:
     for r in record["runs"]:
         if r["baseline"]["failed"] is None:

@@ -77,9 +77,10 @@ CAUSE = f"{EVIDENCE_DIR}/cause-reproduction.json"
 W19_NEGATIVE = f"{EVIDENCE_DIR}/w19-failed-HISTORY-WAIVER-FOLLOWUP.json"
 W21_NEGATIVE = f"{EVIDENCE_DIR}/w21-failed-HISTORY-WAIVER-FOLLOWUP.json"
 W22_NEGATIVE = f"{EVIDENCE_DIR}/postdelete-failed-6af3dc85abfb-20261207T023654Z.json"
+W23_NEGATIVE = f"{EVIDENCE_DIR}/postdelete-failed-172c7976e291-20261207T080746Z.json"
 NEGATIVE_ANALYSIS = "docs/POSTDELETE-NEGATIVE-EVIDENCE.md"
 W19_NEGATIVE_ANALYSIS = NEGATIVE_ANALYSIS
-EVIDENCE = (TERMINATED_RUN, FULL_RUN, RECORD_HISTORY, CAUSE, W19_NEGATIVE, W21_NEGATIVE, W22_NEGATIVE)
+EVIDENCE = (TERMINATED_RUN, FULL_RUN, RECORD_HISTORY, CAUSE, W19_NEGATIVE, W21_NEGATIVE, W22_NEGATIVE, W23_NEGATIVE)
 
 # The unmerged branch the two run files are taken from, byte for byte, and the commits they name.
 # In those two files "D171", "D172", "D178" and "D179" are that branch's entries (readable at the
@@ -319,6 +320,7 @@ def cases(root: Path) -> list[dict[str, Any]]:
         (W19_NEGATIVE, "the wave-19 integration's", ""),
         (W21_NEGATIVE, "the first wave-21 integration's", ""),
         (W22_NEGATIVE, "the wave-22 post-delete retake's", ", with post-delete shape failures before its validation step"),
+        (W23_NEGATIVE, "the wave-23 repaired post-delete retake's", ", with the repaired pre-validation shape rows holding and validation failures remaining"),
     ):
         negative = _load(root, rel)
         negative_step = _validate_step(negative["removal_rehearsal"])
@@ -675,6 +677,8 @@ def build(root: Path) -> dict[str, Any]:
                     if rel == W21_NEGATIVE
                     else "the exact uncommitted record after the completed wave-22 post-delete rehearsal retake that did not hold"
                     if rel == W22_NEGATIVE
+                    else "the exact copied record after the completed wave-23 repaired post-delete rehearsal retake that did not hold"
+                    if rel == W23_NEGATIVE
                     else "written by this script from git history or from scratch worktrees"
                 ),
             }
@@ -697,8 +701,8 @@ def build(root: Path) -> dict[str, Any]:
             "full_run_seconds_start_to_end": full["seconds_start_to_end"],
             "survivorship": (
                 "a rehearsal's record is committed as the record only when it holds, so the committed records are not a sample of rehearsals: "
-                "the ones that did not hold are in docs/DECISIONS.md as prose (D149, D170), in the two run files here, and in the preserved wave-19, first wave-21 and wave-22 records "
-                f"{W19_NEGATIVE}, {W21_NEGATIVE} and {W22_NEGATIVE}; these three wave-19/wave-21/wave-22 records are read here as observations. The first two are classified in {NEGATIVE_ANALYSIS}; the wave-22 retake's detailed validation log is preserved beside its record, and this comparison reads only the rule-decision shape, deciding nothing"
+                "the ones that did not hold are in docs/DECISIONS.md as prose (D149, D170), in the two run files here, and in the preserved wave-19, first wave-21, wave-22 and wave-23 records "
+                f"{W19_NEGATIVE}, {W21_NEGATIVE}, {W22_NEGATIVE} and {W23_NEGATIVE}; these four wave-19/wave-21/wave-22/wave-23 records are read here as observations. The first two are classified in {NEGATIVE_ANALYSIS}; the wave-22 and wave-23 retakes' detailed validation logs are preserved beside their records, and this comparison reads only the rule-decision shape, deciding nothing"
             ),
         },
         "causal_chain": chain,

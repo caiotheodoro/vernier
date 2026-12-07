@@ -230,17 +230,20 @@ def _removal_ready(root: Path) -> None:
 
 def test_removal_file_shape_requires_the_core_edit_but_not_motion_from_a_cascade_fixed_point() -> None:
     core = [str(path) for path in hwf.REMOVAL_EDIT_PATHS]
-    cascade = ("docs/cascade-one.json", "docs/cascade-two.md")
-    shape = hwf.removal_file_shape([*core, "docs/cascade-one.json"], cascade)
-    assert shape["holds"] is True
-    assert shape["moved_cascade_files"] == ["docs/cascade-one.json"]
-    assert shape["byte_identical_cascade_files"] == ["docs/cascade-two.md"]
-    assert shape["missing_removal_files"] == [] and shape["unexpected_files"] == []
+    declared = list(pdc.WRITES)
+    moved = declared[0]
+    before: dict[str, str | None] = {rel: f"before-{rel}" for rel in declared}
+    after: dict[str, str | None] = dict(before, **{moved: "after-different-bytes"})
+    shape = pdc.post_removal_file_shape([*core, moved], core, before, after)
+    assert shape["ok"] is True and shape["cascade_ok"] is True
+    assert shape["cascade_moved"] == [moved]
+    assert shape["cascade_byte_identical"] == declared[1:]
+    assert shape["missing_removal_files"] == [] and shape["unrelated_changed_files"] == []
 
-    missing_core = hwf.removal_file_shape(core[:-1], cascade)
-    assert missing_core["holds"] is False and missing_core["missing_removal_files"] == [core[-1]]
-    unrelated = hwf.removal_file_shape([*core, "docs/unrelated"], cascade)
-    assert unrelated["holds"] is False and unrelated["unexpected_files"] == ["docs/unrelated"]
+    missing_core = pdc.post_removal_file_shape(core[:-1], core, before, after)
+    assert missing_core["ok"] is False and missing_core["missing_removal_files"] == [core[-1]]
+    unrelated = pdc.post_removal_file_shape([*core, moved, "docs/unrelated"], core, before, after)
+    assert unrelated["ok"] is False and unrelated["unrelated_changed_files"] == ["docs/unrelated"]
 
 
 def test_the_post_delete_path_runs_end_to_end_on_a_scratch_remote_and_leaves_the_repository_alone(

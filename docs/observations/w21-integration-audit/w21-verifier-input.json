@@ -80,13 +80,6 @@
   "rejected_checkpoint": {
     "head": "6b783a0b54144f104cde7d16c80542fe8ea6b65a",
     "lane": "hillclimb/w21/vernier-hosted-25failure-cluster-repair",
-    "object_evidence": {
-      "base_commit": "8104946be5b91b0400ca157ff956a7d3e8ae935b",
-      "contains_completed_close_execution_evidence": false,
-      "diff_file_count_from_base": 27,
-      "is_ancestor_of_integration_head": false,
-      "provenance": "computed from the public rejected lane object and pinned here; regeneration must not depend on whether a clone incidentally carries that object"
-    },
     "reason": "partial duplicate without the missing heavyweight rehearsal or close-order execution"
   },
   "schema": "vernier.w21-integration-audit-input/1",

@@ -1,17 +1,43 @@
 {
   "checkpoint_rejection": {
-    "challenge": "Rejection is credible within the committed provenance evidence because the lane was a partial duplicate, is recorded as a non-ancestor of the integration head, and carried no missing heavyweight close execution; rejection of the lane is not rejection of the obligation to repair hosted redness. A byte-pinned audit must not probe whether the rejected object happens to be present in this clone: object-database contents are provenance, not a reproducible input. The committed evidence input is the declared boundary.",
+    "challenge": "Rejection is credible only because the lane was a partial duplicate and carried no missing heavyweight close execution; rejection of the lane is not rejection of the obligation to repair hosted redness. The lane's object-present ancestry and file evidence is a pinned declared input, so the audit bytes cannot depend on whether an incidental clone carries that rejected object.",
     "contains_completed_close_execution_evidence": false,
-    "evidence_input": "docs/observations/w21-integration-audit/rejected-checkpoint-evidence.json",
-    "evidence_input_sha256": "6988ec9c4e9c26e1fc24cdfc8025e6d21e96e54ccafbe327d5032d43b9d5089c",
     "integration_head_is_ancestor_of_this_audit_branch": true,
-    "local_object_database_probe_used": false,
+    "rejected_evidence_input": "docs/observations/w21-integration-audit/rejected-checkpoint-evidence.json",
+    "rejected_evidence_sha256": "08f3b5f73c925c30179e555a742c14fc3723b59b0a100a588d47f1e3b6b8c095",
     "rejected_head": "6b783a0b54144f104cde7d16c80542fe8ea6b65a",
-    "rejected_head_ancestry_recomputed_in_this_clone": false,
-    "rejected_head_is_ancestor": false,
-    "rejected_lane": "hillclimb/w21/vernier-hosted-25failure-cluster-repair",
-    "rejected_lane_commit_count": 2,
+    "rejected_head_ancestry_evidence": "pinned_object_present_derivation",
+    "rejected_head_is_ancestor_of_integration_head": false,
     "rejected_lane_file_count": 27,
+    "rejected_lane_files": [
+      "docs/CI-RED-HISTORY.json",
+      "docs/CI-RED-HISTORY.md",
+      "docs/CI-RUNS.json",
+      "docs/CI-RUNS.md",
+      "docs/CLOSE-CHAIN.md",
+      "docs/DECISIONS.md",
+      "docs/HANDOFF.md",
+      "docs/OWNER-DECISION-DOSSIER.json",
+      "docs/OWNER-DECISION-DOSSIER.md",
+      "docs/POSTDELETE-EXECUTION-READINESS.json",
+      "docs/REGISTERED-BOUNDARY-FUZZ-BASELINE.json",
+      "docs/REGISTERED-BOUNDARY-FUZZ-BASELINE.md",
+      "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.json",
+      "docs/REGISTERED-BOUNDARY-FUZZ-RULES-1-22.md",
+      "docs/REGISTERED-BOUNDARY-FUZZ.json",
+      "docs/REGISTERED-BOUNDARY-FUZZ.md",
+      "docs/boundary/BOUNDARY-ADOPTION-DECISION.json",
+      "docs/boundary/BOUNDARY-ADOPTION-DECISION.md",
+      "docs/boundary/BOUNDARY-ADOPTION-PROVENANCE.json",
+      "docs/boundary/BOUNDARY-ADOPTION-PROVENANCE.md",
+      "docs/boundary/REGISTERED-BOUNDARY-SURVIVORS.json",
+      "docs/boundary/REGISTERED-BOUNDARY-SURVIVORS.md",
+      "docs/observations/close-verifier-adversarial-audit/audit.json",
+      "scripts/close_chain.py",
+      "scripts/snapshot_claims.py",
+      "space/public/data/stats.json",
+      "tests/test_fuzz_registered_boundaries.py"
+    ],
     "rejection_supported": true
   },
   "close_order_feasibility": {
@@ -45,7 +71,8 @@
     ],
     "script_entrypoints": [
       "scripts/postdelete_execution_readiness.py",
-      "scripts/waiver_rule_decision.py"
+      "scripts/waiver_rule_decision.py",
+      "scripts/heavyweight_environment_contract.py"
     ],
     "surface_added_by_this_interruption_repair": [
       "docs/observations/waiver-rehearsal/w21-interrupted-run.json",

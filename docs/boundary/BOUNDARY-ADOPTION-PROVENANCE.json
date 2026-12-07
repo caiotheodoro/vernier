@@ -17,8 +17,8 @@
       "fuzz_report": {
         "committed_report_sha256": "714cee87cc15e5edbfa2499856dca1c3b9bef057d2763e0a8f48f20b41be59d4",
         "path": "docs/REGISTERED-BOUNDARY-FUZZ.json",
-        "relation": "matches",
-        "worktree_sha256": "714cee87cc15e5edbfa2499856dca1c3b9bef057d2763e0a8f48f20b41be59d4"
+        "relation": "differs",
+        "worktree_sha256": "8736b44e746b559d371c286f5119ac69aea08e58c466c0659822e5d9d0b214d2"
       },
       "fuzzer": {
         "committed_report_sha256": "e76677dbbe1793149142e84c3be2d9220c20a1f3ccb731dce171e9be59e76b32",
@@ -29,14 +29,14 @@
       "gate": {
         "committed_report_sha256": "89541b1af8ac88c79bec25a67a9288792949f901e1cea50250b0e54d77d6ef4b",
         "path": "scripts/check_registered_boundaries.py",
-        "relation": "matches",
-        "worktree_sha256": "89541b1af8ac88c79bec25a67a9288792949f901e1cea50250b0e54d77d6ef4b"
+        "relation": "differs",
+        "worktree_sha256": "332de56d00dedc3c462585087f8d60bc33310c59e7bfe9b561fd1b7f0bcc016b"
       },
       "survivors_report": {
         "committed_report_sha256": "34f3ea72d5993a7386038054cd3c44fff44f3d56a5a4ec3f8224aca88a4860e2",
         "path": "docs/boundary/REGISTERED-BOUNDARY-SURVIVORS.json",
-        "relation": "matches",
-        "worktree_sha256": "34f3ea72d5993a7386038054cd3c44fff44f3d56a5a4ec3f8224aca88a4860e2"
+        "relation": "differs",
+        "worktree_sha256": "26ee5d5d9e41abbd5ada7af57ba766dd59bccd676670ee5c8b6e954635a1e62f"
       }
     },
     "json": "docs/boundary/BOUNDARY-ADOPTION-DECISION.json",

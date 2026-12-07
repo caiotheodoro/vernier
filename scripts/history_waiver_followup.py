@@ -65,6 +65,16 @@ SECTIONS = ("clone", "github", "removal_rehearsal")
 
 Fetch = Callable[[str], tuple[int, Any]]
 
+REMOVAL_EDIT_PATHS = (
+    hwc.SCAN_PATH,
+    hwc.PRIVACY_DOC,
+    hwc.HANDOFF_DOC,
+    hwc.DECISIONS_DOC,
+    hwc.REPORT_JSON,
+    hwc.REPORT_MD,
+    hwc.PATCH_PATH,
+)
+
 
 def _now() -> str:
     return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -435,7 +445,7 @@ def rehearse_removal(root: Path, *, validate: bool, keep_log: Path | None = None
         record["refs_deleted_on_the_scratch_remote"] = [hwc.short_ref(ref) for ref in doomed]
         subprocess.run(["git", "clone", "-q", "--no-local", str(bare), str(work)], check=True, capture_output=True)
         cleanup = str(work / "scripts" / "history_waiver_cleanup.py")
-        tracked = [hwc.SCAN_PATH, hwc.PRIVACY_DOC, hwc.HANDOFF_DOC, hwc.DECISIONS_DOC, hwc.REPORT_JSON, hwc.REPORT_MD]
+        tracked = list(REMOVAL_EDIT_PATHS[:-1])
         before = {p: (work / p).read_text() for p in tracked}
 
         baseline: list[str] | None = None
@@ -469,7 +479,7 @@ def rehearse_removal(root: Path, *, validate: bool, keep_log: Path | None = None
         late = _sh(work, sys.executable, cleanup, "apply-removal", env=env)
         cascade_after = pdc.output_hashes(work)
         changed = sorted(line[3:] for line in hwc._git(work, "status", "--porcelain").splitlines())
-        removal_files = sorted(str(p) for p in [*tracked, hwc.PATCH_PATH])
+        removal_files = sorted(str(p) for p in REMOVAL_EDIT_PATHS)
         shape = pdc.post_removal_file_shape(changed, removal_files, cascade_before, cascade_after)
         step(
             "apply-removal after the deletion",

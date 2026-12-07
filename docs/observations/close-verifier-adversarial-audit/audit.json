@@ -1,7 +1,7 @@
 {
   "close_status": {
     "handoff_honesty": {
-      "ci_runs_predates_integration_is_visible": false,
+      "ci_runs_predates_integration_is_visible": true,
       "close_overclaim_found": false,
       "evidence_archive_predates_integration_is_visible": true,
       "overclaim_phrases_found": [],
@@ -91,7 +91,8 @@
     "verdict": "needs-fix"
   },
   "open_items": [
-    "B2:held-run-history-rehearsal-stale"
+    "B2:held-run-history-rehearsal-stale",
+    "B3:registered-boundary-retake-incomplete"
   ],
   "owner_decision_dossier_cascade": {
     "cascade_gap": false,
@@ -139,12 +140,12 @@
         "input_digest_relations": {
           "attack_lists": "matches",
           "candidates": "matches",
-          "fuzz_report": "matches",
+          "fuzz_report": "differs",
           "fuzzer": "matches",
-          "gate": "matches",
-          "survivors_report": "matches"
+          "gate": "differs",
+          "survivors_report": "differs"
         },
-        "input_digests_all_match": true,
+        "input_digests_all_match": false,
         "json_current": true,
         "json_present": true,
         "markdown_current": true,
@@ -157,23 +158,23 @@
     },
     "baseline_comparison": {
       "gate_differs_from_main": true,
-      "ids_missing_from_comparison": 0,
-      "ids_only_in_comparison": 0,
+      "ids_missing_from_comparison": 154,
+      "ids_only_in_comparison": 137,
       "mutant_rows": 1764,
-      "same_corpus_in_order": true
+      "same_corpus_in_order": false
     },
     "main_report": {
-      "mutant_rows": 1764,
-      "non_control_mutants": 1694,
+      "mutant_rows": 1781,
+      "non_control_mutants": 1710,
       "survivor_rows": 132
     },
-    "retake_incomplete": false,
+    "retake_incomplete": true,
     "rules_1_22_comparison": {
       "gate_differs_from_main": true,
-      "ids_missing_from_comparison": 0,
-      "ids_only_in_comparison": 0,
+      "ids_missing_from_comparison": 154,
+      "ids_only_in_comparison": 137,
       "mutant_rows": 1764,
-      "same_corpus_in_order": true
+      "same_corpus_in_order": false
     }
   },
   "schema": "vernier.close-verifier-adversarial-audit/2",

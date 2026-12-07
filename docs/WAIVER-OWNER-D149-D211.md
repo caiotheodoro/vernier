@@ -8,8 +8,8 @@ Rule in this checkout: **equality-with-baseline** — the owner's since D157; ch
 
 ## What is on file
 
-- Runs on file: 19, of which 18 full rehearsals and 1 narrowed probe (not a rehearsal).
-- Runs carrying their own baseline step: 7; runs whose baseline is inferred from a probe of the commit: 6; runs not decidable under D211 for want of any baseline: 6.
+- Runs on file: 20, of which 19 full rehearsals and 1 narrowed probe (not a rehearsal).
+- Runs carrying their own baseline step: 8; runs whose baseline is inferred from a probe of the commit: 6; runs not decidable under D211 for want of any baseline: 6.
 - Full runs holding under D149's equality: 7; under D211's conditional baseline: 6.
 - Runs the two rules read differently: 4.
 - Survivorship: a rehearsal's record is committed as the record only when it holds; the ones that did not hold are kept as observations or are in docs/DECISIONS.md as prose.
@@ -35,6 +35,7 @@ Rule in this checkout: **equality-with-baseline** — the owner's since D157; ch
 | `not-held-run-9ab0a65` | `9ab0a65` | does not hold | no | nothing failed | does not hold | does not hold | agree |
 | `not-held-run-6469fa7` | `6469fa7` | does not hold | no | nothing failed | does not hold | does not hold | agree |
 | `not-held-run-6af3dc8` | `6af3dc8` | does not hold | no | nothing failed | does not hold | does not hold | agree |
+| `not-held-run-172c797` | `172c797` | does not hold | no | nothing failed | does not hold | does not hold | agree |
 | `committed-record-c498f33` | `c498f33` | holds | no | nothing failed | does not hold | holds | differ |
 | `narrowed-probe-25ca148` | `25ca148` | holds | no | nothing failed | does not hold | holds | differ |
 
@@ -55,6 +56,7 @@ Rule in this checkout: **equality-with-baseline** — the owner's since D157; ch
 - `not-held-run-9ab0a65`: the wave-19 integration's completed full rehearsal; it did not hold, so its record was not committed and is kept byte for byte here. Source: docs/observations/waiver-rehearsal/w19-failed-HISTORY-WAIVER-FOLLOWUP.json. Not named and failed: tests/test_ci_held_owner_packet.py, tests/test_integration_report_wording.py, tests/test_postdelete_execution_readiness.py, tests/test_validation_log_hosted_artifact.py, tests/test_w17_red_run_ledgering_rehearsal.py, typecheck.
 - `not-held-run-6469fa7`: the first wave-21 integration's completed full rehearsal; it did not hold, so its record was not committed and is kept byte for byte here. Source: docs/observations/waiver-rehearsal/w21-failed-HISTORY-WAIVER-FOLLOWUP.json. Not named and failed: tests/test_close_verifier_adversarial_audit.py, tests/test_heldrun_rehearsal_execution_readiness.py, tests/test_owner_publication_cascade.py, tests/test_validation_log_hosted_artifact.py, tests/test_w20_integration_audit.py.
 - `not-held-run-6af3dc8`: the wave-22 post-delete rehearsal retake; it completed and did not hold, with post-delete shape failures before validation as well as validation failures, so its record was not committed and is kept byte for byte here. Source: docs/observations/waiver-rehearsal/postdelete-failed-6af3dc85abfb-20261207T023654Z.json. Not named and failed: tests/test_dinov2_reextraction.py, tests/test_w20_integration_audit.py, typecheck. Failed before the validation step: apply-removal after the deletion, post-delete cascade.
+- `not-held-run-172c797`: the wave-23 repaired post-delete rehearsal retake; it completed and did not hold, with the repaired pre-validation shape rows holding and validation failures remaining, so its record was not committed and is kept byte for byte here. Source: docs/observations/waiver-rehearsal/postdelete-failed-172c7976e291-20261207T080746Z.json. Not named and failed: tests/test_ci_held_owner_packet.py, tests/test_close_verifier_adversarial_audit.py, tests/test_heldrun_rehearsal_execution_readiness.py, tests/test_w20_integration_audit.py.
 - `committed-record-c498f33`: the rehearsal whose record is the committed one today. Source: docs/HISTORY-WAIVER-FOLLOWUP.json.
 - `narrowed-probe-25ca148`: a narrowed run: two gates and four test files only; not a rehearsal and never the record. Source: docs/observations/waiver-rehearsal/w14-narrowed-probe-25ca148.json.
 
@@ -77,6 +79,8 @@ Not a reimplementation: `rule_problems` and its `removal_made` variant of `scrip
 - **the wave-19 integration's completed not-held run** (docs/observations/waiver-rehearsal/w19-failed-HISTORY-WAIVER-FOLLOWUP.json): before the removal the check answers 0 problem(s)
   on the tree the removal leaves it answers 0 problem(s)
 - **the wave-22 completed not-held retake** (docs/observations/waiver-rehearsal/postdelete-failed-6af3dc85abfb-20261207T023654Z.json): before the removal the check answers 0 problem(s)
+  on the tree the removal leaves it answers 0 problem(s)
+- **the wave-23 completed not-held repaired retake** (docs/observations/waiver-rehearsal/postdelete-failed-172c7976e291-20261207T080746Z.json): before the removal the check answers 0 problem(s)
   on the tree the removal leaves it answers 0 problem(s)
 
 ## Statements this page stands on

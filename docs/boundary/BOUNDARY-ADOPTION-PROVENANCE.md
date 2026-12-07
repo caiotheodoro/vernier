@@ -17,16 +17,16 @@ disclosed here; it is not repaired by rewriting the old entry.
 The mutant-count delta, current less historical, is 115.
 The decision entry (`## D205 — Nothing is adopted; the owner's package on D186's candidate refusals is finished: the gate each choice would make is built by program, run on every mutant, written into a scratch repository, stopped half way, and reverted; the record of that run is committed; nothing is adopted and no gate is moved (2026-12-03 UTC)`) has SHA-256 `caa06411a7a67e983ac0b90ea96ccb8ba45d91274a2a9882d92151a2fac1fc34`;
 the adoption surface has JSON SHA-256 `0d781a68119a5a5a5c52941dfc2de99c950f954666af84807e18798635807e6b` and Markdown SHA-256 `3b6025319efb6d5a54bd677bc8cc88a43af4c74542cd773d206d6b0355d9f212`.
-Every input digest named in the adoption record matches this tree.
+The adoption record is stale against these inputs in this tree: `fuzz_report`, `gate`, `survivors_report`.
 
 | Adoption input | Path | Digest relation |
 |---|---|---|
 | `attack_lists` | scripts/registered_boundary_adoption_attacks.py | matches |
 | `candidates` | scripts/boundary_survivor_prototypes.py | matches |
-| `fuzz_report` | docs/REGISTERED-BOUNDARY-FUZZ.json | matches |
+| `fuzz_report` | docs/REGISTERED-BOUNDARY-FUZZ.json | differs |
 | `fuzzer` | scripts/fuzz_registered_boundaries.py | matches |
-| `gate` | scripts/check_registered_boundaries.py | matches |
-| `survivors_report` | docs/boundary/REGISTERED-BOUNDARY-SURVIVORS.json | matches |
+| `gate` | scripts/check_registered_boundaries.py | differs |
+| `survivors_report` | docs/boundary/REGISTERED-BOUNDARY-SURVIVORS.json | differs |
 
 ## Historical decision-entry figures (immutable)
 

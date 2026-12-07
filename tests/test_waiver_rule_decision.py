@@ -169,8 +169,21 @@ def test_the_wave22_negative_retake_is_an_observed_run_without_changing_the_nega
     assert row["the_two_rules"] == "agree"
     assert "post-delete shape failures before its validation step" in row["what"]
     assert pkg.W22_NEGATIVE in {e["path"] for e in record["evidence_files"]}
-    assert "wave-19, first wave-21 and wave-22 records" in record["summary"]["survivorship"]
+    assert "wave-19, first wave-21, wave-22 and wave-23 records" in record["summary"]["survivorship"]
     assert record["summary"]["full_runs_that_hold_under_floor_and_counterfactual"] == 0
+
+
+def test_the_wave23_negative_retake_is_an_observed_run_with_shape_rows_holding(record: dict[str, Any]) -> None:
+    row = next(r for r in record["runs"] if r["id"] == "not-held-run-172c797")
+    assert row["source"] == pkg.W23_NEGATIVE
+    assert row["rehearsed_commit"] == "172c7976e291e2c08b2f52165722616441c452ea"
+    assert row["said_then"] == "does not hold"
+    assert row[pkg.EQUALITY]["reading"] == "does not hold"
+    assert row[pkg.FLOOR]["reading"] == "does not hold"
+    assert row["the_two_rules"] == "agree"
+    assert "repaired pre-validation shape rows holding" in row["what"]
+    assert pkg.W23_NEGATIVE in {e["path"] for e in record["evidence_files"]}
+    assert record["summary"]["runs_on_file"] == 15
 
 
 def test_the_constructed_cases_are_marked_and_differ_where_they_are_said_to(record: dict[str, Any]) -> None:

@@ -190,6 +190,8 @@ def test_generated_pre_rehearsal_commit_uses_real_git_paths() -> None:
     assert "docs/HANDOFF.md " in commit
     inputs = {row["path"] for row in mod.record(_REPO)["authority_inputs"]}
     assert "Makefile" in inputs
+    assert "scripts/heavyweight_environment_contract.py" in inputs
+    assert "scripts/heavyweight_environment_contract.py" in {str(path) for path in mod.inputs.SCRIPT_ENTRYPOINTS}
 
 
 def test_makefile_exposes_generation_and_check_without_running_the_rehearsal() -> None:
@@ -212,6 +214,8 @@ def test_ordering_and_durable_log_contract() -> None:
     assert any(command == 'LOGDIR="$ROOT/.git/postdelete-execution/$START_HEAD12-$SESSION"' for command in setup)
     assert any(command == "flock -n 9" for command in setup)
     assert any("resource-preflight.txt" in command and "2 * OBJECT_BYTES + TREE_BYTES" in command for command in setup)
+    assert "python3 scripts/heavyweight_environment_contract.py --probe" in setup
+    assert any(command.startswith("make check-heavyweight-environment-contract ") for command in commands["cheap_gates_before_the_long_run"])
     preflight = commands["preflight_and_narrowed_probe"]
     assert preflight[0].startswith("make waiver-rehearsal-preflight RULE=equality-with-baseline ")
     assert 'LOG="$LOGDIR/postdelete-validate.log"' in preflight[0]

@@ -2,7 +2,7 @@
   "authority_inputs": [
     {
       "path": "Makefile",
-      "sha256": "735459e37246e6015b476d4ee68acc16a1df222ccf7c304b9acd4562c98802c4"
+      "sha256": "232ccd3deb4ef4aa254c0bf8294845e0964215c64ba1da7747b1cce698e9127e"
     },
     {
       "path": "docs/observations/waiver-rehearsal/d178-full-run.json",
@@ -42,19 +42,23 @@
     },
     {
       "path": "scripts/postdelete_execution_readiness.py",
-      "sha256": "d814a4b3de14fcf311fe5477c09f0eecdba6b5fcd685f1fd744fce7a51ac4792"
+      "sha256": "7813d76008362a4f682bab5d73ad890ac41d71cdb79ebcf2e4ef584876efecd4"
     },
     {
       "path": "scripts/waiver_rule_decision.py",
-      "sha256": "554f7d4c0590431e8b543a0923376d280867b41c61490d6e52bed9b10cfa6c00"
+      "sha256": "40fe2de00294d95cddc8829e85d3c1beca95f3bf6a9934b74e3089d2a702a473"
+    },
+    {
+      "path": "scripts/heavyweight_environment_contract.py",
+      "sha256": "bcff8bcdc51b25881a270723b8f7607bf0a95a17b4e60021d6c960e99ed4eb20"
     },
     {
       "path": "scripts/close_chain.py",
-      "sha256": "48c86f28d3ff697e6339c92d4b9238f9a9ed4565a7f54582fa30781e931d064a"
+      "sha256": "23afae456c44704f044b103eb0181724bee20502e697743fe1c69ef994681d66"
     },
     {
       "path": "scripts/history_waiver_followup.py",
-      "sha256": "4bb5e1c086db8c20c8887d255a1e9813cfc60b26195315b1f537279a672ef31c"
+      "sha256": "cfeb1275d6f5415ccdae35d35e2191f9da44b22a92c8cfcf4075845cdde8b73a"
     },
     {
       "path": "scripts/post_delete_cascade.py",
@@ -62,7 +66,7 @@
     },
     {
       "path": "scripts/postdelete_readiness_inputs.py",
-      "sha256": "0f9610f54dc543f59d82879cf5b0bc78c02d245fb1f7fd6c06d05d950b8a6e8a"
+      "sha256": "cf532b4383de62a38ce573e72de4387f704053dfdc17387fe5cfb6a4d6c6eef0"
     },
     {
       "path": "scripts/secret_scan.py",
@@ -110,7 +114,7 @@
     },
     {
       "path": "scripts/snapshot_claims.py",
-      "sha256": "8ea23c659939dc50d7c0e35ed9e4e2cfce30ac999d2939e8cdcc65ff3c79075d"
+      "sha256": "da6c4d48eb0e99450e763f7ce1aac739cc67a6cb402abfaa788d23e1f489ce6b"
     },
     {
       "path": "scripts/history_waiver_owner.py",
@@ -118,7 +122,7 @@
     },
     {
       "path": "scripts/evidence_archive.py",
-      "sha256": "be5af34ac2071fb93e61cb23e799209811130631034f348c80644a7f635d3071"
+      "sha256": "f6288339fa5565970b01c0b2b0cfd1e6201061acb4f3b83c372073248c535112"
     }
   ],
   "close_order_excerpt": [
@@ -202,7 +206,7 @@
   "dependency_contract": {
     "discovery": "the script inputs are the transitive closure of repository sibling imports reachable from the entry points; Makefile and the committed full-run evidence are explicit non-script inputs",
     "fixed_point": "`--write` regenerates twice, refuses if an authority input moves during either write, and admits the package only when the second write moves no output byte and the check is clean",
-    "input_count": 30,
+    "input_count": 31,
     "non_script_inputs": [
       "Makefile",
       "docs/observations/waiver-rehearsal/d178-full-run.json",
@@ -221,7 +225,8 @@
     ],
     "script_entrypoints": [
       "scripts/postdelete_execution_readiness.py",
-      "scripts/waiver_rule_decision.py"
+      "scripts/waiver_rule_decision.py",
+      "scripts/heavyweight_environment_contract.py"
     ]
   },
   "durable_log_layout": {
@@ -263,6 +268,7 @@
       "make check-evidence-archive > \"$LOGDIR/gates/check-evidence-archive.log\" 2>&1",
       "make release-hygiene > \"$LOGDIR/gates/release-hygiene.log\" 2>&1",
       "make check-close-verifier-adversarial-audit > \"$LOGDIR/gates/check-close-verifier-adversarial-audit.log\" 2>&1",
+      "make check-heavyweight-environment-contract > \"$LOGDIR/gates/check-heavyweight-environment-contract.log\" 2>&1",
       "python3 -m pytest -q -p no:cacheprovider tests/test_fuzz_registered_boundaries.py tests/test_close_verifier_adversarial_audit.py > \"$LOGDIR/gates/w17-focused-tests.log\" 2>&1"
     ],
     "failure_or_interruption_branch": [
@@ -314,7 +320,8 @@
       "GIT_BYTES=\"$(du -sB1 .git | cut -f1)\"; OBJECT_BYTES=\"$GIT_BYTES\"\nif test -f .git/objects/info/alternates; then\n  while IFS= read -r ALT; do\n    case \"$ALT\" in /*) ALTDIR=\"$ALT\" ;; *) ALTDIR=\"$ROOT/.git/objects/$ALT\" ;; esac\n    test ! -d \"$ALTDIR\" || OBJECT_BYTES=$((OBJECT_BYTES + $(du -sb \"$ALTDIR\" | cut -f1)))\n  done < .git/objects/info/alternates\nfi\nTREE_BYTES=\"$(git ls-files -z | xargs -0 du -cB1 -- 2>/dev/null | tail -n 1 | cut -f1)\"; FREE_BYTES=\"$(df -B1 --output=avail . | tail -n 1 | tr -d ' ')\"; MIN_BYTES=$((2 * OBJECT_BYTES + TREE_BYTES)); printf 'git_bytes=%s\\nobject_bytes_with_alternates=%s\\ntree_bytes=%s\\nfree_bytes=%s\\nscratch_copy_budget_bytes=%s\\n' \"$GIT_BYTES\" \"$OBJECT_BYTES\" \"$TREE_BYTES\" \"$FREE_BYTES\" \"$MIN_BYTES\" > \"$LOGDIR/resource-preflight.txt\"; test \"$FREE_BYTES\" -ge \"$MIN_BYTES\"",
       "exec 9>\"$LOGDIR/rehearsal.lock\"",
       "flock -n 9",
-      "python3 scripts/postdelete_execution_readiness.py --preflight"
+      "python3 scripts/postdelete_execution_readiness.py --preflight",
+      "python3 scripts/heavyweight_environment_contract.py --probe"
     ],
     "success_branch": [
       "test \"$rc\" -eq 0",
@@ -669,6 +676,7 @@
   "refusal_controls": [
     "refuse to start while any tracked file is dirty: the rehearsal tests HEAD as committed",
     "refuse to start when python3 is not Python 3.11 or PYTHONPATH does not contain src; the committed preflight asks the same two facts",
+    "refuse to start when the heavyweight environment probe lacks a declared validation dependency; that is provisioning NO-GO evidence, never a scientific validation failure",
     "refuse to start when the shell flock is already held; never run two narrow probes, rehearsals or validations concurrently",
     "stop on preflight NO-GO; a GO without a baseline is a partial preflight and is not represented as a full-validation baseline",
     "stop on a nonzero narrowed probe; it is a probe, not evidence, and the full rehearsal is not started after it",

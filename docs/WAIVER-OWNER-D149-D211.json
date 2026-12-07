@@ -1,12 +1,12 @@
 {
   "counts": {
-    "full_rehearsals": 18,
+    "full_rehearsals": 19,
     "full_runs_holding_under_d149": 7,
     "full_runs_holding_under_d211": 6,
     "narrowed_probes": 1,
-    "runs_carrying_a_baseline": 7,
+    "runs_carrying_a_baseline": 8,
     "runs_not_decidable_under_d211": 6,
-    "runs_on_file": 19,
+    "runs_on_file": 20,
     "runs_where_the_two_rules_differ": 4,
     "runs_with_a_probe_inferred_baseline": 6
   },
@@ -51,8 +51,13 @@
     },
     {
       "file": "docs/observations/waiver-rehearsal/postdelete-failed-6af3dc85abfb-20261207T023654Z.json",
-      "origin": "byte for byte the uncommitted record after the completed wave-22 post-delete rehearsal retake that did not hold; preserved with its rendered page and detailed validation log so the newest negative evidence cannot vanish or be read as success",
+      "origin": "byte for byte the uncommitted record after the completed wave-22 post-delete rehearsal retake that did not hold; preserved with its rendered page and detailed validation log so the negative evidence cannot vanish or be read as success",
       "sha256": "54c773d3b78ab07c8899e368216ef6d3b6a38ac57e0889675cb49c1ce8c44be9"
+    },
+    {
+      "file": "docs/observations/waiver-rehearsal/postdelete-failed-172c7976e291-20261207T080746Z.json",
+      "origin": "byte for byte the copied record after the completed wave-23 repaired post-delete rehearsal retake that did not hold; preserved with its rendered page and detailed validation log as the newest negative evidence, not success evidence",
+      "sha256": "4778e2b47d4fe234b81eb6753581ed574645306ec2255442a841bbf2226ec5ad"
     },
     {
       "file": "docs/observations/waiver-rehearsal/w12-committed-record-6124d48.json",
@@ -117,6 +122,11 @@
     },
     "the wave-22 completed not-held retake": {
       "file": "docs/observations/waiver-rehearsal/postdelete-failed-6af3dc85abfb-20261207T023654Z.json",
+      "rule_problems_before_the_removal": [],
+      "rule_problems_on_the_tree_the_removal_leaves": []
+    },
+    "the wave-23 completed not-held repaired retake": {
+      "file": "docs/observations/waiver-rehearsal/postdelete-failed-172c7976e291-20261207T080746Z.json",
       "rule_problems_before_the_removal": [],
       "rule_problems_on_the_tree_the_removal_leaves": []
     }
@@ -1041,6 +1051,63 @@
       ],
       "the_two_rules": "agree",
       "what": "the wave-22 post-delete rehearsal retake; it completed and did not hold, with post-delete shape failures before validation as well as validation failures, so its record was not committed and is kept byte for byte here"
+    },
+    {
+      "baseline": {
+        "failed": [],
+        "source": "carried by the run's own baseline step"
+      },
+      "failed_steps": [
+        "make -k validate on the committed tree the removal leaves"
+      ],
+      "failed_steps_before_validate": [],
+      "fourth_failed": "no",
+      "id": "not-held-run-172c797",
+      "narrowed": "no",
+      "not_named_and_failed": [
+        "tests/test_ci_held_owner_packet.py",
+        "tests/test_close_verifier_adversarial_audit.py",
+        "tests/test_heldrun_rehearsal_execution_readiness.py",
+        "tests/test_w20_integration_audit.py"
+      ],
+      "pytest": [
+        "8 failed, 4013 passed, 25 skipped"
+      ],
+      "readings": {
+        "d149-equality": "does not hold",
+        "d211-conditional-baseline": "does not hold"
+      },
+      "rehearsed_commit": "172c7976e291e2c08b2f52165722616441c452ea",
+      "said_then": "does not hold",
+      "source": "docs/observations/waiver-rehearsal/postdelete-failed-172c7976e291-20261207T080746Z.json",
+      "statements": {
+        "d149-equality": {
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes",
+          "test_files_failed_equal_the_named": "no"
+        },
+        "d211-conditional-baseline": {
+          "files_equal_the_three_and_what_failed_before_the_removal": "no",
+          "no_tracked_file_written": "yes",
+          "targets_failed_equal_the_snapshot_gates_and_test": "yes"
+        }
+      },
+      "targets_failed": [
+        "check-hf-publish",
+        "check-release-metadata",
+        "test"
+      ],
+      "test_files_failed": [
+        "tests/test_check_release_metadata.py",
+        "tests/test_ci_held_owner_packet.py",
+        "tests/test_close_verifier_adversarial_audit.py",
+        "tests/test_heldrun_rehearsal_execution_readiness.py",
+        "tests/test_hf_publish.py",
+        "tests/test_snapshot_freshness.py",
+        "tests/test_w20_integration_audit.py"
+      ],
+      "the_two_rules": "agree",
+      "what": "the wave-23 repaired post-delete rehearsal retake; it completed and did not hold, with the repaired pre-validation shape rows holding and validation failures remaining, so its record was not committed and is kept byte for byte here"
     },
     {
       "baseline": {

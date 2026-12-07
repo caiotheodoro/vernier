@@ -59,7 +59,8 @@ W14_PROBE = f"{DIR}/w14-narrowed-probe-25ca148.json"
 W19_FAILED = wrd.W19_NEGATIVE
 W21_FAILED = wrd.W21_NEGATIVE
 W22_FAILED = wrd.W22_NEGATIVE
-EVIDENCE = (LIVE_RECORD, W14_COMMITTED, W14_RUN, W14_PROBE, W19_FAILED, W21_FAILED, W22_FAILED, wera.W12_RECORD, *wera.W13_RUNS, wrd.RECORD_HISTORY, wera.PROBES)
+W23_FAILED = wrd.W23_NEGATIVE
+EVIDENCE = (LIVE_RECORD, W14_COMMITTED, W14_RUN, W14_PROBE, W19_FAILED, W21_FAILED, W22_FAILED, W23_FAILED, wera.W12_RECORD, *wera.W13_RUNS, wrd.RECORD_HISTORY, wera.PROBES)
 
 
 def live_origin(rehearsal: dict[str, Any]) -> str:
@@ -76,7 +77,8 @@ ORIGINS = {
     W14_PROBE: "byte for byte the narrowed probe D211's branch ran on 25ca148: two gates and four files, not a rehearsal",
     W19_FAILED: "byte for byte the wave-19 integrator checkout's uncommitted record after a completed full rehearsal that did not hold; preserved so the negative evidence cannot vanish with the dirty checkout",
     W21_FAILED: "byte for byte the uncommitted record after the completed first wave-21 integration rehearsal that did not hold; preserved beside the live committed record so negative evidence cannot vanish into a pending retake",
-    W22_FAILED: "byte for byte the uncommitted record after the completed wave-22 post-delete rehearsal retake that did not hold; preserved with its rendered page and detailed validation log so the newest negative evidence cannot vanish or be read as success",
+    W22_FAILED: "byte for byte the uncommitted record after the completed wave-22 post-delete rehearsal retake that did not hold; preserved with its rendered page and detailed validation log so the negative evidence cannot vanish or be read as success",
+    W23_FAILED: "byte for byte the copied record after the completed wave-23 repaired post-delete rehearsal retake that did not hold; preserved with its rendered page and detailed validation log as the newest negative evidence, not success evidence",
     wera.W12_RECORD: wera.ORIGINS[wera.W12_RECORD],
     wera.W13_RUNS[0]: wera.ORIGINS[wera.W13_RUNS[0]],
     wera.W13_RUNS[1]: wera.ORIGINS[wera.W13_RUNS[1]],
@@ -184,6 +186,7 @@ def runs(root: Path) -> list[dict[str, Any]]:
         (W19_FAILED, "not-held-run-9ab0a65", "the wave-19 integration's completed full rehearsal; it did not hold, so its record was not committed and is kept byte for byte here"),
         (W21_FAILED, "not-held-run-6469fa7", "the first wave-21 integration's completed full rehearsal; it did not hold, so its record was not committed and is kept byte for byte here"),
         (W22_FAILED, "not-held-run-6af3dc8", "the wave-22 post-delete rehearsal retake; it completed and did not hold, with post-delete shape failures before validation as well as validation failures, so its record was not committed and is kept byte for byte here"),
+        (W23_FAILED, "not-held-run-172c797", "the wave-23 repaired post-delete rehearsal retake; it completed and did not hold, with the repaired pre-validation shape rows holding and validation failures remaining, so its record was not committed and is kept byte for byte here"),
     ):
         parsed = _parse_full_run(_load(root, rel)["removal_rehearsal"])
         out.append({"id": ident, "what": what, "source": rel, "narrowed": False, **parsed})
@@ -266,7 +269,7 @@ def implementation_check(root: Path) -> dict[str, Any]:
     `rule_problems` is what `check` asks before the removal (this checkout); the `removal_made`
     variant is what it asks on the tree the removal leaves (D222)."""
     out: dict[str, Any] = {}
-    for rel, ident in ((LIVE_RECORD, "the committed record"), (W14_RUN, "the fourteenth integration's first run"), (W19_FAILED, "the wave-19 integration's completed not-held run"), (W21_FAILED, "the first wave-21 integration's completed not-held run"), (W22_FAILED, "the wave-22 completed not-held retake"), (wera.W12_RECORD, "the twelfth close's record"), (wera.W13_RUNS[1], "the thirteenth integration's second run")):
+    for rel, ident in ((LIVE_RECORD, "the committed record"), (W14_RUN, "the fourteenth integration's first run"), (W19_FAILED, "the wave-19 integration's completed not-held run"), (W21_FAILED, "the first wave-21 integration's completed not-held run"), (W22_FAILED, "the wave-22 completed not-held retake"), (W23_FAILED, "the wave-23 completed not-held repaired retake"), (wera.W12_RECORD, "the twelfth close's record"), (wera.W13_RUNS[1], "the thirteenth integration's second run")):
         rehearsal = _load(root, rel)["removal_rehearsal"]
         out[ident] = {
             "file": rel,

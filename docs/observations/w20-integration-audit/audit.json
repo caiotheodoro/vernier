@@ -31,7 +31,7 @@
     "what": "Existing-archive correctness is distinct from the wave-20 closure state. Before the wave-20 archive lane, correctness without wave-20 objects corroborated archive debt; after it, correctness with a closed wave-20 record corroborates the repair. Neither is a validation verdict."
   },
   "failure_classification": {
-    "challenge_result": "supported in direction: the pinned wave-20 report was red; in this tree the boundary downstream retake is complete, the negative-evidence composition is repaired, wave-20 red-run carriage is complete, and the pinned pre-removal operational-cascade observation is still open",
+    "challenge_result": "supported in direction: the pinned wave-20 report was red; in this tree boundary downstream debt remains machine-visible, the negative-evidence composition is repaired, wave-20 red-run carriage is complete, and the pinned pre-removal operational-cascade observation is still open",
     "test_files": [
       "test_boundary_adoption_package.py",
       "test_boundary_survivor_prototypes.py",
@@ -96,6 +96,7 @@
     "the originating worker lane made no owner, held-run, waiver, publication, deposit, tag, pull-request or close decision"
   ],
   "open_items": [
+    "B2:registered-boundary-downstream-evidence-stale",
     "B4:red-tail-and-operational-cascade-incomplete"
   ],
   "operational_cascade": {
@@ -184,28 +185,30 @@
       {
         "file": "docs/REGISTERED-BOUNDARY-FUZZ.json",
         "matches_current_gate": true,
-        "pinned_gate_sha256": "89541b1af8ac88c79bec25a67a9288792949f901e1cea50250b0e54d77d6ef4b"
+        "pinned_gate_sha256": "332de56d00dedc3c462585087f8d60bc33310c59e7bfe9b561fd1b7f0bcc016b"
       },
       {
         "file": "docs/boundary/BOUNDARY-ADOPTION-DECISION.json",
-        "matches_current_gate": true,
+        "matches_current_gate": false,
         "pinned_gate_sha256": "89541b1af8ac88c79bec25a67a9288792949f901e1cea50250b0e54d77d6ef4b"
       },
       {
         "file": "docs/boundary/REGISTERED-BOUNDARY-SURVIVORS.json",
         "matches_current_gate": true,
-        "pinned_gate_sha256": "89541b1af8ac88c79bec25a67a9288792949f901e1cea50250b0e54d77d6ef4b"
+        "pinned_gate_sha256": "332de56d00dedc3c462585087f8d60bc33310c59e7bfe9b561fd1b7f0bcc016b"
       }
     ],
-    "artifacts_with_stale_gate_digest": [],
-    "current_gate_sha256": "89541b1af8ac88c79bec25a67a9288792949f901e1cea50250b0e54d77d6ef4b",
+    "artifacts_with_stale_gate_digest": [
+      "docs/boundary/BOUNDARY-ADOPTION-DECISION.json"
+    ],
+    "current_gate_sha256": "332de56d00dedc3c462585087f8d60bc33310c59e7bfe9b561fd1b7f0bcc016b",
     "postdelete_boolean_admission_present_in_gate": true,
     "postdelete_negative_evidence_mutant_rows_in_committed_fuzz_report": 17,
-    "retake_incomplete": false,
+    "retake_incomplete": true,
     "test_sentinel": {
       "digest": "89541b1af8ac88c79bec25a67a9288792949f901e1cea50250b0e54d77d6ef4b",
       "entry": "D283",
-      "matches_current_gate": true
+      "matches_current_gate": false
     },
     "what": "The narrow gate repair can be correct while every downstream artifact that pins its digest is stale. This section checks digests and corpus coverage only; it does not run the fuzz or adoption rehearsals."
   },
