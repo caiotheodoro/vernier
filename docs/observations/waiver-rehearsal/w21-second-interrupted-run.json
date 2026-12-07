@@ -1,0 +1,72 @@
+{
+  "classification": "interrupted_before_completion",
+  "evidence_files": {
+    "preflight_copy": {
+      "bytes": 1979,
+      "origin": "/tmp/w21-preflight3.out",
+      "path": "docs/observations/waiver-rehearsal/w21-second-interrupted-preflight.out",
+      "sha256": "35282c9c81bc1f3fa80f59457442cbb5f048ccc826fcfc269633a02a5993bafe"
+    },
+    "stdout_copy": {
+      "bytes": 0,
+      "origin": "/tmp/w21-followup-rehearsal-second.out",
+      "path": "docs/observations/waiver-rehearsal/w21-second-interrupted-followup-rehearsal.out",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "generated_by": "python3 scripts/waiver_second_interruption_evidence.py --write",
+  "harvest_file": {
+    "bytes": 8680,
+    "origin": "harvested from /tmp/vernier-waiver-removal-n2n17uwb and the three /tmp/w21-* files before any retake in this lane",
+    "path": "docs/observations/waiver-rehearsal/w21-second-interrupted-harvest.json",
+    "sha256": "4b7cf1fb5dd771ada086f94a4f363c4dbce0d8e363328bd110982dfcfbdc08ab"
+  },
+  "harvested_at_utc": "2026-12-07T00:56:34Z",
+  "parse": {
+    "condition_count": 15,
+    "conditions": {
+      "followup_record_json_was_not_rewritten": true,
+      "followup_record_md_was_not_rewritten": true,
+      "harvest_schema_is_exact": true,
+      "harvested_by_declared_generator": true,
+      "integration_tree_was_the_final_head": true,
+      "keep_log_was_absent": true,
+      "no_matching_live_process_at_harvest": true,
+      "post_removal_parent_is_the_final_integration_head": true,
+      "preflight_copy_is_byte_exact": true,
+      "reported_pids_were_absent": true,
+      "scratch_head_is_the_post_removal_commit": true,
+      "scratch_was_present": true,
+      "scratch_worktree_was_clean_at_harvest": true,
+      "stdout_copy_is_byte_exact": true,
+      "stdout_is_empty": true
+    },
+    "final_integration_head": "57f460fb3a802855eb807810be62fdbbe6125ee1",
+    "keep_log_path": "/tmp/w21-waiver-preflight3.log",
+    "post_removal_commit": "5c663d2d892dadb09c98e167d2f66e6454dbb8de",
+    "scratch_path": "/tmp/vernier-waiver-removal-n2n17uwb"
+  },
+  "preservation_rule": "Keep the harvest, empty stdout copy and preflight copy as interruption evidence; never count this attempt as a completed DOES-NOT-HOLD run, a passed rehearsal, or a rehearsal outcome under either owner rule",
+  "reading": {
+    "completed_record_written": false,
+    "count_as_a_run_under_d149_or_d211": false,
+    "evidence_kind": "interruption",
+    "negative_completion": false,
+    "positive_completion": false
+  },
+  "retake_consequence": "A future full post-delete rehearsal remains required in close order at the then-current content head; this interruption neither excuses nor negatively completes that retake",
+  "schema": "vernier.waiver_second_interrupted_rehearsal_evidence/1",
+  "what_the_evidence_does_not_show": [
+    "a finished positive post-delete rehearsal",
+    "a finished negative post-delete rehearsal",
+    "the complete validation output, which the interrupted parent process never wrote to the keep-log",
+    "whether the rehearsal would have held or not held had it completed"
+  ],
+  "what_the_evidence_shows": [
+    "the second wave-21 rehearsal stdout copy is byte-exact and empty",
+    "the keep-log path printed by the preflight did not exist at harvest time",
+    "no live process working inside the scratch tree or exact rehearsal command existed at harvest time, and the two report-named PIDs were absent",
+    "the abandoned scratch work tree was at the post-removal commit whose parent is the final wave-21 integration head",
+    "the integration tree's two followup-record files still byte-matched HEAD at harvest time, so no completed record had been rewritten there"
+  ]
+}

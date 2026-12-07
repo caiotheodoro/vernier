@@ -1385,8 +1385,8 @@
   }
  },
  "repo": {
-  "n_decisions": 291,
-  "n_tests": 2893
+  "n_decisions": 292,
+  "n_tests": 2897
  },
  "rows_api": {
   "config": "default",
