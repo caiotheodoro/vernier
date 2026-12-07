@@ -47,8 +47,11 @@ the artifact reads. The verdicts:
     retake-due   the artifact is stale and at least one input moved in a named later commit;
                  the exact commits are printed per input
     work-tree    the staleness is an uncommitted edit; no commit moved anything
-    defect       the artifact is stale and no commit since its own touched any input: it was
-                 not what its commit's evidence gave, and a retake would hide that
+    upstream-stale the artifact is stale, no direct input moved, no work-tree edit explains it,
+                 and an artifact it depends on is already stale; repair upstream first
+    defect       the artifact is stale and neither a later input commit, a work-tree edit nor a
+                 stale upstream artifact explains it: it was not what its commit's evidence gave,
+                 and a retake would hide that
     unknown      the checkout cannot answer (no git history, or the artifact was never committed)
 
 Exit codes mirror `scripts/snapshot_rootcause.py`: 0 when every artifact is current, 1 when
@@ -75,6 +78,7 @@ import dinov2_owner_decision as dod  # noqa: E402
 import hf_plan_continuity as hpc  # noqa: E402
 import owner_decision_dossier as odd  # noqa: E402
 import postdelete_execution_readiness as per  # noqa: E402
+import postdelete_readiness_inputs as readiness_inputs  # noqa: E402
 import postdelete_negative_evidence as pne  # noqa: E402
 import waiver_owner_decision_package as wop  # noqa: E402
 
@@ -250,15 +254,48 @@ def _check_one(root: Path, key: str) -> list[str]:
     raise KeyError(f"no check implementation for cascade artifact `{key}`")  # pragma: no cover
 
 
-def _order_problems() -> list[str]:
+def _input_covers_output(input_rel: str, output_rel: str) -> bool:
+    """Whether one declared input names an upstream output exactly or as a directory."""
+    return input_rel == output_rel or output_rel.startswith(input_rel.rstrip("/") + "/")
+
+
+def _generated_input_dependencies(artifact: CascadeArtifact, artifacts: tuple[CascadeArtifact, ...]) -> set[str]:
+    """Upstream rows whose output files are named, directly or through a directory, as inputs."""
+    needed: set[str] = set()
+    for upstream in artifacts:
+        if upstream.key == artifact.key:
+            continue
+        if any(_input_covers_output(input_rel, output) for input_rel in artifact.direct_inputs for output in upstream.files):
+            needed.add(upstream.key)
+    return needed
+
+
+def _order_problems(artifacts: tuple[CascadeArtifact, ...] = ARTIFACTS) -> list[str]:
+    """Structural problems in the dependency-aware table itself.
+
+    Order is not merely topological prose: if a row reads another row's generated file, the edge
+    must be explicit; and an explicit edge must be justified by at least one generated input. The
+    second direction prevents dependency arrows that are true of the close order socially but false
+    of this artifact's bytes.
+    """
     seen: set[str] = set()
+    keys = {artifact.key for artifact in artifacts}
     problems = []
-    for artifact in ARTIFACTS:
+    for artifact in artifacts:
         for dependency in artifact.depends_on:
-            if dependency not in seen:
+            if dependency not in keys:
+                problems.append(f"{artifact.key} depends on {dependency}, which is not a cascade artifact")
+            elif dependency not in seen:
                 problems.append(f"{artifact.key} depends on {dependency}, which does not precede it in ARTIFACTS")
         if artifact.key not in _WRITERS:
             problems.append(f"{artifact.key} has no retake implementation")
+        required = _generated_input_dependencies(artifact, artifacts)
+        missing = sorted(required - set(artifact.depends_on))
+        unjustified = sorted(set(artifact.depends_on) - required)
+        if missing:
+            problems.append(f"{artifact.key} reads generated input(s) without dependency edge(s): {', '.join(missing)}")
+        if unjustified:
+            problems.append(f"{artifact.key} has dependency edge(s) justified by no generated input: {', '.join(unjustified)}")
         seen.add(artifact.key)
     return problems
 
@@ -378,13 +415,46 @@ def _dirty_tracked(root: Path) -> list[str]:
     return [line[3:] for line in out.splitlines() if line]
 
 
-def rootcause_one(root: Path, artifact: CascadeArtifact, dirty: list[str]) -> dict[str, Any]:
-    problems = _check_one(root, artifact.key)
+def attribution_inputs(root: Path, artifact: CascadeArtifact) -> tuple[str, ...]:
+    """The input surface rootcause attributes commits against.
+
+    The plan's `direct_inputs` are the headline contract a reader needs. Rootcause must be wider
+    where the artifact's own generator pins a wider exact surface: the readiness package pins its
+    whole transitive script closure, including the non-imported operator entry point. Treating only
+    the headline rows as inputs misclassifies a legitimate closure edit as a defect.
+    """
+    inputs = list(artifact.direct_inputs)
+    if artifact.key == POSTDELETE_EXECUTION_READINESS.key:
+        inputs.extend(str(path) for path in readiness_inputs.authority_input_paths(root))
+    return tuple(dict.fromkeys(inputs))
+
+
+def _dirty_input_edits(root: Path, artifact: CascadeArtifact, dirty: list[str], inputs: tuple[str, ...]) -> list[str]:
+    """Uncommitted edits to artifact files or inputs, with directory inputs understood as directories."""
+    covered: set[str] = set()
+    directories = {rel for rel in inputs if (root / rel).is_dir()}
+    for path in dirty:
+        if path in artifact.files or path in inputs or any(path.startswith(rel.rstrip("/") + "/") for rel in directories):
+            covered.add(path)
+    return sorted(covered)
+
+
+def rootcause_one(
+    root: Path,
+    artifact: CascadeArtifact,
+    dirty: list[str],
+    problems_by_key: dict[str, list[str]] | None = None,
+) -> dict[str, Any]:
+    if problems_by_key is not None:
+        problems = problems_by_key.get(artifact.key, [])
+    else:
+        problems = _check_one(root, artifact.key)
     row: dict[str, Any] = {"key": artifact.key, "problems": problems}
     if not problems:
         row["verdict"] = "current"
         return row
-    own_dirty = sorted(path for path in dirty if path in artifact.files or path in artifact.direct_inputs)
+    inputs = attribution_inputs(root, artifact)
+    own_dirty = _dirty_input_edits(root, artifact, dirty, inputs)
     commit = _last_commit_touching(root, artifact.files)
     if commit is None:
         row["verdict"] = "unknown"
@@ -392,23 +462,40 @@ def rootcause_one(root: Path, artifact: CascadeArtifact, dirty: list[str]) -> di
         return row
     row["artifact_commit"] = commit
     moved: dict[str, list[str]] = {}
-    for rel in artifact.direct_inputs:
+    for rel in inputs:
         commits = _commits_touching_since(root, commit, rel)
         if commits:
             moved[rel] = commits
     row["inputs_moved_since"] = {rel: commits for rel, commits in sorted(moved.items())}
     row["uncommitted_edits"] = own_dirty
+    upstream: dict[str, dict[str, Any]] = {}
+    if problems_by_key is not None:
+        for dependency in artifact.depends_on:
+            dependency_problems = problems_by_key.get(dependency, [])
+            upstream[dependency] = {
+                "verdict": "current" if not dependency_problems else "stale",
+                "problem_count": len(dependency_problems),
+            }
+    row["upstream"] = upstream
+    stale_upstream = sorted(key for key, state in upstream.items() if state["verdict"] == "stale")
     if moved:
         row["verdict"] = "retake-due"
         row["reason"] = "inputs moved in the named commits after the artifact was written; regenerating restates it from current evidence"
     elif own_dirty:
         row["verdict"] = "work-tree"
         row["reason"] = "no commit moved an input; the difference is an uncommitted edit"
+    elif stale_upstream:
+        row["verdict"] = "upstream-stale"
+        row["reason"] = (
+            "no direct input commit or work-tree edit explains this row, but upstream artifact(s) "
+            + ", ".join(stale_upstream)
+            + " are stale; repair in dependency order before treating this row as a defect"
+        )
     else:
         row["verdict"] = "defect"
         row["reason"] = (
-            "no commit since the artifact's own touched any input it reads, yet it is not what the evidence gives: "
-            "it was not current at its commit, and retaking it would hide that"
+            "no commit since the artifact's own touched any input it reads, no work-tree edit explains it, "
+            "and every artifact it depends on is current: it was not current at its commit, and retaking it would hide that"
         )
     return row
 
@@ -417,10 +504,11 @@ def rootcause(root: Path) -> dict[str, Any]:
     if not _is_checkout(root):
         return {"ok": False, "error": "not a git checkout: the commit-scoped questions cannot be asked", "artifacts": []}
     dirty = _dirty_tracked(root)
-    rows = [rootcause_one(root, artifact, dirty) for artifact in ARTIFACTS]
+    problems_by_key = {artifact.key: _check_one(root, artifact.key) for artifact in ARTIFACTS}
+    rows = [rootcause_one(root, artifact, dirty, problems_by_key) for artifact in ARTIFACTS]
     verdicts = [row["verdict"] for row in rows]
     defects = [row["key"] for row in rows if row["verdict"] in ("defect", "unknown")]
-    retakes = [row["key"] for row in rows if row["verdict"] in ("retake-due", "work-tree")]
+    retakes = [row["key"] for row in rows if row["verdict"] in ("retake-due", "work-tree", "upstream-stale")]
     return {
         "ok": not defects and not retakes,
         "artifacts": rows,

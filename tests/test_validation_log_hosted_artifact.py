@@ -196,7 +196,7 @@ def test_this_repository_holds_the_real_hosted_validation_log_artifacts_red_not_
     entries = [e for e in manifest["objects"] if e.get("kind") == ea.HOSTED_VALIDATION_LOG]
     by_run = {str((e.get("run") or {}).get("id")): e for e in entries}
     # The three wave-sixteen artifacts the test was written against, plus later red-run
-    # artifacts accreted under D265/D267, D284 and D292: the archive grows by accretion and
+    # artifacts accreted under D265/D267, D284 and D294: the archive grows by accretion and
     # no entry is rewritten. The wave-twenty-one artifacts remain red evidence, not validation.
     assert sorted(by_run) == [
         "47569991540",

@@ -98,6 +98,28 @@ def copy_scripts(root: Path, *names: str) -> None:
         if not destination.exists():
             shutil.copy(source, destination)
         queue.extend(sibling for sibling in _sibling_imports(source) if sibling not in seen)
+        if name == readiness_inputs.SCRIPT_ENTRYPOINTS[0].name:
+            # The readiness input contract has operator entry points that static imports do not
+            # reach (`waiver_rule_decision.py` above all). A scratch repository that can run the
+            # readiness generator must receive that whole entry-point contract, not merely the
+            # modules Python imports; otherwise the dependency closure correctly refuses the
+            # incomplete fixture as a missing input.
+            queue.extend(entry.name for entry in readiness_inputs.SCRIPT_ENTRYPOINTS if entry.name not in seen)
+
+
+def test_copy_scripts_closes_the_readiness_contracts_non_imported_entrypoint(tmp_path: Path) -> None:
+    """Regression for the wave-21 fixture defect: the readiness dependency contract is wider
+    than Python's import graph because one operator entry point is invoked without being imported."""
+    copy_scripts(tmp_path, "post_delete_cascade.py")
+    assert (tmp_path / "scripts" / "postdelete_execution_readiness.py").is_file()
+    assert (tmp_path / "scripts" / "waiver_rule_decision.py").is_file()
+
+
+def test_with_docs_copies_the_readiness_contracts_non_script_evidence(repo: Path) -> None:
+    _with_docs(repo)
+    for rel in readiness_inputs.NON_SCRIPT_INPUTS:
+        if rel != readiness_inputs.MAKEFILE:
+            assert (repo / rel).is_file(), rel
 
 
 def copy_readiness_authority_inputs(root: Path) -> None:
@@ -231,6 +253,20 @@ def test_a_second_finding_only_the_branch_reaches_is_counted(repo: Path) -> None
     evidence = hwc.clone_evidence(repo, {_blob_id(repo): _waiver()}, with_rehearsal=False)
     assert evidence["waivers"][0]["reachability"]["findings_among_only_reached_blobs"] == 2
     assert evidence["verdict"]["waived_finding_is_the_only_finding_deletion_removes"] is False
+
+
+def _copy_readiness_evidence(root: Path) -> None:
+    """Copy the non-script evidence the readiness dependency contract pins.
+
+    The contract is deliberately wider than imports: it byte-pins the rehearsal evidence the
+    readiness package reads as well as its script closure. Scratch repositories that omit those
+    files are incomplete fixtures, and the generator correctly refuses them.
+    """
+    for rel in readiness_inputs.NON_SCRIPT_INPUTS:
+        source = _REPO / rel
+        if source.is_file() and rel != readiness_inputs.MAKEFILE:
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(source, root / rel)
 
 
 def _with_docs(repo: Path) -> None:
