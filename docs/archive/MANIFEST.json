@@ -1248,6 +1248,36 @@
       "title": "run 47685294283"
     },
     {
+      "backs": [
+        "docs/archive/objects/0dcd6c50b487d2ca52f7460af1dee370f2947f8486cee3dad8896ed491ad3e8f.md",
+        "docs/archive/objects/59f8ab186397c933d0eede026c245a63244788ec3722969b9eb839d83bb50df2.md"
+      ],
+      "bytes": 7372,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/066d2ea0d805c53e6e3cc33ebbcf27c056c53b6440298936d2aa8ca0766b33f1.json",
+      "sha256": "066d2ea0d805c53e6e3cc33ebbcf27c056c53b6440298936d2aa8ca0766b33f1",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/47710021766",
+        "retrieved_utc": "2026-12-07T01:16:36Z"
+      },
+      "title": "run 47710021766"
+    },
+    {
+      "backs": [
+        "docs/archive/objects/0dcd6c50b487d2ca52f7460af1dee370f2947f8486cee3dad8896ed491ad3e8f.md",
+        "docs/archive/objects/59f8ab186397c933d0eede026c245a63244788ec3722969b9eb839d83bb50df2.md"
+      ],
+      "bytes": 7373,
+      "kind": "ci-run-observation",
+      "object": "docs/archive/objects/c0ae0778a1b79d1638a4c125015f04090cc0f5da466d3e37de33ce790a96da31.json",
+      "sha256": "c0ae0778a1b79d1638a4c125015f04090cc0f5da466d3e37de33ce790a96da31",
+      "source": {
+        "api": "https://api.github.com/repos/caiotheodoro/vernier/actions/runs/47716097675",
+        "retrieved_utc": "2026-12-07T01:16:37Z"
+      },
+      "title": "run 47716097675"
+    },
+    {
       "archived": {
         "at_commit": "9e6a9d996a846c39012c9dc96f26b4d8a9b82a5e",
         "utc": "2026-12-04T02:00:55Z"
@@ -3401,6 +3431,48 @@
       },
       "title": "wave 20 integration report",
       "wave": 20
+    },
+    {
+      "archived": {
+        "at_commit": "5978bfc84be070264c952274f0e09480d2f974d6",
+        "utc": "2026-12-07T01:16:34Z"
+      },
+      "bytes": 29299,
+      "describes": {
+        "branch": "hillclimb/w21-integrated-vernier",
+        "commit": "57f460fb3a802855eb807810be62fdbbe6125ee1"
+      },
+      "kind": "report",
+      "object": "docs/archive/objects/0dcd6c50b487d2ca52f7460af1dee370f2947f8486cee3dad8896ed491ad3e8f.md",
+      "role": "independent-verifier-report",
+      "sha256": "0dcd6c50b487d2ca52f7460af1dee370f2947f8486cee3dad8896ed491ad3e8f",
+      "source": {
+        "file_name": "vernier-verifier.md",
+        "written": "outside the repository, about the commit named; not generated from the tree and held to nothing in it"
+      },
+      "title": "wave 21 independent verifier report",
+      "wave": 21
+    },
+    {
+      "archived": {
+        "at_commit": "5978bfc84be070264c952274f0e09480d2f974d6",
+        "utc": "2026-12-07T01:16:34Z"
+      },
+      "bytes": 11612,
+      "describes": {
+        "branch": "hillclimb/w21-integrated-vernier",
+        "commit": "57f460fb3a802855eb807810be62fdbbe6125ee1"
+      },
+      "kind": "report",
+      "object": "docs/archive/objects/59f8ab186397c933d0eede026c245a63244788ec3722969b9eb839d83bb50df2.md",
+      "role": "integration-report",
+      "sha256": "59f8ab186397c933d0eede026c245a63244788ec3722969b9eb839d83bb50df2",
+      "source": {
+        "file_name": "vernier-integration.md",
+        "written": "outside the repository, about the commit named; not generated from the tree and held to nothing in it"
+      },
+      "title": "wave 21 integration report",
+      "wave": 21
     },
     {
       "archived": {
