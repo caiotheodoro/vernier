@@ -1,0 +1,38 @@
+{
+  "commit_count": 21,
+  "commits_after_horizon": [
+    "8e35577d18e8f330dc55d5c54c0f084a65872778",
+    "70590a16c7c4fe7b5945f7bb449aa8e1300026f2",
+    "6af3dc85abfbafb5399564a43f117cf9eebb8489",
+    "017241a681e1b72c63170f231b066b582c351af8",
+    "6761e2f2b70dc63bc9a7bf7b38bbdaacaa268bf1",
+    "481fe6d23be0f740ebafc17f9c48003fae5c42c2",
+    "5978bfc84be070264c952274f0e09480d2f974d6",
+    "93269ef0ff9eb66f3e113dc36a9395cc90d87767",
+    "7f81d346dd825ad5483f311856a7c6ba9510548c",
+    "ac486b5e358eb8b0bb654075339f803091224d3c",
+    "54d7b06b7cb6dc66aac2a18148af0da518ed2bbf",
+    "a539e7ed4f0d74e2e3065385ae1dc79e6fc2f8ed",
+    "f60e7e96e4fe7052e79a12f27a2c8e20dfc59eff",
+    "e63cb616144618f6c47baf105d42e446c5b1ec93",
+    "4eff7c76faea9711efeb3d91713c75fea16c79e9",
+    "4acbdfdba802085acefb0a58173b95d89140488b",
+    "80e78bb76c62fd071c45d3ebcb61e330c003b88f",
+    "3a356e191cdcbe68b26c731e73f29d27f24edb0f",
+    "bfd8cfc354050d808be1a44315f8eacbb4fd7aab",
+    "2498d9168fbeb6f62b19c9a062ada78e884168fa",
+    "186e405d145f3f3b142ad2335094414f607b0d23"
+  ],
+  "count_method": "len(commits_after_horizon), where commits_after_horizon is git rev-list --reverse 451b270679a963d6c0100c4b0c9f553d322c51a0..186e405d145f3f3b142ad2335094414f607b0d23; merge count uses --merges on the same range",
+  "meaning": "procedural strict-red recount at the pinned wave-22 final evidence head; not validation green, ledger completion, or a close claim",
+  "merge_commit_count": 7,
+  "revision_range": "451b270679a963d6c0100c4b0c9f553d322c51a0..186e405d145f3f3b142ad2335094414f607b0d23",
+  "schema": "vernier.w22_strict_red_count.v1",
+  "strict_ledger_horizon_commit": "451b270679a963d6c0100c4b0c9f553d322c51a0",
+  "strict_ledger_horizon_evidence": {
+    "observation_sha256": "aa046100102270f85092c124840afa775ecaca9fbbba3f8220e915e55766db1e",
+    "observed_at": "2026-12-07T01:04:11Z",
+    "taken_at_commit": "451b270679a963d6c0100c4b0c9f553d322c51a0"
+  },
+  "wave22_final_head": "186e405d145f3f3b142ad2335094414f607b0d23"
+}

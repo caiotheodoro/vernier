@@ -1,0 +1,15 @@
+{
+  "attempt": 1,
+  "branch": "hillclimb/w22-integrated-vernier",
+  "conclusion": "failure",
+  "created_at": "2026-12-07T03:27:23Z",
+  "event": "push",
+  "head_sha": "186e405d145f3f3b142ad2335094414f607b0d23",
+  "observed_at": "2026-12-07T06:09:14Z",
+  "run_id": 47742503708,
+  "schema": "vernier.hosted_run_observation.v1",
+  "source": "read-only GitHub Actions run API GET",
+  "status": "completed",
+  "updated_at": "2026-12-07T03:30:42Z",
+  "url": "https://github.com/caiotheodoro/vernier/actions/runs/47742503708"
+}
