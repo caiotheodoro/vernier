@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 import sys
+from dataclasses import replace
 from pathlib import Path
+
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
@@ -68,6 +71,53 @@ def test_the_scratch_removal_cascade_is_the_explicit_postdelete_subset() -> None
     assert "post_delete_cascade.py" in opc.plan()["scope"]
 
 
+def test_generated_inputs_require_dependency_edges_and_edges_require_generated_inputs() -> None:
+    broken = tuple(
+        replace(artifact, depends_on=()) if artifact.key == opc.OWNER_DECISION_DOSSIER.key else artifact for artifact in opc.ARTIFACTS
+    )
+    problems = opc._order_problems(broken)
+    assert any("owner-decision-dossier reads generated input(s)" in problem for problem in problems)
+    assert any("hf-plan-continuity" in problem for problem in problems)
+    extra = tuple(
+        replace(artifact, depends_on=(opc.DINOV2_OWNER_DECISION.key,))
+        if artifact.key == opc.OWNER_DECISION_DOSSIER.key
+        else artifact
+        for artifact in opc.ARTIFACTS
+    )
+    problems = opc._order_problems(extra)
+    assert any("justified by no generated input" in problem and "dinov2-owner-decision" in problem for problem in problems)
+
+
+def test_readiness_rootcause_attribution_uses_the_whole_pinned_dependency_closure() -> None:
+    import postdelete_readiness_inputs as readiness_inputs
+
+    readiness = next(artifact for artifact in opc.ARTIFACTS if artifact.key == "postdelete-execution-readiness")
+    attributed = set(opc.attribution_inputs(_REPO, readiness))
+    assert {str(path) for path in readiness_inputs.authority_input_paths(_REPO)} <= attributed
+    assert "scripts/waiver_rule_decision.py" in attributed
+    assert "scripts/history_waiver_cleanup.py" in attributed
+
+
+def test_a_stale_upstream_is_not_misdiagnosed_as_a_downstream_defect(monkeypatch: pytest.MonkeyPatch) -> None:
+    def fake_check(root: Path, key: str) -> list[str]:
+        if key == opc.WAIVER_OWNER_PACKAGE.key:
+            return ["upstream is stale"]
+        if key == opc.POSTDELETE_EXECUTION_READINESS.key:
+            return ["downstream is stale"]
+        return []
+
+    monkeypatch.setattr(opc, "_check_one", fake_check)
+    monkeypatch.setattr(opc, "_last_commit_touching", lambda root, paths: "0" * 40)
+    monkeypatch.setattr(opc, "_commits_touching_since", lambda root, commit, path: [])
+    monkeypatch.setattr(opc, "_dirty_tracked", lambda root: [])
+    account = opc.rootcause(_REPO)
+    row = next(row for row in account["artifacts"] if row["key"] == opc.POSTDELETE_EXECUTION_READINESS.key)
+    assert row["verdict"] == "upstream-stale"
+    assert row["upstream"][opc.WAIVER_OWNER_PACKAGE.key]["verdict"] == "stale"
+    assert account["verdicts"][opc.WAIVER_OWNER_PACKAGE.key] == "defect"
+    assert account["exit"] == 2  # the upstream defect still controls the exit; the downstream row is not mislabeled as it
+
+
 def test_every_artifact_is_current_here() -> None:
     assert opc.check(_REPO) == []
 
@@ -83,7 +133,7 @@ def test_the_rootcause_verdicts_are_the_documented_set() -> None:
     # The verdict vocabulary is the contract the close order reads: a retake that is due is
     # not a defect, and a defect is never silently retaken.
     for row in opc.rootcause(_REPO)["artifacts"]:
-        assert row["verdict"] in ("current", "retake-due", "work-tree", "defect", "unknown")
+        assert row["verdict"] in ("current", "retake-due", "work-tree", "upstream-stale", "defect", "unknown")
         if row["verdict"] == "current":
             assert row["problems"] == []
         else:
