@@ -10,6 +10,7 @@ repository.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import shutil
 import sys
@@ -250,6 +251,34 @@ def test_a_removal_that_leaves_the_tree_wrong_is_reported_not_passed(repo: Path,
 
 
 # --- the committed record ---------------------------------------------------------------------------
+
+
+def test_the_second_wave21_interrupted_attempt_is_preserved_without_a_completion_reading() -> None:
+    evidence = json.loads((_REPO / "docs/observations/waiver-rehearsal/w21-second-interrupted-run.json").read_text())
+    preserved = _REPO / evidence["preserved_stdout"]["path"]
+    assert evidence["classification"] == "interrupted_before_completion"
+    assert preserved.read_bytes() == b""
+    assert evidence["preserved_stdout"]["bytes"] == 0
+    assert evidence["harvest_observations"]["keep_log"]["exists_at_harvest"] is False
+    assert evidence["harvest_observations"]["process_table"]["live_rehearsal_process_matches_at_harvest"] == 0
+    for key in ("positive_completion", "negative_completion", "completed_record_written", "count_as_a_run_under_d149_or_d211"):
+        assert evidence["reading"][key] is False
+    assert evidence["reading"]["evidence_kind"] == "interruption"
+
+
+def test_the_completed_retake_negative_record_and_validation_log_are_preserved_together() -> None:
+    base = _REPO / "docs/observations/waiver-rehearsal/postdelete-failed-6af3dc85abfb-20261207T023654Z"
+    evidence = json.loads(base.with_suffix(".json").read_text())
+    rehearsal = evidence["removal_rehearsal"]
+    assert rehearsal["head_commit"].startswith("6af3dc85abfb")
+    assert rehearsal["validate_ran"] is True
+    assert rehearsal["all_ok"] is False
+    assert any(not step["ok"] for step in rehearsal["steps"])
+    validate_step = next(step for step in rehearsal["steps"] if step["step"].startswith("make -k validate"))
+    preserved_log = base.with_suffix(".validate.log")
+    assert hashlib.sha256(preserved_log.read_bytes()).hexdigest() == validate_step["observed"]["log_sha256"]
+    assert "validation-log-v2 rc=2 " in preserved_log.read_text()
+    assert "Every step as expected: **no**." in base.with_suffix(".md").read_text()
 
 
 def _record() -> dict[str, Any]:
