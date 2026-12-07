@@ -1,0 +1,250 @@
+{
+  "schema": "vernier.heavyweight-environment-contract/1",
+  "generated_by": "python3 scripts/heavyweight_environment_contract.py --write",
+  "decides": "nothing. This artifact classifies provisioning and content/procedural failure rows in preserved negative evidence; it does not retake validation, excuse the rehearsal, repair the environment, or claim a scientific result",
+  "dependency_contract": {
+    "install_command": "pip install -e \".[dev,data,stats,probes,judges,cloud]\" -c constraints.txt",
+    "ci_workflow_carries_install_command": true,
+    "modules": [
+      {
+        "name": "numpy",
+        "import_name": "numpy",
+        "distribution": "numpy",
+        "heavyweight": false,
+        "required_for": [
+          "the DINOv2 replay/re-extraction environment report",
+          "the probe replay arithmetic"
+        ],
+        "declared_in_probes_extra": true,
+        "constraint_pin": "2.4.3"
+      },
+      {
+        "name": "pillow",
+        "import_name": "PIL",
+        "distribution": "pillow",
+        "heavyweight": false,
+        "required_for": [
+          "frame decoding and preprocessing behind DINOv2 feature extraction"
+        ],
+        "declared_in_probes_extra": true,
+        "constraint_pin": "12.3.0"
+      },
+      {
+        "name": "scikit-learn",
+        "import_name": "sklearn",
+        "distribution": "scikit-learn",
+        "heavyweight": false,
+        "required_for": [
+          "the committed linear probe behind the DINOv2 prediction replay"
+        ],
+        "declared_in_probes_extra": true,
+        "constraint_pin": "1.8.0"
+      },
+      {
+        "name": "torch",
+        "import_name": "torch",
+        "distribution": "torch",
+        "heavyweight": true,
+        "required_for": [
+          "DINOv2 feature extraction",
+          "the DINOv2 prediction replay's environment report",
+          "strict typechecking of scripts that import torch"
+        ],
+        "declared_in_probes_extra": true,
+        "constraint_pin": "2.14.0"
+      },
+      {
+        "name": "transformers",
+        "import_name": "transformers",
+        "distribution": "transformers",
+        "heavyweight": true,
+        "required_for": [
+          "loading the DINOv2 backbone",
+          "the DINOv2 prediction replay's environment report",
+          "strict typechecking of scripts that import transformers"
+        ],
+        "declared_in_probes_extra": true,
+        "constraint_pin": "5.16.1"
+      }
+    ],
+    "reading": "Full validation requires the project environment CI installs, including the probes extra; a missing declared module is an environment-provisioning defect before it is any scientific or content result"
+  },
+  "wave22_negative_rehearsal": {
+    "evidence_files": [
+      {
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-6af3dc85abfb-20261207T023654Z.json",
+        "sha256": "54c773d3b78ab07c8899e368216ef6d3b6a38ac57e0889675cb49c1ce8c44be9",
+        "bytes": 10033,
+        "origin": "the exact completed wave-22 post-delete rehearsal record that did not hold"
+      },
+      {
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-6af3dc85abfb-20261207T023654Z.md",
+        "sha256": "4bbb8d58564ef47be73a308e550acf14a0ed25b9dbf5c04f614a052c789ebc4b",
+        "bytes": 11361,
+        "origin": "the exact rendered companion of that negative rehearsal record"
+      },
+      {
+        "path": "docs/observations/waiver-rehearsal/postdelete-failed-6af3dc85abfb-20261207T023654Z.validate.log",
+        "sha256": "177664aeb79be62796b3ae10751a567fddd87065bae43d76615313cc9657f13a",
+        "bytes": 45602,
+        "origin": "the exact detailed validation log preserved with that negative rehearsal"
+      }
+    ],
+    "head_commit": "6af3dc85abfbafb5399564a43f117cf9eebb8489",
+    "observed_at": "2026-12-07T01:15:35Z",
+    "python": "3.11.18",
+    "validate_ran": true,
+    "all_ok": false,
+    "completion": "completed negative rehearsal",
+    "validate_log_sha256_in_record": "177664aeb79be62796b3ae10751a567fddd87065bae43d76615313cc9657f13a",
+    "validate_log_sha256_of_preserved_bytes": "177664aeb79be62796b3ae10751a567fddd87065bae43d76615313cc9657f13a",
+    "prevalidation_failures": [
+      {
+        "step": "apply-removal after the deletion",
+        "kind": "content/procedural defect independent of the Python environment",
+        "basis": "the step compares the removal's file shape or cascade shape before validation and does not import the heavyweight stack"
+      },
+      {
+        "step": "post-delete cascade",
+        "kind": "content/procedural defect independent of the Python environment",
+        "basis": "the step compares the removal's file shape or cascade shape before validation and does not import the heavyweight stack"
+      }
+    ],
+    "target_rows": [
+      {
+        "item": "check-hf-publish",
+        "kind": "expected post-delete snapshot casualty",
+        "basis": "D211 expects the snapshot-bearing gates to fail after the removal appends a decision entry"
+      },
+      {
+        "item": "check-release-metadata",
+        "kind": "expected post-delete snapshot casualty",
+        "basis": "D211 expects the snapshot-bearing gates to fail after the removal appends a decision entry"
+      },
+      {
+        "item": "test",
+        "kind": "aggregate target; read its file rows",
+        "basis": "the target mixes expected snapshot casualties with file rows classified separately below"
+      },
+      {
+        "item": "typecheck",
+        "kind": "environment provisioning defect",
+        "basis": "every observed mypy error is a missing declared torch/transformers import or its source-line cascade"
+      }
+    ],
+    "test_file_rows": [
+      {
+        "item": "tests/test_check_release_metadata.py",
+        "kind": "expected post-delete snapshot casualty",
+        "basis": "the rehearsal record expected this snapshot test file under D211"
+      },
+      {
+        "item": "tests/test_dinov2_reextraction.py",
+        "kind": "environment provisioning defect",
+        "basis": "the test failed while importing a declared DINOv2 dependency, before any feature, prediction or tolerance comparison ran"
+      },
+      {
+        "item": "tests/test_hf_publish.py",
+        "kind": "expected post-delete snapshot casualty",
+        "basis": "the rehearsal record expected this snapshot test file under D211"
+      },
+      {
+        "item": "tests/test_snapshot_freshness.py",
+        "kind": "expected post-delete snapshot casualty",
+        "basis": "the rehearsal record expected this snapshot test file under D211"
+      },
+      {
+        "item": "tests/test_w20_integration_audit.py",
+        "kind": "content/procedural defect independent of the Python environment",
+        "basis": "the failure is a generated wave-20 audit byte-currentness mismatch inside the post-removal tree, not a missing dependency"
+      }
+    ],
+    "typecheck_analysis": {
+      "mypy_output_present": true,
+      "source_revision": "6af3dc85abfbafb5399564a43f117cf9eebb8489",
+      "errors": [
+        {
+          "path": "scripts/distill_rung1.py",
+          "line": 176,
+          "code": "import-not-found",
+          "message": "Cannot find implementation or library stub for module named \"torch\"",
+          "module_named": "torch",
+          "source_line": "import torch",
+          "classification": "missing declared heavyweight module"
+        },
+        {
+          "path": "scripts/distill_rung1.py",
+          "line": 178,
+          "code": "import-not-found",
+          "message": "Cannot find implementation or library stub for module named \"transformers\"",
+          "module_named": "transformers",
+          "source_line": "from transformers import AutoModel",
+          "classification": "missing declared heavyweight module"
+        },
+        {
+          "path": "scripts/check_dinov2_reextraction.py",
+          "line": 244,
+          "code": "import-not-found",
+          "message": "Cannot find implementation or library stub for module named \"torch\"",
+          "module_named": "torch",
+          "source_line": "import torch",
+          "classification": "missing declared heavyweight module"
+        },
+        {
+          "path": "scripts/check_dinov2_reextraction.py",
+          "line": 245,
+          "code": "import-not-found",
+          "message": "Cannot find implementation or library stub for module named \"transformers\"",
+          "module_named": "transformers",
+          "source_line": "import transformers",
+          "classification": "missing declared heavyweight module"
+        },
+        {
+          "path": "scripts/check_dinov2_reextraction.py",
+          "line": 253,
+          "code": "unused-ignore",
+          "message": "Unused \"type: ignore\" comment",
+          "module_named": null,
+          "source_line": "\"torch_mkldnn_available\": bool(torch.backends.mkldnn.is_available()),  # type: ignore[no-untyped-call]",
+          "classification": "cascade of a missing declared heavyweight module"
+        },
+        {
+          "path": "scripts/dinov2_kernel_experiment.py",
+          "line": 82,
+          "code": "import-not-found",
+          "message": "Cannot find implementation or library stub for module named \"torch\"",
+          "module_named": "torch",
+          "source_line": "import torch",
+          "classification": "missing declared heavyweight module"
+        }
+      ],
+      "classification": "environment provisioning defect",
+      "basis": "every observed mypy error is a missing declared torch/transformers import or its source-line cascade",
+      "content_errors": []
+    },
+    "dinov2_analysis": {
+      "test_file": "tests/test_dinov2_reextraction.py",
+      "failed_in_log": true,
+      "missing_modules_in_failure_block": [
+        "torch"
+      ],
+      "missing_declared_modules": [
+        "torch"
+      ],
+      "classification": "environment provisioning defect",
+      "basis": "the test failed while importing a declared DINOv2 dependency, before any feature, prediction or tolerance comparison ran",
+      "scientific_reading": "No DINOv2 feature/prediction agreement or disagreement is measured by a run that stops at the missing import"
+    }
+  },
+  "taxonomy": {
+    "environment provisioning defect": "the command could not start the check it was asked to perform because the worker Python lacked a declared dependency; this is evidence about provisioning, neither positive nor negative scientific/content evidence",
+    "content/procedural defect independent of the Python environment": "a comparison of repository content, generated bytes or procedure failed independently of dependency provisioning",
+    "expected post-delete snapshot casualty": "a failure D211 expects from the removal's decision-entry movement until close-order snapshots are retaken"
+  },
+  "boundary": [
+    "the torch/transformers absence explains only the rows whose observed error is that absence or its direct typecheck cascade",
+    "the same negative rehearsal independently carries post-removal file/cascade shape failures and the wave-20 audit failure; those are not environmental and are not excused",
+    "provisioning the dependencies would make the rows executable evidence; it would not by itself make the rehearsal hold",
+    "a future heavyweight validation started without this contract is a provisioning refusal, not a completed negative rehearsal"
+  ]
+}
