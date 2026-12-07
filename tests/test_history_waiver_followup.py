@@ -24,9 +24,19 @@ sys.path.insert(0, str(_REPO / "scripts"))
 import history_waiver_cleanup as hwc  # noqa: E402
 import history_waiver_followup as hwf  # noqa: E402
 import owner_decision_dossier as odd  # noqa: E402
+import postdelete_readiness_inputs as readiness_inputs  # noqa: E402
 import secret_scan  # noqa: E402
 
-from tests.test_history_waiver_cleanup import _blob_id, _commit, _git, _waiver, _with_docs, copy_scripts, repo  # noqa: E402, F401
+from tests.test_history_waiver_cleanup import (  # noqa: E402, F401
+    _blob_id,
+    _commit,
+    _git,
+    _waiver,
+    _with_docs,
+    copy_readiness_authority_inputs,
+    copy_scripts,
+    repo,
+)
 
 # --- the Makefile, by rule ------------------------------------------------------------------------
 
@@ -156,6 +166,16 @@ def _copy_owner_cascade_fixture(root: Path) -> None:
         (root / rollback_rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(source, root / rollback_rel)
     copy_scripts(root, "owner_decision_dossier.py", "post_delete_cascade.py", "validation_log.py")
+    copy_readiness_authority_inputs(root)
+
+
+def test_the_owner_cascade_fixture_copies_the_same_readiness_authority_surface(repo: Path) -> None:  # noqa: F811
+    """The owner rehearsal builds on this fixture, so its scratch tree must satisfy the same contract."""
+    _copy_owner_cascade_fixture(repo)
+    missing = [str(rel) for rel in readiness_inputs.authority_input_paths(_REPO) if not (repo / rel).is_file()]
+    assert missing == []
+    assert readiness_inputs.script_dependency_closure(repo)
+    assert (repo / "scripts" / "waiver_rule_decision.py").is_file()
 
 
 def _removal_ready(root: Path) -> None:

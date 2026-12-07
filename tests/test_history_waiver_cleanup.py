@@ -30,6 +30,7 @@ sys.path.insert(0, str(_REPO / "scripts"))
 
 import history_waiver_cleanup as hwc  # noqa: E402
 import owner_decision_dossier as odd  # noqa: E402
+import postdelete_readiness_inputs as readiness_inputs  # noqa: E402
 import secret_scan  # noqa: E402
 
 _HEADER = "-----BEGIN " + "OPENSSH PRIVATE KEY-----"
@@ -97,6 +98,26 @@ def copy_scripts(root: Path, *names: str) -> None:
         if not destination.exists():
             shutil.copy(source, destination)
         queue.extend(sibling for sibling in _sibling_imports(source) if sibling not in seen)
+
+
+def copy_readiness_authority_inputs(root: Path) -> None:
+    """Copy the readiness package's declared authority-input surface into a scratch tree.
+
+    `copy_scripts` is deliberately only an import closure. The readiness contract is wider:
+    `scripts/waiver_rule_decision.py` is an operator entry point the success branch invokes but
+    no cascade module imports, and the package also reads the committed full-run/interruption
+    evidence files. A cascade fixture that copies only imports therefore cannot execute the
+    cascade it purports to test. This helper follows the production dependency declaration rather
+    than duplicating a hand-maintained list. Files already in the fixture stay untouched: the
+    scratch Makefile encodes the fixture's small gate graph, and `_removal_ready` rewrites the
+    scanner's waiver pins before the cascade runs.
+    """
+    for rel in readiness_inputs.authority_input_paths(_REPO):
+        destination = root / rel
+        if destination.exists():
+            continue
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(_REPO / rel, destination)
 
 
 @pytest.fixture
@@ -227,7 +248,26 @@ def _with_docs(repo: Path) -> None:
         (repo / rollback_rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(source, repo / rollback_rel)
     copy_scripts(repo, "owner_decision_dossier.py", "post_delete_cascade.py")
+    copy_readiness_authority_inputs(repo)
     _commit(repo, "docs")
+
+
+def test_the_cascade_fixture_copies_the_readiness_dependency_contract_not_only_imports(repo: Path) -> None:
+    """B2 regression: the cascade's scratch tree is not merely the AST import fan-out.
+
+    `waiver_rule_decision.py` is deliberately a second operator entry point of the readiness
+    package. It is not imported by `post_delete_cascade.py`, so an import-only copy omits it;
+    the authority surface also carries the non-script full-run/interruption evidence.
+    """
+    _with_docs(repo)
+    missing = [str(rel) for rel in readiness_inputs.authority_input_paths(_REPO) if not (repo / rel).is_file()]
+    assert missing == []
+    assert readiness_inputs.script_dependency_closure(repo)
+    entrypoint = Path("scripts/waiver_rule_decision.py")
+    import_only = readiness_inputs.script_dependency_closure(_REPO, (Path("scripts/post_delete_cascade.py"),))
+    assert entrypoint not in import_only
+    assert entrypoint in readiness_inputs.SCRIPT_ENTRYPOINTS
+    assert (repo / entrypoint).read_bytes() == (_REPO / entrypoint).read_bytes()
 
 
 def test_rehearsal_deletes_and_restores_in_a_scratch_clone_and_leaves_the_repository_alone(
