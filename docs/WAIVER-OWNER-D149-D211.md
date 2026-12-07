@@ -8,8 +8,8 @@ Rule in this checkout: **equality-with-baseline** — the owner's since D157; ch
 
 ## What is on file
 
-- Runs on file: 17, of which 16 full rehearsals and 1 narrowed probe (not a rehearsal).
-- Runs carrying their own baseline step: 5; runs whose baseline is inferred from a probe of the commit: 6; runs not decidable under D211 for want of any baseline: 6.
+- Runs on file: 18, of which 17 full rehearsals and 1 narrowed probe (not a rehearsal).
+- Runs carrying their own baseline step: 6; runs whose baseline is inferred from a probe of the commit: 6; runs not decidable under D211 for want of any baseline: 6.
 - Full runs holding under D149's equality: 7; under D211's conditional baseline: 6.
 - Runs the two rules read differently: 4.
 - Survivorship: a rehearsal's record is committed as the record only when it holds; the ones that did not hold are kept as observations or are in docs/DECISIONS.md as prose.
@@ -33,6 +33,7 @@ Rule in this checkout: **equality-with-baseline** — the owner's since D157; ch
 | `committed-record-b98baf3` | `b98baf3` | holds | no | nothing failed | does not hold | holds | differ |
 | `not-held-run-94ca359` | `94ca359` | does not hold | no | nothing failed | does not hold | does not hold | agree |
 | `not-held-run-9ab0a65` | `9ab0a65` | does not hold | no | nothing failed | does not hold | does not hold | agree |
+| `not-held-run-6469fa7` | `6469fa7` | does not hold | no | nothing failed | does not hold | does not hold | agree |
 | `committed-record-c498f33` | `c498f33` | holds | no | nothing failed | does not hold | holds | differ |
 | `narrowed-probe-25ca148` | `25ca148` | holds | no | nothing failed | does not hold | holds | differ |
 
@@ -51,6 +52,7 @@ Rule in this checkout: **equality-with-baseline** — the owner's since D157; ch
 - `committed-record-b98baf3`: the fourteenth close's rehearsal; its record is kept byte for byte here because the committed record has since been retaken. Source: docs/observations/waiver-rehearsal/w14-committed-record-b98baf3.json.
 - `not-held-run-94ca359`: the fourteenth integration's first full rehearsal; its record was not committed (D222). Source: docs/observations/waiver-rehearsal/w14-integration-run-1-94ca359.json. Not named and failed: tests/test_history_waiver_followup.py.
 - `not-held-run-9ab0a65`: the wave-19 integration's completed full rehearsal; it did not hold, so its record was not committed and is kept byte for byte here. Source: docs/observations/waiver-rehearsal/w19-failed-HISTORY-WAIVER-FOLLOWUP.json. Not named and failed: tests/test_ci_held_owner_packet.py, tests/test_integration_report_wording.py, tests/test_postdelete_execution_readiness.py, tests/test_validation_log_hosted_artifact.py, tests/test_w17_red_run_ledgering_rehearsal.py, typecheck.
+- `not-held-run-6469fa7`: the first wave-21 integration full rehearsal; it completed and did not hold, while the later second attempt is interruption evidence only. Source: docs/observations/waiver-rehearsal/w21-failed-HISTORY-WAIVER-FOLLOWUP.json. Not named and failed: tests/test_close_verifier_adversarial_audit.py, tests/test_heldrun_rehearsal_execution_readiness.py, tests/test_owner_publication_cascade.py, tests/test_validation_log_hosted_artifact.py, tests/test_w20_integration_audit.py.
 - `committed-record-c498f33`: the rehearsal whose record is the committed one today. Source: docs/HISTORY-WAIVER-FOLLOWUP.json.
 - `narrowed-probe-25ca148`: a narrowed run: two gates and four test files only; not a rehearsal and never the record. Source: docs/observations/waiver-rehearsal/w14-narrowed-probe-25ca148.json.
 
@@ -59,6 +61,8 @@ Rule in this checkout: **equality-with-baseline** — the owner's since D157; ch
 Not a reimplementation: `rule_problems` and its `removal_made` variant of `scripts/history_waiver_followup.py`, called on each record as committed. What is asked is consistency, not success: a problem is a record whose stated answer is not the one D211's rule gives on the same observations, a record with no baseline, or a record of a narrowed probe. A run that did not hold and said so is consistent and draws no problem.
 
 - **the committed record** (docs/HISTORY-WAIVER-FOLLOWUP.json): before the removal the check answers 0 problem(s)
+  on the tree the removal leaves it answers 0 problem(s)
+- **the first wave-21 integration completed not-held run** (docs/observations/waiver-rehearsal/w21-failed-HISTORY-WAIVER-FOLLOWUP.json): before the removal the check answers 0 problem(s)
   on the tree the removal leaves it answers 0 problem(s)
 - **the fourteenth integration's first run** (docs/observations/waiver-rehearsal/w14-integration-run-1-94ca359.json): before the removal the check answers 0 problem(s)
   on the tree the removal leaves it answers 0 problem(s)

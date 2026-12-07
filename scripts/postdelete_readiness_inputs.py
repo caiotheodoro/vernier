@@ -21,6 +21,8 @@ OUTPUTS = (JSON_PATH, MD_PATH)
 FULL_RUN = Path("docs/observations/waiver-rehearsal/d178-full-run.json")
 W20_INTERRUPTED_RUN = Path("docs/observations/waiver-rehearsal/w20-interrupted-run.json")
 W20_INTERRUPTED_LOG = Path("docs/observations/waiver-rehearsal/w20-interrupted-waiver-followup-rehearse.log")
+W21_INTERRUPTED_RUN = Path("docs/observations/waiver-rehearsal/w21-interrupted-run.json")
+W21_INTERRUPTED_HARVEST = Path("docs/observations/waiver-rehearsal/w21-second-rehearsal-interruption-harvest.json")
 MAKEFILE = Path("Makefile")
 
 # The generator itself determines the rendering. `waiver_rule_decision.py` is also an entry
@@ -31,7 +33,7 @@ SCRIPT_ENTRYPOINTS = (
     Path("scripts/postdelete_execution_readiness.py"),
     Path("scripts/waiver_rule_decision.py"),
 )
-NON_SCRIPT_INPUTS = (MAKEFILE, FULL_RUN, W20_INTERRUPTED_RUN, W20_INTERRUPTED_LOG)
+NON_SCRIPT_INPUTS = (MAKEFILE, FULL_RUN, W20_INTERRUPTED_RUN, W20_INTERRUPTED_LOG, W21_INTERRUPTED_RUN, W21_INTERRUPTED_HARVEST)
 
 # Representatives of every semantic dependency class. These are not the whole surface; they
 # are the inputs whose absence cannot be justified merely because a static import was edited.
@@ -48,6 +50,8 @@ REQUIRED_INPUTS = (
     FULL_RUN,
     W20_INTERRUPTED_RUN,
     W20_INTERRUPTED_LOG,
+    W21_INTERRUPTED_RUN,
+    W21_INTERRUPTED_HARVEST,
 )
 
 

@@ -15,7 +15,7 @@ This packet decides no owner question, closes no wave, archives no report and le
 - Negative evidence composed into close-chain owner dependencies: yes; generated markdown classified: yes.
 - Registered-boundary downstream retake incomplete: no; stale digest artifacts: 0; postdelete mutant rows in the committed fuzz report: 17.
 - Wave-20 red evidence still owed: no; runs not faithfully carried: none.
-- Operational cascade still open: yes; check exit codes: postdelete_rehearsal_currency=1, runbook_rehearsal_currency=1, owner_dossier_currency=0, strict_red_ledger=1.
+- Operational cascade still open: yes; check exit codes: postdelete_rehearsal_currency=1, runbook_rehearsal_currency=1, owner_dossier_currency=0, strict_red_ledger=0.
 - Existing evidence-archive check findings: 0; wave-20 archive objects: 2 (`closed`).
 - Secret waiver narrow: yes; one `credential-assignment` waiver at one content-addressed object and digest `ac1ae4862946`, with 6 occurrence(s) inside those exact bytes; synthetic-control generator present: yes.
 - Historical snapshot fixed point structurally supported: yes; exactly four snapshot files: yes. This is not validation-green evidence.

@@ -30,6 +30,7 @@ sys.path.insert(0, str(_REPO / "scripts"))
 
 import history_waiver_cleanup as hwc  # noqa: E402
 import owner_decision_dossier as odd  # noqa: E402
+import postdelete_readiness_inputs as pdi  # noqa: E402
 import secret_scan  # noqa: E402
 
 _HEADER = "-----BEGIN " + "OPENSSH PRIVATE KEY-----"
@@ -97,6 +98,20 @@ def copy_scripts(root: Path, *names: str) -> None:
         if not destination.exists():
             shutil.copy(source, destination)
         queue.extend(sibling for sibling in _sibling_imports(source) if sibling not in seen)
+        # The readiness package has operator entry points that are not Python imports of the
+        # cascade, and byte-pinned non-script evidence inputs as well. Following imports alone
+        # therefore builds a scratch repository whose own dependency contract cannot be
+        # evaluated (the wave-21 fixture defect). Copy the whole declared input surface
+        # whenever any part of it enters the fixture, without overwriting files the fixture
+        # deliberately wrote (notably its minimal Makefile).
+        if name in {path.name for path in pdi.SCRIPT_ENTRYPOINTS}:
+            queue.extend(path.name for path in pdi.SCRIPT_ENTRYPOINTS if path.name not in seen)
+            for rel in pdi.NON_SCRIPT_INPUTS:
+                source_input = _REPO / rel
+                destination_input = root / rel
+                if source_input.is_file() and not destination_input.exists():
+                    destination_input.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy(source_input, destination_input)
 
 
 @pytest.fixture

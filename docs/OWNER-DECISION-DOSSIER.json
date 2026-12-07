@@ -134,16 +134,16 @@
  ],
  "evidence": [
   {
-   "bytes": 46276,
+   "bytes": 49047,
    "file": "docs/WAIVER-OWNER-D149-D211.json",
    "role": "the waiver-rule owner package",
-   "sha256": "e04d099806c017217fe93d15030cca369014a9fde7785292768df83ee2bd4c63"
+   "sha256": "dc1ad1f9098edd9e5c4429188961024725697763f9cb4502d6f8b120b5efd139"
   },
   {
-   "bytes": 21380,
+   "bytes": 22237,
    "file": "docs/WAIVER-OWNER-D149-D211.md",
    "role": "the rendering of the waiver-rule owner package",
-   "sha256": "d12d5c737f3fe1f1d08094227992533526b0b01f6d33a4352159261eb825c215"
+   "sha256": "18199a733e90833f959ce41f0649d3b5da8df9553a1733ea678048042d9fdb32"
   },
   {
    "bytes": 9682,
@@ -834,7 +834,7 @@
     "committed_rehearsal_reading_under_d149": "does not hold",
     "committed_rehearsal_reading_under_d211": "holds",
     "decided": "no",
-    "full_rehearsals_on_file": 16,
+    "full_rehearsals_on_file": 17,
     "question": "which rule reads the waiver rehearsal: D149's typed equality of four, or D211's conditional baseline, the rule the checkout carries since the fourteenth integration changed it without the owner",
     "rule_authority": "the owner's since D157; changed on the integration's authority in D211, openly reversible, not adjudicated",
     "rule_in_checkout": "equality-with-baseline",

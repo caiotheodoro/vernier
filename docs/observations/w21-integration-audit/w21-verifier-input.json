@@ -1,0 +1,93 @@
+{
+  "accepted_checkpoint_count": 9,
+  "audit_focus": [
+    "fixture-defect diagnosis",
+    "interrupted rehearsal handling",
+    "red ledger semantics",
+    "close-order feasibility",
+    "checkpoint rejection",
+    "mirror debt",
+    "static-fixedpoint versus substantive green",
+    "verifier omissions"
+  ],
+  "base_commit": "8104946be5b91b0400ca157ff956a7d3e8ae935b",
+  "blocking_findings": [
+    {
+      "id": "B1",
+      "title": "exact integration head is hosted-red and cannot be accepted as ready"
+    },
+    {
+      "id": "B2",
+      "title": "part of final red set is a substantive cascade/fixture composition defect"
+    },
+    {
+      "id": "B3",
+      "title": "close-order execution and strict red evidence remain incomplete"
+    }
+  ],
+  "first_preservation_head": "6469fa7840d6bdb78c087f94a07c99e7e6a60634",
+  "fixture_diagnosis_in_verifier": {
+    "missing_entry_point": "scripts/waiver_rule_decision.py",
+    "reproduced_failures": [
+      "tests/test_history_waiver_cleanup.py::test_apply_removal_refuses_before_the_deletion_and_edits_after_it",
+      "tests/test_history_waiver_followup.py::test_the_post_delete_path_runs_end_to_end_on_a_scratch_remote_and_leaves_the_repository_alone"
+    ]
+  },
+  "hosted_runs": [
+    {
+      "conclusion": "failure",
+      "head": "6469fa7840d6bdb78c087f94a07c99e7e6a60634",
+      "id": 47710021766,
+      "kind": "first preservation head",
+      "summary": {
+        "errors": 0,
+        "failed": 12,
+        "passed": 3989,
+        "skipped": 9
+      },
+      "validate": "failure"
+    },
+    {
+      "artifact_zip_sha256": "23258519e71f1f2734bbc2d759a9473933d5876a6d031878f487aea10cbf7898",
+      "conclusion": "failure",
+      "head": "57f460fb3a802855eb807810be62fdbbe6125ee1",
+      "id": 47716097675,
+      "kind": "final preservation head",
+      "summary": {
+        "errors": 6,
+        "failed": 12,
+        "passed": 3983,
+        "skipped": 9
+      },
+      "validate": "failure"
+    }
+  ],
+  "integration_head": "57f460fb3a802855eb807810be62fdbbe6125ee1",
+  "integration_report": {
+    "bytes": 11612,
+    "final_run_status_when_written": "completed failure for exact head; rehearsal incomplete",
+    "path": "/home/ubuntu/repos/hillclimb-notes/w21-reports/vernier-integration.md",
+    "sha256": "59f8ab186397c933d0eede026c245a63244788ec3722969b9eb839d83bb50df2",
+    "status_when_written": "preservation checkpoint; second rehearsal said to be still running"
+  },
+  "nonblocking_findings": [
+    "N1 wave-21 negative evidence preserved but not mechanically composed",
+    "N2 shared bare mirror intentionally incomplete",
+    "N3 byte-preserved archive whitespace noise",
+    "N4 reproducibility evidence scoped",
+    "N5 verifier clone object provenance shared"
+  ],
+  "rejected_checkpoint": {
+    "head": "6b783a0b54144f104cde7d16c80542fe8ea6b65a",
+    "lane": "hillclimb/w21/vernier-hosted-25failure-cluster-repair",
+    "reason": "partial duplicate without the missing heavyweight rehearsal or close-order execution"
+  },
+  "schema": "vernier.w21-integration-audit-input/1",
+  "source": {
+    "bytes": 29299,
+    "note": "The authoritative wave-21 independent verifier report found on disk. This input pins provenance and machine-readable claims; it does not edit the source.",
+    "path": "/home/ubuntu/repos/hillclimb-notes/w21-reports/vernier-verifier.md",
+    "sha256": "0dcd6c50b487d2ca52f7460af1dee370f2947f8486cee3dad8896ed491ad3e8f"
+  },
+  "verdict": "needs-fix"
+}

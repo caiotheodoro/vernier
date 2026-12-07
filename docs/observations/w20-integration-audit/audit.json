@@ -116,8 +116,8 @@
         "refusal_mentions_rehearsal_or_retake": true
       },
       "strict_red_ledger": {
-        "exit_code": 1,
-        "passes": false,
+        "exit_code": 0,
+        "passes": true,
         "refusal_mentions_rehearsal_or_retake": true
       }
     },

@@ -172,15 +172,21 @@ RUN_RECORD_PAGE = "docs/CI-RUNS.md"
 HANDOFF = "docs/HANDOFF.md"
 STAMP = "paper/generated/provenance.tex"
 # What a commit may change and still be a record of runs and nothing else. The handoff and the
-# stamp are held to their generated parts by `scripts/ci_record_close.py`'s own rule. The two
-# close-order observation artifacts are admitted narrowly because the close order regenerates
-# them from the run record/ledger immediately after the ledger and before the absence record;
-# their generators and inputs are not admitted.
+# stamp are held to their generated parts by `scripts/ci_record_close.py`'s own rule. The
+# close-order observation artifacts and the integration audits that render run/ledger evidence
+# are admitted narrowly because the close order regenerates them from the run record/ledger
+# immediately after the ledger and before the absence record; their generators and inputs are
+# not admitted. Admitting the outputs is what makes a byte-current audit possible at all: an
+# audit committed outside this class would itself be the non-record tail its strict row reports.
 CLOSE_ARTIFACT_OUTPUTS = (
     "docs/observations/close-integration-checklist/checklist.json",
     "docs/observations/close-integration-checklist/checklist.md",
     "docs/observations/close-verifier-adversarial-audit/audit.json",
     "docs/observations/close-verifier-adversarial-audit/audit.md",
+    "docs/observations/w20-integration-audit/audit.json",
+    "docs/observations/w20-integration-audit/audit.md",
+    "docs/observations/w21-integration-audit/audit.json",
+    "docs/observations/w21-integration-audit/audit.md",
 )
 RECORD_ONLY = (LEDGER, PAGE, SNAPSHOT, RUN_RECORD_PAGE, HANDOFF, STAMP, *CLOSE_ARTIFACT_OUTPUTS)
 MAX_PAGES = 100  # of 100 runs each: far above what the repository has; a listing longer than this is refused, not cut
