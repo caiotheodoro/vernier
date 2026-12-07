@@ -38,10 +38,12 @@ import w21_interruption_evidence as w21ie  # noqa: E402
 import waiver_owner_decision_package as wodp  # noqa: E402
 
 INPUT = "docs/observations/w21-integration-audit/w21-verifier-input.json"
+REJECTED_EVIDENCE = "docs/observations/w21-integration-audit/rejected-checkpoint-evidence.json"
 OUT_JSON = "docs/observations/w21-integration-audit/audit.json"
 OUT_MD = "docs/observations/w21-integration-audit/audit.md"
 SCHEMA = "vernier.w21-integration-audit/1"
 INPUT_SCHEMA = "vernier.w21-integration-audit-input/1"
+REJECTED_EVIDENCE_SCHEMA = "vernier.w21-rejected-checkpoint-evidence/1"
 EXPECTED_HEAD = "57f460fb3a802855eb807810be62fdbbe6125ee1"
 EXPECTED_BASE = "8104946be5b91b0400ca157ff956a7d3e8ae935b"
 EXPECTED_FIRST = "6469fa7840d6bdb78c087f94a07c99e7e6a60634"
@@ -93,6 +95,15 @@ def _git_ok(root: Path, *args: str) -> bool:
     return subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, check=False).returncode == 0
 
 
+def _git_is_ancestor(root: Path, older: str, newer: str) -> bool:
+    done = subprocess.run(["git", "merge-base", "--is-ancestor", older, newer], cwd=root, capture_output=True, text=True, check=False)
+    if done.returncode == 0:
+        return True
+    if done.returncode == 1:
+        return False
+    raise AuditError(f"git merge-base --is-ancestor {older} {newer} failed: {(done.stderr or done.stdout).strip()}")
+
+
 def load_input(root: Path) -> dict[str, Any]:
     found = _load_json(root, INPUT)
     if found.get("schema") != INPUT_SCHEMA:
@@ -129,7 +140,100 @@ def input_problems(found: dict[str, Any]) -> list[str]:
         problems.append("the accepted checkpoint count is not nine")
     if (found.get("fixture_diagnosis_in_verifier") or {}).get("missing_entry_point") != "scripts/waiver_rule_decision.py":
         problems.append("the fixture diagnosis does not pin the verifier's named missing entry point")
+    rejected = found.get("rejected_checkpoint") or {}
+    if rejected.get("head") != REJECTED_HEAD or rejected.get("lane") != "hillclimb/w21/vernier-hosted-25failure-cluster-repair":
+        problems.append("the rejected checkpoint head/lane is not the verifier's pinned rejected lane")
     return problems
+
+
+def load_rejected_evidence(root: Path) -> dict[str, Any]:
+    found = _load_json(root, REJECTED_EVIDENCE)
+    if found.get("schema") != REJECTED_EVIDENCE_SCHEMA:
+        raise AuditError(f"{REJECTED_EVIDENCE}: schema is not {REJECTED_EVIDENCE_SCHEMA}")
+    return found
+
+
+def rejected_evidence_problems(found: dict[str, Any], verifier_input: dict[str, Any]) -> list[str]:
+    problems: list[str] = []
+    rejected = verifier_input.get("rejected_checkpoint") or {}
+    files = found.get("rejected_lane_files")
+    if found.get("rejected_head") != rejected.get("head"):
+        problems.append("the rejected evidence head is not the pinned verifier input's rejected head")
+    if found.get("lane") != rejected.get("lane"):
+        problems.append("the rejected evidence lane is not the pinned verifier input's rejected lane")
+    if found.get("base_commit") != verifier_input.get("base_commit"):
+        problems.append("the rejected evidence base is not the pinned verifier input's base")
+    if found.get("integration_head") != verifier_input.get("integration_head"):
+        problems.append("the rejected evidence integration head is not the pinned verifier input's integration head")
+    if found.get("generated_by") != "python3 scripts/w21_integration_audit.py --write-rejected-evidence":
+        problems.append("the rejected evidence generator is not the declared object-present derivation command")
+    if found.get("evidence_kind") != "one-time object-present derivation, thereafter a declared audit input":
+        problems.append("the rejected evidence kind is not the declared input boundary")
+    expected_commands = [
+        f"git cat-file -e {rejected.get('head')}^{{commit}}",
+        f"git merge-base --is-ancestor {rejected.get('head')} {verifier_input.get('integration_head')}",
+        f"git diff --name-only {verifier_input.get('base_commit')} {rejected.get('head')}",
+    ]
+    if found.get("derivation_commands") != expected_commands:
+        problems.append("the rejected evidence derivation commands are not the declared object-present derivation")
+    if found.get("rejected_head_is_ancestor_of_integration_head") is not False:
+        problems.append("the pinned evidence does not establish the rejected head as not an ancestor of the integration head")
+    if not isinstance(files, list) or not all(isinstance(path, str) and path for path in files):
+        problems.append("the rejected lane files are not a list of paths")
+        files = []
+    if found.get("rejected_lane_file_count") != len(files):
+        problems.append("the rejected lane file count is not the length of its pinned file list")
+    expected_close_evidence = any(path.startswith("docs/observations/waiver-rehearsal/w21-second") for path in files)
+    if found.get("contains_completed_close_execution_evidence") != expected_close_evidence:
+        problems.append("the completed-close-evidence boolean does not follow from the pinned file list")
+    if len(files) != len(set(files)):
+        problems.append("the rejected lane file list contains a duplicate")
+    return problems
+
+
+def build_rejected_evidence(root: Path) -> dict[str, Any]:
+    """Build the one-time rejected-object evidence input when that object is available.
+
+    This mode is evidence creation, not the ordinary audit path. The ordinary audit must be
+    identical in clones that do and do not happen to carry the rejected lane object, so it
+    reads only this pinned input and never probes the rejected object again.
+    """
+    verifier_input = load_input(root)
+    problems = input_problems(verifier_input)
+    if problems:
+        raise AuditError("; ".join(problems))
+    rejected = verifier_input["rejected_checkpoint"]["head"]
+    if not _git_ok(root, "cat-file", "-e", f"{rejected}^{{commit}}"):
+        raise AuditError(f"rejected checkpoint object {rejected} is absent; fetch the rejected lane before writing its evidence input")
+    is_ancestor = _git_is_ancestor(root, rejected, verifier_input["integration_head"])
+    files = _git(root, "diff", "--name-only", verifier_input["base_commit"], rejected).splitlines()
+    return {
+        "schema": REJECTED_EVIDENCE_SCHEMA,
+        "generated_by": "python3 scripts/w21_integration_audit.py --write-rejected-evidence",
+        "evidence_kind": "one-time object-present derivation, thereafter a declared audit input",
+        "lane": verifier_input["rejected_checkpoint"]["lane"],
+        "rejected_head": rejected,
+        "base_commit": verifier_input["base_commit"],
+        "integration_head": verifier_input["integration_head"],
+        "derivation_commands": [
+            f"git cat-file -e {rejected}^{{commit}}",
+            f"git merge-base --is-ancestor {rejected} {verifier_input['integration_head']}",
+            f"git diff --name-only {verifier_input['base_commit']} {rejected}",
+        ],
+        "rejected_head_is_ancestor_of_integration_head": is_ancestor,
+        "rejected_lane_files": files,
+        "rejected_lane_file_count": len(files),
+        "contains_completed_close_execution_evidence": any(path.startswith("docs/observations/waiver-rehearsal/w21-second") for path in files),
+        "boundary": "The rejected lane object is deliberately not required by the audit fixed point. This file pins the object-present derivation so clones that lack the object produce the same audit bytes.",
+    }
+
+
+def write_rejected_evidence(root: Path) -> None:
+    first = build_rejected_evidence(root)
+    second = build_rejected_evidence(root)
+    if render_json(first) != render_json(second):
+        raise AuditError("two consecutive rejected-evidence builds differ; not a fixed point")
+    (root / REJECTED_EVIDENCE).write_text(render_json(first))
 
 
 def _run_ids_in(obj: Any) -> set[str]:
@@ -258,23 +362,33 @@ def close_feasibility(root: Path) -> dict[str, Any]:
     }
 
 
-def checkpoint_rejection(root: Path, found: dict[str, Any]) -> dict[str, Any]:
+def checkpoint_rejection(root: Path, found: dict[str, Any], evidence: dict[str, Any], evidence_sha256: str) -> dict[str, Any]:
+    """The rejected-lane verdict surface, independent of incidental clone objects.
+
+    The rejected lane is not part of this branch's ancestry. Whether its object happens to be
+    present is therefore clone provenance, not evidence that may alter a committed byte fixed
+    point. Its one-time object-present derivation is pinned in ``REJECTED_EVIDENCE`` and
+    validated structurally here; the ordinary audit path deliberately never probes that object.
+    """
     rejected = found["rejected_checkpoint"]["head"]
-    object_present = _git_ok(root, "cat-file", "-e", f"{rejected}^{{commit}}")
-    is_ancestor = _git_ok(root, "merge-base", "--is-ancestor", rejected, "HEAD") if object_present else None
-    integration_is_ancestor = _git_ok(root, "merge-base", "--is-ancestor", found["integration_head"], "HEAD")
-    files = _git(root, "diff", "--name-only", found["base_commit"], rejected).splitlines() if object_present else []
-    ancestry_supports = (is_ancestor is False) if object_present else None
+    integration_is_ancestor = _git_is_ancestor(root, found["integration_head"], "HEAD")
+    files = evidence["rejected_lane_files"]
     return {
         "rejected_head": rejected,
-        "rejected_head_object_present_in_this_clone": object_present,
-        "rejected_head_is_ancestor": is_ancestor,
-        "rejected_head_ancestry_recomputed": object_present,
+        "rejected_evidence_input": REJECTED_EVIDENCE,
+        "rejected_evidence_sha256": evidence_sha256,
+        "rejected_head_is_ancestor_of_integration_head": evidence["rejected_head_is_ancestor_of_integration_head"],
+        "rejected_head_ancestry_evidence": "pinned_object_present_derivation",
         "integration_head_is_ancestor_of_this_audit_branch": integration_is_ancestor,
-        "rejected_lane_file_count": len(files) if object_present else None,
-        "contains_completed_close_execution_evidence": any(path.startswith("docs/observations/waiver-rehearsal/w21-second") for path in files) if object_present else None,
-        "rejection_supported": bool((ancestry_supports is not False) and integration_is_ancestor),
-        "challenge": "Rejection is credible only because the lane was a partial duplicate and carried no missing heavyweight close execution; rejection of the lane is not rejection of the obligation to repair hosted redness. When the rejected object is absent from a clone, ancestry is not recomputed and the pinned verifier input is the provenance boundary.",
+        "rejected_lane_file_count": len(files),
+        "rejected_lane_files": files,
+        "contains_completed_close_execution_evidence": evidence["contains_completed_close_execution_evidence"],
+        "rejection_supported": bool(
+            evidence["rejected_head_is_ancestor_of_integration_head"] is False
+            and not evidence["contains_completed_close_execution_evidence"]
+            and integration_is_ancestor
+        ),
+        "challenge": "Rejection is credible only because the lane was a partial duplicate and carried no missing heavyweight close execution; rejection of the lane is not rejection of the obligation to repair hosted redness. The lane's object-present ancestry and file evidence is a pinned declared input, so the audit bytes cannot depend on whether an incidental clone carries that rejected object.",
     }
 
 
@@ -313,8 +427,16 @@ def frozen_surface(root: Path, found: dict[str, Any]) -> dict[str, Any]:
 def build(root: Path) -> dict[str, Any]:
     found = load_input(root)
     problems = input_problems(found)
+    rejected_evidence: dict[str, Any] | None = None
+    try:
+        rejected_evidence = load_rejected_evidence(root)
+    except AuditError as exc:
+        problems.append(str(exc))
+    if rejected_evidence is not None:
+        problems.extend(rejected_evidence_problems(rejected_evidence, found))
     if problems:
         raise AuditError("; ".join(problems))
+    assert rejected_evidence is not None
     record: dict[str, Any] = {
         "schema": SCHEMA,
         "generated_by": "python3 scripts/w21_integration_audit.py --write",
@@ -331,7 +453,12 @@ def build(root: Path) -> dict[str, Any]:
         "wave21_negative_evidence_composition": negative_composition(root),
         "red_ledger_semantics": red_tail(root, found),
         "close_order_feasibility": close_feasibility(root),
-        "checkpoint_rejection": checkpoint_rejection(root, found),
+        "checkpoint_rejection": checkpoint_rejection(
+            root,
+            found,
+            rejected_evidence,
+            _sha256_bytes((root / REJECTED_EVIDENCE).read_bytes()),
+        ),
         "static_fixedpoint_vs_substantive_green": static_vs_green(root, found),
         "mirror_and_object_provenance_debt": mirror_and_scope(root),
         "frozen_inputs": frozen_surface(root, found),
@@ -384,6 +511,7 @@ def render_md(record: dict[str, Any]) -> str:
     negative = record["wave21_negative_evidence_composition"]
     red = record["red_ledger_semantics"]
     close = record["close_order_feasibility"]
+    rejection = record["checkpoint_rejection"]
     static = record["static_fixedpoint_vs_substantive_green"]
     lines = [
         "# Wave-21 integration hostile audit",
@@ -401,6 +529,7 @@ def render_md(record: dict[str, Any]) -> str:
         f"- Wave-21 negative evidence composed into owner/close dependencies: {_yesno(negative['composed'])}. It remains negative evidence, never success evidence.",
         f"- Red ledger: runs not faithfully carried: {red['runs_not_faithfully_carried']}. {red['semantics']}",
         f"- Close order: pure dependency violations: {len(close['pure_order_violations'])}; execution complete: {_yesno(close['execution_complete'])}.",
+        f"- Checkpoint rejection: declared evidence input `{rejection['rejected_evidence_input']}`; rejected-lane file count: {rejection['rejected_lane_file_count']}; completed close-execution evidence present: {_yesno(bool(rejection['contains_completed_close_execution_evidence']))}. Incidental clone object presence is outside the audit fixed point.",
         f"- Static fixed point current: {_yesno(static['static_fixed_point_current'])}; exact integration-head hosted validate remains `{static['exact_integration_head_hosted_validate']}`. {static['distinction']}",
         "",
         "## Open items",
@@ -453,9 +582,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--root", type=Path, default=_ROOT)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--write", action="store_true")
+    mode.add_argument("--write-rejected-evidence", action="store_true")
     mode.add_argument("--check", action="store_true")
     args = parser.parse_args(argv)
     root = args.root.resolve()
+    if args.write_rejected_evidence:
+        write_rejected_evidence(root)
+        print(f"w21-integration-audit: wrote {REJECTED_EVIDENCE}")
+        return 0
     if args.write:
         write(root)
         print(f"w21-integration-audit: wrote {OUT_JSON} and {OUT_MD}")
