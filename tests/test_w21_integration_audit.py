@@ -234,6 +234,7 @@ def test_the_input_pin_attacks_are_detected() -> None:
         lambda found: found["fixture_diagnosis_in_verifier"].__setitem__("missing_entry_point", "scripts/other.py"),
         lambda found: found["rejected_checkpoint"].__setitem__("head", "0" * 40),
         lambda found: found["rejected_checkpoint"].__setitem__("lane", "other-lane"),
+        lambda found: found["rejected_checkpoint"].__setitem__("reason", "rejected without a recorded reason"),
     )
     for attack in attacks:
         found = json.loads(json.dumps(original))

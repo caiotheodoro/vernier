@@ -54,6 +54,8 @@ EXPECTED_RUNS = {
 EXPECTED_SOURCE_SHA256 = "0dcd6c50b487d2ca52f7460af1dee370f2947f8486cee3dad8896ed491ad3e8f"
 EXPECTED_REPORT_SHA256 = "59f8ab186397c933d0eede026c245a63244788ec3722969b9eb839d83bb50df2"
 REJECTED_HEAD = "6b783a0b54144f104cde7d16c80542fe8ea6b65a"
+REJECTED_LANE = "hillclimb/w21/vernier-hosted-25failure-cluster-repair"
+REJECTED_REASON = "partial duplicate without the missing heavyweight rehearsal or close-order execution"
 W21_NEGATIVE_JSON = "docs/observations/waiver-rehearsal/w21-failed-HISTORY-WAIVER-FOLLOWUP.json"
 W21_NEGATIVE_MD = "docs/observations/waiver-rehearsal/w21-failed-HISTORY-WAIVER-FOLLOWUP.md"
 FROZEN_PATHS = (
@@ -141,8 +143,8 @@ def input_problems(found: dict[str, Any]) -> list[str]:
     if (found.get("fixture_diagnosis_in_verifier") or {}).get("missing_entry_point") != "scripts/waiver_rule_decision.py":
         problems.append("the fixture diagnosis does not pin the verifier's named missing entry point")
     rejected = found.get("rejected_checkpoint") or {}
-    if rejected.get("head") != REJECTED_HEAD or rejected.get("lane") != "hillclimb/w21/vernier-hosted-25failure-cluster-repair":
-        problems.append("the rejected checkpoint head/lane is not the verifier's pinned rejected lane")
+    if rejected.get("head") != REJECTED_HEAD or rejected.get("lane") != REJECTED_LANE or rejected.get("reason") != REJECTED_REASON:
+        problems.append("the rejected checkpoint head/lane/reason is not the verifier's pinned rejected lane")
     return problems
 
 
