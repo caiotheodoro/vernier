@@ -70,9 +70,9 @@
     "scientific_verdicts_moved": "none"
   },
   "held_run_owner_packet": {
-    "finding_count": 0,
-    "first_finding": null,
-    "fresh": true,
+    "finding_count": 1,
+    "first_finding": "docs/observations/held-run-owner-packet/history-rehearsal.json was taken on other reports, tolerance source or gate programs than the ones here (gate/tolerance program input(s): changed scripts/evidence_archive.py): retake it with `python3 scripts/ci_held_owner_packet.py --rehearse-in-history`",
+    "fresh": false,
     "notes": [
       "rehearsed in clones of 94ce347c3454 (2026-12-06T18:00:12Z): after `retain`, the rewrites and completion, 0 of 4 gate(s) refuse",
       "rehearsed in clones of 94ce347c3454 (2026-12-06T18:00:12Z): after `release`, the rewrites and completion, 1 of 4 gate(s) refuse (scripts/check_ci_observations.py)",
@@ -90,7 +90,9 @@
     "source_sha256": "79dd99369dd27a1d7c4459a2b98a83bf458146130b7bf03caa15a8524e2a9fb5",
     "verdict": "needs-fix"
   },
-  "open_items": [],
+  "open_items": [
+    "B2:held-run-history-rehearsal-stale"
+  ],
   "owner_decision_dossier_cascade": {
     "cascade_gap": false,
     "close_chain_records_whose_files_the_dossier_reads": {
