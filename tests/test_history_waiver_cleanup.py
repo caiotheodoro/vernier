@@ -30,6 +30,7 @@ sys.path.insert(0, str(_REPO / "scripts"))
 
 import history_waiver_cleanup as hwc  # noqa: E402
 import owner_decision_dossier as odd  # noqa: E402
+import postdelete_readiness_inputs as readiness_inputs  # noqa: E402
 import secret_scan  # noqa: E402
 
 _HEADER = "-----BEGIN " + "OPENSSH PRIVATE KEY-----"
@@ -97,6 +98,26 @@ def copy_scripts(root: Path, *names: str) -> None:
         if not destination.exists():
             shutil.copy(source, destination)
         queue.extend(sibling for sibling in _sibling_imports(source) if sibling not in seen)
+
+
+def copy_readiness_dependency_contract(root: Path) -> None:
+    """Copy the whole authority-input contract of the post-delete readiness package.
+
+    `waiver_rule_decision.py` is an entry point of that contract although no cascade module
+    imports it: the success branch of the real operator path invokes it. Following imports
+    alone therefore builds a scratch repository that cannot regenerate the cascade. The
+    non-script inputs are copied only when the fixture has not already placed its own file:
+    the scratch `Makefile` is deliberately small, but it is still the Makefile whose bytes the
+    scratch readiness package must pin.
+    """
+    for entrypoint in readiness_inputs.SCRIPT_ENTRYPOINTS:
+        copy_scripts(root, entrypoint.name)
+    for rel in readiness_inputs.NON_SCRIPT_INPUTS:
+        source = _REPO / rel
+        destination = root / rel
+        if source.is_file() and not destination.exists():
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(source, destination)
 
 
 @pytest.fixture
@@ -227,6 +248,7 @@ def _with_docs(repo: Path) -> None:
         (repo / rollback_rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(source, repo / rollback_rel)
     copy_scripts(repo, "owner_decision_dossier.py", "post_delete_cascade.py")
+    copy_readiness_dependency_contract(repo)
     _commit(repo, "docs")
 
 
