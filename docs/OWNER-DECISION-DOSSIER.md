@@ -488,10 +488,10 @@ Reversal:
 | `docs/WAIVER-OWNER-D149-D211.json` | `d4e3dcdc386ab3cefc61c31ac206016ff70112da54689aa0be94bb490cab33de` | 56488 | the waiver-rule owner package |
 | `docs/WAIVER-OWNER-D149-D211.md` | `dc7adb71cd9829cbcd548bc3a64505b6dd4a8a8c1c1ad9b68050a0b09a840743` | 24055 | the rendering of the waiver-rule owner package |
 | `docs/HISTORY-WAIVER-FOLLOWUP.json` | `2424d6abca70fa27e5fb910d2d392a4a7539e00df69ca7889e3c767732bc4484` | 9682 | the committed post-delete waiver rehearsal record |
-| `docs/observations/held-run-owner-packet/packet.json` | `78a4e459eb62b5f4f155ad085857b05e95a13156e21a8f115788f31e29ed1b4e` | 24677 | the held-run owner packet |
+| `docs/observations/held-run-owner-packet/packet.json` | `b4ac4b194d09273cffb489cc371e0634fb32ab64fd6b7c5dbd257ffe4833c5e5` | 24444 | the held-run owner packet |
 | `docs/observations/held-run-owner-packet/artifact-receipt.json` | `6e8d8fa6d1f5399f4c37bdb976067aa7b2441f63a09709b62ac0d2dc9690e0d1` | 1618 | the dated artifact receipt binding held bytes to GitHub |
-| `docs/observations/held-run-owner-packet/history-rehearsal.json` | `7b052b0c5e9c58499c1ec9e7eaa7f832e29d765621b75af41ea5900e1284d622` | 14575 | the in-history rehearsal of the held-run dispositions |
-| `docs/CI-HELD-RUN-OWNER-PACKET.md` | `a8b740665b79c02e101fe7abf6f35bd0c9c09a07d43fb745229d453fb2647720` | 14637 | the rendering of the held-run owner packet |
+| `docs/observations/held-run-owner-packet/history-rehearsal.json` | `12e8e2577029d02e9270d646650fcf4239aa863f5a11d014775543a082b834ce` | 14340 | the in-history rehearsal of the held-run dispositions |
+| `docs/CI-HELD-RUN-OWNER-PACKET.md` | `ecc694774aae0501a9edfc7bc8fef1cf4bde00ca52272ebec012e0f12e537537` | 14650 | the rendering of the held-run owner packet |
 | `docs/PAPER-PERSON-READ-OWNER-PACKET.json` | `736087761858b18c9f4f758319763bfdde5dcaf14a2d2a0d4ff0bf9a6a20471d` | 17377 | the executable packet for the paper read by a person |
 | `docs/PAPER-PERSON-READ-OWNER-PACKET.md` | `c3ebd8c373f07d2033ca90bc6e06d1755e87c01ae3257d26fe802e2a4976e27a` | 11478 | the rendering of the paper person-read packet |
 | `docs/PRIVACY-COMPARISON-PATH.json` | `3000a6a3fb04cd66e35da5f511153f29b4edad7280b9fafc27ecdacff940403b` | 12439 | the synthetic private-comparison transport rehearsal |
