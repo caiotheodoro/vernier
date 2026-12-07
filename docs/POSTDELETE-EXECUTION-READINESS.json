@@ -46,11 +46,11 @@
     },
     {
       "path": "scripts/waiver_rule_decision.py",
-      "sha256": "ae08963386c416baea2fc842f3b8f84f122fb87138ebc9cf93f4a9d28bbabcb2"
+      "sha256": "554f7d4c0590431e8b543a0923376d280867b41c61490d6e52bed9b10cfa6c00"
     },
     {
       "path": "scripts/close_chain.py",
-      "sha256": "dab7c9fcf2d39d918ece0b54c656ca37413cac5d400d646a970adb91d77b0a4b"
+      "sha256": "48c86f28d3ff697e6339c92d4b9238f9a9ed4565a7f54582fa30781e931d064a"
     },
     {
       "path": "scripts/history_waiver_followup.py",

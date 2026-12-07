@@ -159,6 +159,20 @@ def test_no_run_on_file_holds_under_the_unmerged_rule_or_separates_the_rules(rec
     assert record["decides"].startswith("nothing")
 
 
+def test_the_wave22_negative_retake_is_an_observed_run_without_changing_the_negative_result(record: dict[str, Any]) -> None:
+    row = next(r for r in record["runs"] if r["id"] == "not-held-run-6af3dc8")
+    assert row["source"] == pkg.W22_NEGATIVE
+    assert row["rehearsed_commit"] == "6af3dc85abfbafb5399564a43f117cf9eebb8489"
+    assert row["said_then"] == "does not hold"
+    assert row[pkg.EQUALITY]["reading"] == "does not hold"
+    assert row[pkg.FLOOR]["reading"] == "does not hold"
+    assert row["the_two_rules"] == "agree"
+    assert "post-delete shape failures before its validation step" in row["what"]
+    assert pkg.W22_NEGATIVE in {e["path"] for e in record["evidence_files"]}
+    assert "wave-19, first wave-21 and wave-22 records" in record["summary"]["survivorship"]
+    assert record["summary"]["full_runs_that_hold_under_floor_and_counterfactual"] == 0
+
+
 def test_the_constructed_cases_are_marked_and_differ_where_they_are_said_to(record: dict[str, Any]) -> None:
     assert all(r["kind"] == pkg.OBSERVED for r in record["runs"])
     by_id = {c["id"]: c for c in record["constructed_cases"]}

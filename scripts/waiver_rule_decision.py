@@ -76,9 +76,10 @@ RECORD_HISTORY = f"{EVIDENCE_DIR}/followup-record-history.json"
 CAUSE = f"{EVIDENCE_DIR}/cause-reproduction.json"
 W19_NEGATIVE = f"{EVIDENCE_DIR}/w19-failed-HISTORY-WAIVER-FOLLOWUP.json"
 W21_NEGATIVE = f"{EVIDENCE_DIR}/w21-failed-HISTORY-WAIVER-FOLLOWUP.json"
+W22_NEGATIVE = f"{EVIDENCE_DIR}/postdelete-failed-6af3dc85abfb-20261207T023654Z.json"
 NEGATIVE_ANALYSIS = "docs/POSTDELETE-NEGATIVE-EVIDENCE.md"
 W19_NEGATIVE_ANALYSIS = NEGATIVE_ANALYSIS
-EVIDENCE = (TERMINATED_RUN, FULL_RUN, RECORD_HISTORY, CAUSE, W19_NEGATIVE, W21_NEGATIVE)
+EVIDENCE = (TERMINATED_RUN, FULL_RUN, RECORD_HISTORY, CAUSE, W19_NEGATIVE, W21_NEGATIVE, W22_NEGATIVE)
 
 # The unmerged branch the two run files are taken from, byte for byte, and the commits they name.
 # In those two files "D171", "D172", "D178" and "D179" are that branch's entries (readable at the
@@ -314,7 +315,11 @@ def cases(root: Path) -> list[dict[str, Any]]:
         "seconds_start_to_end": _seconds(full["started_utc"], full["ended_utc"]),
         **_case_from_step(step),
     })  # fmt: skip
-    for rel, wave in ((W19_NEGATIVE, "wave-19"), (W21_NEGATIVE, "first wave-21")):
+    for rel, whose, shape_note in (
+        (W19_NEGATIVE, "the wave-19 integration's", ""),
+        (W21_NEGATIVE, "the first wave-21 integration's", ""),
+        (W22_NEGATIVE, "the wave-22 post-delete retake's", ", with post-delete shape failures before its validation step"),
+    ):
         negative = _load(root, rel)
         negative_step = _validate_step(negative["removal_rehearsal"])
         if negative_step is None:
@@ -322,7 +327,7 @@ def cases(root: Path) -> list[dict[str, Any]]:
         out.append({
             "id": f"not-held-run-{negative['removal_rehearsal']['head_commit'][:7]}",
             "kind": OBSERVED,
-            "what": f"the {wave} integration's completed full rehearsal under D211's equality-with-baseline rule; it did not hold, so its record was left uncommitted and is preserved byte for byte here",
+            "what": f"{whose} completed full rehearsal under D211's equality-with-baseline rule{shape_note}; it did not hold, so its record was left uncommitted and is preserved byte for byte here",
             "source": rel,
             "rehearsed_commit": negative["removal_rehearsal"]["head_commit"],
             "decided_then_by": "D211's equality-with-baseline rule",
@@ -668,6 +673,8 @@ def build(root: Path) -> dict[str, Any]:
                     if rel == W19_NEGATIVE
                     else "the exact uncommitted record after the completed first wave-21 integration rehearsal that did not hold"
                     if rel == W21_NEGATIVE
+                    else "the exact uncommitted record after the completed wave-22 post-delete rehearsal retake that did not hold"
+                    if rel == W22_NEGATIVE
                     else "written by this script from git history or from scratch worktrees"
                 ),
             }
@@ -690,8 +697,8 @@ def build(root: Path) -> dict[str, Any]:
             "full_run_seconds_start_to_end": full["seconds_start_to_end"],
             "survivorship": (
                 "a rehearsal's record is committed as the record only when it holds, so the committed records are not a sample of rehearsals: "
-                "the ones that did not hold are in docs/DECISIONS.md as prose (D149, D170), in the two run files here, and in the preserved wave-19 and first wave-21 records "
-                f"{W19_NEGATIVE} and {W21_NEGATIVE}; both preserved records are read here as observations and are classified in {NEGATIVE_ANALYSIS}"
+                "the ones that did not hold are in docs/DECISIONS.md as prose (D149, D170), in the two run files here, and in the preserved wave-19, first wave-21 and wave-22 records "
+                f"{W19_NEGATIVE}, {W21_NEGATIVE} and {W22_NEGATIVE}; these three wave-19/wave-21/wave-22 records are read here as observations. The first two are classified in {NEGATIVE_ANALYSIS}; the wave-22 retake's detailed validation log is preserved beside its record, and this comparison reads only the rule-decision shape, deciding nothing"
             ),
         },
         "causal_chain": chain,
