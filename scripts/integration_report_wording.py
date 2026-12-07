@@ -22,7 +22,7 @@ observation in `docs/CI-RED-HISTORY.json` and the executable green gate in
 `scripts/close_endgame.py`. It never treats the ledger as a live GitHub observation. Its first
 sentence is explicitly time-bounded, and it says what the observation cannot cover.
 
-`--lint-report` reads soft-wrapped Markdown as logical lines and refuses five semantic classes:
+`--lint-report` reads soft-wrapped Markdown as logical lines and refuses semantic classes including:
 
 - vague positive branch verdicts such as "sound integration", "soundly preserved",
   "validation-green" or "close-ready" when they stand in for exact gate/run states;
@@ -34,7 +34,9 @@ sentence is explicitly time-bounded, and it says what the observation cannot cov
   not contradict the immutable committed row without explaining that it is a later attempt;
 - a run creation timestamp used as if it were the time an unfinished status was observed.
   `--run-block` therefore requires a machine-readable observation record with an explicit
-  `observed_at`; it refuses a record whose observation time is merely copied from `created_at`.
+  `observed_at`; it refuses a record whose observation time is merely copied from `created_at`;
+- a strict-red tail count contradicted by `git rev-list` at the report's own pinned final
+  integration head, so a later moving HEAD cannot make a historically correct count look stale.
 
 The control is deliberately conservative and small. A report can pass by saying nothing about
 hosted runs at all; passing therefore means no detected contradiction or false precision, not
@@ -46,6 +48,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any, cast
@@ -72,6 +75,9 @@ WAVE19_CREATION_TIME_CLAIM = (
     "Push of head `7f300c3` triggered hosted run **47658619664** (created 2026-12-06T14:04:06Z), "
     "status `in_progress` at report time."
 )
+# The wave-22 report's last sentence was careful about close and hosted redness, but still used
+# "sound" as a branch adjective. The verifier's lint did not catch the intervening adjective.
+WAVE22_SOUND_PROCEDURAL_CLAIM = "This is a sound procedural integration, not a close."
 
 _UNFINISHED = r"(?:in[_ -]?progress|queued|requested|waiting|pending)"
 _TEMPORAL_BINDING = re.compile(
@@ -415,6 +421,57 @@ def _attempt(segment: str) -> int:
     return int(match.group(1)) if match else 1
 
 
+def _rev_list_count(root: Path, base: str, head: str) -> int | None:
+    done = subprocess.run(
+        ["git", "-C", str(root), "rev-list", "--count", f"{base}..{head}"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if done.returncode != 0:
+        return None
+    try:
+        return int(done.stdout.strip())
+    except ValueError:
+        return None
+
+
+def strict_tail_count_problems(text: str, root: Path) -> list[str]:
+    """Recompute a report's strict-ledger tail count at the report's own pinned final head.
+
+    The count is a property of two commits, not of the checkout's moving HEAD. A report that
+    names `Final integration head` can therefore be checked long after later lanes descend from
+    that head. This control is narrow: it recognizes the report shape used for the strict-red
+    horizon bullets and stays silent when a report does not pin both sides of the comparison.
+    """
+    head_match = re.search(r"(?im)^\s*-\s*Final integration head:\s*`([0-9a-f]{40})`\s*$", text)
+    if head_match is None:
+        return []
+    head = head_match.group(1)
+    problems: list[str] = []
+    for segment in _segments(text):
+        lower = segment.lower()
+        if "strict" not in lower or "horizon" not in lower:
+            continue
+        count_match = re.search(r"\b(\d+)\s+commits?\s+after\s+(?:it|the\s+observation's\s+commit)\b", lower)
+        if count_match is None:
+            continue
+        horizon_match = re.search(r"`([0-9a-f]{7,40})`", segment)
+        if horizon_match is None:
+            problems.append("a strict-ledger tail count is stated without a recomputable horizon commit")
+            continue
+        claimed = int(count_match.group(1))
+        horizon = horizon_match.group(1)
+        actual = _rev_list_count(root, horizon, head)
+        if actual is None:
+            problems.append(f"the strict-ledger tail count cannot be recomputed from `{horizon}` to the report's final head")
+        elif claimed != actual:
+            problems.append(
+                f"the strict-ledger tail count is {actual} commit(s) from `{horizon}` to the report's final head, not {claimed}"
+            )
+    return sorted(set(problems))
+
+
 def wording_problems(text: str, ledger: dict[str, Any]) -> list[str]:
     """Semantic precision problems in a report. A control, not a style rule."""
     problems: list[str] = []
@@ -423,7 +480,7 @@ def wording_problems(text: str, ledger: dict[str, Any]) -> list[str]:
         lower = segment.lower()
 
         vague_patterns = (
-            (r"\bsound(?:ly)?\s+(?:integration|preserved|branch|tree|close)\b", "soundness is not an executable validation state"),
+            (r"\bsound(?:ly)?(?:\s+[a-z-]+){0,2}\s+(?:integration|preserved|branch|tree|close)\b", "soundness is not an executable validation state"),
             (r"\bintegration\s+(?:is|was|remains)?\s*sound\b", "soundness is not an executable validation state"),
             (r"\bvalidation[- ]green\b", "validation-green is a verdict only the exact completed+success gate can bear"),
             (r"\bclose[- ]ready\b|\bready\s+for\s+close\b", "close readiness must be stated gate by gate, not as a branch adjective"),
@@ -538,6 +595,7 @@ def self_test(ledger: dict[str, Any]) -> list[str]:
             "Hosted run 12345678 is in_progress.",
         ),
         ("wave-19 creation-time-as-observation", WAVE19_CREATION_TIME_CLAIM),
+        ("wave-22 sound-procedural-integration", WAVE22_SOUND_PROCEDURAL_CLAIM),
     ):
         if not wording_problems(text, ledger):
             failures.append(f"{name} is not refused")
@@ -607,13 +665,13 @@ def main(argv: list[str] | None = None) -> int:
             print("integration-report-wording: self-test passes: labelled false precision is refused and generated wording passes")
     if args.lint_report:
         text = args.lint_report.read_text(encoding="utf-8")
-        problems = wording_problems(text, ledger)
+        problems = sorted(set(wording_problems(text, ledger) + strict_tail_count_problems(text, args.root)))
         if problems:
             for line in problems:
                 print(f"integration-report-wording: REFUSING: {line}")
             status = 1
         else:
-            print("integration-report-wording: no imprecise or contradicted hosted-run wording detected")
+            print("integration-report-wording: no imprecise or contradicted hosted-run/strict-tail wording detected")
     return status
 
 

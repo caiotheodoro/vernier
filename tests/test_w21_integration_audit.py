@@ -7,6 +7,7 @@ cannot be typed into existence. They run no rehearsal, hosted observation or bro
 
 from __future__ import annotations
 
+import copy
 import json
 import sys
 from pathlib import Path
@@ -100,13 +101,86 @@ def test_red_static_close_checkpoint_mirror_and_frozen_surfaces_are_derived(repo
 
     rejection = report["checkpoint_rejection"]
     assert rejection["integration_head_is_ancestor_of_this_audit_branch"] is True
-    assert rejection["rejected_head_is_ancestor"] is not True
+    assert rejection["rejected_head_is_ancestor"] is False
+    assert rejection["rejected_lane_file_count"] == 27
+    assert rejection["rejected_lane_commit_count"] == 2
+    assert rejection["contains_completed_close_execution_evidence"] is False
+    assert rejection["local_object_database_probe_used"] is False
+    assert rejection["rejected_head_ancestry_recomputed_in_this_clone"] is False
+    assert rejection["evidence_input"] == audit.REJECTED_EVIDENCE
     assert rejection["rejection_supported"] is True
 
     mirror = report["mirror_and_object_provenance_debt"]
     assert mirror["mirror_debt_transparently_carried"] is True
     assert mirror["mirror_synchronized_by_this_audit"] is False
     assert report["frozen_inputs"]["frozen_inputs_unchanged"] is True
+
+
+def test_checkpoint_rejection_is_identical_in_object_present_and_object_absent_clones(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Wave-22 verifier B2: incidental object-database contents cannot move the byte-pinned audit."""
+    found = audit.load_input(_REPO)
+    original_ok = audit._git_ok
+    original_git = audit._git
+
+    def force_object_presence(present: bool) -> None:
+        def fake_ok(root: Path, *args: str) -> bool:
+            if args[:2] == ("cat-file", "-e") and audit.REJECTED_HEAD in args[2]:
+                return present
+            return original_ok(root, *args)
+
+        def fake_git(root: Path, *args: str) -> str:
+            if args and args[0] == "diff" and audit.REJECTED_HEAD in args:
+                return "simulated/object-dependent-path\n"
+            return original_git(root, *args)
+
+        monkeypatch.setattr(audit, "_git_ok", fake_ok)
+        monkeypatch.setattr(audit, "_git", fake_git)
+
+    force_object_presence(True)
+    object_present = audit.checkpoint_rejection(_REPO, found)
+    force_object_presence(False)
+    object_absent = audit.checkpoint_rejection(_REPO, found)
+    assert object_present == object_absent
+    assert object_present["local_object_database_probe_used"] is False
+    assert "object_present_in_this_clone" not in object_present
+
+
+def test_the_rejected_checkpoint_evidence_is_the_declared_provenance_input() -> None:
+    found = audit.load_input(_REPO)
+    evidence = audit.rejected_checkpoint_evidence(_REPO, found)
+    lane = evidence["rejected_checkpoint"]
+    assert evidence["schema"] == audit.REJECTED_EVIDENCE_SCHEMA
+    assert lane["head"] == audit.REJECTED_HEAD
+    assert lane["is_ancestor_of_integration_head"] is False
+    assert lane["file_count"] == len(lane["files"]) == 27
+    assert lane["commit_count_after_base"] == len(lane["commits"]) == 2
+    assert lane["contains_completed_close_execution_evidence"] is False
+    assert not any(path.startswith("docs/observations/waiver-rehearsal/w21-second") for path in lane["files"])
+
+
+def test_rejected_checkpoint_evidence_attacks_are_detected(monkeypatch: pytest.MonkeyPatch) -> None:
+    found = audit.load_input(_REPO)
+    original_load = audit._load_json
+    original = audit.rejected_checkpoint_evidence(_REPO, found)
+    attacks: tuple[Callable[[dict[str, Any]], None], ...] = (
+        lambda evidence: evidence.__setitem__("schema", "other"),
+        lambda evidence: evidence["rejected_checkpoint"].__setitem__("is_ancestor_of_integration_head", True),
+        lambda evidence: evidence["rejected_checkpoint"].__setitem__("file_count", 1),
+        lambda evidence: evidence["rejected_checkpoint"].__setitem__("contains_completed_close_execution_evidence", True),
+        lambda evidence: evidence["rejected_checkpoint"]["files"].append("docs/observations/waiver-rehearsal/w21-second-interrupted-run.json"),
+    )
+    for attack in attacks:
+        mutant = copy.deepcopy(original)
+        attack(mutant)
+
+        def fake_load(root: Path, rel: str, mutant: dict[str, Any] = mutant) -> dict[str, Any]:
+            if rel == audit.REJECTED_EVIDENCE:
+                return mutant
+            return original_load(root, rel)
+
+        monkeypatch.setattr(audit, "_load_json", fake_load)
+        with pytest.raises(audit.AuditError, match=audit.REJECTED_EVIDENCE):
+            audit.rejected_checkpoint_evidence(_REPO, found)
 
 
 def test_the_input_pin_attacks_are_detected() -> None:
